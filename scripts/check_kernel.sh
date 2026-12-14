@@ -16,11 +16,11 @@ fetch_checker() {
   git -C "$directory" checkout --quiet --detach FETCH_HEAD
 }
 
-# lean4export v4.34.0 and the nanoda debug revision with support for current Lean primitives.
+# lean4export v4.34.0 emits NDJSON 3.1, supported by this Nanoda revision.
 fetch_checker https://github.com/leanprover/lean4export.git \
   076e8e57707e813375e8f9da8bf989799ace9680 "$scratch/lean4export"
 fetch_checker https://github.com/ammkrn/nanoda_lib.git \
-  e5438ac0a85a036b6dfe093aa457bc3448498014 "$scratch/nanoda"
+  7aa17cf6d5aca6a298db935f5a317076db2d1e25 "$scratch/nanoda"
 cp lean-toolchain "$scratch/lean4export/lean-toolchain"
 (cd "$scratch/lean4export" && lake build)
 cargo build --locked --release --manifest-path "$scratch/nanoda/Cargo.toml" \

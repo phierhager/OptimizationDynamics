@@ -361,7 +361,7 @@
     "scripts/check_all.sh": "9e33f3c25ff032b6e0cbfe9d1e2b9c6c8d35a61ad76b5fafe14b6e76e3125ea0",
     "scripts/check_citations.py": "7bfdb4fba37128f05bfb34a6fbcaeae1f138ba5fd121ceed3ef6d61c0a4d8f1f",
     "scripts/check_imports.py": "4c5896df3b3796e1ecb519d9c965034785f4dd448af66312c315d804ac98b32d",
-    "scripts/check_kernel.sh": "79f39331924b654c1bda3c97485027b521edd265105e14be33446c1bc09b730e",
+    "scripts/check_kernel.sh": "912f870ef2ad61729a46dafd0e08f4dc64a5c5eca6823a605b9148896229db59",
     "scripts/core-modules.txt": "7bef0c26df9bc96a68bb7b583259dc3872c2bd67d68bac158367e909b4f4166c",
     "scripts/lean_headers.py": "2bc36dc54179df415f2459504413e9f408fc41777825a94b0582b4bc174d3624",
     "scripts/pin_statements.py": "92c75dc262e937102ae83674b4fe2475e6ed4ff85785045621067f0bf6dc64c0",

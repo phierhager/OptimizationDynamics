@@ -1,0 +1,32 @@
+# The default import provides foundations for stating a VI and running mirror methods.
+# This includes operators, proximal geometry, sequence and stochastic primitives, and iterations.
+# Convergence, Game, and PDE modules have explicit imports.
+# Paths are relative to OptimizationDynamics. Support entries record the transitive closure.
+export Dynamics.MirrorDescent.On
+export Dynamics.MirrorProx.Basic
+support Dynamics.MirrorProx.On
+support ForMathlib.Analysis.Normed.Module.WeakSpace
+support ForMathlib.Topology.Sequences
+export Geometry.Bregman
+export Geometry.BregmanOn
+export Geometry.Simplex.Basic
+support Meta.Provenance
+export Operator.Basic
+export Operator.Nonexpansive
+export Operator.NormalCone
+support Operator.RelativeLipschitz
+export Operator.Resolvent
+export Operator.SetValued
+export Probability.MartingaleDifference
+export Prox.Basic
+export Prox.Euclidean
+support Prox.Projection
+export Prox.Subgradient
+export Prox.WellPosed
+export Sequences.Contraction
+export Sequences.Descent
+export Sequences.Recurrence
+export VI.Basic
+export VI.Gap
+export VI.NaturalResidual
+support VI.NormalConeCharacterization

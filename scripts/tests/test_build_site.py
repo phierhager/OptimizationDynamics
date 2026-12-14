@@ -1,0 +1,197 @@
+from pathlib import Path
+
+import pytest
+
+from bibtex import Entry
+from build_site import (
+    api_declarations,
+    copy_api,
+    related_papers,
+    render_people,
+    render_results,
+    verify_project_links,
+    verify_search_index,
+)
+from check_citations import Classification, Export, Record
+
+MODULE = "OptimizationDynamics.VI.Basic"
+DECL = "OptimizationDynamics.test_theorem"
+PAPER = "test2026"
+
+
+def test_index_links_classification_to_the_verified_api_and_bibliography(tmp_path: Path) -> None:
+    api_dir = tmp_path / "docs"
+    page = api_dir / "OptimizationDynamics/VI/Basic.html"
+    page.parent.mkdir(parents=True)
+    page.write_text(f'<div class="decl" id="{DECL}">Theorem</div>')
+    (api_dir / "OptimizationDynamics/All.html").touch()
+    modules = {MODULE, "OptimizationDynamics.All"}
+    api = api_declarations(api_dir, modules)
+    bib = {
+        PAPER: Entry(
+            "misc",
+            PAPER,
+            {
+                "title": "Public source",
+                "author": "A. Author and B. Author and C. Author",
+                "eprint": "0809.0815",
+                "year": "2026",
+            },
+        )
+    }
+    record = Record(
+        DECL,
+        "cite",
+        MODULE,
+        f"**Gap bound.** The code `x' ≤ 0` is *feasible*. See [{PAPER}]. <script>test</script>",
+        PAPER,
+        "Theorem 1 (arXiv v2)",
+        "adapted",
+    )
+    classification = Classification(DECL, "minty", "extragradient", "ergodic", "O(1/T)")
+    vocabulary = {
+        "problem": [("minty", "Minty solutions")],
+        "algorithm": [("mirrorProx", "Mirror-Prox"), ("extragradient", "Extragradient")],
+        "mode": [("ergodic", "Ergodic rates")],
+    }
+    associations = related_papers({PAPER: [DECL]}, bib, api)
+    index = render_results(
+        Export([record], [classification], vocabulary),
+        api,
+        bib,
+        associations,
+        {DECL: "Ergodic Minty-gap bound"},
+    )
+    assert f"api/OptimizationDynamics/VI/Basic.html#{DECL}" in index
+    assert ">Ergodic Minty-gap bound</a></h3>" in index
+    assert f">{DECL}</a></code>" in index
+    assert 'href="literature.html"' in index
+    assert (
+        f'<a href="sources.html#{PAPER}">Public source</a> · A. Author and B. Author and C. Author'
+        " (2026)" in index
+    )
+    assert 'data-problem="minty"' in index
+    assert 'href="results.html?problem=minty&amp;algorithm=mirrorProx#results-list"' in index
+    assert '<th scope="col">Mirror-Prox</th>' in index
+    assert '<th scope="col">Extragradient</th>' not in index
+    assert 'data-algorithm="mirrorProx"' in index
+    assert "<strong>Gap bound.</strong>" in index
+    assert "<code>x' ≤ 0</code>" in index
+    assert "<em>feasible</em>" in index
+    assert f'<a href="sources.html#{PAPER}">{PAPER}</a>' in index
+    assert "&lt;script&gt;test&lt;/script&gt;" in index
+    assert 'data-mode="ergodic"' in index
+    assert 'href="https://arxiv.org/abs/0809.0815v2">Theorem 1 (arXiv v2)</a>' in index
+
+    output = tmp_path / "site"
+    copy_api(api_dir, output, modules, {DECL}, preview=True)
+    linked = output / "api/OptimizationDynamics/VI/Basic.html"
+    assert f"../../../results.html#{DECL}" in linked.read_text()
+
+
+def test_people_distinguishes_maintenance_collaboration_and_credit() -> None:
+    people = render_people(
+        "About the project.",
+        [
+            {
+                "name": "B. Collaborator",
+                "role": "research-collaborator",
+                "contribution": "Learning dynamics.",
+            },
+            {
+                "name": "A. Maintainer",
+                "role": "maintainer",
+                "contribution": "Lean development.",
+            },
+            {
+                "name": "C. Collaborator",
+                "role": "research-collaborator",
+                "contribution": "Games and markets.",
+            },
+        ],
+        "Optimization Dynamics welcomes contributions.",
+        [],
+    )
+    maintainer = people.index('<h2 id="maintainer-heading">Project Maintainer</h2>')
+    assert people.index("citations record authorship") < maintainer
+    assert maintainer < people.index('<h2 id="research-collaborators">Research collaborators</h2>')
+    assert '<div class="topic maintainer"><h3>A. Maintainer</h3>' in people
+    assert "<li><h3>B. Collaborator</h3>" in people
+    assert "<li><h3>C. Collaborator</h3>" in people
+    contributors = people.split('<section aria-labelledby="contribute">', 1)[1].split(
+        "</section>", 1
+    )[0]
+    assert '<h2 id="contribute">Contributors</h2>' in contributors
+    assert "Optimization Dynamics welcomes contributions." in contributors
+    assert "Software contributors are credited here" in contributors
+    assert "<ul" not in contributors
+    assert '<a href="results.html">Formalized results</a>' in people
+    assert '<a href="sources.html">Papers and sources</a>' in people
+
+
+def test_people_renders_only_explicit_software_contributors() -> None:
+    people = render_people(
+        "About the project.",
+        [{"name": "A. Maintainer", "role": "maintainer", "contribution": "Lean development."}],
+        "Contributions welcome.",
+        [
+            {
+                "name": "D. Contributor",
+                "github": "contributor-dev",
+                "contribution": "Proof tooling.",
+            }
+        ],
+    )
+    contributors = people.split('<section aria-labelledby="contribute">', 1)[1].split(
+        "</section>", 1
+    )[0]
+    assert '<a href="https://github.com/contributor-dev">D. Contributor</a>' in contributors
+    assert "Proof tooling." in contributors
+    assert "A. Maintainer" not in contributors
+
+
+def test_unreviewed_search_module_and_paper_links_fail(tmp_path: Path) -> None:
+    path = tmp_path / "declaration-data-OptimizationDynamics.Private.bmp"
+    path.write_text("{}")
+    with pytest.raises(ValueError, match="outside the release"):
+        copy_api(tmp_path, tmp_path / "output", {MODULE}, set(), preview=True)
+    with pytest.raises(ValueError, match="outside the API"):
+        related_papers(
+            {PAPER: ["OptimizationDynamics.embargoed"]}, {PAPER: Entry("misc", PAPER)}, {}
+        )
+
+
+def test_stale_search_entries_cannot_pass_as_a_public_module(tmp_path: Path) -> None:
+    search = tmp_path / "declarations/declaration-data.bmp"
+    search.parent.mkdir()
+    search.write_text(
+        '{"modules": {}, "declarations": {"Private.hidden": '
+        '{"docLink": "./OptimizationDynamics/VI/Basic.html#Private.hidden"}}}'
+    )
+    with pytest.raises(ValueError, match="undocumented declaration"):
+        verify_search_index(tmp_path, {MODULE}, {DECL: "api/OptimizationDynamics/VI/Basic.html"})
+
+
+def test_search_index_accepts_structure_field_anchors(tmp_path: Path) -> None:
+    page = tmp_path / "OptimizationDynamics/VI/Basic.html"
+    page.parent.mkdir(parents=True)
+    page.write_text('<li id="A.field" class="structure_field">field</li>')
+    search = tmp_path / "declarations/declaration-data.bmp"
+    search.parent.mkdir()
+    search.write_text(
+        '{"modules": {}, "declarations": {"A.field": '
+        '{"docLink": "./OptimizationDynamics/VI/Basic.html#A.field"}}}'
+    )
+    index: dict[str, str] = {}
+    verify_search_index(tmp_path, {MODULE}, index)
+    assert index == {"A.field": "api/OptimizationDynamics/VI/Basic.html#A.field"}
+
+
+def test_internal_links_must_resolve_to_real_declaration_anchors(tmp_path: Path) -> None:
+    (tmp_path / "results.html").write_text('<a href="api.html#A%CE%B1">Lean</a>')
+    (tmp_path / "api.html").write_text('<div id="A\u03b1">Lean declaration</div>')
+    verify_project_links(tmp_path, {"results.html"})
+
+    (tmp_path / "api.html").write_text('<div id="B">Other declaration</div>')
+    with pytest.raises(ValueError, match="missing anchor"):
+        verify_project_links(tmp_path, {"results.html"})

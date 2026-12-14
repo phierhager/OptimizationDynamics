@@ -1,0 +1,31 @@
+# Independent re-checking of the compiled library: `leanchecker` replays every declaration through
+# the kernel, `nanoda` is an independent type checker written in Rust. Too slow for every PR, so it
+# runs on `main` and weekly.
+name: Kernel re-check
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    env:
+      LEAN_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+      - run: lake build --wfail +OptimizationDynamics.All
+      - run: bash scripts/check_kernel.sh

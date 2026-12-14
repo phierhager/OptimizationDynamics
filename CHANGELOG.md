@@ -1,0 +1,70 @@
+# Release notes
+
+## v0.1.0 candidate
+
+- The library and its accompanying documentation are licensed under Apache-2.0.
+- The v0.1 result API uses snake case for canonical outcome phrases. Former spellings resolve
+  through Lean aliases. The [literature index](docs/LITERATURE_NAMES.md) records the canonical
+  names, search aliases, and deprecated spellings.
+- Nesterov's direct accelerated proximal-gradient result uses the `acceleratedProximalGradient`
+  taxonomy key. Ordinary proximal gradient and FISTA retain their respective keys.
+- The convergence matrix specifies the squared residual in the extragradient best-iterate rates
+  and the step-size condition for the variable-step Mirror-Prox Stampacchia gap rate.
+- The discrete Minty convergence module is available as `Convergence.Minty.Discrete`. The
+  former variational-stability import remains a compatibility module.
+- The citation gate checks the index and naming grammar for every headline and classified result.
+- The exponential-weight multiplicative-weights aliases identify Hedge. The positive-simplex
+  entropy mirror step has an exact normalized exponentiated-gradient identity. The ULA and
+  resolvent-iteration names point to the existing Langevin and proximal point recursions.
+
+- `kkt_iff_lagrangianVI` puts KKT first, and its legacy counterpart retains the VI-first statement.
+- Chambolle–Pock and PDHG, Popov and past extragradient, and optimistic gradient and OGDA share
+  aliases where the updates agree. Generic optimistic mirror descent has its own taxonomy key.
+- Interpolation lives in `Complexity.Interpolation`, with compatibility imports under `Operator`.
+  The new `Complexity`, `Control`, and `DistributedOptimization` entry points cover performance
+  certificates and lower bounds, quadratic feedback certificates, and consensus, respectively.
+
+- Canonical proximal, VI, and splitting names now live under `Prox`, `VI`, and `Splitting`.
+  The old root names still resolve, with deprecation messages for renamed steps and rates.
+  Use `Splitting.forwardBackwardStep` and `Splitting.forwardBackwardIterate` for the step and
+  trajectory.
+- Import `OptimizationDynamics.VI.NormalConeCharacterization` in place of `VI.NormalCone`.
+  The split KKT developments are available through `VI.KKT.Basic`, `VI.KKT.Saddle`, and
+  `VI.KKT.Existence`, with `VI.KKT` providing the entire development.
+- Eight opt-in topic imports provide curated entry points. The
+  [formalization guide](docs/FORMALIZATION.md) links them to examples and theorem chains.
+  Import checks cover these entry points and the analysis boundary.
+
+- The default import provides VI foundations, proximal geometry, sequence and stochastic tools,
+  and the mirror descent and Mirror-Prox iterations. Use `OptimizationDynamics.Convergence.MirrorProx.Ergodic`
+  for its ergodic bounds, and `OptimizationDynamics.Game.Equilibrium` or
+  `OptimizationDynamics.Game.CorrelatedEquilibrium` for the equilibrium APIs.
+- Monotone operators, variational inequalities and their natural residual, Bregman geometry,
+  metric projection, and proximal oracles.
+- Set-valued monotone operators, Minty surjectivity, convex subdifferentials, and the Moreau
+  envelope gradient. Weak convergence of proximal point, Krasnosel'skiĭ–Mann, and splitting
+  methods, and strong convergence of Halpern iteration.
+- Proximal-gradient and FISTA objective bounds, the Chambolle–Pock ergodic saddle-gap bound,
+  projected-gradient contraction for strongly monotone VIs, and gradient-flow estimates.
+- Direct strongly convex proximal acceleration, classical subgradient rates, and the sharp
+  optimal-fixed-step gradient-descent distance certificate with a quadratic equality case.
+- LaSalle invariance and relative stability, asymptotic pseudotrajectories and internally
+  chain transitive limit sets for bounded perturbed Marchaud inclusions, and convergence of
+  the discrete zero-sum fictitious-play saddle gap.
+- Bregman Lagrangian energy and objective bounds, and a Nesterov mesh estimate at a regular
+  solution of the accelerated ODE.
+- Robbins–Monro almost-sure convergence, the Hedge regret bound, and finite potential-game
+  dynamics. Bilinear gradient descent–ascent and extragradient have explicit distance laws.
+- Mirror descent objective rates for bounded subgradients and relative smoothness. Deterministic
+  Mirror-Prox ergodic, best-iterate, and last-iterate results, including a geometric bound under a
+  strong Minty condition. Two-step Euclidean extragradient covers weak Minty operators.
+- Expected ergodic bounds for stochastic Mirror-Prox and pathwise almost-sure convergence results
+  for stochastic mirror descent at a strict Minty solution.
+- Nash, correlated, and coarse correlated equilibria, minimax for zero-sum matrix games, and
+  Bayesian games with common priors and stability under perturbations.
+- Conditional expectations for fresh sampling, Hoeffding concentration, pathwise recursions,
+  and the threshold prophet inequality.
+- Quantile couplings and the Wasserstein-1 identity on the real line, and the Hopf–Lax semigroup
+  and its spatial Lipschitz estimate.
+- A citation index, a convergence matrix, and a Lean API reference for the selected corpus.
+- Lean and mathlib v4.34.1.

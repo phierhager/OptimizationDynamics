@@ -1,0 +1,14 @@
+name = "docbuild"
+reservoir = false
+packagesDir = "../.lake/packages"
+srcDir = ".."
+
+[[require]]
+name = "doc-gen4"
+git = "https://github.com/leanprover/doc-gen4.git"
+# v4.34.1, matches the Lean version in lean-toolchain.
+rev = "953c8992d174b4e56955e01e101d46668c68f2bb"
+
+[[require]]
+name = "OptimizationDynamics"
+path = "../"

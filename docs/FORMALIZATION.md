@@ -1,0 +1,302 @@
+# Optimization dynamics formalization coverage
+
+The [results matrix](RESULTS_MATRIX.md) records proved convergence statements. The
+[citation index](CITATIONS.md) records the source and the relationship between the Lean
+statement and the source. The [literature names index](LITERATURE_NAMES.md) gives the canonical
+Lean names, aliases, and former names. The [mirror method survey](MIRROR_METHODS.md) covers the
+deterministic and stochastic mirror literature in more detail.
+
+Each link below opens the defining module. On the documentation site, the API search
+accepts Lean declaration names, and the Results page filters the cited convergence
+statements by problem, algorithm, and convergence mode.
+
+## Topic imports and examples
+
+| Import | Start here |
+|---|---|
+| [`OptimizationDynamics.Monotone`](../OptimizationDynamics/Monotone.lean) | [Forward–backward with the identity resolvent](../OptimizationDynamicsExamples/Monotone.lean) |
+| [`OptimizationDynamics.ConvexOptimization`](../OptimizationDynamics/ConvexOptimization.lean) | [Subgradient descent on absolute value](../OptimizationDynamicsExamples/AbsoluteValue.lean) |
+| [`OptimizationDynamics.OnlineLearning`](../OptimizationDynamics/OnlineLearning.lean) | [Hedge with two equally performing experts](../OptimizationDynamicsExamples/OnlineLearning.lean) |
+| [`OptimizationDynamics.GameDynamics`](../OptimizationDynamics/GameDynamics.lean) | [A fictitious-play path in a two-action zero-sum game](../OptimizationDynamicsExamples/GameDynamics.lean) |
+| [`OptimizationDynamics.StochasticApproximation`](../OptimizationDynamics/StochasticApproximation.lean) | [A Robbins–Monro trajectory with zero noise](../OptimizationDynamicsExamples/StochasticApproximation.lean) |
+| [`OptimizationDynamics.Complexity`](../OptimizationDynamics/Complexity.lean) | [Gram certificates for smooth convex interpolation](../OptimizationDynamics/Complexity/Interpolation/Gram.lean) and [exact gradient-descent performance](../OptimizationDynamics/Convergence/GradientDescent/Performance.lean) |
+| [`OptimizationDynamics.Control`](../OptimizationDynamics/Control.lean) | [Pointwise IQCs and quadratic Lyapunov certificates](../OptimizationDynamics/Convergence/Feedback/Quadratic.lean) |
+| [`OptimizationDynamics.DistributedOptimization`](../OptimizationDynamics/DistributedOptimization.lean) | [DeGroot consensus under a uniform mixing bound](../OptimizationDynamics/Convergence/Consensus/Geometric.lean) |
+
+`OptimizationDynamics.GameDynamics` includes the Möbius pricing model and metric solution
+interface. The full [Möbius pricing import](../OptimizationDynamics/Game/MobiusPricing.lean)
+adds comparison, rates, equilibrium applications, and counterexamples. The Lean convergence
+theorems assume a metric solution exists. They prove uniqueness and bounds for any such
+solution. The existence theorem appears in the [pricing preprint](https://arxiv.org/abs/2611.28897v1).
+See the [allocation examples](../OptimizationDynamicsExamples/MobiusPricing.lean) for concrete
+instances of the model.
+
+Run the examples together with `lake build OptimizationDynamicsExamples`.
+
+## Start with a theorem chain
+
+| If you work on | Follow this chain |
+|---|---|
+| Monotone inclusions and fixed points | [Minty surjectivity](../OptimizationDynamics/Operator/Minty.lean) → [resolvents](../OptimizationDynamics/Operator/Resolvent.lean) → [proximal point](../OptimizationDynamics/Convergence/ProximalPoint/Basic.lean) → [implicit Euler and integral solutions](../OptimizationDynamics/Dynamics/MonotoneFlow/Integral.lean). For sums of operators, start with the [splitting maps](../OptimizationDynamics/Dynamics/Splitting/Basic.lean) and follow their [inexact shadow convergence](../OptimizationDynamics/Convergence/Splitting/Shadows.lean). |
+| Variational inequalities and constrained optimization | [Stampacchia and Minty VIs](../OptimizationDynamics/VI/Basic.lean) → [pseudomonotonicity](../OptimizationDynamics/VI/Pseudomonotone.lean) → [cone and orthant complementarity](../OptimizationDynamics/VI/Complementarity.lean) → [KKT, Slater, and the Lagrangian saddle problem](../OptimizationDynamics/VI/KKT.lean). The [saddle-point formulation of PDHG](../OptimizationDynamics/Dynamics/PDHG.lean) connects a bilinearly coupled problem to proximal iterations. |
+| Convex optimization and complexity | [Smooth convex gradients](../OptimizationDynamics/Operator/SmoothGradient.lean) → [proximal gradient](../OptimizationDynamics/Convergence/ProximalGradient/Basic.lean) → [FISTA](../OptimizationDynamics/Convergence/ProximalGradient/FISTA.lean) and [direct strong acceleration](../OptimizationDynamics/Convergence/ProximalGradient/AcceleratedStrong.lean). For nonsmooth objectives, see the [classical subgradient method](../OptimizationDynamics/Convergence/Subgradient/Basic.lean). Follow [finite interpolation](../OptimizationDynamics/Complexity/Interpolation/Smooth.lean) to [exact gradient-descent performance](../OptimizationDynamics/Convergence/GradientDescent/Performance.lean) and compare with the [first-order oracle bounds](../OptimizationDynamics/LowerBound). |
+| Mirror methods and online learning | [Bregman geometry](../OptimizationDynamics/Geometry/Bregman.lean) → [mirror descent and Mirror-Prox](MIRROR_METHODS.md) → [optimistic regret](../OptimizationDynamics/Convergence/OnlineLearning/Optimistic.lean) → [regret and equilibrium](../OptimizationDynamics/Game/CorrelatedEquilibrium.lean). |
+| Stochastic approximation | [Robbins–Monro](../OptimizationDynamics/Dynamics/StochasticApproximation.lean) → [martingale noise convergence](../OptimizationDynamics/ForMathlib/Probability/Martingale/Convergence.lean) → [selected-drift interpolation](../OptimizationDynamics/Dynamics/StochasticApproximation/AffinePath.lean) → [asymptotic pseudotrajectories](../OptimizationDynamics/Dynamics/StochasticApproximation/Limit.lean) → [internal chain transitivity](../OptimizationDynamics/Dynamics/StochasticApproximation/ChainTransitive.lean). For single-valued Lipschitz drifts, see [mean-flow tracking](../OptimizationDynamics/Convergence/StochasticApproximation/ODETracking.lean). |
+| Games and learning dynamics | [Mixed best responses](../OptimizationDynamics/Game/BestResponse.lean) → [continuous zero-sum best response](../OptimizationDynamics/Convergence/Game/ZeroSumBestResponse.lean) → [discrete zero-sum fictitious play](../OptimizationDynamics/Convergence/Game/MatrixFictitiousPlay.lean). [Exact potential](../OptimizationDynamics/Game/Potential.lean) and [finite-game Hodge decomposition](../OptimizationDynamics/Game/Hodge/Finite.lean) identify the structure used by [potential fictitious play](../OptimizationDynamics/Convergence/Game/PotentialFictitiousPlay.lean) and [harmonic entropy dynamics](../OptimizationDynamics/Convergence/Game/Harmonic.lean). |
+| Dynamical systems and acceleration | [Trajectory limit sets](../OptimizationDynamics/Dynamics/LimitSet.lean) → [LaSalle invariance and Lyapunov stability](../OptimizationDynamics/Dynamics/Lyapunov/Invariant.lean). [Inertial systems](../OptimizationDynamics/Dynamics/Inertial.lean) → [Nesterov's mesh limit](../OptimizationDynamics/Convergence/Inertial/NesterovLimit.lean) → [accelerated ODE objective rate](../OptimizationDynamics/Convergence/Inertial/Accelerated.lean). The [Bregman Lagrangian](../OptimizationDynamics/Dynamics/Inertial/Bregman.lean) gives a non-Euclidean [energy rate](../OptimizationDynamics/Convergence/Inertial/Bregman.lean). |
+| Gradient flows in metric spaces | [Discrete EVI and proximal attainment](../OptimizationDynamics/Dynamics/MinimizingMovement/Basic.lean) → [minimizing-movement limit and EVI identification](../OptimizationDynamics/Dynamics/MinimizingMovement/Limit.lean) → [EVI contraction](../OptimizationDynamics/Dynamics/MinimizingMovement/EVI.lean). |
+
+## Set-valued operators and fixed points
+
+- [Set-valued operators](../OptimizationDynamics/Operator/SetValued.lean) define
+  monotonicity and maximality by graph inclusion. [Minty's theorem](../OptimizationDynamics/Operator/Minty.lean)
+  proves that for a monotone graph on a real Hilbert space, maximality is equivalent to
+  surjectivity of `Id + γ A` at a positive parameter. The
+  [resolvent](../OptimizationDynamics/Operator/Resolvent.lean) is the inverse relation.
+  Its fibers are singletons where defined. The module proves firm nonexpansiveness,
+  the zero–fixed-point identity, reconstruction of a maximal graph from a firmly
+  nonexpansive map, the Yosida Lipschitz bound, and the strong-monotonicity contraction.
+- The [normal cone](../OptimizationDynamics/Operator/NormalCone.lean) has the metric
+  projection as its resolvent. A Stampacchia VI is a zero of the sum of its field and
+  this normal cone. [Convex subdifferentials](../OptimizationDynamics/Prox/Convex.lean)
+  use the effective domain of an extended-real function, with proximal minimizers
+  given by its resolvent. [Existence](../OptimizationDynamics/Prox/Existence.lean) proves
+  attainment for a proper closed convex function in Hilbert space and maximality of its
+  subdifferential. The [Moreau envelope](../OptimizationDynamics/Prox/MoreauEnvelope.lean)
+  has gradient equal to the Yosida approximation.
+- [Fejér monotonicity](../OptimizationDynamics/Dynamics/FixedPoint/Fejer.lean) and
+  [demiclosedness](../OptimizationDynamics/Dynamics/FixedPoint/Demiclosed.lean) give the
+  weak convergence criterion used by the
+  [Krasnosel'skiĭ–Mann theorem](../OptimizationDynamics/Convergence/FixedPoint/KrasnoselskiiMann.lean)
+  and the Picard iteration of averaged maps. The
+  [Halpern theorem](../OptimizationDynamics/Convergence/FixedPoint/Halpern.lean) gives
+  norm convergence to the fixed point nearest the anchor when the weights vanish, their
+  sum diverges, and their successive differences are absolutely summable.
+- [Proximal point](../OptimizationDynamics/Convergence/ProximalPoint/Basic.lean) converges
+  weakly for exact variable steps bounded below by a positive constant. The
+  [implicit Euler bridge](../OptimizationDynamics/Dynamics/ProximalPoint.lean) gives the
+  resolvent equation for each step. For constant steps and strong monotonicity, the
+  distance bound uses the factor `1 / (1 + γ μ)` per iteration.
+
+## Optimization, splitting, and flows
+
+- [Smooth convex gradients](../OptimizationDynamics/Operator/SmoothGradient.lean) satisfy
+  the descent lemma on a convex set and the global Baillon–Haddad cocoercivity
+  inequality. [Proximal gradient](../OptimizationDynamics/Convergence/ProximalGradient/Basic.lean)
+  has the usual `O(1/n)` objective bound against a feasible comparator. The identity
+  backward map recovers gradient descent. The
+  [FISTA theorem](../OptimizationDynamics/Convergence/ProximalGradient/FISTA.lean) uses
+  the square-root acceleration weights of Beck–Teboulle and gives the `O(1/n²)`
+  objective gap at the accepted proximal iterates. For strong convexity of the
+  composite objective, [geometric rates](../OptimizationDynamics/Convergence/ProximalGradient/Strong.lean)
+  cover proximal gradient and periodically restarted FISTA. When the smooth term is strongly
+  convex, [direct acceleration](../OptimizationDynamics/Convergence/ProximalGradient/AcceleratedStrong.lean)
+  gives the factor `1 − √(γ μ)` per proximal evaluation. For nonsmooth minimization,
+  the [subgradient theorem](../OptimizationDynamics/Convergence/Subgradient/Basic.lean) gives
+  the best-iterate bound `R G / √T` at the horizon-tuned constant step. The
+  [absolute-value example](../OptimizationDynamicsExamples/AbsoluteValue.lean) computes an
+  exact rational trajectory and applies the real-valued theorem to it.
+- [Projected gradient](../OptimizationDynamics/Convergence/ProjectedGradient.lean)
+  gives existence, uniqueness, a geometric distance bound, and a natural-residual
+  error bound for strongly monotone Lipschitz VIs on nonempty closed convex
+  Hilbert-space sets. The [VI foundations](../OptimizationDynamics/VI) also include
+  Minty equivalence and zero characterizations of gaps and residuals under their
+  respective hypotheses. Hemicontinuity and pairwise pseudomonotonicity give a
+  closed convex solution set on a closed convex feasible set. Through orthant
+  complementarity, the primal–dual Lagrangian VI is exactly the KKT system.
+  [Pseudomonotone VI](../OptimizationDynamics/VI/Pseudomonotone.lean) ·
+  [KKT multiplier existence](../OptimizationDynamics/VI/KKT/Existence.lean) ·
+  [Worked constrained quadratic](../OptimizationDynamicsTest/KKT.lean)
+- [Forward–backward](../OptimizationDynamics/Convergence/Splitting/ForwardBackward.lean)
+  converges weakly for a cocoercive field and `0 < γ < 2β`.
+  [Douglas–Rachford](../OptimizationDynamics/Convergence/Splitting/DouglasRachford.lean)
+  gives weak convergence of the auxiliary iterates, and the first resolvent of their
+  limit solves the inclusion. [Tseng's method](../OptimizationDynamics/Convergence/Splitting/ForwardBackwardForward.lean)
+  converges weakly for a monotone Lipschitz field with `γ L < 1` and has a vanishing
+  forward–backward residual. [Davis–Yin splitting](../OptimizationDynamics/Convergence/Splitting/DavisYin.lean)
+  has weak convergence of the auxiliary iterates by averagedness. Its second
+  resolvent maps the limit to a solution of the sum inclusion. The
+  [splitting maps](../OptimizationDynamics/Dynamics/Splitting/Basic.lean) include its
+  reductions to forward–backward and Douglas–Rachford.
+- [Chambolle–Pock](../OptimizationDynamics/Dynamics/PDHG.lean) connects a bilinearly coupled
+  saddle point to its two subdifferential conditions. Its
+  [ergodic theorem](../OptimizationDynamics/Convergence/PDHG/Ergodic.lean) bounds the
+  saddle gap against each feasible comparator by the initial weighted squared distance
+  divided by the number of proximal iterates, with `τ σ ‖K‖² < 1`.
+- [Gradient flow](../OptimizationDynamics/Convergence/GradientFlow/Basic.lean) has exact
+  objective dissipation, a convex objective bound `‖x(0) − u‖² / (2t)`, and exponential
+  decay of squared distance under strong monotonicity. These are estimates for
+  solutions of the flow equation on the nonnegative time axis. Existing
+  [mirror flow](../OptimizationDynamics/Dynamics/MirrorFlow/Basic.lean) and
+  [discrete Lyapunov](../OptimizationDynamics/Dynamics/Lyapunov) modules give
+  corresponding energy identities and descent criteria.
+
+## Stochastic approximation, online learning, and games
+
+- The [Robbins–Monro recursion](../OptimizationDynamics/Dynamics/StochasticApproximation.lean)
+  and its [almost-sure convergence theorem](../OptimizationDynamics/Convergence/StochasticApproximation/RobbinsMonro.lean)
+  use one-point coercivity, conditionally centered oracle noise with a conditional
+  second-moment bound, and the classical stepsize conditions. The proof uses
+  [Robbins–Siegmund](../OptimizationDynamics/ForMathlib/Probability/Martingale/RobbinsSiegmund.lean).
+- [Finite potential games](../OptimizationDynamics/Game/Potential.lean) have the
+  unilateral improvement characterization. Every
+  [strict better-response path](../OptimizationDynamics/Convergence/Game/BetterResponse.lean)
+  on a finite profile set that can stop only at Nash is eventually stationary at a
+  Nash profile. The [correlation and regret bridges](../OptimizationDynamics/Game/CorrelatedEquilibrium.lean)
+  treat external regret for coarse correlation and swap regret for correlation.
+- [Hedge](../OptimizationDynamics/Convergence/OnlineLearning/Hedge.lean) uses exponential
+  weights on the finite simplex. For losses in `[0,1]`, its external regret is bounded by
+  `log(number of experts) / η + η N / 2` against each fixed expert.
+- [Popov and optimistic gradient](../OptimizationDynamics/Dynamics/Popov.lean) are related
+  by an exact change of state for equal steps. The
+  [bilinear example](../OptimizationDynamics/Convergence/Game/BilinearRotation.lean)
+  gives exact squared-distance growth for simultaneous gradient descent–ascent and
+  geometric decay for extragradient at admissible steps. The
+  [Euclidean Mirror-Prox identity](../OptimizationDynamics/Dynamics/MirrorProx/Extragradient.lean)
+  places projected extragradient in the Mirror-Prox family.
+
+## Interfaces between theories
+
+- For linear losses, mirror descent and FTRL produce the same trajectory when the prox
+  gradient and the accumulated score agree on feasible directions. The optimistic
+  two-sequence updates satisfy the corresponding identity with predictable losses.
+  On the finite simplex, entropy gives the log-partition conjugate, relative entropy
+  as Fenchel coupling, and the same trajectory as Hedge.
+  [FTRL and dual averaging](../OptimizationDynamics/Dynamics/OnlineLearning/FTRL.lean) ·
+  [Entropy and Hedge](../OptimizationDynamics/Dynamics/OnlineLearning/Entropy.lean)
+- Rosen's diagonal strict concavity is strict monotonicity of the positively weighted loss
+  operator and implies Nash uniqueness. A stable population game's loss field is monotone.
+  Its Nash equilibria satisfy the Minty VI, and the entropy mirror flow produces the
+  replicator equation with nonincreasing relative entropy from a Minty solution.
+  In weighted finite harmonic games the corresponding aggregate relative entropy is
+  conserved along continuous-time entropic reinforcement.
+  [Rosen](../OptimizationDynamics/Game/Rosen.lean) ·
+  [Stable population games](../OptimizationDynamics/Game/PopulationDynamics.lean) ·
+  [Harmonic conservation](../OptimizationDynamics/Game/Hodge/HarmonicFlow.lean)
+- From a dual-consistent initialization, the ADMM shadow iterates equal
+  Douglas–Rachford iterates on the two conjugate dual subdifferentials when their
+  resolvents are supplied. The staggered Chambolle–Pock state satisfies the
+  preconditioned proximal-point inclusions. With strong convexity on both blocks
+  and a strict product stepsize restriction, its metric energy decreases geometrically.
+  [ADMM](../OptimizationDynamics/Dynamics/Splitting/ADMM.lean) ·
+  [Preconditioned PDHG](../OptimizationDynamics/Dynamics/PDHGPreconditioned.lean) ·
+  [Geometric PDHG bound](../OptimizationDynamics/Convergence/PDHG/Linear.lean)
+- Stochastic mirror descent with the unconstrained quadratic regularizer is the
+  Robbins–Monro recursion for the Riesz representative of the mean field. Its
+  averaged convex objective bound follows from conditional centering. Inverse-linear
+  steps give a reciprocal expected squared-distance bound under strong coercivity
+  and bounded oracle second moments. The
+  high-probability mirror-descent and Mirror-Prox bounds use a deterministic budget
+  for the quadratic errors and a conditional sub-Gaussian bound on the actual
+  scalar noise pairing. The ODE tracking theorem uses the oscillation of the
+  accumulated noise and the mesh lag on each finite time window.
+  [Euclidean specialization](../OptimizationDynamics/Dynamics/MirrorDescent/Stochastic.lean) ·
+  [SGD distance rate](../OptimizationDynamics/Convergence/StochasticApproximation/Gradient.lean) ·
+  [Expected mirror descent](../OptimizationDynamics/Convergence/MirrorDescent/Expected.lean) ·
+  [Mirror-descent tail](../OptimizationDynamics/Convergence/MirrorDescent/HighProbability.lean) ·
+  [Mirror-Prox tail](../OptimizationDynamics/Convergence/MirrorProx/Stochastic/HighProbability.lean) ·
+  [ODE tracking](../OptimizationDynamics/Convergence/StochasticApproximation/ODETracking.lean)
+- Classical monotone inclusion trajectories satisfy contraction and uniqueness.
+  A supplied family of global trajectories has the semigroup law. For differentiable
+  convex objectives these inclusions are gradient flows. The semi-implicit Euler
+  discretization of the inertial equation recovers the heavy-ball update, and the
+  accelerated ODE has a cubic momentum equation and an inverse-square objective bound.
+  [Monotone inclusions](../OptimizationDynamics/Dynamics/MonotoneFlow.lean) ·
+  [Inertial systems](../OptimizationDynamics/Dynamics/Inertial.lean) ·
+  [Accelerated ODE](../OptimizationDynamics/Convergence/Inertial/Accelerated.lean)
+- Projected Popov agrees with optimistic mirror descent using the previous oracle
+  evaluation as the prediction and Euclidean prox steps. The bilinear OGDA
+  theorem uses paired orthonormal singular bases and matching initial iterates.
+  Zero modes retain their initial coordinates. Each excited positive singular
+  mode converges precisely when `3(ησᵢ)² < 1`.
+  [Past mirror-prox](../OptimizationDynamics/Dynamics/OnlineLearning/PastMirrorProx.lean) ·
+  [Bilinear modes](../OptimizationDynamics/Convergence/Game/BilinearModes.lean)
+
+## Stability and convergence of iterates
+
+- Summable additive errors preserve weak convergence for averaged fixed-point iteration.
+  The Douglas–Rachford and Davis–Yin auxiliary iterates and both resolvent shadows converge
+  weakly under this error model. In Davis–Yin the forward evaluation converges in norm.
+  [Inexact averaged iteration](../OptimizationDynamics/Convergence/FixedPoint/InexactPicard.lean) ·
+  [Splitting shadows](../OptimizationDynamics/Convergence/Splitting/Shadows.lean)
+- Variable-step PDHG implements Chambolle–Pock's accelerated schedule for one strongly convex
+  primal block. The last primal iterate has an explicit inverse-square squared-distance bound.
+  [Variable-step PDHG](../OptimizationDynamics/Dynamics/PDHGAccelerated.lean) ·
+  [Accelerated PDHG](../OptimizationDynamics/Convergence/PDHG/Accelerated.lean)
+- For any maximal-monotone graph on a Hilbert space, implicit Euler converges in norm
+  for initial states in the closure of the graph domain. The limit is a strongly continuous
+  contraction semigroup, is independent of the vanishing mesh at a fixed elapsed time, and
+  agrees with classical trajectories with continuous velocity. Its graph-tested
+  integral inequality characterizes the trajectory for each initial point in the
+  closure of the domain. From a domain point, trajectories are locally absolutely
+  continuous. In finite dimensions the inclusion holds almost everywhere.
+  [Exponential formula](../OptimizationDynamics/Dynamics/MonotoneFlow/ImplicitEuler.lean) ·
+  [Integral and strong solutions](../OptimizationDynamics/Dynamics/MonotoneFlow/Integral.lean)
+- In compatible anchored metric spaces, the discrete EVI gives unique proximal steps for
+  bounded-below energies with closed epigraph and a strongly convex proximal objective.
+  For nonnegatively curved energies with finite initial descending slope, the
+  minimizing-movement limit satisfies the integrated EVI. Two continuous EVI
+  trajectories with continuous energy contract by `exp(-κ(t-s))` in distance.
+  [Discrete EVI and attainment](../OptimizationDynamics/Dynamics/MinimizingMovement/Basic.lean) ·
+  [Mesh convergence](../OptimizationDynamics/Dynamics/MinimizingMovement/Limit.lean) ·
+  [Continuous EVI contraction](../OptimizationDynamics/Dynamics/MinimizingMovement/EVI.lean)
+- Optimistic mirror descent uses the same two-call Bregman inequality as Mirror-Prox. With
+  the preceding loss as the prediction, regret depends on the squared dual-norm variation.
+  Stochastic mirror descent with an affine second-moment bound in the expected objective gap
+  has an inverse-horizon term and an explicit noise term for its averaged iterate.
+  [Optimistic regret](../OptimizationDynamics/Convergence/OnlineLearning/Optimistic.lean) ·
+  [Weak-growth stochastic mirror descent](../OptimizationDynamics/Convergence/MirrorDescent/Expected.lean)
+- Finite-population entropy mirror flow, hence the induced replicator trajectory, converges
+  to a global strict Minty solution for continuous payoffs, including a solution on the
+  simplex boundary.
+  [Strict Minty replicator convergence](../OptimizationDynamics/Convergence/Game/Replicator.lean)
+- [LaSalle's principle](../OptimizationDynamics/Dynamics/Lyapunov/Invariant.lean) places the
+  omega-limit set of a trajectory in a compact forward-invariant set inside its largest
+  invariant zero-dissipation subset. The same module gives relative Lyapunov stability.
+  [Perturbed iterations](../OptimizationDynamics/Dynamics/LimitSet.lean) have an invariant
+  omega-limit set under compact containment and a vanishing one-step defect.
+- Bounded perturbed solutions of finite-dimensional Marchaud inclusions converge along late
+  translates to entire solutions in the omega-limit set. The resulting limit set is internally
+  chain transitive. In a finite zero-sum matrix game this closes the passage from continuous
+  exponential gap decay to convergence of the discrete empirical saddle gap.
+  [Perturbed solutions and entire limits](../OptimizationDynamics/Dynamics/StochasticApproximation/Limit.lean) ·
+  [Internal chain transitivity](../OptimizationDynamics/Dynamics/StochasticApproximation/ChainTransitive.lean) ·
+  [Robinson's fictitious-play theorem](../OptimizationDynamics/Convergence/Game/MatrixFictitiousPlay.lean)
+
+## Remaining literature coverage
+
+| Area | Statements still to formalize |
+|---|---|
+| Monotone operators and fixed points | Variable-step inexact proximal point and perturbed Krasnosel'skiĭ–Mann convergence. |
+| Convex optimization | Direct acceleration under curvature of the composite when the smooth term may have zero curvature. |
+| Operator splitting | Relative-error resolvent evaluations and inexact forward–backward and forward–backward–forward variants. |
+| Variational inequalities | General compact-convex VI existence and further constraint qualifications for KKT beyond convex Slater. |
+| Primal–dual methods | Acceleration on the dual side, adaptive steps, and broader linear-rate regimes. |
+| Flows | Almost-everywhere strong solutions in infinite-dimensional Hilbert spaces, and EVI construction from infinite initial slope or for negative curvature. |
+| Acceleration | Existence at the singular initial time and mesh convergence under the full original regularity hypotheses. |
+| Dynamical systems | Spectral stability and quantitative robustness of invariant sets. |
+| Stochastic approximation | High-probability bounds under weaker oracle assumptions and boundedness criteria for specific set-valued stochastic recursions. |
+| Online learning | Optimistic FTRL with variation-dependent regret and further nonlinear regularizer examples. |
+| Game dynamics | Poincaré recurrence for harmonic game dynamics and arbitrary-game best-response solution existence. |
+| Cycling and optimism | Sharper constrained Popov estimates, rectangular singular decompositions and spectral rates, and further cycling examples. |
+
+## Optimistic methods, games, and related dynamics
+
+| Area | Machine-checked coverage | Remaining literature coverage |
+|---|---|---|
+| Optimistic methods | [Projected Popov](../OptimizationDynamics/Convergence/Popov/Projected.lean) gives norm convergence of both anchors and queries for a closed feasible set in a proper Hilbert space, a monotone Lipschitz field, a VI solution, and a constant step with `η L ≤ 1/8`. Strong monotonicity gives an explicit geometric energy bound. [Bilinear OGDA](../OptimizationDynamics/Convergence/Game/OptimisticRotation.lean) converges from matched nonzero initial conditions on the unit rotation mode exactly when `0 < η < 1/√3`, including the failure at equality. | Sharp constants and rates for the broader constrained literature, rectangular matrix cases, and stochastic variants. |
+| Best response and fictitious play | [Best response](../OptimizationDynamics/Game/BestResponse.lean) characterizes mixed responses by their pure support. [Fictitious play](../OptimizationDynamics/Dynamics/FictitiousPlay.lean) includes the empirical recursion and the classical pointwise best-response inclusion. [Convergent empirical marginals](../OptimizationDynamics/Convergence/Game/FictitiousPlay.lean) have a Nash limit. For [finite exact-potential games](../OptimizationDynamics/Convergence/Game/PotentialFictitiousPlay.lean), every empirical cluster point is a Nash equilibrium. Along [absolutely continuous zero-sum best-response solutions](../OptimizationDynamics/Convergence/Game/ZeroSumBestResponse.lean), the saddle gap equals its initial value times `exp(-t)`. [Discrete matrix fictitious play](../OptimizationDynamics/Convergence/Game/MatrixFictitiousPlay.lean) drives the saddle gap to zero for simultaneous pure best responses with arbitrary ties. | Quantitative discrete rates and general continuous best-response solution existence. |
+| Regularized games | [Logit](../OptimizationDynamics/Game/Logit.lean) proves Gibbs optimality, QRE–Nash equivalence, the regularized VI on positive profiles, and uniqueness under monotonicity. [Simultaneous logit iteration](../OptimizationDynamics/Convergence/Game/Logit.lean) gives existence and convergence when each temperature-scaled loss vector has a common Lipschitz constant below `1/2` on the feasible profiles. | Unconditional finite-game QRE existence and general smooth best-response flow convergence. |
+| Control and certificates | [Feedback plants](../OptimizationDynamics/Dynamics/Feedback.lean) give the gradient, heavy-ball, and Nesterov update formulas. [Quadratic certificates](../OptimizationDynamics/Convergence/Feedback/Quadratic.lean) give geometric energy estimates and a weighted additive disturbance bound from a pointwise supply condition and a supplied quadratic inequality. | Dynamic IQC filters, spectral-radius stability, and explicit algorithm-specific certificates. |
+| Interpolation and PEP | [Smooth convex interpolation](../OptimizationDynamics/Complexity/Interpolation/Smooth.lean) and [smooth strongly convex interpolation](../OptimizationDynamics/Complexity/Interpolation/StronglyConvex.lean) prove necessity and sufficiency for finite value-and-gradient data in a Hilbert space. The [smooth objective certificate](../OptimizationDynamics/Convergence/GradientDescent/Performance.lean) gives the exact `L R²/(4n+2)` bound at step `1/L`. At step `2/(L+μ)`, the [strongly convex distance certificate](../OptimizationDynamics/Convergence/GradientDescent/OptimalStep.lean) gives the sharp factor `((L−μ)/(L+μ))ⁿ`, attained by a one-dimensional quadratic. | Realization and rank constraints for arbitrary Gram variables, and sharp estimates for additional step sizes and methods. |
+| First-order lower bounds | [Linear-span trajectories](../OptimizationDynamics/Oracle/LinearSpan.lean) have an information-propagation lemma. The [quadratic chain](../OptimizationDynamics/LowerBound/QuadraticChain.lean) is convex, has a checked coordinate derivative, and has a checked normalized bound `L R²/(8(n+1)²)` for every origin-started linear-span trajectory on a common smooth convex quadratic in dimension `n+1`. Its gradient is `L`-Lipschitz in the Euclidean norm and its minimizer has norm `R`. The [one-query lower bound](../OptimizationDynamics/LowerBound/OneQuery.lean) applies to any deterministic output rule on the smooth strongly convex class. | Multi-query unrestricted resisting oracles and lower bounds for nonsmooth and VI oracle classes. |
+| Nonconvex gradient methods | [Gradient descent](../OptimizationDynamics/Convergence/GradientDescent/Nonconvex.lean) gives square summability, a best-iterate `O(1/T)` squared-gradient bound, critical cluster points, and the PL objective factor `(1 − η μ)ⁿ`. The [flow](../OptimizationDynamics/Convergence/GradientFlow/Basic.lean) has objective factor `exp(−2 μ t)` under PL. | Flow existence, global dynamical convergence under further nonconvex assumptions, and stationarity lower bounds. |
+| Kurdyka–Łojasiewicz | The [finite-length theorem](../OptimizationDynamics/Convergence/Descent/KurdykaLojasiewicz.lean) gives summable step lengths and a Cauchy trajectory from sufficient decrease, relative error, and a uniform KL inequality along the tail. | Deriving the uniform inequality from compact cluster sets, criticality for limiting subgradients, exponent rates, and proximal or alternating specializations. |
+| Strict saddles | The [gradient map](../OptimizationDynamics/Dynamics/GradientDescent.lean) has critical fixed points for nonzero steps, derivative `I − η D`, and expansion of negative-Hessian eigendirections at positive steps. | Stable-manifold theory, nonlinear instability, and almost-sure avoidance. |
+| Riemannian optimization | [Tangent-bundle gradients and retractions](../OptimizationDynamics/Geometry/Manifold/Gradient.lean) give uniqueness, the critical-point test, and the first-order pullback identity. The [retraction gradient bound](../OptimizationDynamics/Convergence/RiemannianGradient/Basic.lean) gives an `O(1/T)` best-iterate squared gradient bound. [Convex comparison segments](../OptimizationDynamics/Convergence/RiemannianGradient/Convex.lean) give an `O(1/n)` last-iterate objective bound when these segments reach a minimizer with uniformly bounded tangent length. The geodesic case takes exponential segments. | Construction of the exponential map, curvature comparison, gradient flow, and vector transport. |
+| Information geometry and evolutionary dynamics | [Categorical Fisher geometry](../OptimizationDynamics/Geometry/Simplex/Fisher.lean) identifies replicator as the unique Fisher gradient on the zero-mass tangent space, gives the score variance identity, and differentiates the softmax of a score path to recover the replicator ODE. | General coordinate invariance and Fisher metrics, simplex invariance from ODE hypotheses, potential-game Lyapunov convergence and other evolutionary families. |
+| Wasserstein minimizing movements | [Quadratic transport cost](../OptimizationDynamics/ForMathlib/Probability/Wasserstein/Two.lean) reuses the coupling API and is finite for probabilities with finite second moments. [JKO](../OptimizationDynamics/Dynamics/OptimalTransport/JKO.lean) gives a variational step for a supplied finite energy, exact energy decrease, and a constant-step summed-cost bound. | Extended free-energy domains, minimizer existence, the metric gluing theory, continuum limits, and Fokker–Planck identification. |
+| Langevin | [Synchronous ULA](../OptimizationDynamics/Convergence/Langevin/Synchronous.lean) couples two Euler recursions with the same increments and bounds their squared separation by `(1 − 2hμ + h²L²)ⁿ` times the initial separation. The [Euler scheme](../OptimizationDynamics/Dynamics/Langevin.lean) recovers gradient descent when the increments vanish. | Gaussian sampling models, invariant measures, the SDE, and discretization bias. |
+| Bandits | [EXP3](../OptimizationDynamics/Convergence/OnlineLearning/Exp3.lean) proves the expected regret bound `log(K)/η + η T K/2` through the actual history-indexed finite sampling tree for nonanticipating losses in `[0,1]`. | High-probability adversarial regret, stochastic-bandit UCB, and Thompson sampling. |
+| Distributed consensus | [Consensus](../OptimizationDynamics/Convergence/Consensus/Geometric.lean) gives arithmetic-average conservation for doubly stochastic matrices and a supremum-norm factor `(1 − Kδ)ⁿ` when every entry is at least `δ`. | Time-varying mixing conditions, gradient tracking, and decentralized optimization. |
+| Newton | [Newton iteration](../OptimizationDynamics/Convergence/Newton/Local.lean) for an equation with an invertible Lipschitz derivative and a uniform inverse bound has an invariant closed ball and a scaled error bound with exponent `2ⁿ`. | Damped globalization, Newton flow, and self-concordant, primal–dual, and cubic-regularization methods. |

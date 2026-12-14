@@ -1,0 +1,143 @@
+[project]
+title = "Optimization Dynamics"
+description = "Machine-checked convergence theory for optimization, variational inequalities, and learning in games, formalized in Lean 4."
+version = "0.1.0"
+repository = "phierhager/OptimizationDynamics"
+lean = "v4.34.1"
+license = "Apache-2.0"
+
+[[topics]]
+id = "dynamics"
+group = "core-theory"
+title = "Iterative methods"
+summary = "Mirror descent takes one Bregman prox step per round. Mirror-Prox uses two steps from the same center, with the second oracle evaluation at the predictor. The Euclidean specialization recovers projected extragradient."
+declarations = ["OptimizationDynamics.mirrorDescentOn", "OptimizationDynamics.mirrorProxOn", "OptimizationDynamics.mirrorProx_euclidean", "OptimizationDynamics.extragradientPlus"]
+
+[[topics]]
+id = "operators"
+group = "core-theory"
+title = "Variational inequalities"
+summary = "The VI and Minty solution sets agree on a convex set for monotone, hemicontinuous operators. The natural residual measures violation of a projected optimality condition."
+declarations = ["OptimizationDynamics.IsMonotoneOn", "OptimizationDynamics.VI.isVISolution_iff_isMintySolution", "OptimizationDynamics.VI.naturalResidual_eq_zero_iff"]
+
+[[topics]]
+id = "monotone-inclusions"
+group = "core-theory"
+title = "Monotone inclusions and fixed points"
+summary = "Minty surjectivity makes the resolvent of a maximal monotone graph a firmly nonexpansive map. This connects proximal minimizers and monotone inclusions to fixed-point iterations and operator splitting."
+declarations = ["OptimizationDynamics.SetValuedOperator.isMaximallyMonotone_iff_iUnion_idAdd_eq_univ", "OptimizationDynamics.Prox.hasGradientAt_moreauEnvelope", "OptimizationDynamics.proximalPoint_weak_convergence", "OptimizationDynamics.halpern_strong_convergence"]
+
+[[topics]]
+id = "geometry"
+group = "core-theory"
+title = "Geometry and proximal methods"
+summary = "Bregman divergences adapt proximal updates to a feasible set. The library treats the existence of proximal minimizers and recovers metric projections in Euclidean geometry."
+declarations = ["OptimizationDynamics.BregmanRegularizerOn", "OptimizationDynamics.BregmanRegularizer.hasProxMinimizersOn_of_isCompact", "OptimizationDynamics.ProxOracleOn"]
+
+[[topics]]
+id = "convergence"
+group = "core-theory"
+title = "Convergence rates"
+summary = "Mirror descent gives a best-iterate objective bound for bounded subgradients and a last-iterate rate under relative smoothness. Mirror-Prox controls the ergodic Minty gap and converges in norm on compact monotone problems under the stated step bounds."
+declarations = ["OptimizationDynamics.mirrorDescent_subgradient_rate", "OptimizationDynamics.mirrorDescent_objective_gap_le_of_relative_smooth", "OptimizationDynamics.mirrorProx_ergodic_minty_gap_le_const_step", "OptimizationDynamics.mirrorProx_last_iterate_convergence_of_compact", "OptimizationDynamics.mirrorProxOn_last_iterate_bregman_rate_of_strong_minty"]
+
+[[topics]]
+id = "convex-optimization"
+group = "core-theory"
+title = "Convex optimization and saddle problems"
+summary = "Proximal gradient and FISTA give last-iterate objective bounds for composite problems. Chambolle–Pock controls the ergodic primal–dual gap, and convex gradient flow gives an objective bound in continuous time."
+declarations = ["OptimizationDynamics.proximalGradient_objective_gap_le", "OptimizationDynamics.fista_objective_gap_le", "OptimizationDynamics.chambollePock_ergodic_saddle_gap_le", "OptimizationDynamics.IsGradientFlow.objective_gap_le_inv_time"]
+
+[[topics]]
+id = "probability"
+group = "core-theory"
+title = "Stochastic dynamics"
+summary = "The stochastic Mirror-Prox bound controls the expected Minty gap. Robbins–Monro converges almost surely to a coercive root under conditional moment and stepsize hypotheses. Stochastic mirror descent has an almost-sure convergence result at a strict Minty solution."
+declarations = ["OptimizationDynamics.IsStochasticMirrorProxOn.expected_ergodic_gap_le_const_step", "OptimizationDynamics.robbinsMonro_almost_sure_convergence", "OptimizationDynamics.stochasticMirrorDescent_almost_sure_convergence_of_strict_minty"]
+
+[[topics]]
+id = "games"
+group = "applications"
+title = "Games and equilibrium"
+summary = "Variational inequalities characterize Nash equilibria of convex games. For finite games, mixed strategies give product distributions, swap regret is tied to correlation, and zero-sum games admit saddle points."
+declarations = ["OptimizationDynamics.Game.isNashEquilibrium_iff_isVISolution", "OptimizationDynamics.Game.isApproxCorrelatedEquilibrium_averageDistribution_iff", "OptimizationDynamics.Game.exists_isSaddlePointOn_matrix"]
+
+[[topics]]
+id = "bayesian-games"
+group = "applications"
+title = "Bayesian games"
+summary = "Belief kernels formalize interim best responses. Regular conditional distributions connect common priors to Bayesian equilibria, whose stability can be studied under changes in beliefs."
+declarations = ["OptimizationDynamics.SubjectiveBayesianGame.IsBayesNashEquilibrium", "OptimizationDynamics.isConsistentWithPrior_commonPriorBelief", "OptimizationDynamics.SubjectiveBayesianGame.upperHemicontinuous_bayesNashCorrespondence"]
+
+[[topics]]
+id = "learning-dynamics"
+group = "applications"
+title = "Learning dynamics"
+summary = "Discrete Lyapunov recursions control dissipation at Minty solutions. Continuous mirror flow has an exact derivative formula for the Fenchel coupling."
+declarations = ["OptimizationDynamics.dissipation_tendsto_zero", "OptimizationDynamics.IsMirrorFlow.fenchelCoupling_lyapunovIdentity"]
+
+[[topics]]
+id = "probability-tools"
+group = "supporting-mathematics"
+title = "Probability and concentration"
+summary = "Conditional expectation isolates fresh samples. Hoeffding bounds apply to independent bounded observations with different ranges."
+declarations = ["OptimizationDynamics.condExp_freshPath_frestrictLe_eval_succ", "ProbabilityTheory.hoeffding_twoSided"]
+
+[[topics]]
+id = "transport"
+group = "supporting-mathematics"
+title = "Optimal transport and quantiles"
+summary = "Quantile sampling recovers the original distribution. On the real line, a quantile coupling attains the Wasserstein-1 distance, which equals the integrated difference of distribution functions."
+declarations = ["ProbabilityTheory.map_quantile_volume", "ProbabilityTheory.vallenderIdentity"]
+
+[[topics]]
+id = "hamilton-jacobi"
+group = "supporting-mathematics"
+title = "Hamilton–Jacobi equations"
+summary = "The Hopf–Lax operator transports initial data by minimizing a convex action. Its semigroup identity composes successive time intervals and preserves spatial Lipschitz bounds."
+declarations = ["OptimizationDynamics.hopfLax_add", "OptimizationDynamics.hopfLax_lipschitzWith"]
+
+[[topics]]
+id = "optimal-stopping"
+group = "supporting-mathematics"
+title = "Threshold stopping"
+summary = "The threshold prophet inequality compares a stopping rule with the expected maximum of independent observations."
+declarations = ["OptimizationDynamics.prophetInequality_halfGuarantee"]
+
+[[topics]]
+id = "for-mathlib"
+group = "supporting-mathematics"
+title = "Upstream candidates for mathlib"
+summary = "General results in ForMathlib include a Helly selection theorem for countable families of monotone functions."
+declarations = ["hellySelection_monotone"]
+
+[people_page]
+introduction = """
+Philip Hierhager maintains Optimization Dynamics. The project grew in part from
+research collaborations with Jan-Sebastian Höhener and Martin Bichler on learning dynamics, games,
+markets, and related applications.
+"""
+contributors_intro = """
+Optimization Dynamics welcomes contributions to formalizations, mathematical infrastructure,
+documentation, and tooling.
+"""
+
+[[people]]
+name = "Philip Hierhager"
+role = "maintainer"
+contribution = "Library architecture, Lean development, optimization, variational inequalities, stochastic methods, and learning dynamics."
+
+[[people]]
+name = "Jan-Sebastian Höhener"
+role = "research-collaborator"
+contribution = "Learning dynamics, game theory, optimization, and economic applications."
+
+[[people]]
+name = "Martin Bichler"
+role = "research-collaborator"
+contribution = "Games, markets, auctions, pricing, and related economic applications."
+
+# Add software contributors explicitly as [[contributors]] with name, github, and contribution.
+# Associate cleared research papers with declarations by BibTeX key and full Lean name.
+# A paper association is separate from the source cited in a theorem's provenance.
+[papers]

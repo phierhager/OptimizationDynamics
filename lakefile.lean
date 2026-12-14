@@ -1,0 +1,63 @@
+/-
+Copyright (c) 2026 Philip Hierhager.
+SPDX-License-Identifier: Apache-2.0
+-/
+
+import Lake
+open Lake DSL
+
+/-!
+# Lake configuration for `OptimizationDynamics`
+
+The option set mirrors mathlib's own (`Mathlib/lakefile.lean`): the mathlib standard linter set is
+enabled for every module, auto-bound implicits are disabled, and warnings are turned into errors in
+CI via `lake build --wfail`.
+-/
+
+/-- Options applied to every module of the library and the test suite. -/
+abbrev libraryLeanOptions : Array LeanOption := #[
+  ⟨`pp.unicode.fun, true⟩,
+  ⟨`autoImplicit, false⟩,
+  ⟨`relaxedAutoImplicit, false⟩,
+  ⟨`maxSynthPendingDepth, .ofNat 3⟩,
+  ⟨`weak.linter.mathlibStandardSet, true⟩,
+  -- The repository checks its SPDX notices and module headers in scripts/check_all.sh.
+  ⟨`weak.linter.style.header, false⟩,
+  ⟨`weak.linter.style.longFile, .ofNat 1500⟩
+]
+
+package OptimizationDynamics where
+  leanOptions := libraryLeanOptions
+  testDriver := "OptimizationDynamicsTest"
+  lintDriver := "batteries/runLinter"
+
+require mathlib from git
+  "https://github.com/leanprover-community/mathlib4.git" @ "v4.34.1"
+
+/-- The core library. -/
+@[default_target]
+lean_lib OptimizationDynamics where
+  leanOptions := libraryLeanOptions
+
+/-- Regression tests: `#guard_msgs` checks pinning the statements of headline results. -/
+lean_lib OptimizationDynamicsTest where
+  globs := #[.submodules `OptimizationDynamicsTest]
+  leanOptions := libraryLeanOptions
+
+/-- Standalone examples using targeted imports. -/
+lean_lib OptimizationDynamicsExamples where
+  globs := #[.submodules `OptimizationDynamicsExamples]
+  leanOptions := libraryLeanOptions
+
+/-- `lake exe audit` fails if any declaration of the library depends on an axiom other than
+`propext`, `Classical.choice` and `Quot.sound` (this catches `sorry` and `native_decide`). -/
+lean_exe audit where
+  srcDir := "scripts"
+  root := `Audit
+  supportInterpreter := true
+
+/-- `lake exe citations` prints every provenance record of the library as JSON. -/
+lean_exe citations where
+  srcDir := "scripts"
+  root := `Citations
+  supportInterpreter := true

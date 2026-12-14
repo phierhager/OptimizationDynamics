@@ -1,0 +1,692 @@
+"""Build the academic site and connect release metadata to doc-gen4 declarations."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import posixpath
+import re
+import shutil
+import sys
+import tempfile
+import tomllib
+from collections import defaultdict
+from functools import partial
+from html import escape, unescape
+from pathlib import Path
+from urllib.parse import quote, unquote, urlencode, urlsplit
+
+from markdown_it import MarkdownIt
+
+from bibtex import Entry, parse
+from build_api import API_OUTPUT
+from check_citations import (
+    Classification,
+    Export,
+    LiteratureNames,
+    Record,
+    algorithm_family,
+    classification_label,
+    load_export,
+)
+from check_imports import CORE, scan_imports
+from lean_headers import LEAN_HEADER
+from public_snapshot import RECEIPT, digest, verify_receipt
+
+ROOT = Path(__file__).resolve().parent.parent
+NAV = (
+    ("index.html", "Overview"),
+    ("mathematics.html", "Mathematics"),
+    ("results.html", "Results"),
+    ("sources.html", "Papers & sources"),
+    ("documentation.html", "Documentation"),
+    ("citation.html", "Citation"),
+    ("people.html", "People"),
+)
+TOPIC_GROUPS = {
+    "core-theory": "Core theory",
+    "applications": "Applications",
+    "supporting-mathematics": "Supporting mathematics",
+}
+DECL_TAG = re.compile(r'<div class="decl(?: sorried)?" id="([^"]+)">')
+HTML_LINK = re.compile(r'href="([^"]+)"')
+HTML_ID = re.compile(r'\sid="([^"]+)"')
+ASSET_SUFFIXES = {".bib", ".bmp", ".css", ".gif", ".html", ".ico", ".js", ".json", ".png", ".svg"}
+MARKDOWN = MarkdownIt("commonmark", {"html": False}).enable("table")
+
+
+def href(path: str, label: str) -> str:
+    """Render a link with an escaped target and label."""
+    return f'<a href="{escape(path, quote=True)}">{escape(label)}</a>'
+
+
+def anchor(name: str) -> str:
+    """Stable HTML fragment for a Lean declaration or bibliography key."""
+    return quote(name, safe=".")
+
+
+def list_of(items: list[str]) -> str:
+    """Wrap rendered items in a list."""
+    return "<ul>" + "".join(f"<li>{item}</li>" for item in items) + "</ul>"
+
+
+def page(project: str, description: str, path: str, title: str, body: str) -> str:
+    """Render the common academic site layout."""
+    navigation = "".join(
+        f'<a href="{target}"'
+        + (' aria-current="page"' if path == target else "")
+        + f">{escape(label)}</a>"
+        for target, label in NAV
+    )
+    return (
+        '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        f'<meta name="description" content="{escape(description, quote=True)}">'
+        f"<title>{escape(title)} · {escape(project)}</title>"
+        '<link rel="stylesheet" href="style.css"></head><body>'
+        '<a class="skip" href="#content">Skip to content</a>'
+        f'<header><div class="shell"><a class="wordmark" href="index.html">{escape(project)}</a>'
+        f'<nav aria-label="Project">{navigation}</nav></div></header>'
+        f'<main class="shell" id="content">{body}</main>'
+        '<footer class="shell"><a href="citation.html">Cite the library</a>'
+        '<a href="people.html#contribute">Contribute</a></footer>'
+        "</body></html>\n"
+    )
+
+
+def api_declarations(api: Path, modules: set[str]) -> dict[str, str]:
+    """Resolve declarations from the actual doc-gen4 pages and check project module coverage."""
+    expected = {module.replace(".", "/") + ".html" for module in modules - {CORE}}
+    project_dir = api / CORE
+    pages = {path.relative_to(api).as_posix() for path in project_dir.rglob("*.html")}
+    if pages != expected:
+        raise ValueError(f"API pages differ from the candidate modules: {pages ^ expected}")
+    declarations: dict[str, str] = {}
+    for path in sorted(pages):
+        for identifier in DECL_TAG.findall((api / path).read_text(encoding="utf-8")):
+            declaration = unescape(identifier)
+            declarations[declaration] = f"api/{path}#{anchor(declaration)}"
+    return declarations
+
+
+def verify_search_index(api: Path, modules: set[str], declarations: dict[str, str]) -> None:
+    """Reject project search entries from outside the documented snapshot."""
+    data = json.loads((api / "declarations/declaration-data.bmp").read_text(encoding="utf-8"))
+    for module in data["modules"]:
+        if (module == CORE or module.startswith(f"{CORE}.")) and module not in modules:
+            raise ValueError(f"Search index includes a module outside the release: {module}")
+    pages = {module.replace(".", "/") + ".html" for module in modules}
+    ids_by_path: dict[str, set[str]] = {}
+    for declaration, metadata in data["declarations"].items():
+        target = urlsplit(metadata["docLink"])
+        path = target.path.removeprefix("./")
+        if not (path.startswith(f"{CORE}/") or path == f"{CORE}.html"):
+            continue
+        if path not in pages or unquote(target.fragment) != declaration:
+            raise ValueError(f"Search index includes an undocumented declaration: {declaration}")
+        if path not in ids_by_path:
+            text = (api / path).read_text(encoding="utf-8") if (api / path).is_file() else ""
+            ids_by_path[path] = {unescape(identifier) for identifier in HTML_ID.findall(text)}
+        if declaration not in ids_by_path[path]:
+            raise ValueError(f"Search index includes an undocumented declaration: {declaration}")
+        declarations[declaration] = f"api/{path}#{anchor(declaration)}"
+
+
+def upstream_links(text: str, page_path: Path, api: Path) -> str:
+    """Point references to upstream modules at the mathlib documentation."""
+    external = {"Mathlib", "Lean", "Init", "Std", "Lake", "Batteries", "Aesop", "Qq"}
+
+    def replace(match: re.Match[str]) -> str:
+        url = urlsplit(unescape(match[1]))
+        if url.scheme or url.netloc or not url.path.endswith(".html"):
+            return match[0]
+        relative = posixpath.normpath((page_path.parent / url.path).as_posix())
+        if relative.split("/")[0].removesuffix(".html") not in external:
+            return match[0]
+        if (api / relative).exists():
+            return match[0]
+        target = f"https://leanprover-community.github.io/mathlib4_docs/{relative}"
+        if url.fragment:
+            target += f"#{url.fragment}"
+        return f'href="{escape(target, quote=True)}"'
+
+    return HTML_LINK.sub(replace, text)
+
+
+def verify_project_links(output: Path, pages: set[str]) -> None:
+    """Verify local navigation and result anchors in the finished site."""
+    identifiers: dict[Path, set[str]] = {}
+    for path in sorted(pages):
+        source = output / path
+        for raw in HTML_LINK.findall(source.read_text(encoding="utf-8")):
+            link = urlsplit(unescape(raw))
+            if link.scheme or link.netloc:
+                continue
+            destination = (source.parent / unquote(link.path)).resolve() if link.path else source
+            if not destination.is_relative_to(output) or not destination.is_file():
+                raise ValueError(f"{path} links to a missing page or file: {raw}")
+            if link.fragment:
+                if destination not in identifiers:
+                    document = destination.read_text(encoding="utf-8")
+                    identifiers[destination] = {
+                        unescape(name) for name in HTML_ID.findall(document)
+                    }
+                if unquote(link.fragment) not in identifiers[destination]:
+                    raise ValueError(f"{path} links to a missing anchor: {raw}")
+
+
+def copy_api(
+    api: Path, output: Path, modules: set[str], results: set[str], *, preview: bool
+) -> None:
+    """Copy the generated web assets and add links back to indexed results."""
+    for source in sorted(api.rglob("*")):
+        if source.is_symlink():
+            raise ValueError(f"Unexpected symlink in API docs: {source.relative_to(api)}")
+        if not source.is_file():
+            continue
+        path = source.relative_to(api)
+        if source.suffix not in ASSET_SUFFIXES:
+            raise ValueError(f"Unexpected file in API docs: {path}")
+        if path.name.startswith("declaration-data-OptimizationDynamics"):
+            module = path.name.removeprefix("declaration-data-").removesuffix(".bmp")
+            if module not in modules:
+                raise ValueError(f"Search data includes a module outside the release: {module}")
+        target = output / "api" / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if path.parts[0] != CORE or path.suffix != ".html":
+            shutil.copyfile(source, target)
+            continue
+        text = source.read_text(encoding="utf-8")
+        if not preview and ('href="file://' in text or 'href="vscode://' in text):
+            raise ValueError(f"Local source links in public API page: {path}")
+        index = posixpath.relpath(
+            "results.html", start=target.parent.relative_to(output).as_posix()
+        )
+
+        def annotate(match: re.Match[str], index: str = index) -> str:
+            name = unescape(match[1])
+            if name not in results:
+                return match[0]
+            link = href(f"{index}#{anchor(name)}", "Result, provenance, and citations")
+            return f'{match[0]}<p class="lig-result-link">{link}</p>'
+
+        text = DECL_TAG.sub(annotate, text)
+        target.write_text(upstream_links(text, path, api), encoding="utf-8")
+
+
+def related_papers(
+    associations: dict[str, list[str]], bib: dict[str, Entry], api: dict[str, str]
+) -> dict[str, list[str]]:
+    """Index explicit public paper associations by declaration."""
+    by_declaration: defaultdict[str, list[str]] = defaultdict(list)
+    for key, names in sorted(associations.items()):
+        if key not in bib or not names or len(set(names)) != len(names):
+            raise ValueError(f"Invalid paper association for {key}")
+        for name in names:
+            if name not in api:
+                raise ValueError(f"Paper {key} references a declaration outside the API: {name}")
+            by_declaration[name].append(key)
+    return dict(by_declaration)
+
+
+def source_url(entry: Entry, locator: str = "") -> str:
+    """Require a public web URL for a rendered citation."""
+    url = entry.link(locator) or ""
+    parsed = urlsplit(url)
+    if parsed.scheme not in {"https", "http"} or not parsed.hostname or parsed.username:
+        raise ValueError(f"Invalid public source URL for {entry.key}")
+    return url
+
+
+def bibliography_credit(entry: Entry) -> str:
+    """Render the bibliography's ordered authors or editors and publication year."""
+    names = entry.fields.get("author") or entry.fields.get("editor", "")
+    year = entry.fields.get("year", "")
+    return escape(" ".join(part for part in (names, f"({year})" if year else "") if part))
+
+
+def render_results(
+    export: Export,
+    api: dict[str, str],
+    bib: dict[str, Entry],
+    papers: dict[str, list[str]],
+    titles: dict[str, str],
+) -> str:
+    """Render a matrix and an accessible list with optional client-side filters."""
+    records = {record.decl: record for record in export.records}
+    classes = {entry.decl: entry for entry in export.classifications}
+    names = sorted(records.keys() | classes.keys() | papers.keys())
+    if len(records) != len(export.records) or len(classes) != len(export.classifications):
+        raise ValueError("Duplicate provenance or convergence records")
+    if missing := set(names) - api.keys():
+        raise ValueError(f"The result index is missing declarations: {sorted(missing)}")
+    if unknown := {r.key for r in export.records if r.kind == "cite"} - bib.keys():
+        raise ValueError(f"Unknown citation keys: {sorted(unknown)}")
+    vocabulary: dict[str, list[str]] = {}
+    for key in ("problem", "algorithm", "mode"):
+        used = {getattr(cls, key) for cls in classes.values()}
+        known = [name for name, _ in export.vocabulary.get(key, [])]
+        if missing := used - set(known):
+            raise ValueError(f"Unknown {key} classifications: {sorted(missing)}")
+        if key == "algorithm":
+            used = {algorithm_family(name) for name in used}
+        vocabulary[key] = [name for name in known if name in used]
+
+    labels = {"problem": "Problem class", "algorithm": "Algorithm", "mode": "Convergence mode"}
+    filters = "".join(
+        f'<label>{label}<select name="{key}"><option value="">All</option>'
+        + "".join(
+            f'<option value="{escape(name)}">{escape(classification_label(name))}</option>'
+            for name in vocabulary[key]
+        )
+        + "</select></label>"
+        for key, label in labels.items()
+    )
+    cells: defaultdict[tuple[str, str], list[Classification]] = defaultdict(list)
+    for classification in classes.values():
+        cells[classification.problem, algorithm_family(classification.algorithm)].append(
+            classification
+        )
+    thead = "".join(
+        f'<th scope="col">{escape(classification_label(name))}</th>'
+        for name in vocabulary["algorithm"]
+    )
+    matrix_rows = []
+    for problem in vocabulary["problem"]:
+        cells_html = []
+        for algorithm in vocabulary["algorithm"]:
+            group = cells[problem, algorithm]
+            if group:
+                label = ", ".join(
+                    map(classification_label, sorted({entry.mode for entry in group}))
+                )
+                query = urlencode({"problem": problem, "algorithm": algorithm})
+                cells_html.append(f"<td>{href(f'results.html?{query}#results-list', label)}</td>")
+            else:
+                cells_html.append('<td aria-label="No formalized results">—</td>')
+        matrix_rows.append(
+            f'<tr><th scope="row">{escape(classification_label(problem))}</th>'
+            f"{''.join(cells_html)}</tr>"
+        )
+    matrix = (
+        '<div class="matrix" tabindex="0" role="region" aria-label="Convergence matrix">'
+        f"<table><caption>Problem class &times; algorithm family</caption><thead><tr>"
+        f'<th scope="col">Problem class</th>{thead}</tr></thead>'
+        f"<tbody>{''.join(matrix_rows)}</tbody></table></div>"
+    )
+    references = "\n\n" + "\n".join(f"[{key}]: sources.html#{anchor(key)}" for key in bib)
+    articles = []
+    for name in names:
+        record = records.get(name)
+        tag = classes.get(name)
+        metadata = (tag.problem, algorithm_family(tag.algorithm), tag.mode) if tag else ("", "", "")
+        attributes = " ".join(
+            f'data-{key}="{escape(value)}"' for key, value in zip(labels, metadata, strict=True)
+        )
+        details = []
+        if record:
+            if record.kind == "cite":
+                entry = bib[record.key]
+                reference = href(f"sources.html#{anchor(record.key)}", entry.short_author())
+                locator = escape(record.locator)
+                if entry.link(record.locator) != entry.link():
+                    locator = href(source_url(entry, record.locator), record.locator)
+                parts = " · ".join(part for part in (locator, escape(record.relation)) if part)
+                details.append(f"<p>Literature: {reference}{' · ' + parts if parts else ''}</p>")
+            else:
+                description = "Original result" if record.kind == "original" else "Standard result"
+                details.append(f"<p>{description}</p>")
+        if keys := papers.get(name):
+            links = []
+            for key in keys:
+                paper = bib[key]
+                link = href(f"sources.html#{anchor(key)}", paper.title())
+                links.append(f"{link} · {bibliography_credit(paper)}")
+            details.append(f"<p>Associated papers</p>{list_of(links)}")
+        fields = (
+            (
+                classification_label(tag.problem),
+                classification_label(tag.algorithm),
+                classification_label(tag.mode),
+                tag.rate,
+            )
+            if tag
+            else ()
+        )
+        classification_text = " · ".join(field for field in fields if field)
+        lean_link = f"<code>{href(api[name], name)}</code>"
+        title = titles.get(name)
+        heading = href(api[name], title) if title else lean_link
+        articles.append(
+            f'<article class="result" id="{escape(name)}" {attributes}>'
+            f"<h3>{heading}</h3>"
+            + (f"<p>{lean_link}</p>" if title else "")
+            + f'<p class="annotation">{escape(classification_text)}</p>'
+            + (MARKDOWN.render(record.summary + references) if record and record.summary else "")
+            + "".join(details)
+            + "</article>"
+        )
+    return (
+        '<h1>Results</h1><p class="intro">Browse the convergence guarantees and follow each '
+        "result to its Lean declaration and mathematical source.</p>"
+        "<p>The Mirror-Prox column includes Euclidean extragradient and its two-step variant "
+        f"EG+. {href('literature.html', 'Literature names and Lean aliases')}</p>"
+        f"{matrix}"
+        '<h2 id="results-list">Formalized results</h2>'
+        '<form id="filters" hidden><label>Search results<input name="search" type="search"></label>'
+        f'{filters}</form><p id="result-count" aria-live="polite">{len(names)} results</p>'
+        + "".join(articles)
+        + '<script src="results.js" defer></script>'
+    )
+
+
+def render_sources(
+    bib: dict[str, Entry], records: dict[str, Record], papers: dict[str, list[str]]
+) -> str:
+    """Render bibliography entries with backlinks to the formalized results."""
+    referred: defaultdict[str, list[str]] = defaultdict(list)
+    for name, record in records.items():
+        if record.kind == "cite":
+            referred[record.key].append(name)
+    articles = [
+        "<h1>Papers &amp; sources</h1>"
+        '<p class="intro">Literature behind the formalized results.</p>'
+    ]
+    if papers:
+        articles.append("<h2>Associated papers</h2>")
+        articles.append(
+            list_of([href(f"#{anchor(key)}", bib[key].title()) for key in sorted(papers)])
+        )
+    for key, entry in sorted(bib.items()):
+        uses = [href(f"results.html#{anchor(name)}", name) for name in sorted(referred[key])]
+        related = [href(f"results.html#{anchor(name)}", name) for name in papers.get(key, [])]
+        articles.append(
+            f'<article class="reference" id="{escape(anchor(key))}">'
+            f"<h2>{href(source_url(entry), entry.title())}</h2>"
+            f"<p>{bibliography_credit(entry)}</p>"
+            + (f"<p>Formal literature citations</p>{list_of(uses)}" if uses else "")
+            + (f"<p>Associated formal results</p>{list_of(related)}" if related else "")
+            + "</article>"
+        )
+    return "".join(articles)
+
+
+def render_people(
+    introduction: str,
+    people: list[dict[str, str]],
+    contributors_intro: str,
+    contributors: list[dict[str, str]],
+) -> str:
+    """Render maintenance, research collaboration, and explicit software credits."""
+    cards_by_role: dict[str, list[str]] = {"maintainer": [], "research-collaborator": []}
+    for person in people:
+        role = person["role"]
+        if role not in cards_by_role:
+            raise ValueError(f"Unknown People page role {role!r} for {person['name']}")
+        cards_by_role[role].append(
+            f"<h3>{escape(person['name'])}</h3><p>{escape(person['contribution'])}</p>"
+        )
+    maintainer_cards = "".join(
+        f'<div class="topic maintainer">{card}</div>' for card in cards_by_role["maintainer"]
+    )
+    collaborator_cards = "".join(
+        f"<li>{card}</li>" for card in cards_by_role["research-collaborator"]
+    )
+    contributor_cards = []
+    for person in contributors:
+        name = escape(person["name"])
+        if github := person.get("github"):
+            if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}", github):
+                raise ValueError(f"Invalid GitHub handle for {person['name']}")
+            name = href(f"https://github.com/{github}", person["name"])
+        contributor_cards.append(f"<li><h3>{name}</h3><p>{escape(person['contribution'])}</p></li>")
+    contributor_list = (
+        f'<ul class="areas">{"".join(contributor_cards)}</ul>' if contributor_cards else ""
+    )
+    return f"""
+        <h1>People</h1><p class="intro">{escape(introduction.strip())}</p>
+        <p>The corresponding papers, declarations, and citations record authorship of individual
+        mathematical results.
+        {href("results.html", "Formalized results")} ·
+        {href("sources.html", "Papers and sources")}</p>
+        <section aria-labelledby="maintainer-heading">
+          <h2 id="maintainer-heading">Project Maintainer</h2>
+          {maintainer_cards}
+        </section>
+        <section aria-labelledby="research-collaborators">
+          <h2 id="research-collaborators">Research collaborators</h2>
+          <ul class="areas collaborators">{collaborator_cards}</ul>
+        </section>
+        <section aria-labelledby="contribute">
+          <h2 id="contribute">Contributors</h2>
+          <p>{escape(contributors_intro.strip())}</p>
+          <p>Software contributors are credited here, in the public Git history,
+          and in release notes.</p>
+          {contributor_list}
+          <p>{href("contributing.html", "Contribution guide")}</p>
+        </section>"""
+
+
+def build(root: Path, output: Path, *, preview: bool) -> None:
+    """Assemble local HTML and verified API links from a single candidate."""
+    config = tomllib.loads((root / "docs/project.toml").read_text(encoding="utf-8"))
+    project = config["project"]
+    version, repository = project["version"], project["repository"]
+    if not preview and verify_receipt(root) != (version, repository):
+        raise ValueError("Site version and repository must match the reviewed release")
+    repo_pattern, version_pattern = r"[\w.-]+/[\w.-]+", r"\d+\.\d+\.\d+"
+    if not re.fullmatch(repo_pattern, repository) or not re.fullmatch(version_pattern, version):
+        raise ValueError("Expected a GitHub owner/repository and a numeric release version")
+    api_build = root / API_OUTPUT
+    api_dir = api_build / "doc"
+    stamp = json.loads((api_build / "release-build.json").read_text(encoding="utf-8"))
+    if not preview and stamp["receipt_sha256"] != digest((root / RECEIPT).read_bytes()):
+        raise ValueError("The API reference was not built from this approved release")
+    modules = set(scan_imports(root))
+    api = api_declarations(api_dir, modules)
+    verify_search_index(api_dir, modules, api)
+    bib_text = (root / "docs/references.bib").read_text(encoding="utf-8")
+    bib = {entry.key: entry for entry in parse(bib_text)}
+    export = load_export(None)
+    literature = LiteratureNames.from_toml(
+        (root / "docs/literature_names.toml").read_text(encoding="utf-8")
+    )
+    records = {r.decl: r for r in export.records}
+    for record in records.values():
+        if record.module not in modules:
+            raise ValueError(f"Unexpected module in provenance export: {record.module}")
+    papers = related_papers(config.get("papers", {}), bib, api)
+
+    topic_sections: dict[str, list[str]] = {group: [] for group in TOPIC_GROUPS}
+    cards = []
+    for topic in config["topics"]:
+        group = topic["group"]
+        if group not in TOPIC_GROUPS:
+            raise ValueError(f"Unknown topic group {group!r} for {topic['id']}")
+        links = []
+        for name in topic["declarations"]:
+            if name not in api:
+                raise ValueError(f"Topic {topic['id']} links to an unknown declaration: {name}")
+            target = f"results.html#{anchor(name)}" if name in records else api[name]
+            links.append(href(target, literature.results.get(name, name)))
+        topic_sections[group].append(
+            f'<section class="topic" id="{escape(topic["id"])}"><h3>{escape(topic["title"])}</h3>'
+            f"<p>{escape(topic['summary'])}</p>{list_of(links)}</section>"
+        )
+        if group == "core-theory":
+            link = href("mathematics.html#" + anchor(topic["id"]), topic["title"])
+            cards.append(f"<li><h3>{link}</h3><p>{escape(topic['summary'])}</p></li>")
+    mathematics = "".join(
+        f'<section id="{group}"><h2>{title}</h2>{"".join(topic_sections[group])}</section>'
+        for group, title in TOPIC_GROUPS.items()
+        if topic_sections[group]
+    )
+    further_topics = " · ".join(
+        href(f"mathematics.html#{group}", title)
+        for group, title in TOPIC_GROUPS.items()
+        if group != "core-theory" and topic_sections[group]
+    )
+    people_page = render_people(
+        config["people_page"]["introduction"],
+        config["people"],
+        config["people_page"]["contributors_intro"],
+        config.get("contributors", []),
+    )
+    github = f"https://github.com/{repository}"
+    source_revision = "main" if preview else f"v{version}"
+    status = f"v{version} release candidate" if preview else f"v{version}"
+    release = escape(status) if preview else href(f"{github}/releases/tag/v{version}", status)
+    doi_html = ""
+    if doi := project.get("doi"):
+        if not re.fullmatch(r"10\.\d{4,9}/\S+", doi):
+            raise ValueError("Invalid software DOI in project metadata")
+        doi_html = f"<p>{href(f'https://doi.org/{doi}', doi)}</p>"
+    sample_source = (root / "docs/GettingStarted.lean").read_text(encoding="utf-8")
+    sample = escape(sample_source.removeprefix(LEAN_HEADER))
+    if preview:
+        installation = """
+            <p>Add the path to your private checkout to your Lake configuration and run
+            <code>lake update</code>.</p>
+            <pre><code>require OptimizationDynamics from "../OptimizationDynamics"</code></pre>"""
+    else:
+        installation = f"""
+            <p>Add the release to your Lake configuration. Run <code>lake update</code> and
+            <code>lake exe cache get</code>.</p>
+            <pre><code>require OptimizationDynamics from git
+  "{escape(github)}.git" @ "v{escape(version)}"</code></pre>"""
+    theory_link = href("theory.html", "Follow theorem chains")
+    values = {
+        "index.html": (
+            "Overview",
+            f"""
+            <section class="hero"><div><h1>{escape(project["title"])}</h1>
+            <p class="intro">{escape(project["description"])}</p>
+            <div class="actions">{href("mathematics.html", "Explore the mathematics")}
+            {href("results.html", "Browse results")}</div></div>
+            <aside><h2>From operators to convergence</h2>
+            <p>Variational inequalities describe the problem. Proximal geometry shapes the
+            algorithm. Convergence theorems explain what its iterates guarantee.</p>
+            <p>{release} · Lean {escape(project["lean"])}</p></aside></section>
+            <h2>Core theory</h2><ul class="areas">{"".join(cards)}</ul>
+            <p>{further_topics}</p>""",
+        ),
+        "mathematics.html": (
+            "Mathematics",
+            f"<h1>Mathematics</h1><p>{theory_link}</p>{mathematics}",
+        ),
+        "results.html": ("Results", render_results(export, api, bib, papers, literature.results)),
+        "sources.html": (
+            "Papers & sources",
+            render_sources(bib, records, config.get("papers", {})),
+        ),
+        "documentation.html": (
+            "Documentation",
+            f"""
+            <h1>Documentation</h1>
+            <p class="intro">Use the library with Lean {escape(project["lean"])}.</p>
+            <p>{href("api/index.html", "Lean API reference")} ·
+            {href("theory.html", "Theorem chains and coverage")} ·
+            {href("literature.html", "Literature names")}</p><h2>Install</h2>
+            {installation}
+            <h2>Try a proof</h2><pre><code>{sample}</code></pre>
+            <p>Use <code>import OptimizationDynamics</code> for the VI foundations and
+            mirror descent and Mirror-Prox iterations. Import convergence, game, and PDE results
+            from their specific modules. <code>OptimizationDynamics.All</code> covers the reusable
+            library.</p>""",
+        ),
+        "citation.html": (
+            "Citation",
+            f"""
+            <h1>Citation</h1><p class="intro">Cite the software by version or commit. For an
+            individual theorem, also credit its mathematical source.</p>
+            <p>{escape(project["title"])}, {release}. Lean {escape(project["lean"])}.
+            {escape(project["license"])}.</p>
+            {doi_html}
+            <p>{href("CITATION.cff", "Software citation file")} ·
+            {href("sources.html", "Mathematical sources")}</p>""",
+        ),
+        "people.html": ("People", people_page),
+    }
+    guide_links = {
+        "CONTRIBUTING.md": "contributing.html",
+        "DESIGN.md": "design.html",
+        "docs/FORMALIZATION.md": "theory.html",
+        "docs/LITERATURE_NAMES.md": "literature.html",
+        "docs/RESULTS_MATRIX.md": "results.html",
+        "docs/CITATIONS.md": "sources.html",
+    }
+
+    def guide_link(match: re.Match[str], source: str) -> str:
+        url = urlsplit(unescape(match[1]))
+        if url.scheme or url.netloc or not url.path:
+            return match[0]
+        path = posixpath.normpath(posixpath.join(posixpath.dirname(source), unquote(url.path)))
+        if path == ".." or path.startswith(("../", "/")):
+            return match[0]
+        if path in guide_links:
+            target = guide_links[path]
+        elif path.endswith(".lean") and path[:-5].replace("/", ".") in modules:
+            target = f"api/{path[:-5]}.html"
+        elif (root / path).exists():
+            kind = "blob" if (root / path).is_file() else "tree"
+            target = f"{github}/{kind}/{source_revision}/{quote(path)}"
+        else:
+            return match[0]
+        suffix = (f"?{url.query}" if url.query else "") + (
+            f"#{url.fragment}" if url.fragment else ""
+        )
+        return f'href="{escape(target + suffix, quote=True)}"'
+
+    for source, title in (
+        ("CONTRIBUTING.md", "Contributing"),
+        ("DESIGN.md", "Design"),
+        ("docs/FORMALIZATION.md", "Theorem chains and coverage"),
+        ("docs/LITERATURE_NAMES.md", "Literature names"),
+    ):
+        rendered = MARKDOWN.render((root / source).read_text(encoding="utf-8"))
+        rendered = HTML_LINK.sub(partial(guide_link, source=source), rendered)
+        if source == "docs/LITERATURE_NAMES.md":
+            rendered = rendered.replace(
+                "<table>",
+                '<div class="matrix" tabindex="0" role="region" aria-label="Literature names">'
+                "<table>",
+            ).replace("</table>", "</table></div>")
+        values[guide_links[source]] = (title, rendered)
+
+    if output.exists() or output == root or root in output.parents:
+        raise ValueError("Choose a fresh site output directory outside the source snapshot")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="lig-site-", dir=output.parent) as temp:
+        staged = Path(temp) / "site"
+        staged.mkdir()
+        results = records.keys() | papers.keys() | {tag.decl for tag in export.classifications}
+        copy_api(api_dir, staged, modules, results, preview=preview)
+        for name in ("style.css", "results.js"):
+            shutil.copyfile(root / "site" / name, staged / name)
+        shutil.copyfile(root / "CITATION.cff", staged / "CITATION.cff")
+        for path, (title, body) in values.items():
+            content = page(project["title"], project["description"], path, title, body)
+            (staged / path).write_text(content, encoding="utf-8")
+        verify_project_links(staged, set(values))
+        staged.rename(output)
+    print(f"Built {len(values)} project pages and the API reference at {output}.")
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Build the public site or a clearly marked private review preview."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    parser.add_argument(
+        "--private-preview", action="store_true", help="build a local draft for review"
+    )
+    args = parser.parse_args(argv)
+    try:
+        build(ROOT, args.output.resolve(), preview=args.private_preview)
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        print(f"Site: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

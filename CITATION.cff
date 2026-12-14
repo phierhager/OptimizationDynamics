@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the software version or commit and credit the mathematical source for individual results."
+type: software
+title: "Optimization Dynamics"
+authors:
+  - family-names: Hierhager
+    given-names: Philip
+    orcid: "https://orcid.org/0009-0009-9503-509X"
+version: "0.1.0"
+license: Apache-2.0
+repository-code: "https://github.com/phierhager/OptimizationDynamics"

@@ -1,0 +1,44 @@
+# Python tooling for the repository scripts (the library itself is Lean; see lakefile.lean).
+# The scripts use only the standard library; pinned dev tools are in requirements-dev.txt.
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["scripts"]
+
+[tool.ruff.lint]
+select = [
+  "E", "W", "F",   # pycodestyle, pyflakes
+  "I",             # isort
+  "UP",            # pyupgrade
+  "B",             # bugbear
+  "SIM",           # simplify
+  "C4",            # comprehensions
+  "PTH",           # pathlib
+  "RUF",           # ruff-specific
+  "D",             # docstrings
+  "ANN",           # annotations
+  "PL",            # pylint
+]
+ignore = [
+  "D203", "D213",  # incompatible with D211/D212
+  "PLR2004",       # magic values in comparisons
+  "PLR0912", "PLR0913", "PLR0915",  # complexity counts
+]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/tests/*" = ["D", "ANN", "PLR2004"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+mypy_path = "scripts"
+files = ["scripts"]
+warn_unreachable = true
+
+[tool.pytest.ini_options]
+pythonpath = ["scripts"]
+testpaths = ["scripts/tests"]

@@ -298,3 +298,51 @@ info: @OptimizationDynamics.Correspondence.isCompact_aumannIntegral_of_integrabl
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.Correspondence.isCompact_aumannIntegral_of_integrable_bound
+
+/--
+info: @MeasureTheory.exists_subset_measureReal_eq : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsFiniteMeasure μ],
+  MeasureTheory.IsAtomless μ →
+    ∀ {A : Set Ω}, MeasurableSet A → ∀ {c : ℝ}, 0 ≤ c → c ≤ μ.real A → ∃ B ⊆ A, MeasurableSet B ∧ μ.real B = c
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.exists_subset_measureReal_eq
+
+/--
+info: @MeasureTheory.exists_partition_measureReal_le : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure μ],
+  MeasureTheory.IsAtomless μ →
+    ∀ {δ : ℝ},
+      0 < δ →
+        ∀ {A : Set Ω},
+          MeasurableSet A →
+            ∃ N P,
+              (∀ (i : Fin N), MeasurableSet (P i)) ∧
+                Pairwise (Function.onFun Disjoint P) ∧ ⋃ i, P i = A ∧ ∀ (i : Fin N), μ.real (P i) ≤ δ
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.exists_partition_measureReal_le
+
+/--
+info: @MeasureTheory.IsAtomless.sum : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {ι : Type u_2} [inst_1 : Fintype ι]
+  (ν : ι → MeasureTheory.Measure Ω) [∀ (i : ι), MeasureTheory.IsFiniteMeasure (ν i)],
+  (∀ (i : ι), MeasureTheory.IsAtomless (ν i)) → MeasureTheory.IsAtomless (∑ i, ν i)
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.IsAtomless.sum
+
+/--
+info: @MeasureTheory.IsAtomless.of_absolutelyContinuous : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  {lam ν : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure lam] [MeasureTheory.IsFiniteMeasure ν],
+  MeasureTheory.IsAtomless lam → ν.AbsolutelyContinuous lam → MeasureTheory.IsAtomless ν
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.IsAtomless.of_absolutelyContinuous
+
+/--
+info: @MeasureTheory.isAtomless_of_nullSingletonClass : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  [inst_1 : TopologicalSpace Ω] [LindelofSpace Ω] [OpensMeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [μ.OuterRegular] [MeasureTheory.NullSingletonClass μ], MeasureTheory.IsAtomless μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.isAtomless_of_nullSingletonClass

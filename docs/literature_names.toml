@@ -2,6 +2,11 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"MeasureTheory.exists_subset_measureReal_eq" = "Sierpinski exact intermediate masses for finite intrinsically atomless measures"
+"MeasureTheory.exists_partition_measureReal_le" = "Finite measurable partitions of atomless measures into small pieces"
+"MeasureTheory.IsAtomless.sum" = "Intrinsic atomlessness of finite sums of finite atomless measures"
+"MeasureTheory.IsAtomless.of_absolutelyContinuous" = "Intrinsic atomlessness preserved by finite absolutely continuous measures"
+"MeasureTheory.isAtomless_of_nullSingletonClass" = "Intrinsic atomlessness from null singletons for outer regular measures on Lindelof spaces"
 "OptimizationDynamics.Correspondence.isCompact_toWeakSpace_image_aumannIntegral_of_integrable_bound" = "Weak compactness of raw Hilbert Aumann integrals under integrable envelopes on arbitrary measures"
 "OptimizationDynamics.Correspondence.isClosed_aumannIntegral_of_integrable_bound" = "Raw Hilbert Aumann closedness under integrable envelopes on arbitrary measures"
 "OptimizationDynamics.Correspondence.isCompact_aumannIntegral_of_integrable_bound" = "Finite-dimensional raw Aumann compactness under integrable envelopes on arbitrary measures"
@@ -555,6 +560,7 @@
 "OptimizationDynamics.proximalPoint" = { name = "Proximal point iteration with step-dependent resolvents", source = "rockafellar1976", locator = "Exact proximal point iteration" }
 
 [fields]
+"OptimizationDynamics.ForMathlib.MeasureTheory.Measure" = "Intrinsic atomlessness and measure splitting"
 "OptimizationDynamics.ForMathlib.MeasureTheory.Integral" = "Multifunction integration"
 "OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.MeasurableBerge" = "Measurable parametric optimization"
 "OptimizationDynamics.ForMathlib.MeasureTheory" = "Measurable selection and correspondences"

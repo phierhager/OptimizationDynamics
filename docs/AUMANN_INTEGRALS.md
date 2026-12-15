@@ -96,6 +96,27 @@ hypothesis explicitly.
 Extensions beyond Hilbert targets under suitable hypotheses and finite-dimensional
 nonatomic convexification remain open in this integration interface.
 
+## Nonatomic splitting foundation
+
+[Atomless](../OptimizationDynamics/ForMathlib/MeasureTheory/Measure/Atomless.lean) defines
+intrinsic atomlessness: every positive measurable set has a measurable subset of strictly
+smaller positive measure. For finite measures, Sierpinski's theorem constructs a measurable
+subset of every intermediate real mass. It also constructs finite disjoint measurable
+partitions with pieces of arbitrarily small mass. Finite sums and finite measures absolutely
+continuous with respect to a finite intrinsically atomless measure preserve atomlessness.
+Measurable restrictions preserve it without a finite total-mass assumption.
+
+[AtomlessRegular](../OptimizationDynamics/ForMathlib/MeasureTheory/Measure/AtomlessRegular.lean)
+proves that null singletons suffice for intrinsic atomlessness when the measure is outer
+regular, the source is Lindelof, and open sets are measurable. A countable cover by small
+open neighborhoods gives a positive proper subset. This supplies an actual instance for
+Lebesgue measure on the real line, including its finite interval restrictions. Null
+singletons are not used as a sufficient condition on an arbitrary measurable space.
+
+These are splitting foundations for Lyapunov's theorem. Simultaneous vector-integral
+partitioning, nonatomic convexity of nonconvex-valued raw Aumann integrals, and convex-hull
+purification are not yet proved by these modules.
+
 ## Attained linear interchange
 
 [AumannMaximum](../OptimizationDynamics/ForMathlib/MeasureTheory/Integral/AumannMaximum.lean)
@@ -144,6 +165,12 @@ integral is compact. A zero-density region may have an unbounded scaled fiber be
 has zero weighted measure. A separate counting-measure example has a zero envelope and an
 empty fiber at one atom: its raw integral is empty, checking that the proof does not erase
 infeasibility where density vanishes.
+
+[Atomless tests](../OptimizationDynamicsTest/Atomless.lean) construct every prescribed
+intermediate Lebesgue mass inside the unit interval and finite small-mass partitions with
+exact union and disjointness. Finite integrable density changes of this measure may vanish
+on positive-measure regions and still admit all intermediate masses. A Dirac measure has
+no measurable set of mass one half and is proved not intrinsically atomless.
 
 Selected basic arguments are adapted from the Apache-2.0 TauCeti selection-expectation file
 at `414a5ac22febf8b4613e50bf57ea1d1e7caa7175`; the local files preserve the original notices,

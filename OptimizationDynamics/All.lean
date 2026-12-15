@@ -219,6 +219,8 @@ public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.Grap
 public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.MeasurableBerge
 public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.MeasurableMaximum
 public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.Selection
+public import OptimizationDynamics.ForMathlib.MeasureTheory.Measure.Atomless
+public import OptimizationDynamics.ForMathlib.MeasureTheory.Measure.AtomlessRegular
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.Condexp
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.CondexpEval
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.Drift

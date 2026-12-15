@@ -242,3 +242,21 @@ original raw integral is empty. This covers arbitrary source measures without as
 equivalent measures, strictly positive densities, or a supplied selector. No external port,
 dependency update, target separability, or correspondence measurability is added. Extensions
 to more general targets under suitable hypotheses and nonatomic convexification remain.
+
+## Intrinsic atomlessness and finite splitting
+
+The [econlib Sierpinski module](https://github.com/geometrikz/econlib/blob/6d02511a60620f08e4a9e0c7ecd5ce96f3be3313/EconLean/Foundations/Measure/Sierpinski.lean)
+at exact revision `6d02511a60620f08e4a9e0c7ecd5ce96f3be3313` was read in full (348 lines),
+along with its Apache-2.0 license and v4.36.0 toolchain. The root has no separate NOTICE file.
+Selected greedy-exhaustion proofs of exact intermediate masses, finite small-mass partitions,
+finite-sum stability, and preservation under absolute continuity are adapted to the pinned
+v4.34.1. In particular, evaluation of finite measure sums uses the existing measure-specific
+API rather than the newer generic function-like sum API. Source paths, revision, license,
+and modification notes are retained in the local module and bibliography.
+
+The local interface uses one intrinsic `MeasureTheory.IsAtomless` class. Null singleton
+and restriction results, and the outer-regular Lindelof-space bridge, are local extensions.
+Lebesgue atomlessness follows from the bridge and existing regularity; no atomlessness
+axiom or supplied exact-mass selector is introduced. Neither econlib nor a newer mathlib is
+added as a dependency. The separately inspected econlib Lyapunov module and the PaperLib
+Lindenstrauss partitioning proof are not imported or counted as proved by this milestone.

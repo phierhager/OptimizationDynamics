@@ -1,7 +1,7 @@
 [project]
 title = "Optimization Dynamics"
 description = "Machine-checked convergence theory for optimization, variational inequalities, and learning in games, formalized in Lean 4."
-version = "0.1.0"
+version = "0.2.0"
 repository = "phierhager/OptimizationDynamics"
 lean = "v4.34.1"
 license = "Apache-2.0"

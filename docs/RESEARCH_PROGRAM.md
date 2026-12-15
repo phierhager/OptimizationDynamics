@@ -1,7 +1,9 @@
 # P0/P1/P2 research program and coverage ledger
 
 This is the 635-entry program supplied with the request, organized by its original sections
-and priorities. The base revision is `85e401760069a6a0793c3331516421e4bd766a06`.
+and priorities. The initial base revision was `85e401760069a6a0793c3331516421e4bd766a06`.
+The branch also includes the subsequent v0.2.0 release metadata from
+`af0bc3856c05606cb076cdc7c18a76c3d499ef2d`.
 The current branch implements a first connected development in controlled processes, finite
 discounted MDPs, Markov games, discrete control, and finite mean-field populations. It does
 **not** complete the full P0/P1/P2 program.

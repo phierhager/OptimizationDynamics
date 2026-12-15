@@ -35,7 +35,7 @@ Stage the intended sources so the review covers the files that will travel with 
 Create the record outside the checkout.
 
 ```sh
-.venv/bin/python scripts/prepare_release.py record ../optimization-dynamics-v0.1.0-review.toml
+.venv/bin/python scripts/prepare_release.py record ../optimization-dynamics-v0.2.0-review.toml
 ```
 
 The record starts with every file unreviewed. Record the evidence and approval for each exact
@@ -46,7 +46,7 @@ researchers and rights holders have cleared it.
 After clearing the exact files, replace any previous release receipt with one for this version.
 
 ```sh
-.venv/bin/python scripts/prepare_release.py receipt ../optimization-dynamics-v0.1.0-review.toml
+.venv/bin/python scripts/prepare_release.py receipt ../optimization-dynamics-v0.2.0-review.toml
 .venv/bin/python scripts/public_snapshot.py
 ```
 

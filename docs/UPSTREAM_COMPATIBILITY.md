@@ -546,3 +546,28 @@ Cauchy lemma constructs an actual limit without ambient completeness. Energy-pre
 graph closure proves criticality. Regression tests use infinite-dimensional norm witnesses,
 disconnected level sets, rejected infinite energies and exponent endpoints, and an infinite
 positive-gap geometric quadratic descent. No toolchain or dependency revision changes.
+
+## KL exponent rates with standard relative error
+
+The [discrete KL rate source](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Optimization/FirstOrder/DiscreteKLRate.lean)
+was read in full (1201 lines) at the same exact Apache-2.0
+revision before selecting the independent inverse-power mean-value argument and rate
+witness estimates. Source notices, license, revision, and modification notes are retained.
+The foreign trust-region, exponent, and Q/R-linear predicate dependencies are omitted;
+the scalar proofs use pinned mathlib calculus and the existing affine recurrence API.
+
+The source subgradient bridge bounds the current gradient by the forward step. The local
+development preserves the standard convention already used by the library: the gradient
+at the new iterate is bounded by the preceding step. Its objective recurrence therefore
+uses the new value. A new two-case inverse-power increment proves the implicit polynomial
+bound without strengthening that recurrence. Explicit positive constants and tail starts
+are constructed in all three exponent regimes.
+
+The existing finite-length proof now exposes its two-step estimate without changing its
+public theorem statement. Finite telescoping gives a quantitative distance-to-limit bound.
+Pointwise power KL at the points of an attracting compact constant finite level set reuses
+the existing intrinsic convergence theorem to construct a critical limit; only then is its
+local power inequality used for rates. No supplied limit is relabeled as an existence result.
+Actual norm, quadratic, and quartic gradient witnesses, an infinite positive-gap quartic
+path, and rejection of every geometric envelope test the resulting interfaces. No metric
+slope, alternate subdifferential, new toolchain, or external dependency is introduced.

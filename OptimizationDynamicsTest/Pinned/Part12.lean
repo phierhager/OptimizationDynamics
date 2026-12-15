@@ -398,3 +398,161 @@ info: @OptimizationDynamics.subdiffKL_critical_convergence_of_local_compact : �
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.subdiffKL_critical_convergence_of_local_compact
+
+/--
+info: @OptimizationDynamics.implicitPowerDescent_finite_termination : ∀ {u : ℕ → ℝ} {C : ℝ},
+  0 < C →
+    (∀ (n : ℕ), 0 ≤ u n) →
+      Filter.Tendsto u Filter.atTop (nhds 0) →
+        (∀ᶠ (n : ℕ) in Filter.atTop, 0 < u (n + 1) → 1 ≤ C * (u n - u (n + 1))) → ∃ N, ∀ (n : ℕ), u (N + n) = 0
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.implicitPowerDescent_finite_termination
+
+/--
+info: @OptimizationDynamics.implicitPowerDescent_geometric_bound : ∀ {u : ℕ → ℝ} {p C : ℝ},
+  p ∈ Set.Ioc 0 1 →
+    0 < C →
+      (∀ (n : ℕ), 0 ≤ u n) →
+        Filter.Tendsto u Filter.atTop (nhds 0) →
+          (∀ᶠ (n : ℕ) in Filter.atTop, 0 < u (n + 1) → u (n + 1) ^ p ≤ C * (u n - u (n + 1))) →
+            ∃ q ∈ Set.Ioo 0 1, ∃ K > 0, ∃ N, ∀ (n : ℕ), u (N + n) ≤ K * q ^ n
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.implicitPowerDescent_geometric_bound
+
+/--
+info: @OptimizationDynamics.implicitPowerDescent_polynomial_bound : ∀ {u : ℕ → ℝ} {p C : ℝ},
+  1 < p →
+    0 < C →
+      (∀ (n : ℕ), 0 ≤ u n) →
+        Filter.Tendsto u Filter.atTop (nhds 0) →
+          (∀ᶠ (n : ℕ) in Filter.atTop, 0 < u (n + 1) → u (n + 1) ^ p ≤ C * (u n - u (n + 1))) →
+            ∃ K > 0, ∃ N, ∀ (n : ℕ), u (N + n) ≤ K * (↑n + 1) ^ (-(1 / (p - 1)))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.implicitPowerDescent_polynomial_bound
+
+/--
+info: @OptimizationDynamics.kurdykaLojasiewicz_distance_bound : ∀ {X : Type u_1} [inst : MetricSpace X] {x : ℕ → X} {z : X}
+  {E slope : ℕ → ℝ} {a b η : ℝ} {ψ : ℝ → ℝ},
+  0 < a →
+    0 < b →
+      (∀ (n : ℕ), 0 ≤ E n) →
+        (∀ (n : ℕ), a * dist (x n) (x (n + 1)) ^ 2 ≤ E n - E (n + 1)) →
+          (∀ (n : ℕ), slope (n + 1) ≤ b * dist (x n) (x (n + 1))) →
+            OptimizationDynamics.VariationalAnalysis.IsDesingularizingOn η ψ →
+              Filter.Tendsto x Filter.atTop (nhds z) →
+                (∀ᶠ (n : ℕ) in Filter.atTop,
+                    E (n + 1) < η ∧ (0 < E (n + 1) → 1 ≤ deriv ψ (E (n + 1)) * slope (n + 1))) →
+                  ∃ N, ∀ n ≥ N, dist (x n) z ≤ 2 * dist (x n) (x (n + 1)) + b / a * ψ (E (n + 1))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.kurdykaLojasiewicz_distance_bound
+
+/--
+info: @OptimizationDynamics.kurdykaLojasiewicz_objective_rate_trichotomy : ∀ {X : Type u_1} [inst : MetricSpace X] {x : ℕ → X}
+  {E slope : ℕ → ℝ} {a b η A θ : ℝ},
+  0 < a →
+    0 < b →
+      0 < A →
+        θ ∈ Set.Ico 0 1 →
+          (∀ (n : ℕ), 0 ≤ E n) →
+            Filter.Tendsto E Filter.atTop (nhds 0) →
+              (∀ (n : ℕ), a * dist (x n) (x (n + 1)) ^ 2 ≤ E n - E (n + 1)) →
+                (∀ (n : ℕ), slope (n + 1) ≤ b * dist (x n) (x (n + 1))) →
+                  (∀ᶠ (n : ℕ) in Filter.atTop,
+                      E (n + 1) < η ∧
+                        (0 < E (n + 1) →
+                          1 ≤
+                            deriv (OptimizationDynamics.VariationalAnalysis.lojasiewiczProfile A θ) (E (n + 1)) *
+                              slope (n + 1))) →
+                    (θ = 0 → ∃ N, ∀ (n : ℕ), E (N + n) = 0) ∧
+                      (θ ∈ Set.Ioc 0 (1 / 2) → ∃ q ∈ Set.Ioo 0 1, ∃ K > 0, ∃ N, ∀ (n : ℕ), E (N + n) ≤ K * q ^ n) ∧
+                        (θ ∈ Set.Ioo (1 / 2) 1 →
+                          ∃ K > 0, ∃ N, ∀ (n : ℕ), E (N + n) ≤ K * (↑n + 1) ^ (-(1 / (2 * θ - 1))))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.kurdykaLojasiewicz_objective_rate_trichotomy
+
+/--
+info: @OptimizationDynamics.kurdykaLojasiewicz_rate_trichotomy : ∀ {X : Type u_1} [inst : MetricSpace X] {x : ℕ → X} {z : X}
+  {E slope : ℕ → ℝ} {a b η A θ : ℝ},
+  0 < a →
+    0 < b →
+      0 < A →
+        θ ∈ Set.Ico 0 1 →
+          (∀ (n : ℕ), 0 ≤ E n) →
+            Filter.Tendsto E Filter.atTop (nhds 0) →
+              (∀ (n : ℕ), a * dist (x n) (x (n + 1)) ^ 2 ≤ E n - E (n + 1)) →
+                (∀ (n : ℕ), slope (n + 1) ≤ b * dist (x n) (x (n + 1))) →
+                  Filter.Tendsto x Filter.atTop (nhds z) →
+                    (∀ᶠ (n : ℕ) in Filter.atTop,
+                        E (n + 1) < η ∧
+                          (0 < E (n + 1) →
+                            1 ≤
+                              deriv (OptimizationDynamics.VariationalAnalysis.lojasiewiczProfile A θ) (E (n + 1)) *
+                                slope (n + 1))) →
+                      (θ = 0 → ∃ N, ∀ (n : ℕ), x (N + n) = z) ∧
+                        (θ ∈ Set.Ioc 0 (1 / 2) →
+                            ∃ q ∈ Set.Ioo 0 1, ∃ K > 0, ∃ N, ∀ (n : ℕ), dist (x (N + n)) z ≤ K * q ^ n) ∧
+                          (θ ∈ Set.Ioo (1 / 2) 1 →
+                            ∃ K > 0, ∃ N, ∀ (n : ℕ), dist (x (N + n)) z ≤ K * (↑n + 1) ^ (-((1 - θ) / (2 * θ - 1))))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.kurdykaLojasiewicz_rate_trichotomy
+
+/--
+info: @OptimizationDynamics.subdiffKL_critical_rate_trichotomy_of_local_compact : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : NormedSpace ℝ H] {φ : H → EReal} {C : Set H} {c a b θ : ℝ} {x : ℕ → H}
+  {ξ : ℕ → H →L[ℝ] ℝ},
+  IsCompact C →
+    C.Nonempty →
+      (∀ z ∈ C, φ z = ↑c) →
+        θ ∈ Set.Ico 0 1 →
+          (∀ z ∈ C,
+              ∃ U ∈ nhds z,
+                ∃ η A,
+                  0 < A ∧
+                    OptimizationDynamics.VariationalAnalysis.SatisfiesSubdiffKLOn φ U c η
+                      (OptimizationDynamics.VariationalAnalysis.lojasiewiczProfile A θ)) →
+            0 < a →
+              0 < b →
+                (∀ (n : ℕ), ξ n ∈ OptimizationDynamics.VariationalAnalysis.limitingSubdiff φ (x n)) →
+                  (∀ (n : ℕ), a * dist (x n) (x (n + 1)) ^ 2 ≤ (φ (x n)).toReal - (φ (x (n + 1))).toReal) →
+                    (∀ (n : ℕ), ‖ξ (n + 1)‖ ≤ b * dist (x n) (x (n + 1))) →
+                      Filter.Tendsto (fun n ↦ Metric.infDist (x n) C) Filter.atTop (nhds 0) →
+                        Filter.Tendsto (fun n ↦ (φ (x n)).toReal) Filter.atTop (nhds c) →
+                          (Summable fun n ↦ dist (x n) (x (n + 1))) ∧
+                            ∃ z ∈ C,
+                              Filter.Tendsto x Filter.atTop (nhds z) ∧
+                                0 ∈ OptimizationDynamics.VariationalAnalysis.limitingSubdiff φ z ∧
+                                  (θ = 0 → ∃ N, ∀ (n : ℕ), x (N + n) = z) ∧
+                                    (θ ∈ Set.Ioc 0 (1 / 2) →
+                                        ∃ q ∈ Set.Ioo 0 1, ∃ K > 0, ∃ N, ∀ (n : ℕ), dist (x (N + n)) z ≤ K * q ^ n) ∧
+                                      (θ ∈ Set.Ioo (1 / 2) 1 →
+                                        ∃ K > 0,
+                                          ∃ N,
+                                            ∀ (n : ℕ), dist (x (N + n)) z ≤ K * (↑n + 1) ^ (-((1 - θ) / (2 * θ - 1))))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.subdiffKL_critical_rate_trichotomy_of_local_compact
+
+/--
+info: @OptimizationDynamics.kurdykaLojasiewicz_step_bound : ∀ {X : Type u_1} [inst : MetricSpace X] {x : ℕ → X}
+  {E slope : ℕ → ℝ} {a b ε : ℝ} {φ φ' : ℝ → ℝ},
+  0 < a →
+    0 < b →
+      (∀ (n : ℕ), 0 ≤ E n) →
+        (∀ (n : ℕ), a * dist (x n) (x (n + 1)) ^ 2 ≤ E n - E (n + 1)) →
+          (∀ (n : ℕ), slope (n + 1) ≤ b * dist (x n) (x (n + 1))) →
+            ConcaveOn ℝ (Set.Ico 0 ε) φ →
+              (∀ r ∈ Set.Ioo 0 ε, HasDerivAt φ (φ' r) r) →
+                (∀ r ∈ Set.Ioo 0 ε, 0 ≤ φ' r) →
+                  ∀ (n : ℕ),
+                    E (n + 1) < ε ∧ (0 < E (n + 1) → 1 ≤ φ' (E (n + 1)) * slope (n + 1)) →
+                      2 * dist (x (n + 1)) (x (n + 2)) ≤
+                        dist (x n) (x (n + 1)) + b / a * (φ (E (n + 1)) - φ (E (n + 2)))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.kurdykaLojasiewicz_step_bound

@@ -3,7 +3,7 @@ Copyright (c) 2026 Philip Hierhager.
 SPDX-License-Identifier: Apache-2.0
 -/
 
-import OptimizationDynamics.Convergence.Descent.SubdiffKL
+import OptimizationDynamics.Convergence.Descent.KLRate
 import OptimizationDynamics.ForMathlib.Analysis.Calculus.SubdiffKLNorm
 import OptimizationDynamics.ForMathlib.Analysis.Calculus.ClarkeGraph
 import Mathlib.Analysis.Calculus.Deriv.Pow
@@ -97,18 +97,17 @@ private lemma quadGrad_mem (r : ℝ) : quadGrad r ∈ limitingSubdiff quad r := 
     smul_eq_mul, EReal.coe_le_coe_iff]
   nlinarith [sq_nonneg (t - r)]
 
-private lemma quad_kl : HasLocalSubdiffKLAt quad 0 := by
-  refine ⟨by simp [quad], by simp [quad], univ, univ_mem, 1, lojasiewiczProfile 1 (1 / 2),
-    isDesingularizingOn_lojasiewiczProfile one_pos one_pos (by norm_num),
+private lemma quad_power_kl :
+    SatisfiesSubdiffKLOn quad univ 0 1 (lojasiewiczProfile 1 (1 / 2)) := by
+  refine ⟨isDesingularizingOn_lojasiewiczProfile one_pos one_pos (by norm_num),
     fun r _ _ _ hr ξ hξ ↦ ?_⟩
   have hξcl := limitingSubdiff_coe_subset_clarkeSubdiff (fun t : ℝ ↦ t ^ 2) r hξ
   rw [(square_strict_derivative r).clarkeSubdiff_eq_singleton, mem_singleton_iff] at hξcl
   subst ξ
   have hrpos : 0 < r ^ 2 := by
-    simpa only [quad, EReal.toReal_coe, zero_pow (by norm_num : (2 : ℕ) ≠ 0)] using hr.1
+    simpa only [quad, EReal.toReal_coe] using hr.1
   have hrne : r ≠ 0 := by rintro rfl; norm_num at hrpos
-  simp only [quad, EReal.toReal_coe, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
-    zero_pow, sub_zero]
+  simp only [quad, EReal.toReal_coe, sub_zero]
   rw [deriv_lojasiewiczProfile (by norm_num) hrpos, one_mul,
     Real.rpow_neg (sq_nonneg r), ← Real.sqrt_eq_rpow, Real.sqrt_sq_eq_abs]
   simp only [quadGrad, norm_smul, Real.norm_eq_abs, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2),
@@ -117,6 +116,11 @@ private lemma quad_kl : HasLocalSubdiffKLAt quad 0 := by
   field_simp
   norm_num
 
+private lemma quad_kl : HasLocalSubdiffKLAt quad 0 := by
+  refine ⟨by norm_num [quad], by norm_num [quad], univ, univ_mem,
+    1, lojasiewiczProfile 1 (1 / 2), ?_⟩
+  simpa only [quad, EReal.toReal_coe, zero_pow (by norm_num : (2 : ℕ) ≠ 0)] using quad_power_kl
+
 private def iter (n : ℕ) : ℝ := (1 / 2) ^ n
 
 private lemma iter_pos (n : ℕ) : 0 < iter n := by dsimp [iter]; positivity
@@ -124,6 +128,29 @@ private lemma iter_succ (n : ℕ) : iter (n + 1) = iter n / 2 := by
   simp [iter, pow_succ, div_eq_mul_inv]
 private lemma iter_lim : Tendsto iter atTop (𝓝 0) :=
   tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
+
+private lemma quad_decrease (n : ℕ) :
+    (1 : ℝ) * dist (iter n) (iter (n + 1)) ^ 2 ≤
+      (quad (iter n)).toReal - (quad (iter (n + 1))).toReal := by
+  rw [iter_succ]
+  simp only [quad, EReal.toReal_coe, one_mul, Real.dist_eq, sq_abs]
+  nlinarith [sq_nonneg (iter n)]
+
+private lemma quad_relative_error (n : ℕ) :
+    ‖quadGrad (iter (n + 1))‖ ≤ 2 * dist (iter n) (iter (n + 1)) := by
+  rw [iter_succ]
+  simp only [quadGrad, norm_smul, Real.norm_eq_abs, ContinuousLinearMap.norm_id, mul_one,
+    Real.dist_eq]
+  rw [abs_of_pos (by linarith [iter_pos n] : 0 < 2 * (iter n / 2)),
+    abs_of_pos (by linarith [iter_pos n] : 0 < iter n - iter n / 2)]
+  linarith
+
+private lemma iter_attracted :
+    Tendsto (fun n ↦ Metric.infDist (iter n) ({0} : Set ℝ)) atTop (𝓝 0) := by
+  simpa only [Metric.infDist_singleton, dist_zero_right, norm_zero] using iter_lim.norm
+
+private lemma quad_energy_lim : Tendsto (fun n ↦ (quad (iter n)).toReal) atTop (𝓝 0) := by
+  simpa only [quad, EReal.toReal_coe, zero_pow (by norm_num : (2 : ℕ) ≠ 0)] using iter_lim.pow 2
 
 -- Every iterate has positive objective gap; the conclusion constructs the limit and criticality.
 example :
@@ -143,19 +170,22 @@ example :
   · exact one_pos
   · norm_num
   · exact fun n ↦ quadGrad_mem (iter n)
-  · intro n
-    rw [iter_succ]
-    simp only [quad, EReal.toReal_coe, one_mul, Real.dist_eq, sq_abs]
-    nlinarith [sq_nonneg (iter n)]
-  · intro n
-    rw [iter_succ]
-    simp only [quadGrad, norm_smul, Real.norm_eq_abs, ContinuousLinearMap.norm_id, mul_one,
-      Real.dist_eq]
-    rw [abs_of_pos (by linarith [iter_pos n] : 0 < 2 * (iter n / 2)),
-      abs_of_pos (by linarith [iter_pos n] : 0 < iter n - iter n / 2)]
-    linarith
-  · simpa only [Metric.infDist_singleton, dist_zero_right, norm_zero] using iter_lim.norm
-  · simpa only [quad, EReal.toReal_coe, zero_pow (by norm_num : (2 : ℕ) ≠ 0)]
-      using iter_lim.pow 2
+  · exact quad_decrease
+  · exact quad_relative_error
+  · exact iter_attracted
+  · exact quad_energy_lim
+
+-- The power property constructs the critical limit before supplying the geometric envelope.
+example : ∃ q ∈ Ioo (0 : ℝ) 1, ∃ K > (0 : ℝ), ∃ N,
+    ∀ n, dist (iter (N + n)) 0 ≤ K * q ^ n := by
+  obtain ⟨_, z, hz, _, _, _, hgeom, _⟩ :=
+    subdiffKL_critical_rate_trichotomy_of_local_compact (φ := quad) (C := {0}) (c := 0)
+      (a := 1) (b := 2) (θ := 1 / 2) (ξ := fun n ↦ quadGrad (iter n))
+      isCompact_singleton (singleton_nonempty 0)
+      (fun z hz ↦ by rw [mem_singleton_iff.mp hz]; norm_num [quad]) (by norm_num)
+      (fun _ _ ↦ ⟨univ, univ_mem, 1, 1, one_pos, quad_power_kl⟩)
+      one_pos (by norm_num) (fun n ↦ quadGrad_mem (iter n))
+      quad_decrease quad_relative_error iter_attracted quad_energy_lim
+  simpa only [mem_singleton_iff.mp hz] using hgeom (by norm_num)
 
 end OptimizationDynamicsTest.SubdiffKL

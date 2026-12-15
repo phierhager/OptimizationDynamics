@@ -14,6 +14,7 @@ public import OptimizationDynamics.Convergence.Consensus.Geometric
 public import OptimizationDynamics.Convergence.DecisionProcess.PolicyIteration
 public import OptimizationDynamics.Convergence.DecisionProcess.QIteration
 public import OptimizationDynamics.Convergence.DecisionProcess.ValueIteration
+public import OptimizationDynamics.Convergence.Descent.KLRate
 public import OptimizationDynamics.Convergence.Descent.KurdykaLojasiewicz
 public import OptimizationDynamics.Convergence.Descent.SubdiffKL
 public import OptimizationDynamics.Convergence.Extragradient.Minty
@@ -409,6 +410,7 @@ public import OptimizationDynamics.Prox.WellPosed
 public import OptimizationDynamics.Sequences.Contraction
 public import OptimizationDynamics.Sequences.Descent
 public import OptimizationDynamics.Sequences.ImplicitEuler
+public import OptimizationDynamics.Sequences.ImplicitPowerDescent
 public import OptimizationDynamics.Sequences.Recurrence
 public import OptimizationDynamics.Sequences.RunningMean
 public import OptimizationDynamics.Sequences.TimeMesh

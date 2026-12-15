@@ -12,6 +12,8 @@ critical point from sufficient decrease and relative error for actual subgradien
 | [SubdiffKLNorm](../OptimizationDynamics/ForMathlib/Analysis/Calculus/SubdiffKLNorm.lean) | Actual subgradients of the norm and its local KL property on every real normed space. |
 | [AsymptoticCompactness](../OptimizationDynamics/ForMathlib/Topology/AsymptoticCompactness.lean) | A Cauchy sequence approaching a nonempty compact set converges to an actual point of that set, without ambient completeness. |
 | [Descent.SubdiffKL](../OptimizationDynamics/Convergence/Descent/SubdiffKL.lean) | Finite length and critical convergence from local KL, compact attraction, sufficient decrease, and actual relative-error subgradients. |
+| [ImplicitPowerDescent](../OptimizationDynamics/Sequences/ImplicitPowerDescent.lean) | Finite, geometric, and polynomial envelopes from a power of the new value bounded by the preceding decrease. |
+| [Descent.KLRate](../OptimizationDynamics/Convergence/Descent/KLRate.lean) | Objective and iterate rate trichotomies, with constructed critical limits from pointwise local power KL on the attracting compact level set. |
 
 `IsDesingularizingOn η ψ` requires a positive horizon, `ψ 0 = 0`, continuity and concavity
 on `[0, η)`, and differentiability with strictly positive derivative on `(0, η)`. The
@@ -66,10 +68,57 @@ convergence bridge on a quadratic geometric descent with positive energy at ever
 The [finite-jump regression](../OptimizationDynamicsTest/LimitingSubdiff.lean) continues
 to show why point and dual convergence alone cannot replace energy convergence.
 
+## Exponent-dependent rates
+
+For a power desingularizer with `A > 0` and `θ ∈ [0, 1)`, the same standard
+new-iterate relative-error convention gives the **implicit** objective recurrence
+
+```text
+E(n+1)^(2θ) ≤ ((A*b)²/a) * (E(n) - E(n+1)),   when E(n+1) > 0.
+```
+
+The [scalar lemmas](../OptimizationDynamics/Sequences/ImplicitPowerDescent.lean) construct
+the rate constants and the start of the tail. The polynomial proof uses a positive
+inverse-power increment: one case handles a decrease by at least a factor of two; the
+other uses the mean value theorem between comparable consecutive values. It does not
+replace the new-value recurrence by a stronger current-value condition.
+
+| Exponent | Objective gap | Distance to the limit |
+| --- | --- | --- |
+| `θ = 0` | Eventually zero | Finite termination at the critical point |
+| `0 < θ ≤ 1/2` | Geometric envelope | Geometric envelope |
+| `1/2 < θ < 1` | `O(n^(-1/(2θ-1)))` | `O(n^(-(1-θ)/(2θ-1)))` |
+
+The objective theorem requires no convergence of the iterates. The metric iterate theorem
+uses a supplied limit for its quantitative bound. It derives
+`dist (x n) z ≤ 2 * dist (x n) (x (n+1)) + (b/a) * ψ(E(n+1))` along the tail from the
+existing two-step KL estimate. The previous finite-length theorem retains its statement
+and now shares that step estimate.
+
+`subdiffKL_critical_rate_trichotomy_of_local_compact` constructs the critical point before
+proving rates. Each point of the attracting compact constant finite level set supplies a
+local power KL property with the same exponent; its neighborhood, horizon, and coefficient
+may vary. Generic compact uniformization first gives convergence. The local power property
+at the constructed limit then gives the rate. Neither a limit, a uniform power inequality,
+nor a rate envelope is supplied as an existence witness. Ambient completeness and finite
+dimensionality remain unnecessary. Envelopes are explicit bounds on `x(N+n)` in powers
+of `q^n` or `(n+1)`.
+
+The [rate regressions](../OptimizationDynamicsTest/KLRate.lean) use actual norm and quartic
+objectives, actual norm-limiting subgradients, sufficient decrease, and the preceding-step
+relative-error bound. The quartic path is positive at every step and has the predicted
+inverse-square-root distance envelope. A separate proof rejects every geometric envelope
+of the exact shape returned by the library. The quadratic regression in
+[SubdiffKL](../OptimizationDynamicsTest/SubdiffKL.lean) constructs the critical limit and
+a geometric envelope at exponent one half.
+
 The independent desingularizer slice and the intrinsic KL slice were selected from fully
 read Apache-2.0 PaperLib sources at exact revision
 `6fbdced1be1cb1154052f19f5ca64052e32dc819`; see
 [the compatibility audit](UPSTREAM_COMPATIBILITY.md). These modules reuse one shared
 subdifferential and desingularizer interface on unchanged Lean/mathlib v4.34.1. The
-metric-slope/Ekeland dependency graph, automatic semialgebraic KL theorems, exponent
-convergence rates, and proximal/alternating algorithm specializations remain separate work.
+metric-slope/Ekeland dependency graph, automatic semialgebraic KL theorems, and
+proximal/alternating algorithm specializations remain separate work. The independent
+inverse-power argument and rate witnesses were additionally selected from the fully read
+discrete KL source at the same exact revision; its foreign optimization and rate predicates
+are omitted, and the standard new-iterate convention is retained.

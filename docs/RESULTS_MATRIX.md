@@ -7,7 +7,7 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 155 classified results.
+Summary: 160 classified results.
 
 ## Overview
 
@@ -255,8 +255,13 @@ Summary: 155 classified results.
 
 ### `kurdykaLojasiewicz`
 
+- **sufficientDecrease**, lastIterate, Quantitative finite-length tail: `OptimizationDynamics.kurdykaLojasiewicz_distance_bound` ([attouch2013], Theorem 2.9, tail estimate)
 - **sufficientDecrease**, lastIterate, Finite length: `OptimizationDynamics.kurdykaLojasiewicz_finite_length` ([attouch2013], Theorem 2.9, finite length)
+- **sufficientDecrease**, lastIterate, KL exponent objective trichotomy: `OptimizationDynamics.kurdykaLojasiewicz_objective_rate_trichotomy` ([paperlib2026p])
+- **sufficientDecrease**, lastIterate, KL exponent iterate trichotomy: `OptimizationDynamics.kurdykaLojasiewicz_rate_trichotomy` ([paperlib2026p])
+- **sufficientDecrease**, lastIterate, Two-step KL descent estimate: `OptimizationDynamics.kurdykaLojasiewicz_step_bound` ([attouch2013], Theorem 2.9, two-step estimate)
 - **sufficientDecrease**, lastIterate, Finite length and critical convergence: `OptimizationDynamics.subdiffKL_critical_convergence_of_local_compact` ([attouch2013], Theorem 2.9, critical convergence)
+- **sufficientDecrease**, lastIterate, Constructed critical limit with KL exponent trichotomy: `OptimizationDynamics.subdiffKL_critical_rate_trichotomy_of_local_compact` ([paperlib2026p])
 - **sufficientDecrease**, lastIterate, Finite length from local subdifferential KL: `OptimizationDynamics.subdiffKL_finite_length_of_local_compact` ([attouch2013], Theorem 2.9, intrinsic finite length)
 
 ## Vocabulary

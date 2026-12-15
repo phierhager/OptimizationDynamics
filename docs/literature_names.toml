@@ -2,6 +2,14 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.kurdykaLojasiewicz_step_bound" = "Two-step KL length estimate with positive-gap derivative guards"
+"OptimizationDynamics.implicitPowerDescent_finite_termination" = "Constructed finite termination from an implicit constant-decrease recurrence"
+"OptimizationDynamics.implicitPowerDescent_geometric_bound" = "Geometric envelopes for implicit power descent with exponents up to one"
+"OptimizationDynamics.implicitPowerDescent_polynomial_bound" = "Polynomial envelopes for implicit next-value power descent above exponent one"
+"OptimizationDynamics.kurdykaLojasiewicz_distance_bound" = "Quantitative KL tail-distance bound with standard new-iterate relative error"
+"OptimizationDynamics.kurdykaLojasiewicz_objective_rate_trichotomy" = "Finite, geometric, and polynomial KL objective rates under standard relative error"
+"OptimizationDynamics.kurdykaLojasiewicz_rate_trichotomy" = "Finite, geometric, and polynomial KL iterate rates under standard relative error"
+"OptimizationDynamics.subdiffKL_critical_rate_trichotomy_of_local_compact" = "Constructed critical limits with the full KL exponent rate trichotomy from compact local power properties"
 "OptimizationDynamics.VariationalAnalysis.isDesingularizingOn_lojasiewiczProfile" = "Concave power desingularizers for exponents below one"
 "OptimizationDynamics.VariationalAnalysis.exists_uniform_subdiffKL_of_isCompact" = "Constructed compact uniformization of intrinsic norm-limiting KL inequalities"
 "OptimizationDynamics.VariationalAnalysis.hasLocalSubdiffKLAt_comp_continuousLinearEquiv" = "Local norm-limiting KL invariance under continuous linear equivalences with norm scaling"

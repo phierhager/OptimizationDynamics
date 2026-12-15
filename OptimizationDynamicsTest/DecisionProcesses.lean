@@ -5,6 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 import OptimizationDynamics.DecisionProcess.Finite.Occupancy
 import OptimizationDynamics.DecisionProcess.Finite.HistoryOptimality
+import OptimizationDynamics.DecisionProcess.Finite.PolicyGradient
 import OptimizationDynamics.Convergence.DecisionProcess.QIteration
 import OptimizationDynamics.Game.Stochastic.ZeroSum
 import OptimizationDynamics.Game.Stochastic.History
@@ -131,6 +132,38 @@ private noncomputable def half : Bool → ℝ := fun _ ↦ 1 / 2
 
 private theorem half_mem : half ∈ simplex Bool := by
   norm_num [simplex, half, Bool.forall_bool]
+
+private noncomputable def halfPolicy : StationaryPolicy Bool (fun _ ↦ Bool) :=
+  fun _ ↦ ⟨half, half_mem⟩
+
+private def halfValue (s : Bool) : ℝ := if s then 3 else 1
+
+private theorem policyValue_half : twoState.policyValue halfPolicy = halfValue := by
+  apply (twoState.policyValue_unique halfPolicy ?_).symm
+  funext s
+  change FiniteProbability.expectation half (fun a ↦ twoState.actionValue halfValue s a) =
+    halfValue s
+  simp only [actionValue_twoState]
+  cases s <;> norm_num [FiniteProbability.expectation, half, halfValue]
+
+private def increaseTrue (_s a : Bool) : ℝ := if a then 1 else -1
+
+example : twoState.policyGradient halfPolicy initial increaseTrue = 2 := by
+  rw [twoState.policy_gradient_formula halfPolicy initial_mem]
+  have hQ (s : Bool) :
+      (∑ a, increaseTrue s a * twoState.actionValue (twoState.policyValue halfPolicy) s a) = 1 := by
+    rw [policyValue_half]
+    cases s <;> norm_num [actionValue_twoState, increaseTrue, halfValue]
+  simp only [hQ, mul_one]
+  have hrow (s : Bool) : (∑ a, twoState.occupancy halfPolicy initial s a) =
+      twoState.stateOccupancy halfPolicy initial s := by
+    simp only [FiniteMDP.occupancy, ← mul_sum, (halfPolicy s).2.2, mul_one]
+  calc
+    _ = ∑ s, ∑ a, twoState.occupancy halfPolicy initial s a :=
+      sum_congr rfl fun s _ ↦ (hrow s).symm
+    _ = (∑ s, initial s) / (1 - twoState.discount) :=
+      (twoState.occupancy_feasible halfPolicy initial_mem).total_mass twoState
+    _ = 2 := by rw [initial_mem.2, twoState_discount]; norm_num
 
 /-- At time two the current state is always false, but the action remembers the first
 sampled action, which was a fair coin. Thus the policy cannot be replaced by a deterministic

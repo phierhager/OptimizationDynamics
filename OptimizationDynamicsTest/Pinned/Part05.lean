@@ -266,6 +266,65 @@ info: @OptimizationDynamics.FiniteMDP.historyReturn_le_of_policyOperator_le_add 
 #check @OptimizationDynamics.FiniteMDP.historyReturn_le_of_policyOperator_le_add
 
 /--
+info: @OptimizationDynamics.FiniteMDP.isUnit_policyResolventArgument : ∀ {S : Type u_1} {A : S → Type u_2} [inst : Fintype S]
+  [inst_1 : (s : S) → Fintype (A s)] (M : OptimizationDynamics.FiniteMDP S A)
+  (π : OptimizationDynamics.StationaryPolicy S A), IsUnit (M.policyResolventArgument fun s ↦ ↑(π s))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMDP.isUnit_policyResolventArgument
+
+/--
+info: @OptimizationDynamics.FiniteMDP.expectation_policyResolvent : ∀ {S : Type u_1} {A : S → Type u_2} [inst : Fintype S]
+  [inst_1 : (s : S) → Fintype (A s)] (M : OptimizationDynamics.FiniteMDP S A)
+  (π : OptimizationDynamics.StationaryPolicy S A) {μ : S → ℝ},
+  μ ∈ OptimizationDynamics.simplex S →
+    ∀ (g : S → ℝ),
+      OptimizationDynamics.FiniteProbability.expectation μ
+          ((Ring.inverse (M.policyResolventArgument fun s ↦ ↑(π s))) g) =
+        ∑ s, M.stateOccupancy π μ s * g s
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMDP.expectation_policyResolvent
+
+/--
+info: @OptimizationDynamics.FiniteMDP.policy_gradient_formula : ∀ {S : Type u_1} {A : S → Type u_2} [inst : Fintype S]
+  [inst_1 : (s : S) → Fintype (A s)] (M : OptimizationDynamics.FiniteMDP S A)
+  (π : OptimizationDynamics.StationaryPolicy S A) {μ : S → ℝ},
+  μ ∈ OptimizationDynamics.simplex S →
+    ∀ (h : (s : S) → A s → ℝ),
+      (M.policyGradient π μ) h = ∑ s, M.stateOccupancy π μ s * ∑ a, h s a * M.actionValue (M.policyValue π) s a
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMDP.policy_gradient_formula
+
+/--
+info: @OptimizationDynamics.FiniteMDP.policy_return_has_fderiv_at : ∀ {S : Type u_1} {A : S → Type u_2} [inst : Fintype S]
+  [inst_1 : (s : S) → Fintype (A s)] (M : OptimizationDynamics.FiniteMDP S A) {E : Type u_3}
+  [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E] (π : E → OptimizationDynamics.StationaryPolicy S A) (x : E)
+  (Dπ : E →L[ℝ] (s : S) → A s → ℝ),
+  HasFDerivAt (fun θ s ↦ ↑(π θ s)) Dπ x →
+    ∀ (μ : S → ℝ),
+      HasFDerivAt (fun θ ↦ OptimizationDynamics.FiniteProbability.expectation μ (M.policyValue (π θ)))
+        (M.policyGradient (π x) μ ∘SL Dπ) x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMDP.policy_return_has_fderiv_at
+
+/--
+info: @OptimizationDynamics.FiniteMDP.policy_gradient_baseline_invariance : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] (M : OptimizationDynamics.FiniteMDP S A)
+  (π : OptimizationDynamics.StationaryPolicy S A) {μ : S → ℝ},
+  μ ∈ OptimizationDynamics.simplex S →
+    ∀ (h : (s : S) → A s → ℝ),
+      (∀ (s : S), ∑ a, h s a = 0) →
+        ∀ (b : S → ℝ),
+          (M.policyGradient π μ) h =
+            ∑ s, M.stateOccupancy π μ s * ∑ a, h s a * (M.actionValue (M.policyValue π) s a - b s)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMDP.policy_gradient_baseline_invariance
+
+/--
 info: @OptimizationDynamics.FiniteZeroSumGame.history_saddle_gap_le_residual : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3}
   [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype B] [inst_3 : Nonempty A] [inst_4 : Nonempty B]
   (G : OptimizationDynamics.FiniteZeroSumGame S A B) (v : S → ℝ)

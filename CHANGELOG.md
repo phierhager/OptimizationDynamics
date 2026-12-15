@@ -16,6 +16,9 @@
 - Construct the optimal action-value function by the Q-Bellman contraction. Prove exact
   Q-value iteration convergence and residual bounds, and a policy-loss guarantee for policies
   greedy with respect to approximate Q-functions.
+- Prove the finite discounted policy-gradient theorem from a constructed invertible Bellman
+  resolvent, including smooth parameterized return derivatives, the occupancy-weighted
+  Q-gradient formula, and state-dependent baseline invariance.
 - Construct invariant probabilities for arbitrary nonempty finite chains. Prove Doeblin
   total-variation mixing, construct unique centered Poisson solutions, and bound expected
   empirical-average bias through the Poisson equation.

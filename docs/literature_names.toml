@@ -2,6 +2,9 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.FiniteMDP.policy_gradient_formula" = "Finite discounted policy gradient with unnormalized state occupancy"
+"OptimizationDynamics.FiniteMDP.policy_return_has_fderiv_at" = "Discounted return derivative for smooth finite randomized policy families"
+"OptimizationDynamics.FiniteMDP.policy_gradient_baseline_invariance" = "State-dependent baseline invariance of finite policy gradients"
 "OptimizationDynamics.FiniteZeroSumGame.history_saddle_gap_le_residual" = "Full-history approximate saddle certificate from the Shapley residual"
 "OptimizationDynamics.FiniteZeroSumGame.shapley_value_error_le" = "Geometric supremum-norm Shapley continuation error"
 "OptimizationDynamics.FiniteZeroSumGame.shapley_policy_gap_le" = "Uniform full-history saddle-gap rate for extracted Shapley strategies"
@@ -402,6 +405,7 @@
 [fields]
 "OptimizationDynamics.Convergence.MarkovChain" = "Markov chains and Markovian sampling"
 "OptimizationDynamics.DecisionProcess" = "Markov decision processes"
+"OptimizationDynamics.DecisionProcess.Finite.PolicyGradient" = "Policy gradients and reinforcement learning"
 "OptimizationDynamics.Convergence.DecisionProcess" = "Dynamic programming"
 "OptimizationDynamics.Game.MatrixValue" = "Zero-sum matrix games"
 "OptimizationDynamics.Game.Stochastic" = "Stochastic games"

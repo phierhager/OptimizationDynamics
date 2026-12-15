@@ -14,7 +14,7 @@ stated in its evidence. **Partial** identifies a restricted theorem, interface-o
 or a remaining generalization. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 3 Checked, 89 Partial, 543 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 3 Checked, 90 Partial, 542 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -30,7 +30,8 @@ provenance rather than inferring a general literature theorem from a topic name.
    Infinite state-action trajectory laws, finite full-history optimality, invariant probabilities,
    Doeblin mixing and Poisson solvability are proved.
 3. Next learning and existence work: stochastic policy evaluation and Q-learning, simultaneous
-   finite Markov-game equilibrium existence, policy-gradient and mirror-descent bridges.
+   finite Markov-game equilibrium existence, and policy mirror-descent bridges. The finite
+   discounted policy-gradient theorem is proved through the Bellman resolvent and occupancies.
 4. Continuous-time work: controlled ODE/inclusion existence, dynamic programming and HJB,
    adjoints and Pontryagin; compatible upstream stochastic calculus before controlled SDEs.
 5. Infinite-dimensional work: mean-field consistency existence, transport/PDE formulations,
@@ -445,7 +446,7 @@ its existing local and upstream coverage and select a precise full or restricted
 | 15.10 | SARSA convergence. | Unassessed | — |
 | 15.11 | Markovian-noise Q-learning. | Unassessed | — |
 | 15.12 | Finite-time Q-learning bounds. | Unassessed | — |
-| 15.13 | Policy gradient theorem. | Unassessed | — |
+| 15.13 | Policy gradient theorem. | Partial | [PolicyGradient](../OptimizationDynamics/DecisionProcess/Finite/PolicyGradient.lean): Finite discounted smooth-policy return differentiability, constructed resolvent inverse, occupancy-weighted Q-gradient, and baseline invariance for zero-row-sum directions. General measurable and average-cost versions remain open. |
 | 15.14 | REINFORCE. | Unassessed | — |
 | 15.15 | Natural policy gradient. | Unassessed | — |
 | 15.16 | Fisher information on policy spaces. | Unassessed | — |

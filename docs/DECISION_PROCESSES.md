@@ -20,6 +20,7 @@ They are opt-in and use the pinned Lean and mathlib v4.34.1 without additional d
 | `Convergence.MarkovChain.Ergodic` | Expected empirical-average bias at most `2 * norm(poisson bias) / horizon` and convergence |
 | `DecisionProcess.Finite.Basic` | Discounted Bellman policy and optimality contractions; constructed fixed points and uniqueness |
 | `DecisionProcess.Finite.ActionValue` | Q-Bellman contraction, a constructed optimal Q-function, recovery of the optimal state value, and approximate-greedy policy-loss bounds |
+| `DecisionProcess.Finite.PolicyGradient` | Constructed invertible Bellman resolvent, return differentiability for smooth policy parameterizations, occupancy-weighted Q-gradient, and baseline invariance |
 | `DecisionProcess.Finite.Optimality` | Deterministic optimal stationary policies, policy improvement, and Bellman residual bounds |
 | `DecisionProcess.Finite.Occupancy` | Convergent discounted visitation series, flow constraints, total mass, performance differences, and an attained occupancy LP optimum |
 | `DecisionProcess.Finite.OccupancyPolicy` | Realization of every feasible discounted occupancy by a stationary randomized policy; attained primal and dual LPs |
@@ -88,6 +89,17 @@ minimizes its continuation values state by state. Its constructed unique fixed p
 for a table with supremum error `ε` from `optimalQ` has state-value loss at most
 `2 * ε / (1-discount)`. Exact Q-value iteration has geometric convergence and residual error
 certificates. Sampled Q-learning is a separate stochastic approximation problem.
+
+For randomized finite policies, the discounted transition has norm at most one, so strict
+discounting constructs an invertible Bellman resolvent. Differentiation of this inverse gives
+the return derivative for every smooth parameterization of normalized randomized policies.
+In ambient policy-coordinate direction `h`, the derivative is
+`sum_s stateOccupancy(π,μ,s) * sum_a h(s,a) * actionValue(policyValue(π),s,a)`.
+Zero action probabilities are permitted. Because the discounted occupancy is unnormalized,
+the formula has no further `1/(1-discount)` factor. Any state-dependent baseline may be
+subtracted from Q-values when the direction's action weights sum to zero at each state.
+This establishes a finite policy-gradient theorem; sampling estimators, natural gradients,
+and stochastic policy-optimization convergence require additional results.
 
 State occupancies and state-action occupancies are **unnormalized**:
 

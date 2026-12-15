@@ -97,6 +97,7 @@ public import OptimizationDynamics.DecisionProcess.Finite.MarginalFlow
 public import OptimizationDynamics.DecisionProcess.Finite.Occupancy
 public import OptimizationDynamics.DecisionProcess.Finite.OccupancyPolicy
 public import OptimizationDynamics.DecisionProcess.Finite.Optimality
+public import OptimizationDynamics.DecisionProcess.Finite.PolicyGradient
 public import OptimizationDynamics.DistributedOptimization
 public import OptimizationDynamics.Dynamics.BilinearModes
 public import OptimizationDynamics.Dynamics.BilinearRotation

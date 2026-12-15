@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 294 literature results, 2 original results, 98 folklore facts.
+Summary: 294 literature results, 2 original results, 101 folklore facts.
 
 ## Results from the literature
 
@@ -322,6 +322,9 @@ Summary: 294 literature results, 2 original results, 98 folklore facts.
 | `OptimizationDynamics.FiniteMDP.performance_difference` | Performance difference for two stationary randomized policies, with unnormalized discounted visitation. Costs and advantages use the minimization sign convention. |
 | `OptimizationDynamics.FiniteMDP.policyIteration_one_step_error_le` | One greedy policy-improvement step contracts the optimal-value error. |
 | `OptimizationDynamics.FiniteMDP.policyValue_qGreedy_error_le` | A policy greedy for an approximate Q-function loses at most twice its supremum error relative to the optimal Q-function, divided by `1-discount`. |
+| `OptimizationDynamics.FiniteMDP.policy_gradient_baseline_invariance` | Subtracting any state-dependent baseline preserves the derivative in every direction whose action weights sum to zero at each state. |
+| `OptimizationDynamics.FiniteMDP.policy_gradient_formula` | The finite discounted policy-gradient formula: occupancy-weighted action values, with unnormalized discounted state occupancy and arbitrary real policy-coordinate directions. |
+| `OptimizationDynamics.FiniteMDP.policy_return_has_fderiv_at` | Every differentiable parameterization of randomized finite policies has the return derivative given by composing its policy derivative with the constructed policy gradient. |
 | `OptimizationDynamics.FiniteMDP.qValueIteration_error_le` | The supremum-norm error of exact Q-iteration contracts by `discount^n`. |
 | `OptimizationDynamics.FiniteMDP.qValueIteration_error_le_residual` | Consecutive computed Q-iterates give an a posteriori bound for the optimal Q-error. |
 | `OptimizationDynamics.FiniteMDP.qValueIteration_greedy_policy_convergence` | The extracted policies' values converge to the optimum even if greedy actions are discontinuous at ties. No convergence or uniqueness of the action choices is needed. |

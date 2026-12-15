@@ -130,8 +130,35 @@ negative parts define finite absolutely continuous atomless measures. Finite-dim
 continuous linear coordinates then give a simultaneous proportional split for any Bochner
 integrable map into any finite-dimensional real normed target. This target need not be
 Hilbert, and the integrand may be unbounded and change sign. Its measurable-set integral
-range is convex. These results use a finite source measure and a constant proportion `t`;
-general measurable-weight partitioning is not claimed.
+range is convex. These proportional results use a finite source measure and a constant `t`.
+
+[Weighted L2 splitting](../OptimizationDynamics/ForMathlib/MeasureTheory/Integral/LyapunovWeightedL2.lean)
+constructs a measurable set `A` with `∫_A f = ∫ w • f` when `f` belongs to `L²`, the target is
+any finite-dimensional real normed space, the source is finite and intrinsically atomless,
+and `w` is almost-everywhere strongly measurable with values in `[0,1]` almost everywhere.
+The feasible scalar `L²` weights that preserve the vector integral form a closed, convex,
+bounded set. Existing Hilbert reflexivity gives weak compactness, and Krein–Milman gives
+an extreme weight. Finite-dimensional perturbations supported on small disjoint positive
+sets force it to be binary almost everywhere. Its measurable level set is the required `A`.
+
+[Weighted integrable splitting](../OptimizationDynamics/ForMathlib/MeasureTheory/Integral/LyapunovWeighted.lean)
+extends this to every Bochner integrable `f` by using the norm of a strongly measurable
+representative as a density. The weighted measure is finite and atomless, and the scaled
+integrand is bounded. The proof handles zero density explicitly: the original integrand
+vanishes almost everywhere there, so exact Bochner density identities transfer the event
+back to the original measure. The same event can preserve every vector integral in a finite
+family. No target measurable structure, source topology, supplied event, or new `L¹` dual
+representation is required.
+
+[Lyapunov partitions](../OptimizationDynamics/ForMathlib/MeasureTheory/Integral/LyapunovPartition.lean)
+construct a measurable partition from nonnegative almost-everywhere strongly measurable
+weights `wᵢ` summing almost everywhere to one. For integrable maps `fⱼ` indexed by the same
+finite nonempty type, the partition satisfies every cross identity
+`∫_(Aᵢ) fⱼ = ∫ wᵢ • fⱼ`. Its glued integral is `∫ Σᵢ 1_(Aᵢ) fᵢ = Σᵢ ∫ wᵢ • fᵢ`.
+Both `Fin m` with `m ≠ 0` and arbitrary finite nonempty outcome types are supported.
+The events are disjoint and cover the source everywhere, including null regions where
+the input weights need not be nonnegative or sum to one. The source sigma-algebra is not
+completed, and no partition is supplied.
 
 [Aumann Lyapunov](../OptimizationDynamics/ForMathlib/MeasureTheory/Integral/AumannLyapunov.lean)
 proves Richter–Aumann convexity of the raw Aumann integral over a finite intrinsically
@@ -142,8 +169,8 @@ measurable event on which they are glued to attain the requested convex combinat
 
 For an atomless probability measure, a finite constant fiber `K` has raw integral exactly
 `convexHull ℝ K`. Every hull point is an actual selection integral. This finite constant-set
-result does not assert convex-hull invariance for general moving fibers. Measurable-weight
-partitions, moving-fiber purification, and closedness for general nonconvex compact-valued
+result does not assert convex-hull invariance for general moving fibers. Moving-fiber
+purification and closedness for general nonconvex compact-valued
 correspondences remain to be formalized.
 
 ## Attained linear interchange
@@ -207,6 +234,15 @@ signed integrand in the real product space with its supremum norm. On the nonato
 interval, fibers `{-1,1}` have the full raw interval integral `[-1,1]`, and three planar
 choices attain their barycenter. Under a Dirac measure, the two-point raw integral remains
 two-point and excludes zero.
+
+[Weighted Lyapunov tests](../OptimizationDynamicsTest/LyapunovWeighted.lean) construct an
+event of mass `1/2` with signed moment `1/12` from a nonconstant weight. A truncated
+`x^(-1/2)` integrand is proved integrable and not square-integrable, and vanishes on a region
+of positive measure. The constructed event still preserves its weighted integral. An
+unattainable mass checks the necessity of the `[0,1]` weight bound. State-dependent binary
+weights and planar vector costs give an everywhere partition preserving all cross integrals
+and the glued cost, even though weights are negative outside the source probability's
+support. An empty outcome type cannot partition a nonempty source.
 
 Selected basic arguments are adapted from the Apache-2.0 TauCeti selection-expectation file
 at `414a5ac22febf8b4613e50bf57ea1d1e7caa7175`; the local files preserve the original notices,

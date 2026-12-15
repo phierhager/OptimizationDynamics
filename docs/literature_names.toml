@@ -2,6 +2,11 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"MeasureTheory.exists_measurableSet_setIntegral_eq_of_memLp_two" = "Measurable-weight Lyapunov splitting through scalar L2 weak compactness"
+"MeasureTheory.exists_measurableSet_setIntegral_eq" = "Measurable-weight Lyapunov splitting for integrable finite-dimensional vector maps"
+"MeasureTheory.exists_measurableSet_setIntegral_eq_of_finite" = "Simultaneous measurable-weight splitting of finitely many vector integrands"
+"MeasureTheory.exists_partition_setIntegral_eq" = "Lyapunov measurable simplex partitions preserving all cross vector integrals"
+"MeasureTheory.exists_partition_setIntegral_eq_fintype" = "Measurable-weight Lyapunov partitions for arbitrary finite nonempty outcome types"
 "MeasureTheory.exists_subset_measureReal_eq_smul" = "Lyapunov simultaneous proportional splitting of finite atomless measure families"
 "MeasureTheory.convex_range_measureReal" = "Convex range of a finite family of finite atomless measures"
 "MeasureTheory.exists_subset_setIntegral_eq_smul_of_finite" = "Simultaneous proportional splitting of finitely many signed integrals"

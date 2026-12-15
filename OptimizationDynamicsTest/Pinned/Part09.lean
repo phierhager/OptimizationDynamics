@@ -422,3 +422,67 @@ info: @OptimizationDynamics.Correspondence.aumannIntegral_const_finite_of_isAtom
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.Correspondence.aumannIntegral_const_finite_of_isAtomless
+
+/--
+info: @MeasureTheory.exists_measurableSet_setIntegral_eq_of_memLp_two : ∀ {Ω : Type u_1} {E : Type u_2}
+  [inst : MeasurableSpace Ω] [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure μ],
+  MeasureTheory.IsAtomless μ →
+    ∀ {f : Ω → E},
+      MeasureTheory.MemLp f 2 μ →
+        ∀ {w : Ω → ℝ},
+          MeasureTheory.AEStronglyMeasurable w μ →
+            (∀ᵐ (ω : Ω) ∂μ, w ω ∈ Set.Icc 0 1) → ∃ A, MeasurableSet A ∧ ∫ (ω : Ω) in A, f ω ∂μ = ∫ (ω : Ω), w ω • f ω ∂μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.exists_measurableSet_setIntegral_eq_of_memLp_two
+
+/--
+info: @MeasureTheory.exists_measurableSet_setIntegral_eq : ∀ {Ω : Type u_1} {E : Type u_2} [inst : MeasurableSpace Ω]
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℝ E] [FiniteDimensional ℝ E] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsFiniteMeasure μ],
+  MeasureTheory.IsAtomless μ →
+    ∀ {f : Ω → E},
+      MeasureTheory.Integrable f μ →
+        ∀ {w : Ω → ℝ},
+          MeasureTheory.AEStronglyMeasurable w μ →
+            (∀ᵐ (ω : Ω) ∂μ, w ω ∈ Set.Icc 0 1) → ∃ A, MeasurableSet A ∧ ∫ (ω : Ω) in A, f ω ∂μ = ∫ (ω : Ω), w ω • f ω ∂μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.exists_measurableSet_setIntegral_eq
+
+/--
+info: @MeasureTheory.exists_measurableSet_setIntegral_eq_of_finite : ∀ {Ω : Type u_1} {E : Type u_2}
+  [inst : MeasurableSpace Ω] [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure μ] {ι : Type u_3} [Finite ι],
+  MeasureTheory.IsAtomless μ →
+    ∀ {f : ι → Ω → E},
+      (∀ (i : ι), MeasureTheory.Integrable (f i) μ) →
+        ∀ {w : Ω → ℝ},
+          MeasureTheory.AEStronglyMeasurable w μ →
+            (∀ᵐ (ω : Ω) ∂μ, w ω ∈ Set.Icc 0 1) →
+              ∃ A, MeasurableSet A ∧ ∀ (i : ι), ∫ (ω : Ω) in A, f i ω ∂μ = ∫ (ω : Ω), w ω • f i ω ∂μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.exists_measurableSet_setIntegral_eq_of_finite
+
+/--
+info: @MeasureTheory.exists_partition_setIntegral_eq : ∀ {Ω : Type u_1} {E : Type u_2} [inst : MeasurableSpace Ω]
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℝ E] [FiniteDimensional ℝ E] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsFiniteMeasure μ],
+  MeasureTheory.IsAtomless μ →
+    ∀ {m : ℕ} [NeZero m] {f : Fin m → Ω → E},
+      (∀ (j : Fin m), MeasureTheory.Integrable (f j) μ) →
+        ∀ {w : Fin m → Ω → ℝ},
+          (∀ (i : Fin m), MeasureTheory.AEStronglyMeasurable (w i) μ) →
+            (∀ (i : Fin m), ∀ᵐ (ω : Ω) ∂μ, 0 ≤ w i ω) →
+              (∀ᵐ (ω : Ω) ∂μ, ∑ i, w i ω = 1) →
+                ∃ A,
+                  (∀ (i : Fin m), MeasurableSet (A i)) ∧
+                    Pairwise (Function.onFun Disjoint A) ∧
+                      ⋃ i, A i = Set.univ ∧
+                        (∀ (i j : Fin m), ∫ (ω : Ω) in A i, f j ω ∂μ = ∫ (ω : Ω), w i ω • f j ω ∂μ) ∧
+                          ∫ (ω : Ω), ∑ i, (A i).indicator (f i) ω ∂μ = ∑ i, ∫ (ω : Ω), w i ω • f i ω ∂μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.exists_partition_setIntegral_eq

@@ -215,6 +215,9 @@ public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.AumannLyapu
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.AumannMaximum
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.IntegrableSelections
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.Lyapunov
+public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.LyapunovPartition
+public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.LyapunovWeighted
+public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.LyapunovWeightedL2
 public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.Castaing
 public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.CompactCorrespondence
 public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.Graph

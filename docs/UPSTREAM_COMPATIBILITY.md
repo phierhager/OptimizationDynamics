@@ -279,7 +279,27 @@ nonatomic convexity of the existing raw Aumann integral for arbitrary fibers. A 
 constant-fiber formula uses existing convex-hull and integral bounds. No new integral,
 correspondence, or atomlessness definition is introduced.
 
-The separately inspected PaperLib Lindenstrauss proof uses newer `L¹` dual-representation
-interfaces and a larger measurable-projection dependency. It is not imported or counted as
-proved here; the selected finite rounding proof avoids those dependencies on the pinned
-v4.34.1. All local results and auxiliaries are included in the standard-axiom audit.
+## Measurable-weight Lyapunov splitting and partitions
+
+The [PaperLib Aumann–Lyapunov module](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/MeasureTheory/Integral/AumannLyapunov.lean)
+at exact revision `6fbdced1be1cb1154052f19f5ca64052e32dc819` was read in full (1055 lines).
+It uses Lean v4.36.0 and the previously audited Apache-2.0 project license. Its
+measurable-weight splitting proof uses newer `L¹` dual-representation interfaces, and its
+convex-hull purification proof additionally uses a larger measurable-projection dependency.
+
+Selected positive-subset and finite-kernel perturbation arguments are adapted, with the
+source path, revision, license, and modification notes retained. The local proof applies
+the existing scalar `L²` constraint closedness, convexity, and boundedness results, existing
+weak-space/reflexivity calculus, and pinned mathlib Holder pairing and Krein–Milman. This
+constructs a binary extreme weight without importing the newer `L¹` dual representation.
+A local norm-density reduction proves the general `L¹` result, with zero-density regions
+handled explicitly. A finite-family wrapper preserves all integrals in one event.
+
+The selected finite simplex-partition induction is then ported to the shared intrinsic
+atomlessness and weighted splitting interfaces. A local finite-type wrapper gives an
+everywhere disjoint partition with all cross integral identities and its actual glued
+integral. It does not assume a partition or a selector. No alternate weak topology,
+reflexivity, integral, or correspondence definition is introduced, and the Lean/mathlib
+v4.34.1 dependencies are unchanged. The source's moving-fiber convex-hull purification and
+measurable-projection modules are not imported or counted as proved. All local results and
+auxiliaries are included in the standard-axiom audit.

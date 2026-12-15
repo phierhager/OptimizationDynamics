@@ -18,19 +18,42 @@ whole-project revision.
 | [harfe fixed-point theorems](https://github.com/harfe/fixed-point-theorems-lean4/blob/main/lean-toolchain) | `v4.35.0` | `a6aff065db2882c535684f8c5bcd4f16e9a23915` |
 | [vltanh fixed-point theorems](https://github.com/vltanh/lean4-fixed-point/blob/main/lean-toolchain) | `v4.36.0-rc2` | `0fc4336929df18cb6edbdcce0498f49d38877271` |
 
-Different pins establish that these are not already checked dependencies of the current
-v4.34.1 build. They do not prove that a port is impossible. No source-level compatibility,
-license, or completeness assessment is claimed from toolchain inspection alone. A follow-up
-integration must select a full commit, review the mathematical definitions and theorem
-assumptions, reconcile Lean/mathlib versions, and run both projects' checks before adoption.
+The non-adopted projects' different pins establish that their current heads are not checked
+dependencies of this v4.34.1 build. They do not prove that a port is impossible. The following
+fixed-point integration was tested at full source revisions instead of their current heads.
 
-For the two fixed-point candidates, the READMEs and license files were also inspected.
-The harfe project has an MIT permission notice (`LICENSE` blob
-`5c0d13a10ee9d860d8fd71c02880d986df549b95`); the vltanh project carries Apache-2.0
-(`LICENSE` blob `8dada3edaf50dbc082c9a125058f25def75e625a`). Their README claims about
-completed Brouwer, Kakutani, or Schauder proofs have not yet been validated against a pinned
-full commit or an axiom audit in this workspace. They are candidates for the remaining
-fixed-point and equilibrium-existence work; neither is adopted as a dependency.
+## Adopted fixed-point proofs
+
+The Lake dependency [harfe fixed-point theorems](https://github.com/harfe/fixed-point-theorems-lean4/tree/d9c3aba7340f21a13df59c61d92bfe9622e40da2)
+is pinned to `d9c3aba7340f21a13df59c61d92bfe9622e40da2`, whose own Lean/mathlib pin is
+v4.34.0. All seven library modules compile **without source changes** under this repository's
+Lean v4.34.1 and exact mathlib revision. The isolated compatibility checkout changed only the
+build configuration and manifest. The actual dependency checkout retains its original source,
+configuration, and [MIT permission notice](https://github.com/harfe/fixed-point-theorems-lean4/blob/d9c3aba7340f21a13df59c61d92bfe9622e40da2/LICENSE).
+The root manifest keeps mathlib at `d13f23b723b8a846827a245b89c10fc7d3f11612`.
+Use `lake --keep-toolchain update fixed-point-theorems` for a targeted dependency refresh;
+the root toolchain and exact dependency commit must remain pinned during that operation.
+
+Its Brouwer theorem constructs a fixed point on every nonempty compact convex subset of a
+finite-dimensional real normed space, using cubical Sperner and a homeomorphism reduction.
+Its Kakutani theorem uses that Brouwer theorem for nonempty convex values contained in a
+compact convex domain and a closed graph over the domain. No candidate fixed point is supplied.
+A semantic audit of **all 354 declarations in all seven modules**, including auxiliary proofs,
+found only `propext`, `Classical.choice`, and `Quot.sound`. The regular `lake exe audit` gate now
+checks this dependency as well as every OptimizationDynamics declaration.
+
+Five source files from [vltanh fixed-point theorems](https://github.com/vltanh/lean4-fixed-point/tree/5f650f00b1db63837a452696331a98ca886b94a8)
+were ported to the same toolchain: `Common/SchauderProjection`, `Brouwer/Polytope`,
+`Schauder/Limit`, `Schauder/Projection`, and `Schauder/CompactImage`. The upstream pin is
+v4.36.0-rc2; **the full newer project is not a dependency or a claimed compatible build**.
+The port changes imports, namespaces, and the finite-dimensional Brouwer proof supplier.
+Each adapted file retains The-Anh Vu-Le's copyright, Apache-2.0 notice, source path, exact
+commit, and modification notice. The library's standard semantic audit checks all ported
+proofs. The upstream challenge file containing unproved statements is not used.
+
+The resulting [fixed-point guide](FIXED_POINTS.md) specifies the public interfaces and their
+assumptions. Bibliographic provenance links the exact software revisions, rather than treating
+README claims as proof evidence.
 
 The current additions reuse mathlib's `Kernel`, `IsMarkovKernel`, `PMF`, Ionescu–Tulcea
 trajectory construction, and Banach fixed-point theorem. They reuse Optimization Dynamics'

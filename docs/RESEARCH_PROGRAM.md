@@ -6,7 +6,7 @@ The branch also includes the subsequent v0.2.0 release metadata from
 `af0bc3856c05606cb076cdc7c18a76c3d499ef2d`.
 The current branch develops controlled processes, finite-chain invariance and mixing, Poisson
 equations, full-history discounted MDP optimality, Markov games, discrete control, and finite
-mean-field populations. It does
+mean-field populations, fixed-point foundations, and finite mixed Nash existence. It does
 **not** complete the full P0/P1/P2 program.
 
 **Checked** identifies an implemented interface or reused upstream fact at the exact scope
@@ -14,7 +14,7 @@ stated in its evidence. **Partial** identifies a restricted theorem, interface-o
 or a remaining generalization. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 3 Checked, 93 Partial, 539 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 5 Checked, 94 Partial, 536 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -25,6 +25,7 @@ provenance rather than inferring a general literature theorem from a topic name.
 1. Current foundation: existing simplex and minimax → finite/measurable controlled kernels →
    Bellman contractions → constructed policy values and optimal stationary policies →
    discounted occupancies and LP optimum → Markov best-response MDPs and mixed Shapley saddles.
+   Audited Brouwer/Kakutani and ported Schauder now give compact-convex VI and finite Nash existence.
 2. Further probability work: consistency between finite and measurable full-history laws,
    partial-observation policies, pathwise ergodicity, martingale and Markovian-sampling bounds.
    Infinite state-action trajectory laws, finite full-history optimality, invariant probabilities,
@@ -48,7 +49,7 @@ its existing local and upstream coverage and select a precise full or restricted
 | 2.02 | General set-valued continuity calculus. | Unassessed | — |
 | 2.03 | Berge maximum theorem integration. | Unassessed | — |
 | 2.04 | Measurable selection theorems. | Unassessed | — |
-| 2.05 | Brouwer, Kakutani and Schauder fixed-point interfaces. | Unassessed | — |
+| 2.05 | Brouwer, Kakutani and Schauder fixed-point interfaces. | Checked | [Fixed-point guide](FIXED_POINTS.md): Audited pinned Brouwer/Kakutani proofs, arbitrary-dimensional compact-convex Schauder, and Banach relatively compact image form. |
 | 2.06 | Ky Fan inequalities. | Unassessed | — |
 | 2.07 | General minimax theorem integration. | Unassessed | — |
 | 2.08 | Weak and weak-star compactness calculus. | Unassessed | — |
@@ -187,7 +188,7 @@ its existing local and upstream coverage and select a precise full or restricted
 
 | ID | Requested entry | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
-| 7.01 | General compact-convex VI existence. | Unassessed | — |
+| 7.01 | General compact-convex VI existence. | Partial | [Existence](../OptimizationDynamics/VI/Existence.lean): Every continuous dual field on a nonempty compact convex finite-dimensional domain has a solution; infinite-dimensional weak-topology forms remain. |
 | 7.02 | Coercive VI existence in unbounded domains. | Unassessed | — |
 | 7.03 | Infinite-dimensional pseudomonotone operators. | Unassessed | — |
 | 7.04 | Quasi-variational inequalities. | Unassessed | — |
@@ -265,7 +266,7 @@ its existing local and upstream coverage and select a precise full or restricted
 
 | ID | Requested entry | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
-| 10.01 | General finite mixed Nash existence. | Unassessed | — |
+| 10.01 | General finite mixed Nash existence. | Checked | [NashExistence](../OptimizationDynamics/Game/NashExistence.lean): Arbitrary finite player/action sets with nonempty actions, via continuous VI existence on product simplices. |
 | 10.02 | Debreu–Glicksberg–Fan equilibrium existence. | Unassessed | — |
 | 10.03 | General correlated equilibrium existence. | Unassessed | — |
 | 10.04 | Unconditional quantal response equilibrium existence. | Unassessed | — |

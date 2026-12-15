@@ -220,6 +220,12 @@ public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Basic
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Real
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Two
 public import OptimizationDynamics.ForMathlib.Topology.ContinuousMap.Bounded.Lipschitz
+public import OptimizationDynamics.ForMathlib.Topology.FixedPoint.Approximate
+public import OptimizationDynamics.ForMathlib.Topology.FixedPoint.CompactImage
+public import OptimizationDynamics.ForMathlib.Topology.FixedPoint.FiniteDimensional
+public import OptimizationDynamics.ForMathlib.Topology.FixedPoint.FiniteHull
+public import OptimizationDynamics.ForMathlib.Topology.FixedPoint.Projection
+public import OptimizationDynamics.ForMathlib.Topology.FixedPoint.Schauder
 public import OptimizationDynamics.ForMathlib.Topology.MetricSpace.ContractingOrder
 public import OptimizationDynamics.ForMathlib.Topology.Sequences
 public import OptimizationDynamics.Game.Basic
@@ -251,6 +257,7 @@ public import OptimizationDynamics.Game.MobiusPricing.LocalWeightedMinty
 public import OptimizationDynamics.Game.MobiusPricing.LocalWeightedMintyLp
 public import OptimizationDynamics.Game.MobiusPricing.MintyObstruction
 public import OptimizationDynamics.Game.MobiusPricing.PayoffField
+public import OptimizationDynamics.Game.NashExistence
 public import OptimizationDynamics.Game.PopulationDynamics
 public import OptimizationDynamics.Game.Potential
 public import OptimizationDynamics.Game.Rosen
@@ -340,6 +347,7 @@ public import OptimizationDynamics.Sequences.TimeMesh
 public import OptimizationDynamics.StochasticApproximation
 public import OptimizationDynamics.VI.Basic
 public import OptimizationDynamics.VI.Complementarity
+public import OptimizationDynamics.VI.Existence
 public import OptimizationDynamics.VI.Gap
 public import OptimizationDynamics.VI.KKT
 public import OptimizationDynamics.VI.KKT.Basic

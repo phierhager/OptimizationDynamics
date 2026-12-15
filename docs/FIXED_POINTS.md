@@ -1,0 +1,27 @@
+# Fixed-point and equilibrium-existence interfaces
+
+The fixed-point foundation is available through targeted imports; it does not enlarge the
+default import. All domains must be nonempty. Every existence result constructs a witness
+from the stated topological assumptions, without assuming its conclusion.
+
+| Result | Targeted module under `OptimizationDynamics` | Scope |
+| --- | --- | --- |
+| `brouwer_fixedPoint` | `ForMathlib.Topology.FixedPoint.FiniteDimensional` | Real finite-dimensional normed space; compact convex domain; ambient map continuous on the domain and preserving it. |
+| `kakutani_fixedPoint` | `ForMathlib.Topology.FixedPoint.FiniteDimensional` | Same domain; nonempty convex values contained in it; closed graph over the domain. Compact values follow from these assumptions. |
+| `brouwer_fixedPoint_convexHull` | `ForMathlib.Topology.FixedPoint.FiniteHull` | Finite nonempty convex hull in an arbitrary real normed space, by restriction to its finite-dimensional span. |
+| `schauder_fixedPoint` | `ForMathlib.Topology.FixedPoint.Schauder` | Compact convex domain in an arbitrary real normed space; no completeness or finite-dimensionality assumption. |
+| `schauder_fixedPoint_of_isCompact_closure_image` | `ForMathlib.Topology.FixedPoint.CompactImage` | Nonempty closed convex domain in a real Banach space; continuous self-map with relatively compact image. |
+| `VI.exists_isVISolution_of_continuousOn` | `VI.Existence` | Continuous dual-valued field on a compact convex finite-dimensional domain. Monotonicity is not required. |
+| `Game.exists_isNashEquilibrium_mixedExtension` | `Game.NashExistence` | Arbitrary finite normal-form game with a nonempty action set for each player. Losses need not satisfy any monotonicity or potential condition. |
+
+Brouwer and Kakutani use a pinned MIT-licensed dependency. Schauder's finite-net projection,
+finite-span reduction, compactness limit, and relatively compact image reduction are adapted
+from Apache-2.0 sources. Exact revisions, licenses, and the distinction between ported modules
+and whole-project compatibility are recorded in [the upstream audit](UPSTREAM_COMPATIBILITY.md).
+The axiom gate checks every imported declaration of the fixed-point dependency and every
+ported declaration, including auxiliary results.
+
+The variational-inequality proof applies Kakutani to the actual linear-minimizer
+correspondence. Compactness supplies minimizers, convexity supplies convex values, and
+continuity of the field closes the graph. The finite Nash proof then uses continuity of
+expected-loss vectors and the existing Nash–VI equivalence on the product of simplices.

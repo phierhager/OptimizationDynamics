@@ -443,3 +443,28 @@ info: @OptimizationDynamics.VI.exists_linearPairing_vi : ∀ {E : Type u_1} [ins
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.VI.exists_linearPairing_vi
+
+/--
+info: @OptimizationDynamics.VI.exists_isMintySolution_of_isCompact_weak : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {s : Set E},
+  Convex ℝ s →
+    s.Nonempty →
+      IsCompact (⇑(toWeakSpace ℝ E) '' s) →
+        ∀ {F : E → StrongDual ℝ E},
+          OptimizationDynamics.IsMonotoneOn F s → ∃ x, OptimizationDynamics.IsMintySolution F s x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VI.exists_isMintySolution_of_isCompact_weak
+
+/--
+info: @OptimizationDynamics.VI.exists_isVISolution_of_isCompact_weak : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {s : Set E},
+  Convex ℝ s →
+    s.Nonempty →
+      IsCompact (⇑(toWeakSpace ℝ E) '' s) →
+        ∀ {F : E → StrongDual ℝ E},
+          OptimizationDynamics.IsMonotoneOn F s →
+            OptimizationDynamics.IsHemicontinuousOn F s → ∃ x, OptimizationDynamics.IsVISolution F s x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VI.exists_isVISolution_of_isCompact_weak

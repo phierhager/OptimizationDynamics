@@ -270,7 +270,7 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 | Monotone operators and fixed points | Variable-step inexact proximal point and perturbed Krasnosel'skiĭ–Mann convergence. |
 | Convex optimization | Direct acceleration under curvature of the composite when the smooth term may have zero curvature. |
 | Operator splitting | Relative-error resolvent evaluations and inexact forward–backward and forward–backward–forward variants. |
-| Variational inequalities | Coercive existence on unbounded domains and further constraint qualifications for KKT beyond convex Slater. Compact-convex topological existence is covered in the [minimax guide](MINIMAX.md). |
+| Variational inequalities | Brézis-type weak-sequential pseudomonotone existence and further constraint qualifications for KKT beyond convex Slater. Topological, weakly compact, and pairwise pseudomonotone coercive existence are covered in the [minimax guide](MINIMAX.md). |
 | Primal–dual methods | Acceleration on the dual side, adaptive steps, and broader linear-rate regimes. |
 | Flows | Almost-everywhere strong solutions in infinite-dimensional Hilbert spaces, and EVI construction from infinite initial slope or for negative curvature. |
 | Acceleration | Existence at the singular initial time and mesh convergence under the full original regularity hypotheses. |

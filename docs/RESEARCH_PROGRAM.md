@@ -7,7 +7,8 @@ The branch also includes the subsequent v0.2.0 release metadata from
 The current branch develops controlled processes, finite-chain invariance and mixing, Poisson
 equations, full-history discounted MDP optimality, Markov games, discrete control, and finite
 mean-field populations, fixed-point foundations, Berge optimization, KKM and minimax theory,
-topological VI existence, and finite Nash, quantal-response, and Fink equilibrium existence. It does
+topological, weakly compact and coercive VI existence, and finite Nash, quantal-response,
+and Fink equilibrium existence. It does
 **not** complete the full P0/P1/P2 program.
 
 **Checked** identifies an implemented interface or reused upstream fact at the exact scope
@@ -15,7 +16,7 @@ stated in its evidence. **Partial** identifies a restricted theorem, interface-o
 or a remaining generalization. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 11 Checked, 96 Partial, 528 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 11 Checked, 100 Partial, 524 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -56,7 +57,7 @@ its existing local and upstream coverage and select a precise full or restricted
 | 2.05 | Brouwer, Kakutani and Schauder fixed-point interfaces. | Checked | [Fixed-point guide](FIXED_POINTS.md): Audited pinned Brouwer/Kakutani proofs, arbitrary-dimensional compact-convex Schauder, and Banach relatively compact image form. |
 | 2.06 | Ky Fan inequalities. | Checked | [KyFan](../OptimizationDynamics/ForMathlib/Analysis/Convex/KyFan.lean): Lower-semicontinuous/quasiconcave inequality in arbitrary real topological vector spaces, with any real diagonal upper bound; only convexity of strict upper sections at that bound is needed. The [KKM](../OptimizationDynamics/ForMathlib/Analysis/Convex/KKM.lean) foundation includes infinite families with one compact closed fiber and relative-closed compact-domain fibers. |
 | 2.07 | General minimax theorem integration. | Checked | [Minimax](../OptimizationDynamics/ForMathlib/Analysis/Convex/Minimax.lean): Pinned mathlib Sion proof integrated for one compact convex domain, complete densely ordered codomains, and extended-real extrema of real costs; two compact domains additionally give attained real saddles. No finite-dimensionality or boundedness of the maximizing domain is imposed. |
-| 2.08 | Weak and weak-star compactness calculus. | Unassessed | — |
+| 2.08 | Weak and weak-star compactness calculus. | Partial | Existing [WeakSpace](../OptimizationDynamics/ForMathlib/Analysis/Normed/Module/WeakSpace.lean): Weak closure, boundedness, reflexivity, Hilbert-space instances, and weak compactness of bounded closed convex sets, reusing pinned mathlib Banach–Alaoglu. Existing [EberleinSmulian](../OptimizationDynamics/ForMathlib/Analysis/Normed/Module/EberleinSmulian.lean): Weak compactness implies weak sequential compactness, and bounded reflexive-space sequences have weak subsequences. The general converse remains unformalized. These existing foundations are now reused by weak/coercive VI existence. |
 | 2.09 | Fenchel–Rockafellar duality. | Unassessed | — |
 | 2.10 | Maximal monotone sum theorems. | Unassessed | — |
 | 2.11 | Rockafellar cyclic monotonicity theorem. | Unassessed | — |
@@ -193,8 +194,8 @@ its existing local and upstream coverage and select a precise full or restricted
 | ID | Requested entry | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
 | 7.01 | General compact-convex VI existence. | Checked | [TopologicalExistence](../OptimizationDynamics/VI/TopologicalExistence.lean): Linear-pairing VI on any real topological vector space, including weak topologies, under lower semicontinuity of displacement pairings on a nonempty compact convex domain. [Existence](../OptimizationDynamics/VI/Existence.lean): Every continuous normed-space dual field, without finite-dimensionality, completeness, or monotonicity. A countably infinite product cube regression exercises the non-normed interface. |
-| 7.02 | Coercive VI existence in unbounded domains. | Unassessed | — |
-| 7.03 | Infinite-dimensional pseudomonotone operators. | Unassessed | — |
+| 7.02 | Coercive VI existence in unbounded domains. | Partial | [CoerciveExistence](../OptimizationDynamics/VI/CoerciveExistence.lean): Continuous fields in proper normed spaces without monotonicity; pairwise pseudomonotone hemicontinuous fields in arbitrary reflexive normed spaces, including monotone specializations. Closed convex domains may be unbounded. Both a one-sphere outward-pairing criterion and asymptotic normalized-pairing coercivity construct solutions. Brézis-type weak-sequential pseudomonotone generalizations remain. |
+| 7.03 | Infinite-dimensional pseudomonotone operators. | Partial | [WeakExistence](../OptimizationDynamics/VI/WeakExistence.lean): The existing pairwise pseudomonotonicity implication supplies a KKM covering in arbitrary real normed spaces. Weak compactness constructs Minty solutions without field continuity; hemicontinuity gives Stampacchia solutions, with bounded reflexive and coercive unbounded-domain forms. Brézis's weak-sequential operator notion and its full existence theory remain. |
 | 7.04 | Quasi-variational inequalities. | Unassessed | — |
 | 7.05 | Generalized variational inequalities. | Unassessed | — |
 | 7.06 | Stochastic variational inequalities. | Unassessed | — |
@@ -786,9 +787,9 @@ its existing local and upstream coverage and select a precise full or restricted
 
 | ID | Requested entry | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
-| 27.01 | Audit existing upstream formalizations. | Partial | [ControlledProcess](../OptimizationDynamics/Probability/ControlledProcess.lean): Toolchain-file inspection only; see UPSTREAM_COMPATIBILITY.md for the precise scope. |
-| 27.02 | Establish compatible dependencies across Lean projects. | Unassessed | — |
-| 27.03 | Avoid duplicate mathematical definitions. | Partial | [FiniteKernel](../OptimizationDynamics/Probability/FiniteKernel.lean): Reuses the existing simplex, mathlib PMF/kernel/trajectory objects, and static mixed minimax. |
+| 27.01 | Audit existing upstream formalizations. | Partial | [Upstream audit](UPSTREAM_COMPATIBILITY.md): Exact revisions and licenses checked for the adopted fixed-point dependency and ported Schauder/KKM modules; all 354 dependency declarations are semantically audited. Other projects have toolchain or statement-inventory inspection only, as documented per project. |
+| 27.02 | Establish compatible dependencies across Lean projects. | Partial | [Upstream audit](UPSTREAM_COMPATIBILITY.md): The pinned harfe fixed-point dependency compiles unchanged on Lean/mathlib v4.34.1 while preserving the exact root mathlib revision. Selected Schauder and KKM sources from newer toolchains are ported locally. Compatibility of the other candidate libraries remains unestablished. |
+| 27.03 | Avoid duplicate mathematical definitions. | Partial | Reuses the existing simplex, mathlib PMF/kernel/trajectory and hemicontinuity objects, static mixed minimax, and the repository's existing weak-space/reflexivity calculus. [WeakExistence](../OptimizationDynamics/VI/WeakExistence.lean) and [CoerciveExistence](../OptimizationDynamics/VI/CoerciveExistence.lean) use the existing pairwise pseudomonotonicity predicate and Stampacchia/Minty solution interfaces. |
 | 27.04 | Upstream reusable `ForMathlib` results. | Unassessed | — |
 | 27.05 | Unify cost and reward sign conventions. | Partial | [Basic](../OptimizationDynamics/DecisionProcess/Finite/Basic.lean): All new models minimize costs; no global migration of existing APIs. |
 | 27.06 | Unify finite and measurable probability interfaces. | Partial | [FiniteKernel](../OptimizationDynamics/Probability/FiniteKernel.lean): Simplex-to-PMF conversion, transition kernels, and finite-expectation/integral identity. |

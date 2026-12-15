@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 317 literature results, 2 original results, 120 folklore facts.
+Summary: 317 literature results, 2 original results, 133 folklore facts.
 
 ## Results from the literature
 
@@ -419,7 +419,20 @@ Summary: 317 literature results, 2 original results, 120 folklore facts.
 | `OptimizationDynamics.Transport.isLeast_quadraticCost` | **The sorted matching is optimal** (finite, equal-weight quadratic Kantorovich problem). If `x` and `y` monovary, the minimum of `N⁻¹ ∑ᵢ ∑ⱼ Pᵢⱼ (x i - y j)²` over doubly stochastic `P` is attained at the identity and equals `N⁻¹ ∑ᵢ (x i - y i)²`, where `N` is the number of points. |
 | `OptimizationDynamics.Transport.lipschitzExpectationBound_of_coupling` | **Lipschitz expectation bound.** If `π` couples `p` and `q` on `α` and `\|f a - f b\| ≤ L c a b` for all `a, b`, then `\|∑ a, p a * f a - ∑ a, q a * f a\| ≤ L * transportCost c π`. |
 | `OptimizationDynamics.VI.IsVISolution.eq_of_isStronglyMonotoneOn` | **Uniqueness of solutions for strongly monotone operators.** If `F` is `μ`-strongly monotone on `s` with `μ > 0`, the variational inequality has at most one solution. |
+| `OptimizationDynamics.VI.exists_isMintySolution_of_isCompact_weak` | A monotone dual field on a nonempty weakly compact convex domain has a Minty solution. No continuity or hemicontinuity of the field is required. |
+| `OptimizationDynamics.VI.exists_isMintySolution_of_isCompact_weak_of_pseudomonotone` | A pairwise pseudomonotone dual field on a nonempty weakly compact convex domain has a Minty solution. No continuity or hemicontinuity is required for this comparison formulation. |
+| `OptimizationDynamics.VI.exists_isVISolution_of_coercive_proper` | A continuous coercive field on a nonempty closed convex domain in a proper real normed space has a VI solution, even when the domain is unbounded. No monotonicity is required. |
+| `OptimizationDynamics.VI.exists_isVISolution_of_coercive_reflexive` | A monotone hemicontinuous coercive field on a closed convex domain in a reflexive real normed space has a VI solution. Only a strict outward pairing on one sphere is required. |
+| `OptimizationDynamics.VI.exists_isVISolution_of_coercive_reflexive_of_pseudomonotone` | A pairwise pseudomonotone hemicontinuous field on a closed convex domain in a reflexive real normed space has a VI solution under strict outward pairing on one positive-radius sphere. |
+| `OptimizationDynamics.VI.exists_isVISolution_of_compact_truncation` | Compact norm truncation and strict outward pairing give a VI solution on the whole convex domain. Continuity of the field is needed only on the compact truncated domain. |
 | `OptimizationDynamics.VI.exists_isVISolution_of_continuousOn` | A continuous variational inequality on a nonempty compact convex domain of any real normed space has a solution. Ky Fan's inequality supplies the solution without monotonicity. |
+| `OptimizationDynamics.VI.exists_isVISolution_of_isCompact_weak` | A monotone hemicontinuous field has a Stampacchia solution on every nonempty weakly compact convex domain. Hemicontinuity is needed only to pass from Minty to Stampacchia. |
+| `OptimizationDynamics.VI.exists_isVISolution_of_isCompact_weak_of_pseudomonotone` | Pairwise pseudomonotonicity and hemicontinuity give a VI solution on every nonempty weakly compact convex domain in an arbitrary real normed space. |
+| `OptimizationDynamics.VI.exists_isVISolution_of_pairingCoercive_proper` | A continuous asymptotically pairing-coercive field has a VI solution on every closed convex domain of a proper real normed space containing its anchor. |
+| `OptimizationDynamics.VI.exists_isVISolution_of_pairingCoercive_reflexive` | A monotone hemicontinuous asymptotically pairing-coercive field has a VI solution on a closed convex domain of any reflexive real normed space containing its anchor. |
+| `OptimizationDynamics.VI.exists_isVISolution_of_pairingCoercive_reflexive_of_pseudomonotone` | Asymptotic pairing coercivity gives a VI solution for pairwise pseudomonotone hemicontinuous fields on closed convex domains of arbitrary reflexive real normed spaces. |
+| `OptimizationDynamics.VI.exists_isVISolution_of_reflexive` | Closed bounded convex domains in a reflexive real normed space admit VI solutions for every monotone hemicontinuous continuous-dual field. |
+| `OptimizationDynamics.VI.exists_isVISolution_of_reflexive_of_pseudomonotone` | A pairwise pseudomonotone hemicontinuous field has a VI solution on a nonempty bounded closed convex domain of any reflexive real normed space. |
 | `OptimizationDynamics.VI.exists_linearPairing_vi` | **Compact-convex VI existence** for an algebraic-dual field in any real topological vector space. Lower semicontinuity of the displacement pairing is sufficient; a norm or a dual-space topology is not required. This is the linear-pairing consequence of Ky Fan's inequality. |
 | `OptimizationDynamics.VI.isVISolution_iff_neg_mem_normalCone` | **Variational inequalities are normal-cone inclusions.** `x` solves the variational inequality of `F` on `s` if and only if `x ∈ s` and `-F x ∈ N_s(x)`, i.e. `0 ∈ F x + N_s(x)`. |
 | `OptimizationDynamics.VI.naturalResidual_eq_zero_iff` | **The natural residual vanishes exactly at the solutions.** For a metric projection `P` onto `s` and `γ > 0`, `‖z - P (z - γ T z)‖ = 0` if and only if `z` solves the variational inequality of `T` on `s`. |

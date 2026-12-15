@@ -2,6 +2,19 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.VI.exists_isMintySolution_of_isCompact_weak_of_pseudomonotone" = "Weakly compact Minty existence under pairwise pseudomonotonicity"
+"OptimizationDynamics.VI.exists_isVISolution_of_isCompact_weak_of_pseudomonotone" = "Weakly compact pairwise pseudomonotone hemicontinuous VI existence"
+"OptimizationDynamics.VI.exists_isVISolution_of_reflexive_of_pseudomonotone" = "Pairwise pseudomonotone bounded-domain VI existence in reflexive spaces"
+"OptimizationDynamics.VI.exists_isVISolution_of_coercive_reflexive_of_pseudomonotone" = "Pairwise pseudomonotone coercive VI existence in reflexive spaces"
+"OptimizationDynamics.VI.exists_isVISolution_of_pairingCoercive_reflexive_of_pseudomonotone" = "Asymptotic pairing-coercive VI existence under pairwise pseudomonotonicity"
+"OptimizationDynamics.VI.exists_isMintySolution_of_isCompact_weak" = "Minty solution existence for monotone fields on weakly compact convex domains"
+"OptimizationDynamics.VI.exists_isVISolution_of_isCompact_weak" = "Weakly compact monotone hemicontinuous variational inequality existence"
+"OptimizationDynamics.VI.exists_isVISolution_of_reflexive" = "Bounded closed convex variational inequality existence in reflexive spaces"
+"OptimizationDynamics.VI.exists_isVISolution_of_compact_truncation" = "Global variational inequality existence from compact truncation and outward pairing"
+"OptimizationDynamics.VI.exists_isVISolution_of_coercive_proper" = "Continuous coercive variational inequality existence in proper normed spaces"
+"OptimizationDynamics.VI.exists_isVISolution_of_coercive_reflexive" = "Monotone hemicontinuous coercive variational inequality existence in reflexive spaces"
+"OptimizationDynamics.VI.exists_isVISolution_of_pairingCoercive_proper" = "Asymptotically pairing-coercive variational inequality existence in proper spaces"
+"OptimizationDynamics.VI.exists_isVISolution_of_pairingCoercive_reflexive" = "Asymptotically pairing-coercive monotone variational inequality existence in reflexive spaces"
 "OptimizationDynamics.KKM.IsKKMMap.convexHull_inter_iInter_nonempty" = "Finite KKM intersection in arbitrary real topological vector spaces"
 "OptimizationDynamics.KKM.IsKKMMap.iInter_nonempty_of_isCompact" = "Ky Fan KKM intersection with one compact closed fiber"
 "OptimizationDynamics.KKM.IsKKMMap.exists_mem_forall_mem" = "Relative-closed KKM intersection on compact convex domains"

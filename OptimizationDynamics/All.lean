@@ -358,6 +358,7 @@ public import OptimizationDynamics.Sequences.RunningMean
 public import OptimizationDynamics.Sequences.TimeMesh
 public import OptimizationDynamics.StochasticApproximation
 public import OptimizationDynamics.VI.Basic
+public import OptimizationDynamics.VI.CoerciveExistence
 public import OptimizationDynamics.VI.Complementarity
 public import OptimizationDynamics.VI.Existence
 public import OptimizationDynamics.VI.Gap
@@ -373,6 +374,7 @@ public import OptimizationDynamics.VI.NormalConeCharacterization
 public import OptimizationDynamics.VI.Pseudomonotone
 public import OptimizationDynamics.VI.TopologicalExistence
 public import OptimizationDynamics.VI.Uniqueness
+public import OptimizationDynamics.VI.WeakExistence
 
 /-!
 # Complete Optimization Dynamics library

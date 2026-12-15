@@ -414,6 +414,9 @@
 "OptimizationDynamics.FiniteMeanFieldGame.exists_isEquilibrium" = "Continuous finite mean-field equilibrium existence"
 "OptimizationDynamics.FiniteMeanFieldGame.exists_unique_equilibrium_population" = "Existence and uniqueness of finite mean-field equilibrium populations"
 
+"OptimizationDynamics.FiniteMeanFieldGame.IsEquilibrium.historyReturn_le" = "Mean-field representative-agent optimality against full-history deviations"
+"OptimizationDynamics.FiniteMeanFieldGame.exists_equilibrium_against_history" = "Consistent finite mean-field policies against full-history deviations"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

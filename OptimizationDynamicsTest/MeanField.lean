@@ -3,7 +3,7 @@ Copyright (c) 2026 Philip Hierhager.
 SPDX-License-Identifier: Apache-2.0
 -/
 
-import OptimizationDynamics.Game.MeanField.FiniteExistence
+import OptimizationDynamics.Game.MeanField.FiniteHistory
 import OptimizationDynamics.DecisionProcess.Finite.OccupancyGeometry
 import Mathlib.Tactic.NormNum
 
@@ -53,11 +53,21 @@ private theorem strict_coupling : game.IsStrictLasryLionsMonotone := by
 
 example : ∃ π : StationaryPolicy Bool (fun _ ↦ Bool),
     game.IsEquilibrium initial (game.base.occupancy π initial) ∧
-      population (game.base.occupancy π initial) = fun _ ↦ 1 := by
-  obtain ⟨π, hπ⟩ := game.exists_equilibrium_policy continuous_id initial_mem
-  refine ⟨π, hπ, ?_⟩
-  rw [game.equilibrium_population_unique strict_coupling hπ balanced_eq]
-  funext s
-  norm_num [population, balanced]
+      population (game.base.occupancy π initial) = (fun _ ↦ 1) ∧
+        ∀ σ : FullHistoryPolicy (fun _ : Bool ↦ Bool),
+          2 ≤ (game.frozenMDP (fun _ ↦ 1)).historyReturn σ initial := by
+  obtain ⟨π, hπ, hhistory⟩ := game.exists_equilibrium_against_history continuous_id initial_mem
+  have hpop : population (game.base.occupancy π initial) = fun _ ↦ 1 := by
+    rw [game.equilibrium_population_unique strict_coupling hπ balanced_eq]
+    funext s
+    norm_num [population, balanced]
+  refine ⟨π, hπ, hpop, fun σ ↦ ?_⟩
+  have hs := hhistory σ
+  rw [hpop] at hs
+  have hreturn : (game.frozenMDP (fun _ ↦ 1)).historyReturn (fun _ _ ↦ π) initial = 2 := by
+    rw [(game.frozenMDP (fun _ ↦ 1)).historyReturn_stationary π initial_mem,
+      ← game.objective_occupancy_eq_policyValue _ _ initial_mem, objective, hpop]
+    norm_num [game, FiniteMDP.occupancyCost]
+  rwa [hreturn] at hs
 
 end OptimizationDynamicsTest.MeanField

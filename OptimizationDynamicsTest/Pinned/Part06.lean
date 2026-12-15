@@ -207,3 +207,35 @@ info: @OptimizationDynamics.FiniteMeanFieldGame.exists_equilibrium_policy : ∀ 
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.FiniteMeanFieldGame.exists_equilibrium_policy
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.IsEquilibrium.historyReturn_le : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] (G : OptimizationDynamics.FiniteMeanFieldGame S A) {μ : S → ℝ}
+  {π : OptimizationDynamics.StationaryPolicy S A},
+  G.IsEquilibrium μ (G.base.occupancy π μ) →
+    μ ∈ OptimizationDynamics.simplex S →
+      ∀ (σ : OptimizationDynamics.FullHistoryPolicy A),
+        (G.frozenMDP (OptimizationDynamics.FiniteMeanFieldGame.population (G.base.occupancy π μ))).historyReturn
+            (fun x x_1 ↦ π) μ ≤
+          (G.frozenMDP (OptimizationDynamics.FiniteMeanFieldGame.population (G.base.occupancy π μ))).historyReturn σ μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.IsEquilibrium.historyReturn_le
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.exists_equilibrium_against_history : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] (G : OptimizationDynamics.FiniteMeanFieldGame S A)
+  [∀ (s : S), Nonempty (A s)],
+  Continuous G.coupling →
+    ∀ {μ : S → ℝ},
+      μ ∈ OptimizationDynamics.simplex S →
+        ∃ π,
+          G.IsEquilibrium μ (G.base.occupancy π μ) ∧
+            ∀ (σ : OptimizationDynamics.FullHistoryPolicy A),
+              (G.frozenMDP (OptimizationDynamics.FiniteMeanFieldGame.population (G.base.occupancy π μ))).historyReturn
+                  (fun x x_1 ↦ π) μ ≤
+                (G.frozenMDP (OptimizationDynamics.FiniteMeanFieldGame.population (G.base.occupancy π μ))).historyReturn
+                  σ μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.exists_equilibrium_against_history

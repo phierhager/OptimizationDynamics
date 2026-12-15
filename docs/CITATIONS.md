@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 306 literature results, 2 original results, 113 folklore facts.
+Summary: 306 literature results, 2 original results, 115 folklore facts.
 
 ## Results from the literature
 
@@ -351,6 +351,8 @@ Summary: 306 literature results, 2 original results, 113 folklore facts.
 | `OptimizationDynamics.FiniteMarkovGame.isMarkovPerfect_iff_player_gradient_stationary` | With positive discounted state coverage, stationary Markov perfection is equivalent to first-order stationarity of each player on its policy simplex. |
 | `OptimizationDynamics.FiniteMarkovGame.player_policy_gradient_formula` | The individual policy gradient uses the actual joint-policy state occupancy and joint action values averaged over independently randomized opponents. |
 | `OptimizationDynamics.FiniteMarkovGame.player_policy_return_has_fderiv_at` | A smooth unilateral policy parameterization differentiates the player's actual expected cost, with no derivative of a value function assumed. |
+| `OptimizationDynamics.FiniteMeanFieldGame.IsEquilibrium.historyReturn_le` | At a consistent equilibrium, no full-history randomized deviation improves the representative agent's expected discounted return while the population is held fixed. |
+| `OptimizationDynamics.FiniteMeanFieldGame.exists_equilibrium_against_history` | Continuous coupling admits a consistent stationary policy whose actual discounted return is minimal among every representative-agent policy using the complete sampled history. |
 | `OptimizationDynamics.FiniteMeanFieldGame.isEquilibrium_iff_isVISolution` | A finite discounted mean-field equilibrium is exactly a variational-inequality solution on the discounted occupancy polytope, with its own population in the linear cost functional. |
 | `OptimizationDynamics.FiniteProbability.exists_invariant_and_unique_poisson_solution` | Every finite Markov chain with a positive common minorization has an invariant law and a unique centered solution of the Poisson equation for each observable. |
 | `OptimizationDynamics.FiniteProbability.markovChain_expected_average_convergence` | The expected empirical average converges to the invariant expectation whenever the centered Poisson equation is solvable. |

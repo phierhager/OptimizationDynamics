@@ -247,6 +247,7 @@ public import OptimizationDynamics.Game.Hodge.Projection
 public import OptimizationDynamics.Game.Logit
 public import OptimizationDynamics.Game.MatrixValue
 public import OptimizationDynamics.Game.MeanField.FiniteExistence
+public import OptimizationDynamics.Game.MeanField.FiniteHistory
 public import OptimizationDynamics.Game.MeanField.FiniteOccupancy
 public import OptimizationDynamics.Game.MixedExtension
 public import OptimizationDynamics.Game.MobiusPricing

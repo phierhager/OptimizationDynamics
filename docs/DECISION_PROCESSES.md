@@ -46,6 +46,7 @@ the [audited fixed-point dependency](UPSTREAM_COMPATIBILITY.md).
 | `OptimalControl.FiniteHorizon` | Nonautonomous discrete-time backward induction and an attained globally optimal feedback policy |
 | `Game.MeanField.FiniteOccupancy` | Finite discounted population coupling, optimal responses to frozen populations, and strict Lasry–Lions population uniqueness |
 | `Game.MeanField.FiniteExistence` | Continuous-coupling consistency existence, stationary policy realization, and a unique equilibrium population under strict monotonicity |
+| `Game.MeanField.FiniteHistory` | Actual expected discounted policy return and optimality against every full-history representative-agent deviation with the population frozen |
 
 The finite discounted MDP optimality comparison includes all randomized policies that observe
 every past state and sampled action. Their finite-dimensional probability laws are constructed
@@ -75,7 +76,10 @@ transitions and additive state coupling. Continuous coupling gives a consistent 
 the feasible occupancy set is a proved nonempty compact convex polytope, and its continuous
 linear-objective field has a variational-inequality solution. Occupancy reconstruction realizes
 this equilibrium by a stationary randomized policy, including at zero-mass rows. Optimality
-in this statement is for the prescribed initial distribution. Strict Lasry–Lions monotonicity
+in this statement is for the prescribed initial distribution. The frozen occupancy objective
+agrees with actual expected discounted return; a constructed policy minimizes that return
+among all representative-agent policies seeing the complete sampled state-action history.
+Strict Lasry–Lions monotonicity
 gives a unique equilibrium population. Population mass is `1/(1-discount)`, not one. Policy
 uniqueness, population-dependent transition extensions, and PDE statements require further work.
 
@@ -208,7 +212,8 @@ chain's invariant law, a sharp mixing factor, and an explicit centered Poisson s
 actions, zero and unequal positive discounts, and explicit values for a constructed equilibrium.
 [MeanField.lean](../OptimizationDynamicsTest/MeanField.lean) checks a two-state controlled
 population with identity coupling: at discount one half, the constructed equilibrium has the
-unique population `(1, 1)`, of total mass two.
+unique population `(1, 1)`, of total mass two, and every full-history representative-agent
+deviation has expected discounted cost at least two in that frozen population.
 Headline statements are also pinned in `OptimizationDynamicsTest/pinned.txt`, and the ordinary
 axiom audit covers every imported library declaration.
 

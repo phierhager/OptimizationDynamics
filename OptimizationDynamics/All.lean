@@ -208,6 +208,9 @@ public import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.WeakSpace
 public import OptimizationDynamics.ForMathlib.Analysis.SpecialFunctions.ExpQuadratic
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Constructions.PiUpdate
 public import OptimizationDynamics.ForMathlib.MeasureTheory.CutoffIntegral
+public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.Castaing
+public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.MeasurableMaximum
+public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.Selection
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.Condexp
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.CondexpEval
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.Drift

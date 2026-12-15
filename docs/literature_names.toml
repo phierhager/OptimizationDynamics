@@ -2,6 +2,16 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.Correspondence.isEffrosMeasurable_of_lowerHemicontinuous" = "Effros measurability from lower hemicontinuity"
+"OptimizationDynamics.Correspondence.exists_measurable_forall_mem" = "Kuratowski–Ryll-Nardzewski closed-valued measurable selection on Polish spaces"
+"OptimizationDynamics.Correspondence.exists_measurable_isMinOn_of_continuous" = "Measurable choice of attained jointly continuous minima on sigma-compact Polish spaces"
+"OptimizationDynamics.Correspondence.exists_castaing_seq" = "Castaing dense measurable representation of closed-valued correspondences"
+"OptimizationDynamics.Correspondence.isEffrosMeasurable_iff_exists_castaing_seq" = "Effros measurability characterized by a Castaing representation"
+"OptimizationDynamics.ParametricOptimization.measurable_maximumValue_const" = "Measurable compact maximum value from Caratheodory section assumptions"
+"OptimizationDynamics.ParametricOptimization.isEffrosMeasurable_maximizers_univ" = "Effros measurability of compact Caratheodory optimizer fibers"
+"OptimizationDynamics.ParametricOptimization.exists_measurable_maximizer_const" = "Constructed measurable compact maximum selection"
+"OptimizationDynamics.ParametricOptimization.measurable_minimumValue_const" = "Measurable compact minimum value from Caratheodory section assumptions"
+"OptimizationDynamics.ParametricOptimization.exists_measurable_minimizer_const" = "Constructed measurable compact minimum selection"
 "OptimizationDynamics.SetValuedOperator.IsResolvent.cocoercive_yosida" = "Yosida cocoercivity from the existing monotone resolvent relation"
 "OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.mem_of_tendsto_of_tendsto_toWeakSpace" = "Strong–weak sequential closedness of arbitrary maximal monotone graphs"
 "OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_of_submodule" = "Rockafellar maximal monotone sum under a closed-subspace domain qualification"
@@ -510,6 +520,8 @@
 "OptimizationDynamics.proximalPoint" = { name = "Proximal point iteration with step-dependent resolvents", source = "rockafellar1976", locator = "Exact proximal point iteration" }
 
 [fields]
+"OptimizationDynamics.ForMathlib.MeasureTheory" = "Measurable selection and correspondences"
+"OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.MeasurableMaximum" = "Measurable parametric optimization"
 "OptimizationDynamics.ForMathlib.Analysis.Convex.KKM" = "KKM and equilibrium existence"
 "OptimizationDynamics.ForMathlib.Analysis.Convex.KyFan" = "Minimax inequalities"
 "OptimizationDynamics.ForMathlib.Analysis.Convex.Minimax" = "General minimax theory"

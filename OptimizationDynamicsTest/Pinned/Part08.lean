@@ -288,3 +288,125 @@ info: @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_normalCone
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_normalCone
+
+/--
+info: @OptimizationDynamics.Correspondence.isEffrosMeasurable_of_lowerHemicontinuous : ∀ {Z : Type u_1} {X : Type u_2}
+  [inst : TopologicalSpace Z] [inst_1 : MeasurableSpace Z] [OpensMeasurableSpace Z] [inst_3 : TopologicalSpace X]
+  {M : Z → Set X}, LowerHemicontinuous M → OptimizationDynamics.Correspondence.IsEffrosMeasurable M
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Correspondence.isEffrosMeasurable_of_lowerHemicontinuous
+
+/--
+info: @OptimizationDynamics.Correspondence.exists_measurable_forall_mem : ∀ {Z : Type u_1} {X : Type u_2}
+  [inst : MeasurableSpace Z] [inst_1 : TopologicalSpace X] [PolishSpace X] [inst_3 : MeasurableSpace X] [BorelSpace X]
+  {M : Z → Set X},
+  (∀ (z : Z), IsClosed (M z)) →
+    (∀ (z : Z), (M z).Nonempty) →
+      OptimizationDynamics.Correspondence.IsEffrosMeasurable M → ∃ f, Measurable f ∧ ∀ (z : Z), f z ∈ M z
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Correspondence.exists_measurable_forall_mem
+
+/--
+info: @OptimizationDynamics.Correspondence.exists_measurable_isMinOn_of_continuous : ∀ {Z : Type u_1} {X : Type u_2}
+  [inst : TopologicalSpace Z] [inst_1 : MeasurableSpace Z] [OpensMeasurableSpace Z] [inst_3 : TopologicalSpace X]
+  [PolishSpace X] [SigmaCompactSpace X] [inst_6 : MeasurableSpace X] [BorelSpace X] {β : Type u_3} [inst_8 : Preorder β]
+  [inst_9 : TopologicalSpace β] [OrderClosedTopology β] {F : Z → X → β},
+  Continuous (Function.uncurry F) →
+    (∀ (z : Z), ∃ x, IsMinOn (F z) Set.univ x) → ∃ T, Measurable T ∧ ∀ (z : Z), IsMinOn (F z) Set.univ (T z)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Correspondence.exists_measurable_isMinOn_of_continuous
+
+/--
+info: @OptimizationDynamics.Correspondence.exists_castaing_seq : ∀ {X : Type u_1} {Y : Type u_2} [inst : MeasurableSpace X]
+  [inst_1 : TopologicalSpace Y] [PolishSpace Y] [inst_3 : MeasurableSpace Y] [BorelSpace Y] {Φ : X → Set Y},
+  (∀ (x : X), (Φ x).Nonempty) →
+    (∀ (x : X), IsClosed (Φ x)) →
+      OptimizationDynamics.Correspondence.IsEffrosMeasurable Φ →
+        ∃ σ,
+          (∀ (k : ℕ), Measurable (σ k)) ∧
+            (∀ (k : ℕ) (x : X), σ k x ∈ Φ x) ∧ ∀ (x : X), Φ x = closure (Set.range fun k ↦ σ k x)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Correspondence.exists_castaing_seq
+
+/--
+info: @OptimizationDynamics.Correspondence.isEffrosMeasurable_iff_exists_castaing_seq : ∀ {X : Type u_1} {Y : Type u_2}
+  [inst : MeasurableSpace X] [inst_1 : TopologicalSpace Y] [PolishSpace Y] [inst_3 : MeasurableSpace Y] [BorelSpace Y]
+  {Φ : X → Set Y},
+  (∀ (x : X), (Φ x).Nonempty) →
+    (∀ (x : X), IsClosed (Φ x)) →
+      (OptimizationDynamics.Correspondence.IsEffrosMeasurable Φ ↔
+        ∃ σ,
+          (∀ (k : ℕ), Measurable (σ k)) ∧
+            (∀ (k : ℕ) (x : X), σ k x ∈ Φ x) ∧ ∀ (x : X), Φ x = closure (Set.range fun k ↦ σ k x))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Correspondence.isEffrosMeasurable_iff_exists_castaing_seq
+
+/--
+info: @OptimizationDynamics.ParametricOptimization.measurable_maximumValue_const : ∀ {Ω : Type u_1} {X : Type u_2}
+  [inst : MetricSpace X] {K : Set X} {F : Ω → X → ℝ} [inst_1 : MeasurableSpace Ω],
+  IsCompact K →
+    K.Nonempty →
+      (∀ x ∈ K, Measurable fun ω ↦ F ω x) →
+        (∀ (ω : Ω), ContinuousOn (F ω) K) →
+          Measurable (OptimizationDynamics.ParametricOptimization.maximumValue (fun x ↦ K) (Function.uncurry F))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.ParametricOptimization.measurable_maximumValue_const
+
+/--
+info: @OptimizationDynamics.ParametricOptimization.isEffrosMeasurable_maximizers_univ : ∀ {Ω : Type u_1} {X : Type u_2}
+  [inst : MetricSpace X] {F : Ω → X → ℝ} [inst_1 : MeasurableSpace Ω] [CompactSpace X] [Nonempty X],
+  (∀ (x : X), Measurable fun ω ↦ F ω x) →
+    (∀ (ω : Ω), Continuous (F ω)) →
+      OptimizationDynamics.Correspondence.IsEffrosMeasurable
+        (OptimizationDynamics.ParametricOptimization.maximizers (fun x ↦ Set.univ) (Function.uncurry F))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.ParametricOptimization.isEffrosMeasurable_maximizers_univ
+
+/--
+info: @OptimizationDynamics.ParametricOptimization.exists_measurable_maximizer_const : ∀ {Ω : Type u_1} {X : Type u_2}
+  [inst : MetricSpace X] {K : Set X} {F : Ω → X → ℝ} [inst_1 : MeasurableSpace Ω] [inst_2 : MeasurableSpace X]
+  [BorelSpace X],
+  IsCompact K →
+    K.Nonempty →
+      (∀ x ∈ K, Measurable fun ω ↦ F ω x) →
+        (∀ (ω : Ω), ContinuousOn (F ω) K) →
+          ∃ σ,
+            Measurable σ ∧
+              ∀ (ω : Ω), σ ω ∈ OptimizationDynamics.ParametricOptimization.maximizers (fun x ↦ K) (Function.uncurry F) ω
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.ParametricOptimization.exists_measurable_maximizer_const
+
+/--
+info: @OptimizationDynamics.ParametricOptimization.measurable_minimumValue_const : ∀ {Ω : Type u_1} {X : Type u_2}
+  [inst : MetricSpace X] {K : Set X} {F : Ω → X → ℝ} [inst_1 : MeasurableSpace Ω],
+  IsCompact K →
+    K.Nonempty →
+      (∀ x ∈ K, Measurable fun ω ↦ F ω x) →
+        (∀ (ω : Ω), ContinuousOn (F ω) K) →
+          Measurable (OptimizationDynamics.ParametricOptimization.minimumValue (fun x ↦ K) (Function.uncurry F))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.ParametricOptimization.measurable_minimumValue_const
+
+/--
+info: @OptimizationDynamics.ParametricOptimization.exists_measurable_minimizer_const : ∀ {Ω : Type u_1} {X : Type u_2}
+  [inst : MetricSpace X] {K : Set X} {F : Ω → X → ℝ} [inst_1 : MeasurableSpace Ω] [inst_2 : MeasurableSpace X]
+  [BorelSpace X],
+  IsCompact K →
+    K.Nonempty →
+      (∀ x ∈ K, Measurable fun ω ↦ F ω x) →
+        (∀ (ω : Ω), ContinuousOn (F ω) K) →
+          ∃ σ,
+            Measurable σ ∧
+              ∀ (ω : Ω), σ ω ∈ OptimizationDynamics.ParametricOptimization.minimizers (fun x ↦ K) (Function.uncurry F) ω
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.ParametricOptimization.exists_measurable_minimizer_const

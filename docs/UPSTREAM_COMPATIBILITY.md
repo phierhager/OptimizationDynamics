@@ -60,8 +60,8 @@ trajectory construction, and Banach fixed-point theorem. They reuse Optimization
 simplex, product mixed strategies, finite minimax theorem, and provenance infrastructure.
 Brownian motion, Itô calculus, and SDE theory are not reimplemented.
 
-The TorchLean blueprint and LMLExplore reading material in the supplied research program
-remain discovery resources; their source repositories and toolchains were not audited here.
+The TorchLean blueprint remains a discovery resource; its source repository and toolchain
+were not audited here. Selected LMLExplore modules were inspected as recorded below.
 
 ## Parametric-optimization discovery
 
@@ -156,3 +156,32 @@ selected arguments are ported to v4.34.1; the full v4.37.0-rc2 project and its s
 generalized-interior definitions are not dependencies. The regular semantic audit covers the
 ported proof and all its auxiliary declarations. [The sum guide](MONOTONE_SUMS.md) states the
 closed-subspace qualification directly and gives the tested scope.
+
+## Ported measurable selection and representation
+
+The [TauCeti selection module](https://github.com/TauCetiProject/TauCeti/blob/d91980bdc255e6e50506be147ad9bcb88eb9fcc0/TauCeti/MeasureTheory/MeasurableSpace/Selection.lean)
+at exact revision `d91980bdc255e6e50506be147ad9bcb88eb9fcc0` was read in full, together with
+its toolchain (`v4.36.0`) and Apache-2.0 license. Its KRN successive-approximation proof and
+sigma-compact jointly continuous selection application were adapted to the local
+correspondence namespace on Lean/mathlib v4.34.1. The source notices, author attribution,
+exact revision, and modification notice are retained. The whole newer project was not
+added as a dependency or claimed compatible with this build.
+
+The Castaing portion of
+[formal-papers MeasurableSelection](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/MeasureTheory/Constructions/MeasurableSelection.lean)
+and the full
+[CaratheodorySelection module](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/MeasureTheory/Constructions/CaratheodorySelection.lean)
+were read at exact revision `6fbdced1be1cb1154052f19f5ca64052e32dc819`. The root Apache-2.0
+license and v4.36.0 toolchain were checked. Its manifest also pins the TauCeti revision
+above. Only selected adapted proofs were ported; the full v4.36.0 project was not built or
+added as a dependency. The earlier part of the measurable-selection module was inspected
+for its interface inventory; it was not adopted as another multifunction library.
+
+The local port uses one Effros predicate, the existing correspondence namespace, and the
+existing Berge value and optimizer definitions. It does not import duplicate multifunction,
+selection, root-selection, or Caratheodory predicates. The compact maximum proof replaces
+the source's root-selection library with measurable equal-value tests on compact restrictions.
+All ported proofs and auxiliaries are included in the repository's standard axiom audit.
+[The measurable-selection guide](MEASURABLE_SELECTION.md) states the exact scope, including
+the fixed compact constraint in the Caratheodory application and the explicit attainment
+hypothesis of the separate sigma-compact application.

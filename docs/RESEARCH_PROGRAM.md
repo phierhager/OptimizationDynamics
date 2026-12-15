@@ -8,7 +8,8 @@ The current branch develops controlled processes, finite-chain invariance and mi
 equations, full-history discounted MDP optimality, Markov games, discrete control, and finite
 mean-field populations, fixed-point foundations, Berge optimization, KKM and minimax theory,
 topological, weakly compact and coercive VI existence, and finite Nash, quantal-response,
-and Fink equilibrium existence. It does
+and Fink equilibrium existence, Polish-space measurable selection, Castaing representations,
+and compact measurable optimization. It does
 **not** complete the full P0/P1/P2 program.
 
 **Checked** identifies an implemented interface or reused upstream fact at the exact scope
@@ -16,7 +17,7 @@ stated in its evidence. **Partial** identifies a restricted theorem, interface-o
 or a remaining generalization. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 14 Checked, 106 Partial, 515 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 15 Checked, 107 Partial, 513 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -53,7 +54,7 @@ its existing local and upstream coverage and select a precise full or restricted
 | 2.01 | Generalized equations and solution mappings. | Partial | [StrongMonotone](../OptimizationDynamics/VI/StrongMonotone.lean): Constructs the globally Lipschitz solution map of `p ∈ F(x) + N_s(x)` for strongly monotone hemicontinuous fields on nonempty closed convex domains in reflexive real normed spaces. [BrowderMinty](../OptimizationDynamics/Operator/BrowderMinty.lean): Coercive monotone surjectivity and actual two-sided inverses in the strongly monotone case. General nonconvex and multivalued generalized equations remain. |
 | 2.02 | General set-valued continuity calculus. | Partial | [SetValued](../OptimizationDynamics/ForMathlib/Topology/SetValued.lean): Lower hemicontinuity of continuous parameter-dependent images and upper hemicontinuity/compact values for compact source sets, using mathlib's correspondence definitions. Further composition, inverse-image, and measurable calculus remain. |
 | 2.03 | Berge maximum theorem integration. | Checked | [Berge](../OptimizationDynamics/ForMathlib/Topology/Order/Berge.lean): Real min/max value continuity, attained nonempty compact upper-hemicontinuous optimizer fibers, and constructed continuous unique-optimizer selections. Both spaces are arbitrary topological spaces and the objective is continuous only on the feasible graph. |
-| 2.04 | Measurable selection theorems. | Unassessed | — |
+| 2.04 | Measurable selection theorems. | Checked | [Selection guide](MEASURABLE_SELECTION.md): Kuratowski–Ryll-Nardzewski for arbitrary measurable sources and nonempty closed Effros-measurable fibers in Polish Borel targets; no compactness, boundedness, source topology, or measure completion. Castaing representations give countably many everywhere measurable selectors dense in each fiber, and characterize Effros measurability. Caratheodory objectives on fixed nonempty compact metric choice sets have measurable existing min/max values and constructed measurable optimizers. |
 | 2.05 | Brouwer, Kakutani and Schauder fixed-point interfaces. | Checked | [Fixed-point guide](FIXED_POINTS.md): Audited pinned Brouwer/Kakutani proofs, arbitrary-dimensional compact-convex Schauder, and Banach relatively compact image form. |
 | 2.06 | Ky Fan inequalities. | Checked | [KyFan](../OptimizationDynamics/ForMathlib/Analysis/Convex/KyFan.lean): Lower-semicontinuous/quasiconcave inequality in arbitrary real topological vector spaces, with any real diagonal upper bound; only convexity of strict upper sections at that bound is needed. The [KKM](../OptimizationDynamics/ForMathlib/Analysis/Convex/KKM.lean) foundation includes infinite families with one compact closed fiber and relative-closed compact-domain fibers. |
 | 2.07 | General minimax theorem integration. | Checked | [Minimax](../OptimizationDynamics/ForMathlib/Analysis/Convex/Minimax.lean): Pinned mathlib Sion proof integrated for one compact convex domain, complete densely ordered codomains, and extended-real extrema of real costs; two compact domains additionally give attained real saddles. No finite-dimensionality or boundedness of the maximizing domain is imposed. |
@@ -68,7 +69,7 @@ its existing local and upstream coverage and select a precise full or restricted
 | 2.16 | Error bounds and calmness. | Partial | [StrongMonotone](../OptimizationDynamics/VI/StrongMonotone.lean): Global norm bounds from dual and normal-cone residuals, and a constructed solution map with load Lipschitz constant `1/μ`, for the positively strongly monotone subclass. General set-valued calmness and weaker error-bound hypotheses remain. |
 | 2.17 | Epi-convergence and Mosco convergence. | Unassessed | — |
 | 2.18 | Sensitivity of optimization and equilibrium solutions. | Unassessed | — |
-| 2.19 | Measurable correspondences and multifunction integration. | Unassessed | — |
+| 2.19 | Measurable correspondences and multifunction integration. | Partial | [Selection](../OptimizationDynamics/ForMathlib/MeasureTheory/MeasurableSpace/Selection.lean) and [Castaing](../OptimizationDynamics/ForMathlib/MeasureTheory/MeasurableSpace/Castaing.lean): Effros measurability, measurable parameter pullbacks, lower-hemicontinuity bridge, closed-valued selection, and the dense-selector characterization on Polish targets. Multifunction integration and Aumann integral properties remain. |
 | 2.20 | Infinite-dimensional Lagrange multiplier theory. | Partial | [FenchelRockafellar](../OptimizationDynamics/Prox/FenchelRockafellar.lean): Constructs continuous-dual multipliers for qualified convex composite minima on arbitrary real normed spaces. [SubdifferentialCalculus](../OptimizationDynamics/Prox/SubdifferentialCalculus.lean): Converts them to existing Hilbert-space subdifferential and adjoint inclusions. General nonlinear constraints and weaker equality-constraint qualifications remain. |
 
 ## 3. Dynamical systems — P0

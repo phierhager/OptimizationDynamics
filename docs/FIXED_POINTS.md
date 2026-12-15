@@ -14,6 +14,13 @@ from the stated topological assumptions, without assuming its conclusion.
 | `VI.exists_isVISolution_of_continuousOn` | `VI.Existence` | Continuous dual-valued field on a compact convex finite-dimensional domain. Monotonicity is not required. |
 | `Game.exists_isNashEquilibrium_mixedExtension` | `Game.NashExistence` | Arbitrary finite normal-form game with a nonempty action set for each player. Losses need not satisfy any monotonicity or potential condition. |
 
+The finite-game `Game.EquilibriumExistence` module also constructs correlated and coarse
+correlated laws, and logit quantal-response equilibria at every positive temperature.
+`Game.Stochastic.StateDependentExistence` proves Fink's stationary equilibrium theorem with
+state-dependent finite actions and player-specific discounts. Its correspondence consists of
+actual one-step action-value minimizers; continuity follows from the constructed Bellman
+resolvent. [The decision-process guide](DECISION_PROCESSES.md) gives the exact policy scope.
+
 Brouwer and Kakutani use a pinned MIT-licensed dependency. Schauder's finite-net projection,
 finite-span reduction, compactness limit, and relatively compact image reduction are adapted
 from Apache-2.0 sources. Exact revisions, licenses, and the distinction between ported modules

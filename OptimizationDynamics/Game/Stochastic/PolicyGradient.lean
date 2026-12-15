@@ -21,8 +21,8 @@ state occupancy and action values averaged over opponents.
 
 Under positive discounted state coverage, statewise stationary Markov perfection is equivalent
 to constrained first-order stationarity of every player's policy gradient. This is an
-optimality characterization; it does not assert existence of a first-order stationary profile
-or convergence of simultaneous policy-gradient learning.
+optimality characterization. `Game.Stochastic.Existence` proves equilibrium existence separately;
+convergence of simultaneous policy-gradient learning requires further results.
 -/
 
 @[expose] public section

@@ -1,7 +1,8 @@
 # Decision processes, control, and stochastic games
 
 These additions use cost minimization and the repository's existing probability simplex.
-They are opt-in and use the pinned Lean and mathlib v4.34.1 without additional dependencies.
+They are opt-in and use the pinned Lean and mathlib v4.34.1. Equilibrium existence also uses
+the [audited fixed-point dependency](UPSTREAM_COMPATIBILITY.md).
 
 ## Imports and mathematical scope
 
@@ -32,6 +33,9 @@ They are opt-in and use the pinned Lean and mathlib v4.34.1 without additional d
 | `Convergence.DecisionProcess.QIteration` | Exact Q-value iteration, geometric supremum-norm errors, and a posteriori residual bounds |
 | `Convergence.DecisionProcess.PolicyIteration` | Geometric value convergence and finite attainment of the optimal value by exact policy iteration, including randomized initial policies |
 | `Game.Stochastic.Basic` | General-sum finite Markov games, induced best-response MDPs, stationary best-response existence, and Markov perfection as coupled Bellman equations |
+| `Game.Stochastic.StateDependent` | State-dependent finite action sets, individual discounts, shared controlled transitions, and exact best-response MDPs |
+| `Game.Stochastic.StateDependentExistence` | Fink stationary equilibrium existence and a common solution of the coupled Bellman equations |
+| `Game.Stochastic.Existence` | Exact embedding and equilibrium existence for the existing common-discount model |
 | `Game.Stochastic.PolicyGradient` | Exact state-occupancy agreement under unilateral deviations, individual policy-gradient and return-derivative formulas, and covered first-order characterization of Markov perfection |
 | `Game.Stochastic.ZeroSum` | Mixed Shapley contraction, a constructed value, and attained stationary randomized minimax strategies |
 | `Game.Stochastic.History` | Stationary Shapley strategies guarantee the value against all full-history behavioral opponents for every initial distribution |
@@ -116,8 +120,19 @@ discounted occupancy of the joint process after a unilateral stationary deviatio
 own-policy gradient therefore uses the common joint-policy state occupancy and joint Q-values
 averaged over its opponents. Smooth unilateral policy families differentiate the player's actual
 expected cost. Under positive state coverage, stationary Markov perfection is equivalent to
-constrained first-order stationarity for every player's policy gradient. This characterization
-does not supply a stationary profile or prove convergence of simultaneous learning.
+constrained first-order stationarity for every player's policy gradient. Fink's theorem
+separately constructs a stationary profile; convergence of simultaneous learning requires
+additional results.
+
+Fink's theorem constructs a simultaneous equilibrium through Kakutani on the product of
+all state-player simplices. `FiniteStateMarkovGame` permits actions depending on state and
+player, and a separate discount in `[0,1)` for every player. The Bellman resolvent proves
+continuity of actual policy values. Nonempty finite action minima then give a closed-graph,
+convex-valued one-step best-response correspondence. A fixed point satisfies all Bellman
+inequalities and no stationary policy deviation improves any initial state. The original
+`FiniteMarkovGame` embeds with exactly equal policy values. No initial-state coverage or
+irreducibility condition is used. General-sum full-history guarantees require a further
+history-law comparison; the current general-sum predicate quantifies over stationary deviations.
 
 State occupancies and state-action occupancies are **unnormalized**:
 
@@ -183,14 +198,16 @@ It also checks the joint marginal of a policy that remembers its first random ac
 its present state no longer reveals it.
 [FiniteProbability.lean](../OptimizationDynamicsTest/FiniteProbability.lean) checks a periodic
 chain's invariant law, a sharp mixing factor, and an explicit centered Poisson solution.
+[MarkovEquilibrium.lean](../OptimizationDynamicsTest/MarkovEquilibrium.lean) checks state-dependent
+actions, zero and unequal positive discounts, and explicit values for a constructed equilibrium.
 Headline statements are also pinned in `OptimizationDynamicsTest/pinned.txt`, and the ordinary
 axiom audit covers every imported library declaration.
 
 [The research ledger](RESEARCH_PROGRAM.md) retains all 635 requested P0/P1/P2 entries and links
 the implemented and restricted parts to their actual definitions and theorems. In particular,
-these additions do not claim stochastic Q-learning convergence, Fink equilibrium existence,
-continuous-time control, stochastic calculus, differential games, or PDE-constrained optimization.
+these additions do not claim stochastic Q-learning convergence, continuous-time control,
+stochastic calculus, differential games, or PDE-constrained optimization.
 
-[The upstream audit](UPSTREAM_COMPATIBILITY.md) records the inspected external toolchain pins.
-Porting or adopting those projects needs a separate compatibility and mathematical statement
-review; none is silently added as a dependency.
+[The upstream audit](UPSTREAM_COMPATIBILITY.md) records external toolchain pins and the adopted
+fixed-point proofs' exact commits, licenses, build compatibility, and axiom checks. Other
+projects' toolchain pins alone do not establish mathematical or build compatibility.

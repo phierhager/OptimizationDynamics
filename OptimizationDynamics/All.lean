@@ -239,6 +239,7 @@ public import OptimizationDynamics.Game.BestResponse
 public import OptimizationDynamics.Game.Bilinear
 public import OptimizationDynamics.Game.CorrelatedEquilibrium
 public import OptimizationDynamics.Game.Equilibrium
+public import OptimizationDynamics.Game.EquilibriumExistence
 public import OptimizationDynamics.Game.Hodge.Finite
 public import OptimizationDynamics.Game.Hodge.HarmonicFlow
 public import OptimizationDynamics.Game.Hodge.Projection
@@ -264,8 +265,11 @@ public import OptimizationDynamics.Game.Rosen
 public import OptimizationDynamics.Game.Stability
 public import OptimizationDynamics.Game.Stochastic.Approximate
 public import OptimizationDynamics.Game.Stochastic.Basic
+public import OptimizationDynamics.Game.Stochastic.Existence
 public import OptimizationDynamics.Game.Stochastic.History
 public import OptimizationDynamics.Game.Stochastic.PolicyGradient
+public import OptimizationDynamics.Game.Stochastic.StateDependent
+public import OptimizationDynamics.Game.Stochastic.StateDependentExistence
 public import OptimizationDynamics.Game.Stochastic.ZeroSum
 public import OptimizationDynamics.Game.Transport.Finite
 public import OptimizationDynamics.Game.Transport.Measure

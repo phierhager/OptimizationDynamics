@@ -85,3 +85,74 @@ info: @OptimizationDynamics.Game.exists_isNashEquilibrium_mixedExtension : ∀ {
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.Game.exists_isNashEquilibrium_mixedExtension
+
+/--
+info: @OptimizationDynamics.Game.exists_isLogitQRE : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  {A : ι → Type u_2} [inst_2 : (i : ι) → Fintype (A i)] [inst_3 : (i : ι) → DecidableEq (A i)]
+  [∀ (i : ι), Nonempty (A i)] (ℓ : ι → ((j : ι) → A j) → ℝ) {τ : ℝ},
+  0 < τ → ∃ x, OptimizationDynamics.Game.IsLogitQRE ℓ τ x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Game.exists_isLogitQRE
+
+/--
+info: @OptimizationDynamics.Game.exists_isCorrelatedEquilibrium : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  {A : ι → Type u_2} [inst_2 : (i : ι) → Fintype (A i)] [∀ (i : ι), Nonempty (A i)] (ℓ : ι → ((j : ι) → A j) → ℝ),
+  ∃ μ, OptimizationDynamics.Game.IsCorrelatedEquilibrium ℓ μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Game.exists_isCorrelatedEquilibrium
+
+/--
+info: @OptimizationDynamics.Game.exists_isCoarseCorrelatedEquilibrium : ∀ {ι : Type u_1} [inst : Fintype ι]
+  [inst_1 : DecidableEq ι] {A : ι → Type u_2} [inst_2 : (i : ι) → Fintype (A i)] [∀ (i : ι), Nonempty (A i)]
+  (ℓ : ι → ((j : ι) → A j) → ℝ), ∃ μ, OptimizationDynamics.Game.IsCoarseCorrelatedEquilibrium ℓ μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Game.exists_isCoarseCorrelatedEquilibrium
+
+/--
+info: @OptimizationDynamics.FiniteStateMarkovGame.isMarkovPerfect_iff_bellman_best_response : ∀ {I : Type u_1} {S : Type u_2}
+  {A : S → I → Type u_3} [inst : Fintype S] [inst_1 : Fintype I] [inst_2 : DecidableEq I]
+  [inst_3 : (s : S) → (i : I) → Fintype (A s i)] (G : OptimizationDynamics.FiniteStateMarkovGame I S A)
+  [inst_4 : ∀ (s : S) (i : I), Nonempty (A s i)] (π : OptimizationDynamics.FiniteStateMarkovGame.PolicyProfile),
+  G.IsMarkovPerfect π ↔ ∀ (i : I), G.playerValue π i = (G.bestResponseMDP π i).optimalValue
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteStateMarkovGame.isMarkovPerfect_iff_bellman_best_response
+
+/--
+info: @OptimizationDynamics.FiniteStateMarkovGame.exists_isMarkovPerfect : ∀ {I : Type u_1} {S : Type u_2}
+  {A : S → I → Type u_3} [inst : Fintype S] [inst_1 : Fintype I] [inst_2 : DecidableEq I]
+  [inst_3 : (s : S) → (i : I) → Fintype (A s i)] (G : OptimizationDynamics.FiniteStateMarkovGame I S A)
+  [∀ (s : S) (i : I), Nonempty (A s i)], ∃ π, G.IsMarkovPerfect π
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteStateMarkovGame.exists_isMarkovPerfect
+
+/--
+info: @OptimizationDynamics.FiniteStateMarkovGame.exists_coupled_bellman_best_response : ∀ {I : Type u_1} {S : Type u_2}
+  {A : S → I → Type u_3} [inst : Fintype S] [inst_1 : Fintype I] [inst_2 : DecidableEq I]
+  [inst_3 : (s : S) → (i : I) → Fintype (A s i)] (G : OptimizationDynamics.FiniteStateMarkovGame I S A)
+  [inst_4 : ∀ (s : S) (i : I), Nonempty (A s i)],
+  ∃ π, ∀ (i : I), G.playerValue π i = (G.bestResponseMDP π i).optimalValue
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteStateMarkovGame.exists_coupled_bellman_best_response
+
+/--
+info: @OptimizationDynamics.FiniteMarkovGame.exists_isMarkovPerfect : ∀ {I : Type u_1} {S : Type u_2} {A : I → Type u_3}
+  [inst : Fintype S] [inst_1 : Fintype I] [inst_2 : DecidableEq I] [inst_3 : (i : I) → Fintype (A i)]
+  (G : OptimizationDynamics.FiniteMarkovGame I S A) [∀ (i : I), Nonempty (A i)], ∃ π, G.IsMarkovPerfect π
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMarkovGame.exists_isMarkovPerfect
+
+/--
+info: @OptimizationDynamics.FiniteMarkovGame.exists_coupled_bellman_best_response : ∀ {I : Type u_1} {S : Type u_2}
+  {A : I → Type u_3} [inst : Fintype S] [inst_1 : Fintype I] [inst_2 : DecidableEq I] [inst_3 : (i : I) → Fintype (A i)]
+  (G : OptimizationDynamics.FiniteMarkovGame I S A) [inst_4 : ∀ (i : I), Nonempty (A i)],
+  ∃ π, ∀ (i : I), G.playerValue π i = (G.bestResponseMDP π i).optimalValue
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMarkovGame.exists_coupled_bellman_best_response

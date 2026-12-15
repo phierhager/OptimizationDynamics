@@ -18,8 +18,8 @@ independent randomized stationary policies, while a correlated joint policy can 
 directly through `playerMDP`. Freezing opponents induces an actual MDP for each player.
 Multilinearity proves that evaluating a unilateral policy deviation agrees with this induced
 MDP. Consequently best responses exist, and stationary Markov perfection is equivalent to
-the coupled Bellman best-response equations. Existence of a simultaneous equilibrium is
-not inferred from existence of individual best responses.
+the coupled Bellman best-response equations. The separate `Game.Stochastic.Existence` module
+constructs a simultaneous equilibrium using Kakutani.
 -/
 
 @[expose] public section

@@ -6,7 +6,8 @@ The branch also includes the subsequent v0.2.0 release metadata from
 `af0bc3856c05606cb076cdc7c18a76c3d499ef2d`.
 The current branch develops controlled processes, finite-chain invariance and mixing, Poisson
 equations, full-history discounted MDP optimality, Markov games, discrete control, and finite
-mean-field populations, fixed-point foundations, and finite mixed Nash existence. It does
+mean-field populations, fixed-point foundations, and finite Nash, quantal-response, and Fink
+equilibrium existence. It does
 **not** complete the full P0/P1/P2 program.
 
 **Checked** identifies an implemented interface or reused upstream fact at the exact scope
@@ -14,7 +15,7 @@ stated in its evidence. **Partial** identifies a restricted theorem, interface-o
 or a remaining generalization. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 5 Checked, 94 Partial, 536 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 7 Checked, 95 Partial, 533 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -30,9 +31,10 @@ provenance rather than inferring a general literature theorem from a topic name.
    partial-observation policies, pathwise ergodicity, martingale and Markovian-sampling bounds.
    Infinite state-action trajectory laws, finite full-history optimality, invariant probabilities,
    Doeblin mixing and Poisson solvability are proved.
-3. Next learning and existence work: stochastic policy evaluation and Q-learning, simultaneous
-   finite Markov-game equilibrium existence, and policy mirror-descent bridges. The finite
-   discounted policy-gradient theorem is proved through the Bellman resolvent and occupancies.
+3. Next learning work: stochastic policy evaluation and Q-learning, policy mirror-descent bridges,
+   and general-sum full-history deviation guarantees. Finite Markov-game equilibrium existence is
+   proved for state-dependent actions and player-specific discounts. The finite discounted
+   policy-gradient theorem is proved through the Bellman resolvent and occupancies.
 4. Continuous-time work: controlled ODE/inclusion existence, dynamic programming and HJB,
    adjoints and Pontryagin; compatible upstream stochastic calculus before controlled SDEs.
 5. Infinite-dimensional work: mean-field consistency existence, transport/PDE formulations,
@@ -268,8 +270,8 @@ its existing local and upstream coverage and select a precise full or restricted
 | --- | --- | --- | --- |
 | 10.01 | General finite mixed Nash existence. | Checked | [NashExistence](../OptimizationDynamics/Game/NashExistence.lean): Arbitrary finite player/action sets with nonempty actions, via continuous VI existence on product simplices. |
 | 10.02 | Debreu–Glicksberg–Fan equilibrium existence. | Unassessed | — |
-| 10.03 | General correlated equilibrium existence. | Unassessed | — |
-| 10.04 | Unconditional quantal response equilibrium existence. | Unassessed | — |
+| 10.03 | General correlated equilibrium existence. | Partial | [EquilibriumExistence](../OptimizationDynamics/Game/EquilibriumExistence.lean): Every finite game has a correlated and coarse correlated distribution, obtained from a constructed Nash profile. Infinite-action and measurable-game forms remain. |
+| 10.04 | Unconditional quantal response equilibrium existence. | Checked | [EquilibriumExistence](../OptimizationDynamics/Game/EquilibriumExistence.lean): Every finite game with nonempty actions has a logit QRE at every positive temperature, by Brouwer; no supplied equilibrium or structural loss assumption. |
 | 10.05 | Bayesian Nash existence. | Unassessed | — |
 | 10.06 | Generalized Nash equilibria. | Unassessed | — |
 | 10.07 | Shared-constraint games. | Unassessed | — |
@@ -514,15 +516,15 @@ its existing local and upstream coverage and select a precise full or restricted
 | 17.10 | Markov best-response operators. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): Opponents frozen into an induced finite MDP. |
 | 17.11 | Best response as an induced MDP. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): `policyOperator_bestResponseMDP` and `playerValue_deviate` prove exact evaluation agreement. |
 | 17.12 | Policy-space Nash equilibria. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): `policyGame` and statewise stationary perfection imply Nash for each probability initial law. |
-| 17.13 | Markov perfect equilibria. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): Stationary perfection defined statewise against stationary deviations; [PolicyGradient](../OptimizationDynamics/Game/Stochastic/PolicyGradient.lean): equivalent covered playerwise policy-gradient stationarity. General-sum equilibrium existence remains open. |
+| 17.13 | Markov perfect equilibria. | Partial | [StateDependent](../OptimizationDynamics/Game/Stochastic/StateDependent.lean) and [StateDependentExistence](../OptimizationDynamics/Game/Stochastic/StateDependentExistence.lean): Statewise stationary perfection, induced best-response MDPs, and existence with finite state-dependent actions and player-specific discounts. General-sum full-history and measurable-space extensions remain. |
 | 17.14 | Approximate Markov equilibria. | Partial | [Approximate](../OptimizationDynamics/Game/Stochastic/Approximate.lean): Finite discounted zero-sum full-history saddle-gap and unilateral-improvement certificates from a Shapley residual; [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): general-sum approximate stationary perfection interface. |
-| 17.15 | Markov perfect equilibrium existence. | Partial | [History](../OptimizationDynamics/Game/Stochastic/History.lean): Finite discounted zero-sum specialization constructs stationary Shapley saddle strategies against all full-history behavioral deviations at all initial states. General-sum existence remains open. |
-| 17.16 | Fink's stationary equilibrium theorem. | Unassessed | — |
+| 17.15 | Markov perfect equilibrium existence. | Partial | [StateDependentExistence](../OptimizationDynamics/Game/Stochastic/StateDependentExistence.lean): Finite discounted general-sum stationary equilibrium constructed by Kakutani. [History](../OptimizationDynamics/Game/Stochastic/History.lean) additionally proves all full-history deviation guarantees in the zero-sum case. General-sum history guarantees and general spaces remain. |
+| 17.16 | Fink's stationary equilibrium theorem. | Checked | [StateDependentExistence](../OptimizationDynamics/Game/Stochastic/StateDependentExistence.lean): Fink stationary equilibrium for arbitrary finite state/player sets, nonempty finite state-dependent actions, arbitrary real costs, and individual discounts below one. The [common-discount interface](../OptimizationDynamics/Game/Stochastic/Existence.lean) embeds exactly. |
 | 17.17 | Shapley operator. | Partial | [ZeroSum](../OptimizationDynamics/Game/Stochastic/ZeroSum.lean): Mixed minimax at each state, using the existing finite matrix saddle theorem. |
 | 17.18 | Shapley contraction theorem. | Partial | [ZeroSum](../OptimizationDynamics/Game/Stochastic/ZeroSum.lean): Finite discounted supremum-norm contraction, with a constructed fixed point. |
 | 17.19 | Zero-sum stochastic game value existence. | Partial | [History](../OptimizationDynamics/Game/Stochastic/History.lean): Constructed finite discounted Shapley value and stationary strategies with opposite guarantees against every full-history behavioral opponent for every initial distribution. General measurable and undiscounted cases remain open. |
 | 17.20 | Zero-sum stochastic game value iteration. | Partial | [ShapleyPolicies](../OptimizationDynamics/Convergence/Game/ShapleyPolicies.lean): Geometric continuation error, full-history saddle-gap bounds for extracted strategies, and convergence of their actual payoffs. General measurable and undiscounted cases remain open. |
-| 17.21 | General-sum coupled Bellman equations. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): `isMarkovPerfect_iff_bellman_best_response`; no Fink existence theorem. |
+| 17.21 | General-sum coupled Bellman equations. | Partial | [StateDependentExistence](../OptimizationDynamics/Game/Stochastic/StateDependentExistence.lean): A constructed common policy profile solves every induced best-response Bellman equation, with state-dependent actions and individual discounts. General measurable formulations remain. |
 | 17.22 | Stochastic game minimax theory. | Partial | [History](../OptimizationDynamics/Game/Stochastic/History.lean): An attained stationary saddle against all full-history behavioral opponents, using conditional matrix saddles and discounted Bellman verification. General measurable and undiscounted models remain open. |
 | 17.23 | Dynamic correlated equilibria. | Unassessed | — |
 | 17.24 | Markov coarse correlated equilibria. | Unassessed | — |

@@ -400,6 +400,15 @@
 "OptimizationDynamics.VI.exists_isVISolution_of_continuousOn" = "Continuous variational inequality existence on compact convex domains"
 "OptimizationDynamics.Game.exists_isNashEquilibrium_mixedExtension" = "Mixed Nash existence in finite games"
 
+"OptimizationDynamics.Game.exists_isLogitQRE" = "Logit quantal-response equilibrium existence in finite games"
+"OptimizationDynamics.Game.exists_isCorrelatedEquilibrium" = "Correlated equilibrium existence in finite games"
+"OptimizationDynamics.Game.exists_isCoarseCorrelatedEquilibrium" = "Coarse correlated equilibrium existence in finite games"
+"OptimizationDynamics.FiniteStateMarkovGame.isMarkovPerfect_iff_bellman_best_response" = "State-dependent Markov perfection as coupled Bellman equations"
+"OptimizationDynamics.FiniteStateMarkovGame.exists_isMarkovPerfect" = "Fink stationary equilibrium existence with player-specific discounts"
+"OptimizationDynamics.FiniteStateMarkovGame.exists_coupled_bellman_best_response" = "State-dependent coupled Bellman solution existence"
+"OptimizationDynamics.FiniteMarkovGame.exists_isMarkovPerfect" = "Common-discount stationary Markov-perfect equilibrium existence"
+"OptimizationDynamics.FiniteMarkovGame.exists_coupled_bellman_best_response" = "Common-discount coupled Bellman solution existence"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

@@ -140,3 +140,19 @@ No additional upstream definitions or dependencies were imported. The whole v4.3
 project is not a claimed compatible build; the local v4.34.1 proofs are checked by the
 standard build and semantic axiom audit. [The Fenchel guide](FENCHEL_DUALITY.md) states the
 qualification and the precise generality of each interface.
+
+## Ported maximal monotone sum proof
+
+The regularization proof of `IsMaximalMonotone.add_of_submodule`, its vector uniform
+boundedness argument, and its elementary domain-qualification corollaries were read from
+[ConvexAnalysis/MonotoneSum.lean](https://github.com/haraldschilly/math-convex-analysis/blob/2b5509fe205cf49a95efe7923a92336dd9cae091/ConvexAnalysis/MonotoneSum.lean)
+at exact revision `2b5509fe205cf49a95efe7923a92336dd9cae091`. The local port retains the
+Apache-2.0 notices, authors, exact source revision, and modification notes.
+
+The port uses existing graph addition, Minty canonical resolvents, the existing Yosida field,
+and the established weak-space/reflexivity calculus. It adds the missing Yosida estimates and
+strong–weak graph-limit interface rather than importing another operator library. Only these
+selected arguments are ported to v4.34.1; the full v4.37.0-rc2 project and its separate
+generalized-interior definitions are not dependencies. The regular semantic audit covers the
+ported proof and all its auxiliary declarations. [The sum guide](MONOTONE_SUMS.md) states the
+closed-subspace qualification directly and gives the tested scope.

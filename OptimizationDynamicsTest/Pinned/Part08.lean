@@ -162,3 +162,129 @@ info: @OptimizationDynamics.zero_mem_subdifferentialOn_iff : ∀ {H : Type u_1} 
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.Prox.zero_mem_subdifferentialOn_iff
+
+/--
+info: @OptimizationDynamics.SetValuedOperator.IsResolvent.cocoercive_yosida : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] {A : OptimizationDynamics.SetValuedOperator H} {J : H → H} {γ : ℝ},
+  A.IsResolvent γ J →
+    A.IsMonotone →
+      0 < γ →
+        ∀ (z w : H),
+          γ *
+              ‖OptimizationDynamics.SetValuedOperator.yosida γ J z -
+                    OptimizationDynamics.SetValuedOperator.yosida γ J w‖ ^
+                2 ≤
+            inner ℝ
+              (OptimizationDynamics.SetValuedOperator.yosida γ J z -
+                OptimizationDynamics.SetValuedOperator.yosida γ J w)
+              (z - w)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.SetValuedOperator.IsResolvent.cocoercive_yosida
+
+/--
+info: @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.mem_of_tendsto_of_tendsto_toWeakSpace : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] {A : OptimizationDynamics.SetValuedOperator H},
+  A.IsMaximallyMonotone →
+    ∀ {x u : ℕ → H} {a b : H},
+      Filter.Tendsto x Filter.atTop (nhds a) →
+        Filter.Tendsto (fun n ↦ (toWeakSpace ℝ H) (u n)) Filter.atTop (nhds ((toWeakSpace ℝ H) b)) →
+          (∀ (n : ℕ), u n ∈ A (x n)) → b ∈ A a
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.mem_of_tendsto_of_tendsto_toWeakSpace
+
+/--
+info: @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_of_submodule : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H]
+  {A B : OptimizationDynamics.SetValuedOperator H},
+  A.IsMaximallyMonotone →
+    B.IsMaximallyMonotone →
+      ∀ (V : Submodule ℝ H),
+        IsClosed ↑V →
+          {x | (A x).Nonempty} - {x | (B x).Nonempty} ⊆ ↑V →
+            (∀ z ∈ V, ∃ t, 0 < t ∧ t • z ∈ {x | (A x).Nonempty} - {x | (B x).Nonempty}) → (A.add B).IsMaximallyMonotone
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_of_submodule
+
+/--
+info: @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_of_ray_domain : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H]
+  {A B : OptimizationDynamics.SetValuedOperator H},
+  A.IsMaximallyMonotone →
+    B.IsMaximallyMonotone →
+      (∀ (z : H), ∃ t, 0 < t ∧ t • z ∈ {x | (A x).Nonempty} - {x | (B x).Nonempty}) → (A.add B).IsMaximallyMonotone
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_of_ray_domain
+
+/--
+info: @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_of_zero_mem_interior : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H]
+  {A B : OptimizationDynamics.SetValuedOperator H},
+  A.IsMaximallyMonotone →
+    B.IsMaximallyMonotone → 0 ∈ interior ({x | (A x).Nonempty} - {x | (B x).Nonempty}) → (A.add B).IsMaximallyMonotone
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_of_zero_mem_interior
+
+/--
+info: @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_of_mem_interior : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H]
+  {A B : OptimizationDynamics.SetValuedOperator H},
+  A.IsMaximallyMonotone →
+    B.IsMaximallyMonotone →
+      ∀ {x₀ : H}, (A x₀).Nonempty → x₀ ∈ interior {x | (B x).Nonempty} → (A.add B).IsMaximallyMonotone
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_of_mem_interior
+
+/--
+info: @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_of_forall_nonempty : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H]
+  {A B : OptimizationDynamics.SetValuedOperator H},
+  A.IsMaximallyMonotone → B.IsMaximallyMonotone → (∀ (x : H), (B x).Nonempty) → (A.add B).IsMaximallyMonotone
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_of_forall_nonempty
+
+/--
+info: @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_of_hemicontinuous : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H]
+  {A : OptimizationDynamics.SetValuedOperator H},
+  A.IsMaximallyMonotone →
+    ∀ {T : H → H},
+      (OptimizationDynamics.SetValuedOperator.ofFunction T).IsMonotone →
+        OptimizationDynamics.IsHemicontinuousOn (fun x ↦ (innerSL ℝ) (T x)) Set.univ →
+          (A.add (OptimizationDynamics.SetValuedOperator.ofFunction T)).IsMaximallyMonotone
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_of_hemicontinuous
+
+/--
+info: @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_of_continuous : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H]
+  {A : OptimizationDynamics.SetValuedOperator H},
+  A.IsMaximallyMonotone →
+    ∀ {T : H → H},
+      (OptimizationDynamics.SetValuedOperator.ofFunction T).IsMonotone →
+        Continuous T → (A.add (OptimizationDynamics.SetValuedOperator.ofFunction T)).IsMaximallyMonotone
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_of_continuous
+
+/--
+info: @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_normalCone : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H]
+  {A : OptimizationDynamics.SetValuedOperator H},
+  A.IsMaximallyMonotone →
+    ∀ {C : Set H},
+      Convex ℝ C →
+        IsClosed C →
+          ∀ {x₀ : H},
+            (A x₀).Nonempty →
+              x₀ ∈ interior C → (A.add (OptimizationDynamics.SetValuedOperator.normalCone C)).IsMaximallyMonotone
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_normalCone

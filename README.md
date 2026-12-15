@@ -33,7 +33,7 @@ flowchart TD
 
 | If you work on | Start here |
 | --- | --- |
-| Monotone inclusions and splitting | Minty surjectivity, resolvents, proximal point, and splitting methods. [Monotone operators](OptimizationDynamics/Monotone.lean) · [Monotone sums](docs/MONOTONE_SUMS.md) |
+| Monotone inclusions and splitting | Minty surjectivity, qualified maximal-monotone sums, resolvents, proximal point, and splitting methods. [Monotone operators](OptimizationDynamics/Monotone.lean) · [Monotone sums](docs/MONOTONE_SUMS.md) |
 | Convex optimization and complexity | Gradient and proximal methods, acceleration, performance estimation, and oracle lower bounds. [Convex optimization](OptimizationDynamics/ConvexOptimization.lean) · [Complexity](OptimizationDynamics/Complexity.lean) |
 | Mirror methods and online learning | Bregman geometry, mirror descent, Mirror-Prox, and regret. [Mirror method guide](docs/MIRROR_METHODS.md) · [Online learning](OptimizationDynamics/OnlineLearning.lean) |
 | Stochastic approximation | Martingale noise, Robbins–Monro, and convergence with stochastic oracles. [Stochastic approximation](OptimizationDynamics/StochasticApproximation.lean) |

@@ -301,7 +301,9 @@ public import OptimizationDynamics.OnlineLearning
 public import OptimizationDynamics.Operator.Basic
 public import OptimizationDynamics.Operator.BrowderMinty
 public import OptimizationDynamics.Operator.CyclicMonotone
+public import OptimizationDynamics.Operator.GraphClosedness
 public import OptimizationDynamics.Operator.InterpolationGram
+public import OptimizationDynamics.Operator.MaximalSum
 public import OptimizationDynamics.Operator.Minty
 public import OptimizationDynamics.Operator.Nonexpansive
 public import OptimizationDynamics.Operator.NormalCone
@@ -314,6 +316,7 @@ public import OptimizationDynamics.Operator.Skew
 public import OptimizationDynamics.Operator.SmoothGradient
 public import OptimizationDynamics.Operator.SmoothInterpolation
 public import OptimizationDynamics.Operator.StrongSmoothInterpolation
+public import OptimizationDynamics.Operator.Yosida
 public import OptimizationDynamics.OptimalControl.FiniteHorizon
 public import OptimizationDynamics.Oracle.LinearSpan
 public import OptimizationDynamics.PDE.HamiltonJacobi.HopfLax

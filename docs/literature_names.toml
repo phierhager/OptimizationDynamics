@@ -2,6 +2,16 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.SetValuedOperator.IsResolvent.cocoercive_yosida" = "Yosida cocoercivity from the existing monotone resolvent relation"
+"OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.mem_of_tendsto_of_tendsto_toWeakSpace" = "Strong–weak sequential closedness of arbitrary maximal monotone graphs"
+"OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_of_submodule" = "Rockafellar maximal monotone sum under a closed-subspace domain qualification"
+"OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_of_ray_domain" = "Maximal monotone sum under the full-space radial domain qualification"
+"OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_of_zero_mem_interior" = "Maximal monotone sum from interior of the domain difference"
+"OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_of_mem_interior" = "Rockafellar sum theorem from intersection with an interior domain"
+"OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_of_forall_nonempty" = "Maximal monotone sum with an arbitrary full-domain maximal graph"
+"OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_of_hemicontinuous" = "Maximal graph perturbation by an everywhere-defined monotone hemicontinuous field"
+"OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_of_continuous" = "Maximal graph perturbation by a continuous monotone field without a Lipschitz bound"
+"OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_normalCone" = "Qualified maximal monotone normal-cone perturbation"
 "OptimizationDynamics.ConvexDuality.exists_affine_sandwich" = "Continuous affine sandwich separation on arbitrary real normed spaces"
 "OptimizationDynamics.ConvexDuality.apply_sub_le_fenchelConjugateOn" = "Fenchel–Young bound for extended-real effective-domain conjugates"
 "OptimizationDynamics.ConvexDuality.fenchelConjugateOn_eq_coe_iff" = "Fenchel equality as a global subgradient inequality"

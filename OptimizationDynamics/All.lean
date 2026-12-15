@@ -15,6 +15,7 @@ public import OptimizationDynamics.Convergence.DecisionProcess.PolicyIteration
 public import OptimizationDynamics.Convergence.DecisionProcess.QIteration
 public import OptimizationDynamics.Convergence.DecisionProcess.ValueIteration
 public import OptimizationDynamics.Convergence.Descent.KurdykaLojasiewicz
+public import OptimizationDynamics.Convergence.Descent.SubdiffKL
 public import OptimizationDynamics.Convergence.Extragradient.Minty
 public import OptimizationDynamics.Convergence.ExtragradientPlus.Lipschitz
 public import OptimizationDynamics.Convergence.Feedback.Quadratic
@@ -200,8 +201,11 @@ public import OptimizationDynamics.ForMathlib.Analysis.Calculus.ClarkeConstraint
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.ClarkeGeometry
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.ClarkeGraph
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.CoordinatePartials
+public import OptimizationDynamics.ForMathlib.Analysis.Calculus.Desingularizing
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.LimitingSubdiff
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.SeparableSubdiff
+public import OptimizationDynamics.ForMathlib.Analysis.Calculus.SubdiffKL
+public import OptimizationDynamics.ForMathlib.Analysis.Calculus.SubdiffKLNorm
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.TangentCone
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.VariationalGeometry
 public import OptimizationDynamics.ForMathlib.Analysis.Complex.Polynomial.SchurCohn
@@ -260,6 +264,7 @@ public import OptimizationDynamics.ForMathlib.Probability.Quantile.Basic
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Basic
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Real
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Two
+public import OptimizationDynamics.ForMathlib.Topology.AsymptoticCompactness
 public import OptimizationDynamics.ForMathlib.Topology.ContinuousMap.Bounded.Lipschitz
 public import OptimizationDynamics.ForMathlib.Topology.FixedPoint.Approximate
 public import OptimizationDynamics.ForMathlib.Topology.FixedPoint.CompactImage

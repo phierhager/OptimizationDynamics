@@ -246,8 +246,9 @@ library's existing convex objects.
 
 The limiting-subdifferential source at the same exact revision was also read in full
 (1001 lines). Selected core proofs use the shared geometry and standard set indicators.
-Its upstream KL predicates, KL uniformization, and separate convex duality dependencies
-are not imported; the existing trajectory KL theorem remains unchanged.
+Its separate convex duality dependencies are omitted. The independently selected
+[intrinsic KL layer](SUBDIFF_KL.md) now reuses this same norm-limiting subdifferential,
+constructs compact uniformization, and connects it to the existing trajectory theorem.
 
 [Separable regressions](../OptimizationDynamicsTest/SeparableSubdiff.lean) prove the exact dual
 box for the Euclidean coordinate L¹ cost at zero, including fractional members and an

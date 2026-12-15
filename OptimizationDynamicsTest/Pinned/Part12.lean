@@ -293,3 +293,108 @@ info: @OptimizationDynamics.VariationalAnalysis.clarkeSubdiff_comp_of_hasStrictD
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.VariationalAnalysis.clarkeSubdiff_comp_of_hasStrictDerivAt
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.isDesingularizingOn_lojasiewiczProfile : ∀ {η c θ : ℝ},
+  0 < η →
+    0 < c →
+      θ ∈ Set.Ico 0 1 →
+        OptimizationDynamics.VariationalAnalysis.IsDesingularizingOn η
+          (OptimizationDynamics.VariationalAnalysis.lojasiewiczProfile c θ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.isDesingularizingOn_lojasiewiczProfile
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.exists_uniform_subdiffKL_of_isCompact : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {φ : E → EReal} {Ω : Set E} {c_star : ℝ},
+  IsCompact Ω →
+    Ω.Nonempty →
+      (∀ x ∈ Ω, φ x = ↑c_star) →
+        (∀ x ∈ Ω, OptimizationDynamics.VariationalAnalysis.HasLocalSubdiffKLAt φ x) →
+          ∃ ε > 0,
+            ∃ η ψ,
+              OptimizationDynamics.VariationalAnalysis.SatisfiesSubdiffKLOn φ {x | Metric.infDist x Ω < ε} c_star η ψ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.exists_uniform_subdiffKL_of_isCompact
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.hasLocalSubdiffKLAt_comp_continuousLinearEquiv : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F]
+  [inst_3 : NormedSpace ℝ F] {φ : F → EReal} (e : E ≃L[ℝ] F) {x : E},
+  OptimizationDynamics.VariationalAnalysis.HasLocalSubdiffKLAt (φ ∘ ⇑e) x ↔
+    OptimizationDynamics.VariationalAnalysis.HasLocalSubdiffKLAt φ (e x)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.hasLocalSubdiffKLAt_comp_continuousLinearEquiv
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.isSubdiffKLFun_comp_continuousLinearEquiv : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F]
+  [inst_3 : NormedSpace ℝ F] {φ : F → EReal} (e : E ≃L[ℝ] F),
+  OptimizationDynamics.VariationalAnalysis.IsSubdiffKLFun (φ ∘ ⇑e) ↔
+    OptimizationDynamics.VariationalAnalysis.IsSubdiffKLFun φ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.isSubdiffKLFun_comp_continuousLinearEquiv
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.hasLocalSubdiffKLAt_norm : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] (x : E), OptimizationDynamics.VariationalAnalysis.HasLocalSubdiffKLAt (fun y ↦ ↑‖y‖) x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.hasLocalSubdiffKLAt_norm
+
+/--
+info: @IsCompact.exists_tendsto_of_cauchySeq_of_tendsto_infDist_zero : ∀ {X : Type u_1} [inst : MetricSpace X] {C : Set X},
+  IsCompact C →
+    C.Nonempty →
+      ∀ {x : ℕ → X},
+        CauchySeq x →
+          Filter.Tendsto (fun n ↦ Metric.infDist (x n) C) Filter.atTop (nhds 0) →
+            ∃ z ∈ C, Filter.Tendsto x Filter.atTop (nhds z)
+-/
+#guard_msgs (whitespace := lax) in
+#check @IsCompact.exists_tendsto_of_cauchySeq_of_tendsto_infDist_zero
+
+/--
+info: @OptimizationDynamics.subdiffKL_finite_length_of_local_compact : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {φ : E → EReal} {C : Set E} {c a b : ℝ} {x : ℕ → E} {ξ : ℕ → E →L[ℝ] ℝ},
+  IsCompact C →
+    C.Nonempty →
+      (∀ z ∈ C, φ z = ↑c) →
+        (∀ z ∈ C, OptimizationDynamics.VariationalAnalysis.HasLocalSubdiffKLAt φ z) →
+          0 < a →
+            0 < b →
+              (∀ (n : ℕ), ξ n ∈ OptimizationDynamics.VariationalAnalysis.limitingSubdiff φ (x n)) →
+                (∀ (n : ℕ), a * dist (x n) (x (n + 1)) ^ 2 ≤ (φ (x n)).toReal - (φ (x (n + 1))).toReal) →
+                  (∀ (n : ℕ), ‖ξ (n + 1)‖ ≤ b * dist (x n) (x (n + 1))) →
+                    Filter.Tendsto (fun n ↦ Metric.infDist (x n) C) Filter.atTop (nhds 0) →
+                      Filter.Tendsto (fun n ↦ (φ (x n)).toReal) Filter.atTop (nhds c) →
+                        (Summable fun n ↦ dist (x n) (x (n + 1))) ∧ CauchySeq x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.subdiffKL_finite_length_of_local_compact
+
+/--
+info: @OptimizationDynamics.subdiffKL_critical_convergence_of_local_compact : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {φ : E → EReal} {C : Set E} {c a b : ℝ} {x : ℕ → E} {ξ : ℕ → E →L[ℝ] ℝ},
+  IsCompact C →
+    C.Nonempty →
+      (∀ z ∈ C, φ z = ↑c) →
+        (∀ z ∈ C, OptimizationDynamics.VariationalAnalysis.HasLocalSubdiffKLAt φ z) →
+          0 < a →
+            0 < b →
+              (∀ (n : ℕ), ξ n ∈ OptimizationDynamics.VariationalAnalysis.limitingSubdiff φ (x n)) →
+                (∀ (n : ℕ), a * dist (x n) (x (n + 1)) ^ 2 ≤ (φ (x n)).toReal - (φ (x (n + 1))).toReal) →
+                  (∀ (n : ℕ), ‖ξ (n + 1)‖ ≤ b * dist (x n) (x (n + 1))) →
+                    Filter.Tendsto (fun n ↦ Metric.infDist (x n) C) Filter.atTop (nhds 0) →
+                      Filter.Tendsto (fun n ↦ (φ (x n)).toReal) Filter.atTop (nhds c) →
+                        (Summable fun n ↦ dist (x n) (x (n + 1))) ∧
+                          ∃ z ∈ C,
+                            Filter.Tendsto x Filter.atTop (nhds z) ∧
+                              0 ∈ OptimizationDynamics.VariationalAnalysis.limitingSubdiff φ z
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.subdiffKL_critical_convergence_of_local_compact

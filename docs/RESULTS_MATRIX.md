@@ -7,7 +7,7 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 153 classified results.
+Summary: 155 classified results.
 
 ## Overview
 
@@ -256,6 +256,8 @@ Summary: 153 classified results.
 ### `kurdykaLojasiewicz`
 
 - **sufficientDecrease**, lastIterate, Finite length: `OptimizationDynamics.kurdykaLojasiewicz_finite_length` ([attouch2013], Theorem 2.9, finite length)
+- **sufficientDecrease**, lastIterate, Finite length and critical convergence: `OptimizationDynamics.subdiffKL_critical_convergence_of_local_compact` ([attouch2013], Theorem 2.9, critical convergence)
+- **sufficientDecrease**, lastIterate, Finite length from local subdifferential KL: `OptimizationDynamics.subdiffKL_finite_length_of_local_compact` ([attouch2013], Theorem 2.9, intrinsic finite length)
 
 ## Vocabulary
 

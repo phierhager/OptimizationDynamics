@@ -403,8 +403,8 @@ the existing Hilbert effective-domain subdifferential bridge without lower semic
 
 The source's characteristic indicator is replaced by the existing standard `Set.indicator`
 on the complement with value infinity. The shared normal cones are reused. The larger
-InfimalConvolution/Fenchel duality dependency and the upstream KL predicates, uniformization,
-and witnesses are not ported. The trajectory KL interface remains the existing one.
+InfimalConvolution/Fenchel duality dependency is omitted. The independent KL slice is now
+selected separately below; the existing trajectory theorem retains its interface.
 No claim identifies the norm-sequential construction with general weak-star limiting
 subdifferentials. Finite-jump, nonclosed-boundary, nonconvex-indicator, empty-product, and
 nonisometric-pullback regressions exercise these distinctions.
@@ -522,3 +522,27 @@ dimension, completeness, or reflexivity. Exact linear-equivalence transport also
 arbitrary real outer functions and infinite directional values. Regression tests distinguish
 strict chain inclusion and the necessary outer Lipschitz hypothesis, and exercise an
 infinite-dimensional inner map and negative/zero scalar outer derivatives.
+
+## Intrinsic subdifferential KL and compact uniformization
+
+The [PaperLib desingularizer source](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Analysis/GradientFlow/KurdykaLojasiewicz/Basic.lean)
+was read in full (531 lines), and the already audited 1001-line limiting-subdifferential
+source was revisited at the same exact Apache-2.0 revision. Only the independent
+`DesingularizingDefs` section of the former and `SubdiffKL` section of the latter are
+selected. Source copyright, license, revision, and modification notices are retained.
+
+One local `IsDesingularizingOn` interface replaces the source namespace dependency.
+The existing norm-limiting subdifferential is reused; no metric slope, alternate convex
+subgradient, or new topology is defined. Both infinity guards and the nonempty compact-set
+hypothesis are retained. The selected proofs construct the spatial radius, energy horizon,
+and summed desingularizer from a finite cover, and rescale desingularizers for exact
+continuous-linear-equivalence invariance. The metric-slope/Ekeland dependency graph remains
+unaudited and is not imported.
+
+Local extensions construct actual norm subgradients through existing Hahn–Banach,
+prove their KL property on any real normed space, and connect local KL to the unchanged
+finite-length theorem through actual relative-error subgradients. A compact-attraction
+Cauchy lemma constructs an actual limit without ambient completeness. Energy-preserving
+graph closure proves criticality. Regression tests use infinite-dimensional norm witnesses,
+disconnected level sets, rejected infinite energies and exponent endpoints, and an infinite
+positive-gap geometric quadratic descent. No toolchain or dependency revision changes.

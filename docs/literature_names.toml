@@ -2,6 +2,14 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.VariationalAnalysis.isDesingularizingOn_lojasiewiczProfile" = "Concave power desingularizers for exponents below one"
+"OptimizationDynamics.VariationalAnalysis.exists_uniform_subdiffKL_of_isCompact" = "Constructed compact uniformization of intrinsic norm-limiting KL inequalities"
+"OptimizationDynamics.VariationalAnalysis.hasLocalSubdiffKLAt_comp_continuousLinearEquiv" = "Local norm-limiting KL invariance under continuous linear equivalences with norm scaling"
+"OptimizationDynamics.VariationalAnalysis.isSubdiffKLFun_comp_continuousLinearEquiv" = "Norm-limiting KL function invariance under continuous linear equivalences"
+"OptimizationDynamics.VariationalAnalysis.hasLocalSubdiffKLAt_norm" = "Local intrinsic KL property of the norm on arbitrary real normed spaces with actual subgradients"
+"IsCompact.exists_tendsto_of_cauchySeq_of_tendsto_infDist_zero" = "Constructed limit of a Cauchy sequence attracted to a nonempty compact set without ambient completeness"
+"OptimizationDynamics.subdiffKL_finite_length_of_local_compact" = "Finite length from pointwise subdifferential KL on an attracting compact finite level set"
+"OptimizationDynamics.subdiffKL_critical_convergence_of_local_compact" = "Constructed critical limit from local subdifferential KL, sufficient decrease, and relative error"
 "OptimizationDynamics.VariationalAnalysis.clarkeDirDeriv_comp_continuousLinearMap_le" = "Extended-real continuous-linear inner chain bound without local Lipschitz assumptions"
 "OptimizationDynamics.VariationalAnalysis.clarkeDirDeriv_comp_continuousLinearEquiv" = "Exact extended Clarke directional transport under continuous linear equivalences for arbitrary real functions"
 "OptimizationDynamics.VariationalAnalysis.clarkeSubdiff_comp_continuousLinearEquiv" = "Exact actual Clarke gradient pullback under continuous linear equivalences without local Lipschitz assumptions"

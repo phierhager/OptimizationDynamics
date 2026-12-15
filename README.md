@@ -38,6 +38,7 @@ flowchart TD
 | Mirror methods and online learning | Bregman geometry, mirror descent, Mirror-Prox, and regret. [Mirror method guide](docs/MIRROR_METHODS.md) · [Online learning](OptimizationDynamics/OnlineLearning.lean) |
 | Stochastic approximation | Martingale noise, Robbins–Monro, and convergence with stochastic oracles. [Stochastic approximation](OptimizationDynamics/StochasticApproximation.lean) |
 | Parametric optimization | Berge value continuity, optimizer stability, and continuous unique-optimizer selections. [Parametric optimization guide](docs/PARAMETRIC_OPTIMIZATION.md) |
+| Minimax and VI existence | KKM intersection, Ky Fan inequalities, Sion minimax with one compact domain, and topological VI existence. [Minimax guide](docs/MINIMAX.md) |
 | Games and equilibrium | Finite mixed Nash existence, correlated equilibria, learning dynamics, and Bayesian pricing. [Game dynamics](OptimizationDynamics/GameDynamics.lean) · [Fixed-point and existence guide](docs/FIXED_POINTS.md) |
 | Decision processes, control, and stochastic games | Discounted Bellman and Shapley theory, occupancy LPs, Fink stationary equilibria, finite-horizon control, and finite mean-field populations. [Import and scope guide](docs/DECISION_PROCESSES.md) |
 

@@ -196,6 +196,9 @@ public import OptimizationDynamics.ForMathlib.Analysis.BoundedVariation.Helly
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.CoordinatePartials
 public import OptimizationDynamics.ForMathlib.Analysis.Complex.Polynomial.SchurCohn
 public import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
+public import OptimizationDynamics.ForMathlib.Analysis.Convex.KKM
+public import OptimizationDynamics.ForMathlib.Analysis.Convex.KyFan
+public import OptimizationDynamics.ForMathlib.Analysis.Convex.Minimax
 public import OptimizationDynamics.ForMathlib.Analysis.Convex.Strong
 public import OptimizationDynamics.ForMathlib.Analysis.InnerProductSpace.Basic
 public import OptimizationDynamics.ForMathlib.Analysis.InnerProductSpace.Kirszbraun
@@ -368,6 +371,7 @@ public import OptimizationDynamics.VI.NaturalResidual
 public import OptimizationDynamics.VI.NormalCone
 public import OptimizationDynamics.VI.NormalConeCharacterization
 public import OptimizationDynamics.VI.Pseudomonotone
+public import OptimizationDynamics.VI.TopologicalExistence
 public import OptimizationDynamics.VI.Uniqueness
 
 /-!

@@ -2,6 +2,15 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.KKM.IsKKMMap.convexHull_inter_iInter_nonempty" = "Finite KKM intersection in arbitrary real topological vector spaces"
+"OptimizationDynamics.KKM.IsKKMMap.iInter_nonempty_of_isCompact" = "Ky Fan KKM intersection with one compact closed fiber"
+"OptimizationDynamics.KKM.IsKKMMap.exists_mem_forall_mem" = "Relative-closed KKM intersection on compact convex domains"
+"OptimizationDynamics.Minimax.kyFan_inequality_of_convex_gt" = "Ky Fan inequality from convex strict upper sections"
+"OptimizationDynamics.Minimax.kyFan_inequality" = "Ky Fan minimax inequality for lower-semicontinuous quasiconcave bifunctions"
+"OptimizationDynamics.Minimax.sion_minimax_order" = "One-compact-domain Sion minimax in complete densely ordered codomains"
+"OptimizationDynamics.Minimax.sion_minimax" = "One-compact-domain Sion minimax for extended-real extrema of real costs"
+"OptimizationDynamics.Minimax.sion_exists_saddlePoint" = "Attained Sion minimax saddle on compact convex domains"
+"OptimizationDynamics.VI.exists_linearPairing_vi" = "Compact-convex topological variational inequality existence"
 "OptimizationDynamics.FiniteMarkovGame.player_policy_gradient_formula" = "Individual finite Markov-game policy gradient with common joint-state occupancy"
 "OptimizationDynamics.FiniteMarkovGame.player_policy_return_has_fderiv_at" = "Return derivative for smooth unilateral Markov-game policy changes"
 "OptimizationDynamics.FiniteMarkovGame.isMarkovPerfect_iff_player_gradient_stationary" = "Stationary Markov perfection as covered player policy-gradient stationarity"
@@ -441,6 +450,9 @@
 "OptimizationDynamics.proximalPoint" = { name = "Proximal point iteration with step-dependent resolvents", source = "rockafellar1976", locator = "Exact proximal point iteration" }
 
 [fields]
+"OptimizationDynamics.ForMathlib.Analysis.Convex.KKM" = "KKM and equilibrium existence"
+"OptimizationDynamics.ForMathlib.Analysis.Convex.KyFan" = "Minimax inequalities"
+"OptimizationDynamics.ForMathlib.Analysis.Convex.Minimax" = "General minimax theory"
 "OptimizationDynamics.Convergence.MarkovChain" = "Markov chains and Markovian sampling"
 "OptimizationDynamics.DecisionProcess" = "Markov decision processes"
 "OptimizationDynamics.DecisionProcess.Finite.PolicyGradient" = "Policy gradients and reinforcement learning"

@@ -11,7 +11,8 @@ from the stated topological assumptions, without assuming its conclusion.
 | `brouwer_fixedPoint_convexHull` | `ForMathlib.Topology.FixedPoint.FiniteHull` | Finite nonempty convex hull in an arbitrary real normed space, by restriction to its finite-dimensional span. |
 | `schauder_fixedPoint` | `ForMathlib.Topology.FixedPoint.Schauder` | Compact convex domain in an arbitrary real normed space; no completeness or finite-dimensionality assumption. |
 | `schauder_fixedPoint_of_isCompact_closure_image` | `ForMathlib.Topology.FixedPoint.CompactImage` | Nonempty closed convex domain in a real Banach space; continuous self-map with relatively compact image. |
-| `VI.exists_isVISolution_of_continuousOn` | `VI.Existence` | Continuous dual-valued field on a compact convex finite-dimensional domain. Monotonicity is not required. |
+| `VI.exists_isVISolution_of_continuousOn` | `VI.Existence` | Continuous dual-valued field on a compact convex domain in any real normed space. Monotonicity is not required. |
+| `VI.exists_linearPairing_vi` | `VI.TopologicalExistence` | Arbitrary real topological vector space; compact convex domain; lower-semicontinuous linear displacement pairings. |
 | `Game.exists_isNashEquilibrium_mixedExtension` | `Game.NashExistence` | Arbitrary finite normal-form game with a nonempty action set for each player. Losses need not satisfy any monotonicity or potential condition. |
 
 The finite-game `Game.EquilibriumExistence` module also constructs correlated and coarse
@@ -28,7 +29,6 @@ and whole-project compatibility are recorded in [the upstream audit](UPSTREAM_CO
 The axiom gate checks every imported declaration of the fixed-point dependency and every
 ported declaration, including auxiliary results.
 
-The variational-inequality proof applies Kakutani to the actual linear-minimizer
-correspondence. Compactness supplies minimizers, convexity supplies convex values, and
-continuity of the field closes the graph. The finite Nash proof then uses continuity of
+The variational-inequality proof applies [Ky Fan's inequality](MINIMAX.md) to linear displacement
+pairings, removing the earlier finite-dimensionality assumption. The finite Nash proof uses continuity of
 expected-loss vectors and the existing Nash–VI equivalence on the product of simplices.

@@ -70,7 +70,7 @@ info: @OptimizationDynamics.schauder_fixedPoint_of_isCompact_closure_image : ∀
 
 /--
 info: @OptimizationDynamics.VI.exists_isVISolution_of_continuousOn : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
-  [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] {s : Set E},
+  [inst_1 : NormedSpace ℝ E] {s : Set E},
   Convex ℝ s →
     IsCompact s →
       s.Nonempty → ∀ {F : E → StrongDual ℝ E}, ContinuousOn F s → ∃ x, OptimizationDynamics.IsVISolution F s x
@@ -320,3 +320,126 @@ info: @OptimizationDynamics.Correspondence.upperHemicontinuous_parametricImage :
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.Correspondence.upperHemicontinuous_parametricImage
+
+/--
+info: @OptimizationDynamics.KKM.IsKKMMap.convexHull_inter_iInter_nonempty : ∀ {ι : Type u_1} {E : Type u_2}
+  [inst : AddCommGroup E] [inst_1 : Module ℝ E] [inst_2 : TopologicalSpace E] [ContinuousAdd E] [ContinuousSMul ℝ E]
+  {a : ι → E} {F : ι → Set E} [Finite ι] [Nonempty ι],
+  OptimizationDynamics.KKM.IsKKMMap a F →
+    (∀ (i : ι), IsClosed (F i)) → ((convexHull ℝ) (Set.range a) ∩ ⋂ i, F i).Nonempty
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.KKM.IsKKMMap.convexHull_inter_iInter_nonempty
+
+/--
+info: @OptimizationDynamics.KKM.IsKKMMap.iInter_nonempty_of_isCompact : ∀ {ι : Type u_1} {E : Type u_2}
+  [inst : AddCommGroup E] [inst_1 : Module ℝ E] [inst_2 : TopologicalSpace E] [ContinuousAdd E] [ContinuousSMul ℝ E]
+  {a : ι → E} {F : ι → Set E},
+  OptimizationDynamics.KKM.IsKKMMap a F →
+    (∀ (i : ι), IsClosed (F i)) → ∀ {i₀ : ι}, IsCompact (F i₀) → (⋂ i, F i).Nonempty
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.KKM.IsKKMMap.iInter_nonempty_of_isCompact
+
+/--
+info: @OptimizationDynamics.KKM.IsKKMMap.exists_mem_forall_mem : ∀ {ι : Type u_1} {E : Type u_2} [inst : AddCommGroup E]
+  [inst_1 : Module ℝ E] [inst_2 : TopologicalSpace E] [ContinuousAdd E] [ContinuousSMul ℝ E] {a : ι → E} {F : ι → Set E}
+  {s : Set E},
+  OptimizationDynamics.KKM.IsKKMMap a F →
+    (∀ (i : ι), a i ∈ s) →
+      s.Nonempty → IsCompact s → Convex ℝ s → (∀ (i : ι), IsClosed (Subtype.val ⁻¹' F i)) → ∃ x ∈ s, ∀ (i : ι), x ∈ F i
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.KKM.IsKKMMap.exists_mem_forall_mem
+
+/--
+info: @OptimizationDynamics.Minimax.kyFan_inequality_of_convex_gt : ∀ {E : Type u_1} [inst : AddCommGroup E]
+  [inst_1 : Module ℝ E] [inst_2 : TopologicalSpace E] [ContinuousAdd E] [ContinuousSMul ℝ E] {s : Set E},
+  s.Nonempty →
+    IsCompact s →
+      Convex ℝ s →
+        ∀ {f : E → E → ℝ} {r : ℝ},
+          (∀ y ∈ s, LowerSemicontinuousOn (fun x ↦ f x y) s) →
+            (∀ x ∈ s, Convex ℝ {y | y ∈ s ∧ r < f x y}) → (∀ x ∈ s, f x x ≤ r) → ∃ x ∈ s, ∀ y ∈ s, f x y ≤ r
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Minimax.kyFan_inequality_of_convex_gt
+
+/--
+info: @OptimizationDynamics.Minimax.kyFan_inequality : ∀ {E : Type u_1} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  [inst_2 : TopologicalSpace E] [ContinuousAdd E] [ContinuousSMul ℝ E] {s : Set E},
+  s.Nonempty →
+    IsCompact s →
+      Convex ℝ s →
+        ∀ {f : E → E → ℝ} {r : ℝ},
+          (∀ y ∈ s, LowerSemicontinuousOn (fun x ↦ f x y) s) →
+            (∀ x ∈ s, QuasiconcaveOn ℝ s (f x)) → (∀ x ∈ s, f x x ≤ r) → ∃ x ∈ s, ∀ y ∈ s, f x y ≤ r
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Minimax.kyFan_inequality
+
+/--
+info: @OptimizationDynamics.Minimax.sion_minimax_order : ∀ {E : Type u_1} {F : Type u_2} [inst : TopologicalSpace E]
+  [inst_1 : AddCommGroup E] [inst_2 : Module ℝ E] [IsTopologicalAddGroup E] [ContinuousSMul ℝ E]
+  [inst_5 : TopologicalSpace F] [inst_6 : AddCommGroup F] [inst_7 : Module ℝ F] [IsTopologicalAddGroup F]
+  [ContinuousSMul ℝ F] {β : Type u_3} [inst_10 : CompleteLinearOrder β] [DenselyOrdered β] {s : Set E} {t : Set F}
+  {f : E → F → β},
+  s.Nonempty →
+    IsCompact s →
+      Convex ℝ s →
+        Convex ℝ t →
+          (∀ y ∈ t, LowerSemicontinuousOn (fun x ↦ f x y) s) →
+            (∀ y ∈ t, QuasiconvexOn ℝ s fun x ↦ f x y) →
+              (∀ x ∈ s, UpperSemicontinuousOn (f x) t) →
+                (∀ x ∈ s, QuasiconcaveOn ℝ t (f x)) → ⨅ x ∈ s, ⨆ y ∈ t, f x y = ⨆ y ∈ t, ⨅ x ∈ s, f x y
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Minimax.sion_minimax_order
+
+/--
+info: @OptimizationDynamics.Minimax.sion_minimax : ∀ {E : Type u_1} {F : Type u_2} [inst : TopologicalSpace E]
+  [inst_1 : AddCommGroup E] [inst_2 : Module ℝ E] [IsTopologicalAddGroup E] [ContinuousSMul ℝ E]
+  [inst_5 : TopologicalSpace F] [inst_6 : AddCommGroup F] [inst_7 : Module ℝ F] [IsTopologicalAddGroup F]
+  [ContinuousSMul ℝ F] {s : Set E} {t : Set F} {f : E → F → ℝ},
+  s.Nonempty →
+    IsCompact s →
+      Convex ℝ s →
+        Convex ℝ t →
+          (∀ y ∈ t, LowerSemicontinuousOn (fun x ↦ f x y) s) →
+            (∀ y ∈ t, QuasiconvexOn ℝ s fun x ↦ f x y) →
+              (∀ x ∈ s, UpperSemicontinuousOn (f x) t) →
+                (∀ x ∈ s, QuasiconcaveOn ℝ t (f x)) → ⨅ x ∈ s, ⨆ y ∈ t, ↑(f x y) = ⨆ y ∈ t, ⨅ x ∈ s, ↑(f x y)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Minimax.sion_minimax
+
+/--
+info: @OptimizationDynamics.Minimax.sion_exists_saddlePoint : ∀ {E : Type u_1} {F : Type u_2} [inst : TopologicalSpace E]
+  [inst_1 : AddCommGroup E] [inst_2 : Module ℝ E] [IsTopologicalAddGroup E] [ContinuousSMul ℝ E]
+  [inst_5 : TopologicalSpace F] [inst_6 : AddCommGroup F] [inst_7 : Module ℝ F] [IsTopologicalAddGroup F]
+  [ContinuousSMul ℝ F] {s : Set E} {t : Set F} {f : E → F → ℝ},
+  s.Nonempty →
+    IsCompact s →
+      Convex ℝ s →
+        t.Nonempty →
+          IsCompact t →
+            Convex ℝ t →
+              (∀ y ∈ t, LowerSemicontinuousOn (fun x ↦ f x y) s) →
+                (∀ y ∈ t, QuasiconvexOn ℝ s fun x ↦ f x y) →
+                  (∀ x ∈ s, UpperSemicontinuousOn (f x) t) →
+                    (∀ x ∈ s, QuasiconcaveOn ℝ t (f x)) → ∃ x ∈ s, ∃ y ∈ t, IsSaddlePointOn s t f x y
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Minimax.sion_exists_saddlePoint
+
+/--
+info: @OptimizationDynamics.VI.exists_linearPairing_vi : ∀ {E : Type u_1} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  [inst_2 : TopologicalSpace E] [ContinuousAdd E] [ContinuousSMul ℝ E] {s : Set E},
+  Convex ℝ s →
+    IsCompact s →
+      s.Nonempty →
+        ∀ {F : E → Module.Dual ℝ E},
+          (∀ y ∈ s, LowerSemicontinuousOn (fun x ↦ (F x) (x - y)) s) → ∃ x ∈ s, ∀ y ∈ s, 0 ≤ (F x) (y - x)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VI.exists_linearPairing_vi

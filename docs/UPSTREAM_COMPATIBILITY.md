@@ -75,3 +75,26 @@ Berge proof uses the existing pinned mathlib compact tube lemma and hemicontinui
 The source's references identify Berge's Chapter VI, Section 3; the Dover reprint ISBN
 `0486696537` was cross-checked against the formal-papers bibliography and an independent
 bibliographic citation before adding the book record.
+
+## Ported KKM proofs
+
+The [math-convex-analysis KKM module](https://github.com/haraldschilly/math-convex-analysis/blob/2b5509fe205cf49a95efe7923a92336dd9cae091/ConvexAnalysis/KKM.lean)
+at exact revision `2b5509fe205cf49a95efe7923a92336dd9cae091` was read in full, along with
+its simplex interface, toolchain file (`v4.37.0-rc2`), and Apache-2.0 license. The KKM module
+was ported to the existing v4.34.1 build. The source's copyright, author attribution, exact
+path and revision, and a modification notice are retained. The port replaces its simplex
+and Brouwer suppliers with this repository's existing geometry and audited dependency.
+It also adjusts imports and provenance annotations. The full newer project was not added
+as a dependency or claimed to build on v4.34.1.
+
+The adapted simplex, finite-family, and one-compact-fiber KKM proofs, including all auxiliary
+declarations, are covered by the repository's semantic axiom audit. A further local extension
+uses relative closedness on a compact convex domain without a Hausdorff assumption. Ky Fan's
+inequality and topological VI existence are proved from that intersection theorem.
+The general Sion interfaces reuse mathlib's already pinned `Topology.Sion` proof.
+
+The KKM, Fan 1961 and Fan 1972 bibliography records were cross-checked against the
+[formal-papers annotation](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/annotations/PaperLib/Topology/FixedPoint/KyFanEquilibrium.jsonl)
+and the KKM source's references. The formal-papers module's statement inventory and part of
+its simplex argument were inspected during discovery; none of its source or dependencies
+was adopted. [The minimax guide](MINIMAX.md) describes the exact public assumptions.

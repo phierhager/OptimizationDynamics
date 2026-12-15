@@ -37,3 +37,146 @@ info: @MeasureTheory.exists_partition_setIntegral_eq_fintype : ∀ {Ω : Type u_
 -/
 #guard_msgs (whitespace := lax) in
 #check @MeasureTheory.exists_partition_setIntegral_eq_fintype
+
+/--
+info: @exists_convexCombination_finrank_succ : ∀ {E : Type u_1} [inst : AddCommGroup E] [inst_1 : Module ℝ E]
+  [FiniteDimensional ℝ E] {s : Set E} {x : E},
+  x ∈ (convexHull ℝ) s →
+    ∃ w z,
+      (∀ (i : Fin (Module.finrank ℝ E + 1)), w i ∈ Set.Icc 0 1) ∧
+        ∑ i, w i = 1 ∧ (∀ (i : Fin (Module.finrank ℝ E + 1)), z i ∈ s) ∧ ∑ i, w i • z i = x
+-/
+#guard_msgs (whitespace := lax) in
+#check @exists_convexCombination_finrank_succ
+
+/--
+info: @Set.IsCompact.convexHull_real : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {s : Set E}, IsCompact s → IsCompact ((convexHull ℝ) s)
+-/
+#guard_msgs (whitespace := lax) in
+#check @Set.IsCompact.convexHull_real
+
+/--
+info: @OptimizationDynamics.Correspondence.IsEffrosMeasurable.prod : ∀ {Ω : Type u_1} {X : Type u_2} {Y : Type u_3}
+  [inst : MeasurableSpace Ω] [inst_1 : TopologicalSpace X] [PolishSpace X] [inst_3 : MeasurableSpace X] [BorelSpace X]
+  [inst_5 : TopologicalSpace Y] [PolishSpace Y] [inst_7 : MeasurableSpace Y] [BorelSpace Y] {M : Ω → Set X}
+  {N : Ω → Set Y},
+  OptimizationDynamics.Correspondence.IsEffrosMeasurable M →
+    OptimizationDynamics.Correspondence.IsEffrosMeasurable N →
+      (∀ (ω : Ω), IsClosed (M ω)) →
+        (∀ (ω : Ω), (M ω).Nonempty) →
+          (∀ (ω : Ω), IsClosed (N ω)) →
+            (∀ (ω : Ω), (N ω).Nonempty) → OptimizationDynamics.Correspondence.IsEffrosMeasurable fun ω ↦ M ω ×ˢ N ω
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Correspondence.IsEffrosMeasurable.prod
+
+/--
+info: @OptimizationDynamics.Correspondence.IsEffrosMeasurable.pi : ∀ {Ω : Type u_1} {X : Type u_2} [inst : MeasurableSpace Ω]
+  [inst_1 : TopologicalSpace X] [PolishSpace X] [inst_3 : MeasurableSpace X] [BorelSpace X] {ι : Type u_3} [Finite ι]
+  {M : ι → Ω → Set X},
+  (∀ (i : ι), OptimizationDynamics.Correspondence.IsEffrosMeasurable (M i)) →
+    (∀ (i : ι) (ω : Ω), IsClosed (M i ω)) →
+      (∀ (i : ι) (ω : Ω), (M i ω).Nonempty) →
+        OptimizationDynamics.Correspondence.IsEffrosMeasurable fun ω ↦ Set.univ.pi fun i ↦ M i ω
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Correspondence.IsEffrosMeasurable.pi
+
+/--
+info: @OptimizationDynamics.Correspondence.exists_measurable_convexCombination : ∀ {Ω : Type u_1} {E : Type u_2}
+  [inst : MeasurableSpace Ω] [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [inst_4 : MeasurableSpace E] [BorelSpace E] {μ : MeasureTheory.Measure Ω} {M : Ω → Set E} {f : Ω → E},
+  (∀ (ω : Ω), IsCompact (M ω)) →
+    (∀ (ω : Ω), (M ω).Nonempty) →
+      OptimizationDynamics.Correspondence.IsEffrosMeasurable M →
+        Measurable f →
+          (∀ᵐ (ω : Ω) ∂μ, f ω ∈ (convexHull ℝ) (M ω)) →
+            ∃ w z,
+              (∀ (i : Fin (Module.finrank ℝ E + 1)), Measurable (w i)) ∧
+                (∀ (i : Fin (Module.finrank ℝ E + 1)), Measurable (z i)) ∧
+                  (∀ (i : Fin (Module.finrank ℝ E + 1)) (ω : Ω), w i ω ∈ Set.Icc 0 1) ∧
+                    (∀ (ω : Ω), ∑ i, w i ω = 1) ∧
+                      (∀ (i : Fin (Module.finrank ℝ E + 1)) (ω : Ω), z i ω ∈ M ω) ∧
+                        ∀ᵐ (ω : Ω) ∂μ, ∑ i, w i ω • z i ω = f ω
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Correspondence.exists_measurable_convexCombination
+
+/--
+info: @OptimizationDynamics.Correspondence.isCompact_aumannIntegral_of_integrable_bound_finiteDimensional : ∀ {Ω : Type u_1}
+  {E : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℝ E]
+  {μ : MeasureTheory.Measure Ω} {M : Ω → Set E} [FiniteDimensional ℝ E] {b : Ω → ℝ},
+  MeasureTheory.Integrable b μ →
+    (∀ᵐ (ω : Ω) ∂μ, IsClosed (M ω)) →
+      (∀ᵐ (ω : Ω) ∂μ, Convex ℝ (M ω)) →
+        (∀ᵐ (ω : Ω) ∂μ, ∀ x ∈ M ω, ‖x‖ ≤ b ω) → IsCompact (OptimizationDynamics.Correspondence.aumannIntegral μ M)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Correspondence.isCompact_aumannIntegral_of_integrable_bound_finiteDimensional
+
+/--
+info: @OptimizationDynamics.Correspondence.exists_integrableSelection_integral_eq_of_convexHull : ∀ {Ω : Type u_1}
+  {E : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {μ : MeasureTheory.Measure Ω} {M : Ω → Set E} [MeasureTheory.IsFiniteMeasure μ],
+  MeasureTheory.IsAtomless μ →
+    OptimizationDynamics.Correspondence.IsEffrosMeasurable M →
+      (∀ᵐ (ω : Ω) ∂μ, IsClosed (M ω)) →
+        ∀ {b : Ω → ℝ},
+          MeasureTheory.Integrable b μ →
+            (∀ᵐ (ω : Ω) ∂μ, ∀ x ∈ M ω, ‖x‖ ≤ b ω) →
+              ∀ {f : Ω → E},
+                (f ∈ OptimizationDynamics.Correspondence.integrableSelections μ fun ω ↦ (convexHull ℝ) (M ω)) →
+                  ∃ g ∈ OptimizationDynamics.Correspondence.integrableSelections μ M,
+                    ∫ (ω : Ω), g ω ∂μ = ∫ (ω : Ω), f ω ∂μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Correspondence.exists_integrableSelection_integral_eq_of_convexHull
+
+/--
+info: @OptimizationDynamics.Correspondence.aumannIntegral_convexHull_eq_of_isAtomless : ∀ {Ω : Type u_1} {E : Type u_2}
+  [inst : MeasurableSpace Ω] [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {μ : MeasureTheory.Measure Ω} {M : Ω → Set E} [MeasureTheory.IsFiniteMeasure μ],
+  MeasureTheory.IsAtomless μ →
+    OptimizationDynamics.Correspondence.IsEffrosMeasurable M →
+      (∀ᵐ (ω : Ω) ∂μ, IsClosed (M ω)) →
+        ∀ {b : Ω → ℝ},
+          MeasureTheory.Integrable b μ →
+            (∀ᵐ (ω : Ω) ∂μ, ∀ x ∈ M ω, ‖x‖ ≤ b ω) →
+              (OptimizationDynamics.Correspondence.aumannIntegral μ fun ω ↦ (convexHull ℝ) (M ω)) =
+                OptimizationDynamics.Correspondence.aumannIntegral μ M
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Correspondence.aumannIntegral_convexHull_eq_of_isAtomless
+
+/--
+info: @OptimizationDynamics.Correspondence.isCompact_aumannIntegral_of_isAtomless : ∀ {Ω : Type u_1} {E : Type u_2}
+  [inst : MeasurableSpace Ω] [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {μ : MeasureTheory.Measure Ω} {M : Ω → Set E} [MeasureTheory.IsFiniteMeasure μ],
+  MeasureTheory.IsAtomless μ →
+    OptimizationDynamics.Correspondence.IsEffrosMeasurable M →
+      (∀ᵐ (ω : Ω) ∂μ, IsClosed (M ω)) →
+        ∀ {b : Ω → ℝ},
+          MeasureTheory.Integrable b μ →
+            (∀ᵐ (ω : Ω) ∂μ, ∀ x ∈ M ω, ‖x‖ ≤ b ω) → IsCompact (OptimizationDynamics.Correspondence.aumannIntegral μ M)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Correspondence.isCompact_aumannIntegral_of_isAtomless
+
+/--
+info: @MeasureTheory.isCompact_range_setIntegral : ∀ {Ω : Type u_1} {E : Type u_2} [inst : MeasurableSpace Ω]
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℝ E] [FiniteDimensional ℝ E] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsFiniteMeasure μ] {f : Ω → E},
+  MeasureTheory.IsAtomless μ →
+    MeasureTheory.Integrable f μ → IsCompact {y | ∃ A, MeasurableSet A ∧ ∫ (ω : Ω) in A, f ω ∂μ = y}
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.isCompact_range_setIntegral
+
+/--
+info: @MeasureTheory.isCompact_range_measureReal : ∀ {Ω : Type u_1} {ι : Type u_2} [inst : MeasurableSpace Ω] [Finite ι]
+  {μ : ι → MeasureTheory.Measure Ω} [∀ (i : ι), MeasureTheory.IsFiniteMeasure (μ i)],
+  (∀ (i : ι), MeasureTheory.IsAtomless (μ i)) → IsCompact {v | ∃ B, MeasurableSet B ∧ v = fun i ↦ (μ i).real B}
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.isCompact_range_measureReal

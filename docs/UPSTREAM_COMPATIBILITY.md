@@ -216,8 +216,7 @@ integrable selections, exact raw Dirac/singleton/interval formulas, and attained
 interchange are local extensions using the already proved selection and measurable compact
 optimization interfaces. All new proofs and auxiliaries are included in the standard
 axiom audit. [The Aumann guide](AUMANN_INTEGRALS.md) states the exact scope of the subsequent
-raw closedness and weak compactness results, and the remaining finite-dimensional nonatomic
-convexification work.
+raw closedness, weak compactness, and subsequent finite-dimensional nonatomic purification.
 
 ## Raw Aumann weak compactness
 
@@ -241,7 +240,10 @@ An existing feasible selection supplies zero membership there; if no selection e
 original raw integral is empty. This covers arbitrary source measures without assuming
 equivalent measures, strictly positive densities, or a supplied selector. No external port,
 dependency update, target separability, or correspondence measurability is added. Extensions
-to more general targets under suitable hypotheses and nonatomic convexification remain.
+to more general infinite-dimensional targets under suitable hypotheses remain. The local
+`AumannFiniteDimensional` extension transports the existing raw integral through continuous
+linear equivalences and derives compactness for arbitrary finite-dimensional real normed
+targets, without imposing an inner product on the original target.
 
 ## Intrinsic atomlessness and finite splitting
 
@@ -300,6 +302,34 @@ atomlessness and weighted splitting interfaces. A local finite-type wrapper give
 everywhere disjoint partition with all cross integral identities and its actual glued
 integral. It does not assume a partition or a selector. No alternate weak topology,
 reflexivity, integral, or correspondence definition is introduced, and the Lean/mathlib
-v4.34.1 dependencies are unchanged. The source's moving-fiber convex-hull purification and
-measurable-projection modules are not imported or counted as proved. All local results and
-auxiliaries are included in the standard-axiom audit.
+v4.34.1 dependencies are unchanged.
+
+## Moving-fiber Richter–Aumann purification
+
+The same fully audited PaperLib file supplies the selected fixed-cardinality Caratheodory
+padding argument and finite-partition gluing argument. The local modules retain their
+exact source, revision, license, and modification notes. Its measurable-projection modules
+are not imported: a local measurable Berge construction chooses decompositions by
+minimizing representation error over the existing abstract simplex's weight range and a
+finite power of the compact fiber. Castaing representations provide Effros measurability
+of binary and finite products. Continuous weighted sums also give compactness of convex
+hulls of arbitrary compact sets in finite-dimensional real normed targets; the pinned
+mathlib previously supplied only the finite-set form.
+
+Almost-sure closed bounded fibers are repaired to everywhere nonempty compact fibers on
+a measurable event defined by their closure, nonemptiness, and extended norm envelope.
+This handles empty or unbounded exceptional null fibers without completing the source
+measure. Measurable decompositions and the already proved Lyapunov partition theorem
+construct an actual original-fiber selection preserving the vector integral. The result is
+convex-hull invariance of the existing raw Aumann integral, and compactness and closedness
+for measurable nonconvex integrably bounded finite-dimensional fibers over finite atomless
+measures. Two-point fibers identify indefinite vector integral ranges with actual raw
+integrals and give their compactness as well as convexity. A further local argument
+constructs the finite sum of any finite atomless measure family as a dominating measure.
+Pinned mathlib's Radon–Nikodym representation gives integrable component densities and
+identifies their vector integral range with the component mass range, proving compactness
+without a supplied density, common measure, or nonempty index type.
+No alternate selection, integral,
+correspondence, simplex, weak topology, or reflexivity definition is introduced. All local
+results and auxiliaries are included in the standard-axiom audit; the dependency pins remain
+unchanged. Further infinite-dimensional purification is not claimed.

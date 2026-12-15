@@ -2,6 +2,17 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"exists_convexCombination_finrank_succ" = "Fixed-cardinality Caratheodory decomposition with finrank plus one terms"
+"Set.IsCompact.convexHull_real" = "Compact convex hulls in arbitrary finite-dimensional real normed spaces"
+"OptimizationDynamics.Correspondence.IsEffrosMeasurable.prod" = "Effros measurability of binary products of nonempty closed Polish correspondences"
+"OptimizationDynamics.Correspondence.IsEffrosMeasurable.pi" = "Effros measurability of finite products of nonempty closed Polish correspondences"
+"OptimizationDynamics.Correspondence.exists_measurable_convexCombination" = "Constructed measurable finite Caratheodory decompositions of compact-valued correspondences"
+"OptimizationDynamics.Correspondence.isCompact_aumannIntegral_of_integrable_bound_finiteDimensional" = "Raw Aumann compactness for arbitrary measures and finite-dimensional real normed targets"
+"OptimizationDynamics.Correspondence.exists_integrableSelection_integral_eq_of_convexHull" = "Richter–Aumann purification of integrable convexified selections with exact vector integrals"
+"OptimizationDynamics.Correspondence.aumannIntegral_convexHull_eq_of_isAtomless" = "Raw Aumann convex-hull invariance for measurable almost-sure closed integrably bounded fibers"
+"OptimizationDynamics.Correspondence.isCompact_aumannIntegral_of_isAtomless" = "Raw compactness for measurable nonconvex integrably bounded finite-dimensional Aumann integrals"
+"MeasureTheory.isCompact_range_setIntegral" = "Lyapunov compact range theorem for finite-dimensional indefinite Bochner integrals"
+"MeasureTheory.isCompact_range_measureReal" = "Lyapunov compact range theorem for finite atomless measure families with constructed densities"
 "MeasureTheory.exists_measurableSet_setIntegral_eq_of_memLp_two" = "Measurable-weight Lyapunov splitting through scalar L2 weak compactness"
 "MeasureTheory.exists_measurableSet_setIntegral_eq" = "Measurable-weight Lyapunov splitting for integrable finite-dimensional vector maps"
 "MeasureTheory.exists_measurableSet_setIntegral_eq_of_finite" = "Simultaneous measurable-weight splitting of finitely many vector integrands"
@@ -21,7 +32,7 @@
 "MeasureTheory.isAtomless_of_nullSingletonClass" = "Intrinsic atomlessness from null singletons for outer regular measures on Lindelof spaces"
 "OptimizationDynamics.Correspondence.isCompact_toWeakSpace_image_aumannIntegral_of_integrable_bound" = "Weak compactness of raw Hilbert Aumann integrals under integrable envelopes on arbitrary measures"
 "OptimizationDynamics.Correspondence.isClosed_aumannIntegral_of_integrable_bound" = "Raw Hilbert Aumann closedness under integrable envelopes on arbitrary measures"
-"OptimizationDynamics.Correspondence.isCompact_aumannIntegral_of_integrable_bound" = "Finite-dimensional raw Aumann compactness under integrable envelopes on arbitrary measures"
+"OptimizationDynamics.Correspondence.isCompact_aumannIntegral_of_integrable_bound" = "Finite-dimensional Hilbert raw Aumann compactness under integrable envelopes on arbitrary measures"
 "OptimizationDynamics.Correspondence.isCompact_toWeakSpace_image_aumannIntegral_of_L2_bound" = "Weak compactness of raw Hilbert Aumann integrals under square-integrable envelopes"
 "OptimizationDynamics.Correspondence.isClosed_aumannIntegral_of_L2_bound" = "Raw Hilbert Aumann closedness under square-integrable envelopes"
 "OptimizationDynamics.Correspondence.isCompact_aumannIntegral_of_L2_bound" = "Finite-dimensional raw Aumann compactness under square-integrable envelopes"

@@ -93,8 +93,13 @@ a strictly positive density nor a supplied selector, and does not infer feasibil
 ignored zero-density event. The public measure-change identity states its zero-feasibility
 hypothesis explicitly.
 
-Extensions beyond Hilbert targets under suitable hypotheses and finite-dimensional
-nonatomic convexification remain open in this integration interface.
+[AumannFiniteDimensional](../OptimizationDynamics/ForMathlib/MeasureTheory/Integral/AumannFiniteDimensional.lean)
+transports actual selections and their integrals through any continuous linear equivalence.
+This transport identity needs neither completeness nor a finite source measure. Identifying
+a finite-dimensional real normed target with a Euclidean space then gives norm compactness
+of the raw integral under the same almost-sure closed convex fiber and integrable envelope
+hypotheses. The original target need not carry an inner product. Further infinite-dimensional
+extensions beyond the Hilbert case remain open in this integration interface.
 
 ## Nonatomic splitting foundation
 
@@ -122,7 +127,8 @@ with `μᵢ.real B = t * μᵢ.real A` for every component. The family need only
 instance; neither an enumeration nor a nonempty index type is supplied. The vector of
 measurable-set masses has a convex range. A finite rounding argument eliminates fractional
 pieces until at most the number of components remain; repeated small-mass refinement and
-continuity of measures give an exact limit set. Compactness of this range is not proved here.
+continuity of measures give an exact limit set. Compactness uses the subsequent density
+representation described below.
 
 [Integral Lyapunov](../OptimizationDynamics/ForMathlib/MeasureTheory/Integral/Lyapunov.lean)
 extends this result to finitely many signed integrable real functions. Their positive and
@@ -168,10 +174,66 @@ For two actual integrable selections, a Lyapunov split of their difference const
 measurable event on which they are glued to attain the requested convex combination.
 
 For an atomless probability measure, a finite constant fiber `K` has raw integral exactly
-`convexHull ℝ K`. Every hull point is an actual selection integral. This finite constant-set
-result does not assert convex-hull invariance for general moving fibers. Moving-fiber
-purification and closedness for general nonconvex compact-valued
-correspondences remain to be formalized.
+`convexHull ℝ K`. Every hull point is an actual selection integral.
+
+## Moving-fiber purification and compact ranges
+
+[AumannPurification](../OptimizationDynamics/ForMathlib/MeasureTheory/Integral/AumannPurification.lean)
+proves the finite-dimensional Richter–Aumann convexification theorem. Its assumptions are
+a finite intrinsically atomless source measure, an arbitrary finite-dimensional real normed
+target, Effros measurability, closed fibers almost everywhere, and a scalar integrable norm
+envelope. Given an actual integrable almost-sure selection `f` of the convexified fibers,
+it constructs an actual integrable almost-sure selection `g` of the original fibers with
+`∫ g = ∫ f`. Consequently
+
+```text
+aumannIntegral μ (fun ω ↦ convexHull ℝ (M ω)) = aumannIntegral μ M.
+```
+
+Neither nonempty fibers, a supplied selection, a measurable decomposition, a partition,
+a measurable structure on the target, nor a completed source measure is assumed. If the
+left selection set is empty, the equality still holds. The intrinsic `IsIntegrablyBounded`
+interface gives corresponding wrappers through its scalar-envelope characterization.
+
+The proof first closes the fibers. Their nonempty event and extended norm envelope are
+measurable. Outside the measurable event where the closed fiber is nonempty and bounded,
+it substitutes `{0}`. A convexified selection ensures that this substitution changes the
+fibers only on a null event. The result is an everywhere nonempty compact Effros
+correspondence agreeing almost everywhere with the original fibers.
+
+[Measurable convex combinations](../OptimizationDynamics/ForMathlib/MeasureTheory/MeasurableSpace/ConvexCombination.lean)
+construct measurable Caratheodory weights and points, with exactly `finrank + 1` terms.
+The existing measurable Berge theorem minimizes the continuous representation error over
+the compact constraint consisting of standard-simplex weights and a finite power of each
+fiber. It supplies an everywhere measurable minimizer. Caratheodory's theorem makes its error
+zero almost everywhere. All chosen points are integrable by the norm envelope. The Lyapunov
+partition theorem then glues them into `g` with the required exact integral. This uses the
+original source sigma-algebra and no measurable-projection dependency.
+
+[Compact convex hulls](../OptimizationDynamics/ForMathlib/Analysis/Convex/Compact.lean)
+identifies each finite-dimensional convex hull with a weighted-sum image of mathlib's
+existing abstract `Convexity.StdSimplex` and a fixed finite power of its generating set.
+Thus a compact generating set has compact convex hull, including the empty set and
+zero-dimensional targets. Applying the convex-fiber compactness theorem to these hulls
+and then purification proves that the **raw** nonconvex Aumann integral is compact and
+closed under the assumptions above. Its convexity also follows from the earlier arbitrary-
+fiber nonatomic convexity theorem. The compact integral may be empty.
+
+[Lyapunov compactness](../OptimizationDynamics/ForMathlib/MeasureTheory/Integral/LyapunovCompact.lean)
+identifies the actual measurable-set integral range of an integrable `f` with the raw
+Aumann integral of the moving two-point fibers `{0, f ω}`. Measurable representatives of
+`f` and any selection give the event used for the reverse inclusion; everywhere
+measurability of `f` is unnecessary. The resulting range is compact and convex for finite
+atomless source measures and arbitrary finite-dimensional real normed targets. Every point
+in the range remains an actual measurable-set integral.
+
+[Measure-family compactness](../OptimizationDynamics/ForMathlib/MeasureTheory/Measure/LyapunovCompact.lean)
+constructs the missing density representation for every finite family of finite intrinsically
+atomless measures. Their finite sum is a finite atomless measure dominating each component.
+Pinned mathlib Radon–Nikodym derivatives give an integrable vector map whose integral over
+every measurable event equals the component mass vector. The resulting measurable-set
+mass range is compact and convex. The family needs only a `Finite` index instance, and
+may have no components; no dominating measure or densities are supplied by the caller.
 
 ## Attained linear interchange
 
@@ -243,6 +305,19 @@ unattainable mass checks the necessity of the `[0,1]` weight bound. State-depend
 weights and planar vector costs give an everywhere partition preserving all cross integrals
 and the glued cost, even though weights are negative outside the source probability's
 support. An empty outcome type cannot partition a nonempty source.
+
+[Purification tests](../OptimizationDynamicsTest/AumannPurification.lean) construct a selection
+from the moving planar choices `(x, x²)` and `(-x, 0)` with exact mean `(1/6, 1/4)`, using
+the nonconstant weight `x` on the unit interval. The target has its product supremum norm.
+A fiber at the null parameter zero is proved unbounded and nonclosed; the raw integral is
+still compact and invariant under convexification. Measurable representatives of `x^(-1/2)`
+give moving nonconvex fibers with an integrable envelope proved not square-integrable and
+a compact convex actual range for a signed vector integrand. Empty fibers on the whole
+positive-measure source give an empty compact raw integral. A Dirac example shows that
+convexification can add an unattainable mean when atomlessness is dropped. Infinite compact
+generators and empty hulls in a zero-dimensional target check the compact-hull theorem.
+The Lyapunov tests also check compact convex mass ranges for overlapping interval measures
+and compactness for an empty component family.
 
 Selected basic arguments are adapted from the Apache-2.0 TauCeti selection-expectation file
 at `414a5ac22febf8b4613e50bf57ea1d1e7caa7175`; the local files preserve the original notices,

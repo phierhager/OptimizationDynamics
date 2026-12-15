@@ -5,6 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.AumannLyapunov
 import OptimizationDynamics.ForMathlib.MeasureTheory.Measure.AtomlessRegular
+import OptimizationDynamics.ForMathlib.MeasureTheory.Measure.LyapunovCompact
 import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
 
 /-!
@@ -30,6 +31,18 @@ private instance (b : Bool) : IsFiniteMeasure (component b) := by
 private theorem component_atomless (b : Bool) : IsAtomless (component b) := by
   apply IsAtomless.restrict inferInstance
   cases b <;> exact measurableSet_Icc
+
+-- The actual common-event mass range is compact as well as convex for overlapping measures.
+example : IsCompact {v : Bool → ℝ | ∃ B, MeasurableSet B ∧
+      v = fun b ↦ (component b).real B} ∧
+    Convex ℝ {v : Bool → ℝ | ∃ B, MeasurableSet B ∧
+      v = fun b ↦ (component b).real B} :=
+  isCompact_convex_range_measureReal component_atomless
+
+-- A family with no components needs no nonempty index hypothesis or supplied density.
+example : IsCompact {v : Fin 0 → ℝ | ∃ B : Set ℝ, MeasurableSet B ∧
+    v = fun _ ↦ (0 : Measure ℝ).real B} :=
+  isCompact_range_measureReal (fun _ : Fin 0 ↦ inferInstance)
 
 -- The same measurable B simultaneously takes one third of both overlapping measures.
 example : ∃ B : Set ℝ, MeasurableSet B ∧

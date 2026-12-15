@@ -102,6 +102,21 @@ Caratheodory theorems above discharge attainment themselves.
 
 ## Regressions and provenance
 
+[Products](../OptimizationDynamics/ForMathlib/MeasureTheory/MeasurableSpace/Products.lean)
+adds closure, continuous images, and binary and finite products to the existing Effros
+calculus. The product results use nonempty closed Polish Borel fibers and their Castaing
+representations. Products of the countable dense families give countable measurable
+families dense in the product fibers; open hit events are their countable unions.
+
+[ConvexCombination](../OptimizationDynamics/ForMathlib/MeasureTheory/MeasurableSpace/ConvexCombination.lean)
+uses measurable Berge to construct finite Caratheodory decompositions in finite-dimensional
+real normed targets. For nonempty compact Effros fibers and a measurable map in their convex
+hull almost everywhere, it constructs measurable weights and feasible points. The weights
+form a simplex and the points are feasible everywhere; the representation agrees almost
+everywhere with the input map. The source measure is arbitrary. This construction supports
+the [raw Aumann purification theorem](AUMANN_INTEGRALS.md) without a measurable-projection
+dependency or a supplied decomposition.
+
 [MeasurableSelection tests](../OptimizationDynamicsTest/MeasurableSelection.lean) cover moving
 unbounded closed rays over an arbitrary measurable source, the empty-source/empty-target
 case, and a compact quadratic objective with a measurable discontinuous parameter signal.

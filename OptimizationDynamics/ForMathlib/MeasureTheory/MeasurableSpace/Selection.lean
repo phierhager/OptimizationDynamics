@@ -59,6 +59,29 @@ theorem IsEffrosMeasurable.comp_measurable {W : Type*} [MeasurableSpace W]
     IsEffrosMeasurable (fun w ↦ M (f w)) :=
   fun U hU ↦ hf (hM U hU)
 
+/-- A measurable choice gives an Effros-measurable singleton correspondence. -/
+theorem isEffrosMeasurable_singleton [MeasurableSpace Z] [TopologicalSpace X]
+    [MeasurableSpace X] [OpensMeasurableSpace X] {f : Z → X} (hf : Measurable f) :
+    IsEffrosMeasurable (fun z ↦ {f z}) := by
+  intro U hU
+  have heq : {z | ({f z} ∩ U).Nonempty} = f ⁻¹' U := by
+    ext z
+    exact singleton_inter_nonempty
+  rw [heq]
+  exact hf hU.measurableSet
+
+/-- Finite unions preserve Effros measurability without compactness assumptions. -/
+theorem IsEffrosMeasurable.union [MeasurableSpace Z] [TopologicalSpace X]
+    {M N : Z → Set X} (hM : IsEffrosMeasurable M) (hN : IsEffrosMeasurable N) :
+    IsEffrosMeasurable (fun z ↦ M z ∪ N z) := by
+  intro U hU
+  have heq : {z | ((M z ∪ N z) ∩ U).Nonempty} =
+      {z | (M z ∩ U).Nonempty} ∪ {z | (N z ∩ U).Nonempty} := by
+    ext z
+    simp only [union_inter_distrib_right, union_nonempty, mem_ofPred_eq, mem_union]
+  rw [heq]
+  exact (hM U hU).union (hN U hU)
+
 /-- Lower hemicontinuity supplies Effros measurability when open source sets are measurable. -/
 @[main_result, folklore]
 theorem isEffrosMeasurable_of_lowerHemicontinuous [TopologicalSpace Z] [MeasurableSpace Z]

@@ -28,6 +28,21 @@ is also proved: a countable family of measurable selectors dense in every fiber 
 Effros measurability. `castaingSeq` provides the chosen family and its three properties.
 These are selection and representation theorems; Aumann integration is still open.
 
+[Graph](../OptimizationDynamics/ForMathlib/MeasureTheory/MeasurableSpace/Graph.lean) proves
+measurability of `ω ↦ Metric.infDist x (M ω)` for every fixed `x`, assuming nonempty
+Effros-measurable fibers. Closedness and boundedness are not needed for this distance result.
+When the target is a separable metric Borel space and the fibers are closed, the graph
+`{p : Ω × X | p.2 ∈ M p.1}` is measurable in the product sigma-algebra. No completeness or
+source topology is required. The proof uses the existing mathlib theorem for joint
+measurability of Caratheodory functions, applied to the distance probes.
+
+[CompactCorrespondence](../OptimizationDynamics/ForMathlib/MeasureTheory/MeasurableSpace/CompactCorrespondence.lean)
+proves that closed target hit sets are measurable for compact-valued Effros correspondences.
+The fibers may be empty. Restricting such a correspondence to a closed target set preserves
+Effros measurability, including empty restricted fibers. The ambient metric target need not
+be proper, complete, or separable. The calculus also includes measurable event switches,
+singleton maps from measurable functions, finite unions, and measurable parameter pullbacks.
+
 ## Measurable values and optimizers
 
 [MeasurableMaximum](../OptimizationDynamics/ForMathlib/MeasureTheory/MeasurableSpace/MeasurableMaximum.lean)
@@ -51,8 +66,33 @@ The value proof reduces to a countable dense subset of the compact space. Optimi
 sets are countable unions of equal-value sets for compact restrictions of an open set.
 This gives Effros measurability, so the closed-valued selection theorem applies. Negating
 the objective gives the minimum forms without introducing parallel value definitions.
-The compact optimization statements use a fixed `K`; a general parameter-dependent
-measurable compact constraint theorem is not claimed here.
+This module uses a fixed `K`. The varying-constraint theorem below requires global choice
+continuity and a Polish target, while this fixed-set form needs continuity only on `K`
+in an arbitrary metric ambient space.
+
+## Parameter-dependent compact constraints
+
+[MeasurableBerge](../OptimizationDynamics/ForMathlib/MeasureTheory/MeasurableSpace/MeasurableBerge.lean)
+handles `M : Ω → Set X` with a different compact feasible set at every parameter. It assumes:
+
+- `Ω` is an arbitrary measurable space;
+- `X` is a Polish metric space with its Borel sigma-algebra;
+- every `M ω` is nonempty and compact, and `M` is Effros measurable;
+- `ω ↦ F ω x` is measurable for every `x`, and `F ω` is continuous on `X` for every `ω`.
+
+`measurable_maximumValue` and `measurable_minimumValue` prove measurability of the existing
+Berge value functions. `isEffrosMeasurable_maximizers` and `isEffrosMeasurable_minimizers`
+give measurable optimizer correspondences. `exists_measurable_maximizer` and
+`exists_measurable_minimizer` construct everywhere measurable choices in those fibers.
+Compactness supplies attainment; the theorems do not assume any optimum or its uniqueness.
+There is no common compact container, convexity assumption, source topology, constraint
+continuity, or measure completion.
+
+The value proof evaluates the objective on a Castaing representation of `M`. The optimizer
+proof uses measurable closed restrictions of the compact fibers. When a closed restriction
+is nonempty, it contains an optimizer exactly when its maximum equals the unrestricted
+maximum. A measurable fallback to `M` handles empty restrictions. Countably many closed
+restrictions cover each open target set, giving Effros measurability and then a KRN selector.
 
 `exists_measurable_isMinOn_of_continuous` is a separate application on sigma-compact Polish
 choice spaces for jointly continuous ordered objectives. Its hypothesis explicitly supplies
@@ -68,6 +108,14 @@ The latter has a constructed measurable optimizer, while every optimizer equals 
 and no continuous optimizer exists. Further tests use a cost continuous only on its compact
 feasible set, and prove nonattainment on a compact interval when choice continuity is dropped.
 
+[MeasurableBerge tests](../OptimizationDynamicsTest/MeasurableBerge.lean) construct optimizers
+for moving two-point nonconvex fibers over an arbitrary measurable source and verify the
+exact minimum values. These fibers, indexed over the real line, admit no fixed compact
+container. A second example has a jointly continuous linear cost and a measurable constraint
+that jumps at zero: its value is measurable but discontinuous, and its feasible graph is
+measurable but not closed. A closed unbounded feasible ray demonstrates failure of actual
+maximum attainment without compactness.
+
 The KRN proof and the sigma-compact application are adapted from the Apache-2.0 TauCeti
 selection module at `d91980bdc255e6e50506be147ad9bcb88eb9fcc0`. The Castaing and compact
 Caratheodory arguments are adapted from Apache-2.0 formal-papers sources at
@@ -75,3 +123,6 @@ Caratheodory arguments are adapted from Apache-2.0 formal-papers sources at
 notes, and bibliography links are retained. The local proofs compile on the pinned
 Lean/mathlib v4.34.1; neither newer upstream project is added as a dependency.
 See the [compatibility audit](UPSTREAM_COMPATIBILITY.md) for what was inspected and ported.
+The varying-constraint, compact-restriction, and graph arguments are local extensions of
+these interfaces using pinned mathlib facts; no newer dependency or duplicate value,
+optimizer, correspondence, or Caratheodory definition is introduced.

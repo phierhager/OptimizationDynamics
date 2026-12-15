@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 340 literature results, 2 original results, 167 folklore facts.
+Summary: 340 literature results, 2 original results, 177 folklore facts.
 
 ## Results from the literature
 
@@ -371,6 +371,10 @@ Summary: 340 literature results, 2 original results, 167 folklore facts.
 | `OptimizationDynamics.ConvexDuality.fenchelDualValue_le` | Weak Fenchel duality at a feasible point, without convexity or qualification assumptions. |
 | `OptimizationDynamics.ConvexDuality.iSup_fenchelDualValue_eq_primal` | The dual supremum equals the primal infimum under the same qualification. |
 | `OptimizationDynamics.ConvexDuality.mem_subdifferentialOn_iff_fenchelConjugateOn_eq` | Fenchel equality uses precisely the existing effective-domain subdifferential graph. |
+| `OptimizationDynamics.Correspondence.IsEffrosMeasurable.inter_isClosed` | A fixed closed restriction of a compact-valued measurable correspondence is measurable, even when the restricted fibers are empty. |
+| `OptimizationDynamics.Correspondence.IsEffrosMeasurable.measurableSet_graph` | **Measurable graph theorem.** A nonempty closed-valued Effros-measurable correspondence into a separable metric Borel space has a measurable graph. Neither compactness nor a source topology or measure completion is required. |
+| `OptimizationDynamics.Correspondence.IsEffrosMeasurable.measurableSet_hit_isClosed` | Compactness upgrades measurable open hit sets to measurable closed hit sets. Fibers may be empty; no source topology or ambient properness is required. |
+| `OptimizationDynamics.Correspondence.IsEffrosMeasurable.measurable_infDist` | **Measurable distance probes.** The distance of a fixed point to a nonempty measurable correspondence is measurable, without closedness or compactness assumptions. |
 | `OptimizationDynamics.Correspondence.isEffrosMeasurable_of_lowerHemicontinuous` | Lower hemicontinuity supplies Effros measurability when open source sets are measurable. |
 | `OptimizationDynamics.Correspondence.lowerHemicontinuous_parametricImage` | Continuous parameter-dependent images of a fixed set are lower hemicontinuous. |
 | `OptimizationDynamics.Correspondence.upperHemicontinuous_parametricImage` | Continuous parameter-dependent images of a fixed compact set are upper hemicontinuous. |
@@ -436,7 +440,13 @@ Summary: 340 literature results, 2 original results, 167 folklore facts.
 | `OptimizationDynamics.KKM.IsKKMMap.exists_mem_forall_mem` | A KKM family with fibers closed only relative to a nonempty compact convex domain has a common point in that domain. No Hausdorff assumption or ambient closedness is required. |
 | `OptimizationDynamics.MirrorMapOn.hasDerivWithinAt_fenchelCoupling` | Along a score path differentiable within a set `S ⊆ ℝ`, the Fenchel coupling to a fixed `p` changes at rate `y' (Q y - p)`. |
 | `OptimizationDynamics.ParametricOptimization.exists_continuous_minimizer` | When each minimizer fiber has at most one point, Berge's theorem constructs a continuous minimizing selection. The minimizers' existence is obtained from compactness, not assumed. |
+| `OptimizationDynamics.ParametricOptimization.exists_measurable_maximizer` | **Measurable maximum selection with varying constraints.** A compact-valued measurable constraint correspondence supplies an everywhere measurable optimizer, without a common compact container, a source topology, or a supplied optimum. |
+| `OptimizationDynamics.ParametricOptimization.exists_measurable_minimizer` | **Measurable minimum selection with varying constraints.** Nonempty compact fibers and the Caratheodory section assumptions construct an everywhere measurable minimizing choice. |
+| `OptimizationDynamics.ParametricOptimization.isEffrosMeasurable_maximizers` | **Measurable optimizer correspondence.** Compact-valued Effros constraints and a Caratheodory objective give Effros-measurable maximizing fibers. |
 | `OptimizationDynamics.ParametricOptimization.isEffrosMeasurable_maximizers_univ` | The existing optimizer fibers are Effros measurable for Caratheodory costs on a compact metric choice space. No joint continuity in the parameter is needed. |
+| `OptimizationDynamics.ParametricOptimization.isEffrosMeasurable_minimizers` | **Measurable minimizer correspondence.** The compact Caratheodory minimum fibers are Effros measurable even when the feasible correspondence has discontinuous parameter dependence. |
+| `OptimizationDynamics.ParametricOptimization.measurable_maximumValue` | **Measurable maximum value with varying compact constraints.** The feasible sets are nonempty compact fibers of an Effros-measurable correspondence in a Polish Borel space. The objective is measurable in the parameter and continuous in the choice. |
+| `OptimizationDynamics.ParametricOptimization.measurable_minimumValue` | **Measurable minimum value with varying compact constraints.** No source topology, common compact bound, or minimizer is assumed. |
 | `OptimizationDynamics.Prox.exists_eq_add_const_of_subdifferentialOn_eq` | Equal subdifferentials determine the effective domain and the objective up to a constant. |
 | `OptimizationDynamics.Prox.isMinOn_add_comp_iff_exists_subdifferential` | A feasible point minimizes a qualified convex composite sum exactly when the two existing subdifferential graphs balance through the adjoint of the linear map. Multipliers are constructed from the continuous-dual separation theorem. |
 | `OptimizationDynamics.Prox.mem_epigraph_iff_forall_moreauEnvelope_le` | **Moreau epigraph recovery.** A proper closed convex function's full epigraph is determined by its positive-parameter Moreau envelopes. No closedness of the effective domain is assumed. |

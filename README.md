@@ -38,7 +38,7 @@ flowchart TD
 | Mirror methods and online learning | Bregman geometry, mirror descent, Mirror-Prox, and regret. [Mirror method guide](docs/MIRROR_METHODS.md) · [Online learning](OptimizationDynamics/OnlineLearning.lean) |
 | Stochastic approximation | Martingale noise, Robbins–Monro, and convergence with stochastic oracles. [Stochastic approximation](OptimizationDynamics/StochasticApproximation.lean) |
 | Parametric optimization | Berge value continuity, optimizer stability, and continuous unique-optimizer selections. [Parametric optimization guide](docs/PARAMETRIC_OPTIMIZATION.md) |
-| Measurable selection | Polish-space closed-valued selection, Castaing representations, and measurable compact optimization with measurable parameters. [Measurable selection guide](docs/MEASURABLE_SELECTION.md) |
+| Measurable selection | Polish closed-valued selection, Castaing representations, measurable graphs, and measurable optimization with varying compact constraints. [Measurable selection guide](docs/MEASURABLE_SELECTION.md) |
 | Minimax and VI existence | KKM intersection, Ky Fan inequalities, Sion minimax, topological VI existence, and nonlinear solution maps. [Minimax guide](docs/MINIMAX.md) · [Nonlinear inverses](docs/NONLINEAR_INVERSES.md) |
 | Convex potentials | Cyclic monotonicity, constructed Rockafellar antiderivatives, maximal graph characterization, and uniqueness including effective domains. [Rockafellar guide](docs/ROCKAFELLAR.md) |
 | Convex duality | Fenchel–Rockafellar dual attainment, constructed multipliers, and qualified nonsmooth subdifferential sum and chain rules. [Fenchel guide](docs/FENCHEL_DUALITY.md) |

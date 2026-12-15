@@ -185,3 +185,19 @@ All ported proofs and auxiliaries are included in the repository's standard axio
 [The measurable-selection guide](MEASURABLE_SELECTION.md) states the exact scope, including
 the fixed compact constraint in the Caratheodory application and the explicit attainment
 hypothesis of the separate sigma-compact application.
+
+The subsequent varying-constraint maximum theorem, closed compact-fiber restriction
+calculus, and measurable graph theorem are local extensions using the already ported KRN
+and Castaing results and pinned mathlib's Caratheodory joint-measurability theorem. They
+introduce no new dependency, correspondence definition, or alternate optimizer or value.
+
+## Multifunction-integration discovery
+
+The [TauCeti selection-expectation module](https://github.com/TauCetiProject/TauCeti/blob/414a5ac22febf8b4613e50bf57ea1d1e7caa7175/TauCeti/Probability/RandomClosedSet/SelectionExpectation.lean)
+at exact revision `414a5ac22febf8b4613e50bf57ea1d1e7caa7175` was read in full, together with
+its Apache-2.0 license and v4.37.0-rc2 toolchain. This file is absent at the earlier adopted
+KRN revision. It develops integrable-selection calculus, integrable bounds, and the closure
+of the set of selection integrals. That closure-based definition does not by itself prove
+closedness of the raw Aumann integral, and this file does not construct an integrable
+selection from Effros measurability. It is a discovery reference for the remaining integration
+work; none of its source, support-function library, or newer dependencies is adopted here.

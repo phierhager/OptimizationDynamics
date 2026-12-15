@@ -209,6 +209,9 @@ public import OptimizationDynamics.ForMathlib.Analysis.SpecialFunctions.ExpQuadr
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Constructions.PiUpdate
 public import OptimizationDynamics.ForMathlib.MeasureTheory.CutoffIntegral
 public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.Castaing
+public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.CompactCorrespondence
+public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.Graph
+public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.MeasurableBerge
 public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.MeasurableMaximum
 public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.Selection
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.Condexp

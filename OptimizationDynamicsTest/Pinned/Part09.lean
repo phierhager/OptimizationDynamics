@@ -261,3 +261,40 @@ info: @OptimizationDynamics.Correspondence.isCompact_aumannIntegral_of_uniform_b
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.Correspondence.isCompact_aumannIntegral_of_uniform_bound
+
+/--
+info: @OptimizationDynamics.Correspondence.isCompact_toWeakSpace_image_aumannIntegral_of_integrable_bound : ∀ {Ω : Type u_1}
+  {E : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : NormedAddCommGroup E] {μ : MeasureTheory.Measure Ω}
+  {M : Ω → Set E} [inst_2 : InnerProductSpace ℝ E] [CompleteSpace E] {b : Ω → ℝ},
+  MeasureTheory.Integrable b μ →
+    (∀ᵐ (ω : Ω) ∂μ, IsClosed (M ω)) →
+      (∀ᵐ (ω : Ω) ∂μ, Convex ℝ (M ω)) →
+        (∀ᵐ (ω : Ω) ∂μ, ∀ x ∈ M ω, ‖x‖ ≤ b ω) →
+          IsCompact (⇑(toWeakSpace ℝ E) '' OptimizationDynamics.Correspondence.aumannIntegral μ M)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Correspondence.isCompact_toWeakSpace_image_aumannIntegral_of_integrable_bound
+
+/--
+info: @OptimizationDynamics.Correspondence.isClosed_aumannIntegral_of_integrable_bound : ∀ {Ω : Type u_1} {E : Type u_2}
+  [inst : MeasurableSpace Ω] [inst_1 : NormedAddCommGroup E] {μ : MeasureTheory.Measure Ω} {M : Ω → Set E}
+  [inst_2 : InnerProductSpace ℝ E] [CompleteSpace E] {b : Ω → ℝ},
+  MeasureTheory.Integrable b μ →
+    (∀ᵐ (ω : Ω) ∂μ, IsClosed (M ω)) →
+      (∀ᵐ (ω : Ω) ∂μ, Convex ℝ (M ω)) →
+        (∀ᵐ (ω : Ω) ∂μ, ∀ x ∈ M ω, ‖x‖ ≤ b ω) → IsClosed (OptimizationDynamics.Correspondence.aumannIntegral μ M)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Correspondence.isClosed_aumannIntegral_of_integrable_bound
+
+/--
+info: @OptimizationDynamics.Correspondence.isCompact_aumannIntegral_of_integrable_bound : ∀ {Ω : Type u_1} {E : Type u_2}
+  [inst : MeasurableSpace Ω] [inst_1 : NormedAddCommGroup E] {μ : MeasureTheory.Measure Ω} {M : Ω → Set E}
+  [inst_2 : InnerProductSpace ℝ E] [CompleteSpace E] [FiniteDimensional ℝ E] {b : Ω → ℝ},
+  MeasureTheory.Integrable b μ →
+    (∀ᵐ (ω : Ω) ∂μ, IsClosed (M ω)) →
+      (∀ᵐ (ω : Ω) ∂μ, Convex ℝ (M ω)) →
+        (∀ᵐ (ω : Ω) ∂μ, ∀ x ∈ M ω, ‖x‖ ≤ b ω) → IsCompact (OptimizationDynamics.Correspondence.aumannIntegral μ M)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Correspondence.isCompact_aumannIntegral_of_integrable_bound

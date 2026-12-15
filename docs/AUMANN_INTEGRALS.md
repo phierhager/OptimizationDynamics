@@ -58,11 +58,11 @@ fiber equality.
 
 ## Weak compactness and raw closedness
 
-[AumannCompact](../OptimizationDynamics/ForMathlib/MeasureTheory/Integral/AumannCompact.lean)
-proves weak compactness of the raw integral for a finite source measure and a complete real
-Hilbert target. It assumes that the fibers are closed and convex almost everywhere and
-that `‖x‖ ≤ b ω` for every feasible `x`, almost everywhere, where `b` belongs to `L²`.
-The radii may be unbounded. Uniform real norm bounds give immediate corollaries.
+[AumannCompactL1](../OptimizationDynamics/ForMathlib/MeasureTheory/Integral/AumannCompactL1.lean)
+proves weak compactness of the raw integral for an arbitrary source measure and a complete
+real Hilbert target. It assumes that the fibers are closed and convex almost everywhere and
+that `‖x‖ ≤ b ω` for every feasible `x`, almost everywhere, where `b` is integrable. The radii
+may be unbounded, need not belong to `L²`, and may vanish on positive-measure regions.
 
 The weakly compact set is `toWeakSpace ℝ E '' aumannIntegral μ M`, using the existing weak
 topology. It follows that the raw integral is norm closed. In a finite-dimensional Hilbert
@@ -72,16 +72,29 @@ measurable structure, correspondence measurability, or fiber nonemptiness. The r
 compact set may be empty; the earlier constructed-selection theorem provides nonemptiness
 under its own hypotheses.
 
-The proof identifies the raw integral with the continuous linear image of the feasible
+The first step, [AumannCompact](../OptimizationDynamics/ForMathlib/MeasureTheory/Integral/AumannCompact.lean),
+proves the result for an `L²` envelope over a finite source measure. Uniform real norm bounds
+give corollaries under that finite-measure assumption. This proof identifies the raw integral
+with the continuous linear image of the feasible
 subset of `L²`. Almost-everywhere subsequences from `L²` convergence prove that this subset
 is closed. Fiber convexity gives convexity, and the scalar `L²` envelope bounds its norm.
 Existing Hilbert reflexivity gives weak compactness. Integration, realized through mathlib's
 Holder pairing with the constant one function, is continuous and weak-to-weak continuous.
 No alternate weak topology, reflexivity predicate, or integral definition is introduced.
 
-Raw closedness and weak compactness under merely `L¹` envelopes, extensions beyond Hilbert
-targets under suitable hypotheses, and finite-dimensional nonatomic convexification remain
-open in this integration interface.
+The `L¹` extension chooses a measurable representative `b'` and uses `‖b'‖` as a density.
+The resulting measure is finite even when the original measure is infinite. Fibers are
+rescaled as the preimages `{x | ‖b' ω‖ • x ∈ M ω}` and have norm at most one almost everywhere
+for the weighted measure. Existing Bochner density formulas give exact equality of the two
+raw Aumann integrals. Zero density is handled explicitly: the bound forces original
+selections to vanish there, and one feasible selection supplies zero membership. If there
+are no feasible selections, the original raw integral is empty. The proof thus needs neither
+a strictly positive density nor a supplied selector, and does not infer feasibility on an
+ignored zero-density event. The public measure-change identity states its zero-feasibility
+hypothesis explicitly.
+
+Extensions beyond Hilbert targets under suitable hypotheses and finite-dimensional
+nonatomic convexification remain open in this integration interface.
 
 ## Attained linear interchange
 
@@ -119,8 +132,18 @@ of closed Hilbert subspaces intersected with the unit ball, without a measurable
 assumption; an essentially unbounded square-integrable interval radius; and a weakly compact
 raw unit-ball integral that is not norm compact in infinite dimensions. Over infinite
 counting measure, the constant fiber `[0,1]` has unbounded actual selection integrals, so
-the finite-measure hypothesis cannot be dropped. A Dirac example allows nonclosed fibers
-away from its atom, checking that closedness is required only almost everywhere.
+the uniform-bound theorem needs its finite-measure hypothesis. A Dirac example allows
+nonclosed fibers away from its atom, checking that closedness is required only almost everywhere.
+
+[Integrable-envelope tests](../OptimizationDynamicsTest/AumannCompactL1.lean) cover arbitrary
+families of closed Hilbert subspaces with integrable radii over arbitrary measures, without
+a measurable correspondence hypothesis. Positive decaying intervals over infinite counting
+measure have a compact raw integral containing the actual integral `2`. The radius
+`x ↦ x^(-1/2)` on `(0,1)` is proved integrable and not square-integrable, and its interval
+integral is compact. A zero-density region may have an unbounded scaled fiber because it
+has zero weighted measure. A separate counting-measure example has a zero envelope and an
+empty fiber at one atom: its raw integral is empty, checking that the proof does not erase
+infeasibility where density vanishes.
 
 Selected basic arguments are adapted from the Apache-2.0 TauCeti selection-expectation file
 at `414a5ac22febf8b4613e50bf57ea1d1e7caa7175`; the local files preserve the original notices,

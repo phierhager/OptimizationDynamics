@@ -215,9 +215,9 @@ The norm-envelope measurability and scalar-bound equivalence, KRN construction o
 integrable selections, exact raw Dirac/singleton/interval formulas, and attained linear
 interchange are local extensions using the already proved selection and measurable compact
 optimization interfaces. All new proofs and auxiliaries are included in the standard
-axiom audit. [The Aumann guide](AUMANN_INTEGRALS.md) states the exact scope and the remaining
-raw closedness and weak compactness under merely `L¹` envelopes, and finite-dimensional
-nonatomic convexification work.
+axiom audit. [The Aumann guide](AUMANN_INTEGRALS.md) states the exact scope of the subsequent
+raw closedness and weak compactness results, and the remaining finite-dimensional nonatomic
+convexification work.
 
 ## Raw Aumann weak compactness
 
@@ -228,6 +228,17 @@ together with the existing local weak-space/reflexivity calculus. The feasible `
 proved closed, convex, and bounded by an `L²` scalar envelope. Its continuous integral image
 is weakly compact and consequently norm closed. Uniform-bound and finite-dimensional norm
 compactness corollaries reuse that proof. No alternate integral, weak-space definition,
-reflexivity predicate, or dependency is added. Mere `L¹` envelopes and more general target
-extensions remain unformalized; the earlier closure-based upstream definition is not used
-as evidence for this raw closedness theorem.
+reflexivity predicate, or dependency is added. The earlier closure-based upstream definition
+is not used as evidence for this raw closedness theorem.
+
+The subsequent `AumannCompactL1` extension is also a local proof using existing pinned
+mathlib interfaces. An integrable scalar envelope has a measurable representative whose
+norm defines a finite density measure. Exact Bochner integrability and integration formulas
+for `withDensity` identify the raw integral with that of inversely rescaled fibers under
+the finite measure. The new fibers have norm at most one almost everywhere for that measure.
+Where the density vanishes, the norm bound forces every original selection to vanish.
+An existing feasible selection supplies zero membership there; if no selection exists, the
+original raw integral is empty. This covers arbitrary source measures without assuming
+equivalent measures, strictly positive densities, or a supplied selector. No external port,
+dependency update, target separability, or correspondence measurability is added. Extensions
+to more general targets under suitable hypotheses and nonatomic convexification remain.

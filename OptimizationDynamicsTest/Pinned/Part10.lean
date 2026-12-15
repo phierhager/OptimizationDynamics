@@ -430,3 +430,25 @@ info: @OptimizationDynamics.VariationalAnalysis.frechetSubdiff_coe_subset_clarke
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.VariationalAnalysis.frechetSubdiff_coe_subset_clarkeSubdiff
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.mem_limitingSubdiff_of_tendsto : ∀ {E : Type u_1}
+  [inst : SeminormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {φ : E → EReal} {x : E} {ξ : E →L[ℝ] ℝ} {u : ℕ → E}
+  {η : ℕ → E →L[ℝ] ℝ},
+  φ x ≠ ⊥ →
+    φ x ≠ ⊤ →
+      (∀ (n : ℕ), η n ∈ OptimizationDynamics.VariationalAnalysis.limitingSubdiff φ (u n)) →
+        Filter.Tendsto u Filter.atTop (nhds x) →
+          Filter.Tendsto (fun n ↦ (φ (u n)).toReal) Filter.atTop (nhds (φ x).toReal) →
+            Filter.Tendsto η Filter.atTop (nhds ξ) → ξ ∈ OptimizationDynamics.VariationalAnalysis.limitingSubdiff φ x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.mem_limitingSubdiff_of_tendsto
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.zero_mem_limitingSubdiff_of_isLocalMin : ∀ {E : Type u_1}
+  [inst : SeminormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {φ : E → EReal} {x : E},
+  φ x ≠ ⊥ → φ x ≠ ⊤ → IsLocalMin φ x → 0 ∈ OptimizationDynamics.VariationalAnalysis.limitingSubdiff φ x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.zero_mem_limitingSubdiff_of_isLocalMin

@@ -1,4 +1,4 @@
-# Regular subgradients and variational normals
+# Regular and limiting subgradients and variational normals
 
 [VariationalGeometry](../OptimizationDynamics/ForMathlib/Analysis/Calculus/VariationalGeometry.lean)
 works in `OptimizationDynamics.VariationalAnalysis`. Regular normals and regular subgradients
@@ -68,9 +68,51 @@ completeness, or nonempty-domain assumption.
 
 [Clarke](../OptimizationDynamics/ForMathlib/Analysis/Calculus/Clarke.lean) proves that every
 regular subgradient of a real function belongs to its existing Clarke generalized gradient,
-without requiring local Lipschitz continuity. The inclusion can be strict. Further limiting
-subdifferential calculus, weak-star limiting geometry, Clarke normal cones, and general
-tangent-cone calculus remain to be integrated.
+without requiring local Lipschitz continuity. The inclusion can be strict. Connections from
+limiting subdifferentials to Clarke gradients remain to be integrated.
+
+## Norm-limiting subgradients
+
+[LimitingSubdiff](../OptimizationDynamics/ForMathlib/Analysis/Calculus/LimitingSubdiff.lean)
+defines `limitingSubdiff f x` using actual sequences `u n → x` and regular subgradients
+`η n ∈ frechetSubdiff f (u n)` with both
+
+```text
+(f (u n)).toReal → (f x).toReal    and    η n → ξ in dual norm.
+```
+
+The base value must be finite. This is a norm-sequential construction; equivalence with
+weak-star limiting subdifferentials in arbitrary Banach spaces is not claimed. Every regular
+subgradient is limiting. Values are norm closed, and the graph is closed along sequences
+converging in point, energy, and dual norm. The proof constructs diagonal regular witnesses.
+Finite-valued local minima contain zero, also for minima on a neighborhood.
+
+Binary and finite dependent products combine separable subgradients, including an empty
+index type. These rules prove inclusion, not a general sum equality. Pullback under any
+continuous linear equivalence is exact, including maps that distort norms. No finite
+dimensionality, completeness, or global properness hypothesis is added to these rules.
+
+The standard `Set.indicator` represents a set's zero/infinity indicator as
+`Sᶜ.indicator (fun _ ↦ (⊤ : EReal))`; no second indicator object is defined. Its regular
+subdifferential equals the regular normal cone at every point. Its limiting subdifferential
+equals the limiting normal cone at feasible points. The equality at **every** point is
+proved for closed sets; a nonclosed set can have a limiting normal at an infeasible boundary
+where its indicator subdifferential is empty.
+
+Adding a real smooth function shifts the limiting subdifferential exactly when the function
+is differentiable throughout a neighborhood and its derivative is continuous at the base
+point. A `ContDiffAt ℝ 1` wrapper supplies those hypotheses. Ordinary differentiability at
+just the base point is not the hypothesis of this limiting rule. C¹ real functions have the
+singleton limiting subdifferential consisting of their derivative.
+
+For a convex real epigraph, limiting and regular subdifferentials agree, including infinite
+base values. The proof passes the global dual inequalities to the limit using energy
+convergence. No lower semicontinuity or completeness is required. The existing Hilbert
+`subdifferentialOn` graph therefore also agrees with limiting subgradients of the real
+objective extended by infinity outside its convex effective domain.
+
+General fuzzy sum and chain rules, weak-star limiting geometry, Clarke normal cones, and
+further tangent-cone calculus remain to be integrated.
 
 ## Counterexamples and validation
 
@@ -86,9 +128,21 @@ gradient and empty exterior value. The concave cusp has an empty regular subdiff
 a nonempty Clarke gradient; a smooth quadratic perturbation preserves that empty regular
 value. Positive and negative infinite base values remain infeasible.
 
+[Limiting regressions](../OptimizationDynamicsTest/LimitingSubdiff.lean) use the finite jump
+`f 0 = 1`, `f x = 0` for `x ≠ 0`. Nearby zero regular gradients converge in point and dual norm,
+but the limiting subdifferential at zero is empty: their energies converge to the wrong value.
+The coordinate-axes indicator has two limiting gradients whose midpoint is excluded. Other
+checks cover nonclosed exterior boundaries, convex graph agreement and exterior emptiness,
+a quadratic boundary perturbation, an empty product, and a nonisometric linear dilation.
+
 The normal-geometry source at exact formal-papers revision
 `6fbdced1be1cb1154052f19f5ca64052e32dc819` was read in full (910 lines) before selecting its
 Apache-2.0 proofs. The local modules preserve source, revision, license, and modification
 notes and compile on pinned Lean/mathlib v4.34.1. The newer project, its separate evaluation
 pairing, and its convex-subdifferential definition are not imported. The bridges use the
 library's existing convex objects.
+
+The limiting-subdifferential source at the same exact revision was also read in full
+(1001 lines). Selected core proofs use the shared geometry and standard set indicators.
+Its upstream KL predicates, KL uniformization, and separate convex duality dependencies
+are not imported; the existing trajectory KL theorem remains unchanged.

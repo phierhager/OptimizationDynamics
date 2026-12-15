@@ -2,6 +2,22 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.Prox.mem_subdifferentialOn_iff_mem_limitingSubdiff" = "Norm-limiting subgradient agreement with the existing Hilbert convex effective-domain graph"
+"OptimizationDynamics.VariationalAnalysis.limitingSubdiff_coe_eq_singleton_of_contDiffAt" = "Singleton norm-limiting subdifferential of a locally C1 real function"
+"OptimizationDynamics.VariationalAnalysis.limitingSubdiff_eq_frechetSubdiff_of_convex_epigraph" = "Limiting and regular subdifferential agreement for convex real epigraphs"
+"OptimizationDynamics.VariationalAnalysis.mem_frechetSubdiff_add_prod" = "Binary separable regular subgradient product inclusion"
+"OptimizationDynamics.VariationalAnalysis.mem_frechetSubdiff_comp_continuousLinearEquiv" = "Exact regular subgradient pullback under continuous linear equivalences"
+"OptimizationDynamics.VariationalAnalysis.mem_frechetSubdiff_indicator_compl_top_iff_mem_frechetNormalCone" = "Regular indicator subgradients as regular normals with feasibility enforced"
+"OptimizationDynamics.VariationalAnalysis.mem_frechetSubdiff_sum_pi" = "Finite dependent-product separable regular subgradient inclusion"
+"OptimizationDynamics.VariationalAnalysis.mem_limitingSubdiff_add_coe_iff_of_contDiffAt" = "Exact C1 perturbation rule for norm-limiting subdifferentials"
+"OptimizationDynamics.VariationalAnalysis.mem_limitingSubdiff_add_coe_iff_of_continuousAt_fderiv" = "Exact norm-limiting perturbation rule under neighborhood differentiability and derivative continuity"
+"OptimizationDynamics.VariationalAnalysis.mem_limitingSubdiff_add_prod" = "Binary separable norm-limiting subgradient product inclusion"
+"OptimizationDynamics.VariationalAnalysis.mem_limitingSubdiff_comp_continuousLinearEquiv" = "Exact norm-limiting subgradient pullback under continuous linear equivalences"
+"OptimizationDynamics.VariationalAnalysis.mem_limitingSubdiff_indicator_compl_top_iff_mem_limitingNormalCone" = "Limiting indicator subgradients as norm-limiting normals at feasible points"
+"OptimizationDynamics.VariationalAnalysis.mem_limitingSubdiff_indicator_compl_top_iff_mem_limitingNormalCone_of_isClosed" = "All-point limiting indicator-normal agreement for closed sets"
+"OptimizationDynamics.VariationalAnalysis.mem_limitingSubdiff_of_tendsto" = "Sequential closedness of the norm-limiting subgradient graph under energy convergence"
+"OptimizationDynamics.VariationalAnalysis.mem_limitingSubdiff_sum_pi" = "Finite dependent-product separable norm-limiting subgradient inclusion"
+"OptimizationDynamics.VariationalAnalysis.zero_mem_limitingSubdiff_of_isLocalMin" = "Norm-limiting Fermat rule for finite-valued extended-real local minima"
 "OptimizationDynamics.VariationalAnalysis.apply_nonpos_of_mem_frechetNormalCone_of_mem_tangentConeAt" = "Polarity of regular normals against the existing Bouligand contingent cone"
 "OptimizationDynamics.VariationalAnalysis.isClosed_limitingNormalCone" = "Norm closedness of sequential norm-limiting normal cones"
 "Convex.isNormallyRegularAt" = "Agreement of regular and norm-limiting normals at feasible points of convex sets"

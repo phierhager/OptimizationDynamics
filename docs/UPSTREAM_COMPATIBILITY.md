@@ -385,3 +385,26 @@ Weak-star limiting normals and limiting subdifferentials are not inferred from t
 limiting normal construction. Those extensions and further generalized tangent/normal
 calculus remain. All local declarations and auxiliaries enter the standard-axiom audit,
 and dependency pins remain unchanged.
+
+## Norm-limiting subdifferentials
+
+The [PaperLib limiting-subdifferential module](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Optimization/VariationalAnalysis/LimitingSubdiff.lean)
+at the same exact revision was read in full (1001 lines) before selecting the core proofs.
+Its project uses Lean v4.36.0 and Apache-2.0. The port retains the PaperLib copyright and
+license notice, exact source revision, and modification notes; Lean/mathlib v4.34.1 and
+the shared manifest remain unchanged.
+
+The port constructs norm-limiting subgradients from the existing regular subdifferential,
+with finite base values and energy convergence. It proves energy-closed graphs, closed
+values, Fermat rules, separable product inclusions, exact linear-homeomorphism pullbacks,
+indicator-normal identifications, and C¹ perturbation/singleton rules. A further local proof
+passes convex supporting inequalities to the limit, giving limiting–regular equality and
+the existing Hilbert effective-domain subdifferential bridge without lower semicontinuity.
+
+The source's characteristic indicator is replaced by the existing standard `Set.indicator`
+on the complement with value infinity. The shared normal cones are reused. The larger
+InfimalConvolution/Fenchel duality dependency and the upstream KL predicates, uniformization,
+and witnesses are not ported. The trajectory KL interface remains the existing one.
+No claim identifies the norm-sequential construction with general weak-star limiting
+subdifferentials. Finite-jump, nonclosed-boundary, nonconvex-indicator, empty-product, and
+nonisometric-pullback regressions exercise these distinctions.

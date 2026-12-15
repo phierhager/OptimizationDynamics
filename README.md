@@ -51,6 +51,12 @@ flowchart TD
   sharp power rates for supplied metric solutions. It also covers Minty and classical-regularity
   obstructions. [Möbius pricing theory](OptimizationDynamics/Game/MobiusPricing.lean) · [Preprint](https://arxiv.org/abs/2611.28897v1)
 
+### Weighted Minty and Bregman calculus
+
+The opt-in [Minty and Bregman guide](docs/MINTY_BREGMAN.md) covers canonical
+Lp pairings, the L∞ dual-representation obstruction, Bregman descent from dual
+evolution, and local weighted Minty obstructions for fractional-linear fields.
+
 ## Quick start
 
 Install Lean through Elan and use the exact toolchain in `lean-toolchain` (currently Lean and

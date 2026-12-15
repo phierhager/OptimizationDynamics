@@ -10,6 +10,7 @@ public import OptimizationDynamics.Dynamics.MobiusPricing.AllocationEquilibrium
 public import OptimizationDynamics.Game.MobiusPricing.Allocation.Approximate
 public import OptimizationDynamics.Dynamics.MobiusPricing.ClassicalBreakdown
 public import OptimizationDynamics.Game.MobiusPricing.MintyObstruction
+public import OptimizationDynamics.Game.MobiusPricing.LocalWeightedMintyLp
 public import OptimizationDynamics.Convergence.Game.MobiusPricing.LastIterate
 public import OptimizationDynamics.Convergence.Game.MobiusPricing.SharpRates
 public import OptimizationDynamics.Convergence.Game.MobiusPricing.Lyapunov

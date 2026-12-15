@@ -1,5 +1,16 @@
 # Release notes
 
+## Unreleased
+
+- Add canonical Lp Minty pairings, including both endpoint exponents, and a bridge
+  to the existing Minty variational-inequality convention.
+- Add differentiable Bregman calculus and descent under the dual evolution identity,
+  with a constructor connecting differentiable convex potentials to `BregmanRegularizerOn`.
+- Add the L∞ dual-representation obstruction and the coefficient-level local weighted
+  Minty counterexample, including its positive pairing in every Lp geometry.
+- These additions are opt-in; the v0.1 default import and its API remain available.
+  See [the Minty and Bregman guide](docs/MINTY_BREGMAN.md).
+
 ## v0.1.0 candidate
 
 - The library and its accompanying documentation are licensed under Apache-2.0.

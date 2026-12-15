@@ -179,3 +179,14 @@ info: @OptimizationDynamics.VI.exists_isVISolution_of_pairingCoercive_reflexive_
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.VI.exists_isVISolution_of_pairingCoercive_reflexive_of_pseudomonotone
+
+/--
+info: @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_of_lipschitz : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H]
+  {A : OptimizationDynamics.SetValuedOperator H} {F : H → H} {L : NNReal},
+  A.IsMaximallyMonotone →
+    (OptimizationDynamics.SetValuedOperator.ofFunction F).IsMonotone →
+      LipschitzWith L F → (A.add (OptimizationDynamics.SetValuedOperator.ofFunction F)).IsMaximallyMonotone
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_of_lipschitz

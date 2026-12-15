@@ -16,7 +16,7 @@ stated in its evidence. **Partial** identifies a restricted theorem, interface-o
 or a remaining generalization. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 11 Checked, 100 Partial, 524 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 11 Checked, 101 Partial, 523 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -59,7 +59,7 @@ its existing local and upstream coverage and select a precise full or restricted
 | 2.07 | General minimax theorem integration. | Checked | [Minimax](../OptimizationDynamics/ForMathlib/Analysis/Convex/Minimax.lean): Pinned mathlib Sion proof integrated for one compact convex domain, complete densely ordered codomains, and extended-real extrema of real costs; two compact domains additionally give attained real saddles. No finite-dimensionality or boundedness of the maximizing domain is imposed. |
 | 2.08 | Weak and weak-star compactness calculus. | Partial | Existing [WeakSpace](../OptimizationDynamics/ForMathlib/Analysis/Normed/Module/WeakSpace.lean): Weak closure, boundedness, reflexivity, Hilbert-space instances, and weak compactness of bounded closed convex sets, reusing pinned mathlib Banach–Alaoglu. Existing [EberleinSmulian](../OptimizationDynamics/ForMathlib/Analysis/Normed/Module/EberleinSmulian.lean): Weak compactness implies weak sequential compactness, and bounded reflexive-space sequences have weak subsequences. The general converse remains unformalized. These existing foundations are now reused by weak/coercive VI existence. |
 | 2.09 | Fenchel–Rockafellar duality. | Unassessed | — |
-| 2.10 | Maximal monotone sum theorems. | Unassessed | — |
+| 2.10 | Maximal monotone sum theorems. | Partial | [Perturbation](../OptimizationDynamics/Operator/Perturbation.lean): On an arbitrary real Hilbert space, a maximal monotone graph plus any everywhere-defined globally Lipschitz monotone field is maximal. The base resolvent and admissible step are constructed using Minty and Banach; no supplied sum-resolvent certificate is required. General constraint-qualified sums of two arbitrary maximal graphs remain. |
 | 2.11 | Rockafellar cyclic monotonicity theorem. | Unassessed | — |
 | 2.12 | Clarke generalized gradients. | Unassessed | — |
 | 2.13 | Fréchet and limiting subdifferentials. | Unassessed | — |

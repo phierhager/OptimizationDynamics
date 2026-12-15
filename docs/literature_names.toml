@@ -2,6 +2,7 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_of_lipschitz" = "Maximal monotone sum with an everywhere-defined Lipschitz monotone perturbation"
 "OptimizationDynamics.VI.exists_isMintySolution_of_isCompact_weak_of_pseudomonotone" = "Weakly compact Minty existence under pairwise pseudomonotonicity"
 "OptimizationDynamics.VI.exists_isVISolution_of_isCompact_weak_of_pseudomonotone" = "Weakly compact pairwise pseudomonotone hemicontinuous VI existence"
 "OptimizationDynamics.VI.exists_isVISolution_of_reflexive_of_pseudomonotone" = "Pairwise pseudomonotone bounded-domain VI existence in reflexive spaces"

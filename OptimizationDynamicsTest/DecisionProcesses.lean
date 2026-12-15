@@ -4,6 +4,7 @@ SPDX-License-Identifier: Apache-2.0
 -/
 
 import OptimizationDynamics.DecisionProcess.Finite.Occupancy
+import OptimizationDynamics.DecisionProcess.Finite.HistoryOptimality
 import OptimizationDynamics.Game.Stochastic.ZeroSum
 import OptimizationDynamics.Probability.FiniteKernel
 import OptimizationDynamics.OptimalControl.FiniteHorizon
@@ -117,6 +118,50 @@ private noncomputable def half : Bool → ℝ := fun _ ↦ 1 / 2
 
 private theorem half_mem : half ∈ simplex Bool := by
   norm_num [simplex, half, Bool.forall_bool]
+
+/-- At time two the current state is always false, but the action remembers the first
+sampled action, which was a fair coin. Thus the policy cannot be replaced by a deterministic
+function of only the present state without changing the state-action law. -/
+private noncomputable def rememberFirstAction : FullHistoryPolicy (fun _ : Bool ↦ Bool)
+  | 0, _ => fun _ ↦ ⟨half, half_mem⟩
+  | 1, _ => FiniteControlledProcess.purePolicy (fun _ ↦ false)
+  | 2, h => FiniteControlledProcess.purePolicy (fun _ ↦ h.1.2.2)
+  | _ + 3, _ => FiniteControlledProcess.purePolicy (fun _ ↦ false)
+
+example : twoState.historyJointLaw rememberFirstAction initial 2 false true = 1 / 2 := by
+  change (∑ h : (ActionHistory (fun _ : Bool ↦ Bool) 0 × (Σ _ : Bool, Bool)) ×
+      (Σ _ : Bool, Bool), twoState.historyStateLaw rememberFirstAction initial 2 h false *
+        (rememberFirstAction 2 h false).1 true) = 1 / 2
+  simp only [Fintype.sum_prod_type, Fintype.sum_sigma, Fintype.sum_unique]
+  norm_num [FiniteControlledProcess.historyStateLaw, rememberFirstAction,
+    FiniteControlledProcess.purePolicy, twoState, FiniteControlledProcess.deterministic,
+    initial, half]
+
+example : ∃ σ : StationaryPolicy Bool (fun _ ↦ Bool),
+    twoState.occupancy σ initial =
+      twoState.marginalOccupancy (twoState.historyJointLaw rememberFirstAction initial) ∧
+    FiniteProbability.expectation initial (twoState.policyValue σ) =
+      twoState.historyReturn rememberFirstAction initial :=
+  twoState.stationary_realization_of_history_policy rememberFirstAction initial_mem
+
+example : 0 ≤ twoState.historyReturn rememberFirstAction initial := by
+  have h := twoState.optimalValue_le_historyReturn rememberFirstAction initial_mem
+  simpa [optimalValue_twoState, FiniteProbability.expectation, initial, optimum] using h
+
+private def zeroRowOccupancy (s a : Bool) : ℝ := if s then 0 else if a then 0 else 2
+
+private theorem zeroRowOccupancy_feasible : twoState.IsOccupancy initial zeroRowOccupancy := by
+  norm_num [FiniteMDP.IsOccupancy, twoState, zeroRowOccupancy, initial,
+    FiniteControlledProcess.deterministic, Bool.forall_bool]
+  change (2 : ℝ) = 1 + (1 / 2 : ℝ) * 2
+  norm_num
+
+example : (twoState.policyOfOccupancy zeroRowOccupancy_feasible true).1 true = 1 / 2 := by
+  norm_num [FiniteMDP.policyOfOccupancy, zeroRowOccupancy, simplexBarycenter]
+
+example : twoState.occupancy (twoState.policyOfOccupancy zeroRowOccupancy_feasible) initial =
+    zeroRowOccupancy :=
+  twoState.occupancy_policyOfOccupancy initial_mem zeroRowOccupancy_feasible
 
 private theorem pennies_half_left (q : Bool → ℝ) : Game.matrixPayoff pennies half q = 0 := by
   simp [Game.matrixPayoff, FiniteProbability.expectation, pennies, half]

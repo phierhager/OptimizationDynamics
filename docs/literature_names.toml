@@ -2,6 +2,18 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.FiniteMDP.occupancy_policyOfOccupancy" = "Stationary randomized realization of every feasible discounted occupancy"
+"OptimizationDynamics.FiniteMDP.occupancy_primal_dual" = "Attained primal and dual discounted MDP linear programs"
+"OptimizationDynamics.FiniteMDP.stationary_realization_of_marginal_flow" = "Stationary realization of time-dependent discounted marginal flows"
+"OptimizationDynamics.FiniteMDP.stationary_realization_of_history_policy" = "Stationary occupancy and cost equivalence for randomized full-history policies"
+"OptimizationDynamics.FiniteMDP.optimalValue_le_historyReturn" = "Discounted Bellman optimality against all randomized full-history policies"
+"OptimizationDynamics.FiniteProbability.exists_invariant_distribution" = "Invariant probability existence for every nonempty finite Markov chain"
+"OptimizationDynamics.FiniteProbability.markovChain_l1_mixing_le" = "Doeblin geometric contraction in finite total variation"
+"OptimizationDynamics.FiniteProbability.markovChain_l1_error_le" = "Doeblin geometric error to the invariant distribution"
+"OptimizationDynamics.FiniteProbability.markovChain_total_variation_convergence" = "Finite Doeblin total-variation convergence to a constructed invariant law"
+"OptimizationDynamics.FiniteProbability.exists_invariant_and_unique_poisson_solution" = "Constructed invariant law and unique centered finite Poisson solution under Doeblin minorization"
+"OptimizationDynamics.FiniteProbability.markovChain_expected_average_error_le" = "Finite expected ergodic-average bias from a Poisson solution"
+"OptimizationDynamics.FiniteProbability.markovChain_expected_average_convergence" = "Expected ergodic-average convergence from a Poisson solution"
 "OptimizationDynamics.FiniteMDP.bellmanOperator_contracting" = "Bellman optimality contraction for finite discounted MDPs"
 "OptimizationDynamics.FiniteMDP.exists_optimal_stationary_policy" = "Deterministic stationary optimality among stationary randomized MDP policies"
 "OptimizationDynamics.FiniteMDP.policyEvaluation_last_iterate_convergence" = "Discounted Bellman policy-evaluation convergence"
@@ -374,6 +386,7 @@
 "OptimizationDynamics.proximalPoint" = { name = "Proximal point iteration with step-dependent resolvents", source = "rockafellar1976", locator = "Exact proximal point iteration" }
 
 [fields]
+"OptimizationDynamics.Convergence.MarkovChain" = "Markov chains and Markovian sampling"
 "OptimizationDynamics.DecisionProcess" = "Markov decision processes"
 "OptimizationDynamics.Convergence.DecisionProcess" = "Dynamic programming"
 "OptimizationDynamics.Game.MatrixValue" = "Zero-sum matrix games"

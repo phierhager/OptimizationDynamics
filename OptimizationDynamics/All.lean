@@ -45,6 +45,8 @@ public import OptimizationDynamics.Convergence.Inertial.Accelerated
 public import OptimizationDynamics.Convergence.Inertial.Bregman
 public import OptimizationDynamics.Convergence.Inertial.NesterovLimit
 public import OptimizationDynamics.Convergence.Langevin.Synchronous
+public import OptimizationDynamics.Convergence.MarkovChain.Ergodic
+public import OptimizationDynamics.Convergence.MarkovChain.Mixing
 public import OptimizationDynamics.Convergence.Minty.Discrete
 public import OptimizationDynamics.Convergence.MirrorDescent.Expected
 public import OptimizationDynamics.Convergence.MirrorDescent.HighProbability
@@ -86,7 +88,10 @@ public import OptimizationDynamics.Convergence.TransportDamping.Rates
 public import OptimizationDynamics.Convergence.VariationallyStable.Discrete
 public import OptimizationDynamics.ConvexOptimization
 public import OptimizationDynamics.DecisionProcess.Finite.Basic
+public import OptimizationDynamics.DecisionProcess.Finite.HistoryOptimality
+public import OptimizationDynamics.DecisionProcess.Finite.MarginalFlow
 public import OptimizationDynamics.DecisionProcess.Finite.Occupancy
+public import OptimizationDynamics.DecisionProcess.Finite.OccupancyPolicy
 public import OptimizationDynamics.DecisionProcess.Finite.Optimality
 public import OptimizationDynamics.DistributedOptimization
 public import OptimizationDynamics.Dynamics.BilinearModes
@@ -292,7 +297,11 @@ public import OptimizationDynamics.PDE.Viscosity.Strip
 public import OptimizationDynamics.Probability.ConditionalSubgaussian
 public import OptimizationDynamics.Probability.ControlledProcess
 public import OptimizationDynamics.Probability.FiniteControlledProcess
+public import OptimizationDynamics.Probability.FiniteHistory
+public import OptimizationDynamics.Probability.FiniteInvariant
 public import OptimizationDynamics.Probability.FiniteKernel
+public import OptimizationDynamics.Probability.FiniteMarkovKernel
+public import OptimizationDynamics.Probability.FinitePoisson
 public import OptimizationDynamics.Probability.FreshSampling
 public import OptimizationDynamics.Probability.FreshSamplingProduct
 public import OptimizationDynamics.Probability.ImportanceWeighting

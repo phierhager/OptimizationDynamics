@@ -69,6 +69,12 @@ variable {ι}
 
 theorem mem_simplex {x : ι → ℝ} : x ∈ simplex ι ↔ (∀ i, 0 ≤ x i) ∧ ∑ i, x i = 1 := Iff.rfl
 
+/-- A point mass is a probability vector. -/
+theorem single_mem_simplex [DecidableEq ι] (i : ι) : (Pi.single i 1 : ι → ℝ) ∈ simplex ι := by
+  refine mem_simplex.mpr ⟨fun j ↦ ?_, by simp⟩
+  rw [Pi.single_apply]
+  split_ifs <;> norm_num
+
 theorem mem_positiveSimplex {x : ι → ℝ} :
     x ∈ positiveSimplex ι ↔ (∀ i, 0 < x i) ∧ ∑ i, x i = 1 := Iff.rfl
 

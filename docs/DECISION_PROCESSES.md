@@ -10,9 +10,18 @@ They are opt-in and use the pinned Lean and mathlib v4.34.1 without additional d
 | `Probability.FiniteControlledProcess` | State-dependent finite actions, randomized stationary policies, transition mixtures, and preservation of probability |
 | `Probability.ControlledProcess` | Measurable state-action kernels, randomized policies on state histories, Ionescu–Tulcea state-trajectory laws, and the conditional next-state identity |
 | `Probability.FiniteKernel` | Simplex vectors as mathlib PMFs, finite transitions as measurable Markov kernels, and equality of finite expectations with integrals |
+| `Probability.FiniteHistory` | Constructed normalized and consistent full state-action history laws, with joint marginal forward balance |
+| `Probability.FiniteMarkovKernel` | Total-variation nonexpansiveness, common-minorization contraction, and discounted signed-flow uniqueness |
+| `Probability.FiniteInvariant` | Invariant-law existence for every nonempty finite chain, and uniqueness under positive common minorization |
+| `Probability.FinitePoisson` | Absolutely summable Green series and a constructed unique centered Poisson solution under positive common minorization |
+| `Convergence.MarkovChain.Mixing` | Geometric total-variation mixing under Doeblin minorization |
+| `Convergence.MarkovChain.Ergodic` | Expected empirical-average bias at most `2 * norm(poisson bias) / horizon` and convergence |
 | `DecisionProcess.Finite.Basic` | Discounted Bellman policy and optimality contractions; constructed fixed points and uniqueness |
 | `DecisionProcess.Finite.Optimality` | Deterministic optimal stationary policies, policy improvement, and Bellman residual bounds |
 | `DecisionProcess.Finite.Occupancy` | Convergent discounted visitation series, flow constraints, total mass, performance differences, and an attained occupancy LP optimum |
+| `DecisionProcess.Finite.OccupancyPolicy` | Realization of every feasible discounted occupancy by a stationary randomized policy; attained primal and dual LPs |
+| `DecisionProcess.Finite.MarginalFlow` | Discounted stationary realization of every admissible time-dependent marginal flow and randomized Markov schedule |
+| `DecisionProcess.Finite.HistoryOptimality` | Stationary occupancy and cost equivalence for all randomized full-history policies, and an attained Bellman optimum against them |
 | `Convergence.DecisionProcess.ValueIteration` | Policy-evaluation convergence; geometric value-iteration error and a posteriori bounds |
 | `Convergence.DecisionProcess.PolicyIteration` | Exact policy-iteration value convergence with arbitrary greedy tie-breaking |
 | `Game.Stochastic.Basic` | General-sum finite Markov games, induced best-response MDPs, stationary best-response existence, and Markov perfection as coupled Bellman equations |
@@ -21,11 +30,17 @@ They are opt-in and use the pinned Lean and mathlib v4.34.1 without additional d
 | `OptimalControl.FiniteHorizon` | Nonautonomous discrete-time backward induction and an attained globally optimal feedback policy |
 | `Game.MeanField.FiniteOccupancy` | Finite discounted population coupling, optimal responses to frozen populations, and population uniqueness under strict Lasry–Lions monotonicity |
 
-The MDP optimality comparison quantifies over stationary randomized policies. The Markov-game
-perfection and zero-sum minimax comparisons also quantify over stationary randomized deviations
-at every initial state. The measurable trajectory API permits policies based on past states,
-but it does not yet extend these optimality theorems to all history-dependent policies, nor
-record sampled actions or observations in the trajectory.
+The finite discounted MDP optimality comparison includes all randomized policies that observe
+every past state and sampled action. Their finite-dimensional probability laws are constructed
+from the initial law, policy, and transition, with normalization and consistency proved. The
+expected discounted cost is a summable series of these finite-dimensional expectations. A
+stationary randomized policy reproduces its entire discounted occupancy for each initial law;
+the deterministic stationary Bellman policy attains the optimum for all initial laws at once.
+
+The Markov-game perfection and zero-sum minimax comparisons currently quantify over stationary
+randomized deviations at every initial state. The measurable infinite-trajectory API records
+states and integrates out actions. A bridge from the finite full-history laws to an infinite
+state-action path measure, and observation policies for partially observable models, remain open.
 
 The finite-horizon control theorem permits an infinite state space, finite nonempty
 state-dependent action types, and time-dependent dynamics and costs. Its policies receive
@@ -68,9 +83,24 @@ distribution has mass one. Flow conservation gives
 \]
 
 The LP theorem constructs a feasible optimal occupancy from the optimal policy and proves
-every feasible occupancy has cost at least the initial expectation of `optimalValue`.
+every feasible occupancy has cost at least the initial expectation of `optimalValue`. Every
+feasible occupancy is realized by normalizing its positive-mass state rows; zero-mass rows use
+the uniform policy. Discounted-flow uniqueness proves that this reconstruction recovers exactly
+the input occupancy, including zero rows. The dual Bellman inequalities attain the same value.
 The performance-difference identity uses this same unnormalized convention, so its right
 side has no extra factor `1/(1-discount)`.
+
+For a finite stochastic matrix, invariant probability existence follows by a compactness argument
+on Cesàro averages, without assuming irreducibility, aperiodicity, or convergence of individual
+laws. A common component `K(s,t) ≥ δ ν(t)`, where `ν` is a probability vector and `0 < δ ≤ 1`,
+gives uniqueness and geometric mixing. `l1Distance` is the sum of absolute coordinate differences,
+so it equals **twice** the usual total-variation distance on probability vectors.
+
+Under this minorization the Poisson bias is the absolutely convergent centered Green series
+`b(s) = sum_n (K^n f(s) - expectation(π,f))`. It solves `b - K b = f - expectation(π,f)`
+and has zero invariant expectation. These conditions characterize it uniquely. Telescoping the
+Poisson equation bounds the bias of expected empirical averages; no pathwise ergodic theorem
+or concentration inequality is asserted by that bound.
 
 For zero-sum games the row player minimizes and the column player maximizes. Each Shapley
 update solves an attained **mixed** matrix saddle problem using the existing finite minimax
@@ -83,6 +113,10 @@ against all stationary randomized opponents at every state.
 MDP with action-dependent transitions, the cost of a strictly worse policy, the occupancy LP
 optimum and mass, the finite-to-measurable integral bridge, the zero-discount boundary,
 matching pennies with no pure saddle, and a delayed terminal reward in finite-horizon control.
+It also checks the joint marginal of a policy that remembers its first random action even when
+its present state no longer reveals it.
+[FiniteProbability.lean](../OptimizationDynamicsTest/FiniteProbability.lean) checks a periodic
+chain's invariant law, a sharp mixing factor, and an explicit centered Poisson solution.
 Headline statements are also pinned in `OptimizationDynamicsTest/pinned.txt`, and the ordinary
 axiom audit covers every imported library declaration.
 

@@ -54,9 +54,34 @@ The library proves the following formulas and bounds with their stated assumptio
 | Compact closure | An integrable bound and a proper target give compactness of the closure of the raw integral. This is not a raw closedness theorem. |
 
 The raw integral is monotone under almost-sure fiber inclusion and unchanged by almost-sure
-fiber equality. General closedness and weak compactness of the raw integral are not proved
-here. The finite-dimensional Lyapunov convexification theorem for nonatomic measures also
-remains open in this integration interface.
+fiber equality.
+
+## Weak compactness and raw closedness
+
+[AumannCompact](../OptimizationDynamics/ForMathlib/MeasureTheory/Integral/AumannCompact.lean)
+proves weak compactness of the raw integral for a finite source measure and a complete real
+Hilbert target. It assumes that the fibers are closed and convex almost everywhere and
+that `‖x‖ ≤ b ω` for every feasible `x`, almost everywhere, where `b` belongs to `L²`.
+The radii may be unbounded. Uniform real norm bounds give immediate corollaries.
+
+The weakly compact set is `toWeakSpace ℝ E '' aumannIntegral μ M`, using the existing weak
+topology. It follows that the raw integral is norm closed. In a finite-dimensional Hilbert
+target it is norm compact. These are statements about actual selection integrals, with no
+closure in their definition. They require no source topology, target separability, target
+measurable structure, correspondence measurability, or fiber nonemptiness. The resulting
+compact set may be empty; the earlier constructed-selection theorem provides nonemptiness
+under its own hypotheses.
+
+The proof identifies the raw integral with the continuous linear image of the feasible
+subset of `L²`. Almost-everywhere subsequences from `L²` convergence prove that this subset
+is closed. Fiber convexity gives convexity, and the scalar `L²` envelope bounds its norm.
+Existing Hilbert reflexivity gives weak compactness. Integration, realized through mathlib's
+Holder pairing with the constant one function, is continuous and weak-to-weak continuous.
+No alternate weak topology, reflexivity predicate, or integral definition is introduced.
+
+Raw closedness and weak compactness under merely `L¹` envelopes, extensions beyond Hilbert
+targets under suitable hypotheses, and finite-dimensional nonatomic convexification remain
+open in this integration interface.
 
 ## Attained linear interchange
 
@@ -88,6 +113,14 @@ integrable uniform norm bound, while `{-g, g}` has no integrable selection. An u
 two-atom measure checks that the interval formula uses integrals rather than averages.
 In an arbitrary separable Banach space, moving fibers `{0, a ω}` give a constructed integrable
 selection with linear payoff `∫ max 0 (L (a ω))`.
+
+[Compactness tests](../OptimizationDynamicsTest/AumannCompact.lean) cover arbitrary families
+of closed Hilbert subspaces intersected with the unit ball, without a measurable family
+assumption; an essentially unbounded square-integrable interval radius; and a weakly compact
+raw unit-ball integral that is not norm compact in infinite dimensions. Over infinite
+counting measure, the constant fiber `[0,1]` has unbounded actual selection integrals, so
+the finite-measure hypothesis cannot be dropped. A Dirac example allows nonclosed fibers
+away from its atom, checking that closedness is required only almost everywhere.
 
 Selected basic arguments are adapted from the Apache-2.0 TauCeti selection-expectation file
 at `414a5ac22febf8b4613e50bf57ea1d1e7caa7175`; the local files preserve the original notices,

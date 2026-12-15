@@ -216,4 +216,18 @@ integrable selections, exact raw Dirac/singleton/interval formulas, and attained
 interchange are local extensions using the already proved selection and measurable compact
 optimization interfaces. All new proofs and auxiliaries are included in the standard
 axiom audit. [The Aumann guide](AUMANN_INTEGRALS.md) states the exact scope and the remaining
-raw closedness, weak compactness, and finite-dimensional nonatomic convexification work.
+raw closedness and weak compactness under merely `L¹` envelopes, and finite-dimensional
+nonatomic convexification work.
+
+## Raw Aumann weak compactness
+
+The new finite-measure Hilbert proof is a local extension, rather than a port of a
+closure-based selection expectation. It reuses pinned mathlib's `Lp`, almost-everywhere
+subsequences from convergence in measure, Holder pairing, and `L²` inner-product structure,
+together with the existing local weak-space/reflexivity calculus. The feasible `L²` set is
+proved closed, convex, and bounded by an `L²` scalar envelope. Its continuous integral image
+is weakly compact and consequently norm closed. Uniform-bound and finite-dimensional norm
+compactness corollaries reuse that proof. No alternate integral, weak-space definition,
+reflexivity predicate, or dependency is added. Mere `L¹` envelopes and more general target
+extensions remain unformalized; the earlier closure-based upstream definition is not used
+as evidence for this raw closedness theorem.

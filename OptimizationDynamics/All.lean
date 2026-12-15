@@ -209,6 +209,7 @@ public import OptimizationDynamics.ForMathlib.Analysis.SpecialFunctions.ExpQuadr
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Constructions.PiUpdate
 public import OptimizationDynamics.ForMathlib.MeasureTheory.CutoffIntegral
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.Aumann
+public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.AumannCompact
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.AumannMaximum
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.IntegrableSelections
 public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.Castaing

@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 346 literature results, 2 original results, 187 folklore facts.
+Summary: 346 literature results, 2 original results, 193 folklore facts.
 
 ## Results from the literature
 
@@ -389,6 +389,12 @@ Summary: 346 literature results, 2 original results, 187 folklore facts.
 | `OptimizationDynamics.Correspondence.exists_aumannIntegral_linear_maximizer` | **Attained linear interchange for the raw Aumann integral.** An actual measurable pointwise maximizer is constructed, is integrable, and its integral maximizes the continuous linear functional on all selection integrals. The pointwise value is integrable and its integral equals that attained maximum. The source measure is arbitrary. |
 | `OptimizationDynamics.Correspondence.exists_measurable_integrable_selection` | **Constructed integrable selection.** Nonempty closed Effros-measurable fibers and an integrable norm bound supply a measurable integrable function lying in every fiber. The measure is arbitrary, and no selector is assumed. |
 | `OptimizationDynamics.Correspondence.exists_measurable_mem_integrableSelections` | **Integrable selection with almost-sure nonemptiness.** Closed Effros-measurable fibers that are almost surely nonempty and integrably bounded have a measurable integrable almost-sure selector. The source sigma-algebra is not completed. |
+| `OptimizationDynamics.Correspondence.isClosed_aumannIntegral_of_L2_bound` | **Closedness of the raw Aumann integral.** A square-integrable norm envelope and almost-sure closed convex fibers suffice in a Hilbert target over a finite measure. |
+| `OptimizationDynamics.Correspondence.isClosed_aumannIntegral_of_uniform_bound` | **Uniform-bound raw closedness.** The uniformly bounded almost-sure closed convex-fiber Aumann integral is norm closed over a finite measure. |
+| `OptimizationDynamics.Correspondence.isCompact_aumannIntegral_of_L2_bound` | **Norm compactness in finite dimensions.** Square-integrably bounded almost-sure closed convex fibers have a compact raw Aumann integral in a finite-dimensional real Hilbert target. |
+| `OptimizationDynamics.Correspondence.isCompact_aumannIntegral_of_uniform_bound` | **Uniform-bound finite-dimensional compactness.** The uniformly bounded almost-sure closed convex-fiber raw Aumann integral is norm compact in finite-dimensional Hilbert targets. |
+| `OptimizationDynamics.Correspondence.isCompact_toWeakSpace_image_aumannIntegral_of_L2_bound` | **Weak compactness of actual selection integrals.** Almost-sure closed convex fibers with a square-integrable norm envelope over a finite measure have a weakly compact raw Aumann integral in any real Hilbert space. Measurability and nonemptiness are not required. |
+| `OptimizationDynamics.Correspondence.isCompact_toWeakSpace_image_aumannIntegral_of_uniform_bound` | **Uniform-bound weak compactness.** Uniformly norm-bounded almost-sure closed convex fibers have a weakly compact raw Aumann integral over a finite measure. |
 | `OptimizationDynamics.Correspondence.isEffrosMeasurable_of_lowerHemicontinuous` | Lower hemicontinuity supplies Effros measurability when open source sets are measurable. |
 | `OptimizationDynamics.Correspondence.isIntegrablyBounded_iff_exists_integrable_bound` | **Scalar envelope characterization.** For an Effros-measurable correspondence, the finite extended norm integral is equivalent to an integrable real function dominating the norms of all feasible points almost everywhere. No compactness or nonemptiness is required. |
 | `OptimizationDynamics.Correspondence.lowerHemicontinuous_parametricImage` | Continuous parameter-dependent images of a fixed set are lower hemicontinuous. |

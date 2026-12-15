@@ -19,8 +19,9 @@ optimal feasible occupancy for its own population marginal. The population has t
 
 Every frozen population has an optimal response, constructed by the MDP linear program.
 Strict Lasry–Lions monotonicity gives uniqueness of equilibrium population marginals.
-Existence of a consistent equilibrium, policy uniqueness, continuous-state mean-field games,
-and the HJB–Fokker–Planck PDE system are not asserted by these finite statements.
+The separate `Game.MeanField.FiniteExistence` module constructs consistent equilibria for
+continuous coupling. Continuous-state games and the HJB–Fokker–Planck system require further
+developments; population uniqueness does not imply uniqueness of policies.
 -/
 
 @[expose] public section

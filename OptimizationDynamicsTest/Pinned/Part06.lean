@@ -156,3 +156,54 @@ info: @OptimizationDynamics.FiniteMarkovGame.exists_coupled_bellman_best_respons
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.FiniteMarkovGame.exists_coupled_bellman_best_response
+
+/--
+info: @OptimizationDynamics.FiniteMDP.isCompact_setOf_isOccupancy : ∀ {S : Type u_1} {A : S → Type u_2} [inst : Fintype S]
+  [inst_1 : (s : S) → Fintype (A s)] (M : OptimizationDynamics.FiniteMDP S A) (μ : S → ℝ),
+  IsCompact {x | M.IsOccupancy μ x}
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMDP.isCompact_setOf_isOccupancy
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.isEquilibrium_iff_isVISolution : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] (G : OptimizationDynamics.FiniteMeanFieldGame S A) {μ : S → ℝ}
+  {x : (s : S) → A s → ℝ},
+  G.IsEquilibrium μ x ↔
+    OptimizationDynamics.IsVISolution
+      (fun z ↦ G.objectiveFunctional (OptimizationDynamics.FiniteMeanFieldGame.population z))
+      {y | G.base.IsOccupancy μ y} x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.isEquilibrium_iff_isVISolution
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.exists_isEquilibrium : ∀ {S : Type u_1} {A : S → Type u_2} [inst : Fintype S]
+  [inst_1 : (s : S) → Fintype (A s)] (G : OptimizationDynamics.FiniteMeanFieldGame S A) [∀ (s : S), Nonempty (A s)],
+  Continuous G.coupling → ∀ {μ : S → ℝ}, μ ∈ OptimizationDynamics.simplex S → ∃ x, G.IsEquilibrium μ x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.exists_isEquilibrium
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.exists_unique_equilibrium_population : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] (G : OptimizationDynamics.FiniteMeanFieldGame S A)
+  [∀ (s : S), Nonempty (A s)],
+  Continuous G.coupling →
+    G.IsStrictLasryLionsMonotone →
+      ∀ {μ : S → ℝ},
+        μ ∈ OptimizationDynamics.simplex S →
+          ∃! m, ∃ x, G.IsEquilibrium μ x ∧ OptimizationDynamics.FiniteMeanFieldGame.population x = m
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.exists_unique_equilibrium_population
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.exists_equilibrium_policy : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] (G : OptimizationDynamics.FiniteMeanFieldGame S A)
+  [∀ (s : S), Nonempty (A s)],
+  Continuous G.coupling →
+    ∀ {μ : S → ℝ}, μ ∈ OptimizationDynamics.simplex S → ∃ π, G.IsEquilibrium μ (G.base.occupancy π μ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.exists_equilibrium_policy

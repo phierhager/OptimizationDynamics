@@ -15,7 +15,7 @@ stated in its evidence. **Partial** identifies a restricted theorem, interface-o
 or a remaining generalization. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 7 Checked, 95 Partial, 533 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 7 Checked, 96 Partial, 532 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -37,8 +37,9 @@ provenance rather than inferring a general literature theorem from a topic name.
    policy-gradient theorem is proved through the Bellman resolvent and occupancies.
 4. Continuous-time work: controlled ODE/inclusion existence, dynamic programming and HJB,
    adjoints and Pontryagin; compatible upstream stochastic calculus before controlled SDEs.
-5. Infinite-dimensional work: mean-field consistency existence, transport/PDE formulations,
-   approximation, and PDE-constrained optimization.
+5. Infinite-dimensional work: general-state mean-field consistency, transport/PDE formulations,
+   approximation, and PDE-constrained optimization. Continuous-coupling finite discounted
+   occupancy equilibrium existence and strict-monotonicity population uniqueness are proved.
 
 These dependencies do not remove the other P1/P2 entries below. Before developing one, audit
 its existing local and upstream coverage and select a precise full or restricted statement.
@@ -607,11 +608,11 @@ its existing local and upstream coverage and select a precise full or restricted
 | 20.03 | Mean-field interactions. | Unassessed | — |
 | 20.04 | Propagation of chaos. | Unassessed | — |
 | 20.05 | Representative-agent control problems. | Partial | [FiniteOccupancy](../OptimizationDynamics/Game/MeanField/FiniteOccupancy.lean): A frozen-population finite discounted MDP and existence of an optimal occupancy response. |
-| 20.06 | Mean-field consistency conditions. | Partial | [FiniteOccupancy](../OptimizationDynamics/Game/MeanField/FiniteOccupancy.lean): Population equals the equilibrium occupation marginal; consistency existence remains open. |
-| 20.07 | Mean-field Nash equilibrium. | Partial | [FiniteOccupancy](../OptimizationDynamics/Game/MeanField/FiniteOccupancy.lean): Finite discounted occupancy definition; existence is not proved. |
-| 20.08 | Mean-field equilibrium existence. | Unassessed | — |
+| 20.06 | Mean-field consistency conditions. | Partial | [FiniteExistence](../OptimizationDynamics/Game/MeanField/FiniteExistence.lean): Actual consistent population and stationary randomized policy for continuous additive coupling in the finite discounted model with population-independent transitions. General dynamics and PDE consistency remain. |
+| 20.07 | Mean-field Nash equilibrium. | Partial | [FiniteExistence](../OptimizationDynamics/Game/MeanField/FiniteExistence.lean): Constructed finite discounted occupancy equilibrium and a realizing stationary policy for the prescribed initial distribution. Continuous-state and PDE games remain. |
+| 20.08 | Mean-field equilibrium existence. | Partial | [FiniteExistence](../OptimizationDynamics/Game/MeanField/FiniteExistence.lean): Continuous coupling gives a VI on the proved compact convex occupancy polytope; its solution constructs population consistency. General measurable and PDE formulations remain. |
 | 20.09 | Lasry–Lions monotonicity. | Partial | [FiniteOccupancy](../OptimizationDynamics/Game/MeanField/FiniteOccupancy.lean): Strict finite-vector coupling monotonicity; non-strict and continuous-state variants remain open. |
-| 20.10 | Mean-field equilibrium uniqueness. | Partial | [FiniteOccupancy](../OptimizationDynamics/Game/MeanField/FiniteOccupancy.lean): Uniqueness of population marginals conditional on equilibrium, not policies or PDE solutions. |
+| 20.10 | Mean-field equilibrium uniqueness. | Partial | [FiniteExistence](../OptimizationDynamics/Game/MeanField/FiniteExistence.lean): A unique equilibrium population exists for continuous strictly Lasry–Lions-monotone coupling. Policy uniqueness and PDE solutions are not asserted. |
 | 20.11 | Coupled HJB–Fokker–Planck systems. | Unassessed | — |
 | 20.12 | Variational mean-field games. | Unassessed | — |
 | 20.13 | Potential mean-field games. | Unassessed | — |

@@ -25,6 +25,7 @@ the [audited fixed-point dependency](UPSTREAM_COMPATIBILITY.md).
 | `DecisionProcess.Finite.PolicyGradientDomination` | Attained linearized policy-improvement gap, value-error certificates under occupancy coverage, and global optimality of covered first-order stationary policies |
 | `DecisionProcess.Finite.Optimality` | Deterministic optimal stationary policies, policy improvement, and Bellman residual bounds |
 | `DecisionProcess.Finite.Occupancy` | Convergent discounted visitation series, flow constraints, total mass, performance differences, and an attained occupancy LP optimum |
+| `DecisionProcess.Finite.OccupancyGeometry` | Closed, convex, compact occupancy constraints and coordinate bounds from discounted total mass |
 | `DecisionProcess.Finite.OccupancyPolicy` | Realization of every feasible discounted occupancy by a stationary randomized policy; attained primal and dual LPs |
 | `DecisionProcess.Finite.MarginalFlow` | Discounted stationary realization of every admissible time-dependent marginal flow and randomized Markov schedule |
 | `DecisionProcess.Finite.HistoryOptimality` | Stationary occupancy and cost equivalence for all randomized full-history policies, and an attained Bellman optimum against them |
@@ -43,7 +44,8 @@ the [audited fixed-point dependency](UPSTREAM_COMPATIBILITY.md).
 | `Convergence.Game.Shapley` | Shapley iteration convergence and residual error bounds |
 | `Convergence.Game.ShapleyPolicies` | Geometric full-history saddle-gap bounds and actual-payoff convergence for strategies extracted from Shapley iterates |
 | `OptimalControl.FiniteHorizon` | Nonautonomous discrete-time backward induction and an attained globally optimal feedback policy |
-| `Game.MeanField.FiniteOccupancy` | Finite discounted population coupling, optimal responses to frozen populations, and population uniqueness under strict Lasry–Lions monotonicity |
+| `Game.MeanField.FiniteOccupancy` | Finite discounted population coupling, optimal responses to frozen populations, and strict Lasry–Lions population uniqueness |
+| `Game.MeanField.FiniteExistence` | Continuous-coupling consistency existence, stationary policy realization, and a unique equilibrium population under strict monotonicity |
 
 The finite discounted MDP optimality comparison includes all randomized policies that observe
 every past state and sampled action. Their finite-dimensional probability laws are constructed
@@ -68,10 +70,14 @@ state-dependent action types, and time-dependent dynamics and costs. Its policie
 environment time and remaining horizon. It is a discrete-time result; continuous-time
 existence, Pontryagin, and HJB theorems require further developments.
 
-The mean-field theorem concerns a finite discounted occupancy model with population-independent
-transitions and additive state coupling. It proves uniqueness of the population marginal
-conditional on equilibrium, and constructs responses to each frozen population. It does not
-prove consistency fixed-point existence, uniqueness of policies, or any PDE statement.
+The mean-field results concern a finite discounted occupancy model with population-independent
+transitions and additive state coupling. Continuous coupling gives a consistent equilibrium:
+the feasible occupancy set is a proved nonempty compact convex polytope, and its continuous
+linear-objective field has a variational-inequality solution. Occupancy reconstruction realizes
+this equilibrium by a stationary randomized policy, including at zero-mass rows. Optimality
+in this statement is for the prescribed initial distribution. Strict Lasry–Lions monotonicity
+gives a unique equilibrium population. Population mass is `1/(1-discount)`, not one. Policy
+uniqueness, population-dependent transition extensions, and PDE statements require further work.
 
 ## Conventions and constructions
 
@@ -200,6 +206,9 @@ its present state no longer reveals it.
 chain's invariant law, a sharp mixing factor, and an explicit centered Poisson solution.
 [MarkovEquilibrium.lean](../OptimizationDynamicsTest/MarkovEquilibrium.lean) checks state-dependent
 actions, zero and unequal positive discounts, and explicit values for a constructed equilibrium.
+[MeanField.lean](../OptimizationDynamicsTest/MeanField.lean) checks a two-state controlled
+population with identity coupling: at discount one half, the constructed equilibrium has the
+unique population `(1, 1)`, of total mass two.
 Headline statements are also pinned in `OptimizationDynamicsTest/pinned.txt`, and the ordinary
 axiom audit covers every imported library declaration.
 

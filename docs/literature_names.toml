@@ -409,6 +409,11 @@
 "OptimizationDynamics.FiniteMarkovGame.exists_isMarkovPerfect" = "Common-discount stationary Markov-perfect equilibrium existence"
 "OptimizationDynamics.FiniteMarkovGame.exists_coupled_bellman_best_response" = "Common-discount coupled Bellman solution existence"
 
+"OptimizationDynamics.FiniteMDP.isCompact_setOf_isOccupancy" = "Compactness of finite discounted occupancy polytopes"
+"OptimizationDynamics.FiniteMeanFieldGame.isEquilibrium_iff_isVISolution" = "Mean-field occupancy equilibrium as a variational inequality"
+"OptimizationDynamics.FiniteMeanFieldGame.exists_isEquilibrium" = "Continuous finite mean-field equilibrium existence"
+"OptimizationDynamics.FiniteMeanFieldGame.exists_unique_equilibrium_population" = "Existence and uniqueness of finite mean-field equilibrium populations"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

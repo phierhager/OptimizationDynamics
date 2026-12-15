@@ -95,6 +95,7 @@ public import OptimizationDynamics.DecisionProcess.Finite.HistoryOptimality
 public import OptimizationDynamics.DecisionProcess.Finite.HistoryVerification
 public import OptimizationDynamics.DecisionProcess.Finite.MarginalFlow
 public import OptimizationDynamics.DecisionProcess.Finite.Occupancy
+public import OptimizationDynamics.DecisionProcess.Finite.OccupancyGeometry
 public import OptimizationDynamics.DecisionProcess.Finite.OccupancyPolicy
 public import OptimizationDynamics.DecisionProcess.Finite.Optimality
 public import OptimizationDynamics.DecisionProcess.Finite.PolicyGradient
@@ -245,6 +246,7 @@ public import OptimizationDynamics.Game.Hodge.HarmonicFlow
 public import OptimizationDynamics.Game.Hodge.Projection
 public import OptimizationDynamics.Game.Logit
 public import OptimizationDynamics.Game.MatrixValue
+public import OptimizationDynamics.Game.MeanField.FiniteExistence
 public import OptimizationDynamics.Game.MeanField.FiniteOccupancy
 public import OptimizationDynamics.Game.MixedExtension
 public import OptimizationDynamics.Game.MobiusPricing

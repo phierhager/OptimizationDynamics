@@ -2,6 +2,9 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.FiniteMarkovGame.player_policy_gradient_formula" = "Individual finite Markov-game policy gradient with common joint-state occupancy"
+"OptimizationDynamics.FiniteMarkovGame.player_policy_return_has_fderiv_at" = "Return derivative for smooth unilateral Markov-game policy changes"
+"OptimizationDynamics.FiniteMarkovGame.isMarkovPerfect_iff_player_gradient_stationary" = "Stationary Markov perfection as covered player policy-gradient stationarity"
 "OptimizationDynamics.FiniteMDP.policy_gradient_domination" = "Tabular policy-gradient gap domination under discounted state coverage"
 "OptimizationDynamics.FiniteMDP.policy_gradient_stationary_is_optimal" = "Global optimality of first-order stationary tabular policies under state coverage"
 "OptimizationDynamics.FiniteMDP.policy_gradient_formula" = "Finite discounted policy gradient with unnormalized state occupancy"
@@ -409,6 +412,7 @@
 "OptimizationDynamics.DecisionProcess" = "Markov decision processes"
 "OptimizationDynamics.DecisionProcess.Finite.PolicyGradient" = "Policy gradients and reinforcement learning"
 "OptimizationDynamics.DecisionProcess.Finite.PolicyGradientDomination" = "Policy gradients and global policy optimization"
+"OptimizationDynamics.Game.Stochastic.PolicyGradient" = "Multi-agent policy gradients"
 "OptimizationDynamics.Convergence.DecisionProcess" = "Dynamic programming"
 "OptimizationDynamics.Game.MatrixValue" = "Zero-sum matrix games"
 "OptimizationDynamics.Game.Stochastic" = "Stochastic games"

@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 294 literature results, 2 original results, 103 folklore facts.
+Summary: 294 literature results, 2 original results, 106 folklore facts.
 
 ## Results from the literature
 
@@ -334,6 +334,9 @@ Summary: 294 literature results, 2 original results, 103 folklore facts.
 | `OptimizationDynamics.FiniteMDP.stationary_realization_of_marginal_flow` | Every admissible finite discounted marginal flow has a stationary randomized realization with the same occupation and total expected discounted cost. |
 | `OptimizationDynamics.FiniteMDP.valueIteration_error_le_residual` | An a posteriori bound uses only consecutive computed value vectors. |
 | `OptimizationDynamics.FiniteMarkovGame.isMarkovPerfect_iff_bellman_best_response` | Stationary Markov perfection is equivalent to the coupled Bellman best-response equations, with independently randomized opponents and costs minimized at every state. |
+| `OptimizationDynamics.FiniteMarkovGame.isMarkovPerfect_iff_player_gradient_stationary` | With positive discounted state coverage, stationary Markov perfection is equivalent to first-order stationarity of each player on its policy simplex. |
+| `OptimizationDynamics.FiniteMarkovGame.player_policy_gradient_formula` | The individual policy gradient uses the actual joint-policy state occupancy and joint action values averaged over independently randomized opponents. |
+| `OptimizationDynamics.FiniteMarkovGame.player_policy_return_has_fderiv_at` | A smooth unilateral policy parameterization differentiates the player's actual expected cost, with no derivative of a value function assumed. |
 | `OptimizationDynamics.FiniteProbability.exists_invariant_and_unique_poisson_solution` | Every finite Markov chain with a positive common minorization has an invariant law and a unique centered solution of the Poisson equation for each observable. |
 | `OptimizationDynamics.FiniteProbability.markovChain_expected_average_convergence` | The expected empirical average converges to the invariant expectation whenever the centered Poisson equation is solvable. |
 | `OptimizationDynamics.FiniteProbability.markovChain_expected_average_error_le` | A Poisson solution gives an explicit bound for the bias of finite expected averages. |

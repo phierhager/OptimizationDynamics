@@ -462,6 +462,72 @@ info: @OptimizationDynamics.FiniteMarkovGame.isMarkovPerfect_iff_bellman_best_re
 #check @OptimizationDynamics.FiniteMarkovGame.isMarkovPerfect_iff_bellman_best_response
 
 /--
+info: @OptimizationDynamics.FiniteMarkovGame.stateOccupancy_bestResponseMDP : ∀ {I : Type u_1} {S : Type u_2}
+  {A : I → Type u_3} [inst : Fintype S] [inst_1 : Fintype I] [inst_2 : DecidableEq I] [inst_3 : (i : I) → Fintype (A i)]
+  (G : OptimizationDynamics.FiniteMarkovGame I S A) (π : OptimizationDynamics.FiniteMarkovGame.PolicyProfile) (i : I)
+  (σ : OptimizationDynamics.StationaryPolicy S fun x ↦ A i) (μ : S → ℝ),
+  (G.bestResponseMDP π i).stateOccupancy σ μ =
+    (G.playerMDP i).stateOccupancy
+      (OptimizationDynamics.FiniteMarkovGame.jointPolicy (OptimizationDynamics.Game.deviate π i σ)) μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMarkovGame.stateOccupancy_bestResponseMDP
+
+/--
+info: @OptimizationDynamics.FiniteMarkovGame.player_policy_gradient_formula : ∀ {I : Type u_1} {S : Type u_2}
+  {A : I → Type u_3} [inst : Fintype S] [inst_1 : Fintype I] [inst_2 : DecidableEq I] [inst_3 : (i : I) → Fintype (A i)]
+  (G : OptimizationDynamics.FiniteMarkovGame I S A) (π : OptimizationDynamics.FiniteMarkovGame.PolicyProfile) (i : I)
+  {μ : S → ℝ},
+  μ ∈ OptimizationDynamics.simplex S →
+    ∀ (h : S → A i → ℝ),
+      (G.playerPolicyGradient π i μ) h =
+        ∑ s,
+          (G.playerMDP i).stateOccupancy (OptimizationDynamics.FiniteMarkovGame.jointPolicy π) μ s *
+            ∑ a,
+              h s a *
+                OptimizationDynamics.FiniteProbability.expectation
+                  (↑(OptimizationDynamics.FiniteMarkovGame.pureDeviationJoint π i s a))
+                  ((G.playerMDP i).actionValue (G.playerValue π i) s)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMarkovGame.player_policy_gradient_formula
+
+/--
+info: @OptimizationDynamics.FiniteMarkovGame.player_policy_return_has_fderiv_at : ∀ {I : Type u_1} {S : Type u_2}
+  {A : I → Type u_3} [inst : Fintype S] [inst_1 : Fintype I] [inst_2 : DecidableEq I] [inst_3 : (i : I) → Fintype (A i)]
+  (G : OptimizationDynamics.FiniteMarkovGame I S A) {E : Type u_4} [inst_4 : NormedAddCommGroup E]
+  [inst_5 : NormedSpace ℝ E] (π : OptimizationDynamics.FiniteMarkovGame.PolicyProfile) (i : I)
+  (σ : E → OptimizationDynamics.StationaryPolicy S fun x ↦ A i) (x : E) (Dσ : E →L[ℝ] S → A i → ℝ),
+  HasFDerivAt (fun θ s ↦ ↑(σ θ s)) Dσ x →
+    σ x = π i →
+      ∀ (μ : S → ℝ),
+        HasFDerivAt
+          (fun θ ↦
+            OptimizationDynamics.FiniteProbability.expectation μ
+              (G.playerValue (OptimizationDynamics.Game.deviate π i (σ θ)) i))
+          (G.playerPolicyGradient π i μ ∘SL Dσ) x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMarkovGame.player_policy_return_has_fderiv_at
+
+/--
+info: @OptimizationDynamics.FiniteMarkovGame.isMarkovPerfect_iff_player_gradient_stationary : ∀ {I : Type u_1} {S : Type u_2}
+  {A : I → Type u_3} [inst : Fintype S] [inst_1 : Fintype I] [inst_2 : DecidableEq I] [inst_3 : (i : I) → Fintype (A i)]
+  (G : OptimizationDynamics.FiniteMarkovGame I S A) [∀ (i : I), Nonempty (A i)]
+  (π : OptimizationDynamics.FiniteMarkovGame.PolicyProfile) {μ : S → ℝ},
+  μ ∈ OptimizationDynamics.simplex S →
+    ∀ {m : ℝ},
+      0 < m →
+        (∀ (i : I) (s : S),
+            m ≤ (G.playerMDP i).stateOccupancy (OptimizationDynamics.FiniteMarkovGame.jointPolicy π) μ s) →
+          (G.IsMarkovPerfect π ↔
+            ∀ (i : I) (σ : OptimizationDynamics.StationaryPolicy S fun x ↦ A i),
+              0 ≤ (G.playerPolicyGradient π i μ) fun s a ↦ ↑(σ s) a - ↑(π i s) a)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMarkovGame.isMarkovPerfect_iff_player_gradient_stationary
+
+/--
 info: @OptimizationDynamics.FiniteMeanFieldGame.equilibrium_population_unique : ∀ {S : Type u_1} {A : S → Type u_2}
   [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] (G : OptimizationDynamics.FiniteMeanFieldGame S A),
   G.IsStrictLasryLionsMonotone →

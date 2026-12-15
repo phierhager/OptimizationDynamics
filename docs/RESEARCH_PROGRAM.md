@@ -14,7 +14,7 @@ stated in its evidence. **Partial** identifies a restricted theorem, interface-o
 or a remaining generalization. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 3 Checked, 92 Partial, 540 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 3 Checked, 93 Partial, 539 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -513,7 +513,7 @@ its existing local and upstream coverage and select a precise full or restricted
 | 17.10 | Markov best-response operators. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): Opponents frozen into an induced finite MDP. |
 | 17.11 | Best response as an induced MDP. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): `policyOperator_bestResponseMDP` and `playerValue_deviate` prove exact evaluation agreement. |
 | 17.12 | Policy-space Nash equilibria. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): `policyGame` and statewise stationary perfection imply Nash for each probability initial law. |
-| 17.13 | Markov perfect equilibria. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): Stationary perfection defined statewise against stationary randomized deviations; existence is not proved. |
+| 17.13 | Markov perfect equilibria. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): Stationary perfection defined statewise against stationary deviations; [PolicyGradient](../OptimizationDynamics/Game/Stochastic/PolicyGradient.lean): equivalent covered playerwise policy-gradient stationarity. General-sum equilibrium existence remains open. |
 | 17.14 | Approximate Markov equilibria. | Partial | [Approximate](../OptimizationDynamics/Game/Stochastic/Approximate.lean): Finite discounted zero-sum full-history saddle-gap and unilateral-improvement certificates from a Shapley residual; [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): general-sum approximate stationary perfection interface. |
 | 17.15 | Markov perfect equilibrium existence. | Partial | [History](../OptimizationDynamics/Game/Stochastic/History.lean): Finite discounted zero-sum specialization constructs stationary Shapley saddle strategies against all full-history behavioral deviations at all initial states. General-sum existence remains open. |
 | 17.16 | Fink's stationary equilibrium theorem. | Unassessed | — |
@@ -548,7 +548,7 @@ its existing local and upstream coverage and select a precise full or restricted
 | 18.02 | Minimax Q-learning. | Unassessed | — |
 | 18.03 | Nash Q-learning. | Unassessed | — |
 | 18.04 | Correlated Q-learning. | Unassessed | — |
-| 18.05 | Multi-agent policy gradient. | Unassessed | — |
+| 18.05 | Multi-agent policy gradient. | Partial | [PolicyGradient](../OptimizationDynamics/Game/Stochastic/PolicyGradient.lean): Finite discounted individual return derivatives and policy-gradient formulas with exact joint-state occupancies and opponents held fixed. Under positive state coverage, playerwise first-order stationarity is equivalent to stationary Markov perfection. Learning convergence and general spaces remain open. |
 | 18.06 | Multi-agent natural policy gradient. | Unassessed | — |
 | 18.07 | Multi-agent actor–critic. | Unassessed | — |
 | 18.08 | Policy-space mirror descent. | Unassessed | — |

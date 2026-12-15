@@ -32,6 +32,7 @@ They are opt-in and use the pinned Lean and mathlib v4.34.1 without additional d
 | `Convergence.DecisionProcess.QIteration` | Exact Q-value iteration, geometric supremum-norm errors, and a posteriori residual bounds |
 | `Convergence.DecisionProcess.PolicyIteration` | Geometric value convergence and finite attainment of the optimal value by exact policy iteration, including randomized initial policies |
 | `Game.Stochastic.Basic` | General-sum finite Markov games, induced best-response MDPs, stationary best-response existence, and Markov perfection as coupled Bellman equations |
+| `Game.Stochastic.PolicyGradient` | Exact state-occupancy agreement under unilateral deviations, individual policy-gradient and return-derivative formulas, and covered first-order characterization of Markov perfection |
 | `Game.Stochastic.ZeroSum` | Mixed Shapley contraction, a constructed value, and attained stationary randomized minimax strategies |
 | `Game.Stochastic.History` | Stationary Shapley strategies guarantee the value against all full-history behavioral opponents for every initial distribution |
 | `Game.Stochastic.Approximate` | Extracted strategies have a full-history saddle gap at most twice the Shapley residual divided by `1-discount` |
@@ -109,6 +110,14 @@ error is at most `gap / ((1-discount)*m)`. A zero gap, equivalently constrained 
 stationarity on the policy simplex, therefore certifies global optimality under that coverage
 condition. A positive lower bound on initial state probabilities suffices. These are optimality
 certificates; convergence of a policy-gradient algorithm is a separate theorem.
+
+In a finite Markov game, the induced best-response MDP has exactly the state transition and
+discounted occupancy of the joint process after a unilateral stationary deviation. Each player's
+own-policy gradient therefore uses the common joint-policy state occupancy and joint Q-values
+averaged over its opponents. Smooth unilateral policy families differentiate the player's actual
+expected cost. Under positive state coverage, stationary Markov perfection is equivalent to
+constrained first-order stationarity for every player's policy gradient. This characterization
+does not supply a stationary profile or prove convergence of simultaneous learning.
 
 State occupancies and state-action occupancies are **unnormalized**:
 

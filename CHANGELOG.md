@@ -22,6 +22,9 @@
 - Identify the greedy policy-gradient gap with the occupancy-weighted Bellman residual.
   Prove gradient-gap domination and global optimality of first-order stationary tabular
   policies under an explicit positive state-occupancy coverage bound.
+- Derive individual finite Markov-game policy gradients through exact best-response state
+  occupancies, and characterize stationary Markov perfection by covered first-order policy
+  stationarity for all players.
 - Construct invariant probabilities for arbitrary nonempty finite chains. Prove Doeblin
   total-variation mixing, construct unique centered Poisson solutions, and bound expected
   empirical-average bias through the Poisson equation.

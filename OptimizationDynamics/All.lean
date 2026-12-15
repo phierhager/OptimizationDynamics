@@ -258,6 +258,7 @@ public import OptimizationDynamics.Game.Stability
 public import OptimizationDynamics.Game.Stochastic.Approximate
 public import OptimizationDynamics.Game.Stochastic.Basic
 public import OptimizationDynamics.Game.Stochastic.History
+public import OptimizationDynamics.Game.Stochastic.PolicyGradient
 public import OptimizationDynamics.Game.Stochastic.ZeroSum
 public import OptimizationDynamics.Game.Transport.Finite
 public import OptimizationDynamics.Game.Transport.Measure

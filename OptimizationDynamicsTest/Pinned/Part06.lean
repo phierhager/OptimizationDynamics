@@ -239,3 +239,84 @@ info: @OptimizationDynamics.FiniteMeanFieldGame.exists_equilibrium_against_histo
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.FiniteMeanFieldGame.exists_equilibrium_against_history
+
+/--
+info: @OptimizationDynamics.ParametricOptimization.berge_continuous_minimumValue : ∀ {X : Type u_1} {Y : Type u_2}
+  [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] (K : X → Set Y) (f : X × Y → ℝ),
+  (∀ (x : X), IsCompact (K x)) →
+    (∀ (x : X), (K x).Nonempty) →
+      UpperHemicontinuous K →
+        LowerHemicontinuous K →
+          ContinuousOn f {p | p.2 ∈ K p.1} → Continuous (OptimizationDynamics.ParametricOptimization.minimumValue K f)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.ParametricOptimization.berge_continuous_minimumValue
+
+/--
+info: @OptimizationDynamics.ParametricOptimization.berge_upperHemicontinuous_minimizers : ∀ {X : Type u_1} {Y : Type u_2}
+  [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] (K : X → Set Y) (f : X × Y → ℝ),
+  (∀ (x : X), IsCompact (K x)) →
+    (∀ (x : X), (K x).Nonempty) →
+      UpperHemicontinuous K →
+        LowerHemicontinuous K →
+          ContinuousOn f {p | p.2 ∈ K p.1} →
+            UpperHemicontinuous (OptimizationDynamics.ParametricOptimization.minimizers K f)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.ParametricOptimization.berge_upperHemicontinuous_minimizers
+
+/--
+info: @OptimizationDynamics.ParametricOptimization.exists_continuous_minimizer : ∀ {X : Type u_1} {Y : Type u_2}
+  [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] (K : X → Set Y) (f : X × Y → ℝ),
+  (∀ (x : X), IsCompact (K x)) →
+    (∀ (x : X), (K x).Nonempty) →
+      UpperHemicontinuous K →
+        LowerHemicontinuous K →
+          ContinuousOn f {p | p.2 ∈ K p.1} →
+            (∀ (x : X), (OptimizationDynamics.ParametricOptimization.minimizers K f x).Subsingleton) →
+              ∃ g, Continuous g ∧ ∀ (x : X), g x ∈ OptimizationDynamics.ParametricOptimization.minimizers K f x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.ParametricOptimization.exists_continuous_minimizer
+
+/--
+info: @OptimizationDynamics.ParametricOptimization.berge_continuous_maximumValue : ∀ {X : Type u_1} {Y : Type u_2}
+  [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] (K : X → Set Y) (f : X × Y → ℝ),
+  (∀ (x : X), IsCompact (K x)) →
+    (∀ (x : X), (K x).Nonempty) →
+      UpperHemicontinuous K →
+        LowerHemicontinuous K →
+          ContinuousOn f {p | p.2 ∈ K p.1} → Continuous (OptimizationDynamics.ParametricOptimization.maximumValue K f)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.ParametricOptimization.berge_continuous_maximumValue
+
+/--
+info: @OptimizationDynamics.ParametricOptimization.berge_upperHemicontinuous_maximizers : ∀ {X : Type u_1} {Y : Type u_2}
+  [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] (K : X → Set Y) (f : X × Y → ℝ),
+  (∀ (x : X), IsCompact (K x)) →
+    (∀ (x : X), (K x).Nonempty) →
+      UpperHemicontinuous K →
+        LowerHemicontinuous K →
+          ContinuousOn f {p | p.2 ∈ K p.1} →
+            UpperHemicontinuous (OptimizationDynamics.ParametricOptimization.maximizers K f)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.ParametricOptimization.berge_upperHemicontinuous_maximizers
+
+/--
+info: @OptimizationDynamics.Correspondence.lowerHemicontinuous_parametricImage : ∀ {X : Type u_1} {Y : Type u_2}
+  {Z : Type u_3} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] [inst_2 : TopologicalSpace Z] (C : Set Z)
+  (g : X × Z → Y), Continuous g → LowerHemicontinuous (OptimizationDynamics.Correspondence.parametricImage C g)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Correspondence.lowerHemicontinuous_parametricImage
+
+/--
+info: @OptimizationDynamics.Correspondence.upperHemicontinuous_parametricImage : ∀ {X : Type u_1} {Y : Type u_2}
+  {Z : Type u_3} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] [inst_2 : TopologicalSpace Z] (C : Set Z)
+  (g : X × Z → Y),
+  IsCompact C → Continuous g → UpperHemicontinuous (OptimizationDynamics.Correspondence.parametricImage C g)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Correspondence.upperHemicontinuous_parametricImage

@@ -62,3 +62,16 @@ Brownian motion, Itô calculus, and SDE theory are not reimplemented.
 
 The TorchLean blueprint and LMLExplore reading material in the supplied research program
 remain discovery resources; their source repositories and toolchains were not audited here.
+
+## Parametric-optimization discovery
+
+The [LMLExplore Berge module](https://github.com/LeanMachineLearning/LMLExplore/blob/2b92f896aa0ac5dc359b7c76bc72593bfe7bd033/LMLExplore/Topology/Semicontinuity/Berge.lean)
+at commit `2b92f896aa0ac5dc359b7c76bc72593bfe7bd033` was inspected for its statement
+inventory, introductory semicontinuity proofs, and bibliography. Its toolchain is
+`v4.37.0-rc1` and its license is Apache-2.0. Its complete-linear-order, within-set formulations
+are discovery references; the whole project has not been built or axiom-audited here.
+No LMLExplore source or dependency was added. The repository's real-valued, feasible-graph
+Berge proof uses the existing pinned mathlib compact tube lemma and hemicontinuity APIs.
+The source's references identify Berge's Chapter VI, Section 3; the Dover reprint ISBN
+`0486696537` was cross-checked against the formal-papers bibliography and an independent
+bibliographic citation before adding the book record.

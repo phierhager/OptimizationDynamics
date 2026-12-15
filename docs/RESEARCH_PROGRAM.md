@@ -15,7 +15,7 @@ stated in its evidence. **Partial** identifies a restricted theorem, interface-o
 or a remaining generalization. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 7 Checked, 96 Partial, 532 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 8 Checked, 97 Partial, 530 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -49,8 +49,8 @@ its existing local and upstream coverage and select a precise full or restricted
 | ID | Requested entry | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
 | 2.01 | Generalized equations and solution mappings. | Unassessed | [ContractingOrder](../OptimizationDynamics/ForMathlib/Topology/MetricSpace/ContractingOrder.lean): Monotone contraction subsolution and supersolution bounds only. |
-| 2.02 | General set-valued continuity calculus. | Unassessed | — |
-| 2.03 | Berge maximum theorem integration. | Unassessed | — |
+| 2.02 | General set-valued continuity calculus. | Partial | [SetValued](../OptimizationDynamics/ForMathlib/Topology/SetValued.lean): Lower hemicontinuity of continuous parameter-dependent images and upper hemicontinuity/compact values for compact source sets, using mathlib's correspondence definitions. Further composition, inverse-image, and measurable calculus remain. |
+| 2.03 | Berge maximum theorem integration. | Checked | [Berge](../OptimizationDynamics/ForMathlib/Topology/Order/Berge.lean): Real min/max value continuity, attained nonempty compact upper-hemicontinuous optimizer fibers, and constructed continuous unique-optimizer selections. Both spaces are arbitrary topological spaces and the objective is continuous only on the feasible graph. |
 | 2.04 | Measurable selection theorems. | Unassessed | — |
 | 2.05 | Brouwer, Kakutani and Schauder fixed-point interfaces. | Checked | [Fixed-point guide](FIXED_POINTS.md): Audited pinned Brouwer/Kakutani proofs, arbitrary-dimensional compact-convex Schauder, and Banach relatively compact image form. |
 | 2.06 | Ky Fan inequalities. | Unassessed | — |

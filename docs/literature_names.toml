@@ -417,6 +417,14 @@
 "OptimizationDynamics.FiniteMeanFieldGame.IsEquilibrium.historyReturn_le" = "Mean-field representative-agent optimality against full-history deviations"
 "OptimizationDynamics.FiniteMeanFieldGame.exists_equilibrium_against_history" = "Consistent finite mean-field policies against full-history deviations"
 
+"OptimizationDynamics.ParametricOptimization.berge_continuous_minimumValue" = "Berge minimum-value continuity on the feasible graph"
+"OptimizationDynamics.ParametricOptimization.berge_upperHemicontinuous_minimizers" = "Berge upper hemicontinuity of the minimizer correspondence"
+"OptimizationDynamics.ParametricOptimization.exists_continuous_minimizer" = "Continuous selection of unique parametric minimizers"
+"OptimizationDynamics.ParametricOptimization.berge_continuous_maximumValue" = "Berge maximum-value continuity on the feasible graph"
+"OptimizationDynamics.ParametricOptimization.berge_upperHemicontinuous_maximizers" = "Berge upper hemicontinuity of the maximizer correspondence"
+"OptimizationDynamics.Correspondence.lowerHemicontinuous_parametricImage" = "Lower hemicontinuity of parameter-dependent image correspondences"
+"OptimizationDynamics.Correspondence.upperHemicontinuous_parametricImage" = "Upper hemicontinuity of compact parameter-dependent images"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

@@ -228,7 +228,9 @@ public import OptimizationDynamics.ForMathlib.Topology.FixedPoint.FiniteHull
 public import OptimizationDynamics.ForMathlib.Topology.FixedPoint.Projection
 public import OptimizationDynamics.ForMathlib.Topology.FixedPoint.Schauder
 public import OptimizationDynamics.ForMathlib.Topology.MetricSpace.ContractingOrder
+public import OptimizationDynamics.ForMathlib.Topology.Order.Berge
 public import OptimizationDynamics.ForMathlib.Topology.Sequences
+public import OptimizationDynamics.ForMathlib.Topology.SetValued
 public import OptimizationDynamics.Game.Basic
 public import OptimizationDynamics.Game.Bayesian.CommonPrior
 public import OptimizationDynamics.Game.Bayesian.ExAnte

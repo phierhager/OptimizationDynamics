@@ -2,6 +2,20 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.ConvexDuality.exists_affine_sandwich" = "Continuous affine sandwich separation on arbitrary real normed spaces"
+"OptimizationDynamics.ConvexDuality.apply_sub_le_fenchelConjugateOn" = "Fenchel–Young bound for extended-real effective-domain conjugates"
+"OptimizationDynamics.ConvexDuality.fenchelConjugateOn_eq_coe_iff" = "Fenchel equality as a global subgradient inequality"
+"OptimizationDynamics.ConvexDuality.mem_subdifferentialOn_iff_fenchelConjugateOn_eq" = "Fenchel equality in the existing subdifferential graph"
+"OptimizationDynamics.ConvexDuality.fenchelDualValue_le" = "Weak Fenchel duality without convexity or qualification assumptions"
+"OptimizationDynamics.ConvexDuality.exists_fenchelDualValue_eq_primal" = "Constructed Fenchel–Rockafellar dual attainment on arbitrary real normed spaces"
+"OptimizationDynamics.ConvexDuality.exists_fenchelDualValue_eq_primal_of_continuousAt" = "Fenchel–Rockafellar dual attainment under the continuity qualification"
+"OptimizationDynamics.ConvexDuality.iSup_fenchelDualValue_eq_primal" = "Zero Fenchel duality gap with extended-real primal values"
+"OptimizationDynamics.ConvexDuality.isMinOn_add_comp_iff_exists_dual" = "Constructed continuous-dual multipliers for convex composite minima"
+"OptimizationDynamics.Prox.isMinOn_add_comp_iff_exists_subdifferential" = "Convex composite optimality through existing subdifferential graphs"
+"OptimizationDynamics.Prox.mem_subdifferentialOn_add_comp_iff" = "Qualified nonsmooth subdifferential sum rule with a linear map"
+"OptimizationDynamics.Prox.mem_subdifferentialOn_comp_iff" = "Qualified convex subdifferential chain rule with an adjoint image"
+"OptimizationDynamics.Prox.subdifferentialOn_add_eq_add" = "Moreau–Rockafellar graph sum rule on distinct effective domains"
+"OptimizationDynamics.Prox.zero_mem_subdifferentialOn_iff" = "Global Fermat rule as a zero subdifferential inclusion"
 "OptimizationDynamics.SetValuedOperator.isNCyclicallyMonotone_two_iff" = "Two-cycle monotonicity equals graph monotonicity"
 "OptimizationDynamics.SetValuedOperator.isCyclicallyMonotone_subdifferentialOn" = "Cyclic monotonicity of effective-domain subdifferentials"
 "OptimizationDynamics.SetValuedOperator.IsCyclicallyMonotone.rockafellar_spec" = "Constructed normalized proper closed convex Rockafellar potential"

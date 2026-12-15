@@ -40,6 +40,7 @@ flowchart TD
 | Parametric optimization | Berge value continuity, optimizer stability, and continuous unique-optimizer selections. [Parametric optimization guide](docs/PARAMETRIC_OPTIMIZATION.md) |
 | Minimax and VI existence | KKM intersection, Ky Fan inequalities, Sion minimax, topological VI existence, and nonlinear solution maps. [Minimax guide](docs/MINIMAX.md) · [Nonlinear inverses](docs/NONLINEAR_INVERSES.md) |
 | Convex potentials | Cyclic monotonicity, constructed Rockafellar antiderivatives, maximal graph characterization, and uniqueness including effective domains. [Rockafellar guide](docs/ROCKAFELLAR.md) |
+| Convex duality | Fenchel–Rockafellar dual attainment, constructed multipliers, and qualified nonsmooth subdifferential sum and chain rules. [Fenchel guide](docs/FENCHEL_DUALITY.md) |
 | Games and equilibrium | Finite mixed Nash existence, correlated equilibria, learning dynamics, and Bayesian pricing. [Game dynamics](OptimizationDynamics/GameDynamics.lean) · [Fixed-point and existence guide](docs/FIXED_POINTS.md) |
 | Decision processes, control, and stochastic games | Discounted Bellman and Shapley theory, occupancy LPs, Fink stationary equilibria, finite-horizon control, and finite mean-field populations. [Import and scope guide](docs/DECISION_PROCESSES.md) |
 

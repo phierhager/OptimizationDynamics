@@ -16,7 +16,7 @@ stated in its evidence. **Partial** identifies a restricted theorem, interface-o
 or a remaining generalization. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 12 Checked, 105 Partial, 518 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 13 Checked, 107 Partial, 515 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -58,7 +58,7 @@ its existing local and upstream coverage and select a precise full or restricted
 | 2.06 | Ky Fan inequalities. | Checked | [KyFan](../OptimizationDynamics/ForMathlib/Analysis/Convex/KyFan.lean): Lower-semicontinuous/quasiconcave inequality in arbitrary real topological vector spaces, with any real diagonal upper bound; only convexity of strict upper sections at that bound is needed. The [KKM](../OptimizationDynamics/ForMathlib/Analysis/Convex/KKM.lean) foundation includes infinite families with one compact closed fiber and relative-closed compact-domain fibers. |
 | 2.07 | General minimax theorem integration. | Checked | [Minimax](../OptimizationDynamics/ForMathlib/Analysis/Convex/Minimax.lean): Pinned mathlib Sion proof integrated for one compact convex domain, complete densely ordered codomains, and extended-real extrema of real costs; two compact domains additionally give attained real saddles. No finite-dimensionality or boundedness of the maximizing domain is imposed. |
 | 2.08 | Weak and weak-star compactness calculus. | Partial | Existing [WeakSpace](../OptimizationDynamics/ForMathlib/Analysis/Normed/Module/WeakSpace.lean): Weak closure, boundedness, reflexivity, Hilbert-space instances, and weak compactness of bounded closed convex sets, reusing pinned mathlib Banach–Alaoglu. Existing [EberleinSmulian](../OptimizationDynamics/ForMathlib/Analysis/Normed/Module/EberleinSmulian.lean): Weak compactness implies weak sequential compactness, and bounded reflexive-space sequences have weak subsequences. The general converse remains unformalized. These existing foundations are now reused by weak/coercive VI existence. |
-| 2.09 | Fenchel–Rockafellar duality. | Unassessed | — |
+| 2.09 | Fenchel–Rockafellar duality. | Checked | [Fenchel guide](FENCHEL_DUALITY.md): Continuity-form strong duality with an actual attained continuous-dual multiplier on arbitrary real normed spaces. No completeness, lower semicontinuity, finite-dimensionality, or primal minimizer is assumed. The primal and conjugate values retain infinities; unbounded-below primal values are included. The local finite-upper-bound qualification is explicit, with a continuous-at-an-interior-domain-point wrapper. Weaker relative-interior and strong-relative-interior qualifications are not claimed. |
 | 2.10 | Maximal monotone sum theorems. | Partial | [Perturbation](../OptimizationDynamics/Operator/Perturbation.lean): On an arbitrary real Hilbert space, a maximal monotone graph plus any everywhere-defined globally Lipschitz monotone field is maximal; the base resolvent and admissible step are constructed. [BrowderMinty](../OptimizationDynamics/Operator/BrowderMinty.lean) also proves maximality of individual everywhere-defined monotone hemicontinuous Hilbert-space maps without a Lipschitz bound. General constraint-qualified sums of two arbitrary maximal graphs remain. |
 | 2.11 | Rockafellar cyclic monotonicity theorem. | Checked | [Rockafellar guide](ROCKAFELLAR.md): Finite-cycle predicates on the existing graph API, actual normalized chain-supremum potential construction, cyclic containment characterization in arbitrary real inner product spaces, and maximal-cyclic graph characterization in arbitrary real Hilbert spaces. Subdifferential inclusion determines both the effective domain and the potential up to an additive constant; the explicit antiderivative recovers the normalized objective. No global domain closedness, finite-dimensionality, supplied potential, or supplied resolvent is assumed. |
 | 2.12 | Clarke generalized gradients. | Unassessed | — |
@@ -69,7 +69,7 @@ its existing local and upstream coverage and select a precise full or restricted
 | 2.17 | Epi-convergence and Mosco convergence. | Unassessed | — |
 | 2.18 | Sensitivity of optimization and equilibrium solutions. | Unassessed | — |
 | 2.19 | Measurable correspondences and multifunction integration. | Unassessed | — |
-| 2.20 | Infinite-dimensional Lagrange multiplier theory. | Unassessed | — |
+| 2.20 | Infinite-dimensional Lagrange multiplier theory. | Partial | [FenchelRockafellar](../OptimizationDynamics/Prox/FenchelRockafellar.lean): Constructs continuous-dual multipliers for qualified convex composite minima on arbitrary real normed spaces. [SubdifferentialCalculus](../OptimizationDynamics/Prox/SubdifferentialCalculus.lean): Converts them to existing Hilbert-space subdifferential and adjoint inclusions. General nonlinear constraints and weaker equality-constraint qualifications remain. |
 
 ## 3. Dynamical systems — P0
 
@@ -760,7 +760,7 @@ its existing local and upstream coverage and select a precise full or restricted
 
 | ID | Requested entry | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
-| 26.01 | Optimization ↔ subdifferential inclusions. | Unassessed | — |
+| 26.01 | Optimization ↔ subdifferential inclusions. | Partial | [Convex](../OptimizationDynamics/Prox/Convex.lean): Unconditional global Fermat equivalence between a feasible global minimum and zero in the existing supporting-inequality subdifferential. [SubdifferentialCalculus](../OptimizationDynamics/Prox/SubdifferentialCalculus.lean): Constructed multiplier optimality and qualified nonsmooth sum/chain rules on distinct effective domains. General nonconvex limiting-subdifferential formulations remain. |
 | 26.02 | Nash equilibrium ↔ variational inequalities. | Unassessed | — |
 | 26.03 | Generalized Nash ↔ quasi-variational inequalities. | Unassessed | — |
 | 26.04 | Potential games ↔ scalar optimization. | Unassessed | — |

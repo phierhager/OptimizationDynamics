@@ -454,3 +454,53 @@ info: @OptimizationDynamics.Prox.exists_eq_add_const_of_subdifferentialOn_eq : �
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.Prox.exists_eq_add_const_of_subdifferentialOn_eq
+
+/--
+info: @OptimizationDynamics.ConvexDuality.exists_affine_sandwich : ∀ {E : Type u_1} {K : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup K] [inst_3 : NormedSpace ℝ K]
+  {f : E → ℝ} {g : K → ℝ} {s : Set E} {t : Set K},
+  ConvexOn ℝ s f →
+    ConvexOn ℝ t g →
+      ∀ (A : E →L[ℝ] K) {x₀ : E},
+        x₀ ∈ s →
+          ∀ {M c : ℝ},
+            (∀ᶠ (z : K) in nhds (A x₀), z ∈ t ∧ g z ≤ M) →
+              (∀ y ∈ s, A y ∈ t → c ≤ f y + g (A y)) → ∃ ℓ β, (∀ z ∈ t, β + ℓ z ≤ g z) ∧ ∀ y ∈ s, c - β - ℓ (A y) ≤ f y
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.ConvexDuality.exists_affine_sandwich
+
+/--
+info: @OptimizationDynamics.ConvexDuality.apply_sub_le_fenchelConjugateOn : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {f : E → ℝ} {s : Set E} {u : StrongDual ℝ E} {x : E},
+  x ∈ s → ↑(u x - f x) ≤ OptimizationDynamics.ConvexDuality.fenchelConjugateOn f s u
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.ConvexDuality.apply_sub_le_fenchelConjugateOn
+
+/--
+info: @OptimizationDynamics.ConvexDuality.fenchelConjugateOn_eq_coe_iff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {f : E → ℝ} {s : Set E} {u : StrongDual ℝ E} {x : E},
+  x ∈ s → (OptimizationDynamics.ConvexDuality.fenchelConjugateOn f s u = ↑(u x - f x) ↔ ∀ y ∈ s, f x + u (y - x) ≤ f y)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.ConvexDuality.fenchelConjugateOn_eq_coe_iff
+
+/--
+info: @OptimizationDynamics.ConvexDuality.mem_subdifferentialOn_iff_fenchelConjugateOn_eq : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] {f : H → ℝ} {s : Set H} {v x : H},
+  v ∈ OptimizationDynamics.subdifferentialOn f s x ↔
+    x ∈ s ∧ OptimizationDynamics.ConvexDuality.fenchelConjugateOn f s ((innerSL ℝ) v) = ↑(inner ℝ v x - f x)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.ConvexDuality.mem_subdifferentialOn_iff_fenchelConjugateOn_eq
+
+/--
+info: @OptimizationDynamics.ConvexDuality.fenchelDualValue_le : ∀ {E : Type u_1} {K : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup K] [inst_3 : NormedSpace ℝ K] {f : E → ℝ} {g : K → ℝ}
+  {s : Set E} {t : Set K} {A : E →L[ℝ] K} {x : E},
+  x ∈ s →
+    A x ∈ t → ∀ (u : StrongDual ℝ K), OptimizationDynamics.ConvexDuality.fenchelDualValue f s g t A u ≤ ↑(f x + g (A x))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.ConvexDuality.fenchelDualValue_le

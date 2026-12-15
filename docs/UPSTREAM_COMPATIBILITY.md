@@ -124,3 +124,19 @@ effective-domain bridges without adding that project's extended-real convex-func
 The original pin remains v4.37.0-rc2; only the selected adapted arguments are built on
 v4.34.1 and covered by the repository's semantic audit. No whole-project compatibility is
 claimed. [The Rockafellar guide](ROCKAFELLAR.md) states the formal scope and assumptions.
+
+## Ported affine separation and Fenchel duality
+
+Selected epigraph-interior, nonvertical-separation, and sandwich arguments were read from
+`ConvexAnalysis/Basic.lean`, `SubgradientExistence.lean`, and `SumRule.lean` at the same exact
+revision `2b5509fe205cf49a95efe7923a92336dd9cae091`. The dual-attainment proof in
+`ConvexAnalysis/FenchelRockafellar.lean` was also inspected. The adapted local files retain
+source notices, authors, licenses, exact revisions, and modification notes.
+
+The port uses real-valued effective domains and continuous dual functionals. This removes
+the need for Riesz representation and completeness in the affine sandwich and dual-attainment
+theorems. Riesz representation is used only for the existing Hilbert-space graph formulations.
+No additional upstream definitions or dependencies were imported. The whole v4.37.0-rc2
+project is not a claimed compatible build; the local v4.34.1 proofs are checked by the
+standard build and semantic axiom audit. [The Fenchel guide](FENCHEL_DUALITY.md) states the
+qualification and the precise generality of each interface.

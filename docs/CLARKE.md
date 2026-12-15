@@ -98,8 +98,41 @@ inclusion for arbitrary real functions. The norm-limiting subdifferential still 
 finite-base and energy-convergence guards. Local Lipschitz constants bound its members;
 the norm at zero has exactly the closed dual unit ball as its limiting subdifferential.
 
-General Clarke sum and chain rules, generalized Jacobians, and further parameter
-semicontinuity calculus remain to be integrated.
+## Sum, maximum, and parameter calculus
+
+[ClarkeCalculus](../OptimizationDynamics/ForMathlib/Analysis/Calculus/ClarkeCalculus.lean)
+works on arbitrary real seminormed spaces. If both summands are locally Lipschitz at the
+base point, every gradient of their sum decomposes as an actual sum of their gradients.
+A finite-sum form constructs one gradient for each summand, including the empty sum.
+These are inclusions: the norm and its negative give a strict counterexample to equality.
+
+For a finite nonempty maximum of locally Lipschitz branches, every generalized gradient
+has a constructed representation `∑ i, w i • z i`, with nonnegative weights summing to one,
+`z i` in the corresponding branch gradient, and
+
+```text
+w i * (f i x - max_j f j x) = 0.
+```
+
+Thus inactive branches receive zero weight. The proof uses weak-star compactness and
+separation; the compact weight set is the image of mathlib's existing `StdSimplex`.
+It assumes neither finite dimension, completeness, nor reflexivity.
+
+Pointwise local Lipschitz continuity also gives joint upper semicontinuity of the shared
+extended-real directional derivative in the point and direction variables, expressed with
+mathlib's `UpperSemicontinuousAt`. The generalized-gradient correspondence is upper
+hemicontinuous at that point in the existing weak dual. A shared closed-graph theorem with
+a common local compact bound proves this using a compact tube, without a sequential
+compactness or weak-star metrizability assumption. The nearby bound is the actual dual
+ball provided by the same local Lipschitz neighborhood.
+
+[WeakDualSeparation](../OptimizationDynamics/ForMathlib/Analysis/LocallyConvex/WeakDualSeparation.lean)
+states evaluation separation directly on the existing weak dual. Its proof uses mathlib's
+weak representation theorem and Hahn–Banach; no alternate weak-star closure, cone,
+evaluation pairing, or generalized-gradient object is introduced.
+
+General Clarke chain rules, generalized Jacobians, and further parameter calculus remain
+to be integrated.
 
 ## Regressions and provenance
 
@@ -130,3 +163,10 @@ before selecting its scalar graph argument. The local proof strengthens that arg
 pointwise nets, eventual membership, seminormed spaces, and arbitrary real functions by
 retaining extended-real bounds. Its Rademacher, generalized-Jacobian, Goldstein, matrix,
 and Frobenius dependencies are not imported.
+
+[Calculus regressions](../OptimizationDynamicsTest/ClarkeCalculus.lean) prove strict sum
+inclusion for the norm and its negative, construct attaining sum witnesses on arbitrary
+seminormed spaces, and force the inactive weight of a three-branch maximum to vanish.
+At the real norm cusp, the joint directional derivative is upper semicontinuous and
+fails continuity; its weak-star gradient is upper hemicontinuous and fails lower
+hemicontinuity.

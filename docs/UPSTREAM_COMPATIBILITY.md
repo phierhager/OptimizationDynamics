@@ -440,3 +440,25 @@ and constant dual norm one; a square-root norm also tests the graph beyond local
 functions. The project license, source revision, modification notes, existing dual types,
 and pinned v4.34.1 are retained. No Rademacher, generalized-Jacobian, Goldstein, matrix, or
 Frobenius implementation is imported in this selection.
+
+## Clarke sum, maximum, and parameter calculus
+
+The [Banach Clarke module](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Optimization/VariationalAnalysis/BanachClarke.lean)
+(1472 lines) and [weak-star cone module](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Optimization/VariationalAnalysis/WeakStarCone.lean)
+(1147 lines) were read in full at the same exact Apache-2.0 revision. The selected port
+retains source notices and compiles on unchanged Lean/mathlib v4.34.1.
+
+Only joint directional upper semicontinuity, local Lipschitz combinators, sum and finite-sum
+decompositions, finite-maximum active weights, and evaluation separation are selected.
+The shared Clarke primitives and existing weak-dual compactness are reused. Strict
+separation is stated directly on mathlib's `WeakDual`, using its weak representation theorem;
+no weak-star closure or conic-hull definitions are copied. The compact finite weight set
+is identified with the image of the existing abstract standard simplex. No tangent/normal,
+Minkowski–Weyl, Farkas, or newer project dependency is imported.
+
+A local extension proves upper hemicontinuity from a closed graph and a common local compact
+bound, using a compact tube on arbitrary topological spaces. The earlier weak-star Clarke
+graph and an actual local dual ball then give weak-star upper hemicontinuity under local
+Lipschitz continuity, without reflexivity, finite dimension, completeness, or sequential
+compactness assumptions. Regressions check strict sum inclusion, constructed attaining
+gradients, inactive weights, and failure of continuity and lower hemicontinuity at a cusp.

@@ -2,6 +2,13 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"WeakDual.exists_eval_strict_sep_of_not_mem" = "Strict evaluation separation of weak-star closed convex sets on real seminormed spaces"
+"OptimizationDynamics.Correspondence.upperHemicontinuousAt_of_isClosed_graph_of_eventually_subset_isCompact" = "Upper hemicontinuity from a closed graph and a local common compact bound"
+"OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzAt.upperSemicontinuousAt_clarkeDirDeriv" = "Joint upper semicontinuity of the extended Clarke directional derivative under pointwise local Lipschitz continuity"
+"OptimizationDynamics.VariationalAnalysis.clarkeSubdiff_add_subset" = "Clarke sum inclusion with actual dual-gradient decompositions on real seminormed spaces"
+"OptimizationDynamics.VariationalAnalysis.clarkeSubdiff_finset_sum_subset" = "Actual finite-sum Clarke subgradient decomposition including the empty sum"
+"OptimizationDynamics.VariationalAnalysis.clarkeSubdiff_sup'_subset" = "Active convex-weight decomposition of Clarke gradients of a finite maximum"
+"OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzAt.upperHemicontinuousAt_weakDual_clarkeSubdiff" = "Weak-star upper hemicontinuity of Clarke gradients under local Lipschitz continuity"
 "OptimizationDynamics.VariationalAnalysis.mem_clarkeSubdiff_of_tendsto_apply" = "Pointwise continuous-dual graph stability for extended Clarke gradients along arbitrary nontrivial filters"
 "OptimizationDynamics.VariationalAnalysis.isClosed_graph_weakDual_clarkeSubdiff" = "Weak-star closed graph of the extended Clarke gradient for every real function"
 "OptimizationDynamics.VariationalAnalysis.limitingSubdiff_coe_subset_clarkeSubdiff" = "Norm-limiting to Clarke subgradient inclusion for arbitrary real functions"

@@ -194,6 +194,7 @@ public import OptimizationDynamics.Dynamics.TransportDamping.Stationary
 public import OptimizationDynamics.Dynamics.TransportDamping.StationaryAverage
 public import OptimizationDynamics.ForMathlib.Analysis.BoundedVariation.Helly
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.Clarke
+public import OptimizationDynamics.ForMathlib.Analysis.Calculus.ClarkeCalculus
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.ClarkeGraph
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.CoordinatePartials
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.LimitingSubdiff
@@ -209,6 +210,7 @@ public import OptimizationDynamics.ForMathlib.Analysis.Convex.Strong
 public import OptimizationDynamics.ForMathlib.Analysis.InnerProductSpace.Basic
 public import OptimizationDynamics.ForMathlib.Analysis.InnerProductSpace.Kirszbraun
 public import OptimizationDynamics.ForMathlib.Analysis.InnerProductSpace.WeakConvergence
+public import OptimizationDynamics.ForMathlib.Analysis.LocallyConvex.WeakDualSeparation
 public import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.EberleinSmulian
 public import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.WeakSpace
 public import OptimizationDynamics.ForMathlib.Analysis.SpecialFunctions.ExpQuadratic

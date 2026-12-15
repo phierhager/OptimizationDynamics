@@ -311,3 +311,76 @@ info: @OptimizationDynamics.VariationalAnalysis.limitingSubdiff_norm_zero : ∀ 
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.VariationalAnalysis.limitingSubdiff_norm_zero
+
+/--
+info: @WeakDual.exists_eval_strict_sep_of_not_mem : ∀ {E : Type u_1} [inst : SeminormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {S : Set (WeakDual ℝ E)},
+  Convex ℝ S → IsClosed S → ∀ {ξ : WeakDual ℝ E}, ξ ∉ S → ∃ v a, (∀ η ∈ S, η v < a) ∧ a < ξ v
+-/
+#guard_msgs (whitespace := lax) in
+#check @WeakDual.exists_eval_strict_sep_of_not_mem
+
+/--
+info: @OptimizationDynamics.Correspondence.upperHemicontinuousAt_of_isClosed_graph_of_eventually_subset_isCompact : ∀
+  {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] {F : X → Set Y} {x : X}
+  {K : Set Y}, IsClosed {p | p.2 ∈ F p.1} → IsCompact K → (∀ᶠ (y : X) in nhds x, F y ⊆ K) → UpperHemicontinuousAt F x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Correspondence.upperHemicontinuousAt_of_isClosed_graph_of_eventually_subset_isCompact
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzAt.upperSemicontinuousAt_clarkeDirDeriv : ∀ {E : Type u_1}
+  [inst : SeminormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {f : E → ℝ} {x v : E},
+  OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzAt f x →
+    UpperSemicontinuousAt (fun p ↦ OptimizationDynamics.VariationalAnalysis.clarkeDirDeriv f p.1 p.2) (x, v)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzAt.upperSemicontinuousAt_clarkeDirDeriv
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.clarkeSubdiff_add_subset : ∀ {E : Type u_1} [inst : SeminormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {f g : E → ℝ} {x : E},
+  OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzAt f x →
+    OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzAt g x →
+      OptimizationDynamics.VariationalAnalysis.clarkeSubdiff (f + g) x ⊆
+        OptimizationDynamics.VariationalAnalysis.clarkeSubdiff f x +
+          OptimizationDynamics.VariationalAnalysis.clarkeSubdiff g x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.clarkeSubdiff_add_subset
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.clarkeSubdiff_finset_sum_subset : ∀ {E : Type u_1}
+  [inst : SeminormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {ι : Type u_2} {s : Finset ι} {f : ι → E → ℝ} {x : E},
+  (∀ i ∈ s, OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzAt (f i) x) →
+    ∀ {ξ : StrongDual ℝ E},
+      ξ ∈ OptimizationDynamics.VariationalAnalysis.clarkeSubdiff (fun y ↦ ∑ i ∈ s, f i y) x →
+        ∃ z, (∀ i ∈ s, z i ∈ OptimizationDynamics.VariationalAnalysis.clarkeSubdiff (f i) x) ∧ ξ = ∑ i ∈ s, z i
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.clarkeSubdiff_finset_sum_subset
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.clarkeSubdiff_sup'_subset : ∀ {E : Type u_1} [inst : SeminormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {ι : Type u_2} {s : Finset ι} (hs : s.Nonempty) {φ : ι → E → ℝ} {x : E},
+  (∀ i ∈ s, OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzAt (φ i) x) →
+    ∀ {ξ : StrongDual ℝ E},
+      ξ ∈ OptimizationDynamics.VariationalAnalysis.clarkeSubdiff (fun y ↦ s.sup' hs fun i ↦ φ i y) x →
+        ∃ w z,
+          (∀ i ∈ s, 0 ≤ w i) ∧
+            ∑ i ∈ s, w i = 1 ∧
+              (∀ i ∈ s, w i * (φ i x - s.sup' hs fun j ↦ φ j x) = 0) ∧
+                (∀ i ∈ s, z i ∈ OptimizationDynamics.VariationalAnalysis.clarkeSubdiff (φ i) x) ∧ ξ = ∑ i ∈ s, w i • z i
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.clarkeSubdiff_sup'_subset
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzAt.upperHemicontinuousAt_weakDual_clarkeSubdiff : ∀
+  {E : Type u_1} [inst : SeminormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {f : E → ℝ} {x : E},
+  OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzAt f x →
+    UpperHemicontinuousAt
+      (fun y ↦ ⇑WeakDual.toStrongDual ⁻¹' OptimizationDynamics.VariationalAnalysis.clarkeSubdiff f y) x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzAt.upperHemicontinuousAt_weakDual_clarkeSubdiff

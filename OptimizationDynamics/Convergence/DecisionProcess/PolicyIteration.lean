@@ -14,8 +14,10 @@ import OptimizationDynamics.Meta.Taxonomy
 # Exact policy iteration for finite discounted MDPs
 
 Every step evaluates its current policy exactly and selects a deterministic greedy policy.
-The values converge geometrically from any stationary randomized initial policy. This is
-value convergence, not a claim that tie-breaking yields a unique policy or finite termination.
+The values converge geometrically from any stationary randomized initial policy. Since every
+improved policy is deterministic and there are only finitely many deterministic policies, the
+optimal value is reached after finitely many improvements. This does not assert uniqueness of
+optimal policies or give an explicit uniform bound on the number of improvements.
 -/
 
 @[expose] public section
@@ -69,5 +71,28 @@ theorem policyIteration_last_iterate_convergence (π : StationaryPolicy S A) :
   intro n
   simpa only [dist_eq_norm, policyIteration, iterate_succ_apply'] using
     M.policyIteration_one_step_error_le (M.policyIteration π n)
+
+/-- Exact finite discounted policy iteration reaches the optimal value after finitely many
+improvements, even from a randomized initial policy. See [puterman1994], Chapter 6. -/
+@[main_result, cite puterman1994 "Chapter 6, finite policy iteration" (relation := specializes),
+  convergence (problem := discountedMDP) (algorithm := policyIteration) (mode := lastIterate)
+    (rate := "finite attainment of the optimal value")]
+theorem policyIteration_finite_optimality (π : StationaryPolicy S A) :
+    ∃ N : ℕ, ∀ n ≥ N, M.policyValue (M.policyIteration π n) = M.optimalValue := by
+  classical
+  let F : Set (S → ℝ) := Set.range
+    (fun σ : (s : S) → A s ↦ M.policyValue (FiniteControlledProcess.purePolicy σ))
+  have hF : F.Finite := Set.finite_range _
+  have hclosed : IsClosed (F \ {M.optimalValue}) := hF.sdiff.isClosed
+  have hopen : (F \ {M.optimalValue})ᶜ ∈ 𝓝 M.optimalValue :=
+    hclosed.isOpen_compl.mem_nhds (by simp)
+  obtain ⟨N, hN⟩ := eventually_atTop.1 ((M.policyIteration_last_iterate_convergence π) hopen)
+  refine ⟨N + 1, fun n hn ↦ ?_⟩
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show n ≠ 0 by omega)
+  have hvalue : M.policyValue (M.policyIteration π (k + 1)) ∈ F := by
+    refine ⟨M.greedyPolicy (M.policyValue (M.policyIteration π k)), ?_⟩
+    simp only [policyIteration, iterate_succ_apply', improvePolicy]
+  by_contra hne
+  exact (hN (k + 1) (by omega)) ⟨hvalue, by simpa only [Set.mem_singleton_iff] using hne⟩
 
 end OptimizationDynamics.FiniteMDP

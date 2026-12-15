@@ -3,12 +3,16 @@
 ## Unreleased
 
 - Add finite and measurable controlled-process interfaces with a PMF/kernel bridge and
-  policy-induced state-trajectory measures using mathlib's Ionescu–Tulcea construction.
+  state and full state-action trajectory measures using mathlib's Ionescu–Tulcea construction.
+  Prove the prescribed initial marginal and conditional next-state law under full-history
+  randomized policies. Relate finite mixtures and invariant vectors exactly to PMF and measure bind.
 - Add discounted finite MDP Bellman contractions, constructed values, deterministic stationary
   optimal policies, value and exact policy iteration, performance differences, and an attained
   occupancy linear-program optimum. Construct full state-action history laws and prove
   optimality against every randomized full-history policy. Reconstruct stationary policies
   from all feasible discounted occupancies and attain both primal and dual LP optima.
+- Prove exact finite discounted policy iteration reaches the optimal value after finitely
+  many improvements, including from a randomized initial policy.
 - Construct invariant probabilities for arbitrary nonempty finite chains. Prove Doeblin
   total-variation mixing, construct unique centered Poisson solutions, and bound expected
   empirical-average bias through the Poisson equation.

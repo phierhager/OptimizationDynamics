@@ -10,7 +10,9 @@ They are opt-in and use the pinned Lean and mathlib v4.34.1 without additional d
 | `Probability.FiniteControlledProcess` | State-dependent finite actions, randomized stationary policies, transition mixtures, and preservation of probability |
 | `Probability.ControlledProcess` | Measurable state-action kernels, randomized policies on state histories, Ionescu–Tulcea state-trajectory laws, and the conditional next-state identity |
 | `Probability.FiniteKernel` | Simplex vectors as mathlib PMFs, finite transitions as measurable Markov kernels, and equality of finite expectations with integrals |
+| `Probability.FiniteKernelInvariant` | Exact compatibility of finite mixture, PMF bind and measure bind; equivalence of finite-vector and mathlib measure invariance |
 | `Probability.FiniteHistory` | Constructed normalized and consistent full state-action history laws, with joint marginal forward balance |
+| `Probability.StateActionProcess` | Measurable full-history policies and infinite sampled state-action trajectory laws, with initial and conditional next-state identities |
 | `Probability.FiniteMarkovKernel` | Total-variation nonexpansiveness, common-minorization contraction, and discounted signed-flow uniqueness |
 | `Probability.FiniteInvariant` | Invariant-law existence for every nonempty finite chain, and uniqueness under positive common minorization |
 | `Probability.FinitePoisson` | Absolutely summable Green series and a constructed unique centered Poisson solution under positive common minorization |
@@ -23,7 +25,7 @@ They are opt-in and use the pinned Lean and mathlib v4.34.1 without additional d
 | `DecisionProcess.Finite.MarginalFlow` | Discounted stationary realization of every admissible time-dependent marginal flow and randomized Markov schedule |
 | `DecisionProcess.Finite.HistoryOptimality` | Stationary occupancy and cost equivalence for all randomized full-history policies, and an attained Bellman optimum against them |
 | `Convergence.DecisionProcess.ValueIteration` | Policy-evaluation convergence; geometric value-iteration error and a posteriori bounds |
-| `Convergence.DecisionProcess.PolicyIteration` | Exact policy-iteration value convergence with arbitrary greedy tie-breaking |
+| `Convergence.DecisionProcess.PolicyIteration` | Geometric value convergence and finite attainment of the optimal value by exact policy iteration, including randomized initial policies |
 | `Game.Stochastic.Basic` | General-sum finite Markov games, induced best-response MDPs, stationary best-response existence, and Markov perfection as coupled Bellman equations |
 | `Game.Stochastic.ZeroSum` | Mixed Shapley contraction, a constructed value, and attained stationary randomized minimax strategies |
 | `Convergence.Game.Shapley` | Shapley iteration convergence and residual error bounds |
@@ -38,9 +40,12 @@ stationary randomized policy reproduces its entire discounted occupancy for each
 the deterministic stationary Bellman policy attains the optimum for all initial laws at once.
 
 The Markov-game perfection and zero-sum minimax comparisons currently quantify over stationary
-randomized deviations at every initial state. The measurable infinite-trajectory API records
-states and integrates out actions. A bridge from the finite full-history laws to an infinite
-state-action path measure, and observation policies for partially observable models, remain open.
+randomized deviations at every initial state. The measurable infinite-trajectory API offers
+both state-only laws and laws recording every sampled state-action pair. Its full-history
+policies choose an initial action conditional on the initial state, then each later action
+conditional on the entire sampled past and the newly sampled state. Initial marginals and
+the conditional next-pair and next-state laws are proved. Equality of these measurable laws
+with the finite recursive history laws, and policies for partial observations, remain open.
 
 The finite-horizon control theorem permits an infinite state space, finite nonempty
 state-dependent action types, and time-dependent dynamics and costs. Its policies receive
@@ -95,6 +100,9 @@ on Cesàro averages, without assuming irreducibility, aperiodicity, or convergen
 laws. A common component `K(s,t) ≥ δ ν(t)`, where `ν` is a probability vector and `0 < δ ≤ 1`,
 gives uniqueness and geometric mixing. `l1Distance` is the sum of absolute coordinate differences,
 so it equals **twice** the usual total-variation distance on probability vectors.
+The finite mixture converts exactly to both PMF bind and measure bind. Consequently a finite
+invariant vector converts to an invariant probability measure for the associated mathlib kernel,
+and the two invariance predicates agree.
 
 Under this minorization the Poisson bias is the absolutely convergent centered Green series
 `b(s) = sum_n (K^n f(s) - expectation(π,f))`. It solves `b - K b = f - expectation(π,f)`

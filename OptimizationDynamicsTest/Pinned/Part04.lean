@@ -675,18 +675,28 @@ info: @OptimizationDynamics.FiniteProbability.markovChain_expected_average_error
 #check @OptimizationDynamics.FiniteProbability.markovChain_expected_average_error_le
 
 /--
-info: @OptimizationDynamics.FiniteMDP.bellmanOperator_contracting : ∀ {S : Type u_1} {A : S → Type u_2} [inst : Fintype S]
-  (M : OptimizationDynamics.FiniteMDP S A) [inst_1 : (s : S) → Fintype (A s)] [inst_2 : ∀ (s : S), Nonempty (A s)],
-  ContractingWith M.discount M.bellmanOperator
+info: @OptimizationDynamics.FiniteProbability.toKernel_invariant_iff : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : MeasurableSpace S] [inst_2 : MeasurableSingletonClass S] {p : S → ℝ} {K : S → S → ℝ}
+  (hp : p ∈ OptimizationDynamics.simplex S) (hK : ∀ (s : S), K s ∈ OptimizationDynamics.simplex S),
+  (OptimizationDynamics.FiniteProbability.toKernel hK).Invariant
+      (OptimizationDynamics.FiniteProbability.toPMF hp).toMeasure ↔
+    OptimizationDynamics.FiniteProbability.IsInvariant K p
 -/
 #guard_msgs (whitespace := lax) in
-#check @OptimizationDynamics.FiniteMDP.bellmanOperator_contracting
+#check @OptimizationDynamics.FiniteProbability.toKernel_invariant_iff
 
 /--
-info: @OptimizationDynamics.FiniteMDP.exists_optimal_stationary_policy : ∀ {S : Type u_1} {A : S → Type u_2}
-  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] [∀ (s : S), Nonempty (A s)]
-  (M : OptimizationDynamics.FiniteMDP S A),
-  ∃ π, M.IsOptimalPolicy (OptimizationDynamics.FiniteControlledProcess.purePolicy π)
+info: @OptimizationDynamics.ControlledMarkovProcess.condDistrib_nextState_stateActionTrajectoryMeasure : ∀ {S : Type u_1}
+  {A : Type u_2} [inst : MeasurableSpace S] [inst_1 : MeasurableSpace A]
+  (P : OptimizationDynamics.ControlledMarkovProcess S A) [inst_2 : StandardBorelSpace S] [StandardBorelSpace A]
+  [inst_4 : Nonempty S] [Nonempty A] (π : OptimizationDynamics.ControlledMarkovProcess.StateActionPolicy)
+  [inst_6 : ProbabilityTheory.IsMarkovKernel π.initial]
+  [inst_7 : ∀ (n : ℕ), ProbabilityTheory.IsMarkovKernel (π.continuation n)] (μ : MeasureTheory.Measure S)
+  [inst_8 : MeasureTheory.IsProbabilityMeasure μ] (n : ℕ),
+  ⇑(ProbabilityTheory.condDistrib (fun x ↦ (x (n + 1)).1) (Preorder.frestrictLe n)
+        (P.stateActionTrajectoryMeasure π
+          μ)) =ᵐ[MeasureTheory.Measure.map (Preorder.frestrictLe n) (P.stateActionTrajectoryMeasure π μ)]
+    ⇑(P.stateActionStateTransition n)
 -/
 #guard_msgs (whitespace := lax) in
-#check @OptimizationDynamics.FiniteMDP.exists_optimal_stationary_policy
+#check @OptimizationDynamics.ControlledMarkovProcess.condDistrib_nextState_stateActionTrajectoryMeasure

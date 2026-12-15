@@ -201,6 +201,7 @@ public import OptimizationDynamics.ForMathlib.MeasureTheory.CutoffIntegral
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.Condexp
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.CondexpEval
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.Drift
+public import OptimizationDynamics.ForMathlib.Probability.Kernel.Trajectory
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.WeakContinuity
 public import OptimizationDynamics.ForMathlib.Probability.Martingale.Convergence
 public import OptimizationDynamics.ForMathlib.Probability.Martingale.MartingaleType
@@ -300,6 +301,7 @@ public import OptimizationDynamics.Probability.FiniteControlledProcess
 public import OptimizationDynamics.Probability.FiniteHistory
 public import OptimizationDynamics.Probability.FiniteInvariant
 public import OptimizationDynamics.Probability.FiniteKernel
+public import OptimizationDynamics.Probability.FiniteKernelInvariant
 public import OptimizationDynamics.Probability.FiniteMarkovKernel
 public import OptimizationDynamics.Probability.FinitePoisson
 public import OptimizationDynamics.Probability.FreshSampling
@@ -310,6 +312,7 @@ public import OptimizationDynamics.Probability.MeanSquareContraction
 public import OptimizationDynamics.Probability.OracleNoise
 public import OptimizationDynamics.Probability.ProphetInequality
 public import OptimizationDynamics.Probability.RobbinsSiegmund
+public import OptimizationDynamics.Probability.StateActionProcess
 public import OptimizationDynamics.Prox.Basic
 public import OptimizationDynamics.Prox.Convex
 public import OptimizationDynamics.Prox.Euclidean

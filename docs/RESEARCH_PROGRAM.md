@@ -14,7 +14,7 @@ stated in its evidence. **Partial** identifies a restricted theorem, interface-o
 or a remaining generalization. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 2 Checked, 87 Partial, 546 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 3 Checked, 86 Partial, 546 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -25,9 +25,10 @@ provenance rather than inferring a general literature theorem from a topic name.
 1. Current foundation: existing simplex and minimax → finite/measurable controlled kernels →
    Bellman contractions → constructed policy values and optimal stationary policies →
    discounted occupancies and LP optimum → Markov best-response MDPs and mixed Shapley saddles.
-2. Further probability work: infinite joint state-action trajectory measures, finite/measurable
-   policy equivalence, pathwise ergodicity, martingale and Markovian-sampling bounds. Finite
-   full-history optimality, invariant probabilities, Doeblin mixing and Poisson solvability are proved.
+2. Further probability work: consistency between finite and measurable full-history laws,
+   partial-observation policies, pathwise ergodicity, martingale and Markovian-sampling bounds.
+   Infinite state-action trajectory laws, finite full-history optimality, invariant probabilities,
+   Doeblin mixing and Poisson solvability are proved.
 3. Next learning and existence work: stochastic policy evaluation and Q-learning, simultaneous
    finite Markov-game equilibrium existence, policy-gradient and mirror-descent bridges.
 4. Continuous-time work: controlled ODE/inclusion existence, dynamic programming and HJB,
@@ -98,12 +99,12 @@ its existing local and upstream coverage and select a precise full or restricted
 | ID | Requested entry | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
 | 4.01 | Unified controlled stochastic process interface. | Partial | [ControlledProcess](../OptimizationDynamics/Probability/ControlledProcess.lean): Measurable state-action Markov kernel; observation and controlled SDE interfaces remain open. |
-| 4.02 | Markov chain trajectory measures. | Partial | [ControlledProcess](../OptimizationDynamics/Probability/ControlledProcess.lean): Infinite state trajectories; [FiniteHistory](../OptimizationDynamics/Probability/FiniteHistory.lean): normalized, consistent finite state-action histories. The infinite joint-path bridge remains open. |
+| 4.02 | Markov chain trajectory measures. | Checked | [StateActionProcess](../OptimizationDynamics/Probability/StateActionProcess.lean): General measurable infinite state-action trajectory probabilities via mathlib Ionescu–Tulcea, with prescribed initial marginals; [FiniteHistory](../OptimizationDynamics/Probability/FiniteHistory.lean): normalized, consistent finite histories. |
 | 4.03 | Transition kernel composition. | Checked | [ControlledProcess](../OptimizationDynamics/Probability/ControlledProcess.lean): Reuses mathlib `Kernel.comp`, its associativity, and Markov-kernel instances. |
-| 4.04 | Policy-induced transition kernels. | Partial | [ControlledProcess](../OptimizationDynamics/Probability/ControlledProcess.lean) and [FiniteHistory](../OptimizationDynamics/Probability/FiniteHistory.lean): Stationary, state-history, and finite full state-action history policies. |
-| 4.05 | Conditional transition identities. | Partial | [ControlledProcess](../OptimizationDynamics/Probability/ControlledProcess.lean): `condDistrib_trajectoryMeasure` on standard Borel state spaces. |
+| 4.04 | Policy-induced transition kernels. | Partial | [StateActionProcess](../OptimizationDynamics/Probability/StateActionProcess.lean), [ControlledProcess](../OptimizationDynamics/Probability/ControlledProcess.lean), and [FiniteHistory](../OptimizationDynamics/Probability/FiniteHistory.lean): Stationary, state-history and full sampled state-action history policies. Measurable state-dependent admissibility remains open. |
+| 4.05 | Conditional transition identities. | Partial | [StateActionProcess](../OptimizationDynamics/Probability/StateActionProcess.lean): Constructed conditional next-pair and controlled next-state laws given the full sampled history, on standard Borel spaces. Partial-observation conditioning remains open. |
 | 4.06 | Strong Markov property. | Unassessed | — |
-| 4.07 | Invariant distributions. | Partial | [FiniteInvariant](../OptimizationDynamics/Probability/FiniteInvariant.lean): Every nonempty finite stochastic matrix has an invariant probability, without irreducibility or aperiodicity; positive common minorization gives uniqueness. General state spaces remain open. |
+| 4.07 | Invariant distributions. | Partial | [FiniteInvariant](../OptimizationDynamics/Probability/FiniteInvariant.lean): Every nonempty finite chain has an invariant probability; Doeblin uniqueness. [FiniteKernelInvariant](../OptimizationDynamics/Probability/FiniteKernelInvariant.lean): exact equivalence with mathlib kernel invariance. General state spaces remain open. |
 | 4.08 | Irreducibility and aperiodicity. | Unassessed | — |
 | 4.09 | Ergodic theorems for Markov chains. | Partial | [Ergodic](../OptimizationDynamics/Convergence/MarkovChain/Ergodic.lean): Expected empirical-average convergence and O(1/N) bias from a Poisson solution. Pathwise ergodic theorems remain open. |
 | 4.10 | Total variation mixing bounds. | Partial | [Mixing](../OptimizationDynamics/Convergence/MarkovChain/Mixing.lean): Finite Doeblin geometric mixing and convergence; l1Distance is twice total variation. Other mixing conditions and general spaces remain open. |
@@ -395,9 +396,9 @@ its existing local and upstream coverage and select a precise full or restricted
 | 14.03 | State-dependent action sets. | Partial | [FiniteControlledProcess](../OptimizationDynamics/Probability/FiniteControlledProcess.lean): Finite MDP admissible actions are dependent types `A s`. |
 | 14.04 | Transition and reward kernels. | Partial | [Basic](../OptimizationDynamics/DecisionProcess/Finite/Basic.lean): Probability transition rows and scalar expected costs; no reward-distribution kernel. |
 | 14.05 | Randomized policies. | Partial | [FiniteControlledProcess](../OptimizationDynamics/Probability/FiniteControlledProcess.lean) and [FiniteHistory](../OptimizationDynamics/Probability/FiniteHistory.lean): Stationary and full-history randomized finite policies; measurable state-history kernels. |
-| 14.06 | History-dependent policies. | Partial | [FiniteHistory](../OptimizationDynamics/Probability/FiniteHistory.lean): Full sampled state-action histories, constructed normalized laws and consistency. Measurable joint-path and partial-observation interfaces remain open. |
+| 14.06 | History-dependent policies. | Partial | [FiniteHistory](../OptimizationDynamics/Probability/FiniteHistory.lean) and [StateActionProcess](../OptimizationDynamics/Probability/StateActionProcess.lean): Finite and measurable full sampled state-action history policies with constructed probability laws. Partial observations remain open. |
 | 14.07 | Stationary Markov policies. | Partial | [FiniteControlledProcess](../OptimizationDynamics/Probability/FiniteControlledProcess.lean): Randomized policies and deterministic-policy embedding. |
-| 14.08 | Policy-induced trajectory measures. | Partial | [ControlledProcess](../OptimizationDynamics/Probability/ControlledProcess.lean): Measurable state trajectories constructed by mathlib Ionescu–Tulcea. |
+| 14.08 | Policy-induced trajectory measures. | Partial | [StateActionProcess](../OptimizationDynamics/Probability/StateActionProcess.lean): Measurable full state-action trajectories by mathlib Ionescu–Tulcea, with initial and conditional laws. Equality with finite recursive laws remains open. |
 | 14.09 | Discounted return. | Partial | [HistoryOptimality](../OptimizationDynamics/DecisionProcess/Finite/HistoryOptimality.lean): Summable expected discounted return from full-history marginal laws, equal to a stationary policy value. General measurable costs remain open. |
 | 14.10 | Finite-horizon return. | Partial | [FiniteHorizon](../OptimizationDynamics/OptimalControl/FiniteHorizon.lean): Discrete deterministic running plus terminal cost. |
 | 14.11 | Average reward. | Unassessed | — |
@@ -411,7 +412,7 @@ its existing local and upstream coverage and select a precise full or restricted
 | 14.19 | Optimal stationary policy existence. | Partial | [HistoryOptimality](../OptimizationDynamics/DecisionProcess/Finite/HistoryOptimality.lean): One deterministic stationary policy attains the finite discounted optimum against every randomized full-history policy, for all initial laws. Average-cost and general measurable versions remain open. |
 | 14.20 | Sufficiency of Markov policies. | Partial | [HistoryOptimality](../OptimizationDynamics/DecisionProcess/Finite/HistoryOptimality.lean): Every finite discounted full-history policy has a stationary randomized policy with identical occupancy and cost for each initial law. General measurable and undiscounted cases remain open. |
 | 14.21 | Value iteration convergence. | Partial | [ValueIteration](../OptimizationDynamics/Convergence/DecisionProcess/ValueIteration.lean): Geometric finite discounted convergence and residual error bounds. |
-| 14.22 | Policy iteration convergence. | Partial | [PolicyIteration](../OptimizationDynamics/Convergence/DecisionProcess/PolicyIteration.lean): Exact-evaluation policy values converge; no finite termination or policy-uniqueness claim. |
+| 14.22 | Policy iteration convergence. | Partial | [PolicyIteration](../OptimizationDynamics/Convergence/DecisionProcess/PolicyIteration.lean): Exact-evaluation policy values converge geometrically and attain the optimum after finitely many improvements, even from a randomized initial policy. No explicit iteration bound or optimal-policy uniqueness is asserted. |
 | 14.23 | Modified policy iteration. | Unassessed | — |
 | 14.24 | Performance difference lemma. | Partial | [Occupancy](../OptimizationDynamics/DecisionProcess/Finite/Occupancy.lean): Stationary randomized finite policies with unnormalized discounted occupancies. |
 | 14.25 | Discounted occupancy measures. | Partial | [MarginalFlow](../OptimizationDynamics/DecisionProcess/Finite/MarginalFlow.lean): Summable discounted state-action occupations for arbitrary admissible marginal flows, including constructed full-history laws. |

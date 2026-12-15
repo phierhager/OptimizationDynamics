@@ -22,6 +22,7 @@
 "OptimizationDynamics.FiniteMDP.valueIteration_error_le_residual" = "A posteriori value-iteration residual bound"
 "OptimizationDynamics.FiniteMDP.policyIteration_one_step_error_le" = "One-step optimal-value error contraction for exact policy improvement"
 "OptimizationDynamics.FiniteMDP.policyIteration_last_iterate_convergence" = "Exact discounted policy-iteration value convergence"
+"OptimizationDynamics.FiniteMDP.policyIteration_finite_optimality" = "Finite attainment of the optimal value by exact discounted policy iteration"
 "OptimizationDynamics.FiniteMDP.performance_difference" = "Discounted occupancy performance-difference identity in cost form"
 "OptimizationDynamics.FiniteMDP.occupancy_linear_program" = "Attained discounted occupancy linear-program optimum"
 "OptimizationDynamics.Game.abs_matrixValue_sub_le" = "Supremum-norm nonexpansiveness of finite mixed minimax values"

@@ -5,6 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 import OptimizationDynamics.Convergence.MarkovChain.Mixing
 import OptimizationDynamics.Convergence.MarkovChain.Ergodic
+import OptimizationDynamics.Probability.FiniteKernelInvariant
 import Mathlib.Tactic.NormNum
 
 /-! Independent finite-chain checks: periodic invariance, a sharp mixing factor, and an
@@ -39,6 +40,9 @@ private theorem lazy_invariant : IsInvariant lazy half := by
   refine ⟨half_mem, ?_⟩
   funext t
   cases t <;> norm_num [mix, lazy, half]
+
+example : (toKernel lazy_mem).Invariant (toPMF half_mem).toMeasure :=
+  (toKernel_invariant_iff half_mem lazy_mem).2 lazy_invariant
 
 private theorem lazy_minor (s t : Bool) : (1 / 2 : ℝ) * half t ≤ lazy s t := by
   cases s <;> cases t <;> norm_num [half, lazy]

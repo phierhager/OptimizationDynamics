@@ -18,6 +18,23 @@ Do not edit by hand. Each block fails the test build if the statement of a headl
 set_option linter.style.longLine false
 
 /--
+info: @OptimizationDynamics.FiniteMDP.bellmanOperator_contracting : ∀ {S : Type u_1} {A : S → Type u_2} [inst : Fintype S]
+  (M : OptimizationDynamics.FiniteMDP S A) [inst_1 : (s : S) → Fintype (A s)] [inst_2 : ∀ (s : S), Nonempty (A s)],
+  ContractingWith M.discount M.bellmanOperator
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMDP.bellmanOperator_contracting
+
+/--
+info: @OptimizationDynamics.FiniteMDP.exists_optimal_stationary_policy : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] [∀ (s : S), Nonempty (A s)]
+  (M : OptimizationDynamics.FiniteMDP S A),
+  ∃ π, M.IsOptimalPolicy (OptimizationDynamics.FiniteControlledProcess.purePolicy π)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMDP.exists_optimal_stationary_policy
+
+/--
 info: @OptimizationDynamics.FiniteMDP.valueIteration_error_le : ∀ {S : Type u_1} {A : S → Type u_2} [inst : Fintype S]
   [inst_1 : (s : S) → Fintype (A s)] (M : OptimizationDynamics.FiniteMDP S A) [inst_2 : ∀ (s : S), Nonempty (A s)]
   (v : S → ℝ) (n : ℕ), ‖M.bellmanOperator^[n] v - M.optimalValue‖ ≤ ↑M.discount ^ n * ‖v - M.optimalValue‖
@@ -51,6 +68,15 @@ info: @OptimizationDynamics.FiniteMDP.policyIteration_last_iterate_convergence :
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.FiniteMDP.policyIteration_last_iterate_convergence
+
+/--
+info: @OptimizationDynamics.FiniteMDP.policyIteration_finite_optimality : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] [inst_2 : ∀ (s : S), Nonempty (A s)]
+  (M : OptimizationDynamics.FiniteMDP S A) (π : OptimizationDynamics.StationaryPolicy S A),
+  ∃ N, ∀ n ≥ N, M.policyValue (M.policyIteration π n) = M.optimalValue
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMDP.policyIteration_finite_optimality
 
 /--
 info: @OptimizationDynamics.FiniteMDP.performance_difference : ∀ {S : Type u_1} {A : S → Type u_2} [inst : Fintype S]

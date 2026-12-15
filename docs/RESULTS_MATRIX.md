@@ -7,7 +7,7 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 143 classified results.
+Summary: 144 classified results.
 
 ## Overview
 
@@ -68,6 +68,7 @@ Summary: 143 classified results.
 - **valueIteration**, lastIterate, successive-iterate residual / (1 - discount): `OptimizationDynamics.FiniteMDP.valueIteration_error_le_residual` (folklore)
 - **valueIteration**, lastIterate, geometric with factor discount: `OptimizationDynamics.FiniteMDP.valueIteration_last_iterate_convergence` ([puterman1994], Chapter 6, value iteration)
 - **policyEvaluation**, lastIterate: `OptimizationDynamics.FiniteMDP.policyEvaluation_last_iterate_convergence` ([puterman1994], Chapter 6, policy evaluation)
+- **policyIteration**, lastIterate, finite attainment of the optimal value: `OptimizationDynamics.FiniteMDP.policyIteration_finite_optimality` ([puterman1994], Chapter 6, finite policy iteration)
 - **policyIteration**, lastIterate, geometric with factor discount: `OptimizationDynamics.FiniteMDP.policyIteration_last_iterate_convergence` ([puterman1994], Chapter 6, policy iteration)
 - **policyIteration**, lastIterate, one-step contraction by discount: `OptimizationDynamics.FiniteMDP.policyIteration_one_step_error_le` (folklore)
 

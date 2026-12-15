@@ -7,6 +7,7 @@ import OptimizationDynamics.DecisionProcess.Finite.Occupancy
 import OptimizationDynamics.DecisionProcess.Finite.HistoryOptimality
 import OptimizationDynamics.Game.Stochastic.ZeroSum
 import OptimizationDynamics.Probability.FiniteKernel
+import OptimizationDynamics.Probability.StateActionProcess
 import OptimizationDynamics.OptimalControl.FiniteHorizon
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
@@ -162,6 +163,27 @@ example : (twoState.policyOfOccupancy zeroRowOccupancy_feasible true).1 true = 1
 example : twoState.occupancy (twoState.policyOfOccupancy zeroRowOccupancy_feasible) initial =
     zeroRowOccupancy :=
   twoState.occupancy_policyOfOccupancy initial_mem zeroRowOccupancy_feasible
+
+private noncomputable def pairPolicy :
+    ControlledMarkovProcess.StateActionPolicy (S := Bool) (A := Bool) where
+  initial := ProbabilityTheory.Kernel.deterministic (fun _ ↦ true) measurable_const
+  continuation _ := ProbabilityTheory.Kernel.deterministic (fun _ ↦ false) measurable_const
+
+private instance : ProbabilityTheory.IsMarkovKernel pairPolicy.initial := by
+  dsimp [pairPolicy]
+  infer_instance
+
+private instance (n : ℕ) : ProbabilityTheory.IsMarkovKernel (pairPolicy.continuation n) := by
+  dsimp [pairPolicy]
+  infer_instance
+
+example :
+    (twoState.toFiniteControlledProcess.toControlledMarkovProcess.stateActionTrajectoryMeasure
+      pairPolicy (MeasureTheory.Measure.dirac false)).map (fun x ↦ x 0) =
+        MeasureTheory.Measure.dirac (false, true) := by
+  rw [ControlledMarkovProcess.stateActionTrajectoryMeasure_map_zero]
+  simp [ControlledMarkovProcess.initialStateActionLaw, pairPolicy,
+    MeasureTheory.Measure.compProd_deterministic]
 
 private theorem pennies_half_left (q : Bool → ℝ) : Game.matrixPayoff pennies half q = 0 := by
   simp [Game.matrixPayoff, FiniteProbability.expectation, pennies, half]

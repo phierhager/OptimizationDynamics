@@ -79,7 +79,7 @@ private theorem measureReal_pos_iff {s : Set Ω} : 0 < μ.real s ↔ 0 < μ s :=
   rw [Measure.real, ENNReal.toReal_pos_iff]
   exact ⟨fun h => h.1, fun h => ⟨h, measure_lt_top μ s⟩⟩
 
-/-- IsAtomlessity in terms of real-valued measures. -/
+/-- Intrinsic atomlessness in terms of real-valued measures. -/
 private theorem IsAtomless.real (hμ : IsAtomless μ) {s : Set Ω} (hs : MeasurableSet s)
     (h : 0 < μ.real s) :
     ∃ t ⊆ s, MeasurableSet t ∧ 0 < μ.real t ∧ μ.real t < μ.real s := by

@@ -346,3 +346,79 @@ info: @MeasureTheory.isAtomless_of_nullSingletonClass : ∀ {Ω : Type u_1} [ins
 -/
 #guard_msgs (whitespace := lax) in
 #check @MeasureTheory.isAtomless_of_nullSingletonClass
+
+/--
+info: @MeasureTheory.exists_subset_measureReal_eq_smul : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {η : Type u_2}
+  {μ : η → MeasureTheory.Measure Ω} [∀ (i : η), MeasureTheory.IsFiniteMeasure (μ i)] [Finite η],
+  (∀ (i : η), MeasureTheory.IsAtomless (μ i)) →
+    ∀ {A : Set Ω},
+      MeasurableSet A → ∀ {t : ℝ}, 0 ≤ t → t ≤ 1 → ∃ B ⊆ A, MeasurableSet B ∧ ∀ (i : η), (μ i).real B = t * (μ i).real A
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.exists_subset_measureReal_eq_smul
+
+/--
+info: @MeasureTheory.convex_range_measureReal : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {η : Type u_2}
+  {μ : η → MeasureTheory.Measure Ω} [∀ (i : η), MeasureTheory.IsFiniteMeasure (μ i)] [Finite η],
+  (∀ (i : η), MeasureTheory.IsAtomless (μ i)) → Convex ℝ {v | ∃ B, MeasurableSet B ∧ v = fun i ↦ (μ i).real B}
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.convex_range_measureReal
+
+/--
+info: @MeasureTheory.exists_subset_setIntegral_eq_smul_of_finite : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure μ] {ι : Type u_2} [Finite ι],
+  MeasureTheory.IsAtomless μ →
+    ∀ {f : ι → Ω → ℝ},
+      (∀ (i : ι), MeasureTheory.Integrable (f i) μ) →
+        ∀ {A : Set Ω},
+          MeasurableSet A →
+            ∀ {t : ℝ},
+              0 ≤ t →
+                t ≤ 1 → ∃ B ⊆ A, MeasurableSet B ∧ ∀ (i : ι), ∫ (ω : Ω) in B, f i ω ∂μ = t • ∫ (ω : Ω) in A, f i ω ∂μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.exists_subset_setIntegral_eq_smul_of_finite
+
+/--
+info: @MeasureTheory.exists_subset_setIntegral_eq_smul : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure μ] {E : Type u_2} [inst_2 : NormedAddCommGroup E]
+  [inst_3 : NormedSpace ℝ E] [FiniteDimensional ℝ E],
+  MeasureTheory.IsAtomless μ →
+    ∀ {f : Ω → E},
+      MeasureTheory.Integrable f μ →
+        ∀ {A : Set Ω},
+          MeasurableSet A →
+            ∀ {t : ℝ}, 0 ≤ t → t ≤ 1 → ∃ B ⊆ A, MeasurableSet B ∧ ∫ (ω : Ω) in B, f ω ∂μ = t • ∫ (ω : Ω) in A, f ω ∂μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.exists_subset_setIntegral_eq_smul
+
+/--
+info: @MeasureTheory.convex_range_setIntegral : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsFiniteMeasure μ] {E : Type u_2} [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E],
+  MeasureTheory.IsAtomless μ →
+    ∀ {f : Ω → E}, MeasureTheory.Integrable f μ → Convex ℝ {y | ∃ S, MeasurableSet S ∧ ∫ (ω : Ω) in S, f ω ∂μ = y}
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.convex_range_setIntegral
+
+/--
+info: @OptimizationDynamics.Correspondence.convex_aumannIntegral_of_isAtomless : ∀ {Ω : Type u_1} {E : Type u_2}
+  [inst : MeasurableSpace Ω] [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure μ] {M : Ω → Set E},
+  MeasureTheory.IsAtomless μ → Convex ℝ (OptimizationDynamics.Correspondence.aumannIntegral μ M)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Correspondence.convex_aumannIntegral_of_isAtomless
+
+/--
+info: @OptimizationDynamics.Correspondence.aumannIntegral_const_finite_of_isAtomless : ∀ {Ω : Type u_1} {E : Type u_2}
+  [inst : MeasurableSpace Ω] [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ],
+  MeasureTheory.IsAtomless μ →
+    ∀ {K : Set E}, K.Finite → (OptimizationDynamics.Correspondence.aumannIntegral μ fun x ↦ K) = (convexHull ℝ) K
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Correspondence.aumannIntegral_const_finite_of_isAtomless

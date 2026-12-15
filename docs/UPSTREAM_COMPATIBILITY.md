@@ -258,5 +258,28 @@ The local interface uses one intrinsic `MeasureTheory.IsAtomless` class. Null si
 and restriction results, and the outer-regular Lindelof-space bridge, are local extensions.
 Lebesgue atomlessness follows from the bridge and existing regularity; no atomlessness
 axiom or supplied exact-mass selector is introduced. Neither econlib nor a newer mathlib is
-added as a dependency. The separately inspected econlib Lyapunov module and the PaperLib
-Lindenstrauss partitioning proof are not imported or counted as proved by this milestone.
+added as a dependency.
+
+## Lyapunov vector splitting and nonatomic Aumann convexity
+
+The [econlib Lyapunov module](https://github.com/geometrikz/econlib/blob/6d02511a60620f08e4a9e0c7ecd5ce96f3be3313/EconLean/Foundations/Measure/Lyapunov.lean)
+at the same exact revision was read in full (374 lines). Its finite rounding argument and
+limit construction prove simultaneous proportional splitting of finite families of finite
+nonnegative atomless measures and convexity of their range. The local port reuses the shared
+`IsAtomless` and Sierpinski interfaces, keeps rounding auxiliaries private, states the range
+directly, and uses the pinned measure-specific finite-sum API. Public theorems require only
+`Finite` index types; an enumeration is chosen inside the proof. The source's stated
+limitations are preserved: this argument does not establish range compactness or general
+measurable-weight purification.
+
+Signed-integrand splitting through positive/negative density measures, extension to arbitrary
+finite-dimensional real normed targets through continuous linear coordinates, and convexity
+of the signed integral range are local extensions. Gluing two actual selections then proves
+nonatomic convexity of the existing raw Aumann integral for arbitrary fibers. A finite
+constant-fiber formula uses existing convex-hull and integral bounds. No new integral,
+correspondence, or atomlessness definition is introduced.
+
+The separately inspected PaperLib Lindenstrauss proof uses newer `L¹` dual-representation
+interfaces and a larger measurable-projection dependency. It is not imported or counted as
+proved here; the selected finite rounding proof avoids those dependencies on the pinned
+v4.34.1. All local results and auxiliaries are included in the standard-axiom audit.

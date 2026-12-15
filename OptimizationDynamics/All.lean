@@ -211,8 +211,10 @@ public import OptimizationDynamics.ForMathlib.MeasureTheory.CutoffIntegral
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.Aumann
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.AumannCompact
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.AumannCompactL1
+public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.AumannLyapunov
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.AumannMaximum
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.IntegrableSelections
+public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.Lyapunov
 public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.Castaing
 public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.CompactCorrespondence
 public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.Graph
@@ -221,6 +223,7 @@ public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.Meas
 public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.Selection
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Measure.Atomless
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Measure.AtomlessRegular
+public import OptimizationDynamics.ForMathlib.MeasureTheory.Measure.Lyapunov
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.Condexp
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.CondexpEval
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.Drift

@@ -113,9 +113,38 @@ open neighborhoods gives a positive proper subset. This supplies an actual insta
 Lebesgue measure on the real line, including its finite interval restrictions. Null
 singletons are not used as a sufficient condition on an arbitrary measurable space.
 
-These are splitting foundations for Lyapunov's theorem. Simultaneous vector-integral
-partitioning, nonatomic convexity of nonconvex-valued raw Aumann integrals, and convex-hull
-purification are not yet proved by these modules.
+## Lyapunov splitting and nonatomic integration
+
+[Measure Lyapunov](../OptimizationDynamics/ForMathlib/MeasureTheory/Measure/Lyapunov.lean)
+constructs a simultaneous proportional split for any finite family of finite intrinsically
+atomless measures. Given a measurable `A` and `0 ≤ t ≤ 1`, it produces a measurable `B ⊆ A`
+with `μᵢ.real B = t * μᵢ.real A` for every component. The family need only have a `Finite`
+instance; neither an enumeration nor a nonempty index type is supplied. The vector of
+measurable-set masses has a convex range. A finite rounding argument eliminates fractional
+pieces until at most the number of components remain; repeated small-mass refinement and
+continuity of measures give an exact limit set. Compactness of this range is not proved here.
+
+[Integral Lyapunov](../OptimizationDynamics/ForMathlib/MeasureTheory/Integral/Lyapunov.lean)
+extends this result to finitely many signed integrable real functions. Their positive and
+negative parts define finite absolutely continuous atomless measures. Finite-dimensional
+continuous linear coordinates then give a simultaneous proportional split for any Bochner
+integrable map into any finite-dimensional real normed target. This target need not be
+Hilbert, and the integrand may be unbounded and change sign. Its measurable-set integral
+range is convex. These results use a finite source measure and a constant proportion `t`;
+general measurable-weight partitioning is not claimed.
+
+[Aumann Lyapunov](../OptimizationDynamics/ForMathlib/MeasureTheory/Integral/AumannLyapunov.lean)
+proves Richter–Aumann convexity of the raw Aumann integral over a finite intrinsically
+atomless measure in any finite-dimensional real normed target. The fibers may be nonconvex,
+nonclosed, empty, or nonmeasurable, and no scalar envelope or selection is assumed.
+For two actual integrable selections, a Lyapunov split of their difference constructs the
+measurable event on which they are glued to attain the requested convex combination.
+
+For an atomless probability measure, a finite constant fiber `K` has raw integral exactly
+`convexHull ℝ K`. Every hull point is an actual selection integral. This finite constant-set
+result does not assert convex-hull invariance for general moving fibers. Measurable-weight
+partitions, moving-fiber purification, and closedness for general nonconvex compact-valued
+correspondences remain to be formalized.
 
 ## Attained linear interchange
 
@@ -171,6 +200,13 @@ intermediate Lebesgue mass inside the unit interval and finite small-mass partit
 exact union and disjointness. Finite integrable density changes of this measure may vanish
 on positive-measure regions and still admit all intermediate masses. A Dirac measure has
 no measurable set of mass one half and is proved not intrinsically atomless.
+
+[Lyapunov tests](../OptimizationDynamicsTest/Lyapunov.lean) construct one splitting event for
+two overlapping interval measures, handle an empty component family, and split an unbounded
+signed integrand in the real product space with its supremum norm. On the nonatomic unit
+interval, fibers `{-1,1}` have the full raw interval integral `[-1,1]`, and three planar
+choices attain their barycenter. Under a Dirac measure, the two-point raw integral remains
+two-point and excludes zero.
 
 Selected basic arguments are adapted from the Apache-2.0 TauCeti selection-expectation file
 at `414a5ac22febf8b4613e50bf57ea1d1e7caa7175`; the local files preserve the original notices,

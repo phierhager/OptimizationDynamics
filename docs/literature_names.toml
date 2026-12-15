@@ -2,6 +2,13 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"MeasureTheory.exists_subset_measureReal_eq_smul" = "Lyapunov simultaneous proportional splitting of finite atomless measure families"
+"MeasureTheory.convex_range_measureReal" = "Convex range of a finite family of finite atomless measures"
+"MeasureTheory.exists_subset_setIntegral_eq_smul_of_finite" = "Simultaneous proportional splitting of finitely many signed integrals"
+"MeasureTheory.exists_subset_setIntegral_eq_smul" = "Lyapunov proportional splitting of signed finite-dimensional Bochner integrals"
+"MeasureTheory.convex_range_setIntegral" = "Convex range of a finite-dimensional signed Bochner integral"
+"OptimizationDynamics.Correspondence.convex_aumannIntegral_of_isAtomless" = "Richter–Aumann convexity of raw integrals with arbitrary finite-dimensional fibers"
+"OptimizationDynamics.Correspondence.aumannIntegral_const_finite_of_isAtomless" = "Exact convex-hull integral of finite constant fibers on atomless probability spaces"
 "MeasureTheory.exists_subset_measureReal_eq" = "Sierpinski exact intermediate masses for finite intrinsically atomless measures"
 "MeasureTheory.exists_partition_measureReal_le" = "Finite measurable partitions of atomless measures into small pieces"
 "MeasureTheory.IsAtomless.sum" = "Intrinsic atomlessness of finite sums of finite atomless measures"

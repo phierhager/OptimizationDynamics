@@ -1,4 +1,4 @@
-# Regular and limiting subgradients and variational normals
+# Subgradients and variational tangent and normal geometry
 
 [VariationalGeometry](../OptimizationDynamics/ForMathlib/Analysis/Calculus/VariationalGeometry.lean)
 works in `OptimizationDynamics.VariationalAnalysis`. Regular normals and regular subgradients
@@ -35,6 +35,69 @@ cones with the existing `OptimizationDynamics.normalCone S x` at feasible convex
 The existing cone is a global polar defined even outside `S`, so the bridge retains
 feasibility explicitly. The existing Hilbert normal-cone operator and its projection
 resolvent therefore remain the canonical convex interfaces.
+
+## Contingent and Clarke tangent cones
+
+[TangentCone](../OptimizationDynamics/ForMathlib/Analysis/Calculus/TangentCone.lean) develops
+mathlib's existing `tangentConeAt ℝ≥0 S x`, also abbreviated upstream as `posTangentConeAt`.
+No second contingent-cone definition is introduced. The port proves closedness, nonnegative
+scaling, translation invariance, positive-step sequential characterizations, the exact binary
+union rule, intersection and product inclusions, and continuous linear transport. Interval
+and finite-box directions have exactly the expected active-boundary signs, including empty
+coordinate types. For a convex set at a feasible point, the cone is the closure of the
+nonnegative feasible chords; continuous linear images retain the necessary closure. A closed
+subspace meeting the interior of the convex set satisfies the qualified intersection rule.
+
+[ClarkeGeometry](../OptimizationDynamics/ForMathlib/Analysis/Calculus/ClarkeGeometry.lean)
+defines `distClarkeTangentCone S x` by closure membership and
+
+```text
+clarkeDirDeriv (fun y ↦ Metric.infDist y S) x v = 0.
+```
+
+The closure guard is essential because mathlib defines `Metric.infDist x ∅ = 0`.
+The cone is empty outside the closure, closed, convex, and closed under nonnegative scaling.
+A vanishing positive-time distance ratio constructs actual nearby points in `S` and hence
+membership in the existing contingent cone. Clarke tangent directions satisfy that ratio
+condition. The inclusion into the contingent cone can be strict: a dyadic set at zero has
+contingent direction `1`, while its gaps exclude that Clarke direction. On convex sets at
+feasible points the Clarke and contingent cones agree. A tangent descent direction on a
+convex set also supplies one feasible chord that remains a descent direction at nearby
+feasible points.
+
+`dualClarkeNormalCone S x` requires `x ∈ closure S` and pairs nonpositively with every
+Clarke tangent direction. Its values are convex and weak-star closed, using the existing
+weak dual and direct pairing inequalities. Every regular normal is a Clarke normal.
+At feasible convex points it satisfies the global supporting inequality; the higher-layer
+[VI bridge](../OptimizationDynamics/VI/VariationalNormals.lean) identifies it with the
+existing normal cone. Thus all three normal constructions agree there, with feasibility
+retained explicitly. No weak-star limiting normal identification is asserted.
+
+For any locally Lipschitz real objective and constrained local minimum at `x ∈ S`, exact
+distance penalization and the actual Clarke sum decomposition construct `ξ ∈ clarkeSubdiff f x`
+and `η ∈ dualClarkeNormalCone S x` with `ξ + η = 0`. Closedness, completeness, finite
+dimension, and a supplied stationarity witness are unnecessary. Strictly inactive continuous
+inequalities may be dropped locally from the Clarke normal constraint.
+
+[ClarkeConstraints](../OptimizationDynamics/ForMathlib/Analysis/Calculus/ClarkeConstraints.lean)
+proves the Hiriart-Urruty normal-intersection inclusion for a locally Lipschitz inequality
+`G ≤ 0` under a strict Clarke tangent descent direction for `G` in the base set. Its weak-star
+closed-sum proof bounds multipliers locally using that direction; it does not assume the
+normal sum is closed. Evaluation separation and direct bipolar inequalities use existing
+weak-dual machinery. The base set may be nonconvex or nonclosed.
+
+Combining this rule with constrained Fermat constructs actual objective and constraint
+gradients, a base-set normal, and a nonnegative multiplier with complementarity `r * G x = 0`
+and stationarity `ξ + ν + r • η = 0`. Strict descent is required only when `G x = 0`.
+[Constraint regressions](../OptimizationDynamicsTest/ClarkeConstraints.lean) force the active
+linear multiplier to equal one and the strictly inactive constant multiplier to equal zero.
+The smooth constraint `G x = x²` at zero has no Slater direction, and its actual normal
+violates the unqualified intersection inclusion.
+
+[Tangent regressions](../OptimizationDynamicsTest/TangentGeometry.lean) check finite-box
+signs and interiors, qualified diagonal intersection, an empty coordinate type, outward
+normal signs, empty-set and exterior-point guards, strict Clarke/contingent inclusion,
+and a nonsmooth boundary minimum whose constructed gradient and normal are both nonzero.
 
 ## Extended-real regular subgradients
 

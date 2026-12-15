@@ -170,3 +170,14 @@ seminormed spaces, and force the inactive weight of a three-branch maximum to va
 At the real norm cusp, the joint directional derivative is upper semicontinuous and
 fails continuity; its weak-star gradient is upper hemicontinuous and fails lower
 hemicontinuity.
+
+## Constrained stationarity and geometric normals
+
+[ClarkeGeometry](../OptimizationDynamics/ForMathlib/Analysis/Calculus/ClarkeGeometry.lean)
+uses the same directional derivative for a guarded distance tangent and its dual normal.
+It connects to the existing contingent cone and convex normal, and constructs actual
+gradient and normal witnesses at a locally Lipschitz constrained minimum through exact
+distance penalization. The Slater-qualified intersection rule then constructs KKT gradients,
+base-set normals, and nonnegative complementary multipliers, with strict descent required
+only for an active inequality. See the [variational-geometry guide](VARIATIONAL_GEOMETRY.md) for
+the closure guard, convex agreement, and strict nonconvex tangent distinction.

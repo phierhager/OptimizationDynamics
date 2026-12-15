@@ -384,3 +384,65 @@ info: @OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzAt.upperHemico
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzAt.upperHemicontinuousAt_weakDual_clarkeSubdiff
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.mem_posTangentConeAt_iff_exists_seq_pos : ∀ {E : Type u_1}
+  [inst : SeminormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {S : Set E} {x v : E},
+  v ∈ posTangentConeAt S x ↔
+    ∃ h w,
+      (∀ (n : ℕ), 0 < h n) ∧
+        Filter.Tendsto h Filter.atTop (nhds 0) ∧ Filter.Tendsto w Filter.atTop (nhds v) ∧ ∀ (n : ℕ), x + h n • w n ∈ S
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.mem_posTangentConeAt_iff_exists_seq_pos
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.posTangentConeAt_union : ∀ {E : Type u_1} [inst : AddCommGroup E]
+  [inst_1 : Module ℝ E] [inst_2 : TopologicalSpace E] (A B : Set E) (x : E),
+  posTangentConeAt (A ∪ B) x = posTangentConeAt A x ∪ posTangentConeAt B x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.posTangentConeAt_union
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.posTangentConeAt_preimage_continuousLinearEquiv : ∀ {E : Type u_1}
+  {F : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E] [inst_2 : TopologicalSpace E] [inst_3 : AddCommGroup F]
+  [inst_4 : Module ℝ F] [inst_5 : TopologicalSpace F] (e : E ≃L[ℝ] F) (S : Set F) (x : E),
+  posTangentConeAt (⇑e ⁻¹' S) x = ⇑e ⁻¹' posTangentConeAt S (e x)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.posTangentConeAt_preimage_continuousLinearEquiv
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.mem_posTangentConeAt_Icc_iff : ∀ {a b x v : ℝ},
+  x ∈ Set.Icc a b → (v ∈ posTangentConeAt (Set.Icc a b) x ↔ (x = a → 0 ≤ v) ∧ (x = b → v ≤ 0))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.mem_posTangentConeAt_Icc_iff
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.posTangentConeAt_pi_Icc : ∀ {ι : Type u_1} [Finite ι] {a b x : ι → ℝ},
+  (x ∈ Set.univ.pi fun i ↦ Set.Icc (a i) (b i)) →
+    posTangentConeAt (Set.univ.pi fun i ↦ Set.Icc (a i) (b i)) x =
+      Set.univ.pi fun i ↦ posTangentConeAt (Set.Icc (a i) (b i)) (x i)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.posTangentConeAt_pi_Icc
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.posTangentConeAt_eq_closure_cone_of_convex : ∀ {E : Type u_1}
+  [inst : AddCommGroup E] [inst_1 : Module ℝ E] [inst_2 : TopologicalSpace E] [ContinuousSMul ℝ E] {S : Set E},
+  Convex ℝ S → ∀ {x : E}, x ∈ S → posTangentConeAt S x = closure {v | ∃ t, 0 ≤ t ∧ ∃ y ∈ S, v = t • (y - x)}
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.posTangentConeAt_eq_closure_cone_of_convex
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.posTangentConeAt_image_linear_of_convex : ∀ {E : Type u_1} {F : Type u_2}
+  [inst : AddCommGroup E] [inst_1 : Module ℝ E] [inst_2 : TopologicalSpace E] [ContinuousSMul ℝ E]
+  [inst_4 : AddCommGroup F] [inst_5 : Module ℝ F] [inst_6 : TopologicalSpace F] [ContinuousSMul ℝ F] {S : Set E},
+  Convex ℝ S →
+    ∀ {x : E}, x ∈ S → ∀ (L : E →L[ℝ] F), posTangentConeAt (⇑L '' S) (L x) = closure (⇑L '' posTangentConeAt S x)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.posTangentConeAt_image_linear_of_convex

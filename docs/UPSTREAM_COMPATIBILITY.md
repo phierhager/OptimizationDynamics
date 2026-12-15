@@ -448,13 +448,13 @@ The [Banach Clarke module](https://github.com/google-deepmind/formal-papers/blob
 (1147 lines) were read in full at the same exact Apache-2.0 revision. The selected port
 retains source notices and compiles on unchanged Lean/mathlib v4.34.1.
 
-Only joint directional upper semicontinuity, local Lipschitz combinators, sum and finite-sum
+The initial selection includes joint directional upper semicontinuity, local Lipschitz combinators, sum and finite-sum
 decompositions, finite-maximum active weights, and evaluation separation are selected.
 The shared Clarke primitives and existing weak-dual compactness are reused. Strict
 separation is stated directly on mathlib's `WeakDual`, using its weak representation theorem;
 no weak-star closure or conic-hull definitions are copied. The compact finite weight set
-is identified with the image of the existing abstract standard simplex. No tangent/normal,
-Minkowski–Weyl, Farkas, or newer project dependency is imported.
+is identified with the image of the existing abstract standard simplex. That selection introduces no tangent/normal definitions; the subsequent guarded geometry
+port below reuses it. No Minkowski–Weyl, Farkas, or newer project dependency is imported.
 
 A local extension proves upper hemicontinuity from a closed graph and a common local compact
 bound, using a compact tube on arbitrary topological spaces. The earlier weak-star Clarke
@@ -462,3 +462,33 @@ graph and an actual local dual ball then give weak-star upper hemicontinuity und
 Lipschitz continuity, without reflexivity, finite dimension, completeness, or sequential
 compactness assumptions. Regressions check strict sum inclusion, constructed attaining
 gradients, inactive weights, and failure of continuity and lower hemicontinuity at a cusp.
+
+## Contingent and guarded Clarke geometry
+
+The [tangent calculus source](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Optimization/VariationalAnalysis/TangentConeCalculus.lean)
+(896 lines) and [inner tangent source](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Optimization/VariationalAnalysis/InnerTangentCone.lean)
+(899 lines) were read in full at the same exact revision. The project Apache-2.0 license,
+explicit source notices where supplied, provenance, and modification notes are retained.
+The newer source's moved continuous-linear-equivalence import is adapted to pinned v4.34.1.
+
+The contingent calculus uses mathlib's existing `posTangentConeAt` abbreviation, which is
+exactly `tangentConeAt ℝ≥0`; no new contingent object is defined. Product projection is proved
+directly, so the source's TauCeti dependency is unnecessary. Selected inner-tangent approximation
+constructs contingent witnesses directly from a vanishing distance ratio; no adjacent cone or
+second-order tangent primitive is copied. The guarded distance Clarke tangent and dual normal
+from the fully audited Banach Clarke source use the shared derivative, direct pairing inequalities,
+and the constructed sum rule. No alternate polar or weak-star closure object is introduced.
+
+The port includes convex agreement, stable feasible chord descent, weak-star closed normal
+values, exact distance penalization for constrained local minima, and dropping strictly inactive
+inequalities. A local extension includes regular normals in Clarke normals through existing
+contingent polarity and supplies the bridge to the canonical convex dual normal. Regression
+witnesses cover finite boxes and a qualified diagonal intersection, dyadic-gap strict inclusion,
+empty and exterior guards, outward signs, and genuinely nonsmooth stationarity with nonzero
+constructed witnesses. The further Slater selection proves the Hiriart-Urruty normal-intersection
+inclusion on an arbitrary base set. Strict tangent descent bounds multipliers locally to prove
+weak-star closedness of the normal sum; closedness is not supplied. Evaluation separation and
+bipolar inequalities reuse existing types without copying alternate polar or closure objects.
+A local extension constructs complementary KKT witnesses from a constrained minimum, imposing
+Slater only on active inequalities. Linear-active, constant-inactive, and smooth-square negative
+regressions test the qualification. Weak-star limiting normal coincidence is not claimed.

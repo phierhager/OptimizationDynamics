@@ -2,6 +2,19 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.VariationalAnalysis.apply_nonpos_of_mem_frechetNormalCone_of_mem_tangentConeAt" = "Polarity of regular normals against the existing Bouligand contingent cone"
+"OptimizationDynamics.VariationalAnalysis.isClosed_limitingNormalCone" = "Norm closedness of sequential norm-limiting normal cones"
+"Convex.isNormallyRegularAt" = "Agreement of regular and norm-limiting normals at feasible points of convex sets"
+"OptimizationDynamics.VariationalAnalysis.zero_mem_frechetSubdiff_of_isLocalMin" = "Regular-subgradient Fermat rule for finite-valued extended-real local minima"
+"OptimizationDynamics.VariationalAnalysis.neg_mem_frechetNormalCone_of_isLocalMinOn_hasFDerivAt" = "Smooth constrained Fermat rule through regular normals on arbitrary feasible sets"
+"OptimizationDynamics.VariationalAnalysis.add_mem_frechetSubdiff" = "Superadditivity of regular subgradients for extended-real functions without negative infinity"
+"OptimizationDynamics.VariationalAnalysis.mem_frechetSubdiff_add_coe_iff_of_hasFDerivAt" = "Exact smooth perturbation rule for extended-real regular subgradients"
+"OptimizationDynamics.VariationalAnalysis.mem_frechetSubdiff_iff_epigraphLinear_mem_frechetNormalCone" = "Epigraphical regular-normal characterization of finite-base regular subgradients"
+"OptimizationDynamics.VariationalAnalysis.mem_frechetSubdiff_iff_of_convex_epigraph" = "Convex epigraph agreement of regular subgradients with the global continuous-dual inequality"
+"OptimizationDynamics.VariationalAnalysis.not_convex_limitingNormalCone_coordAxesSet_zero" = "Nonconvex norm-limiting normals at the crossing of two closed coordinate axes"
+"OptimizationDynamics.VI.variationalNormalCones_eq_normalCone" = "Regular and norm-limiting normal bridges to the existing convex dual normal cone"
+"OptimizationDynamics.Prox.mem_subdifferentialOn_iff_mem_frechetSubdiff" = "Regular subgradient agreement with the existing Hilbert convex effective-domain graph"
+"OptimizationDynamics.VariationalAnalysis.frechetSubdiff_coe_subset_clarkeSubdiff" = "Inclusion of regular real-function subgradients in the shared Clarke generalized gradient"
 "OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzWithAt.clarkeDirDeriv_add_le" = "Sublinearity of finite Clarke directional derivatives on real seminormed spaces"
 "OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzWithAt.abs_toReal_clarkeDirDeriv_sub_le" = "Directional Lipschitz continuity of the finite Clarke generalized derivative"
 "OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzWithAt.exists_mem_clarkeSubdiff_apply_eq" = "Constructed Hahn–Banach dual witnesses attaining every Clarke directional derivative"

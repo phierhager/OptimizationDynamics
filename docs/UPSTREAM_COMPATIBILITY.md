@@ -345,17 +345,43 @@ gradients, attained support witnesses, Fermat and scalar rules, strict derivativ
 Lebourg's mean value theorem, and norm/cusp witnesses are ported with source path, revision,
 license, and modification notes retained.
 
-The source's separate normal-cone dependency is not imported. Its regular-subdifferential
-bridge and separate convex-subdifferential definition are not copied. The local convex
-agreement theorem states the existing global dual inequality directly, then identifies
+The source's normal-cone dependency is replaced by the separately audited local port below.
+Its regular-to-Clarke bridge uses that shared regular subdifferential. The source's separate
+convex-subdifferential definition is not copied: the local convex agreement theorem states
+the existing global dual inequality directly, then identifies
 the existing Hilbert `subdifferentialOn` graph through `innerSL`. The pointwise Lipschitz
 predicates bridge mathlib's existing `LipschitzOnWith` and `LocallyLipschitz` interfaces.
 Weak-star compactness is a local extension using the existing mathlib `WeakDual` topology
 and Banach–Alaoglu. No completeness or finite-dimensional restriction is added.
 
-A second, older `PaperLib/Analysis/Variational/ClarkeCalculus.lean` implementation and
-`NormalCone.lean` were fetched as audit candidates. Their declaration/import inventories and
-selected normal-cone primitives were inspected. They are not imported, audited in full, or
-ported. General Clarke sum/chain rules, parameter semicontinuity, generalized Jacobians,
-and connections with regular and limiting geometry remain. All local declarations and
+A second, older `PaperLib/Analysis/Variational/ClarkeCalculus.lean` implementation remains
+an audit candidate: only its declaration/import inventory was inspected, and its alternative
+real-valued Clarke primitive is not introduced. General Clarke sum/chain rules, parameter
+semicontinuity, generalized Jacobians, and limiting-subdifferential connections remain.
+All local declarations and
 auxiliaries are included in the standard-axiom audit, with dependency pins unchanged.
+
+## Regular subgradients and norm-limiting normal geometry
+
+The [PaperLib normal-cone module](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Optimization/VariationalAnalysis/NormalCone.lean)
+at the same revision was read in full (910 lines), under the already audited Apache-2.0
+license and Lean v4.36.0 toolchain. Selected proofs port to pinned v4.34.1: regular and
+norm-limiting normal structure, polarity against mathlib's existing contingent cone,
+open and convex normal regularity, extended-real regular subgradient Fermat/sum/smooth
+perturbation calculus, epigraph-normal equivalence, and the closed coordinate-axes example
+with nonconvex limiting normals. The source path, revision, license, and modification notes
+are retained. The definition uses norm limits of actual regular normals, not weak-star
+limits or an assumed limiting-normal certificate.
+
+The source's separate evaluation pairing and TauCeti convex subdifferential are not copied.
+Convex epigraph agreement is stated as the global dual inequality. Local bridges identify
+the existing dual normal cone at feasible convex points and the existing Hilbert
+`subdifferentialOn` graph for arbitrary convex effective domains, including infeasibility
+outside the domain. No continuity, closedness, completeness, or nonempty-domain hypothesis
+is added to that subdifferential bridge. Regular-to-Clarke inclusion and the concave cusp's
+empty regular subdifferential use selected proofs from the already audited Clarke module.
+
+Weak-star limiting normals and limiting subdifferentials are not inferred from the norm-
+limiting normal construction. Those extensions and further generalized tangent/normal
+calculus remain. All local declarations and auxiliaries enter the standard-axiom audit,
+and dependency pins remain unchanged.

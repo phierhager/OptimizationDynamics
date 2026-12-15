@@ -75,9 +75,11 @@ existing Hilbert-space `subdifferentialOn f univ x` through `innerSL ℝ`. It pr
 existing effective-domain operator and its proximal/resolvent calculus. The bridge needs
 no completeness assumption.
 
-General Clarke sum and chain rules, generalized Jacobians, parameter semicontinuity,
-and connections to regular and limiting subdifferentials remain to be integrated. This
-milestone does not import the upstream normal-cone or Fréchet-subdifferential development.
+Regular subgradients of a real function are included in its Clarke gradient without a
+local Lipschitz assumption. This uses the shared [regular subdifferential](VARIATIONAL_GEOMETRY.md),
+and the concave cusp proves that the inclusion can be strict. General Clarke sum and chain
+rules, generalized Jacobians, parameter semicontinuity, and limiting-subdifferential
+connections remain to be integrated.
 
 ## Regressions and provenance
 
@@ -93,5 +95,6 @@ zero. A continuous square-root norm fails the local Lipschitz hypothesis.
 The selected proofs are adapted from the Apache-2.0 formal-papers Clarke calculus file at
 `6fbdced1be1cb1154052f19f5ca64052e32dc819`, read in full before porting. The source path,
 revision, license, and modification notes are retained. The local proof compiles on pinned
-Lean/mathlib v4.34.1 without importing the newer project or its normal-cone dependency.
+Lean/mathlib v4.34.1 without importing the newer project. Its normal-geometry dependency is
+replaced by the separately audited local port described in the variational-geometry guide.
 Weak-star compactness and the bridge to the existing convex graph are local extensions.

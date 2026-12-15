@@ -309,3 +309,124 @@ info: @OptimizationDynamics.Prox.mem_subdifferentialOn_univ_iff_mem_clarkeSubdif
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.Prox.mem_subdifferentialOn_univ_iff_mem_clarkeSubdiff
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.apply_nonpos_of_mem_frechetNormalCone_of_mem_tangentConeAt : ∀ {E : Type u_1}
+  [inst : SeminormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {S : Set E} {x v : E} {ξ : E →L[ℝ] ℝ},
+  ξ ∈ OptimizationDynamics.VariationalAnalysis.frechetNormalCone S x → v ∈ tangentConeAt NNReal S x → ξ v ≤ 0
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.apply_nonpos_of_mem_frechetNormalCone_of_mem_tangentConeAt
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.isClosed_limitingNormalCone : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] (S : Set E) (x : E),
+  IsClosed (OptimizationDynamics.VariationalAnalysis.limitingNormalCone S x)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.isClosed_limitingNormalCone
+
+/--
+info: @Convex.isNormallyRegularAt : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {S : Set E}
+  {x : E}, Convex ℝ S → x ∈ S → OptimizationDynamics.VariationalAnalysis.IsNormallyRegularAt S x
+-/
+#guard_msgs (whitespace := lax) in
+#check @Convex.isNormallyRegularAt
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.zero_mem_frechetSubdiff_of_isLocalMin : ∀ {E : Type u_1}
+  [inst : SeminormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {f : E → EReal} {x : E},
+  f x ≠ ⊥ → f x ≠ ⊤ → IsLocalMin f x → 0 ∈ OptimizationDynamics.VariationalAnalysis.frechetSubdiff f x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.zero_mem_frechetSubdiff_of_isLocalMin
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.neg_mem_frechetNormalCone_of_isLocalMinOn_hasFDerivAt : ∀ {E : Type u_1}
+  [inst : SeminormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {S : Set E} {f : E → ℝ} {f' : E →L[ℝ] ℝ} {x : E},
+  x ∈ S → IsLocalMinOn f S x → HasFDerivAt f f' x → -f' ∈ OptimizationDynamics.VariationalAnalysis.frechetNormalCone S x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.neg_mem_frechetNormalCone_of_isLocalMinOn_hasFDerivAt
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.add_mem_frechetSubdiff : ∀ {E : Type u_1} [inst : SeminormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {f g : E → EReal} {x : E} {ξ₁ ξ₂ : E →L[ℝ] ℝ},
+  (∀ (z : E), f z ≠ ⊥) →
+    (∀ (z : E), g z ≠ ⊥) →
+      ξ₁ ∈ OptimizationDynamics.VariationalAnalysis.frechetSubdiff f x →
+        ξ₂ ∈ OptimizationDynamics.VariationalAnalysis.frechetSubdiff g x →
+          ξ₁ + ξ₂ ∈ OptimizationDynamics.VariationalAnalysis.frechetSubdiff (f + g) x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.add_mem_frechetSubdiff
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.mem_frechetSubdiff_add_coe_iff_of_hasFDerivAt : ∀ {E : Type u_1}
+  [inst : SeminormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {f : E → EReal} {g : E → ℝ} {g' : E →L[ℝ] ℝ} {x : E}
+  {ξ : E →L[ℝ] ℝ},
+  HasFDerivAt g g' x →
+    (ξ ∈ OptimizationDynamics.VariationalAnalysis.frechetSubdiff (fun y ↦ f y + ↑(g y)) x ↔
+      ξ - g' ∈ OptimizationDynamics.VariationalAnalysis.frechetSubdiff f x)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.mem_frechetSubdiff_add_coe_iff_of_hasFDerivAt
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.mem_frechetSubdiff_iff_epigraphLinear_mem_frechetNormalCone : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {f : E → EReal} {x : E} {r : ℝ} {ξ : E →L[ℝ] ℝ},
+  f x = ↑r →
+    (ξ ∈ OptimizationDynamics.VariationalAnalysis.frechetSubdiff f x ↔
+      OptimizationDynamics.VariationalAnalysis.epigraphLinear ξ ∈
+        OptimizationDynamics.VariationalAnalysis.frechetNormalCone {p | f p.1 ≤ ↑p.2} (x, r))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.mem_frechetSubdiff_iff_epigraphLinear_mem_frechetNormalCone
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.mem_frechetSubdiff_iff_of_convex_epigraph : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {f : E → EReal} {x : E} {ξ : E →L[ℝ] ℝ},
+  Convex ℝ {p | f p.1 ≤ ↑p.2} →
+    (ξ ∈ OptimizationDynamics.VariationalAnalysis.frechetSubdiff f x ↔
+      f x ≠ ⊥ ∧ f x ≠ ⊤ ∧ ∀ (y : E), ↑((f x).toReal + ξ (y - x)) ≤ f y)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.mem_frechetSubdiff_iff_of_convex_epigraph
+
+/--
+info: OptimizationDynamics.VariationalAnalysis.not_convex_limitingNormalCone_coordAxesSet_zero : ¬Convex ℝ
+    (OptimizationDynamics.VariationalAnalysis.limitingNormalCone OptimizationDynamics.VariationalAnalysis.coordAxesSet
+      0)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.not_convex_limitingNormalCone_coordAxesSet_zero
+
+/--
+info: @OptimizationDynamics.VI.variationalNormalCones_eq_normalCone : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {s : Set E} {x : E},
+  Convex ℝ s →
+    x ∈ s →
+      OptimizationDynamics.VariationalAnalysis.frechetNormalCone s x = OptimizationDynamics.normalCone s x ∧
+        OptimizationDynamics.VariationalAnalysis.limitingNormalCone s x = OptimizationDynamics.normalCone s x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VI.variationalNormalCones_eq_normalCone
+
+/--
+info: @OptimizationDynamics.Prox.mem_subdifferentialOn_iff_mem_frechetSubdiff : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] {f : H → ℝ} {s : Set H} {x v : H},
+  ConvexOn ℝ s f →
+    (v ∈ OptimizationDynamics.subdifferentialOn f s x ↔
+      (innerSL ℝ) v ∈ OptimizationDynamics.VariationalAnalysis.frechetSubdiff (fun y ↦ if y ∈ s then ↑(f y) else ⊤) x)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Prox.mem_subdifferentialOn_iff_mem_frechetSubdiff
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.frechetSubdiff_coe_subset_clarkeSubdiff : ∀ {E : Type u_1}
+  [inst : SeminormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (f : E → ℝ) (x : E),
+  OptimizationDynamics.VariationalAnalysis.frechetSubdiff (fun z ↦ ↑(f z)) x ⊆
+    OptimizationDynamics.VariationalAnalysis.clarkeSubdiff f x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.frechetSubdiff_coe_subset_clarkeSubdiff

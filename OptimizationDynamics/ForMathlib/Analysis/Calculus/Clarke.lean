@@ -15,12 +15,11 @@ replacement; Lean/mathlib v4.34.1 imports, namespace, provenance, and statement 
 
 module
 
-public import Mathlib.Analysis.Calculus.FDeriv.Defs
-public import Mathlib.Analysis.Normed.Operator.Basic
 import Mathlib.Analysis.Convex.Continuous
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import OptimizationDynamics.Meta.Provenance
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
+public import OptimizationDynamics.ForMathlib.Analysis.Calculus.VariationalGeometry
 import Mathlib.Analysis.Normed.Module.WeakDual
 import Mathlib.Tactic.Positivity.Finset
 
@@ -725,6 +724,35 @@ theorem IsLocallyLipschitzWithAt.isCompact_weakDual_clarkeSubdiff
   intro ξ hξ
   exact mem_closedBall_zero_iff.mpr (hf.norm_le_of_mem_clarkeSubdiff hξ)
 
+/-- **Regular subgradients are Clarke subgradients.** Every regular subgradient of a
+real-valued function belongs to its Clarke generalized gradient, without a local Lipschitz
+assumption. This differs from [paperlib2026d] by using the shared local regular gradient. -/
+@[main_result, cite paperlib2026d (relation := adapted)]
+theorem frechetSubdiff_coe_subset_clarkeSubdiff (f : E → ℝ) (x : E) :
+    frechetSubdiff (fun z ↦ (f z : EReal)) x ⊆ clarkeSubdiff f x := by
+  intro ξ hξ v
+  have hreg := mem_frechetSubdiff_coe_iff.mp hξ
+  have hle : ∀ δ > (0 : ℝ), ((ξ v - δ : ℝ) : EReal) ≤ clarkeDirDeriv f x v := fun δ hδ ↦ by
+    let ε : ℝ := δ / (‖v‖ + 1)
+    refine (ereal_le_limsup_of_eventually_le ?_).trans (limsup_slice_le_clarkeDirDeriv f x v)
+    filter_upwards [(tendsto_line_nhdsGT x v).eventually (hreg ε (div_pos hδ (by positivity))),
+      self_mem_nhdsWithin (s := Ioi (0 : ℝ))] with t ht ht_pos
+    have ht0 : 0 < t := ht_pos
+    rw [add_sub_cancel_left, ξ.map_smul, smul_eq_mul, norm_smul, Real.norm_of_nonneg ht0.le] at ht
+    rw [EReal.coe_le_coe_iff, le_div_iff₀ ht0]
+    have hbd : ε * ‖v‖ ≤ δ := by
+      dsimp [ε]
+      rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
+      nlinarith [norm_nonneg v]
+    linarith [mul_le_mul_of_nonneg_left hbd ht0.le]
+  generalize clarkeDirDeriv f x v = z at hle ⊢
+  induction z with
+  | bot => exact False.elim (EReal.coe_ne_bot _ (le_bot_iff.mp (hle 1 zero_lt_one)))
+  | top => exact le_top
+  | coe r =>
+    rw [EReal.coe_le_coe_iff]
+    exact le_of_forall_pos_le_add fun δ hδ ↦ by linarith [EReal.coe_le_coe_iff.mp (hle δ hδ)]
+
 end Seminormed
 
 section Normed
@@ -928,6 +956,31 @@ theorem clarkeSubdiff_neg_abs_zero :
     rcases le_or_gt 0 v with hv | hv
     · rw [abs_of_nonneg hv]; nlinarith
     · rw [abs_of_neg hv]; nlinarith
+
+/-- The concave cusp has no regular subgradient at zero, despite its nonempty Clarke gradient. -/
+theorem frechetSubdiff_neg_abs_zero :
+    frechetSubdiff (fun t : ℝ ↦ ((-|t| : ℝ) : EReal)) 0 = ∅ := by
+  refine eq_empty_of_forall_notMem fun ξ hξ ↦ ?_
+  obtain ⟨δ, hδ, hball⟩ :=
+    Metric.eventually_nhds_iff.mp ((mem_frechetSubdiff_coe_iff.mp hξ) (1 / 2) (by norm_num))
+  let h : ℝ := δ / 2
+  have hh_pos : 0 < h := half_pos hδ
+  have h1 := hball (y := h) (by
+    rw [Real.dist_eq, sub_zero, abs_of_pos hh_pos]
+    exact half_lt_self hδ)
+  have h2 := hball (y := -h) (by
+    rw [Real.dist_eq, sub_zero, abs_neg, abs_of_pos hh_pos]
+    exact half_lt_self hδ)
+  have hξ_pos : ξ (h - 0) = h * ξ 1 := by
+    rw [sub_zero]
+    simpa [smul_eq_mul] using ξ.map_smul h (1 : ℝ)
+  have hξ_neg : ξ (-h - 0) = -h * ξ 1 := by
+    rw [sub_zero]
+    simpa [smul_eq_mul] using ξ.map_smul (-h) (1 : ℝ)
+  rw [abs_zero, neg_zero, zero_add, hξ_pos, sub_zero, Real.norm_eq_abs, abs_of_pos hh_pos] at h1
+  rw [abs_zero, neg_zero, zero_add, hξ_neg, sub_zero, Real.norm_eq_abs, abs_neg,
+    abs_of_pos hh_pos] at h2
+  nlinarith
 
 /-- On any nontrivial real normed space `E`, `x ↦ √‖x‖` is not locally Lipschitz at `0`. -/
 theorem not_isLocallyLipschitzAt_sqrt_norm_zero {E : Type*} [NormedAddCommGroup E]

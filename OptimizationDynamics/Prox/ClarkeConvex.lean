@@ -8,9 +8,6 @@ module
 public import OptimizationDynamics.Prox.Convex
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.Clarke
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Data.Nat.Totient
-import Mathlib.Data.Sym.Sym2.Init
-import Mathlib.Tactic.NormNum.GCD
 
 /-!
 # Clarke gradients and the existing convex subdifferential

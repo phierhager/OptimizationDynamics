@@ -195,6 +195,7 @@ public import OptimizationDynamics.Dynamics.TransportDamping.StationaryAverage
 public import OptimizationDynamics.ForMathlib.Analysis.BoundedVariation.Helly
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.Clarke
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.CoordinatePartials
+public import OptimizationDynamics.ForMathlib.Analysis.Calculus.VariationalGeometry
 public import OptimizationDynamics.ForMathlib.Analysis.Complex.Polynomial.SchurCohn
 public import OptimizationDynamics.ForMathlib.Analysis.Convex.Compact
 public import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
@@ -383,6 +384,7 @@ public import OptimizationDynamics.Prox.Euclidean
 public import OptimizationDynamics.Prox.Existence
 public import OptimizationDynamics.Prox.FenchelConjugate
 public import OptimizationDynamics.Prox.FenchelRockafellar
+public import OptimizationDynamics.Prox.FrechetConvex
 public import OptimizationDynamics.Prox.MoreauEnvelope
 public import OptimizationDynamics.Prox.PotentialUniqueness
 public import OptimizationDynamics.Prox.Projection
@@ -415,6 +417,7 @@ public import OptimizationDynamics.VI.Pseudomonotone
 public import OptimizationDynamics.VI.StrongMonotone
 public import OptimizationDynamics.VI.TopologicalExistence
 public import OptimizationDynamics.VI.Uniqueness
+public import OptimizationDynamics.VI.VariationalNormals
 public import OptimizationDynamics.VI.WeakExistence
 
 /-!

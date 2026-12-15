@@ -32,15 +32,22 @@ noncomputable def moreauEnvelope (γ : ℝ) (f : H → ℝ) (s : Set H) (z : H) 
 
 variable {f : H → ℝ} {s : Set H} {J : H → H} {γ : ℝ}
 
+omit [InnerProductSpace ℝ H] in
+/-- An attained proximal minimum computes the envelope directly. -/
+theorem moreauEnvelope_eq_of_mem_proximalPoints {x p : H}
+    (hp : p ∈ proximalPoints γ f s x) :
+    moreauEnvelope γ f s x = proximalObjective γ f x p :=
+  IsLeast.csInf_eq ⟨mem_image_of_mem _ hp.1, by
+    rintro _ ⟨y, hy, rfl⟩
+    exact hp.2 hy⟩
+
 /-- The Moreau envelope is the value of the proximal objective at the proximal point. -/
 theorem moreauEnvelope_eq_proximalObjective (hf : ConvexOn ℝ s f) (hγ : 0 < γ)
     (hJ : (subdifferentialOn f s).IsResolvent γ J) (z : H) :
     moreauEnvelope γ f s z = proximalObjective γ f z (J z) := by
   have hp := hJ z
   rw [← proximalPoints_eq_resolvent_subdifferentialOn hf hγ] at hp
-  exact IsLeast.csInf_eq ⟨mem_image_of_mem _ hp.1, by
-    rintro _ ⟨x, hx, rfl⟩
-    exact hp.2 hx⟩
+  exact moreauEnvelope_eq_of_mem_proximalPoints hp
 
 /-- **Moreau envelope gradient.** For a positive proximal parameter, the gradient is
 `γ⁻¹ (z - J z)`, with `J` the resolvent of the subdifferential. In the proper closed convex
@@ -101,7 +108,8 @@ end OptimizationDynamics.Prox
 
 namespace OptimizationDynamics
 
-export Prox (moreauEnvelope moreauEnvelope_eq_proximalObjective hasGradientAt_moreauEnvelope)
+export Prox (moreauEnvelope moreauEnvelope_eq_of_mem_proximalPoints
+  moreauEnvelope_eq_proximalObjective hasGradientAt_moreauEnvelope)
 
 alias moreauEnvelope_gradient := Prox.hasGradientAt_moreauEnvelope
 

@@ -301,3 +301,156 @@ info: @OptimizationDynamics.SetValuedOperator.isMaximallyMonotone_of_hemicontinu
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.SetValuedOperator.isMaximallyMonotone_of_hemicontinuous
+
+/--
+info: @OptimizationDynamics.SetValuedOperator.isNCyclicallyMonotone_two_iff : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] {A : OptimizationDynamics.SetValuedOperator H},
+  A.IsNCyclicallyMonotone 2 ↔ A.IsMonotone
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.SetValuedOperator.isNCyclicallyMonotone_two_iff
+
+/--
+info: @OptimizationDynamics.SetValuedOperator.isCyclicallyMonotone_subdifferentialOn : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] (f : H → ℝ) (s : Set H),
+  (OptimizationDynamics.subdifferentialOn f s).IsCyclicallyMonotone
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.SetValuedOperator.isCyclicallyMonotone_subdifferentialOn
+
+/--
+info: @OptimizationDynamics.SetValuedOperator.IsCyclicallyMonotone.rockafellar_spec : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] {A : OptimizationDynamics.SetValuedOperator H}
+  {x₀ u₀ : H},
+  A.IsCyclicallyMonotone →
+    u₀ ∈ A x₀ →
+      have F := A.rockafellarFunction x₀ u₀;
+      have s := {y | F y < ⊤};
+      have f := fun y ↦ (F y).toReal;
+      x₀ ∈ s ∧
+        f x₀ = 0 ∧
+          ConvexOn ℝ s f ∧ IsClosed {p | p.1 ∈ s ∧ f p.1 ≤ p.2} ∧ A ≤ OptimizationDynamics.subdifferentialOn f s
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.SetValuedOperator.IsCyclicallyMonotone.rockafellar_spec
+
+/--
+info: @OptimizationDynamics.SetValuedOperator.IsCyclicallyMonotone.exists_subset_subdifferentialOn : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] {A : OptimizationDynamics.SetValuedOperator H},
+  A.IsCyclicallyMonotone →
+    ∃ f s,
+      ConvexOn ℝ s f ∧
+        s.Nonempty ∧ IsClosed {p | p.1 ∈ s ∧ f p.1 ≤ p.2} ∧ A ≤ OptimizationDynamics.subdifferentialOn f s
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.SetValuedOperator.IsCyclicallyMonotone.exists_subset_subdifferentialOn
+
+/--
+info: @OptimizationDynamics.SetValuedOperator.isCyclicallyMonotone_iff_exists_subset_subdifferentialOn : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] {A : OptimizationDynamics.SetValuedOperator H},
+  A.IsCyclicallyMonotone ↔
+    ∃ f s,
+      ConvexOn ℝ s f ∧
+        s.Nonempty ∧ IsClosed {p | p.1 ∈ s ∧ f p.1 ≤ p.2} ∧ A ≤ OptimizationDynamics.subdifferentialOn f s
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.SetValuedOperator.isCyclicallyMonotone_iff_exists_subset_subdifferentialOn
+
+/--
+info: @OptimizationDynamics.SetValuedOperator.IsMaximallyCyclicallyMonotone.exists_eq_subdifferentialOn : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] {A : OptimizationDynamics.SetValuedOperator H},
+  A.IsMaximallyCyclicallyMonotone →
+    ∃ f s,
+      ConvexOn ℝ s f ∧
+        s.Nonempty ∧ IsClosed {p | p.1 ∈ s ∧ f p.1 ≤ p.2} ∧ A = OptimizationDynamics.subdifferentialOn f s
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.SetValuedOperator.IsMaximallyCyclicallyMonotone.exists_eq_subdifferentialOn
+
+/--
+info: @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.exists_eq_subdifferentialOn : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] {A : OptimizationDynamics.SetValuedOperator H},
+  A.IsMaximallyMonotone →
+    A.IsCyclicallyMonotone →
+      ∃ f s,
+        ConvexOn ℝ s f ∧
+          s.Nonempty ∧ IsClosed {p | p.1 ∈ s ∧ f p.1 ≤ p.2} ∧ A = OptimizationDynamics.subdifferentialOn f s
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.exists_eq_subdifferentialOn
+
+/--
+info: @OptimizationDynamics.SetValuedOperator.isMaximallyCyclicallyMonotone_subdifferentialOn : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] {f : H → ℝ} {s : Set H},
+  ConvexOn ℝ s f →
+    s.Nonempty →
+      IsClosed {p | p.1 ∈ s ∧ f p.1 ≤ p.2} → (OptimizationDynamics.subdifferentialOn f s).IsMaximallyCyclicallyMonotone
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.SetValuedOperator.isMaximallyCyclicallyMonotone_subdifferentialOn
+
+/--
+info: @OptimizationDynamics.SetValuedOperator.isMaximallyCyclicallyMonotone_iff_exists_eq_subdifferentialOn : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] {A : OptimizationDynamics.SetValuedOperator H}
+  [CompleteSpace H],
+  A.IsMaximallyCyclicallyMonotone ↔
+    ∃ f s,
+      ConvexOn ℝ s f ∧
+        s.Nonempty ∧ IsClosed {p | p.1 ∈ s ∧ f p.1 ≤ p.2} ∧ A = OptimizationDynamics.subdifferentialOn f s
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.SetValuedOperator.isMaximallyCyclicallyMonotone_iff_exists_eq_subdifferentialOn
+
+/--
+info: @OptimizationDynamics.SetValuedOperator.rockafellarFunction_subdifferentialOn : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] {x₀ u₀ : H} [CompleteSpace H] {f : H → ℝ} {s : Set H},
+  ConvexOn ℝ s f →
+    s.Nonempty →
+      IsClosed {p | p.1 ∈ s ∧ f p.1 ≤ p.2} →
+        u₀ ∈ OptimizationDynamics.subdifferentialOn f s x₀ →
+          have F := (OptimizationDynamics.subdifferentialOn f s).rockafellarFunction x₀ u₀;
+          {y | F y < ⊤} = s ∧ ∀ y ∈ s, F y = ↑(f y - f x₀)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.SetValuedOperator.rockafellarFunction_subdifferentialOn
+
+/--
+info: @OptimizationDynamics.Prox.mem_epigraph_iff_forall_moreauEnvelope_le : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] {f : H → ℝ} {s : Set H} {x : H} [CompleteSpace H],
+  ConvexOn ℝ s f →
+    s.Nonempty →
+      IsClosed {p | p.1 ∈ s ∧ f p.1 ≤ p.2} →
+        ∀ {r : ℝ}, x ∈ s ∧ f x ≤ r ↔ ∀ (γ : ℝ), 0 < γ → OptimizationDynamics.moreauEnvelope γ f s x ≤ r
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Prox.mem_epigraph_iff_forall_moreauEnvelope_le
+
+/--
+info: @OptimizationDynamics.Prox.exists_eq_add_const_of_subdifferentialOn_subset : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] {f g : H → ℝ} {s t : Set H},
+  ConvexOn ℝ s f →
+    s.Nonempty →
+      IsClosed {p | p.1 ∈ s ∧ f p.1 ≤ p.2} →
+        ConvexOn ℝ t g →
+          t.Nonempty →
+            IsClosed {p | p.1 ∈ t ∧ g p.1 ≤ p.2} →
+              OptimizationDynamics.subdifferentialOn f s ≤ OptimizationDynamics.subdifferentialOn g t →
+                ∃ c, s = t ∧ ∀ x ∈ s, f x = g x + c
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Prox.exists_eq_add_const_of_subdifferentialOn_subset
+
+/--
+info: @OptimizationDynamics.Prox.exists_eq_add_const_of_subdifferentialOn_eq : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] {f g : H → ℝ} {s t : Set H},
+  ConvexOn ℝ s f →
+    s.Nonempty →
+      IsClosed {p | p.1 ∈ s ∧ f p.1 ≤ p.2} →
+        ConvexOn ℝ t g →
+          t.Nonempty →
+            IsClosed {p | p.1 ∈ t ∧ g p.1 ≤ p.2} →
+              OptimizationDynamics.subdifferentialOn f s = OptimizationDynamics.subdifferentialOn g t →
+                ∃ c, s = t ∧ ∀ x ∈ s, f x = g x + c
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Prox.exists_eq_add_const_of_subdifferentialOn_eq

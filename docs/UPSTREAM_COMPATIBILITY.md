@@ -109,3 +109,18 @@ and an independent bibliographic record. The adapted citation identifies the cla
 monotonicity method; no numerical theorem locator or verbatim equivalence to the original
 statement is claimed. [The nonlinear inverse guide](NONLINEAR_INVERSES.md) states the formal
 assumptions and proof dependencies.
+
+## Ported cyclic-monotonicity arguments
+
+The [math-convex-analysis cyclic-monotonicity module](https://github.com/haraldschilly/math-convex-analysis/blob/2b5509fe205cf49a95efe7923a92336dd9cae091/ConvexAnalysis/CyclicMonotone.lean)
+at the same exact revision was read in full. Its basic cycle, chain-supremum, and
+envelope-gradient uniqueness arguments were adapted to the existing `SetValuedOperator`,
+`subdifferentialOn`, proximal attainment, and Moreau-envelope interfaces. The source
+notices, authors, license, exact revision, and modification notes are retained in the
+ported files. No separate upstream operator or subdifferential definitions were imported.
+The local real-epigraph intersection proof and Moreau epigraph-recovery argument supply the
+effective-domain bridges without adding that project's extended-real convex-function library.
+
+The original pin remains v4.37.0-rc2; only the selected adapted arguments are built on
+v4.34.1 and covered by the repository's semantic audit. No whole-project compatibility is
+claimed. [The Rockafellar guide](ROCKAFELLAR.md) states the formal scope and assumptions.

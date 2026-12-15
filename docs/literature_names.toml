@@ -2,6 +2,19 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.SetValuedOperator.isNCyclicallyMonotone_two_iff" = "Two-cycle monotonicity equals graph monotonicity"
+"OptimizationDynamics.SetValuedOperator.isCyclicallyMonotone_subdifferentialOn" = "Cyclic monotonicity of effective-domain subdifferentials"
+"OptimizationDynamics.SetValuedOperator.IsCyclicallyMonotone.rockafellar_spec" = "Constructed normalized proper closed convex Rockafellar potential"
+"OptimizationDynamics.SetValuedOperator.IsCyclicallyMonotone.exists_subset_subdifferentialOn" = "Rockafellar containment in a constructed proper closed convex subdifferential"
+"OptimizationDynamics.SetValuedOperator.isCyclicallyMonotone_iff_exists_subset_subdifferentialOn" = "Cyclic monotonicity as containment in a proper closed convex subdifferential"
+"OptimizationDynamics.SetValuedOperator.IsMaximallyCyclicallyMonotone.exists_eq_subdifferentialOn" = "Convex potential construction for maximally cyclically monotone graphs"
+"OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.exists_eq_subdifferentialOn" = "Convex potential construction for cyclic maximal monotone graphs"
+"OptimizationDynamics.SetValuedOperator.isMaximallyCyclicallyMonotone_subdifferentialOn" = "Maximal cyclic monotonicity of proper closed convex subdifferentials"
+"OptimizationDynamics.SetValuedOperator.isMaximallyCyclicallyMonotone_iff_exists_eq_subdifferentialOn" = "Rockafellar graph characterization on real Hilbert spaces"
+"OptimizationDynamics.SetValuedOperator.rockafellarFunction_subdifferentialOn" = "Normalized Rockafellar recovery of the objective and effective domain"
+"OptimizationDynamics.Prox.mem_epigraph_iff_forall_moreauEnvelope_le" = "Full closed convex epigraph recovery from positive-parameter Moreau envelopes"
+"OptimizationDynamics.Prox.exists_eq_add_const_of_subdifferentialOn_subset" = "Effective-domain equality and convex potential uniqueness from subdifferential inclusion"
+"OptimizationDynamics.Prox.exists_eq_add_const_of_subdifferentialOn_eq" = "Convex potential uniqueness up to a constant from equal subdifferentials"
 "OptimizationDynamics.VI.existsUnique_isVISolution_of_isStronglyMonotoneOn" = "Unique strongly monotone hemicontinuous VI existence in reflexive spaces"
 "OptimizationDynamics.VI.IsVISolution.norm_sub_le_load_difference" = "Global dual-load sensitivity of strongly monotone VI solutions"
 "OptimizationDynamics.VI.exists_lipschitz_solutionMap" = "Constructed globally Lipschitz VI solution map for all dual loads"

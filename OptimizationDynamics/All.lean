@@ -300,6 +300,7 @@ public import OptimizationDynamics.Monotone
 public import OptimizationDynamics.OnlineLearning
 public import OptimizationDynamics.Operator.Basic
 public import OptimizationDynamics.Operator.BrowderMinty
+public import OptimizationDynamics.Operator.CyclicMonotone
 public import OptimizationDynamics.Operator.InterpolationGram
 public import OptimizationDynamics.Operator.Minty
 public import OptimizationDynamics.Operator.Nonexpansive
@@ -307,6 +308,7 @@ public import OptimizationDynamics.Operator.NormalCone
 public import OptimizationDynamics.Operator.Perturbation
 public import OptimizationDynamics.Operator.RelativeLipschitz
 public import OptimizationDynamics.Operator.Resolvent
+public import OptimizationDynamics.Operator.Rockafellar
 public import OptimizationDynamics.Operator.SetValued
 public import OptimizationDynamics.Operator.Skew
 public import OptimizationDynamics.Operator.SmoothGradient
@@ -344,9 +346,11 @@ public import OptimizationDynamics.Probability.RobbinsSiegmund
 public import OptimizationDynamics.Probability.StateActionProcess
 public import OptimizationDynamics.Prox.Basic
 public import OptimizationDynamics.Prox.Convex
+public import OptimizationDynamics.Prox.EnvelopeRecovery
 public import OptimizationDynamics.Prox.Euclidean
 public import OptimizationDynamics.Prox.Existence
 public import OptimizationDynamics.Prox.MoreauEnvelope
+public import OptimizationDynamics.Prox.PotentialUniqueness
 public import OptimizationDynamics.Prox.Projection
 public import OptimizationDynamics.Prox.SmoothPerturbation
 public import OptimizationDynamics.Prox.Subgradient

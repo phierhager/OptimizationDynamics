@@ -16,7 +16,7 @@ stated in its evidence. **Partial** identifies a restricted theorem, interface-o
 or a remaining generalization. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 11 Checked, 105 Partial, 519 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 12 Checked, 105 Partial, 518 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -60,7 +60,7 @@ its existing local and upstream coverage and select a precise full or restricted
 | 2.08 | Weak and weak-star compactness calculus. | Partial | Existing [WeakSpace](../OptimizationDynamics/ForMathlib/Analysis/Normed/Module/WeakSpace.lean): Weak closure, boundedness, reflexivity, Hilbert-space instances, and weak compactness of bounded closed convex sets, reusing pinned mathlib Banach–Alaoglu. Existing [EberleinSmulian](../OptimizationDynamics/ForMathlib/Analysis/Normed/Module/EberleinSmulian.lean): Weak compactness implies weak sequential compactness, and bounded reflexive-space sequences have weak subsequences. The general converse remains unformalized. These existing foundations are now reused by weak/coercive VI existence. |
 | 2.09 | Fenchel–Rockafellar duality. | Unassessed | — |
 | 2.10 | Maximal monotone sum theorems. | Partial | [Perturbation](../OptimizationDynamics/Operator/Perturbation.lean): On an arbitrary real Hilbert space, a maximal monotone graph plus any everywhere-defined globally Lipschitz monotone field is maximal; the base resolvent and admissible step are constructed. [BrowderMinty](../OptimizationDynamics/Operator/BrowderMinty.lean) also proves maximality of individual everywhere-defined monotone hemicontinuous Hilbert-space maps without a Lipschitz bound. General constraint-qualified sums of two arbitrary maximal graphs remain. |
-| 2.11 | Rockafellar cyclic monotonicity theorem. | Unassessed | — |
+| 2.11 | Rockafellar cyclic monotonicity theorem. | Checked | [Rockafellar guide](ROCKAFELLAR.md): Finite-cycle predicates on the existing graph API, actual normalized chain-supremum potential construction, cyclic containment characterization in arbitrary real inner product spaces, and maximal-cyclic graph characterization in arbitrary real Hilbert spaces. Subdifferential inclusion determines both the effective domain and the potential up to an additive constant; the explicit antiderivative recovers the normalized objective. No global domain closedness, finite-dimensionality, supplied potential, or supplied resolvent is assumed. |
 | 2.12 | Clarke generalized gradients. | Unassessed | — |
 | 2.13 | Fréchet and limiting subdifferentials. | Unassessed | — |
 | 2.14 | Tangent and generalized normal cones. | Unassessed | — |

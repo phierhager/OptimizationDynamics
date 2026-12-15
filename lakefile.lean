@@ -27,6 +27,7 @@ abbrev libraryLeanOptions : Array LeanOption := #[
 ]
 
 package OptimizationDynamics where
+  version := v!"0.2.0"
   leanOptions := libraryLeanOptions
   testDriver := "OptimizationDynamicsTest"
   lintDriver := "batteries/runLinter"

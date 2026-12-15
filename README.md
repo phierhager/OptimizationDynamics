@@ -89,13 +89,13 @@ The examples have a separate build target, `lake build OptimizationDynamicsExamp
 
 ### Add it to a Lake project
 
-Pin a release tag or exact commit for reproducible work. For a `v0.1.0` release, add the
+Pin a release tag or exact commit for reproducible work. For a `v0.2.0` release, add the
 following to `lakefile.lean` and run `lake update` and `lake exe cache get` with the matching
 Lean toolchain. [Releases](https://github.com/phierhager/OptimizationDynamics/releases)
 
 ```lean
 require OptimizationDynamics from git
-  "https://github.com/phierhager/OptimizationDynamics.git" @ "v0.1.0"
+  "https://github.com/phierhager/OptimizationDynamics.git" @ "v0.2.0"
 ```
 
 Use `require OptimizationDynamics from "../OptimizationDynamics"` for a local checkout.

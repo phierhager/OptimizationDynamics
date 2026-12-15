@@ -1,6 +1,6 @@
 # Release notes
 
-## Unreleased
+## v0.2.0 — 2026-12-15
 
 - Add canonical Lp Minty pairings, including both endpoint exponents, and a bridge
   to the existing Minty variational-inequality convention.
@@ -11,7 +11,7 @@
 - These additions are opt-in; the v0.1 default import and its API remain available.
   See [the Minty and Bregman guide](docs/MINTY_BREGMAN.md).
 
-## v0.1.0 candidate
+## v0.1.0 — 2026-12-14
 
 - The library and its accompanying documentation are licensed under Apache-2.0.
 - The v0.1 result API uses snake case for canonical outcome phrases. Former spellings resolve

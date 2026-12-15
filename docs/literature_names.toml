@@ -2,6 +2,14 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.VariationalAnalysis.mem_frechetSubdiff_sum_pi_iff" = "Exact finite-product factorization of regular subgradients at finite coordinate values"
+"OptimizationDynamics.VariationalAnalysis.mem_limitingSubdiff_sum_pi_coe_iff" = "Exact finite-product factorization of norm-limiting subgradients for continuous real summands"
+"OptimizationDynamics.VariationalAnalysis.mem_frechetSubdiff_sum_piLp_iff" = "Exact regular subgradient coordinate factorization on finite PiLp spaces"
+"OptimizationDynamics.VariationalAnalysis.mem_limitingSubdiff_sum_piLp_coe_iff" = "Exact norm-limiting coordinate factorization on finite PiLp spaces with continuous real summands"
+"OptimizationDynamics.VariationalAnalysis.mem_frechetSubdiff_sum_euclidean_iff" = "Euclidean Riesz-coordinate factorization of separable regular subgradients"
+"OptimizationDynamics.VariationalAnalysis.mem_limitingSubdiff_sum_euclidean_iff" = "Euclidean Riesz-coordinate factorization of separable norm-limiting subgradients"
+"OptimizationDynamics.VariationalAnalysis.zero_mem_limitingSubdiff_add_sum_euclidean_iff" = "Exact coordinate stationarity for a C1 smooth term plus continuous separable costs"
+"OptimizationDynamics.VariationalAnalysis.zero_mem_limitingSubdiff_add_sum_euclidean_iff_of_hasFDerivAt" = "Exact smooth-plus-separable stationarity under neighborhood differentiability and derivative continuity"
 "OptimizationDynamics.Prox.mem_subdifferentialOn_iff_mem_limitingSubdiff" = "Norm-limiting subgradient agreement with the existing Hilbert convex effective-domain graph"
 "OptimizationDynamics.VariationalAnalysis.limitingSubdiff_coe_eq_singleton_of_contDiffAt" = "Singleton norm-limiting subdifferential of a locally C1 real function"
 "OptimizationDynamics.VariationalAnalysis.limitingSubdiff_eq_frechetSubdiff_of_convex_epigraph" = "Limiting and regular subdifferential agreement for convex real epigraphs"

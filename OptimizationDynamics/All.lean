@@ -196,6 +196,7 @@ public import OptimizationDynamics.ForMathlib.Analysis.BoundedVariation.Helly
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.Clarke
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.CoordinatePartials
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.LimitingSubdiff
+public import OptimizationDynamics.ForMathlib.Analysis.Calculus.SeparableSubdiff
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.VariationalGeometry
 public import OptimizationDynamics.ForMathlib.Analysis.Complex.Polynomial.SchurCohn
 public import OptimizationDynamics.ForMathlib.Analysis.Convex.Compact

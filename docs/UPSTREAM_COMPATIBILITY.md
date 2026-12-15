@@ -408,3 +408,18 @@ and witnesses are not ported. The trajectory KL interface remains the existing o
 No claim identifies the norm-sequential construction with general weak-star limiting
 subdifferentials. Finite-jump, nonclosed-boundary, nonconvex-indicator, empty-product, and
 nonisometric-pullback regressions exercise these distinctions.
+
+## Exact separable subgradient calculus
+
+The [PaperLib separable-calculus module](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Optimization/VariationalAnalysis/SeparablePi.lean)
+was read in full (445 lines) at the same exact Apache-2.0 revision before selecting eight
+regular/limiting factorizations and stationarity results. The local module retains the
+copyright, license, revision, and modification notice and compiles on unchanged v4.34.1.
+
+The selected proofs use the existing finite-product inclusions, continuous-linear-equivalence
+pullbacks, regular and norm-limiting subdifferentials, mathlib PiLp equivalences, Riesz duality,
+and gradients. Regular factorization retains finiteness of every base coordinate; limiting
+factorization retains continuity of real summands. Smooth stationarity retains C¹ or its
+explicit neighborhood differentiability and derivative-continuity hypotheses. The upstream
+Fenchel-subdifferential/evaluation-pairing implementations are omitted. Exact dual-box,
+PiLp 1, and coupled smooth-perturbation tests exercise the resulting interfaces.

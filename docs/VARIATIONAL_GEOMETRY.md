@@ -111,6 +111,25 @@ convergence. No lower semicontinuity or completeness is required. The existing H
 `subdifferentialOn` graph therefore also agrees with limiting subgradients of the real
 objective extended by infinity outside its convex effective domain.
 
+[SeparableSubdiff](../OptimizationDynamics/ForMathlib/Analysis/Calculus/SeparableSubdiff.lean)
+strengthens the finite-product inclusions to exact coordinate factorizations. The regular
+rule assumes each extended-real coordinate value is finite at the base point. The limiting
+rule here assumes continuous real summands, ensuring convergence of each coordinate energy.
+It does not assert the same converse for arbitrary extended-real functions.
+
+Continuous linear equivalences transfer the factorizations to finite `PiLp p` spaces for
+`1 ≤ p`. Euclidean versions express dual functionals through Riesz coordinates. For a C¹
+smooth term `G` and continuous separable costs `f i`, stationarity is equivalent to
+
+```text
+(-(∇ G x).ofLp i) • id ∈ limitingSubdiff (fun t ↦ (f i t : EReal)) (x.ofLp i)
+```
+
+for every coordinate `i`. A second wrapper uses an explicit derivative together with
+neighborhood differentiability and derivative continuity. No candidate stationary point is
+assumed to satisfy the conclusion. The criterion is an equivalence, not a global optimality
+claim for a nonconvex smooth term.
+
 General fuzzy sum and chain rules, weak-star limiting geometry, Clarke normal cones, and
 further tangent-cone calculus remain to be integrated.
 
@@ -146,3 +165,10 @@ The limiting-subdifferential source at the same exact revision was also read in 
 (1001 lines). Selected core proofs use the shared geometry and standard set indicators.
 Its upstream KL predicates, KL uniformization, and separate convex duality dependencies
 are not imported; the existing trajectory KL theorem remains unchanged.
+
+[Separable regressions](../OptimizationDynamicsTest/SeparableSubdiff.lean) prove the exact dual
+box for the Euclidean coordinate L¹ cost at zero, including fractional members and an
+oversized-coordinate rejection. They check the same separable cost in the `PiLp 1` norm and
+construct stationarity after computing the derivative of a coupled smooth perturbation.
+The full 445-line upstream separable-calculus module was read before selecting the regular
+and limiting rules. Its separate Fenchel subdifferential and evaluation pairing are omitted.

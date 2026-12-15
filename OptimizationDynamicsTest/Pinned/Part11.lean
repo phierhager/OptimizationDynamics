@@ -162,3 +162,116 @@ info: @OptimizationDynamics.Prox.mem_subdifferentialOn_iff_mem_limitingSubdiff :
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.Prox.mem_subdifferentialOn_iff_mem_limitingSubdiff
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.mem_frechetSubdiff_sum_pi_iff : ∀ {ι : Type u_1} [inst : Fintype ι]
+  [inst_1 : DecidableEq ι] {F : ι → Type u_2} [inst_2 : (i : ι) → SeminormedAddCommGroup (F i)]
+  [inst_3 : (i : ι) → NormedSpace ℝ (F i)] {φ : (i : ι) → F i → EReal} {x : (i : ι) → F i},
+  (∀ (i : ι), φ i (x i) ≠ ⊥) →
+    (∀ (i : ι), φ i (x i) ≠ ⊤) →
+      ∀ {ξ : ((i : ι) → F i) →L[ℝ] ℝ},
+        ξ ∈ OptimizationDynamics.VariationalAnalysis.frechetSubdiff (fun y ↦ ∑ i, φ i (y i)) x ↔
+          ∀ (i : ι),
+            ξ ∘SL ContinuousLinearMap.single ℝ F i ∈ OptimizationDynamics.VariationalAnalysis.frechetSubdiff (φ i) (x i)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.mem_frechetSubdiff_sum_pi_iff
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.mem_limitingSubdiff_sum_pi_coe_iff : ∀ {ι : Type u_1} [inst : Fintype ι]
+  [inst_1 : DecidableEq ι] {F : ι → Type u_2} [inst_2 : (i : ι) → SeminormedAddCommGroup (F i)]
+  [inst_3 : (i : ι) → NormedSpace ℝ (F i)] {f : (i : ι) → F i → ℝ},
+  (∀ (i : ι), Continuous (f i)) →
+    ∀ {x : (i : ι) → F i} {ξ : ((i : ι) → F i) →L[ℝ] ℝ},
+      ξ ∈ OptimizationDynamics.VariationalAnalysis.limitingSubdiff (fun y ↦ ↑(∑ i, f i (y i))) x ↔
+        ∀ (i : ι),
+          ξ ∘SL ContinuousLinearMap.single ℝ F i ∈
+            OptimizationDynamics.VariationalAnalysis.limitingSubdiff (fun z ↦ ↑(f i z)) (x i)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.mem_limitingSubdiff_sum_pi_coe_iff
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.mem_frechetSubdiff_sum_piLp_iff : ∀ {p : ENNReal} [inst : Fact (1 ≤ p)]
+  {ι : Type u_1} [inst_1 : Fintype ι] [inst_2 : DecidableEq ι] {F : ι → Type u_2}
+  [inst_3 : (i : ι) → SeminormedAddCommGroup (F i)] [inst_4 : (i : ι) → NormedSpace ℝ (F i)] {φ : (i : ι) → F i → EReal}
+  {x : PiLp p F},
+  (∀ (i : ι), φ i (x.ofLp i) ≠ ⊥) →
+    (∀ (i : ι), φ i (x.ofLp i) ≠ ⊤) →
+      ∀ {ξ : StrongDual ℝ (PiLp p F)},
+        ξ ∈ OptimizationDynamics.VariationalAnalysis.frechetSubdiff (fun y ↦ ∑ i, φ i (y.ofLp i)) x ↔
+          ∀ (i : ι),
+            (ξ ∘SL ↑(PiLp.continuousLinearEquiv p ℝ F).symm) ∘SL ContinuousLinearMap.single ℝ F i ∈
+              OptimizationDynamics.VariationalAnalysis.frechetSubdiff (φ i) (x.ofLp i)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.mem_frechetSubdiff_sum_piLp_iff
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.mem_limitingSubdiff_sum_piLp_coe_iff : ∀ {p : ENNReal} [inst : Fact (1 ≤ p)]
+  {ι : Type u_1} [inst_1 : Fintype ι] [inst_2 : DecidableEq ι] {F : ι → Type u_2}
+  [inst_3 : (i : ι) → SeminormedAddCommGroup (F i)] [inst_4 : (i : ι) → NormedSpace ℝ (F i)] {f : (i : ι) → F i → ℝ},
+  (∀ (i : ι), Continuous (f i)) →
+    ∀ {x : PiLp p F} {ξ : StrongDual ℝ (PiLp p F)},
+      ξ ∈ OptimizationDynamics.VariationalAnalysis.limitingSubdiff (fun y ↦ ↑(∑ i, f i (y.ofLp i))) x ↔
+        ∀ (i : ι),
+          (ξ ∘SL ↑(PiLp.continuousLinearEquiv p ℝ F).symm) ∘SL ContinuousLinearMap.single ℝ F i ∈
+            OptimizationDynamics.VariationalAnalysis.limitingSubdiff (fun z ↦ ↑(f i z)) (x.ofLp i)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.mem_limitingSubdiff_sum_piLp_coe_iff
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.mem_frechetSubdiff_sum_euclidean_iff : ∀ {ι : Type u_1} [inst : Fintype ι]
+  {f : ι → ℝ → ℝ} {x g : EuclideanSpace ℝ ι},
+  (InnerProductSpace.toDual ℝ (EuclideanSpace ℝ ι)) g ∈
+      OptimizationDynamics.VariationalAnalysis.frechetSubdiff (fun y ↦ ↑(∑ i, f i (y.ofLp i))) x ↔
+    ∀ (i : ι),
+      g.ofLp i • ContinuousLinearMap.id ℝ ℝ ∈
+        OptimizationDynamics.VariationalAnalysis.frechetSubdiff (fun t ↦ ↑(f i t)) (x.ofLp i)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.mem_frechetSubdiff_sum_euclidean_iff
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.mem_limitingSubdiff_sum_euclidean_iff : ∀ {ι : Type u_1} [inst : Fintype ι]
+  {f : ι → ℝ → ℝ},
+  (∀ (i : ι), Continuous (f i)) →
+    ∀ {x g : EuclideanSpace ℝ ι},
+      (InnerProductSpace.toDual ℝ (EuclideanSpace ℝ ι)) g ∈
+          OptimizationDynamics.VariationalAnalysis.limitingSubdiff (fun y ↦ ↑(∑ i, f i (y.ofLp i))) x ↔
+        ∀ (i : ι),
+          g.ofLp i • ContinuousLinearMap.id ℝ ℝ ∈
+            OptimizationDynamics.VariationalAnalysis.limitingSubdiff (fun t ↦ ↑(f i t)) (x.ofLp i)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.mem_limitingSubdiff_sum_euclidean_iff
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.zero_mem_limitingSubdiff_add_sum_euclidean_iff : ∀ {ι : Type u_1}
+  [inst : Fintype ι] {G : EuclideanSpace ℝ ι → ℝ} {f : ι → ℝ → ℝ} {x : EuclideanSpace ℝ ι},
+  ContDiffAt ℝ 1 G x →
+    (∀ (i : ι), Continuous (f i)) →
+      (0 ∈ OptimizationDynamics.VariationalAnalysis.limitingSubdiff (fun y ↦ ↑(G y + ∑ i, f i (y.ofLp i))) x ↔
+        ∀ (i : ι),
+          -(gradient G x).ofLp i • ContinuousLinearMap.id ℝ ℝ ∈
+            OptimizationDynamics.VariationalAnalysis.limitingSubdiff (fun t ↦ ↑(f i t)) (x.ofLp i))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.zero_mem_limitingSubdiff_add_sum_euclidean_iff
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.zero_mem_limitingSubdiff_add_sum_euclidean_iff_of_hasFDerivAt : ∀
+  {ι : Type u_1} [inst : Fintype ι] {G : EuclideanSpace ℝ ι → ℝ} {G' : StrongDual ℝ (EuclideanSpace ℝ ι)}
+  {f : ι → ℝ → ℝ} {x : EuclideanSpace ℝ ι},
+  HasFDerivAt G G' x →
+    (∀ᶠ (y : EuclideanSpace ℝ ι) in nhds x, DifferentiableAt ℝ G y) →
+      ContinuousAt (fderiv ℝ G) x →
+        (∀ (i : ι), Continuous (f i)) →
+          (0 ∈ OptimizationDynamics.VariationalAnalysis.limitingSubdiff (fun y ↦ ↑(G y + ∑ i, f i (y.ofLp i))) x ↔
+            ∀ (i : ι),
+              -(gradient G x).ofLp i • ContinuousLinearMap.id ℝ ℝ ∈
+                OptimizationDynamics.VariationalAnalysis.limitingSubdiff (fun t ↦ ↑(f i t)) (x.ofLp i))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.zero_mem_limitingSubdiff_add_sum_euclidean_iff_of_hasFDerivAt

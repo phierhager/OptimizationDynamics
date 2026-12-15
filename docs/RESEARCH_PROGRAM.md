@@ -14,7 +14,7 @@ stated in its evidence. **Partial** identifies a restricted theorem, interface-o
 or a remaining generalization. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 3 Checked, 87 Partial, 545 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 3 Checked, 88 Partial, 544 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -503,8 +503,8 @@ its existing local and upstream coverage and select a precise full or restricted
 | 17.01 | General stochastic game structure. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): Finite discounted general-sum games only. |
 | 17.02 | Joint action spaces. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): Dependent player action types, finite product joint action space. |
 | 17.03 | Agent-specific reward functions. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): Player-specific expected costs, minimized rather than rewards maximized. |
-| 17.04 | Joint policy profiles. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): Stationary randomized policy profiles. |
-| 17.05 | Independent randomized policies. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): Existing static product mixed strategies reused statewise. |
+| 17.04 | Joint policy profiles. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): Stationary general-sum profiles; [History](../OptimizationDynamics/Game/Stochastic/History.lean): two-player zero-sum full-history behavioral profiles and actual joint history laws. |
+| 17.05 | Independent randomized policies. | Partial | [History](../OptimizationDynamics/Game/Stochastic/History.lean): Independent action randomization conditional on the entire sampled history; existing product mixed strategies reused. General-sum history-profile interfaces remain open. |
 | 17.06 | Correlated joint policies. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): Player evaluation through the joint-action MDP; dynamic correlation equilibria remain open. |
 | 17.07 | Policy-induced state transitions. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): FiniteControlledProcess mixes joint actions into state-transition rows. |
 | 17.08 | Individual value functions. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): Constructed discounted stationary profile values. |
@@ -514,14 +514,14 @@ its existing local and upstream coverage and select a precise full or restricted
 | 17.12 | Policy-space Nash equilibria. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): `policyGame` and statewise stationary perfection imply Nash for each probability initial law. |
 | 17.13 | Markov perfect equilibria. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): Stationary perfection defined statewise against stationary randomized deviations; existence is not proved. |
 | 17.14 | Approximate Markov equilibria. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): Statewise approximate stationary perfection and its zero-error equivalence. |
-| 17.15 | Markov perfect equilibrium existence. | Unassessed | — |
+| 17.15 | Markov perfect equilibrium existence. | Partial | [History](../OptimizationDynamics/Game/Stochastic/History.lean): Finite discounted zero-sum specialization constructs stationary Shapley saddle strategies against all full-history behavioral deviations at all initial states. General-sum existence remains open. |
 | 17.16 | Fink's stationary equilibrium theorem. | Unassessed | — |
 | 17.17 | Shapley operator. | Partial | [ZeroSum](../OptimizationDynamics/Game/Stochastic/ZeroSum.lean): Mixed minimax at each state, using the existing finite matrix saddle theorem. |
 | 17.18 | Shapley contraction theorem. | Partial | [ZeroSum](../OptimizationDynamics/Game/Stochastic/ZeroSum.lean): Finite discounted supremum-norm contraction, with a constructed fixed point. |
-| 17.19 | Zero-sum stochastic game value existence. | Partial | [ZeroSum](../OptimizationDynamics/Game/Stochastic/ZeroSum.lean): Constructed Shapley value and stationary randomized saddle; history-dependent opponents remain open. |
+| 17.19 | Zero-sum stochastic game value existence. | Partial | [History](../OptimizationDynamics/Game/Stochastic/History.lean): Constructed finite discounted Shapley value and stationary strategies with opposite guarantees against every full-history behavioral opponent for every initial distribution. General measurable and undiscounted cases remain open. |
 | 17.20 | Zero-sum stochastic game value iteration. | Partial | [ZeroSum](../OptimizationDynamics/Game/Stochastic/ZeroSum.lean): Geometric Shapley convergence and residual bounds. |
 | 17.21 | General-sum coupled Bellman equations. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): `isMarkovPerfect_iff_bellman_best_response`; no Fink existence theorem. |
-| 17.22 | Stochastic game minimax theory. | Partial | [ZeroSum](../OptimizationDynamics/Game/Stochastic/ZeroSum.lean): Stationary randomized minimax at every state; general measurable and history-dependent versions remain open. |
+| 17.22 | Stochastic game minimax theory. | Partial | [History](../OptimizationDynamics/Game/Stochastic/History.lean): An attained stationary saddle against all full-history behavioral opponents, using conditional matrix saddles and discounted Bellman verification. General measurable and undiscounted models remain open. |
 | 17.23 | Dynamic correlated equilibria. | Unassessed | — |
 | 17.24 | Markov coarse correlated equilibria. | Unassessed | — |
 | 17.25 | Dynamic exploitability. | Unassessed | — |

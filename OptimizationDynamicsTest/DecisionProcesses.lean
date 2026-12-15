@@ -7,6 +7,7 @@ import OptimizationDynamics.DecisionProcess.Finite.Occupancy
 import OptimizationDynamics.DecisionProcess.Finite.HistoryOptimality
 import OptimizationDynamics.Convergence.DecisionProcess.QIteration
 import OptimizationDynamics.Game.Stochastic.ZeroSum
+import OptimizationDynamics.Game.Stochastic.History
 import OptimizationDynamics.Probability.FiniteKernel
 import OptimizationDynamics.Probability.StateActionProcess
 import OptimizationDynamics.OptimalControl.FiniteHorizon
@@ -202,12 +203,52 @@ private theorem pennies_half_left (q : Bool → ℝ) : Game.matrixPayoff pennies
 private theorem pennies_half_right (p : Bool → ℝ) : Game.matrixPayoff pennies p half = 0 := by
   simp [Game.matrixPayoff, FiniteProbability.expectation, pennies, half]
 
-example : Game.matrixValue pennies = 0 := by
+private theorem pennies_value : Game.matrixValue pennies = 0 := by
   let z : Game.MatrixSaddle pennies := {
     row := ⟨half, half_mem⟩
     col := ⟨half, half_mem⟩
     isSaddle := fun p _ q _ ↦ by rw [pennies_half_left, pennies_half_right] }
   exact z.payoff_eq_value.symm.trans (pennies_half_left half)
+
+private noncomputable def repeatedPennies : FiniteZeroSumGame PUnit Bool Bool where
+  jointModel := {
+    toFiniteControlledProcess := FiniteControlledProcess.deterministic (fun _ _ ↦ PUnit.unit)
+    cost := fun _ ab ↦ 1 + pennies ab.1 ab.2
+    discount := ⟨1 / 2, by norm_num⟩
+    discount_lt_one := by change (1 / 2 : ℝ) < 1; norm_num }
+
+private theorem repeatedPennies_actionMatrix (s : PUnit) :
+    repeatedPennies.actionMatrix (fun _ ↦ 2) s = fun a b ↦ pennies a b + 2 := by
+  funext a b
+  rw [FiniteZeroSumGame.actionMatrix, FiniteMDP.actionValue,
+    FiniteProbability.expectation_const (repeatedPennies.jointModel.transition_mem s (a, b))]
+  change 1 + pennies a b + (1 / 2 : ℝ) * 2 = pennies a b + 2
+  ring
+
+private theorem repeatedPennies_value : repeatedPennies.value = fun _ ↦ 2 := by
+  apply (repeatedPennies.value_unique ?_).symm
+  funext s
+  rw [FiniteZeroSumGame.shapleyOperator, repeatedPennies_actionMatrix,
+    Game.matrixValue_add_const, pennies_value]
+  norm_num
+
+example (q : FiniteZeroSumGame.HistoryStrategy PUnit Bool Bool Bool) :
+    repeatedPennies.historyValue
+      (FiniteZeroSumGame.stationaryHistoryStrategy repeatedPennies.minimizingPolicy) q
+        (fun _ ↦ 1) ≤ 2 := by
+  have h := repeatedPennies.historyValue_minimizingPolicy_le q
+    (by norm_num [simplex] : (fun _ : PUnit ↦ (1 : ℝ)) ∈ simplex PUnit)
+  simpa only [repeatedPennies_value, FiniteProbability.expectation_const
+    (by norm_num [simplex] : (fun _ : PUnit ↦ (1 : ℝ)) ∈ simplex PUnit)] using h
+
+example (p : FiniteZeroSumGame.HistoryStrategy PUnit Bool Bool Bool) :
+    2 ≤ repeatedPennies.historyValue p
+      (FiniteZeroSumGame.stationaryHistoryStrategy repeatedPennies.maximizingPolicy)
+        (fun _ ↦ 1) := by
+  have h := repeatedPennies.le_historyValue_maximizingPolicy p
+    (by norm_num [simplex] : (fun _ : PUnit ↦ (1 : ℝ)) ∈ simplex PUnit)
+  simpa only [repeatedPennies_value, FiniteProbability.expectation_const
+    (by norm_num [simplex] : (fun _ : PUnit ↦ (1 : ℝ)) ∈ simplex PUnit)] using h
 
 example : ¬ ∃ a b : Bool, ∀ a' b', pennies a b' ≤ pennies a' b := by
   rintro ⟨a, b, h⟩

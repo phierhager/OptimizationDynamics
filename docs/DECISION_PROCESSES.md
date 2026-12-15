@@ -25,11 +25,13 @@ They are opt-in and use the pinned Lean and mathlib v4.34.1 without additional d
 | `DecisionProcess.Finite.OccupancyPolicy` | Realization of every feasible discounted occupancy by a stationary randomized policy; attained primal and dual LPs |
 | `DecisionProcess.Finite.MarginalFlow` | Discounted stationary realization of every admissible time-dependent marginal flow and randomized Markov schedule |
 | `DecisionProcess.Finite.HistoryOptimality` | Stationary occupancy and cost equivalence for all randomized full-history policies, and an attained Bellman optimum against them |
+| `DecisionProcess.Finite.HistoryVerification` | Conditional Bellman inequalities imply upper and lower full-history return bounds via a discounted potential identity |
 | `Convergence.DecisionProcess.ValueIteration` | Policy-evaluation convergence; geometric value-iteration error and a posteriori bounds |
 | `Convergence.DecisionProcess.QIteration` | Exact Q-value iteration, geometric supremum-norm errors, and a posteriori residual bounds |
 | `Convergence.DecisionProcess.PolicyIteration` | Geometric value convergence and finite attainment of the optimal value by exact policy iteration, including randomized initial policies |
 | `Game.Stochastic.Basic` | General-sum finite Markov games, induced best-response MDPs, stationary best-response existence, and Markov perfection as coupled Bellman equations |
 | `Game.Stochastic.ZeroSum` | Mixed Shapley contraction, a constructed value, and attained stationary randomized minimax strategies |
+| `Game.Stochastic.History` | Stationary Shapley strategies guarantee the value against all full-history behavioral opponents for every initial distribution |
 | `Convergence.Game.Shapley` | Shapley iteration convergence and residual error bounds |
 | `OptimalControl.FiniteHorizon` | Nonautonomous discrete-time backward induction and an attained globally optimal feedback policy |
 | `Game.MeanField.FiniteOccupancy` | Finite discounted population coupling, optimal responses to frozen populations, and population uniqueness under strict Lasry–Lions monotonicity |
@@ -41,8 +43,11 @@ expected discounted cost is a summable series of these finite-dimensional expect
 stationary randomized policy reproduces its entire discounted occupancy for each initial law;
 the deterministic stationary Bellman policy attains the optimum for all initial laws at once.
 
-The Markov-game perfection and zero-sum minimax comparisons currently quantify over stationary
-randomized deviations at every initial state. The measurable infinite-trajectory API offers
+The general-sum Markov-game perfection comparison currently quantifies over stationary randomized
+deviations at every initial state. The zero-sum minimax guarantees include all full-history
+behavioral opponents: each player sees the full sampled state and joint-action past, and action
+draws are independent conditional on that history. The same stationary Shapley strategies
+guarantee the value for every initial distribution. The measurable infinite-trajectory API offers
 both state-only laws and laws recording every sampled state-action pair. Its full-history
 policies choose an initial action conditional on the initial state, then each later action
 conditional on the entire sampled past and the newly sampled state. Initial marginals and
@@ -122,7 +127,9 @@ or concentration inequality is asserted by that bound.
 For zero-sum games the row player minimizes and the column player maximizes. Each Shapley
 update solves an attained **mixed** matrix saddle problem using the existing finite minimax
 theorem. The fixed point yields stationary strategies that guarantee opposite inequalities
-against all stationary randomized opponents at every state.
+against all full-history behavioral opponents, for every initial state or initial distribution.
+The proof averages the conditional matrix saddle inequalities over the constructed finite
+history laws, then uses the discounted Bellman potential identity.
 
 ## Checked examples and further work
 
@@ -130,6 +137,8 @@ against all stationary randomized opponents at every state.
 MDP with action-dependent transitions, the cost of a strictly worse policy, the occupancy LP
 optimum and mass, the finite-to-measurable integral bridge, the zero-discount boundary,
 matching pennies with no pure saddle, and a delayed terminal reward in finite-horizon control.
+Discounted repeated matching pennies with an added stage cost checks value `2` at discount
+`1/2` and both guarantees against arbitrary full-history opponents.
 It also checks the joint marginal of a policy that remembers its first random action even when
 its present state no longer reveals it.
 [FiniteProbability.lean](../OptimizationDynamicsTest/FiniteProbability.lean) checks a periodic

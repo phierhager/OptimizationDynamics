@@ -2,6 +2,7 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.FiniteZeroSumGame.exists_stationary_saddle_against_history_policies" = "Stationary Shapley saddle guarantees against all full-history behavioral opponents"
 "OptimizationDynamics.FiniteMDP.qOperator_contracting" = "Supremum-norm contraction of the discounted Q-Bellman operator"
 "OptimizationDynamics.FiniteMDP.policyValue_qGreedy_error_le" = "Policy-loss guarantee for a greedy approximate Q-function"
 "OptimizationDynamics.FiniteMDP.qValueIteration_last_iterate_convergence" = "Exact discounted Q-value iteration convergence"

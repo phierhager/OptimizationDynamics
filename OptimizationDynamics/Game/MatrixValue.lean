@@ -68,6 +68,35 @@ theorem MatrixSaddle.payoff_eq_value {C : A → B → ℝ} (z : MatrixSaddle C) 
       (z.isSaddle z.row.1 z.row.2 w.col.1 w.col.2))
 
 omit [Nonempty A] [Nonempty B] in
+/-- Adding a constant to every cost shifts every mixed payoff by that constant. -/
+theorem matrixPayoff_add_const (C : A → B → ℝ) (c : ℝ) {p : A → ℝ} {q : B → ℝ}
+    (hp : p ∈ simplex A) (hq : q ∈ simplex B) :
+    matrixPayoff (fun a b ↦ C a b + c) p q = matrixPayoff C p q + c := by
+  change FiniteProbability.expectation p
+    (fun a ↦ FiniteProbability.expectation q (C a + fun _ ↦ c)) = _
+  simp_rw [FiniteProbability.expectation_add, FiniteProbability.expectation_const hq]
+  change FiniteProbability.expectation p
+    ((fun a ↦ FiniteProbability.expectation q (C a)) + fun _ ↦ c) = _
+  rw [FiniteProbability.expectation_add, FiniteProbability.expectation_const hp]
+  rfl
+
+/-- A constant shift of all matrix costs shifts the minimax value by the same amount. -/
+theorem matrixValue_add_const (C : A → B → ℝ) (c : ℝ) :
+    matrixValue (fun a b ↦ C a b + c) = matrixValue C + c := by
+  let z := matrixSaddle C
+  let w : MatrixSaddle (fun a b ↦ C a b + c) := {
+    row := z.row
+    col := z.col
+    isSaddle := fun p hp q hq ↦ by
+      rw [matrixPayoff_add_const C c z.row.2 hq, matrixPayoff_add_const C c hp z.col.2]
+      exact add_le_add (z.isSaddle p hp q hq) (le_refl c) }
+  calc
+    matrixValue (fun a b ↦ C a b + c) =
+        matrixPayoff (fun a b ↦ C a b + c) w.row.1 w.col.1 := w.payoff_eq_value.symm
+    _ = matrixPayoff C z.row.1 z.col.1 + c := matrixPayoff_add_const C c z.row.2 z.col.2
+    _ = matrixValue C + c := by rw [z.payoff_eq_value]
+
+omit [Nonempty A] [Nonempty B] in
 theorem matrixPayoff_mono {C D : A → B → ℝ} (h : ∀ a b, C a b ≤ D a b)
     {p : A → ℝ} {q : B → ℝ} (hp : p ∈ simplex A) (hq : q ∈ simplex B) :
     matrixPayoff C p q ≤ matrixPayoff D p q :=

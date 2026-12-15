@@ -21,6 +21,8 @@
   empirical-average bias through the Poisson equation.
 - Add general-sum Markov-game best-response MDPs and coupled Bellman characterizations,
   mixed Shapley iteration, and stationary randomized zero-sum saddle strategies.
+- Extend the zero-sum saddle guarantees to all full-history behavioral opponents, using
+  constructed state-action history laws and discounted Bellman verification.
 - Add discrete finite-horizon optimal feedback and finite discounted mean-field population
   uniqueness under strict Lasry–Lions monotonicity. The mean-field result is a finite occupancy
   specialization and does not assert consistency existence or PDE theory.

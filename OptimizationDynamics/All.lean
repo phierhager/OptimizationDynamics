@@ -91,6 +91,7 @@ public import OptimizationDynamics.ConvexOptimization
 public import OptimizationDynamics.DecisionProcess.Finite.ActionValue
 public import OptimizationDynamics.DecisionProcess.Finite.Basic
 public import OptimizationDynamics.DecisionProcess.Finite.HistoryOptimality
+public import OptimizationDynamics.DecisionProcess.Finite.HistoryVerification
 public import OptimizationDynamics.DecisionProcess.Finite.MarginalFlow
 public import OptimizationDynamics.DecisionProcess.Finite.Occupancy
 public import OptimizationDynamics.DecisionProcess.Finite.OccupancyPolicy
@@ -252,6 +253,7 @@ public import OptimizationDynamics.Game.Potential
 public import OptimizationDynamics.Game.Rosen
 public import OptimizationDynamics.Game.Stability
 public import OptimizationDynamics.Game.Stochastic.Basic
+public import OptimizationDynamics.Game.Stochastic.History
 public import OptimizationDynamics.Game.Stochastic.ZeroSum
 public import OptimizationDynamics.Game.Transport.Finite
 public import OptimizationDynamics.Game.Transport.Measure

@@ -130,27 +130,60 @@ theorem IsMarginalFlow.occupancy_feasible {μ : S → ℝ} {x : ℕ → (s : S) 
 noncomputable def marginalReturn (x : ℕ → (s : S) → A s → ℝ) : ℝ :=
   ∑' n, (M.discount : ℝ) ^ n * ∑ s, ∑ a, x n s a * M.cost s a
 
-/-- Discounted return equals the linear objective of the discounted occupation. -/
-theorem IsMarginalFlow.return_eq_occupancyCost {μ : S → ℝ}
-    {x : ℕ → (s : S) → A s → ℝ} (hx : M.IsMarginalFlow μ x) (hμ : μ ∈ simplex S) :
-    M.marginalReturn x = M.occupancyCost (M.marginalOccupancy x) := by
+/-- Any finite observable has the same discounted marginal sum and occupation objective. -/
+theorem IsMarginalFlow.weighted_sum_eq {μ : S → ℝ}
+    {x : ℕ → (s : S) → A s → ℝ} (hx : M.IsMarginalFlow μ x) (hμ : μ ∈ simplex S)
+    (g : (s : S) → A s → ℝ) :
+    (∑' n, (M.discount : ℝ) ^ n * ∑ s, ∑ a, x n s a * g s a) =
+      ∑ s, ∑ a, M.marginalOccupancy x s a * g s a := by
   have hs (s : S) : Summable (fun n ↦ ∑ a,
-      ((M.discount : ℝ) ^ n * x n s a) * M.cost s a) :=
+      ((M.discount : ℝ) ^ n * x n s a) * g s a) :=
     (hasSum_sum (fun a _ ↦
-      ((hx.summable_discounted M hμ s a).mul_right (M.cost s a)).hasSum)).summable
+      ((hx.summable_discounted M hμ s a).mul_right (g s a)).hasSum)).summable
   calc
-    M.marginalReturn x = ∑' n, ∑ s, ∑ a,
-        ((M.discount : ℝ) ^ n * x n s a) * M.cost s a := by
-      simp only [marginalReturn, mul_sum, mul_assoc]
-    _ = ∑ s, ∑' n, ∑ a, ((M.discount : ℝ) ^ n * x n s a) * M.cost s a :=
+    _ = ∑' n, ∑ s, ∑ a, ((M.discount : ℝ) ^ n * x n s a) * g s a := by
+      simp only [mul_sum, mul_assoc]
+    _ = ∑ s, ∑' n, ∑ a, ((M.discount : ℝ) ^ n * x n s a) * g s a :=
       Summable.tsum_finsetSum (fun s _ ↦ hs s)
-    _ = M.occupancyCost (M.marginalOccupancy x) := by
-      unfold occupancyCost
+    _ = _ := by
       apply sum_congr rfl
       intro s _
       rw [Summable.tsum_finsetSum (fun a _ ↦
-        (hx.summable_discounted M hμ s a).mul_right (M.cost s a))]
+        (hx.summable_discounted M hμ s a).mul_right (g s a))]
       simp only [tsum_mul_right, marginalOccupancy]
+
+/-- Discounted return equals the linear objective of the discounted occupation. -/
+theorem IsMarginalFlow.return_eq_occupancyCost {μ : S → ℝ}
+    {x : ℕ → (s : S) → A s → ℝ} (hx : M.IsMarginalFlow μ x) (hμ : μ ∈ simplex S) :
+    M.marginalReturn x = M.occupancyCost (M.marginalOccupancy x) :=
+  hx.weighted_sum_eq M hμ M.cost
+
+/-- The discounted sum of expected Bellman advantages telescopes to return minus potential. -/
+theorem IsMarginalFlow.return_sub_expectation_eq {μ : S → ℝ}
+    {x : ℕ → (s : S) → A s → ℝ} (hx : M.IsMarginalFlow μ x) (hμ : μ ∈ simplex S)
+    (v : S → ℝ) :
+    M.marginalReturn x - FiniteProbability.expectation μ v =
+      ∑' n, (M.discount : ℝ) ^ n * ∑ s, ∑ a, x n s a * (M.actionValue v s a - v s) := by
+  rw [hx.return_eq_occupancyCost M hμ,
+    ← (hx.occupancy_feasible M hμ).advantage_identity M v]
+  exact (hx.weighted_sum_eq M hμ _).symm
+
+/-- Nonpositive expected Bellman advantages at every time give an upper return bound. -/
+theorem IsMarginalFlow.return_le_of_step_advantage_nonpos {μ : S → ℝ}
+    {x : ℕ → (s : S) → A s → ℝ} (hx : M.IsMarginalFlow μ x) (hμ : μ ∈ simplex S)
+    (v : S → ℝ) (hv : ∀ n, (∑ s, ∑ a, x n s a * (M.actionValue v s a - v s)) ≤ 0) :
+    M.marginalReturn x ≤ FiniteProbability.expectation μ v := by
+  rw [← sub_nonpos, hx.return_sub_expectation_eq M hμ v]
+  exact tsum_nonpos fun n ↦ mul_nonpos_of_nonneg_of_nonpos
+    (pow_nonneg M.discount.coe_nonneg _) (hv n)
+
+/-- Nonnegative expected Bellman advantages at every time give a lower return bound. -/
+theorem IsMarginalFlow.le_return_of_step_advantage_nonneg {μ : S → ℝ}
+    {x : ℕ → (s : S) → A s → ℝ} (hx : M.IsMarginalFlow μ x) (hμ : μ ∈ simplex S)
+    (v : S → ℝ) (hv : ∀ n, 0 ≤ ∑ s, ∑ a, x n s a * (M.actionValue v s a - v s)) :
+    FiniteProbability.expectation μ v ≤ M.marginalReturn x := by
+  rw [← sub_nonneg, hx.return_sub_expectation_eq M hμ v]
+  exact tsum_nonneg fun n ↦ mul_nonneg (pow_nonneg M.discount.coe_nonneg _) (hv n)
 
 variable [∀ s, Nonempty (A s)]
 

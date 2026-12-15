@@ -235,6 +235,25 @@ info: @OptimizationDynamics.FiniteZeroSumGame.exists_stationary_saddle : ∀ {S 
 #check @OptimizationDynamics.FiniteZeroSumGame.exists_stationary_saddle
 
 /--
+info: @OptimizationDynamics.FiniteZeroSumGame.exists_stationary_saddle_against_history_policies : ∀ {S : Type u_1}
+  {A : Type u_2} {B : Type u_3} [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype B]
+  (G : OptimizationDynamics.FiniteZeroSumGame S A B) [inst_3 : Nonempty A] [inst_4 : Nonempty B],
+  ∃ p q,
+    ∀ μ ∈ OptimizationDynamics.simplex S,
+      G.historyValue (OptimizationDynamics.FiniteZeroSumGame.stationaryHistoryStrategy p)
+            (OptimizationDynamics.FiniteZeroSumGame.stationaryHistoryStrategy q) μ =
+          OptimizationDynamics.FiniteProbability.expectation μ G.value ∧
+        (∀ (q' : OptimizationDynamics.FiniteZeroSumGame.HistoryStrategy S A B B),
+            G.historyValue (OptimizationDynamics.FiniteZeroSumGame.stationaryHistoryStrategy p) q' μ ≤
+              OptimizationDynamics.FiniteProbability.expectation μ G.value) ∧
+          ∀ (p' : OptimizationDynamics.FiniteZeroSumGame.HistoryStrategy S A B A),
+            OptimizationDynamics.FiniteProbability.expectation μ G.value ≤
+              G.historyValue p' (OptimizationDynamics.FiniteZeroSumGame.stationaryHistoryStrategy q) μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteZeroSumGame.exists_stationary_saddle_against_history_policies
+
+/--
 info: @OptimizationDynamics.FiniteZeroSumGame.shapley_last_iterate_convergence : ∀ {S : Type u_1} {A : Type u_2}
   {B : Type u_3} [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype B] [inst_3 : Nonempty A]
   [inst_4 : Nonempty B] (G : OptimizationDynamics.FiniteZeroSumGame S A B) (v : S → ℝ),

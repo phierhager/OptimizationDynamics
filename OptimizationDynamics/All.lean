@@ -35,6 +35,7 @@ public import OptimizationDynamics.Convergence.Game.OptimisticRotation
 public import OptimizationDynamics.Convergence.Game.PotentialFictitiousPlay
 public import OptimizationDynamics.Convergence.Game.Replicator
 public import OptimizationDynamics.Convergence.Game.Shapley
+public import OptimizationDynamics.Convergence.Game.ShapleyPolicies
 public import OptimizationDynamics.Convergence.Game.ZeroSumBestResponse
 public import OptimizationDynamics.Convergence.GradientDescent.Nonconvex
 public import OptimizationDynamics.Convergence.GradientDescent.OneStep
@@ -252,6 +253,7 @@ public import OptimizationDynamics.Game.PopulationDynamics
 public import OptimizationDynamics.Game.Potential
 public import OptimizationDynamics.Game.Rosen
 public import OptimizationDynamics.Game.Stability
+public import OptimizationDynamics.Game.Stochastic.Approximate
 public import OptimizationDynamics.Game.Stochastic.Basic
 public import OptimizationDynamics.Game.Stochastic.History
 public import OptimizationDynamics.Game.Stochastic.ZeroSum

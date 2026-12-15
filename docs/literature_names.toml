@@ -2,6 +2,11 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.FiniteZeroSumGame.history_saddle_gap_le_residual" = "Full-history approximate saddle certificate from the Shapley residual"
+"OptimizationDynamics.FiniteZeroSumGame.shapley_value_error_le" = "Geometric supremum-norm Shapley continuation error"
+"OptimizationDynamics.FiniteZeroSumGame.shapley_policy_gap_le" = "Uniform full-history saddle-gap rate for extracted Shapley strategies"
+"OptimizationDynamics.FiniteZeroSumGame.shapley_extracted_value_error_le" = "Geometric actual-payoff error for extracted Shapley strategies"
+"OptimizationDynamics.FiniteZeroSumGame.shapley_extracted_value_convergence" = "Actual discounted-payoff convergence of extracted Shapley strategies"
 "OptimizationDynamics.FiniteZeroSumGame.exists_stationary_saddle_against_history_policies" = "Stationary Shapley saddle guarantees against all full-history behavioral opponents"
 "OptimizationDynamics.FiniteMDP.qOperator_contracting" = "Supremum-norm contraction of the discounted Q-Bellman operator"
 "OptimizationDynamics.FiniteMDP.policyValue_qGreedy_error_le" = "Policy-loss guarantee for a greedy approximate Q-function"

@@ -43,6 +43,16 @@ variable {S A} (M : FiniteMDP S A)
 def actionValue (v : S → ℝ) (s : S) (a : A s) : ℝ :=
   M.cost s a + M.discount * FiniteProbability.expectation (M.transition s a) v
 
+/-- A constant shift of continuation values is discounted by one environment step. -/
+theorem actionValue_add_const (v : S → ℝ) (c : ℝ) (s : S) (a : A s) :
+    M.actionValue (fun t ↦ v t + c) s a = M.actionValue v s a + M.discount * c := by
+  change M.cost s a + M.discount *
+    FiniteProbability.expectation (M.transition s a) (v + fun _ ↦ c) = _
+  rw [FiniteProbability.expectation_add,
+    FiniteProbability.expectation_const (M.transition_mem s a)]
+  simp only [actionValue]
+  ring
+
 theorem actionValue_mono {v w : S → ℝ} (h : v ≤ w) (s : S) (a : A s) :
     M.actionValue v s a ≤ M.actionValue w s a :=
   add_le_add_right (mul_le_mul_of_nonneg_left
@@ -65,6 +75,15 @@ variable [∀ s, Fintype (A s)]
 /-- Bellman expectation operator for a stationary randomized policy. -/
 def policyOperator (π : StationaryPolicy S A) (v : S → ℝ) : S → ℝ :=
   fun s ↦ FiniteProbability.expectation (π s).1 (M.actionValue v s)
+
+/-- Averaging actions preserves the discounted constant shift of continuation values. -/
+theorem policyOperator_add_const (π : StationaryPolicy S A) (v : S → ℝ) (c : ℝ) (s : S) :
+    M.policyOperator π (fun t ↦ v t + c) s = M.policyOperator π v s + M.discount * c := by
+  have heq : M.actionValue (fun t ↦ v t + c) s =
+      M.actionValue v s + fun _ ↦ M.discount * c := funext (M.actionValue_add_const v c s)
+  rw [policyOperator, heq, FiniteProbability.expectation_add,
+    FiniteProbability.expectation_const (π s).2]
+  rfl
 
 theorem policyOperator_mono (π : StationaryPolicy S A) : Monotone (M.policyOperator π) :=
   fun _ _ h s ↦ FiniteProbability.expectation_mono (π s).2

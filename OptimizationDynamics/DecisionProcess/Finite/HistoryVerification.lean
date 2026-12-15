@@ -65,4 +65,46 @@ theorem le_historyReturn_of_le_policyOperator (π : FullHistoryPolicy A) {μ : S
   exact sum_nonneg fun s _ ↦ sum_nonneg fun h _ ↦ mul_nonneg
     (M.historyStateLaw_nonneg π hμ n h s) (sub_nonneg.mpr (hv n h s))
 
+/-- A uniform conditional Bellman error accumulates to at most `c / (1-discount)` in
+expected discounted cost, for any full-history policy and probability initial law. -/
+theorem historyReturn_le_of_policyOperator_le_add (π : FullHistoryPolicy A) {μ : S → ℝ}
+    (hμ : μ ∈ simplex S) (v : S → ℝ) (c : ℝ)
+    (hv : ∀ n h s, M.policyOperator (π n h) v s ≤ v s + c) :
+    M.historyReturn π μ ≤ FiniteProbability.expectation μ v + c / (1 - M.discount) := by
+  have hγ : (1 - (M.discount : ℝ)) ≠ 0 := ne_of_gt (sub_pos.mpr M.discount_lt_one)
+  have heq : c + M.discount * (c / (1 - M.discount)) = c / (1 - M.discount) := by
+    field_simp [hγ]
+    ring
+  calc
+    M.historyReturn π μ ≤
+        FiniteProbability.expectation μ (fun s ↦ v s + c / (1 - M.discount)) := by
+      apply M.historyReturn_le_of_policyOperator_le π hμ
+      intro n h s
+      rw [M.policyOperator_add_const]
+      linarith [hv n h s]
+    _ = _ := by
+      change FiniteProbability.expectation μ (v + fun _ ↦ c / (1 - M.discount)) = _
+      rw [FiniteProbability.expectation_add, FiniteProbability.expectation_const hμ]
+
+/-- A lower conditional Bellman bound with uniform slack gives the corresponding lower
+discounted-return bound against arbitrary full-history policies. -/
+theorem le_historyReturn_of_sub_le_policyOperator (π : FullHistoryPolicy A) {μ : S → ℝ}
+    (hμ : μ ∈ simplex S) (v : S → ℝ) (c : ℝ)
+    (hv : ∀ n h s, v s - c ≤ M.policyOperator (π n h) v s) :
+    FiniteProbability.expectation μ v - c / (1 - M.discount) ≤ M.historyReturn π μ := by
+  have hγ : (1 - (M.discount : ℝ)) ≠ 0 := ne_of_gt (sub_pos.mpr M.discount_lt_one)
+  have heq : -c + M.discount * (-(c / (1 - M.discount))) = -(c / (1 - M.discount)) := by
+    field_simp [hγ]
+    ring
+  have hbound := M.le_historyReturn_of_le_policyOperator π hμ
+    (fun s ↦ v s + -(c / (1 - M.discount))) (fun n h s ↦ by
+      rw [M.policyOperator_add_const]
+      linarith [hv n h s])
+  have hex : FiniteProbability.expectation μ (fun s ↦ v s + -(c / (1 - M.discount))) =
+      FiniteProbability.expectation μ v - c / (1 - M.discount) := by
+    change FiniteProbability.expectation μ (v + fun _ ↦ -(c / (1 - M.discount))) = _
+    rw [FiniteProbability.expectation_add, FiniteProbability.expectation_const hμ]
+    rfl
+  rwa [hex] at hbound
+
 end OptimizationDynamics.FiniteMDP

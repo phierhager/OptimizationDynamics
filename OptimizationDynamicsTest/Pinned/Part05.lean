@@ -254,6 +254,87 @@ info: @OptimizationDynamics.FiniteZeroSumGame.exists_stationary_saddle_against_h
 #check @OptimizationDynamics.FiniteZeroSumGame.exists_stationary_saddle_against_history_policies
 
 /--
+info: @OptimizationDynamics.FiniteMDP.historyReturn_le_of_policyOperator_le_add : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] (M : OptimizationDynamics.FiniteMDP S A)
+  (π : OptimizationDynamics.FullHistoryPolicy A) {μ : S → ℝ},
+  μ ∈ OptimizationDynamics.simplex S →
+    ∀ (v : S → ℝ) (c : ℝ),
+      (∀ (n : ℕ) (h : OptimizationDynamics.ActionHistory A n) (s : S), M.policyOperator (π n h) v s ≤ v s + c) →
+        M.historyReturn π μ ≤ OptimizationDynamics.FiniteProbability.expectation μ v + c / (1 - ↑M.discount)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMDP.historyReturn_le_of_policyOperator_le_add
+
+/--
+info: @OptimizationDynamics.FiniteZeroSumGame.history_saddle_gap_le_residual : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3}
+  [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype B] [inst_3 : Nonempty A] [inst_4 : Nonempty B]
+  (G : OptimizationDynamics.FiniteZeroSumGame S A B) (v : S → ℝ)
+  (p : OptimizationDynamics.FiniteZeroSumGame.HistoryStrategy S A B A)
+  (q : OptimizationDynamics.FiniteZeroSumGame.HistoryStrategy S A B B) {μ : S → ℝ},
+  μ ∈ OptimizationDynamics.simplex S →
+    G.historyValue (OptimizationDynamics.FiniteZeroSumGame.stationaryHistoryStrategy (G.minimizingPolicyAt v)) q μ -
+        G.historyValue p (OptimizationDynamics.FiniteZeroSumGame.stationaryHistoryStrategy (G.maximizingPolicyAt v)) μ ≤
+      2 * G.shapleyResidual v / (1 - ↑G.jointModel.discount)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteZeroSumGame.history_saddle_gap_le_residual
+
+/--
+info: @OptimizationDynamics.FiniteZeroSumGame.shapley_policy_gap_le : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3}
+  [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype B] [inst_3 : Nonempty A] [inst_4 : Nonempty B]
+  (G : OptimizationDynamics.FiniteZeroSumGame S A B) (v : S → ℝ) (n : ℕ)
+  (p : OptimizationDynamics.FiniteZeroSumGame.HistoryStrategy S A B A)
+  (q : OptimizationDynamics.FiniteZeroSumGame.HistoryStrategy S A B B) {μ : S → ℝ},
+  μ ∈ OptimizationDynamics.simplex S →
+    G.historyValue
+          (OptimizationDynamics.FiniteZeroSumGame.stationaryHistoryStrategy
+            (G.minimizingPolicyAt (G.shapleyOperator^[n] v)))
+          q μ -
+        G.historyValue p
+          (OptimizationDynamics.FiniteZeroSumGame.stationaryHistoryStrategy
+            (G.maximizingPolicyAt (G.shapleyOperator^[n] v)))
+          μ ≤
+      2 * (1 + ↑G.jointModel.discount) * ↑G.jointModel.discount ^ n * ‖v - G.value‖ / (1 - ↑G.jointModel.discount)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteZeroSumGame.shapley_policy_gap_le
+
+/--
+info: @OptimizationDynamics.FiniteZeroSumGame.shapley_extracted_value_error_le : ∀ {S : Type u_1} {A : Type u_2}
+  {B : Type u_3} [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype B] [inst_3 : Nonempty A]
+  [inst_4 : Nonempty B] (G : OptimizationDynamics.FiniteZeroSumGame S A B) (v : S → ℝ) (n : ℕ) {μ : S → ℝ},
+  μ ∈ OptimizationDynamics.simplex S →
+    |G.historyValue
+            (OptimizationDynamics.FiniteZeroSumGame.stationaryHistoryStrategy
+              (G.minimizingPolicyAt (G.shapleyOperator^[n] v)))
+            (OptimizationDynamics.FiniteZeroSumGame.stationaryHistoryStrategy
+              (G.maximizingPolicyAt (G.shapleyOperator^[n] v)))
+            μ -
+          OptimizationDynamics.FiniteProbability.expectation μ G.value| ≤
+      2 * ↑G.jointModel.discount ^ n * ‖v - G.value‖ / (1 - ↑G.jointModel.discount)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteZeroSumGame.shapley_extracted_value_error_le
+
+/--
+info: @OptimizationDynamics.FiniteZeroSumGame.shapley_extracted_value_convergence : ∀ {S : Type u_1} {A : Type u_2}
+  {B : Type u_3} [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype B] [inst_3 : Nonempty A]
+  [inst_4 : Nonempty B] (G : OptimizationDynamics.FiniteZeroSumGame S A B) (v : S → ℝ) {μ : S → ℝ},
+  μ ∈ OptimizationDynamics.simplex S →
+    Filter.Tendsto
+      (fun n ↦
+        G.historyValue
+          (OptimizationDynamics.FiniteZeroSumGame.stationaryHistoryStrategy
+            (G.minimizingPolicyAt (G.shapleyOperator^[n] v)))
+          (OptimizationDynamics.FiniteZeroSumGame.stationaryHistoryStrategy
+            (G.maximizingPolicyAt (G.shapleyOperator^[n] v)))
+          μ)
+      Filter.atTop (nhds (OptimizationDynamics.FiniteProbability.expectation μ G.value))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteZeroSumGame.shapley_extracted_value_convergence
+
+/--
 info: @OptimizationDynamics.FiniteZeroSumGame.shapley_last_iterate_convergence : ∀ {S : Type u_1} {A : Type u_2}
   {B : Type u_3} [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype B] [inst_3 : Nonempty A]
   [inst_4 : Nonempty B] (G : OptimizationDynamics.FiniteZeroSumGame S A B) (v : S → ℝ),

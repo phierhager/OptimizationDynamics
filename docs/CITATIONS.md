@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 294 literature results, 2 original results, 93 folklore facts.
+Summary: 294 literature results, 2 original results, 98 folklore facts.
 
 ## Results from the literature
 
@@ -335,7 +335,12 @@ Summary: 294 literature results, 2 original results, 93 folklore facts.
 | `OptimizationDynamics.FiniteProbability.markovChain_l1_error_le` | Every initial law approaches an invariant law at the Doeblin geometric rate. |
 | `OptimizationDynamics.FiniteProbability.markovChain_l1_mixing_le` | The distance between two evolving probability laws contracts geometrically. |
 | `OptimizationDynamics.FiniteProbability.markovChain_total_variation_convergence` | Doeblin's condition gives total-variation convergence to the constructed invariant law. |
+| `OptimizationDynamics.FiniteZeroSumGame.history_saddle_gap_le_residual` | Strategies extracted from any continuation vector have a full-history saddle gap at most twice the Shapley residual divided by `1-discount`. |
 | `OptimizationDynamics.FiniteZeroSumGame.shapley_error_le_residual` | A Shapley residual bounds the supremum-norm error to the unique game fixed point. |
+| `OptimizationDynamics.FiniteZeroSumGame.shapley_extracted_value_convergence` | The actual discounted payoff of the extracted strategies converges to the game value. Convergence of the selected mixed actions at tied continuation games is not assumed. |
+| `OptimizationDynamics.FiniteZeroSumGame.shapley_extracted_value_error_le` | The extracted stationary pair's actual expected discounted payoff has a geometric error bound around the true game value. |
+| `OptimizationDynamics.FiniteZeroSumGame.shapley_policy_gap_le` | Strategies extracted from the `n`th Shapley iterate have a uniform geometric saddle-gap guarantee against arbitrary full-history behavioral opponents and initial distributions. |
+| `OptimizationDynamics.FiniteZeroSumGame.shapley_value_error_le` | Shapley continuation errors contract geometrically from any initial vector. |
 | `OptimizationDynamics.Game.IsApproxNashEquilibrium.of_abs_sub_le` | **Approximate equilibria under loss perturbations.** If two games have the same strategy sets and their losses differ by at most `δ` on the feasible profiles, every `ε`-Nash equilibrium of the first is an `(ε + 2δ)`-Nash equilibrium of the second. |
 | `OptimizationDynamics.Game.IsApproxNashEquilibrium.of_surrogate` | **Exploitability transfer from a surrogate game and a grid of deviations.** Let `G'` be a surrogate of `G` whose losses at `x` and at all feasible unilateral deviations from `x` differ from those of `G` by at most `δ`, and let every feasible deviation `y` of player `i` be covered by a grid deviation `g ∈ grid i` that is at most `c` worse in the surrogate. If no grid deviation improves the surrogate loss by more than `ε`, then `x` is an `(ε + 2δ + c)`-Nash equilibrium of `G`. |
 | `OptimizationDynamics.Game.IsNashEquilibrium.lossVector_eq_of_ne_zero` | **Indifference principle.** At a mixed Nash equilibrium, every pure action played with positive probability earns exactly the equilibrium loss. |

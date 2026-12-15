@@ -7,7 +7,7 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 149 classified results.
+Summary: 153 classified results.
 
 ## Overview
 
@@ -80,7 +80,11 @@ Summary: 149 classified results.
 ### `discountedStochasticGame`
 
 - **valueIteration**, lastIterate, Bellman residual / (1 - discount): `OptimizationDynamics.FiniteZeroSumGame.shapley_error_le_residual` (folklore)
+- **valueIteration**, lastIterate, geometric extracted-policy payoff convergence: `OptimizationDynamics.FiniteZeroSumGame.shapley_extracted_value_convergence` (folklore)
+- **valueIteration**, lastIterate, 2 discount^n initial error / (1-discount): `OptimizationDynamics.FiniteZeroSumGame.shapley_extracted_value_error_le` (folklore)
 - **valueIteration**, lastIterate, geometric with factor discount: `OptimizationDynamics.FiniteZeroSumGame.shapley_last_iterate_convergence` ([shapley1953], Successive approximation of the stochastic-game value)
+- **valueIteration**, lastIterate, 2(1+discount) discount^n initial error / (1-discount): `OptimizationDynamics.FiniteZeroSumGame.shapley_policy_gap_le` (folklore)
+- **valueIteration**, lastIterate, discount^n times initial value error: `OptimizationDynamics.FiniteZeroSumGame.shapley_value_error_le` (folklore)
 
 ### `finiteMarkovChain`
 

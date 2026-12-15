@@ -25,14 +25,16 @@ They are opt-in and use the pinned Lean and mathlib v4.34.1 without additional d
 | `DecisionProcess.Finite.OccupancyPolicy` | Realization of every feasible discounted occupancy by a stationary randomized policy; attained primal and dual LPs |
 | `DecisionProcess.Finite.MarginalFlow` | Discounted stationary realization of every admissible time-dependent marginal flow and randomized Markov schedule |
 | `DecisionProcess.Finite.HistoryOptimality` | Stationary occupancy and cost equivalence for all randomized full-history policies, and an attained Bellman optimum against them |
-| `DecisionProcess.Finite.HistoryVerification` | Conditional Bellman inequalities imply upper and lower full-history return bounds via a discounted potential identity |
+| `DecisionProcess.Finite.HistoryVerification` | Conditional Bellman inequalities imply upper and lower full-history return bounds, including uniform Bellman-error slack divided by `1-discount` |
 | `Convergence.DecisionProcess.ValueIteration` | Policy-evaluation convergence; geometric value-iteration error and a posteriori bounds |
 | `Convergence.DecisionProcess.QIteration` | Exact Q-value iteration, geometric supremum-norm errors, and a posteriori residual bounds |
 | `Convergence.DecisionProcess.PolicyIteration` | Geometric value convergence and finite attainment of the optimal value by exact policy iteration, including randomized initial policies |
 | `Game.Stochastic.Basic` | General-sum finite Markov games, induced best-response MDPs, stationary best-response existence, and Markov perfection as coupled Bellman equations |
 | `Game.Stochastic.ZeroSum` | Mixed Shapley contraction, a constructed value, and attained stationary randomized minimax strategies |
 | `Game.Stochastic.History` | Stationary Shapley strategies guarantee the value against all full-history behavioral opponents for every initial distribution |
+| `Game.Stochastic.Approximate` | Extracted strategies have a full-history saddle gap at most twice the Shapley residual divided by `1-discount` |
 | `Convergence.Game.Shapley` | Shapley iteration convergence and residual error bounds |
+| `Convergence.Game.ShapleyPolicies` | Geometric full-history saddle-gap bounds and actual-payoff convergence for strategies extracted from Shapley iterates |
 | `OptimalControl.FiniteHorizon` | Nonautonomous discrete-time backward induction and an attained globally optimal feedback policy |
 | `Game.MeanField.FiniteOccupancy` | Finite discounted population coupling, optimal responses to frozen populations, and population uniqueness under strict Lasry–Lions monotonicity |
 
@@ -130,6 +132,14 @@ theorem. The fixed point yields stationary strategies that guarantee opposite in
 against all full-history behavioral opponents, for every initial state or initial distribution.
 The proof averages the conditional matrix saddle inequalities over the constructed finite
 history laws, then uses the discounted Bellman potential identity.
+
+For any continuation approximation `v`, let `r = norm(shapleyOperator v - v)`. Solving its
+continuation matrix games constructs a stationary row strategy `p_v` and column strategy `q_v`.
+Against any full-history opponents `p'`, `q'`, their cross-saddle gap obeys
+`J(p_v,q') - J(p',q_v) ≤ 2*r/(1-discount)`. The extracted pair's actual expected cost is
+within `r/(1-discount)` of the initial expectation of `v`. Along Shapley iteration these
+certificates shrink geometrically, and the pair's actual payoff converges to the game value.
+Convergence of selected mixed actions at tied matrix games is not assumed.
 
 ## Checked examples and further work
 

@@ -23,6 +23,9 @@
   mixed Shapley iteration, and stationary randomized zero-sum saddle strategies.
 - Extend the zero-sum saddle guarantees to all full-history behavioral opponents, using
   constructed state-action history laws and discounted Bellman verification.
+- Certify approximate stationary saddle strategies from any Shapley continuation vector.
+  Bound their full-history saddle gap by the Bellman residual and prove geometric strategy-gap
+  bounds and actual-payoff convergence along Shapley iteration.
 - Add discrete finite-horizon optimal feedback and finite discounted mean-field population
   uniqueness under strict Lasry–Lions monotonicity. The mean-field result is a finite occupancy
   specialization and does not assert consistency existence or PDE theory.

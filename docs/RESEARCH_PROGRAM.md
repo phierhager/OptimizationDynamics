@@ -14,7 +14,7 @@ stated in its evidence. **Partial** identifies a restricted theorem, interface-o
 or a remaining generalization. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 3 Checked, 88 Partial, 544 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 3 Checked, 89 Partial, 543 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -513,18 +513,18 @@ its existing local and upstream coverage and select a precise full or restricted
 | 17.11 | Best response as an induced MDP. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): `policyOperator_bestResponseMDP` and `playerValue_deviate` prove exact evaluation agreement. |
 | 17.12 | Policy-space Nash equilibria. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): `policyGame` and statewise stationary perfection imply Nash for each probability initial law. |
 | 17.13 | Markov perfect equilibria. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): Stationary perfection defined statewise against stationary randomized deviations; existence is not proved. |
-| 17.14 | Approximate Markov equilibria. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): Statewise approximate stationary perfection and its zero-error equivalence. |
+| 17.14 | Approximate Markov equilibria. | Partial | [Approximate](../OptimizationDynamics/Game/Stochastic/Approximate.lean): Finite discounted zero-sum full-history saddle-gap and unilateral-improvement certificates from a Shapley residual; [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): general-sum approximate stationary perfection interface. |
 | 17.15 | Markov perfect equilibrium existence. | Partial | [History](../OptimizationDynamics/Game/Stochastic/History.lean): Finite discounted zero-sum specialization constructs stationary Shapley saddle strategies against all full-history behavioral deviations at all initial states. General-sum existence remains open. |
 | 17.16 | Fink's stationary equilibrium theorem. | Unassessed | — |
 | 17.17 | Shapley operator. | Partial | [ZeroSum](../OptimizationDynamics/Game/Stochastic/ZeroSum.lean): Mixed minimax at each state, using the existing finite matrix saddle theorem. |
 | 17.18 | Shapley contraction theorem. | Partial | [ZeroSum](../OptimizationDynamics/Game/Stochastic/ZeroSum.lean): Finite discounted supremum-norm contraction, with a constructed fixed point. |
 | 17.19 | Zero-sum stochastic game value existence. | Partial | [History](../OptimizationDynamics/Game/Stochastic/History.lean): Constructed finite discounted Shapley value and stationary strategies with opposite guarantees against every full-history behavioral opponent for every initial distribution. General measurable and undiscounted cases remain open. |
-| 17.20 | Zero-sum stochastic game value iteration. | Partial | [ZeroSum](../OptimizationDynamics/Game/Stochastic/ZeroSum.lean): Geometric Shapley convergence and residual bounds. |
+| 17.20 | Zero-sum stochastic game value iteration. | Partial | [ShapleyPolicies](../OptimizationDynamics/Convergence/Game/ShapleyPolicies.lean): Geometric continuation error, full-history saddle-gap bounds for extracted strategies, and convergence of their actual payoffs. General measurable and undiscounted cases remain open. |
 | 17.21 | General-sum coupled Bellman equations. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): `isMarkovPerfect_iff_bellman_best_response`; no Fink existence theorem. |
 | 17.22 | Stochastic game minimax theory. | Partial | [History](../OptimizationDynamics/Game/Stochastic/History.lean): An attained stationary saddle against all full-history behavioral opponents, using conditional matrix saddles and discounted Bellman verification. General measurable and undiscounted models remain open. |
 | 17.23 | Dynamic correlated equilibria. | Unassessed | — |
 | 17.24 | Markov coarse correlated equilibria. | Unassessed | — |
-| 17.25 | Dynamic exploitability. | Unassessed | — |
+| 17.25 | Dynamic exploitability. | Partial | [Approximate](../OptimizationDynamics/Game/Stochastic/Approximate.lean) and [ShapleyPolicies](../OptimizationDynamics/Convergence/Game/ShapleyPolicies.lean): Uniform bounds against every full-history behavioral opponent for finite discounted zero-sum games. General exploitability functionals remain open. |
 | 17.26 | Nash gap in policy space. | Unassessed | — |
 | 17.27 | Markov potential games. | Unassessed | — |
 | 17.28 | Ordinal Markov potential games. | Unassessed | — |

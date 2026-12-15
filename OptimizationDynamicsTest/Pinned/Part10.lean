@@ -180,3 +180,132 @@ info: @MeasureTheory.isCompact_range_measureReal : ∀ {Ω : Type u_1} {ι : Typ
 -/
 #guard_msgs (whitespace := lax) in
 #check @MeasureTheory.isCompact_range_measureReal
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzWithAt.clarkeDirDeriv_add_le : ∀ {E : Type u_1}
+  [inst : SeminormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {K : ℝ} {f : E → ℝ} {x : E},
+  OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzWithAt K f x →
+    ∀ (v w : E),
+      OptimizationDynamics.VariationalAnalysis.clarkeDirDeriv f x (v + w) ≤
+        OptimizationDynamics.VariationalAnalysis.clarkeDirDeriv f x v +
+          OptimizationDynamics.VariationalAnalysis.clarkeDirDeriv f x w
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzWithAt.clarkeDirDeriv_add_le
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzWithAt.abs_toReal_clarkeDirDeriv_sub_le : ∀ {E : Type u_1}
+  [inst : SeminormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {K : ℝ} {f : E → ℝ} {x : E},
+  OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzWithAt K f x →
+    ∀ (v w : E),
+      |(OptimizationDynamics.VariationalAnalysis.clarkeDirDeriv f x v).toReal -
+            (OptimizationDynamics.VariationalAnalysis.clarkeDirDeriv f x w).toReal| ≤
+        K * ‖v - w‖
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzWithAt.abs_toReal_clarkeDirDeriv_sub_le
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzWithAt.exists_mem_clarkeSubdiff_apply_eq : ∀ {E : Type u_1}
+  [inst : SeminormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {K : ℝ} {f : E → ℝ} {x : E},
+  OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzWithAt K f x →
+    ∀ (v : E),
+      ∃ ξ ∈ OptimizationDynamics.VariationalAnalysis.clarkeSubdiff f x,
+        ↑(ξ v) = OptimizationDynamics.VariationalAnalysis.clarkeDirDeriv f x v
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzWithAt.exists_mem_clarkeSubdiff_apply_eq
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzAt.nonempty_clarkeSubdiff : ∀ {E : Type u_1}
+  [inst : SeminormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {f : E → ℝ} {x : E},
+  OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzAt f x →
+    (OptimizationDynamics.VariationalAnalysis.clarkeSubdiff f x).Nonempty
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzAt.nonempty_clarkeSubdiff
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzWithAt.clarkeDirDeriv_eq_iSup : ∀ {E : Type u_1}
+  [inst : SeminormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {K : ℝ} {f : E → ℝ} {x : E},
+  OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzWithAt K f x →
+    ∀ (v : E),
+      OptimizationDynamics.VariationalAnalysis.clarkeDirDeriv f x v =
+        ⨆ ξ ∈ OptimizationDynamics.VariationalAnalysis.clarkeSubdiff f x, ↑(ξ v)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzWithAt.clarkeDirDeriv_eq_iSup
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.zero_mem_clarkeSubdiff_of_isLocalExtr : ∀ {E : Type u_1}
+  [inst : SeminormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {f : E → ℝ} {x : E},
+  IsLocalExtr f x → 0 ∈ OptimizationDynamics.VariationalAnalysis.clarkeSubdiff f x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.zero_mem_clarkeSubdiff_of_isLocalExtr
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.clarkeSubdiff_smul : ∀ {E : Type u_1} [inst : SeminormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {f : E → ℝ} {x : E},
+  OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzAt f x →
+    ∀ (c : ℝ),
+      OptimizationDynamics.VariationalAnalysis.clarkeSubdiff (c • f) x =
+        c • OptimizationDynamics.VariationalAnalysis.clarkeSubdiff f x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.clarkeSubdiff_smul
+
+/--
+info: @HasStrictFDerivAt.clarkeSubdiff_eq_singleton : ∀ {E : Type u_1} [inst : SeminormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {f : E → ℝ} {f' : E →L[ℝ] ℝ} {x : E},
+  HasStrictFDerivAt f f' x → OptimizationDynamics.VariationalAnalysis.clarkeSubdiff f x = {f'}
+-/
+#guard_msgs (whitespace := lax) in
+#check @HasStrictFDerivAt.clarkeSubdiff_eq_singleton
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzWithAt.isCompact_weakDual_clarkeSubdiff : ∀ {E : Type u_1}
+  [inst : SeminormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {K : ℝ} {f : E → ℝ} {x : E},
+  OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzWithAt K f x →
+    IsCompact (⇑WeakDual.toStrongDual ⁻¹' OptimizationDynamics.VariationalAnalysis.clarkeSubdiff f x)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzWithAt.isCompact_weakDual_clarkeSubdiff
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.mem_clarkeSubdiff_iff_of_convexOn : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {f : E → ℝ} {x : E} {ξ : E →L[ℝ] ℝ},
+  ConvexOn ℝ Set.univ f →
+    ContinuousAt f x →
+      (ξ ∈ OptimizationDynamics.VariationalAnalysis.clarkeSubdiff f x ↔ ∀ (y : E), f x + ξ (y - x) ≤ f y)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.mem_clarkeSubdiff_iff_of_convexOn
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.exists_mem_openSegment_clarkeSubdiff_eq : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {f : E → ℝ} {x y : E},
+  x ≠ y →
+    (∀ z ∈ segment ℝ x y, OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzAt f z) →
+      ∃ z ∈ openSegment ℝ x y, ∃ ξ ∈ OptimizationDynamics.VariationalAnalysis.clarkeSubdiff f z, f y - f x = ξ (y - x)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.exists_mem_openSegment_clarkeSubdiff_eq
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.clarkeSubdiff_norm_zero : ∀ {E : Type u_1} [inst : SeminormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E], OptimizationDynamics.VariationalAnalysis.clarkeSubdiff (fun x ↦ ‖x‖) 0 = {ξ | ‖ξ‖ ≤ 1}
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.clarkeSubdiff_norm_zero
+
+/--
+info: @OptimizationDynamics.Prox.mem_subdifferentialOn_univ_iff_mem_clarkeSubdiff : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] {f : H → ℝ} {x v : H},
+  ConvexOn ℝ Set.univ f →
+    ContinuousAt f x →
+      (v ∈ OptimizationDynamics.subdifferentialOn f Set.univ x ↔
+        (innerSL ℝ) v ∈ OptimizationDynamics.VariationalAnalysis.clarkeSubdiff f x)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Prox.mem_subdifferentialOn_univ_iff_mem_clarkeSubdiff

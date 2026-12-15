@@ -2,6 +2,19 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzWithAt.clarkeDirDeriv_add_le" = "Sublinearity of finite Clarke directional derivatives on real seminormed spaces"
+"OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzWithAt.abs_toReal_clarkeDirDeriv_sub_le" = "Directional Lipschitz continuity of the finite Clarke generalized derivative"
+"OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzWithAt.exists_mem_clarkeSubdiff_apply_eq" = "Constructed Hahn–Banach dual witnesses attaining every Clarke directional derivative"
+"OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzAt.nonempty_clarkeSubdiff" = "Nonempty Clarke generalized gradients under pointwise local Lipschitz continuity"
+"OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzWithAt.clarkeDirDeriv_eq_iSup" = "Clarke–Hahn–Banach attained directional support formula"
+"OptimizationDynamics.VariationalAnalysis.zero_mem_clarkeSubdiff_of_isLocalExtr" = "Clarke Fermat rule at local extrema without a supplied generalized gradient"
+"OptimizationDynamics.VariationalAnalysis.clarkeSubdiff_smul" = "Exact real scalar rule for Clarke generalized gradients"
+"HasStrictFDerivAt.clarkeSubdiff_eq_singleton" = "Collapse of the Clarke generalized gradient under strict Frechet differentiability"
+"OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzWithAt.isCompact_weakDual_clarkeSubdiff" = "Weak-star compact Clarke generalized gradients on real seminormed spaces"
+"OptimizationDynamics.VariationalAnalysis.mem_clarkeSubdiff_iff_of_convexOn" = "Convex agreement of the Clarke gradient with the global continuous-dual subgradient inequality"
+"OptimizationDynamics.VariationalAnalysis.exists_mem_openSegment_clarkeSubdiff_eq" = "Lebourg nonsmooth mean value theorem with an actual intermediate point and dual gradient"
+"OptimizationDynamics.VariationalAnalysis.clarkeSubdiff_norm_zero" = "Exact dual unit-ball Clarke gradient of the norm at zero"
+"OptimizationDynamics.Prox.mem_subdifferentialOn_univ_iff_mem_clarkeSubdiff" = "Clarke gradient bridge to the existing Hilbert convex subdifferential graph"
 "exists_convexCombination_finrank_succ" = "Fixed-cardinality Caratheodory decomposition with finrank plus one terms"
 "Set.IsCompact.convexHull_real" = "Compact convex hulls in arbitrary finite-dimensional real normed spaces"
 "OptimizationDynamics.Correspondence.IsEffrosMeasurable.prod" = "Effros measurability of binary products of nonempty closed Polish correspondences"

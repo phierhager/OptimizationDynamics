@@ -193,6 +193,7 @@ public import OptimizationDynamics.Dynamics.TransportDamping.PowerDecay
 public import OptimizationDynamics.Dynamics.TransportDamping.Stationary
 public import OptimizationDynamics.Dynamics.TransportDamping.StationaryAverage
 public import OptimizationDynamics.ForMathlib.Analysis.BoundedVariation.Helly
+public import OptimizationDynamics.ForMathlib.Analysis.Calculus.Clarke
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.CoordinatePartials
 public import OptimizationDynamics.ForMathlib.Analysis.Complex.Polynomial.SchurCohn
 public import OptimizationDynamics.ForMathlib.Analysis.Convex.Compact
@@ -375,6 +376,7 @@ public import OptimizationDynamics.Probability.RobbinsSiegmund
 public import OptimizationDynamics.Probability.StateActionProcess
 public import OptimizationDynamics.Prox.AffineSandwich
 public import OptimizationDynamics.Prox.Basic
+public import OptimizationDynamics.Prox.ClarkeConvex
 public import OptimizationDynamics.Prox.Convex
 public import OptimizationDynamics.Prox.EnvelopeRecovery
 public import OptimizationDynamics.Prox.Euclidean

@@ -333,3 +333,29 @@ No alternate selection, integral,
 correspondence, simplex, weak topology, or reflexivity definition is introduced. All local
 results and auxiliaries are included in the standard-axiom audit; the dependency pins remain
 unchanged. Further infinite-dimensional purification is not claimed.
+
+## Clarke generalized gradients and nonsmooth mean values
+
+The [PaperLib Clarke calculus module](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Optimization/VariationalAnalysis/ClarkeCalculus.lean)
+at the same exact revision was read in full (1013 lines), with the previously audited
+Apache-2.0 license and Lean v4.36.0 toolchain. The pinned v4.34.1 mathlib already has the
+required extended-real upper-limit algebra and sublinear Hahn–Banach extension theorem.
+Selected proofs of local Lipschitz calculus, Clarke directional derivatives and dual
+gradients, attained support witnesses, Fermat and scalar rules, strict derivative collapse,
+Lebourg's mean value theorem, and norm/cusp witnesses are ported with source path, revision,
+license, and modification notes retained.
+
+The source's separate normal-cone dependency is not imported. Its regular-subdifferential
+bridge and separate convex-subdifferential definition are not copied. The local convex
+agreement theorem states the existing global dual inequality directly, then identifies
+the existing Hilbert `subdifferentialOn` graph through `innerSL`. The pointwise Lipschitz
+predicates bridge mathlib's existing `LipschitzOnWith` and `LocallyLipschitz` interfaces.
+Weak-star compactness is a local extension using the existing mathlib `WeakDual` topology
+and Banach–Alaoglu. No completeness or finite-dimensional restriction is added.
+
+A second, older `PaperLib/Analysis/Variational/ClarkeCalculus.lean` implementation and
+`NormalCone.lean` were fetched as audit candidates. Their declaration/import inventories and
+selected normal-cone primitives were inspected. They are not imported, audited in full, or
+ported. General Clarke sum/chain rules, parameter semicontinuity, generalized Jacobians,
+and connections with regular and limiting geometry remain. All local declarations and
+auxiliaries are included in the standard-axiom audit, with dependency pins unchanged.

@@ -14,7 +14,8 @@ with constructed integrable selections, attained linear support interchange, and
 weak compactness and raw closedness under integrable envelopes on arbitrary measures, and
 Lyapunov measurable-weight splitting and partitions, measurable finite convex decompositions,
 finite-dimensional Richter–Aumann purification, nonconvex raw compactness, and compact convex
-indefinite integral ranges. It does
+indefinite integral ranges, and constructed Clarke generalized gradients with weak-star
+compactness and nonsmooth mean values. It does
 **not** complete the full P0/P1/P2 program.
 
 **Checked** identifies an implemented interface or reused upstream fact at the exact scope
@@ -22,7 +23,7 @@ stated in its evidence. **Partial** identifies a restricted theorem, interface-o
 or a remaining generalization. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 15 Checked, 107 Partial, 513 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 15 Checked, 108 Partial, 512 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -67,7 +68,7 @@ its existing local and upstream coverage and select a precise full or restricted
 | 2.09 | Fenchel–Rockafellar duality. | Checked | [Fenchel guide](FENCHEL_DUALITY.md): Continuity-form strong duality with an actual attained continuous-dual multiplier on arbitrary real normed spaces. No completeness, lower semicontinuity, finite-dimensionality, or primal minimizer is assumed. The primal and conjugate values retain infinities; unbounded-below primal values are included. The local finite-upper-bound qualification is explicit, with a continuous-at-an-interior-domain-point wrapper. Weaker relative-interior and strong-relative-interior qualifications are not claimed. |
 | 2.10 | Maximal monotone sum theorems. | Checked | [MaximalSum](../OptimizationDynamics/Operator/MaximalSum.lean): Rockafellar sums of two arbitrary maximal monotone graphs on real Hilbert spaces, under the closed-subspace cone qualification on their domain difference. Yosida regularization constructs the full identity-plus-sum range. Corollaries cover radial/full-space, interior-domain, arbitrary full-domain multivalued graphs, continuous or hemicontinuous monotone fields without global Lipschitz bounds, and qualified normal-cone perturbations. [Sum guide](MONOTONE_SUMS.md): Exact hypotheses and constructed resolvent regressions, including a proper closed subspace. |
 | 2.11 | Rockafellar cyclic monotonicity theorem. | Checked | [Rockafellar guide](ROCKAFELLAR.md): Finite-cycle predicates on the existing graph API, actual normalized chain-supremum potential construction, cyclic containment characterization in arbitrary real inner product spaces, and maximal-cyclic graph characterization in arbitrary real Hilbert spaces. Subdifferential inclusion determines both the effective domain and the potential up to an additive constant; the explicit antiderivative recovers the normalized objective. No global domain closedness, finite-dimensionality, supplied potential, or supplied resolvent is assumed. |
-| 2.12 | Clarke generalized gradients. | Unassessed | — |
+| 2.12 | Clarke generalized gradients. | Partial | [Clarke guide](CLARKE.md): Extended-real neighboring directional derivatives, finite sublinear and directional Lipschitz calculus, Hahn–Banach construction of actual directionally attaining continuous-dual gradients, nonemptiness, norm bounds, convexity, and weak-star compactness on arbitrary real seminormed spaces. Fermat rules, exact scalar and negation rules, strict Fréchet collapse, and Lebourg mean values with constructed open-segment points and dual witnesses. Convex functions continuous at the base point agree with the global dual subgradient inequality and the existing Hilbert `subdifferentialOn` graph. General gradient sum/chain rules, parameter semicontinuity, generalized Jacobians, and regular/limiting-subdifferential connections remain. |
 | 2.13 | Fréchet and limiting subdifferentials. | Unassessed | — |
 | 2.14 | Tangent and generalized normal cones. | Unassessed | — |
 | 2.15 | Metric regularity and subregularity. | Unassessed | — |

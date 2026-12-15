@@ -1,0 +1,97 @@
+# Clarke generalized gradients
+
+[Clarke](../OptimizationDynamics/ForMathlib/Analysis/Calculus/Clarke.lean) develops the
+Clarke generalized directional derivative and generalized gradient in the
+`OptimizationDynamics.VariationalAnalysis` namespace. The base space is a real seminormed
+space; the mean value and convex-agreement theorems use a real normed space. Neither
+completeness nor finite-dimensionality is required.
+
+## Primitives and local Lipschitz continuity
+
+`clarkeDirDeriv f x v` is the extended-real upper limit of
+
+```text
+(f (y + t • v) - f y) / t
+```
+
+as `y → x` and `t → 0` through positive values. Using `EReal` keeps possible infinite values
+visible outside the local Lipschitz case. `clarkeSubdiff f x` consists of continuous real
+linear functionals `ξ` satisfying `ξ v ≤ clarkeDirDeriv f x v` in every direction.
+
+`IsLocallyLipschitzWithAt K f x` asserts `0 ≤ K` and a neighborhood of `x` where the usual
+two-point `K`-Lipschitz inequality holds. `IsLocallyLipschitzAt` quantifies over such a
+constant. These pointwise predicates are connected to mathlib's existing `LipschitzOnWith`
+and global `LocallyLipschitz` interfaces. No separate global Lipschitz predicate is added.
+
+Under the pointwise bound, the derivative is finite, positively homogeneous, subadditive,
+and `K`-Lipschitz as a real function of its direction. The proof uses actual neighboring
+difference quotients and extended-real upper-limit calculus.
+
+## Constructed dual support and compactness
+
+For every direction `v`, Hahn–Banach constructs a continuous dual functional `ξ` in the
+generalized gradient with
+
+```text
+(ξ v : EReal) = clarkeDirDeriv f x v.
+```
+
+In particular the gradient is nonempty, and its support formula is an attained supremum,
+with no supplied subgradient or support certificate. Every member has dual norm at most
+the local Lipschitz constant. The gradient is norm closed and convex.
+
+It is compact in mathlib's existing `WeakDual ℝ E` topology: the theorem states compactness
+of `WeakDual.toStrongDual ⁻¹' clarkeSubdiff f x`. Weak-star closedness follows directly from
+the defining evaluation inequalities; the norm bound and Banach–Alaoglu give compactness.
+This does not require a reflexive base space or a new weak topology and does not assert
+norm compactness in an infinite-dimensional dual.
+
+## Calculus and mean values
+
+The port proves reflection of directional derivatives under negation and exact gradient
+negation and scalar rules, including negative and zero real scalars in the locally Lipschitz
+case. Directional derivatives of sums satisfy the corresponding upper bound if at least
+one summand is locally Lipschitz at the base point; both finite real derivatives satisfy
+the real sum bound. This is not a Minkowski-sum rule for the gradient sets.
+
+A local minimum or maximum gives zero membership in the generalized gradient. These Fermat
+rules do not assume local Lipschitz continuity. A strict Fréchet derivative makes the entire
+generalized gradient equal its singleton. The strict hypothesis controls neighboring
+two-point difference quotients; an ordinary pointwise derivative is not substituted for it.
+
+Lebourg's theorem assumes local Lipschitz continuity at every point of the segment joining
+distinct `x` and `y`. It constructs an actual `z` in the open segment and an actual
+`ξ ∈ clarkeSubdiff f z` with `f y - f x = ξ (y - x)`. No open-set parametrization,
+intermediate point, or dual witness is supplied by the caller.
+
+## Existing convex subdifferentials
+
+For a globally convex real function continuous at the base point, Clarke membership is
+equivalent to the global continuous-dual subgradient inequality. This is stated directly
+as an inequality rather than defining another convex subdifferential.
+
+[ClarkeConvex](../OptimizationDynamics/Prox/ClarkeConvex.lean) identifies this set with the
+existing Hilbert-space `subdifferentialOn f univ x` through `innerSL ℝ`. It preserves the
+existing effective-domain operator and its proximal/resolvent calculus. The bridge needs
+no completeness assumption.
+
+General Clarke sum and chain rules, generalized Jacobians, parameter semicontinuity,
+and connections to regular and limiting subdifferentials remain to be integrated. This
+milestone does not import the upstream normal-cone or Fréchet-subdifferential development.
+
+## Regressions and provenance
+
+[Tests](../OptimizationDynamicsTest/Clarke.lean) check that the concave cusp `-|x|` has a full
+interval of Clarke dual slopes while its existing convex subdifferential is empty. A segment
+crossing the nonsmooth norm's origin supplies an attained mean-value functional of slope
+`1/3`. In the plane with its supremum norm, a functional actually attains value `4` at
+`(3,-4)`. An infinite-dimensional dual distinguishes weak-star compactness from norm
+compactness. The square function has its expected singleton derivative, the convex norm
+uses the existing graph bridge, and nontrivial norms cannot be strictly differentiable at
+zero. A continuous square-root norm fails the local Lipschitz hypothesis.
+
+The selected proofs are adapted from the Apache-2.0 formal-papers Clarke calculus file at
+`6fbdced1be1cb1154052f19f5ca64052e32dc819`, read in full before porting. The source path,
+revision, license, and modification notes are retained. The local proof compiles on pinned
+Lean/mathlib v4.34.1 without importing the newer project or its normal-cone dependency.
+Weak-star compactness and the bridge to the existing convex graph are local extensions.

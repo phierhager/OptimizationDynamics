@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+- Add finite and measurable controlled-process interfaces with a PMF/kernel bridge and
+  policy-induced state-trajectory measures using mathlib's Ionescu–Tulcea construction.
+- Add discounted finite MDP Bellman contractions, constructed values, deterministic stationary
+  optimal policies, value and exact policy iteration, performance differences, and an attained
+  occupancy linear-program optimum. Optimality is stated over stationary randomized policies.
+- Add general-sum Markov-game best-response MDPs and coupled Bellman characterizations,
+  mixed Shapley iteration, and stationary randomized zero-sum saddle strategies.
+- Add discrete finite-horizon optimal feedback and finite discounted mean-field population
+  uniqueness under strict Lasry–Lions monotonicity. The mean-field result is a finite occupancy
+  specialization and does not assert consistency existence or PDE theory.
+- Extend the taxonomy with `discountedMDP`, `discountedStochasticGame`, `valueIteration`,
+  `policyEvaluation`, and `policyIteration`; preserve every existing vocabulary key.
+- Add an itemized P0/P1/P2 coverage ledger and an external toolchain audit. See the
+  [decision-process guide](docs/DECISION_PROCESSES.md) for precise import and statement scope.
+
 - Add canonical Lp Minty pairings, including both endpoint exponents, and a bridge
   to the existing Minty variational-inequality convention.
 - Add differentiable Bregman calculus and descent under the dual evolution identity,

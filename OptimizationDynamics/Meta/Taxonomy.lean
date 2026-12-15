@@ -40,6 +40,8 @@ namespace OptimizationDynamics.Taxonomy
 /-- Problem classes, with descriptions. -/
 def problemClasses : List (String × String) := [
   ("general", "no structural assumption beyond regularity (e.g. Lipschitz operators)"),
+  ("discountedMDP", "finite discounted Markov decision problems in cost form"),
+  ("discountedStochasticGame", "finite discounted zero-sum stochastic games"),
   ("monotone", "monotone operators / monotone games"),
   ("stronglyMonotone", "strongly monotone operators / games"),
   ("cocoercive", "cocoercive operators"),
@@ -90,6 +92,9 @@ def algorithmClasses : List (String × String) := [
   ("projectedGradient", "projected gradient / projection method"),
   ("fista", "FISTA accelerated proximal gradient"),
   ("picard", "Picard iteration"),
+  ("valueIteration", "Bellman or Shapley value iteration"),
+  ("policyEvaluation", "iterative Bellman evaluation of a fixed Markov policy"),
+  ("policyIteration", "exact greedy policy improvement with exact policy evaluation"),
   ("krasnoselskiiMann", "Krasnosel'skiĭ–Mann relaxation of a nonexpansive map"),
   ("forwardBackward", "forward–backward splitting"),
   ("forwardBackwardForward", "Tseng forward–backward–forward splitting"),

@@ -1,0 +1,800 @@
+# P0/P1/P2 research program and coverage ledger
+
+This is the 635-entry program supplied with the request, organized by its original sections
+and priorities. The base revision is `85e401760069a6a0793c3331516421e4bd766a06`.
+The current branch implements a first connected development in controlled processes, finite
+discounted MDPs, Markov games, discrete control, and finite mean-field populations. It does
+**not** complete the full P0/P1/P2 program.
+
+**Checked** identifies an implemented interface or reused upstream fact at the exact scope
+stated in its evidence. **Partial** identifies a restricted theorem, interface-only support,
+or a remaining generalization. **Unassessed** means this branch did not audit or develop the
+entry; it does not mean that no relevant result exists in the base library or mathlib.
+
+Coverage labels: 2 Checked, 82 Partial, 551 Unassessed. A label counts one roadmap entry, not a theorem.
+
+No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
+completed existence or convergence theorem. Consult the exact Lean statement and its
+provenance rather than inferring a general literature theorem from a topic name.
+
+## Dependency sequence
+
+1. Current foundation: existing simplex and minimax → finite/measurable controlled kernels →
+   Bellman contractions → constructed policy values and optimal stationary policies →
+   discounted occupancies and LP optimum → Markov best-response MDPs and mixed Shapley saddles.
+2. Next probability and policy work: joint state-action trajectory laws, full history-dependent
+   policy comparisons, finite/measurable policy equivalence, ergodicity and Markovian sampling.
+3. Next learning and existence work: stochastic policy evaluation and Q-learning, simultaneous
+   finite Markov-game equilibrium existence, policy-gradient and mirror-descent bridges.
+4. Continuous-time work: controlled ODE/inclusion existence, dynamic programming and HJB,
+   adjoints and Pontryagin; compatible upstream stochastic calculus before controlled SDEs.
+5. Infinite-dimensional work: mean-field consistency existence, transport/PDE formulations,
+   approximation, and PDE-constrained optimization.
+
+These dependencies do not remove the other P1/P2 entries below. Before developing one, audit
+its existing local and upstream coverage and select a precise full or restricted statement.
+
+## 2. Functional analysis and variational analysis — P0
+
+| ID | Requested entry | Status | Evidence and remaining scope |
+| --- | --- | --- | --- |
+| 2.01 | Generalized equations and solution mappings. | Unassessed | [ContractingOrder](../OptimizationDynamics/ForMathlib/Topology/MetricSpace/ContractingOrder.lean): Monotone contraction subsolution and supersolution bounds only. |
+| 2.02 | General set-valued continuity calculus. | Unassessed | — |
+| 2.03 | Berge maximum theorem integration. | Unassessed | — |
+| 2.04 | Measurable selection theorems. | Unassessed | — |
+| 2.05 | Brouwer, Kakutani and Schauder fixed-point interfaces. | Unassessed | — |
+| 2.06 | Ky Fan inequalities. | Unassessed | — |
+| 2.07 | General minimax theorem integration. | Unassessed | — |
+| 2.08 | Weak and weak-star compactness calculus. | Unassessed | — |
+| 2.09 | Fenchel–Rockafellar duality. | Unassessed | — |
+| 2.10 | Maximal monotone sum theorems. | Unassessed | — |
+| 2.11 | Rockafellar cyclic monotonicity theorem. | Unassessed | — |
+| 2.12 | Clarke generalized gradients. | Unassessed | — |
+| 2.13 | Fréchet and limiting subdifferentials. | Unassessed | — |
+| 2.14 | Tangent and generalized normal cones. | Unassessed | — |
+| 2.15 | Metric regularity and subregularity. | Unassessed | — |
+| 2.16 | Error bounds and calmness. | Unassessed | — |
+| 2.17 | Epi-convergence and Mosco convergence. | Unassessed | — |
+| 2.18 | Sensitivity of optimization and equilibrium solutions. | Unassessed | — |
+| 2.19 | Measurable correspondences and multifunction integration. | Unassessed | — |
+| 2.20 | Infinite-dimensional Lagrange multiplier theory. | Unassessed | — |
+
+## 3. Dynamical systems — P0
+
+| ID | Requested entry | Status | Evidence and remaining scope |
+| --- | --- | --- | --- |
+| 3.01 | General discrete-time dynamical systems. | Partial | [FiniteHorizon](../OptimizationDynamics/OptimalControl/FiniteHorizon.lean): Nonautonomous controlled updates and finite-horizon feedback costs; general flow theory remains unassessed. |
+| 3.02 | Continuous-time semiflows. | Unassessed | — |
+| 3.03 | Nonautonomous flows and cocycles. | Unassessed | — |
+| 3.04 | Local and global flow existence. | Unassessed | — |
+| 3.05 | Carathéodory solutions. | Unassessed | — |
+| 3.06 | Filippov solutions. | Unassessed | — |
+| 3.07 | Differential inclusion existence. | Unassessed | — |
+| 3.08 | Marchaud maps. | Unassessed | — |
+| 3.09 | Projected dynamical systems. | Unassessed | — |
+| 3.10 | Nagumo viability theorem. | Unassessed | — |
+| 3.11 | Forward invariance criteria. | Unassessed | — |
+| 3.12 | General LaSalle invariance principle. | Unassessed | — |
+| 3.13 | Lyapunov stability hierarchy. | Unassessed | — |
+| 3.14 | Input-to-state stability. | Unassessed | — |
+| 3.15 | Spectral-radius stability. | Unassessed | — |
+| 3.16 | Linearization and indirect Lyapunov methods. | Unassessed | — |
+| 3.17 | Hartman–Grobman theorem. | Unassessed | — |
+| 3.18 | Stable and unstable manifold theory. | Unassessed | — |
+| 3.19 | Attractors and basins of attraction. | Unassessed | — |
+| 3.20 | Poincaré recurrence. | Unassessed | — |
+| 3.21 | Singular perturbation theory. | Unassessed | — |
+| 3.22 | Two-timescale dynamical systems. | Unassessed | — |
+| 3.23 | Hybrid dynamical systems. | Unassessed | — |
+| 3.24 | Continuous/discrete approximation theorems. | Unassessed | — |
+| 3.25 | Crandall–Liggett semigroup construction. | Unassessed | — |
+
+## 4. Probability and stochastic processes — P0
+
+| ID | Requested entry | Status | Evidence and remaining scope |
+| --- | --- | --- | --- |
+| 4.01 | Unified controlled stochastic process interface. | Partial | [ControlledProcess](../OptimizationDynamics/Probability/ControlledProcess.lean): Measurable state-action Markov kernel; observation and controlled SDE interfaces remain open. |
+| 4.02 | Markov chain trajectory measures. | Partial | [ControlledProcess](../OptimizationDynamics/Probability/ControlledProcess.lean): Ionescu–Tulcea state trajectories under state-history policies; action histories are not recorded. |
+| 4.03 | Transition kernel composition. | Checked | [ControlledProcess](../OptimizationDynamics/Probability/ControlledProcess.lean): Reuses mathlib `Kernel.comp`, its associativity, and Markov-kernel instances. |
+| 4.04 | Policy-induced transition kernels. | Partial | [ControlledProcess](../OptimizationDynamics/Probability/ControlledProcess.lean): Stationary randomized and state-history policy kernels. |
+| 4.05 | Conditional transition identities. | Partial | [ControlledProcess](../OptimizationDynamics/Probability/ControlledProcess.lean): `condDistrib_trajectoryMeasure` on standard Borel state spaces. |
+| 4.06 | Strong Markov property. | Unassessed | — |
+| 4.07 | Invariant distributions. | Unassessed | — |
+| 4.08 | Irreducibility and aperiodicity. | Unassessed | — |
+| 4.09 | Ergodic theorems for Markov chains. | Unassessed | — |
+| 4.10 | Total variation mixing bounds. | Unassessed | — |
+| 4.11 | Wasserstein mixing bounds. | Unassessed | — |
+| 4.12 | Foster–Lyapunov drift criteria. | Unassessed | — |
+| 4.13 | Coupling methods. | Unassessed | — |
+| 4.14 | Poisson equations for Markov chains. | Unassessed | — |
+| 4.15 | Martingale central limit theorems. | Unassessed | — |
+| 4.16 | Freedman and Bernstein inequalities. | Unassessed | — |
+| 4.17 | Self-normalized concentration inequalities. | Unassessed | — |
+| 4.18 | Concentration under Markovian sampling. | Unassessed | — |
+| 4.19 | Brownian motion integration. | Unassessed | — |
+| 4.20 | Itô integral and Itô formula integration. | Unassessed | — |
+| 4.21 | SDE existence and uniqueness. | Unassessed | — |
+| 4.22 | Stochastic differential inclusions. | Unassessed | — |
+| 4.23 | Stochastic Lyapunov stability. | Unassessed | — |
+| 4.24 | Fokker–Planck equations. | Unassessed | — |
+| 4.25 | Euler–Maruyama convergence. | Unassessed | — |
+
+## 5. Convex optimization — P1
+
+| ID | Requested entry | Status | Evidence and remaining scope |
+| --- | --- | --- | --- |
+| 5.01 | Linear programming duality integration. | Unassessed | — |
+| 5.02 | Conic programming. | Unassessed | — |
+| 5.03 | Semidefinite programming. | Unassessed | — |
+| 5.04 | Second-order cone programming. | Unassessed | — |
+| 5.05 | Interior-point methods. | Unassessed | — |
+| 5.06 | Self-concordant barriers. | Unassessed | — |
+| 5.07 | Primal and dual central paths. | Unassessed | — |
+| 5.08 | Frank–Wolfe methods. | Unassessed | — |
+| 5.09 | Away-step Frank–Wolfe. | Unassessed | — |
+| 5.10 | Coordinate descent. | Unassessed | — |
+| 5.11 | Randomized block-coordinate descent. | Unassessed | — |
+| 5.12 | Augmented Lagrangian methods. | Unassessed | — |
+| 5.13 | Method of multipliers. | Unassessed | — |
+| 5.14 | Full ADMM convergence theory. | Unassessed | — |
+| 5.15 | Adaptive proximal methods. | Unassessed | — |
+| 5.16 | Backtracking line search. | Unassessed | — |
+| 5.17 | Inexact proximal point methods. | Unassessed | — |
+| 5.18 | Inexact operator splitting. | Unassessed | — |
+| 5.19 | Adaptive primal–dual splitting. | Unassessed | — |
+| 5.20 | Composite accelerated optimization. | Unassessed | — |
+| 5.21 | Universal gradient methods. | Unassessed | — |
+| 5.22 | Cutting-plane methods. | Unassessed | — |
+| 5.23 | Robust optimization. | Unassessed | — |
+| 5.24 | Distributionally robust optimization. | Unassessed | — |
+
+## 6. Nonconvex and nonsmooth optimization — P1
+
+| ID | Requested entry | Status | Evidence and remaining scope |
+| --- | --- | --- | --- |
+| 6.01 | General criticality notions. | Unassessed | — |
+| 6.02 | Second-order stationarity. | Unassessed | — |
+| 6.03 | Constrained nonconvex KKT theory. | Unassessed | — |
+| 6.04 | Constraint qualifications: LICQ, MFCQ, CRCQ. | Unassessed | — |
+| 6.05 | Uniformized KL inequality. | Unassessed | — |
+| 6.06 | KL exponent-dependent convergence rates. | Unassessed | — |
+| 6.07 | Proximal alternating minimization. | Unassessed | — |
+| 6.08 | Block-coordinate minimization. | Unassessed | — |
+| 6.09 | Difference-of-convex programming. | Unassessed | — |
+| 6.10 | Majorization–minimization. | Unassessed | — |
+| 6.11 | Weakly convex optimization. | Unassessed | — |
+| 6.12 | Moreau envelope stationarity. | Unassessed | — |
+| 6.13 | Nonsmooth subgradient methods. | Unassessed | — |
+| 6.14 | Prox-linear methods. | Unassessed | — |
+| 6.15 | Trust-region methods. | Unassessed | — |
+| 6.16 | Cubic regularization. | Unassessed | — |
+| 6.17 | BFGS and L-BFGS. | Unassessed | — |
+| 6.18 | Damped Newton globalization. | Unassessed | — |
+| 6.19 | Strict-saddle avoidance. | Unassessed | — |
+| 6.20 | Perturbed gradient descent. | Unassessed | — |
+| 6.21 | Nonconvex oracle lower bounds. | Unassessed | — |
+| 6.22 | Bilevel optimization. | Unassessed | — |
+| 6.23 | Implicit differentiation of minimizers. | Unassessed | — |
+| 6.24 | Hypergradient convergence. | Unassessed | — |
+
+## 7. Variational inequalities and operator theory — P0/P1
+
+| ID | Requested entry | Status | Evidence and remaining scope |
+| --- | --- | --- | --- |
+| 7.01 | General compact-convex VI existence. | Unassessed | — |
+| 7.02 | Coercive VI existence in unbounded domains. | Unassessed | — |
+| 7.03 | Infinite-dimensional pseudomonotone operators. | Unassessed | — |
+| 7.04 | Quasi-variational inequalities. | Unassessed | — |
+| 7.05 | Generalized variational inequalities. | Unassessed | — |
+| 7.06 | Stochastic variational inequalities. | Unassessed | — |
+| 7.07 | Time-dependent variational inequalities. | Unassessed | — |
+| 7.08 | Evolutionary variational inequalities. | Unassessed | — |
+| 7.09 | Mixed complementarity problems. | Unassessed | — |
+| 7.10 | Linear complementarity problem theory. | Unassessed | — |
+| 7.11 | Nonlinear complementarity theory. | Unassessed | — |
+| 7.12 | Generalized Nash–QVI equivalence. | Unassessed | — |
+| 7.13 | VI sensitivity and perturbation theory. | Unassessed | — |
+| 7.14 | VI error bounds. | Unassessed | — |
+| 7.15 | Bregman resolvents. | Unassessed | — |
+| 7.16 | Variable-metric operator splitting. | Unassessed | — |
+| 7.17 | Hypomonotone operator theory. | Unassessed | — |
+| 7.18 | Nonmonotone extragradient methods. | Unassessed | — |
+| 7.19 | Sharp weak-Minty convergence rates. | Unassessed | — |
+| 7.20 | Stochastic optimistic gradient methods. | Unassessed | — |
+| 7.21 | Anchored extragradient rates. | Unassessed | — |
+| 7.22 | Adaptive and parameter-free VI methods. | Unassessed | — |
+| 7.23 | VI oracle complexity lower bounds. | Unassessed | — |
+
+## 8. Stochastic optimization and approximation — P0/P1
+
+| ID | Requested entry | Status | Evidence and remaining scope |
+| --- | --- | --- | --- |
+| 8.01 | General stochastic gradient descent theory. | Unassessed | — |
+| 8.02 | Biased stochastic gradient estimators. | Unassessed | — |
+| 8.03 | Markovian stochastic approximation. | Unassessed | — |
+| 8.04 | Asynchronous stochastic approximation. | Unassessed | — |
+| 8.05 | Two-timescale stochastic approximation. | Unassessed | — |
+| 8.06 | Iterate boundedness criteria. | Unassessed | — |
+| 8.07 | Polyak–Ruppert averaging. | Unassessed | — |
+| 8.08 | Asymptotic normality. | Unassessed | — |
+| 8.09 | Finite-time high-probability bounds. | Unassessed | — |
+| 8.10 | Heavy-tailed stochastic oracles. | Unassessed | — |
+| 8.11 | Robust gradient estimation. | Unassessed | — |
+| 8.12 | Gradient clipping. | Unassessed | — |
+| 8.13 | AdaGrad. | Unassessed | — |
+| 8.14 | RMSProp. | Unassessed | — |
+| 8.15 | Adam convergence and counterexamples. | Unassessed | — |
+| 8.16 | Stochastic momentum. | Unassessed | — |
+| 8.17 | SVRG. | Unassessed | — |
+| 8.18 | SAGA. | Unassessed | — |
+| 8.19 | SARAH. | Unassessed | — |
+| 8.20 | SPIDER. | Unassessed | — |
+| 8.21 | Zeroth-order optimization. | Unassessed | — |
+| 8.22 | Stochastic compositional optimization. | Unassessed | — |
+
+## 9. Complexity and performance estimation — P1
+
+| ID | Requested entry | Status | Evidence and remaining scope |
+| --- | --- | --- | --- |
+| 9.01 | Arbitrary Gram matrix realization. | Unassessed | — |
+| 9.02 | Dimension and rank constraints. | Unassessed | — |
+| 9.03 | Performance estimation problem equivalence. | Unassessed | — |
+| 9.04 | SDP dual certificates. | Unassessed | — |
+| 9.05 | Machine-checked numerical certificates. | Unassessed | — |
+| 9.06 | Sharp gradient descent rates. | Unassessed | — |
+| 9.07 | Sharp acceleration rates. | Unassessed | — |
+| 9.08 | Sharp proximal method rates. | Unassessed | — |
+| 9.09 | Extragradient performance estimation. | Unassessed | — |
+| 9.10 | Monotone operator interpolation. | Unassessed | — |
+| 9.11 | Bregman geometry interpolation. | Unassessed | — |
+| 9.12 | Multi-query resisting oracles. | Unassessed | — |
+| 9.13 | Unrestricted first-order lower bounds. | Unassessed | — |
+| 9.14 | Randomized oracle lower bounds. | Unassessed | — |
+| 9.15 | Stochastic oracle complexity. | Unassessed | — |
+| 9.16 | Communication complexity. | Unassessed | — |
+| 9.17 | Decentralized optimization lower bounds. | Unassessed | — |
+| 9.18 | Sample complexity of equilibrium computation. | Unassessed | — |
+
+## 10. Static game theory — P0/P1
+
+| ID | Requested entry | Status | Evidence and remaining scope |
+| --- | --- | --- | --- |
+| 10.01 | General finite mixed Nash existence. | Unassessed | — |
+| 10.02 | Debreu–Glicksberg–Fan equilibrium existence. | Unassessed | — |
+| 10.03 | General correlated equilibrium existence. | Unassessed | — |
+| 10.04 | Unconditional quantal response equilibrium existence. | Unassessed | — |
+| 10.05 | Bayesian Nash existence. | Unassessed | — |
+| 10.06 | Generalized Nash equilibria. | Unassessed | — |
+| 10.07 | Shared-constraint games. | Unassessed | — |
+| 10.08 | Variational equilibria. | Unassessed | — |
+| 10.09 | Stackelberg games. | Unassessed | — |
+| 10.10 | Bilevel game formulations. | Unassessed | — |
+| 10.11 | Extensive-form games. | Unassessed | — |
+| 10.12 | Behavioral and mixed strategy equivalence. | Unassessed | — |
+| 10.13 | Kuhn's theorem. | Unassessed | — |
+| 10.14 | Subgame-perfect equilibrium. | Unassessed | — |
+| 10.15 | Perfect Bayesian equilibrium. | Unassessed | — |
+| 10.16 | Trembling-hand perfection. | Unassessed | — |
+| 10.17 | Supermodular games. | Unassessed | — |
+| 10.18 | Strategic complements and substitutes. | Unassessed | — |
+| 10.19 | Congestion games. | Unassessed | — |
+| 10.20 | Wardrop equilibria. | Unassessed | — |
+| 10.21 | Price of anarchy. | Unassessed | — |
+| 10.22 | Price of stability. | Unassessed | — |
+| 10.23 | Game smoothness framework. | Unassessed | — |
+| 10.24 | Mechanism design. | Unassessed | — |
+| 10.25 | Auction theory. | Unassessed | — |
+| 10.26 | Equilibrium sensitivity. | Unassessed | — |
+
+## 11. Learning in games — P1
+
+| ID | Requested entry | Status | Evidence and remaining scope |
+| --- | --- | --- | --- |
+| 11.01 | General best-response inclusion existence. | Unassessed | — |
+| 11.02 | Quantitative fictitious play rates. | Unassessed | — |
+| 11.03 | Stochastic fictitious play. | Unassessed | — |
+| 11.04 | Smooth fictitious play. | Unassessed | — |
+| 11.05 | Regret matching. | Unassessed | — |
+| 11.06 | Regret matching+. | Unassessed | — |
+| 11.07 | Swap regret algorithms. | Unassessed | — |
+| 11.08 | Internal regret minimization. | Unassessed | — |
+| 11.09 | Counterfactual regret minimization. | Unassessed | — |
+| 11.10 | General FTRL dynamics. | Unassessed | — |
+| 11.11 | Optimistic FTRL regret bounds. | Unassessed | — |
+| 11.12 | Dual averaging. | Unassessed | — |
+| 11.13 | Best-response dynamics convergence. | Unassessed | — |
+| 11.14 | Brown–von Neumann–Nash dynamics. | Unassessed | — |
+| 11.15 | Smith dynamics. | Unassessed | — |
+| 11.16 | Projection dynamics. | Unassessed | — |
+| 11.17 | General evolutionary dynamics. | Unassessed | — |
+| 11.18 | Evolutionarily stable strategies. | Unassessed | — |
+| 11.19 | Replicator–mutator dynamics. | Unassessed | — |
+| 11.20 | Stochastic replicator dynamics. | Unassessed | — |
+| 11.21 | Harmonic-game recurrence. | Unassessed | — |
+| 11.22 | Last-iterate convergence in zero-sum games. | Unassessed | — |
+| 11.23 | Last-iterate convergence in potential games. | Unassessed | — |
+| 11.24 | Learning under bandit feedback. | Unassessed | — |
+| 11.25 | Learning with delayed observations. | Unassessed | — |
+| 11.26 | Learning with heterogeneous step sizes. | Unassessed | — |
+| 11.27 | Nonconvergence and chaotic learning examples. | Unassessed | — |
+
+## 12. Online learning and bandits — P1
+
+| ID | Requested entry | Status | Evidence and remaining scope |
+| --- | --- | --- | --- |
+| 12.01 | General online convex optimization. | Unassessed | — |
+| 12.02 | Dynamic regret. | Unassessed | — |
+| 12.03 | Adaptive regret. | Unassessed | — |
+| 12.04 | Strongly adaptive regret. | Unassessed | — |
+| 12.05 | Exp-concave online optimization. | Unassessed | — |
+| 12.06 | Online Newton step. | Unassessed | — |
+| 12.07 | Parameter-free online learning. | Unassessed | — |
+| 12.08 | Sleeping experts. | Unassessed | — |
+| 12.09 | UCB algorithms. | Unassessed | — |
+| 12.10 | Thompson sampling. | Unassessed | — |
+| 12.11 | KL-UCB. | Unassessed | — |
+| 12.12 | EXP3 high-probability bounds. | Unassessed | — |
+| 12.13 | EXP3-IX. | Unassessed | — |
+| 12.14 | Contextual bandits. | Unassessed | — |
+| 12.15 | Linear bandits. | Unassessed | — |
+| 12.16 | Combinatorial bandits. | Unassessed | — |
+| 12.17 | Bandit convex optimization. | Unassessed | — |
+| 12.18 | Bandit lower bounds. | Unassessed | — |
+| 12.19 | Online learning with switching costs. | Unassessed | — |
+| 12.20 | Online learning in nonstationary environments. | Unassessed | — |
+
+## 13. Deterministic optimal control — P0
+
+| ID | Requested entry | Status | Evidence and remaining scope |
+| --- | --- | --- | --- |
+| 13.01 | General controlled dynamical systems. | Partial | [FiniteHorizon](../OptimizationDynamics/OptimalControl/FiniteHorizon.lean): Nonautonomous discrete-time control and measurable controlled transitions. |
+| 13.02 | Separate state, action and observation spaces. | Partial | [ControlledProcess](../OptimizationDynamics/Probability/ControlledProcess.lean): Separate state and action types; no observation model yet. |
+| 13.03 | Admissible control trajectories. | Partial | [FiniteHorizon](../OptimizationDynamics/OptimalControl/FiniteHorizon.lean): Feedback actions are typed by admissible state-dependent action sets; general control trajectories remain open. |
+| 13.04 | State and control constraints. | Partial | [FiniteHorizon](../OptimizationDynamics/OptimalControl/FiniteHorizon.lean): State-dependent action types; no general constrained-state viability theorem. |
+| 13.05 | Control-to-state operators. | Unassessed | — |
+| 13.06 | Open-loop policies. | Unassessed | — |
+| 13.07 | Feedback policies. | Partial | [FiniteHorizon](../OptimizationDynamics/OptimalControl/FiniteHorizon.lean): Finite-horizon state feedback indexed by remaining horizon and environment time. |
+| 13.08 | Nonanticipative strategies. | Unassessed | — |
+| 13.09 | Finite-horizon cost functionals. | Partial | [FiniteHorizon](../OptimizationDynamics/OptimalControl/FiniteHorizon.lean): Running and terminal costs for nonautonomous discrete-time feedback. |
+| 13.10 | Infinite-horizon cost functionals. | Partial | [Occupancy](../OptimizationDynamics/DecisionProcess/Finite/Occupancy.lean): Finite discounted stationary occupation costs; undiscounted and continuous-time costs remain open. |
+| 13.11 | Optimal control existence. | Partial | [FiniteHorizon](../OptimizationDynamics/OptimalControl/FiniteHorizon.lean): `exists_optimal_feedback` for finite nonempty action types; no continuous-time existence theorem. |
+| 13.12 | Filippov–Cesari existence theorem. | Unassessed | — |
+| 13.13 | Relaxed controls. | Unassessed | — |
+| 13.14 | Differentiability of solution operators. | Unassessed | — |
+| 13.15 | Adjoint equations. | Unassessed | — |
+| 13.16 | Pontryagin maximum principle. | Unassessed | — |
+| 13.17 | Sufficient optimality conditions. | Unassessed | — |
+| 13.18 | Dynamic programming principle. | Partial | [FiniteHorizon](../OptimizationDynamics/OptimalControl/FiniteHorizon.lean): Attained discrete finite-horizon backward-induction optimum. |
+| 13.19 | Hamilton–Jacobi–Bellman equations. | Unassessed | — |
+| 13.20 | HJB verification theorem. | Unassessed | — |
+| 13.21 | HJB viscosity solution characterization. | Unassessed | — |
+| 13.22 | Equivalence of Bellman and Pontryagin formulations under appropriate hypotheses. | Unassessed | — |
+| 13.23 | Linear quadratic regulator. | Unassessed | — |
+| 13.24 | Differential Riccati equations. | Unassessed | — |
+| 13.25 | Algebraic Riccati equations. | Unassessed | — |
+| 13.26 | Controllability. | Unassessed | — |
+| 13.27 | Observability. | Unassessed | — |
+| 13.28 | Stabilizability and detectability. | Unassessed | — |
+| 13.29 | Model predictive control. | Unassessed | — |
+| 13.30 | Reachability and viability. | Unassessed | — |
+| 13.31 | Robust control. | Unassessed | — |
+| 13.32 | Optimal stopping. | Unassessed | — |
+| 13.33 | Bang-bang control. | Unassessed | — |
+| 13.34 | Direct and indirect numerical methods. | Unassessed | — |
+
+## 14. Markov decision processes — P0
+
+| ID | Requested entry | Status | Evidence and remaining scope |
+| --- | --- | --- | --- |
+| 14.01 | Finite-state MDP interface. | Checked | [Basic](../OptimizationDynamics/DecisionProcess/Finite/Basic.lean): `FiniteMDP`, with state-dependent action types and cost-minimization convention. |
+| 14.02 | General measurable-state MDP interface. | Partial | [ControlledProcess](../OptimizationDynamics/Probability/ControlledProcess.lean): Measurable controlled transition structure only; measurable costs and optimality are not developed. |
+| 14.03 | State-dependent action sets. | Partial | [FiniteControlledProcess](../OptimizationDynamics/Probability/FiniteControlledProcess.lean): Finite MDP admissible actions are dependent types `A s`. |
+| 14.04 | Transition and reward kernels. | Partial | [Basic](../OptimizationDynamics/DecisionProcess/Finite/Basic.lean): Probability transition rows and scalar expected costs; no reward-distribution kernel. |
+| 14.05 | Randomized policies. | Partial | [FiniteControlledProcess](../OptimizationDynamics/Probability/FiniteControlledProcess.lean): Stationary finite policies and measurable state-history kernels. |
+| 14.06 | History-dependent policies. | Partial | [ControlledProcess](../OptimizationDynamics/Probability/ControlledProcess.lean): Policies on observed state histories; sampled past actions and observations are not included. |
+| 14.07 | Stationary Markov policies. | Partial | [FiniteControlledProcess](../OptimizationDynamics/Probability/FiniteControlledProcess.lean): Randomized policies and deterministic-policy embedding. |
+| 14.08 | Policy-induced trajectory measures. | Partial | [ControlledProcess](../OptimizationDynamics/Probability/ControlledProcess.lean): Measurable state trajectories constructed by mathlib Ionescu–Tulcea. |
+| 14.09 | Discounted return. | Partial | [Occupancy](../OptimizationDynamics/DecisionProcess/Finite/Occupancy.lean): Occupancy cost equals the initial expectation of the stationary Bellman policy value. |
+| 14.10 | Finite-horizon return. | Partial | [FiniteHorizon](../OptimizationDynamics/OptimalControl/FiniteHorizon.lean): Discrete deterministic running plus terminal cost. |
+| 14.11 | Average reward. | Unassessed | — |
+| 14.12 | Value functions. | Partial | [Basic](../OptimizationDynamics/DecisionProcess/Finite/Basic.lean): Constructed discounted finite stationary-policy and Bellman values. |
+| 14.13 | Action-value functions. | Partial | [Basic](../OptimizationDynamics/DecisionProcess/Finite/Basic.lean): `actionValue` for a supplied continuation vector; no separate optimal Q fixed-point API. |
+| 14.14 | Advantage functions. | Partial | [Occupancy](../OptimizationDynamics/DecisionProcess/Finite/Occupancy.lean): Action-value minus state-value in `advantage_identity` and `performance_difference`. |
+| 14.15 | Bellman expectation operator. | Partial | [Basic](../OptimizationDynamics/DecisionProcess/Finite/Basic.lean): Finite randomized stationary `policyOperator`. |
+| 14.16 | Bellman optimality operator. | Partial | [Basic](../OptimizationDynamics/DecisionProcess/Finite/Basic.lean): Finite admissible-action minimum; minima proved attained. |
+| 14.17 | Bellman contraction theorem. | Partial | [Basic](../OptimizationDynamics/DecisionProcess/Finite/Basic.lean): `bellmanOperator_contracting` for finite discounted MDPs in the supremum norm. |
+| 14.18 | Bellman fixed-point uniqueness. | Partial | [Basic](../OptimizationDynamics/DecisionProcess/Finite/Basic.lean): `optimalValue_unique` and `policyValue_unique` for constructed values. |
+| 14.19 | Optimal stationary policy existence. | Partial | [Optimality](../OptimizationDynamics/DecisionProcess/Finite/Optimality.lean): Deterministic stationary optimum compared with all stationary randomized policies; history-dependent comparisons remain open. |
+| 14.20 | Sufficiency of Markov policies. | Unassessed | — |
+| 14.21 | Value iteration convergence. | Partial | [ValueIteration](../OptimizationDynamics/Convergence/DecisionProcess/ValueIteration.lean): Geometric finite discounted convergence and residual error bounds. |
+| 14.22 | Policy iteration convergence. | Partial | [PolicyIteration](../OptimizationDynamics/Convergence/DecisionProcess/PolicyIteration.lean): Exact-evaluation policy values converge; no finite termination or policy-uniqueness claim. |
+| 14.23 | Modified policy iteration. | Unassessed | — |
+| 14.24 | Performance difference lemma. | Partial | [Occupancy](../OptimizationDynamics/DecisionProcess/Finite/Occupancy.lean): Stationary randomized finite policies with unnormalized discounted occupancies. |
+| 14.25 | Discounted occupancy measures. | Partial | [Occupancy](../OptimizationDynamics/DecisionProcess/Finite/Occupancy.lean): Summable state-visitation series and state-action occupancies for stationary finite policies. |
+| 14.26 | Occupancy measure flow constraints. | Partial | [Occupancy](../OptimizationDynamics/DecisionProcess/Finite/Occupancy.lean): Constructed policy occupancies satisfy discounted flow and total-mass identities. |
+| 14.27 | Linear programming formulation of MDPs. | Partial | [Occupancy](../OptimizationDynamics/DecisionProcess/Finite/Occupancy.lean): `occupancy_linear_program` constructs an attained finite discounted LP optimum. |
+| 14.28 | Occupancy measure duality. | Partial | [Occupancy](../OptimizationDynamics/DecisionProcess/Finite/Occupancy.lean): Flow-potential identity and Bellman lower bound attain equal cost; arbitrary feasible-occupancy policy reconstruction remains open. |
+| 14.29 | Approximate dynamic programming. | Unassessed | — |
+| 14.30 | Bellman residual error bounds. | Partial | [Optimality](../OptimizationDynamics/DecisionProcess/Finite/Optimality.lean): Supremum-norm optimal-value error at most residual divided by `1-discount`. |
+| 14.31 | Entropy-regularized MDPs. | Unassessed | — |
+| 14.32 | Constrained MDPs. | Unassessed | — |
+| 14.33 | Robust MDPs. | Unassessed | — |
+| 14.34 | Risk-sensitive MDPs. | Unassessed | — |
+| 14.35 | Partially observable MDPs. | Unassessed | — |
+| 14.36 | Belief-state dynamics. | Unassessed | — |
+| 14.37 | Average-reward optimality equations. | Unassessed | — |
+
+## 15. Reinforcement learning theory — P0
+
+| ID | Requested entry | Status | Evidence and remaining scope |
+| --- | --- | --- | --- |
+| 15.01 | On-policy and off-policy sampling. | Unassessed | — |
+| 15.02 | Exploration assumptions. | Unassessed | — |
+| 15.03 | Importance sampling for trajectories. | Unassessed | — |
+| 15.04 | Monte Carlo policy evaluation. | Unassessed | — |
+| 15.05 | Temporal-difference learning. | Unassessed | — |
+| 15.06 | TD(λ) and eligibility traces. | Unassessed | — |
+| 15.07 | Projected Bellman equations. | Unassessed | — |
+| 15.08 | Linear function approximation. | Unassessed | — |
+| 15.09 | Q-learning convergence. | Unassessed | — |
+| 15.10 | SARSA convergence. | Unassessed | — |
+| 15.11 | Markovian-noise Q-learning. | Unassessed | — |
+| 15.12 | Finite-time Q-learning bounds. | Unassessed | — |
+| 15.13 | Policy gradient theorem. | Unassessed | — |
+| 15.14 | REINFORCE. | Unassessed | — |
+| 15.15 | Natural policy gradient. | Unassessed | — |
+| 15.16 | Fisher information on policy spaces. | Unassessed | — |
+| 15.17 | Policy mirror descent. | Unassessed | — |
+| 15.18 | Policy gradient domination. | Unassessed | — |
+| 15.19 | Global policy optimization guarantees. | Unassessed | — |
+| 15.20 | Actor–critic convergence. | Unassessed | — |
+| 15.21 | Two-timescale actor–critic. | Unassessed | — |
+| 15.22 | Entropy-regularized policy optimization. | Unassessed | — |
+| 15.23 | Trust-region policy optimization. | Unassessed | — |
+| 15.24 | Offline reinforcement learning. | Unassessed | — |
+| 15.25 | Concentrability coefficients. | Unassessed | — |
+| 15.26 | Optimism-based exploration. | Unassessed | — |
+| 15.27 | PAC-MDP guarantees. | Unassessed | — |
+| 15.28 | RL regret bounds. | Unassessed | — |
+| 15.29 | RL sample complexity lower bounds. | Unassessed | — |
+
+## 16. Stochastic optimal control — P0
+
+| ID | Requested entry | Status | Evidence and remaining scope |
+| --- | --- | --- | --- |
+| 16.01 | Controlled stochastic processes. | Unassessed | — |
+| 16.02 | Adapted admissible controls. | Unassessed | — |
+| 16.03 | Progressive measurability. | Unassessed | — |
+| 16.04 | Controlled SDEs. | Unassessed | — |
+| 16.05 | Strong and weak control formulations. | Unassessed | — |
+| 16.06 | Stochastic control existence. | Unassessed | — |
+| 16.07 | Relaxed stochastic controls. | Unassessed | — |
+| 16.08 | Markovian feedback controls. | Unassessed | — |
+| 16.09 | Stochastic dynamic programming. | Unassessed | — |
+| 16.10 | Controlled infinitesimal generators. | Unassessed | — |
+| 16.11 | Stochastic HJB equations. | Unassessed | — |
+| 16.12 | Second-order viscosity solutions. | Unassessed | — |
+| 16.13 | Stochastic verification theorem. | Unassessed | — |
+| 16.14 | Stochastic maximum principle. | Unassessed | — |
+| 16.15 | Backward stochastic differential equations. | Unassessed | — |
+| 16.16 | Forward–backward SDEs. | Unassessed | — |
+| 16.17 | Stochastic adjoint equations. | Unassessed | — |
+| 16.18 | Stochastic linear quadratic control. | Unassessed | — |
+| 16.19 | Stochastic Riccati equations. | Unassessed | — |
+| 16.20 | Linear quadratic Gaussian control. | Unassessed | — |
+| 16.21 | Kalman filtering. | Unassessed | — |
+| 16.22 | Separation principle. | Unassessed | — |
+| 16.23 | Risk-sensitive stochastic control. | Unassessed | — |
+| 16.24 | Stochastic reachability. | Unassessed | — |
+| 16.25 | Ergodic stochastic control. | Unassessed | — |
+| 16.26 | Distributionally robust stochastic control. | Unassessed | — |
+| 16.27 | Stochastic model predictive control. | Unassessed | — |
+| 16.28 | Partial-observation stochastic control. | Unassessed | — |
+
+## 17. Markov games and stochastic games — P0
+
+| ID | Requested entry | Status | Evidence and remaining scope |
+| --- | --- | --- | --- |
+| 17.01 | General stochastic game structure. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): Finite discounted general-sum games only. |
+| 17.02 | Joint action spaces. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): Dependent player action types, finite product joint action space. |
+| 17.03 | Agent-specific reward functions. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): Player-specific expected costs, minimized rather than rewards maximized. |
+| 17.04 | Joint policy profiles. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): Stationary randomized policy profiles. |
+| 17.05 | Independent randomized policies. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): Existing static product mixed strategies reused statewise. |
+| 17.06 | Correlated joint policies. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): Player evaluation through the joint-action MDP; dynamic correlation equilibria remain open. |
+| 17.07 | Policy-induced state transitions. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): FiniteControlledProcess mixes joint actions into state-transition rows. |
+| 17.08 | Individual value functions. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): Constructed discounted stationary profile values. |
+| 17.09 | Individual action-value functions. | Unassessed | — |
+| 17.10 | Markov best-response operators. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): Opponents frozen into an induced finite MDP. |
+| 17.11 | Best response as an induced MDP. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): `policyOperator_bestResponseMDP` and `playerValue_deviate` prove exact evaluation agreement. |
+| 17.12 | Policy-space Nash equilibria. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): `policyGame` and statewise stationary perfection imply Nash for each probability initial law. |
+| 17.13 | Markov perfect equilibria. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): Stationary perfection defined statewise against stationary randomized deviations; existence is not proved. |
+| 17.14 | Approximate Markov equilibria. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): Statewise approximate stationary perfection and its zero-error equivalence. |
+| 17.15 | Markov perfect equilibrium existence. | Unassessed | — |
+| 17.16 | Fink's stationary equilibrium theorem. | Unassessed | — |
+| 17.17 | Shapley operator. | Partial | [ZeroSum](../OptimizationDynamics/Game/Stochastic/ZeroSum.lean): Mixed minimax at each state, using the existing finite matrix saddle theorem. |
+| 17.18 | Shapley contraction theorem. | Partial | [ZeroSum](../OptimizationDynamics/Game/Stochastic/ZeroSum.lean): Finite discounted supremum-norm contraction, with a constructed fixed point. |
+| 17.19 | Zero-sum stochastic game value existence. | Partial | [ZeroSum](../OptimizationDynamics/Game/Stochastic/ZeroSum.lean): Constructed Shapley value and stationary randomized saddle; history-dependent opponents remain open. |
+| 17.20 | Zero-sum stochastic game value iteration. | Partial | [ZeroSum](../OptimizationDynamics/Game/Stochastic/ZeroSum.lean): Geometric Shapley convergence and residual bounds. |
+| 17.21 | General-sum coupled Bellman equations. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): `isMarkovPerfect_iff_bellman_best_response`; no Fink existence theorem. |
+| 17.22 | Stochastic game minimax theory. | Partial | [ZeroSum](../OptimizationDynamics/Game/Stochastic/ZeroSum.lean): Stationary randomized minimax at every state; general measurable and history-dependent versions remain open. |
+| 17.23 | Dynamic correlated equilibria. | Unassessed | — |
+| 17.24 | Markov coarse correlated equilibria. | Unassessed | — |
+| 17.25 | Dynamic exploitability. | Unassessed | — |
+| 17.26 | Nash gap in policy space. | Unassessed | — |
+| 17.27 | Markov potential games. | Unassessed | — |
+| 17.28 | Ordinal Markov potential games. | Unassessed | — |
+| 17.29 | Monotonicity of policy-space game operators. | Unassessed | — |
+| 17.30 | Variational characterizations of Markov equilibria. | Unassessed | — |
+| 17.31 | Occupancy measure formulations. | Unassessed | — |
+| 17.32 | Entropy-regularized stochastic games. | Unassessed | — |
+| 17.33 | Average-reward stochastic games. | Unassessed | — |
+| 17.34 | Partially observable stochastic games. | Unassessed | — |
+| 17.35 | Cooperative multi-agent decision processes. | Unassessed | — |
+| 17.36 | Decentralized POMDPs. | Unassessed | — |
+| 17.37 | Stochastic game approximation. | Unassessed | — |
+| 17.38 | Equilibrium perturbation and sensitivity. | Unassessed | — |
+
+## 18. Multi-agent reinforcement learning — P0/P1
+
+| ID | Requested entry | Status | Evidence and remaining scope |
+| --- | --- | --- | --- |
+| 18.01 | Independent Q-learning. | Unassessed | — |
+| 18.02 | Minimax Q-learning. | Unassessed | — |
+| 18.03 | Nash Q-learning. | Unassessed | — |
+| 18.04 | Correlated Q-learning. | Unassessed | — |
+| 18.05 | Multi-agent policy gradient. | Unassessed | — |
+| 18.06 | Multi-agent natural policy gradient. | Unassessed | — |
+| 18.07 | Multi-agent actor–critic. | Unassessed | — |
+| 18.08 | Policy-space mirror descent. | Unassessed | — |
+| 18.09 | Optimistic policy optimization. | Unassessed | — |
+| 18.10 | Extragradient policy optimization. | Unassessed | — |
+| 18.11 | Regularized best-response learning. | Unassessed | — |
+| 18.12 | Multi-agent policy performance difference lemmas. | Unassessed | — |
+| 18.13 | Gradient domination in Markov potential games. | Unassessed | — |
+| 18.14 | Last-iterate convergence in zero-sum Markov games. | Unassessed | — |
+| 18.15 | No-regret learning in stochastic games. | Unassessed | — |
+| 18.16 | Learning Markov coarse correlated equilibria. | Unassessed | — |
+| 18.17 | Decentralized multi-agent learning. | Unassessed | — |
+| 18.18 | Centralized training, decentralized execution. | Unassessed | — |
+| 18.19 | Multi-agent exploration. | Unassessed | — |
+| 18.20 | Nonstationary opponent models. | Unassessed | — |
+| 18.21 | Two-timescale opponent learning. | Unassessed | — |
+| 18.22 | Multi-agent sample complexity. | Unassessed | — |
+| 18.23 | Multi-agent learning counterexamples. | Unassessed | — |
+| 18.24 | Equilibrium selection under regularization. | Unassessed | — |
+| 18.25 | Continuous-time limits of policy learning. | Unassessed | — |
+
+## 19. Differential games — P1
+
+| ID | Requested entry | Status | Evidence and remaining scope |
+| --- | --- | --- | --- |
+| 19.01 | Multi-agent controlled ODEs. | Unassessed | — |
+| 19.02 | Agent-specific cost functionals. | Unassessed | — |
+| 19.03 | Open-loop Nash equilibria. | Unassessed | — |
+| 19.04 | Feedback Nash equilibria. | Unassessed | — |
+| 19.05 | Nonanticipative strategies. | Unassessed | — |
+| 19.06 | Elliott–Kalton strategies. | Unassessed | — |
+| 19.07 | Upper and lower game values. | Unassessed | — |
+| 19.08 | Isaacs condition. | Unassessed | — |
+| 19.09 | Hamilton–Jacobi–Isaacs equations. | Unassessed | — |
+| 19.10 | Differential game verification theorems. | Unassessed | — |
+| 19.11 | Coupled Hamilton–Jacobi systems. | Unassessed | — |
+| 19.12 | Differential game maximum principles. | Unassessed | — |
+| 19.13 | Linear quadratic differential games. | Unassessed | — |
+| 19.14 | Coupled Riccati equations. | Unassessed | — |
+| 19.15 | Stochastic differential games. | Unassessed | — |
+| 19.16 | Stochastic Isaacs equations. | Unassessed | — |
+| 19.17 | Cooperative differential games. | Unassessed | — |
+| 19.18 | Pursuit–evasion models. | Unassessed | — |
+| 19.19 | Differential game approximation. | Unassessed | — |
+| 19.20 | Learning dynamics in differential games. | Unassessed | — |
+
+## 20. Mean-field games and mean-field control — P2
+
+| ID | Requested entry | Status | Evidence and remaining scope |
+| --- | --- | --- | --- |
+| 20.01 | Probability-measure-valued states. | Unassessed | [FiniteOccupancy](../OptimizationDynamics/Game/MeanField/FiniteOccupancy.lean): Finite discounted occupation vectors, with mass `1/(1-discount)`; not general probability-measure dynamics. |
+| 20.02 | McKean–Vlasov dynamics. | Unassessed | — |
+| 20.03 | Mean-field interactions. | Unassessed | — |
+| 20.04 | Propagation of chaos. | Unassessed | — |
+| 20.05 | Representative-agent control problems. | Partial | [FiniteOccupancy](../OptimizationDynamics/Game/MeanField/FiniteOccupancy.lean): A frozen-population finite discounted MDP and existence of an optimal occupancy response. |
+| 20.06 | Mean-field consistency conditions. | Partial | [FiniteOccupancy](../OptimizationDynamics/Game/MeanField/FiniteOccupancy.lean): Population equals the equilibrium occupation marginal; consistency existence remains open. |
+| 20.07 | Mean-field Nash equilibrium. | Partial | [FiniteOccupancy](../OptimizationDynamics/Game/MeanField/FiniteOccupancy.lean): Finite discounted occupancy definition; existence is not proved. |
+| 20.08 | Mean-field equilibrium existence. | Unassessed | — |
+| 20.09 | Lasry–Lions monotonicity. | Partial | [FiniteOccupancy](../OptimizationDynamics/Game/MeanField/FiniteOccupancy.lean): Strict finite-vector coupling monotonicity; non-strict and continuous-state variants remain open. |
+| 20.10 | Mean-field equilibrium uniqueness. | Partial | [FiniteOccupancy](../OptimizationDynamics/Game/MeanField/FiniteOccupancy.lean): Uniqueness of population marginals conditional on equilibrium, not policies or PDE solutions. |
+| 20.11 | Coupled HJB–Fokker–Planck systems. | Unassessed | — |
+| 20.12 | Variational mean-field games. | Unassessed | — |
+| 20.13 | Potential mean-field games. | Unassessed | — |
+| 20.14 | Mean-field optimal control. | Unassessed | — |
+| 20.15 | Mean-field reinforcement learning. | Unassessed | — |
+| 20.16 | Mean-field fictitious play. | Unassessed | — |
+| 20.17 | Mean-field mirror descent. | Unassessed | — |
+| 20.18 | Finite-agent approximation. | Unassessed | — |
+| 20.19 | Approximate Nash guarantees for finite populations. | Unassessed | — |
+| 20.20 | Lions derivatives. | Unassessed | — |
+| 20.21 | Wasserstein differentiability. | Unassessed | — |
+| 20.22 | Master equations. | Unassessed | — |
+| 20.23 | Common-noise mean-field games. | Unassessed | — |
+
+## 21. Distributed and decentralized optimization — P1
+
+| ID | Requested entry | Status | Evidence and remaining scope |
+| --- | --- | --- | --- |
+| 21.01 | Graph-based communication models. | Unassessed | — |
+| 21.02 | Graph Laplacian spectral theory. | Unassessed | — |
+| 21.03 | Time-varying communication graphs. | Unassessed | — |
+| 21.04 | Joint connectivity conditions. | Unassessed | — |
+| 21.05 | Push-sum consensus. | Unassessed | — |
+| 21.06 | Gossip algorithms. | Unassessed | — |
+| 21.07 | Asynchronous consensus. | Unassessed | — |
+| 21.08 | Distributed gradient descent. | Unassessed | — |
+| 21.09 | Gradient tracking. | Unassessed | — |
+| 21.10 | EXTRA. | Unassessed | — |
+| 21.11 | Exact diffusion. | Unassessed | — |
+| 21.12 | Distributed ADMM. | Unassessed | — |
+| 21.13 | Decentralized proximal methods. | Unassessed | — |
+| 21.14 | Distributed stochastic optimization. | Unassessed | — |
+| 21.15 | Federated averaging. | Unassessed | — |
+| 21.16 | Client heterogeneity. | Unassessed | — |
+| 21.17 | Communication compression. | Unassessed | — |
+| 21.18 | Quantized optimization. | Unassessed | — |
+| 21.19 | Byzantine-robust optimization. | Unassessed | — |
+| 21.20 | Network games. | Unassessed | — |
+| 21.21 | Distributed Nash equilibrium seeking. | Unassessed | — |
+| 21.22 | Multi-agent consensus control. | Unassessed | — |
+
+## 22. Geometry and manifold optimization — P1
+
+| ID | Requested entry | Status | Evidence and remaining scope |
+| --- | --- | --- | --- |
+| 22.01 | Riemannian metric calculus. | Unassessed | — |
+| 22.02 | Riemannian exponential map. | Unassessed | — |
+| 22.03 | Geodesic convexity. | Unassessed | — |
+| 22.04 | Curvature comparison. | Unassessed | — |
+| 22.05 | Parallel transport. | Unassessed | — |
+| 22.06 | Vector transport. | Unassessed | — |
+| 22.07 | Riemannian Hessians. | Unassessed | — |
+| 22.08 | Riemannian gradient flows. | Unassessed | — |
+| 22.09 | Riemannian Newton methods. | Unassessed | — |
+| 22.10 | Riemannian stochastic gradients. | Unassessed | — |
+| 22.11 | Riemannian trust-region methods. | Unassessed | — |
+| 22.12 | Riemannian acceleration. | Unassessed | — |
+| 22.13 | Riemannian variational inequalities. | Unassessed | — |
+| 22.14 | Optimization on Hadamard spaces. | Unassessed | — |
+| 22.15 | General information geometry. | Unassessed | — |
+| 22.16 | Natural gradient invariance. | Unassessed | — |
+| 22.17 | Fisher–Rao gradient flows. | Unassessed | — |
+| 22.18 | Stiefel and Grassmann manifold optimization. | Unassessed | — |
+
+## 23. Optimal transport and measure-valued optimization — P1/P2
+
+| ID | Requested entry | Status | Evidence and remaining scope |
+| --- | --- | --- | --- |
+| 23.01 | General Wasserstein metric construction. | Unassessed | — |
+| 23.02 | Coupling gluing lemma. | Unassessed | — |
+| 23.03 | Optimal coupling existence. | Unassessed | — |
+| 23.04 | Kantorovich duality. | Unassessed | — |
+| 23.05 | Brenier theorem. | Unassessed | — |
+| 23.06 | Entropic optimal transport. | Unassessed | — |
+| 23.07 | Sinkhorn convergence. | Unassessed | — |
+| 23.08 | Wasserstein geodesics. | Unassessed | — |
+| 23.09 | Displacement convexity. | Unassessed | — |
+| 23.10 | Wasserstein barycenters. | Unassessed | — |
+| 23.11 | Measure-valued variational inequalities. | Unassessed | — |
+| 23.12 | Extended free-energy functionals. | Unassessed | — |
+| 23.13 | JKO minimizer existence. | Unassessed | — |
+| 23.14 | JKO continuum limits. | Unassessed | — |
+| 23.15 | Wasserstein gradient flows. | Unassessed | — |
+| 23.16 | Evolution variational inequalities in metric spaces. | Unassessed | — |
+| 23.17 | Fokker–Planck identification. | Unassessed | — |
+| 23.18 | Langevin invariant measures. | Unassessed | — |
+| 23.19 | Langevin discretization bias. | Unassessed | — |
+| 23.20 | Nonasymptotic sampling guarantees. | Unassessed | — |
+| 23.21 | Particle approximation schemes. | Unassessed | — |
+| 23.22 | Schrödinger bridge problems. | Unassessed | — |
+| 23.23 | Wasserstein distributionally robust optimization. | Unassessed | — |
+
+## 24. PDE-constrained optimization — P2
+
+| ID | Requested entry | Status | Evidence and remaining scope |
+| --- | --- | --- | --- |
+| 24.01 | Sobolev-space control formulations. | Unassessed | — |
+| 24.02 | Weak PDE solution interfaces. | Unassessed | — |
+| 24.03 | Elliptic PDE control. | Unassessed | — |
+| 24.04 | Parabolic PDE control. | Unassessed | — |
+| 24.05 | Hyperbolic PDE control. | Unassessed | — |
+| 24.06 | Control-to-state regularity. | Unassessed | — |
+| 24.07 | PDE adjoint equations. | Unassessed | — |
+| 24.08 | Reduced functional derivatives. | Unassessed | — |
+| 24.09 | Distributed and boundary controls. | Unassessed | — |
+| 24.10 | State-constrained PDE optimization. | Unassessed | — |
+| 24.11 | PDE optimality systems. | Unassessed | — |
+| 24.12 | Infinite-dimensional optimal control. | Unassessed | — |
+| 24.13 | PDE-constrained Nash games. | Unassessed | — |
+| 24.14 | Shape optimization. | Unassessed | — |
+| 24.15 | Topology optimization. | Unassessed | — |
+| 24.16 | Galerkin discretization. | Unassessed | — |
+| 24.17 | Finite-element optimization error bounds. | Unassessed | — |
+| 24.18 | Mesh-independent convergence. | Unassessed | — |
+
+## 25. Control-theoretic analysis of algorithms — P1
+
+| ID | Requested entry | Status | Evidence and remaining scope |
+| --- | --- | --- | --- |
+| 25.01 | General LTI state-space systems. | Unassessed | — |
+| 25.02 | Transfer functions. | Unassessed | — |
+| 25.03 | Schur and Hurwitz stability. | Unassessed | — |
+| 25.04 | Discrete and continuous Lyapunov equations. | Unassessed | — |
+| 25.05 | Dissipativity theory. | Unassessed | — |
+| 25.06 | Passivity theory. | Unassessed | — |
+| 25.07 | Small-gain theorem. | Unassessed | — |
+| 25.08 | Circle criterion. | Unassessed | — |
+| 25.09 | Integral quadratic constraints. | Unassessed | — |
+| 25.10 | Dynamic IQC filters. | Unassessed | — |
+| 25.11 | Kalman–Yakubovich–Popov lemma. | Unassessed | — |
+| 25.12 | Linear matrix inequalities. | Unassessed | — |
+| 25.13 | Robust stability certificates. | Unassessed | — |
+| 25.14 | Explicit gradient descent IQC certificates. | Unassessed | — |
+| 25.15 | Heavy-ball stability certificates. | Unassessed | — |
+| 25.16 | Nesterov stability certificates. | Unassessed | — |
+| 25.17 | Extragradient stability certificates. | Unassessed | — |
+| 25.18 | Stochastic algorithm stability certificates. | Unassessed | — |
+| 25.19 | Feedback interconnection of optimization algorithms. | Unassessed | — |
+| 25.20 | Automated Lyapunov certificate verification. | Unassessed | — |
+| 25.21 | Feedback optimization of physical systems. | Unassessed | — |
+
+## 26. Bridges between research fields — P0
+
+| ID | Requested entry | Status | Evidence and remaining scope |
+| --- | --- | --- | --- |
+| 26.01 | Optimization ↔ subdifferential inclusions. | Unassessed | — |
+| 26.02 | Nash equilibrium ↔ variational inequalities. | Unassessed | — |
+| 26.03 | Generalized Nash ↔ quasi-variational inequalities. | Unassessed | — |
+| 26.04 | Potential games ↔ scalar optimization. | Unassessed | — |
+| 26.05 | Static games ↔ single-stage stochastic games. | Unassessed | — |
+| 26.06 | MDPs ↔ single-agent Markov games. | Unassessed | — |
+| 26.07 | Cooperative Markov games ↔ centralized MDPs under shared information. | Unassessed | — |
+| 26.08 | Deterministic control ↔ controlled transition kernels. | Partial | [FiniteKernel](../OptimizationDynamics/Probability/FiniteKernel.lean): Deterministic finite transitions convert to measurable controlled kernels, with integral agreement. |
+| 26.09 | Optimal control ↔ trajectory-space optimization. | Unassessed | [FiniteHorizon](../OptimizationDynamics/OptimalControl/FiniteHorizon.lean): Attained optimization over finite-horizon feedback costs; general trajectory-space formulations remain open. |
+| 26.10 | Bellman equations ↔ fixed-point problems. | Partial | [Basic](../OptimizationDynamics/DecisionProcess/Finite/Basic.lean): Finite discounted policy and optimality values constructed by Banach. |
+| 26.11 | MDP optimality ↔ occupancy measure optimization. | Partial | [Occupancy](../OptimizationDynamics/DecisionProcess/Finite/Occupancy.lean): Constructed optimal policy gives an attained occupancy LP optimum and Bellman cost lower bound. |
+| 26.12 | Markov best responses ↔ Bellman optimality. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): Exact induced-MDP evaluation and coupled Bellman characterization of stationary perfection. |
+| 26.13 | Policy mirror descent ↔ Bregman proximal methods. | Unassessed | — |
+| 26.14 | Natural policy gradient ↔ Fisher geometry. | Unassessed | — |
+| 26.15 | Replicator dynamics ↔ entropic mirror flows. | Unassessed | — |
+| 26.16 | Stochastic approximation ↔ perturbed dynamical systems. | Unassessed | — |
+| 26.17 | No-regret learning ↔ correlated equilibrium. | Unassessed | — |
+| 26.18 | Differential games ↔ Hamilton–Jacobi–Isaacs systems. | Unassessed | — |
+| 26.19 | HJB equations ↔ dynamic programming. | Unassessed | — |
+| 26.20 | Langevin dynamics ↔ Wasserstein gradient flows. | Unassessed | — |
+| 26.21 | Mean-field control ↔ measure-space optimization. | Unassessed | — |
+| 26.22 | Algorithm convergence ↔ feedback stability. | Unassessed | — |
+
+## 27. Research library infrastructure — P0
+
+| ID | Requested entry | Status | Evidence and remaining scope |
+| --- | --- | --- | --- |
+| 27.01 | Audit existing upstream formalizations. | Partial | [ControlledProcess](../OptimizationDynamics/Probability/ControlledProcess.lean): Toolchain-file inspection only; see UPSTREAM_COMPATIBILITY.md for the precise scope. |
+| 27.02 | Establish compatible dependencies across Lean projects. | Unassessed | — |
+| 27.03 | Avoid duplicate mathematical definitions. | Partial | [FiniteKernel](../OptimizationDynamics/Probability/FiniteKernel.lean): Reuses the existing simplex, mathlib PMF/kernel/trajectory objects, and static mixed minimax. |
+| 27.04 | Upstream reusable `ForMathlib` results. | Unassessed | — |
+| 27.05 | Unify cost and reward sign conventions. | Partial | [Basic](../OptimizationDynamics/DecisionProcess/Finite/Basic.lean): All new models minimize costs; no global migration of existing APIs. |
+| 27.06 | Unify finite and measurable probability interfaces. | Partial | [FiniteKernel](../OptimizationDynamics/Probability/FiniteKernel.lean): Simplex-to-PMF conversion, transition kernels, and finite-expectation/integral identity. |
+| 27.07 | Unify trajectory and policy interfaces. | Partial | [ControlledProcess](../OptimizationDynamics/Probability/ControlledProcess.lean): Controlled state-trajectory kernels and finite stationary-policy interfaces; general information structures remain open. |
+| 27.08 | Separate environment time from algorithm time. | Partial | [ValueIteration](../OptimizationDynamics/Convergence/DecisionProcess/ValueIteration.lean): Environment visitation time and algorithm iteration counts are separate arguments and modules. |
+| 27.09 | Separate existence from conditional convergence. | Partial | [Optimality](../OptimizationDynamics/DecisionProcess/Finite/Optimality.lean): Constructed Bellman values, optimal policies, occupancies, and stationary zero-sum saddles; conditional mean-field uniqueness labeled explicitly. |
+| 27.10 | Separate exact and approximate solutions. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): Distinct exact and approximate stationary perfection predicates. |
+| 27.11 | Distinguish weak, strong and distributional convergence. | Unassessed | — |
+| 27.12 | Add equilibrium existence taxonomy. | Unassessed | — |
+| 27.13 | Add control and policy taxonomy. | Partial | [ValueIteration](../OptimizationDynamics/Convergence/DecisionProcess/ValueIteration.lean): Adds discounted MDP/game problem keys and value-iteration, policy-evaluation, policy-iteration algorithm keys. |
+| 27.14 | Add sample and communication complexity taxonomy. | Unassessed | — |
+| 27.15 | Track full versus restricted literature statements. | Partial | [FiniteOccupancy](../OptimizationDynamics/Game/MeanField/FiniteOccupancy.lean): Provenance records and guide identify finite/stationary restrictions and the adapted mean-field statement. |
+| 27.16 | Track assumptions not discharged by existing APIs. | Partial | [ControlledProcess](../OptimizationDynamics/Probability/ControlledProcess.lean): Guide and this ledger distinguish constructed objects, conditional uniqueness, and unproved generalizations. |
+| 27.17 | Add checked cross-field examples. | Partial | [FiniteKernel](../OptimizationDynamics/Probability/FiniteKernel.lean): DecisionProcesses regression module checks control, MDP, occupancy, mixed minimax, and measure conversion. |
+| 27.18 | Add researcher-specific import guides. | Partial | [Basic](../OptimizationDynamics/DecisionProcess/Finite/Basic.lean): DECISION_PROCESSES.md lists narrow imports, conventions, and statement scope. |
+| 27.19 | Add theorem dependency graphs. | Unassessed | — |
+| 27.20 | Add formalization blueprints for major developments. | Partial | [ControlledProcess](../OptimizationDynamics/Probability/ControlledProcess.lean): This itemized ledger and the dependency sequence below cover the requested program. |
+| 27.21 | Add regression tests for cross-field equivalences. | Unassessed | — |
+| 27.22 | Maintain axiom audits and statement pinning. | Partial | [Basic](../OptimizationDynamics/DecisionProcess/Finite/Basic.lean): Existing audit reused; new headline contracts added to pinned.txt. |
+| 27.23 | Develop reusable numerical certificate interfaces. | Unassessed | — |

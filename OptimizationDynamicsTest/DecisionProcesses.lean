@@ -1,0 +1,154 @@
+/-
+Copyright (c) 2026 Philip Hierhager.
+SPDX-License-Identifier: Apache-2.0
+-/
+
+import OptimizationDynamics.DecisionProcess.Finite.Occupancy
+import OptimizationDynamics.Game.Stochastic.ZeroSum
+import OptimizationDynamics.Probability.FiniteKernel
+import OptimizationDynamics.OptimalControl.FiniteHorizon
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+
+/-!
+# Independent numerical checks for decision-process and control APIs
+
+A two-state control problem checks the cost sign, transitions, policy values, and occupancy
+LP optimum. Matching pennies checks that the matrix value uses genuinely mixed actions.
+A terminal reward checks backward control induction, and a zero-discount instance checks
+the discount boundary. All checks are ordinary kernel-checked proofs.
+-/
+
+open Finset OptimizationDynamics
+
+namespace OptimizationDynamicsTest.DecisionProcesses
+
+private noncomputable def twoState : FiniteMDP Bool (fun _ ↦ Bool) where
+  toFiniteControlledProcess := FiniteControlledProcess.deterministic (fun _ a ↦ a)
+  cost s _ := if s then 2 else 0
+  discount := ⟨1 / 2, by norm_num⟩
+  discount_lt_one := by change (1 / 2 : ℝ) < 1; norm_num
+
+private def optimum (s : Bool) : ℝ := if s then 2 else 0
+private def expensiveValue (s : Bool) : ℝ := if s then 4 else 2
+
+private theorem twoState_discount : (twoState.discount : ℝ) = 1 / 2 := rfl
+
+private theorem actionValue_twoState (v : Bool → ℝ) (s a : Bool) :
+    twoState.actionValue v s a = (if s then 2 else 0) + 1 / 2 * v a := by
+  rw [FiniteMDP.actionValue, twoState_discount]
+  simp [twoState, FiniteControlledProcess.deterministic, FiniteProbability.expectation]
+
+private theorem optimalValue_twoState : twoState.optimalValue = optimum := by
+  apply (twoState.optimalValue_unique ?_).symm
+  funext s
+  apply le_antisymm
+  · have h := twoState.bellmanOperator_le_actionValue optimum s false
+    simpa [actionValue_twoState, optimum] using h
+  · apply twoState.le_bellmanOperator
+    intro a
+    cases a <;> simp [actionValue_twoState, optimum]
+
+example : twoState.optimalValue false = 0 ∧ twoState.optimalValue true = 2 := by
+  rw [optimalValue_twoState]
+  exact ⟨rfl, rfl⟩
+
+private noncomputable def expensivePolicy : StationaryPolicy Bool (fun _ ↦ Bool) :=
+  FiniteControlledProcess.purePolicy (fun _ ↦ true)
+
+private theorem policyValue_expensive : twoState.policyValue expensivePolicy = expensiveValue := by
+  apply (twoState.policyValue_unique expensivePolicy ?_).symm
+  funext s
+  rw [FiniteMDP.policyOperator, expensivePolicy,
+    FiniteControlledProcess.expectation_purePolicy, actionValue_twoState]
+  cases s <;> norm_num [expensiveValue]
+
+example : twoState.policyValue expensivePolicy false = 2 := by
+  rw [policyValue_expensive]
+  rfl
+
+private def initial : Bool → ℝ := fun s ↦ if s then 0 else 1
+
+private theorem initial_mem : initial ∈ simplex Bool := by
+  constructor
+  · intro s
+    cases s <;> norm_num [initial]
+  · simp [initial]
+
+example : ∃ x, twoState.IsOccupancy initial x ∧ twoState.occupancyCost x = 0 ∧
+    ∀ y, twoState.IsOccupancy initial y → 0 ≤ twoState.occupancyCost y := by
+  obtain ⟨x, hx, hc, hopt⟩ := twoState.occupancy_linear_program initial_mem
+  have hz : FiniteProbability.expectation initial twoState.optimalValue = 0 := by
+    rw [optimalValue_twoState]
+    simp [FiniteProbability.expectation, initial, optimum]
+  exact ⟨x, hx, hc.trans hz, fun y hy ↦ by simpa [hc, hz] using hopt y hy⟩
+
+example : (∑ s, ∑ a, twoState.occupancy expensivePolicy initial s a) = 2 := by
+  calc
+    (∑ s, ∑ a, twoState.occupancy expensivePolicy initial s a) =
+        (∑ s, initial s) / (1 - twoState.discount) :=
+      (twoState.occupancy_feasible expensivePolicy initial_mem).total_mass twoState
+    _ = 2 := by rw [initial_mem.2, twoState_discount]; norm_num
+
+example : twoState.occupancyCost (twoState.occupancy expensivePolicy initial) = 2 := by
+  rw [twoState.occupancyCost_eq_policyValue _ initial_mem, policyValue_expensive]
+  norm_num [FiniteProbability.expectation, initial, expensiveValue]
+
+example : (∫ t, optimum t ∂twoState.toFiniteControlledProcess.toControlledMarkovProcess.transition
+    (false, true)) = 2 := by
+  rw [FiniteControlledProcess.integral_toControlledMarkovProcess]
+  norm_num [twoState, FiniteControlledProcess.deterministic, FiniteProbability.expectation, optimum]
+
+private noncomputable def zeroDiscount : FiniteMDP Bool (fun _ ↦ Bool) :=
+  { twoState with discount := 0, discount_lt_one := by norm_num }
+
+example : zeroDiscount.optimalValue = optimum := by
+  apply (zeroDiscount.optimalValue_unique ?_).symm
+  funext s
+  apply le_antisymm
+  · have h := zeroDiscount.bellmanOperator_le_actionValue optimum s false
+    simpa [FiniteMDP.actionValue, zeroDiscount, twoState, optimum] using h
+  · apply zeroDiscount.le_bellmanOperator
+    intro a
+    simp [FiniteMDP.actionValue, zeroDiscount, twoState, optimum]
+
+private def pennies (a b : Bool) : ℝ := if a = b then 1 else -1
+private noncomputable def half : Bool → ℝ := fun _ ↦ 1 / 2
+
+private theorem half_mem : half ∈ simplex Bool := by
+  norm_num [simplex, half, Bool.forall_bool]
+
+private theorem pennies_half_left (q : Bool → ℝ) : Game.matrixPayoff pennies half q = 0 := by
+  simp [Game.matrixPayoff, FiniteProbability.expectation, pennies, half]
+  ring
+
+private theorem pennies_half_right (p : Bool → ℝ) : Game.matrixPayoff pennies p half = 0 := by
+  simp [Game.matrixPayoff, FiniteProbability.expectation, pennies, half]
+
+example : Game.matrixValue pennies = 0 := by
+  let z : Game.MatrixSaddle pennies := {
+    row := ⟨half, half_mem⟩
+    col := ⟨half, half_mem⟩
+    isSaddle := fun p _ q _ ↦ by rw [pennies_half_left, pennies_half_right] }
+  exact z.payoff_eq_value.symm.trans (pennies_half_left half)
+
+example : ¬ ∃ a b : Bool, ∀ a' b', pennies a b' ≤ pennies a' b := by
+  rintro ⟨a, b, h⟩
+  have h' := h (!b) a
+  cases a <;> cases b <;> norm_num [pennies] at h'
+
+private def terminalControl : FiniteHorizonControl Bool (fun _ ↦ Bool) where
+  nextState _ _ a := a
+  runningCost _ _ a := if a then 1 else 0
+  terminalCost s := if s then -4 else 0
+
+example (s : Bool) : terminalControl.value 1 0 s = -3 := by
+  apply le_antisymm
+  · exact (terminalControl.value_le_step 0 0 s true).trans_eq
+      (by norm_num [FiniteHorizonControl.value, terminalControl])
+  · change -3 ≤ Finset.univ.inf' _ _
+    apply Finset.le_inf'
+    intro a _
+    cases a <;> norm_num [FiniteHorizonControl.value, terminalControl]
+
+end OptimizationDynamicsTest.DecisionProcesses

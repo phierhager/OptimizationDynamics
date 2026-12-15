@@ -11,6 +11,8 @@ public import OptimizationDynamics.Complexity.Interpolation.Smooth
 public import OptimizationDynamics.Complexity.Interpolation.StronglyConvex
 public import OptimizationDynamics.Control
 public import OptimizationDynamics.Convergence.Consensus.Geometric
+public import OptimizationDynamics.Convergence.DecisionProcess.PolicyIteration
+public import OptimizationDynamics.Convergence.DecisionProcess.ValueIteration
 public import OptimizationDynamics.Convergence.Descent.KurdykaLojasiewicz
 public import OptimizationDynamics.Convergence.Extragradient.Minty
 public import OptimizationDynamics.Convergence.ExtragradientPlus.Lipschitz
@@ -31,6 +33,7 @@ public import OptimizationDynamics.Convergence.Game.MobiusPricing.SharpRates
 public import OptimizationDynamics.Convergence.Game.OptimisticRotation
 public import OptimizationDynamics.Convergence.Game.PotentialFictitiousPlay
 public import OptimizationDynamics.Convergence.Game.Replicator
+public import OptimizationDynamics.Convergence.Game.Shapley
 public import OptimizationDynamics.Convergence.Game.ZeroSumBestResponse
 public import OptimizationDynamics.Convergence.GradientDescent.Nonconvex
 public import OptimizationDynamics.Convergence.GradientDescent.OneStep
@@ -82,6 +85,9 @@ public import OptimizationDynamics.Convergence.Subgradient.Basic
 public import OptimizationDynamics.Convergence.TransportDamping.Rates
 public import OptimizationDynamics.Convergence.VariationallyStable.Discrete
 public import OptimizationDynamics.ConvexOptimization
+public import OptimizationDynamics.DecisionProcess.Finite.Basic
+public import OptimizationDynamics.DecisionProcess.Finite.Occupancy
+public import OptimizationDynamics.DecisionProcess.Finite.Optimality
 public import OptimizationDynamics.DistributedOptimization
 public import OptimizationDynamics.Dynamics.BilinearModes
 public import OptimizationDynamics.Dynamics.BilinearRotation
@@ -202,6 +208,7 @@ public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Basic
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Real
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Two
 public import OptimizationDynamics.ForMathlib.Topology.ContinuousMap.Bounded.Lipschitz
+public import OptimizationDynamics.ForMathlib.Topology.MetricSpace.ContractingOrder
 public import OptimizationDynamics.ForMathlib.Topology.Sequences
 public import OptimizationDynamics.Game.Basic
 public import OptimizationDynamics.Game.Bayesian.CommonPrior
@@ -218,6 +225,8 @@ public import OptimizationDynamics.Game.Hodge.Finite
 public import OptimizationDynamics.Game.Hodge.HarmonicFlow
 public import OptimizationDynamics.Game.Hodge.Projection
 public import OptimizationDynamics.Game.Logit
+public import OptimizationDynamics.Game.MatrixValue
+public import OptimizationDynamics.Game.MeanField.FiniteOccupancy
 public import OptimizationDynamics.Game.MixedExtension
 public import OptimizationDynamics.Game.MobiusPricing
 public import OptimizationDynamics.Game.MobiusPricing.Allocation.Approximate
@@ -234,6 +243,8 @@ public import OptimizationDynamics.Game.PopulationDynamics
 public import OptimizationDynamics.Game.Potential
 public import OptimizationDynamics.Game.Rosen
 public import OptimizationDynamics.Game.Stability
+public import OptimizationDynamics.Game.Stochastic.Basic
+public import OptimizationDynamics.Game.Stochastic.ZeroSum
 public import OptimizationDynamics.Game.Transport.Finite
 public import OptimizationDynamics.Game.Transport.Measure
 public import OptimizationDynamics.Game.VariationalStability
@@ -266,6 +277,7 @@ public import OptimizationDynamics.Operator.Skew
 public import OptimizationDynamics.Operator.SmoothGradient
 public import OptimizationDynamics.Operator.SmoothInterpolation
 public import OptimizationDynamics.Operator.StrongSmoothInterpolation
+public import OptimizationDynamics.OptimalControl.FiniteHorizon
 public import OptimizationDynamics.Oracle.LinearSpan
 public import OptimizationDynamics.PDE.HamiltonJacobi.HopfLax
 public import OptimizationDynamics.PDE.TransportDamping.Barriers
@@ -278,6 +290,9 @@ public import OptimizationDynamics.PDE.Viscosity.Perron
 public import OptimizationDynamics.PDE.Viscosity.Stability
 public import OptimizationDynamics.PDE.Viscosity.Strip
 public import OptimizationDynamics.Probability.ConditionalSubgaussian
+public import OptimizationDynamics.Probability.ControlledProcess
+public import OptimizationDynamics.Probability.FiniteControlledProcess
+public import OptimizationDynamics.Probability.FiniteKernel
 public import OptimizationDynamics.Probability.FreshSampling
 public import OptimizationDynamics.Probability.FreshSamplingProduct
 public import OptimizationDynamics.Probability.ImportanceWeighting

@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 272 literature results, 0 original results, 72 folklore facts.
+Summary: 272 literature results, 2 original results, 75 folklore facts.
 
 ## Results from the literature
 
@@ -287,7 +287,10 @@ Summary: 272 literature results, 0 original results, 72 folklore facts.
 
 ## Original results
 
-_None yet._
+| Label | Statement | Note |
+|---|---|---|
+| `OptimizationDynamics.Game.MobiusPricing.LocalWeightedMintyWitness.positive_lp_pairing` | The positive integral contradicts the actual `L^p` dual pairing for every conjugate pair, including both endpoints. The same profile works for all exponents. |  |
+| `OptimizationDynamics.Game.MobiusPricing.local_weighted_minty_failure` | A local weighted Minty counterexample for any increasing interior rest profile with a positive gap above cost. The construction uses only continuity of the weight on the open type/action strip. The stationary assumptions are stated directly, as in the local construction of the manuscript’s weighted Minty obstruction. |  |
 
 ## Folklore
 
@@ -345,6 +348,8 @@ _None yet._
 | `OptimizationDynamics.isConsistentWithPrior_independentBelief` | **Independent beliefs are consistent with the product prior.** |
 | `OptimizationDynamics.isNashEquilibrium_interimSumGame_iff` | **Ex-ante equilibrium is interim best response on the support.** If the interim losses of player `i` do not depend on its own strategy (only on its action) and the weights are nonnegative, a profile is a Nash equilibrium of the ex-ante game if and only if every type of positive weight plays a best response. |
 | `OptimizationDynamics.isRelativelyStronglyMonotoneAt_gradient_add` | **A mirror gradient plus a skew operator is relatively strongly monotone with modulus one.** For every Bregman regularizer `ψ` and skew `S`, the operator `F = ψ' + S` satisfies `D_ψ(z, x) ≤ (F x - F z) (x - z)` for all `x, z`: the skew part contributes nothing, and the gradient increment is the symmetrized divergence. |
+| `OptimizationDynamics.mintyIntegralMap_top_not_surjective` | On a finite atomless measure on `ℝ` charging every nonempty open set, point evaluation on bounded continuous representatives extends to a functional on `L∞` that no `L¹` density represents. |
+| `OptimizationDynamics.minty_bregman_descent_of_dual` | The Banach-space argument behind the weighted Minty descent lemma. The derivative is strictly negative at each time whose pairing is strictly negative. |
 | `OptimizationDynamics.minty_cluster_point_solves_vi` | **Weak LaSalle principle for discrete learning.** Under the Lyapunov recursion with summable remainders at a Minty solution `z` such that every zero of the dissipation in `s` solves the variational inequality, every cluster point `x̂ ∈ s` of the iterates at which the dissipation map is continuous solves the variational inequality. No convergence is claimed. |
 | `OptimizationDynamics.mirrorProxOn_best_iterate_movement_bound` | **Best-iterate movement bound for set-relative mirror-prox.** For a first-order optimal set-relative prox oracle, `F` relatively Lipschitz with constants `(a, b)` on the domain, a Minty solution `x⋆`, `x 0` in the domain, `0 ≤ η t`, `η t a ≤ κ` and `η t b ≤ κ'`, for every `T > 0` some step `t < T` has movement `(1 - κ) D(z t, x t) + (1 - κ') D(x (t + 1), z t) ≤ D(x⋆, x 0) / T`. |
 | `OptimizationDynamics.mirrorProx_best_iterate_approximate_vi_solution` | **Approximate solutions at a computable horizon.** Under the assumptions of `mirrorProx_best_iterate_stampacchia_gap_le` with step `η > 0`, if the horizon `T > 0` satisfies `R (η L + L_J) / η · (D(x⋆, x 0) / ((1 - κ) c T)) ^ (1 / p) ≤ ε`, then some extrapolated point `z t`, `t < T`, is an `ε`-approximate solution of the variational inequality, and for monotone `F` also satisfies the Minty gap bound `ε`. |
@@ -361,6 +366,7 @@ _None yet._
 | `OptimizationDynamics.upperHemicontinuous_nashCorrespondence_exAnteLoss_lipschitz` | **Ex-ante equilibria in Lipschitz strategies.** With compact metric type spaces, the strategies of player `i` ranging over the `K i`-Lipschitz functions with values in a compact set `C i`, a weakly continuous prior and jointly continuous ex-post losses, the Nash correspondence of the ex-ante game is upper hemicontinuous with compact values. |
 | `OptimizationDynamics.upperHemicontinuous_of_isClosed_graph_of_subset` | **Closed graph and compact range give upper hemicontinuity.** A correspondence with closed graph whose values all lie in a fixed compact set is upper hemicontinuous. |
 | `OptimizationDynamics.weakLasallePrinciple` | **Weak LaSalle principle.** If an observable `D` vanishes along a trajectory `u` (along any filter, e.g. `atTop` on `ℕ` or on `ℝ`), and `D` is continuous at a cluster point `x` of the trajectory, then `D x = 0`. |
+| `OptimizationDynamics.weightedMinty_bregman_descent` | Weighted Minty implies Bregman descent under the dual evolution identity. The strict conclusion is expressed as a negative derivative at every off-equilibrium time. |
 | `ProbabilityTheory.Kernel.geometricDrift_bound` | **Geometric drift for Markov kernels.** If the chain cannot leave `S` and `∫⁻ V dκ x ≤ q V x` on `S` with `q < ∞`, then the `t`-th iterate of the Markov operator satisfies `T^t V ≤ q^t V` on `S`. |
 | `ProbabilityTheory.cdfDifference_le_of_wassersteinOneDist` | **The Wasserstein distance controls the Kolmogorov distance under a Lipschitz bound.** Let `μ` and `ν` be probability measures carried by `[a, b]` with `F a = G a` (no differing atoms at `a`) whose distribution functions differ by an `M`-Lipschitz function on `[a, b]` (for instance, both have densities bounded by `M` on `[a, b]`). Then `\|F v - G v\| ≤ 2 √(M W₁(μ, ν))` on `[a, b]`. |
 | `hellySelection_boundedVariation` | **Helly's selection theorem for functions of bounded variation.** Let `f n i : ℝ → ℝ`, indexed by `n : ℕ` and a countable type `ι`, have total variation at most `V i` and satisfy `\|f n i 0\| ≤ C i`. Then there is a common subsequence along which every `f n i` converges at every point of `ℝ`, and the limits have total variation at most `V i`. |

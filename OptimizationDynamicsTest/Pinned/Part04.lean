@@ -424,3 +424,76 @@ info: OptimizationDynamics.Game.MobiusPricing.uniformProcurement_minty_pairing_e
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.Game.MobiusPricing.uniformProcurement_minty_pairing_eq
+
+/--
+info: @OptimizationDynamics.weightedMinty_bregman_descent : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  {ν : MeasureTheory.Measure Ω} {p q : ENNReal} [inst_1 : Fact (1 ≤ p)] [inst_2 : Fact (1 ≤ q)]
+  [inst_3 : q.HolderConjugate p] {D : Set ↥(MeasureTheory.Lp ℝ p ν)} {xstar : ↥(MeasureTheory.Lp ℝ p ν)}
+  {force : ↥(MeasureTheory.Lp ℝ p ν) → ↥(MeasureTheory.Lp ℝ q ν)},
+  OptimizationDynamics.WeightedMinty D xstar force →
+    ∀ {I : Set ℝ},
+      Convex ℝ I →
+        ∀ {U : Set ↥(MeasureTheory.Lp ℝ p ν)},
+          IsOpen U →
+            D ⊆ U →
+              ∀ {H : ↥(MeasureTheory.Lp ℝ p ν) → ℝ},
+                DifferentiableOn ℝ H U →
+                  ∀ {β v : ℝ → ↥(MeasureTheory.Lp ℝ p ν)},
+                    Set.MapsTo β I D →
+                      (∀ t ∈ I, HasDerivAt β (v t) t) →
+                        (∀ t ∈ I,
+                            HasDerivAt (fun s ↦ fderiv ℝ H (β s)) (OptimizationDynamics.mintyIntegralMap (force (β t)))
+                              t) →
+                          AntitoneOn (fun s ↦ OptimizationDynamics.bregmanDivergence H xstar (β s)) I ∧
+                            (OptimizationDynamics.StrictWeightedMinty D xstar force →
+                              ∀ t ∈ I,
+                                β t ≠ xstar →
+                                  deriv (fun s ↦ OptimizationDynamics.bregmanDivergence H xstar (β s)) t < 0)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.weightedMinty_bregman_descent
+
+/--
+info: OptimizationDynamics.mintyIntegralMap_top_not_surjective : ∀ (μ : MeasureTheory.Measure ℝ)
+  [MeasureTheory.IsFiniteMeasure μ] [μ.IsOpenPosMeasure] [MeasureTheory.NullSingletonClass μ],
+  ¬Function.Surjective OptimizationDynamics.mintyIntegralMap
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.mintyIntegralMap_top_not_surjective
+
+/--
+info: @OptimizationDynamics.Game.MobiusPricing.local_weighted_minty_failure : ∀ {A B b s : ℝ → ℝ} {ω : ℝ × ℝ → ℝ},
+  ContinuousOn A (Set.Ioo 0 1) →
+    ContinuousOn B (Set.Ioo 0 1) →
+      ContinuousOn b (Set.Icc 0 1) →
+        ContinuousOn s (Set.Ioo 0 1) →
+          (∀ c ∈ Set.Ioo 0 1, HasDerivAt b (s c) c) →
+            (∀ c ∈ Set.Ioo 0 1, 0 < s c) →
+              (∀ c ∈ Set.Ioo 0 1, 0 < A c) →
+                (∀ c ∈ Set.Ioo 0 1, c < b c ∧ b c < 1) →
+                  (∀ c ∈ Set.Icc 0 1, c ≤ b c ∧ b c ≤ 1) →
+                    (∀ c ∈ Set.Ioo 0 1, A c * s c = B c * (b c - c)) →
+                      ContinuousOn ω OptimizationDynamics.Game.MobiusPricing.mintyWeightDomain →
+                        (∀ p ∈ OptimizationDynamics.Game.MobiusPricing.mintyWeightDomain, 0 < ω p) →
+                          ∀ {ε : ℝ}, 0 < ε → OptimizationDynamics.Game.MobiusPricing.LocalWeightedMintyWitness A B b ω ε
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Game.MobiusPricing.local_weighted_minty_failure
+
+/--
+info: @OptimizationDynamics.Game.MobiusPricing.LocalWeightedMintyWitness.positive_lp_pairing : ∀ {A B b : ℝ → ℝ}
+  {ω : ℝ × ℝ → ℝ} {ε : ℝ},
+  OptimizationDynamics.Game.MobiusPricing.LocalWeightedMintyWitness A B b ω ε →
+    ContinuousOn b (Set.Icc 0 1) →
+      have ν := MeasureTheory.volume.restrict (Set.Icc 0 1);
+      ∃ β,
+        ∀ {p q : ENNReal} [inst : Fact (1 ≤ p)] [inst_1 : Fact (1 ≤ q)] [inst_2 : q.HolderConjugate p],
+          ∃ (hβ : MeasureTheory.MemLp β p ν) (hb' : MeasureTheory.MemLp b p ν) (hF :
+            MeasureTheory.MemLp (OptimizationDynamics.Game.MobiusPricing.localWeightedField A B ω β) q ν),
+            0 <
+              (OptimizationDynamics.mintyIntegralMap
+                  (MeasureTheory.MemLp.toLp (OptimizationDynamics.Game.MobiusPricing.localWeightedField A B ω β) hF))
+                (MeasureTheory.MemLp.toLp β hβ - MeasureTheory.MemLp.toLp b hb')
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Game.MobiusPricing.LocalWeightedMintyWitness.positive_lp_pairing

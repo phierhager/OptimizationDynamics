@@ -333,6 +333,12 @@
 "kirszbraun_onePointExtension" = "One-point nonexpansive extension in Hilbert space"
 
 
+# Weighted Minty and Bregman extensions
+"OptimizationDynamics.weightedMinty_bregman_descent" = "Weighted Minty implies Bregman descent under dual evolution"
+"OptimizationDynamics.mintyIntegralMap_top_not_surjective" = "Non-surjectivity of the integral representation of the L∞ dual"
+"OptimizationDynamics.Game.MobiusPricing.local_weighted_minty_failure" = "Local weighted Minty failure for fractional-linear payoff fields"
+"OptimizationDynamics.Game.MobiusPricing.LocalWeightedMintyWitness.positive_lp_pairing" = "Positive local Minty obstruction in every Lp dual pairing"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

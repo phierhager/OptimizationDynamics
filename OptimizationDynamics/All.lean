@@ -119,6 +119,7 @@ public import OptimizationDynamics.Dynamics.MirrorDescent.On
 public import OptimizationDynamics.Dynamics.MirrorDescent.Stochastic
 public import OptimizationDynamics.Dynamics.MirrorFlow.Basic
 public import OptimizationDynamics.Dynamics.MirrorFlow.FenchelCoupling
+public import OptimizationDynamics.Dynamics.MirrorFlow.MintyBregman
 public import OptimizationDynamics.Dynamics.MirrorFlow.ScalarMetric
 public import OptimizationDynamics.Dynamics.MirrorProx.Anchored
 public import OptimizationDynamics.Dynamics.MirrorProx.Basic
@@ -225,6 +226,8 @@ public import OptimizationDynamics.Game.MobiusPricing.Allocation.Ties
 public import OptimizationDynamics.Game.MobiusPricing.Basic
 public import OptimizationDynamics.Game.MobiusPricing.Core
 public import OptimizationDynamics.Game.MobiusPricing.Equilibrium
+public import OptimizationDynamics.Game.MobiusPricing.LocalWeightedMinty
+public import OptimizationDynamics.Game.MobiusPricing.LocalWeightedMintyLp
 public import OptimizationDynamics.Game.MobiusPricing.MintyObstruction
 public import OptimizationDynamics.Game.MobiusPricing.PayoffField
 public import OptimizationDynamics.Game.PopulationDynamics
@@ -237,6 +240,7 @@ public import OptimizationDynamics.Game.VariationalStability
 public import OptimizationDynamics.Game.ZeroSum
 public import OptimizationDynamics.GameDynamics
 public import OptimizationDynamics.Geometry.Bregman
+public import OptimizationDynamics.Geometry.BregmanCalculus
 public import OptimizationDynamics.Geometry.BregmanOn
 public import OptimizationDynamics.Geometry.Geodesic.Anchored
 public import OptimizationDynamics.Geometry.Manifold.Gradient
@@ -305,6 +309,8 @@ public import OptimizationDynamics.VI.KKT
 public import OptimizationDynamics.VI.KKT.Basic
 public import OptimizationDynamics.VI.KKT.Existence
 public import OptimizationDynamics.VI.KKT.Saddle
+public import OptimizationDynamics.VI.LpMinty
+public import OptimizationDynamics.VI.LpMintyEndpoint
 public import OptimizationDynamics.VI.NaturalResidual
 public import OptimizationDynamics.VI.NormalCone
 public import OptimizationDynamics.VI.NormalConeCharacterization

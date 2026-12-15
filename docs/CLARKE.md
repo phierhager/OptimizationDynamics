@@ -131,7 +131,7 @@ states evaluation separation directly on the existing weak dual. Its proof uses 
 weak representation theorem and Hahn–Banach; no alternate weak-star closure, cone,
 evaluation pairing, or generalized-gradient object is introduced.
 
-General Clarke chain rules, generalized Jacobians, and further parameter calculus remain
+General nonsmooth vector-inner generalized Jacobians and further parameter calculus remain
 to be integrated.
 
 ## Regressions and provenance
@@ -170,6 +170,32 @@ seminormed spaces, and force the inactive weight of a three-branch maximum to va
 At the real norm cusp, the joint directional derivative is upper semicontinuous and
 fails continuity; its weak-star gradient is upper hemicontinuous and fails lower
 hemicontinuity.
+
+## Chain calculus
+
+[ClarkeChain](../OptimizationDynamics/ForMathlib/Analysis/Calculus/ClarkeChain.lean) uses the
+same extended-real derivative and continuous-dual gradient throughout. A continuous linear
+inner map gives the directional chain upper bound for every real outer function, even with
+infinite derivatives. Continuous linear equivalences give exact directional equality and
+actual gradient pullback equality without a local Lipschitz hypothesis.
+
+For a strictly differentiable vector-valued inner map `g` with derivative `L` at `x`, and a
+real outer function `f` locally Lipschitz at `g x`, the chain inclusion constructs an actual
+`η ∈ clarkeSubdiff f (g x)` for every composition gradient `ξ`, with `ξ = η.comp L`.
+The proof controls neighboring two-point remainders, takes the weak-star compact image of
+the outer gradient, and applies evaluation separation and directional attainment. It needs
+no finite dimension, completeness or reflexivity. The composition is also locally Lipschitz.
+
+A strictly differentiable scalar outer map has an exact multiplier rule on arbitrary real
+seminormed source spaces: `clarkeSubdiff (F ∘ φ) x = F' • clarkeSubdiff φ x`. Negative and zero
+derivatives are included. The directional statement compares directly to `F' • φ`, retaining
+correct negation behavior of the generalized directional derivative.
+
+[Chain regressions](../OptimizationDynamicsTest/ClarkeChain.lean) construct an outer witness
+for an inner map from infinite-dimensional ℓ¹. Cancellation of two absolute values along a
+diagonal proves strict chain inclusion. Composing a square root with the strict square map
+produces the norm and disproves the inclusion when outer local Lipschitz continuity is
+omitted. Nonlinear scalar outer maps test negative and zero derivatives at a cusp.
 
 ## Constrained stationarity and geometric normals
 

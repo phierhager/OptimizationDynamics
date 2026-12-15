@@ -195,6 +195,7 @@ public import OptimizationDynamics.Dynamics.TransportDamping.StationaryAverage
 public import OptimizationDynamics.ForMathlib.Analysis.BoundedVariation.Helly
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.Clarke
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.ClarkeCalculus
+public import OptimizationDynamics.ForMathlib.Analysis.Calculus.ClarkeChain
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.ClarkeConstraints
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.ClarkeGeometry
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.ClarkeGraph

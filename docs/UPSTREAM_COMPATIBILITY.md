@@ -501,3 +501,24 @@ and gradient, and handles empty families directly by constrained Fermat. A stric
 bridge targets the existing KKT and Lagrangian VI interfaces on a convex base set. No alternate
 KKT primitive or new foreign dependency is introduced. Opposite-sign inactive descent and
 empty-type regressions test the exact scope.
+
+
+## Clarke chain calculus
+
+The [scalar chain source](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Optimization/VariationalAnalysis/ScalarChainRule.lean)
+(696 lines) and [contact-integral source](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Analysis/Variational/ClarkeIntegral/Contact.lean)
+(885 lines) were read in full at the same exact Apache-2.0 revision. The selected scalar-outer
+proofs preserve source notices and use the shared pointwise local Lipschitz predicate and
+extended-real derivative on unchanged Lean/mathlib v4.34.1. The linear-inner bound is stated
+for arbitrary real functions in extended reals, removing the global Lipschitz/boundedness
+conditions needed by the source's real-valued upper limit. No contact-integral, orthogonal
+splitting, penalty, or alternate Hilbert subdifferential primitive is imported.
+
+The earlier fully audited generalized-Jacobian source gives a finite-dimensional strict-outer
+rule; the local strict-vector-inner extension is proved directly on real normed spaces using
+two-point linearization, weak-star compact outer-gradient images, evaluation separation, and
+actual directional attainers. It constructs an actual outer gradient witness without finite
+dimension, completeness, or reflexivity. Exact linear-equivalence transport also retains
+arbitrary real outer functions and infinite directional values. Regression tests distinguish
+strict chain inclusion and the necessary outer Lipschitz hypothesis, and exercise an
+infinite-dimensional inner map and negative/zero scalar outer derivatives.

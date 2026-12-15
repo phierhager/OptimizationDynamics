@@ -5,6 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 import OptimizationDynamics.DecisionProcess.Finite.Occupancy
 import OptimizationDynamics.DecisionProcess.Finite.HistoryOptimality
+import OptimizationDynamics.Convergence.DecisionProcess.QIteration
 import OptimizationDynamics.Game.Stochastic.ZeroSum
 import OptimizationDynamics.Probability.FiniteKernel
 import OptimizationDynamics.Probability.StateActionProcess
@@ -54,6 +55,10 @@ private theorem optimalValue_twoState : twoState.optimalValue = optimum := by
 example : twoState.optimalValue false = 0 ∧ twoState.optimalValue true = 2 := by
   rw [optimalValue_twoState]
   exact ⟨rfl, rfl⟩
+
+example : twoState.optimalQ false true = 1 := by
+  rw [twoState.optimalQ_eq_actionValue, optimalValue_twoState, actionValue_twoState]
+  norm_num [optimum]
 
 private noncomputable def expensivePolicy : StationaryPolicy Bool (fun _ ↦ Bool) :=
   FiniteControlledProcess.purePolicy (fun _ ↦ true)
@@ -113,6 +118,11 @@ example : zeroDiscount.optimalValue = optimum := by
   · apply zeroDiscount.le_bellmanOperator
     intro a
     simp [FiniteMDP.actionValue, zeroDiscount, twoState, optimum]
+
+example : zeroDiscount.optimalQ = zeroDiscount.cost := by
+  rw [zeroDiscount.optimalQ_eq_actionValue]
+  funext s a
+  simp [FiniteMDP.actionValue, zeroDiscount]
 
 private def pennies (a b : Bool) : ℝ := if a = b then 1 else -1
 private noncomputable def half : Bool → ℝ := fun _ ↦ 1 / 2

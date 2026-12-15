@@ -14,7 +14,7 @@ stated in its evidence. **Partial** identifies a restricted theorem, interface-o
 or a remaining generalization. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 3 Checked, 86 Partial, 546 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 3 Checked, 87 Partial, 545 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -403,15 +403,15 @@ its existing local and upstream coverage and select a precise full or restricted
 | 14.10 | Finite-horizon return. | Partial | [FiniteHorizon](../OptimizationDynamics/OptimalControl/FiniteHorizon.lean): Discrete deterministic running plus terminal cost. |
 | 14.11 | Average reward. | Unassessed | — |
 | 14.12 | Value functions. | Partial | [Basic](../OptimizationDynamics/DecisionProcess/Finite/Basic.lean): Constructed discounted finite stationary-policy and Bellman values. |
-| 14.13 | Action-value functions. | Partial | [Basic](../OptimizationDynamics/DecisionProcess/Finite/Basic.lean): `actionValue` for a supplied continuation vector; no separate optimal Q fixed-point API. |
+| 14.13 | Action-value functions. | Partial | [ActionValue](../OptimizationDynamics/DecisionProcess/Finite/ActionValue.lean): Q-Bellman contraction, constructed unique optimal Q-function, equality to actionValue optimalValue, and optimal greedy policy recovery. General measurable models remain open. |
 | 14.14 | Advantage functions. | Partial | [Occupancy](../OptimizationDynamics/DecisionProcess/Finite/Occupancy.lean): Action-value minus state-value in `advantage_identity` and `performance_difference`. |
 | 14.15 | Bellman expectation operator. | Partial | [Basic](../OptimizationDynamics/DecisionProcess/Finite/Basic.lean): Finite randomized stationary `policyOperator`. |
 | 14.16 | Bellman optimality operator. | Partial | [Basic](../OptimizationDynamics/DecisionProcess/Finite/Basic.lean): Finite admissible-action minimum; minima proved attained. |
 | 14.17 | Bellman contraction theorem. | Partial | [Basic](../OptimizationDynamics/DecisionProcess/Finite/Basic.lean): `bellmanOperator_contracting` for finite discounted MDPs in the supremum norm. |
-| 14.18 | Bellman fixed-point uniqueness. | Partial | [Basic](../OptimizationDynamics/DecisionProcess/Finite/Basic.lean): `optimalValue_unique` and `policyValue_unique` for constructed values. |
+| 14.18 | Bellman fixed-point uniqueness. | Partial | [Basic](../OptimizationDynamics/DecisionProcess/Finite/Basic.lean) and [ActionValue](../OptimizationDynamics/DecisionProcess/Finite/ActionValue.lean): Constructed unique policy, optimal state-value, and optimal action-value fixed points for finite discounted models. |
 | 14.19 | Optimal stationary policy existence. | Partial | [HistoryOptimality](../OptimizationDynamics/DecisionProcess/Finite/HistoryOptimality.lean): One deterministic stationary policy attains the finite discounted optimum against every randomized full-history policy, for all initial laws. Average-cost and general measurable versions remain open. |
 | 14.20 | Sufficiency of Markov policies. | Partial | [HistoryOptimality](../OptimizationDynamics/DecisionProcess/Finite/HistoryOptimality.lean): Every finite discounted full-history policy has a stationary randomized policy with identical occupancy and cost for each initial law. General measurable and undiscounted cases remain open. |
-| 14.21 | Value iteration convergence. | Partial | [ValueIteration](../OptimizationDynamics/Convergence/DecisionProcess/ValueIteration.lean): Geometric finite discounted convergence and residual error bounds. |
+| 14.21 | Value iteration convergence. | Partial | [ValueIteration](../OptimizationDynamics/Convergence/DecisionProcess/ValueIteration.lean) and [QIteration](../OptimizationDynamics/Convergence/DecisionProcess/QIteration.lean): Geometric finite discounted state-value and exact Q-value convergence, with residual certificates. |
 | 14.22 | Policy iteration convergence. | Partial | [PolicyIteration](../OptimizationDynamics/Convergence/DecisionProcess/PolicyIteration.lean): Exact-evaluation policy values converge geometrically and attain the optimum after finitely many improvements, even from a randomized initial policy. No explicit iteration bound or optimal-policy uniqueness is asserted. |
 | 14.23 | Modified policy iteration. | Unassessed | — |
 | 14.24 | Performance difference lemma. | Partial | [Occupancy](../OptimizationDynamics/DecisionProcess/Finite/Occupancy.lean): Stationary randomized finite policies with unnormalized discounted occupancies. |
@@ -419,8 +419,8 @@ its existing local and upstream coverage and select a precise full or restricted
 | 14.26 | Occupancy measure flow constraints. | Partial | [OccupancyPolicy](../OptimizationDynamics/DecisionProcess/Finite/OccupancyPolicy.lean): Finite discounted flow feasibility is equivalent to stationary randomized realization; [MarginalFlow](../OptimizationDynamics/DecisionProcess/Finite/MarginalFlow.lean) derives it from local time-dependent balances. |
 | 14.27 | Linear programming formulation of MDPs. | Partial | [Occupancy](../OptimizationDynamics/DecisionProcess/Finite/Occupancy.lean): `occupancy_linear_program` constructs an attained finite discounted LP optimum. |
 | 14.28 | Occupancy measure duality. | Partial | [OccupancyPolicy](../OptimizationDynamics/DecisionProcess/Finite/OccupancyPolicy.lean): Every feasible occupancy is reconstructed, weak duality holds, and both primal occupancy and dual Bellman programs attain the same value. General measurable models remain open. |
-| 14.29 | Approximate dynamic programming. | Unassessed | — |
-| 14.30 | Bellman residual error bounds. | Partial | [Optimality](../OptimizationDynamics/DecisionProcess/Finite/Optimality.lean): Supremum-norm optimal-value error at most residual divided by `1-discount`. |
+| 14.29 | Approximate dynamic programming. | Partial | [ActionValue](../OptimizationDynamics/DecisionProcess/Finite/ActionValue.lean): A policy greedy for an approximate Q-function loses at most 2 times the supremum Q-error divided by 1-discount. Function approximation and approximate policy evaluation remain open. |
+| 14.30 | Bellman residual error bounds. | Partial | [Optimality](../OptimizationDynamics/DecisionProcess/Finite/Optimality.lean) and [QIteration](../OptimizationDynamics/Convergence/DecisionProcess/QIteration.lean): Supremum-norm state-value and exact Q-iteration error bounds from Bellman residuals divided by 1-discount. |
 | 14.31 | Entropy-regularized MDPs. | Unassessed | — |
 | 14.32 | Constrained MDPs. | Unassessed | — |
 | 14.33 | Robust MDPs. | Unassessed | — |

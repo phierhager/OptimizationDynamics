@@ -12,6 +12,7 @@ public import OptimizationDynamics.Complexity.Interpolation.StronglyConvex
 public import OptimizationDynamics.Control
 public import OptimizationDynamics.Convergence.Consensus.Geometric
 public import OptimizationDynamics.Convergence.DecisionProcess.PolicyIteration
+public import OptimizationDynamics.Convergence.DecisionProcess.QIteration
 public import OptimizationDynamics.Convergence.DecisionProcess.ValueIteration
 public import OptimizationDynamics.Convergence.Descent.KurdykaLojasiewicz
 public import OptimizationDynamics.Convergence.Extragradient.Minty
@@ -87,6 +88,7 @@ public import OptimizationDynamics.Convergence.Subgradient.Basic
 public import OptimizationDynamics.Convergence.TransportDamping.Rates
 public import OptimizationDynamics.Convergence.VariationallyStable.Discrete
 public import OptimizationDynamics.ConvexOptimization
+public import OptimizationDynamics.DecisionProcess.Finite.ActionValue
 public import OptimizationDynamics.DecisionProcess.Finite.Basic
 public import OptimizationDynamics.DecisionProcess.Finite.HistoryOptimality
 public import OptimizationDynamics.DecisionProcess.Finite.MarginalFlow

@@ -13,6 +13,9 @@
   from all feasible discounted occupancies and attain both primal and dual LP optima.
 - Prove exact finite discounted policy iteration reaches the optimal value after finitely
   many improvements, including from a randomized initial policy.
+- Construct the optimal action-value function by the Q-Bellman contraction. Prove exact
+  Q-value iteration convergence and residual bounds, and a policy-loss guarantee for policies
+  greedy with respect to approximate Q-functions.
 - Construct invariant probabilities for arbitrary nonempty finite chains. Prove Doeblin
   total-variation mixing, construct unique centered Poisson solutions, and bound expected
   empirical-average bias through the Poisson equation.

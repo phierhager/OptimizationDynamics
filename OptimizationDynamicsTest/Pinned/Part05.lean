@@ -18,6 +18,117 @@ Do not edit by hand. Each block fails the test build if the statement of a headl
 set_option linter.style.longLine false
 
 /--
+info: @OptimizationDynamics.FiniteProbability.markovChain_l1_mixing_le : ∀ {S : Type u_1} [inst : Fintype S] {K : S → S → ℝ},
+  (∀ (s : S), K s ∈ OptimizationDynamics.simplex S) →
+    ∀ {ν : S → ℝ},
+      ν ∈ OptimizationDynamics.simplex S →
+        ∀ {δ : ℝ},
+          δ ≤ 1 →
+            (∀ (s t : S), δ * ν t ≤ K s t) →
+              ∀ {p q : S → ℝ},
+                p ∈ OptimizationDynamics.simplex S →
+                  q ∈ OptimizationDynamics.simplex S →
+                    ∀ (n : ℕ),
+                      OptimizationDynamics.FiniteProbability.l1Distance
+                          ((fun μ ↦ OptimizationDynamics.FiniteProbability.mix μ K)^[n] p)
+                          ((fun μ ↦ OptimizationDynamics.FiniteProbability.mix μ K)^[n] q) ≤
+                        (1 - δ) ^ n * OptimizationDynamics.FiniteProbability.l1Distance p q
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.markovChain_l1_mixing_le
+
+/--
+info: @OptimizationDynamics.FiniteProbability.markovChain_total_variation_convergence : ∀ {S : Type u_1} [inst : Fintype S]
+  {K : S → S → ℝ},
+  (∀ (s : S), K s ∈ OptimizationDynamics.simplex S) →
+    ∀ {ν : S → ℝ},
+      ν ∈ OptimizationDynamics.simplex S →
+        ∀ {δ : ℝ},
+          0 < δ →
+            δ ≤ 1 →
+              (∀ (s t : S), δ * ν t ≤ K s t) →
+                ∀ [Nonempty S],
+                  ∃ q,
+                    OptimizationDynamics.FiniteProbability.IsInvariant K q ∧
+                      ∀ p ∈ OptimizationDynamics.simplex S,
+                        Filter.Tendsto
+                          (fun n ↦
+                            OptimizationDynamics.FiniteProbability.l1Distance
+                              ((fun μ ↦ OptimizationDynamics.FiniteProbability.mix μ K)^[n] p) q)
+                          Filter.atTop (nhds 0)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.markovChain_total_variation_convergence
+
+/--
+info: @OptimizationDynamics.FiniteProbability.exists_invariant_and_unique_poisson_solution : ∀ {S : Type u_1}
+  [inst : Fintype S] {K : S → S → ℝ},
+  (∀ (s : S), K s ∈ OptimizationDynamics.simplex S) →
+    ∀ {ν : S → ℝ},
+      ν ∈ OptimizationDynamics.simplex S →
+        ∀ {δ : ℝ},
+          0 < δ →
+            δ ≤ 1 →
+              (∀ (s t : S), δ * ν t ≤ K s t) →
+                ∀ [Nonempty S] (f : S → ℝ),
+                  ∃ π,
+                    OptimizationDynamics.FiniteProbability.IsInvariant K π ∧
+                      ∃! b,
+                        OptimizationDynamics.FiniteProbability.expectation π b = 0 ∧
+                          b - OptimizationDynamics.FiniteProbability.markovOperator K b =
+                            f - fun x ↦ OptimizationDynamics.FiniteProbability.expectation π f
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.exists_invariant_and_unique_poisson_solution
+
+/--
+info: @OptimizationDynamics.FiniteProbability.markovChain_expected_average_error_le : ∀ {S : Type u_1} [inst : Fintype S]
+  {K : S → S → ℝ},
+  (∀ (s : S), K s ∈ OptimizationDynamics.simplex S) →
+    ∀ {π p f b : S → ℝ},
+      p ∈ OptimizationDynamics.simplex S →
+        (b - OptimizationDynamics.FiniteProbability.markovOperator K b =
+            f - fun x ↦ OptimizationDynamics.FiniteProbability.expectation π f) →
+          ∀ {N : ℕ},
+            0 < N →
+              |(∑ n ∈ Finset.range N,
+                        OptimizationDynamics.FiniteProbability.expectation
+                          ((fun μ ↦ OptimizationDynamics.FiniteProbability.mix μ K)^[n] p) f) /
+                      ↑N -
+                    OptimizationDynamics.FiniteProbability.expectation π f| ≤
+                2 * ‖b‖ / ↑N
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.markovChain_expected_average_error_le
+
+/--
+info: @OptimizationDynamics.FiniteProbability.toKernel_invariant_iff : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : MeasurableSpace S] [inst_2 : MeasurableSingletonClass S] {p : S → ℝ} {K : S → S → ℝ}
+  (hp : p ∈ OptimizationDynamics.simplex S) (hK : ∀ (s : S), K s ∈ OptimizationDynamics.simplex S),
+  (OptimizationDynamics.FiniteProbability.toKernel hK).Invariant
+      (OptimizationDynamics.FiniteProbability.toPMF hp).toMeasure ↔
+    OptimizationDynamics.FiniteProbability.IsInvariant K p
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.toKernel_invariant_iff
+
+/--
+info: @OptimizationDynamics.ControlledMarkovProcess.condDistrib_nextState_stateActionTrajectoryMeasure : ∀ {S : Type u_1}
+  {A : Type u_2} [inst : MeasurableSpace S] [inst_1 : MeasurableSpace A]
+  (P : OptimizationDynamics.ControlledMarkovProcess S A) [inst_2 : StandardBorelSpace S] [StandardBorelSpace A]
+  [inst_4 : Nonempty S] [Nonempty A] (π : OptimizationDynamics.ControlledMarkovProcess.StateActionPolicy)
+  [inst_6 : ProbabilityTheory.IsMarkovKernel π.initial]
+  [inst_7 : ∀ (n : ℕ), ProbabilityTheory.IsMarkovKernel (π.continuation n)] (μ : MeasureTheory.Measure S)
+  [inst_8 : MeasureTheory.IsProbabilityMeasure μ] (n : ℕ),
+  ⇑(ProbabilityTheory.condDistrib (fun x ↦ (x (n + 1)).1) (Preorder.frestrictLe n)
+        (P.stateActionTrajectoryMeasure π
+          μ)) =ᵐ[MeasureTheory.Measure.map (Preorder.frestrictLe n) (P.stateActionTrajectoryMeasure π μ)]
+    ⇑(P.stateActionStateTransition n)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.ControlledMarkovProcess.condDistrib_nextState_stateActionTrajectoryMeasure
+
+/--
 info: @OptimizationDynamics.FiniteMDP.bellmanOperator_contracting : ∀ {S : Type u_1} {A : S → Type u_2} [inst : Fintype S]
   (M : OptimizationDynamics.FiniteMDP S A) [inst_1 : (s : S) → Fintype (A s)] [inst_2 : ∀ (s : S), Nonempty (A s)],
   ContractingWith M.discount M.bellmanOperator

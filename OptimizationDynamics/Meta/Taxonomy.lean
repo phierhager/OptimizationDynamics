@@ -94,6 +94,7 @@ def algorithmClasses : List (String × String) := [
   ("fista", "FISTA accelerated proximal gradient"),
   ("picard", "Picard iteration"),
   ("valueIteration", "Bellman or Shapley value iteration"),
+  ("qValueIteration", "exact action-value Bellman iteration for discounted decision processes"),
   ("policyEvaluation", "iterative Bellman evaluation of a fixed Markov policy"),
   ("policyIteration", "exact greedy policy improvement with exact policy evaluation"),
   ("markovTransition", "propagation of probability laws by a Markov transition kernel"),

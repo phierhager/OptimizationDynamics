@@ -19,12 +19,14 @@ They are opt-in and use the pinned Lean and mathlib v4.34.1 without additional d
 | `Convergence.MarkovChain.Mixing` | Geometric total-variation mixing under Doeblin minorization |
 | `Convergence.MarkovChain.Ergodic` | Expected empirical-average bias at most `2 * norm(poisson bias) / horizon` and convergence |
 | `DecisionProcess.Finite.Basic` | Discounted Bellman policy and optimality contractions; constructed fixed points and uniqueness |
+| `DecisionProcess.Finite.ActionValue` | Q-Bellman contraction, a constructed optimal Q-function, recovery of the optimal state value, and approximate-greedy policy-loss bounds |
 | `DecisionProcess.Finite.Optimality` | Deterministic optimal stationary policies, policy improvement, and Bellman residual bounds |
 | `DecisionProcess.Finite.Occupancy` | Convergent discounted visitation series, flow constraints, total mass, performance differences, and an attained occupancy LP optimum |
 | `DecisionProcess.Finite.OccupancyPolicy` | Realization of every feasible discounted occupancy by a stationary randomized policy; attained primal and dual LPs |
 | `DecisionProcess.Finite.MarginalFlow` | Discounted stationary realization of every admissible time-dependent marginal flow and randomized Markov schedule |
 | `DecisionProcess.Finite.HistoryOptimality` | Stationary occupancy and cost equivalence for all randomized full-history policies, and an attained Bellman optimum against them |
 | `Convergence.DecisionProcess.ValueIteration` | Policy-evaluation convergence; geometric value-iteration error and a posteriori bounds |
+| `Convergence.DecisionProcess.QIteration` | Exact Q-value iteration, geometric supremum-norm errors, and a posteriori residual bounds |
 | `Convergence.DecisionProcess.PolicyIteration` | Geometric value convergence and finite attainment of the optimal value by exact policy iteration, including randomized initial policies |
 | `Game.Stochastic.Basic` | General-sum finite Markov games, induced best-response MDPs, stationary best-response existence, and Markov perfection as coupled Bellman equations |
 | `Game.Stochastic.ZeroSum` | Mixed Shapley contraction, a constructed value, and attained stationary randomized minimax strategies |
@@ -72,6 +74,13 @@ Tv(s)=\min_{a\in A(s)}Q_v(s,a).
 `policyValue` and `optimalValue` are constructed by the Banach fixed-point theorem on `S → ℝ`
 with the supremum norm. The action minima are attained because each admissible action type
 is finite and nonempty. Existence is not a field of an MDP or an assumed certificate.
+
+The Q-Bellman operator acts on the dependent action-value table `(s : S) → A s → ℝ` and
+minimizes its continuation values state by state. Its constructed unique fixed point satisfies
+`optimalQ = actionValue optimalValue`; its statewise minimum is `optimalValue`. A policy greedy
+for a table with supremum error `ε` from `optimalQ` has state-value loss at most
+`2 * ε / (1-discount)`. Exact Q-value iteration has geometric convergence and residual error
+certificates. Sampled Q-learning is a separate stochastic approximation problem.
 
 State occupancies and state-action occupancies are **unnormalized**:
 

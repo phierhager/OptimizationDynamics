@@ -2,6 +2,13 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.FiniteMDP.qOperator_contracting" = "Supremum-norm contraction of the discounted Q-Bellman operator"
+"OptimizationDynamics.FiniteMDP.policyValue_qGreedy_error_le" = "Policy-loss guarantee for a greedy approximate Q-function"
+"OptimizationDynamics.FiniteMDP.qValueIteration_last_iterate_convergence" = "Exact discounted Q-value iteration convergence"
+"OptimizationDynamics.FiniteMDP.qValueIteration_error_le" = "Geometric supremum-norm error for exact Q-value iteration"
+"OptimizationDynamics.FiniteMDP.qValueIteration_error_le_residual" = "A posteriori residual certificate for exact Q-value iteration"
+"OptimizationDynamics.FiniteMDP.qValueIteration_policy_error_le" = "Geometric policy-loss guarantee for greedy Q-iteration feedback"
+"OptimizationDynamics.FiniteMDP.qValueIteration_greedy_policy_convergence" = "Optimal value convergence of greedy policies extracted from exact Q-iteration"
 "OptimizationDynamics.FiniteMDP.occupancy_policyOfOccupancy" = "Stationary randomized realization of every feasible discounted occupancy"
 "OptimizationDynamics.FiniteMDP.occupancy_primal_dual" = "Attained primal and dual discounted MDP linear programs"
 "OptimizationDynamics.FiniteMDP.stationary_realization_of_marginal_flow" = "Stationary realization of time-dependent discounted marginal flows"

@@ -24,7 +24,7 @@ run_cmd do
       "multiplicativeWeights", "mirrorProx", "extragradient", "extragradientPlus",
       "optimisticGradient", "optimisticMirrorDescent", "popov", "proximalPoint", "proximalGradient",
       "acceleratedProximalGradient", "projectedGradient",
-      "fista", "picard", "valueIteration", "policyEvaluation", "policyIteration",
+      "fista", "picard", "valueIteration", "qValueIteration", "policyEvaluation", "policyIteration",
       "markovTransition",
       "krasnoselskiiMann", "forwardBackward", "forwardBackwardForward",
       "douglasRachford", "davisYin", "chambollePock", "robbinsMonro", "halpern", "fictitiousPlay",

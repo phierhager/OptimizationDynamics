@@ -94,6 +94,23 @@ linear multiplier to equal one and the strictly inactive constant multiplier to 
 The smooth constraint `G x = x²` at zero has no Slater direction, and its actual normal
 violates the unqualified intersection inclusion.
 
+The finite-family extension constructs one actual branch gradient and nonnegative multiplier
+for each inequality, with individual complementarity and summed stationarity. One common
+Clarke tangent direction must decrease every active branch; inactive branches need no sign
+condition, and an empty constraint family is permitted. The proof reduces a nonempty family
+to its actual finite maximum and decomposes the maximum's constructed generalized gradient.
+Its multiplier times each active-branch weight gives the corresponding constraint multiplier.
+
+[Local smooth KKT](../OptimizationDynamics/VI/KKT/Local.lean) connects strict derivatives and
+common contingent active descent to the existing `IsInequalityKKT` and Lagrangian VI objects
+on a convex base set. The objective and inequality functions may be nonconvex. No global
+Slater point, supplied multiplier, closedness, finite dimension, or completeness is needed.
+[Finite-family regressions](../OptimizationDynamicsTest/FiniteClarkeKKT.lean) use two active
+linear inequalities and an inactive inequality increasing along the common descent direction.
+The actual active multipliers obey their stationarity identity, the inactive multiplier is
+zero, and a nonsmooth norm objective permits an empty constraint type.
+
+
 [Tangent regressions](../OptimizationDynamicsTest/TangentGeometry.lean) check finite-box
 signs and interiors, qualified diagonal intersection, an empty coordinate type, outward
 normal signs, empty-set and exterior-point guards, strict Clarke/contingent inclusion,

@@ -179,5 +179,7 @@ It connects to the existing contingent cone and convex normal, and constructs ac
 gradient and normal witnesses at a locally Lipschitz constrained minimum through exact
 distance penalization. The Slater-qualified intersection rule then constructs KKT gradients,
 base-set normals, and nonnegative complementary multipliers, with strict descent required
-only for an active inequality. See the [variational-geometry guide](VARIATIONAL_GEOMETRY.md) for
+only for active inequalities. Finite families construct a gradient and multiplier for each
+branch, including the empty family, using common active descent and the actual finite-maximum
+decomposition. The strict-derivative case connects to the existing differentiable KKT system. See the [variational-geometry guide](VARIATIONAL_GEOMETRY.md) for
 the closure guard, convex agreement, and strict nonconvex tangent distinction.

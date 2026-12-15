@@ -492,3 +492,12 @@ bipolar inequalities reuse existing types without copying alternate polar or clo
 A local extension constructs complementary KKT witnesses from a constrained minimum, imposing
 Slater only on active inequalities. Linear-active, constant-inactive, and smooth-square negative
 regressions test the qualification. Weak-star limiting normal coincidence is not claimed.
+
+
+The finite-family KKT extension is a local composition of the selected active finite-maximum
+calculus and the constructed one-inequality KKT theorem. It exposes the active-branch strict
+descent consequence of the already audited maximum bound, constructs every branch multiplier
+and gradient, and handles empty families directly by constrained Fermat. A strict-derivative
+bridge targets the existing KKT and Lagrangian VI interfaces on a convex base set. No alternate
+KKT primitive or new foreign dependency is introduced. Opposite-sign inactive descent and
+empty-type regressions test the exact scope.

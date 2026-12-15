@@ -15,6 +15,8 @@ replacement; Lean/mathlib v4.34.1 imports, namespace, provenance, and statement 
 
 module
 
+import Mathlib.Analysis.Calculus.FDeriv.Basic
+
 import Mathlib.Analysis.Convex.Continuous
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import OptimizationDynamics.Meta.Provenance
@@ -650,6 +652,13 @@ theorem clarkeSubdiff_smul {f : E → ℝ} {x : E} (hf : IsLocallyLipschitzAt f 
       show (-c)⁻¹ • (-ξ) = c⁻¹ • ξ by rw [smul_neg, inv_neg, neg_smul, neg_neg]]
   · rw [zero_smul, clarkeSubdiff_zero, Set.zero_smul_set hf.nonempty_clarkeSubdiff]; rfl
   · exact clarkeSubdiff_smul_of_pos f x hc
+
+/-- A strict real derivative supplies the shared pointwise local Lipschitz predicate. -/
+theorem _root_.HasStrictFDerivAt.isLocallyLipschitzAt {F : Type*} [NormedAddCommGroup F]
+    [NormedSpace ℝ F] {f : F → ℝ} {f' : F →L[ℝ] ℝ} {x : F}
+    (hf : HasStrictFDerivAt f f' x) : IsLocallyLipschitzAt f x := by
+  obtain ⟨K, U, hU, hLip⟩ := hf.exists_lipschitzOnWith
+  exact ⟨K, isLocallyLipschitzWithAt_coe_iff_exists_lipschitzOnWith.mpr ⟨U, hU, hLip⟩⟩
 
 /-- If `f` has strict Fréchet derivative `f'` at `x`, then `f°(x; v) = f' v` for all `v : E`. -/
 theorem _root_.HasStrictFDerivAt.clarkeDirDeriv_eq {f : E → ℝ} {f' : E →L[ℝ] ℝ} {x : E}

@@ -415,6 +415,7 @@ public import OptimizationDynamics.VI.Gap
 public import OptimizationDynamics.VI.KKT
 public import OptimizationDynamics.VI.KKT.Basic
 public import OptimizationDynamics.VI.KKT.Existence
+public import OptimizationDynamics.VI.KKT.Local
 public import OptimizationDynamics.VI.KKT.Saddle
 public import OptimizationDynamics.VI.LpMinty
 public import OptimizationDynamics.VI.LpMintyEndpoint

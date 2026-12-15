@@ -166,3 +166,52 @@ info: @OptimizationDynamics.VI.dualClarkeNormalCone_eq_normalCone : ∀ {E : Typ
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.VI.dualClarkeNormalCone_eq_normalCone
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.clarkeDirDeriv_finset_sup'_lt_of_active : ∀ {E : Type u_1}
+  [inst : SeminormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {ι : Type u_2} {s : Finset ι} (hs : s.Nonempty)
+  {φ : ι → E → ℝ} {x v : E},
+  (∀ i ∈ s, OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzAt (φ i) x) →
+    (∀ i ∈ s,
+        (φ i x = s.sup' hs fun j ↦ φ j x) → OptimizationDynamics.VariationalAnalysis.clarkeDirDeriv (φ i) x v < 0) →
+      OptimizationDynamics.VariationalAnalysis.clarkeDirDeriv (fun y ↦ s.sup' hs fun i ↦ φ i y) x v < 0
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.clarkeDirDeriv_finset_sup'_lt_of_active
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.exists_clarke_kkt_finset_of_isLocalMinOn : ∀ {E : Type u_1}
+  [inst : SeminormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {ι : Type u_2} (s : Finset ι) {Ω : Set E} {f : E → ℝ}
+  {g : ι → E → ℝ} {x : E},
+  x ∈ Ω →
+    (∀ i ∈ s, g i x ≤ 0) →
+      OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzAt f x →
+        (∀ i ∈ s, OptimizationDynamics.VariationalAnalysis.IsLocallyLipschitzAt (g i) x) →
+          IsLocalMinOn f (Ω ∩ {y | ∀ i ∈ s, g i y ≤ 0}) x →
+            ((∃ i ∈ s, g i x = 0) →
+                ∃ d ∈ OptimizationDynamics.VariationalAnalysis.distClarkeTangentCone Ω x,
+                  ∀ i ∈ s, g i x = 0 → OptimizationDynamics.VariationalAnalysis.clarkeDirDeriv (g i) x d < 0) →
+              ∃ ξ ∈ OptimizationDynamics.VariationalAnalysis.clarkeSubdiff f x,
+                ∃ ν ∈ OptimizationDynamics.VariationalAnalysis.dualClarkeNormalCone Ω x,
+                  ∃ μ z,
+                    (∀ i ∈ s, z i ∈ OptimizationDynamics.VariationalAnalysis.clarkeSubdiff (g i) x) ∧
+                      (∀ i ∈ s, 0 ≤ μ i) ∧ (∀ i ∈ s, μ i * g i x = 0) ∧ ξ + ν + ∑ i ∈ s, μ i • z i = 0
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.exists_clarke_kkt_finset_of_isLocalMinOn
+
+/--
+info: @OptimizationDynamics.VI.exists_isInequalityKKT_of_isLocalMinOn_of_active_descent : ∀ {E : Type u_1} {I : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : Fintype I] {s : Set E} {f : E → ℝ} {g : I → E → ℝ}
+  {x : E} {f' : StrongDual ℝ E} {g' : I → StrongDual ℝ E},
+  Convex ℝ s →
+    x ∈ s →
+      (∀ (i : I), g i x ≤ 0) →
+        HasStrictFDerivAt f f' x →
+          (∀ (i : I), HasStrictFDerivAt (g i) (g' i) x) →
+            IsLocalMinOn f (s ∩ {y | ∀ (i : I), g i y ≤ 0}) x →
+              ((∃ i, g i x = 0) → ∃ d ∈ tangentConeAt NNReal s x, ∀ (i : I), g i x = 0 → (g' i) d < 0) →
+                ∃ μ, OptimizationDynamics.IsInequalityKKT s f g x μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VI.exists_isInequalityKKT_of_isLocalMinOn_of_active_descent

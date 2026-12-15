@@ -16,6 +16,7 @@ alternate closure/polar objects; local complementary KKT extension; Lean/mathlib
 module
 
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.ClarkeGeometry
+import OptimizationDynamics.ForMathlib.Analysis.Calculus.ClarkeCalculus
 import OptimizationDynamics.ForMathlib.Analysis.LocallyConvex.WeakDualSeparation
 import Mathlib.Analysis.LocallyConvex.Separation
 import OptimizationDynamics.Meta.Provenance
@@ -349,5 +350,62 @@ theorem exists_clarke_kkt_of_isLocalMinOn {Ω : Set E} {f G : E → ℝ} {x : E}
       ξ + ν + r • η = ξ + (ν + r • η) := add_assoc _ _ _
       _ = ξ + ζ := congrArg (ξ + ·) hsum
       _ = 0 := hstat
+
+/-- **Finite-family Clarke KKT construction.** At a feasible locally Lipschitz constrained
+local minimum, one common tangent direction strictly decreasing every active inequality
+constructs objective and branch gradients, a base-set normal, and complementary nonnegative
+multipliers. The family may be empty. The base set need not be convex or closed. -/
+@[main_result, folklore]
+theorem exists_clarke_kkt_finset_of_isLocalMinOn {ι : Type*} (s : Finset ι)
+    {Ω : Set E} {f : E → ℝ} {g : ι → E → ℝ} {x : E}
+    (hx : x ∈ Ω) (hxg : ∀ i ∈ s, g i x ≤ 0) (hf : IsLocallyLipschitzAt f x)
+    (hg : ∀ i ∈ s, IsLocallyLipschitzAt (g i) x)
+    (hmin : IsLocalMinOn f (Ω ∩ {y : E | ∀ i ∈ s, g i y ≤ 0}) x)
+    (hCQ : (∃ i ∈ s, g i x = 0) → ∃ d ∈ distClarkeTangentCone Ω x,
+      ∀ i ∈ s, g i x = 0 → clarkeDirDeriv (g i) x d < 0) :
+    ∃ ξ ∈ clarkeSubdiff f x, ∃ ν ∈ dualClarkeNormalCone Ω x,
+      ∃ (μ : ι → ℝ) (z : ι → StrongDual ℝ E),
+        (∀ i ∈ s, z i ∈ clarkeSubdiff (g i) x) ∧
+        (∀ i ∈ s, 0 ≤ μ i) ∧ (∀ i ∈ s, μ i * g i x = 0) ∧
+        ξ + ν + ∑ i ∈ s, μ i • z i = 0 := by
+  classical
+  rcases s.eq_empty_or_nonempty with rfl | hs
+  · have hminΩ : IsLocalMinOn f Ω x := by simpa using hmin
+    obtain ⟨ξ, hξ, ν, hν, hstat⟩ :=
+      zero_mem_clarkeSubdiff_add_dualClarkeNormalCone_of_isLocalMinOn hx hf hminΩ
+    exact ⟨ξ, hξ, ν, hν, 0, 0, by simp, by simp, by simp, by simpa using hstat⟩
+  · let M : E → ℝ := fun y ↦ s.sup' hs fun i ↦ g i y
+    have hpoint (y : E) : (∀ i ∈ s, g i y ≤ 0) ↔ M y ≤ 0 :=
+      (Finset.sup'_le_iff hs (fun i ↦ g i y)).symm
+    have hset : {y : E | ∀ i ∈ s, g i y ≤ 0} = {y | M y ≤ 0} := by
+      ext y
+      exact hpoint y
+    rw [hset] at hmin
+    have hMCQ : M x = 0 → ∃ d ∈ distClarkeTangentCone Ω x, clarkeDirDeriv M x d < 0 := by
+      intro hM0
+      obtain ⟨i, hi, hix⟩ := Finset.exists_mem_eq_sup' hs (fun j ↦ g j x)
+      change M x = g i x at hix
+      obtain ⟨d, hd, hdesc⟩ := hCQ ⟨i, hi, hix.symm.trans hM0⟩
+      refine ⟨d, hd, clarkeDirDeriv_finset_sup'_lt_of_active hs hg ?_⟩
+      intro j hj hjx
+      exact hdesc j hj (hjx.trans hM0)
+    obtain ⟨ξ, hξ, ν, hν, η, hη, r, hr, hcomp, hstat⟩ :=
+      exists_clarke_kkt_of_isLocalMinOn hx ((hpoint x).mp hxg) hf
+        (isLocallyLipschitzAt_finset_sup' hs hg) hmin hMCQ
+    obtain ⟨w, z, hw, _, hcompw, hz, hrepr⟩ := clarkeSubdiff_sup'_subset hs hg hη
+    refine ⟨ξ, hξ, ν, hν, (fun i ↦ r * w i), z, hz,
+      (fun i hi ↦ mul_nonneg hr (hw i hi)), ?_, ?_⟩
+    · intro i hi
+      have hcwi := hcompw i hi
+      change w i * (g i x - M x) = 0 at hcwi
+      change r * w i * g i x = 0
+      calc
+        r * w i * g i x = r * (w i * (g i x - M x)) + w i * (r * M x) := by ring
+        _ = 0 := by rw [hcwi, hcomp]; ring
+    · have hrη : r • η = ∑ i ∈ s, (r * w i) • z i := by
+        rw [hrepr, Finset.smul_sum]
+        simp only [smul_smul]
+      rw [← hrη]
+      exact hstat
 
 end OptimizationDynamics.VariationalAnalysis

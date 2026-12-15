@@ -26,7 +26,7 @@ stated in its evidence. **Partial** identifies a restricted theorem, interface-o
 or a remaining generalization. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 15 Checked, 111 Partial, 509 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 15 Checked, 112 Partial, 508 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -176,8 +176,8 @@ its existing local and upstream coverage and select a precise full or restricted
 | --- | --- | --- | --- |
 | 6.01 | General criticality notions. | Unassessed | — |
 | 6.02 | Second-order stationarity. | Unassessed | — |
-| 6.03 | Constrained nonconvex KKT theory. | Partial | [Clarke constraints](../OptimizationDynamics/ForMathlib/Analysis/Calculus/ClarkeConstraints.lean): A locally Lipschitz objective at a local minimum on one locally Lipschitz inequality and an arbitrary base set admits constructed objective/constraint gradients, a dual Clarke base-set normal, and a nonnegative complementary multiplier. Strict Clarke tangent descent is required only for an active inequality. The proof uses exact distance penalization and a Slater-qualified normal-intersection inclusion on arbitrary real seminormed spaces, without completeness, finite dimension, closedness, or convexity. Active/inactive multiplier and smooth square-constraint sharpness regressions test the conditions. General multi-inequality/equality systems and further qualifications remain. |
-| 6.04 | Constraint qualifications: LICQ, MFCQ, CRCQ. | Unassessed | — |
+| 6.03 | Constrained nonconvex KKT theory. | Partial | [Clarke constraints](../OptimizationDynamics/ForMathlib/Analysis/Calculus/ClarkeConstraints.lean): Constructed objective/constraint gradients, base-set Clarke normals, and nonnegative complementary multipliers at locally Lipschitz constrained local minima. Finite inequality families, including empty families, use one common tangent descent direction for active branches only, on arbitrary real seminormed spaces and arbitrary base sets. [Local KKT](../OptimizationDynamics/VI/KKT/Local.lean): Strict derivatives and a convex base set yield actual multipliers in the existing differentiable KKT and Lagrangian VI interfaces, allowing nonconvex objectives and constraints without global Slater points, completeness, closedness, or finite dimension. Active/inactive multiplier identities, empty types, and smooth square-constraint failure without Slater test the conditions. Equality systems and further qualifications remain. |
+| 6.04 | Constraint qualifications: LICQ, MFCQ, CRCQ. | Partial | [Clarke constraints](../OptimizationDynamics/ForMathlib/Analysis/Calculus/ClarkeConstraints.lean) and [local smooth KKT](../OptimizationDynamics/VI/KKT/Local.lean): The inequality-only common active tangent-descent qualification constructs complementary multipliers for finite families. The smooth form uses actual strict derivatives on a convex base set; the nonsmooth form uses Clarke derivatives on an arbitrary base set. Empty and strictly inactive families require no descent witness. LICQ, CRCQ, equality-constrained MFCQ, and general qualification implications remain. |
 | 6.05 | Uniformized KL inequality. | Unassessed | — |
 | 6.06 | KL exponent-dependent convergence rates. | Unassessed | — |
 | 6.07 | Proximal alternating minimization. | Unassessed | — |

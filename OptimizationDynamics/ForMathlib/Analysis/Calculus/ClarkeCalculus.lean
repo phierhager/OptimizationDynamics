@@ -333,6 +333,27 @@ private lemma clarkeDirDeriv_sup'_le {ι : Type*} {s : Finset ι} (hs : s.Nonemp
       ((div_le_div_of_nonneg_right (by linarith) hp_pos.2.le).trans (hqi i hiI₀).le)
   rwa [← hKM.coe_toReal_clarkeDirDeriv v, EReal.coe_le_coe_iff] at hbd
 
+/-- Strict descent of all active branches gives strict Clarke descent of a finite maximum.
+Inactive branches need no directional sign assumption. This differs from [paperlib2026i]
+by exposing a strict-descent consequence of the active-branch bound on the shared derivative. -/
+@[main_result, cite paperlib2026i (relation := adapted)]
+theorem clarkeDirDeriv_finset_sup'_lt_of_active {ι : Type*} {s : Finset ι}
+    (hs : s.Nonempty) {φ : ι → E → ℝ} {x v : E}
+    (hφ : ∀ i ∈ s, IsLocallyLipschitzAt (φ i) x)
+    (hdesc : ∀ i ∈ s, φ i x = s.sup' hs (fun j ↦ φ j x) →
+      clarkeDirDeriv (φ i) x v < 0) :
+    clarkeDirDeriv (fun y ↦ s.sup' hs fun i ↦ φ i y) x v < 0 := by
+  classical
+  obtain ⟨K, hK⟩ := isLocallyLipschitzAt_finset_sup' hs hφ
+  rw [← hK.coe_toReal_clarkeDirDeriv v, ← EReal.coe_zero, EReal.coe_lt_coe_iff]
+  refine lt_of_le_of_lt (clarkeDirDeriv_sup'_le hs hφ v) ?_
+  rw [Finset.sup'_lt_iff]
+  intro i hi
+  rcases Finset.mem_filter.mp hi with ⟨his, hix⟩
+  obtain ⟨Ki, hKi⟩ := hφ i his
+  have hlt := hdesc i his hix
+  rwa [← hKi.coe_toReal_clarkeDirDeriv v, ← EReal.coe_zero, EReal.coe_lt_coe_iff] at hlt
+
 /-- **Finite-supremum Clarke subdifferential rule**: if `s : Finset ι` is nonempty and each
 `φ i` (`i ∈ s`) is locally Lipschitz at `x`, any element of
 `clarkeSubdiff (fun y ↦ s.sup' hs (φ · y)) x` is a convex combination of

@@ -2,6 +2,9 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.VariationalAnalysis.clarkeDirDeriv_finset_sup'_lt_of_active" = "Strict Clarke descent of a finite maximum from active-branch descent only"
+"OptimizationDynamics.VariationalAnalysis.exists_clarke_kkt_finset_of_isLocalMinOn" = "Constructed complementary Clarke multipliers for finite inequality families including the empty family"
+"OptimizationDynamics.VI.exists_isInequalityKKT_of_isLocalMinOn_of_active_descent" = "Actual multipliers in the existing differentiable KKT system under local common active tangent descent"
 "OptimizationDynamics.VariationalAnalysis.dualClarkeNormalCone_inter_le_zero_subset" = "Clarke Slater normal-intersection inclusion with actual nonnegative multiplier gradients on seminormed spaces"
 "OptimizationDynamics.VariationalAnalysis.exists_clarke_kkt_of_isLocalMinOn" = "Constructed nonsmooth KKT gradients and complementary multipliers with active-only Clarke Slater qualification"
 "OptimizationDynamics.VI.dualClarkeNormalCone_eq_normalCone" = "Clarke normal bridge to the existing convex continuous-dual normal cone at feasible points"

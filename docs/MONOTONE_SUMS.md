@@ -29,3 +29,8 @@ The sum result is the Lipschitz monotone perturbation case of the theory in Baus
 Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces* (2017).
 General constraint-qualified sums of two arbitrary maximal monotone graphs remain outside
 this interface's scope.
+
+`Operator.BrowderMinty` also proves maximality of individual everywhere-defined monotone
+hemicontinuous Hilbert-space maps without requiring a global Lipschitz bound. It applies
+Browder–Minty surjectivity to `Id + T`; the [nonlinear inverse guide](NONLINEAR_INVERSES.md)
+describes the exact hypotheses and the constructed inverse and VI solution maps.

@@ -98,3 +98,14 @@ The KKM, Fan 1961 and Fan 1972 bibliography records were cross-checked against t
 and the KKM source's references. The formal-papers module's statement inventory and part of
 its simplex argument were inspected during discovery; none of its source or dependencies
 was adopted. [The minimax guide](MINIMAX.md) describes the exact public assumptions.
+
+## Nonlinear inverse provenance
+
+The Browder–Minty interfaces use the existing weak compactness, KKM, and coercive VI proofs;
+no external Lean implementation is added. Minty's 1963 paper title, journal, volume 50,
+issue 6, pages 1038–1041, and DOI `10.1073/pnas.50.6.1038` were cross-checked against the
+[glacier-fe-estimate bibliography](https://github.com/bueler/glacier-fe-estimate/blob/faa7d930b0c5e6510a07c9a71224bce56ac1337c/paper/estimate.bib)
+and an independent bibliographic record. The adapted citation identifies the classical
+monotonicity method; no numerical theorem locator or verbatim equivalence to the original
+statement is claimed. [The nonlinear inverse guide](NONLINEAR_INVERSES.md) states the formal
+assumptions and proof dependencies.

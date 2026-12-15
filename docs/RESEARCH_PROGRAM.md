@@ -16,7 +16,7 @@ stated in its evidence. **Partial** identifies a restricted theorem, interface-o
 or a remaining generalization. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 11 Checked, 101 Partial, 523 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 11 Checked, 105 Partial, 519 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -50,7 +50,7 @@ its existing local and upstream coverage and select a precise full or restricted
 
 | ID | Requested entry | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
-| 2.01 | Generalized equations and solution mappings. | Unassessed | [ContractingOrder](../OptimizationDynamics/ForMathlib/Topology/MetricSpace/ContractingOrder.lean): Monotone contraction subsolution and supersolution bounds only. |
+| 2.01 | Generalized equations and solution mappings. | Partial | [StrongMonotone](../OptimizationDynamics/VI/StrongMonotone.lean): Constructs the globally Lipschitz solution map of `p ∈ F(x) + N_s(x)` for strongly monotone hemicontinuous fields on nonempty closed convex domains in reflexive real normed spaces. [BrowderMinty](../OptimizationDynamics/Operator/BrowderMinty.lean): Coercive monotone surjectivity and actual two-sided inverses in the strongly monotone case. General nonconvex and multivalued generalized equations remain. |
 | 2.02 | General set-valued continuity calculus. | Partial | [SetValued](../OptimizationDynamics/ForMathlib/Topology/SetValued.lean): Lower hemicontinuity of continuous parameter-dependent images and upper hemicontinuity/compact values for compact source sets, using mathlib's correspondence definitions. Further composition, inverse-image, and measurable calculus remain. |
 | 2.03 | Berge maximum theorem integration. | Checked | [Berge](../OptimizationDynamics/ForMathlib/Topology/Order/Berge.lean): Real min/max value continuity, attained nonempty compact upper-hemicontinuous optimizer fibers, and constructed continuous unique-optimizer selections. Both spaces are arbitrary topological spaces and the objective is continuous only on the feasible graph. |
 | 2.04 | Measurable selection theorems. | Unassessed | — |
@@ -59,13 +59,13 @@ its existing local and upstream coverage and select a precise full or restricted
 | 2.07 | General minimax theorem integration. | Checked | [Minimax](../OptimizationDynamics/ForMathlib/Analysis/Convex/Minimax.lean): Pinned mathlib Sion proof integrated for one compact convex domain, complete densely ordered codomains, and extended-real extrema of real costs; two compact domains additionally give attained real saddles. No finite-dimensionality or boundedness of the maximizing domain is imposed. |
 | 2.08 | Weak and weak-star compactness calculus. | Partial | Existing [WeakSpace](../OptimizationDynamics/ForMathlib/Analysis/Normed/Module/WeakSpace.lean): Weak closure, boundedness, reflexivity, Hilbert-space instances, and weak compactness of bounded closed convex sets, reusing pinned mathlib Banach–Alaoglu. Existing [EberleinSmulian](../OptimizationDynamics/ForMathlib/Analysis/Normed/Module/EberleinSmulian.lean): Weak compactness implies weak sequential compactness, and bounded reflexive-space sequences have weak subsequences. The general converse remains unformalized. These existing foundations are now reused by weak/coercive VI existence. |
 | 2.09 | Fenchel–Rockafellar duality. | Unassessed | — |
-| 2.10 | Maximal monotone sum theorems. | Partial | [Perturbation](../OptimizationDynamics/Operator/Perturbation.lean): On an arbitrary real Hilbert space, a maximal monotone graph plus any everywhere-defined globally Lipschitz monotone field is maximal. The base resolvent and admissible step are constructed using Minty and Banach; no supplied sum-resolvent certificate is required. General constraint-qualified sums of two arbitrary maximal graphs remain. |
+| 2.10 | Maximal monotone sum theorems. | Partial | [Perturbation](../OptimizationDynamics/Operator/Perturbation.lean): On an arbitrary real Hilbert space, a maximal monotone graph plus any everywhere-defined globally Lipschitz monotone field is maximal; the base resolvent and admissible step are constructed. [BrowderMinty](../OptimizationDynamics/Operator/BrowderMinty.lean) also proves maximality of individual everywhere-defined monotone hemicontinuous Hilbert-space maps without a Lipschitz bound. General constraint-qualified sums of two arbitrary maximal graphs remain. |
 | 2.11 | Rockafellar cyclic monotonicity theorem. | Unassessed | — |
 | 2.12 | Clarke generalized gradients. | Unassessed | — |
 | 2.13 | Fréchet and limiting subdifferentials. | Unassessed | — |
 | 2.14 | Tangent and generalized normal cones. | Unassessed | — |
 | 2.15 | Metric regularity and subregularity. | Unassessed | — |
-| 2.16 | Error bounds and calmness. | Unassessed | — |
+| 2.16 | Error bounds and calmness. | Partial | [StrongMonotone](../OptimizationDynamics/VI/StrongMonotone.lean): Global norm bounds from dual and normal-cone residuals, and a constructed solution map with load Lipschitz constant `1/μ`, for the positively strongly monotone subclass. General set-valued calmness and weaker error-bound hypotheses remain. |
 | 2.17 | Epi-convergence and Mosco convergence. | Unassessed | — |
 | 2.18 | Sensitivity of optimization and equilibrium solutions. | Unassessed | — |
 | 2.19 | Measurable correspondences and multifunction integration. | Unassessed | — |
@@ -205,8 +205,8 @@ its existing local and upstream coverage and select a precise full or restricted
 | 7.10 | Linear complementarity problem theory. | Unassessed | — |
 | 7.11 | Nonlinear complementarity theory. | Unassessed | — |
 | 7.12 | Generalized Nash–QVI equivalence. | Unassessed | — |
-| 7.13 | VI sensitivity and perturbation theory. | Unassessed | — |
-| 7.14 | VI error bounds. | Unassessed | — |
+| 7.13 | VI sensitivity and perturbation theory. | Partial | [StrongMonotone](../OptimizationDynamics/VI/StrongMonotone.lean): Actual unique solutions for every constant dual load on a fixed closed convex domain in a reflexive real normed space, with reciprocal-modulus global Lipschitz sensitivity. General field perturbations and moving feasible domains remain. |
+| 7.14 | VI error bounds. | Partial | [StrongMonotone](../OptimizationDynamics/VI/StrongMonotone.lean): Distance to a loaded VI solution is at most `1/μ` times any feasible trial point's dual or normal-cone residual norm. Weaker monotonicity, polyhedral, and local error-bound theories remain. |
 | 7.15 | Bregman resolvents. | Unassessed | — |
 | 7.16 | Variable-metric operator splitting. | Unassessed | — |
 | 7.17 | Hypomonotone operator theory. | Unassessed | — |

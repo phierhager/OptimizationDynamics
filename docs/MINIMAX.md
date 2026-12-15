@@ -13,6 +13,7 @@ candidate equilibrium, or monotonicity of the field is assumed unless stated bel
 | `VI.Existence` | The continuous-dual version for an arbitrary real normed space, using continuity of the field in the dual norm. Completeness and finite-dimensionality are unnecessary. |
 | `VI.WeakExistence` | A pairwise pseudomonotone continuous-dual field on a nonempty weakly compact convex domain has a Minty solution without continuity of the field. Hemicontinuity gives a Stampacchia solution. Reflexive spaces specialize this to bounded closed convex domains. Monotone-field interfaces are also provided. |
 | `VI.CoerciveExistence` | On closed convex, possibly unbounded domains: continuous fields in proper normed spaces, and pairwise pseudomonotone hemicontinuous fields in arbitrary reflexive normed spaces. A strict outward radial pairing on one positive-radius sphere suffices. Asymptotic pairing coercivity constructs the radius. |
+| `VI.StrongMonotone` | Unique solutions under positive strong monotonicity and hemicontinuity, constructed globally Lipschitz load solution maps, and dual/normal-cone residual bounds. See the [nonlinear inverse guide](NONLINEAR_INVERSES.md). |
 
 Ky Fan and Sion have different hypotheses. Ky Fan requires no quasiconvexity in the first
 argument and no semicontinuity in the second. Its compact domain is shared by both arguments

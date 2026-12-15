@@ -190,3 +190,114 @@ info: @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_of_lipschi
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_of_lipschitz
+
+/--
+info: @OptimizationDynamics.VI.IsVISolution.eq_of_isStronglyMonotoneOn : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {F : E → StrongDual ℝ E} {s : Set E} {x z : E} {μ : ℝ},
+  0 < μ →
+    OptimizationDynamics.IsStronglyMonotoneOn μ F s →
+      OptimizationDynamics.IsVISolution F s x → OptimizationDynamics.IsVISolution F s z → x = z
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VI.IsVISolution.eq_of_isStronglyMonotoneOn
+
+/--
+info: @OptimizationDynamics.VI.existsUnique_isVISolution_of_isStronglyMonotoneOn : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {F : E → StrongDual ℝ E} {s : Set E} {μ : ℝ}
+  [NormedSpace.IsReflexive ℝ E],
+  Convex ℝ s →
+    IsClosed s →
+      s.Nonempty →
+        0 < μ →
+          OptimizationDynamics.IsStronglyMonotoneOn μ F s →
+            OptimizationDynamics.IsHemicontinuousOn F s → ∃! x, OptimizationDynamics.IsVISolution F s x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VI.existsUnique_isVISolution_of_isStronglyMonotoneOn
+
+/--
+info: @OptimizationDynamics.VI.IsVISolution.norm_sub_le_load_difference : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {F : E → StrongDual ℝ E} {s : Set E} {μ : ℝ} {p q : StrongDual ℝ E} {x y : E},
+  OptimizationDynamics.IsVISolution (fun z ↦ F z - p) s x →
+    OptimizationDynamics.IsVISolution (fun z ↦ F z - q) s y →
+      0 < μ → OptimizationDynamics.IsStronglyMonotoneOn μ F s → ‖x - y‖ ≤ μ⁻¹ * ‖p - q‖
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VI.IsVISolution.norm_sub_le_load_difference
+
+/--
+info: @OptimizationDynamics.VI.exists_lipschitz_solutionMap : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {F : E → StrongDual ℝ E} {s : Set E} {μ : ℝ} [NormedSpace.IsReflexive ℝ E],
+  Convex ℝ s →
+    IsClosed s →
+      s.Nonempty →
+        0 < μ →
+          OptimizationDynamics.IsStronglyMonotoneOn μ F s →
+            OptimizationDynamics.IsHemicontinuousOn F s →
+              ∃ g,
+                (∀ (p : StrongDual ℝ E), OptimizationDynamics.IsVISolution (fun x ↦ F x - p) s (g p)) ∧
+                  LipschitzWith μ⁻¹.toNNReal g
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VI.exists_lipschitz_solutionMap
+
+/--
+info: @OptimizationDynamics.VI.IsVISolution.norm_sub_le_dualResidual : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {F : E → StrongDual ℝ E} {s : Set E} {μ : ℝ} {p : StrongDual ℝ E} {x z : E},
+  OptimizationDynamics.IsVISolution (fun y ↦ F y - p) s z →
+    x ∈ s → 0 < μ → OptimizationDynamics.IsStronglyMonotoneOn μ F s → ‖x - z‖ ≤ μ⁻¹ * ‖F x - p‖
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VI.IsVISolution.norm_sub_le_dualResidual
+
+/--
+info: @OptimizationDynamics.VI.IsVISolution.norm_sub_le_normalResidual : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {F : E → StrongDual ℝ E} {s : Set E} {μ : ℝ} {p n : StrongDual ℝ E} {x z : E},
+  OptimizationDynamics.IsVISolution (fun y ↦ F y - p) s z →
+    x ∈ s →
+      n ∈ OptimizationDynamics.normalCone s x →
+        0 < μ → OptimizationDynamics.IsStronglyMonotoneOn μ F s → ‖x - z‖ ≤ μ⁻¹ * ‖F x - p + n‖
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VI.IsVISolution.norm_sub_le_normalResidual
+
+/--
+info: @OptimizationDynamics.browder_minty_surjective : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [NormedSpace.IsReflexive ℝ E] {F : E → StrongDual ℝ E},
+  OptimizationDynamics.IsMonotoneOn F Set.univ →
+    OptimizationDynamics.IsHemicontinuousOn F Set.univ →
+      OptimizationDynamics.VI.IsPairingCoerciveOn F Set.univ 0 → Function.Surjective F
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.browder_minty_surjective
+
+/--
+info: @OptimizationDynamics.stronglyMonotone_surjective : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [NormedSpace.IsReflexive ℝ E] {F : E → StrongDual ℝ E} {μ : ℝ},
+  0 < μ →
+    OptimizationDynamics.IsStronglyMonotoneOn μ F Set.univ →
+      OptimizationDynamics.IsHemicontinuousOn F Set.univ → Function.Surjective F
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.stronglyMonotone_surjective
+
+/--
+info: @OptimizationDynamics.exists_lipschitz_inverse_of_isStronglyMonotoneOn : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [NormedSpace.IsReflexive ℝ E] {F : E → StrongDual ℝ E} {μ : ℝ},
+  0 < μ →
+    OptimizationDynamics.IsStronglyMonotoneOn μ F Set.univ →
+      OptimizationDynamics.IsHemicontinuousOn F Set.univ →
+        ∃ g, Function.LeftInverse g F ∧ Function.RightInverse g F ∧ LipschitzWith μ⁻¹.toNNReal g
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.exists_lipschitz_inverse_of_isStronglyMonotoneOn
+
+/--
+info: @OptimizationDynamics.SetValuedOperator.isMaximallyMonotone_of_hemicontinuous : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] {T : H → H},
+  (OptimizationDynamics.SetValuedOperator.ofFunction T).IsMonotone →
+    OptimizationDynamics.IsHemicontinuousOn (fun x ↦ (innerSL ℝ) (T x)) Set.univ →
+      (OptimizationDynamics.SetValuedOperator.ofFunction T).IsMaximallyMonotone
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.SetValuedOperator.isMaximallyMonotone_of_hemicontinuous

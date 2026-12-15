@@ -2,6 +2,15 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.VI.existsUnique_isVISolution_of_isStronglyMonotoneOn" = "Unique strongly monotone hemicontinuous VI existence in reflexive spaces"
+"OptimizationDynamics.VI.IsVISolution.norm_sub_le_load_difference" = "Global dual-load sensitivity of strongly monotone VI solutions"
+"OptimizationDynamics.VI.exists_lipschitz_solutionMap" = "Constructed globally Lipschitz VI solution map for all dual loads"
+"OptimizationDynamics.VI.IsVISolution.norm_sub_le_dualResidual" = "Strongly monotone VI distance bound from a dual residual"
+"OptimizationDynamics.VI.IsVISolution.norm_sub_le_normalResidual" = "Strongly monotone VI distance bound from a normal-cone residual"
+"OptimizationDynamics.browder_minty_surjective" = "Browder–Minty surjectivity for monotone hemicontinuous coercive fields"
+"OptimizationDynamics.stronglyMonotone_surjective" = "Surjectivity of positively strongly monotone hemicontinuous fields"
+"OptimizationDynamics.exists_lipschitz_inverse_of_isStronglyMonotoneOn" = "Constructed globally Lipschitz nonlinear inverse in reflexive spaces"
+"OptimizationDynamics.SetValuedOperator.isMaximallyMonotone_of_hemicontinuous" = "Maximality of everywhere-defined monotone hemicontinuous Hilbert-space maps"
 "OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_of_lipschitz" = "Maximal monotone sum with an everywhere-defined Lipschitz monotone perturbation"
 "OptimizationDynamics.VI.exists_isMintySolution_of_isCompact_weak_of_pseudomonotone" = "Weakly compact Minty existence under pairwise pseudomonotonicity"
 "OptimizationDynamics.VI.exists_isVISolution_of_isCompact_weak_of_pseudomonotone" = "Weakly compact pairwise pseudomonotone hemicontinuous VI existence"

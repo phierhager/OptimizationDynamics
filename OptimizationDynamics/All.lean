@@ -299,6 +299,7 @@ public import OptimizationDynamics.Meta.Taxonomy
 public import OptimizationDynamics.Monotone
 public import OptimizationDynamics.OnlineLearning
 public import OptimizationDynamics.Operator.Basic
+public import OptimizationDynamics.Operator.BrowderMinty
 public import OptimizationDynamics.Operator.InterpolationGram
 public import OptimizationDynamics.Operator.Minty
 public import OptimizationDynamics.Operator.Nonexpansive
@@ -372,6 +373,7 @@ public import OptimizationDynamics.VI.NaturalResidual
 public import OptimizationDynamics.VI.NormalCone
 public import OptimizationDynamics.VI.NormalConeCharacterization
 public import OptimizationDynamics.VI.Pseudomonotone
+public import OptimizationDynamics.VI.StrongMonotone
 public import OptimizationDynamics.VI.TopologicalExistence
 public import OptimizationDynamics.VI.Uniqueness
 public import OptimizationDynamics.VI.WeakExistence

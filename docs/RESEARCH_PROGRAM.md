@@ -14,7 +14,7 @@ stated in its evidence. **Partial** identifies a restricted theorem, interface-o
 or a remaining generalization. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 3 Checked, 90 Partial, 542 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 3 Checked, 92 Partial, 540 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -451,8 +451,8 @@ its existing local and upstream coverage and select a precise full or restricted
 | 15.15 | Natural policy gradient. | Unassessed | — |
 | 15.16 | Fisher information on policy spaces. | Unassessed | — |
 | 15.17 | Policy mirror descent. | Unassessed | — |
-| 15.18 | Policy gradient domination. | Unassessed | — |
-| 15.19 | Global policy optimization guarantees. | Unassessed | — |
+| 15.18 | Policy gradient domination. | Partial | [PolicyGradientDomination](../OptimizationDynamics/DecisionProcess/Finite/PolicyGradientDomination.lean): Greedy direction attains the policy-gradient gap; positive discounted state coverage bounds global value error by gap divided by (1-discount) times the coverage lower bound. General parameterizations and function approximation remain open. |
+| 15.19 | Global policy optimization guarantees. | Partial | [PolicyGradientDomination](../OptimizationDynamics/DecisionProcess/Finite/PolicyGradientDomination.lean): First-order stationary tabular policies are globally optimal under positive discounted state-occupancy coverage. Convergence of policy-gradient algorithms and finite-time optimization rates remain open. |
 | 15.20 | Actor–critic convergence. | Unassessed | — |
 | 15.21 | Two-timescale actor–critic. | Unassessed | — |
 | 15.22 | Entropy-regularized policy optimization. | Unassessed | — |

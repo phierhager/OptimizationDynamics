@@ -21,6 +21,7 @@ They are opt-in and use the pinned Lean and mathlib v4.34.1 without additional d
 | `DecisionProcess.Finite.Basic` | Discounted Bellman policy and optimality contractions; constructed fixed points and uniqueness |
 | `DecisionProcess.Finite.ActionValue` | Q-Bellman contraction, a constructed optimal Q-function, recovery of the optimal state value, and approximate-greedy policy-loss bounds |
 | `DecisionProcess.Finite.PolicyGradient` | Constructed invertible Bellman resolvent, return differentiability for smooth policy parameterizations, occupancy-weighted Q-gradient, and baseline invariance |
+| `DecisionProcess.Finite.PolicyGradientDomination` | Attained linearized policy-improvement gap, value-error certificates under occupancy coverage, and global optimality of covered first-order stationary policies |
 | `DecisionProcess.Finite.Optimality` | Deterministic optimal stationary policies, policy improvement, and Bellman residual bounds |
 | `DecisionProcess.Finite.Occupancy` | Convergent discounted visitation series, flow constraints, total mass, performance differences, and an attained occupancy LP optimum |
 | `DecisionProcess.Finite.OccupancyPolicy` | Realization of every feasible discounted occupancy by a stationary randomized policy; attained primal and dual LPs |
@@ -100,6 +101,14 @@ the formula has no further `1/(1-discount)` factor. Any state-dependent baseline
 subtracted from Q-values when the direction's action weights sum to zero at each state.
 This establishes a finite policy-gradient theorem; sampling estimators, natural gradients,
 and stochastic policy-optimization convergence require additional results.
+
+The greedy improvement direction attains the largest linearized decrease over all stationary
+randomized policy directions. Its gradient gap equals the occupancy-weighted Bellman residual.
+If every discounted state occupancy is at least `m > 0`, then the supremum-norm optimal-value
+error is at most `gap / ((1-discount)*m)`. A zero gap, equivalently constrained first-order
+stationarity on the policy simplex, therefore certifies global optimality under that coverage
+condition. A positive lower bound on initial state probabilities suffices. These are optimality
+certificates; convergence of a policy-gradient algorithm is a separate theorem.
 
 State occupancies and state-action occupancies are **unnormalized**:
 

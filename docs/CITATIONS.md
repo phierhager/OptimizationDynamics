@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 294 literature results, 2 original results, 101 folklore facts.
+Summary: 294 literature results, 2 original results, 103 folklore facts.
 
 ## Results from the literature
 
@@ -323,7 +323,9 @@ Summary: 294 literature results, 2 original results, 101 folklore facts.
 | `OptimizationDynamics.FiniteMDP.policyIteration_one_step_error_le` | One greedy policy-improvement step contracts the optimal-value error. |
 | `OptimizationDynamics.FiniteMDP.policyValue_qGreedy_error_le` | A policy greedy for an approximate Q-function loses at most twice its supremum error relative to the optimal Q-function, divided by `1-discount`. |
 | `OptimizationDynamics.FiniteMDP.policy_gradient_baseline_invariance` | Subtracting any state-dependent baseline preserves the derivative in every direction whose action weights sum to zero at each state. |
+| `OptimizationDynamics.FiniteMDP.policy_gradient_domination` | Under a positive discounted-state-coverage bound, the policy-gradient gap controls the global supremum-norm optimal-value error. |
 | `OptimizationDynamics.FiniteMDP.policy_gradient_formula` | The finite discounted policy-gradient formula: occupancy-weighted action values, with unnormalized discounted state occupancy and arbitrary real policy-coordinate directions. |
+| `OptimizationDynamics.FiniteMDP.policy_gradient_stationary_is_optimal` | A first-order stationary tabular policy is globally optimal when every discounted state occupancy is bounded below by a positive constant. |
 | `OptimizationDynamics.FiniteMDP.policy_return_has_fderiv_at` | Every differentiable parameterization of randomized finite policies has the return derivative given by composing its policy derivative with the constructed policy gradient. |
 | `OptimizationDynamics.FiniteMDP.qValueIteration_error_le` | The supremum-norm error of exact Q-iteration contracts by `discount^n`. |
 | `OptimizationDynamics.FiniteMDP.qValueIteration_error_le_residual` | Consecutive computed Q-iterates give an a posteriori bound for the optimal Q-error. |

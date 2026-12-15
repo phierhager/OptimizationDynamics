@@ -6,6 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 import OptimizationDynamics.DecisionProcess.Finite.Occupancy
 import OptimizationDynamics.DecisionProcess.Finite.HistoryOptimality
 import OptimizationDynamics.DecisionProcess.Finite.PolicyGradient
+import OptimizationDynamics.DecisionProcess.Finite.PolicyGradientDomination
 import OptimizationDynamics.Convergence.DecisionProcess.QIteration
 import OptimizationDynamics.Game.Stochastic.ZeroSum
 import OptimizationDynamics.Game.Stochastic.History
@@ -146,15 +147,8 @@ private theorem policyValue_half : twoState.policyValue halfPolicy = halfValue :
   simp only [actionValue_twoState]
   cases s <;> norm_num [FiniteProbability.expectation, half, halfValue]
 
-private def increaseTrue (_s a : Bool) : ℝ := if a then 1 else -1
-
-example : twoState.policyGradient halfPolicy initial increaseTrue = 2 := by
-  rw [twoState.policy_gradient_formula halfPolicy initial_mem]
-  have hQ (s : Bool) :
-      (∑ a, increaseTrue s a * twoState.actionValue (twoState.policyValue halfPolicy) s a) = 1 := by
-    rw [policyValue_half]
-    cases s <;> norm_num [actionValue_twoState, increaseTrue, halfValue]
-  simp only [hQ, mul_one]
+private theorem half_stateOccupancy_mass :
+    (∑ s, twoState.stateOccupancy halfPolicy initial s) = 2 := by
   have hrow (s : Bool) : (∑ a, twoState.occupancy halfPolicy initial s a) =
       twoState.stateOccupancy halfPolicy initial s := by
     simp only [FiniteMDP.occupancy, ← mul_sum, (halfPolicy s).2.2, mul_one]
@@ -164,6 +158,37 @@ example : twoState.policyGradient halfPolicy initial increaseTrue = 2 := by
     _ = (∑ s, initial s) / (1 - twoState.discount) :=
       (twoState.occupancy_feasible halfPolicy initial_mem).total_mass twoState
     _ = 2 := by rw [initial_mem.2, twoState_discount]; norm_num
+
+private def increaseTrue (_s a : Bool) : ℝ := if a then 1 else -1
+
+example : twoState.policyGradient halfPolicy initial increaseTrue = 2 := by
+  rw [twoState.policy_gradient_formula halfPolicy initial_mem]
+  have hQ (s : Bool) :
+      (∑ a, increaseTrue s a * twoState.actionValue (twoState.policyValue halfPolicy) s a) = 1 := by
+    rw [policyValue_half]
+    cases s <;> norm_num [actionValue_twoState, increaseTrue, halfValue]
+  simpa only [hQ, mul_one] using half_stateOccupancy_mass
+
+private theorem bellman_half (s : Bool) :
+    twoState.bellmanOperator (twoState.policyValue halfPolicy) s = halfValue s - 1 / 2 := by
+  rw [policyValue_half]
+  apply le_antisymm
+  · calc
+      _ ≤ twoState.actionValue halfValue s false :=
+        twoState.bellmanOperator_le_actionValue halfValue s false
+      _ = _ := by cases s <;> norm_num [actionValue_twoState, halfValue]
+  · apply twoState.le_bellmanOperator
+    intro a
+    cases s <;> cases a <;> norm_num [actionValue_twoState, halfValue]
+
+example : twoState.policyImprovementGap halfPolicy initial = 1 := by
+  rw [twoState.policyImprovementGap_eq halfPolicy initial_mem]
+  have hr (s : Bool) : twoState.policyValue halfPolicy s -
+      twoState.bellmanOperator (twoState.policyValue halfPolicy) s = 1 / 2 := by
+    rw [bellman_half, policyValue_half]
+    ring
+  simp only [hr, ← sum_mul, half_stateOccupancy_mass]
+  norm_num
 
 /-- At time two the current state is always false, but the action remembers the first
 sampled action, which was a fair coin. Thus the policy cannot be replaced by a deterministic

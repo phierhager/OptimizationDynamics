@@ -19,6 +19,9 @@
 - Prove the finite discounted policy-gradient theorem from a constructed invertible Bellman
   resolvent, including smooth parameterized return derivatives, the occupancy-weighted
   Q-gradient formula, and state-dependent baseline invariance.
+- Identify the greedy policy-gradient gap with the occupancy-weighted Bellman residual.
+  Prove gradient-gap domination and global optimality of first-order stationary tabular
+  policies under an explicit positive state-occupancy coverage bound.
 - Construct invariant probabilities for arbitrary nonempty finite chains. Prove Doeblin
   total-variation mixing, construct unique centered Poisson solutions, and bound expected
   empirical-average bias through the Poisson equation.

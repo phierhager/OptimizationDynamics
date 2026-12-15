@@ -325,6 +325,55 @@ info: @OptimizationDynamics.FiniteMDP.policy_gradient_baseline_invariance : ∀ 
 #check @OptimizationDynamics.FiniteMDP.policy_gradient_baseline_invariance
 
 /--
+info: @OptimizationDynamics.FiniteMDP.policy_gradient_direction_le_gap : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] [inst_2 : ∀ (s : S), Nonempty (A s)]
+  (M : OptimizationDynamics.FiniteMDP S A) (π σ : OptimizationDynamics.StationaryPolicy S A) {μ : S → ℝ},
+  μ ∈ OptimizationDynamics.simplex S →
+    ((M.policyGradient π μ) fun s a ↦ ↑(π s) a - ↑(σ s) a) ≤ M.policyImprovementGap π μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMDP.policy_gradient_direction_le_gap
+
+/--
+info: @OptimizationDynamics.FiniteMDP.policy_gradient_stationary_iff_gap_eq_zero : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] [inst_2 : ∀ (s : S), Nonempty (A s)]
+  (M : OptimizationDynamics.FiniteMDP S A) (π : OptimizationDynamics.StationaryPolicy S A) {μ : S → ℝ},
+  μ ∈ OptimizationDynamics.simplex S →
+    ((∀ (σ : OptimizationDynamics.StationaryPolicy S A), 0 ≤ (M.policyGradient π μ) fun s a ↦ ↑(σ s) a - ↑(π s) a) ↔
+      M.policyImprovementGap π μ = 0)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMDP.policy_gradient_stationary_iff_gap_eq_zero
+
+/--
+info: @OptimizationDynamics.FiniteMDP.policy_gradient_domination : ∀ {S : Type u_1} {A : S → Type u_2} [inst : Fintype S]
+  [inst_1 : (s : S) → Fintype (A s)] [inst_2 : ∀ (s : S), Nonempty (A s)] (M : OptimizationDynamics.FiniteMDP S A)
+  (π : OptimizationDynamics.StationaryPolicy S A) {μ : S → ℝ},
+  μ ∈ OptimizationDynamics.simplex S →
+    ∀ {m : ℝ},
+      0 < m →
+        (∀ (s : S), m ≤ M.stateOccupancy π μ s) →
+          ‖M.policyValue π - M.optimalValue‖ ≤ M.policyImprovementGap π μ / ((1 - ↑M.discount) * m)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMDP.policy_gradient_domination
+
+/--
+info: @OptimizationDynamics.FiniteMDP.policy_gradient_stationary_is_optimal : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] [∀ (s : S), Nonempty (A s)]
+  (M : OptimizationDynamics.FiniteMDP S A) (π : OptimizationDynamics.StationaryPolicy S A) {μ : S → ℝ},
+  μ ∈ OptimizationDynamics.simplex S →
+    ∀ {m : ℝ},
+      0 < m →
+        (∀ (s : S), m ≤ M.stateOccupancy π μ s) →
+          (∀ (σ : OptimizationDynamics.StationaryPolicy S A),
+              0 ≤ (M.policyGradient π μ) fun s a ↦ ↑(σ s) a - ↑(π s) a) →
+            M.IsOptimalPolicy π
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMDP.policy_gradient_stationary_is_optimal
+
+/--
 info: @OptimizationDynamics.FiniteZeroSumGame.history_saddle_gap_le_residual : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3}
   [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype B] [inst_3 : Nonempty A] [inst_4 : Nonempty B]
   (G : OptimizationDynamics.FiniteZeroSumGame S A B) (v : S → ℝ)

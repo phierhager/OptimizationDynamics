@@ -26,7 +26,8 @@ M ω = closure (range (fun n ↦ σ n ω)).
 The hypotheses are the same nonempty closed Polish-valued Effros assumptions. The converse
 is also proved: a countable family of measurable selectors dense in every fiber implies
 Effros measurability. `castaingSeq` provides the chosen family and its three properties.
-These are selection and representation theorems; Aumann integration is still open.
+Integrable selections and the raw Aumann integral are developed in the
+[multifunction-integration guide](AUMANN_INTEGRALS.md), using these selection interfaces.
 
 [Graph](../OptimizationDynamics/ForMathlib/MeasureTheory/MeasurableSpace/Graph.lean) proves
 measurability of `ω ↦ Metric.infDist x (M ω)` for every fixed `x`, assuming nonempty

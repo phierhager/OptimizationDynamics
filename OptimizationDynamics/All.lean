@@ -208,6 +208,9 @@ public import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.WeakSpace
 public import OptimizationDynamics.ForMathlib.Analysis.SpecialFunctions.ExpQuadratic
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Constructions.PiUpdate
 public import OptimizationDynamics.ForMathlib.MeasureTheory.CutoffIntegral
+public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.Aumann
+public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.AumannMaximum
+public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.IntegrableSelections
 public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.Castaing
 public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.CompactCorrespondence
 public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.Graph

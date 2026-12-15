@@ -538,3 +538,11 @@ info: @OptimizationDynamics.ParametricOptimization.exists_measurable_minimizer :
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.ParametricOptimization.exists_measurable_minimizer
+
+/--
+info: @OptimizationDynamics.Correspondence.IsEffrosMeasurable.measurable_iSup_enorm : ∀ {Ω : Type u_1} {E : Type u_2}
+  [inst : MeasurableSpace Ω] [inst_1 : NormedAddCommGroup E] {M : Ω → Set E},
+  OptimizationDynamics.Correspondence.IsEffrosMeasurable M → Measurable fun ω ↦ ⨆ x ∈ M ω, ‖x‖ₑ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Correspondence.IsEffrosMeasurable.measurable_iSup_enorm

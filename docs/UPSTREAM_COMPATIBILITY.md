@@ -191,7 +191,7 @@ calculus, and measurable graph theorem are local extensions using the already po
 and Castaing results and pinned mathlib's Caratheodory joint-measurability theorem. They
 introduce no new dependency, correspondence definition, or alternate optimizer or value.
 
-## Multifunction-integration discovery
+## Ported integrable-selection calculus
 
 The [TauCeti selection-expectation module](https://github.com/TauCetiProject/TauCeti/blob/414a5ac22febf8b4613e50bf57ea1d1e7caa7175/TauCeti/Probability/RandomClosedSet/SelectionExpectation.lean)
 at exact revision `414a5ac22febf8b4613e50bf57ea1d1e7caa7175` was read in full, together with
@@ -199,5 +199,21 @@ its Apache-2.0 license and v4.37.0-rc2 toolchain. This file is absent at the ear
 KRN revision. It develops integrable-selection calculus, integrable bounds, and the closure
 of the set of selection integrals. That closure-based definition does not by itself prove
 closedness of the raw Aumann integral, and this file does not construct an integrable
-selection from Effros measurability. It is a discovery reference for the remaining integration
-work; none of its source, support-function library, or newer dependencies is adopted here.
+selection from Effros measurability.
+
+Selected selection, decomposability, convexity, norm-bound, and constant-set arguments are
+ported to v4.34.1 with the source notices, author attribution, exact revision, and modification
+notes retained. The local `aumannIntegral` is the raw image of integrable almost-sure
+selections under Bochner integration. Closure is written explicitly in the compact-closure
+and closure-of-constant-set results. The source's support-function library and closed
+selection-expectation definition are not imported, and the full newer project is not added
+as a dependency or claimed compatible with this build.
+
+The port adapts the newer norm-lemma names to the pinned versions. Null measurable
+decomposability is preserved by passing to a measurable representative of the event.
+The norm-envelope measurability and scalar-bound equivalence, KRN construction of actual
+integrable selections, exact raw Dirac/singleton/interval formulas, and attained linear
+interchange are local extensions using the already proved selection and measurable compact
+optimization interfaces. All new proofs and auxiliaries are included in the standard
+axiom audit. [The Aumann guide](AUMANN_INTEGRALS.md) states the exact scope and the remaining
+raw closedness, weak compactness, and finite-dimensional nonatomic convexification work.

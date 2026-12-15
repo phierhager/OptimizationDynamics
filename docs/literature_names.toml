@@ -2,6 +2,22 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.Correspondence.IsEffrosMeasurable.measurable_iSup_enorm" = "Measurable extended norm envelopes of Effros correspondences"
+"OptimizationDynamics.Correspondence.isIntegrablyBounded_iff_exists_integrable_bound" = "Scalar integrable-envelope characterization of measurable correspondence bounds"
+"OptimizationDynamics.Correspondence.IsIntegrablyBounded.integrable" = "Integrability of strongly measurable selections under a fiber norm bound"
+"OptimizationDynamics.Correspondence.exists_measurable_integrable_selection" = "Constructed everywhere feasible measurable integrable selection"
+"OptimizationDynamics.Correspondence.exists_measurable_mem_integrableSelections" = "Constructed measurable integrable selection with almost-sure nonempty fibers"
+"OptimizationDynamics.Correspondence.aumannIntegral_nonempty" = "Constructed nonempty raw Aumann integral on arbitrary measure spaces"
+"OptimizationDynamics.Correspondence.convex_aumannIntegral" = "Convexity of the raw Aumann integral for almost-sure convex fibers"
+"OptimizationDynamics.Correspondence.aumannIntegral_subset_closedBall" = "Raw Aumann norm bound from the integrated fiber norm envelope"
+"OptimizationDynamics.Correspondence.isCompact_closure_aumannIntegral" = "Compact closure of integrably bounded Aumann integrals in proper targets"
+"OptimizationDynamics.Correspondence.aumannIntegral_singleton" = "Raw Aumann integral of an integrable singleton-valued correspondence"
+"OptimizationDynamics.Correspondence.aumannIntegral_dirac" = "Exact raw Aumann integral under a Dirac measure"
+"OptimizationDynamics.Correspondence.aumannIntegral_const" = "Raw Aumann integral of a constant closed convex set under a probability measure"
+"OptimizationDynamics.Correspondence.closure_aumannIntegral_const" = "Closure of a constant convex Aumann integral under a probability measure"
+"OptimizationDynamics.Correspondence.aumannIntegral_Icc" = "Exact raw Aumann interval integral for integrable almost-sure ordered endpoints"
+"OptimizationDynamics.Correspondence.exists_aumannIntegral_linear_maximizer" = "Constructed attained linear interchange for the raw Aumann integral"
+"OptimizationDynamics.Correspondence.sSup_linear_aumannIntegral" = "Linear support interchange for integrably bounded compact-valued correspondences"
 "OptimizationDynamics.Correspondence.IsEffrosMeasurable.measurableSet_hit_isClosed" = "Measurable closed hit events for compact-valued correspondences"
 "OptimizationDynamics.Correspondence.IsEffrosMeasurable.inter_isClosed" = "Effros measurability of closed compact-fiber restrictions"
 "OptimizationDynamics.Correspondence.IsEffrosMeasurable.measurable_infDist" = "Measurable distance probes for nonempty Effros correspondences"
@@ -530,6 +546,7 @@
 "OptimizationDynamics.proximalPoint" = { name = "Proximal point iteration with step-dependent resolvents", source = "rockafellar1976", locator = "Exact proximal point iteration" }
 
 [fields]
+"OptimizationDynamics.ForMathlib.MeasureTheory.Integral" = "Multifunction integration"
 "OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.MeasurableBerge" = "Measurable parametric optimization"
 "OptimizationDynamics.ForMathlib.MeasureTheory" = "Measurable selection and correspondences"
 "OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.MeasurableMaximum" = "Measurable parametric optimization"

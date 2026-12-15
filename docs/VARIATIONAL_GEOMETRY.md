@@ -68,8 +68,11 @@ completeness, or nonempty-domain assumption.
 
 [Clarke](../OptimizationDynamics/ForMathlib/Analysis/Calculus/Clarke.lean) proves that every
 regular subgradient of a real function belongs to its existing Clarke generalized gradient,
-without requiring local Lipschitz continuity. The inclusion can be strict. Connections from
-limiting subdifferentials to Clarke gradients remain to be integrated.
+without requiring local Lipschitz continuity. The inclusion can be strict.
+[ClarkeGraph](../OptimizationDynamics/ForMathlib/Analysis/Calculus/ClarkeGraph.lean) also
+includes norm-limiting subgradients of every real function in this same Clarke gradient,
+using its weak-star closed graph without any local Lipschitz assumption. It proves the
+exact closed dual unit-ball limiting subdifferential of the norm at zero.
 
 ## Norm-limiting subgradients
 

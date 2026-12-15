@@ -275,3 +275,39 @@ info: @OptimizationDynamics.VariationalAnalysis.zero_mem_limitingSubdiff_add_sum
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.VariationalAnalysis.zero_mem_limitingSubdiff_add_sum_euclidean_iff_of_hasFDerivAt
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.mem_clarkeSubdiff_of_tendsto_apply : ∀ {E : Type u_1}
+  [inst : SeminormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {ι : Type u_2} {l : Filter ι} [l.NeBot] {f : E → ℝ}
+  {z : ι → E} {x : E} {ξs : ι → StrongDual ℝ E} {ξ : StrongDual ℝ E},
+  Filter.Tendsto z l (nhds x) →
+    (∀ᶠ (i : ι) in l, ξs i ∈ OptimizationDynamics.VariationalAnalysis.clarkeSubdiff f (z i)) →
+      (∀ (v : E), Filter.Tendsto (fun i ↦ (ξs i) v) l (nhds (ξ v))) →
+        ξ ∈ OptimizationDynamics.VariationalAnalysis.clarkeSubdiff f x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.mem_clarkeSubdiff_of_tendsto_apply
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.isClosed_graph_weakDual_clarkeSubdiff : ∀ {E : Type u_1}
+  [inst : SeminormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (f : E → ℝ),
+  IsClosed {p | WeakDual.toStrongDual p.2 ∈ OptimizationDynamics.VariationalAnalysis.clarkeSubdiff f p.1}
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.isClosed_graph_weakDual_clarkeSubdiff
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.limitingSubdiff_coe_subset_clarkeSubdiff : ∀ {E : Type u_1}
+  [inst : SeminormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (f : E → ℝ) (x : E),
+  OptimizationDynamics.VariationalAnalysis.limitingSubdiff (fun y ↦ ↑(f y)) x ⊆
+    OptimizationDynamics.VariationalAnalysis.clarkeSubdiff f x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.limitingSubdiff_coe_subset_clarkeSubdiff
+
+/--
+info: @OptimizationDynamics.VariationalAnalysis.limitingSubdiff_norm_zero : ∀ {E : Type u_1} [inst : SeminormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E], OptimizationDynamics.VariationalAnalysis.limitingSubdiff (fun y ↦ ↑‖y‖) 0 = {ξ | ‖ξ‖ ≤ 1}
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VariationalAnalysis.limitingSubdiff_norm_zero

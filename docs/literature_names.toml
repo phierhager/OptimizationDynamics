@@ -2,6 +2,10 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.VariationalAnalysis.mem_clarkeSubdiff_of_tendsto_apply" = "Pointwise continuous-dual graph stability for extended Clarke gradients along arbitrary nontrivial filters"
+"OptimizationDynamics.VariationalAnalysis.isClosed_graph_weakDual_clarkeSubdiff" = "Weak-star closed graph of the extended Clarke gradient for every real function"
+"OptimizationDynamics.VariationalAnalysis.limitingSubdiff_coe_subset_clarkeSubdiff" = "Norm-limiting to Clarke subgradient inclusion for arbitrary real functions"
+"OptimizationDynamics.VariationalAnalysis.limitingSubdiff_norm_zero" = "Closed dual unit-ball norm-limiting subdifferential of the norm at zero"
 "OptimizationDynamics.VariationalAnalysis.mem_frechetSubdiff_sum_pi_iff" = "Exact finite-product factorization of regular subgradients at finite coordinate values"
 "OptimizationDynamics.VariationalAnalysis.mem_limitingSubdiff_sum_pi_coe_iff" = "Exact finite-product factorization of norm-limiting subgradients for continuous real summands"
 "OptimizationDynamics.VariationalAnalysis.mem_frechetSubdiff_sum_piLp_iff" = "Exact regular subgradient coordinate factorization on finite PiLp spaces"

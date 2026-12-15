@@ -423,3 +423,20 @@ factorization retains continuity of real summands. Smooth stationarity retains C
 explicit neighborhood differentiability and derivative-continuity hypotheses. The upstream
 Fenchel-subdifferential/evaluation-pairing implementations are omitted. Exact dual-box,
 PiLp 1, and coupled smooth-perturbation tests exercise the resulting interfaces.
+
+## Weak-star Clarke graphs and limiting inclusion
+
+The [PaperLib generalized-Jacobian module](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Optimization/VariationalAnalysis/ClarkeJacobian.lean)
+was read in full (1191 lines). Its scalar sequential graph proof is selected and strengthened:
+the local proof keeps bounds in `EReal`, removes local Lipschitz continuity, admits arbitrary
+nontrivial filters and eventual membership, and replaces dual norm convergence by pointwise
+convergence. This proves a weak-star closed graph for every real function in the existing
+extended Clarke model on real seminormed spaces.
+
+Local extensions include the shared norm-limiting-to-Clarke inclusion without local
+Lipschitz continuity, the resulting Lipschitz norm bound, and the exact limiting subgradient
+unit ball for the norm at zero. An infinite-dimensional ℓ¹ sequence has weak-star limit zero
+and constant dual norm one; a square-root norm also tests the graph beyond locally Lipschitz
+functions. The project license, source revision, modification notes, existing dual types,
+and pinned v4.34.1 are retained. No Rademacher, generalized-Jacobian, Goldstein, matrix, or
+Frobenius implementation is imported in this selection.

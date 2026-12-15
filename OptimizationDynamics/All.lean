@@ -194,6 +194,7 @@ public import OptimizationDynamics.Dynamics.TransportDamping.Stationary
 public import OptimizationDynamics.Dynamics.TransportDamping.StationaryAverage
 public import OptimizationDynamics.ForMathlib.Analysis.BoundedVariation.Helly
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.Clarke
+public import OptimizationDynamics.ForMathlib.Analysis.Calculus.ClarkeGraph
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.CoordinatePartials
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.LimitingSubdiff
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.SeparableSubdiff

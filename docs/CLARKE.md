@@ -77,9 +77,29 @@ no completeness assumption.
 
 Regular subgradients of a real function are included in its Clarke gradient without a
 local Lipschitz assumption. This uses the shared [regular subdifferential](VARIATIONAL_GEOMETRY.md),
-and the concave cusp proves that the inclusion can be strict. General Clarke sum and chain
-rules, generalized Jacobians, parameter semicontinuity, and limiting-subdifferential
-connections remain to be integrated.
+and the concave cusp proves that the inclusion can be strict. The shared norm-limiting
+subdifferential of every real function is also included, without a local Lipschitz assumption.
+
+## Weak-star graph stability
+
+[ClarkeGraph](../OptimizationDynamics/ForMathlib/Analysis/Calculus/ClarkeGraph.lean) proves
+membership stability along any nontrivial filter when points converge and the continuous
+dual functionals converge pointwise. Membership need hold only eventually. Norm-convergent
+and weak-star convergent wrappers use the existing dual types and topologies.
+
+The graph is closed in point × weak-star topology for **every real function** in this
+extended Clarke model. The proof keeps directional bounds in `EReal`, rather than requiring
+finite directional derivatives. It needs no local Lipschitz continuity, finite dimension,
+completeness, or reflexivity. This does not assert nonemptiness or compactness without the
+hypotheses of the earlier theorems.
+
+Applying graph stability to actual regular witness sequences gives limiting-to-Clarke
+inclusion for arbitrary real functions. The norm-limiting subdifferential still has its
+finite-base and energy-convergence guards. Local Lipschitz constants bound its members;
+the norm at zero has exactly the closed dual unit ball as its limiting subdifferential.
+
+General Clarke sum and chain rules, generalized Jacobians, and further parameter
+semicontinuity calculus remain to be integrated.
 
 ## Regressions and provenance
 
@@ -98,3 +118,15 @@ revision, license, and modification notes are retained. The local proof compiles
 Lean/mathlib v4.34.1 without importing the newer project. Its normal-geometry dependency is
 replaced by the separately audited local port described in the variational-geometry guide.
 Weak-star compactness and the bridge to the existing convex graph are local extensions.
+
+[Graph regressions](../OptimizationDynamicsTest/ClarkeGraph.lean) construct coordinate
+evaluations on the infinite-dimensional Banach space ℓ¹. They converge weak-star to zero
+while every dual norm is one, so norm convergence to zero is false. Each is an actual
+limiting subgradient of the norm, and the weak-star graph theorem applies to their limit.
+A square-root norm fails local Lipschitz continuity but still satisfies the graph theorem.
+
+The full 1191-line upstream generalized-Jacobian module at the same exact revision was read
+before selecting its scalar graph argument. The local proof strengthens that argument to
+pointwise nets, eventual membership, seminormed spaces, and arbitrary real functions by
+retaining extended-real bounds. Its Rademacher, generalized-Jacobian, Goldstein, matrix,
+and Frobenius dependencies are not imported.

@@ -2,6 +2,16 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.OptimalControl.EllipticGame.isPotential" = "Exact potential for original coercive weak PDE games with shared observation"
+"OptimizationDynamics.OptimalControl.EllipticGame.exists_nash_equilibrium" = "Constructed Nash controls for coercive weak PDE games on closed convex Hilbert sets"
+"OptimizationDynamics.OptimalControl.EllipticGame.isNashEquilibrium_iff_variationalInequality" = "Computed player adjoint VIs characterize actual coercive weak PDE Nash controls"
+"OptimizationDynamics.OptimalControl.EllipticGame.hasFDerivAt_loss_deviate" = "Native unilateral loss derivative through constructed player weak adjoints"
+"OptimizationDynamics.OptimalControl.EllipticGame.exists_state_adjoint_nash" = "Constructed actual weak PDE state and player adjoint Nash system"
+"OptimizationDynamics.OptimalControl.SobolevGame.exists_nash_equilibrium" = "Constructed whole-space H² state-tracking Nash controls from original L² actuators"
+"OptimizationDynamics.OptimalControl.SobolevGame.isNashControl_iff" = "Original Sobolev feasible-pair PDE deviations characterize native Nash equilibrium"
+"OptimizationDynamics.OptimalControl.SobolevGame.hasFDerivAt_loss_deviate" = "Computed native actuator gradient of actual Sobolev PDE unilateral losses"
+"OptimizationDynamics.OptimalControl.SobolevGame.isNashControl_iff_variationalInequality" = "Computed player control VIs characterize original Sobolev feasible-pair Nash optimality"
+"OptimizationDynamics.OptimalControl.SobolevGame.exists_state_nash" = "Constructed actual native H² PDE state and original feasible-pair Nash controls"
 "OptimizationDynamics.Lions.lipschitz_law" = "Original native L² law map is one-Lipschitz into the existing W2 metric"
 "OptimizationDynamics.Lions.law_identityVariable" = "Constructed canonical native L² realization of every original real P2 probability"
 "OptimizationDynamics.Lions.hasLionsDerivativeAt_mean" = "Computed coherent Lions derivative of the original real probability mean"

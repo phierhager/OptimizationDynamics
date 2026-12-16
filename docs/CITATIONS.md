@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 685 literature results, 2 tagged-original candidates, 450 folklore facts.
+Summary: 685 literature results, 2 tagged-original candidates, 468 folklore facts.
 
 ## Results from the literature
 
@@ -909,9 +909,27 @@ Novelty and theorem authorship require separate review in the [result registry](
 | `OptimizationDynamics.OptimalControl.Elliptic.hasFDerivAt_reducedObjective` | A machine-checked reduced derivative obtained from the constructed state and weak adjoint, rather than from an assumed differentiability certificate. |
 | `OptimizationDynamics.OptimalControl.Elliptic.hasFDerivAt_state` | State differentiation follows from the actual affine solution operator. |
 | `OptimizationDynamics.OptimalControl.Elliptic.isMinOn_reducedObjective_iff` | The state–adjoint variational inequality is necessary and sufficient for a global optimum on a convex admissible control set. |
+| `OptimizationDynamics.OptimalControl.EllipticGame.adjointState_spec` | Each actual adjoint solves the transposed original weak form. Symmetry of the state form is not assumed. |
+| `OptimizationDynamics.OptimalControl.EllipticGame.exists_nash_equilibrium` | Original coercive weak PDE data construct a Nash equilibrium on nonempty closed convex real Hilbert control sets. The common observation and a common positive regularization give an attained potential minimum; no compactness, finite dimension, small interaction, state or equilibrium witness is assumed. |
+| `OptimizationDynamics.OptimalControl.EllipticGame.exists_state_adjoint_nash` | Original bounded coercive data construct a joint control, state and player-adjoint system satisfying the original weak equations, every player VI and actual Nash optimality against all admissible unilateral controls. |
+| `OptimizationDynamics.OptimalControl.EllipticGame.hasFDerivAt_loss_deviate` | The native Fréchet derivative of each unilateral loss is computed from the original control operator, the constructed adjoint and the control penalty. |
+| `OptimizationDynamics.OptimalControl.EllipticGame.isNashEquilibrium_iff_variationalInequality` | For convex control sets and nonnegative regularization, actual Nash optimality is equivalent to all computed player adjoint variational inequalities. |
+| `OptimizationDynamics.OptimalControl.EllipticGame.isPotential` | Each unilateral loss change equals the change of the actual weak-state potential. No convexity or positivity of the regularization is needed here. |
+| `OptimizationDynamics.OptimalControl.EllipticGame.loss_deviate` | The unilateral loss is exactly the existing elliptic reduced functional, with the fixed other-player load, rather than an assumed derivative model. |
+| `OptimizationDynamics.OptimalControl.EllipticGame.state_deviate` | An actual unilateral control deviation has exactly the single-controller weak state with the other controls included in its original forcing. |
+| `OptimizationDynamics.OptimalControl.EllipticGame.state_spec` | The original state equation holds for every test vector. |
 | `OptimizationDynamics.OptimalControl.Sobolev.existsUnique_optimal_control` | Original L² forcing, actuator, target and positive regularization construct a unique optimal control and its actual H² state on every nonempty closed convex admissible subset of the real Hilbert control space. |
 | `OptimizationDynamics.OptimalControl.Sobolev.hasFDerivAt_reducedObjective` | The scalar reduced derivative is computed from the original Sobolev cost and the actual physical state, using the existing real Hilbert adjoint. |
 | `OptimizationDynamics.OptimalControl.Sobolev.isOptimalControl_iff_variationalInequality` | The computed variational inequality is necessary and sufficient for an original feasible-pair global optimum on a convex control set. |
+| `OptimizationDynamics.OptimalControl.SobolevGame.exists_nash_equilibrium` | Original L² actuators, forcing and targets construct a Nash equilibrium of the actual H² state-tracking game on nonempty closed convex real Hilbert control sets. Neither finite-dimensional controls nor compactness is assumed. |
+| `OptimizationDynamics.OptimalControl.SobolevGame.exists_state_nash` | Original distributed-control data construct an actual native H² PDE state and an equilibrium satisfying all original unilateral feasible-pair comparisons. |
+| `OptimizationDynamics.OptimalControl.SobolevGame.hasFDerivAt_loss_deviate` | The native Fréchet derivative of the actual Sobolev unilateral loss is the computed real Hilbert adjoint gradient of the original distributed actuator. |
+| `OptimizationDynamics.OptimalControl.SobolevGame.isNashControl_iff` | Actual Nash optimality is equivalent to the original feasible-pair PDE comparison. All competing physical states are included by the proved cost identity. |
+| `OptimizationDynamics.OptimalControl.SobolevGame.isNashControl_iff_variationalInequality` | Original feasible-pair Nash optimality is exactly the computed player control VIs on convex admissible sets for nonnegative regularization. The gradient is in original L² load coordinates; no spatial PDE adjoint is asserted. |
+| `OptimizationDynamics.OptimalControl.SobolevGame.loss_eq` | The original H² state-tracking cost has the computed original L² coordinate. |
+| `OptimizationDynamics.OptimalControl.SobolevGame.objective_of_equation` | Equality of the original cost holds for every feasible physical H² state, not just for the constructed solution. |
+| `OptimizationDynamics.OptimalControl.SobolevGame.state_memSobolev` | Every original control profile has a constructed native H² state. |
+| `OptimizationDynamics.OptimalControl.SobolevGame.state_spec` | The constructed state solves the original elliptic differential equation. |
 | `OptimizationDynamics.OptimalControl.existsUnique_tracking_minimizer` | Positive regularization constructs a unique optimal control on every nonempty closed convex admissible set. No optimal-control witness, compactness, finite dimension, or coercivity of the observation map is assumed. |
 | `OptimizationDynamics.OptimalControl.hasFDerivAt_trackingObjective` | The derivative is computed from the actual observation map and its adjoint. |
 | `OptimizationDynamics.OptimalControl.isMinOn_trackingObjective_iff` | On a convex admissible set, the quadratic tracking minimum is exactly the Stampacchia variational inequality for its computed derivative. |

@@ -5,7 +5,7 @@ This work covers the 64 objectives in sections 20, 23, and 24 of
 its entire transport and measure-optimization scope is included here. An assessed
 missing theorem is **Open**. **Partial** records an actual restricted theorem or
 an explicitly conditional interface; neither means that the full objective is done.
-The audited P2 snapshot has 2 Checked, 39 Partial and 23 Open entries. The Checked
+The audited P2 snapshot has 2 Checked, 40 Partial and 22 Open entries. The Checked
 gluing and optimal-plan entries have their finite standard-Borel and probability/Polish
 cost scopes recorded in their evidence.
 
@@ -722,6 +722,38 @@ common-noise PDE systems remain. No finite-particle/PDE credit is taken. Upstrea
 its separately reviewed integration with its original Poisson parent
 `5b8d28eca5dbf2396834fd529d63548750029220` is recorded below.
 
+## Milestone 28: actual weak and Sobolev PDE Nash games
+
+[The PDE Nash guide](PDE_NASH_GAMES.md) records constructed finite-player
+state–adjoint systems for original bounded coercive weak equations. Separate
+player targets, common observation and common positive regularization give an
+attained exact-potential minimum on original nonempty closed convex Hilbert
+control sets. Controls may be infinite dimensional and the sets unbounded.
+Native unilateral derivatives and the transposed actual weak adjoints give
+necessary and sufficient player VIs for nonnegative regularization.
+
+The concrete whole-space realization retains native complex L² distributed
+loads, the original Laplacian equation `(I-(2π)⁻²Δ)y=f+ΣᵢBᵢuᵢ`, actual H²
+states and physical H² tracking costs. Equality of the original cost for every
+feasible H² state makes native Nash optimality equivalent to comparison with
+all original unilateral feasible state/control pairs. Native actuator gradients
+and their player VIs are computed from the original loads.
+
+Regressions separate a constrained Nash profile from a social optimum, compute
+different player adjoints at one shared state, and refute Nash existence with a
+negative penalty despite coercive state well-posedness. A discontinuous interval
+actuator and nonzero forcing give an actual physical H² Nash state, explicit
+losses, a nonzero active-control derivative and a guarantee against every native
+H² solution of each tested original deviating PDE.
+
+Eighteen public theorems have folklore provenance and permanent registry
+identities; ten headlines are indexed and twenty-five public contracts are
+pinned. Existing mathematical definitions, theorems and pins are retained.
+Entry 24.13 advances Open→Partial: P2 has 2 Checked, 40 Partial, 22 Open.
+General observations, nonpotential coupling, shared/state constraints,
+nonlinear/evolution equations, physical L² tracking, spatial PDE adjoints and
+Nash uniqueness remain. No mathematical originality claim is made.
+
 ## Incorporated upstream foundation
 
 This branch incorporates upstream `5a39225424281a8e1bbfc128fa26a03b661b1469`,
@@ -1128,7 +1160,7 @@ Dependency pins are preserved.
 | General measure optimization and JKO | 23.09–23.16, 23.23 | The original JKO objective is identified with the constructed W2 metric in milestone 8; weak potential-energy semicontinuity and fixed-marginal compactness are proved in milestone 9, convex potential displacement inequalities in milestone 10, and finite-potential domain closure and original-step discrete EVIs on actual anchored W2 in milestone 11, constructed unique original-potential JKO minimizers in milestone 12, actual extended-potential minimizers without growth or input-energy bounds in milestone 13, compact-state minimizers for arbitrary weakly lower-semicontinuous nonnegative extended functionals in milestone 14, and noncompact-state minimizers from weakly compact finite energy sublevels in milestone 15. Establish actual entropy/interaction hypotheses, signed and broader penalty-based coercivity cases, then apply the proved W2 completeness to broader Wasserstein minimizers and continuum limits with discharged energy and slope hypotheses. |
 | Mean-field approximation and learning | 20.15–20.19, 23.21 | Milestone 16 constructs weighted discounted fictitious play, actual potential rates and full-history representative-agent gaps under explicit convex smooth-potential hypotheses. Extend to equal-weight, nonpotential and stochastic learning. Build actual finite-agent and particle laws, concentration/interaction and propagation estimates, then finite-population unilateral-deviation bounds. Representative-agent gaps do not establish propagation of chaos or finite-player approximate Nash guarantees. |
 | Measure differentiation and MFG PDEs | 20.02, 20.04, 20.11, 20.20–20.23 | Milestone 23 constructs actual discrete globally Lipschitz law-dependent dynamics and self-consistent infinite paths, with nonlinear stationary existence and convergence under strict combined sensitivity. Milestone 27 constructs actual real P2 law lifts, coherent mean/second-moment/variance Lions derivatives, native sum/chain rules and actual push-forward directional derivatives with W2 displacement bounds. Extend the scalar calculus to vector/Hilbert states, higher and intrinsic derivatives, then continuous-time SDE/PDE dynamics, weak forward equations, HJB verification and master/common-noise systems. Reuse validated P0/P1 ODE, stochastic-calculus and control progress. |
-| Elliptic realizations and discretized controls | 24.01–24.03, 24.06–24.09, 24.11–24.13, 24.16–24.18 | Milestone 24 constructs native H² states and actual optimal controls for the concrete whole-space operator `I-(2π)⁻²Δ`, with H² tracking. Extend to bounded-domain H¹ spaces, traces, boundary controls, physical L² tracking and concrete PDE adjoints. Milestone 17 proves optimization with trial-space-independent rate and prefactor for the original abstract coercive weak data; discharge concrete finite-element approximation, coordinate-norm and inexact-solve hypotheses. |
+| Elliptic realizations and discretized controls | 24.01–24.03, 24.06–24.09, 24.11–24.13, 24.16–24.18 | Milestones 24 and 28 construct native H² states, optimal controls and finite-player Nash equilibria for the concrete whole-space operator `I-(2π)⁻²Δ`, with H² tracking. Extend to bounded-domain H¹ spaces, traces, boundary controls, physical L² tracking and concrete PDE adjoints. Milestone 17 proves optimization with trial-space-independent rate and prefactor for the original abstract coercive weak data; discharge concrete finite-element approximation, coordinate-norm and inexact-solve hypotheses. |
 | Evolution, constrained and geometric PDE control | 24.04–24.05, 24.10, 24.14–24.15 | Prove parabolic/hyperbolic state well-posedness and adjoints, multiplier existence for state constraints, and differentiability/existence for shape and topology designs. |
 | Diffusions, free energies, bridges and sampling | 23.12, 23.17–23.22 | Construct the stochastic/PDE dynamics and reference measures; prove entropy lower semicontinuity, invariant-law identities, weak diffusion identification, bias and nonasymptotic sampling bounds, and Schrödinger optimization. |
 

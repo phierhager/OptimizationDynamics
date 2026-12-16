@@ -488,9 +488,11 @@ public import OptimizationDynamics.Operator.StrongSmoothInterpolation
 public import OptimizationDynamics.Operator.Yosida
 public import OptimizationDynamics.OptimalControl.Elliptic
 public import OptimizationDynamics.OptimalControl.Elliptic.Galerkin
+public import OptimizationDynamics.OptimalControl.EllipticGame
 public import OptimizationDynamics.OptimalControl.FiniteHorizon
 public import OptimizationDynamics.OptimalControl.LinearQuadratic
 public import OptimizationDynamics.OptimalControl.Sobolev
+public import OptimizationDynamics.OptimalControl.SobolevGame
 public import OptimizationDynamics.Oracle.ApproxMin
 public import OptimizationDynamics.Oracle.LinearSpan
 public import OptimizationDynamics.PDE.Elliptic.Bessel

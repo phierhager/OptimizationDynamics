@@ -167,3 +167,439 @@ info: @OptimizationDynamics.FiniteProbability.markovChain_irreducible_self_norma
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.FiniteProbability.markovChain_irreducible_self_normalized
+
+/--
+info: @OptimizationDynamics.OptimalControl.EllipticGame.isPotential : ∀ {I : Type u_1} [inst : Fintype I]
+  [inst_1 : DecidableEq I] {U : I → Type u_2} {H : Type u_3} [inst_2 : (i : I) → NormedAddCommGroup (U i)]
+  [inst_3 : (i : I) → InnerProductSpace ℝ (U i)] [inst_4 : NormedAddCommGroup H] [inst_5 : InnerProductSpace ℝ H]
+  {V : Type u_4} [inst_6 : NormedAddCommGroup V] [inst_7 : InnerProductSpace ℝ V] [inst_8 : CompleteSpace V]
+  (a : V →L[ℝ] V →L[ℝ] ℝ) (ha : IsCoercive a) (B : (i : I) → U i →L[ℝ] StrongDual ℝ V) (f : StrongDual ℝ V)
+  (C : V →L[ℝ] H) (z : I → H) (α : ℝ) (K : (i : I) → Set (U i)),
+  (OptimizationDynamics.OptimalControl.EllipticGame.game a ha B f C z α K).IsPotential
+    (OptimizationDynamics.OptimalControl.EllipticGame.potential a ha B f C z α)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.EllipticGame.isPotential
+
+/--
+info: @OptimizationDynamics.OptimalControl.EllipticGame.exists_nash_equilibrium : ∀ {I : Type u_1} [inst : Fintype I]
+  [inst_1 : DecidableEq I] {U : I → Type u_2} {H : Type u_3} [inst_2 : (i : I) → NormedAddCommGroup (U i)]
+  [inst_3 : (i : I) → InnerProductSpace ℝ (U i)] [∀ (i : I), CompleteSpace (U i)] [inst_5 : NormedAddCommGroup H]
+  [inst_6 : InnerProductSpace ℝ H] [CompleteSpace H] {V : Type u_4} [inst_8 : NormedAddCommGroup V]
+  [inst_9 : InnerProductSpace ℝ V] [inst_10 : CompleteSpace V] (a : V →L[ℝ] V →L[ℝ] ℝ) (ha : IsCoercive a)
+  (B : (i : I) → U i →L[ℝ] StrongDual ℝ V) (f : StrongDual ℝ V) (C : V →L[ℝ] H) (z : I → H) (α : ℝ)
+  (K : (i : I) → Set (U i)),
+  (∀ (i : I), Convex ℝ (K i)) →
+    (∀ (i : I), IsClosed (K i)) →
+      (∀ (i : I), (K i).Nonempty) →
+        0 < α → ∃ u, (OptimizationDynamics.OptimalControl.EllipticGame.game a ha B f C z α K).IsNashEquilibrium u
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.EllipticGame.exists_nash_equilibrium
+
+/--
+info: @OptimizationDynamics.OptimalControl.EllipticGame.state_deviate : ∀ {I : Type u_1} [inst : Fintype I]
+  [inst_1 : DecidableEq I] {U : I → Type u_2} [inst_2 : (i : I) → NormedAddCommGroup (U i)]
+  [inst_3 : (i : I) → InnerProductSpace ℝ (U i)] {V : Type u_3} [inst_4 : NormedAddCommGroup V]
+  [inst_5 : InnerProductSpace ℝ V] [inst_6 : CompleteSpace V] (a : V →L[ℝ] V →L[ℝ] ℝ) (ha : IsCoercive a)
+  (B : (i : I) → U i →L[ℝ] StrongDual ℝ V) (f : StrongDual ℝ V) (u : (i : I) → U i) (i : I) (v : U i),
+  OptimizationDynamics.OptimalControl.EllipticGame.state a ha B f (OptimizationDynamics.Game.deviate u i v) =
+    OptimizationDynamics.OptimalControl.Elliptic.state a ha (B i)
+      (OptimizationDynamics.OptimalControl.EllipticGame.otherForcing B f u i) v
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.EllipticGame.state_deviate
+
+/--
+info: @OptimizationDynamics.OptimalControl.EllipticGame.loss_deviate : ∀ {I : Type u_1} [inst : Fintype I]
+  [inst_1 : DecidableEq I] {U : I → Type u_2} {H : Type u_3} [inst_2 : (i : I) → NormedAddCommGroup (U i)]
+  [inst_3 : (i : I) → InnerProductSpace ℝ (U i)] [inst_4 : NormedAddCommGroup H] [inst_5 : InnerProductSpace ℝ H]
+  {V : Type u_4} [inst_6 : NormedAddCommGroup V] [inst_7 : InnerProductSpace ℝ V] [inst_8 : CompleteSpace V]
+  (a : V →L[ℝ] V →L[ℝ] ℝ) (ha : IsCoercive a) (B : (i : I) → U i →L[ℝ] StrongDual ℝ V) (f : StrongDual ℝ V)
+  (C : V →L[ℝ] H) (z : I → H) (α : ℝ) (K : (i : I) → Set (U i)) (u : (i : I) → U i) (i : I) (v : U i),
+  (OptimizationDynamics.OptimalControl.EllipticGame.game a ha B f C z α K).loss i
+      (OptimizationDynamics.Game.deviate u i v) =
+    OptimizationDynamics.OptimalControl.Elliptic.reducedObjective a ha (B i)
+      (OptimizationDynamics.OptimalControl.EllipticGame.otherForcing B f u i) C (z i) α v
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.EllipticGame.loss_deviate
+
+/--
+info: @OptimizationDynamics.OptimalControl.EllipticGame.isNashEquilibrium_iff_variationalInequality : ∀ {I : Type u_1}
+  [inst : Fintype I] [inst_1 : DecidableEq I] {U : I → Type u_2} {H : Type u_3}
+  [inst_2 : (i : I) → NormedAddCommGroup (U i)] [inst_3 : (i : I) → InnerProductSpace ℝ (U i)]
+  [∀ (i : I), CompleteSpace (U i)] [inst_5 : NormedAddCommGroup H] [inst_6 : InnerProductSpace ℝ H] [CompleteSpace H]
+  {V : Type u_4} [inst_8 : NormedAddCommGroup V] [inst_9 : InnerProductSpace ℝ V] [inst_10 : CompleteSpace V]
+  (a : V →L[ℝ] V →L[ℝ] ℝ) (ha : IsCoercive a) (B : (i : I) → U i →L[ℝ] StrongDual ℝ V) (f : StrongDual ℝ V)
+  (C : V →L[ℝ] H) (z : I → H) (α : ℝ) (K : (i : I) → Set (U i)),
+  (∀ (i : I), Convex ℝ (K i)) →
+    0 ≤ α →
+      ∀ (u : (i : I) → U i),
+        (OptimizationDynamics.OptimalControl.EllipticGame.game a ha B f C z α K).IsNashEquilibrium u ↔
+          (∀ (i : I), u i ∈ K i) ∧
+            ∀ (i : I),
+              ∀ v ∈ K i,
+                0 ≤
+                  ((B i) (v - u i)) (OptimizationDynamics.OptimalControl.EllipticGame.adjointState a ha B f C z u i) +
+                    α * inner ℝ (u i) (v - u i)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.EllipticGame.isNashEquilibrium_iff_variationalInequality
+
+/--
+info: @OptimizationDynamics.OptimalControl.EllipticGame.state_spec : ∀ {I : Type u_1} [inst : Fintype I] {U : I → Type u_2}
+  [inst_1 : (i : I) → NormedAddCommGroup (U i)] [inst_2 : (i : I) → InnerProductSpace ℝ (U i)] {V : Type u_3}
+  [inst_3 : NormedAddCommGroup V] [inst_4 : InnerProductSpace ℝ V] [inst_5 : CompleteSpace V] (a : V →L[ℝ] V →L[ℝ] ℝ)
+  (ha : IsCoercive a) (B : (i : I) → U i →L[ℝ] StrongDual ℝ V) (f : StrongDual ℝ V) (u : (i : I) → U i) (v : V),
+  (a (OptimizationDynamics.OptimalControl.EllipticGame.state a ha B f u)) v =
+    (OptimizationDynamics.OptimalControl.EllipticGame.load B u + f) v
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.EllipticGame.state_spec
+
+/--
+info: @OptimizationDynamics.OptimalControl.EllipticGame.adjointState_spec : ∀ {I : Type u_1} [inst : Fintype I]
+  {U : I → Type u_2} {H : Type u_3} [inst_1 : (i : I) → NormedAddCommGroup (U i)]
+  [inst_2 : (i : I) → InnerProductSpace ℝ (U i)] [inst_3 : NormedAddCommGroup H] [inst_4 : InnerProductSpace ℝ H]
+  {V : Type u_4} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V] [inst_7 : CompleteSpace V]
+  (a : V →L[ℝ] V →L[ℝ] ℝ) (ha : IsCoercive a) (B : (i : I) → U i →L[ℝ] StrongDual ℝ V) (f : StrongDual ℝ V)
+  (C : V →L[ℝ] H) (z : I → H) (u : (i : I) → U i) (i : I) (v : V),
+  (a v) (OptimizationDynamics.OptimalControl.EllipticGame.adjointState a ha B f C z u i) =
+    inner ℝ (C (OptimizationDynamics.OptimalControl.EllipticGame.state a ha B f u) - z i) (C v)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.EllipticGame.adjointState_spec
+
+/--
+info: @OptimizationDynamics.OptimalControl.EllipticGame.hasFDerivAt_loss_deviate : ∀ {I : Type u_1} [inst : Fintype I]
+  [inst_1 : DecidableEq I] {U : I → Type u_2} {H : Type u_3} [inst_2 : (i : I) → NormedAddCommGroup (U i)]
+  [inst_3 : (i : I) → InnerProductSpace ℝ (U i)] [∀ (i : I), CompleteSpace (U i)] [inst_5 : NormedAddCommGroup H]
+  [inst_6 : InnerProductSpace ℝ H] [CompleteSpace H] {V : Type u_4} [inst_8 : NormedAddCommGroup V]
+  [inst_9 : InnerProductSpace ℝ V] [inst_10 : CompleteSpace V] (a : V →L[ℝ] V →L[ℝ] ℝ) (ha : IsCoercive a)
+  (B : (i : I) → U i →L[ℝ] StrongDual ℝ V) (f : StrongDual ℝ V) (C : V →L[ℝ] H) (z : I → H) (α : ℝ)
+  (K : (i : I) → Set (U i)) (u : (i : I) → U i) (i : I),
+  HasFDerivAt
+    (fun v ↦
+      (OptimizationDynamics.OptimalControl.EllipticGame.game a ha B f C z α K).loss i
+        (OptimizationDynamics.Game.deviate u i v))
+    ((B i).flip (OptimizationDynamics.OptimalControl.EllipticGame.adjointState a ha B f C z u i) +
+      α • (innerSL ℝ) (u i))
+    (u i)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.EllipticGame.hasFDerivAt_loss_deviate
+
+/--
+info: @OptimizationDynamics.OptimalControl.EllipticGame.exists_state_adjoint_nash : ∀ {I : Type u_1} [inst : Fintype I]
+  [inst_1 : DecidableEq I] {U : I → Type u_2} {H : Type u_3} [inst_2 : (i : I) → NormedAddCommGroup (U i)]
+  [inst_3 : (i : I) → InnerProductSpace ℝ (U i)] [∀ (i : I), CompleteSpace (U i)] [inst_5 : NormedAddCommGroup H]
+  [inst_6 : InnerProductSpace ℝ H] [CompleteSpace H] {V : Type u_4} [inst_8 : NormedAddCommGroup V]
+  [inst_9 : InnerProductSpace ℝ V] [inst_10 : CompleteSpace V] (a : V →L[ℝ] V →L[ℝ] ℝ) (ha : IsCoercive a)
+  (B : (i : I) → U i →L[ℝ] StrongDual ℝ V) (f : StrongDual ℝ V) (C : V →L[ℝ] H) (z : I → H) (α : ℝ)
+  (K : (i : I) → Set (U i)),
+  (∀ (i : I), Convex ℝ (K i)) →
+    (∀ (i : I), IsClosed (K i)) →
+      (∀ (i : I), (K i).Nonempty) →
+        0 < α →
+          ∃ u y p,
+            (OptimizationDynamics.OptimalControl.EllipticGame.game a ha B f C z α K).IsNashEquilibrium u ∧
+              (∀ (v : V), (a y) v = (OptimizationDynamics.OptimalControl.EllipticGame.load B u + f) v) ∧
+                (∀ (i : I) (v : V), (a v) (p i) = inner ℝ (C y - z i) (C v)) ∧
+                  ∀ (i : I), ∀ v ∈ K i, 0 ≤ ((B i) (v - u i)) (p i) + α * inner ℝ (u i) (v - u i)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.EllipticGame.exists_state_adjoint_nash
+
+/--
+info: @OptimizationDynamics.OptimalControl.SobolevGame.state_memSobolev : ∀ {I : Type u_1} {E : Type u_2} [inst : Fintype I]
+  {U : I → Type u_3} [inst_1 : (i : I) → NormedAddCommGroup (U i)] [inst_2 : (i : I) → InnerProductSpace ℝ (U i)]
+  [inst_3 : NormedAddCommGroup E] [inst_4 : InnerProductSpace ℝ E] [inst_5 : FiniteDimensional ℝ E]
+  [inst_6 : MeasurableSpace E] [inst_7 : BorelSpace E]
+  (B : (i : I) → U i →L[ℝ] ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume))
+  (f : ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) (u : (i : I) → U i),
+  TemperedDistribution.MemSobolev 2 2 (OptimizationDynamics.OptimalControl.SobolevGame.state B f u)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.SobolevGame.state_memSobolev
+
+/--
+info: @OptimizationDynamics.OptimalControl.SobolevGame.state_spec : ∀ {I : Type u_1} {E : Type u_2} [inst : Fintype I]
+  {U : I → Type u_3} [inst_1 : (i : I) → NormedAddCommGroup (U i)] [inst_2 : (i : I) → InnerProductSpace ℝ (U i)]
+  [inst_3 : NormedAddCommGroup E] [inst_4 : InnerProductSpace ℝ E] [inst_5 : FiniteDimensional ℝ E]
+  [inst_6 : MeasurableSpace E] [inst_7 : BorelSpace E]
+  (B : (i : I) → U i →L[ℝ] ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume))
+  (f : ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) (u : (i : I) → U i),
+  OptimizationDynamics.PDE.Elliptic.Bessel.ellipticOperator
+      (OptimizationDynamics.OptimalControl.SobolevGame.state B f u) =
+    MeasureTheory.Lp.toTemperedDistribution (OptimizationDynamics.OptimalControl.SobolevGame.load B f u)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.SobolevGame.state_spec
+
+/--
+info: @OptimizationDynamics.OptimalControl.SobolevGame.loss_eq : ∀ {I : Type u_1} {E : Type u_2} [inst : Fintype I]
+  {U : I → Type u_3} [inst_1 : (i : I) → NormedAddCommGroup (U i)] [inst_2 : (i : I) → InnerProductSpace ℝ (U i)]
+  [inst_3 : NormedAddCommGroup E] [inst_4 : InnerProductSpace ℝ E] [inst_5 : FiniteDimensional ℝ E]
+  [inst_6 : MeasurableSpace E] [inst_7 : BorelSpace E]
+  (B : (i : I) → U i →L[ℝ] ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume))
+  (f : ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) (z : I → ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) (α : ℝ)
+  (K : (i : I) → Set (U i)) (u : (i : I) → U i) (i : I),
+  (OptimizationDynamics.OptimalControl.SobolevGame.game B f z α K).loss i u =
+    1 / 2 * ‖OptimizationDynamics.OptimalControl.SobolevGame.load B f u - z i‖ ^ 2 + α / 2 * ‖u i‖ ^ 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.SobolevGame.loss_eq
+
+/--
+info: @OptimizationDynamics.OptimalControl.SobolevGame.objective_of_equation : ∀ {I : Type u_1} {E : Type u_2}
+  [inst : Fintype I] {U : I → Type u_3} [inst_1 : (i : I) → NormedAddCommGroup (U i)]
+  [inst_2 : (i : I) → InnerProductSpace ℝ (U i)] [inst_3 : NormedAddCommGroup E] [inst_4 : InnerProductSpace ℝ E]
+  [inst_5 : FiniteDimensional ℝ E] [inst_6 : MeasurableSpace E] [inst_7 : BorelSpace E]
+  (B : (i : I) → U i →L[ℝ] ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume))
+  (f : ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) (z : I → ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) (α : ℝ)
+  (K : (i : I) → Set (U i)) (u : (i : I) → U i) (i : I) (y : TemperedDistribution E ℂ)
+  (hy : TemperedDistribution.MemSobolev 2 2 y),
+  OptimizationDynamics.PDE.Elliptic.Bessel.ellipticOperator y =
+      MeasureTheory.Lp.toTemperedDistribution (OptimizationDynamics.OptimalControl.SobolevGame.load B f u) →
+    OptimizationDynamics.OptimalControl.Sobolev.objective (z i) α (u i) y hy =
+      (OptimizationDynamics.OptimalControl.SobolevGame.game B f z α K).loss i u
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.SobolevGame.objective_of_equation
+
+/--
+info: @OptimizationDynamics.OptimalControl.SobolevGame.exists_nash_equilibrium : ∀ {I : Type u_1} {E : Type u_2}
+  [inst : Fintype I] [inst_1 : DecidableEq I] {U : I → Type u_3} [inst_2 : (i : I) → NormedAddCommGroup (U i)]
+  [inst_3 : (i : I) → InnerProductSpace ℝ (U i)] [∀ (i : I), CompleteSpace (U i)] [inst_5 : NormedAddCommGroup E]
+  [inst_6 : InnerProductSpace ℝ E] [inst_7 : FiniteDimensional ℝ E] [inst_8 : MeasurableSpace E] [inst_9 : BorelSpace E]
+  (B : (i : I) → U i →L[ℝ] ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume))
+  (f : ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) (z : I → ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) (α : ℝ)
+  (K : (i : I) → Set (U i)),
+  (∀ (i : I), Convex ℝ (K i)) →
+    (∀ (i : I), IsClosed (K i)) →
+      (∀ (i : I), (K i).Nonempty) →
+        0 < α → ∃ u, (OptimizationDynamics.OptimalControl.SobolevGame.game B f z α K).IsNashEquilibrium u
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.SobolevGame.exists_nash_equilibrium
+
+/--
+info: @OptimizationDynamics.OptimalControl.SobolevGame.isNashControl_iff : ∀ {I : Type u_1} {E : Type u_2} [inst : Fintype I]
+  [inst_1 : DecidableEq I] {U : I → Type u_3} [inst_2 : (i : I) → NormedAddCommGroup (U i)]
+  [inst_3 : (i : I) → InnerProductSpace ℝ (U i)] [inst_4 : NormedAddCommGroup E] [inst_5 : InnerProductSpace ℝ E]
+  [inst_6 : FiniteDimensional ℝ E] [inst_7 : MeasurableSpace E] [inst_8 : BorelSpace E]
+  (B : (i : I) → U i →L[ℝ] ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume))
+  (f : ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) (z : I → ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) (α : ℝ)
+  (K : (i : I) → Set (U i)) (u : (i : I) → U i),
+  OptimizationDynamics.OptimalControl.SobolevGame.IsNashControl B f z α K u ↔
+    (OptimizationDynamics.OptimalControl.SobolevGame.game B f z α K).IsNashEquilibrium u
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.SobolevGame.isNashControl_iff
+
+/--
+info: @OptimizationDynamics.OptimalControl.SobolevGame.hasFDerivAt_loss_deviate : ∀ {I : Type u_1} {E : Type u_2}
+  [inst : Fintype I] [inst_1 : DecidableEq I] {U : I → Type u_3} [inst_2 : (i : I) → NormedAddCommGroup (U i)]
+  [inst_3 : (i : I) → InnerProductSpace ℝ (U i)] [inst_4 : ∀ (i : I), CompleteSpace (U i)]
+  [inst_5 : NormedAddCommGroup E] [inst_6 : InnerProductSpace ℝ E] [inst_7 : FiniteDimensional ℝ E]
+  [inst_8 : MeasurableSpace E] [inst_9 : BorelSpace E]
+  (B : (i : I) → U i →L[ℝ] ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume))
+  (f : ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) (z : I → ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) (α : ℝ)
+  (K : (i : I) → Set (U i)) (u : (i : I) → U i) (i : I),
+  HasFDerivAt
+    (fun v ↦
+      (OptimizationDynamics.OptimalControl.SobolevGame.game B f z α K).loss i (OptimizationDynamics.Game.deviate u i v))
+    ((innerSL ℝ)
+      ((ContinuousLinearMap.adjoint (B i)) (OptimizationDynamics.OptimalControl.SobolevGame.load B f u - z i) +
+        α • u i))
+    (u i)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.SobolevGame.hasFDerivAt_loss_deviate
+
+/--
+info: @OptimizationDynamics.OptimalControl.SobolevGame.isNashControl_iff_variationalInequality : ∀ {I : Type u_1}
+  {E : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] {U : I → Type u_3}
+  [inst_2 : (i : I) → NormedAddCommGroup (U i)] [inst_3 : (i : I) → InnerProductSpace ℝ (U i)]
+  [inst_4 : ∀ (i : I), CompleteSpace (U i)] [inst_5 : NormedAddCommGroup E] [inst_6 : InnerProductSpace ℝ E]
+  [inst_7 : FiniteDimensional ℝ E] [inst_8 : MeasurableSpace E] [inst_9 : BorelSpace E]
+  (B : (i : I) → U i →L[ℝ] ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume))
+  (f : ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) (z : I → ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) (α : ℝ)
+  (K : (i : I) → Set (U i)),
+  (∀ (i : I), Convex ℝ (K i)) →
+    0 ≤ α →
+      ∀ (u : (i : I) → U i),
+        OptimizationDynamics.OptimalControl.SobolevGame.IsNashControl B f z α K u ↔
+          (∀ (i : I), u i ∈ K i) ∧
+            ∀ (i : I),
+              ∀ v ∈ K i,
+                0 ≤
+                  inner ℝ
+                    ((ContinuousLinearMap.adjoint (B i))
+                        (OptimizationDynamics.OptimalControl.SobolevGame.load B f u - z i) +
+                      α • u i)
+                    (v - u i)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.SobolevGame.isNashControl_iff_variationalInequality
+
+/--
+info: @OptimizationDynamics.OptimalControl.SobolevGame.exists_state_nash : ∀ {I : Type u_1} {E : Type u_2} [inst : Fintype I]
+  [inst_1 : DecidableEq I] {U : I → Type u_3} [inst_2 : (i : I) → NormedAddCommGroup (U i)]
+  [inst_3 : (i : I) → InnerProductSpace ℝ (U i)] [∀ (i : I), CompleteSpace (U i)] [inst_5 : NormedAddCommGroup E]
+  [inst_6 : InnerProductSpace ℝ E] [inst_7 : FiniteDimensional ℝ E] [inst_8 : MeasurableSpace E] [inst_9 : BorelSpace E]
+  (B : (i : I) → U i →L[ℝ] ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume))
+  (f : ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) (z : I → ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) (α : ℝ)
+  (K : (i : I) → Set (U i)),
+  (∀ (i : I), Convex ℝ (K i)) →
+    (∀ (i : I), IsClosed (K i)) →
+      (∀ (i : I), (K i).Nonempty) →
+        0 < α →
+          ∃ u y,
+            TemperedDistribution.MemSobolev 2 2 y ∧
+              OptimizationDynamics.PDE.Elliptic.Bessel.ellipticOperator y =
+                  MeasureTheory.Lp.toTemperedDistribution (OptimizationDynamics.OptimalControl.SobolevGame.load B f u) ∧
+                OptimizationDynamics.OptimalControl.SobolevGame.IsNashControl B f z α K u
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.SobolevGame.exists_state_nash
+
+/--
+info: @OptimizationDynamics.OptimalControl.EllipticGame.state : {I : Type u_1} →
+  [Fintype I] →
+    {U : I → Type u_2} →
+      [inst : (i : I) → NormedAddCommGroup (U i)] →
+        [inst_1 : (i : I) → InnerProductSpace ℝ (U i)] →
+          {V : Type u_3} →
+            [inst_2 : NormedAddCommGroup V] →
+              [inst_3 : InnerProductSpace ℝ V] →
+                [CompleteSpace V] →
+                  (a : V →L[ℝ] V →L[ℝ] ℝ) →
+                    IsCoercive a → ((i : I) → U i →L[ℝ] StrongDual ℝ V) → StrongDual ℝ V → ((i : I) → U i) → V
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.EllipticGame.state
+
+/--
+info: @OptimizationDynamics.OptimalControl.EllipticGame.adjointState : {I : Type u_1} →
+  [Fintype I] →
+    {U : I → Type u_2} →
+      {H : Type u_3} →
+        [inst : (i : I) → NormedAddCommGroup (U i)] →
+          [inst_1 : (i : I) → InnerProductSpace ℝ (U i)] →
+            [inst_2 : NormedAddCommGroup H] →
+              [inst_3 : InnerProductSpace ℝ H] →
+                {V : Type u_4} →
+                  [inst_4 : NormedAddCommGroup V] →
+                    [inst_5 : InnerProductSpace ℝ V] →
+                      [CompleteSpace V] →
+                        (a : V →L[ℝ] V →L[ℝ] ℝ) →
+                          IsCoercive a →
+                            ((i : I) → U i →L[ℝ] StrongDual ℝ V) →
+                              StrongDual ℝ V → (V →L[ℝ] H) → (I → H) → ((i : I) → U i) → I → V
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.EllipticGame.adjointState
+
+/--
+info: @OptimizationDynamics.OptimalControl.EllipticGame.game : {I : Type u_1} →
+  [Fintype I] →
+    {U : I → Type u_2} →
+      {H : Type u_3} →
+        [inst : (i : I) → NormedAddCommGroup (U i)] →
+          [inst_1 : (i : I) → InnerProductSpace ℝ (U i)] →
+            [inst_2 : NormedAddCommGroup H] →
+              [inst_3 : InnerProductSpace ℝ H] →
+                {V : Type u_4} →
+                  [inst_4 : NormedAddCommGroup V] →
+                    [inst_5 : InnerProductSpace ℝ V] →
+                      [CompleteSpace V] →
+                        (a : V →L[ℝ] V →L[ℝ] ℝ) →
+                          IsCoercive a →
+                            ((i : I) → U i →L[ℝ] StrongDual ℝ V) →
+                              StrongDual ℝ V →
+                                (V →L[ℝ] H) → (I → H) → ℝ → ((i : I) → Set (U i)) → OptimizationDynamics.Game I U
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.EllipticGame.game
+
+/--
+info: @OptimizationDynamics.OptimalControl.EllipticGame.potential : {I : Type u_1} →
+  [Fintype I] →
+    {U : I → Type u_2} →
+      {H : Type u_3} →
+        [inst : (i : I) → NormedAddCommGroup (U i)] →
+          [inst_1 : (i : I) → InnerProductSpace ℝ (U i)] →
+            [inst_2 : NormedAddCommGroup H] →
+              [inst_3 : InnerProductSpace ℝ H] →
+                {V : Type u_4} →
+                  [inst_4 : NormedAddCommGroup V] →
+                    [inst_5 : InnerProductSpace ℝ V] →
+                      [CompleteSpace V] →
+                        (a : V →L[ℝ] V →L[ℝ] ℝ) →
+                          IsCoercive a →
+                            ((i : I) → U i →L[ℝ] StrongDual ℝ V) →
+                              StrongDual ℝ V → (V →L[ℝ] H) → (I → H) → ℝ → ((i : I) → U i) → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.EllipticGame.potential
+
+/--
+info: @OptimizationDynamics.OptimalControl.SobolevGame.state : {I : Type u_1} →
+  {E : Type u_2} →
+    [Fintype I] →
+      {U : I → Type u_3} →
+        [inst : (i : I) → NormedAddCommGroup (U i)] →
+          [inst_1 : (i : I) → InnerProductSpace ℝ (U i)] →
+            [inst_2 : NormedAddCommGroup E] →
+              [inst_3 : InnerProductSpace ℝ E] →
+                [inst_4 : FiniteDimensional ℝ E] →
+                  [inst_5 : MeasurableSpace E] →
+                    [inst_6 : BorelSpace E] →
+                      ((i : I) → U i →L[ℝ] ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) →
+                        ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume) → ((i : I) → U i) → TemperedDistribution E ℂ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.SobolevGame.state
+
+/--
+info: @OptimizationDynamics.OptimalControl.SobolevGame.game : {I : Type u_1} →
+  {E : Type u_2} →
+    [Fintype I] →
+      {U : I → Type u_3} →
+        [inst : (i : I) → NormedAddCommGroup (U i)] →
+          [inst_1 : (i : I) → InnerProductSpace ℝ (U i)] →
+            [inst_2 : NormedAddCommGroup E] →
+              [inst_3 : InnerProductSpace ℝ E] →
+                [inst_4 : FiniteDimensional ℝ E] →
+                  [inst_5 : MeasurableSpace E] →
+                    [inst_6 : BorelSpace E] →
+                      ((i : I) → U i →L[ℝ] ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) →
+                        ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume) →
+                          (I → ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) →
+                            ℝ → ((i : I) → Set (U i)) → OptimizationDynamics.Game I U
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.SobolevGame.game
+
+/--
+info: @OptimizationDynamics.OptimalControl.SobolevGame.IsNashControl : {I : Type u_1} →
+  {E : Type u_2} →
+    [Fintype I] →
+      [DecidableEq I] →
+        {U : I → Type u_3} →
+          [inst : (i : I) → NormedAddCommGroup (U i)] →
+            [inst_1 : (i : I) → InnerProductSpace ℝ (U i)] →
+              [inst_2 : NormedAddCommGroup E] →
+                [inst_3 : InnerProductSpace ℝ E] →
+                  [inst_4 : FiniteDimensional ℝ E] →
+                    [inst_5 : MeasurableSpace E] →
+                      [inst_6 : BorelSpace E] →
+                        ((i : I) → U i →L[ℝ] ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) →
+                          ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume) →
+                            (I → ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) →
+                              ℝ → ((i : I) → Set (U i)) → ((i : I) → U i) → Prop
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.SobolevGame.IsNashControl

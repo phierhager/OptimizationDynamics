@@ -74,6 +74,17 @@ The original transition, occupancy, MDP, policy, equilibrium and VI definitions
 are unchanged. Population-dependent dynamics and general measure/PDE potential
 and planning results remain open; the ledger retains Partial status.
 
+## Incorporated upstream foundation
+
+This branch incorporates upstream `5a39225424281a8e1bbfc128fa26a03b661b1469`,
+which constructs measurable-time Carathéodory solutions and Hilbert linear
+adjoints using native absolute-continuity calculus. The [Carathéodory guide](CARATHEODORY.md)
+records the exact integrable Lipschitz hypotheses, interval uniqueness, perturbation
+bounds, provenance and source revision. Its original 22 new statement pins and
+all P2 pins are retained together. The integrated branch runs the complete gates
+before the merge commit. This supplies reusable evolution foundations; controlled
+SDEs, McKean–Vlasov dynamics and general parabolic PDE control remain open.
+
 ## Existing P2 foundations, without inflated coverage
 
 - Finite discounted MFGs already construct occupancies, consistent equilibria,

@@ -1068,3 +1068,26 @@ positive-time guard, and distinct negative-time extensions of the same forward
 solution. The uniqueness statement for the forward predicate is restricted to
 the nonnegative axis. No new source port, dependency or toolchain change is made
 in this integration; the cited ODE and PL constructions are the ones already audited.
+
+## Measurable-time Carathéodory existence and adjoints
+
+The [Carathéodory source](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Analysis/ODE/Caratheodory.lean)
+was read in full at the same Apache-2.0 revision (975 lines, blob
+`cc795357180ff71140d38c23775d2f38c403868e`). The adaptation retains its input-only
+field regularity, time-grid proof of composition integrability, Bielecki fixed-point
+construction, forward/backward L¹ Grönwall and perturbation proofs, and Hilbert
+linear-adjoint and duality arguments. No global state-space separability is needed.
+
+The native API audit found generic a.e.-zero-derivative constancy, scalar AC FTC,
+Lipschitz composition, and local Lipschitz compactness already in the pinned
+mathlib. Small local extensions derive Banach primitive AC by scalar norm
+comparison, paired-curve AC, and C¹ composition using those APIs. The source's
+TauCeti imports are therefore replaced without adding a dependency or changing
+the toolchain. Public constructors choose from public proved existence rather
+than exposing private fixed-point bodies.
+
+Uniqueness of real-line extensions is explicitly restricted to the time interval.
+A further theorem gives ordinary unique existence on the standard `C(Icc a b,E)`
+space, and differential-equation uniqueness and actual-path estimates yield
+mutual inverse endpoint maps. The [guide](CARATHEODORY.md) records the hypotheses,
+the constructed outputs, and the remaining local-domain and Peano scope.

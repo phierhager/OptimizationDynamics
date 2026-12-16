@@ -110,3 +110,263 @@ info: @OptimizationDynamics.FiniteMeanFieldGame.exists_social_minimizer_policy :
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.FiniteMeanFieldGame.exists_social_minimizer_policy
+
+/--
+info: @IntervalIntegrable.absolutelyContinuousOnInterval_intervalIntegral_banach : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {f : ℝ → E} {a b c : ℝ},
+  IntervalIntegrable f MeasureTheory.volume a b →
+    c ∈ Set.uIcc a b → AbsolutelyContinuousOnInterval (fun x ↦ ∫ (v : ℝ) in c..x, f v) a b
+-/
+#guard_msgs (whitespace := lax) in
+#check @IntervalIntegrable.absolutelyContinuousOnInterval_intervalIntegral_banach
+
+/--
+info: @ODE.le_mul_exp_integral_of_le_add_integral_mul_l1 : ∀ {u k : ℝ → ℝ} {a b C : ℝ},
+  ContinuousOn u (Set.Icc a b) →
+    MeasureTheory.IntegrableOn k (Set.Icc a b) MeasureTheory.volume →
+      (∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b), 0 ≤ k t) →
+        (∀ t ∈ Set.Icc a b, u t ≤ C + ∫ (s : ℝ) in a..t, k s * u s) →
+          ∀ t ∈ Set.Icc a b, u t ≤ C * Real.exp (∫ (s : ℝ) in a..t, k s)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.le_mul_exp_integral_of_le_add_integral_mul_l1
+
+/--
+info: @ODE.le_mul_exp_integral_of_le_add_integral_mul_l1_right : ∀ {u k : ℝ → ℝ} {a b C : ℝ},
+  ContinuousOn u (Set.Icc a b) →
+    MeasureTheory.IntegrableOn k (Set.Icc a b) MeasureTheory.volume →
+      (∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b), 0 ≤ k t) →
+        (∀ t ∈ Set.Icc a b, u t ≤ C + ∫ (s : ℝ) in t..b, k s * u s) →
+          ∀ t ∈ Set.Icc a b, u t ≤ C * Real.exp (∫ (s : ℝ) in t..b, k s)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.le_mul_exp_integral_of_le_add_integral_mul_l1_right
+
+/--
+info: @ODE.absolutelyContinuousOnInterval_and_ae_hasDerivAt_iff_eq_add_intervalIntegral : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [CompleteSpace E] {x g : ℝ → E} {a b : ℝ},
+  a ≤ b →
+    MeasureTheory.IntegrableOn g (Set.Icc a b) MeasureTheory.volume →
+      ((AbsolutelyContinuousOnInterval x a b ∧
+          ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b), HasDerivAt x (g t) t) ↔
+        ∀ t ∈ Set.Icc a b, x t = x a + ∫ (s : ℝ) in a..t, g s)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.absolutelyContinuousOnInterval_and_ae_hasDerivAt_iff_eq_add_intervalIntegral
+
+/--
+info: @ODE.absolutelyContinuousOnInterval_and_ae_hasDerivAt_iff_eq_sub_intervalIntegral_right : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [CompleteSpace E] {x g : ℝ → E} {a b : ℝ},
+  a ≤ b →
+    MeasureTheory.IntegrableOn g (Set.Icc a b) MeasureTheory.volume →
+      ((AbsolutelyContinuousOnInterval x a b ∧
+          ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b), HasDerivAt x (g t) t) ↔
+        ∀ t ∈ Set.Icc a b, x t = x b - ∫ (s : ℝ) in t..b, g s)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.absolutelyContinuousOnInterval_and_ae_hasDerivAt_iff_eq_sub_intervalIntegral_right
+
+/--
+info: @ODE.IsCaratheodoryLipschitzOn.integrableOn_comp : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] {f : ℝ → E → E}
+  {a b : ℝ} {k : ℝ → ℝ},
+  ODE.IsCaratheodoryLipschitzOn f a b k →
+    ∀ {x : ℝ → E},
+      ContinuousOn x (Set.Icc a b) → MeasureTheory.IntegrableOn (fun t ↦ f t (x t)) (Set.Icc a b) MeasureTheory.volume
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsCaratheodoryLipschitzOn.integrableOn_comp
+
+/--
+info: @ODE.IsCaratheodoryLipschitzOn.exists_forward_solution : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [CompleteSpace E] {f : ℝ → E → E} {a b : ℝ} {k : ℝ → ℝ},
+  ODE.IsCaratheodoryLipschitzOn f a b k →
+    ∀ (x₀ : E), ∃ x, ContinuousOn x (Set.Icc a b) ∧ ∀ t ∈ Set.Icc a b, x t = x₀ + ∫ (s : ℝ) in a..t, f s (x s)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsCaratheodoryLipschitzOn.exists_forward_solution
+
+/--
+info: @ODE.IsCaratheodoryLipschitzOn.forwardSol_ae_hasDerivAt : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : CompleteSpace E] {f : ℝ → E → E} {a b : ℝ} {k : ℝ → ℝ}
+  (hf : ODE.IsCaratheodoryLipschitzOn f a b k) (x₀ : E),
+  ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b), HasDerivAt (hf.forwardSol x₀) (f t (hf.forwardSol x₀ t)) t
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsCaratheodoryLipschitzOn.forwardSol_ae_hasDerivAt
+
+/--
+info: @ODE.norm_sub_le_of_eq_add_intervalIntegral : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {f₁ f₂ : ℝ → E → E} {x₁ x₂ : ℝ → E} {a b : ℝ} {k : ℝ → ℝ},
+  ODE.IsCaratheodoryLipschitzOn f₁ a b k →
+    ContinuousOn x₁ (Set.Icc a b) →
+      ContinuousOn x₂ (Set.Icc a b) →
+        MeasureTheory.IntegrableOn (fun s ↦ f₂ s (x₂ s)) (Set.Icc a b) MeasureTheory.volume →
+          (∀ t ∈ Set.Icc a b, x₁ t = x₁ a + ∫ (s : ℝ) in a..t, f₁ s (x₁ s)) →
+            (∀ t ∈ Set.Icc a b, x₂ t = x₂ a + ∫ (s : ℝ) in a..t, f₂ s (x₂ s)) →
+              ∀ t ∈ Set.Icc a b,
+                ‖x₁ t - x₂ t‖ ≤
+                  (‖x₁ a - x₂ a‖ + ∫ (s : ℝ) in a..t, ‖f₁ s (x₂ s) - f₂ s (x₂ s)‖) * Real.exp (∫ (s : ℝ) in a..t, k s)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.norm_sub_le_of_eq_add_intervalIntegral
+
+/--
+info: @ODE.IsCaratheodoryLipschitzOn.eqOn_forwardSol_of_eq_add_intervalIntegral : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : CompleteSpace E] {f : ℝ → E → E} {x : ℝ → E}
+  {a b : ℝ} {k : ℝ → ℝ} {x₀ : E} (hf : ODE.IsCaratheodoryLipschitzOn f a b k),
+  ContinuousOn x (Set.Icc a b) →
+    (∀ t ∈ Set.Icc a b, x t = x₀ + ∫ (s : ℝ) in a..t, f s (x s)) → Set.EqOn x (hf.forwardSol x₀) (Set.Icc a b)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsCaratheodoryLipschitzOn.eqOn_forwardSol_of_eq_add_intervalIntegral
+
+/--
+info: @ODE.IsCaratheodoryLipschitzOn.backwardSol_ae_hasDerivAt : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : CompleteSpace E] {f : ℝ → E → E} {a b : ℝ} {k : ℝ → ℝ}
+  (hf : ODE.IsCaratheodoryLipschitzOn f a b k) (p_b : E),
+  ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b),
+    HasDerivAt (hf.backwardSol p_b) (f t (hf.backwardSol p_b t)) t
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsCaratheodoryLipschitzOn.backwardSol_ae_hasDerivAt
+
+/--
+info: @ODE.norm_sub_le_of_eq_sub_intervalIntegral : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {f₁ f₂ : ℝ → E → E} {p₁ p₂ : ℝ → E} {a b : ℝ} {k : ℝ → ℝ},
+  ODE.IsCaratheodoryLipschitzOn f₁ a b k →
+    ContinuousOn p₁ (Set.Icc a b) →
+      ContinuousOn p₂ (Set.Icc a b) →
+        MeasureTheory.IntegrableOn (fun s ↦ f₂ s (p₂ s)) (Set.Icc a b) MeasureTheory.volume →
+          (∀ t ∈ Set.Icc a b, p₁ t = p₁ b - ∫ (s : ℝ) in t..b, f₁ s (p₁ s)) →
+            (∀ t ∈ Set.Icc a b, p₂ t = p₂ b - ∫ (s : ℝ) in t..b, f₂ s (p₂ s)) →
+              ∀ t ∈ Set.Icc a b,
+                ‖p₁ t - p₂ t‖ ≤
+                  (‖p₁ b - p₂ b‖ + ∫ (s : ℝ) in t..b, ‖f₁ s (p₂ s) - f₂ s (p₂ s)‖) * Real.exp (∫ (s : ℝ) in t..b, k s)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.norm_sub_le_of_eq_sub_intervalIntegral
+
+/--
+info: @ODE.IsCaratheodoryLipschitzOn.eqOn_backwardSol_of_eq_sub_intervalIntegral : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : CompleteSpace E] {f : ℝ → E → E} {p : ℝ → E}
+  {a b : ℝ} {k : ℝ → ℝ} {p_b : E} (hf : ODE.IsCaratheodoryLipschitzOn f a b k),
+  ContinuousOn p (Set.Icc a b) →
+    (∀ t ∈ Set.Icc a b, p t = p_b - ∫ (s : ℝ) in t..b, f s (p s)) → Set.EqOn p (hf.backwardSol p_b) (Set.Icc a b)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsCaratheodoryLipschitzOn.eqOn_backwardSol_of_eq_sub_intervalIntegral
+
+/--
+info: @ODE.isCaratheodoryLipschitzOn_linear : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {A : ℝ → E →L[ℝ] E} {g : ℝ → E} {a b : ℝ},
+  a ≤ b →
+    MeasureTheory.AEStronglyMeasurable A (MeasureTheory.volume.restrict (Set.Icc a b)) →
+      MeasureTheory.IntegrableOn (fun t ↦ ‖A t‖) (Set.Icc a b) MeasureTheory.volume →
+        MeasureTheory.IntegrableOn g (Set.Icc a b) MeasureTheory.volume →
+          ODE.IsCaratheodoryLipschitzOn (fun t x ↦ (A t) x + g t) a b fun t ↦ ‖A t‖
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.isCaratheodoryLipschitzOn_linear
+
+/--
+info: @ODE.existsUnique_backwardAdjointSol : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : CompleteSpace H] {A : ℝ → H →L[ℝ] H} {a b : ℝ} {g : ℝ → H},
+  a ≤ b →
+    MeasureTheory.AEStronglyMeasurable A (MeasureTheory.volume.restrict (Set.Icc a b)) →
+      MeasureTheory.IntegrableOn (fun t ↦ ‖A t‖) (Set.Icc a b) MeasureTheory.volume →
+        MeasureTheory.IntegrableOn g (Set.Icc a b) MeasureTheory.volume →
+          ∀ (p_b : H),
+            ∃ p,
+              AbsolutelyContinuousOnInterval p a b ∧
+                p b = p_b ∧
+                  (∀ t ∈ Set.Icc a b, p t = p_b + ∫ (s : ℝ) in t..b, (ContinuousLinearMap.adjoint (A s)) (p s) + g s) ∧
+                    (∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b),
+                        HasDerivAt p (-(ContinuousLinearMap.adjoint (A t)) (p t) - g t) t) ∧
+                      ∀ (q : ℝ → H),
+                        ContinuousOn q (Set.Icc a b) →
+                          (∀ t ∈ Set.Icc a b,
+                              q t = p_b + ∫ (s : ℝ) in t..b, (ContinuousLinearMap.adjoint (A s)) (q s) + g s) →
+                            Set.EqOn q p (Set.Icc a b)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.existsUnique_backwardAdjointSol
+
+/--
+info: @ODE.eqOn_zero_of_backwardAdjoint_eq_zero : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H] {A : ℝ → H →L[ℝ] H} {a b : ℝ} {p : ℝ → H} {t₀ : ℝ},
+  a ≤ b →
+    MeasureTheory.AEStronglyMeasurable A (MeasureTheory.volume.restrict (Set.Icc a b)) →
+      MeasureTheory.IntegrableOn (fun t ↦ ‖A t‖) (Set.Icc a b) MeasureTheory.volume →
+        ContinuousOn p (Set.Icc a b) →
+          (∀ t ∈ Set.Icc a b, p t = p b + ∫ (s : ℝ) in t..b, (ContinuousLinearMap.adjoint (A s)) (p s)) →
+            t₀ ∈ Set.Icc a b → p t₀ = 0 → ∀ t ∈ Set.Icc a b, p t = 0
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.eqOn_zero_of_backwardAdjoint_eq_zero
+
+/--
+info: @ODE.inner_adjoint_sub_eq_integral : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : CompleteSpace H] {A : ℝ → H →L[ℝ] H} {a b : ℝ} {v g y p : ℝ → H},
+  a ≤ b →
+    MeasureTheory.AEStronglyMeasurable A (MeasureTheory.volume.restrict (Set.Icc a b)) →
+      MeasureTheory.IntegrableOn (fun t ↦ ‖A t‖) (Set.Icc a b) MeasureTheory.volume →
+        MeasureTheory.IntegrableOn v (Set.Icc a b) MeasureTheory.volume →
+          MeasureTheory.IntegrableOn g (Set.Icc a b) MeasureTheory.volume →
+            ContinuousOn y (Set.Icc a b) →
+              ContinuousOn p (Set.Icc a b) →
+                (∀ t ∈ Set.Icc a b, y t = y a + ∫ (s : ℝ) in a..t, (A s) (y s) + v s) →
+                  (∀ t ∈ Set.Icc a b, p t = p b + ∫ (s : ℝ) in t..b, (ContinuousLinearMap.adjoint (A s)) (p s) + g s) →
+                    inner ℝ (p b) (y b) - inner ℝ (p a) (y a) =
+                      ∫ (t : ℝ) in a..b, inner ℝ (p t) (v t) - inner ℝ (g t) (y t)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.inner_adjoint_sub_eq_integral
+
+/--
+info: @ODE.IsCaratheodoryLipschitzOn.existsUnique_forward_solution : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [CompleteSpace E] {f : ℝ → E → E} {a b : ℝ} {k : ℝ → ℝ}
+  (hf : ODE.IsCaratheodoryLipschitzOn f a b k) (x₀ : E),
+  ∃! u, ∀ (t : ↑(Set.Icc a b)), u t = x₀ + ∫ (s : ℝ) in a..↑t, f s (Set.IccExtend ⋯ (⇑u) s)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsCaratheodoryLipschitzOn.existsUnique_forward_solution
+
+/--
+info: @ODE.IsCaratheodoryLipschitzOn.forwardSol_norm_sub_le : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : CompleteSpace E] {f : ℝ → E → E} {a b : ℝ} {k : ℝ → ℝ}
+  (hf : ODE.IsCaratheodoryLipschitzOn f a b k) (x₀ y₀ : E) {t : ℝ},
+  t ∈ Set.Icc a b → ‖hf.forwardSol x₀ t - hf.forwardSol y₀ t‖ ≤ ‖x₀ - y₀‖ * Real.exp (∫ (s : ℝ) in a..t, k s)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsCaratheodoryLipschitzOn.forwardSol_norm_sub_le
+
+/--
+info: @ODE.isCaratheodoryLipschitzOn_iff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] (f : ℝ → E → E) (a b : ℝ)
+  (k : ℝ → ℝ),
+  ODE.IsCaratheodoryLipschitzOn f a b k ↔
+    a ≤ b ∧
+      MeasureTheory.IntegrableOn k (Set.Icc a b) MeasureTheory.volume ∧
+        (∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b), 0 ≤ k t) ∧
+          (∀ (x : E),
+              MeasureTheory.AEStronglyMeasurable (fun t ↦ f t x) (MeasureTheory.volume.restrict (Set.Icc a b))) ∧
+            MeasureTheory.IntegrableOn (fun t ↦ f t 0) (Set.Icc a b) MeasureTheory.volume ∧
+              ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b), ∀ (x y : E), ‖f t x - f t y‖ ≤ k t * ‖x - y‖
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.isCaratheodoryLipschitzOn_iff
+
+/--
+info: @ODE.IsCaratheodoryLipschitzOn.backwardSol_forwardSol : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : CompleteSpace E] {f : ℝ → E → E} {a b : ℝ} {k : ℝ → ℝ}
+  (hf : ODE.IsCaratheodoryLipschitzOn f a b k) (x₀ : E), hf.backwardSol (hf.forwardSol x₀ b) a = x₀
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsCaratheodoryLipschitzOn.backwardSol_forwardSol
+
+/--
+info: @ODE.IsCaratheodoryLipschitzOn.forwardSol_backwardSol : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : CompleteSpace E] {f : ℝ → E → E} {a b : ℝ} {k : ℝ → ℝ}
+  (hf : ODE.IsCaratheodoryLipschitzOn f a b k) (x₁ : E), hf.forwardSol (hf.backwardSol x₁ a) b = x₁
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsCaratheodoryLipschitzOn.forwardSol_backwardSol

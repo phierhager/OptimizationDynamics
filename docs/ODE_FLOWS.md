@@ -53,6 +53,8 @@ the skew-product update, and distinguish the two-parameter evolution from an
 autonomous state-only group law. Translation restricted to `[0,∞)` gives an actual
 semiflow whose time-one map is proved not surjective.
 
-This develops the uniformly globally Lipschitz spatial case. General local and
-maximal flows, continuation on open domains, measurable-time Carathéodory fields,
-and set-valued differential inclusions remain separate parts of the P0 program.
+This develops the uniformly globally Lipschitz spatial case. The separate
+[Carathéodory construction](CARATHEODORY.md) allows measurable time dependence
+and integrable spatial bounds on finite intervals. General local and maximal
+flows, continuation on open domains, and set-valued differential inclusions
+remain further parts of the P0 program.

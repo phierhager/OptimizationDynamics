@@ -64,5 +64,6 @@ preserved exactly from upstream `0949bee67dc788d4d4b1cb917e75997d30c6c59e`.
 
 [Probability/Polish optimal plans](POLISH_TRANSPORT.md) and
 [W1 completeness](WASSERSTEIN_ONE_COMPLETENESS.md) are already proved separately.
-Measurable coupling selection, infinite-mass gluing, W2 completeness and broader
-transport convergence criteria remain further scope.
+[W2 completeness](WASSERSTEIN_TWO_COMPLETENESS.md) is proved separately.
+Measurable coupling selection, infinite-mass gluing and broader transport
+convergence criteria remain further scope.

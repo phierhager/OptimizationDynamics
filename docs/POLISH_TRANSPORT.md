@@ -77,8 +77,9 @@ minimization reuse the pinned mathlib implementation.
 
 ## Remaining scope
 
-Strong duality, optimal transport maps, optimizer uniqueness, W1/W2 completeness,
-weak-plus-moment convergence criteria, general geodesic-state and entropy/interaction
+[W1](WASSERSTEIN_ONE_COMPLETENESS.md) and [W2 completeness](WASSERSTEIN_TWO_COMPLETENESS.md)
+are proved on complete second-countable Borel metric states. Strong duality,
+optimal transport maps, optimizer uniqueness, reverse weak-plus-moment convergence criteria, general geodesic-state and entropy/interaction
 displacement convexity remain. [Banach displacement geodesics and actual convex
 potential inequalities](DISPLACEMENT_GEODESICS.md) are constructed. General JKO minimizer existence additionally needs compactness
 and lower semicontinuity of its actual varying-measure objective and energy.

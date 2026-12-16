@@ -96,6 +96,6 @@ constructs minimizers for arbitrary weakly lower-semicontinuous nonnegative
 extended functionals on compact metric states, including nonconvex hard
 functional constraints and infinite input energies. [Coercive JKO](COERCIVE_JKO.md)
 extends generic nonnegative energy existence to noncompact states with weakly
-compact finite energy sublevels. W2 completeness, continuum limits, diffusion
-and Fokker–Planck
+compact finite energy sublevels. [W2 completeness](WASSERSTEIN_TWO_COMPLETENESS.md)
+is proved separately. Continuum limits, diffusion and Fokker–Planck
 identification remain in the [P2 plan](P2_FORMALIZATION.md).

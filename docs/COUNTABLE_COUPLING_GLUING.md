@@ -46,6 +46,7 @@ unchanged.
 Roadmap entry 23.02 remains Checked at its recorded scope. This milestone adds
 countable adjacent probability gluing on a fixed standard Borel state space.
 [Constructed summable-jump limits and W1 completeness](WASSERSTEIN_ONE_COMPLETENESS.md)
+and [quadratic limits and W2 completeness](WASSERSTEIN_TWO_COMPLETENESS.md)
 now use these retained original pair laws. Infinite-mass extensions, countable
-varying state spaces, W2 completeness and broader limit-law estimates remain
+varying state spaces and broader limit-law estimates remain
 in the [P2 plan](P2_FORMALIZATION.md).

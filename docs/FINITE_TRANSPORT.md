@@ -73,8 +73,9 @@ costs and zero/empty cases, with exact gaps and complementary slackness.
 [Finite entropic transport](ENTROPIC_TRANSPORT.md) now constructs unique
 regularized minima, quantitative probability-mass bias and log-potential
 optimality. [Probability/Polish optimal-plan existence](POLISH_TRANSPORT.md) for extended
-nonnegative lower-semicontinuous costs is proved separately. Wasserstein completeness
-and general metric-state W2 geodesic geometry, general measure-space strong transport duality, general entropic transport, Sinkhorn
+nonnegative lower-semicontinuous costs is proved separately.
+[W1](WASSERSTEIN_ONE_COMPLETENESS.md) and [W2 completeness](WASSERSTEIN_TWO_COMPLETENESS.md)
+are proved on complete second-countable Borel metric states. General metric-state W2 geodesic geometry, general measure-space strong transport duality, general entropic transport, Sinkhorn
 convergence, Brenier maps and measure-valued
 optimization/PDE objectives remain in the [P2 dependency plan](P2_FORMALIZATION.md).
 [Measure gluing](WASSERSTEIN_GLUING.md) now constructs finite standard-Borel joint

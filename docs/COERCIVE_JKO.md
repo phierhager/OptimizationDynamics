@@ -78,6 +78,7 @@ No new axiom or `sorry` is introduced.
 Entry 23.13 stays Partial. Weak compactness of finite original energy sublevels
 is explicit; this theorem does not derive that condition for a new entropy or
 interaction functional. Signed energies and coercivity criteria that use the
-transport penalty without compact unpenalized energy sublevels remain. W2
-completeness, continuum limits and diffusion/PDE identification remain in the
+transport penalty without compact unpenalized energy sublevels remain.
+[W2 completeness](WASSERSTEIN_TWO_COMPLETENESS.md) is proved separately.
+Continuum limits and diffusion/PDE identification remain in the
 [P2 plan](P2_FORMALIZATION.md).

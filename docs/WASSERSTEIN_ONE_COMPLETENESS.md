@@ -53,11 +53,14 @@ bound. The Gaussian parameter identity proves this limit differs from every
 Dirac measure.
 
 The limit-law and complete-space results are folklore headlines. All three
-public contracts are pinned, with names in the provenance index. The proof
+original public contracts are pinned, with names in the provenance index. The
+shared measurable path-limit contract is additionally exposed and pinned for
+the [W2 completeness construction](WASSERSTEIN_TWO_COMPLETENESS.md). The proof
 reuses native disintegration, Ionescu–Tulcea, metric completeness, measurable
 almost-sure limits, and subsequence selection at the pinned mathlib revision.
 No new axiom or admitted proof is introduced.
 
-Entry 23.01 remains Partial. W2 completeness, reverse weak-plus-moment
-convergence criteria, general Wp geometry and their later flow applications
+Entry 23.01 remains Partial. W2 completeness is proved separately in the guide
+above. Reverse weak-plus-moment convergence criteria, general Wp geometry and
+their later flow applications
 remain in the [P2 dependency plan](P2_FORMALIZATION.md).

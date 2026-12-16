@@ -33,7 +33,7 @@ variable {X : Type*} [MetricSpace X] [CompleteSpace X] [MeasurableSpace X]
 
 /-- A finite expected jump sum constructs a measurable actual path limit with
 original tail bounds, using native completeness and measurable a.e. limits. -/
-private theorem exists_limit (o : X) (Γ : Measure (ℕ → X))
+theorem exists_measurable_path_limit_of_summable_expected_jumps (o : X) (Γ : Measure (ℕ → X))
     (hE : (∑' n, ∫⁻ ω, edist (ω n) (ω (n + 1)) ∂Γ) < ∞) :
     ∃ L : (ℕ → X) → X, Measurable L ∧
       (∀ᵐ ω ∂Γ, Tendsto ω atTop (𝓝 (L ω))) ∧
@@ -92,7 +92,8 @@ theorem exists_wassersteinOne_limit_of_summable_couplings
     rw [h₂ n] at hh
     exact hh.symm
   let o : X := Classical.choice (nonempty_of_isProbabilityMeasure (μ 0))
-  obtain ⟨L, hL, _, hb⟩ := exists_limit o Γ (by simpa only [he] using hcost)
+  obtain ⟨L, hL, _, hb⟩ := exists_measurable_path_limit_of_summable_expected_jumps o Γ
+    (by simpa only [he] using hcost)
   let ν : ProbabilityMeasure X := ⟨Γ.map L, inferInstance⟩
   have hbound (n : ℕ) : wassersteinOneEDist (μ n) (ν : Measure X) ≤
       ∑' m, ∫⁻ p, edist p.1 p.2 ∂π (n + m) := by

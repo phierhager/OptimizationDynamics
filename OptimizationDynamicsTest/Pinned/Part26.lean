@@ -522,3 +522,26 @@ info: @OptimizationDynamics.FiniteProbability.markovChain_sampled_ergodic_strong
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.FiniteProbability.markovChain_sampled_ergodic_strong_law
+
+/--
+info: @ProbabilityTheory.exists_measurable_path_limit_of_summable_expected_jumps : ∀ {X : Type u_1} [inst : MetricSpace X]
+  [CompleteSpace X] [inst_2 : MeasurableSpace X] [BorelSpace X] [SecondCountableTopology X] (o : X)
+  (Γ : MeasureTheory.Measure (ℕ → X)),
+  ∑' (n : ℕ), ∫⁻ (ω : ℕ → X), edist (ω n) (ω (n + 1)) ∂Γ < ⊤ →
+    ∃ L,
+      Measurable L ∧
+        (∀ᵐ (ω : ℕ → X) ∂Γ, Filter.Tendsto ω Filter.atTop (nhds (L ω))) ∧
+          ∀ (n : ℕ),
+            ∫⁻ (ω : ℕ → X), edist (ω n) (L ω) ∂Γ ≤ ∑' (m : ℕ), ∫⁻ (ω : ℕ → X), edist (ω (n + m)) (ω (n + m + 1)) ∂Γ
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.exists_measurable_path_limit_of_summable_expected_jumps
+
+/--
+info: @ProbabilityTheory.eLpNorm_dist_two : ∀ {Ω : Type u_1} {X : Type u_2} [inst : MeasurableSpace Ω]
+  [inst_1 : PseudoMetricSpace X] (Γ : MeasureTheory.Measure Ω) (f g : Ω → X),
+  MeasureTheory.AEStronglyMeasurable (fun z ↦ dist (f z) (g z)) Γ →
+    MeasureTheory.eLpNorm (fun z ↦ dist (f z) (g z)) 2 Γ = (∫⁻ (z : Ω), edist (f z) (g z) ^ 2 ∂Γ) ^ (1 / 2)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.eLpNorm_dist_two

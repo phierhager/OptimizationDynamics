@@ -105,9 +105,13 @@ Portmanteau proofs.
 ## Remaining scope
 
 [General probability/Polish optimal plans](POLISH_TRANSPORT.md) are constructed
-for extended nonnegative lower-semicontinuous costs. Completeness, convergence
-criteria and general Wp geometry remain separate developments. The metric
-construction assumes no complete-space instance or optimal plan.
+for extended nonnegative lower-semicontinuous costs. [Constructed quadratic
+limits and W2 completeness](WASSERSTEIN_TWO_COMPLETENESS.md) prove completeness
+of this original metric on complete second-countable Borel metric states.
+Original coupled fast Cauchy subsequences construct the actual limit law and
+derive its second moment. Reverse weak-plus-moment convergence criteria and
+general Wp geometry remain separate. The metric construction itself needs
+neither state completeness nor an optimal plan.
 [Banach displacement geodesics and convex potential inequalities](DISPLACEMENT_GEODESICS.md)
 are constructed. General geodesic-state geometry, entropy/interaction displacement
 convexity, barycenters, JKO minimizer existence and PDE limits remain in the [P2 dependency plan](P2_FORMALIZATION.md). Entry 23.01 stays

@@ -82,6 +82,7 @@ stated original potential class; it does not establish general entropy,
 interaction, extended-energy or nonconvex JKO existence. The later [extended JKO construction](EXTENDED_JKO.md) handles arbitrary growth
 of continuous nonnegative convex real potentials and infinite input energies
 using the actual extended integral. The original all-real objective retains its
-quadratic bound and agrees exactly with that construction under this hypothesis. The proof does not establish W2 completeness or a
-Wasserstein continuum limit, diffusion, entropy flow or Fokker–Planck equation.
+quadratic bound and agrees exactly with that construction under this hypothesis. [W2 completeness](WASSERSTEIN_TWO_COMPLETENESS.md) is proved separately.
+Wasserstein continuum limits, diffusion, entropy flow and Fokker–Planck
+identification need further work.
 Those dependencies remain in the [P2 plan](P2_FORMALIZATION.md).

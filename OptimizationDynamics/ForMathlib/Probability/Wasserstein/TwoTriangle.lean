@@ -51,7 +51,9 @@ theorem wassersteinTwoEDist_comm (μ ν : Measure X) :
   unfold wassersteinTwoEDist
   rw [wassersteinTwoCost_comm]
 
-private theorem eLpNorm_dist_two {Ω X : Type*} [MeasurableSpace Ω] [PseudoMetricSpace X]
+/-- The native L2 norm of point distances is exactly the square root of the
+original quadratic displacement integral, including infinite values. -/
+theorem eLpNorm_dist_two {Ω X : Type*} [MeasurableSpace Ω] [PseudoMetricSpace X]
     (Γ : Measure Ω) (f g : Ω → X)
     (hf : AEStronglyMeasurable (fun z ↦ dist (f z) (g z)) Γ) :
     eLpNorm (fun z ↦ dist (f z) (g z)) 2 Γ =

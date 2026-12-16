@@ -970,6 +970,8 @@
 "ProbabilityTheory.exists_measure_chain_coupling" = "Constructed countable joint probability preserving every original adjacent coupling and time marginal"
 "ProbabilityTheory.exists_wassersteinOne_limit_of_summable_couplings" = "Constructed actual limit law and original transport tail bounds from summable adjacent coupling costs"
 "ProbabilityTheory.WassersteinOneProbability.instCompleteSpace" = "Completeness of the original finite-first-moment Wasserstein-1 metric from constructed coupling limits"
+"ProbabilityTheory.exists_wassersteinTwo_limit_of_summable_couplings" = "Constructed quadratic transport limit law and original tail bounds from summable quadratic mean jumps"
+"ProbabilityTheory.WassersteinTwoProbability.instCompleteSpace" = "Completeness of the original finite-second-moment Wasserstein-2 metric from actual coupled limits"
 
 "ProbabilityTheory.couplingGlue_marginals" = "Gluing of original joint probabilities with a common middle marginal"
 "OptimizationDynamics.markovTrajectory_wasserstein_error_bound" = "Wasserstein error bound for actual sampled coordinate laws"

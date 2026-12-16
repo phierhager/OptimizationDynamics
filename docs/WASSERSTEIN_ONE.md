@@ -87,7 +87,8 @@ limit probability and its finite moment from original adjacent couplings.
 A characterization of W1 convergence by weak convergence and moment
 control and general Wp geometry remain unproved. [Extended W2 geometry and
 the actual second-moment metric](WASSERSTEIN_TWO.md) are proved. No complete-space instance
-is assumed for the W2 metric domain. [Banach W2 displacement geodesics and convex potential inequalities](DISPLACEMENT_GEODESICS.md)
+is assumed in constructing the W2 metric domain; [W2 completeness](WASSERSTEIN_TWO_COMPLETENESS.md)
+is proved separately under complete-state hypotheses. [Banach W2 displacement geodesics and convex potential inequalities](DISPLACEMENT_GEODESICS.md)
 are constructed. General measure optimization, general geodesic states,
 entropy/interaction displacement convexity, JKO minimizer existence and PDE limits remain in the
 [P2 dependency plan](P2_FORMALIZATION.md). Roadmap entry 23.01 stays Partial.

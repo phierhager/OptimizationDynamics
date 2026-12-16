@@ -75,11 +75,11 @@ Entries 23.08 and 23.09 are Partial at the real Banach displacement-curve and
 convex-potential scope. General Polish geodesic-state constructions, entropy and
 interaction displacement convexity, transport differentiation and curvature
 results remain. The state-space completeness used for optimal-plan existence
-does not supply a completeness theorem for the W2 probability metric.
+is distinct from the separate proved [W2 completeness theorem](WASSERSTEIN_TWO_COMPLETENESS.md).
 
 The minimizing-movement framework uses separate anchored generalized
 interpolations with a specific squared-distance defect. The later
 [anchored Wasserstein construction](ANCHORED_WASSERSTEIN.md) realizes that structure
-on separable real Hilbert states using glued optimal plans. W2 completeness,
-general JKO existence, continuum limits and diffusion identification remain in
+on separable real Hilbert states using glued optimal plans. Broader JKO
+existence, continuum limits and diffusion identification remain in
 the [P2 plan](P2_FORMALIZATION.md).

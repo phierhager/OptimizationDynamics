@@ -94,8 +94,9 @@ revision. No P0/P1 point-space or metric-flow proof is duplicated.
 ## Remaining dependencies
 
 Entries 23.08, 23.09 and 23.12–23.16 remain Partial at their stated scopes.
-Compatible Hilbert W2 anchored geometry is now constructed; W2 completeness is
-still unproved. The later [potential JKO construction](POTENTIAL_JKO.md) supplies
+Compatible Hilbert W2 anchored geometry is constructed, and
+[W2 completeness](WASSERSTEIN_TWO_COMPLETENESS.md) is proved separately. The later
+[potential JKO construction](POTENTIAL_JKO.md) supplies
 actual unique minimizers for continuous nonnegative convex quadratic-growth
 potentials. [Extended potential JKO](EXTENDED_JKO.md) additionally handles
 arbitrary growth and infinite input energy for continuous nonnegative convex

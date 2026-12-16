@@ -364,6 +364,7 @@ public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.OneComplet
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Real
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Separation
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Two
+public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.TwoComplete
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.TwoMetric
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.TwoTriangle
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Weak

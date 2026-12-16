@@ -72,7 +72,7 @@ alongside the broader [finite measure gluing theorem](WASSERSTEIN_GLUING.md).
 [W1 completeness](WASSERSTEIN_ONE_COMPLETENESS.md) constructs actual limits in
 the finite-first-moment metric on complete second-countable Borel metric states.
 
-General measurable coupling selection, infinite-mass gluing and W2 completeness,
+General measurable coupling selection and infinite-mass gluing,
 noncontractive Wasserstein mixing, and raw invariant-law construction on
 nonproper complete state spaces remain further scope. The taxonomy adds the
 `markovChain` problem and `wassersteinOne` convergence mode while preserving all

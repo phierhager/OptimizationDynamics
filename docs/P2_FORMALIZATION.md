@@ -132,7 +132,7 @@ prove mass one and both deterministic pair relations over a continuous uniform l
 The canonical finite standard-Borel gluing objective 23.02 is Checked. W1
 separation and its metric domain are recorded in milestone 6, the extended W2
 triangle in milestone 7 and its second-moment metric domain in milestone 8.
-W1 completeness is proved in milestone 21; W2 completeness remains open.
+W1 and W2 completeness are proved in milestones 21–22.
 Probability/Polish optimal-plan attainment is recorded in milestone 9.
 
 ## Milestone 6: separation and the finite-first-moment W1 metric
@@ -154,7 +154,7 @@ probability projection is weakly continuous. Tests calculate a two-atom distance
 retain it after rebasing, prove an unbounded Dirac image, and instantiate the
 metric over incomplete `ℚ`. The second-moment W2 metric is recorded in milestone
 8 and probability/Polish optimal plans in milestone 9. W1 completeness is proved
-in milestone 21; W2 completeness and convergence
+in milestone 21 and W2 completeness in milestone 22; convergence
 criteria remain open, so 23.01 remains Partial.
 
 ## Milestone 7: extended W2 geometry and comparison
@@ -173,8 +173,8 @@ proofs without changing their public statements. Tests distinguish squared cost
 from W2, calculate a strict W1/W2 comparison for a two-atom probability, verify
 the actual optimizer, cover zero/empty/infeasible cases, and refute unnormalized
 L1/L2 comparison. The second-moment metric domain is recorded in milestone 8.
-Completeness remains open; probability/Polish attainment is recorded in milestone
-9. The metric entry remains Partial.
+W2 completeness is proved in milestone 22; probability/Polish attainment is
+recorded in milestone 9. The metric entry remains Partial.
 
 ## Milestone 8: the actual W2 metric domain and original JKO objective
 
@@ -192,8 +192,9 @@ The JKO bridge proves that the original measure-space variational step is exactl
 the metric proximal objective on that entire domain. Tests calculate non-Dirac
 W2 and derived W1 values, change the moment without changing the measure or
 metric, instantiate incomplete rational states, cover the old domain, and prove
-actual zero-energy JKO existence and uniqueness. Completeness, general geodesic-state geometry, convergence criteria and general
-JKO minimizer existence remain unproved; Banach displacement geodesics are recorded
+actual zero-energy JKO existence and uniqueness. W2 completeness is proved in
+milestone 22. General geodesic-state geometry, reverse convergence criteria and
+broader JKO minimizer existence remain; Banach displacement geodesics are recorded
 in milestone 10. No
 complete-space or optimal-plan instance is supplied or assumed.
 
@@ -239,8 +240,8 @@ refute constant speed for a genuine nonoptimal reflected self-coupling, prove th
 selected self-geodesic constant, and separate convex potential behavior from a
 nonnegative continuous nonconvex counterexample along an actual optimal Dirac
 geodesic. Entries 23.08 and 23.09 are Partial at this real Banach/potential scope.
-General geodesic states, entropy/interaction displacement convexity, W2
-completeness and JKO/PDE limits remain. Compatible Hilbert anchored generalized
+W2 completeness is proved in milestone 22. General geodesic states,
+entropy/interaction displacement convexity and JKO/PDE limits remain. Compatible Hilbert anchored generalized
 interpolation is constructed separately in milestone 11.
 
 ## Milestone 11: constructed anchored W2 geometry and original JKO EVI
@@ -269,7 +270,8 @@ and endpoint cost `5`, then locate the actual glued interpolation there. A
 completed-square argument proves an original quadratic JKO minimizer against
 every original feasible measure before testing its discrete EVI. A checked
 maximum-norm counterexample guards the Hilbert condition. Existing point-space
-geometry and metric-flow proofs are reused. W2 completeness, general JKO
+geometry and metric-flow proofs are reused. W2 completeness is proved in
+milestone 22; general JKO
 existence, extended free energies and W2 continuum/PDE limits remain.
 
 ## Milestone 12: constructed and unique original-potential JKO minimizers
@@ -290,7 +292,8 @@ independently identifies positive, negative and threshold point-prox values,
 calculates the actual non-Dirac output law and its energy, and checks original
 measure-space optimality, uniqueness and the discrete EVI. Entry 23.13 remains
 Partial: general entropy/interaction, extended-energy and nonconvex minimizers,
-W2 completeness, continuum limits and diffusion identification remain.
+W2 completeness is proved in milestone 22; continuum limits and diffusion
+identification remain.
 
 ## Milestone 13: actual extended-potential JKO minimizers
 
@@ -481,8 +484,9 @@ unit increments simultaneously at all times almost surely. Both public
 contracts are pinned. The earlier finite-mass gluing API is unchanged. Entry
 23.02 remains Checked at its recorded scope; P2 counts stay 2 Checked,
 34 Partial, 28 Open. Summable-jump limits and W1 completeness are proved in
-milestone 21. Countable varying state spaces, infinite-mass extensions, W2
-completeness and broader limit-law estimates remain separate. This supplies a
+milestone 21; quadratic limits and W2 completeness are proved in milestone 22.
+Countable varying state spaces, infinite-mass extensions and broader limit-law
+estimates remain separate. This supplies a
 dependency without duplicating a P0 probability-extension engine.
 
 ## Milestone 21: actual transport limits and W1 completeness
@@ -509,8 +513,38 @@ checks the constructed transport bound. A separate native-completeness check
 identifies the actual W1 Cauchy limit as N(0,1), and the native Gaussian parameter
 identity distinguishes it from every Dirac law. All three public contracts
 are pinned. Entry 23.01 stays Partial and P2 counts are unchanged. W2
-completeness, reverse weak-plus-moment criteria, general Wp geometry and
-corresponding flow applications remain separate dependencies.
+completeness is proved in milestone 22; reverse weak-plus-moment criteria,
+general Wp geometry and corresponding flow applications remain separate.
+
+## Milestone 22: actual quadratic limits and W2 completeness
+
+[The W2 completeness guide](WASSERSTEIN_TWO_COMPLETENESS.md) records two folklore
+headlines and two exposed supporting contracts. Original adjacent probability
+couplings with summable actual quadratic mean jumps construct a native limit
+law with original W2 tail bounds and native weak convergence. No input moments,
+optimal plan or limit witness is supplied. The original countable joint law and
+probability L1/L2 comparison reuse milestone 21's measurable path-limit proof.
+Native finite path triangles, L2 Minkowski and Fatou retain the quadratic bound.
+The earlier L2 cost identity is exposed for direct reuse without reproving it.
+
+Native fast Cauchy subsequences and actual attained original quadratic plans
+then prove completeness of the existing finite-second-moment W2 metric on
+complete second-countable Borel metric states. Finite coupling cost and the
+original starting moment derive the limit's second moment through the existing
+moment-transfer theorem. Native Cauchy/subsequence convergence recovers the
+entire original sequence. No measure-space metric or weak topology is changed,
+and no probability-metric completeness theorem is supplied as a hypothesis.
+
+The regression computes original same-noise quadratic mean jumps for
+N(2^(-n),1), their exact geometric tails, and the constructed transport estimate
+on the noncompact real line. A separate native-completeness check constructs
+the actual W2 Cauchy limit and independently identifies it as N(0,1), distinct
+from every Dirac law. Gaussian second moments follow from native MemLp.
+All four contracts are pinned and every previous contract is retained. Entry
+23.01 remains Partial; P2 counts are unchanged. Completeness is discharged for
+both original W1/W2 metric domains under the stated complete-state hypotheses.
+Reverse weak-plus-moment criteria, general Wp theory and continuum-flow
+applications with discharged energy, epigraph and slope hypotheses remain.
 
 ## Incorporated upstream foundation
 
@@ -746,7 +780,7 @@ namespace adaptation above. Entry 4.09 gains exact pathwise evidence; 4.11 and
 counts are unchanged. Full integrated gates precede the merge commit, with
 dependency pins and the first agent's branch unchanged. General Harris and
 unbounded-observable laws, measurable coupling selection, infinite-mass
-gluing and W2 completeness remain separate.
+gluing remain separate. W2 completeness is proved in milestone 22.
 
 ## Existing P2 foundations, without inflated coverage
 
@@ -761,7 +795,7 @@ gluing and W2 completeness remain separate.
   `TwoTriangle` proves the extended W2 triangle, W1 comparison, probability
   separation and exact quadratic Dirac optima. `TwoMetric` constructs its actual
   finite-second-moment metric and W1 inclusion, and the metric JKO bridge preserves
-  the original feasible set and penalty. Milestone 21 proves W1 completeness; W2 completeness and convergence criteria remain; `toReal` has checked false triangle
+  the original feasible set and penalty. Milestones 21–22 prove W1 and W2 completeness; reverse convergence criteria remain; `toReal` has checked false triangle
   and separation claims when its relevant extended costs are infinite.
 - `Wasserstein.Real` constructs the quantile coupling and proves optimal W1 cost
   on the real line. `Game.Transport.Finite` proves optimal sorted equal-weight
@@ -780,7 +814,7 @@ gluing and W2 completeness remain separate.
   limits on complete compatible anchored geometries, for finite energies with
   closed epigraphs, lower bounds, nonnegative curvature and finite initial slope.
   The compatible Hilbert Wasserstein geometry and original-step discrete EVI are
-  constructed in milestone 11. W2 completeness, broader Wasserstein minimizers, continuum limits and
+  constructed in milestone 11; W2 completeness in milestone 22. Broader Wasserstein minimizers, continuum limits and
   diffusion identification remain.
 - Synchronous Langevin contraction is a pathwise same-noise estimate. It does not
   prove existence of a diffusion, a Gibbs invariant law, or sampling error to that law.
@@ -791,9 +825,9 @@ gluing and W2 completeness remain separate.
 | --- | --- | --- |
 | General potential MFG and control | 20.03, 20.09, 20.12–20.14 | The finite occupancy case is proved in milestone 2. Extend to population-dependent transitions, time-dependent states and general measures after constructing the corresponding dynamics and compactness/regularity theory. |
 | Finite transport duality and scaling | 23.04–23.07 | Compactness, finite attainment/gluing and unique entropic minima are proved in milestones 3–4; full finite dual attainment and complementary slackness are proved in milestone 18. Prove general measure-space duality, support-dependent entropic positivity and log-potential necessity, actual scaling updates, and convergence with explicitly discharged support assumptions. |
-| Wasserstein completeness, geometry and attainment | 23.01, 23.03, 23.08 | Gluing and actual W1/W2 metric domains are proved in milestones 5–8; probability/Polish optimal plans for extended nonnegative lower-semicontinuous costs in milestone 9, Banach displacement geodesics in milestone 10, and compatible Hilbert anchored geometry in milestone 11. Milestone 20 constructs actual countable joint laws retaining every original adjacent probability coupling. Milestone 21 constructs actual summable-jump limit laws with original tail estimates and proves W1 completeness using coupled fast Cauchy subsequences. Prove W2 completeness, weak-plus-moment convergence criteria and general geodesic-state extensions. |
+| Wasserstein completeness, geometry and attainment | 23.01, 23.03, 23.08 | Gluing and actual W1/W2 metric domains are proved in milestones 5–8; probability/Polish optimal plans for extended nonnegative lower-semicontinuous costs in milestone 9, Banach displacement geodesics in milestone 10, and compatible Hilbert anchored geometry in milestone 11. Milestone 20 constructs actual countable joint laws retaining every original adjacent probability coupling. Milestone 21 constructs actual summable-jump limit laws with original tail estimates and proves W1 completeness using coupled fast Cauchy subsequences. Milestone 22 proves quadratic mean tail estimates and W2 completeness from the same original countable joint laws. Prove reverse weak-plus-moment convergence criteria and general geodesic-state extensions. |
 | Wasserstein barycenters | 23.10 | Milestone 19 constructs actual finite-family compact-state barycenters over the original measure domain and exact W2 metric. Extend existence to broader noncompact states, and prove uniqueness, structural optimality, stability and approximation results under discharged hypotheses. |
-| General measure optimization and JKO | 23.09–23.16, 23.23 | The original JKO objective is identified with the constructed W2 metric in milestone 8; weak potential-energy semicontinuity and fixed-marginal compactness are proved in milestone 9, convex potential displacement inequalities in milestone 10, and finite-potential domain closure and original-step discrete EVIs on actual anchored W2 in milestone 11, constructed unique original-potential JKO minimizers in milestone 12, actual extended-potential minimizers without growth or input-energy bounds in milestone 13, compact-state minimizers for arbitrary weakly lower-semicontinuous nonnegative extended functionals in milestone 14, and noncompact-state minimizers from weakly compact finite energy sublevels in milestone 15. Establish actual entropy/interaction hypotheses, signed and broader penalty-based coercivity cases, and W2 completeness before deriving broader Wasserstein minimizers and continuum limits. |
+| General measure optimization and JKO | 23.09–23.16, 23.23 | The original JKO objective is identified with the constructed W2 metric in milestone 8; weak potential-energy semicontinuity and fixed-marginal compactness are proved in milestone 9, convex potential displacement inequalities in milestone 10, and finite-potential domain closure and original-step discrete EVIs on actual anchored W2 in milestone 11, constructed unique original-potential JKO minimizers in milestone 12, actual extended-potential minimizers without growth or input-energy bounds in milestone 13, compact-state minimizers for arbitrary weakly lower-semicontinuous nonnegative extended functionals in milestone 14, and noncompact-state minimizers from weakly compact finite energy sublevels in milestone 15. Establish actual entropy/interaction hypotheses, signed and broader penalty-based coercivity cases, then apply the proved W2 completeness to broader Wasserstein minimizers and continuum limits with discharged energy and slope hypotheses. |
 | Mean-field approximation and learning | 20.15–20.19, 23.21 | Milestone 16 constructs weighted discounted fictitious play, actual potential rates and full-history representative-agent gaps under explicit convex smooth-potential hypotheses. Extend to equal-weight, nonpotential and stochastic learning. Build actual finite-agent and particle laws, concentration/interaction and propagation estimates, then finite-population unilateral-deviation bounds. Representative-agent gaps do not establish propagation of chaos or finite-player approximate Nash guarantees. |
 | Measure differentiation and MFG PDEs | 20.02, 20.04, 20.11, 20.20–20.23 | Construct distribution-dependent dynamics and law lifts, prove Lions/Wasserstein derivatives, weak forward equations and HJB verification, then master/common-noise systems. Reuse validated P0/P1 ODE, stochastic-calculus and control progress. |
 | Elliptic realizations and discretized controls | 24.01–24.03, 24.06–24.09, 24.11–24.13, 24.16–24.18 | Milestone 17 proves actual projected optimization with trial-space-independent rate and prefactor from the original coercive weak data. Instantiate Sobolev and trace spaces, discharge coercivity from concrete PDE data, combine Galerkin approximation with control perturbation estimates, and extend to concrete finite elements, coordinate norms and inexact solves. |

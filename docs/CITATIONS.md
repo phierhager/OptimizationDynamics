@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 684 literature results, 2 original results, 392 folklore facts.
+Summary: 684 literature results, 2 original results, 394 folklore facts.
 
 ## Results from the literature
 
@@ -1075,6 +1075,7 @@ Summary: 684 literature results, 2 original results, 392 folklore facts.
 | `ProbabilityTheory.WassersteinTwoProbability.displacementInterpolation_dist` | The constructed displacement curve has exact constant W2 speed on the unit interval, on complete second-countable real normed Borel states. The curve, its finite moments and its optimal coupling are constructed from the two marginals. |
 | `ProbabilityTheory.WassersteinTwoProbability.displacementInterpolation_potential_le` | Actual extended nonnegative convex potential energies are displacement convex along the constructed W2 geodesic. Only pointwise convexity, nonnegativity and measurability of the original potential are inputs; infinite energies are included. |
 | `ProbabilityTheory.WassersteinTwoProbability.dist_sq_eq_cost` | The constructed squared metric distance is exactly the original real quadratic transport cost on its finite-second-moment domain. |
+| `ProbabilityTheory.WassersteinTwoProbability.instCompleteSpace` | The original second-moment W2 metric is complete on complete second-countable Borel metric states. Actual couplings construct the limit law and derive its finite second moment; no probability-metric completeness is assumed. |
 | `ProbabilityTheory.WassersteinTwoProbability.isometry_dirac` | Actual Dirac probabilities embed the original metric space isometrically into W2. |
 | `ProbabilityTheory.WassersteinTwoProbability.lipschitzWith_toWassersteinOneProbability` | The actual second-moment to first-moment map is 1-Lipschitz by W1 ≤ W2. |
 | `ProbabilityTheory.WassersteinTwoProbability.secondMoment_lt_top_iff` | Finiteness of a probability second moment is independent of its basepoint. |
@@ -1086,6 +1087,7 @@ Summary: 684 literature results, 2 original results, 392 folklore facts.
 | `ProbabilityTheory.exists_optimal_wassersteinOneCoupling` | The existing extended W1 coupling infimum is attained on complete second-countable Borel metric spaces, including infinite first moments and values. |
 | `ProbabilityTheory.exists_optimal_wassersteinTwoCoupling` | The existing quadratic coupling infimum is attained on complete second-countable Borel metric spaces, including infinite second moments and values. |
 | `ProbabilityTheory.exists_wassersteinOne_limit_of_summable_couplings` | Actual law limit and native weak convergence from summable original adjacent coupling costs. No limit measure, path, first moment or weak limit is assumed. |
+| `ProbabilityTheory.exists_wassersteinTwo_limit_of_summable_couplings` | Original adjacent probability couplings with summable quadratic mean jumps construct an actual native probability limit, with original W2 tail bounds and native weak convergence. No input moments, optimal plans or limit are assumed. |
 | `ProbabilityTheory.exists_wasserstein_barycenter_of_compact` | Actual barycenter existence on compact metric states, with finite original objective and optimality over every original second-moment measure. Original input moments, the output probability, and its moment are all derived. |
 | `ProbabilityTheory.exists_wasserstein_metric_barycenter_of_compact` | The selected original-cost minimizer is a genuine barycenter in the actual W2 metric. |
 | `ProbabilityTheory.isCompact_probabilityCouplings` | Fixed-marginal probabilities on complete second-countable Borel metric spaces form a weakly compact set. Native marginal tightness, product tightness and Prokhorov give compactness; no compact state domain is assumed. |

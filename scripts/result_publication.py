@@ -644,6 +644,7 @@ def zenodo_metadata(
     publication: Json | None,
     review_status: str = "automated_assessment",
     bibliography: dict[str, Entry] | None = None,
+    prior_doi: str | None = None,
 ) -> Json:
     """Prepare a per-result research object; IDs and DOI relations stay distinct from software."""
     metadata: Json = {
@@ -707,6 +708,10 @@ def zenodo_metadata(
     }
     if publication:
         metadata["doi"] = publication["doi"]
+    if prior_doi:
+        metadata["related_identifiers"].append(
+            {"identifier": prior_doi, "relation": "isNewVersionOf", "scheme": "doi"}
+        )
     if bibliography:
         references = []
         for citation in rev["novelty"]["literature"]:
@@ -815,6 +820,18 @@ def prepare_release(
                 publication=None,
                 review_status=assurance(record, rev, reviews, policy),
                 bibliography=entries,
+                prior_doi=next(
+                    (
+                        p["doi"]
+                        for p in sorted(
+                            publications["publications"],
+                            key=lambda item: item["version"],
+                            reverse=True,
+                        )
+                        if p["result_id"] == record["id"]
+                    ),
+                    None,
+                ),
             )
             result_reviews = [
                 r

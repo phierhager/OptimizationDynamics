@@ -147,7 +147,10 @@ downloads and SHA-256 checks the **public** archive as well as verifying record 
 verification badge requires a fresh matching report. Builds without that check explicitly say so.
 An observed publication is retained if subsequent network verification fails; rerunning resumes it.
 New revisions use Zenodo's `newversion` endpoint and replace only the inherited copy in the new
-private draft, preserving earlier published files and the result's concept DOI.
+private draft, preserving earlier published files and that account's concept DOI. A revision
+published by a different account receives its own concept DOI and an explicit `isNewVersionOf`
+relation to the preceding version; the permanent result ID continues across accounts. No earlier
+owner's credential is requested or reused.
 
 The archive cannot contain its own final checksum-bound publication approval without a circular
 hash. That final consent is retained in the append-only GitHub evidence/registry ledger. The workflow commits observed ledgers, generates citations and deploys the catalogue automatically. DOI records, intents and reviews

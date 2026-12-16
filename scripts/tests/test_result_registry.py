@@ -854,6 +854,8 @@ class FakeZenodo(zenodo_api.ZenodoClient):
         self.calls: list[tuple[str, str]] = []
         self.content = b""
         self.corrupt_bytes = False
+        self.public_owner = 456
+        self.new_id = 123
         self.draft: Json = {
             "id": 123,
             "owner": 456,
@@ -875,6 +877,8 @@ class FakeZenodo(zenodo_api.ZenodoClient):
         content: bytes | None = None,
     ) -> Json:
         self.calls.append((method, path))
+        if method == "POST" and path == "deposit/depositions":
+            self.draft["id"] = self.new_id
         if method == "POST" and path.endswith("/actions/newversion"):
             self.draft["id"] = 124
             self.draft["submitted"] = False
@@ -899,6 +903,7 @@ class FakeZenodo(zenodo_api.ZenodoClient):
             return {
                 "doi": f"10.5281/zenodo.{self.draft['id']}",
                 "conceptdoi": "10.5281/zenodo.100",
+                "owners": [{"id": self.public_owner}],
                 "links": {"self_html": f"https://zenodo.org/records/{self.draft['id']}"},
                 "metadata": copy.deepcopy(self.draft["metadata"]),
             }
@@ -1174,8 +1179,9 @@ def test_automated_metadata_prepares_hypotheses_and_uncertainty_without_authorsh
     assert catalogue == before
 
 
+@pytest.mark.parametrize("other_owner", [False, True])
 def test_zenodo_new_revision_uses_same_concept_and_only_edits_new_private_draft(
-    candidate: Candidate, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    candidate: Candidate, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, other_owner: bool
 ) -> None:
     root, catalogue, reviews, policy, publications, _ = candidate
     record, rev = author_attested(catalogue, reviews)
@@ -1216,11 +1222,24 @@ def test_zenodo_new_revision_uses_same_concept_and_only_edits_new_private_draft(
     )
     monkeypatch.setattr(zenodo_api, "verify_remote_reviews", lambda *args: [])
     client = FakeZenodo()
-    client.draft["files"] = [{"id": "inherited", "filename": record["id"] + "-v1.zip"}]
+    if other_owner:
+        client.public_owner = 999
+        client.new_id = 125
+    else:
+        client.draft["files"] = [{"id": "inherited", "filename": record["id"] + "-v1.zip"}]
     intent = zenodo_api.stage_release(root, release, record["id"], client)
-    assert intent["reserved_doi"] == "10.5281/zenodo.124"
-    assert ("POST", "deposit/depositions/123/actions/newversion") in client.calls
-    assert ("DELETE", "deposit/depositions/124/files/inherited") in client.calls
+    if other_owner:
+        assert intent["reserved_doi"] == "10.5281/zenodo.125"
+        assert not any(path.endswith("/actions/newversion") for _, path in client.calls)
+        assert {
+            "identifier": previous["doi"],
+            "relation": "isNewVersionOf",
+            "scheme": "doi",
+        } in client.draft["metadata"]["related_identifiers"]
+    else:
+        assert intent["reserved_doi"] == "10.5281/zenodo.124"
+        assert ("POST", "deposit/depositions/123/actions/newversion") in client.calls
+        assert ("DELETE", "deposit/depositions/124/files/inherited") in client.calls
     assert not any(
         method == "DELETE" and path.startswith("deposit/depositions/123/")
         for method, path in client.calls

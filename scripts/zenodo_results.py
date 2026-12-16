@@ -144,6 +144,9 @@ class ZenodoClient:
             rows = cast(object, self.request(f"deposit/depositions?size=100&page={page}"))
             if not isinstance(rows, list):
                 raise ValueError("Zenodo did not return the owned deposit inventory")
+            owners = {row.get("owner") for row in rows if isinstance(row.get("owner"), int)}
+            if self.account_id is None and len(owners) == 1:
+                self.account_id = owners.pop()
             for row in rows:
                 metadata = row.get("metadata", {})
                 if identifier in metadata.get("keywords", []) and metadata_hash in metadata.get(
@@ -194,6 +197,30 @@ def file_download(file: Json) -> str:
     if not isinstance(value, str):
         raise ValueError("Zenodo did not provide an archive download URL")
     return value
+
+
+def new_version_draft(
+    client: ZenodoClient, previous_publication: Json, identifier: str, rev: Json
+) -> Json:
+    """Resume or create an owned concept revision without duplicating a private draft."""
+    previous_id = previous_publication["record_url"].rsplit("/", 1)[1]
+    previous = client.request(f"deposit/depositions/{previous_id}")
+    latest_draft = previous.get("links", {}).get("latest_draft")
+    if latest_draft:
+        # The newversion response or receipt may have been lost before metadata seeding.
+        draft = client.request(latest_draft)
+        if draft.get("submitted") or str(draft["id"]) == previous_id:
+            latest_draft = None
+        elif identifier not in draft.get("metadata", {}).get("keywords", []) or draft[
+            "metadata"
+        ].get("version") not in {str(previous_publication["version"]), str(rev["version"])}:
+            raise ValueError("An unrelated draft exists for this concept; reconcile before staging")
+    if not latest_draft:
+        previous = client.request(
+            f"deposit/depositions/{previous_id}/actions/newversion", method="POST"
+        )
+        draft = client.request(previous["links"]["latest_draft"])
+    return draft
 
 
 def stage_release(root: Path, release: Path, identifier: str, client: ZenodoClient) -> Json:
@@ -248,6 +275,16 @@ def stage_release(root: Path, release: Path, identifier: str, client: ZenodoClie
         publication=None,
         review_status=assurance(record, rev, reviews, policy),
         bibliography=entries,
+        prior_doi=next(
+            (
+                p["doi"]
+                for p in sorted(
+                    publications["publications"], key=lambda item: item["version"], reverse=True
+                )
+                if p["result_id"] == identifier
+            ),
+            None,
+        ),
     )
     if metadata != expected_metadata:
         raise ValueError("Prepared Zenodo metadata differs from the recorded research object")
@@ -300,29 +337,25 @@ def stage_release(root: Path, release: Path, identifier: str, client: ZenodoClie
                 )
         elif previous_publication:
             previous_id = previous_publication["record_url"].rsplit("/", 1)[1]
-            previous = client.request(f"deposit/depositions/{previous_id}")
-            latest_draft = previous.get("links", {}).get("latest_draft")
-            if latest_draft:
-                # The newversion response or receipt may have been lost before metadata seeding.
-                draft = client.request(latest_draft)
-                if draft.get("submitted") or str(draft["id"]) == previous_id:
-                    latest_draft = None
-                elif identifier not in draft.get("metadata", {}).get("keywords", []) or draft[
-                    "metadata"
-                ].get("version") not in {str(previous_publication["version"]), str(rev["version"])}:
-                    raise ValueError(
-                        "An unrelated draft exists for this concept; reconcile before staging"
-                    )
-            if not latest_draft:
-                previous = client.request(
-                    f"deposit/depositions/{previous_id}/actions/newversion", method="POST"
+            public = client.request(f"records/{previous_id}")
+            owners = {str(owner["id"]) for owner in public.get("owners", [])}
+            if owners and str(client.account_id) not in owners:
+                # Another person's new revision gets its own concept, linked by permanent ID
+                # and the explicit isNewVersionOf relation. Never borrow the earlier owner's token.
+                draft = client.request(
+                    "deposit/depositions",
+                    method="POST",
+                    payload={"metadata": dict(metadata, prereserve_doi=True)},
                 )
-                draft = client.request(previous["links"]["latest_draft"])
+                previous_publication = None
+            else:
+                draft = new_version_draft(client, previous_publication, identifier, rev)
         else:
             # Seed identity atomically with creation so a lost response remains discoverable.
-            initial_metadata = dict(metadata, prereserve_doi=True)
             draft = client.request(
-                "deposit/depositions", method="POST", payload={"metadata": initial_metadata}
+                "deposit/depositions",
+                method="POST",
+                payload={"metadata": dict(metadata, prereserve_doi=True)},
             )
         deposition_id = draft["id"]
         write_json(

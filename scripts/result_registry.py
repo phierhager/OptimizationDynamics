@@ -859,7 +859,7 @@ def validate(
     seen_dois: set[str] = set()
     seen_versions: set[tuple[str, int]] = set()
     concept_owners: dict[str, str] = {}
-    result_concepts: dict[str, str] = {}
+    result_concepts: dict[tuple[str, int | None], str] = {}
     for publication in publications["publications"]:
         key = publication["result_id"], publication["version"]
         if key not in indexed or key in seen_versions or publication["doi"] in seen_dois:
@@ -878,9 +878,13 @@ def validate(
             raise ValueError("A version DOI and concept DOI must be distinct")
         if concept := publication["concept_doi"]:
             owner = concept_owners.setdefault(concept, publication["result_id"])
-            previous_concept = result_concepts.setdefault(publication["result_id"], concept)
+            archival_intent = intent_map.get(publication.get("intent_sha256", ""), {})
+            context = (publication["result_id"], archival_intent.get("zenodo_owner_id"))
+            previous_concept = result_concepts.setdefault(context, concept)
             if owner != publication["result_id"] or previous_concept != concept:
-                raise ValueError("A concept DOI must identify exactly one result across versions")
+                raise ValueError(
+                    "A concept DOI must identify one result and remain stable within its account"
+                )
         intent_hash = publication.get("intent_sha256", digest(publication))
         if "intent_sha256" in publication:
             intent = intent_map.get(intent_hash)
@@ -1122,6 +1126,18 @@ def verify_remote_reviews(
         actual = remote_json(f"https://zenodo.org/api/records/{record_id}")
         if actual.get("doi") != publication["doi"] or actual.get("submitted") is False:
             raise ValueError("DOI has not been confirmed by the public Zenodo record")
+        bound_intent = next(
+            (
+                item
+                for item in load_intents(root)["intents"]
+                if digest(item) == publication.get("intent_sha256")
+            ),
+            None,
+        )
+        if bound_intent and "zenodo_owner_id" in bound_intent:
+            owners = {str(owner["id"]) for owner in actual.get("owners", [])}
+            if str(bound_intent["zenodo_owner_id"]) not in owners:
+                raise ValueError("Published record belongs to a different personal Zenodo account")
         registered = next(r for r in catalogue["results"] if r["id"] == publication["result_id"])
         rev = registered["revisions"][publication["version"] - 1]
         metadata = actual["metadata"]

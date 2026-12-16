@@ -161,6 +161,7 @@ jobs:
 
   deploy:
     needs: catalogue
+    if: always() && needs.catalogue.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       pages: write

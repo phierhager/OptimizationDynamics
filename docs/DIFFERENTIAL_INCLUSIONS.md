@@ -23,7 +23,7 @@ The Lean modules are:
   the joined curve. `ODE.exists_global_bounded_differential_inclusion_solution`
   instantiates this construction with the raw bounded-correspondence engine.
   The separate unit-existence composition lemma is also reusable for time-dependent
-  fields, but does not by itself prove existence from raw time-dependent data.
+  fields. The nonautonomous engine below supplies that raw existence step.
 - [LinearGrowth](../OptimizationDynamics/ForMathlib/Analysis/ODE/DifferentialInclusion/LinearGrowth.lean):
   a radial truncation reduces the finite-interval problem to the bounded engine.
   Native absolute continuity and signed L¹ comparison derive the trapping bound,
@@ -43,8 +43,7 @@ The Lean modules are:
 The bounded modules likewise expose selected actual paths and their specifications.
 The global statements allow any real initial time and any initial state. They assert
 existence; uniqueness generally fails for multivalued or merely upper-hemicontinuous
-fields. Raw nonautonomous existence and infinite-dimensional inclusion existence
-require further results.
+fields. General infinite-dimensional inclusion existence requires further results.
 
 The [regressions](../OptimizationDynamicsTest/DifferentialInclusion.lean) identify the
 actual selected solution for `F(x) = {x}` as `exp(t-s) x₀`, including an unbounded
@@ -57,3 +56,39 @@ The [source audit](UPSTREAM_COMPATIBILITY.md) records the selected Apache-2.0
 arguments and native APIs. The classical Marchaud predicate deliberately includes
 global linear growth; the audited source's weaker locally bounded predicate alone
 does not supply this global guarantee. Dependency and toolchain pins are unchanged.
+
+## Nonautonomous fields from original space-time data
+
+[Nonautonomous](../OptimizationDynamics/ForMathlib/Analysis/ODE/DifferentialInclusion/Nonautonomous.lean)
+constructs actual trajectories for `γ′(t) ∈ F(t, γ(t))` on finite-dimensional real
+normed spaces. The original fibers must be nonempty and convex, and the space-time
+graph `{((t,x),v) | v ∈ F(t,x)}` must be closed. On a finite interval, a uniform
+linear state-growth bound suffices. For a global forward path, the coefficient
+may depend on the compact time interval:
+
+`∀ a b, ∃ C ≥ 0, ∀ t ∈ [a,b], ∀ v ∈ F(t,x), ‖v‖ ≤ C (1 + ‖x‖)`.
+
+`ODE.exists_nonautonomous_differential_inclusion_solution` clamps time to the
+requested interval inside an augmented autonomous clock-and-state correspondence.
+The already proved linear-growth engine constructs a path. Native absolute
+continuity and the clock's a.e. derivative of one prove that its clock equals the
+original time everywhere on the interval. Projection to the state coordinate
+then proves membership in the original inclusion a.e. The path has its prescribed
+initial value, native absolute continuity and a finite Lipschitz constant.
+
+`ODE.exists_global_nonautonomous_differential_inclusion_solution` constructs
+successive unit-interval solutions using these original hypotheses and joins
+them with the proved continuation theorem. The actual selected
+`ODE.nonautonomousDifferentialInclusionSolution` has native absolute continuity
+and Lipschitz bounds on every forward compact interval, and satisfies the original
+inclusion a.e. on the whole forward half-line. No path, trapping certificate or
+local solution family is an input.
+
+The [nonautonomous regressions](../OptimizationDynamicsTest/NonautonomousInclusion.lean)
+identify the actual selected trajectory for `F(t,x) = {t*x}` as
+`exp((t²-s²)/2) x₀` from every initial time `s`. A separate proof rules out a single
+linear-growth coefficient uniform on the whole time line. A time-varying interval
+fiber with inward radial constraint forces the actual selected path from zero
+to stay zero. These statements do not claim uniqueness or a restart law for arbitrary
+multivalued selections. Merely measurable time dependence, without a closed
+space-time graph, remains outside this construction.

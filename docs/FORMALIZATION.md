@@ -102,6 +102,9 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
   upper-hemicontinuous, nonempty closed convex data on finite-dimensional real
   normed spaces. Classical Marchaud data and a closed-graph factory give global
   forward paths with native absolute continuity and derived exponential bounds.
+  Nonautonomous fields with a closed space-time graph, nonempty convex values and
+  linear state growth uniform on each compact time interval also construct actual
+  global forward paths; a whole-time uniform growth coefficient is unnecessary.
 - [Forward invariance and inputs](INVARIANCE_AND_INPUTS.md) derive closed-ball
   invariance, quantitative dissipativity and additive input-to-state bounds for
   actual constructed measurable-time ODE trajectories in Hilbert spaces.

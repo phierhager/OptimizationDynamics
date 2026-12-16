@@ -52,3 +52,55 @@ info: @OptimizationDynamics.exists_finite_isExtendedJKOStep_of_compact : ∀ {X 
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.exists_finite_isExtendedJKOStep_of_compact
+
+/--
+info: @ODE.exists_nonautonomous_differential_inclusion_solution : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] {F : ℝ → E → Set E},
+  (∀ (t : ℝ) (x : E), (F t x).Nonempty) →
+    (∀ (t : ℝ) (x : E), Convex ℝ (F t x)) →
+      IsClosed {q | q.2 ∈ F q.1.1 q.1.2} →
+        ∀ {a b : ℝ},
+          a < b →
+            ∀ {C : NNReal},
+              (∀ t ∈ Set.Icc a b, ∀ (x v : E), v ∈ F t x → ‖v‖ ≤ ↑C * (1 + ‖x‖)) →
+                ∀ (x₀ : E),
+                  ∃ γ,
+                    γ a = x₀ ∧
+                      (∃ K, LipschitzWith K γ) ∧
+                        AbsolutelyContinuousOnInterval γ a b ∧
+                          ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b), ∃ v, HasDerivAt γ v t ∧ v ∈ F t (γ t)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.exists_nonautonomous_differential_inclusion_solution
+
+/--
+info: @ODE.exists_global_nonautonomous_differential_inclusion_solution : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] {F : ℝ → E → Set E},
+  (∀ (t : ℝ) (x : E), (F t x).Nonempty) →
+    (∀ (t : ℝ) (x : E), Convex ℝ (F t x)) →
+      IsClosed {q | q.2 ∈ F q.1.1 q.1.2} →
+        (∀ (a b : ℝ), ∃ C, ∀ t ∈ Set.Icc a b, ∀ (x v : E), v ∈ F t x → ‖v‖ ≤ ↑C * (1 + ‖x‖)) →
+          ∀ (s : ℝ) (x₀ : E),
+            ∃ γ,
+              γ s = x₀ ∧
+                (∀ T ≥ s, AbsolutelyContinuousOnInterval γ s T) ∧
+                  (∀ T ≥ s, ∃ K, LipschitzOnWith K γ (Set.Icc s T)) ∧
+                    ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Ici s), ∃ v, HasDerivAt γ v t ∧ v ∈ F t (γ t)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.exists_global_nonautonomous_differential_inclusion_solution
+
+/--
+info: @ODE.nonautonomousDifferentialInclusionSolution_spec : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] {F : ℝ → E → Set E}
+  (hne : ∀ (t : ℝ) (x : E), (F t x).Nonempty) (hconv : ∀ (t : ℝ) (x : E), Convex ℝ (F t x))
+  (hgraph : IsClosed {q | q.2 ∈ F q.1.1 q.1.2})
+  (hgrowth : ∀ (a b : ℝ), ∃ C, ∀ t ∈ Set.Icc a b, ∀ (x v : E), v ∈ F t x → ‖v‖ ≤ ↑C * (1 + ‖x‖)) (s : ℝ) (x₀ : E),
+  have γ := ODE.nonautonomousDifferentialInclusionSolution hne hconv hgraph hgrowth s x₀;
+  γ s = x₀ ∧
+    (∀ T ≥ s, AbsolutelyContinuousOnInterval γ s T) ∧
+      (∀ T ≥ s, ∃ K, LipschitzOnWith K γ (Set.Icc s T)) ∧
+        ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Ici s), ∃ v, HasDerivAt γ v t ∧ v ∈ F t (γ t)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.nonautonomousDifferentialInclusionSolution_spec

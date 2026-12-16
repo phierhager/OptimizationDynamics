@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 680 literature results, 2 original results, 329 folklore facts.
+Summary: 680 literature results, 2 original results, 332 folklore facts.
 
 ## Results from the literature
 
@@ -726,9 +726,12 @@ Summary: 680 literature results, 2 original results, 329 folklore facts.
 | `ODE.IsLocallyCaratheodoryLipschitz.add_linear_input` | Original drift data and a locally integrable input construct the driven field data. |
 | `ODE.IsMarchaudMap.growthCoefficient` | A growth coefficient selected from the original regularity data. |
 | `ODE.exists_global_filippov_solution` | **Constructed global Filippov solutions from original a.e. linear growth.** The original field may be discontinuous and need not be measurable. The measure must be positive on nonempty open sets. No essential-convexification regularity, solution, solution family, or trapping region is an input. |
+| `ODE.exists_global_nonautonomous_differential_inclusion_solution` | **Global forward nonautonomous inclusion existence with locally uniform linear growth.** Original closed space-time graphs and nonempty convex values construct an actual global forward solution when every compact time interval has a uniform linear state-growth coefficient. No coefficient uniform on the whole time line is required. |
+| `ODE.exists_nonautonomous_differential_inclusion_solution` | **Finite-interval nonautonomous inclusion existence from original space-time data.** A closed graph, nonempty convex values and a uniform linear state-growth bound on the requested interval construct an actual locally Lipschitz native AC solution. The clock is proved to equal the original time; no path, trapping region or solution family is supplied. |
 | `ODE.filippovSolution` | An actual curve selected from public proved Filippov existence. |
 | `ODE.isClosed_graph_filippovSet` | **The graph of essential convexification is closed for every field.** The neighborhood radius can be reduced uniformly around the base point; no field continuity or boundedness is needed for this closed-graph conclusion. |
 | `ODE.isMarchaudMap_filippovSet_of_ae_linearGrowth` | **Original a.e. linear growth makes the essential convexification a Marchaud map.** Positivity of open sets, native compact intersection, the closed-graph theorem, and the existing compact-tube criterion derive all correspondence regularity conditions. |
+| `ODE.nonautonomousDifferentialInclusionSolution` | An actual nonautonomous trajectory selected after public proved global existence. |
 | `ODE.nonempty_filippovSet_of_ae_local_bound` | **Nonempty Filippov values from an original a.e. local field bound.** The field need not be continuous or measurable, and the source space need not be finite dimensional. Native positivity of open sets prevents deletion of an entire neighborhood by null sets. |
 | `OptimizationDynamics.ConvexDuality.apply_sub_le_fenchelConjugateOn` | The defining Fenchel–Young lower bound, valid for arbitrary objectives. |
 | `OptimizationDynamics.ConvexDuality.exists_fenchelDualValue_eq_primal_of_continuousAt` | The usual continuity qualification supplies the explicit local finite upper bound: the second objective is continuous at an interior effective-domain image of a feasible point. |

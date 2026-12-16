@@ -925,6 +925,9 @@
 "ProbabilityTheory.WassersteinTwoProbability.displacementInterpolation_dist" = "Constructed constant-speed Wasserstein-2 displacement geodesics on separable real Banach states"
 "ProbabilityTheory.WassersteinTwoProbability.displacementInterpolation_potential_le" = "Displacement convexity of actual extended nonnegative convex potential energies"
 
+"ODE.exists_nonautonomous_differential_inclusion_solution" = "Nonautonomous inclusion existence from original space-time data"
+"ODE.exists_global_nonautonomous_differential_inclusion_solution" = "Global nonautonomous inclusion existence with locally uniform linear growth"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

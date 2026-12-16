@@ -444,6 +444,19 @@ unchanged; all seven upstream pins are retained. The integrated branch runs the
 complete gates before the merge commit. Initial points merely in the graph-domain
 closure retain the earlier continuous integral-solution scope.
 
+Upstream `d60827b99e0dab4bb554cef8c08cd6785a0399c5` constructs actual finite
+and global forward nonautonomous inclusion trajectories on finite-dimensional
+real normed states. Original closed space-time graphs, nonempty convex fibers
+and linear state growth uniform on each compact time interval suffice. A proved
+clock reduction and the existing autonomous and continuation engines derive
+native local absolute continuity and the original a.e. inclusion. The selected
+path is identified for x′=t*x and a genuinely multivalued time-dependent inward
+fiber. Merely measurable time dependence and general infinite-dimensional
+existence remain outside this construction. The original source and regression
+are preserved exactly, and its three pins follow all P2 pins. No P2 label changes
+or distribution-dependent stochastic/PDE conclusions are inferred. The full
+integrated gates precede the merge commit; the first agent's branch is untouched.
+
 ## Existing P2 foundations, without inflated coverage
 
 - Finite discounted MFGs already construct occupancies, consistent equilibria,

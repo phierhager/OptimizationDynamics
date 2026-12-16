@@ -280,6 +280,7 @@ public import OptimizationDynamics.ForMathlib.Analysis.ODE.DifferentialInclusion
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.DifferentialInclusion.Continuation
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.DifferentialInclusion.LinearGrowth
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.DifferentialInclusion.Marchaud
+public import OptimizationDynamics.ForMathlib.Analysis.ODE.DifferentialInclusion.Nonautonomous
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.Evolution
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.Filippov.Basic
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.Filippov.Compact

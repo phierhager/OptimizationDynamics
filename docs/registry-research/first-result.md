@@ -48,7 +48,7 @@ The literature searches are not exhaustive. The source paper’s proof appears d
 
 ## Attribution
 
-**Philip Hierhager is the sole mathematical author and formalizer of this result.**
+**Philip Hierhager is the mathematical author and formalizer of this result.**
 ORCID: `0009-0009-9503-509X`; GitHub: `phierhager`.
 This follows the author's explicit correction in the publication review. Coauthors of the cited
 paper are credited as prior literature, not as theorem-deposit authors.
@@ -74,7 +74,7 @@ the archived result; it does not certify originality, independent review or jour
 - Public Zenodo record: [25291525](https://zenodo.org/records/25291525).
 - Published version DOI: [10.5281/zenodo.25291525](https://doi.org/10.5281/zenodo.25291525).
 - Concept DOI: [10.5281/zenodo.25291524](https://doi.org/10.5281/zenodo.25291524).
-- Result revision: **3**; sole author/formalizer: **Philip Hierhager**.
+- Result revision: **3**; author/formalizer: **Philip Hierhager**.
 - Archive: `ODR-f362affc292a5ec584b0ee8a32df3753-v3.zip`, 14,963,673 bytes.
 - Archive SHA-256: `8aaae5a8512ba5750660bfb582846fa4bddee4c08d42807dc23023d0da435df7`.
 - Metadata SHA-256: `bf04ff496c7541de78e492a94a4a5a396e475cde4d658ee180866eb3d1f24366`.

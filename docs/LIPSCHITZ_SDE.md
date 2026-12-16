@@ -1,0 +1,54 @@
+# Constructed scalar Lipschitz Wiener SDEs
+
+[LipschitzSDE](../OptimizationDynamics/Probability/LipschitzSDE.lean) constructs
+strong solutions of the original scalar autonomous equation
+
+```text
+dX_t = b(X_t) dt + σ(X_t) dW_t,   X₀ = x₀,
+```
+
+on every finite nonnegative horizon of the constructed original Wiener
+probability. The inputs are original globally Lipschitz functions `b, σ : ℝ → ℝ`,
+their native Lipschitz bounds, a deterministic initial value and a horizon.
+Neither coefficient needs a global bound. No probability law, solution,
+integral, convergence estimate or small-horizon certificate is supplied.
+
+The theorem constructs a predictable process `X` in the native predictable `L²`
+class and a diffusion integrand `H` in that space. The class `H` represents the
+actual function `σ(X)`. On one full-measure set the original integral equation
+
+```text
+X_t = x₀ + ∫₀ᵗ b(X_s) ds + M_H(t)
+```
+
+holds simultaneously for every `t ≤ T`. Here `M_H` is the actual
+[continuous Wiener integral](WIENER_CALCULUS.md), whose terminal value is the
+original unique terminal operator. Almost every solution path is continuous on
+`[0,T]`; continuity is proved rather than assumed as a solution field.
+
+Any other solution satisfying the stated predictable square-integrability
+conditions is indistinguishable from the constructed solution on that horizon.
+The theorem compares actual paths and the original coefficients. It includes
+zero horizon, zero diffusion and zero coefficient Lipschitz constants. It does
+not identify versions at every point outside the full-measure set or constrain
+their values beyond the selected horizon.
+
+The engine is the attributed
+[formal-mathfin arbitrary-horizon Picard proof](https://github.com/formal-applied-math/formal-mathfin/blob/61178a4b01dcf27f4da05705c876d2dd6f6ae6c5/MathFin/Probability/Brownian/Ito/Filtered/SDEGlobal.lean).
+Native predictable `Lp`, the existing constructed integral, band-energy bounds
+and factorial contraction of Picard iterates yield existence and uniqueness for
+every horizon. The [calculus audit](WIENER_CALCULUS.md) records the exact source
+closure, compatibility changes and excluded unfinished statements. The root
+toolchain and dependency pins are retained.
+
+[Regressions](../OptimizationDynamicsTest/WienerCalculus.lean) construct the
+Ornstein–Uhlenbeck equation with drift `−2x`, volatility `3`, initial value `5`
+and horizon `7`. For zero drift and diffusion, the constructed solver's own
+equation and the actual zero-integrand theorem identify its path as the constant
+`x₀`, simultaneously at all times on the horizon.
+
+The contribution is the checked integration of known SDE proofs and their
+original-Wiener interfaces. No mathematical originality claim is made. Time-
+dependent or local coefficients, multidimensional states and noise, weak
+solutions, comparison with broader local solution classes and a single assembled
+infinite-horizon solution remain further scope.

@@ -52,7 +52,9 @@ reused. The Lean/mathlib v4.34.1 toolchain and all dependency pins are unchanged
 the complete newer projects are not claimed as compatible dependencies.
 
 This establishes the terminal predictable `L²` integral and its isometry and
-uniqueness. A simultaneous continuous martingale version, a general Itô formula,
-local integration, semimartingale integration and SDE existence are further
-scope. The mathematical construction is known; the contribution is its checked
-integration and native interfaces, with no claim of mathematical originality.
+uniqueness. The [continuous calculus](WIENER_CALCULUS.md) adds a continuous native
+martingale version and the bounded-derivative `C²` chain rule, using the same
+original terminal operator. [Scalar Lipschitz SDEs](LIPSCHITZ_SDE.md) give strong
+solutions on every finite horizon. Local and semimartingale integration remain
+further scope. The mathematical construction is known; the contribution is its
+checked integration and native interfaces, with no mathematical originality claim.

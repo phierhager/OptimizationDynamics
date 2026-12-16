@@ -51,6 +51,8 @@ uses the constructed original Wiener probability.
 This integrates real Brownian motion and its basic filtration and path laws.
 The [predictable L² integral](ITO_INTEGRAL.md) separately integrates an existing
 proved construction from formal-mathfin and specializes it to this original
-Wiener probability. An Itô formula, SDE solver and Brownian strong Markov theorem
-remain further scope. The BrownianMotion axiomatic integral interface is not
-counted as a constructed integral.
+Wiener probability. [Continuous calculus](WIENER_CALCULUS.md) adds the actual
+continuous integral martingale and a bounded-derivative `C²` Itô formula;
+[scalar Lipschitz SDEs](LIPSCHITZ_SDE.md) construct strong solutions on every
+finite horizon. A Brownian strong Markov theorem remains further scope. The
+BrownianMotion axiomatic integral interface is not counted as a constructed integral.

@@ -1,5 +1,46 @@
 # Upstream compatibility audit
 
+## Integrated continuous Wiener calculus and scalar SDEs
+
+The [calculus guide](WIENER_CALCULUS.md) and [SDE guide](LIPSCHITZ_SDE.md) state
+the exact real, finite-horizon interfaces. An additional 71 mathematical modules
+from formal-mathfin revision `61178a4b01dcf27f4da05705c876d2dd6f6ae6c5`, 16 selected
+BrownianMotion support modules from fork revision
+`5c2a915460b5616089741b52c1d7fe9ed1b37b23`, and two selected native preservation
+ports from mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` extend the
+earlier terminal-integral construction. The exact pinned mathlib remains
+`d13f23b723b8a846827a245b89c10fc7d3f11612` under Lean v4.34.1.
+
+The complete selected mathematical closure compiled separately with warnings
+treated as errors. Its semantic audit covered 3130 declarations in 130 modules
+and found only the standard axioms. The constructed-Wiener interfaces also
+passed a semantic audit, covering 3333 declarations in 136 modules. Native
+predictable `Lp`, conditional expectation, original filtrations, Gaussian laws,
+the Wiener probability and the existing terminal integral are reused.
+
+The selected fork files omit eight unfinished bounds, submartingale and limit
+statements and the results depending on them. The proved weak maximal inequality
+suffices for continuous modification; unfinished stronger inequalities and
+uniformly integrable martingale limit assertions are not imported as facts.
+Each module retains the actual source path, full revision, original available
+author notices and license, and an explicit selection/change description.
+
+Compatibility uses direct imports across the earlier minimal-import boundaries,
+native `enorm` names and measurable-set indicator APIs, explicit simple-function
+sums and set extensionality, and the pinned uniform-integrability definition.
+Its existing finite bound is proved equivalent to a finite norm supremum, so the
+source proofs retain the native definition. Missing limit-process preservation
+lemmas reuse the existing native limit process; stopping-time congruence reuses
+the earlier native filtration-completeness section. No source definition in a
+pinned dependency is overwritten, and the unused pricing convention is excluded.
+
+The public interfaces give the continuous original integral martingale and
+version uniqueness, the bounded-derivative C² Itô formula for actual predictable
+L² integrands, and predictable square-integrable scalar autonomous Lipschitz SDE
+solutions on every finite horizon, with the simultaneous original equation and
+pathwise uniqueness in the stated class. General local and semimartingale
+integration, broader SDE coefficients and infinite-horizon assembly remain.
+
 ## Integrated predictable L² Brownian integral
 
 The [integral guide](ITO_INTEGRAL.md) records the precise constructed operator,

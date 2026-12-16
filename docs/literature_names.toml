@@ -917,6 +917,9 @@
 "OptimizationDynamics.existsUnique_wiener_measure" = "Constructed unique continuous-path Wiener probability with native Brownian laws and natural-filtration martingale structure"
 "OptimizationDynamics.existsUnique_brownian_ito_integral" = "Constructed unique predictable square-integrable integral for original filtered real Brownian data"
 "OptimizationDynamics.existsUnique_wiener_ito_integral" = "Constructed unique predictable square-integrable integral on the original continuous-path Wiener probability"
+"OptimizationDynamics.exists_wiener_ito_integral_process" = "Constructed continuous predictable Wiener integral martingale with unique finite-horizon version"
+"OptimizationDynamics.wiener_ito_formula" = "Ito chain rule for actual predictable square-integrable Wiener integrands and bounded C2 derivatives"
+"OptimizationDynamics.exists_unique_wiener_lipschitz_sde" = "Constructed pathwise-unique scalar autonomous globally Lipschitz SDE solutions on every finite Wiener horizon"
 
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }

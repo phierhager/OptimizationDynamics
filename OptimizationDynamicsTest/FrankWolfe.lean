@@ -4,6 +4,8 @@ SPDX-License-Identifier: Apache-2.0
 -/
 
 import OptimizationDynamics.Convergence.FrankWolfe.Basic
+import OptimizationDynamics.Convergence.FrankWolfe.LineSearch
+import OptimizationDynamics.Convergence.FrankWolfe.ShortStep
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.Convex.Mul
 import Mathlib.Analysis.Calculus.FDeriv.Mul
@@ -134,5 +136,108 @@ example : ¬ ((fun x : ℝ ↦ x) (frankWolfe C_compact C_nonempty
     (fun _ ↦ ContinuousLinearMap.id ℝ ℝ) 1 0) - (-1) ≤
       2 * ((0 : ℝ) * Metric.diam (Icc (-1 : ℝ) 1) ^ 2) / (0 + 2)) := by
   norm_num
+
+private def start : Icc (-1 : ℝ) 1 := ⟨1, by norm_num⟩
+
+private lemma Q_continuous : ContinuousOn Q (Icc (-1 : ℝ) 1) :=
+  fun x _ ↦ (Q_derivative x).continuousAt.continuousWithinAt
+
+private def linePath :=
+  frankWolfeLineSearch C_compact C_nonempty Q_convex.1 Q_continuous D start
+
+private def shortPath :=
+  frankWolfeShortStepIterate C_compact C_nonempty Q_convex.1 1 D start
+
+private lemma start_atom : frankWolfeAtom C_compact C_nonempty (D start) = -1 :=
+  atom_pos (by norm_num [start])
+
+-- Canonical steps oscillate; the two minimizing variants reach zero on the first update.
+example : (shortPath 1 : ℝ) = 0 := by
+  have hγ : frankWolfeShortStepSize C_compact C_nonempty 1 D start = 1 / 2 := by
+    unfold frankWolfeShortStepSize
+    rw [start_atom]
+    change min (1 : ℝ) (((1 : ℝ) - (-1)) * 1 / (1 * ‖(1 : ℝ) - (-1)‖ ^ 2)) = 1 / 2
+    norm_num
+  change (1 - frankWolfeShortStepSize C_compact C_nonempty 1 D start) * (start : ℝ) +
+    frankWolfeShortStepSize C_compact C_nonempty 1 D start *
+      frankWolfeAtom C_compact C_nonempty (D start) = 0
+  rw [hγ, start_atom]
+  norm_num [start]
+
+example : (linePath 1 : ℝ) = 0 := by
+  have hcand : frankWolfeStep C_compact C_nonempty D (1 / 2) (start : ℝ) = 0 := by
+    unfold frankWolfeStep
+    rw [start_atom]
+    norm_num [start]
+  have hh := frankWolfeLineSearchStep_objective_le C_compact C_nonempty Q_convex.1
+    Q_continuous D start (by norm_num : (1 / 2 : ℝ) ∈ Icc (0 : ℝ) 1)
+  rw [hcand] at hh
+  change Q (linePath 1) ≤ Q 0 at hh
+  have hs : (linePath 1 : ℝ) ^ 2 = 0 := by
+    norm_num [Q] at hh
+    nlinarith [sq_nonneg (linePath 1 : ℝ)]
+  exact sq_eq_zero_iff.mp hs
+
+-- Every horizon is certified from actual derivatives and regularity, without input minima.
+example {n : ℕ} (hn : 1 ≤ n) : Q (linePath n) ≤
+    2 * Metric.diam (Icc (-1 : ℝ) 1) ^ 2 / ((n : ℝ) + 2) := by
+  simpa [linePath, Q] using frankWolfeLineSearch_objective_le C_compact C_nonempty
+    Q_convex Q_continuous (fun x _ ↦ Q_derivative x) D_lipschitz start
+    (by norm_num : (0 : ℝ) ∈ Icc (-1 : ℝ) 1) hn
+
+example {n : ℕ} (hn : 1 ≤ n) : Q (shortPath n) ≤
+    2 * Metric.diam (Icc (-1 : ℝ) 1) ^ 2 / ((n : ℝ) + 2) := by
+  simpa [shortPath, Q] using frankWolfeShortStepIterate_objective_le C_compact C_nonempty
+    Q_convex (fun x _ ↦ Q_derivative x) D_lipschitz (by norm_num) start
+    (by norm_num : (0 : ℝ) ∈ Icc (-1 : ℝ) 1) hn
+
+example {K : ℕ} (hK : 1 ≤ K) : ∃ k ∈ Finset.Icc K (2 * K),
+    GapLE D (Icc (-1 : ℝ) 1) (linePath k)
+      (9 * Metric.diam (Icc (-1 : ℝ) 1) ^ 2 / (2 * ((K : ℝ) + 1))) := by
+  simpa [linePath] using frankWolfeLineSearch_exists_gap_le C_compact C_nonempty
+    Q_convex Q_continuous (fun x _ ↦ Q_derivative x) D_lipschitz start hK
+
+example {K : ℕ} (hK : 1 ≤ K) : ∃ k ∈ Finset.Icc K (2 * K),
+    GapLE D (Icc (-1 : ℝ) 1) (shortPath k)
+      (9 * Metric.diam (Icc (-1 : ℝ) 1) ^ 2 / (2 * ((K : ℝ) + 1))) := by
+  simpa [shortPath] using frankWolfeShortStepIterate_exists_gap_le C_compact C_nonempty
+    Q_convex (fun x _ ↦ Q_derivative x) D_lipschitz (by norm_num) start hK
+
+example : ∃ z ∈ Icc (-1 : ℝ) 1, IsMinOn Q (Icc (-1 : ℝ) 1) z ∧
+    Filter.Tendsto (fun n ↦ Q (linePath n)) Filter.atTop (nhds (Q z)) := by
+  exact frankWolfeLineSearch_exists_minimum_tendsto C_compact C_nonempty Q_convex
+    Q_continuous (fun x _ ↦ Q_derivative x) D_lipschitz start
+
+example : ∃ z ∈ Icc (-1 : ℝ) 1, IsMinOn Q (Icc (-1 : ℝ) 1) z ∧
+    Filter.Tendsto (fun n ↦ Q (shortPath n)) Filter.atTop (nhds (Q z)) := by
+  exact frankWolfeShortStepIterate_exists_minimum_tendsto C_compact C_nonempty Q_convex
+    (fun x _ ↦ Q_derivative x) D_lipschitz (by norm_num) start
+
+example : Antitone (fun n ↦ Q (linePath n)) ∧
+    ∃ v : ℝ, Filter.Tendsto (fun n ↦ Q (linePath n)) Filter.atTop (nhds v) :=
+  frankWolfeLineSearch_objective_monotone_limit C_compact C_nonempty Q_convex.1
+    Q_continuous D start
+
+example : Antitone (fun n ↦ Q (shortPath n)) ∧
+    ∃ v : ℝ, Filter.Tendsto (fun n ↦ Q (shortPath n)) Filter.atTop (nhds v) :=
+  frankWolfeShortStepIterate_objective_monotone_limit C_compact C_nonempty Q_convex.1
+    (fun x _ ↦ Q_derivative x) D_lipschitz start
+
+private def zeroShortPath := frankWolfeShortStepIterate C_compact C_nonempty
+  (convex_Icc (-1 : ℝ) 1) 0 (fun _ ↦ ContinuousLinearMap.id ℝ ℝ) start
+
+private lemma zeroShortPath_value (n : ℕ) : (zeroShortPath n : ℝ) = 1 := by
+  simpa [zeroShortPath, start] using congrArg Subtype.val
+    (frankWolfeShortStepIterate_zero_smoothness C_compact C_nonempty
+      (convex_Icc (-1 : ℝ) 1) (fun _ ↦ ContinuousLinearMap.id ℝ ℝ) start n)
+
+-- Zero smoothness can leave a nonoptimal affine point fixed at every horizon.
+-- Thus the positive-smoothness condition in the short-step rate is necessary.
+example (n : ℕ) : ¬ GapLE (fun _ : ℝ ↦ ContinuousLinearMap.id ℝ ℝ)
+    (Icc (-1 : ℝ) 1) (zeroShortPath n) 0 := by
+  rw [zeroShortPath_value]
+  intro hh
+  have hz := hh (by norm_num : (-1 : ℝ) ∈ Icc (-1 : ℝ) 1)
+  norm_num at hz
 
 end OptimizationDynamicsTest.FrankWolfe

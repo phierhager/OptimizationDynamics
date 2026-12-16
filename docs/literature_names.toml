@@ -2,6 +2,16 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.canonical_quadratic_recurrence_rate" = "Inverse-linear canonical quadratic recurrence bound independently of the initial value"
+"OptimizationDynamics.canonical_quadratic_recurrence_gap_certificate" = "Derived inverse-linear scalar gap certificate in every dyadic window"
+"OptimizationDynamics.frankWolfeLineSearch_objective_monotone_limit" = "Monotone convergence of actual exact-line-search objective values under compact-domain continuity"
+"OptimizationDynamics.frankWolfeLineSearch_objective_le" = "Inverse-linear objective error of actual exact-line-search Frank–Wolfe paths"
+"OptimizationDynamics.frankWolfeLineSearch_exists_gap_le" = "Constructed dyadic-window VI gap certificate for actual exact-line-search Frank–Wolfe paths"
+"OptimizationDynamics.frankWolfeLineSearch_exists_minimum_tendsto" = "Convergence of actual exact-line-search objectives to a constructed compact-domain minimum"
+"OptimizationDynamics.frankWolfeShortStepIterate_objective_monotone_limit" = "Monotone convergence of actual short-step Frank–Wolfe objectives including zero smoothness"
+"OptimizationDynamics.frankWolfeShortStepIterate_objective_le" = "Inverse-linear objective error of actual short-step Frank–Wolfe paths under positive smoothness"
+"OptimizationDynamics.frankWolfeShortStepIterate_exists_gap_le" = "Constructed dyadic-window VI gap certificate for actual positive-smoothness short-step Frank–Wolfe paths"
+"OptimizationDynamics.frankWolfeShortStepIterate_exists_minimum_tendsto" = "Convergence of actual positive-smoothness short-step objectives to a constructed minimum"
 "OptimizationDynamics.frankWolfe_objective_le" = "Inverse-linear objective error of the actual canonical Frank–Wolfe path from constructed compact linear minima"
 "OptimizationDynamics.frankWolfe_exists_gap_le" = "Constructed actual Frank–Wolfe iterate with an inverse-linear VI gap certificate"
 "OptimizationDynamics.frankWolfe_exists_minimum_tendsto" = "Convergence of actual canonical Frank–Wolfe objective values to a constructed compact-domain minimum"

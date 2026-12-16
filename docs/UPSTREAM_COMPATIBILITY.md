@@ -972,8 +972,25 @@ Actual oscillating scalar paths and theorem factories are checked in the
 inexact oracle model and affine-invariant curvature abstraction are not adopted.
 
 The [line-search source](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Optimization/FrankWolfe/LineSearch.lean)
-was also read in full for the next development (780 lines, blob
-`3abceab26556dd9ac20b19732b1e6b62bd8bfc7e`). Its definitions and proofs are
-discovery material at this checkpoint; no line-search or short-step theorem is
-claimed yet. The strong-convex-set file's header was inspected only. Dependency
-and toolchain pins remain unchanged.
+was also read in full (780 lines, blob `3abceab26556dd9ac20b19732b1e6b62bd8bfc7e`).
+Selected compact segment-minimum, quadratic-comparison and sufficient-decrease
+arguments are adapted to constructed continuous-dual linear minima and actual
+feasible maps. Their paths use ordinary `Function.iterate` and the existing
+`IsIteration` interface. No separate oracle, curvature or trajectory predicate is
+adopted. The ambient real normed space need not be complete or finite dimensional.
+
+Local shared calculus derives the direction-norm model and its diameter bound.
+The canonical quadratic recurrence and gap telescope are factored into one scalar
+module, used by all three actual variants. The canonical public theorem statements
+are unchanged. Exact line search and positive-smoothness short steps satisfy the
+same inverse-linear objective and VI gap bounds, construct an objective minimum,
+and converge in objective value to it under convexity. The minimizing variants
+also have monotone convergent objective levels for nonconvex objectives under the
+documented continuity/smoothness hypotheses. Short steps at zero smoothness are
+proved stationary, and their sufficient-decrease theorem covers that boundary;
+their rate comparisons require positive smoothness.
+
+The regression file checks exact first updates to zero, symbolic-horizon rate and
+gap factories, constructed minimum limits, and an actual stationary nonoptimal
+affine short-step path at zero smoothness. The strong-convex-set file's header was
+inspected only. Dependency and toolchain pins remain unchanged.

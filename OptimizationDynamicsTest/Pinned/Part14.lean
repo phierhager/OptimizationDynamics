@@ -667,3 +667,96 @@ info: @OptimizationDynamics.frankWolfe_exists_minimum_tendsto : ∀ {E : Type u_
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.frankWolfe_exists_minimum_tendsto
+
+/--
+info: @OptimizationDynamics.canonical_quadratic_recurrence_rate : ∀ {u : ℕ → ℝ} {A : ℝ},
+  0 ≤ A →
+    (∀ (k : ℕ), u (k + 1) ≤ (1 - 2 / (↑k + 2)) * u k + A / 2 * (2 / (↑k + 2)) ^ 2) →
+      ∀ {n : ℕ}, 1 ≤ n → u n ≤ 2 * A / (↑n + 2)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.canonical_quadratic_recurrence_rate
+
+/--
+info: @OptimizationDynamics.canonical_quadratic_recurrence_gap_certificate : ∀ {u g : ℕ → ℝ} {A : ℝ},
+  0 ≤ A →
+    (∀ (k : ℕ), 0 ≤ u k) →
+      (∀ (k : ℕ), u k ≤ g k) →
+        (∀ (k : ℕ), u (k + 1) ≤ u k - 2 / (↑k + 2) * g k + A / 2 * (2 / (↑k + 2)) ^ 2) →
+          ∀ {K : ℕ}, 1 ≤ K → ∃ k ∈ Finset.Icc K (2 * K), g k ≤ 9 * A / (2 * (↑K + 1))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.canonical_quadratic_recurrence_gap_certificate
+
+/--
+info: @OptimizationDynamics.frankWolfeLineSearch_objective_monotone_limit : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {C : Set E} {f : E → ℝ} (hC : IsCompact C) (hne : C.Nonempty) (hconv : Convex ℝ C)
+  (hcont : ContinuousOn f C) (D : E → StrongDual ℝ E) (x₀ : ↑C),
+  (Antitone fun n ↦ f ↑(OptimizationDynamics.frankWolfeLineSearch hC hne hconv hcont D x₀ n)) ∧
+    ∃ v,
+      Filter.Tendsto (fun n ↦ f ↑(OptimizationDynamics.frankWolfeLineSearch hC hne hconv hcont D x₀ n)) Filter.atTop
+        (nhds v)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.frankWolfeLineSearch_objective_monotone_limit
+
+/--
+info: @OptimizationDynamics.frankWolfeLineSearch_objective_le : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {C : Set E} {f : E → ℝ} {D : E → StrongDual ℝ E} {L : NNReal} (hC : IsCompact C)
+  (hne : C.Nonempty) (hf : ConvexOn ℝ C f) (hcont : ContinuousOn f C),
+  (∀ x ∈ C, HasFDerivAt f (D x) x) →
+    LipschitzOnWith L D C →
+      ∀ (x₀ : ↑C) {z : E},
+        z ∈ C →
+          ∀ {n : ℕ},
+            1 ≤ n →
+              f ↑(OptimizationDynamics.frankWolfeLineSearch hC hne ⋯ hcont D x₀ n) - f z ≤
+                2 * (↑L * Metric.diam C ^ 2) / (↑n + 2)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.frankWolfeLineSearch_objective_le
+
+/--
+info: @OptimizationDynamics.frankWolfeLineSearch_exists_gap_le : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {C : Set E} {f : E → ℝ} {D : E → StrongDual ℝ E} {L : NNReal} (hC : IsCompact C)
+  (hne : C.Nonempty) (hf : ConvexOn ℝ C f) (hcont : ContinuousOn f C),
+  (∀ x ∈ C, HasFDerivAt f (D x) x) →
+    LipschitzOnWith L D C →
+      ∀ (x₀ : ↑C) {K : ℕ},
+        1 ≤ K →
+          ∃ k ∈ Finset.Icc K (2 * K),
+            OptimizationDynamics.GapLE D C (↑(OptimizationDynamics.frankWolfeLineSearch hC hne ⋯ hcont D x₀ k))
+              (9 * (↑L * Metric.diam C ^ 2) / (2 * (↑K + 1)))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.frankWolfeLineSearch_exists_gap_le
+
+/--
+info: @OptimizationDynamics.frankWolfeLineSearch_exists_minimum_tendsto : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {C : Set E} {f : E → ℝ} {D : E → StrongDual ℝ E} {L : NNReal} (hC : IsCompact C)
+  (hne : C.Nonempty) (hf : ConvexOn ℝ C f) (hcont : ContinuousOn f C),
+  (∀ x ∈ C, HasFDerivAt f (D x) x) →
+    LipschitzOnWith L D C →
+      ∀ (x₀ : ↑C),
+        ∃ z ∈ C,
+          IsMinOn f C z ∧
+            Filter.Tendsto (fun n ↦ f ↑(OptimizationDynamics.frankWolfeLineSearch hC hne ⋯ hcont D x₀ n)) Filter.atTop
+              (nhds (f z))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.frankWolfeLineSearch_exists_minimum_tendsto
+
+/--
+info: @OptimizationDynamics.frankWolfeShortStepIterate_objective_monotone_limit : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {C : Set E} {f : E → ℝ} {D : E → StrongDual ℝ E} {L : NNReal}
+  (hC : IsCompact C) (hne : C.Nonempty) (hconv : Convex ℝ C),
+  (∀ x ∈ C, HasFDerivAt f (D x) x) →
+    LipschitzOnWith L D C →
+      ∀ (x₀ : ↑C),
+        (Antitone fun n ↦ f ↑(OptimizationDynamics.frankWolfeShortStepIterate hC hne hconv L D x₀ n)) ∧
+          ∃ v,
+            Filter.Tendsto (fun n ↦ f ↑(OptimizationDynamics.frankWolfeShortStepIterate hC hne hconv L D x₀ n))
+              Filter.atTop (nhds v)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.frankWolfeShortStepIterate_objective_monotone_limit

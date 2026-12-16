@@ -7,6 +7,8 @@ module -- shake: keep-all
 
 public import OptimizationDynamics.VI.KKT
 public import OptimizationDynamics.Convergence.FrankWolfe.Basic
+public import OptimizationDynamics.Convergence.FrankWolfe.LineSearch
+public import OptimizationDynamics.Convergence.FrankWolfe.ShortStep
 public import OptimizationDynamics.Convergence.GradientDescent.OptimalStep
 public import OptimizationDynamics.Convergence.GradientDescent.Performance
 public import OptimizationDynamics.Convergence.ProximalGradient.AcceleratedStrong

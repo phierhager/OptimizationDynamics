@@ -37,6 +37,8 @@ public import OptimizationDynamics.Convergence.FixedPoint.Halpern
 public import OptimizationDynamics.Convergence.FixedPoint.InexactPicard
 public import OptimizationDynamics.Convergence.FixedPoint.KrasnoselskiiMann
 public import OptimizationDynamics.Convergence.FrankWolfe.Basic
+public import OptimizationDynamics.Convergence.FrankWolfe.LineSearch
+public import OptimizationDynamics.Convergence.FrankWolfe.ShortStep
 public import OptimizationDynamics.Convergence.Game.BetterResponse
 public import OptimizationDynamics.Convergence.Game.BilinearModes
 public import OptimizationDynamics.Convergence.Game.BilinearRotation
@@ -142,6 +144,10 @@ public import OptimizationDynamics.Dynamics.FixedPoint.Halpern
 public import OptimizationDynamics.Dynamics.FixedPoint.Iteration
 public import OptimizationDynamics.Dynamics.FixedPoint.KrasnoselskiiMann
 public import OptimizationDynamics.Dynamics.FrankWolfe
+public import OptimizationDynamics.Dynamics.FrankWolfe.LineSearch
+public import OptimizationDynamics.Dynamics.FrankWolfe.ShortStep
+public import OptimizationDynamics.Dynamics.FrankWolfe.ShortStepSmooth
+public import OptimizationDynamics.Dynamics.FrankWolfe.Smooth
 public import OptimizationDynamics.Dynamics.GradientDescent
 public import OptimizationDynamics.Dynamics.GradientFlow
 public import OptimizationDynamics.Dynamics.GridApproximation.Basic
@@ -439,6 +445,7 @@ public import OptimizationDynamics.Prox.SmoothPerturbation
 public import OptimizationDynamics.Prox.SubdifferentialCalculus
 public import OptimizationDynamics.Prox.Subgradient
 public import OptimizationDynamics.Prox.WellPosed
+public import OptimizationDynamics.Sequences.ConditionalGradient
 public import OptimizationDynamics.Sequences.Contraction
 public import OptimizationDynamics.Sequences.Descent
 public import OptimizationDynamics.Sequences.ImplicitEuler

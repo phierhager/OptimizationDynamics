@@ -30,7 +30,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from bibtex import BibError, Entry, format_bib, parse, validate
+from bibtex import KEY_PATTERN, BibError, Entry, format_bib, parse, validate
 
 ROOT = Path(__file__).resolve().parent.parent
 BIB = ROOT / "docs" / "references.bib"
@@ -145,7 +145,7 @@ def load_export(path: Path | None) -> Export:
 
 def keys_mentioned_in_sources(keys: set[str], dirs: list[Path]) -> set[str]:
     """Bibliography keys that occur as ``[key]`` somewhere in the Lean sources."""
-    pattern = re.compile(r"\[([a-z][a-z0-9]*\d{4}[a-z]?)\]")
+    pattern = re.compile(rf"\[({KEY_PATTERN})\]")
     found: set[str] = set()
     for d in dirs:
         for f in d.rglob("*.lean"):
@@ -248,6 +248,7 @@ def classification_label(key: str) -> str:
         "convexConcave": "Convex-concave",
         "gradientDescentAscent": "Gradient descent\u2013ascent",
         "fista": "FISTA",
+        "frankWolfe": "Frank\u2013Wolfe",
         "krasnoselskiiMann": "Krasnosel'skiĭ\u2013Mann",
         "forwardBackward": "Forward\u2013backward",
         "forwardBackwardForward": "Forward\u2013backward\u2013forward",

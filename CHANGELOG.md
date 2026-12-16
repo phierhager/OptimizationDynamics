@@ -1,5 +1,49 @@
 # Release notes
 
+## Unreleased
+
+- Add finite and measurable controlled-process interfaces with a PMF/kernel bridge and
+  state and full state-action trajectory measures using mathlib's Ionescu–Tulcea construction.
+  Prove the prescribed initial marginal and conditional next-state law under full-history
+  randomized policies. Relate finite mixtures and invariant vectors exactly to PMF and measure bind.
+- Add discounted finite MDP Bellman contractions, constructed values, deterministic stationary
+  optimal policies, value and exact policy iteration, performance differences, and an attained
+  occupancy linear-program optimum. Construct full state-action history laws and prove
+  optimality against every randomized full-history policy. Reconstruct stationary policies
+  from all feasible discounted occupancies and attain both primal and dual LP optima.
+- Prove exact finite discounted policy iteration reaches the optimal value after finitely
+  many improvements, including from a randomized initial policy.
+- Construct the optimal action-value function by the Q-Bellman contraction. Prove exact
+  Q-value iteration convergence and residual bounds, and a policy-loss guarantee for policies
+  greedy with respect to approximate Q-functions.
+- Prove the finite discounted policy-gradient theorem from a constructed invertible Bellman
+  resolvent, including smooth parameterized return derivatives, the occupancy-weighted
+  Q-gradient formula, and state-dependent baseline invariance.
+- Identify the greedy policy-gradient gap with the occupancy-weighted Bellman residual.
+  Prove gradient-gap domination and global optimality of first-order stationary tabular
+  policies under an explicit positive state-occupancy coverage bound.
+- Derive individual finite Markov-game policy gradients through exact best-response state
+  occupancies, and characterize stationary Markov perfection by covered first-order policy
+  stationarity for all players.
+- Construct invariant probabilities for arbitrary nonempty finite chains. Prove Doeblin
+  total-variation mixing, construct unique centered Poisson solutions, and bound expected
+  empirical-average bias through the Poisson equation.
+- Add general-sum Markov-game best-response MDPs and coupled Bellman characterizations,
+  mixed Shapley iteration, and stationary randomized zero-sum saddle strategies.
+- Extend the zero-sum saddle guarantees to all full-history behavioral opponents, using
+  constructed state-action history laws and discounted Bellman verification.
+- Certify approximate stationary saddle strategies from any Shapley continuation vector.
+  Bound their full-history saddle gap by the Bellman residual and prove geometric strategy-gap
+  bounds and actual-payoff convergence along Shapley iteration.
+- Add discrete finite-horizon optimal feedback and finite discounted mean-field population
+  uniqueness under strict Lasry–Lions monotonicity. The mean-field result is a finite occupancy
+  specialization and does not assert consistency existence or PDE theory.
+- Extend the taxonomy with `discountedMDP`, `discountedStochasticGame`, `valueIteration`,
+  `policyEvaluation`, `policyIteration`, `finiteMarkovChain`, `markovTransition`, and
+  `totalVariation`; preserve every existing vocabulary key.
+- Add an itemized P0/P1/P2 coverage ledger and an external toolchain audit. See the
+  [decision-process guide](docs/DECISION_PROCESSES.md) for precise import and statement scope.
+
 ## v0.2.0 — 2026-12-15
 
 - Add canonical Lp Minty pairings, including both endpoint exponents, and a bridge

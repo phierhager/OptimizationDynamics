@@ -6,6 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Game.Equilibrium
+public import OptimizationDynamics.Oracle.ApproxMin -- shake: keep
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Topology.Semicontinuity.Hemicontinuity
 
@@ -50,38 +51,6 @@ open Set Filter Topology
 namespace OptimizationDynamics
 
 /-! ### Approximate best responses -/
-
-/-- `a` minimizes `f` over `s` up to `ε`: `f a ≤ f b + ε` for all `b ∈ s`. For losses `f` this is
-an `ε`-best response. -/
-def IsApproxMinOn {α : Type*} (ε : ℝ) (f : α → ℝ) (s : Set α) (a : α) : Prop :=
-  ∀ b ∈ s, f a ≤ f b + ε
-
-section ApproxMin
-
-variable {α : Type*} {f g : α → ℝ} {s : Set α} {a : α} {ε δ : ℝ}
-
-theorem isApproxMinOn_zero_iff : IsApproxMinOn 0 f s a ↔ ∀ b ∈ s, f a ≤ f b := by
-  simp [IsApproxMinOn]
-
-/-- **An exact best response is a `2δ`-best response after a `δ`-perturbation.** -/
-theorem IsMinOn.isApproxMinOn_of_abs_sub_le (h : IsMinOn f s a) (ha : a ∈ s)
-    (hfg : ∀ b ∈ s, |f b - g b| ≤ δ) : IsApproxMinOn (2 * δ) g s a := by
-  intro b hb
-  have h1 := abs_sub_le_iff.mp (hfg b hb)
-  have h2 := abs_sub_le_iff.mp (hfg a ha)
-  have h3 : f a ≤ f b := h hb
-  linarith [h1.1, h1.2, h2.1, h2.2]
-
-/-- **An `ε`-best response is an `(ε + 2δ)`-best response after a `δ`-perturbation.** -/
-theorem IsApproxMinOn.of_abs_sub_le (h : IsApproxMinOn ε f s a) (ha : a ∈ s)
-    (hfg : ∀ b ∈ s, |f b - g b| ≤ δ) : IsApproxMinOn (ε + 2 * δ) g s a := by
-  intro b hb
-  have h1 := abs_sub_le_iff.mp (hfg b hb)
-  have h2 := abs_sub_le_iff.mp (hfg a ha)
-  have h3 := h b hb
-  linarith [h1.1, h1.2, h2.1, h2.2]
-
-end ApproxMin
 
 /-- **Exploitability transfer.** If the gain of every deviation `d` exceeds its gain in a surrogate
 model by at most `p`, the surrogate gain of `d` exceeds the surrogate gain of a grid

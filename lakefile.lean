@@ -35,6 +35,10 @@ package OptimizationDynamics where
 require mathlib from git
   "https://github.com/leanprover-community/mathlib4.git" @ "v4.34.1"
 
+require «fixed-point-theorems» from git
+  "https://github.com/harfe/fixed-point-theorems-lean4.git" @
+    "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+
 /-- The core library. -/
 @[default_target]
 lean_lib OptimizationDynamics where
@@ -50,7 +54,7 @@ lean_lib OptimizationDynamicsExamples where
   globs := #[.submodules `OptimizationDynamicsExamples]
   leanOptions := libraryLeanOptions
 
-/-- `lake exe audit` fails if any declaration of the library depends on an axiom other than
+/-- `lake exe audit` checks every library and `FixedPointTheorems` declaration against
 `propext`, `Classical.choice` and `Quot.sound` (this catches `sorry` and `native_decide`). -/
 lean_exe audit where
   srcDir := "scripts"

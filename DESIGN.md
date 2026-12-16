@@ -14,6 +14,13 @@ problem to its algorithms and convergence guarantees.
   Nash–VI equivalence belongs here because it identifies the states an algorithm seeks.
   Paper-specific demonstrations and computation belong in `OptimizationDynamicsExamples`
   or a separate project. The reusable library can be imported by examples and research projects.
+- `DecisionProcess` contains controlled decision problems, Bellman operators, optimality,
+  and occupancy formulations. It depends on probability and fixed-point foundations, and the
+  import checker keeps it independent of dynamics and algorithm convergence modules.
+  Value and policy iteration guarantees live in `Convergence/DecisionProcess`. General-sum
+  and zero-sum Markov-game models and equilibrium bridges live in `Game/Stochastic`.
+  `OptimalControl` contains controlled-system optimization, starting with discrete finite-horizon
+  problems; it is separate from the existing algorithm feedback certificates in `Control`.
 - `PDE` provides reusable equation, solution, and comparison theory. Viscosity definitions
   support grid and flow constructions. Comparison for a specific equation can use its basic
   dynamics, and grid stability can use the scheme and relaxed-limit APIs. These dependencies

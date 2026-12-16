@@ -44,7 +44,7 @@ or a remaining generalization. **Open** identifies an audited entry whose reques
 has not been established. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 20 Checked, 146 Partial, 34 Open, 435 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 21 Checked, 146 Partial, 34 Open, 434 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -126,7 +126,7 @@ its existing local and upstream coverage and select a precise full or restricted
 | 3.17 | Hartman–Grobman theorem. | Unassessed | — |
 | 3.18 | Stable and unstable manifold theory. | Unassessed | — |
 | 3.19 | Attractors and basins of attraction. | Unassessed | — |
-| 3.20 | Poincaré recurrence. | Unassessed | — |
+| 3.20 | Poincaré recurrence. | Checked | [Recurrence guide](RECURRENCE.md): Audited pinned mathlib finite-measure conservativeness, measurable-set almost-everywhere infinite return, positive-measure return at arbitrarily large indices, and simultaneous neighborhood recurrence on second-countable spaces with measurable open sets. The native map theorem requires neither invertibility nor continuity. Standard flow sampled-time identities lift the original finite invariant-measure data at one positive step to unbounded real-time and nonnegative-time recurrence. Nonzero measures construct an actual recurrent point from proved existence. Tests identify the selected point for an actual contracting ODE flow and check exceptional orbits, zero-step failure, infinite-measure failure, and unnormalized finite measures. |
 | 3.21 | Singular perturbation theory. | Unassessed | — |
 | 3.22 | Two-timescale dynamical systems. | Unassessed | — |
 | 3.23 | Hybrid dynamical systems. | Unassessed | — |

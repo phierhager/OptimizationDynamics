@@ -150,6 +150,14 @@ envelope and proper-space compactness assumptions remain explicit. This does
 not establish local growth/continuation, controlled stochastic dynamics or a
 general evolution PDE. The complete gates are rerun before the integration commit.
 
+Upstream `6439171a1fd3310b3ce8a80992b71f844e6591d0` adds Poincaré recurrence
+for standard real-time flows and nonnegative-time semiflows from finite invariant
+measures at one positive step, including an actual recurrent-point constructor.
+Its eight new statement pins and exact proof/regression sources are retained.
+The upstream recurrence coverage row is incorporated without changing P2 labels.
+Recurrence alone supplies neither distribution-dependent dynamics nor sampling
+or equilibrium approximation rates. The integrated branch runs the complete gates.
+
 ## Existing P2 foundations, without inflated coverage
 
 - Finite discounted MFGs already construct occupancies, consistent equilibria,

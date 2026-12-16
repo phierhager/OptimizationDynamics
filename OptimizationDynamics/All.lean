@@ -212,6 +212,7 @@ public import OptimizationDynamics.Dynamics.Popov
 public import OptimizationDynamics.Dynamics.ProjectedGradient
 public import OptimizationDynamics.Dynamics.ProjectedPopov
 public import OptimizationDynamics.Dynamics.ProximalPoint
+public import OptimizationDynamics.Dynamics.Recurrence
 public import OptimizationDynamics.Dynamics.RestartedAcceleratedBlockGradient
 public import OptimizationDynamics.Dynamics.Splitting.ADMM
 public import OptimizationDynamics.Dynamics.Splitting.Backtracking

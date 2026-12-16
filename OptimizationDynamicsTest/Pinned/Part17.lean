@@ -485,3 +485,36 @@ info: @ProbabilityTheory.IsCoupling.isFiniteMeasure : ∀ {α : Type u_1} {β : 
 -/
 #guard_msgs (whitespace := lax) in
 #check @ProbabilityTheory.IsCoupling.isFiniteMeasure
+
+/--
+info: @Flow.poincare_recurrence : ∀ {X : Type u_1} [inst : TopologicalSpace X] [SecondCountableTopology X]
+  [inst_2 : MeasurableSpace X] [OpensMeasurableSpace X] {μ : MeasureTheory.Measure X} [MeasureTheory.IsFiniteMeasure μ]
+  (φ : Flow ℝ X) {h : ℝ},
+  0 < h →
+    MeasureTheory.MeasurePreserving (φ.toFun h) μ μ →
+      ∀ᵐ (x : X) ∂μ, ∀ s ∈ nhds x, ∃ᶠ (t : ℝ) in Filter.atTop, φ.toFun t x ∈ s
+-/
+#guard_msgs (whitespace := lax) in
+#check @Flow.poincare_recurrence
+
+/--
+info: @Flow.poincare_set_recurrence : ∀ {X : Type u_1} [inst : TopologicalSpace X] [inst_1 : MeasurableSpace X]
+  {μ : MeasureTheory.Measure X} [MeasureTheory.IsFiniteMeasure μ] (φ : Flow ℝ X) {h : ℝ},
+  0 < h →
+    MeasureTheory.MeasurePreserving (φ.toFun h) μ μ →
+      ∀ {s : Set X},
+        MeasureTheory.NullMeasurableSet s μ → ∀ᵐ (x : X) ∂μ, x ∈ s → ∃ᶠ (t : ℝ) in Filter.atTop, φ.toFun t x ∈ s
+-/
+#guard_msgs (whitespace := lax) in
+#check @Flow.poincare_set_recurrence
+
+/--
+info: @Flow.poincare_recurrence_nnreal : ∀ {X : Type u_1} [inst : TopologicalSpace X] [SecondCountableTopology X]
+  [inst_2 : MeasurableSpace X] [OpensMeasurableSpace X] {μ : MeasureTheory.Measure X} [MeasureTheory.IsFiniteMeasure μ]
+  (φ : Flow NNReal X) {h : NNReal},
+  0 < h →
+    MeasureTheory.MeasurePreserving (φ.toFun h) μ μ →
+      ∀ᵐ (x : X) ∂μ, ∀ s ∈ nhds x, ∃ᶠ (t : NNReal) in Filter.atTop, φ.toFun t x ∈ s
+-/
+#guard_msgs (whitespace := lax) in
+#check @Flow.poincare_recurrence_nnreal

@@ -801,3 +801,13 @@ ProbabilityTheory.gluingMeasure_map_right
 ProbabilityTheory.IsCoupling.gluingMeasure_endpoints
 ProbabilityTheory.isCoupling_endpoints_of_pair_marginals
 ProbabilityTheory.IsCoupling.isFiniteMeasure
+
+# Poincare recurrence from original finite invariant-measure data and standard flow times.
+Flow.poincare_recurrence
+Flow.poincare_set_recurrence
+Flow.poincare_recurrence_nnreal
+Flow.exists_poincare_recurrent_point
+Flow.iterate_apply_eq_nsmul
+Flow.poincare_set_sampled
+Flow.poincare_neighborhood_sampled
+Flow.poincareRecurrentPoint_spec

@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 685 literature results, 2 tagged-original candidates, 474 folklore facts.
+Summary: 685 literature results, 2 tagged-original candidates, 485 folklore facts.
 
 ## Results from the literature
 
@@ -991,6 +991,8 @@ Novelty and theorem authorship require separate review in the [result registry](
 | `OptimizationDynamics.Transport.Scaling.exists_scaling` | Strictly positive finite kernel and marginal data of equal mass construct positive scaling factors with both original marginals. No scaling, inverse, optimizer or contraction is supplied. |
 | `OptimizationDynamics.Transport.Scaling.gibbs_sinkhorn_convergence` | For original positive equal-mass marginals, positive regularization and every positive start, both actual alternating Sinkhorn plan sequences converge to the existing original entropic optimum. No scaling, optimum or contraction is assumed. |
 | `OptimizationDynamics.Transport.Scaling.gibbs_sinkhorn_geometric` | Original Gibbs data construct positive exact factors and one geometric rate valid for every positive start, with derived entrywise bounds on both actual alternating plan sequences relative to the existing entropic optimum. |
+| `OptimizationDynamics.Transport.atomWeights_mem_simplex` | The actual atom masses of a native probability form the existing real simplex. |
+| `OptimizationDynamics.Transport.atomWeights_nonneg` | Native singleton masses are nonnegative. |
 | `OptimizationDynamics.Transport.entropicCoupling_cost_gap_le` | The constructed entropic plan has linear-cost excess between zero and `ε * log(card (α × β))` on probability-mass problems. Both optima are constructed. |
 | `OptimizationDynamics.Transport.entropicCoupling_cost_tendsto` | For any positive regularization sequence tending to zero, the actual entropic plans have linear costs tending to the attained unregularized value. This parameter limit is distinct from convergence of a scaling algorithm. |
 | `OptimizationDynamics.Transport.entropicTransportCost_sub_eq_relativeEntropy` | Additive log potentials give the exact objective gap as the existing real relative-entropy expression times `ε`. Its interpretation as KL and use of Gibbs inequality require a strictly positive reference plan. |
@@ -1001,15 +1003,24 @@ Novelty and theorem authorship require separate review in the [result registry](
 | `OptimizationDynamics.Transport.exists_optimalCoupling_of_feasible` | Every feasible finite transport problem attains its real optimal value. Costs may have either sign; no minimizing plan is supplied. |
 | `OptimizationDynamics.Transport.exists_unique_entropicCoupling` | Nonnegative finite marginals of equal mass construct a unique entropic minimizer for `ε > 0`, including zero mass, zero rows/columns and empty index types. |
 | `OptimizationDynamics.Transport.exists_unique_entropicCoupling_of_feasible` | Every feasible finite transport problem has a unique entropic minimizer for `ε > 0`. Compactness constructs a minimum; no optimizer is supplied. |
+| `OptimizationDynamics.Transport.exists_wasserstein_robust_primal_dual` | **Attained finite native Wasserstein robust duality.** Original probability mass, an arbitrary payoff and a nonnegative finite radius construct an actual worst-case native law, nonnegative multiplier and exact finite row-max potential. Their values agree; they dominate every original law in the native Wasserstein ball and minimize over every feasible dual pair. Complementary slackness uses the actual native Wasserstein cost. Radius zero and zero source weights are included. |
+| `OptimizationDynamics.Transport.integral_eq_atomWeights` | Native finite-measure integration agrees with the original atomic weights. |
 | `OptimizationDynamics.Transport.isCompact_setOf_isCoupling` | The finite coupling polytope is compact, including when it is empty. |
+| `OptimizationDynamics.Transport.isCoupling_atomWeights` | Every native finite coupling gives an original nonnegative real coupling matrix by taking its actual singleton masses. No plan representation is assumed. |
 | `OptimizationDynamics.Transport.isLeast_quadraticCost` | **The sorted matching is optimal** (finite, equal-weight quadratic Kantorovich problem). If `x` and `y` monovary, the minimum of `N⁻¹ ∑ᵢ ∑ⱼ Pᵢⱼ (x i - y j)²` over doubly stochastic `P` is attained at the identity and equals `N⁻¹ ∑ᵢ (x i - y i)²`, where `N` is the number of points. |
 | `OptimizationDynamics.Transport.isMinOn_entropicTransportCost_of_potentials` | A strictly positive feasible plan with additive log potentials minimizes the entropic objective for nonnegative regularization, by the existing Gibbs inequality. |
 | `OptimizationDynamics.Transport.isMinOn_transportCost_iff_exists_dual` | Every actual finite transport minimizer has feasible complementary potentials, and these potentials characterize a global minimum without strict marginal assumptions. |
+| `OptimizationDynamics.Transport.isProbabilityMeasure_weightMeasure` | The existing weighted Dirac construction preserves probability mass. |
+| `OptimizationDynamics.Transport.lintegral_edist_eq_finite_cost` | The original native distance integral is the original matrix transport cost of the actual joint atom masses, embedded in the extended nonnegative reals. |
 | `OptimizationDynamics.Transport.lipschitzExpectationBound_of_coupling` | **Lipschitz expectation bound.** If `π` couples `p` and `q` on `α` and `\|f a - f b\| ≤ L c a b` for all `a, b`, then `\|∑ a, p a * f a - ∑ a, q a * f a\| ≤ L * transportCost c π`. |
 | `OptimizationDynamics.Transport.optimalTransportCost_perturbation` | Uniform ground-cost perturbations change the actual optimal transport value by at most total mass times the perturbation, including zero total mass. |
 | `OptimizationDynamics.Transport.optimalTransportCost_triangle` | Finite optimal transport values satisfy a triangle inequality for compatible ground costs. Both leg problems are genuinely feasible, so no empty-infimum junk value or assumed optimizer enters the proof. |
 | `OptimizationDynamics.Transport.strictConvexOn_couplingEntropy` | Negative entropy is strictly convex on every finite coupling polytope, including its boundary. Distinct plans differ at a scalar strictly convex coordinate. |
 | `OptimizationDynamics.Transport.transportCost_gluedCoupling_le` | Ground-cost triangle inequalities give a cost bound for the actual glued coupling. Costs may have either sign. |
+| `OptimizationDynamics.Transport.wassersteinOneEDist_eq_finite_cost` | **Exact finite native Wasserstein identification.** The existing infimum over all native measure couplings equals the existing finite optimal transport value of the actual marginal atoms. Feasibility and an optimal finite plan are derived. |
+| `OptimizationDynamics.Transport.wasserstein_robust_weak_duality` | **Finite native Wasserstein weak duality.** Every original law in the Wasserstein ball is bounded by every nonnegative multiplier and pointwise feasible potential. No optimizer or positive-support assumption is needed. |
+| `OptimizationDynamics.Transport.weightMeasure_atomWeights` | Every finite native measure on a finite measurable discrete space is exactly the existing weighted Dirac measure of its actual atom masses. |
+| `OptimizationDynamics.Transport.weightMeasure_real_singleton` | A nonnegative finite weight vector is recovered from its original weighted Dirac measure, including zero entries. |
 | `OptimizationDynamics.VI.IsVISolution.eq_of_isStronglyMonotoneOn` | **Uniqueness of solutions for strongly monotone operators.** If `F` is `μ`-strongly monotone on `s` with `μ > 0`, the variational inequality has at most one solution. |
 | `OptimizationDynamics.VI.IsVISolution.norm_sub_le_dualResidual` | A feasible trial point's dual residual controls its distance to a strongly monotone VI solution, with constant the reciprocal of the positive monotonicity modulus. |
 | `OptimizationDynamics.VI.IsVISolution.norm_sub_le_load_difference` | Two solutions with different constant dual loads differ by at most the load difference divided by the positive strong-monotonicity modulus. Existence is not needed for this estimate. |

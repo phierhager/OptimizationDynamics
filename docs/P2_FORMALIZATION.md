@@ -5,7 +5,7 @@ This work covers the 64 objectives in sections 20, 23, and 24 of
 its entire transport and measure-optimization scope is included here. An assessed
 missing theorem is **Open**. **Partial** records an actual restricted theorem or
 an explicitly conditional interface; neither means that the full objective is done.
-The audited P2 snapshot has 2 Checked, 40 Partial and 22 Open entries. The Checked
+The audited P2 snapshot has 2 Checked, 41 Partial and 21 Open entries. The Checked
 gluing and optimal-plan entries have their finite standard-Borel and probability/Polish
 cost scopes recorded in their evidence.
 
@@ -754,6 +754,37 @@ General observations, nonpotential coupling, shared/state constraints,
 nonlinear/evolution equations, physical L² tracking, spatial PDE adjoints and
 Nash uniqueness remain. No mathematical originality claim is made.
 
+## Milestone 29: attained native finite Wasserstein robust optimization
+
+[The robust-optimization guide](WASSERSTEIN_ROBUST.md) proves optimization over
+all original native probabilities in the actual finite-space W1 ball. Every
+original finite native coupling is represented by its actual atom masses;
+original native and finite transport infima agree exactly. Existing compact
+transport attainment derives all needed feasibility, including zero atoms.
+
+The existing Sion theorem constructs an original row plan and multiplier.
+Finite payoff data derive a Lipschitz bound; repairing any over-budget plan by
+mixing with the original diagonal makes the bounded multiplier interval exact.
+Primal feasibility and complementary slackness follow from the actual saddle
+inequalities. Finite row maxima construct the attaining potential. Native
+identification transfers every original law, preserving all payoff integrals,
+both global optimization comparisons and actual W1 complementary slackness.
+Radius zero is included; no optimizer or dual certificate is assumed.
+
+Original two-point regressions calculate exact native distances for both a
+Dirac source with a zero atom and a nonuniform source. At radius `1/4`, an
+explicit adversary attains payoff `1/4`; comparison with every original law
+forces the constructed worst-case value to be `1/4` and its multiplier to be
+`1`. The original zero-radius ball contains only its source law.
+
+Eleven public theorems retain folklore attribution and permanent IDs; two
+headlines are indexed and twelve public contracts are appended after all 1,291
+earlier pins. Existing mathematical results and permanent IDs are preserved.
+Entry 23.23 advances Open→Partial; P2 becomes 2 Checked, 41 Partial, 21 Open.
+Continuous-state/noncompact cases, unbounded payoffs, other Wasserstein orders,
+statistical calibration and numerical guarantees remain. No mathematical
+originality claim is made.
+
 ## Incorporated upstream foundation
 
 This branch incorporates upstream `5a39225424281a8e1bbfc128fa26a03b661b1469`,
@@ -1128,8 +1159,8 @@ deterministic toggle gives a zero-variance Gaussian limit.
 
 The earlier common-variance APIs, all 1,272 earlier statement pins, native weak
 and Sobolev PDE Nash results and permanent theorem identities are retained.
-Nineteen contracts are appended. Entry 4.15 advances Unassessed→Partial, while
-P2 stays 2 Checked, 40 Partial, 22 Open. Particle approximation, propagation of
+Nineteen contracts were appended. At those revisions, entry 4.15 advanced
+Unassessed→Partial while P2 had 2 Checked, 40 Partial, 22 Open. Particle approximation, propagation of
 chaos, nonlinear mean-field sampling, unbounded increments and general
 Lindeberg or triangular-array results are separate scope.
 
@@ -1181,7 +1212,8 @@ Lindeberg or triangular-array results are separate scope.
 | Finite transport duality and scaling | 23.04–23.07 | Compactness, finite attainment/gluing and unique entropic minima are proved in milestones 3–4; full finite dual attainment and complementary slackness are proved in milestone 18. Milestone 25 constructs positive finite scaling factors and actual alternating Sinkhorn plans with derived geometric convergence to the original optimizer, including its positivity and log potentials. Extend to zero supports, general measure kernels and duality, inexact updates and stabilized numerics under discharged hypotheses. |
 | Wasserstein completeness, geometry and attainment | 23.01, 23.03, 23.08 | Gluing and actual W1/W2 metric domains are proved in milestones 5–8; probability/Polish optimal plans for extended nonnegative lower-semicontinuous costs in milestone 9, Banach displacement geodesics in milestone 10, and compatible Hilbert anchored geometry in milestone 11. Milestone 20 constructs actual countable joint laws retaining every original adjacent probability coupling. Milestone 21 constructs actual summable-jump limit laws with original tail estimates and proves W1 completeness using coupled fast Cauchy subsequences. Milestone 22 proves quadratic mean tail estimates and W2 completeness from the same original countable joint laws. Prove reverse weak-plus-moment convergence criteria and general geodesic-state extensions. |
 | Wasserstein barycenters | 23.10 | Milestone 19 constructs actual finite-family compact-state barycenters over the original measure domain and exact W2 metric. Extend existence to broader noncompact states, and prove uniqueness, structural optimality, stability and approximation results under discharged hypotheses. |
-| General measure optimization and JKO | 23.09–23.16, 23.23 | The original JKO objective is identified with the constructed W2 metric in milestone 8; weak potential-energy semicontinuity and fixed-marginal compactness are proved in milestone 9, convex potential displacement inequalities in milestone 10, and finite-potential domain closure and original-step discrete EVIs on actual anchored W2 in milestone 11, constructed unique original-potential JKO minimizers in milestone 12, actual extended-potential minimizers without growth or input-energy bounds in milestone 13, compact-state minimizers for arbitrary weakly lower-semicontinuous nonnegative extended functionals in milestone 14, and noncompact-state minimizers from weakly compact finite energy sublevels in milestone 15. Establish actual entropy/interaction hypotheses, signed and broader penalty-based coercivity cases, then apply the proved W2 completeness to broader Wasserstein minimizers and continuum limits with discharged energy and slope hypotheses. |
+| General measure optimization and JKO | 23.09–23.16 | The original JKO objective is identified with the constructed W2 metric in milestone 8; weak potential-energy semicontinuity and fixed-marginal compactness are proved in milestone 9, convex potential displacement inequalities in milestone 10, and finite-potential domain closure and original-step discrete EVIs on actual anchored W2 in milestone 11, constructed unique original-potential JKO minimizers in milestone 12, actual extended-potential minimizers without growth or input-energy bounds in milestone 13, compact-state minimizers for arbitrary weakly lower-semicontinuous nonnegative extended functionals in milestone 14, and noncompact-state minimizers from weakly compact finite energy sublevels in milestone 15. Establish actual entropy/interaction hypotheses, signed and broader penalty-based coercivity cases, then apply the proved W2 completeness to broader Wasserstein minimizers and continuum limits with discharged energy and slope hypotheses. |
+| Wasserstein robust optimization | 23.23 | Milestone 29 constructs an actual native worst-case law, attaining dual pair and W1 complementary slackness on finite metric spaces, including zero radius and zero source weights. Extend to continuous/noncompact state spaces, unbounded-payoff integrability, other Wasserstein orders and statistical or numerical guarantees. |
 | Mean-field approximation and learning | 20.15–20.19, 23.21 | Milestone 16 constructs weighted discounted fictitious play, actual potential rates and full-history representative-agent gaps under explicit convex smooth-potential hypotheses. Extend to equal-weight, nonpotential and stochastic learning. Build actual finite-agent and particle laws, concentration/interaction and propagation estimates, then finite-population unilateral-deviation bounds. Representative-agent gaps do not establish propagation of chaos or finite-player approximate Nash guarantees. |
 | Measure differentiation and MFG PDEs | 20.02, 20.04, 20.11, 20.20–20.23 | Milestone 23 constructs actual discrete globally Lipschitz law-dependent dynamics and self-consistent infinite paths, with nonlinear stationary existence and convergence under strict combined sensitivity. Milestone 27 constructs actual real P2 law lifts, coherent mean/second-moment/variance Lions derivatives, native sum/chain rules and actual push-forward directional derivatives with W2 displacement bounds. Extend the scalar calculus to vector/Hilbert states, higher and intrinsic derivatives, then continuous-time SDE/PDE dynamics, weak forward equations, HJB verification and master/common-noise systems. Reuse validated P0/P1 ODE, stochastic-calculus and control progress. |
 | Elliptic realizations and discretized controls | 24.01–24.03, 24.06–24.09, 24.11–24.13, 24.16–24.18 | Milestones 24 and 28 construct native H² states, optimal controls and finite-player Nash equilibria for the concrete whole-space operator `I-(2π)⁻²Δ`, with H² tracking. Extend to bounded-domain H¹ spaces, traces, boundary controls, physical L² tracking and concrete PDE adjoints. Milestone 17 proves optimization with trial-space-independent rate and prefactor for the original abstract coercive weak data; discharge concrete finite-element approximation, coordinate-norm and inexact-solve hypotheses. |

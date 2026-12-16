@@ -2,6 +2,10 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+# Native finite transport identification and Wasserstein robust optimization
+"OptimizationDynamics.Transport.wassersteinOneEDist_eq_finite_cost" = "Exact finite native Wasserstein transport identification"
+"OptimizationDynamics.Transport.exists_wasserstein_robust_primal_dual" = "Attained finite native Wasserstein robust primal and dual optimization"
+
 "OptimizationDynamics.OptimalControl.EllipticGame.isPotential" = "Exact potential for original coercive weak PDE games with shared observation"
 "OptimizationDynamics.OptimalControl.EllipticGame.exists_nash_equilibrium" = "Constructed Nash controls for coercive weak PDE games on closed convex Hilbert sets"
 "OptimizationDynamics.OptimalControl.EllipticGame.isNashEquilibrium_iff_variationalInequality" = "Computed player adjoint VIs characterize actual coercive weak PDE Nash controls"

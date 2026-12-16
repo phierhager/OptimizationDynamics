@@ -194,3 +194,129 @@ info: @OptimizationDynamics.FiniteProbability.markovChain_irreducible_gaussian_l
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.FiniteProbability.markovChain_irreducible_gaussian_limit
+
+/--
+info: @OptimizationDynamics.Transport.atomWeights : {A : Type u_1} →
+  [inst : MeasurableSpace A] → MeasureTheory.Measure A → A → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.atomWeights
+
+/--
+info: @OptimizationDynamics.Transport.atomWeights_nonneg : ∀ {A : Type u_1} [inst : MeasurableSpace A]
+  (μ : MeasureTheory.Measure A) (a : A), 0 ≤ OptimizationDynamics.Transport.atomWeights μ a
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.atomWeights_nonneg
+
+/--
+info: @OptimizationDynamics.Transport.weightMeasure_atomWeights : ∀ {A : Type u_1} [inst : Fintype A]
+  [inst_1 : MeasurableSpace A] [MeasurableSingletonClass A] (μ : MeasureTheory.Measure A)
+  [MeasureTheory.IsFiniteMeasure μ],
+  OptimizationDynamics.Transport.weightMeasure (OptimizationDynamics.Transport.atomWeights μ) = μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.weightMeasure_atomWeights
+
+/--
+info: @OptimizationDynamics.Transport.weightMeasure_real_singleton : ∀ {A : Type u_1} [inst : Fintype A]
+  [inst_1 : MeasurableSpace A] [MeasurableSingletonClass A] (p : A → ℝ),
+  (∀ (a : A), 0 ≤ p a) → ∀ (a : A), (OptimizationDynamics.Transport.weightMeasure p).real {a} = p a
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.weightMeasure_real_singleton
+
+/--
+info: @OptimizationDynamics.Transport.atomWeights_mem_simplex : ∀ {A : Type u_1} [inst : Fintype A]
+  [inst_1 : MeasurableSpace A] [MeasurableSingletonClass A] (μ : MeasureTheory.Measure A)
+  [MeasureTheory.IsProbabilityMeasure μ], OptimizationDynamics.Transport.atomWeights μ ∈ OptimizationDynamics.simplex A
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.atomWeights_mem_simplex
+
+/--
+info: @OptimizationDynamics.Transport.isProbabilityMeasure_weightMeasure : ∀ {A : Type u_1} [inst : Fintype A]
+  [inst_1 : MeasurableSpace A] {p : A → ℝ},
+  p ∈ OptimizationDynamics.simplex A →
+    MeasureTheory.IsProbabilityMeasure (OptimizationDynamics.Transport.weightMeasure p)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.isProbabilityMeasure_weightMeasure
+
+/--
+info: @OptimizationDynamics.Transport.integral_eq_atomWeights : ∀ {A : Type u_1} [inst : Fintype A]
+  [inst_1 : MeasurableSpace A] [MeasurableSingletonClass A] (μ : MeasureTheory.Measure A)
+  [MeasureTheory.IsFiniteMeasure μ] (f : A → ℝ),
+  ∫ (a : A), f a ∂μ = ∑ a, OptimizationDynamics.Transport.atomWeights μ a * f a
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.integral_eq_atomWeights
+
+/--
+info: @OptimizationDynamics.Transport.isCoupling_atomWeights : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype A]
+  [inst_1 : Fintype B] [inst_2 : MeasurableSpace A] [inst_3 : MeasurableSpace B] [MeasurableSingletonClass A]
+  [MeasurableSingletonClass B] {μ : MeasureTheory.Measure A} {ν : MeasureTheory.Measure B}
+  [MeasureTheory.IsFiniteMeasure μ] {π : MeasureTheory.Measure (A × B)},
+  ProbabilityTheory.IsCoupling π μ ν →
+    OptimizationDynamics.Transport.IsCoupling (OptimizationDynamics.Transport.atomWeights μ)
+      (OptimizationDynamics.Transport.atomWeights ν) fun a b ↦ OptimizationDynamics.Transport.atomWeights π (a, b)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.isCoupling_atomWeights
+
+/--
+info: @OptimizationDynamics.Transport.lintegral_edist_eq_finite_cost : ∀ {A : Type u_1} [inst : Fintype A]
+  [inst_1 : MeasurableSpace A] [MeasurableSingletonClass A] [inst_3 : MetricSpace A] (π : MeasureTheory.Measure (A × A))
+  [MeasureTheory.IsFiniteMeasure π],
+  ∫⁻ (x : A × A), edist x.1 x.2 ∂π =
+    ENNReal.ofReal
+      (OptimizationDynamics.Transport.transportCost (fun a b ↦ dist a b) fun a b ↦
+        OptimizationDynamics.Transport.atomWeights π (a, b))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.lintegral_edist_eq_finite_cost
+
+/--
+info: @OptimizationDynamics.Transport.wassersteinOneEDist_eq_finite_cost : ∀ {A : Type u_1} [inst : Fintype A]
+  [inst_1 : MeasurableSpace A] [MeasurableSingletonClass A] [inst_3 : MetricSpace A] (μ ν : MeasureTheory.Measure A)
+  [MeasureTheory.IsProbabilityMeasure μ] [MeasureTheory.IsProbabilityMeasure ν],
+  ProbabilityTheory.wassersteinOneEDist μ ν =
+    ENNReal.ofReal
+      (OptimizationDynamics.Transport.optimalTransportCost (OptimizationDynamics.Transport.atomWeights μ)
+        (OptimizationDynamics.Transport.atomWeights ν) fun a b ↦ dist a b)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.wassersteinOneEDist_eq_finite_cost
+
+/--
+info: @OptimizationDynamics.Transport.wasserstein_robust_weak_duality : ∀ {A : Type u_1} [inst : MetricSpace A]
+  [inst_1 : MeasurableSpace A] [MeasurableSingletonClass A] [Finite A] (μ : MeasureTheory.Measure A)
+  [MeasureTheory.IsProbabilityMeasure μ] (ν : MeasureTheory.ProbabilityMeasure A) {f v : A → ℝ} {ρ ℓ : ℝ},
+  0 ≤ ρ →
+    0 ≤ ℓ →
+      ProbabilityTheory.wassersteinOneEDist μ ↑ν ≤ ENNReal.ofReal ρ →
+        (∀ (i j : A), f j - ℓ * dist i j ≤ v i) → ∫ (a : A), f a ∂↑ν ≤ ℓ * ρ + ∫ (a : A), v a ∂μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.wasserstein_robust_weak_duality
+
+/--
+info: @OptimizationDynamics.Transport.exists_wasserstein_robust_primal_dual : ∀ {A : Type u_1} [inst : MetricSpace A]
+  [inst_1 : MeasurableSpace A] [MeasurableSingletonClass A] [Finite A] (μ : MeasureTheory.Measure A)
+  [MeasureTheory.IsProbabilityMeasure μ] (f : A → ℝ) {ρ : ℝ},
+  0 ≤ ρ →
+    ∃ ν ℓ v,
+      ProbabilityTheory.wassersteinOneEDist μ ↑ν ≤ ENNReal.ofReal ρ ∧
+        0 ≤ ℓ ∧
+          (∀ (i j : A), f j - ℓ * dist i j ≤ v i) ∧
+            (∀ (i : A), ∃ j, v i = f j - ℓ * dist i j) ∧
+              ∫ (a : A), f a ∂↑ν = ℓ * ρ + ∫ (a : A), v a ∂μ ∧
+                ℓ * (ρ - (ProbabilityTheory.wassersteinOneEDist μ ↑ν).toReal) = 0 ∧
+                  (∀ (η : MeasureTheory.ProbabilityMeasure A),
+                      ProbabilityTheory.wassersteinOneEDist μ ↑η ≤ ENNReal.ofReal ρ →
+                        ∫ (a : A), f a ∂↑η ≤ ∫ (a : A), f a ∂↑ν) ∧
+                    ∀ (r : ℝ) (w : A → ℝ),
+                      0 ≤ r → (∀ (i j : A), f j - r * dist i j ≤ w i) → ∫ (a : A), f a ∂↑ν ≤ r * ρ + ∫ (a : A), w a ∂μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.exists_wasserstein_robust_primal_dual

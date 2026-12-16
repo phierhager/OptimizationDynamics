@@ -198,7 +198,15 @@ For T>=1 let Y_T be the complete observed action history and N_T the number
 of comparisons not determined by the previous public history. Fix the
 adversary's independent coins C first. Losses and thresholds are functions
 of these coins and earlier labels, so adding them reveals no further
-information about K. The infinite law (5) has H(K)=3 bits.
+information about K. Here the private variable is the discrete cell K.
+The geometric mass and first moment sums give, in bits,
+
+\[
+ H(K)=\sum_{r\ge0}2^{-r-1}(r+2)=3,\qquad
+ H(G)=\sum_{g\ge0}2^{-g-1}(g+1)=2,
+\]
+
+where G is the one-sided geometric tail with parameter 1/2.
 
 On a history with no observed action change, the remaining depth is a
 translated geometric variable with parameter 1/2 and entropy two bits.

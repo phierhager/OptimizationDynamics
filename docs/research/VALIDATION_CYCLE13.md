@@ -117,5 +117,29 @@ overlaps the peer. Across the complete branches' formal paths, the overlap
 remains generated All and the taxonomy vocabulary from cycle 9. This cycle
 changes only generated All among pre-existing formal files.
 
-A detached disposable integration preview will check the pinned combination.
-The peer branch and main remain untouched; no push or publication is made.
+The detached, uncommitted preview /tmp/optimization-cycle13-compat combines
+research mathematics commit 09d97d41f592e4e1a9d3cff48e4333101f86bc5e with
+that peer. Its checked index tree is
+d5d212f1ff41b95be4431314cb1c5a83bd2be53f.
+
+Only docs/CITATIONS.md, docs/LITERATURE_NAMES.md and docs/RESULTS_MATRIX.md
+conflicted. All three were regenerated from the built combined All export.
+The generated umbrella and taxonomy merged automatically; compatibility
+required no mathematical signature changes. Combined indexes stay in the
+preview, which has its own copied build cache rather than shared project
+build-output links.
+
+| combined check | outcome |
+| --- | --- |
+| warnings-as-errors build, examples and regression tests | all 4,642 jobs pass |
+| headers and import layers | 665 headers pass; default 28, All 541 imports |
+| Batteries/provenance linters and minimal imports | pass |
+| axiom audit | 9,243 declarations in 548 modules, only the three permitted axioms |
+| provenance/classification and literature names | 996/246 records and 813 tagged headline results consistent |
+| pinned statements | all 805 current |
+| Leanchecker replay | controller, lower-bound and regression roots pass |
+
+The combined audit includes FixedPointTheorems pinned at
+d9c3aba7340f21a13df59c61d92bfe9622e40da2. The peer ref remains at its
+fetched commit, and main remains af0bc3856c05606cb076cdc7c18a76c3d499ef2d.
+No merge into either development branch, push or publication is performed.

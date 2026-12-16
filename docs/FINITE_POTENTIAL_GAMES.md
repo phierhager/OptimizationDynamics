@@ -95,3 +95,11 @@ and broader learning and approximation objectives remain in the
 now constructs actual response averages and policy realizations, with potential
 rates and full-history deviation bounds under explicit convex smooth-potential
 hypotheses. Its scope and remaining learning gaps are recorded separately.
+
+The separate [law-dependent game development](LAW_DEPENDENT_MFG.md) constructs
+finite discounted equilibria when costs and stochastic transition rows depend
+continuously on the normalized discounted population. Its normalized population
+has mass one, while this guide's original potential/planner population keeps
+mass `1/(1-discount)`. Extending these potential and externality identities to
+population-dependent transitions requires additional differentiation of the
+flow constraints and is not supplied by that existence theorem.

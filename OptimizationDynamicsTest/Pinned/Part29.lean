@@ -480,3 +480,74 @@ info: @OptimizationDynamics.markovChain_poisson_self_normalized : ∀ {S : Type 
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.markovChain_poisson_self_normalized
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.LawDependent.normalizedPopulation : {S : Type u_1} →
+  {A : S → Type u_2} → [(s : S) → Fintype (A s)] → NNReal → ((s : S) → A s → ℝ) → S → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.LawDependent.normalizedPopulation
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.LawDependent.continuous_normalizedPopulation : ∀ {S : Type u_1}
+  {A : S → Type u_2} [inst : (s : S) → Fintype (A s)] (γ : NNReal),
+  Continuous (OptimizationDynamics.FiniteMeanFieldGame.LawDependent.normalizedPopulation γ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.LawDependent.continuous_normalizedPopulation
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.LawDependent.normalizedPopulation_mem : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] (γ : NNReal) (M : OptimizationDynamics.FiniteMDP S A),
+  M.discount = γ →
+    ∀ {μ : S → ℝ},
+      μ ∈ OptimizationDynamics.simplex S →
+        ∀ {x : (s : S) → A s → ℝ},
+          M.IsOccupancy μ x →
+            OptimizationDynamics.FiniteMeanFieldGame.LawDependent.normalizedPopulation γ x ∈
+              OptimizationDynamics.simplex S
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.LawDependent.normalizedPopulation_mem
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.LawDependent.IsEquilibrium : {S : Type u_1} →
+  {A : S → Type u_2} →
+    [inst : Fintype S] →
+      [(s : S) → Fintype (A s)] →
+        ((S → ℝ) → OptimizationDynamics.FiniteMDP S A) → NNReal → (S → ℝ) → ((s : S) → A s → ℝ) → Prop
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.LawDependent.IsEquilibrium
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.LawDependent.exists_equilibrium : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] [∀ (s : S), Nonempty (A s)]
+  (G : (S → ℝ) → OptimizationDynamics.FiniteMDP S A) (γ : NNReal),
+  (∀ (q : S → ℝ), (G q).discount = γ) →
+    (∀ (s : S) (a : A s), Continuous fun q ↦ (G q).cost s a) →
+      (∀ (s : S) (a : A s) (t : S), Continuous fun q ↦ (G q).transition s a t) →
+        ∀ {μ : S → ℝ},
+          μ ∈ OptimizationDynamics.simplex S →
+            ∃ x, OptimizationDynamics.FiniteMeanFieldGame.LawDependent.IsEquilibrium G γ μ x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.LawDependent.exists_equilibrium
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.LawDependent.exists_equilibrium_policy : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] [∀ (s : S), Nonempty (A s)]
+  (G : (S → ℝ) → OptimizationDynamics.FiniteMDP S A) (γ : NNReal),
+  (∀ (q : S → ℝ), (G q).discount = γ) →
+    (∀ (s : S) (a : A s), Continuous fun q ↦ (G q).cost s a) →
+      (∀ (s : S) (a : A s) (t : S), Continuous fun q ↦ (G q).transition s a t) →
+        ∀ {μ : S → ℝ},
+          μ ∈ OptimizationDynamics.simplex S →
+            ∃ q ∈ OptimizationDynamics.simplex S,
+              ∃ π,
+                OptimizationDynamics.FiniteMeanFieldGame.LawDependent.normalizedPopulation γ ((G q).occupancy π μ) = q ∧
+                  ∀ (σ : OptimizationDynamics.FullHistoryPolicy A),
+                    (G q).historyReturn (fun x x_1 ↦ π) μ ≤ (G q).historyReturn σ μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.LawDependent.exists_equilibrium_policy

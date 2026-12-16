@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 684 literature results, 2 original results, 423 folklore facts.
+Summary: 684 literature results, 2 original results, 426 folklore facts.
 
 ## Results from the literature
 
@@ -813,6 +813,9 @@ Summary: 684 literature results, 2 original results, 423 folklore facts.
 | `OptimizationDynamics.FiniteMarkovGame.player_policy_gradient_formula` | The individual policy gradient uses the actual joint-policy state occupancy and joint action values averaged over independently randomized opponents. |
 | `OptimizationDynamics.FiniteMarkovGame.player_policy_return_has_fderiv_at` | A smooth unilateral policy parameterization differentiates the player's actual expected cost, with no derivative of a value function assumed. |
 | `OptimizationDynamics.FiniteMeanFieldGame.IsEquilibrium.historyReturn_le` | At a consistent equilibrium, no full-history randomized deviation improves the representative agent's expected discounted return while the population is held fixed. |
+| `OptimizationDynamics.FiniteMeanFieldGame.LawDependent.IsEquilibrium.historyReturn_le` | Any stationary policy realizing an actual equilibrium occupancy satisfies the full-history representative-agent guarantee at its own frozen population. |
+| `OptimizationDynamics.FiniteMeanFieldGame.LawDependent.exists_equilibrium` | Original continuous finite costs, transition rows and common strict discount construct a self-consistent optimal occupancy. No population fixed point, response correspondence, value continuity or optimizer certificate is supplied. |
+| `OptimizationDynamics.FiniteMeanFieldGame.LawDependent.exists_equilibrium_policy` | Original continuous population-dependent costs and transitions construct a consistent normalized population and an actual stationary randomized policy which beats every randomized full-history deviation at that same frozen population. |
 | `OptimizationDynamics.FiniteMeanFieldGame.coupling_pairing_nonneg_of_convex_potential` | A convex population potential gives the non-strict Lasry–Lions pairing inequality at any two points of its domain with the stated derivatives. |
 | `OptimizationDynamics.FiniteMeanFieldGame.exists_equilibrium_against_history` | Continuous coupling admits a consistent stationary policy whose actual discounted return is minimal among every representative-agent policy using the complete sampled history. |
 | `OptimizationDynamics.FiniteMeanFieldGame.exists_potential_equilibrium_policy` | Compactness constructs an actual potential-minimizing stationary policy which is a consistent mean-field equilibrium and defeats every randomized full-history representative-agent deviation in its own frozen population. Neither convexity of the potential nor continuity of the coupling is assumed. |

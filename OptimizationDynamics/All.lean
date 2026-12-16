@@ -410,6 +410,7 @@ public import OptimizationDynamics.Game.MeanField.FiniteExistence
 public import OptimizationDynamics.Game.MeanField.FiniteHistory
 public import OptimizationDynamics.Game.MeanField.FiniteOccupancy
 public import OptimizationDynamics.Game.MeanField.FinitePotential
+public import OptimizationDynamics.Game.MeanField.LawDependent
 public import OptimizationDynamics.Game.MixedExtension
 public import OptimizationDynamics.Game.MobiusPricing
 public import OptimizationDynamics.Game.MobiusPricing.Allocation.Approximate

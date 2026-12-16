@@ -2,6 +2,9 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.FiniteMeanFieldGame.LawDependent.exists_equilibrium" = "Constructed original finite mean-field equilibrium with continuous population-dependent transition rows"
+"OptimizationDynamics.FiniteMeanFieldGame.LawDependent.exists_equilibrium_policy" = "Constructed consistent normalized population and policy optimal against all frozen full-history deviations"
+"OptimizationDynamics.FiniteMeanFieldGame.LawDependent.IsEquilibrium.historyReturn_le" = "Actual full-history representative-agent guarantee for law-dependent discounted equilibrium occupancies"
 "OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_objective_le" = "Actual weighted discounted mean-field fictitious-play potential error against every feasible occupancy"
 "OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_exists_history_return_le_add" = "Full-history representative-agent deviation bounds for actual weighted discounted mean-field fictitious play"
 "OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_exists_equilibrium_objective_limit" = "Actual weighted discounted fictitious-play potentials converge to a constructed mean-field equilibrium value"

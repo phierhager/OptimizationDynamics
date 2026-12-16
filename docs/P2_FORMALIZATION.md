@@ -650,6 +650,43 @@ Schrödinger path-space bridges remain explicit gaps. Upstream
 `e61b1940d4d73d6afabf8628d91c37f6e51eb4ca` was inspected during this milestone;
 its separately reviewed self-normalized integration is recorded below.
 
+## Milestone 26: original law-dependent finite mean-field equilibria
+
+[The law-dependent game guide](LAW_DEPENDENT_MFG.md) records three folklore
+headlines for original continuous finite population-dependent costs and
+stochastic transition rows with a common strict discount. The actual optimal
+Bellman value is proved continuous from original finite action minima and the
+native contraction residual bound. Original flow and optimal-cost equality give
+a closed optimal-occupancy graph; its fibers are nonempty, convex and contained
+in a common compact occupancy box. The existing audited Kakutani theorem
+constructs a genuine self-consistent optimum, without a supplied response,
+value-continuity, optimizer or fixed-point certificate.
+
+The probability population is the normalized discounted occupancy marginal.
+Original flow proves its mass one. Native occupancy reconstruction supplies an
+actual stationary randomized policy, and original MDP history optimality proves
+its guarantee against every frozen-population randomized full-history deviation.
+The older unnormalized population API and all its contracts are unchanged.
+The original family is defined and continuous on all real population vectors,
+with stochastic rows throughout; this extension hypothesis is explicit.
+
+An original two-state game checks both law and action dependence of transition
+rows. Distinct randomized and state-switching deterministic policies realize
+the same equilibrium population `(3/4,1/4)`, but have time-one true-state laws
+`1/2` and `5/8`. Self-consistent constant policies have actual frozen deviation
+improvements `1/8` and `1/24`. A discontinuous stochastic family with continuous
+zero costs has no equilibrium at all. These guard the distinction between
+consistency and optimality and between aggregate discounted laws and time
+marginals. All seven new public contracts are appended to the existing pins.
+
+Entries 20.03 and 20.05–20.08 gain evidence; the P2 snapshot remains 2 Checked,
+37 Partial, 25 Open. General measurable and continuous-time/PDE games, dynamic
+population paths, finite-player approximation, propagation of chaos, common
+noise, law-dependent potential/planner identities and learning remain separate.
+New upstream `8632900dd1188becf53f03adc8fefbcdd278400c` was observed during
+this work; its native irreducibility/powered-mixing changes are scheduled for
+separate review and validation before incorporation.
+
 ## Incorporated upstream foundation
 
 This branch incorporates upstream `5a39225424281a8e1bbfc128fa26a03b661b1469`,
@@ -962,8 +999,11 @@ dependency pins are unchanged.
 
 - Finite discounted MFGs already construct occupancies, consistent equilibria,
   actual stationary policies optimal against full-history deviations, and unique
-  populations under strict finite-vector Lasry–Lions monotonicity. The population
-  has mass `1/(1-discount)`, not one. These do not prove a continuous-state PDE MFG.
+  populations under strict finite-vector Lasry–Lions monotonicity. The original
+  population has mass `1/(1-discount)`, not one. Milestone 26 separately constructs
+  equilibria for continuous law-dependent transitions, using a probability-valued
+  normalized discounted population and preserving frozen full-history optimality.
+  These do not prove a continuous-state PDE MFG.
 - `Wasserstein.Basic` and `Wasserstein.Two` define coupling infima and prove
   symmetry, self-cost, moment finiteness and coupling bounds. `Wasserstein.Gluing`
   now constructs finite measure gluing and the extended W1 triangle. `Separation`
@@ -999,7 +1039,7 @@ dependency pins are unchanged.
 
 | Next development | Roadmap entries | Required foundations and remaining proof |
 | --- | --- | --- |
-| General potential MFG and control | 20.03, 20.09, 20.12–20.14 | The finite occupancy case is proved in milestone 2. Milestone 23 separately constructs discrete law-dependent transitions and actual paths. Extend the controlled equilibrium and planning theory to those dynamics, continuous time and general measures after discharging the needed compactness/regularity and optimality hypotheses. |
+| General potential MFG and control | 20.03, 20.09, 20.12–20.14 | The finite occupancy case is proved in milestone 2. Milestone 23 separately constructs discrete law-dependent transitions and actual paths. Milestone 26 constructs original finite discounted equilibria with continuous law-dependent transitions and actual full-history guarantees. Extend potential/planner theory to those dynamics and equilibrium/control to continuous time and general measures after discharging compactness, regularity and optimality hypotheses. |
 | Finite transport duality and scaling | 23.04–23.07 | Compactness, finite attainment/gluing and unique entropic minima are proved in milestones 3–4; full finite dual attainment and complementary slackness are proved in milestone 18. Milestone 25 constructs positive finite scaling factors and actual alternating Sinkhorn plans with derived geometric convergence to the original optimizer, including its positivity and log potentials. Extend to zero supports, general measure kernels and duality, inexact updates and stabilized numerics under discharged hypotheses. |
 | Wasserstein completeness, geometry and attainment | 23.01, 23.03, 23.08 | Gluing and actual W1/W2 metric domains are proved in milestones 5–8; probability/Polish optimal plans for extended nonnegative lower-semicontinuous costs in milestone 9, Banach displacement geodesics in milestone 10, and compatible Hilbert anchored geometry in milestone 11. Milestone 20 constructs actual countable joint laws retaining every original adjacent probability coupling. Milestone 21 constructs actual summable-jump limit laws with original tail estimates and proves W1 completeness using coupled fast Cauchy subsequences. Milestone 22 proves quadratic mean tail estimates and W2 completeness from the same original countable joint laws. Prove reverse weak-plus-moment convergence criteria and general geodesic-state extensions. |
 | Wasserstein barycenters | 23.10 | Milestone 19 constructs actual finite-family compact-state barycenters over the original measure domain and exact W2 metric. Extend existence to broader noncompact states, and prove uniqueness, structural optimality, stability and approximation results under discharged hypotheses. |

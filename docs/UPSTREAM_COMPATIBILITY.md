@@ -1859,3 +1859,43 @@ handles the original bounded endpoint correction. Unequal row variances give
 the computed Gaussian variance `10/27`; a periodic toggle gives variance zero.
 All previous pinned contracts, the toolchain and dependency revisions remain.
 General Lindeberg and unbounded-increment martingale forms remain further scope.
+
+## Integrated real Brownian construction on the pinned toolchain
+
+The [Brownian integration](BROWNIAN_MOTION.md) uses selected proofs from
+`RemyDegenne/brownian-motion` at exact revision
+`8fd8dc52830cdd07cf9cc8eadd533e284425fa6f`. Its original toolchain is v4.36.0-rc2
+with mathlib `6135ffb78e8bcd3fcc8ec02f3f82ea0b0737358b`. The complete project is
+not a dependency or a claimed compatible build. An isolated selected construction
+closure compiled under the root's unchanged v4.34.1 pin before integration.
+
+The integrated closure contains 23 attributed proof modules. It reuses pinned
+mathlib's native `BrownianReal.projectiveFamily`, projective-family consistency,
+Gaussian distributions, Brownian predicates, Kolmogorov moment predicates,
+compact systems, contents, and continuous-path measurable equivalence. The
+missing compact-system cylinder and content proofs and Kolmogorov extension are
+selected ports from the exact newer mathlib revision above. The existing native
+cylinder/content definitions are retained. The upstream continuity, Gaussian
+moment and Brownian construction proofs are ported with source notices.
+
+Compatibility edits change imports, old extended-nonnegative-real sum and
+summability theorem names, one native measurability argument, and two explicit
+nonnegative exponent facts needed by the pinned congruence tactic. The original
+Brownian finite-dimensional Gaussian construction is replaced by the exact
+pinned native family, avoiding its duplicate upstream modules. Original proof
+sources, revisions, Apache-2.0 attribution and modification notices are retained
+in every port; the full semantic axiom audit includes every ported declaration.
+
+The public path-space interface proves probability, coordinate Brownian laws,
+uniqueness and the actual natural-filtration martingale property of the original
+upstream Wiener measure. Native continuous-path evaluation measurability and
+the exact native evaluation sigma algebra prove uniqueness without a measurable
+continuous-function-range assumption. Tests use actual Gaussian increments,
+conditional expectations, full future/history independence and covariance.
+
+The source README and `StochasticIntegral/StochasticIntegral.lean` at the same
+revision were inspected. That file gives an axiomatic characterization; it does
+not construct an Itô integral or prove Itô's formula. The README explicitly says
+stochastic integration and Itô's lemma are in progress. No such characterization
+is counted as a completed integral, and no stochastic calculus is rebuilt from
+scratch. Broader proved upstream calculus and SDE compatibility remain to audit.

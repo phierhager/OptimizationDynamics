@@ -914,6 +914,8 @@
 "OptimizationDynamics.markovChain_poisson_central_limit_of_variance_average" = "Actual sampled Gaussian limit from the original averaged native row variances"
 "OptimizationDynamics.FiniteProbability.markovChain_irreducible_gaussian_limit" = "Constructed Gaussian sampled limits for every finite irreducible observable and initial law"
 
+"OptimizationDynamics.existsUnique_wiener_measure" = "Constructed unique continuous-path Wiener probability with native Brownian laws and natural-filtration martingale structure"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

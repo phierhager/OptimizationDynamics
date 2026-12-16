@@ -486,3 +486,102 @@ info: @OptimizationDynamics.FiniteProbability.markovChain_irreducible_gaussian_l
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.FiniteProbability.markovChain_irreducible_gaussian_limit
+
+/--
+info: @MeasureTheory.isProjectiveLimit_projectiveLimit : ∀ {ι : Type u_1} {α : ι → Type u_2}
+  [inst : (i : ι) → MeasurableSpace (α i)] {P : (J : Finset ι) → MeasureTheory.Measure ((j : ↥J) → α ↑j)}
+  [inst_1 : (i : ι) → TopologicalSpace (α i)] [inst_2 : ∀ (i : ι), SecondCountableTopology (α i)]
+  [inst_3 : ∀ (i : ι), TopologicalSpace.IsCompletelyPseudoMetrizableSpace (α i)] [inst_4 : ∀ (i : ι), BorelSpace (α i)]
+  [inst_5 : ∀ (I : Finset ι), MeasureTheory.IsFiniteMeasure (P I)] (hP : MeasureTheory.IsProjectiveMeasureFamily P),
+  MeasureTheory.IsProjectiveLimit (MeasureTheory.projectiveLimit P hP) P
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.isProjectiveLimit_projectiveLimit
+
+/--
+info: @MeasureTheory.isProbabilityMeasure_projectiveLimit : ∀ {ι : Type u_1} {α : ι → Type u_2}
+  [inst : (i : ι) → MeasurableSpace (α i)] [inst_1 : (i : ι) → TopologicalSpace (α i)]
+  [inst_2 : ∀ (i : ι), SecondCountableTopology (α i)]
+  [inst_3 : ∀ (i : ι), TopologicalSpace.IsCompletelyPseudoMetrizableSpace (α i)] [inst_4 : ∀ (i : ι), BorelSpace (α i)]
+  {P : (J : Finset ι) → MeasureTheory.Measure ((j : ↥J) → α ↑j)}
+  [inst_5 : ∀ (J : Finset ι), MeasureTheory.IsProbabilityMeasure (P J)]
+  (hP : MeasureTheory.IsProjectiveMeasureFamily P),
+  MeasureTheory.IsProbabilityMeasure (MeasureTheory.projectiveLimit P hP)
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.isProbabilityMeasure_projectiveLimit
+
+/--
+info: @ProbabilityTheory.IsPreBrownianReal.exists_continuous_modification : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {X : NNReal → Ω → ℝ} {P : MeasureTheory.Measure Ω},
+  ProbabilityTheory.IsPreBrownianReal X P →
+    ∃ Y,
+      (∀ (t : NNReal), Measurable (Y t)) ∧
+        (∀ (t : NNReal), Y t =ᵐ[P] X t) ∧
+          ∀ (ω : Ω) (t β : NNReal),
+            0 < β → ↑β < ⨆ n, (↑(n + 2) - 1) / (2 * ↑(n + 2)) → ∃ U ∈ nhds t, ∃ C, HolderOnWith C β (fun x ↦ Y x ω) U
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.IsPreBrownianReal.exists_continuous_modification
+
+/--
+info: @ProbabilityTheory.IsPreBrownianReal.isBrownianReal_mk : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {P : MeasureTheory.Measure Ω} {X : NNReal → Ω → ℝ} (h : ProbabilityTheory.IsPreBrownianReal X P),
+  ProbabilityTheory.IsBrownianReal (ProbabilityTheory.IsPreBrownianReal.mk X h) P
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.IsPreBrownianReal.isBrownianReal_mk
+
+/--
+info: ProbabilityTheory.brownian : NNReal → (NNReal → ℝ) → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.brownian
+
+/--
+info: ProbabilityTheory.isBrownianReal_brownian : ProbabilityTheory.IsBrownianReal ProbabilityTheory.brownian
+  ProbabilityTheory.gaussianLimit
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.isBrownianReal_brownian
+
+/--
+info: ProbabilityTheory.memHolder_brownian : ∀ (ω : NNReal → ℝ) (t β : NNReal),
+  0 < β → β < 2⁻¹ → ∃ U ∈ nhds t, ∃ C, HolderOnWith C β (fun x ↦ ProbabilityTheory.brownian x ω) U
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.memHolder_brownian
+
+/--
+info: ProbabilityTheory.wienerMeasure : MeasureTheory.Measure C(NNReal, ℝ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.wienerMeasure
+
+/--
+info: OptimizationDynamics.wienerMeasure_eq_map_brownianPath : ProbabilityTheory.wienerMeasure =
+  MeasureTheory.Measure.map OptimizationDynamics.brownianPath ProbabilityTheory.gaussianLimit
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerMeasure_eq_map_brownianPath
+
+/--
+info: OptimizationDynamics.isBrownianReal_wienerMeasure : ProbabilityTheory.IsBrownianReal (fun t ω ↦ ω t)
+  ProbabilityTheory.wienerMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.isBrownianReal_wienerMeasure
+
+/--
+info: OptimizationDynamics.wienerMeasure_unique : ∀ (P : MeasureTheory.Measure C(NNReal, ℝ)),
+  ProbabilityTheory.IsBrownianReal (fun t ω ↦ ω t) P → P = ProbabilityTheory.wienerMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerMeasure_unique
+
+/--
+info: OptimizationDynamics.wiener_coordinates_martingale : MeasureTheory.Martingale (fun t ω ↦ ω t)
+  OptimizationDynamics.wienerFiltration ProbabilityTheory.wienerMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wiener_coordinates_martingale

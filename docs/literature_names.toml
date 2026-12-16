@@ -2,6 +2,9 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_objective_le" = "Actual weighted discounted mean-field fictitious-play potential error against every feasible occupancy"
+"OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_exists_history_return_le_add" = "Full-history representative-agent deviation bounds for actual weighted discounted mean-field fictitious play"
+"OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_exists_equilibrium_objective_limit" = "Actual weighted discounted fictitious-play potentials converge to a constructed mean-field equilibrium value"
 "OptimizationDynamics.isCompact_jkoCouplingObjective_sublevel" = "Derived weak compactness of actual JKO plan sublevels from original energy coercivity and fixed input marginals"
 "OptimizationDynamics.exists_finite_isExtendedJKOStep_of_compact_energy_sublevels" = "Actual finite extended JKO minimizers on Polish states from weakly compact original energy sublevels"
 "OptimizationDynamics.exists_isExtendedJKOStep_of_compact" = "Actual extended JKO minimizers for arbitrary weakly lower semicontinuous nonnegative energies on compact metric states"

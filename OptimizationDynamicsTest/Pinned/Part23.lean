@@ -144,3 +144,270 @@ info: @OptimizationDynamics.exists_finite_isExtendedJKOStep_of_compact_energy_su
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.exists_finite_isExtendedJKOStep_of_compact_energy_sublevels
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.historyReturn_le_add_of_frozen_objective_gap : ∀ {S : Type u_1}
+  {A : S → Type u_2} [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)]
+  (G : OptimizationDynamics.FiniteMeanFieldGame S A) (m : S → ℝ) {μ : S → ℝ},
+  μ ∈ OptimizationDynamics.simplex S →
+    ∀ {π : OptimizationDynamics.StationaryPolicy S A} {ε : ℝ},
+      (∀ (y : (s : S) → A s → ℝ), G.base.IsOccupancy μ y → G.objective m (G.base.occupancy π μ) - G.objective m y ≤ ε) →
+        ∀ (σ : OptimizationDynamics.FullHistoryPolicy A),
+          (G.frozenMDP m).historyReturn (fun x x_1 ↦ π) μ ≤ (G.frozenMDP m).historyReturn σ μ + ε
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.historyReturn_le_add_of_frozen_objective_gap
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.historyReturn_le_add_of_gapLE : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] (G : OptimizationDynamics.FiniteMeanFieldGame S A) {μ : S → ℝ},
+  μ ∈ OptimizationDynamics.simplex S →
+    ∀ {π : OptimizationDynamics.StationaryPolicy S A} {ε : ℝ},
+      OptimizationDynamics.GapLE (fun x ↦ G.objectiveFunctional (OptimizationDynamics.FiniteMeanFieldGame.population x))
+          {x | G.base.IsOccupancy μ x} (G.base.occupancy π μ) ε →
+        ∀ (σ : OptimizationDynamics.FullHistoryPolicy A),
+          (G.frozenMDP (OptimizationDynamics.FiniteMeanFieldGame.population (G.base.occupancy π μ))).historyReturn
+              (fun x x_1 ↦ π) μ ≤
+            (G.frozenMDP (OptimizationDynamics.FiniteMeanFieldGame.population (G.base.occupancy π μ))).historyReturn σ
+                μ +
+              ε
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.historyReturn_le_add_of_gapLE
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_domain_nonempty : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] [∀ (s : S), Nonempty (A s)]
+  (G : OptimizationDynamics.FiniteMeanFieldGame S A) {μ : S → ℝ},
+  μ ∈ OptimizationDynamics.simplex S → {x | G.base.IsOccupancy μ x}.Nonempty
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_domain_nonempty
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlayResponse : {S : Type u_1} →
+  {A : S → Type u_2} →
+    [inst : Fintype S] →
+      [(s : S) → Fintype (A s)] →
+        [∀ (s : S), Nonempty (A s)] →
+          OptimizationDynamics.FiniteMeanFieldGame S A →
+            {μ : S → ℝ} → μ ∈ OptimizationDynamics.simplex S → (S → ℝ) → (s : S) → A s → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlayResponse
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlayResponse_isBestResponse : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] [inst_2 : ∀ (s : S), Nonempty (A s)]
+  (G : OptimizationDynamics.FiniteMeanFieldGame S A) {μ : S → ℝ} (hμ : μ ∈ OptimizationDynamics.simplex S) (m : S → ℝ),
+  G.base.IsOccupancy μ (G.fictitiousPlayResponse hμ m) ∧
+    ∀ (y : (s : S) → A s → ℝ), G.base.IsOccupancy μ y → G.objective m (G.fictitiousPlayResponse hμ m) ≤ G.objective m y
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlayResponse_isBestResponse
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay : {S : Type u_1} →
+  {A : S → Type u_2} →
+    [inst : Fintype S] →
+      [(s : S) → Fintype (A s)] →
+        [∀ (s : S), Nonempty (A s)] →
+          OptimizationDynamics.FiniteMeanFieldGame S A →
+            {μ : S → ℝ} → μ ∈ OptimizationDynamics.simplex S → ((s : S) → A s → ℝ) → ℕ → (s : S) → A s → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_zero : ∀ {S : Type u_1} {A : S → Type u_2} [inst : Fintype S]
+  [inst_1 : (s : S) → Fintype (A s)] [inst_2 : ∀ (s : S), Nonempty (A s)]
+  (G : OptimizationDynamics.FiniteMeanFieldGame S A) {μ : S → ℝ} (hμ : μ ∈ OptimizationDynamics.simplex S)
+  (x₀ : (s : S) → A s → ℝ), G.fictitiousPlay hμ x₀ 0 = x₀
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_zero
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_succ : ∀ {S : Type u_1} {A : S → Type u_2} [inst : Fintype S]
+  [inst_1 : (s : S) → Fintype (A s)] [inst_2 : ∀ (s : S), Nonempty (A s)]
+  (G : OptimizationDynamics.FiniteMeanFieldGame S A) {μ : S → ℝ} (hμ : μ ∈ OptimizationDynamics.simplex S)
+  (x₀ : (s : S) → A s → ℝ) (n : ℕ),
+  G.fictitiousPlay hμ x₀ (n + 1) =
+    (1 - OptimizationDynamics.frankWolfeStepSize n) • G.fictitiousPlay hμ x₀ n +
+      OptimizationDynamics.frankWolfeStepSize n •
+        G.fictitiousPlayResponse hμ (OptimizationDynamics.FiniteMeanFieldGame.population (G.fictitiousPlay hμ x₀ n))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_succ
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_feasible : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] [inst_2 : ∀ (s : S), Nonempty (A s)]
+  (G : OptimizationDynamics.FiniteMeanFieldGame S A) {μ : S → ℝ} (hμ : μ ∈ OptimizationDynamics.simplex S)
+  {x₀ : (s : S) → A s → ℝ}, G.base.IsOccupancy μ x₀ → ∀ (n : ℕ), G.base.IsOccupancy μ (G.fictitiousPlay hμ x₀ n)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_feasible
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_population_succ : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] [inst_2 : ∀ (s : S), Nonempty (A s)]
+  (G : OptimizationDynamics.FiniteMeanFieldGame S A) {μ : S → ℝ} (hμ : μ ∈ OptimizationDynamics.simplex S)
+  (x₀ : (s : S) → A s → ℝ) (n : ℕ),
+  OptimizationDynamics.FiniteMeanFieldGame.population (G.fictitiousPlay hμ x₀ (n + 1)) =
+    (1 - OptimizationDynamics.frankWolfeStepSize n) •
+        OptimizationDynamics.FiniteMeanFieldGame.population (G.fictitiousPlay hμ x₀ n) +
+      OptimizationDynamics.frankWolfeStepSize n •
+        OptimizationDynamics.FiniteMeanFieldGame.population
+          (G.fictitiousPlayResponse hμ (OptimizationDynamics.FiniteMeanFieldGame.population (G.fictitiousPlay hμ x₀ n)))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_population_succ
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_population_mass : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] [inst_2 : ∀ (s : S), Nonempty (A s)]
+  (G : OptimizationDynamics.FiniteMeanFieldGame S A) {μ : S → ℝ} (hμ : μ ∈ OptimizationDynamics.simplex S)
+  {x₀ : (s : S) → A s → ℝ},
+  G.base.IsOccupancy μ x₀ →
+    ∀ (n : ℕ),
+      ∑ s, OptimizationDynamics.FiniteMeanFieldGame.population (G.fictitiousPlay hμ x₀ n) s = 1 / (1 - ↑G.base.discount)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_population_mass
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlayPolicy : {S : Type u_1} →
+  {A : S → Type u_2} →
+    [inst : Fintype S] →
+      [inst_1 : (s : S) → Fintype (A s)] →
+        [∀ (s : S), Nonempty (A s)] →
+          (G : OptimizationDynamics.FiniteMeanFieldGame S A) →
+            {μ : S → ℝ} →
+              μ ∈ OptimizationDynamics.simplex S →
+                {x₀ : (s : S) → A s → ℝ} → G.base.IsOccupancy μ x₀ → ℕ → OptimizationDynamics.StationaryPolicy S A
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlayPolicy
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlayPolicy_occupancy : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] [inst_2 : ∀ (s : S), Nonempty (A s)]
+  (G : OptimizationDynamics.FiniteMeanFieldGame S A) {μ : S → ℝ} (hμ : μ ∈ OptimizationDynamics.simplex S)
+  {x₀ : (s : S) → A s → ℝ} (hx₀ : G.base.IsOccupancy μ x₀) (n : ℕ),
+  G.base.occupancy (G.fictitiousPlayPolicy hμ hx₀ n) μ = G.fictitiousPlay hμ x₀ n
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlayPolicy_occupancy
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlayResponsePolicy : {S : Type u_1} →
+  {A : S → Type u_2} →
+    [inst : Fintype S] →
+      [inst_1 : (s : S) → Fintype (A s)] →
+        [∀ (s : S), Nonempty (A s)] →
+          OptimizationDynamics.FiniteMeanFieldGame S A →
+            {μ : S → ℝ} → μ ∈ OptimizationDynamics.simplex S → (S → ℝ) → OptimizationDynamics.StationaryPolicy S A
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlayResponsePolicy
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlayResponsePolicy_occupancy : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] [inst_2 : ∀ (s : S), Nonempty (A s)]
+  (G : OptimizationDynamics.FiniteMeanFieldGame S A) {μ : S → ℝ} (hμ : μ ∈ OptimizationDynamics.simplex S) (m : S → ℝ),
+  G.base.occupancy (G.fictitiousPlayResponsePolicy hμ m) μ = G.fictitiousPlayResponse hμ m
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlayResponsePolicy_occupancy
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlayResponsePolicy_historyReturn_le : ∀ {S : Type u_1}
+  {A : S → Type u_2} [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] [inst_2 : ∀ (s : S), Nonempty (A s)]
+  (G : OptimizationDynamics.FiniteMeanFieldGame S A) {μ : S → ℝ} (hμ : μ ∈ OptimizationDynamics.simplex S) (m : S → ℝ)
+  (σ : OptimizationDynamics.FullHistoryPolicy A),
+  (G.frozenMDP m).historyReturn (fun x x_1 ↦ G.fictitiousPlayResponsePolicy hμ m) μ ≤ (G.frozenMDP m).historyReturn σ μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlayResponsePolicy_historyReturn_le
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_objective_le : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] [inst_2 : ∀ (s : S), Nonempty (A s)]
+  (G : OptimizationDynamics.FiniteMeanFieldGame S A) {μ : S → ℝ} (hμ : μ ∈ OptimizationDynamics.simplex S)
+  {Φ : (S → ℝ) → ℝ},
+  (∀ (x : (s : S) → A s → ℝ),
+      G.base.IsOccupancy μ x →
+        HasFDerivAt Φ (G.couplingFunctional (OptimizationDynamics.FiniteMeanFieldGame.population x))
+          (OptimizationDynamics.FiniteMeanFieldGame.population x)) →
+    ConvexOn ℝ {x | G.base.IsOccupancy μ x} (G.potentialObjective Φ) →
+      ∀ {L : NNReal},
+        LipschitzOnWith L (fun x ↦ G.objectiveFunctional (OptimizationDynamics.FiniteMeanFieldGame.population x))
+            {x | G.base.IsOccupancy μ x} →
+          ∀ {x₀ z : (s : S) → A s → ℝ},
+            G.base.IsOccupancy μ x₀ →
+              G.base.IsOccupancy μ z →
+                ∀ {n : ℕ},
+                  1 ≤ n →
+                    G.potentialObjective Φ (G.fictitiousPlay hμ x₀ n) - G.potentialObjective Φ z ≤
+                      2 * (↑L * Metric.diam {x | G.base.IsOccupancy μ x} ^ 2) / (↑n + 2)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_objective_le
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_exists_history_return_le_add : ∀ {S : Type u_1}
+  {A : S → Type u_2} [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] [inst_2 : ∀ (s : S), Nonempty (A s)]
+  (G : OptimizationDynamics.FiniteMeanFieldGame S A) {μ : S → ℝ} (hμ : μ ∈ OptimizationDynamics.simplex S)
+  {Φ : (S → ℝ) → ℝ},
+  (∀ (x : (s : S) → A s → ℝ),
+      G.base.IsOccupancy μ x →
+        HasFDerivAt Φ (G.couplingFunctional (OptimizationDynamics.FiniteMeanFieldGame.population x))
+          (OptimizationDynamics.FiniteMeanFieldGame.population x)) →
+    ConvexOn ℝ {x | G.base.IsOccupancy μ x} (G.potentialObjective Φ) →
+      ∀ {L : NNReal},
+        LipschitzOnWith L (fun x ↦ G.objectiveFunctional (OptimizationDynamics.FiniteMeanFieldGame.population x))
+            {x | G.base.IsOccupancy μ x} →
+          ∀ {x₀ : (s : S) → A s → ℝ},
+            G.base.IsOccupancy μ x₀ →
+              ∀ {K : ℕ},
+                1 ≤ K →
+                  ∃ k ∈ Finset.Icc K (2 * K),
+                    ∃ π,
+                      G.base.occupancy π μ = G.fictitiousPlay hμ x₀ k ∧
+                        ∀ (σ : OptimizationDynamics.FullHistoryPolicy A),
+                          (G.frozenMDP
+                                  (OptimizationDynamics.FiniteMeanFieldGame.population
+                                    (G.base.occupancy π μ))).historyReturn
+                              (fun x x_1 ↦ π) μ ≤
+                            (G.frozenMDP
+                                    (OptimizationDynamics.FiniteMeanFieldGame.population
+                                      (G.base.occupancy π μ))).historyReturn
+                                σ μ +
+                              9 * (↑L * Metric.diam {x | G.base.IsOccupancy μ x} ^ 2) / (2 * (↑K + 1))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_exists_history_return_le_add
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_exists_equilibrium_objective_limit : ∀ {S : Type u_1}
+  {A : S → Type u_2} [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] [inst_2 : ∀ (s : S), Nonempty (A s)]
+  (G : OptimizationDynamics.FiniteMeanFieldGame S A) {μ : S → ℝ} (hμ : μ ∈ OptimizationDynamics.simplex S)
+  {Φ : (S → ℝ) → ℝ},
+  (∀ (x : (s : S) → A s → ℝ),
+      G.base.IsOccupancy μ x →
+        HasFDerivAt Φ (G.couplingFunctional (OptimizationDynamics.FiniteMeanFieldGame.population x))
+          (OptimizationDynamics.FiniteMeanFieldGame.population x)) →
+    ConvexOn ℝ {x | G.base.IsOccupancy μ x} (G.potentialObjective Φ) →
+      ∀ {L : NNReal},
+        LipschitzOnWith L (fun x ↦ G.objectiveFunctional (OptimizationDynamics.FiniteMeanFieldGame.population x))
+            {x | G.base.IsOccupancy μ x} →
+          ∀ {x₀ : (s : S) → A s → ℝ},
+            G.base.IsOccupancy μ x₀ →
+              ∃ z,
+                G.IsEquilibrium μ z ∧
+                  Filter.Tendsto (fun n ↦ G.potentialObjective Φ (G.fictitiousPlay hμ x₀ n)) Filter.atTop
+                    (nhds (G.potentialObjective Φ z))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_exists_equilibrium_objective_limit

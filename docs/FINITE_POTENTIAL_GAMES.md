@@ -90,5 +90,8 @@ and coupling costs depend on the aggregate discounted occupancy. This is not
 the time-dependent finite-state HJB–Fokker–Planck problem, a continuous-state
 mean-field control problem, or a finite-player approximation. General measure
 energies, population-dependent dynamics, Lions derivatives, master equations,
-and the learning and approximation objectives remain separate work in the
-[P2 dependency plan](P2_FORMALIZATION.md).
+and broader learning and approximation objectives remain in the
+[P2 dependency plan](P2_FORMALIZATION.md). [Weighted discounted fictitious play](MEAN_FIELD_FICTITIOUS_PLAY.md)
+now constructs actual response averages and policy realizations, with potential
+rates and full-history deviation bounds under explicit convex smooth-potential
+hypotheses. Its scope and remaining learning gaps are recorded separately.

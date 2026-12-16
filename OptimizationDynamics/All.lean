@@ -70,6 +70,7 @@ public import OptimizationDynamics.Convergence.Inertial.NesterovLimit
 public import OptimizationDynamics.Convergence.Langevin.Synchronous
 public import OptimizationDynamics.Convergence.MarkovChain.Ergodic
 public import OptimizationDynamics.Convergence.MarkovChain.Mixing
+public import OptimizationDynamics.Convergence.MeanField.FiniteFictitiousPlay
 public import OptimizationDynamics.Convergence.Minty.Discrete
 public import OptimizationDynamics.Convergence.MirrorDescent.Expected
 public import OptimizationDynamics.Convergence.MirrorDescent.HighProbability
@@ -169,6 +170,7 @@ public import OptimizationDynamics.Dynamics.LimitSet
 public import OptimizationDynamics.Dynamics.Lyapunov.Detectability
 public import OptimizationDynamics.Dynamics.Lyapunov.Discrete
 public import OptimizationDynamics.Dynamics.Lyapunov.Invariant
+public import OptimizationDynamics.Dynamics.MeanField.FiniteFictitiousPlay
 public import OptimizationDynamics.Dynamics.MinimizingMovement.Basic
 public import OptimizationDynamics.Dynamics.MinimizingMovement.EVI
 public import OptimizationDynamics.Dynamics.MinimizingMovement.Limit

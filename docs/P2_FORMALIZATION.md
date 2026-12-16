@@ -5,7 +5,7 @@ This work covers the 64 objectives in sections 20, 23, and 24 of
 its entire transport and measure-optimization scope is included here. An assessed
 missing theorem is **Open**. **Partial** records an actual restricted theorem or
 an explicitly conditional interface; neither means that the full objective is done.
-The audited P2 snapshot has 2 Checked, 31 Partial and 31 Open entries. The Checked
+The audited P2 snapshot has 2 Checked, 32 Partial and 30 Open entries. The Checked
 gluing and optimal-plan entries have their finite standard-Borel and probability/Polish
 cost scopes recorded in their evidence.
 
@@ -362,6 +362,32 @@ attained objective 1/8. No compact real-line instance is installed. Entry 23.13
 remains Partial: signed energies, actual entropy/interaction hypotheses, broader
 penalty-based coercivity and continuum/PDE limits remain.
 
+## Milestone 16: actual weighted mean-field fictitious play
+
+[The fictitious-play guide](MEAN_FIELD_FICTITIOUS_PLAY.md) records three classified
+folklore headlines and sixteen supporting pins. The existing original finite
+discounted MFG supplies a compact convex occupancy polytope. Native compact
+linear minima construct actual frozen-population best responses; policy
+reconstruction and Bellman comparison derive full-history optimality. The actual
+weighted path uses 2/(n+2), preserves original occupancies and discounted mass,
+and reconstructs a realizing stationary policy at every iterate. For an original
+scalar potential whose derivative equals the game's coupling, convex occupancy
+potential and Lipschitz frozen derivative give O(1/n) actual potential error,
+O(1/K) full-history representative-agent deviation bounds at an actual iterate
+in [K,2K], and actual objective convergence to a constructed equilibrium value.
+The already proved P0/P1 Frank–Wolfe engine is reused, without a supplied oracle,
+path or optimizer. Dynamics and convergence results follow the existing layers.
+Earlier equilibrium-history statement pins remain unchanged.
+
+The nonstationary congestion-game regression derives all potential and
+smoothness hypotheses, calculates actual response and averaged populations,
+checks second-step potential gap 1/72 and a real policy deviation improvement
+of 1/9, and proves actual potential convergence to the independently known value
+15/8. Population has discounted mass two in this example. Entry 20.16 advances
+from Open to Partial; the P2 snapshot is 2 Checked, 32 Partial, 30 Open. Classical
+equal-weight, nonpotential, stochastic and continuous-state/PDE learning and
+finite-agent approximation remain separate.
+
 ## Incorporated upstream foundation
 
 This branch incorporates upstream `5a39225424281a8e1bbfc128fa26a03b661b1469`,
@@ -526,7 +552,7 @@ integrated gates precede the merge commit; the first agent's branch is untouched
 | Finite transport duality and scaling | 23.04–23.07 | Compactness, finite attainment/gluing and unique entropic minima are proved in milestones 3–4. Prove strong finite duality, support-dependent positivity and log-potential necessity, actual scaling updates, and convergence with explicitly discharged support assumptions. |
 | Wasserstein completeness, geometry and attainment | 23.01, 23.03, 23.08 | Gluing and actual W1/W2 metric domains are proved in milestones 5–8; probability/Polish optimal plans for extended nonnegative lower-semicontinuous costs in milestone 9, Banach displacement geodesics in milestone 10, and compatible Hilbert anchored geometry in milestone 11. Prove completeness, weak-plus-moment convergence criteria and general geodesic-state extensions. |
 | General measure optimization and JKO | 23.09–23.16, 23.23 | The original JKO objective is identified with the constructed W2 metric in milestone 8; weak potential-energy semicontinuity and fixed-marginal compactness are proved in milestone 9, convex potential displacement inequalities in milestone 10, and finite-potential domain closure and original-step discrete EVIs on actual anchored W2 in milestone 11, constructed unique original-potential JKO minimizers in milestone 12, actual extended-potential minimizers without growth or input-energy bounds in milestone 13, compact-state minimizers for arbitrary weakly lower-semicontinuous nonnegative extended functionals in milestone 14, and noncompact-state minimizers from weakly compact finite energy sublevels in milestone 15. Establish actual entropy/interaction hypotheses, signed and broader penalty-based coercivity cases, and W2 completeness before deriving broader Wasserstein minimizers and continuum limits. |
-| Mean-field approximation and learning | 20.15–20.19, 23.21 | Build actual finite-agent and particle laws, prove concentration/interaction error and propagation estimates, then derive representative-agent deviation bounds. Do not equate finite occupancy consistency with propagation of chaos. |
+| Mean-field approximation and learning | 20.15–20.19, 23.21 | Milestone 16 constructs weighted discounted fictitious play, actual potential rates and full-history representative-agent gaps under explicit convex smooth-potential hypotheses. Extend to equal-weight, nonpotential and stochastic learning. Build actual finite-agent and particle laws, concentration/interaction and propagation estimates, then finite-population unilateral-deviation bounds. Representative-agent gaps do not establish propagation of chaos or finite-player approximate Nash guarantees. |
 | Measure differentiation and MFG PDEs | 20.02, 20.04, 20.11, 20.20–20.23 | Construct distribution-dependent dynamics and law lifts, prove Lions/Wasserstein derivatives, weak forward equations and HJB verification, then master/common-noise systems. Reuse validated P0/P1 ODE, stochastic-calculus and control progress. |
 | Elliptic realizations and discretized controls | 24.01–24.03, 24.06–24.09, 24.11–24.13, 24.16–24.18 | Instantiate Sobolev and trace spaces, discharge coercivity from concrete PDE data, combine Galerkin approximation with control perturbation estimates, and analyze actual algorithms uniformly over meshes. |
 | Evolution, constrained and geometric PDE control | 24.04–24.05, 24.10, 24.14–24.15 | Prove parabolic/hyperbolic state well-posedness and adjoints, multiplier existence for state constraints, and differentiability/existence for shape and topology designs. |

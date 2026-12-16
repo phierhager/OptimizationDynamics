@@ -44,7 +44,7 @@ or a remaining generalization. **Open** identifies an audited entry whose reques
 has not been established. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 22 Checked, 155 Partial, 31 Open, 427 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 22 Checked, 156 Partial, 30 Open, 427 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -652,7 +652,7 @@ its existing local and upstream coverage and select a precise full or restricted
 | 20.13 | Potential mean-field games. | Partial | [Finite potential guide](FINITE_POTENTIAL_GAMES.md): actual scalar population energy with derivative equal to coupling gives a computed occupancy derivative, constructed global minimum and realizing equilibrium policy, including nonconvex potentials. Convexity gives the converse and non-strict monotonicity. General population-dependent dynamics and continuous-state/PDE potential games remain. |
 | 20.14 | Mean-field optimal control. | Partial | [FiniteControl](../OptimizationDynamics/Game/MeanField/FiniteControl.lean) minimizes the actual aggregate discounted occupancy objective, derives the externality term from the coupling derivative, constructs a social-minimizing stationary policy and corrected-game equilibrium, and proves equivalence for convex social objectives. General time-dependent, population-dependent and continuous-state mean-field control remain. |
 | 20.15 | Mean-field reinforcement learning. | Open | No mean-field reinforcement-learning convergence theorem is established; finite MFG equilibrium existence is separate from learning. |
-| 20.16 | Mean-field fictitious play. | Open | Actual population-response averaging dynamics and convergence for mean-field fictitious play remain. |
+| 20.16 | Mean-field fictitious play. | Partial | [Constructed weighted fictitious play](MEAN_FIELD_FICTITIOUS_PLAY.md): actual frozen-population occupancy best responses and realizing full-history-optimal policies, canonical averaging with weights 2/(n+2), preserved discounted mass and realized iterate policies. For original differentiable convex population potentials with a Lipschitz frozen derivative field, the actual path has O(1/n) potential error, O(1/K) full-history representative-agent deviation bounds at an actual iterate in [K,2K], and potential convergence to a constructed equilibrium value. A nonstationary congestion game derives all hypotheses and checks exact populations, finite-step potential and deviation gaps, and convergence to the independently computed value 15/8. Classical equal-weight schedules, nonpotential/nonsmooth/stochastic responses, population-dependent transitions and continuous-state/PDE learning remain. |
 | 20.17 | Mean-field mirror descent. | Open | Mean-field mirror iterates, their measure/population geometry, and a convergence theorem remain; generic mirror theory is reusable input. |
 | 20.18 | Finite-agent approximation. | Open | A finite-agent stochastic model and a proved approximation to the mean-field law remain. |
 | 20.19 | Approximate Nash guarantees for finite populations. | Open | Finite-player unilateral deviation bounds from an actual mean-field approximation remain; representative-agent full-history optimality alone does not supply them. |

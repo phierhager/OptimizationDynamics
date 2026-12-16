@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 680 literature results, 2 original results, 334 folklore facts.
+Summary: 680 literature results, 2 original results, 337 folklore facts.
 
 ## Results from the literature
 
@@ -799,6 +799,9 @@ Summary: 680 literature results, 2 original results, 334 folklore facts.
 | `OptimizationDynamics.FiniteMeanFieldGame.exists_equilibrium_against_history` | Continuous coupling admits a consistent stationary policy whose actual discounted return is minimal among every representative-agent policy using the complete sampled history. |
 | `OptimizationDynamics.FiniteMeanFieldGame.exists_potential_equilibrium_policy` | Compactness constructs an actual potential-minimizing stationary policy which is a consistent mean-field equilibrium and defeats every randomized full-history representative-agent deviation in its own frozen population. Neither convexity of the potential nor continuity of the coupling is assumed. |
 | `OptimizationDynamics.FiniteMeanFieldGame.exists_social_minimizer_policy` | The actual finite discounted social objective attains a minimum at the occupancy of a stationary policy. Differentiable coupling also makes this policy an equilibrium of the correctly differentiated marginal-cost game; convexity is unnecessary for this existence result. |
+| `OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_exists_equilibrium_objective_limit` | Compactness constructs an actual potential-minimizing mean-field equilibrium; the actual weighted fictitious-play objective values converge to its value. This asserts objective convergence, not convergence of every occupancy or policy. |
+| `OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_exists_history_return_le_add` | Some actual iterate in [K,2K] has a realized stationary policy whose original frozen-population return is within O(1/K) of every full-history representative-agent deviation. The mean-field population is exactly that policy's discounted population. |
+| `OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_objective_le` | The actual weighted fictitious-play potential error is O(1/n) against every original feasible comparator for a convex potential with Lipschitz frozen derivative. |
 | `OptimizationDynamics.FiniteMeanFieldGame.hasFDerivAt_potentialObjective` | Differentiating the actual scalar population potential gives the existing representative-agent frozen-cost functional on occupancies. |
 | `OptimizationDynamics.FiniteMeanFieldGame.hasFDerivAt_socialPopulationCost` | The product rule computes the derivative of the actual aggregate population cost from the derivative of the given coupling map. |
 | `OptimizationDynamics.FiniteMeanFieldGame.isEquilibrium_iff_isMinOn_potentialObjective` | For a convex occupancy potential, equilibrium is equivalent to global potential minimization on the actual discounted occupancy polytope. |

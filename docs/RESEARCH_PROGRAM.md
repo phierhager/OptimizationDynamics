@@ -43,7 +43,7 @@ stated in its evidence. **Partial** identifies a restricted theorem, interface-o
 or a remaining generalization. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 20 Checked, 131 Partial, 484 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 20 Checked, 132 Partial, 483 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -117,7 +117,7 @@ its existing local and upstream coverage and select a precise full or restricted
 | 3.13 | Lyapunov stability hierarchy. | Partial | [Invariant](../OptimizationDynamics/Dynamics/Lyapunov/Invariant.lean), audited in this program: A strict continuous Lyapunov minimum gives neighborhood stability relative to a compact forward-invariant domain of a general continuous real-time flow. Full stability/attractivity hierarchies and converse constructions remain. |
 | 3.14 | Input-to-state stability. | Partial | [Invariance and inputs](INVARIANCE_AND_INPUTS.md): Original locally integrable drift data, a bounded linear input map, and locally integrable inputs construct the actual driven trajectories. A.e. quadratic radial drift dissipation and an a.e. forward input norm bound derive an explicit exponentially decaying transient plus gain ‖B‖ M/μ and eventual entry into every strict enlargement of that gain ball, on arbitrary Hilbert state and real normed input spaces. Scalar tests attain the asymptotic gain and prove unbounded actual response with zero damping. Nonadditive inputs and general nonlinear ISS Lyapunov criteria remain. |
 | 3.15 | Spectral-radius stability. | Partial | [Linear stability](LINEAR_STABILITY.md): Native Gelfand convergence gives uniform geometric power bounds at every positive rate above the original spectral radius in arbitrary complex Banach algebras. Spectral radius below one is equivalent to norm decay of powers, contraction of some positive power, and a uniform geometric estimate for every actual continuous-linear-map iterate and initial state. Tests cover arbitrarily large nonnormal transients, strictness at the unit circle and an infinite-dimensional complex Hilbert space. Real complexification and continuous-time spectral criteria remain. |
-| 3.16 | Linearization and indirect Lyapunov methods. | Unassessed | — |
+| 3.16 | Linearization and indirect Lyapunov methods. | Partial | [Linearization](LINEARIZATION.md): Original differentiability at a fixed point and norm contraction of one positive derivative power construct a neighborhood, geometric bounds for every actual nonlinear iterate, attraction and Lyapunov neighborhood stability. The power criterion works over real or other nontrivially normed fields without completeness or finite dimension; complex Banach spectral-radius data derive the block length. Nonnormal polynomial regressions allow arbitrarily large derivative norm and prove attraction cannot be global. Instability criteria, real complexification and continuous-time indirect methods remain. |
 | 3.17 | Hartman–Grobman theorem. | Unassessed | — |
 | 3.18 | Stable and unstable manifold theory. | Unassessed | — |
 | 3.19 | Attractors and basins of attraction. | Unassessed | — |

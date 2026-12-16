@@ -257,6 +257,10 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 
 ## Stability and convergence of iterates
 
+- [Nonlinear linearization](LINEARIZATION.md) derives a local basin, geometric
+  bounds on all actual iterates and Lyapunov neighborhood stability from the
+  derivative at a fixed point. A contracting positive derivative power suffices;
+  complex Banach spectral-radius data derive that power.
 - [Spectral-radius stability](LINEAR_STABILITY.md) characterizes norm decay of powers
   and uniform geometric bounds for actual linear iterations on arbitrary complex
   Banach spaces. Native Gelfand convergence supplies every positive rate strictly

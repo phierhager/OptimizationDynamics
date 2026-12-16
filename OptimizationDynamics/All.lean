@@ -167,6 +167,7 @@ public import OptimizationDynamics.Dynamics.Inertial.Bregman
 public import OptimizationDynamics.Dynamics.Langevin
 public import OptimizationDynamics.Dynamics.LimitSet
 public import OptimizationDynamics.Dynamics.LinearStability
+public import OptimizationDynamics.Dynamics.Linearization
 public import OptimizationDynamics.Dynamics.Lyapunov.Detectability
 public import OptimizationDynamics.Dynamics.Lyapunov.Discrete
 public import OptimizationDynamics.Dynamics.Lyapunov.Invariant

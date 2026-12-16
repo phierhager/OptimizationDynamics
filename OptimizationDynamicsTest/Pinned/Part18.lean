@@ -403,3 +403,60 @@ info: @OptimizationDynamics.linear_iteration_tendsto_zero : ∀ {E : Type u_1} [
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.linear_iteration_tendsto_zero
+
+/--
+info: @OptimizationDynamics.nonlinear_power_stability : ∀ {𝕜 : Type u_1} {E : Type u_2} [inst : NontriviallyNormedField 𝕜]
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {f : E → E} {T : E →L[𝕜] E} {p : E},
+  HasFDerivAt f T p →
+    f p = p →
+      ∀ {N : ℕ},
+        0 < N →
+          ‖T ^ N‖ < 1 →
+            ∃ R C q,
+              0 < R ∧
+                1 ≤ C ∧ 0 < q ∧ q < 1 ∧ ∀ (x : E), ‖x - p‖ < R → ∀ (n : ℕ), ‖f^[n] x - p‖ ≤ C * q ^ (n / N) * ‖x - p‖
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.nonlinear_power_stability
+
+/--
+info: @OptimizationDynamics.nonlinear_power_asymptotic_stability : ∀ {𝕜 : Type u_1} {E : Type u_2}
+  [inst : NontriviallyNormedField 𝕜] [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {f : E → E}
+  {T : E →L[𝕜] E} {p : E},
+  HasFDerivAt f T p →
+    f p = p →
+      ∀ {N : ℕ},
+        0 < N →
+          ‖T ^ N‖ < 1 →
+            (∃ R, 0 < R ∧ ∀ (x : E), ‖x - p‖ < R → Filter.Tendsto (fun n ↦ f^[n] x) Filter.atTop (nhds p)) ∧
+              ∀ (ε : ℝ), 0 < ε → ∃ η, 0 < η ∧ ∀ (x : E), ‖x - p‖ < η → ∀ (n : ℕ), ‖f^[n] x - p‖ < ε
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.nonlinear_power_asymptotic_stability
+
+/--
+info: @OptimizationDynamics.nonlinear_spectral_stability : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : NormedSpace ℂ H] [CompleteSpace H] {g : H → H} {L : H →L[ℂ] H} {z : H},
+  HasFDerivAt g L z →
+    g z = z →
+      spectralRadius ℂ L < 1 →
+        ∃ N,
+          0 < N ∧
+            ∃ R C q,
+              0 < R ∧
+                1 ≤ C ∧ 0 < q ∧ q < 1 ∧ ∀ (x : H), ‖x - z‖ < R → ∀ (n : ℕ), ‖g^[n] x - z‖ ≤ C * q ^ (n / N) * ‖x - z‖
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.nonlinear_spectral_stability
+
+/--
+info: @OptimizationDynamics.nonlinear_spectral_asymptotic_stability : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : NormedSpace ℂ H] [CompleteSpace H] {g : H → H} {L : H →L[ℂ] H} {z : H},
+  HasFDerivAt g L z →
+    g z = z →
+      spectralRadius ℂ L < 1 →
+        (∃ R, 0 < R ∧ ∀ (x : H), ‖x - z‖ < R → Filter.Tendsto (fun n ↦ g^[n] x) Filter.atTop (nhds z)) ∧
+          ∀ (ε : ℝ), 0 < ε → ∃ η, 0 < η ∧ ∀ (x : H), ‖x - z‖ < η → ∀ (n : ℕ), ‖g^[n] x - z‖ < ε
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.nonlinear_spectral_asymptotic_stability

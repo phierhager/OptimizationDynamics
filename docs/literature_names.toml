@@ -848,6 +848,10 @@
 "OptimizationDynamics.spectral_radius_power_criterion" = "Positive-power contraction criterion for spectral stability"
 "OptimizationDynamics.linear_spectral_stability" = "Uniform spectral stability of actual linear iterations"
 
+"OptimizationDynamics.nonlinear_power_stability" = "Nonlinear geometric stability from a contracting derivative power"
+"OptimizationDynamics.nonlinear_power_asymptotic_stability" = "Local nonlinear attraction and Lyapunov stability from the derivative"
+"OptimizationDynamics.nonlinear_spectral_stability" = "Nonlinear fixed-point stability from spectral radius"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

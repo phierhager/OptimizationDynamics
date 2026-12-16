@@ -1401,3 +1401,33 @@ complex sequence Hilbert-space halving tests infinite-dimensional applicability.
 The [guide](LINEAR_STABILITY.md) records the operator-norm scope and remaining
 real-complexification and continuous-time criteria. Dependency and toolchain
 pins are unchanged.
+
+
+## Nonlinear indirect stability from a derivative power
+
+The native calculus and dynamics APIs and existing local Lyapunov interfaces
+were searched before this extension. Native `HasFDerivAt.iterate` computes the
+derivative of every iterate at a fixed point, and the native little-o remainder
+bound supplies radial estimates from differentiability at that point alone.
+The new [linearization module](../OptimizationDynamics/Dynamics/Linearization.lean)
+reuses these facts and the proved spectral-radius positive-power criterion.
+No external source is ported or derivative, trajectory or stability predicate
+redefined.
+
+A strictly contracting derivative power gives a radial bound for the matching
+nonlinear iterate on a derived neighborhood. Native finite filter intersections
+bound all shorter prefixes on one common neighborhood. Induction derives block
+trapping and geometric decay for the actual map iteration. Natural-number
+division and the native iterate multiplication law then bound every intermediate
+step. Native geometric limits prove attraction, while the same bound constructs
+the radius for every requested stability neighborhood.
+
+The power argument needs no completeness or finite dimension and works over
+arbitrary nontrivially normed scalar fields. The spectral corollaries use complex
+Banach spaces, where the already proved Gelfand bridge constructs the positive
+block length. Polynomial regressions exercise nonnormal derivatives of arbitrarily
+large norm, distinguish the actual initial transient from the eventual local
+convergence, and exhibit another fixed point to rule out global attraction.
+A real scalar polynomial tests the power criterion without complexification.
+The [guide](LINEARIZATION.md) states the exact scope. Dependency and toolchain
+pins are unchanged.

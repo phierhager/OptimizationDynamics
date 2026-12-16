@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 680 literature results, 2 original results, 264 folklore facts.
+Summary: 680 literature results, 2 original results, 268 folklore facts.
 
 ## Results from the literature
 
@@ -946,6 +946,10 @@ Summary: 680 literature results, 2 original results, 264 folklore facts.
 | `OptimizationDynamics.mirrorProx_best_iterate_displacement_bound` | **Best-iterate displacement bound.** Under the assumptions of `mirrorProx_best_iterate_movement_bound`, assume `ψ` is `(c, p)`-coercive on the feasible set, `κ, κ' ≤ 1` and `0 < c' ≤ min (1 - κ) (1 - κ')`. For every `T > 0`, some step `t < T` satisfies `‖z t - x t‖ ^ p + ‖x (t + 1) - z t‖ ^ p ≤ D(x⋆, x 0) / (T c' c)`. |
 | `OptimizationDynamics.mirrorProx_best_iterate_movement_bound` | **Best-iterate movement bound.** If `F` is relatively Lipschitz with constants `(a, b)`, `x⋆` is a Minty solution, `0 ≤ η t`, `η t a ≤ κ` and `η t b ≤ κ'`, then for every `T > 0` some step `t < T` has movement `(1 - κ) D(z t, x t) + (1 - κ') D(x (t + 1), z t) ≤ D(x⋆, x 0) / T`. |
 | `OptimizationDynamics.mirrorProx_best_iterate_stampacchia_gap_le` | **Best-iterate Stampacchia gap bound.** Let `F` be relatively Lipschitz with constants `(a, b)`. Suppose `F` is `L`-Lipschitz, `ψ'` is `L_J`-Lipschitz and `ψ` is `(c, p)`-coercive on the feasible set, which has diameter at most `R`, and let `x⋆` be a Minty solution. If `0 < η t`, `η t a ≤ κ < 1` and `η t b ≤ 1`, then for every `T > 0` some `t < T` has the gap bound `R (η t L + L_J) / η t · (D(x⋆, x 0) / ((1 - κ) c T)) ^ (1 / p)` at the extrapolated point `z t`. The gap has rate `O(T^(-1/p))` when the steps are bounded away from zero. |
+| `OptimizationDynamics.nonlinear_power_asymptotic_stability` | **Local asymptotic stability from the original derivative.** A contracting positive derivative power derives both attraction of a whole neighborhood and Lyapunov neighborhood stability for all actual nonlinear iterates. |
+| `OptimizationDynamics.nonlinear_power_stability` | **Nonlinear stability from a contracting derivative power.** Differentiability at the fixed point and strict norm contraction of one positive derivative power construct a neighborhood and a geometric bound on every actual nonlinear iterate. The quotient exponent records completed blocks; the constant controls every prefix. |
+| `OptimizationDynamics.nonlinear_spectral_asymptotic_stability` | Original spectral-radius data derive attraction of a whole neighborhood and Lyapunov neighborhood stability of the actual nonlinear iteration. |
+| `OptimizationDynamics.nonlinear_spectral_stability` | **Nonlinear geometric stability from spectral radius.** Original differentiability at a fixed point and spectral radius below one construct a positive block length, a neighborhood and bounds for every actual nonlinear iterate. |
 | `OptimizationDynamics.pointwiseIQC_quadratic_lyapunov_certificate_disturbance` | A perturbed trajectory inherits the weighted error budget of its quadratic certificate. `b n` bounds the energy increment due to the disturbance at step `n`. |
 | `OptimizationDynamics.prophetValue_thresholdUpperBound` | **The prophet upper bound.** For integrable random variables `X i` on a probability space and every threshold `τ`, `E[max_i X i] ≤ τ + ∑_i E[(X i - τ)⁺]`. No independence is assumed. |
 | `OptimizationDynamics.scheduledIteration_exists_unique` | Arbitrary total time-dependent updates construct a unique whole discrete trajectory. |

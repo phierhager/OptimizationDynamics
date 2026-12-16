@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 272 literature results, 2 original results, 78 folklore facts.
+Summary: 272 literature results, 4 original results, 78 folklore facts.
 
 ## Results from the literature
 
@@ -291,6 +291,8 @@ Summary: 272 literature results, 2 original results, 78 folklore facts.
 |---|---|---|
 | `OptimizationDynamics.Game.MobiusPricing.LocalWeightedMintyWitness.positive_lp_pairing` | The positive integral contradicts the actual `L^p` dual pairing for every conjugate pair, including both endpoints. The same profile works for all exponents. |  |
 | `OptimizationDynamics.Game.MobiusPricing.local_weighted_minty_failure` | A local weighted Minty counterexample for any increasing interior rest profile with a positive gap above cost. The construction uses only continuity of the weight on the open type/action strip. The stationary assumptions are stated directly, as in the local construction of the manuscript’s weighted Minty obstruction. |  |
+| `OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_bellman` | Operational guarantee for the actual finite law and every public adversary. | Candidate: docs/research/geometric_pep.md; external priority unresolved |
+| `OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed` | The closed-form bound is attached to executed losses and their own comparator. | Candidate: docs/research/geometric_pep.md; external priority unresolved |
 
 ## Folklore
 

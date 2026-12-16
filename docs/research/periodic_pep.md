@@ -1,9 +1,12 @@
 # Parity limits for one fixed scalar: periodic probing and geometric noise
 
-16 December 2026, cycles 12–13. **Locally derived candidate results, external
+16 December 2026, cycles 12–14. **Locally derived candidate results, external
 priority unresolved.** The lower bound now has a complete actual-path Lean
 proof for every real scalar and positive constant rate. The upper bound and
-parity limits still have written proofs. Finite certificates use the existing
+parity limits still have written proofs in their full measure-level form.
+Cycle 14 [sharpens and verifies the operational finite-law upper](geometric_pep.md)
+by a complete Bellman argument; this note's original entropy/potential proof
+remains written mathematics. Finite certificates here use the existing
 generic rational verifier. Bellman induction, geometric memorylessness,
 potential arguments and exact geometric sampling are established tools.
 

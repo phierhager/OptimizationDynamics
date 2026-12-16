@@ -163,7 +163,6 @@ theorem execute_regret (observe : ℤ → Bool) (z η : ℝ)
   simp only [Int.cast_zero] at hl
   have ht := execute_expert_total observe n 0 q
   have hs := execute_sum observe n 0 q
-  have hd := rightTotal_sub_leftTotal (realLosses e)
   have hsum : (realLosses e).sum = (e.finalScore : ℝ) := by
     simp only [zero_add] at hs
     have hc : (realLosses e).sum = ((e.deltas.sum : ℤ) : ℝ) := by
@@ -172,17 +171,10 @@ theorem execute_regret (observe : ℤ → Bool) (z η : ℝ)
       rfl
     rw [hc]
     exact_mod_cast hs.symm
-  rw [hsum] at hd
-  unfold pathRegret
-  rw [hl]
-  change _ - min (leftTotal (realLosses e)) (rightTotal (realLosses e)) = _
-  by_cases hle : leftTotal (realLosses e) ≤ rightTotal (realLosses e)
-  · rw [min_eq_left hle, abs_of_nonneg (by linarith [hle] : (e.finalScore : ℝ) ≥ 0)]
-    dsimp [e] at ht hd ⊢
-    linarith
-  · rw [min_eq_right (le_of_not_ge hle), abs_of_nonpos (by linarith : (e.finalScore : ℝ) ≤ 0)]
-    dsimp [e] at ht hd ⊢
-    linarith
+  rw [pathRegret_eq_loss_abs _ _ _ _ ht, hl]
+  change _ - _ + |(realLosses e).sum| / 2 = _
+  rw [hsum]
+  ring
 
 /-- Exact two-cycle after a cell has been identified. -/
 theorem identified_endpoints (k : ℤ) (n : ℕ) :

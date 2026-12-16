@@ -47,6 +47,16 @@ python3 research/ordered_prox/benchmark_periodic_pep.py
 python3 research/ordered_prox/verify_periodic_pep.py research/ordered_prox/results/periodic_pep_resources.json
 lake env lean --run research/ordered_prox/ExportPeriodic.lean > /tmp/periodic_lean_traces.json
 python3 -S research/ordered_prox/verify_periodic_trace.py /tmp/periodic_lean_traces.json
+python3 -S research/ordered_prox/geometric_pep.py
+python3 -S research/ordered_prox/verify_geometric_pep.py research/ordered_prox/results/geometric_pep.json
+python3 -S research/ordered_prox/geometric_response.py
+python3 -S research/ordered_prox/verify_geometric_response.py research/ordered_prox/results/geometric_response.json
+python3 research/ordered_prox/benchmark_geometric_pep.py
+python3 -S research/ordered_prox/verify_geometric_resources.py research/ordered_prox/results/geometric_pep_resources.json
+lake build --wfail OptimizationDynamics.Dynamics.OnlineLearning.GeometricScalar
+lake build --wfail OptimizationDynamics.Dynamics.OnlineLearning.GeometricBellman
+lake build --wfail OptimizationDynamics.Convergence.OnlineLearning.GeometricPerturbation
+lake build --wfail OptimizationDynamicsTest.GeometricPerturbation
 lake build --wfail OptimizationDynamics.Dynamics.OnlineLearning.PeriodicScalar
 lake build --wfail OptimizationDynamics.LowerBound.OnlineLearning.PeriodicPerturbation
 lake build --wfail OptimizationDynamicsTest.PeriodicPerturbation
@@ -251,8 +261,9 @@ PeriodicScalar.lean executes the public periodic controller using a relative
 four-round clock and two known setup rounds after a wrong first prediction.
 PeriodicPerturbation.lean proves its actual-path lower bound T/2-C_p for
 every real scalar and positive constant rate, including ties, reflection,
-terminal overshoots and finite weighted laws. The upper bound and parity
-limits still have written proofs. No separate sampling/history model is added.
+terminal overshoots and finite weighted laws. The new finite-law geometric
+upper is also Lean checked below; measure-level minimax and parity limits
+still have written proofs. No separate sampling/history model is added.
 
 ExportPeriodic.lean emits exact trajectories; verify_periodic_trace.py
 reconstructs the absolute-clock policy from public observations, using only
@@ -262,3 +273,27 @@ information budget exactly. This is execution evidence, with no new timing
 measurement or claim that the Python program is fully formalized. The Lean
 evaluator materializes a trace; the streaming controller's state bound does
 not include that list. See [formal scope and entropy distinctions](../../docs/research/periodic_pep.md).
+
+geometric_pep.py uses a newly derived three-round recurrence for the geometric
+law's exact worst-case value. Its compact interval stores a rational center
+and a symbolic dyadic correction, with no public-state graph, flow or explicit
+weight table. verify_geometric_pep.py checks integer specialization and width
+contracts using the fixed verified theorems. Exact expansion is a separate
+operation capped at a 4,096-bit dyadic exponent; large inputs remain symbolic.
+The saved 67 certificates include horizon 10^100. These are minimax intervals,
+not new exact minimax values.
+
+geometric_response.py implements the public remaining-horizon best response
+to that law. Its checker instead uses all public comparison bounds and an
+independent maximum recurrence, validating 1,536 executions and 94,304
+decisions. General attainment has a written proof; the finite-law upper
+against every public tree is Lean checked, including the actual comparator.
+
+benchmark_geometric_pep.py compares identical intervals with the unchanged
+graph-based constructor at horizons 16,24,32. It separately records a cached
+proof build check and three actual kernel replays. Per-certificate jobs reuse
+that fixed theory; clean compilation/dependency installation is not timed.
+Sampled setup memory belongs to the live checker child, located through PPid
+relations. A small certificate alone does not establish a cold end-to-end
+resource improvement. See [the proof and representation contract](../../docs/research/geometric_pep.md)
+and [validation](../../docs/research/VALIDATION_CYCLE14.md).

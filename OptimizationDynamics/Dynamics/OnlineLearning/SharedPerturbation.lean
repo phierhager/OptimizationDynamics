@@ -37,6 +37,19 @@ noncomputable def pathLossFrom (z η : ℝ) : ℝ → List ℝ → ℝ
 noncomputable def pathRegret (z η : ℝ) (ds : List ℝ) : ℝ :=
   pathLossFrom z η 0 ds - min (leftTotal ds) (rightTotal ds)
 
+/-- Exact two-endpoint comparator accounting from the actual total loss mass. -/
+theorem pathRegret_eq_loss_abs (z η : ℝ) (ds : List ℝ) (mass : ℝ)
+    (hmass : leftTotal ds + rightTotal ds = mass) :
+    pathRegret z η ds = pathLossFrom z η 0 ds - mass / 2 + |ds.sum| / 2 := by
+  have hd := rightTotal_sub_leftTotal ds
+  by_cases hle : leftTotal ds ≤ rightTotal ds
+  · have hs : 0 ≤ ds.sum := by linarith
+    simp only [pathRegret, min_eq_left hle, abs_of_nonneg hs]
+    linarith
+  · have hs : ds.sum ≤ 0 := by linarith
+    simp only [pathRegret, min_eq_right (le_of_not_ge hle), abs_of_nonpos hs]
+    linarith
+
 /-- A fixed sequence has the same expected loss with fresh or shared draws. -/
 theorem expectedLossFrom_eq_sum_pathLossFrom (w z : ι → ℝ) (hw : w ∈ simplex ι)
     (η s : ℝ) (ds : List ℝ) :

@@ -345,6 +345,16 @@
       ],
       "status": "selected primary library statements/proofs read and reused for the exact comparison-cell reduction in PeriodicPerturbation",
       "novelty_claim": false
+    },
+    {
+      "key": "MATHLIB-BIGOPERATORS",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/BigOperators/Field.lean#L18",
+      "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+      "read_sections": [
+        "Multiset.sum_map_div and Finset.sum_div statements/proofs, lines 18-27"
+      ],
+      "status": "selected primary library statements/proofs read and reused for the finite weighted geometric expectation; established linearity",
+      "novelty_claim": false
     }
   ]
 }

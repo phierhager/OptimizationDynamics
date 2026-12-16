@@ -60,6 +60,7 @@ public import OptimizationDynamics.Convergence.MirrorProx.Stochastic.Ergodic
 public import OptimizationDynamics.Convergence.MirrorProx.Stochastic.HighProbability
 public import OptimizationDynamics.Convergence.Newton.Local
 public import OptimizationDynamics.Convergence.OnlineLearning.Exp3
+public import OptimizationDynamics.Convergence.OnlineLearning.GeometricPerturbation
 public import OptimizationDynamics.Convergence.OnlineLearning.Hedge
 public import OptimizationDynamics.Convergence.OnlineLearning.Optimistic
 public import OptimizationDynamics.Convergence.OnlineLearning.ScalarLogistic
@@ -152,6 +153,8 @@ public import OptimizationDynamics.Dynamics.OnlineLearning.CDFTransfer
 public import OptimizationDynamics.Dynamics.OnlineLearning.Entropy
 public import OptimizationDynamics.Dynamics.OnlineLearning.ExpertComparisons
 public import OptimizationDynamics.Dynamics.OnlineLearning.FTRL
+public import OptimizationDynamics.Dynamics.OnlineLearning.GeometricBellman
+public import OptimizationDynamics.Dynamics.OnlineLearning.GeometricScalar
 public import OptimizationDynamics.Dynamics.OnlineLearning.PastMirrorProx
 public import OptimizationDynamics.Dynamics.OnlineLearning.PeriodicScalar
 public import OptimizationDynamics.Dynamics.OnlineLearning.ScalarFeedback

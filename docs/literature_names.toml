@@ -117,6 +117,8 @@
 "OptimizationDynamics.ProxOracle.firstOrderOptimal_ofMetricProjection" = "First-order optimality of the Euclidean prox oracle"
 "OptimizationDynamics.ProxOracle.firstOrderOptimal_ofMinimizers_of_hasFDerivWithinAt" = "First-order optimality for Bregman prox minimizers"
 "OptimizationDynamics.ScalarPerturbation.logistic_bounded_regret_le" = "Bounded-loss logistic FPL regret with finite-law CDF error"
+"OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_bellman" = "Executed geometric-law regret bounded by the Bellman envelope"
+"OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed" = "Executed geometric-law regret with an explicit three-round remainder"
 "OptimizationDynamics.ScalarPerturbation.logistic_expected_regret_le" = "Logistic-potential FPL regret with finite-law CDF error"
 "OptimizationDynamics.ScalarPerturbation.shared_logistic_expected_regret_le" = "Shared-draw logistic FPL expected regret on oblivious losses"
 "OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.mildEvolution_add" = "Semigroup identity of the nonlinear exponential formula"

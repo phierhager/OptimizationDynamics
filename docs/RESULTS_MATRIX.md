@@ -7,7 +7,7 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 133 classified results.
+Summary: 135 classified results.
 
 ## Overview
 
@@ -38,6 +38,8 @@ Summary: 133 classified results.
 ### `general`
 
 - **mirrorDescent**, regret: `OptimizationDynamics.mirrorDescentOn_weighted_regret_le` ([beck2003], convergence analysis of nonlinear projected subgradient methods)
+- **followThePerturbedLeader**, regret, finite geometric Bellman upper bound: `OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_bellman` (original)
+- **followThePerturbedLeader**, regret, T/2-C_(T mod 2)+d_(T mod 3)*2^-floor((T-3)/3): `OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed` (original)
 - **followThePerturbedLeader**, regret, log(2)/η + (η/8 + D) T: `OptimizationDynamics.ScalarPerturbation.logistic_bounded_regret_le` (folklore)
 - **followThePerturbedLeader**, regret, log(2)/η + η sum(d²)/8 + D sum(|d|): `OptimizationDynamics.ScalarPerturbation.logistic_expected_regret_le` (folklore)
 - **followThePerturbedLeader**, regret, one-time draw: log(2)/η + η sum(d²)/8 + D sum(|d|): `OptimizationDynamics.ScalarPerturbation.shared_logistic_expected_regret_le` (folklore)

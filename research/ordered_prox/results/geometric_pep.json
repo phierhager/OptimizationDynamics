@@ -1,0 +1,2219 @@
+{
+  "date": "2026-12-16",
+  "base_research_commit": "a78868b",
+  "scope": "theorem-dependent symbolic interval certificates, not new exact minimax values",
+  "theory_cost_scope": "universal proof compilation/replay is separate from each certificate",
+  "cases": [
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "3",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "2"
+      },
+      "lower": {
+        "numerator": "5",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "5",
+        "center_denominator": 6,
+        "correction_numerator": 13,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "3"
+      },
+      "accuracy_bits": "0",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "6",
+        "upper_denominator_bits_if_expanded": "4",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 2,
+        "integer_exponent_bits": 2
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "4",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "3"
+      },
+      "lower": {
+        "numerator": "7",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "7",
+        "center_denominator": 6,
+        "correction_numerator": 7,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "2"
+      },
+      "accuracy_bits": "0",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "8",
+        "upper_denominator_bits_if_expanded": "3",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 3,
+        "integer_exponent_bits": 2
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "5",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "4"
+      },
+      "lower": {
+        "numerator": "11",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "11",
+        "center_denominator": 6,
+        "correction_numerator": 5,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "2"
+      },
+      "accuracy_bits": "1",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "10",
+        "upper_denominator_bits_if_expanded": "3",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 3,
+        "integer_exponent_bits": 2
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "6",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "5"
+      },
+      "lower": {
+        "numerator": "13",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "13",
+        "center_denominator": 6,
+        "correction_numerator": 13,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "4"
+      },
+      "accuracy_bits": "1",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "12",
+        "upper_denominator_bits_if_expanded": "5",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 3,
+        "integer_exponent_bits": 3
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "7",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "6"
+      },
+      "lower": {
+        "numerator": "17",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "17",
+        "center_denominator": 6,
+        "correction_numerator": 7,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "3"
+      },
+      "accuracy_bits": "1",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "14",
+        "upper_denominator_bits_if_expanded": "4",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 3,
+        "integer_exponent_bits": 2
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "8",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "7"
+      },
+      "lower": {
+        "numerator": "19",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "19",
+        "center_denominator": 6,
+        "correction_numerator": 5,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "3"
+      },
+      "accuracy_bits": "2",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "16",
+        "upper_denominator_bits_if_expanded": "4",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 4,
+        "integer_exponent_bits": 2
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "9",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "8"
+      },
+      "lower": {
+        "numerator": "23",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "23",
+        "center_denominator": 6,
+        "correction_numerator": 13,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "5"
+      },
+      "accuracy_bits": "2",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "18",
+        "upper_denominator_bits_if_expanded": "6",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 4,
+        "integer_exponent_bits": 3
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "10",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "9"
+      },
+      "lower": {
+        "numerator": "25",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "25",
+        "center_denominator": 6,
+        "correction_numerator": 7,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "4"
+      },
+      "accuracy_bits": "2",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "20",
+        "upper_denominator_bits_if_expanded": "5",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 4,
+        "integer_exponent_bits": 3
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "11",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "10"
+      },
+      "lower": {
+        "numerator": "29",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "29",
+        "center_denominator": 6,
+        "correction_numerator": 5,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "4"
+      },
+      "accuracy_bits": "3",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "22",
+        "upper_denominator_bits_if_expanded": "5",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 4,
+        "integer_exponent_bits": 3
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "12",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "11"
+      },
+      "lower": {
+        "numerator": "31",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "31",
+        "center_denominator": 6,
+        "correction_numerator": 13,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "6"
+      },
+      "accuracy_bits": "3",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "24",
+        "upper_denominator_bits_if_expanded": "7",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 4,
+        "integer_exponent_bits": 3
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "13",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "12"
+      },
+      "lower": {
+        "numerator": "35",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "35",
+        "center_denominator": 6,
+        "correction_numerator": 7,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "5"
+      },
+      "accuracy_bits": "3",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "26",
+        "upper_denominator_bits_if_expanded": "6",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 4,
+        "integer_exponent_bits": 3
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "14",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "13"
+      },
+      "lower": {
+        "numerator": "37",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "37",
+        "center_denominator": 6,
+        "correction_numerator": 5,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "5"
+      },
+      "accuracy_bits": "4",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "28",
+        "upper_denominator_bits_if_expanded": "6",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 4,
+        "integer_exponent_bits": 3
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "15",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "14"
+      },
+      "lower": {
+        "numerator": "41",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "41",
+        "center_denominator": 6,
+        "correction_numerator": 13,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "7"
+      },
+      "accuracy_bits": "4",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "30",
+        "upper_denominator_bits_if_expanded": "8",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 4,
+        "integer_exponent_bits": 3
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "16",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "15"
+      },
+      "lower": {
+        "numerator": "43",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "43",
+        "center_denominator": 6,
+        "correction_numerator": 7,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "6"
+      },
+      "accuracy_bits": "4",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "32",
+        "upper_denominator_bits_if_expanded": "7",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 5,
+        "integer_exponent_bits": 3
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "17",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "16"
+      },
+      "lower": {
+        "numerator": "47",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "47",
+        "center_denominator": 6,
+        "correction_numerator": 5,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "6"
+      },
+      "accuracy_bits": "5",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "34",
+        "upper_denominator_bits_if_expanded": "7",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 5,
+        "integer_exponent_bits": 3
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "18",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "17"
+      },
+      "lower": {
+        "numerator": "49",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "49",
+        "center_denominator": 6,
+        "correction_numerator": 13,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "8"
+      },
+      "accuracy_bits": "5",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "36",
+        "upper_denominator_bits_if_expanded": "9",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 5,
+        "integer_exponent_bits": 4
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "19",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "18"
+      },
+      "lower": {
+        "numerator": "53",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "53",
+        "center_denominator": 6,
+        "correction_numerator": 7,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "7"
+      },
+      "accuracy_bits": "5",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "38",
+        "upper_denominator_bits_if_expanded": "8",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 5,
+        "integer_exponent_bits": 3
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "20",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "19"
+      },
+      "lower": {
+        "numerator": "55",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "55",
+        "center_denominator": 6,
+        "correction_numerator": 5,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "7"
+      },
+      "accuracy_bits": "6",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "40",
+        "upper_denominator_bits_if_expanded": "8",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 5,
+        "integer_exponent_bits": 3
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "21",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "20"
+      },
+      "lower": {
+        "numerator": "59",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "59",
+        "center_denominator": 6,
+        "correction_numerator": 13,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "9"
+      },
+      "accuracy_bits": "6",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "42",
+        "upper_denominator_bits_if_expanded": "10",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 5,
+        "integer_exponent_bits": 4
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "22",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "21"
+      },
+      "lower": {
+        "numerator": "61",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "61",
+        "center_denominator": 6,
+        "correction_numerator": 7,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "8"
+      },
+      "accuracy_bits": "6",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "44",
+        "upper_denominator_bits_if_expanded": "9",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 5,
+        "integer_exponent_bits": 4
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "23",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "22"
+      },
+      "lower": {
+        "numerator": "65",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "65",
+        "center_denominator": 6,
+        "correction_numerator": 5,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "8"
+      },
+      "accuracy_bits": "7",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "46",
+        "upper_denominator_bits_if_expanded": "9",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 5,
+        "integer_exponent_bits": 4
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "24",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "23"
+      },
+      "lower": {
+        "numerator": "67",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "67",
+        "center_denominator": 6,
+        "correction_numerator": 13,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "10"
+      },
+      "accuracy_bits": "7",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "48",
+        "upper_denominator_bits_if_expanded": "11",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 5,
+        "integer_exponent_bits": 4
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "25",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "24"
+      },
+      "lower": {
+        "numerator": "71",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "71",
+        "center_denominator": 6,
+        "correction_numerator": 7,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "9"
+      },
+      "accuracy_bits": "7",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "50",
+        "upper_denominator_bits_if_expanded": "10",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 5,
+        "integer_exponent_bits": 4
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "26",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "25"
+      },
+      "lower": {
+        "numerator": "73",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "73",
+        "center_denominator": 6,
+        "correction_numerator": 5,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "9"
+      },
+      "accuracy_bits": "8",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "52",
+        "upper_denominator_bits_if_expanded": "10",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 5,
+        "integer_exponent_bits": 4
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "27",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "26"
+      },
+      "lower": {
+        "numerator": "77",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "77",
+        "center_denominator": 6,
+        "correction_numerator": 13,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "11"
+      },
+      "accuracy_bits": "8",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "54",
+        "upper_denominator_bits_if_expanded": "12",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 5,
+        "integer_exponent_bits": 4
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "28",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "27"
+      },
+      "lower": {
+        "numerator": "79",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "79",
+        "center_denominator": 6,
+        "correction_numerator": 7,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "10"
+      },
+      "accuracy_bits": "8",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "56",
+        "upper_denominator_bits_if_expanded": "11",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 5,
+        "integer_exponent_bits": 4
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "29",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "28"
+      },
+      "lower": {
+        "numerator": "83",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "83",
+        "center_denominator": 6,
+        "correction_numerator": 5,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "10"
+      },
+      "accuracy_bits": "9",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "58",
+        "upper_denominator_bits_if_expanded": "11",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 5,
+        "integer_exponent_bits": 4
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "30",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "29"
+      },
+      "lower": {
+        "numerator": "85",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "85",
+        "center_denominator": 6,
+        "correction_numerator": 13,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "12"
+      },
+      "accuracy_bits": "9",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "60",
+        "upper_denominator_bits_if_expanded": "13",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 5,
+        "integer_exponent_bits": 4
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "31",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "30"
+      },
+      "lower": {
+        "numerator": "89",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "89",
+        "center_denominator": 6,
+        "correction_numerator": 7,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "11"
+      },
+      "accuracy_bits": "9",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "62",
+        "upper_denominator_bits_if_expanded": "12",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 5,
+        "integer_exponent_bits": 4
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "32",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "31"
+      },
+      "lower": {
+        "numerator": "91",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "91",
+        "center_denominator": 6,
+        "correction_numerator": 5,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "11"
+      },
+      "accuracy_bits": "10",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "64",
+        "upper_denominator_bits_if_expanded": "12",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 4
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "33",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "32"
+      },
+      "lower": {
+        "numerator": "95",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "95",
+        "center_denominator": 6,
+        "correction_numerator": 13,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "13"
+      },
+      "accuracy_bits": "10",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "66",
+        "upper_denominator_bits_if_expanded": "14",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 4
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "34",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "33"
+      },
+      "lower": {
+        "numerator": "97",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "97",
+        "center_denominator": 6,
+        "correction_numerator": 7,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "12"
+      },
+      "accuracy_bits": "10",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "68",
+        "upper_denominator_bits_if_expanded": "13",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 4
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "35",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "34"
+      },
+      "lower": {
+        "numerator": "101",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "101",
+        "center_denominator": 6,
+        "correction_numerator": 5,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "12"
+      },
+      "accuracy_bits": "11",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "70",
+        "upper_denominator_bits_if_expanded": "13",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 4
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "36",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "35"
+      },
+      "lower": {
+        "numerator": "103",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "103",
+        "center_denominator": 6,
+        "correction_numerator": 13,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "14"
+      },
+      "accuracy_bits": "11",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "72",
+        "upper_denominator_bits_if_expanded": "15",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 4
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "37",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "36"
+      },
+      "lower": {
+        "numerator": "107",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "107",
+        "center_denominator": 6,
+        "correction_numerator": 7,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "13"
+      },
+      "accuracy_bits": "11",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "74",
+        "upper_denominator_bits_if_expanded": "14",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 4
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "38",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "37"
+      },
+      "lower": {
+        "numerator": "109",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "109",
+        "center_denominator": 6,
+        "correction_numerator": 5,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "13"
+      },
+      "accuracy_bits": "12",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "76",
+        "upper_denominator_bits_if_expanded": "14",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 4
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "39",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "38"
+      },
+      "lower": {
+        "numerator": "113",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "113",
+        "center_denominator": 6,
+        "correction_numerator": 13,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "15"
+      },
+      "accuracy_bits": "12",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "78",
+        "upper_denominator_bits_if_expanded": "16",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 4
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "40",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "39"
+      },
+      "lower": {
+        "numerator": "115",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "115",
+        "center_denominator": 6,
+        "correction_numerator": 7,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "14"
+      },
+      "accuracy_bits": "12",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "80",
+        "upper_denominator_bits_if_expanded": "15",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 4
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "41",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "40"
+      },
+      "lower": {
+        "numerator": "119",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "119",
+        "center_denominator": 6,
+        "correction_numerator": 5,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "14"
+      },
+      "accuracy_bits": "13",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "82",
+        "upper_denominator_bits_if_expanded": "15",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 4
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "42",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "41"
+      },
+      "lower": {
+        "numerator": "121",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "121",
+        "center_denominator": 6,
+        "correction_numerator": 13,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "16"
+      },
+      "accuracy_bits": "13",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "84",
+        "upper_denominator_bits_if_expanded": "17",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 5
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "43",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "42"
+      },
+      "lower": {
+        "numerator": "125",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "125",
+        "center_denominator": 6,
+        "correction_numerator": 7,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "15"
+      },
+      "accuracy_bits": "13",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "86",
+        "upper_denominator_bits_if_expanded": "16",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 4
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "44",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "43"
+      },
+      "lower": {
+        "numerator": "127",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "127",
+        "center_denominator": 6,
+        "correction_numerator": 5,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "15"
+      },
+      "accuracy_bits": "14",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "88",
+        "upper_denominator_bits_if_expanded": "16",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 4
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "45",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "44"
+      },
+      "lower": {
+        "numerator": "131",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "131",
+        "center_denominator": 6,
+        "correction_numerator": 13,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "17"
+      },
+      "accuracy_bits": "14",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "90",
+        "upper_denominator_bits_if_expanded": "18",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 5
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "46",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "45"
+      },
+      "lower": {
+        "numerator": "133",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "133",
+        "center_denominator": 6,
+        "correction_numerator": 7,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "16"
+      },
+      "accuracy_bits": "14",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "92",
+        "upper_denominator_bits_if_expanded": "17",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 5
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "47",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "46"
+      },
+      "lower": {
+        "numerator": "137",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "137",
+        "center_denominator": 6,
+        "correction_numerator": 5,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "16"
+      },
+      "accuracy_bits": "15",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "94",
+        "upper_denominator_bits_if_expanded": "17",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 5
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "48",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "47"
+      },
+      "lower": {
+        "numerator": "139",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "139",
+        "center_denominator": 6,
+        "correction_numerator": 13,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "18"
+      },
+      "accuracy_bits": "15",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "96",
+        "upper_denominator_bits_if_expanded": "19",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 5
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "49",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "48"
+      },
+      "lower": {
+        "numerator": "143",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "143",
+        "center_denominator": 6,
+        "correction_numerator": 7,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "17"
+      },
+      "accuracy_bits": "15",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "98",
+        "upper_denominator_bits_if_expanded": "18",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 5
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "50",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "49"
+      },
+      "lower": {
+        "numerator": "145",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "145",
+        "center_denominator": 6,
+        "correction_numerator": 5,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "17"
+      },
+      "accuracy_bits": "16",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "100",
+        "upper_denominator_bits_if_expanded": "18",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 5
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "51",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "50"
+      },
+      "lower": {
+        "numerator": "149",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "149",
+        "center_denominator": 6,
+        "correction_numerator": 13,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "19"
+      },
+      "accuracy_bits": "16",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "102",
+        "upper_denominator_bits_if_expanded": "20",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 5
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "52",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "51"
+      },
+      "lower": {
+        "numerator": "151",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "151",
+        "center_denominator": 6,
+        "correction_numerator": 7,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "18"
+      },
+      "accuracy_bits": "16",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "104",
+        "upper_denominator_bits_if_expanded": "19",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 5
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "53",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "52"
+      },
+      "lower": {
+        "numerator": "155",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "155",
+        "center_denominator": 6,
+        "correction_numerator": 5,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "18"
+      },
+      "accuracy_bits": "17",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "106",
+        "upper_denominator_bits_if_expanded": "19",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 5
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "54",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "53"
+      },
+      "lower": {
+        "numerator": "157",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "157",
+        "center_denominator": 6,
+        "correction_numerator": 13,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "20"
+      },
+      "accuracy_bits": "17",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "108",
+        "upper_denominator_bits_if_expanded": "21",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 5
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "55",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "54"
+      },
+      "lower": {
+        "numerator": "161",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "161",
+        "center_denominator": 6,
+        "correction_numerator": 7,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "19"
+      },
+      "accuracy_bits": "17",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "110",
+        "upper_denominator_bits_if_expanded": "20",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 5
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "56",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "55"
+      },
+      "lower": {
+        "numerator": "163",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "163",
+        "center_denominator": 6,
+        "correction_numerator": 5,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "19"
+      },
+      "accuracy_bits": "18",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "112",
+        "upper_denominator_bits_if_expanded": "20",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 5
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "57",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "56"
+      },
+      "lower": {
+        "numerator": "167",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "167",
+        "center_denominator": 6,
+        "correction_numerator": 13,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "21"
+      },
+      "accuracy_bits": "18",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "114",
+        "upper_denominator_bits_if_expanded": "22",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 5
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "58",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "57"
+      },
+      "lower": {
+        "numerator": "169",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "169",
+        "center_denominator": 6,
+        "correction_numerator": 7,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "20"
+      },
+      "accuracy_bits": "18",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "116",
+        "upper_denominator_bits_if_expanded": "21",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 5
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "59",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "58"
+      },
+      "lower": {
+        "numerator": "173",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "173",
+        "center_denominator": 6,
+        "correction_numerator": 5,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "20"
+      },
+      "accuracy_bits": "19",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "118",
+        "upper_denominator_bits_if_expanded": "21",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 5
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "60",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "59"
+      },
+      "lower": {
+        "numerator": "175",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "175",
+        "center_denominator": 6,
+        "correction_numerator": 13,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "22"
+      },
+      "accuracy_bits": "19",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "120",
+        "upper_denominator_bits_if_expanded": "23",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 5
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "61",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "60"
+      },
+      "lower": {
+        "numerator": "179",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "179",
+        "center_denominator": 6,
+        "correction_numerator": 7,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "21"
+      },
+      "accuracy_bits": "19",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "122",
+        "upper_denominator_bits_if_expanded": "22",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 5
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "62",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "61"
+      },
+      "lower": {
+        "numerator": "181",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "181",
+        "center_denominator": 6,
+        "correction_numerator": 5,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "21"
+      },
+      "accuracy_bits": "20",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "124",
+        "upper_denominator_bits_if_expanded": "22",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 5
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "63",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "62"
+      },
+      "lower": {
+        "numerator": "185",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "185",
+        "center_denominator": 6,
+        "correction_numerator": 13,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "23"
+      },
+      "accuracy_bits": "20",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "126",
+        "upper_denominator_bits_if_expanded": "24",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 6,
+        "integer_exponent_bits": 5
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "64",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "63"
+      },
+      "lower": {
+        "numerator": "187",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "187",
+        "center_denominator": 6,
+        "correction_numerator": 7,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "22"
+      },
+      "accuracy_bits": "20",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "128",
+        "upper_denominator_bits_if_expanded": "23",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 7,
+        "integer_exponent_bits": 5
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "128",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "127"
+      },
+      "lower": {
+        "numerator": "379",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "379",
+        "center_denominator": 6,
+        "correction_numerator": 5,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "43"
+      },
+      "accuracy_bits": "42",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "256",
+        "upper_denominator_bits_if_expanded": "44",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 8,
+        "integer_exponent_bits": 6
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "512",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "511"
+      },
+      "lower": {
+        "numerator": "1531",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "1531",
+        "center_denominator": 6,
+        "correction_numerator": 5,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "171"
+      },
+      "accuracy_bits": "170",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "1024",
+        "upper_denominator_bits_if_expanded": "172",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 10,
+        "integer_exponent_bits": 8
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "10000",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "9999"
+      },
+      "lower": {
+        "numerator": "29995",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "29995",
+        "center_denominator": 6,
+        "correction_numerator": 7,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "3334"
+      },
+      "accuracy_bits": "3332",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "20000",
+        "upper_denominator_bits_if_expanded": "3335",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 14,
+        "integer_exponent_bits": 12
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "1000000000",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "999999999"
+      },
+      "lower": {
+        "numerator": "2999999995",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "2999999995",
+        "center_denominator": 6,
+        "correction_numerator": 7,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "333333334"
+      },
+      "accuracy_bits": "333333332",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "2000000000",
+        "upper_denominator_bits_if_expanded": "333333335",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 30,
+        "integer_exponent_bits": 29
+      }
+    },
+    {
+      "protocol": "geometric-analytic-interval-v1",
+      "horizon": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+      "learner_law": {
+        "name": "bilateral-geometric-cap",
+        "depth_cap": "9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999"
+      },
+      "lower": {
+        "numerator": "29999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999995",
+        "denominator": 6
+      },
+      "upper": {
+        "center_numerator": "29999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999995",
+        "center_denominator": 6,
+        "correction_numerator": 7,
+        "correction_odd_denominator": 3,
+        "correction_power_two": "3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333334"
+      },
+      "accuracy_bits": "3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333332",
+      "theorems": {
+        "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+        "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      },
+      "resources": {
+        "law_atoms_if_expanded": "20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "upper_denominator_bits_if_expanded": "3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333335",
+        "explicit_state_records": 0,
+        "explicit_weight_records": 0,
+        "integer_horizon_bits": 333,
+        "integer_exponent_bits": 331
+      }
+    }
+  ]
+}

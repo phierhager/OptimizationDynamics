@@ -73,6 +73,7 @@ public import OptimizationDynamics.Convergence.MarkovChain.Concentration
 public import OptimizationDynamics.Convergence.MarkovChain.Ergodic
 public import OptimizationDynamics.Convergence.MarkovChain.Freedman
 public import OptimizationDynamics.Convergence.MarkovChain.Mixing
+public import OptimizationDynamics.Convergence.MarkovChain.Primitive
 public import OptimizationDynamics.Convergence.MarkovChain.SelfNormalized
 public import OptimizationDynamics.Convergence.MarkovChain.StrongLaw
 public import OptimizationDynamics.Convergence.MarkovChain.TrajectoryMixing
@@ -296,6 +297,7 @@ public import OptimizationDynamics.ForMathlib.Analysis.ODE.Nagumo
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.Piecewise
 public import OptimizationDynamics.ForMathlib.Analysis.SpecialFunctions.ExpQuadratic
 public import OptimizationDynamics.ForMathlib.Analysis.SpecificLimits.Kronecker
+public import OptimizationDynamics.ForMathlib.LinearAlgebra.Matrix.Primitive
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Constructions.PiUpdate
 public import OptimizationDynamics.ForMathlib.MeasureTheory.CutoffIntegral
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Function.StronglyMeasurable.Caratheodory
@@ -464,10 +466,13 @@ public import OptimizationDynamics.Probability.ControlledProcess
 public import OptimizationDynamics.Probability.FiniteControlledProcess
 public import OptimizationDynamics.Probability.FiniteHistory
 public import OptimizationDynamics.Probability.FiniteInvariant
+public import OptimizationDynamics.Probability.FiniteIrreducible
 public import OptimizationDynamics.Probability.FiniteKernel
 public import OptimizationDynamics.Probability.FiniteKernelInvariant
+public import OptimizationDynamics.Probability.FiniteKernelMatrix
 public import OptimizationDynamics.Probability.FiniteMarkovKernel
 public import OptimizationDynamics.Probability.FinitePoisson
+public import OptimizationDynamics.Probability.FinitePrimitive
 public import OptimizationDynamics.Probability.FosterLyapunov
 public import OptimizationDynamics.Probability.FreshSampling
 public import OptimizationDynamics.Probability.FreshSamplingProduct

@@ -1720,3 +1720,34 @@ Poisson row-variance identity and endpoint-event inclusion. Its regression has
 different variances in the original two state rows. The pinned toolchain and
 default import closure are preserved. Scalar absolute bounds are explicit;
 vector/matrix, unbounded and exact Gaussian-mixture extensions remain open.
+
+
+## Native matrix, graph and kernel interfaces for powered mixing
+
+The audit found the required structures already present in the pin:
+`Matrix.rowStochastic`, `Matrix.IsIrreducible`, `Matrix.IsPrimitive` and
+`Kernel.IsIrreducible`. The [matrix bridge](../OptimizationDynamics/Probability/FiniteKernelMatrix.lean)
+reuses native submonoid power closure, `Matrix.vecMul_vecMul`,
+`Kernel.pow_succ_apply_eq_lintegral`, `lintegral_fintype`, PMF singleton masses
+and `Measure.ext_of_singleton`. Every original matrix power defines exactly
+the native kernel power. No matrix or Markov-power engine is duplicated.
+
+The native graph criterion `isIrreducible_iff_exists_pow_pos` connects the
+[existing irreducibility objects](../OptimizationDynamics/Probability/FiniteIrreducible.lean).
+The native kernel definition allows time zero, so the converse uses original
+stochastic mass to construct positive return paths. The
+[positive-holding extension](../OptimizationDynamics/ForMathlib/LinearAlgebra/Matrix/Primitive.lean)
+uses native positive matrix-power entries and finite supremum to construct a
+common primitive exponent; no quiver/path theory is rebuilt. Native finite
+infimum constructs a positive common column component of the original power.
+
+The [powered convergence module](../OptimizationDynamics/Convergence/MarkovChain/Primitive.lean)
+reuses the existing finite Doeblin theorem, original one-step nonexpansion,
+native function iterate identities and `IsInvariant.unique_of_minorization`.
+The original chain's invariant law is constructed by the existing finite
+existence theorem. Complete blocks and remaining original steps give the
+natural-division exponent at every horizon. The [regressions](FINITE_PRIMITIVE_MIXING.md)
+prove absence of any one-step common component for a lazy three-cycle while
+obtaining a two-step rate, identify its constructed uniform invariant law,
+and retain a periodic irreducible toggle. General period/gcd calculus and
+general-state mixing are not claimed. The toolchain and dependencies are unchanged.

@@ -891,6 +891,13 @@
 "OptimizationDynamics.markovChain_poisson_freedman" = "Time-uniform sampled Markov concentration with original row-variance budgets"
 "OptimizationDynamics.bounded_martingale_difference_self_normalized" = "All-time self-normalized confidence from the actual predictable variance"
 "OptimizationDynamics.markovChain_poisson_self_normalized" = "Actual Markov empirical confidence selected from original row variances"
+"OptimizationDynamics.FiniteProbability.matrix_irreducible_iff_kernel_count" = "Native graph and kernel irreducibility of original finite stochastic rows"
+"OptimizationDynamics.FiniteProbability.irreducible_holding_power_minorization" = "Constructed positive-power minorization from original graph and holding data"
+"OptimizationDynamics.FiniteProbability.markovChain_power_l1_mixing_le" = "Every-horizon law contraction from original transition-power minorization"
+"OptimizationDynamics.FiniteProbability.markovChain_power_l1_error_le" = "Original invariant-law error with a completed-block geometric rate"
+"OptimizationDynamics.FiniteProbability.markovChain_power_total_variation_convergence" = "Total-variation convergence from positive transition-power minorization"
+"OptimizationDynamics.FiniteProbability.markovChain_primitive_mixing" = "Constructed unique invariant law and uniform mixing of original primitive chains"
+"OptimizationDynamics.FiniteProbability.markovChain_irreducible_holding_mixing" = "Constructed geometric mixing from original irreducibility and positive holding"
 
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }

@@ -557,3 +557,54 @@ info: @OptimizationDynamics.markovChain_poisson_self_normalized : ∀ {S : Type 
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.markovChain_poisson_self_normalized
+
+/--
+info: @OptimizationDynamics.FiniteProbability.matrix_rows_stochastic_iff : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : DecidableEq S] {K : Matrix S S ℝ},
+  K ∈ Matrix.rowStochastic ℝ S ↔ ∀ (s : S), K s ∈ OptimizationDynamics.simplex S
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.matrix_rows_stochastic_iff
+
+/--
+info: @OptimizationDynamics.FiniteProbability.matrix_power_rows_stochastic : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : DecidableEq S] {K : Matrix S S ℝ},
+  (∀ (s : S), K s ∈ OptimizationDynamics.simplex S) → ∀ (n : ℕ) (s : S), (K ^ n) s ∈ OptimizationDynamics.simplex S
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.matrix_power_rows_stochastic
+
+/--
+info: @OptimizationDynamics.FiniteProbability.mix_matrix_mul : ∀ {S : Type u_1} [inst : Fintype S] (p : S → ℝ)
+  (K L : Matrix S S ℝ),
+  OptimizationDynamics.FiniteProbability.mix p (K * L) =
+    OptimizationDynamics.FiniteProbability.mix (OptimizationDynamics.FiniteProbability.mix p K) L
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.mix_matrix_mul
+
+/--
+info: @OptimizationDynamics.FiniteProbability.iterate_mix_matrix_power : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : DecidableEq S] (K : Matrix S S ℝ) (p : S → ℝ) (n : ℕ),
+  (fun q ↦ OptimizationDynamics.FiniteProbability.mix q K)^[n] p = OptimizationDynamics.FiniteProbability.mix p (K ^ n)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.iterate_mix_matrix_power
+
+/--
+info: @OptimizationDynamics.FiniteProbability.toKernel_singleton : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : MeasurableSpace S] [inst_2 : MeasurableSingletonClass S] {K : Matrix S S ℝ}
+  (hK : ∀ (s : S), K s ∈ OptimizationDynamics.simplex S) (s t : S),
+  ((OptimizationDynamics.FiniteProbability.toKernel hK) s) {t} = ENNReal.ofReal (K s t)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.toKernel_singleton
+
+/--
+info: @OptimizationDynamics.FiniteProbability.kernel_power_singleton : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : DecidableEq S] [inst_2 : MeasurableSpace S] [inst_3 : MeasurableSingletonClass S] {K : Matrix S S ℝ}
+  (hK : ∀ (s : S), K s ∈ OptimizationDynamics.simplex S) (n : ℕ) (s t : S),
+  ((OptimizationDynamics.FiniteProbability.toKernel hK ^ n) s) {t} = ENNReal.ofReal ((K ^ n) s t)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.kernel_power_singleton

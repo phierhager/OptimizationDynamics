@@ -16054,6 +16054,140 @@
       ]
     },
     {
+      "id": "ODR-16d657601a345261bb99ce955d2d5936",
+      "introduced": {
+        "commit": "635dacbab656778196df0b2d0af12aa0e45bdc8c",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Geometry/MeanWidth/IntegralPlacements.lean",
+        "declaration_token": "square_chord_length",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.MeanWidth.IntegralPlacements.square_chord_length",
+      "bindings": [
+        "OptimizationDynamics.MeanWidth.IntegralPlacements.square_chord_length"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Chord length of equal-norm Gaussian squares",
+          "statement": "The equal-norm squared vectors have chord length twice the absolute\ndeterminant of the original vectors. ",
+          "assumptions": [
+            "Parameter a: ℝ",
+            "Parameter b: ℝ",
+            "Parameter c: ℝ",
+            "Parameter d: ℝ",
+            "Hypothesis hnorm: a ^ 2 + b ^ 2 = c ^ 2 + d ^ 2"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "Taking the nonnegative square root of the squared chord identity yields twice the absolute determinant. The mathematics is standard and no originality is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.MeanWidth.IntegralPlacements.square_chord_length; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/635dacbab656778196df0b2d0af12aa0e45bdc8c/OptimizationDynamics/Geometry/MeanWidth/IntegralPlacements.lean#L38"
+              }
+            ],
+            "limitations": "The lemma does not formalize the entire Gaussian construction, convex-path enumeration or precision-refinement program. It does not establish a total-bit or unrestricted optimization lower bound. No canonical primary-source comparison or mathematical priority claim is supplied.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the full Lean statement, proof and classical arithmetic argument; no human review or external full-text priority search.",
+            "potential_contribution": "A reusable verified arithmetic certificate component with explicit hypotheses and reproducible proof evidence."
+          },
+          "version": 1,
+          "formal_statement": "∀ (a b c d : Real),\n  @Eq.{1} Real\n      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n        (@HPow.hPow.{0, 0, 0} Real Nat Real\n          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) a\n          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n        (@HPow.hPow.{0, 0, 0} Real Nat Real\n          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) b\n          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))\n      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n        (@HPow.hPow.{0, 0, 0} Real Nat Real\n          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) c\n          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n        (@HPow.hPow.{0, 0, 0} Real Nat Real\n          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) d\n          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))) →\n    @Eq.{1} Real\n      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n          (@HPow.hPow.{0, 0, 0} Real Nat Real\n            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))\n            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                (@HPow.hPow.{0, 0, 0} Real Nat Real\n                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) a\n                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n                (@HPow.hPow.{0, 0, 0} Real Nat Real\n                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) b\n                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))\n              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                (@HPow.hPow.{0, 0, 0} Real Nat Real\n                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) c\n                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n                (@HPow.hPow.{0, 0, 0} Real Nat Real\n                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) d\n                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))\n            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n          (@HPow.hPow.{0, 0, 0} Real Nat Real\n            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))\n            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) a)\n                b)\n              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) c)\n                d))\n            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))).sqrt\n      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))\n        (@abs.{0} Real Real.lattice Real.instAddGroup\n          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) a d)\n            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) b c))))",
+          "statement_fingerprint": "09aa4806d6d93b3ffea133dfecb437172871ec32c7b8c9a8caf869977b3bf32e",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "635dacbab656778196df0b2d0af12aa0e45bdc8c",
+            "path": "OptimizationDynamics/Geometry/MeanWidth/IntegralPlacements.lean",
+            "line": 38,
+            "end_line": 48,
+            "source_sha256": "bbd1d6d940239450c1732b61f10e1447d487598005bb8ed148f0136cf3cfa34b",
+            "declaration": "OptimizationDynamics.MeanWidth.IntegralPlacements.square_chord_length",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "a0559b555c7545023749d9ba4a3511336e07f73c7782596bd906015d65cbde55",
+          "semantic_dependencies": [],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-170655bd82f75a4a983c4588be0639ac",
       "introduced": {
         "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
@@ -81877,6 +82011,140 @@
       ]
     },
     {
+      "id": "ODR-7aabd282fbfd562b8ef23c9fb636d106",
+      "introduced": {
+        "commit": "635dacbab656778196df0b2d0af12aa0e45bdc8c",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Geometry/MeanWidth/IntegralPlacements.lean",
+        "declaration_token": "square_chord_squared",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.MeanWidth.IntegralPlacements.square_chord_squared",
+      "bindings": [
+        "OptimizationDynamics.MeanWidth.IntegralPlacements.square_chord_squared"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Squared chord identity for equal-norm Gaussian squares",
+          "statement": "Squaring two equal-norm planar vectors gives an integral determinant\nformula for their squared chord length. ",
+          "assumptions": [
+            "Parameter a: ℝ",
+            "Parameter b: ℝ",
+            "Parameter c: ℝ",
+            "Parameter d: ℝ",
+            "Hypothesis hnorm: a ^ 2 + b ^ 2 = c ^ 2 + d ^ 2"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "Polynomial expansion gives the classical equal-norm determinant identity; no new Gaussian-integer structure theorem is claimed. The mathematics is standard and no originality is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.MeanWidth.IntegralPlacements.square_chord_squared; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/635dacbab656778196df0b2d0af12aa0e45bdc8c/OptimizationDynamics/Geometry/MeanWidth/IntegralPlacements.lean#L26"
+              }
+            ],
+            "limitations": "The lemma does not formalize the entire Gaussian construction, convex-path enumeration or precision-refinement program. It does not establish a total-bit or unrestricted optimization lower bound. No canonical primary-source comparison or mathematical priority claim is supplied.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the full Lean statement, proof and classical arithmetic argument; no human review or external full-text priority search.",
+            "potential_contribution": "A reusable verified arithmetic certificate component with explicit hypotheses and reproducible proof evidence."
+          },
+          "version": 1,
+          "formal_statement": "∀ (a b c d : Real),\n  @Eq.{1} Real\n      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n        (@HPow.hPow.{0, 0, 0} Real Nat Real\n          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) a\n          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n        (@HPow.hPow.{0, 0, 0} Real Nat Real\n          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) b\n          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))\n      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n        (@HPow.hPow.{0, 0, 0} Real Nat Real\n          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) c\n          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n        (@HPow.hPow.{0, 0, 0} Real Nat Real\n          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) d\n          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))) →\n    @Eq.{1} Real\n      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n        (@HPow.hPow.{0, 0, 0} Real Nat Real\n          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))\n          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n              (@HPow.hPow.{0, 0, 0} Real Nat Real\n                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) a\n                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n              (@HPow.hPow.{0, 0, 0} Real Nat Real\n                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) b\n                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))\n            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n              (@HPow.hPow.{0, 0, 0} Real Nat Real\n                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) c\n                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n              (@HPow.hPow.{0, 0, 0} Real Nat Real\n                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) d\n                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))\n          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n        (@HPow.hPow.{0, 0, 0} Real Nat Real\n          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))\n          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) a)\n              b)\n            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) c)\n              d))\n          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))\n      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n        (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))\n        (@HPow.hPow.{0, 0, 0} Real Nat Real\n          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))\n          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) a d)\n            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) b c))\n          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))",
+          "statement_fingerprint": "683bef50cdbd933fffd8880be6aaafcaad456fd846a09b7f24d1ddcee9ae3ff8",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "635dacbab656778196df0b2d0af12aa0e45bdc8c",
+            "path": "OptimizationDynamics/Geometry/MeanWidth/IntegralPlacements.lean",
+            "line": 26,
+            "end_line": 36,
+            "source_sha256": "bbd1d6d940239450c1732b61f10e1447d487598005bb8ed148f0136cf3cfa34b",
+            "declaration": "OptimizationDynamics.MeanWidth.IntegralPlacements.square_chord_squared",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "80d6c5866f5515952c4c88d0761e218b267c26a76dc368b867ae91151ed80f81",
+          "semantic_dependencies": [],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-7ad7255531a357a4a549173203017bb7",
       "introduced": {
         "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
@@ -113709,6 +113977,141 @@
       ]
     },
     {
+      "id": "ODR-a8d61ebbb11f5de697d73f97243dfef4",
+      "introduced": {
+        "commit": "635dacbab656778196df0b2d0af12aa0e45bdc8c",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Complexity/Precision/SelectiveRounding.lean",
+        "declaration_token": "sum_fract_le_card",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Precision.SelectiveRounding.sum_fract_le_card",
+      "bindings": [
+        "OptimizationDynamics.Precision.SelectiveRounding.sum_fract_le_card"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Finite fractional-part sum bounded by an exceptional-set cardinality",
+          "statement": "An exceptional set bounds the total fractional part when all other\nvalues are supplied as exact integers. ",
+          "assumptions": [
+            "Parameter ι: Type u_1",
+            "Parameter s: Finset ι",
+            "Parameter bad: Finset ι",
+            "Parameter x: ι → ℝ",
+            "Hypothesis hbad: bad ⊆ s",
+            "Hypothesis hexact: ∀ i ∈ s, i ∉ bad → ∃ z, x i = ↑z"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "Every fractional part lies in the unit interval, while the supplied integer-valued terms have zero fractional part. Finite summation gives the bound. The mathematics is standard and no originality is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Precision.SelectiveRounding.sum_fract_le_card; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/635dacbab656778196df0b2d0af12aa0e45bdc8c/OptimizationDynamics/Complexity/Precision/SelectiveRounding.lean#L30"
+              }
+            ],
+            "limitations": "The lemma does not formalize the entire Gaussian construction, convex-path enumeration or precision-refinement program. It does not establish a total-bit or unrestricted optimization lower bound. No canonical primary-source comparison or mathematical priority claim is supplied.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the full Lean statement, proof and classical arithmetic argument; no human review or external full-text priority search.",
+            "potential_contribution": "A reusable verified arithmetic certificate component with explicit hypotheses and reproducible proof evidence."
+          },
+          "version": 1,
+          "formal_statement": "∀ {ι : Type u_1} (s bad : Finset.{u_1} ι) (x : ι → Real),\n  @LE.le.{u_1} (Finset.{u_1} ι)\n      (@Preorder.toLE.{u_1} (Finset.{u_1} ι)\n        (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} ι) (@Finset.instPartialOrder.{u_1} ι)))\n      bad s →\n    (∀ (i : ι),\n        @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)\n            (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) s i →\n          i ∉ bad → ∃ z, @Eq.{1} Real (x i) (@Int.cast.{0} Real Real.instIntCast z)) →\n      @LE.le.{0} Real Real.instLE (∑ i ∈ s, @Int.fract.{0} Real Real.instRing Real.linearOrder Real.instFloorRing (x i))\n        (@Nat.cast.{0} Real Real.instNatCast (@Finset.card.{u_1} ι bad))",
+          "statement_fingerprint": "c01e63049baae704f1ea270b77c8a5a786f4d7547ee1ae50fb5cbd2ca0338b9a",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "635dacbab656778196df0b2d0af12aa0e45bdc8c",
+            "path": "OptimizationDynamics/Complexity/Precision/SelectiveRounding.lean",
+            "line": 30,
+            "end_line": 48,
+            "source_sha256": "a69fa6e15a03e857cb5c8930a3b7926ff697112751b3209d2c6bb0ff4240316f",
+            "declaration": "OptimizationDynamics.Precision.SelectiveRounding.sum_fract_le_card",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "dd8c5d93db0fc25ca4eb84eca1b7ccfa047cdca61255e8a1895ff75698bcf8a9",
+          "semantic_dependencies": [],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-a9166940cc835505b3623f6da9ad05a8",
       "introduced": {
         "commit": "519862cf7c871031d3bf812d7d06c5a50321f453",
@@ -118740,6 +119143,141 @@
           },
           "semantic_algorithm": "lean-semantic-v1",
           "semantic_fingerprint": "b14849287f772d991f50ddb03e5eefecf59e4aa01310b4d50cfe8521da2e9d6d",
+          "semantic_dependencies": [],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-aeb520cb1d3059a2a14b3b735f542bbd",
+      "introduced": {
+        "commit": "635dacbab656778196df0b2d0af12aa0e45bdc8c",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Geometry/MeanWidth/IntegralPlacements.lean",
+        "declaration_token": "integer_chord_floor",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.MeanWidth.IntegralPlacements.integer_chord_floor",
+      "bindings": [
+        "OptimizationDynamics.MeanWidth.IntegralPlacements.integer_chord_floor"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Exact integer-scale rounding of equal-norm Gaussian-square chords",
+          "statement": "Every integer scale, hence every dyadic precision, rounds these integer\nchords exactly. No fractional edge-precision bits are needed for this class. ",
+          "assumptions": [
+            "Parameter a: ℤ",
+            "Parameter b: ℤ",
+            "Parameter c: ℤ",
+            "Parameter d: ℤ",
+            "Parameter scale: ℤ",
+            "Hypothesis hnorm: a ^ 2 + b ^ 2 = c ^ 2 + d ^ 2"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "Integer coordinates make the determinant and chord length integral, so multiplication by any integer scale is unchanged by flooring. This specializes classical algebra and integer-floor identities. The mathematics is standard and no originality is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.MeanWidth.IntegralPlacements.integer_chord_floor; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/635dacbab656778196df0b2d0af12aa0e45bdc8c/OptimizationDynamics/Geometry/MeanWidth/IntegralPlacements.lean#L50"
+              }
+            ],
+            "limitations": "The lemma does not formalize the entire Gaussian construction, convex-path enumeration or precision-refinement program. It does not establish a total-bit or unrestricted optimization lower bound. No canonical primary-source comparison or mathematical priority claim is supplied.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the full Lean statement, proof and classical arithmetic argument; no human review or external full-text priority search.",
+            "potential_contribution": "A reusable verified arithmetic certificate component with explicit hypotheses and reproducible proof evidence."
+          },
+          "version": 1,
+          "formal_statement": "∀ (a b c d scale : Int),\n  @Eq.{1} Int\n      (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)\n        (@HPow.hPow.{0, 0, 0} Int Nat Int\n          (@instHPow.{0, 0} Int Nat (@NPow.toPow.{0} Int (@Monoid.toNPow.{0} Int Int.instMonoid))) a\n          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n        (@HPow.hPow.{0, 0, 0} Int Nat Int\n          (@instHPow.{0, 0} Int Nat (@NPow.toPow.{0} Int (@Monoid.toNPow.{0} Int Int.instMonoid))) b\n          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))\n      (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)\n        (@HPow.hPow.{0, 0, 0} Int Nat Int\n          (@instHPow.{0, 0} Int Nat (@NPow.toPow.{0} Int (@Monoid.toNPow.{0} Int Int.instMonoid))) c\n          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n        (@HPow.hPow.{0, 0, 0} Int Nat Int\n          (@instHPow.{0, 0} Int Nat (@NPow.toPow.{0} Int (@Monoid.toNPow.{0} Int Int.instMonoid))) d\n          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))) →\n    @Eq.{1} Int\n      (@Int.floor.{0} Real Real.instRing Real.linearOrder Real.instFloorRing\n        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n          (@Int.cast.{0} Real Real.instIntCast scale)\n          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n              (@HPow.hPow.{0, 0, 0} Real Nat Real\n                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))\n                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                  (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                    (@HPow.hPow.{0, 0, 0} Real Nat Real\n                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))\n                      (@Int.cast.{0} Real Real.instIntCast a)\n                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n                    (@HPow.hPow.{0, 0, 0} Real Nat Real\n                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))\n                      (@Int.cast.{0} Real Real.instIntCast b)\n                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))\n                  (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                    (@HPow.hPow.{0, 0, 0} Real Nat Real\n                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))\n                      (@Int.cast.{0} Real Real.instIntCast c)\n                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n                    (@HPow.hPow.{0, 0, 0} Real Nat Real\n                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))\n                      (@Int.cast.{0} Real Real.instIntCast d)\n                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))\n                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n              (@HPow.hPow.{0, 0, 0} Real Nat Real\n                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))\n                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))\n                      (@Int.cast.{0} Real Real.instIntCast a))\n                    (@Int.cast.{0} Real Real.instIntCast b))\n                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))\n                      (@Int.cast.{0} Real Real.instIntCast c))\n                    (@Int.cast.{0} Real Real.instIntCast d)))\n                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))).sqrt))\n      (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul) scale\n        (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)\n          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))\n          (@abs.{0} Int instLatticeInt Int.instAddGroup\n            (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)\n              (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul) a d)\n              (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul) b c)))))",
+          "statement_fingerprint": "f528b05e5778952d63e6185bbf9b8533f420962cc1c306cd0ce1e39d89298027",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "635dacbab656778196df0b2d0af12aa0e45bdc8c",
+            "path": "OptimizationDynamics/Geometry/MeanWidth/IntegralPlacements.lean",
+            "line": 50,
+            "end_line": 64,
+            "source_sha256": "bbd1d6d940239450c1732b61f10e1447d487598005bb8ed148f0136cf3cfa34b",
+            "declaration": "OptimizationDynamics.MeanWidth.IntegralPlacements.integer_chord_floor",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "27c7d428913bbf10bc09f652e51de982626d3b3711b7f5b939b3ac604c04674b",
           "semantic_dependencies": [],
           "dependency_pins": [
             {
@@ -139411,6 +139949,143 @@
               "fingerprint": "d9202cae3bcf8553568229cf7385a44094c3a316493a84e40d04264f7d8c634b"
             }
           ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-cedaa396e93054fcbebe26cd202b882a",
+      "introduced": {
+        "commit": "635dacbab656778196df0b2d0af12aa0e45bdc8c",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Complexity/Precision/SelectiveRounding.lean",
+        "declaration_token": "half_sum_floor_error_le",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Precision.SelectiveRounding.half_sum_floor_error_le",
+      "bindings": [
+        "OptimizationDynamics.Precision.SelectiveRounding.half_sum_floor_error_le"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Selective half-perimeter floor-error budget",
+          "statement": "A half-perimeter floor certificate charges only its nonexact edges.\nExactness outside the exceptional set is an explicit hypothesis. ",
+          "assumptions": [
+            "Parameter ι: Type u_1",
+            "Parameter s: Finset ι",
+            "Parameter bad: Finset ι",
+            "Parameter length: ι → ℝ",
+            "Parameter scale: ℝ",
+            "Hypothesis hscale: 0 < scale",
+            "Hypothesis hbad: bad ⊆ s",
+            "Hypothesis hexact: ∀ i ∈ s, i ∉ bad → ∃ z, scale * length i = ↑z"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "Scaling the preceding finite fractional-part estimate gives the half-sum floor-error bound. Exactness outside the exceptional set is a hypothesis, not a conclusion about an optimization algorithm. The mathematics is standard and no originality is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Precision.SelectiveRounding.half_sum_floor_error_le; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/635dacbab656778196df0b2d0af12aa0e45bdc8c/OptimizationDynamics/Complexity/Precision/SelectiveRounding.lean#L50"
+              }
+            ],
+            "limitations": "The lemma does not formalize the entire Gaussian construction, convex-path enumeration or precision-refinement program. It does not establish a total-bit or unrestricted optimization lower bound. No canonical primary-source comparison or mathematical priority claim is supplied.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the full Lean statement, proof and classical arithmetic argument; no human review or external full-text priority search.",
+            "potential_contribution": "A reusable verified arithmetic certificate component with explicit hypotheses and reproducible proof evidence."
+          },
+          "version": 1,
+          "formal_statement": "∀ {ι : Type u_1} (s bad : Finset.{u_1} ι) (length : ι → Real) (scale : Real),\n  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) scale →\n    @LE.le.{u_1} (Finset.{u_1} ι)\n        (@Preorder.toLE.{u_1} (Finset.{u_1} ι)\n          (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} ι) (@Finset.instPartialOrder.{u_1} ι)))\n        bad s →\n      (∀ (i : ι),\n          @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)\n              (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) s i →\n            i ∉ bad →\n              ∃ z,\n                @Eq.{1} Real (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) scale (length i))\n                  (@Int.cast.{0} Real Real.instIntCast z)) →\n        And\n          (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))\n            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n              (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) (∑ i ∈ s, length i)\n                (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))\n              (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                (∑ i ∈ s,\n                  @Int.cast.{0} Real Real.instIntCast\n                    (@Int.floor.{0} Real Real.instRing Real.linearOrder Real.instFloorRing\n                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) scale (length i))))\n                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))\n                  scale))))\n          (@LE.le.{0} Real Real.instLE\n            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n              (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) (∑ i ∈ s, length i)\n                (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))\n              (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                (∑ i ∈ s,\n                  @Int.cast.{0} Real Real.instIntCast\n                    (@Int.floor.{0} Real Real.instRing Real.linearOrder Real.instFloorRing\n                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) scale (length i))))\n                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                  (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))\n                  scale)))\n            (@HDiv.hDiv.{0, 0, 0} Real Real Real\n              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n              (@Nat.cast.{0} Real Real.instNatCast (@Finset.card.{u_1} ι bad))\n              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))\n                scale)))",
+          "statement_fingerprint": "ec95486ffc0039f51bbc1de1c6dce8fa9e24d5261ce140294cd8ae4158b47301",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "635dacbab656778196df0b2d0af12aa0e45bdc8c",
+            "path": "OptimizationDynamics/Complexity/Precision/SelectiveRounding.lean",
+            "line": 50,
+            "end_line": 72,
+            "source_sha256": "a69fa6e15a03e857cb5c8930a3b7926ff697112751b3209d2c6bb0ff4240316f",
+            "declaration": "OptimizationDynamics.Precision.SelectiveRounding.half_sum_floor_error_le",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "e79aa4e0d15d3bbab19b1cfbcf2fb654382fc2fe4d43861de275fbfa8b600298",
+          "semantic_dependencies": [],
           "dependency_pins": [
             {
               "package": "Cli",

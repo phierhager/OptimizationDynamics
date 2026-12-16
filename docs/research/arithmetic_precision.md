@@ -166,3 +166,39 @@ worker output; it is not unique physical memory or a full-system energy
 measurement. Parent re-audits and later gzip archiving are outside job clocks.
 Three alternating repetitions on a shared virtual host do not establish
 statistical confidence or superiority over published geometric software.
+
+## Saved measurements
+
+All 36 jobs pass the resource auditor, covering 918 quota certificates.
+The source snapshot is `635dacbab656778196df0b2d0af12aa0e45bdc8c`.
+The archive is `research/spectral_precision/results/arithmetic_resources.json.gz`,
+4,215,848 bytes, SHA-256
+`d5ff6985ca270a107fecf8b91be4f34f1d42af37748d82dac1c14a9e48d1106e`.
+Its uncompressed 70,890,111 bytes have SHA-256
+`7699fd090baaf0cb3363cf4d7c64dadbd23e12bf8951230bebb76b41b633c688`.
+Every run, failed query and source hash is retained; timings from other
+source versions are not pooled.
+
+| Placement | Extra bits uniform / witness | Witness queries | Complete seconds uniform / witness | Proof bytes uniform / witness |
+| --- | --- | --- | --- | --- |
+| Integral circle, 16 sites | 83 / 0 | 1 | 0.082712 / 0.113963 | 36214 / 15034 |
+| Integral circle, 32 sites | 84 / 0 | 1 | 0.185642 / 0.191364 | 246711 / 93843 |
+| Integral circle, 64 sites | 85 / 0 | 1 | 1.452856 / 1.366235 | 1906757 / 720435 |
+| Mixed 3-4-5 placement | 81 / 0 | 1 | 0.071243 / 0.073593 | 2650 / 2030 |
+| Pell polygon, 20 sites | 10 / 10 | 2 | 0.097214 / 0.122180 | 37250 / 67835 |
+| Integer cloud, 16 receivers | 10 / 8 | 2 | 0.086454 / 0.094938 | 15333 / 25543 |
+
+Times are paired three-run medians. Only the 64-site circle is faster in
+this record, by about 6.3 percent. There the proof payload shrinks by
+62.22 percent and sampled VmHWM falls from 31,207,424 to 28,061,696 bytes.
+Both policies give exact intervals on the integral and mixed placements.
+The cloud's largest width increases from 3/1024 to 3/256, both below its
+1/64 tolerance; the Pell width is 5/512 in both configurations. These are
+comparisons under a common accuracy constraint, not identical intervals
+on every workload. The Pell and cloud runs retain all extra work, larger
+proofs and higher sampled memory.
+
+The deterministic bit and payload reductions are stronger evidence than
+the small timing change. Startup overhead, exactness recognition and
+additional oracle calls remain material. No measured hardware-energy,
+physical-network, published-baseline or industrial gain follows.

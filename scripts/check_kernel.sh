@@ -36,7 +36,9 @@ cat > "$scratch/check.json" <<EOF
   "unpermitted_axiom_hard_error": false,
   "nat_extension": true,
   "string_extension": true,
+  "pp_output_path": "$scratch/axioms.lean",
   "print_success_message": true
 }
 EOF
+touch "$scratch/axioms.lean"
 "$scratch/nanoda/target/release/nanoda_bin" "$scratch/check.json"

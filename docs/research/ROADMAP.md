@@ -12,13 +12,19 @@ formal statements and immutable proof revisions follow the
 | M1 — Understand | Pinned ATG/EG source bytes; selected interfaces and proofs reconstructed, including EG copying, mean width and placement seminorms | Ulam/Scholze primary texts unavailable/unread; external formal archives not replayed; broader continuous-dimension and filtration reconstruction incomplete |
 | M2 — Connect | Collinear ATG cumulative-entropy prox, robust precision budgets, and a finite deterministic oracle for planar shared-label prices | General tensor prices still need an evaluable oracle. No unrestricted tensor-to-optimization or absolute-shtuka reduction |
 | M3 — Discover | Candidate precision separations, finite-randomness/adaptive lower bounds, parity limits, geometric recurrence, minimum dyadic precision and simultaneous count-frontier certificates | External priority unresolved. Exact scalar minimax values and the broad five-resource frontier remain open. Classical ingredients are explicitly credited |
-| M4 — Construct | Certified precision allocators/codecs, implicit learners, compact PEP certificates, graph-cut reward selection and a count-preserving all-quota polygon algorithm | Published geometric baselines, general expert paths and meaningful application error/reward models remain needed |
-| M5 — Verify | Operational scalar lower/finite-law guarantees; precision, finite flow/cut, dominating-label simulation and generic coordinate budgets in Lean | Full planar polygon/graph/controller proofs, general geometric attainment, measure-level limits, spectral/PAVA and conditional histories are not fully formalized |
-| M6 — Validate | Two separate 36-job selection ledgers audit. New all-quota largest case: 1.63 times faster, 35.84 percent lower sampled RSS and 56.86 percent fewer proof bytes; older reward case: 2.33 times faster | Synthetic/local evidence, slower cases retained; published baselines, first-use geometry setup costs and application data missing. No measured energy or physical communication result |
+| M4 — Construct | Certified precision allocators/codecs, implicit learners, compact PEP certificates, graph-cut reward selection, a count-preserving all-quota polygon algorithm and witness-driven arithmetic precision | Published geometric baselines, general expert paths and meaningful application error/reward models remain needed |
+| M5 — Verify | Operational scalar lower/finite-law guarantees; precision, finite flow/cut, dominating-label simulation, coordinate budgets, selective floor errors and integral chord identities in Lean | Full planar polygon/graph/controller proofs, general geometric attainment, measure-level limits, spectral/PAVA and conditional histories are not fully formalized |
+| M6 — Validate | Three separate 36-job selection/precision ledgers audit. Arithmetic 64-site case: 85 to 0 extra edge bits and 62.22 percent fewer proof bytes. Earlier largest all-quota case: 1.63 times faster; reward case: 2.33 times faster | Arithmetic refinement is slower on five of six workloads. Synthetic/local evidence, published baselines, first-use geometry setup costs and application data remain gaps. No measured energy or physical communication result |
 | M7 — Unify | Explicit scoped bounds connecting geometric resolution, capacity precision, graph size and accuracy; separate computation, bit, proof-size and native-memory ledgers | No resource-optimality theorem across all algorithms or all five resource dimensions; physical communication achievability is separate from spectral price |
 
 ## Current mathematical and computational findings
 
+- **Arithmetic precision:** selective nonexact-edge counts give
+  [sharper all-quota intervals](arithmetic_precision.md). Integral-distance
+  families and a mixed 3-4-5 example certify zero extra edge bits. A Pell
+  family makes the edge-floor margin sharp. Refinement can require two
+  complete solves and is slower on five of six saved workloads; all work
+  and worse cases remain charged.
 - **All receiver quotas:** count-preserving rounding and dominating convex
   paths give simultaneous [price intervals and exact-quota policies](count_frontier.md),
   recovering unsupported cardinalities. The coordinate budget is sharp near
@@ -77,6 +83,9 @@ importable modules and previous public interfaces are preserved.
 Neither module claims a complete formal proof of the planar enumeration
 program. Executable certificates and their independent validators provide
 additional evidence, distinct from the scope of the Lean theorems.
+`Complexity/Precision/SelectiveRounding` and
+`Geometry/MeanWidth/IntegralPlacements` supply arithmetic certificate lemmas;
+`research/spectral_precision` composes the existing quota kernel and checker.
 
 ## Evidence index
 

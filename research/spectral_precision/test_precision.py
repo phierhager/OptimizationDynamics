@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 import copy
+import gzip
 import itertools
+import json
 import math
 import random
 import unittest
 from fractions import Fraction as Q
+from pathlib import Path
 
+from audit_resources import audit_ledger
 from placements import integral_circle, pell_polygon
 from precision_oracle import solve
 from verify_precision import CHECKER, verify
@@ -178,6 +182,18 @@ class PrecisionTests(unittest.TestCase):
         for method in ("uniform", "witness"):
             with self.assertRaises(ValueError):
                 solve(instance, Q(1, 1 << 256), method)
+
+    def test_saved_resource_source_and_clock_forgeries_are_rejected(self):
+        path = Path(__file__).resolve().parent / "results" / "arithmetic_resources.json.gz"
+        ledger = json.loads(gzip.decompress(path.read_bytes()))
+        broken = copy.deepcopy(ledger)
+        name = next(iter(broken["implementation_sha256"]))
+        broken["implementation_sha256"][name] = "0" * 64
+        with self.assertRaises(ValueError):
+            audit_ledger(broken)
+        ledger["measurements"][0]["configurations"]["uniform"]["runs3"][0]["wall_seconds"] = -1
+        with self.assertRaises(ValueError):
+            audit_ledger(ledger)
 
 
 if __name__ == "__main__":

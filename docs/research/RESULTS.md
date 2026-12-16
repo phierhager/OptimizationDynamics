@@ -115,6 +115,7 @@ See [the selective error theorem and constructions](arithmetic_precision.md).
 | D-08 | Classical inequalities and chord algebra, Lean checked | A polygon witness with j nonexact edges has half-perimeter floor error at most j/(2S2^p). Equal-norm Gaussian-square integer placements have integral chords and exact floors at every integer scale | Reusable finite-sum and local arithmetic theorems; no originality claim. Full geometry, enumeration and Python verification are not formalized by these lemmas. Coordinate and scale bit heights remain charged |
 | D-09 | Candidate precision policy, written guarantee and independent executable checker | Witness-driven refinement certifies every quota, uses no greater final extra precision than the common uniform policy, and makes at most p_U+1 queries in the uncapped positive-tolerance model. Integral-distance examples certify p=0 even at epsilon=0; the mixed 3-4-5 example does so despite an unused irrational edge | External priority unresolved. Extra queries can cost more. This is not minimum total bit complexity or an unrestricted optimizer lower bound; prototype caps and the full query history are explicit |
 | D-10 | Written sharpness construction and exact finite tests | Strictly convex H=8s+4 lattice polygons with Pell-scaled equilateral edges lose arbitrarily close to H/(2*2^p) under edge flooring; input coordinate height is O(s+p+log(1/eta)) | Standard number-theoretic ingredients. The general construction is not Lean formalized here. Sharpness concerns this estimator; the all-receiver selection is forced and gives no algorithm-independent selection-error lower bound |
+| D-11 | Measured precision and proof-size improvement with runtime regressions retained | All 36 jobs and 918 quota certificates audit. On the 64-site integral circle, extra precision falls from 85 to 0 bits, proof payload from 1906757 to 720435 bytes, sampled VmHWM from 31207424 to 28061696 bytes and median complete time from 1.452856 to 1.366235 seconds | Five of six workloads are slower; Pell and cloud retain larger proofs, higher memory and two solves. Three shared-host repetitions, no confidence intervals. Baseline shares the same normalization and quota engine; no published-software, energy, physical-network or industrial superiority claim |
 
 ## Conjectures and resolutions
 
@@ -124,6 +125,12 @@ See [the selective error theorem and constructions](arithmetic_precision.md).
 
 
 ## Rejected or unsupported approaches
+
+- **F-46:** a positive nonexact-edge count among available anchored hulls
+  does not force positive precision for the optimal quota certificates.
+  The mixed 3-4-5 placement has an unused sqrt(17) edge but exact p=0
+  certificates at every quota. A global worst-case margin is sufficient,
+  not necessary. See D-09 and the independent arithmetic checker.
 
 - **F-01:** using an integral of flattening log ranks as a spectral point on
   arbitrary tensors fails the direct-sum/sum rule. The tensor papers give

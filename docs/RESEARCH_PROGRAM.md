@@ -43,7 +43,7 @@ stated in its evidence. **Partial** identifies a restricted theorem, interface-o
 or a remaining generalization. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 20 Checked, 132 Partial, 483 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 20 Checked, 133 Partial, 482 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -126,7 +126,7 @@ its existing local and upstream coverage and select a precise full or restricted
 | 3.22 | Two-timescale dynamical systems. | Unassessed | — |
 | 3.23 | Hybrid dynamical systems. | Unassessed | — |
 | 3.24 | Continuous/discrete approximation theorems. | Unassessed | — |
-| 3.25 | Crandall–Liggett semigroup construction. | Unassessed | — |
+| 3.25 | Crandall–Liggett semigroup construction. | Partial | [Contraction semigroups](CRANDALL_LIGGETT.md): The actual implicit-Euler construction for maximal-monotone graphs on arbitrary real Hilbert spaces has a nonlinear exponential formula on the closure of the domain, mesh independence, contraction and restart laws. A derived time-uniform Euler error gives uniform convergence on every bounded forward interval, including closure-domain initial states. Joint continuity bundles the actual evolution in native `Flow NNReal`; a constrained example identifies the actual path and proves a time map merges distinct states. The existing integral and arbitrary-Hilbert strong-solution results are reused. General Banach-space accretive generation remains. |
 
 ## 4. Probability and stochastic processes — P0
 

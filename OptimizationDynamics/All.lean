@@ -201,6 +201,7 @@ public import OptimizationDynamics.Dynamics.MobiusPricing.SupError
 public import OptimizationDynamics.Dynamics.MonotoneFlow
 public import OptimizationDynamics.Dynamics.MonotoneFlow.ImplicitEuler
 public import OptimizationDynamics.Dynamics.MonotoneFlow.Integral
+public import OptimizationDynamics.Dynamics.MonotoneFlow.Semigroup
 public import OptimizationDynamics.Dynamics.Newton
 public import OptimizationDynamics.Dynamics.OnlineLearning.Entropy
 public import OptimizationDynamics.Dynamics.OnlineLearning.FTRL

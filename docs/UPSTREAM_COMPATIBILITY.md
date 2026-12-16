@@ -1431,3 +1431,29 @@ convergence, and exhibit another fixed point to rule out global attraction.
 A real scalar polynomial tests the power criterion without complexification.
 The [guide](LINEARIZATION.md) states the exact scope. Dependency and toolchain
 pins are unchanged.
+
+
+## Time-uniform Euler convergence and the native contraction semiflow
+
+The existing local maximal-monotone implicit-Euler engine was audited before
+this extension. It already constructs the actual nonlinear exponential-formula
+limit, proves mesh independence at a fixed elapsed time, contraction, restart
+and strong continuity on the closure of the graph domain. Its Kobayashi estimate
+against the actual limit supplies the quantitative starting point. The
+[semigroup module](../OptimizationDynamics/Dynamics/MonotoneFlow/Semigroup.lean)
+reuses these results; no additional external source or existence engine is ported.
+
+The shared time-mesh floor estimates derive an error uniform in the elapsed
+time over a bounded interval. Native uniform convergence follows for graph-domain
+points. Spatial contraction and density extend it to closure-domain points.
+Strong orbit continuity and spatial contraction also prove joint time-state
+continuity. These results bundle the original evolution in native
+`Flow NNReal (closure A.domain)`, preserving the standard topology and metric.
+The construction retains the existing Hilbert-space provenance [brezis1973].
+
+Regressions derive the actual resolvent and evolution for a half-line normal
+cone with constant drift. The explicit path reaches the constraint and stops,
+and a native semiflow time map is proved noninjective. The
+[guide](CRANDALL_LIGGETT.md) distinguishes this real Hilbert maximal-monotone
+scope from general Banach-space accretive generation. Dependency and toolchain
+pins are unchanged.

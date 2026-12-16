@@ -460,3 +460,14 @@ info: @OptimizationDynamics.nonlinear_spectral_asymptotic_stability : ∀ {H : T
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.nonlinear_spectral_asymptotic_stability
+
+/--
+info: @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.euler_time_error : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H]
+  {A : OptimizationDynamics.SetValuedOperator H} (hA : A.IsMaximallyMonotone) {p v : H},
+  v ∈ A p →
+    ∀ {h T t : ℝ},
+      0 < h → t ∈ Set.Icc 0 T → ‖(hA.eulerStep h)^[⌊t / h⌋₊] p - hA.mildEvolution t p‖ ^ 2 ≤ ‖v‖ ^ 2 * (h ^ 2 + T * h)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.euler_time_error

@@ -281,6 +281,9 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
   integral inequality characterizes the trajectory for each initial point in the
   closure of the domain. From a domain point, trajectories are locally absolutely
   continuous and satisfy the inclusion almost everywhere on arbitrary real Hilbert spaces.
+  [Time-uniform convergence and native semiflow](CRANDALL_LIGGETT.md) give a derived
+  Euler error on each bounded time interval and joint time-state continuity.
+  The actual native semiflow can merge distinct states at a positive time.
   [Exponential formula](../OptimizationDynamics/Dynamics/MonotoneFlow/ImplicitEuler.lean) ·
   [Integral and strong solutions](../OptimizationDynamics/Dynamics/MonotoneFlow/Integral.lean)
 - In compatible anchored metric spaces, the discrete EVI gives unique proximal steps for

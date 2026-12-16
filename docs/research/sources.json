@@ -404,10 +404,11 @@
       "local_utf8_snapshot_sha256": "b7a56a5f75317b82447c6d6659640b128357bbfaaa2ec0066418521608b017e5",
       "read_sections": [
         "abstract/introduction, fixed-cardinality problem, prior-work/result statements and preliminaries, source lines 1-205",
-        "conclusion and theorem statement near end"
+        "conclusion and theorem statement near end",
+        "Cycle 17: selected recursive FindOptimalOfType pseudocode, deletion-count analysis and CombineSolutions recurrence; source lines 419-608, in addition to reread introduction"
       ],
-      "status": "primary author TeX retrieved; conference/journal macro variants, date blank, publication-edition metadata not inferred; full algorithm proofs not audited",
-      "comparison": "fixed-cardinality removal differs from reward-penalized anchored selection; no claim to surpass its exact algorithm",
+      "status": "primary author TeX retrieved; selected algorithm sections additionally read, not a full independent audit of all structural lemmas; conference/journal macro variants and definitive publication-edition metadata unresolved",
+      "comparison": "classical exact count-constrained geometry precedes the new all-quota certificate composition; no published-baseline speed or asymptotic superiority claim",
       "used_as_theorem_assumption": false
     },
     {
@@ -435,6 +436,46 @@
       "status": "selected primary runtime-source interfaces read; native algorithm and compiled binary not formally verified; exact feasible-flow checker does not trust maximality",
       "probe": "two-node int64 input capacity 2^35 returned flow_value 0 and int32 flow dtype; guarded exact fallback regression passes",
       "novelty_claim": false
+    },
+    {
+      "key": "DDG-SMALLEST",
+      "title": "Finding smallest polygons",
+      "authors": [
+        "David Dobkin",
+        "Robert Drysdale",
+        "Leo Guibas"
+      ],
+      "metadata_source": "https://github.com/patmorin/research/blob/be6a18d50cb717e3a21d472c69d45f1d765acf9f/outliers/outliers.bib",
+      "local_utf8_snapshot_sha256": "dfa9f64bda17112385f520daa7ccb7740dcb751142483b8f180d4b3f10fcc274",
+      "status": "secondary bibliographic record and primary AMW prior-work discussion only; primary original paper not retrieved/read; cited record year/edition not independently verified and not asserted",
+      "used_as_theorem_assumption": false
+    },
+    {
+      "key": "AIKS-KCLUSTER",
+      "title": "Finding k points with minimum diameter and related problems",
+      "authors": [
+        "Alok Aggarwal",
+        "Hiroshi Imai",
+        "Naoki Katoh",
+        "Subhash Suri"
+      ],
+      "metadata_source": "https://github.com/patmorin/research/blob/be6a18d50cb717e3a21d472c69d45f1d765acf9f/outliers/outliers.bib",
+      "reported_publication": "Journal of Algorithms 12 (1991), 38-56",
+      "status": "secondary record and primary AMW discussion only; original paper not retrieved/read; credited as established geometric predecessor, not an audited baseline",
+      "used_as_theorem_assumption": false
+    },
+    {
+      "key": "MARTINS-MULTICRITERIA",
+      "title": "On a multicriteria shortest path problem",
+      "author": "E. Q. V. Martins",
+      "reported_publication": "European Journal of Operational Research 16(2) (1984), 236-245",
+      "metadata_and_teaching_source": "https://github.com/ls11ae/algorithms-and-sustainability/blob/d58b7c2236e1cac745684c8db9a41c33a46f435a/lectures/06-multicriteria-transit-deck.md",
+      "local_utf8_snapshot_sha256": "fac1ae5e0f16ae049b0b34e5b3342ab6e29ab636a09c5c7686dd60892ac3756a",
+      "read_sections": [
+        "weighted sums/unsupported points, label-dominance algorithm and correctness discussion, references in secondary lecture"
+      ],
+      "status": "primary Martins paper unread; secondary lecture attribution and bibliographic metadata only; no source runtime reused as a project measurement",
+      "used_as_theorem_assumption": false
     }
   ]
 }

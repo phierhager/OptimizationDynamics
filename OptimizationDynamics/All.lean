@@ -415,6 +415,7 @@ public import OptimizationDynamics.Game.Stochastic.StateDependent
 public import OptimizationDynamics.Game.Stochastic.StateDependentExistence
 public import OptimizationDynamics.Game.Stochastic.ZeroSum
 public import OptimizationDynamics.Game.Transport.Compact
+public import OptimizationDynamics.Game.Transport.Duality
 public import OptimizationDynamics.Game.Transport.Entropic
 public import OptimizationDynamics.Game.Transport.Finite
 public import OptimizationDynamics.Game.Transport.Gluing

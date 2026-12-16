@@ -412,6 +412,30 @@ finite-element realizations, mesh-dependent coordinate norms, inexact solves,
 nonlinear and evolution problems remain. No finite-element interpolation or PDE
 continuum limit is claimed by this optimization-rate theorem.
 
+## Milestone 18: full finite Kantorovich dual attainment
+
+[The finite Kantorovich guide](FINITE_KANTOROVICH.md) records two folklore
+headlines and seven supporting pins. Original nonnegative marginals of equal
+finite mass construct feasible row/column potentials attaining the original
+real primal transport value. Signed costs, zero rows/columns, zero total mass
+and empty index types are included. Weak duality and the greatest feasible dual
+value are explicit. The exact original gap is the total coupling-weighted slack;
+an actual feasible plan is a global minimum exactly when feasible complementary
+potentials exist. No primal optimizer, dual potential or strict original support
+hypothesis is supplied.
+
+The existing convex-duality engine supplies a normal functional after the
+normalized product discharges its qualification on positive supports. Zero-marginal
+four-cell cycles derive the additive potentials. Checked support extensions and
+original finite absolute-value bounds enforce every original cost inequality,
+including inactive rows and columns. Regressions independently specify rectangular
+nonuniform signed-cost arrays with a much cheaper zero row, actual value -1,
+a nonoptimal feasible plan with gap 2/3, a zero column, zero/empty cases, and
+nonprobability mass two. The existing primal cost, feasibility and compactness
+APIs are unchanged. Entry 23.04 remains Partial and P2 counts stay 2 Checked,
+33 Partial, 29 Open: general measure-space duality and dual attainment remain,
+as do entropic potential necessity, Sinkhorn convergence and optimal maps.
+
 ## Incorporated upstream foundation
 
 This branch incorporates upstream `5a39225424281a8e1bbfc128fa26a03b661b1469`,
@@ -590,7 +614,8 @@ branch or dependency pins.
   quadratic matching. General probability/Polish attainment is proved separately
   in `Wasserstein.Compact`, using actual weak cost semicontinuity and native Prokhorov.
 - The easy Kantorovich–Rubinstein inequality bounds Lipschitz expectation
-  differences. It is not strong transport duality.
+  differences. Milestone 18 proves finite strong duality separately; general
+  measure-space strong transport duality remains.
 - `IsJKOStep` is the original minimizer predicate with dissipation and total-cost
   bounds. Milestone 12 constructs unique actual steps for continuous nonnegative
   convex potentials with a quadratic upper bound. General entropy/interaction,
@@ -611,7 +636,7 @@ branch or dependency pins.
 | Next development | Roadmap entries | Required foundations and remaining proof |
 | --- | --- | --- |
 | General potential MFG and control | 20.03, 20.09, 20.12–20.14 | The finite occupancy case is proved in milestone 2. Extend to population-dependent transitions, time-dependent states and general measures after constructing the corresponding dynamics and compactness/regularity theory. |
-| Finite transport duality and scaling | 23.04–23.07 | Compactness, finite attainment/gluing and unique entropic minima are proved in milestones 3–4. Prove strong finite duality, support-dependent positivity and log-potential necessity, actual scaling updates, and convergence with explicitly discharged support assumptions. |
+| Finite transport duality and scaling | 23.04–23.07 | Compactness, finite attainment/gluing and unique entropic minima are proved in milestones 3–4; full finite dual attainment and complementary slackness are proved in milestone 18. Prove general measure-space duality, support-dependent entropic positivity and log-potential necessity, actual scaling updates, and convergence with explicitly discharged support assumptions. |
 | Wasserstein completeness, geometry and attainment | 23.01, 23.03, 23.08 | Gluing and actual W1/W2 metric domains are proved in milestones 5–8; probability/Polish optimal plans for extended nonnegative lower-semicontinuous costs in milestone 9, Banach displacement geodesics in milestone 10, and compatible Hilbert anchored geometry in milestone 11. Prove completeness, weak-plus-moment convergence criteria and general geodesic-state extensions. |
 | General measure optimization and JKO | 23.09–23.16, 23.23 | The original JKO objective is identified with the constructed W2 metric in milestone 8; weak potential-energy semicontinuity and fixed-marginal compactness are proved in milestone 9, convex potential displacement inequalities in milestone 10, and finite-potential domain closure and original-step discrete EVIs on actual anchored W2 in milestone 11, constructed unique original-potential JKO minimizers in milestone 12, actual extended-potential minimizers without growth or input-energy bounds in milestone 13, compact-state minimizers for arbitrary weakly lower-semicontinuous nonnegative extended functionals in milestone 14, and noncompact-state minimizers from weakly compact finite energy sublevels in milestone 15. Establish actual entropy/interaction hypotheses, signed and broader penalty-based coercivity cases, and W2 completeness before deriving broader Wasserstein minimizers and continuum limits. |
 | Mean-field approximation and learning | 20.15–20.19, 23.21 | Milestone 16 constructs weighted discounted fictitious play, actual potential rates and full-history representative-agent gaps under explicit convex smooth-potential hypotheses. Extend to equal-weight, nonpotential and stochastic learning. Build actual finite-agent and particle laws, concentration/interaction and propagation estimates, then finite-population unilateral-deviation bounds. Representative-agent gaps do not establish propagation of chaos or finite-player approximate Nash guarantees. |

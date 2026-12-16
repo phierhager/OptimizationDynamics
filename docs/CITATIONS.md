@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 683 literature results, 2 original results, 359 folklore facts.
+Summary: 683 literature results, 2 original results, 361 folklore facts.
 
 ## Results from the literature
 
@@ -917,6 +917,7 @@ Summary: 683 literature results, 2 original results, 359 folklore facts.
 | `OptimizationDynamics.Transport.entropicTransportCost_sub_eq_relativeEntropy` | Additive log potentials give the exact objective gap as the existing real relative-entropy expression times `ε`. Its interpretation as KL and use of Gibbs inequality require a strictly positive reference plan. |
 | `OptimizationDynamics.Transport.exists_gluingPlan` | Two finite couplings with a common marginal have a constructed nonnegative joint array with both prescribed pair marginals. No positive-support assumption or pre-existing joint law is needed. |
 | `OptimizationDynamics.Transport.exists_isCoupling_iff` | Finite nonnegative marginals have a coupling exactly when their total masses agree. The proof constructs a normalized product, with explicit zero-mass handling. |
+| `OptimizationDynamics.Transport.exists_kantorovich_potentials` | Finite Kantorovich dual attainment for arbitrary nonnegative equal masses, including zero rows/columns, zero total mass, empty types and signed costs. |
 | `OptimizationDynamics.Transport.exists_optimalCoupling` | Nonnegative finite marginals of equal mass have an actual optimal coupling for every finite real cost matrix, including zero total mass. |
 | `OptimizationDynamics.Transport.exists_optimalCoupling_of_feasible` | Every feasible finite transport problem attains its real optimal value. Costs may have either sign; no minimizing plan is supplied. |
 | `OptimizationDynamics.Transport.exists_unique_entropicCoupling` | Nonnegative finite marginals of equal mass construct a unique entropic minimizer for `ε > 0`, including zero mass, zero rows/columns and empty index types. |
@@ -924,6 +925,7 @@ Summary: 683 literature results, 2 original results, 359 folklore facts.
 | `OptimizationDynamics.Transport.isCompact_setOf_isCoupling` | The finite coupling polytope is compact, including when it is empty. |
 | `OptimizationDynamics.Transport.isLeast_quadraticCost` | **The sorted matching is optimal** (finite, equal-weight quadratic Kantorovich problem). If `x` and `y` monovary, the minimum of `N⁻¹ ∑ᵢ ∑ⱼ Pᵢⱼ (x i - y j)²` over doubly stochastic `P` is attained at the identity and equals `N⁻¹ ∑ᵢ (x i - y i)²`, where `N` is the number of points. |
 | `OptimizationDynamics.Transport.isMinOn_entropicTransportCost_of_potentials` | A strictly positive feasible plan with additive log potentials minimizes the entropic objective for nonnegative regularization, by the existing Gibbs inequality. |
+| `OptimizationDynamics.Transport.isMinOn_transportCost_iff_exists_dual` | Every actual finite transport minimizer has feasible complementary potentials, and these potentials characterize a global minimum without strict marginal assumptions. |
 | `OptimizationDynamics.Transport.lipschitzExpectationBound_of_coupling` | **Lipschitz expectation bound.** If `π` couples `p` and `q` on `α` and `\|f a - f b\| ≤ L c a b` for all `a, b`, then `\|∑ a, p a * f a - ∑ a, q a * f a\| ≤ L * transportCost c π`. |
 | `OptimizationDynamics.Transport.optimalTransportCost_perturbation` | Uniform ground-cost perturbations change the actual optimal transport value by at most total mass times the perturbation, including zero total mass. |
 | `OptimizationDynamics.Transport.optimalTransportCost_triangle` | Finite optimal transport values satisfy a triangle inequality for compatible ground costs. Both leg problems are genuinely feasible, so no empty-infimum junk value or assumed optimizer enters the proof. |

@@ -451,6 +451,7 @@ public import OptimizationDynamics.Game.Transport.Entropic
 public import OptimizationDynamics.Game.Transport.Finite
 public import OptimizationDynamics.Game.Transport.FiniteEntropy
 public import OptimizationDynamics.Game.Transport.FiniteMeasure
+public import OptimizationDynamics.Game.Transport.GaussianBrenier
 public import OptimizationDynamics.Game.Transport.Gluing
 public import OptimizationDynamics.Game.Transport.Measure
 public import OptimizationDynamics.Game.Transport.MeasureFieldVI

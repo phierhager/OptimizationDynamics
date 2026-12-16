@@ -5,7 +5,7 @@ This work covers the 64 objectives in sections 20, 23, and 24 of
 its entire transport and measure-optimization scope is included here. An assessed
 missing theorem is **Open**. **Partial** records an actual restricted theorem or
 an explicitly conditional interface; neither means that the full objective is done.
-The audited P2 snapshot has 3 Checked, 44 Partial and 17 Open entries. The Checked
+The audited P2 snapshot has 3 Checked, 45 Partial and 16 Open entries. The Checked
 gluing, optimal-plan and native measure-VI entries have their finite standard-Borel,
 probability/Polish cost and compact metric continuous-field scopes recorded in their evidence.
 
@@ -941,6 +941,49 @@ concentration and SDE/PDE limits remain. No propagation-of-chaos or interacting
 particle credit is assigned. These are classical formalizations without a
 mathematical originality claim.
 
+## Milestone 34: original native real Gaussian Brenier transport
+
+[Gaussian Brenier transport](GAUSSIAN_BRENIER.md) starts with given native real
+Gaussian source and target laws, original means and standard deviations. A
+positive source deviation derives native absolute continuity. Actual native
+Gaussian affine mapping identifies the given target. The continuous map is the
+native `HasGradientAt` gradient of a constructed convex quadratic potential on
+the whole real line. A zero-variance target is allowed.
+
+Every original native competing coupling has derived native square-integrable
+coordinates and actual quadratic-cost, signed-potential and defect integrability.
+No joint-Gaussian, affine, optimizer or finite-cost assumption is imposed.
+Original native marginal integration yields the exact cost gap above
+`(m₁−m₂)²+(s−t)²`: for positive target deviation it is `(s/t)` times the original
+coupling's squared affine-graph defect. Equality forces that same native joint
+law onto the graph; its original first marginal identifies the full law. The
+zero-target case follows from the original Dirac second marginal.
+
+The proof identifies actual real and original extended integrals and computes
+the original quadratic transport infimum over every original native coupling.
+It constructs the unique original optimal joint law, proves actual Monge and
+Kantorovich attainment, and gives almost-everywhere uniqueness among all original
+measurable optimal maps. No map, potential, target-map identity, cost gap or
+optimizer is supplied to the original-data constructor.
+
+Independent given endpoints `N(1,4)` and `N(-2,9)` have actual convex-gradient,
+reflected-graph and native independent-product costs `10`, `34` and `22`. Both
+graphs have the same given target, distinguishing optimality from feasibility.
+The actual constructor's returned map is forced to equal the independently
+computed positive map almost everywhere. A Dirac target at `5` has actual cost
+`20` and a constant returned map. A Dirac source cannot map to a nondegenerate
+Gaussian target, by native singleton masses.
+
+Thirty-three public folklore proofs, four indexed headlines and four definitions
+have 37 contracts appended after all 1,381 earlier pins. Existing mathematical
+sources, permanent theorem IDs, immutable revisions and publication metadata are
+preserved. Entry 23.05 advances Open→Partial; P2 becomes
+3 Checked, 45 Partial, 16 Open. The scope is real Gaussian endpoints with a
+nondegenerate source, including a degenerate target. General absolutely continuous
+sources, arbitrary target laws, higher-dimensional Gaussian matrix transport and
+general multidimensional Brenier existence remain. No mathematical originality
+claim is made.
+
 ## Incorporated upstream foundation
 
 This branch incorporates upstream `5a39225424281a8e1bbfc128fa26a03b661b1469`,
@@ -1365,7 +1408,8 @@ Lindeberg or triangular-array results are separate scope.
 | Next development | Roadmap entries | Required foundations and remaining proof |
 | --- | --- | --- |
 | General potential MFG and control | 20.03, 20.09, 20.12–20.14 | The finite occupancy case is proved in milestone 2. Milestone 23 separately constructs discrete law-dependent transitions and actual paths. Milestone 26 constructs original finite discounted equilibria with continuous law-dependent transitions and actual full-history guarantees. Extend potential/planner theory to those dynamics and equilibrium/control to continuous time and general measures after discharging compactness, regularity and optimality hypotheses. |
-| Finite transport duality and scaling | 23.04–23.07 | Compactness, finite attainment/gluing and unique entropic minima are proved in milestones 3–4; full finite dual attainment and complementary slackness are proved in milestone 18. Milestone 25 constructs positive finite scaling factors and actual alternating Sinkhorn plans with derived geometric convergence to the original optimizer, including its positivity and log potentials. Extend to zero supports, general measure kernels and duality, inexact updates and stabilized numerics under discharged hypotheses. |
+| Finite transport duality and scaling | 23.04, 23.06–23.07 | Compactness, finite attainment/gluing and unique entropic minima are proved in milestones 3–4; full finite dual attainment and complementary slackness are proved in milestone 18. Milestone 25 constructs positive finite scaling factors and actual alternating Sinkhorn plans with derived geometric convergence to the original optimizer, including its positivity and log potentials. Extend to zero supports, general measure kernels and duality, inexact updates and stabilized numerics under discharged hypotheses. |
+| Brenier transport maps | 23.05 | Milestone 34 constructs actual convex-gradient maps between given native real Gaussian endpoints, derives source absolute continuity and all original coupling integrability, computes the original transport infimum and proves full joint-law and almost-everywhere map uniqueness. Dirac targets are included. Extend to general absolutely continuous sources, arbitrary target laws, higher-dimensional Gaussian matrix transport and general multidimensional Brenier existence. |
 | Wasserstein completeness, geometry and attainment | 23.01, 23.03, 23.08 | Gluing and actual W1/W2 metric domains are proved in milestones 5–8; probability/Polish optimal plans for extended nonnegative lower-semicontinuous costs in milestone 9, Banach displacement geodesics in milestone 10, and compatible Hilbert anchored geometry in milestone 11. Milestone 20 constructs actual countable joint laws retaining every original adjacent probability coupling. Milestone 21 constructs actual summable-jump limit laws with original tail estimates and proves W1 completeness using coupled fast Cauchy subsequences. Milestone 22 proves quadratic mean tail estimates and W2 completeness from the same original countable joint laws. Prove reverse weak-plus-moment convergence criteria and general geodesic-state extensions. |
 | Wasserstein barycenters | 23.10 | Milestone 19 constructs actual finite-family compact-state barycenters over the original measure domain and exact W2 metric. Extend existence to broader noncompact states, and prove uniqueness, structural optimality, stability and approximation results under discharged hypotheses. |
 | General measure optimization and JKO | 23.09–23.16 | The original JKO objective is identified with the constructed W2 metric in milestone 8; weak potential-energy semicontinuity and fixed-marginal compactness are proved in milestone 9, convex potential displacement inequalities in milestone 10, and finite-potential domain closure and original-step discrete EVIs on actual anchored W2 in milestone 11, constructed unique original-potential JKO minimizers in milestone 12, actual extended-potential minimizers without growth or input-energy bounds in milestone 13, compact-state minimizers for arbitrary weakly lower-semicontinuous nonnegative extended functionals in milestone 14, and noncompact-state minimizers from weakly compact finite energy sublevels in milestone 15. Establish actual entropy/interaction hypotheses, signed and broader penalty-based coercivity cases, then apply the proved W2 completeness to broader Wasserstein minimizers and continuum limits with discharged energy and slope hypotheses. |

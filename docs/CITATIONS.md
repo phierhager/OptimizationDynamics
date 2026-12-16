@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 685 literature results, 2 tagged-original candidates, 543 folklore facts.
+Summary: 685 literature results, 2 tagged-original candidates, 576 folklore facts.
 
 ## Results from the literature
 
@@ -1027,6 +1027,39 @@ Novelty and theorem authorship require separate review in the [result registry](
 | `OptimizationDynamics.SubjectiveBayesianGame.isBayesNashEquilibrium_of_tendsto` | **Limits of approximate Bayes–Nash equilibria are Bayes–Nash equilibria.** Let `σ n` be an `ε n`-Bayes–Nash equilibrium of `G n` with `ε n → 0` along a nontrivial filter. If, at every type and action, the interim losses of `G n` along `σ n` converge to those of `G` along `σ` (both for the equilibrium action and for every deviation), and `σ` is measurable with integrable interim losses, then `σ` is a Bayes–Nash equilibrium of `G`. |
 | `OptimizationDynamics.SubjectiveBayesianGame.isNashEquilibrium_exAnteGame_iff` | **Ex-ante equilibrium is interim best response on the support.** For nonnegative weights, a profile is a Nash equilibrium of the ex-ante game if and only if every type of positive weight plays a best response against the other players' strategies. |
 | `OptimizationDynamics.SubjectiveBayesianGame.upperHemicontinuous_bayesNashCorrespondence` | **Upper hemicontinuity of Bayes–Nash equilibria, finitely many signals.** Consider a family `G x` of Bayesian games with subjective beliefs, finitely many players and signals and compact action spaces, whose losses are continuous in the parameter and the action profile and whose belief weights are continuous in the parameter. Then the Bayes–Nash equilibrium correspondence is upper hemicontinuous (strategies carry the topology of pointwise convergence). |
+| `OptimizationDynamics.Transport.Gaussian.convex_potential` | Nonnegative original affine slope makes the actual quadratic potential convex on the entire real line. |
+| `OptimizationDynamics.Transport.Gaussian.cost_lower_bound` | The original Gaussian quadratic-cost value bounds every original native competing coupling, with no finite-cost assumption supplied. |
+| `OptimizationDynamics.Transport.Gaussian.eq_graph_of_ae` | An original coupling supported almost everywhere on the actual affine graph equals the original native source push-forward graph law. |
+| `OptimizationDynamics.Transport.Gaussian.existsUnique_optimal_plan` | The given native Gaussian endpoints construct a unique original native quadratic-optimal coupling. The target may have zero variance. |
+| `OptimizationDynamics.Transport.Gaussian.exists_brenier` | Original given real Gaussian endpoints construct a native absolutely continuous source, continuous convex-gradient transport, actual target push-forward, original Monge and Kantorovich attainment, and full optimal-coupling uniqueness. No map, potential, target-map identity or optimizer is supplied. |
+| `OptimizationDynamics.Transport.Gaussian.gaussian_affine_map` | Original means and standard deviations derive the actual affine push-forward from the given native source Gaussian to the given native target. Zero target variance is allowed. |
+| `OptimizationDynamics.Transport.Gaussian.gaussian_graph_coupling` | The actual native affine graph law couples the two originally given Gaussian probabilities. No transport plan is supplied. |
+| `OptimizationDynamics.Transport.Gaussian.gaussian_integral_sq` | The actual native Gaussian second moment is derived from its original mean and standard deviation. |
+| `OptimizationDynamics.Transport.Gaussian.gaussian_secondMoment` | The actual second moment of every native real Gaussian follows from its native mean and variance, including zero variance. |
+| `OptimizationDynamics.Transport.Gaussian.gaussian_source_ac` | Nonzero original source standard deviation derives native absolute continuity with respect to Lebesgue measure. |
+| `OptimizationDynamics.Transport.Gaussian.graph_cost` | The actual original native affine graph law attains the classical Gaussian quadratic-cost value, including a zero-variance target. |
+| `OptimizationDynamics.Transport.Gaussian.hasDerivAt_potential` | The actual quadratic potential has the original affine function as its native scalar derivative. |
+| `OptimizationDynamics.Transport.Gaussian.hasGradientAt_potential` | The actual quadratic potential has the original affine transport as its native real Hilbert gradient. |
+| `OptimizationDynamics.Transport.Gaussian.integrable_cost` | Every original native coupling of the given Gaussian endpoints has an integrable actual quadratic displacement cost. |
+| `OptimizationDynamics.Transport.Gaussian.integrable_defect` | Every original native Gaussian coupling has an integrable squared affine-graph defect, derived from its original coordinate moments. |
+| `OptimizationDynamics.Transport.Gaussian.integral_affine_sq` | The actual squared affine observable integral is computed from the original native Gaussian parameters, allowing either sign of the slope. |
+| `OptimizationDynamics.Transport.Gaussian.integral_fst` | Actual integration of an original first-coordinate observable agrees with integration against the given native source marginal. |
+| `OptimizationDynamics.Transport.Gaussian.integral_gap` | Every original native coupling of nondegenerate given Gaussians satisfies the exact actual quadratic-cost gap identity. The defect is integrated against that same original coupling; no optimality or gap certificate is supplied. |
+| `OptimizationDynamics.Transport.Gaussian.integral_leftPotential` | Original native source moments compute the actual left dual-potential integral for every original coupling. |
+| `OptimizationDynamics.Transport.Gaussian.integral_rightPotential` | Original native target moments compute the actual right dual-potential integral for every original coupling. |
+| `OptimizationDynamics.Transport.Gaussian.integral_snd` | Actual integration of an original second-coordinate observable agrees with integration against the given native target marginal. |
+| `OptimizationDynamics.Transport.Gaussian.lintegral_cost` | For every original Gaussian coupling, the original extended quadratic cost equals the finite actual nonnegative real integral. Integrability is derived. |
+| `OptimizationDynamics.Transport.Gaussian.map_affine` | Native Gaussian affine mapping is derived for arbitrary original real slope and intercept, including negative and zero slopes. |
+| `OptimizationDynamics.Transport.Gaussian.measurable_affine` | The original affine transport function is measurable. |
+| `OptimizationDynamics.Transport.Gaussian.memLp_coordinates` | Every original native coupling of the given Gaussian laws has square-integrable original coordinates. All moment hypotheses are derived. |
+| `OptimizationDynamics.Transport.Gaussian.optimal_ae_graph` | Equality in the original Gaussian transport bound forces the same original coupling onto the actual affine graph almost everywhere. |
+| `OptimizationDynamics.Transport.Gaussian.optimal_map_unique_ae` | Every original measurable map with the given Gaussian target and original optimal quadratic cost agrees almost everywhere with the constructed convex gradient. |
+| `OptimizationDynamics.Transport.Gaussian.optimal_plan_iff` | A given original native Gaussian coupling attains the original quadratic transport infimum exactly when it is the constructed affine graph law. |
+| `OptimizationDynamics.Transport.Gaussian.optimal_plan_unique` | Every original native coupling attaining the Gaussian quadratic-cost value equals the constructed full native graph law. |
+| `OptimizationDynamics.Transport.Gaussian.pointwise_dual_bound` | Positive affine slope makes the original dual potentials pointwise feasible for the original quadratic transport cost. |
+| `OptimizationDynamics.Transport.Gaussian.pointwise_gap` | The original squared transport displacement is the signed dual-potential sum plus the exact squared affine-graph defect. |
+| `OptimizationDynamics.Transport.Gaussian.wassersteinTwoCost_gaussian` | The original native quadratic Wasserstein infimum over every original coupling is exactly the classical value computed from the given Gaussian parameters. |
+| `OptimizationDynamics.Transport.Gaussian.zero_target_ae` | Every original native coupling to a zero-variance Gaussian is concentrated at the actual target value in its second coordinate. |
 | `OptimizationDynamics.Transport.IsCoupling.gluedCoupling` | The endpoint marginal is an actual coupling of the endpoint weights. |
 | `OptimizationDynamics.Transport.Scaling.actual_row_column_error` | A proved common positive weight controls both actual alternating plan errors through the original initial ratio spread and floor. |
 | `OptimizationDynamics.Transport.Scaling.entropicCoupling_positive_potentials` | Original positive equal-mass marginals and positive regularization derive positivity and additive log potentials of the existing constructed entropic minimizer. |

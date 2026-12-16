@@ -234,3 +234,171 @@ info: @OptimizationDynamics.MeanFieldPopulation.exists_approx_nash_family : ∀ 
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.MeanFieldPopulation.exists_approx_nash_family
+
+/--
+info: OptimizationDynamics.Transport.Gaussian.affine : ℝ → ℝ → ℝ → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Gaussian.affine
+
+/--
+info: OptimizationDynamics.Transport.Gaussian.leftPotential : ℝ → ℝ → ℝ → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Gaussian.leftPotential
+
+/--
+info: OptimizationDynamics.Transport.Gaussian.rightPotential : ℝ → ℝ → ℝ → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Gaussian.rightPotential
+
+/--
+info: OptimizationDynamics.Transport.Gaussian.convexPotential : ℝ → ℝ → ℝ → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Gaussian.convexPotential
+
+/--
+info: OptimizationDynamics.Transport.Gaussian.gaussian_affine_map : ∀ (m₁ m₂ : ℝ) (s t : NNReal),
+  s ≠ 0 →
+    MeasureTheory.Measure.map (OptimizationDynamics.Transport.Gaussian.affine (↑t / ↑s) (m₂ - ↑t / ↑s * m₁))
+        (ProbabilityTheory.gaussianReal m₁ (s ^ 2)) =
+      ProbabilityTheory.gaussianReal m₂ (t ^ 2)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Gaussian.gaussian_affine_map
+
+/--
+info: OptimizationDynamics.Transport.Gaussian.gaussian_source_ac : ∀ (m : ℝ) (s : NNReal),
+  s ≠ 0 → (ProbabilityTheory.gaussianReal m (s ^ 2)).AbsolutelyContinuous MeasureTheory.volume
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Gaussian.gaussian_source_ac
+
+/--
+info: OptimizationDynamics.Transport.Gaussian.gaussian_graph_coupling : ∀ (m₁ m₂ : ℝ) (s t : NNReal),
+  s ≠ 0 →
+    ProbabilityTheory.IsCoupling
+      (MeasureTheory.Measure.map
+        (fun x ↦ (x, OptimizationDynamics.Transport.Gaussian.affine (↑t / ↑s) (m₂ - ↑t / ↑s * m₁) x))
+        (ProbabilityTheory.gaussianReal m₁ (s ^ 2)))
+      (ProbabilityTheory.gaussianReal m₁ (s ^ 2)) (ProbabilityTheory.gaussianReal m₂ (t ^ 2))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Gaussian.gaussian_graph_coupling
+
+/--
+info: @OptimizationDynamics.Transport.Gaussian.pointwise_gap : ∀ {r : ℝ},
+  r ≠ 0 →
+    ∀ (b x y : ℝ),
+      (x - y) ^ 2 =
+        OptimizationDynamics.Transport.Gaussian.leftPotential r b x +
+            OptimizationDynamics.Transport.Gaussian.rightPotential r b y +
+          1 / r * (y - OptimizationDynamics.Transport.Gaussian.affine r b x) ^ 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Gaussian.pointwise_gap
+
+/--
+info: @OptimizationDynamics.Transport.Gaussian.pointwise_dual_bound : ∀ {r : ℝ},
+  0 < r →
+    ∀ (b x y : ℝ),
+      OptimizationDynamics.Transport.Gaussian.leftPotential r b x +
+          OptimizationDynamics.Transport.Gaussian.rightPotential r b y ≤
+        (x - y) ^ 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Gaussian.pointwise_dual_bound
+
+/--
+info: OptimizationDynamics.Transport.Gaussian.hasDerivAt_potential : ∀ (r b x : ℝ),
+  HasDerivAt (OptimizationDynamics.Transport.Gaussian.convexPotential r b)
+    (OptimizationDynamics.Transport.Gaussian.affine r b x) x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Gaussian.hasDerivAt_potential
+
+/--
+info: OptimizationDynamics.Transport.Gaussian.hasGradientAt_potential : ∀ (r b x : ℝ),
+  HasGradientAt (OptimizationDynamics.Transport.Gaussian.convexPotential r b)
+    (OptimizationDynamics.Transport.Gaussian.affine r b x) x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Gaussian.hasGradientAt_potential
+
+/--
+info: @OptimizationDynamics.Transport.Gaussian.convex_potential : ∀ {r : ℝ},
+  0 ≤ r → ∀ (b : ℝ), ConvexOn ℝ Set.univ (OptimizationDynamics.Transport.Gaussian.convexPotential r b)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Gaussian.convex_potential
+
+/--
+info: OptimizationDynamics.Transport.Gaussian.gaussian_integral_sq : ∀ (m : ℝ) (s : NNReal),
+  ∫ (x : ℝ), x ^ 2 ∂ProbabilityTheory.gaussianReal m (s ^ 2) = m ^ 2 + ↑s ^ 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Gaussian.gaussian_integral_sq
+
+/--
+info: @OptimizationDynamics.Transport.Gaussian.memLp_coordinates : ∀ {m₁ m₂ : ℝ} {s t : NNReal}
+  {π : MeasureTheory.Measure (ℝ × ℝ)},
+  ProbabilityTheory.IsCoupling π (ProbabilityTheory.gaussianReal m₁ (s ^ 2))
+      (ProbabilityTheory.gaussianReal m₂ (t ^ 2)) →
+    MeasureTheory.MemLp Prod.fst 2 π ∧ MeasureTheory.MemLp Prod.snd 2 π
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Gaussian.memLp_coordinates
+
+/--
+info: @OptimizationDynamics.Transport.Gaussian.integral_fst : ∀ {m₁ m₂ : ℝ} {s t : NNReal}
+  {π : MeasureTheory.Measure (ℝ × ℝ)},
+  ProbabilityTheory.IsCoupling π (ProbabilityTheory.gaussianReal m₁ (s ^ 2))
+      (ProbabilityTheory.gaussianReal m₂ (t ^ 2)) →
+    ∀ (f : ℝ → ℝ), Measurable f → ∫ (p : ℝ × ℝ), f p.1 ∂π = ∫ (x : ℝ), f x ∂ProbabilityTheory.gaussianReal m₁ (s ^ 2)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Gaussian.integral_fst
+
+/--
+info: @OptimizationDynamics.Transport.Gaussian.integral_snd : ∀ {m₁ m₂ : ℝ} {s t : NNReal}
+  {π : MeasureTheory.Measure (ℝ × ℝ)},
+  ProbabilityTheory.IsCoupling π (ProbabilityTheory.gaussianReal m₁ (s ^ 2))
+      (ProbabilityTheory.gaussianReal m₂ (t ^ 2)) →
+    ∀ (f : ℝ → ℝ), Measurable f → ∫ (p : ℝ × ℝ), f p.2 ∂π = ∫ (y : ℝ), f y ∂ProbabilityTheory.gaussianReal m₂ (t ^ 2)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Gaussian.integral_snd
+
+/--
+info: @OptimizationDynamics.Transport.Gaussian.integrable_cost : ∀ {m₁ m₂ : ℝ} {s t : NNReal}
+  {π : MeasureTheory.Measure (ℝ × ℝ)},
+  ProbabilityTheory.IsCoupling π (ProbabilityTheory.gaussianReal m₁ (s ^ 2))
+      (ProbabilityTheory.gaussianReal m₂ (t ^ 2)) →
+    MeasureTheory.Integrable (fun p ↦ (p.1 - p.2) ^ 2) π
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Gaussian.integrable_cost
+
+/--
+info: @OptimizationDynamics.Transport.Gaussian.integrable_defect : ∀ {m₁ m₂ : ℝ} {s t : NNReal}
+  {π : MeasureTheory.Measure (ℝ × ℝ)},
+  ProbabilityTheory.IsCoupling π (ProbabilityTheory.gaussianReal m₁ (s ^ 2))
+      (ProbabilityTheory.gaussianReal m₂ (t ^ 2)) →
+    ∀ (r b : ℝ), MeasureTheory.Integrable (fun p ↦ (p.2 - OptimizationDynamics.Transport.Gaussian.affine r b p.1) ^ 2) π
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Gaussian.integrable_defect
+
+/--
+info: @OptimizationDynamics.Transport.Gaussian.integral_leftPotential : ∀ {m₁ m₂ : ℝ} {s t : NNReal}
+  {π : MeasureTheory.Measure (ℝ × ℝ)},
+  ProbabilityTheory.IsCoupling π (ProbabilityTheory.gaussianReal m₁ (s ^ 2))
+      (ProbabilityTheory.gaussianReal m₂ (t ^ 2)) →
+    ∀ (r b : ℝ),
+      ∫ (p : ℝ × ℝ), OptimizationDynamics.Transport.Gaussian.leftPotential r b p.1 ∂π =
+        (1 - r) * (m₁ ^ 2 + ↑s ^ 2) - 2 * b * m₁
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Gaussian.integral_leftPotential

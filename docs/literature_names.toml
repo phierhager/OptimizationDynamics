@@ -2,6 +2,12 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+# Original native Gaussian Brenier transport
+"OptimizationDynamics.Transport.Gaussian.integral_gap" = "Exact original native Gaussian coupling quadratic-cost gap"
+"OptimizationDynamics.Transport.Gaussian.wassersteinTwoCost_gaussian" = "Original native Gaussian quadratic Wasserstein infimum"
+"OptimizationDynamics.Transport.Gaussian.existsUnique_optimal_plan" = "Constructed unique original native Gaussian optimal coupling"
+"OptimizationDynamics.Transport.Gaussian.exists_brenier" = "Constructed native real Gaussian Brenier map and convex gradient"
+
 # Native empirical mean-field approximation and original finite-player Nash errors
 "OptimizationDynamics.MeanFieldPopulation.empirical_mean_sq_error" = "Exact original native empirical observable mean squared error"
 "OptimizationDynamics.MeanFieldPopulation.empirical_deviation_tendsto_zero" = "Actual native finite-population observable deviation probabilities vanish"

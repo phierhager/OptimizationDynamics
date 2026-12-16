@@ -73,6 +73,7 @@ public import OptimizationDynamics.Convergence.PDHG.Linear
 public import OptimizationDynamics.Convergence.Popov.Projected
 public import OptimizationDynamics.Convergence.ProjectedGradient
 public import OptimizationDynamics.Convergence.ProximalGradient.AcceleratedStrong
+public import OptimizationDynamics.Convergence.ProximalGradient.Backtracking
 public import OptimizationDynamics.Convergence.ProximalGradient.Basic
 public import OptimizationDynamics.Convergence.ProximalGradient.FISTA
 public import OptimizationDynamics.Convergence.ProximalGradient.Strong
@@ -176,6 +177,7 @@ public import OptimizationDynamics.Dynamics.ProjectedGradient
 public import OptimizationDynamics.Dynamics.ProjectedPopov
 public import OptimizationDynamics.Dynamics.ProximalPoint
 public import OptimizationDynamics.Dynamics.Splitting.ADMM
+public import OptimizationDynamics.Dynamics.Splitting.Backtracking
 public import OptimizationDynamics.Dynamics.Splitting.Basic
 public import OptimizationDynamics.Dynamics.Splitting.DavisYin
 public import OptimizationDynamics.Dynamics.Splitting.DouglasRachford
@@ -401,6 +403,7 @@ public import OptimizationDynamics.Prox.FenchelConjugate
 public import OptimizationDynamics.Prox.FenchelRockafellar
 public import OptimizationDynamics.Prox.FrechetConvex
 public import OptimizationDynamics.Prox.MoreauEnvelope
+public import OptimizationDynamics.Prox.Nonconvex
 public import OptimizationDynamics.Prox.PotentialUniqueness
 public import OptimizationDynamics.Prox.Projection
 public import OptimizationDynamics.Prox.SmoothPerturbation

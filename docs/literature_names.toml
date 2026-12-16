@@ -2,6 +2,13 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.Prox.nonempty_proximalPoints_toReal_of_lowerSemicontinuous" = "Constructed nonconvex proximal minimizers on proper normed groups with nonclosed effective domains"
+"OptimizationDynamics.Prox.innerSL_mem_frechetSubdiff_of_mem_proximalPoints" = "Actual regular subgradient residual of a nonconvex effective-domain proximal point"
+"OptimizationDynamics.Prox.apply_add_le_sub_of_mem_proximalPoints" = "Extended-real nonconvex proximal-gradient sufficient decrease from a quadratic model"
+"OptimizationDynamics.Prox.exists_mem_limitingSubdiff_add_coe_norm_le_of_mem_proximalPoints" = "Constructed composite limiting subgradient and standard new-iterate relative error"
+"OptimizationDynamics.proximalGradient_backtracking_stepsize_le_of_quadratic_upper" = "Constructed first accepted proximal trial with a positive uniform stepsize bound"
+"OptimizationDynamics.proximalGradient_backtracking_residual_le" = "Actual nonconvex proximal-gradient backtracking with uniform descent and composite relative error"
+"OptimizationDynamics.proximalGradient_backtracking_trajectory_residual_le" = "Constructed infinite proximal-gradient backtracking trajectory with actual subgradient witnesses"
 "OptimizationDynamics.kurdykaLojasiewicz_step_bound" = "Two-step KL length estimate with positive-gap derivative guards"
 "OptimizationDynamics.implicitPowerDescent_finite_termination" = "Constructed finite termination from an implicit constant-decrease recurrence"
 "OptimizationDynamics.implicitPowerDescent_geometric_bound" = "Geometric envelopes for implicit power descent with exponents up to one"

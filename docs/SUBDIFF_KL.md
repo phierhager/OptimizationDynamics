@@ -118,7 +118,11 @@ read Apache-2.0 PaperLib sources at exact revision
 [the compatibility audit](UPSTREAM_COMPATIBILITY.md). These modules reuse one shared
 subdifferential and desingularizer interface on unchanged Lean/mathlib v4.34.1. The
 metric-slope/Ekeland dependency graph, automatic semialgebraic KL theorems, and
-proximal/alternating algorithm specializations remain separate work. The independent
+convergence specializations for proximal/alternating algorithms remain separate work.
+[Constructed nonconvex proximal backtracking](NONCONVEX_PROX.md) now supplies actual infinite
+trajectories, uniform decrease, and composite limiting subgradients with standard relative
+error. Applying the KL convergence theorems still requires compact attraction and the
+appropriate energy-limit properties. The independent
 inverse-power argument and rate witnesses were additionally selected from the fully read
 discrete KL source at the same exact revision; its foreign optimization and rate predicates
 are omitted, and the standard new-iterate convention is retained.

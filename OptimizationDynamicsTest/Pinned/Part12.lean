@@ -556,3 +556,16 @@ info: @OptimizationDynamics.kurdykaLojasiewicz_step_bound : ∀ {X : Type u_1} [
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.kurdykaLojasiewicz_step_bound
+
+/--
+info: @OptimizationDynamics.Prox.nonempty_proximalPoints_toReal_of_lowerSemicontinuous : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [ProperSpace E] {g : E → EReal} {γ : ℝ},
+  0 < γ →
+    (∀ (z : E), g z ≠ ⊥) →
+      (∃ z, g z ≠ ⊤) →
+        LowerSemicontinuous g →
+          (∃ m, ∀ (z : E), ↑m ≤ g z) →
+            ∀ (x : E), (OptimizationDynamics.proximalPoints γ (fun z ↦ (g z).toReal) {z | g z ≠ ⊤} x).Nonempty
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Prox.nonempty_proximalPoints_toReal_of_lowerSemicontinuous

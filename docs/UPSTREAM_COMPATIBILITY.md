@@ -571,3 +571,32 @@ local power inequality used for rates. No supplied limit is relabeled as an exis
 Actual norm, quadratic, and quartic gradient witnesses, an infinite positive-gap quartic
 path, and rejection of every geometric envelope test the resulting interfaces. No metric
 slope, alternate subdifferential, new toolchain, or external dependency is introduced.
+
+
+## Constructed nonconvex proximal minimizers and backtracking
+
+The [proximal-alternating foundation](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Optimization/Nonconvex/ProximalAlternating/Basic.lean)
+was read in full (757 lines; blob `517157bc0077edcc8b473d39470a22775b55211d`) at the same
+exact Apache-2.0 revision before adapting its proximal optimality, compact minimizer, and
+small-step Armijo arguments. Source notices and modification notes are retained in the
+proximal foundation. The foreign `TauCeti.Analysis.GradientFlow.MoreauYosida.Basic` dependency was not audited or
+imported. The port uses the existing `Prox.proximalPoints`, shared regular and norm-limiting
+subdifferentials, mathlib lower-semicontinuity and compact-minimum APIs, and the existing
+smooth descent lemma. No parallel proximal or subgradient definition is introduced.
+
+Existence is proved on proper normed groups with an extended-real proper lower-semicontinuous
+real-bounded-below objective; the effective domain need not be closed. Regular optimality,
+extended-real sufficient decrease, and actual composite subgradient residuals hold on any
+real inner product space without completeness or convexity. Every real conversion is guarded
+by finite values; an infinite initial nonsmooth value is retained.
+
+On proper real inner product spaces the accepted-step theorem constructs every proximal trial
+and uses `Nat.find` for the first accepted trial. Its uniform positive stepsize estimate covers
+a zero Lipschitz constant without division by zero. Actual smooth derivatives and a globally
+Lipschitz gradient give uniform descent and relative error, and iteration constructs an actual
+infinite path with accepted indices and subgradient witnesses. Neither trial points nor a
+trajectory are hypotheses. Regression proofs cover nonunique fibers, a stationary point
+outside its proximal fiber, a nonclosed barrier domain with an infinite initial value, forced
+backtracking reductions, and empty fibers without parameter positivity or a real lower bound.
+This is the one-block proximal-gradient construction; two-block alternating minimization and
+its convergence remain separate work. Lean, mathlib, and dependency pins are unchanged.

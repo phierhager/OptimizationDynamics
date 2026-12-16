@@ -20,7 +20,8 @@ and nonsmooth mean values, and regular and norm-limiting subgradient and normal 
 with contingent/Clarke tangent calculus, guarded dual Clarke normals, exact-penalty constrained stationarity,
 and bridges to the existing convex objects, compact uniformization of local norm-limiting KL
 inequalities, and finite length with constructed critical limits and exponent-dependent objective
-and distance rates for descent trajectories. It does
+and distance rates for descent trajectories, and constructed nonconvex proximal minimizers
+and actual infinite proximal-gradient backtracking paths with uniform descent and relative error. It does
 **not** complete the full P0/P1/P2 program.
 
 **Checked** identifies an implemented interface or reused upstream fact at the exact scope
@@ -28,7 +29,7 @@ stated in its evidence. **Partial** identifies a restricted theorem, interface-o
 or a remaining generalization. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 17 Checked, 113 Partial, 505 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 18 Checked, 113 Partial, 504 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -162,7 +163,7 @@ its existing local and upstream coverage and select a precise full or restricted
 | 5.13 | Method of multipliers. | Unassessed | — |
 | 5.14 | Full ADMM convergence theory. | Unassessed | — |
 | 5.15 | Adaptive proximal methods. | Unassessed | — |
-| 5.16 | Backtracking line search. | Unassessed | — |
+| 5.16 | Backtracking line search. | Checked | [Nonconvex proximal guide](NONCONVEX_PROX.md): Proper lower-semicontinuous real-bounded-below nonsmooth terms on proper real inner product spaces have constructed proximal trial points. A quadratic upper model gives a first accepted geometric-grid Armijo trial and a positive uniform stepsize bound, including zero model constant. Actual globally Lipschitz gradients give uniform sufficient decrease, constructed composite limiting-subgradient relative error at each new iterate, and an actual infinite trajectory from any initial point, even one of infinite energy. No trial selector or trajectory is supplied. The proximal minimizers may be nonunique; two-block alternating methods are separate entries. |
 | 5.17 | Inexact proximal point methods. | Unassessed | — |
 | 5.18 | Inexact operator splitting. | Unassessed | — |
 | 5.19 | Adaptive primal–dual splitting. | Unassessed | — |

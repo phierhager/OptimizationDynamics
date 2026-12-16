@@ -7,13 +7,13 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 160 classified results.
+Summary: 163 classified results.
 
 ## Overview
 
 | Problem class | Linear-span first-order | Any first order | Gradient descent–ascent | Mirror descent | Follow the regularized leader | Multiplicative weights | Mirror-Prox | Optimistic gradient | Optimistic mirror descent | Popov | Proximal point | Proximal gradient | Accelerated proximal gradient | Projected gradient | FISTA | Picard | Value iteration | Q value iteration | Policy evaluation | Policy iteration | Markov transition | Krasnosel'skiĭ–Mann | Forward–backward | Forward–backward–forward | Douglas–Rachford | Davis–Yin | Chambolle–Pock | Robbins–Monro | Halpern | Fictitious play | Better response | Bandit | Smooth best response | Mirror flow | Gradient flow | Transport damping flow | Monotone finite difference | Accelerated gradient flow | Accelerated gradient | Gradient descent | Subgradient | Feedback iteration | Sufficient decrease | Langevin | Newton | Consensus |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| General |  |  |  | Regret |  | Regret | Regret |  | Regret |  |  |  |  |  |  | Last iterate |  |  |  |  |  | Last iterate |  |  |  |  |  | Flow tracking | Last iterate |  |  | Regret |  |  |  |  | Flow tracking |  |  |  |  | Last iterate |  |  | Last iterate | Last iterate |
+| General |  |  |  | Regret |  | Regret | Regret |  | Regret |  |  | Last iterate |  |  |  | Last iterate |  |  |  |  |  | Last iterate |  |  |  |  |  | Flow tracking | Last iterate |  |  | Regret |  |  |  |  | Flow tracking |  |  |  |  | Last iterate |  |  | Last iterate | Last iterate |
 | Discounted mdp |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate | Last iterate | Last iterate | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | Discounted stochastic game |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | Finite markov chain |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | In expectation, Total variation |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -50,6 +50,9 @@ Summary: 160 classified results.
 - **mirrorProx**, regret, O(1): `OptimizationDynamics.mirrorProx_weighted_regret_le` ([cohen2021], Proposition 1 (arXiv v2))
 - **optimisticMirrorDescent**, regret, initial divergence plus the sum of squared dual prediction errors: `OptimizationDynamics.optimisticMirrorDescentOn_prediction_regret_bound` ([rakhlin2013], Lemma 2, optimistic mirror descent)
 - **optimisticMirrorDescent**, regret, controlled by squared first-order variation of the loss sequence: `OptimizationDynamics.optimisticMirrorDescent_variation_regret_bound` ([rakhlin2013], Lemma 2, previous loss as a predictable process)
+- **proximalGradient**, lastIterate, Constructed accepted step with uniform descent and relative error: `OptimizationDynamics.proximalGradient_backtracking_residual_le` ([paperlib2026q])
+- **proximalGradient**, lastIterate, Finite backtracking and positive uniform stepsize bound: `OptimizationDynamics.proximalGradient_backtracking_stepsize_le_of_quadratic_upper` ([paperlib2026q])
+- **proximalGradient**, lastIterate, Constructed trajectory with uniform descent and relative error: `OptimizationDynamics.proximalGradient_backtracking_trajectory_residual_le` ([paperlib2026q])
 - **picard**, lastIterate, weak convergence with summable additive errors and vanishing residual: `OptimizationDynamics.IsAveraged.inexact_weak_convergence` ([combettes2004], Perturbed iterations of averaged operators)
 - **picard**, lastIterate: `OptimizationDynamics.IsAveraged.iterate_weak_convergence` ([bauschke2017], Krasnosel'skiĭ–Mann iteration)
 - **krasnoselskiiMann**, lastIterate: `OptimizationDynamics.krasnoselskiiMann_weak_convergence` ([bauschke2017], Krasnosel'skiĭ–Mann iteration)

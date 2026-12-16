@@ -454,16 +454,16 @@ def publish_intent(root: Path, intent_hash: str, client: ZenodoClient) -> Json:
     intent = next(
         intent for intent in load_intents(root)["intents"] if digest(intent) == intent_hash
     )
-    record, rev = result_revision(catalogue, intent["result_id"], intent["version"])
-    if not publication_authorized(rev, reviews, policy, record["id"], intent_hash):
-        raise ValueError(
-            "Explicit human approval of this exact reserved DOI and archive is required"
-        )
     existing = next(
         (p for p in publications["publications"] if p.get("intent_sha256") == intent_hash), None
     )
     if existing:
         return cast(Json, existing)
+    record, rev = result_revision(catalogue, intent["result_id"], intent["version"])
+    if not publication_authorized(rev, reviews, policy, record["id"], intent_hash):
+        raise ValueError(
+            "Explicit human approval of this exact reserved DOI and archive is required"
+        )
     if (
         intent.get("publisher") != client.publisher
         or (client.account_id is not None and intent.get("zenodo_owner_id") != client.account_id)

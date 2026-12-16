@@ -53,11 +53,12 @@ def publication_plan(root: Path) -> Json:
     published = {p.get("intent_sha256") for p in publications["publications"]}
     publishers = set()
     for intent in load_intents(root)["intents"]:
+        record = next(r for r in catalogue["results"] if r["id"] == intent["result_id"])
+        if digest(intent) in published or record["lifecycle"] == "withdrawn":
+            continue
         _, rev = result_revision(catalogue, intent["result_id"], intent["version"])
-        if (
-            digest(intent) not in published
-            and publisher_approved(reviews, intent)
-            and publication_authorized(rev, reviews, policy, intent["result_id"], digest(intent))
+        if publisher_approved(reviews, intent) and publication_authorized(
+            rev, reviews, policy, intent["result_id"], digest(intent)
         ):
             publishers.add(intent["publisher"])
     return {"include": [{"publisher": account} for account in sorted(publishers)]}
@@ -198,12 +199,15 @@ def reconcile(
     failed = False
     for intent in load_intents(root)["intents"]:
         key = digest(intent)
-        _, rev = result_revision(catalogue, intent["result_id"], intent["version"])
+        record = next(r for r in catalogue["results"] if r["id"] == intent["result_id"])
+        rev = record["revisions"][intent["version"] - 1]
         state = "awaiting_approval"
         approved = publication_authorized(rev, reviews, policy, intent["result_id"], key)
         existing = any(p.get("intent_sha256") == key for p in publications["publications"])
         if existing:
             state = "published_archive_verified"
+        elif record["lifecycle"] == "withdrawn":
+            state = "withdrawn"
         elif approved:
             if not publisher_approved(reviews, intent):
                 state = "awaiting_publisher_approval"

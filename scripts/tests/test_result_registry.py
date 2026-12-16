@@ -1657,3 +1657,37 @@ def test_personal_profiles_have_no_shared_workflow_token() -> None:
     assert workflow["jobs"]["publish"]["environment"] == "zenodo-${{ matrix.publisher }}"
     for path in (ROOT / ".github/workflows").glob("*.yml"):
         assert "secrets.ZENODO_ACCESS_TOKEN" not in path.read_text()
+
+
+@pytest.mark.parametrize("already_published", [False, True])
+def test_withdrawal_preserves_archived_citations_without_publishing_candidates(
+    candidate: Candidate, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, already_published: bool
+) -> None:
+    root = candidate[0]
+    release, record, _, reviews, _, client = prepared_attested_release(
+        candidate, tmp_path, monkeypatch
+    )
+    intent = zenodo_api.stage_release(root, release, record["id"], client)
+    authorize_intent(root, intent, reviews)
+    if already_published:
+        publication = zenodo_api.publish_intent(root, digest(intent), client)
+    catalogue = load(root, "catalogue")
+    catalogue["results"][0].update(lifecycle="withdrawn", withdrawal_reason="Fixture withdrawal")
+    write_json(root / "registry/catalogue.json", catalogue)
+    monkeypatch.setattr(pipeline, "verify_remote_reviews", lambda *args: [])
+    assert pipeline.publication_plan(root) == {"include": []}
+    calls = len(client.calls)
+    status = pipeline.reconcile(
+        root,
+        client=client,
+        output=tmp_path / "withdrawn-catalogue",
+        status_path=tmp_path / "withdrawn-status.json",
+    )
+    expected = "published_archive_verified" if already_published else "withdrawn"
+    assert status["results"][0]["state"] == expected
+    assert len(client.calls) == calls
+    if already_published:
+        assert zenodo_api.publish_intent(root, digest(intent), client) == publication
+        page = tmp_path / "withdrawn-catalogue" / record["id"] / "v1.html"
+        assert publication["doi"] in page.read_text()
+        assert "Fixture withdrawal" in page.read_text()

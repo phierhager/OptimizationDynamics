@@ -602,6 +602,181 @@
       ]
     },
     {
+      "id": "ODR-0081c6bc6c7e50fc940e62150b1cb88e",
+      "introduced": {
+        "commit": "1f72e347d777cbca14c69e1ceef9a4c907c0e921",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Convergence/MarkovChain/CentralLimit.lean",
+        "declaration_token": "markovChain_poisson_central_limit",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.markovChain_poisson_central_limit",
+      "bindings": [
+        "OptimizationDynamics.markovChain_poisson_central_limit"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Actual sampled Gaussian limit from an original Poisson bias and native row variance",
+          "statement": "A bounded original Poisson solution with constant native original row\nvariance gives a Gaussian limit of the actual original sampled centered sums,\nfrom every initial probability. ",
+          "assumptions": [
+            "Parameter S: Type u_1",
+            "Instance inst._@.OptimizationDynamics.Convergence.MarkovChain.CentralLimit.2463215311._hygCtx._hyg.3: MeasurableSpace S",
+            "Hypothesis inst._@.OptimizationDynamics.Convergence.MarkovChain.CentralLimit.2463215311._hygCtx._hyg.6: StandardBorelSpace S",
+            "Hypothesis inst._@.OptimizationDynamics.Convergence.MarkovChain.CentralLimit.2463215311._hygCtx._hyg.9: Nonempty S",
+            "Parameter K: ProbabilityTheory.Kernel S S",
+            "Hypothesis inst._@.OptimizationDynamics.Convergence.MarkovChain.CentralLimit.2463215311._hygCtx._hyg.15: ProbabilityTheory.IsMarkovKernel K",
+            "Parameter μ: MeasureTheory.Measure S",
+            "Hypothesis inst._@.OptimizationDynamics.Convergence.MarkovChain.CentralLimit.2463215311._hygCtx._hyg.20: MeasureTheory.IsProbabilityMeasure μ",
+            "Parameter b: S → ℝ",
+            "Parameter f: S → ℝ",
+            "Hypothesis hb: MeasureTheory.StronglyMeasurable b",
+            "Parameter M: NNReal",
+            "Parameter v: NNReal",
+            "Hypothesis hM: ∀ (x : S), ‖b x‖ ≤ ↑M",
+            "Hypothesis hv: ∀ (x : S), ProbabilityTheory.variance b (K x) = ↑v",
+            "Parameter c: ℝ",
+            "Hypothesis hP: ∀ (x : S), b x - OptimizationDynamics.markovOperator K b x = f x - c"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "These are formalizations of classical bounded martingale Gaussian-limit arguments and their Poisson-equation transfer to sampled Markov chains. The averaged-variance theorem derives its characteristic compensation from the actual native predictable variance; original finite irreducibility and the sampled strong law derive the variance criterion. No new mathematical theorem, novel proof, mathematical priority or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.markovChain_poisson_central_limit; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/aa210bf923ce46237e858e7739d27b55f4ffd48d/OptimizationDynamics/Convergence/MarkovChain/CentralLimit.lean#L38"
+              }
+            ],
+            "limitations": "No external literature survey or independent human originality review is asserted. The martingale increments have a uniform almost-everywhere bound; the stronger generic theorem assumes convergence in probability of the actual averaged native predictable variance. Finite irreducibility derives this criterion for the sampled-chain corollary. General-state Poisson existence, unbounded increments, triangular arrays and general Lindeberg forms remain separate scope. Authorship is not inferred from Git, copyright or software metadata.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the quantified Lean statements, native conditional-expectation and sampled-chain definitions, proofs and non-IID regressions; no external novelty survey.",
+            "potential_contribution": "Reusable machine-checked convergence-in-distribution proofs for actual normalized samples, including periodic finite irreducible chains and zero limiting variance, with explicit hypotheses, preserved common-variance APIs and unequal-row-variance regressions. Formal verification, integration and permanent theorem identities are the assessed contributions."
+          },
+          "version": 1,
+          "formal_statement": "∀ {S : Type u_1} [inst : MeasurableSpace.{u_1} S] [@StandardBorelSpace.{u_1} S inst] [Nonempty.{u_1 + 1} S]\n  (K : @ProbabilityTheory.Kernel.{u_1, u_1} S S inst inst)\n  [inst_3 : @ProbabilityTheory.IsMarkovKernel.{u_1, u_1} S S inst inst K] (μ : @MeasureTheory.Measure.{u_1} S inst)\n  [inst_4 : @MeasureTheory.IsProbabilityMeasure.{u_1} S inst μ] {b f : S → Real},\n  @MeasureTheory.StronglyMeasurable.{u_1, 0} S Real\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n      inst b →\n    ∀ (M v : NNReal),\n      (∀ (x : S), @LE.le.{0} Real Real.instLE (@Norm.norm.{0} Real Real.norm (b x)) ↑M) →\n        (∀ (x : S),\n            @Eq.{1} Real\n              (@ProbabilityTheory.variance.{u_1} S inst b\n                (@DFunLike.coe.{u_1 + 1, u_1 + 1, u_1 + 1} (@ProbabilityTheory.Kernel.{u_1, u_1} S S inst inst) S\n                  (fun x => @MeasureTheory.Measure.{u_1} S inst)\n                  (@ProbabilityTheory.Kernel.instFunLike.{u_1, u_1} S S inst inst) K x))\n              ↑v) →\n          ∀ (c : Real),\n            (∀ (x : S),\n                @Eq.{1} Real\n                  (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (b x)\n                    (@OptimizationDynamics.markovOperator.{u_1} S inst K b x))\n                  (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (f x) c)) →\n              @MeasureTheory.TendstoInDistribution.{0, 0, 0, u_1} Nat Real Real (fun n => Nat → S)\n                (fun i => @MeasurableSpace.pi.{0, u_1} Nat (fun a => S) fun a => inst) Real.measurableSpace\n                Real.measurableSpace\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n                ⋯\n                (fun n ω =>\n                  @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                    (@Inv.inv.{0} Real Real.instInv (@Nat.cast.{0} Real Real.instNatCast n).sqrt)\n                    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                      (∑ k ∈ Finset.range n, f (ω k))\n                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                        (@Nat.cast.{0} Real Real.instNatCast n) c)))\n                (@Filter.atTop.{0} Nat Nat.instPreorder) (@id.{1} Real)\n                (fun x => @OptimizationDynamics.markovTrajectoryMeasure.{u_1} S inst K inst_3 μ) ⋯\n                (ProbabilityTheory.gaussianReal\n                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) v)\n                ⋯",
+          "statement_fingerprint": "9c98a8b0841650e6215b7be9082aad76305cea86a32c57b5f3c12eb1e12e3811",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "aa210bf923ce46237e858e7739d27b55f4ffd48d",
+            "path": "OptimizationDynamics/Convergence/MarkovChain/CentralLimit.lean",
+            "line": 38,
+            "end_line": 95,
+            "source_sha256": "846b98b63bd4fd714c2e0c91534a25a6fe54f4417e46c6f0dfe53c38a35174a4",
+            "declaration": "OptimizationDynamics.markovChain_poisson_central_limit",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "5275705fb0840b14dcb486fd6b0749c40360bf9c89a0dc8bdacecec631384dc9",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.instIsMarkovKernelForallSubtypeNatMemFinsetIicMarkovHistoryKernel",
+              "fingerprint": "976de05d35b89c23b5fbc2cf5a9dc7331751c0167b1fb40222007e095f26c968"
+            },
+            {
+              "decl": "OptimizationDynamics.instIsProbabilityMeasureForallNatMarkovTrajectoryMeasure",
+              "fingerprint": "fa4fa18cd1da3796f6dfe7c5ab1c6d46adef9d094d2e0fa3717405950a08fa31"
+            },
+            {
+              "decl": "OptimizationDynamics.markovHistoryKernel",
+              "fingerprint": "ea06e8420cbb1511f14f8eb2b8c168ac64abcde41319220b74f205cc9a3cc8a6"
+            },
+            {
+              "decl": "OptimizationDynamics.markovHistoryKernel._proof_1",
+              "fingerprint": "d712094ea0c978740bbda325c7da86c47fff8732e3622b5b60fe46ce5f980750"
+            },
+            {
+              "decl": "OptimizationDynamics.markovHistoryKernel._proof_2",
+              "fingerprint": "98fd113e54a4339cea78f03f40055778f743dbcb3e70153b9fefeab292e86892"
+            },
+            {
+              "decl": "OptimizationDynamics.markovOperator",
+              "fingerprint": "d02e91947ae304bd6982f9172179a1aadfa0273fa99b8af8d0346647f1ccf2bf"
+            },
+            {
+              "decl": "OptimizationDynamics.markovTrajectoryMeasure",
+              "fingerprint": "13c6286c4a4c07eb2fe0449ac3872df817a087f820c04552d8652590e3782507"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-011873304cf958b1944480a930a446a6",
       "introduced": {
         "commit": "4ee07a8690749fdd45332c35126cb72e2d1aa437",
@@ -49520,6 +49695,208 @@
       ]
     },
     {
+      "id": "ODR-3bd6389128785ffc956a1fc86c960d46",
+      "introduced": {
+        "commit": "5e24787ec7f140d992ef211d9e9f411a93daafc5",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Convergence/MarkovChain/VarianceCentralLimit.lean",
+        "declaration_token": "markovChain_irreducible_gaussian_limit",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.FiniteProbability.markovChain_irreducible_gaussian_limit",
+      "bindings": [
+        "OptimizationDynamics.FiniteProbability.markovChain_irreducible_gaussian_limit"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Constructed Gaussian sampled limits for every finite irreducible observable and initial law",
+          "statement": "**Gaussian sampled limits for every finite irreducible chain.**\nOriginal stochastic rows and native graph irreducibility construct the unique\ninvariant law and centered original Poisson bias for every observable. Its\nactual original native row variances determine the Gaussian variance through\ninvariant averaging, with no common-row-variance condition. The sampled strong\nlaw derives the needed martingale variance convergence from every initial law,\nincluding periodic chains and zero asymptotic variance. ",
+          "assumptions": [
+            "Parameter S: Type u_1",
+            "Instance inst._@.OptimizationDynamics.Convergence.MarkovChain.VarianceCentralLimit.296228181._hygCtx._hyg.3: Fintype S",
+            "Hypothesis inst._@.OptimizationDynamics.Convergence.MarkovChain.VarianceCentralLimit.296228181._hygCtx._hyg.6: Nonempty S",
+            "Instance inst._@.OptimizationDynamics.Convergence.MarkovChain.VarianceCentralLimit.296228181._hygCtx._hyg.9: MeasurableSpace S",
+            "Hypothesis inst._@.OptimizationDynamics.Convergence.MarkovChain.VarianceCentralLimit.296228181._hygCtx._hyg.12: MeasurableSingletonClass S",
+            "Parameter K: Matrix S S ℝ",
+            "Hypothesis hK: ∀ (s : S), K s ∈ OptimizationDynamics.simplex S",
+            "Hypothesis hI: K.IsIrreducible"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "These are formalizations of classical bounded martingale Gaussian-limit arguments and their Poisson-equation transfer to sampled Markov chains. The averaged-variance theorem derives its characteristic compensation from the actual native predictable variance; original finite irreducibility and the sampled strong law derive the variance criterion. No new mathematical theorem, novel proof, mathematical priority or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.FiniteProbability.markovChain_irreducible_gaussian_limit; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/aa210bf923ce46237e858e7739d27b55f4ffd48d/OptimizationDynamics/Convergence/MarkovChain/VarianceCentralLimit.lean#L116"
+              }
+            ],
+            "limitations": "No external literature survey or independent human originality review is asserted. The martingale increments have a uniform almost-everywhere bound; the stronger generic theorem assumes convergence in probability of the actual averaged native predictable variance. Finite irreducibility derives this criterion for the sampled-chain corollary. General-state Poisson existence, unbounded increments, triangular arrays and general Lindeberg forms remain separate scope. Authorship is not inferred from Git, copyright or software metadata.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the quantified Lean statements, native conditional-expectation and sampled-chain definitions, proofs and non-IID regressions; no external novelty survey.",
+            "potential_contribution": "Reusable machine-checked convergence-in-distribution proofs for actual normalized samples, including periodic finite irreducible chains and zero limiting variance, with explicit hypotheses, preserved common-variance APIs and unequal-row-variance regressions. Formal verification, integration and permanent theorem identities are the assessed contributions."
+          },
+          "version": 1,
+          "formal_statement": "∀ {S : Type u_1} [inst : Fintype.{u_1} S] [Nonempty.{u_1 + 1} S] [inst_2 : MeasurableSpace.{u_1} S]\n  [inst_3 : @MeasurableSingletonClass.{u_1} S inst_2] {K : Matrix.{u_1, u_1, 0} S S Real}\n  (hK :\n    ∀ (s : S),\n      @Membership.mem.{u_1, u_1} (S → Real) (Set.{u_1} (S → Real)) (@Set.instMembership.{u_1} (S → Real))\n        (@OptimizationDynamics.simplex.{u_1} S inst) (K s)),\n  @Matrix.IsIrreducible.{u_1, 0} S Real Real.instRing Real.linearOrder K →\n    ∃ π,\n      And (@OptimizationDynamics.FiniteProbability.IsInvariant.{u_1} S inst K π)\n        (And\n          (∀ (q : S → Real),\n            @OptimizationDynamics.FiniteProbability.IsInvariant.{u_1} S inst K q → @Eq.{u_1 + 1} (S → Real) q π)\n          (∀ (f : S → Real),\n            ∃ b,\n              And\n                (@Eq.{1} Real (@OptimizationDynamics.FiniteProbability.expectation.{u_1} S inst π b)\n                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))\n                (And\n                  (@Eq.{u_1 + 1} (S → Real)\n                    (@HSub.hSub.{u_1, u_1, u_1} (S → Real) (S → Real) (S → Real)\n                      (@instHSub.{u_1} (S → Real) (@Pi.instSub.{u_1, 0} S (fun a => Real) fun i => Real.instSub)) b\n                      (@OptimizationDynamics.FiniteProbability.markovOperator.{u_1} S inst K b))\n                    (@HSub.hSub.{u_1, u_1, u_1} (S → Real) (S → Real) (S → Real)\n                      (@instHSub.{u_1} (S → Real) (@Pi.instSub.{u_1, 0} S (fun a => Real) fun i => Real.instSub)) f\n                      fun x => @OptimizationDynamics.FiniteProbability.expectation.{u_1} S inst π f))\n                  (∀ (μ : @MeasureTheory.ProbabilityMeasure.{u_1} S inst_2),\n                    @MeasureTheory.TendstoInDistribution.{0, 0, 0, u_1} Nat Real Real (fun n => Nat → S)\n                      (fun i => @MeasurableSpace.pi.{0, u_1} Nat (fun a => S) fun a => inst_2) Real.measurableSpace\n                      Real.measurableSpace\n                      (@UniformSpace.toTopologicalSpace.{0} Real\n                        (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n                      ⋯\n                      (fun n ω =>\n                        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                          (@Inv.inv.{0} Real Real.instInv (@Nat.cast.{0} Real Real.instNatCast n).sqrt)\n                          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                            (∑ k ∈ Finset.range n, f (ω k))\n                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                              (@Nat.cast.{0} Real Real.instNatCast n)\n                              (@OptimizationDynamics.FiniteProbability.expectation.{u_1} S inst π f))))\n                      (@Filter.atTop.{0} Nat Nat.instPreorder) (@id.{1} Real)\n                      (fun x =>\n                        @OptimizationDynamics.markovTrajectoryMeasure.{u_1} S inst_2\n                          (@OptimizationDynamics.FiniteProbability.toKernel.{u_1, u_1} S inst inst_2 S inst_2 inst_3 ⋯ K\n                            hK)\n                          ⋯ (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} S inst_2 μ))\n                      ⋯\n                      (ProbabilityTheory.gaussianReal\n                        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))\n                        (@OptimizationDynamics.FiniteProbability.expectation.{u_1} S inst π fun s =>\n                            @ProbabilityTheory.variance.{u_1} S inst_2 b\n                              (@DFunLike.coe.{u_1 + 1, u_1 + 1, u_1 + 1}\n                                (@ProbabilityTheory.Kernel.{u_1, u_1} S S inst_2 inst_2) S\n                                (fun x => @MeasureTheory.Measure.{u_1} S inst_2)\n                                (@ProbabilityTheory.Kernel.instFunLike.{u_1, u_1} S S inst_2 inst_2)\n                                (@OptimizationDynamics.FiniteProbability.toKernel.{u_1, u_1} S inst inst_2 S inst_2\n                                  inst_3 ⋯ K hK)\n                                s)).toNNReal)\n                      ⋯))))",
+          "statement_fingerprint": "ed2aa9d3c33602f9d224bce994d5c59b962b9e674fada6cd9586162d22a4b5dd",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "aa210bf923ce46237e858e7739d27b55f4ffd48d",
+            "path": "OptimizationDynamics/Convergence/MarkovChain/VarianceCentralLimit.lean",
+            "line": 116,
+            "end_line": 161,
+            "source_sha256": "854e388b13b2a06874f816a9497de176c8c4b780bec9bc75be5fc184ea0dd457",
+            "declaration": "OptimizationDynamics.FiniteProbability.markovChain_irreducible_gaussian_limit",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "37b805325bf3c1998042e3ca40f8163e6e9ceb59cdc3f13ac07eca7cad722f47",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.FiniteProbability.IsInvariant",
+              "fingerprint": "f4fd0e9bb43d2ef37654db9220ab72833999809e4da9d54e8d9a153177305dde"
+            },
+            {
+              "decl": "OptimizationDynamics.FiniteProbability.expectation",
+              "fingerprint": "59a924477eaf19034e6a46b5360b81e6e8257269f44d8b044d8d5e3e5c3ebca9"
+            },
+            {
+              "decl": "OptimizationDynamics.FiniteProbability.markovOperator",
+              "fingerprint": "f62dfbcfa8565412fd8b98709eae5ef955608025299182f2b151bff6a20e56c9"
+            },
+            {
+              "decl": "OptimizationDynamics.FiniteProbability.matrix_toKernel_isMarkovKernel",
+              "fingerprint": "1108013c1696000f07721ed7917721e8c5149ffb2deada2cba9620f4c6bd820b"
+            },
+            {
+              "decl": "OptimizationDynamics.FiniteProbability.mix",
+              "fingerprint": "e612488ac694b608e5ecb38143f83e7e953aa15d1166f6209205d83555d09c53"
+            },
+            {
+              "decl": "OptimizationDynamics.FiniteProbability.toKernel",
+              "fingerprint": "fc65361f63e838d86a84e98d5af9397ac595b16058a6ea95e1b350483fa6b2b6"
+            },
+            {
+              "decl": "OptimizationDynamics.FiniteProbability.toKernel._proof_1",
+              "fingerprint": "a1cbea908b27396bee6a25a24759fafbabdfabb637c23011ddb5f2217319f741"
+            },
+            {
+              "decl": "OptimizationDynamics.FiniteProbability.toPMF",
+              "fingerprint": "5bf82cd35a95334c49f78c2b85f8ed662baebff7f1244f9e64f26eb3fd80df25"
+            },
+            {
+              "decl": "OptimizationDynamics.FiniteProbability.toPMF._proof_1",
+              "fingerprint": "332e8bf4922126240c2107574cb38865bae9bc1b08253672f1a6fd88cc8e55c4"
+            },
+            {
+              "decl": "OptimizationDynamics.instIsMarkovKernelForallSubtypeNatMemFinsetIicMarkovHistoryKernel",
+              "fingerprint": "976de05d35b89c23b5fbc2cf5a9dc7331751c0167b1fb40222007e095f26c968"
+            },
+            {
+              "decl": "OptimizationDynamics.instIsProbabilityMeasureForallNatMarkovTrajectoryMeasure",
+              "fingerprint": "fa4fa18cd1da3796f6dfe7c5ab1c6d46adef9d094d2e0fa3717405950a08fa31"
+            },
+            {
+              "decl": "OptimizationDynamics.markovHistoryKernel",
+              "fingerprint": "ea06e8420cbb1511f14f8eb2b8c168ac64abcde41319220b74f205cc9a3cc8a6"
+            },
+            {
+              "decl": "OptimizationDynamics.markovHistoryKernel._proof_1",
+              "fingerprint": "d712094ea0c978740bbda325c7da86c47fff8732e3622b5b60fe46ce5f980750"
+            },
+            {
+              "decl": "OptimizationDynamics.markovHistoryKernel._proof_2",
+              "fingerprint": "98fd113e54a4339cea78f03f40055778f743dbcb3e70153b9fefeab292e86892"
+            },
+            {
+              "decl": "OptimizationDynamics.markovTrajectoryMeasure",
+              "fingerprint": "13c6286c4a4c07eb2fe0449ac3872df817a087f820c04552d8652590e3782507"
+            },
+            {
+              "decl": "OptimizationDynamics.simplex",
+              "fingerprint": "019f2b6c24eba371aca63f5053b10d2f4c81c86d349358c74975953b18b91c65"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-3c04f03b6eac546fbbdfc2b8ef29f9ef",
       "introduced": {
         "commit": "8632900dd1188becf53f03adc8fefbcdd278400c",
@@ -84690,6 +85067,147 @@
               "fingerprint": "4d880a91f6e0a54ce7c31bd9e4aa227ed13ebbf396b52ebfe92b06265c7c3b48"
             }
           ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-669b19863eba50ccb245e2b33f089440",
+      "introduced": {
+        "commit": "1f72e347d777cbca14c69e1ceef9a4c907c0e921",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Probability/MartingaleCentralLimit.lean",
+        "declaration_token": "for",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.bounded_martingale_difference_central_limit",
+      "bindings": [
+        "OptimizationDynamics.bounded_martingale_difference_central_limit"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Gaussian limit from original bounded martingale differences with common conditional variance",
+          "statement": "**Central limit theorem for original bounded martingale differences.**\nFuture adaptedness, original conditional mean zero and a common original\nconditional second moment give convergence of the normalized sums to the\ncanonical centered Gaussian law. Independence and identical distributions are\nunnecessary, and zero variance is included. ",
+          "assumptions": [
+            "Parameter Ω: Type u_1",
+            "Parameter mΩ: MeasurableSpace Ω",
+            "Parameter μ: MeasureTheory.Measure Ω",
+            "Hypothesis inst._@.OptimizationDynamics.Probability.MartingaleCentralLimit.1270364740._hygCtx._hyg.7: MeasureTheory.IsProbabilityMeasure μ",
+            "Parameter ℱ: MeasureTheory.Filtration ℕ mΩ",
+            "Parameter d: ℕ → Ω → ℝ",
+            "Hypothesis hd: ∀ (n : ℕ), MeasureTheory.StronglyMeasurable (d n)",
+            "Hypothesis hc: ∀ (n : ℕ), μ[d n | ↑ℱ n] =ᵐ[μ] 0",
+            "Parameter C: NNReal",
+            "Parameter v: NNReal",
+            "Hypothesis hC: ∀ (n : ℕ), ∀ᵐ (ω : Ω) ∂μ, ‖d n ω‖ ≤ ↑C",
+            "Hypothesis hv: ∀ (n : ℕ), μ[fun ω => d n ω ^ 2 | ↑ℱ n] =ᵐ[μ] fun x => ↑v"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "These are formalizations of classical bounded martingale Gaussian-limit arguments and their Poisson-equation transfer to sampled Markov chains. The averaged-variance theorem derives its characteristic compensation from the actual native predictable variance; original finite irreducibility and the sampled strong law derive the variance criterion. No new mathematical theorem, novel proof, mathematical priority or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.bounded_martingale_difference_central_limit; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/aa210bf923ce46237e858e7739d27b55f4ffd48d/OptimizationDynamics/Probability/MartingaleCentralLimit.lean#L32"
+              }
+            ],
+            "limitations": "No external literature survey or independent human originality review is asserted. The martingale increments have a uniform almost-everywhere bound; the stronger generic theorem assumes convergence in probability of the actual averaged native predictable variance. Finite irreducibility derives this criterion for the sampled-chain corollary. General-state Poisson existence, unbounded increments, triangular arrays and general Lindeberg forms remain separate scope. Authorship is not inferred from Git, copyright or software metadata.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the quantified Lean statements, native conditional-expectation and sampled-chain definitions, proofs and non-IID regressions; no external novelty survey.",
+            "potential_contribution": "Reusable machine-checked convergence-in-distribution proofs for actual normalized samples, including periodic finite irreducible chains and zero limiting variance, with explicit hypotheses, preserved common-variance APIs and unequal-row-variance regressions. Formal verification, integration and permanent theorem identities are the assessed contributions."
+          },
+          "version": 1,
+          "formal_statement": "∀ {Ω : Type u_1} {mΩ : MeasurableSpace.{u_1} Ω} {μ : @MeasureTheory.Measure.{u_1} Ω mΩ}\n  [inst : @MeasureTheory.IsProbabilityMeasure.{u_1} Ω mΩ μ]\n  {ℱ : @MeasureTheory.Filtration.{u_1, 0} Ω Nat Nat.instPreorder mΩ} {d : Nat → Ω → Real},\n  (∀ (n : Nat),\n      @MeasureTheory.StronglyMeasurable.{u_1, 0} Ω Real\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n        (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ\n          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n\n            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))\n        (d n)) →\n    (∀ (n : Nat),\n        @Filter.EventuallyEq.{u_1, 0} Ω Real\n          (@MeasureTheory.ae.{u_1, u_1} Ω (@MeasureTheory.Measure.{u_1} Ω mΩ)\n            (@MeasureTheory.Measure.instFunLike.{u_1} Ω mΩ) ⋯ μ)\n          (@MeasureTheory.condExp.{u_1, 0} Ω Real (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ n)\n            mΩ Real.normedAddCommGroup\n            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)\n              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))\n            μ (d n))\n          (@OfNat.ofNat.{u_1} (Ω → Real) (nat_lit 0)\n            (@Zero.toOfNat0.{u_1} (Ω → Real) (@Pi.instZero.{u_1, 0} Ω (fun a => Real) fun i => Real.instZero)))) →\n      ∀ (C v : NNReal),\n        (∀ (n : Nat),\n            @Filter.Eventually.{u_1} Ω (fun ω => @LE.le.{0} Real Real.instLE (@Norm.norm.{0} Real Real.norm (d n ω)) ↑C)\n              (@MeasureTheory.ae.{u_1, u_1} Ω (@MeasureTheory.Measure.{u_1} Ω mΩ)\n                (@MeasureTheory.Measure.instFunLike.{u_1} Ω mΩ) ⋯ μ)) →\n          (∀ (n : Nat),\n              @Filter.EventuallyEq.{u_1, 0} Ω Real\n                (@MeasureTheory.ae.{u_1, u_1} Ω (@MeasureTheory.Measure.{u_1} Ω mΩ)\n                  (@MeasureTheory.Measure.instFunLike.{u_1} Ω mΩ) ⋯ μ)\n                (@MeasureTheory.condExp.{u_1, 0} Ω Real\n                  (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ n) mΩ Real.normedAddCommGroup\n                  (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike\n                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)\n                    (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))\n                  μ fun ω =>\n                  @HPow.hPow.{0, 0, 0} Real Nat Real\n                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) (d n ω)\n                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n                fun x => ↑v) →\n            @MeasureTheory.TendstoInDistribution.{0, 0, 0, u_1} Nat Real Real (fun n => Ω) (fun i => mΩ)\n              Real.measurableSpace Real.measurableSpace\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n              ⋯\n              (fun n ω =>\n                @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                  (@Inv.inv.{0} Real Real.instInv (@Nat.cast.{0} Real Real.instNatCast n).sqrt)\n                  (∑ k ∈ Finset.range n, d k ω))\n              (@Filter.atTop.{0} Nat Nat.instPreorder) (@id.{1} Real) (fun x => μ) ⋯\n              (ProbabilityTheory.gaussianReal\n                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) v)\n              ⋯",
+          "statement_fingerprint": "6168b611788dc7193e0e9082461746ce16500b53d4313eef79f4e0ef9b5539f8",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "aa210bf923ce46237e858e7739d27b55f4ffd48d",
+            "path": "OptimizationDynamics/Probability/MartingaleCentralLimit.lean",
+            "line": 32,
+            "end_line": 115,
+            "source_sha256": "34b235c083f17670420591238ebf9e946ab674c4b79b80e6f61378e0a093c86c",
+            "declaration": "OptimizationDynamics.bounded_martingale_difference_central_limit",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "a76077d8f344d42dcaea6087bbb78256e1442ca73d7046cc544e75c062574bae",
+          "semantic_dependencies": [],
           "dependency_pins": [
             {
               "package": "Cli",
@@ -146773,6 +147291,208 @@
       ]
     },
     {
+      "id": "ODR-ae7ebdad7768560ea22c6cfd8ab62e6d",
+      "introduced": {
+        "commit": "1f72e347d777cbca14c69e1ceef9a4c907c0e921",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Convergence/MarkovChain/CentralLimit.lean",
+        "declaration_token": "markovChain_irreducible_central_limit",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.FiniteProbability.markovChain_irreducible_central_limit",
+      "bindings": [
+        "OptimizationDynamics.FiniteProbability.markovChain_irreducible_central_limit"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Constructed sampled Gaussian limits under original finite irreducibility and constant row variance",
+          "statement": "**Constructed Gaussian sampled limits under original finite irreducibility.**\nOriginal graph data construct the unique invariant law and centered original\nbias. Whenever its native original row variance is constant, the actual sampled\ncentered sums converge to the corresponding Gaussian law from every initial\nprobability, including periodic chains. ",
+          "assumptions": [
+            "Parameter S: Type u_1",
+            "Instance inst._@.OptimizationDynamics.Convergence.MarkovChain.CentralLimit.3023486904._hygCtx._hyg.3: Fintype S",
+            "Hypothesis inst._@.OptimizationDynamics.Convergence.MarkovChain.CentralLimit.3023486904._hygCtx._hyg.6: Nonempty S",
+            "Instance inst._@.OptimizationDynamics.Convergence.MarkovChain.CentralLimit.3023486904._hygCtx._hyg.9: MeasurableSpace S",
+            "Hypothesis inst._@.OptimizationDynamics.Convergence.MarkovChain.CentralLimit.3023486904._hygCtx._hyg.12: MeasurableSingletonClass S",
+            "Parameter K: Matrix S S ℝ",
+            "Hypothesis hK: ∀ (s : S), K s ∈ OptimizationDynamics.simplex S",
+            "Hypothesis hI: K.IsIrreducible"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "These are formalizations of classical bounded martingale Gaussian-limit arguments and their Poisson-equation transfer to sampled Markov chains. The averaged-variance theorem derives its characteristic compensation from the actual native predictable variance; original finite irreducibility and the sampled strong law derive the variance criterion. No new mathematical theorem, novel proof, mathematical priority or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.FiniteProbability.markovChain_irreducible_central_limit; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/aa210bf923ce46237e858e7739d27b55f4ffd48d/OptimizationDynamics/Convergence/MarkovChain/CentralLimit.lean#L103"
+              }
+            ],
+            "limitations": "No external literature survey or independent human originality review is asserted. The martingale increments have a uniform almost-everywhere bound; the stronger generic theorem assumes convergence in probability of the actual averaged native predictable variance. Finite irreducibility derives this criterion for the sampled-chain corollary. General-state Poisson existence, unbounded increments, triangular arrays and general Lindeberg forms remain separate scope. Authorship is not inferred from Git, copyright or software metadata.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the quantified Lean statements, native conditional-expectation and sampled-chain definitions, proofs and non-IID regressions; no external novelty survey.",
+            "potential_contribution": "Reusable machine-checked convergence-in-distribution proofs for actual normalized samples, including periodic finite irreducible chains and zero limiting variance, with explicit hypotheses, preserved common-variance APIs and unequal-row-variance regressions. Formal verification, integration and permanent theorem identities are the assessed contributions."
+          },
+          "version": 1,
+          "formal_statement": "∀ {S : Type u_1} [inst : Fintype.{u_1} S] [Nonempty.{u_1 + 1} S] [inst_2 : MeasurableSpace.{u_1} S]\n  [inst_3 : @MeasurableSingletonClass.{u_1} S inst_2] {K : Matrix.{u_1, u_1, 0} S S Real}\n  (hK :\n    ∀ (s : S),\n      @Membership.mem.{u_1, u_1} (S → Real) (Set.{u_1} (S → Real)) (@Set.instMembership.{u_1} (S → Real))\n        (@OptimizationDynamics.simplex.{u_1} S inst) (K s)),\n  @Matrix.IsIrreducible.{u_1, 0} S Real Real.instRing Real.linearOrder K →\n    ∃ π,\n      And (@OptimizationDynamics.FiniteProbability.IsInvariant.{u_1} S inst K π)\n        (And\n          (∀ (q : S → Real),\n            @OptimizationDynamics.FiniteProbability.IsInvariant.{u_1} S inst K q → @Eq.{u_1 + 1} (S → Real) q π)\n          (∀ (f : S → Real),\n            ∃ b,\n              And\n                (@Eq.{1} Real (@OptimizationDynamics.FiniteProbability.expectation.{u_1} S inst π b)\n                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))\n                (And\n                  (@Eq.{u_1 + 1} (S → Real)\n                    (@HSub.hSub.{u_1, u_1, u_1} (S → Real) (S → Real) (S → Real)\n                      (@instHSub.{u_1} (S → Real) (@Pi.instSub.{u_1, 0} S (fun a => Real) fun i => Real.instSub)) b\n                      (@OptimizationDynamics.FiniteProbability.markovOperator.{u_1} S inst K b))\n                    (@HSub.hSub.{u_1, u_1, u_1} (S → Real) (S → Real) (S → Real)\n                      (@instHSub.{u_1} (S → Real) (@Pi.instSub.{u_1, 0} S (fun a => Real) fun i => Real.instSub)) f\n                      fun x => @OptimizationDynamics.FiniteProbability.expectation.{u_1} S inst π f))\n                  (∀ (v : NNReal),\n                    (∀ (s : S),\n                        @Eq.{1} Real\n                          (@ProbabilityTheory.variance.{u_1} S inst_2 b\n                            (@DFunLike.coe.{u_1 + 1, u_1 + 1, u_1 + 1}\n                              (@ProbabilityTheory.Kernel.{u_1, u_1} S S inst_2 inst_2) S\n                              (fun x => @MeasureTheory.Measure.{u_1} S inst_2)\n                              (@ProbabilityTheory.Kernel.instFunLike.{u_1, u_1} S S inst_2 inst_2)\n                              (@OptimizationDynamics.FiniteProbability.toKernel.{u_1, u_1} S inst inst_2 S inst_2 inst_3\n                                ⋯ K hK)\n                              s))\n                          ↑v) →\n                      ∀ (μ : @MeasureTheory.ProbabilityMeasure.{u_1} S inst_2),\n                        @MeasureTheory.TendstoInDistribution.{0, 0, 0, u_1} Nat Real Real (fun n => Nat → S)\n                          (fun i => @MeasurableSpace.pi.{0, u_1} Nat (fun a => S) fun a => inst_2) Real.measurableSpace\n                          Real.measurableSpace\n                          (@UniformSpace.toTopologicalSpace.{0} Real\n                            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n                          ⋯\n                          (fun n ω =>\n                            @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                              (@Inv.inv.{0} Real Real.instInv (@Nat.cast.{0} Real Real.instNatCast n).sqrt)\n                              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                                (∑ k ∈ Finset.range n, f (ω k))\n                                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                                  (@Nat.cast.{0} Real Real.instNatCast n)\n                                  (@OptimizationDynamics.FiniteProbability.expectation.{u_1} S inst π f))))\n                          (@Filter.atTop.{0} Nat Nat.instPreorder) (@id.{1} Real)\n                          (fun x =>\n                            @OptimizationDynamics.markovTrajectoryMeasure.{u_1} S inst_2\n                              (@OptimizationDynamics.FiniteProbability.toKernel.{u_1, u_1} S inst inst_2 S inst_2 inst_3\n                                ⋯ K hK)\n                              ⋯ (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} S inst_2 μ))\n                          ⋯\n                          (ProbabilityTheory.gaussianReal\n                            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) v)\n                          ⋯))))",
+          "statement_fingerprint": "0d26c00dec70e1769d28ed12ec7d8b9125bc81cffef98f975c3cd9ae82714f55",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "aa210bf923ce46237e858e7739d27b55f4ffd48d",
+            "path": "OptimizationDynamics/Convergence/MarkovChain/CentralLimit.lean",
+            "line": 103,
+            "end_line": 134,
+            "source_sha256": "846b98b63bd4fd714c2e0c91534a25a6fe54f4417e46c6f0dfe53c38a35174a4",
+            "declaration": "OptimizationDynamics.FiniteProbability.markovChain_irreducible_central_limit",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "a8d35001085a637f662786c3f3892a2d6941b34ccce989b55ad5ebaefd35b552",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.FiniteProbability.IsInvariant",
+              "fingerprint": "f4fd0e9bb43d2ef37654db9220ab72833999809e4da9d54e8d9a153177305dde"
+            },
+            {
+              "decl": "OptimizationDynamics.FiniteProbability.expectation",
+              "fingerprint": "59a924477eaf19034e6a46b5360b81e6e8257269f44d8b044d8d5e3e5c3ebca9"
+            },
+            {
+              "decl": "OptimizationDynamics.FiniteProbability.markovOperator",
+              "fingerprint": "f62dfbcfa8565412fd8b98709eae5ef955608025299182f2b151bff6a20e56c9"
+            },
+            {
+              "decl": "OptimizationDynamics.FiniteProbability.matrix_toKernel_isMarkovKernel",
+              "fingerprint": "1108013c1696000f07721ed7917721e8c5149ffb2deada2cba9620f4c6bd820b"
+            },
+            {
+              "decl": "OptimizationDynamics.FiniteProbability.mix",
+              "fingerprint": "e612488ac694b608e5ecb38143f83e7e953aa15d1166f6209205d83555d09c53"
+            },
+            {
+              "decl": "OptimizationDynamics.FiniteProbability.toKernel",
+              "fingerprint": "fc65361f63e838d86a84e98d5af9397ac595b16058a6ea95e1b350483fa6b2b6"
+            },
+            {
+              "decl": "OptimizationDynamics.FiniteProbability.toKernel._proof_1",
+              "fingerprint": "a1cbea908b27396bee6a25a24759fafbabdfabb637c23011ddb5f2217319f741"
+            },
+            {
+              "decl": "OptimizationDynamics.FiniteProbability.toPMF",
+              "fingerprint": "5bf82cd35a95334c49f78c2b85f8ed662baebff7f1244f9e64f26eb3fd80df25"
+            },
+            {
+              "decl": "OptimizationDynamics.FiniteProbability.toPMF._proof_1",
+              "fingerprint": "332e8bf4922126240c2107574cb38865bae9bc1b08253672f1a6fd88cc8e55c4"
+            },
+            {
+              "decl": "OptimizationDynamics.instIsMarkovKernelForallSubtypeNatMemFinsetIicMarkovHistoryKernel",
+              "fingerprint": "976de05d35b89c23b5fbc2cf5a9dc7331751c0167b1fb40222007e095f26c968"
+            },
+            {
+              "decl": "OptimizationDynamics.instIsProbabilityMeasureForallNatMarkovTrajectoryMeasure",
+              "fingerprint": "fa4fa18cd1da3796f6dfe7c5ab1c6d46adef9d094d2e0fa3717405950a08fa31"
+            },
+            {
+              "decl": "OptimizationDynamics.markovHistoryKernel",
+              "fingerprint": "ea06e8420cbb1511f14f8eb2b8c168ac64abcde41319220b74f205cc9a3cc8a6"
+            },
+            {
+              "decl": "OptimizationDynamics.markovHistoryKernel._proof_1",
+              "fingerprint": "d712094ea0c978740bbda325c7da86c47fff8732e3622b5b60fe46ce5f980750"
+            },
+            {
+              "decl": "OptimizationDynamics.markovHistoryKernel._proof_2",
+              "fingerprint": "98fd113e54a4339cea78f03f40055778f743dbcb3e70153b9fefeab292e86892"
+            },
+            {
+              "decl": "OptimizationDynamics.markovTrajectoryMeasure",
+              "fingerprint": "13c6286c4a4c07eb2fe0449ac3872df817a087f820c04552d8652590e3782507"
+            },
+            {
+              "decl": "OptimizationDynamics.simplex",
+              "fingerprint": "019f2b6c24eba371aca63f5053b10d2f4c81c86d349358c74975953b18b91c65"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-aec53fd22f585e1ebf02bf6a96141304",
       "introduced": {
         "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
@@ -152217,6 +152937,152 @@
             {
               "decl": "OptimizationDynamics.negEntropy",
               "fingerprint": "c2452fd85b491a8261344632935eedbfdc3a74dd6f5ca6f309c739cf70c1b45c"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-b746785673f5567b9465976d2838dacb",
+      "introduced": {
+        "commit": "5e24787ec7f140d992ef211d9e9f411a93daafc5",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Probability/MartingaleVarianceCentralLimit.lean",
+        "declaration_token": "bounded_martingale_difference_central_limit_of_variance_average",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.bounded_martingale_difference_central_limit_of_variance_average",
+      "bindings": [
+        "OptimizationDynamics.bounded_martingale_difference_central_limit_of_variance_average"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Gaussian limit from bounded original martingale differences and their actual averaged predictable variance",
+          "statement": "**Gaussian limit from the actual averaged predictable variance.**\nOriginal future adaptedness, conditional centering and uniform boundedness,\ntogether with convergence in probability of the actual native predictable\nvariance divided by the horizon, derive the Gaussian limit of the normalized\noriginal martingale sums. Conditional variances may vary with time and path;\nzero limiting variance is included. ",
+          "assumptions": [
+            "Parameter Ω: Type u_1",
+            "Parameter mΩ: MeasurableSpace Ω",
+            "Parameter μ: MeasureTheory.Measure Ω",
+            "Hypothesis inst._@.OptimizationDynamics.Probability.MartingaleVarianceCentralLimit.1508566446._hygCtx._hyg.7: MeasureTheory.IsProbabilityMeasure μ",
+            "Parameter ℱ: MeasureTheory.Filtration ℕ mΩ",
+            "Parameter d: ℕ → Ω → ℝ",
+            "Hypothesis hd: ∀ (n : ℕ), MeasureTheory.StronglyMeasurable (d n)",
+            "Hypothesis hc: ∀ (n : ℕ), μ[d n | ↑ℱ n] =ᵐ[μ] 0",
+            "Parameter C: NNReal",
+            "Parameter v: NNReal",
+            "Hypothesis hC: ∀ (n : ℕ), ∀ᵐ (ω : Ω) ∂μ, ‖d n ω‖ ≤ ↑C",
+            "Hypothesis hv: MeasureTheory.TendstoInMeasure μ (fun n ω => OptimizationDynamics.predictableVariance μ ℱ d n ω / ↑n) Filter.atTop\n  fun x => ↑v"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "These are formalizations of classical bounded martingale Gaussian-limit arguments and their Poisson-equation transfer to sampled Markov chains. The averaged-variance theorem derives its characteristic compensation from the actual native predictable variance; original finite irreducibility and the sampled strong law derive the variance criterion. No new mathematical theorem, novel proof, mathematical priority or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.bounded_martingale_difference_central_limit_of_variance_average; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/aa210bf923ce46237e858e7739d27b55f4ffd48d/OptimizationDynamics/Probability/MartingaleVarianceCentralLimit.lean#L144"
+              }
+            ],
+            "limitations": "No external literature survey or independent human originality review is asserted. The martingale increments have a uniform almost-everywhere bound; the stronger generic theorem assumes convergence in probability of the actual averaged native predictable variance. Finite irreducibility derives this criterion for the sampled-chain corollary. General-state Poisson existence, unbounded increments, triangular arrays and general Lindeberg forms remain separate scope. Authorship is not inferred from Git, copyright or software metadata.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the quantified Lean statements, native conditional-expectation and sampled-chain definitions, proofs and non-IID regressions; no external novelty survey.",
+            "potential_contribution": "Reusable machine-checked convergence-in-distribution proofs for actual normalized samples, including periodic finite irreducible chains and zero limiting variance, with explicit hypotheses, preserved common-variance APIs and unequal-row-variance regressions. Formal verification, integration and permanent theorem identities are the assessed contributions."
+          },
+          "version": 1,
+          "formal_statement": "∀ {Ω : Type u_1} {mΩ : MeasurableSpace.{u_1} Ω} {μ : @MeasureTheory.Measure.{u_1} Ω mΩ}\n  [inst : @MeasureTheory.IsProbabilityMeasure.{u_1} Ω mΩ μ]\n  {ℱ : @MeasureTheory.Filtration.{u_1, 0} Ω Nat Nat.instPreorder mΩ} {d : Nat → Ω → Real},\n  (∀ (n : Nat),\n      @MeasureTheory.StronglyMeasurable.{u_1, 0} Ω Real\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n        (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ\n          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n\n            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))\n        (d n)) →\n    (∀ (n : Nat),\n        @Filter.EventuallyEq.{u_1, 0} Ω Real\n          (@MeasureTheory.ae.{u_1, u_1} Ω (@MeasureTheory.Measure.{u_1} Ω mΩ)\n            (@MeasureTheory.Measure.instFunLike.{u_1} Ω mΩ) ⋯ μ)\n          (@MeasureTheory.condExp.{u_1, 0} Ω Real (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder mΩ ℱ n)\n            mΩ Real.normedAddCommGroup\n            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)\n              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))\n            μ (d n))\n          (@OfNat.ofNat.{u_1} (Ω → Real) (nat_lit 0)\n            (@Zero.toOfNat0.{u_1} (Ω → Real) (@Pi.instZero.{u_1, 0} Ω (fun a => Real) fun i => Real.instZero)))) →\n      ∀ (C v : NNReal),\n        (∀ (n : Nat),\n            @Filter.Eventually.{u_1} Ω (fun ω => @LE.le.{0} Real Real.instLE (@Norm.norm.{0} Real Real.norm (d n ω)) ↑C)\n              (@MeasureTheory.ae.{u_1, u_1} Ω (@MeasureTheory.Measure.{u_1} Ω mΩ)\n                (@MeasureTheory.Measure.instFunLike.{u_1} Ω mΩ) ⋯ μ)) →\n          (@MeasureTheory.TendstoInMeasure.{u_1, 0, 0} Ω Nat Real\n              (@WeakPseudoEMetricSpace.toEDist.{0} Real\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoEMetricSpace.toUniformSpace.{0} Real\n                    (@EMetricSpace.toPseudoEMetricSpace.{0} Real\n                      (@MetricSpace.toEMetricSpace.{0} Real Real.metricSpace))))\n                (@WeakEMetricSpace.toWeakPseudoEMetricSpace.{0} Real\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoEMetricSpace.toUniformSpace.{0} Real\n                      (@EMetricSpace.toPseudoEMetricSpace.{0} Real\n                        (@MetricSpace.toEMetricSpace.{0} Real Real.metricSpace))))\n                  (@EMetricSpace.toWeakEMetricSpace.{0} Real (@MetricSpace.toEMetricSpace.{0} Real Real.metricSpace))))\n              mΩ μ\n              (fun n ω =>\n                @HDiv.hDiv.{0, 0, 0} Real Real Real\n                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                  (@OptimizationDynamics.predictableVariance.{u_1} Ω mΩ μ ℱ d n ω)\n                  (@Nat.cast.{0} Real Real.instNatCast n))\n              (@Filter.atTop.{0} Nat Nat.instPreorder) fun x => ↑v) →\n            @MeasureTheory.TendstoInDistribution.{0, 0, 0, u_1} Nat Real Real (fun n => Ω) (fun i => mΩ)\n              Real.measurableSpace Real.measurableSpace\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n              ⋯\n              (fun n ω =>\n                @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                  (@Inv.inv.{0} Real Real.instInv (@Nat.cast.{0} Real Real.instNatCast n).sqrt)\n                  (∑ k ∈ Finset.range n, d k ω))\n              (@Filter.atTop.{0} Nat Nat.instPreorder) (@id.{1} Real) (fun x => μ) ⋯\n              (ProbabilityTheory.gaussianReal\n                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) v)\n              ⋯",
+          "statement_fingerprint": "e0d2f2e3e2af60514ab8e26ba41413bb92bfc7c1fe6d72cfd385873b688c6f8c",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "aa210bf923ce46237e858e7739d27b55f4ffd48d",
+            "path": "OptimizationDynamics/Probability/MartingaleVarianceCentralLimit.lean",
+            "line": 144,
+            "end_line": 246,
+            "source_sha256": "78a9f9a51c04948d1331c9777a1f04ff5708cc260f8ae9ec8d919dd22cab59c1",
+            "declaration": "OptimizationDynamics.bounded_martingale_difference_central_limit_of_variance_average",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "2d4133661d215f2416b174f00fd89dfbb17a19afb5f7fb71d302a027ca8ddcbb",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.predictableVariance",
+              "fingerprint": "440b7a0bbdda891673e640d58cfbf43432fd139d0a7975019f4bb2431325e438"
             }
           ],
           "dependency_pins": [
@@ -203095,6 +203961,181 @@
             {
               "decl": "OptimizationDynamics.SetValuedOperator.IsNCyclicallyMonotone",
               "fingerprint": "f95e394003e130598ed9bf461d49a1a54f42be9f5f6a3b18af328ed209ac5ab3"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-f60e48f1dba35f93a9d30223236ba841",
+      "introduced": {
+        "commit": "5e24787ec7f140d992ef211d9e9f411a93daafc5",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Convergence/MarkovChain/VarianceCentralLimit.lean",
+        "declaration_token": "markovChain_poisson_central_limit_of_variance_average",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.markovChain_poisson_central_limit_of_variance_average",
+      "bindings": [
+        "OptimizationDynamics.markovChain_poisson_central_limit_of_variance_average"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Actual sampled Gaussian limit from the original averaged native row variances",
+          "statement": "Actual convergence in probability of the original sampled row variances\nand a bounded original Poisson solution derive the Gaussian limit of the\noriginal sampled centered sums, from every initial probability. ",
+          "assumptions": [
+            "Parameter S: Type u_1",
+            "Instance inst._@.OptimizationDynamics.Convergence.MarkovChain.VarianceCentralLimit.3623656288._hygCtx._hyg.3: MeasurableSpace S",
+            "Hypothesis inst._@.OptimizationDynamics.Convergence.MarkovChain.VarianceCentralLimit.3623656288._hygCtx._hyg.6: StandardBorelSpace S",
+            "Hypothesis inst._@.OptimizationDynamics.Convergence.MarkovChain.VarianceCentralLimit.3623656288._hygCtx._hyg.9: Nonempty S",
+            "Parameter K: ProbabilityTheory.Kernel S S",
+            "Hypothesis inst._@.OptimizationDynamics.Convergence.MarkovChain.VarianceCentralLimit.3623656288._hygCtx._hyg.15: ProbabilityTheory.IsMarkovKernel K",
+            "Parameter μ: MeasureTheory.Measure S",
+            "Hypothesis inst._@.OptimizationDynamics.Convergence.MarkovChain.VarianceCentralLimit.3623656288._hygCtx._hyg.20: MeasureTheory.IsProbabilityMeasure μ",
+            "Parameter b: S → ℝ",
+            "Parameter f: S → ℝ",
+            "Hypothesis hb: MeasureTheory.StronglyMeasurable b",
+            "Parameter M: NNReal",
+            "Parameter v: NNReal",
+            "Hypothesis hM: ∀ (x : S), ‖b x‖ ≤ ↑M",
+            "Hypothesis hv: MeasureTheory.TendstoInMeasure (OptimizationDynamics.markovTrajectoryMeasure K μ)\n  (fun n ω => (∑ k ∈ Finset.range n, ProbabilityTheory.variance b (K (ω k))) / ↑n) Filter.atTop fun x => ↑v",
+            "Parameter c: ℝ",
+            "Hypothesis hP: ∀ (x : S), b x - OptimizationDynamics.markovOperator K b x = f x - c"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "These are formalizations of classical bounded martingale Gaussian-limit arguments and their Poisson-equation transfer to sampled Markov chains. The averaged-variance theorem derives its characteristic compensation from the actual native predictable variance; original finite irreducibility and the sampled strong law derive the variance criterion. No new mathematical theorem, novel proof, mathematical priority or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.markovChain_poisson_central_limit_of_variance_average; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/aa210bf923ce46237e858e7739d27b55f4ffd48d/OptimizationDynamics/Convergence/MarkovChain/VarianceCentralLimit.lean#L38"
+              }
+            ],
+            "limitations": "No external literature survey or independent human originality review is asserted. The martingale increments have a uniform almost-everywhere bound; the stronger generic theorem assumes convergence in probability of the actual averaged native predictable variance. Finite irreducibility derives this criterion for the sampled-chain corollary. General-state Poisson existence, unbounded increments, triangular arrays and general Lindeberg forms remain separate scope. Authorship is not inferred from Git, copyright or software metadata.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the quantified Lean statements, native conditional-expectation and sampled-chain definitions, proofs and non-IID regressions; no external novelty survey.",
+            "potential_contribution": "Reusable machine-checked convergence-in-distribution proofs for actual normalized samples, including periodic finite irreducible chains and zero limiting variance, with explicit hypotheses, preserved common-variance APIs and unequal-row-variance regressions. Formal verification, integration and permanent theorem identities are the assessed contributions."
+          },
+          "version": 1,
+          "formal_statement": "∀ {S : Type u_1} [inst : MeasurableSpace.{u_1} S] [@StandardBorelSpace.{u_1} S inst] [Nonempty.{u_1 + 1} S]\n  (K : @ProbabilityTheory.Kernel.{u_1, u_1} S S inst inst)\n  [inst_3 : @ProbabilityTheory.IsMarkovKernel.{u_1, u_1} S S inst inst K] (μ : @MeasureTheory.Measure.{u_1} S inst)\n  [inst_4 : @MeasureTheory.IsProbabilityMeasure.{u_1} S inst μ] {b f : S → Real},\n  @MeasureTheory.StronglyMeasurable.{u_1, 0} S Real\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n      inst b →\n    ∀ (M v : NNReal),\n      (∀ (x : S), @LE.le.{0} Real Real.instLE (@Norm.norm.{0} Real Real.norm (b x)) ↑M) →\n        (@MeasureTheory.TendstoInMeasure.{u_1, 0, 0} (Nat → S) Nat Real\n            (@WeakPseudoEMetricSpace.toEDist.{0} Real\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoEMetricSpace.toUniformSpace.{0} Real\n                  (@EMetricSpace.toPseudoEMetricSpace.{0} Real\n                    (@MetricSpace.toEMetricSpace.{0} Real Real.metricSpace))))\n              (@WeakEMetricSpace.toWeakPseudoEMetricSpace.{0} Real\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoEMetricSpace.toUniformSpace.{0} Real\n                    (@EMetricSpace.toPseudoEMetricSpace.{0} Real\n                      (@MetricSpace.toEMetricSpace.{0} Real Real.metricSpace))))\n                (@EMetricSpace.toWeakEMetricSpace.{0} Real (@MetricSpace.toEMetricSpace.{0} Real Real.metricSpace))))\n            (@MeasurableSpace.pi.{0, u_1} Nat (fun a => S) fun a => inst)\n            (@OptimizationDynamics.markovTrajectoryMeasure.{u_1} S inst K inst_3 μ)\n            (fun n ω =>\n              @HDiv.hDiv.{0, 0, 0} Real Real Real\n                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                (∑ k ∈ Finset.range n,\n                  @ProbabilityTheory.variance.{u_1} S inst b\n                    (@DFunLike.coe.{u_1 + 1, u_1 + 1, u_1 + 1} (@ProbabilityTheory.Kernel.{u_1, u_1} S S inst inst) S\n                      (fun x => @MeasureTheory.Measure.{u_1} S inst)\n                      (@ProbabilityTheory.Kernel.instFunLike.{u_1, u_1} S S inst inst) K (ω k)))\n                (@Nat.cast.{0} Real Real.instNatCast n))\n            (@Filter.atTop.{0} Nat Nat.instPreorder) fun x => ↑v) →\n          ∀ (c : Real),\n            (∀ (x : S),\n                @Eq.{1} Real\n                  (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (b x)\n                    (@OptimizationDynamics.markovOperator.{u_1} S inst K b x))\n                  (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (f x) c)) →\n              @MeasureTheory.TendstoInDistribution.{0, 0, 0, u_1} Nat Real Real (fun n => Nat → S)\n                (fun i => @MeasurableSpace.pi.{0, u_1} Nat (fun a => S) fun a => inst) Real.measurableSpace\n                Real.measurableSpace\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n                ⋯\n                (fun n ω =>\n                  @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                    (@Inv.inv.{0} Real Real.instInv (@Nat.cast.{0} Real Real.instNatCast n).sqrt)\n                    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                      (∑ k ∈ Finset.range n, f (ω k))\n                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                        (@Nat.cast.{0} Real Real.instNatCast n) c)))\n                (@Filter.atTop.{0} Nat Nat.instPreorder) (@id.{1} Real)\n                (fun x => @OptimizationDynamics.markovTrajectoryMeasure.{u_1} S inst K inst_3 μ) ⋯\n                (ProbabilityTheory.gaussianReal\n                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) v)\n                ⋯",
+          "statement_fingerprint": "1608bb905e0ffd6ad0c4287df5eefb5c4a3f70084de9516d5c1083038262cb47",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "aa210bf923ce46237e858e7739d27b55f4ffd48d",
+            "path": "OptimizationDynamics/Convergence/MarkovChain/VarianceCentralLimit.lean",
+            "line": 38,
+            "end_line": 108,
+            "source_sha256": "854e388b13b2a06874f816a9497de176c8c4b780bec9bc75be5fc184ea0dd457",
+            "declaration": "OptimizationDynamics.markovChain_poisson_central_limit_of_variance_average",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "f4cca7d41f34121d176e9d4fdfed31cc7806ee4a4d9dc81f1c2f25d006362b53",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.instIsMarkovKernelForallSubtypeNatMemFinsetIicMarkovHistoryKernel",
+              "fingerprint": "976de05d35b89c23b5fbc2cf5a9dc7331751c0167b1fb40222007e095f26c968"
+            },
+            {
+              "decl": "OptimizationDynamics.instIsProbabilityMeasureForallNatMarkovTrajectoryMeasure",
+              "fingerprint": "fa4fa18cd1da3796f6dfe7c5ab1c6d46adef9d094d2e0fa3717405950a08fa31"
+            },
+            {
+              "decl": "OptimizationDynamics.markovHistoryKernel",
+              "fingerprint": "ea06e8420cbb1511f14f8eb2b8c168ac64abcde41319220b74f205cc9a3cc8a6"
+            },
+            {
+              "decl": "OptimizationDynamics.markovHistoryKernel._proof_1",
+              "fingerprint": "d712094ea0c978740bbda325c7da86c47fff8732e3622b5b60fe46ce5f980750"
+            },
+            {
+              "decl": "OptimizationDynamics.markovHistoryKernel._proof_2",
+              "fingerprint": "98fd113e54a4339cea78f03f40055778f743dbcb3e70153b9fefeab292e86892"
+            },
+            {
+              "decl": "OptimizationDynamics.markovOperator",
+              "fingerprint": "d02e91947ae304bd6982f9172179a1aadfa0273fa99b8af8d0346647f1ccf2bf"
+            },
+            {
+              "decl": "OptimizationDynamics.markovTrajectoryMeasure",
+              "fingerprint": "13c6286c4a4c07eb2fe0449ac3872df817a087f820c04552d8652590e3782507"
             }
           ],
           "dependency_pins": [

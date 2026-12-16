@@ -7,6 +7,9 @@ module -- shake: keep-all
 
 public import OptimizationDynamics.Operator.Minty
 public import OptimizationDynamics.Operator.NormalCone
+public import OptimizationDynamics.Operator.Yosida
+public import OptimizationDynamics.Operator.GraphClosedness
+public import OptimizationDynamics.Operator.MaximalSum
 public import OptimizationDynamics.Prox.Existence
 public import OptimizationDynamics.Convergence.FixedPoint.Halpern
 public import OptimizationDynamics.Convergence.FixedPoint.KrasnoselskiiMann

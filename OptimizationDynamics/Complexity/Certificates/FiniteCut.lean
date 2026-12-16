@@ -5,6 +5,8 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
+import OptimizationDynamics.Meta.Provenance
+
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Data.Rat.Defs
 import Mathlib.Algebra.BigOperators.Ring.Finset
@@ -37,6 +39,7 @@ def cutCapacity [DecidableEq V] (capacity : V → V → ℚ) (side : Finset V) :
   ∑ u, ∑ v, if u ∈ side ∧ v ∉ side then capacity u v else 0
 
 /-- Summation by parts for an arbitrary vertex potential. -/
+@[folklore]
 theorem potential_identity (flow : V → V → ℚ) (potential : V → ℚ) :
     (∑ u, potential u * divergence flow u) =
       ∑ u, ∑ v, (potential u - potential v) * flow u v := by
@@ -48,6 +51,7 @@ theorem potential_identity (flow : V → V → ℚ) (potential : V → ℚ) :
 variable [DecidableEq V]
 
 /-- Conservation turns the indicator potential into source divergence. -/
+@[folklore]
 theorem source_potential (flow : V → V → ℚ) (source sink : V) (side : Finset V)
     (hs : source ∈ side) (ht : sink ∉ side)
     (hconserve : ∀ u, u ≠ source → u ≠ sink → divergence flow u = 0) :
@@ -66,6 +70,7 @@ theorem source_potential (flow : V → V → ℚ) (source sink : V) (side : Fins
 
 /-- Any nonnegative capacity-feasible conserved flow bounds every source/sink
 cut. Maximality, optimality and an integer capacity limit are not premises. -/
+@[main_result, folklore]
 theorem weak_duality (flow capacity : V → V → ℚ) (source sink : V)
     (side : Finset V) (hs : source ∈ side) (ht : sink ∉ side)
     (hnonneg : ∀ u v, 0 ≤ flow u v) (hcap : ∀ u v, flow u v ≤ capacity u v)

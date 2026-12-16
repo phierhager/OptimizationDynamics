@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "publications": [
+    {
+      "result_id": "ODR-f362affc292a5ec584b0ee8a32df3753",
+      "version": 3,
+      "doi": "10.5281/zenodo.25291525",
+      "concept_doi": "10.5281/zenodo.25291524",
+      "record_url": "https://zenodo.org/records/25291525",
+      "published_date": "2026-12-16",
+      "archive_sha256": "8aaae5a8512ba5750660bfb582846fa4bddee4c08d42807dc23023d0da435df7",
+      "metadata_sha256": "bf04ff496c7541de78e492a94a4a5a396e475cde4d658ee180866eb3d1f24366",
+      "intent_sha256": "d98482d3e4da6f8cfa9ad7ae47632a3719d3baff6cac070868eab292e53feb13"
+    }
+  ]
+}

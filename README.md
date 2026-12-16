@@ -33,11 +33,22 @@ flowchart TD
 
 | If you work on | Start here |
 | --- | --- |
-| Monotone inclusions and splitting | Minty surjectivity, resolvents, proximal point, and splitting methods. [Monotone operators](OptimizationDynamics/Monotone.lean) |
+| Monotone inclusions and splitting | Minty surjectivity, qualified maximal-monotone sums, resolvents, proximal point, and splitting methods. [Monotone operators](OptimizationDynamics/Monotone.lean) · [Monotone sums](docs/MONOTONE_SUMS.md) |
 | Convex optimization and complexity | Gradient and proximal methods, acceleration, performance estimation, and oracle lower bounds. [Convex optimization](OptimizationDynamics/ConvexOptimization.lean) · [Complexity](OptimizationDynamics/Complexity.lean) |
 | Mirror methods and online learning | Bregman geometry, mirror descent, Mirror-Prox, and regret. [Mirror method guide](docs/MIRROR_METHODS.md) · [Online learning](OptimizationDynamics/OnlineLearning.lean) |
 | Stochastic approximation | Martingale noise, Robbins–Monro, and convergence with stochastic oracles. [Stochastic approximation](OptimizationDynamics/StochasticApproximation.lean) |
-| Games and equilibrium | Nash and correlated equilibria, learning dynamics, and Bayesian pricing. [Game dynamics](OptimizationDynamics/GameDynamics.lean) |
+| Parametric optimization | Berge value continuity, optimizer stability, and continuous unique-optimizer selections. [Parametric optimization guide](docs/PARAMETRIC_OPTIMIZATION.md) |
+| Measurable selection | Polish closed-valued selection, Castaing representations, measurable graphs, and measurable optimization with varying compact constraints. [Measurable selection guide](docs/MEASURABLE_SELECTION.md) |
+| Multifunction integration | Constructed integrable selections, raw Aumann calculus, Hilbert weak compactness under L¹ envelopes on arbitrary measures, finite-dimensional Richter–Aumann purification and nonconvex raw compactness, compact convex Lyapunov integral ranges, and attained linear support interchange. [Aumann integral guide](docs/AUMANN_INTEGRALS.md) |
+| Minimax and VI existence | KKM intersection, Ky Fan inequalities, Sion minimax, topological VI existence, and nonlinear solution maps. [Minimax guide](docs/MINIMAX.md) · [Nonlinear inverses](docs/NONLINEAR_INVERSES.md) |
+| Convex potentials | Cyclic monotonicity, constructed Rockafellar antiderivatives, maximal graph characterization, and uniqueness including effective domains. [Rockafellar guide](docs/ROCKAFELLAR.md) |
+| Convex duality | Fenchel–Rockafellar dual attainment, constructed multipliers, and qualified nonsmooth subdifferential sum and chain rules. [Fenchel guide](docs/FENCHEL_DUALITY.md) |
+| Nonsmooth analysis | Constructed Clarke gradients, weak-star compactness and closed graphs, sum/max and dimension-free chain calculus, upper hemicontinuity, Lebourg mean values, regular and norm-limiting subgradient calculus, contingent/Clarke tangent calculus, dual Clarke normals and finite-family complementary KKT constructions, and bridges to existing convex objects. [Clarke guide](docs/CLARKE.md) · [Variational geometry](docs/VARIATIONAL_GEOMETRY.md) |
+| Nonconvex descent | Constructed nonconvex proximal minima and actual infinite Armijo backtracking paths with uniform descent, relative error, and constructed critical limits under compact-sublevel KL hypotheses; compact uniformization of local norm-limiting KL inequalities, finite length, and constructed critical limits with finite, geometric, or polynomial KL exponent rates under sufficient decrease and standard relative error. [Intrinsic KL guide](docs/SUBDIFF_KL.md) · [Proximal backtracking guide](docs/NONCONVEX_PROX.md) · [Two-block proximal alternating guide](docs/PROXIMAL_ALTERNATING.md) |
+| Coordinate minimization | Constructed finite cyclic paths, nonsmooth stationary and convex global-minimum cluster sets. Strong slice curvature and local derivative regularity derive descent and gradient error; intrinsic KL constructs finite length, critical limits, and exponent-dependent objective and distance rates. [Coordinate guide](docs/BLOCK_COORDINATE.md) |
+| Randomized coordinates | Actual sampled block-gradient paths, with expected gradient-square summability, PL geometric gaps, convex inverse-linear gaps, and accelerated inverse-quadratic objective gaps from a derived Lyapunov estimate. [Randomized coordinate guide](docs/RANDOMIZED_COORDINATE.md) |
+| Games and equilibrium | Finite mixed Nash existence, correlated equilibria, learning dynamics, and Bayesian pricing. [Game dynamics](OptimizationDynamics/GameDynamics.lean) · [Fixed-point and existence guide](docs/FIXED_POINTS.md) |
+| Decision processes, control, and stochastic games | Discounted Bellman and Shapley theory, occupancy LPs, Fink stationary equilibria, finite-horizon control, and finite mean-field populations. [Import and scope guide](docs/DECISION_PROCESSES.md) |
 
 ### Selected results
 
@@ -102,9 +113,10 @@ Use `require OptimizationDynamics from "../OptimizationDynamics"` for a local ch
 
 ## Cite and contribute
 
-Cite the software by release or commit. When using a formalized theorem, cite its Lean
-declaration and the original mathematical source. [Software citation](CITATION.cff) ·
-[Theorem citations](docs/CITATIONS.md) · [Literature names](docs/LITERATURE_NAMES.md)
+Cite the software by release or commit. Individual mathematical contributions have permanent
+result IDs, independent citation metadata, disclosed novelty confidence, and immutable
+proof links. Credit identified mathematical sources as well. [Software citation](CITATION.cff) ·
+[Theorem registry](docs/RESULT_REGISTRY.md) · [Literature citations](docs/CITATIONS.md) · [Literature names](docs/LITERATURE_NAMES.md)
 
 Philip Hierhager maintains the project. Contribution guidelines cover mathematical scope,
 proof checks, and attribution. [Contributing and people](CONTRIBUTING.md) · [Design](DESIGN.md) ·

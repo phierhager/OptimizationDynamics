@@ -1,9 +1,7 @@
 # Weighted Minty and Bregman calculus
 
-These opt-in modules extract reusable results from the Möbius pricing companion.
-The mathematical source for the local weighted obstruction is the manuscript by
-Martin Bichler, Philip Hierhager, and Jan-Sebastian Höhener, *Global Last-Iterate
-Convergence of Symmetric Gradient Play in Möbius Pricing Games*.
+These opt-in modules provide weighted Minty and Bregman calculus. The source for the local
+weighted obstruction is arXiv:2611.28897v2, Proposition 2.8 and Appendix A.3.
 
 | Import | Contents |
 | --- | --- |
@@ -25,7 +23,7 @@ representing density from an arbitrary continuous dual trajectory.
 The local obstruction requires continuity and strict positivity on its stated
 interior domain, a differentiable stationary profile, and the fractional-linear
 stationarity identity. Auction hypotheses and finite-population results remain
-in the [companion](https://github.com/phierhager/moebius-pricing-games).
+in arXiv:2611.28897v2, Proposition 2.8 and Appendix A.3.
 
 `OptimizationDynamicsTest.MintyBregman` checks the asymmetric base-point
 convention on a quartic potential and the endpoint interface. The full library

@@ -10,9 +10,9 @@ import Lean
 
 Usage: `lake exe audit [Root.Module ...]` (default: `OptimizationDynamics.All`).
 
-Imports the given root modules and checks that every declaration defined in a module under the
-`OptimizationDynamics` namespace prefix depends on no axioms besides `propext`, `Classical.choice`
-and `Quot.sound`. This rejects `sorry` (`sorryAx`), `native_decide` (`Lean.ofReduceBool`) and
+Imports the given root modules and checks every declaration in `OptimizationDynamics` and the
+pinned `FixedPointTheorems` dependency. Only `propext`, `Classical.choice` and `Quot.sound` are
+allowed. This rejects `sorry` (`sorryAx`), `native_decide` (`Lean.ofReduceBool`) and
 user-declared axioms *semantically*: it inspects the elaborated terms, so it cannot be fooled by
 comments, strings, or macros. The library must be built first (`lake build`).
 -/
@@ -23,8 +23,8 @@ open Lean
 def allowedAxioms : NameSet :=
   NameSet.empty |>.insert ``propext |>.insert ``Classical.choice |>.insert ``Quot.sound
 
-/-- The module prefix whose declarations are audited. -/
-def auditedPrefix : Name := `OptimizationDynamics
+/-- Module prefixes audited in full, including the fixed-point dependency's auxiliary results. -/
+def auditedPrefixes : Array Name := #[`OptimizationDynamics, `FixedPointTheorems]
 
 /-- Entry point: exits with code 1 if any declaration uses a forbidden axiom. -/
 unsafe def main (args : List String) : IO UInt32 := do
@@ -41,7 +41,7 @@ unsafe def main (args : List String) : IO UInt32 := do
     let mut nMods := 0
     for h : idx in [0:env.header.moduleNames.size] do
       let mod := env.header.moduleNames[idx]
-      unless auditedPrefix.isPrefixOf mod do continue
+      unless auditedPrefixes.any (·.isPrefixOf mod) do continue
       nMods := nMods + 1
       for decl in env.header.moduleData[idx]!.constNames do
         nDecls := nDecls + 1

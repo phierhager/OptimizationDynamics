@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "enum": [
+        1
+      ]
+    },
+    "intents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "result_id": {
+            "type": "string",
+            "pattern": "^ODR-[0-9a-f]{32}$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "deposition_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "reserved_doi": {
+            "type": "string",
+            "pattern": "^10\\.5281/zenodo\\.\\d+$"
+          },
+          "deposit_url": {
+            "type": "string",
+            "pattern": "^https://zenodo\\.org/[^\\s]+$"
+          },
+          "archive_filename": {
+            "type": "string",
+            "pattern": "^ODR-[0-9a-f]{32}-v\\d+\\.zip$"
+          },
+          "archive_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "metadata_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "deposition_metadata_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "source_commit": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "prepared_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "publisher": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-]+$"
+          },
+          "zenodo_owner_id": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "result_id",
+          "version",
+          "deposition_id",
+          "reserved_doi",
+          "deposit_url",
+          "archive_filename",
+          "archive_sha256",
+          "metadata_sha256",
+          "deposition_metadata_sha256",
+          "source_commit",
+          "prepared_date"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "intents"
+  ],
+  "additionalProperties": false
+}

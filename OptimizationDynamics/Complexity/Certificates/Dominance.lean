@@ -5,6 +5,8 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
+import OptimizationDynamics.Meta.Provenance
+
 public import Mathlib.Logic.Relation
 public import Mathlib.Data.Rat.Init
 public import Mathlib.Tactic.Attr.Core
@@ -26,6 +28,7 @@ namespace OptimizationDynamics.Dominance
 
 /-- Every reachable object has a represented dominating object if the initial
 cover and each one-step cover hold. This is ordinary simulation induction. -/
+@[folklore]
 theorem reachable_cover {α β : Type*} (step : α → α → Prop)
     (represented : β → Prop) (covers : α → β → Prop) {start finish : α}
     (initial : ∃ b, represented b ∧ covers start b)
@@ -41,6 +44,7 @@ theorem reachable_cover {α β : Type*} (step : α → α → Prop)
 
 /-- Lower bounds on all eligible representatives transfer to every eligible
 reachable object when dominance preserves eligibility and decreases cost. -/
+@[main_result, folklore]
 theorem reachable_lower_bound {α : Type*} (step covers : α → α → Prop)
     (represented eligible : α → Prop) (cost : α → ℚ) (lower : ℚ)
     {start finish : α} (initial : ∃ b, represented b ∧ covers start b)
@@ -75,6 +79,7 @@ def advance (cap added : ℕ) (seen : Bool) (edge : ℚ) (a : Label) : Label whe
   anchored := a.anchored || seen
   cost := a.cost + edge
 
+@[folklore]
 theorem Covers.advance {a b : Label} (h : Covers a b) (cap added : ℕ)
     (seen : Bool) (edge : ℚ) :
     Covers (advance cap added seen edge a) (advance cap added seen edge b) := by
@@ -89,6 +94,7 @@ theorem Covers.advance {a b : Label} (h : Covers a b) (cap added : ℕ)
   · exact Or.inr hs
 
 /-- Count/anchor acceptance is upward closed under this dominance. -/
+@[folklore]
 theorem Covers.accepted {a b : Label} (h : Covers a b) (quota : ℕ)
     (hquota : quota ≤ a.count) (hanchor : a.anchored = true) :
     quota ≤ b.count ∧ b.anchored = true ∧ b.cost ≤ a.cost :=

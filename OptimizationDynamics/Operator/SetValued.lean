@@ -58,6 +58,12 @@ def ofFunction (T : H → H) : SetValuedOperator H := fun x ↦ {T x}
 
 variable {A B : SetValuedOperator H} {μ : ℝ} {x y u : H}
 
+/-- Pointwise graph addition preserves monotonicity. -/
+theorem IsMonotone.add (hA : A.IsMonotone) (hB : B.IsMonotone) : (A.add B).IsMonotone := by
+  rintro x y u v ⟨a, ha, b, hb, rfl⟩ ⟨c, hc, d, hd, rfl⟩
+  rw [add_sub_add_comm, inner_add_left]
+  exact add_nonneg (hA ha hc) (hB hb hd)
+
 theorem isMonotone_ofFunction_iff {T : H → H} : (ofFunction T).IsMonotone ↔
     IsMonotoneOn (fun x ↦ innerSL ℝ (T x)) univ := by
   rw [isMonotoneOn_innerSL_iff]

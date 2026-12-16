@@ -44,6 +44,15 @@ def proximalPoints (γ : ℝ) (f : H → ℝ) (s : Set H) (z : H) : Set H :=
 
 variable {f : H → ℝ} {s : Set H} {γ : ℝ} {x z : H}
 
+/-- **Global Fermat rule.** A zero in the existing subdifferential graph is exactly a feasible
+global minimum. This equivalence uses the global supporting inequality and needs no convexity,
+closedness, completeness, or differentiability assumption on the objective. -/
+@[main_result, folklore]
+theorem zero_mem_subdifferentialOn_iff :
+    (0 : H) ∈ subdifferentialOn f s x ↔ x ∈ s ∧ IsMinOn f s x := by
+  simp only [subdifferentialOn, mem_ofPred_eq, inner_zero_left, add_zero]
+  rfl
+
 /-- The subgradient inequalities imply monotonicity of the subdifferential graph. -/
 theorem isMonotone_subdifferentialOn (f : H → ℝ) (s : Set H) :
     (subdifferentialOn f s).IsMonotone := by
@@ -124,7 +133,8 @@ end OptimizationDynamics.Prox
 
 namespace OptimizationDynamics
 
-export Prox (subdifferentialOn proximalObjective proximalPoints isMonotone_subdifferentialOn
+export Prox (subdifferentialOn proximalObjective proximalPoints zero_mem_subdifferentialOn_iff
+  isMonotone_subdifferentialOn
   proximalPoints_eq_resolvent_subdifferentialOn isResolvent_subdifferentialOn_zero)
 
 alias prox_eq_resolvent_subdifferential :=

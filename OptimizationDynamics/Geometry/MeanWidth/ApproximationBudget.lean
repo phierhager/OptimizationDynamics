@@ -5,6 +5,8 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
+import OptimizationDynamics.Meta.Provenance
+
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity.Finset
@@ -31,6 +33,7 @@ namespace OptimizationDynamics.MeanWidthBudget
 /-- Rational factor used by the inscribed-circle approximation. -/
 noncomputable def factor (n : ℕ) : ℝ := 2 * (n : ℝ) ^ 2 / (2 * (n : ℝ) ^ 2 + 1)
 
+@[folklore]
 theorem factor_pos {n : ℕ} (hn : 0 < n) : 0 < factor n := by
   unfold factor
   have : (0 : ℝ) < n := by exact_mod_cast hn
@@ -38,6 +41,7 @@ theorem factor_pos {n : ℕ} (hn : 0 < n) : 0 < factor n := by
 
 /-- The rational inradius factor is below the exact first-edge squared
 distance `N²/(N²+1)`; no trigonometric oracle is needed. -/
+@[folklore]
 theorem factor_sq_le (n : ℕ) :
     factor n ^ 2 ≤ (n : ℝ) ^ 2 / ((n : ℝ) ^ 2 + 1) := by
   unfold factor
@@ -48,6 +52,7 @@ theorem factor_sq_le (n : ℕ) :
   nlinarith [sq_nonneg ((n : ℝ) ^ 2)]
 
 /-- Exact relative excess of the reciprocal factor. -/
+@[folklore]
 theorem reciprocal_excess {n : ℕ} (hn : 0 < n) :
     1 / factor n - 1 = 1 / (2 * (n : ℝ) ^ 2) := by
   have hp : (0 : ℝ) < n := by exact_mod_cast hn
@@ -57,6 +62,7 @@ theorem reciprocal_excess {n : ℕ} (hn : 0 < n) :
 
 /-- A two-receiver example has singleton price one and joint price `8/5`.
 No nonnegative perimeter multiplier exposes cardinality one. -/
+@[main_result, folklore]
 theorem cardinality_one_unsupported (penalty : ℝ) :
     min 0 ((8 / 5 : ℝ) * penalty - 2) < penalty - 1 := by
   by_cases h : penalty ≤ 1
@@ -67,6 +73,7 @@ theorem cardinality_one_unsupported (penalty : ℝ) :
 
 /-- A feasible lower certificate and relative geometric sandwich imply a
 guarantee for the selected discrete object against every competitor. -/
+@[main_result, folklore]
 theorem selection_certificate {ι : Type*} (truth approximate reward : ι → ℝ)
     (penalty lower epsilon c : ℝ) (chosen : ι)
     (hc : 0 < c) (hpenalty : 0 ≤ penalty)

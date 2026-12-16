@@ -8,6 +8,7 @@ module
 public import OptimizationDynamics.Game.Bayesian.Subjective
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Probability.Kernel.Basic
+public import OptimizationDynamics.Game.Equilibrium
 
 /-!
 # The ex-ante game of a Bayesian game with finitely many signals

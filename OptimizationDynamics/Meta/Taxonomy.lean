@@ -40,6 +40,9 @@ namespace OptimizationDynamics.Taxonomy
 /-- Problem classes, with descriptions. -/
 def problemClasses : List (String × String) := [
   ("general", "no structural assumption beyond regularity (e.g. Lipschitz operators)"),
+  ("discountedMDP", "finite discounted Markov decision problems in cost form"),
+  ("discountedStochasticGame", "finite discounted zero-sum stochastic games"),
+  ("finiteMarkovChain", "finite-state Markov transition kernels and invariant laws"),
   ("monotone", "monotone operators / monotone games"),
   ("stronglyMonotone", "strongly monotone operators / games"),
   ("cocoercive", "cocoercive operators"),
@@ -86,11 +89,19 @@ def algorithmClasses : List (String × String) := [
   ("popov", "Popov's method / past extragradient"),
   ("proximalPoint", "proximal point method"),
   ("proximalGradient", "proximal gradient for composite minimization"),
+  ("proximalAlternating", "successive proximal minimization of two objective slices"),
+  ("blockCoordinate", "successive exact minimization of two coordinate slices"),
+  ("frankWolfe", "conditional gradient / Frank–Wolfe methods"),
   ("acceleratedProximalGradient",
     "Nesterov's estimate-sequence acceleration for composite minimization"),
   ("projectedGradient", "projected gradient / projection method"),
   ("fista", "FISTA accelerated proximal gradient"),
   ("picard", "Picard iteration"),
+  ("valueIteration", "Bellman or Shapley value iteration"),
+  ("qValueIteration", "exact action-value Bellman iteration for discounted decision processes"),
+  ("policyEvaluation", "iterative Bellman evaluation of a fixed Markov policy"),
+  ("policyIteration", "exact greedy policy improvement with exact policy evaluation"),
+  ("markovTransition", "propagation of probability laws by a Markov transition kernel"),
   ("krasnoselskiiMann", "Krasnosel'skiĭ–Mann relaxation of a nonexpansive map"),
   ("forwardBackward", "forward–backward splitting"),
   ("forwardBackwardForward", "Tseng forward–backward–forward splitting"),
@@ -121,6 +132,7 @@ def algorithmClasses : List (String × String) := [
 
 /-- Modes of convergence, with descriptions. -/
 def modes : List (String × String) := [
+  ("totalVariation", "convergence in total variation of probability laws"),
   ("ergodic", "convergence of averaged iterates"),
   ("lastIterate", "convergence of the last iterate"),
   ("flowTracking", "vanishing tracking error over bounded forward time windows"),

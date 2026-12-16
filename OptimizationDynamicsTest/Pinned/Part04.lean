@@ -497,3 +497,154 @@ info: @OptimizationDynamics.Game.MobiusPricing.LocalWeightedMintyWitness.positiv
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.Game.MobiusPricing.LocalWeightedMintyWitness.positive_lp_pairing
+
+/--
+info: @OptimizationDynamics.FiniteMDP.qOperator_contracting : ∀ {S : Type u_1} {A : S → Type u_2} [inst : Fintype S]
+  [inst_1 : (s : S) → Fintype (A s)] [inst_2 : ∀ (s : S), Nonempty (A s)] (M : OptimizationDynamics.FiniteMDP S A),
+  ContractingWith M.discount M.qOperator
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMDP.qOperator_contracting
+
+/--
+info: @OptimizationDynamics.FiniteMDP.optimalQ_eq_actionValue : ∀ {S : Type u_1} {A : S → Type u_2} [inst : Fintype S]
+  [inst_1 : (s : S) → Fintype (A s)] [inst_2 : ∀ (s : S), Nonempty (A s)] (M : OptimizationDynamics.FiniteMDP S A),
+  M.optimalQ = M.actionValue M.optimalValue
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMDP.optimalQ_eq_actionValue
+
+/--
+info: @OptimizationDynamics.FiniteMDP.policyValue_qGreedy_error_le : ∀ {S : Type u_1} {A : S → Type u_2} [inst : Fintype S]
+  [inst_1 : (s : S) → Fintype (A s)] [inst_2 : ∀ (s : S), Nonempty (A s)] (M : OptimizationDynamics.FiniteMDP S A)
+  (Q : (s : S) → A s → ℝ),
+  ‖M.policyValue
+          (OptimizationDynamics.FiniteControlledProcess.purePolicy (OptimizationDynamics.FiniteMDP.qGreedyPolicy Q)) -
+        M.optimalValue‖ ≤
+    2 * ‖Q - M.optimalQ‖ / (1 - ↑M.discount)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMDP.policyValue_qGreedy_error_le
+
+/--
+info: @OptimizationDynamics.FiniteMDP.qValueIteration_last_iterate_convergence : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] [inst_2 : ∀ (s : S), Nonempty (A s)]
+  (M : OptimizationDynamics.FiniteMDP S A) (Q : (s : S) → A s → ℝ),
+  Filter.Tendsto (fun n ↦ M.qOperator^[n] Q) Filter.atTop (nhds M.optimalQ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMDP.qValueIteration_last_iterate_convergence
+
+/--
+info: @OptimizationDynamics.FiniteMDP.qValueIteration_error_le : ∀ {S : Type u_1} {A : S → Type u_2} [inst : Fintype S]
+  [inst_1 : (s : S) → Fintype (A s)] [inst_2 : ∀ (s : S), Nonempty (A s)] (M : OptimizationDynamics.FiniteMDP S A)
+  (Q : (s : S) → A s → ℝ) (n : ℕ), ‖M.qOperator^[n] Q - M.optimalQ‖ ≤ ↑M.discount ^ n * ‖Q - M.optimalQ‖
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMDP.qValueIteration_error_le
+
+/--
+info: @OptimizationDynamics.FiniteMDP.qValueIteration_greedy_policy_convergence : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] [inst_2 : ∀ (s : S), Nonempty (A s)]
+  (M : OptimizationDynamics.FiniteMDP S A) (Q : (s : S) → A s → ℝ),
+  Filter.Tendsto
+    (fun n ↦
+      M.policyValue
+        (OptimizationDynamics.FiniteControlledProcess.purePolicy
+          (OptimizationDynamics.FiniteMDP.qGreedyPolicy (M.qOperator^[n] Q))))
+    Filter.atTop (nhds M.optimalValue)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMDP.qValueIteration_greedy_policy_convergence
+
+/--
+info: @OptimizationDynamics.FiniteMDP.occupancy_policyOfOccupancy : ∀ {S : Type u_1} {A : S → Type u_2} [inst : Fintype S]
+  [inst_1 : (s : S) → Fintype (A s)] [inst_2 : ∀ (s : S), Nonempty (A s)] (M : OptimizationDynamics.FiniteMDP S A)
+  {μ : S → ℝ} {x : (s : S) → A s → ℝ},
+  μ ∈ OptimizationDynamics.simplex S → ∀ (hx : M.IsOccupancy μ x), M.occupancy (M.policyOfOccupancy hx) μ = x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMDP.occupancy_policyOfOccupancy
+
+/--
+info: @OptimizationDynamics.FiniteMDP.occupancy_primal_dual : ∀ {S : Type u_1} {A : S → Type u_2} [inst : Fintype S]
+  [inst_1 : (s : S) → Fintype (A s)] [∀ (s : S), Nonempty (A s)] (M : OptimizationDynamics.FiniteMDP S A) {μ : S → ℝ},
+  μ ∈ OptimizationDynamics.simplex S →
+    ∃ x v,
+      M.IsOccupancy μ x ∧
+        M.IsBellmanSubsolution v ∧
+          M.occupancyCost x = OptimizationDynamics.FiniteProbability.expectation μ v ∧
+            (∀ (y : (s : S) → A s → ℝ), M.IsOccupancy μ y → M.occupancyCost x ≤ M.occupancyCost y) ∧
+              ∀ (w : S → ℝ),
+                M.IsBellmanSubsolution w →
+                  OptimizationDynamics.FiniteProbability.expectation μ w ≤
+                    OptimizationDynamics.FiniteProbability.expectation μ v
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMDP.occupancy_primal_dual
+
+/--
+info: @OptimizationDynamics.FiniteMDP.stationary_realization_of_marginal_flow : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] (M : OptimizationDynamics.FiniteMDP S A)
+  [∀ (s : S), Nonempty (A s)] {μ : S → ℝ} {x : ℕ → (s : S) → A s → ℝ},
+  M.IsMarginalFlow μ x →
+    μ ∈ OptimizationDynamics.simplex S →
+      ∃ π,
+        M.occupancy π μ = M.marginalOccupancy x ∧
+          OptimizationDynamics.FiniteProbability.expectation μ (M.policyValue π) = M.marginalReturn x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMDP.stationary_realization_of_marginal_flow
+
+/--
+info: @OptimizationDynamics.FiniteMDP.stationary_realization_of_history_policy : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] (M : OptimizationDynamics.FiniteMDP S A)
+  [∀ (s : S), Nonempty (A s)] (π : OptimizationDynamics.FullHistoryPolicy A) {μ : S → ℝ},
+  μ ∈ OptimizationDynamics.simplex S →
+    ∃ σ,
+      M.occupancy σ μ = M.marginalOccupancy (M.historyJointLaw π μ) ∧
+        OptimizationDynamics.FiniteProbability.expectation μ (M.policyValue σ) = M.historyReturn π μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMDP.stationary_realization_of_history_policy
+
+/--
+info: @OptimizationDynamics.FiniteMDP.optimalValue_le_historyReturn : ∀ {S : Type u_1} {A : S → Type u_2} [inst : Fintype S]
+  [inst_1 : (s : S) → Fintype (A s)] (M : OptimizationDynamics.FiniteMDP S A) [inst_2 : ∀ (s : S), Nonempty (A s)]
+  (π : OptimizationDynamics.FullHistoryPolicy A) {μ : S → ℝ},
+  μ ∈ OptimizationDynamics.simplex S →
+    OptimizationDynamics.FiniteProbability.expectation μ M.optimalValue ≤ M.historyReturn π μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMDP.optimalValue_le_historyReturn
+
+/--
+info: @OptimizationDynamics.FiniteMDP.exists_optimal_full_history_policy : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] (M : OptimizationDynamics.FiniteMDP S A)
+  [inst_2 : ∀ (s : S), Nonempty (A s)],
+  ∃ π,
+    ∀ μ ∈ OptimizationDynamics.simplex S,
+      M.historyReturn π μ = OptimizationDynamics.FiniteProbability.expectation μ M.optimalValue ∧
+        ∀ (σ : OptimizationDynamics.FullHistoryPolicy A), M.historyReturn π μ ≤ M.historyReturn σ μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMDP.exists_optimal_full_history_policy
+
+/--
+info: @OptimizationDynamics.FiniteProbability.exists_invariant_distribution : ∀ {S : Type u_1} [inst : Fintype S] [Nonempty S]
+  {K : S → S → ℝ},
+  (∀ (s : S), K s ∈ OptimizationDynamics.simplex S) → ∃ μ, OptimizationDynamics.FiniteProbability.IsInvariant K μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.exists_invariant_distribution
+
+/--
+info: @OptimizationDynamics.FiniteProbability.existsUnique_invariant_distribution : ∀ {S : Type u_1} [inst : Fintype S]
+  [Nonempty S] {K : S → S → ℝ},
+  (∀ (s : S), K s ∈ OptimizationDynamics.simplex S) →
+    ∀ {ν : S → ℝ},
+      ν ∈ OptimizationDynamics.simplex S →
+        ∀ {δ : ℝ}, 0 < δ → (∀ (s t : S), δ * ν t ≤ K s t) → ∃! μ, OptimizationDynamics.FiniteProbability.IsInvariant K μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.existsUnique_invariant_distribution

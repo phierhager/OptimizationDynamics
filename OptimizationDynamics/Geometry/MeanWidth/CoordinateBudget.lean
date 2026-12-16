@@ -5,11 +5,16 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
+import OptimizationDynamics.Meta.Provenance
+
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith.Frontend
 
 /-!
 # Additive coordinate and edge-precision budgets
+
+The placed-tensor applications are motivated by [openai2026a] and
+[openai2026b]. These references concern the geometric model.
 
 This is generic certificate composition. Mean-width stability under paired
 coordinate errors and convex-path enumeration are proved in the research note,
@@ -22,6 +27,7 @@ namespace OptimizationDynamics.MeanWidthBudget
 
 /-- A simultaneous coordinate error `delta` and polygon edge margin `gamma`
 turn an integer-path certificate into an additive approximation. -/
+@[main_result, folklore]
 theorem coordinate_selection_certificate {ι : Type*} (truth rounded : ι → ℝ)
     (lower delta gamma epsilon : ℝ) (chosen : ι)
     (hcoordinate : ∀ i, |truth i - rounded i| ≤ delta)
@@ -35,6 +41,7 @@ theorem coordinate_selection_certificate {ι : Type*} (truth rounded : ι → �
   linarith
 
 /-- The resulting interval for an optimum has the requested absolute width. -/
+@[folklore]
 theorem coordinate_interval_width (lower delta gamma epsilon : ℝ)
     (hbudget : 2 * delta + gamma ≤ epsilon) :
     (lower + gamma + delta) - (lower - delta) ≤ epsilon := by

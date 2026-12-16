@@ -7,31 +7,34 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 135 classified results.
+Summary: 236 classified results.
 
 ## Overview
 
-| Problem class | Linear-span first-order | Any first order | Gradient descent–ascent | Mirror descent | Follow the regularized leader | Follow the perturbed leader | Multiplicative weights | Mirror-Prox | Optimistic gradient | Optimistic mirror descent | Popov | Proximal point | Proximal gradient | Accelerated proximal gradient | Projected gradient | FISTA | Picard | Krasnosel'skiĭ–Mann | Forward–backward | Forward–backward–forward | Douglas–Rachford | Davis–Yin | Chambolle–Pock | Robbins–Monro | Halpern | Fictitious play | Better response | Bandit | Smooth best response | Mirror flow | Gradient flow | Transport damping flow | Monotone finite difference | Accelerated gradient flow | Accelerated gradient | Gradient descent | Subgradient | Feedback iteration | Sufficient decrease | Langevin | Newton | Consensus |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| General |  |  |  | Regret |  | Regret | Regret | Regret |  | Regret |  |  |  |  |  |  | Last iterate | Last iterate |  |  |  |  |  | Flow tracking | Last iterate |  |  | Regret |  |  |  |  | Flow tracking |  |  |  |  | Last iterate |  |  | Last iterate | Last iterate |
-| Monotone |  |  |  |  |  |  |  | Best iterate, Ergodic, High probability, In expectation, Last iterate |  |  | Last iterate | Last iterate |  |  |  |  |  |  |  | Last iterate | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Strongly monotone |  |  |  |  |  |  |  |  |  |  | Last iterate | Last iterate |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  | Last iterate |  |  |
-| Cocoercive |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Minty |  |  |  | Almost sure, Best iterate, Last iterate, Subsequential |  |  |  | Best iterate, Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |
-| Weak Minty |  |  |  |  |  |  |  | Best iterate, Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Strong Minty |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Almost sure, In expectation |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Convex-concave |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Ergodic, Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Bilinear |  |  | Non convergence |  |  |  |  | Last iterate, Non convergence | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate, Subsequential |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Regularized |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Potential |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate, Subsequential | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Harmonic |  |  |  |  | Non convergence |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Finite normal form |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Mobius pricing |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate, Lower bound |  |  |  |  |  |  |  |  |  |  |  |  |
-| Transport damping |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |
-| Convex optimization | Lower bound | Lower bound |  | Best iterate, High probability, In expectation, Last iterate, Regret |  |  |  |  |  |  |  |  | Last iterate | Last iterate |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  | Last iterate |  | Last iterate, Lower bound | Best iterate, Regret |  |  |  |  |  |
-| Smooth optimization |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Flow tracking | Best iterate, Last iterate, Subsequential |  |  |  |  |  |  |
-| Polyak–Łojasiewicz |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  | Last iterate |  |  |  |  |  |  |
-| Kurdyka–Łojasiewicz |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |
+| Problem class | Linear-span first-order | Any first order | Gradient descent–ascent | Mirror descent | Follow the regularized leader | Follow the perturbed leader | Multiplicative weights | Mirror-Prox | Optimistic gradient | Optimistic mirror descent | Popov | Proximal point | Proximal gradient | Proximal alternating | Block coordinate | Frank–Wolfe | Accelerated proximal gradient | Projected gradient | FISTA | Picard | Value iteration | Q value iteration | Policy evaluation | Policy iteration | Markov transition | Krasnosel'skiĭ–Mann | Forward–backward | Forward–backward–forward | Douglas–Rachford | Davis–Yin | Chambolle–Pock | Robbins–Monro | Halpern | Fictitious play | Better response | Bandit | Smooth best response | Mirror flow | Gradient flow | Transport damping flow | Monotone finite difference | Accelerated gradient flow | Accelerated gradient | Gradient descent | Subgradient | Feedback iteration | Sufficient decrease | Langevin | Newton | Consensus |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| General |  |  |  | Regret |  | Regret | Regret | Regret |  | Regret |  |  | Last iterate | Last iterate | Last iterate, Subsequential | Last iterate |  |  |  | Last iterate |  |  |  |  |  | Last iterate |  |  |  |  |  | Flow tracking | Last iterate |  |  | Regret |  |  |  |  | Flow tracking |  |  |  |  | Last iterate |  |  | Last iterate | Last iterate |
+| Discounted mdp |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate | Last iterate | Last iterate | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Discounted stochastic game |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Finite markov chain |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | In expectation, Total variation |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Monotone |  |  |  |  |  |  |  | Best iterate, Ergodic, High probability, In expectation, Last iterate |  |  | Last iterate | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Strongly monotone |  |  |  |  |  |  |  |  |  |  | Last iterate | Last iterate |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  | Last iterate |  |  |
+| Cocoercive |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Minty |  |  |  | Almost sure, Best iterate, Last iterate, Subsequential |  |  |  | Best iterate, Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |
+| Weak Minty |  |  |  |  |  |  |  | Best iterate, Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Strong Minty |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Almost sure, In expectation |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Convex-concave |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Ergodic, Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Bilinear |  |  | Non convergence |  |  |  |  | Last iterate, Non convergence | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate, Subsequential |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Regularized |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Potential |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate, Subsequential | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Harmonic |  |  |  |  | Non convergence |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Finite normal form |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Mobius pricing |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate, Lower bound |  |  |  |  |  |  |  |  |  |  |  |  |
+| Transport damping |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |
+| Convex optimization | Lower bound | Lower bound |  | Best iterate, High probability, In expectation, Last iterate, Regret |  |  |  |  |  |  |  |  | Last iterate |  | In expectation, Last iterate, Subsequential | Best iterate, Last iterate | Last iterate |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  | Last iterate |  | Last iterate, Lower bound | Best iterate, Regret |  |  |  |  |  |
+| Smooth optimization |  |  |  |  |  |  |  |  |  |  |  |  |  |  | In expectation, Last iterate | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Flow tracking | Best iterate, Last iterate, Subsequential |  |  |  |  |  |  |
+| Polyak–Łojasiewicz |  |  |  |  |  |  |  |  |  |  |  |  |  |  | In expectation |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  | Last iterate |  |  |  |  |  |  |
+| Kurdyka–Łojasiewicz |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |
 
 ## Results
 
@@ -52,6 +55,34 @@ Summary: 135 classified results.
 - **mirrorProx**, regret, O(1): `OptimizationDynamics.mirrorProx_weighted_regret_le` ([cohen2021], Proposition 1 (arXiv v2))
 - **optimisticMirrorDescent**, regret, initial divergence plus the sum of squared dual prediction errors: `OptimizationDynamics.optimisticMirrorDescentOn_prediction_regret_bound` ([rakhlin2013], Lemma 2, optimistic mirror descent)
 - **optimisticMirrorDescent**, regret, controlled by squared first-order variation of the loss sequence: `OptimizationDynamics.optimisticMirrorDescent_variation_regret_bound` ([rakhlin2013], Lemma 2, previous loss as a predictable process)
+- **proximalGradient**, lastIterate, Constructed accepted step with uniform descent and relative error: `OptimizationDynamics.proximalGradient_backtracking_residual_le` ([paperlib2026q])
+- **proximalGradient**, lastIterate, Finite backtracking and positive uniform stepsize bound: `OptimizationDynamics.proximalGradient_backtracking_stepsize_le_of_quadratic_upper` ([paperlib2026q])
+- **proximalGradient**, lastIterate, Constructed trajectory with uniform descent and relative error: `OptimizationDynamics.proximalGradient_backtracking_trajectory_residual_le` ([paperlib2026q])
+- **proximalGradient**, lastIterate, Constructed finite-length path and critical limit under local KL: `OptimizationDynamics.proximalGradient_backtracking_trajectory_tendsto_of_compact_sublevel` ([attouch2013], Theorem 2.9, constructed proximal-gradient specialization)
+- **proximalAlternating**, lastIterate, Finite-competitor comparison for subsequence energy continuity: `OptimizationDynamics.proximalAlternating_comparison_le` ([attouch2010])
+- **proximalAlternating**, lastIterate, Uniform sufficient decrease from two actual block minima: `OptimizationDynamics.proximalAlternating_energy_le` ([attouch2010])
+- **proximalAlternating**, lastIterate, Constructed composite subgradient with standard relative error: `OptimizationDynamics.proximalAlternating_residual_le` ([attouch2010])
+- **proximalAlternating**, lastIterate, Constructed infinite proximal alternating path: `OptimizationDynamics.proximalAlternating_trajectory_exists` ([attouch2010])
+- **proximalAlternating**, lastIterate, Constructed finite-length alternating path and critical limit under local KL: `OptimizationDynamics.proximalAlternating_trajectory_tendsto_of_compact_sublevel` ([attouch2010])
+- **proximalAlternating**, lastIterate, Constructed successive proximal block minima: `OptimizationDynamics.proximalAlternating_update_exists` ([attouch2010])
+- **blockCoordinate**, lastIterate, Monotone nonincreasing exact cyclic objective values: `OptimizationDynamics.IsCyclicBlockCoordinateSequence.antitone_obj` ([paperlib2026s])
+- **blockCoordinate**, lastIterate, Intermediate objectives between consecutive cyclic sweep values: `OptimizationDynamics.IsCyclicBlockCoordinateSequence.prefix_bounds` ([paperlib2026s])
+- **blockCoordinate**, subsequential, Coordinatewise global optimality of cluster points: `OptimizationDynamics.blockCoordinate_cluster_minima_of_unique_first` ([paperlib2026r])
+- **blockCoordinate**, subsequential, Constructed path and nonempty compact critical limit set: `OptimizationDynamics.blockCoordinate_critical_trajectory_exists` ([paperlib2026r])
+- **blockCoordinate**, lastIterate, Constructed exact coordinate path in a compact initial sublevel: `OptimizationDynamics.blockCoordinate_trajectory_exists` ([paperlib2026r])
+- **blockCoordinate**, lastIterate, Constructed critical limit from a compact sublevel and critical uniqueness: `OptimizationDynamics.blockCoordinate_trajectory_tendsto_of_unique_critical` ([paperlib2026r])
+- **blockCoordinate**, lastIterate, Constructed two-block exact minima and monotone objective values: `OptimizationDynamics.blockCoordinate_update_exists` ([paperlib2026r])
+- **blockCoordinate**, subsequential, Finite-valued coordinatewise global minima at cluster points: `OptimizationDynamics.cyclicBlockCoordinate_cluster_minima` ([paperlib2026s])
+- **blockCoordinate**, lastIterate, Regular stationarity of finite feasible coordinate minima: `OptimizationDynamics.cyclicBlockCoordinate_regular_stationary_of_minima` ([paperlib2026s])
+- **blockCoordinate**, subsequential, Constructed cyclic path with nonempty compact regular-stationary limit set: `OptimizationDynamics.cyclicBlockCoordinate_stationary_trajectory_exists` ([paperlib2026s])
+- **blockCoordinate**, subsequential, Finite-valued coordinatewise global minima at cluster points: `OptimizationDynamics.cyclicBlockCoordinate_subseq_minima` ([paperlib2026s])
+- **blockCoordinate**, lastIterate, Uniform sufficient decrease with coefficient μ/2 from actual coordinate minima: `OptimizationDynamics.cyclicBlockCoordinate_sufficient_decrease` ([attouch2013], Exact finite cyclic sufficient decrease)
+- **blockCoordinate**, lastIterate, Constructed exact finite cyclic coordinate sweep: `OptimizationDynamics.cyclicBlockCoordinate_sweep_exists` ([paperlib2026s])
+- **blockCoordinate**, lastIterate, Constructed finite cyclic path and intermediate sublevel containment: `OptimizationDynamics.cyclicBlockCoordinate_trajectory_exists` ([paperlib2026s])
+- **blockCoordinate**, lastIterate, Constructed stationary limit under critical uniqueness: `OptimizationDynamics.cyclicBlockCoordinate_trajectory_tendsto_of_unique_stationary` ([paperlib2026s])
+- **blockCoordinate**, subsequential, Finite-valued coordinatewise global minima at cluster points: `OptimizationDynamics.twoBlockCoordinate_cluster_minima` ([paperlib2026s])
+- **blockCoordinate**, subsequential, Constructed cyclic path with nonempty compact regular-stationary limit set: `OptimizationDynamics.twoBlockCoordinate_stationary_trajectory_exists` ([paperlib2026s])
+- **frankWolfe**, lastIterate, Monotone convergence of actual line-search objective levels under continuity: `OptimizationDynamics.frankWolfeLineSearch_objective_monotone_limit` ([paperlib2026a])
 - **picard**, lastIterate, weak convergence with summable additive errors and vanishing residual: `OptimizationDynamics.IsAveraged.inexact_weak_convergence` ([combettes2004], Perturbed iterations of averaged operators)
 - **picard**, lastIterate: `OptimizationDynamics.IsAveraged.iterate_weak_convergence` ([bauschke2017], Krasnosel'skiĭ–Mann iteration)
 - **krasnoselskiiMann**, lastIterate: `OptimizationDynamics.krasnoselskiiMann_weak_convergence` ([bauschke2017], Krasnosel'skiĭ–Mann iteration)
@@ -63,6 +94,38 @@ Summary: 135 classified results.
 - **feedbackIteration**, lastIterate, Geometric transient with weighted disturbance budget: `OptimizationDynamics.pointwiseIQC_quadratic_lyapunov_certificate_disturbance` (folklore)
 - **newton**, lastIterate, Scaled error at most its initial value to the power 2ⁿ: `OptimizationDynamics.newton_local_quadratic_convergence` ([nocedal2006], Theorem 3.5, local quadratic convergence)
 - **consensus**, lastIterate, Supremum norm factor (1 − |I|δ)ⁿ: `OptimizationDynamics.consensus_distance_to_average_le_geometric` ([degroot1974], Linear consensus and stochastic matrices)
+
+### `discountedMDP`
+
+- **valueIteration**, lastIterate, discount^n times initial value error: `OptimizationDynamics.FiniteMDP.valueIteration_error_le` ([puterman1994], Chapter 6, contraction error bounds)
+- **valueIteration**, lastIterate, successive-iterate residual / (1 - discount): `OptimizationDynamics.FiniteMDP.valueIteration_error_le_residual` (folklore)
+- **valueIteration**, lastIterate, geometric with factor discount: `OptimizationDynamics.FiniteMDP.valueIteration_last_iterate_convergence` ([puterman1994], Chapter 6, value iteration)
+- **qValueIteration**, lastIterate, discount^n times initial action-value error: `OptimizationDynamics.FiniteMDP.qValueIteration_error_le` (folklore)
+- **qValueIteration**, lastIterate, successive-iterate residual / (1 - discount): `OptimizationDynamics.FiniteMDP.qValueIteration_error_le_residual` (folklore)
+- **qValueIteration**, lastIterate, geometric policy-value convergence: `OptimizationDynamics.FiniteMDP.qValueIteration_greedy_policy_convergence` (folklore)
+- **qValueIteration**, lastIterate, geometric with factor discount: `OptimizationDynamics.FiniteMDP.qValueIteration_last_iterate_convergence` ([puterman1994], Chapter 6, discounted action-value iteration)
+- **qValueIteration**, lastIterate, 2 discount^n times initial Q-error / (1 - discount): `OptimizationDynamics.FiniteMDP.qValueIteration_policy_error_le` (folklore)
+- **policyEvaluation**, lastIterate: `OptimizationDynamics.FiniteMDP.policyEvaluation_last_iterate_convergence` ([puterman1994], Chapter 6, policy evaluation)
+- **policyIteration**, lastIterate, finite attainment of the optimal value: `OptimizationDynamics.FiniteMDP.policyIteration_finite_optimality` ([puterman1994], Chapter 6, finite policy iteration)
+- **policyIteration**, lastIterate, geometric with factor discount: `OptimizationDynamics.FiniteMDP.policyIteration_last_iterate_convergence` ([puterman1994], Chapter 6, policy iteration)
+- **policyIteration**, lastIterate, one-step contraction by discount: `OptimizationDynamics.FiniteMDP.policyIteration_one_step_error_le` (folklore)
+
+### `discountedStochasticGame`
+
+- **valueIteration**, lastIterate, Bellman residual / (1 - discount): `OptimizationDynamics.FiniteZeroSumGame.shapley_error_le_residual` (folklore)
+- **valueIteration**, lastIterate, geometric extracted-policy payoff convergence: `OptimizationDynamics.FiniteZeroSumGame.shapley_extracted_value_convergence` (folklore)
+- **valueIteration**, lastIterate, 2 discount^n initial error / (1-discount): `OptimizationDynamics.FiniteZeroSumGame.shapley_extracted_value_error_le` (folklore)
+- **valueIteration**, lastIterate, geometric with factor discount: `OptimizationDynamics.FiniteZeroSumGame.shapley_last_iterate_convergence` ([shapley1953], Successive approximation of the stochastic-game value)
+- **valueIteration**, lastIterate, 2(1+discount) discount^n initial error / (1-discount): `OptimizationDynamics.FiniteZeroSumGame.shapley_policy_gap_le` (folklore)
+- **valueIteration**, lastIterate, discount^n times initial value error: `OptimizationDynamics.FiniteZeroSumGame.shapley_value_error_le` (folklore)
+
+### `finiteMarkovChain`
+
+- **markovTransition**, inExpectation, O(1 / horizon): `OptimizationDynamics.FiniteProbability.markovChain_expected_average_convergence` (folklore)
+- **markovTransition**, inExpectation, 2 times Poisson-bias norm / horizon: `OptimizationDynamics.FiniteProbability.markovChain_expected_average_error_le` (folklore)
+- **markovTransition**, totalVariation, (1 - minorization mass)^n times initial distance: `OptimizationDynamics.FiniteProbability.markovChain_l1_error_le` (folklore)
+- **markovTransition**, totalVariation, (1 - minorization mass)^n: `OptimizationDynamics.FiniteProbability.markovChain_l1_mixing_le` (folklore)
+- **markovTransition**, totalVariation, uniform geometric mixing: `OptimizationDynamics.FiniteProbability.markovChain_total_variation_convergence` (folklore)
 
 ### `monotone`
 
@@ -87,6 +150,7 @@ Summary: 135 classified results.
 - **proximalPoint**, lastIterate, Factor 1 / (1 + γ μ) when γ, μ > 0: `OptimizationDynamics.proximalPoint_linear_convergence` ([rockafellar1976], Theorem 2, linear convergence)
 - **projectedGradient**, lastIterate, Geometric distance bound: `OptimizationDynamics.Splitting.projectedGradient_linear_convergence_of_strong_monotonicity` ([facchinei2004], Projection method for strongly monotone VIs)
 - **gradientFlow**, lastIterate, Squared distance factor exp(−2 μ t): `OptimizationDynamics.IsGradientFlow.exponential_contraction` ([ambrosio2008], Chapter 1, contraction of convex gradient flows)
+- **gradientFlow**, lastIterate, Constructed stationary point and exponential convergence of actual flows: `OptimizationDynamics.gradientFlow_exists_stationary_tendsto_of_strongly_monotone` ([ambrosio2008], Chapter 1, contraction of convex gradient flows)
 - **langevin**, lastIterate, Squared distance factor (1 − 2 h μ + h² L²)ⁿ: `OptimizationDynamics.ula_synchronous_coupling_contraction` ([dalalyan2017], Synchronous coupling and contraction)
 
 ### `cocoercive`
@@ -192,11 +256,30 @@ Summary: 135 classified results.
 - **mirrorDescent**, regret, expected stepsize-weighted objective errors: `OptimizationDynamics.stochasticMirrorDescentOn_weighted_regret_in_expectation_le` ([nemirovski2009], Section 2, mirror descent SA expectation bound)
 - **proximalGradient**, lastIterate, Geometric objective gap with factor 1/(1+γμ): `OptimizationDynamics.proximalGradient_linear_convergence` ([nesterov2013], Strongly convex composite gradient schemes)
 - **proximalGradient**, lastIterate, O(1/n) objective gap: `OptimizationDynamics.proximalGradient_objective_gap_le` ([beckt2009], Theorem 3.1)
+- **blockCoordinate**, inExpectation, Actual one-step uniformly averaged accelerated coordinate Lyapunov decrease: `OptimizationDynamics.acceleratedBlockGradientStep_averaged_energy_le` ([paperlib2026w])
+- **blockCoordinate**, inExpectation, Actual accelerated sampled objective gap O(M²/(n+2M)²) at iteration n+1: `OptimizationDynamics.acceleratedBlockGradient_expected_objective_le` ([paperlib2026w])
+- **blockCoordinate**, subsequential, Global minimum cluster points without slice uniqueness: `OptimizationDynamics.cyclicBlockCoordinate_cluster_minimizer_of_convex` ([paperlib2026t])
+- **blockCoordinate**, subsequential, Constructed global-minimum cluster set and convergence of objective values: `OptimizationDynamics.cyclicBlockCoordinate_minimizing_trajectory_exists` ([paperlib2026t])
+- **blockCoordinate**, lastIterate, Constructed convergence to a unique global minimum: `OptimizationDynamics.cyclicBlockCoordinate_trajectory_tendsto_of_unique_minimizer` ([paperlib2026t])
+- **frankWolfe**, lastIterate, Constructed oracle and actual path with objective, true-gap and minimizing limits: `OptimizationDynamics.frankWolfeInexactOracle_rates` ([paperlib2026z])
+- **frankWolfe**, bestIterate, True VI gap at most 9 L diam(C)^2 (1+δ)/(2(K+1)) for an actual inexact iterate: `OptimizationDynamics.frankWolfeInexact_exists_gap_le` ([paperlib2026z])
+- **frankWolfe**, lastIterate, Actual inexact-oracle objective values converge to a constructed minimum: `OptimizationDynamics.frankWolfeInexact_exists_minimum_tendsto` ([paperlib2026z])
+- **frankWolfe**, lastIterate, Actual inexact-oracle objective error at most 2 L diam(C)^2 (1+δ)/(n+2): `OptimizationDynamics.frankWolfeInexact_objective_le` ([paperlib2026z])
+- **frankWolfe**, bestIterate, Actual exact-line-search VI gap at most 9 L diam(C)^2/(2(K+1)) in [K,2K]: `OptimizationDynamics.frankWolfeLineSearch_exists_gap_le` ([paperlib2026z])
+- **frankWolfe**, lastIterate, Actual exact-line-search objectives converge to a constructed minimum: `OptimizationDynamics.frankWolfeLineSearch_exists_minimum_tendsto` ([paperlib2026z])
+- **frankWolfe**, lastIterate, Actual exact-line-search objective error at most 2 L diam(C)^2/(n+2): `OptimizationDynamics.frankWolfeLineSearch_objective_le` ([paperlib2026z])
+- **frankWolfe**, bestIterate, Actual positive-smoothness short-step VI gap at most 9 L diam(C)^2/(2(K+1)): `OptimizationDynamics.frankWolfeShortStepIterate_exists_gap_le` ([paperlib2026z])
+- **frankWolfe**, lastIterate, Actual positive-smoothness short-step objectives converge to a constructed minimum: `OptimizationDynamics.frankWolfeShortStepIterate_exists_minimum_tendsto` ([paperlib2026z])
+- **frankWolfe**, lastIterate, Actual positive-smoothness short-step objective error at most 2 L diam(C)^2/(n+2): `OptimizationDynamics.frankWolfeShortStepIterate_objective_le` ([paperlib2026z])
+- **frankWolfe**, bestIterate, VI gap at most 9 L diam(C)^2/(2(K+1)) at an actual iterate in [K,2K]: `OptimizationDynamics.frankWolfe_exists_gap_le` ([paperlib2026z])
+- **frankWolfe**, lastIterate, Actual objective values converge to a constructed compact-domain minimum: `OptimizationDynamics.frankWolfe_exists_minimum_tendsto` ([paperlib2026z])
+- **frankWolfe**, lastIterate, Objective error at most 2 L diam(C)^2/(n+2) for the actual canonical path: `OptimizationDynamics.frankWolfe_objective_le` ([paperlib2026z])
 - **acceleratedProximalGradient**, lastIterate, Accelerated geometric factor 1 − √(γ μ): `OptimizationDynamics.acceleratedProximalGradient_linear_convergence` ([nesterov2013], Accelerated composite gradient scheme for strong convexity)
 - **fista**, lastIterate, O(1/n²) objective gap: `OptimizationDynamics.fista_objective_gap_le` ([beckt2009], Theorem 4.4, constant-step FISTA)
 - **fista**, lastIterate, Factor 1/2 per epoch of ⌈√(8/(γμ))⌉+1 proximal evaluations: `OptimizationDynamics.restartedFista_halving_rate` ([fercoq2019], Fixed restart under quadratic growth)
 - **fista**, lastIterate, Epoch factor q = 4/(γ μ (n+2)²), geometric convergence for q < 1: `OptimizationDynamics.restartedFista_linear_convergence` ([fercoq2019], FISTA restart under quadratic growth)
 - **gradientFlow**, lastIterate, O(1/t) objective gap: `OptimizationDynamics.IsGradientFlow.objective_gap_le_inv_time` ([su2016], Introduction, ordinary gradient flow)
+- **gradientFlow**, lastIterate, Actual constructed flow objective gap at most initial squared distance/(2t): `OptimizationDynamics.gradientFlow_objective_gap_le_inv_time` ([su2016], Introduction, ordinary gradient flow)
 - **acceleratedGradientFlow**, lastIterate, objective error ≤ 2 ‖x(0) − p‖² / t²: `OptimizationDynamics.acceleratedGradientFlow_objective_gap_le_inv_sq_time` ([su2016], Theorem 3, continuous-time convergence rate)
 - **acceleratedGradientFlow**, lastIterate, Objective gap ≤ E(0) exp(-β(t)): `OptimizationDynamics.bregmanLagrangianFlow_objective_gap_le_of_ideal_scaling` ([wibisono2016], Objective rate under ideal scaling)
 - **gradientDescent**, lowerBound, Objective gap L R² / (4n+2) attained for every horizon: `OptimizationDynamics.gradientDescent_exact_worst_case` ([taylor2017], Section 4.1, piecewise linear-quadratic worst-case instance)
@@ -211,27 +294,60 @@ Summary: 135 classified results.
 
 ### `smoothOptimization`
 
+- **blockCoordinate**, lastIterate, Actual selected-block objective decrease by partial gradient squared over 2Lᵢ: `OptimizationDynamics.blockGradientStep_objective_le` ([paperlib2026v])
+- **blockCoordinate**, inExpectation, Best expected full-gradient square before T at most 2C times initial gap over T: `OptimizationDynamics.blockGradient_best_expected_gradient_sq_le` ([paperlib2026v])
+- **blockCoordinate**, inExpectation, Summable expected full-gradient squares for actual sampled paths: `OptimizationDynamics.blockGradient_expected_gradient_sq_summable` ([paperlib2026v])
+- **blockCoordinate**, inExpectation, Expected convex objective gap at most 2CR²/n on bounded initial sublevels: `OptimizationDynamics.blockGradient_expected_objective_le_of_convex` ([paperlib2026v])
+- **blockCoordinate**, inExpectation, Expected objective gap at most (1-μ/C)^n times initial gap under PL: `OptimizationDynamics.blockGradient_expected_objective_le_of_polyak_lojasiewicz` ([paperlib2026v])
+- **blockCoordinate**, lastIterate, Actual new-gradient relative error with coefficient (m+1)L: `OptimizationDynamics.cyclicBlockCoordinate_gradient_relative_error` ([attouch2013], Exact finite cyclic relative error)
+- **frankWolfe**, lastIterate, Monotone convergence of actual short-step objective levels, including L=0: `OptimizationDynamics.frankWolfeShortStepIterate_objective_monotone_limit` ([paperlib2026a])
 - **acceleratedGradient**, flowTracking, Uniform grid error O(√h) as h → 0: `OptimizationDynamics.nesterovPhase_mesh_error_le` ([su2016], Theorem 2, continuous-time limit of Nesterov's method)
 - **gradientDescent**, bestIterate, O(1/T) squared gradient norm: `OptimizationDynamics.gradientDescent_best_gradient_norm_sq_le` ([nesterov2018], Section 1.2.3, the gradient method)
 - **gradientDescent**, subsequential: `OptimizationDynamics.gradientDescent_cluster_point_is_critical` ([nesterov2018], Section 1.2.3, stationarity of gradient descent)
 - **gradientDescent**, lastIterate, Summable squared gradients: `OptimizationDynamics.gradientDescent_gradient_norm_sq_summable` ([nesterov2018], Section 1.2.3, the gradient method)
+- **gradientDescent**, lastIterate, Actual gradient square at most 2L times the objective gap: `OptimizationDynamics.gradientStep_gradient_norm_sq_le_objective_gap` ([paperlib2026x])
 - **gradientDescent**, bestIterate, O(1/T) squared Riemannian gradient norm: `OptimizationDynamics.riemannianGradientDescent_best_gradient_norm_sq_le` ([boumal2019], Gradient-descent complexity for first-order stationarity)
 - **gradientDescent**, lastIterate, Riemannian sufficient decrease: `OptimizationDynamics.riemannianGradientStep_sufficient_decrease` ([boumal2019], Assumption A3, sufficient decrease for retraction gradient descent)
 
 ### `polyakLojasiewicz`
 
+- **blockCoordinate**, inExpectation, Constructed fixed period and expected objective factor 1/2 per actual restart: `OptimizationDynamics.restartedAcceleratedBlockGradient_expected_objective_halving` ([paperlib2026y])
+- **blockCoordinate**, inExpectation, Product of derived epoch factors for actual accelerated coordinate restarts: `OptimizationDynamics.restartedAcceleratedBlockGradient_expected_objective_le` ([paperlib2026y])
+- **blockCoordinate**, inExpectation, Actual fixed-period accelerated coordinate restarts with geometric expected PL gaps: `OptimizationDynamics.restartedAcceleratedBlockGradient_expected_objective_le_of_fixed_period` ([paperlib2026y])
+- **blockCoordinate**, inExpectation, Expected factor 1/2 per counted epoch above a constructed length threshold: `OptimizationDynamics.restartedAcceleratedBlockGradient_expected_objective_le_of_long_epochs` ([paperlib2026y])
+- **blockCoordinate**, inExpectation, Universal actual restart decay after 2^p epochs with exact coordinate work: `OptimizationDynamics.restartedAcceleratedBlockGradient_expected_objective_le_of_universal_schedule` ([paperlib2026y])
+- **blockCoordinate**, inExpectation, Constructed eventual phase for PL-independent universal coordinate restart periods: `OptimizationDynamics.restartedAcceleratedBlockGradient_universal_rate_exists` ([paperlib2026y])
 - **gradientFlow**, lastIterate, Objective factor exp(−2 μ t): `OptimizationDynamics.IsGradientFlow.objective_gap_exponential_decay_of_pl` ([karimi2016], Section 2, the PL inequality)
+- **gradientFlow**, lastIterate, Constructed minimum and exponential objective convergence of actual global flows: `OptimizationDynamics.gradientFlow_exists_minimum_tendsto_of_pl` ([karimi2016], Section 2, the PL inequality)
 - **gradientDescent**, lastIterate, Geometric objective gap, factor 1 − η μ: `OptimizationDynamics.gradientDescent_linear_convergence_of_pl` ([karimi2016], Theorem 1, gradient descent under PL)
+- **gradientDescent**, lastIterate, Constructed minimizing limit and finite length in real Hilbert spaces: `OptimizationDynamics.gradientDescent_tendsto_minimum_of_pl` ([paperlib2026x])
+- **gradientDescent**, lastIterate, Constructed minimum attainment and sharp μ/2 quadratic distance bound: `OptimizationDynamics.polyakLojasiewicz_minimum_exists_and_distance_sq_le` ([paperlib2026x])
+- **gradientDescent**, lastIterate, Constructed closest convex minimum with μ/2 quadratic distance growth: `OptimizationDynamics.polyakLojasiewicz_nearest_minimizer_of_convex` ([paperlib2026x])
+- **gradientDescent**, lastIterate, Constructed closest finite-dimensional nonconvex minimum and sharp distance bound: `OptimizationDynamics.polyakLojasiewicz_nearest_minimizer_of_finite_dimensional` ([paperlib2026x])
+- **gradientDescent**, lastIterate, Convex metric quadratic growth implies μ/4 PL without completeness: `OptimizationDynamics.polyakLojasiewicz_of_convex_distance_growth` ([paperlib2026x])
 
 ### `kurdykaLojasiewicz`
 
+- **blockCoordinate**, lastIterate, Constructed finite, geometric, or polynomial objective and distance KL rates: `OptimizationDynamics.cyclicBlockCoordinate_trajectory_rate_trichotomy` ([attouch2013], Exact cyclic KL exponent rates)
+- **blockCoordinate**, lastIterate, Constructed finite length and ordinary critical limit from compact initial sublevel: `OptimizationDynamics.cyclicBlockCoordinate_trajectory_tendsto_of_compact_sublevel` ([attouch2013], Exact cyclic KL convergence)
+- **sufficientDecrease**, lastIterate, Quantitative finite-length tail: `OptimizationDynamics.kurdykaLojasiewicz_distance_bound` ([attouch2013], Theorem 2.9, tail estimate)
 - **sufficientDecrease**, lastIterate, Finite length: `OptimizationDynamics.kurdykaLojasiewicz_finite_length` ([attouch2013], Theorem 2.9, finite length)
+- **sufficientDecrease**, lastIterate, KL exponent objective trichotomy: `OptimizationDynamics.kurdykaLojasiewicz_objective_rate_trichotomy` ([paperlib2026p])
+- **sufficientDecrease**, lastIterate, KL exponent iterate trichotomy: `OptimizationDynamics.kurdykaLojasiewicz_rate_trichotomy` ([paperlib2026p])
+- **sufficientDecrease**, lastIterate, Two-step KL descent estimate: `OptimizationDynamics.kurdykaLojasiewicz_step_bound` ([attouch2013], Theorem 2.9, two-step estimate)
+- **sufficientDecrease**, lastIterate, Constructed cluster level, finite length, and critical limit: `OptimizationDynamics.subdiffKL_critical_convergence_of_compact_descent` ([paperlib2026q])
+- **sufficientDecrease**, lastIterate, Finite length and critical convergence: `OptimizationDynamics.subdiffKL_critical_convergence_of_local_compact` ([attouch2013], Theorem 2.9, critical convergence)
+- **sufficientDecrease**, lastIterate, Constructed critical limit with KL exponent trichotomy: `OptimizationDynamics.subdiffKL_critical_rate_trichotomy_of_local_compact` ([paperlib2026p])
+- **sufficientDecrease**, lastIterate, Finite length from local subdifferential KL: `OptimizationDynamics.subdiffKL_finite_length_of_local_compact` ([attouch2013], Theorem 2.9, intrinsic finite length)
 
 ## Vocabulary
 
 **Problem classes.**
 
 - `general`: no structural assumption beyond regularity (e.g. Lipschitz operators)
+- `discountedMDP`: finite discounted Markov decision problems in cost form
+- `discountedStochasticGame`: finite discounted zero-sum stochastic games
+- `finiteMarkovChain`: finite-state Markov transition kernels and invariant laws
 - `monotone`: monotone operators / monotone games
 - `stronglyMonotone`: strongly monotone operators / games
 - `cocoercive`: cocoercive operators
@@ -274,10 +390,18 @@ Summary: 135 classified results.
 - `popov`: Popov's method / past extragradient
 - `proximalPoint`: proximal point method
 - `proximalGradient`: proximal gradient for composite minimization
+- `proximalAlternating`: successive proximal minimization of two objective slices
+- `blockCoordinate`: successive exact minimization of two coordinate slices
+- `frankWolfe`: conditional gradient / Frank–Wolfe methods
 - `acceleratedProximalGradient`: Nesterov's estimate-sequence acceleration for composite minimization
 - `projectedGradient`: projected gradient / projection method
 - `fista`: FISTA accelerated proximal gradient
 - `picard`: Picard iteration
+- `valueIteration`: Bellman or Shapley value iteration
+- `qValueIteration`: exact action-value Bellman iteration for discounted decision processes
+- `policyEvaluation`: iterative Bellman evaluation of a fixed Markov policy
+- `policyIteration`: exact greedy policy improvement with exact policy evaluation
+- `markovTransition`: propagation of probability laws by a Markov transition kernel
 - `krasnoselskiiMann`: Krasnosel'skiĭ–Mann relaxation of a nonexpansive map
 - `forwardBackward`: forward–backward splitting
 - `forwardBackwardForward`: Tseng forward–backward–forward splitting
@@ -307,6 +431,7 @@ Summary: 135 classified results.
 
 **Modes.**
 
+- `totalVariation`: convergence in total variation of probability laws
 - `ergodic`: convergence of averaged iterates
 - `lastIterate`: convergence of the last iterate
 - `flowTracking`: vanishing tracking error over bounded forward time windows

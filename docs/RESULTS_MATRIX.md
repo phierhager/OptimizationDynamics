@@ -7,7 +7,7 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 266 classified results.
+Summary: 270 classified results.
 
 ## Overview
 
@@ -16,8 +16,8 @@ Summary: 266 classified results.
 | General |  |  |  | Regret |  | Regret | Regret |  | Regret |  |  | Last iterate | Last iterate | Last iterate, Subsequential | Last iterate |  |  |  |  | Last iterate |  |  |  |  |  | Last iterate |  |  |  |  |  | Flow tracking | Last iterate |  |  | Regret |  |  |  |  | Flow tracking |  |  |  |  | Last iterate |  |  | Last iterate | Last iterate |
 | Discounted mdp |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate | Last iterate | Last iterate | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | Discounted stochastic game |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Finite markov chain |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Almost sure, High probability, In expectation, Total variation |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Markov chain |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Almost sure, High probability, Last iterate, Wasserstein one |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Finite markov chain |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Almost sure, High probability, In distribution, In expectation, Total variation |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Markov chain |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Almost sure, High probability, In distribution, Last iterate, Wasserstein one |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | Monotone |  |  |  |  |  |  | Best iterate, Ergodic, High probability, In expectation, Last iterate |  |  | Last iterate | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | Strongly monotone |  |  |  |  |  |  |  |  |  | Last iterate | Last iterate |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  | Last iterate |  |  |
 | Cocoercive |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -121,7 +121,9 @@ Summary: 266 classified results.
 - **markovTransition**, inExpectation, O(1 / horizon): `OptimizationDynamics.FiniteProbability.markovChain_expected_average_convergence` (folklore)
 - **markovTransition**, inExpectation, 2 times Poisson-bias norm / horizon: `OptimizationDynamics.FiniteProbability.markovChain_expected_average_error_le` (folklore)
 - **markovTransition**, highProbability, constructed irreducible Bernstein tails with native row variances: `OptimizationDynamics.FiniteProbability.markovChain_irreducible_bernstein` (folklore)
+- **markovTransition**, inDistribution, constructed Gaussian limit for constant original row variance: `OptimizationDynamics.FiniteProbability.markovChain_irreducible_central_limit` (folklore)
 - **markovTransition**, highProbability, constructed irreducible all-time native variance-budget tail: `OptimizationDynamics.FiniteProbability.markovChain_irreducible_freedman` (folklore)
+- **markovTransition**, inDistribution, Gaussian limit for every finite irreducible observable: `OptimizationDynamics.FiniteProbability.markovChain_irreducible_gaussian_limit` (folklore)
 - **markovTransition**, totalVariation, constructed geometric mixing from irreducibility and holding: `OptimizationDynamics.FiniteProbability.markovChain_irreducible_holding_mixing` (folklore)
 - **markovTransition**, highProbability, irreducible empirical tails with constructed bias constant: `OptimizationDynamics.FiniteProbability.markovChain_irreducible_sampled_concentration` (folklore)
 - **markovTransition**, almostSure, actual empirical averages for every finite irreducible chain: `OptimizationDynamics.FiniteProbability.markovChain_irreducible_sampled_strong_law` ([norris1997], Section 1.10, ergodic theorem)
@@ -142,6 +144,8 @@ Summary: 266 classified results.
 
 - **markovTransition**, lastIterate, weak convergence of actual stationary controlled marginals: `OptimizationDynamics.ControlledMarkovProcess.stationary_trajectory_weak_convergence` (folklore)
 - **markovTransition**, highProbability, variance-sensitive Bernstein sampled-average tail: `OptimizationDynamics.markovChain_poisson_bernstein` (folklore)
+- **markovTransition**, inDistribution, Gaussian limit under square-root normalization: `OptimizationDynamics.markovChain_poisson_central_limit` (folklore)
+- **markovTransition**, inDistribution, Gaussian limit from actual averaged row variance: `OptimizationDynamics.markovChain_poisson_central_limit_of_variance_average` (folklore)
 - **markovTransition**, highProbability, two-sided exponential sampled-average tail with endpoint correction: `OptimizationDynamics.markovChain_poisson_concentration` (folklore)
 - **markovTransition**, highProbability, time-uniform empirical tail with actual row-variance budget: `OptimizationDynamics.markovChain_poisson_freedman` (folklore)
 - **markovTransition**, highProbability, all-time self-normalized empirical confidence: `OptimizationDynamics.markovChain_poisson_self_normalized` (folklore)
@@ -480,6 +484,7 @@ Summary: 266 classified results.
 - `subsequential`: every cluster point of the iterates is a solution (no convergence claimed)
 - `almostSure`: almost-sure convergence of a stochastic method
 - `inExpectation`: convergence in expectation of a stochastic method
+- `inDistribution`: convergence in distribution of actual normalized stochastic samples
 - `highProbability`: high-probability bounds for a stochastic method
 - `timeUniform`: time-uniform (anytime) high-probability bounds
 - `regret`: regret bounds

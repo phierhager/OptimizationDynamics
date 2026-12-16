@@ -1109,6 +1109,30 @@ evidence; P2 stays 2 Checked, 39 Partial, 23 Open. General-state/unbounded theor
 sharper constants and actual interacting-particle approximations remain.
 Dependency pins are preserved.
 
+## Incorporated bounded martingale and finite irreducible Gaussian limits
+
+Canonical revisions `1f72e347d777cbca14c69e1ceef9a4c907c0e921` and
+`5e24787ec7f140d992ef211d9e9f411a93daafc5` derive actual normalized Gaussian
+limits from original bounded martingale differences. The stronger result uses
+convergence in probability of the actual averaged native conditional-square
+sum. Its characteristic compensation and vanishing Taylor error are derived;
+no characteristic approximation or alternative variance process is supplied.
+
+For original finite irreducible stochastic rows, the existing invariant and
+centered-bias construction and actual sampled strong law discharge the variance
+criterion for every observable and every initial law. Native Slutsky removes
+the bounded original Poisson endpoint correction. A periodic five-state chain
+has common variance and unequal fourth moments; asymmetric binary rows have
+unequal native row variances and computed Gaussian variance `10/27`; a periodic
+deterministic toggle gives a zero-variance Gaussian limit.
+
+The earlier common-variance APIs, all 1,272 earlier statement pins, native weak
+and Sobolev PDE Nash results and permanent theorem identities are retained.
+Nineteen contracts are appended. Entry 4.15 advances Unassessed→Partial, while
+P2 stays 2 Checked, 40 Partial, 22 Open. Particle approximation, propagation of
+chaos, nonlinear mean-field sampling, unbounded increments and general
+Lindeberg or triangular-array results are separate scope.
+
 ## Existing P2 foundations, without inflated coverage
 
 - Finite discounted MFGs already construct occupancies, consistent equilibria,

@@ -176,6 +176,11 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 
 ## Stochastic approximation, online learning, and games
 
+- [Martingale and sampled Markov Gaussian limits](MARTINGALE_CENTRAL_LIMIT.md)
+  derives a bounded martingale CLT from the actual predictable-variance average,
+  then constructs Gaussian sampled limits for every finite irreducible observable
+  from every initial law, including unequal row variances and periodic chains.
+
 - [Original irreducible-chain confidence](IRREDUCIBLE_MARKOV_CONFIDENCE.md)
   constructs the bias and native original row-variance budgets from graph data,
   then gives empirical exponential and Bernstein tails, all-time Freedman bounds,

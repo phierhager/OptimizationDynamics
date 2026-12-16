@@ -1039,6 +1039,13 @@
 "OptimizationDynamics.FiniteProbability.markovChain_irreducible_bernstein" = "Constructed irreducible-chain Bernstein tails with native original row variances"
 "OptimizationDynamics.FiniteProbability.markovChain_irreducible_freedman" = "Constructed all-time irreducible-chain tails under actual native variance budgets"
 "OptimizationDynamics.FiniteProbability.markovChain_irreducible_self_normalized" = "Constructed self-normalized empirical confidence from original finite irreducibility"
+"OptimizationDynamics.bounded_martingale_difference_central_limit" = "Gaussian limit from original bounded martingale differences with common conditional variance"
+"OptimizationDynamics.markovChain_poisson_central_limit" = "Actual sampled Gaussian limit from an original Poisson bias and native row variance"
+"OptimizationDynamics.FiniteProbability.markovChain_irreducible_central_limit" = "Constructed sampled Gaussian limits under original finite irreducibility and constant row variance"
+
+"OptimizationDynamics.bounded_martingale_difference_central_limit_of_variance_average" = "Gaussian limit from bounded original martingale differences and their actual averaged predictable variance"
+"OptimizationDynamics.markovChain_poisson_central_limit_of_variance_average" = "Actual sampled Gaussian limit from the original averaged native row variances"
+"OptimizationDynamics.FiniteProbability.markovChain_irreducible_gaussian_limit" = "Constructed Gaussian sampled limits for every finite irreducible observable and initial law"
 
 "OptimizationDynamics.Transport.Scaling.exists_scaling" = "Constructed positive finite matrix scaling from original kernel and equal-mass marginal data"
 "OptimizationDynamics.Transport.Scaling.entropicCoupling_positive_potentials" = "Derived positivity and additive log potentials of the original full-support entropic optimizer"

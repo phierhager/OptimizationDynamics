@@ -36,6 +36,55 @@ noncomputable def varianceExponential (μ : Measure Ω) (ℱ : Filtration ℕ m�
     (d : ℕ → Ω → ℝ) (t : ℝ) (N : ℕ) (ω : Ω) : ℝ :=
   Real.exp (t * (∑ n ∈ range N, d n ω) - t ^ 2 * predictableVariance μ ℱ d N ω)
 
+/-- The existing original predictable variance has the native one-step sum identity. -/
+theorem predictableVariance_succ (μ : Measure Ω) (ℱ : Filtration ℕ mΩ)
+    (d : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) :
+    predictableVariance μ ℱ d (n + 1) ω = predictableVariance μ ℱ d n ω +
+      μ[fun ω ↦ (d n ω) ^ 2 | ℱ n] ω := by
+  simp only [predictableVariance, sum_range_succ]
+
+/-- The actual accumulated native conditional second moments are adapted. -/
+theorem stronglyMeasurable_predictableVariance (μ : Measure Ω) (ℱ : Filtration ℕ mΩ)
+    (d : ℕ → Ω → ℝ) (n : ℕ) :
+    StronglyMeasurable[ℱ n] (predictableVariance μ ℱ d n) :=
+  (range n).stronglyMeasurable_fun_sum fun k hk ↦
+    (stronglyMeasurable_condExp (μ := μ) (m := ℱ k) (f := fun ω ↦ (d k ω) ^ 2)).mono
+      (ℱ.mono (Nat.le_of_lt (mem_range.mp hk)))
+
+/-- Native conditional positivity gives nonnegativity of the actual predictable variance. -/
+theorem predictableVariance_nonneg (μ : Measure Ω) (ℱ : Filtration ℕ mΩ)
+    (d : ℕ → Ω → ℝ) (n : ℕ) : ∀ᵐ ω ∂μ, 0 ≤ predictableVariance μ ℱ d n ω := by
+  have hq (k : ℕ) : ∀ᵐ ω ∂μ, 0 ≤ μ[fun ω ↦ (d k ω) ^ 2 | ℱ k] ω :=
+    condExp_nonneg (.of_forall fun ω ↦ sq_nonneg (d k ω))
+  filter_upwards [ae_all_iff.mpr hq] with ω hω
+  exact sum_nonneg fun k _ ↦ hω k
+
+/-- Original increment bounds control the actual native conditional square at
+each step; no supplied conditional variance bound is needed. -/
+theorem bounded_condExp_sq_bounds (μ : Measure Ω) (m : MeasurableSpace Ω)
+    (X : Ω → ℝ) (C : ℝ≥0) (hC : ∀ᵐ ω ∂μ, ‖X ω‖ ≤ C) :
+    ∀ᵐ ω ∂μ, 0 ≤ μ[fun ω ↦ (X ω) ^ 2 | m] ω ∧
+      μ[fun ω ↦ (X ω) ^ 2 | m] ω ≤ (C : ℝ) ^ 2 := by
+  apply (condExp_nonneg (.of_forall fun ω ↦ sq_nonneg (X ω))).and
+  apply condExp_le_nonneg_const (sq_nonneg (C : ℝ))
+  filter_upwards [hC] with ω hω
+  simpa only [Real.norm_eq_abs, sq_abs] using pow_le_pow_left₀ (norm_nonneg _) hω 2
+
+/-- Original boundedness controls the existing predictable variance at all
+horizons on one full-measure set. -/
+theorem predictableVariance_bounds (μ : Measure Ω) (ℱ : Filtration ℕ mΩ)
+    (d : ℕ → Ω → ℝ) (C : ℝ≥0) (hC : ∀ n, ∀ᵐ ω ∂μ, ‖d n ω‖ ≤ C) :
+    ∀ᵐ ω ∂μ, ∀ n, 0 ≤ predictableVariance μ ℱ d n ω ∧
+      predictableVariance μ ℱ d n ω ≤ (n : ℝ) * (C : ℝ) ^ 2 := by
+  filter_upwards [ae_all_iff.mpr (fun n ↦ bounded_condExp_sq_bounds μ (ℱ n) (d n) C (hC n))]
+    with ω hω
+  intro n
+  constructor
+  · exact sum_nonneg fun k _ ↦ (hω k).1
+  · calc
+      _ ≤ ∑ _k ∈ range n, (C : ℝ) ^ 2 := sum_le_sum fun k _ ↦ (hω k).2
+      _ = _ := by simp
+
 variable {μ : Measure Ω} [IsProbabilityMeasure μ] {ℱ : Filtration ℕ mΩ} {d : ℕ → Ω → ℝ}
 
 /-- Original boundedness and native conditional centering construct the actual
@@ -52,16 +101,11 @@ theorem bounded_martingale_difference_exponential_supermartingale
     (range n).stronglyMeasurable_fun_sum fun k hk ↦ (hd k).mono (ℱ.mono (mem_range.mp hk))
   have hsmc (n : ℕ) : StronglyMeasurable[ℱ n] (c n) := stronglyMeasurable_condExp
   have hsmV (n : ℕ) : StronglyMeasurable[ℱ n] (V n) :=
-    (range n).stronglyMeasurable_fun_sum fun k hk ↦
-      (hsmc k).mono (ℱ.mono (Nat.le_of_lt (mem_range.mp hk)))
+    stronglyMeasurable_predictableVariance μ ℱ d n
   have hsm (n : ℕ) : StronglyMeasurable[ℱ n] (varianceExponential μ ℱ d t n) :=
     Real.continuous_exp.comp_stronglyMeasurable
       ((stronglyMeasurable_const.mul (hsmA n)).sub (stronglyMeasurable_const.mul (hsmV n)))
-  have hV0 (n : ℕ) : ∀ᵐ ω ∂μ, 0 ≤ V n ω := by
-    have hcn (k : ℕ) : ∀ᵐ ω ∂μ, 0 ≤ c k ω :=
-      condExp_nonneg (.of_forall fun ω ↦ sq_nonneg (d k ω))
-    filter_upwards [ae_all_iff.mpr hcn] with ω hω
-    exact sum_nonneg fun k _ ↦ hω k
+  have hV0 (n : ℕ) : ∀ᵐ ω ∂μ, 0 ≤ V n ω := predictableVariance_nonneg μ ℱ d n
   have hAb (n : ℕ) : ∀ᵐ ω ∂μ, ‖A n ω‖ ≤ (n : ℝ) * C := by
     filter_upwards [ae_all_iff.mpr hC] with ω hω
     calc

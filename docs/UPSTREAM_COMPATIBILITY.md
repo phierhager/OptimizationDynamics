@@ -1974,3 +1974,81 @@ confidence conclusions. The holding chain is an internal solver construction;
 original one-time mixing is not asserted. General-state and unbounded extensions,
 sharper confidence constants and finite interacting-particle/propagation estimates
 remain separate.
+
+## Native characteristic remainders and a martingale Gaussian limit
+
+Mathlib's pinned `Probability/CentralLimitTheorem` was read in full. It supplies
+an i.i.d. real CLT, including zero variance. Its independence-based product
+argument does not prove the present original martingale result. The
+[Taylor bridge](../OptimizationDynamics/ForMathlib/Analysis/SpecialFunctions/Complex/CharacteristicTaylor.lean)
+instead specializes native `Complex.exp_bound` at order three. The
+[conditional characteristic proof](../OptimizationDynamics/Probability/MartingaleCharacteristic.lean)
+reuses native conditional additivity, general scalar multiplication,
+`Complex.ofRealCLM.comp_condExp_comm`, conditional norm bounds, bilinear complex
+pull-out and `integral_condExp`. No conditional expectation or series engine is
+reimplemented. The bound on the actual characteristic recursion is derived from
+original conditional means, second moments and increment bounds.
+
+The [martingale CLT](../OptimizationDynamics/Probability/MartingaleCentralLimit.lean)
+uses native square-root identities, complex `tendsto_one_add_div_pow_exp`, actual
+pushforward characteristic functions and
+`TendstoInDistribution.of_tendsto_charFun`. Native Gaussian characteristic
+functions identify the canonical limit law, including variance zero. The
+[actual Markov extension](MARTINGALE_CENTRAL_LIMIT.md) reuses the existing native
+conditional original row-variance identity and exact Poisson telescoping. Native
+`tendstoInMeasure_of_tendsto_ae` and Slutsky transfer the limit after the bounded
+endpoint correction vanishes. These native APIs were read before use.
+
+This original proof retains its common conditional second moment hypothesis;
+the varying-variance extension below supplies the stronger bounded result.
+The periodic five-state regression has
+original row laws with different fourth moments and the same variance. It tests
+the actual sampled Gaussian limit from raw graph data and every initial law.
+No external probability implementation, toolchain change or new axiom is added.
+
+## Actual averaged predictable variance and finite irreducible Gaussian limits
+
+The [varying-variance martingale CLT](../OptimizationDynamics/Probability/MartingaleVarianceCentralLimit.lean)
+reuses the existing native conditional-square sum as its predictable variance.
+Native conditional nonnegativity and `condExp_le_nonneg_const` derive its
+original increment and horizon bounds. The native real exponential remainder
+controls compensation, while native complex bilinear conditional pull-out and
+the tower identity accumulate the actual compensated characteristic error.
+No alternate variance object, series implementation or assumed approximation
+is introduced.
+
+The pinned `TendstoInMeasure.exists_seq_tendsto_ae`,
+`Filter.tendsto_of_subseq_tendsto` and
+`tendsto_integral_of_dominated_convergence` statements were read before use.
+They replace the random variance compensation under bounded oscillating phases,
+without a new convergence-in-measure or uniform-integrability engine. Native
+Gaussian characteristic functions and Levy convergence identify the limit.
+
+The [finite sampled extension](../OptimizationDynamics/Convergence/MarkovChain/VarianceCentralLimit.lean)
+reuses the previously constructed invariant law and original centered Poisson
+bias, actual conditional row variances, and the raw irreducible sampled strong
+law. Applying that law to the native row variances derives the martingale
+variance criterion for every observable and initial probability. Native Slutsky
+handles the original bounded endpoint correction. Unequal row variances give
+the computed Gaussian variance `10/27`; a periodic toggle gives variance zero.
+All previous pinned contracts, the toolchain and dependency revisions remain.
+General Lindeberg and unbounded-increment martingale forms remain further scope.
+
+## Integrated canonical martingale and finite Markov limit proofs
+
+Canonical revisions `1f72e347d777cbca14c69e1ceef9a4c907c0e921` and
+`5e24787ec7f140d992ef211d9e9f411a93daafc5` retain the earlier common-variance
+APIs and add convergence from the actual averaged native predictable variance.
+The finite irreducible result constructs the invariant probability and centered
+original bias, derives row-variance convergence from the original sampled strong
+law, and constructs the canonical Gaussian limit for every observable and
+initial probability. Unequal row variances and periodic zero-variance chains
+are included. General Lindeberg, triangular-array and unbounded-increment forms
+remain further scope.
+
+The seven new proof modules, original Freedman helper refactor and both
+regressions retain their canonical sources. The new `inDistribution` taxonomy
+key preserves every earlier key. Nineteen contracts follow all 1,272 prior pins;
+old statements, native Sobolev and weak PDE Nash results and permanent theorem
+identities are preserved. Original toolchain and dependency pins are unchanged.
+Only entry 4.15 gains coverage; P2 stays 2 Checked, 40 Partial, 22 Open.

@@ -69,6 +69,7 @@ public import OptimizationDynamics.Convergence.Inertial.Bregman
 public import OptimizationDynamics.Convergence.Inertial.NesterovLimit
 public import OptimizationDynamics.Convergence.Langevin.Synchronous
 public import OptimizationDynamics.Convergence.MarkovChain.Bernstein
+public import OptimizationDynamics.Convergence.MarkovChain.CentralLimit
 public import OptimizationDynamics.Convergence.MarkovChain.Concentration
 public import OptimizationDynamics.Convergence.MarkovChain.Ergodic
 public import OptimizationDynamics.Convergence.MarkovChain.Freedman
@@ -79,6 +80,7 @@ public import OptimizationDynamics.Convergence.MarkovChain.Primitive
 public import OptimizationDynamics.Convergence.MarkovChain.SelfNormalized
 public import OptimizationDynamics.Convergence.MarkovChain.StrongLaw
 public import OptimizationDynamics.Convergence.MarkovChain.TrajectoryMixing
+public import OptimizationDynamics.Convergence.MarkovChain.VarianceCentralLimit
 public import OptimizationDynamics.Convergence.MarkovChain.Wasserstein
 public import OptimizationDynamics.Convergence.MeanField.FiniteFictitiousPlay
 public import OptimizationDynamics.Convergence.Minty.Discrete
@@ -311,6 +313,7 @@ public import OptimizationDynamics.ForMathlib.Analysis.ODE.Flow
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.GlobalLipschitz
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.Nagumo
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.Piecewise
+public import OptimizationDynamics.ForMathlib.Analysis.SpecialFunctions.Complex.CharacteristicTaylor
 public import OptimizationDynamics.ForMathlib.Analysis.SpecialFunctions.ExpQuadratic
 public import OptimizationDynamics.ForMathlib.Analysis.SpecificLimits.Kronecker
 public import OptimizationDynamics.ForMathlib.LinearAlgebra.Matrix.Primitive
@@ -530,10 +533,14 @@ public import OptimizationDynamics.Probability.FreshSamplingProduct
 public import OptimizationDynamics.Probability.ImportanceWeighting
 public import OptimizationDynamics.Probability.MarkovMarginal
 public import OptimizationDynamics.Probability.MartingaleBernstein
+public import OptimizationDynamics.Probability.MartingaleCentralLimit
+public import OptimizationDynamics.Probability.MartingaleCharacteristic
 public import OptimizationDynamics.Probability.MartingaleConcentration
 public import OptimizationDynamics.Probability.MartingaleDifference
 public import OptimizationDynamics.Probability.MartingaleFreedman
 public import OptimizationDynamics.Probability.MartingaleSelfNormalized
+public import OptimizationDynamics.Probability.MartingaleVarianceCentralLimit
+public import OptimizationDynamics.Probability.MartingaleVarianceCharacteristic
 public import OptimizationDynamics.Probability.McKeanVlasov
 public import OptimizationDynamics.Probability.MeanSquareContraction
 public import OptimizationDynamics.Probability.OracleNoise

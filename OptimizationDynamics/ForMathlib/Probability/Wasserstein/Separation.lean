@@ -82,19 +82,9 @@ theorem wassersteinOneEDist_dirac_right (b : X) :
   apply le_antisymm
   · have h := wassersteinOneEDist_map_le (μ := μ) (T := fun _ ↦ b) aemeasurable_const
     simpa only [Measure.map_const, measure_univ, one_smul] using h
-  · refine le_wassersteinOneEDist fun π hπ ↦ ?_
-    have hsnd : ∀ᵐ p ∂π, p.2 = b := by
-      rw [ae_iff, show {p : X × X | ¬p.2 = b} = Prod.snd ⁻¹' {b}ᶜ from rfl,
-        hπ.measure_preimage_snd (measurableSet_singleton b).compl]
-      simp [Measure.dirac_apply' _ (measurableSet_singleton b).compl]
-    have hmap := lintegral_map (μ := π) (by fun_prop : Measurable (fun x : X ↦ edist x b))
-      measurable_fst
-    rw [hπ.map_fst] at hmap
-    calc
-      _ = ∫⁻ p, edist p.1 b ∂π := hmap
-      _ ≤ ∫⁻ p, edist p.1 p.2 ∂π := le_of_eq (lintegral_congr_ae (hsnd.mono fun p hp ↦ by
-        change edist p.1 b = edist p.1 p.2
-        rw [hp]))
+  · exact le_wassersteinOneEDist fun π hπ ↦
+      (hπ.lintegral_eq_of_dirac_right (C := fun z ↦ edist z.1 z.2)
+        (by change Measurable (fun x : X ↦ edist x b); fun_prop)).ge
 
 /-- The actual constant-map coupling to a Dirac probability attains the existing
 extended optimal cost, including infinite moments. -/
@@ -105,8 +95,8 @@ theorem isCoupling_optimal_dirac_right (b : X) :
   have hc : IsCoupling (μ.map (fun x ↦ (x, b))) μ (Measure.dirac b) := by
     simpa only [Measure.map_const, measure_univ, one_smul] using
       isCoupling_map_prodMk μ (T := fun _ ↦ b) aemeasurable_const
-  refine ⟨hc, le_antisymm ?_ (wassersteinOneEDist_le_lintegral hc)⟩
-  exact (lintegral_map_le _ (aemeasurable_id.prodMk aemeasurable_const)).trans_eq
-    (wassersteinOneEDist_dirac_right μ b).symm
+  refine ⟨hc, ?_⟩
+  rw [hc.lintegral_eq_of_dirac_right (C := fun z ↦ edist z.1 z.2)
+    (by change Measurable (fun x : X ↦ edist x b); fun_prop), wassersteinOneEDist_dirac_right]
 
 end ProbabilityTheory

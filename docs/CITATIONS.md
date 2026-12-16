@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 647 literature results, 2 original results, 292 folklore facts.
+Summary: 647 literature results, 2 original results, 296 folklore facts.
 
 ## Results from the literature
 
@@ -959,7 +959,11 @@ Summary: 647 literature results, 2 original results, 292 folklore facts.
 | `ProbabilityTheory.wassersteinOneDist_triangle` | The existing real Wasserstein-1 cost satisfies the triangle inequality when both extended leg costs are finite. These hypotheses exclude its documented infinite-cost `toReal` junk values. |
 | `ProbabilityTheory.wassersteinOneEDist_dirac_right` | Transport to a Dirac probability has exactly the first-moment cost, including infinite moments. The constant transport map attains it and every coupling has that cost. |
 | `ProbabilityTheory.wassersteinOneEDist_eq_zero_iff` | The existing extended W1 cost separates Borel probability measures on a pseudo-extended metric space, without moment or optimal-plan hypotheses. |
+| `ProbabilityTheory.wassersteinOneEDist_le_wassersteinTwoEDist` | Probability normalization bounds W1 by W2 via the original Lp exponent comparison on each actual coupling, without moment or optimizer assumptions. |
 | `ProbabilityTheory.wassersteinOneEDist_triangle` | The existing extended Wasserstein-1 cost satisfies the triangle inequality on second-countable pseudo-extended metric spaces with measurable opens and standard Borel structure. The first two marginals are finite; costs may be infinite and masses may differ. Taking actual coupling infima needs no optimal-plan existence assumption. |
+| `ProbabilityTheory.wassersteinTwoCost_dirac_right` | The exact quadratic transport cost to a Dirac target is the source's second moment, including infinite moments. A constant-map coupling attains it. |
+| `ProbabilityTheory.wassersteinTwoEDist_eq_zero_iff` | Extended W2 separates Borel probabilities, without finite-moment, standard-Borel, completeness or optimal-plan assumptions. |
+| `ProbabilityTheory.wassersteinTwoEDist_triangle` | The extended W2 triangle follows from constructed finite measure gluing, Minkowski and the actual coupling infima. Only the first two marginals need be finite. Costs may be infinite and masses may differ; no optimizer is supplied. |
 | `Set.IsCompact.convexHull_real` | **Compact convex hull theorem.** The convex hull of a compact set in any finite-dimensional real normed space is compact. No nonemptiness is required. |
 | `hellySelection_boundedVariation` | **Helly's selection theorem for functions of bounded variation.** Let `f n i : ℝ → ℝ`, indexed by `n : ℕ` and a countable type `ι`, have total variation at most `V i` and satisfy `\|f n i 0\| ≤ C i`. Then there is a common subsequence along which every `f n i` converges at every point of `ℝ`, and the limits have total variation at most `V i`. |
 | `hellySelection_monotone` | **Helly's selection theorem** (countable families of monotone functions). Let `f n i` be monotone functions `ℝ → ℝ`, indexed by `n : ℕ` and by a countable type `ι`, with `\|f n i x\| ≤ C i`. Then there is a common subsequence along which every `f n i` converges at every point of `ℝ`; the limits are monotone and bounded by `C i`. |

@@ -870,6 +870,12 @@
 "ProbabilityTheory.WassersteinOneProbability.isometry_dirac" = "Isometric Dirac embedding into the first-moment Wasserstein-1 metric"
 "ProbabilityTheory.WassersteinOneProbability.continuous_toProbabilityMeasure" = "Weak continuity of the first-moment Wasserstein-1 probability projection"
 
+
+"ProbabilityTheory.wassersteinTwoEDist_triangle" = "Extended Wasserstein-2 triangle from finite measure gluing and Minkowski"
+"ProbabilityTheory.wassersteinOneEDist_le_wassersteinTwoEDist" = "Comparison of extended Wasserstein-1 and Wasserstein-2 for probabilities"
+"ProbabilityTheory.wassersteinTwoEDist_eq_zero_iff" = "Separation of Borel probabilities by extended Wasserstein-2 distance"
+"ProbabilityTheory.wassersteinTwoCost_dirac_right" = "Exact quadratic transport cost and actual optimizer to a Dirac probability"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

@@ -84,6 +84,32 @@ theorem IsCoupling.measure_preimage_snd (h : IsCoupling π μ ν) {s : Set β}
 theorem IsCoupling.measure_univ (h : IsCoupling π μ ν) : π univ = μ univ := by
   simpa using h.measure_preimage_fst MeasurableSet.univ
 
+/-- The two marginals of a coupling have the same total mass. -/
+theorem IsCoupling.measure_univ_eq (hπ : IsCoupling π μ ν) : μ univ = ν univ := by
+  rw [← hπ.map_fst, ← hπ.map_snd, Measure.map_apply measurable_fst MeasurableSet.univ,
+    Measure.map_apply measurable_snd MeasurableSet.univ]
+  rfl
+
+/-- A coupling to a Dirac measure integrates every measurable cost slice exactly
+against its first marginal. No metric, probability normalization or finite-cost
+hypothesis is needed. Measurability is required only on the occupied slice. -/
+theorem IsCoupling.lintegral_eq_of_dirac_right [MeasurableSingletonClass β] {b : β}
+    (hπ : IsCoupling π μ (Measure.dirac b))
+    {C : α × β → ℝ≥0∞} (hC : Measurable (fun x ↦ C (x, b))) :
+    (∫⁻ p, C p ∂π) = ∫⁻ x, C (x, b) ∂μ := by
+  have hsnd : ∀ᵐ p ∂π, p.2 = b := by
+    rw [ae_iff, show {p : α × β | ¬p.2 = b} = Prod.snd ⁻¹' {b}ᶜ from rfl,
+      hπ.measure_preimage_snd (measurableSet_singleton b).compl]
+    simp [Measure.dirac_apply' _ (measurableSet_singleton b).compl]
+  have hmap := lintegral_map (μ := π) hC measurable_fst
+  rw [hπ.map_fst] at hmap
+  calc
+    _ = ∫⁻ p, C (p.1, b) ∂π := lintegral_congr_ae (hsnd.mono fun ⟨a, y⟩ hy ↦ by
+      change y = b at hy
+      change C (a, y) = C (a, b)
+      rw [hy])
+    _ = _ := hmap.symm
+
 /-- A coupling of a finite measure is a finite measure. -/
 theorem IsCoupling.isFiniteMeasure (h : IsCoupling π μ ν) [IsFiniteMeasure μ] :
     IsFiniteMeasure π :=

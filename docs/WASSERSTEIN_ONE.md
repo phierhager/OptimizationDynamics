@@ -73,7 +73,9 @@ metric conversion at the pinned mathlib revision.
 
 W1 completeness when the state space is complete, general optimal-plan
 attainment, a characterization of W1 convergence by weak convergence and moment
-control, and W2/Wp metric geometry remain unproved. No complete-space instance
+control, the finite-second-moment W2 metric domain and general Wp geometry remain
+unproved. [Extended W2 triangle, comparison and separation](WASSERSTEIN_TWO.md)
+are proved. No complete-space instance
 is assumed for this metric domain. General measure optimization, geodesics,
 displacement convexity, JKO minimizer existence and PDE limits remain in the
 [P2 dependency plan](P2_FORMALIZATION.md). Roadmap entry 23.01 stays Partial.

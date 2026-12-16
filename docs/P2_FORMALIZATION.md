@@ -129,7 +129,8 @@ counterexample if they are omitted. Tests calculate actual Dirac joints and
 prove mass one and both deterministic pair relations over a continuous uniform law.
 The canonical finite standard-Borel gluing objective 23.02 is Checked. W1
 separation and its metric domain are recorded in milestone 6; completeness,
-W2 geometry and Polish optimal-plan attainment remain open.
+the finite-second-moment W2 metric domain and Polish optimal-plan attainment remain
+open. The extended W2 triangle is recorded in milestone 7.
 
 ## Milestone 6: separation and the finite-first-moment W1 metric
 
@@ -148,8 +149,26 @@ distances with the original transport costs. Basepoint changes construct
 isometric equivalences, actual Diracs embed isometrically, and the native
 probability projection is weakly continuous. Tests calculate a two-atom distance,
 retain it after rebasing, prove an unbounded Dirac image, and instantiate the
-metric over incomplete `ℚ`. Completeness, W2 metric geometry and general optimal
-plans remain open, so 23.01 remains Partial.
+metric over incomplete `ℚ`. Completeness, the second-moment W2 metric domain and
+general optimal plans remain open, so 23.01 remains Partial.
+
+## Milestone 7: extended W2 geometry and comparison
+
+[The W2 guide](WASSERSTEIN_TWO.md) records four folklore headlines and eleven
+supporting contracts. The canonical extended W2 distance is exactly the square
+root of the existing squared transport cost. Constructed finite measure gluing,
+native L2 Minkowski and preservation of infima give its actual triangle on
+second-countable standard-Borel pseudo-metric settings, without optimal plans,
+finite costs or equal-mass assumptions. Probability Lp comparison gives W1 ≤ W2
+and separation of Borel probabilities. The actual constant-map coupling to a
+Dirac attains the exact second-moment cost, including infinite moments.
+
+A shared generic Dirac-slice integration helper also supplies the existing W1
+proofs without changing their public statements. Tests distinguish squared cost
+from W2, calculate a strict W1/W2 comparison for a two-atom probability, verify
+the actual optimizer, cover zero/empty/infeasible cases, and refute unnormalized
+L1/L2 comparison. The second-moment metric domain, completeness and general
+Polish attainment remain open; the coverage labels are unchanged.
 
 ## Incorporated upstream foundation
 
@@ -198,7 +217,9 @@ are rerun before the integration commit.
   symmetry, self-cost, moment finiteness and coupling bounds. `Wasserstein.Gluing`
   now constructs finite measure gluing and the extended W1 triangle. `Separation`
   and `One` prove separation and construct a genuine finite-first-moment W1 metric.
-  Completeness and W2 metric geometry remain; `toReal` has checked false triangle
+  `TwoTriangle` proves the extended W2 triangle, W1 comparison, probability
+  separation and exact quadratic Dirac optima. Completeness and the second-moment
+  W2 metric domain remain; `toReal` has checked false triangle
   and separation claims when its relevant extended costs are infinite.
 - `Wasserstein.Real` constructs the quantile coupling and proves optimal W1 cost
   on the real line. `Game.Transport.Finite` proves optimal sorted equal-weight
@@ -220,7 +241,7 @@ are rerun before the integration commit.
 | --- | --- | --- |
 | General potential MFG and control | 20.03, 20.09, 20.12–20.14 | The finite occupancy case is proved in milestone 2. Extend to population-dependent transitions, time-dependent states and general measures after constructing the corresponding dynamics and compactness/regularity theory. |
 | Finite transport duality and scaling | 23.04–23.07 | Compactness, finite attainment/gluing and unique entropic minima are proved in milestones 3–4. Prove strong finite duality, support-dependent positivity and log-potential necessity, actual scaling updates, and convergence with explicitly discharged support assumptions. |
-| Wasserstein completeness, geometry and attainment | 23.01, 23.03, 23.08 | Gluing, W1 triangles, separation and the finite-first-moment W1 metric are proved in milestones 5–6. Prove W1 completeness and the weak-plus-moment convergence criterion, the W2 triangle and metric geometry, geodesics, and Polish optimal-plan attainment from tightness/compactness and cost lower semicontinuity. |
+| Wasserstein completeness, geometry and attainment | 23.01, 23.03, 23.08 | Gluing, W1 metric construction and the extended W2 triangle/comparison/separation are proved in milestones 5–7. Construct the second-moment W2 metric domain; prove completeness and weak-plus-moment convergence criteria, geodesics, and Polish optimal-plan attainment from tightness/compactness and cost lower semicontinuity. |
 | General measure optimization and JKO | 23.09–23.16, 23.23 | Establish weak/tight compactness and lower semicontinuity of the actual energies and costs. Instantiate the existing metric minimizing-movement theory after proving the required Wasserstein geometry. |
 | Mean-field approximation and learning | 20.15–20.19, 23.21 | Build actual finite-agent and particle laws, prove concentration/interaction error and propagation estimates, then derive representative-agent deviation bounds. Do not equate finite occupancy consistency with propagation of chaos. |
 | Measure differentiation and MFG PDEs | 20.02, 20.04, 20.11, 20.20–20.23 | Construct distribution-dependent dynamics and law lifts, prove Lions/Wasserstein derivatives, weak forward equations and HJB verification, then master/common-noise systems. Reuse validated P0/P1 ODE, stochastic-calculus and control progress. |

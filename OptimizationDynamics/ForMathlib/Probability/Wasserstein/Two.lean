@@ -12,8 +12,9 @@ public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Basic
 
 The squared Wasserstein-2 cost is the infimum of quadratic displacement over
 couplings. On probabilities with finite second moments, the independent
-coupling yields a finite upper bound. The cost here is an infimum even when
-attainment and gluing have yet to be established.
+coupling yields a finite upper bound. General measure gluing is in the opt-in
+`Wasserstein.Gluing` module, and the square-root triangle is in
+`Wasserstein.TwoTriangle`. General optimal-plan attainment remains separate.
 -/
 
 @[expose] public section

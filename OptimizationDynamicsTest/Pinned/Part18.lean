@@ -334,3 +334,58 @@ info: @ODE.isLocallyCaratheodoryLipschitz_affine : ∀ {E : Type u_1} [inst : No
 -/
 #guard_msgs (whitespace := lax) in
 #check @ODE.isLocallyCaratheodoryLipschitz_affine
+
+/--
+info: @ProbabilityTheory.wassersteinTwoEDist_triangle : ∀ {X : Type u_1} [inst : PseudoMetricSpace X]
+  [inst_1 : MeasurableSpace X] [BorelSpace X] [SecondCountableTopology X] [StandardBorelSpace X]
+  {p q r : MeasureTheory.Measure X} [MeasureTheory.IsFiniteMeasure p] [MeasureTheory.IsFiniteMeasure q],
+  ProbabilityTheory.wassersteinTwoEDist p r ≤
+    ProbabilityTheory.wassersteinTwoEDist p q + ProbabilityTheory.wassersteinTwoEDist q r
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.wassersteinTwoEDist_triangle
+
+/--
+info: @ProbabilityTheory.wassersteinOneEDist_le_wassersteinTwoEDist : ∀ {X : Type u_1} [inst : PseudoMetricSpace X]
+  [inst_1 : MeasurableSpace X] [BorelSpace X] [SecondCountableTopology X] {μ ν : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure μ],
+  ProbabilityTheory.wassersteinOneEDist μ ν ≤ ProbabilityTheory.wassersteinTwoEDist μ ν
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.wassersteinOneEDist_le_wassersteinTwoEDist
+
+/--
+info: @ProbabilityTheory.wassersteinTwoEDist_eq_zero_iff : ∀ {X : Type u_1} [inst : PseudoMetricSpace X]
+  [inst_1 : MeasurableSpace X] [BorelSpace X] [SecondCountableTopology X] {μ ν : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure μ] [MeasureTheory.IsProbabilityMeasure ν],
+  ProbabilityTheory.wassersteinTwoEDist μ ν = 0 ↔ μ = ν
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.wassersteinTwoEDist_eq_zero_iff
+
+/--
+info: @ProbabilityTheory.wassersteinTwoCost_dirac_right : ∀ {X : Type u_1} [inst : PseudoMetricSpace X]
+  [inst_1 : MeasurableSpace X] [OpensMeasurableSpace X] [MeasurableSingletonClass X] (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ] (b : X),
+  ProbabilityTheory.wassersteinTwoCost μ (MeasureTheory.Measure.dirac b) = ∫⁻ (x : X), edist x b ^ 2 ∂μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.wassersteinTwoCost_dirac_right
+
+/--
+info: @ProbabilityTheory.IsCoupling.measure_univ_eq : ∀ {α : Type u_1} {β : Type u_2} [inst : MeasurableSpace α]
+  [inst_1 : MeasurableSpace β] {π : MeasureTheory.Measure (α × β)} {μ : MeasureTheory.Measure α}
+  {ν : MeasureTheory.Measure β}, ProbabilityTheory.IsCoupling π μ ν → μ Set.univ = ν Set.univ
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.IsCoupling.measure_univ_eq
+
+/--
+info: @ProbabilityTheory.IsCoupling.lintegral_eq_of_dirac_right : ∀ {α : Type u_1} {β : Type u_2} [inst : MeasurableSpace α]
+  [inst_1 : MeasurableSpace β] {π : MeasureTheory.Measure (α × β)} {μ : MeasureTheory.Measure α}
+  [MeasurableSingletonClass β] {b : β},
+  ProbabilityTheory.IsCoupling π μ (MeasureTheory.Measure.dirac b) →
+    ∀ {C : α × β → ENNReal}, (Measurable fun x ↦ C (x, b)) → ∫⁻ (p : α × β), C p ∂π = ∫⁻ (x : α), C (x, b) ∂μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.IsCoupling.lintegral_eq_of_dirac_right

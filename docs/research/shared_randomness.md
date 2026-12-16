@@ -202,6 +202,15 @@ Adding block regret lower bounds against different block comparators would
 also be invalid without a separate global-comparator argument. We retain
 these as checks on the direction, not as discoveries.
 
+A separate two-round stability argument yields a stronger **structural
+refresh** result for announced scalar-reuse blocks, including continuous
+sources. It gives regret at least `(T-m)/8` and, with the finite-law and
+classical statistical bounds, a matching restricted frontier of order
+`sqrt(T)+T/M+(T-m)`. It uses a single global comparator. See
+[the complete proofs and continuous-noise audit](perturbation_refresh.md).
+The distinction is the held-scalar representation, not a larger Shannon-bit
+requirement than the classical baseline.
+
 ## Exact all-outcome evidence
 
 `adaptive_attack.py` tests the bounded canonical 8-bit law, `R=7`, and

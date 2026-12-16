@@ -87,6 +87,14 @@ an ongoing goal, not completion of M1–M7.
   and 144 complete-process measurements. A bounded causal probe attack and
   exact risk calculation show why this does not preserve adaptive or
   high-probability guarantees. See [shared randomness](shared_randomness.md).
+- **Cycle 9 discovery follow-up:** a two-round conditional-CDF argument gives
+  an arbitrary-law reuse obstruction and a sharp local PEP certificate.
+  Combined with finite-support and statistical bounds, it gives a candidate
+  matching frontier `sqrt(T)+T/M+(T-m)` for announced scalar-reuse blocks.
+  Five exact continuous-noise cases check global comparators and finite
+  comparison capacity. These new causal/composition results have written
+  proofs; Lean formalization and external priority remain open. See
+  [refresh bounds](perturbation_refresh.md).
 
 ## Next falsifiable investigations
 
@@ -94,9 +102,9 @@ an ongoing goal, not completion of M1–M7.
 | --- | --- | --- |
 | 1 | Audit prior art on geometry-aware precision allocation, interval uncertainty, and inexact optimization | Identify which statements are genuinely new; reclassify known ones and cite exact locators |
 | 2 | Expand application validation and the resource sweep | Test further independent seeds, horizons, real data and bit budgets; account for setup/training amortization. Retain the negative decision-channel and cold-cost results |
-| 3 | Audit the finite-law result and extend the formal upper guarantee beyond two actions | The actual two-action logistic potential, CDF penalty and shared-path lower/upper interfaces are Lean checked. Prove the full ordered spectral bound using the existing FTRL architecture; retain the conditional quantile/numerical-program boundary |
-| 4 | Quantify randomness refresh for specified confidence and feedback guarantees | Account for the classical full-feedback entropy lower bound as well as the few-probe attack. Compare block reuse, restarts and fresh draws under explicit observation/work restrictions; formalize the causal fresh-noise extension using the stochastic architecture. Audit primary adaptive-FPL/limited-randomness literature before novelty claims |
-| 5 | Compare published sampler implementations and construct a cost-based mode rule | GMP/MPFR kernel baselines are measured; Han–Hoshi, `librvg` and randomness recycling remain. Include producer, verifier, native memory and initialization costs. Minimum certificate degree is not total-cost optimal |
+| 3 | Formalize the new causal reuse lemma and audit the matching frontier | Prove the actual adaptive two-round `5/4` learner-loss bound, then use existing finite-history APIs for the global comparator and refresh bound. Preserve the paper/formal distinction and audit adaptive-FPL/low-switching prior art. The full general-grid spectral upper bound remains open |
+| 4 | Quantify randomness refresh for specified confidence and feedback guarantees | Account for the classical full-feedback entropy lower bound as well as the few-probe attack. Compare block reuse, restarts and fresh draws under explicit observation/work restrictions. After integration, reuse the peer's `integral_infinitePi_finPrefix_step/block` for the causal fresh-noise upper argument, without introducing another sampling object. Audit primary limited-randomness literature before novelty claims |
+| 5 | Compare exact uniform-midpoint FPL, count-based sampling and published implementations | The matching upper construction has dyadic quantiles and an exact piecewise-linear CDF; benchmark it as a separate accuracy-contract policy against logistic FPL and established learners. Also test exact implicit logistic counts using a narrow enclosure plus one atom comparison. Han–Hoshi, `librvg` and randomness recycling remain required baselines; charge all numerical, verification and setup work |
 | 6 | Scale general precision allocation with structured or SDP certificates | Report certified gaps and discovery/verification overhead; retain the proven linear-certificate counterexample |
 | 7 | Complete the Ulam/ACU/Scholze primary-source reconstruction | Pin bytes and declarations, separate existence from axiomatic consequences, and specify any transport into the library |
 | 8 | Reduce a concrete optimization task to a placed tensor transformation | Prove local-map, branching, approximation, denominator, and modulus hypotheses; abandon the lower-bound transfer if they fail |

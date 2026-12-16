@@ -29,6 +29,8 @@ python3 research/ordered_prox/benchmark_shared.py
 python3 research/ordered_prox/verify_shared.py research/ordered_prox/results/shared_frontiers.json
 python3 research/ordered_prox/adaptive_attack.py
 python3 research/ordered_prox/verify_adaptive_attack.py research/ordered_prox/results/shared_adaptive_attack.json
+python3 research/ordered_prox/reuse_attack.py
+python3 research/ordered_prox/verify_reuse_attack.py research/ordered_prox/results/reuse_adversaries.json
 lake build --wfail OptimizationDynamics.Complexity.Precision.OrderedProx
 lake build --wfail OptimizationDynamicsTest.OrderedProx
 lake build --wfail OptimizationDynamics.Complexity.Precision.RationalOrderedProx
@@ -161,3 +163,11 @@ These are exact finite-outcome calculations, not Monte Carlo. The general
 causal attack is proved on paper; the pathwise expectation, finite-law lower
 bridge and logistic upper bound are Lean checked. See [proofs, measurements
 and scope](../../docs/research/shared_randomness.md).
+
+`reuse_attack.py` integrates a continuous uniform perturbation exactly on
+announced reuse blocks. Its independent checker instead simulates every
+integer-threshold cell, then convolves the joint state/loss distribution.
+Five cases check the actual global comparator, the new pair/refresh lower
+bound and the scalar comparison-capacity bound. These are written candidate
+theorems and exact calculations, not yet Lean or runtime/energy claims. See
+[the matching restricted frontier](../../docs/research/perturbation_refresh.md).

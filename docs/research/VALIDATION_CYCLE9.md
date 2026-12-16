@@ -36,11 +36,13 @@ expected-regret contract.
 
 ## Computational checks
 
-- All 71 ordered-prox/codec/learning tests pass with optional GMP/MPFR
-  installed. The eight new tests cover every small noise word and exact
+- All 76 ordered-prox/codec/learning tests pass with optional GMP/MPFR
+  installed. The thirteen new tests cover every small noise word and exact
   oblivious expectation, bigint overflow fallback, uint64 conversion,
   invalid inputs, seed/quantile/score/randomness corruption, all finite
-  causal outcomes and fresh feedback probabilities, and forged cold budgets.
+  causal outcomes and fresh feedback probabilities, forged cold budgets,
+  continuous reuse paths, a sharp atomic/tie pair witness and the actual
+  random global comparator.
 - The new comparison retains 48 independently certified traces and 5,376
   decisions on the exact sixteen cycle-7 inputs, rates, bit cap and action
   seeds. Source bytes have SHA256
@@ -73,6 +75,17 @@ expected-regret contract.
   saved-certificate checks before dependency installation.
 - Ruff `E,F,I,B,UP` and formatting checks pass for the additions. Existing
   cold-job verifier tests still reject forged proof sizes and memory sources.
+- Five further exact continuous-uniform cases check 1,445 reachable
+  conditional block paths. The checker partitions all possible integer
+  thresholds independently, then convolves the joint state/loss law. It
+  rejects an altered causal decision or a deterministic replacement for
+  the random global comparator. The sharp `5/4` two-round learner-loss
+  constant has both uniform and atomic tie-sensitive witnesses.
+- The new arbitrary-law refresh obstruction, comparison-capacity bound
+  and matching `sqrt(T)+T/M+(T-m)` composition have complete written
+  proofs in [the refresh note](perturbation_refresh.md). They remain
+  candidate original results with unresolved external priority and are
+  not part of this cycle's Lean-checked theorem claims.
 
 ## Library and integration checks
 
@@ -97,7 +110,32 @@ edited. New formal modules have distinct ownership. Generated `All` and
 metadata/index files need regeneration from the combined module export at
 integration; the independent research records and algorithms stay separate.
 
-No push, publication, merge into the peer branch or external archive replay
+A disposable detached preview at `/tmp/optimization-cycle9-compat` merged
+the peer into the saved cycle-9 formal code without changing either branch.
+Only `docs/CITATIONS.md`, `docs/LITERATURE_NAMES.md` and `docs/RESULTS_MATRIX.md`
+conflicted. After both metadata inputs merged automatically, those three
+outputs were regenerated from the combined declarations. The resulting
+preview has no unresolved paths or staged whitespace errors.
+
+The combined `All` has 504 modules and builds successfully (4,436 jobs),
+including the peer's pinned fixed-point library. Its environment/provenance
+linters pass; the new shared-perturbation, CDF-transfer and finite-law
+regressions build. The joint audit checks 8,444 declarations in 511 modules
+with only standard axioms. The combined indexes contain 905 provenance
+records, 234 classifications and 767 headline entries. A separate kernel
+replay of the three new research module roots also passes in this merged
+dependency environment. This is a joint-library and targeted-regression
+check, not a claim that every peer example/test or its minimal imports was
+rerun. The generated combined indexes stay in the preview; the independent
+branch retains the correct indexes for its own module graph.
+
+The peer's finite-prefix product-law APIs were read for future conditional
+analysis and credited in the bibliography. No duplicate product-law or
+sampling-history formalization was introduced. The new refresh/composition
+paper and continuous experiment add no further Lean declarations beyond
+the code tested in that joint preview.
+
+No push, publication, merge into the peer branch or replay of the OpenAI/ACU archives
 is part of this checkpoint. Primary Ulam/Scholze and adaptive-FPL literature
 access remains unresolved, while independent work continues. The goal stays
 active; these scoped results do not complete M1–M7.

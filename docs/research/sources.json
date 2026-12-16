@@ -228,6 +228,13 @@
       "url": "https://www.cs.cmu.edu/~avrim/ML10/lectures/kalai-vempala.pdf",
       "status": "primary PDF candidate returned proxy tunnel HTTP 403; bibliography/established FPL attribution retained, no new primary theorem audit",
       "used_as_theorem_assumption": false
+    },
+    {
+      "key": "OD-FINITE-PREFIX",
+      "url": "https://github.com/phierhager/OptimizationDynamics/blob/91332abe7bb2efcb6c18d66f7de320d62372c079/OptimizationDynamics/ForMathlib/Probability/FinitePrefix.lean",
+      "status": "selected lines 1-180 read locally in the cycle-9 disposable integration preview; finite product-law integration and fresh-step/block averaging; planned reuse after integration, not copied or redefined",
+      "upstream_attribution_in_source": "PaperLib ProductSampling, formal-papers commit 6fbdced1be1cb1154052f19f5ca64052e32dc819; original upstream file not separately audited",
+      "used_as_theorem_assumption": false
     }
   ]
 }

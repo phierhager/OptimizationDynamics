@@ -791,3 +791,5 @@ GaussianInt.norm_gcd_eq_triangle_content
 GaussianInt.norm_fold_gcd_eq_content
 GaussianInt.primitive_coordinate_height_minimal
 GaussianInt.norm_lt_of_coordSize_budget
+GaussianInt.pointContent_dvd_mul_star
+GaussianInt.pointContent_image_mul

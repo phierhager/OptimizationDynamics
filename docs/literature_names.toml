@@ -2,6 +2,8 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"GaussianInt.pointContent_dvd_mul_star" = "Integral planar Gram products after distance-content normalization"
+"GaussianInt.pointContent_image_mul" = "Squared-distance content under common Gaussian multiplication"
 "GaussianInt.norm_lt_of_coordSize_budget" = "Gaussian multiplier norm under a coordinate bit budget"
 "GaussianInt.norm_gcd_eq_triangle_content" = "Gaussian gcd norm from three anchored squared distances"
 "GaussianInt.norm_fold_gcd_eq_content" = "Finite squared-distance content from Gaussian gcd normalization"

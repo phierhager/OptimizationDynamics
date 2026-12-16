@@ -148,6 +148,13 @@ not an audited primary adaptive-FPL theorem.
 
 ## Arithmetic precision sources
 
+- The pinned [finite-gcd calculus](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/GCDMonoid/Finset.lean)
+  was inspected at `gcd_dvd`, `gcd_image` and `gcd_mul_left` (lines 141,
+  181–183 and 211–220). Together with norm multiplicativity and the earlier
+  norm-content identity, it supplies the
+  [signed-Gram normalization calculus](projection_gram.md). This is a
+  classical formal interface, not evidence of new mathematical priority.
+
 - The pinned [binary-size calculus](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Nat/Size.lean)
   was read at `lt_size_self`, `size_le`, `lt_size` and `size_pos` (lines
   72–93). These are established ingredients of the

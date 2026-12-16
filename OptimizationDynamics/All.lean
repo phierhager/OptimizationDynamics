@@ -323,6 +323,7 @@ public import OptimizationDynamics.ForMathlib.MeasureTheory.Measure.AtomlessRegu
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Measure.Lyapunov
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Measure.LyapunovCompact
 public import OptimizationDynamics.ForMathlib.NumberTheory.GaussianInt.Content
+public import OptimizationDynamics.ForMathlib.NumberTheory.GaussianInt.Gram
 public import OptimizationDynamics.ForMathlib.NumberTheory.GaussianInt.Height
 public import OptimizationDynamics.ForMathlib.NumberTheory.GaussianInt.HeightBudget
 public import OptimizationDynamics.ForMathlib.Probability.FinitePrefix

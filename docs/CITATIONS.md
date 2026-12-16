@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 654 literature results, 8 tagged-original candidates, 271 folklore facts.
+Summary: 654 literature results, 8 tagged-original candidates, 273 folklore facts.
 
 ## Results from the literature
 
@@ -690,6 +690,8 @@ Novelty and theorem authorship require separate review in the [result registry](
 | `ContinuousMap.isCompact_closure_range_of_equicontinuous` | An equicontinuous family of continuous maps from a compact space, with values in a common compact subset of a metric space, has compact closure in the standard map space. |
 | `Flow.iterate_apply_eq_nsmul` | Iteration of one time map is evaluation at the corresponding natural multiple of time. |
 | `GaussianInt.coordHeight_le_mul` | Nonzero Gaussian-integer multiplication cannot decrease coordinate height. |
+| `GaussianInt.pointContent_dvd_mul_star` | The full squared-distance content divides every signed planar Gram product. |
+| `GaussianInt.pointContent_image_mul` | Common Gaussian multiplication scales all squared-distance content by its norm. |
 | `IntervalIntegrable.absolutelyContinuousOnInterval_intervalIntegral_banach` | **Absolute continuity of a Banach-valued primitive.** Integrating a Bochner integrable function from any base point in the interval gives an absolutely continuous curve. |
 | `IsCompact.exists_tendsto_of_cauchySeq_of_tendsto_infDist_zero` | **Compact attraction of a Cauchy sequence.** A Cauchy sequence whose distance to a nonempty compact set tends to zero converges to a point of that set. Ambient completeness and membership of the iterates in the compact set are unnecessary. |
 | `MeasureTheory.AEStronglyMeasurable.apply_of_forall_of_continuousAt` | **Carathéodory superposition measurability.** Almost everywhere strong measurability of the argument, measurability of every fixed-state section, and almost everywhere continuity at the argument imply strong measurability of the composed map. The state space can be any topological space; no global separability hypothesis is imposed. |

@@ -321,3 +321,17 @@ info: GaussianInt.norm_lt_of_coordSize_budget : ∀ (a z : GaussianInt) (extra :
 -/
 #guard_msgs (whitespace := lax) in
 #check @GaussianInt.norm_lt_of_coordSize_budget
+
+/--
+info: GaussianInt.pointContent_dvd_mul_star : ∀ (s : Finset GaussianInt) {z w : GaussianInt},
+  z ∈ s → w ∈ s → ↑(GaussianInt.pointContent s) ∣ z * star w
+-/
+#guard_msgs (whitespace := lax) in
+#check @GaussianInt.pointContent_dvd_mul_star
+
+/--
+info: GaussianInt.pointContent_image_mul : ∀ (s : Finset GaussianInt) (a : GaussianInt),
+  GaussianInt.pointContent (Finset.image (fun z ↦ a * z) s) = a.normNat * GaussianInt.pointContent s
+-/
+#guard_msgs (whitespace := lax) in
+#check @GaussianInt.pointContent_image_mul

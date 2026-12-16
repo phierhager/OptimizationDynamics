@@ -1284,3 +1284,14 @@ def test_authenticate_publication_and_attribution_consent_without_novelty_review
     else:
         with pytest.raises((ValueError, StopIteration, subprocess.CalledProcessError)):
             verify_remote_reviews(root, catalogue, reviews, publications)
+
+
+def test_optional_author_opinion_can_disclose_unassessed_novelty(candidate: Candidate) -> None:
+    root, catalogue, reviews, policy, publications, _ = candidate
+    record, rev = author_attested(catalogue, reviews)
+    rev["classification"] = "unassessed"
+    for review in reviews["reviews"]:
+        review["subject_sha256"] = subject(record, rev)
+    validate(root, catalogue, reviews, policy, publications)
+    assert registry.assurance(record, rev, reviews, policy) == "author_attested"
+    assert readiness(rev, set()) == []

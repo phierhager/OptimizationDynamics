@@ -1,4 +1,18 @@
 {
   "schema_version": 1,
-  "intents": []
+  "intents": [
+    {
+      "result_id": "ODR-f362affc292a5ec584b0ee8a32df3753",
+      "version": 3,
+      "deposition_id": 25291525,
+      "reserved_doi": "10.5281/zenodo.25291525",
+      "deposit_url": "https://zenodo.org/deposit/25291525",
+      "archive_filename": "ODR-f362affc292a5ec584b0ee8a32df3753-v3.zip",
+      "archive_sha256": "8aaae5a8512ba5750660bfb582846fa4bddee4c08d42807dc23023d0da435df7",
+      "metadata_sha256": "bf04ff496c7541de78e492a94a4a5a396e475cde4d658ee180866eb3d1f24366",
+      "deposition_metadata_sha256": "09822b15f56443c7043dff3ea3ab3a948b53ed4115a88c93842cec3bbb30fbc0",
+      "source_commit": "012e72e90979de09169f9a29094c64f83e5adc2b",
+      "prepared_date": "2026-12-16"
+    }
+  ]
 }

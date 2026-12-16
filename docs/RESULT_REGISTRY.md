@@ -113,6 +113,11 @@ Zenodo metadata and verification instructions. `RegistryResults.lean` and standa
 `verify-result.py` reproduce both fingerprints, source hashes and axiom evidence from fresh Lean
 output. No publication date or DOI is invented in prepared citations.
 
+Newly prepared archives use fixed timestamps/permissions and DEFLATE compression to keep source uploads small.
+The Python/zlib versions and builder commit are recorded in the manifest and `archive-build.json`;
+byte reproducibility requires that recorded writer. Per-file checksums and the outer archive hash
+bind the exact released bytes independently of later compression-library changes.
+
 Staging verifies the archive, creates a **private** Zenodo draft, obtains an **actual server-reserved
 DOI**, uploads the ZIP and downloads its actual bytes to compare SHA-256. A staging receipt permits
 recovery without duplicate drafts. `registry/publication-intents.json` records that real draft,

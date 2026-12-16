@@ -495,6 +495,8 @@ def author_can_attest(rev: Json, scope: str, login: str) -> bool:
     }
     if scope != "novelty":
         return bool(roles)
+    if rev["classification"] == "unassessed":
+        return bool(roles)  # An uncertainty opinion does not certify a new contribution.
     required = {
         "new_result": "mathematical-author",
         "novel_generalization": "mathematical-author",

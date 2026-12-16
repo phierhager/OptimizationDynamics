@@ -93,8 +93,10 @@ class ZenodoClient:
         request = urllib.request.Request(
             self.target(path), data=content, method=method, headers=headers
         )
+        # Source archives can outlast the metadata-request timeout on a slow upload.
+        timeout = 300 if content is not None and payload is None else 60
         try:
-            with self.opener.open(request, timeout=60) as response:
+            with self.opener.open(request, timeout=timeout) as response:
                 raw = response.read()
                 return cast(Json, json.loads(raw)) if raw else {}
         except urllib.error.HTTPError as error:
@@ -106,7 +108,11 @@ class ZenodoClient:
         if not 0 < size <= 2 * 1024**3:
             raise ValueError("Invalid draft archive size")
         request = urllib.request.Request(
-            self.target(url), headers={"Authorization": "Bearer " + self.token}
+            self.target(url),
+            headers={
+                "Authorization": "Bearer " + self.token,
+                "User-Agent": "OptimizationDynamics-result-registry/1.0",
+            },
         )
         checksum, received = hashlib.sha256(), 0
         with self.opener.open(request, timeout=60) as response:
@@ -283,8 +289,21 @@ def stage_release(root: Path, release: Path, identifier: str, client: ZenodoClie
     if not isinstance(reserved, str) or not reserved.startswith("10.5281/zenodo."):
         raise ValueError("Zenodo has not actually reserved a production DOI")
     bucket = client.target(draft["links"]["bucket"])
-    client.request(bucket.rstrip("/") + "/" + quote(filename), method="PUT", content=content)
+    uploaded = next(
+        (f for f in draft.get("files", []) if f.get("filename", f.get("key")) == filename), None
+    )
+    already_matches = (
+        uploaded is not None
+        and client.uploaded_sha256(file_download(uploaded), len(content)) == checksum
+    )
+    if not already_matches:
+        print(
+            f"Uploading {len(content)} archive bytes to private draft {deposition_id}...",
+            flush=True,
+        )
+        client.request(bucket.rstrip("/") + "/" + quote(filename), method="PUT", content=content)
     draft = client.request(f"deposit/depositions/{deposition_id}")
+    print("Reading back the actual private archive for SHA-256 verification...", flush=True)
     deposited = draft_file(draft, filename)
     if client.uploaded_sha256(file_download(deposited), len(content)) != checksum:
         raise ValueError("Actual staged archive bytes differ from the approved release")

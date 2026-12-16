@@ -1,6 +1,6 @@
 # First theorem archive: publication and attribution review
 
-**Status: machine-verified; not yet published. No theorem DOI is claimed.**
+**Status: machine-verified; private DOI reserved; archival publication awaits approval.**
 
 Permanent ID: `ODR-f362affc292a5ec584b0ee8a32df3753`, revision 3.
 Metadata subject SHA-256: `bf04ff496c7541de78e492a94a4a5a396e475cde4d658ee180866eb3d1f24366`.
@@ -68,3 +68,18 @@ novelty attestation is requested. A private Zenodo draft will supply the actual 
 metadata and exact archive SHA-256. The only required human decision is then approval of that
 **archival publication and attribution**, with the uncertainty above preserved. A DOI identifies
 the archived result; it does not certify originality, independent review or journal publication.
+
+## Prepared private archive
+
+- Private Zenodo draft: [25291525](https://zenodo.org/deposit/25291525).
+- Reserved version DOI: `10.5281/zenodo.25291525` (**not published**).
+- Result revision: **3**; sole author/formalizer: **Philip Hierhager**.
+- Archive: `ODR-f362affc292a5ec584b0ee8a32df3753-v3.zip`, 14,963,673 bytes.
+- Archive SHA-256: `8aaae5a8512ba5750660bfb582846fa4bddee4c08d42807dc23023d0da435df7`.
+- Metadata SHA-256: `bf04ff496c7541de78e492a94a4a5a396e475cde4d658ee180866eb3d1f24366`.
+- Publication intent SHA-256: `d98482d3e4da6f8cfa9ad7ae47632a3719d3baff6cac070868eab292e53feb13`.
+
+The actual private archive was downloaded and matched this SHA-256. The standalone verifier also
+reproduced its theorem type, definition fingerprints, pinned dependencies and transitive axioms.
+Publication approval covers this exact archive and attribution, with automated **low** novelty
+confidence and no assertion of certified originality or independent review.

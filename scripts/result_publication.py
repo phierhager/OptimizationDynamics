@@ -5,12 +5,14 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import json
+import platform
 import re
 import shutil
 import subprocess
 import tempfile
 import uuid
 import zipfile
+import zlib
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
@@ -386,11 +388,11 @@ def theorem_page(
         f"<ul>{literature}</ul><h3>Search record</h3><ul>{searches}</ul>"
         f"<p>Limitations: {escape(rev['novelty']['limitations'] or 'Not yet documented.')}</p>"
         f"<p>Source annotation: {escape(json.dumps(rev['provenance'], ensure_ascii=False))}</p>"
-        "<h2>Attestation and review evidence</h2>"
+        "<h2>Publication approval and optional review</h2>"
         + (
             f"<ul>{evidence}</ul>"
             if evidence
-            else "<p>No signed attestation or review is recorded.</p>"
+            else "<p>No human publication approval or optional review is recorded.</p>"
         )
         + "<h2>Cite this result</h2>"
         + citations
@@ -610,12 +612,12 @@ def build_catalogue(
 
 def deterministic_zip(path: Path, files: dict[str, bytes]) -> None:
     """Archive sorted bytes with fixed timestamps and permissions for reviewable hashes."""
-    with zipfile.ZipFile(path, "x", compression=zipfile.ZIP_STORED) as archive:
+    with zipfile.ZipFile(path, "x", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for name, contents in sorted(files.items()):
             entry = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
             entry.create_system = 3
             entry.external_attr = 0o100644 << 16
-            archive.writestr(entry, contents)
+            archive.writestr(entry, contents, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
 
 
 def zenodo_metadata(
@@ -767,6 +769,11 @@ def prepare_release(
             "version": version,
             "prepared_date": date,
             "source_commit": git(root, "rev-parse", "HEAD"),
+            "archive_format": "zip-deflate-v1",
+            "archive_writer": {
+                "python": platform.python_version(),
+                "zlib": zlib.ZLIB_RUNTIME_VERSION,
+            },
             "results": [],
         }
         for record in selected:
@@ -802,6 +809,19 @@ def prepare_release(
             # Include the source closure as a pinned Git source archive, not just the theorem file.
             source_archive = subprocess_archive(root, rev["proof"]["commit"])
             files = {
+                "archive-build.json": canonical(
+                    {
+                        key: manifest[key]
+                        for key in (
+                            "schema_version",
+                            "version",
+                            "prepared_date",
+                            "source_commit",
+                            "archive_format",
+                            "archive_writer",
+                        )
+                    }
+                ),
                 "result.json": canonical(
                     {"id": record["id"], "introduced": record["introduced"], "revision": rev}
                 ),
@@ -872,7 +892,7 @@ def prepare_release(
         )
         staged.rename(output)
     print(
-        f"Prepared {len(selected)} reviewed result deposits at {output}; DOI"
+        f"Prepared {len(selected)} machine-verified theorem archives at {output}; DOI"
         f" publication is pending."
     )
 

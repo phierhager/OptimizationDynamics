@@ -249,6 +249,7 @@ public import OptimizationDynamics.ForMathlib.Analysis.Calculus.ClarkeGeometry
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.ClarkeGraph
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.CoordinatePartials
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.Desingularizing
+public import OptimizationDynamics.ForMathlib.Analysis.Calculus.HilbertRademacher
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.LimitingSubdiff
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.SeparableSubdiff
 public import OptimizationDynamics.ForMathlib.Analysis.Calculus.SubdiffKL

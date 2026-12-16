@@ -94,10 +94,18 @@ theorem isProjectedSolution_iff (C : Set H) (F : H → H) (γ : ℝ → H) :
           ∀ᵐ t ∂volume.restrict (Ioi (0 : ℝ)),
             HasDerivAt γ (metricProjection (posTangentConeAt C (γ t)) (-F (γ t))) t := Iff.rfl
 
-private lemma projected_mild_spec [CompleteSpace H] [FiniteDimensional ℝ H]
+private lemma projected_mild_spec [CompleteSpace H]
     {C : Set H} (hne : C.Nonempty) (hclosed : IsClosed C) (hconv : Convex ℝ C)
     {F : H → H} (hmono : (SetValuedOperator.ofFunction F).IsMonotone) (hcont : Continuous F)
-    {p : H} (hp : p ∈ C) :
+    {p : H} (hp : p ∈ C)
+    (hstrong :
+      let hA :=
+        (SetValuedOperator.isMaximallyMonotone_normalCone hne hclosed hconv).add_of_continuous
+          hmono hcont
+      ∀ᵐ t ∂volume.restrict (Ioi (0 : ℝ)), ∃ d : H,
+        HasDerivAt (fun s ↦ hA.mildEvolution s p) d t ∧
+          -d ∈ ((SetValuedOperator.normalCone C).add (SetValuedOperator.ofFunction F))
+            (hA.mildEvolution t p)) :
     let hA := (SetValuedOperator.isMaximallyMonotone_normalCone hne hclosed hconv).add_of_continuous
       hmono hcont
     let γ := fun t ↦ hA.mildEvolution t p
@@ -115,7 +123,7 @@ private lemma projected_mild_spec [CompleteSpace H] [FiniteDimensional ℝ H]
   refine ⟨hA.mildEvolution_zero hpcl, ⟨hmem, ?_, ?_⟩, hA.lipschitzOnWith_mildEvolution hw⟩
   · intro T hT
     exact hA.absolutelyContinuousOnInterval_mildEvolution hpdom le_rfl hT
-  · filter_upwards [hA.mildEvolution_isStrongSolution_ae hpdom,
+  · filter_upwards [hstrong,
       ae_restrict_mem (μ := volume) measurableSet_Ioi] with t ⟨d, hd, hn⟩ ht
     obtain ⟨n, hn, v, hv, heq⟩ := hn
     change v = F (γ t) at hv
@@ -139,7 +147,9 @@ theorem exists_projected_dynamical_solution [CompleteSpace H] [FiniteDimensional
       γ 0 = p ∧ IsProjectedSolution C F γ ∧ LipschitzOnWith ‖F p‖₊ γ (Ici 0) := by
   let hA := (SetValuedOperator.isMaximallyMonotone_normalCone hne hclosed hconv).add_of_continuous
     hmono hcont
-  exact ⟨fun t ↦ hA.mildEvolution t p, projected_mild_spec hne hclosed hconv hmono hcont hp⟩
+  refine ⟨fun t ↦ hA.mildEvolution t p, projected_mild_spec hne hclosed hconv hmono hcont hp ?_⟩
+  apply hA.mildEvolution_isStrongSolution_ae
+  rwa [normal_add_field_domain C F]
 
 /-- An actual projected evolution obtained from the already constructed maximal-monotone
 semigroup of the original normal-cone-plus-field graph, as in [brezis1973]. -/
@@ -159,8 +169,10 @@ theorem projectedEvolution_spec [CompleteSpace H] [FiniteDimensional ℝ H]
     {F : H → H} (hmono : (SetValuedOperator.ofFunction F).IsMonotone) (hcont : Continuous F)
     {p : H} (hp : p ∈ C) :
     let γ := fun t ↦ projectedEvolution hne hclosed hconv hmono hcont t p
-    γ 0 = p ∧ IsProjectedSolution C F γ ∧ LipschitzOnWith ‖F p‖₊ γ (Ici 0) :=
-  projected_mild_spec hne hclosed hconv hmono hcont hp
+    γ 0 = p ∧ IsProjectedSolution C F γ ∧ LipschitzOnWith ‖F p‖₊ γ (Ici 0) := by
+  apply projected_mild_spec hne hclosed hconv hmono hcont hp
+  apply SetValuedOperator.IsMaximallyMonotone.mildEvolution_isStrongSolution_ae
+  rwa [normal_add_field_domain C F]
 
 /-- Actual projected evolutions contract the distance between feasible initial states
 on arbitrary real Hilbert spaces, without finite dimension or a field Lipschitz constant.
@@ -248,5 +260,34 @@ theorem projectedEvolution_fixed_of_vi [CompleteSpace H]
   have hlim := hA.nonlinearExponentialFormula hpdom t
   simp_rw [hseq] at hlim
   exact tendsto_nhds_unique hlim tendsto_const_nhds
+
+/-- The actual projected evolution satisfies its native projected equation a.e. on any
+real Hilbert space, with the original initial value, feasibility, local absolute continuity
+and time-Lipschitz bound. This is the strong normal-cone evolution of [brezis1973]. -/
+@[cite brezis1973 "Strong normal-cone evolution on Hilbert spaces" (relation := specializes)]
+theorem projectedEvolution_hilbert_spec [CompleteSpace H]
+    {C : Set H} (hne : C.Nonempty) (hclosed : IsClosed C) (hconv : Convex ℝ C)
+    {F : H → H} (hmono : (SetValuedOperator.ofFunction F).IsMonotone) (hcont : Continuous F)
+    {p : H} (hp : p ∈ C) :
+    let γ := fun t ↦ projectedEvolution hne hclosed hconv hmono hcont t p
+    γ 0 = p ∧ IsProjectedSolution C F γ ∧ LipschitzOnWith ‖F p‖₊ γ (Ici 0) := by
+  apply projected_mild_spec hne hclosed hconv hmono hcont hp
+  apply SetValuedOperator.IsMaximallyMonotone.mildEvolution_hilbert_strong_equation
+  rwa [normal_add_field_domain C F]
+
+/-- **Constructed projected differential-equation solutions on arbitrary real Hilbert spaces.**
+The original continuous monotone field and closed convex constraint data give an actual
+feasible path, native absolute continuity, the tangent-cone metric-projection derivative
+a.e., and its time-Lipschitz bound, specializing [brezis1973]. No finite dimension,
+field Lipschitz bound, growth bound or supplied trajectory is required. -/
+@[main_result, cite brezis1973 "Strong normal-cone evolution on Hilbert spaces"
+  (relation := specializes)]
+theorem exists_hilbert_projected_dynamical_solution [CompleteSpace H]
+    {C : Set H} (hne : C.Nonempty) (hclosed : IsClosed C) (hconv : Convex ℝ C)
+    {F : H → H} (hmono : (SetValuedOperator.ofFunction F).IsMonotone) (hcont : Continuous F)
+    {p : H} (hp : p ∈ C) : ∃ γ : ℝ → H,
+      γ 0 = p ∧ IsProjectedSolution C F γ ∧ LipschitzOnWith ‖F p‖₊ γ (Ici 0) :=
+  ⟨fun t ↦ projectedEvolution hne hclosed hconv hmono hcont t p,
+    projectedEvolution_hilbert_spec hne hclosed hconv hmono hcont hp⟩
 
 end OptimizationDynamics

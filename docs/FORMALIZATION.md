@@ -82,9 +82,13 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 
 - [Projected dynamics](PROJECTED_FLOWS.md) construct actual constrained paths from
   continuous monotone fields and closed convex constraints. Native normal and
-  tangent geometry derive the projected velocity a.e. in finite dimensions;
+  tangent geometry derive the projected velocity a.e. on arbitrary real Hilbert spaces;
   the actual Hilbert-space evolution preserves feasibility, restarts, contracts,
   and fixes variational-inequality equilibria.
+- [Hilbert-valued curve velocities](HILBERT_DERIVATIVES.md) construct an integral
+  representation and native a.e. derivatives for Lipschitz curves without finite
+  dimension or target separability. Actual maximal-monotone trajectories from
+  graph-domain points satisfy their strong inclusion a.e. on arbitrary real Hilbert spaces.
 - [Nagumo tangency](NAGUMO.md) characterizes forward invariance of arbitrary closed
   sets for actual constructed globally Lipschitz flows on proper real normed spaces.
   Native contingent cones give exact feasible-point and boundary-only criteria;
@@ -265,7 +269,7 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
   agrees with classical trajectories with continuous velocity. Its graph-tested
   integral inequality characterizes the trajectory for each initial point in the
   closure of the domain. From a domain point, trajectories are locally absolutely
-  continuous. In finite dimensions the inclusion holds almost everywhere.
+  continuous and satisfy the inclusion almost everywhere on arbitrary real Hilbert spaces.
   [Exponential formula](../OptimizationDynamics/Dynamics/MonotoneFlow/ImplicitEuler.lean) ·
   [Integral and strong solutions](../OptimizationDynamics/Dynamics/MonotoneFlow/Integral.lean)
 - In compatible anchored metric spaces, the discrete EVI gives unique proximal steps for
@@ -308,7 +312,7 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 | Operator splitting | Relative-error resolvent evaluations and inexact forward–backward and forward–backward–forward variants. |
 | Variational inequalities | Brézis-type weak-sequential pseudomonotone existence and further constraint qualifications for KKT beyond convex Slater. Topological, weakly compact, and pairwise pseudomonotone coercive existence are covered in the [minimax guide](MINIMAX.md). |
 | Primal–dual methods | Acceleration on the dual side, adaptive steps, and broader linear-rate regimes. |
-| Flows | Almost-everywhere strong solutions in infinite-dimensional Hilbert spaces, and EVI construction from infinite initial slope or for negative curvature. |
+| Flows | Nonautonomous perturbations of maximal-monotone evolution, and EVI construction from infinite initial slope or for negative curvature. |
 | Acceleration | Existence at the singular initial time and mesh convergence under the full original regularity hypotheses. |
 | Dynamical systems | Spectral stability and quantitative robustness of invariant sets. |
 | Stochastic approximation | High-probability bounds under weaker oracle assumptions and boundedness criteria for specific set-valued stochastic recursions. |

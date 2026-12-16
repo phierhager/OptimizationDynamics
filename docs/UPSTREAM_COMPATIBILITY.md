@@ -1307,9 +1307,40 @@ the already implemented maximal-monotone construction.
 
 Actual initial values, feasibility, restart, contraction and stationarity at VI
 equilibria retain arbitrary real Hilbert spaces. The a.e. projected equation uses
-the existing finite-dimensional strong-solution theorem. The
-[guide](PROJECTED_FLOWS.md) records this distinction. Cubic regressions exercise
+the Hilbert strong-solution theorem described below. The
+[guide](PROJECTED_FLOWS.md) records the exact scope. Cubic regressions exercise
 an original field with no global Lipschitz constant, actual constrained boundary
 stationarity, nonstationary upper-endpoint motion, and the same family's restart
 and contraction laws. General nonmonotone projected fields require an additional
 perturbation construction. Dependency and toolchain pins are unchanged.
+
+## Constructed Hilbert curve velocities and strong evolution
+
+The pinned Rademacher module was audited: its target differentiability statements
+require finite dimension. Native/local searches found no Hilbert-valued curve
+Radon–Nikodym theorem. The native vector-measure Radon–Nikodym file treats signed
+measures and transport of already supplied Bochner densities. It does not provide
+the needed curve representation. Existing weak sequential compactness of bounded
+Hilbert sequences, the native Hilbert structure on `Lp H 2 μ`, native indicator
+inner products, translation of interval integrals and native Bochner differentiation
+do supply the components.
+
+The [new curve module](../OptimizationDynamics/ForMathlib/Analysis/Calculus/HilbertRademacher.lean)
+constructs a weak L² limit of bounded moving quotients. Native indicator tests and
+the strong primitive limit identify all subinterval integrals with the original
+curve's increments. The actual integrable velocity is obtained before any a.e.
+derivative conclusion. The interval FTC then gives native `HasDerivAt`, and countable
+interval coverage and half-line clamping give global and half-line results.
+No finite-dimensionality, target separability, representation, derivative, or
+second absolute-continuity predicate is assumed.
+
+The actual maximal-monotone semigroup from a graph-domain point now satisfies its
+strong equation on arbitrary real Hilbert spaces. The existing integral solution
+inequality and maximality identify the derivative's graph value. Projected dynamics
+inherit the a.e. tangent-cone metric-projection equation on those spaces. The earlier
+finite-dimensional contracts remain unchanged. No new external engine is ported.
+
+The [guide](HILBERT_DERIVATIVES.md) records the construction and initial-domain scope.
+Infinite-dimensional `ℓ²` regressions exercise integral velocity across a corner,
+the a.e. qualification, and the exact actual projected exponential trajectory.
+Dependency and toolchain pins are unchanged.

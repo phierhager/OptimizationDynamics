@@ -408,6 +408,18 @@ or supplied path is an input. General nonmonotone projected fields and
 infinite-dimensional a.e. strong equations remain. The full integrated gates
 precede the merge commit.
 
+Upstream `7f81e755e3a93265592c42faf94d34f868c6488f` constructs integrable
+velocities for arbitrary Hilbert-valued real-parameter Lipschitz curves using
+native weak L² compactness and indicator tests. Integral representation precedes
+native a.e. differentiation, with no finite dimension, target separability or
+supplied velocity. The existing actual maximal-monotone evolution from graph-domain
+points and projected dynamics consequently satisfy their strong equations on
+arbitrary real Hilbert spaces. Earlier finite-dimensional contracts are preserved.
+The original three proof modules and new `ℓ²` corner/exponential regressions are
+unchanged; all seven upstream pins are retained. The integrated branch runs the
+complete gates before the merge commit. Initial points merely in the graph-domain
+closure retain the earlier continuous integral-solution scope.
+
 ## Existing P2 foundations, without inflated coverage
 
 - Finite discounted MFGs already construct occupancies, consistent equilibria,

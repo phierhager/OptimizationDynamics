@@ -274,3 +274,170 @@ info: @OptimizationDynamics.FiniteProbability.markovChain_irreducible_holding_mi
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.FiniteProbability.markovChain_irreducible_holding_mixing
+
+/--
+info: @OptimizationDynamics.Lions.L2Variable : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] → (P : MeasureTheory.ProbabilityMeasure Ω) → AddSubgroup (Ω →ₘ[↑P] ℝ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Lions.L2Variable
+
+/--
+info: @OptimizationDynamics.Lions.law : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] →
+    (P : MeasureTheory.ProbabilityMeasure Ω) →
+      ↥(OptimizationDynamics.Lions.L2Variable P) → ProbabilityTheory.WassersteinTwoProbability 0
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Lions.law
+
+/--
+info: @OptimizationDynamics.Lions.pairing : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] →
+    (P : MeasureTheory.ProbabilityMeasure Ω) →
+      ↥(OptimizationDynamics.Lions.L2Variable P) → ↥(OptimizationDynamics.Lions.L2Variable P) →L[ℝ] ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Lions.pairing
+
+/--
+info: @OptimizationDynamics.Lions.meanLinearMap : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] →
+    (P : MeasureTheory.ProbabilityMeasure Ω) → ↥(OptimizationDynamics.Lions.L2Variable P) →L[ℝ] ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Lions.meanLinearMap
+
+/--
+info: OptimizationDynamics.Lions.mean : ProbabilityTheory.WassersteinTwoProbability 0 → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Lions.mean
+
+/--
+info: OptimizationDynamics.Lions.secondMoment : ProbabilityTheory.WassersteinTwoProbability 0 → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Lions.secondMoment
+
+/--
+info: OptimizationDynamics.Lions.variance : ProbabilityTheory.WassersteinTwoProbability 0 → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Lions.variance
+
+/--
+info: OptimizationDynamics.Lions.memLp_id : ∀ (μ : ProbabilityTheory.WassersteinTwoProbability 0),
+  MeasureTheory.MemLp id 2 ↑μ.toProbabilityMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Lions.memLp_id
+
+/--
+info: OptimizationDynamics.Lions.identityVariable : (μ : ProbabilityTheory.WassersteinTwoProbability 0) →
+  ↥(OptimizationDynamics.Lions.L2Variable μ.toProbabilityMeasure)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Lions.identityVariable
+
+/--
+info: OptimizationDynamics.Lions.identityVariable_ae : ∀ (μ : ProbabilityTheory.WassersteinTwoProbability 0),
+  ↑↑(OptimizationDynamics.Lions.identityVariable μ) =ᵐ[↑μ.toProbabilityMeasure] id
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Lions.identityVariable_ae
+
+/--
+info: OptimizationDynamics.Lions.law_identityVariable : ∀ (μ : ProbabilityTheory.WassersteinTwoProbability 0),
+  OptimizationDynamics.Lions.law μ.toProbabilityMeasure (OptimizationDynamics.Lions.identityVariable μ) = μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Lions.law_identityVariable
+
+/--
+info: @OptimizationDynamics.Lions.HasLiftDerivativeAt : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] →
+    (P : MeasureTheory.ProbabilityMeasure Ω) →
+      (ProbabilityTheory.WassersteinTwoProbability 0 → ℝ) →
+        ↥(OptimizationDynamics.Lions.L2Variable P) → ↥(OptimizationDynamics.Lions.L2Variable P) → Prop
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Lions.HasLiftDerivativeAt
+
+/--
+info: OptimizationDynamics.Lions.HasLionsDerivativeAt : (ProbabilityTheory.WassersteinTwoProbability 0 → ℝ) →
+  ProbabilityTheory.WassersteinTwoProbability 0 → (ℝ → ℝ) → Prop
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Lions.HasLionsDerivativeAt
+
+/--
+info: @OptimizationDynamics.Lions.HasLionsDerivativeAt.lift : ∀ {U : ProbabilityTheory.WassersteinTwoProbability 0 → ℝ}
+  {ν : ProbabilityTheory.WassersteinTwoProbability 0} {g : ℝ → ℝ},
+  OptimizationDynamics.Lions.HasLionsDerivativeAt U ν g →
+    ∀ {Ω : Type} [inst : MeasurableSpace Ω] (P : MeasureTheory.ProbabilityMeasure Ω)
+      (X : ↥(OptimizationDynamics.Lions.L2Variable P)),
+      OptimizationDynamics.Lions.law P X = ν →
+        ∃ G, (∀ᵐ (ω : Ω) ∂↑P, ↑↑G ω = g (↑↑X ω)) ∧ OptimizationDynamics.Lions.HasLiftDerivativeAt P U X G
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Lions.HasLionsDerivativeAt.lift
+
+/--
+info: OptimizationDynamics.Lions.HasLionsDerivativeAt.memLp : ∀ (μ : ProbabilityTheory.WassersteinTwoProbability 0)
+  {U : ProbabilityTheory.WassersteinTwoProbability 0 → ℝ} {g : ℝ → ℝ},
+  OptimizationDynamics.Lions.HasLionsDerivativeAt U μ g → MeasureTheory.MemLp g 2 ↑μ.toProbabilityMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Lions.HasLionsDerivativeAt.memLp
+
+/--
+info: OptimizationDynamics.Lions.HasLionsDerivativeAt.unique_ae : ∀ (μ : ProbabilityTheory.WassersteinTwoProbability 0)
+  {U : ProbabilityTheory.WassersteinTwoProbability 0 → ℝ} {g h : ℝ → ℝ},
+  OptimizationDynamics.Lions.HasLionsDerivativeAt U μ g →
+    OptimizationDynamics.Lions.HasLionsDerivativeAt U μ h → g =ᵐ[↑μ.toProbabilityMeasure] h
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Lions.HasLionsDerivativeAt.unique_ae
+
+/--
+info: OptimizationDynamics.Lions.HasLionsDerivativeAt.add : ∀ (μ : ProbabilityTheory.WassersteinTwoProbability 0)
+  {U W : ProbabilityTheory.WassersteinTwoProbability 0 → ℝ} {g h : ℝ → ℝ},
+  OptimizationDynamics.Lions.HasLionsDerivativeAt U μ g →
+    OptimizationDynamics.Lions.HasLionsDerivativeAt W μ h →
+      OptimizationDynamics.Lions.HasLionsDerivativeAt (fun ν ↦ U ν + W ν) μ fun x ↦ g x + h x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Lions.HasLionsDerivativeAt.add
+
+/--
+info: OptimizationDynamics.Lions.HasLionsDerivativeAt.comp : ∀ (μ : ProbabilityTheory.WassersteinTwoProbability 0)
+  {U : ProbabilityTheory.WassersteinTwoProbability 0 → ℝ} {g : ℝ → ℝ},
+  OptimizationDynamics.Lions.HasLionsDerivativeAt U μ g →
+    ∀ {φ : ℝ → ℝ} {a : ℝ},
+      HasDerivAt φ a (U μ) → OptimizationDynamics.Lions.HasLionsDerivativeAt (fun ν ↦ φ (U ν)) μ fun x ↦ a * g x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Lions.HasLionsDerivativeAt.comp
+
+/--
+info: OptimizationDynamics.Lions.hasLionsDerivativeAt_mean : ∀ (μ : ProbabilityTheory.WassersteinTwoProbability 0),
+  OptimizationDynamics.Lions.HasLionsDerivativeAt OptimizationDynamics.Lions.mean μ fun x ↦ 1
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Lions.hasLionsDerivativeAt_mean
+
+/--
+info: OptimizationDynamics.Lions.hasLionsDerivativeAt_secondMoment : ∀ (μ : ProbabilityTheory.WassersteinTwoProbability 0),
+  OptimizationDynamics.Lions.HasLionsDerivativeAt OptimizationDynamics.Lions.secondMoment μ fun x ↦ 2 * x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Lions.hasLionsDerivativeAt_secondMoment
+
+/--
+info: OptimizationDynamics.Lions.hasLionsDerivativeAt_variance : ∀ (μ : ProbabilityTheory.WassersteinTwoProbability 0),
+  OptimizationDynamics.Lions.HasLionsDerivativeAt OptimizationDynamics.Lions.variance μ fun x ↦
+    2 * (x - OptimizationDynamics.Lions.mean μ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Lions.hasLionsDerivativeAt_variance

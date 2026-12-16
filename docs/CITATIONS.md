@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 684 literature results, 2 original results, 434 folklore facts.
+Summary: 684 literature results, 2 original results, 443 folklore facts.
 
 ## Results from the literature
 
@@ -879,6 +879,15 @@ Summary: 684 literature results, 2 original results, 434 folklore facts.
 | `OptimizationDynamics.IsMetricProjection.firmlyNonexpansive` | **Firm nonexpansiveness** of the metric projection: `‖P a - P b‖² ≤ ⟪P a - P b, a - b⟫`. |
 | `OptimizationDynamics.IsProjectedSolution` | A forward projected solution is feasible, natively locally absolutely continuous, and has the actual projected-field derivative almost everywhere in positive time. |
 | `OptimizationDynamics.KKM.IsKKMMap.exists_mem_forall_mem` | A KKM family with fibers closed only relative to a nonempty compact convex domain has a common point in that domain. No Hausdorff assumption or ambient closedness is required. |
+| `OptimizationDynamics.Lions.HasLionsDerivativeAt.add` | The sum rule for coherent derivatives of the original law functionals. |
+| `OptimizationDynamics.Lions.HasLionsDerivativeAt.comp` | The scalar chain rule for coherent derivatives of the original law functionals. |
+| `OptimizationDynamics.Lions.HasLionsDerivativeAt.hasDerivAt_transport` | The original law functional has the computed directional derivative along its actual push-forward transport path, for every native square-integrable displacement. |
+| `OptimizationDynamics.Lions.HasLionsDerivativeAt.unique_ae` | Coherent Lions derivatives are unique almost everywhere under the original law. |
+| `OptimizationDynamics.Lions.hasLionsDerivativeAt_mean` | The original mean has the coherent Lions derivative one at every real P2 law. |
+| `OptimizationDynamics.Lions.hasLionsDerivativeAt_secondMoment` | The original second-moment functional has the coherent Lions derivative `x ↦ 2*x`. |
+| `OptimizationDynamics.Lions.hasLionsDerivativeAt_variance` | The original variance functional has the coherent Lions derivative `x ↦ 2*(x-mean μ)`. |
+| `OptimizationDynamics.Lions.law_identityVariable` | Every original real P2 law is exactly the law of its constructed canonical L² realization. |
+| `OptimizationDynamics.Lions.lipschitz_law` | The original native L² law map is one-Lipschitz into the existing W2 metric. |
 | `OptimizationDynamics.McKeanVlasovUpdate.dist_iterate_stationary_le` | Actual nonlinear law iterates have the original combined geometric rate. |
 | `OptimizationDynamics.McKeanVlasovUpdate.existsUnique_stationary` | Raw law-dependent point updates with strict combined sensitivity construct a unique stationary native probability in the entire original P1 domain. |
 | `OptimizationDynamics.McKeanVlasovUpdate.step_lipschitz` | Original state and law sensitivities add to the Lipschitz constant of the actual nonlinear probability update. The joint coupling is constructed from one common original noise sample and an attained original initial coupling. |

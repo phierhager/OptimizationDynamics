@@ -44,7 +44,7 @@ or a remaining generalization. **Open** identifies an audited entry whose reques
 has not been established. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 22 Checked, 172 Partial, 25 Open, 416 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 22 Checked, 174 Partial, 23 Open, 416 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -656,8 +656,8 @@ its existing local and upstream coverage and select a precise full or restricted
 | 20.17 | Mean-field mirror descent. | Open | Mean-field mirror iterates, their measure/population geometry, and a convergence theorem remain; generic mirror theory is reusable input. |
 | 20.18 | Finite-agent approximation. | Open | A finite-agent stochastic model and a proved approximation to the mean-field law remain. |
 | 20.19 | Approximate Nash guarantees for finite populations. | Open | Finite-player unilateral deviation bounds from an actual mean-field approximation remain; representative-agent full-history optimality alone does not supply them. |
-| 20.20 | Lions derivatives. | Open | Law lifts, Lions derivatives, and their calculus are not established. |
-| 20.21 | Wasserstein differentiability. | Open | Transport tangent directions and differentiability of actual measure functionals remain; a coupling-cost definition does not supply this calculus. |
+| 20.20 | Lions derivatives. | Partial | [Actual real law lifts](LIONS_DERIVATIVES.md) construct native P2 laws from native L² random variables and a canonical L² realization of every original real P2 law. A coherent derivative contract uses actual native Fréchet derivatives in every realization over sample spaces in `Type`; it derives native square integrability and almost-everywhere law uniqueness. Original mean, second-moment and variance integrals have constructed gradients `1`, `2x` and `2(x-mean μ)`, with sum and scalar chain rules. A two-atom regression rejects a probability-weight first variation as a Lions spatial derivative. Vector/Hilbert states, higher calculus, a fixed atomless-reference equivalence and derivatives of nonlinear law dynamics remain. |
+| 20.21 | Wasserstein differentiability. | Partial | [Actual transport differentiation](LIONS_DERIVATIVES.md) proves the native L² law map one-Lipschitz into the existing W2 metric using the original joint sampled coupling. Every native square-integrable displacement constructs an actual P2 push-forward path `μ.map(id+tV)` with W2 displacement at most `abs(t)‖V‖₂`. Coherent Lions derivatives give the actual scalar derivative `∫gV dμ` along that same path. Independent two-atom laws and energy polynomials verify dilation/translation and different mean/second-moment/variance behavior. General intrinsic tangent geometry, vector/Hilbert states, higher derivatives and arbitrary Wasserstein expansions remain. |
 | 20.22 | Master equations. | Open | A master-equation formulation and its existence/verification require the missing measure differentiation and MFG dynamics. |
 | 20.23 | Common-noise mean-field games. | Open | Conditional population laws, common-noise dynamics, and equilibrium theory remain. |
 

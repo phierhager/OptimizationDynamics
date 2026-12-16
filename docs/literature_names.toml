@@ -2,6 +2,15 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.Lions.lipschitz_law" = "Original native L² law map is one-Lipschitz into the existing W2 metric"
+"OptimizationDynamics.Lions.law_identityVariable" = "Constructed canonical native L² realization of every original real P2 probability"
+"OptimizationDynamics.Lions.hasLionsDerivativeAt_mean" = "Computed coherent Lions derivative of the original real probability mean"
+"OptimizationDynamics.Lions.hasLionsDerivativeAt_secondMoment" = "Computed coherent Lions derivative of the original real second-moment functional"
+"OptimizationDynamics.Lions.hasLionsDerivativeAt_variance" = "Computed centered coherent Lions derivative of the original real variance functional"
+"OptimizationDynamics.Lions.HasLionsDerivativeAt.unique_ae" = "Almost-everywhere law uniqueness of coherent native Lions derivatives"
+"OptimizationDynamics.Lions.HasLionsDerivativeAt.hasDerivAt_transport" = "Actual push-forward transport derivative from coherent native Lions calculus"
+"OptimizationDynamics.Lions.HasLionsDerivativeAt.add" = "Sum rule for coherent derivatives of original real probability-law functionals"
+"OptimizationDynamics.Lions.HasLionsDerivativeAt.comp" = "Scalar chain rule for coherent derivatives of original real probability-law functionals"
 "OptimizationDynamics.FiniteMeanFieldGame.LawDependent.exists_equilibrium" = "Constructed original finite mean-field equilibrium with continuous population-dependent transition rows"
 "OptimizationDynamics.FiniteMeanFieldGame.LawDependent.exists_equilibrium_policy" = "Constructed consistent normalized population and policy optimal against all frozen full-history deviations"
 "OptimizationDynamics.FiniteMeanFieldGame.LawDependent.IsEquilibrium.historyReturn_le" = "Actual full-history representative-agent guarantee for law-dependent discounted equilibrium occupancies"

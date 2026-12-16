@@ -5,7 +5,7 @@ This work covers the 64 objectives in sections 20, 23, and 24 of
 its entire transport and measure-optimization scope is included here. An assessed
 missing theorem is **Open**. **Partial** records an actual restricted theorem or
 an explicitly conditional interface; neither means that the full objective is done.
-The audited P2 snapshot has 2 Checked, 37 Partial and 25 Open entries. The Checked
+The audited P2 snapshot has 2 Checked, 39 Partial and 23 Open entries. The Checked
 gluing and optimal-plan entries have their finite standard-Borel and probability/Polish
 cost scopes recorded in their evidence.
 
@@ -687,6 +687,44 @@ New upstream `8632900dd1188becf53f03adc8fefbcdd278400c` was observed during
 this work; its separately reviewed native irreducibility/powered-mixing
 integration is recorded below.
 
+## Milestone 27: actual real law lifts and coherent Lions calculus
+
+[The law-derivative guide](LIONS_DERIVATIVES.md) records nine folklore headlines.
+Native square-integrable real variables construct original P2 push-forward laws;
+the actual joint sampled coupling proves a one-Lipschitz law map into the existing
+W2 metric. Every original real P2 law has a constructed canonical identity L²
+realization with exactly that law, deriving its actual moment integrability.
+
+A coherent derivative records the actual native Fréchet derivative in every L²
+realization over sample spaces in `Type`. The canonical realization makes this
+contract nonvacuous and derives square integrability and almost-everywhere law
+uniqueness. Original mean, second-moment and variance integrals have constructed
+gradients `1`, `2x` and `2(x-mean μ)`. Native mean bounds prove actual variance
+nonnegative on the entire original domain. Sum and scalar postcomposition rules
+reuse actual native calculus.
+
+For every native L² displacement, the constructed transport path has exactly the
+original map `μ.map(id+tV)`, retains its finite second moment and moves at most
+`|t|‖V‖₂` in the original W2 metric. The coherent derivative gives its actual
+scalar directional derivative `∫gV dμ`. No transport, gradient or moment closure
+certificate is supplied to the original functional examples.
+
+An original equal-weight law at `1` and `3` has mean `2`, second moment `5` and
+variance `1`. Independent dilation/translation laws and energy polynomials check
+actual derivative values `2`, `10` and `0`, centering, a W2 displacement bound,
+sum and nonlinear chain instances, and zero Dirac variance. The test rejects a
+probability-weight first variation as a Lions spatial derivative at a positive-
+mass atom. Existing probability, Lp, coupling, metric and scalar calculus engines
+are preserved and all prior pins retained.
+
+Entries 20.20 and 20.21 advance Open→Partial; P2 becomes 2 Checked, 39 Partial,
+23 Open. Vector/Hilbert states, higher and intrinsic Wasserstein calculus, a fixed
+atomless-reference equivalence, nonlinear law-evolution derivatives and master/
+common-noise PDE systems remain. No finite-particle/PDE credit is taken. Upstream
+`99d48f761b1cd415dcced3ac0fb8785a9b6e68b7` was observed during this milestone;
+its finite irreducible-chain confidence work and the earlier
+`5b8d28eca5dbf2396834fd529d63548750029220` remain separate review candidates.
+
 ## Incorporated upstream foundation
 
 This branch incorporates upstream `5a39225424281a8e1bbfc128fa26a03b661b1469`,
@@ -1070,7 +1108,7 @@ credited, and the first agent's branch and dependency pins are unchanged.
 | Wasserstein barycenters | 23.10 | Milestone 19 constructs actual finite-family compact-state barycenters over the original measure domain and exact W2 metric. Extend existence to broader noncompact states, and prove uniqueness, structural optimality, stability and approximation results under discharged hypotheses. |
 | General measure optimization and JKO | 23.09–23.16, 23.23 | The original JKO objective is identified with the constructed W2 metric in milestone 8; weak potential-energy semicontinuity and fixed-marginal compactness are proved in milestone 9, convex potential displacement inequalities in milestone 10, and finite-potential domain closure and original-step discrete EVIs on actual anchored W2 in milestone 11, constructed unique original-potential JKO minimizers in milestone 12, actual extended-potential minimizers without growth or input-energy bounds in milestone 13, compact-state minimizers for arbitrary weakly lower-semicontinuous nonnegative extended functionals in milestone 14, and noncompact-state minimizers from weakly compact finite energy sublevels in milestone 15. Establish actual entropy/interaction hypotheses, signed and broader penalty-based coercivity cases, then apply the proved W2 completeness to broader Wasserstein minimizers and continuum limits with discharged energy and slope hypotheses. |
 | Mean-field approximation and learning | 20.15–20.19, 23.21 | Milestone 16 constructs weighted discounted fictitious play, actual potential rates and full-history representative-agent gaps under explicit convex smooth-potential hypotheses. Extend to equal-weight, nonpotential and stochastic learning. Build actual finite-agent and particle laws, concentration/interaction and propagation estimates, then finite-population unilateral-deviation bounds. Representative-agent gaps do not establish propagation of chaos or finite-player approximate Nash guarantees. |
-| Measure differentiation and MFG PDEs | 20.02, 20.04, 20.11, 20.20–20.23 | Milestone 23 constructs actual discrete globally Lipschitz law-dependent dynamics and self-consistent infinite paths, with nonlinear stationary existence and convergence under strict combined sensitivity. Extend to continuous-time SDE/PDE dynamics and law lifts, prove Lions/Wasserstein derivatives, weak forward equations and HJB verification, then master/common-noise systems. Reuse validated P0/P1 ODE, stochastic-calculus and control progress. |
+| Measure differentiation and MFG PDEs | 20.02, 20.04, 20.11, 20.20–20.23 | Milestone 23 constructs actual discrete globally Lipschitz law-dependent dynamics and self-consistent infinite paths, with nonlinear stationary existence and convergence under strict combined sensitivity. Milestone 27 constructs actual real P2 law lifts, coherent mean/second-moment/variance Lions derivatives, native sum/chain rules and actual push-forward directional derivatives with W2 displacement bounds. Extend the scalar calculus to vector/Hilbert states, higher and intrinsic derivatives, then continuous-time SDE/PDE dynamics, weak forward equations, HJB verification and master/common-noise systems. Reuse validated P0/P1 ODE, stochastic-calculus and control progress. |
 | Elliptic realizations and discretized controls | 24.01–24.03, 24.06–24.09, 24.11–24.13, 24.16–24.18 | Milestone 24 constructs native H² states and actual optimal controls for the concrete whole-space operator `I-(2π)⁻²Δ`, with H² tracking. Extend to bounded-domain H¹ spaces, traces, boundary controls, physical L² tracking and concrete PDE adjoints. Milestone 17 proves optimization with trial-space-independent rate and prefactor for the original abstract coercive weak data; discharge concrete finite-element approximation, coordinate-norm and inexact-solve hypotheses. |
 | Evolution, constrained and geometric PDE control | 24.04–24.05, 24.10, 24.14–24.15 | Prove parabolic/hyperbolic state well-posedness and adjoints, multiplier existence for state constraints, and differentiability/existence for shape and topology designs. |
 | Diffusions, free energies, bridges and sampling | 23.12, 23.17–23.22 | Construct the stochastic/PDE dynamics and reference measures; prove entropy lower semicontinuity, invariant-law identities, weak diffusion identification, bias and nonasymptotic sampling bounds, and Schrödinger optimization. |

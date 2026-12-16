@@ -1,0 +1,6231 @@
+{
+  "date": "2026-12-16",
+  "base_research_commit": "ade5955",
+  "model": "two-action bounded nonanticipating losses; zero-loss probe actions observed",
+  "classification": "locally derived quantitative attack; prior-art priority unresolved",
+  "arithmetic": "exact rational all-atom and feedback-tree enumeration, not Monte Carlo",
+  "cases": [
+    {
+      "bits": 8,
+      "horizon": 256,
+      "eta": "1/4",
+      "radius": "7",
+      "sites": [
+        "-1634827/262144",
+        "-336451/65536",
+        "-605431/131072",
+        "-560811/131072",
+        "-1054701/262144",
+        "-250263/65536",
+        "-956211/262144",
+        "-917645/262144",
+        "-441889/131072",
+        "-853559/262144",
+        "-826257/262144",
+        "-200335/65536",
+        "-778407/262144",
+        "-378577/131072",
+        "-368669/131072",
+        "-718767/262144",
+        "-350643/131072",
+        "-171191/65536",
+        "-669095/262144",
+        "-654189/262144",
+        "-19999/8192",
+        "-9787/4096",
+        "-306665/131072",
+        "-600805/262144",
+        "-588751/262144",
+        "-577129/262144",
+        "-565905/262144",
+        "-555051/262144",
+        "-272269/131072",
+        "-267171/131072",
+        "-131111/65536",
+        "-514821/262144",
+        "-505459/262144",
+        "-496339/262144",
+        "-487447/262144",
+        "-478771/262144",
+        "-470297/262144",
+        "-231007/131072",
+        "-453913/262144",
+        "-445983/262144",
+        "-438215/262144",
+        "-215301/131072",
+        "-423135/262144",
+        "-6497/4096",
+        "-408613/262144",
+        "-401545/262144",
+        "-197299/131072",
+        "-193883/131072",
+        "-95261/65536",
+        "-93607/65536",
+        "-45989/32768",
+        "-361493/262144",
+        "-355167/262144",
+        "-348929/262144",
+        "-42847/32768",
+        "-168353/131072",
+        "-165357/131072",
+        "-324797/262144",
+        "-159477/131072",
+        "-78295/65536",
+        "-307473/262144",
+        "-301831/262144",
+        "-74063/65536",
+        "-72683/65536",
+        "-285271/262144",
+        "-279865/262144",
+        "-137257/131072",
+        "-134607/131072",
+        "-263965/262144",
+        "-258763/262144",
+        "-253609/262144",
+        "-62125/65536",
+        "-121717/131072",
+        "-238411/262144",
+        "-58357/65536",
+        "-57121/65536",
+        "-223579/262144",
+        "-109355/131072",
+        "-53469/65536",
+        "-209077/262144",
+        "-102155/131072",
+        "-24947/32768",
+        "-24359/32768",
+        "-190199/262144",
+        "-92777/131072",
+        "-180937/262144",
+        "-88173/131072",
+        "-85891/131072",
+        "-167243/262144",
+        "-20341/32768",
+        "-39559/65536",
+        "-76883/131072",
+        "-74659/131072",
+        "-144891/262144",
+        "-35121/65536",
+        "-136097/262144",
+        "-8233/16384",
+        "-7961/16384",
+        "-61521/131072",
+        "-118725/262144",
+        "-114423/262144",
+        "-13767/32768",
+        "-13233/32768",
+        "-101605/262144",
+        "-6085/16384",
+        "-93127/262144",
+        "-44453/131072",
+        "-84697/262144",
+        "-80499/262144",
+        "-38155/131072",
+        "-18033/65536",
+        "-33981/131072",
+        "-63801/262144",
+        "-233/1024",
+        "-27751/131072",
+        "-12841/65536",
+        "-47231/262144",
+        "-43105/262144",
+        "-4873/32768",
+        "-34867/262144",
+        "-30755/262144",
+        "-26647/262144",
+        "-11271/131072",
+        "-2305/32768",
+        "-3585/65536",
+        "-10241/262144",
+        "-3/128",
+        "-1/128",
+        "1/128",
+        "3/128",
+        "10241/262144",
+        "3585/65536",
+        "2305/32768",
+        "11271/131072",
+        "26647/262144",
+        "30755/262144",
+        "34867/262144",
+        "4873/32768",
+        "43105/262144",
+        "47231/262144",
+        "12841/65536",
+        "27751/131072",
+        "233/1024",
+        "63801/262144",
+        "33981/131072",
+        "18033/65536",
+        "38155/131072",
+        "80499/262144",
+        "84697/262144",
+        "88907/262144",
+        "93127/262144",
+        "6085/16384",
+        "101605/262144",
+        "13233/32768",
+        "13767/32768",
+        "114423/262144",
+        "118725/262144",
+        "61521/131072",
+        "7961/16384",
+        "131727/262144",
+        "136097/262144",
+        "35121/65536",
+        "144891/262144",
+        "74659/131072",
+        "76883/131072",
+        "39559/65536",
+        "20341/32768",
+        "167243/262144",
+        "85891/131072",
+        "88173/131072",
+        "180937/262144",
+        "92777/131072",
+        "190199/262144",
+        "24359/32768",
+        "24947/32768",
+        "102155/131072",
+        "209077/262144",
+        "53469/65536",
+        "109355/131072",
+        "223579/262144",
+        "57121/65536",
+        "58357/65536",
+        "238411/262144",
+        "121717/131072",
+        "62125/65536",
+        "253609/262144",
+        "64691/65536",
+        "263965/262144",
+        "134607/131072",
+        "137257/131072",
+        "279865/262144",
+        "285271/262144",
+        "72683/65536",
+        "74063/65536",
+        "301831/262144",
+        "307473/262144",
+        "78295/65536",
+        "159477/131072",
+        "324797/262144",
+        "165357/131072",
+        "168353/131072",
+        "342777/262144",
+        "348929/262144",
+        "355167/262144",
+        "361493/262144",
+        "45989/32768",
+        "93607/65536",
+        "95261/65536",
+        "193883/131072",
+        "197299/131072",
+        "401545/262144",
+        "408613/262144",
+        "6497/4096",
+        "423135/262144",
+        "215301/131072",
+        "438215/262144",
+        "445983/262144",
+        "453913/262144",
+        "231007/131072",
+        "470297/262144",
+        "478771/262144",
+        "487447/262144",
+        "496339/262144",
+        "505459/262144",
+        "514821/262144",
+        "131111/65536",
+        "267171/131072",
+        "272269/131072",
+        "555051/262144",
+        "565905/262144",
+        "577129/262144",
+        "588751/262144",
+        "600805/262144",
+        "306665/131072",
+        "9787/4096",
+        "19999/8192",
+        "654189/262144",
+        "669095/262144",
+        "171191/65536",
+        "350643/131072",
+        "718767/262144",
+        "368669/131072",
+        "378577/131072",
+        "778407/262144",
+        "200335/65536",
+        "826257/262144",
+        "853559/262144",
+        "441889/131072",
+        "917645/262144",
+        "956211/262144",
+        "250263/65536",
+        "1054701/262144",
+        "560811/131072",
+        "605431/131072",
+        "336451/65536",
+        "1634827/262144"
+      ],
+      "probes": 6,
+      "prefix_horizon": 42,
+      "amplitude": "57/64",
+      "cycles": 107,
+      "prefix_variation_bound": "57/2",
+      "pathwise_regret_lower_bound": "5187/64",
+      "shared_paths": [
+        {
+          "history": "111100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "415/16",
+          "regret": "7759/64"
+        },
+        {
+          "history": "110111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "89/4",
+          "regret": "7523/64"
+        },
+        {
+          "history": "110100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "315/16",
+          "regret": "7359/64"
+        },
+        {
+          "history": "110011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "73/4",
+          "regret": "7267/64"
+        },
+        {
+          "history": "110010",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "1097/64",
+          "regret": "1799/16"
+        },
+        {
+          "history": "110001",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "1097/64",
+          "regret": "1799/16"
+        },
+        {
+          "history": "110000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "61/4",
+          "regret": "7075/64"
+        },
+        {
+          "history": "101111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "61/4",
+          "regret": "7075/64"
+        },
+        {
+          "history": "101111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "15",
+          "regret": "7059/64"
+        },
+        {
+          "history": "101110",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "967/64",
+          "regret": "3533/32"
+        },
+        {
+          "history": "101110",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "903/64",
+          "regret": "3501/32"
+        },
+        {
+          "history": "101101",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "967/64",
+          "regret": "3533/32"
+        },
+        {
+          "history": "101101",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "903/64",
+          "regret": "3501/32"
+        },
+        {
+          "history": "101100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "199/16",
+          "regret": "6895/64"
+        },
+        {
+          "history": "101100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "199/16",
+          "regret": "6895/64"
+        },
+        {
+          "history": "101100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "199/16",
+          "regret": "6895/64"
+        },
+        {
+          "history": "101100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "199/16",
+          "regret": "6895/64"
+        },
+        {
+          "history": "101011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "199/16",
+          "regret": "6895/64"
+        },
+        {
+          "history": "101011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "215/16",
+          "regret": "6959/64"
+        },
+        {
+          "history": "101011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "95/8",
+          "regret": "6859/64"
+        },
+        {
+          "history": "101010",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "703/64",
+          "regret": "3401/32"
+        },
+        {
+          "history": "101010",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "753/64",
+          "regret": "1713/16"
+        },
+        {
+          "history": "101010",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "753/64",
+          "regret": "1713/16"
+        },
+        {
+          "history": "101010",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "817/64",
+          "regret": "1729/16"
+        },
+        {
+          "history": "101010",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "689/64",
+          "regret": "1697/16"
+        },
+        {
+          "history": "101001",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "689/64",
+          "regret": "1697/16"
+        },
+        {
+          "history": "101001",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "689/64",
+          "regret": "1697/16"
+        },
+        {
+          "history": "101001",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "689/64",
+          "regret": "1697/16"
+        },
+        {
+          "history": "101001",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "689/64",
+          "regret": "1697/16"
+        },
+        {
+          "history": "101001",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "753/64",
+          "regret": "1713/16"
+        },
+        {
+          "history": "101000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "79/8",
+          "regret": "6731/64"
+        },
+        {
+          "history": "101000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "71/8",
+          "regret": "6667/64"
+        },
+        {
+          "history": "101000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "71/8",
+          "regret": "6667/64"
+        },
+        {
+          "history": "101000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "71/8",
+          "regret": "6667/64"
+        },
+        {
+          "history": "101000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "71/8",
+          "regret": "6667/64"
+        },
+        {
+          "history": "101000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "71/8",
+          "regret": "6667/64"
+        },
+        {
+          "history": "101000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "9",
+          "regret": "6675/64"
+        },
+        {
+          "history": "100111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "9",
+          "regret": "6675/64"
+        },
+        {
+          "history": "100111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "8",
+          "regret": "6611/64"
+        },
+        {
+          "history": "100111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "8",
+          "regret": "6611/64"
+        },
+        {
+          "history": "100111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "8",
+          "regret": "6611/64"
+        },
+        {
+          "history": "100111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "8",
+          "regret": "6611/64"
+        },
+        {
+          "history": "100111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "8",
+          "regret": "6611/64"
+        },
+        {
+          "history": "100111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "8",
+          "regret": "6611/64"
+        },
+        {
+          "history": "100111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "8",
+          "regret": "6611/64"
+        },
+        {
+          "history": "100110",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "455/64",
+          "regret": "3277/32"
+        },
+        {
+          "history": "100110",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "519/64",
+          "regret": "3309/32"
+        },
+        {
+          "history": "100110",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "455/64",
+          "regret": "3277/32"
+        },
+        {
+          "history": "100110",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "455/64",
+          "regret": "3277/32"
+        },
+        {
+          "history": "100110",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "455/64",
+          "regret": "3277/32"
+        },
+        {
+          "history": "100110",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "455/64",
+          "regret": "3277/32"
+        },
+        {
+          "history": "100110",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "455/64",
+          "regret": "3277/32"
+        },
+        {
+          "history": "100110",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "455/64",
+          "regret": "3277/32"
+        },
+        {
+          "history": "100101",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "455/64",
+          "regret": "3277/32"
+        },
+        {
+          "history": "100101",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "455/64",
+          "regret": "3277/32"
+        },
+        {
+          "history": "100101",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "455/64",
+          "regret": "3277/32"
+        },
+        {
+          "history": "100101",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "519/64",
+          "regret": "3309/32"
+        },
+        {
+          "history": "100101",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "455/64",
+          "regret": "3277/32"
+        },
+        {
+          "history": "100101",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "455/64",
+          "regret": "3277/32"
+        },
+        {
+          "history": "100101",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "455/64",
+          "regret": "3277/32"
+        },
+        {
+          "history": "100101",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "455/64",
+          "regret": "3277/32"
+        },
+        {
+          "history": "100101",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "455/64",
+          "regret": "3277/32"
+        },
+        {
+          "history": "100101",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "405/64",
+          "regret": "813/8"
+        },
+        {
+          "history": "100100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "87/16",
+          "regret": "6447/64"
+        },
+        {
+          "history": "100100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "87/16",
+          "regret": "6447/64"
+        },
+        {
+          "history": "100100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "87/16",
+          "regret": "6447/64"
+        },
+        {
+          "history": "100100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "87/16",
+          "regret": "6447/64"
+        },
+        {
+          "history": "100100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "6",
+          "regret": "6483/64"
+        },
+        {
+          "history": "100100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "6",
+          "regret": "6483/64"
+        },
+        {
+          "history": "100100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "5",
+          "regret": "6419/64"
+        },
+        {
+          "history": "100100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "5",
+          "regret": "6419/64"
+        },
+        {
+          "history": "100100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "5",
+          "regret": "6419/64"
+        },
+        {
+          "history": "100100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "5",
+          "regret": "6419/64"
+        },
+        {
+          "history": "100100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "5",
+          "regret": "6419/64"
+        },
+        {
+          "history": "100011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "5",
+          "regret": "6419/64"
+        },
+        {
+          "history": "100011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "5",
+          "regret": "6419/64"
+        },
+        {
+          "history": "100011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "5",
+          "regret": "6419/64"
+        },
+        {
+          "history": "100011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "5",
+          "regret": "6419/64"
+        },
+        {
+          "history": "100011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "5",
+          "regret": "6419/64"
+        },
+        {
+          "history": "100011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "5",
+          "regret": "6419/64"
+        },
+        {
+          "history": "100011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "5",
+          "regret": "6419/64"
+        },
+        {
+          "history": "100011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "5",
+          "regret": "6419/64"
+        },
+        {
+          "history": "100011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "4",
+          "regret": "6355/64"
+        },
+        {
+          "history": "100011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "4",
+          "regret": "6355/64"
+        },
+        {
+          "history": "100011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "4",
+          "regret": "6355/64"
+        },
+        {
+          "history": "100011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "4",
+          "regret": "6355/64"
+        },
+        {
+          "history": "100011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "4",
+          "regret": "6355/64"
+        },
+        {
+          "history": "100010",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "199/64",
+          "regret": "3149/32"
+        },
+        {
+          "history": "100010",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "249/64",
+          "regret": "1587/16"
+        },
+        {
+          "history": "100010",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "249/64",
+          "regret": "1587/16"
+        },
+        {
+          "history": "100010",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "249/64",
+          "regret": "1587/16"
+        },
+        {
+          "history": "100010",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "249/64",
+          "regret": "1587/16"
+        },
+        {
+          "history": "100010",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "249/64",
+          "regret": "1587/16"
+        },
+        {
+          "history": "100010",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "249/64",
+          "regret": "1587/16"
+        },
+        {
+          "history": "100010",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "249/64",
+          "regret": "1587/16"
+        },
+        {
+          "history": "100010",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "249/64",
+          "regret": "1587/16"
+        },
+        {
+          "history": "100010",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "249/64",
+          "regret": "1587/16"
+        },
+        {
+          "history": "100010",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "185/64",
+          "regret": "1571/16"
+        },
+        {
+          "history": "100010",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "185/64",
+          "regret": "1571/16"
+        },
+        {
+          "history": "100010",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "185/64",
+          "regret": "1571/16"
+        },
+        {
+          "history": "100001",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "185/64",
+          "regret": "1571/16"
+        },
+        {
+          "history": "100001",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "185/64",
+          "regret": "1571/16"
+        },
+        {
+          "history": "100001",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "185/64",
+          "regret": "1571/16"
+        },
+        {
+          "history": "100001",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "185/64",
+          "regret": "1571/16"
+        },
+        {
+          "history": "100001",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "185/64",
+          "regret": "1571/16"
+        },
+        {
+          "history": "100001",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "185/64",
+          "regret": "1571/16"
+        },
+        {
+          "history": "100001",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "185/64",
+          "regret": "1571/16"
+        },
+        {
+          "history": "100001",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "185/64",
+          "regret": "1571/16"
+        },
+        {
+          "history": "100001",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "185/64",
+          "regret": "1571/16"
+        },
+        {
+          "history": "100001",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "185/64",
+          "regret": "1571/16"
+        },
+        {
+          "history": "100001",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "185/64",
+          "regret": "1571/16"
+        },
+        {
+          "history": "100001",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "185/64",
+          "regret": "1571/16"
+        },
+        {
+          "history": "100001",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "121/64",
+          "regret": "1555/16"
+        },
+        {
+          "history": "100001",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "121/64",
+          "regret": "1555/16"
+        },
+        {
+          "history": "100000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "1",
+          "regret": "6163/64"
+        },
+        {
+          "history": "100000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "1",
+          "regret": "6163/64"
+        },
+        {
+          "history": "100000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "1",
+          "regret": "6163/64"
+        },
+        {
+          "history": "100000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "1",
+          "regret": "6163/64"
+        },
+        {
+          "history": "100000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "1",
+          "regret": "6163/64"
+        },
+        {
+          "history": "100000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "1",
+          "regret": "6163/64"
+        },
+        {
+          "history": "100000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "1",
+          "regret": "6163/64"
+        },
+        {
+          "history": "100000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "1",
+          "regret": "6163/64"
+        },
+        {
+          "history": "100000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "1",
+          "regret": "6163/64"
+        },
+        {
+          "history": "100000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "1",
+          "regret": "6163/64"
+        },
+        {
+          "history": "100000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "1",
+          "regret": "6163/64"
+        },
+        {
+          "history": "100000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "1",
+          "regret": "6163/64"
+        },
+        {
+          "history": "100000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "1",
+          "regret": "6163/64"
+        },
+        {
+          "history": "100000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "1",
+          "regret": "6163/64"
+        },
+        {
+          "history": "011111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "1",
+          "regret": "6163/64"
+        },
+        {
+          "history": "011111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "1",
+          "regret": "6163/64"
+        },
+        {
+          "history": "011111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "1",
+          "regret": "6163/64"
+        },
+        {
+          "history": "011111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "1",
+          "regret": "6163/64"
+        },
+        {
+          "history": "011111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "1",
+          "regret": "6163/64"
+        },
+        {
+          "history": "011111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "1",
+          "regret": "6163/64"
+        },
+        {
+          "history": "011111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "1",
+          "regret": "6163/64"
+        },
+        {
+          "history": "011111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "1",
+          "regret": "6163/64"
+        },
+        {
+          "history": "011111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "1",
+          "regret": "6163/64"
+        },
+        {
+          "history": "011111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "1",
+          "regret": "6163/64"
+        },
+        {
+          "history": "011111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "1",
+          "regret": "6163/64"
+        },
+        {
+          "history": "011111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "1",
+          "regret": "6163/64"
+        },
+        {
+          "history": "011111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "1",
+          "regret": "6163/64"
+        },
+        {
+          "history": "011111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "1",
+          "regret": "6163/64"
+        },
+        {
+          "history": "011110",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "1",
+          "regret": "6163/64"
+        },
+        {
+          "history": "011110",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "1",
+          "regret": "6163/64"
+        },
+        {
+          "history": "011110",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "2",
+          "regret": "6227/64"
+        },
+        {
+          "history": "011110",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "2",
+          "regret": "6227/64"
+        },
+        {
+          "history": "011110",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "2",
+          "regret": "6227/64"
+        },
+        {
+          "history": "011110",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "2",
+          "regret": "6227/64"
+        },
+        {
+          "history": "011110",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "2",
+          "regret": "6227/64"
+        },
+        {
+          "history": "011110",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "2",
+          "regret": "6227/64"
+        },
+        {
+          "history": "011110",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "2",
+          "regret": "6227/64"
+        },
+        {
+          "history": "011110",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "2",
+          "regret": "6227/64"
+        },
+        {
+          "history": "011110",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "2",
+          "regret": "6227/64"
+        },
+        {
+          "history": "011110",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "2",
+          "regret": "6227/64"
+        },
+        {
+          "history": "011110",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "2",
+          "regret": "6227/64"
+        },
+        {
+          "history": "011110",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "2",
+          "regret": "6227/64"
+        },
+        {
+          "history": "011101",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "185/64",
+          "regret": "1571/16"
+        },
+        {
+          "history": "011101",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "185/64",
+          "regret": "1571/16"
+        },
+        {
+          "history": "011101",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "185/64",
+          "regret": "1571/16"
+        },
+        {
+          "history": "011101",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "249/64",
+          "regret": "1587/16"
+        },
+        {
+          "history": "011101",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "249/64",
+          "regret": "1587/16"
+        },
+        {
+          "history": "011101",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "249/64",
+          "regret": "1587/16"
+        },
+        {
+          "history": "011101",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "249/64",
+          "regret": "1587/16"
+        },
+        {
+          "history": "011101",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "249/64",
+          "regret": "1587/16"
+        },
+        {
+          "history": "011101",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "249/64",
+          "regret": "1587/16"
+        },
+        {
+          "history": "011101",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "249/64",
+          "regret": "1587/16"
+        },
+        {
+          "history": "011101",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "249/64",
+          "regret": "1587/16"
+        },
+        {
+          "history": "011101",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "249/64",
+          "regret": "1587/16"
+        },
+        {
+          "history": "011101",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "199/64",
+          "regret": "3149/32"
+        },
+        {
+          "history": "011100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "199/64",
+          "regret": "3149/32"
+        },
+        {
+          "history": "011100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "199/64",
+          "regret": "3149/32"
+        },
+        {
+          "history": "011100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "199/64",
+          "regret": "3149/32"
+        },
+        {
+          "history": "011100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "199/64",
+          "regret": "3149/32"
+        },
+        {
+          "history": "011100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "199/64",
+          "regret": "3149/32"
+        },
+        {
+          "history": "011100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "263/64",
+          "regret": "3181/32"
+        },
+        {
+          "history": "011100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "263/64",
+          "regret": "3181/32"
+        },
+        {
+          "history": "011100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "263/64",
+          "regret": "3181/32"
+        },
+        {
+          "history": "011100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "263/64",
+          "regret": "3181/32"
+        },
+        {
+          "history": "011100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "263/64",
+          "regret": "3181/32"
+        },
+        {
+          "history": "011100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "263/64",
+          "regret": "3181/32"
+        },
+        {
+          "history": "011100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "263/64",
+          "regret": "3181/32"
+        },
+        {
+          "history": "011100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "263/64",
+          "regret": "3181/32"
+        },
+        {
+          "history": "011011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "5",
+          "regret": "6419/64"
+        },
+        {
+          "history": "011011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "5",
+          "regret": "6419/64"
+        },
+        {
+          "history": "011011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "5",
+          "regret": "6419/64"
+        },
+        {
+          "history": "011011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "5",
+          "regret": "6419/64"
+        },
+        {
+          "history": "011011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "5",
+          "regret": "6419/64"
+        },
+        {
+          "history": "011011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "6",
+          "regret": "6483/64"
+        },
+        {
+          "history": "011011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "6",
+          "regret": "6483/64"
+        },
+        {
+          "history": "011011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "87/16",
+          "regret": "6447/64"
+        },
+        {
+          "history": "011011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "87/16",
+          "regret": "6447/64"
+        },
+        {
+          "history": "011011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "87/16",
+          "regret": "6447/64"
+        },
+        {
+          "history": "011011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "87/16",
+          "regret": "6447/64"
+        },
+        {
+          "history": "011010",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "87/16",
+          "regret": "6447/64"
+        },
+        {
+          "history": "011010",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "199/32",
+          "regret": "6497/64"
+        },
+        {
+          "history": "011010",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "199/32",
+          "regret": "6497/64"
+        },
+        {
+          "history": "011010",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "199/32",
+          "regret": "6497/64"
+        },
+        {
+          "history": "011010",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "199/32",
+          "regret": "6497/64"
+        },
+        {
+          "history": "011010",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "199/32",
+          "regret": "6497/64"
+        },
+        {
+          "history": "011010",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "231/32",
+          "regret": "6561/64"
+        },
+        {
+          "history": "011010",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "199/32",
+          "regret": "6497/64"
+        },
+        {
+          "history": "011010",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "199/32",
+          "regret": "6497/64"
+        },
+        {
+          "history": "011010",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "199/32",
+          "regret": "6497/64"
+        },
+        {
+          "history": "011001",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "455/64",
+          "regret": "3277/32"
+        },
+        {
+          "history": "011001",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "455/64",
+          "regret": "3277/32"
+        },
+        {
+          "history": "011001",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "455/64",
+          "regret": "3277/32"
+        },
+        {
+          "history": "011001",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "455/64",
+          "regret": "3277/32"
+        },
+        {
+          "history": "011001",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "455/64",
+          "regret": "3277/32"
+        },
+        {
+          "history": "011001",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "455/64",
+          "regret": "3277/32"
+        },
+        {
+          "history": "011001",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "519/64",
+          "regret": "3309/32"
+        },
+        {
+          "history": "011001",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "455/64",
+          "regret": "3277/32"
+        },
+        {
+          "history": "011000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "455/64",
+          "regret": "3277/32"
+        },
+        {
+          "history": "011000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "455/64",
+          "regret": "3277/32"
+        },
+        {
+          "history": "011000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "455/64",
+          "regret": "3277/32"
+        },
+        {
+          "history": "011000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "455/64",
+          "regret": "3277/32"
+        },
+        {
+          "history": "011000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "455/64",
+          "regret": "3277/32"
+        },
+        {
+          "history": "011000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "455/64",
+          "regret": "3277/32"
+        },
+        {
+          "history": "011000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "455/64",
+          "regret": "3277/32"
+        },
+        {
+          "history": "011000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "519/64",
+          "regret": "3309/32"
+        },
+        {
+          "history": "010111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "9",
+          "regret": "6675/64"
+        },
+        {
+          "history": "010111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "71/8",
+          "regret": "6667/64"
+        },
+        {
+          "history": "010111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "71/8",
+          "regret": "6667/64"
+        },
+        {
+          "history": "010111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "71/8",
+          "regret": "6667/64"
+        },
+        {
+          "history": "010111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "71/8",
+          "regret": "6667/64"
+        },
+        {
+          "history": "010111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "71/8",
+          "regret": "6667/64"
+        },
+        {
+          "history": "010111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "79/8",
+          "regret": "6731/64"
+        },
+        {
+          "history": "010110",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "87/8",
+          "regret": "6795/64"
+        },
+        {
+          "history": "010110",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "79/8",
+          "regret": "6731/64"
+        },
+        {
+          "history": "010110",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "79/8",
+          "regret": "6731/64"
+        },
+        {
+          "history": "010110",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "79/8",
+          "regret": "6731/64"
+        },
+        {
+          "history": "010110",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "79/8",
+          "regret": "6731/64"
+        },
+        {
+          "history": "010101",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "689/64",
+          "regret": "1697/16"
+        },
+        {
+          "history": "010101",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "817/64",
+          "regret": "1729/16"
+        },
+        {
+          "history": "010101",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "753/64",
+          "regret": "1713/16"
+        },
+        {
+          "history": "010101",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "753/64",
+          "regret": "1713/16"
+        },
+        {
+          "history": "010101",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "703/64",
+          "regret": "3401/32"
+        },
+        {
+          "history": "010100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "703/64",
+          "regret": "3401/32"
+        },
+        {
+          "history": "010100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "803/64",
+          "regret": "3451/32"
+        },
+        {
+          "history": "010100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "739/64",
+          "regret": "3419/32"
+        },
+        {
+          "history": "010011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "199/16",
+          "regret": "6895/64"
+        },
+        {
+          "history": "010011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "199/16",
+          "regret": "6895/64"
+        },
+        {
+          "history": "010011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "199/16",
+          "regret": "6895/64"
+        },
+        {
+          "history": "010011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "199/16",
+          "regret": "6895/64"
+        },
+        {
+          "history": "010010",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "423/32",
+          "regret": "6945/64"
+        },
+        {
+          "history": "010010",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "455/32",
+          "regret": "7009/64"
+        },
+        {
+          "history": "010001",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "903/64",
+          "regret": "3501/32"
+        },
+        {
+          "history": "010001",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "967/64",
+          "regret": "3533/32"
+        },
+        {
+          "history": "010000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "903/64",
+          "regret": "3501/32"
+        },
+        {
+          "history": "010000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "919/64",
+          "regret": "3509/32"
+        },
+        {
+          "history": "001111",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "61/4",
+          "regret": "7075/64"
+        },
+        {
+          "history": "001110",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "65/4",
+          "regret": "7139/64"
+        },
+        {
+          "history": "001101",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "1097/64",
+          "regret": "1799/16"
+        },
+        {
+          "history": "001100",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "1111/64",
+          "regret": "3605/32"
+        },
+        {
+          "history": "001011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "315/16",
+          "regret": "7359/64"
+        },
+        {
+          "history": "001000",
+          "prefix_rounds": 36,
+          "prefix_variation": "1767/64",
+          "prefix_regret": "1367/64",
+          "regret": "3733/32"
+        },
+        {
+          "history": "000011",
+          "prefix_rounds": 37,
+          "prefix_variation": "57/2",
+          "prefix_regret": "415/16",
+          "regret": "7759/64"
+        }
+      ],
+      "shared_expected_regret": "836573/8192",
+      "fresh_expected_regret": "26330880417589043/4503599627370496",
+      "fresh_positive_probability_leaves": 58,
+      "oblivious_alternation": {
+        "cycles": 128,
+        "shared_linear_regret_probability": "1/16",
+        "expected_regret_both": "8",
+        "shared_regret_variance": "960",
+        "fresh_regret_variance": "127/2"
+      }
+    },
+    {
+      "bits": 8,
+      "horizon": 1024,
+      "eta": "1/8",
+      "radius": "7",
+      "sites": [
+        "-1634827/262144",
+        "-336451/65536",
+        "-605431/131072",
+        "-560811/131072",
+        "-1054701/262144",
+        "-250263/65536",
+        "-956211/262144",
+        "-917645/262144",
+        "-441889/131072",
+        "-853559/262144",
+        "-826257/262144",
+        "-200335/65536",
+        "-778407/262144",
+        "-378577/131072",
+        "-368669/131072",
+        "-718767/262144",
+        "-350643/131072",
+        "-171191/65536",
+        "-669095/262144",
+        "-654189/262144",
+        "-19999/8192",
+        "-9787/4096",
+        "-306665/131072",
+        "-600805/262144",
+        "-588751/262144",
+        "-577129/262144",
+        "-565905/262144",
+        "-555051/262144",
+        "-272269/131072",
+        "-267171/131072",
+        "-131111/65536",
+        "-514821/262144",
+        "-505459/262144",
+        "-496339/262144",
+        "-487447/262144",
+        "-478771/262144",
+        "-470297/262144",
+        "-231007/131072",
+        "-453913/262144",
+        "-445983/262144",
+        "-438215/262144",
+        "-215301/131072",
+        "-423135/262144",
+        "-6497/4096",
+        "-408613/262144",
+        "-401545/262144",
+        "-197299/131072",
+        "-193883/131072",
+        "-95261/65536",
+        "-93607/65536",
+        "-45989/32768",
+        "-361493/262144",
+        "-355167/262144",
+        "-348929/262144",
+        "-42847/32768",
+        "-168353/131072",
+        "-165357/131072",
+        "-324797/262144",
+        "-159477/131072",
+        "-78295/65536",
+        "-307473/262144",
+        "-301831/262144",
+        "-74063/65536",
+        "-72683/65536",
+        "-285271/262144",
+        "-279865/262144",
+        "-137257/131072",
+        "-134607/131072",
+        "-263965/262144",
+        "-258763/262144",
+        "-253609/262144",
+        "-62125/65536",
+        "-121717/131072",
+        "-238411/262144",
+        "-58357/65536",
+        "-57121/65536",
+        "-223579/262144",
+        "-109355/131072",
+        "-53469/65536",
+        "-209077/262144",
+        "-102155/131072",
+        "-24947/32768",
+        "-24359/32768",
+        "-190199/262144",
+        "-92777/131072",
+        "-180937/262144",
+        "-88173/131072",
+        "-85891/131072",
+        "-167243/262144",
+        "-20341/32768",
+        "-39559/65536",
+        "-76883/131072",
+        "-74659/131072",
+        "-144891/262144",
+        "-35121/65536",
+        "-136097/262144",
+        "-8233/16384",
+        "-7961/16384",
+        "-61521/131072",
+        "-118725/262144",
+        "-114423/262144",
+        "-13767/32768",
+        "-13233/32768",
+        "-101605/262144",
+        "-6085/16384",
+        "-93127/262144",
+        "-44453/131072",
+        "-84697/262144",
+        "-80499/262144",
+        "-38155/131072",
+        "-18033/65536",
+        "-33981/131072",
+        "-63801/262144",
+        "-233/1024",
+        "-27751/131072",
+        "-12841/65536",
+        "-47231/262144",
+        "-43105/262144",
+        "-4873/32768",
+        "-34867/262144",
+        "-30755/262144",
+        "-26647/262144",
+        "-11271/131072",
+        "-2305/32768",
+        "-3585/65536",
+        "-10241/262144",
+        "-3/128",
+        "-1/128",
+        "1/128",
+        "3/128",
+        "10241/262144",
+        "3585/65536",
+        "2305/32768",
+        "11271/131072",
+        "26647/262144",
+        "30755/262144",
+        "34867/262144",
+        "4873/32768",
+        "43105/262144",
+        "47231/262144",
+        "12841/65536",
+        "27751/131072",
+        "233/1024",
+        "63801/262144",
+        "33981/131072",
+        "18033/65536",
+        "38155/131072",
+        "80499/262144",
+        "84697/262144",
+        "88907/262144",
+        "93127/262144",
+        "6085/16384",
+        "101605/262144",
+        "13233/32768",
+        "13767/32768",
+        "114423/262144",
+        "118725/262144",
+        "61521/131072",
+        "7961/16384",
+        "131727/262144",
+        "136097/262144",
+        "35121/65536",
+        "144891/262144",
+        "74659/131072",
+        "76883/131072",
+        "39559/65536",
+        "20341/32768",
+        "167243/262144",
+        "85891/131072",
+        "88173/131072",
+        "180937/262144",
+        "92777/131072",
+        "190199/262144",
+        "24359/32768",
+        "24947/32768",
+        "102155/131072",
+        "209077/262144",
+        "53469/65536",
+        "109355/131072",
+        "223579/262144",
+        "57121/65536",
+        "58357/65536",
+        "238411/262144",
+        "121717/131072",
+        "62125/65536",
+        "253609/262144",
+        "64691/65536",
+        "263965/262144",
+        "134607/131072",
+        "137257/131072",
+        "279865/262144",
+        "285271/262144",
+        "72683/65536",
+        "74063/65536",
+        "301831/262144",
+        "307473/262144",
+        "78295/65536",
+        "159477/131072",
+        "324797/262144",
+        "165357/131072",
+        "168353/131072",
+        "342777/262144",
+        "348929/262144",
+        "355167/262144",
+        "361493/262144",
+        "45989/32768",
+        "93607/65536",
+        "95261/65536",
+        "193883/131072",
+        "197299/131072",
+        "401545/262144",
+        "408613/262144",
+        "6497/4096",
+        "423135/262144",
+        "215301/131072",
+        "438215/262144",
+        "445983/262144",
+        "453913/262144",
+        "231007/131072",
+        "470297/262144",
+        "478771/262144",
+        "487447/262144",
+        "496339/262144",
+        "505459/262144",
+        "514821/262144",
+        "131111/65536",
+        "267171/131072",
+        "272269/131072",
+        "555051/262144",
+        "565905/262144",
+        "577129/262144",
+        "588751/262144",
+        "600805/262144",
+        "306665/131072",
+        "9787/4096",
+        "19999/8192",
+        "654189/262144",
+        "669095/262144",
+        "171191/65536",
+        "350643/131072",
+        "718767/262144",
+        "368669/131072",
+        "378577/131072",
+        "778407/262144",
+        "200335/65536",
+        "826257/262144",
+        "853559/262144",
+        "441889/131072",
+        "917645/262144",
+        "956211/262144",
+        "250263/65536",
+        "1054701/262144",
+        "560811/131072",
+        "605431/131072",
+        "336451/65536",
+        "1634827/262144"
+      ],
+      "probes": 7,
+      "prefix_horizon": 72,
+      "amplitude": "113/128",
+      "cycles": 476,
+      "prefix_variation_bound": "113/2",
+      "pathwise_regret_lower_bound": "12543/32",
+      "shared_paths": [
+        {
+          "history": "1111000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "807/16",
+          "regret": "15061/32"
+        },
+        {
+          "history": "1101110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "5423/128",
+          "regret": "59211/128"
+        },
+        {
+          "history": "1101001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "5001/128",
+          "regret": "58789/128"
+        },
+        {
+          "history": "1100110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "4527/128",
+          "regret": "58315/128"
+        },
+        {
+          "history": "1100100",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "133/4",
+          "regret": "14511/32"
+        },
+        {
+          "history": "1100010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "4113/128",
+          "regret": "57901/128"
+        },
+        {
+          "history": "1100001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "3857/128",
+          "regret": "57645/128"
+        },
+        {
+          "history": "1011111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "117/4",
+          "regret": "14383/32"
+        },
+        {
+          "history": "1011110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "3599/128",
+          "regret": "57387/128"
+        },
+        {
+          "history": "1011101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "3727/128",
+          "regret": "57515/128"
+        },
+        {
+          "history": "1011100",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "879/32",
+          "regret": "7163/16"
+        },
+        {
+          "history": "1011011",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "847/32",
+          "regret": "7147/16"
+        },
+        {
+          "history": "1011010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "3207/128",
+          "regret": "56995/128"
+        },
+        {
+          "history": "1011010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "3305/128",
+          "regret": "57093/128"
+        },
+        {
+          "history": "1011001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "3177/128",
+          "regret": "56965/128"
+        },
+        {
+          "history": "1011000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "367/16",
+          "regret": "14181/32"
+        },
+        {
+          "history": "1011000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "367/16",
+          "regret": "14181/32"
+        },
+        {
+          "history": "1010111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "183/8",
+          "regret": "14179/32"
+        },
+        {
+          "history": "1010111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "183/8",
+          "regret": "14179/32"
+        },
+        {
+          "history": "1010110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "2815/128",
+          "regret": "56603/128"
+        },
+        {
+          "history": "1010110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "2815/128",
+          "regret": "56603/128"
+        },
+        {
+          "history": "1010101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "2943/128",
+          "regret": "56731/128"
+        },
+        {
+          "history": "1010101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "2815/128",
+          "regret": "56603/128"
+        },
+        {
+          "history": "1010100",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "651/32",
+          "regret": "7049/16"
+        },
+        {
+          "history": "1010100",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "159/8",
+          "regret": "14083/32"
+        },
+        {
+          "history": "1010011",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "159/8",
+          "regret": "14083/32"
+        },
+        {
+          "history": "1010011",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "159/8",
+          "regret": "14083/32"
+        },
+        {
+          "history": "1010011",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "151/8",
+          "regret": "14051/32"
+        },
+        {
+          "history": "1010010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "2401/128",
+          "regret": "56189/128"
+        },
+        {
+          "history": "1010010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "2401/128",
+          "regret": "56189/128"
+        },
+        {
+          "history": "1010010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "2401/128",
+          "regret": "56189/128"
+        },
+        {
+          "history": "1010001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "2273/128",
+          "regret": "56061/128"
+        },
+        {
+          "history": "1010001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "2273/128",
+          "regret": "56061/128"
+        },
+        {
+          "history": "1010001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "2401/128",
+          "regret": "56189/128"
+        },
+        {
+          "history": "1010000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "127/8",
+          "regret": "13955/32"
+        },
+        {
+          "history": "1010000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "127/8",
+          "regret": "13955/32"
+        },
+        {
+          "history": "1010000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "127/8",
+          "regret": "13955/32"
+        },
+        {
+          "history": "1001111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "16",
+          "regret": "13959/32"
+        },
+        {
+          "history": "1001111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "15",
+          "regret": "13927/32"
+        },
+        {
+          "history": "1001111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "15",
+          "regret": "13927/32"
+        },
+        {
+          "history": "1001111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "15",
+          "regret": "13927/32"
+        },
+        {
+          "history": "1001110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "1807/128",
+          "regret": "55595/128"
+        },
+        {
+          "history": "1001110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "1807/128",
+          "regret": "55595/128"
+        },
+        {
+          "history": "1001110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "1807/128",
+          "regret": "55595/128"
+        },
+        {
+          "history": "1001110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "1807/128",
+          "regret": "55595/128"
+        },
+        {
+          "history": "1001101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "1807/128",
+          "regret": "55595/128"
+        },
+        {
+          "history": "1001101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "1935/128",
+          "regret": "55723/128"
+        },
+        {
+          "history": "1001101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "1807/128",
+          "regret": "55595/128"
+        },
+        {
+          "history": "1001101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "1807/128",
+          "regret": "55595/128"
+        },
+        {
+          "history": "1001100",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "399/32",
+          "regret": "6923/16"
+        },
+        {
+          "history": "1001100",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "399/32",
+          "regret": "6923/16"
+        },
+        {
+          "history": "1001100",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "431/32",
+          "regret": "6939/16"
+        },
+        {
+          "history": "1001100",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "399/32",
+          "regret": "6923/16"
+        },
+        {
+          "history": "1001100",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "399/32",
+          "regret": "6923/16"
+        },
+        {
+          "history": "1001011",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "399/32",
+          "regret": "6923/16"
+        },
+        {
+          "history": "1001011",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "399/32",
+          "regret": "6923/16"
+        },
+        {
+          "history": "1001011",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "431/32",
+          "regret": "6939/16"
+        },
+        {
+          "history": "1001011",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "191/16",
+          "regret": "13829/32"
+        },
+        {
+          "history": "1001011",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "191/16",
+          "regret": "13829/32"
+        },
+        {
+          "history": "1001010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "1513/128",
+          "regret": "55301/128"
+        },
+        {
+          "history": "1001010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "1513/128",
+          "regret": "55301/128"
+        },
+        {
+          "history": "1001010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "1513/128",
+          "regret": "55301/128"
+        },
+        {
+          "history": "1001010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "1513/128",
+          "regret": "55301/128"
+        },
+        {
+          "history": "1001010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "1385/128",
+          "regret": "55173/128"
+        },
+        {
+          "history": "1001001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "1385/128",
+          "regret": "55173/128"
+        },
+        {
+          "history": "1001001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "1385/128",
+          "regret": "55173/128"
+        },
+        {
+          "history": "1001001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "1385/128",
+          "regret": "55173/128"
+        },
+        {
+          "history": "1001001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "1385/128",
+          "regret": "55173/128"
+        },
+        {
+          "history": "1001001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "1385/128",
+          "regret": "55173/128"
+        },
+        {
+          "history": "1001000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "143/16",
+          "regret": "13733/32"
+        },
+        {
+          "history": "1001000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "143/16",
+          "regret": "13733/32"
+        },
+        {
+          "history": "1001000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "143/16",
+          "regret": "13733/32"
+        },
+        {
+          "history": "1001000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "143/16",
+          "regret": "13733/32"
+        },
+        {
+          "history": "1001000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "143/16",
+          "regret": "13733/32"
+        },
+        {
+          "history": "1001000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "9",
+          "regret": "13735/32"
+        },
+        {
+          "history": "1000111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "8",
+          "regret": "13703/32"
+        },
+        {
+          "history": "1000111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "8",
+          "regret": "13703/32"
+        },
+        {
+          "history": "1000111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "8",
+          "regret": "13703/32"
+        },
+        {
+          "history": "1000111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "8",
+          "regret": "13703/32"
+        },
+        {
+          "history": "1000111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "8",
+          "regret": "13703/32"
+        },
+        {
+          "history": "1000111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "8",
+          "regret": "13703/32"
+        },
+        {
+          "history": "1000110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "911/128",
+          "regret": "54699/128"
+        },
+        {
+          "history": "1000110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "911/128",
+          "regret": "54699/128"
+        },
+        {
+          "history": "1000110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "911/128",
+          "regret": "54699/128"
+        },
+        {
+          "history": "1000110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "911/128",
+          "regret": "54699/128"
+        },
+        {
+          "history": "1000110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "911/128",
+          "regret": "54699/128"
+        },
+        {
+          "history": "1000110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "911/128",
+          "regret": "54699/128"
+        },
+        {
+          "history": "1000101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "911/128",
+          "regret": "54699/128"
+        },
+        {
+          "history": "1000101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "911/128",
+          "regret": "54699/128"
+        },
+        {
+          "history": "1000101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "911/128",
+          "regret": "54699/128"
+        },
+        {
+          "history": "1000101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "911/128",
+          "regret": "54699/128"
+        },
+        {
+          "history": "1000101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "911/128",
+          "regret": "54699/128"
+        },
+        {
+          "history": "1000101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "911/128",
+          "regret": "54699/128"
+        },
+        {
+          "history": "1000101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "813/128",
+          "regret": "54601/128"
+        },
+        {
+          "history": "1000100",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "175/32",
+          "regret": "6811/16"
+        },
+        {
+          "history": "1000100",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "175/32",
+          "regret": "6811/16"
+        },
+        {
+          "history": "1000100",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "6",
+          "regret": "13639/32"
+        },
+        {
+          "history": "1000100",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "5",
+          "regret": "13607/32"
+        },
+        {
+          "history": "1000100",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "5",
+          "regret": "13607/32"
+        },
+        {
+          "history": "1000100",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "5",
+          "regret": "13607/32"
+        },
+        {
+          "history": "1000011",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "5",
+          "regret": "13607/32"
+        },
+        {
+          "history": "1000011",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "5",
+          "regret": "13607/32"
+        },
+        {
+          "history": "1000011",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "5",
+          "regret": "13607/32"
+        },
+        {
+          "history": "1000011",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "5",
+          "regret": "13607/32"
+        },
+        {
+          "history": "1000011",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "4",
+          "regret": "13575/32"
+        },
+        {
+          "history": "1000011",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "4",
+          "regret": "13575/32"
+        },
+        {
+          "history": "1000011",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "4",
+          "regret": "13575/32"
+        },
+        {
+          "history": "1000010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "399/128",
+          "regret": "54187/128"
+        },
+        {
+          "history": "1000010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "497/128",
+          "regret": "54285/128"
+        },
+        {
+          "history": "1000010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "497/128",
+          "regret": "54285/128"
+        },
+        {
+          "history": "1000010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "497/128",
+          "regret": "54285/128"
+        },
+        {
+          "history": "1000010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "497/128",
+          "regret": "54285/128"
+        },
+        {
+          "history": "1000010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "369/128",
+          "regret": "54157/128"
+        },
+        {
+          "history": "1000010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "369/128",
+          "regret": "54157/128"
+        },
+        {
+          "history": "1000001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "369/128",
+          "regret": "54157/128"
+        },
+        {
+          "history": "1000001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "369/128",
+          "regret": "54157/128"
+        },
+        {
+          "history": "1000001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "369/128",
+          "regret": "54157/128"
+        },
+        {
+          "history": "1000001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "369/128",
+          "regret": "54157/128"
+        },
+        {
+          "history": "1000001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "369/128",
+          "regret": "54157/128"
+        },
+        {
+          "history": "1000001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "369/128",
+          "regret": "54157/128"
+        },
+        {
+          "history": "1000001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "241/128",
+          "regret": "54029/128"
+        },
+        {
+          "history": "1000000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "1",
+          "regret": "13479/32"
+        },
+        {
+          "history": "1000000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "1",
+          "regret": "13479/32"
+        },
+        {
+          "history": "1000000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "1",
+          "regret": "13479/32"
+        },
+        {
+          "history": "1000000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "1",
+          "regret": "13479/32"
+        },
+        {
+          "history": "1000000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "1",
+          "regret": "13479/32"
+        },
+        {
+          "history": "1000000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "1",
+          "regret": "13479/32"
+        },
+        {
+          "history": "1000000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "1",
+          "regret": "13479/32"
+        },
+        {
+          "history": "0111111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "1",
+          "regret": "13479/32"
+        },
+        {
+          "history": "0111111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "1",
+          "regret": "13479/32"
+        },
+        {
+          "history": "0111111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "1",
+          "regret": "13479/32"
+        },
+        {
+          "history": "0111111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "1",
+          "regret": "13479/32"
+        },
+        {
+          "history": "0111111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "1",
+          "regret": "13479/32"
+        },
+        {
+          "history": "0111111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "1",
+          "regret": "13479/32"
+        },
+        {
+          "history": "0111111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "1",
+          "regret": "13479/32"
+        },
+        {
+          "history": "0111110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "1",
+          "regret": "13479/32"
+        },
+        {
+          "history": "0111110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "2",
+          "regret": "13511/32"
+        },
+        {
+          "history": "0111110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "2",
+          "regret": "13511/32"
+        },
+        {
+          "history": "0111110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "2",
+          "regret": "13511/32"
+        },
+        {
+          "history": "0111110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "2",
+          "regret": "13511/32"
+        },
+        {
+          "history": "0111110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "2",
+          "regret": "13511/32"
+        },
+        {
+          "history": "0111110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "2",
+          "regret": "13511/32"
+        },
+        {
+          "history": "0111101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "369/128",
+          "regret": "54157/128"
+        },
+        {
+          "history": "0111101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "369/128",
+          "regret": "54157/128"
+        },
+        {
+          "history": "0111101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "497/128",
+          "regret": "54285/128"
+        },
+        {
+          "history": "0111101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "497/128",
+          "regret": "54285/128"
+        },
+        {
+          "history": "0111101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "497/128",
+          "regret": "54285/128"
+        },
+        {
+          "history": "0111101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "497/128",
+          "regret": "54285/128"
+        },
+        {
+          "history": "0111101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "399/128",
+          "regret": "54187/128"
+        },
+        {
+          "history": "0111100",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "399/128",
+          "regret": "54187/128"
+        },
+        {
+          "history": "0111100",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "399/128",
+          "regret": "54187/128"
+        },
+        {
+          "history": "0111100",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "399/128",
+          "regret": "54187/128"
+        },
+        {
+          "history": "0111100",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "527/128",
+          "regret": "54315/128"
+        },
+        {
+          "history": "0111100",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "527/128",
+          "regret": "54315/128"
+        },
+        {
+          "history": "0111100",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "527/128",
+          "regret": "54315/128"
+        },
+        {
+          "history": "0111100",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "527/128",
+          "regret": "54315/128"
+        },
+        {
+          "history": "0111011",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "5",
+          "regret": "13607/32"
+        },
+        {
+          "history": "0111011",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "5",
+          "regret": "13607/32"
+        },
+        {
+          "history": "0111011",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "5",
+          "regret": "13607/32"
+        },
+        {
+          "history": "0111011",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "6",
+          "regret": "13639/32"
+        },
+        {
+          "history": "0111011",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "175/32",
+          "regret": "6811/16"
+        },
+        {
+          "history": "0111011",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "175/32",
+          "regret": "6811/16"
+        },
+        {
+          "history": "0111010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "175/32",
+          "regret": "6811/16"
+        },
+        {
+          "history": "0111010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "399/64",
+          "regret": "27293/64"
+        },
+        {
+          "history": "0111010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "399/64",
+          "regret": "27293/64"
+        },
+        {
+          "history": "0111010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "399/64",
+          "regret": "27293/64"
+        },
+        {
+          "history": "0111010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "399/64",
+          "regret": "27293/64"
+        },
+        {
+          "history": "0111010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "399/64",
+          "regret": "27293/64"
+        },
+        {
+          "history": "0111010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "399/64",
+          "regret": "27293/64"
+        },
+        {
+          "history": "0111001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "911/128",
+          "regret": "54699/128"
+        },
+        {
+          "history": "0111001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "911/128",
+          "regret": "54699/128"
+        },
+        {
+          "history": "0111001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "911/128",
+          "regret": "54699/128"
+        },
+        {
+          "history": "0111001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "911/128",
+          "regret": "54699/128"
+        },
+        {
+          "history": "0111001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "911/128",
+          "regret": "54699/128"
+        },
+        {
+          "history": "0111001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "911/128",
+          "regret": "54699/128"
+        },
+        {
+          "history": "0111000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "911/128",
+          "regret": "54699/128"
+        },
+        {
+          "history": "0111000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "911/128",
+          "regret": "54699/128"
+        },
+        {
+          "history": "0111000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "911/128",
+          "regret": "54699/128"
+        },
+        {
+          "history": "0111000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "911/128",
+          "regret": "54699/128"
+        },
+        {
+          "history": "0111000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "911/128",
+          "regret": "54699/128"
+        },
+        {
+          "history": "0111000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "911/128",
+          "regret": "54699/128"
+        },
+        {
+          "history": "0110111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "9",
+          "regret": "13735/32"
+        },
+        {
+          "history": "0110111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "143/16",
+          "regret": "13733/32"
+        },
+        {
+          "history": "0110111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "143/16",
+          "regret": "13733/32"
+        },
+        {
+          "history": "0110111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "143/16",
+          "regret": "13733/32"
+        },
+        {
+          "history": "0110111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "143/16",
+          "regret": "13733/32"
+        },
+        {
+          "history": "0110111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "143/16",
+          "regret": "13733/32"
+        },
+        {
+          "history": "0110110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "159/16",
+          "regret": "13765/32"
+        },
+        {
+          "history": "0110110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "159/16",
+          "regret": "13765/32"
+        },
+        {
+          "history": "0110110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "159/16",
+          "regret": "13765/32"
+        },
+        {
+          "history": "0110110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "159/16",
+          "regret": "13765/32"
+        },
+        {
+          "history": "0110110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "159/16",
+          "regret": "13765/32"
+        },
+        {
+          "history": "0110101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "1385/128",
+          "regret": "55173/128"
+        },
+        {
+          "history": "0110101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "1513/128",
+          "regret": "55301/128"
+        },
+        {
+          "history": "0110101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "1513/128",
+          "regret": "55301/128"
+        },
+        {
+          "history": "0110101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "1513/128",
+          "regret": "55301/128"
+        },
+        {
+          "history": "0110101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "1513/128",
+          "regret": "55301/128"
+        },
+        {
+          "history": "0110100",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "1415/128",
+          "regret": "55203/128"
+        },
+        {
+          "history": "0110100",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "1415/128",
+          "regret": "55203/128"
+        },
+        {
+          "history": "0110100",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "1611/128",
+          "regret": "55399/128"
+        },
+        {
+          "history": "0110100",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "1483/128",
+          "regret": "55271/128"
+        },
+        {
+          "history": "0110100",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "1483/128",
+          "regret": "55271/128"
+        },
+        {
+          "history": "0110011",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "399/32",
+          "regret": "6923/16"
+        },
+        {
+          "history": "0110011",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "399/32",
+          "regret": "6923/16"
+        },
+        {
+          "history": "0110011",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "431/32",
+          "regret": "6939/16"
+        },
+        {
+          "history": "0110011",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "399/32",
+          "regret": "6923/16"
+        },
+        {
+          "history": "0110011",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "399/32",
+          "regret": "6923/16"
+        },
+        {
+          "history": "0110010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "847/64",
+          "regret": "27741/64"
+        },
+        {
+          "history": "0110010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "847/64",
+          "regret": "27741/64"
+        },
+        {
+          "history": "0110010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "911/64",
+          "regret": "27805/64"
+        },
+        {
+          "history": "0110010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "847/64",
+          "regret": "27741/64"
+        },
+        {
+          "history": "0110001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "1807/128",
+          "regret": "55595/128"
+        },
+        {
+          "history": "0110001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "1807/128",
+          "regret": "55595/128"
+        },
+        {
+          "history": "0110001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "1807/128",
+          "regret": "55595/128"
+        },
+        {
+          "history": "0110001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "1807/128",
+          "regret": "55595/128"
+        },
+        {
+          "history": "0110000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "1807/128",
+          "regret": "55595/128"
+        },
+        {
+          "history": "0110000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "1807/128",
+          "regret": "55595/128"
+        },
+        {
+          "history": "0110000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "1807/128",
+          "regret": "55595/128"
+        },
+        {
+          "history": "0110000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "1935/128",
+          "regret": "55723/128"
+        },
+        {
+          "history": "0101111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "127/8",
+          "regret": "13955/32"
+        },
+        {
+          "history": "0101111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "127/8",
+          "regret": "13955/32"
+        },
+        {
+          "history": "0101111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "127/8",
+          "regret": "13955/32"
+        },
+        {
+          "history": "0101110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "143/8",
+          "regret": "14019/32"
+        },
+        {
+          "history": "0101110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "135/8",
+          "regret": "13987/32"
+        },
+        {
+          "history": "0101110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "135/8",
+          "regret": "13987/32"
+        },
+        {
+          "history": "0101101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "2401/128",
+          "regret": "56189/128"
+        },
+        {
+          "history": "0101101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "2401/128",
+          "regret": "56189/128"
+        },
+        {
+          "history": "0101101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "2401/128",
+          "regret": "56189/128"
+        },
+        {
+          "history": "0101100",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "2303/128",
+          "regret": "56091/128"
+        },
+        {
+          "history": "0101100",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "2431/128",
+          "regret": "56219/128"
+        },
+        {
+          "history": "0101100",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "2431/128",
+          "regret": "56219/128"
+        },
+        {
+          "history": "0101011",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "159/8",
+          "regret": "14083/32"
+        },
+        {
+          "history": "0101011",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "651/32",
+          "regret": "7049/16"
+        },
+        {
+          "history": "0101010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "1351/64",
+          "regret": "28245/64"
+        },
+        {
+          "history": "0101010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "1415/64",
+          "regret": "28309/64"
+        },
+        {
+          "history": "0101001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "2815/128",
+          "regret": "56603/128"
+        },
+        {
+          "history": "0101001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "2815/128",
+          "regret": "56603/128"
+        },
+        {
+          "history": "0101000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "2815/128",
+          "regret": "56603/128"
+        },
+        {
+          "history": "0101000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "2815/128",
+          "regret": "56603/128"
+        },
+        {
+          "history": "0100111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "367/16",
+          "regret": "14181/32"
+        },
+        {
+          "history": "0100111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "367/16",
+          "regret": "14181/32"
+        },
+        {
+          "history": "0100110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "383/16",
+          "regret": "14213/32"
+        },
+        {
+          "history": "0100101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "3305/128",
+          "regret": "57093/128"
+        },
+        {
+          "history": "0100101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "3207/128",
+          "regret": "56995/128"
+        },
+        {
+          "history": "0100100",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "3275/128",
+          "regret": "57063/128"
+        },
+        {
+          "history": "0100011",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "879/32",
+          "regret": "7163/16"
+        },
+        {
+          "history": "0100010",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "1807/64",
+          "regret": "28701/64"
+        },
+        {
+          "history": "0100001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "3599/128",
+          "regret": "57387/128"
+        },
+        {
+          "history": "0100000",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "3631/128",
+          "regret": "57419/128"
+        },
+        {
+          "history": "0011110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "117/4",
+          "regret": "14383/32"
+        },
+        {
+          "history": "0011101",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "4113/128",
+          "regret": "57901/128"
+        },
+        {
+          "history": "0011011",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "133/4",
+          "regret": "14511/32"
+        },
+        {
+          "history": "0011001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "4527/128",
+          "regret": "58315/128"
+        },
+        {
+          "history": "0010110",
+          "prefix_rounds": 66,
+          "prefix_variation": "7119/128",
+          "prefix_regret": "611/16",
+          "regret": "14669/32"
+        },
+        {
+          "history": "0010001",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "5423/128",
+          "regret": "59211/128"
+        },
+        {
+          "history": "0000111",
+          "prefix_rounds": 67,
+          "prefix_variation": "113/2",
+          "prefix_regret": "807/16",
+          "regret": "15061/32"
+        }
+      ],
+      "shared_expected_regret": "14181965/32768",
+      "fresh_expected_regret": "55399555396400468345/4611686018427387904",
+      "fresh_positive_probability_leaves": 114,
+      "oblivious_alternation": {
+        "cycles": 512,
+        "shared_linear_regret_probability": "1/32",
+        "expected_regret_both": "16",
+        "shared_regret_variance": "7936",
+        "fresh_regret_variance": "511/2"
+      }
+    },
+    {
+      "bits": 8,
+      "horizon": 4096,
+      "eta": "1/16",
+      "radius": "7",
+      "sites": [
+        "-1634827/262144",
+        "-336451/65536",
+        "-605431/131072",
+        "-560811/131072",
+        "-1054701/262144",
+        "-250263/65536",
+        "-956211/262144",
+        "-917645/262144",
+        "-441889/131072",
+        "-853559/262144",
+        "-826257/262144",
+        "-200335/65536",
+        "-778407/262144",
+        "-378577/131072",
+        "-368669/131072",
+        "-718767/262144",
+        "-350643/131072",
+        "-171191/65536",
+        "-669095/262144",
+        "-654189/262144",
+        "-19999/8192",
+        "-9787/4096",
+        "-306665/131072",
+        "-600805/262144",
+        "-588751/262144",
+        "-577129/262144",
+        "-565905/262144",
+        "-555051/262144",
+        "-272269/131072",
+        "-267171/131072",
+        "-131111/65536",
+        "-514821/262144",
+        "-505459/262144",
+        "-496339/262144",
+        "-487447/262144",
+        "-478771/262144",
+        "-470297/262144",
+        "-231007/131072",
+        "-453913/262144",
+        "-445983/262144",
+        "-438215/262144",
+        "-215301/131072",
+        "-423135/262144",
+        "-6497/4096",
+        "-408613/262144",
+        "-401545/262144",
+        "-197299/131072",
+        "-193883/131072",
+        "-95261/65536",
+        "-93607/65536",
+        "-45989/32768",
+        "-361493/262144",
+        "-355167/262144",
+        "-348929/262144",
+        "-42847/32768",
+        "-168353/131072",
+        "-165357/131072",
+        "-324797/262144",
+        "-159477/131072",
+        "-78295/65536",
+        "-307473/262144",
+        "-301831/262144",
+        "-74063/65536",
+        "-72683/65536",
+        "-285271/262144",
+        "-279865/262144",
+        "-137257/131072",
+        "-134607/131072",
+        "-263965/262144",
+        "-258763/262144",
+        "-253609/262144",
+        "-62125/65536",
+        "-121717/131072",
+        "-238411/262144",
+        "-58357/65536",
+        "-57121/65536",
+        "-223579/262144",
+        "-109355/131072",
+        "-53469/65536",
+        "-209077/262144",
+        "-102155/131072",
+        "-24947/32768",
+        "-24359/32768",
+        "-190199/262144",
+        "-92777/131072",
+        "-180937/262144",
+        "-88173/131072",
+        "-85891/131072",
+        "-167243/262144",
+        "-20341/32768",
+        "-39559/65536",
+        "-76883/131072",
+        "-74659/131072",
+        "-144891/262144",
+        "-35121/65536",
+        "-136097/262144",
+        "-8233/16384",
+        "-7961/16384",
+        "-61521/131072",
+        "-118725/262144",
+        "-114423/262144",
+        "-13767/32768",
+        "-13233/32768",
+        "-101605/262144",
+        "-6085/16384",
+        "-93127/262144",
+        "-44453/131072",
+        "-84697/262144",
+        "-80499/262144",
+        "-38155/131072",
+        "-18033/65536",
+        "-33981/131072",
+        "-63801/262144",
+        "-233/1024",
+        "-27751/131072",
+        "-12841/65536",
+        "-47231/262144",
+        "-43105/262144",
+        "-4873/32768",
+        "-34867/262144",
+        "-30755/262144",
+        "-26647/262144",
+        "-11271/131072",
+        "-2305/32768",
+        "-3585/65536",
+        "-10241/262144",
+        "-3/128",
+        "-1/128",
+        "1/128",
+        "3/128",
+        "10241/262144",
+        "3585/65536",
+        "2305/32768",
+        "11271/131072",
+        "26647/262144",
+        "30755/262144",
+        "34867/262144",
+        "4873/32768",
+        "43105/262144",
+        "47231/262144",
+        "12841/65536",
+        "27751/131072",
+        "233/1024",
+        "63801/262144",
+        "33981/131072",
+        "18033/65536",
+        "38155/131072",
+        "80499/262144",
+        "84697/262144",
+        "88907/262144",
+        "93127/262144",
+        "6085/16384",
+        "101605/262144",
+        "13233/32768",
+        "13767/32768",
+        "114423/262144",
+        "118725/262144",
+        "61521/131072",
+        "7961/16384",
+        "131727/262144",
+        "136097/262144",
+        "35121/65536",
+        "144891/262144",
+        "74659/131072",
+        "76883/131072",
+        "39559/65536",
+        "20341/32768",
+        "167243/262144",
+        "85891/131072",
+        "88173/131072",
+        "180937/262144",
+        "92777/131072",
+        "190199/262144",
+        "24359/32768",
+        "24947/32768",
+        "102155/131072",
+        "209077/262144",
+        "53469/65536",
+        "109355/131072",
+        "223579/262144",
+        "57121/65536",
+        "58357/65536",
+        "238411/262144",
+        "121717/131072",
+        "62125/65536",
+        "253609/262144",
+        "64691/65536",
+        "263965/262144",
+        "134607/131072",
+        "137257/131072",
+        "279865/262144",
+        "285271/262144",
+        "72683/65536",
+        "74063/65536",
+        "301831/262144",
+        "307473/262144",
+        "78295/65536",
+        "159477/131072",
+        "324797/262144",
+        "165357/131072",
+        "168353/131072",
+        "342777/262144",
+        "348929/262144",
+        "355167/262144",
+        "361493/262144",
+        "45989/32768",
+        "93607/65536",
+        "95261/65536",
+        "193883/131072",
+        "197299/131072",
+        "401545/262144",
+        "408613/262144",
+        "6497/4096",
+        "423135/262144",
+        "215301/131072",
+        "438215/262144",
+        "445983/262144",
+        "453913/262144",
+        "231007/131072",
+        "470297/262144",
+        "478771/262144",
+        "487447/262144",
+        "496339/262144",
+        "505459/262144",
+        "514821/262144",
+        "131111/65536",
+        "267171/131072",
+        "272269/131072",
+        "555051/262144",
+        "565905/262144",
+        "577129/262144",
+        "588751/262144",
+        "600805/262144",
+        "306665/131072",
+        "9787/4096",
+        "19999/8192",
+        "654189/262144",
+        "669095/262144",
+        "171191/65536",
+        "350643/131072",
+        "718767/262144",
+        "368669/131072",
+        "378577/131072",
+        "778407/262144",
+        "200335/65536",
+        "826257/262144",
+        "853559/262144",
+        "441889/131072",
+        "917645/262144",
+        "956211/262144",
+        "250263/65536",
+        "1054701/262144",
+        "560811/131072",
+        "605431/131072",
+        "336451/65536",
+        "1634827/262144"
+      ],
+      "probes": 8,
+      "prefix_horizon": 130,
+      "amplitude": "225/256",
+      "cycles": 1983,
+      "prefix_variation_bound": "225/2",
+      "pathwise_regret_lower_bound": "431775/256",
+      "shared_paths": [
+        {
+          "history": "11110001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "25937/256",
+          "regret": "29507/16"
+        },
+        {
+          "history": "11011101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "21599/256",
+          "regret": "233887/128"
+        },
+        {
+          "history": "11010100",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "1219/16",
+          "regret": "465679/256"
+        },
+        {
+          "history": "11001101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "18015/256",
+          "regret": "232095/128"
+        },
+        {
+          "history": "11001001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "17177/256",
+          "regret": "57919/32"
+        },
+        {
+          "history": "11000101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "16223/256",
+          "regret": "231199/128"
+        },
+        {
+          "history": "11000010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "15393/256",
+          "regret": "1803"
+        },
+        {
+          "history": "10111111",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "229/4",
+          "regret": "460831/256"
+        },
+        {
+          "history": "10111101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "14367/256",
+          "regret": "230271/128"
+        },
+        {
+          "history": "10111011",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "1759/32",
+          "regret": "460247/256"
+        },
+        {
+          "history": "10111001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "13529/256",
+          "regret": "57463/32"
+        },
+        {
+          "history": "10110111",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "815/16",
+          "regret": "459215/256"
+        },
+        {
+          "history": "10110110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "12815/256",
+          "regret": "229495/128"
+        },
+        {
+          "history": "10110100",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "799/16",
+          "regret": "458959/256"
+        },
+        {
+          "history": "10110011",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "767/16",
+          "regret": "458447/256"
+        },
+        {
+          "history": "10110001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "11729/256",
+          "regret": "28619/16"
+        },
+        {
+          "history": "10110000",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "703/16",
+          "regret": "457423/256"
+        },
+        {
+          "history": "10101111",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "351/8",
+          "regret": "457407/256"
+        },
+        {
+          "history": "10101110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "11007/256",
+          "regret": "228591/128"
+        },
+        {
+          "history": "10101101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "11007/256",
+          "regret": "228591/128"
+        },
+        {
+          "history": "10101100",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "2711/64",
+          "regret": "457019/256"
+        },
+        {
+          "history": "10101011",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "2711/64",
+          "regret": "457019/256"
+        },
+        {
+          "history": "10101010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "10425/256",
+          "regret": "57075/32"
+        },
+        {
+          "history": "10101001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "10169/256",
+          "regret": "57043/32"
+        },
+        {
+          "history": "10101000",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "1211/32",
+          "regret": "455863/256"
+        },
+        {
+          "history": "10101000",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "1243/32",
+          "regret": "456119/256"
+        },
+        {
+          "history": "10100111",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "295/8",
+          "regret": "455615/256"
+        },
+        {
+          "history": "10100110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "9215/256",
+          "regret": "227695/128"
+        },
+        {
+          "history": "10100101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "9471/256",
+          "regret": "227823/128"
+        },
+        {
+          "history": "10100101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "9021/256",
+          "regret": "113799/64"
+        },
+        {
+          "history": "10100100",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "279/8",
+          "regret": "455103/256"
+        },
+        {
+          "history": "10100011",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "271/8",
+          "regret": "454847/256"
+        },
+        {
+          "history": "10100011",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "263/8",
+          "regret": "454591/256"
+        },
+        {
+          "history": "10100010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "8385/256",
+          "regret": "14205/8"
+        },
+        {
+          "history": "10100001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "8129/256",
+          "regret": "14197/8"
+        },
+        {
+          "history": "10100001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "8385/256",
+          "regret": "14205/8"
+        },
+        {
+          "history": "10100000",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "239/8",
+          "regret": "453823/256"
+        },
+        {
+          "history": "10100000",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "30",
+          "regret": "453855/256"
+        },
+        {
+          "history": "10011111",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "29",
+          "regret": "453599/256"
+        },
+        {
+          "history": "10011110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "7199/256",
+          "regret": "226687/128"
+        },
+        {
+          "history": "10011110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "7199/256",
+          "regret": "226687/128"
+        },
+        {
+          "history": "10011101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "7199/256",
+          "regret": "226687/128"
+        },
+        {
+          "history": "10011101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "7199/256",
+          "regret": "226687/128"
+        },
+        {
+          "history": "10011100",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "1695/64",
+          "regret": "452955/256"
+        },
+        {
+          "history": "10011100",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "1695/64",
+          "regret": "452955/256"
+        },
+        {
+          "history": "10011011",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "1695/64",
+          "regret": "452955/256"
+        },
+        {
+          "history": "10011011",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "863/32",
+          "regret": "453079/256"
+        },
+        {
+          "history": "10011010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "6423/256",
+          "regret": "226299/128"
+        },
+        {
+          "history": "10011010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "6617/256",
+          "regret": "56599/32"
+        },
+        {
+          "history": "10011010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "6361/256",
+          "regret": "56567/32"
+        },
+        {
+          "history": "10011001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "6361/256",
+          "regret": "56567/32"
+        },
+        {
+          "history": "10011001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "6361/256",
+          "regret": "56567/32"
+        },
+        {
+          "history": "10011000",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "735/32",
+          "regret": "452055/256"
+        },
+        {
+          "history": "10011000",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "735/32",
+          "regret": "452055/256"
+        },
+        {
+          "history": "10010111",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "367/16",
+          "regret": "452047/256"
+        },
+        {
+          "history": "10010111",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "367/16",
+          "regret": "452047/256"
+        },
+        {
+          "history": "10010110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "5647/256",
+          "regret": "225911/128"
+        },
+        {
+          "history": "10010110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "5647/256",
+          "regret": "225911/128"
+        },
+        {
+          "history": "10010110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "5647/256",
+          "regret": "225911/128"
+        },
+        {
+          "history": "10010101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "5903/256",
+          "regret": "226039/128"
+        },
+        {
+          "history": "10010101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "5647/256",
+          "regret": "225911/128"
+        },
+        {
+          "history": "10010100",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "1307/64",
+          "regret": "451403/256"
+        },
+        {
+          "history": "10010100",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "351/16",
+          "regret": "451791/256"
+        },
+        {
+          "history": "10010100",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "319/16",
+          "regret": "451279/256"
+        },
+        {
+          "history": "10010011",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "319/16",
+          "regret": "451279/256"
+        },
+        {
+          "history": "10010011",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "335/16",
+          "regret": "451535/256"
+        },
+        {
+          "history": "10010011",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "303/16",
+          "regret": "451023/256"
+        },
+        {
+          "history": "10010010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "4817/256",
+          "regret": "28187/16"
+        },
+        {
+          "history": "10010010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "5073/256",
+          "regret": "28203/16"
+        },
+        {
+          "history": "10010001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "4561/256",
+          "regret": "28171/16"
+        },
+        {
+          "history": "10010001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "4561/256",
+          "regret": "28171/16"
+        },
+        {
+          "history": "10010001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "4561/256",
+          "regret": "28171/16"
+        },
+        {
+          "history": "10010000",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "255/16",
+          "regret": "450255/256"
+        },
+        {
+          "history": "10010000",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "255/16",
+          "regret": "450255/256"
+        },
+        {
+          "history": "10010000",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "255/16",
+          "regret": "450255/256"
+        },
+        {
+          "history": "10001111",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "15",
+          "regret": "450015/256"
+        },
+        {
+          "history": "10001111",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "15",
+          "regret": "450015/256"
+        },
+        {
+          "history": "10001111",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "15",
+          "regret": "450015/256"
+        },
+        {
+          "history": "10001110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "3871/256",
+          "regret": "225023/128"
+        },
+        {
+          "history": "10001110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "3615/256",
+          "regret": "224895/128"
+        },
+        {
+          "history": "10001110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "3615/256",
+          "regret": "224895/128"
+        },
+        {
+          "history": "10001101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "3615/256",
+          "regret": "224895/128"
+        },
+        {
+          "history": "10001101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "3615/256",
+          "regret": "224895/128"
+        },
+        {
+          "history": "10001101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "3615/256",
+          "regret": "224895/128"
+        },
+        {
+          "history": "10001100",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "799/64",
+          "regret": "449371/256"
+        },
+        {
+          "history": "10001100",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "863/64",
+          "regret": "449627/256"
+        },
+        {
+          "history": "10001100",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "799/64",
+          "regret": "449371/256"
+        },
+        {
+          "history": "10001011",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "799/64",
+          "regret": "449371/256"
+        },
+        {
+          "history": "10001011",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "799/64",
+          "regret": "449371/256"
+        },
+        {
+          "history": "10001011",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "383/32",
+          "regret": "449239/256"
+        },
+        {
+          "history": "10001010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "2839/256",
+          "regret": "224507/128"
+        },
+        {
+          "history": "10001010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "3033/256",
+          "regret": "56151/32"
+        },
+        {
+          "history": "10001010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "3033/256",
+          "regret": "56151/32"
+        },
+        {
+          "history": "10001010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "2777/256",
+          "regret": "56119/32"
+        },
+        {
+          "history": "10001001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "2777/256",
+          "regret": "56119/32"
+        },
+        {
+          "history": "10001001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "2777/256",
+          "regret": "56119/32"
+        },
+        {
+          "history": "10001001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "3033/256",
+          "regret": "56151/32"
+        },
+        {
+          "history": "10001000",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "287/32",
+          "regret": "448471/256"
+        },
+        {
+          "history": "10001000",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "287/32",
+          "regret": "448471/256"
+        },
+        {
+          "history": "10001000",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "287/32",
+          "regret": "448471/256"
+        },
+        {
+          "history": "10000111",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "8",
+          "regret": "448223/256"
+        },
+        {
+          "history": "10000111",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "8",
+          "regret": "448223/256"
+        },
+        {
+          "history": "10000111",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "8",
+          "regret": "448223/256"
+        },
+        {
+          "history": "10000111",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "8",
+          "regret": "448223/256"
+        },
+        {
+          "history": "10000110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "1823/256",
+          "regret": "223999/128"
+        },
+        {
+          "history": "10000110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "1823/256",
+          "regret": "223999/128"
+        },
+        {
+          "history": "10000110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "1823/256",
+          "regret": "223999/128"
+        },
+        {
+          "history": "10000101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "1823/256",
+          "regret": "223999/128"
+        },
+        {
+          "history": "10000101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "1823/256",
+          "regret": "223999/128"
+        },
+        {
+          "history": "10000101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "1823/256",
+          "regret": "223999/128"
+        },
+        {
+          "history": "10000101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "1629/256",
+          "regret": "111951/64"
+        },
+        {
+          "history": "10000100",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "351/64",
+          "regret": "447579/256"
+        },
+        {
+          "history": "10000100",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "5",
+          "regret": "447455/256"
+        },
+        {
+          "history": "10000100",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "5",
+          "regret": "447455/256"
+        },
+        {
+          "history": "10000011",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "5",
+          "regret": "447455/256"
+        },
+        {
+          "history": "10000011",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "5",
+          "regret": "447455/256"
+        },
+        {
+          "history": "10000011",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "4",
+          "regret": "447199/256"
+        },
+        {
+          "history": "10000010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "799/256",
+          "regret": "223487/128"
+        },
+        {
+          "history": "10000010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "993/256",
+          "regret": "6987/4"
+        },
+        {
+          "history": "10000010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "993/256",
+          "regret": "6987/4"
+        },
+        {
+          "history": "10000010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "737/256",
+          "regret": "6983/4"
+        },
+        {
+          "history": "10000001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "737/256",
+          "regret": "6983/4"
+        },
+        {
+          "history": "10000001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "737/256",
+          "regret": "6983/4"
+        },
+        {
+          "history": "10000001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "737/256",
+          "regret": "6983/4"
+        },
+        {
+          "history": "10000000",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "1",
+          "regret": "446431/256"
+        },
+        {
+          "history": "10000000",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "1",
+          "regret": "446431/256"
+        },
+        {
+          "history": "10000000",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "1",
+          "regret": "446431/256"
+        },
+        {
+          "history": "10000000",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "1",
+          "regret": "446431/256"
+        },
+        {
+          "history": "01111111",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "1",
+          "regret": "446431/256"
+        },
+        {
+          "history": "01111111",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "1",
+          "regret": "446431/256"
+        },
+        {
+          "history": "01111111",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "1",
+          "regret": "446431/256"
+        },
+        {
+          "history": "01111111",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "1",
+          "regret": "446431/256"
+        },
+        {
+          "history": "01111110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "2",
+          "regret": "446687/256"
+        },
+        {
+          "history": "01111110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "2",
+          "regret": "446687/256"
+        },
+        {
+          "history": "01111110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "2",
+          "regret": "446687/256"
+        },
+        {
+          "history": "01111101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "737/256",
+          "regret": "6983/4"
+        },
+        {
+          "history": "01111101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "993/256",
+          "regret": "6987/4"
+        },
+        {
+          "history": "01111101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "993/256",
+          "regret": "6987/4"
+        },
+        {
+          "history": "01111101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "799/256",
+          "regret": "223487/128"
+        },
+        {
+          "history": "01111100",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "799/256",
+          "regret": "223487/128"
+        },
+        {
+          "history": "01111100",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "1055/256",
+          "regret": "223615/128"
+        },
+        {
+          "history": "01111100",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "1055/256",
+          "regret": "223615/128"
+        },
+        {
+          "history": "01111011",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "5",
+          "regret": "447455/256"
+        },
+        {
+          "history": "01111011",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "5",
+          "regret": "447455/256"
+        },
+        {
+          "history": "01111011",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "351/64",
+          "regret": "447579/256"
+        },
+        {
+          "history": "01111010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "351/64",
+          "regret": "447579/256"
+        },
+        {
+          "history": "01111010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "799/128",
+          "regret": "447773/256"
+        },
+        {
+          "history": "01111010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "799/128",
+          "regret": "447773/256"
+        },
+        {
+          "history": "01111010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "799/128",
+          "regret": "447773/256"
+        },
+        {
+          "history": "01111001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "1823/256",
+          "regret": "223999/128"
+        },
+        {
+          "history": "01111001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "1823/256",
+          "regret": "223999/128"
+        },
+        {
+          "history": "01111001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "1823/256",
+          "regret": "223999/128"
+        },
+        {
+          "history": "01111000",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "1823/256",
+          "regret": "223999/128"
+        },
+        {
+          "history": "01111000",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "1823/256",
+          "regret": "223999/128"
+        },
+        {
+          "history": "01111000",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "1823/256",
+          "regret": "223999/128"
+        },
+        {
+          "history": "01111000",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "1823/256",
+          "regret": "223999/128"
+        },
+        {
+          "history": "01110111",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "287/32",
+          "regret": "448471/256"
+        },
+        {
+          "history": "01110111",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "287/32",
+          "regret": "448471/256"
+        },
+        {
+          "history": "01110111",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "287/32",
+          "regret": "448471/256"
+        },
+        {
+          "history": "01110110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "351/32",
+          "regret": "448983/256"
+        },
+        {
+          "history": "01110110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "319/32",
+          "regret": "448727/256"
+        },
+        {
+          "history": "01110110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "319/32",
+          "regret": "448727/256"
+        },
+        {
+          "history": "01110101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "2777/256",
+          "regret": "56119/32"
+        },
+        {
+          "history": "01110101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "3033/256",
+          "regret": "56151/32"
+        },
+        {
+          "history": "01110101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "3033/256",
+          "regret": "56151/32"
+        },
+        {
+          "history": "01110101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "2839/256",
+          "regret": "224507/128"
+        },
+        {
+          "history": "01110100",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "2839/256",
+          "regret": "224507/128"
+        },
+        {
+          "history": "01110100",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "2971/256",
+          "regret": "224573/128"
+        },
+        {
+          "history": "01110100",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "2971/256",
+          "regret": "224573/128"
+        },
+        {
+          "history": "01110011",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "799/64",
+          "regret": "449371/256"
+        },
+        {
+          "history": "01110011",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "863/64",
+          "regret": "449627/256"
+        },
+        {
+          "history": "01110011",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "799/64",
+          "regret": "449371/256"
+        },
+        {
+          "history": "01110010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "1695/128",
+          "regret": "449565/256"
+        },
+        {
+          "history": "01110010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "1695/128",
+          "regret": "449565/256"
+        },
+        {
+          "history": "01110010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "1695/128",
+          "regret": "449565/256"
+        },
+        {
+          "history": "01110001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "3615/256",
+          "regret": "224895/128"
+        },
+        {
+          "history": "01110001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "3615/256",
+          "regret": "224895/128"
+        },
+        {
+          "history": "01110001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "3871/256",
+          "regret": "225023/128"
+        },
+        {
+          "history": "01110000",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "3615/256",
+          "regret": "224895/128"
+        },
+        {
+          "history": "01110000",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "3615/256",
+          "regret": "224895/128"
+        },
+        {
+          "history": "01110000",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "3615/256",
+          "regret": "224895/128"
+        },
+        {
+          "history": "01101111",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "255/16",
+          "regret": "450255/256"
+        },
+        {
+          "history": "01101111",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "255/16",
+          "regret": "450255/256"
+        },
+        {
+          "history": "01101111",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "255/16",
+          "regret": "450255/256"
+        },
+        {
+          "history": "01101110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "271/16",
+          "regret": "450511/256"
+        },
+        {
+          "history": "01101110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "271/16",
+          "regret": "450511/256"
+        },
+        {
+          "history": "01101110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "271/16",
+          "regret": "450511/256"
+        },
+        {
+          "history": "01101101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "5073/256",
+          "regret": "28203/16"
+        },
+        {
+          "history": "01101101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "4817/256",
+          "regret": "28187/16"
+        },
+        {
+          "history": "01101100",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "4623/256",
+          "regret": "225399/128"
+        },
+        {
+          "history": "01101100",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "5135/256",
+          "regret": "225655/128"
+        },
+        {
+          "history": "01101100",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "4879/256",
+          "regret": "225527/128"
+        },
+        {
+          "history": "01101011",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "319/16",
+          "regret": "451279/256"
+        },
+        {
+          "history": "01101011",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "351/16",
+          "regret": "451791/256"
+        },
+        {
+          "history": "01101011",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "1307/64",
+          "regret": "451403/256"
+        },
+        {
+          "history": "01101010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "2711/128",
+          "regret": "451597/256"
+        },
+        {
+          "history": "01101010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "2839/128",
+          "regret": "451853/256"
+        },
+        {
+          "history": "01101001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "5647/256",
+          "regret": "225911/128"
+        },
+        {
+          "history": "01101001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "5647/256",
+          "regret": "225911/128"
+        },
+        {
+          "history": "01101001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "5647/256",
+          "regret": "225911/128"
+        },
+        {
+          "history": "01101000",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "5647/256",
+          "regret": "225911/128"
+        },
+        {
+          "history": "01101000",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "5647/256",
+          "regret": "225911/128"
+        },
+        {
+          "history": "01100111",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "735/32",
+          "regret": "452055/256"
+        },
+        {
+          "history": "01100111",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "735/32",
+          "regret": "452055/256"
+        },
+        {
+          "history": "01100110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "767/32",
+          "regret": "452311/256"
+        },
+        {
+          "history": "01100110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "767/32",
+          "regret": "452311/256"
+        },
+        {
+          "history": "01100101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "6361/256",
+          "regret": "56567/32"
+        },
+        {
+          "history": "01100101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "6617/256",
+          "regret": "56599/32"
+        },
+        {
+          "history": "01100101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "6423/256",
+          "regret": "226299/128"
+        },
+        {
+          "history": "01100100",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "6679/256",
+          "regret": "226427/128"
+        },
+        {
+          "history": "01100100",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "6555/256",
+          "regret": "226365/128"
+        },
+        {
+          "history": "01100011",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "1695/64",
+          "regret": "452955/256"
+        },
+        {
+          "history": "01100011",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "1695/64",
+          "regret": "452955/256"
+        },
+        {
+          "history": "01100010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "3487/128",
+          "regret": "453149/256"
+        },
+        {
+          "history": "01100010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "3487/128",
+          "regret": "453149/256"
+        },
+        {
+          "history": "01100001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "7199/256",
+          "regret": "226687/128"
+        },
+        {
+          "history": "01100001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "7199/256",
+          "regret": "226687/128"
+        },
+        {
+          "history": "01100000",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "7199/256",
+          "regret": "226687/128"
+        },
+        {
+          "history": "01011111",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "30",
+          "regret": "453855/256"
+        },
+        {
+          "history": "01011111",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "239/8",
+          "regret": "453823/256"
+        },
+        {
+          "history": "01011110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "255/8",
+          "regret": "454335/256"
+        },
+        {
+          "history": "01011110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "247/8",
+          "regret": "454079/256"
+        },
+        {
+          "history": "01011101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "8385/256",
+          "regret": "14205/8"
+        },
+        {
+          "history": "01011100",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "8191/256",
+          "regret": "227183/128"
+        },
+        {
+          "history": "01011100",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "8447/256",
+          "regret": "227311/128"
+        },
+        {
+          "history": "01011011",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "279/8",
+          "regret": "455103/256"
+        },
+        {
+          "history": "01011010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "2199/64",
+          "regret": "454971/256"
+        },
+        {
+          "history": "01011010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "4623/128",
+          "regret": "455421/256"
+        },
+        {
+          "history": "01011001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "9215/256",
+          "regret": "227695/128"
+        },
+        {
+          "history": "01011000",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "9215/256",
+          "regret": "227695/128"
+        },
+        {
+          "history": "01010111",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "1243/32",
+          "regret": "456119/256"
+        },
+        {
+          "history": "01010111",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "1211/32",
+          "regret": "455863/256"
+        },
+        {
+          "history": "01010110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "1243/32",
+          "regret": "456119/256"
+        },
+        {
+          "history": "01010101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "10425/256",
+          "regret": "57075/32"
+        },
+        {
+          "history": "01010100",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "10619/256",
+          "regret": "228397/128"
+        },
+        {
+          "history": "01010011",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "2711/64",
+          "regret": "457019/256"
+        },
+        {
+          "history": "01010010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "5391/128",
+          "regret": "456957/256"
+        },
+        {
+          "history": "01010001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "11007/256",
+          "regret": "228591/128"
+        },
+        {
+          "history": "01010000",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "11007/256",
+          "regret": "228591/128"
+        },
+        {
+          "history": "01001111",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "703/16",
+          "regret": "457423/256"
+        },
+        {
+          "history": "01001110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "719/16",
+          "regret": "457679/256"
+        },
+        {
+          "history": "01001100",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "12047/256",
+          "regret": "229111/128"
+        },
+        {
+          "history": "01001011",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "799/16",
+          "regret": "458959/256"
+        },
+        {
+          "history": "01001001",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "12815/256",
+          "regret": "229495/128"
+        },
+        {
+          "history": "01001000",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "12815/256",
+          "regret": "229495/128"
+        },
+        {
+          "history": "01000110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "1663/32",
+          "regret": "459479/256"
+        },
+        {
+          "history": "01000100",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "13847/256",
+          "regret": "230011/128"
+        },
+        {
+          "history": "01000010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "7071/128",
+          "regret": "460317/256"
+        },
+        {
+          "history": "01000000",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "14431/256",
+          "regret": "230303/128"
+        },
+        {
+          "history": "00111101",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "15393/256",
+          "regret": "1803"
+        },
+        {
+          "history": "00111010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "7999/128",
+          "regret": "462173/256"
+        },
+        {
+          "history": "00110110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "2119/32",
+          "regret": "463127/256"
+        },
+        {
+          "history": "00110010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "8895/128",
+          "regret": "463965/256"
+        },
+        {
+          "history": "00101011",
+          "prefix_rounds": 125,
+          "prefix_variation": "225/2",
+          "prefix_regret": "1219/16",
+          "regret": "465679/256"
+        },
+        {
+          "history": "00100010",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "10687/128",
+          "regret": "467549/256"
+        },
+        {
+          "history": "00001110",
+          "prefix_rounds": 124,
+          "prefix_variation": "28575/256",
+          "prefix_regret": "1607/16",
+          "regret": "471887/256"
+        }
+      ],
+      "shared_expected_regret": "57895527/32768",
+      "fresh_expected_regret": "28921052667711797847305/1180591620717411303424",
+      "fresh_positive_probability_leaves": 228,
+      "oblivious_alternation": {
+        "cycles": 2048,
+        "shared_linear_regret_probability": "1/64",
+        "expected_regret_both": "32",
+        "shared_regret_variance": "64512",
+        "fresh_regret_variance": "2047/2"
+      }
+    }
+  ]
+}

@@ -37,6 +37,45 @@ def duration(value: object) -> bool:
     return type(value) in (int, float) and math.isfinite(value) and value >= 0
 
 
+def check_cold(
+    data: dict, actor: dict, audit: dict, expected: dict, budgets: dict, cold: dict, wall: float
+) -> None:
+    """Check a complete fresh-process proof and its observational resource record."""
+    if cold["audit"] != audit:
+        raise ValueError("incorrect cold/warm trace-audit identity")
+    phases = cold["phases_seconds"]
+    if not all(duration(v) for v in phases.values()) or not duration(cold["worker_seconds"]):
+        raise ValueError("invalid fresh-process timing phases")
+    if abs(sum(phases.values()) - cold["worker_seconds"]) > 1e-6:
+        raise ValueError("fresh-process phase durations do not cover the worker")
+    if not duration(wall) or wall < cold["worker_seconds"]:
+        raise ValueError("complete process timing excludes worker time")
+    if type(cold["peak_process_rss_bytes"]) is not int or cold["peak_process_rss_bytes"] <= 0:
+        raise ValueError("invalid native process RSS observation")
+    if cold["memory_source"] != "/proc/self/status after proof serialization":
+        raise ValueError("RSS is not measured in the current executable's address space")
+    current = cold["resident_after_serialization_bytes"]
+    if type(current) is not int or not 0 < current <= cold["peak_process_rss_bytes"]:
+        raise ValueError("invalid current address-space RSS observation")
+    if cold["budgets"] != budgets:
+        raise ValueError("incorrect resource certificates")
+    core = {
+        "input": data,
+        "actor": actor,
+        "audit": audit,
+        "policy": expected,
+        "budgets": budgets,
+    }
+    payload = encoded(core)
+    if (
+        hashlib.sha256(encoded(actor)).hexdigest() != cold["actor_sha256"]
+        or hashlib.sha256(encoded(expected)).hexdigest() != cold["policy_sha256"]
+        or hashlib.sha256(payload).hexdigest() != cold["proof_sha256"]
+        or len(payload) != cold["proof_json_bytes"]
+    ):
+        raise ValueError("incorrect complete proof size, hash or cross-process identity")
+
+
 def verify_case(case: dict, cap: int) -> dict:
     """Reconstruct all mathematical certificates and check the recorded job contracts."""
     expected = expected_regret_interval(case["input"], Q(case["eta"]), cap, include_geometry=True)
@@ -82,43 +121,20 @@ def verify_case(case: dict, cap: int) -> dict:
                 or statistics.median(runs) != median
             ):
                 raise ValueError("incorrect timing repetitions or median")
-        phases = cold["phases_seconds"]
-        if not all(duration(v) for v in phases.values()) or not duration(cold["worker_seconds"]):
-            raise ValueError("invalid fresh-process timing phases")
-        if abs(sum(phases.values()) - cold["worker_seconds"]) > 1e-6:
-            raise ValueError("fresh-process phase durations do not cover the worker")
-        wall = row["cold_complete_job_seconds_one_run"]
-        if not duration(wall) or wall < cold["worker_seconds"]:
-            raise ValueError("complete process timing excludes worker time")
-        if type(cold["peak_process_rss_bytes"]) is not int or cold["peak_process_rss_bytes"] <= 0:
-            raise ValueError("invalid native process RSS observation")
-        if cold["memory_source"] != "/proc/self/status after proof serialization":
-            raise ValueError("RSS is not measured in the current executable's address space")
-        current = cold["resident_after_serialization_bytes"]
-        if type(current) is not int or not 0 < current <= cold["peak_process_rss_bytes"]:
-            raise ValueError("invalid current address-space RSS observation")
         cutoff = cap if lazy else 0
         budgets = {
             "support": cutoff_bounds(cap, cutoff, expected["max_active_support"]),
             "geometry": geometry_bounds(cap, cutoff, expected["round_geometry"]),
         }
-        if cold["budgets"] != budgets:
-            raise ValueError("incorrect resource certificates")
-        core = {
-            "input": case["input"],
-            "actor": actor,
-            "audit": audit,
-            "policy": expected,
-            "budgets": budgets,
-        }
-        payload = encoded(core)
-        if (
-            hashlib.sha256(encoded(actor)).hexdigest() != cold["actor_sha256"]
-            or hashlib.sha256(encoded(expected)).hexdigest() != cold["policy_sha256"]
-            or hashlib.sha256(payload).hexdigest() != cold["proof_sha256"]
-            or len(payload) != cold["proof_json_bytes"]
-        ):
-            raise ValueError("incorrect complete proof size, hash or cross-process identity")
+        check_cold(
+            case["input"],
+            actor,
+            audit,
+            expected,
+            budgets,
+            cold,
+            row["cold_complete_job_seconds_one_run"],
+        )
     if len(set(packets)) != 1:
         raise ValueError("external eager arithmetic changed finite action semantics")
     return {k: v for k, v in expected.items() if k != "round_geometry"}

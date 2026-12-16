@@ -76,6 +76,7 @@ def algorithmClasses : List (String × String) := [
   ("gradientDescentAscent", "simultaneous or alternating gradient descent-ascent"),
   ("mirrorDescent", "mirror descent, including online and stochastic variants"),
   ("followTheRegularizedLeader", "follow the regularized leader"),
+  ("followThePerturbedLeader", "follow the perturbed leader with scalar or vector noise"),
   ("multiplicativeWeights", "multiplicative weights / Hedge / exponential weights"),
   ("mirrorProx", "mirror-prox (Bregman extragradient)"),
   ("extragradient", "(projected) extragradient"),

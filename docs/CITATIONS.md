@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 272 literature results, 2 original results, 75 folklore facts.
+Summary: 272 literature results, 2 original results, 78 folklore facts.
 
 ## Results from the literature
 
@@ -320,6 +320,9 @@ Summary: 272 literature results, 2 original results, 75 folklore facts.
 | `OptimizationDynamics.MirrorMapOn.hasDerivWithinAt_fenchelCoupling` | Along a score path differentiable within a set `S ⊆ ℝ`, the Fenchel coupling to a fixed `p` changes at rate `y' (Q y - p)`. |
 | `OptimizationDynamics.ProxOracle.firstOrderOptimal_ofMetricProjection` | **The Euclidean prox oracle is first-order optimal**: the first-order condition of its prox steps is the variational inequality of the metric projection. |
 | `OptimizationDynamics.ProxOracle.firstOrderOptimal_ofMinimizers_of_hasFDerivWithinAt` | **Well-posed prox oracles.** On a convex set on which the potential has the designated gradient as derivative, the oracle built from minimizers is first-order optimal. |
+| `OptimizationDynamics.ScalarPerturbation.logistic_bounded_regret_le` | Unit-bounded endpoint losses give the usual horizon-dependent guarantee. |
+| `OptimizationDynamics.ScalarPerturbation.logistic_expected_regret_le` | Classical logistic upper bound plus a finite-law discrepancy penalty. No density assumption, atom-free hypothesis, or bounded-loss premise is needed. |
+| `OptimizationDynamics.ScalarPerturbation.shared_logistic_expected_regret_le` | A single total-bit draw satisfies the same upper bound on oblivious losses. |
 | `OptimizationDynamics.SubjectiveBayesianGame.IsApproxBayesNashEquilibrium.of_wassersteinOneEDist_le` | **Bayes–Nash equilibria under belief perturbations.** Let `G` and `G'` have the same losses and beliefs within Wasserstein-1 distance `δ` at every type, and let the integrands of the interim losses along `σ` be `L`-Lipschitz in the signal profile. Then every `ε`-Bayes–Nash equilibrium `σ` of `G` with integrable interim losses in `G'` is an `(ε + 2 L δ)`-Bayes–Nash equilibrium of `G'`. |
 | `OptimizationDynamics.SubjectiveBayesianGame.isAEBayesNashEquilibrium_congr_belief` | **Invariance under almost-everywhere changes of the beliefs.** Two games with the same losses whose beliefs agree for almost every type have the same almost-everywhere Bayes–Nash equilibria. |
 | `OptimizationDynamics.SubjectiveBayesianGame.isAEBayesNashEquilibrium_iff_of_isConsistentWithPrior` | **All beliefs consistent with a common prior have the same almost-everywhere Bayes–Nash equilibria.** If two Bayesian games with the same losses both have beliefs consistent with the common prior `μ` on standard Borel signal profiles, then they have the same almost-everywhere Bayes–Nash equilibria with respect to the marginals of the own signals. |

@@ -7,37 +7,40 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 130 classified results.
+Summary: 133 classified results.
 
 ## Overview
 
-| Problem class | Linear-span first-order | Any first order | Gradient descent–ascent | Mirror descent | Follow the regularized leader | Multiplicative weights | Mirror-Prox | Optimistic gradient | Optimistic mirror descent | Popov | Proximal point | Proximal gradient | Accelerated proximal gradient | Projected gradient | FISTA | Picard | Krasnosel'skiĭ–Mann | Forward–backward | Forward–backward–forward | Douglas–Rachford | Davis–Yin | Chambolle–Pock | Robbins–Monro | Halpern | Fictitious play | Better response | Bandit | Smooth best response | Mirror flow | Gradient flow | Transport damping flow | Monotone finite difference | Accelerated gradient flow | Accelerated gradient | Gradient descent | Subgradient | Feedback iteration | Sufficient decrease | Langevin | Newton | Consensus |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| General |  |  |  | Regret |  | Regret | Regret |  | Regret |  |  |  |  |  |  | Last iterate | Last iterate |  |  |  |  |  | Flow tracking | Last iterate |  |  | Regret |  |  |  |  | Flow tracking |  |  |  |  | Last iterate |  |  | Last iterate | Last iterate |
-| Monotone |  |  |  |  |  |  | Best iterate, Ergodic, High probability, In expectation, Last iterate |  |  | Last iterate | Last iterate |  |  |  |  |  |  |  | Last iterate | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Strongly monotone |  |  |  |  |  |  |  |  |  | Last iterate | Last iterate |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  | Last iterate |  |  |
-| Cocoercive |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Minty |  |  |  | Almost sure, Best iterate, Last iterate, Subsequential |  |  | Best iterate, Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |
-| Weak Minty |  |  |  |  |  |  | Best iterate, Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Strong Minty |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Almost sure, In expectation |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Convex-concave |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Ergodic, Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Bilinear |  |  | Non convergence |  |  |  | Last iterate, Non convergence | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate, Subsequential |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Regularized |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Potential |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate, Subsequential | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Harmonic |  |  |  |  | Non convergence |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Finite normal form |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Mobius pricing |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate, Lower bound |  |  |  |  |  |  |  |  |  |  |  |  |
-| Transport damping |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |
-| Convex optimization | Lower bound | Lower bound |  | Best iterate, High probability, In expectation, Last iterate, Regret |  |  |  |  |  |  |  | Last iterate | Last iterate |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  | Last iterate |  | Last iterate, Lower bound | Best iterate, Regret |  |  |  |  |  |
-| Smooth optimization |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Flow tracking | Best iterate, Last iterate, Subsequential |  |  |  |  |  |  |
-| Polyak–Łojasiewicz |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  | Last iterate |  |  |  |  |  |  |
-| Kurdyka–Łojasiewicz |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |
+| Problem class | Linear-span first-order | Any first order | Gradient descent–ascent | Mirror descent | Follow the regularized leader | Follow the perturbed leader | Multiplicative weights | Mirror-Prox | Optimistic gradient | Optimistic mirror descent | Popov | Proximal point | Proximal gradient | Accelerated proximal gradient | Projected gradient | FISTA | Picard | Krasnosel'skiĭ–Mann | Forward–backward | Forward–backward–forward | Douglas–Rachford | Davis–Yin | Chambolle–Pock | Robbins–Monro | Halpern | Fictitious play | Better response | Bandit | Smooth best response | Mirror flow | Gradient flow | Transport damping flow | Monotone finite difference | Accelerated gradient flow | Accelerated gradient | Gradient descent | Subgradient | Feedback iteration | Sufficient decrease | Langevin | Newton | Consensus |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| General |  |  |  | Regret |  | Regret | Regret | Regret |  | Regret |  |  |  |  |  |  | Last iterate | Last iterate |  |  |  |  |  | Flow tracking | Last iterate |  |  | Regret |  |  |  |  | Flow tracking |  |  |  |  | Last iterate |  |  | Last iterate | Last iterate |
+| Monotone |  |  |  |  |  |  |  | Best iterate, Ergodic, High probability, In expectation, Last iterate |  |  | Last iterate | Last iterate |  |  |  |  |  |  |  | Last iterate | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Strongly monotone |  |  |  |  |  |  |  |  |  |  | Last iterate | Last iterate |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  | Last iterate |  |  |
+| Cocoercive |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Minty |  |  |  | Almost sure, Best iterate, Last iterate, Subsequential |  |  |  | Best iterate, Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |
+| Weak Minty |  |  |  |  |  |  |  | Best iterate, Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Strong Minty |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Almost sure, In expectation |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Convex-concave |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Ergodic, Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Bilinear |  |  | Non convergence |  |  |  |  | Last iterate, Non convergence | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate, Subsequential |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Regularized |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Potential |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate, Subsequential | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Harmonic |  |  |  |  | Non convergence |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Finite normal form |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Mobius pricing |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate, Lower bound |  |  |  |  |  |  |  |  |  |  |  |  |
+| Transport damping |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |
+| Convex optimization | Lower bound | Lower bound |  | Best iterate, High probability, In expectation, Last iterate, Regret |  |  |  |  |  |  |  |  | Last iterate | Last iterate |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  | Last iterate |  | Last iterate, Lower bound | Best iterate, Regret |  |  |  |  |  |
+| Smooth optimization |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Flow tracking | Best iterate, Last iterate, Subsequential |  |  |  |  |  |  |
+| Polyak–Łojasiewicz |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  | Last iterate |  |  |  |  |  |  |
+| Kurdyka–Łojasiewicz |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |
 
 ## Results
 
 ### `general`
 
 - **mirrorDescent**, regret: `OptimizationDynamics.mirrorDescentOn_weighted_regret_le` ([beck2003], convergence analysis of nonlinear projected subgradient methods)
+- **followThePerturbedLeader**, regret, log(2)/η + (η/8 + D) T: `OptimizationDynamics.ScalarPerturbation.logistic_bounded_regret_le` (folklore)
+- **followThePerturbedLeader**, regret, log(2)/η + η sum(d²)/8 + D sum(|d|): `OptimizationDynamics.ScalarPerturbation.logistic_expected_regret_le` (folklore)
+- **followThePerturbedLeader**, regret, one-time draw: log(2)/η + η sum(d²)/8 + D sum(|d|): `OptimizationDynamics.ScalarPerturbation.shared_logistic_expected_regret_le` (folklore)
 - **multiplicativeWeights**, regret, Cumulative loss bound with an exact logarithmic term: `OptimizationDynamics.hedge_cumulative_loss_le` ([freund1997], Theorem 2, Hedge loss bound)
 - **multiplicativeWeights**, regret, log(number of experts) / η + η N / 2: `OptimizationDynamics.hedge_regret_le` ([freund1997], Theorem 2, additive regret corollary)
 - **multiplicativeWeights**, regret, √(2 N log(number of experts)): `OptimizationDynamics.hedge_regret_le_sqrt` ([freund1997], Theorem 2, square-root regret corollary)
@@ -259,6 +262,7 @@ Summary: 130 classified results.
 - `gradientDescentAscent`: simultaneous or alternating gradient descent-ascent
 - `mirrorDescent`: mirror descent, including online and stochastic variants
 - `followTheRegularizedLeader`: follow the regularized leader
+- `followThePerturbedLeader`: follow the perturbed leader with scalar or vector noise
 - `multiplicativeWeights`: multiplicative weights / Hedge / exponential weights
 - `mirrorProx`: mirror-prox (Bregman extragradient)
 - `extragradient`: (projected) extragradient

@@ -25,6 +25,10 @@ python3 research/ordered_prox/verify_hybrid.py research/ordered_prox/results/hyb
 python3 -m pip install -r research/ordered_prox/requirements-mpfr.txt
 python3 research/ordered_prox/benchmark_mpfr.py
 python3 research/ordered_prox/verify_mpfr.py research/ordered_prox/results/mpfr_frontiers.json
+python3 research/ordered_prox/benchmark_shared.py
+python3 research/ordered_prox/verify_shared.py research/ordered_prox/results/shared_frontiers.json
+python3 research/ordered_prox/adaptive_attack.py
+python3 research/ordered_prox/verify_adaptive_attack.py research/ordered_prox/results/shared_adaptive_attack.json
 lake build --wfail OptimizationDynamics.Complexity.Precision.OrderedProx
 lake build --wfail OptimizationDynamicsTest.OrderedProx
 lake build --wfail OptimizationDynamics.Complexity.Precision.RationalOrderedProx
@@ -33,6 +37,9 @@ lake build --wfail OptimizationDynamics.LowerBound.OnlineLearning.FinitePerturba
 lake build --wfail OptimizationDynamicsTest.FinitePerturbation
 lake build --wfail OptimizationDynamics.Dynamics.OnlineLearning.CDFTransfer
 lake build --wfail OptimizationDynamicsTest.CDFTransfer
+lake build --wfail OptimizationDynamics.Convergence.OnlineLearning.ScalarLogistic
+lake build --wfail OptimizationDynamics.LowerBound.OnlineLearning.SharedPerturbation
+lake build --wfail OptimizationDynamicsTest.SharedPerturbation
 ```
 
 The verifier uses the standard library only. It checks rational block KKT
@@ -78,8 +85,9 @@ int64 safety, exact expected regret, and the action transcript. It imports no
 NumPy or actor code. `benchmark_learning.py` compares held-out inputs with
 training-selected fine/coarse/hierarchical Hedge and FTL; all methods send the
 same size action stream. Setup, training, feedback input and traced allocation
-costs are retained. The spectral/FTRL upper guarantee still has a written
-proof rather than a completed Lean formalization; see [the application note](../../docs/research/ordered_learning.md).
+costs are retained. The full general-grid spectral/FTRL upper guarantee
+still has a written proof; cycle 9 completes the actual two-action logistic
+upper bound in Lean. See [the application note](../../docs/research/ordered_learning.md).
 
 `finite_lower.py` constructs tail or central-atom oblivious adversaries for
 fixed finite scalar-FPL laws. Its independent verifier replays the original
@@ -88,7 +96,7 @@ lower-bound proof and scope](../../docs/research/finite_perturbation_lower_bound
 Cycle 5 proves the complete finite weighted two-action theorem and exact
 support-size corollaries in Lean. Its equal-charge warm-up is a different
 valid witness from the Python constructor; neither the Python program nor the
-matching FTRL upper bound is thereby formally verified. See [formal proof
+full general-grid FTRL upper bound is thereby formally verified. See [formal proof
 scope and prior-art limits](../../docs/research/formal_finite_perturbation.md).
 
 `lazy_learning.py` evaluates the same finite law implicitly, either eagerly
@@ -133,7 +141,23 @@ lifetime `rusage` high-water mark can inherit parent history.
 The saved comparison contains five modes, sixteen cases and eighty traces.
 MPFR often improves warm execution; smaller certificate degree does not
 consistently improve the verified pipeline. Fresh perturbations are imposed
-here; one-time perturbations on oblivious inputs remain a necessary baseline.
+in that experiment; cycle 9 supplies the stronger one-time baseline.
 The new Lean CDF-transfer module proves classical discrepancy/variation
 and actual two-action regret bounds. See [external arithmetic and formal
 scope](../../docs/research/external_arithmetic.md).
+
+`shared_learning.py` draws and certifies one quantile, caches exact integer
+score coefficients, and reuses the draw. `verify_shared.py` checks a separate
+one-time header and all pathwise actions. The expected marginal regret is
+unchanged on oblivious inputs, while total bits and repeated quantile work
+fall. `benchmark_shared.py` retains three rotated complete-process runs per
+method/case in addition to actor and verified-pipeline timing.
+
+`adaptive_attack.py` constructs a bounded causal zero-loss-probe adversary.
+Its standard-library verifier checks every shared atom and independently
+enumerates the fresh-noise feedback tree, including branchwise comparators.
+An oblivious alternating sequence also separates shared/fresh variance.
+These are exact finite-outcome calculations, not Monte Carlo. The general
+causal attack is proved on paper; the pathwise expectation, finite-law lower
+bridge and logistic upper bound are Lean checked. See [proofs, measurements
+and scope](../../docs/research/shared_randomness.md).

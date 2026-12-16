@@ -1,7 +1,7 @@
 # Optimization frontier research roadmap
 
 Updated 16 December 2026. Working branch: `codex/resource-frontier`, based on
-`af0bc3856c05606cb076cdc7c18a76c3d499ef2d`. Cycles 1–8 are checkpoints of
+`af0bc3856c05606cb076cdc7c18a76c3d499ef2d`. Cycles 1–9 are checkpoints of
 an ongoing goal, not completion of M1–M7.
 
 ## Current evidence
@@ -80,6 +80,13 @@ an ongoing goal, not completion of M1–M7.
   Correct inherited-RSS contamination and explicitly account for native
   memory. Lean now checks the classical finite CDF/variation transfer and
   actual two-action regret transfer. See [external arithmetic](external_arithmetic.md).
+- **Cycle 9:** Lean checks one-time perturbation/path expectation and the
+  two-action logistic upper bound. Combined with the finite-law obstruction,
+  these give a scoped total-randomness frontier. A stronger shared-draw
+  baseline removes repeated sampling on oblivious inputs, with 48 traces
+  and 144 complete-process measurements. A bounded causal probe attack and
+  exact risk calculation show why this does not preserve adaptive or
+  high-probability guarantees. See [shared randomness](shared_randomness.md).
 
 ## Next falsifiable investigations
 
@@ -87,8 +94,8 @@ an ongoing goal, not completion of M1–M7.
 | --- | --- | --- |
 | 1 | Audit prior art on geometry-aware precision allocation, interval uncertainty, and inexact optimization | Identify which statements are genuinely new; reclassify known ones and cite exact locators |
 | 2 | Expand application validation and the resource sweep | Test further independent seeds, horizons, real data and bit budgets; account for setup/training amortization. Retain the negative decision-channel and cold-cost results |
-| 3 | Audit the finite-law result and formalize the matching spectral upper guarantee | Reuse the log-partition smoothness theorem and FTRL architecture; telescope the two-action logistic potential, then add the CDF error term. CDF/variation and actual finite-law regret transfer are now Lean checked |
-| 4 | Test one-time perturbations, shared randomness and accuracy-only quantile contracts | Prove equality of finite expected loss under oblivious inputs, benchmark setup/random-bit savings, and distinguish high-probability and adaptive-adversary limits. Connect the support lower bound to the correct total-randomness model; audit prior art before priority claims |
+| 3 | Audit the finite-law result and extend the formal upper guarantee beyond two actions | The actual two-action logistic potential, CDF penalty and shared-path lower/upper interfaces are Lean checked. Prove the full ordered spectral bound using the existing FTRL architecture; retain the conditional quantile/numerical-program boundary |
+| 4 | Quantify randomness refresh for specified confidence and feedback guarantees | Account for the classical full-feedback entropy lower bound as well as the few-probe attack. Compare block reuse, restarts and fresh draws under explicit observation/work restrictions; formalize the causal fresh-noise extension using the stochastic architecture. Audit primary adaptive-FPL/limited-randomness literature before novelty claims |
 | 5 | Compare published sampler implementations and construct a cost-based mode rule | GMP/MPFR kernel baselines are measured; Han–Hoshi, `librvg` and randomness recycling remain. Include producer, verifier, native memory and initialization costs. Minimum certificate degree is not total-cost optimal |
 | 6 | Scale general precision allocation with structured or SDP certificates | Report certified gaps and discovery/verification overhead; retain the proven linear-certificate counterexample |
 | 7 | Complete the Ulam/ACU/Scholze primary-source reconstruction | Pin bytes and declarations, separate existence from axiomatic consequences, and specify any transport into the library |
@@ -112,7 +119,12 @@ its constructed-flow recurrence work has no overlap with this cycle.
 Cycle 8 fetched peer head `91332abe7bb2efcb6c18d66f7de320d62372c079` read-only;
 its Carathéodory invariance/input-stability work has no overlap with the new
 CDF-transfer file. Peer FTRL/entropy modules remain untouched.
-Only `OptimizationDynamics/All.lean` overlaps its changed paths. Its
+Cycle 9 rechecked the same peer head. New shared-noise/logistic modules do
+not overlap its formalizations. A necessary one-line FPL algorithm entry
+extends `Meta/Taxonomy.lean`; its location is separate from the peer's
+problem/algorithm additions. The saved commit receives a merge-tree check.
+Generated `OptimizationDynamics/All.lean` and this vocabulary file overlap
+changed paths. Its
 established-result modules are not edited. New formal material
 belongs to `Complexity/Precision` and `LowerBound/Precision`; executable research
 belongs to `research/precision` and `research/ordered_prox`; records belong to
@@ -120,9 +132,17 @@ belongs to `research/precision` and `research/ordered_prox`; records belong to
 Finite Bernoulli coding belongs to `Geometry/Simplex`; its weighted precision
 composition is in `Complexity/Precision`. The finite scalar learner is in
 `Dynamics/OnlineLearning`, and its universal obstruction in `LowerBound/OnlineLearning`.
-No existing definitions or public
+The logistic upper guarantee belongs to `Convergence/OnlineLearning` and
+uses the existing provenance/taxonomy attributes, with classical ingredients
+marked folklore rather than original. No headline index entry is added.
+No existing mathematical definitions or public
 signatures change. The only necessary common import
-change is generated coverage in `OptimizationDynamics/All.lean`.
+changes are generated coverage in `OptimizationDynamics/All.lean` and the
+single algorithm-vocabulary entry.
+The three classified convergence statements also require three literature
+names and regenerated citation/result/name indexes. On integration these
+generated files must be rebuilt from the combined module export, preserving
+both branches' entries.
 
 The modules stay opt-in through their individual imports. They are preliminary
 research interfaces, not newly reviewed headline entries in the main literature
@@ -140,3 +160,4 @@ The [cycle 5 validation](VALIDATION_CYCLE5.md) covers the universal formal lower
 The [cycle 6 validation](VALIDATION_CYCLE6.md) covers implicit-law sampling and numerical comparisons.
 The [cycle 7 validation](VALIDATION_CYCLE7.md) covers directed arithmetic, boundary-cover bounds and canonical-policy checks.
 The [cycle 8 validation](VALIDATION_CYCLE8.md) covers external kernels, complete-job resources and formal CDF transfer.
+The [cycle 9 validation](VALIDATION_CYCLE9.md) covers shared randomness, the logistic upper bound and exact causal/risk limits.

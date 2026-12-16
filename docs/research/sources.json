@@ -154,7 +154,7 @@
         "mpfr_can_round and its error/rounding contract, lines 3471-3545",
         "Reference entry for Fousse et al., selected lines 5090-5095"
       ],
-      "status": "selected primary manual sections read; directed rounding and endpoint-based rounding decisions credited as established; no code copied, implementation audit or MPFR benchmark",
+      "status": "selected primary manual sections read; directed rounding and endpoint-based rounding decisions credited as established; no code copied or implementation audit; cycles 8-9 benchmark kernels inside the current learner, not standalone external sampler algorithms",
       "external_kernel_replay": false
     },
     {
@@ -176,7 +176,9 @@
       "key": "MATHLIB-ABEL",
       "url": "https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/BigOperators/Module.lean",
       "declaration": "Finset.sum_range_by_parts'",
-      "read_sections": ["sum_range_by_parts and sum_range_by_parts', selected lines 57-84"],
+      "read_sections": [
+        "sum_range_by_parts and sum_range_by_parts', selected lines 57-84"
+      ],
       "status": "installed pinned source read and theorem reused by CDFTransfer; independent kernel replay of the local theorem/dependency closure passed",
       "novelty_claim": false
     },
@@ -195,6 +197,37 @@
         "\"complexity of nonuniform random number generation\""
       ],
       "status": "bounded search, largely unrelated or secondary output; pinned FTL and DDG sources inspected; not a comprehensive primary-paper search and not a novelty determination"
+    },
+    {
+      "key": "HUTTER-POLAND",
+      "title": "Adaptive Online Prediction by Following the Perturbed Leader",
+      "authors": [
+        "Marcus Hutter",
+        "Jan Poland"
+      ],
+      "url": "https://arxiv.org/abs/cs/0504078",
+      "metadata_source": "https://github.com/lihebi/biber-dist/blob/ea61cdb00a0c0c0858561ab54bdbd7bc8fa846e4/JMLR/JMLR-2005.bib",
+      "status": "title/authors/year excerpt located; JMLR 6 (2005) 639-660 metadata located in pinned arXiv listing; primary paper not retrieved or audited",
+      "primary_pdf_access": "https://www.jmlr.org/papers/volume6/hutter05a/hutter05a.pdf returned proxy tunnel HTTP 403 in cycle 9",
+      "used_as_theorem_assumption": false
+    },
+    {
+      "key": "DEVROYE-LUGOSI-NEU",
+      "title": "Prediction by random-walk perturbation",
+      "authors": [
+        "Luc Devroye",
+        "Gabor Lugosi",
+        "Gergely Neu"
+      ],
+      "metadata_source": "https://github.com/mreid/papersite/blob/1d21beabdd8f69de005f6f0cd43e84b5bb54c5c4/db/v30/Devroye13.bib",
+      "status": "metadata and abstract excerpt read through pinned GitHub search result; full primary paper not retrieved; changing-noise and switching baseline queue",
+      "used_as_theorem_assumption": false
+    },
+    {
+      "key": "KALAI-VEMPALA-CYCLE9-ACCESS",
+      "url": "https://www.cs.cmu.edu/~avrim/ML10/lectures/kalai-vempala.pdf",
+      "status": "primary PDF candidate returned proxy tunnel HTTP 403; bibliography/established FPL attribution retained, no new primary theorem audit",
+      "used_as_theorem_assumption": false
     }
   ]
 }

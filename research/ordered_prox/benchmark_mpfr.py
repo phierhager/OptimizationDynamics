@@ -49,25 +49,40 @@ def worker(specification: Path) -> None:
     eta = Q(spec["eta"])
     lazy, arithmetic = spec["lazy"], spec["arithmetic"]
     decoded = time.perf_counter()
-    actor = run_implicit(
-        losses,
-        data["scale"],
-        eta,
-        cap,
-        spec["seed"],
-        lazy=lazy,
-        rounded=False,
-        arithmetic=arithmetic,
-    )
+    shared = spec.get("shared", False)
+    if shared:
+        from shared_learning import run_shared
+
+        actor = run_shared(losses, data["scale"], eta, cap, spec["seed"], arithmetic=arithmetic)
+    else:
+        actor = run_implicit(
+            losses,
+            data["scale"],
+            eta,
+            cap,
+            spec["seed"],
+            lazy=lazy,
+            rounded=False,
+            arithmetic=arithmetic,
+        )
     acted = time.perf_counter()
-    audit = verify(data, actor)
+    if shared:
+        from verify_shared import verify as verify_one_time
+
+        audit = verify_one_time(data, actor)
+    else:
+        audit = verify(data, actor)
     verified = time.perf_counter()
     expected = expected_regret_interval(data, eta, cap, include_geometry=True)
     cutoff = cap if lazy else 0
-    budgets = {
-        "support": cutoff_bounds(cap, cutoff, expected["max_active_support"]),
-        "geometry": geometry_bounds(cap, cutoff, expected["round_geometry"]),
-    }
+    budgets = (
+        {"requested_total": cap, "generated_total": 64, "quantile_certificates": 1}
+        if shared
+        else {
+            "support": cutoff_bounds(cap, cutoff, expected["max_active_support"]),
+            "geometry": geometry_bounds(cap, cutoff, expected["round_geometry"]),
+        }
+    )
     policy_checked = time.perf_counter()
     core = {"input": data, "actor": actor, "audit": audit, "policy": expected, "budgets": budgets}
     payload = encoded(core)
@@ -106,7 +121,9 @@ def worker(specification: Path) -> None:
     print(json.dumps(summary))
 
 
-def fresh_job(case: dict, cap: int, lazy: bool, arithmetic: str, folder: str) -> tuple[dict, float]:
+def fresh_job(
+    case: dict, cap: int, lazy: bool, arithmetic: str, folder: str, *, shared: bool = False
+) -> tuple[dict, float]:
     """Include input-file staging, a new interpreter, and the complete worker contract."""
     before = time.perf_counter()
     spec = {
@@ -116,6 +133,7 @@ def fresh_job(case: dict, cap: int, lazy: bool, arithmetic: str, folder: str) ->
         "seed": case["action_seed"],
         "lazy": lazy,
         "arithmetic": arithmetic,
+        "shared": shared,
     }
     spec_path = Path(folder) / "job.json"
     spec_path.write_text(json.dumps(spec))

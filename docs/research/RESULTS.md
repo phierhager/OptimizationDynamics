@@ -56,7 +56,13 @@ See [the policy proof, application contract, and full comparison](ordered_learni
 | L-15 | External numerical baseline, measured | On sixteen unchanged cases, GMP/MPFR preserve all canonical eager action bytes. MPFR eager beats dyadic eager on 14/16 warm executions, median 1.324×; it wins only 9/16 complete fresh jobs | Five modes, 80 traces/8,960 decisions. Numerical kernels inside one learner, not published external samplers. Cold jobs have one observation; native process memory is higher with MPFR |
 | L-16 | Measured producer/verifier tradeoff | Under the fresh-sampling contract, MPFR lazy beats MPFR eager on 13/16 actor-plus-trace-checking pipelines, median speed ratio 2.818; it wins 12 complete cold jobs | Three-run pipeline medians; complete jobs also include imports, common policy/resource audits and proof serialization. Shared-perturbation and broader workload comparisons remain open |
 | L-17 | Envelope-optimal certificate degree, independently checked | Select the least positive `N` with `κ x^N/[4(N+1)!]≤2^-w`; verify that bound and failure of the predecessor. Mean eager degree falls about 20% without changing MPFR endpoints or the policy | Optimality is for a sufficient analytic envelope, not actual interval width or pipeline work. Added producer and optimality-checking cost yields 8 wins/8 losses and median pipeline speed ratio 1.002 |
-| L-18 | Established coupling observation, written proof; baseline pending | One shared perturbation and fresh perturbations with identical marginals have identical expected loss/regret on a fixed oblivious full-information input, by linearity | Not benchmarked here. Joint-law variance, high-probability guarantees and adaptive adversaries differ. The present study does not justify a `T B` total-randomness lower bound |
+| L-18 | Established coupling identity, Lean checked and benchmarked in cycle 9 | One shared perturbation and fresh perturbations with identical marginals have identical expected loss/regret on a fixed oblivious full-information input, by linearity. `SharedPerturbation.lean` connects actual pathwise regret to the finite-law model | Joint-law variance, high-probability guarantees and adaptive adversaries differ. No `T B` total-randomness lower bound follows |
+| L-19 | Classical potential/discrepancy composition, Lean checked | Actual finite-law two-action regret is at most `log(2)/eta + eta*sum(d²)/8 + D*sum(abs(d))` when its CDF is within `D` of logistic. Bounded-loss and shared-path corollaries reuse the existing smoothness theorem | Folklore ingredients, not a new minimax order. Quantile generator and full general-grid spectral upper bound remain outside formal scope |
+| L-20 | Restricted total-randomness frontier, derived composition | The shared-path lower bound gives average regret at least `1/(4*(2^b+2))` on some bounded oblivious input; canonical quantiles give at most `sqrt(log(2)/(2T))+129/(256*2^b)` using `b` total ideal bits. Hence logarithmic total bits in inverse target error suffice and are necessary above the statistical term within this class | Constant-rate fixed-law scalar FPL only. Upper analytic/CDF interface and lower/path bridge are Lean checked; the quantile construction is written mathematics plus executed-coordinate checks. External priority unresolved |
+| L-21 | Stronger established baseline, measured | Shared MPFR requests 24 total bits versus fresh eager 1,536–6,144 on 16 unchanged inputs. Median shared speed ratios: 18.07 actor, 21.37 verified pipeline, 1.285 complete cold job versus eager. Complete proof bytes shrink by median factor 2.48 | 48 traces/5,376 decisions and 144 cold jobs; three rotated runs per contract. Cold wins 14/16 versus eager and 13/16 versus lazy. Expected-regret contract only; realized paths differ. Shared-host timings, no confidence intervals, no consistent memory or energy improvement |
+| L-22 | Locally derived quantitative feedback attack, complete written proof and exact finite validation | For reused scalar noise with mass `p` in `[-R,R]`, `K=ceil(log2((2R+eta)/eta))` zero-loss probes and prefix `H=ceil(R/eta)+2K+2` force expected regret at least `p*k*a-(R/eta+1/2)/2`, with `k=floor((T-H)/2)` and `a in (1/2,1]`. At 4,096 rounds the 8-bit law has shared expected regret 1,766.831 versus fresh 24.497 | Bounded nonanticipating losses and observable actions; rational loss precision and movement rounds charged. All 256 shared atoms and all 256 fresh feedback histories checked. General causal theorem is not Lean formalized; mechanism/priority relative to adaptive FPL literature unresolved |
+| L-23 | Exact risk obstruction, written proof and all-atom checks | On oblivious alternation, shared regret equals `k*1_{0<Z<=eta}`. It has variance `k² p(1-p)` versus fresh variance `k*(F(0)(1-F(0))+F(eta)(1-F(eta)))`, despite equal means | Continuous logistic at `eta=Theta(T^-1/2)` gives shared variance `Theta(T^1.5)` and linear-regret probability `Theta(T^-1/2)`. Not a new high-probability upper theorem or a finite-bit asymptotic with cap held fixed |
+| L-24 | Established entropy/majority and interval-sampling tools, reconstructed baseline | For observable binary actions, an adversary charging the conditionally more likely action forces expected regret at least `(T-B)/2` for discrete source Shannon entropy at most `B` bits. Prefix-free fair-bit consumption gives necessary expected bits at least `T*(1-2*epsilon)`; classical fresh dyadic Bernoulli sampling uses fewer than `2T` in expectation when exact current probabilities are available | Complete written arguments; no originality, Lean or new measurement claim. Adversary may use unbounded computation and all past actions; exact CDF/count computation is charged separately. Does not cover deterministic convex-mixture play or substitute differential entropy for a bit budget. The few-probe attack also covers continuous scalar logistic noise |
 
 ## Rejected or unsupported approaches
 
@@ -144,6 +150,26 @@ See [the policy proof, application contract, and full comparison](ordered_learni
   verification work. L-17 includes the extra optimality checks and shows
   no consistent pipeline speed gain. Actor-only improvements also need not
   survive imports and common expected-policy audits.
+- **F-26:** fresh per-round sampling is an unnecessarily expensive baseline
+  for expected regret on oblivious full-information inputs. One-time FPL
+  removes repeated quantile work and reduces total random bits. This is an
+  established principle, not a new algorithmic discovery.
+- **F-27:** equal marginal expected regret does not preserve risk or adaptive
+  guarantees. A causal bounded-loss attack obtains linear shared-noise regret;
+  oblivious alternation already gives much larger shared variance. Faster
+  execution alone cannot justify reusing the draw under a different contract.
+- **F-28:** shared and fresh executions induce different adaptive loss-history
+  laws. Reusing shared-history frequencies for fresh draws or fixing a random
+  comparator gives an invalid comparison. The new audit uses fresh feedback
+  probabilities and branchwise comparators. With independent current draws,
+  conditional averaging using the actual fresh history law is valid; the
+  fixed-list Lean theorem does not itself formalize that extension.
+
+- **F-29:** repeating the probe attack over reuse blocks does not improve
+  the full-feedback entropy lower bound L-24. Block regret lower bounds
+  also cannot simply be added against a global comparator. Further novelty
+  must concern a stated observation, computation or adversary restriction,
+  rather than ignoring this stronger classical baseline.
 
 No conjecture has been promoted to a proved theorem by a benchmark. No claim
 of a world-first discovery, stronger unrestricted oracle complexity, general

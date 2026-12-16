@@ -169,3 +169,13 @@ not an audited primary adaptive-FPL theorem.
 - The planar price model and its source-reading limits remain those of
   the ATG/EG entries above. No new absolute-shtuka theorem or optimization
   reduction follows from the arithmetic examples in this note.
+
+## Absolute-shtuka secondary reading boundary
+
+The complete README of [Absolute shtuka gauntlet](https://github.com/tobiasosborne/absolute-shtuka-gauntlet/tree/072c6d5fe1b45ef032308c5cb1b3fab1833ee1d6)
+was inspected as a source locator. It explicitly describes a reconstructed,
+unrefereed definition and excludes the third-party primary material. Its
+reports, claimed inequalities and code have not been independently verified
+here. It neither supplies the missing Ulam edition nor closes the released
+Lean-archive replay gap. None of its claims is used as an optimization
+assumption or as evidence of a new arithmetic inequality.

@@ -124,6 +124,15 @@ ordinary interval output. This strictly enlarges the integral-distance
 class: multiplying any integral-distance frame by 1+i makes all nonzero
 distances irrational with the common factor sqrt(2).
 
+The abstract common-radical cost factorization also follows directly from
+c(P) and the integer lengths sqrt(N(z_i-z_j)/c(P)); it does not require a
+Gaussian coordinate realization. Gaussian division additionally supplies
+an integer frame and its proved coordinate-height property. A weighted
+distance-content solver retaining the original geometry is a further
+arithmetic control to implement and compare. The measurements below do not
+establish an advantage over that unimplemented control or optimality among
+arithmetic algorithms.
+
 Coordinate and scale heights, recognition, the scalar-root approximation,
 certificate construction and verification remain resources. Zero extra
 internal edge bits do not imply zero numerical-output bits. The all-quota
@@ -152,3 +161,151 @@ needs a primary literature comparison. Code searches and the absence of a
 matching mathlib declaration do not establish novelty. Bibliographic leads
 on integral point sets and their characteristics remain research leads
 until their primary statements have been read.
+
+## Certificate algorithm and numerical contract
+
+`research/spectral_precision/gaussian_oracle.py` implements this reduction
+using the existing count-frontier engine. Its independent checker,
+`verify_gaussian.py`, imports neither the Gaussian producer nor its frame
+planner. It replays every Euclidean division, checks strict norm decrease,
+recomputes the squared-distance content, and verifies each integral quotient.
+The optional orientation receipt uses rational points of the unit circle;
+the checker verifies its integer multiplier a and positive denominator L
+with N(a)=L^2, all transformed points, and every attempted separating normal.
+The existing count checker verifies path dominance and feasible upper hulls.
+
+Every closed integer-coordinate polygon with integral edge lengths has
+even perimeter: modulo two, an edge length d satisfies
+d=d^2=dx^2+dy^2=dx+dy, and coordinate increments telescope around the polygon.
+Thus its half-perimeter K is an integer. On an accepted frame the checked
+optimal price for each quota is represented as
+
+\[
+    K\sqrt{N(g)}/(SL).
+\]
+
+The checker confirms exactness of every distance in the integer edge matrix,
+as well as the parity of each selected perimeter. Consequently the selected
+subsets are optimal for the original rational input at every quota. This
+claim uses the finite polygon certificate and its independent executable
+checker; the complete enumeration program is not Lean formalized.
+
+For ordinary interval output, a single pair of integer inequalities
+
+\[
+ u^2\le N(g)2^{2t}<(u+1)^2
+\]
+
+encloses the shared radical. Choosing the least nonnegative t with
+K_max/(SL 2^t)<=epsilon gives all output intervals width at most epsilon.
+A perfect-square radical instead gives an exact rational scalar. An explicit
+algebraic-output mode returns the exact factored representation without a
+numeric interval; it does not promise zero-error rational output for an
+irrational answer. The implementation caps scalar precision at 512 bits and
+recognition at 64 distinct exact sites, and rejects unsupported exact requests.
+Positive-tolerance recognition failures retain their receipt and run the
+unchanged uniform solver on the original instance.
+
+For m distinct sites with cleared B-bit integer coordinates, recognition
+uses O(mB) nearest-quotient Gaussian divisions and O(m^2) squared-distance
+and integer-square-root tests. These are operation counts with integer
+arithmetic costs still dependent on B. The orientation search has at most
+ten precision candidates and retains all attempted point tests. The existing
+quota dynamic program and full certificate costs are additional. Zero extra
+edge bits leave positive coordinate, edge-unit, scalar-output and proof
+storage costs; no algorithm-independent bit-complexity improvement follows.
+
+## Reproducible resource experiment
+
+The [saved ledger](../../research/spectral_precision/results/gaussian_resources.json.gz)
+contains 90 complete fresh-process jobs: five policies, six fixed inputs and
+three cyclically ordered repetitions. The policies are raw uniform,
+witness-driven refinement, uniform with rational orientation, primitive
+Gaussian normalization, and Gaussian normalization with rational orientation.
+Both inherited and lexicographically reselected anchors are included for
+16- and 32-site circles multiplied by 1+i. Pell and generic-cloud inputs
+retain failed arithmetic recognition. Circle tolerance is 2^-80; negative
+cases use 1/64. All 1,995 quota certificates pass independent admission.
+
+The following medians compare the orientation-aware uniform control with
+the oriented Gaussian policy. Bytes are the complete compact JSON proof
+plus independent resource audit; times include imports, generation,
+recognition, orientation, every solve, scalar precision, verification and
+serialization. Parent re-audits and installation are excluded.
+
+| Input | Control seconds | Gaussian seconds | Control proof bytes | Gaussian proof bytes | Gaussian edge / scalar bits |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 16 sites, inherited anchor | 0.124804 | 0.094092 | 43,439 | 18,740 | 0 / 91 |
+| 16 sites, reselected anchor | 0.084973 | 0.085572 | 42,701 | 20,509 | 0 / 91 |
+| 32 sites, inherited anchor | 0.276687 | 0.236103 | 261,262 | 97,435 | 0 / 96 |
+| 32 sites, reselected anchor | 0.178814 | 0.195753 | 259,461 | 114,326 | 0 / 96 |
+| Pell, 20 sites | 0.088519 | 0.090065 | 40,807 | 42,323 | 10 / 0, fallback |
+| Cloud, 17 sites | 0.079525 | 0.079588 | 17,820 | 19,048 | 10 / 0, fallback |
+
+On the four accepted instances, full proof bytes fall 51.97–62.71 percent.
+The internal edge-unit magnitude falls from 95–102 bits in the oriented
+control to 11–23 bits. One shared scalar root still needs 91 or 96 fractional
+bits. Runtime wins occur on two of four accepted instances, with median
+ratios 1.326 and 1.172; the other two accepted cases and both rejection cases
+are slower. The three observations are shared-host measurements without
+confidence intervals. All observations, including substantial variation
+on the inherited-anchor cases, remain in the ledger. No general runtime,
+energy, physical-network, industrial or published-solver superiority follows.
+
+The primitive frame also exposes a deterministic resource tradeoff. On the
+32-site reselected-anchor instance it uses 15-bit maximum coordinates and
+28,405 labels over eight roots. Rational orientation increases coordinate
+height to 23 bits and reduces the work to 4,960 labels over one root. Its
+complete median time falls from 0.499598 to 0.195753 seconds. Both use zero
+extra edge bits and certify exact selections. Thus the proved coordinate
+minimum does not minimize this dynamic program's work.
+
+The immutable implementation checkpoint is
+`98093308a54b116db40d74d3866b08ec34764063`; fourteen source files are hashed
+and checked against both that commit and the working sources. The compressed
+ledger is 10,578,222 bytes with SHA-256
+`70108ac348211f5413f059e633466061fa7be1fb52ef8d2f95e24eb78647a335`.
+The uncompressed JSON is 179,937,000 bytes with SHA-256
+`a8398f43582026e84371e8a031d2e7d721a96e72b80f65eb2c8e3da5544ce8e6`.
+
+```sh
+python -m unittest discover -s research/spectral_precision -v
+python research/spectral_precision/audit_resources.py
+python research/spectral_precision/audit_gaussian_resources.py
+# Regenerate measurements only when intentionally replacing this experiment:
+python research/spectral_precision/benchmark_gaussian.py
+```
+
+## Formal proof evidence
+
+The mathematical sources are pinned at
+`01aff6608282473a80250e11dbb634596fbd7f2e` and have permanent identities:
+
+| Declaration | Theorem ID |
+| --- | --- |
+| `GaussianInt.norm_gcd_eq_triangle_content` | `ODR-5f1be1dfe5715418b2e31ec0479921df` |
+| `GaussianInt.norm_fold_gcd_eq_content` | `ODR-ba7f5acfb3fd569bb52b72a2b11dc089` |
+| `GaussianInt.primitive_coordinate_height_minimal` | `ODR-3a3692a2462050afb5fd2d984489cc36` |
+| `GaussianInt.coordHeight_le_mul` | `ODR-9937e53d12085ab794e2ab7fa19786cc` |
+
+Native Lean replay passed for both Gaussian modules. A lean4export export of
+`OptimizationDynamicsTest.GaussianContent` passed independent Nanoda checking:
+249,779 declarations, no type errors. Exported unused `sorryAx`,
+`Lean.ofReduceBool` and `Lean.ofReduceNat` were skipped; the project axiom
+audit separately requires only `propext`, `Classical.choice` and `Quot.sound`.
+The export and checker revisions are respectively
+`076e8e57707e813375e8f9da8bf989799ace9680` and
+`7aa17cf6d5aca6a298db935f5a317076db2d1e25`.
+
+The complete local quality gate passes: 4,562 Lean build jobs with warnings
+treated as errors, environment linting, all minimal-import checks, 635 Lean
+headers, and the 9,255-declaration/530-module standard-axiom audit. Citation
+and pin checks cover 932 provenance records, 779 headline declarations and
+668 pinned statements. Fresh registry verification preserves all 859 main
+IDs and 1,209 main proof revisions; the current catalogue has 889 IDs and
+1,239 revisions. The three review/publication ledgers are byte-identical.
+All 159 Python tooling tests and 207 research tests pass, together with the
+30 saved-artifact checks from the existing research workflows and both
+arithmetic resource ledgers. These checks establish the stated formal and
+finite experimental evidence; external priority and broad resource
+optimality remain open.

@@ -118,6 +118,8 @@ See [the selective error theorem and constructions](arithmetic_precision.md).
 | D-11 | Measured precision and proof-size improvement with runtime regressions retained | All 36 jobs and 918 quota certificates audit. On the 64-site integral circle, extra precision falls from 85 to 0 bits, proof payload from 1906757 to 720435 bytes, sampled VmHWM from 31207424 to 28061696 bytes and median complete time from 1.452856 to 1.366235 seconds | Five of six workloads are slower; Pell and cloud retain larger proofs, higher memory and two solves. Three shared-host repetitions, no confidence intervals. Baseline shares the same normalization and quota engine; no published-software, energy, physical-network or industrial superiority claim |
 | D-12 | Candidate Gaussian norm-content identities, universal Lean proofs | The norm of the Gaussian gcd of two offsets is the gcd of their three anchored squared distances. The finite analogue equals the gcd of all pairwise squared distances, including the origin | [Proof and scope](gaussian_normalization.md). Euclid, Bézout and quadratic polarization are classical ingredients. Exact external priority remains unresolved. The identities apply to arbitrary integer configurations, not only integral-distance sets |
 | D-13 | Candidate primitive-frame height theorem, Lean proof; storage separation written | A finite Gaussian Bézout witness makes an anchored frame simultaneously minimal in each point's maximum absolute coordinate over its integer complex-similarity orbit. The frame {0,(2^k,2^k),(1,0)} shows that increasing maximum bit height by one can save k-1 component-magnitude bits | Theorem minimizes coordinate height, not total memory or wire length. Scalar-factor, sign, length-tag and decoding costs remain separate. The payload example has a written counting proof; external mathematical priority of the height formulation is unresolved |
+| D-14 | Exact arithmetic reduction, implemented and independently checked | Gaussian gcd division recognizes integral quotient distances without factoring; one integer quota solve gives exact optimal selections at every quota with a shared algebraic price factor. Numeric output approximates that factor once | [Algorithm and contract](gaussian_normalization.md). New arithmetic theorem interfaces are Lean checked; complete polygon enumeration is executable-certificate evidence. The sufficient recognition class does not include every instance with an exact quota frontier |
+| D-15 | Measured proof-size improvement and coordinate/work tradeoff | Ninety jobs and 1,995 quota certificates audit. Four common-radical cases use zero extra edge bits and 51.97–62.71 percent fewer complete proof bytes than the orientation-aware uniform control. At 32 sites, orientation trades coordinate height 15 to 23 bits for labels 28,405 to 4,960 | Scalar output still costs 91 or 96 fractional bits. Complete-time wins occur on two of four accepted cases; both negative recognition cases are slower and have larger proofs. Three shared-host repetitions, no confidence intervals; no general runtime or external-software superiority claim |
 
 ## Conjectures and resolutions
 
@@ -128,6 +130,12 @@ See [the selective error theorem and constructions](arithmetic_precision.md).
 
 ## Rejected or unsupported approaches
 
+- **F-47:** primitive Gaussian normalization need not minimize the quota
+  dynamic program's work. On the reselected 32-site anchor, the primitive
+  frame has eight roots and 28,405 labels; a rationally rotated frame has
+  one root and 4,960 labels at greater coordinate height. Unit rotations
+  alone do not remove this effect. Height optimality and scalar precision
+  are insufficient grounds for a runtime-optimality claim.
 - **F-46:** a positive nonexact-edge count among available anchored hulls
   does not force positive precision for the optimal quota certificates.
   The mixed 3-4-5 placement has an unused sqrt(17) edge but exact p=0

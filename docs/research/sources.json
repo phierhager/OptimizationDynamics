@@ -500,6 +500,18 @@
         "Kemnitz shared-characteristic theorem; exact primary locator pending"
       ],
       "status": "Metadata and software references only; primary mathematical statements have not been retrieved or compared."
+    },
+    {
+      "key": "SHTUKA-GAUNTLET-SECONDARY",
+      "title": "Absolute shtuka gauntlet",
+      "url": "https://github.com/tobiasosborne/absolute-shtuka-gauntlet/tree/072c6d5fe1b45ef032308c5cb1b3fab1833ee1d6",
+      "source_revision": "072c6d5fe1b45ef032308c5cb1b3fab1833ee1d6",
+      "read_files": {
+        "README.md": "50bffa7f4faa87b3f81f7866c98f32f92a84204c"
+      },
+      "status": "Complete README inspected as a secondary locator. The repository explicitly describes a conjectural reconstructed definition, excludes the third-party primary texts, and does not claim a proof of Selberg. Reports, code and claimed inequalities were not independently checked. It is not the Ulam primary edition or a replacement for the released Lean proof archive.",
+      "used_as_theorem_assumption": false,
+      "external_kernel_replay": false
     }
   ]
 }

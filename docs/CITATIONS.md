@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 684 literature results, 2 original results, 406 folklore facts.
+Summary: 684 literature results, 2 original results, 411 folklore facts.
 
 ## Results from the literature
 
@@ -878,11 +878,16 @@ Summary: 684 literature results, 2 original results, 406 folklore facts.
 | `OptimizationDynamics.OptimalControl.Elliptic.hasFDerivAt_reducedObjective` | A machine-checked reduced derivative obtained from the constructed state and weak adjoint, rather than from an assumed differentiability certificate. |
 | `OptimizationDynamics.OptimalControl.Elliptic.hasFDerivAt_state` | State differentiation follows from the actual affine solution operator. |
 | `OptimizationDynamics.OptimalControl.Elliptic.isMinOn_reducedObjective_iff` | The state–adjoint variational inequality is necessary and sufficient for a global optimum on a convex admissible control set. |
+| `OptimizationDynamics.OptimalControl.Sobolev.existsUnique_optimal_control` | Original L² forcing, actuator, target and positive regularization construct a unique optimal control and its actual H² state on every nonempty closed convex admissible subset of the real Hilbert control space. |
+| `OptimizationDynamics.OptimalControl.Sobolev.hasFDerivAt_reducedObjective` | The scalar reduced derivative is computed from the original Sobolev cost and the actual physical state, using the existing real Hilbert adjoint. |
+| `OptimizationDynamics.OptimalControl.Sobolev.isOptimalControl_iff_variationalInequality` | The computed variational inequality is necessary and sufficient for an original feasible-pair global optimum on a convex control set. |
 | `OptimizationDynamics.OptimalControl.existsUnique_tracking_minimizer` | Positive regularization constructs a unique optimal control on every nonempty closed convex admissible set. No optimal-control witness, compactness, finite dimension, or coercivity of the observation map is assumed. |
 | `OptimizationDynamics.OptimalControl.hasFDerivAt_trackingObjective` | The derivative is computed from the actual observation map and its adjoint. |
 | `OptimizationDynamics.OptimalControl.isMinOn_trackingObjective_iff` | On a convex admissible set, the quadratic tracking minimum is exactly the Stampacchia variational inequality for its computed derivative. |
 | `OptimizationDynamics.OptimalControl.trackingProjectedGradient_uniform_convergence` | Original operator and target bounds give a common geometric convergence factor and initial-error bound for actual tracking-control optimization. Both the minimum and path are constructed, with constraints and positive regularization retained. |
 | `OptimizationDynamics.OptimalControl.tracking_minimizer_perturbation` | Two quadratic tracking problems on the same convex control set have optimal controls separated by at most their gradient discrepancy divided by the positive regularization parameter. This gives an operator-approximation error estimate without an interior-control assumption. |
+| `OptimizationDynamics.PDE.Elliptic.Bessel.ellipticOperator_eq_besselPotential` | Identification with the actual Laplacian, rather than an assumed elliptic inverse or a renamed abstract Hilbert-space equation. |
+| `OptimizationDynamics.PDE.Elliptic.Bessel.existsUnique_solution` | Original L² data construct a unique native H² solution of the concrete whole-space elliptic differential equation. |
 | `OptimizationDynamics.PDE.Elliptic.galerkinSolutionOperator_spec` | The constructed Galerkin solution satisfies the weak equation on every trial test vector. |
 | `OptimizationDynamics.PDE.Elliptic.galerkin_error_le` | Céa's estimate for the actual continuous and discrete weak solutions of a possibly nonsymmetric coercive form. The constant is independent of the trial space. |
 | `OptimizationDynamics.PDE.Elliptic.solutionOperator_adjoint_pairing` | Weak state and adjoint solutions satisfy the duality identity, including for nonsymmetric forms. |

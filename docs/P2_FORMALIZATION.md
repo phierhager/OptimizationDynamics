@@ -5,7 +5,7 @@ This work covers the 64 objectives in sections 20, 23, and 24 of
 its entire transport and measure-optimization scope is included here. An assessed
 missing theorem is **Open**. **Partial** records an actual restricted theorem or
 an explicitly conditional interface; neither means that the full objective is done.
-The audited P2 snapshot has 2 Checked, 35 Partial and 27 Open entries. The Checked
+The audited P2 snapshot has 2 Checked, 36 Partial and 26 Open entries. The Checked
 gluing and optimal-plan entries have their finite standard-Borel and probability/Polish
 cost scopes recorded in their evidence.
 
@@ -578,6 +578,40 @@ and law-dependent transition evidence. P2 counts become 2 Checked, 35 Partial,
 equilibria and social optima, particles/propagation estimates, Lions calculus
 and conditional common-noise population laws remain separate gaps.
 
+## Milestone 24: concrete whole-space Sobolev elliptic control
+
+[The Sobolev control guide](SOBOLEV_ELLIPTIC_CONTROL.md) records five folklore
+headlines. The native distributional Laplacian identifies the concrete operator
+`A = I-(2π)⁻²Δ` with the native order-two Bessel potential on every finite-dimensional
+real inner-product space. Original complex L² loads construct native H² states,
+and the native inverse proves uniqueness among all tempered distributions.
+Injectivity of the native L² embedding gives a unique Bessel coordinate for
+every H² state, both inverse identities and actual state-error subtraction.
+
+For the original controlled PDE `Ay=f+Bu`, the cost tracks the physical H²
+state error and a quadratic real Hilbert control penalty. Equality for every
+original feasible H² state identifies the exact existing quadratic objective.
+The proof derives the actual H²-coordinate state derivative, the actuator-norm
+stability bound, the scalar reduced derivative and a necessary and sufficient
+control variational inequality. Positive regularization constructs a unique
+control on every nonempty closed convex admissible set, with its actual unique
+physical state. No solution, inverse, optimizer or derivative is an input.
+
+An original real-line interval indicator has its unit L² norm derived from
+Lebesgue measure. Independent evaluation computes its scalar distributed-control
+cost, unconstrained optimum one, active constrained optimum zero and nonzero
+boundary derivative. The actual constructed physical states are proved distinct.
+The source reuses native Fourier/Bessel/Sobolev machinery and the existing
+quadratic-control and VI foundations; all prior statement pins are retained.
+
+Entry 24.01 advances Open→Partial; P2 counts become 2 Checked, 36 Partial,
+26 Open. This is a whole-space, complex-state, real-control formulation with
+canonical Bessel H² tracking. Bounded domains, traces and boundary controls,
+physical L² tracking and PDE adjoint identification, evolution, state constraints,
+concrete finite elements and shape/topology problems remain explicit gaps.
+Remote upstream `3b124ebb34fdeb9b64ac4c6ab4b04deabdb1097d` was inspected during
+this milestone; its Freedman extension is pending separate review and validation.
+
 ## Incorporated upstream foundation
 
 This branch incorporates upstream `5a39225424281a8e1bbfc128fa26a03b661b1469`,
@@ -893,7 +927,7 @@ dependency pins unchanged.
 | General measure optimization and JKO | 23.09–23.16, 23.23 | The original JKO objective is identified with the constructed W2 metric in milestone 8; weak potential-energy semicontinuity and fixed-marginal compactness are proved in milestone 9, convex potential displacement inequalities in milestone 10, and finite-potential domain closure and original-step discrete EVIs on actual anchored W2 in milestone 11, constructed unique original-potential JKO minimizers in milestone 12, actual extended-potential minimizers without growth or input-energy bounds in milestone 13, compact-state minimizers for arbitrary weakly lower-semicontinuous nonnegative extended functionals in milestone 14, and noncompact-state minimizers from weakly compact finite energy sublevels in milestone 15. Establish actual entropy/interaction hypotheses, signed and broader penalty-based coercivity cases, then apply the proved W2 completeness to broader Wasserstein minimizers and continuum limits with discharged energy and slope hypotheses. |
 | Mean-field approximation and learning | 20.15–20.19, 23.21 | Milestone 16 constructs weighted discounted fictitious play, actual potential rates and full-history representative-agent gaps under explicit convex smooth-potential hypotheses. Extend to equal-weight, nonpotential and stochastic learning. Build actual finite-agent and particle laws, concentration/interaction and propagation estimates, then finite-population unilateral-deviation bounds. Representative-agent gaps do not establish propagation of chaos or finite-player approximate Nash guarantees. |
 | Measure differentiation and MFG PDEs | 20.02, 20.04, 20.11, 20.20–20.23 | Milestone 23 constructs actual discrete globally Lipschitz law-dependent dynamics and self-consistent infinite paths, with nonlinear stationary existence and convergence under strict combined sensitivity. Extend to continuous-time SDE/PDE dynamics and law lifts, prove Lions/Wasserstein derivatives, weak forward equations and HJB verification, then master/common-noise systems. Reuse validated P0/P1 ODE, stochastic-calculus and control progress. |
-| Elliptic realizations and discretized controls | 24.01–24.03, 24.06–24.09, 24.11–24.13, 24.16–24.18 | Milestone 17 proves actual projected optimization with trial-space-independent rate and prefactor from the original coercive weak data. Instantiate Sobolev and trace spaces, discharge coercivity from concrete PDE data, combine Galerkin approximation with control perturbation estimates, and extend to concrete finite elements, coordinate norms and inexact solves. |
+| Elliptic realizations and discretized controls | 24.01–24.03, 24.06–24.09, 24.11–24.13, 24.16–24.18 | Milestone 24 constructs native H² states and actual optimal controls for the concrete whole-space operator `I-(2π)⁻²Δ`, with H² tracking. Extend to bounded-domain H¹ spaces, traces, boundary controls, physical L² tracking and concrete PDE adjoints. Milestone 17 proves optimization with trial-space-independent rate and prefactor for the original abstract coercive weak data; discharge concrete finite-element approximation, coordinate-norm and inexact-solve hypotheses. |
 | Evolution, constrained and geometric PDE control | 24.04–24.05, 24.10, 24.14–24.15 | Prove parabolic/hyperbolic state well-posedness and adjoints, multiplier existence for state constraints, and differentiability/existence for shape and topology designs. |
 | Diffusions, free energies, bridges and sampling | 23.12, 23.17–23.22 | Construct the stochastic/PDE dynamics and reference measures; prove entropy lower semicontinuity, invariant-law identities, weak diffusion identification, bias and nonasymptotic sampling bounds, and Schrödinger optimization. |
 

@@ -478,8 +478,10 @@ public import OptimizationDynamics.OptimalControl.Elliptic
 public import OptimizationDynamics.OptimalControl.Elliptic.Galerkin
 public import OptimizationDynamics.OptimalControl.FiniteHorizon
 public import OptimizationDynamics.OptimalControl.LinearQuadratic
+public import OptimizationDynamics.OptimalControl.Sobolev
 public import OptimizationDynamics.Oracle.ApproxMin
 public import OptimizationDynamics.Oracle.LinearSpan
+public import OptimizationDynamics.PDE.Elliptic.Bessel
 public import OptimizationDynamics.PDE.Elliptic.Galerkin
 public import OptimizationDynamics.PDE.Elliptic.Variational
 public import OptimizationDynamics.PDE.HamiltonJacobi.HopfLax

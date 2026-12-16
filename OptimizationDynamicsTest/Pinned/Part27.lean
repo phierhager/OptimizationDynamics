@@ -578,3 +578,20 @@ info: @OptimizationDynamics.FiniteProbability.markovChain_sampled_bernstein_conc
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.FiniteProbability.markovChain_sampled_bernstein_concentration
+
+/--
+info: @OptimizationDynamics.PDE.Elliptic.Bessel.ellipticOperator : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℝ E] → [FiniteDimensional ℝ E] → TemperedDistribution E ℂ → TemperedDistribution E ℂ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.PDE.Elliptic.Bessel.ellipticOperator
+
+/--
+info: @OptimizationDynamics.PDE.Elliptic.Bessel.ellipticOperator_eq_besselPotential : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E]
+  [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E] (y : TemperedDistribution E ℂ),
+  OptimizationDynamics.PDE.Elliptic.Bessel.ellipticOperator y = (TemperedDistribution.besselPotential E ℂ 2) y
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.PDE.Elliptic.Bessel.ellipticOperator_eq_besselPotential

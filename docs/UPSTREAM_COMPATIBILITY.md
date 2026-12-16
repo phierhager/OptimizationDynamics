@@ -1716,3 +1716,30 @@ are unchanged. Full integrated gates precede the merge commit; the first
 agent's branch and dependency pins are unchanged. These probability bounds
 alone give no particle, propagation-of-chaos or nonlinear mean-field sampling
 theorem without the corresponding model and discharged hypotheses.
+
+
+## Native Sobolev and Bessel machinery for concrete elliptic control
+
+The pinned mathlib audit found native `TemperedDistribution.MemSobolev`,
+`besselPotential`, composition/inverse identities, the distributional Laplacian
+Fourier multiplier and an injective native L² embedding in
+`Analysis/Distribution/Sobolev.lean` and `TemperedDistribution.lean`.
+The new [Bessel module](../OptimizationDynamics/PDE/Elliptic/Bessel.lean) composes
+these APIs to identify the original operator `I-(2π)⁻²Δ`, construct its actual
+H² solution from an original L² load, and prove uniqueness and the exact native
+Sobolev coordinate inverse identities. Native multiplier addition follows from
+the existing Schwartz multiplier addition API. The Fourier normalization is
+retained explicitly; no external PDE package or mathlib modification is needed.
+
+The available native file defines Sobolev membership rather than a bundled
+Hilbert normed space. The proof therefore uses actual native H² distributions
+and their unique native L² Bessel coordinates. Coordinate subtraction proves
+the physical H² state-error interpretation. It does not install a norm or
+replacement topology on tempered distributions. The
+[control bridge](../OptimizationDynamics/OptimalControl/Sobolev.lean) proves
+equality with the existing `LinearQuadratic` cost for every original feasible
+state, reusing its computed derivative, VI and constructed minimum. Complex L²
+already has its native real Hilbert structure; no additional instance is added.
+Whole-space scope, H² tracking, the interval-load regression, provenance and
+the remaining domain/trace/PDE-adjoint dependencies are recorded in the
+[guide](SOBOLEV_ELLIPTIC_CONTROL.md).

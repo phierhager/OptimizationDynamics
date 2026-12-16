@@ -33,6 +33,14 @@ python3 research/ordered_prox/reuse_attack.py
 python3 research/ordered_prox/verify_reuse_attack.py research/ordered_prox/results/reuse_adversaries.json
 python3 research/ordered_prox/benchmark_uniform.py
 python3 research/ordered_prox/verify_uniform.py research/ordered_prox/results/uniform_frontiers.json
+python3 research/ordered_prox/causal_pep.py
+python3 research/ordered_prox/verify_causal_pep.py research/ordered_prox/results/causal_pep.json
+python3 research/ordered_prox/benchmark_causal_pep.py
+python3 research/ordered_prox/verify_causal_pep.py research/ordered_prox/results/causal_pep_resources.json
+python3 research/ordered_prox/tracking_attack.py
+python3 research/ordered_prox/verify_tracking.py research/ordered_prox/results/tracking_adversaries.json
+python3 research/ordered_prox/expert_tracking.py
+python3 research/ordered_prox/verify_expert_tracking.py research/ordered_prox/results/expert_tracking.json
 lake build --wfail OptimizationDynamics.Complexity.Precision.OrderedProx
 lake build --wfail OptimizationDynamicsTest.OrderedProx
 lake build --wfail OptimizationDynamics.Complexity.Precision.RationalOrderedProx
@@ -46,6 +54,8 @@ lake build --wfail OptimizationDynamics.LowerBound.OnlineLearning.SharedPerturba
 lake build --wfail OptimizationDynamicsTest.SharedPerturbation
 lake build --wfail OptimizationDynamics.LowerBound.OnlineLearning.PerturbationReuse
 lake build --wfail OptimizationDynamicsTest.PerturbationReuse
+lake build --wfail OptimizationDynamics.LowerBound.OnlineLearning.ScalarTracking
+lake build --wfail OptimizationDynamicsTest.ScalarTracking
 ```
 
 The verifier uses the standard library only. It checks rational block KKT
@@ -190,3 +200,25 @@ direct-count variant. Each method retains three rotated warm, verified and
 complete fresh-process runs. Different policies receive different accuracy
 audits; no byte-equivalence or accuracy claim follows from the uniform
 policy being cheaper. See [proofs and measurements](../../docs/research/uniform_sampling.md).
+
+causal_pep.py synthesizes optimal noise-cell laws for a finite-horizon
+endpoint-loss game. It compares direct weights and cumulative masses;
+verify_causal_pep.py independently checks exact primal/dual certificates,
+all pure-noise payoffs and complete-job resource records. Solver success
+and a smaller numerical tolerance are not proof certificates.
+
+tracking_attack.py implements a law-independent causal predictor which
+learns the scalar's integer-comparison cell after the first action change.
+The independent checker reconstructs its knowledge from all lower/upper
+observations. Lean checks the actual path regret bounds T/2-2 and the
+fair-initial-bit bound T/2-3/2 for every real scalar. The conditional
+multi-block consequence remains a paper proof. See [the theorem, game
+reduction and resource accounting](../../docs/research/causal_pep.md).
+
+expert_tracking.py extends comparison learning to an explicit finite expert
+set with an arbitrary fixed private offset vector. Its public predictor
+receives no offsets: it descends learned pair comparisons, and each later
+mistake identifies a new integer comparison cut. The independent checker
+uses graph reachability and counterfactual endpoint tests. The general
+binom(n,2)+first-error bound has a complete written proof and exact execution
+checks, but is not Lean formalized. See [the proof and endpoint reduction](../../docs/research/expert_tracking.md).

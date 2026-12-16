@@ -261,6 +261,7 @@ public import OptimizationDynamics.Geometry.Simplex.Fisher
 public import OptimizationDynamics.LowerBound.OneQuery
 public import OptimizationDynamics.LowerBound.OnlineLearning.FinitePerturbation
 public import OptimizationDynamics.LowerBound.OnlineLearning.PerturbationReuse
+public import OptimizationDynamics.LowerBound.OnlineLearning.ScalarTracking
 public import OptimizationDynamics.LowerBound.OnlineLearning.SharedPerturbation
 public import OptimizationDynamics.LowerBound.Precision.Scalarization
 public import OptimizationDynamics.LowerBound.QuadraticChain

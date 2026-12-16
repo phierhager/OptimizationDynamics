@@ -266,6 +266,31 @@
       "metadata_source": "https://github.com/frazane/scoringrules/blob/d4c3b535d7e724cb0a7c316ff15f60e75fc45772/docs/refs.bib",
       "status": "metadata/abstract and attribution in project documentation read; original primary paper not retrieved or read",
       "used_as_theorem_assumption": false
+    },
+    {
+      "key": "OPEN-SPIEL-SEQ-LP",
+      "url": "https://github.com/google-deepmind/open_spiel/blob/4956843d7375e29a4c986425c66f897d7ac15340/open_spiel/algorithms/ortools/sequence_form_lp.h",
+      "commit": "4956843d7375e29a4c986425c66f897d7ac15340",
+      "read_sections": [
+        "header comments describing sequence-form construction",
+        "public interfaces for reach/counterfactual constraints and behavioral/realization policies"
+      ],
+      "status": "selected primary implementation interface read; full implementation, correctness proof and benchmark not audited",
+      "novelty_claim": false
+    },
+    {
+      "key": "KOLLER-MEGIDDO-STENGEL",
+      "title": "Efficient computation of equilibria for extensive two-person games",
+      "metadata_source": "https://github.com/gambitproject/gambit/blob/a07e56e7f1580cbf349d1f5c9b31037eab503741/doc/references.bib",
+      "status": "metadata and OpenSpiel attribution read; original primary paper not retrieved or read",
+      "used_as_theorem_assumption": false
+    },
+    {
+      "key": "HUTTER-CYCLE11-EXTRACT",
+      "url": "https://github.com/makerhacker/makerhacker.github.io/blob/abe4da269cc42f7f9f5f168cbc8dfc60e6b3dec5/paper-mining/jmlr/jmlr2005/jmlr-2005-Adaptive_Online_Prediction_by_Following_the_Perturbed_Leader.html",
+      "sha256": "295deef0eb193046b6b2fbbdd00bc5e0725e893d1779d6dac352467ad50a009f",
+      "status": "generated sentence summary/abstract and related-paper content inspected; not a full primary edition, formulas/Section 8 hypotheses not audited; primary reading gap retained",
+      "used_as_theorem_assumption": false
     }
   ]
 }

@@ -52,6 +52,9 @@ has been studied.
 | OD-FINITE-PREFIX | OptimizationDynamics parallel branch, [`FinitePrefix.lean`](https://github.com/phierhager/OptimizationDynamics/blob/91332abe7bb2efcb6c18d66f7de320d62372c079/OptimizationDynamics/ForMathlib/Probability/FinitePrefix.lean) | Selected lines 1–180 read locally in the integration preview: existing product-law integration, fresh-step and fresh-block averaging. Source credits PaperLib commit `6fbdced1be1cb1154052f19f5ca64052e32dc819`. Planned reuse after integration for adaptive guarantees; no duplicate code or sampling model added |
 | SCORINGRULES-CRPS | scoringrules, [proper-scoring-rule theory](https://github.com/frazane/scoringrules/blob/d4c3b535d7e724cb0a7c316ff15f60e75fc45772/docs/theory.md) and [ensemble CRPS formulas](https://github.com/frazane/scoringrules/blob/d4c3b535d7e724cb0a7c316ff15f60e75fc45772/docs/crps_estimators.md), pinned project documentation | Read the cumulative Brier/RPS/CRPS definitions, integrated-CDF and energy forms, and selected quadratic/kernel-score discussion. Established negative Gini dispersion underlying the uniform alternative; no new entropy or sampling claim. Full library and numerical implementations not audited or benchmarked |
 | GNEITING-RAFTERY | T. Gneiting and A. E. Raftery, *Strictly Proper Scoring Rules, Prediction, and Estimation*, JASA (2007), [DOI](https://doi.org/10.1198/016214506000001437) | Metadata/abstract and theorem attribution read in the pinned scoringrules bibliography/documentation; original paper not retrieved or read. Primary audit queued for entropy/Bregman and CRPS connections |
+| OPEN-SPIEL-SEQ-LP | OpenSpiel, [sequence-form LP header](https://github.com/google-deepmind/open_spiel/blob/4956843d7375e29a4c986425c66f897d7ac15340/open_spiel/algorithms/ortools/sequence_form_lp.h), pinned primary project source | Header comments and public interfaces read: information-state trees, reach/counterfactual constraints and policy extraction. Existing implementation demonstrates that Bellman/sequence-form LP machinery is established. Full implementation/proof and performance comparison not audited |
+| KOLLER-MEGIDDO-STENGEL | D. Koller, N. Megiddo and B. von Stengel, *Efficient computation of equilibria for extensive two-person games*, Games and Economic Behavior 14 (1996), 247–259 | Title/link read in the OpenSpiel source; author/journal/page metadata checked in [pinned Gambit bibliography](https://github.com/gambitproject/gambit/blob/a07e56e7f1580cbf349d1f5c9b31037eab503741/doc/references.bib). Original paper not retrieved/read. No new general extensive-game LP claim |
+
 
 Before making a priority claim for P-02/P-03, audit the interval-analysis,
 robust optimization, quantization/transform-coding, and inexact-solver
@@ -115,3 +118,9 @@ integer CDF implementation and policy-specific accuracy audits do not
 establish a new entropy, FTRL method or interval sampler. The actual finite
 causal pair theorem now has a Lean proof and a globally sharp four-atom
 local witness; priority of the reuse/resource composition remains open.
+
+Cycle 11 credits finite-game Bellman/sequence-form methods explicitly. The
+specialized comparison-cell reduction, tracking attack and measured basis
+tradeoffs require their own priority review. A retrieved Hutter–Poland HTML
+lead contains generated TF-IDF sentence summaries and related-paper text;
+it is not a full primary-paper edition and does not close the reading gap.

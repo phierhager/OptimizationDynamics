@@ -61763,6 +61763,155 @@
       ]
     },
     {
+      "id": "ODR-5c60bb721eb35580904f500baab26603",
+      "introduced": {
+        "commit": "d2d542e2147e1883d9ebd1638a7370284599526d",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/ForMathlib/NumberTheory/GaussianInt/HeightBudget.lean",
+        "declaration_token": "norm_lt_of_coordSize_budget",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "GaussianInt.norm_lt_of_coordSize_budget",
+      "bindings": [
+        "GaussianInt.norm_lt_of_coordSize_budget"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Gaussian multiplier norm under a coordinate bit budget",
+          "statement": "A coordinate bit budget gives a complete finite bound on Gaussian multipliers. ",
+          "assumptions": [
+            "Parameter a: GaussianInt",
+            "Parameter z: GaussianInt",
+            "Parameter extra: ℕ",
+            "Hypothesis hz: z ≠ 0",
+            "Hypothesis hbudget: (a * z).coordSize ≤ z.coordSize + extra"
+          ],
+          "authors": [],
+          "classification": "unassessed",
+          "novelty": {
+            "assessment": "The universal multiplier-norm bound was derived from classical norm/maximum-coordinate estimates and binary-size inequalities. Its use as a complete finite search for anchored integer-frame bit budgets is a candidate composition, not an established claim of new mathematics.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "GaussianInt.norm_lt_of_coordSize_budget; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/d2d542e2147e1883d9ebd1638a7370284599526d/OptimizationDynamics/ForMathlib/NumberTheory/GaussianInt/HeightBudget.lean#L84"
+              },
+              {
+                "source": "Pinned mathlib source inspected locally",
+                "query": "Nat.lt_size_self, Nat.size_le, Nat.lt_size and Nat.size_pos; exact binary length versus powers of two, lines 72-93",
+                "date": "2026-12-16",
+                "url": "https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Nat/Size.lean#L72"
+              }
+            ],
+            "limitations": "The elementary ingredients are classical and the argument may be routine or already known. No comprehensive external lattice-geometry or optimization literature comparison was performed. The result excludes arbitrary encodings, affine metric changes and independent projection orderings. Machine verification and new-to-library provenance do not establish mathematical originality or authorize publication.",
+            "confidence": "unassessed",
+            "assessment_method": "AI-assisted norm and binary-size proof reconstruction, with pinned mathlib comparison; no external priority determination",
+            "potential_contribution": "A reusable parameterized certificate limiting all Gaussian similarity multipliers in a coordinate bit budget; supports complete finite geometry/work comparisons with explicit primitive witnesses."
+          },
+          "version": 1,
+          "formal_statement": "∀ (a z : GaussianInt) (extra : Nat),\n  @Ne.{1} GaussianInt z\n      (@OfNat.ofNat.{0} GaussianInt (nat_lit 0)\n        (@Zero.toOfNat0.{0} GaussianInt\n          (@Zsqrtd.instZero\n            (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))) →\n    @LE.le.{0} Nat instLENat\n        (@HMul.hMul.{0, 0, 0} GaussianInt GaussianInt GaussianInt\n            (@instHMul.{0} GaussianInt\n              (@Zsqrtd.instMul\n                (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))\n            a z).coordSize\n        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) z.coordSize extra) →\n      @LT.lt.{0} Int Int.instLTInt\n        (@Zsqrtd.norm (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))) a)\n        (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)\n          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))\n          (@HPow.hPow.{0, 0, 0} Int Nat Int\n            (@instHPow.{0, 0} Int Nat (@NPow.toPow.{0} Int (@Monoid.toNPow.{0} Int Int.instMonoid)))\n            (@HPow.hPow.{0, 0, 0} Int Nat Int\n              (@instHPow.{0, 0} Int Nat (@NPow.toPow.{0} Int (@Monoid.toNPow.{0} Int Int.instMonoid)))\n              (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))\n              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) extra\n                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))\n            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))",
+          "statement_fingerprint": "4f80d96baaf0e84bb66479006f83bf489514d02367bb4da4eff9f8f410d918be",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "d2d542e2147e1883d9ebd1638a7370284599526d",
+            "path": "OptimizationDynamics/ForMathlib/NumberTheory/GaussianInt/HeightBudget.lean",
+            "line": 84,
+            "end_line": 106,
+            "source_sha256": "f5900a01fc15d864cfb3e88b04624de789e8fc93ff979f1cc02f0a6fa4056179",
+            "declaration": "GaussianInt.norm_lt_of_coordSize_budget",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "original",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": "Finite coordinate-bit-budget search; classical norm bounds, priority unresolved"
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "79bf004ec4d6b8a0f641dad81b5eede4aeb1578c8f4e1ed937cf649ee49f0db0",
+          "semantic_dependencies": [
+            {
+              "decl": "GaussianInt.coordHeight",
+              "fingerprint": "fa4b937d9ba0556b0cdf09715ad1593be432051a0cdc760a450197bd68c7f87d"
+            },
+            {
+              "decl": "GaussianInt.coordSize",
+              "fingerprint": "f469c27f89725bada61629b6f35c784f74f70835d3f9f5e45d25832c818fc3aa"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-5ce4cd3bdd19502ca0187bb7c8c89c09",
       "introduced": {
         "commit": "65cd983e308a26668e6dddd270dd2f1c8d3f1226",

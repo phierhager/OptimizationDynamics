@@ -143,11 +143,27 @@ include all polygon vertices. Their rounded hull is contained in it.
 
 Therefore 2delta+gamma<=epsilon proves all intervals and every returned
 quota policy epsilon optimal simultaneously. The implementation takes the
-first b with 2delta<epsilon and the first p>=b with gamma<=epsilon-2delta.
+first b with 4delta<=epsilon and the first p>=b with gamma<=epsilon-2delta.
+Thus coordinate error uses at most half of the total width budget, leaving
+at least half for edge error. In the uncapped mathematical algorithm,
+b<=max(0,ceil(log2(8/epsilon))) and
+p<=max(b,ceil(log2(m/epsilon))).
 Termination follows by dyadic refinement. For example, h<=epsilon/8 and
 gamma<=epsilon/2 always suffice (with b>=0). Fractional coordinate/edge
 bits are O(log_+(1/epsilon)) and O(log_+(m/epsilon)), respectively, in
 addition to coordinate magnitude and rational input-bit costs.
+
+**Precision cancellation (F-45).** The initial first-acceptable-grid rule
+only required 2delta<epsilon. At epsilon=1/16, take anchor zero and sites
+(1/32-2^-K,0),(1,0), K>=7. At b=0, delta=1/32-2^-K and m=2. The remaining
+edge budget is 2^(1-K), so gamma=2^-p requires p>=K-1. The initial prototype
+therefore rejects K=140 at its 128-bit cap. The balanced rule first accepts
+b=5, where delta=2^-K and m=3, then accepts p=5 since gamma=3/64. This is
+an unbounded edge-precision separation within these two planning rules at
+fixed accuracy and two receivers. Reading/retaining the rational input and
+exact displacement endpoints still incurs K-scale bits. It is not a bound
+on total numerical precision for all algorithms. Both rules' accepted
+certificates are valid; the failure is unnecessary internal edge precision.
 
 **Precision pitfall (F-44).** Floored lengths need not be a metric. At
 unit edge precision, points (0,0),(2,3),(10,10) give edge lower lengths
@@ -197,6 +213,26 @@ arithmetic operations, not constant-cost arbitrary-precision computation.
 The current Python implementation copies vertex tuples when updating path
 witnesses; its conservative bound includes another factor m for that work.
 No O(m^4 n) bit-time claim is made for this implementation.
+
+There is also a precision-dependent bound for the Pareto variant. Let B be
+the sum of the x/y spans of the entire rounded cloud in original units,
+and let C=2B 2^p, an integer because p>=b. Every represented open convex
+path has nonnegative lower-unit cost at most C: close it to its convex
+hull, use true-perimeter monotonicity in the bounding rectangle, then
+drop the nonnegative closing edge. For each anchor bit, retained costs
+are distinct integers in [0,C], by the strict-cost Pareto scan. Hence with
+L=min(n+1,C+1) there are at most 2L retained labels per state, O(m^3 L)
+certificate triples, O(m^4 L) successor relaxations and at most L terminal
+breakpoints. This is classical bounded-integer-cost counting, applied to
+the explicit precision budget, rather than a new multiobjective principle.
+
+Unpruned pending tables can collect labels from up to m predecessors, so
+set K'=min(2(n+1),1+2mL). Their sorting costs O(m^3 K' log(K'+1)); pending
+path tuples can occupy O(m^3 K') words. It would be incorrect to infer the
+smaller retained-certificate bound for the entire Python working memory.
+For epsilon<=1 the balanced rule gives 2^p=O(m/epsilon), yielding
+L=O(min(n+1,1+B m/epsilon)). Input storage and arithmetic on receiver-count
+and rational-coordinate bits remain charged separately.
 
 Precomputing orientation masks takes O(m^3) exact geometric predicates.
 Weighted mask counts use O(log(n+1)) popcounts on m-bit words. The direct

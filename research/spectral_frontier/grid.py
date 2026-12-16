@@ -48,7 +48,9 @@ def plan(instance: dict, epsilon: Q) -> dict:
     for bits in range(33):
         data = rounded(instance, bits)
         remaining = epsilon - 2 * data["delta"]
-        if remaining > 0:
+        # Reserve at least half of the tolerance for edge precision. Merely
+        # testing 2*delta < epsilon can leave an arbitrarily tiny remainder.
+        if 4 * data["delta"] <= epsilon:
             if len(data["vertices"]) > 64:
                 raise ValueError("the finite prototype supports at most 64 occupied/anchor cells")
             precision = max(bits, 0)

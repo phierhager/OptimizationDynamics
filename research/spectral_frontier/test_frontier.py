@@ -56,6 +56,21 @@ class FrontierTests(unittest.TestCase):
         a, b = (solve(instance, epsilon, mode) for mode in ("pareto", "all-labels"))
         for result in (a, b):
             self.assertEqual(verify(result)["quotas_certified"], len(instance["points"]) + 1)
+        grid = a["grid"]
+        span = sum(
+            max(v[j] for v in grid["vertices"]) - min(v[j] for v in grid["vertices"])
+            for j in (0, 1)
+        )
+        cost_cap = (2 * span) << (grid["edge_bits"] - grid["coordinate_bits"])
+        label_cap = min(len(instance["points"]) + 1, cost_cap + 1)
+        for root in a["roots"]:
+            for state in root["states"]:
+                for flag in (0, 1):
+                    costs = [cost for _, bit, cost in state["labels"] if bit == flag]
+                    self.assertEqual(len(costs), len(set(costs)))
+                    self.assertLessEqual(len(costs), label_cap)
+                    self.assertTrue(all(0 <= cost <= cost_cap for cost in costs))
+        self.assertLessEqual(len(a["profiles"]), label_cap)
         self.assertEqual(
             [(x["up_to"], x["perimeter_units"]) for x in a["profiles"]],
             [(x["up_to"], x["perimeter_units"]) for x in b["profiles"]],
@@ -222,6 +237,26 @@ class FrontierTests(unittest.TestCase):
     def test_prototype_cell_limit_is_explicit(self) -> None:
         with self.assertRaisesRegex(ValueError, "at most 64"):
             solve({"anchor": ["0", "0"], "points": [[str(i), "1"] for i in range(65)]}, Q(1))
+
+    def test_balanced_coordinate_budget_avoids_precision_cancellation(self) -> None:
+        for height in (40, 80, 140):
+            near = Q(1, 32) - Q(1, 1 << height)
+            instance = {
+                "name": "precision-cancellation",
+                "anchor": ["0", "0"],
+                "points": [[str(near), "0"], ["1", "0"]],
+            }
+            # At b=0 the first-acceptable-grid rule has m=2 and remainder
+            # 2^(1-height), requiring height-1 edge bits. The balanced rule
+            # instead refines the coordinates and uses at most five bits.
+            case = solve(instance, Q(1, 16))
+            self.assertEqual(verify(case)["quotas_certified"], 3)
+            self.assertLessEqual(case["grid"]["coordinate_bits"], 5)
+            self.assertLessEqual(case["grid"]["edge_bits"], 5)
+            for quota, value in ((1, near), (2, Q(1))):
+                row = next(p for p in case["profiles"] if p["up_to"] >= quota)
+                self.assertLessEqual(Q(row["lower"]), value)
+                self.assertGreaterEqual(Q(row["upper"]), value)
 
 
 if __name__ == "__main__":

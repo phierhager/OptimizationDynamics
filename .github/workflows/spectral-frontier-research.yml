@@ -26,5 +26,8 @@ jobs:
       - name: Independently audit all saved quota/resource certificates
         run: |
           python -S research/spectral_frontier/verify_resources.py research/spectral_frontier/results/frontier_resources.json.gz
+          for certificate in research/spectral_frontier/results/planner_*.json; do
+            python -S research/spectral_frontier/verify_frontier.py "$certificate"
+          done
       - name: Check convex paths, precision bounds, exact quotas and forgeries
         run: python -m unittest discover -s research/spectral_frontier -p 'test_*.py' -v

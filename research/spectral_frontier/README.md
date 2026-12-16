@@ -11,6 +11,12 @@ required. The baseline keeps all count labels; `pareto` removes dominated
 labels at the same polygon state. Both use identical coordinate/edge precision
 and produce identical all-quota intervals.
 
+The balanced planner spends at most half the interval tolerance on coordinate
+error, reserving at least half for edges. Saved `planner_40.json`,
+`planner_80.json` and `planner_140.json` certify the precision-cancellation
+regression: five edge bits suffice where the initial greedy rule needed
+39, 79 or (beyond its cap) 139. Rational input bits are still charged.
+
 ```bash
 python3 -S research/spectral_frontier/verify_resources.py \
   research/spectral_frontier/results/frontier_resources.json.gz

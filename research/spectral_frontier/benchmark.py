@@ -126,7 +126,7 @@ def run() -> dict:
     return {
         "protocol": "all-quota-resources-v1",
         "date": "2026-12-16",
-        "base_research_commit": "cc29471",
+        "base_research_commit": "9a6e560f58360d07165246bbe1a5725931f60370",
         "scope": "classical all-quota polygon DP; Pareto dominance versus all exact-count labels",
         "setup_scope": (
             "installation/Lean setup excluded; imports, construction, audit and output included"

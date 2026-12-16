@@ -212,6 +212,7 @@ public import OptimizationDynamics.Dynamics.PDHG
 public import OptimizationDynamics.Dynamics.PDHGAccelerated
 public import OptimizationDynamics.Dynamics.PDHGPreconditioned
 public import OptimizationDynamics.Dynamics.Popov
+public import OptimizationDynamics.Dynamics.ProjectedFlow
 public import OptimizationDynamics.Dynamics.ProjectedGradient
 public import OptimizationDynamics.Dynamics.ProjectedPopov
 public import OptimizationDynamics.Dynamics.ProximalPoint

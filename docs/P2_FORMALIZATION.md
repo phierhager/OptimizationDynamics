@@ -374,6 +374,18 @@ orbit in a disconnected nonconvex closed set and the failure of backward or
 open-set invariance. The full integrated gates precede the merge commit.
 General inclusion viability and broader infinite-dimensional sufficiency remain.
 
+Upstream `cc8939fe692b00e979a9ff2dd51f959035974103` constructs actual projected
+trajectories from continuous monotone fields and nonempty closed convex
+constraints. Existing normal-cone maximality, monotone sums and implicit-Euler
+evolution supply the path; native feasible derivatives and normal orthogonality
+identify its tangent-cone projection equation a.e. in finite dimensions. Hilbert
+feasibility, restart, contraction and VI stationarity retain arbitrary dimension.
+The original proof and cubic boundary regressions are preserved, and all nine
+upstream pins are retained alongside the P2 pins. No global field Lipschitz bound
+or supplied path is an input. General nonmonotone projected fields and
+infinite-dimensional a.e. strong equations remain. The full integrated gates
+precede the merge commit.
+
 ## Existing P2 foundations, without inflated coverage
 
 - Finite discounted MFGs already construct occupancies, consistent equilibria,

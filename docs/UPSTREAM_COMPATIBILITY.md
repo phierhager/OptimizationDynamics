@@ -1283,3 +1283,33 @@ and the failure of open-set preservation despite interior tangency. General
 inclusion viability and the source's linear-exponential, Laplace-resolvent,
 backward-Euler and matrix equivalences are not claimed by this extension.
 Dependency and toolchain pins are unchanged.
+
+## Actual projected dynamics from the existing monotone semigroup
+
+The existing [normal-cone maximality](../OptimizationDynamics/Operator/NormalCone.lean),
+[continuous monotone sum](../OptimizationDynamics/Operator/MaximalSum.lean),
+[implicit-Euler construction](../OptimizationDynamics/Dynamics/MonotoneFlow/ImplicitEuler.lean),
+and [integral/strong-solution bridge](../OptimizationDynamics/Dynamics/MonotoneFlow/Integral.lean)
+were audited before constructing projected dynamics. They already provide actual
+normal-cone-plus-field trajectories. The existing projection variational API,
+positive tangent-cone secant criterion, convex contingent/Clarke equality, and dual
+normal polarity supply the geometric components. No new external engine is ported.
+
+The [projected-flow module](../OptimizationDynamics/Dynamics/ProjectedFlow.lean)
+proves the sum's domain equals the original constraint, constructs feasibility
+at all forward times, and identifies the a.e. normal-inclusion derivative as the
+actual tangent-cone metric projection. Native scalar Fermat gives the required
+normal/velocity orthogonality along the feasible curve. Original continuous
+monotonicity and closed convex constraint data derive every operator condition.
+The raw existence theorem assumes no maximality certificate, trajectory, growth
+bound or global field Lipschitz constant. The [brezis1973] references specialize
+the already implemented maximal-monotone construction.
+
+Actual initial values, feasibility, restart, contraction and stationarity at VI
+equilibria retain arbitrary real Hilbert spaces. The a.e. projected equation uses
+the existing finite-dimensional strong-solution theorem. The
+[guide](PROJECTED_FLOWS.md) records this distinction. Cubic regressions exercise
+an original field with no global Lipschitz constant, actual constrained boundary
+stationarity, nonstationary upper-endpoint motion, and the same family's restart
+and contraction laws. General nonmonotone projected fields require an additional
+perturbation construction. Dependency and toolchain pins are unchanged.

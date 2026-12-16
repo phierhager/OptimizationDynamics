@@ -885,6 +885,11 @@ def validate(
                 raise ValueError(
                     "A concept DOI must identify one result and remain stable within its account"
                 )
+        if (
+            publication.get("authorization_status") == "external_publication_observed"
+            and "intent_sha256" not in publication
+        ):
+            raise ValueError("An externally observed publication requires a known archive intent")
         intent_hash = publication.get("intent_sha256", digest(publication))
         if "intent_sha256" in publication:
             intent = intent_map.get(intent_hash)
@@ -895,7 +900,10 @@ def validate(
                 raise ValueError("Published DOI differs from its approved archive intent")
             if intent["reserved_doi"] != publication["doi"]:
                 raise ValueError("Published DOI differs from the actually reserved DOI")
-        if not publication_authorized(rev, reviews, policy, key[0], intent_hash):
+        if (
+            not publication_authorized(rev, reviews, policy, key[0], intent_hash)
+            and publication.get("authorization_status") != "external_publication_observed"
+        ):
             raise ValueError(
                 "DOI publication requires separate approval of the exact publication record"
             )

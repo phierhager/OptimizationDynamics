@@ -183,53 +183,79 @@ authenticates recorded human evidence, checks public deposited bytes and uploads
 catalogue and candidate patch. Newly assigned IDs must be committed. The ordinary quality gate
 checks mathematical developments independently, including fingerprints and scope examples.
 
-**Prepare theorem archives** supports manual preparation and private staging on the default branch.
-Each researcher supplies their own personal credential profile. For hosted operation, create a
-GitHub environment named `zenodo-<GitHub login>` with an **environment secret**
-`ZENODO_PERSONAL_TOKEN` and an **environment variable** `ZENODO_PROFILE_LOGIN` equal to that login.
-Do not configure a repository-wide Zenodo publishing secret. The manual staging workflow selects
-its authenticated actor's environment; an approval selects the environment of the person bound
-to the staged intent. Draft ownership is read from Zenodo and pinned as `zenodo_owner_id`.
-The secret is used only by trusted default-branch publication code. A mismatched or absent profile
-fails before credential use; one researcher's approval never selects another person's credential.
-Repository administrators who can change trusted workflows remain part of the credential trust
-boundary. For local operation, set `ZENODO_ACCESS_TOKEN` securely and `ZENODO_PUBLISHER` to the
-publisher's GitHub login; an optional `ZENODO_ACCOUNT_ID` additionally pins a known account ID.
+### Automatic preparation and personal credentials
 
-Staging commits its exact intent before approval. Lost staging receipts are recovered from the authenticated owned
-deposit inventory using the permanent identity and metadata hash; ambiguous matches fail closed.
-Keep automatic Zenodo GitHub integration disabled for separate theorem deposits.
+Each researcher supplies a personal publishing profile. Create a GitHub environment named
+`zenodo-<GitHub login>` with the environment secret `ZENODO_PERSONAL_TOKEN` and environment
+variable `ZENODO_PROFILE_LOGIN` equal to that login. No repository-wide Zenodo publishing token
+is used. Administrators and trusted workflow writers remain within the hosted credential trust
+boundary. Local clients use securely configured `ZENODO_ACCESS_TOKEN` and `ZENODO_PUBLISHER`;
+`ZENODO_ACCOUNT_ID` can additionally pin a known account ID.
 
-**Publish and reconcile scholarly records** runs on approval comments, registry changes, dispatch,
-and a six-hour schedule. Only trusted default-branch code receives credentials. All mutation
-workflows share a non-cancelling concurrency group. Transient failures receive bounded retries;
-submitted drafts are reconciled without a second publish request. Existing public records are
-checked against DOI metadata and downloaded archive bytes on every run. Hosted workflows also
-require the global `doi.org` resolver to reach the exact public version record. Local checks
-default to the provider resolver for restricted environments and record the actual checked URL;
-set `RESULT_REGISTRY_DOI_RESOLVER=global` for the same global check. Structured status is
-available in the workflow summary, evidence artifact and `publication-status.json` in the catalogue.
-Pending approvals do not prevent other outputs from being processed.
+To authorize automatic **private** preparation and staging during initial setup, set the personal
+environment variable `ZENODO_AUTO_STAGE=true` and register the login in the comma-separated
+repository variable `RESULT_REGISTRY_AUTO_STAGE_PUBLISHERS`. This grants preparation for complete,
+verified outputs credited to that researcher. Missing authorship or assumptions remain a metadata
+requirement; the system never infers authors from repository ownership or an original tag. With
+multiple opted-in credited researchers, select `archival_publisher` in the result record. A configured
+publication maintainer may also be explicitly selected. Ambiguous choices are never silently resolved.
 
-Enable GitHub Pages with **GitHub Actions** as source. The automated catalogue is the Pages root;
-there is one Pages deployment workflow, so tagged software documentation cannot overwrite it.
-The reusable academic documentation builder remains available for separate hosting. Configure
-`registry/policy.json:catalogue_url` after hosting is established. Repository administrators must
-allow the workflow token to synchronize registry ledgers on the default branch and deploy Pages;
-any branch/environment protection must permit this automation if one-approval operation is desired.
-A blocked push preserves ledger artifacts and fails visibly; no force push or bypass is attempted.
-A scheduled rerun reconciles remotely published records if a runner or synchronization fails.
-Neither a workflow button nor an issue comment without the exact intent marker authorizes publication.
-Tokens stay out of query strings and logs; redirects cannot forward credentials.
+The automatic workflow prepares reproducible archives using the actual UTC date, stages owned
+drafts, downloads their bytes, and records the real reserved DOI and immutable intent. Its artifact
+and summary provide the readable archive, staged metadata, checksum and exact approval marker.
+No manual dispatch is needed for routine work. `Prepare theorem archives` remains an optional
+manual recovery interface. A queued intent is preserved while branch checks complete; automatic
+staging pauses behind that queue so retries cannot replace an archive awaiting approval.
 
-A person with scholarly publication authority (a credited contributor or configured publication
-maintainer) approves the exact draft staged in their own account. The same approval covers
-publication and attribution. There is no shared publishing authority inherited from repository
-ownership, and no separate novelty approval is required. Reviewers remain optional and configurable
-by scope in `registry/policy.json`. Existing published records and citations can be reconciled
-without any personal Zenodo credential. Multiple authors, outputs and named contributor roles
-are supported without a repository owner default. Roles are lowercase identifiers; core mathematical/proof/formalization roles retain
-their documented meaning. Novelty confidence has no assessor-dependent ceiling.
+The **Publish and reconcile scholarly records** workflow runs on result/documentation changes,
+approval comments, completed ledger-queue checks, a schedule and optional dispatch. It authenticates
+the actual human account and exact intent hash before selecting that person's credential. One
+approval covers archival publication and attribution; novelty certification and independent review
+remain optional. Draft ownership is read from Zenodo and pinned in the intent. A different
+researcher's approval never selects another profile.
+
+### Public reconciliation and branch protection
+
+Every plan and reconciliation pass looks up publicly available Zenodo versions associated with
+known intents **without a private publishing credential**. Exact metadata, attribution, archive
+bytes and DOI resolution must match. Observations missing a registry approval are explicitly
+labelled `external_publication_observed`; neither human approval nor novelty review is invented.
+The private publish endpoint still requires the exact authenticated publication approval.
+
+All mutation workflows share a non-cancelling concurrency group. Transient errors have bounded
+retries; submitted records are reconciled without a duplicate publish request. Hosted checks require
+the global `doi.org` resolver to reach the exact public version. Restricted local checks default to
+the provider resolver and record the checked URL; `RESULT_REGISTRY_DOI_RESOLVER=global` enables the
+global check. Status and evidence remain available in artifacts, workflow summaries and the catalogue.
+
+Only three scholarly ledgers can be synchronized automatically. Conflicting immutable observations
+fail validation. The synchronizer never force-pushes, approves reviews, or uses an administrator
+bypass. If direct updates are protected, it creates or updates the dedicated data-only
+`automation/registry-ledgers` PR, dispatches required CI and requests policy-controlled auto-merge.
+Equivalent retries preserve the queued head instead of repeatedly restarting its checks.
+
+During initial platform setup, permit checked automatic data synchronization under the repository's
+branch policy and enable auto-merge. Keep mathematical code and workflow changes under normal
+review protection. Repositories requiring a distinct automation identity can provide
+`REGISTRY_AUTOMATION_TOKEN`, a GitHub App installation credential limited to the repository's
+contents, pull requests and workflow dispatch. It has no Zenodo publishing authority. Configure its
+review policy for data-only updates while retaining required CI. A policy requiring an additional
+human review for every bot commit must be adjusted at setup to achieve unattended operation;
+otherwise the PR remains safely queued and the workflow reports the policy limitation.
+
+### Academic website and live verification
+
+Enable GitHub Pages with **GitHub Actions** as source. The workflow retains the academic homepage,
+mathematical topic guides, theorem chains, sources, contribution guide and generated API reference.
+The searchable theorem catalogue has the permanent `/registry/` section, with links back to the
+academic documentation. There is one Pages publisher.
+
+Continuously verified documentation uses a committed mathematical snapshot and immutable source
+links. This does not claim a new tagged software release or fabricate a release receipt. API caches
+are keyed by mathematical sources, build pins, bibliography and generator inputs; ledger-only
+updates reuse the matching API reference. All generated pages undergo content and link checks.
+The deployment includes a checksummed manifest, and the final job downloads the live homepage,
+academic sections, catalogue, published theorem citations and assets to compare actual served bytes.
 
 The offline-searchable catalogue exposes stable ID and immutable version pages, full JSON,
 BibTeX/CSL/CFF, scholarly HTML tags and Schema.org metadata. Verification, citation readiness,

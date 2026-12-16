@@ -21,7 +21,8 @@ on:
 
 permissions:
   contents: write
-  pull-requests: read
+  pull-requests: write
+  actions: write
 
 concurrency:
   group: scholarly-publication
@@ -39,6 +40,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          token: ${{ secrets.REGISTRY_AUTOMATION_TOKEN || github.token }}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
@@ -84,19 +86,18 @@ jobs:
             exit 1
           fi
           python scripts/zenodo_results.py stage --release "$RUNNER_TEMP/research-release" --id "$RESEARCH_IDS"
-      - name: Commit the staged intent before requesting approval
-        if: inputs.operation == 'stage'
-        run: |
-          git add registry/publication-intents.json
-          if ! git diff --cached --quiet; then
-            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Record checksum-verified archival publication intent'
-            git push origin HEAD
-          fi
+      - name: Synchronize the staged intent under repository protections
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.REGISTRY_AUTOMATION_TOKEN || github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: python scripts/sync_scholarly_ledgers.py
       - name: Preserve exact drafts, intent ledger and observed publication ledger
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: research-release-evidence
+          overwrite: true
           path: |
             ${{ runner.temp }}/research-release
             registry/publication-intents.json

@@ -10,6 +10,7 @@ from public_snapshot import source_paths
 
 # Target administrative narratives, not mathematical uses of "agent" or scholarly attribution.
 PATTERNS = (
+    r"\b(?:the\s+project\s+grew|research\s+collaborations\s+with|collaborates\s+on|works\s+on\s+library\s+maintenance)\b",
     r"\bfirst (?:result|theorem|publication)\b",
     r"\bcompanion (?:paper|manuscript)\b",
     r"\bpricing companion\b",
@@ -35,7 +36,10 @@ def audit(root: Path, *, generated: bool = False) -> list[str]:
         if path.suffix not in TEXT_SUFFIXES or not path.is_file():
             continue
         for number, line in enumerate(path.read_text().splitlines(), 1):
-            if any(re.search(pattern, line, re.IGNORECASE) for pattern in PATTERNS):
+            patterns = (
+                (*PATTERNS, r"file://|/(?:workspace|home/runner)/") if generated else PATTERNS
+            )
+            if any(re.search(pattern, line, re.IGNORECASE) for pattern in patterns):
                 failures.append(f"{name}:{number}: session-specific scholarly content")
     return failures
 

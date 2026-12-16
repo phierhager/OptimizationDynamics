@@ -5,28 +5,40 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
 import re
 import time
+import urllib.error
 from collections.abc import Callable
 from pathlib import Path
 from typing import TypeVar, cast
 
-from result_publication import build_catalogue
+from bibtex import parse
+from public_snapshot import read_file
+from result_publication import build_catalogue, prepare_release
 from result_registry import (
     ROOT,
     Json,
     approval_marker,
+    author_account,
     digest,
     git,
     load,
     load_intents,
     publication_authorized,
+    readiness,
     remote_json,
     validate,
     verify_remote_reviews,
     write_json,
 )
-from zenodo_results import ZenodoClient, personal_client, publish_intent, result_revision
+from zenodo_results import (
+    ZenodoClient,
+    personal_client,
+    publish_intent,
+    result_revision,
+    stage_release,
+)
 
 T = TypeVar("T")
 
@@ -43,15 +55,141 @@ def publisher_approved(reviews: Json, intent: Json) -> bool:
     )
 
 
+def reconcile_publications(root: Path) -> int:
+    """Discover already-public versions using known intents, without a private credential."""
+    catalogue, reviews, policy, publications = (
+        load(root, name) for name in ("catalogue", "reviews", "policy", "publications")
+    )
+    validate(root, catalogue, reviews, policy, publications)
+    observed = {p.get("intent_sha256") for p in publications["publications"]}
+    added = 0
+    for intent in load_intents(root)["intents"]:
+        intent_hash = digest(intent)
+        if intent_hash in observed:
+            continue
+        record = next(r for r in catalogue["results"] if r["id"] == intent["result_id"])
+        rev = record["revisions"][intent["version"] - 1]
+        record_id = intent["reserved_doi"].rsplit(".", 1)[1]
+        try:
+            public = retry(lambda: remote_json(f"https://zenodo.org/api/records/{record_id}"))  # noqa: B023
+        except urllib.error.HTTPError as error:
+            if error.code == 404:
+                continue  # A reserved private draft is not a published record.
+            raise
+        if public.get("doi") != intent["reserved_doi"]:
+            raise ValueError("Public record differs from the actually reserved version DOI")
+        publication = {
+            "result_id": record["id"],
+            "version": rev["version"],
+            "doi": public["doi"],
+            "concept_doi": public.get("conceptdoi"),
+            "record_url": public["links"].get("self_html", public["links"].get("html")),
+            "published_date": public["metadata"]["publication_date"],
+            "archive_sha256": intent["archive_sha256"],
+            "metadata_sha256": intent["metadata_sha256"],
+            "intent_sha256": intent_hash,
+        }
+        if not publication_authorized(rev, reviews, policy, record["id"], intent_hash):
+            # This records an observable publication, never an inferred human approval.
+            publication["authorization_status"] = "external_publication_observed"
+        candidate = {
+            "schema_version": 1,
+            "publications": [*publications["publications"], publication],
+        }
+        validate(root, catalogue, reviews, policy, candidate)
+        retry(lambda: verify_remote_reviews(root, catalogue, reviews, candidate))  # noqa: B023
+        publications = candidate
+        write_json(root / "registry/publications.json", publications)
+        added += 1
+    return added
+
+
+def staging_candidates(root: Path) -> dict[str, set[str]]:
+    """Select attributable, unstaged outputs under explicitly opted-in personal profiles."""
+    if os.environ.get("RESULT_REGISTRY_LEDGER_PENDING") == "true":
+        return {}
+    opted = {
+        a.strip()
+        for a in os.environ.get("RESULT_REGISTRY_AUTO_STAGE_PUBLISHERS", "").split(",")
+        if a.strip()
+    }
+    catalogue, publications, policy = (
+        load(root, n) for n in ("catalogue", "publications", "policy")
+    )
+    claimed = {(p["result_id"], p["version"]) for p in publications["publications"]}
+    claimed.update((i["result_id"], i["version"]) for i in load_intents(root)["intents"])
+    bibliography = {entry.key for entry in parse(read_file(root, "docs/references.bib").decode())}
+    selected: dict[str, set[str]] = {}
+    for record in catalogue["results"]:
+        rev = record["revisions"][-1]
+        if (
+            record["lifecycle"] != "active"
+            or (record["id"], rev["version"]) in claimed
+            or readiness(rev, bibliography)
+        ):
+            continue
+        explicit = record.get("archival_publisher")
+        if explicit:
+            if explicit not in opted:
+                continue
+            if (
+                not author_account(rev, explicit)
+                and explicit not in policy["reviewers"]["doi_publication"]
+            ):
+                raise ValueError(
+                    "The selected archival publisher has no scholarly publication authority"
+                )
+            publisher = explicit
+        else:
+            accounts = {a.get("github") for a in rev["authors"]} & opted
+            if len(accounts) != 1:
+                continue  # Ambiguous publishers require an explicit metadata choice.
+            publisher = str(accounts.pop())
+        selected.setdefault(publisher, set()).add(record["id"])
+    return selected
+
+
+def auto_stage(root: Path, output: Path, client: ZenodoClient) -> int:
+    """Prepare and upload authorized private drafts; final publication always awaits approval."""
+    if os.environ.get("ZENODO_AUTO_STAGE") != "true":
+        return 0
+    ids = staging_candidates(root).get(client.publisher or "", set())
+    if not ids:
+        return 0
+    catalogue, reviews, policy, publications = (
+        load(root, n) for n in ("catalogue", "reviews", "policy", "publications")
+    )
+    validate(root, catalogue, reviews, policy, publications)
+    date = dt.datetime.now(dt.UTC).date().isoformat()
+    run = os.environ.get("GITHUB_RUN_NUMBER", "0")
+    if not run.isdecimal():
+        raise ValueError("The research preparation run number must be numeric")
+    prepare_release(
+        root,
+        output,
+        catalogue,
+        reviews,
+        policy,
+        publications=publications,
+        version=f"results-v0.{date.replace('-', '')}.{run}",
+        date=date,
+        ids=ids,
+    )
+    for identifier in sorted(ids):
+        stage_release(root, output, identifier, client)
+    return len(ids)
+
+
 def publication_plan(root: Path) -> Json:
     """Select authenticated personal publishers without loading any Zenodo credential."""
+    reconcile_publications(root)
     catalogue, reviews, policy, publications = (
         load(root, name) for name in ("catalogue", "reviews", "policy", "publications")
     )
     validate(root, catalogue, reviews, policy, publications)
     retry(lambda: verify_remote_reviews(root, catalogue, reviews, publications))
     published = {p.get("intent_sha256") for p in publications["publications"]}
-    publishers = set()
+    publishers = set(staging_candidates(root))
     for intent in load_intents(root)["intents"]:
         record = next(r for r in catalogue["results"] if r["id"] == intent["result_id"])
         if digest(intent) in published or record["lifecycle"] == "withdrawn":
@@ -70,9 +208,13 @@ def retry(operation: Callable[[], T], attempts: int = 3) -> T:
         try:
             return operation()
         except (OSError, ValueError) as error:
-            transient = isinstance(error, OSError) or bool(
-                re.search(r"HTTP (429|500|502|503|504)\b", str(error))
-            )
+            transient = (
+                isinstance(error, OSError)
+                and (
+                    not isinstance(error, urllib.error.HTTPError)
+                    or error.code in {429, 500, 502, 503, 504}
+                )
+            ) or bool(re.search(r"HTTP (429|500|502|503|504)\b", str(error)))
             if not transient or attempt + 1 == attempts:
                 raise
             time.sleep(2**attempt)
@@ -184,6 +326,7 @@ def reconcile(
     publish: bool = True,
 ) -> Json:
     """Resume approved deposits, verify bytes and generate citations without duplicates."""
+    reconcile_publications(root)
     catalogue, reviews, policy, publications = (
         load(root, name) for name in ("catalogue", "reviews", "policy", "publications")
     )
@@ -264,6 +407,7 @@ def main() -> None:
     """Run trusted repository code with credentials supplied through environment secrets."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--comment-id", type=int)
+    parser.add_argument("--stage-directory", type=Path)
     parser.add_argument("--discover-approvals", action="store_true")
     parser.add_argument("--output", type=Path)
     parser.add_argument(
@@ -275,7 +419,14 @@ def main() -> None:
     )
     args = parser.parse_args()
     if args.comment_id:
-        ingest_approval(ROOT, args.comment_id)
+        try:
+            ingest_approval(ROOT, args.comment_id)
+        except ValueError as error:
+            if os.environ.get(
+                "RESULT_REGISTRY_LEDGER_PENDING"
+            ) != "true" or "does not approve any committed publication intent" not in str(error):
+                raise
+            print("Approval will be re-evaluated after its staged intent is synchronized.")
     if args.discover_approvals:
         retry(lambda: discover_approvals(ROOT))
     if not args.output:
@@ -284,6 +435,8 @@ def main() -> None:
         write_json(args.output, publication_plan(ROOT))
         return
     client = None if args.verify_only else personal_client()
+    if args.stage_directory and client is not None:
+        auto_stage(ROOT, args.stage_directory, client)
     reconcile(
         ROOT,
         client=client,

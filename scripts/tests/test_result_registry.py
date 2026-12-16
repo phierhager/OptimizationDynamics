@@ -938,6 +938,7 @@ def prepared_attested_release(
         date="2000-01-01",
     )
     monkeypatch.setattr(zenodo_api, "verify_remote_reviews", lambda *args: [])
+    monkeypatch.setattr(pipeline, "reconcile_publications", lambda *args: 0)
     return release, record, rev, reviews, policy, FakeZenodo()
 
 

@@ -19,7 +19,7 @@ from urllib.parse import quote, unquote, urlencode, urlsplit
 from markdown_it import MarkdownIt
 
 from bibtex import Entry, parse
-from build_api import API_OUTPUT
+from build_api import API_OUTPUT, inputs_fingerprint
 from check_citations import (
     Classification,
     Export,
@@ -31,7 +31,7 @@ from check_citations import (
 )
 from check_imports import CORE, scan_imports
 from lean_headers import LEAN_HEADER
-from public_snapshot import RECEIPT, digest, verify_receipt
+from public_snapshot import RECEIPT, digest, verified_current, verify_receipt
 from result_publication import render_catalogue
 from result_registry import load as load_registry
 from result_registry import validate as validate_registry
@@ -46,7 +46,7 @@ NAV = (
     ("sources.html", "Papers & sources"),
     ("documentation.html", "Documentation"),
     ("citation.html", "Citation"),
-    ("people.html", "People"),
+    ("people.html", "Contributors"),
 )
 TOPIC_GROUPS = {
     "core-theory": "Core theory",
@@ -452,20 +452,26 @@ def render_people(
     contributor_list = (
         f'<ul class="areas">{"".join(contributor_cards)}</ul>' if contributor_cards else ""
     )
+    role_sections = ""
+    if maintainer_cards:
+        role_sections += (
+            '<section aria-labelledby="maintainer-heading">'
+            '<h2 id="maintainer-heading">Project Maintainer</h2>'
+            f"{maintainer_cards}</section>"
+        )
+    if collaborator_cards:
+        role_sections += (
+            '<section aria-labelledby="research-collaborators">'
+            '<h2 id="research-collaborators">Research collaborators</h2>'
+            f'<ul class="areas collaborators">{collaborator_cards}</ul></section>'
+        )
     return f"""
-        <h1>People</h1><p class="intro">{escape(introduction.strip())}</p>
+        <h1>Contributors</h1><p class="intro">{escape(introduction.strip())}</p>
         <p>The corresponding papers, declarations, and citations record authorship of individual
         mathematical results.
         {href("results.html", "Formalized results")} ·
         {href("sources.html", "Papers and sources")}</p>
-        <section aria-labelledby="maintainer-heading">
-          <h2 id="maintainer-heading">Project Maintainer</h2>
-          {maintainer_cards}
-        </section>
-        <section aria-labelledby="research-collaborators">
-          <h2 id="research-collaborators">Research collaborators</h2>
-          <ul class="areas collaborators">{collaborator_cards}</ul>
-        </section>
+        {role_sections}
         <section aria-labelledby="contribute">
           <h2 id="contribute">Contributors</h2>
           <p>{escape(contributors_intro.strip())}</p>
@@ -476,12 +482,13 @@ def render_people(
         </section>"""
 
 
-def build(root: Path, output: Path, *, preview: bool) -> None:
+def build(root: Path, output: Path, *, preview: bool, current: bool = False) -> None:
     """Assemble local HTML and verified API links from a single candidate."""
     config = tomllib.loads((root / "docs/project.toml").read_text(encoding="utf-8"))
     project = config["project"]
     version, repository = project["version"], project["repository"]
-    if not preview and verify_receipt(root) != (version, repository):
+    revision = verified_current(root) if current else None
+    if not preview and not current and verify_receipt(root) != (version, repository):
         raise ValueError("Site version and repository must match the reviewed release")
     repo_pattern, version_pattern = r"[\w.-]+/[\w.-]+", r"\d+\.\d+\.\d+"
     if not re.fullmatch(repo_pattern, repository) or not re.fullmatch(version_pattern, version):
@@ -489,7 +496,13 @@ def build(root: Path, output: Path, *, preview: bool) -> None:
     api_build = root / API_OUTPUT
     api_dir = api_build / "doc"
     stamp = json.loads((api_build / "release-build.json").read_text(encoding="utf-8"))
-    if not preview and stamp["receipt_sha256"] != digest((root / RECEIPT).read_bytes()):
+    if current and stamp.get("inputs_sha256") != inputs_fingerprint(root):
+        raise ValueError("The API reference differs from the verified mathematical source inputs")
+    if (
+        not preview
+        and not current
+        and stamp["receipt_sha256"] != digest((root / RECEIPT).read_bytes())
+    ):
         raise ValueError("The API reference was not built from this approved release")
     modules = set(scan_imports(root))
     api = api_declarations(api_dir, modules)
@@ -542,9 +555,15 @@ def build(root: Path, output: Path, *, preview: bool) -> None:
         config.get("contributors", []),
     )
     github = f"https://github.com/{repository}"
-    source_revision = "main" if preview else f"v{version}"
+    source_revision = revision or ("main" if preview else f"v{version}")
     status = f"v{version} release candidate" if preview else f"v{version}"
-    release = escape(status) if preview else href(f"{github}/releases/tag/v{version}", status)
+    release = (
+        href(f"{github}/tree/{revision}", "Verified development snapshot")
+        if current
+        else escape(status)
+        if preview
+        else href(f"{github}/releases/tag/v{version}", status)
+    )
     doi_html = ""
     if doi := project.get("doi"):
         if not re.fullmatch(r"10\.\d{4,9}/\S+", doi):
@@ -559,10 +578,11 @@ def build(root: Path, output: Path, *, preview: bool) -> None:
             <pre><code>require OptimizationDynamics from "../OptimizationDynamics"</code></pre>"""
     else:
         installation = f"""
-            <p>Add the release to your Lake configuration. Run <code>lake update</code> and
+            <p>Add this verified version to your Lake configuration.
+            Run <code>lake update</code> and
             <code>lake exe cache get</code>.</p>
             <pre><code>require OptimizationDynamics from git
-  "{escape(github)}.git" @ "v{escape(version)}"</code></pre>"""
+  "{escape(github)}.git" @ "{escape(source_revision)}"</code></pre>"""
     theory_link = href("theory.html", "Follow theorem chains")
     values = {
         "index.html": (
@@ -615,7 +635,7 @@ def build(root: Path, output: Path, *, preview: bool) -> None:
             {href("registry/index.html", "Independent theorem citations")} ·
             {href("sources.html", "Mathematical sources")}</p>""",
         ),
-        "people.html": ("People", people_page),
+        "people.html": ("Contributors", people_page),
     }
     guide_links = {
         "CONTRIBUTING.md": "contributing.html",
@@ -694,10 +714,48 @@ def build(root: Path, output: Path, *, preview: bool) -> None:
         for path, (title, body) in values.items():
             content = page(project["title"], project["description"], path, title, body)
             (staged / path).write_text(content, encoding="utf-8")
+        for registry_page in (staged / "registry").rglob("*.html"):
+            parent = registry_page.parent.relative_to(staged).as_posix()
+            home = posixpath.relpath("index.html", parent)
+            document = registry_page.read_text(encoding="utf-8")
+            registry_page.write_text(
+                document.replace(
+                    "</header>", href(home, "Academic documentation") + "</header>", 1
+                ),
+                encoding="utf-8",
+            )
         registry_pages = {
             path.relative_to(staged).as_posix() for path in (staged / "registry").rglob("*.html")
         }
         verify_project_links(staged, set(values) | registry_pages)
+        status_file = root / ".lake/build/publication-status.json"
+        if status_file.exists():
+            shutil.copyfile(status_file, staged / "registry/publication-status.json")
+        files = {
+            p.relative_to(staged).as_posix(): digest(p.read_bytes())
+            for p in staged.rglob("*")
+            if p.is_file()
+        }
+        checks = set(values) | {"registry/index.html", "registry/catalogue.json", "CITATION.cff"}
+        checks.update(name for name in files if name.endswith((".css", ".js")))
+        if "api/index.html" in files:
+            checks.add("api/index.html")
+        for publication in publications["publications"]:
+            prefix = f"registry/{publication['result_id']}/v{publication['version']}."
+            checks.update(name for name in files if name.startswith(prefix))
+        (staged / "site-manifest.json").write_text(
+            json.dumps(
+                {
+                    "schema_version": 1,
+                    "source_commit": revision or stamp.get("source_commit"),
+                    "files": files,
+                    "checks": sorted(checks),
+                },
+                ensure_ascii=False,
+                sort_keys=True,
+            ),
+            encoding="utf-8",
+        )
         staged.rename(output)
     print(f"Built {len(values)} project pages and the API reference at {output}.")
 
@@ -709,9 +767,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--private-preview", action="store_true", help="build a local draft for review"
     )
+    parser.add_argument("--verified-current", action="store_true")
     args = parser.parse_args(argv)
     try:
-        build(ROOT, args.output.resolve(), preview=args.private_preview)
+        if args.private_preview and args.verified_current:
+            raise ValueError("Choose private preview or verified current mode")
+        build(
+            ROOT, args.output.resolve(), preview=args.private_preview, current=args.verified_current
+        )
     except (OSError, ValueError, TypeError, KeyError) as error:
         print(f"Site: {error}", file=sys.stderr)
         return 1

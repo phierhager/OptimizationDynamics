@@ -376,6 +376,12 @@ def theorem_page(
         "This is a formalization date, not a claim of mathematical priority.</p>"
         "<h2>Attribution</h2>"
         + (f"<ul>{authors}</ul>" if authors else "<p>Theorem authorship has not been approved.</p>")
+        + (
+            "<p>External publication observed without a registry approval at import.</p>"
+            if publication
+            and publication.get("authorization_status") == "external_publication_observed"
+            else ""
+        )
         + "<h2>Novelty assessment</h2>"
         "<p>Confidence: <strong>"
         f"{escape(rev['novelty'].get('confidence', 'unassessed'))}</strong>. "

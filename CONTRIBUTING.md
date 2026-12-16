@@ -1,16 +1,9 @@
 # Contributing
 
-Philip Hierhager maintains Optimization Dynamics. The project grew in part from
-research collaborations with Jan-Sebastian Höhener and Martin Bichler on learning dynamics, games,
-markets, and related applications.
-
-- Philip Hierhager works on library maintenance, Lean development, optimization, variational
-  inequalities, and learning dynamics.
-- Jan-Sebastian Höhener collaborates on learning dynamics, game theory, and economic applications.
-- Martin Bichler collaborates on games, markets, auctions, pricing, and related economic applications.
-
-Credit for particular results belongs with their declarations and papers. Release notes and the
-public Git history record software contributions.
+Contribute reusable mathematics, formal proofs, documentation, tests, and research tooling.
+Record result-specific authorship, contributor roles, ORCIDs, and scholarly sources in the
+structured registry and citation metadata. Keep biographies, private discussions, and task
+histories outside contributor documentation.
 
 Read the [design notes](DESIGN.md) to decide where a development belongs. Look in mathlib first.
 State reusable results using the existing definitions, cite the source and locator, and add

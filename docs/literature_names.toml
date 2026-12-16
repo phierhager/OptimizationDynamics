@@ -968,6 +968,8 @@
 "ProbabilityTheory.Kernel.randomMap_invariant_wasserstein_mixing" = "Constructed invariant law and mixing of original contractive random updates"
 
 "ProbabilityTheory.exists_measure_chain_coupling" = "Constructed countable joint probability preserving every original adjacent coupling and time marginal"
+"ProbabilityTheory.exists_wassersteinOne_limit_of_summable_couplings" = "Constructed actual limit law and original transport tail bounds from summable adjacent coupling costs"
+"ProbabilityTheory.WassersteinOneProbability.instCompleteSpace" = "Completeness of the original finite-first-moment Wasserstein-1 metric from constructed coupling limits"
 
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }

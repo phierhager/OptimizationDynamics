@@ -80,11 +80,14 @@ general canonical Borel-measure separation theorem and its statement remain
 unchanged; its native-probability wrapper has a separate namespace.
 
 [General probability/Polish optimal plans](POLISH_TRANSPORT.md) are constructed
-for extended nonnegative lower-semicontinuous costs. W1 completeness when the
-state space is complete, a characterization of W1 convergence by weak convergence and moment
+for extended nonnegative lower-semicontinuous costs. [Constructed transport limits
+and W1 completeness](WASSERSTEIN_ONE_COMPLETENESS.md) prove completeness of this
+actual metric on complete second-countable Borel metric states, deriving the
+limit probability and its finite moment from original adjacent couplings.
+A characterization of W1 convergence by weak convergence and moment
 control and general Wp geometry remain unproved. [Extended W2 geometry and
 the actual second-moment metric](WASSERSTEIN_TWO.md) are proved. No complete-space instance
-is assumed for this metric domain. [Banach W2 displacement geodesics and convex potential inequalities](DISPLACEMENT_GEODESICS.md)
+is assumed for the W2 metric domain. [Banach W2 displacement geodesics and convex potential inequalities](DISPLACEMENT_GEODESICS.md)
 are constructed. General measure optimization, general geodesic states,
 entropy/interaction displacement convexity, JKO minimizer existence and PDE limits remain in the
 [P2 dependency plan](P2_FORMALIZATION.md). Roadmap entry 23.01 stays Partial.

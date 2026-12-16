@@ -18,8 +18,9 @@ The record stores a native probability measure and its finite first moment about
 a basepoint. The existing transport cost supplies a genuine metric: triangle and
 separation have been proved from couplings. Basepoint changes construct isometric
 equivalences, and actual Dirac probabilities embed the original space isometrically.
-The native probability projection is weakly continuous. Completeness and the
-converse weak-plus-moment convergence criterion remain separate developments.
+The native probability projection is weakly continuous. `OneComplete` proves
+completeness under state completeness; the converse weak-plus-moment convergence
+criterion remains separate.
 -/
 
 @[expose] public section

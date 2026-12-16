@@ -355,6 +355,7 @@ public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.CountableG
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Geodesic
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Gluing
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.One
+public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.OneComplete
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Real
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Separation
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Two

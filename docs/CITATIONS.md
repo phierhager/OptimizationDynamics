@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 683 literature results, 2 original results, 378 folklore facts.
+Summary: 683 literature results, 2 original results, 380 folklore facts.
 
 ## Results from the literature
 
@@ -1056,6 +1056,7 @@ Summary: 683 literature results, 2 original results, 378 folklore facts.
 | `ProbabilityTheory.WassersteinOneProbability.continuous_toProbabilityMeasure` | The native probability projection is continuous for the topology of weak convergence, by the quantitative Lipschitz expectation bound and native Portmanteau. |
 | `ProbabilityTheory.WassersteinOneProbability.dist_eq` | The constructed real metric is exactly the original real W1 cost on its finite domain. |
 | `ProbabilityTheory.WassersteinOneProbability.firstMoment_lt_top_iff` | Finiteness of a probability first moment is independent of its basepoint. |
+| `ProbabilityTheory.WassersteinOneProbability.instCompleteSpace` | The actual original W1 metric on finite-first-moment probabilities is complete when the underlying second-countable Borel metric space is complete. A limit probability and its finite moment are constructed from original optimal couplings. |
 | `ProbabilityTheory.WassersteinOneProbability.isometry_dirac` | Actual Dirac probabilities embed the original metric space isometrically into W1. |
 | `ProbabilityTheory.WassersteinTwoProbability.anchoredInterpolation_dist_sq_le` | The actual glued interpolation obeys anchored convexity of the original W2 squared metric, including its endpoint separation defect. The proof integrates the existing Hilbert inequality and derives all finite-integral requirements. |
 | `ProbabilityTheory.WassersteinTwoProbability.continuous_toProbabilityMeasure` | The native probability projection is weakly continuous through the proved W1 projection. |
@@ -1071,6 +1072,7 @@ Summary: 683 literature results, 2 original results, 378 folklore facts.
 | `ProbabilityTheory.exists_measure_chain_coupling` | All original adjacent probability couplings on a fixed standard Borel state space have a common countable joint law. Original one-coordinate marginals, all adjacent pair marginals and the joint probability are retained. The conditional kernels and trajectory law are constructed from the input measures. |
 | `ProbabilityTheory.exists_optimal_wassersteinOneCoupling` | The existing extended W1 coupling infimum is attained on complete second-countable Borel metric spaces, including infinite first moments and values. |
 | `ProbabilityTheory.exists_optimal_wassersteinTwoCoupling` | The existing quadratic coupling infimum is attained on complete second-countable Borel metric spaces, including infinite second moments and values. |
+| `ProbabilityTheory.exists_wassersteinOne_limit_of_summable_couplings` | Actual law limit and native weak convergence from summable original adjacent coupling costs. No limit measure, path, first moment or weak limit is assumed. |
 | `ProbabilityTheory.exists_wasserstein_barycenter_of_compact` | Actual barycenter existence on compact metric states, with finite original objective and optimality over every original second-moment measure. Original input moments, the output probability, and its moment are all derived. |
 | `ProbabilityTheory.exists_wasserstein_metric_barycenter_of_compact` | The selected original-cost minimizer is a genuine barycenter in the actual W2 metric. |
 | `ProbabilityTheory.isCompact_probabilityCouplings` | Fixed-marginal probabilities on complete second-countable Borel metric spaces form a weakly compact set. Native marginal tightness, product tightness and Prokhorov give compactness; no compact state domain is assumed. |

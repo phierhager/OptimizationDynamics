@@ -221,3 +221,37 @@ info: @ProbabilityTheory.exists_measure_chain_coupling : ∀ {X : Type u_1} [ins
 -/
 #guard_msgs (whitespace := lax) in
 #check @ProbabilityTheory.exists_measure_chain_coupling
+
+/--
+info: @ProbabilityTheory.exists_wassersteinOne_limit_of_summable_couplings : ∀ {X : Type u_1} [inst : MetricSpace X]
+  [CompleteSpace X] [inst_2 : MeasurableSpace X] [inst_3 : BorelSpace X] [SecondCountableTopology X]
+  (μ : ℕ → MeasureTheory.Measure X) (π : ℕ → MeasureTheory.Measure (X × X))
+  [inst_5 : ∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (μ n)],
+  (∀ (n : ℕ), ProbabilityTheory.IsCoupling (π n) (μ n) (μ (n + 1))) →
+    ∑' (n : ℕ), ∫⁻ (p : X × X), edist p.1 p.2 ∂π n < ⊤ →
+      ∃ ν,
+        (∀ (n : ℕ),
+            ProbabilityTheory.wassersteinOneEDist (μ n) ↑ν ≤ ∑' (m : ℕ), ∫⁻ (p : X × X), edist p.1 p.2 ∂π (n + m)) ∧
+          Filter.Tendsto (fun n ↦ ProbabilityTheory.wassersteinOneEDist (μ n) ↑ν) Filter.atTop (nhds 0) ∧
+            Filter.Tendsto (fun n ↦ (μ n).toProbabilityMeasure) Filter.atTop (nhds ν)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.exists_wassersteinOne_limit_of_summable_couplings
+
+/--
+info: @ProbabilityTheory.IsCoupling.firstMoment_lt_top_right : ∀ {X : Type u_1} [inst : MetricSpace X]
+  [inst_1 : MeasurableSpace X] [BorelSpace X] [SecondCountableTopology X] {π : MeasureTheory.Measure (X × X)}
+  {μ ν : MeasureTheory.Measure X},
+  ProbabilityTheory.IsCoupling π μ ν →
+    ∀ (o : X), ∫⁻ (p : X × X), edist p.1 p.2 ∂π < ⊤ → ∫⁻ (x : X), edist x o ∂μ < ⊤ → ∫⁻ (x : X), edist x o ∂ν < ⊤
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.IsCoupling.firstMoment_lt_top_right
+
+/--
+info: @ProbabilityTheory.WassersteinOneProbability.instCompleteSpace : ∀ {X : Type u_1} [inst : MetricSpace X]
+  [inst_1 : CompleteSpace X] [inst_2 : MeasurableSpace X] [inst_3 : BorelSpace X] [inst_4 : SecondCountableTopology X]
+  (o : X), CompleteSpace (ProbabilityTheory.WassersteinOneProbability o)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinOneProbability.instCompleteSpace

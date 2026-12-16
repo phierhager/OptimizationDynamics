@@ -1199,3 +1199,8 @@ ProbabilityTheory.Kernel.randomMap_invariant_wasserstein_mixing
 # Actual countable gluing of all original adjacent probability couplings
 ProbabilityTheory.exists_probability_chain_coupling
 ProbabilityTheory.exists_measure_chain_coupling
+
+# Actual transport limits and completeness of the original W1 metric
+ProbabilityTheory.exists_wassersteinOne_limit_of_summable_couplings
+ProbabilityTheory.IsCoupling.firstMoment_lt_top_right
+ProbabilityTheory.WassersteinOneProbability.instCompleteSpace

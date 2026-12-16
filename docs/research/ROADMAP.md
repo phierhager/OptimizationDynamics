@@ -1,6 +1,6 @@
 # Optimization frontier research roadmap
 
-Updated 16 December 2026, cycle 14. Goal remains active. Research branch
+Updated 16 December 2026, cycle 15. Goal remains active. Research branch
 `codex/resource-frontier` is based on `af0bc3856c05606cb076cdc7c18a76c3d499ef2d`
 in `/workspace/OptimizationDynamics-frontier`. This is a sequence of research
 checkpoints, not completion of M1–M7.
@@ -11,9 +11,9 @@ checkpoints, not completion of M1–M7.
 | --- | --- | --- |
 | M1 — Understand | Selected OpenAI ATG/Euclidean-geometry interfaces and proofs read; source bytes pinned. Cumulative paired entropy, isotonic regression, FPL and interval-sampling ingredients identified | Ulam/Scholze primary texts unread; ACU/OpenAI external formal archives not replayed; broader spectral/continuous-dimension/Gaussian-filtration reconstruction incomplete |
 | M2 — Connect | Collinear rank-one ATG gives a cumulative-entropy prox; fixed dynamics give exact robust precision budgets. Uniform smoothing has a separate classical Gini/CRPS conjugate | No reduction from a general optimizer to an arithmetic placed-tensor transformation; no justified absolute-shtuka optimization transport |
-| M3 — Discover | Candidate precision/certificate separations, finite-law and causal-pair lower bounds, finite-error expert tracking, parity limits and an exact three-round recurrence for the geometric law's worst-case value | External priority unresolved. The fixed-law value is not the exact minimax value. Minimax integration/limits, general expert paths, conditional histories and the full resource frontier are not fully Lean formalized |
-| M4 — Construct | Certified precision allocators/codecs, implicit exact learners, graph-based near-minimax PEP intervals and a compact symbolic interval constructor avoiding the graph | Published sampler/application baselines and broader algorithm families remain needed. The compact checker reuses fixed verified theorems; setup and expansion costs are separate resources |
-| M5 — Verify | The periodic lower bound is Lean checked for all real scalars and positive rates. The closed finite-geometric upper now covers every public tree and its actual comparator, with explicit finite weights and an exact periodic embedding | Measure-level minimax/limits, general geometric attainment, expert graph descent/count, spectral/PAVA, general-grid smoothing and conditional histories remain written mathematics; Python programs are not fully formalized |
+| M3 — Discover | Candidate precision/certificate separations, finite-law and causal-pair lower bounds, finite-error expert tracking, parity limits, an exact geometric-law recurrence and a minimum dyadic-precision rule | External priority unresolved. The fixed-law value is not the exact minimax value. Minimax integration/limits, general expert paths, conditional histories and the full resource frontier are not fully Lean formalized |
+| M4 — Construct | Certified precision allocators/codecs, implicit exact learners, graph-based near-minimax PEP intervals, a compact symbolic constructor and minimum-grid ordinary output without exact expansion | Published sampler/application baselines and broader algorithm families remain needed. The compact checker reuses fixed verified theorems; setup and expansion costs are separate resources |
+| M5 — Verify | The periodic lower bound is Lean checked for all real scalars and positive rates. The closed finite-geometric upper covers every public tree and its actual comparator. Generic dyadic containment, minimum precision and sparse clearing are Lean checked | Specialized dyadic selection, measure-level minimax/limits, general geometric attainment, expert graph descent/count, spectral/PAVA, general-grid smoothing and conditional histories remain written mathematics; Python programs are not fully formalized |
 | M6 — Validate | Exact minimax points reach 32; graph intervals 64; symbolic certificates 10^100. All 18 new matched jobs certify identical intervals. At T=32 reused-theory queries take 0.058781 versus 1.191831 seconds, with lower sampled worker memory and proof bytes | Cached build/kernel setup adds 30.269070 seconds and replay peaks reach 3.78 GB. First-use time and cold total memory worsen. Prior LP comparisons have stronger exact outputs. No general SOTA, industrial, energy or statistically robust hardware claim |
 | M7 — Unify | Candidate announced-block scalar frontier has order sqrt(T)+T/M+(T-m); separate computation, bit, proof-size and native-memory ledgers | No unified five-resource Pareto frontier, no unrestricted oracle lower bound, no general tensor-to-optimization theorem |
 
@@ -68,6 +68,18 @@ checkpoints, not completion of M1–M7.
   remain written proofs. Eighteen matched jobs show faster/smaller queries
   when fixed theory is reused, while first-use setup and cold memory cost
   more. Both ledgers are in [cycle 14 validation](VALIDATION_CYCLE14.md).
+- **Cycle 15:** a complete [minimum-precision proof](dyadic_pep.md) separates
+  ordinary approximate endpoints from exact-rational expansion. Every feasible
+  width 2^-k request needs k or k+1 fractional grid bits, with explicit parity
+  and terminal exceptions. Generic enclosure/minimality and sparse clearing
+  are Lean checked; the specialized selection program is independently audited.
+  All 992 certificates through 10^1000 and 24 matched resource jobs pass.
+  At T=10^9,k=64 direct rounding takes 0.073432 versus 1.929427 seconds and
+  sampled RSS falls from 235.4 to 13.2 MB. It loses at the two smaller horizons;
+  both methods exclude reused theorem setup. This advances one stated output
+  contract rather than the unknown exact minimax value or unrestricted PEP.
+  Renewed primary-source requests and connected-file searches retrieved no
+  new primary paper, so the novelty audit remains open.
 - **Finite expert sets:** a law-blind comparison-learning controller makes
   at most binom(n,2)+first-error mistakes against any fixed real offset
   vector. The resulting minimax gap is O(n^2), independent of T. This has
@@ -93,7 +105,7 @@ promote conjectures or settle priority.
 | Priority | Investigation | Success or rejection criterion |
 | --- | --- | --- |
 | 1 | Audit novelty against primary adaptive-FPL, limited-randomness, precision-allocation and interval-sampling literature | Locate precise matching statements; reclassify known results and retain exact locators. Metadata and code searches alone do not establish priority |
-| 2 | Strengthen the causal PEP and comparison learning | Extend the now-verified finite-geometric upper to measure-level minimax/limits and formal general attainment. Assess compact certificates with explicit setup/amortization and representation contracts. Keep latent and observable entropy distinct. Exact minimax values still need richer policies/laws. Improve expert n-dependence and graph descent/count; add support, expected-bit and memory constraints |
+| 2 | Strengthen the causal PEP and comparison learning | Extend the now-verified finite-geometric upper to measure-level minimax/limits and formal general attainment. Compare minimum-grid certificates with other sparse arithmetic and richer optimization certificates. Keep latent and observable entropy distinct. Exact minimax values still need richer policies/laws. Improve expert n-dependence and graph descent/count; add support, expected-bit and memory constraints |
 | 3 | Broaden accuracy–resource comparisons | Sweep rates, support caps, confidence contracts, independent workloads and real application data against established learners and published Han–Hoshi, librvg and randomness-recycling implementations. Charge setup, numerical and verification work; retain worse cases |
 | 4 | Exploit arithmetic only where it preserves the chosen policy/guarantee | Test effective binary uniform caps, exact implicit logistic CDF counts, and posterior/randomness recycling. Distinguish fewer requested bits from less arithmetic, memory and complete-job time |
 | 5 | Quantify confidence/feedback frontiers and more general refresh policies | Compare the classical entropy baseline, probe attack and structural reuse bound. Secret/adaptive refresh, rate changes and retained-source rescaling require separate analysis; abandon overbroad reuse claims |

@@ -53,6 +53,12 @@ python3 -S research/ordered_prox/geometric_response.py
 python3 -S research/ordered_prox/verify_geometric_response.py research/ordered_prox/results/geometric_response.json
 python3 research/ordered_prox/benchmark_geometric_pep.py
 python3 -S research/ordered_prox/verify_geometric_resources.py research/ordered_prox/results/geometric_pep_resources.json
+python3 -S research/ordered_prox/dyadic_pep.py
+python3 -S research/ordered_prox/verify_dyadic_pep.py research/ordered_prox/results/dyadic_pep.json
+python3 research/ordered_prox/benchmark_dyadic_pep.py
+python3 -S research/ordered_prox/verify_dyadic_resources.py research/ordered_prox/results/dyadic_pep_resources.json
+lake build --wfail OptimizationDynamics.Complexity.Precision.DyadicBracket
+lake build --wfail OptimizationDynamicsTest.DyadicPEP
 lake build --wfail OptimizationDynamics.Dynamics.OnlineLearning.GeometricScalar
 lake build --wfail OptimizationDynamics.Dynamics.OnlineLearning.GeometricBellman
 lake build --wfail OptimizationDynamics.Convergence.OnlineLearning.GeometricPerturbation
@@ -297,3 +303,16 @@ Sampled setup memory belongs to the live checker child, located through PPid
 relations. A small certificate alone does not establish a cold end-to-end
 resource improvement. See [the proof and representation contract](../../docs/research/geometric_pep.md)
 and [validation](../../docs/research/VALIDATION_CYCLE14.md).
+
+dyadic_pep.py returns ordinary dyadic endpoints at the minimum common grid
+precision enclosing both analytic bounds. A complete written residue/parity
+proof selects k or k+1 fractional bits for width 2^-k. Generic containment,
+minimum-grid and sparse-comparison lemmas are Lean checked; the specialized
+selection program is independently audited. All 992 saved certificates through
+10^1000 pass, including the three exceptional zero-bit horizons.
+benchmark_dyadic_pep.py compares byte-identical ordinary outputs with full
+exact expansion followed by rounding. At one billion rounds and k=64, the
+median complete query takes 0.073432 versus 1.929427 seconds and sampled
+VmHWM is 13.2 versus 235.4 MB. Direct rounding loses at the two smaller measured
+horizons; both methods reuse theorem setup, and neither computes the exact
+minimax value. See [the precision theorem and contract](../../docs/research/dyadic_pep.md).

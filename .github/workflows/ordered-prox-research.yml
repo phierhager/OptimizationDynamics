@@ -46,6 +46,8 @@ jobs:
           python research/ordered_prox/verify_geometric_pep.py research/ordered_prox/results/geometric_pep.json
           python research/ordered_prox/verify_geometric_response.py research/ordered_prox/results/geometric_response.json
           python research/ordered_prox/verify_geometric_resources.py research/ordered_prox/results/geometric_pep_resources.json
+          python research/ordered_prox/verify_dyadic_pep.py research/ordered_prox/results/dyadic_pep.json
+          python research/ordered_prox/verify_dyadic_resources.py research/ordered_prox/results/dyadic_pep_resources.json
       - run: pip install -r research/ordered_prox/requirements-mpfr.txt
       - name: Check geometry, sampling, causal games, and resource certificates
         run: python -m unittest discover -s research/ordered_prox -p 'test_*.py' -v

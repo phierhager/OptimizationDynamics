@@ -1,0 +1,1799 @@
+{
+  "date": "2026-12-16",
+  "base_research_commit": "069ff9c",
+  "scope": "matched approximate ordinary outputs; exact minimax remains unknown",
+  "setup_scope": "fixed theorem reused by both; build/replay/installation excluded",
+  "hardware": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
+  },
+  "implementation_sha256": {
+    "dyadic_pep.py": "4b53afafadc93db606d81382aaa4e8db81ddb2c14420e5936bfc1915affa1a65",
+    "verify_dyadic_pep.py": "b290593517180f15d2f0350fd285bf2a49d66f9c450ccd963ee13bced336f157",
+    "benchmark_dyadic_pep.py": "cab6cac3b52c9bb7dfc9e3a1d18c99607e65c654e4a15494f4c713511ab52ad4",
+    "geometric_pep.py": "48b4a7fc855277f21d2cf52890e3e0883e9b59bbd67e3b359b42377367dbd935",
+    "verify_geometric_pep.py": "0cd2733c4fb4fc5337fe1d1d33822a676feb63432005c006918d80d1429805a3"
+  },
+  "measurements": [
+    {
+      "horizon": "10003",
+      "accuracy_bits": 64,
+      "identical_proof_sha256": "8a11d6db4a0425fdc5f10eb973587d259773b4a0312a11ebc5e3a9be176cce91",
+      "configurations": {
+        "direct": {
+          "runs3": [
+            {
+              "wall_seconds": 0.08489430700137746,
+              "worker_output_bytes": 1910,
+              "worker": {
+                "case": {
+                  "protocol": "geometric-dyadic-enclosure-v1",
+                  "analytic_interval": {
+                    "protocol": "geometric-analytic-interval-v1",
+                    "horizon": "10003",
+                    "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+                    "learner_law": {
+                      "name": "bilateral-geometric-cap",
+                      "depth_cap": "10002"
+                    },
+                    "lower": {
+                      "numerator": "30005",
+                      "denominator": 6
+                    },
+                    "upper": {
+                      "center_numerator": "30005",
+                      "center_denominator": 6,
+                      "correction_numerator": 7,
+                      "correction_odd_denominator": 3,
+                      "correction_power_two": "3335"
+                    },
+                    "accuracy_bits": "64",
+                    "theorems": {
+                      "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+                      "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+                    },
+                    "resources": {
+                      "law_atoms_if_expanded": "20006",
+                      "upper_denominator_bits_if_expanded": "3336",
+                      "explicit_state_records": 0,
+                      "explicit_weight_records": 0,
+                      "integer_horizon_bits": 14,
+                      "integer_exponent_bits": 12
+                    }
+                  },
+                  "grid_precision_bits": 64,
+                  "lower_numerator": "92249092655275849373013",
+                  "upper_numerator": "92249092655275849373014",
+                  "denominator": "18446744073709551616"
+                },
+                "audit": {
+                  "horizon": "10003",
+                  "accuracy_bits": "64",
+                  "minimum_grid_precision_bits": 64,
+                  "guard_bits": 0,
+                  "ordinary_integer_bits": 219,
+                  "contains_both_analytic_bounds": true,
+                  "exact_minimax": false,
+                  "geometric_power_expanded": false,
+                  "universal_theorems_reused": true,
+                  "kernel_replayed_per_certificate": false
+                },
+                "proof_sha256": "8a11d6db4a0425fdc5f10eb973587d259773b4a0312a11ebc5e3a9be176cce91",
+                "proof_json_bytes": 1313,
+                "exact_upper_denominator_bits_materialized": 0,
+                "phases_seconds": {
+                  "dispatch": 2.0079969544894993e-06,
+                  "construction": 1.4792000001762062e-05,
+                  "independent_audit": 3.864700556732714e-05,
+                  "serialization_and_hash": 5.416499334387481e-05
+                },
+                "worker_seconds": 0.00010961199586745352,
+                "peak_process_rss_bytes": 13209600,
+                "resident_bytes": 13209600,
+                "memory_source": "/proc/self/status after proof serialization"
+              }
+            },
+            {
+              "wall_seconds": 0.0604319400008535,
+              "worker_output_bytes": 1907,
+              "worker": {
+                "case": {
+                  "protocol": "geometric-dyadic-enclosure-v1",
+                  "analytic_interval": {
+                    "protocol": "geometric-analytic-interval-v1",
+                    "horizon": "10003",
+                    "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+                    "learner_law": {
+                      "name": "bilateral-geometric-cap",
+                      "depth_cap": "10002"
+                    },
+                    "lower": {
+                      "numerator": "30005",
+                      "denominator": 6
+                    },
+                    "upper": {
+                      "center_numerator": "30005",
+                      "center_denominator": 6,
+                      "correction_numerator": 7,
+                      "correction_odd_denominator": 3,
+                      "correction_power_two": "3335"
+                    },
+                    "accuracy_bits": "64",
+                    "theorems": {
+                      "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+                      "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+                    },
+                    "resources": {
+                      "law_atoms_if_expanded": "20006",
+                      "upper_denominator_bits_if_expanded": "3336",
+                      "explicit_state_records": 0,
+                      "explicit_weight_records": 0,
+                      "integer_horizon_bits": 14,
+                      "integer_exponent_bits": 12
+                    }
+                  },
+                  "grid_precision_bits": 64,
+                  "lower_numerator": "92249092655275849373013",
+                  "upper_numerator": "92249092655275849373014",
+                  "denominator": "18446744073709551616"
+                },
+                "audit": {
+                  "horizon": "10003",
+                  "accuracy_bits": "64",
+                  "minimum_grid_precision_bits": 64,
+                  "guard_bits": 0,
+                  "ordinary_integer_bits": 219,
+                  "contains_both_analytic_bounds": true,
+                  "exact_minimax": false,
+                  "geometric_power_expanded": false,
+                  "universal_theorems_reused": true,
+                  "kernel_replayed_per_certificate": false
+                },
+                "proof_sha256": "8a11d6db4a0425fdc5f10eb973587d259773b4a0312a11ebc5e3a9be176cce91",
+                "proof_json_bytes": 1313,
+                "exact_upper_denominator_bits_materialized": 0,
+                "phases_seconds": {
+                  "dispatch": 2.134998794645071e-06,
+                  "construction": 5.415600026026368e-05,
+                  "independent_audit": 3.88490007026121e-05,
+                  "serialization_and_hash": 5.252499977359548e-05
+                },
+                "worker_seconds": 0.00014766499953111634,
+                "peak_process_rss_bytes": 13213696,
+                "resident_bytes": 13213696,
+                "memory_source": "/proc/self/status after proof serialization"
+              }
+            },
+            {
+              "wall_seconds": 0.06104191899794387,
+              "worker_output_bytes": 1908,
+              "worker": {
+                "case": {
+                  "protocol": "geometric-dyadic-enclosure-v1",
+                  "analytic_interval": {
+                    "protocol": "geometric-analytic-interval-v1",
+                    "horizon": "10003",
+                    "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+                    "learner_law": {
+                      "name": "bilateral-geometric-cap",
+                      "depth_cap": "10002"
+                    },
+                    "lower": {
+                      "numerator": "30005",
+                      "denominator": 6
+                    },
+                    "upper": {
+                      "center_numerator": "30005",
+                      "center_denominator": 6,
+                      "correction_numerator": 7,
+                      "correction_odd_denominator": 3,
+                      "correction_power_two": "3335"
+                    },
+                    "accuracy_bits": "64",
+                    "theorems": {
+                      "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+                      "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+                    },
+                    "resources": {
+                      "law_atoms_if_expanded": "20006",
+                      "upper_denominator_bits_if_expanded": "3336",
+                      "explicit_state_records": 0,
+                      "explicit_weight_records": 0,
+                      "integer_horizon_bits": 14,
+                      "integer_exponent_bits": 12
+                    }
+                  },
+                  "grid_precision_bits": 64,
+                  "lower_numerator": "92249092655275849373013",
+                  "upper_numerator": "92249092655275849373014",
+                  "denominator": "18446744073709551616"
+                },
+                "audit": {
+                  "horizon": "10003",
+                  "accuracy_bits": "64",
+                  "minimum_grid_precision_bits": 64,
+                  "guard_bits": 0,
+                  "ordinary_integer_bits": 219,
+                  "contains_both_analytic_bounds": true,
+                  "exact_minimax": false,
+                  "geometric_power_expanded": false,
+                  "universal_theorems_reused": true,
+                  "kernel_replayed_per_certificate": false
+                },
+                "proof_sha256": "8a11d6db4a0425fdc5f10eb973587d259773b4a0312a11ebc5e3a9be176cce91",
+                "proof_json_bytes": 1313,
+                "exact_upper_denominator_bits_materialized": 0,
+                "phases_seconds": {
+                  "dispatch": 2.14899773709476e-06,
+                  "construction": 1.4903002011124045e-05,
+                  "independent_audit": 3.94040034734644e-05,
+                  "serialization_and_hash": 5.3238996770232916e-05
+                },
+                "worker_seconds": 0.00010969499999191612,
+                "peak_process_rss_bytes": 13209600,
+                "resident_bytes": 13209600,
+                "memory_source": "/proc/self/status after proof serialization"
+              }
+            }
+          ],
+          "wall_seconds_median3": 0.06104191899794387,
+          "peak_rss_bytes_median3": 13209600
+        },
+        "expanded": {
+          "runs3": [
+            {
+              "wall_seconds": 0.053719796997029334,
+              "worker_output_bytes": 1911,
+              "worker": {
+                "case": {
+                  "protocol": "geometric-dyadic-enclosure-v1",
+                  "analytic_interval": {
+                    "protocol": "geometric-analytic-interval-v1",
+                    "horizon": "10003",
+                    "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+                    "learner_law": {
+                      "name": "bilateral-geometric-cap",
+                      "depth_cap": "10002"
+                    },
+                    "lower": {
+                      "numerator": "30005",
+                      "denominator": 6
+                    },
+                    "upper": {
+                      "center_numerator": "30005",
+                      "center_denominator": 6,
+                      "correction_numerator": 7,
+                      "correction_odd_denominator": 3,
+                      "correction_power_two": "3335"
+                    },
+                    "accuracy_bits": "64",
+                    "theorems": {
+                      "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+                      "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+                    },
+                    "resources": {
+                      "law_atoms_if_expanded": "20006",
+                      "upper_denominator_bits_if_expanded": "3336",
+                      "explicit_state_records": 0,
+                      "explicit_weight_records": 0,
+                      "integer_horizon_bits": 14,
+                      "integer_exponent_bits": 12
+                    }
+                  },
+                  "grid_precision_bits": 64,
+                  "lower_numerator": "92249092655275849373013",
+                  "upper_numerator": "92249092655275849373014",
+                  "denominator": "18446744073709551616"
+                },
+                "audit": {
+                  "horizon": "10003",
+                  "accuracy_bits": "64",
+                  "minimum_grid_precision_bits": 64,
+                  "guard_bits": 0,
+                  "ordinary_integer_bits": 219,
+                  "contains_both_analytic_bounds": true,
+                  "exact_minimax": false,
+                  "geometric_power_expanded": false,
+                  "universal_theorems_reused": true,
+                  "kernel_replayed_per_certificate": false
+                },
+                "proof_sha256": "8a11d6db4a0425fdc5f10eb973587d259773b4a0312a11ebc5e3a9be176cce91",
+                "proof_json_bytes": 1313,
+                "exact_upper_denominator_bits_materialized": 3336,
+                "phases_seconds": {
+                  "dispatch": 2.143002348020673e-06,
+                  "construction": 3.896500129485503e-05,
+                  "independent_audit": 3.836399991996586e-05,
+                  "serialization_and_hash": 5.566199979512021e-05
+                },
+                "worker_seconds": 0.00013513400335796177,
+                "peak_process_rss_bytes": 13209600,
+                "resident_bytes": 13209600,
+                "memory_source": "/proc/self/status after proof serialization"
+              }
+            },
+            {
+              "wall_seconds": 0.11040289800439496,
+              "worker_output_bytes": 1913,
+              "worker": {
+                "case": {
+                  "protocol": "geometric-dyadic-enclosure-v1",
+                  "analytic_interval": {
+                    "protocol": "geometric-analytic-interval-v1",
+                    "horizon": "10003",
+                    "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+                    "learner_law": {
+                      "name": "bilateral-geometric-cap",
+                      "depth_cap": "10002"
+                    },
+                    "lower": {
+                      "numerator": "30005",
+                      "denominator": 6
+                    },
+                    "upper": {
+                      "center_numerator": "30005",
+                      "center_denominator": 6,
+                      "correction_numerator": 7,
+                      "correction_odd_denominator": 3,
+                      "correction_power_two": "3335"
+                    },
+                    "accuracy_bits": "64",
+                    "theorems": {
+                      "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+                      "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+                    },
+                    "resources": {
+                      "law_atoms_if_expanded": "20006",
+                      "upper_denominator_bits_if_expanded": "3336",
+                      "explicit_state_records": 0,
+                      "explicit_weight_records": 0,
+                      "integer_horizon_bits": 14,
+                      "integer_exponent_bits": 12
+                    }
+                  },
+                  "grid_precision_bits": 64,
+                  "lower_numerator": "92249092655275849373013",
+                  "upper_numerator": "92249092655275849373014",
+                  "denominator": "18446744073709551616"
+                },
+                "audit": {
+                  "horizon": "10003",
+                  "accuracy_bits": "64",
+                  "minimum_grid_precision_bits": 64,
+                  "guard_bits": 0,
+                  "ordinary_integer_bits": 219,
+                  "contains_both_analytic_bounds": true,
+                  "exact_minimax": false,
+                  "geometric_power_expanded": false,
+                  "universal_theorems_reused": true,
+                  "kernel_replayed_per_certificate": false
+                },
+                "proof_sha256": "8a11d6db4a0425fdc5f10eb973587d259773b4a0312a11ebc5e3a9be176cce91",
+                "proof_json_bytes": 1313,
+                "exact_upper_denominator_bits_materialized": 3336,
+                "phases_seconds": {
+                  "dispatch": 2.2089952835813165e-06,
+                  "construction": 3.946000651922077e-05,
+                  "independent_audit": 3.9554994145873934e-05,
+                  "serialization_and_hash": 0.00031784800376044586
+                },
+                "worker_seconds": 0.0003990719997091219,
+                "peak_process_rss_bytes": 13213696,
+                "resident_bytes": 13213696,
+                "memory_source": "/proc/self/status after proof serialization"
+              }
+            },
+            {
+              "wall_seconds": 0.05273642300016945,
+              "worker_output_bytes": 1912,
+              "worker": {
+                "case": {
+                  "protocol": "geometric-dyadic-enclosure-v1",
+                  "analytic_interval": {
+                    "protocol": "geometric-analytic-interval-v1",
+                    "horizon": "10003",
+                    "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+                    "learner_law": {
+                      "name": "bilateral-geometric-cap",
+                      "depth_cap": "10002"
+                    },
+                    "lower": {
+                      "numerator": "30005",
+                      "denominator": 6
+                    },
+                    "upper": {
+                      "center_numerator": "30005",
+                      "center_denominator": 6,
+                      "correction_numerator": 7,
+                      "correction_odd_denominator": 3,
+                      "correction_power_two": "3335"
+                    },
+                    "accuracy_bits": "64",
+                    "theorems": {
+                      "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+                      "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+                    },
+                    "resources": {
+                      "law_atoms_if_expanded": "20006",
+                      "upper_denominator_bits_if_expanded": "3336",
+                      "explicit_state_records": 0,
+                      "explicit_weight_records": 0,
+                      "integer_horizon_bits": 14,
+                      "integer_exponent_bits": 12
+                    }
+                  },
+                  "grid_precision_bits": 64,
+                  "lower_numerator": "92249092655275849373013",
+                  "upper_numerator": "92249092655275849373014",
+                  "denominator": "18446744073709551616"
+                },
+                "audit": {
+                  "horizon": "10003",
+                  "accuracy_bits": "64",
+                  "minimum_grid_precision_bits": 64,
+                  "guard_bits": 0,
+                  "ordinary_integer_bits": 219,
+                  "contains_both_analytic_bounds": true,
+                  "exact_minimax": false,
+                  "geometric_power_expanded": false,
+                  "universal_theorems_reused": true,
+                  "kernel_replayed_per_certificate": false
+                },
+                "proof_sha256": "8a11d6db4a0425fdc5f10eb973587d259773b4a0312a11ebc5e3a9be176cce91",
+                "proof_json_bytes": 1313,
+                "exact_upper_denominator_bits_materialized": 3336,
+                "phases_seconds": {
+                  "dispatch": 2.0040024537593126e-06,
+                  "construction": 3.814899537246674e-05,
+                  "independent_audit": 3.813199873548001e-05,
+                  "serialization_and_hash": 5.318500188877806e-05
+                },
+                "worker_seconds": 0.00013146999845048413,
+                "peak_process_rss_bytes": 13213696,
+                "resident_bytes": 13213696,
+                "memory_source": "/proc/self/status after proof serialization"
+              }
+            }
+          ],
+          "wall_seconds_median3": 0.053719796997029334,
+          "peak_rss_bytes_median3": 13213696
+        }
+      }
+    },
+    {
+      "horizon": "1000003",
+      "accuracy_bits": 64,
+      "identical_proof_sha256": "2903be80287f7ddb2f5769f29012e70bfc55eb8f49b917b1e2dd8cc24c49845f",
+      "configurations": {
+        "direct": {
+          "runs3": [
+            {
+              "wall_seconds": 0.11457163600425702,
+              "worker_output_bytes": 1930,
+              "worker": {
+                "case": {
+                  "protocol": "geometric-dyadic-enclosure-v1",
+                  "analytic_interval": {
+                    "protocol": "geometric-analytic-interval-v1",
+                    "horizon": "1000003",
+                    "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+                    "learner_law": {
+                      "name": "bilateral-geometric-cap",
+                      "depth_cap": "1000002"
+                    },
+                    "lower": {
+                      "numerator": "3000005",
+                      "denominator": 6
+                    },
+                    "upper": {
+                      "center_numerator": "3000005",
+                      "center_denominator": 6,
+                      "correction_numerator": 7,
+                      "correction_odd_denominator": 3,
+                      "correction_power_two": "333335"
+                    },
+                    "accuracy_bits": "64",
+                    "theorems": {
+                      "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+                      "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+                    },
+                    "resources": {
+                      "law_atoms_if_expanded": "2000006",
+                      "upper_denominator_bits_if_expanded": "333336",
+                      "explicit_state_records": 0,
+                      "explicit_weight_records": 0,
+                      "integer_horizon_bits": 20,
+                      "integer_exponent_bits": 19
+                    }
+                  },
+                  "grid_precision_bits": 64,
+                  "lower_numerator": "9223387409141503899293013",
+                  "upper_numerator": "9223387409141503899293014",
+                  "denominator": "18446744073709551616"
+                },
+                "audit": {
+                  "horizon": "1000003",
+                  "accuracy_bits": "64",
+                  "minimum_grid_precision_bits": 64,
+                  "guard_bits": 0,
+                  "ordinary_integer_bits": 231,
+                  "contains_both_analytic_bounds": true,
+                  "exact_minimax": false,
+                  "geometric_power_expanded": false,
+                  "universal_theorems_reused": true,
+                  "kernel_replayed_per_certificate": false
+                },
+                "proof_sha256": "2903be80287f7ddb2f5769f29012e70bfc55eb8f49b917b1e2dd8cc24c49845f",
+                "proof_json_bytes": 1333,
+                "exact_upper_denominator_bits_materialized": 0,
+                "phases_seconds": {
+                  "dispatch": 2.291002601850778e-06,
+                  "construction": 1.4466997527051717e-05,
+                  "independent_audit": 3.8183003198355436e-05,
+                  "serialization_and_hash": 5.503799911821261e-05
+                },
+                "worker_seconds": 0.00010997900244547054,
+                "peak_process_rss_bytes": 13209600,
+                "resident_bytes": 13209600,
+                "memory_source": "/proc/self/status after proof serialization"
+              }
+            },
+            {
+              "wall_seconds": 0.15187349299958441,
+              "worker_output_bytes": 1928,
+              "worker": {
+                "case": {
+                  "protocol": "geometric-dyadic-enclosure-v1",
+                  "analytic_interval": {
+                    "protocol": "geometric-analytic-interval-v1",
+                    "horizon": "1000003",
+                    "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+                    "learner_law": {
+                      "name": "bilateral-geometric-cap",
+                      "depth_cap": "1000002"
+                    },
+                    "lower": {
+                      "numerator": "3000005",
+                      "denominator": 6
+                    },
+                    "upper": {
+                      "center_numerator": "3000005",
+                      "center_denominator": 6,
+                      "correction_numerator": 7,
+                      "correction_odd_denominator": 3,
+                      "correction_power_two": "333335"
+                    },
+                    "accuracy_bits": "64",
+                    "theorems": {
+                      "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+                      "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+                    },
+                    "resources": {
+                      "law_atoms_if_expanded": "2000006",
+                      "upper_denominator_bits_if_expanded": "333336",
+                      "explicit_state_records": 0,
+                      "explicit_weight_records": 0,
+                      "integer_horizon_bits": 20,
+                      "integer_exponent_bits": 19
+                    }
+                  },
+                  "grid_precision_bits": 64,
+                  "lower_numerator": "9223387409141503899293013",
+                  "upper_numerator": "9223387409141503899293014",
+                  "denominator": "18446744073709551616"
+                },
+                "audit": {
+                  "horizon": "1000003",
+                  "accuracy_bits": "64",
+                  "minimum_grid_precision_bits": 64,
+                  "guard_bits": 0,
+                  "ordinary_integer_bits": 231,
+                  "contains_both_analytic_bounds": true,
+                  "exact_minimax": false,
+                  "geometric_power_expanded": false,
+                  "universal_theorems_reused": true,
+                  "kernel_replayed_per_certificate": false
+                },
+                "proof_sha256": "2903be80287f7ddb2f5769f29012e70bfc55eb8f49b917b1e2dd8cc24c49845f",
+                "proof_json_bytes": 1333,
+                "exact_upper_denominator_bits_materialized": 0,
+                "phases_seconds": {
+                  "dispatch": 3.002001903951168e-06,
+                  "construction": 2.5492001441307366e-05,
+                  "independent_audit": 8.342100045410916e-05,
+                  "serialization_and_hash": 0.0001572619949001819
+                },
+                "worker_seconds": 0.0002691769986995496,
+                "peak_process_rss_bytes": 13209600,
+                "resident_bytes": 13209600,
+                "memory_source": "/proc/self/status after proof serialization"
+              }
+            },
+            {
+              "wall_seconds": 0.07461219200195046,
+              "worker_output_bytes": 1930,
+              "worker": {
+                "case": {
+                  "protocol": "geometric-dyadic-enclosure-v1",
+                  "analytic_interval": {
+                    "protocol": "geometric-analytic-interval-v1",
+                    "horizon": "1000003",
+                    "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+                    "learner_law": {
+                      "name": "bilateral-geometric-cap",
+                      "depth_cap": "1000002"
+                    },
+                    "lower": {
+                      "numerator": "3000005",
+                      "denominator": 6
+                    },
+                    "upper": {
+                      "center_numerator": "3000005",
+                      "center_denominator": 6,
+                      "correction_numerator": 7,
+                      "correction_odd_denominator": 3,
+                      "correction_power_two": "333335"
+                    },
+                    "accuracy_bits": "64",
+                    "theorems": {
+                      "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+                      "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+                    },
+                    "resources": {
+                      "law_atoms_if_expanded": "2000006",
+                      "upper_denominator_bits_if_expanded": "333336",
+                      "explicit_state_records": 0,
+                      "explicit_weight_records": 0,
+                      "integer_horizon_bits": 20,
+                      "integer_exponent_bits": 19
+                    }
+                  },
+                  "grid_precision_bits": 64,
+                  "lower_numerator": "9223387409141503899293013",
+                  "upper_numerator": "9223387409141503899293014",
+                  "denominator": "18446744073709551616"
+                },
+                "audit": {
+                  "horizon": "1000003",
+                  "accuracy_bits": "64",
+                  "minimum_grid_precision_bits": 64,
+                  "guard_bits": 0,
+                  "ordinary_integer_bits": 231,
+                  "contains_both_analytic_bounds": true,
+                  "exact_minimax": false,
+                  "geometric_power_expanded": false,
+                  "universal_theorems_reused": true,
+                  "kernel_replayed_per_certificate": false
+                },
+                "proof_sha256": "2903be80287f7ddb2f5769f29012e70bfc55eb8f49b917b1e2dd8cc24c49845f",
+                "proof_json_bytes": 1333,
+                "exact_upper_denominator_bits_materialized": 0,
+                "phases_seconds": {
+                  "dispatch": 2.0400038920342922e-06,
+                  "construction": 1.5394994989037514e-05,
+                  "independent_audit": 3.881500015268102e-05,
+                  "serialization_and_hash": 5.825600237585604e-05
+                },
+                "worker_seconds": 0.00011450600140960887,
+                "peak_process_rss_bytes": 13213696,
+                "resident_bytes": 13213696,
+                "memory_source": "/proc/self/status after proof serialization"
+              }
+            }
+          ],
+          "wall_seconds_median3": 0.11457163600425702,
+          "peak_rss_bytes_median3": 13209600
+        },
+        "expanded": {
+          "runs3": [
+            {
+              "wall_seconds": 0.05246099699434126,
+              "worker_output_bytes": 1934,
+              "worker": {
+                "case": {
+                  "protocol": "geometric-dyadic-enclosure-v1",
+                  "analytic_interval": {
+                    "protocol": "geometric-analytic-interval-v1",
+                    "horizon": "1000003",
+                    "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+                    "learner_law": {
+                      "name": "bilateral-geometric-cap",
+                      "depth_cap": "1000002"
+                    },
+                    "lower": {
+                      "numerator": "3000005",
+                      "denominator": 6
+                    },
+                    "upper": {
+                      "center_numerator": "3000005",
+                      "center_denominator": 6,
+                      "correction_numerator": 7,
+                      "correction_odd_denominator": 3,
+                      "correction_power_two": "333335"
+                    },
+                    "accuracy_bits": "64",
+                    "theorems": {
+                      "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+                      "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+                    },
+                    "resources": {
+                      "law_atoms_if_expanded": "2000006",
+                      "upper_denominator_bits_if_expanded": "333336",
+                      "explicit_state_records": 0,
+                      "explicit_weight_records": 0,
+                      "integer_horizon_bits": 20,
+                      "integer_exponent_bits": 19
+                    }
+                  },
+                  "grid_precision_bits": 64,
+                  "lower_numerator": "9223387409141503899293013",
+                  "upper_numerator": "9223387409141503899293014",
+                  "denominator": "18446744073709551616"
+                },
+                "audit": {
+                  "horizon": "1000003",
+                  "accuracy_bits": "64",
+                  "minimum_grid_precision_bits": 64,
+                  "guard_bits": 0,
+                  "ordinary_integer_bits": 231,
+                  "contains_both_analytic_bounds": true,
+                  "exact_minimax": false,
+                  "geometric_power_expanded": false,
+                  "universal_theorems_reused": true,
+                  "kernel_replayed_per_certificate": false
+                },
+                "proof_sha256": "2903be80287f7ddb2f5769f29012e70bfc55eb8f49b917b1e2dd8cc24c49845f",
+                "proof_json_bytes": 1333,
+                "exact_upper_denominator_bits_materialized": 333336,
+                "phases_seconds": {
+                  "dispatch": 1.9900035113096237e-06,
+                  "construction": 0.0007391940016532317,
+                  "independent_audit": 3.951099643018097e-05,
+                  "serialization_and_hash": 5.4789001296740025e-05
+                },
+                "worker_seconds": 0.0008354840028914623,
+                "peak_process_rss_bytes": 13209600,
+                "resident_bytes": 13209600,
+                "memory_source": "/proc/self/status after proof serialization"
+              }
+            },
+            {
+              "wall_seconds": 0.05015568200178677,
+              "worker_output_bytes": 1932,
+              "worker": {
+                "case": {
+                  "protocol": "geometric-dyadic-enclosure-v1",
+                  "analytic_interval": {
+                    "protocol": "geometric-analytic-interval-v1",
+                    "horizon": "1000003",
+                    "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+                    "learner_law": {
+                      "name": "bilateral-geometric-cap",
+                      "depth_cap": "1000002"
+                    },
+                    "lower": {
+                      "numerator": "3000005",
+                      "denominator": 6
+                    },
+                    "upper": {
+                      "center_numerator": "3000005",
+                      "center_denominator": 6,
+                      "correction_numerator": 7,
+                      "correction_odd_denominator": 3,
+                      "correction_power_two": "333335"
+                    },
+                    "accuracy_bits": "64",
+                    "theorems": {
+                      "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+                      "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+                    },
+                    "resources": {
+                      "law_atoms_if_expanded": "2000006",
+                      "upper_denominator_bits_if_expanded": "333336",
+                      "explicit_state_records": 0,
+                      "explicit_weight_records": 0,
+                      "integer_horizon_bits": 20,
+                      "integer_exponent_bits": 19
+                    }
+                  },
+                  "grid_precision_bits": 64,
+                  "lower_numerator": "9223387409141503899293013",
+                  "upper_numerator": "9223387409141503899293014",
+                  "denominator": "18446744073709551616"
+                },
+                "audit": {
+                  "horizon": "1000003",
+                  "accuracy_bits": "64",
+                  "minimum_grid_precision_bits": 64,
+                  "guard_bits": 0,
+                  "ordinary_integer_bits": 231,
+                  "contains_both_analytic_bounds": true,
+                  "exact_minimax": false,
+                  "geometric_power_expanded": false,
+                  "universal_theorems_reused": true,
+                  "kernel_replayed_per_certificate": false
+                },
+                "proof_sha256": "2903be80287f7ddb2f5769f29012e70bfc55eb8f49b917b1e2dd8cc24c49845f",
+                "proof_json_bytes": 1333,
+                "exact_upper_denominator_bits_materialized": 333336,
+                "phases_seconds": {
+                  "dispatch": 1.929998688865453e-06,
+                  "construction": 0.0007248010006151162,
+                  "independent_audit": 3.874200046993792e-05,
+                  "serialization_and_hash": 5.356300243875012e-05
+                },
+                "worker_seconds": 0.0008190360022126697,
+                "peak_process_rss_bytes": 13209600,
+                "resident_bytes": 13209600,
+                "memory_source": "/proc/self/status after proof serialization"
+              }
+            },
+            {
+              "wall_seconds": 0.14357402399764396,
+              "worker_output_bytes": 1932,
+              "worker": {
+                "case": {
+                  "protocol": "geometric-dyadic-enclosure-v1",
+                  "analytic_interval": {
+                    "protocol": "geometric-analytic-interval-v1",
+                    "horizon": "1000003",
+                    "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+                    "learner_law": {
+                      "name": "bilateral-geometric-cap",
+                      "depth_cap": "1000002"
+                    },
+                    "lower": {
+                      "numerator": "3000005",
+                      "denominator": 6
+                    },
+                    "upper": {
+                      "center_numerator": "3000005",
+                      "center_denominator": 6,
+                      "correction_numerator": 7,
+                      "correction_odd_denominator": 3,
+                      "correction_power_two": "333335"
+                    },
+                    "accuracy_bits": "64",
+                    "theorems": {
+                      "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+                      "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+                    },
+                    "resources": {
+                      "law_atoms_if_expanded": "2000006",
+                      "upper_denominator_bits_if_expanded": "333336",
+                      "explicit_state_records": 0,
+                      "explicit_weight_records": 0,
+                      "integer_horizon_bits": 20,
+                      "integer_exponent_bits": 19
+                    }
+                  },
+                  "grid_precision_bits": 64,
+                  "lower_numerator": "9223387409141503899293013",
+                  "upper_numerator": "9223387409141503899293014",
+                  "denominator": "18446744073709551616"
+                },
+                "audit": {
+                  "horizon": "1000003",
+                  "accuracy_bits": "64",
+                  "minimum_grid_precision_bits": 64,
+                  "guard_bits": 0,
+                  "ordinary_integer_bits": 231,
+                  "contains_both_analytic_bounds": true,
+                  "exact_minimax": false,
+                  "geometric_power_expanded": false,
+                  "universal_theorems_reused": true,
+                  "kernel_replayed_per_certificate": false
+                },
+                "proof_sha256": "2903be80287f7ddb2f5769f29012e70bfc55eb8f49b917b1e2dd8cc24c49845f",
+                "proof_json_bytes": 1333,
+                "exact_upper_denominator_bits_materialized": 333336,
+                "phases_seconds": {
+                  "dispatch": 3.106004442088306e-06,
+                  "construction": 0.0018564150013844483,
+                  "independent_audit": 4.886999522568658e-05,
+                  "serialization_and_hash": 7.461199857061729e-05
+                },
+                "worker_seconds": 0.0019830029996228404,
+                "peak_process_rss_bytes": 13209600,
+                "resident_bytes": 13209600,
+                "memory_source": "/proc/self/status after proof serialization"
+              }
+            }
+          ],
+          "wall_seconds_median3": 0.05246099699434126,
+          "peak_rss_bytes_median3": 13209600
+        }
+      }
+    },
+    {
+      "horizon": "100000003",
+      "accuracy_bits": 64,
+      "identical_proof_sha256": "b8fea7e858236a686d4283b73722f29e95a5ac3c190dea9c1343ff0111f80527",
+      "configurations": {
+        "direct": {
+          "runs3": [
+            {
+              "wall_seconds": 0.11931594400084578,
+              "worker_output_bytes": 1951,
+              "worker": {
+                "case": {
+                  "protocol": "geometric-dyadic-enclosure-v1",
+                  "analytic_interval": {
+                    "protocol": "geometric-analytic-interval-v1",
+                    "horizon": "100000003",
+                    "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+                    "learner_law": {
+                      "name": "bilateral-geometric-cap",
+                      "depth_cap": "100000002"
+                    },
+                    "lower": {
+                      "numerator": "300000005",
+                      "denominator": 6
+                    },
+                    "upper": {
+                      "center_numerator": "300000005",
+                      "center_denominator": 6,
+                      "correction_numerator": 7,
+                      "correction_odd_denominator": 3,
+                      "correction_power_two": "33333335"
+                    },
+                    "accuracy_bits": "64",
+                    "theorems": {
+                      "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+                      "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+                    },
+                    "resources": {
+                      "law_atoms_if_expanded": "200000006",
+                      "upper_denominator_bits_if_expanded": "33333336",
+                      "explicit_state_records": 0,
+                      "explicit_weight_records": 0,
+                      "integer_horizon_bits": 27,
+                      "integer_exponent_bits": 25
+                    }
+                  },
+                  "grid_precision_bits": 64,
+                  "lower_numerator": "922337219057764308891293013",
+                  "upper_numerator": "922337219057764308891293014",
+                  "denominator": "18446744073709551616"
+                },
+                "audit": {
+                  "horizon": "100000003",
+                  "accuracy_bits": "64",
+                  "minimum_grid_precision_bits": 64,
+                  "guard_bits": 0,
+                  "ordinary_integer_bits": 245,
+                  "contains_both_analytic_bounds": true,
+                  "exact_minimax": false,
+                  "geometric_power_expanded": false,
+                  "universal_theorems_reused": true,
+                  "kernel_replayed_per_certificate": false
+                },
+                "proof_sha256": "b8fea7e858236a686d4283b73722f29e95a5ac3c190dea9c1343ff0111f80527",
+                "proof_json_bytes": 1353,
+                "exact_upper_denominator_bits_materialized": 0,
+                "phases_seconds": {
+                  "dispatch": 2.1230007405392826e-06,
+                  "construction": 1.810200046747923e-05,
+                  "independent_audit": 3.7573001463897526e-05,
+                  "serialization_and_hash": 5.7954996009357274e-05
+                },
+                "worker_seconds": 0.00011575299868127331,
+                "peak_process_rss_bytes": 13209600,
+                "resident_bytes": 13209600,
+                "memory_source": "/proc/self/status after proof serialization"
+              }
+            },
+            {
+              "wall_seconds": 0.09674593000090681,
+              "worker_output_bytes": 1951,
+              "worker": {
+                "case": {
+                  "protocol": "geometric-dyadic-enclosure-v1",
+                  "analytic_interval": {
+                    "protocol": "geometric-analytic-interval-v1",
+                    "horizon": "100000003",
+                    "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+                    "learner_law": {
+                      "name": "bilateral-geometric-cap",
+                      "depth_cap": "100000002"
+                    },
+                    "lower": {
+                      "numerator": "300000005",
+                      "denominator": 6
+                    },
+                    "upper": {
+                      "center_numerator": "300000005",
+                      "center_denominator": 6,
+                      "correction_numerator": 7,
+                      "correction_odd_denominator": 3,
+                      "correction_power_two": "33333335"
+                    },
+                    "accuracy_bits": "64",
+                    "theorems": {
+                      "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+                      "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+                    },
+                    "resources": {
+                      "law_atoms_if_expanded": "200000006",
+                      "upper_denominator_bits_if_expanded": "33333336",
+                      "explicit_state_records": 0,
+                      "explicit_weight_records": 0,
+                      "integer_horizon_bits": 27,
+                      "integer_exponent_bits": 25
+                    }
+                  },
+                  "grid_precision_bits": 64,
+                  "lower_numerator": "922337219057764308891293013",
+                  "upper_numerator": "922337219057764308891293014",
+                  "denominator": "18446744073709551616"
+                },
+                "audit": {
+                  "horizon": "100000003",
+                  "accuracy_bits": "64",
+                  "minimum_grid_precision_bits": 64,
+                  "guard_bits": 0,
+                  "ordinary_integer_bits": 245,
+                  "contains_both_analytic_bounds": true,
+                  "exact_minimax": false,
+                  "geometric_power_expanded": false,
+                  "universal_theorems_reused": true,
+                  "kernel_replayed_per_certificate": false
+                },
+                "proof_sha256": "b8fea7e858236a686d4283b73722f29e95a5ac3c190dea9c1343ff0111f80527",
+                "proof_json_bytes": 1353,
+                "exact_upper_denominator_bits_materialized": 0,
+                "phases_seconds": {
+                  "dispatch": 2.3169995984062552e-06,
+                  "construction": 1.5491998055949807e-05,
+                  "independent_audit": 3.827600448857993e-05,
+                  "serialization_and_hash": 0.00023996799427550286
+                },
+                "worker_seconds": 0.00029605299641843885,
+                "peak_process_rss_bytes": 13209600,
+                "resident_bytes": 13209600,
+                "memory_source": "/proc/self/status after proof serialization"
+              }
+            },
+            {
+              "wall_seconds": 0.07573153600242222,
+              "worker_output_bytes": 1950,
+              "worker": {
+                "case": {
+                  "protocol": "geometric-dyadic-enclosure-v1",
+                  "analytic_interval": {
+                    "protocol": "geometric-analytic-interval-v1",
+                    "horizon": "100000003",
+                    "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+                    "learner_law": {
+                      "name": "bilateral-geometric-cap",
+                      "depth_cap": "100000002"
+                    },
+                    "lower": {
+                      "numerator": "300000005",
+                      "denominator": 6
+                    },
+                    "upper": {
+                      "center_numerator": "300000005",
+                      "center_denominator": 6,
+                      "correction_numerator": 7,
+                      "correction_odd_denominator": 3,
+                      "correction_power_two": "33333335"
+                    },
+                    "accuracy_bits": "64",
+                    "theorems": {
+                      "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+                      "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+                    },
+                    "resources": {
+                      "law_atoms_if_expanded": "200000006",
+                      "upper_denominator_bits_if_expanded": "33333336",
+                      "explicit_state_records": 0,
+                      "explicit_weight_records": 0,
+                      "integer_horizon_bits": 27,
+                      "integer_exponent_bits": 25
+                    }
+                  },
+                  "grid_precision_bits": 64,
+                  "lower_numerator": "922337219057764308891293013",
+                  "upper_numerator": "922337219057764308891293014",
+                  "denominator": "18446744073709551616"
+                },
+                "audit": {
+                  "horizon": "100000003",
+                  "accuracy_bits": "64",
+                  "minimum_grid_precision_bits": 64,
+                  "guard_bits": 0,
+                  "ordinary_integer_bits": 245,
+                  "contains_both_analytic_bounds": true,
+                  "exact_minimax": false,
+                  "geometric_power_expanded": false,
+                  "universal_theorems_reused": true,
+                  "kernel_replayed_per_certificate": false
+                },
+                "proof_sha256": "b8fea7e858236a686d4283b73722f29e95a5ac3c190dea9c1343ff0111f80527",
+                "proof_json_bytes": 1353,
+                "exact_upper_denominator_bits_materialized": 0,
+                "phases_seconds": {
+                  "dispatch": 1.9520011846907437e-06,
+                  "construction": 1.5209996490739286e-05,
+                  "independent_audit": 3.740900137927383e-05,
+                  "serialization_and_hash": 5.302199861034751e-05
+                },
+                "worker_seconds": 0.00010759299766505137,
+                "peak_process_rss_bytes": 13209600,
+                "resident_bytes": 13209600,
+                "memory_source": "/proc/self/status after proof serialization"
+              }
+            }
+          ],
+          "wall_seconds_median3": 0.09674593000090681,
+          "peak_rss_bytes_median3": 13209600
+        },
+        "expanded": {
+          "runs3": [
+            {
+              "wall_seconds": 0.21542409499670612,
+              "worker_output_bytes": 1951,
+              "worker": {
+                "case": {
+                  "protocol": "geometric-dyadic-enclosure-v1",
+                  "analytic_interval": {
+                    "protocol": "geometric-analytic-interval-v1",
+                    "horizon": "100000003",
+                    "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+                    "learner_law": {
+                      "name": "bilateral-geometric-cap",
+                      "depth_cap": "100000002"
+                    },
+                    "lower": {
+                      "numerator": "300000005",
+                      "denominator": 6
+                    },
+                    "upper": {
+                      "center_numerator": "300000005",
+                      "center_denominator": 6,
+                      "correction_numerator": 7,
+                      "correction_odd_denominator": 3,
+                      "correction_power_two": "33333335"
+                    },
+                    "accuracy_bits": "64",
+                    "theorems": {
+                      "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+                      "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+                    },
+                    "resources": {
+                      "law_atoms_if_expanded": "200000006",
+                      "upper_denominator_bits_if_expanded": "33333336",
+                      "explicit_state_records": 0,
+                      "explicit_weight_records": 0,
+                      "integer_horizon_bits": 27,
+                      "integer_exponent_bits": 25
+                    }
+                  },
+                  "grid_precision_bits": 64,
+                  "lower_numerator": "922337219057764308891293013",
+                  "upper_numerator": "922337219057764308891293014",
+                  "denominator": "18446744073709551616"
+                },
+                "audit": {
+                  "horizon": "100000003",
+                  "accuracy_bits": "64",
+                  "minimum_grid_precision_bits": 64,
+                  "guard_bits": 0,
+                  "ordinary_integer_bits": 245,
+                  "contains_both_analytic_bounds": true,
+                  "exact_minimax": false,
+                  "geometric_power_expanded": false,
+                  "universal_theorems_reused": true,
+                  "kernel_replayed_per_certificate": false
+                },
+                "proof_sha256": "b8fea7e858236a686d4283b73722f29e95a5ac3c190dea9c1343ff0111f80527",
+                "proof_json_bytes": 1353,
+                "exact_upper_denominator_bits_materialized": 33333336,
+                "phases_seconds": {
+                  "dispatch": 2.7240021154284477e-06,
+                  "construction": 0.14769242599868448,
+                  "independent_audit": 8.311800047522411e-05,
+                  "serialization_and_hash": 0.00015318499936256558
+                },
+                "worker_seconds": 0.1479314530006377,
+                "peak_process_rss_bytes": 39616512,
+                "resident_bytes": 13209600,
+                "memory_source": "/proc/self/status after proof serialization"
+              }
+            },
+            {
+              "wall_seconds": 0.304052765997767,
+              "worker_output_bytes": 1950,
+              "worker": {
+                "case": {
+                  "protocol": "geometric-dyadic-enclosure-v1",
+                  "analytic_interval": {
+                    "protocol": "geometric-analytic-interval-v1",
+                    "horizon": "100000003",
+                    "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+                    "learner_law": {
+                      "name": "bilateral-geometric-cap",
+                      "depth_cap": "100000002"
+                    },
+                    "lower": {
+                      "numerator": "300000005",
+                      "denominator": 6
+                    },
+                    "upper": {
+                      "center_numerator": "300000005",
+                      "center_denominator": 6,
+                      "correction_numerator": 7,
+                      "correction_odd_denominator": 3,
+                      "correction_power_two": "33333335"
+                    },
+                    "accuracy_bits": "64",
+                    "theorems": {
+                      "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+                      "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+                    },
+                    "resources": {
+                      "law_atoms_if_expanded": "200000006",
+                      "upper_denominator_bits_if_expanded": "33333336",
+                      "explicit_state_records": 0,
+                      "explicit_weight_records": 0,
+                      "integer_horizon_bits": 27,
+                      "integer_exponent_bits": 25
+                    }
+                  },
+                  "grid_precision_bits": 64,
+                  "lower_numerator": "922337219057764308891293013",
+                  "upper_numerator": "922337219057764308891293014",
+                  "denominator": "18446744073709551616"
+                },
+                "audit": {
+                  "horizon": "100000003",
+                  "accuracy_bits": "64",
+                  "minimum_grid_precision_bits": 64,
+                  "guard_bits": 0,
+                  "ordinary_integer_bits": 245,
+                  "contains_both_analytic_bounds": true,
+                  "exact_minimax": false,
+                  "geometric_power_expanded": false,
+                  "universal_theorems_reused": true,
+                  "kernel_replayed_per_certificate": false
+                },
+                "proof_sha256": "b8fea7e858236a686d4283b73722f29e95a5ac3c190dea9c1343ff0111f80527",
+                "proof_json_bytes": 1353,
+                "exact_upper_denominator_bits_materialized": 33333336,
+                "phases_seconds": {
+                  "dispatch": 1.9509971025399864e-06,
+                  "construction": 0.22381628500443185,
+                  "independent_audit": 0.0001787610017345287,
+                  "serialization_and_hash": 0.000122211997222621
+                },
+                "worker_seconds": 0.22411920900049154,
+                "peak_process_rss_bytes": 39616512,
+                "resident_bytes": 13209600,
+                "memory_source": "/proc/self/status after proof serialization"
+              }
+            },
+            {
+              "wall_seconds": 0.186614140002348,
+              "worker_output_bytes": 1951,
+              "worker": {
+                "case": {
+                  "protocol": "geometric-dyadic-enclosure-v1",
+                  "analytic_interval": {
+                    "protocol": "geometric-analytic-interval-v1",
+                    "horizon": "100000003",
+                    "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+                    "learner_law": {
+                      "name": "bilateral-geometric-cap",
+                      "depth_cap": "100000002"
+                    },
+                    "lower": {
+                      "numerator": "300000005",
+                      "denominator": 6
+                    },
+                    "upper": {
+                      "center_numerator": "300000005",
+                      "center_denominator": 6,
+                      "correction_numerator": 7,
+                      "correction_odd_denominator": 3,
+                      "correction_power_two": "33333335"
+                    },
+                    "accuracy_bits": "64",
+                    "theorems": {
+                      "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+                      "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+                    },
+                    "resources": {
+                      "law_atoms_if_expanded": "200000006",
+                      "upper_denominator_bits_if_expanded": "33333336",
+                      "explicit_state_records": 0,
+                      "explicit_weight_records": 0,
+                      "integer_horizon_bits": 27,
+                      "integer_exponent_bits": 25
+                    }
+                  },
+                  "grid_precision_bits": 64,
+                  "lower_numerator": "922337219057764308891293013",
+                  "upper_numerator": "922337219057764308891293014",
+                  "denominator": "18446744073709551616"
+                },
+                "audit": {
+                  "horizon": "100000003",
+                  "accuracy_bits": "64",
+                  "minimum_grid_precision_bits": 64,
+                  "guard_bits": 0,
+                  "ordinary_integer_bits": 245,
+                  "contains_both_analytic_bounds": true,
+                  "exact_minimax": false,
+                  "geometric_power_expanded": false,
+                  "universal_theorems_reused": true,
+                  "kernel_replayed_per_certificate": false
+                },
+                "proof_sha256": "b8fea7e858236a686d4283b73722f29e95a5ac3c190dea9c1343ff0111f80527",
+                "proof_json_bytes": 1353,
+                "exact_upper_denominator_bits_materialized": 33333336,
+                "phases_seconds": {
+                  "dispatch": 1.981999957934022e-06,
+                  "construction": 0.10639719499886269,
+                  "independent_audit": 8.027099829632789e-05,
+                  "serialization_and_hash": 0.00010622700210660696
+                },
+                "worker_seconds": 0.10658567499922356,
+                "peak_process_rss_bytes": 39616512,
+                "resident_bytes": 13209600,
+                "memory_source": "/proc/self/status after proof serialization"
+              }
+            }
+          ],
+          "wall_seconds_median3": 0.21542409499670612,
+          "peak_rss_bytes_median3": 39616512
+        }
+      }
+    },
+    {
+      "horizon": "1000000000",
+      "accuracy_bits": 64,
+      "identical_proof_sha256": "29c3211887ae4644311cb85761412c616cd08db90d2f54e679431aefb6df273b",
+      "configurations": {
+        "direct": {
+          "runs3": [
+            {
+              "wall_seconds": 0.06692942699737614,
+              "worker_output_bytes": 1959,
+              "worker": {
+                "case": {
+                  "protocol": "geometric-dyadic-enclosure-v1",
+                  "analytic_interval": {
+                    "protocol": "geometric-analytic-interval-v1",
+                    "horizon": "1000000000",
+                    "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+                    "learner_law": {
+                      "name": "bilateral-geometric-cap",
+                      "depth_cap": "999999999"
+                    },
+                    "lower": {
+                      "numerator": "2999999995",
+                      "denominator": 6
+                    },
+                    "upper": {
+                      "center_numerator": "2999999995",
+                      "center_denominator": 6,
+                      "correction_numerator": 7,
+                      "correction_odd_denominator": 3,
+                      "correction_power_two": "333333334"
+                    },
+                    "accuracy_bits": "64",
+                    "theorems": {
+                      "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+                      "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+                    },
+                    "resources": {
+                      "law_atoms_if_expanded": "2000000000",
+                      "upper_denominator_bits_if_expanded": "333333335",
+                      "explicit_state_records": 0,
+                      "explicit_weight_records": 0,
+                      "integer_horizon_bits": 30,
+                      "integer_exponent_bits": 29
+                    }
+                  },
+                  "grid_precision_bits": 64,
+                  "lower_numerator": "9223372021482489079908706986",
+                  "upper_numerator": "9223372021482489079908706987",
+                  "denominator": "18446744073709551616"
+                },
+                "audit": {
+                  "horizon": "1000000000",
+                  "accuracy_bits": "64",
+                  "minimum_grid_precision_bits": 64,
+                  "guard_bits": 0,
+                  "ordinary_integer_bits": 251,
+                  "contains_both_analytic_bounds": true,
+                  "exact_minimax": false,
+                  "geometric_power_expanded": false,
+                  "universal_theorems_reused": true,
+                  "kernel_replayed_per_certificate": false
+                },
+                "proof_sha256": "29c3211887ae4644311cb85761412c616cd08db90d2f54e679431aefb6df273b",
+                "proof_json_bytes": 1362,
+                "exact_upper_denominator_bits_materialized": 0,
+                "phases_seconds": {
+                  "dispatch": 2.143002348020673e-06,
+                  "construction": 1.5861995052546263e-05,
+                  "independent_audit": 3.8128004234749824e-05,
+                  "serialization_and_hash": 5.4055999498814344e-05
+                },
+                "worker_seconds": 0.0001101890011341311,
+                "peak_process_rss_bytes": 13209600,
+                "resident_bytes": 13209600,
+                "memory_source": "/proc/self/status after proof serialization"
+              }
+            },
+            {
+              "wall_seconds": 0.0762830390012823,
+              "worker_output_bytes": 1960,
+              "worker": {
+                "case": {
+                  "protocol": "geometric-dyadic-enclosure-v1",
+                  "analytic_interval": {
+                    "protocol": "geometric-analytic-interval-v1",
+                    "horizon": "1000000000",
+                    "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+                    "learner_law": {
+                      "name": "bilateral-geometric-cap",
+                      "depth_cap": "999999999"
+                    },
+                    "lower": {
+                      "numerator": "2999999995",
+                      "denominator": 6
+                    },
+                    "upper": {
+                      "center_numerator": "2999999995",
+                      "center_denominator": 6,
+                      "correction_numerator": 7,
+                      "correction_odd_denominator": 3,
+                      "correction_power_two": "333333334"
+                    },
+                    "accuracy_bits": "64",
+                    "theorems": {
+                      "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+                      "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+                    },
+                    "resources": {
+                      "law_atoms_if_expanded": "2000000000",
+                      "upper_denominator_bits_if_expanded": "333333335",
+                      "explicit_state_records": 0,
+                      "explicit_weight_records": 0,
+                      "integer_horizon_bits": 30,
+                      "integer_exponent_bits": 29
+                    }
+                  },
+                  "grid_precision_bits": 64,
+                  "lower_numerator": "9223372021482489079908706986",
+                  "upper_numerator": "9223372021482489079908706987",
+                  "denominator": "18446744073709551616"
+                },
+                "audit": {
+                  "horizon": "1000000000",
+                  "accuracy_bits": "64",
+                  "minimum_grid_precision_bits": 64,
+                  "guard_bits": 0,
+                  "ordinary_integer_bits": 251,
+                  "contains_both_analytic_bounds": true,
+                  "exact_minimax": false,
+                  "geometric_power_expanded": false,
+                  "universal_theorems_reused": true,
+                  "kernel_replayed_per_certificate": false
+                },
+                "proof_sha256": "29c3211887ae4644311cb85761412c616cd08db90d2f54e679431aefb6df273b",
+                "proof_json_bytes": 1362,
+                "exact_upper_denominator_bits_materialized": 0,
+                "phases_seconds": {
+                  "dispatch": 1.9769940990954638e-06,
+                  "construction": 1.5062003512866795e-05,
+                  "independent_audit": 3.797200042754412e-05,
+                  "serialization_and_hash": 0.00010008899698732421
+                },
+                "worker_seconds": 0.00015509999502683058,
+                "peak_process_rss_bytes": 13209600,
+                "resident_bytes": 13209600,
+                "memory_source": "/proc/self/status after proof serialization"
+              }
+            },
+            {
+              "wall_seconds": 0.07343219900212716,
+              "worker_output_bytes": 1958,
+              "worker": {
+                "case": {
+                  "protocol": "geometric-dyadic-enclosure-v1",
+                  "analytic_interval": {
+                    "protocol": "geometric-analytic-interval-v1",
+                    "horizon": "1000000000",
+                    "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+                    "learner_law": {
+                      "name": "bilateral-geometric-cap",
+                      "depth_cap": "999999999"
+                    },
+                    "lower": {
+                      "numerator": "2999999995",
+                      "denominator": 6
+                    },
+                    "upper": {
+                      "center_numerator": "2999999995",
+                      "center_denominator": 6,
+                      "correction_numerator": 7,
+                      "correction_odd_denominator": 3,
+                      "correction_power_two": "333333334"
+                    },
+                    "accuracy_bits": "64",
+                    "theorems": {
+                      "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+                      "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+                    },
+                    "resources": {
+                      "law_atoms_if_expanded": "2000000000",
+                      "upper_denominator_bits_if_expanded": "333333335",
+                      "explicit_state_records": 0,
+                      "explicit_weight_records": 0,
+                      "integer_horizon_bits": 30,
+                      "integer_exponent_bits": 29
+                    }
+                  },
+                  "grid_precision_bits": 64,
+                  "lower_numerator": "9223372021482489079908706986",
+                  "upper_numerator": "9223372021482489079908706987",
+                  "denominator": "18446744073709551616"
+                },
+                "audit": {
+                  "horizon": "1000000000",
+                  "accuracy_bits": "64",
+                  "minimum_grid_precision_bits": 64,
+                  "guard_bits": 0,
+                  "ordinary_integer_bits": 251,
+                  "contains_both_analytic_bounds": true,
+                  "exact_minimax": false,
+                  "geometric_power_expanded": false,
+                  "universal_theorems_reused": true,
+                  "kernel_replayed_per_certificate": false
+                },
+                "proof_sha256": "29c3211887ae4644311cb85761412c616cd08db90d2f54e679431aefb6df273b",
+                "proof_json_bytes": 1362,
+                "exact_upper_denominator_bits_materialized": 0,
+                "phases_seconds": {
+                  "dispatch": 2.5339977582916617e-06,
+                  "construction": 1.560500095365569e-05,
+                  "independent_audit": 3.936499706469476e-05,
+                  "serialization_and_hash": 5.5242002417799085e-05
+                },
+                "worker_seconds": 0.0001127459981944412,
+                "peak_process_rss_bytes": 13209600,
+                "resident_bytes": 13209600,
+                "memory_source": "/proc/self/status after proof serialization"
+              }
+            }
+          ],
+          "wall_seconds_median3": 0.07343219900212716,
+          "peak_rss_bytes_median3": 13209600
+        },
+        "expanded": {
+          "runs3": [
+            {
+              "wall_seconds": 2.1673065409995615,
+              "worker_output_bytes": 1957,
+              "worker": {
+                "case": {
+                  "protocol": "geometric-dyadic-enclosure-v1",
+                  "analytic_interval": {
+                    "protocol": "geometric-analytic-interval-v1",
+                    "horizon": "1000000000",
+                    "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+                    "learner_law": {
+                      "name": "bilateral-geometric-cap",
+                      "depth_cap": "999999999"
+                    },
+                    "lower": {
+                      "numerator": "2999999995",
+                      "denominator": 6
+                    },
+                    "upper": {
+                      "center_numerator": "2999999995",
+                      "center_denominator": 6,
+                      "correction_numerator": 7,
+                      "correction_odd_denominator": 3,
+                      "correction_power_two": "333333334"
+                    },
+                    "accuracy_bits": "64",
+                    "theorems": {
+                      "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+                      "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+                    },
+                    "resources": {
+                      "law_atoms_if_expanded": "2000000000",
+                      "upper_denominator_bits_if_expanded": "333333335",
+                      "explicit_state_records": 0,
+                      "explicit_weight_records": 0,
+                      "integer_horizon_bits": 30,
+                      "integer_exponent_bits": 29
+                    }
+                  },
+                  "grid_precision_bits": 64,
+                  "lower_numerator": "9223372021482489079908706986",
+                  "upper_numerator": "9223372021482489079908706987",
+                  "denominator": "18446744073709551616"
+                },
+                "audit": {
+                  "horizon": "1000000000",
+                  "accuracy_bits": "64",
+                  "minimum_grid_precision_bits": 64,
+                  "guard_bits": 0,
+                  "ordinary_integer_bits": 251,
+                  "contains_both_analytic_bounds": true,
+                  "exact_minimax": false,
+                  "geometric_power_expanded": false,
+                  "universal_theorems_reused": true,
+                  "kernel_replayed_per_certificate": false
+                },
+                "proof_sha256": "29c3211887ae4644311cb85761412c616cd08db90d2f54e679431aefb6df273b",
+                "proof_json_bytes": 1362,
+                "exact_upper_denominator_bits_materialized": 333333335,
+                "phases_seconds": {
+                  "dispatch": 2.10600410355255e-06,
+                  "construction": 2.094625690995599,
+                  "independent_audit": 0.00011581700528040528,
+                  "serialization_and_hash": 0.0001605889992788434
+                },
+                "worker_seconds": 2.094904203004262,
+                "peak_process_rss_bytes": 235368448,
+                "resident_bytes": 13209600,
+                "memory_source": "/proc/self/status after proof serialization"
+              }
+            },
+            {
+              "wall_seconds": 1.9294268599987845,
+              "worker_output_bytes": 1960,
+              "worker": {
+                "case": {
+                  "protocol": "geometric-dyadic-enclosure-v1",
+                  "analytic_interval": {
+                    "protocol": "geometric-analytic-interval-v1",
+                    "horizon": "1000000000",
+                    "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+                    "learner_law": {
+                      "name": "bilateral-geometric-cap",
+                      "depth_cap": "999999999"
+                    },
+                    "lower": {
+                      "numerator": "2999999995",
+                      "denominator": 6
+                    },
+                    "upper": {
+                      "center_numerator": "2999999995",
+                      "center_denominator": 6,
+                      "correction_numerator": 7,
+                      "correction_odd_denominator": 3,
+                      "correction_power_two": "333333334"
+                    },
+                    "accuracy_bits": "64",
+                    "theorems": {
+                      "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+                      "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+                    },
+                    "resources": {
+                      "law_atoms_if_expanded": "2000000000",
+                      "upper_denominator_bits_if_expanded": "333333335",
+                      "explicit_state_records": 0,
+                      "explicit_weight_records": 0,
+                      "integer_horizon_bits": 30,
+                      "integer_exponent_bits": 29
+                    }
+                  },
+                  "grid_precision_bits": 64,
+                  "lower_numerator": "9223372021482489079908706986",
+                  "upper_numerator": "9223372021482489079908706987",
+                  "denominator": "18446744073709551616"
+                },
+                "audit": {
+                  "horizon": "1000000000",
+                  "accuracy_bits": "64",
+                  "minimum_grid_precision_bits": 64,
+                  "guard_bits": 0,
+                  "ordinary_integer_bits": 251,
+                  "contains_both_analytic_bounds": true,
+                  "exact_minimax": false,
+                  "geometric_power_expanded": false,
+                  "universal_theorems_reused": true,
+                  "kernel_replayed_per_certificate": false
+                },
+                "proof_sha256": "29c3211887ae4644311cb85761412c616cd08db90d2f54e679431aefb6df273b",
+                "proof_json_bytes": 1362,
+                "exact_upper_denominator_bits_materialized": 333333335,
+                "phases_seconds": {
+                  "dispatch": 1.981003151740879e-06,
+                  "construction": 1.8660611169980257,
+                  "independent_audit": 0.00036755100154550746,
+                  "serialization_and_hash": 0.0005742559951613657
+                },
+                "worker_seconds": 1.8670049049978843,
+                "peak_process_rss_bytes": 235302912,
+                "resident_bytes": 13209600,
+                "memory_source": "/proc/self/status after proof serialization"
+              }
+            },
+            {
+              "wall_seconds": 1.475250801006041,
+              "worker_output_bytes": 1960,
+              "worker": {
+                "case": {
+                  "protocol": "geometric-dyadic-enclosure-v1",
+                  "analytic_interval": {
+                    "protocol": "geometric-analytic-interval-v1",
+                    "horizon": "1000000000",
+                    "game": "fixed scalar; unit endpoint losses; left ties; public action feedback",
+                    "learner_law": {
+                      "name": "bilateral-geometric-cap",
+                      "depth_cap": "999999999"
+                    },
+                    "lower": {
+                      "numerator": "2999999995",
+                      "denominator": 6
+                    },
+                    "upper": {
+                      "center_numerator": "2999999995",
+                      "center_denominator": 6,
+                      "correction_numerator": 7,
+                      "correction_odd_denominator": 3,
+                      "correction_power_two": "333333334"
+                    },
+                    "accuracy_bits": "64",
+                    "theorems": {
+                      "lower": "OptimizationDynamics.ScalarPerturbation.Periodic.regret_lower_bound",
+                      "upper": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+                    },
+                    "resources": {
+                      "law_atoms_if_expanded": "2000000000",
+                      "upper_denominator_bits_if_expanded": "333333335",
+                      "explicit_state_records": 0,
+                      "explicit_weight_records": 0,
+                      "integer_horizon_bits": 30,
+                      "integer_exponent_bits": 29
+                    }
+                  },
+                  "grid_precision_bits": 64,
+                  "lower_numerator": "9223372021482489079908706986",
+                  "upper_numerator": "9223372021482489079908706987",
+                  "denominator": "18446744073709551616"
+                },
+                "audit": {
+                  "horizon": "1000000000",
+                  "accuracy_bits": "64",
+                  "minimum_grid_precision_bits": 64,
+                  "guard_bits": 0,
+                  "ordinary_integer_bits": 251,
+                  "contains_both_analytic_bounds": true,
+                  "exact_minimax": false,
+                  "geometric_power_expanded": false,
+                  "universal_theorems_reused": true,
+                  "kernel_replayed_per_certificate": false
+                },
+                "proof_sha256": "29c3211887ae4644311cb85761412c616cd08db90d2f54e679431aefb6df273b",
+                "proof_json_bytes": 1362,
+                "exact_upper_denominator_bits_materialized": 333333335,
+                "phases_seconds": {
+                  "dispatch": 2.1800005924887955e-06,
+                  "construction": 1.394871977994626,
+                  "independent_audit": 0.00037562700163107365,
+                  "serialization_and_hash": 0.0005844080005772412
+                },
+                "worker_seconds": 1.3958341929974267,
+                "peak_process_rss_bytes": 235372544,
+                "resident_bytes": 13213696,
+                "memory_source": "/proc/self/status after proof serialization"
+              }
+            }
+          ],
+          "wall_seconds_median3": 1.9294268599987845,
+          "peak_rss_bytes_median3": 235368448
+        }
+      }
+    }
+  ]
+}

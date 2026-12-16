@@ -50,7 +50,8 @@
       "access_checks_2026_12_16": [
         "Connected Google Drive searches for shtukas, Arithmetic Tensor Geometry, and the supplied PDF filenames returned no matching files.",
         "Parallel web-search/PDF tools were offered for connection after the research checkpoint; connection is not confirmed. Independent research continues.",
-        "Cycle 3: a fresh request in the resumed environment returned HTTP 403 for both the Ulam primary PDF and Scholze's Gestalten URL; neither primary was retrieved."
+        "Cycle 3: a fresh request in the resumed environment returned HTTP 403 for both the Ulam primary PDF and Scholze's Gestalten URL; neither primary was retrieved.",
+        "Cycle 15: the original primary PDF again returned proxy tunnel HTTP 403. Connected Drive searches for shtukas, Arithmetic Tensor Geometry and paper.pdf returned no matches; saved chat attachments contained the research worktree only. Neither primary edition was retrieved."
       ],
       "reported_sha256_from_secondary_source_not_verified": "9288b5471eaed7db31e592e826bb8657de0a37c0e0dedf5f15ee6d3413ad3ba1",
       "external_kernel_replay": false
@@ -208,7 +209,7 @@
       "url": "https://arxiv.org/abs/cs/0504078",
       "metadata_source": "https://github.com/lihebi/biber-dist/blob/ea61cdb00a0c0c0858561ab54bdbd7bc8fa846e4/JMLR/JMLR-2005.bib",
       "status": "title/authors/year excerpt located; JMLR 6 (2005) 639-660 metadata located in pinned arXiv listing; primary paper not retrieved or audited",
-      "primary_pdf_access": "https://www.jmlr.org/papers/volume6/hutter05a/hutter05a.pdf returned proxy tunnel HTTP 403 in cycle 9; a fresh cycle 12 request again returned HTTP 403",
+      "primary_pdf_access": "https://www.jmlr.org/papers/volume6/hutter05a/hutter05a.pdf returned proxy tunnel HTTP 403 in cycle 9; a fresh cycle 12 request again returned HTTP 403; cycle 15 requests to arxiv.org/pdf/cs/0504078 and hutter1.net/ai/pfollow.pdf also returned proxy tunnel HTTP 403",
       "used_as_theorem_assumption": false
     },
     {
@@ -354,6 +355,37 @@
         "Multiset.sum_map_div and Finset.sum_div statements/proofs, lines 18-27"
       ],
       "status": "selected primary library statements/proofs read and reused for the finite weighted geometric expectation; established linearity",
+      "novelty_claim": false
+    },
+    {
+      "key": "PRIMARY-ACCESS-CYCLE15",
+      "date": "2026-12-16",
+      "status": "bounded connector search; no new primary mathematical paper retrieved or theorem hypotheses audited",
+      "search_excerpts": [
+        {
+          "url": "https://github.com/hemanthmayaluru/one-class-text-classification-using-ensemble-approach/blob/d7c814562b063dd10bd9400be897f2c04a161254/datasets/arxiv_full_text/arxiv_full_data/4494.txt",
+          "scope": "title, abstract and lossy full-text extraction returned in a search excerpt; formulas and punctuation are missing; not used as a substitute for the primary Hutter-Poland edition"
+        },
+        {
+          "url": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a1f3f5c73c7434c8e8534b1435222e2f887a1ea6/references.md",
+          "scope": "source-record search excerpt only; original 60-page and distinct 36-page Ulam editions remain unverified"
+        }
+      ],
+      "used_as_theorem_assumption": false,
+      "priority_determined": false
+    },
+    {
+      "key": "MATHLIB-FLOOR",
+      "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+      "files": [
+        "Mathlib/Data/Rat/Floor.lean",
+        "Mathlib/Algebra/Order/Floor/Ring.lean"
+      ],
+      "read_sections": [
+        "Data/Rat/Floor lines 1-95: rational FloorRing, floor/ceil definitions, quotient formulas and selected cast lemmas",
+        "Floor/Ring lines 88-145 and 280-300: floor bounds, floor_eq_iff and floor_div_natCast proof"
+      ],
+      "status": "selected primary library statements/proofs read and reused by DyadicBracket; classical directed rounding is not a discovery",
       "novelty_claim": false
     }
   ]

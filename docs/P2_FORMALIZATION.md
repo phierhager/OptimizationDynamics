@@ -301,6 +301,17 @@ infinite-dimensional, controlled stochastic and general PDE existence remain
 separate. The first agent's branch remains untouched; the complete gates are
 rerun before the integration commit.
 
+Upstream `c540723aeeea3fe76b4ec0057e1f1f6848b8615d` constructs actual global
+forward Filippov trajectories from original a.e. linear-growth data under a
+positive-open measure, using the proved raw Marchaud engine. Its thirteen pins
+and exact three proof modules and regression source are retained. The
+[Filippov guide](FILIPPOV.md) records the finite-dimensional autonomous scope,
+null-modification calculus and the distinction between spatial a.e. agreement
+and an ODE along a sliding trajectory. The upstream coverage update leaves P2
+labels unchanged. Controlled stochastic laws, McKean–Vlasov dynamics and general
+PDE control are not inferred. The first agent's branch remains untouched; the
+complete gates are rerun before the integration commit.
+
 ## Existing P2 foundations, without inflated coverage
 
 - Finite discounted MFGs already construct occupancies, consistent equilibria,

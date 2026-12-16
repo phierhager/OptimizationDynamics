@@ -493,3 +493,22 @@ info: @ProbabilityTheory.WassersteinTwoProbability.rebase_displacementInterpolat
 -/
 #guard_msgs (whitespace := lax) in
 #check @ProbabilityTheory.WassersteinTwoProbability.rebase_displacementInterpolation
+
+/--
+info: @ODE.filippovSet : {X : Type u_1} →
+  {E : Type u_2} →
+    [PseudoMetricSpace X] →
+      [inst : MeasurableSpace X] →
+        [inst_1 : NormedAddCommGroup E] → [NormedSpace ℝ E] → MeasureTheory.Measure X → (X → E) → X → Set E
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.filippovSet
+
+/--
+info: @ODE.mem_filippovSet_iff : ∀ {X : Type u_1} {E : Type u_2} [inst : PseudoMetricSpace X] [inst_1 : MeasurableSpace X]
+  [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E] {μ : MeasureTheory.Measure X} {f : X → E} {x : X} {v : E},
+  v ∈ ODE.filippovSet μ f x ↔
+    ∀ δ > 0, ∀ (N : Set X), μ N = 0 → v ∈ closure ((convexHull ℝ) (f '' (Metric.ball x δ \ N)))
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.mem_filippovSet_iff

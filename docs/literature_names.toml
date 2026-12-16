@@ -2,6 +2,12 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"ODE.filippovSet_congr_ae" = "Everywhere invariance of essential convexification under almost-everywhere field modifications"
+"ODE.filippovSet_of_continuousAt" = "Exact singleton essential convexification at a continuity point under positive-open measure"
+"ODE.isClosed_graph_filippovSet" = "Closed graph of the essential convexification of an arbitrary vector field"
+"ODE.nonempty_filippovSet_of_ae_local_bound" = "Constructed nonempty Filippov values from an original almost-everywhere local bound and compact intersection"
+"ODE.isMarchaudMap_filippovSet_of_ae_linearGrowth" = "Derived classical Marchaud regularity of essential convexification from original almost-everywhere linear growth"
+"ODE.exists_global_filippov_solution" = "Constructed global forward Filippov trajectories with the original almost-everywhere growth coefficient"
 "ODE.exists_bounded_differential_inclusion_solution" = "Constructed finite-interval solutions from original bounded upper-hemicontinuous convex correspondence data"
 "ODE.exists_global_bounded_differential_inclusion_solution" = "Constructed global forward bounded differential-inclusion trajectories from original correspondence conditions"
 "ODE.exists_linear_growth_differential_inclusion_solution" = "Constructed finite-interval differential-inclusion solutions with a derived exponential trapping bound"

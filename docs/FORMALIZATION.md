@@ -80,6 +80,10 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 
 ## Optimization, splitting, and flows
 
+- [Filippov solutions](FILIPPOV.md) construct actual global forward paths from
+  original a.e. linear-growth bounds on discontinuous fields. Essential
+  convexification regularity is derived, null modifications preserve solutions,
+  and paths may slide along a null discontinuity surface for a whole time interval.
 - [Differential inclusions](DIFFERENTIAL_INCLUSIONS.md) construct actual bounded
   and linearly growing autonomous inclusion trajectories from original native
   upper-hemicontinuous, nonempty closed convex data on finite-dimensional real

@@ -419,3 +419,284 @@ info: @OptimizationDynamics.blockCoordinate_trajectory_tendsto_of_unique_critica
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.blockCoordinate_trajectory_tendsto_of_unique_critical
+
+/--
+info: @OptimizationDynamics.IsCyclicBlockCoordinateSequence.prefix_bounds : ∀ {m : ℕ} {E : Fin (m + 1) → Type u_1}
+  {X : (i : Fin (m + 1)) → Set (E i)} {Φ : ((i : Fin (m + 1)) → E i) → EReal} {x : ℕ → (i : Fin (m + 1)) → E i},
+  OptimizationDynamics.IsCyclicBlockCoordinateSequence X Φ x →
+    ∀ (k : ℕ) {r : ℕ},
+      r ≤ m + 1 →
+        Φ (x (k + 1)) ≤ Φ (OptimizationDynamics.cyclicBlockPrefix (x k) (x (k + 1)) r) ∧
+          Φ (OptimizationDynamics.cyclicBlockPrefix (x k) (x (k + 1)) r) ≤ Φ (x k)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsCyclicBlockCoordinateSequence.prefix_bounds
+
+/--
+info: @OptimizationDynamics.IsCyclicBlockCoordinateSequence.antitone_obj : ∀ {m : ℕ} {E : Fin (m + 1) → Type u_1}
+  {X : (i : Fin (m + 1)) → Set (E i)} {Φ : ((i : Fin (m + 1)) → E i) → EReal} {x : ℕ → (i : Fin (m + 1)) → E i},
+  OptimizationDynamics.IsCyclicBlockCoordinateSequence X Φ x → Antitone fun k ↦ Φ (x k)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsCyclicBlockCoordinateSequence.antitone_obj
+
+/--
+info: @OptimizationDynamics.cyclicBlockCoordinate_sweep_exists : ∀ {m : ℕ} {E : Fin (m + 1) → Type u_1}
+  [inst : (i : Fin (m + 1)) → TopologicalSpace (E i)] [∀ (i : Fin (m + 1)), T2Space (E i)]
+  {X : (i : Fin (m + 1)) → Set (E i)} {Φ : ((i : Fin (m + 1)) → E i) → EReal} {c : EReal},
+  LowerSemicontinuous Φ →
+    IsCompact {z | z ∈ Set.univ.pi X ∧ Φ z ≤ c} →
+      ∀ (p : (i : Fin (m + 1)) → E i),
+        p ∈ Set.univ.pi X ∧ Φ p ≤ c →
+          ∃ q,
+            (q ∈ Set.univ.pi X ∧ Φ q ≤ c) ∧
+              ∀ (i : Fin (m + 1)),
+                IsMinOn (fun y ↦ Φ (Function.update (OptimizationDynamics.cyclicBlockPrefix p q ↑i) i y)) (X i) (q i)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.cyclicBlockCoordinate_sweep_exists
+
+/--
+info: @OptimizationDynamics.cyclicBlockCoordinate_trajectory_exists : ∀ {m : ℕ} {E : Fin (m + 1) → Type u_1}
+  [inst : (i : Fin (m + 1)) → TopologicalSpace (E i)] [∀ (i : Fin (m + 1)), T2Space (E i)]
+  {X : (i : Fin (m + 1)) → Set (E i)} {Φ : ((i : Fin (m + 1)) → E i) → EReal},
+  ∀ p₀ ∈ Set.univ.pi X,
+    LowerSemicontinuous Φ →
+      IsCompact {z | z ∈ Set.univ.pi X ∧ Φ z ≤ Φ p₀} →
+        ∃ x,
+          x 0 = p₀ ∧
+            OptimizationDynamics.IsCyclicBlockCoordinateSequence X Φ x ∧
+              ∀ (n r : ℕ),
+                r ≤ m + 1 →
+                  OptimizationDynamics.cyclicBlockPrefix (x n) (x (n + 1)) r ∈ Set.univ.pi X ∧
+                    Φ (OptimizationDynamics.cyclicBlockPrefix (x n) (x (n + 1)) r) ≤ Φ p₀
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.cyclicBlockCoordinate_trajectory_exists
+
+/--
+info: @OptimizationDynamics.cyclicBlockCoordinate_subseq_minima : ∀ {m : ℕ} {E : Fin (m + 1) → Type u_1}
+  [inst : (i : Fin (m + 1)) → MetricSpace (E i)] {X : (i : Fin (m + 1)) → Set (E i)},
+  (∀ (i : Fin (m + 1)), IsClosed (X i)) →
+    ∀ {f : ((i : Fin (m + 1)) → E i) → ℝ},
+      Continuous f →
+        ∀ {g : (i : Fin (m + 1)) → E i → EReal},
+          (∀ (i : Fin (m + 1)) (y : E i), g i y ≠ ⊥) →
+            (∀ (i : Fin (m + 1)), LowerSemicontinuous (g i)) →
+              ∀ {x : ℕ → (i : Fin (m + 1)) → E i},
+                OptimizationDynamics.IsCyclicBlockCoordinateSequence X (fun z ↦ ↑(f z) + ∑ i, g i (z i)) x →
+                  ↑(f (x 0)) + ∑ i, g i (x 0 i) < ⊤ →
+                    (∀ (i : Fin (m + 1)), IsCompact (closure (Set.range fun n ↦ x n i))) →
+                      ∀ {xStar : (i : Fin (m + 1)) → E i},
+                        (∀ (i : Fin (m + 1)),
+                            ∀ u ∈ X i,
+                              ∀ v ∈ X i,
+                                IsMinOn
+                                    (fun y ↦ ↑(f (Function.update xStar i y)) + ∑ j, g j (Function.update xStar i y j))
+                                    (X i) u →
+                                  IsMinOn
+                                      (fun y ↦
+                                        ↑(f (Function.update xStar i y)) + ∑ j, g j (Function.update xStar i y j))
+                                      (X i) v →
+                                    u = v) →
+                          ∀ {φ : ℕ → ℕ},
+                            StrictMono φ →
+                              Filter.Tendsto (x ∘ φ) Filter.atTop (nhds xStar) →
+                                have Φ := fun z ↦ ↑(f z) + ∑ i, g i (z i);
+                                xStar ∈ Set.univ.pi X ∧
+                                  Φ xStar < ⊤ ∧
+                                    Φ xStar ≠ ⊥ ∧
+                                      ∀ (i : Fin (m + 1)),
+                                        IsMinOn (fun y ↦ Φ (Function.update xStar i y)) (X i) (xStar i)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.cyclicBlockCoordinate_subseq_minima
+
+/--
+info: @OptimizationDynamics.cyclicBlockCoordinate_cluster_minima : ∀ {m : ℕ} {E : Fin (m + 1) → Type u_1}
+  [inst : (i : Fin (m + 1)) → MetricSpace (E i)] {X : (i : Fin (m + 1)) → Set (E i)},
+  (∀ (i : Fin (m + 1)), IsClosed (X i)) →
+    ∀ {f : ((i : Fin (m + 1)) → E i) → ℝ},
+      Continuous f →
+        ∀ {g : (i : Fin (m + 1)) → E i → EReal},
+          (∀ (i : Fin (m + 1)) (y : E i), g i y ≠ ⊥) →
+            (∀ (i : Fin (m + 1)), LowerSemicontinuous (g i)) →
+              ∀ {x : ℕ → (i : Fin (m + 1)) → E i},
+                OptimizationDynamics.IsCyclicBlockCoordinateSequence X (fun z ↦ ↑(f z) + ∑ i, g i (z i)) x →
+                  ↑(f (x 0)) + ∑ i, g i (x 0 i) < ⊤ →
+                    (∀ (i : Fin (m + 1)), IsCompact (closure (Set.range fun n ↦ x n i))) →
+                      ∀ {xStar : (i : Fin (m + 1)) → E i},
+                        (∀ (i : Fin (m + 1)),
+                            ∀ u ∈ X i,
+                              ∀ v ∈ X i,
+                                IsMinOn
+                                    (fun y ↦ ↑(f (Function.update xStar i y)) + ∑ j, g j (Function.update xStar i y j))
+                                    (X i) u →
+                                  IsMinOn
+                                      (fun y ↦
+                                        ↑(f (Function.update xStar i y)) + ∑ j, g j (Function.update xStar i y j))
+                                      (X i) v →
+                                    u = v) →
+                          xStar ∈ OptimizationDynamics.trajectoryLimitSet Filter.atTop x →
+                            have Φ := fun z ↦ ↑(f z) + ∑ i, g i (z i);
+                            xStar ∈ Set.univ.pi X ∧
+                              Φ xStar < ⊤ ∧
+                                Φ xStar ≠ ⊥ ∧
+                                  ∀ (i : Fin (m + 1)), IsMinOn (fun y ↦ Φ (Function.update xStar i y)) (X i) (xStar i)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.cyclicBlockCoordinate_cluster_minima
+
+/--
+info: @OptimizationDynamics.twoBlockCoordinate_cluster_minima : ∀ {E : Fin 2 → Type u_1}
+  [inst : (i : Fin 2) → MetricSpace (E i)] {X : (i : Fin 2) → Set (E i)},
+  (∀ (i : Fin 2), IsClosed (X i)) →
+    ∀ {f : ((i : Fin 2) → E i) → ℝ},
+      Continuous f →
+        ∀ {g : (i : Fin 2) → E i → EReal},
+          (∀ (i : Fin 2) (y : E i), g i y ≠ ⊥) →
+            (∀ (i : Fin 2), LowerSemicontinuous (g i)) →
+              ∀ {x : ℕ → (i : Fin 2) → E i},
+                OptimizationDynamics.IsCyclicBlockCoordinateSequence X (fun z ↦ ↑(f z) + ∑ i, g i (z i)) x →
+                  ↑(f (x 0)) + ∑ i, g i (x 0 i) < ⊤ →
+                    (∀ (i : Fin 2), IsCompact (closure (Set.range fun n ↦ x n i))) →
+                      ∀ {xStar : (i : Fin 2) → E i},
+                        xStar ∈ OptimizationDynamics.trajectoryLimitSet Filter.atTop x →
+                          have Φ := fun z ↦ ↑(f z) + ∑ i, g i (z i);
+                          xStar ∈ Set.univ.pi X ∧
+                            Φ xStar < ⊤ ∧
+                              Φ xStar ≠ ⊥ ∧
+                                ∀ (i : Fin 2), IsMinOn (fun y ↦ Φ (Function.update xStar i y)) (X i) (xStar i)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.twoBlockCoordinate_cluster_minima
+
+/--
+info: @OptimizationDynamics.cyclicBlockCoordinate_regular_stationary_of_minima : ∀ {m : ℕ} {E : Fin (m + 1) → Type u_1}
+  [inst : (i : Fin (m + 1)) → NormedAddCommGroup (E i)] [inst_1 : (i : Fin (m + 1)) → NormedSpace ℝ (E i)]
+  {X : (i : Fin (m + 1)) → Set (E i)} {f : ((i : Fin (m + 1)) → E i) → ℝ} {xStar : (i : Fin (m + 1)) → E i},
+  DifferentiableAt ℝ f xStar →
+    ∀ {g : (i : Fin (m + 1)) → E i → EReal},
+      (∀ (i : Fin (m + 1)) (y : E i), g i y ≠ ⊥) →
+        xStar ∈ Set.univ.pi X →
+          (∀ (i : Fin (m + 1)),
+              IsMinOn (fun y ↦ ↑(f (Function.update xStar i y)) + ∑ j, g j (Function.update xStar i y j)) (X i)
+                (xStar i)) →
+            ↑(f xStar) + ∑ i, g i (xStar i) ≠ ⊤ →
+              0 ∈
+                OptimizationDynamics.VariationalAnalysis.frechetSubdiff
+                  (fun z ↦ ↑(f z) + ∑ i, g i (z i) + (Set.univ.pi X)ᶜ.indicator (fun x ↦ ⊤) z) xStar
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.cyclicBlockCoordinate_regular_stationary_of_minima
+
+/--
+info: @OptimizationDynamics.cyclicBlockCoordinate_stationary_trajectory_exists : ∀ {m : ℕ} {E : Fin (m + 1) → Type u_1}
+  [inst : (i : Fin (m + 1)) → NormedAddCommGroup (E i)] [inst_1 : (i : Fin (m + 1)) → NormedSpace ℝ (E i)]
+  {X : (i : Fin (m + 1)) → Set (E i)},
+  (∀ (i : Fin (m + 1)), IsClosed (X i)) →
+    ∀ {f : ((i : Fin (m + 1)) → E i) → ℝ},
+      Differentiable ℝ f →
+        ∀ {g : (i : Fin (m + 1)) → E i → EReal},
+          (∀ (i : Fin (m + 1)) (y : E i), g i y ≠ ⊥) →
+            (∀ (i : Fin (m + 1)), LowerSemicontinuous (g i)) →
+              ∀ p₀ ∈ Set.univ.pi X,
+                ↑(f p₀) + ∑ i, g i (p₀ i) < ⊤ →
+                  IsCompact {z | z ∈ Set.univ.pi X ∧ ↑(f z) + ∑ i, g i (z i) ≤ ↑(f p₀) + ∑ i, g i (p₀ i)} →
+                    (∀ p ∈ {z | z ∈ Set.univ.pi X ∧ ↑(f z) + ∑ i, g i (z i) ≤ ↑(f p₀) + ∑ i, g i (p₀ i)},
+                        ∀ (i : Fin (m + 1)),
+                          ∀ u ∈ X i,
+                            ∀ v ∈ X i,
+                              IsMinOn (fun y ↦ ↑(f (Function.update p i y)) + ∑ j, g j (Function.update p i y j)) (X i)
+                                  u →
+                                IsMinOn (fun y ↦ ↑(f (Function.update p i y)) + ∑ j, g j (Function.update p i y j))
+                                    (X i) v →
+                                  u = v) →
+                      have Φ := fun z ↦ ↑(f z) + ∑ i, g i (z i);
+                      have Ψ := fun z ↦ Φ z + (Set.univ.pi X)ᶜ.indicator (fun x ↦ ⊤) z;
+                      ∃ x,
+                        x 0 = p₀ ∧
+                          OptimizationDynamics.IsCyclicBlockCoordinateSequence X Φ x ∧
+                            (∀ (n : ℕ), x n ∈ {z | z ∈ Set.univ.pi X ∧ Φ z ≤ Φ p₀}) ∧
+                              (OptimizationDynamics.trajectoryLimitSet Filter.atTop x).Nonempty ∧
+                                IsCompact (OptimizationDynamics.trajectoryLimitSet Filter.atTop x) ∧
+                                  ∀ p ∈ OptimizationDynamics.trajectoryLimitSet Filter.atTop x,
+                                    p ∈ {z | z ∈ Set.univ.pi X ∧ Φ z ≤ Φ p₀} ∧
+                                      0 ∈ OptimizationDynamics.VariationalAnalysis.frechetSubdiff Ψ p ∧
+                                        0 ∈ OptimizationDynamics.VariationalAnalysis.limitingSubdiff Ψ p
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.cyclicBlockCoordinate_stationary_trajectory_exists
+
+/--
+info: @OptimizationDynamics.cyclicBlockCoordinate_trajectory_tendsto_of_unique_stationary : ∀ {m : ℕ}
+  {E : Fin (m + 1) → Type u_1} [inst : (i : Fin (m + 1)) → NormedAddCommGroup (E i)]
+  [inst_1 : (i : Fin (m + 1)) → NormedSpace ℝ (E i)] {X : (i : Fin (m + 1)) → Set (E i)},
+  (∀ (i : Fin (m + 1)), IsClosed (X i)) →
+    ∀ {f : ((i : Fin (m + 1)) → E i) → ℝ},
+      Differentiable ℝ f →
+        ∀ {g : (i : Fin (m + 1)) → E i → EReal},
+          (∀ (i : Fin (m + 1)) (y : E i), g i y ≠ ⊥) →
+            (∀ (i : Fin (m + 1)), LowerSemicontinuous (g i)) →
+              ∀ p₀ ∈ Set.univ.pi X,
+                ↑(f p₀) + ∑ i, g i (p₀ i) < ⊤ →
+                  IsCompact {z | z ∈ Set.univ.pi X ∧ ↑(f z) + ∑ i, g i (z i) ≤ ↑(f p₀) + ∑ i, g i (p₀ i)} →
+                    (∀ p ∈ {z | z ∈ Set.univ.pi X ∧ ↑(f z) + ∑ i, g i (z i) ≤ ↑(f p₀) + ∑ i, g i (p₀ i)},
+                        ∀ (i : Fin (m + 1)),
+                          ∀ u ∈ X i,
+                            ∀ v ∈ X i,
+                              IsMinOn (fun y ↦ ↑(f (Function.update p i y)) + ∑ j, g j (Function.update p i y j)) (X i)
+                                  u →
+                                IsMinOn (fun y ↦ ↑(f (Function.update p i y)) + ∑ j, g j (Function.update p i y j))
+                                    (X i) v →
+                                  u = v) →
+                      (∀ p ∈ {z | z ∈ Set.univ.pi X ∧ ↑(f z) + ∑ i, g i (z i) ≤ ↑(f p₀) + ∑ i, g i (p₀ i)},
+                          ∀ q ∈ {z | z ∈ Set.univ.pi X ∧ ↑(f z) + ∑ i, g i (z i) ≤ ↑(f p₀) + ∑ i, g i (p₀ i)},
+                            0 ∈
+                                OptimizationDynamics.VariationalAnalysis.limitingSubdiff
+                                  (fun z ↦ ↑(f z) + ∑ i, g i (z i) + (Set.univ.pi X)ᶜ.indicator (fun x ↦ ⊤) z) p →
+                              0 ∈
+                                  OptimizationDynamics.VariationalAnalysis.limitingSubdiff
+                                    (fun z ↦ ↑(f z) + ∑ i, g i (z i) + (Set.univ.pi X)ᶜ.indicator (fun x ↦ ⊤) z) q →
+                                p = q) →
+                        have Φ := fun z ↦ ↑(f z) + ∑ i, g i (z i);
+                        have Ψ := fun z ↦ Φ z + (Set.univ.pi X)ᶜ.indicator (fun x ↦ ⊤) z;
+                        ∃ x,
+                          x 0 = p₀ ∧
+                            OptimizationDynamics.IsCyclicBlockCoordinateSequence X Φ x ∧
+                              ∃ p ∈ {z | z ∈ Set.univ.pi X ∧ Φ z ≤ Φ p₀},
+                                Filter.Tendsto x Filter.atTop (nhds p) ∧
+                                  0 ∈ OptimizationDynamics.VariationalAnalysis.frechetSubdiff Ψ p ∧
+                                    0 ∈ OptimizationDynamics.VariationalAnalysis.limitingSubdiff Ψ p
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.cyclicBlockCoordinate_trajectory_tendsto_of_unique_stationary
+
+/--
+info: @OptimizationDynamics.twoBlockCoordinate_stationary_trajectory_exists : ∀ {E : Fin 2 → Type u_1}
+  [inst : (i : Fin 2) → NormedAddCommGroup (E i)] [inst_1 : (i : Fin 2) → NormedSpace ℝ (E i)]
+  {X : (i : Fin 2) → Set (E i)},
+  (∀ (i : Fin 2), IsClosed (X i)) →
+    ∀ {f : ((i : Fin 2) → E i) → ℝ},
+      Differentiable ℝ f →
+        ∀ {g : (i : Fin 2) → E i → EReal},
+          (∀ (i : Fin 2) (y : E i), g i y ≠ ⊥) →
+            (∀ (i : Fin 2), LowerSemicontinuous (g i)) →
+              ∀ p₀ ∈ Set.univ.pi X,
+                ↑(f p₀) + ∑ i, g i (p₀ i) < ⊤ →
+                  IsCompact {z | z ∈ Set.univ.pi X ∧ ↑(f z) + ∑ i, g i (z i) ≤ ↑(f p₀) + ∑ i, g i (p₀ i)} →
+                    have Φ := fun z ↦ ↑(f z) + ∑ i, g i (z i);
+                    have Ψ := fun z ↦ Φ z + (Set.univ.pi X)ᶜ.indicator (fun x ↦ ⊤) z;
+                    ∃ x,
+                      x 0 = p₀ ∧
+                        OptimizationDynamics.IsCyclicBlockCoordinateSequence X Φ x ∧
+                          (∀ (n : ℕ), x n ∈ {z | z ∈ Set.univ.pi X ∧ Φ z ≤ Φ p₀}) ∧
+                            (OptimizationDynamics.trajectoryLimitSet Filter.atTop x).Nonempty ∧
+                              IsCompact (OptimizationDynamics.trajectoryLimitSet Filter.atTop x) ∧
+                                ∀ p ∈ OptimizationDynamics.trajectoryLimitSet Filter.atTop x,
+                                  p ∈ {z | z ∈ Set.univ.pi X ∧ Φ z ≤ Φ p₀} ∧
+                                    0 ∈ OptimizationDynamics.VariationalAnalysis.frechetSubdiff Ψ p ∧
+                                      0 ∈ OptimizationDynamics.VariationalAnalysis.limitingSubdiff Ψ p
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.twoBlockCoordinate_stationary_trajectory_exists

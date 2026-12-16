@@ -12,6 +12,8 @@ public import OptimizationDynamics.Complexity.Interpolation.StronglyConvex
 public import OptimizationDynamics.Control
 public import OptimizationDynamics.Convergence.BlockCoordinate.Basic
 public import OptimizationDynamics.Convergence.BlockCoordinate.Cluster
+public import OptimizationDynamics.Convergence.BlockCoordinate.CyclicBasic
+public import OptimizationDynamics.Convergence.BlockCoordinate.CyclicCluster
 public import OptimizationDynamics.Convergence.Consensus.Geometric
 public import OptimizationDynamics.Convergence.DecisionProcess.PolicyIteration
 public import OptimizationDynamics.Convergence.DecisionProcess.QIteration
@@ -114,6 +116,7 @@ public import OptimizationDynamics.Dynamics.BilinearModes
 public import OptimizationDynamics.Dynamics.BilinearRotation
 public import OptimizationDynamics.Dynamics.BlockCoordinate
 public import OptimizationDynamics.Dynamics.Consensus
+public import OptimizationDynamics.Dynamics.CyclicBlockCoordinate
 public import OptimizationDynamics.Dynamics.Exp3
 public import OptimizationDynamics.Dynamics.FISTA
 public import OptimizationDynamics.Dynamics.Feedback

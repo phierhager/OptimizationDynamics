@@ -7,7 +7,7 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 176 classified results.
+Summary: 187 classified results.
 
 ## Overview
 
@@ -60,11 +60,22 @@ Summary: 176 classified results.
 - **proximalAlternating**, lastIterate, Constructed infinite proximal alternating path: `OptimizationDynamics.proximalAlternating_trajectory_exists` ([attouch2010])
 - **proximalAlternating**, lastIterate, Constructed finite-length alternating path and critical limit under local KL: `OptimizationDynamics.proximalAlternating_trajectory_tendsto_of_compact_sublevel` ([attouch2010])
 - **proximalAlternating**, lastIterate, Constructed successive proximal block minima: `OptimizationDynamics.proximalAlternating_update_exists` ([attouch2010])
+- **blockCoordinate**, lastIterate, Monotone nonincreasing exact cyclic objective values: `OptimizationDynamics.IsCyclicBlockCoordinateSequence.antitone_obj` ([paperlib2026s])
+- **blockCoordinate**, lastIterate, Intermediate objectives between consecutive cyclic sweep values: `OptimizationDynamics.IsCyclicBlockCoordinateSequence.prefix_bounds` ([paperlib2026s])
 - **blockCoordinate**, subsequential, Coordinatewise global optimality of cluster points: `OptimizationDynamics.blockCoordinate_cluster_minima_of_unique_first` ([paperlib2026r])
 - **blockCoordinate**, subsequential, Constructed path and nonempty compact critical limit set: `OptimizationDynamics.blockCoordinate_critical_trajectory_exists` ([paperlib2026r])
 - **blockCoordinate**, lastIterate, Constructed exact coordinate path in a compact initial sublevel: `OptimizationDynamics.blockCoordinate_trajectory_exists` ([paperlib2026r])
 - **blockCoordinate**, lastIterate, Constructed critical limit from a compact sublevel and critical uniqueness: `OptimizationDynamics.blockCoordinate_trajectory_tendsto_of_unique_critical` ([paperlib2026r])
 - **blockCoordinate**, lastIterate, Constructed two-block exact minima and monotone objective values: `OptimizationDynamics.blockCoordinate_update_exists` ([paperlib2026r])
+- **blockCoordinate**, subsequential, Finite-valued coordinatewise global minima at cluster points: `OptimizationDynamics.cyclicBlockCoordinate_cluster_minima` ([paperlib2026s])
+- **blockCoordinate**, lastIterate, Regular stationarity of finite feasible coordinate minima: `OptimizationDynamics.cyclicBlockCoordinate_regular_stationary_of_minima` ([paperlib2026s])
+- **blockCoordinate**, subsequential, Constructed cyclic path with nonempty compact regular-stationary limit set: `OptimizationDynamics.cyclicBlockCoordinate_stationary_trajectory_exists` ([paperlib2026s])
+- **blockCoordinate**, subsequential, Finite-valued coordinatewise global minima at cluster points: `OptimizationDynamics.cyclicBlockCoordinate_subseq_minima` ([paperlib2026s])
+- **blockCoordinate**, lastIterate, Constructed exact finite cyclic coordinate sweep: `OptimizationDynamics.cyclicBlockCoordinate_sweep_exists` ([paperlib2026s])
+- **blockCoordinate**, lastIterate, Constructed finite cyclic path and intermediate sublevel containment: `OptimizationDynamics.cyclicBlockCoordinate_trajectory_exists` ([paperlib2026s])
+- **blockCoordinate**, lastIterate, Constructed stationary limit under critical uniqueness: `OptimizationDynamics.cyclicBlockCoordinate_trajectory_tendsto_of_unique_stationary` ([paperlib2026s])
+- **blockCoordinate**, subsequential, Finite-valued coordinatewise global minima at cluster points: `OptimizationDynamics.twoBlockCoordinate_cluster_minima` ([paperlib2026s])
+- **blockCoordinate**, subsequential, Constructed cyclic path with nonempty compact regular-stationary limit set: `OptimizationDynamics.twoBlockCoordinate_stationary_trajectory_exists` ([paperlib2026s])
 - **picard**, lastIterate, weak convergence with summable additive errors and vanishing residual: `OptimizationDynamics.IsAveraged.inexact_weak_convergence` ([combettes2004], Perturbed iterations of averaged operators)
 - **picard**, lastIterate: `OptimizationDynamics.IsAveraged.iterate_weak_convergence` ([bauschke2017], Krasnosel'skiĭ–Mann iteration)
 - **krasnoselskiiMann**, lastIterate: `OptimizationDynamics.krasnoselskiiMann_weak_convergence` ([bauschke2017], Krasnosel'skiĭ–Mann iteration)

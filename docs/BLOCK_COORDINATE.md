@@ -3,6 +3,8 @@
 ```lean
 import OptimizationDynamics.Convergence.BlockCoordinate.Basic
 import OptimizationDynamics.Convergence.BlockCoordinate.Cluster
+import OptimizationDynamics.Convergence.BlockCoordinate.CyclicBasic
+import OptimizationDynamics.Convergence.BlockCoordinate.CyclicCluster
 ```
 
 The [update predicate](../OptimizationDynamics/Dynamics/BlockCoordinate.lean) uses the
@@ -51,6 +53,45 @@ If that initial sublevel has at most one critical point, the limit-set theorem c
 that point and proves convergence of the whole path to it. A critical point or limit is
 not an input. This uses mathlib's compact unique-cluster convergence theorem.
 
+## Finite constrained cyclic paths
+
+The finite interface uses heterogeneous blocks `E : Fin (m+1) → Type*`, coordinate
+constraints `X i`, and an extended-real objective. `cyclicBlockPrefix p q r` combines
+the first `r` new coordinates of `q` with the remaining old coordinates of `p`.
+`IsCyclicBlockCoordinateSequence X Φ x` records feasibility and actual successive
+`IsMinOn` conditions at those prefixes. It does not supply a minimizer oracle.
+
+Joint lower semicontinuity and one compact **feasible initial sublevel** construct
+every coordinate minimum, each whole sweep, and an infinite cyclic trajectory. All
+prefixes stay in the same sublevel. A compact fixed-coordinate fiber attains its minimum;
+feasible competitors outside the initial level have larger value. This needs only
+Hausdorff topological blocks, without boundedness or closedness of each whole constraint.
+
+## Nonsmooth cluster optimality and stationarity
+
+For `Φ(z) = (f(z) : EReal) + ∑ i, g i (z i)`, the cluster theorem assumes a continuous
+real coupling, lower-semicontinuous coordinate terms avoiding `⊥`, closed coordinate
+constraints, a finite starting value, and compact coordinate range closures. Metric
+blocks suffice; finite-dimensionality and ambient completeness are unnecessary.
+
+Slice uniqueness at the cluster point gives coordinatewise global optimality and a
+finite cluster value. The two-block theorem needs **no slice uniqueness**. Comparison
+with the cluster coordinate in the preceding sweep derives convergence of each nonsmooth
+coordinate value along the cluster subsequence; nonsmooth continuity and energy
+continuity are not supplied.
+
+On real normed blocks, differentiability of the coupling at a finite feasible coordinate
+minimum yields zero in the **shared regular subdifferential** of
+`Φ + (pi univ X)ᶜ.indicator (fun _ ↦ ⊤)`. Hence it also yields zero in the shared
+norm-limiting subdifferential. The proof uses coordinate Fermat rules, finite-product
+regular calculus, standard continuous-linear `single`/`proj`, and standard set indicators.
+It requires neither a separate indicator object nor continuous differentiability.
+
+The constructed-path theorem obtains a nonempty compact stationary limit set from one
+compact initial feasible sublevel and slice uniqueness there. For two blocks no uniqueness
+is required. At-most-one limiting stationary point in that sublevel constructs full
+trajectory convergence and the stationary limit; a limit or stationary point is not an input.
+
 ## Scope and regressions
 
 The [regressions](../OptimizationDynamicsTest/BlockCoordinate.lean) use the coupled
@@ -62,12 +103,25 @@ points. The explicit path `((-1)^n,0)` satisfies both exact minimum conditions a
 constant energy, yet has no limit. This prevents a convergence claim from compactness
 and monotone objective values alone.
 
-This is the two-block construction and its cluster theory. General finite-block
-cycles, broader nonsmooth stationarity, and block-coordinate rates remain outstanding
-in the research ledger. [Proximal alternating minimization](PROXIMAL_ALTERNATING.md)
+The [finite-cycle regressions](../OptimizationDynamicsTest/CyclicBlockCoordinate.lean)
+construct a coupled three-block path from `(1,1,1)` and identify its first sweep as
+`(1/2,3/5,16/25)`, testing sequential use of the new coordinates. Disconnected finite-domain
+penalties exercise nonsmooth path construction and regular stationary cluster points.
+A smooth three-block tie cycle has compact containment and exact minima at every update,
+yet one cluster point fails a coordinate minimum condition. Uniqueness cannot simply be
+removed from the general finite-cycle theorem.
+
+Unrestricted convex-cycle convergence without slice uniqueness, nonseparable nonsmooth
+extensions, and coordinate-specific rates remain outstanding in the research ledger.
+[Proximal alternating minimization](PROXIMAL_ALTERNATING.md)
 has its separate constructed descent and KL convergence results.
 
 The selected cluster argument was adapted from the fully read Apache-2.0 PaperLib
 alternating-minimization source at revision `6fbdced1be1cb1154052f19f5ca64052e32dc819`.
 The local result constructs the minima and weakens the source's uniqueness and
 compactness hypotheses. See the [compatibility audit](UPSTREAM_COMPATIBILITY.md).
+
+The finite-cycle nonsmooth proofs adapt the fully read Apache-2.0 PaperLib
+`Optimization/BlockCoordinateDescent/Convergence.lean` at that same revision. Local
+adaptations construct the paths, remove finite-dimensionality, and strengthen limiting
+stationarity to regular stationarity under pointwise differentiability.

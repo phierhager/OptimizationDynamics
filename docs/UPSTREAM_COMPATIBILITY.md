@@ -698,3 +698,43 @@ coordinate path with constant energy and no limit. The explicit `blockCoordinate
 key has a stable-key regression. The roadmap marks this two-block slice Partial, retaining
 general finite-block cycles, nonsmooth extensions, and rates as outstanding work. The
 Lean/mathlib and dependency pins are unchanged.
+
+## Constructed heterogeneous finite cycles and nonsmooth stationarity
+
+The [finite nonsmooth cyclic-descent source](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Optimization/BlockCoordinateDescent/Convergence.lean)
+was read in full (1,385 original lines; blob
+`7a2acdd72cd8c558f6ae7d993e18de979fdcf3a7`). The
+[multi-block Gauss--Seidel source](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Optimization/FirstOrder/BlockGaussSeidel/MultiBlock.lean)
+was also read in full (750 original lines; blob
+`0ea392cc8275914e11670800c376198e7f4a3ff5`). Both are audited at the same exact formal-papers
+revision as above. The selected adaptation keeps Apache-2.0 attribution. No entire foreign
+project build or dependency compatibility is claimed.
+
+The source's finite prefix and cyclic sequence are adapted to heterogeneous blocks and
+canonical `IsMinOn` conditions. One compact feasible initial sublevel and joint lower
+semicontinuity construct every slice minimum, sweep, intermediate state, and infinite path
+on Hausdorff topological blocks. Global minimizer selectors and an existing path are not
+inputs. No new minimum, indicator, or subdifferential object is introduced.
+
+For a continuous real coupling plus lower-semicontinuous extended-real coordinate terms
+avoiding bottom, coordinate-value convergence is derived from actual previous-sweep
+comparison inequalities. The source's finite-dimensional boundedness argument is replaced
+by compact coordinate range closures on arbitrary metric blocks. Slice uniqueness only at
+the cluster point gives finite-valued coordinate minima. The two-block theorem has no slice
+uniqueness assumption. Closed constraints and a finite start are explicit.
+
+Pointwise differentiability and finite feasible coordinate minima yield zero in the shared
+regular subdifferential, hence in the shared norm-limiting subdifferential. This strengthens
+the source's limiting conclusion and removes its continuous-differentiability requirement.
+It uses existing `ContinuousLinearMap.single` and `proj`, standard complement/top set
+indicators, regular Fermat, and shared finite-product calculus. Constructed paths have
+nonempty compact stationary limit sets. Uniqueness of limiting stationary points in the
+initial sublevel constructs full convergence and the actual limiting point.
+
+Regressions identify the first three-block quadratic sweep from `(1,1,1)` as
+`(1/2,3/5,16/25)`, construct stationary cluster sets for discontinuous penalties on a
+disconnected finite domain, and exhibit a compact exact three-block tie cycle with a cluster
+point failing coordinate optimality. The latter adapts the multi-block source's sharpness
+witness. Convex cycles without slice uniqueness, nonseparable nonsmooth extensions, and
+coordinate-specific rates remain explicit outstanding scope in entry 6.08. Toolchain and
+dependency pins remain unchanged.

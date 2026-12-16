@@ -1781,3 +1781,23 @@ unfolding during typeclass search. The periodic three-cycle regression computes
 the constructed original bias, proves the original Green series is not summable,
 and establishes the actual sampled mean without a supplied bias. The original
 toolchain, external dependencies and all earlier pinned contracts are retained.
+
+## Native finite row variances and constructed irreducible confidence
+
+The [finite variance module](../OptimizationDynamics/Probability/FiniteVariance.lean)
+uses mathlib's existing `ProbabilityTheory.variance`. The native
+`Moments/Variance` second-moment theorem was read before adding the bridge.
+`MemLp.of_bound` supplies the finite observable's second moment; native
+`variance_eq_sub` and the existing finite-kernel integral identity give exactly
+the original row expression. A native finite supremum of nonnegative-real
+variances constructs the budget. Original expectation monotonicity bounds it
+by the squared supremum norm. No variance definition or moment engine is copied.
+
+The [irreducible confidence module](IRREDUCIBLE_MARKOV_CONFIDENCE.md) reuses the
+proved original-data Poisson existence theorem and all four existing actual-path
+Poisson concentration interfaces. Native original row variances identify their
+conditional-variance expressions. The centered bias is constructed independently
+of the initial law and confidence parameters. Tests compute the constructed
+bias and unequal native row variances for original asymmetric rows, and zero
+native row variance for a periodic toggle. These extensions keep the same
+toolchain and dependency revisions and preserve all previous pinned statements.

@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 685 literature results, 2 original results, 329 folklore facts.
+Summary: 685 literature results, 2 original results, 333 folklore facts.
 
 ## Results from the literature
 
@@ -820,7 +820,11 @@ Summary: 685 literature results, 2 original results, 329 folklore facts.
 | `OptimizationDynamics.FiniteProbability.irreducible_holding_power_minorization` | **Constructed common-power minorization from original graph data.** Original irreducibility, stochastic rows and positive holding entries produce the power, positive minorization mass and common component used for quantitative mixing. |
 | `OptimizationDynamics.FiniteProbability.markovChain_expected_average_convergence` | The expected empirical average converges to the invariant expectation whenever the centered Poisson equation is solvable. |
 | `OptimizationDynamics.FiniteProbability.markovChain_expected_average_error_le` | A Poisson solution gives an explicit bound for the bias of finite expected averages. |
+| `OptimizationDynamics.FiniteProbability.markovChain_irreducible_bernstein` | **Constructed Bernstein tails from original finite irreducibility.** The centered original bias is constructed for every observable. Native original row variances construct its finite maximum budget; no supplied variance bound or one-step minorization is needed. |
+| `OptimizationDynamics.FiniteProbability.markovChain_irreducible_freedman` | **Constructed all-time Freedman bounds from original finite irreducibility.** The constructed original bias determines the random variance sum directly from native original row variances, simultaneously at every positive horizon and from every initial probability. |
 | `OptimizationDynamics.FiniteProbability.markovChain_irreducible_holding_mixing` | **Original irreducibility and holding imply quantitative mixing.** The positive common power, minorization, unique invariant probability and mixing bounds are all constructed from the original rows and graph/holding data. |
+| `OptimizationDynamics.FiniteProbability.markovChain_irreducible_sampled_concentration` | **Constructed empirical tails from original finite irreducibility.** The original rows and native graph construct the invariant mean and a positive uniform constant. Every original sampled average has the displayed exponential tail from every initial law, including for periodic chains. |
+| `OptimizationDynamics.FiniteProbability.markovChain_irreducible_self_normalized` | **Constructed self-normalized confidence from original finite irreducibility.** Native original row variances of the constructed centered bias select the actual confidence radius at every positive horizon. Neither the bias nor a variance budget or level-selection certificate is supplied by the caller. |
 | `OptimizationDynamics.FiniteProbability.markovChain_l1_error_le` | Every initial law approaches an invariant law at the Doeblin geometric rate. |
 | `OptimizationDynamics.FiniteProbability.markovChain_l1_mixing_le` | The distance between two evolving probability laws contracts geometrically. |
 | `OptimizationDynamics.FiniteProbability.markovChain_power_l1_error_le` | The invariant law of the original chain has the same geometric block error bound. |

@@ -7,7 +7,7 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 254 classified results.
+Summary: 258 classified results.
 
 ## Overview
 
@@ -119,8 +119,12 @@ Summary: 254 classified results.
 
 - **markovTransition**, inExpectation, O(1 / horizon): `OptimizationDynamics.FiniteProbability.markovChain_expected_average_convergence` (folklore)
 - **markovTransition**, inExpectation, 2 times Poisson-bias norm / horizon: `OptimizationDynamics.FiniteProbability.markovChain_expected_average_error_le` (folklore)
+- **markovTransition**, highProbability, constructed irreducible Bernstein tails with native row variances: `OptimizationDynamics.FiniteProbability.markovChain_irreducible_bernstein` (folklore)
+- **markovTransition**, highProbability, constructed irreducible all-time native variance-budget tail: `OptimizationDynamics.FiniteProbability.markovChain_irreducible_freedman` (folklore)
 - **markovTransition**, totalVariation, constructed geometric mixing from irreducibility and holding: `OptimizationDynamics.FiniteProbability.markovChain_irreducible_holding_mixing` (folklore)
+- **markovTransition**, highProbability, irreducible empirical tails with constructed bias constant: `OptimizationDynamics.FiniteProbability.markovChain_irreducible_sampled_concentration` (folklore)
 - **markovTransition**, almostSure, actual empirical averages for every finite irreducible chain: `OptimizationDynamics.FiniteProbability.markovChain_irreducible_sampled_strong_law` ([norris1997], Section 1.10, ergodic theorem)
+- **markovTransition**, highProbability, constructed irreducible all-time self-normalized confidence: `OptimizationDynamics.FiniteProbability.markovChain_irreducible_self_normalized` (folklore)
 - **markovTransition**, totalVariation, (1 - minorization mass)^n times initial distance: `OptimizationDynamics.FiniteProbability.markovChain_l1_error_le` (folklore)
 - **markovTransition**, totalVariation, (1 - minorization mass)^n: `OptimizationDynamics.FiniteProbability.markovChain_l1_mixing_le` (folklore)
 - **markovTransition**, totalVariation, power-minorization block error from the original invariant law: `OptimizationDynamics.FiniteProbability.markovChain_power_l1_error_le` (folklore)

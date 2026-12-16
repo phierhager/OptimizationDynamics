@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 683 literature results, 2 original results, 368 folklore facts.
+Summary: 683 literature results, 2 original results, 377 folklore facts.
 
 ## Results from the literature
 
@@ -716,6 +716,8 @@ Summary: 683 literature results, 2 original results, 368 folklore facts.
 | `LipschitzWith.hilbert_rademacher` | **Hilbert-valued Rademacher differentiation of real-parameter Lipschitz curves.** The target may be infinite dimensional and nonseparable. The actual integral velocity is constructed first, so no representation or a.e. differentiability is assumed. |
 | `MeasureTheory.AEStronglyMeasurable.apply_of_forall_of_continuousAt` | **Carathéodory superposition measurability.** Almost everywhere strong measurability of the argument, measurability of every fixed-state section, and almost everywhere continuity at the argument imply strong measurability of the composed map. The state space can be any topological space; no global separability hypothesis is imposed. |
 | `MeasureTheory.IsStoppingTime.condExp_stoppedValue` | Deterministic conditional identities transfer to an almost surely finite stopping time through the native stopped sigma-algebra. Integrability is required for the deterministic and stopped variables; no bounded stopping time is assumed. |
+| `MeasureTheory.ProbabilityMeasure.tendsto_of_wassersteinOneEDist` | Vanishing existing Wasserstein-1 cost implies native weak convergence. |
+| `MeasureTheory.ProbabilityMeasure.wassersteinOneEDist_eq_zero_iff` | The native-probability zero-cost interface reuses the existing more general unbundled separation theorem, preserving its original name and hypotheses. |
 | `MeasureTheory.convex_range_setIntegral` | **Convexity of the signed integral range.** The range over measurable subsets of a finite-dimensional integrable real vector map is convex under a finite atomless measure. |
 | `MeasureTheory.exists_measurableSet_setIntegral_eq_of_finite` | **Simultaneous measurable-weight Lyapunov splitting.** One measurable set replaces the same scalar weight in every member of a finite family of finite-dimensional integrable maps. |
 | `MeasureTheory.exists_partition_setIntegral_eq_fintype` | **Finite-index Lyapunov partition.** The measurable-weight simplex partition theorem holds for any finite nonempty index type and preserves all cross integrals and the glued sum. |
@@ -1041,9 +1043,16 @@ Summary: 683 literature results, 2 original results, 368 folklore facts.
 | `ProbabilityTheory.IsCoupling.exists_gluedCoupling_cost_le` | A pointwise triangular bound on measurable extended nonnegative costs constructs an endpoint coupling with cost bounded by the two prescribed leg costs. The joint law is constructed by disintegration, including zero and empty cases. |
 | `ProbabilityTheory.Kernel.compact_feller_invariant_probability` | Every weakly continuous Markov kernel on a nonempty compact separable metric space has an invariant probability, constructed from an arbitrary initial state. |
 | `ProbabilityTheory.Kernel.continuous_probabilityPush` | A weakly continuous original family of rows acts continuously on probabilities. |
+| `ProbabilityTheory.Kernel.coupling_wasserstein_contraction` | **Wasserstein contraction by a kernel coupling.** A one-step contraction of the original joint rows contracts the existing Wasserstein-1 cost of actual next laws. No optimal transport plan is assumed. |
 | `ProbabilityTheory.Kernel.foster_lyapunov_invariant_probability` | **Foster–Lyapunov invariant probability.** Original weakly continuous kernel rows and a continuous, inf-compact additive geometric drift function construct an actual native invariant probability with a finite moment. Tightness, a weakly convergent subsequence, and the invariant law are all conclusions. |
 | `ProbabilityTheory.Kernel.geometricDrift_bound` | **Geometric drift for Markov kernels.** If the chain cannot leave `S` and `∫⁻ V dκ x ≤ q V x` on `S` with `q < ∞`, then the `t`-th iterate of the Markov operator satisfies `T^t V ≤ q^t V` on `S`. |
 | `ProbabilityTheory.Kernel.krylov_bogoliubov_invariant_probability` | **Krylov–Bogoliubov invariant probability.** Weak continuity of the original kernel and tightness of its actual Cesàro orbit produce a native invariant probability and a convergent subsequence of those same orbit averages. |
+| `ProbabilityTheory.Kernel.markovChain_wasserstein_error_bound` | Actual chain laws approach a native invariant law at the original coupling rate. |
+| `ProbabilityTheory.Kernel.markovChain_wasserstein_invariant_unique` | A strict original coupling permits at most one invariant probability in each finite Wasserstein-distance class. |
+| `ProbabilityTheory.Kernel.markovChain_wasserstein_pair_convergence` | Strict contraction makes the Wasserstein distance between actual evolving laws tend to zero whenever their initial Wasserstein distance is finite. |
+| `ProbabilityTheory.Kernel.markovChain_wasserstein_weak_convergence` | A strict original kernel coupling gives weak convergence of the actual chain laws to a native invariant law at finite initial Wasserstein distance. |
+| `ProbabilityTheory.Kernel.randomMap_invariant_wasserstein_mixing` | **Mixing of original contractive random updates.** A measurable update, its statewise strict Lipschitz bound, and a finite original noise displacement at one anchor construct the actual invariant probability. Its first moment is finite, it is unique among finite-first-moment invariant laws, and every original law with finite first moment converges weakly to it with a geometric Wasserstein bound. |
+| `ProbabilityTheory.Kernel.randomMap_wasserstein_iterate_bound` | Original measurable statewise Lipschitz updates directly contract the actual Markov-law iterates. Both the transition and its coupling are constructed here. |
 | `ProbabilityTheory.WassersteinOneProbability.continuous_toProbabilityMeasure` | The native probability projection is continuous for the topology of weak convergence, by the quantitative Lipschitz expectation bound and native Portmanteau. |
 | `ProbabilityTheory.WassersteinOneProbability.dist_eq` | The constructed real metric is exactly the original real W1 cost on its finite domain. |
 | `ProbabilityTheory.WassersteinOneProbability.firstMoment_lt_top_iff` | Finiteness of a probability first moment is independent of its basepoint. |

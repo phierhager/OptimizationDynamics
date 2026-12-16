@@ -176,6 +176,14 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 
 ## Stochastic approximation, online learning, and games
 
+- [Couplings and Wasserstein mixing](COUPLING_MIXING.md) propagate existing
+  couplings through original joint kernels and derive geometric contraction of
+  actual marginal-law iterates. Original measurable random updates construct
+  synchronous couplings. Strict contraction and one finite noise-displacement
+  moment on a proper metric space construct a finite-moment invariant law,
+  prove its finite-moment uniqueness, and give geometric Wasserstein bounds and
+  weak convergence from every finite-first-moment initial law.
+
 - [Feller and Foster–Lyapunov invariant probabilities](FOSTER_LYAPUNOV.md) are
   constructed from original weakly continuous kernel rows. Compact state spaces
   need only an initial state; continuous inf-compact additive geometric drift

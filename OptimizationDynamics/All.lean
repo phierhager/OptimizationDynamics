@@ -70,6 +70,7 @@ public import OptimizationDynamics.Convergence.Inertial.NesterovLimit
 public import OptimizationDynamics.Convergence.Langevin.Synchronous
 public import OptimizationDynamics.Convergence.MarkovChain.Ergodic
 public import OptimizationDynamics.Convergence.MarkovChain.Mixing
+public import OptimizationDynamics.Convergence.MarkovChain.Wasserstein
 public import OptimizationDynamics.Convergence.MeanField.FiniteFictitiousPlay
 public import OptimizationDynamics.Convergence.Minty.Discrete
 public import OptimizationDynamics.Convergence.MirrorDescent.Expected
@@ -333,8 +334,10 @@ public import OptimizationDynamics.ForMathlib.MeasureTheory.Measure.LyapunovComp
 public import OptimizationDynamics.ForMathlib.Probability.FinitePrefix
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.Condexp
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.CondexpEval
+public import OptimizationDynamics.ForMathlib.Probability.Kernel.Coupling
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.Drift
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.Feller
+public import OptimizationDynamics.ForMathlib.Probability.Kernel.RandomMap
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.Trajectory
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.WeakContinuity
 public import OptimizationDynamics.ForMathlib.Probability.Martingale.Convergence
@@ -356,6 +359,7 @@ public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Separation
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Two
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.TwoMetric
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.TwoTriangle
+public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Weak
 public import OptimizationDynamics.ForMathlib.Topology.AsymptoticCompactness
 public import OptimizationDynamics.ForMathlib.Topology.ContinuousMap.Ascoli
 public import OptimizationDynamics.ForMathlib.Topology.ContinuousMap.Bounded.Lipschitz

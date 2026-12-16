@@ -71,6 +71,14 @@ metric conversion at the pinned mathlib revision.
 
 ## Remaining scope
 
+The [unbundled weak bridge](../OptimizationDynamics/ForMathlib/Probability/Wasserstein/Weak.lean)
+also derives native weak convergence from vanishing extended W1 cost along any
+countably generated filter, on pseudo-extended metric states with measurable
+opens. Neither law needs a finite first moment. It uses the original easy
+Lipschitz bound and native bounded-Lipschitz Portmanteau. The existing more
+general canonical Borel-measure separation theorem and its statement remain
+unchanged; its native-probability wrapper has a separate namespace.
+
 [General probability/Polish optimal plans](POLISH_TRANSPORT.md) are constructed
 for extended nonnegative lower-semicontinuous costs. W1 completeness when the
 state space is complete, a characterization of W1 convergence by weak convergence and moment

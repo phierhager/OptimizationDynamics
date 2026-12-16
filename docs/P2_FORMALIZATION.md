@@ -638,6 +638,33 @@ uniqueness, mixing and distribution-dependent dynamics remain separate. Full
 integrated gates precede the merge commit, with dependency pins and the first
 agent's branch unchanged.
 
+Upstream `c2c00da967c60a0b57993f4e3adb2d1f40e5a5b1` constructs original
+joint-kernel and same-noise random-map couplings and proves contraction of
+actual marginal-law iterates in the original extended W1 cost. Strict
+contraction gives weak convergence at finite initial cost and uniqueness in
+each finite-distance invariant class. Original measurable contractive random
+updates on proper second-countable Borel metric states construct an invariant
+law from one finite noise-displacement moment, with a derived first moment and
+geometric mixing from every finite-first-moment initial law. Gaussian
+autoregressive, zero-rate and unit-rate regressions check the actual laws.
+The weak bridge additionally handles vanishing unbundled extended W1 cost
+along countably generated filters without finite-moment assumptions.
+
+This integration preserves the existing broader canonical unbundled
+`ProbabilityTheory.wassersteinOneEDist_eq_zero_iff` and its old statement pin.
+The incoming native-probability statement is exposed as
+`MeasureTheory.ProbabilityMeasure.wassersteinOneEDist_eq_zero_iff`, with its
+proof replaced by an application of the existing theorem. The mixing uniqueness
+proof calls that wrapper; all other upstream kernel, random-map, weak-convergence
+and mixing proofs retain their original mathematics. Both regression files and
+taxonomy extensions are preserved exactly. All twenty-two incoming contracts
+are retained, with this one explicit namespace adaptation, after the existing
+991 pins. Entries 4.11 and 4.13 advance to Partial; P2 labels are unchanged.
+Measurable coupling selection, infinite-mass gluing, noncontractive mixing and
+invariant-law construction on nonproper complete states remain separate.
+The integrated branch runs every quality gate before the merge commit, without
+changing the first agent's branch or dependency pins.
+
 ## Existing P2 foundations, without inflated coverage
 
 - Finite discounted MFGs already construct occupancies, consistent equilibria,

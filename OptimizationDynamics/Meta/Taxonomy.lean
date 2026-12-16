@@ -43,6 +43,7 @@ def problemClasses : List (String × String) := [
   ("discountedMDP", "finite discounted Markov decision problems in cost form"),
   ("discountedStochasticGame", "finite discounted zero-sum stochastic games"),
   ("finiteMarkovChain", "finite-state Markov transition kernels and invariant laws"),
+  ("markovChain", "Markov transition kernels and invariant laws on measurable state spaces"),
   ("monotone", "monotone operators / monotone games"),
   ("stronglyMonotone", "strongly monotone operators / games"),
   ("cocoercive", "cocoercive operators"),
@@ -132,6 +133,7 @@ def algorithmClasses : List (String × String) := [
 /-- Modes of convergence, with descriptions. -/
 def modes : List (String × String) := [
   ("totalVariation", "convergence in total variation of probability laws"),
+  ("wassersteinOne", "convergence of probability laws in Wasserstein-1 transport cost"),
   ("ergodic", "convergence of averaged iterates"),
   ("lastIterate", "convergence of the last iterate"),
   ("flowTracking", "vanishing tracking error over bounded forward time windows"),

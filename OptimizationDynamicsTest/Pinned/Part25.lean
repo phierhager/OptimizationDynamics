@@ -365,3 +365,111 @@ info: @ProbabilityTheory.exists_wasserstein_barycenter_of_compact : ∀ {X : Typ
 -/
 #guard_msgs (whitespace := lax) in
 #check @ProbabilityTheory.exists_wasserstein_barycenter_of_compact
+
+/--
+info: @ProbabilityTheory.IsCoupling.comp_kernel : ∀ {S : Type u_1} {T : Type u_2} [inst : MeasurableSpace S]
+  [inst_1 : MeasurableSpace T] {π : MeasureTheory.Measure (S × T)} {μ : MeasureTheory.Measure S}
+  {ν : MeasureTheory.Measure T},
+  ProbabilityTheory.IsCoupling π μ ν →
+    ∀ (K : ProbabilityTheory.Kernel S S) (L : ProbabilityTheory.Kernel T T)
+      (C : ProbabilityTheory.Kernel (S × T) (S × T)),
+      (∀ (p : S × T), ProbabilityTheory.IsCoupling (C p) (K p.1) (L p.2)) →
+        ProbabilityTheory.IsCoupling (π.bind ⇑C) (μ.bind ⇑K) (ν.bind ⇑L)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.IsCoupling.comp_kernel
+
+/--
+info: @ProbabilityTheory.IsCoupling.iterate_probabilityPush : ∀ {S : Type u_1} {T : Type u_2} [inst : MeasurableSpace S]
+  [inst_1 : MeasurableSpace T] (K : ProbabilityTheory.Kernel S S) [inst_2 : ProbabilityTheory.IsMarkovKernel K]
+  (L : ProbabilityTheory.Kernel T T) [inst_3 : ProbabilityTheory.IsMarkovKernel L]
+  (C : ProbabilityTheory.Kernel (S × T) (S × T)) [inst_4 : ProbabilityTheory.IsMarkovKernel C],
+  (∀ (p : S × T), ProbabilityTheory.IsCoupling (C p) (K p.1) (L p.2)) →
+    ∀ {π : MeasureTheory.ProbabilityMeasure (S × T)} {μ : MeasureTheory.ProbabilityMeasure S}
+      {ν : MeasureTheory.ProbabilityMeasure T},
+      ProbabilityTheory.IsCoupling ↑π ↑μ ↑ν →
+        ∀ (n : ℕ),
+          ProbabilityTheory.IsCoupling ↑(C.probabilityPush^[n] π) ↑(K.probabilityPush^[n] μ) ↑(L.probabilityPush^[n] ν)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.IsCoupling.iterate_probabilityPush
+
+/--
+info: @ProbabilityTheory.Kernel.lintegral_edist_probabilityPush_le : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  [inst_1 : PseudoMetricSpace S] [SecondCountableTopology S] [OpensMeasurableSpace S]
+  (C : ProbabilityTheory.Kernel (S × S) (S × S)) [inst_4 : ProbabilityTheory.IsMarkovKernel C] (q : NNReal),
+  (∀ (p : S × S), ∫⁻ (z : S × S), edist z.1 z.2 ∂C p ≤ ↑q * edist p.1 p.2) →
+    ∀ (π : MeasureTheory.ProbabilityMeasure (S × S)),
+      ∫⁻ (z : S × S), edist z.1 z.2 ∂↑(C.probabilityPush π) ≤ ↑q * ∫⁻ (p : S × S), edist p.1 p.2 ∂↑π
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.Kernel.lintegral_edist_probabilityPush_le
+
+/--
+info: @ProbabilityTheory.Kernel.coupling_wasserstein_contraction : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  [inst_1 : PseudoMetricSpace S] [SecondCountableTopology S] [OpensMeasurableSpace S] (K : ProbabilityTheory.Kernel S S)
+  [inst_4 : ProbabilityTheory.IsMarkovKernel K] (C : ProbabilityTheory.Kernel (S × S) (S × S))
+  [ProbabilityTheory.IsMarkovKernel C],
+  (∀ (p : S × S), ProbabilityTheory.IsCoupling (C p) (K p.1) (K p.2)) →
+    ∀ (q : NNReal),
+      (∀ (p : S × S), ∫⁻ (z : S × S), edist z.1 z.2 ∂C p ≤ ↑q * edist p.1 p.2) →
+        ∀ (μ ν : MeasureTheory.ProbabilityMeasure S),
+          ProbabilityTheory.wassersteinOneEDist ↑(K.probabilityPush μ) ↑(K.probabilityPush ν) ≤
+            ↑q * ProbabilityTheory.wassersteinOneEDist ↑μ ↑ν
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.Kernel.coupling_wasserstein_contraction
+
+/--
+info: @ProbabilityTheory.Kernel.coupling_wasserstein_iterate_bound : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  [inst_1 : PseudoMetricSpace S] [SecondCountableTopology S] [OpensMeasurableSpace S] (K : ProbabilityTheory.Kernel S S)
+  [inst_4 : ProbabilityTheory.IsMarkovKernel K] (C : ProbabilityTheory.Kernel (S × S) (S × S))
+  [ProbabilityTheory.IsMarkovKernel C],
+  (∀ (p : S × S), ProbabilityTheory.IsCoupling (C p) (K p.1) (K p.2)) →
+    ∀ (q : NNReal),
+      (∀ (p : S × S), ∫⁻ (z : S × S), edist z.1 z.2 ∂C p ≤ ↑q * edist p.1 p.2) →
+        ∀ (μ ν : MeasureTheory.ProbabilityMeasure S) (n : ℕ),
+          ProbabilityTheory.wassersteinOneEDist ↑(K.probabilityPush^[n] μ) ↑(K.probabilityPush^[n] ν) ≤
+            ↑q ^ n * ProbabilityTheory.wassersteinOneEDist ↑μ ↑ν
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.Kernel.coupling_wasserstein_iterate_bound
+
+/--
+info: @ProbabilityTheory.Kernel.randomMap : {S : Type u_1} →
+  {T : Type u_2} →
+    {N : Type u_3} →
+      [inst : MeasurableSpace S] →
+        [inst_1 : MeasurableSpace T] →
+          [inst_2 : MeasurableSpace N] → MeasureTheory.ProbabilityMeasure N → (S × N → T) → ProbabilityTheory.Kernel S T
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.Kernel.randomMap
+
+/--
+info: @ProbabilityTheory.Kernel.randomMap_apply : ∀ {S : Type u_1} {T : Type u_2} {N : Type u_3} [inst : MeasurableSpace S]
+  [inst_1 : MeasurableSpace T] [inst_2 : MeasurableSpace N] (ν : MeasureTheory.ProbabilityMeasure N) {F : S × N → T},
+  Measurable F → ∀ (x : S), (ProbabilityTheory.Kernel.randomMap ν F) x = MeasureTheory.Measure.map (fun ξ ↦ F (x, ξ)) ↑ν
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.Kernel.randomMap_apply
+
+/--
+info: @ProbabilityTheory.Kernel.isMarkovKernel_randomMap : ∀ {S : Type u_1} {T : Type u_2} {N : Type u_3}
+  [inst : MeasurableSpace S] [inst_1 : MeasurableSpace T] [inst_2 : MeasurableSpace N]
+  (ν : MeasureTheory.ProbabilityMeasure N) {F : S × N → T},
+  Measurable F → ProbabilityTheory.IsMarkovKernel (ProbabilityTheory.Kernel.randomMap ν F)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.Kernel.isMarkovKernel_randomMap
+
+/--
+info: @ProbabilityTheory.Kernel.continuous_randomMap : ∀ {S : Type u_1} {T : Type u_2} {N : Type u_3}
+  [inst : MeasurableSpace S] [inst_1 : MeasurableSpace T] [inst_2 : MeasurableSpace N] [inst_3 : TopologicalSpace S]
+  [FirstCountableTopology S] [inst_5 : TopologicalSpace T] [inst_6 : OpensMeasurableSpace T]
+  (ν : MeasureTheory.ProbabilityMeasure N) {F : S × N → T} (hF : Measurable F),
+  (∀ (ξ : N), Continuous fun x ↦ F (x, ξ)) →
+    Continuous fun x ↦ ((ProbabilityTheory.Kernel.randomMap ν F) x).toProbabilityMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.Kernel.continuous_randomMap

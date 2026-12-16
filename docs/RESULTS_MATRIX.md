@@ -7,7 +7,7 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 163 classified results.
+Summary: 165 classified results.
 
 ## Overview
 
@@ -53,6 +53,7 @@ Summary: 163 classified results.
 - **proximalGradient**, lastIterate, Constructed accepted step with uniform descent and relative error: `OptimizationDynamics.proximalGradient_backtracking_residual_le` ([paperlib2026q])
 - **proximalGradient**, lastIterate, Finite backtracking and positive uniform stepsize bound: `OptimizationDynamics.proximalGradient_backtracking_stepsize_le_of_quadratic_upper` ([paperlib2026q])
 - **proximalGradient**, lastIterate, Constructed trajectory with uniform descent and relative error: `OptimizationDynamics.proximalGradient_backtracking_trajectory_residual_le` ([paperlib2026q])
+- **proximalGradient**, lastIterate, Constructed finite-length path and critical limit under local KL: `OptimizationDynamics.proximalGradient_backtracking_trajectory_tendsto_of_compact_sublevel` ([attouch2013], Theorem 2.9, constructed proximal-gradient specialization)
 - **picard**, lastIterate, weak convergence with summable additive errors and vanishing residual: `OptimizationDynamics.IsAveraged.inexact_weak_convergence` ([combettes2004], Perturbed iterations of averaged operators)
 - **picard**, lastIterate: `OptimizationDynamics.IsAveraged.iterate_weak_convergence` ([bauschke2017], Krasnosel'skiĭ–Mann iteration)
 - **krasnoselskiiMann**, lastIterate: `OptimizationDynamics.krasnoselskiiMann_weak_convergence` ([bauschke2017], Krasnosel'skiĭ–Mann iteration)
@@ -263,6 +264,7 @@ Summary: 163 classified results.
 - **sufficientDecrease**, lastIterate, KL exponent objective trichotomy: `OptimizationDynamics.kurdykaLojasiewicz_objective_rate_trichotomy` ([paperlib2026p])
 - **sufficientDecrease**, lastIterate, KL exponent iterate trichotomy: `OptimizationDynamics.kurdykaLojasiewicz_rate_trichotomy` ([paperlib2026p])
 - **sufficientDecrease**, lastIterate, Two-step KL descent estimate: `OptimizationDynamics.kurdykaLojasiewicz_step_bound` ([attouch2013], Theorem 2.9, two-step estimate)
+- **sufficientDecrease**, lastIterate, Constructed cluster level, finite length, and critical limit: `OptimizationDynamics.subdiffKL_critical_convergence_of_compact_descent` ([paperlib2026q])
 - **sufficientDecrease**, lastIterate, Finite length and critical convergence: `OptimizationDynamics.subdiffKL_critical_convergence_of_local_compact` ([attouch2013], Theorem 2.9, critical convergence)
 - **sufficientDecrease**, lastIterate, Constructed critical limit with KL exponent trichotomy: `OptimizationDynamics.subdiffKL_critical_rate_trichotomy_of_local_compact` ([paperlib2026p])
 - **sufficientDecrease**, lastIterate, Finite length from local subdifferential KL: `OptimizationDynamics.subdiffKL_finite_length_of_local_compact` ([attouch2013], Theorem 2.9, intrinsic finite length)

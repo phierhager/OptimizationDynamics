@@ -6,8 +6,8 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.Dynamics.OmegaLimit
-public import Mathlib.Topology.MetricSpace.Defs
-import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+import OptimizationDynamics.Meta.Provenance
 
 /-!
 # Limit sets of trajectories
@@ -60,6 +60,23 @@ theorem eventually_mem_of_trajectoryLimitSet_subset [T2Space X]
   have hm := eventually_mapsTo_of_isCompact_absorbing_of_isOpen_of_omegaLimit_subset
     l (fun t (_ : Unit) ↦ x t) {()} hK (hx.mono fun _ ht _ _ ↦ ht) hU hsub
   exact hm.mono fun _ ht ↦ ht (mem_singleton ())
+
+/-- **Metric attraction to the actual trajectory limit set.** Eventual compact containment
+implies that distance to the existing limit set tends to zero, along any filter.
+This differs from [paperlib2026q] by reusing `trajectoryLimitSet` and its open-neighborhood
+attraction theorem, without a new cluster-set definition, properness, or sequence extraction. -/
+@[main_result, cite paperlib2026q (relation := adapted)]
+theorem trajectoryLimitSet_inf_dist_tendsto {Y : Type*} [MetricSpace Y]
+    {x : T → Y} {K : Set Y} (hK : IsCompact K) (hx : ∀ᶠ t in l, x t ∈ K) :
+    Tendsto (fun t ↦ Metric.infDist (x t) (trajectoryLimitSet l x)) l (𝓝 0) := by
+  refine tendsto_order.2 ⟨fun a ha ↦ Eventually.of_forall fun _ ↦
+    ha.trans_le Metric.infDist_nonneg, fun b hb ↦ ?_⟩
+  exact eventually_mem_of_trajectoryLimitSet_subset hK hx
+    (isOpen_lt (Metric.continuous_infDist_pt _) continuous_const)
+    (fun z hz ↦ by
+      change Metric.infDist z (trajectoryLimitSet l x) < b
+      rw [Metric.infDist_zero_of_mem hz]
+      exact hb)
 
 theorem trajectoryLimitSet_flow_eq {T : Type*} [TopologicalSpace T] [AddZero T]
     (l : Filter T) (ϕ : Flow T X) (p : X) :

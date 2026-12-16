@@ -2,6 +2,10 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.trajectoryLimitSet_inf_dist_tendsto" = "Metric attraction to the existing trajectory limit set from eventual compact containment along arbitrary filters"
+"OptimizationDynamics.Prox.apply_le_model_of_mem_proximalPoints" = "Uniform proximal comparison with a feasible competitor under a bounded inverse parameter"
+"OptimizationDynamics.subdiffKL_critical_convergence_of_compact_descent" = "Constructed finite cluster level, cluster criticality, and finite-length KL convergence from compact descent"
+"OptimizationDynamics.proximalGradient_backtracking_trajectory_tendsto_of_compact_sublevel" = "Constructed proximal-gradient KL convergence from a compact sublevel with derived subsequence energy continuity"
 "OptimizationDynamics.Prox.nonempty_proximalPoints_toReal_of_lowerSemicontinuous" = "Constructed nonconvex proximal minimizers on proper normed groups with nonclosed effective domains"
 "OptimizationDynamics.Prox.innerSL_mem_frechetSubdiff_of_mem_proximalPoints" = "Actual regular subgradient residual of a nonconvex effective-domain proximal point"
 "OptimizationDynamics.Prox.apply_add_le_sub_of_mem_proximalPoints" = "Extended-real nonconvex proximal-gradient sufficient decrease from a quadratic model"

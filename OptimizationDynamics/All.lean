@@ -14,6 +14,7 @@ public import OptimizationDynamics.Convergence.Consensus.Geometric
 public import OptimizationDynamics.Convergence.DecisionProcess.PolicyIteration
 public import OptimizationDynamics.Convergence.DecisionProcess.QIteration
 public import OptimizationDynamics.Convergence.DecisionProcess.ValueIteration
+public import OptimizationDynamics.Convergence.Descent.CompactKL
 public import OptimizationDynamics.Convergence.Descent.KLRate
 public import OptimizationDynamics.Convergence.Descent.KurdykaLojasiewicz
 public import OptimizationDynamics.Convergence.Descent.SubdiffKL
@@ -74,6 +75,7 @@ public import OptimizationDynamics.Convergence.Popov.Projected
 public import OptimizationDynamics.Convergence.ProjectedGradient
 public import OptimizationDynamics.Convergence.ProximalGradient.AcceleratedStrong
 public import OptimizationDynamics.Convergence.ProximalGradient.Backtracking
+public import OptimizationDynamics.Convergence.ProximalGradient.BacktrackingKL
 public import OptimizationDynamics.Convergence.ProximalGradient.Basic
 public import OptimizationDynamics.Convergence.ProximalGradient.FISTA
 public import OptimizationDynamics.Convergence.ProximalGradient.Strong

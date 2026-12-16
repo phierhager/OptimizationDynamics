@@ -3,6 +3,7 @@
 ```lean
 import OptimizationDynamics.Prox.Nonconvex
 import OptimizationDynamics.Convergence.ProximalGradient.Backtracking
+import OptimizationDynamics.Convergence.ProximalGradient.BacktrackingKL
 ```
 
 The [proximal foundation](../OptimizationDynamics/Prox/Nonconvex.lean) reuses
@@ -64,10 +65,33 @@ lie outside the effective domain; every subsequent iterate has finite energy. Ch
 used to construct minimizers, so this is a mathematical existence result rather than an
 executable numerical implementation.
 
-The trajectory theorem establishes the uniform descent and relative-error data used by
-the [intrinsic KL theory](SUBDIFF_KL.md). Convergence additionally requires its KL,
-compact-attraction, and energy-limit hypotheses. Two-block proximal alternating
-minimization remains a separate construction.
+## Constructed critical convergence
+
+The [KL specialization](../OptimizationDynamics/Convergence/ProximalGradient/BacktrackingKL.lean)
+constructs an actual accepted path of finite length and its critical limit when the initial
+point is finite, its initial **composite sublevel set is compact**, and the composite has
+the local intrinsic KL property at critical points. The other proximal and smoothness
+hypotheses above are retained. No trajectory, subgradient, energy limit, common cluster
+level, or subsequence energy-continuity assumption is supplied.
+
+The proof confines the constructed path to that compact sublevel. Lower semicontinuity
+supplies a finite minimum there, and sufficient decrease makes the steps vanish. For a
+subsequence approaching a cluster point, its preceding iterates approach the same point.
+Proximal minimality compares the nonsmooth value with that finite cluster point; the
+uniform inverse-stepsize bound makes the comparison errors vanish. Lower semicontinuity
+gives the reverse limiting inequality. Thus energies converge to the finite cluster value
+even when the nonsmooth term is discontinuous. The first iterate supplies an actual
+subgradient; shifting the generic KL input avoids assuming one at the initial point.
+
+The [compact-descent bridge](../OptimizationDynamics/Convergence/Descent/CompactKL.lean)
+uses the existing `trajectoryLimitSet`. For arbitrary real normed spaces it constructs
+the common finite cluster level and every cluster point's criticality from eventual
+compact containment, descent, actual subgradients, and finite matching energies along
+convergent subsequences. It then reuses the intrinsic KL theorem to construct the whole
+sequence's limit without ambient completeness. The proximal specialization **proves**
+that subsequence condition. The limit-set module also proves distance attraction along
+any filter from eventual compact containment, using its existing open-neighborhood result.
+Two-block proximal alternating minimization remains a separate construction.
 
 ## Regressions and provenance
 
@@ -78,6 +102,11 @@ supplied selector. A reciprocal-square extended-real barrier tests a nonclosed e
 domain, infinite initial energy, and a finite minimizer. A quadratic smooth objective
 forces at least two backtracking reductions. Zero parameters and a negative quartic
 demonstrate empty fibers when the positivity or real-lower-bound hypotheses are dropped.
+The [convergence regressions](../OptimizationDynamicsTest/BacktrackingKL.lean) construct a
+norm descent from a noncritical initial point to zero, and handle an infinite-off-domain
+penalty on the disconnected set `{0,1}` and prove its discontinuity. The quadratic compact-descent regression supplies
+neither a constant cluster level nor an energy limit; metric attraction is also checked
+along a neighborhood filter.
 
 Selected arguments were adapted from the fully read Apache-2.0 PaperLib proximal-alternating
 source at revision `6fbdced1be1cb1154052f19f5ca64052e32dc819`; see the

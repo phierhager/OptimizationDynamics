@@ -4,6 +4,7 @@ SPDX-License-Identifier: Apache-2.0
 -/
 
 import OptimizationDynamics.Convergence.Descent.KLRate
+import OptimizationDynamics.Convergence.Descent.CompactKL
 import OptimizationDynamics.ForMathlib.Analysis.Calculus.SubdiffKLNorm
 import OptimizationDynamics.ForMathlib.Analysis.Calculus.ClarkeGraph
 import Mathlib.Analysis.Calculus.Deriv.Pow
@@ -187,5 +188,34 @@ example : ∃ q ∈ Ioo (0 : ℝ) 1, ∃ K > (0 : ℝ), ∃ N,
       one_pos (by norm_num) (fun n ↦ quadGrad_mem (iter n))
       quad_decrease quad_relative_error iter_attracted quad_energy_lim
   simpa only [mem_singleton_iff.mp hz] using hgeom (by norm_num)
+
+-- Compact containment constructs the common cluster level; none is supplied here.
+example : Summable (fun n ↦ dist (iter n) (iter (n + 1))) ∧
+    ∃ z ∈ trajectoryLimitSet atTop iter, Tendsto iter atTop (𝓝 z) ∧
+      (0 : StrongDual ℝ ℝ) ∈ limitingSubdiff quad z := by
+  obtain ⟨_, _, hsum, hlimit⟩ := subdiffKL_critical_convergence_of_compact_descent
+    (φ := quad) (K := Icc (0 : ℝ) 1) (a := 1) (b := 2)
+    (ξ := fun n ↦ quadGrad (iter n)) isCompact_Icc
+    (Eventually.of_forall fun n ↦ ⟨(iter_pos n).le,
+      pow_le_one₀ (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num)⟩)
+    one_pos (by norm_num) (fun n ↦ quadGrad_mem (iter n))
+    quad_decrease quad_relative_error
+    (fun z σ _ hlim ↦ ⟨EReal.coe_ne_bot _, EReal.coe_ne_top _, by
+      simpa only [quad, EReal.toReal_coe, Function.comp_apply] using hlim.pow 2⟩)
+    (fun z hzero ↦ by
+      have hh := limitingSubdiff_coe_subset_clarkeSubdiff (fun t : ℝ ↦ t ^ 2) z hzero
+      rw [(square_strict_derivative z).clarkeSubdiff_eq_singleton, mem_singleton_iff] at hh
+      have heq := congrArg (fun ξ : StrongDual ℝ ℝ ↦ ξ 1) hh
+      simp only [zero_apply, quadGrad, smul_apply, ContinuousLinearMap.id_apply,
+        smul_eq_mul, mul_one] at heq
+      have hz : z = 0 := by linarith only [heq]
+      simpa only [hz] using quad_kl)
+  exact ⟨hsum, hlimit⟩
+
+-- The metric-attraction bridge works along a neighborhood filter, not just atTop on ℕ.
+example : Tendsto (fun r : ℝ ↦ Metric.infDist r
+    (trajectoryLimitSet (𝓝 (0 : ℝ)) (fun r : ℝ ↦ r))) (𝓝 0) (𝓝 0) := by
+  exact trajectoryLimitSet_inf_dist_tendsto (isCompact_closedBall (0 : ℝ) 1)
+    (Metric.closedBall_mem_nhds (0 : ℝ) one_pos)
 
 end OptimizationDynamicsTest.SubdiffKL

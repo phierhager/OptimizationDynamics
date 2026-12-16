@@ -600,3 +600,29 @@ outside its proximal fiber, a nonclosed barrier domain with an infinite initial 
 backtracking reductions, and empty fibers without parameter positivity or a real lower bound.
 This is the one-block proximal-gradient construction; two-block alternating minimization and
 its convergence remain separate work. Lean, mathlib, and dependency pins are unchanged.
+
+
+## Compact cluster levels and constructed proximal KL convergence
+
+The abstract KL portion of the same fully read proximal-alternating source was selected
+for its monotone-energy/cluster-subsequence argument. The adaptation reuses the existing
+`trajectoryLimitSet`, scalar descent, and intrinsic KL convergence interfaces. Eventual
+compact containment replaces finite-dimensional boundedness. Common finite cluster energy,
+criticality of every cluster point, finite length, and an actual whole-sequence limit are
+constructed without ambient completeness. Finite matching energies along convergent
+subsequences remain an explicit assumption of this generic bridge. Metric distance
+attraction is proved along arbitrary filters from the existing neighborhood attraction
+result, rather than introducing a second cluster-set object or extracting more sequences.
+
+The actual proximal-gradient specialization then derives that subsequence energy condition.
+A compact initial composite sublevel contains the constructed path and supplies a finite
+lower energy bound. Descent makes steps vanish. Proximal minimization compares each new
+value with its finite cluster point, and the uniform inverse-stepsize bound makes the
+comparison error tend to zero. Lower semicontinuity supplies the reverse bound. Thus the
+nonsmooth term may be discontinuous. The constructed relative-error subgradients are shifted
+by one iterate so no initial subgradient is assumed. A finite start and local KL only at
+critical points construct an accepted path, finite length, matching energy convergence,
+and a critical limit in the initial sublevel. Regressions include a noncritical norm start,
+a disconnected infinite-off-domain penalty, a quadratic trajectory without supplied energy
+limit or cluster level, and attraction along a neighborhood filter. This remains a
+one-block proximal-gradient specialization; no two-block alternating theorem is claimed.

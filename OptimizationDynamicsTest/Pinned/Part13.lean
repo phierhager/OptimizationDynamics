@@ -127,3 +127,89 @@ info: @OptimizationDynamics.proximalGradient_backtracking_trajectory_residual_le
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.proximalGradient_backtracking_trajectory_residual_le
+
+/--
+info: @OptimizationDynamics.trajectoryLimitSet_inf_dist_tendsto : ∀ {T : Type u_1} {l : Filter T} {Y : Type u_2}
+  [inst : MetricSpace Y] {x : T → Y} {K : Set Y},
+  IsCompact K →
+    (∀ᶠ (t : T) in l, x t ∈ K) →
+      Filter.Tendsto (fun t ↦ Metric.infDist (x t) (OptimizationDynamics.trajectoryLimitSet l x)) l (nhds 0)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.trajectoryLimitSet_inf_dist_tendsto
+
+/--
+info: @OptimizationDynamics.Prox.apply_le_model_of_mem_proximalPoints : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] {f : H → ℝ} {s : Set H} {γ κ : ℝ} {x y v z : H},
+  0 < γ →
+    γ⁻¹ ≤ κ →
+      y ∈ OptimizationDynamics.proximalPoints γ f s (x - γ • v) →
+        z ∈ s → f y ≤ f z + inner ℝ v (z - y) + κ / 2 * ‖z - x‖ ^ 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Prox.apply_le_model_of_mem_proximalPoints
+
+/--
+info: @OptimizationDynamics.subdiffKL_critical_convergence_of_compact_descent : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {φ : E → EReal} {K : Set E} {a b : ℝ} {x : ℕ → E} {ξ : ℕ → E →L[ℝ] ℝ},
+  IsCompact K →
+    (∀ᶠ (n : ℕ) in Filter.atTop, x n ∈ K) →
+      0 < a →
+        0 < b →
+          (∀ (n : ℕ), ξ n ∈ OptimizationDynamics.VariationalAnalysis.limitingSubdiff φ (x n)) →
+            (∀ (n : ℕ), a * dist (x n) (x (n + 1)) ^ 2 ≤ (φ (x n)).toReal - (φ (x (n + 1))).toReal) →
+              (∀ (n : ℕ), ‖ξ (n + 1)‖ ≤ b * dist (x n) (x (n + 1))) →
+                (∀ (z : E) (σ : ℕ → ℕ),
+                    StrictMono σ →
+                      Filter.Tendsto (x ∘ σ) Filter.atTop (nhds z) →
+                        φ z ≠ ⊥ ∧
+                          φ z ≠ ⊤ ∧ Filter.Tendsto (fun j ↦ (φ (x (σ j))).toReal) Filter.atTop (nhds (φ z).toReal)) →
+                  (∀ (z : E),
+                      0 ∈ OptimizationDynamics.VariationalAnalysis.limitingSubdiff φ z →
+                        OptimizationDynamics.VariationalAnalysis.HasLocalSubdiffKLAt φ z) →
+                    (∃ c,
+                        Filter.Tendsto (fun n ↦ (φ (x n)).toReal) Filter.atTop (nhds c) ∧
+                          ∀ z ∈ OptimizationDynamics.trajectoryLimitSet Filter.atTop x, φ z = ↑c) ∧
+                      (∀ z ∈ OptimizationDynamics.trajectoryLimitSet Filter.atTop x,
+                          0 ∈ OptimizationDynamics.VariationalAnalysis.limitingSubdiff φ z) ∧
+                        (Summable fun n ↦ dist (x n) (x (n + 1))) ∧
+                          ∃ z ∈ OptimizationDynamics.trajectoryLimitSet Filter.atTop x,
+                            Filter.Tendsto x Filter.atTop (nhds z) ∧
+                              0 ∈ OptimizationDynamics.VariationalAnalysis.limitingSubdiff φ z
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.subdiffKL_critical_convergence_of_compact_descent
+
+/--
+info: @OptimizationDynamics.proximalGradient_backtracking_trajectory_tendsto_of_compact_sublevel : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [ProperSpace H] {h : H → ℝ} {F : H → H} {g : H → EReal}
+  {δ ρ initial : ℝ} {L : NNReal} (x₀ : H),
+  δ ∈ Set.Ioo 0 1 →
+    ρ ∈ Set.Ioo 0 1 →
+      0 < initial →
+        (∀ (z : H), g z ≠ ⊥) →
+          g x₀ ≠ ⊤ →
+            LowerSemicontinuous g →
+              (∃ m, ∀ (z : H), ↑m ≤ g z) →
+                (∀ (z : H), HasFDerivAt h ((innerSL ℝ) (F z)) z) →
+                  LipschitzWith L F →
+                    IsCompact {z | g z + ↑(h z) ≤ g x₀ + ↑(h x₀)} →
+                      (∀ (z : H),
+                          0 ∈ OptimizationDynamics.VariationalAnalysis.limitingSubdiff (fun w ↦ g w + ↑(h w)) z →
+                            OptimizationDynamics.VariationalAnalysis.HasLocalSubdiffKLAt (fun w ↦ g w + ↑(h w)) z) →
+                        ∃ x j,
+                          x 0 = x₀ ∧
+                            (∀ (n : ℕ),
+                                OptimizationDynamics.Splitting.IsProximalGradientBacktrackingUpdate h F g δ ρ initial
+                                  (x n) (j n) (x (n + 1))) ∧
+                              (Summable fun n ↦ dist (x n) (x (n + 1))) ∧
+                                ∃ z ∈ {z | g z + ↑(h z) ≤ g x₀ + ↑(h x₀)},
+                                  Filter.Tendsto x Filter.atTop (nhds z) ∧
+                                    0 ∈
+                                        OptimizationDynamics.VariationalAnalysis.limitingSubdiff (fun w ↦ g w + ↑(h w))
+                                          z ∧
+                                      Filter.Tendsto (fun n ↦ (g (x n) + ↑(h (x n))).toReal) Filter.atTop
+                                        (nhds (g z + ↑(h z)).toReal)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.proximalGradient_backtracking_trajectory_tendsto_of_compact_sublevel

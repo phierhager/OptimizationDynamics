@@ -188,6 +188,27 @@ private lemma proximalObjective_shift (γ : ℝ) (hγ : γ ≠ 0) (f : H → ℝ
   field_simp [hγ]
   ring
 
+/-- **Proximal comparison with a feasible competitor.** A proximal minimizer has a uniform
+real upper model at every feasible competitor when the inverse parameter is bounded above.
+The nonnegative proximal penalty at the minimizer can be discarded.
+This differs from [paperlib2026q] by exposing the comparison in the existing effective-domain
+representation for use with lower-semicontinuous, possibly discontinuous nonsmooth terms. -/
+@[main_result, cite paperlib2026q (relation := adapted)]
+theorem apply_le_model_of_mem_proximalPoints
+    {f : H → ℝ} {s : Set H} {γ κ : ℝ} {x y v z : H} (hγ : 0 < γ) (hinv : γ⁻¹ ≤ κ)
+    (hy : y ∈ proximalPoints γ f s (x - γ • v)) (hz : z ∈ s) :
+    f y ≤ f z + ⟪v, z - y⟫_ℝ + κ / 2 * ‖z - x‖ ^ 2 := by
+  have hh := hy.2 hz
+  change proximalObjective γ f (x - γ • v) y ≤ proximalObjective γ f (x - γ • v) z at hh
+  rw [proximalObjective_shift γ hγ.ne', proximalObjective_shift γ hγ.ne'] at hh
+  have hi : ⟪v, z - x⟫_ℝ - ⟪v, y - x⟫_ℝ = ⟪v, z - y⟫_ℝ := by
+    rw [← inner_sub_right]
+    congr 1
+    abel
+  have hbound := mul_le_mul_of_nonneg_right hinv (sq_nonneg ‖z - x‖)
+  have hpos : 0 ≤ γ⁻¹ * ‖y - x‖ ^ 2 := mul_nonneg (inv_nonneg.mpr hγ.le) (sq_nonneg _)
+  nlinarith only [hh, hi, hbound, hpos]
+
 /-- **Nonconvex proximal-gradient sufficient decrease.** A quadratic upper model of the
 smooth term and an actual effective-domain proximal point give the extended-real descent
 inequality. The initial nonsmooth value may be positive infinity; it is never converted

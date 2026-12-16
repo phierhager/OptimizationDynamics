@@ -1,0 +1,47 @@
+{
+  "checked_on": "2026-12-16",
+  "openai_archive_commit": "d8a83e95f2784780115951f4e26343f0de305676",
+  "sources": [
+    {
+      "key": "OAI-ATG",
+      "title": "Arithmetic tensor geometry",
+      "url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf",
+      "sha256": "532b755b3da3966c6bcca40d8fc0ecbace19c87170c0ee0eb41456185f763a68",
+      "pages": 104,
+      "status": "retrieved; selected sections read",
+      "read_sections": ["Introduction including Theorem 1.1 and Corollary 1.2", "Section 2 rank bound and failure of the cut-integral sum rule", "Appendix A Theorem A.1 and segment-extrusion argument", "Appendix B Theorem B.1, finite-sector error and its proof outline", "References"],
+      "edition_note": "Archive directory says December 11; PDF title page says December 9; metadata creation is December 12. The digest identifies the actual bytes, not a guessed equivalent edition.",
+      "external_kernel_replay": false
+    },
+    {
+      "key": "OAI-EG",
+      "title": "Euclidean geometry in the asymptotic spectrum of tensors",
+      "url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+      "sha256": "7800f8d812fefb03a080baf10662fa905cb932aaa3da94c8897eb8477fc385e5",
+      "pages": 86,
+      "status": "retrieved; selected sections read",
+      "read_sections": ["Introduction including Theorems 1.1 and 1.2", "Spectral point, direct-sum and cut-rank interfaces", "Proof strategy and related literature"],
+      "external_kernel_replay": false
+    },
+    {
+      "key": "OAI-SCOPE",
+      "urls": ["https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/379.md", "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/382.md"],
+      "status": "formalization scope statements read; no independent replay"
+    },
+    {
+      "key": "ULAM",
+      "title": "Shtukas over Spec Z: Definition, Calculus and Use",
+      "url": "https://www.ulam.ai/archive/shtukas-over-spec-z.pdf",
+      "status": "primary source unavailable: HTTPS destination policy denied; host-grant confirmation did not complete",
+      "reported_sha256_from_secondary_source_not_verified": "9288b5471eaed7db31e592e826bb8657de0a37c0e0dedf5f15ee6d3413ad3ba1",
+      "external_kernel_replay": false
+    },
+    {
+      "key": "HEIGHTS",
+      "url": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/b7a8103a0985a4290571d5ad05059b3da0ba1f63/research/intrinsic-comparison/ulam-heights.md",
+      "status": "secondary argument read, not substituted for the Ulam primary text",
+      "attribution": "CP-S17-H original argument by Support; Main/D audit and scope; source declares CC BY 4.0",
+      "used_as_theorem_assumption": false
+    }
+  ]
+}

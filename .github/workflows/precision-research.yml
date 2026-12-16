@@ -1,0 +1,31 @@
+# Exact small-instance research checks, separate from the core library's Python tooling.
+name: Precision research
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/precision/**'
+      - '.github/workflows/precision-research.yml'
+  pull_request:
+    paths:
+      - 'research/precision/**'
+      - '.github/workflows/precision-research.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rational-certificates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Independently verify saved rational certificates
+        run: python research/precision/verify.py research/precision/results/small_frontiers.json
+      - run: pip install -r research/precision/requirements.txt
+      - name: Compare exact allocation with enumeration and direct dynamics
+        run: python -m unittest discover -s research/precision -p 'test_*.py' -v

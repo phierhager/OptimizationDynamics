@@ -1,0 +1,1026 @@
+{
+  "date": "2026-12-16",
+  "base_commit": "af0bc3856c05606cb076cdc7c18a76c3d499ef2d",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "metric": "weighted bits in a deterministic scalar box-error oracle model",
+  "runtime_scope": "single run including discovery and exact integer search; not hardware speedup",
+  "cases": [
+    {
+      "name": "aligned_control",
+      "solution": {
+        "columns": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "offset": [
+          "0",
+          "0"
+        ],
+        "tolerance": "5/8",
+        "costs": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "bits": [
+          3,
+          3,
+          3,
+          2
+        ],
+        "directions": [
+          [
+            "-1",
+            "0"
+          ],
+          [
+            "0",
+            "-1"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "multipliers": [
+          "8",
+          "0",
+          "0",
+          "0"
+        ],
+        "dual_lower_bound": "11",
+        "integer_lower_bound": 11,
+        "cost": 11,
+        "worst_error_squared": "25/64",
+        "optimal": true,
+        "search_nodes": 0,
+        "search_exhausted": false
+      },
+      "verification": {
+        "feasible": true,
+        "cost": 11,
+        "integer_lower_bound": 11,
+        "optimal_by_certificate": true
+      },
+      "uniform": {
+        "bits": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "cost": 12
+      },
+      "triangle_bound": {
+        "bits": [
+          3,
+          3,
+          3,
+          2
+        ],
+        "cost": 11
+      },
+      "solve_seconds": 0.5578635720000875,
+      "sign_vertices_per_error_evaluation": 16,
+      "saving_vs_uniform_percent": 8.333333333333337,
+      "saving_vs_triangle_percent": 0.0
+    },
+    {
+      "name": "two_orthogonal_modes",
+      "solution": {
+        "columns": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "offset": [
+          "0",
+          "0"
+        ],
+        "tolerance": "5/8",
+        "costs": [
+          1,
+          1
+        ],
+        "bits": [
+          2,
+          1
+        ],
+        "directions": [
+          [
+            "-1",
+            "0"
+          ],
+          [
+            "-16777216/23726567",
+            "-16777216/23726567"
+          ],
+          [
+            "-2097152/2965821",
+            "-2097152/2965821"
+          ],
+          [
+            "-4194304/9378749",
+            "-8388608/9378749"
+          ],
+          [
+            "-4194304/17293559",
+            "-16777216/17293559"
+          ],
+          [
+            "0",
+            "-1"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "multipliers": [
+          "0",
+          "5569835/984617",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "dual_lower_bound": "460590582020063/186892649758712",
+        "integer_lower_bound": 3,
+        "cost": 3,
+        "worst_error_squared": "5/16",
+        "optimal": true,
+        "search_nodes": 0,
+        "search_exhausted": false
+      },
+      "verification": {
+        "feasible": true,
+        "cost": 3,
+        "integer_lower_bound": 3,
+        "optimal_by_certificate": true
+      },
+      "uniform": {
+        "bits": [
+          2,
+          2
+        ],
+        "cost": 4
+      },
+      "triangle_bound": {
+        "bits": [
+          2,
+          2
+        ],
+        "cost": 4
+      },
+      "solve_seconds": 0.0038255500001014298,
+      "sign_vertices_per_error_evaluation": 4,
+      "saving_vs_uniform_percent": 25.0,
+      "saving_vs_triangle_percent": 25.0
+    },
+    {
+      "name": "four_orthogonal_modes",
+      "solution": {
+        "columns": [
+          [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "offset": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "tolerance": "3/5",
+        "costs": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "bits": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "directions": [
+          [
+            "-1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "-4194304/5548543",
+            "-2097152/5548543",
+            "-2097152/5548543",
+            "-2097152/5548543"
+          ],
+          [
+            "-1/2",
+            "-1/2",
+            "-1/2",
+            "-1/2"
+          ],
+          [
+            "-2097152/5548543",
+            "-4194304/5548543",
+            "-2097152/5548543",
+            "-2097152/5548543"
+          ],
+          [
+            "-2097152/5548543",
+            "-2097152/5548543",
+            "-4194304/5548543",
+            "-2097152/5548543"
+          ],
+          [
+            "-2097152/5548543",
+            "-2097152/5548543",
+            "-2097152/5548543",
+            "-4194304/5548543"
+          ],
+          [
+            "0",
+            "-1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "-1"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "multipliers": [
+          "0",
+          "0",
+          "8",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "dual_lower_bound": "36/5",
+        "integer_lower_bound": 8,
+        "cost": 8,
+        "worst_error_squared": "1/4",
+        "optimal": true,
+        "search_nodes": 0,
+        "search_exhausted": false
+      },
+      "verification": {
+        "feasible": true,
+        "cost": 8,
+        "integer_lower_bound": 8,
+        "optimal_by_certificate": true
+      },
+      "uniform": {
+        "bits": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "cost": 8
+      },
+      "triangle_bound": {
+        "bits": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "cost": 12
+      },
+      "solve_seconds": 0.061972107999963555,
+      "sign_vertices_per_error_evaluation": 16,
+      "saving_vs_uniform_percent": 0.0,
+      "saving_vs_triangle_percent": 33.333333333333336
+    },
+    {
+      "name": "oblique_heterogeneous_costs",
+      "solution": {
+        "columns": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "3/5",
+            "4/5"
+          ],
+          [
+            "3/5",
+            "-4/5"
+          ]
+        ],
+        "offset": [
+          "1/32",
+          "-1/64"
+        ],
+        "tolerance": "3/5",
+        "costs": [
+          1,
+          2,
+          1,
+          3
+        ],
+        "bits": [
+          3,
+          3,
+          2,
+          2
+        ],
+        "directions": [
+          [
+            "-1",
+            "0"
+          ],
+          [
+            "-6815744/21802125",
+            "-20709376/21802125"
+          ],
+          [
+            "0",
+            "-1"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "262144/1147089",
+            "-9306112/9559075"
+          ],
+          [
+            "2621440/9441407",
+            "-45350912/47207035"
+          ],
+          [
+            "17301504/47170451",
+            "-219414528/235852255"
+          ],
+          [
+            "917504/2401075",
+            "-15532032/16807525"
+          ],
+          [
+            "524288/1257461",
+            "-28573696/31436525"
+          ],
+          [
+            "2359296/5112077",
+            "-22675456/25560385"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "multipliers": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "2349794/405887",
+          "6144191/507613",
+          "0"
+        ],
+        "dual_lower_bound": "2676012325902175543284633353/165554046996531623831038375",
+        "integer_lower_bound": 17,
+        "cost": 17,
+        "worst_error_squared": "32429/102400",
+        "optimal": true,
+        "search_nodes": 0,
+        "search_exhausted": false
+      },
+      "verification": {
+        "feasible": true,
+        "cost": 17,
+        "integer_lower_bound": 17,
+        "optimal_by_certificate": true
+      },
+      "uniform": {
+        "bits": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "cost": 21
+      },
+      "triangle_bound": {
+        "bits": [
+          4,
+          3,
+          3,
+          2
+        ],
+        "cost": 19
+      },
+      "solve_seconds": 0.02209053199999289,
+      "sign_vertices_per_error_evaluation": 16,
+      "saving_vs_uniform_percent": 19.047619047619047,
+      "saving_vs_triangle_percent": 10.526315789473683
+    },
+    {
+      "name": "gradient_alternating",
+      "solution": {
+        "columns": [
+          [
+            "243/1024",
+            "0"
+          ],
+          [
+            "0",
+            "1/256"
+          ],
+          [
+            "27/64",
+            "0"
+          ],
+          [
+            "0",
+            "1/16"
+          ],
+          [
+            "3/4",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "offset": [
+          "-729/4096",
+          "1/4096"
+        ],
+        "tolerance": "1/4",
+        "costs": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "bits": [
+          4,
+          0,
+          5,
+          1,
+          5,
+          4
+        ],
+        "directions": [
+          [
+            "-1",
+            "0"
+          ],
+          [
+            "-1241600/1255713",
+            "563200/3767139"
+          ],
+          [
+            "-4242432/4549289",
+            "1642496/4549289"
+          ],
+          [
+            "-4098048/4414951",
+            "1642496/4414951"
+          ],
+          [
+            "-13568/14631",
+            "410624/1097325"
+          ],
+          [
+            "-962304/1046251",
+            "410624/1046251"
+          ],
+          [
+            "-1283072/1472391",
+            "94208/192051"
+          ],
+          [
+            "-26628096/32082733",
+            "17895424/32082733"
+          ],
+          [
+            "-1924608/2348315",
+            "1345536/2348315"
+          ],
+          [
+            "0",
+            "-1"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "multipliers": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "16070697/942392",
+          "14454595/221441",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "dual_lower_bound": "2935591729964559524893897/154883646149272780326400",
+        "integer_lower_bound": 19,
+        "cost": 19,
+        "worst_error_squared": "16702897/268435456",
+        "optimal": true,
+        "search_nodes": 0,
+        "search_exhausted": false
+      },
+      "verification": {
+        "feasible": true,
+        "cost": 19,
+        "integer_lower_bound": 19,
+        "optimal_by_certificate": true
+      },
+      "uniform": {
+        "bits": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "cost": 30
+      },
+      "triangle_bound": {
+        "bits": [
+          4,
+          0,
+          5,
+          3,
+          6,
+          6
+        ],
+        "cost": 24
+      },
+      "solve_seconds": 0.7582744430001185,
+      "sign_vertices_per_error_evaluation": 64,
+      "saving_vs_uniform_percent": 36.66666666666667,
+      "saving_vs_triangle_percent": 20.833333333333336,
+      "direct_trajectory_error_squared": "16702897/268435456",
+      "worst_objective_gap": "21848529/2147483648"
+    },
+    {
+      "name": "gradient_oblique",
+      "solution": {
+        "columns": [
+          [
+            "729/5120",
+            "1/1280"
+          ],
+          [
+            "243/1280",
+            "-1/320"
+          ],
+          [
+            "81/320",
+            "1/80"
+          ],
+          [
+            "27/80",
+            "-1/20"
+          ],
+          [
+            "9/20",
+            "1/5"
+          ],
+          [
+            "3/5",
+            "-4/5"
+          ]
+        ],
+        "offset": [
+          "-729/4096",
+          "1/4096"
+        ],
+        "tolerance": "1/4",
+        "costs": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "bits": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          6
+        ],
+        "directions": [
+          [
+            "-1",
+            "0"
+          ],
+          [
+            "-14686208/14686355",
+            "65536/14686355"
+          ],
+          [
+            "-22176768/22183765",
+            "557056/22183765"
+          ],
+          [
+            "-4319232/4321003",
+            "618496/21605015"
+          ],
+          [
+            "-43689984/43708675",
+            "1277952/43708675"
+          ],
+          [
+            "-1303104/1303685",
+            "2048/68615"
+          ],
+          [
+            "-1448960/1449831",
+            "753664/21747465"
+          ],
+          [
+            "-43272192/43401085",
+            "196608/2553005"
+          ],
+          [
+            "-26802176/26897605",
+            "6791168/80692815"
+          ],
+          [
+            "-60141568/62748325",
+            "53694464/188244975"
+          ],
+          [
+            "0",
+            "-1"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "multipliers": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "414235/3684",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "dual_lower_bound": "901073232253/32355540480",
+        "integer_lower_bound": 28,
+        "cost": 28,
+        "worst_error_squared": "82987997/1342177280",
+        "optimal": true,
+        "search_nodes": 0,
+        "search_exhausted": false
+      },
+      "verification": {
+        "feasible": true,
+        "cost": 28,
+        "integer_lower_bound": 28,
+        "optimal_by_certificate": true
+      },
+      "uniform": {
+        "bits": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "cost": 30
+      },
+      "triangle_bound": {
+        "bits": [
+          4,
+          4,
+          5,
+          5,
+          5,
+          6
+        ],
+        "cost": 29
+      },
+      "solve_seconds": 0.663626843999964,
+      "sign_vertices_per_error_evaluation": 64,
+      "saving_vs_uniform_percent": 6.666666666666665,
+      "saving_vs_triangle_percent": 3.4482758620689613,
+      "direct_trajectory_error_squared": "82987997/1342177280",
+      "worst_objective_gap": "415679313/53687091200"
+    },
+    {
+      "name": "orthogonal_transient_k4",
+      "solution": {
+        "columns": [
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "offset": [
+          "255/256",
+          "0"
+        ],
+        "tolerance": "1",
+        "costs": [
+          1
+        ],
+        "bits": [
+          4
+        ],
+        "directions": [
+          [
+            "255/257",
+            "-32/257"
+          ]
+        ],
+        "multipliers": [
+          "257/2"
+        ],
+        "dual_lower_bound": "1793/512",
+        "integer_lower_bound": 4,
+        "cost": 4,
+        "worst_error_squared": "65281/65536",
+        "optimal": true,
+        "search_nodes": 0,
+        "search_exhausted": false
+      },
+      "verification": {
+        "feasible": true,
+        "cost": 4,
+        "integer_lower_bound": 4,
+        "optimal_by_certificate": true
+      },
+      "uniform": {
+        "bits": [
+          4
+        ],
+        "cost": 4
+      },
+      "triangle_bound": {
+        "bits": [
+          8
+        ],
+        "cost": 8
+      },
+      "solve_seconds": 0.00031079199993655493,
+      "sign_vertices_per_error_evaluation": 2,
+      "saving_vs_uniform_percent": 0.0,
+      "saving_vs_triangle_percent": 50.0
+    },
+    {
+      "name": "orthogonal_transient_k8",
+      "solution": {
+        "columns": [
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "offset": [
+          "65535/65536",
+          "0"
+        ],
+        "tolerance": "1",
+        "costs": [
+          1
+        ],
+        "bits": [
+          8
+        ],
+        "directions": [
+          [
+            "65535/65537",
+            "-512/65537"
+          ]
+        ],
+        "multipliers": [
+          "65537/2"
+        ],
+        "dual_lower_bound": "983041/131072",
+        "integer_lower_bound": 8,
+        "cost": 8,
+        "worst_error_squared": "4294901761/4294967296",
+        "optimal": true,
+        "search_nodes": 0,
+        "search_exhausted": false
+      },
+      "verification": {
+        "feasible": true,
+        "cost": 8,
+        "integer_lower_bound": 8,
+        "optimal_by_certificate": true
+      },
+      "uniform": {
+        "bits": [
+          8
+        ],
+        "cost": 8
+      },
+      "triangle_bound": {
+        "bits": [
+          16
+        ],
+        "cost": 16
+      },
+      "solve_seconds": 0.0005002030000014202,
+      "sign_vertices_per_error_evaluation": 2,
+      "saving_vs_uniform_percent": 0.0,
+      "saving_vs_triangle_percent": 50.0
+    },
+    {
+      "name": "orthogonal_transient_k16",
+      "solution": {
+        "columns": [
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "offset": [
+          "4294967295/4294967296",
+          "0"
+        ],
+        "tolerance": "1",
+        "costs": [
+          1
+        ],
+        "bits": [
+          16
+        ],
+        "directions": [
+          [
+            "4294967295/4294967297",
+            "-131072/4294967297"
+          ]
+        ],
+        "multipliers": [
+          "4294967297/2"
+        ],
+        "dual_lower_bound": "133143986177/8589934592",
+        "integer_lower_bound": 16,
+        "cost": 16,
+        "worst_error_squared": "18446744069414584321/18446744073709551616",
+        "optimal": true,
+        "search_nodes": 0,
+        "search_exhausted": false
+      },
+      "verification": {
+        "feasible": true,
+        "cost": 16,
+        "integer_lower_bound": 16,
+        "optimal_by_certificate": true
+      },
+      "uniform": {
+        "bits": [
+          16
+        ],
+        "cost": 16
+      },
+      "triangle_bound": {
+        "bits": [
+          32
+        ],
+        "cost": 32
+      },
+      "solve_seconds": 0.0011240510000334325,
+      "sign_vertices_per_error_evaluation": 2,
+      "saving_vs_uniform_percent": 0.0,
+      "saving_vs_triangle_percent": 50.0
+    }
+  ]
+}

@@ -9,6 +9,8 @@ public import OptimizationDynamics.Complexity
 public import OptimizationDynamics.Complexity.Interpolation.Gram
 public import OptimizationDynamics.Complexity.Interpolation.Smooth
 public import OptimizationDynamics.Complexity.Interpolation.StronglyConvex
+public import OptimizationDynamics.Complexity.Precision.Certificates
+public import OptimizationDynamics.Complexity.Precision.RobustError
 public import OptimizationDynamics.Control
 public import OptimizationDynamics.Convergence.Consensus.Geometric
 public import OptimizationDynamics.Convergence.Descent.KurdykaLojasiewicz
@@ -248,6 +250,7 @@ public import OptimizationDynamics.Geometry.Simplex.Basic
 public import OptimizationDynamics.Geometry.Simplex.Entropy
 public import OptimizationDynamics.Geometry.Simplex.Fisher
 public import OptimizationDynamics.LowerBound.OneQuery
+public import OptimizationDynamics.LowerBound.Precision.Scalarization
 public import OptimizationDynamics.LowerBound.QuadraticChain
 public import OptimizationDynamics.Meta.Provenance
 public import OptimizationDynamics.Meta.Taxonomy

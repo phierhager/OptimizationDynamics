@@ -1224,7 +1224,8 @@ introduced. Original regularity conditions precede every selected trajectory.
 The [guide](DIFFERENTIAL_INCLUSIONS.md) records the finite-dimensional autonomous
 scope. Regressions test actual selected exponential growth, genuine multivalued
 inward dynamics, and failure of existence without convexity. This extension does
-not claim raw nonautonomous or general infinite-dimensional existence. Dependency
+not claim general infinite-dimensional existence. The nonautonomous extension is
+recorded below. Dependency
 and toolchain pins are unchanged.
 
 ## Essential convexification and actual Filippov existence
@@ -1343,4 +1344,31 @@ finite-dimensional contracts remain unchanged. No new external engine is ported.
 The [guide](HILBERT_DERIVATIVES.md) records the construction and initial-domain scope.
 Infinite-dimensional `ℓ²` regressions exercise integral velocity across a corner,
 the a.e. qualification, and the exact actual projected exponential trajectory.
+Dependency and toolchain pins are unchanged.
+
+
+## Nonautonomous inclusion existence by a proved clock reduction
+
+The local and pinned native APIs were searched for nonautonomous inclusion
+existence. The existing unit-continuation theorem already accepts time-dependent
+fields, but requires proved unit-interval existence. The new
+[nonautonomous module](../OptimizationDynamics/ForMathlib/Analysis/ODE/DifferentialInclusion/Nonautonomous.lean)
+supplies that step directly from the original closed space-time graph, nonempty
+convex fibers and linear state growth uniform on the requested compact time
+interval. No additional external source is ported.
+
+A clamped-time augmented correspondence satisfies the already proved autonomous
+closed-graph Marchaud factory and linear-growth existence theorem. Native product
+norm bounds control its velocities. Continuous-linear coordinate projections
+supply the clock and state derivatives; native absolute continuity proves that
+a clock initialized at the interval endpoint with derivative one is the original
+time everywhere. The resulting state path satisfies the original time-dependent
+inclusion. Original growth coefficients on successive compact intervals then
+instantiate the existing continuation theorem and construct global forward paths.
+
+The selected native trajectory is defined after public proved existence. Tests
+identify it for x′=t*x, prove that no whole-time uniform linear-growth coefficient
+exists for that field, and force a selected multivalued inward path to remain zero.
+The [guide](DIFFERENTIAL_INCLUSIONS.md) records the exact finite-dimensional,
+closed-space-time-graph scope and remaining merely measurable time dependence.
 Dependency and toolchain pins are unchanged.

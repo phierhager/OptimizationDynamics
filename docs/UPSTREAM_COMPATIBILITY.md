@@ -1163,3 +1163,31 @@ uniform-in-time spatial Lipschitz bound for that field. Local state domains
 and general maximal-flow continuation remain outside this extension.
 The [guide](CARATHEODORY.md) records the scope. Dependency and toolchain pins
 are unchanged.
+
+## Native scalar barriers and actual driven ODE stability
+
+The entire Apache-2.0 source `PaperLib/Analysis/ODE/CaratheodoryMarchaud.lean`
+at formal-papers commit `6fbdced1be1cb1154052f19f5ca64052e32dc819` was read.
+The selected last-exit, affine-comparison and quadratic Lyapunov arguments are
+credited as [paperlib2026ae]. Its raw differential-inclusion existence engine
+and its separate integral-representation absolute-continuity predicate are not
+adopted. The existing stochastic-approximation inclusion module was also
+checked; it supplies perturbed-solution calculus rather than this ODE existence.
+
+The [invariance module](../OptimizationDynamics/ForMathlib/Analysis/ODE/Caratheodory/Invariance.lean)
+instead reuses native absolute continuity, the native scalar FTC and squared-norm
+derivative, the shared compact-image composition theorem, the existing signed L¹
+comparison, and the proved whole-line Carathéodory existence engine. It isolates
+a scalar barrier theorem with the condition only on the strict exterior, derives
+generic Hilbert-curve ball preservation, and proves forward invariance of actual
+constructed evolution at arbitrary ball centers without compactness assumptions.
+
+Original quadratic field dissipativity gives actual squared-distance bounds.
+Original drift data and locally integrable inputs derive the driven-field
+conditions and construct its trajectories. Cauchy–Schwarz and native Young's
+inequality derive the input Lyapunov inequality, yielding an explicit transient,
+input gain and eventual gain-ball entry. The
+[guide](INVARIANCE_AND_INPUTS.md) records the precise forward-time, spatial,
+additive-input and positive-damping scope. Regressions identify the actual driven
+path and its attained gain, and guard time direction, barrier location and zero
+damping. No toolchain or dependency changes are introduced.

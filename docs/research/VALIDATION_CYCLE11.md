@@ -124,6 +124,11 @@ memory is included in current-executable VmHWM. All three measured source
 hashes match the current files. No local proof build or audit ran concurrently
 with the final timing jobs.
 
+RSS is sampled after proof serialization on accepted jobs and at exact
+reconstruction rejection on failed jobs. Later worker output/capture is
+included in wall time; the memory reading covers the process up to its
+stated sampling point.
+
 At T=32, default direct weights fail all three reconstructions, while
 cumulative/default and direct/tight both certify 15531/1024. Tight cumulative
 coordinates fail all three, so tighter tolerance does not ensure acceptance.
@@ -154,8 +159,37 @@ historical wall clocks.
 
 The latest peer commit fetched read-only is
 0b3882dbf7722b67bc591c6acedb762887f55bb8. A disposable detached merge
-preview is checked separately before recording the final integration
-outcome here. The peer branch itself is not modified.
+preview in /tmp/optimization-cycle11-compat combines it with research
+mathematics commit b9c305db1eeda17175bbb2bf4db9e1a82b113256.
+The checked combined index tree is
+830ff1d73da857c01292f1efde9d6357f5db76bc. This is a local uncommitted
+merge preview, not a merge into either development branch.
+
+Only docs/CITATIONS.md, docs/LITERATURE_NAMES.md and docs/RESULTS_MATRIX.md
+conflicted. They were regenerated from the **built combined All export**,
+preserving both sets of records. All and the taxonomy vocabulary merged
+automatically. Across the two branches' formal paths, those are the only
+shared changed files; the new tracking module has no peer counterpart.
+Existing mathematical signatures were not edited to obtain compatibility.
+The preview uses a separate copied build cache, not a shared build-output
+symlink.
+
+| combined check | outcome |
+| --- | --- |
+| warnings-as-errors build, examples and regression tests | all 4,593 jobs pass |
+| headers and import layers | all 627 headers pass; default 28, All 519 imports |
+| Batteries/provenance linters and minimal imports | pass |
+| axiom audit | 8,733 declarations in 526 modules, only the three permitted standard axioms |
+| provenance/classification and literature names | 949/234 records and 792 tagged headline results consistent |
+| pinned statements | all 715 current |
+| Leanchecker replay | new tracking module and regression root both pass |
+
+The combined audit includes the peer's FixedPointTheorems dependency pinned
+at d9c3aba7340f21a13df59c61d92bfe9622e40da2. Both previews and the research
+worktree use mathlib d13f23b723b8a846827a245b89c10fc7d3f11612 with Lean
+4.34.1. The peer ref remains exactly at its fetched commit; main remains
+af0bc3856c05606cb076cdc7c18a76c3d499ef2d. Combined generated indexes stay
+in the preview rather than replacing the own-branch indexes.
 
 ## Sources and claim limits
 

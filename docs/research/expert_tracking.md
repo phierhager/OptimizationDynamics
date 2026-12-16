@@ -133,6 +133,9 @@ Thus q<=nM+n-1. Since q<=T and regret is an integer,
 
 Indeed, write T=nk+r with 0<=r<n. If M>=k use q<=T. Otherwise
 q-M<=(n-1)M+n-1<=(n-1)k<=T-k.
+Charging FTL's current winner every round attains this classical upper
+bound: all T rounds are paid and the final expert counts differ by at most
+one, with minimum floor(T/n).
 
 Combining this classical upper counting argument with (2) gives the
 fixed-private-vector minimax sandwich

@@ -292,6 +292,8 @@ three rotated repetitions. Every successful job includes interpreter and
 imports, input staging, matrix assembly, numerical solve, exact rational
 reconstruction, independent audit, serialization and parent capture.
 Current-executable VmHWM includes native solver/library allocations.
+It is sampled after proof serialization, or at rejection for failed jobs;
+the later worker output and parent capture are included in wall time.
 The measured implementations' hashes are stored and match the source files.
 
 | T | weights, 1e-7 | cumulative, 1e-7 | weights, 1e-9 | cumulative, 1e-9 |
@@ -332,3 +334,9 @@ these are not proved by the finite certificates. For example, the simple
 formula V_(6k)=3k-5/6+2/[3(4^k-2)] fits k=2,3 but predicts 2837/254 at
 horizon 24, strictly larger than the certified 54371/4868. That exact
 closed-form extrapolation is rejected.
+
+A concrete candidate for a uniform-horizon upper construction is the
+fixed bilateral-geometric cell law
+w(-r)=w(1+r)=2^(-r-2) for integers r>=0. Its proposed parity-limit behavior
+still requires an analytic Bellman proof; it is not asserted from finite
+evaluations or identified with the horizon-specific certified optimizers.

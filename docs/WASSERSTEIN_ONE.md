@@ -71,8 +71,9 @@ metric conversion at the pinned mathlib revision.
 
 ## Remaining scope
 
-W1 completeness when the state space is complete, general optimal-plan
-attainment, a characterization of W1 convergence by weak convergence and moment
+[General probability/Polish optimal plans](POLISH_TRANSPORT.md) are constructed
+for extended nonnegative lower-semicontinuous costs. W1 completeness when the
+state space is complete, a characterization of W1 convergence by weak convergence and moment
 control and general Wp geometry remain unproved. [Extended W2 geometry and
 the actual second-moment metric](WASSERSTEIN_TWO.md) are proved. No complete-space instance
 is assumed for this metric domain. General measure optimization, geodesics,

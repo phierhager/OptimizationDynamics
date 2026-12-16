@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 654 literature results, 2 original results, 304 folklore facts.
+Summary: 654 literature results, 2 original results, 309 folklore facts.
 
 ## Results from the literature
 
@@ -692,6 +692,7 @@ Summary: 654 literature results, 2 original results, 304 folklore facts.
 | `MeasureTheory.isAtomless_of_nullSingletonClass` | **Regular-measure atomlessness.** Null singletons imply intrinsic atomlessness for outer regular measures on Lindelöf spaces whose open sets are measurable. |
 | `MeasureTheory.isCompact_range_measureReal` | **Lyapunov compact range theorem for finite measure families.** The measurable-set mass vectors of a finite family of finite intrinsically atomless measures form a compact set. A dominating measure and its integrable densities are constructed inside the proof. |
 | `MeasureTheory.isCompact_range_setIntegral` | **Lyapunov compact range theorem.** The measurable-set integral range of a Bochner integrable map into any finite-dimensional real normed space is compact over a finite intrinsically atomless measure. No target measurable structure or supplied event is needed. |
+| `MeasureTheory.lowerSemicontinuous_lintegral_probability` | The actual integral of an extended nonnegative lower-semicontinuous cost is lower semicontinuous on native weak probability measures. The state space is separable and pseudo-metrizable, with measurable opens and the native Portmanteau approximation hypotheses. Costs and integrals may be infinite; no optimizer or finite moment is assumed. Native Portmanteau, layer cake and monotone truncation prove the claim. |
 | `ODE.IsCaratheodoryLipschitzOn.mono_Icc` | Restriction of the original field conditions to a closed subinterval. |
 | `ODE.IsLocallyCaratheodoryLipschitz.add_forcing` | Independent locally integrable forcing preserves the original spatial Lipschitz data. |
 | `ODE.IsLocallyCaratheodoryLipschitz.add_linear_input` | Original drift data and a locally integrable input construct the driven field data. |
@@ -971,6 +972,10 @@ Summary: 654 literature results, 2 original results, 304 folklore facts.
 | `ProbabilityTheory.WassersteinTwoProbability.secondMoment_lt_top_iff` | Finiteness of a probability second moment is independent of its basepoint. |
 | `ProbabilityTheory.cdfDifference_le_of_wassersteinOneDist` | **The Wasserstein distance controls the Kolmogorov distance under a Lipschitz bound.** Let `μ` and `ν` be probability measures carried by `[a, b]` with `F a = G a` (no differing atoms at `a`) whose distribution functions differ by an `M`-Lipschitz function on `[a, b]` (for instance, both have densities bounded by `M` on `[a, b]`). Then `\|F v - G v\| ≤ 2 √(M W₁(μ, ν))` on `[a, b]`. |
 | `ProbabilityTheory.exists_gluingMeasure` | Finite couplings with a common marginal have a joint law retaining both adjacent pair marginals when the final space is standard Borel. Only this final space needs the Borel hypothesis. Zero measures and empty spaces are included; no joint law or conditional kernel is supplied. |
+| `ProbabilityTheory.exists_isCoupling_minimal_cost` | Every extended nonnegative lower-semicontinuous cost on two complete second-countable Borel metric spaces has an actual minimizing probability coupling. The hypotheses supply only the two marginals and the pointwise cost; they do not assume an optimizer, cost-integral semicontinuity or finite moments or costs. |
+| `ProbabilityTheory.exists_optimal_wassersteinOneCoupling` | The existing extended W1 coupling infimum is attained on complete second-countable Borel metric spaces, including infinite first moments and values. |
+| `ProbabilityTheory.exists_optimal_wassersteinTwoCoupling` | The existing quadratic coupling infimum is attained on complete second-countable Borel metric spaces, including infinite second moments and values. |
+| `ProbabilityTheory.isCompact_probabilityCouplings` | Fixed-marginal probabilities on complete second-countable Borel metric spaces form a weakly compact set. Native marginal tightness, product tightness and Prokhorov give compactness; no compact state domain is assumed. |
 | `ProbabilityTheory.wassersteinOneDist_triangle` | The existing real Wasserstein-1 cost satisfies the triangle inequality when both extended leg costs are finite. These hypotheses exclude its documented infinite-cost `toReal` junk values. |
 | `ProbabilityTheory.wassersteinOneEDist_dirac_right` | Transport to a Dirac probability has exactly the first-moment cost, including infinite moments. The constant transport map attains it and every coupling has that cost. |
 | `ProbabilityTheory.wassersteinOneEDist_eq_zero_iff` | The existing extended W1 cost separates Borel probability measures on a pseudo-extended metric space, without moment or optimal-plan hypotheses. |

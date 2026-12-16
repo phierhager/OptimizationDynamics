@@ -292,6 +292,7 @@ public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.LyapunovCom
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.LyapunovPartition
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.LyapunovWeighted
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.LyapunovWeightedL2
+public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.WeakLowerSemicontinuity
 public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.Castaing
 public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.CompactCorrespondence
 public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.ConvexCombination
@@ -318,6 +319,7 @@ public import OptimizationDynamics.ForMathlib.Probability.Moments.SubGaussian
 public import OptimizationDynamics.ForMathlib.Probability.Process.Filtration
 public import OptimizationDynamics.ForMathlib.Probability.Quantile.Basic
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Basic
+public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Compact
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Gluing
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.One
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Real

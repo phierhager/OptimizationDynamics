@@ -369,3 +369,45 @@ info: @ProbabilityTheory.WassersteinTwoProbability.rebaseIsometryEquiv : {X : Ty
 -/
 #guard_msgs (whitespace := lax) in
 #check @ProbabilityTheory.WassersteinTwoProbability.rebaseIsometryEquiv
+
+/--
+info: @MeasureTheory.lowerSemicontinuous_lintegral_probability : ∀ {Ω : Type u_1} [inst : TopologicalSpace Ω]
+  [inst_1 : MeasurableSpace Ω] [inst_2 : OpensMeasurableSpace Ω] [HasOuterApproxClosed Ω]
+  [TopologicalSpace.PseudoMetrizableSpace Ω] [TopologicalSpace.SeparableSpace Ω] {C : Ω → ENNReal},
+  LowerSemicontinuous C → LowerSemicontinuous fun μ ↦ ∫⁻ (x : Ω), C x ∂↑μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.lowerSemicontinuous_lintegral_probability
+
+/--
+info: @ProbabilityTheory.isCompact_probabilityCouplings : ∀ {α : Type u_1} {β : Type u_2} [inst : MeasurableSpace α]
+  [inst_1 : MeasurableSpace β] [inst_2 : MetricSpace α] [inst_3 : MetricSpace β] [inst_4 : BorelSpace α]
+  [inst_5 : BorelSpace β] [SecondCountableTopology α] [inst_7 : SecondCountableTopology β] [CompleteSpace α]
+  [CompleteSpace β] (μ : MeasureTheory.ProbabilityMeasure α) (ν : MeasureTheory.ProbabilityMeasure β),
+  IsCompact (ProbabilityTheory.probabilityCouplings μ ν)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.isCompact_probabilityCouplings
+
+/--
+info: @ProbabilityTheory.exists_isCoupling_minimal_cost : ∀ {α : Type u_1} {β : Type u_2} [inst : MeasurableSpace α]
+  [inst_1 : MeasurableSpace β] [inst_2 : MetricSpace α] [inst_3 : MetricSpace β] [BorelSpace α] [BorelSpace β]
+  [SecondCountableTopology α] [SecondCountableTopology β] [CompleteSpace α] [CompleteSpace β]
+  (μ : MeasureTheory.ProbabilityMeasure α) (ν : MeasureTheory.ProbabilityMeasure β) {C : α × β → ENNReal},
+  LowerSemicontinuous C →
+    ∃ π,
+      ProbabilityTheory.IsCoupling π ↑μ ↑ν ∧
+        ∀ (ρ : MeasureTheory.Measure (α × β)),
+          ProbabilityTheory.IsCoupling ρ ↑μ ↑ν → ∫⁻ (z : α × β), C z ∂π ≤ ∫⁻ (z : α × β), C z ∂ρ
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.exists_isCoupling_minimal_cost
+
+/--
+info: @ProbabilityTheory.exists_optimal_wassersteinOneCoupling : ∀ {X : Type u_1} [inst : MetricSpace X]
+  [inst_1 : MeasurableSpace X] [BorelSpace X] [CompleteSpace X] [SecondCountableTopology X]
+  (μ ν : MeasureTheory.Measure X) [MeasureTheory.IsProbabilityMeasure μ] [MeasureTheory.IsProbabilityMeasure ν],
+  ∃ π, ProbabilityTheory.IsCoupling π μ ν ∧ ∫⁻ (z : X × X), edist z.1 z.2 ∂π = ProbabilityTheory.wassersteinOneEDist μ ν
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.exists_optimal_wassersteinOneCoupling

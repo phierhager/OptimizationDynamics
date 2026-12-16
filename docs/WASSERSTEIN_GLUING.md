@@ -74,8 +74,9 @@ scope, which includes the usual probability/Polish setting.
 
 [W1 separation and a genuine finite-first-moment metric](WASSERSTEIN_ONE.md) are
 now proved. [Extended W2 geometry and its actual second-moment metric](WASSERSTEIN_TWO.md)
-are also proved. Completeness, convergence criteria, Polish-space optimal-plan attainment,
-strong Kantorovich duality and σ-finite/infinite gluing extensions are not proved
+are also proved, as is [general probability/Polish optimal-plan attainment](POLISH_TRANSPORT.md)
+for extended nonnegative lower-semicontinuous costs. Completeness, convergence
+criteria, strong Kantorovich duality and σ-finite/infinite gluing extensions are not proved
 here. These results also do not construct general JKO minima or identify PDE
 limits. The general metric and optimization entries remain Partial or Open in
 the [P2 dependency plan](P2_FORMALIZATION.md).

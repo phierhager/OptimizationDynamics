@@ -104,8 +104,10 @@ Portmanteau proofs.
 
 ## Remaining scope
 
-Completeness, convergence criteria, general Wp geometry and Polish-space
-optimal-plan existence remain separate developments. No complete-space instance or general optimal plan is assumed.
+[General probability/Polish optimal plans](POLISH_TRANSPORT.md) are constructed
+for extended nonnegative lower-semicontinuous costs. Completeness, convergence
+criteria and general Wp geometry remain separate developments. The metric
+construction assumes no complete-space instance or optimal plan.
 Geodesics, displacement convexity, barycenters, JKO minimizer existence and PDE
 limits remain in the [P2 dependency plan](P2_FORMALIZATION.md). Entry 23.01 stays
 Partial.

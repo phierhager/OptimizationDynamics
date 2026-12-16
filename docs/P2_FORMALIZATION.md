@@ -5,8 +5,9 @@ This work covers the 64 objectives in sections 20, 23, and 24 of
 its entire transport and measure-optimization scope is included here. An assessed
 missing theorem is **Open**. **Partial** records an actual restricted theorem or
 an explicitly conditional interface; neither means that the full objective is done.
-The audited P2 snapshot has 1 Checked, 29 Partial and 34 Open entries. The Checked
-gluing entry has the finite standard-Borel scope recorded in its evidence.
+The audited P2 snapshot has 2 Checked, 29 Partial and 33 Open entries. The Checked
+gluing and optimal-plan entries have their finite standard-Borel and probability/Polish
+cost scopes recorded in their evidence.
 
 ## Branch and integration record
 
@@ -87,8 +88,9 @@ primal-cost triangle; cost perturbations give mass-scaled value stability.
 Tests include rectangular nonuniform marginals, negative costs, zero mass,
 zero columns, empty types and a concrete failure without feasibility.
 
-The measure-space gluing extension is recorded in milestone 5. Polish optimal-plan
-existence remains open.
+The measure-space gluing extension is recorded in milestone 5. Probability/Polish
+optimal-plan existence for extended nonnegative lower-semicontinuous costs is
+recorded in milestone 9.
 The real-array triangle does not complete the general Wasserstein metric theory,
 and none of these theorems supplies strong duality or Sinkhorn convergence.
 
@@ -130,7 +132,8 @@ prove mass one and both deterministic pair relations over a continuous uniform l
 The canonical finite standard-Borel gluing objective 23.02 is Checked. W1
 separation and its metric domain are recorded in milestone 6, the extended W2
 triangle in milestone 7 and its second-moment metric domain in milestone 8.
-Completeness and Polish optimal-plan attainment remain open.
+Completeness remains open; probability/Polish optimal-plan attainment is recorded
+in milestone 9.
 
 ## Milestone 6: separation and the finite-first-moment W1 metric
 
@@ -150,7 +153,8 @@ isometric equivalences, actual Diracs embed isometrically, and the native
 probability projection is weakly continuous. Tests calculate a two-atom distance,
 retain it after rebasing, prove an unbounded Dirac image, and instantiate the
 metric over incomplete `ℚ`. The second-moment W2 metric is recorded in milestone
-8. Completeness and general optimal plans remain open, so 23.01 remains Partial.
+8 and probability/Polish optimal plans in milestone 9. Completeness and convergence
+criteria remain open, so 23.01 remains Partial.
 
 ## Milestone 7: extended W2 geometry and comparison
 
@@ -168,7 +172,8 @@ proofs without changing their public statements. Tests distinguish squared cost
 from W2, calculate a strict W1/W2 comparison for a two-atom probability, verify
 the actual optimizer, cover zero/empty/infeasible cases, and refute unnormalized
 L1/L2 comparison. The second-moment metric domain is recorded in milestone 8.
-Completeness and general Polish attainment remain open; the labels are unchanged.
+Completeness remains open; probability/Polish attainment is recorded in milestone
+9. The metric entry remains Partial.
 
 ## Milestone 8: the actual W2 metric domain and original JKO objective
 
@@ -189,6 +194,30 @@ metric, instantiate incomplete rational states, cover the old domain, and prove
 actual zero-energy JKO existence and uniqueness. Completeness, geodesic geometry,
 convergence criteria and general JKO minimizer existence remain unproved. No
 complete-space or optimal-plan instance is supplied or assumed.
+
+## Milestone 9: weak cost functionals and general optimal couplings
+
+[The general transport guide](POLISH_TRANSPORT.md) records five folklore headlines
+and eight supporting contracts. Native Portmanteau and layer cake extend weak
+lower semicontinuity from nonnegative real costs to actual integrals of arbitrary
+lower-semicontinuous ENNReal costs by monotone truncation. This also establishes
+weak lower semicontinuity and closed sublevels of actual extended potential
+energies; entropy, interaction and coercivity remain open, so 23.12 is Partial.
+
+The original fixed-marginal coupling predicate defines a nonempty weakly closed
+set of native probabilities. Native marginal/product tightness and Prokhorov
+prove its compactness on complete second-countable Borel metric states. The
+proved integral semicontinuity constructs actual minimizers and an exposed
+probability-valued optimizer with both marginals and comparison/infimum contracts.
+The original W1 and quadratic W2 infima are attained without moment or finite-cost
+hypotheses. Entry 23.03 is Checked at this standard probability/Polish,
+nonnegative lower-semicontinuous-cost scope.
+
+Tests enforce a hard diagonal constraint over a nonzero continuous uniform law,
+include infinite cost and distinct state types, calculate actual non-Dirac W1/W2
+optimal values, and refute integral lower semicontinuity for a merely measurable
+jump cost. No strong duality, optimal map, uniqueness, Wasserstein completeness,
+geodesic or general JKO-minimizer claim follows from this milestone.
 
 ## Incorporated upstream foundation
 
@@ -255,7 +284,8 @@ and the complete gates are rerun before the integration commit.
   and separation claims when its relevant extended costs are infinite.
 - `Wasserstein.Real` constructs the quantile coupling and proves optimal W1 cost
   on the real line. `Game.Transport.Finite` proves optimal sorted equal-weight
-  quadratic matching. Neither is general Polish-space optimal-plan existence.
+  quadratic matching. General probability/Polish attainment is proved separately
+  in `Wasserstein.Compact`, using actual weak cost semicontinuity and native Prokhorov.
 - The easy Kantorovich–Rubinstein inequality bounds Lipschitz expectation
   differences. It is not strong transport duality.
 - `IsJKOStep` is a minimizer predicate with conditional dissipation and total-cost
@@ -273,8 +303,8 @@ and the complete gates are rerun before the integration commit.
 | --- | --- | --- |
 | General potential MFG and control | 20.03, 20.09, 20.12–20.14 | The finite occupancy case is proved in milestone 2. Extend to population-dependent transitions, time-dependent states and general measures after constructing the corresponding dynamics and compactness/regularity theory. |
 | Finite transport duality and scaling | 23.04–23.07 | Compactness, finite attainment/gluing and unique entropic minima are proved in milestones 3–4. Prove strong finite duality, support-dependent positivity and log-potential necessity, actual scaling updates, and convergence with explicitly discharged support assumptions. |
-| Wasserstein completeness, geometry and attainment | 23.01, 23.03, 23.08 | Gluing and actual W1/W2 metric domains are proved in milestones 5–8. Prove completeness and weak-plus-moment convergence criteria, geodesics, and Polish optimal-plan attainment from tightness/compactness and cost lower semicontinuity. |
-| General measure optimization and JKO | 23.09–23.16, 23.23 | The original JKO objective is identified with the constructed W2 metric in milestone 8. Establish weak/tight compactness and lower semicontinuity of actual energies and costs; prove completeness and compatible Wasserstein geometry before instantiating the existing minimizing-movement theory. |
+| Wasserstein completeness, geometry and attainment | 23.01, 23.03, 23.08 | Gluing and actual W1/W2 metric domains are proved in milestones 5–8; probability/Polish optimal plans for extended nonnegative lower-semicontinuous costs in milestone 9. Prove completeness, weak-plus-moment convergence criteria and actual Wasserstein geodesics. |
+| General measure optimization and JKO | 23.09–23.16, 23.23 | The original JKO objective is identified with the constructed W2 metric in milestone 8; weak potential-energy semicontinuity and fixed-marginal compactness are proved in milestone 9. Establish compactness and lower semicontinuity of actual varying-measure penalized objectives and entropy/interaction energies; prove completeness and compatible Wasserstein geometry before instantiating minimizing movements. |
 | Mean-field approximation and learning | 20.15–20.19, 23.21 | Build actual finite-agent and particle laws, prove concentration/interaction error and propagation estimates, then derive representative-agent deviation bounds. Do not equate finite occupancy consistency with propagation of chaos. |
 | Measure differentiation and MFG PDEs | 20.02, 20.04, 20.11, 20.20–20.23 | Construct distribution-dependent dynamics and law lifts, prove Lions/Wasserstein derivatives, weak forward equations and HJB verification, then master/common-noise systems. Reuse validated P0/P1 ODE, stochastic-calculus and control progress. |
 | Elliptic realizations and discretized controls | 24.01–24.03, 24.06–24.09, 24.11–24.13, 24.16–24.18 | Instantiate Sobolev and trace spaces, discharge coercivity from concrete PDE data, combine Galerkin approximation with control perturbation estimates, and analyze actual algorithms uniformly over meshes. |

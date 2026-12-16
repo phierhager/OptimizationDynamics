@@ -888,6 +888,12 @@
 "ProbabilityTheory.WassersteinTwoProbability.continuous_toProbabilityMeasure" = "Weak continuity of the second-moment Wasserstein-2 probability projection"
 "OptimizationDynamics.isJKOStep_iff_isMinOn_wassersteinTwoProbability" = "Exact original JKO objective on the constructed second-moment Wasserstein-2 metric domain"
 
+"MeasureTheory.lowerSemicontinuous_lintegral_probability" = "Weak lower semicontinuity of actual extended nonnegative cost integrals"
+"ProbabilityTheory.isCompact_probabilityCouplings" = "Weak compactness of fixed-marginal probability couplings on complete separable metric states"
+"ProbabilityTheory.exists_isCoupling_minimal_cost" = "Constructed optimal coupling for extended lower-semicontinuous nonnegative costs on Polish metric states"
+"ProbabilityTheory.exists_optimal_wassersteinOneCoupling" = "Attainment of the original extended Wasserstein-1 coupling infimum on complete separable metric states"
+"ProbabilityTheory.exists_optimal_wassersteinTwoCoupling" = "Attainment of the original quadratic transport coupling infimum on complete separable metric states"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

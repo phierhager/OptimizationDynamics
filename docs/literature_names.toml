@@ -863,6 +863,8 @@
 "OptimizationDynamics.OptimalControl.isMinOn_trackingObjective_iff" = "Quadratic tracking minimum equals the derivative variational inequality on convex control sets"
 "OptimizationDynamics.OptimalControl.existsUnique_tracking_minimizer" = "Constructed unique regularized tracking minimum on closed convex Hilbert control sets"
 "OptimizationDynamics.OptimalControl.tracking_minimizer_perturbation" = "Admissible optimal-control perturbation bound from actual tracking-gradient discrepancies"
+"OptimizationDynamics.OptimalControl.trackingProjectedGradient_uniform_convergence" = "Constructed projected tracking-control optimization with a common data-derived geometric error bound"
+"OptimizationDynamics.OptimalControl.Elliptic.galerkinProjectedGradient_uniform_convergence" = "Actual coercive Galerkin tracking-control optimization with trial-space-independent rate and prefactor"
 "OptimizationDynamics.OptimalControl.Elliptic.hasFDerivAt_state" = "Fréchet derivative of the constructed affine coercive control-to-state map"
 "OptimizationDynamics.OptimalControl.Elliptic.hasFDerivAt_reducedObjective" = "Reduced cost derivative through the constructed weak state and transposed adjoint"
 "OptimizationDynamics.OptimalControl.Elliptic.isMinOn_reducedObjective_iff" = "Necessary and sufficient state–adjoint variational inequality for coercive weak control"

@@ -143,4 +143,60 @@ theorem tracking_minimizer_perturbation (Q : U →L[ℝ] H) (e : H)
     ((trackingGradient_strongly_monotone T d α).mono (subset_univ K))
   simpa only [zero_sub, norm_neg, r, F, ← map_sub, innerSL_apply_norm] using hb
 
+/-- The actual quadratic tracking gradient is Lipschitz at every upper bound on
+its computed operator constant, independent of the target shift. -/
+theorem lipschitzWith_trackingGradient (hα : 0 ≤ α) {L : NNReal} (hL : ‖T‖ ^ 2 + α ≤ L) :
+    LipschitzWith L (trackingGradient T d α) := by
+  apply LipschitzWith.of_dist_le_mul
+  intro u v
+  have heq : trackingGradient T d α u - trackingGradient T d α v =
+      T.adjoint (T (u - v)) + α • (u - v) := by
+    simp only [trackingGradient, map_sub, smul_sub]
+    abel
+  have hP := (T.adjoint.comp T).le_opNorm (u - v)
+  rw [ContinuousLinearMap.norm_adjoint_comp_self] at hP
+  calc
+    dist (trackingGradient T d α u) (trackingGradient T d α v) =
+        ‖T.adjoint (T (u - v)) + α • (u - v)‖ := by rw [dist_eq_norm, heq]
+    _ ≤ ‖T.adjoint (T (u - v))‖ + ‖α • (u - v)‖ := norm_add_le _ _
+    _ ≤ ‖T‖ * ‖T‖ * ‖u - v‖ + α * ‖u - v‖ :=
+      add_le_add hP (by rw [norm_smul, Real.norm_of_nonneg hα])
+    _ = (‖T‖ ^ 2 + α) * ‖u - v‖ := by ring
+    _ ≤ (L : ℝ) * dist u v := by
+      rw [dist_eq_norm]
+      exact mul_le_mul_of_nonneg_right hL (norm_nonneg _)
+
+/-- A common feasible anchor bounds the actual tracking minimizer's displacement
+through its computed gradient, using the existing native dual-residual theorem. -/
+theorem tracking_minimizer_anchor_error {K : Set U} (hc : Convex ℝ K)
+    {p v : U} (hp : p ∈ K) (hv : v ∈ K) (hα : 0 < α)
+    (hmin : IsMinOn (trackingObjective T d α) K p) :
+    ‖v - p‖ ≤ α⁻¹ * ‖trackingGradient T d α v‖ := by
+  have hpload : VI.IsVISolution
+      (fun z ↦ innerSL ℝ (trackingGradient T d α z) - (0 : StrongDual ℝ U)) K p := by
+    simpa only [sub_zero] using (isMinOn_trackingObjective_iff T d α hc hα.le hp).mp hmin
+  have hb := hpload.norm_sub_le_dualResidual hv hα
+    ((trackingGradient_strongly_monotone T d α).mono (subset_univ K))
+  simpa only [sub_zero, innerSL_apply_norm] using hb
+
+/-- Original operator and target bounds give an actual tracking-gradient bound
+at a feasible or infeasible anchor. No optimizer or derivative witness is supplied. -/
+theorem trackingGradient_norm_le (hα : 0 ≤ α) {M D : ℝ}
+    (hT : ‖T‖ ≤ M) (hd : ‖d‖ ≤ D) (v : U) :
+    ‖trackingGradient T d α v‖ ≤ M * (M * ‖v‖ + D) + α * ‖v‖ := by
+  have hM : 0 ≤ M := (norm_nonneg T).trans hT
+  have hres : ‖T v - d‖ ≤ M * ‖v‖ + D :=
+    (norm_sub_le _ _).trans (add_le_add
+      ((T.le_opNorm v).trans (mul_le_mul_of_nonneg_right hT (norm_nonneg v))) hd)
+  have hadj : ‖T.adjoint (T v - d)‖ ≤ M * ‖T v - d‖ := by
+    calc
+      _ ≤ ‖T.adjoint‖ * ‖T v - d‖ := T.adjoint.le_opNorm _
+      _ = ‖T‖ * ‖T v - d‖ := by rw [LinearIsometryEquiv.norm_map]
+      _ ≤ _ := mul_le_mul_of_nonneg_right hT (norm_nonneg _)
+  calc
+    _ ≤ ‖T.adjoint (T v - d)‖ + ‖α • v‖ := norm_add_le _ _
+    _ ≤ M * (M * ‖v‖ + D) + α * ‖v‖ := add_le_add
+      (hadj.trans (mul_le_mul_of_nonneg_left hres hM))
+      (by rw [norm_smul, Real.norm_of_nonneg hα])
+
 end OptimizationDynamics.OptimalControl

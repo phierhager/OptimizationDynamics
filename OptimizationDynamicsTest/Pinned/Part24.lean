@@ -68,3 +68,364 @@ info: @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.mildSemiflow_c
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.mildSemiflow_contraction
+
+/--
+info: @OptimizationDynamics.PDE.Elliptic.galerkinSolutionOperator_norm_le : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] (a : V →L[ℝ] V →L[ℝ] ℝ) (ha : IsCoercive a) (W : Submodule ℝ V)
+  [inst_2 : CompleteSpace ↥W] {c : ℝ},
+  0 < c →
+    (∀ (v : V), c * ‖v‖ * ‖v‖ ≤ (a v) v) →
+      ∀ (ℓ : StrongDual ℝ V), ‖(OptimizationDynamics.PDE.Elliptic.galerkinSolutionOperator a ha W) ℓ‖ ≤ ‖ℓ‖ / c
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.PDE.Elliptic.galerkinSolutionOperator_norm_le
+
+/--
+info: @OptimizationDynamics.OptimalControl.lipschitzWith_trackingGradient : ∀ {U : Type u_1} {H : Type u_2}
+  [inst : NormedAddCommGroup U] [inst_1 : InnerProductSpace ℝ U] [inst_2 : CompleteSpace U]
+  [inst_3 : NormedAddCommGroup H] [inst_4 : InnerProductSpace ℝ H] [inst_5 : CompleteSpace H] (T : U →L[ℝ] H) (d : H)
+  (α : ℝ),
+  0 ≤ α →
+    ∀ {L : NNReal}, ‖T‖ ^ 2 + α ≤ ↑L → LipschitzWith L (OptimizationDynamics.OptimalControl.trackingGradient T d α)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.lipschitzWith_trackingGradient
+
+/--
+info: @OptimizationDynamics.OptimalControl.tracking_minimizer_anchor_error : ∀ {U : Type u_1} {H : Type u_2}
+  [inst : NormedAddCommGroup U] [inst_1 : InnerProductSpace ℝ U] [inst_2 : CompleteSpace U]
+  [inst_3 : NormedAddCommGroup H] [inst_4 : InnerProductSpace ℝ H] [inst_5 : CompleteSpace H] (T : U →L[ℝ] H) (d : H)
+  (α : ℝ) {K : Set U},
+  Convex ℝ K →
+    ∀ {p v : U},
+      p ∈ K →
+        v ∈ K →
+          0 < α →
+            IsMinOn (OptimizationDynamics.OptimalControl.trackingObjective T d α) K p →
+              ‖v - p‖ ≤ α⁻¹ * ‖OptimizationDynamics.OptimalControl.trackingGradient T d α v‖
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.tracking_minimizer_anchor_error
+
+/--
+info: @OptimizationDynamics.OptimalControl.trackingGradient_norm_le : ∀ {U : Type u_1} {H : Type u_2}
+  [inst : NormedAddCommGroup U] [inst_1 : InnerProductSpace ℝ U] [inst_2 : CompleteSpace U]
+  [inst_3 : NormedAddCommGroup H] [inst_4 : InnerProductSpace ℝ H] [inst_5 : CompleteSpace H] (T : U →L[ℝ] H) (d : H)
+  (α : ℝ),
+  0 ≤ α →
+    ∀ {M D : ℝ},
+      ‖T‖ ≤ M →
+        ‖d‖ ≤ D →
+          ∀ (v : U), ‖OptimizationDynamics.OptimalControl.trackingGradient T d α v‖ ≤ M * (M * ‖v‖ + D) + α * ‖v‖
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.trackingGradient_norm_le
+
+/--
+info: @OptimizationDynamics.OptimalControl.Elliptic.galerkinState : {U : Type u_1} →
+  {V : Type u_2} →
+    [inst : NormedAddCommGroup U] →
+      [inst_1 : InnerProductSpace ℝ U] →
+        [inst_2 : NormedAddCommGroup V] →
+          [inst_3 : InnerProductSpace ℝ V] →
+            (a : V →L[ℝ] V →L[ℝ] ℝ) →
+              IsCoercive a →
+                (W : Submodule ℝ V) → [CompleteSpace ↥W] → (U →L[ℝ] StrongDual ℝ V) → StrongDual ℝ V → U → ↥W
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Elliptic.galerkinState
+
+/--
+info: @OptimizationDynamics.OptimalControl.Elliptic.galerkinControlToState : {U : Type u_1} →
+  {V : Type u_2} →
+    [inst : NormedAddCommGroup U] →
+      [inst_1 : InnerProductSpace ℝ U] →
+        [inst_2 : NormedAddCommGroup V] →
+          [inst_3 : InnerProductSpace ℝ V] →
+            (a : V →L[ℝ] V →L[ℝ] ℝ) →
+              IsCoercive a → (W : Submodule ℝ V) → [CompleteSpace ↥W] → (U →L[ℝ] StrongDual ℝ V) → U →L[ℝ] ↥W
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Elliptic.galerkinControlToState
+
+/--
+info: @OptimizationDynamics.OptimalControl.Elliptic.galerkinObservationMap : {U : Type u_1} →
+  {V : Type u_2} →
+    {H : Type u_3} →
+      [inst : NormedAddCommGroup U] →
+        [inst_1 : InnerProductSpace ℝ U] →
+          [inst_2 : NormedAddCommGroup V] →
+            [inst_3 : InnerProductSpace ℝ V] →
+              [inst_4 : NormedAddCommGroup H] →
+                [inst_5 : InnerProductSpace ℝ H] →
+                  (a : V →L[ℝ] V →L[ℝ] ℝ) →
+                    IsCoercive a →
+                      (W : Submodule ℝ V) → [CompleteSpace ↥W] → (U →L[ℝ] StrongDual ℝ V) → (V →L[ℝ] H) → U →L[ℝ] H
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Elliptic.galerkinObservationMap
+
+/--
+info: @OptimizationDynamics.OptimalControl.Elliptic.galerkinTarget : {V : Type u_1} →
+  {H : Type u_2} →
+    [inst : NormedAddCommGroup V] →
+      [inst_1 : InnerProductSpace ℝ V] →
+        [inst_2 : NormedAddCommGroup H] →
+          [inst_3 : InnerProductSpace ℝ H] →
+            (a : V →L[ℝ] V →L[ℝ] ℝ) →
+              IsCoercive a → (W : Submodule ℝ V) → [CompleteSpace ↥W] → (V →L[ℝ] H) → StrongDual ℝ V → H → H
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Elliptic.galerkinTarget
+
+/--
+info: @OptimizationDynamics.OptimalControl.Elliptic.galerkinReducedObjective : {U : Type u_1} →
+  {V : Type u_2} →
+    {H : Type u_3} →
+      [inst : NormedAddCommGroup U] →
+        [inst_1 : InnerProductSpace ℝ U] →
+          [inst_2 : NormedAddCommGroup V] →
+            [inst_3 : InnerProductSpace ℝ V] →
+              [inst_4 : NormedAddCommGroup H] →
+                [inst_5 : InnerProductSpace ℝ H] →
+                  (a : V →L[ℝ] V →L[ℝ] ℝ) →
+                    IsCoercive a →
+                      (W : Submodule ℝ V) →
+                        [CompleteSpace ↥W] → (U →L[ℝ] StrongDual ℝ V) → (V →L[ℝ] H) → StrongDual ℝ V → H → ℝ → U → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Elliptic.galerkinReducedObjective
+
+/--
+info: @OptimizationDynamics.OptimalControl.Elliptic.galerkinState_spec : ∀ {U : Type u_1} {V : Type u_2}
+  [inst : NormedAddCommGroup U] [inst_1 : InnerProductSpace ℝ U] [inst_2 : NormedAddCommGroup V]
+  [inst_3 : InnerProductSpace ℝ V] (a : V →L[ℝ] V →L[ℝ] ℝ) (ha : IsCoercive a) (W : Submodule ℝ V)
+  [inst_4 : CompleteSpace ↥W] (B : U →L[ℝ] StrongDual ℝ V) (f : StrongDual ℝ V) (u : U) (w : ↥W),
+  (a ↑(OptimizationDynamics.OptimalControl.Elliptic.galerkinState a ha W B f u)) ↑w = (B u + f) ↑w
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Elliptic.galerkinState_spec
+
+/--
+info: @OptimizationDynamics.OptimalControl.Elliptic.galerkinState_eq : ∀ {U : Type u_1} {V : Type u_2}
+  [inst : NormedAddCommGroup U] [inst_1 : InnerProductSpace ℝ U] [inst_2 : NormedAddCommGroup V]
+  [inst_3 : InnerProductSpace ℝ V] (a : V →L[ℝ] V →L[ℝ] ℝ) (ha : IsCoercive a) (W : Submodule ℝ V)
+  [inst_4 : CompleteSpace ↥W] (B : U →L[ℝ] StrongDual ℝ V) (f : StrongDual ℝ V) (u : U),
+  OptimizationDynamics.OptimalControl.Elliptic.galerkinState a ha W B f u =
+    (OptimizationDynamics.OptimalControl.Elliptic.galerkinControlToState a ha W B) u +
+      (OptimizationDynamics.PDE.Elliptic.galerkinSolutionOperator a ha W) f
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Elliptic.galerkinState_eq
+
+/--
+info: @OptimizationDynamics.OptimalControl.Elliptic.galerkinResidual_eq : ∀ {U : Type u_1} {V : Type u_2} {H : Type u_3}
+  [inst : NormedAddCommGroup U] [inst_1 : InnerProductSpace ℝ U] [inst_2 : NormedAddCommGroup V]
+  [inst_3 : InnerProductSpace ℝ V] [inst_4 : NormedAddCommGroup H] [inst_5 : InnerProductSpace ℝ H]
+  (a : V →L[ℝ] V →L[ℝ] ℝ) (ha : IsCoercive a) (W : Submodule ℝ V) [inst_6 : CompleteSpace ↥W]
+  (B : U →L[ℝ] StrongDual ℝ V) (C : V →L[ℝ] H) (f : StrongDual ℝ V) (yd : H) (u : U),
+  C ↑(OptimizationDynamics.OptimalControl.Elliptic.galerkinState a ha W B f u) - yd =
+    (OptimizationDynamics.OptimalControl.Elliptic.galerkinObservationMap a ha W B C) u -
+      OptimizationDynamics.OptimalControl.Elliptic.galerkinTarget a ha W C f yd
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Elliptic.galerkinResidual_eq
+
+/--
+info: @OptimizationDynamics.OptimalControl.Elliptic.galerkinReducedObjective_eq : ∀ {U : Type u_1} {V : Type u_2}
+  {H : Type u_3} [inst : NormedAddCommGroup U] [inst_1 : InnerProductSpace ℝ U] [inst_2 : NormedAddCommGroup V]
+  [inst_3 : InnerProductSpace ℝ V] [inst_4 : NormedAddCommGroup H] [inst_5 : InnerProductSpace ℝ H]
+  (a : V →L[ℝ] V →L[ℝ] ℝ) (ha : IsCoercive a) (W : Submodule ℝ V) [inst_6 : CompleteSpace ↥W]
+  (B : U →L[ℝ] StrongDual ℝ V) (C : V →L[ℝ] H) (f : StrongDual ℝ V) (yd : H) (α : ℝ) (u : U),
+  OptimizationDynamics.OptimalControl.Elliptic.galerkinReducedObjective a ha W B C f yd α u =
+    1 / 2 * ‖C ↑(OptimizationDynamics.OptimalControl.Elliptic.galerkinState a ha W B f u) - yd‖ ^ 2 + α / 2 * ‖u‖ ^ 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Elliptic.galerkinReducedObjective_eq
+
+/--
+info: @OptimizationDynamics.OptimalControl.Elliptic.galerkinObservationMap_norm_le : ∀ {U : Type u_1} {V : Type u_2}
+  {H : Type u_3} [inst : NormedAddCommGroup U] [inst_1 : InnerProductSpace ℝ U] [inst_2 : NormedAddCommGroup V]
+  [inst_3 : InnerProductSpace ℝ V] [inst_4 : NormedAddCommGroup H] [inst_5 : InnerProductSpace ℝ H]
+  (a : V →L[ℝ] V →L[ℝ] ℝ) (ha : IsCoercive a) (W : Submodule ℝ V) [inst_6 : CompleteSpace ↥W]
+  (B : U →L[ℝ] StrongDual ℝ V) (C : V →L[ℝ] H) {c : ℝ},
+  0 < c →
+    (∀ (v : V), c * ‖v‖ * ‖v‖ ≤ (a v) v) →
+      ‖OptimizationDynamics.OptimalControl.Elliptic.galerkinObservationMap a ha W B C‖ ≤ ‖C‖ * ‖B‖ / c
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Elliptic.galerkinObservationMap_norm_le
+
+/--
+info: @OptimizationDynamics.OptimalControl.Elliptic.galerkinTarget_norm_le : ∀ {V : Type u_1} {H : Type u_2}
+  [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] [inst_2 : NormedAddCommGroup H]
+  [inst_3 : InnerProductSpace ℝ H] (a : V →L[ℝ] V →L[ℝ] ℝ) (ha : IsCoercive a) (W : Submodule ℝ V)
+  [inst_4 : CompleteSpace ↥W] (C : V →L[ℝ] H) {c : ℝ},
+  0 < c →
+    (∀ (v : V), c * ‖v‖ * ‖v‖ ≤ (a v) v) →
+      ∀ (f : StrongDual ℝ V) (yd : H),
+        ‖OptimizationDynamics.OptimalControl.Elliptic.galerkinTarget a ha W C f yd‖ ≤ ‖yd‖ + ‖C‖ * ‖f‖ / c
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Elliptic.galerkinTarget_norm_le
+
+/--
+info: @OptimizationDynamics.OptimalControl.Elliptic.galerkinGradientLipschitz : {U : Type u_1} →
+  {V : Type u_2} →
+    {H : Type u_3} →
+      [inst : NormedAddCommGroup U] →
+        [inst_1 : InnerProductSpace ℝ U] →
+          [inst_2 : NormedAddCommGroup V] →
+            [inst_3 : InnerProductSpace ℝ V] →
+              [inst_4 : NormedAddCommGroup H] →
+                [inst_5 : InnerProductSpace ℝ H] → (U →L[ℝ] StrongDual ℝ V) → (V →L[ℝ] H) → ℝ → ℝ → NNReal
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Elliptic.galerkinGradientLipschitz
+
+/--
+info: @OptimizationDynamics.OptimalControl.Elliptic.galerkinControlErrorBound : {U : Type u_1} →
+  {V : Type u_2} →
+    {H : Type u_3} →
+      [inst : NormedAddCommGroup U] →
+        [inst_1 : InnerProductSpace ℝ U] →
+          [inst_2 : NormedAddCommGroup V] →
+            [inst_3 : InnerProductSpace ℝ V] →
+              [inst_4 : NormedAddCommGroup H] →
+                [inst_5 : InnerProductSpace ℝ H] →
+                  (U →L[ℝ] StrongDual ℝ V) → (V →L[ℝ] H) → StrongDual ℝ V → H → ℝ → ℝ → U → U → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Elliptic.galerkinControlErrorBound
+
+/--
+info: @OptimizationDynamics.OptimalControl.trackingProjectedGradient : {U : Type u_1} →
+  {H : Type u_2} →
+    [inst : NormedAddCommGroup U] →
+      [inst_1 : InnerProductSpace ℝ U] →
+        [CompleteSpace U] →
+          [inst_3 : NormedAddCommGroup H] →
+            [inst_4 : InnerProductSpace ℝ H] → [CompleteSpace H] → (U →L[ℝ] H) → H → ℝ → Set U → ℝ → U → ℕ → U
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.trackingProjectedGradient
+
+/--
+info: @OptimizationDynamics.OptimalControl.trackingProjectedGradient_zero : ∀ {U : Type u_1} {H : Type u_2}
+  [inst : NormedAddCommGroup U] [inst_1 : InnerProductSpace ℝ U] [inst_2 : CompleteSpace U]
+  [inst_3 : NormedAddCommGroup H] [inst_4 : InnerProductSpace ℝ H] [inst_5 : CompleteSpace H] (T : U →L[ℝ] H) (d : H)
+  (α : ℝ) (K : Set U) (γ : ℝ) (u₀ : U),
+  OptimizationDynamics.OptimalControl.trackingProjectedGradient T d α K γ u₀ 0 = u₀
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.trackingProjectedGradient_zero
+
+/--
+info: @OptimizationDynamics.OptimalControl.trackingProjectedGradient_succ : ∀ {U : Type u_1} {H : Type u_2}
+  [inst : NormedAddCommGroup U] [inst_1 : InnerProductSpace ℝ U] [inst_2 : CompleteSpace U]
+  [inst_3 : NormedAddCommGroup H] [inst_4 : InnerProductSpace ℝ H] [inst_5 : CompleteSpace H] (T : U →L[ℝ] H) (d : H)
+  (α : ℝ) (K : Set U) (γ : ℝ) (u₀ : U) (n : ℕ),
+  OptimizationDynamics.OptimalControl.trackingProjectedGradient T d α K γ u₀ (n + 1) =
+    OptimizationDynamics.metricProjection K
+      (OptimizationDynamics.OptimalControl.trackingProjectedGradient T d α K γ u₀ n -
+        γ •
+          OptimizationDynamics.OptimalControl.trackingGradient T d α
+            (OptimizationDynamics.OptimalControl.trackingProjectedGradient T d α K γ u₀ n))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.trackingProjectedGradient_succ
+
+/--
+info: @OptimizationDynamics.OptimalControl.Elliptic.galerkinProjectedGradient : {U : Type u_1} →
+  {V : Type u_2} →
+    {H : Type u_3} →
+      [inst : NormedAddCommGroup U] →
+        [inst_1 : InnerProductSpace ℝ U] →
+          [CompleteSpace U] →
+            [inst_3 : NormedAddCommGroup V] →
+              [inst_4 : InnerProductSpace ℝ V] →
+                [inst_5 : NormedAddCommGroup H] →
+                  [inst_6 : InnerProductSpace ℝ H] →
+                    [CompleteSpace H] →
+                      (a : V →L[ℝ] V →L[ℝ] ℝ) →
+                        IsCoercive a →
+                          (W : Submodule ℝ V) →
+                            [CompleteSpace ↥W] →
+                              (U →L[ℝ] StrongDual ℝ V) → (V →L[ℝ] H) → StrongDual ℝ V → H → ℝ → Set U → ℝ → U → ℕ → U
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Elliptic.galerkinProjectedGradient
+
+/--
+info: @OptimizationDynamics.OptimalControl.trackingProjectedGradient_uniform_convergence : ∀ {U : Type u_1} {H : Type u_2}
+  [inst : NormedAddCommGroup U] [inst_1 : InnerProductSpace ℝ U] [inst_2 : CompleteSpace U]
+  [inst_3 : NormedAddCommGroup H] [inst_4 : InnerProductSpace ℝ H] [inst_5 : CompleteSpace H] (T : U →L[ℝ] H) (d : H)
+  (α : ℝ) {K : Set U},
+  IsClosed K →
+    Convex ℝ K →
+      ∀ {u₀ v : U},
+        u₀ ∈ K →
+          v ∈ K →
+            0 < α →
+              ∀ {M D : ℝ},
+                ‖T‖ ≤ M →
+                  ‖d‖ ≤ D →
+                    ∀ {L : NNReal},
+                      M ^ 2 + α ≤ ↑L →
+                        ∀ {γ : ℝ},
+                          0 < γ →
+                            γ * ↑L ^ 2 < 2 * α →
+                              have x := OptimizationDynamics.OptimalControl.trackingProjectedGradient T d α K γ u₀;
+                              ∃ p ∈ K,
+                                IsMinOn (OptimizationDynamics.OptimalControl.trackingObjective T d α) K p ∧
+                                  Filter.Tendsto x Filter.atTop (nhds p) ∧
+                                    ∀ (n : ℕ),
+                                      ‖x n - p‖ ≤
+                                        ↑(OptimizationDynamics.projectedGradientFactor α (↑L) γ) ^ n *
+                                          (‖u₀ - v‖ + α⁻¹ * (M * (M * ‖v‖ + D) + α * ‖v‖))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.trackingProjectedGradient_uniform_convergence
+
+/--
+info: @OptimizationDynamics.OptimalControl.Elliptic.galerkinProjectedGradient_uniform_convergence : ∀ {U : Type u_1}
+  {V : Type u_2} {H : Type u_3} [inst : NormedAddCommGroup U] [inst_1 : InnerProductSpace ℝ U]
+  [inst_2 : CompleteSpace U] [inst_3 : NormedAddCommGroup V] [inst_4 : InnerProductSpace ℝ V]
+  [inst_5 : NormedAddCommGroup H] [inst_6 : InnerProductSpace ℝ H] [inst_7 : CompleteSpace H] (a : V →L[ℝ] V →L[ℝ] ℝ)
+  (ha : IsCoercive a) (W : Submodule ℝ V) [inst_8 : CompleteSpace ↥W] (B : U →L[ℝ] StrongDual ℝ V) (C : V →L[ℝ] H)
+  {c : ℝ},
+  0 < c →
+    (∀ (v : V), c * ‖v‖ * ‖v‖ ≤ (a v) v) →
+      ∀ (f : StrongDual ℝ V) (yd : H) {K : Set U},
+        IsClosed K →
+          Convex ℝ K →
+            ∀ {u₀ v : U},
+              u₀ ∈ K →
+                v ∈ K →
+                  ∀ {α : ℝ},
+                    0 < α →
+                      ∀ {γ : ℝ},
+                        0 < γ →
+                          γ * ↑(OptimizationDynamics.OptimalControl.Elliptic.galerkinGradientLipschitz B C c α) ^ 2 <
+                              2 * α →
+                            have x :=
+                              OptimizationDynamics.OptimalControl.Elliptic.galerkinProjectedGradient a ha W B C f yd α K
+                                γ u₀;
+                            ∃ p ∈ K,
+                              IsMinOn
+                                  (OptimizationDynamics.OptimalControl.Elliptic.galerkinReducedObjective a ha W B C f yd
+                                    α)
+                                  K p ∧
+                                Filter.Tendsto x Filter.atTop (nhds p) ∧
+                                  ∀ (n : ℕ),
+                                    ‖x n - p‖ ≤
+                                      ↑(OptimizationDynamics.projectedGradientFactor α
+                                              (↑(OptimizationDynamics.OptimalControl.Elliptic.galerkinGradientLipschitz
+                                                  B C c α))
+                                              γ) ^
+                                          n *
+                                        OptimizationDynamics.OptimalControl.Elliptic.galerkinControlErrorBound B C f yd
+                                          c α u₀ v
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Elliptic.galerkinProjectedGradient_uniform_convergence

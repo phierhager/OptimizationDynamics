@@ -5,7 +5,7 @@ This work covers the 64 objectives in sections 20, 23, and 24 of
 its entire transport and measure-optimization scope is included here. An assessed
 missing theorem is **Open**. **Partial** records an actual restricted theorem or
 an explicitly conditional interface; neither means that the full objective is done.
-The audited P2 snapshot has 2 Checked, 32 Partial and 30 Open entries. The Checked
+The audited P2 snapshot has 2 Checked, 33 Partial and 29 Open entries. The Checked
 gluing and optimal-plan entries have their finite standard-Borel and probability/Polish
 cost scopes recorded in their evidence.
 
@@ -388,6 +388,30 @@ from Open to Partial; the P2 snapshot is 2 Checked, 32 Partial, 30 Open. Classic
 equal-weight, nonpotential, stochastic and continuous-state/PDE learning and
 finite-agent approximation remain separate.
 
+## Milestone 17: actual optimization uniformly over Galerkin trial spaces
+
+[The Galerkin optimization guide](GALERKIN_OPTIMIZATION.md) records two classified
+folklore headlines and 21 supporting pins. The original bounded coercive weak form,
+control load, observation, forcing, target and positive regularization construct
+actual affine Galerkin states and reduced tracking costs. Native adjoints compute
+the actual gradient. The existing projected-gradient engine constructs a discrete
+optimum and proves norm convergence of the actual metric-projected path. Both
+its geometric rate and initial-error prefactor depend only on the original data
+and a feasible anchor, with no trial-space or optimizer parameter. The theorem
+allows arbitrary complete trial subspaces and a nonsymmetric weak form; no
+finite dimension, nesting or ambient-state completeness is required.
+
+The regression works in native infinite-dimensional ℓ² with trial spaces spanning
+the first n+1 coordinate vectors. Nonzero forcing and a two-coordinate observation
+change the constrained coarse optimizer 1/2 to an interior refined optimizer 2/5.
+Actual second iterates differ, while all original norm bounds, the step 1/32,
+geometric factor and error prefactor 10 remain common. Independently constructed
+weak states and minima identify the actual limit. Entry 24.18 advances Open to
+Partial; the P2 snapshot is 2 Checked, 33 Partial, 29 Open. Concrete Sobolev and
+finite-element realizations, mesh-dependent coordinate norms, inexact solves,
+nonlinear and evolution problems remain. No finite-element interpolation or PDE
+continuum limit is claimed by this optimization-rate theorem.
+
 ## Incorporated upstream foundation
 
 This branch incorporates upstream `5a39225424281a8e1bbfc128fa26a03b661b1469`,
@@ -575,7 +599,7 @@ merge commit; the first agent's branch remains untouched.
 | General measure optimization and JKO | 23.09–23.16, 23.23 | The original JKO objective is identified with the constructed W2 metric in milestone 8; weak potential-energy semicontinuity and fixed-marginal compactness are proved in milestone 9, convex potential displacement inequalities in milestone 10, and finite-potential domain closure and original-step discrete EVIs on actual anchored W2 in milestone 11, constructed unique original-potential JKO minimizers in milestone 12, actual extended-potential minimizers without growth or input-energy bounds in milestone 13, compact-state minimizers for arbitrary weakly lower-semicontinuous nonnegative extended functionals in milestone 14, and noncompact-state minimizers from weakly compact finite energy sublevels in milestone 15. Establish actual entropy/interaction hypotheses, signed and broader penalty-based coercivity cases, and W2 completeness before deriving broader Wasserstein minimizers and continuum limits. |
 | Mean-field approximation and learning | 20.15–20.19, 23.21 | Milestone 16 constructs weighted discounted fictitious play, actual potential rates and full-history representative-agent gaps under explicit convex smooth-potential hypotheses. Extend to equal-weight, nonpotential and stochastic learning. Build actual finite-agent and particle laws, concentration/interaction and propagation estimates, then finite-population unilateral-deviation bounds. Representative-agent gaps do not establish propagation of chaos or finite-player approximate Nash guarantees. |
 | Measure differentiation and MFG PDEs | 20.02, 20.04, 20.11, 20.20–20.23 | Construct distribution-dependent dynamics and law lifts, prove Lions/Wasserstein derivatives, weak forward equations and HJB verification, then master/common-noise systems. Reuse validated P0/P1 ODE, stochastic-calculus and control progress. |
-| Elliptic realizations and discretized controls | 24.01–24.03, 24.06–24.09, 24.11–24.13, 24.16–24.18 | Instantiate Sobolev and trace spaces, discharge coercivity from concrete PDE data, combine Galerkin approximation with control perturbation estimates, and analyze actual algorithms uniformly over meshes. |
+| Elliptic realizations and discretized controls | 24.01–24.03, 24.06–24.09, 24.11–24.13, 24.16–24.18 | Milestone 17 proves actual projected optimization with trial-space-independent rate and prefactor from the original coercive weak data. Instantiate Sobolev and trace spaces, discharge coercivity from concrete PDE data, combine Galerkin approximation with control perturbation estimates, and extend to concrete finite elements, coordinate norms and inexact solves. |
 | Evolution, constrained and geometric PDE control | 24.04–24.05, 24.10, 24.14–24.15 | Prove parabolic/hyperbolic state well-posedness and adjoints, multiplier existence for state constraints, and differentiability/existence for shape and topology designs. |
 | Diffusions, free energies, bridges and sampling | 23.12, 23.17–23.22 | Construct the stochastic/PDE dynamics and reference measures; prove entropy lower semicontinuity, invariant-law identities, weak diffusion identification, bias and nonasymptotic sampling bounds, and Schrödinger optimization. |
 

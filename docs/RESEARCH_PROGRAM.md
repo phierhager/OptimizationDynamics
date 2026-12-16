@@ -44,7 +44,7 @@ or a remaining generalization. **Open** identifies an audited entry whose reques
 has not been established. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 22 Checked, 159 Partial, 30 Open, 424 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 22 Checked, 160 Partial, 29 Open, 424 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -760,7 +760,7 @@ its existing local and upstream coverage and select a precise full or restricted
 | 24.15 | Topology optimization. | Open | Admissible material/topology designs, relaxed existence and sensitivity theory remain. |
 | 24.16 | Galerkin discretization. | Partial | [Galerkin](../OptimizationDynamics/PDE/Elliptic/Galerkin.lean) constructs discrete weak solutions on every complete linear trial space, proves Galerkin orthogonality and Céa best approximation with constant `‖a‖/c`, without symmetry. Concrete element spaces and approximation estimates remain. |
 | 24.17 | Finite-element optimization error bounds. | Partial | [Galerkin](../OptimizationDynamics/PDE/Elliptic/Galerkin.lean) proves state best approximation; [LinearQuadratic](../OptimizationDynamics/OptimalControl/LinearQuadratic.lean) bounds control error by the actual continuous/discrete tracking-gradient discrepancy divided by the positive regularization. Concrete finite-element interpolation rates and their PDE-control instantiation remain. |
-| 24.18 | Mesh-independent convergence. | Open | Convergence of an actual PDE optimization algorithm uniformly over meshes remains. The trial-space-independent Céa constant is an error/stability estimate, not algorithmic mesh-independent convergence. |
+| 24.18 | Mesh-independent convergence. | Partial | [Galerkin optimization](GALERKIN_OPTIMIZATION.md) constructs actual projected-gradient tracking controls and a discrete optimum on every complete trial subspace of the original coercive weak form. Original load, observation, forcing and positive regularization derive both a geometric rate and an anchor-data prefactor independent of the trial space, in a fixed Hilbert control norm. An infinite-dimensional ℓ² regression has growing finite trial spaces, different coarse/refined optimizers and different actual second iterates with the same bound. Concrete Sobolev/finite-element realizations, coordinate norms, inexact solves, nonlinear and evolution problems remain. |
 
 ## 25. Control-theoretic analysis of algorithms — P1
 

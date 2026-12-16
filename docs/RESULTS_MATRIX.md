@@ -7,7 +7,7 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 234 classified results.
+Summary: 236 classified results.
 
 ## Overview
 
@@ -31,7 +31,7 @@ Summary: 234 classified results.
 | Finite normal form |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | Mobius pricing |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate, Lower bound |  |  |  |  |  |  |  |  |  |  |  |  |
 | Transport damping |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |
-| Convex optimization | Lower bound | Lower bound |  | Best iterate, High probability, In expectation, Last iterate, Regret |  |  |  |  |  |  |  | Last iterate |  | In expectation, Last iterate, Subsequential | Best iterate, Last iterate | Last iterate |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  | Last iterate |  | Last iterate, Lower bound | Best iterate, Regret |  |  |  |  |  |
+| Convex optimization | Lower bound | Lower bound |  | Best iterate, High probability, In expectation, Last iterate, Regret |  |  |  |  |  |  |  | Last iterate |  | In expectation, Last iterate, Subsequential | Best iterate, Last iterate | Last iterate | Last iterate | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  | Last iterate |  | Last iterate, Lower bound | Best iterate, Regret |  |  |  |  |  |
 | Smooth optimization |  |  |  |  |  |  |  |  |  |  |  |  |  | In expectation, Last iterate | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Flow tracking | Best iterate, Last iterate, Subsequential |  |  |  |  |  |  |
 | Polyak–Łojasiewicz |  |  |  |  |  |  |  |  |  |  |  |  |  | In expectation |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  | Last iterate |  |  |  |  |  |  |
 | Kurdyka–Łojasiewicz |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |
@@ -273,6 +273,8 @@ Summary: 234 classified results.
 - **frankWolfe**, lastIterate, Actual objective values converge to a constructed compact-domain minimum: `OptimizationDynamics.frankWolfe_exists_minimum_tendsto` ([paperlib2026z])
 - **frankWolfe**, lastIterate, Objective error at most 2 L diam(C)^2/(n+2) for the actual canonical path: `OptimizationDynamics.frankWolfe_objective_le` ([paperlib2026z])
 - **acceleratedProximalGradient**, lastIterate, Accelerated geometric factor 1 − √(γ μ): `OptimizationDynamics.acceleratedProximalGradient_linear_convergence` ([nesterov2013], Accelerated composite gradient scheme for strong convexity)
+- **projectedGradient**, lastIterate, Uniform geometric control error over Galerkin trial spaces: `OptimizationDynamics.OptimalControl.Elliptic.galerkinProjectedGradient_uniform_convergence` (folklore)
+- **projectedGradient**, lastIterate, Geometric control error with a common anchor-data bound: `OptimizationDynamics.OptimalControl.trackingProjectedGradient_uniform_convergence` (folklore)
 - **fista**, lastIterate, O(1/n²) objective gap: `OptimizationDynamics.fista_objective_gap_le` ([beckt2009], Theorem 4.4, constant-step FISTA)
 - **fista**, lastIterate, Factor 1/2 per epoch of ⌈√(8/(γμ))⌉+1 proximal evaluations: `OptimizationDynamics.restartedFista_halving_rate` ([fercoq2019], Fixed restart under quadratic growth)
 - **fista**, lastIterate, Epoch factor q = 4/(γ μ (n+2)²), geometric convergence for q < 1: `OptimizationDynamics.restartedFista_linear_convergence` ([fercoq2019], FISTA restart under quadratic growth)

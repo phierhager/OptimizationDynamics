@@ -55,6 +55,18 @@ theorem galerkinSolutionOperator_spec (ℓ : StrongDual ℝ V) (w : W) :
   solutionOperator_spec (restrictedForm a W) (isCoercive_restrictedForm a ha W)
     (ℓ.comp W.subtypeL) w
 
+/-- The actual Galerkin solution has the same inverse-coercivity load bound on
+every complete trial subspace. The constant is independent of the trial space. -/
+theorem galerkinSolutionOperator_norm_le {c : ℝ} (hc : 0 < c)
+    (hco : ∀ v, c * ‖v‖ * ‖v‖ ≤ a v v) (ℓ : StrongDual ℝ V) :
+    ‖galerkinSolutionOperator a ha W ℓ‖ ≤ ‖ℓ‖ / c := by
+  have hload : ‖ℓ.comp W.subtypeL‖ ≤ ‖ℓ‖ :=
+    ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) (fun w ↦ ℓ.le_opNorm (w : V))
+  have hy : ‖galerkinSolutionOperator a ha W ℓ‖ ≤ ‖ℓ.comp W.subtypeL‖ / c :=
+    solutionOperator_norm_le (restrictedForm a W) (isCoercive_restrictedForm a ha W) hc
+      (fun w ↦ hco w) _
+  exact hy.trans (div_le_div_of_nonneg_right hload hc.le)
+
 variable [CompleteSpace V]
 
 /-- The continuous error is orthogonal to the trial space in the weak form. -/

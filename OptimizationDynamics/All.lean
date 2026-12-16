@@ -87,6 +87,8 @@ public import OptimizationDynamics.Convergence.Newton.Local
 public import OptimizationDynamics.Convergence.OnlineLearning.Exp3
 public import OptimizationDynamics.Convergence.OnlineLearning.Hedge
 public import OptimizationDynamics.Convergence.OnlineLearning.Optimistic
+public import OptimizationDynamics.Convergence.OptimalControl.Galerkin
+public import OptimizationDynamics.Convergence.OptimalControl.LinearQuadratic
 public import OptimizationDynamics.Convergence.PDHG.Accelerated
 public import OptimizationDynamics.Convergence.PDHG.Ergodic
 public import OptimizationDynamics.Convergence.PDHG.Linear
@@ -208,6 +210,8 @@ public import OptimizationDynamics.Dynamics.Newton
 public import OptimizationDynamics.Dynamics.OnlineLearning.Entropy
 public import OptimizationDynamics.Dynamics.OnlineLearning.FTRL
 public import OptimizationDynamics.Dynamics.OnlineLearning.PastMirrorProx
+public import OptimizationDynamics.Dynamics.OptimalControl.Galerkin
+public import OptimizationDynamics.Dynamics.OptimalControl.LinearQuadratic
 public import OptimizationDynamics.Dynamics.OptimalTransport.CoerciveJKO
 public import OptimizationDynamics.Dynamics.OptimalTransport.CompactJKO
 public import OptimizationDynamics.Dynamics.OptimalTransport.ExtendedJKO
@@ -453,6 +457,7 @@ public import OptimizationDynamics.Operator.SmoothInterpolation
 public import OptimizationDynamics.Operator.StrongSmoothInterpolation
 public import OptimizationDynamics.Operator.Yosida
 public import OptimizationDynamics.OptimalControl.Elliptic
+public import OptimizationDynamics.OptimalControl.Elliptic.Galerkin
 public import OptimizationDynamics.OptimalControl.FiniteHorizon
 public import OptimizationDynamics.OptimalControl.LinearQuadratic
 public import OptimizationDynamics.Oracle.ApproxMin

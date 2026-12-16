@@ -216,6 +216,11 @@ prices are one; their joint price is 8/5. For every real λ,
 
 No multiplier selects cardinality one. Solving this reward-penalized problem
 does not solve all fixed-cardinality problems by scalarization.
+The three price/receiver-count pairs (0,0), (1,1), (8/5,2) are all Pareto
+efficient when price is minimized and receiver count is maximized. The middle
+point is unsupported by every weighted scalarization above. Recovering a full
+discrete accuracy–resource frontier therefore requires additional constrained
+methods, even in this two-site example.
 
 SciPy 1.17's native flow source casts capacities to ITYPE=np.int32. Supplying
 an int64 array does not establish a 64-bit flow computation: a two-node

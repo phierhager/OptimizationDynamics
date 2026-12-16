@@ -78,6 +78,8 @@ peer pin `99d48f761b1cd415dcced3ac0fb8785a9b6e68b7` on
 path overlap is limited to generated All and one earlier taxonomy entry.
 Compatibility is checked in disposable detached worktrees; generated
 citation/name/result indexes are rebuilt from the combined export.
+The cycle 16 preview passed full Lean gates, kernel replay and new/historical
+certificate audits at that peer pin; its exact index tree is recorded in validation.
 No peer-branch write, push or publication is part of these local checkpoints.
 
 ## Evidence index

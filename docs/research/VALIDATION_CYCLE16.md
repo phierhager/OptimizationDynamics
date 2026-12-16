@@ -2,6 +2,8 @@
 
 16 December 2026. Research worktree `/workspace/OptimizationDynamics-frontier`,
 branch `codex/resource-frontier`, following checkpoint `3d261bb`.
+The mathematical/implementation checkpoint is
+`16f81fef110ed9056b0dde833b7c0c22684cbd9d`.
 The broad research goal remains active. Candidate originality, mathematical
 proof scope and measured implementation evidence remain separate.
 
@@ -162,3 +164,45 @@ geometric baselines remain open. No general tensor oracle, absolute-shtuka
 transport, attainable physical-communication cost or industrial improvement
 is claimed. Ulam/Scholze access gaps persist without blocking this independent
 structured-class work.
+
+## Pinned parallel-branch compatibility
+
+The peer `codex/p0-p1-p2-formalization` was fetched read-only at
+`99d48f761b1cd415dcced3ac0fb8785a9b6e68b7`,
+“Construct irreducible-chain confidence from native row variances”.
+The detached `/tmp/optimization-cycle16-compat` starts at the mathematical
+checkpoint above and holds an uncommitted merge of that peer pin. Its build
+cache is a separate copy of the previous compatibility cache, with package
+source pins retained. The project's `.lake/build` directory is a separate
+copy; pinned package source/cache links are reused.
+
+Only the three generated files `docs/CITATIONS.md`, `docs/LITERATURE_NAMES.md`
+and `docs/RESULTS_MATRIX.md` conflicted. They were regenerated after building
+the combined export. All, taxonomy and reviewed literature names merged
+normally. The new three library paths and regression root have no peer
+counterpart. Across the whole research branch, formal changed-path overlap
+is still only `OptimizationDynamics/All.lean` and
+`OptimizationDynamics/Meta/Taxonomy.lean`.
+
+The checked combined index tree is
+`740a09d7e6cb46faab58138137f75bee7d4c7fb2`.
+All 4,687 build jobs and full Lean gates pass: 703 SPDX headers,
+568 modules in All, default
+closure 28, 9,688 audited declarations in 575 modules using only the standard
+axioms, 1,025 provenance records, 263 classified results, 833 headline names
+and 889 pinned statements. All four new roots replay successfully. The new
+17 interval certificates and 36 matched resource jobs audit in the combined
+tree; the historical 18-job geometric and 24-job dyadic ledgers also retain
+their source bindings and pass. These are compatibility checks, not new
+merged-tree timing measurements.
+
+Logs: `/tmp/optimization-cycle16-combined-build.log`,
+`/tmp/optimization-cycle16-combined-lean.log`,
+`/tmp/optimization-cycle16-combined-kernel.log`,
+`/tmp/optimization-cycle16-combined-selection-audit.log`,
+`/tmp/optimization-cycle16-combined-resource-audit.log`,
+`/tmp/optimization-cycle16-combined-old-geometric-audit.log` and
+`/tmp/optimization-cycle16-combined-old-dyadic-audit.log`.
+Main remains at `af0bc3856c05606cb076cdc7c18a76c3d499ef2d`.
+No peer-branch write, push or publication occurred. The final bookkeeping
+commit changes research records only; mathematical and timed sources stay fixed.

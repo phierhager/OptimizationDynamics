@@ -43,7 +43,7 @@ stated in its evidence. **Partial** identifies a restricted theorem, interface-o
 or a remaining generalization. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 19 Checked, 122 Partial, 494 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 19 Checked, 123 Partial, 493 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -106,7 +106,7 @@ its existing local and upstream coverage and select a precise full or restricted
 | 3.02 | Continuous-time semiflows. | Partial | [ODE flows](ODE_FLOWS.md): Standard mathlib Flow types, actual globally Lipschitz autonomous Banach-space flows and nonnegative-time semiflows, spatial estimates, and forward-invariant restrictions. An actual half-line time-one map is proved non-surjective. Broader local and nonunique semiflow generation remains. |
 | 3.03 | Nonautonomous flows and cocycles. | Partial | [ScheduledIteration](../OptimizationDynamics/Dynamics/FixedPoint/ScheduledIteration.lean): Constructed unique discrete paths, restart laws and varying constraints. [ODE flows](ODE_FLOWS.md): Constructed global nonautonomous evolution on real Banach spaces from uniform spatial Lipschitz and sectionwise time-continuity data, exact cocycle and inverse laws, joint continuity in both times and state, actual homeomorphisms, and a standard time-state skew-product flow. General local domains and weaker time/state regularity remain. |
 | 3.04 | Local and global flow existence. | Partial | [ODE flows](ODE_FLOWS.md): Audited pinned mathlib local Picard–Lindelöf and C¹ existence/uniqueness, shared standard-curve interval gluing, and a proved uniform-step construction of unique entire curves and actual continuous global flows from continuous-in-time uniformly globally Lipschitz data on real Banach spaces. No field-value bound or supplied solution family is needed. [Actual gradient flows](GRADIENT_FLOWS.md) bridge the existing forward interface with exact uniqueness domain and derive convex objective bounds, strongly monotone stationary targets and state convergence, and PL minima and objective limits from original data. General maximal local flows and continuation on open domains remain. |
-| 3.05 | Carathéodory solutions. | Unassessed | — |
+| 3.05 | Carathéodory solutions. | Partial | [Carathéodory guide](CARATHEODORY.md): Constructed forward and backward AC solutions on arbitrary finite closed intervals in real Banach spaces from measurable time sections, integrable origin values and an integrable global spatial Lipschitz bound. Composition integrability is derived; no path, finite dimension or separability is assumed. Integral/differential equivalence, genuine unique existence on the standard interval continuous-map space, interval-restricted extension uniqueness, scalar L¹ Grönwall, actual-path spatial and general field-perturbation bounds, mutual endpoint inverses, and Hilbert linear adjoint existence/duality are proved. Local spatial domains, non-Lipschitz Peano existence and continuation remain. |
 | 3.06 | Filippov solutions. | Unassessed | — |
 | 3.07 | Differential inclusion existence. | Unassessed | — |
 | 3.08 | Marchaud maps. | Unassessed | — |

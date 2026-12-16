@@ -80,6 +80,11 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 
 ## Optimization, splitting, and flows
 
+- [Carathéodory ODEs](CARATHEODORY.md) construct forward and backward absolutely
+  continuous solutions from measurable-time field data with integrable spatial
+  Lipschitz bounds on arbitrary real Banach spaces. They provide interval
+  uniqueness, initial-state and field-perturbation bounds, mutual endpoint
+  inverses, and Hilbert-space linear adjoint existence and duality.
 - [Smooth convex gradients](../OptimizationDynamics/Operator/SmoothGradient.lean) satisfy
   the descent lemma on a convex set and the global Baillon–Haddad cocoercivity
   inequality. [Proximal gradient](../OptimizationDynamics/Convergence/ProximalGradient/Basic.lean)

@@ -263,6 +263,8 @@ public import OptimizationDynamics.ForMathlib.Analysis.InnerProductSpace.WeakCon
 public import OptimizationDynamics.ForMathlib.Analysis.LocallyConvex.WeakDualSeparation
 public import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.EberleinSmulian
 public import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.WeakSpace
+public import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory
+public import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory.WellPosed
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.Evolution
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.Flow
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.GlobalLipschitz
@@ -278,6 +280,7 @@ public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.AumannLyapu
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.AumannMaximum
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.AumannPurification
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.IntegrableSelections
+public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.Lyapunov
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.LyapunovCompact
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.LyapunovPartition

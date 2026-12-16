@@ -253,6 +253,178 @@
       ]
     },
     {
+      "id": "ODR-005bf704b8d95f56ba402da72ed9f1ba",
+      "introduced": {
+        "commit": "1cf5f718f2757920ef070d663040f2cccdb37420",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Convergence/OnlineLearning/ScalarLogistic.lean",
+        "declaration_token": "shared_logistic_expected_regret_le",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.ScalarPerturbation.shared_logistic_expected_regret_le",
+      "bindings": [
+        "OptimizationDynamics.ScalarPerturbation.shared_logistic_expected_regret_le"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Shared-draw logistic FPL expected regret on oblivious losses",
+          "statement": "A single total-bit draw satisfies the same upper bound on oblivious losses. ",
+          "assumptions": [
+            "Parameter ι: Type u_1",
+            "Instance inst._@.OptimizationDynamics.Convergence.OnlineLearning.ScalarLogistic.2212030440._hygCtx._hyg.3: Fintype ι",
+            "Parameter w: ι → ℝ",
+            "Parameter z: ι → ℝ",
+            "Hypothesis hw: w ∈ OptimizationDynamics.simplex ι",
+            "Parameter η: ℝ",
+            "Hypothesis hη: 0 < η",
+            "Parameter D: ℝ",
+            "Hypothesis hCDF: ∀ (r : ℝ), |OptimizationDynamics.ScalarPerturbation.cdf w z r - r.sigmoid| ≤ D",
+            "Parameter ds: List ℝ"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "Linearity of finite expectation transfers the classical logistic bound to one shared draw on a fixed oblivious loss list; adaptive histories are outside this argument. The mathematical ingredients are standard; no originality claim is made.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.ScalarPerturbation.shared_logistic_expected_regret_le; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/11d829b62cd9fc468d1ca7735822eeb59662f0fb/OptimizationDynamics/Convergence/OnlineLearning/ScalarLogistic.lean#L108"
+              }
+            ],
+            "limitations": "This assessment does not identify a canonical primary source or establish external priority. The formal theorem has exactly the displayed hypotheses; it does not verify an entire producing algorithm or an unrestricted resource lower bound.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted mathematical inspection of the full Lean statements, proof sources and their documented scope; no human review or external full-text priority search.",
+            "potential_contribution": "A reusable machine-verified statement in the declared model, with explicit hypotheses and reproducible proof evidence."
+          },
+          "version": 1,
+          "formal_statement": "∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] (w z : ι → Real),\n  @Membership.mem.{u_1, u_1} (ι → Real) (Set.{u_1} (ι → Real)) (@Set.instMembership.{u_1} (ι → Real))\n      (@OptimizationDynamics.simplex.{u_1} ι inst) w →\n    ∀ {η : Real},\n      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) η →\n        ∀ (D : Real),\n          (∀ (r : Real),\n              @LE.le.{0} Real Real.instLE\n                (@abs.{0} Real Real.lattice Real.instAddGroup\n                  (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                    (@OptimizationDynamics.ScalarPerturbation.cdf.{u_1} ι inst w z r) r.sigmoid))\n                D) →\n            ∀ (ds : List.{0} Real),\n              @LE.le.{0} Real Real.instLE\n                (∑ i,\n                  @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (w i)\n                    (OptimizationDynamics.ScalarPerturbation.pathRegret (z i) η ds))\n                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n                  (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n                    (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                      (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                      (Real.log\n                        (@OfNat.ofNat.{0} Real (nat_lit 2)\n                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))\n                      η)\n                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                      (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                        (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) η\n                        (@OfNat.ofNat.{0} Real (nat_lit 8)\n                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯)))\n                      (@List.sum.{0} Real Real.instAdd Real.instZero\n                        (@List.map.{0, 0} Real Real\n                          (fun d =>\n                            @HPow.hPow.{0, 0, 0} Real Nat Real\n                              (@instHPow.{0, 0} Real Nat\n                                (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))\n                              d (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n                          ds))))\n                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) D\n                    (@List.sum.{0} Real Real.instAdd Real.instZero\n                      (@List.map.{0, 0} Real Real (fun d => @abs.{0} Real Real.lattice Real.instAddGroup d) ds))))",
+          "statement_fingerprint": "6e2512671ef5d0333ec2683d19d9456c036af24d878fb92b76e987b145694b3c",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "11d829b62cd9fc468d1ca7735822eeb59662f0fb",
+            "path": "OptimizationDynamics/Convergence/OnlineLearning/ScalarLogistic.lean",
+            "line": 108,
+            "end_line": 118,
+            "source_sha256": "30611ca609a82aefa685ced32c4c86bfeb2611692c484ce70691a51ff599e254",
+            "declaration": "OptimizationDynamics.ScalarPerturbation.shared_logistic_expected_regret_le",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "ef5a0c6e652c9a7860f0f4041ebb77680b87184e8aa83e6be2699b5df1710fdb",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.cdf",
+              "fingerprint": "7a38bc8b16b793018e1400a8516af6b02ac996f1f05f8035ec8f18eaf6fe9f8a"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.leftTotal",
+              "fingerprint": "5fe80f58442f60550d9334f962c75098ee6110260ef6221b316b9437116ba64e"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.pathLossFrom",
+              "fingerprint": "baae781e3173029ba690f7fe134d2517d4f8e90722014902a02853fda87aa10d"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.pathLossFrom._f",
+              "fingerprint": "e3d2c1463aac6612d0552aef698386d7a0db3f025c339547098d457b6684d6e7"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.pathLossFrom.match_1",
+              "fingerprint": "b26979d25633f178152eb6d45969980988cd6720f53a6372aa129fe09b89e7e8"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.pathRegret",
+              "fingerprint": "466aa37edd8a5c03c7b222144556885cad7c672caacc61f8ef129c29a94fdd0a"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.rightTotal",
+              "fingerprint": "5b56b5f0cb7415d2acf2c0b516d1be278a519111c0e1f24d4821d55667726940"
+            },
+            {
+              "decl": "OptimizationDynamics.simplex",
+              "fingerprint": "019f2b6c24eba371aca63f5053b10d2f4c81c86d349358c74975953b18b91c65"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-0078bc094e005d54b5844523b1c319dc",
       "introduced": {
         "commit": "145d132b2d67a938b7859dc01fb850517093d361",
@@ -1778,6 +1950,150 @@
               "fingerprint": "de8937e5345eec0b8e66f681d44c3d89ce22656f196b86725f1de93aaa07d019"
             }
           ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-025289495c375927bda982aca24cf139",
+      "introduced": {
+        "commit": "9a6e560f58360d07165246bbe1a5725931f60370",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Complexity/Certificates/Dominance.lean",
+        "declaration_token": "reachable_lower_bound",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Dominance.reachable_lower_bound",
+      "bindings": [
+        "OptimizationDynamics.Dominance.reachable_lower_bound"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Reachable terminal lower bounds from dominating label covers",
+          "statement": "Lower bounds on all eligible representatives transfer to every eligible\nreachable object when dominance preserves eligibility and decreases cost. ",
+          "assumptions": [
+            "Parameter α: Type u_1",
+            "Parameter step: α → α → Prop",
+            "Parameter covers: α → α → Prop",
+            "Parameter represented: α → Prop",
+            "Parameter eligible: α → Prop",
+            "Parameter cost: α → ℚ",
+            "Parameter lower: ℚ",
+            "Parameter start: α",
+            "Parameter finish: α",
+            "Hypothesis initial: ∃ b, represented b ∧ covers start b",
+            "Hypothesis closed: ∀ (a a' b : α), step a a' → represented b → covers a b → ∃ b', represented b' ∧ covers a' b'",
+            "Hypothesis terminal: ∀ (a b : α), covers a b → eligible a → eligible b ∧ cost b ≤ cost a",
+            "Hypothesis bound: ∀ (b : α), represented b → eligible b → lower ≤ cost b",
+            "Hypothesis path: Relation.ReflTransGen step start finish",
+            "Hypothesis hf: eligible finish"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "Simulation induction transfers an order-preserving terminal lower bound from represented labels to reachable labels. The mathematical ingredients are standard; no originality claim is made.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Dominance.reachable_lower_bound; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/11d829b62cd9fc468d1ca7735822eeb59662f0fb/OptimizationDynamics/Complexity/Certificates/Dominance.lean#L45"
+              }
+            ],
+            "limitations": "This assessment does not identify a canonical primary source or establish external priority. The formal theorem has exactly the displayed hypotheses; it does not verify an entire producing algorithm or an unrestricted resource lower bound.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted mathematical inspection of the full Lean statements, proof sources and their documented scope; no human review or external full-text priority search.",
+            "potential_contribution": "A reusable machine-verified statement in the declared model, with explicit hypotheses and reproducible proof evidence."
+          },
+          "version": 1,
+          "formal_statement": "∀ {α : Type u_1} (step covers : α → α → Prop) (represented eligible : α → Prop) (cost : α → Rat) (lower : Rat)\n  {start finish : α},\n  (∃ b, And (represented b) (covers start b)) →\n    (∀ (a a' b : α), step a a' → represented b → covers a b → ∃ b', And (represented b') (covers a' b')) →\n      (∀ (a b : α), covers a b → eligible a → And (eligible b) (@LE.le.{0} Rat Rat.instLE (cost b) (cost a))) →\n        (∀ (b : α), represented b → eligible b → @LE.le.{0} Rat Rat.instLE lower (cost b)) →\n          @Relation.ReflTransGen.{u_1} α step start finish →\n            eligible finish → @LE.le.{0} Rat Rat.instLE lower (cost finish)",
+          "statement_fingerprint": "0d8006b1ae405f37f4d74939147fe2c14836761b53cedb12033d2b509668d55d",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "11d829b62cd9fc468d1ca7735822eeb59662f0fb",
+            "path": "OptimizationDynamics/Complexity/Certificates/Dominance.lean",
+            "line": 45,
+            "end_line": 59,
+            "source_sha256": "f9f57b0e4d47ee0633a508c9d9c80ec0ad6251619162623fcaeb733a5ba650b8",
+            "declaration": "OptimizationDynamics.Dominance.reachable_lower_bound",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "8e34d7bf992fa0972d8241532940728d9383179e4829a3db29f8094a11c5a030",
+          "semantic_dependencies": [],
           "dependency_pins": [
             {
               "package": "Cli",
@@ -15197,6 +15513,162 @@
       ]
     },
     {
+      "id": "ODR-15e3256a5b1a57758eb0c179de7d43f9",
+      "introduced": {
+        "commit": "9a6e560f58360d07165246bbe1a5725931f60370",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Complexity/Certificates/Dominance.lean",
+        "declaration_token": "Covers.accepted",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Dominance.Covers.accepted",
+      "bindings": [
+        "OptimizationDynamics.Dominance.Covers.accepted"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Quota and anchor acceptance under label dominance",
+          "statement": "Count/anchor acceptance is upward closed under this dominance. ",
+          "assumptions": [
+            "Parameter a: OptimizationDynamics.Dominance.Label",
+            "Parameter b: OptimizationDynamics.Dominance.Label",
+            "Hypothesis h: OptimizationDynamics.Dominance.Covers a b",
+            "Parameter quota: ℕ",
+            "Hypothesis hquota: quota ≤ a.count",
+            "Hypothesis hanchor: a.anchored = true"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "Quota eligibility, anchor acceptance and the cost inequality are direct components of the declared dominance relation. The mathematical ingredients are standard; no originality claim is made.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Dominance.Covers.accepted; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/11d829b62cd9fc468d1ca7735822eeb59662f0fb/OptimizationDynamics/Complexity/Certificates/Dominance.lean#L96"
+              }
+            ],
+            "limitations": "This assessment does not identify a canonical primary source or establish external priority. The formal theorem has exactly the displayed hypotheses; it does not verify an entire producing algorithm or an unrestricted resource lower bound.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted mathematical inspection of the full Lean statements, proof sources and their documented scope; no human review or external full-text priority search.",
+            "potential_contribution": "A reusable machine-verified statement in the declared model, with explicit hypotheses and reproducible proof evidence."
+          },
+          "version": 1,
+          "formal_statement": "∀ {a b : OptimizationDynamics.Dominance.Label},\n  OptimizationDynamics.Dominance.Covers a b →\n    ∀ (quota : Nat),\n      @LE.le.{0} Nat instLENat quota a.count →\n        @Eq.{1} Bool a.anchored Bool.true →\n          And (@LE.le.{0} Nat instLENat quota b.count)\n            (And (@Eq.{1} Bool b.anchored Bool.true) (@LE.le.{0} Rat Rat.instLE b.cost a.cost))",
+          "statement_fingerprint": "facf5bce573da4d7de2baf27e33ff52c0eb663fc2ed4cd734db3565c3e379fa4",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "11d829b62cd9fc468d1ca7735822eeb59662f0fb",
+            "path": "OptimizationDynamics/Complexity/Certificates/Dominance.lean",
+            "line": 96,
+            "end_line": 101,
+            "source_sha256": "f9f57b0e4d47ee0633a508c9d9c80ec0ad6251619162623fcaeb733a5ba650b8",
+            "declaration": "OptimizationDynamics.Dominance.Covers.accepted",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "2149ad1d8374f1f5ad150e4f78b9bbbb1556e8e584ffee945455d84b996d09af",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.Dominance.Covers",
+              "fingerprint": "c1dcd01647adc544eae74b0da7b8d1044afb8f95e6467f5c8438a3b1b0e3594e"
+            },
+            {
+              "decl": "OptimizationDynamics.Dominance.Label",
+              "fingerprint": "daa66c2a575cd8d09a75dfe289880042c6fec2894bcb573bdefb3682184b8e8c"
+            },
+            {
+              "decl": "OptimizationDynamics.Dominance.Label.anchored",
+              "fingerprint": "0f039c1a833c978e721fc8e16c10854007ffea601e2a1e9a98635c8ad78a10a3"
+            },
+            {
+              "decl": "OptimizationDynamics.Dominance.Label.cost",
+              "fingerprint": "23253b11ffcdacc456189978889ac2c18aa8a5ccc5baf65d64458b4bb80fabea"
+            },
+            {
+              "decl": "OptimizationDynamics.Dominance.Label.count",
+              "fingerprint": "8392581ed53b20657e4122e358ea79e825b4aab8c56e1d599f040ca184ae0fb6"
+            },
+            {
+              "decl": "OptimizationDynamics.Dominance.Label.mk",
+              "fingerprint": "ebc21c7364c306ff7d04a8cf4029aeadfaab382a8d509945f914b053c28c0b04"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-163eae5bc18554859d276efcfeec6745",
       "introduced": {
         "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
@@ -21582,6 +22054,250 @@
       ]
     },
     {
+      "id": "ODR-1e0843b337885f44893aab5e9ad31349",
+      "introduced": {
+        "commit": "8cec1501a303e4c9cf314c92dc20f693e5c7cecd",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Convergence/OnlineLearning/GeometricPerturbation.lean",
+        "declaration_token": "expected_regret_le_closed",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed",
+      "bindings": [
+        "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Executed geometric-law regret with an explicit three-round remainder",
+          "statement": "The closed-form bound is attached to executed losses and their own comparator. ",
+          "assumptions": [
+            "Parameter n: ℕ",
+            "Parameter p: OptimizationDynamics.ScalarPerturbation.Geometric.Plan (n + 3)"
+          ],
+          "authors": [],
+          "classification": "unassessed",
+          "novelty": {
+            "assessment": "The proof connects an explicitly capped bilateral-geometric law and actual public endpoint plans to a Bellman envelope. The closed specialization has a parity-dependent center and a three-round halving remainder. Bellman induction and geometric memorylessness are established tools. No direct comparison with a matching published fixed-law value theorem has been established, so external mathematical originality remains unresolved.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/11d829b62cd9fc468d1ca7735822eeb59662f0fb/OptimizationDynamics/Convergence/OnlineLearning/GeometricPerturbation.lean#L40"
+              }
+            ],
+            "limitations": "The Lean declarations prove upper bounds, not general all-horizon attainment or the exact minimax value over private laws. Written attainment arguments and finite execution audits are separate evidence. The original provenance tag records a research candidate and does not establish novelty, authorship, review or publication approval.",
+            "confidence": "unassessed",
+            "assessment_method": "AI-assisted mathematical inspection of the full Lean statements, proof sources and their documented scope; no human review or external full-text priority search.",
+            "potential_contribution": "An explicit operational upper bound, and its compact closed form, for this restricted fixed-law feedback game. The exact formula may support inexpensive repeated performance certificates within that model."
+          },
+          "version": 1,
+          "formal_statement": "∀ (n : Nat)\n  (p :\n    OptimizationDynamics.ScalarPerturbation.Geometric.Plan\n      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n\n        (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))),\n  @LE.le.{0} Real Real.instLE\n    (@OptimizationDynamics.ScalarPerturbation.Geometric.expectedRegret\n      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n\n        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n      p)\n    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n          (@Nat.cast.{0} Real Real.instNatCast\n            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n\n              (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))\n          (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))\n        (@ite.{1} Real\n          (@Eq.{1} Nat\n            (@HMod.hMod.{0, 0, 0} Nat Nat Nat (@instHMod.{0} Nat Nat.instMod)\n              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n\n                (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))\n              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n            (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))\n          (instDecidableEqNat\n            (@HMod.hMod.{0, 0, 0} Nat Nat Nat (@instHMod.{0} Nat Nat.instMod)\n              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n\n                (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))\n              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n            (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))\n          (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n            (@OfNat.ofNat.{0} Real (nat_lit 5) (@instOfNatAtLeastTwo.{0} Real (nat_lit 5) Real.instNatCast ⋯))\n            (@OfNat.ofNat.{0} Real (nat_lit 6) (@instOfNatAtLeastTwo.{0} Real (nat_lit 6) Real.instNatCast ⋯)))\n          (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n            (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))\n            (@OfNat.ofNat.{0} Real (nat_lit 3) (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast ⋯)))))\n      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n        (@Rat.cast.{0} Real Real.instRatCast\n          (OptimizationDynamics.ScalarPerturbation.Geometric.coefficient\n            (@HMod.hMod.{0, 0, 0} Nat Nat Nat (@instHMod.{0} Nat Nat.instMod) n\n              (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))\n        (@HPow.hPow.{0, 0, 0} Real Nat Real\n          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))\n          (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))\n          (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv) n\n            (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))))",
+          "statement_fingerprint": "47dffbd15fd3a6b0e487788db2c1726c1de6ee260cf7a181fdceb015af928d83",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "11d829b62cd9fc468d1ca7735822eeb59662f0fb",
+            "path": "OptimizationDynamics/Convergence/OnlineLearning/GeometricPerturbation.lean",
+            "line": 40,
+            "end_line": 52,
+            "source_sha256": "daa5082f10e71b1973cccb27186ccff426eb0393494b412327db7e3f058ae3c1",
+            "declaration": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_closed",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "original",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": "Candidate: docs/research/geometric_pep.md; external priority unresolved"
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "a59dc9617a1daed089753f7fe05eb42e68966992dea1a3b8f22af30147bebb78",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.Plan",
+              "fingerprint": "90b7ad00f80d0d21e550fa33582bc8287e79a28f926c338391ae15d95474246f"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.Plan.casesOn",
+              "fingerprint": "cd5cb97bbed244c521d7337da34cb89685cebf470e598714b312e7e1a4d7fe30"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.Plan.done",
+              "fingerprint": "e517ae861d9e9e79170ac9c94af858108da75bb8c8abe99980194db10d0f52ba"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.Plan.rec",
+              "fingerprint": "fe857df3f91d45897530c65b288e543712944b1f78d89ca86c6cb8e4090810cd"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.Plan.run",
+              "fingerprint": "b5da0ec72c8e0c901c975ca52ccda04d37d52d35f11d90f53a27a6fed8239558"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.Plan.run._f",
+              "fingerprint": "caeecdc727d108f01646db2e412464718b003500a889190d72c6a8bb7dbe92c6"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.Plan.run.match_1",
+              "fingerprint": "d8b7f155a8b9bd908e8bea238229822d4e86e4daa4c793f81a948155a8e60403"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.Plan.step",
+              "fingerprint": "fe0c5743daea85396f21195d78579040a8e10457c96ad83944ae79fff2cd6635"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.average",
+              "fingerprint": "b962e975bf54ee90888ccc284732f9a024286fb310b35ec403992dab0b2014be"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.average._f",
+              "fingerprint": "4904df42a2a20806b3c498589779a71b940c2a8b0f8a8be4ff8cdb05826aef61"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.average._proof_1",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.average.match_1",
+              "fingerprint": "38ac54b0fb02c6916fbbe2193c5736f0bf52f2df0e1305125c1413fb315a816a"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.change",
+              "fingerprint": "6892c3dc75c40f5e7346f9dcdcc21a7b79f1c798478de9bee750244ff1566370"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.coefficient",
+              "fingerprint": "200c6501777e2620b8d734b1d1406a206fe9c49a97f9ac55bdd41d495fbbf828"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.expectedRegret",
+              "fingerprint": "f15f0801d6923de027233ccd30ac9808dd7abc181047cc6f58a84d03890fddc1"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Periodic.Execution",
+              "fingerprint": "e0d8abafbbe893dbed5b60cececababbbdb7202412b03fdf9d2398623861eb3d"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Periodic.Execution.deltas",
+              "fingerprint": "34e520e60c30b4b212fc497d3289a45e238d26d8524ad7580a8fe44bf8ad7fad"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Periodic.Execution.finalScore",
+              "fingerprint": "2daf91426b4bfb1d8416355278ef03e7ce0dad5db3f211ed1f414d4625b19a1f"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Periodic.Execution.mistakes",
+              "fingerprint": "daec9d13a1088d4bcbb843faaca6fcb99d41a29fa7b57ce928d1a0b515502c78"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Periodic.Execution.mk",
+              "fingerprint": "abbcf09d9a8f732189d94ee96c33f736d02ec7039bf77be33cbcb36f787ed463"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Periodic.observeCell",
+              "fingerprint": "76c2550bd22d473d1af9d05c2d3cd6b136d9bc0f985f4ae04664c634701c5c70"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Periodic.realLosses",
+              "fingerprint": "68c6d8d4001abd3732a81eeb995c56c29677eceee72003e4b670b55ef0efc57a"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.leftTotal",
+              "fingerprint": "5fe80f58442f60550d9334f962c75098ee6110260ef6221b316b9437116ba64e"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.pathLossFrom",
+              "fingerprint": "baae781e3173029ba690f7fe134d2517d4f8e90722014902a02853fda87aa10d"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.pathLossFrom._f",
+              "fingerprint": "e3d2c1463aac6612d0552aef698386d7a0db3f025c339547098d457b6684d6e7"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.pathLossFrom.match_1",
+              "fingerprint": "b26979d25633f178152eb6d45969980988cd6720f53a6372aa129fe09b89e7e8"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.pathRegret",
+              "fingerprint": "466aa37edd8a5c03c7b222144556885cad7c672caacc61f8ef129c29a94fdd0a"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.rightTotal",
+              "fingerprint": "5b56b5f0cb7415d2acf2c0b516d1be278a519111c0e1f24d4821d55667726940"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-1e3e0383360b5b698a34cdffb7fb5f29",
       "introduced": {
         "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
@@ -26476,6 +27192,136 @@
               "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
             }
           ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-2847136014ae5589a7cd8e7e9e886b81",
+      "introduced": {
+        "commit": "16f81fef110ed9056b0dde833b7c0c22684cbd9d",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Geometry/MeanWidth/ApproximationBudget.lean",
+        "declaration_token": "cardinality_one_unsupported",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.MeanWidthBudget.cardinality_one_unsupported",
+      "bindings": [
+        "OptimizationDynamics.MeanWidthBudget.cardinality_one_unsupported"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Unsupported cardinality-one scalar objective",
+          "statement": "A two-receiver example has singleton price one and joint price `8/5`.\nNo nonnegative perimeter multiplier exposes cardinality one. ",
+          "assumptions": [
+            "Parameter penalty: ℝ"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "The concrete three-cost comparison exhibits the standard unsupported-point obstruction for scalar penalties. The example alone gives no new complexity lower bound. The mathematical ingredients are standard; no originality claim is made.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.MeanWidthBudget.cardinality_one_unsupported; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/11d829b62cd9fc468d1ca7735822eeb59662f0fb/OptimizationDynamics/Geometry/MeanWidth/ApproximationBudget.lean#L63"
+              }
+            ],
+            "limitations": "This assessment does not identify a canonical primary source or establish external priority. The formal theorem has exactly the displayed hypotheses; it does not verify an entire producing algorithm or an unrestricted resource lower bound.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted mathematical inspection of the full Lean statements, proof sources and their documented scope; no human review or external full-text priority search.",
+            "potential_contribution": "A reusable machine-verified statement in the declared model, with explicit hypotheses and reproducible proof evidence."
+          },
+          "version": 1,
+          "formal_statement": "∀ (penalty : Real),\n  @LT.lt.{0} Real Real.instLT\n    (@Min.min.{0} Real Real.instMin (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))\n      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n          (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n            (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯))\n            (@OfNat.ofNat.{0} Real (nat_lit 5) (@instOfNatAtLeastTwo.{0} Real (nat_lit 5) Real.instNatCast ⋯)))\n          penalty)\n        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))))\n    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) penalty\n      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))",
+          "statement_fingerprint": "a349d6ab70e9ecaf26cec0caf8a68fe7e2aa67a77cf4402012e57fa2a2927f9d",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "11d829b62cd9fc468d1ca7735822eeb59662f0fb",
+            "path": "OptimizationDynamics/Geometry/MeanWidth/ApproximationBudget.lean",
+            "line": 63,
+            "end_line": 72,
+            "source_sha256": "1602c20146dee9d4078f720a1b35f952a0c223eda6205136eca57e405a32179a",
+            "declaration": "OptimizationDynamics.MeanWidthBudget.cardinality_one_unsupported",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "5174f65330c9598305c5113fe22da6efb9ef8c5753a7f3aeca47ebbe0eb7595d",
+          "semantic_dependencies": [],
           "dependency_pins": [
             {
               "package": "Cli",
@@ -31478,6 +32324,144 @@
       ]
     },
     {
+      "id": "ODR-2fb95898296d57adbcc9a3ff13ef63ed",
+      "introduced": {
+        "commit": "16f81fef110ed9056b0dde833b7c0c22684cbd9d",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Complexity/Precision/DirectionalRounding.lean",
+        "declaration_token": "partition_floor",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Precision.DirectionalRounding.partition_floor",
+      "bindings": [
+        "OptimizationDynamics.Precision.DirectionalRounding.partition_floor"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Exact rounding loss for finite positive rational partitions",
+          "statement": "The exact total loss for any finite strictly positive rational partition.\nThe common-denominator numerators are supplied, not numerically inferred. ",
+          "assumptions": [
+            "Parameter ι: Type u_1",
+            "Instance inst._@.OptimizationDynamics.Complexity.Precision.DirectionalRounding.3228654017._hygCtx._hyg.3: Fintype ι",
+            "Parameter a: ι → ℚ",
+            "Parameter j: ι → ℤ",
+            "Parameter D: ℤ",
+            "Hypothesis ha: ∀ (i : ι), 0 < a i",
+            "Hypothesis ha': ∀ (i : ι), a i < 1",
+            "Hypothesis hsum: ∑ i, a i = 1",
+            "Hypothesis hD: ∀ (i : ι), ↑D * a i = ↑(j i)"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "Summing the preceding floor identity over a normalized rational partition gives the total loss. This is an elementary common-denominator argument. The mathematical ingredients are standard; no originality claim is made.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Precision.DirectionalRounding.partition_floor; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/11d829b62cd9fc468d1ca7735822eeb59662f0fb/OptimizationDynamics/Complexity/Precision/DirectionalRounding.lean#L38"
+              }
+            ],
+            "limitations": "This assessment does not identify a canonical primary source or establish external priority. The formal theorem has exactly the displayed hypotheses; it does not verify an entire producing algorithm or an unrestricted resource lower bound.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted mathematical inspection of the full Lean statements, proof sources and their documented scope; no human review or external full-text priority search.",
+            "potential_contribution": "A reusable machine-verified statement in the declared model, with explicit hypotheses and reproducible proof evidence."
+          },
+          "version": 1,
+          "formal_statement": "∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] (a : ι → Rat) (j : ι → Int) (D : Int),\n  (∀ (i : ι), @LT.lt.{0} Rat Rat.instLT (@OfNat.ofNat.{0} Rat (nat_lit 0) (@Rat.instOfNat (nat_lit 0))) (a i)) →\n    (∀ (i : ι), @LT.lt.{0} Rat Rat.instLT (a i) (@OfNat.ofNat.{0} Rat (nat_lit 1) (@Rat.instOfNat (nat_lit 1)))) →\n      @Eq.{1} Rat (∑ i, a i) (@OfNat.ofNat.{0} Rat (nat_lit 1) (@Rat.instOfNat (nat_lit 1))) →\n        (∀ (i : ι),\n            @Eq.{1} Rat\n              (@HMul.hMul.{0, 0, 0} Rat Rat Rat (@instHMul.{0} Rat Rat.instMul) (@Int.cast.{0} Rat Rat.instIntCast D)\n                (a i))\n              (@Int.cast.{0} Rat Rat.instIntCast (j i))) →\n          @Eq.{1} Int\n            (∑ i,\n              @Int.floor.{0} Rat (@DivisionRing.toRing.{0} Rat Rat.instDivisionRing) Rat.linearOrder Rat.instFloorRing\n                (@HMul.hMul.{0, 0, 0} Rat Rat Rat (@instHMul.{0} Rat Rat.instMul)\n                  (@HSub.hSub.{0, 0, 0} Rat Rat Rat (@instHSub.{0} Rat Rat.instSub)\n                    (@Int.cast.{0} Rat Rat.instIntCast D)\n                    (@OfNat.ofNat.{0} Rat (nat_lit 1) (@Rat.instOfNat (nat_lit 1))))\n                  (a i)))\n            (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) D\n              (@Nat.cast.{0} Int instNatCastInt (@Fintype.card.{u_1} ι inst)))",
+          "statement_fingerprint": "66f75c63ed6473a6120d32c3690a256e0dac4502849da8355ec7eedbfa2bfd68",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "11d829b62cd9fc468d1ca7735822eeb59662f0fb",
+            "path": "OptimizationDynamics/Complexity/Precision/DirectionalRounding.lean",
+            "line": 38,
+            "end_line": 52,
+            "source_sha256": "82f20963e3723b609f26dd09a35bef71a5ec3777b889734979bdc7b2de89d080",
+            "declaration": "OptimizationDynamics.Precision.DirectionalRounding.partition_floor",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "ec95f669cce711ba5a73050bf7cd7e68bb49e55664a330ac2963c3a5d70af30e",
+          "semantic_dependencies": [],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-2fdac07de3a75278a90f9293cd926f00",
       "introduced": {
         "commit": "8619e51d5c3aad76b408f74ed256e86a541c278d",
@@ -35937,6 +36921,177 @@
       ]
     },
     {
+      "id": "ODR-3841c36d3e6a56ca8d0d8cfd3b794fe6",
+      "introduced": {
+        "commit": "1cf5f718f2757920ef070d663040f2cccdb37420",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Convergence/OnlineLearning/ScalarLogistic.lean",
+        "declaration_token": "logistic_expected_regret_le",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.ScalarPerturbation.logistic_expected_regret_le",
+      "bindings": [
+        "OptimizationDynamics.ScalarPerturbation.logistic_expected_regret_le"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Logistic FPL expected regret with finite-law discrepancy",
+          "statement": "Classical logistic upper bound plus a finite-law discrepancy penalty.\nNo density assumption, atom-free hypothesis, or bounded-loss premise is needed. ",
+          "assumptions": [
+            "Parameter ι: Type u_1",
+            "Instance inst._@.OptimizationDynamics.Convergence.OnlineLearning.ScalarLogistic.1371215912._hygCtx._hyg.3: Fintype ι",
+            "Parameter w: ι → ℝ",
+            "Parameter z: ι → ℝ",
+            "Parameter η: ℝ",
+            "Hypothesis hη: 0 < η",
+            "Parameter D: ℝ",
+            "Hypothesis hCDF: ∀ (r : ℝ), |OptimizationDynamics.ScalarPerturbation.cdf w z r - r.sigmoid| ≤ D",
+            "Parameter ds: List ℝ"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "Binary log-partition smoothness and telescoping give the classical two-action FTRL guarantee. A uniform CDF discrepancy contributes the total signed-loss variation times that discrepancy. The mathematical ingredients are standard; no originality claim is made.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.ScalarPerturbation.logistic_expected_regret_le; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/11d829b62cd9fc468d1ca7735822eeb59662f0fb/OptimizationDynamics/Convergence/OnlineLearning/ScalarLogistic.lean#L71"
+              }
+            ],
+            "limitations": "This assessment does not identify a canonical primary source or establish external priority. The formal theorem has exactly the displayed hypotheses; it does not verify an entire producing algorithm or an unrestricted resource lower bound.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted mathematical inspection of the full Lean statements, proof sources and their documented scope; no human review or external full-text priority search.",
+            "potential_contribution": "A reusable machine-verified statement in the declared model, with explicit hypotheses and reproducible proof evidence."
+          },
+          "version": 1,
+          "formal_statement": "∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] (w z : ι → Real) {η : Real},\n  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) η →\n    ∀ (D : Real),\n      (∀ (r : Real),\n          @LE.le.{0} Real Real.instLE\n            (@abs.{0} Real Real.lattice Real.instAddGroup\n              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                (@OptimizationDynamics.ScalarPerturbation.cdf.{u_1} ι inst w z r) r.sigmoid))\n            D) →\n        ∀ (ds : List.{0} Real),\n          @LE.le.{0} Real Real.instLE (@OptimizationDynamics.ScalarPerturbation.expectedRegret.{u_1} ι inst w z η ds)\n            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n                (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                  (Real.log\n                    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))\n                  η)\n                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                  (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) η\n                    (@OfNat.ofNat.{0} Real (nat_lit 8) (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯)))\n                  (@List.sum.{0} Real Real.instAdd Real.instZero\n                    (@List.map.{0, 0} Real Real\n                      (fun d =>\n                        @HPow.hPow.{0, 0, 0} Real Nat Real\n                          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) d\n                          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n                      ds))))\n              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) D\n                (@List.sum.{0} Real Real.instAdd Real.instZero\n                  (@List.map.{0, 0} Real Real (fun d => @abs.{0} Real Real.lattice Real.instAddGroup d) ds))))",
+          "statement_fingerprint": "d13090db211bf046fdc550ef326f8ca2f83b64d73c2b04f79d21b1baa57ce9b6",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "11d829b62cd9fc468d1ca7735822eeb59662f0fb",
+            "path": "OptimizationDynamics/Convergence/OnlineLearning/ScalarLogistic.lean",
+            "line": 71,
+            "end_line": 106,
+            "source_sha256": "30611ca609a82aefa685ced32c4c86bfeb2611692c484ce70691a51ff599e254",
+            "declaration": "OptimizationDynamics.ScalarPerturbation.logistic_expected_regret_le",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "f0a5404f680297dffff963647b71841c9986ed344cb91498dc607e385ed4219a",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.cdf",
+              "fingerprint": "7a38bc8b16b793018e1400a8516af6b02ac996f1f05f8035ec8f18eaf6fe9f8a"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.expectedLossFrom",
+              "fingerprint": "87b25f570245acfba629eee9f59c010ad9d9b22f13f2941d30d9fc7ba4ab622a"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.expectedLossFrom._f",
+              "fingerprint": "511f028ea7138c3605bfddbd84edd97c0673ba5c2f7034a02c4610d60a0f5ebf"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.expectedLossFrom.match_1",
+              "fingerprint": "b26979d25633f178152eb6d45969980988cd6720f53a6372aa129fe09b89e7e8"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.expectedRegret",
+              "fingerprint": "21af0ab27549d0b76476bbc7ff2465dc30392144cbc8bce29a2d41f284e16013"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.leftTotal",
+              "fingerprint": "5fe80f58442f60550d9334f962c75098ee6110260ef6221b316b9437116ba64e"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.rightTotal",
+              "fingerprint": "5b56b5f0cb7415d2acf2c0b516d1be278a519111c0e1f24d4821d55667726940"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.roundLoss",
+              "fingerprint": "0fe826dc230a7bc83d96c2457123e24d0df2889af752de750764e7c10e68b726"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-385261ead07b57068d14438f7d934344",
       "introduced": {
         "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
@@ -36569,6 +37724,148 @@
               "fingerprint": "b2cd4925257204d3659b31fb8e938480414f6784b7588e00a0e1bffa9a2e4d46"
             }
           ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-38d88075da855bfd9414b3fe3901e399",
+      "introduced": {
+        "commit": "9a6e560f58360d07165246bbe1a5725931f60370",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Geometry/MeanWidth/CoordinateBudget.lean",
+        "declaration_token": "coordinate_selection_certificate",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.MeanWidthBudget.coordinate_selection_certificate",
+      "bindings": [
+        "OptimizationDynamics.MeanWidthBudget.coordinate_selection_certificate"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Selection guarantees from coordinate and edge precision budgets",
+          "statement": "A simultaneous coordinate error `delta` and polygon edge margin `gamma`\nturn an integer-path certificate into an additive approximation. ",
+          "assumptions": [
+            "Parameter ι: Type u_1",
+            "Parameter truth: ι → ℝ",
+            "Parameter rounded: ι → ℝ",
+            "Parameter lower: ℝ",
+            "Parameter delta: ℝ",
+            "Parameter gamma: ℝ",
+            "Parameter epsilon: ℝ",
+            "Parameter chosen: ι",
+            "Hypothesis hcoordinate: ∀ (i : ι), |truth i - rounded i| ≤ delta",
+            "Hypothesis hdual: ∀ (i : ι), lower ≤ rounded i",
+            "Hypothesis hchosen: rounded chosen ≤ lower + gamma",
+            "Hypothesis hbudget: 2 * delta + gamma ≤ epsilon",
+            "Parameter competitor: ι"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "Two coordinate-error inequalities and an approximate discrete minimum compose by the triangle inequality; the theorem does not formalize the polygon algorithm. The mathematical ingredients are standard; no originality claim is made.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.MeanWidthBudget.coordinate_selection_certificate; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/11d829b62cd9fc468d1ca7735822eeb59662f0fb/OptimizationDynamics/Geometry/MeanWidth/CoordinateBudget.lean#L28"
+              }
+            ],
+            "limitations": "This assessment does not identify a canonical primary source or establish external priority. The formal theorem has exactly the displayed hypotheses; it does not verify an entire producing algorithm or an unrestricted resource lower bound.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted mathematical inspection of the full Lean statements, proof sources and their documented scope; no human review or external full-text priority search.",
+            "potential_contribution": "A reusable machine-verified statement in the declared model, with explicit hypotheses and reproducible proof evidence."
+          },
+          "version": 1,
+          "formal_statement": "∀ {ι : Type u_1} (truth rounded : ι → Real) (lower delta gamma epsilon : Real) (chosen : ι),\n  (∀ (i : ι),\n      @LE.le.{0} Real Real.instLE\n        (@abs.{0} Real Real.lattice Real.instAddGroup\n          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (truth i) (rounded i)))\n        delta) →\n    (∀ (i : ι), @LE.le.{0} Real Real.instLE lower (rounded i)) →\n      @LE.le.{0} Real Real.instLE (rounded chosen)\n          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) lower gamma) →\n        @LE.le.{0} Real Real.instLE\n            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))\n                delta)\n              gamma)\n            epsilon →\n          ∀ (competitor : ι),\n            @LE.le.{0} Real Real.instLE (truth chosen)\n              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (truth competitor) epsilon)",
+          "statement_fingerprint": "7d09a026a5446279cf354f12c5fa0e48434c09f0274986fb584cf1366277ec83",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "11d829b62cd9fc468d1ca7735822eeb59662f0fb",
+            "path": "OptimizationDynamics/Geometry/MeanWidth/CoordinateBudget.lean",
+            "line": 28,
+            "end_line": 41,
+            "source_sha256": "e3c39388d7db8403621e95513580bc51719398d9a34068ac728207a0c89ed06a",
+            "declaration": "OptimizationDynamics.MeanWidthBudget.coordinate_selection_certificate",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "8d7b53d6a09d8066b4310f6faff2c00ce2798bb2c320f2d25a538af6a6a3b3aa",
+          "semantic_dependencies": [],
           "dependency_pins": [
             {
               "package": "Cli",
@@ -38253,6 +39550,146 @@
             {
               "decl": "OptimizationDynamics.driftEnlargement",
               "fingerprint": "687b5abb616c4b113f5e4643a5da06b1772bdfc124e57728246cff4cb5c48622"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-3b33d14fdbd95c21a3a6df78135e98ee",
+      "introduced": {
+        "commit": "16f81fef110ed9056b0dde833b7c0c22684cbd9d",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Geometry/MeanWidth/ApproximationBudget.lean",
+        "declaration_token": "factor_pos",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.MeanWidthBudget.factor_pos",
+      "bindings": [
+        "OptimizationDynamics.MeanWidthBudget.factor_pos"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Positivity of the rational inscribed-circle approximation factor",
+          "statement": "0 < OptimizationDynamics.MeanWidthBudget.factor n",
+          "assumptions": [
+            "Parameter n: ℕ",
+            "Hypothesis hn: 0 < n"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "Positivity follows directly from the positive integer parameter and positive denominator. The mathematical ingredients are standard; no originality claim is made.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.MeanWidthBudget.factor_pos; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/11d829b62cd9fc468d1ca7735822eeb59662f0fb/OptimizationDynamics/Geometry/MeanWidth/ApproximationBudget.lean#L36"
+              }
+            ],
+            "limitations": "This assessment does not identify a canonical primary source or establish external priority. The formal theorem has exactly the displayed hypotheses; it does not verify an entire producing algorithm or an unrestricted resource lower bound.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted mathematical inspection of the full Lean statements, proof sources and their documented scope; no human review or external full-text priority search.",
+            "potential_contribution": "A reusable machine-verified statement in the declared model, with explicit hypotheses and reproducible proof evidence."
+          },
+          "version": 1,
+          "formal_statement": "∀ {n : Nat},\n  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) n →\n    @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))\n      (OptimizationDynamics.MeanWidthBudget.factor n)",
+          "statement_fingerprint": "ed03b556ac94af1b3069cb196465f9bcc3cfd00c7024849d430fc2a585e31676",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "11d829b62cd9fc468d1ca7735822eeb59662f0fb",
+            "path": "OptimizationDynamics/Geometry/MeanWidth/ApproximationBudget.lean",
+            "line": 36,
+            "end_line": 40,
+            "source_sha256": "1602c20146dee9d4078f720a1b35f952a0c223eda6205136eca57e405a32179a",
+            "declaration": "OptimizationDynamics.MeanWidthBudget.factor_pos",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "a21947aaa4bee661ff6a1b64b6d256534cd1a676365676a14b392009f1d17fd2",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.MeanWidthBudget.factor",
+              "fingerprint": "1082e93037100174f3a2f39714bd6205ca02946334d4130f91c9274038a18c09"
+            },
+            {
+              "decl": "OptimizationDynamics.MeanWidthBudget.factor._proof_1",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
             }
           ],
           "dependency_pins": [
@@ -42087,6 +43524,145 @@
             {
               "decl": "OptimizationDynamics.VariationalAnalysis.frechetSubdiff",
               "fingerprint": "e95a5e616240a5b10fbe08a2d06e7f48944ac6d44d25580a41baccf26a02149e"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-3e6476567aec54e788fba68f50684fed",
+      "introduced": {
+        "commit": "16f81fef110ed9056b0dde833b7c0c22684cbd9d",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Geometry/MeanWidth/ApproximationBudget.lean",
+        "declaration_token": "factor_sq_le",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.MeanWidthBudget.factor_sq_le",
+      "bindings": [
+        "OptimizationDynamics.MeanWidthBudget.factor_sq_le"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Algebraic bound for the squared inscribed-circle approximation factor",
+          "statement": "The rational inradius factor is below the exact first-edge squared\ndistance `N²/(N²+1)`; no trigonometric oracle is needed. ",
+          "assumptions": [
+            "Parameter n: ℕ"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "Clearing the positive denominators reduces the displayed rational bound to polynomial nonnegativity. The mathematical ingredients are standard; no originality claim is made.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.MeanWidthBudget.factor_sq_le; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/11d829b62cd9fc468d1ca7735822eeb59662f0fb/OptimizationDynamics/Geometry/MeanWidth/ApproximationBudget.lean#L42"
+              }
+            ],
+            "limitations": "This assessment does not identify a canonical primary source or establish external priority. The formal theorem has exactly the displayed hypotheses; it does not verify an entire producing algorithm or an unrestricted resource lower bound.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted mathematical inspection of the full Lean statements, proof sources and their documented scope; no human review or external full-text priority search.",
+            "potential_contribution": "A reusable machine-verified statement in the declared model, with explicit hypotheses and reproducible proof evidence."
+          },
+          "version": 1,
+          "formal_statement": "∀ (n : Nat),\n  @LE.le.{0} Real Real.instLE\n    (@HPow.hPow.{0, 0, 0} Real Nat Real\n      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))\n      (OptimizationDynamics.MeanWidthBudget.factor n) (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n      (@HPow.hPow.{0, 0, 0} Real Nat Real\n        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))\n        (@Nat.cast.{0} Real Real.instNatCast n) (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n        (@HPow.hPow.{0, 0, 0} Real Nat Real\n          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))\n          (@Nat.cast.{0} Real Real.instNatCast n) (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))",
+          "statement_fingerprint": "f67f7696deb420951f6940f151126681e864c728510a55863ae60227b9580bd9",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "11d829b62cd9fc468d1ca7735822eeb59662f0fb",
+            "path": "OptimizationDynamics/Geometry/MeanWidth/ApproximationBudget.lean",
+            "line": 42,
+            "end_line": 52,
+            "source_sha256": "1602c20146dee9d4078f720a1b35f952a0c223eda6205136eca57e405a32179a",
+            "declaration": "OptimizationDynamics.MeanWidthBudget.factor_sq_le",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "6511aac1a65a94f71be8a3f42beae698358b289d0cbf3dc5d18f844cd95830d1",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.MeanWidthBudget.factor",
+              "fingerprint": "1082e93037100174f3a2f39714bd6205ca02946334d4130f91c9274038a18c09"
+            },
+            {
+              "decl": "OptimizationDynamics.MeanWidthBudget.factor._proof_1",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
             }
           ],
           "dependency_pins": [
@@ -54924,6 +56500,151 @@
               "fingerprint": "6b1667ed9f7f1145c71f4f2ee8289284c79deb041bf5b0cd0c167863c5d93bb9"
             }
           ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-540b1fe2663856b28af09edd581d9b7e",
+      "introduced": {
+        "commit": "16f81fef110ed9056b0dde833b7c0c22684cbd9d",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Geometry/MeanWidth/ApproximationBudget.lean",
+        "declaration_token": "selection_certificate",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.MeanWidthBudget.selection_certificate",
+      "bindings": [
+        "OptimizationDynamics.MeanWidthBudget.selection_certificate"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Selection guarantees from a relative geometric price certificate",
+          "statement": "A feasible lower certificate and relative geometric sandwich imply a\nguarantee for the selected discrete object against every competitor. ",
+          "assumptions": [
+            "Parameter ι: Type u_1",
+            "Parameter truth: ι → ℝ",
+            "Parameter approximate: ι → ℝ",
+            "Parameter reward: ι → ℝ",
+            "Parameter penalty: ℝ",
+            "Parameter lower: ℝ",
+            "Parameter epsilon: ℝ",
+            "Parameter c: ℝ",
+            "Parameter chosen: ι",
+            "Hypothesis hc: 0 < c",
+            "Hypothesis hpenalty: 0 ≤ penalty",
+            "Hypothesis houter: ∀ (i : ι), approximate i ≤ truth i",
+            "Hypothesis hinner: ∀ (i : ι), c * truth i ≤ approximate i",
+            "Hypothesis hdual: ∀ (i : ι), lower ≤ penalty * approximate i - reward i",
+            "Hypothesis hwidth: penalty * approximate chosen / c - reward chosen - lower ≤ epsilon",
+            "Parameter i: ι"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "A positive relative sandwich and a feasible lower bound compose by elementary inequalities. Geometric attainment and the producing algorithm are separate hypotheses. The mathematical ingredients are standard; no originality claim is made.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.MeanWidthBudget.selection_certificate; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/11d829b62cd9fc468d1ca7735822eeb59662f0fb/OptimizationDynamics/Geometry/MeanWidth/ApproximationBudget.lean#L74"
+              }
+            ],
+            "limitations": "This assessment does not identify a canonical primary source or establish external priority. The formal theorem has exactly the displayed hypotheses; it does not verify an entire producing algorithm or an unrestricted resource lower bound.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted mathematical inspection of the full Lean statements, proof sources and their documented scope; no human review or external full-text priority search.",
+            "potential_contribution": "A reusable machine-verified statement in the declared model, with explicit hypotheses and reproducible proof evidence."
+          },
+          "version": 1,
+          "formal_statement": "∀ {ι : Type u_1} (truth approximate reward : ι → Real) (penalty lower epsilon c : Real) (chosen : ι),\n  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) c →\n    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) penalty →\n      (∀ (i : ι), @LE.le.{0} Real Real.instLE (approximate i) (truth i)) →\n        (∀ (i : ι),\n            @LE.le.{0} Real Real.instLE\n              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) c (truth i)) (approximate i)) →\n          (∀ (i : ι),\n              @LE.le.{0} Real Real.instLE lower\n                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) penalty (approximate i))\n                  (reward i))) →\n            @LE.le.{0} Real Real.instLE\n                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                  (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                    (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                      (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) penalty\n                        (approximate chosen))\n                      c)\n                    (reward chosen))\n                  lower)\n                epsilon →\n              ∀ (i : ι),\n                @LE.le.{0} Real Real.instLE\n                  (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) penalty (truth chosen))\n                    (reward chosen))\n                  (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n                    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) penalty (truth i))\n                      (reward i))\n                    epsilon)",
+          "statement_fingerprint": "e662ce31d2602f83e9d183109023236c620b71cda89762c60a605a833b13a3ab",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "11d829b62cd9fc468d1ca7735822eeb59662f0fb",
+            "path": "OptimizationDynamics/Geometry/MeanWidth/ApproximationBudget.lean",
+            "line": 74,
+            "end_line": 92,
+            "source_sha256": "1602c20146dee9d4078f720a1b35f952a0c223eda6205136eca57e405a32179a",
+            "declaration": "OptimizationDynamics.MeanWidthBudget.selection_certificate",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "dddbeb7d9f3204e1ef3a3602ee2e0f28ef1aa310fafa5e05fd3c6d267f70b362",
+          "semantic_dependencies": [],
           "dependency_pins": [
             {
               "package": "Cli",
@@ -71996,6 +73717,141 @@
       ]
     },
     {
+      "id": "ODR-6e9234e8ec525e5a95805919bb65b25e",
+      "introduced": {
+        "commit": "16f81fef110ed9056b0dde833b7c0c22684cbd9d",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Complexity/Precision/DirectionalRounding.lean",
+        "declaration_token": "floor_scaled",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Precision.DirectionalRounding.floor_scaled",
+      "bindings": [
+        "OptimizationDynamics.Precision.DirectionalRounding.floor_scaled"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Floor of a rational weight scaled below a common denominator",
+          "statement": "A coefficient just below its integer common-denominator multiple. ",
+          "assumptions": [
+            "Parameter a: ℚ",
+            "Parameter D: ℤ",
+            "Parameter j: ℤ",
+            "Hypothesis ha: 0 < a",
+            "Hypothesis ha': a < 1",
+            "Hypothesis hD: ↑D * a = ↑j"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "The supplied integer multiple and strict unit-interval hypotheses put the scaled rational between two consecutive integers. The mathematical ingredients are standard; no originality claim is made.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Precision.DirectionalRounding.floor_scaled; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/11d829b62cd9fc468d1ca7735822eeb59662f0fb/OptimizationDynamics/Complexity/Precision/DirectionalRounding.lean#L30"
+              }
+            ],
+            "limitations": "This assessment does not identify a canonical primary source or establish external priority. The formal theorem has exactly the displayed hypotheses; it does not verify an entire producing algorithm or an unrestricted resource lower bound.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted mathematical inspection of the full Lean statements, proof sources and their documented scope; no human review or external full-text priority search.",
+            "potential_contribution": "A reusable machine-verified statement in the declared model, with explicit hypotheses and reproducible proof evidence."
+          },
+          "version": 1,
+          "formal_statement": "∀ {a : Rat} (D j : Int),\n  @LT.lt.{0} Rat Rat.instLT (@OfNat.ofNat.{0} Rat (nat_lit 0) (@Rat.instOfNat (nat_lit 0))) a →\n    @LT.lt.{0} Rat Rat.instLT a (@OfNat.ofNat.{0} Rat (nat_lit 1) (@Rat.instOfNat (nat_lit 1))) →\n      @Eq.{1} Rat\n          (@HMul.hMul.{0, 0, 0} Rat Rat Rat (@instHMul.{0} Rat Rat.instMul) (@Int.cast.{0} Rat Rat.instIntCast D) a)\n          (@Int.cast.{0} Rat Rat.instIntCast j) →\n        @Eq.{1} Int\n          (@Int.floor.{0} Rat (@DivisionRing.toRing.{0} Rat Rat.instDivisionRing) Rat.linearOrder Rat.instFloorRing\n            (@HMul.hMul.{0, 0, 0} Rat Rat Rat (@instHMul.{0} Rat Rat.instMul)\n              (@HSub.hSub.{0, 0, 0} Rat Rat Rat (@instHSub.{0} Rat Rat.instSub) (@Int.cast.{0} Rat Rat.instIntCast D)\n                (@OfNat.ofNat.{0} Rat (nat_lit 1) (@Rat.instOfNat (nat_lit 1))))\n              a))\n          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) j\n            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))",
+          "statement_fingerprint": "edbae98f3ad66b8c5729c6e3a38bae28c87c94be38d4b9c772881636512b2a8b",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "11d829b62cd9fc468d1ca7735822eeb59662f0fb",
+            "path": "OptimizationDynamics/Complexity/Precision/DirectionalRounding.lean",
+            "line": 30,
+            "end_line": 36,
+            "source_sha256": "82f20963e3723b609f26dd09a35bef71a5ec3777b889734979bdc7b2de89d080",
+            "declaration": "OptimizationDynamics.Precision.DirectionalRounding.floor_scaled",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "0c8c94deb2665b2e56293a36a64b96340ec8e1fd8938b105bee890201cd07adb",
+          "semantic_dependencies": [],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-6ecbf1d6f7a35cb585cb3cdc76a5e4b4",
       "introduced": {
         "commit": "0dffb578802f6ca9f325d882924463ec3ed4dae3",
@@ -72382,6 +74238,141 @@
               "fingerprint": "d9202cae3bcf8553568229cf7385a44094c3a316493a84e40d04264f7d8c634b"
             }
           ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-6f3a1d0859b25fc4803e5c41744add61",
+      "introduced": {
+        "commit": "9a6e560f58360d07165246bbe1a5725931f60370",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Complexity/Certificates/Dominance.lean",
+        "declaration_token": "reachable_cover",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Dominance.reachable_cover",
+      "bindings": [
+        "OptimizationDynamics.Dominance.reachable_cover"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Preservation of a represented cover along a reachable relation",
+          "statement": "Every reachable object has a represented dominating object if the initial\ncover and each one-step cover hold. This is ordinary simulation induction. ",
+          "assumptions": [
+            "Parameter α: Type u_1",
+            "Parameter β: Type u_2",
+            "Parameter step: α → α → Prop",
+            "Parameter represented: β → Prop",
+            "Parameter covers: α → β → Prop",
+            "Parameter start: α",
+            "Parameter finish: α",
+            "Hypothesis initial: ∃ b, represented b ∧ covers start b",
+            "Hypothesis closed: ∀ (a a' : α) (b : β), step a a' → represented b → covers a b → ∃ b', represented b' ∧ covers a' b'",
+            "Hypothesis path: Relation.ReflTransGen step start finish"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "The statement follows by ordinary induction on reflexive-transitive reachability with a one-step simulation invariant. The mathematical ingredients are standard; no originality claim is made.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Dominance.reachable_cover; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/11d829b62cd9fc468d1ca7735822eeb59662f0fb/OptimizationDynamics/Complexity/Certificates/Dominance.lean#L29"
+              }
+            ],
+            "limitations": "This assessment does not identify a canonical primary source or establish external priority. The formal theorem has exactly the displayed hypotheses; it does not verify an entire producing algorithm or an unrestricted resource lower bound.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted mathematical inspection of the full Lean statements, proof sources and their documented scope; no human review or external full-text priority search.",
+            "potential_contribution": "A reusable machine-verified statement in the declared model, with explicit hypotheses and reproducible proof evidence."
+          },
+          "version": 1,
+          "formal_statement": "∀ {α : Type u_1} {β : Type u_2} (step : α → α → Prop) (represented : β → Prop) (covers : α → β → Prop)\n  {start finish : α},\n  (∃ b, And (represented b) (covers start b)) →\n    (∀ (a a' : α) (b : β), step a a' → represented b → covers a b → ∃ b', And (represented b') (covers a' b')) →\n      @Relation.ReflTransGen.{u_1} α step start finish → ∃ b, And (represented b) (covers finish b)",
+          "statement_fingerprint": "e213976cf39dbf27487e254941e2722ccf5fe449743a88a226c01ff8b9b527d8",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "11d829b62cd9fc468d1ca7735822eeb59662f0fb",
+            "path": "OptimizationDynamics/Complexity/Certificates/Dominance.lean",
+            "line": 29,
+            "end_line": 43,
+            "source_sha256": "f9f57b0e4d47ee0633a508c9d9c80ec0ad6251619162623fcaeb733a5ba650b8",
+            "declaration": "OptimizationDynamics.Dominance.reachable_cover",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "61f8f074d159a5d0cba5d4c3dc5bcb68308b2eb987abf16d521bcb403320275d",
+          "semantic_dependencies": [],
           "dependency_pins": [
             {
               "package": "Cli",
@@ -95307,6 +97298,343 @@
       ]
     },
     {
+      "id": "ODR-921e1e6e05da5262b43d003d319541dd",
+      "introduced": {
+        "commit": "9a6e560f58360d07165246bbe1a5725931f60370",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Complexity/Certificates/Dominance.lean",
+        "declaration_token": "Covers.advance",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Dominance.Covers.advance",
+      "bindings": [
+        "OptimizationDynamics.Dominance.Covers.advance"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Preservation of capped count and cost dominance under label advancement",
+          "statement": "OptimizationDynamics.Dominance.Covers (OptimizationDynamics.Dominance.advance cap added seen edge a)\n  (OptimizationDynamics.Dominance.advance cap added seen edge b)",
+          "assumptions": [
+            "Parameter a: OptimizationDynamics.Dominance.Label",
+            "Parameter b: OptimizationDynamics.Dominance.Label",
+            "Hypothesis h: OptimizationDynamics.Dominance.Covers a b",
+            "Parameter cap: ℕ",
+            "Parameter added: ℕ",
+            "Parameter seen: Bool",
+            "Parameter edge: ℚ"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "Monotonicity of capped counts, Boolean disjunction and addition preserves the declared product dominance relation. The mathematical ingredients are standard; no originality claim is made.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Dominance.Covers.advance; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/11d829b62cd9fc468d1ca7735822eeb59662f0fb/OptimizationDynamics/Complexity/Certificates/Dominance.lean#L82"
+              }
+            ],
+            "limitations": "This assessment does not identify a canonical primary source or establish external priority. The formal theorem has exactly the displayed hypotheses; it does not verify an entire producing algorithm or an unrestricted resource lower bound.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted mathematical inspection of the full Lean statements, proof sources and their documented scope; no human review or external full-text priority search.",
+            "potential_contribution": "A reusable machine-verified statement in the declared model, with explicit hypotheses and reproducible proof evidence."
+          },
+          "version": 1,
+          "formal_statement": "∀ {a b : OptimizationDynamics.Dominance.Label},\n  OptimizationDynamics.Dominance.Covers a b →\n    ∀ (cap added : Nat) (seen : Bool) (edge : Rat),\n      OptimizationDynamics.Dominance.Covers (OptimizationDynamics.Dominance.advance cap added seen edge a)\n        (OptimizationDynamics.Dominance.advance cap added seen edge b)",
+          "statement_fingerprint": "207f544a6e61a9f216349836fe259cd29282f64780444b0588fe55a39f9775e9",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "11d829b62cd9fc468d1ca7735822eeb59662f0fb",
+            "path": "OptimizationDynamics/Complexity/Certificates/Dominance.lean",
+            "line": 82,
+            "end_line": 94,
+            "source_sha256": "f9f57b0e4d47ee0633a508c9d9c80ec0ad6251619162623fcaeb733a5ba650b8",
+            "declaration": "OptimizationDynamics.Dominance.Covers.advance",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "f183fa0576e723ca6b8028979efc5fa607ba5c73bf17b423de439f31d0dae96e",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.Dominance.Covers",
+              "fingerprint": "c1dcd01647adc544eae74b0da7b8d1044afb8f95e6467f5c8438a3b1b0e3594e"
+            },
+            {
+              "decl": "OptimizationDynamics.Dominance.Label",
+              "fingerprint": "daa66c2a575cd8d09a75dfe289880042c6fec2894bcb573bdefb3682184b8e8c"
+            },
+            {
+              "decl": "OptimizationDynamics.Dominance.Label.anchored",
+              "fingerprint": "0f039c1a833c978e721fc8e16c10854007ffea601e2a1e9a98635c8ad78a10a3"
+            },
+            {
+              "decl": "OptimizationDynamics.Dominance.Label.cost",
+              "fingerprint": "23253b11ffcdacc456189978889ac2c18aa8a5ccc5baf65d64458b4bb80fabea"
+            },
+            {
+              "decl": "OptimizationDynamics.Dominance.Label.count",
+              "fingerprint": "8392581ed53b20657e4122e358ea79e825b4aab8c56e1d599f040ca184ae0fb6"
+            },
+            {
+              "decl": "OptimizationDynamics.Dominance.Label.mk",
+              "fingerprint": "ebc21c7364c306ff7d04a8cf4029aeadfaab382a8d509945f914b053c28c0b04"
+            },
+            {
+              "decl": "OptimizationDynamics.Dominance.advance",
+              "fingerprint": "43e8c1ea39ce52f59d02d27202f0d53dd7d75e4b477601fa4f615bad43fcaf10"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-922b55acf3dd5a5685d2105583485352",
+      "introduced": {
+        "commit": "1cf5f718f2757920ef070d663040f2cccdb37420",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Convergence/OnlineLearning/ScalarLogistic.lean",
+        "declaration_token": "logistic_bounded_regret_le",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.ScalarPerturbation.logistic_bounded_regret_le",
+      "bindings": [
+        "OptimizationDynamics.ScalarPerturbation.logistic_bounded_regret_le"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Bounded-loss logistic FPL regret with finite-law discrepancy",
+          "statement": "Unit-bounded endpoint losses give the usual horizon-dependent guarantee. ",
+          "assumptions": [
+            "Parameter ι: Type u_1",
+            "Instance inst._@.OptimizationDynamics.Convergence.OnlineLearning.ScalarLogistic.4025932428._hygCtx._hyg.3: Fintype ι",
+            "Parameter w: ι → ℝ",
+            "Parameter z: ι → ℝ",
+            "Parameter η: ℝ",
+            "Hypothesis hη: 0 < η",
+            "Parameter D: ℝ",
+            "Hypothesis hCDF: ∀ (r : ℝ), |OptimizationDynamics.ScalarPerturbation.cdf w z r - r.sigmoid| ≤ D",
+            "Parameter ds: List ℝ",
+            "Hypothesis hb: ∀ d ∈ ds, |d| ≤ 1"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "The unit-loss bound specializes the classical logistic potential estimate by bounding the sum of squares and total variation by the horizon. The mathematical ingredients are standard; no originality claim is made.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.ScalarPerturbation.logistic_bounded_regret_le; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/11d829b62cd9fc468d1ca7735822eeb59662f0fb/OptimizationDynamics/Convergence/OnlineLearning/ScalarLogistic.lean#L120"
+              }
+            ],
+            "limitations": "This assessment does not identify a canonical primary source or establish external priority. The formal theorem has exactly the displayed hypotheses; it does not verify an entire producing algorithm or an unrestricted resource lower bound.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted mathematical inspection of the full Lean statements, proof sources and their documented scope; no human review or external full-text priority search.",
+            "potential_contribution": "A reusable machine-verified statement in the declared model, with explicit hypotheses and reproducible proof evidence."
+          },
+          "version": 1,
+          "formal_statement": "∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] (w z : ι → Real) {η : Real},\n  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) η →\n    ∀ (D : Real),\n      (∀ (r : Real),\n          @LE.le.{0} Real Real.instLE\n            (@abs.{0} Real Real.lattice Real.instAddGroup\n              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                (@OptimizationDynamics.ScalarPerturbation.cdf.{u_1} ι inst w z r) r.sigmoid))\n            D) →\n        ∀ (ds : List.{0} Real),\n          (∀ (d : Real),\n              @Membership.mem.{0, 0} Real (List.{0} Real) (@List.instMembership.{0} Real) ds d →\n                @LE.le.{0} Real Real.instLE (@abs.{0} Real Real.lattice Real.instAddGroup d)\n                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))) →\n            @LE.le.{0} Real Real.instLE (@OptimizationDynamics.ScalarPerturbation.expectedRegret.{u_1} ι inst w z η ds)\n              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n                (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                  (Real.log\n                    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))\n                  η)\n                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                  (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n                    (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                      (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) η\n                      (@OfNat.ofNat.{0} Real (nat_lit 8)\n                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 8) Real.instNatCast ⋯)))\n                    D)\n                  (@Nat.cast.{0} Real Real.instNatCast (@List.length.{0} Real ds))))",
+          "statement_fingerprint": "450b73b2706498d5022078e08e98674a3e75514adbc8ba79714f222e9a257972",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "11d829b62cd9fc468d1ca7735822eeb59662f0fb",
+            "path": "OptimizationDynamics/Convergence/OnlineLearning/ScalarLogistic.lean",
+            "line": 120,
+            "end_line": 148,
+            "source_sha256": "30611ca609a82aefa685ced32c4c86bfeb2611692c484ce70691a51ff599e254",
+            "declaration": "OptimizationDynamics.ScalarPerturbation.logistic_bounded_regret_le",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "78deaf95961b9d42614929d3d94edd65162043022fb357da45f6471f2bbbab0c",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.cdf",
+              "fingerprint": "7a38bc8b16b793018e1400a8516af6b02ac996f1f05f8035ec8f18eaf6fe9f8a"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.expectedLossFrom",
+              "fingerprint": "87b25f570245acfba629eee9f59c010ad9d9b22f13f2941d30d9fc7ba4ab622a"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.expectedLossFrom._f",
+              "fingerprint": "511f028ea7138c3605bfddbd84edd97c0673ba5c2f7034a02c4610d60a0f5ebf"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.expectedLossFrom.match_1",
+              "fingerprint": "b26979d25633f178152eb6d45969980988cd6720f53a6372aa129fe09b89e7e8"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.expectedRegret",
+              "fingerprint": "21af0ab27549d0b76476bbc7ff2465dc30392144cbc8bce29a2d41f284e16013"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.leftTotal",
+              "fingerprint": "5fe80f58442f60550d9334f962c75098ee6110260ef6221b316b9437116ba64e"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.rightTotal",
+              "fingerprint": "5b56b5f0cb7415d2acf2c0b516d1be278a519111c0e1f24d4821d55667726940"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.roundLoss",
+              "fingerprint": "0fe826dc230a7bc83d96c2457123e24d0df2889af752de750764e7c10e68b726"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-9231768d985f5622a8a022d9747f1166",
       "introduced": {
         "commit": "aad0edd8e984ee8404f8584ebdf70e4682f1f364",
@@ -97250,6 +99578,146 @@
             {
               "decl": "OptimizationDynamics.Correspondence.integrableSelections",
               "fingerprint": "856b9bce602b14131466a6ce96a32823168617f38f0150822997a054042a5d9c"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-9479642c66aa51c8b3bfdea0ad9b4d86",
+      "introduced": {
+        "commit": "16f81fef110ed9056b0dde833b7c0c22684cbd9d",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Geometry/MeanWidth/ApproximationBudget.lean",
+        "declaration_token": "reciprocal_excess",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.MeanWidthBudget.reciprocal_excess",
+      "bindings": [
+        "OptimizationDynamics.MeanWidthBudget.reciprocal_excess"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Exact reciprocal excess of the rational approximation factor",
+          "statement": "Exact relative excess of the reciprocal factor. ",
+          "assumptions": [
+            "Parameter n: ℕ",
+            "Hypothesis hn: 0 < n"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "The formula is an algebraic identity under the nonzero parameter hypothesis. The mathematical ingredients are standard; no originality claim is made.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.MeanWidthBudget.reciprocal_excess; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/11d829b62cd9fc468d1ca7735822eeb59662f0fb/OptimizationDynamics/Geometry/MeanWidth/ApproximationBudget.lean#L54"
+              }
+            ],
+            "limitations": "This assessment does not identify a canonical primary source or establish external priority. The formal theorem has exactly the displayed hypotheses; it does not verify an entire producing algorithm or an unrestricted resource lower bound.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted mathematical inspection of the full Lean statements, proof sources and their documented scope; no human review or external full-text priority search.",
+            "potential_contribution": "A reusable machine-verified statement in the declared model, with explicit hypotheses and reproducible proof evidence."
+          },
+          "version": 1,
+          "formal_statement": "∀ {n : Nat},\n  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) n →\n    @Eq.{1} Real\n      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))\n          (OptimizationDynamics.MeanWidthBudget.factor n))\n        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))\n      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))\n        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n          (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))\n          (@HPow.hPow.{0, 0, 0} Real Nat Real\n            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))\n            (@Nat.cast.{0} Real Real.instNatCast n) (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))",
+          "statement_fingerprint": "1c17b1e8c3e1bf6983c4a90f1301d31ff97fb22e239e704b49671a5b10f42ccf",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "11d829b62cd9fc468d1ca7735822eeb59662f0fb",
+            "path": "OptimizationDynamics/Geometry/MeanWidth/ApproximationBudget.lean",
+            "line": 54,
+            "end_line": 61,
+            "source_sha256": "1602c20146dee9d4078f720a1b35f952a0c223eda6205136eca57e405a32179a",
+            "declaration": "OptimizationDynamics.MeanWidthBudget.reciprocal_excess",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "bb3d7eb417da1bcc61cd816649123cab64df74600579f2fa8e12958bbb0eb7d1",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.MeanWidthBudget.factor",
+              "fingerprint": "1082e93037100174f3a2f39714bd6205ca02946334d4130f91c9274038a18c09"
+            },
+            {
+              "decl": "OptimizationDynamics.MeanWidthBudget.factor._proof_1",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
             }
           ],
           "dependency_pins": [
@@ -111789,6 +114257,140 @@
       ]
     },
     {
+      "id": "ODR-a9f5b7e9318b520a97143e0bdab76c7f",
+      "introduced": {
+        "commit": "9a6e560f58360d07165246bbe1a5725931f60370",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Geometry/MeanWidth/CoordinateBudget.lean",
+        "declaration_token": "coordinate_interval_width",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.MeanWidthBudget.coordinate_interval_width",
+      "bindings": [
+        "OptimizationDynamics.MeanWidthBudget.coordinate_interval_width"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Width of an interval from coordinate and edge precision budgets",
+          "statement": "The resulting interval for an optimum has the requested absolute width. ",
+          "assumptions": [
+            "Parameter lower: ℝ",
+            "Parameter delta: ℝ",
+            "Parameter gamma: ℝ",
+            "Parameter epsilon: ℝ",
+            "Hypothesis hbudget: 2 * delta + gamma ≤ epsilon"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "Subtracting the endpoints gives twice the coordinate margin plus the edge margin. The mathematical ingredients are standard; no originality claim is made.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.MeanWidthBudget.coordinate_interval_width; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/11d829b62cd9fc468d1ca7735822eeb59662f0fb/OptimizationDynamics/Geometry/MeanWidth/CoordinateBudget.lean#L43"
+              }
+            ],
+            "limitations": "This assessment does not identify a canonical primary source or establish external priority. The formal theorem has exactly the displayed hypotheses; it does not verify an entire producing algorithm or an unrestricted resource lower bound.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted mathematical inspection of the full Lean statements, proof sources and their documented scope; no human review or external full-text priority search.",
+            "potential_contribution": "A reusable machine-verified statement in the declared model, with explicit hypotheses and reproducible proof evidence."
+          },
+          "version": 1,
+          "formal_statement": "∀ (lower delta gamma epsilon : Real),\n  @LE.le.{0} Real Real.instLE\n      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n          (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) delta)\n        gamma)\n      epsilon →\n    @LE.le.{0} Real Real.instLE\n      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) lower gamma) delta)\n        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) lower delta))\n      epsilon",
+          "statement_fingerprint": "f76389e02dca61b0dda9233cd3e4e34204020bd4fb66150ad902b95336ce824c",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "11d829b62cd9fc468d1ca7735822eeb59662f0fb",
+            "path": "OptimizationDynamics/Geometry/MeanWidth/CoordinateBudget.lean",
+            "line": 43,
+            "end_line": 48,
+            "source_sha256": "e3c39388d7db8403621e95513580bc51719398d9a34068ac728207a0c89ed06a",
+            "declaration": "OptimizationDynamics.MeanWidthBudget.coordinate_interval_width",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "6a88d1d4b0714dab5bb5999d0a8d32021a6b0a6827cfae5f51868b7b4cf675f2",
+          "semantic_dependencies": [],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-a9faa11bfa145c3592d21ed9218a9e57",
       "introduced": {
         "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
@@ -120970,6 +123572,144 @@
             {
               "decl": "ODE.IsLocallyCaratheodoryLipschitz._proof_1",
               "fingerprint": "de3c2e788bbb20a0bd0ed44947539c18f3a467a5eeacd5bce303dce258dda297"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-ba95668b3f365536a7135284f299b8d0",
+      "introduced": {
+        "commit": "16f81fef110ed9056b0dde833b7c0c22684cbd9d",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Complexity/Certificates/FiniteCut.lean",
+        "declaration_token": "potential_identity",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.FiniteCut.potential_identity",
+      "bindings": [
+        "OptimizationDynamics.FiniteCut.potential_identity"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Finite summation by parts for rational flows and vertex potentials",
+          "statement": "Summation by parts for an arbitrary vertex potential. ",
+          "assumptions": [
+            "Parameter V: Type u_1",
+            "Instance inst._@.OptimizationDynamics.Complexity.Certificates.FiniteCut.3807329806._hygCtx._hyg.3: Fintype V",
+            "Parameter flow: V → V → ℚ",
+            "Parameter potential: V → ℚ"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "The identity is finite summation by parts after expanding divergence and exchanging two sums. The mathematical ingredients are standard; no originality claim is made.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.FiniteCut.potential_identity; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/11d829b62cd9fc468d1ca7735822eeb59662f0fb/OptimizationDynamics/Complexity/Certificates/FiniteCut.lean#L41"
+              }
+            ],
+            "limitations": "This assessment does not identify a canonical primary source or establish external priority. The formal theorem has exactly the displayed hypotheses; it does not verify an entire producing algorithm or an unrestricted resource lower bound.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted mathematical inspection of the full Lean statements, proof sources and their documented scope; no human review or external full-text priority search.",
+            "potential_contribution": "A reusable machine-verified statement in the declared model, with explicit hypotheses and reproducible proof evidence."
+          },
+          "version": 1,
+          "formal_statement": "∀ {V : Type u_1} [inst : Fintype.{u_1} V] (flow : V → V → Rat) (potential : V → Rat),\n  @Eq.{1} Rat\n    (∑ u,\n      @HMul.hMul.{0, 0, 0} Rat Rat Rat (@instHMul.{0} Rat Rat.instMul) (potential u)\n        (@OptimizationDynamics.FiniteCut.divergence.{u_1} V inst flow u))\n    (∑ u,\n      ∑ v,\n        @HMul.hMul.{0, 0, 0} Rat Rat Rat (@instHMul.{0} Rat Rat.instMul)\n          (@HSub.hSub.{0, 0, 0} Rat Rat Rat (@instHSub.{0} Rat Rat.instSub) (potential u) (potential v)) (flow u v))",
+          "statement_fingerprint": "e2fb08610bb5a4ed919502345b2b3a7d675ecbaacc756454a6c7b609b6c59bfa",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "11d829b62cd9fc468d1ca7735822eeb59662f0fb",
+            "path": "OptimizationDynamics/Complexity/Certificates/FiniteCut.lean",
+            "line": 41,
+            "end_line": 49,
+            "source_sha256": "f9a149327a40085d9293fd76a908b2a9f43e6c4d3b545f589f36c6b95fdeadc5",
+            "declaration": "OptimizationDynamics.FiniteCut.potential_identity",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "8216106cdf0131c8b3f5e83cd6415a3468313e1398f48018582b37568b899249",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.FiniteCut.divergence",
+              "fingerprint": "1068944ab3e0c8e503fa4817c4e9340dc3b074370be0b0356f12122a404c8ee2"
             }
           ],
           "dependency_pins": [
@@ -131174,6 +133914,150 @@
             {
               "decl": "OptimizationDynamics.trajectoryLimitSet",
               "fingerprint": "4d84a8aebceea313ad710dbba5e32fc1edd515eb9718de0a840e7a5105197671"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-c7679df3fae15bcdb03f7cdb5ea410fb",
+      "introduced": {
+        "commit": "16f81fef110ed9056b0dde833b7c0c22684cbd9d",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Complexity/Certificates/FiniteCut.lean",
+        "declaration_token": "source_potential",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.FiniteCut.source_potential",
+      "bindings": [
+        "OptimizationDynamics.FiniteCut.source_potential"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Source divergence from a conserved rational flow and an indicator potential",
+          "statement": "Conservation turns the indicator potential into source divergence. ",
+          "assumptions": [
+            "Parameter V: Type u_1",
+            "Instance inst._@.OptimizationDynamics.Complexity.Certificates.FiniteCut.2108261586._hygCtx._hyg.3: Fintype V",
+            "Instance inst._@.OptimizationDynamics.Complexity.Certificates.FiniteCut.2108261586._hygCtx._hyg.6: DecidableEq V",
+            "Parameter flow: V → V → ℚ",
+            "Parameter source: V",
+            "Parameter sink: V",
+            "Parameter side: Finset V",
+            "Hypothesis hs: source ∈ side",
+            "Hypothesis ht: sink ∉ side",
+            "Hypothesis hconserve: ∀ (u : V), u ≠ source → u ≠ sink → OptimizationDynamics.FiniteCut.divergence flow u = 0"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "Indicator potentials and flow conservation reduce the finite potential sum to source divergence. The mathematical ingredients are standard; no originality claim is made.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.FiniteCut.source_potential; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/11d829b62cd9fc468d1ca7735822eeb59662f0fb/OptimizationDynamics/Complexity/Certificates/FiniteCut.lean#L53"
+              }
+            ],
+            "limitations": "This assessment does not identify a canonical primary source or establish external priority. The formal theorem has exactly the displayed hypotheses; it does not verify an entire producing algorithm or an unrestricted resource lower bound.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted mathematical inspection of the full Lean statements, proof sources and their documented scope; no human review or external full-text priority search.",
+            "potential_contribution": "A reusable machine-verified statement in the declared model, with explicit hypotheses and reproducible proof evidence."
+          },
+          "version": 1,
+          "formal_statement": "∀ {V : Type u_1} [inst : Fintype.{u_1} V] [inst_1 : DecidableEq.{u_1 + 1} V] (flow : V → V → Rat) (source sink : V)\n  (side : Finset.{u_1} V),\n  @Membership.mem.{u_1, u_1} V (Finset.{u_1} V)\n      (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V)) side source →\n    sink ∉ side →\n      (∀ (u : V),\n          @Ne.{u_1 + 1} V u source →\n            @Ne.{u_1 + 1} V u sink →\n              @Eq.{1} Rat (@OptimizationDynamics.FiniteCut.divergence.{u_1} V inst flow u)\n                (@OfNat.ofNat.{0} Rat (nat_lit 0) (@Rat.instOfNat (nat_lit 0)))) →\n        @Eq.{1} Rat\n          (∑ u,\n            @HMul.hMul.{0, 0, 0} Rat Rat Rat (@instHMul.{0} Rat Rat.instMul)\n              (@ite.{1} Rat\n                (@Membership.mem.{u_1, u_1} V (Finset.{u_1} V)\n                  (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V)) side u)\n                (@Finset.decidableMem.{u_1} V inst_1 u side)\n                (@OfNat.ofNat.{0} Rat (nat_lit 1) (@Rat.instOfNat (nat_lit 1)))\n                (@OfNat.ofNat.{0} Rat (nat_lit 0) (@Rat.instOfNat (nat_lit 0))))\n              (@OptimizationDynamics.FiniteCut.divergence.{u_1} V inst flow u))\n          (@OptimizationDynamics.FiniteCut.divergence.{u_1} V inst flow source)",
+          "statement_fingerprint": "510fda245d6ca5244ebdcff20ec27fa715a71e1ca18c0df0f303d04c1a744ee8",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "11d829b62cd9fc468d1ca7735822eeb59662f0fb",
+            "path": "OptimizationDynamics/Complexity/Certificates/FiniteCut.lean",
+            "line": 53,
+            "end_line": 69,
+            "source_sha256": "f9a149327a40085d9293fd76a908b2a9f43e6c4d3b545f589f36c6b95fdeadc5",
+            "declaration": "OptimizationDynamics.FiniteCut.source_potential",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "ac9cd7a890f9438e01603de2da89af8a4ada70ec0b098b32b2a5f5b5911e7264",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.FiniteCut.divergence",
+              "fingerprint": "1068944ab3e0c8e503fa4817c4e9340dc3b074370be0b0356f12122a404c8ee2"
             }
           ],
           "dependency_pins": [
@@ -151804,6 +154688,262 @@
       ]
     },
     {
+      "id": "ODR-e74a7ef2d4415f23a00733e14248d4a1",
+      "introduced": {
+        "commit": "8cec1501a303e4c9cf314c92dc20f693e5c7cecd",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Convergence/OnlineLearning/GeometricPerturbation.lean",
+        "declaration_token": "expected_regret_le_bellman",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_bellman",
+      "bindings": [
+        "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_bellman"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Executed geometric-law regret bounded by the Bellman envelope",
+          "statement": "Operational guarantee for the actual finite law and every public adversary. ",
+          "assumptions": [
+            "Parameter n: ℕ",
+            "Parameter p: OptimizationDynamics.ScalarPerturbation.Geometric.Plan (n + 3)"
+          ],
+          "authors": [],
+          "classification": "unassessed",
+          "novelty": {
+            "assessment": "The proof connects an explicitly capped bilateral-geometric law and actual public endpoint plans to a Bellman envelope. The closed specialization has a parity-dependent center and a three-round halving remainder. Bellman induction and geometric memorylessness are established tools. No direct comparison with a matching published fixed-law value theorem has been established, so external mathematical originality remains unresolved.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_bellman; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/11d829b62cd9fc468d1ca7735822eeb59662f0fb/OptimizationDynamics/Convergence/OnlineLearning/GeometricPerturbation.lean#L24"
+              }
+            ],
+            "limitations": "The Lean declarations prove upper bounds, not general all-horizon attainment or the exact minimax value over private laws. Written attainment arguments and finite execution audits are separate evidence. The original provenance tag records a research candidate and does not establish novelty, authorship, review or publication approval.",
+            "confidence": "unassessed",
+            "assessment_method": "AI-assisted mathematical inspection of the full Lean statements, proof sources and their documented scope; no human review or external full-text priority search.",
+            "potential_contribution": "An explicit operational upper bound, and its compact closed form, for this restricted fixed-law feedback game. The exact formula may support inexpensive repeated performance certificates within that model."
+          },
+          "version": 1,
+          "formal_statement": "∀ (n : Nat)\n  (p :\n    OptimizationDynamics.ScalarPerturbation.Geometric.Plan\n      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n\n        (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))),\n  @LE.le.{0} Real Real.instLE\n    (@OptimizationDynamics.ScalarPerturbation.Geometric.expectedRegret\n      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n\n        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n      p)\n    (@Rat.cast.{0} Real Real.instRatCast (OptimizationDynamics.ScalarPerturbation.Geometric.upperAfter n))",
+          "statement_fingerprint": "400a9512264ad52f619348ad6d7fe1ab715d132b741c9e401fba087e1fe9c34e",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "11d829b62cd9fc468d1ca7735822eeb59662f0fb",
+            "path": "OptimizationDynamics/Convergence/OnlineLearning/GeometricPerturbation.lean",
+            "line": 24,
+            "end_line": 38,
+            "source_sha256": "daa5082f10e71b1973cccb27186ccff426eb0393494b412327db7e3f058ae3c1",
+            "declaration": "OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_bellman",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "original",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": "Candidate: docs/research/geometric_pep.md; external priority unresolved"
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "70d2438f6b2f23e5d744a247675dc7bc905ec53e8d0948c0b67f1019e21970e6",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.Plan",
+              "fingerprint": "90b7ad00f80d0d21e550fa33582bc8287e79a28f926c338391ae15d95474246f"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.Plan.casesOn",
+              "fingerprint": "cd5cb97bbed244c521d7337da34cb89685cebf470e598714b312e7e1a4d7fe30"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.Plan.done",
+              "fingerprint": "e517ae861d9e9e79170ac9c94af858108da75bb8c8abe99980194db10d0f52ba"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.Plan.rec",
+              "fingerprint": "fe857df3f91d45897530c65b288e543712944b1f78d89ca86c6cb8e4090810cd"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.Plan.run",
+              "fingerprint": "b5da0ec72c8e0c901c975ca52ccda04d37d52d35f11d90f53a27a6fed8239558"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.Plan.run._f",
+              "fingerprint": "caeecdc727d108f01646db2e412464718b003500a889190d72c6a8bb7dbe92c6"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.Plan.run.match_1",
+              "fingerprint": "d8b7f155a8b9bd908e8bea238229822d4e86e4daa4c793f81a948155a8e60403"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.Plan.step",
+              "fingerprint": "fe0c5743daea85396f21195d78579040a8e10457c96ad83944ae79fff2cd6635"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.average",
+              "fingerprint": "b962e975bf54ee90888ccc284732f9a024286fb310b35ec403992dab0b2014be"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.average._f",
+              "fingerprint": "4904df42a2a20806b3c498589779a71b940c2a8b0f8a8be4ff8cdb05826aef61"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.average._proof_1",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.average.match_1",
+              "fingerprint": "38ac54b0fb02c6916fbbe2193c5736f0bf52f2df0e1305125c1413fb315a816a"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.boundary",
+              "fingerprint": "045638ffd1bdcad26a56bbed8ab64d96518923513894d19a2bd6c14131c42207"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.boundary._f",
+              "fingerprint": "d64ddd41297980a1fed595c7e1744010b0551ffba023c87e3fa6fdea4e84c077"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.boundary.match_1",
+              "fingerprint": "53606ad6b7a46411eb86afcc0b7aee183364f4bb460533d1c466669d1bff57c5"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.change",
+              "fingerprint": "6892c3dc75c40f5e7346f9dcdcc21a7b79f1c798478de9bee750244ff1566370"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.expectedRegret",
+              "fingerprint": "f15f0801d6923de027233ccd30ac9808dd7abc181047cc6f58a84d03890fddc1"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Geometric.upperAfter",
+              "fingerprint": "804138b10b457f7c132cb6539670593154e588149e564b6795880e47497be951"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Periodic.Execution",
+              "fingerprint": "e0d8abafbbe893dbed5b60cececababbbdb7202412b03fdf9d2398623861eb3d"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Periodic.Execution.deltas",
+              "fingerprint": "34e520e60c30b4b212fc497d3289a45e238d26d8524ad7580a8fe44bf8ad7fad"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Periodic.Execution.finalScore",
+              "fingerprint": "2daf91426b4bfb1d8416355278ef03e7ce0dad5db3f211ed1f414d4625b19a1f"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Periodic.Execution.mistakes",
+              "fingerprint": "daec9d13a1088d4bcbb843faaca6fcb99d41a29fa7b57ce928d1a0b515502c78"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Periodic.Execution.mk",
+              "fingerprint": "abbcf09d9a8f732189d94ee96c33f736d02ec7039bf77be33cbcb36f787ed463"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Periodic.observeCell",
+              "fingerprint": "76c2550bd22d473d1af9d05c2d3cd6b136d9bc0f985f4ae04664c634701c5c70"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.Periodic.realLosses",
+              "fingerprint": "68c6d8d4001abd3732a81eeb995c56c29677eceee72003e4b670b55ef0efc57a"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.leftTotal",
+              "fingerprint": "5fe80f58442f60550d9334f962c75098ee6110260ef6221b316b9437116ba64e"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.pathLossFrom",
+              "fingerprint": "baae781e3173029ba690f7fe134d2517d4f8e90722014902a02853fda87aa10d"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.pathLossFrom._f",
+              "fingerprint": "e3d2c1463aac6612d0552aef698386d7a0db3f025c339547098d457b6684d6e7"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.pathLossFrom.match_1",
+              "fingerprint": "b26979d25633f178152eb6d45969980988cd6720f53a6372aa129fe09b89e7e8"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.pathRegret",
+              "fingerprint": "466aa37edd8a5c03c7b222144556885cad7c672caacc61f8ef129c29a94fdd0a"
+            },
+            {
+              "decl": "OptimizationDynamics.ScalarPerturbation.rightTotal",
+              "fingerprint": "5b56b5f0cb7415d2acf2c0b516d1be278a519111c0e1f24d4821d55667726940"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-e753e5af82ee5ea39d6b23916da79dbf",
       "introduced": {
         "commit": "0c942ae68033a02c65836dc468f3c8b8533154ed",
@@ -159402,6 +162542,157 @@
           "semantic_algorithm": "lean-semantic-v1",
           "semantic_fingerprint": "fbfb586ea9391891dbdc2043382a329cff94dc896e8c70f014f6dc5a9fbf8d43",
           "semantic_dependencies": [],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-f53bafd537cd5112908c13c42bf05e76",
+      "introduced": {
+        "commit": "16f81fef110ed9056b0dde833b7c0c22684cbd9d",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Complexity/Certificates/FiniteCut.lean",
+        "declaration_token": "weak_duality",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.FiniteCut.weak_duality",
+      "bindings": [
+        "OptimizationDynamics.FiniteCut.weak_duality"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Weak duality for finite rational flow and cut certificates",
+          "statement": "Any nonnegative capacity-feasible conserved flow bounds every source/sink\ncut. Maximality, optimality and an integer capacity limit are not premises. ",
+          "assumptions": [
+            "Parameter V: Type u_1",
+            "Instance inst._@.OptimizationDynamics.Complexity.Certificates.FiniteCut.856874169._hygCtx._hyg.3: Fintype V",
+            "Instance inst._@.OptimizationDynamics.Complexity.Certificates.FiniteCut.856874169._hygCtx._hyg.6: DecidableEq V",
+            "Parameter flow: V → V → ℚ",
+            "Parameter capacity: V → V → ℚ",
+            "Parameter source: V",
+            "Parameter sink: V",
+            "Parameter side: Finset V",
+            "Hypothesis hs: source ∈ side",
+            "Hypothesis ht: sink ∉ side",
+            "Hypothesis hnonneg: ∀ (u v : V), 0 ≤ flow u v",
+            "Hypothesis hcap: ∀ (u v : V), flow u v ≤ capacity u v",
+            "Hypothesis hconserve: ∀ (u : V), u ≠ source → u ≠ sink → OptimizationDynamics.FiniteCut.divergence flow u = 0"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "Capacity bounds, nonnegativity and conservation give the standard weak flow-cut inequality; no maximum-flow theorem is asserted. The mathematical ingredients are standard; no originality claim is made.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.FiniteCut.weak_duality; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/11d829b62cd9fc468d1ca7735822eeb59662f0fb/OptimizationDynamics/Complexity/Certificates/FiniteCut.lean#L71"
+              }
+            ],
+            "limitations": "This assessment does not identify a canonical primary source or establish external priority. The formal theorem has exactly the displayed hypotheses; it does not verify an entire producing algorithm or an unrestricted resource lower bound.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted mathematical inspection of the full Lean statements, proof sources and their documented scope; no human review or external full-text priority search.",
+            "potential_contribution": "A reusable machine-verified statement in the declared model, with explicit hypotheses and reproducible proof evidence."
+          },
+          "version": 1,
+          "formal_statement": "∀ {V : Type u_1} [inst : Fintype.{u_1} V] [inst_1 : DecidableEq.{u_1 + 1} V] (flow capacity : V → V → Rat)\n  (source sink : V) (side : Finset.{u_1} V),\n  @Membership.mem.{u_1, u_1} V (Finset.{u_1} V)\n      (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V)) side source →\n    sink ∉ side →\n      (∀ (u v : V),\n          @LE.le.{0} Rat Rat.instLE (@OfNat.ofNat.{0} Rat (nat_lit 0) (@Rat.instOfNat (nat_lit 0))) (flow u v)) →\n        (∀ (u v : V), @LE.le.{0} Rat Rat.instLE (flow u v) (capacity u v)) →\n          (∀ (u : V),\n              @Ne.{u_1 + 1} V u source →\n                @Ne.{u_1 + 1} V u sink →\n                  @Eq.{1} Rat (@OptimizationDynamics.FiniteCut.divergence.{u_1} V inst flow u)\n                    (@OfNat.ofNat.{0} Rat (nat_lit 0) (@Rat.instOfNat (nat_lit 0)))) →\n            @LE.le.{0} Rat Rat.instLE (@OptimizationDynamics.FiniteCut.divergence.{u_1} V inst flow source)\n              (@OptimizationDynamics.FiniteCut.cutCapacity.{u_1} V inst inst_1 capacity side)",
+          "statement_fingerprint": "ceaf5700a9e0006b98a63c11b718e0635e4b20195397641dc50cc91aa8df49d7",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "11d829b62cd9fc468d1ca7735822eeb59662f0fb",
+            "path": "OptimizationDynamics/Complexity/Certificates/FiniteCut.lean",
+            "line": 71,
+            "end_line": 89,
+            "source_sha256": "f9a149327a40085d9293fd76a908b2a9f43e6c4d3b545f589f36c6b95fdeadc5",
+            "declaration": "OptimizationDynamics.FiniteCut.weak_duality",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "e81908463fc155db6125ed333114be232e5b079fc8acda2e15ad967cdac2e3c9",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.FiniteCut.cutCapacity",
+              "fingerprint": "c2c89458c41c46c64c624f9393c2dd77c7a8ca9f76c2e217b3b2507f7a76d740"
+            },
+            {
+              "decl": "OptimizationDynamics.FiniteCut.divergence",
+              "fingerprint": "1068944ab3e0c8e503fa4817c4e9340dc3b074370be0b0356f12122a404c8ee2"
+            }
+          ],
           "dependency_pins": [
             {
               "package": "Cli",

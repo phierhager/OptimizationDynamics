@@ -1,9 +1,9 @@
 # Optimization frontier research roadmap
 
-Updated 16 December 2026, cycle 17. Goal remains active. Work is isolated on
-`codex/resource-frontier` in `/workspace/OptimizationDynamics-frontier`, based
-on `af0bc3856c05606cb076cdc7c18a76c3d499ef2d`. Candidate originality and
-mathematical validity are tracked separately in [RESULTS](RESULTS.md).
+Updated 16 December 2026. Candidate originality and mathematical validity are
+tracked separately in [RESULTS](RESULTS.md). Permanent theorem identities,
+formal statements and immutable proof revisions follow the
+[result registry](../RESULT_REGISTRY.md).
 
 ## Milestones
 
@@ -64,7 +64,7 @@ range limits, failed finite-horizon formulas and losses in measured baselines.
 | 4 | Improve optimization and learning theory | Richer scalar policies/laws, expert n-dependence, conditional histories, stochastic confidence and precision-aware algorithms. Existing certificate formats serve as fixed tools; further serialization changes alone do not close these mathematical gaps |
 | 5 | Test practical resource frontiers | Independent workloads, published sampler/numerical baselines, rate/support/confidence sweeps and application data. Include setup, precision, verification and memory; retain worse cases. Improve structured nonorthogonal precision certificates only with evidence |
 
-## Ownership and integration
+## Module boundaries
 
 Precision, finite certificates, mean-width geometry and online learning have
 separate subject modules. Research executables live in `research/precision`,
@@ -72,19 +72,11 @@ separate subject modules. Research executables live in `research/precision`,
 `research/spectral_frontier`. Independently
 importable modules and previous public interfaces are preserved.
 
-This cycle adds `Complexity/Certificates/Dominance`,
-`Geometry/MeanWidth/CoordinateBudget` and one regression root. Their paths
-have no counterpart in the read-only
-peer pin `1f72e347d777cbca14c69e1ceef9a4c907c0e921` on
-`codex/p0-p1-p2-formalization`. The whole research branch's historical formal
-path overlap is limited to generated All and one earlier taxonomy entry.
-Compatibility is checked in disposable detached worktrees; generated
-citation/name/result indexes are rebuilt from the combined export.
-The validation records distinguish own-branch gates from each pinned
-combined-tree check and identify their exact index trees.
-The cycle 17 preview passes full Lean gates, kernel replay and new/historical
-certificate audits at the pin above, with the balanced planner in place.
-No peer-branch write, push or publication is part of these local checkpoints.
+`Complexity/Certificates/Dominance` supplies the reusable simulation argument;
+`Geometry/MeanWidth/CoordinateBudget` supplies generic error composition.
+Neither module claims a complete formal proof of the planar enumeration
+program. Executable certificates and their independent validators provide
+additional evidence, distinct from the scope of the Lean theorems.
 
 ## Evidence index
 

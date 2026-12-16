@@ -906,6 +906,9 @@
 "OptimizationDynamics.FiniteProbability.markovChain_irreducible_bernstein" = "Constructed irreducible-chain Bernstein tails with native original row variances"
 "OptimizationDynamics.FiniteProbability.markovChain_irreducible_freedman" = "Constructed all-time irreducible-chain tails under actual native variance budgets"
 "OptimizationDynamics.FiniteProbability.markovChain_irreducible_self_normalized" = "Constructed self-normalized empirical confidence from original finite irreducibility"
+"OptimizationDynamics.bounded_martingale_difference_central_limit" = "Gaussian limit from original bounded martingale differences with common conditional variance"
+"OptimizationDynamics.markovChain_poisson_central_limit" = "Actual sampled Gaussian limit from an original Poisson bias and native row variance"
+"OptimizationDynamics.FiniteProbability.markovChain_irreducible_central_limit" = "Constructed sampled Gaussian limits under original finite irreducibility and constant row variance"
 
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }

@@ -1801,3 +1801,33 @@ of the initial law and confidence parameters. Tests compute the constructed
 bias and unequal native row variances for original asymmetric rows, and zero
 native row variance for a periodic toggle. These extensions keep the same
 toolchain and dependency revisions and preserve all previous pinned statements.
+
+## Native characteristic remainders and a martingale Gaussian limit
+
+Mathlib's pinned `Probability/CentralLimitTheorem` was read in full. It supplies
+an i.i.d. real CLT, including zero variance. Its independence-based product
+argument does not prove the present original martingale result. The
+[Taylor bridge](../OptimizationDynamics/ForMathlib/Analysis/SpecialFunctions/Complex/CharacteristicTaylor.lean)
+instead specializes native `Complex.exp_bound` at order three. The
+[conditional characteristic proof](../OptimizationDynamics/Probability/MartingaleCharacteristic.lean)
+reuses native conditional additivity, general scalar multiplication,
+`Complex.ofRealCLM.comp_condExp_comm`, conditional norm bounds, bilinear complex
+pull-out and `integral_condExp`. No conditional expectation or series engine is
+reimplemented. The bound on the actual characteristic recursion is derived from
+original conditional means, second moments and increment bounds.
+
+The [martingale CLT](../OptimizationDynamics/Probability/MartingaleCentralLimit.lean)
+uses native square-root identities, complex `tendsto_one_add_div_pow_exp`, actual
+pushforward characteristic functions and
+`TendstoInDistribution.of_tendsto_charFun`. Native Gaussian characteristic
+functions identify the canonical limit law, including variance zero. The
+[actual Markov extension](MARTINGALE_CENTRAL_LIMIT.md) reuses the existing native
+conditional original row-variance identity and exact Poisson telescoping. Native
+`tendstoInMeasure_of_tendsto_ae` and Slutsky transfer the limit after the bounded
+endpoint correction vanishes. These native APIs were read before use.
+
+The current proof requires a common conditional second moment; it is not a
+claimed general Lindeberg martingale CLT. The periodic five-state regression has
+original row laws with different fourth moments and the same variance. It tests
+the actual sampled Gaussian limit from raw graph data and every initial law.
+No external probability implementation, toolchain change or new axiom is added.

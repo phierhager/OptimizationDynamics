@@ -188,3 +188,117 @@ info: @OptimizationDynamics.FiniteProbability.markovChain_irreducible_self_norma
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.FiniteProbability.markovChain_irreducible_self_normalized
+
+/--
+info: @Complex.norm_exp_mul_I_sub_quadratic_le : ∀ {x : ℝ},
+  |x| ≤ 1 → ‖Complex.exp (↑x * Complex.I) - (1 + ↑x * Complex.I - ↑x ^ 2 / 2)‖ ≤ |x| ^ 3
+-/
+#guard_msgs (whitespace := lax) in
+#check @Complex.norm_exp_mul_I_sub_quadratic_le
+
+/--
+info: @MeasureTheory.condExp_ofReal : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω} {μ : MeasureTheory.Measure Ω}
+  {m : MeasurableSpace Ω} {X : Ω → ℝ}, MeasureTheory.Integrable X μ → μ[fun ω ↦ ↑(X ω) | m] =ᵐ[μ] fun ω ↦ ↑(μ[X | m] ω)
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.condExp_ofReal
+
+/--
+info: @OptimizationDynamics.condExp_characteristic_quadratic_error : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {m : MeasurableSpace Ω} {X : Ω → ℝ},
+  m ≤ mΩ →
+    MeasureTheory.StronglyMeasurable X →
+      ∀ (C v : NNReal),
+        (∀ᵐ (ω : Ω) ∂μ, ‖X ω‖ ≤ ↑C) →
+          μ[X | m] =ᵐ[μ] 0 →
+            (μ[fun ω ↦ X ω ^ 2 | m] =ᵐ[μ] fun x ↦ ↑v) →
+              ∀ {u : ℝ},
+                |u| * ↑C ≤ 1 →
+                  ∀ᵐ (ω : Ω) ∂μ,
+                    ‖μ[fun ω ↦ Complex.exp (↑(u * X ω) * Complex.I) | m] ω - (1 - ↑↑v * ↑u ^ 2 / 2)‖ ≤ (|u| * ↑C) ^ 3
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.condExp_characteristic_quadratic_error
+
+/--
+info: @OptimizationDynamics.bounded_martingale_difference_characteristic_error : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {ℱ : MeasureTheory.Filtration ℕ mΩ}
+  {d : ℕ → Ω → ℝ},
+  (∀ (n : ℕ), MeasureTheory.StronglyMeasurable (d n)) →
+    (∀ (n : ℕ), μ[d n | ↑ℱ n] =ᵐ[μ] 0) →
+      ∀ (C v : NNReal),
+        (∀ (n : ℕ), ∀ᵐ (ω : Ω) ∂μ, ‖d n ω‖ ≤ ↑C) →
+          (∀ (n : ℕ), μ[fun ω ↦ d n ω ^ 2 | ↑ℱ n] =ᵐ[μ] fun x ↦ ↑v) →
+            ∀ {u : ℝ},
+              |u| * ↑C ≤ 1 →
+                ↑v * u ^ 2 / 2 ≤ 1 →
+                  ∀ (N : ℕ),
+                    ‖∫ (ω : Ω), Complex.exp (↑(u * ∑ k ∈ Finset.range N, d k ω) * Complex.I) ∂μ -
+                          (1 - ↑↑v * ↑u ^ 2 / 2) ^ N‖ ≤
+                      ↑N * (|u| * ↑C) ^ 3
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.bounded_martingale_difference_characteristic_error
+
+/--
+info: @OptimizationDynamics.bounded_martingale_difference_central_limit : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} [inst : MeasureTheory.IsProbabilityMeasure μ] {ℱ : MeasureTheory.Filtration ℕ mΩ}
+  {d : ℕ → Ω → ℝ},
+  (∀ (n : ℕ), MeasureTheory.StronglyMeasurable (d n)) →
+    (∀ (n : ℕ), μ[d n | ↑ℱ n] =ᵐ[μ] 0) →
+      ∀ (C v : NNReal),
+        (∀ (n : ℕ), ∀ᵐ (ω : Ω) ∂μ, ‖d n ω‖ ≤ ↑C) →
+          (∀ (n : ℕ), μ[fun ω ↦ d n ω ^ 2 | ↑ℱ n] =ᵐ[μ] fun x ↦ ↑v) →
+            MeasureTheory.TendstoInDistribution (fun n ω ↦ (√↑n)⁻¹ * ∑ k ∈ Finset.range n, d k ω) Filter.atTop id
+              (fun x ↦ μ) (ProbabilityTheory.gaussianReal 0 v)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.bounded_martingale_difference_central_limit
+
+/--
+info: @OptimizationDynamics.markovChain_poisson_central_limit : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  [StandardBorelSpace S] [Nonempty S] (K : ProbabilityTheory.Kernel S S) [inst_3 : ProbabilityTheory.IsMarkovKernel K]
+  (μ : MeasureTheory.Measure S) [inst_4 : MeasureTheory.IsProbabilityMeasure μ] {b f : S → ℝ},
+  MeasureTheory.StronglyMeasurable b →
+    ∀ (M v : NNReal),
+      (∀ (x : S), ‖b x‖ ≤ ↑M) →
+        (∀ (x : S), ProbabilityTheory.variance b (K x) = ↑v) →
+          ∀ (c : ℝ),
+            (∀ (x : S), b x - OptimizationDynamics.markovOperator K b x = f x - c) →
+              MeasureTheory.TendstoInDistribution (fun n ω ↦ (√↑n)⁻¹ * (∑ k ∈ Finset.range n, f (ω k) - ↑n * c))
+                Filter.atTop id (fun x ↦ OptimizationDynamics.markovTrajectoryMeasure K μ)
+                (ProbabilityTheory.gaussianReal 0 v)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.markovChain_poisson_central_limit
+
+/--
+info: @OptimizationDynamics.FiniteProbability.markovChain_irreducible_central_limit : ∀ {S : Type u_1} [inst : Fintype S]
+  [Nonempty S] [inst_2 : MeasurableSpace S] [inst_3 : MeasurableSingletonClass S] {K : Matrix S S ℝ}
+  (hK : ∀ (s : S), K s ∈ OptimizationDynamics.simplex S),
+  K.IsIrreducible →
+    ∃ π,
+      OptimizationDynamics.FiniteProbability.IsInvariant K π ∧
+        (∀ (q : S → ℝ), OptimizationDynamics.FiniteProbability.IsInvariant K q → q = π) ∧
+          ∀ (f : S → ℝ),
+            ∃ b,
+              OptimizationDynamics.FiniteProbability.expectation π b = 0 ∧
+                (b - OptimizationDynamics.FiniteProbability.markovOperator K b =
+                    f - fun x ↦ OptimizationDynamics.FiniteProbability.expectation π f) ∧
+                  ∀ (v : NNReal),
+                    (∀ (s : S),
+                        ProbabilityTheory.variance b ((OptimizationDynamics.FiniteProbability.toKernel hK) s) = ↑v) →
+                      ∀ (μ : MeasureTheory.ProbabilityMeasure S),
+                        MeasureTheory.TendstoInDistribution
+                          (fun n ω ↦
+                            (√↑n)⁻¹ *
+                              (∑ k ∈ Finset.range n, f (ω k) -
+                                ↑n * OptimizationDynamics.FiniteProbability.expectation π f))
+                          Filter.atTop id
+                          (fun x ↦
+                            OptimizationDynamics.markovTrajectoryMeasure
+                              (OptimizationDynamics.FiniteProbability.toKernel hK) ↑μ)
+                          (ProbabilityTheory.gaussianReal 0 v)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.markovChain_irreducible_central_limit

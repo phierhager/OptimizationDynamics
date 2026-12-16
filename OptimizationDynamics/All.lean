@@ -69,6 +69,7 @@ public import OptimizationDynamics.Convergence.Inertial.Bregman
 public import OptimizationDynamics.Convergence.Inertial.NesterovLimit
 public import OptimizationDynamics.Convergence.Langevin.Synchronous
 public import OptimizationDynamics.Convergence.MarkovChain.Bernstein
+public import OptimizationDynamics.Convergence.MarkovChain.CentralLimit
 public import OptimizationDynamics.Convergence.MarkovChain.Concentration
 public import OptimizationDynamics.Convergence.MarkovChain.Ergodic
 public import OptimizationDynamics.Convergence.MarkovChain.Freedman
@@ -297,6 +298,7 @@ public import OptimizationDynamics.ForMathlib.Analysis.ODE.Flow
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.GlobalLipschitz
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.Nagumo
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.Piecewise
+public import OptimizationDynamics.ForMathlib.Analysis.SpecialFunctions.Complex.CharacteristicTaylor
 public import OptimizationDynamics.ForMathlib.Analysis.SpecialFunctions.ExpQuadratic
 public import OptimizationDynamics.ForMathlib.Analysis.SpecificLimits.Kronecker
 public import OptimizationDynamics.ForMathlib.LinearAlgebra.Matrix.Primitive
@@ -485,6 +487,8 @@ public import OptimizationDynamics.Probability.FreshSamplingProduct
 public import OptimizationDynamics.Probability.ImportanceWeighting
 public import OptimizationDynamics.Probability.MarkovMarginal
 public import OptimizationDynamics.Probability.MartingaleBernstein
+public import OptimizationDynamics.Probability.MartingaleCentralLimit
+public import OptimizationDynamics.Probability.MartingaleCharacteristic
 public import OptimizationDynamics.Probability.MartingaleConcentration
 public import OptimizationDynamics.Probability.MartingaleDifference
 public import OptimizationDynamics.Probability.MartingaleFreedman

@@ -141,6 +141,7 @@ def modes : List (String × String) := [
   ("subsequential", "every cluster point of the iterates is a solution (no convergence claimed)"),
   ("almostSure", "almost-sure convergence of a stochastic method"),
   ("inExpectation", "convergence in expectation of a stochastic method"),
+  ("inDistribution", "convergence in distribution of actual normalized stochastic samples"),
   ("highProbability", "high-probability bounds for a stochastic method"),
   ("timeUniform", "time-uniform (anytime) high-probability bounds"),
   ("regret", "regret bounds"),

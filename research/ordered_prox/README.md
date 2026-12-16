@@ -31,6 +31,8 @@ python3 research/ordered_prox/adaptive_attack.py
 python3 research/ordered_prox/verify_adaptive_attack.py research/ordered_prox/results/shared_adaptive_attack.json
 python3 research/ordered_prox/reuse_attack.py
 python3 research/ordered_prox/verify_reuse_attack.py research/ordered_prox/results/reuse_adversaries.json
+python3 research/ordered_prox/benchmark_uniform.py
+python3 research/ordered_prox/verify_uniform.py research/ordered_prox/results/uniform_frontiers.json
 lake build --wfail OptimizationDynamics.Complexity.Precision.OrderedProx
 lake build --wfail OptimizationDynamicsTest.OrderedProx
 lake build --wfail OptimizationDynamics.Complexity.Precision.RationalOrderedProx
@@ -42,6 +44,8 @@ lake build --wfail OptimizationDynamicsTest.CDFTransfer
 lake build --wfail OptimizationDynamics.Convergence.OnlineLearning.ScalarLogistic
 lake build --wfail OptimizationDynamics.LowerBound.OnlineLearning.SharedPerturbation
 lake build --wfail OptimizationDynamicsTest.SharedPerturbation
+lake build --wfail OptimizationDynamics.LowerBound.OnlineLearning.PerturbationReuse
+lake build --wfail OptimizationDynamicsTest.PerturbationReuse
 ```
 
 The verifier uses the standard library only. It checks rational block KKT
@@ -168,6 +172,21 @@ and scope](../../docs/research/shared_randomness.md).
 announced reuse blocks. Its independent checker instead simulates every
 integer-threshold cell, then convolves the joint state/loss distribution.
 Five cases check the actual global comparator, the new pair/refresh lower
-bound and the scalar comparison-capacity bound. These are written candidate
-theorems and exact calculations, not yet Lean or runtime/energy claims. See
+bound and the scalar comparison-capacity bound. The actual finite-law
+two-round causal lemma and a sharp four-atom witness are now Lean checked;
+arbitrary-law/history aggregation remains a paper proof. See
 [the matching restricted frontier](../../docs/research/perturbation_refresh.md).
+
+uniform_learning.py implements a separate uniform-midpoint FPL policy:
+all quantiles, CDF counts and scores use integers. It supports eager,
+one-time and first-pure-prefix sampling, plus direct binary count sampling.
+The independent verifier integrates the implicit law to obtain exact
+expected regret and exact expected prefix bits. It also checks whole-prefix
+purity, minimal stopping depth, ties, int64 safety and all resource counters.
+
+benchmark_uniform.py compares three logistic baselines and three uniform
+variants on the original sixteen cases, then adds four binary cases with a
+direct-count variant. Each method retains three rotated warm, verified and
+complete fresh-process runs. Different policies receive different accuracy
+audits; no byte-equivalence or accuracy claim follows from the uniform
+policy being cheaper. See [proofs and measurements](../../docs/research/uniform_sampling.md).

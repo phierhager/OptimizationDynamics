@@ -1,9 +1,11 @@
 # How often must a scalar perturbation change?
 
-16 December 2026, cycle 9. These are **locally derived candidate results**
+16 December 2026, cycles 9–10. These are **locally derived candidate results**
 with complete written proofs and exact continuous-noise examples. External
 priority relative to adaptive FPL and randomness-reuse literature is open.
-They are not yet Lean theorems. Entropy, majority prediction and potential
+The actual finite-law two-round lemma and its sharp witness are now Lean
+theorems. The arbitrary-law, conditional-history and full-horizon
+composition remain paper proofs. Entropy, majority prediction and potential
 smoothness are established ingredients.
 
 ## Model and refresh lower bound
@@ -85,6 +87,77 @@ Thus `(1/2,1/2,1/2)` is a rational dual certificate, and
 branch masses encode a two-round interaction which a marginal-only
 description omits. This proves sharpness of the local learner-loss constant,
 not sharpness of the global regret constants in (1).
+
+### Exact local value and the finite-support refinement
+
+The four threshold bands are
+(-infinity,theta-eta], (theta-eta,theta], (theta,theta+eta],
+and (theta+eta,infinity). Write their conditional probabilities as
+a,b,c,d, summing to one. The four useful causal endpoint-loss strategies
+have expected losses 1+a, 1+b, 1+c and 1+d. In the other four strategies,
+the second loss charges an action that is impossible on one first-action
+branch, instead of the certain action; switching that loss increases the
+payoff. Consequently the exact maximum over all eight causal strategies is
+
+\[
+                  1+\max\{a,b,c,d\}.                         \tag{5}
+\]
+
+This gives a finite-state two-round PEP with no relaxation gap: any band
+probability vector is realizable by four sites when eta>0. If the
+conditional scalar law has support at most M, at most min(M,4) bands
+are nonempty. Hence the sharp universal pair learner-loss value against
+these eight endpoint-loss strategies, allowing the scalar law and positive
+rate to vary within this support class, is
+
+\[
+                    1+{1\over\min(M,4)},\quad M\ge1.          \tag{6}
+\]
+
+For M=1,2,3,4, equal masses on the first M sites of
+[-1/2,0,1/2,1], at state zero and rate 1/2, attain respectively
+2, 3/2, 4/3 and 5/4. For M>=4 use the four-site law, since the
+class allows support *at most* M. This sharpness concerns one local
+learner-loss game, not full-horizon expected regret.
+
+The support refinement also follows directly by choosing a band containing
+a heaviest atom: its mass is at least 1/M. For announced reuse blocks
+whose conditional scalar support is at most M, pairing and the same
+single global comparator therefore give the stronger paper bound
+
+\[
+ \mathbb E R_T\ge {1\over\min(M,4)}
+                    \sum_j\lfloor L_j/2\rfloor.              \tag{7}
+\]
+
+The new adversary may choose its first loss from all four band masses;
+it need not be the first-round majority rule used to prove (1).
+Thus (7) is not attributed to an unchanged majority adversary. Its
+arbitrary-law conditional composition and priority remain to be audited.
+
+The band constraint contains more information than a bare source-entropy
+cap. For example, support three gives pair learner-loss excess above one
+of 1/3, whereas the classical entropy/majority argument using only
+H<=log2(3) gives 1-log2(3)/2. With four sites that entropy-only bound is
+zero and the structural excess remains 1/4. These constants concern this
+score architecture and endpoint-loss game; they are not stronger bounds
+for unrestricted randomized online learners.
+
+Cycle 10 formalizes the actual weighted causal pair loss in
+Dynamics/OnlineLearning/ScalarFeedback.lean. The second loss is a function
+only of the first observed action. The LowerBound/OnlineLearning/
+PerturbationReuse.lean theorem constructs the adversary for every finite
+weighted law, every starting state and every nonnegative fixed rate.
+The cardinality theorem strengthens this to 1+1/M for M labels, by reusing
+the existing atom/CDF-increment theorem and choosing a heaviest atom.
+Together with the 5/4 theorem, this gives the lower side of (6); a separate
+Lean witness proves the matching upper side for M=1,2,3.
+The four-site sharpness theorem uses weights 1/4 at [-1/2,0,1/2,1], rate 1/2 and
+state zero: one strategy attains 5/4 and all eight causal endpoint-loss
+strategies cost at most 5/4. Atoms on all three thresholds also exercise
+the tie convention. This is learner-loss sharpness, not a global regret
+minimax certificate. Arbitrary conditional laws and block aggregation are
+not smuggled into this finite statement as assumptions.
 
 Pair disjoint successive rounds inside each block. Each pair has expected
 learner loss at least `5/4`; any unpaired round has loss at least `1/2`.
@@ -191,8 +264,9 @@ Choose a dyadic `eta` between `1/(2*sqrt(T))` and `1/sqrt(T)` to obtain
 midpoint is an exact dyadic coordinate with `b` fractional bits. The law
 is represented implicitly without an `M`-entry table; no
 transcendental quantile evaluation is required. This defines a separate
-uniform-noise optimization policy whose computational comparison with the
-ATG logistic policy remains open.
+uniform-noise optimization policy. Cycle 10 implements and compares it
+with the ATG logistic policy under separate exact expected-accuracy
+contracts; see [uniform arithmetic and proofs](uniform_sampling.md).
 
 Equations (3)–(4) are paper results, not full-program, Lean, unrestricted
 oracle or energy claims. The upper construction uses classical uniform
@@ -241,7 +315,7 @@ the producer's weighted-cost recursion and random global comparator.
 Rounded display values accompany exact saved fractions. Five cases check
 1,445 reachable conditional block paths and normalized joint probability.
 No observed speed, energy or industrial improvement follows from this
-theoretical draw-count experiment. Formalizing the actual two-round causal
-loss lemma and composing it with the existing finite-history APIs is a
-priority for the next checkpoint. No duplicate product-law machinery is
-introduced here.
+theoretical draw-count experiment. The actual finite two-round causal
+loss lemma is now Lean checked. Composing it with the existing finite-history
+APIs for the full refresh theorem remains a priority. No duplicate
+product-law machinery is introduced here.

@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import copy
 import json
+import random
 import unittest
 from fractions import Fraction as Q
+from itertools import product
 from pathlib import Path
 
 from reuse_attack import block_paths
@@ -35,7 +37,7 @@ class ReuseAttackTests(unittest.TestCase):
             verify_case(bad)
 
     def test_sharp_pair_witness_includes_cdf_ties(self) -> None:
-        law = [Q(-1, 2), Q(0), Q(1, 2), Q(1, 2)]
+        law = [Q(-1, 2), Q(0), Q(1, 2), Q(1)]
         costs = []
         for z in law:
             first_left = z <= 0
@@ -45,12 +47,52 @@ class ReuseAttackTests(unittest.TestCase):
             costs.append(int(first_left) + int(second_predict_left == (z <= Q(-1, 2))))
         self.assertEqual(costs, [2, 1, 1, 1])
         self.assertEqual(Q(sum(costs), len(law)), Q(5, 4))
+        values = []
+        for first, left, right in product((-1, 1), repeat=3):
+            total = Q(0)
+            for z in law:
+                first_left = z <= 0
+                second = left if first_left else right
+                cost = max(-first, 0) if first_left else max(first, 0)
+                cost += max(-second, 0) if z <= Q(first, 2) else max(second, 0)
+                total += Q(cost, len(law))
+            values.append(total)
+        self.assertEqual(max(values), Q(5, 4))
 
     def test_random_global_comparator_cannot_be_replaced_by_half_horizon(self) -> None:
         bad = copy.deepcopy(self.cases[0])
         bad["expected_comparator"] = "32"
         with self.assertRaisesRegex(ValueError, "global adaptive regret or comparator"):
             verify_case(bad)
+
+    def test_exact_four_band_pep_value_and_small_support_sharpness(self) -> None:
+        rng = random.Random(20261216)
+        laws = [([Q(-1, 2), Q(0), Q(1, 2), Q(1)][:m], [1] * m) for m in range(1, 5)] + [
+            (
+                [Q(rng.randrange(-4, 5), 4) for _ in range(m)],
+                [rng.randrange(1, 10) for _ in range(m)],
+            )
+            for m in range(1, 8)
+        ]
+        for index, (sites, weights) in enumerate(laws):
+            normalizer = sum(weights)
+            bands = [0] * 4
+            for z, weight in zip(sites, weights, strict=True):
+                band = 0 if z <= Q(-1, 2) else 1 if z <= 0 else 2 if z <= Q(1, 2) else 3
+                bands[band] += weight
+            values = []
+            for first, left, right in product((-1, 1), repeat=3):
+                total = 0
+                for z, weight in zip(sites, weights, strict=True):
+                    second = left if z <= 0 else right
+                    cost = max(-first, 0) if z <= 0 else max(first, 0)
+                    cost += max(-second, 0) if z <= Q(first, 2) else max(second, 0)
+                    total += weight * cost
+                values.append(Q(total, normalizer))
+            self.assertEqual(max(values), 1 + Q(max(bands), normalizer))
+            self.assertGreaterEqual(max(values), 1 + Q(1, min(len(sites), 4)))
+            if index < 4:
+                self.assertEqual(max(values), 1 + Q(1, index + 1))
 
 
 if __name__ == "__main__":

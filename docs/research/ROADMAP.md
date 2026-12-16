@@ -1,7 +1,7 @@
 # Optimization frontier research roadmap
 
 Updated 16 December 2026. Working branch: `codex/resource-frontier`, based on
-`af0bc3856c05606cb076cdc7c18a76c3d499ef2d`. Cycles 1–9 are checkpoints of
+`af0bc3856c05606cb076cdc7c18a76c3d499ef2d`. Cycles 1–10 are checkpoints of
 an ongoing goal, not completion of M1–M7.
 
 ## Current evidence
@@ -96,15 +96,24 @@ an ongoing goal, not completion of M1–M7.
   proofs; Lean formalization and external priority remain open. See
   [refresh bounds](perturbation_refresh.md).
 
+- **Cycle 10:** Lean checks the actual finite-law causal two-round lower bound
+  and a four-atom witness sharp over all eight causal endpoint strategies.
+  The full arbitrary-law/history refresh theorem remains a paper proof.
+  A separate exact uniform-midpoint policy has a general-grid spatial-energy
+  proof, integer CDF counts, cell and binary prefix sampling, and independent
+  exact expected-regret/resource audits. Classical CRPS/Gini dispersion and
+  interval sampling are credited. See [uniform policy](uniform_sampling.md)
+  and [cycle 10 validation](VALIDATION_CYCLE10.md).
+
 ## Next falsifiable investigations
 
 | Priority | Investigation | Success or rejection criterion |
 | --- | --- | --- |
 | 1 | Audit prior art on geometry-aware precision allocation, interval uncertainty, and inexact optimization | Identify which statements are genuinely new; reclassify known ones and cite exact locators |
 | 2 | Expand application validation and the resource sweep | Test further independent seeds, horizons, real data and bit budgets; account for setup/training amortization. Retain the negative decision-channel and cold-cost results |
-| 3 | Formalize the new causal reuse lemma and audit the matching frontier | Prove the actual adaptive two-round `5/4` learner-loss bound, then use existing finite-history APIs for the global comparator and refresh bound. Preserve the paper/formal distinction and audit adaptive-FPL/low-switching prior art. The full general-grid spectral upper bound remains open |
+| 3 | Compose the checked causal pair lemma and audit the matching frontier | Use existing finite-history APIs for the global comparator and refresh bound. Preserve the finite/general-law distinction and audit adaptive-FPL/low-switching prior art. The general-grid logistic upper bound remains open; the uniform alternative now has a complete written spatial-energy proof |
 | 4 | Quantify randomness refresh for specified confidence and feedback guarantees | Account for the classical full-feedback entropy lower bound as well as the few-probe attack. Compare block reuse, restarts and fresh draws under explicit observation/work restrictions. After integration, reuse the peer's `integral_infinitePi_finPrefix_step/block` for the causal fresh-noise upper argument, without introducing another sampling object. Audit primary limited-randomness literature before novelty claims |
-| 5 | Compare exact uniform-midpoint FPL, count-based sampling and published implementations | The matching upper construction has dyadic quantiles and an exact piecewise-linear CDF; benchmark it as a separate accuracy-contract policy against logistic FPL and established learners. Also test exact implicit logistic counts using a narrow enclosure plus one atom comparison. Han–Hoshi, `librvg` and randomness recycling remain required baselines; charge all numerical, verification and setup work |
+| 5 | Compare published samplers and broaden the accuracy–resource sweep | The exact uniform/count baseline is implemented with separate expected-regret audits. Test additional rates, capacities, seeds and application inputs against established learners and published Han–Hoshi, `librvg` and randomness-recycling samplers. Also test exact implicit logistic counts; charge numerical, verification and setup work |
 | 6 | Scale general precision allocation with structured or SDP certificates | Report certified gaps and discovery/verification overhead; retain the proven linear-certificate counterexample |
 | 7 | Complete the Ulam/ACU/Scholze primary-source reconstruction | Pin bytes and declarations, separate existence from axiomatic consequences, and specify any transport into the library |
 | 8 | Reduce a concrete optimization task to a placed tensor transformation | Prove local-map, branching, approximation, denominator, and modulus hypotheses; abandon the lower-bound transfer if they fail |

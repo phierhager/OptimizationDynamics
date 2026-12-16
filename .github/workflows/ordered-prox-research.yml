@@ -35,6 +35,7 @@ jobs:
           python research/ordered_prox/verify_shared.py research/ordered_prox/results/shared_frontiers.json
           python research/ordered_prox/verify_adaptive_attack.py research/ordered_prox/results/shared_adaptive_attack.json
           python research/ordered_prox/verify_reuse_attack.py research/ordered_prox/results/reuse_adversaries.json
+          python research/ordered_prox/verify_uniform.py research/ordered_prox/results/uniform_frontiers.json
       - run: pip install -r research/ordered_prox/requirements-mpfr.txt
       - name: Check spectral identity, pooling, precision repair, and bit budgets
         run: python -m unittest discover -s research/ordered_prox -p 'test_*.py' -v

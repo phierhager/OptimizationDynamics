@@ -235,6 +235,37 @@
       "status": "selected lines 1-180 read locally in the cycle-9 disposable integration preview; finite product-law integration and fresh-step/block averaging; planned reuse after integration, not copied or redefined",
       "upstream_attribution_in_source": "PaperLib ProductSampling, formal-papers commit 6fbdced1be1cb1154052f19f5ca64052e32dc819; original upstream file not separately audited",
       "used_as_theorem_assumption": false
+    },
+    {
+      "key": "SCORINGRULES-CRPS",
+      "repository": "https://github.com/frazane/scoringrules",
+      "commit": "d4c3b535d7e724cb0a7c316ff15f60e75fc45772",
+      "files": {
+        "docs/theory.md": "366140bbb75ffad7bb1ee37de68efe680d738b9c",
+        "docs/crps_estimators.md": "e5d2c7b0e91de3ba8bc4f137a3a9ca4acafc1358",
+        "docs/refs.bib": "122dfe51e09fb52c3c9bdaea91bda6a4c381082c"
+      },
+      "file_digest_kind": "Git blob SHA-1, not SHA-256",
+      "read_sections": [
+        "theory: binary/categorical Brier and ranked scores; continuous CRPS integrated-CDF and energy forms; selected convex/kernel-score discussion",
+        "crps_estimators: CRPS calculation; selected energy/empirical-score forms",
+        "refs.bib: Gneiting-Raftery metadata and abstract"
+      ],
+      "status": "selected primary project documentation read; full library, numerical code and original-paper proofs not audited; no performance comparison with this library",
+      "novelty_claim": false
+    },
+    {
+      "key": "GNEITING-RAFTERY",
+      "title": "Strictly Proper Scoring Rules, Prediction, and Estimation",
+      "authors": [
+        "Tilmann Gneiting",
+        "Adrian E. Raftery"
+      ],
+      "year": 2007,
+      "doi": "10.1198/016214506000001437",
+      "metadata_source": "https://github.com/frazane/scoringrules/blob/d4c3b535d7e724cb0a7c316ff15f60e75fc45772/docs/refs.bib",
+      "status": "metadata/abstract and attribution in project documentation read; original primary paper not retrieved or read",
+      "used_as_theorem_assumption": false
     }
   ]
 }

@@ -50,6 +50,8 @@ has been studied.
 | GMPY2-API | [gmpy2](https://github.com/aleaxit/gmpy), installed version 2.2.1, runtime GMP 6.3.0/MPFR 4.2.1 | Package metadata and primary `floor` API docstring read; exact MPQ conversion, directed contexts and restoration tested. C implementation and proofs not audited. The API explicitly returns MPFR for `floor` |
 | MATHLIB-ABEL | Mathlib, [`Finset.sum_range_by_parts'`](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/BigOperators/Module.lean#L68), pinned library source | Statement/proof read and reused by the CDF-transfer module; not copied into a duplicate summation theorem. Classical Abel/discrepancy reasoning is credited as established |
 | OD-FINITE-PREFIX | OptimizationDynamics parallel branch, [`FinitePrefix.lean`](https://github.com/phierhager/OptimizationDynamics/blob/91332abe7bb2efcb6c18d66f7de320d62372c079/OptimizationDynamics/ForMathlib/Probability/FinitePrefix.lean) | Selected lines 1–180 read locally in the integration preview: existing product-law integration, fresh-step and fresh-block averaging. Source credits PaperLib commit `6fbdced1be1cb1154052f19f5ca64052e32dc819`. Planned reuse after integration for adaptive guarantees; no duplicate code or sampling model added |
+| SCORINGRULES-CRPS | scoringrules, [proper-scoring-rule theory](https://github.com/frazane/scoringrules/blob/d4c3b535d7e724cb0a7c316ff15f60e75fc45772/docs/theory.md) and [ensemble CRPS formulas](https://github.com/frazane/scoringrules/blob/d4c3b535d7e724cb0a7c316ff15f60e75fc45772/docs/crps_estimators.md), pinned project documentation | Read the cumulative Brier/RPS/CRPS definitions, integrated-CDF and energy forms, and selected quadratic/kernel-score discussion. Established negative Gini dispersion underlying the uniform alternative; no new entropy or sampling claim. Full library and numerical implementations not audited or benchmarked |
+| GNEITING-RAFTERY | T. Gneiting and A. E. Raftery, *Strictly Proper Scoring Rules, Prediction, and Estimation*, JASA (2007), [DOI](https://doi.org/10.1198/016214506000001437) | Metadata/abstract and theorem attribution read in the pinned scoringrules bibliography/documentation; original paper not retrieved or read. Primary audit queued for entropy/Bregman and CRPS connections |
 
 Before making a priority claim for P-02/P-03, audit the interval-analysis,
 robust optimization, quantization/transform-coding, and inexact-solver
@@ -106,3 +108,10 @@ as a classical baseline and is not claimed as a discovery. Coarse block
 reuse bounds must be assessed against it. Cover–Thomas/online-prediction
 primary locators and efficient-adversary/limited-feedback comparisons remain
 to be audited.
+
+Cycle 10 identifies the uniform alternative's cumulative quadratic regularizer
+with classical CRPS/Gini dispersion. Its general-grid smoothing proof,
+integer CDF implementation and policy-specific accuracy audits do not
+establish a new entropy, FTRL method or interval sampler. The actual finite
+causal pair theorem now has a Lean proof and a globally sharp four-atom
+local witness; priority of the reuse/resource composition remains open.

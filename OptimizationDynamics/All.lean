@@ -152,6 +152,7 @@ public import OptimizationDynamics.Dynamics.OnlineLearning.CDFTransfer
 public import OptimizationDynamics.Dynamics.OnlineLearning.Entropy
 public import OptimizationDynamics.Dynamics.OnlineLearning.FTRL
 public import OptimizationDynamics.Dynamics.OnlineLearning.PastMirrorProx
+public import OptimizationDynamics.Dynamics.OnlineLearning.ScalarFeedback
 public import OptimizationDynamics.Dynamics.OnlineLearning.ScalarPerturbation
 public import OptimizationDynamics.Dynamics.OnlineLearning.SharedPerturbation
 public import OptimizationDynamics.Dynamics.OptimalTransport.JKO
@@ -259,6 +260,7 @@ public import OptimizationDynamics.Geometry.Simplex.Entropy
 public import OptimizationDynamics.Geometry.Simplex.Fisher
 public import OptimizationDynamics.LowerBound.OneQuery
 public import OptimizationDynamics.LowerBound.OnlineLearning.FinitePerturbation
+public import OptimizationDynamics.LowerBound.OnlineLearning.PerturbationReuse
 public import OptimizationDynamics.LowerBound.OnlineLearning.SharedPerturbation
 public import OptimizationDynamics.LowerBound.Precision.Scalarization
 public import OptimizationDynamics.LowerBound.QuadraticChain

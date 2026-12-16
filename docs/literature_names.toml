@@ -2,6 +2,13 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"MeasureTheory.integral_infinitePi_finPrefix" = "Exact finite-sum Bochner integration of arbitrary finite-history functionals under independent nonidentical finite draws"
+"MeasureTheory.integral_infinitePi_finPrefix_step" = "Exact fresh-draw averaging after freezing the preceding finite history under the existing infinite product law"
+"OptimizationDynamics.blockGradientStep_objective_le" = "Actual selected-coordinate gradient decrease derived from blockwise smoothness through the shared slice descent lemma"
+"OptimizationDynamics.blockGradient_expected_gradient_sq_summable" = "Summability of expected full-gradient squares along actual independently sampled finite-block gradient paths"
+"OptimizationDynamics.blockGradient_best_expected_gradient_sq_le" = "Inverse-horizon bound for the best expected full-gradient square along the actual sampled block-gradient path"
+"OptimizationDynamics.blockGradient_expected_objective_le_of_polyak_lojasiewicz" = "Nonnegative expected objective gaps and geometric PL decay for actual block-gradient paths under arbitrary fixed sampling"
+"OptimizationDynamics.blockGradient_expected_objective_le_of_convex" = "Inverse-linear expected convex objective decay from a bounded initial sublevel for actual sampled block-gradient paths"
 "OptimizationDynamics.cyclicBlockCoordinate_sufficient_decrease" = "Uniform quadratic sufficient decrease derived from actual strongly convex constrained coordinate minima"
 "OptimizationDynamics.cyclicBlockCoordinate_gradient_relative_error" = "Actual new-gradient relative error derived from unconstrained finite cyclic minima and a derivative Lipschitz bound on intermediate states"
 "OptimizationDynamics.cyclicBlockCoordinate_trajectory_tendsto_of_compact_sublevel" = "Constructed exact cyclic path of finite length with an ordinary critical limit from one compact initial sublevel and local intrinsic KL"

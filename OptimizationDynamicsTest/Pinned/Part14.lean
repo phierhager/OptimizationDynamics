@@ -62,3 +62,133 @@ info: @OptimizationDynamics.cyclicBlockCoordinate_trajectory_rate_trichotomy : �
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.cyclicBlockCoordinate_trajectory_rate_trichotomy
+
+/--
+info: @MeasureTheory.integral_infinitePi_finPrefix : ∀ {ι : Type u_1} [inst : MeasurableSpace ι] [MeasurableSingletonClass ι]
+  [inst_2 : Fintype ι] {H : Type u_2} [inst_3 : NormedAddCommGroup H] [inst_4 : NormedSpace ℝ H] [CompleteSpace H]
+  (p : ℕ → PMF ι) (k : ℕ) (f : (Fin k → ι) → H),
+  (∫ (ω : ℕ → ι), f (ω ∘ Fin.val) ∂MeasureTheory.Measure.infinitePi fun n ↦ (p n).toMeasure) =
+    ∑ u, (∏ j, ((p ↑j) (u j)).toReal) • f u
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.integral_infinitePi_finPrefix
+
+/--
+info: @MeasureTheory.integral_infinitePi_finPrefix_step : ∀ {ι : Type u_1} [inst : MeasurableSpace ι]
+  [MeasurableSingletonClass ι] [inst_2 : Fintype ι] {H : Type u_2} [inst_3 : NormedAddCommGroup H]
+  [inst_4 : NormedSpace ℝ H] [CompleteSpace H] (p : ℕ → PMF ι) (k : ℕ) (f : (Fin k → ι) → ι → H),
+  (∫ (ω : ℕ → ι), f (ω ∘ Fin.val) (ω k) ∂MeasureTheory.Measure.infinitePi fun n ↦ (p n).toMeasure) =
+    ∫ (ω : ℕ → ι), ∑ i, ((p k) i).toReal • f (ω ∘ Fin.val) i ∂MeasureTheory.Measure.infinitePi fun n ↦ (p n).toMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.integral_infinitePi_finPrefix_step
+
+/--
+info: @OptimizationDynamics.blockGradientStep_objective_le : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  {E : ι → Type u_2} [inst_2 : (i : ι) → NormedAddCommGroup (E i)] [inst_3 : (i : ι) → InnerProductSpace ℝ (E i)]
+  {f : PiLp 2 E → ℝ} {g : PiLp 2 E → PiLp 2 E} {L : ι → ℝ},
+  (∀ (x : PiLp 2 E), HasFDerivAt f ((innerSL ℝ) (g x)) x) →
+    (∀ (i : ι), 0 < L i) →
+      (∀ (i : ι) (x : PiLp 2 E) (h : E i), ‖(g (x + PiLp.single 2 i h)).ofLp i - (g x).ofLp i‖ ≤ L i * ‖h‖) →
+        ∀ (i : ι) (x : PiLp 2 E),
+          f (OptimizationDynamics.blockGradientStep L g i x) ≤ f x - (2 * L i)⁻¹ * ‖(g x).ofLp i‖ ^ 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.blockGradientStep_objective_le
+
+/--
+info: @OptimizationDynamics.blockGradient_expected_gradient_sq_summable : ∀ {ι : Type u_1} [inst : Fintype ι]
+  [inst_1 : DecidableEq ι] {E : ι → Type u_2} [inst_2 : (i : ι) → NormedAddCommGroup (E i)]
+  [inst_3 : (i : ι) → InnerProductSpace ℝ (E i)] [inst_4 : MeasurableSpace ι] [MeasurableSingletonClass ι]
+  {f : PiLp 2 E → ℝ} {g : PiLp 2 E → PiLp 2 E} {L : ι → ℝ},
+  (∀ (x : PiLp 2 E), HasFDerivAt f ((innerSL ℝ) (g x)) x) →
+    (∀ (i : ι), 0 < L i) →
+      (∀ (i : ι) (x : PiLp 2 E) (h : E i), ‖(g (x + PiLp.single 2 i h)).ofLp i - (g x).ofLp i‖ ≤ L i * ‖h‖) →
+        ∀ (p : PMF ι) {C fmin : ℝ},
+          0 < C →
+            (∀ (i : ι), L i ≤ C * (p i).toReal) →
+              (∀ (x : PiLp 2 E), fmin ≤ f x) →
+                ∀ (x₀ : PiLp 2 E),
+                  Summable fun n ↦
+                    ∫ (ω : ℕ → ι),
+                      ‖g (OptimizationDynamics.blockGradient L g x₀ ω n)‖ ^
+                        2 ∂MeasureTheory.Measure.infinitePi fun x ↦ p.toMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.blockGradient_expected_gradient_sq_summable
+
+/--
+info: @OptimizationDynamics.blockGradient_best_expected_gradient_sq_le : ∀ {ι : Type u_1} [inst : Fintype ι]
+  [inst_1 : DecidableEq ι] {E : ι → Type u_2} [inst_2 : (i : ι) → NormedAddCommGroup (E i)]
+  [inst_3 : (i : ι) → InnerProductSpace ℝ (E i)] [inst_4 : MeasurableSpace ι] [MeasurableSingletonClass ι]
+  {f : PiLp 2 E → ℝ} {g : PiLp 2 E → PiLp 2 E} {L : ι → ℝ},
+  (∀ (x : PiLp 2 E), HasFDerivAt f ((innerSL ℝ) (g x)) x) →
+    (∀ (i : ι), 0 < L i) →
+      (∀ (i : ι) (x : PiLp 2 E) (h : E i), ‖(g (x + PiLp.single 2 i h)).ofLp i - (g x).ofLp i‖ ≤ L i * ‖h‖) →
+        ∀ (p : PMF ι) {C fmin : ℝ},
+          0 < C →
+            (∀ (i : ι), L i ≤ C * (p i).toReal) →
+              (∀ (x : PiLp 2 E), fmin ≤ f x) →
+                ∀ (x₀ : PiLp 2 E) {T : ℕ},
+                  0 < T →
+                    ∃ k < T,
+                      (∫ (ω : ℕ → ι),
+                          ‖g (OptimizationDynamics.blockGradient L g x₀ ω k)‖ ^
+                            2 ∂MeasureTheory.Measure.infinitePi fun x ↦ p.toMeasure) ≤
+                        2 * C * (f x₀ - fmin) / ↑T
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.blockGradient_best_expected_gradient_sq_le
+
+/--
+info: @OptimizationDynamics.blockGradient_expected_objective_le_of_polyak_lojasiewicz : ∀ {ι : Type u_1} [inst : Fintype ι]
+  [inst_1 : DecidableEq ι] {E : ι → Type u_2} [inst_2 : (i : ι) → NormedAddCommGroup (E i)]
+  [inst_3 : (i : ι) → InnerProductSpace ℝ (E i)] [inst_4 : MeasurableSpace ι] [MeasurableSingletonClass ι]
+  {f : PiLp 2 E → ℝ} {g : PiLp 2 E → PiLp 2 E} {L : ι → ℝ},
+  (∀ (x : PiLp 2 E), HasFDerivAt f ((innerSL ℝ) (g x)) x) →
+    (∀ (i : ι), 0 < L i) →
+      (∀ (i : ι) (x : PiLp 2 E) (h : E i), ‖(g (x + PiLp.single 2 i h)).ofLp i - (g x).ofLp i‖ ≤ L i * ‖h‖) →
+        ∀ (p : PMF ι) {C μ fmin : ℝ},
+          (∀ (i : ι), L i ≤ C * (p i).toReal) →
+            0 < μ →
+              μ ≤ C →
+                OptimizationDynamics.IsPolyakLojasiewicz μ f g fmin →
+                  (∀ (x : PiLp 2 E), fmin ≤ f x) →
+                    ∀ (x₀ : PiLp 2 E) (n : ℕ),
+                      (0 ≤
+                          ∫ (ω : ℕ → ι),
+                            f (OptimizationDynamics.blockGradient L g x₀ ω n) -
+                              fmin ∂MeasureTheory.Measure.infinitePi fun x ↦ p.toMeasure) ∧
+                        (∫ (ω : ℕ → ι),
+                            f (OptimizationDynamics.blockGradient L g x₀ ω n) -
+                              fmin ∂MeasureTheory.Measure.infinitePi fun x ↦ p.toMeasure) ≤
+                          (1 - μ / C) ^ n * (f x₀ - fmin)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.blockGradient_expected_objective_le_of_polyak_lojasiewicz
+
+/--
+info: @OptimizationDynamics.blockGradient_expected_objective_le_of_convex : ∀ {ι : Type u_1} [inst : Fintype ι]
+  [inst_1 : DecidableEq ι] {E : ι → Type u_2} [inst_2 : (i : ι) → NormedAddCommGroup (E i)]
+  [inst_3 : (i : ι) → InnerProductSpace ℝ (E i)] [inst_4 : MeasurableSpace ι] [MeasurableSingletonClass ι]
+  {f : PiLp 2 E → ℝ} {g : PiLp 2 E → PiLp 2 E} {L : ι → ℝ},
+  (∀ (x : PiLp 2 E), HasFDerivAt f ((innerSL ℝ) (g x)) x) →
+    (∀ (i : ι), 0 < L i) →
+      (∀ (i : ι) (x : PiLp 2 E) (h : E i), ‖(g (x + PiLp.single 2 i h)).ofLp i - (g x).ofLp i‖ ≤ L i * ‖h‖) →
+        ConvexOn ℝ Set.univ f →
+          ∀ (p : PMF ι) {C R : ℝ},
+            0 < C →
+              (∀ (i : ι), L i ≤ C * (p i).toReal) →
+                0 < R →
+                  ∀ (x₀ xStar : PiLp 2 E),
+                    IsMinOn f Set.univ xStar →
+                      (∀ (x : PiLp 2 E), f x ≤ f x₀ → ‖x - xStar‖ ≤ R) →
+                        ∀ {n : ℕ},
+                          0 < n →
+                            (∫ (ω : ℕ → ι),
+                                f (OptimizationDynamics.blockGradient L g x₀ ω n) -
+                                  f xStar ∂MeasureTheory.Measure.infinitePi fun x ↦ p.toMeasure) ≤
+                              2 * C * R ^ 2 / ↑n
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.blockGradient_expected_objective_le_of_convex

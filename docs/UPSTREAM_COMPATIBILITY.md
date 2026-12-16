@@ -778,3 +778,49 @@ whole unbounded real line constructs its path and unique-minimum limit using onl
 initial sublevel. Entries 5.10 and 6.08 remain Partial for the explicitly stated remaining
 coordinate-gradient/rate and broader nonsmooth scope. Toolchain and dependency pins are
 unchanged.
+
+## Actual randomized finite-block gradients and product expectations
+
+At the same pinned formal-papers revision, the
+[product-sampling source](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Optimization/CoordinateDescent/ProductSampling.lean)
+was read in full (448 lines; blob `e7a3af872dca30ba0fb6dea014d214a85cc7262f`), as was
+the [block-descent source](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Optimization/CoordinateDescent/BlockDescent.lean)
+(1072 lines; blob `54820b17ca2edf6e69742ff1a1e15df0320710f0`). The orthogonal-block
+dependency was also fully read (657 lines; blob `cdd91417f63af8b8690d7141f0feae9d3ff9bed7`).
+Selected local source adaptations retain Apache-2.0 attribution and the exact revision.
+No foreign project build is claimed.
+
+Existing objects were checked first. Mathlib already provides the finite `PiLp 2` product,
+its `single` and coordinate projections, the uniform PMF, and infinite product measures.
+The local library already provides actual Fréchet derivatives, the vector-gradient descent
+lemma, `IsPolyakLojasiewicz`, scalar telescopes, geometric recurrences, and quadratic
+descent bounds. These are reused. The source's parallel block-family, weighted-inner-product,
+smoothness, PL, path-measure, and prefix-projection definitions are not imported or copied.
+Its gradient-dominance dependency is unnecessary because the existing PL object suffices.
+
+The selected finite-prefix proofs now accept arbitrary finite sample types, ordinary
+composition with `Fin.val`, and the existing infinite product law directly. Every finite
+history observable is integrable without additional measurable-objective or integrability
+assumptions. Exact fresh-draw averaging supplies the actual expected update.
+
+Actual block-gradient steps use the ordinary coordinate injection. Applying the shared
+descent lemma to the actual slice derives decrease from blockwise derivative regularity;
+no globally Lipschitz full gradient is assumed. The expected rates accept any fixed PMF
+with `Lᵢ ≤ C pᵢ`. This includes uniform and importance-proportional sampling at their stated
+constants without a new sampling-weight object. All finite reachable sets and integral
+comparisons are derived from the actual recursively defined path, with no supplied random
+trajectory, expected decrease, or residual bound.
+
+The nonconvex expected full-gradient squares are summable, with best expected square
+bounded by `2C(f(x₀)-fmin)/T`. PL with `0 < μ ≤ C` and a global floor gives nonnegative
+expected gaps and geometric factor `1-μ/C`. A reference global minimum and radius `R > 0`
+for the initial convex sublevel give objective gap `2CR²/n`, using the existing integral
+Jensen theorem. Blocks can be infinite-dimensional and incomplete. The source's sharper
+weighted-radius and `n+4` constants and its acceleration/restart modules are not claimed.
+
+Regressions integrate the actual two-step quadratic path: repeated indices preserve one
+coordinate, distinct indices erase both. Uniform sampling gives expected objective `1/4`;
+probabilities `(1/3,2/3)` give `5/18`, excluding a substitution of the uniform answer.
+Actual derivatives, block regularity, PL, and the initial sublevel radius also exercise the
+all-horizon bounds and expected residual summability. Entry 5.11 remains Partial for its
+explicit remaining scope. Toolchain and dependency pins remain unchanged.

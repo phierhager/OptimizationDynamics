@@ -7,7 +7,7 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 194 classified results.
+Summary: 199 classified results.
 
 ## Overview
 
@@ -32,7 +32,7 @@ Summary: 194 classified results.
 | Mobius pricing |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate, Lower bound |  |  |  |  |  |  |  |  |  |  |  |  |
 | Transport damping |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |
 | Convex optimization | Lower bound | Lower bound |  | Best iterate, High probability, In expectation, Last iterate, Regret |  |  |  |  |  |  |  | Last iterate |  | Last iterate, Subsequential | Last iterate |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  | Last iterate |  | Last iterate, Lower bound | Best iterate, Regret |  |  |  |  |  |
-| Smooth optimization |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Flow tracking | Best iterate, Last iterate, Subsequential |  |  |  |  |  |  |
+| Smooth optimization |  |  |  |  |  |  |  |  |  |  |  |  |  | In expectation, Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Flow tracking | Best iterate, Last iterate, Subsequential |  |  |  |  |  |  |
 | Polyak–Łojasiewicz |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  | Last iterate |  |  |  |  |  |  |
 | Kurdyka–Łojasiewicz |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |
 
@@ -271,6 +271,11 @@ Summary: 194 classified results.
 
 ### `smoothOptimization`
 
+- **blockCoordinate**, lastIterate, Actual selected-block objective decrease by partial gradient squared over 2Lᵢ: `OptimizationDynamics.blockGradientStep_objective_le` ([paperlib2026v])
+- **blockCoordinate**, inExpectation, Best expected full-gradient square before T at most 2C times initial gap over T: `OptimizationDynamics.blockGradient_best_expected_gradient_sq_le` ([paperlib2026v])
+- **blockCoordinate**, inExpectation, Summable expected full-gradient squares for actual sampled paths: `OptimizationDynamics.blockGradient_expected_gradient_sq_summable` ([paperlib2026v])
+- **blockCoordinate**, inExpectation, Expected convex objective gap at most 2CR²/n on bounded initial sublevels: `OptimizationDynamics.blockGradient_expected_objective_le_of_convex` ([paperlib2026v])
+- **blockCoordinate**, inExpectation, Expected objective gap at most (1-μ/C)^n times initial gap under PL: `OptimizationDynamics.blockGradient_expected_objective_le_of_polyak_lojasiewicz` ([paperlib2026v])
 - **blockCoordinate**, lastIterate, Actual new-gradient relative error with coefficient (m+1)L: `OptimizationDynamics.cyclicBlockCoordinate_gradient_relative_error` ([attouch2013], Exact finite cyclic relative error)
 - **acceleratedGradient**, flowTracking, Uniform grid error O(√h) as h → 0: `OptimizationDynamics.nesterovPhase_mesh_error_le` ([su2016], Theorem 2, continuous-time limit of Nesterov's method)
 - **gradientDescent**, bestIterate, O(1/T) squared gradient norm: `OptimizationDynamics.gradientDescent_best_gradient_norm_sq_le` ([nesterov2018], Section 1.2.3, the gradient method)

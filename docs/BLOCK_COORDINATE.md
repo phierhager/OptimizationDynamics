@@ -181,6 +181,8 @@ Coordinate-gradient variants, nonseparable nonsmooth extensions, and convex iter
 complexity bounds remain outstanding in the research ledger.
 [Proximal alternating minimization](PROXIMAL_ALTERNATING.md)
 has its separate constructed descent and KL convergence results.
+The [randomized coordinate guide](RANDOMIZED_COORDINATE.md) covers actual sampled gradient
+steps and their expected residual, PL, and convex objective bounds.
 
 The selected cluster argument was adapted from the fully read Apache-2.0 PaperLib
 alternating-minimization source at revision `6fbdced1be1cb1154052f19f5ca64052e32dc819`.

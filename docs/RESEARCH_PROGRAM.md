@@ -29,7 +29,9 @@ sublevels, including two-block stationarity without slice uniqueness and convex 
 cluster sets and limiting objective values without slice uniqueness, and actual cyclic
 descent and gradient relative error from slice curvature and sublevel derivative regularity,
 with constructed finite-length KL trajectories, ordinary critical limits, and exponent-dependent
-objective and distance rates. It does
+objective and distance rates, and actual independently sampled finite-block gradient paths
+with derived expected residual summability, PL geometric gaps, and convex inverse-linear
+gaps from bounded initial sublevels. It does
 **not** complete the full P0/P1/P2 program.
 
 **Checked** identifies an implemented interface or reused upstream fact at the exact scope
@@ -166,7 +168,7 @@ its existing local and upstream coverage and select a precise full or restricted
 | 5.08 | Frank–Wolfe methods. | Unassessed | — |
 | 5.09 | Away-step Frank–Wolfe. | Unassessed | — |
 | 5.10 | Coordinate descent. | Partial | [Coordinate guide](BLOCK_COORDINATE.md): Globally convex differentiable objectives and convex coordinate constraints construct exact cyclic paths and global-minimum cluster sets from one compact initial feasible sublevel, without slice uniqueness or globally compact constraints. Minimum uniqueness constructs whole-path convergence. Strong slice curvature derives sufficient decrease, and derivative regularity on the initial sublevel derives actual gradient relative error. Intrinsic local KL then constructs finite length, ordinary critical limits, and finite, geometric, or polynomial objective and distance envelopes for the actual path. Coupled nonterminating quadratic and quartic regressions test geometric and polynomial regimes. No finite dimension or ambient completeness is needed. Coordinate-gradient variants and convex iteration-complexity bounds remain. |
-| 5.11 | Randomized block-coordinate descent. | Unassessed | — |
+| 5.11 | Randomized block-coordinate descent. | Partial | [Randomized coordinate guide](RANDOMIZED_COORDINATE.md): Actual block-gradient paths use existing PiLp coordinates and the existing infinite product law for arbitrary fixed PMFs. The actual slice derivative and blockwise regularity derive pathwise and expected decrease. Finite-history integrability and exact fresh-draw averaging are proved, without measurability or integrability witnesses for objective observables. Sampling constants satisfying Lᵢ ≤ C pᵢ give summable expected full-gradient squares, best expected gradient-square O(1/T), nonnegative PL objective gaps bounded by (1-μ/C)^n, and convex objective gaps bounded by 2CR²/n on bounded initial sublevels. No finite-dimensional or complete blocks are needed. Exact two-step integrations distinguish uniform and biased sampling and repeated/distinct selected blocks. Adaptive sampling, acceleration/restart, composite coordinate steps, and sharper weighted-radius constants remain. |
 | 5.12 | Augmented Lagrangian methods. | Unassessed | — |
 | 5.13 | Method of multipliers. | Unassessed | — |
 | 5.14 | Full ADMM convergence theory. | Unassessed | — |

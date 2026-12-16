@@ -17,6 +17,8 @@ public import OptimizationDynamics.Convergence.BlockCoordinate.CyclicCluster
 public import OptimizationDynamics.Convergence.BlockCoordinate.CyclicConvex
 public import OptimizationDynamics.Convergence.BlockCoordinate.CyclicDescent
 public import OptimizationDynamics.Convergence.BlockCoordinate.CyclicKL
+public import OptimizationDynamics.Convergence.BlockCoordinate.Gradient
+public import OptimizationDynamics.Convergence.BlockCoordinate.Randomized
 public import OptimizationDynamics.Convergence.Consensus.Geometric
 public import OptimizationDynamics.Convergence.DecisionProcess.PolicyIteration
 public import OptimizationDynamics.Convergence.DecisionProcess.QIteration
@@ -118,6 +120,7 @@ public import OptimizationDynamics.DistributedOptimization
 public import OptimizationDynamics.Dynamics.BilinearModes
 public import OptimizationDynamics.Dynamics.BilinearRotation
 public import OptimizationDynamics.Dynamics.BlockCoordinate
+public import OptimizationDynamics.Dynamics.BlockGradient
 public import OptimizationDynamics.Dynamics.Consensus
 public import OptimizationDynamics.Dynamics.CyclicBlockCoordinate
 public import OptimizationDynamics.Dynamics.Exp3
@@ -267,6 +270,7 @@ public import OptimizationDynamics.ForMathlib.MeasureTheory.Measure.Atomless
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Measure.AtomlessRegular
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Measure.Lyapunov
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Measure.LyapunovCompact
+public import OptimizationDynamics.ForMathlib.Probability.FinitePrefix
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.Condexp
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.CondexpEval
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.Drift

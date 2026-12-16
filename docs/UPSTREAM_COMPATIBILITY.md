@@ -1698,3 +1698,25 @@ process or martingale certificate. A two-state regression has different original
 row variances, making the accumulated budget path dependent. Constants are
 conservative, and the stronger absolute increment bound is recorded explicitly.
 The pinned toolchain and external stochastic-calculus dependencies are unchanged.
+
+
+## Summable peeling and constructed variance-adaptive confidence
+
+The [self-normalized module](../OptimizationDynamics/Probability/MartingaleSelfNormalized.lean)
+reuses the existing original-data Freedman theorem, native countable
+`measure_iUnion_le`, `ENNReal.tsum_le_tsum`, `NNReal.hasSum_coe` and
+`ENNReal.tsum_coe_eq`. The polynomial confidence allocation is proved by native
+`Finset.sum_range_sub'`, `hasSum_iff_tendsto_nat_of_nonneg` and
+`tendsto_one_div_add_atTop_nhds_zero_nat`. Native square-root and logarithm
+identities calibrate each level's explicit radius. This adds no martingale or
+Gaussian-mixture engine.
+
+Native `exists_nat_pow_near` constructs the dyadic level from the actual observed
+variance. The proved level covers that variance and is at most twice the larger
+of it and the original positive regularization. The final radius is selected
+from actual data; no variance-bound or level-selection certificate is an input.
+The [actual Markov bridge](MARTINGALE_SELF_NORMALIZED.md) reuses the original
+Poisson row-variance identity and endpoint-event inclusion. Its regression has
+different variances in the original two state rows. The pinned toolchain and
+default import closure are preserved. Scalar absolute bounds are explicit;
+vector/matrix, unbounded and exact Gaussian-mixture extensions remain open.

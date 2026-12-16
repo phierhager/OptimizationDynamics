@@ -889,6 +889,8 @@
 "MeasureTheory.Supermartingale.ville_inequality" = "All-time Ville inequality from native optional stopping"
 "OptimizationDynamics.bounded_martingale_difference_freedman" = "Time-uniform Freedman bound with the actual predictable variance"
 "OptimizationDynamics.markovChain_poisson_freedman" = "Time-uniform sampled Markov concentration with original row-variance budgets"
+"OptimizationDynamics.bounded_martingale_difference_self_normalized" = "All-time self-normalized confidence from the actual predictable variance"
+"OptimizationDynamics.markovChain_poisson_self_normalized" = "Actual Markov empirical confidence selected from original row variances"
 
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }

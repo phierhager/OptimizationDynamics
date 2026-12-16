@@ -419,3 +419,141 @@ info: @OptimizationDynamics.markovChain_poisson_freedman : ∀ {S : Type u_1} [i
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.markovChain_poisson_freedman
+
+/--
+info: OptimizationDynamics.confidenceAllocation : NNReal → ℕ → NNReal
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.confidenceAllocation
+
+/--
+info: OptimizationDynamics.confidenceAllocation_hasSum : ∀ (δ : NNReal),
+  HasSum (OptimizationDynamics.confidenceAllocation δ) δ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.confidenceAllocation_hasSum
+
+/--
+info: OptimizationDynamics.varianceConfidenceRadius : NNReal → NNReal → NNReal → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.varianceConfidenceRadius
+
+/--
+info: @OptimizationDynamics.bounded_martingale_difference_variance_confidence : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {ℱ : MeasureTheory.Filtration ℕ mΩ}
+  {d : ℕ → Ω → ℝ},
+  (∀ (n : ℕ), MeasureTheory.StronglyMeasurable (d n)) →
+    (∀ (n : ℕ), μ[d n | ↑ℱ n] =ᵐ[μ] 0) →
+      ∀ (C : NNReal),
+        (∀ (n : ℕ), ∀ᵐ (ω : Ω) ∂μ, ‖d n ω‖ ≤ ↑C) →
+          ∀ (v δ : NNReal),
+            0 < v →
+              0 < δ →
+                δ ≤ 1 →
+                  μ.real
+                      {ω |
+                        ∃ N,
+                          OptimizationDynamics.varianceConfidenceRadius C v δ ≤ |∑ n ∈ Finset.range N, d n ω| ∧
+                            OptimizationDynamics.predictableVariance μ ℱ d N ω ≤ ↑v} ≤
+                    ↑δ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.bounded_martingale_difference_variance_confidence
+
+/--
+info: @OptimizationDynamics.bounded_martingale_difference_self_normalized_levels : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {ℱ : MeasureTheory.Filtration ℕ mΩ}
+  {d : ℕ → Ω → ℝ},
+  (∀ (n : ℕ), MeasureTheory.StronglyMeasurable (d n)) →
+    (∀ (n : ℕ), μ[d n | ↑ℱ n] =ᵐ[μ] 0) →
+      ∀ (C : NNReal),
+        (∀ (n : ℕ), ∀ᵐ (ω : Ω) ∂μ, ‖d n ω‖ ≤ ↑C) →
+          ∀ (v₀ δ : NNReal),
+            0 < v₀ →
+              0 < δ →
+                δ ≤ 1 →
+                  μ.real
+                      {ω |
+                        ∃ j N,
+                          OptimizationDynamics.varianceConfidenceRadius C (2 ^ j * v₀)
+                                (OptimizationDynamics.confidenceAllocation δ j) ≤
+                              |∑ n ∈ Finset.range N, d n ω| ∧
+                            OptimizationDynamics.predictableVariance μ ℱ d N ω ≤ ↑2 ^ j * ↑v₀} ≤
+                    ↑δ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.bounded_martingale_difference_self_normalized_levels
+
+/--
+info: OptimizationDynamics.dyadicVarianceIndex : NNReal → ℝ → ℕ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.dyadicVarianceIndex
+
+/--
+info: OptimizationDynamics.dyadicVarianceIndex_spec : ∀ (v₀ : NNReal),
+  0 < v₀ →
+    ∀ (x : ℝ),
+      x ≤ ↑(2 ^ OptimizationDynamics.dyadicVarianceIndex v₀ x * v₀) ∧
+        ↑(2 ^ OptimizationDynamics.dyadicVarianceIndex v₀ x * v₀) ≤ 2 * max (↑v₀) x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.dyadicVarianceIndex_spec
+
+/--
+info: OptimizationDynamics.selfNormalizedRadius : NNReal → NNReal → NNReal → ℝ → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.selfNormalizedRadius
+
+/--
+info: @OptimizationDynamics.bounded_martingale_difference_self_normalized : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {ℱ : MeasureTheory.Filtration ℕ mΩ}
+  {d : ℕ → Ω → ℝ},
+  (∀ (n : ℕ), MeasureTheory.StronglyMeasurable (d n)) →
+    (∀ (n : ℕ), μ[d n | ↑ℱ n] =ᵐ[μ] 0) →
+      ∀ (C : NNReal),
+        (∀ (n : ℕ), ∀ᵐ (ω : Ω) ∂μ, ‖d n ω‖ ≤ ↑C) →
+          ∀ (v₀ δ : NNReal),
+            0 < v₀ →
+              0 < δ →
+                δ ≤ 1 →
+                  μ.real
+                      {ω |
+                        ∃ N,
+                          OptimizationDynamics.selfNormalizedRadius C v₀ δ
+                              (OptimizationDynamics.predictableVariance μ ℱ d N ω) ≤
+                            |∑ n ∈ Finset.range N, d n ω|} ≤
+                    ↑δ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.bounded_martingale_difference_self_normalized
+
+/--
+info: @OptimizationDynamics.markovChain_poisson_self_normalized : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  [StandardBorelSpace S] [Nonempty S] (K : ProbabilityTheory.Kernel S S) [inst_3 : ProbabilityTheory.IsMarkovKernel K]
+  (μ : MeasureTheory.Measure S) [MeasureTheory.IsProbabilityMeasure μ] {b f : S → ℝ},
+  MeasureTheory.StronglyMeasurable b →
+    ∀ (M : NNReal),
+      (∀ (x : S), ‖b x‖ ≤ ↑M) →
+        ∀ (c : ℝ),
+          (∀ (x : S), b x - OptimizationDynamics.markovOperator K b x = f x - c) →
+            ∀ (v₀ δ : NNReal),
+              0 < v₀ →
+                0 < δ →
+                  δ ≤ 1 →
+                    (OptimizationDynamics.markovTrajectoryMeasure K μ).real
+                        {ω |
+                          ∃ N > 0,
+                            (2 * ↑M +
+                                  OptimizationDynamics.selfNormalizedRadius (2 * M) v₀ δ
+                                    (∑ n ∈ Finset.range N,
+                                      (OptimizationDynamics.markovOperator K (fun x ↦ b x ^ 2) (ω n) -
+                                        OptimizationDynamics.markovOperator K b (ω n) ^ 2))) /
+                                ↑N ≤
+                              |(∑ n ∈ Finset.range N, f (ω n)) / ↑N - c|} ≤
+                      ↑δ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.markovChain_poisson_self_normalized

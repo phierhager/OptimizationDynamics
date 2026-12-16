@@ -69,3 +69,9 @@ For the indicator Poisson bias, their variances are `1/4` and `3/16`. The actual
 predictable variance therefore depends on the sampled path. The tests identify
 that variance at every horizon and prove the all-time empirical crossing bound
 for an explicitly computed centered observable and arbitrary initial law.
+
+
+[Self-normalized confidence](MARTINGALE_SELF_NORMALIZED.md) calibrates these
+bounds across all dyadic variance levels with a summable failure allocation.
+It constructs the level and radius from the actual observed variance, and gives
+corresponding all-time Markov empirical-average bounds without a supplied budget.

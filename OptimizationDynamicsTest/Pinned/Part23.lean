@@ -411,3 +411,123 @@ info: @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_exists_equilibriu
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_exists_equilibrium_objective_limit
+
+/--
+info: @OptimizationDynamics.spectral_power_bound : ∀ {A : Type u_1} [inst : NormedRing A] [inst_1 : NormedAlgebra ℂ A]
+  [CompleteSpace A] (a : A) {q : NNReal}, 0 < q → spectralRadius ℂ a < ↑q → ∃ C, 0 < C ∧ ∀ (n : ℕ), ‖a ^ n‖ ≤ C * ↑q ^ n
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.spectral_power_bound
+
+/--
+info: @OptimizationDynamics.spectral_radius_lt_one_of_power : ∀ {A : Type u_1} [inst : NormedRing A]
+  [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] {a : A} {n : ℕ}, 0 < n → ‖a ^ n‖ < 1 → spectralRadius ℂ a < 1
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.spectral_radius_lt_one_of_power
+
+/--
+info: @OptimizationDynamics.spectral_radius_stability : ∀ {A : Type u_1} [inst : NormedRing A] [inst_1 : NormedAlgebra ℂ A]
+  [CompleteSpace A] (a : A), spectralRadius ℂ a < 1 ↔ Filter.Tendsto (fun n ↦ a ^ n) Filter.atTop (nhds 0)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.spectral_radius_stability
+
+/--
+info: @OptimizationDynamics.spectral_radius_power_criterion : ∀ {A : Type u_1} [inst : NormedRing A]
+  [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] (a : A), spectralRadius ℂ a < 1 ↔ ∃ n, 0 < n ∧ ‖a ^ n‖ < 1
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.spectral_radius_power_criterion
+
+/--
+info: @OptimizationDynamics.linear_spectral_bound : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  [CompleteSpace E] (T : E →L[ℂ] E) {q : NNReal},
+  0 < q → spectralRadius ℂ T < ↑q → ∃ C, 0 < C ∧ ∀ (n : ℕ) (x : E), ‖(⇑T)^[n] x‖ ≤ C * ↑q ^ n * ‖x‖
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.linear_spectral_bound
+
+/--
+info: @OptimizationDynamics.linear_spectral_stability : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℂ E] [CompleteSpace E] (T : E →L[ℂ] E),
+  spectralRadius ℂ T < 1 ↔ ∃ C q, 0 < C ∧ 0 < q ∧ q < 1 ∧ ∀ (n : ℕ) (x : E), ‖(⇑T)^[n] x‖ ≤ C * ↑q ^ n * ‖x‖
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.linear_spectral_stability
+
+/--
+info: @OptimizationDynamics.linear_iteration_tendsto_zero : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℂ E] [CompleteSpace E] (T : E →L[ℂ] E),
+  spectralRadius ℂ T < 1 → ∀ (x : E), Filter.Tendsto (fun n ↦ (⇑T)^[n] x) Filter.atTop (nhds 0)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.linear_iteration_tendsto_zero
+
+/--
+info: @OptimizationDynamics.nonlinear_power_stability : ∀ {𝕜 : Type u_1} {E : Type u_2} [inst : NontriviallyNormedField 𝕜]
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {f : E → E} {T : E →L[𝕜] E} {p : E},
+  HasFDerivAt f T p →
+    f p = p →
+      ∀ {N : ℕ},
+        0 < N →
+          ‖T ^ N‖ < 1 →
+            ∃ R C q,
+              0 < R ∧
+                1 ≤ C ∧ 0 < q ∧ q < 1 ∧ ∀ (x : E), ‖x - p‖ < R → ∀ (n : ℕ), ‖f^[n] x - p‖ ≤ C * q ^ (n / N) * ‖x - p‖
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.nonlinear_power_stability
+
+/--
+info: @OptimizationDynamics.nonlinear_power_asymptotic_stability : ∀ {𝕜 : Type u_1} {E : Type u_2}
+  [inst : NontriviallyNormedField 𝕜] [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {f : E → E}
+  {T : E →L[𝕜] E} {p : E},
+  HasFDerivAt f T p →
+    f p = p →
+      ∀ {N : ℕ},
+        0 < N →
+          ‖T ^ N‖ < 1 →
+            (∃ R, 0 < R ∧ ∀ (x : E), ‖x - p‖ < R → Filter.Tendsto (fun n ↦ f^[n] x) Filter.atTop (nhds p)) ∧
+              ∀ (ε : ℝ), 0 < ε → ∃ η, 0 < η ∧ ∀ (x : E), ‖x - p‖ < η → ∀ (n : ℕ), ‖f^[n] x - p‖ < ε
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.nonlinear_power_asymptotic_stability
+
+/--
+info: @OptimizationDynamics.nonlinear_spectral_stability : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : NormedSpace ℂ H] [CompleteSpace H] {g : H → H} {L : H →L[ℂ] H} {z : H},
+  HasFDerivAt g L z →
+    g z = z →
+      spectralRadius ℂ L < 1 →
+        ∃ N,
+          0 < N ∧
+            ∃ R C q,
+              0 < R ∧
+                1 ≤ C ∧ 0 < q ∧ q < 1 ∧ ∀ (x : H), ‖x - z‖ < R → ∀ (n : ℕ), ‖g^[n] x - z‖ ≤ C * q ^ (n / N) * ‖x - z‖
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.nonlinear_spectral_stability
+
+/--
+info: @OptimizationDynamics.nonlinear_spectral_asymptotic_stability : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : NormedSpace ℂ H] [CompleteSpace H] {g : H → H} {L : H →L[ℂ] H} {z : H},
+  HasFDerivAt g L z →
+    g z = z →
+      spectralRadius ℂ L < 1 →
+        (∃ R, 0 < R ∧ ∀ (x : H), ‖x - z‖ < R → Filter.Tendsto (fun n ↦ g^[n] x) Filter.atTop (nhds z)) ∧
+          ∀ (ε : ℝ), 0 < ε → ∃ η, 0 < η ∧ ∀ (x : H), ‖x - z‖ < η → ∀ (n : ℕ), ‖g^[n] x - z‖ < ε
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.nonlinear_spectral_asymptotic_stability
+
+/--
+info: @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.euler_time_error : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H]
+  {A : OptimizationDynamics.SetValuedOperator H} (hA : A.IsMaximallyMonotone) {p v : H},
+  v ∈ A p →
+    ∀ {h T t : ℝ},
+      0 < h → t ∈ Set.Icc 0 T → ‖(hA.eulerStep h)^[⌊t / h⌋₊] p - hA.mildEvolution t p‖ ^ 2 ≤ ‖v‖ ^ 2 * (h ^ 2 + T * h)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.euler_time_error

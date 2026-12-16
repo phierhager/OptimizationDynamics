@@ -1372,3 +1372,88 @@ exists for that field, and force a selected multivalued inward path to remain ze
 The [guide](DIFFERENTIAL_INCLUSIONS.md) records the exact finite-dimensional,
 closed-space-time-graph scope and remaining merely measurable time dependence.
 Dependency and toolchain pins are unchanged.
+
+
+## Spectral-radius stability and native linear iterations
+
+The pinned mathlib and local dynamics modules were searched for a general
+spectral-radius stability bridge. Native
+`Mathlib.Analysis.Normed.Algebra.GelfandFormula` already proves strong Gelfand
+convergence of the norm roots to the complex spectral radius. Native
+`spectrum.spectralRadius_pow_le` and `spectralRadius_le_nnnorm` provide the
+converse power estimates. The new
+[linear stability module](../OptimizationDynamics/Dynamics/LinearStability.lean)
+reuses these declarations directly; no spectral radius, operator norm, function
+iteration, complexification or Gelfand proof is redefined or ported.
+
+Every strict positive upper rate has an eventual geometric power bound. A finite
+prefix constructs a positive constant valid at every index. Together with the
+native geometric limit and spectrum bounds, this proves equivalence of spectral
+radius below one, norm decay of powers, and contraction of a positive power in
+arbitrary complex Banach algebras. Native continuous-linear evaluation and
+`FunLike.coe_pow_eq_iterate` transport this to actual iterations, uniformly over
+all initial states on a complex Banach space.
+
+Regressions distinguish spectral stability from a one-step norm contraction:
+a nilpotent nonnormal map can amplify an input by any prescribed positive amount
+before its actual iterates vanish. A unit-circle scalar tests strictness, and
+complex sequence Hilbert-space halving tests infinite-dimensional applicability.
+The [guide](LINEAR_STABILITY.md) records the operator-norm scope and remaining
+real-complexification and continuous-time criteria. Dependency and toolchain
+pins are unchanged.
+
+
+## Nonlinear indirect stability from a derivative power
+
+The native calculus and dynamics APIs and existing local Lyapunov interfaces
+were searched before this extension. Native `HasFDerivAt.iterate` computes the
+derivative of every iterate at a fixed point, and the native little-o remainder
+bound supplies radial estimates from differentiability at that point alone.
+The new [linearization module](../OptimizationDynamics/Dynamics/Linearization.lean)
+reuses these facts and the proved spectral-radius positive-power criterion.
+No external source is ported or derivative, trajectory or stability predicate
+redefined.
+
+A strictly contracting derivative power gives a radial bound for the matching
+nonlinear iterate on a derived neighborhood. Native finite filter intersections
+bound all shorter prefixes on one common neighborhood. Induction derives block
+trapping and geometric decay for the actual map iteration. Natural-number
+division and the native iterate multiplication law then bound every intermediate
+step. Native geometric limits prove attraction, while the same bound constructs
+the radius for every requested stability neighborhood.
+
+The power argument needs no completeness or finite dimension and works over
+arbitrary nontrivially normed scalar fields. The spectral corollaries use complex
+Banach spaces, where the already proved Gelfand bridge constructs the positive
+block length. Polynomial regressions exercise nonnormal derivatives of arbitrarily
+large norm, distinguish the actual initial transient from the eventual local
+convergence, and exhibit another fixed point to rule out global attraction.
+A real scalar polynomial tests the power criterion without complexification.
+The [guide](LINEARIZATION.md) states the exact scope. Dependency and toolchain
+pins are unchanged.
+
+
+## Time-uniform Euler convergence and the native contraction semiflow
+
+The existing local maximal-monotone implicit-Euler engine was audited before
+this extension. It already constructs the actual nonlinear exponential-formula
+limit, proves mesh independence at a fixed elapsed time, contraction, restart
+and strong continuity on the closure of the graph domain. Its Kobayashi estimate
+against the actual limit supplies the quantitative starting point. The
+[semigroup module](../OptimizationDynamics/Dynamics/MonotoneFlow/Semigroup.lean)
+reuses these results; no additional external source or existence engine is ported.
+
+The shared time-mesh floor estimates derive an error uniform in the elapsed
+time over a bounded interval. Native uniform convergence follows for graph-domain
+points. Spatial contraction and density extend it to closure-domain points.
+Strong orbit continuity and spatial contraction also prove joint time-state
+continuity. These results bundle the original evolution in native
+`Flow NNReal (closure A.domain)`, preserving the standard topology and metric.
+The construction retains the existing Hilbert-space provenance [brezis1973].
+
+Regressions derive the actual resolvent and evolution for a half-line normal
+cone with constant drift. The explicit path reaches the constraint and stops,
+and a native semiflow time map is proved noninjective. The
+[guide](CRANDALL_LIGGETT.md) distinguishes this real Hilbert maximal-monotone
+scope from general Banach-space accretive generation. Dependency and toolchain
+pins are unchanged.

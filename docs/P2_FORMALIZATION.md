@@ -508,6 +508,27 @@ are preserved exactly, and its three pins follow all P2 pins. No P2 label change
 or distribution-dependent stochastic/PDE conclusions are inferred. The full
 integrated gates precede the merge commit; the first agent's branch is untouched.
 
+Upstream `0b3882dbf7722b67bc591c6acedb762887f55bb8`,
+`9dbff2f68ead48b8b6ecc4ea8697366b151e48d0` and
+`c028eb4b1dda41239b541ccfb80ddfa587743dfe` add native complex Banach
+spectral stability, local nonlinear stability from original derivative data, and
+time-uniform maximal-monotone Euler convergence with an actual native contraction
+semiflow. Spectral results control operator-norm powers and actual iterates,
+including large nonnormal transients and infinite-dimensional complex states.
+The nonlinear power criterion needs only differentiability at the fixed point;
+its trapping neighborhood, intermediate-iterate bounds and local asymptotic
+stability are derived. It also applies directly over real normed states.
+The constructed Hilbert monotone evolution converges uniformly on bounded
+forward time intervals from closure-domain points and is bundled in native
+`Flow NNReal`, preserving the existing topology and metric. Regressions derive
+the stopped half-line path and prove a positive-time map can merge distinct
+states. All three source modules and three regression files are preserved
+exactly, and their seventeen pins follow all P2 pins. Three P0 entries advance
+to Partial; P2 labels are unchanged. Real spectral complexification, continuous
+time indirect stability and general Banach accretive generation remain explicit
+gaps in the respective guides. The integrated branch runs all gates before the
+merge commit; the first agent's branch remains untouched.
+
 ## Existing P2 foundations, without inflated coverage
 
 - Finite discounted MFGs already construct occupancies, consistent equilibria,

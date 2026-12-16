@@ -167,6 +167,8 @@ public import OptimizationDynamics.Dynamics.Inertial
 public import OptimizationDynamics.Dynamics.Inertial.Bregman
 public import OptimizationDynamics.Dynamics.Langevin
 public import OptimizationDynamics.Dynamics.LimitSet
+public import OptimizationDynamics.Dynamics.LinearStability
+public import OptimizationDynamics.Dynamics.Linearization
 public import OptimizationDynamics.Dynamics.Lyapunov.Detectability
 public import OptimizationDynamics.Dynamics.Lyapunov.Discrete
 public import OptimizationDynamics.Dynamics.Lyapunov.Invariant
@@ -201,6 +203,7 @@ public import OptimizationDynamics.Dynamics.MobiusPricing.SupError
 public import OptimizationDynamics.Dynamics.MonotoneFlow
 public import OptimizationDynamics.Dynamics.MonotoneFlow.ImplicitEuler
 public import OptimizationDynamics.Dynamics.MonotoneFlow.Integral
+public import OptimizationDynamics.Dynamics.MonotoneFlow.Semigroup
 public import OptimizationDynamics.Dynamics.Newton
 public import OptimizationDynamics.Dynamics.OnlineLearning.Entropy
 public import OptimizationDynamics.Dynamics.OnlineLearning.FTRL

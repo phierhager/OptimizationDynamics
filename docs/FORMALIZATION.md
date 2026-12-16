@@ -257,6 +257,14 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 
 ## Stability and convergence of iterates
 
+- [Nonlinear linearization](LINEARIZATION.md) derives a local basin, geometric
+  bounds on all actual iterates and Lyapunov neighborhood stability from the
+  derivative at a fixed point. A contracting positive derivative power suffices;
+  complex Banach spectral-radius data derive that power.
+- [Spectral-radius stability](LINEAR_STABILITY.md) characterizes norm decay of powers
+  and uniform geometric bounds for actual linear iterations on arbitrary complex
+  Banach spaces. Native Gelfand convergence supplies every positive rate strictly
+  above the spectral radius, including operators with large initial transients.
 - Summable additive errors preserve weak convergence for averaged fixed-point iteration.
   The Douglas–Rachford and Davis–Yin auxiliary iterates and both resolvent shadows converge
   weakly under this error model. In Davis–Yin the forward evaluation converges in norm.
@@ -273,6 +281,9 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
   integral inequality characterizes the trajectory for each initial point in the
   closure of the domain. From a domain point, trajectories are locally absolutely
   continuous and satisfy the inclusion almost everywhere on arbitrary real Hilbert spaces.
+  [Time-uniform convergence and native semiflow](CRANDALL_LIGGETT.md) give a derived
+  Euler error on each bounded time interval and joint time-state continuity.
+  The actual native semiflow can merge distinct states at a positive time.
   [Exponential formula](../OptimizationDynamics/Dynamics/MonotoneFlow/ImplicitEuler.lean) ·
   [Integral and strong solutions](../OptimizationDynamics/Dynamics/MonotoneFlow/Integral.lean)
 - In compatible anchored metric spaces, the discrete EVI gives unique proximal steps for

@@ -1826,8 +1826,36 @@ conditional original row-variance identity and exact Poisson telescoping. Native
 `tendstoInMeasure_of_tendsto_ae` and Slutsky transfer the limit after the bounded
 endpoint correction vanishes. These native APIs were read before use.
 
-The current proof requires a common conditional second moment; it is not a
-claimed general Lindeberg martingale CLT. The periodic five-state regression has
+This original proof retains its common conditional second moment hypothesis;
+the varying-variance extension below supplies the stronger bounded result. The periodic five-state regression has
 original row laws with different fourth moments and the same variance. It tests
 the actual sampled Gaussian limit from raw graph data and every initial law.
 No external probability implementation, toolchain change or new axiom is added.
+
+## Actual averaged predictable variance and finite irreducible Gaussian limits
+
+The [varying-variance martingale CLT](../OptimizationDynamics/Probability/MartingaleVarianceCentralLimit.lean)
+reuses the existing native conditional-square sum as its predictable variance.
+Native conditional nonnegativity and `condExp_le_nonneg_const` derive its
+original increment and horizon bounds. The native real exponential remainder
+controls compensation, while native complex bilinear conditional pull-out and
+the tower identity accumulate the actual compensated characteristic error.
+No alternate variance object, series implementation or assumed approximation
+is introduced.
+
+The pinned `TendstoInMeasure.exists_seq_tendsto_ae`,
+`Filter.tendsto_of_subseq_tendsto` and
+`tendsto_integral_of_dominated_convergence` statements were read before use.
+They replace the random variance compensation under bounded oscillating phases,
+without a new convergence-in-measure or uniform-integrability engine. Native
+Gaussian characteristic functions and Levy convergence identify the limit.
+
+The [finite sampled extension](../OptimizationDynamics/Convergence/MarkovChain/VarianceCentralLimit.lean)
+reuses the previously constructed invariant law and original centered Poisson
+bias, actual conditional row variances, and the raw irreducible sampled strong
+law. Applying that law to the native row variances derives the martingale
+variance criterion for every observable and initial probability. Native Slutsky
+handles the original bounded endpoint correction. Unequal row variances give
+the computed Gaussian variance `10/27`; a periodic toggle gives variance zero.
+All previous pinned contracts, the toolchain and dependency revisions remain.
+General Lindeberg and unbounded-increment martingale forms remain further scope.

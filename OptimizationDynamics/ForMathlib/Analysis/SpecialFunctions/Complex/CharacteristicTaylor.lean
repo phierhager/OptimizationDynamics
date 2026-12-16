@@ -31,3 +31,28 @@ theorem norm_exp_mul_I_sub_quadratic_le {x : ℝ} (hx : |x| ≤ 1) :
   nlinarith [show 0 ≤ |x| ^ 3 by positivity]
 
 end Complex
+
+namespace Real
+
+/-- The native quadratic exponential remainder controls the error when the
+quadratic characteristic factor is compensated by its inverse exponential. -/
+theorem abs_exp_mul_one_sub_sub_one_le {q : ℝ} (hq : 0 ≤ q) (hq1 : q ≤ 1) :
+    |exp q * (1 - q) - 1| ≤ 2 * q ^ 2 := by
+  have hr := abs_exp_sub_one_sub_id_le (show |q| ≤ 1 by simpa only [abs_of_nonneg hq])
+  have hs : |1 - q| ≤ 1 := by
+    rw [abs_of_nonneg (sub_nonneg.mpr hq1)]
+    exact sub_le_self _ hq
+  calc
+    _ = |(exp q - 1 - q) * (1 - q) - q ^ 2| := by congr 1; ring
+    _ ≤ |exp q - 1 - q| * |1 - q| + q ^ 2 := by
+      calc
+        _ ≤ |(exp q - 1 - q) * (1 - q)| + |q ^ 2| := abs_sub _ _
+        _ = _ := by
+          congr 1
+          · exact abs_mul _ _
+          · exact abs_of_nonneg (sq_nonneg q)
+    _ ≤ q ^ 2 * 1 + q ^ 2 := add_le_add
+      (mul_le_mul hr hs (abs_nonneg _) (sq_nonneg _)) le_rfl
+    _ = _ := by ring
+
+end Real

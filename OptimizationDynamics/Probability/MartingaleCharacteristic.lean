@@ -39,16 +39,16 @@ namespace OptimizationDynamics
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
   {m : MeasurableSpace Ω} {X : Ω → ℝ}
 
-/-- Conditional centering, an original conditional second moment and an
-original absolute bound derive a cubic conditional characteristic error. -/
-theorem condExp_characteristic_quadratic_error (hm : m ≤ mΩ)
+/-- Original conditional centering and boundedness control the characteristic
+error around the actual native conditional second moment. -/
+theorem condExp_characteristic_quadratic_error_actual (hm : m ≤ mΩ)
     (hX : StronglyMeasurable[mΩ] X)
-    (C v : ℝ≥0) (hC : ∀ᵐ ω ∂μ, ‖X ω‖ ≤ C)
-    (hc : μ[X | m] =ᵐ[μ] 0) (hv : μ[fun ω ↦ (X ω) ^ 2 | m] =ᵐ[μ] fun _ ↦ (v : ℝ))
+    (C : ℝ≥0) (hC : ∀ᵐ ω ∂μ, ‖X ω‖ ≤ C) (hc : μ[X | m] =ᵐ[μ] 0)
     {u : ℝ} (hu : |u| * (C : ℝ) ≤ 1) :
     ∀ᵐ ω ∂μ,
       ‖μ[fun ω ↦ Complex.exp (((u * X ω : ℝ) : ℂ) * Complex.I) | m] ω -
-        (1 - (v : ℂ) * (u : ℂ) ^ 2 / 2)‖ ≤ (|u| * (C : ℝ)) ^ 3 := by
+        (1 - (μ[fun ω ↦ (X ω) ^ 2 | m] ω : ℂ) * (u : ℂ) ^ 2 / 2)‖ ≤
+          (|u| * (C : ℝ)) ^ 3 := by
   have hXmem : MemLp X 2 μ := .of_bound hX.aestronglyMeasurable C hC
   have hXi := hXmem.integrable (by norm_num)
   have hX2i := hXmem.integrable_sq
@@ -56,7 +56,8 @@ theorem condExp_characteristic_quadratic_error (hm : m ≤ mΩ)
   let W : Ω → ℂ := fun ω ↦ ((X ω) ^ 2 : ℝ)
   let c : ℂ := (u : ℂ) * Complex.I
   let a : ℂ := (u : ℂ) ^ 2 / 2
-  let A : ℂ := 1 - (v : ℂ) * (u : ℂ) ^ 2 / 2
+  let A (ω : Ω) : ℂ :=
+    1 - (μ[fun ω ↦ (X ω) ^ 2 | m] ω : ℂ) * (u : ℂ) ^ 2 / 2
   let P : Ω → ℂ := (fun _ ↦ 1) + c • Z - a • W
   let E : Ω → ℂ := fun ω ↦ Complex.exp (((u * X ω : ℝ) : ℂ) * Complex.I)
   have hZi : Integrable Z μ := Complex.ofRealCLM.integrable_comp hXi
@@ -82,17 +83,17 @@ theorem condExp_characteristic_quadratic_error (hm : m ≤ mΩ)
         ring
       _ ≤ |u * X ω| ^ 3 := Complex.norm_exp_mul_I_sub_quadratic_le (hux.trans hu)
       _ ≤ _ := pow_le_pow_left₀ (abs_nonneg _) hux 3
-  have hcondP : μ[P | m] =ᵐ[μ] fun _ ↦ A := by
+  have hcondP : μ[P | m] =ᵐ[μ] A := by
     have hsub := condExp_sub ((integrable_const (1 : ℂ)).add (hZi.smul c)) (hWi.smul a) m
     have hadd := condExp_add (integrable_const (1 : ℂ)) (hZi.smul c) m
     have hsz := condExp_smul c Z m (μ := μ)
     have hsw := condExp_smul a W m (μ := μ)
     have hz := condExp_ofReal hXi (m := m)
     have hw := condExp_ofReal hX2i (m := m)
-    filter_upwards [hsub, hadd, hsz, hsw, hz, hw, hc, hv] with ω hs ha hz' hw' hz hw h0 h2
+    filter_upwards [hsub, hadd, hsz, hsw, hz, hw, hc] with ω hs ha hz' hw' hz hw h0
     change μ[P | m] ω = μ[(fun _ ↦ (1 : ℂ)) + c • Z | m] ω - μ[a • W | m] ω at hs
     rw [hs, ha, Pi.add_apply, condExp_const hm, hz', hw', Pi.smul_apply,
-      Pi.smul_apply, hz, hw, h0, h2]
+      Pi.smul_apply, hz, hw, h0]
     dsimp [A, c, a]
     ring
   have hn := ae_bdd_norm_condExp_of_ae_bdd_norm (m := m) hrem
@@ -101,6 +102,20 @@ theorem condExp_characteristic_quadratic_error (hm : m ≤ mΩ)
   change ‖μ[E - P | m] ω‖ ≤ (|u| * (C : ℝ)) ^ 3 at hω
   rw [hs, Pi.sub_apply, hp] at hω
   exact hω
+
+/-- Conditional centering, an original conditional second moment and an
+original absolute bound derive a cubic conditional characteristic error. -/
+theorem condExp_characteristic_quadratic_error (hm : m ≤ mΩ)
+    (hX : StronglyMeasurable[mΩ] X)
+    (C v : ℝ≥0) (hC : ∀ᵐ ω ∂μ, ‖X ω‖ ≤ C)
+    (hc : μ[X | m] =ᵐ[μ] 0) (hv : μ[fun ω ↦ (X ω) ^ 2 | m] =ᵐ[μ] fun _ ↦ (v : ℝ))
+    {u : ℝ} (hu : |u| * (C : ℝ) ≤ 1) :
+    ∀ᵐ ω ∂μ,
+      ‖μ[fun ω ↦ Complex.exp (((u * X ω : ℝ) : ℂ) * Complex.I) | m] ω -
+        (1 - (v : ℂ) * (u : ℂ) ^ 2 / 2)‖ ≤ (|u| * (C : ℝ)) ^ 3 := by
+  filter_upwards [condExp_characteristic_quadratic_error_actual hm hX C hC hc hu, hv]
+    with ω hω hvω
+  simpa only [hvω] using hω
 
 /-- Original bounded, centered martingale differences with a common conditional
 second moment have a finite-horizon quadratic characteristic approximation.

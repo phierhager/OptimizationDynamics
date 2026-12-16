@@ -4,13 +4,14 @@ SPDX-License-Identifier: Apache-2.0
 -/
 
 import OptimizationDynamics.Convergence.MarkovChain.IrreducibleConcentration
+import OptimizationDynamics.Convergence.MarkovChain.VarianceCentralLimit
 import Mathlib.Tactic.NormNum
 
 /-! # Original graph data construct biases and state-dependent confidence budgets -/
 
 noncomputable section
 
-open MeasureTheory ProbabilityTheory Finset OptimizationDynamics
+open MeasureTheory ProbabilityTheory Finset Filter Topology OptimizationDynamics
   OptimizationDynamics.FiniteProbability
 open scoped NNReal
 
@@ -67,6 +68,29 @@ private lemma native_variance {b : Bool → ℝ}
     variance b (toKernel hK s) = q s := by
   rw [variance_toKernel hK b s]
   cases s <;> norm_num [expectation, K, q, Fintype.sum_bool, hb.1, hb.2]
+
+-- The original native row variances differ. The actual Gaussian variance is
+-- their invariant average 10/27, derived from raw graph data and the constructed
+-- original bias, rather than supplied as a variance convergence certificate.
+example (μ : ProbabilityMeasure Bool) :
+    TendstoInDistribution
+      (fun (n : ℕ) (ω : ℕ → Bool) ↦ (Real.sqrt (n : ℝ))⁻¹ *
+        ((∑ k ∈ range n, g (ω k)) - (n : ℝ) * (1 / 3)))
+      atTop (id : ℝ → ℝ) (fun _ ↦ markovTrajectoryMeasure (toKernel hK) (μ : Measure Bool))
+      (gaussianReal 0 (10 / 27)) := by
+  obtain ⟨π, hπ, _hunique, hsolve⟩ := markovChain_irreducible_gaussian_limit hK hI
+  obtain ⟨b, hc, hP, hlimit⟩ := hsolve g
+  have hb := bias_values hπ hc hP
+  have hv : expectation π (fun s ↦ variance b (toKernel hK s)) = 10 / 27 := by
+    simp only [native_variance hb]
+    norm_num [expectation, q, Fintype.sum_bool, (pi_values hπ).1, (pi_values hπ).2]
+  have hvn : (expectation π (fun s ↦ variance b (toKernel hK s))).toNNReal =
+      (10 / 27 : ℝ≥0) := by
+    rw [hv]
+    apply NNReal.coe_injective
+    rw [Real.coe_toNNReal _ (by norm_num)]
+    norm_num
+  simpa only [mean_g hπ, hvn] using hlimit μ
 
 private lemma variance_max {b : Bool → ℝ}
     (hb : b false = -4 / 9 ∧ b true = 8 / 9) :
@@ -135,6 +159,30 @@ private lemma toggle_irreducible : Matrix.IsIrreducible toggle := by
   · exact ⟨1, by norm_num, by norm_num [toggle]⟩
   · exact ⟨1, by norm_num, by norm_num [toggle]⟩
   · exact ⟨2, by norm_num, by norm_num [pow_two, Matrix.mul_apply, toggle, Fintype.sum_bool]⟩
+
+-- The same raw irreducible theorem includes periodic chains and a zero
+-- asymptotic variance; deterministic row variances vanish for any constructed bias.
+example (μ : ProbabilityMeasure Bool) :
+    TendstoInDistribution
+      (fun (n : ℕ) (ω : ℕ → Bool) ↦ (Real.sqrt (n : ℝ))⁻¹ *
+        ((∑ k ∈ range n, g (ω k)) - (n : ℝ) * (1 / 2)))
+      atTop (id : ℝ → ℝ)
+      (fun _ ↦ markovTrajectoryMeasure (toKernel hToggle) (μ : Measure Bool))
+      (gaussianReal 0 0) := by
+  obtain ⟨π, hπ, _hunique, hsolve⟩ :=
+    markovChain_irreducible_gaussian_limit hToggle toggle_irreducible
+  obtain ⟨b, _hc, _hP, hlimit⟩ := hsolve g
+  have hsum := hπ.1.2
+  have hfix := congrFun hπ.2 true
+  norm_num [mix, toggle, Fintype.sum_bool] at hsum hfix
+  have htrue : π true = 1 / 2 := by linarith
+  have hmean : expectation π g = 1 / 2 := by simp [expectation, g, htrue]
+  have hv (s : Bool) : variance b (toKernel hToggle s) = 0 := by
+    rw [variance_toKernel hToggle b s]
+    cases s <;> simp [expectation, toggle]
+  have hvmean : expectation π (fun s ↦ variance b (toKernel hToggle s)) = 0 := by
+    simp only [hv, expectation, mul_zero, sum_const_zero]
+  simpa only [hmean, hvmean, Real.toNNReal_zero] using hlimit μ
 
 -- Periodicity is allowed. The constructed centered bias has norm 1/4, but all
 -- native original row variances are zero because the original rows are deterministic.

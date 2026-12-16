@@ -7,7 +7,7 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 260 classified results.
+Summary: 262 classified results.
 
 ## Overview
 
@@ -122,6 +122,7 @@ Summary: 260 classified results.
 - **markovTransition**, highProbability, constructed irreducible Bernstein tails with native row variances: `OptimizationDynamics.FiniteProbability.markovChain_irreducible_bernstein` (folklore)
 - **markovTransition**, inDistribution, constructed Gaussian limit for constant original row variance: `OptimizationDynamics.FiniteProbability.markovChain_irreducible_central_limit` (folklore)
 - **markovTransition**, highProbability, constructed irreducible all-time native variance-budget tail: `OptimizationDynamics.FiniteProbability.markovChain_irreducible_freedman` (folklore)
+- **markovTransition**, inDistribution, Gaussian limit for every finite irreducible observable: `OptimizationDynamics.FiniteProbability.markovChain_irreducible_gaussian_limit` (folklore)
 - **markovTransition**, totalVariation, constructed geometric mixing from irreducibility and holding: `OptimizationDynamics.FiniteProbability.markovChain_irreducible_holding_mixing` (folklore)
 - **markovTransition**, highProbability, irreducible empirical tails with constructed bias constant: `OptimizationDynamics.FiniteProbability.markovChain_irreducible_sampled_concentration` (folklore)
 - **markovTransition**, almostSure, actual empirical averages for every finite irreducible chain: `OptimizationDynamics.FiniteProbability.markovChain_irreducible_sampled_strong_law` ([norris1997], Section 1.10, ergodic theorem)
@@ -143,6 +144,7 @@ Summary: 260 classified results.
 - **markovTransition**, lastIterate, weak convergence of actual stationary controlled marginals: `OptimizationDynamics.ControlledMarkovProcess.stationary_trajectory_weak_convergence` (folklore)
 - **markovTransition**, highProbability, variance-sensitive Bernstein sampled-average tail: `OptimizationDynamics.markovChain_poisson_bernstein` (folklore)
 - **markovTransition**, inDistribution, Gaussian limit under square-root normalization: `OptimizationDynamics.markovChain_poisson_central_limit` (folklore)
+- **markovTransition**, inDistribution, Gaussian limit from actual averaged row variance: `OptimizationDynamics.markovChain_poisson_central_limit_of_variance_average` (folklore)
 - **markovTransition**, highProbability, two-sided exponential sampled-average tail with endpoint correction: `OptimizationDynamics.markovChain_poisson_concentration` (folklore)
 - **markovTransition**, highProbability, time-uniform empirical tail with actual row-variance budget: `OptimizationDynamics.markovChain_poisson_freedman` (folklore)
 - **markovTransition**, highProbability, all-time self-normalized empirical confidence: `OptimizationDynamics.markovChain_poisson_self_normalized` (folklore)

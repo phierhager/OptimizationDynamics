@@ -6,6 +6,8 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Operator.Resolvent
+import OptimizationDynamics.Operator.Minty
+import OptimizationDynamics.Meta.Provenance
 import Mathlib.Topology.MetricSpace.Contracting
 import OptimizationDynamics.ForMathlib.Analysis.InnerProductSpace.WeakConvergence
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
@@ -16,7 +18,9 @@ import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.WeakSpace
 
 A short resolvent step for a sum with a globally Lipschitz monotone field can be
 solved by a contraction. This gives the maximality and graph closedness used by
-forward–backward–forward splitting.
+forward–backward–forward splitting. Starting from maximality of the base graph, Minty's theorem
+constructs its resolvent; choosing the reciprocal of one plus the Lipschitz bound supplies
+the required short step automatically.
 -/
 
 public section
@@ -61,6 +65,24 @@ theorem isMaximallyMonotone_add_ofFunction (hA : A.IsMonotone) (hJ : A.IsResolve
   refine (mem_resolvent_iff hγ.ne').mpr ⟨_, ha, F p, rfl, ?_⟩
   rw [show z - γ • F p - p = (z - p) - γ • F p by abel,
     smul_sub, smul_smul, inv_mul_cancel₀ hγ.ne', one_smul, sub_add_cancel]
+
+/-- A maximal monotone graph remains maximal monotone after adding an everywhere-defined
+globally Lipschitz monotone field. This is the Lipschitz perturbation case of the sum theory in
+[bauschke2017]. Minty's theorem constructs the total resolvent and a short enough parameter,
+so neither a supplied resolvent nor a step-size certificate is required. -/
+@[main_result, cite bauschke2017 (relation := specializes)]
+theorem IsMaximallyMonotone.add_of_lipschitz (hA : A.IsMaximallyMonotone)
+    (hF : (ofFunction F).IsMonotone) (hL : LipschitzWith L F) :
+    (A.add (ofFunction F)).IsMaximallyMonotone := by
+  let γ : ℝ := ((L : ℝ) + 1)⁻¹
+  have hpos : 0 < (L : ℝ) + 1 := by positivity
+  have hγ : 0 < γ := inv_pos.mpr hpos
+  have hstep : γ * (L : ℝ) < 1 := by
+    dsimp [γ]
+    rw [inv_mul_eq_div, div_lt_one hpos]
+    linarith
+  exact isMaximallyMonotone_add_ofFunction hA.isMonotone
+    (hA.isResolvent_resolventMap hγ) hF hL hγ hstep
 
 /-- The graph of a maximal monotone operator is sequentially closed for a weakly
 converging first component and a strongly vanishing second component. -/

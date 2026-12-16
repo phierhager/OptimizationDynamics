@@ -78,6 +78,30 @@ theorem descentLemma_fderiv
   rw [show x + (y - x) = y by abel] at h
   linarith
 
+/-- The shared derivative descent lemma along an arbitrary feasible convex combination,
+with the squared length of the actual endpoint direction. -/
+theorem descentLemma_fderiv_convexCombination
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ}
+    {F : E → StrongDual ℝ E} {s : Set E} {x y : E}
+    (hs : Convex ℝ s) (hx : x ∈ s) (hy : y ∈ s)
+    (hF : ∀ x ∈ s, HasFDerivAt f (F x) x) (hL : LipschitzOnWith L F s)
+    {η : ℝ} (hη : η ∈ Icc (0 : ℝ) 1) :
+    f ((1 - η) • x + η • y) ≤ f x - η * F x (x - y) +
+      ((L : ℝ) * ‖x - y‖ ^ 2) / 2 * η ^ 2 := by
+  let z := (1 - η) • x + η • y
+  have hz : z ∈ s := hs hx hy (sub_nonneg.mpr hη.2) hη.1 (sub_add_cancel 1 η)
+  have hq := descentLemma_fderiv hs hx hz hF hL
+  have hz_sub : z - x = η • (y - x) := by dsimp [z]; module
+  have hnorm : ‖z - x‖ ^ 2 = η ^ 2 * ‖x - y‖ ^ 2 := by
+    rw [hz_sub, norm_smul, Real.norm_of_nonneg hη.1, mul_pow, norm_sub_rev]
+  have hlin : F x (z - x) = -η * F x (x - y) := by
+    rw [hz_sub, map_smul, smul_eq_mul, map_sub, map_sub]
+    ring
+  change f z ≤ _ at hq ⊢
+  rw [hlin, hnorm] at hq
+  convert hq using 1
+  ring
+
 /-- The descent lemma of [bauschke2017], in terms of gradient vectors in a
 real inner product space. -/
 @[main_result, cite bauschke2017 "Descent lemma for Lipschitz gradients" (relation := exact)]

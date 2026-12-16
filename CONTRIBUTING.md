@@ -43,3 +43,18 @@ as described in the [design notes](DESIGN.md).
 Philip Hierhager conceived and designed Optimization Dynamics and maintains the library. AI coding
 agents, principally OpenAI Codex and Anthropic Claude, generated much of the Lean implementation
 under his direction and review. Martin Bichler funded access to the development tools.
+
+## Independently citable results
+
+Follow the [result registry workflow](docs/RESULT_REGISTRY.md) for permanent theorem IDs, complete
+statements and hypotheses, authorship roles and verified ORCIDs, literature comparison and review.
+Run `python scripts/result_registry.py sync` after committing theorem sources, and include the
+assigned IDs in the PR. A paper is not required. `@[original]` is a discovery marker; it does not
+approve mathematical novelty, attribution or DOI publication. Preserve old IDs and proof revisions
+when renaming declarations or refactoring the library.
+
+Machine verification, citation eligibility and novelty confidence are separate. No personal
+novelty certification or self-approval of a GitHub PR is required. Real Zenodo publication needs
+one explicit approval of the actual reserved DOI, archive and attribution, followed by verification
+of deposited bytes. Automated assessments, human opinions and independent review are disclosed
+separately. See the registry guide for the exact workflow.

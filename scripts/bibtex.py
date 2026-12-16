@@ -5,7 +5,7 @@ so that every entry carries what a reader needs to find the source:
 
 * the file consists of entries only (no ``@comment``/``@string``/``%`` lines);
 * entries are sorted by key, keys have the form ``<firstauthor><year>[<suffix>]`` in lowercase
-  (e.g. ``korpelevich1976``, ``diakonikolas2021a``);
+  (e.g. ``korpelevich1976``, ``diakonikolas2021a``, ``diakonikolas2021aa``);
 * entry types are capitalized (``@Article``), field names lowercase, values in braces, fields in
   a fixed order (see ``FIELD_ORDER``), whitespace inside values collapsed to single spaces;
 * every entry has the fields required for its type and at least one of ``doi``, ``eprint`` or
@@ -19,8 +19,11 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-KEY_RE = re.compile(r"^[a-z][a-z0-9]*\d{4}[a-z]?$")
-"""Canonical citation keys: lowercase first-author name, year, optional disambiguating letter."""
+KEY_PATTERN = r"[a-z][a-z0-9]*\d{4}[a-z]*"
+"""Lowercase first-author name, year, and optional disambiguating letters, including aa, ab, etc."""
+
+KEY_RE = re.compile(rf"^{KEY_PATTERN}$")
+"""Canonical citation keys matched as complete strings."""
 
 ENTRY_TYPES: dict[str, str] = {
     "article": "Article",
@@ -252,7 +255,7 @@ def validate(entries: list[Entry]) -> list[str]:
         seen.add(e.key)
         if not KEY_RE.match(e.key):
             errors.append(
-                f"key {e.key}: keys must be <firstauthor><year>[<letter>] in lowercase, "
+                f"key {e.key}: keys must be <firstauthor><year>[<letters>] in lowercase, "
                 "e.g. korpelevich1976"
             )
         for alternatives in REQUIRED_FIELDS[e.type]:

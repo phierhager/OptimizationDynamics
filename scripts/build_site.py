@@ -32,12 +32,17 @@ from check_citations import (
 from check_imports import CORE, scan_imports
 from lean_headers import LEAN_HEADER
 from public_snapshot import RECEIPT, digest, verify_receipt
+from result_publication import render_catalogue
+from result_registry import load as load_registry
+from result_registry import validate as validate_registry
+from result_registry import verify_remote_reviews
 
 ROOT = Path(__file__).resolve().parent.parent
 NAV = (
     ("index.html", "Overview"),
     ("mathematics.html", "Mathematics"),
     ("results.html", "Results"),
+    ("registry/index.html", "Theorem registry"),
     ("sources.html", "Papers & sources"),
     ("documentation.html", "Documentation"),
     ("citation.html", "Citation"),
@@ -334,7 +339,11 @@ def render_results(
                 parts = " · ".join(part for part in (locator, escape(record.relation)) if part)
                 details.append(f"<p>Literature: {reference}{' · ' + parts if parts else ''}</p>")
             else:
-                description = "Original result" if record.kind == "original" else "Standard result"
+                description = (
+                    "Tagged original; see the theorem registry for novelty assessment"
+                    if record.kind == "original"
+                    else "Standard result"
+                )
                 details.append(f"<p>{description}</p>")
         if keys := papers.get(name):
             links = []
@@ -603,6 +612,7 @@ def build(root: Path, output: Path, *, preview: bool) -> None:
             {escape(project["license"])}.</p>
             {doi_html}
             <p>{href("CITATION.cff", "Software citation file")} ·
+            {href("registry/index.html", "Independent theorem citations")} ·
             {href("sources.html", "Mathematical sources")}</p>""",
         ),
         "people.html": ("People", people_page),
@@ -659,6 +669,23 @@ def build(root: Path, output: Path, *, preview: bool) -> None:
     with tempfile.TemporaryDirectory(prefix="lig-site-", dir=output.parent) as temp:
         staged = Path(temp) / "site"
         staged.mkdir()
+        catalogue, reviews, policy, publications = (
+            load_registry(root, name) for name in ("catalogue", "reviews", "policy", "publications")
+        )
+        validate_registry(root, catalogue, reviews, policy, publications)
+        verification = (
+            [] if preview else verify_remote_reviews(root, catalogue, reviews, publications)
+        )
+        (staged / "registry").mkdir()
+        render_catalogue(
+            root,
+            staged / "registry",
+            catalogue,
+            reviews,
+            policy,
+            publications=publications,
+            verification=verification,
+        )
         results = records.keys() | papers.keys() | {tag.decl for tag in export.classifications}
         copy_api(api_dir, staged, modules, results, preview=preview)
         for name in ("style.css", "results.js"):
@@ -667,7 +694,10 @@ def build(root: Path, output: Path, *, preview: bool) -> None:
         for path, (title, body) in values.items():
             content = page(project["title"], project["description"], path, title, body)
             (staged / path).write_text(content, encoding="utf-8")
-        verify_project_links(staged, set(values))
+        registry_pages = {
+            path.relative_to(staged).as_posix() for path in (staged / "registry").rglob("*.html")
+        }
+        verify_project_links(staged, set(values) | registry_pages)
         staged.rename(output)
     print(f"Built {len(values)} project pages and the API reference at {output}.")
 

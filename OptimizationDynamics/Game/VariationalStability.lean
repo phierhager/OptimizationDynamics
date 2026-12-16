@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Game.Equilibrium
-public import OptimizationDynamics.Geometry.Bregman
+public import OptimizationDynamics.VI.StrongMonotone -- shake: keep (legacy uniqueness API)
 import OptimizationDynamics.Meta.Provenance
 
 /-!
@@ -90,24 +90,6 @@ inequality. -/
 theorem IsStrictMintySolution.isVISolution (h : IsStrictMintySolution F s z) (hs : Convex ℝ s)
     (hF : IsHemicontinuousOn F s) : IsVISolution F s z :=
   h.isMintySolution.isVISolution hs hF
-
-/-- **Uniqueness of solutions for strongly monotone operators.** If `F` is `μ`-strongly monotone
-on `s` with `μ > 0`, the variational inequality has at most one solution. -/
-@[main_result, folklore]
-theorem VI.IsVISolution.eq_of_isStronglyMonotoneOn (hμ : 0 < μ) (hF : IsStronglyMonotoneOn μ F s)
-    (hx : IsVISolution F s x) (hz : IsVISolution F s z) : x = z := by
-  have h1 := hx.2 hz.1
-  have h2 := hz.2 hx.1
-  have hm := hF hx.1 hz.1
-  rw [← neg_sub, map_neg] at h1
-  simp only [sub_apply] at hm
-  have hle : μ * ‖x - z‖ ^ 2 ≤ 0 := by linarith
-  have : ‖x - z‖ ^ 2 ≤ 0 := by
-    by_contra hpos
-    push Not at hpos
-    linarith [mul_pos hμ hpos]
-  exact sub_eq_zero.mp (norm_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp
-    (le_antisymm this (sq_nonneg _))))
 
 /-- A `μ`-strongly monotone operator, `μ > 0`, with a solution of the variational inequality has a
 strict Minty solution there (compare [rosen1965] and [mertikopoulos2018], Corollary 2.4, for

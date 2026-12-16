@@ -13,7 +13,8 @@ open Lean OptimizationDynamics.Taxonomy
 
 run_cmd do
   let stable : List (String × List String × List (String × String)) := [
-    ("problem", ["general", "monotone", "stronglyMonotone", "cocoercive", "cohypomonotone",
+    ("problem", ["general", "discountedMDP", "discountedStochasticGame", "finiteMarkovChain",
+      "monotone", "stronglyMonotone", "cocoercive", "cohypomonotone",
       "minty", "weakMinty", "strongMinty", "linear", "convexConcave", "bilinear", "regularized",
       "potential", "harmonic", "finiteNormalForm", "bayesian", "budgetedAuction", "oligopoly",
       "convexOptimization", "smoothOptimization", "polyakLojasiewicz", "kurdykaLojasiewicz"],
@@ -22,8 +23,11 @@ run_cmd do
       "gradientDescentAscent", "mirrorDescent", "followTheRegularizedLeader",
       "multiplicativeWeights", "mirrorProx", "extragradient", "extragradientPlus",
       "optimisticGradient", "optimisticMirrorDescent", "popov", "proximalPoint", "proximalGradient",
-      "acceleratedProximalGradient", "projectedGradient",
-      "fista", "picard", "krasnoselskiiMann", "forwardBackward", "forwardBackwardForward",
+      "proximalAlternating", "blockCoordinate", "frankWolfe", "acceleratedProximalGradient",
+      "projectedGradient",
+      "fista", "picard", "valueIteration", "qValueIteration", "policyEvaluation", "policyIteration",
+      "markovTransition",
+      "krasnoselskiiMann", "forwardBackward", "forwardBackwardForward",
       "douglasRachford", "davisYin", "chambollePock", "robbinsMonro", "halpern", "fictitiousPlay",
       "bestResponse", "betterResponse", "bandit", "smoothBestResponse", "mirrorFlow",
       "gradientFlow", "acceleratedGradientFlow", "acceleratedGradient", "gradientDescent",
@@ -31,7 +35,7 @@ run_cmd do
       "consensus"], algorithmClasses),
     ("mode", ["ergodic", "lastIterate", "flowTracking", "bestIterate", "subsequential",
       "almostSure", "inExpectation", "highProbability", "timeUniform", "regret", "lowerBound",
-      "nonConvergence"], modes)
+      "nonConvergence", "totalVariation"], modes)
   ]
   for (dimension, keys, vocabulary) in stable do
     for key in keys do

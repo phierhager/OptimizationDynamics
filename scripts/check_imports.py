@@ -36,7 +36,17 @@ TOPIC_IMPORTS = frozenset(
 )
 OPT_IN_AREAS = frozenset({"Convergence", "Game", "PDE"})
 FOUNDATION_AREAS = frozenset(
-    {"ForMathlib", "Geometry", "Operator", "Oracle", "Probability", "Prox", "Sequences", "VI"}
+    {
+        "DecisionProcess",
+        "ForMathlib",
+        "Geometry",
+        "Operator",
+        "Oracle",
+        "Probability",
+        "Prox",
+        "Sequences",
+        "VI",
+    }
 )
 ANALYSIS_AREAS = frozenset({"Convergence", "LowerBound"})
 MOBIUS = f"{CORE}.Game.MobiusPricing"

@@ -20,6 +20,23 @@ def test_roundtrip_canonical() -> None:
     assert validate(entries) == []
 
 
+def test_many_same_year_sources_keep_canonical_keys() -> None:
+    entries = parse(
+        "\n".join(
+            GOOD.replace("korpelevich1976", key)
+            for key in ("korpelevich1976z", "korpelevich1976aa", "korpelevich1976ab")
+        )
+    )
+    assert validate(entries) == []
+    assert parse(format_bib(entries)) == sorted(entries, key=lambda e: e.key)
+
+
+@pytest.mark.parametrize("key", ["Korpelevich1976aa", "korpelevich76aa", "korpelevich1976aa2"])
+def test_disambiguating_letters_do_not_allow_malformed_keys(key: str) -> None:
+    entries = parse(GOOD.replace("korpelevich1976", key))
+    assert any("keys must be" in error for error in validate(entries))
+
+
 def test_link_matches_the_preprint_version_named_in_a_theorem_locator() -> None:
     entry = Entry("article", "juditsky2011", {"doi": "10.1287/10-ssy011", "eprint": "0809.0815v3"})
     assert entry.link() == "https://doi.org/10.1287/10-ssy011"

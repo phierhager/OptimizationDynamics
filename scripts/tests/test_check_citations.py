@@ -7,6 +7,7 @@ from check_citations import (
     Export,
     LiteratureNames,
     Record,
+    keys_mentioned_in_sources,
     parse_export,
     render_citations_md,
     render_literature_names_md,
@@ -45,6 +46,12 @@ def export(records: list[Record] = REC, cls: list[Classification] = CLS) -> Expo
 def lean_dir_mentioning(tmp_path: Path, text: str) -> list[Path]:
     (tmp_path / "X.lean").write_text(text, encoding="utf-8")
     return [tmp_path]
+
+
+def test_same_year_multi_letter_source_references_are_detected(tmp_path: Path) -> None:
+    keys = {"paperlib2026z", "paperlib2026aa", "paperlib2026ab"}
+    dirs = lean_dir_mentioning(tmp_path, "/-- See [paperlib2026aa] and [paperlib2026ab]. -/")
+    assert keys_mentioned_in_sources(keys, dirs) == {"paperlib2026aa", "paperlib2026ab"}
 
 
 def test_consistent(tmp_path: Path) -> None:
@@ -223,3 +230,16 @@ def test_theorem_suffix_is_allowed_only_as_a_deprecated_name() -> None:
     index, errors = render_literature_names_md(e, {}, names)
     assert index is None
     assert errors == [f"literature_names.toml: omit 'theorem' from the public name `{former}`"]
+
+
+def test_registry_literature_comparison_counts_as_a_bibliography_use(tmp_path: Path) -> None:
+    bib = {entry.key: entry for entry in parse(BIB)}
+    result = run_checks(
+        export(),
+        BIB,
+        render_citations_md(REC, bib),
+        render_results_md(export(), bib),
+        lean_dir_mentioning(tmp_path, ""),
+        registry_keys={"tseng1995"},
+    )
+    assert result.errors == []

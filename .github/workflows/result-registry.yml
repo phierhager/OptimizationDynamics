@@ -1,0 +1,64 @@
+name: Citable result registry
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: result-registry-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          # A generated patch must reference a permanent source commit, not a synthetic merge.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+      - name: Discover new theorem candidates from verified Lean declarations
+        run: python scripts/result_registry.py sync
+      - name: Test structural fingerprints
+        run: |
+          lake env lean scripts/ResultsTest.lean
+          lake env lean scripts/RegistryScopeTest.lean
+      - name: Validate metadata, review evidence and permanent history
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BASE_REVISION: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          args=()
+          if [[ -n "$BASE_REVISION" && "$BASE_REVISION" != 0000000000000000000000000000000000000000 ]]; then
+            args+=(--base "$BASE_REVISION")
+          fi
+          python scripts/result_registry.py validate --check-remote-reviews "${args[@]}"
+      - name: Generate the searchable theorem catalogue and citations
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/result_registry.py build --check-remote-reviews --output "$RUNNER_TEMP/result-catalogue"
+          git diff --binary -- registry/catalogue.json > "$RUNNER_TEMP/result-catalogue/new-candidates.patch"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: theorem-catalogue
+          path: ${{ runner.temp }}/result-catalogue
+          if-no-files-found: error
+      - name: Require new permanent identities to be committed
+        run: git diff --exit-code -- registry/catalogue.json

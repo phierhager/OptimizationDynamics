@@ -5,10 +5,11 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.Game.Stability
 public import Mathlib.Probability.Kernel.Defs
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import OptimizationDynamics.Oracle.ApproxMin
 
 /-!
 # Bayesian games with subjective beliefs

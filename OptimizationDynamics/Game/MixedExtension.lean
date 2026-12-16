@@ -77,9 +77,7 @@ theorem sum_eq_one_of_mem_simplex (hp : p ∈ simplex A) : ∑ a, p a = 1 :=
 
 /-- Pure strategies are mixed strategies. -/
 theorem single_mem_simplex [DecidableEq A] (a : A) : (Pi.single a 1 : A → ℝ) ∈ simplex A := by
-  refine mem_simplex.mpr ⟨fun b ↦ ?_, by simp⟩
-  rw [Pi.single_apply]
-  split_ifs <;> norm_num
+  exact OptimizationDynamics.single_mem_simplex a
 
 end Simplex
 

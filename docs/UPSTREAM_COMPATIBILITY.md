@@ -1457,3 +1457,32 @@ and a native semiflow time map is proved noninjective. The
 [guide](CRANDALL_LIGGETT.md) distinguishes this real Hilbert maximal-monotone
 scope from general Banach-space accretive generation. Dependency and toolchain
 pins are unchanged.
+
+
+## Strong Markov identities from native trajectory and stopping-time APIs
+
+The pinned mathlib and local probability APIs were searched for a general strong
+Markov engine. Native stopping times, stopped values, stopped sigma-algebras,
+conditional expectation under restrictions and the tower property are available.
+The native Ionescu–Tulcea construction already supplies actual infinite chain
+probabilities and deterministic next-step conditional distributions. The new
+[strong Markov module](../OptimizationDynamics/Probability/StrongMarkov.lean)
+reuses these APIs, including the existing local initial-marginal and history
+filtration lemmas. No stochastic calculus or external existence engine is ported.
+
+A shared native conditional-expectation transfer theorem localizes to each finite
+stopping-time level set, where the stopped sigma-algebra equals the deterministic
+filtration. Countable a.e. gluing proves the result for a.s. finite, potentially
+unbounded stopping times. The actual kernel chain derives its next-step test
+expectations from the native conditional distribution, and the native tower
+property gives every finite future horizon. Boundedness and countable-time
+measurability derive stopped-variable integrability.
+
+The existing controlled history interface is reused for stationary randomized
+policies. The history transition equals the induced state kernel at the current
+state, so the existing controlled trajectory law equals the constructed Markov
+law. A raw stationary controlled strong Markov corollary follows. Regressions
+compute two different future horizons at an actual random stopping time, including
+a randomized controlled model, and prove that an anticipating rule is not a
+stopping time. The [guide](STRONG_MARKOV.md) records the exact discrete-time,
+standard-Borel, bounded-test scope. Dependency and toolchain pins are unchanged.

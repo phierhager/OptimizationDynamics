@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 683 literature results, 2 original results, 350 folklore facts.
+Summary: 683 literature results, 2 original results, 359 folklore facts.
 
 ## Results from the literature
 
@@ -715,6 +715,7 @@ Summary: 683 literature results, 2 original results, 350 folklore facts.
 | `LipschitzWith.exists_integral_velocity_hilbert` | **Constructed integral velocities of arbitrary Hilbert-valued Lipschitz curves.** Weak compactness of the native Hilbert-valued L² space identifies an actual integrable velocity representing the original curve at every time in the interval. No finite dimension, target separability or supplied integral representation is required. |
 | `LipschitzWith.hilbert_rademacher` | **Hilbert-valued Rademacher differentiation of real-parameter Lipschitz curves.** The target may be infinite dimensional and nonseparable. The actual integral velocity is constructed first, so no representation or a.e. differentiability is assumed. |
 | `MeasureTheory.AEStronglyMeasurable.apply_of_forall_of_continuousAt` | **Carathéodory superposition measurability.** Almost everywhere strong measurability of the argument, measurability of every fixed-state section, and almost everywhere continuity at the argument imply strong measurability of the composed map. The state space can be any topological space; no global separability hypothesis is imposed. |
+| `MeasureTheory.IsStoppingTime.condExp_stoppedValue` | Deterministic conditional identities transfer to an almost surely finite stopping time through the native stopped sigma-algebra. Integrability is required for the deterministic and stopped variables; no bounded stopping time is assumed. |
 | `MeasureTheory.convex_range_setIntegral` | **Convexity of the signed integral range.** The range over measurable subsets of a finite-dimensional integrable real vector map is convex under a finite atomless measure. |
 | `MeasureTheory.exists_measurableSet_setIntegral_eq_of_finite` | **Simultaneous measurable-weight Lyapunov splitting.** One measurable set replaces the same scalar weight in every member of a finite family of finite-dimensional integrable maps. |
 | `MeasureTheory.exists_partition_setIntegral_eq_fintype` | **Finite-index Lyapunov partition.** The measurable-weight simplex partition theorem holds for any finite nonempty index type and preserves all cross integrals and the glued sum. |
@@ -736,6 +737,8 @@ Summary: 683 literature results, 2 original results, 350 folklore facts.
 | `ODE.isMarchaudMap_filippovSet_of_ae_linearGrowth` | **Original a.e. linear growth makes the essential convexification a Marchaud map.** Positivity of open sets, native compact intersection, the closed-graph theorem, and the existing compact-tube criterion derive all correspondence regularity conditions. |
 | `ODE.nonautonomousDifferentialInclusionSolution` | An actual nonautonomous trajectory selected after public proved global existence. |
 | `ODE.nonempty_filippovSet_of_ae_local_bound` | **Nonempty Filippov values from an original a.e. local field bound.** The field need not be continuous or measurable, and the source space need not be finite dimensional. Native positivity of open sets prevents deletion of an entire neighborhood by null sets. |
+| `OptimizationDynamics.ControlledMarkovProcess.stationaryHistoryPolicy` | A stationary randomized policy, expressed in the existing full-history interface. |
+| `OptimizationDynamics.ControlledMarkovProcess.stationary_policy_strong_markov` | **Strong Markov property for actual stationary controlled trajectories.** The original controlled kernel and stationary randomized policy derive the random-time conditional expectation through their constructed trajectory probability. |
 | `OptimizationDynamics.ConvexDuality.apply_sub_le_fenchelConjugateOn` | The defining Fenchel–Young lower bound, valid for arbitrary objectives. |
 | `OptimizationDynamics.ConvexDuality.exists_fenchelDualValue_eq_primal_of_continuousAt` | The usual continuity qualification supplies the explicit local finite upper bound: the second objective is continuous at an interior effective-domain image of a feasible point. |
 | `OptimizationDynamics.ConvexDuality.fenchelConjugateOn_eq_coe_iff` | Attainment of the Fenchel–Young bound is exactly the subgradient inequality. No convexity or continuity of the objective is needed. |
@@ -996,6 +999,12 @@ Summary: 683 literature results, 2 original results, 350 folklore facts.
 | `OptimizationDynamics.isRelativelyStronglyMonotoneAt_gradient_add` | **A mirror gradient plus a skew operator is relatively strongly monotone with modulus one.** For every Bregman regularizer `ψ` and skew `S`, the operator `F = ψ' + S` satisfies `D_ψ(z, x) ≤ (F x - F z) (x - z)` for all `x, z`: the skew part contributes nothing, and the gradient increment is the symmetrized divergence. |
 | `OptimizationDynamics.linear_spectral_bound` | Uniform geometric bounds on actual continuous-linear-map iterates at every positive rate strictly above the original map's spectral radius. |
 | `OptimizationDynamics.linear_spectral_stability` | **Uniform spectral stability of linear dynamics.** Spectral radius below one is equivalent to one geometric estimate holding for every iterate and every initial state of the actual linear iteration on a complex Banach space. |
+| `OptimizationDynamics.markovHistoryKernel` | The original state kernel applied at the last state of a full history. |
+| `OptimizationDynamics.markovOperator` | The ordinary Markov operator on real test functions uses the original kernel. |
+| `OptimizationDynamics.markovTrajectoryMeasure` | The actual chain law, constructed by the native Ionescu–Tulcea theorem. |
+| `OptimizationDynamics.markovTrajectoryMeasure_condExp_add` | The original kernel determines every finite future conditional expectation of the actual chain, given the complete sampled history. |
+| `OptimizationDynamics.markovTrajectoryMeasure_condExp_succ` | Conditioning the actual chain's next state on its whole past gives the original kernel's expectation at the current state. |
+| `OptimizationDynamics.markov_chain_strong_markov` | **Strong Markov property of the actual constructed discrete chain.** Original transition kernel and initial probability law determine every bounded measurable future test expectation conditional on the native stopping-time sigma-algebra. The stopping time is almost surely finite and need not be bounded. |
 | `OptimizationDynamics.mintyIntegralMap_top_not_surjective` | On a finite atomless measure on `ℝ` charging every nonempty open set, point evaluation on bounded continuous representatives extends to a functional on `L∞` that no `L¹` density represents. |
 | `OptimizationDynamics.minty_bregman_descent_of_dual` | The Banach-space argument behind the weighted Minty descent lemma. The derivative is strictly negative at each time whose pairing is strictly negative. |
 | `OptimizationDynamics.minty_cluster_point_solves_vi` | **Weak LaSalle principle for discrete learning.** Under the Lyapunov recursion with summable remainders at a Minty solution `z` such that every zero of the dissipation in `s` solves the variational inequality, every cluster point `x̂ ∈ s` of the iterates at which the dissipation map is continuous solves the variational inequality. No convergence is claimed. |

@@ -342,6 +342,7 @@ public import OptimizationDynamics.ForMathlib.Probability.Martingale.RobbinsSieg
 public import OptimizationDynamics.ForMathlib.Probability.Moments.HoeffdingRange
 public import OptimizationDynamics.ForMathlib.Probability.Moments.SubGaussian
 public import OptimizationDynamics.ForMathlib.Probability.Process.Filtration
+public import OptimizationDynamics.ForMathlib.Probability.Process.StoppingCondexp
 public import OptimizationDynamics.ForMathlib.Probability.Quantile.Basic
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Basic
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Compact
@@ -492,6 +493,7 @@ public import OptimizationDynamics.Probability.OracleNoise
 public import OptimizationDynamics.Probability.ProphetInequality
 public import OptimizationDynamics.Probability.RobbinsSiegmund
 public import OptimizationDynamics.Probability.StateActionProcess
+public import OptimizationDynamics.Probability.StrongMarkov
 public import OptimizationDynamics.Prox.AffineSandwich
 public import OptimizationDynamics.Prox.Basic
 public import OptimizationDynamics.Prox.ClarkeConvex

@@ -553,6 +553,23 @@ time indirect stability and general Banach accretive generation remain explicit
 gaps in the respective guides. The integrated branch runs all gates before the
 merge commit; the first agent's branch remains untouched.
 
+Upstream `a9626ba57b4dd1d8981613571b8d9ca29bf220f2` constructs actual
+discrete chain laws from original Markov kernels and initial probabilities, using
+native Ionescu–Tulcea trajectories. Deterministic conditional distributions and
+the tower property give every bounded measurable finite-horizon test expectation.
+A native stopped-sigma-algebra transfer theorem then proves the same identity at
+any almost surely finite stopping time, without a deterministic time bound, on
+nonempty standard Borel states. Actual stationary randomized controlled laws
+are identified with the chain of their induced kernel and inherit this property.
+The original two proof modules and regression are preserved byte-for-byte; all
+twelve pins follow the existing P2 contracts. Tests compute one- and two-step
+probabilities at a nonconstant stopping time, including a randomized controlled
+model, and refute an anticipating stopping rule. Entry 4.06 advances to Partial;
+P2 labels are unchanged. Continuous-time strong Markov theory, broader test
+integrability and distribution-dependent dynamics remain separate. The full
+integrated gates precede the merge commit, without changing the first agent's
+branch or dependency pins.
+
 ## Existing P2 foundations, without inflated coverage
 
 - Finite discounted MFGs already construct occupancies, consistent equilibria,

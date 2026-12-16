@@ -176,6 +176,10 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 
 ## Stochastic approximation, online learning, and games
 
+- [Strong Markov identities](STRONG_MARKOV.md) hold for actual constructed discrete
+  chain laws and stationary randomized controlled trajectories on standard Borel
+  spaces. Native stopping times may be unbounded and finite almost surely; every
+  bounded measurable future test has the prescribed conditional expectation.
 - The [Robbins–Monro recursion](../OptimizationDynamics/Dynamics/StochasticApproximation.lean)
   and its [almost-sure convergence theorem](../OptimizationDynamics/Convergence/StochasticApproximation/RobbinsMonro.lean)
   use one-point coercivity, conditionally centered oracle noise with a conditional

@@ -44,7 +44,7 @@ or a remaining generalization. **Open** identifies an audited entry whose reques
 has not been established. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 22 Checked, 160 Partial, 29 Open, 424 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 22 Checked, 161 Partial, 29 Open, 423 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -142,7 +142,7 @@ its existing local and upstream coverage and select a precise full or restricted
 | 4.03 | Transition kernel composition. | Checked | [ControlledProcess](../OptimizationDynamics/Probability/ControlledProcess.lean): Reuses mathlib `Kernel.comp`, its associativity, and Markov-kernel instances. |
 | 4.04 | Policy-induced transition kernels. | Partial | [StateActionProcess](../OptimizationDynamics/Probability/StateActionProcess.lean), [ControlledProcess](../OptimizationDynamics/Probability/ControlledProcess.lean), and [FiniteHistory](../OptimizationDynamics/Probability/FiniteHistory.lean): Stationary, state-history and full sampled state-action history policies. Measurable state-dependent admissibility remains open. |
 | 4.05 | Conditional transition identities. | Partial | [StateActionProcess](../OptimizationDynamics/Probability/StateActionProcess.lean): Constructed conditional next-pair and controlled next-state laws given the full sampled history, on standard Borel spaces. Partial-observation conditioning remains open. |
-| 4.06 | Strong Markov property. | Unassessed | — |
+| 4.06 | Strong Markov property. | Partial | [Strong Markov](STRONG_MARKOV.md): Original Markov kernels and initial probabilities construct actual discrete chain laws on arbitrary nonempty standard Borel spaces. Native deterministic conditional distributions, the tower property and the native stopped sigma-algebra derive every bounded measurable future test expectation at any a.s. finite stopping time, without a deterministic bound on that time. Actual stationary randomized controlled trajectories are connected through their induced kernel. Tests compute random-time one- and two-step probabilities and refute an anticipating stopping rule. Continuous-time theory and broader integrability classes remain. |
 | 4.07 | Invariant distributions. | Partial | [FiniteInvariant](../OptimizationDynamics/Probability/FiniteInvariant.lean): Every nonempty finite chain has an invariant probability; Doeblin uniqueness. [FiniteKernelInvariant](../OptimizationDynamics/Probability/FiniteKernelInvariant.lean): exact equivalence with mathlib kernel invariance. General state spaces remain open. |
 | 4.08 | Irreducibility and aperiodicity. | Unassessed | — |
 | 4.09 | Ergodic theorems for Markov chains. | Partial | [Ergodic](../OptimizationDynamics/Convergence/MarkovChain/Ergodic.lean): Expected empirical-average convergence and O(1/N) bias from a Poisson solution. Pathwise ergodic theorems remain open. |

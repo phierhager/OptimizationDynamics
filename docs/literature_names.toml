@@ -947,6 +947,9 @@
 "OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.euler_time_error" = "Time-uniform implicit Euler error for maximal-monotone evolution"
 "OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.implicit_euler_uniform_convergence" = "Uniform implicit Euler convergence on bounded time intervals"
 
+"OptimizationDynamics.markov_chain_strong_markov" = "Strong Markov property of constructed discrete kernel chains"
+"OptimizationDynamics.ControlledMarkovProcess.stationary_policy_strong_markov" = "Strong Markov property of actual stationary controlled trajectories"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

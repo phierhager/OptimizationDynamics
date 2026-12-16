@@ -14,6 +14,10 @@ python3 research/ordered_prox/benchmark.py
 python3 research/ordered_prox/verify.py research/ordered_prox/results/ordered_frontiers.json
 python3 research/ordered_prox/benchmark_codec.py
 python3 research/ordered_prox/verify_codec.py research/ordered_prox/results/rational_frontiers.json
+python3 research/ordered_prox/benchmark_learning.py
+python3 research/ordered_prox/verify_learning.py research/ordered_prox/results/learning_frontiers.json
+python3 research/ordered_prox/finite_lower.py
+python3 research/ordered_prox/verify_finite_lower.py research/ordered_prox/results/finite_law_adversaries.json
 lake build --wfail OptimizationDynamics.Complexity.Precision.OrderedProx
 lake build --wfail OptimizationDynamicsTest.OrderedProx
 lake build --wfail OptimizationDynamics.Complexity.Precision.RationalOrderedProx
@@ -54,3 +58,19 @@ reduction, not an improvement to state-of-the-art isotonic regression.
 See [the proofs and limitations](../../docs/research/ordered_prox.md),
 [results registry](../../docs/research/RESULTS.md), and
 [bibliography](../../docs/research/BIBLIOGRAPHY.md).
+
+`learning.py` tests the application where only one action is required. It uses
+a finite scalar perturbation, exact integer score comparisons, and a certified
+reusable table. `verify_learning.py` independently checks complete input bytes,
+all finite policy decisions through convex-hull crossings, realized actions,
+int64 safety, exact expected regret, and the action transcript. It imports no
+NumPy or actor code. `benchmark_learning.py` compares held-out inputs with
+training-selected fine/coarse/hierarchical Hedge and FTL; all methods send the
+same size action stream. Setup, training, feedback input and traced allocation
+costs are retained. The new general learning guarantees have written proofs,
+not a completed Lean formalization; see [the application note](../../docs/research/ordered_learning.md).
+
+`finite_lower.py` constructs tail or central-atom oblivious adversaries for
+fixed finite scalar-FPL laws. Its independent verifier replays the original
+two-action score comparisons with exact rational losses. See [the universal
+lower-bound proof and scope](../../docs/research/finite_perturbation_lower_bound.md).

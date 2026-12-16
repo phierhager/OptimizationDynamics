@@ -33,6 +33,9 @@ has been studied.
 | GRAY-NEUHOFF | R. M. Gray and D. L. Neuhoff, *Quantization*, IEEE Transactions on Information Theory 44(6) (1998), 2325–2383, [DOI](https://doi.org/10.1109/18.720541) | Prior-art queue for scalar companding and finite codebooks; primary paper and exact comparison locators pending |
 | IBARAKI-KATOH | T. Ibaraki and N. Katoh, *Resource Allocation Problems: Algorithmic Approaches*, MIT Press, 1988 | Established discrete allocation/water-filling literature; full primary audit pending. Neither marginal greedy nor water filling is claimed as new |
 | TSYBAKOV | A. B. Tsybakov, *Introduction to Nonparametric Estimation*, Springer, 2009 | Prior-art queue for Pinsker and chi-square comparisons and covering arguments; exact primary locators pending. The scalar inequalities used in Q-01 are directly proved in Lean |
+| KALAI-VEMPALA | A. Kalai and S. Vempala, *Efficient algorithms for online decision problems*, Journal of Computer and System Sciences 71(3) (2005), 291–307 | Established follow-the-perturbed-leader baseline; primary text and exact comparison locators pending. A single-scalar specialization is not automatically a new FPL principle |
+| CBL | N. Cesa-Bianchi and G. Lugosi, *Prediction, Learning, and Games*, Cambridge, 2006 | Expert aggregation and hierarchical composition baseline; primary audit pending. The benchmark includes a spatial tree, not just fine-grid Hedge |
+| NIEDERREITER | H. Niederreiter, *Random Number Generation and Quasi-Monte Carlo Methods*, SIAM, 1992 | Discrepancy/variation and quantile discretization prior-art queue; exact primary locators pending. Atomic half-jump and midpoint arguments are classical |
 
 Before making a priority claim for P-02/P-03, audit the interval-analysis,
 robust optimization, quantization/transform-coding, and inexact-solver
@@ -49,3 +52,8 @@ Cycle 3 adds a finite rational coding composition and full packet accounting.
 Classical companding, KL inequalities, covering arguments, and water filling
 are explicitly credited; a new spectral application or implementation alone
 does not establish priority for those ingredients.
+
+Cycle 4 separates the written spectral-policy/finite-randomness composition
+from established FPL, FTRL, hierarchical expert aggregation and discrepancy.
+Its 15 synthetic held-out inputs are evidence about the specified implementations,
+not evidence of world priority, a new minimax order, or industrial significance.

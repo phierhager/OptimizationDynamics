@@ -1,7 +1,7 @@
 # Optimization frontier research roadmap
 
 Updated 16 December 2026. Working branch: `codex/resource-frontier`, based on
-`af0bc3856c05606cb076cdc7c18a76c3d499ef2d`. Cycles 1–3 are checkpoints of
+`af0bc3856c05606cb076cdc7c18a76c3d499ef2d`. Cycles 1–4 are checkpoints of
 an ongoing goal, not completion of M1–M7.
 
 ## Current evidence
@@ -42,14 +42,25 @@ an ongoing goal, not completion of M1–M7.
   faster. See [finite output and resource accounting](rational_codec.md).
 - **M7, open:** no unified compute/communication/precision/memory/energy frontier
   and no hardware speed or energy improvement has been established.
+- **Cycle 4:** test a finite-randomness scalar FPL policy on 15 held-out online
+  workloads against trained Hedge, coarse Hedge, hierarchical Hedge, and FTL.
+  A written policy-transfer proof and exact instance replay support the finite
+  guarantee. The table is within 0.8% of the fixed-law discrepancy lower bound.
+  Warm speed gains can vanish with setup/training; communication is identical.
+  See [ordered learning](ordered_learning.md). Full Lean proofs remain pending.
+- **Cycle 4 lower bound:** derive `T/[4(M+2)]` worst-case expected regret for
+  any constant-rate scalar-FPL law on at most `M` atoms. A tail/central-atom
+  adversary matches the finite-law upper bound's `T/M` dependence up to constants.
+  The proof is complete on paper, with exact adversarial checks; external
+  priority and Lean verification remain open. See [the lower bound](finite_perturbation_lower_bound.md).
 
 ## Next falsifiable investigations
 
 | Priority | Investigation | Success or rejection criterion |
 | --- | --- | --- |
 | 1 | Audit prior art on geometry-aware precision allocation, interval uncertainty, and inexact optimization | Identify which statements are genuinely new; reclassify known ones and cite exact locators |
-| 2 | Validate the finite ordered-prox codec on an actual application | Charge shared-site setup and any required proof transport; compare total compute, communication and memory against established codecs. Tighten the conservative scalar constant if it changes the attainable frontier |
-| 3 | Implement and test ordered full-information learning | Verify the spatial-energy regret and rounding terms; compare grids and compute/precision costs against tuned entropy and metric-aware baselines |
+| 2 | Expand application validation and the resource sweep | Test further independent seeds, horizons, real data and bit budgets; account for setup/training amortization. Retain the negative decision-channel and cold-cost results |
+| 3 | Audit and formalize the finite-law regret obstruction and matching guarantee | Search prior art on quantized/discrete FPL; kernel-check the tail/central adversary, connect the policy to the established FTRL architecture, and keep adaptive or score-dependent laws outside the proved scope |
 | 4 | Scale general precision allocation with structured or SDP certificates | Report certified gaps and discovery/verification overhead; retain the proven linear-certificate counterexample |
 | 5 | Complete the Ulam/ACU/Scholze primary-source reconstruction | Pin bytes and declarations, separate existence from axiomatic consequences, and specify any transport into the library |
 | 6 | Reduce a concrete optimization task to a placed tensor transformation | Prove local-map, branching, approximation, denominator, and modulus hypotheses; abandon the lower-bound transfer if they fail |
@@ -61,6 +72,8 @@ The parallel `codex/p0-p1-p2-formalization` branch was inspected read-only at
 `e8e2223` and rechecked at `abd2dc11636559488ecc781fd1d6e530a89cb8e9`.
 Cycle 2 rechecked `a2458610c3ed6d7f64ee891d869d8ddd4f873a98`.
 Cycle 3 rechecked `6bf23f2eec93709c2a2819d1e09fcb9e0f842933`.
+Cycle 4 fetched that same peer head and searched it for overlapping precision
+work. Its mathematical files remain untouched.
 Only `OptimizationDynamics/All.lean` overlaps its changed paths. Its
 established-result modules are not edited. New formal material
 belongs to `Complexity/Precision` and `LowerBound/Precision`; executable research
@@ -82,3 +95,4 @@ See [results](RESULTS.md), [bibliography](BIBLIOGRAPHY.md), and
 [validation checkpoint](VALIDATION.md) records completed checks and their scope.
 The [cycle 2 validation](VALIDATION_CYCLE2.md) covers the ordered spectral prox.
 The [cycle 3 validation](VALIDATION_CYCLE3.md) covers finite rational output.
+The [cycle 4 validation](VALIDATION_CYCLE4.md) covers the online workload.

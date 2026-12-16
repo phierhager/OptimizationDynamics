@@ -97,6 +97,15 @@
         "M. Doll"
       ],
       "status": "established functional identified via secondary references; full primary paper not retrieved"
+    },
+    {
+      "key": "ONLINE-PRIOR-ART",
+      "references": [
+        "Kalai and Vempala, Efficient algorithms for online decision problems (2005)",
+        "Cesa-Bianchi and Lugosi, Prediction, Learning, and Games (2006)",
+        "Niederreiter, Random Number Generation and Quasi-Monte Carlo Methods (1992)"
+      ],
+      "status": "classical ingredients and primary-reading queue; exact source locators and external novelty audit pending; no priority claim for FPL, expert aggregation or discrepancy"
     }
   ]
 }

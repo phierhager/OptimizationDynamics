@@ -17,6 +17,7 @@ public import OptimizationDynamics.Complexity.Precision.DyadicBracket
 public import OptimizationDynamics.Complexity.Precision.OrderedProx
 public import OptimizationDynamics.Complexity.Precision.RationalOrderedProx
 public import OptimizationDynamics.Complexity.Precision.RobustError
+public import OptimizationDynamics.Complexity.Precision.SelectiveRounding
 public import OptimizationDynamics.Control
 public import OptimizationDynamics.Convergence.BlockCoordinate.Accelerated
 public import OptimizationDynamics.Convergence.BlockCoordinate.Basic
@@ -407,6 +408,7 @@ public import OptimizationDynamics.Geometry.Geodesic.Anchored
 public import OptimizationDynamics.Geometry.Manifold.Gradient
 public import OptimizationDynamics.Geometry.MeanWidth.ApproximationBudget
 public import OptimizationDynamics.Geometry.MeanWidth.CoordinateBudget
+public import OptimizationDynamics.Geometry.MeanWidth.IntegralPlacements
 public import OptimizationDynamics.Geometry.OrderedSimplex.LogPartition
 public import OptimizationDynamics.Geometry.Simplex.Basic
 public import OptimizationDynamics.Geometry.Simplex.BernoulliQuantization

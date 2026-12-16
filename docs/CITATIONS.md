@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 654 literature results, 4 tagged-original candidates, 265 folklore facts.
+Summary: 654 literature results, 4 tagged-original candidates, 270 folklore facts.
 
 ## Results from the literature
 
@@ -807,6 +807,9 @@ Novelty and theorem authorship require separate review in the [result registry](
 | `OptimizationDynamics.Hodge.eq_parts_of_eq_add_add` | **Uniqueness of the nested decomposition.** If `x = a + b + c` with `a ∈ K`, `b ∈ L ⊓ Kᗮ` and `c ∈ Lᗮ`, then `a`, `b`, `c` are the exact, harmonic and residual parts of `x`. |
 | `OptimizationDynamics.IsMetricProjection.firmlyNonexpansive` | **Firm nonexpansiveness** of the metric projection: `‖P a - P b‖² ≤ ⟪P a - P b, a - b⟫`. |
 | `OptimizationDynamics.KKM.IsKKMMap.exists_mem_forall_mem` | A KKM family with fibers closed only relative to a nonempty compact convex domain has a common point in that domain. No Hausdorff assumption or ambient closedness is required. |
+| `OptimizationDynamics.MeanWidth.IntegralPlacements.integer_chord_floor` | Every integer scale, hence every dyadic precision, rounds these integer chords exactly. No fractional edge-precision bits are needed for this class. |
+| `OptimizationDynamics.MeanWidth.IntegralPlacements.square_chord_length` | The equal-norm squared vectors have chord length twice the absolute determinant of the original vectors. |
+| `OptimizationDynamics.MeanWidth.IntegralPlacements.square_chord_squared` | Squaring two equal-norm planar vectors gives an integral determinant formula for their squared chord length. |
 | `OptimizationDynamics.MeanWidthBudget.cardinality_one_unsupported` | A two-receiver example has singleton price one and joint price `8/5`. No nonnegative perimeter multiplier exposes cardinality one. |
 | `OptimizationDynamics.MeanWidthBudget.coordinate_interval_width` | The resulting interval for an optimum has the requested absolute width. |
 | `OptimizationDynamics.MeanWidthBudget.coordinate_selection_certificate` | A simultaneous coordinate error `delta` and polygon edge margin `gamma` turn an integer-path certificate into an additive approximation. |
@@ -825,6 +828,8 @@ Novelty and theorem authorship require separate review in the [result registry](
 | `OptimizationDynamics.ParametricOptimization.measurable_minimumValue` | **Measurable minimum value with varying compact constraints.** No source topology, common compact bound, or minimizer is assumed. |
 | `OptimizationDynamics.Precision.DirectionalRounding.floor_scaled` | A coefficient just below its integer common-denominator multiple. |
 | `OptimizationDynamics.Precision.DirectionalRounding.partition_floor` | The exact total loss for any finite strictly positive rational partition. The common-denominator numerators are supplied, not numerically inferred. |
+| `OptimizationDynamics.Precision.SelectiveRounding.half_sum_floor_error_le` | A half-perimeter floor certificate charges only its nonexact edges. Exactness outside the exceptional set is an explicit hypothesis. |
+| `OptimizationDynamics.Precision.SelectiveRounding.sum_fract_le_card` | An exceptional set bounds the total fractional part when all other values are supplied as exact integers. |
 | `OptimizationDynamics.Prox.exists_eq_add_const_of_subdifferentialOn_eq` | Equal subdifferentials determine the effective domain and the objective up to a constant. |
 | `OptimizationDynamics.Prox.isMinOn_add_comp_iff_exists_subdifferential` | A feasible point minimizes a qualified convex composite sum exactly when the two existing subdifferential graphs balance through the adjoint of the linear map. Multipliers are constructed from the continuous-dual separation theorem. |
 | `OptimizationDynamics.Prox.mem_epigraph_iff_forall_moreauEnvelope_le` | **Moreau epigraph recovery.** A proper closed convex function's full epigraph is determined by its positive-parameter Moreau envelopes. No closedness of the effective domain is assumed. |

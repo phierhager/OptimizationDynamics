@@ -145,3 +145,18 @@ order are established ingredients. Priority of their specialized game
 composition is unresolved. A fresh primary JMLR PDF request still returns
 HTTP 403; bounded GitHub searches again yield metadata/secondary content,
 not an audited primary adaptive-FPL theorem.
+
+## Arithmetic precision sources
+
+- The equal-norm Gaussian-square chord identity is elementary classical
+  algebra. The integral-distance construction is used without a novelty
+  claim; a comprehensive primary integral-point literature comparison is
+  still missing.
+- Mathlib's pinned [Pell calculus](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/NumberTheory/Pell.lean)
+  and [Gaussian integers](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/NumberTheory/Zsqrtd/GaussianInt.lean)
+  supply established formal interfaces. The definition and initial calculus
+  sections were inspected. The new local chord proofs use real algebra;
+  they do not duplicate the full Pell or Gaussian-integer theory.
+- The planar price model and its source-reading limits remain those of
+  the ATG/EG entries above. No new absolute-shtuka theorem or optimization
+  reduction follows from the arithmetic examples in this note.

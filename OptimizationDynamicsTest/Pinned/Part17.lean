@@ -268,3 +268,24 @@ info: @OptimizationDynamics.MeanWidthBudget.coordinate_selection_certificate : �
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.MeanWidthBudget.coordinate_selection_certificate
+
+/--
+info: @OptimizationDynamics.Precision.SelectiveRounding.half_sum_floor_error_le : ∀ {ι : Type u_1} (s bad : Finset ι)
+  (length : ι → ℝ) (scale : ℝ),
+  0 < scale →
+    bad ⊆ s →
+      (∀ i ∈ s, i ∉ bad → ∃ z, scale * length i = ↑z) →
+        0 ≤ (∑ i ∈ s, length i) / 2 - (∑ i ∈ s, ↑⌊scale * length i⌋) / (2 * scale) ∧
+          (∑ i ∈ s, length i) / 2 - (∑ i ∈ s, ↑⌊scale * length i⌋) / (2 * scale) ≤ ↑bad.card / (2 * scale)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Precision.SelectiveRounding.half_sum_floor_error_le
+
+/--
+info: OptimizationDynamics.MeanWidth.IntegralPlacements.integer_chord_floor : ∀ (a b c d scale : ℤ),
+  a ^ 2 + b ^ 2 = c ^ 2 + d ^ 2 →
+    ⌊↑scale * √((↑a ^ 2 - ↑b ^ 2 - (↑c ^ 2 - ↑d ^ 2)) ^ 2 + (2 * ↑a * ↑b - 2 * ↑c * ↑d) ^ 2)⌋ =
+      scale * (2 * |a * d - b * c|)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeanWidth.IntegralPlacements.integer_chord_floor

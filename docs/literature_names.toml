@@ -2,6 +2,8 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.Precision.SelectiveRounding.half_sum_floor_error_le" = "Selective half-perimeter floor-error budget"
+"OptimizationDynamics.MeanWidth.IntegralPlacements.integer_chord_floor" = "Exact integer-scale rounding of equal-norm Gaussian-square chords"
 "OptimizationDynamics.FiniteCut.weak_duality" = "Weak duality for finite rational flow and cut certificates"
 "OptimizationDynamics.Precision.DirectionalRounding.partition_floor" = "Exact rounding loss for finite positive rational partitions"
 "OptimizationDynamics.MeanWidthBudget.cardinality_one_unsupported" = "Unsupported cardinality-one scalar objective"

@@ -266,9 +266,16 @@ def test_protected_branch_uses_checked_queue_without_force_push_or_retry_churn(
             output = json.dumps(queue)
         elif args[1:3] == ("pr", "view"):
             output = json.dumps({"files": [{"path": "registry/reviews.json"}]})
+        elif args[1] == "api":
+            output = json.dumps({"check_runs": []})
         elif args[1:3] == ("pr", "create"):
             queue.append(
-                {"number": 1, "url": "https://example.invalid/pull/1", "isCrossRepository": False}
+                {
+                    "number": 1,
+                    "url": "https://example.invalid/pull/1",
+                    "isCrossRepository": False,
+                    "headRefOid": "a" * 40,
+                }
             )
         return subprocess.CompletedProcess(args, 0, stdout=output, stderr="")
 
@@ -281,3 +288,56 @@ def test_protected_branch_uses_checked_queue_without_force_push_or_retry_churn(
     assert command(root, "git", "rev-parse", "origin/" + ledger_sync.BRANCH).stdout == queued_head
     assert sum(args[:3] == ("gh", "workflow", "run") for args in calls) == 2
     assert not any("--force" in arg or "--admin" in arg for args in calls for arg in args)
+
+
+@pytest.mark.parametrize(
+    "conclusion,official,merged",
+    [
+        (None, True, False),
+        ("failure", True, False),
+        ("success", False, False),
+        ("success", True, True),
+    ],
+)
+def test_data_queue_merges_only_after_official_required_ci_succeeds(
+    candidate: Candidate,
+    monkeypatch: pytest.MonkeyPatch,
+    conclusion: str | None,
+    official: bool,
+    merged: bool,
+) -> None:
+    root = candidate[0]
+    queue = [{"number": 1, "url": "https://example.invalid/pull/1", "headRefOid": "a" * 40}]
+    monkeypatch.setattr(ledger_sync, "queued_pr", lambda root: queue[0] if queue else None)
+    calls: list[tuple[str, ...]] = []
+
+    def run(root: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
+        calls.append(args)
+        data: Json
+        if args[:3] == ("gh", "pr", "view"):
+            data = {"files": [{"path": "registry/publications.json"}]}
+        elif args[:2] == ("gh", "api"):
+            data = {
+                "check_runs": [
+                    {
+                        "name": name,
+                        "status": "completed" if conclusion else "in_progress",
+                        "conclusion": conclusion,
+                        "app": {"slug": "github-actions" if official else "other"},
+                    }
+                    for name in [
+                        "Python tooling (ruff, mypy --strict, pytest)",
+                        "Lean (build, lint, test, audit, imports, citations)",
+                        "registry",
+                    ]
+                ]
+            }
+        else:
+            queue.clear()
+            data = {}
+        return subprocess.CompletedProcess(args, 0, stdout=json.dumps(data), stderr="")
+
+    monkeypatch.setattr(ledger_sync, "command", run)
+    assert ledger_sync.resume(root) is not merged
+    assert any(args[:3] == ("gh", "pr", "merge") for args in calls) is merged
+    assert not any("--admin" in args or "--auto" in args for args in calls)

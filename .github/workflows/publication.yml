@@ -25,6 +25,7 @@ permissions:
   contents: write
   pull-requests: write
   actions: write
+  checks: read
 
 concurrency:
   group: scholarly-publication
@@ -32,6 +33,7 @@ concurrency:
 
 env:
   RESULT_REGISTRY_DOI_RESOLVER: global
+  RESULT_REGISTRY_REQUIRED_CHECKS_JSON: ${{ vars.RESULT_REGISTRY_REQUIRED_CHECKS_JSON }}
   RESULT_REGISTRY_AUTO_STAGE_PUBLISHERS: ${{ vars.RESULT_REGISTRY_AUTO_STAGE_PUBLISHERS }}
   DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
 

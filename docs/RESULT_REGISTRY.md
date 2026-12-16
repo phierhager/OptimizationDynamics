@@ -231,14 +231,15 @@ global check. Status and evidence remain available in artifacts, workflow summar
 Only three scholarly ledgers can be synchronized automatically. Conflicting immutable observations
 fail validation. The synchronizer never force-pushes, approves reviews, or uses an administrator
 bypass. If direct updates are protected, it creates or updates the dedicated data-only
-`automation/registry-ledgers` PR, dispatches required CI and requests policy-controlled auto-merge.
+`automation/registry-ledgers` PR, dispatches required CI and merges only after every configured check succeeds.
 Equivalent retries preserve the queued head instead of repeatedly restarting its checks.
 
 During initial platform setup, permit checked automatic data synchronization under the repository's
-branch policy and enable auto-merge. Keep mathematical code and workflow changes under normal
+branch policy. The synchronizer checks successful GitHub Actions results explicitly; it does not
+require the optional repository auto-merge feature. Keep mathematical code and workflow changes under normal
 review protection. Repositories requiring a distinct automation identity can provide
 `REGISTRY_AUTOMATION_TOKEN`, a GitHub App installation credential limited to the repository's
-contents, pull requests and workflow dispatch. It has no Zenodo publishing authority. Configure its
+contents, pull requests, workflow dispatch and check-result reads. It has no Zenodo publishing authority. Configure its
 review policy for data-only updates while retaining required CI. A policy requiring an additional
 human review for every bot commit must be adjusted at setup to achieve unattended operation;
 otherwise the PR remains safely queued and the workflow reports the policy limitation.

@@ -34,7 +34,7 @@ def queued_pr(root: Path) -> Json | None:
             "--state",
             "open",
             "--json",
-            "number,url,isCrossRepository",
+            "number,url,isCrossRepository,headRefOid",
         ).stdout
     )
     same = [row for row in rows if not row["isCrossRepository"]]
@@ -53,7 +53,41 @@ def resume(root: Path) -> bool:
     )
     if any(row["path"] not in ALLOWED for row in files["files"]):
         raise ValueError("The scholarly synchronization PR contains non-ledger changes")
-    result = command(root, "gh", "pr", "merge", str(pr["number"]), "--auto", "--merge", check=False)
+    configured = os.environ.get("RESULT_REGISTRY_REQUIRED_CHECKS_JSON") or json.dumps(
+        [
+            "Python tooling (ruff, mypy --strict, pytest)",
+            "Lean (build, lint, test, audit, imports, citations)",
+            "registry",
+        ]
+    )
+    required = set(json.loads(configured))
+    if not required or not all(isinstance(name, str) and name for name in required):
+        raise ValueError("Configure a nonempty set of required scholarly CI checks")
+    repository = load(root, "catalogue")["repository"].removeprefix("https://github.com/")
+    checks: dict[str, Json] = {}
+    for page in range(1, 11):
+        response = json.loads(
+            command(
+                root,
+                "gh",
+                "api",
+                f"repos/{repository}/commits/{pr['headRefOid']}/check-runs?per_page=100&page={page}&filter=latest",
+            ).stdout
+        )
+        for row in response["check_runs"]:
+            if row.get("app", {}).get("slug") == "github-actions":
+                checks[row["name"]] = row
+        if len(response["check_runs"]) < 100:
+            break
+    if any(
+        name not in checks
+        or checks[name].get("status") != "completed"
+        or checks[name].get("conclusion") != "success"
+        for name in required
+    ):
+        print("Ledger PR is awaiting successful required CI: " + pr["url"])
+        return True
+    result = command(root, "gh", "pr", "merge", str(pr["number"]), "--merge", check=False)
     if result.returncode:
         print("Ledger PR remains subject to repository policy: " + pr["url"])
     return queued_pr(root) is not None

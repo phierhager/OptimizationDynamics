@@ -68,3 +68,154 @@ info: @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.mildSemiflow_c
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.mildSemiflow_contraction
+
+/--
+info: @MeasureTheory.IsStoppingTime.condExp_stoppedValue : ∀ {Ω : Type u_1} {E : Type u_2} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure μ] [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [CompleteSpace E] {ℱ : MeasureTheory.Filtration ℕ mΩ} {τ : Ω → WithTop ℕ}
+  (hτ : MeasureTheory.IsStoppingTime ℱ τ),
+  (∀ᵐ (ω : Ω) ∂μ, τ ω ≠ ⊤) →
+    ∀ {Y G : ℕ → Ω → E},
+      (∀ (n : ℕ), MeasureTheory.Integrable (Y n) μ) →
+        MeasureTheory.Integrable (MeasureTheory.stoppedValue Y τ) μ →
+          (∀ (n : ℕ), μ[Y n | ↑ℱ n] =ᵐ[μ] G n) →
+            μ[MeasureTheory.stoppedValue Y τ | hτ.measurableSpace] =ᵐ[μ] MeasureTheory.stoppedValue G τ
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.IsStoppingTime.condExp_stoppedValue
+
+/--
+info: @OptimizationDynamics.markovHistoryKernel : {S : Type u_1} →
+  [inst : MeasurableSpace S] → ProbabilityTheory.Kernel S S → (n : ℕ) → ProbabilityTheory.Kernel (↥(Finset.Iic n) → S) S
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.markovHistoryKernel
+
+/--
+info: @OptimizationDynamics.markovTrajectoryMeasure : {S : Type u_1} →
+  [inst : MeasurableSpace S] →
+    (K : ProbabilityTheory.Kernel S S) →
+      [ProbabilityTheory.IsMarkovKernel K] → MeasureTheory.Measure S → MeasureTheory.Measure (ℕ → S)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.markovTrajectoryMeasure
+
+/--
+info: @OptimizationDynamics.markovTrajectoryMeasure_initial : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  (K : ProbabilityTheory.Kernel S S) [inst_1 : ProbabilityTheory.IsMarkovKernel K] (μ : MeasureTheory.Measure S),
+  MeasureTheory.Measure.map (fun ω ↦ ω 0) (OptimizationDynamics.markovTrajectoryMeasure K μ) = μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.markovTrajectoryMeasure_initial
+
+/--
+info: @OptimizationDynamics.markovOperator : {S : Type u_1} →
+  [inst : MeasurableSpace S] → ProbabilityTheory.Kernel S S → (S → ℝ) → S → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.markovOperator
+
+/--
+info: @OptimizationDynamics.markovTrajectoryMeasure_condExp_succ : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  (K : ProbabilityTheory.Kernel S S) [inst_1 : ProbabilityTheory.IsMarkovKernel K] (μ : MeasureTheory.Measure S)
+  [MeasureTheory.IsProbabilityMeasure μ] [StandardBorelSpace S] [Nonempty S] {g : S → ℝ},
+  MeasureTheory.StronglyMeasurable g →
+    ∀ {M : ℝ},
+      (∀ (x : S), ‖g x‖ ≤ M) →
+        ∀ (n : ℕ),
+          (OptimizationDynamics.markovTrajectoryMeasure K μ)[fun ω ↦ g (ω (n + 1)) |
+              ↑MeasureTheory.Filtration.piLE n] =ᵐ[OptimizationDynamics.markovTrajectoryMeasure K μ]
+            fun ω ↦ OptimizationDynamics.markovOperator K g (ω n)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.markovTrajectoryMeasure_condExp_succ
+
+/--
+info: @OptimizationDynamics.markovTrajectoryMeasure_condExp_add : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  (K : ProbabilityTheory.Kernel S S) [inst_1 : ProbabilityTheory.IsMarkovKernel K] (μ : MeasureTheory.Measure S)
+  [MeasureTheory.IsProbabilityMeasure μ] [StandardBorelSpace S] [Nonempty S] {g : S → ℝ},
+  MeasureTheory.StronglyMeasurable g →
+    ∀ {M : ℝ},
+      (∀ (x : S), ‖g x‖ ≤ M) →
+        ∀ (n k : ℕ),
+          (OptimizationDynamics.markovTrajectoryMeasure K μ)[fun ω ↦ g (ω (n + k)) |
+              ↑MeasureTheory.Filtration.piLE n] =ᵐ[OptimizationDynamics.markovTrajectoryMeasure K μ]
+            fun ω ↦ (OptimizationDynamics.markovOperator K)^[k] g (ω n)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.markovTrajectoryMeasure_condExp_add
+
+/--
+info: @OptimizationDynamics.markov_chain_strong_markov : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  (K : ProbabilityTheory.Kernel S S) [inst_1 : ProbabilityTheory.IsMarkovKernel K] (μ : MeasureTheory.Measure S)
+  [MeasureTheory.IsProbabilityMeasure μ] [StandardBorelSpace S] [Nonempty S] {τ : (ℕ → S) → WithTop ℕ}
+  (hτ : MeasureTheory.IsStoppingTime MeasureTheory.Filtration.piLE τ),
+  (∀ᵐ (ω : ℕ → S) ∂OptimizationDynamics.markovTrajectoryMeasure K μ, τ ω ≠ ⊤) →
+    ∀ {g : S → ℝ},
+      MeasureTheory.StronglyMeasurable g →
+        ∀ {M : ℝ},
+          (∀ (x : S), ‖g x‖ ≤ M) →
+            ∀ (k : ℕ),
+              (OptimizationDynamics.markovTrajectoryMeasure K
+                    μ)[MeasureTheory.stoppedValue (fun n ω ↦ g (ω (n + k))) τ |
+                  hτ.measurableSpace] =ᵐ[OptimizationDynamics.markovTrajectoryMeasure K μ]
+                fun ω ↦ (OptimizationDynamics.markovOperator K)^[k] g (ω (τ ω).untopA)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.markov_chain_strong_markov
+
+/--
+info: @OptimizationDynamics.ControlledMarkovProcess.stationaryHistoryPolicy : {S : Type u_1} →
+  [inst : MeasurableSpace S] →
+    {A : Type u_2} →
+      [inst_1 : MeasurableSpace A] →
+        ProbabilityTheory.Kernel S A →
+          (n : ℕ) → ProbabilityTheory.Kernel (OptimizationDynamics.ControlledMarkovProcess.History n) A
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.ControlledMarkovProcess.stationaryHistoryPolicy
+
+/--
+info: @OptimizationDynamics.ControlledMarkovProcess.historyTransition_stationaryHistoryPolicy : ∀ {S : Type u_1}
+  [inst : MeasurableSpace S] {A : Type u_2} [inst_1 : MeasurableSpace A]
+  (P : OptimizationDynamics.ControlledMarkovProcess S A) (π : ProbabilityTheory.Kernel S A)
+  [ProbabilityTheory.IsMarkovKernel π] (n : ℕ),
+  P.historyTransition (OptimizationDynamics.ControlledMarkovProcess.stationaryHistoryPolicy π) n =
+    OptimizationDynamics.markovHistoryKernel (P.policyTransition π) n
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.ControlledMarkovProcess.historyTransition_stationaryHistoryPolicy
+
+/--
+info: @OptimizationDynamics.ControlledMarkovProcess.trajectoryMeasure_stationaryHistoryPolicy : ∀ {S : Type u_1}
+  [inst : MeasurableSpace S] {A : Type u_2} [inst_1 : MeasurableSpace A]
+  (P : OptimizationDynamics.ControlledMarkovProcess S A) (π : ProbabilityTheory.Kernel S A)
+  [inst_2 : ProbabilityTheory.IsMarkovKernel π] (ν : MeasureTheory.Measure S),
+  P.trajectoryMeasure (OptimizationDynamics.ControlledMarkovProcess.stationaryHistoryPolicy π) ν =
+    OptimizationDynamics.markovTrajectoryMeasure (P.policyTransition π) ν
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.ControlledMarkovProcess.trajectoryMeasure_stationaryHistoryPolicy
+
+/--
+info: @OptimizationDynamics.ControlledMarkovProcess.stationary_policy_strong_markov : ∀ {S : Type u_1}
+  [inst : MeasurableSpace S] {A : Type u_2} [inst_1 : MeasurableSpace A]
+  (P : OptimizationDynamics.ControlledMarkovProcess S A) [StandardBorelSpace S] [Nonempty S]
+  (π : ProbabilityTheory.Kernel S A) [inst_4 : ProbabilityTheory.IsMarkovKernel π] (ν : MeasureTheory.Measure S)
+  [MeasureTheory.IsProbabilityMeasure ν] {τ : (ℕ → S) → WithTop ℕ}
+  (hτ : MeasureTheory.IsStoppingTime MeasureTheory.Filtration.piLE τ),
+  (∀ᵐ (ω : ℕ → S) ∂P.trajectoryMeasure (OptimizationDynamics.ControlledMarkovProcess.stationaryHistoryPolicy π) ν,
+      τ ω ≠ ⊤) →
+    ∀ {g : S → ℝ},
+      MeasureTheory.StronglyMeasurable g →
+        ∀ {M : ℝ},
+          (∀ (x : S), ‖g x‖ ≤ M) →
+            ∀ (k : ℕ),
+              (P.trajectoryMeasure (OptimizationDynamics.ControlledMarkovProcess.stationaryHistoryPolicy π)
+                    ν)[MeasureTheory.stoppedValue (fun n ω ↦ g (ω (n + k))) τ |
+                  hτ.measurableSpace] =ᵐ[P.trajectoryMeasure
+                  (OptimizationDynamics.ControlledMarkovProcess.stationaryHistoryPolicy π) ν]
+                fun ω ↦ (OptimizationDynamics.markovOperator (P.policyTransition π))^[k] g (ω (τ ω).untopA)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.ControlledMarkovProcess.stationary_policy_strong_markov

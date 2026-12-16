@@ -137,8 +137,10 @@ def verify_search_index(api: Path, modules: set[str], declarations: dict[str, st
         declarations[declaration] = f"api/{path}#{anchor(declaration)}"
 
 
-def upstream_links(text: str, page_path: Path, api: Path) -> str:
-    """Point references to upstream modules at the mathlib documentation."""
+def upstream_links(
+    text: str, page_path: Path, api: Path, dependency_sources: dict[str, str] | None = None
+) -> str:
+    """Resolve upstream imports to documentation or immutable dependency source."""
     external = {"Mathlib", "Lean", "Init", "Std", "Lake", "Batteries", "Aesop", "Qq"}
 
     def replace(match: re.Match[str]) -> str:
@@ -146,13 +148,17 @@ def upstream_links(text: str, page_path: Path, api: Path) -> str:
         if url.scheme or url.netloc or not url.path.endswith(".html"):
             return match[0]
         relative = posixpath.normpath((page_path.parent / url.path).as_posix())
-        if relative.split("/")[0].removesuffix(".html") not in external:
-            return match[0]
+        prefix = relative.split("/")[0].removesuffix(".html")
         if (api / relative).exists():
             return match[0]
-        target = f"https://leanprover-community.github.io/mathlib4_docs/{relative}"
-        if url.fragment:
-            target += f"#{url.fragment}"
+        if source := (dependency_sources or {}).get(prefix):
+            target = f"{source}/{relative.removesuffix('.html')}.lean"
+        elif prefix in external:
+            target = f"https://leanprover-community.github.io/mathlib4_docs/{relative}"
+            if url.fragment:
+                target += f"#{url.fragment}"
+        else:
+            return match[0]
         return f'href="{escape(target, quote=True)}"'
 
     return HTML_LINK.sub(replace, text)
@@ -168,9 +174,11 @@ def verify_project_links(output: Path, pages: set[str]) -> None:
             if link.scheme or link.netloc:
                 continue
             destination = (source.parent / unquote(link.path)).resolve() if link.path else source
+            if destination.is_dir():
+                destination /= "index.html"
             if not destination.is_relative_to(output) or not destination.is_file():
                 raise ValueError(f"{path} links to a missing page or file: {raw}")
-            if link.fragment:
+            if link.fragment and link.fragment != "top":
                 if destination not in identifiers:
                     document = destination.read_text(encoding="utf-8")
                     identifiers[destination] = {
@@ -181,7 +189,13 @@ def verify_project_links(output: Path, pages: set[str]) -> None:
 
 
 def copy_api(
-    api: Path, output: Path, modules: set[str], results: set[str], *, preview: bool
+    api: Path,
+    output: Path,
+    modules: set[str],
+    results: set[str],
+    *,
+    preview: bool,
+    dependency_sources: dict[str, str] | None = None,
 ) -> None:
     """Copy the generated web assets and add links back to indexed results."""
     for source in sorted(api.rglob("*")):
@@ -198,7 +212,7 @@ def copy_api(
                 raise ValueError(f"Search data includes a module outside the release: {module}")
         target = output / "api" / path
         target.parent.mkdir(parents=True, exist_ok=True)
-        if path.parts[0] != CORE or path.suffix != ".html":
+        if path.suffix != ".html":
             shutil.copyfile(source, target)
             continue
         text = source.read_text(encoding="utf-8")
@@ -215,8 +229,9 @@ def copy_api(
             link = href(f"{index}#{anchor(name)}", "Result, provenance, and citations")
             return f'{match[0]}<p class="lig-result-link">{link}</p>'
 
-        text = DECL_TAG.sub(annotate, text)
-        target.write_text(upstream_links(text, path, api), encoding="utf-8")
+        if path.parts[0] == CORE:
+            text = DECL_TAG.sub(annotate, text)
+        target.write_text(upstream_links(text, path, api, dependency_sources), encoding="utf-8")
 
 
 def related_papers(
@@ -707,7 +722,20 @@ def build(root: Path, output: Path, *, preview: bool, current: bool = False) -> 
             verification=verification,
         )
         results = records.keys() | papers.keys() | {tag.decl for tag in export.classifications}
-        copy_api(api_dir, staged, modules, results, preview=preview)
+        dependency_sources = {}
+        for package in json.loads((root / "lake-manifest.json").read_text())["packages"]:
+            if package["name"].strip("«»") == "fixed-point-theorems":
+                dependency_sources["FixedPointTheorems"] = (
+                    f"{package['url'].removesuffix('.git')}/blob/{package['rev']}"
+                )
+        copy_api(
+            api_dir,
+            staged,
+            modules,
+            results,
+            preview=preview,
+            dependency_sources=dependency_sources,
+        )
         for name in ("style.css", "results.js"):
             shutil.copyfile(root / "site" / name, staged / name)
         shutil.copyfile(root / "CITATION.cff", staged / "CITATION.cff")
@@ -727,7 +755,10 @@ def build(root: Path, output: Path, *, preview: bool, current: bool = False) -> 
         registry_pages = {
             path.relative_to(staged).as_posix() for path in (staged / "registry").rglob("*.html")
         }
-        verify_project_links(staged, set(values) | registry_pages)
+        api_pages = {
+            path.relative_to(staged).as_posix() for path in (staged / "api").rglob("*.html")
+        }
+        verify_project_links(staged, set(values) | registry_pages | api_pages)
         status_file = root / ".lake/build/publication-status.json"
         if status_file.exists():
             shutil.copyfile(status_file, staged / "registry/publication-status.json")

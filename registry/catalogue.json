@@ -84449,6 +84449,569 @@
       ]
     },
     {
+      "id": "ODR-7332bd0d17d75f7497765b869b7bc40c",
+      "introduced": {
+        "commit": "e486f3e0485e5b3f2c20b1faa6c29b6b95162f74",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Probability/ItoIntegral.lean",
+        "declaration_token": "existsUnique_brownian_ito_integral",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.existsUnique_brownian_ito_integral",
+      "bindings": [
+        "OptimizationDynamics.existsUnique_brownian_ito_integral"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Constructed unique predictable square-integrable integral for original filtered real Brownian data",
+          "statement": "**A constructed unique square-integrable Brownian Ito integral.** Original filtered Brownian\ndata construct the unique predictable L2 integral, including zero horizon, with its actual\nincrement law and norm isometry. This differs from [mathfin2026ito] by exposing the existing\ndense-completion construction as a unique native operator determined by original predictable\nrectangles, and specializing it to the constructed Wiener probability. ",
+          "assumptions": [
+            "Parameter Ω: Type u_1",
+            "Parameter mΩ: MeasurableSpace Ω",
+            "Parameter μ: MeasureTheory.Measure Ω",
+            "Hypothesis inst._@.OptimizationDynamics.Probability.ItoIntegral.1930757709._hygCtx._hyg.7: MeasureTheory.IsProbabilityMeasure μ",
+            "Parameter ℱ: MeasureTheory.Filtration NNReal mΩ",
+            "Parameter B: NNReal → Ω → ℝ",
+            "Hypothesis hB: ProbabilityTheory.IsFilteredPreBrownian B ℱ μ",
+            "Parameter T: NNReal"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "The exact attributed source constructs the terminal predictable L2 Brownian integral by extending original increment sums along a proved dense predictable span. The present public interface reuses that construction, proves uniqueness from the original predictable rectangle laws, and specializes it to the constructed continuous-path Wiener probability. This is a formalization and integration of known stochastic integration mathematics.",
+            "literature": [
+              {
+                "key": "mathfin2026ito",
+                "locator": "Filtered.CommonIntegral: dense predictable completion",
+                "relationship": "known-statement",
+                "comparison": "CommonIntegral.itoIntegralCLMT is the original continuous extension of actual Brownian increment sums, with its proved norm isometry. CommonPredictable proves dense predictable rectangles and CommonL2 gives their original elementary increment identity. The public existence-and-uniqueness statement combines these existing proofs and adds the native constructed Wiener specialization. The mathematical construction is retained."
+              }
+            ],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.existsUnique_brownian_ito_integral; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/e486f3e0485e5b3f2c20b1faa6c29b6b95162f74/OptimizationDynamics/Probability/ItoIntegral.lean#L108"
+              },
+              {
+                "source": "Exact upstream Lean source (automated code comparison)",
+                "query": "Constructed terminal integral, norm isometry, dense predictable rectangles and original elementary increment values",
+                "date": "2026-12-16",
+                "url": "https://github.com/formal-applied-math/formal-mathfin/blob/61178a4b01dcf27f4da05705c876d2dd6f6ae6c5/MathFin/Probability/Brownian/Ito/Filtered/CommonIntegral.lean"
+              }
+            ],
+            "limitations": "The comparison covers the exact selected source proofs and the pinned native probability APIs. It is not an exhaustive external literature search or independent human review. Unknown theorem authorship remains unassigned. The result is a terminal real predictable L2 integral on finite horizons, including zero; continuous martingale versions, general Ito formulas, local or semimartingale integration and SDE existence are outside its statement.",
+            "confidence": "not_claimed",
+            "assessment_method": "Automated direct comparison of exact upstream Lean constructions, compiled native theorem statements and checked Wiener regressions; no external mathematical literature search or human novelty review",
+            "potential_contribution": "A reusable unique continuous-linear-operator interface over the native predictable L2 space, explicit agreement with original event-weighted Brownian increments, and an actual Wiener-space specialization. Regression proofs compute the interval norm and centering of a nonconstant past-gated integrand. No new stochastic integration theorem or mathematical priority is claimed."
+          },
+          "version": 1,
+          "formal_statement": "∀ {Ω : Type u_1} {mΩ : MeasurableSpace.{u_1} Ω} {μ : @MeasureTheory.Measure.{u_1} Ω mΩ}\n  [inst : @MeasureTheory.IsProbabilityMeasure.{u_1} Ω mΩ μ]\n  {ℱ : @MeasureTheory.Filtration.{u_1, 0} Ω NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder) mΩ}\n  {B : NNReal → Ω → Real},\n  @ProbabilityTheory.IsFilteredPreBrownian.{u_1} Ω mΩ B ℱ μ →\n    ∀ (T : NNReal),\n      @ExistsUnique.{u_1 + 1}\n        (@ContinuousLinearMap.{0, 0, u_1, u_1} Real Real Real.semiring Real.semiring\n          (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))\n          (↥(@OptimizationDynamics.PredictableL2.{u_1} Ω mΩ μ ℱ T))\n          (@UniformSpace.toTopologicalSpace.{u_1} (↥(@OptimizationDynamics.PredictableL2.{u_1} Ω mΩ μ ℱ T))\n            (@PseudoMetricSpace.toUniformSpace.{u_1} (↥(@OptimizationDynamics.PredictableL2.{u_1} Ω mΩ μ ℱ T))\n              (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1}\n                (↥(@OptimizationDynamics.PredictableL2.{u_1} Ω mΩ μ ℱ T))\n                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1}\n                  (↥(@OptimizationDynamics.PredictableL2.{u_1} Ω mΩ μ ℱ T))\n                  (@MeasureTheory.Lp.instNormedAddCommGroup.{u_1, 0} (Prod.{0, u_1} NNReal Ω) Real\n                    (@MeasureTheory.Filtration.predictable.{u_1, 0} Ω NNReal mΩ\n                      (@PartialOrder.toPreorder.{0} NNReal\n                        (@SemilatticeInf.toPartialOrder.{0} NNReal\n                          (@Lattice.toSemilatticeInf.{0} NNReal\n                            (@DistribLattice.toLattice.{0} NNReal\n                              (@instDistribLatticeOfLinearOrder.{0} NNReal NNReal.instLinearOrder)))))\n                      NNReal.instOrderBot ℱ)\n                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)\n                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)\n                        (@AddMonoidWithOne.toNatCast.{0} ENNReal\n                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))\n                        OptimizationDynamics.PredictableL2._proof_1))\n                    (@MathFin.FilteredIto.CommonPredictable.trimMeasureT.{u_1} Ω mΩ μ T ℱ) Real.normedAddCommGroup\n                    fact_one_le_two_ennreal)))))\n          (@AddSubmonoidClass.toAddCommMonoid.{u_1, u_1}\n            (@MeasureTheory.AEEqFun.{u_1, 0} (Prod.{0, u_1} NNReal Ω) Real\n              (@MeasureTheory.Filtration.predictable.{u_1, 0} Ω NNReal mΩ\n                (@PartialOrder.toPreorder.{0} NNReal\n                  (@SemilatticeInf.toPartialOrder.{0} NNReal\n                    (@Lattice.toSemilatticeInf.{0} NNReal\n                      (@DistribLattice.toLattice.{0} NNReal\n                        (@instDistribLatticeOfLinearOrder.{0} NNReal NNReal.instLinearOrder)))))\n                NNReal.instOrderBot ℱ)\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real\n                  (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Real\n                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup))))\n              (@MathFin.FilteredIto.CommonPredictable.trimMeasureT.{u_1} Ω mΩ μ T ℱ))\n            (@MeasureTheory.AEEqFun.instAddCommMonoid.{u_1, 0} (Prod.{0, u_1} NNReal Ω) Real\n              (@MeasureTheory.Filtration.predictable.{u_1, 0} Ω NNReal mΩ\n                (@PartialOrder.toPreorder.{0} NNReal\n                  (@SemilatticeInf.toPartialOrder.{0} NNReal\n                    (@Lattice.toSemilatticeInf.{0} NNReal\n                      (@DistribLattice.toLattice.{0} NNReal\n                        (@instDistribLatticeOfLinearOrder.{0} NNReal NNReal.instLinearOrder)))))\n                NNReal.instOrderBot ℱ)\n              (@MathFin.FilteredIto.CommonPredictable.trimMeasureT.{u_1} Ω mΩ μ T ℱ)\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real\n                  (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Real\n                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup))))\n              Real.instAddCommMonoid ⋯)\n            (@AddSubgroup.{u_1}\n              (@MeasureTheory.AEEqFun.{u_1, 0} (Prod.{0, u_1} NNReal Ω) Real\n                (@MeasureTheory.Filtration.predictable.{u_1, 0} Ω NNReal mΩ\n                  (@PartialOrder.toPreorder.{0} NNReal\n                    (@SemilatticeInf.toPartialOrder.{0} NNReal\n                      (@Lattice.toSemilatticeInf.{0} NNReal\n                        (@DistribLattice.toLattice.{0} NNReal\n                          (@instDistribLatticeOfLinearOrder.{0} NNReal NNReal.instLinearOrder)))))\n                  NNReal.instOrderBot ℱ)\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real\n                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Real\n                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup))))\n                (@MathFin.FilteredIto.CommonPredictable.trimMeasureT.{u_1} Ω mΩ μ T ℱ))\n              (@MeasureTheory.AEEqFun.instAddGroup.{u_1, 0} (Prod.{0, u_1} NNReal Ω) Real\n                (@MeasureTheory.Filtration.predictable.{u_1, 0} Ω NNReal mΩ\n                  (@PartialOrder.toPreorder.{0} NNReal\n                    (@SemilatticeInf.toPartialOrder.{0} NNReal\n                      (@Lattice.toSemilatticeInf.{0} NNReal\n                        (@DistribLattice.toLattice.{0} NNReal\n                          (@instDistribLatticeOfLinearOrder.{0} NNReal NNReal.instLinearOrder)))))\n                  NNReal.instOrderBot ℱ)\n                (@MathFin.FilteredIto.CommonPredictable.trimMeasureT.{u_1} Ω mΩ μ T ℱ)\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real\n                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Real\n                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup))))\n                (@AddCommGroup.toAddGroup.{0} Real\n                  (@NormedAddCommGroup.toAddCommGroup.{0} Real Real.normedAddCommGroup))\n                ⋯))\n            (@AddSubgroup.instSetLike.{u_1}\n              (@MeasureTheory.AEEqFun.{u_1, 0} (Prod.{0, u_1} NNReal Ω) Real\n                (@MeasureTheory.Filtration.predictable.{u_1, 0} Ω NNReal mΩ\n                  (@PartialOrder.toPreorder.{0} NNReal\n                    (@SemilatticeInf.toPartialOrder.{0} NNReal\n                      (@Lattice.toSemilatticeInf.{0} NNReal\n                        (@DistribLattice.toLattice.{0} NNReal\n                          (@instDistribLatticeOfLinearOrder.{0} NNReal NNReal.instLinearOrder)))))\n                  NNReal.instOrderBot ℱ)\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real\n                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Real\n                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup))))\n                (@MathFin.FilteredIto.CommonPredictable.trimMeasureT.{u_1} Ω mΩ μ T ℱ))\n              (@MeasureTheory.AEEqFun.instAddGroup.{u_1, 0} (Prod.{0, u_1} NNReal Ω) Real\n                (@MeasureTheory.Filtration.predictable.{u_1, 0} Ω NNReal mΩ\n                  (@PartialOrder.toPreorder.{0} NNReal\n                    (@SemilatticeInf.toPartialOrder.{0} NNReal\n                      (@Lattice.toSemilatticeInf.{0} NNReal\n                        (@DistribLattice.toLattice.{0} NNReal\n                          (@instDistribLatticeOfLinearOrder.{0} NNReal NNReal.instLinearOrder)))))\n                  NNReal.instOrderBot ℱ)\n                (@MathFin.FilteredIto.CommonPredictable.trimMeasureT.{u_1} Ω mΩ μ T ℱ)\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real\n                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Real\n                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup))))\n                (@AddCommGroup.toAddGroup.{0} Real\n                  (@NormedAddCommGroup.toAddCommGroup.{0} Real Real.normedAddCommGroup))\n                ⋯))\n            ⋯ (@OptimizationDynamics.PredictableL2.{u_1} Ω mΩ μ ℱ T))\n          (↥(@MeasureTheory.Lp.{0, u_1} Ω Real mΩ Real.normedAddCommGroup\n              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)\n                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)\n                  (@AddMonoidWithOne.toNatCast.{0} ENNReal\n                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))\n                  ⋯))\n              μ))\n          (@UniformSpace.toTopologicalSpace.{u_1}\n            (↥(@MeasureTheory.Lp.{0, u_1} Ω Real mΩ Real.normedAddCommGroup\n                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)\n                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)\n                    (@AddMonoidWithOne.toNatCast.{0} ENNReal\n                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))\n                    ⋯))\n                μ))\n            (@PseudoMetricSpace.toUniformSpace.{u_1}\n              (↥(@MeasureTheory.Lp.{0, u_1} Ω Real mΩ Real.normedAddCommGroup\n                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)\n                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)\n                      (@AddMonoidWithOne.toNatCast.{0} ENNReal\n                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))\n                      ⋯))\n                  μ))\n              (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1}\n                (↥(@MeasureTheory.Lp.{0, u_1} Ω Real mΩ Real.normedAddCommGroup\n                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)\n                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)\n                        (@AddMonoidWithOne.toNatCast.{0} ENNReal\n                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))\n                        ⋯))\n                    μ))\n                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1}\n                  (↥(@MeasureTheory.Lp.{0, u_1} Ω Real mΩ Real.normedAddCommGroup\n                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)\n                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)\n                          (@AddMonoidWithOne.toNatCast.{0} ENNReal\n                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))\n                          ⋯))\n                      μ))\n                  (@MeasureTheory.Lp.instNormedAddCommGroup.{u_1, 0} Ω Real mΩ\n                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)\n                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)\n                        (@AddMonoidWithOne.toNatCast.{0} ENNReal\n                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))\n                        ⋯))\n                    μ Real.normedAddCommGroup fact_one_le_two_ennreal)))))\n          (@AddSubmonoidClass.toAddCommMonoid.{u_1, u_1}\n            (@MeasureTheory.AEEqFun.{u_1, 0} Ω Real mΩ\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real\n                  (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Real\n                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup))))\n              μ)\n            (@MeasureTheory.AEEqFun.instAddCommMonoid.{u_1, 0} Ω Real mΩ μ\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real\n                  (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Real\n                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup))))\n              Real.instAddCommMonoid ⋯)\n            (@AddSubgroup.{u_1}\n              (@MeasureTheory.AEEqFun.{u_1, 0} Ω Real mΩ\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real\n                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Real\n                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup))))\n                μ)\n              (@MeasureTheory.AEEqFun.instAddGroup.{u_1, 0} Ω Real mΩ μ\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real\n                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Real\n                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup))))\n                (@AddCommGroup.toAddGroup.{0} Real\n                  (@NormedAddCommGroup.toAddCommGroup.{0} Real Real.normedAddCommGroup))\n                ⋯))\n            (@AddSubgroup.instSetLike.{u_1}\n              (@MeasureTheory.AEEqFun.{u_1, 0} Ω Real mΩ\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real\n                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Real\n                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup))))\n                μ)\n              (@MeasureTheory.AEEqFun.instAddGroup.{u_1, 0} Ω Real mΩ μ\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real\n                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Real\n                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup))))\n                (@AddCommGroup.toAddGroup.{0} Real\n                  (@NormedAddCommGroup.toAddCommGroup.{0} Real Real.normedAddCommGroup))\n                ⋯))\n            ⋯\n            (@MeasureTheory.Lp.{0, u_1} Ω Real mΩ Real.normedAddCommGroup\n              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)\n                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)\n                  (@AddMonoidWithOne.toNatCast.{0} ENNReal\n                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))\n                  ⋯))\n              μ))\n          (@MeasureTheory.Lp.instModule.{u_1, 0, 0} (Prod.{0, u_1} NNReal Ω) Real Real\n            (@MeasureTheory.Filtration.predictable.{u_1, 0} Ω NNReal mΩ\n              (@PartialOrder.toPreorder.{0} NNReal\n                (@SemilatticeInf.toPartialOrder.{0} NNReal\n                  (@Lattice.toSemilatticeInf.{0} NNReal\n                    (@DistribLattice.toLattice.{0} NNReal\n                      (@instDistribLatticeOfLinearOrder.{0} NNReal NNReal.instLinearOrder)))))\n              NNReal.instOrderBot ℱ)\n            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)\n              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)\n                (@AddMonoidWithOne.toNatCast.{0} ENNReal\n                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))\n                OptimizationDynamics.PredictableL2._proof_1))\n            (@MathFin.FilteredIto.CommonPredictable.trimMeasureT.{u_1} Ω mΩ μ T ℱ) Real.normedAddCommGroup\n            (@NormedCommRing.toNormedRing.{0} Real Real.normedCommRing)\n            (@Semiring.toModule.{0} Real\n              (@Ring.toSemiring.{0} Real\n                (@NormedRing.toRing.{0} Real (@NormedCommRing.toNormedRing.{0} Real Real.normedCommRing))))\n            Real.isBoundedSMul)\n          (@MeasureTheory.Lp.instModule.{u_1, 0, 0} Ω Real Real mΩ\n            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)\n              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)\n                (@AddMonoidWithOne.toNatCast.{0} ENNReal\n                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))\n                ⋯))\n            μ Real.normedAddCommGroup (@NormedCommRing.toNormedRing.{0} Real Real.normedCommRing)\n            (@Semiring.toModule.{0} Real\n              (@Ring.toSemiring.{0} Real\n                (@NormedRing.toRing.{0} Real (@NormedCommRing.toNormedRing.{0} Real Real.normedCommRing))))\n            Real.isBoundedSMul))\n        fun I => @OptimizationDynamics.IsBrownianItoIntegral.{u_1} Ω mΩ μ inst ℱ B T I",
+          "statement_fingerprint": "dd2a824c4da88c680584dc106c8a7e5b03395d4f8f1ca0702703f616e7d46b97",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "e486f3e0485e5b3f2c20b1faa6c29b6b95162f74",
+            "path": "OptimizationDynamics/Probability/ItoIntegral.lean",
+            "line": 108,
+            "end_line": 118,
+            "source_sha256": "e5845e55e85e6c539a760f5cef3d88d1034ca0af0cee73c2bdaed9635dd6909f",
+            "declaration": "OptimizationDynamics.existsUnique_brownian_ito_integral",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "cite",
+            "key": "mathfin2026ito",
+            "locator": "Filtered.CommonIntegral: dense predictable completion",
+            "relation": "adapted",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "737338e0f3952001587313dfc8b21b3f7c3305735641af0dab1230e8902d5509",
+          "semantic_dependencies": [
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.TBoundedSP",
+              "fingerprint": "7a4104f0619d68b076cf62290c9f6221bfda2d2c9f5ac5604b35223c78f766be"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.TBoundedSP._proof_1",
+              "fingerprint": "ac86d5b5e9858c7418a515aa6ba833bcbdda5b8a4e2f64678b48c000e3fdf417"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.TBoundedSP._proof_3",
+              "fingerprint": "460cd62e60d48fecaeedca8f9c4f55e7d0d3524c241d809d8c0bd00c44432edc"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.TBoundedSP._proof_4",
+              "fingerprint": "aeb910114c289e38f684411e1a5171c91c59654453161bedd07d0fa34319cb66"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.instIsFiniteMeasureProdNNRealTrimMeasureT",
+              "fingerprint": "224e89eb862c7b98e5cb81d01e6915400222dd3ae59beb1fd043f698c589340f"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.iocSPT",
+              "fingerprint": "d808ca8aa6135c2c22103c273aa9c87630fd1c92cc87177fb6e0d9315161e916"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.iocSPT._proof_2",
+              "fingerprint": "c03560d71a4d4b479653764127cbd0112ef2fa03553b596050814d84690ed8bf"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.memLp_uncurry_of_isFiniteMeasure",
+              "fingerprint": "b15493d033d1bbc5dc6df0bc8af922613c8e56eaed0aafb549ed79cbea8ecc2f"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure",
+              "fingerprint": "7426619c6575680e7ad6f3864504a9675e2471e8e6114d8e9de394ca547aaf8d"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_1",
+              "fingerprint": "038e286116fee2c4c1b5def705df741aecd4d40ebde1f33a640385ab98e4920f"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_2",
+              "fingerprint": "da8f9b7514dcee582672051f3798e0789edb76a05004195f68ddd16ed2378073"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_3",
+              "fingerprint": "af84f1ac11dbe1731ad60fe65764a2408c177b71162053f4a608c20783bae136"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_4",
+              "fingerprint": "e1a550f49cf058260a145ec5b6fda9ba459a9af5c12ea721fec1bdff6bcf816a"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_5",
+              "fingerprint": "1e3f23c4bb8c0c704736251957a7e693d7fa55c36ae7dd78fed79d891f091ace"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_6",
+              "fingerprint": "6c2db1a085399102c61d8f5a9a8f047f2bbe7fd7c520aa3f739205a413149d28"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyT",
+              "fingerprint": "3d9afdd9f09befcd1d7f3ab27eee753c451ff3d66c522358242e29b0a84c7529"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleProcessL2T._proof_1",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.timeMeasureT",
+              "fingerprint": "4d232c3b0445296aab05cf78088388af5247f6e324d88e5f0b6b28dbf103b1f8"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.trimMeasureT",
+              "fingerprint": "3ca9ad0eca85324b22050302f40c6f532ffab26fe0e3326a10ecca2875ffc6f4"
+            },
+            {
+              "decl": "MathFin.ItoIntegralL2.timeMeasure",
+              "fingerprint": "8682b570362ece473d8509f603e37607b4c7dfd85d77f9e1563f42eab2758664"
+            },
+            {
+              "decl": "MeasureTheory.Filtration.predictable_le_prod",
+              "fingerprint": "590e1c069fd7ff365b15ca702a9a73884a1720997ace4898620ba7b94cb2541a"
+            },
+            {
+              "decl": "OptimizationDynamics.IsBrownianItoIntegral",
+              "fingerprint": "5cf517f3fc2fb1a8e73123ce70f4c17b666609728d3d56a9c99207b005c76185"
+            },
+            {
+              "decl": "OptimizationDynamics.IsBrownianItoIntegral._proof_1",
+              "fingerprint": "d1aa2c329c710168e63da75a971e54f184fdd4420c5ac5f08e90854b6a64e429"
+            },
+            {
+              "decl": "OptimizationDynamics.PredictableL2",
+              "fingerprint": "82eaf6465e0b81dc7a355c19088a0abd1fb66a4dc370a4095df29267817ba56d"
+            },
+            {
+              "decl": "OptimizationDynamics.PredictableL2._proof_1",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
+            },
+            {
+              "decl": "OptimizationDynamics.predictableIndicator._proof_1",
+              "fingerprint": "af84f1ac11dbe1731ad60fe65764a2408c177b71162053f4a608c20783bae136"
+            },
+            {
+              "decl": "OptimizationDynamics.predictableIndicator._proof_2",
+              "fingerprint": "e1a550f49cf058260a145ec5b6fda9ba459a9af5c12ea721fec1bdff6bcf816a"
+            },
+            {
+              "decl": "OptimizationDynamics.predictableIndicator._proof_3",
+              "fingerprint": "c7bef830fb7b27c6218da3657e41b9bd156c063c10cdd010cfa233c2541de582"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet",
+              "fingerprint": "8c093fc5c96192b1628889834b4370afe77ac5782aaa7fad03a074e007349c6a"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.I",
+              "fingerprint": "ed388e64f2e3f554899b83e67e0404c7af456024b634917dc84939560eb3b748"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.IocProd",
+              "fingerprint": "4536d44d42803004954247c28fe0b99fc2d579e848715d7831b9fee57f86393f"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.IocProd._proof_1",
+              "fingerprint": "580e9e83890a0f51f818da83575cdf4469f15cf5ebf7ad1c21a913eb8305b933"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.IocProd._proof_2",
+              "fingerprint": "7f3e8139a27556767b56968d447978018a577ef721327dd0a62984d5ac339e75"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.IocProd._proof_3",
+              "fingerprint": "b0629a3b00b1c050bdfd57b8174364624891498b68b4841e7f61959903ccfa70"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.empty._proof_2",
+              "fingerprint": "45a920ffe77b4e9d31e87e972ac9d24996b4688778be70132568d8c3c999f5ca"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.indicator",
+              "fingerprint": "47f6f0d0630d990726b0eca2c6d7a369923a3f3e7138329c5243e33531e69884"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.indicator._proof_1",
+              "fingerprint": "ccf2881412e65ab8692bb571ebe8f1c82899b284dd7692ad2fb441e0328d949c"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.indicator._proof_2",
+              "fingerprint": "e0fb01a4996702638934726f9de73871182e5e82924355d03a6988f54774a783"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.indicator._proof_3",
+              "fingerprint": "f693e4979bdd7b75970b3b1f4acd32808ab7b29855a44caf2c68887552a06b91"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.indicator._proof_4",
+              "fingerprint": "f0d6aa2db4ed3b22ab95d3ccbfa102feb15bd91668741f81b14dc6e797c5caf2"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.indicator._proof_5",
+              "fingerprint": "fe4b97a9db199857167c65204e8f343b031d64488688395326dd674c2ac83fd1"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.indicator._proof_7",
+              "fingerprint": "1a3608395bd9f7fd7e2b561b37f4b501671f3c5ae034c6672caa3dcde3cf1d3c"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.mk",
+              "fingerprint": "2fc8f43a3952c8129465d9eca2cbbeb11ecdbcc03cdd57598b52faab9c498718"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.set",
+              "fingerprint": "d8103755e52c9a9680eed94c88d48bcc79f6966d17940ed376fa0ab79b09fbba"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.setBot",
+              "fingerprint": "4c5f0bf8e80ec4cb05766bde932a8b2dbcbd0e318a164c4971d4633c1c5271ba"
+            },
+            {
+              "decl": "ProbabilityTheory.IsFilteredPreBrownian",
+              "fingerprint": "67b7f0895c8662bb9a65c1d11e43ef9e54277f1070e77dc572cfecc21c1dd6d5"
+            },
+            {
+              "decl": "ProbabilityTheory.IsFilteredPreBrownian.mk",
+              "fingerprint": "094bfb126679c9cf92dcc2d237ea616d842e024fbf2229c70df1d3f2138b5402"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess",
+              "fingerprint": "7e6fc0d4a71574c84bd2ff4ac0dc79232b3b30948298e92851ab2b7cac4afd7b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd",
+              "fingerprint": "6c3906f9768554ebe0ae224318319c3dd66875e14a719bb2a88860d25c207c80"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd._proof_1",
+              "fingerprint": "c7866678600294bedec6f72099eaaf1131dd157daf761209c2dba0fa2646f896"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd._proof_2",
+              "fingerprint": "129e1d792798336aec9ff27dcad766fbc6dcf818915c82fb3eca0b4522177c6f"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd._proof_3",
+              "fingerprint": "c98410c86ba3c860bca8b62f10697b98215b509d27dcef5a5a60299ab08b2e25"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd._proof_6",
+              "fingerprint": "d249a8edb465b7a9ebc0c8aa6236ef8c6fdafa78727453dbff1b23f258d4a1a2"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd._proof_7",
+              "fingerprint": "28052dd6ac7c796b63e4a160ef9b0bf3648fac2fb9b25a72ad05f3e5beabfa82"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup",
+              "fingerprint": "642b5cc5fa0621d20bdd641a649f3e6f6b2c8069852528feb9b1dce2837de51a"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_1",
+              "fingerprint": "6cbbe05e2e8843cc6e019abb3c495580c33f8dffc9c81c5cd00c8aed64ae8ca2"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_10",
+              "fingerprint": "2c88ae61039315ca336944357962842785de2516ddf433bf167dd89d63a29533"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_11",
+              "fingerprint": "575703c79327682df57944b30c76ce1de1bad487d81b89fae7a1fa337b57ded5"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_2",
+              "fingerprint": "2037df419a2afe76cd0d42572be326ce6aae1f34eef25a5af86138d23180ca33"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_3",
+              "fingerprint": "2e69236001a59dc3eed8b4b59226b8432a4f0dc4feb4924aa229fa3dbd522f5d"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_4",
+              "fingerprint": "4a333da01a8575de8deeb49bcbb9594f097b7e65a8b4a0bd32f68451009ce962"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_5",
+              "fingerprint": "5c5f07ebd9b0ef48761dfe4eb00f95143776a3bf06318322f66f404f6cae630b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_6",
+              "fingerprint": "cc0aa78f8c9936022544a4f22623781153292d9f0e112cb1a225d0e509fa8a0a"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_7",
+              "fingerprint": "07b52f7891f2dff56e09148a8799ba22e511ec4aaaebcaa74c46a98217ea454c"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_8",
+              "fingerprint": "a2fc3421ed901e0b00e1e2fdb5a7013aed9fcf6d51e84771663fe843c4f0a5c4"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_9",
+              "fingerprint": "60492146e3fb10a0ee770ed8735d93c7a801ebd6f87520fe551bf445dab3f2d5"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule",
+              "fingerprint": "a4ffb4b9df61f1a51a438462a3ed4badb35d0ee3d7845a506ec6045e43c1ac71"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_1",
+              "fingerprint": "84f7d0983ddd8f9e816025b897e6f470ec139abc4eb664203216f1ad1fd477d3"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_2",
+              "fingerprint": "bd457ec511026191bae9b0a0fdc2799cf983945136749d230ccdc2b337293ea9"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_3",
+              "fingerprint": "3ad83e0eccd5169cc7fbda176dbce6a03c1c1b8b0623bc23816f132d2b119f4a"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_4",
+              "fingerprint": "3e60d041831e1526c9a8928c9516a221d57922fb8fba961487de06e67041f974"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_5",
+              "fingerprint": "e3d7092abf5ae1286b14b66cba7d6bc6df056942f589b13613aa74be6f24145d"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_6",
+              "fingerprint": "347c1069c526df4117391456d48a7a1b28a8b201edbb71f62f5dda6e761b7989"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg",
+              "fingerprint": "37a078539d4a06f9fc2f9b5727cf05fd8024a7eaabc31af6e354b060c4e56d22"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg._proof_1",
+              "fingerprint": "40efafe90b17faa09f9158c790f05839f9d99d4bc21c4d6c4254ea9430f9fc11"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg._proof_2",
+              "fingerprint": "6084af21147919be8a7d17a973cb8e12c765de83a9ccc7e38b054cac2135c605"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg._proof_3",
+              "fingerprint": "76481c31e8c4f89386edd3d6a6911894656e526812691dbf7f31eb97713a51b1"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg._proof_4",
+              "fingerprint": "5891023fec39da98af03a3bd61670ed75ce81d082c392ff52c0dd04f48bac7b4"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg._proof_6",
+              "fingerprint": "e3dd0c6ef73f64bbd3ba8167ce35fe541ee8eb17283ae134b6ad069df91a58a3"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul",
+              "fingerprint": "a82cf40957e316f6e9dfbad952d14bbcea6fb9ab1d09c6bba0841e93fab55090"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul._proof_1",
+              "fingerprint": "21fb222b4e543922bb078442d483ab6c54aaaa11bda34b38fb15a8921ec5014e"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul._proof_2",
+              "fingerprint": "60889006ccd1a73fb87f43be7d4a0f8a6af02147285b852d77263d1801fb86f2"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul._proof_3",
+              "fingerprint": "d6a7b815fad119c94ef464ce025fc8c04b1f3d2753811c03c85fe0c677442c8f"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul._proof_4",
+              "fingerprint": "de9b19d3aaacaa52cac2264ff707a334c14570cbde3828bb6dd49216e8d1434d"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul._proof_5",
+              "fingerprint": "be039ad7ab78639d3e36f2da32a80ed756689eed2824e570ac2e794e87c7ed94"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub",
+              "fingerprint": "9c5e82bd0e27e9ea5664a86baa4d864b3ddc172f56cfa7c69fd8969b293451f8"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub._proof_1",
+              "fingerprint": "c804491d88d871b925692003b544ec17d7b277c8f9d54ce5ae4a5ca858d561a7"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub._proof_2",
+              "fingerprint": "66ca4d75a7e9b61f8a7dd9284065ccb59ec467746e905a3deb6d7cfaa4eb8908"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub._proof_3",
+              "fingerprint": "7137cfaf3980d81070e5998583e20d610d95accf88e897b0ff3a3f005fdbfaab"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub._proof_6",
+              "fingerprint": "04ca6649d5e722f1dafc03e9c242e2085d7c4676d79869423ceb4ed9d4e17d9b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub._proof_7",
+              "fingerprint": "881974cb7b614f127855c7b564b06279c9dd359be15632b791dda55367715399"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero",
+              "fingerprint": "4332f6fe35754d1c44fa9b96ee1082437db3e61a931b2936e14d7dcb6c8e1cf6"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero._proof_1",
+              "fingerprint": "babaa9b4b58b03d7b60e63bd5daa2b03f2d212bf647c420d03601ec69a57df9d"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero._proof_2",
+              "fingerprint": "2e3c7a36ec891cc60a1fd15ea407722fdc42c36fa04fde0ba21e446bbadc1036"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero._proof_3",
+              "fingerprint": "a41b053f42ccab43230c104a63bfc436ef478cb633304efa2ff81e91ea83d4d4"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero._proof_4",
+              "fingerprint": "9e372f581d1176c58963600d0561bbed35c1f34cc1beb358eca88316ced48056"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero._proof_5",
+              "fingerprint": "569412069bc2705687983fb137f89bce72260bc51c5ffdc32f9d79907059362b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.measurable_value'._autoParam",
+              "fingerprint": "1b286e5bc8f1a0ff6c0805f13302361b343758444f95becb4b8eadfe9baa771b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.measurable_valueBot._autoParam",
+              "fingerprint": "1b286e5bc8f1a0ff6c0805f13302361b343758444f95becb4b8eadfe9baa771b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.mk",
+              "fingerprint": "61a4adf1175285b51bb7a0e9d7033dc1ffd88d878c02add78cd44756dfd10792"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.toFun",
+              "fingerprint": "440072be2c7555be4652108acad5450879c4d80ba114394db56e1f28f4dc4f25"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.value",
+              "fingerprint": "36597e4aff971bf04196a40d80e975a28b1241e5a994a5a4e255d468461f0ad6"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.valueBot",
+              "fingerprint": "7c3d7fcf1c4d263aaa818c549e5d0e73c0271492d0e0ff609093e055380a7a75"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-738281ea866555f0b52da3565f2480a1",
       "introduced": {
         "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
@@ -88740,6 +89303,634 @@
             {
               "decl": "OptimizationDynamics.ParametricOptimization.minimumValue",
               "fingerprint": "6cfe3e81a0d8a2e33823b35cdb5c63aaa6823c4b7861fa5bdbe4ccf5f573977e"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-78d9b5bd3c945d73afc16586f192c511",
+      "introduced": {
+        "commit": "e486f3e0485e5b3f2c20b1faa6c29b6b95162f74",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Probability/ItoIntegral.lean",
+        "declaration_token": "existsUnique_wiener_ito_integral",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.existsUnique_wiener_ito_integral",
+      "bindings": [
+        "OptimizationDynamics.existsUnique_wiener_ito_integral"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Constructed unique predictable square-integrable integral on the original continuous-path Wiener probability",
+          "statement": "**A constructed unique Ito integral on the actual Wiener probability.**\nNo process, law, filtered Brownian certificate or integral is supplied. This differs from\n[mathfin2026ito] by specializing its dense predictable completion to the original\nconstructed continuous-path Wiener probability and proving uniqueness from the original\ncoordinate increments. ",
+          "assumptions": [
+            "Parameter T: NNReal"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "The exact attributed source constructs the terminal predictable L2 Brownian integral by extending original increment sums along a proved dense predictable span. The present public interface reuses that construction, proves uniqueness from the original predictable rectangle laws, and specializes it to the constructed continuous-path Wiener probability. This is a formalization and integration of known stochastic integration mathematics.",
+            "literature": [
+              {
+                "key": "mathfin2026ito",
+                "locator": "Filtered.CommonIntegral on constructed Wiener space",
+                "relationship": "known-statement",
+                "comparison": "CommonIntegral.itoIntegralCLMT is the original continuous extension of actual Brownian increment sums, with its proved norm isometry. CommonPredictable proves dense predictable rectangles and CommonL2 gives their original elementary increment identity. The public existence-and-uniqueness statement combines these existing proofs and adds the native constructed Wiener specialization. The mathematical construction is retained."
+              }
+            ],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.existsUnique_wiener_ito_integral; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/e486f3e0485e5b3f2c20b1faa6c29b6b95162f74/OptimizationDynamics/Probability/ItoIntegral.lean#L150"
+              },
+              {
+                "source": "Exact upstream Lean source (automated code comparison)",
+                "query": "Constructed terminal integral, norm isometry, dense predictable rectangles and original elementary increment values",
+                "date": "2026-12-16",
+                "url": "https://github.com/formal-applied-math/formal-mathfin/blob/61178a4b01dcf27f4da05705c876d2dd6f6ae6c5/MathFin/Probability/Brownian/Ito/Filtered/CommonIntegral.lean"
+              }
+            ],
+            "limitations": "The comparison covers the exact selected source proofs and the pinned native probability APIs. It is not an exhaustive external literature search or independent human review. Unknown theorem authorship remains unassigned. The result is a terminal real predictable L2 integral on finite horizons, including zero; continuous martingale versions, general Ito formulas, local or semimartingale integration and SDE existence are outside its statement.",
+            "confidence": "not_claimed",
+            "assessment_method": "Automated direct comparison of exact upstream Lean constructions, compiled native theorem statements and checked Wiener regressions; no external mathematical literature search or human novelty review",
+            "potential_contribution": "A reusable unique continuous-linear-operator interface over the native predictable L2 space, explicit agreement with original event-weighted Brownian increments, and an actual Wiener-space specialization. Regression proofs compute the interval norm and centering of a nonconstant past-gated integrand. No new stochastic integration theorem or mathematical priority is claimed."
+          },
+          "version": 1,
+          "formal_statement": "∀ (T : NNReal),\n  @ExistsUnique.{1}\n    (@ContinuousLinearMap.{0, 0, 0, 0} Real Real Real.semiring Real.semiring\n      (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))\n      (↥(@OptimizationDynamics.PredictableL2.{0}\n          (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n          (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n          ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T))\n      (@UniformSpace.toTopologicalSpace.{0}\n        (↥(@OptimizationDynamics.PredictableL2.{0}\n            (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T))\n        (@PseudoMetricSpace.toUniformSpace.{0}\n          (↥(@OptimizationDynamics.PredictableL2.{0}\n              (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T))\n          (@SeminormedAddCommGroup.toPseudoMetricSpace.{0}\n            (↥(@OptimizationDynamics.PredictableL2.{0}\n                (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T))\n            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0}\n              (↥(@OptimizationDynamics.PredictableL2.{0}\n                  (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                    (@UniformSpace.toTopologicalSpace.{0} Real\n                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                  (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                    (@UniformSpace.toTopologicalSpace.{0} Real\n                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                  ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T))\n              (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0}\n                (Prod.{0, 0} NNReal\n                  (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                    (@UniformSpace.toTopologicalSpace.{0} Real\n                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))))\n                Real\n                (@MeasureTheory.Filtration.predictable.{0, 0}\n                  (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                    (@UniformSpace.toTopologicalSpace.{0} Real\n                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                  NNReal\n                  (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                    (@UniformSpace.toTopologicalSpace.{0} Real\n                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                  (@PartialOrder.toPreorder.{0} NNReal\n                    (@SemilatticeInf.toPartialOrder.{0} NNReal\n                      (@Lattice.toSemilatticeInf.{0} NNReal\n                        (@DistribLattice.toLattice.{0} NNReal\n                          (@instDistribLatticeOfLinearOrder.{0} NNReal NNReal.instLinearOrder)))))\n                  NNReal.instOrderBot OptimizationDynamics.wienerFiltration)\n                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)\n                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)\n                    (@AddMonoidWithOne.toNatCast.{0} ENNReal\n                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))\n                    OptimizationDynamics.PredictableL2._proof_1))\n                (@MathFin.FilteredIto.CommonPredictable.trimMeasureT.{0}\n                  (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                    (@UniformSpace.toTopologicalSpace.{0} Real\n                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                  (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                    (@UniformSpace.toTopologicalSpace.{0} Real\n                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                  ProbabilityTheory.wienerMeasure T OptimizationDynamics.wienerFiltration)\n                Real.normedAddCommGroup fact_one_le_two_ennreal)))))\n      (@AddSubmonoidClass.toAddCommMonoid.{0, 0}\n        (@MeasureTheory.AEEqFun.{0, 0}\n          (Prod.{0, 0} NNReal\n            (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))))\n          Real\n          (@MeasureTheory.Filtration.predictable.{0, 0}\n            (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            NNReal\n            (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            (@PartialOrder.toPreorder.{0} NNReal\n              (@SemilatticeInf.toPartialOrder.{0} NNReal\n                (@Lattice.toSemilatticeInf.{0} NNReal\n                  (@DistribLattice.toLattice.{0} NNReal\n                    (@instDistribLatticeOfLinearOrder.{0} NNReal NNReal.instLinearOrder)))))\n            NNReal.instOrderBot OptimizationDynamics.wienerFiltration)\n          (@UniformSpace.toTopologicalSpace.{0} Real\n            (@PseudoMetricSpace.toUniformSpace.{0} Real\n              (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Real\n                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup))))\n          (@MathFin.FilteredIto.CommonPredictable.trimMeasureT.{0}\n            (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            ProbabilityTheory.wienerMeasure T OptimizationDynamics.wienerFiltration))\n        (@MeasureTheory.AEEqFun.instAddCommMonoid.{0, 0}\n          (Prod.{0, 0} NNReal\n            (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))))\n          Real\n          (@MeasureTheory.Filtration.predictable.{0, 0}\n            (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            NNReal\n            (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            (@PartialOrder.toPreorder.{0} NNReal\n              (@SemilatticeInf.toPartialOrder.{0} NNReal\n                (@Lattice.toSemilatticeInf.{0} NNReal\n                  (@DistribLattice.toLattice.{0} NNReal\n                    (@instDistribLatticeOfLinearOrder.{0} NNReal NNReal.instLinearOrder)))))\n            NNReal.instOrderBot OptimizationDynamics.wienerFiltration)\n          (@MathFin.FilteredIto.CommonPredictable.trimMeasureT.{0}\n            (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            ProbabilityTheory.wienerMeasure T OptimizationDynamics.wienerFiltration)\n          (@UniformSpace.toTopologicalSpace.{0} Real\n            (@PseudoMetricSpace.toUniformSpace.{0} Real\n              (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Real\n                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup))))\n          Real.instAddCommMonoid ⋯)\n        (@AddSubgroup.{0}\n          (@MeasureTheory.AEEqFun.{0, 0}\n            (Prod.{0, 0} NNReal\n              (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))))\n            Real\n            (@MeasureTheory.Filtration.predictable.{0, 0}\n              (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              NNReal\n              (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              (@PartialOrder.toPreorder.{0} NNReal\n                (@SemilatticeInf.toPartialOrder.{0} NNReal\n                  (@Lattice.toSemilatticeInf.{0} NNReal\n                    (@DistribLattice.toLattice.{0} NNReal\n                      (@instDistribLatticeOfLinearOrder.{0} NNReal NNReal.instLinearOrder)))))\n              NNReal.instOrderBot OptimizationDynamics.wienerFiltration)\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real\n                (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Real\n                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup))))\n            (@MathFin.FilteredIto.CommonPredictable.trimMeasureT.{0}\n              (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              ProbabilityTheory.wienerMeasure T OptimizationDynamics.wienerFiltration))\n          (@MeasureTheory.AEEqFun.instAddGroup.{0, 0}\n            (Prod.{0, 0} NNReal\n              (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))))\n            Real\n            (@MeasureTheory.Filtration.predictable.{0, 0}\n              (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              NNReal\n              (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              (@PartialOrder.toPreorder.{0} NNReal\n                (@SemilatticeInf.toPartialOrder.{0} NNReal\n                  (@Lattice.toSemilatticeInf.{0} NNReal\n                    (@DistribLattice.toLattice.{0} NNReal\n                      (@instDistribLatticeOfLinearOrder.{0} NNReal NNReal.instLinearOrder)))))\n              NNReal.instOrderBot OptimizationDynamics.wienerFiltration)\n            (@MathFin.FilteredIto.CommonPredictable.trimMeasureT.{0}\n              (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              ProbabilityTheory.wienerMeasure T OptimizationDynamics.wienerFiltration)\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real\n                (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Real\n                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup))))\n            (@AddCommGroup.toAddGroup.{0} Real (@NormedAddCommGroup.toAddCommGroup.{0} Real Real.normedAddCommGroup))\n            ⋯))\n        (@AddSubgroup.instSetLike.{0}\n          (@MeasureTheory.AEEqFun.{0, 0}\n            (Prod.{0, 0} NNReal\n              (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))))\n            Real\n            (@MeasureTheory.Filtration.predictable.{0, 0}\n              (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              NNReal\n              (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              (@PartialOrder.toPreorder.{0} NNReal\n                (@SemilatticeInf.toPartialOrder.{0} NNReal\n                  (@Lattice.toSemilatticeInf.{0} NNReal\n                    (@DistribLattice.toLattice.{0} NNReal\n                      (@instDistribLatticeOfLinearOrder.{0} NNReal NNReal.instLinearOrder)))))\n              NNReal.instOrderBot OptimizationDynamics.wienerFiltration)\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real\n                (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Real\n                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup))))\n            (@MathFin.FilteredIto.CommonPredictable.trimMeasureT.{0}\n              (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              ProbabilityTheory.wienerMeasure T OptimizationDynamics.wienerFiltration))\n          (@MeasureTheory.AEEqFun.instAddGroup.{0, 0}\n            (Prod.{0, 0} NNReal\n              (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))))\n            Real\n            (@MeasureTheory.Filtration.predictable.{0, 0}\n              (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              NNReal\n              (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              (@PartialOrder.toPreorder.{0} NNReal\n                (@SemilatticeInf.toPartialOrder.{0} NNReal\n                  (@Lattice.toSemilatticeInf.{0} NNReal\n                    (@DistribLattice.toLattice.{0} NNReal\n                      (@instDistribLatticeOfLinearOrder.{0} NNReal NNReal.instLinearOrder)))))\n              NNReal.instOrderBot OptimizationDynamics.wienerFiltration)\n            (@MathFin.FilteredIto.CommonPredictable.trimMeasureT.{0}\n              (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              ProbabilityTheory.wienerMeasure T OptimizationDynamics.wienerFiltration)\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real\n                (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Real\n                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup))))\n            (@AddCommGroup.toAddGroup.{0} Real (@NormedAddCommGroup.toAddCommGroup.{0} Real Real.normedAddCommGroup))\n            ⋯))\n        ⋯\n        (@OptimizationDynamics.PredictableL2.{0}\n          (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n          (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n          ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T))\n      (↥(@MeasureTheory.Lp.{0, 0}\n          (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n          Real\n          (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n          Real.normedAddCommGroup\n          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)\n            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)\n              (@AddMonoidWithOne.toNatCast.{0} ENNReal\n                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))\n              ⋯))\n          ProbabilityTheory.wienerMeasure))\n      (@UniformSpace.toTopologicalSpace.{0}\n        (↥(@MeasureTheory.Lp.{0, 0}\n            (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            Real\n            (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            Real.normedAddCommGroup\n            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)\n              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)\n                (@AddMonoidWithOne.toNatCast.{0} ENNReal\n                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))\n                ⋯))\n            ProbabilityTheory.wienerMeasure))\n        (@PseudoMetricSpace.toUniformSpace.{0}\n          (↥(@MeasureTheory.Lp.{0, 0}\n              (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              Real\n              (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              Real.normedAddCommGroup\n              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)\n                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)\n                  (@AddMonoidWithOne.toNatCast.{0} ENNReal\n                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))\n                  ⋯))\n              ProbabilityTheory.wienerMeasure))\n          (@SeminormedAddCommGroup.toPseudoMetricSpace.{0}\n            (↥(@MeasureTheory.Lp.{0, 0}\n                (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                Real\n                (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                Real.normedAddCommGroup\n                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)\n                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)\n                    (@AddMonoidWithOne.toNatCast.{0} ENNReal\n                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))\n                    ⋯))\n                ProbabilityTheory.wienerMeasure))\n            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0}\n              (↥(@MeasureTheory.Lp.{0, 0}\n                  (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                    (@UniformSpace.toTopologicalSpace.{0} Real\n                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                  Real\n                  (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                    (@UniformSpace.toTopologicalSpace.{0} Real\n                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                  Real.normedAddCommGroup\n                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)\n                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)\n                      (@AddMonoidWithOne.toNatCast.{0} ENNReal\n                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))\n                      ⋯))\n                  ProbabilityTheory.wienerMeasure))\n              (@MeasureTheory.Lp.instNormedAddCommGroup.{0, 0}\n                (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                Real\n                (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)\n                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)\n                    (@AddMonoidWithOne.toNatCast.{0} ENNReal\n                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))\n                    ⋯))\n                ProbabilityTheory.wienerMeasure Real.normedAddCommGroup fact_one_le_two_ennreal)))))\n      (@AddSubmonoidClass.toAddCommMonoid.{0, 0}\n        (@MeasureTheory.AEEqFun.{0, 0}\n          (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n          Real\n          (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n          (@UniformSpace.toTopologicalSpace.{0} Real\n            (@PseudoMetricSpace.toUniformSpace.{0} Real\n              (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Real\n                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup))))\n          ProbabilityTheory.wienerMeasure)\n        (@MeasureTheory.AEEqFun.instAddCommMonoid.{0, 0}\n          (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n          Real\n          (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n          ProbabilityTheory.wienerMeasure\n          (@UniformSpace.toTopologicalSpace.{0} Real\n            (@PseudoMetricSpace.toUniformSpace.{0} Real\n              (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Real\n                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup))))\n          Real.instAddCommMonoid ⋯)\n        (@AddSubgroup.{0}\n          (@MeasureTheory.AEEqFun.{0, 0}\n            (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            Real\n            (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real\n                (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Real\n                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup))))\n            ProbabilityTheory.wienerMeasure)\n          (@MeasureTheory.AEEqFun.instAddGroup.{0, 0}\n            (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            Real\n            (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            ProbabilityTheory.wienerMeasure\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real\n                (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Real\n                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup))))\n            (@AddCommGroup.toAddGroup.{0} Real (@NormedAddCommGroup.toAddCommGroup.{0} Real Real.normedAddCommGroup))\n            ⋯))\n        (@AddSubgroup.instSetLike.{0}\n          (@MeasureTheory.AEEqFun.{0, 0}\n            (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            Real\n            (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real\n                (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Real\n                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup))))\n            ProbabilityTheory.wienerMeasure)\n          (@MeasureTheory.AEEqFun.instAddGroup.{0, 0}\n            (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            Real\n            (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            ProbabilityTheory.wienerMeasure\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real\n                (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Real\n                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup))))\n            (@AddCommGroup.toAddGroup.{0} Real (@NormedAddCommGroup.toAddCommGroup.{0} Real Real.normedAddCommGroup))\n            ⋯))\n        ⋯\n        (@MeasureTheory.Lp.{0, 0}\n          (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n          Real\n          (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n          Real.normedAddCommGroup\n          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)\n            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)\n              (@AddMonoidWithOne.toNatCast.{0} ENNReal\n                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))\n              ⋯))\n          ProbabilityTheory.wienerMeasure))\n      (@MeasureTheory.Lp.instModule.{0, 0, 0}\n        (Prod.{0, 0} NNReal\n          (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))))\n        Real Real\n        (@MeasureTheory.Filtration.predictable.{0, 0}\n          (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n          NNReal\n          (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n          (@PartialOrder.toPreorder.{0} NNReal\n            (@SemilatticeInf.toPartialOrder.{0} NNReal\n              (@Lattice.toSemilatticeInf.{0} NNReal\n                (@DistribLattice.toLattice.{0} NNReal\n                  (@instDistribLatticeOfLinearOrder.{0} NNReal NNReal.instLinearOrder)))))\n          NNReal.instOrderBot OptimizationDynamics.wienerFiltration)\n        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)\n          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)\n            (@AddMonoidWithOne.toNatCast.{0} ENNReal\n              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))\n            OptimizationDynamics.PredictableL2._proof_1))\n        (@MathFin.FilteredIto.CommonPredictable.trimMeasureT.{0}\n          (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n          (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n          ProbabilityTheory.wienerMeasure T OptimizationDynamics.wienerFiltration)\n        Real.normedAddCommGroup (@NormedCommRing.toNormedRing.{0} Real Real.normedCommRing)\n        (@Semiring.toModule.{0} Real\n          (@Ring.toSemiring.{0} Real\n            (@NormedRing.toRing.{0} Real (@NormedCommRing.toNormedRing.{0} Real Real.normedCommRing))))\n        Real.isBoundedSMul)\n      (@MeasureTheory.Lp.instModule.{0, 0, 0}\n        (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n          (@UniformSpace.toTopologicalSpace.{0} Real\n            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n        Real Real\n        (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n          (@UniformSpace.toTopologicalSpace.{0} Real\n            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)\n          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)\n            (@AddMonoidWithOne.toNatCast.{0} ENNReal\n              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))\n            ⋯))\n        ProbabilityTheory.wienerMeasure Real.normedAddCommGroup\n        (@NormedCommRing.toNormedRing.{0} Real Real.normedCommRing)\n        (@Semiring.toModule.{0} Real\n          (@Ring.toSemiring.{0} Real\n            (@NormedRing.toRing.{0} Real (@NormedCommRing.toNormedRing.{0} Real Real.normedCommRing))))\n        Real.isBoundedSMul))\n    fun I =>\n    @OptimizationDynamics.IsBrownianItoIntegral.{0}\n      (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n      (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n      ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerMeasure_isProbabilityMeasure\n      OptimizationDynamics.wienerFiltration\n      (fun t ω =>\n        @DFunLike.coe.{1, 1, 1}\n          (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n          NNReal (fun x => Real)\n          (@ContinuousMap.instFunLike.{0, 0} NNReal Real NNReal.instTopologicalSpace\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n          ω t)\n      T I",
+          "statement_fingerprint": "c70c8b42a1abc3d1ab2f3eedf8ee3ee2cc76105f13b03131c641838882d2af51",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "e486f3e0485e5b3f2c20b1faa6c29b6b95162f74",
+            "path": "OptimizationDynamics/Probability/ItoIntegral.lean",
+            "line": 150,
+            "end_line": 160,
+            "source_sha256": "e5845e55e85e6c539a760f5cef3d88d1034ca0af0cee73c2bdaed9635dd6909f",
+            "declaration": "OptimizationDynamics.existsUnique_wiener_ito_integral",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "cite",
+            "key": "mathfin2026ito",
+            "locator": "Filtered.CommonIntegral on constructed Wiener space",
+            "relation": "adapted",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "bfbb5ee1d64f718ced483cf38d9175ef659d9bca8e4b1f883edafcf572ed905e",
+          "semantic_dependencies": [
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.TBoundedSP",
+              "fingerprint": "7a4104f0619d68b076cf62290c9f6221bfda2d2c9f5ac5604b35223c78f766be"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.TBoundedSP._proof_1",
+              "fingerprint": "ac86d5b5e9858c7418a515aa6ba833bcbdda5b8a4e2f64678b48c000e3fdf417"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.TBoundedSP._proof_3",
+              "fingerprint": "460cd62e60d48fecaeedca8f9c4f55e7d0d3524c241d809d8c0bd00c44432edc"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.TBoundedSP._proof_4",
+              "fingerprint": "aeb910114c289e38f684411e1a5171c91c59654453161bedd07d0fa34319cb66"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.instIsFiniteMeasureProdNNRealTrimMeasureT",
+              "fingerprint": "224e89eb862c7b98e5cb81d01e6915400222dd3ae59beb1fd043f698c589340f"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.iocSPT",
+              "fingerprint": "d808ca8aa6135c2c22103c273aa9c87630fd1c92cc87177fb6e0d9315161e916"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.iocSPT._proof_2",
+              "fingerprint": "c03560d71a4d4b479653764127cbd0112ef2fa03553b596050814d84690ed8bf"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.memLp_uncurry_of_isFiniteMeasure",
+              "fingerprint": "b15493d033d1bbc5dc6df0bc8af922613c8e56eaed0aafb549ed79cbea8ecc2f"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure",
+              "fingerprint": "7426619c6575680e7ad6f3864504a9675e2471e8e6114d8e9de394ca547aaf8d"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_1",
+              "fingerprint": "038e286116fee2c4c1b5def705df741aecd4d40ebde1f33a640385ab98e4920f"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_2",
+              "fingerprint": "da8f9b7514dcee582672051f3798e0789edb76a05004195f68ddd16ed2378073"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_3",
+              "fingerprint": "af84f1ac11dbe1731ad60fe65764a2408c177b71162053f4a608c20783bae136"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_4",
+              "fingerprint": "e1a550f49cf058260a145ec5b6fda9ba459a9af5c12ea721fec1bdff6bcf816a"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_5",
+              "fingerprint": "1e3f23c4bb8c0c704736251957a7e693d7fa55c36ae7dd78fed79d891f091ace"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_6",
+              "fingerprint": "6c2db1a085399102c61d8f5a9a8f047f2bbe7fd7c520aa3f739205a413149d28"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyT",
+              "fingerprint": "3d9afdd9f09befcd1d7f3ab27eee753c451ff3d66c522358242e29b0a84c7529"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleProcessL2T._proof_1",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.timeMeasureT",
+              "fingerprint": "4d232c3b0445296aab05cf78088388af5247f6e324d88e5f0b6b28dbf103b1f8"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.trimMeasureT",
+              "fingerprint": "3ca9ad0eca85324b22050302f40c6f532ffab26fe0e3326a10ecca2875ffc6f4"
+            },
+            {
+              "decl": "MathFin.ItoIntegralL2.timeMeasure",
+              "fingerprint": "8682b570362ece473d8509f603e37607b4c7dfd85d77f9e1563f42eab2758664"
+            },
+            {
+              "decl": "MeasureTheory.Filtration.predictable_le_prod",
+              "fingerprint": "590e1c069fd7ff365b15ca702a9a73884a1720997ace4898620ba7b94cb2541a"
+            },
+            {
+              "decl": "MeasureTheory.isSigmaSubadditive_projectiveFamilyContent",
+              "fingerprint": "5ae6f19d9fab33541f5eeb92f62935116be52d515be4254a0e4f9b728e5aadf1"
+            },
+            {
+              "decl": "MeasureTheory.projectiveLimit",
+              "fingerprint": "94539ab48d833600fa2ef9ba70d760d26a4d316c40ca0adb443243cb0970fa44"
+            },
+            {
+              "decl": "MeasureTheory.projectiveLimit._proof_1",
+              "fingerprint": "997ca8e65710a14af221cae6df55965c92355edd10c8f29bb15023a4a32f4b2f"
+            },
+            {
+              "decl": "OptimizationDynamics.IsBrownianItoIntegral",
+              "fingerprint": "5cf517f3fc2fb1a8e73123ce70f4c17b666609728d3d56a9c99207b005c76185"
+            },
+            {
+              "decl": "OptimizationDynamics.IsBrownianItoIntegral._proof_1",
+              "fingerprint": "d1aa2c329c710168e63da75a971e54f184fdd4420c5ac5f08e90854b6a64e429"
+            },
+            {
+              "decl": "OptimizationDynamics.PredictableL2",
+              "fingerprint": "82eaf6465e0b81dc7a355c19088a0abd1fb66a4dc370a4095df29267817ba56d"
+            },
+            {
+              "decl": "OptimizationDynamics.PredictableL2._proof_1",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
+            },
+            {
+              "decl": "OptimizationDynamics.predictableIndicator._proof_1",
+              "fingerprint": "af84f1ac11dbe1731ad60fe65764a2408c177b71162053f4a608c20783bae136"
+            },
+            {
+              "decl": "OptimizationDynamics.predictableIndicator._proof_2",
+              "fingerprint": "e1a550f49cf058260a145ec5b6fda9ba459a9af5c12ea721fec1bdff6bcf816a"
+            },
+            {
+              "decl": "OptimizationDynamics.predictableIndicator._proof_3",
+              "fingerprint": "c7bef830fb7b27c6218da3657e41b9bd156c063c10cdd010cfa233c2541de582"
+            },
+            {
+              "decl": "OptimizationDynamics.wienerFiltration",
+              "fingerprint": "822c7c9c5a23677ac22b8890d4d5a97dc1e65dc2ddf2064d2694d256aabe517d"
+            },
+            {
+              "decl": "OptimizationDynamics.wienerFiltration._proof_1",
+              "fingerprint": "08be2358e3000ed17997a94bd5405683633aed7d385f7e64c1c6a4bf5fc2773e"
+            },
+            {
+              "decl": "OptimizationDynamics.wienerFiltration._proof_2",
+              "fingerprint": "b2ae4ed597ba30988de86077ff4177aee8b9d7984d68b22c93b299d1955e1cd6"
+            },
+            {
+              "decl": "OptimizationDynamics.wienerMeasure_isProbabilityMeasure",
+              "fingerprint": "b6186ac7b3710d05dfc030657db534c80ccf074959e4d0b0459b73ad00b1c776"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet",
+              "fingerprint": "8c093fc5c96192b1628889834b4370afe77ac5782aaa7fad03a074e007349c6a"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.I",
+              "fingerprint": "ed388e64f2e3f554899b83e67e0404c7af456024b634917dc84939560eb3b748"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.IocProd",
+              "fingerprint": "4536d44d42803004954247c28fe0b99fc2d579e848715d7831b9fee57f86393f"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.IocProd._proof_1",
+              "fingerprint": "580e9e83890a0f51f818da83575cdf4469f15cf5ebf7ad1c21a913eb8305b933"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.IocProd._proof_2",
+              "fingerprint": "7f3e8139a27556767b56968d447978018a577ef721327dd0a62984d5ac339e75"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.IocProd._proof_3",
+              "fingerprint": "b0629a3b00b1c050bdfd57b8174364624891498b68b4841e7f61959903ccfa70"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.empty._proof_2",
+              "fingerprint": "45a920ffe77b4e9d31e87e972ac9d24996b4688778be70132568d8c3c999f5ca"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.indicator",
+              "fingerprint": "47f6f0d0630d990726b0eca2c6d7a369923a3f3e7138329c5243e33531e69884"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.indicator._proof_1",
+              "fingerprint": "ccf2881412e65ab8692bb571ebe8f1c82899b284dd7692ad2fb441e0328d949c"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.indicator._proof_2",
+              "fingerprint": "e0fb01a4996702638934726f9de73871182e5e82924355d03a6988f54774a783"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.indicator._proof_3",
+              "fingerprint": "f693e4979bdd7b75970b3b1f4acd32808ab7b29855a44caf2c68887552a06b91"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.indicator._proof_4",
+              "fingerprint": "f0d6aa2db4ed3b22ab95d3ccbfa102feb15bd91668741f81b14dc6e797c5caf2"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.indicator._proof_5",
+              "fingerprint": "fe4b97a9db199857167c65204e8f343b031d64488688395326dd674c2ac83fd1"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.indicator._proof_7",
+              "fingerprint": "1a3608395bd9f7fd7e2b561b37f4b501671f3c5ae034c6672caa3dcde3cf1d3c"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.mk",
+              "fingerprint": "2fc8f43a3952c8129465d9eca2cbbeb11ecdbcc03cdd57598b52faab9c498718"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.set",
+              "fingerprint": "d8103755e52c9a9680eed94c88d48bcc79f6966d17940ed376fa0ab79b09fbba"
+            },
+            {
+              "decl": "ProbabilityTheory.ElementaryPredictableSet.setBot",
+              "fingerprint": "4c5f0bf8e80ec4cb05766bde932a8b2dbcbd0e318a164c4971d4633c1c5271ba"
+            },
+            {
+              "decl": "ProbabilityTheory.IsPreBrownianReal.exists_continuous_modification",
+              "fingerprint": "706b3a5993dd4071eed2023a2150d413de578bb7a5455d622136d63e4ebb52e9"
+            },
+            {
+              "decl": "ProbabilityTheory.IsPreBrownianReal.mk",
+              "fingerprint": "f1a5eaa2cfe69a6b0f68ababb9f51d3feed758283e1c53d0517884df8c3239aa"
+            },
+            {
+              "decl": "ProbabilityTheory.IsPreBrownianReal.mk._proof_1",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess",
+              "fingerprint": "7e6fc0d4a71574c84bd2ff4ac0dc79232b3b30948298e92851ab2b7cac4afd7b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd",
+              "fingerprint": "6c3906f9768554ebe0ae224318319c3dd66875e14a719bb2a88860d25c207c80"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd._proof_1",
+              "fingerprint": "c7866678600294bedec6f72099eaaf1131dd157daf761209c2dba0fa2646f896"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd._proof_2",
+              "fingerprint": "129e1d792798336aec9ff27dcad766fbc6dcf818915c82fb3eca0b4522177c6f"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd._proof_3",
+              "fingerprint": "c98410c86ba3c860bca8b62f10697b98215b509d27dcef5a5a60299ab08b2e25"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd._proof_6",
+              "fingerprint": "d249a8edb465b7a9ebc0c8aa6236ef8c6fdafa78727453dbff1b23f258d4a1a2"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd._proof_7",
+              "fingerprint": "28052dd6ac7c796b63e4a160ef9b0bf3648fac2fb9b25a72ad05f3e5beabfa82"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup",
+              "fingerprint": "642b5cc5fa0621d20bdd641a649f3e6f6b2c8069852528feb9b1dce2837de51a"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_1",
+              "fingerprint": "6cbbe05e2e8843cc6e019abb3c495580c33f8dffc9c81c5cd00c8aed64ae8ca2"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_10",
+              "fingerprint": "2c88ae61039315ca336944357962842785de2516ddf433bf167dd89d63a29533"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_11",
+              "fingerprint": "575703c79327682df57944b30c76ce1de1bad487d81b89fae7a1fa337b57ded5"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_2",
+              "fingerprint": "2037df419a2afe76cd0d42572be326ce6aae1f34eef25a5af86138d23180ca33"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_3",
+              "fingerprint": "2e69236001a59dc3eed8b4b59226b8432a4f0dc4feb4924aa229fa3dbd522f5d"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_4",
+              "fingerprint": "4a333da01a8575de8deeb49bcbb9594f097b7e65a8b4a0bd32f68451009ce962"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_5",
+              "fingerprint": "5c5f07ebd9b0ef48761dfe4eb00f95143776a3bf06318322f66f404f6cae630b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_6",
+              "fingerprint": "cc0aa78f8c9936022544a4f22623781153292d9f0e112cb1a225d0e509fa8a0a"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_7",
+              "fingerprint": "07b52f7891f2dff56e09148a8799ba22e511ec4aaaebcaa74c46a98217ea454c"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_8",
+              "fingerprint": "a2fc3421ed901e0b00e1e2fdb5a7013aed9fcf6d51e84771663fe843c4f0a5c4"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_9",
+              "fingerprint": "60492146e3fb10a0ee770ed8735d93c7a801ebd6f87520fe551bf445dab3f2d5"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule",
+              "fingerprint": "a4ffb4b9df61f1a51a438462a3ed4badb35d0ee3d7845a506ec6045e43c1ac71"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_1",
+              "fingerprint": "84f7d0983ddd8f9e816025b897e6f470ec139abc4eb664203216f1ad1fd477d3"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_2",
+              "fingerprint": "bd457ec511026191bae9b0a0fdc2799cf983945136749d230ccdc2b337293ea9"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_3",
+              "fingerprint": "3ad83e0eccd5169cc7fbda176dbce6a03c1c1b8b0623bc23816f132d2b119f4a"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_4",
+              "fingerprint": "3e60d041831e1526c9a8928c9516a221d57922fb8fba961487de06e67041f974"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_5",
+              "fingerprint": "e3d7092abf5ae1286b14b66cba7d6bc6df056942f589b13613aa74be6f24145d"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_6",
+              "fingerprint": "347c1069c526df4117391456d48a7a1b28a8b201edbb71f62f5dda6e761b7989"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg",
+              "fingerprint": "37a078539d4a06f9fc2f9b5727cf05fd8024a7eaabc31af6e354b060c4e56d22"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg._proof_1",
+              "fingerprint": "40efafe90b17faa09f9158c790f05839f9d99d4bc21c4d6c4254ea9430f9fc11"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg._proof_2",
+              "fingerprint": "6084af21147919be8a7d17a973cb8e12c765de83a9ccc7e38b054cac2135c605"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg._proof_3",
+              "fingerprint": "76481c31e8c4f89386edd3d6a6911894656e526812691dbf7f31eb97713a51b1"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg._proof_4",
+              "fingerprint": "5891023fec39da98af03a3bd61670ed75ce81d082c392ff52c0dd04f48bac7b4"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg._proof_6",
+              "fingerprint": "e3dd0c6ef73f64bbd3ba8167ce35fe541ee8eb17283ae134b6ad069df91a58a3"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul",
+              "fingerprint": "a82cf40957e316f6e9dfbad952d14bbcea6fb9ab1d09c6bba0841e93fab55090"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul._proof_1",
+              "fingerprint": "21fb222b4e543922bb078442d483ab6c54aaaa11bda34b38fb15a8921ec5014e"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul._proof_2",
+              "fingerprint": "60889006ccd1a73fb87f43be7d4a0f8a6af02147285b852d77263d1801fb86f2"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul._proof_3",
+              "fingerprint": "d6a7b815fad119c94ef464ce025fc8c04b1f3d2753811c03c85fe0c677442c8f"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul._proof_4",
+              "fingerprint": "de9b19d3aaacaa52cac2264ff707a334c14570cbde3828bb6dd49216e8d1434d"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul._proof_5",
+              "fingerprint": "be039ad7ab78639d3e36f2da32a80ed756689eed2824e570ac2e794e87c7ed94"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub",
+              "fingerprint": "9c5e82bd0e27e9ea5664a86baa4d864b3ddc172f56cfa7c69fd8969b293451f8"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub._proof_1",
+              "fingerprint": "c804491d88d871b925692003b544ec17d7b277c8f9d54ce5ae4a5ca858d561a7"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub._proof_2",
+              "fingerprint": "66ca4d75a7e9b61f8a7dd9284065ccb59ec467746e905a3deb6d7cfaa4eb8908"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub._proof_3",
+              "fingerprint": "7137cfaf3980d81070e5998583e20d610d95accf88e897b0ff3a3f005fdbfaab"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub._proof_6",
+              "fingerprint": "04ca6649d5e722f1dafc03e9c242e2085d7c4676d79869423ceb4ed9d4e17d9b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub._proof_7",
+              "fingerprint": "881974cb7b614f127855c7b564b06279c9dd359be15632b791dda55367715399"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero",
+              "fingerprint": "4332f6fe35754d1c44fa9b96ee1082437db3e61a931b2936e14d7dcb6c8e1cf6"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero._proof_1",
+              "fingerprint": "babaa9b4b58b03d7b60e63bd5daa2b03f2d212bf647c420d03601ec69a57df9d"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero._proof_2",
+              "fingerprint": "2e3c7a36ec891cc60a1fd15ea407722fdc42c36fa04fde0ba21e446bbadc1036"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero._proof_3",
+              "fingerprint": "a41b053f42ccab43230c104a63bfc436ef478cb633304efa2ff81e91ea83d4d4"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero._proof_4",
+              "fingerprint": "9e372f581d1176c58963600d0561bbed35c1f34cc1beb358eca88316ced48056"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero._proof_5",
+              "fingerprint": "569412069bc2705687983fb137f89bce72260bc51c5ffdc32f9d79907059362b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.measurable_value'._autoParam",
+              "fingerprint": "1b286e5bc8f1a0ff6c0805f13302361b343758444f95becb4b8eadfe9baa771b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.measurable_valueBot._autoParam",
+              "fingerprint": "1b286e5bc8f1a0ff6c0805f13302361b343758444f95becb4b8eadfe9baa771b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.mk",
+              "fingerprint": "61a4adf1175285b51bb7a0e9d7033dc1ffd88d878c02add78cd44756dfd10792"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.toFun",
+              "fingerprint": "440072be2c7555be4652108acad5450879c4d80ba114394db56e1f28f4dc4f25"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.value",
+              "fingerprint": "36597e4aff971bf04196a40d80e975a28b1241e5a994a5a4e255d468461f0ad6"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.valueBot",
+              "fingerprint": "7c3d7fcf1c4d263aaa818c549e5d0e73c0271492d0e0ff609093e055380a7a75"
+            },
+            {
+              "decl": "ProbabilityTheory.brownian",
+              "fingerprint": "83e2b5652c6d65dd48eec1076be2301dff947e94e55842f5b70e328fdd54ad1f"
+            },
+            {
+              "decl": "ProbabilityTheory.continuous_brownian",
+              "fingerprint": "5f94c6d3b5ea1dc1d47ce9a08a556caeafd480226627de81b12f0028affa61d9"
+            },
+            {
+              "decl": "ProbabilityTheory.gaussianLimit",
+              "fingerprint": "18942a2fed1b541d076c01a835ae78ff66d621792b2e17680689b92028015231"
+            },
+            {
+              "decl": "ProbabilityTheory.gaussianLimit._proof_1",
+              "fingerprint": "1dbff155c1a8e22c31e8a641198daf09f1c6b9f56e76afe9d350c1026b49c08c"
+            },
+            {
+              "decl": "ProbabilityTheory.gaussianLimit._proof_2",
+              "fingerprint": "250d1e0e2fd220a40bfdcb805d19367e8c51e9ecea07dbfd8dca2fd2ba664d3c"
+            },
+            {
+              "decl": "ProbabilityTheory.isPreBrownianReal_preBrownian",
+              "fingerprint": "09ab067917839fcd46e746a1c66954aabf5c8bf490d14cbfbd6875416c872941"
+            },
+            {
+              "decl": "ProbabilityTheory.preBrownian",
+              "fingerprint": "531ed6d342e6c1b88b9ed5d62c9a76d90867cdcc8835be01068fe125a25541bb"
+            },
+            {
+              "decl": "ProbabilityTheory.wienerMeasure",
+              "fingerprint": "cb57b460842d419d50d6d3c16cfccb560b739c6bd286b3f0b1fa22c7c28d7959"
+            },
+            {
+              "decl": "ProbabilityTheory.wienerMeasure._proof_1",
+              "fingerprint": "4c0d49dc1c4cb541b61305fb04836ff3a0be6cac838a0ee826adc24156886c2a"
+            },
+            {
+              "decl": "ProbabilityTheory.wienerMeasureAux",
+              "fingerprint": "721edec6a6979b2caa46ec1143a1e8697e23ca63b4018d9364c82469a8fbe895"
             }
           ],
           "dependency_pins": [

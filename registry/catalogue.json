@@ -39346,6 +39346,163 @@
       ]
     },
     {
+      "id": "ODR-3a3692a2462050afb5fd2d984489cc36",
+      "introduced": {
+        "commit": "01aff6608282473a80250e11dbb634596fbd7f2e",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/ForMathlib/NumberTheory/GaussianInt/Height.lean",
+        "declaration_token": "primitive_coordinate_height_minimal",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "GaussianInt.primitive_coordinate_height_minimal",
+      "bindings": [
+        "GaussianInt.primitive_coordinate_height_minimal"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Minimal coordinate height of primitive anchored Gaussian similarity frames",
+          "statement": "A primitive anchored Gaussian frame simultaneously minimizes every point's\ncoordinate height among integer frames in its complex similarity orbit. ",
+          "assumptions": [
+            "Parameter ι: Type u_1",
+            "Instance inst._@.OptimizationDynamics.ForMathlib.NumberTheory.GaussianInt.Height.1221800652._hygCtx._hyg.3: Fintype ι",
+            "Parameter q: ι → GaussianInt",
+            "Parameter y: ι → GaussianInt",
+            "Parameter coefficients: ι → GaussianInt",
+            "Parameter alpha: ℂ",
+            "Hypothesis halpha: alpha ≠ 0",
+            "Hypothesis hprimitive: ∑ i, coefficients i * q i = 1",
+            "Hypothesis hsimilarity: ∀ (i : ι), GaussianInt.toComplex (y i) = alpha * GaussianInt.toComplex (q i)",
+            "Parameter i: ι"
+          ],
+          "authors": [],
+          "classification": "unassessed",
+          "novelty": {
+            "assessment": "Locally derived, fully kernel-checked statement. Its mathematical priority remains unresolved; the argument uses classical Gaussian Euclid, Bezout and norm identities. Pinned related integral-point-set software was read, but that comparison does not establish absence from the literature.",
+            "literature": [
+              {
+                "key": "ju2026a",
+                "locator": "e213ips v0.1.0, revision 94fd22ab98db6c59b2bb29427b886cac33449f6a; README.md and e213ips/similarity.py",
+                "relationship": "related",
+                "comparison": "The inspected code uses shared triangle-area characteristics and canonical or gcd-normalized distance-matrix signatures. It does not state the Gaussian ideal norm-content or anchored coordinate-height theorem. This is a software comparison, not a comprehensive primary literature search."
+              }
+            ],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "GaussianInt.primitive_coordinate_height_minimal; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/01aff6608282473a80250e11dbb634596fbd7f2e/OptimizationDynamics/ForMathlib/NumberTheory/GaussianInt/Height.lean#L92"
+              },
+              {
+                "source": "Pinned public software, complete README and similarity implementation inspected",
+                "query": "Integral point-set normalization, similarity, shared characteristic and distance-matrix invariants; Gaussian ideal norm and primitive coordinate height",
+                "date": "2026-12-16",
+                "url": "https://github.com/jzz506/integral-point-set-verifier/tree/94fd22ab98db6c59b2bb29427b886cac33449f6a"
+              }
+            ],
+            "limitations": "Primary literature coverage is incomplete. The Gaussian Euclidean algorithm, Bezout identities and integer norm inequalities are classical. Machine checking and new-to-library provenance do not establish mathematical originality. No human review or publication approval is implied.",
+            "confidence": "unassessed",
+            "assessment_method": "AI-assisted proof reconstruction and pinned software comparison; no external priority determination",
+            "potential_contribution": "Simultaneous coordinate-height minimality within an anchored integer similarity orbit, with explicit primitive Bezout hypothesis; no total-storage optimality claim."
+          },
+          "version": 1,
+          "formal_statement": "∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] (q y coefficients : ι → GaussianInt) (alpha : Complex),\n  @Ne.{1} Complex alpha (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero)) →\n    @Eq.{1} GaussianInt\n        (∑ i,\n          @HMul.hMul.{0, 0, 0} GaussianInt GaussianInt GaussianInt\n            (@instHMul.{0} GaussianInt\n              (@Zsqrtd.instMul\n                (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))\n            (coefficients i) (q i))\n        (@OfNat.ofNat.{0} GaussianInt (nat_lit 1)\n          (@One.toOfNat1.{0} GaussianInt\n            (@Zsqrtd.instOne\n              (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))) →\n      (∀ (i : ι),\n          @Eq.{1} Complex\n            (@DFunLike.coe.{1, 1, 1}\n              (@RingHom.{0, 0} GaussianInt Complex\n                (@Semiring.toNonAssocSemiring.{0} GaussianInt\n                  (@Zsqrtd.instSemiring\n                    (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))\n                (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring))\n              GaussianInt (fun x => Complex)\n              (@RingHom.instFunLike.{0, 0} GaussianInt Complex\n                (@Semiring.toNonAssocSemiring.{0} GaussianInt\n                  (@Zsqrtd.instSemiring\n                    (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))\n                (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring))\n              GaussianInt.toComplex (y i))\n            (@HMul.hMul.{0, 0, 0} Complex Complex Complex (@instHMul.{0} Complex Complex.instMul) alpha\n              (@DFunLike.coe.{1, 1, 1}\n                (@RingHom.{0, 0} GaussianInt Complex\n                  (@Semiring.toNonAssocSemiring.{0} GaussianInt\n                    (@Zsqrtd.instSemiring\n                      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))\n                  (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring))\n                GaussianInt (fun x => Complex)\n                (@RingHom.instFunLike.{0, 0} GaussianInt Complex\n                  (@Semiring.toNonAssocSemiring.{0} GaussianInt\n                    (@Zsqrtd.instSemiring\n                      (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))\n                  (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring))\n                GaussianInt.toComplex (q i)))) →\n        ∀ (i : ι), @LE.le.{0} Int Int.instLEInt (q i).coordHeight (y i).coordHeight",
+          "statement_fingerprint": "053ed4bf494b5f5fed74a900b0de3ee5b20426f43ef1e236a7de962321d1dfe8",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "01aff6608282473a80250e11dbb634596fbd7f2e",
+            "path": "OptimizationDynamics/ForMathlib/NumberTheory/GaussianInt/Height.lean",
+            "line": 92,
+            "end_line": 127,
+            "source_sha256": "d3985b13946fda5089ecc74427e9670cebf479f01a1cef75601a32313b96738c",
+            "declaration": "GaussianInt.primitive_coordinate_height_minimal",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "original",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": "Primitive Gaussian height minimization; external priority unresolved"
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "4d2699cb9a260b2fe1aa5b59393340fd60849168680f0848e93cf27ba9daa59d",
+          "semantic_dependencies": [
+            {
+              "decl": "GaussianInt.coordHeight",
+              "fingerprint": "fa4b937d9ba0556b0cdf09715ad1593be432051a0cdc760a450197bd68c7f87d"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-3a8076ec26425ea3b1d32396c4b420bb",
       "introduced": {
         "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
@@ -63435,6 +63592,159 @@
             {
               "decl": "OptimizationDynamics.SetValuedOperator.rockafellarFunction._proof_1",
               "fingerprint": "9519060132627578245521c360e3d919d406a1e207e8489ecc9f06200486e426"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-5f1be1dfe5715418b2e31ec0479921df",
+      "introduced": {
+        "commit": "01aff6608282473a80250e11dbb634596fbd7f2e",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/ForMathlib/NumberTheory/GaussianInt/Content.lean",
+        "declaration_token": "norm_gcd_eq_triangle_content",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "GaussianInt.norm_gcd_eq_triangle_content",
+      "bindings": [
+        "GaussianInt.norm_gcd_eq_triangle_content"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Gaussian gcd norm from three anchored squared distances",
+          "statement": "The norm of a Gaussian gcd is the gcd of the anchored squared distances.\nThis identity does not require integral pairwise distances. ",
+          "assumptions": [
+            "Parameter z: GaussianInt",
+            "Parameter w: GaussianInt"
+          ],
+          "authors": [],
+          "classification": "unassessed",
+          "novelty": {
+            "assessment": "Locally derived, fully kernel-checked statement. Its mathematical priority remains unresolved; the argument uses classical Gaussian Euclid, Bezout and norm identities. Pinned related integral-point-set software was read, but that comparison does not establish absence from the literature.",
+            "literature": [
+              {
+                "key": "ju2026a",
+                "locator": "e213ips v0.1.0, revision 94fd22ab98db6c59b2bb29427b886cac33449f6a; README.md and e213ips/similarity.py",
+                "relationship": "related",
+                "comparison": "The inspected code uses shared triangle-area characteristics and canonical or gcd-normalized distance-matrix signatures. It does not state the Gaussian ideal norm-content or anchored coordinate-height theorem. This is a software comparison, not a comprehensive primary literature search."
+              }
+            ],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "GaussianInt.norm_gcd_eq_triangle_content; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/01aff6608282473a80250e11dbb634596fbd7f2e/OptimizationDynamics/ForMathlib/NumberTheory/GaussianInt/Content.lean#L98"
+              },
+              {
+                "source": "Pinned public software, complete README and similarity implementation inspected",
+                "query": "Integral point-set normalization, similarity, shared characteristic and distance-matrix invariants; Gaussian ideal norm and primitive coordinate height",
+                "date": "2026-12-16",
+                "url": "https://github.com/jzz506/integral-point-set-verifier/tree/94fd22ab98db6c59b2bb29427b886cac33449f6a"
+              }
+            ],
+            "limitations": "Primary literature coverage is incomplete. The Gaussian Euclidean algorithm, Bezout identities and integer norm inequalities are classical. Machine checking and new-to-library provenance do not establish mathematical originality. No human review or publication approval is implied.",
+            "confidence": "unassessed",
+            "assessment_method": "AI-assisted proof reconstruction and pinned software comparison; no external priority determination",
+            "potential_contribution": "A factorization-free finite squared-distance content identity for arithmetic normalization of optimization instances."
+          },
+          "version": 1,
+          "formal_statement": "∀ (z w : GaussianInt),\n  @Eq.{1} Nat\n    (@EuclideanDomain.gcd.{0} GaussianInt GaussianInt.instEuclideanDomain\n        (@instDecidableEqZsqrtd\n          (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))\n        z w).normNat\n    (z.triangleContent w)",
+          "statement_fingerprint": "65ccce0421beead06ff91758a3bc5021c4289dd70ded2c352a7c42806a9ce8dd",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "01aff6608282473a80250e11dbb634596fbd7f2e",
+            "path": "OptimizationDynamics/ForMathlib/NumberTheory/GaussianInt/Content.lean",
+            "line": 98,
+            "end_line": 120,
+            "source_sha256": "1548fa82e16a6ad4a45fffa28a169a62a29e50ef0ba0171ae36270bb91ad17b7",
+            "declaration": "GaussianInt.norm_gcd_eq_triangle_content",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "original",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": "Gaussian norm-content identity; exact prior occurrence unresolved"
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "c77d0934af7ac264f2490e1b924b0509bb7364e8127e53b71866c611a9d40521",
+          "semantic_dependencies": [
+            {
+              "decl": "GaussianInt.normNat",
+              "fingerprint": "9428cd6d4d2a43dd687699ef22fb4ebba710253ceae9251049c0b0688f62e749"
+            },
+            {
+              "decl": "GaussianInt.triangleContent",
+              "fingerprint": "8587e1bea73c68502a816f0fad69b147e4607cb811383310569060e4a7bdc791"
             }
           ],
           "dependency_pins": [
@@ -102720,6 +103030,143 @@
       ]
     },
     {
+      "id": "ODR-9937e53d12085ab794e2ab7fa19786cc",
+      "introduced": {
+        "commit": "01aff6608282473a80250e11dbb634596fbd7f2e",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/ForMathlib/NumberTheory/GaussianInt/Height.lean",
+        "declaration_token": "coordHeight_le_mul",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "GaussianInt.coordHeight_le_mul",
+      "bindings": [
+        "GaussianInt.coordHeight_le_mul"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "coordHeight le mul",
+          "statement": "Nonzero Gaussian-integer multiplication cannot decrease coordinate height. ",
+          "assumptions": [
+            "Parameter a: GaussianInt",
+            "Parameter z: GaussianInt",
+            "Hypothesis ha: a ≠ 0"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "The maximum-coordinate inequality follows from the classical conjugate inverse formula and |Re(a)|+|Im(a)| <= N(a) for nonzero Gaussian integers. No originality is claimed for this elementary arithmetic lemma.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "GaussianInt.coordHeight_le_mul; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/01aff6608282473a80250e11dbb634596fbd7f2e/OptimizationDynamics/ForMathlib/NumberTheory/GaussianInt/Height.lean#L68"
+              }
+            ],
+            "limitations": "Primary literature coverage is incomplete. The Gaussian Euclidean algorithm, Bezout identities and integer norm inequalities are classical. Machine checking and new-to-library provenance do not establish mathematical originality. No human review or publication approval is implied.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted proof reconstruction and pinned software comparison; no external priority determination",
+            "potential_contribution": "A reusable machine-checked auxiliary inequality in the existing Gaussian integer namespace."
+          },
+          "version": 1,
+          "formal_statement": "∀ (a z : GaussianInt),\n  @Ne.{1} GaussianInt a\n      (@OfNat.ofNat.{0} GaussianInt (nat_lit 0)\n        (@Zero.toOfNat0.{0} GaussianInt\n          (@Zsqrtd.instZero\n            (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))) →\n    @LE.le.{0} Int Int.instLEInt z.coordHeight\n      (@HMul.hMul.{0, 0, 0} GaussianInt GaussianInt GaussianInt\n          (@instHMul.{0} GaussianInt\n            (@Zsqrtd.instMul\n              (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))\n          a z).coordHeight",
+          "statement_fingerprint": "45a68cc1c47aff749a9796bba8cc9a390e3022b4a9561a48a5eb74233d6a4c48",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "01aff6608282473a80250e11dbb634596fbd7f2e",
+            "path": "OptimizationDynamics/ForMathlib/NumberTheory/GaussianInt/Height.lean",
+            "line": 68,
+            "end_line": 90,
+            "source_sha256": "d3985b13946fda5089ecc74427e9670cebf479f01a1cef75601a32313b96738c",
+            "declaration": "GaussianInt.coordHeight_le_mul",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "8eea3ae48db6c57736aaf7753a9e20d10fbaf6f7c94e4ab85d1efd5a6f5467d9",
+          "semantic_dependencies": [
+            {
+              "decl": "GaussianInt.coordHeight",
+              "fingerprint": "fa4b937d9ba0556b0cdf09715ad1593be432051a0cdc760a450197bd68c7f87d"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-99418ec9f3805ddf92c40b6461f5ecce",
       "introduced": {
         "commit": "34d16970a3799558b53bbdd912ede3b57e4da61d",
@@ -124110,6 +124557,158 @@
             {
               "decl": "ODE.IsLocallyCaratheodoryLipschitz._proof_1",
               "fingerprint": "de3c2e788bbb20a0bd0ed44947539c18f3a467a5eeacd5bce303dce258dda297"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-ba7f5acfb3fd569bb52b72a2b11dc089",
+      "introduced": {
+        "commit": "01aff6608282473a80250e11dbb634596fbd7f2e",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/ForMathlib/NumberTheory/GaussianInt/Content.lean",
+        "declaration_token": "norm_fold_gcd_eq_content",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "GaussianInt.norm_fold_gcd_eq_content",
+      "bindings": [
+        "GaussianInt.norm_fold_gcd_eq_content"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Finite squared-distance content from Gaussian gcd normalization",
+          "statement": "Gaussian gcd normalization computes the squared-distance content of every\nfinite integer configuration, including repeated or zero offsets. ",
+          "assumptions": [
+            "Parameter xs: List GaussianInt"
+          ],
+          "authors": [],
+          "classification": "unassessed",
+          "novelty": {
+            "assessment": "Locally derived, fully kernel-checked statement. Its mathematical priority remains unresolved; the argument uses classical Gaussian Euclid, Bezout and norm identities. Pinned related integral-point-set software was read, but that comparison does not establish absence from the literature.",
+            "literature": [
+              {
+                "key": "ju2026a",
+                "locator": "e213ips v0.1.0, revision 94fd22ab98db6c59b2bb29427b886cac33449f6a; README.md and e213ips/similarity.py",
+                "relationship": "related",
+                "comparison": "The inspected code uses shared triangle-area characteristics and canonical or gcd-normalized distance-matrix signatures. It does not state the Gaussian ideal norm-content or anchored coordinate-height theorem. This is a software comparison, not a comprehensive primary literature search."
+              }
+            ],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "GaussianInt.norm_fold_gcd_eq_content; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/01aff6608282473a80250e11dbb634596fbd7f2e/OptimizationDynamics/ForMathlib/NumberTheory/GaussianInt/Content.lean#L209"
+              },
+              {
+                "source": "Pinned public software, complete README and similarity implementation inspected",
+                "query": "Integral point-set normalization, similarity, shared characteristic and distance-matrix invariants; Gaussian ideal norm and primitive coordinate height",
+                "date": "2026-12-16",
+                "url": "https://github.com/jzz506/integral-point-set-verifier/tree/94fd22ab98db6c59b2bb29427b886cac33449f6a"
+              }
+            ],
+            "limitations": "Primary literature coverage is incomplete. The Gaussian Euclidean algorithm, Bezout identities and integer norm inequalities are classical. Machine checking and new-to-library provenance do not establish mathematical originality. No human review or publication approval is implied.",
+            "confidence": "unassessed",
+            "assessment_method": "AI-assisted proof reconstruction and pinned software comparison; no external priority determination",
+            "potential_contribution": "A factorization-free finite squared-distance content identity for arithmetic normalization of optimization instances."
+          },
+          "version": 1,
+          "formal_statement": "∀ (xs : List.{0} GaussianInt),\n  @Eq.{1} Nat\n    (@List.foldl.{0, 0} GaussianInt GaussianInt\n        (@EuclideanDomain.gcd.{0} GaussianInt GaussianInt.instEuclideanDomain\n          (@instDecidableEqZsqrtd\n            (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))\n        (@OfNat.ofNat.{0} GaussianInt (nat_lit 0)\n          (@Zero.toOfNat0.{0} GaussianInt\n            (@Zsqrtd.instZero\n              (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))))\n        xs).normNat\n    (GaussianInt.pointContent\n      (@List.toFinset.{0} GaussianInt\n        (@instDecidableEqZsqrtd\n          (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))\n        xs))",
+          "statement_fingerprint": "8c6334661aba6db50113a2136c708bd3dc546e213ed7ebcec1a88a7dae83fed1",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "01aff6608282473a80250e11dbb634596fbd7f2e",
+            "path": "OptimizationDynamics/ForMathlib/NumberTheory/GaussianInt/Content.lean",
+            "line": 209,
+            "end_line": 240,
+            "source_sha256": "1548fa82e16a6ad4a45fffa28a169a62a29e50ef0ba0171ae36270bb91ad17b7",
+            "declaration": "GaussianInt.norm_fold_gcd_eq_content",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "original",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": "Finite Gaussian norm-content identity; external priority unresolved"
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "a8a01a2ff7602d351190b26ab9927bdf84d63370373fd7543533468c70f3dd44",
+          "semantic_dependencies": [
+            {
+              "decl": "GaussianInt.normNat",
+              "fingerprint": "9428cd6d4d2a43dd687699ef22fb4ebba710253ceae9251049c0b0688f62e749"
+            },
+            {
+              "decl": "GaussianInt.pointContent",
+              "fingerprint": "ea41797345f14d7be0e666f0fe701999676b2b645769ab60d4aebd18a93db5a1"
             }
           ],
           "dependency_pins": [

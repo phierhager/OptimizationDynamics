@@ -22,6 +22,8 @@ nonnegative integer s. The proof uses H(z)^2<=N(z)<=2H(z)^2 and the binary
 size implication H(a z)<2^(s+1)H(z). Norm multiplicativity and cancellation
 of the positive N(z) give the result. The source is independently importable
 as `ForMathlib/NumberTheory/GaussianInt/HeightBudget`.
+Its permanent identity is `ODR-5c60bb721eb35580904f500baab26603`, with
+mathematical source commit `d2d542e2147e1883d9ebd1638a7370284599526d`.
 
 Let q_i be a primitive anchored integer frame, with an explicit witness
 sum_i c_i q_i=1. Any complex similarity y_i=alpha q_i with all y_i Gaussian
@@ -72,6 +74,17 @@ lexicographic path kernel and integer anchored similarity frames. It is not
 a lower bound for unrestricted optimization algorithms, arbitrary encodings,
 or algorithms that store an independent projection direction. The cost of
 enumerating and certifying the finite cover is additional work.
+Minimizing this root count also need not minimize total labels, runtime,
+verification or memory. Projection-based rooting is an additional classical
+baseline to implement before extending any optimality interpretation.
+
+Native Lean replay of `HeightBudget` passes. The
+`OptimizationDynamicsTest.GaussianHeightBudget` closure also passes
+independent Nanoda checking: 249,489 declarations, no type errors. Exported
+unused `sorryAx`, `Lean.ofReduceBool` and `Lean.ofReduceNat` were skipped;
+the project audit separately allows only the three standard mathematical
+axioms. The export/checker pins remain those of the Gaussian normalization
+experiment.
 
 ## Distance-content and joint controls
 

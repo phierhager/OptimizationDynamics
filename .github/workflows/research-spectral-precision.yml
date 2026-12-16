@@ -34,3 +34,5 @@ jobs:
         run: python research/spectral_precision/audit_gaussian_resources.py
       - name: Verify weighted geometry and complete coordinate budgets
         run: python research/spectral_precision/audit_weighted_resources.py
+      - name: Verify projection order, signed Gram frames and large-coordinate controls
+        run: python research/spectral_precision/audit_projection_resources.py

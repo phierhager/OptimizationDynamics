@@ -2,6 +2,10 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"LipschitzWith.exists_integral_velocity_hilbert" = "Constructed integral velocities of arbitrary Hilbert-valued Lipschitz curves by weak L² compactness"
+"LipschitzWith.hilbert_rademacher" = "Native almost-everywhere differentiation of Hilbert-valued Lipschitz curves without finite dimension or target separability"
+"OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.mildEvolution_hilbert_strong_equation" = "Almost-everywhere strong maximal-monotone evolution from graph-domain points on arbitrary real Hilbert spaces"
+"OptimizationDynamics.exists_hilbert_projected_dynamical_solution" = "Constructed strong projected dynamics on arbitrary real Hilbert spaces from original continuous monotone data"
 "OptimizationDynamics.exists_projected_dynamical_solution" = "Constructed projected differential-equation solutions from original continuous monotone fields and closed convex constraints"
 "OptimizationDynamics.projectedEvolution_contraction" = "Hilbert-space contraction of actual constrained evolution from original monotone field and constraint data"
 "ODE.le_of_lower_dini_nonpos" = "Scalar lower-right Dini comparison from native interval continuity and arbitrarily small one-sided increment bounds"

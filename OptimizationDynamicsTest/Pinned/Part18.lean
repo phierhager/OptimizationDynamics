@@ -226,3 +226,76 @@ info: @OptimizationDynamics.projectedEvolution_fixed_of_vi : ∀ {H : Type u_1} 
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.projectedEvolution_fixed_of_vi
+
+/--
+info: @LipschitzWith.exists_integral_velocity_hilbert : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] {γ : ℝ → H} {K : NNReal},
+  LipschitzWith K γ →
+    ∀ {a b : ℝ},
+      a ≤ b → ∃ v, IntervalIntegrable v MeasureTheory.volume a b ∧ ∀ t ∈ Set.Icc a b, γ t = γ a + ∫ (s : ℝ) in a..t, v s
+-/
+#guard_msgs (whitespace := lax) in
+#check @LipschitzWith.exists_integral_velocity_hilbert
+
+/--
+info: @LipschitzWith.ae_hasDerivAt_hilbert_Icc : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] {γ : ℝ → H} {K : NNReal},
+  LipschitzWith K γ →
+    ∀ {a b : ℝ}, a ≤ b → ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b), HasDerivAt γ (deriv γ t) t
+-/
+#guard_msgs (whitespace := lax) in
+#check @LipschitzWith.ae_hasDerivAt_hilbert_Icc
+
+/--
+info: @LipschitzWith.hilbert_rademacher : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [CompleteSpace H] {γ : ℝ → H} {K : NNReal}, LipschitzWith K γ → ∀ᵐ (t : ℝ), HasDerivAt γ (deriv γ t) t
+-/
+#guard_msgs (whitespace := lax) in
+#check @LipschitzWith.hilbert_rademacher
+
+/--
+info: @LipschitzOnWith.ae_hasDerivAt_hilbert_Ioi : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] {γ : ℝ → H} {K : NNReal} {a : ℝ},
+  LipschitzOnWith K γ (Set.Ici a) → ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioi a), HasDerivAt γ (deriv γ t) t
+-/
+#guard_msgs (whitespace := lax) in
+#check @LipschitzOnWith.ae_hasDerivAt_hilbert_Ioi
+
+/--
+info: @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.mildEvolution_hilbert_strong_equation : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] {A : OptimizationDynamics.SetValuedOperator H}
+  [inst_2 : CompleteSpace H] (hA : A.IsMaximallyMonotone) {p : H},
+  p ∈ A.domain →
+    ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioi 0),
+      ∃ d, HasDerivAt (fun s ↦ hA.mildEvolution s p) d t ∧ -d ∈ A (hA.mildEvolution t p)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.mildEvolution_hilbert_strong_equation
+
+/--
+info: @OptimizationDynamics.projectedEvolution_hilbert_spec : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H] {C : Set H} (hne : C.Nonempty) (hclosed : IsClosed C)
+  (hconv : Convex ℝ C) {F : H → H} (hmono : (OptimizationDynamics.SetValuedOperator.ofFunction F).IsMonotone)
+  (hcont : Continuous F) {p : H},
+  p ∈ C →
+    have γ := fun t ↦ OptimizationDynamics.projectedEvolution hne hclosed hconv hmono hcont t p;
+    γ 0 = p ∧ OptimizationDynamics.IsProjectedSolution C F γ ∧ LipschitzOnWith ‖F p‖₊ γ (Set.Ici 0)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.projectedEvolution_hilbert_spec
+
+/--
+info: @OptimizationDynamics.exists_hilbert_projected_dynamical_solution : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] {C : Set H},
+  C.Nonempty →
+    IsClosed C →
+      Convex ℝ C →
+        ∀ {F : H → H},
+          (OptimizationDynamics.SetValuedOperator.ofFunction F).IsMonotone →
+            Continuous F →
+              ∀ {p : H},
+                p ∈ C →
+                  ∃ γ, γ 0 = p ∧ OptimizationDynamics.IsProjectedSolution C F γ ∧ LipschitzOnWith ‖F p‖₊ γ (Set.Ici 0)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.exists_hilbert_projected_dynamical_solution

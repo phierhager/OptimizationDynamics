@@ -67,4 +67,5 @@ actual barrier crossing when the derivative is checked only beyond a more distan
 barrier, and an unbounded actual response to the same bounded input with zero damping.
 
 The [audit](UPSTREAM_COMPATIBILITY.md) records the selected source and native APIs.
-The source's differential-inclusion existence engine is not claimed by these results.
+Separate [differential-inclusion results](DIFFERENTIAL_INCLUSIONS.md) construct
+bounded and linearly growing autonomous inclusion trajectories from original data.

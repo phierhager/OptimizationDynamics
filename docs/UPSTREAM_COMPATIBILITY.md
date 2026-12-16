@@ -1169,10 +1169,11 @@ are unchanged.
 The entire Apache-2.0 source `PaperLib/Analysis/ODE/CaratheodoryMarchaud.lean`
 at formal-papers commit `6fbdced1be1cb1154052f19f5ca64052e32dc819` was read.
 The selected last-exit, affine-comparison and quadratic Lyapunov arguments are
-credited as [paperlib2026ae]. Its raw differential-inclusion existence engine
-and its separate integral-representation absolute-continuity predicate are not
-adopted. The existing stochastic-approximation inclusion module was also
-checked; it supplies perturbed-solution calculus rather than this ODE existence.
+credited as [paperlib2026ae]. The separate inclusion extension below subsequently
+adapts selected raw existence arguments. The source's integral-representation
+absolute-continuity predicate is not adopted. The existing stochastic-approximation
+inclusion module was also checked; it supplies perturbed-solution calculus rather
+than this ODE existence.
 
 The [invariance module](../OptimizationDynamics/ForMathlib/Analysis/ODE/Caratheodory/Invariance.lean)
 instead reuses native absolute continuity, the native scalar FTC and squared-norm
@@ -1191,3 +1192,37 @@ input gain and eventual gain-ball entry. The
 additive-input and positive-damping scope. Regressions identify the actual driven
 path and its attained gain, and guard time direction, barrier location and zero
 damping. No toolchain or dependency changes are introduced.
+
+## Raw autonomous differential-inclusion and Marchaud existence
+
+The full Apache-2.0 files `CaratheodoryMarchaud.lean` (1176 lines) and
+`DifferentialInclusion.lean` (1435 lines) at formal-papers commit
+`6fbdced1be1cb1154052f19f5ca64052e32dc819` were read before adaptation.
+The selected Euler-grid, compact-limit, convex-average and unit-continuation
+arguments are credited as [paperlib2026ae]. The correspondence interface is
+credited as [paperlib2026af]. Its source predicate uses closed graphs and local
+boundedness; the local classical `ODE.IsMarchaudMap` additionally requires genuine
+global linear growth and uses native upper hemicontinuity and compact fibers.
+
+The pinned mathlib was searched for inclusion, Marchaud and Filippov existence
+engines. Existing local stochastic-approximation results concern perturbed
+trajectories, and the existing monotone-flow construction requires monotonicity.
+Neither supplies raw upper-hemicontinuous correspondence existence. Native
+Rademacher differentiation and standard continuous-map compactness do supply the
+needed analytic components. The new bounded engine reuses these, the shared
+Ascoli result, native convex set averages, and native upper hemicontinuity.
+It constructs actual paths from the original correspondence data.
+
+The linear-growth extension derives a norm-growth estimate directly from native
+absolute continuity and scalar a.e. differentiation. Radial truncation and that
+estimate prove trapping, rather than taking the source globalization's trapping
+certificate as an input. Proved finite-interval existence then constructs global
+forward paths. The closed-graph factory reuses the existing compact-tube criterion;
+no parallel absolute-continuity, upper-hemicontinuity or closed-graph definition is
+introduced. Original regularity conditions precede every selected trajectory.
+
+The [guide](DIFFERENTIAL_INCLUSIONS.md) records the finite-dimensional autonomous
+scope. Regressions test actual selected exponential growth, genuine multivalued
+inward dynamics, and failure of existence without convexity. This extension does
+not claim raw nonautonomous or general infinite-dimensional existence. Dependency
+and toolchain pins are unchanged.

@@ -269,6 +269,10 @@ public import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory.Global
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory.Invariance
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory.Peano
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory.WellPosed
+public import OptimizationDynamics.ForMathlib.Analysis.ODE.DifferentialInclusion.Bounded
+public import OptimizationDynamics.ForMathlib.Analysis.ODE.DifferentialInclusion.Continuation
+public import OptimizationDynamics.ForMathlib.Analysis.ODE.DifferentialInclusion.LinearGrowth
+public import OptimizationDynamics.ForMathlib.Analysis.ODE.DifferentialInclusion.Marchaud
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.Evolution
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.Flow
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.GlobalLipschitz

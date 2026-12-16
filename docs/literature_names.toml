@@ -2,6 +2,11 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"ODE.exists_bounded_differential_inclusion_solution" = "Constructed finite-interval solutions from original bounded upper-hemicontinuous convex correspondence data"
+"ODE.exists_global_bounded_differential_inclusion_solution" = "Constructed global forward bounded differential-inclusion trajectories from original correspondence conditions"
+"ODE.exists_linear_growth_differential_inclusion_solution" = "Constructed finite-interval differential-inclusion solutions with a derived exponential trapping bound"
+"ODE.exists_marchaud_differential_inclusion_solution" = "Constructed global forward Marchaud inclusion trajectories and exponential norm envelopes from original linear growth"
+"ODE.isMarchaudMap_of_isClosed_graph" = "Classical Marchaud compactness and native upper hemicontinuity from original closed graphs and global linear growth"
 "ODE.le_of_absolutelyContinuousOnInterval_ae_deriv_nonpos_above" = "Native absolutely continuous scalar barrier preservation from an a.e. derivative condition on the strict exterior"
 "ODE.IsLocallyCaratheodoryLipschitz.evolution_mapsTo_closedBall" = "Forward invariance of arbitrary centered Hilbert balls for actual constructed measurable-time ODE evolution"
 "ODE.le_affine_exp_of_absolutelyContinuousOnInterval_ae_deriv_le" = "Affine exponential comparison from native absolute continuity and an a.e. scalar differential inequality"

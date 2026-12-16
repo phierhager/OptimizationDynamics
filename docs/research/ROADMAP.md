@@ -77,7 +77,7 @@ promote conjectures or settle priority.
 | Priority | Investigation | Success or rejection criterion |
 | --- | --- | --- |
 | 1 | Audit novelty against primary adaptive-FPL, limited-randomness, precision-allocation and interval-sampling literature | Locate precise matching statements; reclassify known results and retain exact locators. Metadata and code searches alone do not establish priority |
-| 2 | Strengthen and formalize the causal PEP and comparison learning | Formalize the proved parity sandwich using existing geometric-measure and finite-prefix APIs; derive exact finite-horizon values without pattern extrapolation. Improve the expert controller's n-dependence and complete its graph-descent/count induction. Extend the PEP to support, expected-bit and memory constraints |
+| 2 | Strengthen and formalize the causal PEP and comparison learning | Formalize the parity sandwich with existing geometric-measure/history APIs. Exact finite values require richer policies: reweighting the four periodic policies is provably insufficient at T=8. Improve the expert controller's n-dependence and graph-descent/count proof. Extend the PEP to support, expected-bit and memory constraints |
 | 3 | Broaden accuracy–resource comparisons | Sweep rates, support caps, confidence contracts, independent workloads and real application data against established learners and published Han–Hoshi, librvg and randomness-recycling implementations. Charge setup, numerical and verification work; retain worse cases |
 | 4 | Exploit arithmetic only where it preserves the chosen policy/guarantee | Test effective binary uniform caps, exact implicit logistic CDF counts, and posterior/randomness recycling. Distinguish fewer requested bits from less arithmetic, memory and complete-job time |
 | 5 | Quantify confidence/feedback frontiers and more general refresh policies | Compare the classical entropy baseline, probe attack and structural reuse bound. Secret/adaptive refresh, rate changes and retained-source rescaling require separate analysis; abandon overbroad reuse claims |
@@ -94,7 +94,7 @@ research/precision and research/ordered_prox; research records are in
 docs/research. Modules remain independently importable.
 
 The parallel codex/p0-p1-p2-formalization branch was fetched read-only at
-0b3882dbf7722b67bc591c6acedb762887f55bb8. No new scalar-feedback module or
+c2c00da967c60a0b57993f4e3adb2d1f40e5a5b1. No new online-learning module or
 declaration overlaps it. Across the whole research branch, formal changed
 paths overlap only in generated All and the taxonomy vocabulary (one FPL
 entry from cycle 9). This cycle changes only generated All among existing
@@ -102,7 +102,8 @@ formal files. Existing mathematical signatures and the peer's ref are not
 modified. Generated citation/name/result indexes must be rebuilt from the
 combined export, preserving both branches. The disposable pinned integration
 checks are recorded in [cycle 10](VALIDATION_CYCLE10.md) and
-[cycle 11 validation](VALIDATION_CYCLE11.md).
+[cycle 11](VALIDATION_CYCLE11.md), with the latest pin in
+[cycle 12 validation](VALIDATION_CYCLE12.md).
 
 No push, merge into the peer branch or publication is part of these local
 checkpoints. Validation and ownership history remain in the detailed records:

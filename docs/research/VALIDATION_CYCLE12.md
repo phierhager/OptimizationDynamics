@@ -35,6 +35,14 @@ wrong dependence across probes. At T=16,K=-5 its six regrets are 6,7,10
 and 4,6,9, averaging 7<43/6. The failure is retained as F-37. The proved
 balanced periodic policies have different finite-horizon behavior.
 
+A second written obstruction explains the approximate output contract.
+Symmetry reduces mixtures over these four policies to one mode weight.
+The central private cells impose two affine constraints whose best minimum
+is T/2-C_p for T>=8. At T=8 this is 19/6<13/4, the exact full-game value.
+The constraint calculation is checked against the trajectory normal forms
+through T=100 and retained as F-38. It restricts these particular policies,
+not every adversary with four deterministic support points.
+
 The new regret guarantee uses one actual terminal global comparator.
 It cannot be summed over refresh blocks and does not replace the earlier
 blockwise learner-loss guarantees. It concerns a fixed scalar, constant
@@ -63,7 +71,7 @@ the import checker:
 | check | outcome |
 | --- | --- |
 | warnings-as-errors build, examples and regression tests | all 4,249 jobs pass |
-| headers and import layers | pass; default 28, All 328 imports |
+| headers and import layers | all 357 headers pass; default 28, All 328 imports |
 | Batteries/provenance linters and minimal imports | pass |
 | axiom audit | 5,364 declarations in 329 modules, only propext, Classical.choice and Quot.sound |
 | provenance/classification and literature names | 352/133 records and 301 tagged headline results consistent |
@@ -170,9 +178,37 @@ e551dbd17a8fb71f57bf430f7883f56f118262496c211512c36475152ffecde8.
 
 ## Pinned integration and sources
 
-The final disposable integration preview is recorded after the local
-mathematics commit. It preserves the independent branch/worktree and
-does not modify the peer branch or main.
+The newer peer commit fetched read-only is
+c2c00da967c60a0b57993f4e3adb2d1f40e5a5b1, adding Markov, coupling and
+Wasserstein developments. The detached uncommitted preview in
+/tmp/optimization-cycle12-compat combines it with research mathematics
+commit 5fa7bbfb8d52326aea2c75a6dcca4409cf2cc35a. Its checked index tree is
+0eb14cb94a367dbf287fab187a5d76a8b1ad95ce.
+
+Only the three generated indexes docs/CITATIONS.md,
+docs/LITERATURE_NAMES.md and docs/RESULTS_MATRIX.md conflicted. They were
+regenerated from the **built combined All export**, preserving both sets
+of records. All and the taxonomy vocabulary merged automatically. The
+new comparison-learning file has no peer counterpart, and no existing
+mathematical signature was edited for compatibility. Across the branches'
+formal changed paths, only All and the existing taxonomy vocabulary overlap.
+
+| combined check | outcome |
+| --- | --- |
+| warnings-as-errors build, examples and regression tests | all 4,624 jobs pass |
+| headers and import layers | all 646 headers pass; default 28, All 530 imports |
+| Batteries/provenance linters and minimal imports | pass |
+| axiom audit | 8,843 declarations in 537 modules, only the three permitted standard axioms |
+| provenance/classification and literature names | 980/239 records and 806 tagged headline results consistent |
+| pinned statements | all 775 current |
+| Leanchecker replay | expert-comparison module and regression root both pass |
+
+The combined audit includes FixedPointTheorems pinned at
+d9c3aba7340f21a13df59c61d92bfe9622e40da2. The preview has its own copied
+build cache rather than a shared build-output symlink. Combined generated
+indexes stay in that preview. The peer ref remains at its fetched commit,
+and main remains af0bc3856c05606cb076cdc7c18a76c3d499ef2d. No merge into
+either development branch, push or publication is performed.
 
 Selected primary Mathlib lexicographic-order and geometric-measure source
 interfaces are recorded in the bibliography and manifest. They are
@@ -182,3 +218,10 @@ secondary content. Primary adaptive-FPL and limited-randomness priority
 review remains open, as do the Ulam/Scholze reading gaps and external
 formal-archive replay. These are not treated as justification for a new
 arithmetic reduction or a world-first claim.
+
+A bounded primary-mirror search yields an updated secondary reference
+record, separating the original 60-page numerical shtuka paper from a
+distinct 36-page Arithmetic shtukas draft. Their reported source identities
+are kept separate; neither primary is retrieved or read here. This is a
+source-recovery lead, not evidence that the primary arithmetic claims or
+secondary objections have been independently verified.

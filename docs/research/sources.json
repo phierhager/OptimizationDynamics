@@ -310,6 +310,27 @@
       ],
       "status": "selected primary library interfaces/proofs read for future formalization; the parity theorem itself is a paper proof",
       "novelty_claim": false
+    },
+    {
+      "key": "OD-STOPPED-CONDEXP",
+      "url": "https://github.com/phierhager/OptimizationDynamics/blob/c2c00da967c60a0b57993f4e3adb2d1f40e5a5b1/OptimizationDynamics/ForMathlib/Probability/Process/StoppingCondexp.lean",
+      "commit": "c2c00da967c60a0b57993f4e3adb2d1f40e5a5b1",
+      "read_sections": [
+        "IsStoppingTime.condExp_stoppedValue statement",
+        "level-set conditional-expectation proof"
+      ],
+      "status": "primary interface/proof read for later stopped-history extensions; current parity proof uses finite-round induction",
+      "used_as_theorem_assumption": false
+    },
+    {
+      "key": "ULAM-ARITHMETIC",
+      "title": "Arithmetic shtukas over Spec Z",
+      "url": "https://www.ulam.ai/archive/arithmetic-shtukas.pdf",
+      "metadata_source": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/2bdf071f65b9e4599bf553c343f8f145022876b1/references.md#cp-121",
+      "reported_pages": 36,
+      "reported_sha256_from_secondary_source_not_verified": "98784361893758c02a0acc765f958a2921c1816fe84d2499c69bf6eeda91aae2",
+      "status": "selected secondary source-record passages read; distinct from the original 60-page numerical paper; primary not retrieved or read",
+      "used_as_theorem_assumption": false
     }
   ]
 }

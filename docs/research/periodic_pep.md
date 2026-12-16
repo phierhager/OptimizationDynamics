@@ -134,6 +134,14 @@ Use the horizon-independent law
        \Pr(K=-r)=\Pr(K=1+r)=2^{-r-2},\qquad r\ge0.       \tag{5}
 \]
 
+This is also the integer comparison-cell law of a classical centered
+Laplace variable Z with scale 1/log(2): its CDF at integer s is
+2^(s-1) for s<=0 and 1-2^(-s-1) for s>=0. Subtracting consecutive CDF
+values gives (5) for K=ceil(Z). Thus the integer implementation preserves
+every action transcript of that continuous law in this unit-threshold
+game. It does not assert equivalence for fractional threshold queries or
+introduce a new distribution or general smoothing principle.
+
 Let R=|K-1/2|-1/2 be the nonnegative integer depth. Then
 Pr(R>=j)=2^-j. Before the first action change, the posterior is a geometric
 tail. Each new outward unit-threshold query is a fair comparison, by
@@ -223,6 +231,30 @@ Combining both cases,
 Its expectation is at most 2^-h_T by (5). Substitution into (7) proves
 the upper bound in (1). This argument charges deliberate known mistakes
 and includes last-round overshoots; neither can be discarded silently.
+
+## Why reweighting these four policies cannot give exact finite values
+
+For T>=8, both central private depths r=0 and r=1 have settled in every
+policy. Reflection lets any mixture over the four policies be symmetrized
+without decreasing its worst private-cell payoff. Thus let x be the
+probability of mode zero, with a fair first prediction. The central-depth
+payoffs, directly from (4), are
+
+\[
+\begin{array}{c|cc}
+ &r=0&r=1\\\hline
+ T\text{ even}&T/2-3/2+x&T/2+1/2-2x\\
+ T\text{ odd}&T/2-1+x&T/2-2x.
+\end{array}
+\]
+
+Balancing the two affine constraints gives x=2/3 or 1/3 and maximum
+worst-cell payoff T/2-C_p. The uniform lower proof shows that this upper
+limit for the family is attained over **all** private cells. Changing only
+these mixture weights therefore cannot improve its lower certificate.
+At T=8 the full game has exact value 13/4>19/6, proving a strict gap for
+this four-policy family. This is a restriction on these particular policies,
+not on every adversary supported on four deterministic policies.
 
 ## Resources, certificates and scope
 

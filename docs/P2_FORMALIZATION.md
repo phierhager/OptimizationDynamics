@@ -342,6 +342,18 @@ labels unchanged. Controlled stochastic laws, McKean–Vlasov dynamics and gener
 PDE control are not inferred. The first agent's branch remains untouched; the
 complete gates are rerun before the integration commit.
 
+Upstream `a643f51e15e2c3432271f54e5aeaab0e689ef2e7` adds the exact native
+positive-contingent-cone criterion for closed-set forward invariance under the
+actual constructed globally Lipschitz flow on proper real normed states, with a
+frontier-only version. Its scalar lower-right Dini comparison and nonlinear
+nearest-point argument reuse the existing cone and flow. Necessity retains
+arbitrary real Banach states without closedness or properness. The original
+proof, regression and source attribution are preserved, and all seven upstream
+pins are retained alongside the P2 pins. Tests include a nonstationary sine
+orbit in a disconnected nonconvex closed set and the failure of backward or
+open-set invariance. The full integrated gates precede the merge commit.
+General inclusion viability and broader infinite-dimensional sufficiency remain.
+
 ## Existing P2 foundations, without inflated coverage
 
 - Finite discounted MFGs already construct occupancies, consistent equilibria,

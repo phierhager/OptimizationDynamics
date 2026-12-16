@@ -91,9 +91,11 @@ Entries 23.12 and 23.13 remain Partial. The functional is an actual extended
 potential integral, while the point potential remains finite, continuous,
 nonnegative and convex. Proper lower-semicontinuous point potentials with hard
 domains, signed energies, entropy, interactions and nonconvex JKO existence need
-further work on noncompact states. [Compact JKO](COMPACT_JKO.md) separately
+further energy-specific work. [Compact JKO](COMPACT_JKO.md) separately
 constructs minimizers for arbitrary weakly lower-semicontinuous nonnegative
 extended functionals on compact metric states, including nonconvex hard
-functional constraints and infinite input energies. W2 completeness, continuum
-limits, diffusion and Fokker–Planck
+functional constraints and infinite input energies. [Coercive JKO](COERCIVE_JKO.md)
+extends generic nonnegative energy existence to noncompact states with weakly
+compact finite energy sublevels. W2 completeness, continuum limits, diffusion
+and Fokker–Planck
 identification remain in the [P2 plan](P2_FORMALIZATION.md).

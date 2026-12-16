@@ -64,6 +64,8 @@ plans. No new axiom or `sorry` is introduced.
 
 Entry 23.13 stays Partial. Compact states and weak lower semicontinuity are
 explicit hypotheses; lower semicontinuity of a particular entropy or interaction
-functional must be proved before using this theorem. Signed energies, general
-noncompact coercivity, W2 completeness, continuum limits and diffusion/PDE
-identification remain in the [P2 plan](P2_FORMALIZATION.md).
+functional must be proved before using this theorem. [Coercive JKO](COERCIVE_JKO.md) separately constructs minimizers on noncompact
+states with weakly compact finite original energy sublevels and a finite-energy
+P2 competitor. Signed energies, broader penalty-based coercivity, W2 completeness,
+continuum limits and diffusion/PDE identification remain in the
+[P2 plan](P2_FORMALIZATION.md).

@@ -104,3 +104,43 @@ info: @ODE.nonautonomousDifferentialInclusionSolution_spec : ∀ {E : Type u_1} 
 -/
 #guard_msgs (whitespace := lax) in
 #check @ODE.nonautonomousDifferentialInclusionSolution_spec
+
+/--
+info: @ProbabilityTheory.IsCoupling.secondMoment_lt_top_left : ∀ {X : Type u_1} [inst : MetricSpace X]
+  [inst_1 : MeasurableSpace X] [BorelSpace X] [SecondCountableTopology X] {π : MeasureTheory.Measure (X × X)}
+  {ν μ : MeasureTheory.Measure X},
+  ProbabilityTheory.IsCoupling π ν μ →
+    ∀ (o : X),
+      ∫⁻ (p : X × X), edist p.1 p.2 ^ 2 ∂π < ⊤ → ∫⁻ (y : X), edist y o ^ 2 ∂μ < ⊤ → ∫⁻ (x : X), edist x o ^ 2 ∂ν < ⊤
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.IsCoupling.secondMoment_lt_top_left
+
+/--
+info: @OptimizationDynamics.isCompact_jkoCouplingObjective_sublevel : ∀ {X : Type u_1} [inst : MetricSpace X]
+  [inst_1 : MeasurableSpace X] [inst_2 : BorelSpace X] [CompleteSpace X] [inst_4 : SecondCountableTopology X]
+  {E : MeasureTheory.Measure X → ENNReal},
+  (LowerSemicontinuous fun ν ↦ E ↑ν) →
+    (∀ M < ⊤, IsCompact {ν | E ↑ν ≤ M}) →
+      ∀ (τ : ℝ) (μ : MeasureTheory.ProbabilityMeasure X) {M : ENNReal},
+        M < ⊤ → IsCompact {π | π.map Prod.snd = μ ∧ OptimizationDynamics.jkoCouplingObjective τ E π ≤ M}
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.isCompact_jkoCouplingObjective_sublevel
+
+/--
+info: @OptimizationDynamics.exists_finite_isExtendedJKOStep_of_compact_energy_sublevels : ∀ {X : Type u_1}
+  [inst : MetricSpace X] [inst_1 : MeasurableSpace X] [inst_2 : BorelSpace X] [CompleteSpace X]
+  [SecondCountableTopology X] (o : X) {E : MeasureTheory.Measure X → ENNReal},
+  (LowerSemicontinuous fun ν ↦ E ↑ν) →
+    (∀ M < ⊤, IsCompact {ν | E ↑ν ≤ M}) →
+      ∀ {τ : ℝ},
+        0 < τ →
+          ∀ (μ σ : ProbabilityTheory.WassersteinTwoProbability o),
+            E ↑σ.toProbabilityMeasure < ⊤ →
+              ∃ ν,
+                OptimizationDynamics.IsExtendedJKOStep o τ E (↑μ.toProbabilityMeasure) ν ∧
+                  E ν < ⊤ ∧ OptimizationDynamics.extendedJKOObjective τ E (↑μ.toProbabilityMeasure) ν < ⊤
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.exists_finite_isExtendedJKOStep_of_compact_energy_sublevels

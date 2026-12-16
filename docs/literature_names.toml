@@ -2,6 +2,8 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.isCompact_jkoCouplingObjective_sublevel" = "Derived weak compactness of actual JKO plan sublevels from original energy coercivity and fixed input marginals"
+"OptimizationDynamics.exists_finite_isExtendedJKOStep_of_compact_energy_sublevels" = "Actual finite extended JKO minimizers on Polish states from weakly compact original energy sublevels"
 "OptimizationDynamics.exists_isExtendedJKOStep_of_compact" = "Actual extended JKO minimizers for arbitrary weakly lower semicontinuous nonnegative energies on compact metric states"
 "OptimizationDynamics.exists_finite_isExtendedJKOStep_of_compact" = "Finite attained compact-state JKO objectives from one finite-energy competitor without convexity or finite input energy"
 "OptimizationDynamics.isExtendedJKOStep_potentialJKOStep" = "Constructed actual extended-energy potential JKO minimizers without growth bounds or finite input energy"

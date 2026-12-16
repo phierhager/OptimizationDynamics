@@ -201,3 +201,36 @@ theorem secondMoment_lt_top_of_compact (o : X) (μ : Measure X) [IsProbabilityMe
     ENNReal.pow_lt_top (n := 2) (edist_lt_top z o)
 
 end ProbabilityTheory
+
+namespace ProbabilityTheory
+
+variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
+  [SecondCountableTopology X]
+
+/-- Finite quadratic coupling cost and a finite second marginal moment derive a
+finite first marginal moment from the actual original coupling maps. No probability
+or moment hypothesis on the first marginal is assumed. -/
+theorem IsCoupling.secondMoment_lt_top_left {π : Measure (X × X)} {ν μ : Measure X}
+    (hπ : IsCoupling π ν μ) (o : X)
+    (hcost : (∫⁻ p, edist p.1 p.2 ^ 2 ∂π) < ∞)
+    (hμ : (∫⁻ y, edist y o ^ 2 ∂μ) < ∞) :
+    (∫⁻ x, edist x o ^ 2 ∂ν) < ∞ := by
+  have hc : Measurable (fun p : X × X ↦ edist p.1 p.2 ^ 2) := by fun_prop
+  have hs : Measurable (fun y : X ↦ edist y o ^ 2) := by fun_prop
+  have hsm : Measurable (fun p : X × X ↦ edist p.2 o ^ 2) := hs.comp measurable_snd
+  have hm : (∫⁻ p, edist p.2 o ^ 2 ∂π) = ∫⁻ y, edist y o ^ 2 ∂μ := by
+    rw [← hπ.map_snd, lintegral_map hs measurable_snd]
+  have hl : (∫⁻ x, edist x o ^ 2 ∂ν) = ∫⁻ p, edist p.1 o ^ 2 ∂π := by
+    rw [← hπ.map_fst, lintegral_map hs measurable_fst]
+  rw [hl]
+  calc
+    _ ≤ ∫⁻ p, (2 * edist p.1 p.2 ^ 2 + 2 * edist p.2 o ^ 2) ∂π :=
+      lintegral_mono fun p ↦ by
+        simpa only [edist_comm o p.2] using (edist_sq_le_two_mul p.1 p.2 o)
+    _ = 2 * (∫⁻ p, edist p.1 p.2 ^ 2 ∂π) + 2 * (∫⁻ y, edist y o ^ 2 ∂μ) := by
+      rw [lintegral_add_left (by fun_prop), lintegral_const_mul _ hc,
+        lintegral_const_mul _ hsm, hm]
+    _ < ∞ := ENNReal.add_lt_top.mpr
+      ⟨ENNReal.mul_lt_top (by norm_num) hcost, ENNReal.mul_lt_top (by norm_num) hμ⟩
+
+end ProbabilityTheory

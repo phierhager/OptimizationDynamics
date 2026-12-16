@@ -203,6 +203,7 @@ public import OptimizationDynamics.Dynamics.Newton
 public import OptimizationDynamics.Dynamics.OnlineLearning.Entropy
 public import OptimizationDynamics.Dynamics.OnlineLearning.FTRL
 public import OptimizationDynamics.Dynamics.OnlineLearning.PastMirrorProx
+public import OptimizationDynamics.Dynamics.OptimalTransport.CoerciveJKO
 public import OptimizationDynamics.Dynamics.OptimalTransport.CompactJKO
 public import OptimizationDynamics.Dynamics.OptimalTransport.ExtendedJKO
 public import OptimizationDynamics.Dynamics.OptimalTransport.JKO

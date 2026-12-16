@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 680 literature results, 2 original results, 332 folklore facts.
+Summary: 680 literature results, 2 original results, 334 folklore facts.
 
 ## Results from the literature
 
@@ -967,6 +967,7 @@ Summary: 680 literature results, 2 original results, 332 folklore facts.
 | `OptimizationDynamics.existsUnique_extended_jko_potential` | Every original P2 input has an actual unique measure-space extended potential JKO minimizer for any continuous nonnegative convex real potential. Growth bounds, input-energy finiteness and W2 completeness are not hypotheses. |
 | `OptimizationDynamics.existsUnique_jko_potential` | Every original second-moment probability has a unique positive-time JKO minimizer for an original continuous nonnegative convex potential with a quadratic upper bound. The witness is constructed; W2 completeness is not an input. |
 | `OptimizationDynamics.exists_finite_isExtendedJKOStep_of_compact` | One finite-energy competitor gives an actual finite-energy JKO minimizer and finite attained objective on compact states. The input may have infinite energy and the original functional need not be convex. |
+| `OptimizationDynamics.exists_finite_isExtendedJKOStep_of_compact_energy_sublevels` | Weak lower semicontinuity and weak compactness of the original energy's finite sublevels construct an actual finite JKO minimizer from any original P2 input and one finite-energy P2 competitor. No input-energy, convexity, state compactness, measure optimizer or W2 completeness assumption is supplied. |
 | `OptimizationDynamics.exists_isExtendedJKOStep_of_compact` | Every weakly lower-semicontinuous nonnegative extended energy on a compact metric state space has an actual positive-time JKO minimizer on the entire original second-moment measure domain, including infinite-energy competitors. |
 | `OptimizationDynamics.exists_isMetricProjection` | **Projection theorem.** Every nonempty complete convex subset of a real inner product space admits a metric projection. |
 | `OptimizationDynamics.exists_lipschitz_inverse_of_isStronglyMonotoneOn` | A positively strongly monotone hemicontinuous field has an actual two-sided inverse with Lipschitz constant the reciprocal of its monotonicity modulus. The ambient space may be any reflexive real normed space, and the original field needs no global Lipschitz bound. |
@@ -977,6 +978,7 @@ Summary: 680 literature results, 2 original results, 332 folklore facts.
 | `OptimizationDynamics.geometric_decay_of_error_bound` | **Geometric decay from a quadratic error bound.** If `E (n + 1) ≤ E n - η D n`, the dissipation dominates a quadratic error, `c e n ^ 2 ≤ D n`, which in turn dominates the energy, `E n ≤ C e n ^ 2`, with `η, c ≥ 0`, `C > 0` and `η c ≤ C`, then `E n ≤ (1 - η c / C) ^ n E 0`. |
 | `OptimizationDynamics.implicitPowerDescent_finite_termination` | **Finite termination for implicit constant descent.** A nonnegative sequence tending to zero, whose positive new values require a fixed positive preceding decrease, eventually vanishes. |
 | `OptimizationDynamics.implicitPowerDescent_geometric_bound` | **Geometric implicit power descent.** If powers of the positive new values, with exponent in `(0, 1]`, are bounded by the preceding decrease, a nonnegative sequence tending to zero has an actual geometric tail envelope. |
+| `OptimizationDynamics.isCompact_jkoCouplingObjective_sublevel` | Actual lifted JKO sublevels with prescribed input marginal are weakly compact when every finite sublevel of the original energy is weakly compact. Marginal tightness and Prokhorov derive penalized compactness without a compact state space. |
 | `OptimizationDynamics.isConsistentWithPrior_independentBelief` | **Independent beliefs are consistent with the product prior.** |
 | `OptimizationDynamics.isExtendedJKOStep_potentialJKOStep` | The actual proved proximal push-forward minimizes the extended potential JKO objective against every original feasible measure, including infinite-energy competitors. Only original continuous nonnegative convex point-potential data are assumed. |
 | `OptimizationDynamics.isJKOStep_iff_isMinOn_wassersteinTwoProbability` | The original measure-space JKO step is exactly the metric proximal objective on the constructed W2 space. The equivalence covers the entire original second-moment probability domain; it does not assume or construct a minimizer. |

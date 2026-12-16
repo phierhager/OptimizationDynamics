@@ -127,8 +127,29 @@ the first two marginals are finite. No optimal-plan or finite-cost hypothesis is
 needed. The real form requires finite extended leg costs, with a checked
 counterexample if they are omitted. Tests calculate actual Dirac joints and
 prove mass one and both deterministic pair relations over a continuous uniform law.
-The canonical finite standard-Borel gluing objective 23.02 is Checked. Separation,
-metric/completeness, W2 geometry and Polish optimal-plan attainment remain open.
+The canonical finite standard-Borel gluing objective 23.02 is Checked. W1
+separation and its metric domain are recorded in milestone 6; completeness,
+W2 geometry and Polish optimal-plan attainment remain open.
+
+## Milestone 6: separation and the finite-first-moment W1 metric
+
+[The W1 metric guide](WASSERSTEIN_ONE.md) records six folklore headlines and
+nine supporting contracts. The existing extended cost separates Borel
+probabilities on pseudo-extended metric spaces without moment or countability
+hypotheses. Native Portmanteau and uniqueness of weak probability limits reuse
+the existing easy KR bound. The real form explicitly requires finite extended
+cost; distinct infinite-distance Dirac probabilities refute the unconditional form.
+An actual constant-map coupling to a Dirac attains the exact first-moment cost.
+
+`WassersteinOneProbability o` stores a native probability and a finite first
+moment. Proved gluing and separation construct its actual W1 metric on
+second-countable standard-Borel metric settings. Public contracts identify both
+distances with the original transport costs. Basepoint changes construct
+isometric equivalences, actual Diracs embed isometrically, and the native
+probability projection is weakly continuous. Tests calculate a two-atom distance,
+retain it after rebasing, prove an unbounded Dirac image, and instantiate the
+metric over incomplete `ℚ`. Completeness, W2 metric geometry and general optimal
+plans remain open, so 23.01 remains Partial.
 
 ## Incorporated upstream foundation
 
@@ -166,9 +187,10 @@ or equilibrium approximation rates. The integrated branch runs the complete gate
   has mass `1/(1-discount)`, not one. These do not prove a continuous-state PDE MFG.
 - `Wasserstein.Basic` and `Wasserstein.Two` define coupling infima and prove
   symmetry, self-cost, moment finiteness and coupling bounds. `Wasserstein.Gluing`
-  now constructs finite measure gluing and the extended W1 triangle. Separation,
-  the W2 triangle and metric/completeness remain; `toReal` has a checked false
-  triangle when its extended leg costs are infinite.
+  now constructs finite measure gluing and the extended W1 triangle. `Separation`
+  and `One` prove separation and construct a genuine finite-first-moment W1 metric.
+  Completeness and W2 metric geometry remain; `toReal` has checked false triangle
+  and separation claims when its relevant extended costs are infinite.
 - `Wasserstein.Real` constructs the quantile coupling and proves optimal W1 cost
   on the real line. `Game.Transport.Finite` proves optimal sorted equal-weight
   quadratic matching. Neither is general Polish-space optimal-plan existence.
@@ -189,7 +211,7 @@ or equilibrium approximation rates. The integrated branch runs the complete gate
 | --- | --- | --- |
 | General potential MFG and control | 20.03, 20.09, 20.12–20.14 | The finite occupancy case is proved in milestone 2. Extend to population-dependent transitions, time-dependent states and general measures after constructing the corresponding dynamics and compactness/regularity theory. |
 | Finite transport duality and scaling | 23.04–23.07 | Compactness, finite attainment/gluing and unique entropic minima are proved in milestones 3–4. Prove strong finite duality, support-dependent positivity and log-potential necessity, actual scaling updates, and convergence with explicitly discharged support assumptions. |
-| Wasserstein metric, geometry and attainment | 23.01, 23.03, 23.08 | Finite standard-Borel measure gluing and extended W1 triangles are proved in milestone 5. Prove separation, the genuine finite-moment metric domain and completeness, the W2 triangle, geodesics, and Polish optimal-plan attainment from tightness/compactness and cost lower semicontinuity. |
+| Wasserstein completeness, geometry and attainment | 23.01, 23.03, 23.08 | Gluing, W1 triangles, separation and the finite-first-moment W1 metric are proved in milestones 5–6. Prove W1 completeness and the weak-plus-moment convergence criterion, the W2 triangle and metric geometry, geodesics, and Polish optimal-plan attainment from tightness/compactness and cost lower semicontinuity. |
 | General measure optimization and JKO | 23.09–23.16, 23.23 | Establish weak/tight compactness and lower semicontinuity of the actual energies and costs. Instantiate the existing metric minimizing-movement theory after proving the required Wasserstein geometry. |
 | Mean-field approximation and learning | 20.15–20.19, 23.21 | Build actual finite-agent and particle laws, prove concentration/interaction error and propagation estimates, then derive representative-agent deviation bounds. Do not equate finite occupancy consistency with propagation of chaos. |
 | Measure differentiation and MFG PDEs | 20.02, 20.04, 20.11, 20.20–20.23 | Construct distribution-dependent dynamics and law lifts, prove Lions/Wasserstein derivatives, weak forward equations and HJB verification, then master/common-noise systems. Reuse validated P0/P1 ODE, stochastic-calculus and control progress. |

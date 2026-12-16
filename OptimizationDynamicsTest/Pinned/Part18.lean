@@ -65,3 +65,139 @@ info: @Flow.poincareRecurrentPoint_spec : ∀ {X : Type u_1} [inst : Topological
 -/
 #guard_msgs (whitespace := lax) in
 #check @Flow.poincareRecurrentPoint_spec
+
+/--
+info: @ProbabilityTheory.wassersteinOneEDist_eq_zero_iff : ∀ {X : Type u_1} [inst : PseudoEMetricSpace X]
+  [inst_1 : MeasurableSpace X] [BorelSpace X] {p q : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure p]
+  [MeasureTheory.IsProbabilityMeasure q], ProbabilityTheory.wassersteinOneEDist p q = 0 ↔ p = q
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.wassersteinOneEDist_eq_zero_iff
+
+/--
+info: @ProbabilityTheory.wassersteinOneEDist_dirac_right : ∀ {X : Type u_1} [inst : PseudoEMetricSpace X]
+  [inst_1 : MeasurableSpace X] [OpensMeasurableSpace X] [MeasurableSingletonClass X] (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ] (b : X),
+  ProbabilityTheory.wassersteinOneEDist μ (MeasureTheory.Measure.dirac b) = ∫⁻ (x : X), edist x b ∂μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.wassersteinOneEDist_dirac_right
+
+/--
+info: @ProbabilityTheory.WassersteinOneProbability.firstMoment_lt_top_iff : ∀ {X : Type u_1} [inst : MetricSpace X]
+  [inst_1 : MeasurableSpace X] [BorelSpace X] (μ : MeasureTheory.ProbabilityMeasure X) (o z : X),
+  ∫⁻ (x : X), edist x o ∂↑μ < ⊤ ↔ ∫⁻ (x : X), edist x z ∂↑μ < ⊤
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinOneProbability.firstMoment_lt_top_iff
+
+/--
+info: @ProbabilityTheory.WassersteinOneProbability.dist_eq : ∀ {X : Type u_1} [inst : MetricSpace X]
+  [inst_1 : MeasurableSpace X] [inst_2 : BorelSpace X] {o : X} [inst_3 : SecondCountableTopology X]
+  [inst_4 : StandardBorelSpace X] (μ ν : ProbabilityTheory.WassersteinOneProbability o),
+  dist μ ν = ProbabilityTheory.wassersteinOneDist ↑μ.toProbabilityMeasure ↑ν.toProbabilityMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinOneProbability.dist_eq
+
+/--
+info: @ProbabilityTheory.WassersteinOneProbability.isometry_dirac : ∀ {X : Type u_1} [inst : MetricSpace X]
+  [inst_1 : MeasurableSpace X] [inst_2 : BorelSpace X] [inst_3 : SecondCountableTopology X]
+  [inst_4 : StandardBorelSpace X] (o : X), Isometry (ProbabilityTheory.WassersteinOneProbability.dirac o)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinOneProbability.isometry_dirac
+
+/--
+info: @ProbabilityTheory.WassersteinOneProbability.continuous_toProbabilityMeasure : ∀ {X : Type u_1} [inst : MetricSpace X]
+  [inst_1 : MeasurableSpace X] [inst_2 : BorelSpace X] [inst_3 : SecondCountableTopology X]
+  [inst_4 : StandardBorelSpace X] (o : X), Continuous fun μ ↦ μ.toProbabilityMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinOneProbability.continuous_toProbabilityMeasure
+
+/--
+info: @ProbabilityTheory.wassersteinOneDist_eq_zero_iff : ∀ {X : Type u_1} [inst : PseudoEMetricSpace X]
+  [inst_1 : MeasurableSpace X] [BorelSpace X] {p q : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure p]
+  [MeasureTheory.IsProbabilityMeasure q],
+  ProbabilityTheory.wassersteinOneEDist p q ≠ ⊤ → (ProbabilityTheory.wassersteinOneDist p q = 0 ↔ p = q)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.wassersteinOneDist_eq_zero_iff
+
+/--
+info: @ProbabilityTheory.isCoupling_optimal_dirac_right : ∀ {X : Type u_1} [inst : PseudoEMetricSpace X]
+  [inst_1 : MeasurableSpace X] [OpensMeasurableSpace X] [MeasurableSingletonClass X] (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ] (b : X),
+  ProbabilityTheory.IsCoupling (MeasureTheory.Measure.map (fun x ↦ (x, b)) μ) μ (MeasureTheory.Measure.dirac b) ∧
+    ∫⁻ (p : X × X), edist p.1 p.2 ∂MeasureTheory.Measure.map (fun x ↦ (x, b)) μ =
+      ProbabilityTheory.wassersteinOneEDist μ (MeasureTheory.Measure.dirac b)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.isCoupling_optimal_dirac_right
+
+/--
+info: @ProbabilityTheory.WassersteinOneProbability.ext : ∀ {X : Type u_1} [inst : MetricSpace X] [inst_1 : MeasurableSpace X]
+  {o : X} {μ ν : ProbabilityTheory.WassersteinOneProbability o}, μ.toProbabilityMeasure = ν.toProbabilityMeasure → μ = ν
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinOneProbability.ext
+
+/--
+info: @ProbabilityTheory.WassersteinOneProbability.firstMoment_le : ∀ {X : Type u_1} [inst : MetricSpace X]
+  [inst_1 : MeasurableSpace X] [BorelSpace X] (μ : MeasureTheory.ProbabilityMeasure X) (o z : X),
+  ∫⁻ (x : X), edist x z ∂↑μ ≤ ∫⁻ (x : X), edist x o ∂↑μ + edist o z
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinOneProbability.firstMoment_le
+
+/--
+info: @ProbabilityTheory.WassersteinOneProbability.rebase_toProbabilityMeasure : ∀ {X : Type u_1} [inst : MetricSpace X]
+  [inst_1 : MeasurableSpace X] [inst_2 : BorelSpace X] {o : X} (z : X)
+  (μ : ProbabilityTheory.WassersteinOneProbability o),
+  (ProbabilityTheory.WassersteinOneProbability.rebase z μ).toProbabilityMeasure = μ.toProbabilityMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinOneProbability.rebase_toProbabilityMeasure
+
+/--
+info: @ProbabilityTheory.WassersteinOneProbability.dirac_toProbabilityMeasure : ∀ {X : Type u_1} [inst : MetricSpace X]
+  [inst_1 : MeasurableSpace X] [inst_2 : BorelSpace X] (o x : X),
+  (ProbabilityTheory.WassersteinOneProbability.dirac o x).toProbabilityMeasure =
+    (MeasureTheory.Measure.dirac x).toProbabilityMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinOneProbability.dirac_toProbabilityMeasure
+
+/--
+info: @ProbabilityTheory.WassersteinOneProbability.edist_eq : ∀ {X : Type u_1} [inst : MetricSpace X]
+  [inst_1 : MeasurableSpace X] [inst_2 : BorelSpace X] {o : X} [inst_3 : SecondCountableTopology X]
+  [inst_4 : StandardBorelSpace X] (μ ν : ProbabilityTheory.WassersteinOneProbability o),
+  edist μ ν = ProbabilityTheory.wassersteinOneEDist ↑μ.toProbabilityMeasure ↑ν.toProbabilityMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinOneProbability.edist_eq
+
+/--
+info: @ProbabilityTheory.WassersteinOneProbability.rebaseIsometryEquiv : {X : Type u_1} →
+  [inst : MetricSpace X] →
+    [inst_1 : MeasurableSpace X] →
+      [inst_2 : BorelSpace X] →
+        [inst_3 : SecondCountableTopology X] →
+          [inst_4 : StandardBorelSpace X] →
+            (o z : X) → ProbabilityTheory.WassersteinOneProbability o ≃ᵢ ProbabilityTheory.WassersteinOneProbability z
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinOneProbability.rebaseIsometryEquiv
+
+/--
+info: @ProbabilityTheory.WassersteinOneProbability.instMetricSpace : {X : Type u_1} →
+  [inst : MetricSpace X] →
+    [inst_1 : MeasurableSpace X] →
+      [BorelSpace X] →
+        {o : X} →
+          [SecondCountableTopology X] →
+            [StandardBorelSpace X] → MetricSpace (ProbabilityTheory.WassersteinOneProbability o)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinOneProbability.instMetricSpace

@@ -316,7 +316,9 @@ public import OptimizationDynamics.ForMathlib.Probability.Process.Filtration
 public import OptimizationDynamics.ForMathlib.Probability.Quantile.Basic
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Basic
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Gluing
+public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.One
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Real
+public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Separation
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Two
 public import OptimizationDynamics.ForMathlib.Topology.AsymptoticCompactness
 public import OptimizationDynamics.ForMathlib.Topology.ContinuousMap.Ascoli

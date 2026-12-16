@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 633 literature results, 2 original results, 285 folklore facts.
+Summary: 633 literature results, 2 original results, 291 folklore facts.
 
 ## Results from the literature
 
@@ -935,9 +935,15 @@ Summary: 633 literature results, 2 original results, 285 folklore facts.
 | `OptimizationDynamics.weightedMinty_bregman_descent` | Weighted Minty implies Bregman descent under the dual evolution identity. The strict conclusion is expressed as a negative derivative at every off-equilibrium time. |
 | `ProbabilityTheory.IsCoupling.exists_gluedCoupling_cost_le` | A pointwise triangular bound on measurable extended nonnegative costs constructs an endpoint coupling with cost bounded by the two prescribed leg costs. The joint law is constructed by disintegration, including zero and empty cases. |
 | `ProbabilityTheory.Kernel.geometricDrift_bound` | **Geometric drift for Markov kernels.** If the chain cannot leave `S` and `∫⁻ V dκ x ≤ q V x` on `S` with `q < ∞`, then the `t`-th iterate of the Markov operator satisfies `T^t V ≤ q^t V` on `S`. |
+| `ProbabilityTheory.WassersteinOneProbability.continuous_toProbabilityMeasure` | The native probability projection is continuous for the topology of weak convergence, by the quantitative Lipschitz expectation bound and native Portmanteau. |
+| `ProbabilityTheory.WassersteinOneProbability.dist_eq` | The constructed real metric is exactly the original real W1 cost on its finite domain. |
+| `ProbabilityTheory.WassersteinOneProbability.firstMoment_lt_top_iff` | Finiteness of a probability first moment is independent of its basepoint. |
+| `ProbabilityTheory.WassersteinOneProbability.isometry_dirac` | Actual Dirac probabilities embed the original metric space isometrically into W1. |
 | `ProbabilityTheory.cdfDifference_le_of_wassersteinOneDist` | **The Wasserstein distance controls the Kolmogorov distance under a Lipschitz bound.** Let `μ` and `ν` be probability measures carried by `[a, b]` with `F a = G a` (no differing atoms at `a`) whose distribution functions differ by an `M`-Lipschitz function on `[a, b]` (for instance, both have densities bounded by `M` on `[a, b]`). Then `\|F v - G v\| ≤ 2 √(M W₁(μ, ν))` on `[a, b]`. |
 | `ProbabilityTheory.exists_gluingMeasure` | Finite couplings with a common marginal have a joint law retaining both adjacent pair marginals when the final space is standard Borel. Only this final space needs the Borel hypothesis. Zero measures and empty spaces are included; no joint law or conditional kernel is supplied. |
 | `ProbabilityTheory.wassersteinOneDist_triangle` | The existing real Wasserstein-1 cost satisfies the triangle inequality when both extended leg costs are finite. These hypotheses exclude its documented infinite-cost `toReal` junk values. |
+| `ProbabilityTheory.wassersteinOneEDist_dirac_right` | Transport to a Dirac probability has exactly the first-moment cost, including infinite moments. The constant transport map attains it and every coupling has that cost. |
+| `ProbabilityTheory.wassersteinOneEDist_eq_zero_iff` | The existing extended W1 cost separates Borel probability measures on a pseudo-extended metric space, without moment or optimal-plan hypotheses. |
 | `ProbabilityTheory.wassersteinOneEDist_triangle` | The existing extended Wasserstein-1 cost satisfies the triangle inequality on second-countable pseudo-extended metric spaces with measurable opens and standard Borel structure. The first two marginals are finite; costs may be infinite and masses may differ. Taking actual coupling infima needs no optimal-plan existence assumption. |
 | `Set.IsCompact.convexHull_real` | **Compact convex hull theorem.** The convex hull of a compact set in any finite-dimensional real normed space is compact. No nonemptiness is required. |
 | `hellySelection_boundedVariation` | **Helly's selection theorem for functions of bounded variation.** Let `f n i : ℝ → ℝ`, indexed by `n : ℕ` and a countable type `ι`, have total variation at most `V i` and satisfy `\|f n i 0\| ≤ C i`. Then there is a common subsequence along which every `f n i` converges at every point of `ℝ`, and the limits have total variation at most `V i`. |

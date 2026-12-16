@@ -857,6 +857,13 @@
 "ProbabilityTheory.wassersteinOneEDist_triangle" = "Extended Wasserstein-1 triangle from finite measure gluing"
 "ProbabilityTheory.wassersteinOneDist_triangle" = "Real Wasserstein-1 triangle on finite extended-cost legs"
 
+"ProbabilityTheory.wassersteinOneEDist_eq_zero_iff" = "Separation of Borel probabilities by extended Wasserstein-1 cost"
+"ProbabilityTheory.wassersteinOneEDist_dirac_right" = "Exact Wasserstein-1 cost to a Dirac probability"
+"ProbabilityTheory.WassersteinOneProbability.firstMoment_lt_top_iff" = "Basepoint independence of finite probability first moments"
+"ProbabilityTheory.WassersteinOneProbability.dist_eq" = "Metric realization of the existing finite-first-moment Wasserstein-1 cost"
+"ProbabilityTheory.WassersteinOneProbability.isometry_dirac" = "Isometric Dirac embedding into the first-moment Wasserstein-1 metric"
+"ProbabilityTheory.WassersteinOneProbability.continuous_toProbabilityMeasure" = "Weak continuity of the first-moment Wasserstein-1 probability projection"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

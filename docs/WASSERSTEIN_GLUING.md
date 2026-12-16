@@ -72,8 +72,8 @@ scope, which includes the usual probability/Polish setting.
 
 ## Remaining transport scope
 
-W1 separation, its genuine finite-moment metric domain and completeness,
-quadratic/W2 triangle and geometry, Polish-space optimal-plan attainment,
+[W1 separation and a genuine finite-first-moment metric](WASSERSTEIN_ONE.md) are
+now proved. W1 completeness, quadratic/W2 triangle and geometry, Polish-space optimal-plan attainment,
 strong Kantorovich duality and σ-finite/infinite gluing extensions are not proved
 here. These results also do not construct general JKO minima or identify PDE
 limits. The general metric and optimization entries remain Partial or Open in

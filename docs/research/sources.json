@@ -30,7 +30,8 @@
       "read_sections": [
         "Introduction including Theorems 1.1 and 1.2",
         "Spectral point, direct-sum and cut-rank interfaces",
-        "Proof strategy and related literature"
+        "Proof strategy and related literature",
+        "Cycle 15: Theorem 6.1, complete displayed proof, transport estimate (6.1), and following seminorm/contraction argument, printed pages 27-29; compactness gives existence without a supplied finite evaluation/subgradient oracle"
       ],
       "external_kernel_replay": false
     },

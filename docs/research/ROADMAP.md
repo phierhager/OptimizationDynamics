@@ -9,7 +9,7 @@ checkpoints, not completion of M1–M7.
 
 | Milestone | Current evidence | Remaining gap |
 | --- | --- | --- |
-| M1 — Understand | Selected OpenAI ATG/Euclidean-geometry interfaces and proofs read; source bytes pinned. Cumulative paired entropy, isotonic regression, FPL and interval-sampling ingredients identified | Ulam/Scholze primary texts unread; ACU/OpenAI external formal archives not replayed; broader spectral/continuous-dimension/Gaussian-filtration reconstruction incomplete |
+| M1 — Understand | Selected OpenAI ATG/Euclidean-geometry interfaces and proofs read; source bytes pinned. Theorem 6.1's placement geometry and compactness construction now reconstructed. Cumulative paired entropy, isotonic regression, FPL and interval-sampling ingredients identified | Ulam/Scholze primary texts unread; ACU/OpenAI external formal archives not replayed; a general finite price oracle and broader continuous-dimension/Gaussian-filtration reconstruction remain needed |
 | M2 — Connect | Collinear rank-one ATG gives a cumulative-entropy prox; fixed dynamics give exact robust precision budgets. Uniform smoothing has a separate classical Gini/CRPS conjugate | No reduction from a general optimizer to an arithmetic placed-tensor transformation; no justified absolute-shtuka optimization transport |
 | M3 — Discover | Candidate precision/certificate separations, finite-law and causal-pair lower bounds, finite-error expert tracking, parity limits, an exact geometric-law recurrence and a minimum dyadic-precision rule | External priority unresolved. The fixed-law value is not the exact minimax value. Minimax integration/limits, general expert paths, conditional histories and the full resource frontier are not fully Lean formalized |
 | M4 — Construct | Certified precision allocators/codecs, implicit exact learners, graph-based near-minimax PEP intervals, a compact symbolic constructor and minimum-grid ordinary output without exact expansion | Published sampler/application baselines and broader algorithm families remain needed. The compact checker reuses fixed verified theorems; setup and expansion costs are separate resources |
@@ -80,6 +80,10 @@ checkpoints, not completion of M1–M7.
   contract rather than the unknown exact minimax value or unrestricted PEP.
   Renewed primary-source requests and connected-file searches retrieved no
   new primary paper, so the novelty audit remains open.
+  A further primary EG reading reconstructs the placement seminorm and
+  transport bound, with an elementary centered-error consequence. Its
+  compactness construction leaves the finite value/subgradient oracle to
+  be supplied before algorithmic use; see [the precise interface](spectral_price_oracles.md).
 - **Finite expert sets:** a law-blind comparison-learning controller makes
   at most binom(n,2)+first-error mistakes against any fixed real offset
   vector. The resulting minimax gap is O(n^2), independent of T. This has
@@ -110,7 +114,7 @@ promote conjectures or settle priority.
 | 4 | Exploit arithmetic only where it preserves the chosen policy/guarantee | Test effective binary uniform caps, exact implicit logistic CDF counts, and posterior/randomness recycling. Distinguish fewer requested bits from less arithmetic, memory and complete-job time |
 | 5 | Quantify confidence/feedback frontiers and more general refresh policies | Compare the classical entropy baseline, probe attack and structural reuse bound. Secret/adaptive refresh, rate changes and retained-source rescaling require separate analysis; abandon overbroad reuse claims |
 | 6 | Scale certified precision allocation and general-grid geometry | Try structured or SDP certificates on nonorthogonal channels and prove the relevant spectral/energy composition. Require a stronger certificate or reproducible advantage, rather than extra formalization volume |
-| 7 | Reconstruct Ulam/ACU/Scholze primary sources and prove a concrete arithmetic reduction | Pin bytes/declarations, audit axioms and distinguish existence from conditional calculus. Prove local-map, branching, approximation, denominator and modulus hypotheses before transferring a tensor lower bound; reject the connection if those hypotheses fail |
+| 7 | Reconstruct Ulam/ACU/Scholze primary sources and prove a concrete arithmetic reduction | Pin bytes/declarations, audit axioms and distinguish existence from conditional calculus. For EG placement optimization, supply a finite certified value/subgradient oracle and charge its cost. Prove local-map, branching, approximation, denominator and modulus hypotheses before transferring a tensor lower bound; reject the connection if those hypotheses fail |
 
 ## Ownership and integration
 
@@ -122,17 +126,20 @@ research/precision and research/ordered_prox; research records are in
 docs/research. Modules remain independently importable.
 
 The parallel codex/p0-p1-p2-formalization branch was fetched read-only at
-e61b1940d4d73d6afabf8628d91c37f6e51eb4ca. No new online-learning module or
-declaration overlaps it. Across the whole research branch, formal changed
+8632900dd1188becf53f03adc8fefbcdd278400c. The new DyadicBracket module has
+no peer counterpart. Across the whole research branch, formal changed
 paths overlap only in generated All and the taxonomy vocabulary (one FPL
-entry from cycle 9). This cycle also extracts common comparator algebra in
+entry from cycle 9). Cycle 14 extracted common comparator algebra in
 the research-owned SharedPerturbation and PeriodicScalar modules, which have
-no peer counterpart. Existing mathematical signatures and the peer's ref are not
-modified. Generated citation/name/result indexes must be rebuilt from the
+no peer counterpart. Cycle 15 adds one independently importable precision
+module and its tests, with no new shared mathematical-source edit. Existing
+mathematical signatures and the peer's branch are preserved. Generated
+citation/name/result indexes must be rebuilt from the
 combined export, preserving both branches. The disposable pinned integration
 checks are recorded in [cycle 10](VALIDATION_CYCLE10.md) and
 [cycle 11](VALIDATION_CYCLE11.md), [cycle 12](VALIDATION_CYCLE12.md) and
-[cycle 13](VALIDATION_CYCLE13.md) and [cycle 14 validation](VALIDATION_CYCLE14.md).
+[cycle 13](VALIDATION_CYCLE13.md), [cycle 14](VALIDATION_CYCLE14.md) and
+[cycle 15 validation](VALIDATION_CYCLE15.md).
 
 No push, merge into the peer branch or publication is part of these local
 checkpoints. Validation and ownership history remain in the detailed records:
@@ -149,4 +156,6 @@ The [cycle 13 checkpoint](VALIDATION_CYCLE13.md) covers the complete periodic
 lower formalization, independent execution traces and information-budget
 scope. The [cycle 14 checkpoint](VALIDATION_CYCLE14.md) covers the geometric
 recurrence, verified finite-law upper, symbolic representation and cost ledger.
+The [cycle 15 checkpoint](VALIDATION_CYCLE15.md) covers the minimum ordinary
+precision rule, sparse rounding, matched measured outputs and pinned compatibility.
 Measure-level limits and primary-source priority work remain open.

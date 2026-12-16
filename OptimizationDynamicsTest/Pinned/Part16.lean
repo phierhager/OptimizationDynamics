@@ -413,3 +413,68 @@ info: @Flow.poincareRecurrentPoint_spec : ∀ {X : Type u_1} [inst : Topological
 -/
 #guard_msgs (whitespace := lax) in
 #check @Flow.poincareRecurrentPoint_spec
+
+/--
+info: @ODE.IsCaratheodoryLipschitzOn.mono_Icc : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] {f : ℝ → E → E} {k : ℝ → ℝ}
+  {a b c d : ℝ},
+  ODE.IsCaratheodoryLipschitzOn f a b k → c ≤ d → Set.Icc c d ⊆ Set.Icc a b → ODE.IsCaratheodoryLipschitzOn f c d k
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsCaratheodoryLipschitzOn.mono_Icc
+
+/--
+info: @ODE.IsCaratheodoryLipschitzOn.eqOn_of_ae_hasDerivAt_of_eq : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  {f : ℝ → E → E} {k : ℝ → ℝ} {a b s : ℝ} [inst_1 : NormedSpace ℝ E] [CompleteSpace E],
+  ODE.IsCaratheodoryLipschitzOn f a b k →
+    s ∈ Set.Icc a b →
+      ∀ {x y : ℝ → E},
+        AbsolutelyContinuousOnInterval x a b →
+          AbsolutelyContinuousOnInterval y a b →
+            (∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b), HasDerivAt x (f t (x t)) t) →
+              (∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b), HasDerivAt y (f t (y t)) t) →
+                x s = y s → Set.EqOn x y (Set.Icc a b)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsCaratheodoryLipschitzOn.eqOn_of_ae_hasDerivAt_of_eq
+
+/--
+info: @ODE.IsCaratheodoryLipschitzOn.exists_solution_at : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] {f : ℝ → E → E}
+  {k : ℝ → ℝ} {a b s : ℝ} [inst_1 : NormedSpace ℝ E] [CompleteSpace E],
+  ODE.IsCaratheodoryLipschitzOn f a b k →
+    s ∈ Set.Icc a b →
+      ∀ (x₀ : E),
+        ∃ x,
+          AbsolutelyContinuousOnInterval x a b ∧
+            x s = x₀ ∧ ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b), HasDerivAt x (f t (x t)) t
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsCaratheodoryLipschitzOn.exists_solution_at
+
+/--
+info: @ODE.IsLocallyCaratheodoryLipschitz.on_Icc : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] {f : ℝ → E → E} {k : ℝ → ℝ}
+  {a b : ℝ}, ODE.IsLocallyCaratheodoryLipschitz f k → a ≤ b → ODE.IsCaratheodoryLipschitzOn f a b k
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsLocallyCaratheodoryLipschitz.on_Icc
+
+/--
+info: @ODE.IsLocallyCaratheodoryLipschitz.existsUnique_global_solution : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  {f : ℝ → E → E} {k : ℝ → ℝ} [inst_1 : NormedSpace ℝ E] [CompleteSpace E],
+  ODE.IsLocallyCaratheodoryLipschitz f k →
+    ∀ (s : ℝ) (x₀ : E),
+      ∃! x,
+        x s = x₀ ∧
+          (∀ (a b : ℝ), AbsolutelyContinuousOnInterval x a b) ∧
+            ∀ (a b : ℝ), ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b), HasDerivAt x (f t (x t)) t
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsLocallyCaratheodoryLipschitz.existsUnique_global_solution
+
+/--
+info: @ODE.IsLocallyCaratheodoryLipschitz.ae_hasDerivAt_evolution_global : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  {f : ℝ → E → E} {k : ℝ → ℝ} [inst_1 : NormedSpace ℝ E] [inst_2 : CompleteSpace E]
+  (hf : ODE.IsLocallyCaratheodoryLipschitz f k) (s : ℝ) (x₀ : E),
+  ∀ᵐ (t : ℝ), HasDerivAt (hf.evolution s x₀) (f t (hf.evolution s x₀ t)) t
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsLocallyCaratheodoryLipschitz.ae_hasDerivAt_evolution_global

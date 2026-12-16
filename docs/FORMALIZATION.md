@@ -80,12 +80,16 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 
 ## Optimization, splitting, and flows
 
+- [Forward invariance and inputs](INVARIANCE_AND_INPUTS.md) derive closed-ball
+  invariance, quantitative dissipativity and additive input-to-state bounds for
+  actual constructed measurable-time ODE trajectories in Hilbert spaces.
 - [Poincaré recurrence](RECURRENCE.md) reuses the pinned measurable and topological
   theorems and lifts finite invariant-measure data to standard real-time flows
   and nonnegative-time semiflows. Nonzero measures construct recurrent points.
 - [Carathéodory ODEs](CARATHEODORY.md) construct forward and backward absolutely
-  continuous solutions from measurable-time field data with integrable spatial
-  Lipschitz bounds on arbitrary real Banach spaces. They provide interval
+  continuous solutions, arbitrary initial times, and unique whole-line evolution
+  from locally integrable data, with jointly continuous evolution homeomorphisms.
+  The state space is any real Banach space. They provide interval
   uniqueness, initial-state and field-perturbation bounds, mutual endpoint
   inverses, and Hilbert-space linear adjoint existence and duality.
   Bounded measurable-time fields on proper normed spaces construct Peano paths

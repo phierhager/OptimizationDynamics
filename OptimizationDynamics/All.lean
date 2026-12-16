@@ -265,6 +265,8 @@ public import OptimizationDynamics.ForMathlib.Analysis.LocallyConvex.WeakDualSep
 public import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.EberleinSmulian
 public import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.WeakSpace
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory
+public import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory.Global
+public import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory.Invariance
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory.Peano
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory.WellPosed
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.Evolution

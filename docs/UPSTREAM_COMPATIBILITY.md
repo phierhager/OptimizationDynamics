@@ -1136,3 +1136,58 @@ recurrence engine is reused directly; no parallel recurrence predicate is added.
 The [guide](RECURRENCE.md) records the exact measurable, topological and sampling
 hypotheses. Actual ODE regressions guard the finite-measure, positive-step and
 almost-everywhere qualifications. Dependency and toolchain pins are unchanged.
+
+## Whole-line locally integrable nonlinear Carathéodory evolution
+
+The existing finite-interval engine from [paperlib2026ac] and its local
+[well-posedness](../OptimizationDynamics/ForMathlib/Analysis/ODE/Caratheodory/WellPosed.lean)
+were audited before extending the construction. The new
+[global module](../OptimizationDynamics/ForMathlib/Analysis/ODE/Caratheodory/Global.lean)
+restricts the original field conditions, proves uniqueness from any initial time,
+and constructs interior-initial-time solutions using the proved endpoint inverse.
+Interval uniqueness proves agreement of solutions on overlapping time intervals.
+This agreement constructs a unique whole-line curve from locally integrable
+coefficients, before exposing any choice-based global evolution definition.
+
+Global absolute continuity, the whole-line a.e. equation, the integral equation,
+restart and inverse laws, integrated spatial stability, all-parameter joint
+continuity, and standard evolution homeomorphisms are derived from these actual
+constructed paths. Native local-integrability and continuous-primitive theorems
+are reused. No field time continuity, uniform time Lipschitz constant, global
+integrability, state separability or finite-dimensionality is assumed.
+The factories handle original locally integrable forcing and affine operator
+data. The [regressions](../OptimizationDynamicsTest/CaratheodoryGlobal.lean)
+identify selected paths across a discontinuity and exact whole-line evolution
+for `x' = t*x`, including its actual homeomorphism and inverse, and rule out a
+uniform-in-time spatial Lipschitz bound for that field. Local state domains
+and general maximal-flow continuation remain outside this extension.
+The [guide](CARATHEODORY.md) records the scope. Dependency and toolchain pins
+are unchanged.
+
+## Native scalar barriers and actual driven ODE stability
+
+The entire Apache-2.0 source `PaperLib/Analysis/ODE/CaratheodoryMarchaud.lean`
+at formal-papers commit `6fbdced1be1cb1154052f19f5ca64052e32dc819` was read.
+The selected last-exit, affine-comparison and quadratic Lyapunov arguments are
+credited as [paperlib2026ae]. Its raw differential-inclusion existence engine
+and its separate integral-representation absolute-continuity predicate are not
+adopted. The existing stochastic-approximation inclusion module was also
+checked; it supplies perturbed-solution calculus rather than this ODE existence.
+
+The [invariance module](../OptimizationDynamics/ForMathlib/Analysis/ODE/Caratheodory/Invariance.lean)
+instead reuses native absolute continuity, the native scalar FTC and squared-norm
+derivative, the shared compact-image composition theorem, the existing signed L¹
+comparison, and the proved whole-line Carathéodory existence engine. It isolates
+a scalar barrier theorem with the condition only on the strict exterior, derives
+generic Hilbert-curve ball preservation, and proves forward invariance of actual
+constructed evolution at arbitrary ball centers without compactness assumptions.
+
+Original quadratic field dissipativity gives actual squared-distance bounds.
+Original drift data and locally integrable inputs derive the driven-field
+conditions and construct its trajectories. Cauchy–Schwarz and native Young's
+inequality derive the input Lyapunov inequality, yielding an explicit transient,
+input gain and eventual gain-ball entry. The
+[guide](INVARIANCE_AND_INPUTS.md) records the precise forward-time, spatial,
+additive-input and positive-damping scope. Regressions identify the actual driven
+path and its attained gain, and guard time direction, barrier location and zero
+damping. No toolchain or dependency changes are introduced.

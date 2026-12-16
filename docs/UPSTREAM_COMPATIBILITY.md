@@ -1136,3 +1136,30 @@ recurrence engine is reused directly; no parallel recurrence predicate is added.
 The [guide](RECURRENCE.md) records the exact measurable, topological and sampling
 hypotheses. Actual ODE regressions guard the finite-measure, positive-step and
 almost-everywhere qualifications. Dependency and toolchain pins are unchanged.
+
+## Whole-line locally integrable nonlinear Carathéodory evolution
+
+The existing finite-interval engine from [paperlib2026ac] and its local
+[well-posedness](../OptimizationDynamics/ForMathlib/Analysis/ODE/Caratheodory/WellPosed.lean)
+were audited before extending the construction. The new
+[global module](../OptimizationDynamics/ForMathlib/Analysis/ODE/Caratheodory/Global.lean)
+restricts the original field conditions, proves uniqueness from any initial time,
+and constructs interior-initial-time solutions using the proved endpoint inverse.
+Interval uniqueness proves agreement of solutions on overlapping time intervals.
+This agreement constructs a unique whole-line curve from locally integrable
+coefficients, before exposing any choice-based global evolution definition.
+
+Global absolute continuity, the whole-line a.e. equation, the integral equation,
+restart and inverse laws, integrated spatial stability, all-parameter joint
+continuity, and standard evolution homeomorphisms are derived from these actual
+constructed paths. Native local-integrability and continuous-primitive theorems
+are reused. No field time continuity, uniform time Lipschitz constant, global
+integrability, state separability or finite-dimensionality is assumed.
+The factories handle original locally integrable forcing and affine operator
+data. The [regressions](../OptimizationDynamicsTest/CaratheodoryGlobal.lean)
+identify selected paths across a discontinuity and exact whole-line evolution
+for `x' = t*x`, including its actual homeomorphism and inverse, and rule out a
+uniform-in-time spatial Lipschitz bound for that field. Local state domains
+and general maximal-flow continuation remain outside this extension.
+The [guide](CARATHEODORY.md) records the scope. Dependency and toolchain pins
+are unchanged.

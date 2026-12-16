@@ -84,8 +84,9 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
   theorems and lifts finite invariant-measure data to standard real-time flows
   and nonnegative-time semiflows. Nonzero measures construct recurrent points.
 - [Carathéodory ODEs](CARATHEODORY.md) construct forward and backward absolutely
-  continuous solutions from measurable-time field data with integrable spatial
-  Lipschitz bounds on arbitrary real Banach spaces. They provide interval
+  continuous solutions, arbitrary initial times, and unique whole-line evolution
+  from locally integrable data, with jointly continuous evolution homeomorphisms.
+  The state space is any real Banach space. They provide interval
   uniqueness, initial-state and field-perturbation bounds, mutual endpoint
   inverses, and Hilbert-space linear adjoint existence and duality.
   Bounded measurable-time fields on proper normed spaces construct Peano paths

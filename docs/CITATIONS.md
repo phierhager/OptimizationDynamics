@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 654 literature results, 7 tagged-original candidates, 271 folklore facts.
+Summary: 654 literature results, 8 tagged-original candidates, 271 folklore facts.
 
 ## Results from the literature
 
@@ -675,6 +675,7 @@ Novelty and theorem authorship require separate review in the [result registry](
 |---|---|---|
 | `GaussianInt.norm_fold_gcd_eq_content` | Gaussian gcd normalization computes the squared-distance content of every finite integer configuration, including repeated or zero offsets. | Finite Gaussian norm-content identity; external priority unresolved |
 | `GaussianInt.norm_gcd_eq_triangle_content` | The norm of a Gaussian gcd is the gcd of the anchored squared distances. This identity does not require integral pairwise distances. | Gaussian norm-content identity; exact prior occurrence unresolved |
+| `GaussianInt.norm_lt_of_coordSize_budget` | A coordinate bit budget gives a complete finite bound on Gaussian multipliers. | Finite coordinate-bit-budget search; classical norm bounds, priority unresolved |
 | `GaussianInt.primitive_coordinate_height_minimal` | A primitive anchored Gaussian frame simultaneously minimizes every point's coordinate height among integer frames in its complex similarity orbit. | Primitive Gaussian height minimization; external priority unresolved |
 | `OptimizationDynamics.Game.MobiusPricing.LocalWeightedMintyWitness.positive_lp_pairing` | The positive integral contradicts the actual `L^p` dual pairing for every conjugate pair, including both endpoints. The same profile works for all exponents. |  |
 | `OptimizationDynamics.Game.MobiusPricing.local_weighted_minty_failure` | A local weighted Minty counterexample for any increasing interior rest profile with a positive gap above cost. The construction uses only continuity of the weight on the open type/action strip. The stationary assumptions are stated directly, as in the local construction of the manuscript’s weighted Minty obstruction. |  |

@@ -314,3 +314,10 @@ info: @GaussianInt.primitive_coordinate_height_minimal : ∀ {ι : Type u_1} [in
 -/
 #guard_msgs (whitespace := lax) in
 #check @GaussianInt.primitive_coordinate_height_minimal
+
+/--
+info: GaussianInt.norm_lt_of_coordSize_budget : ∀ (a z : GaussianInt) (extra : ℕ),
+  z ≠ 0 → (a * z).coordSize ≤ z.coordSize + extra → Zsqrtd.norm a < 2 * (2 ^ (extra + 1)) ^ 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @GaussianInt.norm_lt_of_coordSize_budget

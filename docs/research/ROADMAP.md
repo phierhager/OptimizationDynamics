@@ -11,7 +11,7 @@ formal statements and immutable proof revisions follow the
 | --- | --- | --- |
 | M1 — Understand | Pinned ATG/EG source bytes; selected interfaces and proofs reconstructed, including EG copying, mean width and placement seminorms | Ulam/Scholze primary texts unavailable/unread; external formal archives not replayed; broader continuous-dimension and filtration reconstruction incomplete |
 | M2 — Connect | Collinear ATG cumulative-entropy prox, robust precision budgets, and a finite deterministic oracle for planar shared-label prices | General tensor prices still need an evaluable oracle. No unrestricted tensor-to-optimization or absolute-shtuka reduction |
-| M3 — Discover | Candidate precision separations, finite-randomness/adaptive lower bounds, parity limits, geometric recurrence, simultaneous count-frontier certificates, Gaussian norm-content identities and primitive coordinate-height minimality | External priority unresolved. Exact scalar minimax values and the broad five-resource frontier remain open. Classical ingredients are explicitly credited |
+| M3 — Discover | Candidate precision separations, finite-randomness/adaptive lower bounds, parity limits, count-frontier certificates, Gaussian norm-content and height theorems, and matching root counts under integer-frame bit budgets | External priority unresolved. Exact scalar minimax values and the broad five-resource frontier remain open. Classical ingredients are explicitly credited |
 | M4 — Construct | Certified precision allocators/codecs, implicit learners, compact PEP certificates, graph-cut reward selection, all-quota polygon optimization and factorization-free Gaussian frames with shared scalar output | Published geometric baselines, general expert paths and meaningful application error/reward models remain needed |
 | M5 — Verify | Operational scalar lower/finite-law guarantees; precision, flow/cut, dominating-label simulation, coordinate budgets, selective errors, Gaussian norm-content and primitive coordinate height in Lean | Full planar polygon/graph/controller proofs, general geometric attainment, measure-level limits, spectral/PAVA and conditional histories are not fully formalized |
 | M6 — Validate | Earlier three 36-job ledgers audit. A separate 90-job Gaussian experiment checks 1,995 quotas and reduces proof bytes 51.97–62.71 percent on four common-radical inputs against an orientation-aware control | Gaussian complete-time wins occur on two of four accepted inputs; both rejection cases regress. Earlier arithmetic refinement is slower on five of six workloads. Synthetic/local evidence and published and application baselines remain gaps; no measured energy or physical communication result |
@@ -26,6 +26,13 @@ formal statements and immutable proof revisions follow the
   engine's root count; rational orientation exposes a distinct computation
   versus representation tradeoff. Ninety complete jobs retain both anchor
   conventions, an orientation-aware control and arithmetic rejection cases.
+- **Coordinate bit budgets:** a [finite norm bound](height_budget_frames.md)
+  covers every integer similarity multiplier within a fixed bit budget.
+  Checking both orientations gives matching root-count bounds on two exact
+  quota inputs: one extra coordinate bit reduces the minimum from three
+  or seven roots to one. Weighted distance-content controls separate this
+  geometry choice from shared-radical objective normalization. Complete
+  candidate search and its verification remain additional costs.
 - **Arithmetic precision:** selective nonexact-edge counts give
   [sharper all-quota intervals](arithmetic_precision.md). Integral-distance
   families and a mixed 3-4-5 example certify zero extra edge bits. A Pell
@@ -73,7 +80,7 @@ range limits, failed finite-horizon formulas and losses in measured baselines.
 | --- | --- | --- |
 | 1 | Audit priority and primary sources | Locate matching statements in weighted-perimeter selection, graph-representable potentials, adaptive FPL, limited randomness and precision allocation. Retrieve Ulam/Scholze editions and distinguish them. Metadata and code searches do not settle novelty |
 | 2 | Strengthen discrete spectral selection | Audit and benchmark published cardinality geometry and reward/SFM alternatives. Seek a guarantee or measured improvement beyond current classical polygon/closure tools, and resolve priority of the certified composition. Preserve unsupported-cardinality and rounding counterexamples |
-| 3 | Broaden the spectral/arithmetic bridge | Compare Gaussian frames with a distance-content weighted solver retaining original geometry; scalar factorization alone does not require Gaussian coordinates. Find further tractable tensor classes with finite oracles and charge representation/approximation costs. Prove local-map/branch/denominator/modulus hypotheses before transporting an arithmetic exclusion |
+| 3 | Broaden the spectral/arithmetic bridge | Measure joint weighted costs and complete height-budget frames against distance-content geometry controls, then audit published geometric alternatives. Find further tractable tensor classes with finite oracles and charge representation/approximation costs. Prove local-map/branch/denominator/modulus hypotheses before transporting an arithmetic exclusion |
 | 4 | Improve optimization and learning theory | Richer scalar policies/laws, expert n-dependence, conditional histories, stochastic confidence and precision-aware algorithms. Existing certificate formats serve as fixed tools; further serialization changes alone do not close these mathematical gaps |
 | 5 | Test practical resource frontiers | Independent workloads, published sampler/numerical baselines, rate/support/confidence sweeps and application data. Include setup, precision, verification and memory; retain worse cases. Improve structured nonorthogonal precision certificates only with evidence |
 

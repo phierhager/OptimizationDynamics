@@ -2,6 +2,7 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"GaussianInt.norm_lt_of_coordSize_budget" = "Gaussian multiplier norm under a coordinate bit budget"
 "GaussianInt.norm_gcd_eq_triangle_content" = "Gaussian gcd norm from three anchored squared distances"
 "GaussianInt.norm_fold_gcd_eq_content" = "Finite squared-distance content from Gaussian gcd normalization"
 "GaussianInt.primitive_coordinate_height_minimal" = "Minimal coordinate height of primitive anchored Gaussian similarity frames"

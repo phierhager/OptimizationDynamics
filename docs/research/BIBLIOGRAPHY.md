@@ -148,6 +148,12 @@ not an audited primary adaptive-FPL theorem.
 
 ## Arithmetic precision sources
 
+- The pinned [binary-size calculus](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Nat/Size.lean)
+  was read at `lt_size_self`, `size_le`, `lt_size` and `size_pos` (lines
+  72–93). These are established ingredients of the
+  [finite height-budget bound](height_budget_frames.md); no new binary-size
+  inequality or priority over classical lattice geometry is claimed.
+
 - Ju's `e213ips` v0.1.0, pinned revision
   `94fd22ab98db6c59b2bb29427b886cac33449f6a`, is related exact integral-point
   normalization software. The public README and complete `similarity.py`

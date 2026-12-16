@@ -920,6 +920,8 @@
 "OptimizationDynamics.exists_wiener_ito_integral_process" = "Constructed continuous predictable Wiener integral martingale with unique finite-horizon version"
 "OptimizationDynamics.wiener_ito_formula" = "Ito chain rule for actual predictable square-integrable Wiener integrands and bounded C2 derivatives"
 "OptimizationDynamics.exists_unique_wiener_lipschitz_sde" = "Constructed pathwise-unique scalar autonomous globally Lipschitz SDE solutions on every finite Wiener horizon"
+"OptimizationDynamics.wiener_ito_dynkin" = "Dynkin expectation identity with derived integrability for actual predictable square-integrable Wiener processes"
+"OptimizationDynamics.exists_wiener_lipschitz_forward_law" = "Constructed normalized scalar Lipschitz Wiener laws with the weak forward equation at every finite-horizon time"
 
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }

@@ -47,6 +47,13 @@ and horizon `7`. For zero drift and diffusion, the constructed solver's own
 equation and the actual zero-integrand theorem identify its path as the constant
 `x₀`, simultaneously at all times on the horizon.
 
+[Original forward laws](WIENER_FORWARD_EQUATION.md) derive the measurable
+pushforward probabilities of this actual solution. They have the Dirac initial
+law and satisfy the integral weak forward equation at every time within the
+same finite horizon. The original generator's integrability and all tested
+marginal moments are derived. Strong-solution pathwise uniqueness also gives
+equality of their original marginals throughout the common horizon.
+
 The contribution is the checked integration of known SDE proofs and their
 original-Wiener interfaces. No mathematical originality claim is made. Time-
 dependent or local coefficients, multidimensional states and noise, weak

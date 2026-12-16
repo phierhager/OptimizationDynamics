@@ -40,7 +40,7 @@ stated in its evidence. **Partial** identifies a restricted theorem, interface-o
 or a remaining generalization. **Unassessed** means the coverage assessment does not establish support for the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 21 Checked, 144 Partial, 470 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 21 Checked, 145 Partial, 469 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -152,7 +152,7 @@ its existing local and upstream coverage and select a precise full or restricted
 | 4.21 | SDE existence and uniqueness. | Partial | [Scalar Lipschitz Wiener SDEs](LIPSCHITZ_SDE.md): Original scalar autonomous globally Lipschitz drift and diffusion and deterministic initial value construct a predictable L² strong solution on every finite nonnegative horizon of the actual original Wiener probability. The actual drift-plus-continuous-integral equation holds simultaneously at all times on one full-measure set, paths are almost surely continuous, and solutions in the stated class are unique up to indistinguishability. The source reuses proved arbitrary-horizon Picard and band-energy arguments; no smallness, supplied solution or integral certificate. Ornstein–Uhlenbeck coefficients and the exact constant zero-coefficient solution are checked. Multidimensional or time-dependent coefficients, local and weak solution classes and infinite-horizon assembly remain. |
 | 4.22 | Stochastic differential inclusions. | Unassessed | — |
 | 4.23 | Stochastic Lyapunov stability. | Unassessed | — |
-| 4.24 | Fokker–Planck equations. | Unassessed | — |
+| 4.24 | Fokker–Planck equations. | Partial | [Original weak diffusion laws](WIENER_FORWARD_EQUATION.md): Original scalar autonomous globally Lipschitz drift and diffusion and deterministic initial data construct actual strong-solution pushforward probabilities on every finite nonnegative horizon. The laws have mass one and the Dirac initial value, and satisfy the integral weak forward equation for bounded-derivative C² tests at every prefix of one fixed solution horizon. Native stopping identities and a proved time–probability interchange derive the original generator, almost-every-time generator integrability, an integrable absolute generator mean, and integrable tested marginal moments. Tests compute a nonzero-diffusion intermediate mean and the unbounded state-dependent diffusion's quadratic cosine correction; zero coefficients identify the actual Dirac laws. General initial probabilities, time-dependent and multidimensional coefficients, density and strong-PDE regularity, general weak-solution uniqueness and infinite-horizon assembly remain. |
 | 4.25 | Euler–Maruyama convergence. | Unassessed | — |
 
 ## 5. Convex optimization — P1

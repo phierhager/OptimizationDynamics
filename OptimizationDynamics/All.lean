@@ -639,7 +639,10 @@ public import OptimizationDynamics.Probability.ProphetInequality
 public import OptimizationDynamics.Probability.RobbinsSiegmund
 public import OptimizationDynamics.Probability.StateActionProcess
 public import OptimizationDynamics.Probability.StrongMarkov
+public import OptimizationDynamics.Probability.WienerExpectations
+public import OptimizationDynamics.Probability.WienerForwardEquation
 public import OptimizationDynamics.Probability.WienerItoProcess
+public import OptimizationDynamics.Probability.WienerStopping
 public import OptimizationDynamics.Prox.AffineSandwich
 public import OptimizationDynamics.Prox.Basic
 public import OptimizationDynamics.Prox.ClarkeConvex

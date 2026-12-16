@@ -81,5 +81,11 @@ unchanged; no whole-project compatibility claim is made for the newer sources.
 The work integrates known mathematics and existing proofs. No mathematical
 originality or external literature search is claimed.
 
+[Expectations and forward laws](WIENER_FORWARD_EQUATION.md) derive the original
+integral's centering, native stopping identities and Dynkin formulas at every
+prefix of a fixed horizon. The actual scalar Lipschitz solution laws satisfy a
+normalized weak forward equation, with the required generator integrability
+derived from the original data.
+
 General Ito formulas without these derivative bounds, local integrands,
 semimartingale integration and infinite-horizon assembly remain further scope.

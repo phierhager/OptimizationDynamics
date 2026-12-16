@@ -12,6 +12,7 @@ public import OptimizationDynamics.Convergence.FrankWolfe.LineSearch
 public import OptimizationDynamics.Convergence.FrankWolfe.ShortStep
 public import OptimizationDynamics.Convergence.GradientDescent.OptimalStep
 public import OptimizationDynamics.Convergence.GradientDescent.Performance
+public import OptimizationDynamics.Convergence.GradientFlow.Constructed
 public import OptimizationDynamics.Convergence.ProximalGradient.AcceleratedStrong
 public import OptimizationDynamics.Convergence.ProximalGradient.Basic
 public import OptimizationDynamics.Convergence.ProximalGradient.FISTA

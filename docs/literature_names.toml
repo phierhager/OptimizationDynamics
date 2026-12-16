@@ -2,6 +2,11 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.VI.exists_unique_zero_of_continuous_of_isStronglyMonotoneOn" = "Constructed unique zero of a continuous positively strongly monotone field on a real Hilbert space"
+"OptimizationDynamics.gradientFlow_isGradientFlow" = "Constructed global Lipschitz negative-field paths satisfying the existing forward gradient-flow interface"
+"OptimizationDynamics.gradientFlow_objective_gap_le_inv_time" = "Inverse-time convex objective bound for actual constructed globally Lipschitz gradient flows"
+"OptimizationDynamics.gradientFlow_exists_minimum_tendsto_of_pl" = "Constructed global minimum and exponential objective convergence of actual global PL gradient flows"
+"OptimizationDynamics.gradientFlow_exists_stationary_tendsto_of_strongly_monotone" = "Constructed unique stationary point and exponential state convergence of actual strongly monotone flows"
 "ODE.exists_unique_integralCurve_of_lipschitzWith" = "Constructed unique global integral curves for continuous-in-time uniformly Lipschitz fields on real Banach spaces"
 "ODE.globalLipschitzEvolution_cocycle" = "Constructed nonautonomous global evolution with exact time-restart cocycle law"
 "ODE.globalLipschitzEvolution_dist_le" = "Two-sided exponential spatial stability of constructed nonautonomous global evolution"

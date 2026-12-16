@@ -62,6 +62,7 @@ public import OptimizationDynamics.Convergence.GradientDescent.OptimalStep
 public import OptimizationDynamics.Convergence.GradientDescent.Performance
 public import OptimizationDynamics.Convergence.GradientDescent.QuadraticGrowth
 public import OptimizationDynamics.Convergence.GradientFlow.Basic
+public import OptimizationDynamics.Convergence.GradientFlow.Constructed
 public import OptimizationDynamics.Convergence.GridApproximation.BarlesSouganidis
 public import OptimizationDynamics.Convergence.Inertial.Accelerated
 public import OptimizationDynamics.Convergence.Inertial.Bregman
@@ -154,6 +155,7 @@ public import OptimizationDynamics.Dynamics.FrankWolfe.ShortStepSmooth
 public import OptimizationDynamics.Dynamics.FrankWolfe.Smooth
 public import OptimizationDynamics.Dynamics.GradientDescent
 public import OptimizationDynamics.Dynamics.GradientFlow
+public import OptimizationDynamics.Dynamics.GradientFlow.Constructed
 public import OptimizationDynamics.Dynamics.GridApproximation.Basic
 public import OptimizationDynamics.Dynamics.GridApproximation.HalfRelaxedLimit
 public import OptimizationDynamics.Dynamics.GridApproximation.MonotoneScheme
@@ -480,6 +482,7 @@ public import OptimizationDynamics.VI.NormalCone
 public import OptimizationDynamics.VI.NormalConeCharacterization
 public import OptimizationDynamics.VI.Pseudomonotone
 public import OptimizationDynamics.VI.StrongMonotone
+public import OptimizationDynamics.VI.StrongMonotone.Hilbert
 public import OptimizationDynamics.VI.TopologicalExistence
 public import OptimizationDynamics.VI.Uniqueness
 public import OptimizationDynamics.VI.VariationalNormals

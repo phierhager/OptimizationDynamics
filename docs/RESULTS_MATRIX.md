@@ -7,7 +7,7 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 228 classified results.
+Summary: 231 classified results.
 
 ## Overview
 
@@ -145,6 +145,7 @@ Summary: 228 classified results.
 - **proximalPoint**, lastIterate, Factor 1 / (1 + γ μ) when γ, μ > 0: `OptimizationDynamics.proximalPoint_linear_convergence` ([rockafellar1976], Theorem 2, linear convergence)
 - **projectedGradient**, lastIterate, Geometric distance bound: `OptimizationDynamics.Splitting.projectedGradient_linear_convergence_of_strong_monotonicity` ([facchinei2004], Projection method for strongly monotone VIs)
 - **gradientFlow**, lastIterate, Squared distance factor exp(−2 μ t): `OptimizationDynamics.IsGradientFlow.exponential_contraction` ([ambrosio2008], Chapter 1, contraction of convex gradient flows)
+- **gradientFlow**, lastIterate, Constructed stationary point and exponential convergence of actual flows: `OptimizationDynamics.gradientFlow_exists_stationary_tendsto_of_strongly_monotone` ([ambrosio2008], Chapter 1, contraction of convex gradient flows)
 - **langevin**, lastIterate, Squared distance factor (1 − 2 h μ + h² L²)ⁿ: `OptimizationDynamics.ula_synchronous_coupling_contraction` ([dalalyan2017], Synchronous coupling and contraction)
 
 ### `cocoercive`
@@ -273,6 +274,7 @@ Summary: 228 classified results.
 - **fista**, lastIterate, Factor 1/2 per epoch of ⌈√(8/(γμ))⌉+1 proximal evaluations: `OptimizationDynamics.restartedFista_halving_rate` ([fercoq2019], Fixed restart under quadratic growth)
 - **fista**, lastIterate, Epoch factor q = 4/(γ μ (n+2)²), geometric convergence for q < 1: `OptimizationDynamics.restartedFista_linear_convergence` ([fercoq2019], FISTA restart under quadratic growth)
 - **gradientFlow**, lastIterate, O(1/t) objective gap: `OptimizationDynamics.IsGradientFlow.objective_gap_le_inv_time` ([su2016], Introduction, ordinary gradient flow)
+- **gradientFlow**, lastIterate, Actual constructed flow objective gap at most initial squared distance/(2t): `OptimizationDynamics.gradientFlow_objective_gap_le_inv_time` ([su2016], Introduction, ordinary gradient flow)
 - **acceleratedGradientFlow**, lastIterate, objective error ≤ 2 ‖x(0) − p‖² / t²: `OptimizationDynamics.acceleratedGradientFlow_objective_gap_le_inv_sq_time` ([su2016], Theorem 3, continuous-time convergence rate)
 - **acceleratedGradientFlow**, lastIterate, Objective gap ≤ E(0) exp(-β(t)): `OptimizationDynamics.bregmanLagrangianFlow_objective_gap_le_of_ideal_scaling` ([wibisono2016], Objective rate under ideal scaling)
 - **gradientDescent**, lowerBound, Objective gap L R² / (4n+2) attained for every horizon: `OptimizationDynamics.gradientDescent_exact_worst_case` ([taylor2017], Section 4.1, piecewise linear-quadratic worst-case instance)
@@ -311,6 +313,7 @@ Summary: 228 classified results.
 - **blockCoordinate**, inExpectation, Universal actual restart decay after 2^p epochs with exact coordinate work: `OptimizationDynamics.restartedAcceleratedBlockGradient_expected_objective_le_of_universal_schedule` ([paperlib2026y])
 - **blockCoordinate**, inExpectation, Constructed eventual phase for PL-independent universal coordinate restart periods: `OptimizationDynamics.restartedAcceleratedBlockGradient_universal_rate_exists` ([paperlib2026y])
 - **gradientFlow**, lastIterate, Objective factor exp(−2 μ t): `OptimizationDynamics.IsGradientFlow.objective_gap_exponential_decay_of_pl` ([karimi2016], Section 2, the PL inequality)
+- **gradientFlow**, lastIterate, Constructed minimum and exponential objective convergence of actual global flows: `OptimizationDynamics.gradientFlow_exists_minimum_tendsto_of_pl` ([karimi2016], Section 2, the PL inequality)
 - **gradientDescent**, lastIterate, Geometric objective gap, factor 1 − η μ: `OptimizationDynamics.gradientDescent_linear_convergence_of_pl` ([karimi2016], Theorem 1, gradient descent under PL)
 - **gradientDescent**, lastIterate, Constructed minimizing limit and finite length in real Hilbert spaces: `OptimizationDynamics.gradientDescent_tendsto_minimum_of_pl` ([paperlib2026x])
 - **gradientDescent**, lastIterate, Constructed minimum attainment and sharp μ/2 quadratic distance bound: `OptimizationDynamics.polyakLojasiewicz_minimum_exists_and_distance_sq_le` ([paperlib2026x])

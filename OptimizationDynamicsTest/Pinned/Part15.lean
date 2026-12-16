@@ -239,3 +239,96 @@ info: @ODE.globalLipschitzSemiflowOn_apply : ∀ {E : Type u_1} [inst : NormedAd
 -/
 #guard_msgs (whitespace := lax) in
 #check @ODE.globalLipschitzSemiflowOn_apply
+
+/--
+info: @OptimizationDynamics.VI.exists_unique_zero_of_continuous_of_isStronglyMonotoneOn : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] {F : H → H} {μ : ℝ},
+  Continuous F →
+    0 < μ → OptimizationDynamics.IsStronglyMonotoneOn μ (fun x ↦ (innerSL ℝ) (F x)) Set.univ → ∃! p, F p = 0
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.VI.exists_unique_zero_of_continuous_of_isStronglyMonotoneOn
+
+/--
+info: @OptimizationDynamics.gradientFlow_zero : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H] {F : H → H} {L : NNReal} (hLip : LipschitzWith L F)
+  (x₀ : H), OptimizationDynamics.gradientFlow hLip x₀ 0 = x₀
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.gradientFlow_zero
+
+/--
+info: @OptimizationDynamics.gradientFlow_isGradientFlow : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H] {F : H → H} {L : NNReal} (hLip : LipschitzWith L F)
+  (x₀ : H), OptimizationDynamics.IsGradientFlow F (OptimizationDynamics.gradientFlow hLip x₀)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.gradientFlow_isGradientFlow
+
+/--
+info: @OptimizationDynamics.gradientFlow_add : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : CompleteSpace H] {F : H → H} {L : NNReal} (hLip : LipschitzWith L F) (x₀ : H) (s t : ℝ),
+  OptimizationDynamics.gradientFlow hLip x₀ (s + t) =
+    OptimizationDynamics.gradientFlow hLip (OptimizationDynamics.gradientFlow hLip x₀ t) s
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.gradientFlow_add
+
+/--
+info: @OptimizationDynamics.IsGradientFlow.eq_gradientFlow : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H] {F : H → H} {L : NNReal} {y : ℝ → H},
+  OptimizationDynamics.IsGradientFlow F y →
+    ∀ (hLip : LipschitzWith L F) {x₀ : H}, y 0 = x₀ → Set.EqOn y (OptimizationDynamics.gradientFlow hLip x₀) (Set.Ici 0)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsGradientFlow.eq_gradientFlow
+
+/--
+info: @OptimizationDynamics.gradientFlow_objective_gap_le_inv_time : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H] {F : H → H} {f : H → ℝ} {L : NNReal}
+  (hLip : LipschitzWith L F),
+  ConvexOn ℝ Set.univ f →
+    (∀ (z : H), HasFDerivAt f ((innerSL ℝ) (F z)) z) →
+      ∀ (x₀ p : H) {t : ℝ}, 0 < t → f (OptimizationDynamics.gradientFlow hLip x₀ t) - f p ≤ ‖x₀ - p‖ ^ 2 / (2 * t)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.gradientFlow_objective_gap_le_inv_time
+
+/--
+info: @OptimizationDynamics.gradientFlow_exists_minimum_tendsto_of_pl : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H] {F : H → H} {f : H → ℝ} {L : NNReal} {μ fmin : ℝ}
+  (hLip : LipschitzWith L F),
+  (∀ (z : H), HasFDerivAt f ((innerSL ℝ) (F z)) z) →
+    0 < μ →
+      OptimizationDynamics.IsPolyakLojasiewicz μ f F fmin →
+        (∀ (z : H), fmin ≤ f z) →
+          ∀ (x₀ : H),
+            ∃ p,
+              IsMinOn f Set.univ p ∧
+                f p = fmin ∧
+                  (∀ (t : ℝ),
+                      0 ≤ t →
+                        f (OptimizationDynamics.gradientFlow hLip x₀ t) - fmin ≤
+                          Real.exp (-2 * μ * t) * (f x₀ - fmin)) ∧
+                    Filter.Tendsto (fun t ↦ f (OptimizationDynamics.gradientFlow hLip x₀ t)) Filter.atTop (nhds fmin)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.gradientFlow_exists_minimum_tendsto_of_pl
+
+/--
+info: @OptimizationDynamics.gradientFlow_exists_stationary_tendsto_of_strongly_monotone : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H] {F : H → H} {L : NNReal}
+  {μ : ℝ} (hLip : LipschitzWith L F),
+  0 < μ →
+    OptimizationDynamics.IsStronglyMonotoneOn μ (fun z ↦ (innerSL ℝ) (F z)) Set.univ →
+      ∃ p,
+        F p = 0 ∧
+          (∀ (q : H), F q = 0 → q = p) ∧
+            ∀ (x₀ : H),
+              (∀ (t : ℝ),
+                  0 ≤ t →
+                    ‖OptimizationDynamics.gradientFlow hLip x₀ t - p‖ ^ 2 ≤ Real.exp (-2 * μ * t) * ‖x₀ - p‖ ^ 2) ∧
+                Filter.Tendsto (OptimizationDynamics.gradientFlow hLip x₀) Filter.atTop (nhds p)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.gradientFlow_exists_stationary_tendsto_of_strongly_monotone

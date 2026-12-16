@@ -1042,3 +1042,29 @@ actual non-surjective time-one map on a forward-invariant half-line. The standar
 bibliography suffix policy now accepts `aa`, `ab`, etc., with parser and source
 reference regressions; all existing keys retain their meaning. Toolchain and
 dependency pins are unchanged.
+
+## Actual gradient-flow guarantees from field data
+
+The [constructed gradient-flow guide](GRADIENT_FLOWS.md) connects the shared
+global ODE construction to the existing forward `IsGradientFlow` interface.
+Its initial point, group law, integral-curve equation and forward uniqueness
+follow from proved global existence. The existing convex, strongly monotone
+and PL flow estimates retain their original public statements and proofs.
+New actual-path factories apply them directly to original field and problem data.
+
+The existing reflexive VI existence theorem and Hilbert Riesz reflexivity
+instance construct the unique zero of a continuous positively strongly monotone
+field. This point is then the target of exponential state convergence for every
+actual globally Lipschitz negative-field trajectory. Global PL and a lower
+objective bound construct an attained minimum using the existing finite-length
+discrete minimizing construction, then give exponential objective convergence
+for the actual continuous path. The PL factory includes zero smoothness by
+using a proved positive auxiliary Lipschitz bound only in the attainment proof.
+Neither a stationary point, a minimum nor a trajectory is supplied to these factories.
+
+Regressions cover exact actual quadratic paths, symbolic-time objective factories,
+constructed affine stationary targets, zero-smoothness PL attainment, the strict
+positive-time guard, and distinct negative-time extensions of the same forward
+solution. The uniqueness statement for the forward predicate is restricted to
+the nonnegative axis. No new source port, dependency or toolchain change is made
+in this integration; the cited ODE and PL constructions are the ones already audited.

@@ -1,6 +1,6 @@
 # Optimization frontier research roadmap
 
-Updated 16 December 2026, cycle 12. Goal remains active. Research branch
+Updated 16 December 2026, cycle 13. Goal remains active. Research branch
 `codex/resource-frontier` is based on `af0bc3856c05606cb076cdc7c18a76c3d499ef2d`
 in `/workspace/OptimizationDynamics-frontier`. This is a sequence of research
 checkpoints, not completion of M1–M7.
@@ -13,7 +13,7 @@ checkpoints, not completion of M1–M7.
 | M2 — Connect | Collinear rank-one ATG gives a cumulative-entropy prox; fixed dynamics give exact robust precision budgets. Uniform smoothing has a separate classical Gini/CRPS conjugate | No reduction from a general optimizer to an arithmetic placed-tensor transformation; no justified absolute-shtuka optimization transport |
 | M3 — Discover | Candidate precision/certificate separations, finite-law and causal-pair lower bounds, finite-error expert tracking, and a written proof resolving the scalar parity limits with an exponential remainder | External priority unresolved. Strong parity limits, general expert paths, conditional block/history composition and the full three-parameter frontier are not fully Lean formalized |
 | M4 — Construct | Certified precision allocators/codecs, implicit exact learners and an explicit near-minimax PEP constructor avoiding an LP solve | Published sampler/application baselines and broader algorithm families still needed; classical sampling, Bellman and order components are not claimed as new algorithms |
-| M5 — Verify | Actual scalar paths and earlier precision/logistic bounds are Lean checked. The expert unit-window/permanent-cut step now uses Mathlib's lexicographic order | Full parity proof, expert graph descent/count, spectral/PAVA bridge, general-grid smoothing and conditional-history composition remain written mathematics; Python programs are not fully formalized |
+| M5 — Verify | The periodic controller's complete actual-path T/2-C_p lower bound is Lean checked for all real scalars and positive rates, including finite-law averaging. Expert unit-window/permanent-cut and earlier precision/logistic bounds are formal | Geometric upper bound, measure-level minimax/limits, expert graph descent/count, spectral/PAVA bridge, general-grid smoothing and conditional-history composition remain written mathematics; Python programs are not fully formalized |
 | M6 — Validate | Exact minimax points reach horizon 32; explicit near-minimax intervals reach 64. All 27 new fixed-width comparison jobs certify; at T=32 construction is 7.34 times faster than the faster LP and uses less measured memory than both. General expert audit covers 225,600 decisions | LPs return stronger exact values; the new certificate uses larger denominators. No general SOTA, industrial, energy or statistically robust hardware claim; improvements depend on the stated accuracy contract |
 | M7 — Unify | Candidate announced-block scalar frontier has order sqrt(T)+T/M+(T-m); separate computation, bit, proof-size and native-memory ledgers | No unified five-resource Pareto frontier, no unrestricted oracle lower bound, no general tensor-to-optimization theorem |
 
@@ -52,6 +52,13 @@ checkpoints, not completion of M1–M7.
   The explicit constructor produces independently checked near-minimax
   intervals through horizon 64. Its resource comparison uses a predeclared
   interval-width contract; exact LP values are a stronger output.
+- **Cycle 13:** the complete periodic lower bound is proved from an executed
+  public controller in Lean. An independent absolute-clock audit checks
+  3,072 exported executions and 188,608 decisions. The geometric upper
+  budget is interpreted by the classical Shannon chain rule and checked
+  on 80 exact information profiles. A one-round counterexample prevents
+  transferring private-seed entropy merely from comparison equivalence;
+  information content is not a measured communication reduction.
 - **Finite expert sets:** a law-blind comparison-learning controller makes
   at most binom(n,2)+first-error mistakes against any fixed real offset
   vector. The resulting minimax gap is O(n^2), independent of T. This has
@@ -77,7 +84,7 @@ promote conjectures or settle priority.
 | Priority | Investigation | Success or rejection criterion |
 | --- | --- | --- |
 | 1 | Audit novelty against primary adaptive-FPL, limited-randomness, precision-allocation and interval-sampling literature | Locate precise matching statements; reclassify known results and retain exact locators. Metadata and code searches alone do not establish priority |
-| 2 | Strengthen and formalize the causal PEP and comparison learning | Formalize the parity sandwich with existing geometric-measure/history APIs. Exact finite values require richer policies: reweighting the four periodic policies is provably insufficient at T=8. Improve the expert controller's n-dependence and graph-descent/count proof. Extend the PEP to support, expected-bit and memory constraints |
+| 2 | Strengthen and formalize the causal PEP and comparison learning | Complete the geometric upper bound and measure-level parity sandwich using existing probability/history APIs; the operational lower bound is now Lean checked. Keep infinite/capped latent entropy distinct. Exact finite values need richer policies: reweighting the four fixed periodic policies is insufficient at T=8. Improve expert n-dependence and graph descent/count. Extend PEP to support, expected-bit and memory constraints |
 | 3 | Broaden accuracy–resource comparisons | Sweep rates, support caps, confidence contracts, independent workloads and real application data against established learners and published Han–Hoshi, librvg and randomness-recycling implementations. Charge setup, numerical and verification work; retain worse cases |
 | 4 | Exploit arithmetic only where it preserves the chosen policy/guarantee | Test effective binary uniform caps, exact implicit logistic CDF counts, and posterior/randomness recycling. Distinguish fewer requested bits from less arithmetic, memory and complete-job time |
 | 5 | Quantify confidence/feedback frontiers and more general refresh policies | Compare the classical entropy baseline, probe attack and structural reuse bound. Secret/adaptive refresh, rate changes and retained-source rescaling require separate analysis; abandon overbroad reuse claims |
@@ -94,7 +101,7 @@ research/precision and research/ordered_prox; research records are in
 docs/research. Modules remain independently importable.
 
 The parallel codex/p0-p1-p2-formalization branch was fetched read-only at
-c2c00da967c60a0b57993f4e3adb2d1f40e5a5b1. No new online-learning module or
+6144c2c3684f071e3b012d4b2fa2b448ace25129. No new online-learning module or
 declaration overlaps it. Across the whole research branch, formal changed
 paths overlap only in generated All and the taxonomy vocabulary (one FPL
 entry from cycle 9). This cycle changes only generated All among existing
@@ -102,8 +109,8 @@ formal files. Existing mathematical signatures and the peer's ref are not
 modified. Generated citation/name/result indexes must be rebuilt from the
 combined export, preserving both branches. The disposable pinned integration
 checks are recorded in [cycle 10](VALIDATION_CYCLE10.md) and
-[cycle 11](VALIDATION_CYCLE11.md), with the latest pin in
-[cycle 12 validation](VALIDATION_CYCLE12.md).
+[cycle 11](VALIDATION_CYCLE11.md), [cycle 12](VALIDATION_CYCLE12.md) and
+[cycle 13 validation](VALIDATION_CYCLE13.md).
 
 No push, merge into the peer branch or publication is part of these local
 checkpoints. Validation and ownership history remain in the detailed records:
@@ -116,3 +123,6 @@ The [cycle 11 checkpoint](VALIDATION_CYCLE11.md) covers the tracking theorem,
 finite-horizon certificates, solver-basis resources and pinned compatibility.
 The [cycle 12 checkpoint](VALIDATION_CYCLE12.md) covers the parity proof,
 explicit interval constructor, resource comparison and local expert cut.
+The [cycle 13 checkpoint](VALIDATION_CYCLE13.md) covers the complete periodic
+lower formalization, independent execution traces and information-budget
+scope. Upper/limit formalization and primary-source priority work remain open.

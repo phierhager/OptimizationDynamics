@@ -308,7 +308,7 @@
         "normalization",
         "integral interfaces through line 150"
       ],
-      "status": "selected primary library interfaces/proofs read for future formalization; the parity theorem itself is a paper proof",
+      "status": "selected primary library interfaces/proofs read for future upper-bound formalization; the geometric upper bound and full parity limits remain paper proofs",
       "novelty_claim": false
     },
     {
@@ -331,6 +331,20 @@
       "reported_sha256_from_secondary_source_not_verified": "98784361893758c02a0acc765f958a2921c1816fe84d2499c69bf6eeda91aae2",
       "status": "selected secondary source-record passages read; distinct from the original 60-page numerical paper; primary not retrieved or read",
       "used_as_theorem_assumption": false
+    },
+    {
+      "key": "MATHLIB-CEIL",
+      "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+      "files": [
+        "Mathlib/Algebra/Order/Floor/Defs.lean",
+        "Mathlib/Algebra/Order/Floor/Ring.lean"
+      ],
+      "read_sections": [
+        "Defs lines 312-330: ceil Galois connection, Int.le_ceil, Int.le_ceil_iff",
+        "Ring lines 697-709: ceil_lt_add_one and adjacent ceil bounds"
+      ],
+      "status": "selected primary library statements/proofs read and reused for the exact comparison-cell reduction in PeriodicPerturbation",
+      "novelty_claim": false
     }
   ]
 }

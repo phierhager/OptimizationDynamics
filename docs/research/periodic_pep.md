@@ -1,8 +1,9 @@
 # Parity limits for one fixed scalar: periodic probing and geometric noise
 
-16 December 2026, cycle 12. **Locally derived candidate results, external
-priority unresolved.** The proofs below are written mathematical proofs,
-not complete Lean formalizations. Finite certificates use the existing
+16 December 2026, cycles 12–13. **Locally derived candidate results, external
+priority unresolved.** The lower bound now has a complete actual-path Lean
+proof for every real scalar and positive constant rate. The upper bound and
+parity limits still have written proofs. Finite certificates use the existing
 generic rational verifier. Bellman induction, geometric memorylessness,
 potential arguments and exact geometric sampling are established tools.
 
@@ -34,6 +35,31 @@ gap tends to 2/3. This resolves CPEP-C1 **at written-proof level**, with an
 explicit exponentially converging sandwich. It does not give the exact
 finite-horizon minimax value. The earlier entropy-capacity argument already
 implied the coefficient 1/2; the new statements identify the constant gaps.
+
+### Formal scope after cycle 13
+
+Dynamics/OnlineLearning/PeriodicScalar.lean implements the public controller
+without private scalar arguments. It proves exact executed trajectory forms,
+the actual global-comparator identity and the affine reflection K -> 1-K.
+A relative four-round phase and two known setup rounds after a first mistake
+implement the absolute schedule below; phase_alignment proves their modular
+equivalence. Terminal switch overshoots are part of the normal form.
+
+LowerBound/OnlineLearning/PeriodicPerturbation.lean proves the weighted
+inequality for every integer cell and horizon, then uses ceil(z/eta) to
+cover every real z and positive eta, including atoms at ties. Its theorem
+regret_lower_bound averages the four separately executed causal paths, each
+with its own global comparator. finite_law_regret_lower_bound averages this
+pointwise theorem over any finite simplex law. Neither theorem assumes a
+trajectory formula or desired regret bound as a premise. The minimax
+operator, arbitrary-law measure integration, geometric upper bound and
+limiting sandwich are not thereby fully formalized.
+
+The saved Lean execution export is independently replayed using the original
+absolute clock and public lower/upper observations: 3,072 executions, 188,608
+decisions, 20 horizons through 128. This also checks the original Python
+policy's schedule without importing its actor. These finite checks supplement
+the quantified Lean proof; they do not prove the entire Python program.
 
 ## Four public periodic policies give the lower bound
 
@@ -163,6 +189,53 @@ one expected further mistake. Thus the exact finite-horizon identity is
 
 No optional-stopping limit is used: induction over the finite T rounds
 proves (6), including histories on which probing stops.
+
+### The budget as classical Shannon information
+
+This is an application of ordinary discrete entropy and its chain rule,
+not a new entropy theorem or the cumulative paired entropy of ATG B.1.
+For T>=1 let Y_T be the complete observed action history and N_T the number
+of comparisons not determined by the previous public history. Fix the
+adversary's independent coins C first. Losses and thresholds are functions
+of these coins and earlier labels, so adding them reveals no further
+information about K. The infinite law (5) has H(K)=3 bits.
+
+On a history with no observed action change, the remaining depth is a
+translated geometric variable with parameter 1/2 and entropy two bits.
+Once an action changes, adjacent integer thresholds identify K exactly,
+and the posterior entropy is zero. Consequently, with conditional entropy
+averaged over histories and independent coins,
+
+\[
+ H(K\mid Y_T,C)=2\Pr(A),\qquad
+ I(K;Y_T\mid C)=H(Y_T\mid C)=3-2\Pr(A)=\mathbb E N_T. \tag{6a}
+\]
+
+To obtain the last equality directly, each undetermined comparison is a
+fair binary label; every other conditional label has entropy zero. Apply
+the finite T-round entropy chain rule. Since predictions precede those
+fair labels, E U=E N_T/2, recovering (6). T=0 is excluded: before the first
+comparison the posterior still has entropy three, rather than two.
+
+The trace auditor evaluates all observable histories exactly under the
+capped comparison masses for 80 fixed periodic policies/horizons. It checks
+dyadic leaf probabilities, H(Y_T)=E N_T and E N_T+2 Pr(A)=3, including
+T=1 and horizons up to 128. The general causal statement above has a
+written proof, not a Lean entropy formalization. N_T counts information
+bearing observations. The current driver still queries every round; no
+physical communication or runtime reduction follows from E N_T<=3.
+
+**A latent-entropy counterexample (F-39).** The depth cap T-1 preserves
+all T-round comparison histories, but changes the entropy of the private
+seed to 3-2^(2-T). At T=1 the capped seed is uniform on {0,1}; the first
+label identifies it, leaving zero posterior entropy. The infinite seed
+has the same fair first label, but two bits of posterior entropy remain.
+Thus finite comparison equivalence preserves observable information, not
+private-seed or posterior entropy. In general their average posterior
+entropies differ by 2^(2-T), since their history entropies agree. Applying
+the infinite-law posterior formula directly to the capped latent variable
+would be incorrect. This is a classical coarse-graining issue, and supplies
+no arithmetic-height or shtuka lower bound.
 
 Let a_p(K) be the cell endpoint in {K-1,K} having parity p, and put
 H=|a_p(K)|/2. From the geometric parity probabilities 2/3 and 1/3,

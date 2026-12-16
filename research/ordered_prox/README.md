@@ -45,6 +45,11 @@ python3 research/ordered_prox/periodic_pep.py
 python3 research/ordered_prox/verify_causal_pep.py research/ordered_prox/results/periodic_pep.json
 python3 research/ordered_prox/benchmark_periodic_pep.py
 python3 research/ordered_prox/verify_periodic_pep.py research/ordered_prox/results/periodic_pep_resources.json
+lake env lean --run research/ordered_prox/ExportPeriodic.lean > /tmp/periodic_lean_traces.json
+python3 -S research/ordered_prox/verify_periodic_trace.py /tmp/periodic_lean_traces.json
+lake build --wfail OptimizationDynamics.Dynamics.OnlineLearning.PeriodicScalar
+lake build --wfail OptimizationDynamics.LowerBound.OnlineLearning.PeriodicPerturbation
+lake build --wfail OptimizationDynamicsTest.PeriodicPerturbation
 lake build --wfail OptimizationDynamics.Complexity.Precision.OrderedProx
 lake build --wfail OptimizationDynamicsTest.OrderedProx
 lake build --wfail OptimizationDynamics.Complexity.Precision.RationalOrderedProx
@@ -240,5 +245,20 @@ See [the parity proof and resource scope](../../docs/research/periodic_pep.md).
 
 ExpertComparisons.lean now proves the lexicographic unit-window step and
 the permanent cut for all future integer cost vectors, including ties.
-The general graph-descent controller/mistake bound and the stronger parity
-theorem still have written proofs rather than complete Lean formalizations.
+The general graph-descent controller/mistake bound remains a written proof.
+
+PeriodicScalar.lean executes the public periodic controller using a relative
+four-round clock and two known setup rounds after a wrong first prediction.
+PeriodicPerturbation.lean proves its actual-path lower bound T/2-C_p for
+every real scalar and positive constant rate, including ties, reflection,
+terminal overshoots and finite weighted laws. The upper bound and parity
+limits still have written proofs. No separate sampling/history model is added.
+
+ExportPeriodic.lean emits exact trajectories; verify_periodic_trace.py
+reconstructs the absolute-clock policy from public observations, using only
+the standard library. The saved 3,072 executions cover 188,608 decisions
+through horizon 128. Eighty geometric-law profiles also check the history
+information budget exactly. This is execution evidence, with no new timing
+measurement or claim that the Python program is fully formalized. The Lean
+evaluator materializes a trace; the streaming controller's state bound does
+not include that list. See [formal scope and entropy distinctions](../../docs/research/periodic_pep.md).

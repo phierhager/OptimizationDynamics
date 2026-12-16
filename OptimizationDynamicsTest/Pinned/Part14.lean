@@ -192,3 +192,54 @@ info: @OptimizationDynamics.blockGradient_expected_objective_le_of_convex : ∀ 
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.blockGradient_expected_objective_le_of_convex
+
+/--
+info: @OptimizationDynamics.acceleratedBlockGradientStep_averaged_energy_le : ∀ {ι : Type u_1} [inst : Fintype ι]
+  [inst_1 : DecidableEq ι] {E : ι → Type u_2} [inst_2 : (i : ι) → NormedAddCommGroup (E i)]
+  [inst_3 : (i : ι) → InnerProductSpace ℝ (E i)] [Nonempty ι] {f : PiLp 2 E → ℝ} {g : PiLp 2 E → PiLp 2 E} {L : ι → ℝ},
+  (∀ (x : PiLp 2 E), HasFDerivAt f ((innerSL ℝ) (g x)) x) →
+    (∀ (i : ι), 0 < L i) →
+      (∀ (i : ι) (x : PiLp 2 E) (h : E i), ‖(g (x + PiLp.single 2 i h)).ofLp i - (g x).ofLp i‖ ≤ L i * ‖h‖) →
+        ConvexOn ℝ Set.univ f →
+          ∀ {θ : ℝ},
+            0 < θ →
+              θ ≤ 1 →
+                ∀ (y z xStar : PiLp 2 E),
+                  have M := ↑(Fintype.card ι);
+                  have avgF := M⁻¹ * ∑ i, f (OptimizationDynamics.acceleratedBlockGradientStep L g θ i (y, z)).1;
+                  have avgW :=
+                    M⁻¹ *
+                      ∑ i,
+                        ∑ j,
+                          L j *
+                            ‖((OptimizationDynamics.acceleratedBlockGradientStep L g θ i (y, z)).2 - xStar).ofLp j‖ ^ 2;
+                  (avgF - f xStar) / θ ^ 2 + M ^ 2 / 2 * avgW ≤
+                    (1 - θ) / θ ^ 2 * (f y - f xStar) + M ^ 2 / 2 * ∑ i, L i * ‖(z - xStar).ofLp i‖ ^ 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.acceleratedBlockGradientStep_averaged_energy_le
+
+/--
+info: @OptimizationDynamics.acceleratedBlockGradient_expected_objective_le : ∀ {ι : Type u_1} [inst : Fintype ι]
+  [inst_1 : DecidableEq ι] {E : ι → Type u_2} [inst_2 : (i : ι) → NormedAddCommGroup (E i)]
+  [inst_3 : (i : ι) → InnerProductSpace ℝ (E i)] [inst_4 : MeasurableSpace ι] [MeasurableSingletonClass ι]
+  [inst_6 : Nonempty ι] {f : PiLp 2 E → ℝ} {g : PiLp 2 E → PiLp 2 E} {L : ι → ℝ},
+  (∀ (x : PiLp 2 E), HasFDerivAt f ((innerSL ℝ) (g x)) x) →
+    (∀ (i : ι), 0 < L i) →
+      (∀ (i : ι) (x : PiLp 2 E) (h : E i), ‖(g (x + PiLp.single 2 i h)).ofLp i - (g x).ofLp i‖ ≤ L i * ‖h‖) →
+        ConvexOn ℝ Set.univ f →
+          ∀ (x₀ xStar : PiLp 2 E),
+            IsMinOn f Set.univ xStar →
+              ∀ (n : ℕ),
+                have M := ↑(Fintype.card ι);
+                have ν := MeasureTheory.Measure.infinitePi fun x ↦ (PMF.uniformOfFintype ι).toMeasure;
+                0 ≤
+                    ∫ (ω : ℕ → ι),
+                      f (OptimizationDynamics.acceleratedBlockGradient L g (x₀, x₀) ω (n + 1)).1 - f xStar ∂ν ∧
+                  ∫ (ω : ℕ → ι),
+                      f (OptimizationDynamics.acceleratedBlockGradient L g (x₀, x₀) ω (n + 1)).1 - f xStar ∂ν ≤
+                    4 * M ^ 2 / (↑n + 2 * M) ^ 2 *
+                      ((1 - M⁻¹) * (f x₀ - f xStar) + 1 / 2 * ∑ i, L i * ‖(x₀ - xStar).ofLp i‖ ^ 2)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.acceleratedBlockGradient_expected_objective_le

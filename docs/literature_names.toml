@@ -2,6 +2,8 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.acceleratedBlockGradientStep_averaged_energy_le" = "Uniformly averaged actual accelerated coordinate-step Lyapunov decrease from blockwise derivative regularity and convex supporting hyperplanes"
+"OptimizationDynamics.acceleratedBlockGradient_expected_objective_le" = "Nonnegative expected objective gaps and inverse-quadratic rates for actual uniformly sampled accelerated coordinate paths with rational extrapolation"
 "MeasureTheory.integral_infinitePi_finPrefix" = "Exact finite-sum Bochner integration of arbitrary finite-history functionals under independent nonidentical finite draws"
 "MeasureTheory.integral_infinitePi_finPrefix_step" = "Exact fresh-draw averaging after freezing the preceding finite history under the existing infinite product law"
 "OptimizationDynamics.blockGradientStep_objective_le" = "Actual selected-coordinate gradient decrease derived from blockwise smoothness through the shared slice descent lemma"

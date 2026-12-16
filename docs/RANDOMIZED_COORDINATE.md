@@ -66,6 +66,43 @@ differs from the uniform answer. Actual derivatives and proved slice regularity 
 exercise geometric rates at every horizon, expected residual summability, and the convex
 bound with a proved initial sublevel radius.
 
-Adaptive sampling, acceleration and restart, composite coordinate proximal updates,
+## Actual accelerated sampled paths
+
+```lean
+import OptimizationDynamics.Convergence.BlockCoordinate.Accelerated
+```
+
+The [accelerated dynamics](../OptimizationDynamics/Dynamics/AcceleratedBlockGradient.lean)
+construct pairs `(y,z)` using the explicit parameter `θₙ = 2/(n+2M)` with `M = card(ι)`.
+At `v = (1-θ)y + θz`, the next `y` is the existing selected block-gradient step; the next
+`z` changes the same coordinate with step `1/(MθLᵢ)`. The rational schedule satisfies
+`(1-θₙ₊₁)/θₙ₊₁² = 1/θₙ² - 1/4`. This one-sided recurrence replaces the source's
+separate Tseng square-root sequence.
+
+The [accelerated rate](../OptimizationDynamics/Convergence/BlockCoordinate/Accelerated.lean)
+derives the actual single-step averaged Lyapunov inequality from blockwise decrease,
+the squared-distance expansion for the changed coordinate, and convex supporting
+hyperplanes. Exact fresh-draw averaging and finite-history integrability transfer it to
+the actual path under mathlib's uniform infinite product law. A reference global minimum
+makes the objective gaps nonnegative, so the one-sided scalar recurrence telescopes.
+
+Starting both state coordinates at `x₀`, the expected objective gap of the first
+coordinate at iteration `n+1` is nonnegative and at most
+
+```text
+4M²/(n+2M)² * ((1-M⁻¹)(f(x₀)-f(xStar)) + 1/2 ∑ᵢ Lᵢ ‖(x₀-xStar)ᵢ‖²).
+```
+
+There is no initial sublevel radius assumption, finite-dimensionality assumption, or
+ambient completeness assumption. Paths, finite-history integrability, and Lyapunov
+estimates are derived. The theorem explicitly applies after at least one actual update.
+
+The [accelerated regressions](../OptimizationDynamicsTest/AcceleratedBlockGradient.lean)
+use the same two-coordinate quadratic. Draws `(0,1,0)` give `y₂=0` and
+`z₂=(0,-1/4)`, then `y₃=(0,-1/12)`, exercising the actual momentum state. Exact integration
+of all eight length-three histories gives expected objective `145/1152`. Actual derivatives,
+block regularity and convexity also exercise the full bound at every horizon.
+
+Adaptive sampling, restart schedules, composite coordinate proximal updates,
 and sharper weighted-radius constants remain outstanding in the research ledger.
 See the [source and compatibility audit](UPSTREAM_COMPATIBILITY.md).

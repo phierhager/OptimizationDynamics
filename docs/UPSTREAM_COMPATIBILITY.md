@@ -824,3 +824,33 @@ probabilities `(1/3,2/3)` give `5/18`, excluding a substitution of the uniform a
 Actual derivatives, block regularity, PL, and the initial sublevel radius also exercise the
 all-horizon bounds and expected residual summability. Entry 5.11 remains Partial for its
 explicit remaining scope. Toolchain and dependency pins remain unchanged.
+
+## Accelerated sampled coordinates with rational extrapolation
+
+The [accelerated-descent source](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Optimization/CoordinateDescent/AcceleratedDescent.lean)
+was read in full (893 lines; blob `8f76366127f33a10340d991d9b3f186de0c581b9`) at the same
+pinned revision. The existing FISTA scalar weights were checked before adding acceleration.
+The local algorithm instead chooses the explicit rational `θₙ = 2/(n+2M)` schedule;
+its one-sided weight recurrence avoids a parallel Tseng square-root foundation.
+
+The first accelerated state coordinate reuses the existing `blockGradientStep`, and the
+second updates the same ordinary `PiLp.single` coordinate with scaled momentum. The
+selected Lyapunov proof now uses a direct finite weighted-square expansion and the shared
+convex supporting-hyperplane lemma. No parallel block-family, gradient, weighted inner
+product, or product-law object is introduced. Apache-2.0 attribution and the exact source
+revision are retained.
+
+The actual uniformly sampled trajectory has derived finite-history integrability and
+fresh-draw averaging. A reference global minimum supplies nonnegative gaps needed for
+the one-sided rational recurrence. This yields the explicit inverse-quadratic expected
+objective envelope at iteration `n+1` from the initial objective and finite weighted
+squared distance. The initial sublevel need not be bounded; blocks may be infinite-dimensional
+and incomplete. The source's exact Tseng recurrence and its standalone minimum-free
+Lyapunov telescope are not claimed for this rational variant.
+
+Actual three-step regressions distinguish this algorithm from plain coordinate descent:
+draws `(0,1,0)` reach `y₂=0` while `z₂=(0,-1/4)`, then yield `y₃=(0,-1/12)`.
+Integration of all eight uniform histories gives expected objective `145/1152`; the full
+inverse-quadratic theorem is also instantiated at every horizon. Entry 5.11 remains
+Partial for adaptive sampling, restarts, composite steps and sharper constants. Toolchain
+and dependency pins remain unchanged.

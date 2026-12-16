@@ -7,7 +7,7 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 199 classified results.
+Summary: 201 classified results.
 
 ## Overview
 
@@ -31,7 +31,7 @@ Summary: 199 classified results.
 | Finite normal form |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | Mobius pricing |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate, Lower bound |  |  |  |  |  |  |  |  |  |  |  |  |
 | Transport damping |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |
-| Convex optimization | Lower bound | Lower bound |  | Best iterate, High probability, In expectation, Last iterate, Regret |  |  |  |  |  |  |  | Last iterate |  | Last iterate, Subsequential | Last iterate |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  | Last iterate |  | Last iterate, Lower bound | Best iterate, Regret |  |  |  |  |  |
+| Convex optimization | Lower bound | Lower bound |  | Best iterate, High probability, In expectation, Last iterate, Regret |  |  |  |  |  |  |  | Last iterate |  | In expectation, Last iterate, Subsequential | Last iterate |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  | Last iterate |  | Last iterate, Lower bound | Best iterate, Regret |  |  |  |  |  |
 | Smooth optimization |  |  |  |  |  |  |  |  |  |  |  |  |  | In expectation, Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Flow tracking | Best iterate, Last iterate, Subsequential |  |  |  |  |  |  |
 | Polyak–Łojasiewicz |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  | Last iterate |  |  |  |  |  |  |
 | Kurdyka–Łojasiewicz |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |
@@ -249,6 +249,8 @@ Summary: 199 classified results.
 - **mirrorDescent**, regret, expected stepsize-weighted objective errors: `OptimizationDynamics.stochasticMirrorDescentOn_weighted_regret_in_expectation_le` ([nemirovski2009], Section 2, mirror descent SA expectation bound)
 - **proximalGradient**, lastIterate, Geometric objective gap with factor 1/(1+γμ): `OptimizationDynamics.proximalGradient_linear_convergence` ([nesterov2013], Strongly convex composite gradient schemes)
 - **proximalGradient**, lastIterate, O(1/n) objective gap: `OptimizationDynamics.proximalGradient_objective_gap_le` ([beckt2009], Theorem 3.1)
+- **blockCoordinate**, inExpectation, Actual one-step uniformly averaged accelerated coordinate Lyapunov decrease: `OptimizationDynamics.acceleratedBlockGradientStep_averaged_energy_le` ([paperlib2026w])
+- **blockCoordinate**, inExpectation, Actual accelerated sampled objective gap O(M²/(n+2M)²) at iteration n+1: `OptimizationDynamics.acceleratedBlockGradient_expected_objective_le` ([paperlib2026w])
 - **blockCoordinate**, subsequential, Global minimum cluster points without slice uniqueness: `OptimizationDynamics.cyclicBlockCoordinate_cluster_minimizer_of_convex` ([paperlib2026t])
 - **blockCoordinate**, subsequential, Constructed global-minimum cluster set and convergence of objective values: `OptimizationDynamics.cyclicBlockCoordinate_minimizing_trajectory_exists` ([paperlib2026t])
 - **blockCoordinate**, lastIterate, Constructed convergence to a unique global minimum: `OptimizationDynamics.cyclicBlockCoordinate_trajectory_tendsto_of_unique_minimizer` ([paperlib2026t])

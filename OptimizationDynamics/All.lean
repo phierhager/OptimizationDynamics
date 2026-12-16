@@ -10,6 +10,7 @@ public import OptimizationDynamics.Complexity.Interpolation.Gram
 public import OptimizationDynamics.Complexity.Interpolation.Smooth
 public import OptimizationDynamics.Complexity.Interpolation.StronglyConvex
 public import OptimizationDynamics.Control
+public import OptimizationDynamics.Convergence.BlockCoordinate.Accelerated
 public import OptimizationDynamics.Convergence.BlockCoordinate.Basic
 public import OptimizationDynamics.Convergence.BlockCoordinate.Cluster
 public import OptimizationDynamics.Convergence.BlockCoordinate.CyclicBasic
@@ -117,6 +118,7 @@ public import OptimizationDynamics.DecisionProcess.Finite.Optimality
 public import OptimizationDynamics.DecisionProcess.Finite.PolicyGradient
 public import OptimizationDynamics.DecisionProcess.Finite.PolicyGradientDomination
 public import OptimizationDynamics.DistributedOptimization
+public import OptimizationDynamics.Dynamics.AcceleratedBlockGradient
 public import OptimizationDynamics.Dynamics.BilinearModes
 public import OptimizationDynamics.Dynamics.BilinearRotation
 public import OptimizationDynamics.Dynamics.BlockCoordinate

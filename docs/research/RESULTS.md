@@ -45,6 +45,9 @@ See [the policy proof, application contract, and full comparison](ordered_learni
 | L-04 | Scoped measured runtime/accuracy tradeoff | On the 256-action nonconvex case, expected regret 2.3633 versus fine Hedge 5.6996, and warm online time about 2.17 ms versus 5.46 ms. Hierarchical Hedge regret is 2.9071 | Cold scalar setup about 21.6 ms, first job including training about 301 ms versus fine Hedge 29 ms. Regret gains are inconsistent elsewhere; FTL is stronger on benign cases but fails on reversed alternation |
 | L-05 | Candidate original lower bound, complete two-action Lean proof and exact adversarial replay | Every constant-rate scalar-FPL learner with a fixed law indexed by `M` labels has an oblivious bounded loss sequence with expected regret at least `T/[4(M+2)]`, for `T` divisible by four. The formal proof checks the full witness and comparator | Explicit finite weighted expectation; external priority and formal integration of the matching upper bound remain pending. Warm-up loss precision and the restricted class matter; see [formal proof scope](formal_finite_perturbation.md) |
 | L-06 | Lean-checked representational consequence | A uniform average-regret target `ε>0` in that model requires `M≥1/(4ε)-2`; fixed `b`-bit tables satisfy the corresponding `2^b` lower bound | A fixed-law support constraint, not a lower bound on expected random bits for arbitrary sampling algorithms |
+| L-07 | Classical interval-sampling specialization with a written certified composition | An implicit `2^B`-atom law can stop on pure probability prefixes and preserve exactly the eager actor's policy. With `s` active score-envelope lines, `E N≤min(B,ceil(log2(3(s-1)))+2)` | Program equality has a written argument and exhaustive small-word checks, not a full Lean proof. Fixed-law support is unchanged; neither implicit evaluation nor interval sampling is claimed as new |
+| L-08 | Certified adaptive comparison precision, implemented and independently checked | Round a depth-`m` CDF query input at precision `m+6`, widen by the sigmoid `1/4` Lipschitz bound, and require total CDF width `2^-m/64`. Exact scores are preserved | Reuses the earlier Lean scalar inequality, but Taylor/actor/stopping programs are not formalized. Four guard bits can leave no series-error budget. Priority pending |
+| L-09 | Scoped measured resource tradeoff | Eleven inputs, 33 traces and 2,112 decisions independently checked at cap 24. Observed mean requested bits fall from 24 to 1.55–8.67. At 256 alternating actions: 67.65 to 12.99 ms; at 256 quadratic actions: 55.10 to 134.70 ms | Three-run local medians with certificate construction; one seeded trajectory per input. Same-law expected regret, equal action-wire size, larger lazy traced allocations; no superiority over established samplers |
 
 ## Rejected or unsupported approaches
 
@@ -98,6 +101,15 @@ See [the policy proof, application contract, and full comparison](ordered_learni
   lower bound. Classical variable-length Bernoulli sampling can use two bits
   in expectation while having unbounded stopping depth. Computing its policy
   comparisons is a separate numerical/computational resource.
+- **F-17:** a large finite support is not a literal-table memory lower bound.
+  On-demand quantiles represent the same law without storing every atom;
+  both eager and lazy cycle-6 baselines use this representation.
+- **F-18:** fewer random bits need not reduce computation. Exact prefix-CDF
+  comparisons make the dense quadratic sampler slower and increase traced
+  allocation. Rounding comparison inputs helps some cases but hurts others.
+- **F-19:** six guard bits leave room for finite CDF remainder bounds in
+  L-08, while four guard bits can exhaust the width allowance at a rounding
+  tie. Tests reject a certificate that ignores this remainder budget.
 
 No conjecture has been promoted to a proved theorem by a benchmark. No claim
 of a world-first discovery, stronger unrestricted oracle complexity, general

@@ -18,6 +18,8 @@ python3 research/ordered_prox/benchmark_learning.py
 python3 research/ordered_prox/verify_learning.py research/ordered_prox/results/learning_frontiers.json
 python3 research/ordered_prox/finite_lower.py
 python3 research/ordered_prox/verify_finite_lower.py research/ordered_prox/results/finite_law_adversaries.json
+python3 research/ordered_prox/benchmark_lazy.py
+python3 research/ordered_prox/verify_lazy.py research/ordered_prox/results/lazy_frontiers.json
 lake build --wfail OptimizationDynamics.Complexity.Precision.OrderedProx
 lake build --wfail OptimizationDynamicsTest.OrderedProx
 lake build --wfail OptimizationDynamics.Complexity.Precision.RationalOrderedProx
@@ -81,3 +83,22 @@ support-size corollaries in Lean. Its equal-charge warm-up is a different
 valid witness from the Python constructor; neither the Python program nor the
 matching FTRL upper bound is thereby formally verified. See [formal proof
 scope and prior-art limits](../../docs/research/formal_finite_perturbation.md).
+
+`lazy_learning.py` evaluates the same finite law implicitly, either eagerly
+or by reading bits until an entire prefix cell has a certified action. Both
+methods avoid the literal exponential table. A separate mode rounds only
+CDF comparison inputs, enclosing the induced error with the proved sigmoid
+Lipschitz bound; cumulative losses and score comparisons remain exact.
+`verify_lazy.py` checks all possible completions of each accepted prefix,
+capped leaves, bit-reservoir accounting and the action packet without NumPy
+or actor imports. It bounds policy expectation through exact hull crossings
+and quantile counts without enumerating the implicit table. It validates
+CDF-local quantile certificates, rather than formally verifying the entry
+generator or proving an exact identity of two executions.
+
+The saved 11 inputs compare three modes at a 24-bit cap. Lazy sampling reads
+fewer bits on every saved trajectory; runtime improves on sparse alternation
+but worsens on dense quadratic geometry. Mean bits on one seeded trajectory
+are distinct from the proved expected-depth bound and the worst-case cap.
+All modes transmit the same size action packet. See [the sampling proof,
+comparison costs and negative cases](../../docs/research/lazy_sampling.md).

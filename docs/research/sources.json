@@ -122,6 +122,30 @@
       "external_kernel_replay": false
     },
     {
+      "key": "HAN-HOSHI",
+      "url": "https://doi.org/10.1109/18.556116",
+      "metadata_source": "https://github.com/probsys/librvg/blob/c4d80da5f838e3c15fbc67a000e2272136681357/doc/source/references.bib",
+      "read_entry": "han1997",
+      "status": "bibliographic entry read; primary paper not retrieved; established interval-stopping principle credited"
+    },
+    {
+      "key": "DRAPER-SAAD",
+      "title": "Efficient Online Random Sampling via Randomness Recycling",
+      "url": "https://arxiv.org/abs/2505.18879",
+      "read_source": "https://github.com/probsys/randomness-recycling/blob/410aacd46faf7649d6f48c80141b13ef05681674/README.md",
+      "status": "complete author README read: amortized entropy objective and integer-weight sampler interfaces; paper, implementation and proofs not audited or benchmarked",
+      "primary_pdf_access": "https://www.cs.cmu.edu/~fsaad/assets/papers/2026-DraperEtAl-SODA.pdf returned tunnel HTTP 403 on 16 December 2026",
+      "used_as_theorem_assumption": false
+    },
+    {
+      "key": "SAAD-LEE",
+      "title": "Random Variate Generation with Formal Guarantees",
+      "url": "https://doi.org/10.1145/3729251",
+      "read_source": "https://github.com/probsys/librvg/blob/c4d80da5f838e3c15fbc67a000e2272136681357/readme.md",
+      "status": "complete author README read: numerical CDF/SF interface and exact-to-CDF/entropy claims; paper hypotheses, implementation and proof archive not audited or benchmarked",
+      "used_as_theorem_assumption": false
+    },
+    {
       "key": "FINITE-FPL-PRIOR-ART-SEARCH",
       "date": "2026-12-16",
       "provider": "GitHub code search",

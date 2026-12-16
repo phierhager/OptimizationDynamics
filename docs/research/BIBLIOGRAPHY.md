@@ -40,6 +40,9 @@ has been studied.
 | ATLAS-DDG | Meta, [`DDGTree.lean`](https://github.com/facebookresearch/atlas-lean/blob/98736bd094d6b97ef8b3d7e4c94eb8291f1710df/CSLibExt/Algorithms/Lean/Random/DDGTree.lean), same pinned archive | Read the model of bit streams, stopping time, nontermination and per-flip costs. The source explicitly excludes an optimal-tree construction; no external kernel replay |
 | KNUTH-YAO | D. E. Knuth and A. C. Yao, *The Complexity of Nonuniform Random Number Generation*, in J. F. Traub (ed.), *Algorithms and Complexity: New Directions and Recent Results*, Academic Press, 1976, 357–428 | Metadata and model attribution read through the pinned DDG source; full primary text pending. Established variable-length sampling is outside the fixed-law table lower bound |
 | COVER-THOMAS | T. M. Cover and J. A. Thomas, *Elements of Information Theory*, second edition, 2006, §5.11 | Exact source locator supplied by the DDG reference; primary text not retrieved. Queue for expected-depth and entropy comparisons |
+| HAN-HOSHI | T. S. Han and M. Hoshi, *Interval Algorithm for Random Number Generation*, IEEE Transactions on Information Theory 43(2) (1997), 599–611, [DOI](https://doi.org/10.1109/18.556116) | Metadata checked in the pinned `librvg` bibliography; primary article pending. Established probability-interval stopping principle, not claimed as a discovery here |
+| DRAPER-SAAD | T. L. Draper and F. A. Saad, [Efficient Online Random Sampling via Randomness Recycling](https://arxiv.org/abs/2505.18879), 2025 preprint; [reference C implementation](https://github.com/probsys/randomness-recycling/tree/410aacd46faf7649d6f48c80141b13ef05681674) | Authors' pinned README read: amortized entropy objective and integer-weight sampler interfaces. Full paper and guarantees not audited, no benchmark run. Stronger comparison target; retaining unused backend bits here is not a new randomness-recycling algorithm |
+| SAAD-LEE | F. A. Saad and W. Lee, *Random Variate Generation with Formal Guarantees*, Proc. ACM Program. Lang. 9, PLDI, Article 152 (2025), 25 pages, [DOI](https://doi.org/10.1145/3729251); [`librvg`](https://github.com/probsys/librvg/tree/c4d80da5f838e3c15fbc67a000e2272136681357) | Authors' pinned README read: numerical CDF/SF specification, exact-to-specified-CDF and entropy-optimality claims. Paper hypotheses, implementation and proof archive not audited; comparison target, no superiority claim |
 
 Before making a priority claim for P-02/P-03, audit the interval-analysis,
 robust optimization, quantization/transform-coding, and inexact-solver
@@ -66,3 +69,9 @@ Cycle 5 completes the local two-action Lean lower bound and identifies known
 FTL and variable-length sampling ingredients. Bounded GitHub code searches
 were not a comprehensive paper search. The quantified finite-law result's
 external priority remains unresolved.
+
+Cycle 6 identifies the specific classical Han–Hoshi interval algorithm and
+recent CDF/sampling implementations as required comparison targets. Reading
+their READMEs and bibliographic metadata does not validate their paper
+theorems or benchmark them. The new local evidence concerns certified
+composition and a specified eager/lazy implementation comparison.

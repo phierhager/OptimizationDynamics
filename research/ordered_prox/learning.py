@@ -41,36 +41,45 @@ def log_interval(value: Q, order: int) -> tuple[Q, Q]:
     return (a + k * c, b + k * d) if k >= 0 else (a + k * d, b + k * c)
 
 
-def build_table(bits: int) -> dict:
-    """Construct an interval-certified near-optimal logistic CDF discretization."""
-    if type(bits) is not int or not 0 <= bits <= 12:
-        raise ValueError("supported random-bit count is 0..12")
+def quantile_entry(bits: int, j: int) -> tuple[int, int]:
+    """Evaluate one certified entry of an implicit dyadic logistic table.
+
+    The entry formula is the same as the literal table. Its computation uses
+    no array with 2^bits entries. The returned integer has denominator 2^(bits+10).
+    """
+    if type(bits) is not int or not 0 <= bits <= 32 or type(j) is not int or not 0 <= j < 2**bits:
+        raise ValueError("invalid implicit-table index or precision")
     m, precision = 2**bits, bits + 10
-    numerators, witnesses = [], []
-    for j in range(m):
-        odds = Q(2 * j + 1, 2 * m - 2 * j - 1)
-        order = 4
+    odds = Q(2 * j + 1, 2 * m - 2 * j - 1)
+    order = 4
+    lo, hi = log_interval(odds, order)
+    while hi - lo > Q(1, 2 ** (precision + 2)):
+        order += 2
         lo, hi = log_interval(odds, order)
-        while hi - lo > Q(1, 2 ** (precision + 2)):
-            order += 2
-            lo, hi = log_interval(odds, order)
-        z = round_logit((lo + hi) / 2, precision)
-        witness = 8 if z else 0
-        while True:
-            a, b = logistic_interval(z, witness)
-            midpoint = Q(2 * j + 1, 2 * m)
-            if max(abs(a - midpoint), abs(b - midpoint)) <= Q(1, 256 * m):
-                break
-            witness += 4
-            if witness > 256:
-                raise ArithmeticError("CDF witness limit exceeded")
-        numerators.append(int(z * 2**precision))
-        witnesses.append(witness)
+    z = round_logit((lo + hi) / 2, precision)
+    witness = 8 if z else 0
+    while True:
+        a, b = logistic_interval(z, witness)
+        midpoint = Q(2 * j + 1, 2 * m)
+        if max(abs(a - midpoint), abs(b - midpoint)) <= Q(1, 256 * m):
+            break
+        witness += 4
+        if witness > 256:
+            raise ArithmeticError("CDF witness limit exceeded")
+    return int(z * 2**precision), witness
+
+
+def build_table(bits: int) -> dict:
+    """Construct the literal table, retaining its original practical size limit."""
+    if type(bits) is not int or not 0 <= bits <= 12:
+        raise ValueError("supported literal-table random-bit count is 0..12")
+    m, precision = 2**bits, bits + 10
+    entries = [quantile_entry(bits, j) for j in range(m)]
     return {
         "random_bits": bits,
         "precision": precision,
-        "dyadic_numerators": numerators,
-        "sigmoid_orders": witnesses,
+        "dyadic_numerators": [k for k, _ in entries],
+        "sigmoid_orders": [order for _, order in entries],
         "cdf_discrepancy_bound": str(Q(129, 256 * m)),
     }
 

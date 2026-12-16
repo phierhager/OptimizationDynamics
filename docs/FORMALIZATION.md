@@ -80,6 +80,11 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 
 ## Optimization, splitting, and flows
 
+- [Projected dynamics](PROJECTED_FLOWS.md) construct actual constrained paths from
+  continuous monotone fields and closed convex constraints. Native normal and
+  tangent geometry derive the projected velocity a.e. in finite dimensions;
+  the actual Hilbert-space evolution preserves feasibility, restarts, contracts,
+  and fixes variational-inequality equilibria.
 - [Nagumo tangency](NAGUMO.md) characterizes forward invariance of arbitrary closed
   sets for actual constructed globally Lipschitz flows on proper real normed spaces.
   Native contingent cones give exact feasible-point and boundary-only criteria;

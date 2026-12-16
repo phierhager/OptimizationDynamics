@@ -2,6 +2,8 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.exists_projected_dynamical_solution" = "Constructed projected differential-equation solutions from original continuous monotone fields and closed convex constraints"
+"OptimizationDynamics.projectedEvolution_contraction" = "Hilbert-space contraction of actual constrained evolution from original monotone field and constraint data"
 "ODE.le_of_lower_dini_nonpos" = "Scalar lower-right Dini comparison from native interval continuity and arbitrarily small one-sided increment bounds"
 "ODE.globalLipschitzFlow_nagumo_iff" = "Exact native contingent-cone characterization of closed-set forward invariance for actual constructed nonlinear Lipschitz flows"
 "ODE.filippovSet_congr_ae" = "Everywhere invariance of essential convexification under almost-everywhere field modifications"

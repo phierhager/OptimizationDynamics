@@ -109,3 +109,120 @@ info: @ODE.globalLipschitzFlow_nagumo_frontier_iff : ∀ {E : Type u_1} [inst : 
 -/
 #guard_msgs (whitespace := lax) in
 #check @ODE.globalLipschitzFlow_nagumo_frontier_iff
+
+/--
+info: @OptimizationDynamics.metricProjection_tangent_of_normal_decomposition : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] {C : Set H},
+  Convex ℝ C →
+    ∀ {γ : ℝ → H},
+      (∀ s ≥ 0, γ s ∈ C) →
+        ∀ {t : ℝ},
+          0 < t →
+            ∀ {d u n : H},
+              HasDerivAt γ d t →
+                n ∈ OptimizationDynamics.SetValuedOperator.normalCone C (γ t) →
+                  u = d + n → OptimizationDynamics.metricProjection (posTangentConeAt C (γ t)) u = d
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.metricProjection_tangent_of_normal_decomposition
+
+/--
+info: @OptimizationDynamics.isProjectedSolution_iff : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] (C : Set H) (F : H → H) (γ : ℝ → H),
+  OptimizationDynamics.IsProjectedSolution C F γ ↔
+    (∀ t ≥ 0, γ t ∈ C) ∧
+      (∀ T ≥ 0, AbsolutelyContinuousOnInterval γ 0 T) ∧
+        ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioi 0),
+          HasDerivAt γ (OptimizationDynamics.metricProjection (posTangentConeAt C (γ t)) (-F (γ t))) t
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.isProjectedSolution_iff
+
+/--
+info: @OptimizationDynamics.exists_projected_dynamical_solution : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] [FiniteDimensional ℝ H] {C : Set H},
+  C.Nonempty →
+    IsClosed C →
+      Convex ℝ C →
+        ∀ {F : H → H},
+          (OptimizationDynamics.SetValuedOperator.ofFunction F).IsMonotone →
+            Continuous F →
+              ∀ {p : H},
+                p ∈ C →
+                  ∃ γ, γ 0 = p ∧ OptimizationDynamics.IsProjectedSolution C F γ ∧ LipschitzOnWith ‖F p‖₊ γ (Set.Ici 0)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.exists_projected_dynamical_solution
+
+/--
+info: @OptimizationDynamics.projectedEvolution_spec : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H] [FiniteDimensional ℝ H] {C : Set H} (hne : C.Nonempty)
+  (hclosed : IsClosed C) (hconv : Convex ℝ C) {F : H → H}
+  (hmono : (OptimizationDynamics.SetValuedOperator.ofFunction F).IsMonotone) (hcont : Continuous F) {p : H},
+  p ∈ C →
+    have γ := fun t ↦ OptimizationDynamics.projectedEvolution hne hclosed hconv hmono hcont t p;
+    γ 0 = p ∧ OptimizationDynamics.IsProjectedSolution C F γ ∧ LipschitzOnWith ‖F p‖₊ γ (Set.Ici 0)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.projectedEvolution_spec
+
+/--
+info: @OptimizationDynamics.projectedEvolution_contraction : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H] {C : Set H} (hne : C.Nonempty) (hclosed : IsClosed C)
+  (hconv : Convex ℝ C) {F : H → H} (hmono : (OptimizationDynamics.SetValuedOperator.ofFunction F).IsMonotone)
+  (hcont : Continuous F) {p q : H},
+  p ∈ C →
+    q ∈ C →
+      ∀ (t : ℝ),
+        dist (OptimizationDynamics.projectedEvolution hne hclosed hconv hmono hcont t p)
+            (OptimizationDynamics.projectedEvolution hne hclosed hconv hmono hcont t q) ≤
+          dist p q
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.projectedEvolution_contraction
+
+/--
+info: @OptimizationDynamics.projectedEvolution_initial : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H] {C : Set H} (hne : C.Nonempty) (hclosed : IsClosed C)
+  (hconv : Convex ℝ C) {F : H → H} (hmono : (OptimizationDynamics.SetValuedOperator.ofFunction F).IsMonotone)
+  (hcont : Continuous F) {p : H}, p ∈ C → OptimizationDynamics.projectedEvolution hne hclosed hconv hmono hcont 0 p = p
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.projectedEvolution_initial
+
+/--
+info: @OptimizationDynamics.projectedEvolution_mem : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H] {C : Set H} (hne : C.Nonempty) (hclosed : IsClosed C)
+  (hconv : Convex ℝ C) {F : H → H} (hmono : (OptimizationDynamics.SetValuedOperator.ofFunction F).IsMonotone)
+  (hcont : Continuous F) {p : H},
+  p ∈ C → ∀ {t : ℝ}, 0 ≤ t → OptimizationDynamics.projectedEvolution hne hclosed hconv hmono hcont t p ∈ C
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.projectedEvolution_mem
+
+/--
+info: @OptimizationDynamics.projectedEvolution_add : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H] {C : Set H} (hne : C.Nonempty) (hclosed : IsClosed C)
+  (hconv : Convex ℝ C) {F : H → H} (hmono : (OptimizationDynamics.SetValuedOperator.ofFunction F).IsMonotone)
+  (hcont : Continuous F) {p : H},
+  p ∈ C →
+    ∀ {a b : ℝ},
+      0 ≤ a →
+        0 ≤ b →
+          OptimizationDynamics.projectedEvolution hne hclosed hconv hmono hcont (a + b) p =
+            OptimizationDynamics.projectedEvolution hne hclosed hconv hmono hcont a
+              (OptimizationDynamics.projectedEvolution hne hclosed hconv hmono hcont b p)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.projectedEvolution_add
+
+/--
+info: @OptimizationDynamics.projectedEvolution_fixed_of_vi : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H] {C : Set H} (hne : C.Nonempty) (hclosed : IsClosed C)
+  (hconv : Convex ℝ C) {F : H → H} (hmono : (OptimizationDynamics.SetValuedOperator.ofFunction F).IsMonotone)
+  (hcont : Continuous F) {p : H},
+  OptimizationDynamics.IsVISolution (fun x ↦ (innerSL ℝ) (F x)) C p →
+    ∀ {t : ℝ}, 0 ≤ t → OptimizationDynamics.projectedEvolution hne hclosed hconv hmono hcont t p = p
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.projectedEvolution_fixed_of_vi

@@ -6,7 +6,7 @@ release and DOI policies. These files are authoritative inputs, not generated pu
 | File | Purpose |
 |---|---|
 | `catalogue.json` | Committed permanent identities, candidate human metadata and immutable verified revisions |
-| `reviews.json` | Append-only, hash-bound author attestations and independent GitHub reviews |
+| `reviews.json` | Append-only publication/attribution approvals and optional human/independent novelty opinions |
 | `publication-intents.json` | Actual private Zenodo drafts, reserved DOIs and exact archives awaiting separate publication consent |
 | `publications.json` | Confirmed per-result version/concept DOIs and archive hashes; initially empty |
 | `policy.json` | Independent reviewer allowlists, optional established catalogue URL and actual license |

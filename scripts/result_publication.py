@@ -832,6 +832,10 @@ def prepare_release(
                     + "\n"
                 ).encode(),
             }
+            files["checksums.sha256"] = "".join(
+                hashlib.sha256(contents).hexdigest() + "  " + name + "\n"
+                for name, contents in sorted(files.items())
+            ).encode()
             filename = f"{record['id']}-v{rev['version']}.zip"
             deterministic_zip(staged / filename, files)
             checksum = hashlib.sha256((staged / filename).read_bytes()).hexdigest()

@@ -32,8 +32,8 @@ from result_publication import (
 from result_registry import (
     ROOT,
     Json,
-    approved,
     digest,
+    has_human_novelty_review,
     load,
     orcid_valid,
     preserve_history,
@@ -173,7 +173,7 @@ def test_original_tag_does_not_establish_novelty_or_authorship(candidate: Candid
     rev = record["revisions"][0]
     assert rev["classification"] == "unassessed"
     assert rev["authors"] == []
-    assert not approved(record, rev, reviews, policy)
+    assert not has_human_novelty_review(record, rev, reviews, policy)
     assert {"authors", "assumptions"} <= set(readiness(rev, set()))
     assert rev["novelty"]["confidence"] == "unassessed"
     validate(root, catalogue, reviews, policy, publications, evidence=evidence)
@@ -217,14 +217,14 @@ def test_statement_change_requires_new_revision_and_reviews(candidate: Candidate
     root, catalogue, reviews, policy, publications, evidence = candidate
     record, rev = clear_metadata(catalogue, reviews)
     before = copy.deepcopy(catalogue)
-    assert approved(record, rev, reviews, policy)
+    assert has_human_novelty_review(record, rev, reviews, policy)
     evidence["results"][0]["statement_fingerprint"] = digest("changed type")
     evidence["results"][0].update(registry.semantic_signature(evidence["results"][0], {}, []))
     with pytest.raises(ValueError, match="Statement changed"):
         sync(root, catalogue, evidence)
     sync(root, catalogue, evidence, revisions=True)
     assert record["revisions"][0] == before["results"][0]["revisions"][0]
-    assert not approved(record, record["revisions"][1], reviews, policy)
+    assert not has_human_novelty_review(record, record["revisions"][1], reviews, policy)
     preserve_history(before, catalogue, reviews)
     validate(root, catalogue, reviews, policy, publications, evidence=evidence)
 
@@ -253,7 +253,7 @@ def test_approved_metadata_cannot_be_silently_edited(candidate: Candidate) -> No
     record, rev = clear_metadata(catalogue, reviews)
     before = copy.deepcopy(catalogue)
     rev["assumptions"].append("An extra assumption")
-    assert not approved(record, rev, reviews, policy)
+    assert not has_human_novelty_review(record, rev, reviews, policy)
     with pytest.raises(ValueError, match="Approved revision"):
         preserve_history(before, catalogue, reviews)
 
@@ -312,10 +312,10 @@ def test_optional_novelty_review_is_separate_from_attribution_and_citation(
     _, catalogue, reviews, policy, _, _ = candidate
     record, rev = clear_metadata(catalogue, reviews)
     one_review = {"reviews": reviews["reviews"][:1]}
-    assert approved(record, rev, one_review, policy)
+    assert has_human_novelty_review(record, rev, one_review, policy)
     assert readiness(rev, set()) == []
     reviews["reviews"][0]["decision"] = "rejected"
-    assert not approved(record, rev, reviews, policy)
+    assert not has_human_novelty_review(record, rev, reviews, policy)
     assert registry.assurance(record, rev, reviews, policy) == "contested"
     assert readiness(rev, set()) == []
 
@@ -416,11 +416,23 @@ def test_research_release_is_reproducible_self_contained_and_publication_pending
             ".zenodo.json",
             "reviews.json",
             "VERIFY.txt",
+            "checksums.sha256",
         } <= set(archive.namelist())
         zenodo = json.loads(archive.read(".zenodo.json"))
         assert "doi" not in zenodo
         assert zenodo["upload_type"] == "publication" and zenodo["publication_type"] == "other"
         assert zenodo["keywords"][0] == record["id"]
+        checksums = {
+            name: checksum
+            for checksum, name in (
+                line.split("  ", 1)
+                for line in archive.read("checksums.sha256").decode().splitlines()
+            )
+        }
+        assert set(checksums) == set(archive.namelist()) - {"checksums.sha256"}
+        assert all(
+            hashlib.sha256(archive.read(name)).hexdigest() == sha for name, sha in checksums.items()
+        )
         assert (
             json.loads(archive.read("result.json"))["revision"]["proof"]["commit"]
             == rev["proof"]["commit"]
@@ -589,7 +601,7 @@ def test_attestation_withdrawal_and_metadata_changes_invalidate_clearance(
     _, catalogue, reviews, policy, _, _ = candidate
     record, rev = author_attested(catalogue, reviews)
     before = copy.deepcopy(catalogue)
-    assert approved(record, rev, reviews, policy)
+    assert has_human_novelty_review(record, rev, reviews, policy)
     reviews["reviews"].append(
         {
             **reviews["reviews"][0],
@@ -597,10 +609,10 @@ def test_attestation_withdrawal_and_metadata_changes_invalidate_clearance(
             "evidence": catalogue["repository"] + "/pull/1#issuecomment-2",
         }
     )
-    assert not approved(record, rev, reviews, policy)
+    assert not has_human_novelty_review(record, rev, reviews, policy)
     reviews["reviews"].pop()
     rev["title"] += " changed"
-    assert not approved(record, rev, reviews, policy)
+    assert not has_human_novelty_review(record, rev, reviews, policy)
     with pytest.raises(ValueError, match="Approved revision"):
         preserve_history(before, catalogue, reviews)
 
@@ -1001,7 +1013,7 @@ def test_tampered_release_metadata_is_rejected_before_creating_a_draft(
     metadata = json.loads(metadata_path.read_text())
     metadata["creators"] = [{"name": "Invented author"}]
     write_json(metadata_path, metadata)
-    with pytest.raises(ValueError, match="attested research object"):
+    with pytest.raises(ValueError, match="recorded research object"):
         zenodo_api.stage_release(root, release, record["id"], client)
     assert client.calls == []
 
@@ -1055,7 +1067,7 @@ def test_citation_and_archiving_need_no_novelty_certification(
     )
     reviews["reviews"] = []
     assert readiness(rev, set()) == []
-    assert not approved(record, rev, reviews, policy)
+    assert not has_human_novelty_review(record, rev, reviews, policy)
     write_json(root / "registry/catalogue.json", catalogue)
     write_json(root / "registry/reviews.json", reviews)
     commit(root, "Fixture verified result with uncertain novelty")

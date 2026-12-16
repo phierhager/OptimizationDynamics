@@ -357,15 +357,18 @@ def sync(root: Path, catalogue: Json, evidence: Json, *, revisions: bool = False
 
 def prepare_metadata(repository: str, rev: Json, row: Json) -> None:
     """Prepare readable automated research leads without inferring novelty or authors."""
-    if not rev["assumptions"] and "parameters" in row:
+    generated_candidate = (
+        not rev["authors"] and rev.get("readable_metadata", {}).get("source") == "automated"
+    )
+    if (not rev["assumptions"] or generated_candidate) and "parameters" in row:
         rev["assumptions"] = [
             f"{item['role'].capitalize()} {item['name']}: {item['type']}"
             for item in row["parameters"]
         ] or [
             "No additional quantified parameters or hypotheses; see the complete formal statement."
         ]
-    if not rev["statement"]:
-        rev["statement"] = row.get("conclusion", row["formal_statement"])
+    if not rev["statement"] or generated_candidate:
+        rev["statement"] = row["docstring"] or row.get("conclusion", row["formal_statement"])
     rev.setdefault(
         "readable_metadata",
         {
@@ -537,7 +540,7 @@ def assurance(record: Json, rev: Json, reviews: Json, policy: Json) -> str:
     return "automated_assessment"
 
 
-def approved(record: Json, rev: Json, reviews: Json, policy: Json) -> bool:
+def has_human_novelty_review(record: Json, rev: Json, reviews: Json, policy: Json) -> bool:
     """Identify optional human novelty support; never use this as a publication/citation gate."""
     return assurance(record, rev, reviews, policy) in {"author_attested", "independently_reviewed"}
 
@@ -959,8 +962,12 @@ def verify_remote_reviews(
             current = next(r for r in catalogue["results"] if r["id"] == review["result_id"])
             current_rev = current["revisions"][review["version"] - 1]
             effective = (
-                review["subject_sha256"] == subject(current, current_rev)
-                and approved(current, current_rev, reviews, policy)
+                publication_authorized(
+                    current_rev, reviews, policy, current["id"], review["subject_sha256"]
+                )
+                if review["scope"] == "doi_publication"
+                else review["subject_sha256"] == subject(current, current_rev)
+                and has_human_novelty_review(current, current_rev, reviews, policy)
                 and current["lifecycle"] == "active"
             )
             dismissed_history = actual["state"] == "DISMISSED" and not effective

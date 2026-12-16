@@ -2,14 +2,14 @@
 
 **Status: machine-verified; not yet published. No theorem DOI is claimed.**
 
-Permanent ID: `ODR-f362affc292a5ec584b0ee8a32df3753`, revision 2.
-Metadata subject SHA-256: `f710f0dfb9d304135b9d315565d8227eefbb2021916f8dc491ea58cfa2ef3265`.
+Permanent ID: `ODR-f362affc292a5ec584b0ee8a32df3753`, revision 3.
+Metadata subject SHA-256: `bf04ff496c7541de78e492a94a4a5a396e475cde4d658ee180866eb3d1f24366`.
 
 ## Mathematical statement
 
 **A coefficient-level obstruction to local weighted Minty conditions**
 
-Let A, B, b, s : ℝ → ℝ satisfy the assumptions below. For any strictly positive continuous local weight ω(c,z) on D = {(c,z) : 0 < c < 1 and c < z < 1}, and every ε > 0, there is δ > 0 with 1/2 + δ < 1 and a globally C¹ function y supported in (1/2, 1/2 + δ), with |y(c)| ≤ ε/4 and |y′(c)| ≤ ε/4 for every real c. The perturbed profile β = b + y is continuous and strictly increasing on [0,1], satisfies c ≤ β(c) ≤ 1 there, and has β′(c) > 0 on (0,1).
+Let A, B, b, s : ℝ → ℝ satisfy the assumptions below. For any strictly positive continuous local weight ω(c,z) on D = {(c,z) : 0 < c < 1 and c < z < 1}, and every ε > 0, there is δ > 0 with 1/2 + δ < 1 and a globally C¹ function y that vanishes outside (1/2, 1/2 + δ), with |y(c)| ≤ ε/4 and |y′(c)| ≤ ε/4 for every real c. The perturbed profile β = b + y is continuous and strictly increasing on [0,1], satisfies c ≤ β(c) ≤ 1 there, and has β′(c) > 0 on (0,1).
 
 Define Fβ(c) = ω(c,β(c)) [A(c) − B(c)(β(c)−c)/β′(c)] for 0 < c < 1, and Fβ(c) = 0 otherwise. Then Fβ is continuous with support contained in [1/2, 1/2 + δ], belongs to every Lᵠ(ℝ) for 1 ≤ q ≤ ∞, and ∫₀¹ Fβ(c)(β(c)−b(c)) dc > 0. Thus the local weighted Minty inequality at b fails for every such weight, under arbitrarily small C¹ perturbations of the profile difference. No auction distribution, bidder count or identity B = −A′ is assumed.
 

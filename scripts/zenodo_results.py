@@ -174,7 +174,7 @@ def stage_release(root: Path, release: Path, identifier: str, client: ZenodoClie
     manifest = json.loads(read_file(release, "manifest.json"))
     item = next(item for item in manifest["results"] if item["id"] == identifier)
     if item["version"] != rev["version"] or item["metadata_sha256"] != subject(record, rev):
-        raise ValueError("Release archive does not match the approved theorem revision")
+        raise ValueError("Release archive does not match the verified theorem revision")
     filename = f"{identifier}-v{rev['version']}.zip"
     if item["archive"] != filename:
         raise ValueError("Release archive name differs from the permanent result identity")
@@ -207,10 +207,22 @@ def stage_release(root: Path, release: Path, identifier: str, client: ZenodoClie
         bibliography=entries,
     )
     if metadata != expected_metadata:
-        raise ValueError("Prepared Zenodo metadata differs from the attested research object")
+        raise ValueError("Prepared Zenodo metadata differs from the recorded research object")
     with zipfile.ZipFile(io.BytesIO(content)) as archive:
         if len(archive.namelist()) != len(set(archive.namelist())):
             raise ValueError("Prepared archive has duplicate entries")
+        checksums = {
+            name: checksum
+            for checksum, name in (
+                line.split("  ", 1)
+                for line in archive.read("checksums.sha256").decode().splitlines()
+            )
+        }
+        payloads = set(archive.namelist()) - {"checksums.sha256"}
+        if set(checksums) != payloads or any(
+            hashlib.sha256(archive.read(name)).hexdigest() != checksums[name] for name in payloads
+        ):
+            raise ValueError("Prepared archive's internal file checksums do not match")
         expected_result = {"id": record["id"], "introduced": record["introduced"], "revision": rev}
         if (
             json.loads(archive.read("result.json")) != expected_result

@@ -87,6 +87,18 @@ def examples() -> list[tuple[str, Problem]]:
         )
         offset = (-(Q(3, 4) ** horizon), Q(1, 4) ** horizon)
         cases.append((name, Problem(columns, offset, Q(1, 4), (1,) * horizon)))
+    # This scheduler does not know x*: strong convexity bounds ||x0-x*||
+    # by ||grad f(x0)||/mu <= ||grad f(x0)||_1/mu = 4.
+    # Reserve q^6*4 for the transient, and optimize the remaining noise budget.
+    initial_gradient = (Q(-1, 4), Q(3, 4))
+    radius_bound = sum(abs(x) for x in initial_gradient) / Q(1, 4)
+    noise_budget = Q(3, 4) - radius_bound * Q(3, 4) ** 6
+    residual_columns = tuple(
+        (Q(3, 4) ** (5 - t) * Q(t % 2 == 0), Q(1, 4) ** (5 - t) * Q(t % 2 == 1)) for t in range(6)
+    )
+    cases.append(
+        ("gradient_residual_bound", Problem(residual_columns, (Q(0), Q(0)), noise_budget, (1,) * 6))
+    )
     # Fixed-dimensional obstruction: geometry needs k bits, the triangle bound
     # needs 2k. The deterministic transient approaches the requested tolerance.
     for bit in (4, 8, 16):
@@ -120,12 +132,26 @@ def run() -> dict:
             "saving_vs_uniform_percent": 100 * (1 - data["cost"] / problem.cost(uniform)),
             "saving_vs_triangle_percent": 100 * (1 - data["cost"] / problem.cost(norm)),
         }
-        if name.startswith("gradient_"):
+        if name.startswith("gradient_") and name != "gradient_residual_bound":
             realized_sq, gap = simulate_gradient(name, problem, solution.bits)
             if realized_sq != problem.worst_vertex(solution.bits)[0]:
                 raise ValueError("the direct simulation and error evaluator disagree")
             case["direct_trajectory_error_squared"] = str(realized_sq)
             case["worst_objective_gap"] = str(gap)
+        if name == "gradient_residual_bound":
+            actual = Problem(
+                problem.columns, (-(Q(3, 4) ** 6), Q(1, 4) ** 6), Q(3, 4), problem.costs
+            )
+            realized_sq, gap = simulate_gradient("gradient_alternating", actual, solution.bits)
+            if realized_sq > actual.tolerance**2:
+                raise ValueError("the residual-only budget did not guarantee the final target")
+            case["solution_relative_error_squared"] = str(realized_sq)
+            case["worst_objective_gap"] = str(gap)
+            case["total_distance_target"] = "3/4"
+            case["noise_budget"] = str(problem.tolerance)
+            case["initial_gradient"] = ["-1/4", "3/4"]
+            case["initial_radius_upper_bound"] = "4"
+            case["scheduler_uses_solution_relative_offset"] = False
         results.append(case)
         print(
             f"{name}: {data['cost']} bits, dual >= {data['integer_lower_bound']}, "

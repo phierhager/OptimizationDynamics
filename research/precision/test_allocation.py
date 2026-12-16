@@ -13,6 +13,7 @@ from allocation import (
     Problem,
     coordinate_minimum,
     greedy_schedule,
+    orthogonal_lower_bound,
     record,
     solve,
     sqrt_upper,
@@ -129,12 +130,23 @@ class AllocationTests(unittest.TestCase):
         from benchmark import examples, simulate_gradient
 
         for name, problem in examples():
-            if name.startswith("gradient_"):
+            if name.startswith("gradient_") and name != "gradient_residual_bound":
                 bits = greedy_schedule(problem)
                 error_sq, gap = simulate_gradient(name, problem, bits)
                 self.assertEqual(error_sq, problem.worst_vertex(bits)[0])
                 self.assertLessEqual(error_sq, problem.tolerance**2)
                 self.assertLessEqual(gap, Q(3, 8) * problem.tolerance**2)
+            if name == "gradient_residual_bound":
+                bits = greedy_schedule(problem)
+                self.assertEqual(problem.offset, (Q(0), Q(0)))
+                self.assertEqual(problem.tolerance + 4 * Q(3, 4) ** 6, Q(3, 4))
+                actual = Problem(
+                    problem.columns, (-(Q(3, 4) ** 6), Q(1, 4) ** 6), Q(3, 4), problem.costs
+                )
+                actual_sq, gap = simulate_gradient("gradient_alternating", actual, bits)
+                self.assertTrue(problem.feasible(bits))
+                self.assertLessEqual(actual_sq, Q(3, 4) ** 2)
+                self.assertLessEqual(gap, Q(3, 8) * Q(3, 4) ** 2)
 
     def test_maxcut_embedding(self) -> None:
         edges = ((0, 1), (1, 2), (0, 2))
@@ -145,6 +157,38 @@ class AllocationTests(unittest.TestCase):
             for signs in itertools.product((-1, 1), repeat=3)
         )
         self.assertEqual(problem.worst_vertex((0,) * 3)[0], 4 * maxcut)
+
+    def test_linear_dual_gap_and_squared_certificate(self) -> None:
+        problem = Problem(((Q(1), Q(0)), (Q(0), Q(1))), (Q(0), Q(0)), Q(27, 25), (1, 1))
+        solution = solve(problem)
+        self.assertEqual(problem.cost(solution.bits), 2)
+        self.assertLessEqual(solution.certificate.lower_bound(problem), 1)
+        self.assertTrue(solution.exhausted)
+        self.assertFalse(verify(record(problem, solution))["optimal_by_certificate"])
+        bound = orthogonal_lower_bound(problem, Q(4, 3))
+        self.assertEqual(bound, Q(2084, 1875))
+        self.assertEqual(math.ceil(bound), 2)
+        self.assertTrue(problem.feasible((1, 1)))
+        self.assertTrue(all(not problem.feasible(bits) for bits in ((0, 0), (1, 0), (0, 1))))
+        oblique = Problem(((Q(1), Q(1)), (Q(0), Q(1))), (Q(0), Q(0)), Q(1), (1, 1))
+        with self.assertRaises(ValueError):
+            orthogonal_lower_bound(oblique, Q(4, 3))
+
+    def test_squared_bounds_against_exhaustive_schedules(self) -> None:
+        problem = Problem(
+            ((Q(1), Q(0), Q(0)), (Q(0), Q(3, 2), Q(0))), (Q(0), Q(0), Q(1, 4)), Q(3, 4), (1, 2)
+        )
+        feasible_costs = [
+            problem.cost(bits)
+            for bits in itertools.product(range(8), repeat=2)
+            if problem.feasible(bits)
+        ]
+        for multiplier in (Q(0), Q(1, 3), Q(4, 3), Q(12), Q(100)):
+            bound = math.ceil(orthogonal_lower_bound(problem, multiplier))
+            self.assertTrue(all(cost >= bound for cost in feasible_costs))
+        aligned_offset = Problem(((Q(1), Q(0)),), (Q(1, 4), Q(0)), Q(1), (1,))
+        with self.assertRaises(ValueError):
+            orthogonal_lower_bound(aligned_offset, Q(1))
 
 
 if __name__ == "__main__":

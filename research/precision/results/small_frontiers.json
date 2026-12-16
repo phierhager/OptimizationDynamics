@@ -101,7 +101,7 @@
         ],
         "cost": 11
       },
-      "solve_seconds": 0.5578635720000875,
+      "solve_seconds": 1.0300170290001915,
       "sign_vertices_per_error_evaluation": 16,
       "saving_vs_uniform_percent": 8.333333333333337,
       "saving_vs_triangle_percent": 0.0
@@ -204,7 +204,7 @@
         ],
         "cost": 4
       },
-      "solve_seconds": 0.0038255500001014298,
+      "solve_seconds": 0.005019505000291247,
       "sign_vertices_per_error_evaluation": 4,
       "saving_vs_uniform_percent": 25.0,
       "saving_vs_triangle_percent": 25.0
@@ -384,7 +384,7 @@
         ],
         "cost": 12
       },
-      "solve_seconds": 0.061972107999963555,
+      "solve_seconds": 0.0354351470000438,
       "sign_vertices_per_error_evaluation": 16,
       "saving_vs_uniform_percent": 0.0,
       "saving_vs_triangle_percent": 33.333333333333336
@@ -518,7 +518,7 @@
         ],
         "cost": 19
       },
-      "solve_seconds": 0.02209053199999289,
+      "solve_seconds": 0.04170800300016708,
       "sign_vertices_per_error_evaluation": 16,
       "saving_vs_uniform_percent": 19.047619047619047,
       "saving_vs_triangle_percent": 10.526315789473683
@@ -673,7 +673,7 @@
         ],
         "cost": 24
       },
-      "solve_seconds": 0.7582744430001185,
+      "solve_seconds": 0.3198142960000041,
       "sign_vertices_per_error_evaluation": 64,
       "saving_vs_uniform_percent": 36.66666666666667,
       "saving_vs_triangle_percent": 20.833333333333336,
@@ -835,12 +835,177 @@
         ],
         "cost": 29
       },
-      "solve_seconds": 0.663626843999964,
+      "solve_seconds": 0.5389050890003091,
       "sign_vertices_per_error_evaluation": 64,
       "saving_vs_uniform_percent": 6.666666666666665,
       "saving_vs_triangle_percent": 3.4482758620689613,
       "direct_trajectory_error_squared": "82987997/1342177280",
       "worst_objective_gap": "415679313/53687091200"
+    },
+    {
+      "name": "gradient_residual_bound",
+      "solution": {
+        "columns": [
+          [
+            "243/1024",
+            "0"
+          ],
+          [
+            "0",
+            "1/256"
+          ],
+          [
+            "27/64",
+            "0"
+          ],
+          [
+            "0",
+            "1/16"
+          ],
+          [
+            "3/4",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "offset": [
+          "0",
+          "0"
+        ],
+        "tolerance": "39/1024",
+        "costs": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "bits": [
+          5,
+          0,
+          6,
+          3,
+          6,
+          6
+        ],
+        "directions": [
+          [
+            "-1",
+            "0"
+          ],
+          [
+            "-104704/129649",
+            "-229376/388947"
+          ],
+          [
+            "-909312/1140337",
+            "-688128/1140337"
+          ],
+          [
+            "-184704/231631",
+            "-139776/231631"
+          ],
+          [
+            "-556032/720851",
+            "-458752/720851"
+          ],
+          [
+            "-271104/355121",
+            "-229376/355121"
+          ],
+          [
+            "-215808/314939",
+            "-229376/314939"
+          ],
+          [
+            "-1686/2855",
+            "-2304/2855"
+          ],
+          [
+            "-431616/840229",
+            "-720896/840229"
+          ],
+          [
+            "0",
+            "-1"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "multipliers": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "20293854/931081",
+          "115414325/653184",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "dual_lower_bound": "3867151542367386129197/149639831165682450432",
+        "integer_lower_bound": 26,
+        "cost": 26,
+        "worst_error_squared": "1513465/1073741824",
+        "optimal": true,
+        "search_nodes": 0,
+        "search_exhausted": false
+      },
+      "verification": {
+        "feasible": true,
+        "cost": 26,
+        "integer_lower_bound": 26,
+        "optimal_by_certificate": true
+      },
+      "uniform": {
+        "bits": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "cost": 36
+      },
+      "triangle_bound": {
+        "bits": [
+          5,
+          0,
+          6,
+          4,
+          7,
+          7
+        ],
+        "cost": 29
+      },
+      "solve_seconds": 0.5191830750000008,
+      "sign_vertices_per_error_evaluation": 64,
+      "saving_vs_uniform_percent": 27.77777777777778,
+      "saving_vs_triangle_percent": 10.344827586206895,
+      "solution_relative_error_squared": "45372841/1073741824",
+      "worst_objective_gap": "47007273/8589934592",
+      "total_distance_target": "3/4",
+      "noise_budget": "39/1024",
+      "initial_gradient": [
+        "-1/4",
+        "3/4"
+      ],
+      "initial_radius_upper_bound": "4",
+      "scheduler_uses_solution_relative_offset": false
     },
     {
       "name": "orthogonal_transient_k4",
@@ -897,7 +1062,7 @@
         ],
         "cost": 8
       },
-      "solve_seconds": 0.00031079199993655493,
+      "solve_seconds": 0.00028731300017170724,
       "sign_vertices_per_error_evaluation": 2,
       "saving_vs_uniform_percent": 0.0,
       "saving_vs_triangle_percent": 50.0
@@ -957,7 +1122,7 @@
         ],
         "cost": 16
       },
-      "solve_seconds": 0.0005002030000014202,
+      "solve_seconds": 0.0003411120001146628,
       "sign_vertices_per_error_evaluation": 2,
       "saving_vs_uniform_percent": 0.0,
       "saving_vs_triangle_percent": 50.0
@@ -1017,7 +1182,7 @@
         ],
         "cost": 32
       },
-      "solve_seconds": 0.0011240510000334325,
+      "solve_seconds": 0.0015473219996238186,
       "sign_vertices_per_error_evaluation": 2,
       "saving_vs_uniform_percent": 0.0,
       "saving_vs_triangle_percent": 50.0

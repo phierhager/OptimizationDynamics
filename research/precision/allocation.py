@@ -200,6 +200,27 @@ def rational_direction(vertex: Vector) -> Vector | None:
     return tuple(x / norm for x in vertex) if norm else None
 
 
+def orthogonal_lower_bound(problem: Problem, multiplier: Q) -> Q:
+    """Use a squared-error certificate for mutually orthogonal generators.
+
+    The offset must also be orthogonal to every generator. In this case the
+    robust squared error separates as ||offset||^2 + sum ||g_i||^2*4^(-b_i).
+    """
+    if not isinstance(multiplier, Q) or multiplier < 0:
+        raise ValueError("a nonnegative rational multiplier is required")
+    for i, g in enumerate(problem.columns):
+        if dot(g, problem.offset) or any(dot(g, other) for other in problem.columns[:i]):
+            raise ValueError("the squared certificate requires orthogonality")
+    value = Q(0)
+    for c, g in zip(problem.costs, problem.columns, strict=True):
+        bit, tail = 0, multiplier * dot(g, g)
+        while 3 * tail > 4 * c:
+            bit += 1
+            tail /= 4
+        value += c * bit + tail
+    return value - multiplier * (problem.tolerance**2 - dot(problem.offset, problem.offset))
+
+
 def discover_certificate(problem: Problem, incumbent: tuple[int, ...]) -> Certificate:
     """Discover a dual witness by LP; round and recheck all its data exactly.
 

@@ -6,6 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Complexity.Precision.RobustError
+import Mathlib.Analysis.Complex.Order
 
 /-!
 # Separable certificates for integer precision budgets

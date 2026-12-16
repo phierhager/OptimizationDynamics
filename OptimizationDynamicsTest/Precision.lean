@@ -6,6 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 import OptimizationDynamics.Complexity.Precision.Certificates
+import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-! End-to-end certificate for a scalar oracle: error at most `1/4` needs two bits. -/
 

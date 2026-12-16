@@ -28,6 +28,12 @@ a physical communication cost model. Choosing `c` selects a weighted objective;
 it does not enumerate every unsupported point of a discrete multi-resource
 Pareto frontier. The optimizer, horizon, offset, and generators are fixed.
 
+A solution-relative offset is generally unknown in an actual optimization
+problem. The first two quadratic cases supply it as model information. A
+separate residual-bound case below removes that assumption. In either case,
+constructing generators and discovering a schedule costs work; the weighted
+bit objective does not charge that precomputation or fixed initial information.
+
 For the gradient examples,
 
 \[
@@ -41,6 +47,17 @@ alternating oblique directions are tested. Every one of the 64 noisy terminal
 trajectories is also computed directly with rational arithmetic and checked
 against the propagated representation. A terminal distance bound `ε` implies
 objective gap at most `(3/8) ε²` on this objective.
+
+For `gradient_residual_bound`, the scheduler instead receives the initial
+gradient `(-1/4,3/4)`, strong-convexity constant `μ=1/4`, and contraction
+factor `q=3/4`. It computes the valid radius bound
+`||x0-x*||≤||grad f(x0)||/μ≤||grad f(x0)||_1/μ=4`, without the solution.
+For a total distance target `3/4`, reserve `4 q^6` for the transient and
+optimize the remaining **noise** budget `39/1024` with offset zero. The scalar
+contraction estimate and the geometric noise bound together guarantee the
+total target. A matching certificate proves the minimum cost for this
+prescribed noise budget, not the minimum for all ways to certify the total
+target. The solution is used only for direct validation of trajectories.
 
 ## Directional representation and a complexity obstruction
 
@@ -106,7 +123,47 @@ and rounded lower bound proves global optimality for the specified model.
 An optional integer search uses the same separable bound on partial schedules.
 It explores every schedule cheaper than its incumbent unless its node limit
 is reached. A limit leaves an unresolved gap; it never certifies optimality.
-The saved nine cases close by dual certificates with zero search nodes.
+The saved ten cases close by dual certificates with zero search nodes.
+
+## A counterexample to completeness and a stronger certificate
+
+The preceding successes do not imply that directional duals always close.
+Take `r=0`, `g_1=(1,0)`, `g_2=(0,1)`, unit costs, and `ε=27/25`. A schedule
+with at most one bit has squared error at least `5/4>ε²`, whereas `(1,1)`
+has squared error `1/2<ε²`. The exact optimum is two bits.
+
+**P-06. Every finite linear-direction certificate of P-01 has value at most
+one on this instance.** For its coefficients `h_i`, the local minimum satisfies
+`d_i≤h_i` and `d_i≤1+h_i/2`. Averaging gives `d_i≤1/2+3h_i/4`. For every
+unit-ball direction, `(3/4)(|v_1|+|v_2|)≤sqrt(9/8)<27/25`. Multiplying by the
+nonnegative weights and summing gives `D≤1`. Thus no choice or number of
+linear directions can certify the two-bit optimum. Equivalently, averaging
+the radius vectors of the two infeasible one-bit schedules gives `(3/4,3/4)`,
+which satisfies every directional constraint at average cost one. This is
+an integer relaxation obstruction, not a failure of the LP's numerical search.
+Lean proves the universal bound in `two_channel_linear_certificate_le_one`.
+
+For orthogonal generators and an offset orthogonal to them, square the error
+before separating coordinates:
+
+\[
+ R(b)^2=\|r\|^2+\sum_i\|g_i\|^2 4^{-b_i},\qquad
+ D_2(\lambda)=\sum_i\min_{k\ge0}(c_i k+\lambda\|g_i\|^2 4^{-k})
+       -\lambda(\varepsilon^2-\|r\|^2).
+\]
+
+For `λ≥0` this is another valid lower bound. On the example, `λ=4/3` gives
+`D_2=2084/1875>1`, so its ceiling proves the exact optimum. The local minima
+are `4/3` at both zero and one bits. Lean verifies the resulting two-bit
+lower bound in `two_channel_squared_certificate_cost_lower_bound`.
+`orthogonal_lower_bound` computes this alternative with rational arithmetic
+and rejects nonorthogonal inputs. The general solver/JSON certificate format
+still uses the linear tests; its regression case deliberately checks that
+the fallback integer search handles this gap. Automatic discovery and export
+of structured quadratic certificates are future work.
+
+This example and strengthening were derived here; priority relative to the
+robust optimization and integer relaxation literature is unestablished.
 
 ## An unbounded loss from scalarizing the transient
 
@@ -147,12 +204,13 @@ for that bound at unit costs; its heterogeneous-cost version is a heuristic.
 | Oblique, heterogeneous costs | 17 | 21 | 19 |
 | Six-step gradient, alternating channels | 19 | 30 | 24 |
 | Six-step gradient, oblique channels | 28 | 30 | 29 |
+| Six-step gradient, residual-only inputs | 26 | 36 | 29 |
 | Orthogonal transient, `k=4` | 4 | 4 | 8 |
 | Orthogonal transient, `k=8` | 8 | 8 | 16 |
 | Orthogonal transient, `k=16` | 16 | 16 | 32 |
 
 These are weighted bit units, with the same objective and accuracy target
-within each row. No general statistical conclusion follows from nine designed
+within each row. No general statistical conclusion follows from ten designed
 instances. Discovery and exact checking incur substantial overhead relative to
 these tiny gradient recurrences. There is no comparison yet with state-of-the-art
 mixed-precision implementations and no measured runtime or energy improvement.

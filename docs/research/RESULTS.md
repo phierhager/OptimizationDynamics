@@ -15,6 +15,11 @@ describes novelty status. The distinction is intentional.
 | T-01 | Established source result, read, not independently replayed | Compatible Euclidean tensor prices charge shared indices by normalized mean width; arithmetic two-error stability constrains dyadic network approximations | Requires the precise placed-tensor and arithmetic models; external formal scope is narrower than all paper statements |
 | T-02 | Conditional derived corollary | A network cost/branch/precision/error exclusion inequality follows from ATG Theorem 1.1; derivation in `tensor_geometry.md` | A rearrangement of the source theorem; no optimization reduction or new tensor theorem |
 | S-01 | Research lead, unverified primary source | Filtered rank heights, subgradients, and entropy allowance may supply structured certificates for selection/resource allocation | Ulam PDF inaccessible, ACU source not audited, no arithmetic existence claim |
+| O-01 | Derived mathematical bridge, proof on paper and independent numerical checks | ATG B.1 in collinear rank one equals the conjugate of negative cumulative paired Shannon entropy. A classical PAVA solves its prox in linear arithmetic work. See `ordered_prox.md` | Entropy and PAVA are established; full bridge is not yet a Lean theorem and no priority claim is established |
+| O-02 | Candidate precision composition, analytic components Lean checked | Exact pooling, dyadic logit rounding, and order repair give objective gap ≤`Σ D_B 4⁻ᵇᴮ/32`; a rational verifier checks actual repair and optimal unit-cost bits for this envelope | Final sigmoid/output rounding, metadata, integer/sign bits, and actual-error-optimal digit choices are excluded |
+| O-03 | Measured model improvement | Eight ordered-prox instances pass exact structural/precision verification. At 1,024 dense sites: 7,238 versus 10,230 fractional bits for the same `2⁻²⁴` envelope, about 29.25% less | Rational pooling/certification is slower than standard SciPy PAVA. Generic-optimizer comparisons are not state-of-the-art PAVA speedups |
+| O-04 | Locally derived sharp geometry, paper proof | Best `l1` strong-convexity constant is `(Σ 1/d_i)⁻¹`, hence `S/(n-1)²` on a uniform grid. An explicit Hessian construction approaches equality | Lean formalization and full prior-art audit pending; refutes an unqualified dimension-independent `l1` acceleration claim |
+| O-05 | Standard FTRL specialization and precision consequence, paper proof | Spatial loss energy gives regret ≤`S ln(2)/η + η Σ E(g_t)/8`; repaired uniform `b`-bit logits add at most `LS T 2⁻ᵇ/8` for `L`-Lipschitz losses | Full-information model; online implementation and complete formal proof pending. `sqrt(T)` minimax order is classical, not newly discovered |
 
 ## Rejected or unsupported approaches
 
@@ -34,6 +39,15 @@ describes novelty status. The distinction is intentional.
   relaxation complete for integer bits. P-06 excludes every finite choice of
   directions, not just those found by the numerical LP. Squared-error structure
   can strengthen it; generic cases still need stronger certificates or search.
+- **F-06:** the entropy functional and isotonic algorithm in O-01 are not new;
+  the bibliography records the identified prior art. A spectral interpretation
+  does not establish mathematical priority for its ingredients.
+- **F-07:** a fast spectral prox and grid-independent rounding envelope do not
+  imply uniform `l1` conditioning. O-04 exhibits quadratic deterioration on
+  refined uniform grids; the spatial cumulative metric is materially different.
+- **F-08:** exact rational certification is not a runtime improvement over an
+  optimized C PAVA. The benchmark includes that stronger baseline and records
+  planning and verification overhead separately.
 
 No conjecture has been promoted to a proved theorem by a benchmark. No claim
 of a world-first discovery, stronger unrestricted oracle complexity, general

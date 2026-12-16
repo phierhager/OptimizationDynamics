@@ -26,9 +26,18 @@ has been studied.
 | THG | A. B. Taylor, J. M. Hendrickx and F. Glineur, [Smooth Strongly Convex Interpolation and Exact Worst-Case Performance of First-Order Methods](https://arxiv.org/abs/1502.05666), 2017 | Existing interpolation architecture; resource constraints would supplement these tests |
 | QSGD | D. Alistarh, D. Grubic, J. Li, R. Tomioka and M. Vojnovic, [QSGD: Communication-Efficient SGD via Gradient Quantization and Encoding](https://arxiv.org/abs/1610.02132), 2017 | Pending distributed quantization baseline; stochastic encoding differs from the deterministic box model |
 | KARP | R. M. Karp, *Reducibility Among Combinatorial Problems*, 1972, [DOI](https://doi.org/10.1007/978-1-4684-2001-2_9) | Established MAX-CUT hardness used in the explicit incidence-matrix reduction |
+| CPE | I. Klein, B. Mangold and M. Doll, *Cumulative paired φ-entropy*, Entropy 18 (2016), 248, [DOI](https://doi.org/10.3390/e18070248) | Functional is established. Bibliographic identity and quantile interpretation located through secondary sources; full primary-paper audit pending |
+| PAVA | F. M. T. A. Busing, *Monotone Regression: A Simple and Fast O(n) PAVA Implementation*, J. Statistical Software, Code Snippets 102(1) (2022), 1–25, [DOI](https://doi.org/10.18637/jss.v102.c01) | Established linear-time method, explicitly credited and used as a SciPy baseline; installed SciPy documentation read |
+| ISO-BREGMAN | A. I. Jordan, A. Mühlemann and J. F. Ziegel, *Characterizing the optimal solutions to the isotonic regression problem for identifiable functionals*, Ann. Inst. Stat. Math. 74 (2022), 489–514, [DOI](https://doi.org/10.1007/s10463-021-00808-0) | Prior-art baseline for generalized isotonic objectives; reference and invariance statement read in installed SciPy documentation, full paper pending |
+| ZATOR-ENTROPY | [A shared entropy estimate in rational abc and ERH](https://github.com/faccroot/lean-proof-atlas/blob/46146043dd9ee5c0b1e76e77c21673ba813fca0c/docs/entropy.md), Zator research note, 14 December 2026 | Read secondary analysis; identifies the established cumulative paired entropy, logistic quantile representation, and Gaussian-filtration application; not an independent replay of ACU proofs |
 
 Before making a priority claim for P-02/P-03, audit the interval-analysis,
 robust optimization, quantization/transform-coding, and inexact-solver
 literatures. Before any release, move applicable verified citations into the
 main bibliography with exact theorem locators and retain authorship and
 provenance distinctions.
+
+Cycle 2 explicitly rejects a novelty claim for cumulative paired entropy,
+PAVA, or the classical isotonic/Bregman principle. Priority review of the
+spectral specialization, sharp geometry statement, and mixed-precision
+composition is still incomplete.

@@ -10,6 +10,7 @@ public import OptimizationDynamics.Complexity.Interpolation.Gram
 public import OptimizationDynamics.Complexity.Interpolation.Smooth
 public import OptimizationDynamics.Complexity.Interpolation.StronglyConvex
 public import OptimizationDynamics.Complexity.Precision.Certificates
+public import OptimizationDynamics.Complexity.Precision.OrderedProx
 public import OptimizationDynamics.Complexity.Precision.RobustError
 public import OptimizationDynamics.Control
 public import OptimizationDynamics.Convergence.Consensus.Geometric
@@ -246,6 +247,7 @@ public import OptimizationDynamics.Geometry.BregmanCalculus
 public import OptimizationDynamics.Geometry.BregmanOn
 public import OptimizationDynamics.Geometry.Geodesic.Anchored
 public import OptimizationDynamics.Geometry.Manifold.Gradient
+public import OptimizationDynamics.Geometry.OrderedSimplex.LogPartition
 public import OptimizationDynamics.Geometry.Simplex.Basic
 public import OptimizationDynamics.Geometry.Simplex.Entropy
 public import OptimizationDynamics.Geometry.Simplex.Fisher

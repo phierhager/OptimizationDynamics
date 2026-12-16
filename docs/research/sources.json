@@ -9,7 +9,14 @@
       "sha256": "532b755b3da3966c6bcca40d8fc0ecbace19c87170c0ee0eb41456185f763a68",
       "pages": 104,
       "status": "retrieved; selected sections read",
-      "read_sections": ["Introduction including Theorem 1.1 and Corollary 1.2", "Section 2 rank bound and failure of the cut-integral sum rule", "Appendix A Theorem A.1 and segment-extrusion argument", "Appendix B Theorem B.1, finite-sector error and its proof outline", "References"],
+      "read_sections": [
+        "Introduction including Theorem 1.1 and Corollary 1.2",
+        "Section 2 rank bound and failure of the cut-integral sum rule",
+        "Appendix A Theorem A.1 and segment-extrusion argument",
+        "Appendix B Theorem B.1, finite-sector error and its proof outline",
+        "References",
+        "Cycle 2: Appendix B.2\u2013B.4 through the rank-one logistic law and its normal-scale-mixture representation"
+      ],
       "edition_note": "Archive directory says December 11; PDF title page says December 9; metadata creation is December 12. The digest identifies the actual bytes, not a guessed equivalent edition.",
       "external_kernel_replay": false
     },
@@ -20,12 +27,19 @@
       "sha256": "7800f8d812fefb03a080baf10662fa905cb932aaa3da94c8897eb8477fc385e5",
       "pages": 86,
       "status": "retrieved; selected sections read",
-      "read_sections": ["Introduction including Theorems 1.1 and 1.2", "Spectral point, direct-sum and cut-rank interfaces", "Proof strategy and related literature"],
+      "read_sections": [
+        "Introduction including Theorems 1.1 and 1.2",
+        "Spectral point, direct-sum and cut-rank interfaces",
+        "Proof strategy and related literature"
+      ],
       "external_kernel_replay": false
     },
     {
       "key": "OAI-SCOPE",
-      "urls": ["https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/379.md", "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/382.md"],
+      "urls": [
+        "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/379.md",
+        "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/382.md"
+      ],
       "status": "formalization scope statements read; no independent replay"
     },
     {
@@ -33,6 +47,10 @@
       "title": "Shtukas over Spec Z: Definition, Calculus and Use",
       "url": "https://www.ulam.ai/archive/shtukas-over-spec-z.pdf",
       "status": "primary source unavailable: HTTPS destination policy denied; host-grant confirmation did not complete",
+      "access_checks_2026_12_16": [
+        "Connected Google Drive searches for shtukas, Arithmetic Tensor Geometry, and the supplied PDF filenames returned no matching files.",
+        "Parallel web-search/PDF tools were offered for connection after the research checkpoint; connection is not confirmed. Independent research continues."
+      ],
       "reported_sha256_from_secondary_source_not_verified": "9288b5471eaed7db31e592e826bb8657de0a37c0e0dedf5f15ee6d3413ad3ba1",
       "external_kernel_replay": false
     },
@@ -42,6 +60,33 @@
       "status": "secondary argument read, not substituted for the Ulam primary text",
       "attribution": "CP-S17-H original argument by Support; Main/D audit and scope; source declares CC BY 4.0",
       "used_as_theorem_assumption": false
+    },
+    {
+      "key": "ZATOR-ENTROPY",
+      "url": "https://github.com/faccroot/lean-proof-atlas/blob/46146043dd9ee5c0b1e76e77c21673ba813fca0c/docs/entropy.md",
+      "status": "secondary research note read; classical cumulative-paired entropy and quantile formula identified; external source archives not replayed",
+      "attribution": "Zator research note, 14 December 2026",
+      "used_as_theorem_assumption": false
+    },
+    {
+      "key": "ISOTONIC-DOCS",
+      "source": "installed scipy.optimize.isotonic_regression documentation, SciPy 1.17.0",
+      "status": "method, complexity, Bregman-invariance statement, and references read; primary articles not fully audited",
+      "references": [
+        "10.18637/jss.v102.c01",
+        "10.1007/s10463-021-00808-0"
+      ]
+    },
+    {
+      "key": "CPE",
+      "url": "https://doi.org/10.3390/e18070248",
+      "title": "Cumulative paired phi-entropy",
+      "authors": [
+        "I. Klein",
+        "B. Mangold",
+        "M. Doll"
+      ],
+      "status": "established functional identified via secondary references; full primary paper not retrieved"
     }
   ]
 }

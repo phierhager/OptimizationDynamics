@@ -791,3 +791,18 @@ ODE.isMarchaudMap_of_isClosed_graph
 ODE.IsMarchaudMap.norm_le_growthCoefficient
 ODE.IsMarchaudMap.exists_global_solution
 ODE.IsMarchaudMap.solution_spec
+
+# Essential convexification and actual Filippov existence
+ODE.filippovSet
+ODE.mem_filippovSet_iff
+ODE.filippovSet_congr_ae
+ODE.filippovSet_of_continuousAt
+ODE.isClosed_graph_filippovSet
+ODE.nonempty_filippovSet_of_ae_local_bound
+ODE.filippovSet_subset_closedBall_of_ae_local_bound
+ODE.norm_le_filippovSet_of_ae_linearGrowth
+ODE.isMarchaudMap_filippovSet_of_ae_linearGrowth
+ODE.isFilippovSolutionFrom_iff
+ODE.isFilippovSolutionFrom_congr_ae
+ODE.exists_global_filippov_solution
+ODE.filippovSolution_spec

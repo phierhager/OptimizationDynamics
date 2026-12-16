@@ -383,3 +383,99 @@ info: @ODE.IsMarchaudMap.solution_spec : ∀ {E : Type u_1} [inst : NormedAddCom
 -/
 #guard_msgs (whitespace := lax) in
 #check @ODE.IsMarchaudMap.solution_spec
+
+/--
+info: @ODE.filippovSet : {X : Type u_1} →
+  {E : Type u_2} →
+    [PseudoMetricSpace X] →
+      [inst : MeasurableSpace X] →
+        [inst_1 : NormedAddCommGroup E] → [NormedSpace ℝ E] → MeasureTheory.Measure X → (X → E) → X → Set E
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.filippovSet
+
+/--
+info: @ODE.mem_filippovSet_iff : ∀ {X : Type u_1} {E : Type u_2} [inst : PseudoMetricSpace X] [inst_1 : MeasurableSpace X]
+  [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E] {μ : MeasureTheory.Measure X} {f : X → E} {x : X} {v : E},
+  v ∈ ODE.filippovSet μ f x ↔
+    ∀ δ > 0, ∀ (N : Set X), μ N = 0 → v ∈ closure ((convexHull ℝ) (f '' (Metric.ball x δ \ N)))
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.mem_filippovSet_iff
+
+/--
+info: @ODE.filippovSet_congr_ae : ∀ {X : Type u_1} {E : Type u_2} [inst : PseudoMetricSpace X] [inst_1 : MeasurableSpace X]
+  [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E] {μ : MeasureTheory.Measure X} {f g : X → E},
+  f =ᵐ[μ] g → ∀ (x : X), ODE.filippovSet μ f x = ODE.filippovSet μ g x
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.filippovSet_congr_ae
+
+/--
+info: @ODE.filippovSet_of_continuousAt : ∀ {X : Type u_1} {E : Type u_2} [inst : PseudoMetricSpace X]
+  [inst_1 : MeasurableSpace X] [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E] {μ : MeasureTheory.Measure X}
+  [μ.IsOpenPosMeasure] {f : X → E} {x : X}, ContinuousAt f x → ODE.filippovSet μ f x = {f x}
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.filippovSet_of_continuousAt
+
+/--
+info: @ODE.isClosed_graph_filippovSet : ∀ {X : Type u_1} {E : Type u_2} [inst : PseudoMetricSpace X]
+  [inst_1 : MeasurableSpace X] [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E] (μ : MeasureTheory.Measure X)
+  (f : X → E), IsClosed {p | p.2 ∈ ODE.filippovSet μ f p.1}
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.isClosed_graph_filippovSet
+
+/--
+info: @ODE.nonempty_filippovSet_of_ae_local_bound : ∀ {X : Type u_1} {E : Type u_2} [inst : PseudoMetricSpace X]
+  [inst_1 : MeasurableSpace X] [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {μ : MeasureTheory.Measure X} [μ.IsOpenPosMeasure] {f : X → E} {x : X} {r : ℝ},
+  0 < r → ∀ {M : NNReal}, (∀ᵐ (y : X) ∂μ, y ∈ Metric.ball x r → ‖f y‖ ≤ ↑M) → (ODE.filippovSet μ f x).Nonempty
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.nonempty_filippovSet_of_ae_local_bound
+
+/--
+info: @ODE.filippovSet_subset_closedBall_of_ae_local_bound : ∀ {X : Type u_1} {E : Type u_2} [inst : PseudoMetricSpace X]
+  [inst_1 : MeasurableSpace X] [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E] {μ : MeasureTheory.Measure X}
+  {f : X → E} {x : X} {r : ℝ},
+  0 < r → ∀ {M : ℝ}, (∀ᵐ (y : X) ∂μ, y ∈ Metric.ball x r → ‖f y‖ ≤ M) → ODE.filippovSet μ f x ⊆ Metric.closedBall 0 M
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.filippovSet_subset_closedBall_of_ae_local_bound
+
+/--
+info: @ODE.norm_le_filippovSet_of_ae_linearGrowth : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : MeasurableSpace E] {μ : MeasureTheory.Measure E} {f : E → E} {C : NNReal},
+  (∀ᵐ (y : E) ∂μ, ‖f y‖ ≤ ↑C * (1 + ‖y‖)) → ∀ (x : E) {v : E}, v ∈ ODE.filippovSet μ f x → ‖v‖ ≤ ↑C * (1 + ‖x‖)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.norm_le_filippovSet_of_ae_linearGrowth
+
+/--
+info: @ODE.isMarchaudMap_filippovSet_of_ae_linearGrowth : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E] [FiniteDimensional ℝ E] {μ : MeasureTheory.Measure E}
+  [μ.IsOpenPosMeasure] {f : E → E} {C : NNReal},
+  (∀ᵐ (y : E) ∂μ, ‖f y‖ ≤ ↑C * (1 + ‖y‖)) → ODE.IsMarchaudMap (ODE.filippovSet μ f)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.isMarchaudMap_filippovSet_of_ae_linearGrowth
+
+/--
+info: @ODE.isFilippovSolutionFrom_iff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : MeasurableSpace E] (μ : MeasureTheory.Measure E) (f : E → E) (s : ℝ) (γ : ℝ → E),
+  ODE.IsFilippovSolutionFrom μ f s γ ↔
+    (∀ T ≥ s, AbsolutelyContinuousOnInterval γ s T) ∧
+      ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Ici s), ∃ v, HasDerivAt γ v t ∧ v ∈ ODE.filippovSet μ f (γ t)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.isFilippovSolutionFrom_iff
+
+/--
+info: @ODE.isFilippovSolutionFrom_congr_ae : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : MeasurableSpace E] {μ : MeasureTheory.Measure E} {f g : E → E},
+  f =ᵐ[μ] g → ∀ (s : ℝ) (γ : ℝ → E), ODE.IsFilippovSolutionFrom μ f s γ ↔ ODE.IsFilippovSolutionFrom μ g s γ
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.isFilippovSolutionFrom_congr_ae

@@ -1226,3 +1226,35 @@ scope. Regressions test actual selected exponential growth, genuine multivalued
 inward dynamics, and failure of existence without convexity. This extension does
 not claim raw nonautonomous or general infinite-dimensional existence. Dependency
 and toolchain pins are unchanged.
+
+## Essential convexification and actual Filippov existence
+
+The entire 935-line Apache-2.0 `PaperLib/Analysis/ODE/FilippovSolution.lean`
+at formal-papers commit `6fbdced1be1cb1154052f19f5ca64052e32dc819` was read.
+Selected essential-convexification, null-modification, local-agreement, and
+open-cluster arguments are adapted as [paperlib2026ag]. Its separate integral-AC
+solution predicate and its planar sliding-geometry dependencies are not imported.
+The local continuity-value proof instead uses closed-ball bounds directly.
+
+Native and local searches found no essential-convexification existence engine.
+The source file supplies calculus and supplied-trajectory interfaces, rather than
+raw nonemptiness, Marchaud regularity or global existence. The new extension
+therefore proves a closed graph directly by shrinking neighborhood radii, and
+constructs nonempty values from an original a.e. local bound using native
+positivity of open sets and compact directed intersections. Finite dimension is
+needed only for target compactness; the basic calculus and closed-ball bound
+retain arbitrary real normed targets.
+
+An original a.e. linear-growth bound gives the same pointwise coefficient for the
+essential convexification. The existing compact-tube criterion then proves native
+upper hemicontinuity. The already proved raw Marchaud engine constructs the
+actual global forward curve, native absolute continuity, local Lipschitz bounds,
+and its exponential norm envelope. Field measurability is not needed for this
+essential-convexification construction. Original field bounds precede all curve
+selection; no hull regularity, supplied solution or trapping region is an input.
+
+The [guide](FILIPPOV.md) describes the autonomous finite-dimensional scope.
+Regressions identify selected paths after null modifications and at an inward
+jump, distinguish spatial a.e. equality from an ODE a.e. in time along a sliding
+curve, and guard positive-open measure by the empty zero-measure hull.
+Dependency and toolchain pins are unchanged.

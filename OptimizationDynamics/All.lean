@@ -274,6 +274,9 @@ public import OptimizationDynamics.ForMathlib.Analysis.ODE.DifferentialInclusion
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.DifferentialInclusion.LinearGrowth
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.DifferentialInclusion.Marchaud
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.Evolution
+public import OptimizationDynamics.ForMathlib.Analysis.ODE.Filippov.Basic
+public import OptimizationDynamics.ForMathlib.Analysis.ODE.Filippov.Compact
+public import OptimizationDynamics.ForMathlib.Analysis.ODE.Filippov.Existence
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.Flow
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.GlobalLipschitz
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.Piecewise

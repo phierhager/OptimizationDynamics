@@ -26805,6 +26805,156 @@
       ]
     },
     {
+      "id": "ODR-1d459cba709a58d0bdf3fa7c00337941",
+      "introduced": {
+        "commit": "d298c00f26191fbee63ea2703f71e37d927eb94b",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/MeasureFieldVI.lean",
+        "declaration_token": "exists_kernel_solution",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.MeasureVI.exists_kernel_solution",
+      "bindings": [
+        "OptimizationDynamics.MeasureVI.exists_kernel_solution"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Constructed original continuous-kernel native probability VI",
+          "statement": "**Constructed original continuous-kernel probability VI.** Original continuous state\npotential and interaction kernel on a nonempty compact metric Borel state space construct a\nnative VI solution against every native probability. Weak-to-uniform field continuity and\nall integrability are derived; no kernel symmetry, monotonicity, potential representation\nor optimizer is supplied. ",
+          "assumptions": [
+            "Parameter X: Type u_1",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.1360261921._hygCtx._hyg.3: MetricSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.1360261921._hygCtx._hyg.6: CompactSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.1360261921._hygCtx._hyg.9: MeasurableSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.1360261921._hygCtx._hyg.12: BorelSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.1360261921._hygCtx._hyg.15: Nonempty X",
+            "Parameter V: C(X, ℝ)",
+            "Parameter k: C(X × X, ℝ)"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes classical compact native-measure variational inequality existence and strict measure-monotonicity uniqueness. Original native continuous-test integrals derive a compact convex image and continuous law recovery; the existing topological Ky Fan VI theorem constructs an original native solution. Native Dirac comparisons give frozen-field optimality and strict pairings give full-law uniqueness. No new mathematical statement, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.MeasureVI.exists_kernel_solution; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/d298c00f26191fbee63ea2703f71e37d927eb94b/OptimizationDynamics/Game/Transport/MeasureFieldVI.lean#L265"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or inferred authorship is asserted. The state space is compact metric Borel and existence assumes it is nonempty. Continuity is from the native weak probability topology to the uniform continuous-cost topology; original continuous-kernel data derive it. The state space need not be finite and every original native probability is a competitor. Strict native measure monotonicity is an additional structural uniqueness condition; basic existence does not require it, symmetry or a potential. VI optimality concerns the frozen state field and is not a global energy minimum for an arbitrary field. Noncompact coercive/moment settings, further feasible measure constraints, weaker regularity and algorithms remain. The complete formal type is authoritative; no PDE, propagation-of-chaos or dynamic mean-field-game conclusion is inferred.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of exact quantified Lean statements, the actual native probability VI and continuous-kernel definitions, all-test coordinate embedding and native inverse, native compactness and parametric integral dependencies, topological Ky Fan and strict-pairing proofs, and independently computed interval and finite-state laws and counterexamples; no external novelty survey.",
+            "potential_contribution": "Reusable machine-checked native measure-space VI construction for arbitrary weak-to-uniform continuous original fields, derived original continuous interaction-kernel regularity, original full-law strict-monotonicity uniqueness, precise pointwise/ae/attained-state optimality and independent nonsymmetric, nonmonotone, discontinuous-field and unique-law calculations."
+          },
+          "version": 1,
+          "formal_statement": "∀ {X : Type u_1} [inst : MetricSpace.{u_1} X]\n  [inst_1 :\n    @CompactSpace.{u_1} X\n      (@UniformSpace.toTopologicalSpace.{u_1} X\n        (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))]\n  [inst_2 : MeasurableSpace.{u_1} X]\n  [inst_3 :\n    @BorelSpace.{u_1} X\n      (@UniformSpace.toTopologicalSpace.{u_1} X\n        (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n      inst_2]\n  [Nonempty.{u_1 + 1} X]\n  (V :\n    @ContinuousMap.{u_1, 0} X Real\n      (@UniformSpace.toTopologicalSpace.{u_1} X\n        (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n  (k :\n    @ContinuousMap.{u_1, 0} (Prod.{u_1, u_1} X X) Real\n      (@instTopologicalSpaceProd.{u_1, u_1} X X\n        (@UniformSpace.toTopologicalSpace.{u_1} X\n          (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n        (@UniformSpace.toTopologicalSpace.{u_1} X\n          (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst))))\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))),\n  ∃ μ,\n    @OptimizationDynamics.MeasureVI.IsFieldSolution.{u_1} X inst inst_2\n      (@OptimizationDynamics.MeasureVI.kernelField.{u_1} X inst inst_1 inst_2 inst_3 V k) μ",
+          "statement_fingerprint": "07b549652fb77fb049ccf211903a5757815ca1ff670ca1c408b4f199ebbd81b0",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "d298c00f26191fbee63ea2703f71e37d927eb94b",
+            "path": "OptimizationDynamics/Game/Transport/MeasureFieldVI.lean",
+            "line": 265,
+            "end_line": 273,
+            "source_sha256": "b5da21cb8492a41a2aa902b96c3d2e57a5fb186d35739bd11a978e7e37c52c4b",
+            "declaration": "OptimizationDynamics.MeasureVI.exists_kernel_solution",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "56f8513d7e5c7fafb9db6342101390b8fb064cd4f4f0086dfb30977d1c1b9046",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.MeasureVI.IsFieldSolution",
+              "fingerprint": "77271806059bf25722800bf9175cfdaa072f3360661bf9b0d86f4d0e1b781ad2"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.kernelField",
+              "fingerprint": "5a633c4241dcce8fa2f5f27ae875e621704f13fb3be49159b7ec29c5eeb69af6"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.kernelField._proof_1",
+              "fingerprint": "d920f21d355d64f00ce30e5ec22b4a0b3a17430ba878c07e9b0276115dd86ab6"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-1d6c5a39ab505c2e962d43a1b53044d2",
       "introduced": {
         "commit": "25aa698897049fbbfd70d77a3104a55d11d793d7",
@@ -33210,6 +33360,147 @@
             {
               "decl": "OptimizationDynamics.stochasticMirrorDescentOn._proof_1",
               "fingerprint": "6aead66bec84f5d3192c3df92991025dc1b1a9a2c9e418ca0ead2d8daa91ac6d"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-25e62f84f5c05d1c893988f6bfa6c7e9",
+      "introduced": {
+        "commit": "d298c00f26191fbee63ea2703f71e37d927eb94b",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/MeasureFieldVI.lean",
+        "declaration_token": "isFieldSolution_iff_pointwise",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.MeasureVI.isFieldSolution_iff_pointwise",
+      "bindings": [
+        "OptimizationDynamics.MeasureVI.isFieldSolution_iff_pointwise"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "isFieldSolution iff pointwise",
+          "statement": "The original native field VI is equivalent to a pointwise global lower bound by the\ncandidate expected cost. Native Dirac competitors derive necessity. ",
+          "assumptions": [
+            "Parameter X: Type u_1",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.2816431821._hygCtx._hyg.3: MetricSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.2816431821._hygCtx._hyg.6: CompactSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.2816431821._hygCtx._hyg.9: MeasurableSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.2816431821._hygCtx._hyg.12: BorelSpace X",
+            "Parameter F: MeasureTheory.ProbabilityMeasure X → C(X, ℝ)",
+            "Parameter μ: MeasureTheory.ProbabilityMeasure X"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes classical compact native-measure variational inequality existence and strict measure-monotonicity uniqueness. Original native continuous-test integrals derive a compact convex image and continuous law recovery; the existing topological Ky Fan VI theorem constructs an original native solution. Native Dirac comparisons give frozen-field optimality and strict pairings give full-law uniqueness. No new mathematical statement, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.MeasureVI.isFieldSolution_iff_pointwise; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/d298c00f26191fbee63ea2703f71e37d927eb94b/OptimizationDynamics/Game/Transport/MeasureFieldVI.lean#L180"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or inferred authorship is asserted. The state space is compact metric Borel and existence assumes it is nonempty. Continuity is from the native weak probability topology to the uniform continuous-cost topology; original continuous-kernel data derive it. The state space need not be finite and every original native probability is a competitor. Strict native measure monotonicity is an additional structural uniqueness condition; basic existence does not require it, symmetry or a potential. VI optimality concerns the frozen state field and is not a global energy minimum for an arbitrary field. Noncompact coercive/moment settings, further feasible measure constraints, weaker regularity and algorithms remain. The complete formal type is authoritative; no PDE, propagation-of-chaos or dynamic mean-field-game conclusion is inferred.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of exact quantified Lean statements, the actual native probability VI and continuous-kernel definitions, all-test coordinate embedding and native inverse, native compactness and parametric integral dependencies, topological Ky Fan and strict-pairing proofs, and independently computed interval and finite-state laws and counterexamples; no external novelty survey.",
+            "potential_contribution": "Reusable machine-checked native measure-space VI construction for arbitrary weak-to-uniform continuous original fields, derived original continuous interaction-kernel regularity, original full-law strict-monotonicity uniqueness, precise pointwise/ae/attained-state optimality and independent nonsymmetric, nonmonotone, discontinuous-field and unique-law calculations."
+          },
+          "version": 1,
+          "formal_statement": "∀ {X : Type u_1} [inst : MetricSpace.{u_1} X]\n  [@CompactSpace.{u_1} X\n      (@UniformSpace.toTopologicalSpace.{u_1} X\n        (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))]\n  [inst_2 : MeasurableSpace.{u_1} X]\n  [@BorelSpace.{u_1} X\n      (@UniformSpace.toTopologicalSpace.{u_1} X\n        (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n      inst_2]\n  (F :\n    @MeasureTheory.ProbabilityMeasure.{u_1} X inst_2 →\n      @ContinuousMap.{u_1, 0} X Real\n        (@UniformSpace.toTopologicalSpace.{u_1} X\n          (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n  (μ : @MeasureTheory.ProbabilityMeasure.{u_1} X inst_2),\n  Iff (@OptimizationDynamics.MeasureVI.IsFieldSolution.{u_1} X inst inst_2 F μ)\n    (∀ (x : X),\n      @LE.le.{0} Real Real.instLE\n        (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n          (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n          (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 μ) fun y =>\n          @DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n            (@ContinuousMap.{u_1, 0} X Real\n              (@UniformSpace.toTopologicalSpace.{u_1} X\n                (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            X (fun x => Real)\n            (@ContinuousMap.instFunLike.{u_1, 0} X Real\n              (@UniformSpace.toTopologicalSpace.{u_1} X\n                (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            (F μ) y)\n        (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n          (@ContinuousMap.{u_1, 0} X Real\n            (@UniformSpace.toTopologicalSpace.{u_1} X\n              (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n          X (fun x => Real)\n          (@ContinuousMap.instFunLike.{u_1, 0} X Real\n            (@UniformSpace.toTopologicalSpace.{u_1} X\n              (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n          (F μ) x))",
+          "statement_fingerprint": "b321969e4de8aa900be6dbda065dfae10c42f60562b17688cec7e53d6862e876",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "d298c00f26191fbee63ea2703f71e37d927eb94b",
+            "path": "OptimizationDynamics/Game/Transport/MeasureFieldVI.lean",
+            "line": 180,
+            "end_line": 195,
+            "source_sha256": "b5da21cb8492a41a2aa902b96c3d2e57a5fb186d35739bd11a978e7e37c52c4b",
+            "declaration": "OptimizationDynamics.MeasureVI.isFieldSolution_iff_pointwise",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "49632c33d3353aef00e6316b263af7d94650ec35462eb95e2695307b7a969546",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.MeasureVI.IsFieldSolution",
+              "fingerprint": "77271806059bf25722800bf9175cfdaa072f3360661bf9b0d86f4d0e1b781ad2"
             }
           ],
           "dependency_pins": [
@@ -58542,6 +58833,149 @@
             {
               "decl": "OptimizationDynamics.SetValuedOperator.resolvent",
               "fingerprint": "2f4f9ddd91ba5e6159bd24042e3a1f723aeaf198143ecb6a3758f56ffbd89d23"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-43688f1655865ee19f4543974b824ba7",
+      "introduced": {
+        "commit": "d298c00f26191fbee63ea2703f71e37d927eb94b",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/MeasureFieldVI.lean",
+        "declaration_token": "existsUnique_field_solution",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.MeasureVI.existsUnique_field_solution",
+      "bindings": [
+        "OptimizationDynamics.MeasureVI.existsUnique_field_solution"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Unique native probability VI under strict measure monotonicity",
+          "statement": "**Unique native probability VI under strict measure monotonicity.** Original field\ncontinuity constructs a solution; strict monotonicity of its actual native pairing proves\nfull-law uniqueness. ",
+          "assumptions": [
+            "Parameter X: Type u_1",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.3266147004._hygCtx._hyg.3: MetricSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.3266147004._hygCtx._hyg.6: CompactSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.3266147004._hygCtx._hyg.9: MeasurableSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.3266147004._hygCtx._hyg.12: BorelSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.3266147004._hygCtx._hyg.15: Nonempty X",
+            "Parameter F: MeasureTheory.ProbabilityMeasure X → C(X, ℝ)",
+            "Hypothesis hF: Continuous F",
+            "Hypothesis hstrict: ∀ (μ ν : MeasureTheory.ProbabilityMeasure X),\n  μ ≠ ν → ∫ (x : X), (F μ) x - (F ν) x ∂↑ν < ∫ (x : X), (F μ) x - (F ν) x ∂↑μ"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes classical compact native-measure variational inequality existence and strict measure-monotonicity uniqueness. Original native continuous-test integrals derive a compact convex image and continuous law recovery; the existing topological Ky Fan VI theorem constructs an original native solution. Native Dirac comparisons give frozen-field optimality and strict pairings give full-law uniqueness. No new mathematical statement, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.MeasureVI.existsUnique_field_solution; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/d298c00f26191fbee63ea2703f71e37d927eb94b/OptimizationDynamics/Game/Transport/MeasureFieldVI.lean#L252"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or inferred authorship is asserted. The state space is compact metric Borel and existence assumes it is nonempty. Continuity is from the native weak probability topology to the uniform continuous-cost topology; original continuous-kernel data derive it. The state space need not be finite and every original native probability is a competitor. Strict native measure monotonicity is an additional structural uniqueness condition; basic existence does not require it, symmetry or a potential. VI optimality concerns the frozen state field and is not a global energy minimum for an arbitrary field. Noncompact coercive/moment settings, further feasible measure constraints, weaker regularity and algorithms remain. The complete formal type is authoritative; no PDE, propagation-of-chaos or dynamic mean-field-game conclusion is inferred.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of exact quantified Lean statements, the actual native probability VI and continuous-kernel definitions, all-test coordinate embedding and native inverse, native compactness and parametric integral dependencies, topological Ky Fan and strict-pairing proofs, and independently computed interval and finite-state laws and counterexamples; no external novelty survey.",
+            "potential_contribution": "Reusable machine-checked native measure-space VI construction for arbitrary weak-to-uniform continuous original fields, derived original continuous interaction-kernel regularity, original full-law strict-monotonicity uniqueness, precise pointwise/ae/attained-state optimality and independent nonsymmetric, nonmonotone, discontinuous-field and unique-law calculations."
+          },
+          "version": 1,
+          "formal_statement": "∀ {X : Type u_1} [inst : MetricSpace.{u_1} X]\n  [@CompactSpace.{u_1} X\n      (@UniformSpace.toTopologicalSpace.{u_1} X\n        (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))]\n  [inst_2 : MeasurableSpace.{u_1} X]\n  [inst_3 :\n    @BorelSpace.{u_1} X\n      (@UniformSpace.toTopologicalSpace.{u_1} X\n        (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n      inst_2]\n  [Nonempty.{u_1 + 1} X]\n  (F :\n    @MeasureTheory.ProbabilityMeasure.{u_1} X inst_2 →\n      @ContinuousMap.{u_1, 0} X Real\n        (@UniformSpace.toTopologicalSpace.{u_1} X\n          (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n        (@UniformSpace.toTopologicalSpace.{0} Real\n          (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))),\n  @Continuous.{u_1, u_1} (@MeasureTheory.ProbabilityMeasure.{u_1} X inst_2)\n      (@ContinuousMap.{u_1, 0} X Real\n        (@UniformSpace.toTopologicalSpace.{u_1} X\n          (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n      (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{u_1} X inst_2\n        (@UniformSpace.toTopologicalSpace.{u_1} X\n          (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n        ⋯)\n      (@ContinuousMap.compactOpen.{u_1, 0} X Real\n        (@UniformSpace.toTopologicalSpace.{u_1} X\n          (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n      F →\n    (∀ (μ ν : @MeasureTheory.ProbabilityMeasure.{u_1} X inst_2),\n        @Ne.{u_1 + 1} (@MeasureTheory.ProbabilityMeasure.{u_1} X inst_2) μ ν →\n          @LT.lt.{0} Real Real.instLT\n            (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n              (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n              (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 ν) fun x =>\n              @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n                  (@ContinuousMap.{u_1, 0} X Real\n                    (@UniformSpace.toTopologicalSpace.{u_1} X\n                      (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n                    (@UniformSpace.toTopologicalSpace.{0} Real\n                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                  X (fun x => Real)\n                  (@ContinuousMap.instFunLike.{u_1, 0} X Real\n                    (@UniformSpace.toTopologicalSpace.{u_1} X\n                      (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n                    (@UniformSpace.toTopologicalSpace.{0} Real\n                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                  (F μ) x)\n                (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n                  (@ContinuousMap.{u_1, 0} X Real\n                    (@UniformSpace.toTopologicalSpace.{u_1} X\n                      (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n                    (@UniformSpace.toTopologicalSpace.{0} Real\n                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                  X (fun x => Real)\n                  (@ContinuousMap.instFunLike.{u_1, 0} X Real\n                    (@UniformSpace.toTopologicalSpace.{u_1} X\n                      (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n                    (@UniformSpace.toTopologicalSpace.{0} Real\n                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                  (F ν) x))\n            (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n              (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n              (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 μ) fun x =>\n              @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n                  (@ContinuousMap.{u_1, 0} X Real\n                    (@UniformSpace.toTopologicalSpace.{u_1} X\n                      (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n                    (@UniformSpace.toTopologicalSpace.{0} Real\n                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                  X (fun x => Real)\n                  (@ContinuousMap.instFunLike.{u_1, 0} X Real\n                    (@UniformSpace.toTopologicalSpace.{u_1} X\n                      (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n                    (@UniformSpace.toTopologicalSpace.{0} Real\n                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                  (F μ) x)\n                (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n                  (@ContinuousMap.{u_1, 0} X Real\n                    (@UniformSpace.toTopologicalSpace.{u_1} X\n                      (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n                    (@UniformSpace.toTopologicalSpace.{0} Real\n                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                  X (fun x => Real)\n                  (@ContinuousMap.instFunLike.{u_1, 0} X Real\n                    (@UniformSpace.toTopologicalSpace.{u_1} X\n                      (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n                    (@UniformSpace.toTopologicalSpace.{0} Real\n                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                  (F ν) x))) →\n      @ExistsUnique.{u_1 + 1} (@MeasureTheory.ProbabilityMeasure.{u_1} X inst_2) fun μ =>\n        @OptimizationDynamics.MeasureVI.IsFieldSolution.{u_1} X inst inst_2 F μ",
+          "statement_fingerprint": "f976753389fac6911001f4047763dbfd91c56f1b5b274aea1b3c2dec04ecdd4e",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "d298c00f26191fbee63ea2703f71e37d927eb94b",
+            "path": "OptimizationDynamics/Game/Transport/MeasureFieldVI.lean",
+            "line": 252,
+            "end_line": 263,
+            "source_sha256": "b5da21cb8492a41a2aa902b96c3d2e57a5fb186d35739bd11a978e7e37c52c4b",
+            "declaration": "OptimizationDynamics.MeasureVI.existsUnique_field_solution",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "323a4adf28d87839390dc2bca21be5f3cada40b9e1990de78e60980aa80085fa",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.MeasureVI.IsFieldSolution",
+              "fingerprint": "77271806059bf25722800bf9175cfdaa072f3360661bf9b0d86f4d0e1b781ad2"
             }
           ],
           "dependency_pins": [
@@ -88396,6 +88830,151 @@
           "semantic_algorithm": "lean-semantic-v1",
           "semantic_fingerprint": "6471e3c83e6c2b822a97f86cc4959d9ef174ccfd47cacca3391803388d4e8d55",
           "semantic_dependencies": [],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-67a486cc915856af9e3114ce49e462c1",
+      "introduced": {
+        "commit": "d298c00f26191fbee63ea2703f71e37d927eb94b",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/MeasureFieldVI.lean",
+        "declaration_token": "field_solution_unique",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.MeasureVI.field_solution_unique",
+      "bindings": [
+        "OptimizationDynamics.MeasureVI.field_solution_unique"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "field solution unique",
+          "statement": "Strict monotonicity of the actual native measure pairing gives equality of the full\noriginal probability laws of any two VI solutions. No finite-feature representation is\nrequired. ",
+          "assumptions": [
+            "Parameter X: Type u_1",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.3845217878._hygCtx._hyg.3: MetricSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.3845217878._hygCtx._hyg.6: CompactSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.3845217878._hygCtx._hyg.9: MeasurableSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.3845217878._hygCtx._hyg.12: BorelSpace X",
+            "Parameter F: MeasureTheory.ProbabilityMeasure X → C(X, ℝ)",
+            "Hypothesis hstrict: ∀ (μ ν : MeasureTheory.ProbabilityMeasure X),\n  μ ≠ ν → ∫ (x : X), (F μ) x - (F ν) x ∂↑ν < ∫ (x : X), (F μ) x - (F ν) x ∂↑μ",
+            "Parameter μ: MeasureTheory.ProbabilityMeasure X",
+            "Parameter ν: MeasureTheory.ProbabilityMeasure X",
+            "Hypothesis hμ: OptimizationDynamics.MeasureVI.IsFieldSolution F μ",
+            "Hypothesis hν: OptimizationDynamics.MeasureVI.IsFieldSolution F ν"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes classical compact native-measure variational inequality existence and strict measure-monotonicity uniqueness. Original native continuous-test integrals derive a compact convex image and continuous law recovery; the existing topological Ky Fan VI theorem constructs an original native solution. Native Dirac comparisons give frozen-field optimality and strict pairings give full-law uniqueness. No new mathematical statement, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.MeasureVI.field_solution_unique; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/d298c00f26191fbee63ea2703f71e37d927eb94b/OptimizationDynamics/Game/Transport/MeasureFieldVI.lean#L213"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or inferred authorship is asserted. The state space is compact metric Borel and existence assumes it is nonempty. Continuity is from the native weak probability topology to the uniform continuous-cost topology; original continuous-kernel data derive it. The state space need not be finite and every original native probability is a competitor. Strict native measure monotonicity is an additional structural uniqueness condition; basic existence does not require it, symmetry or a potential. VI optimality concerns the frozen state field and is not a global energy minimum for an arbitrary field. Noncompact coercive/moment settings, further feasible measure constraints, weaker regularity and algorithms remain. The complete formal type is authoritative; no PDE, propagation-of-chaos or dynamic mean-field-game conclusion is inferred.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of exact quantified Lean statements, the actual native probability VI and continuous-kernel definitions, all-test coordinate embedding and native inverse, native compactness and parametric integral dependencies, topological Ky Fan and strict-pairing proofs, and independently computed interval and finite-state laws and counterexamples; no external novelty survey.",
+            "potential_contribution": "Reusable machine-checked native measure-space VI construction for arbitrary weak-to-uniform continuous original fields, derived original continuous interaction-kernel regularity, original full-law strict-monotonicity uniqueness, precise pointwise/ae/attained-state optimality and independent nonsymmetric, nonmonotone, discontinuous-field and unique-law calculations."
+          },
+          "version": 1,
+          "formal_statement": "∀ {X : Type u_1} [inst : MetricSpace.{u_1} X]\n  [@CompactSpace.{u_1} X\n      (@UniformSpace.toTopologicalSpace.{u_1} X\n        (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))]\n  [inst_2 : MeasurableSpace.{u_1} X]\n  [@BorelSpace.{u_1} X\n      (@UniformSpace.toTopologicalSpace.{u_1} X\n        (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n      inst_2]\n  (F :\n    @MeasureTheory.ProbabilityMeasure.{u_1} X inst_2 →\n      @ContinuousMap.{u_1, 0} X Real\n        (@UniformSpace.toTopologicalSpace.{u_1} X\n          (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n        (@UniformSpace.toTopologicalSpace.{0} Real\n          (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))),\n  (∀ (μ ν : @MeasureTheory.ProbabilityMeasure.{u_1} X inst_2),\n      @Ne.{u_1 + 1} (@MeasureTheory.ProbabilityMeasure.{u_1} X inst_2) μ ν →\n        @LT.lt.{0} Real Real.instLT\n          (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n            (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n            (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 ν) fun x =>\n            @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n              (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n                (@ContinuousMap.{u_1, 0} X Real\n                  (@UniformSpace.toTopologicalSpace.{u_1} X\n                    (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                X (fun x => Real)\n                (@ContinuousMap.instFunLike.{u_1, 0} X Real\n                  (@UniformSpace.toTopologicalSpace.{u_1} X\n                    (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                (F μ) x)\n              (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n                (@ContinuousMap.{u_1, 0} X Real\n                  (@UniformSpace.toTopologicalSpace.{u_1} X\n                    (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                X (fun x => Real)\n                (@ContinuousMap.instFunLike.{u_1, 0} X Real\n                  (@UniformSpace.toTopologicalSpace.{u_1} X\n                    (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                (F ν) x))\n          (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n            (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n            (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 μ) fun x =>\n            @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n              (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n                (@ContinuousMap.{u_1, 0} X Real\n                  (@UniformSpace.toTopologicalSpace.{u_1} X\n                    (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                X (fun x => Real)\n                (@ContinuousMap.instFunLike.{u_1, 0} X Real\n                  (@UniformSpace.toTopologicalSpace.{u_1} X\n                    (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                (F μ) x)\n              (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n                (@ContinuousMap.{u_1, 0} X Real\n                  (@UniformSpace.toTopologicalSpace.{u_1} X\n                    (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                X (fun x => Real)\n                (@ContinuousMap.instFunLike.{u_1, 0} X Real\n                  (@UniformSpace.toTopologicalSpace.{u_1} X\n                    (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                (F ν) x))) →\n    ∀ {μ ν : @MeasureTheory.ProbabilityMeasure.{u_1} X inst_2},\n      @OptimizationDynamics.MeasureVI.IsFieldSolution.{u_1} X inst inst_2 F μ →\n        @OptimizationDynamics.MeasureVI.IsFieldSolution.{u_1} X inst inst_2 F ν →\n          @Eq.{u_1 + 1} (@MeasureTheory.ProbabilityMeasure.{u_1} X inst_2) μ ν",
+          "statement_fingerprint": "bcc5d8c3f2a1424895fcd96a767bc959405467e184e7ec33a1526ac8ce9c73e0",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "d298c00f26191fbee63ea2703f71e37d927eb94b",
+            "path": "OptimizationDynamics/Game/Transport/MeasureFieldVI.lean",
+            "line": 213,
+            "end_line": 229,
+            "source_sha256": "b5da21cb8492a41a2aa902b96c3d2e57a5fb186d35739bd11a978e7e37c52c4b",
+            "declaration": "OptimizationDynamics.MeasureVI.field_solution_unique",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "eb66adc0cc9a5399ece724af5cfebc9c758bf992d8768d6a54d537733f5cb5f6",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.MeasureVI.IsFieldSolution",
+              "fingerprint": "77271806059bf25722800bf9175cfdaa072f3360661bf9b0d86f4d0e1b781ad2"
+            }
+          ],
           "dependency_pins": [
             {
               "package": "Cli",
@@ -150477,6 +151056,148 @@
       ]
     },
     {
+      "id": "ODR-ae2506453a14585fa7a8501426189ed0",
+      "introduced": {
+        "commit": "d298c00f26191fbee63ea2703f71e37d927eb94b",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/MeasureFieldVI.lean",
+        "declaration_token": "field_solution_ae_eq",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.MeasureVI.field_solution_ae_eq",
+      "bindings": [
+        "OptimizationDynamics.MeasureVI.field_solution_ae_eq"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "field solution ae eq",
+          "statement": "An original native field VI solution attains its minimum state-cost level almost everywhere\nunder its own law. Integrability and the zero integral are derived. ",
+          "assumptions": [
+            "Parameter X: Type u_1",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.4001635161._hygCtx._hyg.3: MetricSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.4001635161._hygCtx._hyg.6: CompactSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.4001635161._hygCtx._hyg.9: MeasurableSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.4001635161._hygCtx._hyg.12: BorelSpace X",
+            "Parameter F: MeasureTheory.ProbabilityMeasure X → C(X, ℝ)",
+            "Parameter μ: MeasureTheory.ProbabilityMeasure X",
+            "Hypothesis h: OptimizationDynamics.MeasureVI.IsFieldSolution F μ"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes classical compact native-measure variational inequality existence and strict measure-monotonicity uniqueness. Original native continuous-test integrals derive a compact convex image and continuous law recovery; the existing topological Ky Fan VI theorem constructs an original native solution. Native Dirac comparisons give frozen-field optimality and strict pairings give full-law uniqueness. No new mathematical statement, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.MeasureVI.field_solution_ae_eq; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/d298c00f26191fbee63ea2703f71e37d927eb94b/OptimizationDynamics/Game/Transport/MeasureFieldVI.lean#L197"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or inferred authorship is asserted. The state space is compact metric Borel and existence assumes it is nonempty. Continuity is from the native weak probability topology to the uniform continuous-cost topology; original continuous-kernel data derive it. The state space need not be finite and every original native probability is a competitor. Strict native measure monotonicity is an additional structural uniqueness condition; basic existence does not require it, symmetry or a potential. VI optimality concerns the frozen state field and is not a global energy minimum for an arbitrary field. Noncompact coercive/moment settings, further feasible measure constraints, weaker regularity and algorithms remain. The complete formal type is authoritative; no PDE, propagation-of-chaos or dynamic mean-field-game conclusion is inferred.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of exact quantified Lean statements, the actual native probability VI and continuous-kernel definitions, all-test coordinate embedding and native inverse, native compactness and parametric integral dependencies, topological Ky Fan and strict-pairing proofs, and independently computed interval and finite-state laws and counterexamples; no external novelty survey.",
+            "potential_contribution": "Reusable machine-checked native measure-space VI construction for arbitrary weak-to-uniform continuous original fields, derived original continuous interaction-kernel regularity, original full-law strict-monotonicity uniqueness, precise pointwise/ae/attained-state optimality and independent nonsymmetric, nonmonotone, discontinuous-field and unique-law calculations."
+          },
+          "version": 1,
+          "formal_statement": "∀ {X : Type u_1} [inst : MetricSpace.{u_1} X]\n  [@CompactSpace.{u_1} X\n      (@UniformSpace.toTopologicalSpace.{u_1} X\n        (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))]\n  [inst_2 : MeasurableSpace.{u_1} X]\n  [@BorelSpace.{u_1} X\n      (@UniformSpace.toTopologicalSpace.{u_1} X\n        (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n      inst_2]\n  (F :\n    @MeasureTheory.ProbabilityMeasure.{u_1} X inst_2 →\n      @ContinuousMap.{u_1, 0} X Real\n        (@UniformSpace.toTopologicalSpace.{u_1} X\n          (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n  (μ : @MeasureTheory.ProbabilityMeasure.{u_1} X inst_2),\n  @OptimizationDynamics.MeasureVI.IsFieldSolution.{u_1} X inst inst_2 F μ →\n    @Filter.Eventually.{u_1} X\n      (fun x =>\n        @Eq.{1} Real\n          (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n            (@ContinuousMap.{u_1, 0} X Real\n              (@UniformSpace.toTopologicalSpace.{u_1} X\n                (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            X (fun x => Real)\n            (@ContinuousMap.instFunLike.{u_1, 0} X Real\n              (@UniformSpace.toTopologicalSpace.{u_1} X\n                (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            (F μ) x)\n          (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n            (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n            (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 μ) fun y =>\n            @DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n              (@ContinuousMap.{u_1, 0} X Real\n                (@UniformSpace.toTopologicalSpace.{u_1} X\n                  (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              X (fun x => Real)\n              (@ContinuousMap.instFunLike.{u_1, 0} X Real\n                (@UniformSpace.toTopologicalSpace.{u_1} X\n                  (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              (F μ) y))\n      (@MeasureTheory.ae.{u_1, u_1} X (@MeasureTheory.Measure.{u_1} X inst_2)\n        (@MeasureTheory.Measure.instFunLike.{u_1} X inst_2) ⋯\n        (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 μ))",
+          "statement_fingerprint": "f7e9f5db17c52b69d0fcbc66110f5c51ec4f5b582e1e8f35879420c6cb9807bc",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "d298c00f26191fbee63ea2703f71e37d927eb94b",
+            "path": "OptimizationDynamics/Game/Transport/MeasureFieldVI.lean",
+            "line": 197,
+            "end_line": 211,
+            "source_sha256": "b5da21cb8492a41a2aa902b96c3d2e57a5fb186d35739bd11a978e7e37c52c4b",
+            "declaration": "OptimizationDynamics.MeasureVI.field_solution_ae_eq",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "43c4d0ca612e417b480f157b017a69f00fdc789341f7f1fcd0788a88f17c17f6",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.MeasureVI.IsFieldSolution",
+              "fingerprint": "77271806059bf25722800bf9175cfdaa072f3360661bf9b0d86f4d0e1b781ad2"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-ae4d6f63f2ab5c2a9ce3cc0413d75794",
       "introduced": {
         "commit": "8abf1c6673f2b891fe23524e07f99954ad4307d5",
@@ -173896,6 +174617,148 @@
       ]
     },
     {
+      "id": "ODR-c8eedb142b88588d8f94798e39674136",
+      "introduced": {
+        "commit": "d298c00f26191fbee63ea2703f71e37d927eb94b",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/MeasureFieldVI.lean",
+        "declaration_token": "exists_field_solution",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.MeasureVI.exists_field_solution",
+      "bindings": [
+        "OptimizationDynamics.MeasureVI.exists_field_solution"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Constructed general native compact probability variational inequality",
+          "statement": "**Constructed general native probability VI.** Every original weak-to-uniform continuous\nstate-cost field on a nonempty compact metric Borel state space has an actual native\nprobability VI solution against every original native competitor. No potential, finite-\nfeature representation, monotonicity, minimizer or VI certificate is supplied. ",
+          "assumptions": [
+            "Parameter X: Type u_1",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.3440157614._hygCtx._hyg.3: MetricSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.3440157614._hygCtx._hyg.6: CompactSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.3440157614._hygCtx._hyg.9: MeasurableSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.3440157614._hygCtx._hyg.12: BorelSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.3440157614._hygCtx._hyg.15: Nonempty X",
+            "Parameter F: MeasureTheory.ProbabilityMeasure X → C(X, ℝ)",
+            "Hypothesis hF: Continuous F"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes classical compact native-measure variational inequality existence and strict measure-monotonicity uniqueness. Original native continuous-test integrals derive a compact convex image and continuous law recovery; the existing topological Ky Fan VI theorem constructs an original native solution. Native Dirac comparisons give frozen-field optimality and strict pairings give full-law uniqueness. No new mathematical statement, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.MeasureVI.exists_field_solution; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/d298c00f26191fbee63ea2703f71e37d927eb94b/OptimizationDynamics/Game/Transport/MeasureFieldVI.lean#L243"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or inferred authorship is asserted. The state space is compact metric Borel and existence assumes it is nonempty. Continuity is from the native weak probability topology to the uniform continuous-cost topology; original continuous-kernel data derive it. The state space need not be finite and every original native probability is a competitor. Strict native measure monotonicity is an additional structural uniqueness condition; basic existence does not require it, symmetry or a potential. VI optimality concerns the frozen state field and is not a global energy minimum for an arbitrary field. Noncompact coercive/moment settings, further feasible measure constraints, weaker regularity and algorithms remain. The complete formal type is authoritative; no PDE, propagation-of-chaos or dynamic mean-field-game conclusion is inferred.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of exact quantified Lean statements, the actual native probability VI and continuous-kernel definitions, all-test coordinate embedding and native inverse, native compactness and parametric integral dependencies, topological Ky Fan and strict-pairing proofs, and independently computed interval and finite-state laws and counterexamples; no external novelty survey.",
+            "potential_contribution": "Reusable machine-checked native measure-space VI construction for arbitrary weak-to-uniform continuous original fields, derived original continuous interaction-kernel regularity, original full-law strict-monotonicity uniqueness, precise pointwise/ae/attained-state optimality and independent nonsymmetric, nonmonotone, discontinuous-field and unique-law calculations."
+          },
+          "version": 1,
+          "formal_statement": "∀ {X : Type u_1} [inst : MetricSpace.{u_1} X]\n  [@CompactSpace.{u_1} X\n      (@UniformSpace.toTopologicalSpace.{u_1} X\n        (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))]\n  [inst_2 : MeasurableSpace.{u_1} X]\n  [inst_3 :\n    @BorelSpace.{u_1} X\n      (@UniformSpace.toTopologicalSpace.{u_1} X\n        (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n      inst_2]\n  [Nonempty.{u_1 + 1} X]\n  (F :\n    @MeasureTheory.ProbabilityMeasure.{u_1} X inst_2 →\n      @ContinuousMap.{u_1, 0} X Real\n        (@UniformSpace.toTopologicalSpace.{u_1} X\n          (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n        (@UniformSpace.toTopologicalSpace.{0} Real\n          (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))),\n  @Continuous.{u_1, u_1} (@MeasureTheory.ProbabilityMeasure.{u_1} X inst_2)\n      (@ContinuousMap.{u_1, 0} X Real\n        (@UniformSpace.toTopologicalSpace.{u_1} X\n          (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n      (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{u_1} X inst_2\n        (@UniformSpace.toTopologicalSpace.{u_1} X\n          (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n        ⋯)\n      (@ContinuousMap.compactOpen.{u_1, 0} X Real\n        (@UniformSpace.toTopologicalSpace.{u_1} X\n          (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n      F →\n    ∃ μ, @OptimizationDynamics.MeasureVI.IsFieldSolution.{u_1} X inst inst_2 F μ",
+          "statement_fingerprint": "4a426ffa52a66f5f5801219eb7cdcb27f6090d179267c572250ae5949fa80137",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "d298c00f26191fbee63ea2703f71e37d927eb94b",
+            "path": "OptimizationDynamics/Game/Transport/MeasureFieldVI.lean",
+            "line": 243,
+            "end_line": 250,
+            "source_sha256": "b5da21cb8492a41a2aa902b96c3d2e57a5fb186d35739bd11a978e7e37c52c4b",
+            "declaration": "OptimizationDynamics.MeasureVI.exists_field_solution",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "7ab1fde7d65ec1ec015e1f7a8f2a97c8bac56f1b814ad4e724ba05b6593db07e",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.MeasureVI.IsFieldSolution",
+              "fingerprint": "77271806059bf25722800bf9175cfdaa072f3360661bf9b0d86f4d0e1b781ad2"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-c8f53f9b507e5fe9b29ed131e83d53d4",
       "introduced": {
         "commit": "65cd983e308a26668e6dddd270dd2f1c8d3f1226",
@@ -178924,6 +179787,153 @@
             {
               "decl": "OptimizationDynamics.PDE.Elliptic.Bessel.ellipticOperator._proof_5",
               "fingerprint": "669ca1e0360e0b43883d74a00702aaf9d2ea6068aaea6a4da860578d8db399c2"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-cf75f582156150748cb15867b8dfdb67",
+      "introduced": {
+        "commit": "d298c00f26191fbee63ea2703f71e37d927eb94b",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/MeasureFieldVI.lean",
+        "declaration_token": "kernelField_apply",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.MeasureVI.kernelField_apply",
+      "bindings": [
+        "OptimizationDynamics.MeasureVI.kernelField_apply"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "kernelField apply",
+          "statement": "The constructed field is exactly the original state potential plus the original native\ninteraction integral. ",
+          "assumptions": [
+            "Parameter X: Type u_1",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.814684927._hygCtx._hyg.3: MetricSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.814684927._hygCtx._hyg.6: CompactSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.814684927._hygCtx._hyg.9: MeasurableSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.814684927._hygCtx._hyg.12: BorelSpace X",
+            "Parameter V: C(X, ℝ)",
+            "Parameter k: C(X × X, ℝ)",
+            "Parameter μ: MeasureTheory.ProbabilityMeasure X",
+            "Parameter x: X"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes classical compact native-measure variational inequality existence and strict measure-monotonicity uniqueness. Original native continuous-test integrals derive a compact convex image and continuous law recovery; the existing topological Ky Fan VI theorem constructs an original native solution. Native Dirac comparisons give frozen-field optimality and strict pairings give full-law uniqueness. No new mathematical statement, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.MeasureVI.kernelField_apply; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/d298c00f26191fbee63ea2703f71e37d927eb94b/OptimizationDynamics/Game/Transport/MeasureFieldVI.lean#L169"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or inferred authorship is asserted. The state space is compact metric Borel and existence assumes it is nonempty. Continuity is from the native weak probability topology to the uniform continuous-cost topology; original continuous-kernel data derive it. The state space need not be finite and every original native probability is a competitor. Strict native measure monotonicity is an additional structural uniqueness condition; basic existence does not require it, symmetry or a potential. VI optimality concerns the frozen state field and is not a global energy minimum for an arbitrary field. Noncompact coercive/moment settings, further feasible measure constraints, weaker regularity and algorithms remain. The complete formal type is authoritative; no PDE, propagation-of-chaos or dynamic mean-field-game conclusion is inferred.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of exact quantified Lean statements, the actual native probability VI and continuous-kernel definitions, all-test coordinate embedding and native inverse, native compactness and parametric integral dependencies, topological Ky Fan and strict-pairing proofs, and independently computed interval and finite-state laws and counterexamples; no external novelty survey.",
+            "potential_contribution": "Reusable machine-checked native measure-space VI construction for arbitrary weak-to-uniform continuous original fields, derived original continuous interaction-kernel regularity, original full-law strict-monotonicity uniqueness, precise pointwise/ae/attained-state optimality and independent nonsymmetric, nonmonotone, discontinuous-field and unique-law calculations."
+          },
+          "version": 1,
+          "formal_statement": "∀ {X : Type u_1} [inst : MetricSpace.{u_1} X]\n  [inst_1 :\n    @CompactSpace.{u_1} X\n      (@UniformSpace.toTopologicalSpace.{u_1} X\n        (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))]\n  [inst_2 : MeasurableSpace.{u_1} X]\n  [inst_3 :\n    @BorelSpace.{u_1} X\n      (@UniformSpace.toTopologicalSpace.{u_1} X\n        (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n      inst_2]\n  (V :\n    @ContinuousMap.{u_1, 0} X Real\n      (@UniformSpace.toTopologicalSpace.{u_1} X\n        (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n  (k :\n    @ContinuousMap.{u_1, 0} (Prod.{u_1, u_1} X X) Real\n      (@instTopologicalSpaceProd.{u_1, u_1} X X\n        (@UniformSpace.toTopologicalSpace.{u_1} X\n          (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n        (@UniformSpace.toTopologicalSpace.{u_1} X\n          (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst))))\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n  (μ : @MeasureTheory.ProbabilityMeasure.{u_1} X inst_2) (x : X),\n  @Eq.{1} Real\n    (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n      (@ContinuousMap.{u_1, 0} X Real\n        (@UniformSpace.toTopologicalSpace.{u_1} X\n          (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n      X (fun x => Real)\n      (@ContinuousMap.instFunLike.{u_1, 0} X Real\n        (@UniformSpace.toTopologicalSpace.{u_1} X\n          (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n      (@OptimizationDynamics.MeasureVI.kernelField.{u_1} X inst inst_1 inst_2 inst_3 V k μ) x)\n    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n      (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n        (@ContinuousMap.{u_1, 0} X Real\n          (@UniformSpace.toTopologicalSpace.{u_1} X\n            (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n          (@UniformSpace.toTopologicalSpace.{0} Real\n            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n        X (fun x => Real)\n        (@ContinuousMap.instFunLike.{u_1, 0} X Real\n          (@UniformSpace.toTopologicalSpace.{u_1} X\n            (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n          (@UniformSpace.toTopologicalSpace.{0} Real\n            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n        V x)\n      (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n        (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n        (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 μ) fun y =>\n        @DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n          (@ContinuousMap.{u_1, 0} (Prod.{u_1, u_1} X X) Real\n            (@instTopologicalSpaceProd.{u_1, u_1} X X\n              (@UniformSpace.toTopologicalSpace.{u_1} X\n                (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n              (@UniformSpace.toTopologicalSpace.{u_1} X\n                (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst))))\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n          (Prod.{u_1, u_1} X X) (fun x => Real)\n          (@ContinuousMap.instFunLike.{u_1, 0} (Prod.{u_1, u_1} X X) Real\n            (@instTopologicalSpaceProd.{u_1, u_1} X X\n              (@UniformSpace.toTopologicalSpace.{u_1} X\n                (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n              (@UniformSpace.toTopologicalSpace.{u_1} X\n                (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst))))\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n          k (@Prod.mk.{u_1, u_1} X X x y)))",
+          "statement_fingerprint": "3a63dfc6ec208c46eb8bc56742a16b861e024305ef190176044ecdc3ea0730a3",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "d298c00f26191fbee63ea2703f71e37d927eb94b",
+            "path": "OptimizationDynamics/Game/Transport/MeasureFieldVI.lean",
+            "line": 169,
+            "end_line": 174,
+            "source_sha256": "b5da21cb8492a41a2aa902b96c3d2e57a5fb186d35739bd11a978e7e37c52c4b",
+            "declaration": "OptimizationDynamics.MeasureVI.kernelField_apply",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "026b897d80b89a37a408463e75fcb5e3b30605ee87ada615f3d5c4a22529a709",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.MeasureVI.kernelField",
+              "fingerprint": "5a633c4241dcce8fa2f5f27ae875e621704f13fb3be49159b7ec29c5eeb69af6"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.kernelField._proof_1",
+              "fingerprint": "d920f21d355d64f00ce30e5ec22b4a0b3a17430ba878c07e9b0276115dd86ab6"
             }
           ],
           "dependency_pins": [
@@ -202050,6 +203060,148 @@
       ]
     },
     {
+      "id": "ODR-eb5fbb284af95a08bacda99c4ddad276",
+      "introduced": {
+        "commit": "d298c00f26191fbee63ea2703f71e37d927eb94b",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/MeasureFieldVI.lean",
+        "declaration_token": "field_solution_minimum_level",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.MeasureVI.field_solution_minimum_level",
+      "bindings": [
+        "OptimizationDynamics.MeasureVI.field_solution_minimum_level"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "field solution minimum level",
+          "statement": "The solution expected state cost is attained at an actual original state and is a global\nminimum of the frozen original field. The native probability and proved almost-everywhere\nidentity derive a witness. ",
+          "assumptions": [
+            "Parameter X: Type u_1",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.4288376396._hygCtx._hyg.3: MetricSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.4288376396._hygCtx._hyg.6: CompactSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.4288376396._hygCtx._hyg.9: MeasurableSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.4288376396._hygCtx._hyg.12: BorelSpace X",
+            "Parameter F: MeasureTheory.ProbabilityMeasure X → C(X, ℝ)",
+            "Parameter μ: MeasureTheory.ProbabilityMeasure X",
+            "Hypothesis h: OptimizationDynamics.MeasureVI.IsFieldSolution F μ"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes classical compact native-measure variational inequality existence and strict measure-monotonicity uniqueness. Original native continuous-test integrals derive a compact convex image and continuous law recovery; the existing topological Ky Fan VI theorem constructs an original native solution. Native Dirac comparisons give frozen-field optimality and strict pairings give full-law uniqueness. No new mathematical statement, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.MeasureVI.field_solution_minimum_level; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/d298c00f26191fbee63ea2703f71e37d927eb94b/OptimizationDynamics/Game/Transport/MeasureFieldVI.lean#L231"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or inferred authorship is asserted. The state space is compact metric Borel and existence assumes it is nonempty. Continuity is from the native weak probability topology to the uniform continuous-cost topology; original continuous-kernel data derive it. The state space need not be finite and every original native probability is a competitor. Strict native measure monotonicity is an additional structural uniqueness condition; basic existence does not require it, symmetry or a potential. VI optimality concerns the frozen state field and is not a global energy minimum for an arbitrary field. Noncompact coercive/moment settings, further feasible measure constraints, weaker regularity and algorithms remain. The complete formal type is authoritative; no PDE, propagation-of-chaos or dynamic mean-field-game conclusion is inferred.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of exact quantified Lean statements, the actual native probability VI and continuous-kernel definitions, all-test coordinate embedding and native inverse, native compactness and parametric integral dependencies, topological Ky Fan and strict-pairing proofs, and independently computed interval and finite-state laws and counterexamples; no external novelty survey.",
+            "potential_contribution": "Reusable machine-checked native measure-space VI construction for arbitrary weak-to-uniform continuous original fields, derived original continuous interaction-kernel regularity, original full-law strict-monotonicity uniqueness, precise pointwise/ae/attained-state optimality and independent nonsymmetric, nonmonotone, discontinuous-field and unique-law calculations."
+          },
+          "version": 1,
+          "formal_statement": "∀ {X : Type u_1} [inst : MetricSpace.{u_1} X]\n  [@CompactSpace.{u_1} X\n      (@UniformSpace.toTopologicalSpace.{u_1} X\n        (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))]\n  [inst_2 : MeasurableSpace.{u_1} X]\n  [@BorelSpace.{u_1} X\n      (@UniformSpace.toTopologicalSpace.{u_1} X\n        (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n      inst_2]\n  (F :\n    @MeasureTheory.ProbabilityMeasure.{u_1} X inst_2 →\n      @ContinuousMap.{u_1, 0} X Real\n        (@UniformSpace.toTopologicalSpace.{u_1} X\n          (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n  (μ : @MeasureTheory.ProbabilityMeasure.{u_1} X inst_2),\n  @OptimizationDynamics.MeasureVI.IsFieldSolution.{u_1} X inst inst_2 F μ →\n    ∃ x,\n      And\n        (@Eq.{1} Real\n          (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n            (@ContinuousMap.{u_1, 0} X Real\n              (@UniformSpace.toTopologicalSpace.{u_1} X\n                (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            X (fun x => Real)\n            (@ContinuousMap.instFunLike.{u_1, 0} X Real\n              (@UniformSpace.toTopologicalSpace.{u_1} X\n                (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            (F μ) x)\n          (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n            (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n            (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 μ) fun y =>\n            @DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n              (@ContinuousMap.{u_1, 0} X Real\n                (@UniformSpace.toTopologicalSpace.{u_1} X\n                  (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              X (fun x => Real)\n              (@ContinuousMap.instFunLike.{u_1, 0} X Real\n                (@UniformSpace.toTopologicalSpace.{u_1} X\n                  (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              (F μ) y))\n        (∀ (y : X),\n          @LE.le.{0} Real Real.instLE\n            (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n              (@ContinuousMap.{u_1, 0} X Real\n                (@UniformSpace.toTopologicalSpace.{u_1} X\n                  (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              X (fun x => Real)\n              (@ContinuousMap.instFunLike.{u_1, 0} X Real\n                (@UniformSpace.toTopologicalSpace.{u_1} X\n                  (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              (F μ) x)\n            (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n              (@ContinuousMap.{u_1, 0} X Real\n                (@UniformSpace.toTopologicalSpace.{u_1} X\n                  (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              X (fun x => Real)\n              (@ContinuousMap.instFunLike.{u_1, 0} X Real\n                (@UniformSpace.toTopologicalSpace.{u_1} X\n                  (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              (F μ) y))",
+          "statement_fingerprint": "549a5119399f2a3cac06bdc120821561751ae31346643e2401adb77e815d31ad",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "d298c00f26191fbee63ea2703f71e37d927eb94b",
+            "path": "OptimizationDynamics/Game/Transport/MeasureFieldVI.lean",
+            "line": 231,
+            "end_line": 241,
+            "source_sha256": "b5da21cb8492a41a2aa902b96c3d2e57a5fb186d35739bd11a978e7e37c52c4b",
+            "declaration": "OptimizationDynamics.MeasureVI.field_solution_minimum_level",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "369b6d750da6d33fa4cdfff4002ecb3fc9a2ade6f3b801e5e8d6e06c36aeb174",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.MeasureVI.IsFieldSolution",
+              "fingerprint": "77271806059bf25722800bf9175cfdaa072f3360661bf9b0d86f4d0e1b781ad2"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-ebe4cd0f87815e83bccbdc6e1b995875",
       "introduced": {
         "commit": "58668c9f4f23adf8e147b0464a236f93ec0992ba",
@@ -209952,6 +211104,151 @@
             {
               "decl": "OptimizationDynamics.markovTrajectoryMeasure",
               "fingerprint": "13c6286c4a4c07eb2fe0449ac3872df817a087f820c04552d8652590e3782507"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-f60e6d50a75d59f98e44d50009d612c3",
+      "introduced": {
+        "commit": "d298c00f26191fbee63ea2703f71e37d927eb94b",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/MeasureFieldVI.lean",
+        "declaration_token": "continuous_kernelField",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.MeasureVI.continuous_kernelField",
+      "bindings": [
+        "OptimizationDynamics.MeasureVI.continuous_kernelField"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "continuous kernelField",
+          "statement": "Original continuous kernel and potential data derive continuity from native weak\nprobabilities into the uniform topology of continuous state costs. No field-continuity\ncertificate is supplied. ",
+          "assumptions": [
+            "Parameter X: Type u_1",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.1943306121._hygCtx._hyg.3: MetricSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.1943306121._hygCtx._hyg.6: CompactSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.1943306121._hygCtx._hyg.9: MeasurableSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureFieldVI.1943306121._hygCtx._hyg.12: BorelSpace X",
+            "Parameter V: C(X, ℝ)",
+            "Parameter k: C(X × X, ℝ)"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes classical compact native-measure variational inequality existence and strict measure-monotonicity uniqueness. Original native continuous-test integrals derive a compact convex image and continuous law recovery; the existing topological Ky Fan VI theorem constructs an original native solution. Native Dirac comparisons give frozen-field optimality and strict pairings give full-law uniqueness. No new mathematical statement, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.MeasureVI.continuous_kernelField; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/d298c00f26191fbee63ea2703f71e37d927eb94b/OptimizationDynamics/Game/Transport/MeasureFieldVI.lean#L161"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or inferred authorship is asserted. The state space is compact metric Borel and existence assumes it is nonempty. Continuity is from the native weak probability topology to the uniform continuous-cost topology; original continuous-kernel data derive it. The state space need not be finite and every original native probability is a competitor. Strict native measure monotonicity is an additional structural uniqueness condition; basic existence does not require it, symmetry or a potential. VI optimality concerns the frozen state field and is not a global energy minimum for an arbitrary field. Noncompact coercive/moment settings, further feasible measure constraints, weaker regularity and algorithms remain. The complete formal type is authoritative; no PDE, propagation-of-chaos or dynamic mean-field-game conclusion is inferred.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of exact quantified Lean statements, the actual native probability VI and continuous-kernel definitions, all-test coordinate embedding and native inverse, native compactness and parametric integral dependencies, topological Ky Fan and strict-pairing proofs, and independently computed interval and finite-state laws and counterexamples; no external novelty survey.",
+            "potential_contribution": "Reusable machine-checked native measure-space VI construction for arbitrary weak-to-uniform continuous original fields, derived original continuous interaction-kernel regularity, original full-law strict-monotonicity uniqueness, precise pointwise/ae/attained-state optimality and independent nonsymmetric, nonmonotone, discontinuous-field and unique-law calculations."
+          },
+          "version": 1,
+          "formal_statement": "∀ {X : Type u_1} [inst : MetricSpace.{u_1} X]\n  [inst_1 :\n    @CompactSpace.{u_1} X\n      (@UniformSpace.toTopologicalSpace.{u_1} X\n        (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))]\n  [inst_2 : MeasurableSpace.{u_1} X]\n  [inst_3 :\n    @BorelSpace.{u_1} X\n      (@UniformSpace.toTopologicalSpace.{u_1} X\n        (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n      inst_2]\n  (V :\n    @ContinuousMap.{u_1, 0} X Real\n      (@UniformSpace.toTopologicalSpace.{u_1} X\n        (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n  (k :\n    @ContinuousMap.{u_1, 0} (Prod.{u_1, u_1} X X) Real\n      (@instTopologicalSpaceProd.{u_1, u_1} X X\n        (@UniformSpace.toTopologicalSpace.{u_1} X\n          (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n        (@UniformSpace.toTopologicalSpace.{u_1} X\n          (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst))))\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))),\n  @Continuous.{u_1, u_1} (@MeasureTheory.ProbabilityMeasure.{u_1} X inst_2)\n    (@ContinuousMap.{u_1, 0} X Real\n      (@UniformSpace.toTopologicalSpace.{u_1} X\n        (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n    (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{u_1} X inst_2\n      (@UniformSpace.toTopologicalSpace.{u_1} X\n        (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n      ⋯)\n    (@ContinuousMap.compactOpen.{u_1, 0} X Real\n      (@UniformSpace.toTopologicalSpace.{u_1} X\n        (@PseudoMetricSpace.toUniformSpace.{u_1} X (@MetricSpace.toPseudoMetricSpace.{u_1} X inst)))\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n    (@OptimizationDynamics.MeasureVI.kernelField.{u_1} X inst inst_1 inst_2 inst_3 V k)",
+          "statement_fingerprint": "2a06d6d751bb9d0604539a66fd4e8f290fe66e1a352e404c131cab0b76914a7c",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "d298c00f26191fbee63ea2703f71e37d927eb94b",
+            "path": "OptimizationDynamics/Game/Transport/MeasureFieldVI.lean",
+            "line": 161,
+            "end_line": 167,
+            "source_sha256": "b5da21cb8492a41a2aa902b96c3d2e57a5fb186d35739bd11a978e7e37c52c4b",
+            "declaration": "OptimizationDynamics.MeasureVI.continuous_kernelField",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "13957a2015e2be1a7b4447b6ddd95c52a55512e83b0f982dac884afbc27279ae",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.MeasureVI.kernelField",
+              "fingerprint": "5a633c4241dcce8fa2f5f27ae875e621704f13fb3be49159b7ec29c5eeb69af6"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.kernelField._proof_1",
+              "fingerprint": "d920f21d355d64f00ce30e5ec22b4a0b3a17430ba878c07e9b0276115dd86ab6"
             }
           ],
           "dependency_pins": [

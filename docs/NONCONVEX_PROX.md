@@ -91,7 +91,9 @@ convergent subsequences. It then reuses the intrinsic KL theorem to construct th
 sequence's limit without ambient completeness. The proximal specialization **proves**
 that subsequence condition. The limit-set module also proves distance attraction along
 any filter from eventual compact containment, using its existing open-neighborhood result.
-Two-block proximal alternating minimization remains a separate construction.
+[Two-block proximal alternating minimization](PROXIMAL_ALTERNATING.md) constructs both full-slice
+minima, actual composite residuals, and finite-length critical convergence under its stated
+compact-sublevel and local KL assumptions.
 
 ## Regressions and provenance
 

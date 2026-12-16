@@ -73,6 +73,8 @@ public import OptimizationDynamics.Convergence.PDHG.Ergodic
 public import OptimizationDynamics.Convergence.PDHG.Linear
 public import OptimizationDynamics.Convergence.Popov.Projected
 public import OptimizationDynamics.Convergence.ProjectedGradient
+public import OptimizationDynamics.Convergence.ProximalAlternating.Basic
+public import OptimizationDynamics.Convergence.ProximalAlternating.KL
 public import OptimizationDynamics.Convergence.ProximalGradient.AcceleratedStrong
 public import OptimizationDynamics.Convergence.ProximalGradient.Backtracking
 public import OptimizationDynamics.Convergence.ProximalGradient.BacktrackingKL
@@ -184,6 +186,7 @@ public import OptimizationDynamics.Dynamics.Splitting.Basic
 public import OptimizationDynamics.Dynamics.Splitting.DavisYin
 public import OptimizationDynamics.Dynamics.Splitting.DouglasRachford
 public import OptimizationDynamics.Dynamics.Splitting.ForwardBackwardForward
+public import OptimizationDynamics.Dynamics.Splitting.ProximalAlternating
 public import OptimizationDynamics.Dynamics.Splitting.ProximalGradient
 public import OptimizationDynamics.Dynamics.StochasticApproximation
 public import OptimizationDynamics.Dynamics.StochasticApproximation.AffinePath

@@ -111,6 +111,34 @@ theorem nonempty_proximalPoints_toReal_of_lowerSemicontinuous
 
 end Existence
 
+section Descent
+
+variable {E : Type*} [NormedAddCommGroup E]
+
+/-- **Proximal minimizer energy decrease.** An actual effective-domain proximal minimizer
+gives the extended-real comparison with the center. No convexity or inner product is
+needed. An infinite initial value is retained rather than converted to a real value.
+This differs from [attouch2010] by using the existing `proximalPoints` on normed groups
+and making all finite-value conversions explicit. -/
+@[main_result, cite attouch2010 (relation := adapted)]
+theorem apply_add_quadratic_le_of_mem_proximalPoints
+    {g : E → EReal} {γ : ℝ} {x y : E} (hbot : ∀ z, g z ≠ ⊥)
+    (hy : y ∈ proximalPoints γ (fun z ↦ (g z).toReal) {z | g z ≠ ⊤} x) :
+    g y + ((γ⁻¹ / 2 * ‖y - x‖ ^ 2 : ℝ) : EReal) ≤ g x := by
+  by_cases hx : g x = ⊤
+  · rw [hx]
+    exact le_top
+  have hh := hy.2 hx
+  change proximalObjective γ (fun z ↦ (g z).toReal) x y ≤
+    proximalObjective γ (fun z ↦ (g z).toReal) x x at hh
+  simp only [proximalObjective, sub_self, norm_zero, zero_pow two_ne_zero, mul_zero,
+    zero_div, add_zero] at hh
+  rw [← EReal.coe_toReal hy.1 (hbot y), ← EReal.coe_toReal hx (hbot x),
+    ← EReal.coe_add, EReal.coe_le_coe_iff]
+  nlinarith only [hh]
+
+end Descent
+
 section Optimality
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]

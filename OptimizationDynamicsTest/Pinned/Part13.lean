@@ -213,3 +213,137 @@ info: @OptimizationDynamics.proximalGradient_backtracking_trajectory_tendsto_of_
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.proximalGradient_backtracking_trajectory_tendsto_of_compact_sublevel
+
+/--
+info: @OptimizationDynamics.Prox.apply_add_quadratic_le_of_mem_proximalPoints : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  {g : E → EReal} {γ : ℝ} {x y : E},
+  (∀ (z : E), g z ≠ ⊥) →
+    y ∈ OptimizationDynamics.proximalPoints γ (fun z ↦ (g z).toReal) {z | g z ≠ ⊤} x →
+      g y + ↑(γ⁻¹ / 2 * ‖y - x‖ ^ 2) ≤ g x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Prox.apply_add_quadratic_le_of_mem_proximalPoints
+
+/--
+info: @OptimizationDynamics.proximalAlternating_energy_le : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedAddCommGroup F] {φ : E × F → EReal} {α β : ℝ} {p q : E × F},
+  0 < α →
+    0 < β →
+      (∀ (z : E × F), φ z ≠ ⊥) →
+        OptimizationDynamics.Splitting.IsProximalAlternatingUpdate φ α β p q →
+          φ q + ↑(min α⁻¹ β⁻¹ / 2 * ‖q - p‖ ^ 2) ≤ φ p
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.proximalAlternating_energy_le
+
+/--
+info: @OptimizationDynamics.proximalAlternating_update_exists : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedAddCommGroup F] [ProperSpace E] [ProperSpace F] {φ : E × F → EReal} {α β : ℝ} (p : E × F),
+  0 < α →
+    0 < β →
+      (∀ (z : E × F), φ z ≠ ⊥) →
+        φ p ≠ ⊤ →
+          LowerSemicontinuous φ →
+            (∃ m, ∀ (z : E × F), ↑m ≤ φ z) → ∃ q, OptimizationDynamics.Splitting.IsProximalAlternatingUpdate φ α β p q
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.proximalAlternating_update_exists
+
+/--
+info: @OptimizationDynamics.proximalAlternating_trajectory_exists : ∀ {E : Type u_1} {F : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedAddCommGroup F] [ProperSpace E] [ProperSpace F] {φ : E × F → EReal}
+  {α β : ℝ} (p₀ : E × F),
+  0 < α →
+    0 < β →
+      (∀ (z : E × F), φ z ≠ ⊥) →
+        φ p₀ ≠ ⊤ →
+          LowerSemicontinuous φ →
+            (∃ m, ∀ (z : E × F), ↑m ≤ φ z) →
+              ∃ x,
+                x 0 = p₀ ∧
+                  ∀ (n : ℕ),
+                    OptimizationDynamics.Splitting.IsProximalAlternatingUpdate φ α β (x n) (x (n + 1)) ∧ φ (x n) ≠ ⊤
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.proximalAlternating_trajectory_exists
+
+/--
+info: @OptimizationDynamics.proximalAlternating_residual_le : ∀ {E : Type u_1} {F : Type u_2} {g : E → EReal} {f : F → EReal}
+  {Q : E × F → ℝ} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : NormedAddCommGroup F]
+  [inst_3 : InnerProductSpace ℝ F] {α β L : ℝ} {p q : E × F} {X : E × F → E →L[ℝ] ℝ} {Y : E × F → F →L[ℝ] ℝ},
+  0 < α →
+    0 < β →
+      0 ≤ L →
+        (∀ (x : E), g x ≠ ⊥) →
+          (∀ (y : F), f y ≠ ⊥) →
+            OptimizationDynamics.Splitting.IsProximalAlternatingUpdate (fun z ↦ g z.1 + f z.2 + ↑(Q z)) α β p q →
+              (∀ (z : E × F),
+                  HasFDerivAt Q (X z ∘SL ContinuousLinearMap.fst ℝ E F + Y z ∘SL ContinuousLinearMap.snd ℝ E F) z) →
+                ‖X q - X (q.1, p.2)‖ ≤ L * ‖q.2 - p.2‖ →
+                  ∃ ξ ∈ OptimizationDynamics.VariationalAnalysis.limitingSubdiff (fun z ↦ g z.1 + f z.2 + ↑(Q z)) q,
+                    ‖ξ‖ ≤ (α⁻¹ + β⁻¹ + L) * ‖q - p‖
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.proximalAlternating_residual_le
+
+/--
+info: @OptimizationDynamics.proximalAlternating_comparison_le : ∀ {E : Type u_1} {F : Type u_2} {g : E → EReal}
+  {f : F → EReal} {Q : E × F → ℝ} [inst : NormedAddCommGroup E] [InnerProductSpace ℝ E] [inst_2 : NormedAddCommGroup F]
+  [InnerProductSpace ℝ F] {α β : ℝ} {p q z : E × F},
+  0 < α →
+    0 < β →
+      (∀ (x : E), g x ≠ ⊥) →
+        (∀ (y : F), f y ≠ ⊥) →
+          OptimizationDynamics.Splitting.IsProximalAlternatingUpdate (fun z ↦ g z.1 + f z.2 + ↑(Q z)) α β p q →
+            (fun z ↦ g z.1 + f z.2 + ↑(Q z)) z ≠ ⊤ →
+              ((fun z ↦ g z.1 + f z.2 + ↑(Q z)) q).toReal ≤
+                (g z.1).toReal + (f z.2).toReal + Q (z.1, p.2) - Q (q.1, p.2) + Q (q.1, z.2) +
+                    α⁻¹ / 2 * ‖z.1 - p.1‖ ^ 2 +
+                  β⁻¹ / 2 * ‖z.2 - p.2‖ ^ 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.proximalAlternating_comparison_le
+
+/--
+info: @OptimizationDynamics.proximalAlternating_trajectory_tendsto_of_compact_sublevel : ∀ {E : Type u_1} {F : Type u_2}
+  {g : E → EReal} {f : F → EReal} {Q : E × F → ℝ} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : NormedAddCommGroup F] [inst_3 : InnerProductSpace ℝ F] [ProperSpace E] [ProperSpace F] {α β L : ℝ}
+  {X : E × F → E →L[ℝ] ℝ} {Y : E × F → F →L[ℝ] ℝ} (p₀ : E × F),
+  0 < α →
+    0 < β →
+      0 ≤ L →
+        (∀ (x : E), g x ≠ ⊥) →
+          (∀ (y : F), f y ≠ ⊥) →
+            (fun z ↦ g z.1 + f z.2 + ↑(Q z)) p₀ ≠ ⊤ →
+              LowerSemicontinuous g →
+                LowerSemicontinuous f →
+                  (∃ m, ∀ (z : E × F), ↑m ≤ (fun z ↦ g z.1 + f z.2 + ↑(Q z)) z) →
+                    (∀ (z : E × F),
+                        HasFDerivAt Q (X z ∘SL ContinuousLinearMap.fst ℝ E F + Y z ∘SL ContinuousLinearMap.snd ℝ E F)
+                          z) →
+                      (∀ (x : E) (y₁ y₂ : F), ‖X (x, y₂) - X (x, y₁)‖ ≤ L * ‖y₂ - y₁‖) →
+                        IsCompact {z | (fun z ↦ g z.1 + f z.2 + ↑(Q z)) z ≤ (fun z ↦ g z.1 + f z.2 + ↑(Q z)) p₀} →
+                          (∀ (z : E × F),
+                              0 ∈
+                                  OptimizationDynamics.VariationalAnalysis.limitingSubdiff
+                                    (fun z ↦ g z.1 + f z.2 + ↑(Q z)) z →
+                                OptimizationDynamics.VariationalAnalysis.HasLocalSubdiffKLAt
+                                  (fun z ↦ g z.1 + f z.2 + ↑(Q z)) z) →
+                            ∃ x,
+                              x 0 = p₀ ∧
+                                (∀ (n : ℕ),
+                                    OptimizationDynamics.Splitting.IsProximalAlternatingUpdate
+                                      (fun z ↦ g z.1 + f z.2 + ↑(Q z)) α β (x n) (x (n + 1))) ∧
+                                  (Summable fun n ↦ dist (x n) (x (n + 1))) ∧
+                                    ∃
+                                      z ∈
+                                        {z | (fun z ↦ g z.1 + f z.2 + ↑(Q z)) z ≤ (fun z ↦ g z.1 + f z.2 + ↑(Q z)) p₀},
+                                      Filter.Tendsto x Filter.atTop (nhds z) ∧
+                                        0 ∈
+                                            OptimizationDynamics.VariationalAnalysis.limitingSubdiff
+                                              (fun z ↦ g z.1 + f z.2 + ↑(Q z)) z ∧
+                                          Filter.Tendsto (fun n ↦ ((fun z ↦ g z.1 + f z.2 + ↑(Q z)) (x n)).toReal)
+                                            Filter.atTop (nhds ((fun z ↦ g z.1 + f z.2 + ↑(Q z)) z).toReal)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.proximalAlternating_trajectory_tendsto_of_compact_sublevel

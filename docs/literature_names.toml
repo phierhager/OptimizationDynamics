@@ -2,6 +2,13 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.Prox.apply_add_quadratic_le_of_mem_proximalPoints" = "Extended-real proximal energy comparison on normed groups with guarded finite values"
+"OptimizationDynamics.proximalAlternating_energy_le" = "Two-block proximal sufficient decrease in the ordinary product max norm"
+"OptimizationDynamics.proximalAlternating_update_exists" = "Constructed successive proximal minima of the full extended-real objective slices"
+"OptimizationDynamics.proximalAlternating_trajectory_exists" = "Constructed infinite proximal alternating path on the finite effective domain"
+"OptimizationDynamics.proximalAlternating_residual_le" = "Actual new-pair composite subgradient with the second-block cross correction and uniform relative error"
+"OptimizationDynamics.proximalAlternating_comparison_le" = "Finite-competitor comparison for both actual proximal block minima"
+"OptimizationDynamics.proximalAlternating_trajectory_tendsto_of_compact_sublevel" = "Constructed finite-length two-block proximal alternating path and critical KL limit with derived cluster energies"
 "OptimizationDynamics.trajectoryLimitSet_inf_dist_tendsto" = "Metric attraction to the existing trajectory limit set from eventual compact containment along arbitrary filters"
 "OptimizationDynamics.Prox.apply_le_model_of_mem_proximalPoints" = "Uniform proximal comparison with a feasible competitor under a bounded inverse parameter"
 "OptimizationDynamics.subdiffKL_critical_convergence_of_compact_descent" = "Constructed finite cluster level, cluster criticality, and finite-length KL convergence from compact descent"

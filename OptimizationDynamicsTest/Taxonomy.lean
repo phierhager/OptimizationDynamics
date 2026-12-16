@@ -23,7 +23,7 @@ run_cmd do
       "gradientDescentAscent", "mirrorDescent", "followTheRegularizedLeader",
       "multiplicativeWeights", "mirrorProx", "extragradient", "extragradientPlus",
       "optimisticGradient", "optimisticMirrorDescent", "popov", "proximalPoint", "proximalGradient",
-      "acceleratedProximalGradient", "projectedGradient",
+      "proximalAlternating", "acceleratedProximalGradient", "projectedGradient",
       "fista", "picard", "valueIteration", "qValueIteration", "policyEvaluation", "policyIteration",
       "markovTransition",
       "krasnoselskiiMann", "forwardBackward", "forwardBackwardForward",

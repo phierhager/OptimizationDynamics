@@ -626,3 +626,40 @@ and a critical limit in the initial sublevel. Regressions include a noncritical 
 a disconnected infinite-off-domain penalty, a quadratic trajectory without supplied energy
 limit or cluster level, and attraction along a neighborhood filter. This remains a
 one-block proximal-gradient specialization; no two-block alternating theorem is claimed.
+
+
+## Actual two-block proximal alternating minimization
+
+Before extending the algorithms, the connected GitHub provider fetched the pinned
+`Nonconvex/BlockSurrogate/KLDescent.lean` (blob `1f37e1c8e008b36172a814830db23034be4d8ea4`),
+`FirstOrder/AlternatingMinimization/Basic.lean` (blob `7bb8a6d358d571a1bae48bc29d8870a9f4b22d40`),
+and `FirstOrder/BlockAlternating.lean` (blob `93cacec6135cd86270ea11a0c35baa78bdb28439`)
+from `PaperLib/Optimization` at revision `6fbdced1be1cb1154052f19f5ca64052e32dc819`.
+Their headers and declaration inventories describe auxiliary-step abstract KL descent,
+ordinary two-block minimization, and strongly convex nonsmooth alternating theory,
+respectively. These files were not ported; this header-level review is not a full proof
+audit of them or their foreign dependencies. The previously fully audited abstract
+proximal-alternating source supplies the compact KL foundation already reused locally.
+
+The new algorithm proofs assemble existing local proximal existence, regular smooth
+perturbations, product subgradients, and compact KL convergence. Both blocks minimize the
+full extended-real objective slice with a positive quadratic penalty, and the second uses
+the new first coordinate. No parallel proximal definition or Hilbert product metric is
+introduced. The ordinary product max norm gives sufficient decrease with
+`min(alpha^-1,beta^-1)/2`. Composite residuals construct actual dual witnesses, including
+the first-partial cross correction caused by the second update. Only a uniform bound on
+that cross change is used; no global Lipschitz bound on the entire coupling gradient is
+assumed. A compact initial sublevel and local KL at critical points construct finite
+length and a critical limit. The two minimization comparisons and lower semicontinuity
+derive subsequence energy continuity for discontinuous nonsmooth terms.
+
+The original framework is cited as Attouch--Bolte--Redont--Soubeyran (2010), DOI
+`10.1287/moor.1100.0449`; its bibliographic details were cross-checked against the pinned
+proximal-alternating source's references and GitHub annotations. The scope here is two
+proper real inner product blocks, positive constant parameters, and the explicit
+cross-derivative bound. Generic minimizer construction needs only proper normed groups.
+A coupled quadratic constructs the exact first pair, actual power KL data, and convergence
+from a noncritical start. A second regression proves a disconnected effective domain is
+nonconvex and constructs its path and critical limit from lower-semicontinuous
+infinite-off-domain penalties. The taxonomy gains the explicit `proximalAlternating`
+algorithm key, with a stable-key regression. The toolchain and dependencies are unchanged.

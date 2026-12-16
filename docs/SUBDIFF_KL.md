@@ -117,8 +117,8 @@ read Apache-2.0 PaperLib sources at exact revision
 `6fbdced1be1cb1154052f19f5ca64052e32dc819`; see
 [the compatibility audit](UPSTREAM_COMPATIBILITY.md). These modules reuse one shared
 subdifferential and desingularizer interface on unchanged Lean/mathlib v4.34.1. The
-metric-slope/Ekeland dependency graph, automatic semialgebraic KL theorems, and
-convergence specializations for proximal/alternating algorithms remain separate work.
+metric-slope/Ekeland dependency graph and automatic semialgebraic KL theorems remain
+separate work. Convergence specializations use the actual proximal algorithms described below.
 [Constructed nonconvex proximal backtracking](NONCONVEX_PROX.md) supplies actual infinite
 trajectories, uniform decrease, and composite limiting subgradients with standard relative
 error. Its convergence specialization now constructs a finite-length path and critical
@@ -132,7 +132,10 @@ and finite matching energies along convergent subsequences. Vanishing steps and 
 subgradient graph give criticality at every cluster point before local KL is used. It
 reuses `trajectoryLimitSet` and the intrinsic convergence theorem on arbitrary real normed
 spaces. The generic bridge retains its subsequence condition; the proximal specialization
-derives it from actual minimization. Two-block alternating methods remain separate work. The independent
+derives it from actual minimization. [Two-block proximal alternating minimization](PROXIMAL_ALTERNATING.md)
+also constructs both block minima, actual composite residuals, and a critical finite-length
+path. Its two block comparisons derive matching cluster energies without continuity of
+the nonsmooth terms. The independent
 inverse-power argument and rate witnesses were additionally selected from the fully read
 discrete KL source at the same exact revision; its foreign optimization and rate predicates
 are omitted, and the standard new-iterate convention is retained.

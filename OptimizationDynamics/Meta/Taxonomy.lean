@@ -88,6 +88,7 @@ def algorithmClasses : List (String × String) := [
   ("popov", "Popov's method / past extragradient"),
   ("proximalPoint", "proximal point method"),
   ("proximalGradient", "proximal gradient for composite minimization"),
+  ("proximalAlternating", "successive proximal minimization of two objective slices"),
   ("acceleratedProximalGradient",
     "Nesterov's estimate-sequence acceleration for composite minimization"),
   ("projectedGradient", "projected gradient / projection method"),

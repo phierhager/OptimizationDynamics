@@ -2,6 +2,10 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+# Native compact probability moment-energy variational inequalities
+"OptimizationDynamics.MeasureVI.isSolution_iff_minimum" = "Native probability moment-energy VI and global minimum equivalence"
+"OptimizationDynamics.MeasureVI.exists_solution" = "Constructed native compact probability moment-energy VI solutions"
+
 # Native finite relative entropy and full-path Schrödinger bridges
 "OptimizationDynamics.Transport.klDiv_eq_relativeEntropy" = "Exact native finite KL identification with actual atomic relative entropy"
 "OptimizationDynamics.Transport.Schrodinger.exists_bridge" = "Constructed native finite full-path Schrödinger entropy minimizer"

@@ -28,8 +28,15 @@ a squash must not strand it. Citation-ready metadata and approved archive intent
 corrections append a revision rather than rewriting the cited record.
 
 `introduced` records the earliest matching declaration token in the public defining path's Git
-history, with UTC committer date. This is scoped formalization evidence, not mathematical priority
+history, with UTC committer date. New scans mask nested Lean comments and string literals
+before matching declaration tokens. This is scoped formalization evidence, not mathematical priority
 or a manuscript's first-publication date.
+
+Earlier token scans sometimes selected wording from a mathematical docstring. Their committed
+introduction fields remain historical records and require an individual source audit before being
+treated as exact declaration evidence. Corrections must retain the original ID, record and proof
+revisions and add audited evidence. This limitation concerns the source locator; the separately
+verified theorem statements, proof source hashes and kernel axiom evidence remain available.
 
 `lean-expr-v1` hashes the elaborated type and pinned toolchain. Binder names/metadata are ignored;
 constants, implicitness, universes and de Bruijn indices remain visible. `lean-semantic-v1` also

@@ -220,9 +220,60 @@ def semantic_signature(row: Json, nodes: dict[str, Json], pins: list[Json]) -> J
     }
 
 
+def lean_declaration_code(source: str) -> str:
+    """Mask nested Lean comments and string literals while retaining source line positions."""
+    code = list(source)
+    cursor = 0
+    while cursor < len(source):
+        end = cursor
+        if source.startswith("/-", cursor):
+            end, depth = cursor + 2, 1
+            while end < len(source) and depth:
+                if source.startswith("/-", end):
+                    depth += 1
+                    end += 2
+                elif source.startswith("-/", end):
+                    depth -= 1
+                    end += 2
+                else:
+                    end += 1
+        elif source.startswith("--", cursor):
+            end = source.find("\n", cursor)
+            if end == -1:
+                end = len(source)
+        elif source[cursor] == "r" and (raw := re.match(r'r(\#*)"', source[cursor:])):
+            delimiter = '"' + raw[1]
+            closing = source.find(delimiter, cursor + raw.end())
+            end = len(source) if closing == -1 else closing + len(delimiter)
+        elif source[cursor] == "'" and (
+            char := re.match(
+                r"'(?:\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|.)|[^\\'\n])'", source[cursor:]
+            )
+        ):
+            end = cursor + char.end()
+        elif source[cursor] == '"':
+            end = cursor + 1
+            while end < len(source):
+                if source[end] == "\\":
+                    end += 2
+                elif source[end] == '"':
+                    end += 1
+                    break
+                else:
+                    end += 1
+        else:
+            cursor += 1
+            continue
+        for index in range(cursor, min(end, len(source))):
+            if source[index] != "\n":
+                code[index] = " "
+        cursor = end
+    return "".join(code)
+
+
 def introduction(root: Path, row: Json) -> Json:
     """Locate the first matching declaration token in the public defining path's history."""
-    source = read_file(root, row["path"]).decode()
+    source = lean_declaration_code(read_file(root, row["path"]).decode())
     section = "\n".join(source.splitlines()[row["line"] - 1 : row["end_line"]])
     declaration = re.search(r"\b(?:theorem|lemma|instance)\s+([^\s({:]+)", section)
     if not declaration:
@@ -231,7 +282,7 @@ def introduction(root: Path, row: Json) -> Json:
     pattern = re.compile(r"\b(?:theorem|lemma|instance)\s+" + re.escape(token) + r"(?=[\s({:])")
     for commit in git(root, "log", "--reverse", "--format=%H", "--", row["path"]).splitlines():
         contents = commit_file(root, commit, row["path"]).decode()
-        if pattern.search(contents):
+        if pattern.search(lean_declaration_code(contents)):
             return {
                 "commit": commit,
                 "date": commit_date(root, commit),

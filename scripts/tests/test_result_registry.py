@@ -249,6 +249,42 @@ def test_proposition_instance_keeps_source_identity_and_history(candidate: Candi
     validate(root, catalogue, reviews, policy, publications)
 
 
+@pytest.mark.parametrize("keyword", ["theorem", "lemma", "instance"])
+def test_introduction_excludes_narrative_and_earlier_comment_mentions(
+    candidate: Candidate, keyword: str
+) -> None:
+    root, _, _, _, _, evidence = candidate
+    path = root / "OptimizationDynamics/Test.lean"
+    mentions = (
+        "/- theorem actual_result : True := trivial\n"
+        "   /- instance actual_result : CompleteSpace Real := inferInstance -/ -/\n"
+        "-- lemma actual_result : True := trivial\n"
+        'def narrative : String := "escaped \\" theorem actual_result : True"\n'
+        'def rawNarrative : String := r##"bare " theorem actual_result : True"##\n'
+        "def quote : Char := '\"'\n"
+    )
+    path.write_text(mentions)
+    comment_commit = commit(root, "Fixture declaration mentions without a declaration")
+    declaration = (
+        "instance actual_result : CompleteSpace Real := inferInstance\n"
+        if keyword == "instance"
+        else f"{keyword} actual_result : True := trivial\n"
+    )
+    source = mentions + "/-- The theorem constructs a checked object. -/\n" + declaration
+    path.write_text(source)
+    source_commit = commit(root, "Fixture actual named declaration")
+    row = {
+        **evidence["results"][0],
+        "decl": "OptimizationDynamics.actual_result",
+        "line": len(mentions.splitlines()) + 1,
+        "end_line": len(source.splitlines()),
+    }
+    first = registry.introduction(root, row)
+    assert first["declaration_token"] == "actual_result"
+    assert first["commit"] == source_commit != comment_commit
+    assert len(registry.lean_declaration_code(source).splitlines()) == len(source.splitlines())
+
+
 def test_statement_change_requires_new_revision_and_reviews(candidate: Candidate) -> None:
     root, catalogue, reviews, policy, publications, evidence = candidate
     record, rev = clear_metadata(catalogue, reviews)

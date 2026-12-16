@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 685 literature results, 2 tagged-original candidates, 501 folklore facts.
+Summary: 685 literature results, 2 tagged-original candidates, 513 folklore facts.
 
 ## Results from the literature
 
@@ -905,6 +905,18 @@ Novelty and theorem authorship require separate review in the [result registry](
 | `OptimizationDynamics.McKeanVlasovUpdate.step_lipschitz` | Original state and law sensitivities add to the Lipschitz constant of the actual nonlinear probability update. The joint coupling is constructed from one common original noise sample and an attained original initial coupling. |
 | `OptimizationDynamics.McKeanVlasovUpdate.trajectoryMeasure_marginal` | Every sampled coordinate of the constructed infinite path has exactly the current nonlinear population law used in the original update. No path law, output moment, marginal recurrence or population consistency is assumed. |
 | `OptimizationDynamics.McKeanVlasovUpdate.trajectory_stationary_convergence` | The actual self-consistent sampled marginals converge at the original combined geometric W1 rate and natively weakly to the constructed nonlinear stationary law. Its existence and finite moment are conclusions of the raw data. |
+| `OptimizationDynamics.MeasureVI.continuous_energy` | Native weak continuity of the original moment energy on compact states. |
+| `OptimizationDynamics.MeasureVI.energy_gap` | The exact native energy gap is the original first-variation pairing plus half the squared feature-moment difference. Every competing native probability is retained. |
+| `OptimizationDynamics.MeasureVI.energy_mixture` | The energy of the actual original native mixture has an exact quadratic expansion, with the stated first variation as its linear term. |
+| `OptimizationDynamics.MeasureVI.exists_solution` | **Constructed native compact probability VI solution.** Original continuous potential and feature data on a nonempty compact Hausdorff Borel state space construct a native probability satisfying the measure VI and minimizing the original energy over every competing native probability. Neither a minimizer nor a VI or gap certificate is supplied. |
+| `OptimizationDynamics.MeasureVI.firstVariation_ae_eq` | At an original native VI solution, the actual first variation equals its minimum level almost everywhere. The zero integral and integrability are derived. |
+| `OptimizationDynamics.MeasureVI.firstVariation_monotone` | The original native first-variation field has a nonnegative measure pairing for every two native probabilities. The squared-moment identity proves monotonicity. |
+| `OptimizationDynamics.MeasureVI.integral_firstVariation` | The actual native first-variation integral equals the original potential integral and the feature-moment pairing. All integrability is derived. |
+| `OptimizationDynamics.MeasureVI.integral_mixture` | Integration of any original continuous function against the actual native probability mixture is the corresponding affine combination. Compactness derives integrability. |
+| `OptimizationDynamics.MeasureVI.isSolution_iff_minimum` | **Native measure VI and original global optimality.** For the original continuous potential and finite continuous features, the measure-valued VI is equivalent to minimum energy against every original native probability. The necessary condition is derived along actual feasible native mixtures. |
+| `OptimizationDynamics.MeasureVI.isSolution_iff_pointwise` | The original measure VI is equivalent to a global pointwise lower bound for the actual first variation by its value at the candidate probability. Native Dirac competitors derive necessity. |
+| `OptimizationDynamics.MeasureVI.moments_unique` | All original native VI solutions have identical feature expectations. This does not assert equality of the full probability laws. |
+| `OptimizationDynamics.MeasureVI.monotonicity_identity` | The actual native monotonicity pairing of the first variations is exactly the squared feature-moment difference. |
 | `OptimizationDynamics.MirrorMapOn.hasDerivWithinAt_fenchelCoupling` | Along a score path differentiable within a set `S ⊆ ℝ`, the Fenchel coupling to a fixed `p` changes at rate `y' (Q y - p)`. |
 | `OptimizationDynamics.OptimalControl.Elliptic.existsUnique_optimal_control` | Positive regularization constructs a unique optimal control for the coercive weak equation on every nonempty closed convex admissible set. |
 | `OptimizationDynamics.OptimalControl.Elliptic.galerkinProjectedGradient_uniform_convergence` | Original coercivity, forcing, observation and regularization data give the same geometric optimization estimate on every complete Galerkin trial subspace. The actual discrete optimum and iterates are outputs; both rate and prefactor have no trial-space dependence. |

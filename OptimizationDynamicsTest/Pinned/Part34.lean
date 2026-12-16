@@ -138,3 +138,181 @@ info: @OptimizationDynamics.Transport.Schrodinger.exists_markov_bridge : ∀ {A 
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.Transport.Schrodinger.exists_markov_bridge
+
+/--
+info: @OptimizationDynamics.MeasureVI.mixture : {X : Type u_1} →
+  [inst : MeasurableSpace X] →
+    MeasureTheory.ProbabilityMeasure X →
+      MeasureTheory.ProbabilityMeasure X → (t : ℝ) → t ∈ Set.Icc 0 1 → MeasureTheory.ProbabilityMeasure X
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeasureVI.mixture
+
+/--
+info: @OptimizationDynamics.MeasureVI.energy : {X : Type u_1} →
+  {J : Type u_2} →
+    [inst : TopologicalSpace X] →
+      [inst_1 : MeasurableSpace X] → [Fintype J] → C(X, ℝ) → (J → C(X, ℝ)) → MeasureTheory.ProbabilityMeasure X → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeasureVI.energy
+
+/--
+info: @OptimizationDynamics.MeasureVI.firstVariation : {X : Type u_1} →
+  {J : Type u_2} →
+    [inst : TopologicalSpace X] →
+      [inst_1 : MeasurableSpace X] →
+        [Fintype J] → C(X, ℝ) → (J → C(X, ℝ)) → MeasureTheory.ProbabilityMeasure X → C(X, ℝ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeasureVI.firstVariation
+
+/--
+info: @OptimizationDynamics.MeasureVI.IsSolution : {X : Type u_1} →
+  {J : Type u_2} →
+    [inst : TopologicalSpace X] →
+      [inst_1 : MeasurableSpace X] → [Fintype J] → C(X, ℝ) → (J → C(X, ℝ)) → MeasureTheory.ProbabilityMeasure X → Prop
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeasureVI.IsSolution
+
+/--
+info: @OptimizationDynamics.MeasureVI.continuous_energy : ∀ {X : Type u_1} {J : Type u_2} [inst : TopologicalSpace X]
+  [CompactSpace X] [inst_2 : MeasurableSpace X] [inst_3 : BorelSpace X] [inst_4 : Fintype J] (V : C(X, ℝ))
+  (φ : J → C(X, ℝ)), Continuous (OptimizationDynamics.MeasureVI.energy V φ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeasureVI.continuous_energy
+
+/--
+info: @OptimizationDynamics.MeasureVI.integral_firstVariation : ∀ {X : Type u_1} {J : Type u_2} [inst : TopologicalSpace X]
+  [CompactSpace X] [inst_2 : MeasurableSpace X] [BorelSpace X] [inst_4 : Fintype J] (V : C(X, ℝ)) (φ : J → C(X, ℝ))
+  (μ ν : MeasureTheory.ProbabilityMeasure X),
+  ∫ (x : X), (OptimizationDynamics.MeasureVI.firstVariation V φ μ) x ∂↑ν =
+    ∫ (x : X), V x ∂↑ν + ∑ j, (∫ (x : X), (φ j) x ∂↑μ) * ∫ (x : X), (φ j) x ∂↑ν
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeasureVI.integral_firstVariation
+
+/--
+info: @OptimizationDynamics.MeasureVI.energy_gap : ∀ {X : Type u_1} {J : Type u_2} [inst : TopologicalSpace X]
+  [CompactSpace X] [inst_2 : MeasurableSpace X] [BorelSpace X] [inst_4 : Fintype J] (V : C(X, ℝ)) (φ : J → C(X, ℝ))
+  (μ ν : MeasureTheory.ProbabilityMeasure X),
+  OptimizationDynamics.MeasureVI.energy V φ ν - OptimizationDynamics.MeasureVI.energy V φ μ =
+    ∫ (x : X), (OptimizationDynamics.MeasureVI.firstVariation V φ μ) x ∂↑ν -
+        ∫ (x : X), (OptimizationDynamics.MeasureVI.firstVariation V φ μ) x ∂↑μ +
+      1 / 2 * ∑ j, (∫ (x : X), (φ j) x ∂↑ν - ∫ (x : X), (φ j) x ∂↑μ) ^ 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeasureVI.energy_gap
+
+/--
+info: @OptimizationDynamics.MeasureVI.integral_mixture : ∀ {X : Type u_1} [inst : TopologicalSpace X] [CompactSpace X]
+  [inst_2 : MeasurableSpace X] [BorelSpace X] (f : C(X, ℝ)) (μ ν : MeasureTheory.ProbabilityMeasure X) (t : ℝ)
+  (ht : t ∈ Set.Icc 0 1),
+  ∫ (x : X), f x ∂↑(OptimizationDynamics.MeasureVI.mixture μ ν t ht) =
+    (1 - t) * ∫ (x : X), f x ∂↑μ + t * ∫ (x : X), f x ∂↑ν
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeasureVI.integral_mixture
+
+/--
+info: @OptimizationDynamics.MeasureVI.energy_mixture : ∀ {X : Type u_1} {J : Type u_2} [inst : TopologicalSpace X]
+  [CompactSpace X] [inst_2 : MeasurableSpace X] [BorelSpace X] [inst_4 : Fintype J] (V : C(X, ℝ)) (φ : J → C(X, ℝ))
+  (μ ν : MeasureTheory.ProbabilityMeasure X) (t : ℝ) (ht : t ∈ Set.Icc 0 1),
+  OptimizationDynamics.MeasureVI.energy V φ (OptimizationDynamics.MeasureVI.mixture μ ν t ht) =
+    OptimizationDynamics.MeasureVI.energy V φ μ +
+        t *
+          (∫ (x : X), (OptimizationDynamics.MeasureVI.firstVariation V φ μ) x ∂↑ν -
+            ∫ (x : X), (OptimizationDynamics.MeasureVI.firstVariation V φ μ) x ∂↑μ) +
+      t ^ 2 / 2 * ∑ j, (∫ (x : X), (φ j) x ∂↑ν - ∫ (x : X), (φ j) x ∂↑μ) ^ 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeasureVI.energy_mixture
+
+/--
+info: @OptimizationDynamics.MeasureVI.isSolution_iff_minimum : ∀ {X : Type u_1} {J : Type u_2} [inst : TopologicalSpace X]
+  [CompactSpace X] [inst_2 : MeasurableSpace X] [BorelSpace X] [inst_4 : Fintype J] (V : C(X, ℝ)) (φ : J → C(X, ℝ))
+  (μ : MeasureTheory.ProbabilityMeasure X),
+  OptimizationDynamics.MeasureVI.IsSolution V φ μ ↔
+    ∀ (ν : MeasureTheory.ProbabilityMeasure X),
+      OptimizationDynamics.MeasureVI.energy V φ μ ≤ OptimizationDynamics.MeasureVI.energy V φ ν
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeasureVI.isSolution_iff_minimum
+
+/--
+info: @OptimizationDynamics.MeasureVI.exists_solution : ∀ {X : Type u_1} {J : Type u_2} [inst : TopologicalSpace X]
+  [CompactSpace X] [inst_2 : MeasurableSpace X] [BorelSpace X] [inst_4 : Fintype J] [T2Space X] [Nonempty X]
+  (V : C(X, ℝ)) (φ : J → C(X, ℝ)),
+  ∃ μ,
+    OptimizationDynamics.MeasureVI.IsSolution V φ μ ∧
+      ∀ (ν : MeasureTheory.ProbabilityMeasure X),
+        OptimizationDynamics.MeasureVI.energy V φ μ ≤ OptimizationDynamics.MeasureVI.energy V φ ν
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeasureVI.exists_solution
+
+/--
+info: @OptimizationDynamics.MeasureVI.isSolution_iff_pointwise : ∀ {X : Type u_1} {J : Type u_2} [inst : TopologicalSpace X]
+  [CompactSpace X] [inst_2 : MeasurableSpace X] [BorelSpace X] [inst_4 : Fintype J] (V : C(X, ℝ)) (φ : J → C(X, ℝ))
+  (μ : MeasureTheory.ProbabilityMeasure X),
+  OptimizationDynamics.MeasureVI.IsSolution V φ μ ↔
+    ∀ (x : X),
+      ∫ (y : X), (OptimizationDynamics.MeasureVI.firstVariation V φ μ) y ∂↑μ ≤
+        (OptimizationDynamics.MeasureVI.firstVariation V φ μ) x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeasureVI.isSolution_iff_pointwise
+
+/--
+info: @OptimizationDynamics.MeasureVI.firstVariation_ae_eq : ∀ {X : Type u_1} {J : Type u_2} [inst : TopologicalSpace X]
+  [CompactSpace X] [inst_2 : MeasurableSpace X] [BorelSpace X] [inst_4 : Fintype J] (V : C(X, ℝ)) (φ : J → C(X, ℝ))
+  (μ : MeasureTheory.ProbabilityMeasure X),
+  OptimizationDynamics.MeasureVI.IsSolution V φ μ →
+    ∀ᵐ (x : X) ∂↑μ,
+      (OptimizationDynamics.MeasureVI.firstVariation V φ μ) x =
+        ∫ (y : X), (OptimizationDynamics.MeasureVI.firstVariation V φ μ) y ∂↑μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeasureVI.firstVariation_ae_eq
+
+/--
+info: @OptimizationDynamics.MeasureVI.moments_unique : ∀ {X : Type u_1} {J : Type u_2} [inst : TopologicalSpace X]
+  [CompactSpace X] [inst_2 : MeasurableSpace X] [BorelSpace X] [inst_4 : Fintype J] (V : C(X, ℝ)) (φ : J → C(X, ℝ))
+  {μ ν : MeasureTheory.ProbabilityMeasure X},
+  OptimizationDynamics.MeasureVI.IsSolution V φ μ →
+    OptimizationDynamics.MeasureVI.IsSolution V φ ν → ∀ (j : J), ∫ (x : X), (φ j) x ∂↑μ = ∫ (x : X), (φ j) x ∂↑ν
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeasureVI.moments_unique
+
+/--
+info: @OptimizationDynamics.MeasureVI.monotonicity_identity : ∀ {X : Type u_1} {J : Type u_2} [inst : TopologicalSpace X]
+  [CompactSpace X] [inst_2 : MeasurableSpace X] [BorelSpace X] [inst_4 : Fintype J] (V : C(X, ℝ)) (φ : J → C(X, ℝ))
+  (μ ν : MeasureTheory.ProbabilityMeasure X),
+  ∫ (x : X),
+        (OptimizationDynamics.MeasureVI.firstVariation V φ ν) x -
+          (OptimizationDynamics.MeasureVI.firstVariation V φ μ) x ∂↑ν -
+      ∫ (x : X),
+        (OptimizationDynamics.MeasureVI.firstVariation V φ ν) x -
+          (OptimizationDynamics.MeasureVI.firstVariation V φ μ) x ∂↑μ =
+    ∑ j, (∫ (x : X), (φ j) x ∂↑ν - ∫ (x : X), (φ j) x ∂↑μ) ^ 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeasureVI.monotonicity_identity
+
+/--
+info: @OptimizationDynamics.MeasureVI.firstVariation_monotone : ∀ {X : Type u_1} {J : Type u_2} [inst : TopologicalSpace X]
+  [CompactSpace X] [inst_2 : MeasurableSpace X] [BorelSpace X] [inst_4 : Fintype J] (V : C(X, ℝ)) (φ : J → C(X, ℝ))
+  (μ ν : MeasureTheory.ProbabilityMeasure X),
+  0 ≤
+    ∫ (x : X),
+        (OptimizationDynamics.MeasureVI.firstVariation V φ ν) x -
+          (OptimizationDynamics.MeasureVI.firstVariation V φ μ) x ∂↑ν -
+      ∫ (x : X),
+        (OptimizationDynamics.MeasureVI.firstVariation V φ ν) x -
+          (OptimizationDynamics.MeasureVI.firstVariation V φ μ) x ∂↑μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeasureVI.firstVariation_monotone

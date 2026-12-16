@@ -5,7 +5,7 @@ This work covers the 64 objectives in sections 20, 23, and 24 of
 its entire transport and measure-optimization scope is included here. An assessed
 missing theorem is **Open**. **Partial** records an actual restricted theorem or
 an explicitly conditional interface; neither means that the full objective is done.
-The audited P2 snapshot has 2 Checked, 42 Partial and 20 Open entries. The Checked
+The audited P2 snapshot has 2 Checked, 43 Partial and 19 Open entries. The Checked
 gluing and optimal-plan entries have their finite standard-Borel and probability/Polish
 cost scopes recorded in their evidence.
 
@@ -819,6 +819,42 @@ Infinite/general path spaces, zero-support reference or endpoints, continuous-ti
 diffusion bridges, general multi-step Markov presentations and bridge algorithms
 remain. No mathematical originality claim is made.
 
+## Milestone 31: native compact probability variational inequalities
+
+[The native measure-VI guide](MEASURE_VARIATIONAL_INEQUALITIES.md) treats every
+original native probability on a nonempty compact Hausdorff Borel state space,
+including infinite state spaces. Original continuous potential and finite
+continuous feature data define an actual quadratic moment energy and continuous
+first variation. Native weak continuity and native probability compactness
+construct a minimum, with all continuous-function integrability derived.
+
+Actual native probability mixtures have a proved exact quadratic energy
+expansion. Its first variation gives necessity of the original measure-valued
+VI; the exact native energy gap proves sufficiency. Every original probability
+remains a competitor. Original Dirac laws derive a global pointwise lower bound
+for the first variation, and a zero integral gives equality almost everywhere.
+The actual native monotonicity pairing equals the squared feature-moment
+difference. All solution feature expectations are unique.
+
+Independent calculations on the entire interval `[-1,1]` characterize all
+native zero-potential solutions by their mean. A Dirac law and a distinct
+endpoint mixture have the same optimal mean and different second moments;
+an endpoint Dirac fails the VI. For the nonconstant original potential `-x²`,
+the endpoint mixture has calculated energy `-1`, the zero Dirac fails, and the
+original-data construction has derived mean zero and energy `-1`.
+
+Twelve public proofs retain folklore provenance; two headlines and sixteen
+public contracts extend the earlier theorem index and all 1,328 statement pins.
+New introduction scans exclude nested Lean comments and string literals before
+matching declaration tokens; regression histories exercise theorem, lemma and
+named proposition-instance declarations. Existing records and proof histories
+remain unchanged. Entry 23.11 advances Open→Partial; P2 becomes 2 Checked,
+43 Partial, 19 Open. General monotone fields beyond this finite-feature
+potential form, further measure constraints, noncompact states, unbounded or
+nonsmooth energies and quantitative algorithms remain. Feature-moment
+uniqueness alone gives no full-law uniqueness. No mathematical originality
+claim is made.
+
 ## Incorporated upstream foundation
 
 This branch incorporates upstream `5a39225424281a8e1bbfc128fa26a03b661b1469`,
@@ -1248,6 +1284,7 @@ Lindeberg or triangular-array results are separate scope.
 | Wasserstein barycenters | 23.10 | Milestone 19 constructs actual finite-family compact-state barycenters over the original measure domain and exact W2 metric. Extend existence to broader noncompact states, and prove uniqueness, structural optimality, stability and approximation results under discharged hypotheses. |
 | General measure optimization and JKO | 23.09–23.16 | The original JKO objective is identified with the constructed W2 metric in milestone 8; weak potential-energy semicontinuity and fixed-marginal compactness are proved in milestone 9, convex potential displacement inequalities in milestone 10, and finite-potential domain closure and original-step discrete EVIs on actual anchored W2 in milestone 11, constructed unique original-potential JKO minimizers in milestone 12, actual extended-potential minimizers without growth or input-energy bounds in milestone 13, compact-state minimizers for arbitrary weakly lower-semicontinuous nonnegative extended functionals in milestone 14, and noncompact-state minimizers from weakly compact finite energy sublevels in milestone 15. Establish actual entropy/interaction hypotheses, signed and broader penalty-based coercivity cases, then apply the proved W2 completeness to broader Wasserstein minimizers and continuum limits with discharged energy and slope hypotheses. |
 | Wasserstein robust optimization | 23.23 | Milestone 29 constructs an actual native worst-case law, attaining dual pair and W1 complementary slackness on finite metric spaces, including zero radius and zero source weights. Extend to continuous/noncompact state spaces, unbounded-payoff integrability, other Wasserstein orders and statistical or numerical guarantees. |
+| Measure-valued variational inequalities | 23.11 | Milestone 31 constructs actual native compact-space solutions for continuous potential and finite-feature moment energies, with VI–minimum equivalence, native gaps, monotonicity, pointwise/ae optimality and feature-moment uniqueness. Extend to general monotone fields, further measure constraints, noncompact states, unbounded or nonsmooth energies and quantitative algorithms. |
 | Mean-field approximation and learning | 20.15–20.19, 23.21 | Milestone 16 constructs weighted discounted fictitious play, actual potential rates and full-history representative-agent gaps under explicit convex smooth-potential hypotheses. Extend to equal-weight, nonpotential and stochastic learning. Build actual finite-agent and particle laws, concentration/interaction and propagation estimates, then finite-population unilateral-deviation bounds. Representative-agent gaps do not establish propagation of chaos or finite-player approximate Nash guarantees. |
 | Measure differentiation and MFG PDEs | 20.02, 20.04, 20.11, 20.20–20.23 | Milestone 23 constructs actual discrete globally Lipschitz law-dependent dynamics and self-consistent infinite paths, with nonlinear stationary existence and convergence under strict combined sensitivity. Milestone 27 constructs actual real P2 law lifts, coherent mean/second-moment/variance Lions derivatives, native sum/chain rules and actual push-forward directional derivatives with W2 displacement bounds. Extend the scalar calculus to vector/Hilbert states, higher and intrinsic derivatives, then continuous-time SDE/PDE dynamics, weak forward equations, HJB verification and master/common-noise systems. Reuse validated P0/P1 ODE, stochastic-calculus and control progress. |
 | Elliptic realizations and discretized controls | 24.01–24.03, 24.06–24.09, 24.11–24.13, 24.16–24.18 | Milestones 24 and 28 construct native H² states, optimal controls and finite-player Nash equilibria for the concrete whole-space operator `I-(2π)⁻²Δ`, with H² tracking. Extend to bounded-domain H¹ spaces, traces, boundary controls, physical L² tracking and concrete PDE adjoints. Milestone 17 proves optimization with trial-space-independent rate and prefactor for the original abstract coercive weak data; discharge concrete finite-element approximation, coordinate-norm and inexact-solve hypotheses. |

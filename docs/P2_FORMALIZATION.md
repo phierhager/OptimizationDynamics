@@ -1,0 +1,101 @@
+# P2 formalization: scope, dependencies, and milestones
+
+This work covers the 64 objectives in sections 20, 23, and 24 of
+[the research program](RESEARCH_PROGRAM.md). Section 23 has combined P1/P2 priority;
+its entire transport and measure-optimization scope is included here. An assessed
+missing theorem is **Open**. **Partial** records an actual restricted theorem or
+an explicitly conditional interface; neither means that the full objective is done.
+The audited P2 snapshot has 26 Partial and 38 Open entries, with none marked Checked.
+
+## Branch and integration record
+
+- Branch: `codex/p2-formalization`.
+- Exact starting HEAD of `codex/p0-p1-p2-formalization`:
+  `6bf23f2eec93709c2a2819d1e09fcb9e0f842933`.
+- Repository: `https://github.com/phierhager/OptimizationDynamics.git`.
+- Lean: `v4.34.1`; mathlib: `d13f23b723b8a846827a245b89c10fc7d3f11612`.
+- The first agent's branch is an upstream input. Work and commits here do not
+  change it. Before each milestone, inspect its remote HEAD and new commits;
+  incorporate progress only after reviewing scope and validation and running the
+  full gates on the integrated branch. Record the exact incorporated revision.
+- New proofs reuse the existing continuous dual, coercivity, variational inequality,
+  simplex, occupancy, transport, and metric-flow definitions. No separate P0/P1
+  foundation is planned when the existing one suffices.
+
+## Milestone 1: coercive weak control and Galerkin approximation
+
+The new modules construct mathematical objects from their original data:
+
+| Module | Proved scope |
+| --- | --- |
+| [Variational](../OptimizationDynamics/PDE/Elliptic/Variational.lean) | A continuous linear state solver for every continuous-dual load, uniqueness, inverse-coercivity stability, a constructed transposed solver, and state–adjoint duality for nonsymmetric coercive bounded forms. |
+| [Galerkin](../OptimizationDynamics/PDE/Elliptic/Galerkin.lean) | An actual discrete solver on every complete linear trial space, Galerkin orthogonality, and Céa's estimate `‖y-yh‖ ≤ (‖a‖/c) ‖y-w‖`, with the same coercivity constant and no symmetry assumption. |
+| [LinearQuadratic](../OptimizationDynamics/OptimalControl/LinearQuadratic.lean) | An actual tracking derivative, exact quadratic remainder, minimum–VI equivalence, constructed unique minima on nonempty closed convex control sets for positive regularization, and optimal-control perturbation bounds. |
+| [Elliptic control](../OptimizationDynamics/OptimalControl/Elliptic.lean) | An affine state map with nonzero forcing, its Fréchet derivative and stability, the actual weak adjoint, the reduced derivative, the necessary and sufficient state–adjoint variational inequality, and an attained unique admissible optimum. |
+
+The state space is a real Hilbert space, the form is bounded and coercive, the
+control load is a bounded map into the continuous dual, and observations are
+bounded linear maps into a real Hilbert space. These assumptions construct the
+solutions; no inverse, trajectory, optimizer, or derivative witness is supplied.
+The admissible control set may be unbounded and infinite dimensional.
+
+This is abstract coercive variational control. No Sobolev space, Poincaré
+inequality, domain trace, elliptic differential identification, concrete boundary
+control, finite-element approximation rate, state constraint, or parabolic or
+hyperbolic state equation is claimed. Trial-space-independent Céa constants alone
+do not establish mesh-independent convergence of an optimization algorithm.
+
+[Regressions](../OptimizationDynamicsTest/EllipticControl.lean) check nonzero forcing,
+an active scalar upper control constraint, the reduced derivative there, distinct
+state and adjoint solutions for a nonsymmetric coercive form, the zero trial
+space, and failure of general uniqueness without positive regularization.
+
+All headline theorems use `@[folklore]`: these are standard variational and
+quadratic-control facts, not original research claims. The reused existence
+proof is mathlib's `Analysis/InnerProductSpace/LaxMilgram.lean` at the revision
+above. Optimization existence reuses this repository's
+`VI.existsUnique_isVISolution_of_isStronglyMonotoneOn`. Public contracts are pinned
+and names are indexed in the existing provenance system.
+
+## Existing P2 foundations, without inflated coverage
+
+- Finite discounted MFGs already construct occupancies, consistent equilibria,
+  actual stationary policies optimal against full-history deviations, and unique
+  populations under strict finite-vector Lasry–Lions monotonicity. The population
+  has mass `1/(1-discount)`, not one. These do not prove a continuous-state PDE MFG.
+- `Wasserstein.Basic` and `Wasserstein.Two` define coupling infima and prove
+  symmetry, self-cost, moment finiteness, and coupling bounds. `Basic` explicitly
+  lacks the gluing-based triangle inequality; `toReal` is not a genuine metric
+  when the extended cost is infinite.
+- `Wasserstein.Real` constructs the quantile coupling and proves optimal W1 cost
+  on the real line. `Game.Transport.Finite` proves optimal sorted equal-weight
+  quadratic matching. Neither is general Polish-space optimal-plan existence.
+- The easy Kantorovich–Rubinstein inequality bounds Lipschitz expectation
+  differences. It is not strong transport duality.
+- `IsJKOStep` is a minimizer predicate with conditional dissipation and total-cost
+  bounds for finite real energies. It does not construct general JKO minimizers.
+- The metric minimizing-movement development constructs proximal steps and EVI
+  limits on complete compatible anchored geometries, for finite energies with
+  closed epigraphs, lower bounds, nonnegative curvature and finite initial slope.
+  A Wasserstein realization and diffusion identification remain separate work.
+- Synchronous Langevin contraction is a pathwise same-noise estimate. It does not
+  prove existence of a diffusion, a Gibbs invariant law, or sampling error to that law.
+
+## Independent development order
+
+| Next development | Roadmap entries | Required foundations and remaining proof |
+| --- | --- | --- |
+| Finite potential MFG and control | 20.03, 20.09, 20.12–20.14 | Reuse the compact convex occupancy polytope; prove that an actual convex population potential generates the coupling, prove the exact optimization–equilibrium equivalence, construct potential minimizers, and separate planner marginal cost from individual cost. |
+| Finite transport and entropy | 23.03–23.07 | Reuse `Transport.IsCoupling`; prove compactness and attainment for arbitrary finite marginals, strong finite duality, entropic strict convexity, actual scaling updates, and convergence with explicitly discharged support assumptions. |
+| Coupling gluing and Wasserstein metric | 23.01–23.03, 23.08 | Audit pinned conditional-kernel/disintegration results; construct a joint law with the prescribed pair marginals, then triangle inequalities, separation, metric domains, and general optimal-plan attainment. |
+| General measure optimization and JKO | 23.09–23.16, 23.23 | Establish weak/tight compactness and lower semicontinuity of the actual energies and costs. Instantiate the existing metric minimizing-movement theory after proving the required Wasserstein geometry. |
+| Mean-field approximation and learning | 20.15–20.19, 23.21 | Build actual finite-agent and particle laws, prove concentration/interaction error and propagation estimates, then derive representative-agent deviation bounds. Do not equate finite occupancy consistency with propagation of chaos. |
+| Measure differentiation and MFG PDEs | 20.02, 20.04, 20.11, 20.20–20.23 | Construct distribution-dependent dynamics and law lifts, prove Lions/Wasserstein derivatives, weak forward equations and HJB verification, then master/common-noise systems. Reuse validated P0/P1 ODE, stochastic-calculus and control progress. |
+| Elliptic realizations and discretized controls | 24.01–24.03, 24.06–24.09, 24.11–24.13, 24.16–24.18 | Instantiate Sobolev and trace spaces, discharge coercivity from concrete PDE data, combine Galerkin approximation with control perturbation estimates, and analyze actual algorithms uniformly over meshes. |
+| Evolution, constrained and geometric PDE control | 24.04–24.05, 24.10, 24.14–24.15 | Prove parabolic/hyperbolic state well-posedness and adjoints, multiplier existence for state constraints, and differentiability/existence for shape and topology designs. |
+| Diffusions, free energies, bridges and sampling | 23.12, 23.17–23.22 | Construct the stochastic/PDE dynamics and reference measures; prove entropy lower semicontinuity, invariant-law identities, weak diffusion identification, bias and nonasymptotic sampling bounds, and Schrödinger optimization. |
+
+Every remaining entry has its exact current evidence or gap in
+[the primary coverage ledger](RESEARCH_PROGRAM.md). A reusable theorem may advance
+several entries, but no entry is completed merely by adding a definition, assuming
+its requested conclusion, or applying a finite-state result outside its scope.

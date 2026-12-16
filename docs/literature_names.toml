@@ -775,6 +775,20 @@
 "OptimizationDynamics.Correspondence.lowerHemicontinuous_parametricImage" = "Lower hemicontinuity of parameter-dependent image correspondences"
 "OptimizationDynamics.Correspondence.upperHemicontinuous_parametricImage" = "Upper hemicontinuity of compact parameter-dependent images"
 
+"OptimizationDynamics.PDE.Elliptic.solutionOperator_spec" = "Constructed coercive weak solution operator on real Hilbert spaces"
+"OptimizationDynamics.PDE.Elliptic.solutionOperator_stability" = "Inverse-coercivity stability of constructed weak solutions under load perturbations"
+"OptimizationDynamics.PDE.Elliptic.solutionOperator_adjoint_pairing" = "State–adjoint duality for constructed nonsymmetric coercive weak equations"
+"OptimizationDynamics.PDE.Elliptic.galerkinSolutionOperator_spec" = "Constructed coercive Galerkin weak solution on complete trial subspaces"
+"OptimizationDynamics.PDE.Elliptic.galerkin_error_le" = "Céa best approximation of actual nonsymmetric coercive Galerkin solutions"
+"OptimizationDynamics.OptimalControl.hasFDerivAt_trackingObjective" = "Computed adjoint derivative of Hilbert-space quadratic tracking cost"
+"OptimizationDynamics.OptimalControl.isMinOn_trackingObjective_iff" = "Quadratic tracking minimum equals the derivative variational inequality on convex control sets"
+"OptimizationDynamics.OptimalControl.existsUnique_tracking_minimizer" = "Constructed unique regularized tracking minimum on closed convex Hilbert control sets"
+"OptimizationDynamics.OptimalControl.tracking_minimizer_perturbation" = "Admissible optimal-control perturbation bound from actual tracking-gradient discrepancies"
+"OptimizationDynamics.OptimalControl.Elliptic.hasFDerivAt_state" = "Fréchet derivative of the constructed affine coercive control-to-state map"
+"OptimizationDynamics.OptimalControl.Elliptic.hasFDerivAt_reducedObjective" = "Reduced cost derivative through the constructed weak state and transposed adjoint"
+"OptimizationDynamics.OptimalControl.Elliptic.isMinOn_reducedObjective_iff" = "Necessary and sufficient state–adjoint variational inequality for coercive weak control"
+"OptimizationDynamics.OptimalControl.Elliptic.existsUnique_optimal_control" = "Constructed unique regularized optimum for abstract coercive elliptic control"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

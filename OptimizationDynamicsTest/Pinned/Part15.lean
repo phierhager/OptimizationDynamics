@@ -332,3 +332,172 @@ info: @OptimizationDynamics.gradientFlow_exists_stationary_tendsto_of_strongly_m
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.gradientFlow_exists_stationary_tendsto_of_strongly_monotone
+
+/--
+info: @OptimizationDynamics.PDE.Elliptic.solutionOperator_spec : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] [inst_2 : CompleteSpace V] (a : V →L[ℝ] V →L[ℝ] ℝ) (ha : IsCoercive a)
+  (ℓ : StrongDual ℝ V) (v : V), (a ((OptimizationDynamics.PDE.Elliptic.solutionOperator a ha) ℓ)) v = ℓ v
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.PDE.Elliptic.solutionOperator_spec
+
+/--
+info: @OptimizationDynamics.PDE.Elliptic.solutionOperator_stability : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] [inst_2 : CompleteSpace V] (a : V →L[ℝ] V →L[ℝ] ℝ) (ha : IsCoercive a) {c : ℝ},
+  0 < c →
+    (∀ (v : V), c * ‖v‖ * ‖v‖ ≤ (a v) v) →
+      ∀ (ℓ r : StrongDual ℝ V),
+        ‖(OptimizationDynamics.PDE.Elliptic.solutionOperator a ha) ℓ -
+              (OptimizationDynamics.PDE.Elliptic.solutionOperator a ha) r‖ ≤
+          ‖ℓ - r‖ / c
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.PDE.Elliptic.solutionOperator_stability
+
+/--
+info: @OptimizationDynamics.PDE.Elliptic.solutionOperator_adjoint_pairing : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] [inst_2 : CompleteSpace V] (a : V →L[ℝ] V →L[ℝ] ℝ) (ha : IsCoercive a)
+  (ℓ r : StrongDual ℝ V),
+  ℓ ((OptimizationDynamics.PDE.Elliptic.adjointSolutionOperator a ha) r) =
+    r ((OptimizationDynamics.PDE.Elliptic.solutionOperator a ha) ℓ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.PDE.Elliptic.solutionOperator_adjoint_pairing
+
+/--
+info: @OptimizationDynamics.PDE.Elliptic.galerkinSolutionOperator_spec : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] (a : V →L[ℝ] V →L[ℝ] ℝ) (ha : IsCoercive a) (W : Submodule ℝ V)
+  [inst_2 : CompleteSpace ↥W] (ℓ : StrongDual ℝ V) (w : ↥W),
+  (a ↑((OptimizationDynamics.PDE.Elliptic.galerkinSolutionOperator a ha W) ℓ)) ↑w = ℓ ↑w
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.PDE.Elliptic.galerkinSolutionOperator_spec
+
+/--
+info: @OptimizationDynamics.PDE.Elliptic.galerkin_error_le : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] (a : V →L[ℝ] V →L[ℝ] ℝ) (ha : IsCoercive a) (W : Submodule ℝ V)
+  [inst_2 : CompleteSpace ↥W] [inst_3 : CompleteSpace V] {c : ℝ},
+  0 < c →
+    (∀ (v : V), c * ‖v‖ * ‖v‖ ≤ (a v) v) →
+      ∀ (ℓ : StrongDual ℝ V) (w : ↥W),
+        ‖(OptimizationDynamics.PDE.Elliptic.solutionOperator a ha) ℓ -
+              ↑((OptimizationDynamics.PDE.Elliptic.galerkinSolutionOperator a ha W) ℓ)‖ ≤
+          ‖a‖ / c * ‖(OptimizationDynamics.PDE.Elliptic.solutionOperator a ha) ℓ - ↑w‖
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.PDE.Elliptic.galerkin_error_le
+
+/--
+info: @OptimizationDynamics.OptimalControl.hasFDerivAt_trackingObjective : ∀ {U : Type u_1} {H : Type u_2}
+  [inst : NormedAddCommGroup U] [inst_1 : InnerProductSpace ℝ U] [inst_2 : CompleteSpace U]
+  [inst_3 : NormedAddCommGroup H] [inst_4 : InnerProductSpace ℝ H] [inst_5 : CompleteSpace H] (T : U →L[ℝ] H) (d : H)
+  (α : ℝ) (u : U),
+  HasFDerivAt (OptimizationDynamics.OptimalControl.trackingObjective T d α)
+    ((innerSL ℝ) (OptimizationDynamics.OptimalControl.trackingGradient T d α u)) u
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.hasFDerivAt_trackingObjective
+
+/--
+info: @OptimizationDynamics.OptimalControl.isMinOn_trackingObjective_iff : ∀ {U : Type u_1} {H : Type u_2}
+  [inst : NormedAddCommGroup U] [inst_1 : InnerProductSpace ℝ U] [inst_2 : CompleteSpace U]
+  [inst_3 : NormedAddCommGroup H] [inst_4 : InnerProductSpace ℝ H] [inst_5 : CompleteSpace H] (T : U →L[ℝ] H) (d : H)
+  (α : ℝ) {K : Set U},
+  Convex ℝ K →
+    0 ≤ α →
+      ∀ {u : U},
+        u ∈ K →
+          (IsMinOn (OptimizationDynamics.OptimalControl.trackingObjective T d α) K u ↔
+            OptimizationDynamics.IsVISolution
+              (fun v ↦ (innerSL ℝ) (OptimizationDynamics.OptimalControl.trackingGradient T d α v)) K u)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.isMinOn_trackingObjective_iff
+
+/--
+info: @OptimizationDynamics.OptimalControl.existsUnique_tracking_minimizer : ∀ {U : Type u_1} {H : Type u_2}
+  [inst : NormedAddCommGroup U] [inst_1 : InnerProductSpace ℝ U] [CompleteSpace U] [inst_3 : NormedAddCommGroup H]
+  [inst_4 : InnerProductSpace ℝ H] [CompleteSpace H] (T : U →L[ℝ] H) (d : H) (α : ℝ) {K : Set U},
+  Convex ℝ K →
+    IsClosed K →
+      K.Nonempty → 0 < α → ∃! u, u ∈ K ∧ IsMinOn (OptimizationDynamics.OptimalControl.trackingObjective T d α) K u
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.existsUnique_tracking_minimizer
+
+/--
+info: @OptimizationDynamics.OptimalControl.tracking_minimizer_perturbation : ∀ {U : Type u_1} {H : Type u_2}
+  [inst : NormedAddCommGroup U] [inst_1 : InnerProductSpace ℝ U] [inst_2 : CompleteSpace U]
+  [inst_3 : NormedAddCommGroup H] [inst_4 : InnerProductSpace ℝ H] [inst_5 : CompleteSpace H] (T : U →L[ℝ] H) (d : H)
+  (α : ℝ) (Q : U →L[ℝ] H) (e : H) {K : Set U},
+  Convex ℝ K →
+    0 < α →
+      ∀ {u v : U},
+        u ∈ K →
+          v ∈ K →
+            IsMinOn (OptimizationDynamics.OptimalControl.trackingObjective T d α) K u →
+              IsMinOn (OptimizationDynamics.OptimalControl.trackingObjective Q e α) K v →
+                ‖u - v‖ ≤
+                  α⁻¹ *
+                    ‖OptimizationDynamics.OptimalControl.trackingGradient T d α v -
+                        OptimizationDynamics.OptimalControl.trackingGradient Q e α v‖
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.tracking_minimizer_perturbation
+
+/--
+info: @OptimizationDynamics.OptimalControl.Elliptic.hasFDerivAt_state : ∀ {U : Type u_1} {V : Type u_2}
+  [inst : NormedAddCommGroup U] [inst_1 : InnerProductSpace ℝ U] [inst_2 : NormedAddCommGroup V]
+  [inst_3 : InnerProductSpace ℝ V] [inst_4 : CompleteSpace V] (a : V →L[ℝ] V →L[ℝ] ℝ) (ha : IsCoercive a)
+  (B : U →L[ℝ] StrongDual ℝ V) (f : StrongDual ℝ V) (u : U),
+  HasFDerivAt (OptimizationDynamics.OptimalControl.Elliptic.state a ha B f)
+    (OptimizationDynamics.OptimalControl.Elliptic.controlToState a ha B) u
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Elliptic.hasFDerivAt_state
+
+/--
+info: @OptimizationDynamics.OptimalControl.Elliptic.hasFDerivAt_reducedObjective : ∀ {U : Type u_1} {V : Type u_2}
+  {H : Type u_3} [inst : NormedAddCommGroup U] [inst_1 : InnerProductSpace ℝ U] [inst_2 : NormedAddCommGroup V]
+  [inst_3 : InnerProductSpace ℝ V] [inst_4 : CompleteSpace V] [inst_5 : NormedAddCommGroup H]
+  [inst_6 : InnerProductSpace ℝ H] (a : V →L[ℝ] V →L[ℝ] ℝ) (ha : IsCoercive a) (B : U →L[ℝ] StrongDual ℝ V)
+  [CompleteSpace U] [CompleteSpace H] (f : StrongDual ℝ V) (C : V →L[ℝ] H) (yd : H) (α : ℝ) (u : U),
+  HasFDerivAt (OptimizationDynamics.OptimalControl.Elliptic.reducedObjective a ha B f C yd α)
+    (B.flip (OptimizationDynamics.OptimalControl.Elliptic.adjointState a ha B f C yd u) + α • (innerSL ℝ) u) u
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Elliptic.hasFDerivAt_reducedObjective
+
+/--
+info: @OptimizationDynamics.OptimalControl.Elliptic.isMinOn_reducedObjective_iff : ∀ {U : Type u_1} {V : Type u_2}
+  {H : Type u_3} [inst : NormedAddCommGroup U] [inst_1 : InnerProductSpace ℝ U] [inst_2 : NormedAddCommGroup V]
+  [inst_3 : InnerProductSpace ℝ V] [inst_4 : CompleteSpace V] [inst_5 : NormedAddCommGroup H]
+  [inst_6 : InnerProductSpace ℝ H] (a : V →L[ℝ] V →L[ℝ] ℝ) (ha : IsCoercive a) (B : U →L[ℝ] StrongDual ℝ V)
+  [CompleteSpace U] [CompleteSpace H] (f : StrongDual ℝ V) (C : V →L[ℝ] H) (yd : H) (α : ℝ) {K : Set U},
+  Convex ℝ K →
+    0 ≤ α →
+      ∀ {u : U},
+        u ∈ K →
+          (IsMinOn (OptimizationDynamics.OptimalControl.Elliptic.reducedObjective a ha B f C yd α) K u ↔
+            ∀ v ∈ K,
+              0 ≤
+                (B (v - u)) (OptimizationDynamics.OptimalControl.Elliptic.adjointState a ha B f C yd u) +
+                  α * inner ℝ u (v - u))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Elliptic.isMinOn_reducedObjective_iff
+
+/--
+info: @OptimizationDynamics.OptimalControl.Elliptic.existsUnique_optimal_control : ∀ {U : Type u_1} {V : Type u_2}
+  {H : Type u_3} [inst : NormedAddCommGroup U] [inst_1 : InnerProductSpace ℝ U] [inst_2 : NormedAddCommGroup V]
+  [inst_3 : InnerProductSpace ℝ V] [inst_4 : CompleteSpace V] [inst_5 : NormedAddCommGroup H]
+  [inst_6 : InnerProductSpace ℝ H] (a : V →L[ℝ] V →L[ℝ] ℝ) (ha : IsCoercive a) (B : U →L[ℝ] StrongDual ℝ V)
+  [CompleteSpace U] [CompleteSpace H] (f : StrongDual ℝ V) (C : V →L[ℝ] H) (yd : H) (α : ℝ) {K : Set U},
+  Convex ℝ K →
+    IsClosed K →
+      K.Nonempty →
+        0 < α →
+          ∃! u, u ∈ K ∧ IsMinOn (OptimizationDynamics.OptimalControl.Elliptic.reducedObjective a ha B f C yd α) K u
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Elliptic.existsUnique_optimal_control

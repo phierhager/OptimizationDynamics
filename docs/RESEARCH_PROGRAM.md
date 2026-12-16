@@ -40,14 +40,19 @@ cases construct closest minima; the convex converse needs no completeness. Actua
 
 **Checked** identifies an implemented interface or reused upstream fact at the exact scope
 stated in its evidence. **Partial** identifies a restricted theorem, interface-only support,
-or a remaining generalization. **Unassessed** means this branch did not audit or develop the
+or a remaining generalization. **Open** identifies an audited entry whose requested theorem
+has not been established. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 19 Checked, 122 Partial, 494 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 19 Checked, 142 Partial, 38 Open, 436 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
 provenance rather than inferring a general literature theorem from a topic name.
+
+The independent P2 branch starts at upstream `6bf23f2eec93709c2a2819d1e09fcb9e0f842933`.
+Its [P2 scope, dependencies and provenance record](P2_FORMALIZATION.md) audits all 64 entries
+in sections 20, 23 and 24 and records the constructed coercive weak-control milestone.
 
 ## Dependency sequence
 
@@ -632,29 +637,29 @@ its existing local and upstream coverage and select a precise full or restricted
 
 | ID | Requested entry | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
-| 20.01 | Probability-measure-valued states. | Unassessed | [FiniteOccupancy](../OptimizationDynamics/Game/MeanField/FiniteOccupancy.lean): Finite discounted occupation vectors, with mass `1/(1-discount)`; not general probability-measure dynamics. |
-| 20.02 | McKean–Vlasov dynamics. | Unassessed | — |
-| 20.03 | Mean-field interactions. | Unassessed | — |
-| 20.04 | Propagation of chaos. | Unassessed | — |
+| 20.01 | Probability-measure-valued states. | Partial | [FiniteOccupancy](../OptimizationDynamics/Game/MeanField/FiniteOccupancy.lean) provides finite unnormalized occupation-vector states with mass `1/(1-discount)`. General probability-measure evolution remains open; no normalization or continuous-state flow is claimed. |
+| 20.02 | McKean–Vlasov dynamics. | Open | Distribution-dependent dynamics and a constructed McKean–Vlasov law are missing. See the [P2 dependency plan](P2_FORMALIZATION.md). |
+| 20.03 | Mean-field interactions. | Partial | [FiniteOccupancy](../OptimizationDynamics/Game/MeanField/FiniteOccupancy.lean) implements additive population-dependent state costs with population-independent transitions. Continuous-state kernels and distribution-dependent dynamics remain. |
+| 20.04 | Propagation of chaos. | Open | No propagation-of-chaos theorem is established. Actual interacting particle laws, limiting dynamics, and quantitative coupling estimates remain. |
 | 20.05 | Representative-agent control problems. | Partial | [FiniteOccupancy](../OptimizationDynamics/Game/MeanField/FiniteOccupancy.lean): A frozen-population finite discounted MDP and existence of an optimal occupancy response. |
 | 20.06 | Mean-field consistency conditions. | Partial | [FiniteExistence](../OptimizationDynamics/Game/MeanField/FiniteExistence.lean): Actual consistent population and stationary randomized policy for continuous additive coupling in the finite discounted model with population-independent transitions. General dynamics and PDE consistency remain. |
 | 20.07 | Mean-field Nash equilibrium. | Partial | [FiniteHistory](../OptimizationDynamics/Game/MeanField/FiniteHistory.lean): A constructed consistent stationary policy minimizes actual expected discounted return against every full-history representative-agent deviation in its frozen population, for the prescribed initial distribution. General spaces, population-dependent dynamics, and PDE games remain. |
 | 20.08 | Mean-field equilibrium existence. | Partial | [FiniteExistence](../OptimizationDynamics/Game/MeanField/FiniteExistence.lean): Continuous coupling gives a VI on the proved compact convex occupancy polytope; its solution constructs population consistency. General measurable and PDE formulations remain. |
 | 20.09 | Lasry–Lions monotonicity. | Partial | [FiniteOccupancy](../OptimizationDynamics/Game/MeanField/FiniteOccupancy.lean): Strict finite-vector coupling monotonicity; non-strict and continuous-state variants remain open. |
 | 20.10 | Mean-field equilibrium uniqueness. | Partial | [FiniteExistence](../OptimizationDynamics/Game/MeanField/FiniteExistence.lean): A unique equilibrium population exists for continuous strictly Lasry–Lions-monotone coupling. Policy uniqueness and PDE solutions are not asserted. |
-| 20.11 | Coupled HJB–Fokker–Planck systems. | Unassessed | — |
-| 20.12 | Variational mean-field games. | Unassessed | — |
-| 20.13 | Potential mean-field games. | Unassessed | — |
-| 20.14 | Mean-field optimal control. | Unassessed | — |
-| 20.15 | Mean-field reinforcement learning. | Unassessed | — |
-| 20.16 | Mean-field fictitious play. | Unassessed | — |
-| 20.17 | Mean-field mirror descent. | Unassessed | — |
-| 20.18 | Finite-agent approximation. | Unassessed | — |
-| 20.19 | Approximate Nash guarantees for finite populations. | Unassessed | — |
-| 20.20 | Lions derivatives. | Unassessed | — |
-| 20.21 | Wasserstein differentiability. | Unassessed | — |
-| 20.22 | Master equations. | Unassessed | — |
-| 20.23 | Common-noise mean-field games. | Unassessed | — |
+| 20.11 | Coupled HJB–Fokker–Planck systems. | Open | Constructed coupled HJB–Fokker–Planck solutions and verification remain; finite discounted occupancy balance is not this PDE system. |
+| 20.12 | Variational mean-field games. | Partial | [FiniteExistence](../OptimizationDynamics/Game/MeanField/FiniteExistence.lean) proves exact equilibrium–VI equivalence on the finite discounted occupancy polytope. Continuous-state variational/PDE formulations and convex-potential optimization remain. |
+| 20.13 | Potential mean-field games. | Open | An actual population potential and its optimization–equilibrium characterization have not been established. Reuse the finite occupancy geometry first. |
+| 20.14 | Mean-field optimal control. | Open | Planner optimization with population-dependent running cost, its marginal-cost derivative, and the general mean-field control problem remain. |
+| 20.15 | Mean-field reinforcement learning. | Open | No mean-field reinforcement-learning convergence theorem is established; finite MFG equilibrium existence is separate from learning. |
+| 20.16 | Mean-field fictitious play. | Open | Actual population-response averaging dynamics and convergence for mean-field fictitious play remain. |
+| 20.17 | Mean-field mirror descent. | Open | Mean-field mirror iterates, their measure/population geometry, and a convergence theorem remain; generic mirror theory is reusable input. |
+| 20.18 | Finite-agent approximation. | Open | A finite-agent stochastic model and a proved approximation to the mean-field law remain. |
+| 20.19 | Approximate Nash guarantees for finite populations. | Open | Finite-player unilateral deviation bounds from an actual mean-field approximation remain; representative-agent full-history optimality alone does not supply them. |
+| 20.20 | Lions derivatives. | Open | Law lifts, Lions derivatives, and their calculus are not established. |
+| 20.21 | Wasserstein differentiability. | Open | Transport tangent directions and differentiability of actual measure functionals remain; a coupling-cost definition does not supply this calculus. |
+| 20.22 | Master equations. | Open | A master-equation formulation and its existence/verification require the missing measure differentiation and MFG dynamics. |
+| 20.23 | Common-noise mean-field games. | Open | Conditional population laws, common-noise dynamics, and equilibrium theory remain. |
 
 ## 21. Distributed and decentralized optimization — P1
 
@@ -710,52 +715,52 @@ its existing local and upstream coverage and select a precise full or restricted
 
 | ID | Requested entry | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
-| 23.01 | General Wasserstein metric construction. | Unassessed | — |
-| 23.02 | Coupling gluing lemma. | Unassessed | — |
-| 23.03 | Optimal coupling existence. | Unassessed | — |
-| 23.04 | Kantorovich duality. | Unassessed | — |
-| 23.05 | Brenier theorem. | Unassessed | — |
-| 23.06 | Entropic optimal transport. | Unassessed | — |
-| 23.07 | Sinkhorn convergence. | Unassessed | — |
-| 23.08 | Wasserstein geodesics. | Unassessed | — |
-| 23.09 | Displacement convexity. | Unassessed | — |
-| 23.10 | Wasserstein barycenters. | Unassessed | — |
-| 23.11 | Measure-valued variational inequalities. | Unassessed | — |
-| 23.12 | Extended free-energy functionals. | Unassessed | — |
-| 23.13 | JKO minimizer existence. | Unassessed | — |
-| 23.14 | JKO continuum limits. | Unassessed | — |
-| 23.15 | Wasserstein gradient flows. | Unassessed | — |
-| 23.16 | Evolution variational inequalities in metric spaces. | Unassessed | — |
-| 23.17 | Fokker–Planck identification. | Unassessed | — |
-| 23.18 | Langevin invariant measures. | Unassessed | — |
-| 23.19 | Langevin discretization bias. | Unassessed | — |
-| 23.20 | Nonasymptotic sampling guarantees. | Unassessed | — |
-| 23.21 | Particle approximation schemes. | Unassessed | — |
-| 23.22 | Schrödinger bridge problems. | Unassessed | — |
-| 23.23 | Wasserstein distributionally robust optimization. | Unassessed | — |
+| 23.01 | General Wasserstein metric construction. | Partial | [Basic](../OptimizationDynamics/ForMathlib/Probability/Wasserstein/Basic.lean) defines the W1 coupling infimum, self-cost, symmetry, moment finiteness and expectation bounds; [Two](../OptimizationDynamics/ForMathlib/Probability/Wasserstein/Two.lean) gives quadratic cost and second-moment finiteness. Gluing, triangle inequalities, separation, and general Wasserstein metric/completeness constructions remain. |
+| 23.02 | Coupling gluing lemma. | Open | No coupling-gluing construction is established in the current transport API. Conditional-kernel/disintegration reuse must be audited before proving the triangle inequality. |
+| 23.03 | Optimal coupling existence. | Partial | [Real](../OptimizationDynamics/ForMathlib/Probability/Wasserstein/Real.lean) constructs an optimal W1 quantile coupling on the real line. [Finite](../OptimizationDynamics/Game/Transport/Finite.lean) proves optimal sorted equal-weight quadratic matching. General finite-marginal and Polish-space optimal-plan existence remain. |
+| 23.04 | Kantorovich duality. | Partial | [Basic](../OptimizationDynamics/ForMathlib/Probability/Wasserstein/Basic.lean) proves the easy Lipschitz expectation bound from couplings. Strong Kantorovich or Kantorovich–Rubinstein duality and dual attainment remain. |
+| 23.05 | Brenier theorem. | Open | Brenier transport-map existence, convex-potential representation, and the required absolute-continuity hypotheses are not established. |
+| 23.06 | Entropic optimal transport. | Open | An actual entropic transport objective, minimizer construction, and its optimality theory remain. |
+| 23.07 | Sinkhorn convergence. | Open | Actual Sinkhorn scaling iterates and convergence under discharged marginal/support assumptions remain. |
+| 23.08 | Wasserstein geodesics. | Open | No actual Wasserstein geodesic construction is established. The abstract anchored-geodesic inequalities do not provide a measure-space instance. |
+| 23.09 | Displacement convexity. | Open | Displacement convexity of actual measure energies is not established; abstract geodesic convexity is a separate hypothesis. |
+| 23.10 | Wasserstein barycenters. | Open | Wasserstein barycenter existence, characterization, and approximation remain. |
+| 23.11 | Measure-valued variational inequalities. | Open | A measure-valued VI formulation with proved measure-space existence/optimality remains; finite occupancy VIs do not supply a general measure theorem. |
+| 23.12 | Extended free-energy functionals. | Open | Extended entropy, potential and interaction energies with their domains, lower semicontinuity and coercivity remain. The current JKO objective takes a finite real energy. |
+| 23.13 | JKO minimizer existence. | Partial | [JKO](../OptimizationDynamics/Dynamics/OptimalTransport/JKO.lean) defines actual minimizing steps and proves dissipation and total displacement conditional on those steps. It does not construct general Wasserstein minimizers. Compactness and lower semicontinuity of the actual penalized energies remain. |
+| 23.14 | JKO continuum limits. | Partial | [Limit](../OptimizationDynamics/Dynamics/MinimizingMovement/Limit.lean) constructs continuum limits in complete compatible anchored metric geometries for finite energies with the stated convexity, epigraph and slope assumptions. A Wasserstein realization and general JKO limit theorem remain. |
+| 23.15 | Wasserstein gradient flows. | Partial | [EVI](../OptimizationDynamics/Dynamics/MinimizingMovement/EVI.lean) and [Limit](../OptimizationDynamics/Dynamics/MinimizingMovement/Limit.lean) provide metric EVI contraction and constructed flows under explicit geometric/energy assumptions. The Wasserstein instance and diffusion/energy identification remain. |
+| 23.16 | Evolution variational inequalities in metric spaces. | Partial | [EVI](../OptimizationDynamics/Dynamics/MinimizingMovement/EVI.lean) proves contraction/uniqueness for integrated metric EVIs. [Limit](../OptimizationDynamics/Dynamics/MinimizingMovement/Limit.lean) constructs flows for finite lower-bounded energies with closed epigraphs, nonnegative curvature and finite initial slope in complete compatible anchored geometries. Extended energies and more general curvature/domain hypotheses remain. |
+| 23.17 | Fokker–Planck identification. | Open | Fokker–Planck identification from an actual stochastic or Wasserstein flow is not established. |
+| 23.18 | Langevin invariant measures. | Open | A constructed Langevin diffusion and a proved invariant Gibbs law remain. The [synchronous ULA estimate](../OptimizationDynamics/Convergence/Langevin/Synchronous.lean) is only a same-noise pathwise contraction. |
+| 23.19 | Langevin discretization bias. | Open | Langevin discretization bias against a constructed continuous-time invariant law remains; same-noise iterate contraction is not a bias bound. |
+| 23.20 | Nonasymptotic sampling guarantees. | Open | Nonasymptotic sampling error to an identified target law remains; pathwise stability alone does not establish a sampling guarantee. |
+| 23.21 | Particle approximation schemes. | Open | Actual interacting particle approximations and quantitative convergence to the intended measure dynamics remain. |
+| 23.22 | Schrödinger bridge problems. | Open | Schrödinger bridge formulation, entropy-minimizer existence, and bridge optimality remain. |
+| 23.23 | Wasserstein distributionally robust optimization. | Open | Optimization over actual Wasserstein ambiguity sets, attained robust values, and duality remain. |
 
 ## 24. PDE-constrained optimization — P2
 
 | ID | Requested entry | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
-| 24.01 | Sobolev-space control formulations. | Unassessed | — |
-| 24.02 | Weak PDE solution interfaces. | Unassessed | — |
-| 24.03 | Elliptic PDE control. | Unassessed | — |
-| 24.04 | Parabolic PDE control. | Unassessed | — |
-| 24.05 | Hyperbolic PDE control. | Unassessed | — |
-| 24.06 | Control-to-state regularity. | Unassessed | — |
-| 24.07 | PDE adjoint equations. | Unassessed | — |
-| 24.08 | Reduced functional derivatives. | Unassessed | — |
-| 24.09 | Distributed and boundary controls. | Unassessed | — |
-| 24.10 | State-constrained PDE optimization. | Unassessed | — |
-| 24.11 | PDE optimality systems. | Unassessed | — |
-| 24.12 | Infinite-dimensional optimal control. | Unassessed | — |
-| 24.13 | PDE-constrained Nash games. | Unassessed | — |
-| 24.14 | Shape optimization. | Unassessed | — |
-| 24.15 | Topology optimization. | Unassessed | — |
-| 24.16 | Galerkin discretization. | Unassessed | — |
-| 24.17 | Finite-element optimization error bounds. | Unassessed | — |
-| 24.18 | Mesh-independent convergence. | Unassessed | — |
+| 24.01 | Sobolev-space control formulations. | Open | A concrete Sobolev state/control realization, trace maps, and coercivity from domain data remain. The abstract [elliptic guide](P2_FORMALIZATION.md) does not assume these conclusions. |
+| 24.02 | Weak PDE solution interfaces. | Partial | [Variational](../OptimizationDynamics/PDE/Elliptic/Variational.lean) constructs unique weak solutions for every continuous-dual load of a bounded coercive bilinear form on a real Hilbert space, with stability and a transposed adjoint solver. Concrete distributional/Sobolev PDE realizations and noncoercive equations remain. |
+| 24.03 | Elliptic PDE control. | Partial | [Elliptic](../OptimizationDynamics/OptimalControl/Elliptic.lean) constructs state and adjoint solutions, reduced derivatives and a unique regularized optimum on any nonempty closed convex control set for an abstract coercive weak equation. A concrete elliptic differential operator, boundary conditions and Sobolev instantiation remain. |
+| 24.04 | Parabolic PDE control. | Open | Parabolic controlled-state well-posedness, evolution-space regularity, and the backward PDE adjoint remain. |
+| 24.05 | Hyperbolic PDE control. | Open | Controlled hyperbolic PDE solutions, admissible controls and optimality remain; existing scalar transport comparison is not a hyperbolic control theorem. |
+| 24.06 | Control-to-state regularity. | Partial | [Elliptic](../OptimizationDynamics/OptimalControl/Elliptic.lean) constructs an affine control-to-state map, proves its actual Fréchet derivative, and bounds state differences by `‖B‖/c` times the control difference. Nonlinear/evolution equations and concrete PDE regularity remain. |
+| 24.07 | PDE adjoint equations. | Partial | [Variational](../OptimizationDynamics/PDE/Elliptic/Variational.lean) constructs the transposed weak solver and proves state–adjoint duality for nonsymmetric forms. [Elliptic](../OptimizationDynamics/OptimalControl/Elliptic.lean) constructs the adjoint for the actual observation residual. Concrete PDE and evolution adjoints remain. |
+| 24.08 | Reduced functional derivatives. | Partial | [Elliptic](../OptimizationDynamics/OptimalControl/Elliptic.lean) computes the actual reduced Fréchet derivative as the control-load action on the constructed weak adjoint plus the control regularization derivative. General nonlinear/PDE-specific derivatives remain. |
+| 24.09 | Distributed and boundary controls. | Partial | [Elliptic](../OptimizationDynamics/OptimalControl/Elliptic.lean) allows arbitrary bounded control-load maps into the continuous dual. A concrete distributed forcing map or boundary trace/load must still be constructed and checked in the chosen PDE spaces. |
+| 24.10 | State-constrained PDE optimization. | Open | State-constrained PDE optimization and multiplier existence are not established; closed convex control constraints do not cover constraints on the state. |
+| 24.11 | PDE optimality systems. | Partial | [Elliptic](../OptimizationDynamics/OptimalControl/Elliptic.lean) proves the state–adjoint variational inequality necessary and sufficient for a global regularized optimum on convex control sets, with constructed solutions and optimizer. Nonlinear, evolution and state-constrained systems remain. |
+| 24.12 | Infinite-dimensional optimal control. | Partial | [LinearQuadratic](../OptimizationDynamics/OptimalControl/LinearQuadratic.lean) and [Elliptic](../OptimizationDynamics/OptimalControl/Elliptic.lean) construct unique regularized optimal controls on nonempty closed convex sets in arbitrary real Hilbert spaces, without compactness or finite dimension. General dynamical and nonlinear infinite-dimensional control remains. |
+| 24.13 | PDE-constrained Nash games. | Open | An actual PDE-constrained multi-player model, coupled adjoints and Nash existence remain. Single-controller weak optimization does not establish a Nash theorem. |
+| 24.14 | Shape optimization. | Open | Domain perturbations, shape derivatives and shape-optimum existence are not established. |
+| 24.15 | Topology optimization. | Open | Admissible material/topology designs, relaxed existence and sensitivity theory remain. |
+| 24.16 | Galerkin discretization. | Partial | [Galerkin](../OptimizationDynamics/PDE/Elliptic/Galerkin.lean) constructs discrete weak solutions on every complete linear trial space, proves Galerkin orthogonality and Céa best approximation with constant `‖a‖/c`, without symmetry. Concrete element spaces and approximation estimates remain. |
+| 24.17 | Finite-element optimization error bounds. | Partial | [Galerkin](../OptimizationDynamics/PDE/Elliptic/Galerkin.lean) proves state best approximation; [LinearQuadratic](../OptimizationDynamics/OptimalControl/LinearQuadratic.lean) bounds control error by the actual continuous/discrete tracking-gradient discrepancy divided by the positive regularization. Concrete finite-element interpolation rates and their PDE-control instantiation remain. |
+| 24.18 | Mesh-independent convergence. | Open | Convergence of an actual PDE optimization algorithm uniformly over meshes remains. The trial-space-independent Céa constant is an error/stability estimate, not algorithmic mesh-independent convergence. |
 
 ## 25. Control-theoretic analysis of algorithms — P1
 

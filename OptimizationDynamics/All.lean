@@ -407,9 +407,13 @@ public import OptimizationDynamics.Operator.SmoothGradient
 public import OptimizationDynamics.Operator.SmoothInterpolation
 public import OptimizationDynamics.Operator.StrongSmoothInterpolation
 public import OptimizationDynamics.Operator.Yosida
+public import OptimizationDynamics.OptimalControl.Elliptic
 public import OptimizationDynamics.OptimalControl.FiniteHorizon
+public import OptimizationDynamics.OptimalControl.LinearQuadratic
 public import OptimizationDynamics.Oracle.ApproxMin
 public import OptimizationDynamics.Oracle.LinearSpan
+public import OptimizationDynamics.PDE.Elliptic.Galerkin
+public import OptimizationDynamics.PDE.Elliptic.Variational
 public import OptimizationDynamics.PDE.HamiltonJacobi.HopfLax
 public import OptimizationDynamics.PDE.TransportDamping.Barriers
 public import OptimizationDynamics.PDE.TransportDamping.Comparison

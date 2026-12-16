@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 593 literature results, 2 original results, 239 folklore facts.
+Summary: 593 literature results, 2 original results, 252 folklore facts.
 
 ## Results from the literature
 
@@ -729,6 +729,19 @@ Summary: 593 literature results, 2 original results, 239 folklore facts.
 | `OptimizationDynamics.IsMetricProjection.firmlyNonexpansive` | **Firm nonexpansiveness** of the metric projection: `‖P a - P b‖² ≤ ⟪P a - P b, a - b⟫`. |
 | `OptimizationDynamics.KKM.IsKKMMap.exists_mem_forall_mem` | A KKM family with fibers closed only relative to a nonempty compact convex domain has a common point in that domain. No Hausdorff assumption or ambient closedness is required. |
 | `OptimizationDynamics.MirrorMapOn.hasDerivWithinAt_fenchelCoupling` | Along a score path differentiable within a set `S ⊆ ℝ`, the Fenchel coupling to a fixed `p` changes at rate `y' (Q y - p)`. |
+| `OptimizationDynamics.OptimalControl.Elliptic.existsUnique_optimal_control` | Positive regularization constructs a unique optimal control for the coercive weak equation on every nonempty closed convex admissible set. |
+| `OptimizationDynamics.OptimalControl.Elliptic.hasFDerivAt_reducedObjective` | A machine-checked reduced derivative obtained from the constructed state and weak adjoint, rather than from an assumed differentiability certificate. |
+| `OptimizationDynamics.OptimalControl.Elliptic.hasFDerivAt_state` | State differentiation follows from the actual affine solution operator. |
+| `OptimizationDynamics.OptimalControl.Elliptic.isMinOn_reducedObjective_iff` | The state–adjoint variational inequality is necessary and sufficient for a global optimum on a convex admissible control set. |
+| `OptimizationDynamics.OptimalControl.existsUnique_tracking_minimizer` | Positive regularization constructs a unique optimal control on every nonempty closed convex admissible set. No optimal-control witness, compactness, finite dimension, or coercivity of the observation map is assumed. |
+| `OptimizationDynamics.OptimalControl.hasFDerivAt_trackingObjective` | The derivative is computed from the actual observation map and its adjoint. |
+| `OptimizationDynamics.OptimalControl.isMinOn_trackingObjective_iff` | On a convex admissible set, the quadratic tracking minimum is exactly the Stampacchia variational inequality for its computed derivative. |
+| `OptimizationDynamics.OptimalControl.tracking_minimizer_perturbation` | Two quadratic tracking problems on the same convex control set have optimal controls separated by at most their gradient discrepancy divided by the positive regularization parameter. This gives an operator-approximation error estimate without an interior-control assumption. |
+| `OptimizationDynamics.PDE.Elliptic.galerkinSolutionOperator_spec` | The constructed Galerkin solution satisfies the weak equation on every trial test vector. |
+| `OptimizationDynamics.PDE.Elliptic.galerkin_error_le` | Céa's estimate for the actual continuous and discrete weak solutions of a possibly nonsymmetric coercive form. The constant is independent of the trial space. |
+| `OptimizationDynamics.PDE.Elliptic.solutionOperator_adjoint_pairing` | Weak state and adjoint solutions satisfy the duality identity, including for nonsymmetric forms. |
+| `OptimizationDynamics.PDE.Elliptic.solutionOperator_spec` | The constructed state satisfies the weak equation for every test vector. |
+| `OptimizationDynamics.PDE.Elliptic.solutionOperator_stability` | Load perturbations give a sharp inverse-coercivity stability bound. |
 | `OptimizationDynamics.ParametricOptimization.exists_continuous_minimizer` | When each minimizer fiber has at most one point, Berge's theorem constructs a continuous minimizing selection. The minimizers' existence is obtained from compactness, not assumed. |
 | `OptimizationDynamics.ParametricOptimization.exists_measurable_maximizer` | **Measurable maximum selection with varying constraints.** A compact-valued measurable constraint correspondence supplies an everywhere measurable optimizer, without a common compact container, a source topology, or a supplied optimum. |
 | `OptimizationDynamics.ParametricOptimization.exists_measurable_minimizer` | **Measurable minimum selection with varying constraints.** Nonempty compact fibers and the Caratheodory section assumptions construct an everywhere measurable minimizing choice. |

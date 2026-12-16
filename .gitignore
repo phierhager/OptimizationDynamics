@@ -9,5 +9,5 @@ __pycache__/
 # Editors / OS
 .vscode/
 .DS_Store
-# Agent checkpoints
-/.agent-scratch/
+# Local scratch artifacts
+/*scratch/

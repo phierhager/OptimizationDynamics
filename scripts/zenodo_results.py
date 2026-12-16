@@ -7,6 +7,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -45,12 +46,23 @@ class NoCredentialRedirect(urllib.request.HTTPRedirectHandler):
 class ZenodoClient:
     """Use a securely supplied production credential without putting it in URLs or logs."""
 
-    def __init__(self, token: str) -> None:
+    def __init__(
+        self, token: str, *, publisher: str | None = None, account_id: int | None = None
+    ) -> None:
         """Create a client only when an actual access token is available."""
         self.token = token.strip()
         if not self.token:
             raise ValueError("Configure ZENODO_ACCESS_TOKEN securely in the environment")
         self.opener = urllib.request.build_opener(NoCredentialRedirect())
+        self.publisher = publisher
+        self.account_id = account_id
+
+    def check_owner(self, draft: Json) -> None:
+        """Check the deposit owner against the selected personal credential profile."""
+        if not self.publisher or self.account_id is None or draft.get("owner") != self.account_id:
+            raise ValueError(
+                "Zenodo deposit owner differs from the selected personal publisher profile"
+            )
 
     @staticmethod
     def target(path: str) -> str:
@@ -125,6 +137,25 @@ class ZenodoClient:
             raise ValueError("Draft archive was truncated")
         return checksum.hexdigest()
 
+    def matching_deposits(self, identifier: str, metadata_hash: str) -> list[Json]:
+        """Recover owned deposits after receipt loss, without depending on public indexing."""
+        matches: list[Json] = []
+        for page in range(1, 101):
+            rows = cast(object, self.request(f"deposit/depositions?size=100&page={page}"))
+            if not isinstance(rows, list):
+                raise ValueError("Zenodo did not return the owned deposit inventory")
+            for row in rows:
+                metadata = row.get("metadata", {})
+                if identifier in metadata.get("keywords", []) and metadata_hash in metadata.get(
+                    "description", ""
+                ):
+                    matches.append(row)
+            if len(rows) < 100:
+                return matches
+        raise ValueError(
+            "Owned deposit inventory exceeds the safe scan limit; reconcile before staging"
+        )
+
 
 def registry_state(root: Path) -> tuple[Json, Json, Json, Json]:
     """Load complete metadata and validate both recorded and actual human evidence."""
@@ -168,6 +199,8 @@ def file_download(file: Json) -> str:
 def stage_release(root: Path, release: Path, identifier: str, client: ZenodoClient) -> Json:
     """Upload a private, independently checkable draft and record its real reserved DOI."""
     catalogue, reviews, policy, publications = registry_state(root)
+    if not client.publisher:
+        raise ValueError("Staging requires the personal publisher login")
     record, rev = result_revision(catalogue, identifier)
     entries = {entry.key: entry for entry in parse(read_file(root, "docs/references.bib").decode())}
     if readiness(rev, set(entries)):
@@ -198,6 +231,10 @@ def stage_release(root: Path, release: Path, identifier: str, client: ZenodoClie
         None,
     )
     if existing:
+        if existing.get("publisher") != client.publisher or (
+            client.account_id is not None and existing.get("zenodo_owner_id") != client.account_id
+        ):
+            raise ValueError("This revision was staged by another personal publisher profile")
         if existing["archive_sha256"] != checksum:
             raise ValueError("A staged revision is immutable; prepare a new result revision")
         return cast(Json, existing)
@@ -252,14 +289,41 @@ def stage_release(root: Path, release: Path, identifier: str, client: ZenodoClie
         deposition_id = receipt["deposition_id"]
         draft = client.request(f"deposit/depositions/{deposition_id}")
     else:
-        if previous_publication:
+        recovered = client.matching_deposits(identifier, subject(record, rev))
+        if len(recovered) > 1:
+            raise ValueError("Multiple deposits match this revision; reconcile them before staging")
+        if recovered:
+            draft = client.request(f"deposit/depositions/{recovered[0]['id']}")
+            if draft.get("submitted"):
+                raise ValueError(
+                    "This revision is already published; reconcile its publication ledger"
+                )
+        elif previous_publication:
             previous_id = previous_publication["record_url"].rsplit("/", 1)[1]
-            previous = client.request(
-                f"deposit/depositions/{previous_id}/actions/newversion", method="POST"
-            )
-            draft = client.request(previous["links"]["latest_draft"])
+            previous = client.request(f"deposit/depositions/{previous_id}")
+            latest_draft = previous.get("links", {}).get("latest_draft")
+            if latest_draft:
+                # The newversion response or receipt may have been lost before metadata seeding.
+                draft = client.request(latest_draft)
+                if draft.get("submitted") or str(draft["id"]) == previous_id:
+                    latest_draft = None
+                elif identifier not in draft.get("metadata", {}).get("keywords", []) or draft[
+                    "metadata"
+                ].get("version") not in {str(previous_publication["version"]), str(rev["version"])}:
+                    raise ValueError(
+                        "An unrelated draft exists for this concept; reconcile before staging"
+                    )
+            if not latest_draft:
+                previous = client.request(
+                    f"deposit/depositions/{previous_id}/actions/newversion", method="POST"
+                )
+                draft = client.request(previous["links"]["latest_draft"])
         else:
-            draft = client.request("deposit/depositions", method="POST", payload={})
+            # Seed identity atomically with creation so a lost response remains discoverable.
+            initial_metadata = dict(metadata, prereserve_doi=True)
+            draft = client.request(
+                "deposit/depositions", method="POST", payload={"metadata": initial_metadata}
+            )
         deposition_id = draft["id"]
         write_json(
             checkpoint,
@@ -269,6 +333,12 @@ def stage_release(root: Path, release: Path, identifier: str, client: ZenodoClie
                 "metadata_sha256": subject(record, rev),
             },
         )
+    if client.account_id is None:
+        owner = draft.get("owner")
+        if not isinstance(owner, int) or isinstance(owner, bool) or owner < 1:
+            raise ValueError("Zenodo did not identify the authenticated draft owner")
+        client.account_id = owner
+    client.check_owner(draft)
     if draft.get("submitted"):
         raise ValueError("The staging receipt refers to an already published record")
     # A new Zenodo version inherits its predecessor's file. Remove that copy from the
@@ -308,6 +378,8 @@ def stage_release(root: Path, release: Path, identifier: str, client: ZenodoClie
     if client.uploaded_sha256(file_download(deposited), len(content)) != checksum:
         raise ValueError("Actual staged archive bytes differ from the approved release")
     intent = {
+        "publisher": client.publisher,
+        "zenodo_owner_id": client.account_id,
         "result_id": identifier,
         "version": rev["version"],
         "deposition_id": deposition_id,
@@ -324,6 +396,22 @@ def stage_release(root: Path, release: Path, identifier: str, client: ZenodoClie
     write_json(root / "registry/publication-intents.json", intents)
     write_json(release / f"{identifier}-staged-metadata.json", draft["metadata"])
     print(f"Staged private draft {deposition_id}; reserved DOI {reserved}; approval pending.")
+    marker = (
+        f"Result-Registry-Publication-Approval: doi_publication {identifier} "
+        f"v{rev['version']} sha256:{digest(intent)}"
+    )
+    print("To approve this exact archival publication and attribution, post:\n" + marker)
+    if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
+        with Path(summary).open("a") as report:
+            report.write(
+                f"## Staged scholarly output\n\n{identifier} v{rev['version']}\n\n"
+                f"Draft: {intent['deposit_url']}\n\nReserved DOI: `{reserved}`\n\n"
+                f"Archive SHA-256: `{checksum}`\n\n"
+                "Inspect the staged metadata and archive in the workflow artifact. "
+                "To approve archival publication and attribution, post the exact marker "
+                "as an issue or PR comment. This does not certify originality.\n\n"
+                f"```text\n{marker}\n```\n"
+            )
     return intent
 
 
@@ -343,8 +431,26 @@ def publish_intent(root: Path, intent_hash: str, client: ZenodoClient) -> Json:
     )
     if existing:
         return cast(Json, existing)
+    if (
+        intent.get("publisher") != client.publisher
+        or (client.account_id is not None and intent.get("zenodo_owner_id") != client.account_id)
+        or not client.publisher
+    ):
+        raise ValueError(
+            "Publication requires the personal credential profile bound to this intent"
+        )
+    if not any(
+        r["subject_sha256"] == intent_hash
+        and r["reviewer"] == client.publisher
+        and r["scope"] == "doi_publication"
+        and r["decision"] in {"approved", "attested"}
+        for r in reviews["reviews"]
+    ):
+        raise ValueError("The personal publisher must approve the exact archive and attribution")
+    client.account_id = intent["zenodo_owner_id"]
     deposition_id = intent["deposition_id"]
     draft = client.request(f"deposit/depositions/{deposition_id}")
+    client.check_owner(draft)
     if not draft.get("submitted"):
         if digest(draft["metadata"]) != intent["deposition_metadata_sha256"]:
             raise ValueError("Zenodo metadata changed after publication approval")
@@ -385,6 +491,23 @@ def publish_intent(root: Path, intent_hash: str, client: ZenodoClient) -> Json:
     return publication
 
 
+def personal_client() -> ZenodoClient:
+    """Load only the selected person's credential profile; never infer a repository owner."""
+    publisher = os.environ.get("ZENODO_PUBLISHER", "")
+    owner = os.environ.get("ZENODO_ACCOUNT_ID", "")
+    if not re.fullmatch(r"[A-Za-z0-9-]+", publisher):
+        raise ValueError("Configure the authenticated ZENODO_PUBLISHER login")
+    if owner and (not owner.isdecimal() or int(owner) < 1):
+        raise ValueError("ZENODO_ACCOUNT_ID must be the actual numeric account identifier")
+    if (profile := os.environ.get("ZENODO_PROFILE_LOGIN")) and profile != publisher:
+        raise ValueError("The personal credential profile belongs to another publisher")
+    return ZenodoClient(
+        os.environ.get("ZENODO_ACCESS_TOKEN", ""),
+        publisher=publisher,
+        account_id=int(owner) if owner else None,
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     """Stage a reviewed archive or publish a separately approved exact intent."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -394,7 +517,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--intent-sha256")
     args = parser.parse_args(argv)
     try:
-        client = ZenodoClient(os.environ.get("ZENODO_ACCESS_TOKEN", ""))
+        client = personal_client()
         if args.command == "stage":
             if args.release is None or not args.id:
                 raise ValueError("stage requires --release and --id")

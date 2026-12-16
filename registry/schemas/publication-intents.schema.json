@@ -55,6 +55,14 @@
           "prepared_date": {
             "type": "string",
             "format": "date"
+          },
+          "publisher": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-]+$"
+          },
+          "zenodo_owner_id": {
+            "type": "integer",
+            "minimum": 1
           }
         },
         "required": [

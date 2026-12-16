@@ -1,12 +1,12 @@
-name: Prepare or publish theorem archives
+name: Prepare theorem archives
 
 on:
   workflow_dispatch:
     inputs:
       operation:
-        description: "Prepare archives, stage a private draft, or publish an approved intent"
+        description: "Prepare archives or stage a private draft"
         type: choice
-        options: [prepare, stage, publish]
+        options: [prepare, stage]
         default: prepare
         required: true
       version:
@@ -18,23 +18,21 @@ on:
       ids:
         description: "Comma-separated permanent IDs; stage requires exactly one"
         required: false
-      intent_sha256:
-        description: "Exact committed and human-approved publication-intent hash (publish only)"
-        required: false
 
 permissions:
-  contents: read
+  contents: write
   pull-requests: read
 
 concurrency:
-  group: research-release
+  group: scholarly-publication
   cancel-in-progress: false
 
 jobs:
   research:
     # Never expose a publishing credential to pull-request code or arbitrary branches.
-    if: github.ref == 'refs/heads/main'
+    if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
+    environment: zenodo-${{ github.actor }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -54,7 +52,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: python scripts/result_registry.py validate --verify --check-remote-reviews
       - name: Prepare exact per-theorem archives
-        if: inputs.operation != 'publish'
+        if: inputs.operation == 'prepare' || inputs.operation == 'stage'
         env:
           RESEARCH_VERSION: ${{ inputs.version }}
           RESEARCH_DATE: ${{ inputs.date }}
@@ -65,11 +63,18 @@ jobs:
           python scripts/result_registry.py prepare-release \
             --release-version "$RESEARCH_VERSION" --release-date "$RESEARCH_DATE" \
             --output "$RUNNER_TEMP/research-release" "${args[@]}"
+      - name: Verify the interacting person's credential profile
+        if: inputs.operation == 'stage'
+        env:
+          ZENODO_PROFILE_LOGIN: ${{ vars.ZENODO_PROFILE_LOGIN }}
+        run: test "$ZENODO_PROFILE_LOGIN" = "$GITHUB_ACTOR"
       - name: Stage a private draft and verify uploaded bytes
         if: inputs.operation == 'stage'
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          ZENODO_ACCESS_TOKEN: ${{ secrets.ZENODO_ACCESS_TOKEN }}
+          ZENODO_ACCESS_TOKEN: ${{ secrets.ZENODO_PERSONAL_TOKEN }}
+          ZENODO_PUBLISHER: ${{ github.actor }}
+          ZENODO_PROFILE_LOGIN: ${{ vars.ZENODO_PROFILE_LOGIN }}
           RESEARCH_IDS: ${{ inputs.ids }}
         run: |
           if [[ ! "$RESEARCH_IDS" =~ ^ODR-[0-9a-f]{32}$ ]]; then
@@ -77,18 +82,14 @@ jobs:
             exit 1
           fi
           python scripts/zenodo_results.py stage --release "$RUNNER_TEMP/research-release" --id "$RESEARCH_IDS"
-      - name: Publish only the exact separately approved DOI and archive intent
-        if: inputs.operation == 'publish'
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          ZENODO_ACCESS_TOKEN: ${{ secrets.ZENODO_ACCESS_TOKEN }}
-          INTENT_SHA256: ${{ inputs.intent_sha256 }}
+      - name: Commit the staged intent before requesting approval
+        if: inputs.operation == 'stage'
         run: |
-          if [[ ! "$INTENT_SHA256" =~ ^[0-9a-f]{64}$ ]]; then
-            echo 'Publish requires a committed, explicitly human-approved intent hash.' >&2
-            exit 1
+          git add registry/publication-intents.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Record checksum-verified archival publication intent'
+            git push origin HEAD
           fi
-          python scripts/zenodo_results.py publish --intent-sha256 "$INTENT_SHA256"
       - name: Preserve exact drafts, intent ledger and observed publication ledger
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -99,15 +100,4 @@ jobs:
             registry/publication-intents.json
             registry/publications.json
             .lake/build/published-result-verification.json
-          if-no-files-found: error
-      - name: Generate the verified public catalogue
-        if: inputs.operation == 'publish'
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: python scripts/result_registry.py build --check-remote-reviews --output "$RUNNER_TEMP/theorem-catalogue"
-      - if: inputs.operation == 'publish'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: published-theorem-catalogue
-          path: ${{ runner.temp }}/theorem-catalogue
           if-no-files-found: error

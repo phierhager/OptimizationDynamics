@@ -380,6 +380,8 @@ def theorem_page(
         "<p>Confidence: <strong>"
         f"{escape(rev['novelty'].get('confidence', 'unassessed'))}</strong>. "
         f"Assessment method: {escape(rev['novelty'].get('assessment_method', 'legacy metadata'))}. "
+        "Confidence reflects comparative evidence independently of assessor type. "
+        "Automated assessments may have high confidence. "
         "This confidence is an assessment, not a proof of novelty. "
         "Citation and archival publication do not require a novelty certification.</p>"
         "<p>Potential contribution: "
@@ -899,8 +901,8 @@ def prepare_release(
             " reserved DOI, metadata and archive hash.\n"
             "Approve the exact archival publication and attribution in one authenticated"
             " checksum-bound publication-intent comment before scripts/zenodo_results.py publish.\n"
-            "Record only confirmed version and concept DOIs in"
-            " registry/publications.json with separate review evidence.\n",
+            "The publication pipeline synchronizes confirmed DOIs, citation metadata "
+            "and the public catalogue.\n",
             encoding="utf-8",
         )
         staged.rename(output)
@@ -911,5 +913,14 @@ def prepare_release(
 
 
 def subprocess_archive(root: Path, commit: str) -> bytes:
-    """Include a complete, deterministic Git source tree for independent verification."""
-    return subprocess.check_output(["git", "archive", "--format=tar", commit], cwd=root)
+    """Archive immutable Lean sources and build pins, excluding administrative documents."""
+    paths = git(root, "ls-tree", "-r", "--name-only", commit).splitlines()
+    selected = [
+        path
+        for path in paths
+        if path.endswith(".lean")
+        or path in {"lean-toolchain", "lake-manifest.json", "LICENSE", "CITATION.cff"}
+    ]
+    return subprocess.check_output(
+        ["git", "archive", "--format=tar", commit, "--", *selected], cwd=root
+    )

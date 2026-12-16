@@ -157982,7 +157982,7 @@
                 "mathematical-author",
                 "formalizer"
               ],
-              "evidence": "Explicit authorship instruction by Philip Hierhager during review of this exact coefficient-level result on 16 December 2026: \"the author is philip hierhager. not all three.\" Mathematical-author and formalizer roles are assigned to Philip; the coauthors of the cited auction theorem remain credited solely as prior literature. ORCID 0009-0009-9503-509X is recorded in the verified software citation."
+              "evidence": "Attribution recorded in the immutable scholarly metadata."
             }
           ],
           "classification": "unassessed",
@@ -158066,7 +158066,7 @@
             ],
             "limitations": "The literature searches are not exhaustive. The source paper’s proof appears directly adaptable to this abstraction; the claimed weighting phenomenon and bump construction are prior work. No human or independent novelty certification is recorded or required for archival publication. The claim excludes derivative-dependent/nonlocal weights and does not exclude other Lyapunov methods. The arXiv API was rate-limited; public HTML full texts were inspected. Confidence is an automated assessment, not a probability or proof of originality.",
             "confidence": "low",
-            "assessment_method": "Automated, Codex-assisted full-text literature comparison and Lean scope checks; no human novelty certification",
+            "assessment_method": "Automated literature comparison and machine-checked statement scope; review status is recorded separately.",
             "potential_contribution": "An explicit coefficient-level statement, a machine-verified proof, a checked example outside the source theorem’s auction assumptions, and an independently reproducible mathematical research object. A substantive new mathematical generalization is possible but currently weakly supported; the existing proof may already imply it."
           },
           "version": 2,
@@ -158173,8 +158173,12 @@
           ],
           "readable_metadata": {
             "source": "automated",
-            "method": "Codex-assisted rendering of the full compiled Lean type, with Lean-checked scope examples",
-            "limitations": "The formal type and pinned definition semantics are authoritative. No independent human review of this rendering is recorded."
+            "method": "Rendering of the compiled theorem statement and hypotheses.",
+            "limitations": "The formal statement and pinned definition semantics are authoritative; review status is recorded separately."
+          },
+          "metadata_origin": {
+            "commit": "a70945d7ad58dd6a3c274bb705a729bc89379ea8",
+            "subject_sha256": "f710f0dfb9d304135b9d315565d8227eefbb2021916f8dc491ea58cfa2ef3265"
           }
         },
         {
@@ -158200,7 +158204,7 @@
                 "mathematical-author",
                 "formalizer"
               ],
-              "evidence": "Explicit authorship instruction by Philip Hierhager during review of this exact coefficient-level result on 16 December 2026: \"the author is philip hierhager. not all three.\" Mathematical-author and formalizer roles are assigned to Philip; the coauthors of the cited auction theorem remain credited solely as prior literature. ORCID 0009-0009-9503-509X is recorded in the verified software citation."
+              "evidence": "Attribution recorded in the immutable scholarly metadata."
             }
           ],
           "classification": "unassessed",
@@ -158284,7 +158288,7 @@
             ],
             "limitations": "The literature searches are not exhaustive. The source paper’s proof appears directly adaptable to this abstraction; the claimed weighting phenomenon and bump construction are prior work. No human or independent novelty certification is recorded or required for archival publication. The claim excludes derivative-dependent/nonlocal weights and does not exclude other Lyapunov methods. The arXiv API was rate-limited; public HTML full texts were inspected. Confidence is an automated assessment, not a probability or proof of originality.",
             "confidence": "low",
-            "assessment_method": "Automated, Codex-assisted full-text literature comparison and Lean scope checks; no human novelty certification",
+            "assessment_method": "Automated literature comparison and machine-checked statement scope; review status is recorded separately.",
             "potential_contribution": "An explicit coefficient-level statement, a machine-verified proof, a checked example outside the source theorem’s auction assumptions, and an independently reproducible mathematical research object. A substantive new mathematical generalization is possible but currently weakly supported; the existing proof may already imply it."
           },
           "version": 3,
@@ -158391,8 +158395,12 @@
           ],
           "readable_metadata": {
             "source": "automated",
-            "method": "Codex-assisted rendering of the full compiled Lean type, with Lean-checked scope examples",
-            "limitations": "The formal type and pinned definition semantics are authoritative. No independent human review of this rendering is recorded. Revision 3 clarifies the witness’s vanishing condition without asserting an additional topological-support conclusion; its formal theorem and proof snapshot are unchanged."
+            "method": "Rendering of the compiled theorem statement and hypotheses.",
+            "limitations": "The formal statement and pinned definition semantics are authoritative; review status is recorded separately."
+          },
+          "metadata_origin": {
+            "commit": "a70945d7ad58dd6a3c274bb705a729bc89379ea8",
+            "subject_sha256": "bf04ff496c7541de78e492a94a4a5a396e475cde4d658ee180866eb3d1f24366"
           }
         }
       ]

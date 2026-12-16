@@ -217,7 +217,7 @@ deviation has expected discounted cost at least two in that frozen population.
 Headline statements are also pinned in `OptimizationDynamicsTest/pinned.txt`, and the ordinary
 axiom audit covers every imported library declaration.
 
-[The research ledger](RESEARCH_PROGRAM.md) retains all 635 requested P0/P1/P2 entries and links
+[The research ledger](RESEARCH_PROGRAM.md) retains 635 mathematical research topics and links
 the implemented and restricted parts to their actual definitions and theorems. In particular,
 these additions do not claim stochastic Q-learning convergence, continuous-time control,
 stochastic calculus, differential games, or PDE-constrained optimization.

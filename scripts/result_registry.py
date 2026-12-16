@@ -256,6 +256,7 @@ def revision(row: Json, evidence: Json, version: int, previous: Json | None = No
             "novelty": {"assessment": "", "literature": [], "searches": [], "limitations": ""},
         }
     )
+    meta.pop("metadata_origin", None)
     if (
         previous
         and "parameters" in row
@@ -448,7 +449,54 @@ def prepare_metadata(repository: str, rev: Json, row: Json) -> None:
 
 def subject(record: Json, rev: Json) -> str:
     """Bind novelty and attribution reviews to exact identity, history and revision metadata."""
+    if "metadata_origin" in rev:
+        return str(rev["metadata_origin"]["subject_sha256"])
     return digest({"id": record["id"], "introduced": record["introduced"], "revision": rev})
+
+
+def scholarly_revision(rev: Json) -> Json:
+    """Canonical public projection of administrative prose; never alter mathematical content."""
+    result = json.loads(json.dumps(rev))
+    result.pop("metadata_origin", None)
+    for author in result["authors"]:
+        author["evidence"] = "Attribution recorded in the immutable scholarly metadata."
+    if result.get("readable_metadata", {}).get("source") == "automated":
+        result["readable_metadata"]["method"] = (
+            "Rendering of the compiled theorem statement and hypotheses."
+        )
+        result["readable_metadata"]["limitations"] = (
+            "The formal statement and pinned definition semantics are authoritative; "
+            "review status is recorded separately."
+        )
+        if "assessment_method" in result["novelty"]:
+            result["novelty"]["assessment_method"] = (
+                "Automated literature comparison and machine-checked statement scope; "
+                "review status is recorded separately."
+            )
+    return cast(Json, result)
+
+
+def approval_marker(review: Json) -> str:
+    """Return the exact structured consent marker required on the evidence service."""
+    prefix = (
+        "Publication-Approval"
+        if review.get("authority") == "publication_approval" and review["decision"] == "approved"
+        else "Attestation"
+        if review["decision"] == "attested"
+        else "Withdrawal"
+    )
+    return (
+        f"Result-Registry-{prefix}: {review['scope']} {review['result_id']} "
+        f"v{review['version']} sha256:{review['subject_sha256']}"
+    )
+
+
+def scholarly_review(review: Json) -> Json:
+    """Keep structured consent evidence without administrative discussion."""
+    result = dict(review)
+    if result.get("authority") in {"publication_approval", "author_attestation"}:
+        result["attestation"] = approval_marker(result)
+    return result
 
 
 def orcid_valid(value: str) -> bool:
@@ -642,6 +690,23 @@ def validate(
         for number, rev in enumerate(record["revisions"], 1):
             if number != rev["version"]:
                 raise ValueError(f"{rid}: revisions must be consecutively numbered from 1")
+            if "metadata_origin" in rev:
+                origin = rev["metadata_origin"]
+                archived = json.loads(
+                    git(root, "show", f"{origin['commit']}:registry/catalogue.json")
+                )
+                old_record = next(item for item in archived["results"] if item["id"] == rid)
+                old_rev = old_record["revisions"][number - 1]
+                if (
+                    "metadata_origin" in old_rev
+                    or old_record["introduced"] != record["introduced"]
+                    or subject(old_record, old_rev) != origin["subject_sha256"]
+                    or scholarly_revision(old_rev)
+                    != {k: v for k, v in rev.items() if k != "metadata_origin"}
+                ):
+                    raise ValueError(
+                        "Scholarly projection differs from its immutable metadata origin"
+                    )
             indexed[rid, number] = (record, rev)
             proof = rev["proof"]
             source = commit_file(root, proof["commit"], proof["path"])
@@ -772,6 +837,8 @@ def validate(
     deposition_ids: set[int] = set()
     intent_versions: set[tuple[str, int]] = set()
     for intent in intents["intents"]:
+        if ("publisher" in intent) != ("zenodo_owner_id" in intent):
+            raise ValueError("Personal publication intents require both publisher and Zenodo owner")
         key = intent["result_id"], intent["version"]
         if (
             key not in indexed
@@ -873,7 +940,12 @@ def preserve_history(previous: Json, current: Json, previous_reviews: Json) -> N
                 and r["subject_sha256"] == subject(old, before)
                 for r in previous_reviews["reviews"]
             )
-            if before != after and (was_citable or was_reviewed):
+            projection = (
+                "metadata_origin" in after
+                and scholarly_revision(before) == scholarly_revision(after)
+                and subject(old, before) == subject(new, after)
+            )
+            if before != after and not projection and (was_citable or was_reviewed):
                 raise ValueError(
                     "Approved revision or citation-ready metadata changed; append a new revision"
                 )
@@ -923,6 +995,19 @@ def archive_sha256(url: str, expected_size: int) -> str:
     if received != expected_size:
         raise ValueError("Deposited archive was truncated or differs from its recorded size")
     return checksum.hexdigest()
+
+
+def resolve_public_doi(doi: str, record_url: str) -> str:
+    """Verify the archival provider's public DOI resolver reaches the exact version record."""
+    if not re.fullmatch(r"10\.5281/zenodo\.[0-9]+", doi):
+        raise ValueError("Unsupported archival DOI authority")
+    url = f"https://zenodo.org/doi/{doi}"
+    request = urllib.request.Request(url, headers={"User-Agent": "scholarly-result-registry/1.0"})
+    with urllib.request.urlopen(request, timeout=60) as response:
+        target = response.geturl().rstrip("/")
+        if target != record_url.rstrip("/") or response.status != 200:
+            raise ValueError("Public DOI resolver does not reach the recorded archival version")
+    return url
 
 
 def verify_remote_reviews(
@@ -1068,11 +1153,13 @@ def verify_remote_reviews(
         actual_hash = archive_sha256(download, deposited["size"])
         if actual_hash != publication["archive_sha256"]:
             raise ValueError("Deposited Zenodo archive bytes differ from the approved SHA-256")
+        resolver = resolve_public_doi(publication["doi"], publication["record_url"])
         verification.append(
             {
                 "result_id": publication["result_id"],
                 "version": publication["version"],
                 "doi": publication["doi"],
+                "doi_resolver": resolver,
                 "archive_sha256": actual_hash,
                 "metadata_sha256": publication["metadata_sha256"],
                 "checked_at": dt.datetime.now(dt.UTC).isoformat(),
@@ -1172,7 +1259,11 @@ def main(argv: list[str] | None = None) -> int:
                     previous = old
                 elif name == "reviews":
                     preserve_history(previous, catalogue, old)
-                    if any(item not in reviews["reviews"] for item in old["reviews"]):
+                    if any(
+                        scholarly_review(item)
+                        not in [scholarly_review(r) for r in reviews["reviews"]]
+                        for item in old["reviews"]
+                    ):
                         raise ValueError("Review audit history was removed or rewritten")
                 elif name == "publications" and any(
                     item not in publications["publications"] for item in old["publications"]

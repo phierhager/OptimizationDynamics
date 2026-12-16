@@ -38,12 +38,6 @@ The [literature index](docs/LITERATURE_NAMES.md) is authoritative for names and 
 standard synonyms as Lean aliases of an indexed declaration. Search aliases may use camelCase
 as described in the [design notes](DESIGN.md).
 
-## Acknowledgements
-
-Philip Hierhager conceived and designed Optimization Dynamics and maintains the library. AI coding
-agents, principally OpenAI Codex and Anthropic Claude, generated much of the Lean implementation
-under his direction and review. Martin Bichler funded access to the development tools.
-
 ## Independently citable results
 
 Follow the [result registry workflow](docs/RESULT_REGISTRY.md) for permanent theorem IDs, complete

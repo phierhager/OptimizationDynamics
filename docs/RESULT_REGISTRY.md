@@ -9,11 +9,8 @@ paper, preprint or personal certification of mathematical novelty. Three questio
 | Citation eligibility | Verified revision plus a readable statement, precise hypotheses and attributable authors/roles | The research object can be identified and cited. No novelty opinion is required. |
 | Novelty assessment | Literature comparisons, potential contributions, limitations and optional human review | A disclosed, revisable judgment about originality. A DOI does not certify that judgment. |
 
-Software citation in `CITATION.cff` remains separate. The integrated registry preserves the original
-349 identities and incorporates subsequent formalization results. Only actual public theorem
-declarations are counted: definitions/interfaces in the provenance index are not verified theorems.
-The [first archive record](registry-research/first-result.md) names Philip Hierhager as author
-and explicitly discloses the uncertainty of its possible coefficient-level generalization.
+Software citation in `CITATION.cff` remains separate. Only public theorem declarations are
+counted: definitions and interfaces in the provenance index are not verified theorems.
 
 ## Permanent identity and immutable meaning
 
@@ -74,7 +71,10 @@ mathematical authorship. `unassessed` is compatible with citation and archival p
 | `moderate` | A specific possible advance is supported by comparisons, with material uncertainty remaining. |
 | `high` | Strong documented comparative evidence supports originality within the stated search scope. |
 
-Confidence is not a probability, proof or peer-review status. The provenance baseline never
+Confidence is evidence-based and independent of assessor type. Automated or AI-assisted searches
+may support high confidence when their coverage and comparisons justify it; human or expert
+assessment does not automatically imply higher confidence. Confidence is not a probability, proof
+or peer-review status. The provenance baseline never
 promotes a tag into positive novelty confidence. Each assessment records its method, potential
 contribution and limitations. Optional exact-subject human author opinions and configured
 non-author GitHub reviews are separately disclosed; contested opinions are visible. Automated,
@@ -108,8 +108,9 @@ python scripts/zenodo_results.py stage --id "$RESULT_ID" --release ../research-r
 
 Use the actual preparation date, a clean committed source tree and securely configured
 `ZENODO_ACCESS_TOKEN`. The deterministic per-theorem ZIP contains result metadata, BibTeX/CSL/CFF,
-complete proof source closure, license, bibliography, policy, available review evidence, checksums,
-Zenodo metadata and verification instructions. `RegistryResults.lean` and standalone
+complete Lean source closure and build pins, license, bibliography, structured review evidence, checksums,
+Zenodo metadata and verification instructions. Administrative documents and discussions are excluded
+from newly prepared source archives. `RegistryResults.lean` and standalone
 `verify-result.py` reproduce both fingerprints, source hashes and axiom evidence from fresh Lean
 output. No publication date or DOI is invented in prepared citations.
 
@@ -125,22 +126,19 @@ DOI, archive/metadata hashes and source/preparation references. Commit the inten
 readable metadata and archive. A reserved DOI is not published and is not placed in citations.
 
 Only one human approval is required: **publish this exact archive with this attribution and disclosed
-uncertainty**. It does not assert mathematical novelty. The approving credited author or configured
-publication maintainer posts an explicit GitHub comment containing:
+uncertainty**. It does not assert mathematical novelty. The approving account must be a credited author or configured publication maintainer and must
+be authorized to use the archival account. It posts an explicit GitHub comment containing:
 
 ```text
 Result-Registry-Publication-Approval: doi_publication <ODR-ID> v2 sha256:<intent-hash>
 ```
 
-Append a `reviews.json` entry with `authority: publication_approval`, `decision: approved`, scope
-`doi_publication`, the exact statement in `attestation`, actual account/date, exact comment URL,
-intent hash and a reviewed commit containing the intent. The field name `attestation` stores the
-publication/attribution consent text, **not** a novelty certificate. A transparent agent transcription
-requires the person's explicit approval to record it through their authenticated account.
-
-```sh
-python scripts/zenodo_results.py publish --intent-sha256 "$INTENT_SHA256"
-```
+The **Publish and reconcile scholarly records** workflow handles this comment automatically. It
+fetches the actual comment from GitHub, checks the human account and configured or credited
+publication authority, and binds approval to the committed intent. Only the structured marker,
+account, date, immutable commit and evidence URL enter `reviews.json`; discussion stays outside
+scholarly records. The marker approves archival publication **and** attribution, not originality.
+No manual ledger edit, second approval or novelty certification is needed.
 
 The client authenticates that public human evidence, rechecks unchanged draft metadata and downloads/
 hashes the private archive immediately before the irreversible publish request. It records only
@@ -152,8 +150,7 @@ New revisions use Zenodo's `newversion` endpoint and replace only the inherited 
 private draft, preserving earlier published files and the result's concept DOI.
 
 The archive cannot contain its own final checksum-bound publication approval without a circular
-hash. That final consent is retained in the append-only GitHub evidence/registry ledger. Commit the
-observed ledgers and regenerate the catalogue after publication. DOI records, intents and reviews
+hash. That final consent is retained in the append-only GitHub evidence/registry ledger. The workflow commits observed ledgers, generates citations and deploys the catalogue automatically. DOI records, intents and reviews
 are append-only. A different mathematical contribution must not inherit another result's concept DOI.
 
 ## Optional review and refactoring
@@ -183,15 +180,50 @@ authenticates recorded human evidence, checks public deposited bytes and uploads
 catalogue and candidate patch. Newly assigned IDs must be committed. The ordinary quality gate
 checks mathematical developments independently, including fingerprints and scope examples.
 
-**Prepare or publish theorem archives** is manually dispatched on `main` with
-`prepare`, `stage` or `publish`. Only stage/publish receive the securely configured repository
-Zenodo secret; PR code never receives it. Artifacts preserve drafts, intents and observed publication
-ledgers, including on failure. Commit those observed ledgers after the run. Neither a workflow
-button nor a generic request to mint a DOI substitutes for approval of the concrete archive.
-No protected-environment second person is required; administrators can add code/deployment controls
-without conflating them with mathematical novelty. Keep automatic Zenodo GitHub integration disabled
-for separate theorem deposits. Tokens stay out of query strings/logs; API redirects cannot forward
-the credential, and errors redact it.
+**Prepare theorem archives** supports manual preparation and private staging on the default branch.
+Each researcher supplies their own personal credential profile. For hosted operation, create a
+GitHub environment named `zenodo-<GitHub login>` with an **environment secret**
+`ZENODO_PERSONAL_TOKEN` and an **environment variable** `ZENODO_PROFILE_LOGIN` equal to that login.
+Do not configure a repository-wide Zenodo publishing secret. The manual staging workflow selects
+its authenticated actor's environment; an approval selects the environment of the person bound
+to the staged intent. Draft ownership is read from Zenodo and pinned as `zenodo_owner_id`.
+The secret is used only by trusted default-branch publication code. A mismatched or absent profile
+fails before credential use; one researcher's approval never selects another person's credential.
+Repository administrators who can change trusted workflows remain part of the credential trust
+boundary. For local operation, set `ZENODO_ACCESS_TOKEN` securely and `ZENODO_PUBLISHER` to the
+publisher's GitHub login; an optional `ZENODO_ACCOUNT_ID` additionally pins a known account ID.
+
+Staging commits its exact intent before approval. Lost staging receipts are recovered from the authenticated owned
+deposit inventory using the permanent identity and metadata hash; ambiguous matches fail closed.
+Keep automatic Zenodo GitHub integration disabled for separate theorem deposits.
+
+**Publish and reconcile scholarly records** runs on approval comments, registry changes, dispatch,
+and a six-hour schedule. Only trusted default-branch code receives credentials. All mutation
+workflows share a non-cancelling concurrency group. Transient failures receive bounded retries;
+submitted drafts are reconciled without a second publish request. Existing public records are
+checked against DOI metadata and downloaded archive bytes on every run. Structured status is
+available in the workflow summary, evidence artifact and `publication-status.json` in the catalogue.
+Pending approvals do not prevent other outputs from being processed.
+
+Enable GitHub Pages with **GitHub Actions** as source. The automated catalogue is the Pages root;
+there is one Pages deployment workflow, so tagged software documentation cannot overwrite it.
+The reusable academic documentation builder remains available for separate hosting. Configure
+`registry/policy.json:catalogue_url` after hosting is established. Repository administrators must
+allow the workflow token to synchronize registry ledgers on the default branch and deploy Pages;
+any branch/environment protection must permit this automation if one-approval operation is desired.
+A blocked push preserves ledger artifacts and fails visibly; no force push or bypass is attempted.
+A scheduled rerun reconciles remotely published records if a runner or synchronization fails.
+Neither a workflow button nor an issue comment without the exact intent marker authorizes publication.
+Tokens stay out of query strings and logs; redirects cannot forward credentials.
+
+A person with scholarly publication authority (a credited contributor or configured publication
+maintainer) approves the exact draft staged in their own account. The same approval covers
+publication and attribution. There is no shared publishing authority inherited from repository
+ownership, and no separate novelty approval is required. Reviewers remain optional and configurable
+by scope in `registry/policy.json`. Existing published records and citations can be reconciled
+without any personal Zenodo credential. Multiple authors, outputs and named contributor roles
+are supported without a repository owner default. Roles are lowercase identifiers; core mathematical/proof/formalization roles retain
+their documented meaning. Novelty confidence has no assessor-dependent ceiling.
 
 The offline-searchable catalogue exposes stable ID and immutable version pages, full JSON,
 BibTeX/CSL/CFF, scholarly HTML tags and Schema.org metadata. Verification, citation readiness,
@@ -199,10 +231,16 @@ confidence and review source are separate fields. A Zenodo record supplies indep
 search/discovery and a DOI landing page without any paper. Set `policy.json:catalogue_url` only after
 stable hosting exists; until then prepublication citations resolve to the immutable proof plus URN.
 
-The academic site embeds the catalogue under `registry/`; production builds verify human evidence
-and public archive bytes. Its existing reviewed/tagged Pages release and source receipt remain in
-force. Renew that receipt through ordinary release review rather than fabricating one. The registry
-workflow artifact and Zenodo record are independently usable before that software release.
+### Scholarly metadata projection
+
+Administrative prose may be removed from legacy revisions using a canonical scholarly projection.
+`metadata_origin` records the immutable Git commit and original subject digest. Validation loads that
+exact snapshot, verifies its digest and requires byte-equivalent canonical data after projecting only
+authorship-evidence prose and automated rendering/method descriptions. Names, roles, ORCIDs, statements,
+assumptions, literature comparisons, uncertainty, proof data and semantic fingerprints cannot change.
+Existing DOI/archive hashes remain anchored to the actual archived object. New scholarly revisions
+use their own metadata hashes. Historical Git objects and deposited archives remain immutable;
+current public pages expose scholarly records rather than administrative narratives.
 
 Lean verification relies on the trusted kernel/toolchain and `propext`, `Classical.choice`,
 `Quot.sound`. It does not establish human interpretation, originality or attribution. Hashes detect

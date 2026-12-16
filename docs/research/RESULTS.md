@@ -52,6 +52,11 @@ See [the policy proof, application contract, and full comparison](ordered_learni
 | L-11 | Locally derived complexity refinement, written proof and exact geometry audit | If `s-1` CDF boundaries fit in span `D≤min(1,(last_crossing-first_crossing)/4)`, failure probability at depth `m` is at most `min(1,3(s-1)2^-m,D+3*2^-m)`. Thus expected bits ≤`min(B,BD+4,ceil(log2(3(s-1)))+2)` | Strengthens this framework's support-only upper bound. Classical covering/interval-sampling ingredients; external priority and comparison with entropy bounds pending. Offline hull auditing is separately charged |
 | L-12 | Derived representation obstruction, paper proof and exact regressions | For dyadic `x=m/2^p` with odd `m`, exact Taylor/squaring CDF lower endpoints have denominator bit length ≥`2^s(pN+v₂(N!))+1` | Elementary valuation reasoning for this rational kernel, not an unrestricted computational or tensor lower bound |
 | L-13 | Measured computation improvement with preserved finite semantics | Across 16 cases, dyadic eager is 1.97–4.31× faster than rational eager (median 3.36×). All eager action packets agree byte for byte; 64 traces/7,168 decisions are independently audited | Traced allocation increases; same expected policy quality, bits and wire size. Full lazy beats optimized eager on only five cases. No external-sampler, hardware-energy or industrial claim |
+| L-14 | Established discrepancy tool, Lean checked | Equal-mass action vectors with CDF discrepancy `D` differ in expected loss by at most `D*spatialVariation(g)`. The finite-time theorem allows varying `D_t`; the actual recursive two-action model has regret difference ≤`D sum abs(d_t)` | Reuses Mathlib summation by parts; no new minimax order. The spectral upper theorem, numerical kernels and adaptive-history models remain outside this formalization |
+| L-15 | External numerical baseline, measured | On sixteen unchanged cases, GMP/MPFR preserve all canonical eager action bytes. MPFR eager beats dyadic eager on 14/16 warm executions, median 1.324×; it wins only 9/16 complete fresh jobs | Five modes, 80 traces/8,960 decisions. Numerical kernels inside one learner, not published external samplers. Cold jobs have one observation; native process memory is higher with MPFR |
+| L-16 | Measured producer/verifier tradeoff | Under the fresh-sampling contract, MPFR lazy beats MPFR eager on 13/16 actor-plus-trace-checking pipelines, median speed ratio 2.818; it wins 12 complete cold jobs | Three-run pipeline medians; complete jobs also include imports, common policy/resource audits and proof serialization. Shared-perturbation and broader workload comparisons remain open |
+| L-17 | Envelope-optimal certificate degree, independently checked | Select the least positive `N` with `κ x^N/[4(N+1)!]≤2^-w`; verify that bound and failure of the predecessor. Mean eager degree falls about 20% without changing MPFR endpoints or the policy | Optimality is for a sufficient analytic envelope, not actual interval width or pipeline work. Added producer and optimality-checking cost yields 8 wins/8 losses and median pipeline speed ratio 1.002 |
+| L-18 | Established coupling observation, written proof; baseline pending | One shared perturbation and fresh perturbations with identical marginals have identical expected loss/regret on a fixed oblivious full-information input, by linearity | Not benchmarked here. Joint-law variance, high-probability guarantees and adaptive adversaries differ. The present study does not justify a `T B` total-randomness lower bound |
 
 ## Rejected or unsupported approaches
 
@@ -126,6 +131,19 @@ See [the policy proof, application contract, and full comparison](ordered_learni
   An exact one-grid-step counterexample satisfies both CDF budgets yet
   reverses a bounded two-action decision. The stronger leaf checker rejects
   the noncanonical replacement. See `dyadic_sampling.md`.
+- **F-23:** an apparently exact rounding API can return a finite-precision
+  value. `gmpy2.floor` returns MPFR; at 19-bit precision it corrupts the
+  large canonical index. Explicit integer quotient rounding and context
+  restoration fix the integration error; this identifies no library defect.
+- **F-24:** lifetime `ru_maxrss` can inherit a parent's pre-exec peak and
+  cannot isolate the new worker's address space. A reproduction gave
+  139,520 KiB versus current-executable `VmHWM` 8,396 KiB. All cold jobs
+  were remeasured using `VmHWM`; native/shared RSS is still not kernel-only
+  or unique physical memory.
+- **F-25:** a smaller analytic certificate does not guarantee less total
+  verification work. L-17 includes the extra optimality checks and shows
+  no consistent pipeline speed gain. Actor-only improvements also need not
+  survive imports and common expected-policy audits.
 
 No conjecture has been promoted to a proved theorem by a benchmark. No claim
 of a world-first discovery, stronger unrestricted oracle complexity, general

@@ -165,6 +165,22 @@
       "status": "metadata read in pinned primary manual; original 2007 article not retrieved or audited"
     },
     {
+      "key": "GMPY2-API",
+      "url": "https://github.com/aleaxit/gmpy",
+      "software_version": "gmpy2 2.2.1; GMP 6.3.0; MPFR 4.2.1",
+      "read_source": "installed package metadata and gmpy2.floor.__doc__",
+      "status": "primary API states floor returns mpfr; exact rational conversion and explicit context restoration tested; external C source/proof archives not audited",
+      "used_as_correctness_assumption_in_saved_certificate_checker": false
+    },
+    {
+      "key": "MATHLIB-ABEL",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/BigOperators/Module.lean",
+      "declaration": "Finset.sum_range_by_parts'",
+      "read_sections": ["sum_range_by_parts and sum_range_by_parts', selected lines 57-84"],
+      "status": "installed pinned source read and theorem reused by CDFTransfer; independent kernel replay of the local theorem/dependency closure passed",
+      "novelty_claim": false
+    },
+    {
       "key": "FINITE-FPL-PRIOR-ART-SEARCH",
       "date": "2026-12-16",
       "provider": "GitHub code search",

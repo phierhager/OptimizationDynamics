@@ -22,12 +22,17 @@ python3 research/ordered_prox/benchmark_lazy.py
 python3 research/ordered_prox/verify_lazy.py research/ordered_prox/results/lazy_frontiers.json
 python3 research/ordered_prox/benchmark_hybrid.py
 python3 research/ordered_prox/verify_hybrid.py research/ordered_prox/results/hybrid_frontiers.json
+python3 -m pip install -r research/ordered_prox/requirements-mpfr.txt
+python3 research/ordered_prox/benchmark_mpfr.py
+python3 research/ordered_prox/verify_mpfr.py research/ordered_prox/results/mpfr_frontiers.json
 lake build --wfail OptimizationDynamics.Complexity.Precision.OrderedProx
 lake build --wfail OptimizationDynamicsTest.OrderedProx
 lake build --wfail OptimizationDynamics.Complexity.Precision.RationalOrderedProx
 lake build --wfail OptimizationDynamicsTest.RationalOrderedProx
 lake build --wfail OptimizationDynamics.LowerBound.OnlineLearning.FinitePerturbation
 lake build --wfail OptimizationDynamicsTest.FinitePerturbation
+lake build --wfail OptimizationDynamics.Dynamics.OnlineLearning.CDFTransfer
+lake build --wfail OptimizationDynamicsTest.CDFTransfer
 ```
 
 The verifier uses the standard library only. It checks rational block KKT
@@ -115,3 +120,20 @@ raw timing repetitions, two action seeds, horizons 64/256 and exact
 geometry-dependent bit bounds. It also checks a counterexample where
 correct rounding of the true logit changes the original finite policy.
 See [arithmetic cost, boundary geometry and all measurements](../../docs/research/dyadic_sampling.md).
+
+`mpfr_math.py` adds optional GMP/MPFR baselines while preserving the original
+canonical finite policy. Directed numerical intervals carry independently
+checked rational certificates; the checker needs only the standard library.
+`benchmark_mpfr.py` separates warm execution, execution plus trace checking,
+and complete fresh-process jobs, including native memory and common policy
+audits. Use `--refresh-cold PATH` to repeat the latter without rerunning warm
+timings. Its memory source is the current executable's `VmHWM`, since the
+lifetime `rusage` high-water mark can inherit parent history.
+
+The saved comparison contains five modes, sixteen cases and eighty traces.
+MPFR often improves warm execution; smaller certificate degree does not
+consistently improve the verified pipeline. Fresh perturbations are imposed
+here; one-time perturbations on oblivious inputs remain a necessary baseline.
+The new Lean CDF-transfer module proves classical discrepancy/variation
+and actual two-action regret bounds. See [external arithmetic and formal
+scope](../../docs/research/external_arithmetic.md).

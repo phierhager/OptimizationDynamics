@@ -265,7 +265,11 @@ def run_implicit(
     if type(cap) is not int or not 1 <= cap <= 24 or eta <= 0:
         raise ValueError("positive rate and cap 1..24 required")
     limit = cap if cutoff is None else cutoff
-    if type(limit) is not int or not 0 <= limit <= cap or arithmetic not in ("rational", "dyadic"):
+    if (
+        type(limit) is not int
+        or not 0 <= limit <= cap
+        or arithmetic not in ("rational", "dyadic", "gmp_exact", "mpfr", "mpfr_envelope")
+    ):
         raise ValueError("invalid cutoff or arithmetic backend")
     if type(scale) is not int or scale <= 0 or losses.dtype.kind not in "iu":
         raise ValueError("positive integer scale and integer losses required")
@@ -276,6 +280,10 @@ def run_implicit(
         raise ValueError("loss outside declared range")
     if 2 * horizon * loss_limit * (n - 1) > np.iinfo(np.int64).max:
         raise OverflowError("ratio-extremum cross-products would overflow")
+    if losses.dtype.kind == "u" and losses.dtype.itemsize == 8:
+        # NumPy otherwise promotes int64+uint64 to float64. Values have already
+        # been checked in [0,65535], so this exact conversion is safe.
+        losses = losses.astype(np.int64)
     source, stats = BitReservoir(seed), stats_init()
     entry = (
         partial(dyadic_math.quantile_entry, stats=stats)
@@ -283,6 +291,11 @@ def run_implicit(
         else quantile_entry
     )
     bounds = dyadic_math.cdf_bounds if arithmetic == "dyadic" else cdf_bounds
+    if arithmetic in ("gmp_exact", "mpfr", "mpfr_envelope"):
+        import mpfr_math
+
+        entry = partial(mpfr_math.quantile_entry, backend=arithmetic, stats=stats)
+        bounds = partial(mpfr_math.cdf_bounds, backend=arithmetic)
     cumulative = np.zeros(n, dtype=np.int64)
     trace = []
     for loss in losses:

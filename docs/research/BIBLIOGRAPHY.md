@@ -45,6 +45,8 @@ has been studied.
 | SAAD-LEE | F. A. Saad and W. Lee, *Random Variate Generation with Formal Guarantees*, Proc. ACM Program. Lang. 9, PLDI, Article 152 (2025), 25 pages, [DOI](https://doi.org/10.1145/3729251); [`librvg`](https://github.com/probsys/librvg/tree/c4d80da5f838e3c15fbc67a000e2272136681357) | Authors' pinned README read: numerical CDF/SF specification, exact-to-specified-CDF and entropy-optimality claims. Paper hypotheses, implementation and proof archive not audited; comparison target, no superiority claim |
 | MPFR-MANUAL | MPFR team, [MPFR manual, pinned source](https://github.com/P-p-H-d/mpfr/blob/d25360cb0c1107aa529ad61b1b5d35853bac4bec/doc/mpfr.texi) | Read selected Rounding/ternary-value sections, `mpfr_can_round` and the paper's reference entry. Directed rounding and interval-based rounding decisions are established. Implementation/paper proofs not audited, no MPFR benchmark run |
 | MPFR-PAPER | L. Fousse, G. Hanrot, V. Lefèvre, P. Pélissier and P. Zimmermann, *MPFR: A Multiple-Precision Binary Floating-Point Library With Correct Rounding*, ACM TOMS 33(2) (2007), Article 13, 15 pages, [DOI](https://doi.org/10.1145/1236463.1236468) | Bibliographic metadata read in the pinned manual; full primary paper pending. Strong numerical baseline for future comparisons, not a result surpassed here |
+| GMPY2-API | [gmpy2](https://github.com/aleaxit/gmpy), installed version 2.2.1, runtime GMP 6.3.0/MPFR 4.2.1 | Package metadata and primary `floor` API docstring read; exact MPQ conversion, directed contexts and restoration tested. C implementation and proofs not audited. The API explicitly returns MPFR for `floor` |
+| MATHLIB-ABEL | Mathlib, [`Finset.sum_range_by_parts'`](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/BigOperators/Module.lean#L68), pinned library source | Statement/proof read and reused by the CDF-transfer module; not copied into a duplicate summation theorem. Classical Abel/discrepancy reasoning is credited as established |
 
 Before making a priority claim for P-02/P-03, audit the interval-analysis,
 robust optimization, quantization/transform-coding, and inexact-solver
@@ -84,3 +86,9 @@ finite optimization policy and geometry-dependent sampling costs. Neither
 the integer rounding mechanism nor elementary denominator valuation is
 presented as a new general numerical technique. The boundary-cover result's
 priority relative to classical interval/entropy sampling remains open.
+
+Cycle 8 measures GMP/MPFR kernels inside the current learner, without
+claiming to beat their published algorithms. The CDF-transfer proof reuses
+Mathlib's existing identity. One-time FPL/coupling and limited-randomness
+online learning now require explicit primary-literature review and a stronger
+oblivious-input baseline; linearity is not treated as an original discovery.

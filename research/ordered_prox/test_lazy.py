@@ -181,6 +181,13 @@ class LazyTests(unittest.TestCase):
         actor = run_implicit(losses, 510, Q(1, 4), 24, 17, lazy=True)
         verify(loss_blob(losses) | {"scale": 510}, actor)
 
+    def test_uint64_losses_keep_exact_signed_state(self) -> None:
+        losses = make_losses("nonconvex_wells", 16, 8, 14)
+        narrow = run_implicit(losses, 16, Q(1, 4), 24, 17, lazy=True)
+        wide = run_implicit(losses.astype(np.uint64), 16, Q(1, 4), 24, 17, lazy=True)
+        self.assertEqual(narrow, wide)
+        verify(loss_blob(losses) | {"scale": 16}, wide)
+
     def test_bundle_rejects_mismatched_policy_and_mean_bits(self) -> None:
         case = json.loads((Path(__file__).parent / "results" / "lazy_frontiers.json").read_text())[
             "cases"

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import random
 import struct
 import sys
@@ -36,6 +37,18 @@ def cdf_enclosure(z: Q, certificate: dict) -> tuple[Q, Q]:
     a, b = Q(left, 2**work), Q(right, 2**work)
     if not a <= lo <= hi <= b:
         raise ValueError("dyadic envelope does not contain the exact reference interval")
+    if certificate.get("envelope_minimal", False):
+        order = certificate["order"]
+        if not z or order < 1:
+            raise ValueError("invalid minimum-degree certificate")
+        x, power = abs(z), 1
+        while x > Q(1, 2):
+            x /= 2
+            power *= 2
+        bound = power * x**order / (4 * math.factorial(order + 1))
+        previous = power * x ** (order - 1) / (4 * math.factorial(order))
+        if bound > Q(1, 2**work) or (order > 1 and previous <= Q(1, 2**work)):
+            raise ValueError("reference degree is not minimal for its envelope")
     return a, b
 
 
@@ -130,7 +143,8 @@ def verify(data: dict, actor: dict) -> dict:
         or scale <= 0
         or type(cutoff) is not int
         or not 0 <= cutoff <= cap
-        or actor.get("arithmetic", "rational") not in ("rational", "dyadic")
+        or actor.get("arithmetic", "rational")
+        not in ("rational", "dyadic", "gmp_exact", "mpfr", "mpfr_envelope")
     ):
         raise ValueError("invalid sampler parameters")
     if len(actor["trace"]) != horizon:
@@ -156,6 +170,17 @@ def verify(data: dict, actor: dict) -> dict:
         stream = stream[depth:]
         used += depth
         deepest = max(deepest, depth)
+        if actor.get("arithmetic") == "mpfr_envelope":
+            certificates = (
+                [step]
+                if step["kind"] == "leaf"
+                else [step.get("left_query"), step.get("right_query")]
+            )
+            if any(
+                c is not None and c["order"] > 0 and c.get("envelope_minimal") is not True
+                for c in certificates
+            ):
+                raise ValueError("minimum-degree mode omitted its envelope certificate")
         if step["kind"] == "cell":
             if not actor["lazy"] or depth > cutoff:
                 raise ValueError("eager method emitted a prefix cell")

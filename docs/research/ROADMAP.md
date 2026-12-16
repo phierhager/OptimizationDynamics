@@ -1,7 +1,7 @@
 # Optimization frontier research roadmap
 
 Updated 16 December 2026. Working branch: `codex/resource-frontier`, based on
-`af0bc3856c05606cb076cdc7c18a76c3d499ef2d`. Cycles 1–7 are checkpoints of
+`af0bc3856c05606cb076cdc7c18a76c3d499ef2d`. Cycles 1–8 are checkpoints of
 an ongoing goal, not completion of M1–M7.
 
 ## Current evidence
@@ -73,6 +73,13 @@ an ongoing goal, not completion of M1–M7.
   true-log rounding counterexample motivates stricter canonical verification.
   See [arithmetic and geometry](dyadic_sampling.md). Full Lean proofs and
   external priority/SOTA comparisons remain pending.
+- **Cycle 8:** compare GMP/MPFR kernels on 80 independently audited traces,
+  including execution-plus-verification and complete process costs. Lazy
+  MPFR wins 13/16 verified pipelines against eager MPFR under a fresh-draw
+  contract; minimum envelope degree gives no consistent pipeline speed gain.
+  Correct inherited-RSS contamination and explicitly account for native
+  memory. Lean now checks the classical finite CDF/variation transfer and
+  actual two-action regret transfer. See [external arithmetic](external_arithmetic.md).
 
 ## Next falsifiable investigations
 
@@ -80,12 +87,13 @@ an ongoing goal, not completion of M1–M7.
 | --- | --- | --- |
 | 1 | Audit prior art on geometry-aware precision allocation, interval uncertainty, and inexact optimization | Identify which statements are genuinely new; reclassify known ones and cite exact locators |
 | 2 | Expand application validation and the resource sweep | Test further independent seeds, horizons, real data and bit budgets; account for setup/training amortization. Retain the negative decision-channel and cold-cost results |
-| 3 | Audit the finite-law result and formalize the matching spectral upper guarantee | Continue primary-literature review; connect the policy to the established FTRL architecture. The universal two-action lower construction and exact support constraint are now formalized |
-| 4 | Compare sampling costs against established implementations and construct a mode-selection rule | Test MPFR, Han–Hoshi, CDF-based formal-guarantee samplers and randomness recycling. Preserve a specified finite policy or quantify the new law's error. Use boundary clustering/costs, retain the dense-support counterexample, and compare with cycle 7's faster eager kernel |
-| 5 | Scale general precision allocation with structured or SDP certificates | Report certified gaps and discovery/verification overhead; retain the proven linear-certificate counterexample |
-| 6 | Complete the Ulam/ACU/Scholze primary-source reconstruction | Pin bytes and declarations, separate existence from axiomatic consequences, and specify any transport into the library |
-| 7 | Reduce a concrete optimization task to a placed tensor transformation | Prove local-map, branching, approximation, denominator, and modulus hypotheses; abandon the lower-bound transfer if they fail |
-| 8 | Extend beyond the rank-one collinear prox | Compare general scored exterior/filtered-rank methods against established matroid algorithms; require a new guarantee or reproducible advantage |
+| 3 | Audit the finite-law result and formalize the matching spectral upper guarantee | Reuse the log-partition smoothness theorem and FTRL architecture; telescope the two-action logistic potential, then add the CDF error term. CDF/variation and actual finite-law regret transfer are now Lean checked |
+| 4 | Test one-time perturbations, shared randomness and accuracy-only quantile contracts | Prove equality of finite expected loss under oblivious inputs, benchmark setup/random-bit savings, and distinguish high-probability and adaptive-adversary limits. Connect the support lower bound to the correct total-randomness model; audit prior art before priority claims |
+| 5 | Compare published sampler implementations and construct a cost-based mode rule | GMP/MPFR kernel baselines are measured; Han–Hoshi, `librvg` and randomness recycling remain. Include producer, verifier, native memory and initialization costs. Minimum certificate degree is not total-cost optimal |
+| 6 | Scale general precision allocation with structured or SDP certificates | Report certified gaps and discovery/verification overhead; retain the proven linear-certificate counterexample |
+| 7 | Complete the Ulam/ACU/Scholze primary-source reconstruction | Pin bytes and declarations, separate existence from axiomatic consequences, and specify any transport into the library |
+| 8 | Reduce a concrete optimization task to a placed tensor transformation | Prove local-map, branching, approximation, denominator, and modulus hypotheses; abandon the lower-bound transfer if they fail |
+| 9 | Extend beyond the rank-one collinear prox | Compare general scored exterior/filtered-rank methods against established matroid algorithms; require a new guarantee or reproducible advantage |
 
 ## File ownership and compatibility
 
@@ -101,6 +109,9 @@ Cycle 6 fetched peer head `145d132b2d67a938b7859dc01fb850517093d361` read-only;
 its new Peano/ODE work does not overlap this sampling experiment.
 Cycle 7 fetched peer head `6439171a1fd3310b3ce8a80992b71f844e6591d0` read-only;
 its constructed-flow recurrence work has no overlap with this cycle.
+Cycle 8 fetched peer head `91332abe7bb2efcb6c18d66f7de320d62372c079` read-only;
+its Carathéodory invariance/input-stability work has no overlap with the new
+CDF-transfer file. Peer FTRL/entropy modules remain untouched.
 Only `OptimizationDynamics/All.lean` overlaps its changed paths. Its
 established-result modules are not edited. New formal material
 belongs to `Complexity/Precision` and `LowerBound/Precision`; executable research
@@ -128,3 +139,4 @@ The [cycle 4 validation](VALIDATION_CYCLE4.md) covers the online workload.
 The [cycle 5 validation](VALIDATION_CYCLE5.md) covers the universal formal lower bound.
 The [cycle 6 validation](VALIDATION_CYCLE6.md) covers implicit-law sampling and numerical comparisons.
 The [cycle 7 validation](VALIDATION_CYCLE7.md) covers directed arithmetic, boundary-cover bounds and canonical-policy checks.
+The [cycle 8 validation](VALIDATION_CYCLE8.md) covers external kernels, complete-job resources and formal CDF transfer.

@@ -1116,3 +1116,23 @@ Regressions prove a nonconstant actual chosen path, two distinct explicit
 solutions from the same initial value, failure of every old Lipschitz weight,
 and signed-coefficient decay. The [guide](CARATHEODORY.md) states the compactness,
 global-envelope, comparison and remaining local-domain scope.
+
+## Native Poincaré recurrence and standard-flow time lifting
+
+The pinned mathlib `Dynamics/Ergodic/Conservative.lean` was read in full, together
+with the finite-measure pigeonhole proof in `Dynamics/Ergodic/MeasurePreserving.lean`
+and the standard flow interface in `Dynamics/Flow.lean`. The exact mathlib commit
+remains `d13f23b723b8a846827a245b89c10fc7d3f11612`. The native conservative-system
+API proves measurable and simultaneous topological recurrence. Finite invariant
+measures prove conservativeness, so the new corollaries assume original measure
+preservation data. The Apache-2.0 formalization by Yury Kudryashov is credited
+as [kudryashov2021].
+
+The [flow bridge](../OptimizationDynamics/Dynamics/Recurrence.lean) supplies the
+standard time-iteration identity and transports native sampled recurrence to
+unbounded real or nonnegative times. A nonzero finite measure also constructs
+a selected recurrent point from public proved existence. The underlying native
+recurrence engine is reused directly; no parallel recurrence predicate is added.
+The [guide](RECURRENCE.md) records the exact measurable, topological and sampling
+hypotheses. Actual ODE regressions guard the finite-measure, positive-step and
+almost-everywhere qualifications. Dependency and toolchain pins are unchanged.

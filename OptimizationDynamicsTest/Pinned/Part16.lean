@@ -331,3 +331,85 @@ info: @ODE.not_isCaratheodoryBoundedOn_id : ∀ {E : Type u_1} [inst : NormedAdd
 -/
 #guard_msgs (whitespace := lax) in
 #check @ODE.not_isCaratheodoryBoundedOn_id
+
+/--
+info: @Flow.poincare_recurrence : ∀ {X : Type u_1} [inst : TopologicalSpace X] [SecondCountableTopology X]
+  [inst_2 : MeasurableSpace X] [OpensMeasurableSpace X] {μ : MeasureTheory.Measure X} [MeasureTheory.IsFiniteMeasure μ]
+  (φ : Flow ℝ X) {h : ℝ},
+  0 < h →
+    MeasureTheory.MeasurePreserving (φ.toFun h) μ μ →
+      ∀ᵐ (x : X) ∂μ, ∀ s ∈ nhds x, ∃ᶠ (t : ℝ) in Filter.atTop, φ.toFun t x ∈ s
+-/
+#guard_msgs (whitespace := lax) in
+#check @Flow.poincare_recurrence
+
+/--
+info: @Flow.poincare_set_recurrence : ∀ {X : Type u_1} [inst : TopologicalSpace X] [inst_1 : MeasurableSpace X]
+  {μ : MeasureTheory.Measure X} [MeasureTheory.IsFiniteMeasure μ] (φ : Flow ℝ X) {h : ℝ},
+  0 < h →
+    MeasureTheory.MeasurePreserving (φ.toFun h) μ μ →
+      ∀ {s : Set X},
+        MeasureTheory.NullMeasurableSet s μ → ∀ᵐ (x : X) ∂μ, x ∈ s → ∃ᶠ (t : ℝ) in Filter.atTop, φ.toFun t x ∈ s
+-/
+#guard_msgs (whitespace := lax) in
+#check @Flow.poincare_set_recurrence
+
+/--
+info: @Flow.poincare_recurrence_nnreal : ∀ {X : Type u_1} [inst : TopologicalSpace X] [SecondCountableTopology X]
+  [inst_2 : MeasurableSpace X] [OpensMeasurableSpace X] {μ : MeasureTheory.Measure X} [MeasureTheory.IsFiniteMeasure μ]
+  (φ : Flow NNReal X) {h : NNReal},
+  0 < h →
+    MeasureTheory.MeasurePreserving (φ.toFun h) μ μ →
+      ∀ᵐ (x : X) ∂μ, ∀ s ∈ nhds x, ∃ᶠ (t : NNReal) in Filter.atTop, φ.toFun t x ∈ s
+-/
+#guard_msgs (whitespace := lax) in
+#check @Flow.poincare_recurrence_nnreal
+
+/--
+info: @Flow.exists_poincare_recurrent_point : ∀ {X : Type u_1} [inst : TopologicalSpace X] [SecondCountableTopology X]
+  [inst_2 : MeasurableSpace X] [OpensMeasurableSpace X] {μ : MeasureTheory.Measure X} [MeasureTheory.IsFiniteMeasure μ]
+  [NeZero μ] (φ : Flow ℝ X) {h : ℝ},
+  0 < h →
+    MeasureTheory.MeasurePreserving (φ.toFun h) μ μ → ∃ x, ∀ s ∈ nhds x, ∃ᶠ (t : ℝ) in Filter.atTop, φ.toFun t x ∈ s
+-/
+#guard_msgs (whitespace := lax) in
+#check @Flow.exists_poincare_recurrent_point
+
+/--
+info: @Flow.iterate_apply_eq_nsmul : ∀ {τ : Type u_1} {X : Type u_2} [inst : TopologicalSpace τ] [inst_1 : TopologicalSpace X]
+  [inst_2 : AddMonoid τ] (φ : Flow τ X) (h : τ) (n : ℕ) (x : X), (φ.toFun h)^[n] x = φ.toFun (n • h) x
+-/
+#guard_msgs (whitespace := lax) in
+#check @Flow.iterate_apply_eq_nsmul
+
+/--
+info: @Flow.poincare_set_sampled : ∀ {τ : Type u_1} {X : Type u_2} [inst : TopologicalSpace τ] [inst_1 : TopologicalSpace X]
+  [inst_2 : AddMonoid τ] [inst_3 : MeasurableSpace X] {μ : MeasureTheory.Measure X} [MeasureTheory.IsFiniteMeasure μ]
+  (φ : Flow τ X) (h : τ),
+  MeasureTheory.MeasurePreserving (φ.toFun h) μ μ →
+    ∀ {s : Set X},
+      MeasureTheory.NullMeasurableSet s μ → ∀ᵐ (x : X) ∂μ, x ∈ s → ∃ᶠ (n : ℕ) in Filter.atTop, φ.toFun (n • h) x ∈ s
+-/
+#guard_msgs (whitespace := lax) in
+#check @Flow.poincare_set_sampled
+
+/--
+info: @Flow.poincare_neighborhood_sampled : ∀ {τ : Type u_1} {X : Type u_2} [inst : TopologicalSpace τ]
+  [inst_1 : TopologicalSpace X] [SecondCountableTopology X] [inst_3 : AddMonoid τ] [inst_4 : MeasurableSpace X]
+  [OpensMeasurableSpace X] {μ : MeasureTheory.Measure X} [MeasureTheory.IsFiniteMeasure μ] (φ : Flow τ X) (h : τ),
+  MeasureTheory.MeasurePreserving (φ.toFun h) μ μ →
+    ∀ᵐ (x : X) ∂μ, ∀ s ∈ nhds x, ∃ᶠ (n : ℕ) in Filter.atTop, φ.toFun (n • h) x ∈ s
+-/
+#guard_msgs (whitespace := lax) in
+#check @Flow.poincare_neighborhood_sampled
+
+/--
+info: @Flow.poincareRecurrentPoint_spec : ∀ {X : Type u_1} [inst : TopologicalSpace X] [inst_1 : SecondCountableTopology X]
+  [inst_2 : MeasurableSpace X] [inst_3 : OpensMeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [inst_4 : MeasureTheory.IsFiniteMeasure μ] [inst_5 : NeZero μ] (φ : Flow ℝ X) {h : ℝ} (hh : 0 < h)
+  (hp : MeasureTheory.MeasurePreserving (φ.toFun h) μ μ),
+  ∀ s ∈ nhds (φ.poincareRecurrentPoint hh hp),
+    ∃ᶠ (t : ℝ) in Filter.atTop, φ.toFun t (φ.poincareRecurrentPoint hh hp) ∈ s
+-/
+#guard_msgs (whitespace := lax) in
+#check @Flow.poincareRecurrentPoint_spec

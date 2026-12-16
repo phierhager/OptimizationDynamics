@@ -740,3 +740,13 @@ ODE.IsCaratheodoryBoundedOn.solution_eq_add_intervalIntegral
 ODE.not_isCaratheodoryLipschitzOn_peanoCaratheodoryField
 ODE.gronwall_counterexample_indicator_Ioi
 ODE.not_isCaratheodoryBoundedOn_id
+
+# Poincare recurrence from original finite invariant-measure data and standard flow times.
+Flow.poincare_recurrence
+Flow.poincare_set_recurrence
+Flow.poincare_recurrence_nnreal
+Flow.exists_poincare_recurrent_point
+Flow.iterate_apply_eq_nsmul
+Flow.poincare_set_sampled
+Flow.poincare_neighborhood_sampled
+Flow.poincareRecurrentPoint_spec

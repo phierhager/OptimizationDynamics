@@ -80,6 +80,9 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 
 ## Optimization, splitting, and flows
 
+- [Poincaré recurrence](RECURRENCE.md) reuses the pinned measurable and topological
+  theorems and lifts finite invariant-measure data to standard real-time flows
+  and nonnegative-time semiflows. Nonzero measures construct recurrent points.
 - [Carathéodory ODEs](CARATHEODORY.md) construct forward and backward absolutely
   continuous solutions from measurable-time field data with integrable spatial
   Lipschitz bounds on arbitrary real Banach spaces. They provide interval

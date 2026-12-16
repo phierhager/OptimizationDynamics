@@ -2,6 +2,12 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"ODE.exists_unique_integralCurve_of_lipschitzWith" = "Constructed unique global integral curves for continuous-in-time uniformly Lipschitz fields on real Banach spaces"
+"ODE.globalLipschitzEvolution_cocycle" = "Constructed nonautonomous global evolution with exact time-restart cocycle law"
+"ODE.globalLipschitzEvolution_dist_le" = "Two-sided exponential spatial stability of constructed nonautonomous global evolution"
+"ODE.globalLipschitzEvolution_continuous_all" = "Joint continuity of constructed global evolution in both times and the initial state"
+"ODE.globalLipschitzFlow_isIntegralCurve" = "Constructed standard global flows solving globally Lipschitz autonomous fields"
+"ODE.globalLipschitzSkewFlow_isIntegralCurve" = "Constructed standard skew-product flows solving continuous-time nonautonomous fields"
 "OptimizationDynamics.scheduledIteration_exists_unique" = "Constructed unique trajectory for arbitrary time-dependent total update maps"
 "OptimizationDynamics.frankWolfeInexactOracle_isApproxMinOn" = "Constructed compact feasible oracle family with every prescribed nonnegative accuracy"
 "OptimizationDynamics.frankWolfeInexact_objective_le" = "Inverse-linear objective error of actual inexact Frank–Wolfe paths with decaying linear-oracle tolerance"

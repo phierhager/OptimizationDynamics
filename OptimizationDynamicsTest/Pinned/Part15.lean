@@ -166,3 +166,76 @@ info: @OptimizationDynamics.frankWolfeInexactOracle_rates : ∀ {E : Type u_1} [
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.frankWolfeInexactOracle_rates
+
+/--
+info: @ODE.exists_unique_integralCurve_of_lipschitzWith : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [CompleteSpace E] {f : ℝ → E → E} {K : NNReal},
+  (∀ (t : ℝ), LipschitzWith K (f t)) →
+    (∀ (x : E), Continuous fun t ↦ f t x) → ∀ (t₀ : ℝ) (x₀ : E), ∃! α, α t₀ = x₀ ∧ IsIntegralCurve α f
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.exists_unique_integralCurve_of_lipschitzWith
+
+/--
+info: @ODE.globalLipschitzEvolution_cocycle : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : CompleteSpace E] {f : ℝ → E → E} {K : NNReal} (hLip : ∀ (t : ℝ), LipschitzWith K (f t))
+  (hcont : ∀ (x : E), Continuous fun t ↦ f t x) (t₀ t₁ t₂ : ℝ) (x₀ : E),
+  ODE.globalLipschitzEvolution hLip hcont t₁ (ODE.globalLipschitzEvolution hLip hcont t₀ x₀ t₁) t₂ =
+    ODE.globalLipschitzEvolution hLip hcont t₀ x₀ t₂
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.globalLipschitzEvolution_cocycle
+
+/--
+info: @ODE.globalLipschitzEvolution_inverse : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : CompleteSpace E] {f : ℝ → E → E} {K : NNReal} (hLip : ∀ (t : ℝ), LipschitzWith K (f t))
+  (hcont : ∀ (x : E), Continuous fun t ↦ f t x) (t₀ t₁ : ℝ) (x₀ : E),
+  ODE.globalLipschitzEvolution hLip hcont t₁ (ODE.globalLipschitzEvolution hLip hcont t₀ x₀ t₁) t₀ = x₀
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.globalLipschitzEvolution_inverse
+
+/--
+info: @ODE.globalLipschitzEvolution_dist_le : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {f : ℝ → E → E} {K : NNReal} [inst_2 : CompleteSpace E] (hLip : ∀ (t : ℝ), LipschitzWith K (f t))
+  (hcont : ∀ (x : E), Continuous fun t ↦ f t x) (s t : ℝ) (x y : E),
+  dist (ODE.globalLipschitzEvolution hLip hcont s x t) (ODE.globalLipschitzEvolution hLip hcont s y t) ≤
+    dist x y * Real.exp (↑K * |t - s|)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.globalLipschitzEvolution_dist_le
+
+/--
+info: @ODE.globalLipschitzEvolution_continuous_all : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {f : ℝ → E → E} {K : NNReal} [inst_2 : CompleteSpace E] (hLip : ∀ (t : ℝ), LipschitzWith K (f t))
+  (hcont : ∀ (x : E), Continuous fun t ↦ f t x),
+  Continuous fun p ↦ ODE.globalLipschitzEvolution hLip hcont p.1 p.2.2 p.2.1
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.globalLipschitzEvolution_continuous_all
+
+/--
+info: @ODE.globalLipschitzFlow_isIntegralCurve : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : CompleteSpace E] {a : E → E} {K : NNReal} (ha : LipschitzWith K a) (x : E),
+  IsIntegralCurve (fun t ↦ (ODE.globalLipschitzFlow ha).toFun t x) fun x ↦ a
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.globalLipschitzFlow_isIntegralCurve
+
+/--
+info: @ODE.globalLipschitzSkewFlow_isIntegralCurve : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : CompleteSpace E] {K : NNReal} {f : ℝ → E → E} (hLip : ∀ (t : ℝ), LipschitzWith K (f t))
+  (hcont : ∀ (x : E), Continuous fun t ↦ f t x) (p : ℝ × E),
+  IsIntegralCurve (fun t ↦ (ODE.globalLipschitzSkewFlow hLip hcont).toFun t p) fun x q ↦ (1, f q.1 q.2)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.globalLipschitzSkewFlow_isIntegralCurve
+
+/--
+info: @ODE.globalLipschitzSemiflowOn_apply : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : CompleteSpace E] {a : E → E} {K : NNReal} (ha : LipschitzWith K a) {C : Set E}
+  (hC : IsForwardInvariant (ODE.globalLipschitzFlow ha).toFun C) (t : NNReal) (x : ↑C),
+  ↑((ODE.globalLipschitzSemiflowOn ha hC).toFun t x) = (ODE.globalLipschitzFlow ha).toFun ↑t ↑x
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.globalLipschitzSemiflowOn_apply

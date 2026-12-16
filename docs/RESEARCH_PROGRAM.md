@@ -43,7 +43,7 @@ stated in its evidence. **Partial** identifies a restricted theorem, interface-o
 or a remaining generalization. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 19 Checked, 118 Partial, 498 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 19 Checked, 122 Partial, 494 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -103,9 +103,9 @@ its existing local and upstream coverage and select a precise full or restricted
 | ID | Requested entry | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
 | 3.01 | General discrete-time dynamical systems. | Partial | [ScheduledIteration](../OptimizationDynamics/Dynamics/FixedPoint/ScheduledIteration.lean): Constructed unique whole trajectories for arbitrary total time-dependent maps, autonomous-iterate compatibility, restart laws and time-dependent set preservation on arbitrary state spaces. [FiniteHorizon](../OptimizationDynamics/OptimalControl/FiniteHorizon.lean): Nonautonomous controlled updates and finite-horizon feedback costs. Further topological dynamics remain. |
-| 3.02 | Continuous-time semiflows. | Unassessed | — |
-| 3.03 | Nonautonomous flows and cocycles. | Partial | [ScheduledIteration](../OptimizationDynamics/Dynamics/FixedPoint/ScheduledIteration.lean): Actual nonautonomous discrete paths with a proved time-shift restart/cocycle identity, unique trajectories and time-varying constraint invariance. Continuous-time flow and cocycle theory remain. |
-| 3.04 | Local and global flow existence. | Unassessed | — |
+| 3.02 | Continuous-time semiflows. | Partial | [ODE flows](ODE_FLOWS.md): Standard mathlib Flow types, actual globally Lipschitz autonomous Banach-space flows and nonnegative-time semiflows, spatial estimates, and forward-invariant restrictions. An actual half-line time-one map is proved non-surjective. Broader local and nonunique semiflow generation remains. |
+| 3.03 | Nonautonomous flows and cocycles. | Partial | [ScheduledIteration](../OptimizationDynamics/Dynamics/FixedPoint/ScheduledIteration.lean): Constructed unique discrete paths, restart laws and varying constraints. [ODE flows](ODE_FLOWS.md): Constructed global nonautonomous evolution on real Banach spaces from uniform spatial Lipschitz and sectionwise time-continuity data, exact cocycle and inverse laws, joint continuity in both times and state, actual homeomorphisms, and a standard time-state skew-product flow. General local domains and weaker time/state regularity remain. |
+| 3.04 | Local and global flow existence. | Partial | [ODE flows](ODE_FLOWS.md): Audited pinned mathlib local Picard–Lindelöf and C¹ existence/uniqueness, shared standard-curve interval gluing, and a proved uniform-step construction of unique entire curves and actual continuous global flows from continuous-in-time uniformly globally Lipschitz data on real Banach spaces. No field-value bound or supplied solution family is needed. General maximal local flows and continuation on open domains remain. |
 | 3.05 | Carathéodory solutions. | Unassessed | — |
 | 3.06 | Filippov solutions. | Unassessed | — |
 | 3.07 | Differential inclusion existence. | Unassessed | — |
@@ -113,8 +113,8 @@ its existing local and upstream coverage and select a precise full or restricted
 | 3.09 | Projected dynamical systems. | Unassessed | — |
 | 3.10 | Nagumo viability theorem. | Unassessed | — |
 | 3.11 | Forward invariance criteria. | Unassessed | — |
-| 3.12 | General LaSalle invariance principle. | Unassessed | — |
-| 3.13 | Lyapunov stability hierarchy. | Unassessed | — |
+| 3.12 | General LaSalle invariance principle. | Partial | [Invariant](../OptimizationDynamics/Dynamics/Lyapunov/Invariant.lean), audited in this program: For an arbitrary continuous real-time flow and compact forward-invariant domain, a continuous Lyapunov function with nonnegative orbitwise dissipation has its omega-limit set in the largest invariant zero-dissipation subset, and the actual trajectory eventually enters every open neighborhood of that invariant set. Further semiflow and nonsmooth/inclusion forms remain. |
+| 3.13 | Lyapunov stability hierarchy. | Partial | [Invariant](../OptimizationDynamics/Dynamics/Lyapunov/Invariant.lean), audited in this program: A strict continuous Lyapunov minimum gives neighborhood stability relative to a compact forward-invariant domain of a general continuous real-time flow. Full stability/attractivity hierarchies and converse constructions remain. |
 | 3.14 | Input-to-state stability. | Unassessed | — |
 | 3.15 | Spectral-radius stability. | Unassessed | — |
 | 3.16 | Linearization and indirect Lyapunov methods. | Unassessed | — |

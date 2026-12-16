@@ -261,6 +261,10 @@ public import OptimizationDynamics.ForMathlib.Analysis.InnerProductSpace.WeakCon
 public import OptimizationDynamics.ForMathlib.Analysis.LocallyConvex.WeakDualSeparation
 public import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.EberleinSmulian
 public import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.WeakSpace
+public import OptimizationDynamics.ForMathlib.Analysis.ODE.Evolution
+public import OptimizationDynamics.ForMathlib.Analysis.ODE.Flow
+public import OptimizationDynamics.ForMathlib.Analysis.ODE.GlobalLipschitz
+public import OptimizationDynamics.ForMathlib.Analysis.ODE.Piecewise
 public import OptimizationDynamics.ForMathlib.Analysis.SpecialFunctions.ExpQuadratic
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Constructions.PiUpdate
 public import OptimizationDynamics.ForMathlib.MeasureTheory.CutoffIntegral

@@ -1012,3 +1012,33 @@ linear minimum, its first update, symbolic-horizon objective and true-gap rates,
 and both generic and constructed-oracle minimizing limits. Zero smoothness and
 zero error are allowed in the theorem statements; an affine zero-smoothness
 constructed-oracle rate is also tested at symbolic horizons. Dependency pins are unchanged.
+
+## Constructed global ODE evolution and standard flows
+
+The [global nonautonomous ODE source](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Analysis/ODE/GlobalLipschitzODE.lean)
+was read in full at the same Apache-2.0 revision (426 lines, blob
+`bfc6ec315810e596353ca76f76502d4a2cfc4059`). Selected uniform-step local extension,
+symmetric-interval gluing and overlap-uniqueness arguments construct actual
+global integral curves for uniformly spatially Lipschitz, time-continuous fields
+on arbitrary real Banach spaces. The adaptation reuses mathlib's existing
+`IsIntegralCurve` and `IsIntegralCurveOn`, its Picard–Lindelöf existence theorem
+and its global uniqueness theorem. The actual evolution selects from proved
+existence and has exact initial, differential, restart and inverse laws.
+
+The [autonomous flow source](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Analysis/ODE/GlobalLipschitzFlow.lean)
+was also read in full (581 lines, blob `899ad3bf7795a3608d36efcdcc231916a4899ef1`).
+Its selected stability and continuity arguments are adapted to the single shared
+nonautonomous construction. Two-sided Grönwall estimates give spatial Lipschitz
+bounds and joint continuity in both times and the initial state. Fixed-time maps
+are standard homeomorphisms. Autonomous global flows, nonnegative-time semiflows,
+forward-invariant restrictions and nonautonomous time-state skew products use
+the existing `Flow` type. A second existence construction and parallel flow or
+solution predicates are not adopted.
+
+The [guide](ODE_FLOWS.md) states the scope. Regressions cover actual exponential
+and translation flows, unbounded time forcing, square-root time continuity,
+the failure of a state-only autonomous law for nonautonomous evolution, and an
+actual non-surjective time-one map on a forward-invariant half-line. The standard
+bibliography suffix policy now accepts `aa`, `ab`, etc., with parser and source
+reference regressions; all existing keys retain their meaning. Toolchain and
+dependency pins are unchanged.

@@ -1649,3 +1649,70 @@ and both regression files byte-for-byte from
 commit, all twenty incoming contracts follow the existing 1,018 P2-branch pins,
 with only the native triangle namespace adaptation described above. Toolchain
 and dependency pins are unchanged, and the first agent's branch is not modified.
+
+
+## Existing conditional MGF machinery and actual Markov concentration
+
+The pinned mathlib and local API audit found the needed concentration engine
+already present. Local `hasCondSubgaussianMGF_of_abs_le_of_condExp_eq_zero`
+derives the conditional Hoeffding proxy from original boundedness and native
+conditional centering. Existing `hasSubgaussianMGF_sum_range_of_conditional_succ`
+already handles differences measurable at history time `n + 1` and centered
+given history time `n`. Existing `HasSubgaussianMGF.measureReal_abs_ge_le` gives
+the two-sided tail. The new [bounded-difference wrapper](../OptimizationDynamics/Probability/MartingaleConcentration.lean)
+composes these APIs; it does not introduce another sum or exponential-martingale
+engine. The default import closure remains subject to the existing import gate.
+
+The [shared Poisson innovations](../OptimizationDynamics/Probability/PoissonMartingale.lean)
+extract the original process, future measurability, actual-path conditional
+centering, uniform bound and exact telescope from the existing strong-law proof.
+The strong-law public statements are preserved. Native `tsum_of_norm_bounded`
+and `hasSum_geometric_of_lt_one` bound the existing original finite Green series
+by `2‖f‖/δ`. Original stochastic rows and minorization therefore construct the
+invariant law, bias and explicit [sampled-average concentration](MARKOV_CONCENTRATION.md)
+from every initial probability. No external Markov or stochastic-calculus
+package is added. The conservative quadratic minorization dependence is stated
+explicitly. The variance-sensitive extension is recorded below; general
+Harris-chain concentration remains separate.
+
+
+## Native exponential remainders and conditional variance for Bernstein bounds
+
+The pinned mathlib/local probability audit found conditional sub-Gaussian and
+Azuma machinery but no Freedman/Bernstein theorem. A variance-sensitive bound
+cannot be obtained by assigning the original conditional variance to the native
+all-parameter sub-Gaussian class. The new [Bernstein module](../OptimizationDynamics/Probability/MartingaleBernstein.lean)
+instead reuses native `Real.abs_exp_sub_one_sub_id_le` on the restricted
+parameter interval, `integrable_exp_mul_of_mem_Icc`, conditional expectation
+monotonicity/linearity, native conditional pull-out and the tower property.
+Native `measure_ge_le_exp_mul_mgf` supplies Chernoff. Original adaptedness,
+centering, boundedness and conditional second moments derive the sum estimate;
+there is no caller-supplied MGF or tail certificate. The probability space is
+arbitrary, with no standard-Borel requirement for this martingale theorem.
+
+Native `Mathlib.Probability.CondVar` already supplies
+`condVar_ae_eq_condExp_sq_sub_sq_condExp`. The new [Poisson variance bridge](../OptimizationDynamics/Probability/PoissonVariance.lean)
+combines this exact API with the actual chain's proved conditional transition
+identity for `b` and `b²`. It does not reprove conditional variance algebra.
+The [Markov Bernstein module](../OptimizationDynamics/Convergence/MarkovChain/Bernstein.lean)
+then uses original row variances. The existing finite Green-series bias norm
+bound derives an explicit variance bound from original Doeblin rows. The exact
+endpoint-event calculation is shared with the existing Azuma proof without
+changing its pinned statements. No stochastic-calculus engine or external
+package is added. Conservative constants and the remaining random-bracket and
+time-uniform Freedman scope are recorded in the [guide](MARTINGALE_BERNSTEIN.md).
+
+### Integration on the independent P2 branch
+
+This branch incorporates exact canonical commits
+`6144c2c3684f071e3b012d4b2fa2b448ace25129` and
+`a378cd82331154b26009a51d94feb511a55bc815`. All eight affected source modules
+and both regression files are retained byte-for-byte from upstream. The shared
+innovation and endpoint refactors preserve the earlier strong-law and Azuma
+public statements. All eighteen incoming contracts are appended after all
+1,060 existing pins, preserving the prior P2 statements and native-probability
+namespace adaptations. The original general gluing and W1/W2 metric contracts
+are unchanged. Full integrated gates precede the merge commit; the first
+agent's branch and dependency pins are unchanged. These probability bounds
+alone give no particle, propagation-of-chaos or nonlinear mean-field sampling
+theorem without the corresponding model and discharged hypotheses.

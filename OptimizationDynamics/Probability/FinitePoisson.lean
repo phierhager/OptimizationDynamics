@@ -115,6 +115,21 @@ omit hK hν hδ hδ1 hminor in
 noncomputable def poissonBias (K : S → S → ℝ) (π f : S → ℝ) : S → ℝ :=
   fun s ↦ ∑' n, ((markovOperator K)^[n] f s - expectation π f)
 
+/-- The original minorization gives a uniform norm bound on the constructed
+Poisson solution, including the case of full one-step minorization. -/
+theorem poissonBias_norm_le {π : S → ℝ} (hπ : IsInvariant K π) (f : S → ℝ) :
+    ‖poissonBias K π f‖ ≤ 2 * ‖f‖ / δ := by
+  apply (pi_norm_le_iff_of_nonneg (by positivity)).2
+  intro s
+  change ‖∑' n, ((markovOperator K)^[n] f s - expectation π f)‖ ≤ _
+  have hgeom := (hasSum_geometric_of_lt_one (sub_nonneg.mpr hδ1)
+    (show 1 - δ < 1 by linarith)).mul_left (2 * ‖f‖)
+  have hbound := tsum_of_norm_bounded
+    (f := fun n ↦ (markovOperator K)^[n] f s - expectation π f) hgeom (fun n ↦
+    (by simpa only [Real.norm_eq_abs] using
+      abs_markovOperator_iterate_sub_mean_le hK hν hδ1 hminor hπ f n s))
+  simpa only [sub_sub_cancel, ← div_eq_mul_inv] using hbound
+
 /-- The constructed Green series satisfies the Poisson equation. -/
 theorem poissonBias_equation {π : S → ℝ} (hπ : IsInvariant K π) (f : S → ℝ) :
     poissonBias K π f - markovOperator K (poissonBias K π f) =

@@ -176,6 +176,17 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 
 ## Stochastic approximation, online learning, and games
 
+- [Variance-sensitive martingale and sampled-chain bounds](MARTINGALE_BERNSTEIN.md)
+  derive finite-horizon Bernstein tails from original conditional second moments.
+  Native conditional variance identifies actual Poisson innovation variances from
+  the original kernel rows; finite Doeblin rows construct all needed bounds.
+
+- [Actual-path Markov concentration](MARKOV_CONCENTRATION.md) derives explicit
+  two-sided empirical-average tails from original finite common-minorization
+  rows and every initial probability. The constructed Green-series bias has a
+  proved norm bound; shared original Poisson innovations and existing conditional
+  MGF machinery give Azuma–Hoeffding bounds with an endpoint correction.
+
 - [Actual-path Markov strong laws](MARKOV_STRONG_LAW.md) construct the invariant
   law and Poisson bias from original finite common-minorization rows, then prove
   almost-sure sampled empirical-average limits for every real observable and

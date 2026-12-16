@@ -814,6 +814,37 @@ dependency pins and the first agent's branch unchanged. General Harris and
 unbounded-observable laws, measurable coupling selection, infinite-mass
 gluing remain separate. W2 completeness is proved in milestone 22.
 
+Upstream `6144c2c3684f071e3b012d4b2fa2b448ace25129` derives actual-path Azuma
+concentration from original future adaptedness, conditional centering and
+bounded increments, reusing the existing conditional Hoeffding and native MGF
+sum and tail theorems. Original finite common-minorization rows construct the
+invariant law and Green-series Poisson bias with a derived norm bound, then give
+sampled empirical-average tails from every initial probability. The existing
+strong-law proof is factored through shared original Poisson innovations without
+changing its statements.
+
+Its successor `a378cd82331154b26009a51d94feb511a55bc815` derives conservative
+one- and two-sided Bernstein bounds from the original bounded increments and
+time-varying deterministic conditional second-moment bounds on arbitrary native
+probability spaces. Native exponential remainders, conditional pull-out and the
+tower property derive the restricted MGF estimate; native Chernoff gives the tail.
+The actual chain's conditional innovation variance is derived from the original
+Poisson row variance. Shared endpoint-event identities give variance-sensitive
+actual sampled-average bounds and raw finite Doeblin corollaries. Persistent,
+transient and zero-variance regressions compute the actual row variances and
+tails, including full minorization and degenerate denominators.
+
+All eight affected source modules and both regression files are retained exactly
+from these canonical upstream revisions. All eighteen incoming contracts follow
+the existing 1,060 pins, with every prior P2 contract unchanged. Entries 4.16 and
+4.18 advance Unassessed→Partial; P2 counts stay 2 Checked, 35 Partial, 27 Open.
+Random predictable-variance events, time-uniform Freedman bounds, sharper
+constants, unbounded increments and new applications to actual interacting
+particle or nonlinear mean-field laws still need their own proofs. No P2
+approximation or sampling claim follows just from these shared bounds. Full
+integrated gates precede the merge commit, with the first agent's branch and
+dependency pins unchanged.
+
 ## Existing P2 foundations, without inflated coverage
 
 - Finite discounted MFGs already construct occupancies, consistent equilibria,

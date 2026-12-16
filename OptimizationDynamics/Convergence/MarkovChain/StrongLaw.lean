@@ -6,7 +6,6 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Probability.FiniteKernel
-import OptimizationDynamics.ForMathlib.Probability.Process.Filtration
 import OptimizationDynamics.ForMathlib.Probability.Martingale.StrongLaw
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Meta.Taxonomy
@@ -14,6 +13,7 @@ public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import OptimizationDynamics.Probability.FiniteInvariant
 public import OptimizationDynamics.Probability.StrongMarkov
 import OptimizationDynamics.Probability.FinitePoisson
+import OptimizationDynamics.Probability.PoissonMartingale
 
 /-! # Almost-sure ergodic averages on actual Markov paths
 
@@ -46,50 +46,18 @@ theorem markovChain_poisson_strong_law (K : Kernel S S) [IsMarkovKernel K]
       Tendsto (fun n ↦ (∑ k ∈ range n, f (ω k)) / (n : ℝ)) atTop (𝓝 c) := by
   let ν := markovTrajectoryMeasure K μ
   let ℱ : Filtration ℕ (inferInstance : MeasurableSpace (ℕ → S)) := Filtration.piLE
-  let d : ℕ → (ℕ → S) → ℝ := fun n ω ↦ b (ω (n + 1)) - markovOperator K b (ω n)
-  have hKb : StronglyMeasurable (markovOperator K b) := hb.integral_kernel
-  have hKM (x : S) : ‖markovOperator K b x‖ ≤ M := by
-    simpa only [markovOperator, measureReal_def, measure_univ, ENNReal.toReal_one, mul_one] using
-      norm_integral_le_of_norm_le_const (μ := K x) (.of_forall hM)
+  let d := poissonDifference K b
   have hd (n : ℕ) : StronglyMeasurable[ℱ (n + 1)] (d n) :=
-    (hb.comp_measurable (Filtration.measurable_eval_piLE le_rfl)).sub
-      (hKb.comp_measurable (Filtration.measurable_eval_piLE (Nat.le_succ n)))
-  have hiB (n : ℕ) : Integrable (fun ω : ℕ → S ↦ b (ω n)) ν :=
-    Integrable.of_bound (hb.comp_measurable (measurable_pi_apply n)).aestronglyMeasurable M
-      (.of_forall fun ω ↦ hM (ω n))
-  have hiKb (n : ℕ) : Integrable (fun ω : ℕ → S ↦ markovOperator K b (ω n)) ν :=
-    Integrable.of_bound (hKb.comp_measurable (measurable_pi_apply n)).aestronglyMeasurable M
-      (.of_forall fun ω ↦ hKM (ω n))
-  have hc (n : ℕ) : ν[d n | ℱ n] =ᵐ[ν] 0 := by
-    have hsub := condExp_sub (hiB (n + 1)) (hiKb n) (ℱ n)
-    have hnext := markovTrajectoryMeasure_condExp_succ K μ hb hM n
-    have hown : ν[fun ω : ℕ → S ↦ markovOperator K b (ω n) | ℱ n] =
-        fun ω ↦ markovOperator K b (ω n) :=
-      condExp_of_stronglyMeasurable (ℱ.le n)
-        (hKb.comp_measurable (Filtration.measurable_eval_piLE le_rfl)) (hiKb n)
-    rw [hown] at hsub
-    filter_upwards [hsub, hnext] with ω h₁ h₂
-    change ν[d n | ℱ n] ω = ν[fun ω : ℕ → S ↦ b (ω (n + 1)) | ℱ n] ω -
-      markovOperator K b (ω n) at h₁
-    change ν[d n | ℱ n] ω = 0
-    rw [h₁, h₂, sub_self]
-  have hbound (n : ℕ) : ∀ᵐ ω ∂ν, ‖d n ω‖ ≤ (2 * M : ℝ≥0) := by
-    apply Eventually.of_forall
-    intro ω
-    change ‖b (ω (n + 1)) - markovOperator K b (ω n)‖ ≤ _
-    refine (norm_sub_le _ _).trans ?_
-    change ‖b (ω (n + 1))‖ + ‖markovOperator K b (ω n)‖ ≤ 2 * (M : ℝ)
-    linarith [hM (ω (n + 1)), hKM (ω n)]
+    poissonDifference_stronglyMeasurable K hb n
+  have hc (n : ℕ) : ν[d n | ℱ n] =ᵐ[ν] 0 :=
+    poissonDifference_condExp K μ hb M hM n
+  have hbound (n : ℕ) : ∀ᵐ ω ∂ν, ‖d n ω‖ ≤ (2 * M : ℝ≥0) :=
+    .of_forall (poissonDifference_bound K M hM n)
   have hSL := martingale_difference_strong_law_of_bound hd hc (2 * M) hbound
   filter_upwards [hSL] with ω hω
   have htel (n : ℕ) : (∑ k ∈ range n, (f (ω k) - c)) =
-      b (ω 0) - b (ω n) + ∑ k ∈ range n, d k ω := by
-    induction n with
-    | zero => simp
-    | succ n ih =>
-      rw [sum_range_succ, sum_range_succ]
-      dsimp only [d]
-      linarith [hP (ω n)]
+      b (ω 0) - b (ω n) + ∑ k ∈ range n, d k ω :=
+    poissonDifference_telescope K b f c hP ω n
   have hEnd : Tendsto (fun n : ℕ ↦ (b (ω 0) - b (ω n)) / (n : ℝ)) atTop (𝓝 0) := by
     have hz : Tendsto (fun n : ℕ ↦ (2 * (M : ℝ)) / (n : ℝ)) atTop (𝓝 0) :=
       tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop

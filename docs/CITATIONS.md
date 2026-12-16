@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 684 literature results, 2 original results, 399 folklore facts.
+Summary: 684 literature results, 2 original results, 406 folklore facts.
 
 ## Results from the literature
 
@@ -831,6 +831,8 @@ Summary: 684 literature results, 2 original results, 399 folklore facts.
 | `OptimizationDynamics.FiniteProbability.markovChain_expected_average_error_le` | A Poisson solution gives an explicit bound for the bias of finite expected averages. |
 | `OptimizationDynamics.FiniteProbability.markovChain_l1_error_le` | Every initial law approaches an invariant law at the Doeblin geometric rate. |
 | `OptimizationDynamics.FiniteProbability.markovChain_l1_mixing_le` | The distance between two evolving probability laws contracts geometrically. |
+| `OptimizationDynamics.FiniteProbability.markovChain_sampled_bernstein_concentration` | **Bernstein concentration for original finite Doeblin chains.** The original stochastic rows and minorization construct the invariant law and Poisson bias. The derived row-variance bound gives this empirical tail for every initial law. |
+| `OptimizationDynamics.FiniteProbability.markovChain_sampled_ergodic_concentration` | **Actual-path concentration for original finite Doeblin chains.** Original stochastic rows and a positive common minorization construct the invariant mean and give an explicit two-sided empirical-average tail from every initial law. The Poisson solution and its bound are derived from the original rows. |
 | `OptimizationDynamics.FiniteProbability.markovChain_total_variation_convergence` | Doeblin's condition gives total-variation convergence to the constructed invariant law. |
 | `OptimizationDynamics.FiniteStateMarkovGame.exists_coupled_bellman_best_response` | The coupled best-response Bellman equations have an actual common stationary solution. |
 | `OptimizationDynamics.FiniteStateMarkovGame.isMarkovPerfect_iff_bellman_best_response` | Stationary Markov perfection is equivalent to the coupled Bellman best-response equations, with independently randomized opponents and costs minimized at every state. |
@@ -990,6 +992,9 @@ Summary: 684 literature results, 2 original results, 399 folklore facts.
 | `OptimizationDynamics.VariationalAnalysis.limitingSubdiff_norm_zero` | **Limiting subdifferential of the norm.** At zero, the norm-limiting subdifferential of the norm is exactly the closed dual unit ball, on any real seminormed space. |
 | `OptimizationDynamics.best_iterate_bound` | **Best-iterate bound.** Under the Lyapunov recursion with `E, D ≥ 0` and `w n ≥ w₀ > 0`, for every `N > 0` some `n < N` has `D n ≤ (E 0 + ∑_{k < N} r k) / (w₀ N)`. |
 | `OptimizationDynamics.best_iterate_dissipation_bound` | **Best-iterate rate.** Under the Lyapunov recursion at a Minty solution `z` with `w n ≥ w₀ > 0`, for every `N > 0` some `n < N` has `F (x n) (x n - z) ≤ (V 0 + ∑_{k < N} r k) / (w₀ N)`; this is `O(1 / N)` when the cumulative remainders are bounded (e.g. summable). |
+| `OptimizationDynamics.bounded_martingale_difference_bernstein` | **Two-sided Bernstein concentration for bounded martingale differences.** The original conditional second moments, rather than squared increment bounds, control the variance term. Original boundedness and centering derive every exponential-moment estimate used in this bound. |
+| `OptimizationDynamics.bounded_martingale_difference_bernstein_upper_tail` | A Bernstein upper tail using original boundedness, conditional centering and conditional second moments. The constants are conservative. |
+| `OptimizationDynamics.bounded_martingale_difference_concentration` | **Two-sided Azuma–Hoeffding for original bounded martingale differences.** Native future adaptedness, conditional centering and an original a.e. norm bound derive the actual sum's probability bound. Independence and a supplied moment- generating-function estimate are unnecessary. |
 | `OptimizationDynamics.commonPriorConsistency_iff_almostEverywhereConditionalAgreement` | **Consistency is almost-everywhere equality with the conditional distributions.** Finite kernels are consistent with the common prior `μ` if and only if, for every player, they agree with the regular conditional distribution of the profile given the own signal for almost every own signal. In particular consistent beliefs are unique up to null sets of types. This is mathlib's `condDistrib_ae_eq_iff_measure_eq_compProd` (with `X = eval i`, `Y = id`) in the language of common priors. |
 | `OptimizationDynamics.detectability` | **Detectability.** If `D n → 0`, `α` is monotone and positive on `(0, ∞)`, `d ≥ 0` and `α (d n) ≤ D n`, then `d n → 0`. |
 | `OptimizationDynamics.deterministicRobbinsSiegmund_convergence` | **Deterministic Robbins–Siegmund lemma, convergence**: if `V, a, p ≥ 0`, `V (t + 1) + a t ≤ V t + p t` and `p` is summable, then `V t` converges. |
@@ -1017,6 +1022,8 @@ Summary: 684 literature results, 2 original results, 399 folklore facts.
 | `OptimizationDynamics.isRelativelyStronglyMonotoneAt_gradient_add` | **A mirror gradient plus a skew operator is relatively strongly monotone with modulus one.** For every Bregman regularizer `ψ` and skew `S`, the operator `F = ψ' + S` satisfies `D_ψ(z, x) ≤ (F x - F z) (x - z)` for all `x, z`: the skew part contributes nothing, and the gradient increment is the symmetrized divergence. |
 | `OptimizationDynamics.linear_spectral_bound` | Uniform geometric bounds on actual continuous-linear-map iterates at every positive rate strictly above the original map's spectral radius. |
 | `OptimizationDynamics.linear_spectral_stability` | **Uniform spectral stability of linear dynamics.** Spectral radius below one is equivalent to one geometric estimate holding for every iterate and every initial state of the actual linear iteration on a complex Banach space. |
+| `OptimizationDynamics.markovChain_poisson_bernstein` | A Bernstein bound for actual sampled averages, using the original kernel's row variance of the original bounded Poisson solution. |
+| `OptimizationDynamics.markovChain_poisson_concentration` | Actual sampled empirical averages concentrate around the Poisson mean, with an explicit endpoint correction from the original bounded solution. |
 | `OptimizationDynamics.markovChain_poisson_strong_law` | A bounded original Poisson solution gives an almost-sure empirical-average limit along the actual path constructed from the original Markov kernel. |
 | `OptimizationDynamics.markovHistoryKernel` | The original state kernel applied at the last state of a full history. |
 | `OptimizationDynamics.markovOperator` | The ordinary Markov operator on real test functions uses the original kernel. |

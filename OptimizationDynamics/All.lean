@@ -345,6 +345,7 @@ public import OptimizationDynamics.ForMathlib.Probability.Moments.SubGaussian
 public import OptimizationDynamics.ForMathlib.Probability.Process.Filtration
 public import OptimizationDynamics.ForMathlib.Probability.Process.StoppingCondexp
 public import OptimizationDynamics.ForMathlib.Probability.Quantile.Basic
+public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Barycenter
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Basic
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Compact
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Geodesic

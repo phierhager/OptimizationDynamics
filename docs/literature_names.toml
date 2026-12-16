@@ -956,6 +956,9 @@
 "ProbabilityTheory.Kernel.compact_feller_invariant_probability" = "Invariant probability for compact-state Feller kernels"
 "ProbabilityTheory.Kernel.foster_lyapunov_invariant_probability" = "Foster–Lyapunov invariant probability with a finite moment"
 
+"ProbabilityTheory.exists_wasserstein_barycenter_of_compact" = "Constructed compact-state finite-family Wasserstein barycenter over the entire original second-moment measure domain"
+"ProbabilityTheory.exists_wasserstein_metric_barycenter_of_compact" = "Actual weighted barycenter in the constructed W2 metric from compact-state coupling optimization"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 683 literature results, 2 original results, 366 folklore facts.
+Summary: 683 literature results, 2 original results, 368 folklore facts.
 
 ## Results from the literature
 
@@ -1061,6 +1061,8 @@ Summary: 683 literature results, 2 original results, 366 folklore facts.
 | `ProbabilityTheory.exists_isCoupling_minimal_cost` | Every extended nonnegative lower-semicontinuous cost on two complete second-countable Borel metric spaces has an actual minimizing probability coupling. The hypotheses supply only the two marginals and the pointwise cost; they do not assume an optimizer, cost-integral semicontinuity or finite moments or costs. |
 | `ProbabilityTheory.exists_optimal_wassersteinOneCoupling` | The existing extended W1 coupling infimum is attained on complete second-countable Borel metric spaces, including infinite first moments and values. |
 | `ProbabilityTheory.exists_optimal_wassersteinTwoCoupling` | The existing quadratic coupling infimum is attained on complete second-countable Borel metric spaces, including infinite second moments and values. |
+| `ProbabilityTheory.exists_wasserstein_barycenter_of_compact` | Actual barycenter existence on compact metric states, with finite original objective and optimality over every original second-moment measure. Original input moments, the output probability, and its moment are all derived. |
+| `ProbabilityTheory.exists_wasserstein_metric_barycenter_of_compact` | The selected original-cost minimizer is a genuine barycenter in the actual W2 metric. |
 | `ProbabilityTheory.isCompact_probabilityCouplings` | Fixed-marginal probabilities on complete second-countable Borel metric spaces form a weakly compact set. Native marginal tightness, product tightness and Prokhorov give compactness; no compact state domain is assumed. |
 | `ProbabilityTheory.wassersteinOneDist_triangle` | The existing real Wasserstein-1 cost satisfies the triangle inequality when both extended leg costs are finite. These hypotheses exclude its documented infinite-cost `toReal` junk values. |
 | `ProbabilityTheory.wassersteinOneEDist_dirac_right` | Transport to a Dirac probability has exactly the first-moment cost, including infinite moments. The constant transport map attains it and every coupling has that cost. |

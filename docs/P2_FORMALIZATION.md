@@ -5,7 +5,7 @@ This work covers the 64 objectives in sections 20, 23, and 24 of
 its entire transport and measure-optimization scope is included here. An assessed
 missing theorem is **Open**. **Partial** records an actual restricted theorem or
 an explicitly conditional interface; neither means that the full objective is done.
-The audited P2 snapshot has 2 Checked, 33 Partial and 29 Open entries. The Checked
+The audited P2 snapshot has 2 Checked, 34 Partial and 28 Open entries. The Checked
 gluing and optimal-plan entries have their finite standard-Borel and probability/Polish
 cost scopes recorded in their evidence.
 
@@ -436,6 +436,31 @@ APIs are unchanged. Entry 23.04 remains Partial and P2 counts stay 2 Checked,
 33 Partial, 29 Open: general measure-space duality and dual attainment remain,
 as do entropic potential necessity, Sinkhorn convergence and optimal maps.
 
+## Milestone 19: actual compact-state Wasserstein barycenters
+
+[The barycenter guide](WASSERSTEIN_BARYCENTERS.md) records two folklore existence
+headlines and four supporting pins. Original finite nonnegative weights and
+native probability targets on compact second-countable Borel metric states
+construct an actual measure minimizing the original weighted quadratic
+transport objective against the entire original second-moment measure domain.
+Input/output moments and finite objective are derived. Compatible native pair
+probabilities with a common variable first marginal form a compact feasible
+family; actual weak plan-cost semicontinuity is proved. Constructed optimal
+competitor couplings transfer its selected minimum to the original objective.
+No measure optimizer, compactness of the coupling family, cost semicontinuity
+or W2 completeness is an input. An exact finite-cost bridge and native metric wrapper
+also give an actual barycenter in the existing W2 metric.
+
+The continuous-interval regression uses targets δ0 and δ2 on [0,2], with weights
+3/4 and 1/4. An independent δ(1/2) has value 3/4; native W2 triangle inequalities
+give that global lower bound against every law. Both actual existence interfaces
+attain it, and the metric optimizer is neither input law. Positive weights of
+total mass four, all-zero weights and an empty target family are checked.
+Entry 23.10 advances Open to Partial; the P2 snapshot is 2 Checked, 34 Partial,
+28 Open. General noncompact existence, uniqueness, structural characterizations,
+stability and approximation algorithms remain separate. Existing measure,
+topology, moment and metric instances are unchanged.
+
 ## Incorporated upstream foundation
 
 This branch incorporates upstream `5a39225424281a8e1bbfc128fa26a03b661b1469`,
@@ -657,6 +682,7 @@ agent's branch unchanged.
 | General potential MFG and control | 20.03, 20.09, 20.12–20.14 | The finite occupancy case is proved in milestone 2. Extend to population-dependent transitions, time-dependent states and general measures after constructing the corresponding dynamics and compactness/regularity theory. |
 | Finite transport duality and scaling | 23.04–23.07 | Compactness, finite attainment/gluing and unique entropic minima are proved in milestones 3–4; full finite dual attainment and complementary slackness are proved in milestone 18. Prove general measure-space duality, support-dependent entropic positivity and log-potential necessity, actual scaling updates, and convergence with explicitly discharged support assumptions. |
 | Wasserstein completeness, geometry and attainment | 23.01, 23.03, 23.08 | Gluing and actual W1/W2 metric domains are proved in milestones 5–8; probability/Polish optimal plans for extended nonnegative lower-semicontinuous costs in milestone 9, Banach displacement geodesics in milestone 10, and compatible Hilbert anchored geometry in milestone 11. Prove completeness, weak-plus-moment convergence criteria and general geodesic-state extensions. |
+| Wasserstein barycenters | 23.10 | Milestone 19 constructs actual finite-family compact-state barycenters over the original measure domain and exact W2 metric. Extend existence to broader noncompact states, and prove uniqueness, structural optimality, stability and approximation results under discharged hypotheses. |
 | General measure optimization and JKO | 23.09–23.16, 23.23 | The original JKO objective is identified with the constructed W2 metric in milestone 8; weak potential-energy semicontinuity and fixed-marginal compactness are proved in milestone 9, convex potential displacement inequalities in milestone 10, and finite-potential domain closure and original-step discrete EVIs on actual anchored W2 in milestone 11, constructed unique original-potential JKO minimizers in milestone 12, actual extended-potential minimizers without growth or input-energy bounds in milestone 13, compact-state minimizers for arbitrary weakly lower-semicontinuous nonnegative extended functionals in milestone 14, and noncompact-state minimizers from weakly compact finite energy sublevels in milestone 15. Establish actual entropy/interaction hypotheses, signed and broader penalty-based coercivity cases, and W2 completeness before deriving broader Wasserstein minimizers and continuum limits. |
 | Mean-field approximation and learning | 20.15–20.19, 23.21 | Milestone 16 constructs weighted discounted fictitious play, actual potential rates and full-history representative-agent gaps under explicit convex smooth-potential hypotheses. Extend to equal-weight, nonpotential and stochastic learning. Build actual finite-agent and particle laws, concentration/interaction and propagation estimates, then finite-population unilateral-deviation bounds. Representative-agent gaps do not establish propagation of chaos or finite-player approximate Nash guarantees. |
 | Measure differentiation and MFG PDEs | 20.02, 20.04, 20.11, 20.20–20.23 | Construct distribution-dependent dynamics and law lifts, prove Lions/Wasserstein derivatives, weak forward equations and HJB verification, then master/common-noise systems. Reuse validated P0/P1 ODE, stochastic-calculus and control progress. |

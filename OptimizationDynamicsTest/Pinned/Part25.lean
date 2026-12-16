@@ -301,3 +301,67 @@ info: @ProbabilityTheory.Kernel.foster_lyapunov_invariant_probability : ∀ {S :
 -/
 #guard_msgs (whitespace := lax) in
 #check @ProbabilityTheory.Kernel.foster_lyapunov_invariant_probability
+
+/--
+info: @ProbabilityTheory.wassersteinBarycenterObjective : {X : Type u_1} →
+  {I : Type u_2} →
+    [MetricSpace X] →
+      [inst : MeasurableSpace X] →
+        [Fintype I] → (I → NNReal) → (I → MeasureTheory.Measure X) → MeasureTheory.Measure X → ENNReal
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.wassersteinBarycenterObjective
+
+/--
+info: @ProbabilityTheory.IsWassersteinBarycenter : {X : Type u_1} →
+  {I : Type u_2} →
+    [MetricSpace X] →
+      [inst : MeasurableSpace X] →
+        [Fintype I] → X → (I → NNReal) → (I → MeasureTheory.Measure X) → MeasureTheory.Measure X → Prop
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.IsWassersteinBarycenter
+
+/--
+info: @ProbabilityTheory.wassersteinBarycenterObjective_toReal : ∀ {X : Type u_1} {I : Type u_2} [inst : MetricSpace X]
+  [inst_1 : MeasurableSpace X] [inst_2 : BorelSpace X] [inst_3 : Fintype I] [inst_4 : CompleteSpace X]
+  [inst_5 : SecondCountableTopology X] (o : X) (w : I → NNReal) (μ : I → ProbabilityTheory.WassersteinTwoProbability o)
+  (ν : ProbabilityTheory.WassersteinTwoProbability o),
+  (ProbabilityTheory.wassersteinBarycenterObjective w (fun i ↦ ↑(μ i).toProbabilityMeasure)
+        ↑ν.toProbabilityMeasure).toReal =
+    ∑ i, ↑(w i) * dist ν (μ i) ^ 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.wassersteinBarycenterObjective_toReal
+
+/--
+info: @ProbabilityTheory.wassersteinBarycenterObjective_lt_top_of_compact : ∀ {X : Type u_1} {I : Type u_2}
+  [inst : MetricSpace X] [inst_1 : MeasurableSpace X] [BorelSpace X] [inst_3 : Fintype I] [CompactSpace X] (o : X)
+  (w : I → NNReal) (μ : I → MeasureTheory.ProbabilityMeasure X) (ν : MeasureTheory.ProbabilityMeasure X),
+  ProbabilityTheory.wassersteinBarycenterObjective w (fun i ↦ ↑(μ i)) ↑ν < ⊤
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.wassersteinBarycenterObjective_lt_top_of_compact
+
+/--
+info: @ProbabilityTheory.exists_wasserstein_metric_barycenter_of_compact : ∀ {X : Type u_1} {I : Type u_2}
+  [inst : MetricSpace X] [inst_1 : MeasurableSpace X] [inst_2 : BorelSpace X] [inst_3 : Fintype I]
+  [inst_4 : CompactSpace X] [inst_5 : SecondCountableTopology X] (o : X) (w : I → NNReal)
+  (μ : I → ProbabilityTheory.WassersteinTwoProbability o),
+  ∃ ν,
+    ∀ (ρ : ProbabilityTheory.WassersteinTwoProbability o),
+      ∑ i, ↑(w i) * dist ν (μ i) ^ 2 ≤ ∑ i, ↑(w i) * dist ρ (μ i) ^ 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.exists_wasserstein_metric_barycenter_of_compact
+
+/--
+info: @ProbabilityTheory.exists_wasserstein_barycenter_of_compact : ∀ {X : Type u_1} {I : Type u_2} [inst : MetricSpace X]
+  [inst_1 : MeasurableSpace X] [BorelSpace X] [inst_3 : Fintype I] [CompactSpace X] [SecondCountableTopology X] (o : X)
+  (w : I → NNReal) (μ : I → MeasureTheory.ProbabilityMeasure X),
+  ∃ ν,
+    ProbabilityTheory.IsWassersteinBarycenter o w (fun i ↦ ↑(μ i)) ν ∧
+      ProbabilityTheory.wassersteinBarycenterObjective w (fun i ↦ ↑(μ i)) ν < ⊤
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.exists_wasserstein_barycenter_of_compact

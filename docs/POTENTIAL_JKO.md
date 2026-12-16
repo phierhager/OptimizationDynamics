@@ -79,8 +79,9 @@ No new mathematical axiom or `sorry` is introduced.
 
 Roadmap entry 23.13 remains Partial. This constructs unique minimizers for the
 stated original potential class; it does not establish general entropy,
-interaction, extended-energy or nonconvex JKO existence. More general potential
-growth needs an extended-energy/domain formulation rather than the existing
-all-real JKO objective. The proof does not establish W2 completeness or a
+interaction, extended-energy or nonconvex JKO existence. The later [extended JKO construction](EXTENDED_JKO.md) handles arbitrary growth
+of continuous nonnegative convex real potentials and infinite input energies
+using the actual extended integral. The original all-real objective retains its
+quadratic bound and agrees exactly with that construction under this hypothesis. The proof does not establish W2 completeness or a
 Wasserstein continuum limit, diffusion, entropy flow or Fokker–Planck equation.
 Those dependencies remain in the [P2 plan](P2_FORMALIZATION.md).

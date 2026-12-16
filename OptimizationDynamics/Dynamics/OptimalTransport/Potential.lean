@@ -23,7 +23,9 @@ convex potentials with a quadratic upper bound. The actual anchored W2 discrete
 EVI gives uniqueness and the original-step variational estimate. No measure
 minimizer or W2 completeness is assumed. The quadratic bound ensures that every
 original feasible measure integrates the real potential; no nonintegrable
-Bochner default is used as an extended energy.
+Bochner default is used as an extended energy. The reusable output-integrability,
+finite-competitor comparison and finite-domain EVI below require no growth bound
+and support the actual extended-energy construction in `ExtendedJKO`.
 -/
 
 @[expose] public section
@@ -162,6 +164,29 @@ theorem potentialProxMap_objective_le (hV : Continuous V) (hconv : ConvexOn ℝ 
   have halg (d : ℝ) : τ⁻¹ * d / 2 = d / (2 * τ) := by ring
   simpa only [Prox.proximalObjective, ← dist_eq_norm, halg, mem_ofPred_eq] using h
 
+omit [SecondCountableTopology H] in
+/-- Point-prox comparison with the original moment basepoint bounds the transported
+potential by an integrable quadratic. The actual proximal push-forward therefore
+has finite potential integral without any growth bound or input-energy finiteness. -/
+theorem integrable_potentialJKOStep (hV : Continuous V) (hc : ConvexOn ℝ univ V)
+    (hn : ∀ x, 0 ≤ V x) (hτ : 0 < τ) (μ : WassersteinTwoProbability o) :
+    Integrable V ((potentialJKOStep hV hc hτ μ).toProbabilityMeasure : Measure H) := by
+  let T := potentialProxMap hV hc hτ
+  have hTc : Continuous T := (lipschitzWith_potentialProxMap hV hc hτ).continuous
+  have hQ : Integrable (fun x ↦ dist x o ^ 2) (μ.toProbabilityMeasure : Measure H) :=
+    integrable_potential_of_quadratic_bound (by fun_prop) (fun _ ↦ sq_nonneg _) 1
+      (fun x ↦ by simp only [one_mul]; linarith) μ
+  have hi : Integrable (fun x ↦ V (T x)) (μ.toProbabilityMeasure : Measure H) := by
+    refine ((integrable_const (V o)).add (hQ.div_const (2 * τ))).mono'
+      (hV.comp hTc).aestronglyMeasurable (.of_forall fun x ↦ ?_)
+    rw [Real.norm_eq_abs, abs_of_nonneg (hn _)]
+    change V (T x) ≤ V o + dist x o ^ 2 / (2 * τ)
+    have hb := potentialProxMap_objective_le hV hc hτ x o
+    rw [dist_comm o x] at hb
+    exact (le_add_of_nonneg_right (div_nonneg (sq_nonneg _) (by positivity))).trans hb
+  change Integrable V ((μ.toProbabilityMeasure : Measure H).map T)
+  exact (integrable_map_measure hV.aestronglyMeasurable hTc.measurable.aemeasurable).mpr hi
+
 private def proxPlan (hV : Continuous V) (hconv : ConvexOn ℝ univ V) (hτ : 0 < τ)
     (μ : WassersteinTwoProbability o) : ProbabilityMeasure (H × H) :=
   μ.toProbabilityMeasure.map (fun x ↦ (potentialProxMap hV hconv hτ x, x))
@@ -196,23 +221,25 @@ private theorem cost_toReal_le_integral (μ ν : WassersteinTwoProbability o)
     sq_nonneg (dist p.1 p.2))).mp hi.hasFiniteIntegral
   simpa only [ENNReal.ofReal_pow dist_nonneg, ← edist_dist] using hfin.ne
 
-/-- The constructed proximal push-forward is an actual minimizer of the original
-JKO objective against every original feasible second-moment measure. Only original
-continuous nonnegative convex potential data and a quadratic upper bound are inputs;
-all moment, integrability, measurability and competing-plan bounds are proved. -/
-@[main_result, folklore]
-theorem isJKOStep_potentialJKOStep (hV : Continuous V) (hconv : ConvexOn ℝ univ V)
-    (hnonneg : ∀ x, 0 ≤ V x) (C : ℝ) (hbound : ∀ x, V x ≤ C * (1 + dist x o ^ 2))
-    (hτ : 0 < τ) (μ : WassersteinTwoProbability o) :
-    IsJKOStep o τ (fun ρ ↦ ∫ x, V x ∂ρ) (μ.toProbabilityMeasure : Measure H)
-      ((potentialJKOStep hV hconv hτ μ).toProbabilityMeasure : Measure H) := by
+/-- Integrating original point-prox minimality against an actual optimal competing
+plan compares the constructed step to every finite-potential competitor. No growth
+bound on the original potential or energy finiteness of the input is assumed. -/
+theorem potentialJKOStep_objective_le_of_integrable (hV : Continuous V) (hconv : ConvexOn ℝ univ V)
+    (hnonneg : ∀ x, 0 ≤ V x) (hτ : 0 < τ) (μ σ : WassersteinTwoProbability o)
+    (hσV : Integrable V (σ.toProbabilityMeasure : Measure H)) :
+    (∫ x, V x ∂((potentialJKOStep hV hconv hτ μ).toProbabilityMeasure : Measure H)) +
+      (wassersteinTwoCost ((potentialJKOStep hV hconv hτ μ).toProbabilityMeasure : Measure H)
+        (μ.toProbabilityMeasure : Measure H)).toReal / (2 * τ) ≤
+      (∫ x, V x ∂(σ.toProbabilityMeasure : Measure H)) +
+        (wassersteinTwoCost (σ.toProbabilityMeasure : Measure H)
+          (μ.toProbabilityMeasure : Measure H)).toReal / (2 * τ) := by
   let ν := potentialJKOStep hV hconv hτ μ
   let T := potentialProxMap hV hconv hτ
   let η := (proxPlan hV hconv hτ μ : Measure (H × H))
   have hTm : Measurable T := (lipschitzWith_potentialProxMap hV hconv hτ).continuous.measurable
   have hη : IsCoupling η (ν.toProbabilityMeasure : Measure H)
       (μ.toProbabilityMeasure : Measure H) := proxPlan_coupling hV hconv hτ μ
-  have hνV := integrable_potential_of_quadratic_bound hV hnonneg C hbound ν
+  have hνV := integrable_potentialJKOStep hV hconv hnonneg hτ μ
   have hTV : Integrable (fun x ↦ V (T x)) (μ.toProbabilityMeasure : Measure H) :=
     hνV.comp_measurable hTm
   have hηD := coupling_cost_integrable ν μ η hη
@@ -241,11 +268,8 @@ theorem isJKOStep_potentialJKOStep (hV : Continuous V) (hconv : ConvexOn ℝ uni
     rw [← hEV, ← hED]
     exact add_le_add le_rfl (div_le_div_of_nonneg_right (cost_toReal_le_integral ν μ η hη)
       (by positivity : 0 ≤ 2 * τ))
-  rw [isJKOStep_iff_isMinOn_wassersteinTwoProbability]
-  refine ⟨hτ, fun σ _ ↦ ?_⟩
   let π := (WassersteinTwoProbability.optimalPlan σ μ : Measure (H × H))
   have hπ := WassersteinTwoProbability.isCoupling_optimalPlan σ μ
-  have hσV := integrable_potential_of_quadratic_bound hV hnonneg C hbound σ
   have hπD := coupling_cost_integrable σ μ π hπ
   have hΦm : AEStronglyMeasurable Φ (π.map Prod.snd) := by
     rw [hπ.map_snd]
@@ -271,10 +295,27 @@ theorem isJKOStep_potentialJKOStep (hV : Continuous V) (hconv : ConvexOn ℝ uni
   rw [integral_add' hVfst (hπD.div_const (2 * τ)), integral_div,
     ← integral_map measurable_snd.aemeasurable hΦm, hπ.map_snd,
     ← integral_map measurable_fst.aemeasurable hVm, hπ.map_fst, hOC] at hi
-  change (∫ x, V x ∂(ν.toProbabilityMeasure : Measure H)) + dist ν μ ^ 2 / (2 * τ) ≤
-    (∫ x, V x ∂(σ.toProbabilityMeasure : Measure H)) + dist σ μ ^ 2 / (2 * τ)
-  rw [WassersteinTwoProbability.dist_sq_eq_cost, WassersteinTwoProbability.dist_sq_eq_cost]
   exact hn.trans hi
+
+
+/-- The constructed proximal push-forward is an actual minimizer of the original
+JKO objective against every original feasible second-moment measure. Only original
+continuous nonnegative convex potential data and a quadratic upper bound are inputs;
+all moment, integrability, measurability and competing-plan bounds are proved. -/
+@[main_result, folklore]
+theorem isJKOStep_potentialJKOStep (hV : Continuous V) (hconv : ConvexOn ℝ univ V)
+    (hnonneg : ∀ x, 0 ≤ V x) (C : ℝ) (hbound : ∀ x, V x ≤ C * (1 + dist x o ^ 2))
+    (hτ : 0 < τ) (μ : WassersteinTwoProbability o) :
+    IsJKOStep o τ (fun ρ ↦ ∫ x, V x ∂ρ) (μ.toProbabilityMeasure : Measure H)
+      ((potentialJKOStep hV hconv hτ μ).toProbabilityMeasure : Measure H) := by
+  rw [isJKOStep_iff_isMinOn_wassersteinTwoProbability]
+  refine ⟨hτ, fun σ _ ↦ ?_⟩
+  change (∫ x, V x ∂((potentialJKOStep hV hconv hτ μ).toProbabilityMeasure : Measure H)) +
+    dist (potentialJKOStep hV hconv hτ μ) μ ^ 2 / (2 * τ) ≤
+      (∫ x, V x ∂(σ.toProbabilityMeasure : Measure H)) + dist σ μ ^ 2 / (2 * τ)
+  rw [WassersteinTwoProbability.dist_sq_eq_cost, WassersteinTwoProbability.dist_sq_eq_cost]
+  exact potentialJKOStep_objective_le_of_integrable hV hconv hnonneg hτ μ σ
+    (integrable_potential_of_quadratic_bound hV hnonneg C hbound σ)
 
 /-- Every original JKO minimizer for this potential equals the constructed
 proximal push-forward. Uniqueness reuses the actual anchored W2 discrete EVI. -/
@@ -315,6 +356,30 @@ theorem existsUnique_jko_potential (hV : Continuous V) (hconv : ConvexOn ℝ uni
   ⟨potentialJKOStep hV hconv hτ μ, isJKOStep_potentialJKOStep hV hconv hnonneg C hbound hτ μ,
     fun ν hν ↦ eq_potentialJKOStep_of_isJKOStep hV hconv hnonneg C hbound hτ μ ν hν⟩
 
+/-- The actual proximal step obeys the discrete EVI on the original finite-potential
+domain. Its minimizing step and domain convexity are derived without growth bounds. -/
+theorem potentialJKOStep_discrete_evi_of_integrable (hV : Continuous V) (hc : ConvexOn ℝ univ V)
+    (hn : ∀ x, 0 ≤ V x) (hτ : 0 < τ) (μ σ : WassersteinTwoProbability o)
+    (hσ : Integrable V (σ.toProbabilityMeasure : Measure H)) :
+    (dist (potentialJKOStep hV hc hτ μ) σ ^ 2 - dist μ σ ^ 2) / (2 * τ) +
+        (∫ x, V x ∂((potentialJKOStep hV hc hτ μ).toProbabilityMeasure : Measure H)) ≤
+      (∫ x, V x ∂(σ.toProbabilityMeasure : Measure H)) -
+        dist (potentialJKOStep hV hc hτ μ) μ ^ 2 / (2 * τ) := by
+  obtain ⟨hS, hE⟩ := wassersteinTwoAnchoredGeodesicSpace_potential_domain o hV.measurable hc hn
+  have hscale (d : ℝ) : τ * (d / (2 * τ)) = d / 2 := by field_simp [hτ.ne']
+  have hm : IsMinimizingMovementStep (fun ρ : WassersteinTwoProbability o ↦
+      ∫ x, V x ∂(ρ.toProbabilityMeasure : Measure H))
+      {ρ | Integrable V (ρ.toProbabilityMeasure : Measure H)} τ μ
+      (potentialJKOStep hV hc hτ μ) := by
+    refine ⟨integrable_potentialJKOStep hV hc hn hτ μ, fun ρ hρ ↦ ?_⟩
+    have hb := mul_le_mul_of_nonneg_left
+      (potentialJKOStep_objective_le_of_integrable hV hc hn hτ μ ρ hρ) hτ.le
+    simpa only [mem_ofPred_eq, mul_add, hscale, WassersteinTwoProbability.dist_sq_eq_cost] using hb
+  have he := hm.discrete_evi (wassersteinTwoAnchoredGeodesicSpace_dsq o) hS
+    ((wassersteinTwoAnchoredGeodesicSpace o).strongGeodesicConvexOn_zero.mpr hE) hτ hσ
+  simpa only [zero_div, zero_mul, add_zero] using he
+
+
 /-- The constructed original-potential JKO minimizer obeys the actual W2 discrete
 EVI against every original second-moment probability. No minimizer, energy-convexity,
 interpolation or integrability witness is an input. -/
@@ -325,9 +390,7 @@ theorem potentialJKOStep_discrete_evi (hV : Continuous V) (hconv : ConvexOn ℝ 
         (∫ x, V x ∂((potentialJKOStep hV hconv hτ μ).toProbabilityMeasure : Measure H)) ≤
       (∫ x, V x ∂(σ.toProbabilityMeasure : Measure H)) -
         dist (potentialJKOStep hV hconv hτ μ) μ ^ 2 / (2 * τ) :=
-  (isJKOStep_potentialJKOStep hV hconv hnonneg C hbound hτ μ).discrete_evi_potential
-    hV.measurable hconv hnonneg
-    (integrable_potential_of_quadratic_bound hV hnonneg C hbound _)
-    σ (integrable_potential_of_quadratic_bound hV hnonneg C hbound σ)
+  potentialJKOStep_discrete_evi_of_integrable hV hconv hnonneg hτ μ σ
+    (integrable_potential_of_quadratic_bound hV hnonneg C hbound σ)
 
 end OptimizationDynamics

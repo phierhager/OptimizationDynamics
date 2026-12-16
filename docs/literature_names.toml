@@ -2,6 +2,8 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.isExtendedJKOStep_potentialJKOStep" = "Constructed actual extended-energy potential JKO minimizers without growth bounds or finite input energy"
+"OptimizationDynamics.existsUnique_extended_jko_potential" = "Unique original measure-space extended potential JKO minimizers from continuous nonnegative convex point data"
 "OptimizationDynamics.isJKOStep_potentialJKOStep" = "Constructed original-potential JKO minimizers from actual measurable Hilbert prox push-forwards"
 "OptimizationDynamics.existsUnique_jko_potential" = "Actual unique JKO minimizers for original continuous nonnegative convex potentials with quadratic growth"
 "ProbabilityTheory.WassersteinTwoProbability.anchoredInterpolation_dist_sq_le" = "Constructed generalized Wasserstein interpolation with the anchored squared-distance defect"

@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 677 literature results, 2 original results, 323 folklore facts.
+Summary: 677 literature results, 2 original results, 325 folklore facts.
 
 ## Results from the literature
 
@@ -956,6 +956,7 @@ Summary: 677 literature results, 2 original results, 323 folklore facts.
 | `OptimizationDynamics.detectability` | **Detectability.** If `D n → 0`, `α` is monotone and positive on `(0, ∞)`, `d ≥ 0` and `α (d n) ≤ D n`, then `d n → 0`. |
 | `OptimizationDynamics.deterministicRobbinsSiegmund_convergence` | **Deterministic Robbins–Siegmund lemma, convergence**: if `V, a, p ≥ 0`, `V (t + 1) + a t ≤ V t + p t` and `p` is summable, then `V t` converges. |
 | `OptimizationDynamics.dissipation_tendsto_zero` | **Vanishing dissipation.** If `z` is a Minty solution of `F` on `s`, the iterates stay in `s` and the energy `V ≥ 0` satisfies `V (n + 1) ≤ V n - w n F (x n) (x n - z) + r n` with `w n ≥ w₀ > 0` and summable remainders `r ≥ 0`, then `F (x n) (x n - z) → 0`. |
+| `OptimizationDynamics.existsUnique_extended_jko_potential` | Every original P2 input has an actual unique measure-space extended potential JKO minimizer for any continuous nonnegative convex real potential. Growth bounds, input-energy finiteness and W2 completeness are not hypotheses. |
 | `OptimizationDynamics.existsUnique_jko_potential` | Every original second-moment probability has a unique positive-time JKO minimizer for an original continuous nonnegative convex potential with a quadratic upper bound. The witness is constructed; W2 completeness is not an input. |
 | `OptimizationDynamics.exists_isMetricProjection` | **Projection theorem.** Every nonempty complete convex subset of a real inner product space admits a metric projection. |
 | `OptimizationDynamics.exists_lipschitz_inverse_of_isStronglyMonotoneOn` | A positively strongly monotone hemicontinuous field has an actual two-sided inverse with Lipschitz constant the reciprocal of its monotonicity modulus. The ambient space may be any reflexive real normed space, and the original field needs no global Lipschitz bound. |
@@ -967,6 +968,7 @@ Summary: 677 literature results, 2 original results, 323 folklore facts.
 | `OptimizationDynamics.implicitPowerDescent_finite_termination` | **Finite termination for implicit constant descent.** A nonnegative sequence tending to zero, whose positive new values require a fixed positive preceding decrease, eventually vanishes. |
 | `OptimizationDynamics.implicitPowerDescent_geometric_bound` | **Geometric implicit power descent.** If powers of the positive new values, with exponent in `(0, 1]`, are bounded by the preceding decrease, a nonnegative sequence tending to zero has an actual geometric tail envelope. |
 | `OptimizationDynamics.isConsistentWithPrior_independentBelief` | **Independent beliefs are consistent with the product prior.** |
+| `OptimizationDynamics.isExtendedJKOStep_potentialJKOStep` | The actual proved proximal push-forward minimizes the extended potential JKO objective against every original feasible measure, including infinite-energy competitors. Only original continuous nonnegative convex point-potential data are assumed. |
 | `OptimizationDynamics.isJKOStep_iff_isMinOn_wassersteinTwoProbability` | The original measure-space JKO step is exactly the metric proximal objective on the constructed W2 space. The equivalence covers the entire original second-moment probability domain; it does not assume or construct a minimizer. |
 | `OptimizationDynamics.isJKOStep_potentialJKOStep` | The constructed proximal push-forward is an actual minimizer of the original JKO objective against every original feasible second-moment measure. Only original continuous nonnegative convex potential data and a quadratic upper bound are inputs; all moment, integrability, measurability and competing-plan bounds are proved. |
 | `OptimizationDynamics.isNashEquilibrium_interimSumGame_iff` | **Ex-ante equilibrium is interim best response on the support.** If the interim losses of player `i` do not depend on its own strategy (only on its action) and the weights are nonnegative, a profile is a Nash equilibrium of the ex-ante game if and only if every type of positive weight plays a best response. |

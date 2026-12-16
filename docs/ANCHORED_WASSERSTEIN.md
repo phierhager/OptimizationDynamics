@@ -97,6 +97,8 @@ Entries 23.08, 23.09 and 23.12–23.16 remain Partial at their stated scopes.
 Compatible Hilbert W2 anchored geometry is now constructed; W2 completeness is
 still unproved. The later [potential JKO construction](POTENTIAL_JKO.md) supplies
 actual unique minimizers for continuous nonnegative convex quadratic-growth
-potentials. More general JKO minimizer existence, extended entropy and interaction
+potentials. [Extended potential JKO](EXTENDED_JKO.md) additionally handles
+arbitrary growth and infinite input energy for continuous nonnegative convex
+real point potentials. More general JKO minimizer existence, entropy and interaction
 energies, varying-measure objective compactness, continuum limits in W2 and
 Fokker–Planck identification remain in the [P2 plan](P2_FORMALIZATION.md).

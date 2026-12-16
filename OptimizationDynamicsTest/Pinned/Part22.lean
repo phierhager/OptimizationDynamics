@@ -249,3 +249,183 @@ info: @OptimizationDynamics.projectedEvolution_fixed_of_vi : ∀ {H : Type u_1} 
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.projectedEvolution_fixed_of_vi
+
+/--
+info: @OptimizationDynamics.integrable_potentialJKOStep : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H] {V : H → ℝ} {τ : ℝ} [inst_3 : MeasurableSpace H]
+  [inst_4 : BorelSpace H] {o : H} (hV : Continuous V) (hc : ConvexOn ℝ Set.univ V),
+  (∀ (x : H), 0 ≤ V x) →
+    ∀ (hτ : 0 < τ) (μ : ProbabilityTheory.WassersteinTwoProbability o),
+      MeasureTheory.Integrable V ↑(OptimizationDynamics.potentialJKOStep hV hc hτ μ).toProbabilityMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.integrable_potentialJKOStep
+
+/--
+info: @OptimizationDynamics.potentialJKOStep_objective_le_of_integrable : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H] {V : H → ℝ} {τ : ℝ} [inst_3 : MeasurableSpace H]
+  [inst_4 : BorelSpace H] [SecondCountableTopology H] {o : H} (hV : Continuous V) (hconv : ConvexOn ℝ Set.univ V),
+  (∀ (x : H), 0 ≤ V x) →
+    ∀ (hτ : 0 < τ) (μ σ : ProbabilityTheory.WassersteinTwoProbability o),
+      MeasureTheory.Integrable V ↑σ.toProbabilityMeasure →
+        ∫ (x : H), V x ∂↑(OptimizationDynamics.potentialJKOStep hV hconv hτ μ).toProbabilityMeasure +
+            (ProbabilityTheory.wassersteinTwoCost
+                  ↑(OptimizationDynamics.potentialJKOStep hV hconv hτ μ).toProbabilityMeasure
+                  ↑μ.toProbabilityMeasure).toReal /
+              (2 * τ) ≤
+          ∫ (x : H), V x ∂↑σ.toProbabilityMeasure +
+            (ProbabilityTheory.wassersteinTwoCost ↑σ.toProbabilityMeasure ↑μ.toProbabilityMeasure).toReal / (2 * τ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.potentialJKOStep_objective_le_of_integrable
+
+/--
+info: @OptimizationDynamics.potentialJKOStep_discrete_evi_of_integrable : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H] {V : H → ℝ} {τ : ℝ} [inst_3 : MeasurableSpace H]
+  [inst_4 : BorelSpace H] [inst_5 : SecondCountableTopology H] {o : H} (hV : Continuous V) (hc : ConvexOn ℝ Set.univ V),
+  (∀ (x : H), 0 ≤ V x) →
+    ∀ (hτ : 0 < τ) (μ σ : ProbabilityTheory.WassersteinTwoProbability o),
+      MeasureTheory.Integrable V ↑σ.toProbabilityMeasure →
+        (dist (OptimizationDynamics.potentialJKOStep hV hc hτ μ) σ ^ 2 - dist μ σ ^ 2) / (2 * τ) +
+            ∫ (x : H), V x ∂↑(OptimizationDynamics.potentialJKOStep hV hc hτ μ).toProbabilityMeasure ≤
+          ∫ (x : H), V x ∂↑σ.toProbabilityMeasure -
+            dist (OptimizationDynamics.potentialJKOStep hV hc hτ μ) μ ^ 2 / (2 * τ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.potentialJKOStep_discrete_evi_of_integrable
+
+/--
+info: @OptimizationDynamics.extendedJKOObjective : {X : Type u_1} →
+  [PseudoMetricSpace X] →
+    [inst : MeasurableSpace X] →
+      ℝ → (MeasureTheory.Measure X → ENNReal) → MeasureTheory.Measure X → MeasureTheory.Measure X → ENNReal
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.extendedJKOObjective
+
+/--
+info: @OptimizationDynamics.IsExtendedJKOStep : {X : Type u_1} →
+  [PseudoMetricSpace X] →
+    [inst : MeasurableSpace X] →
+      X → ℝ → (MeasureTheory.Measure X → ENNReal) → MeasureTheory.Measure X → MeasureTheory.Measure X → Prop
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsExtendedJKOStep
+
+/--
+info: @OptimizationDynamics.extendedPotentialEnergy : {X : Type u_1} →
+  [inst : MeasurableSpace X] → (X → ℝ) → MeasureTheory.Measure X → ENNReal
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.extendedPotentialEnergy
+
+/--
+info: @OptimizationDynamics.IsExtendedJKOStep.energy_dissipation : ∀ {X : Type u_1} [inst : PseudoMetricSpace X]
+  [inst_1 : MeasurableSpace X] {o : X} {τ : ℝ} {E : MeasureTheory.Measure X → ENNReal} {μ ν : MeasureTheory.Measure X},
+  OptimizationDynamics.IsExtendedJKOStep o τ E μ ν →
+    E ν + ENNReal.ofReal (1 / (2 * τ)) * ProbabilityTheory.wassersteinTwoCost ν μ ≤ E μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsExtendedJKOStep.energy_dissipation
+
+/--
+info: @OptimizationDynamics.extendedJKOObjective_potential_eq_ofReal : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : MeasurableSpace H] [BorelSpace H] {o : H} {V : H → ℝ} {τ : ℝ},
+  (∀ (x : H), 0 ≤ V x) →
+    0 < τ →
+      ∀ (μ ν : ProbabilityTheory.WassersteinTwoProbability o),
+        MeasureTheory.Integrable V ↑ν.toProbabilityMeasure →
+          OptimizationDynamics.extendedJKOObjective τ (OptimizationDynamics.extendedPotentialEnergy V)
+              ↑μ.toProbabilityMeasure ↑ν.toProbabilityMeasure =
+            ENNReal.ofReal
+              (∫ (x : H), V x ∂↑ν.toProbabilityMeasure +
+                (ProbabilityTheory.wassersteinTwoCost ↑ν.toProbabilityMeasure ↑μ.toProbabilityMeasure).toReal / (2 * τ))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.extendedJKOObjective_potential_eq_ofReal
+
+/--
+info: @OptimizationDynamics.isExtendedJKOStep_potentialJKOStep : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H] [inst_3 : MeasurableSpace H] [inst_4 : BorelSpace H]
+  [SecondCountableTopology H] {o : H} {V : H → ℝ} {τ : ℝ} (hV : Continuous V) (hc : ConvexOn ℝ Set.univ V),
+  (∀ (x : H), 0 ≤ V x) →
+    ∀ (hτ : 0 < τ) (μ : ProbabilityTheory.WassersteinTwoProbability o),
+      OptimizationDynamics.IsExtendedJKOStep o τ (OptimizationDynamics.extendedPotentialEnergy V)
+        ↑μ.toProbabilityMeasure ↑(OptimizationDynamics.potentialJKOStep hV hc hτ μ).toProbabilityMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.isExtendedJKOStep_potentialJKOStep
+
+/--
+info: @OptimizationDynamics.extendedPotentialEnergy_potentialJKOStep_lt_top : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H] [inst_3 : MeasurableSpace H] [inst_4 : BorelSpace H]
+  {o : H} {V : H → ℝ} {τ : ℝ} (hV : Continuous V) (hc : ConvexOn ℝ Set.univ V),
+  (∀ (x : H), 0 ≤ V x) →
+    ∀ (hτ : 0 < τ) (μ : ProbabilityTheory.WassersteinTwoProbability o),
+      OptimizationDynamics.extendedPotentialEnergy V
+          ↑(OptimizationDynamics.potentialJKOStep hV hc hτ μ).toProbabilityMeasure <
+        ⊤
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.extendedPotentialEnergy_potentialJKOStep_lt_top
+
+/--
+info: @OptimizationDynamics.extendedJKOObjective_potentialJKOStep_lt_top : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H] [inst_3 : MeasurableSpace H] [inst_4 : BorelSpace H]
+  {o : H} {V : H → ℝ} {τ : ℝ} (hV : Continuous V) (hc : ConvexOn ℝ Set.univ V),
+  (∀ (x : H), 0 ≤ V x) →
+    ∀ (hτ : 0 < τ) (μ : ProbabilityTheory.WassersteinTwoProbability o),
+      OptimizationDynamics.extendedJKOObjective τ (OptimizationDynamics.extendedPotentialEnergy V)
+          ↑μ.toProbabilityMeasure ↑(OptimizationDynamics.potentialJKOStep hV hc hτ μ).toProbabilityMeasure <
+        ⊤
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.extendedJKOObjective_potentialJKOStep_lt_top
+
+/--
+info: @OptimizationDynamics.eq_potentialJKOStep_of_isExtendedJKOStep : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H] [inst_3 : MeasurableSpace H] [inst_4 : BorelSpace H]
+  [SecondCountableTopology H] {o : H} {V : H → ℝ} {τ : ℝ} (hV : Continuous V) (hc : ConvexOn ℝ Set.univ V),
+  (∀ (x : H), 0 ≤ V x) →
+    ∀ (hτ : 0 < τ) (μ : ProbabilityTheory.WassersteinTwoProbability o) (ν : MeasureTheory.Measure H),
+      OptimizationDynamics.IsExtendedJKOStep o τ (OptimizationDynamics.extendedPotentialEnergy V)
+          (↑μ.toProbabilityMeasure) ν →
+        ν = ↑(OptimizationDynamics.potentialJKOStep hV hc hτ μ).toProbabilityMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.eq_potentialJKOStep_of_isExtendedJKOStep
+
+/--
+info: @OptimizationDynamics.existsUnique_extended_jko_potential : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] [inst_3 : MeasurableSpace H] [BorelSpace H]
+  [SecondCountableTopology H] {o : H} {V : H → ℝ} {τ : ℝ},
+  Continuous V →
+    ConvexOn ℝ Set.univ V →
+      (∀ (x : H), 0 ≤ V x) →
+        0 < τ →
+          ∀ (μ : ProbabilityTheory.WassersteinTwoProbability o),
+            ∃! ν,
+              OptimizationDynamics.IsExtendedJKOStep o τ (OptimizationDynamics.extendedPotentialEnergy V)
+                (↑μ.toProbabilityMeasure) ν
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.existsUnique_extended_jko_potential
+
+/--
+info: @OptimizationDynamics.isExtendedJKOStep_iff_isJKOStep_potential : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] [inst_3 : MeasurableSpace H] [BorelSpace H]
+  [SecondCountableTopology H] {o : H} {V : H → ℝ} {τ : ℝ},
+  Continuous V →
+    ConvexOn ℝ Set.univ V →
+      (∀ (x : H), 0 ≤ V x) →
+        ∀ (C : ℝ),
+          (∀ (x : H), V x ≤ C * (1 + dist x o ^ 2)) →
+            0 < τ →
+              ∀ (μ ν : ProbabilityTheory.WassersteinTwoProbability o),
+                OptimizationDynamics.IsExtendedJKOStep o τ (OptimizationDynamics.extendedPotentialEnergy V)
+                    ↑μ.toProbabilityMeasure ↑ν.toProbabilityMeasure ↔
+                  OptimizationDynamics.IsJKOStep o τ (fun ρ ↦ ∫ (x : H), V x ∂ρ) ↑μ.toProbabilityMeasure
+                    ↑ν.toProbabilityMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.isExtendedJKOStep_iff_isJKOStep_potential

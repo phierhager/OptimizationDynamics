@@ -345,3 +345,72 @@ info: @OptimizationDynamics.polyakLojasiewicz_of_convex_distance_growth : ∀ {H
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.polyakLojasiewicz_of_convex_distance_growth
+
+/--
+info: @OptimizationDynamics.blockGradient_slice_objective_le : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  {E : ι → Type u_2} [inst_2 : (i : ι) → NormedAddCommGroup (E i)] [inst_3 : (i : ι) → InnerProductSpace ℝ (E i)]
+  {f : PiLp 2 E → ℝ} {g : PiLp 2 E → PiLp 2 E} {L : ι → ℝ},
+  (∀ (x : PiLp 2 E), HasFDerivAt f ((innerSL ℝ) (g x)) x) →
+    (∀ (i : ι), 0 ≤ L i) →
+      (∀ (i : ι) (x : PiLp 2 E) (h : E i), ‖(g (x + PiLp.single 2 i h)).ofLp i - (g x).ofLp i‖ ≤ L i * ‖h‖) →
+        ∀ (i : ι) (x : PiLp 2 E) (h : E i),
+          f (x + PiLp.single 2 i h) ≤ f x + inner ℝ ((g x).ofLp i) h + L i * ‖h‖ ^ 2 / 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.blockGradient_slice_objective_le
+
+/--
+info: @OptimizationDynamics.blockGradient_global_objective_le_of_convex : ∀ {ι : Type u_1} [inst : Fintype ι]
+  [inst_1 : DecidableEq ι] {E : ι → Type u_2} [inst_2 : (i : ι) → NormedAddCommGroup (E i)]
+  [inst_3 : (i : ι) → InnerProductSpace ℝ (E i)] [Nonempty ι] {f : PiLp 2 E → ℝ} {g : PiLp 2 E → PiLp 2 E} {L : ι → ℝ}
+  {B : ℝ},
+  (∀ (x : PiLp 2 E), HasFDerivAt f ((innerSL ℝ) (g x)) x) →
+    (∀ (i : ι), 0 ≤ L i) →
+      (∀ (i : ι) (x : PiLp 2 E) (h : E i), ‖(g (x + PiLp.single 2 i h)).ofLp i - (g x).ofLp i‖ ≤ L i * ‖h‖) →
+        ConvexOn ℝ Set.univ f →
+          (∀ (i : ι), L i ≤ B) →
+            ∀ (x d : PiLp 2 E), f (x + d) ≤ f x + inner ℝ (g x) d + ↑(Fintype.card ι) * B * ‖d‖ ^ 2 / 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.blockGradient_global_objective_le_of_convex
+
+/--
+info: @OptimizationDynamics.lipschitzWith_gradient_of_convex_block_regular : ∀ {ι : Type u_1} [inst : Fintype ι]
+  [inst_1 : DecidableEq ι] {E : ι → Type u_2} [inst_2 : (i : ι) → NormedAddCommGroup (E i)]
+  [inst_3 : (i : ι) → InnerProductSpace ℝ (E i)] [Nonempty ι] {f : PiLp 2 E → ℝ} {g : PiLp 2 E → PiLp 2 E} {L : ι → ℝ}
+  {B : ℝ},
+  (∀ (x : PiLp 2 E), HasFDerivAt f ((innerSL ℝ) (g x)) x) →
+    (∀ (i : ι), 0 ≤ L i) →
+      (∀ (i : ι) (x : PiLp 2 E) (h : E i), ‖(g (x + PiLp.single 2 i h)).ofLp i - (g x).ofLp i‖ ≤ L i * ‖h‖) →
+        ConvexOn ℝ Set.univ f → ∀ (hB : 0 < B), (∀ (i : ι), L i ≤ B) → LipschitzWith ⟨↑(Fintype.card ι) * B, ⋯⟩ g
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.lipschitzWith_gradient_of_convex_block_regular
+
+/--
+info: @MeasureTheory.integral_infinitePi_finPrefix_block : ∀ {ι : Type u_1} [inst : MeasurableSpace ι]
+  [MeasurableSingletonClass ι] [inst_2 : Fintype ι] {H : Type u_2} [inst_3 : NormedAddCommGroup H]
+  [inst_4 : NormedSpace ℝ H] [CompleteSpace H] (p : ℕ → PMF ι) (k₀ K : ℕ) (f : (Fin k₀ → ι) → (Fin K → ι) → H),
+  (∫ (ω : ℕ → ι), f (ω ∘ Fin.val) fun j ↦ ω (k₀ + ↑j) ∂MeasureTheory.Measure.infinitePi fun n ↦ (p n).toMeasure) =
+    ∫ (ω : ℕ → ι),
+      ∑ v,
+        (∏ j, ((p (k₀ + ↑j)) (v j)).toReal) •
+          f (ω ∘ Fin.val) v ∂MeasureTheory.Measure.infinitePi fun n ↦ (p n).toMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.integral_infinitePi_finPrefix_block
+
+/--
+info: @MeasureTheory.integral_infinitePi_finPrefix_block_iid : ∀ {ι : Type u_1} [inst : MeasurableSpace ι]
+  [MeasurableSingletonClass ι] [Finite ι] {H : Type u_2} [inst_3 : NormedAddCommGroup H] [inst_4 : NormedSpace ℝ H]
+  [CompleteSpace H] (p : PMF ι) (k₀ K : ℕ) (f : (Fin k₀ → ι) → (Fin K → ι) → H),
+  (∫ (ω : ℕ → ι), f (ω ∘ Fin.val) fun j ↦ ω (k₀ + ↑j) ∂MeasureTheory.Measure.infinitePi fun x ↦ p.toMeasure) =
+    ∫ (ω : ℕ → ι),
+      ∫ (η : ℕ → ι),
+        f (ω ∘ Fin.val)
+          (η ∘
+            Fin.val) ∂MeasureTheory.Measure.infinitePi fun x ↦
+          p.toMeasure ∂MeasureTheory.Measure.infinitePi fun x ↦ p.toMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.integral_infinitePi_finPrefix_block_iid

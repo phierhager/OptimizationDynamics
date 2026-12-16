@@ -103,6 +103,32 @@ use the same two-coordinate quadratic. Draws `(0,1,0)` give `y₂=0` and
 of all eight length-three histories gives expected objective `145/1152`. Actual derivatives,
 block regularity and convexity also exercise the full bound at every horizon.
 
-Adaptive sampling, restart schedules, composite coordinate proximal updates,
+## Derived regularity and fresh epochs
+
+[BlockSmoothGradient](../OptimizationDynamics/Operator/BlockSmoothGradient.lean)
+contains the reusable slice quadratic model used by the actual coordinate-step
+descent theorem. For convex objectives, finite Jensen combines those slice models
+into a full quadratic upper model with constant `M B` whenever `Lᵢ ≤ B`. The existing
+smooth convex interpolation theorem then derives full-gradient `M B`-Lipschitzness
+for `B > 0`. No full-gradient regularity, finite dimension, completeness, or separate
+block decomposition is supplied. Combined with the [PL minimum construction](PL_QUADRATIC_GROWTH.md),
+this supplies actual closest minima and distance bounds from the original block hypotheses.
+
+The existing [finite-prefix integration module](../OptimizationDynamics/ForMathlib/Probability/FinitePrefix.lean)
+now proves exact averaging of a whole fresh epoch starting at sample `k₀`, after
+freezing all preceding samples. It supports nonidentical independent finite marginals,
+arbitrary finite-history observables, and empty epochs. The IID specialization is a
+nested expectation under two copies of the existing infinite product law. Both use
+ordinary function composition and shifted indices; no extra path law or epoch object
+is introduced.
+
+[Regressions](../OptimizationDynamicsTest/CoordinateEpochFoundations.lean) show the
+full constant `2` is necessary for a coupled quadratic whose block constants are `1`.
+A nonconvex cross term has zero same-coordinate regularity and a nonconstant gradient,
+checking the role of convexity. Two fresh uniform draws both match a preceding draw
+with probability `1/4`; reusing that draw would give `1`. A nonidentical deterministic
+example also checks the epoch offset and its own marginals.
+
+Adaptive sampling, actual restart schedules, composite coordinate proximal updates,
 and sharper weighted-radius constants remain outstanding in the research ledger.
 See the [source and compatibility audit](UPSTREAM_COMPATIBILITY.md).

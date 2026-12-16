@@ -366,6 +366,7 @@ public import OptimizationDynamics.Meta.Taxonomy
 public import OptimizationDynamics.Monotone
 public import OptimizationDynamics.OnlineLearning
 public import OptimizationDynamics.Operator.Basic
+public import OptimizationDynamics.Operator.BlockSmoothGradient
 public import OptimizationDynamics.Operator.BrowderMinty
 public import OptimizationDynamics.Operator.CyclicMonotone
 public import OptimizationDynamics.Operator.GraphClosedness

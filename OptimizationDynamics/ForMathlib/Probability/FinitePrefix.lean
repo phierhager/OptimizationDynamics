@@ -127,4 +127,82 @@ theorem integral_infinitePi_finPrefix_step [Fintype ι] {H : Type*} [NormedAddCo
     simp [Fin.snoc_castSucc, Fin.snoc_last]
   rw [hfnext, hprod, smul_smul]
 
+/-- A whole fresh finite epoch can be averaged after freezing the preceding history.
+This differs from [paperlib2026u] by using arbitrary finite sample types and the
+existing infinite product law with ordinary shifted indices, including nonidentical
+independent draws and zero-length epochs. -/
+@[main_result, cite paperlib2026u (relation := adapted)]
+theorem integral_infinitePi_finPrefix_block [Fintype ι] {H : Type*}
+    [NormedAddCommGroup H] [NormedSpace ℝ H] [CompleteSpace H]
+    (p : ℕ → PMF ι) (k₀ K : ℕ) (f : (Fin k₀ → ι) → (Fin K → ι) → H) :
+    ∫ ω : ℕ → ι, f (ω ∘ Fin.val) (fun j ↦ ω (k₀ + j.1))
+        ∂Measure.infinitePi (fun n ↦ (p n).toMeasure) =
+      ∫ ω : ℕ → ι, (∑ v : Fin K → ι,
+        (∏ j : Fin K, (p (k₀ + j.1) (v j)).toReal) • f (ω ∘ Fin.val) v)
+        ∂Measure.infinitePi (fun n ↦ (p n).toMeasure) := by
+  classical
+  let fTot : (Fin (k₀ + K) → ι) → H := fun w ↦
+    f (fun j ↦ w (Fin.castAdd K j)) (fun j ↦ w (Fin.natAdd k₀ j))
+  have hlhs : (fun ω : ℕ → ι ↦ f (ω ∘ Fin.val) (fun j ↦ ω (k₀ + j.1))) =
+      fun ω ↦ fTot (ω ∘ Fin.val) := rfl
+  let fPrev : (Fin k₀ → ι) → H := fun u ↦
+    ∑ v : Fin K → ι, (∏ j : Fin K, (p (k₀ + j.1) (v j)).toReal) • f u v
+  have hrhs : (fun ω : ℕ → ι ↦ ∑ v : Fin K → ι,
+      (∏ j : Fin K, (p (k₀ + j.1) (v j)).toReal) • f (ω ∘ Fin.val) v) =
+      fun ω ↦ fPrev (ω ∘ Fin.val) := rfl
+  rw [hlhs, hrhs, integral_infinitePi_finPrefix, integral_infinitePi_finPrefix]
+  let e : (Fin k₀ → ι) × (Fin K → ι) ≃ (Fin (k₀ + K) → ι) :=
+    { toFun := fun ⟨u, v⟩ ↦ Fin.append u v
+      invFun := fun w ↦ (fun j ↦ w (Fin.castAdd K j), fun j ↦ w (Fin.natAdd k₀ j))
+      left_inv := fun ⟨u, v⟩ ↦ by
+        ext j
+        · simp [Fin.append_left]
+        · simp [Fin.append_right]
+      right_inv := fun w ↦ by
+        funext j
+        dsimp only
+        by_cases hj : j.1 < k₀
+        · have hcast : Fin.castAdd K ⟨j.1, hj⟩ = j := Fin.ext rfl
+          rw [← hcast, Fin.append_left]
+        · have hk : j.1 - k₀ < K := by omega
+          have hnat : Fin.natAdd k₀ ⟨j.1 - k₀, hk⟩ = j := by ext; dsimp; omega
+          rw [← hnat, Fin.append_right] }
+  rw [← Equiv.sum_comp e, Fintype.sum_prod_type]
+  refine Finset.sum_congr rfl fun u _ ↦ ?_
+  rw [Finset.smul_sum]
+  refine Finset.sum_congr rfl fun v _ ↦ ?_
+  have hf : fTot (e (u, v)) = f u v := by
+    dsimp [fTot, e]
+    congr 1 <;> ext j <;> simp [Fin.append_left, Fin.append_right]
+  have hprod : ∏ j : Fin (k₀ + K), (p j.1 (e (u, v) j)).toReal =
+      (∏ j : Fin k₀, (p j.1 (u j)).toReal) *
+        (∏ j : Fin K, (p (k₀ + j.1) (v j)).toReal) := by
+    change (∏ j : Fin (k₀ + K), (p j.1 (Fin.append u v j)).toReal) = _
+    rw [Fin.prod_univ_add]
+    congr 1
+    · refine Finset.prod_congr rfl fun j _ ↦ ?_
+      simp [Fin.append_left]
+    · refine Finset.prod_congr rfl fun j _ ↦ ?_
+      simp [Fin.append_right]
+  rw [hf, hprod, smul_smul]
+
+/-- Independent identically distributed fresh epochs give an iterated-expectation
+identity for arbitrary finite-history observables. This differs from [paperlib2026u]
+by expressing both epochs through the existing infinite product measure and ordinary
+composition, without a new path law or prefix/epoch object. -/
+@[main_result, cite paperlib2026u (relation := adapted)]
+theorem integral_infinitePi_finPrefix_block_iid [Finite ι] {H : Type*}
+    [NormedAddCommGroup H] [NormedSpace ℝ H] [CompleteSpace H]
+    (p : PMF ι) (k₀ K : ℕ) (f : (Fin k₀ → ι) → (Fin K → ι) → H) :
+    ∫ ω : ℕ → ι, f (ω ∘ Fin.val) (fun j ↦ ω (k₀ + j.1))
+        ∂Measure.infinitePi (fun _ : ℕ ↦ p.toMeasure) =
+      ∫ ω : ℕ → ι, (∫ η : ℕ → ι, f (ω ∘ Fin.val) (η ∘ Fin.val)
+        ∂Measure.infinitePi (fun _ : ℕ ↦ p.toMeasure))
+        ∂Measure.infinitePi (fun _ : ℕ ↦ p.toMeasure) := by
+  let := Fintype.ofFinite ι
+  rw [integral_infinitePi_finPrefix_block]
+  congr 1
+  ext ω
+  exact (integral_infinitePi_finPrefix (fun _ : ℕ ↦ p) K (f (ω ∘ Fin.val))).symm
+
 end MeasureTheory

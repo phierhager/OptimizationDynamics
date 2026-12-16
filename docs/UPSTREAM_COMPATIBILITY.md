@@ -386,6 +386,30 @@ limiting normal construction. Those extensions and further generalized tangent/n
 calculus remain. All local declarations and auxiliaries enter the standard-axiom audit,
 and dependency pins remain unchanged.
 
+## Convex block regularity and fresh-epoch foundations
+
+The [restart source](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Optimization/CoordinateDescent/RestartedDescent.lean)
+was read in full (975 lines; blob `43ed18bba90482aa1a8fe821e8654adea2105d92`).
+Its block-to-global regularity argument is adapted through finite Jensen and the
+existing smooth convex interpolation theorem. A numerical upper bound `Lᵢ ≤ B`
+replaces the source's maximum-block constant object; standard `PiLp` coordinates
+replace its orthogonal block family and weighted-space objects. The already ported
+slice-model proof is moved from a private convergence helper to the reusable
+operator module and remains the single proof used by actual coordinate descent.
+
+The fully inspected product-sampling source also supplies the selected multi-step
+fresh-epoch proof. `Fin.append` splits the finite history, `Fin.prod_univ_add` splits
+its probability weights, and the existing finite-prefix integral gives both the
+nonidentical averaging formula and its IID nested-expectation specialization. The
+local version uses arbitrary finite sample types, ordinary shifted indices, and the
+existing infinite product measure, including zero-length epochs.
+
+Coupled-gradient sharp-constant and nonconvex failure regressions check the regularity
+bridge. Fresh-versus-reused draws and a nonidentical deterministic offset check the
+sampling formulas. Actual restarted trajectories and their schedule rates remain
+unfinished; this is a foundation milestone. Apache-2.0 source attribution is retained,
+and toolchain and dependency pins remain unchanged.
+
 ## Constructed PL minima and sharp distance growth
 
 The [gradient-dominance source](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Optimization/CoordinateDescent/GradientDominance.lean)

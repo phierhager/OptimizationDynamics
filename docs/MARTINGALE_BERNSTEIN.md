@@ -70,6 +70,7 @@ gives correction `8/n` and exponent `−n ε²/(64 + 16ε)`. An absorbing chain 
 zero conditional variance and a transient initial draw. The earlier Azuma and
 strong-law regressions continue to test the same actual path construction.
 
-Freedman bounds on random predictable-variance events, time-uniform bounds,
-sharper classical constants, self-normalized concentration and unbounded
-increments remain further scope.
+[Time-uniform Freedman bounds](MARTINGALE_FREEDMAN.md) now cover random
+predictable-variance events and actual Markov row-variance budgets. Sharper
+classical constants, one-sided increment extensions, self-normalized
+concentration and unbounded increments remain further scope.

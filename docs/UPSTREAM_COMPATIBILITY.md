@@ -1670,5 +1670,31 @@ then uses original row variances. The existing finite Green-series bias norm
 bound derives an explicit variance bound from original Doeblin rows. The exact
 endpoint-event calculation is shared with the existing Azuma proof without
 changing its pinned statements. No stochastic-calculus engine or external
-package is added. Conservative constants and the remaining random-bracket and
-time-uniform Freedman scope are recorded in the [guide](MARTINGALE_BERNSTEIN.md).
+package is added. Conservative constants are recorded in the [guide](MARTINGALE_BERNSTEIN.md).
+The following section adds random-bracket and time-uniform Freedman bounds.
+
+
+## Native optional stopping, Ville and actual predictable-variance budgets
+
+The native `maximal_ineq` controls nonnegative submartingales. For the
+nonnegative exponential supermartingale needed here, the [Ville wrapper](../OptimizationDynamics/ForMathlib/Probability/Martingale/Ville.lean)
+instead composes existing `Adapted.isStoppingTime_hittingBtwn`,
+`stoppedValue_hittingBtwn_mem`, stopped-value integrability and
+`Submartingale.expected_stoppedValue_mono` applied to the negative process.
+Native integral bounds give the finite-horizon probability estimate. Native
+`tendsto_measure_iUnion_atTop` extends it to all discrete times. No new optional
+stopping or hitting-time engine is introduced.
+
+The [Freedman module](../OptimizationDynamics/Probability/MartingaleFreedman.lean)
+uses the sum of original native conditional squares as its predictable variance.
+The existing Bernstein conditional exponential proof is factored before its
+constant-variance comparison; its original pinned statement is preserved. Native
+conditional pull-out and `supermartingale_nat` construct the actual compensated
+exponential process from original adaptedness, centering and boundedness.
+Ville then controls the random-variance crossing event at all times. Native
+conditional variance already identifies each [original Poisson row variance](../OptimizationDynamics/Probability/PoissonPredictableVariance.lean),
+so the [actual Markov result](MARTINGALE_FREEDMAN.md) needs no supplied variance
+process or martingale certificate. A two-state regression has different original
+row variances, making the accumulated budget path dependent. Constants are
+conservative, and the stronger absolute increment bound is recorded explicitly.
+The pinned toolchain and external stochastic-calculus dependencies are unchanged.

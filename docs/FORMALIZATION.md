@@ -176,6 +176,11 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 
 ## Stochastic approximation, online learning, and games
 
+- [Time-uniform Freedman and sampled-chain bounds](MARTINGALE_FREEDMAN.md)
+  construct native exponential supermartingales from original bounded centered
+  increments and their actual predictable variance. Native optional stopping and
+  Ville control all-time crossings, including original Markov row-variance budgets.
+
 - [Variance-sensitive martingale and sampled-chain bounds](MARTINGALE_BERNSTEIN.md)
   derive finite-horizon Bernstein tails from original conditional second moments.
   Native conditional variance identifies actual Poisson innovation variances from

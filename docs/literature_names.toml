@@ -886,6 +886,9 @@
 "OptimizationDynamics.bounded_martingale_difference_bernstein" = "Variance-sensitive Bernstein concentration for original bounded martingale differences"
 "OptimizationDynamics.markovChain_poisson_bernstein" = "Actual sampled Bernstein tail from original Poisson row variances"
 "OptimizationDynamics.FiniteProbability.markovChain_sampled_bernstein_concentration" = "Constructed finite Doeblin invariant mean and sampled Bernstein concentration"
+"MeasureTheory.Supermartingale.ville_inequality" = "All-time Ville inequality from native optional stopping"
+"OptimizationDynamics.bounded_martingale_difference_freedman" = "Time-uniform Freedman bound with the actual predictable variance"
+"OptimizationDynamics.markovChain_poisson_freedman" = "Time-uniform sampled Markov concentration with original row-variance budgets"
 
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }

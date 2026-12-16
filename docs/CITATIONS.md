@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 684 literature results, 2 original results, 311 folklore facts.
+Summary: 684 literature results, 2 original results, 315 folklore facts.
 
 ## Results from the literature
 
@@ -719,6 +719,7 @@ Summary: 684 literature results, 2 original results, 311 folklore facts.
 | `MeasureTheory.AEStronglyMeasurable.apply_of_forall_of_continuousAt` | **Carathéodory superposition measurability.** Almost everywhere strong measurability of the argument, measurability of every fixed-state section, and almost everywhere continuity at the argument imply strong measurability of the composed map. The state space can be any topological space; no global separability hypothesis is imposed. |
 | `MeasureTheory.IsStoppingTime.condExp_stoppedValue` | Deterministic conditional identities transfer to an almost surely finite stopping time through the native stopped sigma-algebra. Integrability is required for the deterministic and stopped variables; no bounded stopping time is assumed. |
 | `MeasureTheory.ProbabilityMeasure.tendsto_of_wassersteinOneEDist` | Vanishing existing Wasserstein-1 cost implies native weak convergence. |
+| `MeasureTheory.Supermartingale.ville_inequality` | **Ville's inequality.** The original nonnegative supermartingale crosses any positive threshold at any discrete time with probability at most its initial expectation divided by that threshold. |
 | `MeasureTheory.convex_range_setIntegral` | **Convexity of the signed integral range.** The range over measurable subsets of a finite-dimensional integrable real vector map is convex under a finite atomless measure. |
 | `MeasureTheory.exists_measurableSet_setIntegral_eq_of_finite` | **Simultaneous measurable-weight Lyapunov splitting.** One measurable set replaces the same scalar weight in every member of a finite family of finite-dimensional integrable maps. |
 | `MeasureTheory.exists_partition_setIntegral_eq_fintype` | **Finite-index Lyapunov partition.** The measurable-weight simplex partition theorem holds for any finite nonempty index type and preserves all cross integrals and the glued sum. |
@@ -941,6 +942,8 @@ Summary: 684 literature results, 2 original results, 311 folklore facts.
 | `OptimizationDynamics.bounded_martingale_difference_bernstein` | **Two-sided Bernstein concentration for bounded martingale differences.** The original conditional second moments, rather than squared increment bounds, control the variance term. Original boundedness and centering derive every exponential-moment estimate used in this bound. |
 | `OptimizationDynamics.bounded_martingale_difference_bernstein_upper_tail` | A Bernstein upper tail using original boundedness, conditional centering and conditional second moments. The constants are conservative. |
 | `OptimizationDynamics.bounded_martingale_difference_concentration` | **Two-sided Azuma–Hoeffding for original bounded martingale differences.** Native future adaptedness, conditional centering and an original a.e. norm bound derive the actual sum's probability bound. Independence and a supplied moment- generating-function estimate are unnecessary. |
+| `OptimizationDynamics.bounded_martingale_difference_freedman` | **Time-uniform Freedman bound with the actual predictable variance.** Original boundedness, future adaptedness and conditional centering derive a probability bound for crossing the sum threshold at any time while the original accumulated conditional second moments remain below `v`. Constants are conservative. |
+| `OptimizationDynamics.bounded_martingale_difference_freedman_two_sided` | The two-sided time-uniform Freedman bound uses the same original predictable variance for both signs of the original martingale sum. |
 | `OptimizationDynamics.commonPriorConsistency_iff_almostEverywhereConditionalAgreement` | **Consistency is almost-everywhere equality with the conditional distributions.** Finite kernels are consistent with the common prior `μ` if and only if, for every player, they agree with the regular conditional distribution of the profile given the own signal for almost every own signal. In particular consistent beliefs are unique up to null sets of types. This is mathlib's `condDistrib_ae_eq_iff_measure_eq_compProd` (with `X = eval i`, `Y = id`) in the language of common priors. |
 | `OptimizationDynamics.detectability` | **Detectability.** If `D n → 0`, `α` is monotone and positive on `(0, ∞)`, `d ≥ 0` and `α (d n) ≤ D n`, then `d n → 0`. |
 | `OptimizationDynamics.deterministicRobbinsSiegmund_convergence` | **Deterministic Robbins–Siegmund lemma, convergence**: if `V, a, p ≥ 0`, `V (t + 1) + a t ≤ V t + p t` and `p` is summable, then `V t` converges. |
@@ -961,6 +964,7 @@ Summary: 684 literature results, 2 original results, 311 folklore facts.
 | `OptimizationDynamics.linear_spectral_stability` | **Uniform spectral stability of linear dynamics.** Spectral radius below one is equivalent to one geometric estimate holding for every iterate and every initial state of the actual linear iteration on a complex Banach space. |
 | `OptimizationDynamics.markovChain_poisson_bernstein` | A Bernstein bound for actual sampled averages, using the original kernel's row variance of the original bounded Poisson solution. |
 | `OptimizationDynamics.markovChain_poisson_concentration` | Actual sampled empirical averages concentrate around the Poisson mean, with an explicit endpoint correction from the original bounded solution. |
+| `OptimizationDynamics.markovChain_poisson_freedman` | **Time-uniform Markov concentration with an original row-variance budget.** For the original bounded Poisson solution, the empirical average crosses this boundary at any positive horizon while its accumulated original row variance remains below `v` with at most the displayed probability. Every initial law is allowed; no deterministic variance bound or supplied martingale is required. |
 | `OptimizationDynamics.markovChain_poisson_strong_law` | A bounded original Poisson solution gives an almost-sure empirical-average limit along the actual path constructed from the original Markov kernel. |
 | `OptimizationDynamics.markovHistoryKernel` | The original state kernel applied at the last state of a full history. |
 | `OptimizationDynamics.markovOperator` | The ordinary Markov operator on real test functions uses the original kernel. |

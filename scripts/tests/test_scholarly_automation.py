@@ -316,7 +316,7 @@ def test_data_queue_merges_only_after_official_required_ci_succeeds(
         data: Json
         if args[:3] == ("gh", "pr", "view"):
             data = {"files": [{"path": "registry/publications.json"}]}
-        elif args[:2] == ("gh", "api"):
+        elif args[:2] == ("gh", "api") and "--method" not in args:
             data = {
                 "check_runs": [
                     {
@@ -339,5 +339,59 @@ def test_data_queue_merges_only_after_official_required_ci_succeeds(
 
     monkeypatch.setattr(ledger_sync, "command", run)
     assert ledger_sync.resume(root) is not merged
-    assert any(args[:3] == ("gh", "pr", "merge") for args in calls) is merged
+    assert any("--method" in args and "PUT" in args for args in calls) is merged
+    if merged:
+        assert any("sha=" + "a" * 40 in args for args in calls)
     assert not any("--admin" in args or "--auto" in args for args in calls)
+
+
+def test_concurrent_queue_update_cannot_merge_using_checks_for_an_earlier_head(
+    candidate: Candidate, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = candidate[0]
+    checked = "a" * 40
+    moved = "b" * 40
+    branch = {"head": checked, "merged": False}
+    monkeypatch.setattr(
+        ledger_sync,
+        "queued_pr",
+        lambda root: {
+            "number": 1,
+            "url": "https://example.invalid/pull/1",
+            "headRefOid": branch["head"],
+        },
+    )
+    requests = []
+
+    def run(root: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
+        if args[:3] == ("gh", "pr", "view"):
+            data: Json = {"files": [{"path": "registry/publications.json"}]}
+        elif "--method" in args:
+            requests.append(args)
+            assert f"sha={checked}" in args
+            assert f"sha={moved}" not in args
+            assert branch["head"] == moved
+            return subprocess.CompletedProcess(args, 1, stdout="", stderr="HTTP 409: head changed")
+        else:
+            data = {
+                "check_runs": [
+                    {
+                        "name": name,
+                        "status": "completed",
+                        "conclusion": "success",
+                        "app": {"slug": "github-actions"},
+                    }
+                    for name in [
+                        "Python tooling (ruff, mypy --strict, pytest)",
+                        "Lean (build, lint, test, audit, imports, citations)",
+                        "registry",
+                    ]
+                ]
+            }
+            branch["head"] = moved
+        return subprocess.CompletedProcess(args, 0, stdout=json.dumps(data), stderr="")
+
+    monkeypatch.setattr(ledger_sync, "command", run)
+    assert ledger_sync.resume(root)
+    assert len(requests) == 1
+    assert branch["merged"] is False

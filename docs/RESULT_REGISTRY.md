@@ -231,7 +231,8 @@ global check. Status and evidence remain available in artifacts, workflow summar
 Only three scholarly ledgers can be synchronized automatically. Conflicting immutable observations
 fail validation. The synchronizer never force-pushes, approves reviews, or uses an administrator
 bypass. If direct updates are protected, it creates or updates the dedicated data-only
-`automation/registry-ledgers` PR, dispatches required CI and merges only after every configured check succeeds.
+`automation/registry-ledgers` PR, dispatches required CI and merges only after every configured check succeeds. The merge request
+is bound to the exact checked head SHA; concurrent branch updates are rejected.
 Equivalent retries preserve the queued head instead of repeatedly restarting its checks.
 
 During initial platform setup, permit checked automatic data synchronization under the repository's

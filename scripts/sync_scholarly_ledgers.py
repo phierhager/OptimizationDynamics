@@ -87,7 +87,19 @@ def resume(root: Path) -> bool:
     ):
         print("Ledger PR is awaiting successful required CI: " + pr["url"])
         return True
-    result = command(root, "gh", "pr", "merge", str(pr["number"]), "--merge", check=False)
+    result = command(
+        root,
+        "gh",
+        "api",
+        "--method",
+        "PUT",
+        f"repos/{repository}/pulls/{pr['number']}/merge",
+        "-f",
+        "merge_method=merge",
+        "-f",
+        f"sha={pr['headRefOid']}",
+        check=False,
+    )
     if result.returncode:
         print("Ledger PR remains subject to repository policy: " + pr["url"])
     return queued_pr(root) is not None

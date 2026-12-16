@@ -50323,6 +50323,155 @@
       ]
     },
     {
+      "id": "ODR-499c0878fe335960831096236b63f6fb",
+      "introduced": {
+        "commit": "7e857a7c3db118991941a2b1e552965b0538029c",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/ForMathlib/NumberTheory/GaussianInt/Gram.lean",
+        "declaration_token": "pointContent_dvd_mul_star",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "GaussianInt.pointContent_dvd_mul_star",
+      "bindings": [
+        "GaussianInt.pointContent_dvd_mul_star"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Integral planar Gram products after distance-content normalization",
+          "statement": "The full squared-distance content divides every signed planar Gram product. ",
+          "assumptions": [
+            "Parameter s: Finset GaussianInt",
+            "Parameter z: GaussianInt",
+            "Parameter w: GaussianInt",
+            "Hypothesis hz: z ∈ s",
+            "Hypothesis hw: w ∈ s"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "Classical algebraic consequence of finite-gcd calculus, Gaussian norm multiplicativity and the earlier planar norm-content identity. The divisibility proof extracts common Gaussian divisors and conjugates their factors; the scaling proof distributes a common norm through finite gcds. Neither statement nor proof is claimed as mathematically original.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "GaussianInt.pointContent_dvd_mul_star; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/7e857a7c3db118991941a2b1e552965b0538029c/OptimizationDynamics/ForMathlib/NumberTheory/GaussianInt/Gram.lean#L49"
+              },
+              {
+                "source": "Pinned mathlib source; finite gcd statements and proofs inspected",
+                "query": "Finset.gcd_dvd (line 141), gcd_image (181-183), gcd_mul_left (211-220); distribution of normNat(a) through squared-distance content",
+                "date": "2026-12-16",
+                "url": "https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/GCDMonoid/Finset.lean"
+              }
+            ],
+            "limitations": "The comparison is limited to the inspected pinned library source and explicit algebraic derivation. No exhaustive priority search, human review, broader-dimensional result or publication approval is implied. The norm-content input retains its separate originality assessment.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted proof reconstruction and direct comparison with pinned finite-gcd and Gaussian norm calculus",
+            "potential_contribution": "A reusable, independently importable formal interface for integral signed-Gram optimization controls; formalization and reproducibility, without a mathematical novelty claim."
+          },
+          "version": 1,
+          "formal_statement": "∀ (s : Finset.{0} GaussianInt) {z w : GaussianInt},\n  @Membership.mem.{0, 0} GaussianInt (Finset.{0} GaussianInt)\n      (@SetLike.instMembership.{0, 0} (Finset.{0} GaussianInt) GaussianInt (@Finset.instSetLike.{0} GaussianInt)) s z →\n    @Membership.mem.{0, 0} GaussianInt (Finset.{0} GaussianInt)\n        (@SetLike.instMembership.{0, 0} (Finset.{0} GaussianInt) GaussianInt (@Finset.instSetLike.{0} GaussianInt)) s\n        w →\n      @Dvd.dvd.{0} GaussianInt\n        (@semigroupDvd.{0} GaussianInt\n          (@Zsqrtd.instSemigroup\n            (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))\n        (@Nat.cast.{0} GaussianInt\n          (@AddMonoidWithOne.toNatCast.{0} GaussianInt\n            (@AddGroupWithOne.toAddMonoidWithOne.{0} GaussianInt\n              (@Zsqrtd.addGroupWithOne\n                (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))))\n          (GaussianInt.pointContent s))\n        (@HMul.hMul.{0, 0, 0} GaussianInt GaussianInt GaussianInt\n          (@instHMul.{0} GaussianInt\n            (@Zsqrtd.instMul\n              (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))\n          z\n          (@Star.star.{0} GaussianInt\n            (@Zsqrtd.instStar\n              (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))\n            w))",
+          "statement_fingerprint": "20269da383ead92e8df088ec21e2f8041f7c989058d9a9a52634a49849a29521",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "7e857a7c3db118991941a2b1e552965b0538029c",
+            "path": "OptimizationDynamics/ForMathlib/NumberTheory/GaussianInt/Gram.lean",
+            "line": 49,
+            "end_line": 69,
+            "source_sha256": "c51044e6f14198c98661ce05e33453dd16a7a3d98e52d811094df1929d62994d",
+            "declaration": "GaussianInt.pointContent_dvd_mul_star",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "e93918ccebfc8bc03f1d442844d8c2d07da66b91b70b4678fcbcd8feabe016b5",
+          "semantic_dependencies": [
+            {
+              "decl": "GaussianInt.normNat",
+              "fingerprint": "9428cd6d4d2a43dd687699ef22fb4ebba710253ceae9251049c0b0688f62e749"
+            },
+            {
+              "decl": "GaussianInt.pointContent",
+              "fingerprint": "ea41797345f14d7be0e666f0fe701999676b2b645769ab60d4aebd18a93db5a1"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-4a4ecbc9f7f35e9bb2c809fe8dad6e17",
       "introduced": {
         "commit": "3902b818570b8899dd2e2e665f78ba76912243aa",
@@ -96791,6 +96940,152 @@
             {
               "decl": "OptimizationDynamics.simplex",
               "fingerprint": "019f2b6c24eba371aca63f5053b10d2f4c81c86d349358c74975953b18b91c65"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-91834193de6b590882592ae6b1f4f119",
+      "introduced": {
+        "commit": "7e857a7c3db118991941a2b1e552965b0538029c",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/ForMathlib/NumberTheory/GaussianInt/Gram.lean",
+        "declaration_token": "pointContent_image_mul",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "GaussianInt.pointContent_image_mul",
+      "bindings": [
+        "GaussianInt.pointContent_image_mul"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Squared-distance content under common Gaussian multiplication",
+          "statement": "Common Gaussian multiplication scales all squared-distance content by its norm. ",
+          "assumptions": [
+            "Parameter s: Finset GaussianInt",
+            "Parameter a: GaussianInt"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "Classical algebraic consequence of finite-gcd calculus, Gaussian norm multiplicativity and the earlier planar norm-content identity. The divisibility proof extracts common Gaussian divisors and conjugates their factors; the scaling proof distributes a common norm through finite gcds. Neither statement nor proof is claimed as mathematically original.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "GaussianInt.pointContent_image_mul; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/7e857a7c3db118991941a2b1e552965b0538029c/OptimizationDynamics/ForMathlib/NumberTheory/GaussianInt/Gram.lean#L74"
+              },
+              {
+                "source": "Pinned mathlib source; finite gcd statements and proofs inspected",
+                "query": "Finset.gcd_dvd (line 141), gcd_image (181-183), gcd_mul_left (211-220); distribution of normNat(a) through squared-distance content",
+                "date": "2026-12-16",
+                "url": "https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/GCDMonoid/Finset.lean"
+              }
+            ],
+            "limitations": "The comparison is limited to the inspected pinned library source and explicit algebraic derivation. No exhaustive priority search, human review, broader-dimensional result or publication approval is implied. The norm-content input retains its separate originality assessment.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted proof reconstruction and direct comparison with pinned finite-gcd and Gaussian norm calculus",
+            "potential_contribution": "A reusable, independently importable formal interface for integral signed-Gram optimization controls; formalization and reproducibility, without a mathematical novelty claim."
+          },
+          "version": 1,
+          "formal_statement": "∀ (s : Finset.{0} GaussianInt) (a : GaussianInt),\n  @Eq.{1} Nat\n    (GaussianInt.pointContent\n      (@Finset.image.{0, 0} GaussianInt GaussianInt\n        (@instDecidableEqZsqrtd\n          (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))\n        (fun z =>\n          @HMul.hMul.{0, 0, 0} GaussianInt GaussianInt GaussianInt\n            (@instHMul.{0} GaussianInt\n              (@Zsqrtd.instMul\n                (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))\n            a z)\n        s))\n    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) a.normNat (GaussianInt.pointContent s))",
+          "statement_fingerprint": "ab0ab05e82ee33f1a0cddefad2f2b24db91c5a67227327ba7c283afb25a0617b",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "7e857a7c3db118991941a2b1e552965b0538029c",
+            "path": "OptimizationDynamics/ForMathlib/NumberTheory/GaussianInt/Gram.lean",
+            "line": 74,
+            "end_line": 81,
+            "source_sha256": "c51044e6f14198c98661ce05e33453dd16a7a3d98e52d811094df1929d62994d",
+            "declaration": "GaussianInt.pointContent_image_mul",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "9522717f0279b52b4ccdd219606da7dbbfad1138692ef5aaa09d4f33a4fa1028",
+          "semantic_dependencies": [
+            {
+              "decl": "GaussianInt.normNat",
+              "fingerprint": "9428cd6d4d2a43dd687699ef22fb4ebba710253ceae9251049c0b0688f62e749"
+            },
+            {
+              "decl": "GaussianInt.pointContent",
+              "fingerprint": "ea41797345f14d7be0e666f0fe701999676b2b645769ab60d4aebd18a93db5a1"
             }
           ],
           "dependency_pins": [

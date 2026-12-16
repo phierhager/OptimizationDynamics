@@ -510,6 +510,7 @@ def run_checks(
     lean_dirs: list[Path],
     *,
     paper_keys: set[str] | None = None,
+    registry_keys: set[str] | None = None,
     literature: LiteratureNames | None = None,
     literature_md: str | None = None,
 ) -> CheckResult:
@@ -539,6 +540,7 @@ def run_checks(
         {r.key for r in records if r.kind == "cite"}
         | keys_mentioned_in_sources(set(bib), lean_dirs)
         | associated
+        | (registry_keys or set())
     )
     errors += [
         f"references.bib: entry `{k}` is not referenced by any declaration or docstring"
@@ -578,6 +580,16 @@ def main(argv: list[str] | None = None) -> int:
     export = load_export(args.provenance)
     project = _read(ROOT / "docs" / "project.toml")
     paper_keys = set(tomllib.loads(project).get("papers", {})) if project else set()
+    registry_path = ROOT / "registry/catalogue.json"
+    registry_keys = set()
+    if registry_path.exists():
+        catalogue = json.loads(registry_path.read_text(encoding="utf-8"))
+        registry_keys = {
+            reference["key"]
+            for result in catalogue["results"]
+            for revision in result["revisions"]
+            for reference in revision["novelty"]["literature"]
+        }
     try:
         literature = LiteratureNames.from_toml(LITERATURE_TOML.read_text(encoding="utf-8"))
     except (OSError, KeyError, tomllib.TOMLDecodeError) as error:
@@ -592,6 +604,7 @@ def main(argv: list[str] | None = None) -> int:
             _read(RESULTS_MD),
             LEAN_DIRS,
             paper_keys=paper_keys,
+            registry_keys=registry_keys,
             literature=literature,
             literature_md=_read(LITERATURE_MD),
         )

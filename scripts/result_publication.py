@@ -15,11 +15,11 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
-from bibtex import parse
+from bibtex import Entry, parse
 from public_snapshot import read_file
 from result_registry import (
     Json,
-    approved,
+    assurance,
     canonical,
     digest,
     git,
@@ -67,14 +67,20 @@ def result_url(policy: Json, record: Json, rev: Json, repository: str) -> str:
 
 
 def citation_metadata(
-    repository: str, policy: Json, record: Json, rev: Json, publication: Json | None
+    repository: str,
+    policy: Json,
+    record: Json,
+    rev: Json,
+    publication: Json | None,
+    *,
+    review_status: str = "automated_assessment",
 ) -> Json:
     """Build CSL-JSON for a mathematical research object without inventing a paper."""
     metadata: Json = {
         "id": identifier(record, rev),
         "type": "document",
         "title": rev["title"],
-        "genre": "Machine-verified mathematical result",
+        "genre": "machine-verified mathematical result",
         "author": [
             {
                 "given": a["given_names"],
@@ -88,13 +94,17 @@ def citation_metadata(
         "note": (
             f"{record['id']}; {rev['classification']}; "
             f"{record['lifecycle']}; "
+            f"novelty review: {review_status}; "
+            f"novelty confidence: {rev['novelty'].get('confidence', 'unassessed')}; "
             f"statement SHA256 {rev['statement_fingerprint']}; "
+            f"semantic SHA256 {rev.get('semantic_fingerprint', 'legacy-unpinned')}; "
             f"proof commit {rev['proof']['commit']}"
         ),
     }
     # First public formalization is not a publication date. Issue dates exist only after deposit.
     if publication:
         metadata["DOI"] = publication["doi"]
+        metadata["URL"] = publication["record_url"]
         metadata["issued"] = {
             "date-parts": [[int(p) for p in publication["published_date"].split("-")]]
         }
@@ -145,13 +155,17 @@ def cff(metadata: Json, rev: Json) -> str:
     def scalar(value: str) -> str:
         return json.dumps(value, ensure_ascii=False)
 
+    message = (
+        "Cite this " + metadata["genre"] + "; credit the identified literature. " + metadata["note"]
+    )
     lines = [
         "cff-version: 1.2.0",
-        'message: "Cite this mathematical result and credit the identified literature."',
+        f"message: {scalar(message)}",
         "type: dataset",
         f"title: {scalar(metadata['title'])}",
         f"version: {scalar(metadata['version'])}",
         f"url: {scalar(metadata['URL'])}",
+        f"abstract: {scalar(rev['statement'] + ' Assumptions: ' + '; '.join(rev['assumptions']))}",
         "authors:",
     ]
     for author in rev["authors"]:
@@ -232,19 +246,23 @@ def theorem_page(
     *,
     publications: Json,
     bibliography: set[str],
+    verification: Json | None = None,
 ) -> str:
     """Show assumptions, verification boundaries, novelty evidence and versioned citations."""
-    is_approved = approved(record, rev, reviews, policy) and not readiness(rev, bibliography)
-    status = (
-        "Approved research metadata"
-        if is_approved
-        else "Candidate · novelty and attribution pending"
-    )
+    is_citable = not readiness(rev, bibliography)
+    review_status = assurance(record, rev, reviews, policy)
+    status = {
+        "author_attested": "Machine-verified · author's novelty opinion recorded",
+        "independently_reviewed": "Machine-verified · independent novelty review recorded",
+        "contested": "Machine-verified · novelty claim contested; see review evidence",
+    }.get(review_status, "Machine-verified · automated novelty assessment; no human novelty review")
     if record["lifecycle"] == "withdrawn":
         status = "Withdrawn · " + record["withdrawal_reason"]
     publication = publication_for(publications, record, rev)
     metadata = (
-        citation_metadata(repository, policy, record, rev, publication) if is_approved else None
+        citation_metadata(repository, policy, record, rev, publication, review_status=review_status)
+        if is_citable
+        else None
     )
     authors = "".join(
         "<li>"
@@ -276,8 +294,9 @@ def theorem_page(
         )
         if metadata
         else (
-            "<p>Citation exports await reviewed authorship, statement, assumptions and"
-            " novelty assessment.</p>"
+            "<p>Citation metadata is incomplete: "
+            + escape(", ".join(readiness(rev, bibliography)))
+            + ". Novelty assessment does not gate citation.</p>"
         )
     )
     if publication:
@@ -285,6 +304,19 @@ def theorem_page(
             f'<p>Version DOI: <a href="https://doi.org/{escape(publication["doi"])}">'
             f"{escape(publication['doi'])}</a></p>"
         )
+        if (
+            verification
+            and verification.get("status") == "published-archive-verified"
+            and verification.get("archive_sha256") == publication["archive_sha256"]
+            and verification.get("metadata_sha256") == subject(record, rev)
+        ):
+            citations += (
+                "<p>Deposited archive bytes independently verified against SHA-256 "
+                f"<code>{publication['archive_sha256']}</code> on "
+                f"{escape(verification['checked_at'])}.</p>"
+            )
+        else:
+            citations += "<p>Archive-byte verification has not been performed in this build.</p>"
     versions = " · ".join(
         f'<a href="v{r["version"]}.html">v{r["version"]}</a>' for r in record["revisions"]
     )
@@ -294,6 +326,25 @@ def theorem_page(
     )
     source = proof_url(repository, rev)
     proof = rev["proof"]
+    evidence = "".join(
+        f"<li>{escape(r['scope'])} · {escape(r.get('authority', 'independent_review'))} · "
+        f"{escape(r['decision'])} by {escape(r['reviewer'])} on {escape(r['date'])}: "
+        f'<a href="{escape(r["evidence"], quote=True)}">authenticated evidence</a>'
+        + (" (current metadata subject)" if r["subject_sha256"] == subject(record, rev) else "")
+        + f"<p>{escape(r.get('attestation', 'Scoped independent GitHub review.'))}</p></li>"
+        for r in reviews["reviews"]
+        if r["result_id"] == record["id"] and r["version"] == rev["version"]
+    )
+    semantics = (
+        f"<p>Statement semantics ({escape(rev['semantic_algorithm'])}): "
+        f"<code>{rev['semantic_fingerprint']}</code>. Includes "
+        f"{len(rev['semantic_dependencies'])} reachable project declarations and "
+        f"{len(rev['dependency_pins'])} immutable upstream source pins. "
+        "Definition bodies and inductive reduction rules are included; theorem proof "
+        "terms are excluded by proof irrelevance.</p>"
+        if rev.get("semantic_fingerprint")
+        else "<p>Legacy revision: underlying definition semantics were not fingerprinted.</p>"
+    )
     body = (
         f'<h1>{escape(rev["title"])}</h1><p class="status">{escape(status)}</p>'
         f"<p><code>{record['id']}</code> · v{rev['version']} · {escape(rev['classification'])}</p>"
@@ -314,20 +365,34 @@ def theorem_page(
         f"<p>Kernel-checked at <code>{proof['commit']}</code> using {escape(proof['toolchain'])}. "
         f"Transitive axioms: {escape(', '.join(proof['axioms'])) or 'none'}. "
         "This verifies the formal theorem, subject to the Lean kernel and stated"
-        " axioms; human interpretation and novelty require review.</p>"
+        " axioms. Machine verification establishes no originality claim.</p>"
         f"<p>Statement fingerprint ({rev['fingerprint_algorithm']}):"
         f" <code>{rev['statement_fingerprint']}</code></p>"
-        f"<p>First matching declaration in public path history: {record['introduced']['date']}, "
+        + semantics
+        + f"<p>First matching declaration in public path history: {record['introduced']['date']}, "
         f'<a href="{repository}/commit/{record["introduced"]["commit"]}">commit</a>. '
         "This is a formalization date, not a claim of mathematical priority.</p>"
         "<h2>Attribution</h2>"
         + (f"<ul>{authors}</ul>" if authors else "<p>Theorem authorship has not been approved.</p>")
         + "<h2>Novelty assessment</h2>"
+        "<p>Confidence: <strong>"
+        f"{escape(rev['novelty'].get('confidence', 'unassessed'))}</strong>. "
+        f"Assessment method: {escape(rev['novelty'].get('assessment_method', 'legacy metadata'))}. "
+        "This confidence is an assessment, not a proof of novelty. "
+        "Citation and archival publication do not require a novelty certification.</p>"
+        "<p>Potential contribution: "
+        f"{escape(rev['novelty'].get('potential_contribution', 'Not assessed.'))}</p>"
         f"<p>{assessment}</p>"
         f"<ul>{literature}</ul><h3>Search record</h3><ul>{searches}</ul>"
         f"<p>Limitations: {escape(rev['novelty']['limitations'] or 'Not yet documented.')}</p>"
         f"<p>Source annotation: {escape(json.dumps(rev['provenance'], ensure_ascii=False))}</p>"
-        "<h2>Cite this result</h2>"
+        "<h2>Attestation and review evidence</h2>"
+        + (
+            f"<ul>{evidence}</ul>"
+            if evidence
+            else "<p>No signed attestation or review is recorded.</p>"
+        )
+        + "<h2>Cite this result</h2>"
         + citations
         + f'<p><a href="v{rev["version"]}.json">Complete machine-readable record</a></p>'
         + "<h2>Declaration history</h2><ul>"
@@ -343,7 +408,14 @@ def theorem_page(
 
 
 def render_catalogue(
-    root: Path, output: Path, catalogue: Json, reviews: Json, policy: Json, *, publications: Json
+    root: Path,
+    output: Path,
+    catalogue: Json,
+    reviews: Json,
+    policy: Json,
+    *,
+    publications: Json,
+    verification: list[Json] | None = None,
 ) -> None:
     """Write catalogue files into an existing staging directory."""
     bibliography = {entry.key for entry in parse(read_file(root, "docs/references.bib").decode())}
@@ -363,6 +435,14 @@ def render_catalogue(
                     reviews,
                     publications=publications,
                     bibliography=bibliography,
+                    verification=next(
+                        (
+                            v
+                            for v in verification or []
+                            if v["result_id"] == record["id"] and v["version"] == rev["version"]
+                        ),
+                        None,
+                    ),
                 ),
                 encoding="utf-8",
             )
@@ -373,11 +453,23 @@ def render_catalogue(
                     "identifier": identifier(record, rev),
                     "introduced": record["introduced"],
                     "revision": rev,
+                    "verification_status": rev["proof"]["status"],
+                    "citation_eligibility": {
+                        "eligible": not readiness(rev, bibliography),
+                        "missing": readiness(rev, bibliography),
+                    },
+                    "novelty_review": assurance(record, rev, reviews, policy),
+                    "novelty_confidence": rev["novelty"].get("confidence", "unassessed"),
                 },
             )
-            if approved(record, rev, reviews, policy) and not readiness(rev, bibliography):
+            if not readiness(rev, bibliography):
                 metadata = citation_metadata(
-                    repository, policy, record, rev, publication_for(publications, record, rev)
+                    repository,
+                    policy,
+                    record,
+                    rev,
+                    publication_for(publications, record, rev),
+                    review_status=assurance(record, rev, reviews, policy),
                 )
                 write_json(directory / f"{stem}.csl.json", metadata)
                 citation = bibtex(metadata, record, rev)
@@ -387,7 +479,7 @@ def render_catalogue(
                 all_bib.append(citation)
         rev = record["revisions"][-1]
         shutil.copyfile(directory / f"v{rev['version']}.html", directory / "index.html")
-        status = "approved" if approved(record, rev, reviews, policy) else "candidate"
+        status = assurance(record, rev, reviews, policy)
         if record["lifecycle"] == "withdrawn":
             status = "withdrawn"
         searchable = " ".join(
@@ -399,13 +491,19 @@ def render_catalogue(
                 *record["bindings"],
                 rev["classification"],
                 status,
+                rev["novelty"].get("confidence", "unassessed"),
                 " ".join(a["given_names"] + " " + a["family_names"] for a in rev["authors"]),
             ]
         )
         cards.append(
-            f'<li data-result data-classification="{rev["classification"]}" data-status="{status}">'
+            f'<li data-result data-classification="{rev["classification"]}" data-status="{status}" '
+            f'data-confidence="{rev["novelty"].get("confidence", "unassessed")}" '
+            f'data-citation="{"ready" if not readiness(rev, bibliography) else "incomplete"}">'
             f'<h2><a href="{record["id"]}/index.html">{escape(rev["title"])}</a></h2>'
             f"<p><code>{record['id']}</code> · {escape(rev['classification'])} · {status}</p>"
+            f"<p>Novelty confidence: {escape(rev['novelty'].get('confidence', 'unassessed'))}; "
+            "citation metadata: "
+            f"{'ready' if not readiness(rev, bibliography) else 'incomplete'}.</p>"
             f'<p>{escape(rev["statement"])}</p><p class="search-text">{escape(searchable)}</p></li>'
         )
         search.append(
@@ -415,6 +513,8 @@ def render_catalogue(
                 "text": searchable,
                 "classification": rev["classification"],
                 "status": status,
+                "citation_eligible": not readiness(rev, bibliography),
+                "novelty_confidence": rev["novelty"].get("confidence", "unassessed"),
                 "url": record["id"] + "/index.html",
             }
         )
@@ -431,19 +531,32 @@ def render_catalogue(
     body = (
         "<h1>Mathematical result registry</h1><p>Each identity refers to a"
         " mathematical result independently of a paper, "
-        "preprint or current Lean declaration name. Candidates carry no approved"
-        " novelty or authorship claim.</p>"
+        "preprint or current Lean declaration name. Machine verification, citation readiness"
+        " and novelty confidence are separate. Archival DOIs do not certify originality.</p>"
         '<form role="search"><label>Search statements, assumptions, authors or'
         ' IDs<input id="query" type="search"></label>'
         f'<label>Contribution class<select id="classification"><option'
         f' value="">All</option>{options}</select></label>'
         '<label>Review status<select id="status"><option'
-        ' value="">All</option><option>candidate</option>'
-        "<option>approved</option><option>withdrawn</option></select></label></form>"
+        ' value="">All</option><option value="automated_assessment">'
+        "automated assessment only</option>"
+        '<option value="author_attested">human author assessment</option>'
+        '<option value="independently_reviewed">independent novelty review</option>'
+        '<option value="contested">novelty contested</option>'
+        "<option>withdrawn</option></select></label>"
+        '<label>Novelty confidence<select id="confidence"><option value="">All</option>'
+        + "".join(
+            f'<option value="{c}">{c.replace("_", " ")}</option>'
+            for c in ("unassessed", "not_claimed", "low", "moderate", "high")
+        )
+        + '</select></label><label>Citation metadata<select id="citation">'
+        '<option value="">All</option>'
+        '<option value="ready">ready</option><option value="incomplete">incomplete</option>'
+        "</select></label></form>"
         f'<p id="count" role="status">{len(cards)} results</p><p><a'
         f' href="catalogue.json">Registry JSON</a> · '
-        '<a href="search.json">Search index</a> · <a href="results.bib">Approved BibTeX</a> · '
-        '<a href="results.csl.json">Approved CSL-JSON</a></p><noscript>All results are'
+        '<a href="search.json">Search index</a> · <a href="results.bib">BibTeX</a> · '
+        '<a href="results.csl.json">CSL-JSON</a></p><noscript>All results are'
         " listed below. Use browser find command to search.</noscript>"
         f'<ul id="results">{"".join(cards)}</ul><script src="registry.js" defer></script>'
     )
@@ -458,13 +571,21 @@ def render_catalogue(
         ("results.csl.json", all_csl),
         ("reviews.json", reviews),
         ("publications.json", publications),
+        ("deposit-verification.json", verification or []),
     ):
         write_json(output / name, value)
     (output / "results.bib").write_text("\n".join(all_bib), encoding="utf-8")
 
 
 def build_catalogue(
-    root: Path, output: Path, catalogue: Json, reviews: Json, policy: Json, *, publications: Json
+    root: Path,
+    output: Path,
+    catalogue: Json,
+    reviews: Json,
+    policy: Json,
+    *,
+    publications: Json,
+    verification: list[Json] | None = None,
 ) -> None:
     """Atomically create a fresh standalone site outside the reviewed source snapshot."""
     output = output.resolve()
@@ -474,7 +595,15 @@ def build_catalogue(
     with tempfile.TemporaryDirectory(dir=output.parent) as temp:
         staged = Path(temp) / "registry"
         staged.mkdir()
-        render_catalogue(root, staged, catalogue, reviews, policy, publications=publications)
+        render_catalogue(
+            root,
+            staged,
+            catalogue,
+            reviews,
+            policy,
+            publications=publications,
+            verification=verification,
+        )
         staged.rename(output)
     print(f"Built {len(catalogue['results'])} independent result pages at {output}.")
 
@@ -490,18 +619,50 @@ def deterministic_zip(path: Path, files: dict[str, bytes]) -> None:
 
 
 def zenodo_metadata(
-    repository: str, policy: Json, record: Json, rev: Json, date: str, *, publication: Json | None
+    repository: str,
+    policy: Json,
+    record: Json,
+    rev: Json,
+    date: str,
+    *,
+    publication: Json | None,
+    review_status: str = "automated_assessment",
+    bibliography: dict[str, Entry] | None = None,
 ) -> Json:
     """Prepare a per-result research object; IDs and DOI relations stay distinct from software."""
     metadata: Json = {
         "title": rev["title"],
         "upload_type": "publication",
         "publication_type": "other",
-        "description": escape(rev["statement"])
+        "description": "<p>"
+        + escape(rev["statement"])
+        + "</p><h2>Assumptions</h2><ol>"
+        + "".join("<li>" + escape(a) + "</li>" for a in rev["assumptions"])
+        + "</ol><h2>Contribution and literature assessment</h2><p>"
+        + escape(
+            "Proposed classification: "
+            + rev["classification"]
+            + ". Confidence: "
+            + rev["novelty"].get("confidence", "unassessed")
+            + ". "
+            + rev["novelty"]["assessment"]
+        )
+        + "</p><ul>"
+        + "".join(
+            "<li>"
+            + escape(item["key"] + ", " + item["locator"] + ": " + item["comparison"])
+            + "</li>"
+            for item in rev["novelty"]["literature"]
+        )
+        + "</ul><p>Limitations: "
+        + escape(rev["novelty"]["limitations"])
+        + "</p>"
         + "<p>"
         + escape(identifier(record, rev))
         + "; metadata SHA256 "
         + subject(record, rev)
+        + "; assurance: "
+        + review_status
         + "</p>",
         "creators": [
             {
@@ -530,6 +691,23 @@ def zenodo_metadata(
     }
     if publication:
         metadata["doi"] = publication["doi"]
+    if bibliography:
+        references = []
+        for citation in rev["novelty"]["literature"]:
+            entry = bibliography[citation["key"]]
+            references.append(
+                entry.fields["author"]
+                + ". "
+                + entry.fields["title"]
+                + ". "
+                + entry.fields["year"]
+                + ". "
+                + (entry.link(citation["locator"]) or "")
+                + ". "
+                + citation["locator"]
+            )
+        if references:
+            metadata["references"] = references
     return metadata
 
 
@@ -553,7 +731,8 @@ def prepare_release(
         raise ValueError("Supply the actual, nonfuture release preparation date")
     if git(root, "status", "--porcelain"):
         raise ValueError("Research release preparation requires a clean committed source tree")
-    bibliography = {entry.key for entry in parse(read_file(root, "docs/references.bib").decode())}
+    entries = {entry.key: entry for entry in parse(read_file(root, "docs/references.bib").decode())}
+    bibliography = set(entries)
     selected = [
         record
         for record in catalogue["results"]
@@ -561,19 +740,19 @@ def prepare_release(
         and (
             record["id"] in ids
             if ids is not None
-            else approved(record, record["revisions"][-1], reviews, policy)
+            else not readiness(record["revisions"][-1], bibliography)
         )
     ]
     if ids is not None and ids != {record["id"] for record in selected}:
         raise ValueError("The selection contains unknown or withdrawn result IDs")
     if not selected:
         raise ValueError(
-            "No approved research results. Complete novelty and attribution review first"
+            "No citation-ready results. Complete verified statement and attribution metadata first"
         )
     for record in selected:
         rev = record["revisions"][-1]
-        if not approved(record, rev, reviews, policy) or readiness(rev, bibliography):
-            raise ValueError(f"{record['id']}: incomplete or unapproved research metadata")
+        if readiness(rev, bibliography):
+            raise ValueError(f"{record['id']}: incomplete citation metadata")
     output = output.resolve()
     if output.exists() or output == root or root in output.parents:
         raise ValueError(
@@ -597,9 +776,23 @@ def prepare_release(
                 raise ValueError(
                     "This revision already has a DOI. Publish a new immutable revision for changes"
                 )
-            metadata = citation_metadata(catalogue["repository"], policy, record, rev, None)
+            metadata = citation_metadata(
+                catalogue["repository"],
+                policy,
+                record,
+                rev,
+                None,
+                review_status=assurance(record, rev, reviews, policy),
+            )
             zenodo = zenodo_metadata(
-                catalogue["repository"], policy, record, rev, date, publication=None
+                catalogue["repository"],
+                policy,
+                record,
+                rev,
+                date,
+                publication=None,
+                review_status=assurance(record, rev, reviews, policy),
+                bibliography=entries,
             )
             result_reviews = [
                 r
@@ -617,6 +810,10 @@ def prepare_release(
                 "CITATION.cff": cff(metadata, rev).encode(),
                 ".zenodo.json": canonical(zenodo),
                 "reviews.json": canonical(result_reviews),
+                "references.bib": read_file(root, "docs/references.bib"),
+                "registry-policy.json": canonical(policy),
+                "RegistryResults.lean": read_file(root, "scripts/Results.lean"),
+                "verify-result.py": read_file(root, "scripts/verify_result_archive.py"),
                 "source.tar": source_archive,
                 "LICENSE": read_file(root, "LICENSE"),
                 "VERIFY.txt": (
@@ -624,10 +821,14 @@ def prepare_release(
                     + rev["proof"]["commit"]
                     + "\nToolchain: "
                     + rev["proof"]["toolchain"]
-                    + "\nUnpack source.tar; lake exe cache get; "
-                    "lake build --wfail +OptimizationDynamics.All; lake exe audit\n"
+                    + "\nIn the unpacked deposit, unpack source.tar, then run:\n"
+                    "lake exe cache get\nlake build --wfail +OptimizationDynamics.All audit\n"
+                    "lake exe audit\nlake env lean --run RegistryResults.lean > extraction.json\n"
+                    "python3 verify-result.py extraction.json\n"
                     + "Statement fingerprint: "
                     + rev["statement_fingerprint"]
+                    + "\nSemantic fingerprint: "
+                    + rev["semantic_fingerprint"]
                     + "\n"
                 ).encode(),
             }
@@ -657,10 +858,10 @@ def prepare_release(
         )
         (staged / "README.txt").write_text(
             "Prepared research deposits; not published.\nReview the exact archives and manifest.\n"
-            "Obtain explicit DOI publication approval in the protected"
-            " research-publication environment.\n"
-            "Upload one deposit per result on Zenodo, reserve its DOI, inspect all"
-            " metadata, then approve publication.\n"
+            "Stage a private draft with scripts/zenodo_results.py stage; inspect its actual"
+            " reserved DOI, metadata and archive hash.\n"
+            "Approve the exact archival publication and attribution in one authenticated"
+            " checksum-bound publication-intent comment before scripts/zenodo_results.py publish.\n"
             "Record only confirmed version and concept DOIs in"
             " registry/publications.json with separate review evidence.\n",
             encoding="utf-8",

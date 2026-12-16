@@ -19,3 +19,30 @@ open ResultRegistry
 #guard expressionKey [] (.const `Nat []) != expressionKey [] (.const `Int [])
 #guard expressionKey [] (.forallE `x (.sort .zero) (.bvar 0) .default) !=
   expressionKey [] (.forallE `x (.sort .zero) (.bvar 0) .implicit)
+
+private def definition (value : Expr) : ConstantInfo := .defnInfo {
+  name := `OptimizationDynamics.fixture
+  levelParams := []
+  type := .const `Nat []
+  value := value
+  hints := .abbrev
+  safety := .safe
+}
+
+-- A definition can change meaning while its name and type remain unchanged.
+#guard (semanticPayload (definition (.lit (.natVal 0)))).1 !=
+  (semanticPayload (definition (.lit (.natVal 1)))).1
+
+private def proof (value : Expr) : ConstantInfo := .thmInfo {
+  name := `OptimizationDynamics.fixtureProof
+  levelParams := []
+  type := .const `True []
+  value := value
+}
+
+-- Proof refactoring alone does not change statement semantics (Lean proof irrelevance).
+#guard (semanticPayload (proof (.const `True.intro []))).1 ==
+  (semanticPayload (proof (.mdata {} (.const `True.intro [])))).1
+-- References hidden inside definition bodies must enter the dependency closure.
+#guard (semanticPayload (definition (.const `OptimizationDynamics.hidden []))).2.contains
+  `OptimizationDynamics.hidden

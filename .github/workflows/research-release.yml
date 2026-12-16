@@ -1,29 +1,38 @@
-name: Prepare reviewed mathematical research release
+name: Prepare or publish theorem archives
 
 on:
   workflow_dispatch:
     inputs:
+      operation:
+        description: "Prepare archives, stage a private draft, or publish an approved intent"
+        type: choice
+        options: [prepare, stage, publish]
+        default: prepare
+        required: true
       version:
-        description: "Research version (results-vMAJOR.MINOR.PATCH)"
-        required: true
+        description: "Research version for prepare/stage (results-vMAJOR.MINOR.PATCH)"
+        required: false
       date:
-        description: "Actual preparation date (YYYY-MM-DD)"
-        required: true
+        description: "Actual preparation date for prepare/stage (YYYY-MM-DD)"
+        required: false
       ids:
-        description: "Comma-separated permanent result IDs (empty selects approved active results)"
+        description: "Comma-separated permanent IDs; stage requires exactly one"
+        required: false
+      intent_sha256:
+        description: "Exact committed and human-approved publication-intent hash (publish only)"
         required: false
 
 permissions:
   contents: read
   pull-requests: read
-  actions: read
 
 concurrency:
   group: research-release
   cancel-in-progress: false
 
 jobs:
-  prepare:
+  research:
+    # Never expose a publishing credential to pull-request code or arbitrary branches.
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
@@ -40,11 +49,12 @@ jobs:
           build: false
           test: false
           lint: false
-      - name: Authenticate novelty and attribution reviews
+      - name: Verify the theorem corpus and authenticate recorded human evidence
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python scripts/result_registry.py validate --check-remote-reviews
-      - name: Prepare exact per-theorem Zenodo deposits without publishing
+        run: python scripts/result_registry.py validate --verify --check-remote-reviews
+      - name: Prepare exact per-theorem archives
+        if: inputs.operation != 'publish'
         env:
           RESEARCH_VERSION: ${{ inputs.version }}
           RESEARCH_DATE: ${{ inputs.date }}
@@ -55,63 +65,49 @@ jobs:
           python scripts/result_registry.py prepare-release \
             --release-version "$RESEARCH_VERSION" --release-date "$RESEARCH_DATE" \
             --output "$RUNNER_TEMP/research-release" "${args[@]}"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: research-release-review
-          path: ${{ runner.temp }}/research-release
-          if-no-files-found: error
-      - name: Require configured human publication reviewers
+      - name: Stage a private draft and verify uploaded bytes
+        if: inputs.operation == 'stage'
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          ZENODO_ACCESS_TOKEN: ${{ secrets.ZENODO_ACCESS_TOKEN }}
+          RESEARCH_IDS: ${{ inputs.ids }}
         run: |
-          python - <<'PY'
-          import os
-          import sys
-          sys.path.insert(0, "scripts")
-          from result_registry import remote_json
-          repo = os.environ["GITHUB_REPOSITORY"]
-          config = remote_json(f"https://api.github.com/repos/{repo}/environments/research-publication")
-          rules = config.get("protection_rules", [])
-          if not any(r.get("type") == "required_reviewers" and r.get("reviewers")
-                     and r.get("prevent_self_review") for r in rules):
-              raise SystemExit("Configure required reviewers and prevent self-review on research-publication.")
-          if config.get("can_admins_bypass", True):
-              raise SystemExit("Disable administrator bypass on research-publication.")
-          PY
-
-  publication-clearance:
-    needs: prepare
-    runs-on: ubuntu-latest
-    environment: research-publication
-    steps:
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
-        with:
-          name: research-release-review
-          path: research-release
-      - name: Verify the reviewed archives and record the approval boundary
+          if [[ ! "$RESEARCH_IDS" =~ ^ODR-[0-9a-f]{32}$ ]]; then
+            echo 'Stage requires exactly one permanent result ID.' >&2
+            exit 1
+          fi
+          python scripts/zenodo_results.py stage --release "$RUNNER_TEMP/research-release" --id "$RESEARCH_IDS"
+      - name: Publish only the exact separately approved DOI and archive intent
+        if: inputs.operation == 'publish'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ZENODO_ACCESS_TOKEN: ${{ secrets.ZENODO_ACCESS_TOKEN }}
+          INTENT_SHA256: ${{ inputs.intent_sha256 }}
         run: |
-          python - <<'PY'
-          import hashlib
-          import json
-          import os
-          from pathlib import Path
-          root = Path("research-release")
-          manifest = json.loads((root / "manifest.json").read_text())
-          for result in manifest["results"]:
-              path = root / result["archive"]
-              if path.parent != root or hashlib.sha256(path.read_bytes()).hexdigest() != result["archive_sha256"]:
-                  raise SystemExit("Archive changed after preparation")
-          receipt = {
-              "manifest_sha256": hashlib.sha256(json.dumps(manifest, sort_keys=True, ensure_ascii=False,
-                                                          separators=(",", ":")).encode()).hexdigest(),
-              "protected_environment": "research-publication",
-              "run_url": f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
-              "status": "cleared for human Zenodo deposit; not published",
-          }
-          (root / "protected-environment-clearance.json").write_text(json.dumps(receipt, indent=2) + "\n")
-          PY
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+          if [[ ! "$INTENT_SHA256" =~ ^[0-9a-f]{64}$ ]]; then
+            echo 'Publish requires a committed, explicitly human-approved intent hash.' >&2
+            exit 1
+          fi
+          python scripts/zenodo_results.py publish --intent-sha256 "$INTENT_SHA256"
+      - name: Preserve exact drafts, intent ledger and observed publication ledger
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: research-release-cleared
-          path: research-release
+          name: research-release-evidence
+          path: |
+            ${{ runner.temp }}/research-release
+            registry/publication-intents.json
+            registry/publications.json
+            .lake/build/published-result-verification.json
+          if-no-files-found: error
+      - name: Generate the verified public catalogue
+        if: inputs.operation == 'publish'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/result_registry.py build --check-remote-reviews --output "$RUNNER_TEMP/theorem-catalogue"
+      - if: inputs.operation == 'publish'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: published-theorem-catalogue
+          path: ${{ runner.temp }}/theorem-catalogue
           if-no-files-found: error

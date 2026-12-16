@@ -38,7 +38,7 @@
           },
           "record_url": {
             "type": "string",
-            "pattern": "^https://zenodo.org/records/\\d+$"
+            "pattern": "^https://zenodo.org/records?/\\d+$"
           },
           "published_date": {
             "type": "string",
@@ -49,6 +49,10 @@
             "pattern": "^[0-9a-f]{64}$"
           },
           "metadata_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "intent_sha256": {
             "type": "string",
             "pattern": "^[0-9a-f]{64}$"
           }

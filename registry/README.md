@@ -6,9 +6,10 @@ release and DOI policies. These files are authoritative inputs, not generated pu
 | File | Purpose |
 |---|---|
 | `catalogue.json` | Committed permanent identities, candidate human metadata and immutable verified revisions |
-| `reviews.json` | Append-only, scoped GitHub review evidence; initially empty |
+| `reviews.json` | Append-only, hash-bound author attestations and independent GitHub reviews |
+| `publication-intents.json` | Actual private Zenodo drafts, reserved DOIs and exact archives awaiting separate publication consent |
 | `publications.json` | Confirmed per-result version/concept DOIs and archive hashes; initially empty |
-| `policy.json` | Explicit reviewer allowlists, optional established catalogue URL and actual license |
+| `policy.json` | Independent reviewer allowlists, optional established catalogue URL and actual license |
 | `schemas/*.schema.json` | JSON Schema 2020-12 contracts; the CLI validates the subset used here without dependencies |
 
 Run `python scripts/result_registry.py sync` after committing theorem changes. Keep IDs and old

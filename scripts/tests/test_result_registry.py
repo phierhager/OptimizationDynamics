@@ -2,16 +2,21 @@
 
 import copy
 import hashlib
+import io
 import json
 import shutil
 import subprocess
+import urllib.error
+import urllib.request
 import zipfile
+from email.message import Message
 from pathlib import Path
 
 import pytest
 import yaml  # type: ignore[import-untyped]
 
 import result_registry as registry
+import zenodo_results as zenodo_api
 from bibtex import parse
 from build_site import verify_project_links
 from result_publication import (
@@ -22,6 +27,7 @@ from result_publication import (
     identifier,
     prepare_release,
     proof_url,
+    theorem_page,
 )
 from result_registry import (
     ROOT,
@@ -69,6 +75,9 @@ def candidate(tmp_path: Path) -> Candidate:
     (root / "docs").mkdir()
     shutil.copytree(ROOT / "registry/schemas", root / "registry/schemas")
     shutil.copytree(ROOT / "site", root / "site")
+    (root / "scripts").mkdir()
+    for helper in ("Results.lean", "verify_result_archive.py"):
+        shutil.copyfile(ROOT / "scripts" / helper, root / "scripts" / helper)
     for name in ("catalogue", "reviews", "policy", "publications"):
         data = load(ROOT, name)
         if name == "catalogue":
@@ -95,7 +104,9 @@ def candidate(tmp_path: Path) -> Candidate:
         "axioms": [],
         "source_sha256": hashlib.sha256(source).hexdigest(),
         "statement_fingerprint": digest(["fixture-expression"]),
+        "type_constants": [],
     }
+    row.update(registry.semantic_signature(row, {}, []))
     evidence = {
         "commit": sha,
         "toolchain": "leanprover/lean4:v4.34.1",
@@ -163,7 +174,8 @@ def test_original_tag_does_not_establish_novelty_or_authorship(candidate: Candid
     assert rev["classification"] == "unassessed"
     assert rev["authors"] == []
     assert not approved(record, rev, reviews, policy)
-    assert {"authors", "assumptions", "classification"} <= set(readiness(rev, set()))
+    assert {"authors", "assumptions"} <= set(readiness(rev, set()))
+    assert rev["novelty"]["confidence"] == "unassessed"
     validate(root, catalogue, reviews, policy, publications, evidence=evidence)
 
 
@@ -207,6 +219,7 @@ def test_statement_change_requires_new_revision_and_reviews(candidate: Candidate
     before = copy.deepcopy(catalogue)
     assert approved(record, rev, reviews, policy)
     evidence["results"][0]["statement_fingerprint"] = digest("changed type")
+    evidence["results"][0].update(registry.semantic_signature(evidence["results"][0], {}, []))
     with pytest.raises(ValueError, match="Statement changed"):
         sync(root, catalogue, evidence)
     sync(root, catalogue, evidence, revisions=True)
@@ -254,7 +267,6 @@ def test_approved_metadata_cannot_be_silently_edited(candidate: Candidate) -> No
         ("range", "proof range"),
         ("duplicate_id", "Duplicate identity"),
         ("unknown_field", "unknown"),
-        ("fake_author_approval", "cannot bypass"),
         ("unknown_reviewer", "configured reviewer"),
         ("unknown_bibliography", "bibliography"),
         ("forged_type", "differs from Lean"),
@@ -277,10 +289,6 @@ def test_validation_rejects_invalid_evidence(
         catalogue["results"].append(copy.deepcopy(record))
     elif mutation == "unknown_field":
         rev["journal"] = "Invented publication"
-    elif mutation == "fake_author_approval":
-        rev["authors"] = []
-        for review in reviews["reviews"]:
-            review["subject_sha256"] = subject(record, rev)
     elif mutation == "unknown_reviewer":
         reviews["reviews"][0]["reviewer"] = "unapproved-reviewer"
     elif mutation == "unknown_bibliography":
@@ -298,13 +306,18 @@ def test_validation_rejects_invalid_evidence(
         validate(root, catalogue, reviews, policy, publications, evidence=evidence)
 
 
-def test_both_approval_scopes_are_required_and_rejections_block(candidate: Candidate) -> None:
+def test_optional_novelty_review_is_separate_from_attribution_and_citation(
+    candidate: Candidate,
+) -> None:
     _, catalogue, reviews, policy, _, _ = candidate
     record, rev = clear_metadata(catalogue, reviews)
     one_review = {"reviews": reviews["reviews"][:1]}
-    assert not approved(record, rev, one_review, policy)
+    assert approved(record, rev, one_review, policy)
+    assert readiness(rev, set()) == []
     reviews["reviews"][0]["decision"] = "rejected"
     assert not approved(record, rev, reviews, policy)
+    assert registry.assurance(record, rev, reviews, policy) == "contested"
+    assert readiness(rev, set()) == []
 
 
 def test_orcid_checksums_and_nonfuture_dates() -> None:
@@ -343,7 +356,7 @@ def test_catalogue_links_escaping_search_and_approval_status(
     assert "&lt;/script&gt;&lt;img" in version_page.read_text()
     assert not list(draft.rglob("*.cff"))
     assert json.loads((draft / "results.csl.json").read_text()) == []
-    assert json.loads((draft / "search.json").read_text())[0]["status"] == "candidate"
+    assert json.loads((draft / "search.json").read_text())[0]["status"] == "automated_assessment"
     clear_metadata(catalogue, reviews)
     final = tmp_path / "reviewed-site"
     build_catalogue(root, final, catalogue, reviews, policy, publications=publications)
@@ -354,7 +367,7 @@ def test_catalogue_links_escaping_search_and_approval_status(
 
 def test_release_rejects_unreviewed_results(candidate: Candidate, tmp_path: Path) -> None:
     root, catalogue, reviews, policy, publications, _ = candidate
-    with pytest.raises(ValueError, match="No approved"):
+    with pytest.raises(ValueError, match="No citation-ready"):
         prepare_release(
             root,
             tmp_path / "release",
@@ -494,3 +507,768 @@ def test_refactor_with_same_structural_type_keeps_the_old_proof_snapshot(
     evidence["results"][0]["formal_statement"] = "∀ (k : Nat), k = k"
     validate(root, catalogue, reviews, policy, publications, evidence=evidence)
     assert catalogue == before
+
+
+def author_attested(catalogue: Json, reviews: Json) -> tuple[Json, Json]:
+    record, rev = clear_metadata(catalogue, reviews)
+    rev["authors"][0]["github"] = "phierhager"
+    reviews["reviews"] = []
+    for scope in ("novelty", "attribution"):
+        reviews["reviews"].append(
+            {
+                "result_id": record["id"],
+                "version": rev["version"],
+                "scope": scope,
+                "authority": "author_attestation",
+                "decision": "attested",
+                "reviewer": "phierhager",
+                "date": "2000-01-01",
+                "subject_sha256": subject(record, rev),
+                "reviewed_commit": rev["proof"]["commit"],
+                "evidence": catalogue["repository"] + "/pull/1#issuecomment-1",
+                "attestation": "Fixture-only explicit author declaration: " + scope,
+            }
+        )
+    return record, rev
+
+
+def test_solo_author_attestation_is_citable_with_transparent_assurance(
+    candidate: Candidate, tmp_path: Path
+) -> None:
+    root, catalogue, reviews, policy, publications, evidence = candidate
+    record, rev = author_attested(catalogue, reviews)
+    policy["reviewers"]["novelty"] = []
+    policy["reviewers"]["attribution"] = []
+    validate(root, catalogue, reviews, policy, publications, evidence=evidence)
+    assert registry.assurance(record, rev, reviews, policy) == "author_attested"
+    out = tmp_path / "attested"
+    build_catalogue(root, out, catalogue, reviews, policy, publications=publications)
+    page = (out / record["id"] / "v1.html").read_text()
+    assert "author&#x27;s novelty opinion recorded" in page
+    assert "Fixture-only explicit author declaration" in page
+    assert reviews["reviews"][0]["evidence"] in page
+    metadata = json.loads((out / record["id"] / "v1.csl.json").read_text())
+    assert "author_attested" in metadata["note"]
+    assert "author_attested" in (out / record["id"] / "v1.cff").read_text()
+
+
+def test_author_cannot_be_misrepresented_as_independent_reviewer(candidate: Candidate) -> None:
+    root, catalogue, reviews, policy, publications, _ = candidate
+    record, rev = clear_metadata(catalogue, reviews)
+    rev["authors"][0]["github"] = "phierhager"
+    for review in reviews["reviews"]:
+        review["subject_sha256"] = subject(record, rev)
+    assert registry.assurance(record, rev, reviews, policy) == "automated_assessment"
+    with pytest.raises(ValueError, match="disclosed as author attestation"):
+        validate(root, catalogue, reviews, policy, publications)
+
+
+@pytest.mark.parametrize(
+    "mutation", ["wrong_role", "empty_text", "wrong_evidence", "wrong_decision"]
+)
+def test_author_attestation_requires_explicit_credited_author(
+    candidate: Candidate, mutation: str
+) -> None:
+    root, catalogue, reviews, policy, publications, _ = candidate
+    _, rev = author_attested(catalogue, reviews)
+    if mutation == "wrong_role":
+        rev["authors"][0]["roles"] = ["formalizer"]
+    elif mutation == "empty_text":
+        reviews["reviews"][0]["attestation"] = " "
+    elif mutation == "wrong_evidence":
+        reviews["reviews"][0]["evidence"] = catalogue["repository"] + "/pull/1#pullrequestreview-1"
+    else:
+        reviews["reviews"][0]["decision"] = "approved"
+    with pytest.raises(ValueError):
+        validate(root, catalogue, reviews, policy, publications)
+
+
+def test_attestation_withdrawal_and_metadata_changes_invalidate_clearance(
+    candidate: Candidate,
+) -> None:
+    _, catalogue, reviews, policy, _, _ = candidate
+    record, rev = author_attested(catalogue, reviews)
+    before = copy.deepcopy(catalogue)
+    assert approved(record, rev, reviews, policy)
+    reviews["reviews"].append(
+        {
+            **reviews["reviews"][0],
+            "decision": "withdrawn",
+            "evidence": catalogue["repository"] + "/pull/1#issuecomment-2",
+        }
+    )
+    assert not approved(record, rev, reviews, policy)
+    reviews["reviews"].pop()
+    rev["title"] += " changed"
+    assert not approved(record, rev, reviews, policy)
+    with pytest.raises(ValueError, match="Approved revision"):
+        preserve_history(before, catalogue, reviews)
+
+
+@pytest.mark.parametrize("mutation", [None, "actor", "text", "marker", "url", "date", "subject"])
+def test_authenticate_actual_author_comment(
+    candidate: Candidate, monkeypatch: pytest.MonkeyPatch, mutation: str | None
+) -> None:
+    root, catalogue, reviews, _, publications, _ = candidate
+    author_attested(catalogue, reviews)
+    write_json(root / "registry/catalogue.json", catalogue)
+    sha = commit(root, "Fixture exact subject for author attestation")
+    for review in reviews["reviews"]:
+        review["reviewed_commit"] = sha
+    body = "\n".join(
+        r["attestation"]
+        + "\n"
+        + f"Result-Registry-Attestation: {r['scope']} {r['result_id']} "
+        + f"v1 sha256:{r['subject_sha256']}"
+        for r in reviews["reviews"]
+    )
+    actual = {
+        "user": {"login": "phierhager"},
+        "html_url": reviews["reviews"][0]["evidence"],
+        "body": body,
+        "created_at": "2000-01-01T10:00:00Z",
+    }
+    if mutation == "actor":
+        actual["user"] = {"login": "impostor"}
+    elif mutation == "text":
+        actual["body"] = body.replace("Fixture-only", "Something else")
+    elif mutation == "marker":
+        actual["body"] = body.replace(
+            "Result-Registry-Attestation:", "A general approving comment:"
+        )
+    elif mutation == "url":
+        actual["html_url"] = catalogue["repository"] + "/pull/2#issuecomment-1"
+    elif mutation == "date":
+        actual["created_at"] = "2000-01-02T10:00:00Z"
+    elif mutation == "subject":
+        reviews["reviews"][0]["subject_sha256"] = "0" * 64
+        actual["body"] = body.replace(
+            subject(catalogue["results"][0], catalogue["results"][0]["revisions"][0]), "0" * 64
+        )
+    monkeypatch.setattr(registry, "remote_json", lambda _: actual)
+    if mutation is None:
+        assert verify_remote_reviews(root, catalogue, reviews, publications) == []
+    else:
+        with pytest.raises(ValueError):
+            verify_remote_reviews(root, catalogue, reviews, publications)
+
+
+def test_reachable_definition_and_upstream_changes_require_new_revision(
+    candidate: Candidate,
+) -> None:
+    root, catalogue, reviews, policy, publications, evidence = candidate
+    record = catalogue["results"][0]
+    row = evidence["results"][0]
+    row["type_constants"] = ["OptimizationDynamics.outer"]
+    graph = {
+        "OptimizationDynamics.outer": {
+            "fingerprint": digest("outer body"),
+            "dependencies": ["OptimizationDynamics.inner"],
+        },
+        "OptimizationDynamics.inner": {
+            "fingerprint": digest("old inner body"),
+            "dependencies": ["OptimizationDynamics.outer"],
+        },
+        "OptimizationDynamics.unrelated": {"fingerprint": digest("irrelevant"), "dependencies": []},
+    }
+    pins = [
+        {
+            "package": "mathlib",
+            "url": "https://github.com/leanprover-community/mathlib4",
+            "commit": "a" * 40,
+        }
+    ]
+    row.update(registry.semantic_signature(row, graph, pins))
+    sync(root, catalogue, evidence, revisions=True)
+    bare_type = row["statement_fingerprint"]
+    graph["OptimizationDynamics.unrelated"]["fingerprint"] = digest("irrelevant edit")
+    assert (
+        registry.semantic_signature(row, graph, pins)["semantic_fingerprint"]
+        == row["semantic_fingerprint"]
+    )
+    graph["OptimizationDynamics.inner"]["fingerprint"] = digest("new inner body")
+    row.update(registry.semantic_signature(row, graph, pins))
+    assert row["statement_fingerprint"] == bare_type
+    with pytest.raises(ValueError, match="semantics"):
+        validate(root, catalogue, reviews, policy, publications, evidence=evidence)
+    with pytest.raises(ValueError, match="Statement changed"):
+        sync(root, catalogue, evidence)
+    sync(root, catalogue, evidence, revisions=True)
+    assert len(record["revisions"]) == 3
+    pins[0]["commit"] = "b" * 40
+    assert (
+        registry.semantic_signature(row, graph, pins)["semantic_fingerprint"]
+        != row["semantic_fingerprint"]
+    )
+    del graph["OptimizationDynamics.inner"]
+    with pytest.raises(ValueError, match="Incomplete"):
+        registry.semantic_signature(row, graph, pins)
+
+
+class ArchiveResponse(io.BytesIO):
+    def __init__(self, content: bytes, url: str) -> None:
+        super().__init__(content)
+        self.url = url
+
+    def geturl(self) -> str:
+        return self.url
+
+
+@pytest.mark.parametrize(
+    "mutation", [None, "truncated", "oversized", "redirect", "origin", "port", "size_type"]
+)
+def test_deposited_archive_hash_uses_actual_bounded_bytes(
+    monkeypatch: pytest.MonkeyPatch, mutation: str | None
+) -> None:
+    content = b"actual archive bytes"
+    url = "https://zenodo.org/api/records/123/files/test.zip/content"
+    final = url
+    size: int = len(content)
+    if mutation == "truncated":
+        size += 1
+    elif mutation == "oversized":
+        size -= 1
+    elif mutation == "redirect":
+        final = "https://elsewhere.invalid/file.zip"
+    elif mutation == "origin":
+        url = "http://zenodo.org/file.zip"
+    elif mutation == "port":
+        url = "https://zenodo.org:444/file.zip"
+    elif mutation == "size_type":
+        size = True
+    monkeypatch.setattr(
+        urllib.request, "urlopen", lambda *args, **kwargs: ArchiveResponse(content, final)
+    )
+    if mutation is None:
+        assert registry.archive_sha256(url, size) == hashlib.sha256(content).hexdigest()
+    else:
+        with pytest.raises(ValueError):
+            registry.archive_sha256(url, size)
+
+
+def published_fixture(record: Json, rev: Json) -> tuple[Json, Json]:
+    publication = {
+        "result_id": record["id"],
+        "version": 1,
+        "doi": "10.5281/zenodo.123",
+        "concept_doi": "10.5281/zenodo.100",
+        "record_url": "https://zenodo.org/records/123",
+        "published_date": "2000-01-01",
+        "archive_sha256": digest("fixture bytes"),
+        "metadata_sha256": subject(record, rev),
+    }
+    public = {
+        "doi": publication["doi"],
+        "conceptdoi": publication["concept_doi"],
+        "metadata": {
+            "keywords": [record["id"]],
+            "version": "1",
+            "title": rev["title"],
+            "description": publication["metadata_sha256"],
+            "publication_date": "2000-01-01",
+            "creators": [
+                {
+                    "name": a["family_names"] + ", " + a["given_names"],
+                    **({"orcid": a["orcid"]} if a["orcid"] else {}),
+                }
+                for a in rev["authors"]
+            ],
+        },
+        "files": [
+            {
+                "key": record["id"] + "-v1.zip",
+                "size": 100,
+                "links": {"content": "https://zenodo.org/records/123/files/fixture.zip/content"},
+            }
+        ],
+    }
+    return publication, public
+
+
+def test_correct_zenodo_metadata_cannot_conceal_wrong_archive(
+    candidate: Candidate, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root, catalogue, reviews, policy, publications, _ = candidate
+    record, rev = clear_metadata(catalogue, reviews)
+    reviews["reviews"] = []
+    publication, actual = published_fixture(record, rev)
+    publications["publications"].append(publication)
+    monkeypatch.setattr(registry, "remote_json", lambda _: actual)
+    monkeypatch.setattr(registry, "archive_sha256", lambda *args: "0" * 64)
+    with pytest.raises(ValueError, match="archive bytes"):
+        verify_remote_reviews(root, catalogue, reviews, publications)
+    monkeypatch.setattr(registry, "archive_sha256", lambda *args: publication["archive_sha256"])
+    report = verify_remote_reviews(root, catalogue, reviews, publications)
+    assert report[0]["status"] == "published-archive-verified"
+    _, _ = clear_metadata(catalogue, reviews)
+    without = theorem_page(
+        catalogue["repository"],
+        policy,
+        record,
+        rev,
+        reviews,
+        publications=publications,
+        bibliography=set(),
+    )
+    assert "has not been performed" in without
+    with_report = theorem_page(
+        catalogue["repository"],
+        policy,
+        record,
+        rev,
+        reviews,
+        publications=publications,
+        bibliography=set(),
+        verification=report[0],
+    )
+    assert "Deposited archive bytes independently verified" in with_report
+
+
+class FakeZenodo(zenodo_api.ZenodoClient):
+    def __init__(self) -> None:
+        super().__init__("fixture-only-secret")
+        self.calls: list[tuple[str, str]] = []
+        self.content = b""
+        self.corrupt_bytes = False
+        self.draft: Json = {
+            "id": 123,
+            "submitted": False,
+            "metadata": {},
+            "files": [],
+            "links": {
+                "bucket": "https://zenodo.org/api/files/fixture-bucket",
+                "html": "https://zenodo.org/deposit/123",
+            },
+        }
+
+    def request(
+        self,
+        path: str,
+        *,
+        method: str = "GET",
+        payload: Json | None = None,
+        content: bytes | None = None,
+    ) -> Json:
+        self.calls.append((method, path))
+        if method == "POST" and path.endswith("/actions/newversion"):
+            self.draft["id"] = 124
+            self.draft["submitted"] = False
+            return {"links": {"latest_draft": "https://zenodo.org/api/deposit/depositions/124"}}
+        if method == "DELETE":
+            self.draft["files"] = []
+        elif method == "POST" and path.endswith("/actions/publish"):
+            self.draft["submitted"] = True
+        elif method == "PUT" and content is not None:
+            self.content = content
+            self.draft["files"] = [
+                {
+                    "filename": path.rsplit("/", 1)[1],
+                    "filesize": len(content),
+                    "links": {"download": path},
+                }
+            ]
+        elif method == "PUT" and payload is not None:
+            self.draft["metadata"] = copy.deepcopy(payload["metadata"])
+            self.draft["metadata"]["prereserve_doi"] = {"doi": f"10.5281/zenodo.{self.draft['id']}"}
+        if path.startswith("records/"):
+            return {
+                "doi": f"10.5281/zenodo.{self.draft['id']}",
+                "conceptdoi": "10.5281/zenodo.100",
+                "links": {"html": "https://zenodo.org/records/123"},
+                "metadata": copy.deepcopy(self.draft["metadata"]),
+            }
+        return copy.deepcopy(self.draft)
+
+    def uploaded_sha256(self, url: str, size: int) -> str:
+        self.calls.append(("DOWNLOAD", url))
+        assert size == len(self.content)
+        return "0" * 64 if self.corrupt_bytes else hashlib.sha256(self.content).hexdigest()
+
+
+def prepared_attested_release(
+    candidate: Candidate, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> tuple[Path, Json, Json, Json, Json, FakeZenodo]:
+    root, catalogue, reviews, policy, publications, _ = candidate
+    record, rev = author_attested(catalogue, reviews)
+    write_json(root / "registry/catalogue.json", catalogue)
+    write_json(root / "registry/reviews.json", reviews)
+    commit(root, "Fixture attested research metadata")
+    release = tmp_path / "attested-release"
+    prepare_release(
+        root,
+        release,
+        catalogue,
+        reviews,
+        policy,
+        publications=publications,
+        version="results-v1.0.0",
+        date="2000-01-01",
+    )
+    monkeypatch.setattr(zenodo_api, "verify_remote_reviews", lambda *args: [])
+    return release, record, rev, reviews, policy, FakeZenodo()
+
+
+def authorize_intent(root: Path, intent: Json, reviews: Json) -> None:
+    reviews["reviews"].append(
+        {
+            **reviews["reviews"][0],
+            "scope": "doi_publication",
+            "subject_sha256": digest(intent),
+            "attestation": "Fixture explicit permission to publish the exact DOI and archive.",
+            "evidence": "https://github.com/phierhager/OptimizationDynamics/pull/1#issuecomment-2",
+        }
+    )
+    write_json(root / "registry/reviews.json", reviews)
+
+
+def test_zenodo_lifecycle_reserves_real_draft_doi_and_requires_separate_approval(
+    candidate: Candidate, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = candidate[0]
+    release, record, rev, reviews, policy, client = prepared_attested_release(
+        candidate, tmp_path, monkeypatch
+    )
+    intent = zenodo_api.stage_release(root, release, record["id"], client)
+    assert intent["reserved_doi"] == "10.5281/zenodo.123"
+    assert intent["archive_sha256"] == hashlib.sha256(client.content).hexdigest()
+    assert any(method == "DOWNLOAD" for method, _ in client.calls)
+    assert zenodo_api.stage_release(root, release, record["id"], client) == intent
+    assert (
+        sum(method == "POST" and path == "deposit/depositions" for method, path in client.calls)
+        == 1
+    )
+    with pytest.raises(ValueError, match="Explicit human approval"):
+        zenodo_api.publish_intent(root, digest(intent), client)
+    assert not client.draft["submitted"]
+    authorize_intent(root, intent, reviews)
+    publication = zenodo_api.publish_intent(root, digest(intent), client)
+    assert client.draft["submitted"]
+    assert publication["intent_sha256"] == digest(intent)
+    assert publication["doi"] == intent["reserved_doi"]
+    assert load(root, "publications")["publications"] == [publication]
+    zenodo_api.publish_intent(root, digest(intent), client)
+    assert sum(path.endswith("/actions/publish") for _, path in client.calls) == 1
+    assert registry.publication_authorized(rev, reviews, policy, record["id"], digest(intent))
+    assert not registry.publication_authorized(rev, reviews, policy, record["id"], "0" * 64)
+
+
+@pytest.mark.parametrize("mutation", ["metadata", "bytes", "extra_file"])
+def test_zenodo_rechecks_private_draft_after_publication_approval(
+    candidate: Candidate, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, mutation: str
+) -> None:
+    root = candidate[0]
+    release, record, _, reviews, _, client = prepared_attested_release(
+        candidate, tmp_path, monkeypatch
+    )
+    intent = zenodo_api.stage_release(root, release, record["id"], client)
+    authorize_intent(root, intent, reviews)
+    if mutation == "metadata":
+        client.draft["metadata"]["title"] = "Changed after approval"
+    elif mutation == "bytes":
+        client.corrupt_bytes = True
+    else:
+        client.draft["files"].append({"filename": "unexpected.zip"})
+    with pytest.raises(ValueError):
+        zenodo_api.publish_intent(root, digest(intent), client)
+    assert not client.draft["submitted"]
+    assert not any(path.endswith("/actions/publish") for _, path in client.calls)
+
+
+def test_staging_recovers_the_same_private_draft_after_checksum_failure(
+    candidate: Candidate, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = candidate[0]
+    release, record, _, _, _, client = prepared_attested_release(candidate, tmp_path, monkeypatch)
+    client.corrupt_bytes = True
+    with pytest.raises(ValueError, match="staged archive bytes"):
+        zenodo_api.stage_release(root, release, record["id"], client)
+    assert (release / (record["id"] + "-stage-receipt.json")).is_file()
+    assert registry.load_intents(root)["intents"] == []
+    client.corrupt_bytes = False
+    zenodo_api.stage_release(root, release, record["id"], client)
+    assert (
+        sum(method == "POST" and path == "deposit/depositions" for method, path in client.calls)
+        == 1
+    )
+
+
+def test_tampered_release_metadata_is_rejected_before_creating_a_draft(
+    candidate: Candidate, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = candidate[0]
+    release, record, _, _, _, client = prepared_attested_release(candidate, tmp_path, monkeypatch)
+    metadata_path = release / (record["id"] + "-zenodo.json")
+    metadata = json.loads(metadata_path.read_text())
+    metadata["creators"] = [{"name": "Invented author"}]
+    write_json(metadata_path, metadata)
+    with pytest.raises(ValueError, match="attested research object"):
+        zenodo_api.stage_release(root, release, record["id"], client)
+    assert client.calls == []
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "http://zenodo.org/api/records",
+        "https://zenodo.org.evil.invalid/api",
+        "//elsewhere.invalid/api",
+        "https://zenodo.org:444/api",
+        "https://user@zenodo.org/api",
+    ],
+)
+def test_zenodo_credentials_are_restricted_to_production_https_origin(url: str) -> None:
+    with pytest.raises(ValueError, match="intended HTTPS origin"):
+        zenodo_api.ZenodoClient.target(url)
+
+
+def test_zenodo_error_redacts_the_access_token(monkeypatch: pytest.MonkeyPatch) -> None:
+    client = zenodo_api.ZenodoClient("fixture-private-token")
+
+    def rejected(*args: object, **kwargs: object) -> None:
+        raise urllib.error.HTTPError(
+            "https://zenodo.org/api/test",
+            400,
+            "bad request",
+            Message(),
+            io.BytesIO(b"request failed: fixture-private-token"),
+        )
+
+    monkeypatch.setattr(client.opener, "open", rejected)
+    with pytest.raises(ValueError, match=r"HTTP 400: request failed: \[redacted\]") as caught:
+        client.request("test")
+    assert "fixture-private-token" not in str(caught.value)
+    with pytest.raises(ValueError, match="no credential was forwarded"):
+        zenodo_api.NoCredentialRedirect().redirect_request()
+
+
+def test_citation_and_archiving_need_no_novelty_certification(
+    candidate: Candidate, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root, catalogue, reviews, policy, publications, _ = candidate
+    record, rev = clear_metadata(catalogue, reviews)
+    rev["authors"][0]["github"] = "phierhager"
+    rev["classification"] = "unassessed"
+    rev["novelty"].update(
+        confidence="low",
+        assessment_method="Automated fixture assessment, not human certification",
+        potential_contribution="Uncertain extension; may be routine.",
+    )
+    reviews["reviews"] = []
+    assert readiness(rev, set()) == []
+    assert not approved(record, rev, reviews, policy)
+    write_json(root / "registry/catalogue.json", catalogue)
+    write_json(root / "registry/reviews.json", reviews)
+    commit(root, "Fixture verified result with uncertain novelty")
+    release = tmp_path / "uncertain-release"
+    prepare_release(
+        root,
+        release,
+        catalogue,
+        reviews,
+        policy,
+        publications=publications,
+        version="results-v1.0.0",
+        date="2000-01-01",
+    )
+    monkeypatch.setattr(zenodo_api, "verify_remote_reviews", lambda *args: [])
+    client = FakeZenodo()
+    intent = zenodo_api.stage_release(root, release, record["id"], client)
+    with pytest.raises(ValueError, match="Explicit human approval"):
+        zenodo_api.publish_intent(root, digest(intent), client)
+    reviews["reviews"] = [
+        {
+            "result_id": record["id"],
+            "version": rev["version"],
+            "scope": "doi_publication",
+            "authority": "publication_approval",
+            "decision": "approved",
+            "reviewer": "phierhager",
+            "date": "2000-01-01",
+            "subject_sha256": digest(intent),
+            "reviewed_commit": rev["proof"]["commit"],
+            "evidence": catalogue["repository"] + "/pull/1#issuecomment-2",
+            "attestation": "Approve archival publication and attribution of this exact archive; "
+            "no novelty certification.",
+        }
+    ]
+    write_json(root / "registry/reviews.json", reviews)
+    publication = zenodo_api.publish_intent(root, digest(intent), client)
+    assert publication["doi"] == intent["reserved_doi"]
+    assert registry.assurance(record, rev, reviews, policy) == "automated_assessment"
+    output = tmp_path / "uncertain-catalogue"
+    build_catalogue(
+        root,
+        output,
+        catalogue,
+        reviews,
+        policy,
+        publications={"schema_version": 1, "publications": [publication]},
+    )
+    assert (output / record["id"] / "v1.bib").exists()
+    page = (output / record["id"] / "v1.html").read_text()
+    assert "no human novelty review" in page
+    assert "Confidence: <strong>low</strong>" in page
+    assert "no novelty certification" in page
+
+
+def test_citable_revision_is_frozen_without_a_novelty_review(candidate: Candidate) -> None:
+    _, catalogue, reviews, _, _, _ = candidate
+    _, rev = clear_metadata(catalogue, reviews)
+    reviews["reviews"] = []
+    before = copy.deepcopy(catalogue)
+    rev["statement"] += " a silent edit"
+    with pytest.raises(ValueError, match="citation-ready"):
+        preserve_history(before, catalogue, reviews)
+
+
+def test_automated_metadata_prepares_hypotheses_and_uncertainty_without_authorship(
+    candidate: Candidate,
+) -> None:
+    root, catalogue, _, _, _, evidence = candidate
+    row = evidence["results"][0]
+    row["parameters"] = [{"role": "parameter", "name": "n", "type": "Nat"}]
+    row["conclusion"] = "n = n"
+    rev = catalogue["results"][0]["revisions"][0]
+    registry.prepare_metadata(catalogue["repository"], rev, row)
+    assert rev["assumptions"] == ["Parameter n: Nat"]
+    assert rev["readable_metadata"]["source"] == "automated"
+    assert rev["authors"] == []
+    assert "not evidence" in rev["novelty"]["assessment"]
+    assert "No external literature search" in rev["novelty"]["limitations"]
+    assert rev["novelty"]["confidence"] == "unassessed"
+    before = copy.deepcopy(catalogue)
+    sync(root, catalogue, evidence)
+    assert catalogue == before
+
+
+def test_zenodo_new_revision_uses_same_concept_and_only_edits_new_private_draft(
+    candidate: Candidate, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root, catalogue, reviews, policy, publications, _ = candidate
+    record, rev = author_attested(catalogue, reviews)
+    previous, _ = published_fixture(record, rev)
+    publications["publications"] = [previous]
+    reviews["reviews"].append(
+        {**reviews["reviews"][0], "scope": "doi_publication", "subject_sha256": digest(previous)}
+    )
+    new = copy.deepcopy(rev)
+    new["version"] = 2
+    record["revisions"].append(new)
+    for scope in ("novelty", "attribution"):
+        reviews["reviews"].append(
+            {
+                **reviews["reviews"][0],
+                "scope": scope,
+                "version": 2,
+                "subject_sha256": subject(record, new),
+            }
+        )
+    for name, value in [
+        ("catalogue", catalogue),
+        ("reviews", reviews),
+        ("publications", publications),
+    ]:
+        write_json(root / "registry" / (name + ".json"), value)
+    commit(root, "Fixture second revision of published result")
+    release = tmp_path / "version2-release"
+    prepare_release(
+        root,
+        release,
+        catalogue,
+        reviews,
+        policy,
+        publications=publications,
+        version="results-v1.1.0",
+        date="2000-01-01",
+    )
+    monkeypatch.setattr(zenodo_api, "verify_remote_reviews", lambda *args: [])
+    client = FakeZenodo()
+    client.draft["files"] = [{"id": "inherited", "filename": record["id"] + "-v1.zip"}]
+    intent = zenodo_api.stage_release(root, release, record["id"], client)
+    assert intent["reserved_doi"] == "10.5281/zenodo.124"
+    assert ("POST", "deposit/depositions/123/actions/newversion") in client.calls
+    assert ("DELETE", "deposit/depositions/124/files/inherited") in client.calls
+    assert not any(
+        method == "DELETE" and path.startswith("deposit/depositions/123/")
+        for method, path in client.calls
+    )
+    assert len(client.draft["files"]) == 1
+    assert client.draft["files"][0]["filename"].endswith("-v2.zip")
+
+
+@pytest.mark.parametrize("mutation", [None, "actor", "marker", "text", "intent"])
+def test_authenticate_publication_and_attribution_consent_without_novelty_review(
+    candidate: Candidate, monkeypatch: pytest.MonkeyPatch, mutation: str | None
+) -> None:
+    root, catalogue, reviews, _, publications, _ = candidate
+    record, rev = clear_metadata(catalogue, reviews)
+    rev["authors"][0]["github"] = "phierhager"
+    intent = {
+        "result_id": record["id"],
+        "version": 1,
+        "deposition_id": 123,
+        "reserved_doi": "10.5281/zenodo.123",
+        "deposit_url": "https://zenodo.org/deposit/123",
+        "archive_filename": record["id"] + "-v1.zip",
+        "archive_sha256": "a" * 64,
+        "metadata_sha256": subject(record, rev),
+        "deposition_metadata_sha256": "b" * 64,
+        "source_commit": rev["proof"]["commit"],
+        "prepared_date": "2000-01-01",
+    }
+    write_json(
+        root / "registry/publication-intents.json", {"schema_version": 1, "intents": [intent]}
+    )
+    write_json(root / "registry/catalogue.json", catalogue)
+    sha = commit(root, "Fixture concrete draft ready for final consent")
+    text = "Approve this exact archive and attribution; I do not certify mathematical novelty."
+    review = {
+        "result_id": record["id"],
+        "version": 1,
+        "scope": "doi_publication",
+        "authority": "publication_approval",
+        "decision": "approved",
+        "reviewer": "phierhager",
+        "date": "2000-01-01",
+        "subject_sha256": digest(intent),
+        "reviewed_commit": sha,
+        "evidence": catalogue["repository"] + "/pull/1#issuecomment-2",
+        "attestation": text,
+    }
+    reviews["reviews"] = [review]
+    body = (
+        text
+        + "\n"
+        + f"Result-Registry-Publication-Approval: doi_publication {record['id']} "
+        + f"v1 sha256:{digest(intent)}"
+    )
+    actual = {
+        "user": {"login": "phierhager"},
+        "body": body,
+        "created_at": "2000-01-01T10:00:00Z",
+        "html_url": review["evidence"],
+    }
+    if mutation == "actor":
+        actual["user"] = {"login": "someone-else"}
+    elif mutation == "marker":
+        actual["body"] = text
+    elif mutation == "text":
+        actual["body"] = body.replace("Approve", "Not the exact approval")
+    elif mutation == "intent":
+        intent["archive_sha256"] = "c" * 64
+        write_json(
+            root / "registry/publication-intents.json", {"schema_version": 1, "intents": [intent]}
+        )
+        review["subject_sha256"] = digest(intent)
+        actual["body"] = (
+            text
+            + "\n"
+            + f"Result-Registry-Publication-Approval: doi_publication {record['id']} "
+            + f"v1 sha256:{digest(intent)}"
+        )
+    monkeypatch.setattr(registry, "remote_json", lambda _: actual)
+    if mutation is None:
+        assert verify_remote_reviews(root, catalogue, reviews, publications) == []
+    else:
+        with pytest.raises((ValueError, StopIteration, subprocess.CalledProcessError)):
+            verify_remote_reviews(root, catalogue, reviews, publications)

@@ -114,7 +114,7 @@ Use `require OptimizationDynamics from "../OptimizationDynamics"` for a local ch
 ## Cite and contribute
 
 Cite the software by release or commit. Individual mathematical contributions have permanent
-result IDs, independent citation metadata after novelty and attribution review, and immutable
+result IDs, independent citation metadata, disclosed novelty confidence, and immutable
 proof links. Credit identified mathematical sources as well. [Software citation](CITATION.cff) ·
 [Theorem registry](docs/RESULT_REGISTRY.md) · [Literature citations](docs/CITATIONS.md) · [Literature names](docs/LITERATURE_NAMES.md)
 

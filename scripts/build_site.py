@@ -35,6 +35,7 @@ from public_snapshot import RECEIPT, digest, verify_receipt
 from result_publication import render_catalogue
 from result_registry import load as load_registry
 from result_registry import validate as validate_registry
+from result_registry import verify_remote_reviews
 
 ROOT = Path(__file__).resolve().parent.parent
 NAV = (
@@ -672,9 +673,18 @@ def build(root: Path, output: Path, *, preview: bool) -> None:
             load_registry(root, name) for name in ("catalogue", "reviews", "policy", "publications")
         )
         validate_registry(root, catalogue, reviews, policy, publications)
+        verification = (
+            [] if preview else verify_remote_reviews(root, catalogue, reviews, publications)
+        )
         (staged / "registry").mkdir()
         render_catalogue(
-            root, staged / "registry", catalogue, reviews, policy, publications=publications
+            root,
+            staged / "registry",
+            catalogue,
+            reviews,
+            policy,
+            publications=publications,
+            verification=verification,
         )
         results = records.keys() | papers.keys() | {tag.decl for tag in export.classifications}
         copy_api(api_dir, staged, modules, results, preview=preview)

@@ -52,3 +52,9 @@ Run `python scripts/result_registry.py sync` after committing theorem sources, a
 assigned IDs in the PR. A paper is not required. `@[original]` is a discovery marker; it does not
 approve mathematical novelty, attribution or DOI publication. Preserve old IDs and proof revisions
 when renaming declarations or refactoring the library.
+
+Machine verification, citation eligibility and novelty confidence are separate. No personal
+novelty certification or self-approval of a GitHub PR is required. Real Zenodo publication needs
+one explicit approval of the actual reserved DOI, archive and attribution, followed by verification
+of deposited bytes. Automated assessments, human opinions and independent review are disclosed
+separately. See the registry guide for the exact workflow.

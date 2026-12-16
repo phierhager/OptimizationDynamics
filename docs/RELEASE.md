@@ -71,7 +71,7 @@ The workflow verifies the receipt, repository, and tag before building and uploa
 ## Independent mathematical research releases
 
 The [result registry](RESULT_REGISTRY.md) prepares separate, per-theorem Zenodo deposits without
-requiring a paper or preprint. Novelty and attribution need scoped, authenticated review; DOI
-publication needs separate human clearance. Use the `results-v…` research workflow and preserve
+requiring a paper or preprint. Citation eligibility does not require novelty certification. DOI
+publication needs explicit approval of the exact archive and attribution. Use `results-v…` and preserve
 software citations and versioning separately. The initial result records are unassessed candidates,
 so no mathematical DOI or publication approval is implied by this software release.

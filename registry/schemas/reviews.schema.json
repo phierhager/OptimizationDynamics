@@ -31,7 +31,9 @@
           "decision": {
             "enum": [
               "approved",
-              "rejected"
+              "rejected",
+              "attested",
+              "withdrawn"
             ]
           },
           "reviewer": {
@@ -53,6 +55,17 @@
           "evidence": {
             "type": "string",
             "pattern": "^https://[^\\s]+$"
+          },
+          "authority": {
+            "enum": [
+              "independent_review",
+              "author_attestation",
+              "publication_approval"
+            ]
+          },
+          "attestation": {
+            "type": "string",
+            "minLength": 1
           }
         },
         "required": [

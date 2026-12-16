@@ -32,6 +32,7 @@ step "pinned statements are up to date"
 step "citable theorem registry (fresh statements and axiom evidence)"
 "$PY" scripts/result_registry.py validate --verify
 lake env lean scripts/ResultsTest.lean
+lake env lean scripts/RegistryScopeTest.lean
 
 if [[ "${1:-}" != "--lean-only" ]]; then
   step "ruff, mypy --strict, pytest"

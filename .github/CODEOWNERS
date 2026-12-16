@@ -1,10 +1,13 @@
-# Configure "Require review from Code Owners" and dismiss stale approvals in the main ruleset.
-# GitHub review evidence is also checked against the exact registry metadata subject.
+# Owners identify maintainers; repository code-review rules are separate from mathematical assurance.
+# A solo author's scoped attestation does not require that author to approve their own PR.
 /registry/ @phierhager
 /scripts/result_registry.py @phierhager
 /scripts/result_publication.py @phierhager
 /scripts/Results.lean @phierhager
 /scripts/ResultsTest.lean @phierhager
+/scripts/RegistryScopeTest.lean @phierhager
+/scripts/zenodo_results.py @phierhager
+/scripts/verify_result_archive.py @phierhager
 /.github/CODEOWNERS @phierhager
 /.github/workflows/ @phierhager
 /docs/RESULT_REGISTRY.md @phierhager

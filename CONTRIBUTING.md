@@ -1,16 +1,9 @@
 # Contributing
 
-Philip Hierhager maintains Optimization Dynamics. The project grew in part from
-research collaborations with Jan-Sebastian Höhener and Martin Bichler on learning dynamics, games,
-markets, and related applications.
-
-- Philip Hierhager works on library maintenance, Lean development, optimization, variational
-  inequalities, and learning dynamics.
-- Jan-Sebastian Höhener collaborates on learning dynamics, game theory, and economic applications.
-- Martin Bichler collaborates on games, markets, auctions, pricing, and related economic applications.
-
-Credit for particular results belongs with their declarations and papers. Release notes and the
-public Git history record software contributions.
+Contribute reusable mathematics, formal proofs, documentation, tests, and research tooling.
+Record result-specific authorship, contributor roles, ORCIDs, and scholarly sources in the
+structured registry and citation metadata. Keep biographies, private discussions, and task
+histories outside contributor documentation.
 
 Read the [design notes](DESIGN.md) to decide where a development belongs. Look in mathlib first.
 State reusable results using the existing definitions, cite the source and locator, and add
@@ -38,8 +31,17 @@ The [literature index](docs/LITERATURE_NAMES.md) is authoritative for names and 
 standard synonyms as Lean aliases of an indexed declaration. Search aliases may use camelCase
 as described in the [design notes](DESIGN.md).
 
-## Acknowledgements
+## Independently citable results
 
-Philip Hierhager conceived and designed Optimization Dynamics and maintains the library. AI coding
-agents, principally OpenAI Codex and Anthropic Claude, generated much of the Lean implementation
-under his direction and review. Martin Bichler funded access to the development tools.
+Follow the [result registry workflow](docs/RESULT_REGISTRY.md) for permanent theorem IDs, complete
+statements and hypotheses, authorship roles and verified ORCIDs, literature comparison and review.
+Run `python scripts/result_registry.py sync` after committing theorem sources, and include the
+assigned IDs in the PR. A paper is not required. `@[original]` is a discovery marker; it does not
+approve mathematical novelty, attribution or DOI publication. Preserve old IDs and proof revisions
+when renaming declarations or refactoring the library.
+
+Machine verification, citation eligibility and novelty confidence are separate. No personal
+novelty certification or self-approval of a GitHub PR is required. Real Zenodo publication needs
+one explicit approval of the actual reserved DOI, archive and attribution, followed by verification
+of deposited bytes. Automated assessments, human opinions and independent review are disclosed
+separately. See the registry guide for the exact workflow.

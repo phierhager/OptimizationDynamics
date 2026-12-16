@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/phierhager/OptimizationDynamics/registry/schemas/policy.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "enum": [
+        1
+      ]
+    },
+    "reviewers": {
+      "type": "object",
+      "properties": {
+        "novelty": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-]+$"
+          }
+        },
+        "attribution": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-]+$"
+          }
+        },
+        "doi_publication": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-]+$"
+          }
+        }
+      },
+      "required": [
+        "novelty",
+        "attribution",
+        "doi_publication"
+      ],
+      "additionalProperties": false
+    },
+    "catalogue_url": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "license": {
+      "enum": [
+        "Apache-2.0"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "reviewers",
+    "catalogue_url",
+    "license"
+  ],
+  "additionalProperties": false
+}

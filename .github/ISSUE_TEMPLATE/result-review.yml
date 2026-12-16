@@ -1,0 +1,28 @@
+name: Theorem archive approval or optional review
+description: Review an exact archival publication and attribution, or contribute an optional novelty opinion
+title: "Theorem archive: "
+body:
+  - type: input
+    id: identity
+    attributes:
+      label: Permanent result ID and revision
+      description: Include the metadata subject hash and link to the generated mathematical statement.
+    validations:
+      required: true
+  - type: textarea
+    id: attribution
+    attributes:
+      label: Attribution for the archive
+      description: Identify mathematical authors, proof authors and formalizers and verified ORCIDs when known. Do not infer authorship from a software citation or cited paper.
+    validations:
+      required: true
+  - type: textarea
+    id: publication
+    attributes:
+      label: Exact publication intent
+      description: For publication approval, give the real reserved DOI, private draft link, archive SHA-256 and committed intent hash. Explicitly approve archival publication and attribution, using the documented Publication-Approval marker. No novelty certification is required.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Optional mathematical or novelty review
+      description: The generated assessment already records comparisons, potential contributions and uncertainty. You may correct it or add a human opinion or independent review; this is not a citation or publication gate.

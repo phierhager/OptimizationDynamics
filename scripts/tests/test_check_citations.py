@@ -230,3 +230,16 @@ def test_theorem_suffix_is_allowed_only_as_a_deprecated_name() -> None:
     index, errors = render_literature_names_md(e, {}, names)
     assert index is None
     assert errors == [f"literature_names.toml: omit 'theorem' from the public name `{former}`"]
+
+
+def test_registry_literature_comparison_counts_as_a_bibliography_use(tmp_path: Path) -> None:
+    bib = {entry.key: entry for entry in parse(BIB)}
+    result = run_checks(
+        export(),
+        BIB,
+        render_citations_md(REC, bib),
+        render_results_md(export(), bib),
+        lean_dir_mentioning(tmp_path, ""),
+        registry_keys={"tseng1995"},
+    )
+    assert result.errors == []

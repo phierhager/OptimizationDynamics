@@ -10,3 +10,10 @@ for an original result. Confirm that any collaborative material is cleared for t
 ## Validation
 
 Summarize the checks you ran, including any affected statement pins or generated citation indexes.
+
+## Result registry
+
+For theorem changes, run `python scripts/result_registry.py sync` after committing the mathematical
+sources. Keep permanent IDs and old statement revisions. State which novelty or attribution scope
+is being reviewed and include its `review-digest`. DOI publication needs separate clearance;
+`@[original]` alone does not support a novelty claim.

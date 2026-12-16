@@ -14,8 +14,8 @@ import Mathlib.Tactic
 /-!
 # Allocation examples with uniform types
 
-These compact instances use the allocation payoff in the companion manuscript
-[bichler2026], Proposition 2.3 and Table 1. They include two-agent first-price
+These compact instances use the allocation payoff in
+[bichler2026], arXiv:2611.28897v1, Proposition 2.3 and Table 1. They include two-agent first-price
 procurement and homogeneous-good price competition, two-unit pay-as-bid
 procurement, and two ranked slots with different exposure weights.
 -/

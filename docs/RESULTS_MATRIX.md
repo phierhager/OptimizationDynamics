@@ -7,7 +7,7 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 236 classified results.
+Summary: 239 classified results.
 
 ## Overview
 
@@ -125,6 +125,9 @@ Summary: 236 classified results.
 
 ### `markovChain`
 
+- **markovTransition**, lastIterate, weak convergence of actual stationary controlled marginals: `OptimizationDynamics.ControlledMarkovProcess.stationary_trajectory_weak_convergence` (folklore)
+- **markovTransition**, wassersteinOne, q^n times initial cost for sampled laws: `OptimizationDynamics.markovTrajectory_wasserstein_error_bound` (folklore)
+- **markovTransition**, lastIterate, weak convergence of actual sampled coordinate laws: `OptimizationDynamics.markovTrajectory_weak_convergence` (folklore)
 - **markovTransition**, wassersteinOne, q^n times the initial Wasserstein-1 cost: `ProbabilityTheory.Kernel.markovChain_wasserstein_error_bound` (folklore)
 - **markovTransition**, wassersteinOne, uniqueness in each finite Wasserstein-distance class: `ProbabilityTheory.Kernel.markovChain_wasserstein_invariant_unique` (folklore)
 - **markovTransition**, wassersteinOne, geometric contraction at rate q < 1: `ProbabilityTheory.Kernel.markovChain_wasserstein_pair_convergence` (folklore)

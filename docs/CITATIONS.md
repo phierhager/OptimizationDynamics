@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 683 literature results, 2 original results, 292 folklore facts.
+Summary: 683 literature results, 2 original results, 299 folklore facts.
 
 ## Results from the literature
 
@@ -740,6 +740,8 @@ Summary: 683 literature results, 2 original results, 292 folklore facts.
 | `ODE.nonempty_filippovSet_of_ae_local_bound` | **Nonempty Filippov values from an original a.e. local field bound.** The field need not be continuous or measurable, and the source space need not be finite dimensional. Native positivity of open sets prevents deletion of an entire neighborhood by null sets. |
 | `OptimizationDynamics.ControlledMarkovProcess.stationaryHistoryPolicy` | A stationary randomized policy, expressed in the existing full-history interface. |
 | `OptimizationDynamics.ControlledMarkovProcess.stationary_policy_strong_markov` | **Strong Markov property for actual stationary controlled trajectories.** The original controlled kernel and stationary randomized policy derive the random-time conditional expectation through their constructed trajectory probability. |
+| `OptimizationDynamics.ControlledMarkovProcess.stationary_trajectory_marginal_iterate` | The actual stationary controlled path has exactly the coordinate laws of the original policy-induced state kernel. |
+| `OptimizationDynamics.ControlledMarkovProcess.stationary_trajectory_weak_convergence` | The actual controlled path's sampled coordinate laws converge under a strict coupling of the original stationary policy-induced state transition. |
 | `OptimizationDynamics.ConvexDuality.apply_sub_le_fenchelConjugateOn` | The defining Fenchel–Young lower bound, valid for arbitrary objectives. |
 | `OptimizationDynamics.ConvexDuality.exists_fenchelDualValue_eq_primal_of_continuousAt` | The usual continuity qualification supplies the explicit local finite upper bound: the second objective is continuous at an interior effective-domain image of a feasible point. |
 | `OptimizationDynamics.ConvexDuality.fenchelConjugateOn_eq_coe_iff` | Attainment of the Fenchel–Young bound is exactly the subgradient inequality. No convexity or continuity of the objective is needed. |
@@ -952,6 +954,9 @@ Summary: 683 literature results, 2 original results, 292 folklore facts.
 | `OptimizationDynamics.markovTrajectoryMeasure` | The actual chain law, constructed by the native Ionescu–Tulcea theorem. |
 | `OptimizationDynamics.markovTrajectoryMeasure_condExp_add` | The original kernel determines every finite future conditional expectation of the actual chain, given the complete sampled history. |
 | `OptimizationDynamics.markovTrajectoryMeasure_condExp_succ` | Conditioning the actual chain's next state on its whole past gives the original kernel's expectation at the current state. |
+| `OptimizationDynamics.markovTrajectoryMeasure_marginal_iterate` | Every coordinate law of the constructed path is the actual original kernel-law iterate. Native finite-prefix consistency supplies the recurrence. |
+| `OptimizationDynamics.markovTrajectory_wasserstein_error_bound` | The actual sampled coordinate laws obey the original coupling's geometric Wasserstein error bound relative to an invariant probability. |
+| `OptimizationDynamics.markovTrajectory_weak_convergence` | Actual sampled coordinate probabilities converge weakly to the invariant probability under the original strict coupling contraction. |
 | `OptimizationDynamics.markov_chain_strong_markov` | **Strong Markov property of the actual constructed discrete chain.** Original transition kernel and initial probability law determine every bounded measurable future test expectation conditional on the native stopping-time sigma-algebra. The stopping time is almost surely finite and need not be bounded. |
 | `OptimizationDynamics.mintyIntegralMap_top_not_surjective` | On a finite atomless measure on `ℝ` charging every nonempty open set, point evaluation on bounded continuous representatives extends to a functional on `L∞` that no `L¹` density represents. |
 | `OptimizationDynamics.minty_bregman_descent_of_dual` | The Banach-space argument behind the weighted Minty descent lemma. The derivative is strictly negative at each time whose pairing is strictly negative. |
@@ -995,7 +1000,9 @@ Summary: 683 literature results, 2 original results, 292 folklore facts.
 | `ProbabilityTheory.Kernel.randomMap_invariant_wasserstein_mixing` | **Mixing of original contractive random updates.** A measurable update, its statewise strict Lipschitz bound, and a finite original noise displacement at one anchor construct the actual invariant probability. Its first moment is finite, it is unique among finite-first-moment invariant laws, and every original law with finite first moment converges weakly to it with a geometric Wasserstein bound. |
 | `ProbabilityTheory.Kernel.randomMap_wasserstein_iterate_bound` | Original measurable statewise Lipschitz updates directly contract the actual Markov-law iterates. Both the transition and its coupling are constructed here. |
 | `ProbabilityTheory.cdfDifference_le_of_wassersteinOneDist` | **The Wasserstein distance controls the Kolmogorov distance under a Lipschitz bound.** Let `μ` and `ν` be probability measures carried by `[a, b]` with `F a = G a` (no differing atoms at `a`) whose distribution functions differ by an `M`-Lipschitz function on `[a, b]` (for instance, both have densities bounded by `M` on `[a, b]`). Then `\|F v - G v\| ≤ 2 √(M W₁(μ, ν))` on `[a, b]`. |
+| `ProbabilityTheory.couplingGlue_marginals` | **Gluing lemma.** Original joint probabilities with the same middle marginal construct a triple probability with exactly the original two pair marginals. Only the outside state spaces must be standard Borel. |
 | `ProbabilityTheory.wassersteinOneEDist_eq_zero_iff` | Zero Wasserstein-1 cost separates native Borel probabilities on a metric space. The proof reuses native weak convergence and uniqueness of limits. |
+| `ProbabilityTheory.wassersteinOneEDist_triangle` | **Wasserstein-1 triangle inequality.** Native disintegration glues arbitrary original couplings; the pointwise triangle inequality bounds the constructed transport cost, and taking both existing infima gives the result. |
 | `Set.IsCompact.convexHull_real` | **Compact convex hull theorem.** The convex hull of a compact set in any finite-dimensional real normed space is compact. No nonemptiness is required. |
 | `hellySelection_boundedVariation` | **Helly's selection theorem for functions of bounded variation.** Let `f n i : ℝ → ℝ`, indexed by `n : ℕ` and a countable type `ι`, have total variation at most `V i` and satisfy `\|f n i 0\| ≤ C i`. Then there is a common subsequence along which every `f n i` converges at every point of `ℝ`, and the limits have total variation at most `V i`. |
 | `hellySelection_monotone` | **Helly's selection theorem** (countable families of monotone functions). Let `f n i` be monotone functions `ℝ → ℝ`, indexed by `n : ℕ` and by a countable type `ι`, with `\|f n i x\| ≤ C i`. Then there is a common subsequence along which every `f n i` converges at every point of `ℝ`; the limits are monotone and bounded by `C i`. |

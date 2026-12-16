@@ -216,3 +216,188 @@ info: @ProbabilityTheory.Kernel.randomMap_invariant_wasserstein_mixing : ∀ {S 
 -/
 #guard_msgs (whitespace := lax) in
 #check @ProbabilityTheory.Kernel.randomMap_invariant_wasserstein_mixing
+
+/--
+info: @OptimizationDynamics.markovTrajectoryMeasure_marginal_succ : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  (K : ProbabilityTheory.Kernel S S) [inst_1 : ProbabilityTheory.IsMarkovKernel K] (μ : MeasureTheory.Measure S)
+  [MeasureTheory.IsProbabilityMeasure μ] (n : ℕ),
+  MeasureTheory.Measure.map (fun ω ↦ ω (n + 1)) (OptimizationDynamics.markovTrajectoryMeasure K μ) =
+    (MeasureTheory.Measure.map (fun ω ↦ ω n) (OptimizationDynamics.markovTrajectoryMeasure K μ)).bind ⇑K
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.markovTrajectoryMeasure_marginal_succ
+
+/--
+info: @OptimizationDynamics.markovTrajectoryMeasure_marginal_iterate : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  (K : ProbabilityTheory.Kernel S S) [inst_1 : ProbabilityTheory.IsMarkovKernel K]
+  (μ₀ : MeasureTheory.ProbabilityMeasure S) (n : ℕ),
+  MeasureTheory.Measure.map (fun ω ↦ ω n) (OptimizationDynamics.markovTrajectoryMeasure K ↑μ₀) =
+    ↑(K.probabilityPush^[n] μ₀)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.markovTrajectoryMeasure_marginal_iterate
+
+/--
+info: @OptimizationDynamics.markovMarginal : {S : Type u_1} →
+  [inst : MeasurableSpace S] →
+    (K : ProbabilityTheory.Kernel S S) →
+      [ProbabilityTheory.IsMarkovKernel K] → MeasureTheory.ProbabilityMeasure S → ℕ → MeasureTheory.ProbabilityMeasure S
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.markovMarginal
+
+/--
+info: @OptimizationDynamics.markovMarginal_eq_iterate : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  (K : ProbabilityTheory.Kernel S S) [inst_1 : ProbabilityTheory.IsMarkovKernel K]
+  (μ₀ : MeasureTheory.ProbabilityMeasure S) (n : ℕ),
+  OptimizationDynamics.markovMarginal K μ₀ n = K.probabilityPush^[n] μ₀
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.markovMarginal_eq_iterate
+
+/--
+info: @OptimizationDynamics.markovMarginal_stationary : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  (K : ProbabilityTheory.Kernel S S) [inst_1 : ProbabilityTheory.IsMarkovKernel K]
+  (μ₀ : MeasureTheory.ProbabilityMeasure S),
+  K.Invariant ↑μ₀ → ∀ (n : ℕ), OptimizationDynamics.markovMarginal K μ₀ n = μ₀
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.markovMarginal_stationary
+
+/--
+info: @OptimizationDynamics.ControlledMarkovProcess.stationary_trajectory_marginal_iterate : ∀ {S : Type u_1}
+  [inst : MeasurableSpace S] (μ₀ : MeasureTheory.ProbabilityMeasure S) {A : Type u_2} [inst_1 : MeasurableSpace A]
+  (P : OptimizationDynamics.ControlledMarkovProcess S A) (π : ProbabilityTheory.Kernel S A)
+  [inst_2 : ProbabilityTheory.IsMarkovKernel π] (n : ℕ),
+  MeasureTheory.Measure.map (fun ω ↦ ω n)
+      (P.trajectoryMeasure (OptimizationDynamics.ControlledMarkovProcess.stationaryHistoryPolicy π) ↑μ₀) =
+    ↑((P.policyTransition π).probabilityPush^[n] μ₀)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.ControlledMarkovProcess.stationary_trajectory_marginal_iterate
+
+/--
+info: @OptimizationDynamics.markovTrajectory_wasserstein_error_bound : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  [inst_1 : PseudoMetricSpace S] [SecondCountableTopology S] [OpensMeasurableSpace S] (K : ProbabilityTheory.Kernel S S)
+  [inst_4 : ProbabilityTheory.IsMarkovKernel K] (C : ProbabilityTheory.Kernel (S × S) (S × S))
+  [ProbabilityTheory.IsMarkovKernel C],
+  (∀ (p : S × S), ProbabilityTheory.IsCoupling (C p) (K p.1) (K p.2)) →
+    ∀ (q : NNReal),
+      (∀ (p : S × S), ∫⁻ (z : S × S), edist z.1 z.2 ∂C p ≤ ↑q * edist p.1 p.2) →
+        ∀ (μ π : MeasureTheory.ProbabilityMeasure S),
+          K.Invariant ↑π →
+            ∀ (n : ℕ),
+              ProbabilityTheory.wassersteinOneEDist ↑(OptimizationDynamics.markovMarginal K μ n) ↑π ≤
+                ↑q ^ n * ProbabilityTheory.wassersteinOneEDist ↑μ ↑π
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.markovTrajectory_wasserstein_error_bound
+
+/--
+info: @OptimizationDynamics.markovTrajectory_weak_convergence : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  [inst_1 : PseudoMetricSpace S] [SecondCountableTopology S] [inst_3 : OpensMeasurableSpace S]
+  (K : ProbabilityTheory.Kernel S S) [inst_4 : ProbabilityTheory.IsMarkovKernel K]
+  (C : ProbabilityTheory.Kernel (S × S) (S × S)) [ProbabilityTheory.IsMarkovKernel C],
+  (∀ (p : S × S), ProbabilityTheory.IsCoupling (C p) (K p.1) (K p.2)) →
+    ∀ q < 1,
+      (∀ (p : S × S), ∫⁻ (z : S × S), edist z.1 z.2 ∂C p ≤ ↑q * edist p.1 p.2) →
+        ∀ (μ π : MeasureTheory.ProbabilityMeasure S),
+          K.Invariant ↑π →
+            ProbabilityTheory.wassersteinOneEDist ↑μ ↑π ≠ ⊤ →
+              Filter.Tendsto (OptimizationDynamics.markovMarginal K μ) Filter.atTop (nhds π)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.markovTrajectory_weak_convergence
+
+/--
+info: @OptimizationDynamics.ControlledMarkovProcess.stationary_trajectory_weak_convergence : ∀ {S : Type u_1}
+  [inst : MeasurableSpace S] [inst_1 : PseudoMetricSpace S] [SecondCountableTopology S]
+  [inst_3 : OpensMeasurableSpace S] {A : Type u_2} [inst_4 : MeasurableSpace A]
+  (P : OptimizationDynamics.ControlledMarkovProcess S A) (π : ProbabilityTheory.Kernel S A)
+  [inst_5 : ProbabilityTheory.IsMarkovKernel π] (D : ProbabilityTheory.Kernel (S × S) (S × S))
+  [ProbabilityTheory.IsMarkovKernel D],
+  (∀ (p : S × S), ProbabilityTheory.IsCoupling (D p) ((P.policyTransition π) p.1) ((P.policyTransition π) p.2)) →
+    ∀ q < 1,
+      (∀ (p : S × S), ∫⁻ (z : S × S), edist z.1 z.2 ∂D p ≤ ↑q * edist p.1 p.2) →
+        ∀ (μ ρ : MeasureTheory.ProbabilityMeasure S),
+          (P.policyTransition π).Invariant ↑ρ →
+            ProbabilityTheory.wassersteinOneEDist ↑μ ↑ρ ≠ ⊤ →
+              Filter.Tendsto
+                (fun n ↦
+                  (P.trajectoryMeasure (OptimizationDynamics.ControlledMarkovProcess.stationaryHistoryPolicy π)
+                          ↑μ).toProbabilityMeasure.map
+                    fun ω ↦ ω n)
+                Filter.atTop (nhds ρ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.ControlledMarkovProcess.stationary_trajectory_weak_convergence
+
+/--
+info: @ProbabilityTheory.couplingGlue : {X : Type u_1} →
+  {Y : Type u_2} →
+    {Z : Type u_3} →
+      [inst : MeasurableSpace X] →
+        [inst_1 : MeasurableSpace Y] →
+          [inst_2 : MeasurableSpace Z] →
+            [StandardBorelSpace X] →
+              [StandardBorelSpace Z] →
+                [Nonempty X] →
+                  [Nonempty Z] →
+                    (π₁₂ : MeasureTheory.Measure (X × Y)) →
+                      [MeasureTheory.IsProbabilityMeasure π₁₂] →
+                        (π₂₃ : MeasureTheory.Measure (Y × Z)) →
+                          [MeasureTheory.IsProbabilityMeasure π₂₃] → MeasureTheory.Measure (X × Y × Z)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.couplingGlue
+
+/--
+info: @ProbabilityTheory.couplingGlue_marginals : ∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [inst : MeasurableSpace X]
+  [inst_1 : MeasurableSpace Y] [inst_2 : MeasurableSpace Z] [inst_3 : StandardBorelSpace X]
+  [inst_4 : StandardBorelSpace Z] [inst_5 : Nonempty X] [inst_6 : Nonempty Z] (π₁₂ : MeasureTheory.Measure (X × Y))
+  [inst_7 : MeasureTheory.IsProbabilityMeasure π₁₂] (π₂₃ : MeasureTheory.Measure (Y × Z))
+  [inst_8 : MeasureTheory.IsProbabilityMeasure π₂₃],
+  π₁₂.snd = π₂₃.fst →
+    MeasureTheory.Measure.map (fun p ↦ (p.1, p.2.1)) (ProbabilityTheory.couplingGlue π₁₂ π₂₃) = π₁₂ ∧
+      MeasureTheory.Measure.map Prod.snd (ProbabilityTheory.couplingGlue π₁₂ π₂₃) = π₂₃
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.couplingGlue_marginals
+
+/--
+info: @ProbabilityTheory.IsCoupling.glue : ∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [inst : MeasurableSpace X]
+  [inst_1 : MeasurableSpace Y] [inst_2 : MeasurableSpace Z] [inst_3 : StandardBorelSpace X]
+  [inst_4 : StandardBorelSpace Z] [inst_5 : Nonempty X] [inst_6 : Nonempty Z] {π₁₂ : MeasureTheory.Measure (X × Y)}
+  [inst_7 : MeasureTheory.IsProbabilityMeasure π₁₂] {π₂₃ : MeasureTheory.Measure (Y × Z)}
+  [inst_8 : MeasureTheory.IsProbabilityMeasure π₂₃] {μ : MeasureTheory.Measure X} {ν : MeasureTheory.Measure Y}
+  {ρ : MeasureTheory.Measure Z},
+  ProbabilityTheory.IsCoupling π₁₂ μ ν →
+    ProbabilityTheory.IsCoupling π₂₃ ν ρ →
+      ProbabilityTheory.IsCoupling
+        (MeasureTheory.Measure.map (fun p ↦ (p.1, p.2.2)) (ProbabilityTheory.couplingGlue π₁₂ π₂₃)) μ ρ
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.IsCoupling.glue
+
+/--
+info: @ProbabilityTheory.couplingGlue_transport_cost : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  [inst_1 : PseudoEMetricSpace S] [SecondCountableTopology S] [OpensMeasurableSpace S] [inst_4 : StandardBorelSpace S]
+  [inst_5 : Nonempty S] (π₁₂ π₂₃ : MeasureTheory.Measure (S × S)) [inst_6 : MeasureTheory.IsProbabilityMeasure π₁₂]
+  [inst_7 : MeasureTheory.IsProbabilityMeasure π₂₃],
+  π₁₂.snd = π₂₃.fst →
+    ∫⁻ (p : S × S),
+        edist p.1 p.2 ∂MeasureTheory.Measure.map (fun p ↦ (p.1, p.2.2)) (ProbabilityTheory.couplingGlue π₁₂ π₂₃) ≤
+      ∫⁻ (p : S × S), edist p.1 p.2 ∂π₁₂ + ∫⁻ (p : S × S), edist p.1 p.2 ∂π₂₃
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.couplingGlue_transport_cost
+
+/--
+info: @ProbabilityTheory.wassersteinOneEDist_triangle : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  [inst_1 : PseudoEMetricSpace S] [SecondCountableTopology S] [OpensMeasurableSpace S] [StandardBorelSpace S]
+  (μ ν ρ : MeasureTheory.ProbabilityMeasure S),
+  ProbabilityTheory.wassersteinOneEDist ↑μ ↑ρ ≤
+    ProbabilityTheory.wassersteinOneEDist ↑μ ↑ν + ProbabilityTheory.wassersteinOneEDist ↑ν ↑ρ
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.wassersteinOneEDist_triangle

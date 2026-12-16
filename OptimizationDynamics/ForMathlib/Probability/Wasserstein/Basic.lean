@@ -42,7 +42,8 @@ when no coupling of finite cost exists (in particular when `μ` and `ν` have di
 
 ## Implementation notes
 
-The triangle inequality (which needs the gluing lemma) is not proved here.
+The opt-in module `OptimizationDynamics.ForMathlib.Probability.Wasserstein.Gluing`
+constructs glued couplings and proves the triangle inequality by native disintegration.
 
 ## References
 

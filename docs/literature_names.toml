@@ -870,6 +870,12 @@
 "ProbabilityTheory.Kernel.markovChain_wasserstein_invariant_unique" = "Invariant-law uniqueness at finite Wasserstein distance"
 "ProbabilityTheory.Kernel.randomMap_invariant_wasserstein_mixing" = "Constructed invariant law and mixing of original contractive random updates"
 
+"ProbabilityTheory.couplingGlue_marginals" = "Gluing of original joint probabilities with a common middle marginal"
+"ProbabilityTheory.wassersteinOneEDist_triangle" = "Wasserstein-1 triangle inequality from native disintegration"
+"OptimizationDynamics.markovTrajectory_wasserstein_error_bound" = "Wasserstein error bound for actual sampled coordinate laws"
+"OptimizationDynamics.markovTrajectory_weak_convergence" = "Weak convergence of actual sampled Markov coordinate laws"
+"OptimizationDynamics.ControlledMarkovProcess.stationary_trajectory_weak_convergence" = "Weak convergence of actual stationary controlled coordinate laws"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

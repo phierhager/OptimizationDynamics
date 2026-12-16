@@ -58,7 +58,12 @@ attracts every point-started law. State-independent sampling tests the zero-rate
 case. At the boundary `q = 1`, the identity update preserves two laws at distance
 one, so neither mixing nor uniqueness follows.
 
-General measurable coupling selection, gluing and transport completeness,
+[Native disintegration now constructs glued couplings](SAMPLED_LAWS_AND_GLUING.md)
+and proves the existing Wasserstein-1 triangle inequality. The same guide
+connects the actual infinite-path coordinate laws, including controlled paths,
+to these probability-law iterations.
+
+General measurable coupling selection and transport completeness,
 noncontractive Wasserstein mixing, and raw invariant-law construction on
 nonproper complete state spaces remain further scope. The taxonomy adds the
 `markovChain` problem and `wassersteinOne` convergence mode while preserving all

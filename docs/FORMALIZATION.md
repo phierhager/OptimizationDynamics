@@ -176,6 +176,12 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 
 ## Stochastic approximation, online learning, and games
 
+- [Actual sampled laws and transport gluing](SAMPLED_LAWS_AND_GLUING.md) identify
+  every coordinate probability of the constructed Markov and stationary controlled
+  paths with the original kernel-law iterate, and transfer Wasserstein and weak
+  mixing estimates. Native disintegration constructs triples with prescribed
+  original pair marginals and proves the existing Wasserstein-1 triangle inequality.
+
 - [Couplings and Wasserstein mixing](COUPLING_MIXING.md) propagate existing
   couplings through original joint kernels and derive geometric contraction of
   actual marginal-law iterates. Original measurable random updates construct

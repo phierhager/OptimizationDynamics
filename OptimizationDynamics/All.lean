@@ -70,6 +70,7 @@ public import OptimizationDynamics.Convergence.Inertial.NesterovLimit
 public import OptimizationDynamics.Convergence.Langevin.Synchronous
 public import OptimizationDynamics.Convergence.MarkovChain.Ergodic
 public import OptimizationDynamics.Convergence.MarkovChain.Mixing
+public import OptimizationDynamics.Convergence.MarkovChain.TrajectoryMixing
 public import OptimizationDynamics.Convergence.MarkovChain.Wasserstein
 public import OptimizationDynamics.Convergence.Minty.Discrete
 public import OptimizationDynamics.Convergence.MirrorDescent.Expected
@@ -336,6 +337,7 @@ public import OptimizationDynamics.ForMathlib.Probability.Process.Filtration
 public import OptimizationDynamics.ForMathlib.Probability.Process.StoppingCondexp
 public import OptimizationDynamics.ForMathlib.Probability.Quantile.Basic
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Basic
+public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Gluing
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Real
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Two
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Weak
@@ -462,6 +464,7 @@ public import OptimizationDynamics.Probability.FosterLyapunov
 public import OptimizationDynamics.Probability.FreshSampling
 public import OptimizationDynamics.Probability.FreshSamplingProduct
 public import OptimizationDynamics.Probability.ImportanceWeighting
+public import OptimizationDynamics.Probability.MarkovMarginal
 public import OptimizationDynamics.Probability.MartingaleDifference
 public import OptimizationDynamics.Probability.MeanSquareContraction
 public import OptimizationDynamics.Probability.OracleNoise

@@ -1550,3 +1550,35 @@ zero/unit-rate boundary checks, and remaining gluing, selection and nonproper
 extensions. No stochastic calculus or external engine is ported; dependency pins
 are unchanged. The taxonomy gains general `markovChain` and `wassersteinOne`
 keys, with regressions preserving every prior key.
+
+
+## Actual sampled marginals and native disintegration gluing
+
+The native Ionescu–Tulcea finite-prefix consistency identity was audited before
+connecting the existing law iteration and path constructions. Mapping its last
+coordinate proves the original kernel's marginal recurrence without regular
+conditional distributions or a standard-Borel assumption. The
+[marginal module](../OptimizationDynamics/Probability/MarkovMarginal.lean)
+reuses this identity and the existing exact initial law. It connects the actual
+stationary controlled path through the already proved induced-kernel trajectory
+identity. The [mixing bridge](../OptimizationDynamics/Convergence/MarkovChain/TrajectoryMixing.lean)
+then transfers existing estimates to actual sampled coordinate probabilities.
+
+The existing transport foundation lacked gluing and the triangle inequality.
+Native `Measure.condKernel`, its Markov instance and `Measure.disintegrate`
+provide conditional kernels and the exact reconstruction of each original pair
+law. Native products of these kernels construct the outside coordinates given
+the shared middle state. Exact kernel-product marginals and measure composition
+prove both prescribed pair laws of the resulting triple. The outside spaces
+need to be standard Borel, while the middle space is an arbitrary measurable
+space. Original joint probabilities supply finite measures and the needed
+nonempty outside spaces.
+
+The [gluing module](../OptimizationDynamics/ForMathlib/Probability/Wasserstein/Gluing.lean)
+reuses `IsCoupling` and the original Wasserstein-1 cost. The pointwise extended
+metric triangle inequality bounds the cost of the constructed outside coupling;
+native `ENNReal.le_iInf₂_add_iInf₂` takes the two original infima. No transport
+metric, optimal-plan engine or stochastic calculus is recreated. Toolchain and
+dependency pins are unchanged. The [guide](SAMPLED_LAWS_AND_GLUING.md) records
+scope and regressions for actual Gaussian and controlled sampled coordinates,
+correlated original pair laws and exact point-mass transport costs.

@@ -967,6 +967,8 @@
 "ProbabilityTheory.Kernel.markovChain_wasserstein_invariant_unique" = "Invariant-law uniqueness at finite Wasserstein distance"
 "ProbabilityTheory.Kernel.randomMap_invariant_wasserstein_mixing" = "Constructed invariant law and mixing of original contractive random updates"
 
+"ProbabilityTheory.exists_measure_chain_coupling" = "Constructed countable joint probability preserving every original adjacent coupling and time marginal"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

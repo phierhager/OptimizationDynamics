@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 683 literature results, 2 original results, 377 folklore facts.
+Summary: 683 literature results, 2 original results, 378 folklore facts.
 
 ## Results from the literature
 
@@ -1068,6 +1068,7 @@ Summary: 683 literature results, 2 original results, 377 folklore facts.
 | `ProbabilityTheory.cdfDifference_le_of_wassersteinOneDist` | **The Wasserstein distance controls the Kolmogorov distance under a Lipschitz bound.** Let `μ` and `ν` be probability measures carried by `[a, b]` with `F a = G a` (no differing atoms at `a`) whose distribution functions differ by an `M`-Lipschitz function on `[a, b]` (for instance, both have densities bounded by `M` on `[a, b]`). Then `\|F v - G v\| ≤ 2 √(M W₁(μ, ν))` on `[a, b]`. |
 | `ProbabilityTheory.exists_gluingMeasure` | Finite couplings with a common marginal have a joint law retaining both adjacent pair marginals when the final space is standard Borel. Only this final space needs the Borel hypothesis. Zero measures and empty spaces are included; no joint law or conditional kernel is supplied. |
 | `ProbabilityTheory.exists_isCoupling_minimal_cost` | Every extended nonnegative lower-semicontinuous cost on two complete second-countable Borel metric spaces has an actual minimizing probability coupling. The hypotheses supply only the two marginals and the pointwise cost; they do not assume an optimizer, cost-integral semicontinuity or finite moments or costs. |
+| `ProbabilityTheory.exists_measure_chain_coupling` | All original adjacent probability couplings on a fixed standard Borel state space have a common countable joint law. Original one-coordinate marginals, all adjacent pair marginals and the joint probability are retained. The conditional kernels and trajectory law are constructed from the input measures. |
 | `ProbabilityTheory.exists_optimal_wassersteinOneCoupling` | The existing extended W1 coupling infimum is attained on complete second-countable Borel metric spaces, including infinite first moments and values. |
 | `ProbabilityTheory.exists_optimal_wassersteinTwoCoupling` | The existing quadratic coupling infimum is attained on complete second-countable Borel metric spaces, including infinite second moments and values. |
 | `ProbabilityTheory.exists_wasserstein_barycenter_of_compact` | Actual barycenter existence on compact metric states, with finite original objective and optimality over every original second-moment measure. Original input moments, the output probability, and its moment are all derived. |

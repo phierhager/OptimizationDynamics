@@ -80,3 +80,11 @@ criteria, strong Kantorovich duality and σ-finite/infinite gluing extensions ar
 here. These results also do not construct general JKO minima or identify PDE
 limits. The general metric and optimization entries remain Partial or Open in
 the [P2 dependency plan](P2_FORMALIZATION.md).
+
+## Countable adjacent couplings
+
+[Countable probability gluing](COUNTABLE_COUPLING_GLUING.md) constructs one
+native probability on ℕ→X retaining every original time law and adjacent pair
+coupling on a fixed standard Borel state space. Original conditional kernels
+and the trajectory law are derived. Its exact scope, nonstationary Gaussian
+regression and remaining limit-law gaps are recorded separately.

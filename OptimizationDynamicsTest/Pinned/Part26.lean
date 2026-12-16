@@ -196,3 +196,28 @@ info: @ProbabilityTheory.Kernel.randomMap_invariant_wasserstein_mixing : ∀ {S 
 -/
 #guard_msgs (whitespace := lax) in
 #check @ProbabilityTheory.Kernel.randomMap_invariant_wasserstein_mixing
+
+/--
+info: @ProbabilityTheory.exists_probability_chain_coupling : ∀ {X : Type u_1} [inst : MeasurableSpace X]
+  [StandardBorelSpace X] (μ : ℕ → MeasureTheory.ProbabilityMeasure X)
+  (π : ℕ → MeasureTheory.ProbabilityMeasure (X × X)),
+  (∀ (n : ℕ), ProbabilityTheory.IsCoupling ↑(π n) ↑(μ n) ↑(μ (n + 1))) →
+    ∃ Γ,
+      (∀ (n : ℕ), MeasureTheory.Measure.map (fun ω ↦ ω n) ↑Γ = ↑(μ n)) ∧
+        ∀ (n : ℕ), MeasureTheory.Measure.map (fun ω ↦ (ω n, ω (n + 1))) ↑Γ = ↑(π n)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.exists_probability_chain_coupling
+
+/--
+info: @ProbabilityTheory.exists_measure_chain_coupling : ∀ {X : Type u_1} [inst : MeasurableSpace X] [StandardBorelSpace X]
+  (μ : ℕ → MeasureTheory.Measure X) (π : ℕ → MeasureTheory.Measure (X × X))
+  [∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (μ n)],
+  (∀ (n : ℕ), ProbabilityTheory.IsCoupling (π n) (μ n) (μ (n + 1))) →
+    ∃ Γ,
+      MeasureTheory.IsProbabilityMeasure Γ ∧
+        (∀ (n : ℕ), MeasureTheory.Measure.map (fun ω ↦ ω n) Γ = μ n) ∧
+          ∀ (n : ℕ), MeasureTheory.Measure.map (fun ω ↦ (ω n, ω (n + 1))) Γ = π n
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.exists_measure_chain_coupling

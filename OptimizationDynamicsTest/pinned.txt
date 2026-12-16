@@ -1195,3 +1195,7 @@ ProbabilityTheory.Kernel.markovChain_wasserstein_pair_convergence
 ProbabilityTheory.Kernel.markovChain_wasserstein_weak_convergence
 ProbabilityTheory.Kernel.markovChain_wasserstein_invariant_unique
 ProbabilityTheory.Kernel.randomMap_invariant_wasserstein_mixing
+
+# Actual countable gluing of all original adjacent probability couplings
+ProbabilityTheory.exists_probability_chain_coupling
+ProbabilityTheory.exists_measure_chain_coupling

@@ -351,6 +351,7 @@ public import OptimizationDynamics.ForMathlib.Probability.Quantile.Basic
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Barycenter
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Basic
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Compact
+public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.CountableGluing
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Geodesic
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Gluing
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.One

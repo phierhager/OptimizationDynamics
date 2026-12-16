@@ -898,6 +898,10 @@
 "OptimizationDynamics.FiniteProbability.markovChain_power_total_variation_convergence" = "Total-variation convergence from positive transition-power minorization"
 "OptimizationDynamics.FiniteProbability.markovChain_primitive_mixing" = "Constructed unique invariant law and uniform mixing of original primitive chains"
 "OptimizationDynamics.FiniteProbability.markovChain_irreducible_holding_mixing" = "Constructed geometric mixing from original irreducibility and positive holding"
+"OptimizationDynamics.FiniteProbability.exists_invariant_and_unique_poisson_solution_of_primitive" = "Constructed original centered Poisson solutions from native finite primitivity"
+"OptimizationDynamics.FiniteProbability.exists_invariant_and_unique_poisson_solution_of_irreducible" = "Constructed original centered Poisson solutions for every finite irreducible chain"
+"OptimizationDynamics.FiniteProbability.markovChain_primitive_sampled_strong_law" = "Actual sampled empirical limits from original native finite primitivity"
+"OptimizationDynamics.FiniteProbability.markovChain_irreducible_sampled_strong_law" = "Actual sampled ergodic averages for every original finite irreducible chain"
 
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }

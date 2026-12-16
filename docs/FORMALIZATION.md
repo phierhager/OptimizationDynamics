@@ -176,6 +176,11 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 
 ## Stochastic approximation, online learning, and games
 
+- [Irreducible finite Poisson solutions and sampled averages](FINITE_IRREDUCIBLE_POISSON.md)
+  constructs unique original invariant laws and centered Poisson solutions from
+  native finite irreducibility, including periodic chains, then proves actual
+  sampled empirical limits from every initial probability.
+
 - [Native finite irreducibility and powered mixing](FINITE_PRIMITIVE_MIXING.md)
   identifies original matrix powers with actual kernel powers and connects native
   graph and counting-measure irreducibility. Original primitive or graph-and-holding

@@ -1751,3 +1751,33 @@ prove absence of any one-step common component for a lazy three-cycle while
 obtaining a two-step rate, identify its constructed uniform invariant law,
 and retain a periodic irreducible toggle. General period/gcd calculus and
 general-state mixing are not claimed. The toolchain and dependencies are unchanged.
+
+## Finite transition-power Poisson construction and periodic sampled limits
+
+The [powered Poisson module](../OptimizationDynamics/Probability/FinitePoissonPower.lean)
+reuses the existing finite Green-series solver for an original transition power.
+Native `Matrix.mulVec_mulVec`, `Matrix.one_mulVec`, function iterate identities
+and `Finset.sum_range_sub'` identify original observable powers and telescope a
+finite original orbit of the powered bias. Original probability expectations
+give supremum-norm nonexpansion and the block-length-scaled bias bound. The
+existing one-step centered uniqueness theorem is applied to the powered
+harmonic difference. No second infinite-series engine is introduced.
+
+The [holding module](../OptimizationDynamics/Probability/FiniteLazy.lean) uses
+native matrix addition, scalar multiplication, vector action and quiver
+`Prefunctor.mapPath`. The native path API was read before the bridge was added;
+the local induction proves only preservation of length by that existing map.
+The earlier native positive-holding primitive criterion supplies a common
+positive power. Exact invariant-law equivalence and residual rescaling recover
+the original chain, including periodic chains. The
+[irreducible Poisson construction](FINITE_IRREDUCIBLE_POISSON.md) constructs
+solutions from original graph data and proves their original centered uniqueness.
+
+The [sampled extension](../OptimizationDynamics/Convergence/MarkovChain/Irreducible.lean)
+reuses the original finite-kernel integral bridge and existing actual-path
+Poisson martingale strong law. A native-matrix instance forwards the existing
+finite `IsMarkovKernel` instance without depending on semireducible `Matrix`
+unfolding during typeclass search. The periodic three-cycle regression computes
+the constructed original bias, proves the original Green series is not summable,
+and establishes the actual sampled mean without a supplied bias. The original
+toolchain, external dependencies and all earlier pinned contracts are retained.

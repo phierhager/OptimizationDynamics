@@ -72,6 +72,7 @@ public import OptimizationDynamics.Convergence.MarkovChain.Bernstein
 public import OptimizationDynamics.Convergence.MarkovChain.Concentration
 public import OptimizationDynamics.Convergence.MarkovChain.Ergodic
 public import OptimizationDynamics.Convergence.MarkovChain.Freedman
+public import OptimizationDynamics.Convergence.MarkovChain.Irreducible
 public import OptimizationDynamics.Convergence.MarkovChain.Mixing
 public import OptimizationDynamics.Convergence.MarkovChain.Primitive
 public import OptimizationDynamics.Convergence.MarkovChain.SelfNormalized
@@ -467,11 +468,14 @@ public import OptimizationDynamics.Probability.FiniteControlledProcess
 public import OptimizationDynamics.Probability.FiniteHistory
 public import OptimizationDynamics.Probability.FiniteInvariant
 public import OptimizationDynamics.Probability.FiniteIrreducible
+public import OptimizationDynamics.Probability.FiniteIrreduciblePoisson
 public import OptimizationDynamics.Probability.FiniteKernel
 public import OptimizationDynamics.Probability.FiniteKernelInvariant
 public import OptimizationDynamics.Probability.FiniteKernelMatrix
+public import OptimizationDynamics.Probability.FiniteLazy
 public import OptimizationDynamics.Probability.FiniteMarkovKernel
 public import OptimizationDynamics.Probability.FinitePoisson
+public import OptimizationDynamics.Probability.FinitePoissonPower
 public import OptimizationDynamics.Probability.FinitePrimitive
 public import OptimizationDynamics.Probability.FosterLyapunov
 public import OptimizationDynamics.Probability.FreshSampling

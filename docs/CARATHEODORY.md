@@ -2,6 +2,7 @@
 
 ```lean
 import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory.WellPosed
+import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory.Global
 import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory.Peano
 ```
 
@@ -60,6 +61,46 @@ constructs backward affine adjoint solutions, proves homogeneous uniqueness
 from vanishing at any time in the interval, and proves the endpoint adjoint
 duality identity. These results supply ODE foundations for continuous control;
 they do not yet prove the Pontryagin maximum principle.
+
+## Arbitrary initial times and global evolution
+
+`hf.exists_solution_at hs x₀` constructs a finite-interval Lipschitz solution
+with value `x₀` at any `s ∈ [a,b]`. `hf.solutionAt hs x₀` selects from this
+public proved existence. Backward uniqueness first recovers the left endpoint;
+forward uniqueness then proves agreement on the full interval. The interface
+does not prescribe values of an interval solution outside its domain.
+
+`ODE.IsLocallyCaratheodoryLipschitz f k` instead gives data on the whole time
+line: `k` is locally integrable and almost everywhere nonnegative, every
+fixed-state section is almost everywhere strongly measurable, the origin
+values are locally integrable, and the same almost everywhere spatial
+Lipschitz inequality holds simultaneously for all states. Neither `k` nor
+the origin values need be bounded or globally integrable.
+
+`hf.existsUnique_global_solution s x₀` proves ordinary unique existence on
+`ℝ → E`: the curve starts at `x₀`, is absolutely continuous on every compact
+interval, and solves the original equation almost everywhere on each interval.
+The proof restricts actual finite-interval solutions and proves their agreement.
+`hf.evolution s x₀` chooses from this public proved unique existence theorem.
+Its whole-line a.e. derivative theorem, continuity, and arbitrary-orientation
+integral equation are derived properties of that constructed trajectory.
+
+Restarting at any time gives the same path. Evolution in reverse recovers the
+initial state. The spatial estimate is
+
+`‖hf.evolution s x t - hf.evolution s y t‖ ≤ ‖x-y‖ * exp(∫ min s t..max s t, k)`.
+
+The actual evolution is jointly continuous in initial time, final time and
+initial state, despite merely measurable time dependence of the field.
+`hf.evolutionHomeomorph s t` is a standard homeomorphism with reverse evolution
+as inverse. Factories supply the original field data for arbitrary locally
+integrable forcing and affine fields with locally integrable operator coefficients.
+
+The [global regressions](../OptimizationDynamicsTest/CaratheodoryGlobal.lean)
+identify actual selected paths across an indicator forcing's discontinuity,
+including backward motion and agreement with an interior-initial-time interval
+solution. They prove the exact whole-line evolution and inverse for `x' = t*x`,
+and prove that this field admits no uniform-in-time spatial Lipschitz constant.
 
 The [source audit](UPSTREAM_COMPATIBILITY.md) records the exact Apache-2.0 source
 revision. The adaptation uses the pinned mathlib and introduces no dependency

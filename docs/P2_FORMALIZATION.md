@@ -179,6 +179,15 @@ The upstream recurrence coverage row is incorporated without changing P2 labels.
 Recurrence alone supplies neither distribution-dependent dynamics nor sampling
 or equilibrium approximation rates. The integrated branch runs the complete gates.
 
+Upstream `ac4fddde8fd5fa396f18688fe53b0601009e7ce4` constructs whole-line
+Carathéodory evolution from locally integrable coefficients, including arbitrary
+initial times, exact restart/inverse laws, all-parameter joint continuity and
+actual evolution homeomorphisms. Its 14 new pins and exact proof/regression
+sources are retained. The source branch remains untouched. These are evolution
+foundations; distribution-dependent dynamics, controlled stochastic systems and
+general evolution PDE control remain separate P2 objectives. The complete gates
+are rerun before the integration commit.
+
 ## Existing P2 foundations, without inflated coverage
 
 - Finite discounted MFGs already construct occupancies, consistent equilibria,

@@ -201,3 +201,136 @@ info: @ProbabilityTheory.WassersteinOneProbability.instMetricSpace : {X : Type u
 -/
 #guard_msgs (whitespace := lax) in
 #check @ProbabilityTheory.WassersteinOneProbability.instMetricSpace
+
+/--
+info: @ODE.IsCaratheodoryLipschitzOn.mono_Icc : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] {f : ℝ → E → E} {k : ℝ → ℝ}
+  {a b c d : ℝ},
+  ODE.IsCaratheodoryLipschitzOn f a b k → c ≤ d → Set.Icc c d ⊆ Set.Icc a b → ODE.IsCaratheodoryLipschitzOn f c d k
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsCaratheodoryLipschitzOn.mono_Icc
+
+/--
+info: @ODE.IsCaratheodoryLipschitzOn.eqOn_of_ae_hasDerivAt_of_eq : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  {f : ℝ → E → E} {k : ℝ → ℝ} {a b s : ℝ} [inst_1 : NormedSpace ℝ E] [CompleteSpace E],
+  ODE.IsCaratheodoryLipschitzOn f a b k →
+    s ∈ Set.Icc a b →
+      ∀ {x y : ℝ → E},
+        AbsolutelyContinuousOnInterval x a b →
+          AbsolutelyContinuousOnInterval y a b →
+            (∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b), HasDerivAt x (f t (x t)) t) →
+              (∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b), HasDerivAt y (f t (y t)) t) →
+                x s = y s → Set.EqOn x y (Set.Icc a b)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsCaratheodoryLipschitzOn.eqOn_of_ae_hasDerivAt_of_eq
+
+/--
+info: @ODE.IsCaratheodoryLipschitzOn.exists_solution_at : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] {f : ℝ → E → E}
+  {k : ℝ → ℝ} {a b s : ℝ} [inst_1 : NormedSpace ℝ E] [CompleteSpace E],
+  ODE.IsCaratheodoryLipschitzOn f a b k →
+    s ∈ Set.Icc a b →
+      ∀ (x₀ : E),
+        ∃ x,
+          AbsolutelyContinuousOnInterval x a b ∧
+            x s = x₀ ∧ ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b), HasDerivAt x (f t (x t)) t
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsCaratheodoryLipschitzOn.exists_solution_at
+
+/--
+info: @ODE.IsLocallyCaratheodoryLipschitz.on_Icc : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] {f : ℝ → E → E} {k : ℝ → ℝ}
+  {a b : ℝ}, ODE.IsLocallyCaratheodoryLipschitz f k → a ≤ b → ODE.IsCaratheodoryLipschitzOn f a b k
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsLocallyCaratheodoryLipschitz.on_Icc
+
+/--
+info: @ODE.IsLocallyCaratheodoryLipschitz.existsUnique_global_solution : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  {f : ℝ → E → E} {k : ℝ → ℝ} [inst_1 : NormedSpace ℝ E] [CompleteSpace E],
+  ODE.IsLocallyCaratheodoryLipschitz f k →
+    ∀ (s : ℝ) (x₀ : E),
+      ∃! x,
+        x s = x₀ ∧
+          (∀ (a b : ℝ), AbsolutelyContinuousOnInterval x a b) ∧
+            ∀ (a b : ℝ), ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b), HasDerivAt x (f t (x t)) t
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsLocallyCaratheodoryLipschitz.existsUnique_global_solution
+
+/--
+info: @ODE.IsLocallyCaratheodoryLipschitz.ae_hasDerivAt_evolution_global : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  {f : ℝ → E → E} {k : ℝ → ℝ} [inst_1 : NormedSpace ℝ E] [inst_2 : CompleteSpace E]
+  (hf : ODE.IsLocallyCaratheodoryLipschitz f k) (s : ℝ) (x₀ : E),
+  ∀ᵐ (t : ℝ), HasDerivAt (hf.evolution s x₀) (f t (hf.evolution s x₀ t)) t
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsLocallyCaratheodoryLipschitz.ae_hasDerivAt_evolution_global
+
+/--
+info: @ODE.IsLocallyCaratheodoryLipschitz.evolution_cocycle : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] {f : ℝ → E → E}
+  {k : ℝ → ℝ} [inst_1 : NormedSpace ℝ E] [inst_2 : CompleteSpace E] (hf : ODE.IsLocallyCaratheodoryLipschitz f k)
+  (s r t : ℝ) (x₀ : E), hf.evolution r (hf.evolution s x₀ r) t = hf.evolution s x₀ t
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsLocallyCaratheodoryLipschitz.evolution_cocycle
+
+/--
+info: @ODE.IsLocallyCaratheodoryLipschitz.evolution_inverse : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] {f : ℝ → E → E}
+  {k : ℝ → ℝ} [inst_1 : NormedSpace ℝ E] [inst_2 : CompleteSpace E] (hf : ODE.IsLocallyCaratheodoryLipschitz f k)
+  (s t : ℝ) (x₀ : E), hf.evolution t (hf.evolution s x₀ t) s = x₀
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsLocallyCaratheodoryLipschitz.evolution_inverse
+
+/--
+info: @ODE.IsLocallyCaratheodoryLipschitz.evolution_eq_add_intervalIntegral : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  {f : ℝ → E → E} {k : ℝ → ℝ} [inst_1 : NormedSpace ℝ E] [inst_2 : CompleteSpace E]
+  (hf : ODE.IsLocallyCaratheodoryLipschitz f k) (s t : ℝ) (x₀ : E),
+  hf.evolution s x₀ t = x₀ + ∫ (r : ℝ) in s..t, f r (hf.evolution s x₀ r)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsLocallyCaratheodoryLipschitz.evolution_eq_add_intervalIntegral
+
+/--
+info: @ODE.IsLocallyCaratheodoryLipschitz.evolution_norm_sub_le : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  {f : ℝ → E → E} {k : ℝ → ℝ} [inst_1 : NormedSpace ℝ E] [inst_2 : CompleteSpace E]
+  (hf : ODE.IsLocallyCaratheodoryLipschitz f k) (s t : ℝ) (x y : E),
+  ‖hf.evolution s x t - hf.evolution s y t‖ ≤ ‖x - y‖ * Real.exp (∫ (r : ℝ) in min s t..max s t, k r)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsLocallyCaratheodoryLipschitz.evolution_norm_sub_le
+
+/--
+info: @ODE.IsLocallyCaratheodoryLipschitz.lipschitzWith_evolution : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  {f : ℝ → E → E} {k : ℝ → ℝ} [inst_1 : NormedSpace ℝ E] [inst_2 : CompleteSpace E]
+  (hf : ODE.IsLocallyCaratheodoryLipschitz f k) (s t : ℝ),
+  LipschitzWith ⟨Real.exp (∫ (r : ℝ) in min s t..max s t, k r), ⋯⟩ fun x ↦ hf.evolution s x t
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsLocallyCaratheodoryLipschitz.lipschitzWith_evolution
+
+/--
+info: @ODE.IsLocallyCaratheodoryLipschitz.continuous_evolution_all : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  {f : ℝ → E → E} {k : ℝ → ℝ} [inst_1 : NormedSpace ℝ E] [inst_2 : CompleteSpace E]
+  (hf : ODE.IsLocallyCaratheodoryLipschitz f k), Continuous fun p ↦ hf.evolution p.1 p.2.2 p.2.1
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsLocallyCaratheodoryLipschitz.continuous_evolution_all
+
+/--
+info: @ODE.isLocallyCaratheodoryLipschitz_forcing : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] {g : ℝ → E},
+  MeasureTheory.LocallyIntegrable g MeasureTheory.volume → ODE.IsLocallyCaratheodoryLipschitz (fun t x ↦ g t) fun x ↦ 0
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.isLocallyCaratheodoryLipschitz_forcing
+
+/--
+info: @ODE.isLocallyCaratheodoryLipschitz_affine : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {A : ℝ → E →L[ℝ] E} {g : ℝ → E},
+  MeasureTheory.LocallyIntegrable A MeasureTheory.volume →
+    MeasureTheory.LocallyIntegrable g MeasureTheory.volume →
+      ODE.IsLocallyCaratheodoryLipschitz (fun t x ↦ (A t) x + g t) fun t ↦ ‖A t‖
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.isLocallyCaratheodoryLipschitz_affine

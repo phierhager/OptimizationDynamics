@@ -2,6 +2,12 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"ODE.IsCaratheodoryLipschitzOn.exists_solution_at" = "Constructed Banach-space Carathéodory solution from any initial time in a finite interval"
+"ODE.IsLocallyCaratheodoryLipschitz.existsUnique_global_solution" = "Unique constructed whole-line locally absolutely continuous nonlinear solution from locally integrable field data"
+"ODE.IsLocallyCaratheodoryLipschitz.evolution_cocycle" = "Restart cocycle for constructed whole-line nonlinear Carathéodory evolution"
+"ODE.IsLocallyCaratheodoryLipschitz.evolution_eq_add_intervalIntegral" = "Actual global Carathéodory trajectory integral equation in either time direction"
+"ODE.IsLocallyCaratheodoryLipschitz.evolution_norm_sub_le" = "Two-sided integrated-coefficient spatial Grönwall bound for actual global nonlinear evolution"
+"ODE.IsLocallyCaratheodoryLipschitz.continuous_evolution_all" = "Joint continuity in initial time, final time and state of constructed measurable-time Carathéodory evolution"
 "Flow.poincare_recurrence" = "Almost-everywhere simultaneous neighborhood recurrence at unbounded real times from one finite invariant time map"
 "Flow.poincare_set_recurrence" = "Almost-everywhere real-time set recurrence from finite invariant-measure data without topology countability"
 "Flow.poincare_recurrence_nnreal" = "Almost-everywhere neighborhood recurrence at unbounded times for standard nonnegative-time semiflows"

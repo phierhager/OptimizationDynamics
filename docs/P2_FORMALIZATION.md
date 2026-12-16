@@ -207,6 +207,17 @@ foundations; distribution-dependent dynamics, controlled stochastic systems and
 general evolution PDE control remain separate P2 objectives. The complete gates
 are rerun before the integration commit.
 
+Upstream `91332abe7bb2efcb6c18d66f7de320d62372c079` derives scalar barrier
+preservation, forward invariance of actual Hilbert-space evolution in arbitrary
+centered closed balls, quadratic dissipativity envelopes, and constructed driven
+trajectories with explicit additive input gains. Its nine pins and exact source
+and regression files are retained. The field assumptions, forward time and
+positive-damping restrictions remain explicit in the
+[invariance and input guide](INVARIANCE_AND_INPUTS.md). The two upstream coverage
+updates do not change P2 labels. No distribution-dependent dynamics or general
+PDE control conclusion is inferred. The first agent's branch remains untouched,
+and the complete gates are rerun before the integration commit.
+
 ## Existing P2 foundations, without inflated coverage
 
 - Finite discounted MFGs already construct occupancies, consistent equilibria,

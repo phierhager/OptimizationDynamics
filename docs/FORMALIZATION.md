@@ -80,6 +80,9 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 
 ## Optimization, splitting, and flows
 
+- [Forward invariance and inputs](INVARIANCE_AND_INPUTS.md) derive closed-ball
+  invariance, quantitative dissipativity and additive input-to-state bounds for
+  actual constructed measurable-time ODE trajectories in Hilbert spaces.
 - [Poincaré recurrence](RECURRENCE.md) reuses the pinned measurable and topological
   theorems and lifts finite invariant-measure data to standard real-time flows
   and nonnegative-time semiflows. Nonzero measures construct recurrent points.

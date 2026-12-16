@@ -700,3 +700,81 @@ info: @OptimizationDynamics.twoBlockCoordinate_stationary_trajectory_exists : �
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.twoBlockCoordinate_stationary_trajectory_exists
+
+/--
+info: @ConvexOn.fderiv_eq_of_eq_midpoint : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {F : E → ℝ},
+  ConvexOn ℝ Set.univ F →
+    ∀ {a b : E},
+      DifferentiableAt ℝ F a →
+        DifferentiableAt ℝ F b →
+          DifferentiableAt ℝ F ((1 / 2) • (a + b)) →
+            F a = F b → F ((1 / 2) • (a + b)) = F a → fderiv ℝ F a = fderiv ℝ F b
+-/
+#guard_msgs (whitespace := lax) in
+#check @ConvexOn.fderiv_eq_of_eq_midpoint
+
+/--
+info: @OptimizationDynamics.cyclicBlockCoordinate_cluster_minimizer_of_convex : ∀ {m : ℕ} {E : Fin (m + 1) → Type u_1}
+  [inst : (i : Fin (m + 1)) → NormedAddCommGroup (E i)] [inst_1 : (i : Fin (m + 1)) → NormedSpace ℝ (E i)]
+  {X : (i : Fin (m + 1)) → Set (E i)},
+  (∀ (i : Fin (m + 1)), Convex ℝ (X i)) →
+    ∀ {F : ((i : Fin (m + 1)) → E i) → ℝ},
+      ConvexOn ℝ Set.univ F →
+        Differentiable ℝ F →
+          ∀ {x : ℕ → (i : Fin (m + 1)) → E i},
+            OptimizationDynamics.IsCyclicBlockCoordinateSequence X (fun z ↦ ↑(F z)) x →
+              IsCompact {z | z ∈ Set.univ.pi X ∧ F z ≤ F (x 0)} →
+                ∀ {p : (i : Fin (m + 1)) → E i},
+                  p ∈ OptimizationDynamics.trajectoryLimitSet Filter.atTop x →
+                    p ∈ Set.univ.pi X ∧ IsMinOn F (Set.univ.pi X) p
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.cyclicBlockCoordinate_cluster_minimizer_of_convex
+
+/--
+info: @OptimizationDynamics.cyclicBlockCoordinate_minimizing_trajectory_exists : ∀ {m : ℕ} {E : Fin (m + 1) → Type u_1}
+  [inst : (i : Fin (m + 1)) → NormedAddCommGroup (E i)] [inst_1 : (i : Fin (m + 1)) → NormedSpace ℝ (E i)]
+  {X : (i : Fin (m + 1)) → Set (E i)},
+  (∀ (i : Fin (m + 1)), Convex ℝ (X i)) →
+    ∀ {F : ((i : Fin (m + 1)) → E i) → ℝ},
+      ConvexOn ℝ Set.univ F →
+        Differentiable ℝ F →
+          ∀ p₀ ∈ Set.univ.pi X,
+            IsCompact {z | z ∈ Set.univ.pi X ∧ F z ≤ F p₀} →
+              ∃ x,
+                x 0 = p₀ ∧
+                  OptimizationDynamics.IsCyclicBlockCoordinateSequence X (fun z ↦ ↑(F z)) x ∧
+                    (∀ (n : ℕ), x n ∈ {z | z ∈ Set.univ.pi X ∧ F z ≤ F p₀}) ∧
+                      (OptimizationDynamics.trajectoryLimitSet Filter.atTop x).Nonempty ∧
+                        IsCompact (OptimizationDynamics.trajectoryLimitSet Filter.atTop x) ∧
+                          ∀ p ∈ OptimizationDynamics.trajectoryLimitSet Filter.atTop x,
+                            p ∈ {z | z ∈ Set.univ.pi X ∧ F z ≤ F p₀} ∧
+                              IsMinOn F (Set.univ.pi X) p ∧ Filter.Tendsto (fun n ↦ F (x n)) Filter.atTop (nhds (F p))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.cyclicBlockCoordinate_minimizing_trajectory_exists
+
+/--
+info: @OptimizationDynamics.cyclicBlockCoordinate_trajectory_tendsto_of_unique_minimizer : ∀ {m : ℕ}
+  {E : Fin (m + 1) → Type u_1} [inst : (i : Fin (m + 1)) → NormedAddCommGroup (E i)]
+  [inst_1 : (i : Fin (m + 1)) → NormedSpace ℝ (E i)] {X : (i : Fin (m + 1)) → Set (E i)},
+  (∀ (i : Fin (m + 1)), Convex ℝ (X i)) →
+    ∀ {F : ((i : Fin (m + 1)) → E i) → ℝ},
+      ConvexOn ℝ Set.univ F →
+        Differentiable ℝ F →
+          ∀ p₀ ∈ Set.univ.pi X,
+            IsCompact {z | z ∈ Set.univ.pi X ∧ F z ≤ F p₀} →
+              (∀ p ∈ {z | z ∈ Set.univ.pi X ∧ F z ≤ F p₀},
+                  ∀ q ∈ {z | z ∈ Set.univ.pi X ∧ F z ≤ F p₀},
+                    IsMinOn F (Set.univ.pi X) p → IsMinOn F (Set.univ.pi X) q → p = q) →
+                ∃ x,
+                  x 0 = p₀ ∧
+                    OptimizationDynamics.IsCyclicBlockCoordinateSequence X (fun z ↦ ↑(F z)) x ∧
+                      ∃ p ∈ {z | z ∈ Set.univ.pi X ∧ F z ≤ F p₀},
+                        IsMinOn F (Set.univ.pi X) p ∧
+                          Filter.Tendsto x Filter.atTop (nhds p) ∧
+                            Filter.Tendsto (fun n ↦ F (x n)) Filter.atTop (nhds (F p))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.cyclicBlockCoordinate_trajectory_tendsto_of_unique_minimizer

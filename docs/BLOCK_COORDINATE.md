@@ -5,6 +5,7 @@ import OptimizationDynamics.Convergence.BlockCoordinate.Basic
 import OptimizationDynamics.Convergence.BlockCoordinate.Cluster
 import OptimizationDynamics.Convergence.BlockCoordinate.CyclicBasic
 import OptimizationDynamics.Convergence.BlockCoordinate.CyclicCluster
+import OptimizationDynamics.Convergence.BlockCoordinate.CyclicConvex
 ```
 
 The [update predicate](../OptimizationDynamics/Dynamics/BlockCoordinate.lean) uses the
@@ -92,6 +93,29 @@ compact initial feasible sublevel and slice uniqueness there. For two blocks no 
 is required. At-most-one limiting stationary point in that sublevel constructs full
 trajectory convergence and the stationary limit; a limit or stationary point is not an input.
 
+## Convex cycles without slice uniqueness
+
+For a **globally convex differentiable real objective** and convex coordinate constraints,
+one compact initial feasible sublevel constructs an actual cyclic trajectory and a nonempty
+compact global-minimum cluster set. The coordinate constraints need not be globally compact,
+bounded, or closed. No slice uniqueness, finite-dimensionality, ambient completeness, or
+continuous differentiability is required. All objective values converge to the constructed
+optimal value. Uniqueness of a global minimum in the initial feasible sublevel also
+constructs convergence of the whole trajectory and its limiting minimizer.
+
+The proof extracts all finite intermediate states together from the compact initial
+sublevel. Their limiting costs agree. Adjacent limits differ only in one coordinate, and
+their feasible midpoint has the same value. Globally convex flat-segment derivative
+invariance propagates the full derivative back to the original cluster point. Existing
+coordinate first-order conditions then sum to a global variational inequality, which
+proves global minimality. No derivatives are passed through limits.
+
+The [flat-segment lemma](../OptimizationDynamics/ForMathlib/Analysis/Convex/FlatDerivative.lean)
+uses the existing supporting-hyperplane inequality: subtracting the active hyperplane
+makes both endpoints global minima, so ordinary Fermat calculus identifies their derivatives.
+The cycle proof uses mathlib's actual `hasFDerivAt_update` for each slice. It introduces
+no second cycle predicate, derivative object, or first-order condition.
+
 ## Scope and regressions
 
 The [regressions](../OptimizationDynamicsTest/BlockCoordinate.lean) use the coupled
@@ -111,8 +135,15 @@ A smooth three-block tie cycle has compact containment and exact minima at every
 yet one cluster point fails a coordinate minimum condition. Uniqueness cannot simply be
 removed from the general finite-cycle theorem.
 
-Unrestricted convex-cycle convergence without slice uniqueness, nonseparable nonsmooth
-extensions, and coordinate-specific rates remain outstanding in the research ledger.
+The [convex regressions](../OptimizationDynamicsTest/CyclicConvex.lean) construct a path
+for a coupled four-coordinate quadratic with a completely flat first coordinate. Its
+distinct first-slice minima rule out a slice-uniqueness input, while every cluster point
+is globally optimal and the objective converges to zero. A one-block quadratic on the
+whole unbounded real line constructs its path and unique-minimum limit from a compact
+initial sublevel. This also tests the one-block case.
+
+Coordinate-gradient variants, nonseparable nonsmooth extensions, and coordinate-specific
+rates remain outstanding in the research ledger.
 [Proximal alternating minimization](PROXIMAL_ALTERNATING.md)
 has its separate constructed descent and KL convergence results.
 
@@ -125,3 +156,7 @@ The finite-cycle nonsmooth proofs adapt the fully read Apache-2.0 PaperLib
 `Optimization/BlockCoordinateDescent/Convergence.lean` at that same revision. Local
 adaptations construct the paths, remove finite-dimensionality, and strengthen limiting
 stationarity to regular stationarity under pointwise differentiability.
+
+The convex cycle proofs adapt the fully read Apache-2.0 PaperLib
+`Optimization/FirstOrder/BlockCoordinateDescent.lean` at the same revision, with a rewritten
+flat-segment proof, one joint extraction, and compactness of the initial feasible sublevel.

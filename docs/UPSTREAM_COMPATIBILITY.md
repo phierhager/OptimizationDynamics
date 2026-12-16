@@ -738,3 +738,43 @@ point failing coordinate optimality. The latter adapts the multi-block source's 
 witness. Convex cycles without slice uniqueness, nonseparable nonsmooth extensions, and
 coordinate-specific rates remain explicit outstanding scope in entry 6.08. Toolchain and
 dependency pins remain unchanged.
+
+## Convex cyclic global-minimum clusters without slice uniqueness
+
+The [convex coordinate-descent source](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Optimization/FirstOrder/BlockCoordinateDescent.lean)
+was read in full (500 original lines; blob
+`9f9f50faebd680abd8ed2acd6ebcd6b8d70826ce`). It imports only mathlib and proves flat-segment
+derivative invariance and global optimality of cyclic cluster points for globally convex
+differentiable real objectives on compact convex product constraints. The actual theorem
+does not require finite-dimensionality despite the narrower module introduction. It does
+not assume continuous differentiability or slice uniqueness.
+
+The local adaptation first reuses the existing `ConvexOn.fderiv_apply_sub_le` and
+`IsMinOn.fderiv_apply_sub_nonneg` in `ForMathlib/Analysis/Convex/FDeriv.lean`. Its rewritten
+flat-segment proof subtracts the supporting hyperplane and uses ordinary Fermat at the
+endpoints. It does not duplicate the source's directional-slope or VI-sufficiency interface.
+Selected adapted files retain copyright, Apache-2.0 attribution, and the exact revision.
+No entire foreign project build or dependency compatibility is claimed.
+
+The source's existential ordering/intermediate-state predicate is replaced with the shared
+`IsCyclicBlockCoordinateSequence` and `cyclicBlockPrefix`. One simultaneous compact
+subsequence of the finite prefix tuple replaces repeated extraction. Compactness of one
+initial feasible sublevel suffices; whole coordinate constraints need only be convex, and
+need not be globally compact, bounded, or closed. Equal intermediate limiting costs and
+flat-segment derivative invariance propagate the derivative to the original cluster point,
+without passing derivatives through limits. Mathlib's `hasFDerivAt_update` supplies each
+actual slice derivative. Existing first-order calculus then proves global minimality.
+
+The path, nonempty compact global-minimum cluster set, and limiting optimal objective value
+are constructed from a feasible start. At-most-one minimum in the initial sublevel also
+constructs whole-path convergence and its actual limiting minimizer. No minimizer, path,
+limit, optimal value, or slice-uniqueness witness is supplied. The globally convex and
+differentiable real-objective assumptions remain explicit.
+
+Regressions construct a path for `(x1+x2)^2+x3^2` with a completely flat first coordinate:
+distinct slice minima preclude a uniqueness input while the constructed objective values
+converge to zero and every cluster point is globally optimal. A one-block quadratic on the
+whole unbounded real line constructs its path and unique-minimum limit using only a compact
+initial sublevel. Entries 5.10 and 6.08 remain Partial for the explicitly stated remaining
+coordinate-gradient/rate and broader nonsmooth scope. Toolchain and dependency pins are
+unchanged.

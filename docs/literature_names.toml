@@ -2,6 +2,10 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"ConvexOn.fderiv_eq_of_eq_midpoint" = "Derivative equality at the endpoints of a flat convex midpoint segment via supporting hyperplanes and Fermat"
+"OptimizationDynamics.cyclicBlockCoordinate_cluster_minimizer_of_convex" = "Global minimum cluster points of exact convex finite cycles without slice uniqueness from one compact initial feasible sublevel"
+"OptimizationDynamics.cyclicBlockCoordinate_minimizing_trajectory_exists" = "Constructed exact convex cyclic path with nonempty compact global-minimum cluster set and limiting optimal objective value"
+"OptimizationDynamics.cyclicBlockCoordinate_trajectory_tendsto_of_unique_minimizer" = "Constructed convex cyclic trajectory and global-minimum limit under minimum uniqueness in the initial feasible sublevel"
 "OptimizationDynamics.IsCyclicBlockCoordinateSequence.prefix_bounds" = "Intermediate exact-coordinate objectives between old and new finite cyclic sweep values"
 "OptimizationDynamics.IsCyclicBlockCoordinateSequence.antitone_obj" = "Monotone nonincreasing extended-real objective values along exact cyclic coordinate sweeps"
 "OptimizationDynamics.cyclicBlockCoordinate_sweep_exists" = "Constructed constrained finite exact coordinate sweep from one compact feasible sublevel"

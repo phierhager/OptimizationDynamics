@@ -778,3 +778,63 @@ info: @OptimizationDynamics.cyclicBlockCoordinate_trajectory_tendsto_of_unique_m
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.cyclicBlockCoordinate_trajectory_tendsto_of_unique_minimizer
+
+/--
+info: @OptimizationDynamics.cyclicBlockCoordinate_sufficient_decrease : ∀ {m : ℕ} {E : Fin (m + 1) → Type u_1}
+  [inst : (i : Fin (m + 1)) → NormedAddCommGroup (E i)] [inst_1 : (i : Fin (m + 1)) → NormedSpace ℝ (E i)]
+  {X : (i : Fin (m + 1)) → Set (E i)} {F : ((i : Fin (m + 1)) → E i) → ℝ} {μ : ℝ},
+  0 ≤ μ →
+    (∀ (p : (i : Fin (m + 1)) → E i) (i : Fin (m + 1)), StrongConvexOn (X i) μ fun u ↦ F (Function.update p i u)) →
+      ∀ {x : ℕ → (i : Fin (m + 1)) → E i},
+        OptimizationDynamics.IsCyclicBlockCoordinateSequence X (fun p ↦ ↑(F p)) x →
+          ∀ (n : ℕ), μ / 2 * dist (x n) (x (n + 1)) ^ 2 ≤ F (x n) - F (x (n + 1))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.cyclicBlockCoordinate_sufficient_decrease
+
+/--
+info: @OptimizationDynamics.cyclicBlockCoordinate_gradient_relative_error : ∀ {m : ℕ} {E : Fin (m + 1) → Type u_1}
+  [inst : (i : Fin (m + 1)) → NormedAddCommGroup (E i)] [inst_1 : (i : Fin (m + 1)) → NormedSpace ℝ (E i)]
+  {F : ((i : Fin (m + 1)) → E i) → ℝ},
+  Differentiable ℝ F →
+    ∀ {L : ℝ},
+      0 ≤ L →
+        ∀ {K : Set ((i : Fin (m + 1)) → E i)},
+          (∀ p ∈ K, ∀ q ∈ K, ‖fderiv ℝ F p - fderiv ℝ F q‖ ≤ L * ‖p - q‖) →
+            ∀ {x : ℕ → (i : Fin (m + 1)) → E i},
+              OptimizationDynamics.IsCyclicBlockCoordinateSequence (fun x ↦ Set.univ) (fun p ↦ ↑(F p)) x →
+                (∀ (n r : ℕ), r ≤ m + 1 → OptimizationDynamics.cyclicBlockPrefix (x n) (x (n + 1)) r ∈ K) →
+                  ∀ (n : ℕ), ‖fderiv ℝ F (x (n + 1))‖ ≤ (↑m + 1) * L * dist (x n) (x (n + 1))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.cyclicBlockCoordinate_gradient_relative_error
+
+/--
+info: @OptimizationDynamics.cyclicBlockCoordinate_trajectory_tendsto_of_compact_sublevel : ∀ {m : ℕ}
+  {E : Fin (m + 1) → Type u_1} [inst : (i : Fin (m + 1)) → NormedAddCommGroup (E i)]
+  [inst_1 : (i : Fin (m + 1)) → NormedSpace ℝ (E i)] {F : ((i : Fin (m + 1)) → E i) → ℝ},
+  Differentiable ℝ F →
+    ∀ (p₀ : (i : Fin (m + 1)) → E i),
+      IsCompact {z | F z ≤ F p₀} →
+        ∀ {μ L : ℝ},
+          0 < μ →
+            (∀ (p : (i : Fin (m + 1)) → E i) (i : Fin (m + 1)),
+                StrongConvexOn Set.univ μ fun u ↦ F (Function.update p i u)) →
+              0 ≤ L →
+                (∀ p ∈ {z | F z ≤ F p₀}, ∀ q ∈ {z | F z ≤ F p₀}, ‖fderiv ℝ F p - fderiv ℝ F q‖ ≤ L * ‖p - q‖) →
+                  (∀ (z : (i : Fin (m + 1)) → E i),
+                      0 ∈ OptimizationDynamics.VariationalAnalysis.limitingSubdiff (fun p ↦ ↑(F p)) z →
+                        OptimizationDynamics.VariationalAnalysis.HasLocalSubdiffKLAt (fun p ↦ ↑(F p)) z) →
+                    ∃ x,
+                      x 0 = p₀ ∧
+                        OptimizationDynamics.IsCyclicBlockCoordinateSequence (fun x ↦ Set.univ) (fun p ↦ ↑(F p)) x ∧
+                          (∀ (n : ℕ), F (x n) ≤ F p₀) ∧
+                            (Summable fun n ↦ dist (x n) (x (n + 1))) ∧
+                              ∃ z ∈ {z | F z ≤ F p₀},
+                                Filter.Tendsto x Filter.atTop (nhds z) ∧
+                                  fderiv ℝ F z = 0 ∧
+                                    0 ∈ OptimizationDynamics.VariationalAnalysis.limitingSubdiff (fun p ↦ ↑(F p)) z ∧
+                                      Filter.Tendsto (fun n ↦ F (x n)) Filter.atTop (nhds (F z))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.cyclicBlockCoordinate_trajectory_tendsto_of_compact_sublevel

@@ -7,7 +7,7 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 190 classified results.
+Summary: 194 classified results.
 
 ## Overview
 
@@ -32,9 +32,9 @@ Summary: 190 classified results.
 | Mobius pricing |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate, Lower bound |  |  |  |  |  |  |  |  |  |  |  |  |
 | Transport damping |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |
 | Convex optimization | Lower bound | Lower bound |  | Best iterate, High probability, In expectation, Last iterate, Regret |  |  |  |  |  |  |  | Last iterate |  | Last iterate, Subsequential | Last iterate |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  | Last iterate |  | Last iterate, Lower bound | Best iterate, Regret |  |  |  |  |  |
-| Smooth optimization |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Flow tracking | Best iterate, Last iterate, Subsequential |  |  |  |  |  |  |
+| Smooth optimization |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Flow tracking | Best iterate, Last iterate, Subsequential |  |  |  |  |  |  |
 | Polyak–Łojasiewicz |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  | Last iterate |  |  |  |  |  |  |
-| Kurdyka–Łojasiewicz |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |
+| Kurdyka–Łojasiewicz |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |
 
 ## Results
 
@@ -71,6 +71,7 @@ Summary: 190 classified results.
 - **blockCoordinate**, lastIterate, Regular stationarity of finite feasible coordinate minima: `OptimizationDynamics.cyclicBlockCoordinate_regular_stationary_of_minima` ([paperlib2026s])
 - **blockCoordinate**, subsequential, Constructed cyclic path with nonempty compact regular-stationary limit set: `OptimizationDynamics.cyclicBlockCoordinate_stationary_trajectory_exists` ([paperlib2026s])
 - **blockCoordinate**, subsequential, Finite-valued coordinatewise global minima at cluster points: `OptimizationDynamics.cyclicBlockCoordinate_subseq_minima` ([paperlib2026s])
+- **blockCoordinate**, lastIterate, Uniform sufficient decrease with coefficient μ/2 from actual coordinate minima: `OptimizationDynamics.cyclicBlockCoordinate_sufficient_decrease` ([attouch2013], Exact finite cyclic sufficient decrease)
 - **blockCoordinate**, lastIterate, Constructed exact finite cyclic coordinate sweep: `OptimizationDynamics.cyclicBlockCoordinate_sweep_exists` ([paperlib2026s])
 - **blockCoordinate**, lastIterate, Constructed finite cyclic path and intermediate sublevel containment: `OptimizationDynamics.cyclicBlockCoordinate_trajectory_exists` ([paperlib2026s])
 - **blockCoordinate**, lastIterate, Constructed stationary limit under critical uniqueness: `OptimizationDynamics.cyclicBlockCoordinate_trajectory_tendsto_of_unique_stationary` ([paperlib2026s])
@@ -270,6 +271,7 @@ Summary: 190 classified results.
 
 ### `smoothOptimization`
 
+- **blockCoordinate**, lastIterate, Actual new-gradient relative error with coefficient (m+1)L: `OptimizationDynamics.cyclicBlockCoordinate_gradient_relative_error` ([attouch2013], Exact finite cyclic relative error)
 - **acceleratedGradient**, flowTracking, Uniform grid error O(√h) as h → 0: `OptimizationDynamics.nesterovPhase_mesh_error_le` ([su2016], Theorem 2, continuous-time limit of Nesterov's method)
 - **gradientDescent**, bestIterate, O(1/T) squared gradient norm: `OptimizationDynamics.gradientDescent_best_gradient_norm_sq_le` ([nesterov2018], Section 1.2.3, the gradient method)
 - **gradientDescent**, subsequential: `OptimizationDynamics.gradientDescent_cluster_point_is_critical` ([nesterov2018], Section 1.2.3, stationarity of gradient descent)
@@ -284,6 +286,8 @@ Summary: 190 classified results.
 
 ### `kurdykaLojasiewicz`
 
+- **blockCoordinate**, lastIterate, Constructed finite, geometric, or polynomial objective and distance KL rates: `OptimizationDynamics.cyclicBlockCoordinate_trajectory_rate_trichotomy` ([attouch2013], Exact cyclic KL exponent rates)
+- **blockCoordinate**, lastIterate, Constructed finite length and ordinary critical limit from compact initial sublevel: `OptimizationDynamics.cyclicBlockCoordinate_trajectory_tendsto_of_compact_sublevel` ([attouch2013], Exact cyclic KL convergence)
 - **sufficientDecrease**, lastIterate, Quantitative finite-length tail: `OptimizationDynamics.kurdykaLojasiewicz_distance_bound` ([attouch2013], Theorem 2.9, tail estimate)
 - **sufficientDecrease**, lastIterate, Finite length: `OptimizationDynamics.kurdykaLojasiewicz_finite_length` ([attouch2013], Theorem 2.9, finite length)
 - **sufficientDecrease**, lastIterate, KL exponent objective trichotomy: `OptimizationDynamics.kurdykaLojasiewicz_objective_rate_trichotomy` ([paperlib2026p])

@@ -6,6 +6,7 @@ import OptimizationDynamics.Convergence.BlockCoordinate.Cluster
 import OptimizationDynamics.Convergence.BlockCoordinate.CyclicBasic
 import OptimizationDynamics.Convergence.BlockCoordinate.CyclicCluster
 import OptimizationDynamics.Convergence.BlockCoordinate.CyclicConvex
+import OptimizationDynamics.Convergence.BlockCoordinate.CyclicKL
 ```
 
 The [update predicate](../OptimizationDynamics/Dynamics/BlockCoordinate.lean) uses the
@@ -116,6 +117,28 @@ makes both endpoints global minima, so ordinary Fermat calculus identifies their
 The cycle proof uses mathlib's actual `hasFDerivAt_update` for each slice. It introduces
 no second cycle predicate, derivative object, or first-order condition.
 
+## Derived descent, constructed KL limits, and rates
+
+For differentiable real objectives on real normed blocks, uniform strong convexity of
+each coordinate slice derives sufficient decrease with coefficient `μ/2` in the product
+max norm. This estimate allows coordinate constraints. For unconstrained exact cycles,
+each updated partial derivative vanishes at its own intermediate point. A derivative
+Lipschitz bound on a set containing these intermediate points then derives the actual
+new-gradient relative error with coefficient `(m+1)L`.
+
+The [KL factory](../OptimizationDynamics/Convergence/BlockCoordinate/CyclicKL.lean)
+uses one compact initial sublevel, positive slice curvature, derivative Lipschitz continuity
+**only on that sublevel**, and local intrinsic KL at limiting-critical points. It constructs
+the whole path, proves finite total length, and constructs its limit with ordinary
+derivative zero. Paths, subgradients, descent estimates, energy levels, and limits are
+derived. Joint strong convexity, finite-dimensionality, and ambient completeness are
+unnecessary.
+
+A power KL exponent `θ ∈ [0,1)` gives finite termination at zero, geometric objective
+and distance envelopes for `0 < θ ≤ 1/2`, and polynomial envelopes above one half:
+objective exponent `-1/(2θ-1)` and distance exponent `-(1-θ)/(2θ-1)`. These statements
+use the same constructed exact cyclic trajectory and its constructed critical limit.
+
 ## Scope and regressions
 
 The [regressions](../OptimizationDynamicsTest/BlockCoordinate.lean) use the coupled
@@ -142,8 +165,20 @@ is globally optimal and the objective converges to zero. A one-block quadratic o
 whole unbounded real line constructs its path and unique-minimum limit from a compact
 initial sublevel. This also tests the one-block case.
 
-Coordinate-gradient variants, nonseparable nonsmooth extensions, and coordinate-specific
-rates remain outstanding in the research ledger.
+The [quadratic KL regression](../OptimizationDynamicsTest/CyclicKL.lean) constructs the
+coupled quadratic path from `(0,2)`, its finite length and limit zero, and geometric
+objective and distance bounds. Actual coordinate minima prove that its second coordinate
+stays positive at every finite time, so finite termination cannot account for its rates.
+
+The [quartic KL regression](../OptimizationDynamicsTest/CyclicKLQuartic.lean) uses
+`(x-y)²+y⁴` from `(1,1)`. Actual derivatives establish intrinsic exponent `3/4`, and
+smoothness supplies a Lipschitz bound on the compact initial sublevel. The factory
+constructs finite length, limit zero, objective rate `O(n⁻²)`, and distance rate
+`O(n⁻¹ᐟ²)`. Its actual minimum equations prove that every finite second coordinate is
+positive. The proof uses no globally Lipschitz derivative hypothesis.
+
+Coordinate-gradient variants, nonseparable nonsmooth extensions, and convex iteration
+complexity bounds remain outstanding in the research ledger.
 [Proximal alternating minimization](PROXIMAL_ALTERNATING.md)
 has its separate constructed descent and KL convergence results.
 

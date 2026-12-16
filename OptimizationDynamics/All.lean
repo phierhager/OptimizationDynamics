@@ -15,6 +15,8 @@ public import OptimizationDynamics.Convergence.BlockCoordinate.Cluster
 public import OptimizationDynamics.Convergence.BlockCoordinate.CyclicBasic
 public import OptimizationDynamics.Convergence.BlockCoordinate.CyclicCluster
 public import OptimizationDynamics.Convergence.BlockCoordinate.CyclicConvex
+public import OptimizationDynamics.Convergence.BlockCoordinate.CyclicDescent
+public import OptimizationDynamics.Convergence.BlockCoordinate.CyclicKL
 public import OptimizationDynamics.Convergence.Consensus.Geometric
 public import OptimizationDynamics.Convergence.DecisionProcess.PolicyIteration
 public import OptimizationDynamics.Convergence.DecisionProcess.QIteration

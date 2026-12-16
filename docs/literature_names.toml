@@ -2,6 +2,10 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.cyclicBlockCoordinate_sufficient_decrease" = "Uniform quadratic sufficient decrease derived from actual strongly convex constrained coordinate minima"
+"OptimizationDynamics.cyclicBlockCoordinate_gradient_relative_error" = "Actual new-gradient relative error derived from unconstrained finite cyclic minima and a derivative Lipschitz bound on intermediate states"
+"OptimizationDynamics.cyclicBlockCoordinate_trajectory_tendsto_of_compact_sublevel" = "Constructed exact cyclic path of finite length with an ordinary critical limit from one compact initial sublevel and local intrinsic KL"
+"OptimizationDynamics.cyclicBlockCoordinate_trajectory_rate_trichotomy" = "Constructed exact cyclic KL trajectory with finite termination or geometric and polynomial objective and distance rates"
 "ConvexOn.fderiv_eq_of_eq_midpoint" = "Derivative equality at the endpoints of a flat convex midpoint segment via supporting hyperplanes and Fermat"
 "OptimizationDynamics.cyclicBlockCoordinate_cluster_minimizer_of_convex" = "Global minimum cluster points of exact convex finite cycles without slice uniqueness from one compact initial feasible sublevel"
 "OptimizationDynamics.cyclicBlockCoordinate_minimizing_trajectory_exists" = "Constructed exact convex cyclic path with nonempty compact global-minimum cluster set and limiting optimal objective value"

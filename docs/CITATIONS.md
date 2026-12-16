@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 683 literature results, 2 original results, 278 folklore facts.
+Summary: 683 literature results, 2 original results, 283 folklore facts.
 
 ## Results from the literature
 
@@ -724,6 +724,7 @@ Summary: 683 literature results, 2 original results, 278 folklore facts.
 | `MeasureTheory.isAtomless_of_nullSingletonClass` | **Regular-measure atomlessness.** Null singletons imply intrinsic atomlessness for outer regular measures on Lindelöf spaces whose open sets are measurable. |
 | `MeasureTheory.isCompact_range_measureReal` | **Lyapunov compact range theorem for finite measure families.** The measurable-set mass vectors of a finite family of finite intrinsically atomless measures form a compact set. A dominating measure and its integrable densities are constructed inside the proof. |
 | `MeasureTheory.isCompact_range_setIntegral` | **Lyapunov compact range theorem.** The measurable-set integral range of a Bochner integrable map into any finite-dimensional real normed space is compact over a finite intrinsically atomless measure. No target measurable structure or supplied event is needed. |
+| `MeasureTheory.isTightMeasureSet_of_lintegral_le` | Compact sublevels and a uniform original moment bound imply tightness. The measure family need not be a family of probabilities. |
 | `ODE.IsCaratheodoryLipschitzOn.mono_Icc` | Restriction of the original field conditions to a closed subinterval. |
 | `ODE.IsLocallyCaratheodoryLipschitz.add_forcing` | Independent locally integrable forcing preserves the original spatial Lipschitz data. |
 | `ODE.IsLocallyCaratheodoryLipschitz.add_linear_input` | Original drift data and a locally integrable input construct the driven field data. |
@@ -980,7 +981,11 @@ Summary: 683 literature results, 2 original results, 278 folklore facts.
 | `OptimizationDynamics.upperHemicontinuous_of_isClosed_graph_of_subset` | **Closed graph and compact range give upper hemicontinuity.** A correspondence with closed graph whose values all lie in a fixed compact set is upper hemicontinuous. |
 | `OptimizationDynamics.weakLasallePrinciple` | **Weak LaSalle principle.** If an observable `D` vanishes along a trajectory `u` (along any filter, e.g. `atTop` on `ℕ` or on `ℝ`), and `D` is continuous at a cluster point `x` of the trajectory, then `D x = 0`. |
 | `OptimizationDynamics.weightedMinty_bregman_descent` | Weighted Minty implies Bregman descent under the dual evolution identity. The strict conclusion is expressed as a negative derivative at every off-equilibrium time. |
+| `ProbabilityTheory.Kernel.compact_feller_invariant_probability` | Every weakly continuous Markov kernel on a nonempty compact separable metric space has an invariant probability, constructed from an arbitrary initial state. |
+| `ProbabilityTheory.Kernel.continuous_probabilityPush` | A weakly continuous original family of rows acts continuously on probabilities. |
+| `ProbabilityTheory.Kernel.foster_lyapunov_invariant_probability` | **Foster–Lyapunov invariant probability.** Original weakly continuous kernel rows and a continuous, inf-compact additive geometric drift function construct an actual native invariant probability with a finite moment. Tightness, a weakly convergent subsequence, and the invariant law are all conclusions. |
 | `ProbabilityTheory.Kernel.geometricDrift_bound` | **Geometric drift for Markov kernels.** If the chain cannot leave `S` and `∫⁻ V dκ x ≤ q V x` on `S` with `q < ∞`, then the `t`-th iterate of the Markov operator satisfies `T^t V ≤ q^t V` on `S`. |
+| `ProbabilityTheory.Kernel.krylov_bogoliubov_invariant_probability` | **Krylov–Bogoliubov invariant probability.** Weak continuity of the original kernel and tightness of its actual Cesàro orbit produce a native invariant probability and a convergent subsequence of those same orbit averages. |
 | `ProbabilityTheory.cdfDifference_le_of_wassersteinOneDist` | **The Wasserstein distance controls the Kolmogorov distance under a Lipschitz bound.** Let `μ` and `ν` be probability measures carried by `[a, b]` with `F a = G a` (no differing atoms at `a`) whose distribution functions differ by an `M`-Lipschitz function on `[a, b]` (for instance, both have densities bounded by `M` on `[a, b]`). Then `\|F v - G v\| ≤ 2 √(M W₁(μ, ν))` on `[a, b]`. |
 | `Set.IsCompact.convexHull_real` | **Compact convex hull theorem.** The convex hull of a compact set in any finite-dimensional real normed space is compact. No nonemptiness is required. |
 | `hellySelection_boundedVariation` | **Helly's selection theorem for functions of bounded variation.** Let `f n i : ℝ → ℝ`, indexed by `n : ℕ` and a countable type `ι`, have total variation at most `V i` and satisfy `\|f n i 0\| ≤ C i`. Then there is a common subsequence along which every `f n i` converges at every point of `ℝ`, and the limits have total variation at most `V i`. |

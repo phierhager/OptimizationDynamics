@@ -858,6 +858,10 @@
 "OptimizationDynamics.markov_chain_strong_markov" = "Strong Markov property of constructed discrete kernel chains"
 "OptimizationDynamics.ControlledMarkovProcess.stationary_policy_strong_markov" = "Strong Markov property of actual stationary controlled trajectories"
 
+"ProbabilityTheory.Kernel.krylov_bogoliubov_invariant_probability" = "Krylov–Bogoliubov invariant probability from actual tight Cesàro laws"
+"ProbabilityTheory.Kernel.compact_feller_invariant_probability" = "Invariant probability for compact-state Feller kernels"
+"ProbabilityTheory.Kernel.foster_lyapunov_invariant_probability" = "Foster–Lyapunov invariant probability with a finite moment"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

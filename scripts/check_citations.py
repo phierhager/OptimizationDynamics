@@ -180,7 +180,7 @@ def render_citations_md(records: list[Record], bib: dict[str, Entry]) -> str:
         "(see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean"
         " name.",
         "",
-        f"Summary: {len(cited)} literature results, {len(original)} original results, "
+        f"Summary: {len(cited)} literature results, {len(original)} tagged-original candidates, "
         f"{len(folklore)} folklore facts.",
         "",
         "## Results from the literature",
@@ -199,7 +199,14 @@ def render_citations_md(records: list[Record], bib: dict[str, Entry]) -> str:
             )
     else:
         out.append("_None yet._")
-    out += ["", "## Original results", ""]
+    out += [
+        "",
+        "## Declarations tagged original",
+        "",
+        "Novelty and theorem authorship require separate review in the "
+        "[result registry](RESULT_REGISTRY.md). This tag is not a priority claim.",
+        "",
+    ]
     if original:
         out += ["| Label | Statement | Note |", "|---|---|---|"]
         out += [

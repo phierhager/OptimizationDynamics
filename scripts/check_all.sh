@@ -29,6 +29,9 @@ step "citations, bibliography, and literature names"
 "$PY" scripts/check_citations.py
 step "pinned statements are up to date"
 "$PY" scripts/pin_statements.py --check
+step "citable theorem registry (fresh statements and axiom evidence)"
+"$PY" scripts/result_registry.py validate --verify
+lake env lean scripts/ResultsTest.lean
 
 if [[ "${1:-}" != "--lean-only" ]]; then
   step "ruff, mypy --strict, pytest"

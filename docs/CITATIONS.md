@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 272 literature results, 2 original results, 75 folklore facts.
+Summary: 272 literature results, 2 tagged-original candidates, 75 folklore facts.
 
 ## Results from the literature
 
@@ -285,7 +285,9 @@ Summary: 272 literature results, 2 original results, 75 folklore facts.
 | `kirszbraun_finiteIntersectionLemma` | **One-point extension** (Kirszbraun's intersection lemma, finite case). If finitely many (and at least one) data `(x i, y i)` with `x i` in a real inner product space `E` and `y i` in a real inner product space `F` are pairwise `L`-Lipschitz, `L ≥ 0`, then for every new point `x₀` the closed balls `B̄(y i, L ‖x₀ - x i‖)` have a common point, which may be taken in the convex hull of the `y i`. The formulation differs from [kirszbraun1934], Hauptsatz 𝔏 I, by isolating the finite one-point inequality in real inner product spaces. | Kirszbraun (1934), *Über die zusammenziehende und Lipschitzsche Transformationen* [link](https://doi.org/10.4064/fm-22-1-77-108) | Hauptsatz 𝔏 I, p. 104 | adapted |
 | `kirszbraun_onePointExtension` | **One-point nonexpansive extension in Hilbert space.** An indexed family of paired points `(a i, b i)` satisfying `‖b i - b j‖ ≤ ‖a i - a j‖` admits a value `p` at `z` satisfying every inequality `‖p - b i‖ ≤ ‖z - a i‖`. This is the one-point form of [valentine1945]. | Valentine (1945), *A Lipschitz Condition Preserving Extension for a Vector Function* [link](https://doi.org/10.2307/2371917) | One-point nonexpansive extension | specializes |
 
-## Original results
+## Declarations tagged original
+
+Novelty and theorem authorship require separate review in the [result registry](RESULT_REGISTRY.md). This tag is not a priority claim.
 
 | Label | Statement | Note |
 |---|---|---|

@@ -1,0 +1,41 @@
+name: Mathematical result review
+description: Request a novelty and attribution assessment for a permanent result identity
+title: "Result review: "
+body:
+  - type: input
+    id: identity
+    attributes:
+      label: Permanent result ID and revision
+      description: Include the metadata subject hash from the review-digest command.
+    validations:
+      required: true
+  - type: dropdown
+    id: contribution
+    attributes:
+      label: Proposed contribution class
+      options:
+        - New mathematical result
+        - Novel generalization
+        - Original proof of a known result
+        - Formalization of existing literature
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Literature assessment
+      description: Give exact prior statements, locators, search dates and queries, mathematical differences, and search limitations. A paper is not required for this result.
+    validations:
+      required: true
+  - type: textarea
+    id: attribution
+    attributes:
+      label: Attribution and consent
+      description: Identify mathematical authors, proof authors and formalizers, their verified ORCIDs when known, and evidence of consent. Do not infer authorship from Git alone.
+    validations:
+      required: true
+  - type: textarea
+    id: review
+    attributes:
+      label: Review plan
+      description: Link the metadata pull request. Approval must be a GitHub review of the exact subject commit by a configured reviewer; this issue alone does not approve the claim or DOI publication.

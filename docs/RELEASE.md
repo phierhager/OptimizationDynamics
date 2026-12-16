@@ -67,3 +67,11 @@ live. Adopt a Contributor Covenant with an agreed contact when opening to public
 
 Tag the exact verified commit. Run **Publish reviewed release documentation** on that tag.
 The workflow verifies the receipt, repository, and tag before building and uploading the site.
+
+## Independent mathematical research releases
+
+The [result registry](RESULT_REGISTRY.md) prepares separate, per-theorem Zenodo deposits without
+requiring a paper or preprint. Novelty and attribution need scoped, authenticated review; DOI
+publication needs separate human clearance. Use the `results-v…` research workflow and preserve
+software citations and versioning separately. The initial result records are unassessed candidates,
+so no mathematical DOI or publication approval is implied by this software release.

@@ -62,3 +62,9 @@ lean_exe citations where
   srcDir := "scripts"
   root := `Citations
   supportInterpreter := true
+
+/-- `lake exe results` exports elaborated theorem statements for the citable result registry. -/
+lean_exe results where
+  srcDir := "scripts"
+  root := `Results
+  supportInterpreter := true

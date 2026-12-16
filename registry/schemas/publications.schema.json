@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/phierhager/OptimizationDynamics/registry/schemas/publications.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "enum": [
+        1
+      ]
+    },
+    "publications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "result_id": {
+            "type": "string",
+            "pattern": "^ODR-[0-9a-f]{32}$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "doi": {
+            "type": "string",
+            "pattern": "^10\\.5281/zenodo\\.\\d+$"
+          },
+          "concept_doi": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^10\\.5281/zenodo\\.\\d+$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "record_url": {
+            "type": "string",
+            "pattern": "^https://zenodo.org/records/\\d+$"
+          },
+          "published_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "archive_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "metadata_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "result_id",
+          "version",
+          "doi",
+          "concept_doi",
+          "record_url",
+          "published_date",
+          "archive_sha256",
+          "metadata_sha256"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "publications"
+  ],
+  "additionalProperties": false
+}

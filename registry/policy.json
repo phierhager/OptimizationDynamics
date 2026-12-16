@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "reviewers": {
+    "novelty": [
+      "phierhager"
+    ],
+    "attribution": [
+      "phierhager"
+    ],
+    "doi_publication": [
+      "phierhager"
+    ]
+  },
+  "catalogue_url": null,
+  "license": "Apache-2.0"
+}

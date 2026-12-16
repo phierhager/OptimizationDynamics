@@ -1,0 +1,396 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/phierhager/OptimizationDynamics/registry/schemas/catalogue.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "enum": [
+        1
+      ]
+    },
+    "repository": {
+      "type": "string",
+      "pattern": "^https://github.com/[\\w.-]+/[\\w.-]+$"
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^ODR-[0-9a-f]{32}$"
+          },
+          "introduced": {
+            "type": "object",
+            "properties": {
+              "commit": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "path": {
+                "type": "string",
+                "pattern": "^OptimizationDynamics/[A-Za-z0-9_/]+\\.lean$"
+              },
+              "declaration_token": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scope": {
+                "enum": [
+                  "first-matching-declaration-in-public-path-history"
+                ]
+              }
+            },
+            "required": [
+              "commit",
+              "date",
+              "path",
+              "declaration_token",
+              "scope"
+            ],
+            "additionalProperties": false
+          },
+          "current_declaration": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bindings": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "lifecycle": {
+            "enum": [
+              "active",
+              "withdrawn"
+            ]
+          },
+          "replacement_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^ODR-[0-9a-f]{32}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "withdrawal_reason": {
+            "type": "string"
+          },
+          "revisions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "statement": {
+                  "type": "string"
+                },
+                "assumptions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "authors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "given_names": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "family_names": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "orcid": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "pattern": "^https://orcid.org/\\d{4}-\\d{4}-\\d{4}-\\d{3}[\\dX]$"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "roles": {
+                        "type": "array",
+                        "items": {
+                          "enum": [
+                            "mathematical-author",
+                            "proof-author",
+                            "formalizer"
+                          ]
+                        }
+                      },
+                      "evidence": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "given_names",
+                      "family_names",
+                      "orcid",
+                      "roles",
+                      "evidence"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "classification": {
+                  "enum": [
+                    "unassessed",
+                    "new_result",
+                    "novel_generalization",
+                    "original_proof",
+                    "literature_formalization"
+                  ]
+                },
+                "novelty": {
+                  "type": "object",
+                  "properties": {
+                    "assessment": {
+                      "type": "string"
+                    },
+                    "literature": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "locator": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "relationship": {
+                            "enum": [
+                              "extends",
+                              "known-statement",
+                              "alternative-proof",
+                              "related",
+                              "not-equivalent"
+                            ]
+                          },
+                          "comparison": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "locator",
+                          "relationship",
+                          "comparison"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "searches": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "query": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "date": {
+                            "type": "string",
+                            "format": "date"
+                          },
+                          "url": {
+                            "type": "string",
+                            "pattern": "^https://[^\\s]+$"
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "query",
+                          "date",
+                          "url"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "limitations": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "assessment",
+                    "literature",
+                    "searches",
+                    "limitations"
+                  ],
+                  "additionalProperties": false
+                },
+                "formal_statement": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "statement_fingerprint": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "fingerprint_algorithm": {
+                  "enum": [
+                    "lean-expr-v1"
+                  ]
+                },
+                "proof": {
+                  "type": "object",
+                  "properties": {
+                    "commit": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{40}$"
+                    },
+                    "path": {
+                      "type": "string",
+                      "pattern": "^OptimizationDynamics/[A-Za-z0-9_/]+\\.lean$"
+                    },
+                    "line": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "end_line": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "source_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "declaration": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "toolchain": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "axioms": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "status": {
+                      "enum": [
+                        "kernel-checked"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "commit",
+                    "path",
+                    "line",
+                    "end_line",
+                    "source_sha256",
+                    "declaration",
+                    "toolchain",
+                    "axioms",
+                    "status"
+                  ],
+                  "additionalProperties": false
+                },
+                "provenance": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "cite",
+                        "original",
+                        "folklore"
+                      ]
+                    },
+                    "key": {
+                      "type": "string"
+                    },
+                    "locator": {
+                      "type": "string"
+                    },
+                    "relation": {
+                      "type": "string"
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "key",
+                    "locator",
+                    "relation",
+                    "note"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "version",
+                "title",
+                "statement",
+                "assumptions",
+                "authors",
+                "classification",
+                "novelty",
+                "formal_statement",
+                "statement_fingerprint",
+                "fingerprint_algorithm",
+                "proof",
+                "provenance"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "introduced",
+          "current_declaration",
+          "bindings",
+          "lifecycle",
+          "replacement_id",
+          "withdrawal_reason",
+          "revisions"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "repository",
+    "results"
+  ],
+  "additionalProperties": false
+}

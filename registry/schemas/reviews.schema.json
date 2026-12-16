@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/phierhager/OptimizationDynamics/registry/schemas/reviews.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "enum": [
+        1
+      ]
+    },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "result_id": {
+            "type": "string",
+            "pattern": "^ODR-[0-9a-f]{32}$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "scope": {
+            "enum": [
+              "novelty",
+              "attribution",
+              "doi_publication"
+            ]
+          },
+          "decision": {
+            "enum": [
+              "approved",
+              "rejected"
+            ]
+          },
+          "reviewer": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-]+$"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "subject_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "reviewed_commit": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "evidence": {
+            "type": "string",
+            "pattern": "^https://[^\\s]+$"
+          }
+        },
+        "required": [
+          "result_id",
+          "version",
+          "scope",
+          "decision",
+          "reviewer",
+          "date",
+          "subject_sha256",
+          "reviewed_commit",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "reviews"
+  ],
+  "additionalProperties": false
+}

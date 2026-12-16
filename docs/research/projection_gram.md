@@ -55,8 +55,11 @@ The existing integer cost d_ij=sqrt(N(z_i-z_j)/c) therefore has the checked
 metric factor n_r in this new geometry. All selected physical prices retain
 the single scalar sqrt(c)/(2S) times integer perimeter. The construction
 uses ordinary integer arithmetic and a reference product per point, without
-a Gaussian gcd. An ordinary real-coordinate-gcd frame is also retained as
-a cheaper competing normalization.
+a Gaussian gcd. The implementation also removes the ordinary coordinate
+gcd d from R and checks that d² divides n_r, leaving metric factor n_r/d².
+Indeed the Gaussian gcd of the raw R_i has norm n_r, so a common real
+divisor has its square dividing n_r. An ordinary real-coordinate-gcd frame
+of the original offsets is retained as a cheaper competing normalization.
 
 `GaussianInt.pointContent_image_mul` proves c(aP)=N(a)c(P). Consequently
 R_i is invariant under multiplication of every offset by a common nonzero
@@ -71,6 +74,13 @@ identity, norm multiplicativity and finite-gcd calculus. No originality is
 claimed for that normalization calculus or for support-direction ordering.
 These controls are used to test algorithmic interpretations of the earlier
 arithmetic connection.
+
+Their permanent identities are `ODR-499c0878fe335960831096236b63f6fb`
+(`pointContent_dvd_mul_star`) and `ODR-91834193de6b590882592ae6b1f4f119`
+(`pointContent_image_mul`). Both proofs are committed at
+`7e857a7c3db118991941a2b1e552965b0538029c`; the registry classifies them as
+literature formalizations with originality not claimed. Previous theorem
+identities, proof revisions and publication records are retained.
 
 ## A dimension-three obstruction
 

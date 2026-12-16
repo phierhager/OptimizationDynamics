@@ -241,6 +241,7 @@ def classification_label(key: str) -> str:
         "convexConcave": "Convex-concave",
         "gradientDescentAscent": "Gradient descent\u2013ascent",
         "fista": "FISTA",
+        "frankWolfe": "Frank\u2013Wolfe",
         "krasnoselskiiMann": "Krasnosel'skiĭ\u2013Mann",
         "forwardBackward": "Forward\u2013backward",
         "forwardBackwardForward": "Forward\u2013backward\u2013forward",

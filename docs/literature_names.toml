@@ -2,6 +2,9 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.frankWolfe_objective_le" = "Inverse-linear objective error of the actual canonical Frank–Wolfe path from constructed compact linear minima"
+"OptimizationDynamics.frankWolfe_exists_gap_le" = "Constructed actual Frank–Wolfe iterate with an inverse-linear VI gap certificate"
+"OptimizationDynamics.frankWolfe_exists_minimum_tendsto" = "Convergence of actual canonical Frank–Wolfe objective values to a constructed compact-domain minimum"
 "OptimizationDynamics.coordinateRestartPeriod_count" = "Derived exact bucket multiplicities of the constructed universal coordinate restart schedule"
 "OptimizationDynamics.coordinateRestartPeriod_long_count" = "Derived count of sufficiently long epochs in a constructed universal restart prefix"
 "OptimizationDynamics.coordinateRestartPeriod_work" = "Exact cumulative coordinate work of the constructed universal ruler restart schedule"
@@ -761,6 +764,8 @@
 "OptimizationDynamics.proximalPoint" = { name = "Proximal point iteration with step-dependent resolvents", source = "rockafellar1976", locator = "Exact proximal point iteration" }
 
 [fields]
+"OptimizationDynamics.Convergence.FrankWolfe" = "Conditional-gradient optimization"
+"OptimizationDynamics.Dynamics.FrankWolfe" = "Conditional-gradient optimization"
 "OptimizationDynamics.ForMathlib.MeasureTheory.Measure" = "Intrinsic atomlessness and measure splitting"
 "OptimizationDynamics.ForMathlib.MeasureTheory.Integral" = "Multifunction integration"
 "OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.MeasurableBerge" = "Measurable parametric optimization"

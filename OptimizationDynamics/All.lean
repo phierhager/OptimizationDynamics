@@ -36,6 +36,7 @@ public import OptimizationDynamics.Convergence.Feedback.Quadratic
 public import OptimizationDynamics.Convergence.FixedPoint.Halpern
 public import OptimizationDynamics.Convergence.FixedPoint.InexactPicard
 public import OptimizationDynamics.Convergence.FixedPoint.KrasnoselskiiMann
+public import OptimizationDynamics.Convergence.FrankWolfe.Basic
 public import OptimizationDynamics.Convergence.Game.BetterResponse
 public import OptimizationDynamics.Convergence.Game.BilinearModes
 public import OptimizationDynamics.Convergence.Game.BilinearRotation
@@ -140,6 +141,7 @@ public import OptimizationDynamics.Dynamics.FixedPoint.Fejer
 public import OptimizationDynamics.Dynamics.FixedPoint.Halpern
 public import OptimizationDynamics.Dynamics.FixedPoint.Iteration
 public import OptimizationDynamics.Dynamics.FixedPoint.KrasnoselskiiMann
+public import OptimizationDynamics.Dynamics.FrankWolfe
 public import OptimizationDynamics.Dynamics.GradientDescent
 public import OptimizationDynamics.Dynamics.GradientFlow
 public import OptimizationDynamics.Dynamics.GridApproximation.Basic

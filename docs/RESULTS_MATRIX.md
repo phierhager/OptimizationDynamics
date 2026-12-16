@@ -7,34 +7,34 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 213 classified results.
+Summary: 216 classified results.
 
 ## Overview
 
-| Problem class | Linear-span first-order | Any first order | Gradient descent–ascent | Mirror descent | Follow the regularized leader | Multiplicative weights | Mirror-Prox | Optimistic gradient | Optimistic mirror descent | Popov | Proximal point | Proximal gradient | Proximal alternating | Block coordinate | Accelerated proximal gradient | Projected gradient | FISTA | Picard | Value iteration | Q value iteration | Policy evaluation | Policy iteration | Markov transition | Krasnosel'skiĭ–Mann | Forward–backward | Forward–backward–forward | Douglas–Rachford | Davis–Yin | Chambolle–Pock | Robbins–Monro | Halpern | Fictitious play | Better response | Bandit | Smooth best response | Mirror flow | Gradient flow | Transport damping flow | Monotone finite difference | Accelerated gradient flow | Accelerated gradient | Gradient descent | Subgradient | Feedback iteration | Sufficient decrease | Langevin | Newton | Consensus |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| General |  |  |  | Regret |  | Regret | Regret |  | Regret |  |  | Last iterate | Last iterate | Last iterate, Subsequential |  |  |  | Last iterate |  |  |  |  |  | Last iterate |  |  |  |  |  | Flow tracking | Last iterate |  |  | Regret |  |  |  |  | Flow tracking |  |  |  |  | Last iterate |  |  | Last iterate | Last iterate |
-| Discounted mdp |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate | Last iterate | Last iterate | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Discounted stochastic game |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Finite markov chain |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | In expectation, Total variation |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Monotone |  |  |  |  |  |  | Best iterate, Ergodic, High probability, In expectation, Last iterate |  |  | Last iterate | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Strongly monotone |  |  |  |  |  |  |  |  |  | Last iterate | Last iterate |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  | Last iterate |  |  |
-| Cocoercive |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Minty |  |  |  | Almost sure, Best iterate, Last iterate, Subsequential |  |  | Best iterate, Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |
-| Weak Minty |  |  |  |  |  |  | Best iterate, Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Strong Minty |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Almost sure, In expectation |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Convex-concave |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Ergodic, Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Bilinear |  |  | Non convergence |  |  |  | Last iterate, Non convergence | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate, Subsequential |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Regularized |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Potential |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate, Subsequential | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Harmonic |  |  |  |  | Non convergence |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Finite normal form |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Mobius pricing |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate, Lower bound |  |  |  |  |  |  |  |  |  |  |  |  |
-| Transport damping |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |
-| Convex optimization | Lower bound | Lower bound |  | Best iterate, High probability, In expectation, Last iterate, Regret |  |  |  |  |  |  |  | Last iterate |  | In expectation, Last iterate, Subsequential | Last iterate |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  | Last iterate |  | Last iterate, Lower bound | Best iterate, Regret |  |  |  |  |  |
-| Smooth optimization |  |  |  |  |  |  |  |  |  |  |  |  |  | In expectation, Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Flow tracking | Best iterate, Last iterate, Subsequential |  |  |  |  |  |  |
-| Polyak–Łojasiewicz |  |  |  |  |  |  |  |  |  |  |  |  |  | In expectation |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  | Last iterate |  |  |  |  |  |  |
-| Kurdyka–Łojasiewicz |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |
+| Problem class | Linear-span first-order | Any first order | Gradient descent–ascent | Mirror descent | Follow the regularized leader | Multiplicative weights | Mirror-Prox | Optimistic gradient | Optimistic mirror descent | Popov | Proximal point | Proximal gradient | Proximal alternating | Block coordinate | Frank–Wolfe | Accelerated proximal gradient | Projected gradient | FISTA | Picard | Value iteration | Q value iteration | Policy evaluation | Policy iteration | Markov transition | Krasnosel'skiĭ–Mann | Forward–backward | Forward–backward–forward | Douglas–Rachford | Davis–Yin | Chambolle–Pock | Robbins–Monro | Halpern | Fictitious play | Better response | Bandit | Smooth best response | Mirror flow | Gradient flow | Transport damping flow | Monotone finite difference | Accelerated gradient flow | Accelerated gradient | Gradient descent | Subgradient | Feedback iteration | Sufficient decrease | Langevin | Newton | Consensus |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| General |  |  |  | Regret |  | Regret | Regret |  | Regret |  |  | Last iterate | Last iterate | Last iterate, Subsequential |  |  |  |  | Last iterate |  |  |  |  |  | Last iterate |  |  |  |  |  | Flow tracking | Last iterate |  |  | Regret |  |  |  |  | Flow tracking |  |  |  |  | Last iterate |  |  | Last iterate | Last iterate |
+| Discounted mdp |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate | Last iterate | Last iterate | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Discounted stochastic game |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Finite markov chain |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | In expectation, Total variation |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Monotone |  |  |  |  |  |  | Best iterate, Ergodic, High probability, In expectation, Last iterate |  |  | Last iterate | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Strongly monotone |  |  |  |  |  |  |  |  |  | Last iterate | Last iterate |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  | Last iterate |  |  |
+| Cocoercive |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Minty |  |  |  | Almost sure, Best iterate, Last iterate, Subsequential |  |  | Best iterate, Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |
+| Weak Minty |  |  |  |  |  |  | Best iterate, Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Strong Minty |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Almost sure, In expectation |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Convex-concave |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Ergodic, Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Bilinear |  |  | Non convergence |  |  |  | Last iterate, Non convergence | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate, Subsequential |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Regularized |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Potential |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate, Subsequential | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Harmonic |  |  |  |  | Non convergence |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Finite normal form |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Mobius pricing |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate, Lower bound |  |  |  |  |  |  |  |  |  |  |  |  |
+| Transport damping |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |
+| Convex optimization | Lower bound | Lower bound |  | Best iterate, High probability, In expectation, Last iterate, Regret |  |  |  |  |  |  |  | Last iterate |  | In expectation, Last iterate, Subsequential | Best iterate, Last iterate | Last iterate |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  | Last iterate |  | Last iterate, Lower bound | Best iterate, Regret |  |  |  |  |  |
+| Smooth optimization |  |  |  |  |  |  |  |  |  |  |  |  |  | In expectation, Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Flow tracking | Best iterate, Last iterate, Subsequential |  |  |  |  |  |  |
+| Polyak–Łojasiewicz |  |  |  |  |  |  |  |  |  |  |  |  |  | In expectation |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  | Last iterate |  |  |  |  |  |  |
+| Kurdyka–Łojasiewicz |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |
 
 ## Results
 
@@ -254,6 +254,9 @@ Summary: 213 classified results.
 - **blockCoordinate**, subsequential, Global minimum cluster points without slice uniqueness: `OptimizationDynamics.cyclicBlockCoordinate_cluster_minimizer_of_convex` ([paperlib2026t])
 - **blockCoordinate**, subsequential, Constructed global-minimum cluster set and convergence of objective values: `OptimizationDynamics.cyclicBlockCoordinate_minimizing_trajectory_exists` ([paperlib2026t])
 - **blockCoordinate**, lastIterate, Constructed convergence to a unique global minimum: `OptimizationDynamics.cyclicBlockCoordinate_trajectory_tendsto_of_unique_minimizer` ([paperlib2026t])
+- **frankWolfe**, bestIterate, VI gap at most 9 L diam(C)^2/(2(K+1)) at an actual iterate in [K,2K]: `OptimizationDynamics.frankWolfe_exists_gap_le` ([paperlib2026z])
+- **frankWolfe**, lastIterate, Actual objective values converge to a constructed compact-domain minimum: `OptimizationDynamics.frankWolfe_exists_minimum_tendsto` ([paperlib2026z])
+- **frankWolfe**, lastIterate, Objective error at most 2 L diam(C)^2/(n+2) for the actual canonical path: `OptimizationDynamics.frankWolfe_objective_le` ([paperlib2026z])
 - **acceleratedProximalGradient**, lastIterate, Accelerated geometric factor 1 − √(γ μ): `OptimizationDynamics.acceleratedProximalGradient_linear_convergence` ([nesterov2013], Accelerated composite gradient scheme for strong convexity)
 - **fista**, lastIterate, O(1/n²) objective gap: `OptimizationDynamics.fista_objective_gap_le` ([beckt2009], Theorem 4.4, constant-step FISTA)
 - **fista**, lastIterate, Factor 1/2 per epoch of ⌈√(8/(γμ))⌉+1 proximal evaluations: `OptimizationDynamics.restartedFista_halving_rate` ([fercoq2019], Fixed restart under quadratic growth)
@@ -368,6 +371,7 @@ Summary: 213 classified results.
 - `proximalGradient`: proximal gradient for composite minimization
 - `proximalAlternating`: successive proximal minimization of two objective slices
 - `blockCoordinate`: successive exact minimization of two coordinate slices
+- `frankWolfe`: conditional gradient / Frank–Wolfe methods
 - `acceleratedProximalGradient`: Nesterov's estimate-sequence acceleration for composite minimization
 - `projectedGradient`: projected gradient / projection method
 - `fista`: FISTA accelerated proximal gradient

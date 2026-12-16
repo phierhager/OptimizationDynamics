@@ -616,3 +616,54 @@ info: @OptimizationDynamics.restartedAcceleratedBlockGradient_universal_rate_exi
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.restartedAcceleratedBlockGradient_universal_rate_exists
+
+/--
+info: @OptimizationDynamics.frankWolfe_objective_le : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {C : Set E} {f : E → ℝ} {D : E → StrongDual ℝ E} {L : NNReal} (hC : IsCompact C)
+  (hne : C.Nonempty),
+  ConvexOn ℝ C f →
+    (∀ x ∈ C, HasFDerivAt f (D x) x) →
+      LipschitzOnWith L D C →
+        ∀ {x₀ z : E},
+          x₀ ∈ C →
+            z ∈ C →
+              ∀ {n : ℕ},
+                1 ≤ n →
+                  f (OptimizationDynamics.frankWolfe hC hne D x₀ n) - f z ≤ 2 * (↑L * Metric.diam C ^ 2) / (↑n + 2)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.frankWolfe_objective_le
+
+/--
+info: @OptimizationDynamics.frankWolfe_exists_gap_le : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {C : Set E} {f : E → ℝ} {D : E → StrongDual ℝ E} {L : NNReal} (hC : IsCompact C)
+  (hne : C.Nonempty),
+  ConvexOn ℝ C f →
+    (∀ x ∈ C, HasFDerivAt f (D x) x) →
+      LipschitzOnWith L D C →
+        ∀ {x₀ : E},
+          x₀ ∈ C →
+            ∀ {K : ℕ},
+              1 ≤ K →
+                ∃ k ∈ Finset.Icc K (2 * K),
+                  OptimizationDynamics.GapLE D C (OptimizationDynamics.frankWolfe hC hne D x₀ k)
+                    (9 * (↑L * Metric.diam C ^ 2) / (2 * (↑K + 1)))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.frankWolfe_exists_gap_le
+
+/--
+info: @OptimizationDynamics.frankWolfe_exists_minimum_tendsto : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {C : Set E} {f : E → ℝ} {D : E → StrongDual ℝ E} {L : NNReal} (hC : IsCompact C)
+  (hne : C.Nonempty),
+  ConvexOn ℝ C f →
+    (∀ x ∈ C, HasFDerivAt f (D x) x) →
+      LipschitzOnWith L D C →
+        ∀ {x₀ : E},
+          x₀ ∈ C →
+            ∃ z ∈ C,
+              IsMinOn f C z ∧
+                Filter.Tendsto (fun n ↦ f (OptimizationDynamics.frankWolfe hC hne D x₀ n)) Filter.atTop (nhds (f z))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.frankWolfe_exists_minimum_tendsto

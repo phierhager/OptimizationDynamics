@@ -90,6 +90,7 @@ def algorithmClasses : List (String × String) := [
   ("proximalGradient", "proximal gradient for composite minimization"),
   ("proximalAlternating", "successive proximal minimization of two objective slices"),
   ("blockCoordinate", "successive exact minimization of two coordinate slices"),
+  ("frankWolfe", "conditional gradient / Frank–Wolfe methods"),
   ("acceleratedProximalGradient",
     "Nesterov's estimate-sequence acceleration for composite minimization"),
   ("projectedGradient", "projected gradient / projection method"),

@@ -1,0 +1,138 @@
+/-
+Copyright (c) 2026 Philip Hierhager.
+SPDX-License-Identifier: Apache-2.0
+-/
+
+import OptimizationDynamics.Convergence.FrankWolfe.Basic
+import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Analysis.Convex.Mul
+import Mathlib.Analysis.Calculus.FDeriv.Mul
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+
+/-! # Actual oscillating Frank–Wolfe iterates, rates, and the initial-index guard -/
+
+noncomputable section
+
+open Set OptimizationDynamics
+open scoped InnerProductSpace
+
+namespace OptimizationDynamicsTest.FrankWolfe
+
+private def Q (x : ℝ) : ℝ := ‖x‖ ^ 2 / 2
+private def D (x : ℝ) : StrongDual ℝ ℝ := innerSL ℝ x
+private lemma C_compact : IsCompact (Icc (-1 : ℝ) 1) := isCompact_Icc
+private lemma C_nonempty : (Icc (-1 : ℝ) 1).Nonempty := ⟨0, by norm_num⟩
+
+private lemma atom_pos {x : ℝ} (hx : 0 < x) :
+    frankWolfeAtom C_compact C_nonempty (D x) = -1 := by
+  have hm := frankWolfeAtom_mem C_compact C_nonempty (D x)
+  have hl := isMinOn_iff.mp (frankWolfeAtom_isMinOn C_compact C_nonempty (D x))
+    (-1) (by norm_num : (-1 : ℝ) ∈ Icc (-1 : ℝ) 1)
+  change frankWolfeAtom C_compact C_nonempty (D x) * x ≤ -1 * x at hl
+  nlinarith [hm.1]
+
+private lemma atom_neg {x : ℝ} (hx : x < 0) :
+    frankWolfeAtom C_compact C_nonempty (D x) = 1 := by
+  have hm := frankWolfeAtom_mem C_compact C_nonempty (D x)
+  have hl := isMinOn_iff.mp (frankWolfeAtom_isMinOn C_compact C_nonempty (D x))
+    1 (by norm_num : (1 : ℝ) ∈ Icc (-1 : ℝ) 1)
+  change frankWolfeAtom C_compact C_nonempty (D x) * x ≤ 1 * x at hl
+  nlinarith [hm.2]
+
+private def path : ℕ → ℝ := frankWolfe C_compact C_nonempty D 1
+
+private lemma path_one : path 1 = -1 := by
+  norm_num [path, frankWolfe, frankWolfeStep, atom_pos (by norm_num : (0 : ℝ) < 1)]
+
+private lemma path_two : path 2 = 1 / 3 := by
+  change (1 - frankWolfeStepSize 1) * path 1 +
+    frankWolfeStepSize 1 * frankWolfeAtom C_compact C_nonempty (D (path 1)) = _
+  rw [path_one, atom_neg (by norm_num : (-1 : ℝ) < 0)]
+  norm_num [frankWolfeStepSize]
+
+private lemma path_three : path 3 = -1 / 3 := by
+  change (1 - frankWolfeStepSize 2) * path 2 +
+    frankWolfeStepSize 2 * frankWolfeAtom C_compact C_nonempty (D (path 2)) = _
+  rw [path_two, atom_pos (by norm_num : (0 : ℝ) < 1 / 3)]
+  norm_num [frankWolfeStepSize]
+
+-- Exact oscillation checks the actual chosen atoms and recursion, including full first step.
+example : [path 0, path 1, path 2, path 3] = [1, -1, 1 / 3, -1 / 3] := by
+  rw [path_one, path_two, path_three]
+  rfl
+
+example : path 4 = 1 / 5 := by
+  change (1 - frankWolfeStepSize 3) * path 3 +
+    frankWolfeStepSize 3 * frankWolfeAtom C_compact C_nonempty (D (path 3)) = _
+  rw [path_three, atom_neg (by norm_num : (-1 / 3 : ℝ) < 0)]
+  norm_num [frankWolfeStepSize]
+
+private lemma Q_derivative (x : ℝ) : HasFDerivAt Q (D x) x := by
+  convert! (hasStrictFDerivAt_norm_sq x).hasFDerivAt.const_mul (1 / 2 : ℝ) using 1
+  · funext y
+    dsimp only [Q]
+    ring
+  · ext
+    simp [D]
+
+private lemma Q_convex : ConvexOn ℝ (Icc (-1 : ℝ) 1) Q := by
+  have hh : ConvexOn ℝ (Icc (-1 : ℝ) 1) (fun x : ℝ ↦ ‖x‖ ^ 2) :=
+    (convexOn_norm (convex_Icc (-1 : ℝ) 1)).pow (fun x _ ↦ norm_nonneg x) 2
+  change ConvexOn ℝ _ (fun x : ℝ ↦ ‖x‖ ^ 2 / 2)
+  simpa only [smul_eq_mul, div_eq_mul_inv, one_mul, mul_comm] using!
+    ConvexOn.smul (by norm_num : (0 : ℝ) ≤ 1 / 2) hh
+
+private lemma D_lipschitz : LipschitzOnWith 1 D (Icc (-1 : ℝ) 1) := by
+  apply LipschitzOnWith.of_dist_le_mul
+  intro x _ y _
+  change dist (innerSL ℝ x) (innerSL ℝ y) ≤ (1 : ℝ) * dist x y
+  rw [dist_eq_norm, ← map_sub, innerSL_apply_norm, ← dist_eq_norm]
+  simp
+
+-- These factories are instantiated from derivative and Lipschitz proofs, not a rate or oracle.
+example {n : ℕ} (hn : 1 ≤ n) : Q (path n) ≤
+    2 * Metric.diam (Icc (-1 : ℝ) 1) ^ 2 / ((n : ℝ) + 2) := by
+  have hh := frankWolfe_objective_le C_compact C_nonempty Q_convex
+    (fun x _ ↦ Q_derivative x) D_lipschitz
+    (by norm_num : (1 : ℝ) ∈ Icc (-1 : ℝ) 1)
+    (by norm_num : (0 : ℝ) ∈ Icc (-1 : ℝ) 1) hn
+  simpa [path, Q] using hh
+
+example {K : ℕ} (hK : 1 ≤ K) : ∃ k ∈ Finset.Icc K (2 * K),
+    GapLE D (Icc (-1 : ℝ) 1) (path k)
+      (9 * Metric.diam (Icc (-1 : ℝ) 1) ^ 2 / (2 * ((K : ℝ) + 1))) := by
+  simpa [path] using frankWolfe_exists_gap_le C_compact C_nonempty Q_convex
+    (fun x _ ↦ Q_derivative x) D_lipschitz
+    (by norm_num : (1 : ℝ) ∈ Icc (-1 : ℝ) 1) hK
+
+example : ∃ z ∈ Icc (-1 : ℝ) 1, IsMinOn Q (Icc (-1 : ℝ) 1) z ∧
+    Filter.Tendsto (fun n ↦ Q (path n)) Filter.atTop (nhds (Q z)) := by
+  exact frankWolfe_exists_minimum_tendsto C_compact C_nonempty Q_convex
+    (fun x _ ↦ Q_derivative x) D_lipschitz (by norm_num)
+
+-- The open-loop canonical method can increase the objective; the proof assumes no descent.
+example : Q (1 / 2) < Q (frankWolfe C_compact C_nonempty D (1 / 2) 1) := by
+  norm_num [frankWolfe, frankWolfeStep, Q,
+    atom_pos (by norm_num : (0 : ℝ) < 1 / 2)]
+
+-- An affine objective has L=0; a positive initial gap rules out extending the rate to n=0.
+example {n : ℕ} (hn : 1 ≤ n) : frankWolfe C_compact C_nonempty
+    (fun _ ↦ ContinuousLinearMap.id ℝ ℝ) 1 n + 1 ≤ 0 := by
+  have hlip : LipschitzOnWith 0 (fun _ : ℝ ↦ ContinuousLinearMap.id ℝ ℝ)
+      (Icc (-1 : ℝ) 1) := by
+    apply LipschitzOnWith.of_dist_le_mul
+    intro x _ y _
+    simp
+  have hh := frankWolfe_objective_le C_compact C_nonempty
+    (convexOn_id (convex_Icc (-1 : ℝ) 1)) (fun x _ ↦ hasFDerivAt_id x) hlip
+    (by norm_num : (1 : ℝ) ∈ Icc (-1 : ℝ) 1)
+    (by norm_num : (-1 : ℝ) ∈ Icc (-1 : ℝ) 1) hn
+  simpa using hh
+
+example : ¬ ((fun x : ℝ ↦ x) (frankWolfe C_compact C_nonempty
+    (fun _ ↦ ContinuousLinearMap.id ℝ ℝ) 1 0) - (-1) ≤
+      2 * ((0 : ℝ) * Metric.diam (Icc (-1 : ℝ) 1) ^ 2) / (0 + 2)) := by
+  norm_num
+
+end OptimizationDynamicsTest.FrankWolfe

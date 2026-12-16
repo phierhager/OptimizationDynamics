@@ -950,3 +950,30 @@ objective-increasing candidate, exact two-epoch expectation 1/4, all-horizon fix
 rates, and the mixed-schedule bound 9/64. Adaptive sampling and adaptive restart rules,
 composite coordinate steps, and sharper weighted constants remain outside this result.
 Apache-2.0 attribution and dependency pins are unchanged.
+
+## Actual canonical Frank–Wolfe trajectories and gap rates
+
+The [conditional-gradient source](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Optimization/FirstOrder/ConditionalGradient.lean)
+was read in full at the same Apache-2.0 revision (705 lines, blob
+`e848e08b023ddcd4a473dcbf62cd8633e81ceb37`). Selected canonical objective and
+duality-gap arguments are adapted to the shared continuous dual and existing
+`GapLE` certificate. Compact minimization constructs each actual atom; ordinary
+recursion constructs the path. The shared Fréchet descent lemma derives the
+quadratic segment estimate from Lipschitz derivatives on the compact convex
+domain. Compactness and derivative continuity construct the objective minimum.
+No parallel oracle, curvature, gap-supremum, or trajectory predicate is adopted.
+
+The primal bound is `2 L diam(C)^2/(n+2)` for `n≥1`; for each `K≥1` an actual
+iterate in `[K,2K]` has VI gap at most `9 L diam(C)^2/(2(K+1))`. The objective
+values converge to a constructed minimum. The real normed ambient space need
+not be complete or finite dimensional, and zero Lipschitz constants are allowed.
+Actual oscillating scalar paths and theorem factories are checked in the
+[regression file](../OptimizationDynamicsTest/FrankWolfe.lean). The full source's
+inexact oracle model and affine-invariant curvature abstraction are not adopted.
+
+The [line-search source](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Optimization/FrankWolfe/LineSearch.lean)
+was also read in full for the next development (780 lines, blob
+`3abceab26556dd9ac20b19732b1e6b62bd8bfc7e`). Its definitions and proofs are
+discovery material at this checkpoint; no line-search or short-step theorem is
+claimed yet. The strong-convex-set file's header was inspected only. Dependency
+and toolchain pins remain unchanged.

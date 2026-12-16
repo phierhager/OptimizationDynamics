@@ -119,3 +119,185 @@ info: @ProbabilityTheory.optimalProbabilityCoupling_cost_eq_iInf : ∀ {α : Typ
 -/
 #guard_msgs (whitespace := lax) in
 #check @ProbabilityTheory.optimalProbabilityCoupling_cost_eq_iInf
+
+/--
+info: @ODE.exists_bounded_differential_inclusion_solution : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] {F : E → Set E},
+  UpperHemicontinuous F →
+    (∀ (x : E), (F x).Nonempty) →
+      (∀ (x : E), IsClosed (F x)) →
+        (∀ (x : E), Convex ℝ (F x)) →
+          ∀ {M : NNReal},
+            (∀ (x v : E), v ∈ F x → ‖v‖ ≤ ↑M) →
+              ∀ {a b : ℝ},
+                a < b →
+                  ∀ (x₀ : E),
+                    ∃ γ,
+                      γ a = x₀ ∧
+                        LipschitzWith M γ ∧
+                          AbsolutelyContinuousOnInterval γ a b ∧
+                            ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b), ∃ v, HasDerivAt γ v t ∧ v ∈ F (γ t)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.exists_bounded_differential_inclusion_solution
+
+/--
+info: @ODE.boundedDifferentialInclusionSolution_spec : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] {F : E → Set E} (hF : UpperHemicontinuous F)
+  (hne : ∀ (x : E), (F x).Nonempty) (hclosed : ∀ (x : E), IsClosed (F x)) (hconv : ∀ (x : E), Convex ℝ (F x))
+  {M : NNReal} (hbound : ∀ (x v : E), v ∈ F x → ‖v‖ ≤ ↑M) {a b : ℝ} (hab : a < b) (x₀ : E),
+  have γ := ODE.boundedDifferentialInclusionSolution hF hne hclosed hconv hbound hab x₀;
+  γ a = x₀ ∧
+    LipschitzWith M γ ∧
+      AbsolutelyContinuousOnInterval γ a b ∧
+        ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b), ∃ v, HasDerivAt γ v t ∧ v ∈ F (γ t)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.boundedDifferentialInclusionSolution_spec
+
+/--
+info: @ODE.global_differential_inclusion_existence_of_unit_existence : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] (F : ℝ → E → Set E) (s : ℝ) (x₀ : E),
+  (∀ (k : ℕ) (y : E),
+      ∃ σ,
+        σ (s + ↑k) = y ∧
+          (∃ K, LipschitzWith K σ) ∧
+            ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc (s + ↑k) (s + ↑(k + 1))),
+              ∃ v, HasDerivAt σ v t ∧ v ∈ F t (σ t)) →
+    ∃ γ,
+      γ s = x₀ ∧
+        (∀ T ≥ s, AbsolutelyContinuousOnInterval γ s T) ∧
+          (∀ T ≥ s, ∃ K, LipschitzOnWith K γ (Set.Icc s T)) ∧
+            ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Ici s), ∃ v, HasDerivAt γ v t ∧ v ∈ F t (γ t)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.global_differential_inclusion_existence_of_unit_existence
+
+/--
+info: @ODE.exists_global_bounded_differential_inclusion_solution : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] {F : E → Set E},
+  UpperHemicontinuous F →
+    (∀ (x : E), (F x).Nonempty) →
+      (∀ (x : E), IsClosed (F x)) →
+        (∀ (x : E), Convex ℝ (F x)) →
+          ∀ {M : NNReal},
+            (∀ (x v : E), v ∈ F x → ‖v‖ ≤ ↑M) →
+              ∀ (s : ℝ) (x₀ : E),
+                ∃ γ,
+                  γ s = x₀ ∧
+                    (∀ T ≥ s, AbsolutelyContinuousOnInterval γ s T) ∧
+                      (∀ T ≥ s, ∃ K, LipschitzOnWith K γ (Set.Icc s T)) ∧
+                        ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Ici s), ∃ v, HasDerivAt γ v t ∧ v ∈ F (γ t)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.exists_global_bounded_differential_inclusion_solution
+
+/--
+info: @ODE.globalBoundedDifferentialInclusionSolution_spec : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] {F : E → Set E} (hF : UpperHemicontinuous F)
+  (hne : ∀ (x : E), (F x).Nonempty) (hclosed : ∀ (x : E), IsClosed (F x)) (hconv : ∀ (x : E), Convex ℝ (F x))
+  {M : NNReal} (hbound : ∀ (x v : E), v ∈ F x → ‖v‖ ≤ ↑M) (s : ℝ) (x₀ : E),
+  have γ := ODE.globalBoundedDifferentialInclusionSolution hF hne hclosed hconv hbound s x₀;
+  γ s = x₀ ∧
+    (∀ T ≥ s, AbsolutelyContinuousOnInterval γ s T) ∧
+      (∀ T ≥ s, ∃ K, LipschitzOnWith K γ (Set.Icc s T)) ∧
+        ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Ici s), ∃ v, HasDerivAt γ v t ∧ v ∈ F (γ t)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.globalBoundedDifferentialInclusionSolution_spec
+
+/--
+info: @ODE.exists_linear_growth_differential_inclusion_solution : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] {F : E → Set E},
+  UpperHemicontinuous F →
+    (∀ (x : E), (F x).Nonempty) →
+      (∀ (x : E), IsClosed (F x)) →
+        (∀ (x : E), Convex ℝ (F x)) →
+          ∀ {C : NNReal},
+            (∀ (x v : E), v ∈ F x → ‖v‖ ≤ ↑C * (1 + ‖x‖)) →
+              ∀ {a b : ℝ},
+                a < b →
+                  ∀ (x₀ : E),
+                    ∃ γ,
+                      γ a = x₀ ∧
+                        (∃ K, LipschitzWith K γ) ∧
+                          AbsolutelyContinuousOnInterval γ a b ∧
+                            (∀ t ∈ Set.Icc a b, ‖γ t‖ + 1 ≤ (‖x₀‖ + 1) * Real.exp (↑C * (t - a))) ∧
+                              ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b),
+                                ∃ v, HasDerivAt γ v t ∧ v ∈ F (γ t)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.exists_linear_growth_differential_inclusion_solution
+
+/--
+info: @ODE.exists_marchaud_differential_inclusion_solution : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] {F : E → Set E},
+  UpperHemicontinuous F →
+    (∀ (x : E), (F x).Nonempty) →
+      (∀ (x : E), IsClosed (F x)) →
+        (∀ (x : E), Convex ℝ (F x)) →
+          ∀ {C : NNReal},
+            (∀ (x v : E), v ∈ F x → ‖v‖ ≤ ↑C * (1 + ‖x‖)) →
+              ∀ (s : ℝ) (x₀ : E),
+                ∃ γ,
+                  γ s = x₀ ∧
+                    (∀ T ≥ s, AbsolutelyContinuousOnInterval γ s T) ∧
+                      (∀ T ≥ s, ∃ K, LipschitzOnWith K γ (Set.Icc s T)) ∧
+                        (∀ t ≥ s, ‖γ t‖ + 1 ≤ (‖x₀‖ + 1) * Real.exp (↑C * (t - s))) ∧
+                          ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Ici s), ∃ v, HasDerivAt γ v t ∧ v ∈ F (γ t)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.exists_marchaud_differential_inclusion_solution
+
+/--
+info: @ODE.IsMarchaudMap.mk : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {F : E → Set E},
+  (∀ (x : E), (F x).Nonempty) →
+    (∀ (x : E), Convex ℝ (F x)) →
+      (∀ (x : E), IsCompact (F x)) →
+        UpperHemicontinuous F → (∃ C, ∀ (x v : E), v ∈ F x → ‖v‖ ≤ ↑C * (1 + ‖x‖)) → ODE.IsMarchaudMap F
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsMarchaudMap.mk
+
+/--
+info: @ODE.isMarchaudMap_of_isClosed_graph : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {F : E → Set E},
+  (∀ (x : E), (F x).Nonempty) →
+    (∀ (x : E), Convex ℝ (F x)) →
+      IsClosed {p | p.2 ∈ F p.1} → ∀ {C : NNReal}, (∀ (x v : E), v ∈ F x → ‖v‖ ≤ ↑C * (1 + ‖x‖)) → ODE.IsMarchaudMap F
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.isMarchaudMap_of_isClosed_graph
+
+/--
+info: @ODE.IsMarchaudMap.norm_le_growthCoefficient : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {F : E → Set E} (hf : ODE.IsMarchaudMap F) (x v : E), v ∈ F x → ‖v‖ ≤ ↑hf.growthCoefficient * (1 + ‖x‖)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsMarchaudMap.norm_le_growthCoefficient
+
+/--
+info: @ODE.IsMarchaudMap.exists_global_solution : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {F : E → Set E} (hf : ODE.IsMarchaudMap F) (s : ℝ) (x₀ : E),
+  ∃ γ,
+    γ s = x₀ ∧
+      (∀ T ≥ s, AbsolutelyContinuousOnInterval γ s T) ∧
+        (∀ T ≥ s, ∃ K, LipschitzOnWith K γ (Set.Icc s T)) ∧
+          (∀ t ≥ s, ‖γ t‖ + 1 ≤ (‖x₀‖ + 1) * Real.exp (↑hf.growthCoefficient * (t - s))) ∧
+            ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Ici s), ∃ v, HasDerivAt γ v t ∧ v ∈ F (γ t)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsMarchaudMap.exists_global_solution
+
+/--
+info: @ODE.IsMarchaudMap.solution_spec : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {F : E → Set E} (hf : ODE.IsMarchaudMap F) (s : ℝ) (x₀ : E),
+  hf.solution s x₀ s = x₀ ∧
+    (∀ T ≥ s, AbsolutelyContinuousOnInterval (hf.solution s x₀) s T) ∧
+      (∀ T ≥ s, ∃ K, LipschitzOnWith K (hf.solution s x₀) (Set.Icc s T)) ∧
+        (∀ t ≥ s, ‖hf.solution s x₀ t‖ + 1 ≤ (‖x₀‖ + 1) * Real.exp (↑hf.growthCoefficient * (t - s))) ∧
+          ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Ici s),
+            ∃ v, HasDerivAt (hf.solution s x₀) v t ∧ v ∈ F (hf.solution s x₀ t)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsMarchaudMap.solution_spec

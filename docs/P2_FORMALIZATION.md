@@ -267,6 +267,18 @@ updates do not change P2 labels. No distribution-dependent dynamics or general
 PDE control conclusion is inferred. The first agent's branch remains untouched,
 and the complete gates are rerun before the integration commit.
 
+Upstream `04a40edd7036bab44a84229210be2899761aae84` constructs actual
+finite-interval and global forward autonomous differential-inclusion trajectories
+from native upper-hemicontinuous, nonempty closed convex correspondence data with
+bounded or globally linearly growing velocities. Its twelve pins and exact four
+proof modules and regression source are retained. The
+[inclusion guide](DIFFERENTIAL_INCLUSIONS.md) records the finite-dimensional scope,
+derived trapping/envelope bounds and genuine nonconvex nonexistence counterexample.
+The two upstream coverage updates leave P2 labels unchanged. Raw nonautonomous,
+infinite-dimensional, controlled stochastic and general PDE existence remain
+separate. The first agent's branch remains untouched; the complete gates are
+rerun before the integration commit.
+
 ## Existing P2 foundations, without inflated coverage
 
 - Finite discounted MFGs already construct occupancies, consistent equilibria,

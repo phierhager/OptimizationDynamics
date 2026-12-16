@@ -80,6 +80,11 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 
 ## Optimization, splitting, and flows
 
+- [Differential inclusions](DIFFERENTIAL_INCLUSIONS.md) construct actual bounded
+  and linearly growing autonomous inclusion trajectories from original native
+  upper-hemicontinuous, nonempty closed convex data on finite-dimensional real
+  normed spaces. Classical Marchaud data and a closed-graph factory give global
+  forward paths with native absolute continuity and derived exponential bounds.
 - [Forward invariance and inputs](INVARIANCE_AND_INPUTS.md) derive closed-ball
   invariance, quantitative dissipativity and additive input-to-state bounds for
   actual constructed measurable-time ODE trajectories in Hilbert spaces.

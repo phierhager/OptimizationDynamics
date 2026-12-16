@@ -308,7 +308,7 @@
         "normalization",
         "integral interfaces through line 150"
       ],
-      "status": "selected primary library interfaces/proofs read for future upper-bound formalization; the geometric upper bound and full parity limits remain paper proofs",
+      "status": "selected primary library interfaces/proofs read for future infinite-law formalization; cycle 14 instead proves the operational upper with explicit capped finite weights; full measure-level minimax/limits remain paper proofs",
       "novelty_claim": false
     },
     {

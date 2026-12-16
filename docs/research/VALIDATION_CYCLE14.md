@@ -132,9 +132,9 @@ cost remains included in the fresh-process comparison.
 The one-time ledger changes the first-use conclusion. Cached build validation
 takes 2.030816 seconds, and actual kernel replays take
 28.238,27.631,30.505 seconds (raw full precision is in the artifact).
-The median replay plus cached build is 30.269070 seconds. Including it makes
-the first analytic T=32 query about 30.327851 seconds, versus 1.191831 for
-the graph job. Replay sampled VmHWM peaks are 3,412,107,264,
+The median replay plus cached build is 30.269070 seconds. A first-use estimate
+with the cached library and one such replay is about 30.327851 seconds at
+T=32, versus 1.191831 for the graph job. Replay sampled VmHWM peaks are 3,412,107,264,
 2,612,371,456 and 3,779,100,672 bytes. Thus cold total memory does not
 improve, and peak setup memory does not amortize away.
 
@@ -177,6 +177,31 @@ cycle 9. The common algebra extraction modifies research-owned modules
 with no peer counterpart; reviewed names and generated indexes add the
 two new classified guarantees.
 
-A disposable pinned integration check will be recorded after the local
-mathematical checkpoint. The other branch, main and all external applications
-remain unchanged; no push or publication is made.
+The detached, uncommitted preview /tmp/optimization-cycle14-compat combines
+research mathematics commit 8cec1501a303e4c9cf314c92dc20f693e5c7cecd with
+that peer. Its checked index tree is
+79b5bdea944fbc1ae75f9cb900c25350c248e633.
+
+Only docs/CITATIONS.md, docs/LITERATURE_NAMES.md and docs/RESULTS_MATRIX.md
+conflicted. They were regenerated after building the combined All export.
+All, taxonomy and reviewed literature names merged automatically. Compatibility
+required no mathematical signature changes. Combined generated indexes stay
+in the preview, which has its own copied build cache.
+
+| combined check | outcome |
+| --- | --- |
+| warnings-as-errors build, examples and regression tests | all 4,660 jobs pass |
+| headers and imports | 681 headers pass; default 28, All 553 imports |
+| Batteries/provenance linters and minimal imports | pass |
+| axiom audit | 9,578 declarations in 560 modules, only the three permitted axioms |
+| provenance/classification and literature names | 1009/252 records and 821 tagged headline results consistent |
+| pinned statements | all 834 current |
+| independent kernel replay | periodic lower, geometric upper and geometric regression roots pass |
+| saved resource audit | all 18 jobs and source bindings pass with the additional peer dependency |
+
+The combined audit includes FixedPointTheorems pinned at
+d9c3aba7340f21a13df59c61d92bfe9622e40da2. Historical timings remain measurements
+of the research branch, not new performance measurements of the combined
+preview. The peer ref remains at its fetched commit; main remains
+af0bc3856c05606cb076cdc7c18a76c3d499ef2d. No merge into either development
+branch, push or publication is performed.

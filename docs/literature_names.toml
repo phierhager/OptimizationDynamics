@@ -2,6 +2,12 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.scheduledIteration_exists_unique" = "Constructed unique trajectory for arbitrary time-dependent total update maps"
+"OptimizationDynamics.frankWolfeInexactOracle_isApproxMinOn" = "Constructed compact feasible oracle family with every prescribed nonnegative accuracy"
+"OptimizationDynamics.frankWolfeInexact_objective_le" = "Inverse-linear objective error of actual inexact Frank–Wolfe paths with decaying linear-oracle tolerance"
+"OptimizationDynamics.frankWolfeInexact_exists_gap_le" = "True VI gap certificate for actual inexact Frank–Wolfe iterates in every dyadic window"
+"OptimizationDynamics.frankWolfeInexact_exists_minimum_tendsto" = "Convergence of actual inexact Frank–Wolfe objectives to a constructed compact-domain minimum"
+"OptimizationDynamics.frankWolfeInexactOracle_rates" = "Constructed compact approximate oracle family and actual Frank–Wolfe path with objective, true-gap and minimizing limits"
 "OptimizationDynamics.canonical_quadratic_recurrence_rate" = "Inverse-linear canonical quadratic recurrence bound independently of the initial value"
 "OptimizationDynamics.canonical_quadratic_recurrence_gap_certificate" = "Derived inverse-linear scalar gap certificate in every dyadic window"
 "OptimizationDynamics.frankWolfeLineSearch_objective_monotone_limit" = "Monotone convergence of actual exact-line-search objective values under compact-domain continuity"

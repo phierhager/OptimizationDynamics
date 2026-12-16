@@ -73,21 +73,26 @@ theorem frankWolfeStep_objective_le (hC : IsCompact C) (hne : C.Nonempty)
     f (frankWolfeStep hC hne D η x) ≤
       f x - η * D x (x - frankWolfeAtom hC hne (D x)) +
         ((L : ℝ) * ‖x - frankWolfeAtom hC hne (D x)‖ ^ 2) / 2 * η ^ 2 := by
-  let s := frankWolfeAtom hC hne (D x)
-  let y := frankWolfeStep hC hne D η x
-  have hy := frankWolfeStep_mem hC hne hconv D hη hx
-  have hq := descentLemma_fderiv hconv hx hy hF hLip
-  have hy_sub : y - x = η • (s - x) := by dsimp [y, s, frankWolfeStep]; module
-  have hnorm : ‖y - x‖ ^ 2 = η ^ 2 * ‖x - s‖ ^ 2 := by
-    rw [hy_sub, norm_smul, Real.norm_of_nonneg hη.1, mul_pow, norm_sub_rev]
-  have hlin : D x (y - x) = -η * D x (x - s) := by
-    rw [hy_sub, map_smul, smul_eq_mul, map_sub, map_sub]
-    ring
-  change f y ≤ _ at hq ⊢
-  rw [hlin, hnorm] at hq
-  dsimp only [s] at hq
-  convert hq using 1
-  ring
+  exact descentLemma_fderiv_convexCombination hconv hx
+    (frankWolfeAtom_mem hC hne (D x)) hF hLip hη
+
+/-- The same quadratic segment model holds for any feasible oracle point, including
+an approximate linear minimum. This differs from [paperlib2026z] by deriving the
+diameter model from the shared derivative descent lemma for the actual endpoints. -/
+@[cite paperlib2026z (relation := adapted)]
+theorem frankWolfeSegment_objective_le_diam (hC : IsCompact C) (hconv : Convex ℝ C)
+    (hF : ∀ x ∈ C, HasFDerivAt f (D x) x) (hLip : LipschitzOnWith L D C)
+    {x s : E} (hx : x ∈ C) (hs : s ∈ C) {η : ℝ} (hη : η ∈ Icc (0 : ℝ) 1) :
+    f ((1 - η) • x + η • s) ≤ f x - η * D x (x - s) +
+      ((L : ℝ) * Metric.diam C ^ 2) / 2 * η ^ 2 := by
+  have hnorm : ‖x - s‖ ≤ Metric.diam C := by
+    rw [← dist_eq_norm]
+    exact Metric.dist_le_diam_of_mem hC.isBounded hx hs
+  have hsquare := pow_le_pow_left₀ (norm_nonneg (x - s)) hnorm 2
+  have hterm := mul_le_mul_of_nonneg_left hsquare
+    (show (0 : ℝ) ≤ (L : ℝ) / 2 * η ^ 2 by positivity)
+  exact (descentLemma_fderiv_convexCombination hconv hx hs hF hLip hη).trans (by
+    nlinarith only [hterm])
 
 /-- Compact-domain diameter bounds the same actual segment model. This differs from
 [paperlib2026z] by deriving the bound from the shared descent lemma and constructed
@@ -100,14 +105,8 @@ theorem frankWolfeStep_objective_le_diam (hC : IsCompact C) (hne : C.Nonempty)
     f (frankWolfeStep hC hne D η x) ≤
       f x - η * D x (x - frankWolfeAtom hC hne (D x)) +
         ((L : ℝ) * Metric.diam C ^ 2) / 2 * η ^ 2 := by
-  have hnorm : ‖x - frankWolfeAtom hC hne (D x)‖ ≤ Metric.diam C := by
-    rw [← dist_eq_norm]
-    exact Metric.dist_le_diam_of_mem hC.isBounded hx (frankWolfeAtom_mem hC hne (D x))
-  have hsquare := pow_le_pow_left₀ (norm_nonneg (x - frankWolfeAtom hC hne (D x))) hnorm 2
-  have hterm := mul_le_mul_of_nonneg_left hsquare
-    (show (0 : ℝ) ≤ (L : ℝ) / 2 * η ^ 2 by positivity)
-  exact (frankWolfeStep_objective_le hC hne hconv hF hLip hx hη).trans (by
-    nlinarith only [hterm])
+  exact frankWolfeSegment_objective_le_diam hC hconv hF hLip hx
+    (frankWolfeAtom_mem hC hne (D x)) hη
 
 /-- The actual one-step comparator recurrence holds for every feasible step size.
 This differs from [paperlib2026z] by deriving supporting hyperplanes, the linear

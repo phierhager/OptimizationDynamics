@@ -37,6 +37,7 @@ public import OptimizationDynamics.Convergence.FixedPoint.Halpern
 public import OptimizationDynamics.Convergence.FixedPoint.InexactPicard
 public import OptimizationDynamics.Convergence.FixedPoint.KrasnoselskiiMann
 public import OptimizationDynamics.Convergence.FrankWolfe.Basic
+public import OptimizationDynamics.Convergence.FrankWolfe.Inexact
 public import OptimizationDynamics.Convergence.FrankWolfe.LineSearch
 public import OptimizationDynamics.Convergence.FrankWolfe.ShortStep
 public import OptimizationDynamics.Convergence.Game.BetterResponse
@@ -143,7 +144,10 @@ public import OptimizationDynamics.Dynamics.FixedPoint.Fejer
 public import OptimizationDynamics.Dynamics.FixedPoint.Halpern
 public import OptimizationDynamics.Dynamics.FixedPoint.Iteration
 public import OptimizationDynamics.Dynamics.FixedPoint.KrasnoselskiiMann
+public import OptimizationDynamics.Dynamics.FixedPoint.ScheduledIteration
 public import OptimizationDynamics.Dynamics.FrankWolfe
+public import OptimizationDynamics.Dynamics.FrankWolfe.Inexact
+public import OptimizationDynamics.Dynamics.FrankWolfe.InexactSmooth
 public import OptimizationDynamics.Dynamics.FrankWolfe.LineSearch
 public import OptimizationDynamics.Dynamics.FrankWolfe.ShortStep
 public import OptimizationDynamics.Dynamics.FrankWolfe.ShortStepSmooth
@@ -398,6 +402,7 @@ public import OptimizationDynamics.Operator.SmoothInterpolation
 public import OptimizationDynamics.Operator.StrongSmoothInterpolation
 public import OptimizationDynamics.Operator.Yosida
 public import OptimizationDynamics.OptimalControl.FiniteHorizon
+public import OptimizationDynamics.Oracle.ApproxMin
 public import OptimizationDynamics.Oracle.LinearSpan
 public import OptimizationDynamics.PDE.HamiltonJacobi.HopfLax
 public import OptimizationDynamics.PDE.TransportDamping.Barriers

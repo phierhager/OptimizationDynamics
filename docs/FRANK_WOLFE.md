@@ -83,6 +83,42 @@ objective, gap and limit factories at symbolic horizons. An affine objective wit
 `L=0` gives an actual short-step path fixed at `1` with a positive VI gap at every
 horizon, verifying the positive-smoothness restriction in its rate theorems.
 
-Inexact linear minimization, affine-invariant curvature refinements and further
+## Inexact linear minimization
+
+```lean
+import OptimizationDynamics.Convergence.FrankWolfe.Inexact
+```
+
+The [inexact dynamics](../OptimizationDynamics/Dynamics/FrankWolfe/Inexact.lean)
+accept a feasible oracle map `a : ℕ → C → C`. The actual path
+`frankWolfeInexact` uses canonical step sizes and the shared
+[`scheduledIteration`](../OptimizationDynamics/Dynamics/FixedPoint/ScheduledIteration.lean)
+constructor. This constructor has existence, uniqueness and restart laws on
+arbitrary state spaces. Feasibility follows from the state type and convexity.
+
+The oracle quality uses the existing
+[`IsApproxMinOn`](../OptimizationDynamics/Oracle/ApproxMin.lean) predicate,
+now shared with the game stability modules. For `δ : NNReal`, the tolerance at
+time `n` is `δ * A/2 * (2/(n+2))`, with `A = L * Metric.diam C ^ 2`.
+The [local proof](../OptimizationDynamics/Dynamics/FrankWolfe/InexactSmooth.lean)
+derives a true-gap descent estimate with effective constant `A * (1+δ)`.
+The approximate oracle gap need not be nonnegative.
+
+The [convergence results](../OptimizationDynamics/Convergence/FrankWolfe/Inexact.lean)
+give objective error `2 A (1+δ)/(n+2)` for `n≥1`, a true `GapLE` bound
+`9 A (1+δ)/(2(K+1))` at an actual iterate in `[K,2K]`, and objective-value
+convergence to a constructed minimum. They allow `L=0` and `δ=0` in arbitrary
+real normed spaces. Compactness also constructs a feasible oracle family for
+every nonnegative tolerance schedule; `frankWolfeInexactOracle_rates` derives
+all three guarantees from the original compact convex calculus data.
+
+The regression oracle returns `0` at time zero and exact linear minima later
+for the scalar quadratic above. Its first answer is proved not to be an exact
+minimum, and its actual first iterate is `0`. Symbolic-horizon objective and
+true-gap bounds and the minimum-limit factories are kernel checked.
+An affine objective with `L=0` also instantiates the constructed-oracle rate at
+every `n≥1`, so this boundary is tested separately from the stationary short steps.
+
+Affine-invariant curvature refinements and further
 variants remain in entry 5.08, which stays Partial. Away steps are the separate
 Unassessed entry 5.09.

@@ -7,7 +7,7 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 224 classified results.
+Summary: 228 classified results.
 
 ## Overview
 
@@ -255,6 +255,10 @@ Summary: 224 classified results.
 - **blockCoordinate**, subsequential, Global minimum cluster points without slice uniqueness: `OptimizationDynamics.cyclicBlockCoordinate_cluster_minimizer_of_convex` ([paperlib2026t])
 - **blockCoordinate**, subsequential, Constructed global-minimum cluster set and convergence of objective values: `OptimizationDynamics.cyclicBlockCoordinate_minimizing_trajectory_exists` ([paperlib2026t])
 - **blockCoordinate**, lastIterate, Constructed convergence to a unique global minimum: `OptimizationDynamics.cyclicBlockCoordinate_trajectory_tendsto_of_unique_minimizer` ([paperlib2026t])
+- **frankWolfe**, lastIterate, Constructed oracle and actual path with objective, true-gap and minimizing limits: `OptimizationDynamics.frankWolfeInexactOracle_rates` ([paperlib2026z])
+- **frankWolfe**, bestIterate, True VI gap at most 9 L diam(C)^2 (1+δ)/(2(K+1)) for an actual inexact iterate: `OptimizationDynamics.frankWolfeInexact_exists_gap_le` ([paperlib2026z])
+- **frankWolfe**, lastIterate, Actual inexact-oracle objective values converge to a constructed minimum: `OptimizationDynamics.frankWolfeInexact_exists_minimum_tendsto` ([paperlib2026z])
+- **frankWolfe**, lastIterate, Actual inexact-oracle objective error at most 2 L diam(C)^2 (1+δ)/(n+2): `OptimizationDynamics.frankWolfeInexact_objective_le` ([paperlib2026z])
 - **frankWolfe**, bestIterate, Actual exact-line-search VI gap at most 9 L diam(C)^2/(2(K+1)) in [K,2K]: `OptimizationDynamics.frankWolfeLineSearch_exists_gap_le` ([paperlib2026z])
 - **frankWolfe**, lastIterate, Actual exact-line-search objectives converge to a constructed minimum: `OptimizationDynamics.frankWolfeLineSearch_exists_minimum_tendsto` ([paperlib2026z])
 - **frankWolfe**, lastIterate, Actual exact-line-search objective error at most 2 L diam(C)^2/(n+2): `OptimizationDynamics.frankWolfeLineSearch_objective_le` ([paperlib2026z])

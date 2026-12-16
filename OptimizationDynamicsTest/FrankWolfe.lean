@@ -4,6 +4,7 @@ SPDX-License-Identifier: Apache-2.0
 -/
 
 import OptimizationDynamics.Convergence.FrankWolfe.Basic
+import OptimizationDynamics.Convergence.FrankWolfe.Inexact
 import OptimizationDynamics.Convergence.FrankWolfe.LineSearch
 import OptimizationDynamics.Convergence.FrankWolfe.ShortStep
 import Mathlib.Analysis.InnerProductSpace.Calculus
@@ -239,5 +240,100 @@ example (n : ℕ) : ¬ GapLE (fun _ : ℝ ↦ ContinuousLinearMap.id ℝ ℝ)
   intro hh
   have hz := hh (by norm_num : (-1 : ℝ) ∈ Icc (-1 : ℝ) 1)
   norm_num at hz
+
+-- This feasible oracle is genuinely inexact at time zero, then uses exact minima.
+private def inexactOracle (n : ℕ) (x : Icc (-1 : ℝ) 1) : Icc (-1 : ℝ) 1 :=
+  if n = 0 then ⟨0, by norm_num⟩ else
+    ⟨frankWolfeAtom C_compact C_nonempty (D x), frankWolfeAtom_mem _ _ _⟩
+
+private lemma inexactOracle_quality (n : ℕ) (x : Icc (-1 : ℝ) 1) :
+    IsApproxMinOn (frankWolfeInexactTolerance (Icc (-1 : ℝ) 1) 1 1 n)
+      (D x) (Icc (-1 : ℝ) 1) (inexactOracle n x : ℝ) := by
+  by_cases hn : n = 0
+  · subst n
+    have hdiam : 2 ≤ Metric.diam (Icc (-1 : ℝ) 1) := by
+      have hh := Metric.dist_le_diam_of_mem C_compact.isBounded
+        (by norm_num : (-1 : ℝ) ∈ Icc (-1 : ℝ) 1)
+        (by norm_num : (1 : ℝ) ∈ Icc (-1 : ℝ) 1)
+      norm_num [Real.dist_eq] at hh ⊢
+      exact hh
+    have hconst : IsMinOn (fun _ : ℝ ↦ (0 : ℝ)) (Icc (-1 : ℝ) 1) 0 := by
+      intro y hy
+      change (0 : ℝ) ≤ 0
+      exact le_rfl
+    have hpert : IsApproxMinOn (2 * 1) (D x) (Icc (-1 : ℝ) 1) 0 := by
+      apply IsMinOn.isApproxMinOn_of_abs_sub_le hconst (by norm_num)
+      intro y hy
+      have hxabs : |(x : ℝ)| ≤ 1 := abs_le.mpr x.2
+      have hyabs : |y| ≤ 1 := abs_le.mpr hy
+      change |0 - y * (x : ℝ)| ≤ 1
+      rw [zero_sub, abs_neg, abs_mul]
+      nlinarith [abs_nonneg y, abs_nonneg (x : ℝ)]
+    change IsApproxMinOn _ (D x) _ 0
+    apply hpert.mono_error
+    norm_num [frankWolfeInexactTolerance]
+    nlinarith
+  · simp only [inexactOracle, hn, ↓reduceIte]
+    exact IsMinOn.isApproxMinOn (frankWolfeAtom_isMinOn _ _ _)
+      (frankWolfeInexactTolerance_nonneg _ _ _ _)
+
+private def inexactPath := frankWolfeInexact Q_convex.1 inexactOracle start
+
+-- The oracle error is positive: the point returned at time zero is not an exact minimum.
+example : ¬ IsMinOn (D start) (Icc (-1 : ℝ) 1) (inexactOracle 0 start : ℝ) := by
+  intro h
+  have hh := isMinOn_iff.mp h (-1) (by norm_num : (-1 : ℝ) ∈ Icc (-1 : ℝ) 1)
+  norm_num [inexactOracle, D, start] at hh
+
+example : (inexactPath 1 : ℝ) = 0 := by
+  norm_num [inexactPath, frankWolfeInexact, scheduledIteration, frankWolfeInexactStep,
+    inexactOracle, start]
+
+example {n : ℕ} (hn : 1 ≤ n) : Q (inexactPath n) ≤
+    4 * Metric.diam (Icc (-1 : ℝ) 1) ^ 2 / ((n : ℝ) + 2) := by
+  have hh := frankWolfeInexact_objective_le
+    C_compact C_nonempty Q_convex (fun x _ ↦ Q_derivative x) D_lipschitz
+    1 inexactOracle inexactOracle_quality start (by norm_num : (0 : ℝ) ∈ Icc (-1 : ℝ) 1) hn
+  norm_num [inexactPath, Q] at hh ⊢
+  convert hh using 1
+  ring
+
+example {K : ℕ} (hK : 1 ≤ K) : ∃ k ∈ Finset.Icc K (2 * K),
+    GapLE D (Icc (-1 : ℝ) 1) (inexactPath k)
+      (9 * (Metric.diam (Icc (-1 : ℝ) 1) ^ 2 * 2) / (2 * ((K : ℝ) + 1))) := by
+  simpa [inexactPath, show (1 : ℝ) + 1 = 2 by norm_num] using
+    frankWolfeInexact_exists_gap_le C_compact C_nonempty
+    Q_convex (fun x _ ↦ Q_derivative x) D_lipschitz 1 inexactOracle inexactOracle_quality start hK
+
+example : ∃ z ∈ Icc (-1 : ℝ) 1, IsMinOn Q (Icc (-1 : ℝ) 1) z ∧
+    Filter.Tendsto (fun n ↦ Q (inexactPath n)) Filter.atTop (nhds (Q z)) :=
+  frankWolfeInexact_exists_minimum_tendsto C_compact C_nonempty Q_convex
+    (fun x _ ↦ Q_derivative x) D_lipschitz 1 inexactOracle inexactOracle_quality start
+
+-- The constructed factory requires neither an input oracle nor an input trajectory/minimum.
+example : ∃ z ∈ Icc (-1 : ℝ) 1, IsMinOn Q (Icc (-1 : ℝ) 1) z ∧
+    Filter.Tendsto (fun n ↦ Q (frankWolfeInexact Q_convex.1
+      (frankWolfeInexactOracle C_compact C_nonempty D
+        (frankWolfeInexactTolerance (Icc (-1 : ℝ) 1) 1 1)
+        (frankWolfeInexactTolerance_nonneg _ _ _)) start n)) Filter.atTop (nhds (Q z)) :=
+  (frankWolfeInexactOracle_rates C_compact C_nonempty Q_convex
+    (fun x _ ↦ Q_derivative x) D_lipschitz 1 start).2.2
+
+-- Unlike the short-step quotient rule, canonical inexact steps also optimize when L=0.
+example {n : ℕ} (hn : 1 ≤ n) :
+    (frankWolfeInexact (convex_Icc (-1 : ℝ) 1)
+      (frankWolfeInexactOracle C_compact C_nonempty
+        (fun _ ↦ ContinuousLinearMap.id ℝ ℝ)
+        (frankWolfeInexactTolerance (Icc (-1 : ℝ) 1) 0 7)
+        (frankWolfeInexactTolerance_nonneg _ _ _)) start n : ℝ) + 1 ≤ 0 := by
+  have hlip : LipschitzOnWith 0 (fun _ : ℝ ↦ ContinuousLinearMap.id ℝ ℝ)
+      (Icc (-1 : ℝ) 1) := by
+    apply LipschitzOnWith.of_dist_le_mul
+    intro x _ y _
+    simp
+  have hh := (frankWolfeInexactOracle_rates C_compact C_nonempty
+    (convexOn_id (convex_Icc (-1 : ℝ) 1)) (fun x _ ↦ hasFDerivAt_id x) hlip 7 start).1
+      (-1) (by norm_num) n hn
+  simpa using hh
 
 end OptimizationDynamicsTest.FrankWolfe

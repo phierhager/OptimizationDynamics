@@ -65,3 +65,104 @@ info: @OptimizationDynamics.frankWolfeShortStepIterate_exists_minimum_tendsto : 
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.frankWolfeShortStepIterate_exists_minimum_tendsto
+
+/--
+info: @OptimizationDynamics.scheduledIteration_exists_unique : ∀ {X : Type u_1} (step : ℕ → X → X) (x₀ : X),
+  ∃! x, OptimizationDynamics.IsIteration step x₀ x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.scheduledIteration_exists_unique
+
+/--
+info: @OptimizationDynamics.frankWolfeInexactOracle_isApproxMinOn : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {C : Set E} (hC : IsCompact C) (hne : C.Nonempty) (D : E → StrongDual ℝ E) (ε : ℕ → ℝ)
+  (hε : ∀ (n : ℕ), 0 ≤ ε n) (n : ℕ) (x : ↑C),
+  OptimizationDynamics.IsApproxMinOn (ε n) (⇑(D ↑x)) C ↑(OptimizationDynamics.frankWolfeInexactOracle hC hne D ε hε n x)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.frankWolfeInexactOracle_isApproxMinOn
+
+/--
+info: @OptimizationDynamics.frankWolfeInexact_objective_le : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {C : Set E} {f : E → ℝ} {D : E → StrongDual ℝ E} {L : NNReal},
+  IsCompact C →
+    C.Nonempty →
+      ∀ (hf : ConvexOn ℝ C f),
+        (∀ x ∈ C, HasFDerivAt f (D x) x) →
+          LipschitzOnWith L D C →
+            ∀ (δ : NNReal) (a : ℕ → ↑C → ↑C),
+              (∀ (n : ℕ) (x : ↑C),
+                  OptimizationDynamics.IsApproxMinOn (OptimizationDynamics.frankWolfeInexactTolerance C L δ n) (⇑(D ↑x))
+                    C ↑(a n x)) →
+                ∀ (x₀ : ↑C) {z : E},
+                  z ∈ C →
+                    ∀ {n : ℕ},
+                      1 ≤ n →
+                        f ↑(OptimizationDynamics.frankWolfeInexact ⋯ a x₀ n) - f z ≤
+                          2 * (↑L * Metric.diam C ^ 2 * (1 + ↑δ)) / (↑n + 2)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.frankWolfeInexact_objective_le
+
+/--
+info: @OptimizationDynamics.frankWolfeInexact_exists_gap_le : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {C : Set E} {f : E → ℝ} {D : E → StrongDual ℝ E} {L : NNReal},
+  IsCompact C →
+    C.Nonempty →
+      ∀ (hf : ConvexOn ℝ C f),
+        (∀ x ∈ C, HasFDerivAt f (D x) x) →
+          LipschitzOnWith L D C →
+            ∀ (δ : NNReal) (a : ℕ → ↑C → ↑C),
+              (∀ (n : ℕ) (x : ↑C),
+                  OptimizationDynamics.IsApproxMinOn (OptimizationDynamics.frankWolfeInexactTolerance C L δ n) (⇑(D ↑x))
+                    C ↑(a n x)) →
+                ∀ (x₀ : ↑C) {K : ℕ},
+                  1 ≤ K →
+                    ∃ k ∈ Finset.Icc K (2 * K),
+                      OptimizationDynamics.GapLE D C (↑(OptimizationDynamics.frankWolfeInexact ⋯ a x₀ k))
+                        (9 * (↑L * Metric.diam C ^ 2 * (1 + ↑δ)) / (2 * (↑K + 1)))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.frankWolfeInexact_exists_gap_le
+
+/--
+info: @OptimizationDynamics.frankWolfeInexact_exists_minimum_tendsto : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {C : Set E} {f : E → ℝ} {D : E → StrongDual ℝ E} {L : NNReal},
+  IsCompact C →
+    C.Nonempty →
+      ∀ (hf : ConvexOn ℝ C f),
+        (∀ x ∈ C, HasFDerivAt f (D x) x) →
+          LipschitzOnWith L D C →
+            ∀ (δ : NNReal) (a : ℕ → ↑C → ↑C),
+              (∀ (n : ℕ) (x : ↑C),
+                  OptimizationDynamics.IsApproxMinOn (OptimizationDynamics.frankWolfeInexactTolerance C L δ n) (⇑(D ↑x))
+                    C ↑(a n x)) →
+                ∀ (x₀ : ↑C),
+                  ∃ z ∈ C,
+                    IsMinOn f C z ∧
+                      Filter.Tendsto (fun n ↦ f ↑(OptimizationDynamics.frankWolfeInexact ⋯ a x₀ n)) Filter.atTop
+                        (nhds (f z))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.frankWolfeInexact_exists_minimum_tendsto
+
+/--
+info: @OptimizationDynamics.frankWolfeInexactOracle_rates : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {C : Set E} {f : E → ℝ} {D : E → StrongDual ℝ E} {L : NNReal} (hC : IsCompact C)
+  (hne : C.Nonempty) (hf : ConvexOn ℝ C f),
+  (∀ x ∈ C, HasFDerivAt f (D x) x) →
+    LipschitzOnWith L D C →
+      ∀ (δ : NNReal) (x₀ : ↑C),
+        have a :=
+          OptimizationDynamics.frankWolfeInexactOracle hC hne D (OptimizationDynamics.frankWolfeInexactTolerance C L δ)
+            ⋯;
+        have x := OptimizationDynamics.frankWolfeInexact ⋯ a x₀;
+        (∀ z ∈ C, ∀ (n : ℕ), 1 ≤ n → f ↑(x n) - f z ≤ 2 * (↑L * Metric.diam C ^ 2 * (1 + ↑δ)) / (↑n + 2)) ∧
+          (∀ (K : ℕ),
+              1 ≤ K →
+                ∃ k ∈ Finset.Icc K (2 * K),
+                  OptimizationDynamics.GapLE D C (↑(x k)) (9 * (↑L * Metric.diam C ^ 2 * (1 + ↑δ)) / (2 * (↑K + 1)))) ∧
+            ∃ z ∈ C, IsMinOn f C z ∧ Filter.Tendsto (fun n ↦ f ↑(x n)) Filter.atTop (nhds (f z))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.frankWolfeInexactOracle_rates

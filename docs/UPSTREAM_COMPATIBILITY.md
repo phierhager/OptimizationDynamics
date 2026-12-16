@@ -969,7 +969,7 @@ values converge to a constructed minimum. The real normed ambient space need
 not be complete or finite dimensional, and zero Lipschitz constants are allowed.
 Actual oscillating scalar paths and theorem factories are checked in the
 [regression file](../OptimizationDynamicsTest/FrankWolfe.lean). The full source's
-inexact oracle model and affine-invariant curvature abstraction are not adopted.
+affine-invariant curvature abstraction is not adopted.
 
 The [line-search source](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Optimization/FrankWolfe/LineSearch.lean)
 was also read in full (780 lines, blob `3abceab26556dd9ac20b19732b1e6b62bd8bfc7e`).
@@ -994,3 +994,21 @@ The regression file checks exact first updates to zero, symbolic-horizon rate an
 gap factories, constructed minimum limits, and an actual stationary nonoptimal
 affine short-step path at zero smoothness. The strong-convex-set file's header was
 inspected only. Dependency and toolchain pins remain unchanged.
+
+The same fully read conditional-gradient source also supplies the decaying
+inexact-oracle accuracy and effective constant `L diam(C)^2 (1+δ)`. The adaptation
+reuses the existing `IsApproxMinOn` predicate, extracted from game stability
+into a shared oracle module with the old public names preserved. Feasible
+oracle maps and a shared scheduled-iteration constructor produce the actual
+path. A generic endpoint version of the shared descent lemma derives the local
+model; the existing scalar engines yield objective and true VI gap bounds and
+objective-value convergence to a constructed minimum. Compactness constructs
+an oracle family meeting every prescribed nonnegative tolerance schedule, so
+the combined factory needs neither a supplied oracle nor a trajectory/minimum.
+The source's separate oracle and trajectory predicates are not adopted.
+
+Regressions include an actual positive-error oracle answer that is not an exact
+linear minimum, its first update, symbolic-horizon objective and true-gap rates,
+and both generic and constructed-oracle minimizing limits. Zero smoothness and
+zero error are allowed in the theorem statements; an affine zero-smoothness
+constructed-oracle rate is also tested at symbolic horizons. Dependency pins are unchanged.

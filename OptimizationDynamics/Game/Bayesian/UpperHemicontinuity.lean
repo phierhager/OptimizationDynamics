@@ -11,6 +11,7 @@ import OptimizationDynamics.Game.Bayesian.ExAnte
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.ForMathlib.Topology.ContinuousMap.Bounded.Lipschitz
 import OptimizationDynamics.ForMathlib.Probability.Kernel.WeakContinuity
+public import OptimizationDynamics.Game.Stability
 
 /-!
 # Upper hemicontinuity of Bayes–Nash equilibria

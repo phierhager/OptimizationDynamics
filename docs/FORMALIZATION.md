@@ -176,6 +176,20 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 
 ## Stochastic approximation, online learning, and games
 
+- [Actual-path Markov strong laws](MARKOV_STRONG_LAW.md) construct the invariant
+  law and Poisson bias from original finite common-minorization rows, then prove
+  almost-sure sampled empirical-average limits for every real observable and
+  every initial probability. Native martingale differences and ordered weighted
+  series convergence supply the shared strong-law engine; a bounded Poisson bias
+  also covers general standard-Borel kernels and periodic chain examples.
+
+- [Actual sampled laws and transport gluing](SAMPLED_LAWS_AND_GLUING.md) identify
+  every coordinate probability of the constructed Markov and stationary controlled
+  paths with the original kernel-law iterate, and transfer Wasserstein and weak
+  mixing estimates. Native disintegration constructs conditional-product triples
+  with prescribed original pair marginals; the native triangle interface reuses
+  the broader existing finite-measure Wasserstein-1 theorem.
+
 - [Couplings and Wasserstein mixing](COUPLING_MIXING.md) propagate existing
   couplings through original joint kernels and derive geometric contraction of
   actual marginal-law iterates. Original measurable random updates construct

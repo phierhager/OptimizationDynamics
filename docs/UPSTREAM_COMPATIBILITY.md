@@ -1565,3 +1565,87 @@ weak-convergence proof, joint-kernel and random-map constructions, other mixing
 proofs, regression files and taxonomy changes are unchanged. This adaptation
 belongs to the P2 integration of `c2c00da967c60a0b57993f4e3adb2d1f40e5a5b1`;
 the upstream branch itself is not modified.
+
+
+## Actual sampled marginals and native disintegration gluing
+
+The native Ionescu–Tulcea finite-prefix consistency identity was audited before
+connecting the existing law iteration and path constructions. Mapping its last
+coordinate proves the original kernel's marginal recurrence without regular
+conditional distributions or a standard-Borel assumption. The
+[marginal module](../OptimizationDynamics/Probability/MarkovMarginal.lean)
+reuses this identity and the existing exact initial law. It connects the actual
+stationary controlled path through the already proved induced-kernel trajectory
+identity. The [mixing bridge](../OptimizationDynamics/Convergence/MarkovChain/TrajectoryMixing.lean)
+then transfers existing estimates to actual sampled coordinate probabilities.
+
+Upstream `0949bee67dc788d4d4b1cb917e75997d30c6c59e` adds a conditional-product
+gluing construction. This P2 branch already has broader finite-mass gluing and
+the unbundled extended triangle, so the additional construction is kept in its
+own module without replacing the existing contracts.
+Native `Measure.condKernel`, its Markov instance and `Measure.disintegrate`
+provide conditional kernels and the exact reconstruction of each original pair
+law. Native products of these kernels construct the outside coordinates given
+the shared middle state. Exact kernel-product marginals and measure composition
+prove both prescribed pair laws of the resulting triple. The outside spaces
+need to be standard Borel, while the middle space is an arbitrary measurable
+space. Original joint probabilities supply finite measures and the needed
+nonempty outside spaces.
+
+The [conditional-product module](../OptimizationDynamics/ForMathlib/Probability/Wasserstein/ConditionalGluing.lean)
+reuses `IsCoupling` and the original Wasserstein-1 cost. The pointwise extended
+metric triangle inequality bounds the cost of the constructed outside coupling;
+the incoming native-probability triangle is instead explicitly named
+`MeasureTheory.ProbabilityMeasure.wassersteinOneEDist_triangle` and proved from
+the already existing broader `ProbabilityTheory.wassersteinOneEDist_triangle`.
+Its supporting folklore status records this reuse without adding a duplicate
+headline. The original general gluing source and all old pins are unchanged.
+The incoming gluing regression changes its import and this one triangle call;
+the actual sampled-law and mixing sources and regression are unchanged.
+No transport metric, optimal-plan engine or stochastic calculus is recreated. Toolchain and
+dependency pins are unchanged. The [guide](SAMPLED_LAWS_AND_GLUING.md) records
+scope and regressions for actual Gaussian and controlled sampled coordinates,
+correlated original pair laws and exact point-mass transport costs.
+
+
+## Native martingale-series convergence and actual Markov ergodic limits
+
+Native `Probability.StrongLaw` was audited: its strong-law engine treats
+identically distributed pairwise independent variables. The local martingale
+convergence module already proves a.e. convergence of ordered martingale partial
+sums under summable second moments. That existing engine is reused for the
+original differences divided by `n + 1`. Native conditional-expectation scalar
+linearity, `MemLp` scaling and real p-series summability derive its hypotheses.
+No new martingale convergence or stochastic-calculus engine is built.
+
+Native `Filter.Tendsto.cesaro` in `Analysis.Asymptotics.SpecificAsymptotics` is
+reused after an exact finite summation-by-parts identity. The new
+[Kronecker lemma](../OptimizationDynamics/ForMathlib/Analysis/SpecificLimits/Kronecker.lean)
+uses ordered partial-sum convergence, which need not imply native unconditional
+`Summable`. The alternating-harmonic regression proves both ordered convergence
+and failure of absolute summability. The shared
+[martingale strong-law module](../OptimizationDynamics/ForMathlib/Probability/Martingale/StrongLaw.lean)
+then derives the weighted-variance, uniform-variance and bounded-difference laws
+with native filtration, conditional expectation and integrability predicates.
+
+The actual chain's next-step conditional identity is the previously proved
+identity under its constructed Ionescu–Tulcea path law. It derives the bounded
+Poisson martingale differences. Existing `FiniteKernel.integral_toKernel`
+identifies the finite matrix operator with the native kernel integral; the
+existing finite invariant-law and Poisson Green-series engines construct both
+objects from original common-minorization data. These APIs are reused directly
+in the [sampled strong-law module](../OptimizationDynamics/Convergence/MarkovChain/StrongLaw.lean).
+
+The finite result is recorded as an adaptation of [norris1997], Section 1.10:
+common minorization permits transient states, and the actual invariant law and
+Poisson bias are constructed before the sampled empirical limit. Regressions
+cover persistent random transitions, an absorbing transient state, and a
+periodic chain with a computed original Poisson bias. The
+[guide](MARKOV_STRONG_LAW.md) distinguishes these actual pathwise limits from
+marginal mixing and records the remaining Harris and unbounded-observable
+extensions. This integration retains all three new strong-law source modules
+and both regression files byte-for-byte from
+`055671a9d22d064324fe4c3038fd82f61587d29d`. Together with its parent sampled-law
+commit, all twenty incoming contracts follow the existing 1,018 P2-branch pins,
+with only the native triangle namespace adaptation described above. Toolchain
+and dependency pins are unchanged, and the first agent's branch is not modified.

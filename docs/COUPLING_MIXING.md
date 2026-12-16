@@ -64,9 +64,15 @@ attracts every point-started law. State-independent sampling tests the zero-rate
 case. At the boundary `q = 1`, the identity update preserves two laws at distance
 one, so neither mixing nor uniqueness follows.
 
-Finite standard-Borel measure gluing is available separately in the
-[P2 gluing development](WASSERSTEIN_GLUING.md). General measurable coupling
-selection, infinite-mass gluing and transport completeness,
+[Actual sampled coordinate laws](SAMPLED_LAWS_AND_GLUING.md), including stationary
+controlled coordinates, agree with the original kernel-law iterations and
+inherit their Wasserstein and weak mixing estimates. The same guide records an
+explicit conditional-product triple retaining both original adjacent pair laws,
+alongside the broader [finite measure gluing theorem](WASSERSTEIN_GLUING.md).
+[W1 completeness](WASSERSTEIN_ONE_COMPLETENESS.md) constructs actual limits in
+the finite-first-moment metric on complete second-countable Borel metric states.
+
+General measurable coupling selection, infinite-mass gluing and W2 completeness,
 noncontractive Wasserstein mixing, and raw invariant-law construction on
 nonproper complete state spaces remain further scope. The taxonomy adds the
 `markovChain` problem and `wassersteinOne` convergence mode while preserving all

@@ -716,6 +716,38 @@ invariant-law construction on nonproper complete states remain separate.
 The integrated branch runs every quality gate before the merge commit, without
 changing the first agent's branch or dependency pins.
 
+Upstream `0949bee67dc788d4d4b1cb917e75997d30c6c59e` identifies actual sampled
+Markov and stationary controlled coordinate laws with original kernel-law
+iterates, then transfers the existing transport and native weak mixing bounds.
+The marginal, mixing and sampled-coordinate regression files are preserved
+exactly. Its explicit conditional-product gluing is retained separately in
+`Wasserstein.ConditionalGluing`; the earlier broader finite-mass gluing source
+and its canonical triangle remain unchanged. The incoming probability triangle
+is namespaced as `MeasureTheory.ProbabilityMeasure.wassersteinOneEDist_triangle`
+and proved directly from the existing unbundled theorem. The gluing regression
+changes only this call and its import. The wrapper is supporting folklore,
+without a duplicate headline or P2 coverage credit.
+
+Its successor `055671a9d22d064324fe4c3038fd82f61587d29d` proves arithmetic
+Kronecker convergence from ordered weighted partial sums, native martingale
+strong laws from weighted second moments or bounded differences, and actual
+Markov-path empirical limits from a bounded Poisson bias. Original finite
+common-minorization rows construct both the invariant law and Poisson bias.
+All three source modules and both regression files are retained exactly.
+Persistent random transitions, a transient absorbing state, periodic paths and
+conditionally convergent alternating harmonic weights test the stated scope.
+The finite ergodic result records its adapted relation to Norris, Section 1.10;
+the other new headlines are folklore. This reuses the existing martingale-series,
+trajectory, Poisson and invariant-law foundations instead of duplicating them.
+
+All twenty incoming contracts follow the existing 1,018 pins, with the single
+namespace adaptation above. Entry 4.09 gains exact pathwise evidence; 4.11 and
+4.13 gain actual-coordinate and conditional-product evidence. P2 labels and
+counts are unchanged. Full integrated gates precede the merge commit, with
+dependency pins and the first agent's branch unchanged. General Harris and
+unbounded-observable laws, measurable coupling selection, infinite-mass
+gluing and W2 completeness remain separate.
+
 ## Existing P2 foundations, without inflated coverage
 
 - Finite discounted MFGs already construct occupancies, consistent equilibria,

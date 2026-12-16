@@ -70,6 +70,8 @@ public import OptimizationDynamics.Convergence.Inertial.NesterovLimit
 public import OptimizationDynamics.Convergence.Langevin.Synchronous
 public import OptimizationDynamics.Convergence.MarkovChain.Ergodic
 public import OptimizationDynamics.Convergence.MarkovChain.Mixing
+public import OptimizationDynamics.Convergence.MarkovChain.StrongLaw
+public import OptimizationDynamics.Convergence.MarkovChain.TrajectoryMixing
 public import OptimizationDynamics.Convergence.MarkovChain.Wasserstein
 public import OptimizationDynamics.Convergence.MeanField.FiniteFictitiousPlay
 public import OptimizationDynamics.Convergence.Minty.Discrete
@@ -301,6 +303,7 @@ public import OptimizationDynamics.ForMathlib.Analysis.ODE.GlobalLipschitz
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.Nagumo
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.Piecewise
 public import OptimizationDynamics.ForMathlib.Analysis.SpecialFunctions.ExpQuadratic
+public import OptimizationDynamics.ForMathlib.Analysis.SpecificLimits.Kronecker
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Constructions.PiUpdate
 public import OptimizationDynamics.ForMathlib.MeasureTheory.CutoffIntegral
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Function.StronglyMeasurable.Caratheodory
@@ -343,6 +346,7 @@ public import OptimizationDynamics.ForMathlib.Probability.Kernel.WeakContinuity
 public import OptimizationDynamics.ForMathlib.Probability.Martingale.Convergence
 public import OptimizationDynamics.ForMathlib.Probability.Martingale.MartingaleType
 public import OptimizationDynamics.ForMathlib.Probability.Martingale.RobbinsSiegmund
+public import OptimizationDynamics.ForMathlib.Probability.Martingale.StrongLaw
 public import OptimizationDynamics.ForMathlib.Probability.Moments.HoeffdingRange
 public import OptimizationDynamics.ForMathlib.Probability.Moments.SubGaussian
 public import OptimizationDynamics.ForMathlib.Probability.Process.Filtration
@@ -351,6 +355,7 @@ public import OptimizationDynamics.ForMathlib.Probability.Quantile.Basic
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Barycenter
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Basic
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Compact
+public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.ConditionalGluing
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.CountableGluing
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Geodesic
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Gluing
@@ -497,6 +502,7 @@ public import OptimizationDynamics.Probability.FosterLyapunov
 public import OptimizationDynamics.Probability.FreshSampling
 public import OptimizationDynamics.Probability.FreshSamplingProduct
 public import OptimizationDynamics.Probability.ImportanceWeighting
+public import OptimizationDynamics.Probability.MarkovMarginal
 public import OptimizationDynamics.Probability.MartingaleDifference
 public import OptimizationDynamics.Probability.MeanSquareContraction
 public import OptimizationDynamics.Probability.OracleNoise

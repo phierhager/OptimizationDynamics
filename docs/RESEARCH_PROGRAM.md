@@ -43,7 +43,7 @@ stated in its evidence. **Partial** identifies a restricted theorem, interface-o
 or a remaining generalization. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 20 Checked, 137 Partial, 478 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 20 Checked, 138 Partial, 477 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -149,7 +149,7 @@ its existing local and upstream coverage and select a precise full or restricted
 | 4.15 | Martingale central limit theorems. | Unassessed | — |
 | 4.16 | Freedman and Bernstein inequalities. | Unassessed | — |
 | 4.17 | Self-normalized concentration inequalities. | Unassessed | — |
-| 4.18 | Concentration under Markovian sampling. | Unassessed | — |
+| 4.18 | Concentration under Markovian sampling. | Partial | [Actual-path concentration](MARKOV_CONCENTRATION.md): Original finite stochastic rows and positive common minorization construct an invariant law and Poisson bias with derived norm bound, then give explicit two-sided empirical-average exponential tails from every native initial probability. General standard-Borel kernels with bounded measurable Poisson solutions are covered. Original adaptedness, conditional centering and boundedness derive the shared Azuma–Hoeffding engine through existing conditional MGF results. Persistent and transient chains test actual paths, the full-minorization endpoint and sharper explicitly computed biases. General Harris-chain concentration, unbounded observables, sharper mixing dependence and variance-sensitive estimates remain. |
 | 4.19 | Brownian motion integration. | Unassessed | — |
 | 4.20 | Itô integral and Itô formula integration. | Unassessed | — |
 | 4.21 | SDE existence and uniqueness. | Unassessed | — |

@@ -483,3 +483,54 @@ info: @OptimizationDynamics.FiniteProbability.markovChain_sampled_ergodic_strong
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.FiniteProbability.markovChain_sampled_ergodic_strong_law
+
+/--
+info: @OptimizationDynamics.markovOperator_norm_le : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  (K : ProbabilityTheory.Kernel S S) [ProbabilityTheory.IsMarkovKernel K] {b : S → ℝ} (M : NNReal),
+  (∀ (x : S), ‖b x‖ ≤ ↑M) → ∀ (x : S), ‖OptimizationDynamics.markovOperator K b x‖ ≤ ↑M
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.markovOperator_norm_le
+
+/--
+info: @OptimizationDynamics.poissonDifference_stronglyMeasurable : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  (K : ProbabilityTheory.Kernel S S) {b : S → ℝ},
+  MeasureTheory.StronglyMeasurable b →
+    ∀ (n : ℕ), MeasureTheory.StronglyMeasurable (OptimizationDynamics.poissonDifference K b n)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.poissonDifference_stronglyMeasurable
+
+/--
+info: @OptimizationDynamics.poissonDifference_bound : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  (K : ProbabilityTheory.Kernel S S) [ProbabilityTheory.IsMarkovKernel K] {b : S → ℝ} (M : NNReal),
+  (∀ (x : S), ‖b x‖ ≤ ↑M) → ∀ (n : ℕ) (ω : ℕ → S), ‖OptimizationDynamics.poissonDifference K b n ω‖ ≤ ↑(2 * M)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.poissonDifference_bound
+
+/--
+info: @OptimizationDynamics.poissonDifference_condExp : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  (K : ProbabilityTheory.Kernel S S) [inst_1 : ProbabilityTheory.IsMarkovKernel K] [StandardBorelSpace S] [Nonempty S]
+  (μ : MeasureTheory.Measure S) [MeasureTheory.IsProbabilityMeasure μ] {b : S → ℝ},
+  MeasureTheory.StronglyMeasurable b →
+    ∀ (M : NNReal),
+      (∀ (x : S), ‖b x‖ ≤ ↑M) →
+        ∀ (n : ℕ),
+          (OptimizationDynamics.markovTrajectoryMeasure K μ)[OptimizationDynamics.poissonDifference K b n |
+              ↑MeasureTheory.Filtration.piLE n] =ᵐ[OptimizationDynamics.markovTrajectoryMeasure K μ]
+            0
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.poissonDifference_condExp
+
+/--
+info: @OptimizationDynamics.poissonDifference_telescope : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  (K : ProbabilityTheory.Kernel S S) (b f : S → ℝ) (c : ℝ),
+  (∀ (x : S), b x - OptimizationDynamics.markovOperator K b x = f x - c) →
+    ∀ (ω : ℕ → S) (n : ℕ),
+      ∑ k ∈ Finset.range n, (f (ω k) - c) =
+        b (ω 0) - b (ω n) + ∑ k ∈ Finset.range n, OptimizationDynamics.poissonDifference K b k ω
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.poissonDifference_telescope

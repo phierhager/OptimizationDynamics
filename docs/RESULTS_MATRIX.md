@@ -7,7 +7,7 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 241 classified results.
+Summary: 243 classified results.
 
 ## Overview
 
@@ -16,8 +16,8 @@ Summary: 241 classified results.
 | General |  |  |  | Regret |  | Regret | Regret |  | Regret |  |  | Last iterate | Last iterate | Last iterate, Subsequential | Last iterate |  |  |  | Last iterate |  |  |  |  |  | Last iterate |  |  |  |  |  | Flow tracking | Last iterate |  |  | Regret |  |  |  |  | Flow tracking |  |  |  |  | Last iterate |  |  | Last iterate | Last iterate |
 | Discounted mdp |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate | Last iterate | Last iterate | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | Discounted stochastic game |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Finite markov chain |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Almost sure, In expectation, Total variation |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Markov chain |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Almost sure, Last iterate, Wasserstein one |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Finite markov chain |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Almost sure, High probability, In expectation, Total variation |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Markov chain |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Almost sure, High probability, Last iterate, Wasserstein one |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | Monotone |  |  |  |  |  |  | Best iterate, Ergodic, High probability, In expectation, Last iterate |  |  | Last iterate | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | Strongly monotone |  |  |  |  |  |  |  |  |  | Last iterate | Last iterate |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  | Last iterate |  |  |
 | Cocoercive |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -121,12 +121,14 @@ Summary: 241 classified results.
 - **markovTransition**, inExpectation, 2 times Poisson-bias norm / horizon: `OptimizationDynamics.FiniteProbability.markovChain_expected_average_error_le` (folklore)
 - **markovTransition**, totalVariation, (1 - minorization mass)^n times initial distance: `OptimizationDynamics.FiniteProbability.markovChain_l1_error_le` (folklore)
 - **markovTransition**, totalVariation, (1 - minorization mass)^n: `OptimizationDynamics.FiniteProbability.markovChain_l1_mixing_le` (folklore)
+- **markovTransition**, highProbability, Doeblin sampled-average exponential tail with explicit bias: `OptimizationDynamics.FiniteProbability.markovChain_sampled_ergodic_concentration` (folklore)
 - **markovTransition**, almostSure, almost-sure actual sampled empirical averages: `OptimizationDynamics.FiniteProbability.markovChain_sampled_ergodic_strong_law` ([norris1997], Section 1.10, ergodic theorem)
 - **markovTransition**, totalVariation, uniform geometric mixing: `OptimizationDynamics.FiniteProbability.markovChain_total_variation_convergence` (folklore)
 
 ### `markovChain`
 
 - **markovTransition**, lastIterate, weak convergence of actual stationary controlled marginals: `OptimizationDynamics.ControlledMarkovProcess.stationary_trajectory_weak_convergence` (folklore)
+- **markovTransition**, highProbability, two-sided exponential sampled-average tail with endpoint correction: `OptimizationDynamics.markovChain_poisson_concentration` (folklore)
 - **markovTransition**, almostSure, almost-sure sampled empirical-average convergence: `OptimizationDynamics.markovChain_poisson_strong_law` (folklore)
 - **markovTransition**, wassersteinOne, q^n times initial cost for sampled laws: `OptimizationDynamics.markovTrajectory_wasserstein_error_bound` (folklore)
 - **markovTransition**, lastIterate, weak convergence of actual sampled coordinate laws: `OptimizationDynamics.markovTrajectory_weak_convergence` (folklore)

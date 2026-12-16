@@ -1620,3 +1620,28 @@ periodic chain with a computed original Poisson bias. The
 [guide](MARKOV_STRONG_LAW.md) distinguishes these actual pathwise limits from
 marginal mixing and records the remaining Harris and unbounded-observable
 extensions. Toolchain and dependency pins are unchanged.
+
+
+## Existing conditional MGF machinery and actual Markov concentration
+
+The pinned mathlib and local API audit found the needed concentration engine
+already present. Local `hasCondSubgaussianMGF_of_abs_le_of_condExp_eq_zero`
+derives the conditional Hoeffding proxy from original boundedness and native
+conditional centering. Existing `hasSubgaussianMGF_sum_range_of_conditional_succ`
+already handles differences measurable at history time `n + 1` and centered
+given history time `n`. Existing `HasSubgaussianMGF.measureReal_abs_ge_le` gives
+the two-sided tail. The new [bounded-difference wrapper](../OptimizationDynamics/Probability/MartingaleConcentration.lean)
+composes these APIs; it does not introduce another sum or exponential-martingale
+engine. The default import closure remains subject to the existing import gate.
+
+The [shared Poisson innovations](../OptimizationDynamics/Probability/PoissonMartingale.lean)
+extract the original process, future measurability, actual-path conditional
+centering, uniform bound and exact telescope from the existing strong-law proof.
+The strong-law public statements are preserved. Native `tsum_of_norm_bounded`
+and `hasSum_geometric_of_lt_one` bound the existing original finite Green series
+by `2‖f‖/δ`. Original stochastic rows and minorization therefore construct the
+invariant law, bias and explicit [sampled-average concentration](MARKOV_CONCENTRATION.md)
+from every initial probability. No external Markov or stochastic-calculus
+package is added. The conservative quadratic minorization dependence is stated
+explicitly; variance-sensitive and general Harris-chain concentration are not
+claimed.

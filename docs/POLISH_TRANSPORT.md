@@ -78,7 +78,8 @@ minimization reuse the pinned mathlib implementation.
 ## Remaining scope
 
 Strong duality, optimal transport maps, optimizer uniqueness, W1/W2 completeness,
-weak-plus-moment convergence criteria, Wasserstein geodesics and displacement
-convexity remain. General JKO minimizer existence additionally needs compactness
+weak-plus-moment convergence criteria, general geodesic-state and entropy/interaction
+displacement convexity remain. [Banach displacement geodesics and actual convex
+potential inequalities](DISPLACEMENT_GEODESICS.md) are constructed. General JKO minimizer existence additionally needs compactness
 and lower semicontinuity of its actual varying-measure objective and energy.
 The new potential-energy result does not establish entropy or diffusion limits.

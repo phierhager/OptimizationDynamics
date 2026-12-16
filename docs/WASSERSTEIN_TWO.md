@@ -108,6 +108,7 @@ Portmanteau proofs.
 for extended nonnegative lower-semicontinuous costs. Completeness, convergence
 criteria and general Wp geometry remain separate developments. The metric
 construction assumes no complete-space instance or optimal plan.
-Geodesics, displacement convexity, barycenters, JKO minimizer existence and PDE
-limits remain in the [P2 dependency plan](P2_FORMALIZATION.md). Entry 23.01 stays
+[Banach displacement geodesics and convex potential inequalities](DISPLACEMENT_GEODESICS.md)
+are constructed. General geodesic-state geometry, entropy/interaction displacement
+convexity, barycenters, JKO minimizer existence and PDE limits remain in the [P2 dependency plan](P2_FORMALIZATION.md). Entry 23.01 stays
 Partial.

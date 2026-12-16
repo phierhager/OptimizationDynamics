@@ -899,6 +899,9 @@
 "ProbabilityTheory.exists_optimal_wassersteinOneCoupling" = "Attainment of the original extended Wasserstein-1 coupling infimum on complete separable metric states"
 "ProbabilityTheory.exists_optimal_wassersteinTwoCoupling" = "Attainment of the original quadratic transport coupling infimum on complete separable metric states"
 
+"ProbabilityTheory.WassersteinTwoProbability.displacementInterpolation_dist" = "Constructed constant-speed Wasserstein-2 displacement geodesics on separable real Banach states"
+"ProbabilityTheory.WassersteinTwoProbability.displacementInterpolation_potential_le" = "Displacement convexity of actual extended nonnegative convex potential energies"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

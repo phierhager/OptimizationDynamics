@@ -76,6 +76,7 @@ for extended nonnegative lower-semicontinuous costs. W1 completeness when the
 state space is complete, a characterization of W1 convergence by weak convergence and moment
 control and general Wp geometry remain unproved. [Extended W2 geometry and
 the actual second-moment metric](WASSERSTEIN_TWO.md) are proved. No complete-space instance
-is assumed for this metric domain. General measure optimization, geodesics,
-displacement convexity, JKO minimizer existence and PDE limits remain in the
+is assumed for this metric domain. [Banach W2 displacement geodesics and convex potential inequalities](DISPLACEMENT_GEODESICS.md)
+are constructed. General measure optimization, general geodesic states,
+entropy/interaction displacement convexity, JKO minimizer existence and PDE limits remain in the
 [P2 dependency plan](P2_FORMALIZATION.md). Roadmap entry 23.01 stays Partial.

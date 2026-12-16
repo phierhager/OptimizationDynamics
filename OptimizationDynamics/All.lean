@@ -324,6 +324,7 @@ public import OptimizationDynamics.ForMathlib.Probability.Process.Filtration
 public import OptimizationDynamics.ForMathlib.Probability.Quantile.Basic
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Basic
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Compact
+public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Geodesic
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Gluing
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.One
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Real

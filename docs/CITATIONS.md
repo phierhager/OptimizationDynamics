@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 665 literature results, 2 original results, 310 folklore facts.
+Summary: 665 literature results, 2 original results, 312 folklore facts.
 
 ## Results from the literature
 
@@ -978,6 +978,8 @@ Summary: 665 literature results, 2 original results, 310 folklore facts.
 | `ProbabilityTheory.WassersteinOneProbability.firstMoment_lt_top_iff` | Finiteness of a probability first moment is independent of its basepoint. |
 | `ProbabilityTheory.WassersteinOneProbability.isometry_dirac` | Actual Dirac probabilities embed the original metric space isometrically into W1. |
 | `ProbabilityTheory.WassersteinTwoProbability.continuous_toProbabilityMeasure` | The native probability projection is weakly continuous through the proved W1 projection. |
+| `ProbabilityTheory.WassersteinTwoProbability.displacementInterpolation_dist` | The constructed displacement curve has exact constant W2 speed on the unit interval, on complete second-countable real normed Borel states. The curve, its finite moments and its optimal coupling are constructed from the two marginals. |
+| `ProbabilityTheory.WassersteinTwoProbability.displacementInterpolation_potential_le` | Actual extended nonnegative convex potential energies are displacement convex along the constructed W2 geodesic. Only pointwise convexity, nonnegativity and measurability of the original potential are inputs; infinite energies are included. |
 | `ProbabilityTheory.WassersteinTwoProbability.dist_sq_eq_cost` | The constructed squared metric distance is exactly the original real quadratic transport cost on its finite-second-moment domain. |
 | `ProbabilityTheory.WassersteinTwoProbability.isometry_dirac` | Actual Dirac probabilities embed the original metric space isometrically into W2. |
 | `ProbabilityTheory.WassersteinTwoProbability.lipschitzWith_toWassersteinOneProbability` | The actual second-moment to first-moment map is 1-Lipschitz by W1 ≤ W2. |

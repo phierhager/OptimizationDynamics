@@ -301,3 +301,195 @@ info: @ODE.IsMarchaudMap.solution_spec : ∀ {E : Type u_1} [inst : NormedAddCom
 -/
 #guard_msgs (whitespace := lax) in
 #check @ODE.IsMarchaudMap.solution_spec
+
+/--
+info: @ProbabilityTheory.WassersteinTwoProbability.displacementInterpolation_dist : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E]
+  [inst_4 : SecondCountableTopology E] {o : E} (μ ν : ProbabilityTheory.WassersteinTwoProbability o)
+  [inst_5 : CompleteSpace E] (s t : ↑unitInterval),
+  dist (μ.displacementInterpolation ν s) (μ.displacementInterpolation ν t) = dist ↑s ↑t * dist μ ν
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinTwoProbability.displacementInterpolation_dist
+
+/--
+info: @ProbabilityTheory.WassersteinTwoProbability.displacementInterpolation_potential_le : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E]
+  [inst_4 : SecondCountableTopology E] {o : E} (μ ν : ProbabilityTheory.WassersteinTwoProbability o)
+  [inst_5 : CompleteSpace E] {V : E → ℝ},
+  Measurable V →
+    ConvexOn ℝ Set.univ V →
+      (∀ (x : E), 0 ≤ V x) →
+        ∀ (t : ↑unitInterval),
+          ∫⁻ (x : E), ENNReal.ofReal (V x) ∂↑(μ.displacementInterpolation ν t).toProbabilityMeasure ≤
+            ENNReal.ofReal (1 - ↑t) * ∫⁻ (x : E), ENNReal.ofReal (V x) ∂↑μ.toProbabilityMeasure +
+              ENNReal.ofReal ↑t * ∫⁻ (x : E), ENNReal.ofReal (V x) ∂↑ν.toProbabilityMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinTwoProbability.displacementInterpolation_potential_le
+
+/--
+info: @ProbabilityTheory.IsCoupling.lintegral_lineMap_convex_le : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
+  {π : MeasureTheory.Measure (E × E)} {μ ν : MeasureTheory.Measure E},
+  ProbabilityTheory.IsCoupling π μ ν →
+    ∀ {V : E → ℝ},
+      Measurable V →
+        ConvexOn ℝ Set.univ V →
+          (∀ (x : E), 0 ≤ V x) →
+            ∀ {t : ℝ},
+              t ∈ Set.Icc 0 1 →
+                ∫⁻ (x : E), ENNReal.ofReal (V x) ∂MeasureTheory.Measure.map (fun p ↦ (AffineMap.lineMap p.1 p.2) t) π ≤
+                  ENNReal.ofReal (1 - t) * ∫⁻ (x : E), ENNReal.ofReal (V x) ∂μ +
+                    ENNReal.ofReal t * ∫⁻ (y : E), ENNReal.ofReal (V y) ∂ν
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.IsCoupling.lintegral_lineMap_convex_le
+
+/--
+info: @ProbabilityTheory.WassersteinTwoProbability.couplingInterpolation_toProbabilityMeasure : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E]
+  [inst_4 : SecondCountableTopology E] {o : E} (μ ν : ProbabilityTheory.WassersteinTwoProbability o)
+  (π : MeasureTheory.ProbabilityMeasure (E × E))
+  (hπ : ProbabilityTheory.IsCoupling ↑π ↑μ.toProbabilityMeasure ↑ν.toProbabilityMeasure) (t : ↑unitInterval),
+  (μ.couplingInterpolation ν π hπ t).toProbabilityMeasure = π.map fun p ↦ (AffineMap.lineMap p.1 p.2) ↑t
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinTwoProbability.couplingInterpolation_toProbabilityMeasure
+
+/--
+info: @ProbabilityTheory.WassersteinTwoProbability.couplingInterpolation_zero : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : SecondCountableTopology E]
+  {o : E} (μ ν : ProbabilityTheory.WassersteinTwoProbability o) (π : MeasureTheory.ProbabilityMeasure (E × E))
+  (hπ : ProbabilityTheory.IsCoupling ↑π ↑μ.toProbabilityMeasure ↑ν.toProbabilityMeasure),
+  μ.couplingInterpolation ν π hπ 0 = μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinTwoProbability.couplingInterpolation_zero
+
+/--
+info: @ProbabilityTheory.WassersteinTwoProbability.couplingInterpolation_one : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : SecondCountableTopology E]
+  {o : E} (μ ν : ProbabilityTheory.WassersteinTwoProbability o) (π : MeasureTheory.ProbabilityMeasure (E × E))
+  (hπ : ProbabilityTheory.IsCoupling ↑π ↑μ.toProbabilityMeasure ↑ν.toProbabilityMeasure),
+  μ.couplingInterpolation ν π hπ 1 = ν
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinTwoProbability.couplingInterpolation_one
+
+/--
+info: @ProbabilityTheory.WassersteinTwoProbability.couplingInterpolation_cost_le : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E]
+  [inst_4 : SecondCountableTopology E] {o : E} (μ ν : ProbabilityTheory.WassersteinTwoProbability o)
+  (π : MeasureTheory.ProbabilityMeasure (E × E))
+  (hπ : ProbabilityTheory.IsCoupling ↑π ↑μ.toProbabilityMeasure ↑ν.toProbabilityMeasure) (s t : ↑unitInterval),
+  ProbabilityTheory.wassersteinTwoCost ↑(μ.couplingInterpolation ν π hπ s).toProbabilityMeasure
+      ↑(μ.couplingInterpolation ν π hπ t).toProbabilityMeasure ≤
+    edist ↑s ↑t ^ 2 * ∫⁻ (p : E × E), edist p.1 p.2 ^ 2 ∂↑π
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinTwoProbability.couplingInterpolation_cost_le
+
+/--
+info: @ProbabilityTheory.WassersteinTwoProbability.optimalPlan : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : MeasurableSpace E] →
+      [BorelSpace E] →
+        [SecondCountableTopology E] →
+          {o : E} →
+            ProbabilityTheory.WassersteinTwoProbability o →
+              ProbabilityTheory.WassersteinTwoProbability o →
+                [CompleteSpace E] → MeasureTheory.ProbabilityMeasure (E × E)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinTwoProbability.optimalPlan
+
+/--
+info: @ProbabilityTheory.WassersteinTwoProbability.isCoupling_optimalPlan : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : MeasurableSpace E] [inst_2 : BorelSpace E] [inst_3 : SecondCountableTopology E] {o : E}
+  (μ ν : ProbabilityTheory.WassersteinTwoProbability o) [inst_4 : CompleteSpace E],
+  ProbabilityTheory.IsCoupling ↑(μ.optimalPlan ν) ↑μ.toProbabilityMeasure ↑ν.toProbabilityMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinTwoProbability.isCoupling_optimalPlan
+
+/--
+info: @ProbabilityTheory.WassersteinTwoProbability.optimalPlan_cost : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : MeasurableSpace E] [inst_2 : BorelSpace E] [inst_3 : SecondCountableTopology E] {o : E}
+  (μ ν : ProbabilityTheory.WassersteinTwoProbability o) [inst_4 : CompleteSpace E],
+  ∫⁻ (p : E × E), edist p.1 p.2 ^ 2 ∂↑(μ.optimalPlan ν) =
+    ProbabilityTheory.wassersteinTwoCost ↑μ.toProbabilityMeasure ↑ν.toProbabilityMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinTwoProbability.optimalPlan_cost
+
+/--
+info: @ProbabilityTheory.WassersteinTwoProbability.displacementInterpolation_zero : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E]
+  [inst_4 : SecondCountableTopology E] {o : E} (μ ν : ProbabilityTheory.WassersteinTwoProbability o)
+  [inst_5 : CompleteSpace E], μ.displacementInterpolation ν 0 = μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinTwoProbability.displacementInterpolation_zero
+
+/--
+info: @ProbabilityTheory.WassersteinTwoProbability.displacementInterpolation_one : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E]
+  [inst_4 : SecondCountableTopology E] {o : E} (μ ν : ProbabilityTheory.WassersteinTwoProbability o)
+  [inst_5 : CompleteSpace E], μ.displacementInterpolation ν 1 = ν
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinTwoProbability.displacementInterpolation_one
+
+/--
+info: @ProbabilityTheory.WassersteinTwoProbability.couplingInterpolation_dist_eq : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E]
+  [inst_4 : SecondCountableTopology E] {o : E} (μ ν : ProbabilityTheory.WassersteinTwoProbability o)
+  [inst_5 : CompleteSpace E] (π : MeasureTheory.ProbabilityMeasure (E × E))
+  (hπ : ProbabilityTheory.IsCoupling ↑π ↑μ.toProbabilityMeasure ↑ν.toProbabilityMeasure),
+  ∫⁻ (p : E × E), edist p.1 p.2 ^ 2 ∂↑π =
+      ProbabilityTheory.wassersteinTwoCost ↑μ.toProbabilityMeasure ↑ν.toProbabilityMeasure →
+    ∀ (s t : ↑unitInterval),
+      dist (μ.couplingInterpolation ν π hπ s) (μ.couplingInterpolation ν π hπ t) = dist ↑s ↑t * dist μ ν
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinTwoProbability.couplingInterpolation_dist_eq
+
+/--
+info: @ProbabilityTheory.WassersteinTwoProbability.lipschitzWith_displacementInterpolation : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E]
+  [inst_4 : SecondCountableTopology E] {o : E} (μ ν : ProbabilityTheory.WassersteinTwoProbability o)
+  [inst_5 : CompleteSpace E], LipschitzWith (nndist μ ν) (μ.displacementInterpolation ν)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinTwoProbability.lipschitzWith_displacementInterpolation
+
+/--
+info: @ProbabilityTheory.WassersteinTwoProbability.continuous_displacementInterpolation_probability : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E]
+  [inst_4 : SecondCountableTopology E] {o : E} (μ ν : ProbabilityTheory.WassersteinTwoProbability o)
+  [inst_5 : CompleteSpace E], Continuous fun t ↦ (μ.displacementInterpolation ν t).toProbabilityMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinTwoProbability.continuous_displacementInterpolation_probability
+
+/--
+info: @ProbabilityTheory.WassersteinTwoProbability.exists_wassersteinTwoGeodesic : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [NormedSpace ℝ E] [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E]
+  [inst_4 : SecondCountableTopology E] {o : E} (μ ν : ProbabilityTheory.WassersteinTwoProbability o)
+  [inst_5 : CompleteSpace E], ∃ γ, γ 0 = μ ∧ γ 1 = ν ∧ ∀ (s t : ↑unitInterval), dist (γ s) (γ t) = dist ↑s ↑t * dist μ ν
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinTwoProbability.exists_wassersteinTwoGeodesic
+
+/--
+info: @ProbabilityTheory.WassersteinTwoProbability.rebase_displacementInterpolation : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E]
+  [inst_4 : SecondCountableTopology E] {o : E} (μ ν : ProbabilityTheory.WassersteinTwoProbability o)
+  [inst_5 : CompleteSpace E] (z : E) (t : ↑unitInterval),
+  ProbabilityTheory.WassersteinTwoProbability.rebase z (μ.displacementInterpolation ν t) =
+    (ProbabilityTheory.WassersteinTwoProbability.rebase z μ).displacementInterpolation
+      (ProbabilityTheory.WassersteinTwoProbability.rebase z ν) t
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinTwoProbability.rebase_displacementInterpolation

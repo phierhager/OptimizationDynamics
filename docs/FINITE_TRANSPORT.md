@@ -70,7 +70,7 @@ sorted matching and real-line quantile results remain unchanged.
 regularized minima, quantitative probability-mass bias and log-potential
 optimality. [Probability/Polish optimal-plan existence](POLISH_TRANSPORT.md) for extended
 nonnegative lower-semicontinuous costs is proved separately. Wasserstein completeness
-and W2 geodesic geometry, strong transport duality, general entropic transport, Sinkhorn
+and general metric-state W2 geodesic geometry, strong transport duality, general entropic transport, Sinkhorn
 convergence, Brenier maps and measure-valued
 optimization/PDE objectives remain in the [P2 dependency plan](P2_FORMALIZATION.md).
 [Measure gluing](WASSERSTEIN_GLUING.md) now constructs finite standard-Borel joint

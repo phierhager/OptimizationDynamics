@@ -5,7 +5,7 @@ This work covers the 64 objectives in sections 20, 23, and 24 of
 its entire transport and measure-optimization scope is included here. An assessed
 missing theorem is **Open**. **Partial** records an actual restricted theorem or
 an explicitly conditional interface; neither means that the full objective is done.
-The audited P2 snapshot has 2 Checked, 29 Partial and 33 Open entries. The Checked
+The audited P2 snapshot has 2 Checked, 31 Partial and 31 Open entries. The Checked
 gluing and optimal-plan entries have their finite standard-Borel and probability/Polish
 cost scopes recorded in their evidence.
 
@@ -191,8 +191,9 @@ The JKO bridge proves that the original measure-space variational step is exactl
 the metric proximal objective on that entire domain. Tests calculate non-Dirac
 W2 and derived W1 values, change the moment without changing the measure or
 metric, instantiate incomplete rational states, cover the old domain, and prove
-actual zero-energy JKO existence and uniqueness. Completeness, geodesic geometry,
-convergence criteria and general JKO minimizer existence remain unproved. No
+actual zero-energy JKO existence and uniqueness. Completeness, general geodesic-state geometry, convergence criteria and general
+JKO minimizer existence remain unproved; Banach displacement geodesics are recorded
+in milestone 10. No
 complete-space or optimal-plan instance is supplied or assumed.
 
 ## Milestone 9: weak cost functionals and general optimal couplings
@@ -217,7 +218,28 @@ Tests enforce a hard diagonal constraint over a nonzero continuous uniform law,
 include infinite cost and distinct state types, calculate actual non-Dirac W1/W2
 optimal values, and refute integral lower semicontinuity for a merely measurable
 jump cost. No strong duality, optimal map, uniqueness, Wasserstein completeness,
-geodesic or general JKO-minimizer claim follows from this milestone.
+general-geodesic-state or JKO-minimizer claim follows from this milestone.
+Constructed Banach displacement geodesics are recorded in milestone 10.
+
+## Milestone 10: actual displacement geodesics and convex potential energies
+
+[The displacement guide](DISPLACEMENT_GEODESICS.md) records two folklore headlines
+and fifteen supporting contracts. An actual selected quadratic-optimal coupling
+is pushed along native affine line maps on complete second-countable real normed
+Borel states. Convexity of squared point distance derives every interpolated
+second moment. The actual two-time joint plan gives the original quadratic cost
+bound; the W2 endpoint triangle proves exact constant speed. Both endpoints,
+Lipschitz and native weak continuity, and actual-curve rebasing are proved.
+
+The original nonnegative measurable convex potential gives a derived inequality
+for its actual extended integral along this constructed geodesic, including
+infinite energies. Tests calculate a non-Dirac midpoint and squared distance,
+refute constant speed for a genuine nonoptimal reflected self-coupling, prove the
+selected self-geodesic constant, and separate convex potential behavior from a
+nonnegative continuous nonconvex counterexample along an actual optimal Dirac
+geodesic. Entries 23.08 and 23.09 are Partial at this real Banach/potential scope.
+General geodesic states, entropy/interaction displacement convexity, compatible
+anchored generalized interpolation, W2 completeness and JKO/PDE limits remain.
 
 ## Incorporated upstream foundation
 
@@ -315,8 +337,8 @@ rerun before the integration commit.
 | --- | --- | --- |
 | General potential MFG and control | 20.03, 20.09, 20.12–20.14 | The finite occupancy case is proved in milestone 2. Extend to population-dependent transitions, time-dependent states and general measures after constructing the corresponding dynamics and compactness/regularity theory. |
 | Finite transport duality and scaling | 23.04–23.07 | Compactness, finite attainment/gluing and unique entropic minima are proved in milestones 3–4. Prove strong finite duality, support-dependent positivity and log-potential necessity, actual scaling updates, and convergence with explicitly discharged support assumptions. |
-| Wasserstein completeness, geometry and attainment | 23.01, 23.03, 23.08 | Gluing and actual W1/W2 metric domains are proved in milestones 5–8; probability/Polish optimal plans for extended nonnegative lower-semicontinuous costs in milestone 9. Prove completeness, weak-plus-moment convergence criteria and actual Wasserstein geodesics. |
-| General measure optimization and JKO | 23.09–23.16, 23.23 | The original JKO objective is identified with the constructed W2 metric in milestone 8; weak potential-energy semicontinuity and fixed-marginal compactness are proved in milestone 9. Establish compactness and lower semicontinuity of actual varying-measure penalized objectives and entropy/interaction energies; prove completeness and compatible Wasserstein geometry before instantiating minimizing movements. |
+| Wasserstein completeness, geometry and attainment | 23.01, 23.03, 23.08 | Gluing and actual W1/W2 metric domains are proved in milestones 5–8; probability/Polish optimal plans for extended nonnegative lower-semicontinuous costs in milestone 9, and Banach displacement geodesics in milestone 10. Prove completeness, weak-plus-moment convergence criteria, general geodesic-state extensions and compatible anchored geometry. |
+| General measure optimization and JKO | 23.09–23.16, 23.23 | The original JKO objective is identified with the constructed W2 metric in milestone 8; weak potential-energy semicontinuity and fixed-marginal compactness are proved in milestone 9, and convex potential displacement inequalities in milestone 10. Establish compactness and lower semicontinuity of actual varying-measure penalized objectives and entropy/interaction energies; prove completeness and compatible Wasserstein geometry before instantiating minimizing movements. |
 | Mean-field approximation and learning | 20.15–20.19, 23.21 | Build actual finite-agent and particle laws, prove concentration/interaction error and propagation estimates, then derive representative-agent deviation bounds. Do not equate finite occupancy consistency with propagation of chaos. |
 | Measure differentiation and MFG PDEs | 20.02, 20.04, 20.11, 20.20–20.23 | Construct distribution-dependent dynamics and law lifts, prove Lions/Wasserstein derivatives, weak forward equations and HJB verification, then master/common-noise systems. Reuse validated P0/P1 ODE, stochastic-calculus and control progress. |
 | Elliptic realizations and discretized controls | 24.01–24.03, 24.06–24.09, 24.11–24.13, 24.16–24.18 | Instantiate Sobolev and trace spaces, discharge coercivity from concrete PDE data, combine Galerkin approximation with control perturbation estimates, and analyze actual algorithms uniformly over meshes. |

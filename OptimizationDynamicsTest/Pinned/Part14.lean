@@ -414,3 +414,89 @@ info: @MeasureTheory.integral_infinitePi_finPrefix_block_iid : ∀ {ι : Type u_
 -/
 #guard_msgs (whitespace := lax) in
 #check @MeasureTheory.integral_infinitePi_finPrefix_block_iid
+
+/--
+info: @OptimizationDynamics.restartedAcceleratedBlockGradient_expected_objective_le : ∀ {ι : Type u_1} [inst : Fintype ι]
+  [inst_1 : DecidableEq ι] [inst_2 : Nonempty ι] {E : ι → Type u_2} [inst_3 : (i : ι) → NormedAddCommGroup (E i)]
+  [inst_4 : (i : ι) → InnerProductSpace ℝ (E i)] [inst_5 : MeasurableSpace ι] [MeasurableSingletonClass ι]
+  [∀ (i : ι), CompleteSpace (E i)] {f : PiLp 2 E → ℝ} {g : PiLp 2 E → PiLp 2 E} {L : ι → ℝ} {B μ fmin : ℝ},
+  (∀ (x : PiLp 2 E), HasFDerivAt f ((innerSL ℝ) (g x)) x) →
+    (∀ (i : ι), 0 < L i) →
+      (∀ (i : ι) (x : PiLp 2 E) (h : E i), ‖(g (x + PiLp.single 2 i h)).ofLp i - (g x).ofLp i‖ ≤ L i * ‖h‖) →
+        ConvexOn ℝ Set.univ f →
+          0 < B →
+            (∀ (i : ι), L i ≤ B) →
+              0 < μ →
+                OptimizationDynamics.IsPolyakLojasiewicz μ f g fmin →
+                  (∀ (x : PiLp 2 E), fmin ≤ f x) →
+                    ∀ (K : ℕ → ℕ) (x₀ : PiLp 2 E) (R : ℕ),
+                      have M := ↑(Fintype.card ι);
+                      have ν := MeasureTheory.Measure.infinitePi fun x ↦ (PMF.uniformOfFintype ι).toMeasure;
+                      have q := fun r ↦
+                        if K r = 0 then 1 else min 1 (4 * M ^ 2 / (↑(K r - 1) + 2 * M) ^ 2 * (1 - M⁻¹ + B / μ));
+                      0 ≤
+                          ∫ (ω : ℕ → ι),
+                            f (OptimizationDynamics.restartedAcceleratedBlockGradient f L g K x₀ ω R) - fmin ∂ν ∧
+                        ∫ (ω : ℕ → ι),
+                            f (OptimizationDynamics.restartedAcceleratedBlockGradient f L g K x₀ ω R) - fmin ∂ν ≤
+                          (∏ r ∈ Finset.range R, q r) * (f x₀ - fmin)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.restartedAcceleratedBlockGradient_expected_objective_le
+
+/--
+info: @OptimizationDynamics.restartedAcceleratedBlockGradient_expected_objective_le_of_fixed_period : ∀ {ι : Type u_1}
+  [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Nonempty ι] {E : ι → Type u_2}
+  [inst_3 : (i : ι) → NormedAddCommGroup (E i)] [inst_4 : (i : ι) → InnerProductSpace ℝ (E i)]
+  [inst_5 : MeasurableSpace ι] [MeasurableSingletonClass ι] [∀ (i : ι), CompleteSpace (E i)] {f : PiLp 2 E → ℝ}
+  {g : PiLp 2 E → PiLp 2 E} {L : ι → ℝ} {B μ fmin ζ : ℝ},
+  (∀ (x : PiLp 2 E), HasFDerivAt f ((innerSL ℝ) (g x)) x) →
+    (∀ (i : ι), 0 < L i) →
+      (∀ (i : ι) (x : PiLp 2 E) (h : E i), ‖(g (x + PiLp.single 2 i h)).ofLp i - (g x).ofLp i‖ ≤ L i * ‖h‖) →
+        ConvexOn ℝ Set.univ f →
+          0 < B →
+            (∀ (i : ι), L i ≤ B) →
+              0 < μ →
+                OptimizationDynamics.IsPolyakLojasiewicz μ f g fmin →
+                  (∀ (x : PiLp 2 E), fmin ≤ f x) →
+                    ∀ {k : ℕ},
+                      0 < k →
+                        ζ ∈ Set.Ioo 0 1 →
+                          4 * ↑(Fintype.card ι) ^ 2 / (↑(k - 1) + 2 * ↑(Fintype.card ι)) ^ 2 *
+                                (1 - (↑(Fintype.card ι))⁻¹ + B / μ) ≤
+                              ζ →
+                            ∀ (x₀ : PiLp 2 E) (R : ℕ),
+                              have ν := MeasureTheory.Measure.infinitePi fun x ↦ (PMF.uniformOfFintype ι).toMeasure;
+                              ∫ (ω : ℕ → ι),
+                                  f (OptimizationDynamics.restartedAcceleratedBlockGradient f L g (fun x ↦ k) x₀ ω R) -
+                                    fmin ∂ν ≤
+                                ζ ^ R * (f x₀ - fmin)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.restartedAcceleratedBlockGradient_expected_objective_le_of_fixed_period
+
+/--
+info: @OptimizationDynamics.restartedAcceleratedBlockGradient_expected_objective_halving : ∀ {ι : Type u_1} [inst : Fintype ι]
+  [inst_1 : DecidableEq ι] [inst_2 : Nonempty ι] {E : ι → Type u_2} [inst_3 : (i : ι) → NormedAddCommGroup (E i)]
+  [inst_4 : (i : ι) → InnerProductSpace ℝ (E i)] [inst_5 : MeasurableSpace ι] [MeasurableSingletonClass ι]
+  [∀ (i : ι), CompleteSpace (E i)] {f : PiLp 2 E → ℝ} {g : PiLp 2 E → PiLp 2 E} {L : ι → ℝ} {B μ fmin : ℝ},
+  (∀ (x : PiLp 2 E), HasFDerivAt f ((innerSL ℝ) (g x)) x) →
+    (∀ (i : ι), 0 < L i) →
+      (∀ (i : ι) (x : PiLp 2 E) (h : E i), ‖(g (x + PiLp.single 2 i h)).ofLp i - (g x).ofLp i‖ ≤ L i * ‖h‖) →
+        ConvexOn ℝ Set.univ f →
+          0 < B →
+            (∀ (i : ι), L i ≤ B) →
+              0 < μ →
+                OptimizationDynamics.IsPolyakLojasiewicz μ f g fmin →
+                  (∀ (x : PiLp 2 E), fmin ≤ f x) →
+                    ∀ (x₀ : PiLp 2 E) (R : ℕ),
+                      have M := ↑(Fintype.card ι);
+                      have k := ⌈√(8 * M ^ 2 * (1 - M⁻¹ + B / μ))⌉₊ + 1;
+                      have ν := MeasureTheory.Measure.infinitePi fun x ↦ (PMF.uniformOfFintype ι).toMeasure;
+                      ∫ (ω : ℕ → ι),
+                          f (OptimizationDynamics.restartedAcceleratedBlockGradient f L g (fun x ↦ k) x₀ ω R) -
+                            fmin ∂ν ≤
+                        (1 / 2) ^ R * (f x₀ - fmin)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.restartedAcceleratedBlockGradient_expected_objective_halving

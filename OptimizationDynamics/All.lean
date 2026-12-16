@@ -20,6 +20,7 @@ public import OptimizationDynamics.Convergence.BlockCoordinate.CyclicDescent
 public import OptimizationDynamics.Convergence.BlockCoordinate.CyclicKL
 public import OptimizationDynamics.Convergence.BlockCoordinate.Gradient
 public import OptimizationDynamics.Convergence.BlockCoordinate.Randomized
+public import OptimizationDynamics.Convergence.BlockCoordinate.Restarted
 public import OptimizationDynamics.Convergence.Consensus.Geometric
 public import OptimizationDynamics.Convergence.DecisionProcess.PolicyIteration
 public import OptimizationDynamics.Convergence.DecisionProcess.QIteration
@@ -195,6 +196,7 @@ public import OptimizationDynamics.Dynamics.Popov
 public import OptimizationDynamics.Dynamics.ProjectedGradient
 public import OptimizationDynamics.Dynamics.ProjectedPopov
 public import OptimizationDynamics.Dynamics.ProximalPoint
+public import OptimizationDynamics.Dynamics.RestartedAcceleratedBlockGradient
 public import OptimizationDynamics.Dynamics.Splitting.ADMM
 public import OptimizationDynamics.Dynamics.Splitting.Backtracking
 public import OptimizationDynamics.Dynamics.Splitting.Basic

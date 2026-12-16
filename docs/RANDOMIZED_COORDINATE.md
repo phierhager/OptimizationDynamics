@@ -111,8 +111,9 @@ descent theorem. For convex objectives, finite Jensen combines those slice model
 into a full quadratic upper model with constant `M B` whenever `Lᵢ ≤ B`. The existing
 smooth convex interpolation theorem then derives full-gradient `M B`-Lipschitzness
 for `B > 0`. No full-gradient regularity, finite dimension, completeness, or separate
-block decomposition is supplied. Combined with the [PL minimum construction](PL_QUADRATIC_GROWTH.md),
-this supplies actual closest minima and distance bounds from the original block hypotheses.
+block decomposition is supplied. On complete blocks, combining this with the
+[PL minimum construction](PL_QUADRATIC_GROWTH.md) supplies actual closest minima
+and distance bounds from the original block hypotheses.
 
 The existing [finite-prefix integration module](../OptimizationDynamics/ForMathlib/Probability/FinitePrefix.lean)
 now proves exact averaging of a whole fresh epoch starting at sample `k₀`, after
@@ -129,6 +130,53 @@ checking the role of convexity. Two fresh uniform draws both match a preceding d
 with probability `1/4`; reusing that draw would give `1`. A nonidentical deterministic
 example also checks the epoch offset and its own marginals.
 
-Adaptive sampling, actual restart schedules, composite coordinate proximal updates,
+## Actual monotone accelerated restarts
+
+```lean
+import OptimizationDynamics.Convergence.BlockCoordinate.Restarted
+```
+
+The [restart dynamics](../OptimizationDynamics/Dynamics/RestartedAcceleratedBlockGradient.lean)
+construct the accepted outer path from any deterministic epoch schedule `K : ℕ → ℕ`.
+Epoch `r` starts both accelerated states at the preceding accepted point, uses `K r`
+new draws starting at `∑ t < r, K t`, and accepts the candidate if its objective is
+at most the preceding value. Every accepted objective is nonincreasing. Empty epochs
+consume no draws and preserve the point. There is no extra acceptance or sample-law object.
+
+The [rate proofs](../OptimizationDynamics/Convergence/BlockCoordinate/Restarted.lean)
+assume actual derivatives, positive block constants bounded by `B > 0`, block regularity,
+convexity, the shared PL inequality with `μ > 0`, and a global objective floor `fmin`.
+Blocks are complete real inner-product spaces and may be infinite-dimensional. Full-gradient
+regularity and a closest global minimum are constructed from those inputs. The proof
+supplies finite-history integrability and exact fresh-epoch averaging; no minimizing point,
+quadratic growth, epoch energy estimate, or epoch contraction is assumed.
+
+Let `M = card(ι)` and `A = 1-M⁻¹+B/μ`. Each completed epoch has the derived factor
+
+```text
+qᵣ = 1                                      if Kᵣ = 0,
+qᵣ = min(1, 4M² A / (Kᵣ-1+2M)²)             if Kᵣ > 0.
+```
+
+At every completed epoch `R`, the expected objective gap is nonnegative and at most
+`(∏ r < R, qᵣ) (f(x₀)-fmin)`. Thus short epochs retain the monotone bound instead of
+being assigned an unsupported strict contraction. A positive fixed period whose numeric
+factor is at most `ζ ∈ (0,1)` gives `ζ^R (f(x₀)-fmin)`. The explicit constructed period
+
+```text
+K = ceil(sqrt(8M² A)) + 1
+```
+
+guarantees expected halving at each epoch, after `R K` total coordinate evaluations.
+This theorem supplies its period and verifies the numerical threshold itself.
+
+[Restart regressions](../OptimizationDynamicsTest/RestartedBlockGradient.lean) check
+distinct selected coordinates across an empty intervening epoch, rejection of an actual
+objective-increasing candidate, and exact uniform two-epoch expected objective `1/4`.
+Actual derivative and block regularity also give the all-horizon geometric bound for
+period `5` on the two-coordinate quadratic. A mixed schedule of lengths `(0,5,1,5)`
+has the derived expected bound `9/64`, exercising both empty and too-short epoch factors.
+
+Adaptive sampling and adaptive restart rules, composite coordinate proximal updates,
 and sharper weighted-radius constants remain outstanding in the research ledger.
 See the [source and compatibility audit](UPSTREAM_COMPATIBILITY.md).

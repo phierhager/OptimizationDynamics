@@ -7,7 +7,7 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 207 classified results.
+Summary: 210 classified results.
 
 ## Overview
 
@@ -33,7 +33,7 @@ Summary: 207 classified results.
 | Transport damping |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |
 | Convex optimization | Lower bound | Lower bound |  | Best iterate, High probability, In expectation, Last iterate, Regret |  |  |  |  |  |  |  | Last iterate |  | In expectation, Last iterate, Subsequential | Last iterate |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  | Last iterate |  | Last iterate, Lower bound | Best iterate, Regret |  |  |  |  |  |
 | Smooth optimization |  |  |  |  |  |  |  |  |  |  |  |  |  | In expectation, Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Flow tracking | Best iterate, Last iterate, Subsequential |  |  |  |  |  |  |
-| Polyak–Łojasiewicz |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  | Last iterate |  |  |  |  |  |  |
+| Polyak–Łojasiewicz |  |  |  |  |  |  |  |  |  |  |  |  |  | In expectation |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  | Last iterate |  |  |  |  |  |  |
 | Kurdyka–Łojasiewicz |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |
 
 ## Results
@@ -289,6 +289,9 @@ Summary: 207 classified results.
 
 ### `polyakLojasiewicz`
 
+- **blockCoordinate**, inExpectation, Constructed fixed period and expected objective factor 1/2 per actual restart: `OptimizationDynamics.restartedAcceleratedBlockGradient_expected_objective_halving` ([paperlib2026y])
+- **blockCoordinate**, inExpectation, Product of derived epoch factors for actual accelerated coordinate restarts: `OptimizationDynamics.restartedAcceleratedBlockGradient_expected_objective_le` ([paperlib2026y])
+- **blockCoordinate**, inExpectation, Actual fixed-period accelerated coordinate restarts with geometric expected PL gaps: `OptimizationDynamics.restartedAcceleratedBlockGradient_expected_objective_le_of_fixed_period` ([paperlib2026y])
 - **gradientFlow**, lastIterate, Objective factor exp(−2 μ t): `OptimizationDynamics.IsGradientFlow.objective_gap_exponential_decay_of_pl` ([karimi2016], Section 2, the PL inequality)
 - **gradientDescent**, lastIterate, Geometric objective gap, factor 1 − η μ: `OptimizationDynamics.gradientDescent_linear_convergence_of_pl` ([karimi2016], Theorem 1, gradient descent under PL)
 - **gradientDescent**, lastIterate, Constructed minimizing limit and finite length in real Hilbert spaces: `OptimizationDynamics.gradientDescent_tendsto_minimum_of_pl` ([paperlib2026x])

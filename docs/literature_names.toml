@@ -2,6 +2,9 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.restartedAcceleratedBlockGradient_expected_objective_le" = "Nonnegative expected gaps and the product of derived monotone epoch factors for actual disjoint-epoch accelerated coordinate restarts"
+"OptimizationDynamics.restartedAcceleratedBlockGradient_expected_objective_le_of_fixed_period" = "Geometric expected PL objective convergence of actual fixed-period accelerated coordinate restarts from a numerical period threshold"
+"OptimizationDynamics.restartedAcceleratedBlockGradient_expected_objective_halving" = "Constructed positive restart period with expected objective halving at every completed accelerated coordinate epoch"
 "OptimizationDynamics.blockGradient_slice_objective_le" = "Actual coordinate quadratic upper model from the shared slice derivative descent lemma on standard finite products"
 "OptimizationDynamics.blockGradient_global_objective_le_of_convex" = "Global convex quadratic upper model from block regularity and finite Jensen with constant card-times-block-bound"
 "OptimizationDynamics.lipschitzWith_gradient_of_convex_block_regular" = "Derived full-gradient Lipschitz constant from convex block regularity through the shared interpolation theorem"

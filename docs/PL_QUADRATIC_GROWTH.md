@@ -54,6 +54,6 @@ to have no positive global PL modulus.
 
 Selected proofs are adapted from the pinned Apache-2.0 source documented in the
 [compatibility audit](UPSTREAM_COMPATIBILITY.md). No parallel smoothness, PL,
-quadratic-growth, or projection predicate is introduced. These results support
-the forthcoming accelerated coordinate restart analysis; they do not themselves
+quadratic-growth, or projection predicate is introduced. These results are reused by
+the [actual accelerated coordinate restart analysis](RANDOMIZED_COORDINATE.md); they do not themselves
 complete the full randomized-coordinate entry or the P0–P2 program.

@@ -406,8 +406,8 @@ existing infinite product measure, including zero-length epochs.
 
 Coupled-gradient sharp-constant and nonconvex failure regressions check the regularity
 bridge. Fresh-versus-reused draws and a nonidentical deterministic offset check the
-sampling formulas. Actual restarted trajectories and their schedule rates remain
-unfinished; this is a foundation milestone. Apache-2.0 source attribution is retained,
+sampling formulas. These foundations are reused by actual restarted trajectories
+and schedule rates. Apache-2.0 source attribution is retained,
 and toolchain and dependency pins remain unchanged.
 
 ## Constructed PL minima and sharp distance growth
@@ -899,5 +899,31 @@ Actual three-step regressions distinguish this algorithm from plain coordinate d
 draws `(0,1,0)` reach `y₂=0` while `z₂=(0,-1/4)`, then yield `y₃=(0,-1/12)`.
 Integration of all eight uniform histories gives expected objective `145/1152`; the full
 inverse-quadratic theorem is also instantiated at every horizon. Entry 5.11 remains
-Partial for adaptive sampling, restarts, composite steps and sharper constants. Toolchain
+Partial for adaptive sampling, composite steps and sharper constants. Toolchain
 and dependency pins remain unchanged.
+
+
+## Actual disjoint-epoch accelerated coordinate restarts
+
+The selected restart proof now runs over the shared actual rational accelerated
+path and ordinary objective acceptance. Sample offsets are finite sums of the completed
+schedule, so no parallel cumulative-step, acceptance, finite-path, or sampling-law
+object is introduced. Prefix dependence of the actual paths yields ordinary finite-history
+factorizations and integrability; the existing fresh-epoch IID tower gives the exact
+conditional expectation for every outer update.
+
+Convex block regularity derives full-gradient regularity. The existing PL minimum
+construction then supplies an actual closest minimum and sharp distance growth on
+complete real inner-product blocks, without finite dimension or a supplied minimum.
+The shared accelerated rate bounds each actual accepted epoch. Pathwise acceptance
+caps its numeric factor at one, and empty epochs receive factor one. This proves a
+full product envelope for every deterministic schedule. A positive fixed period with
+a numeric threshold gives geometric expected gaps, and a ceiling formula constructs
+a period for expected halving without an input period or contraction.
+
+The [restart regressions](../OptimizationDynamicsTest/RestartedBlockGradient.lean)
+check actual fresh sample consumption across empty epochs, rejection of an
+objective-increasing candidate, exact two-epoch expectation 1/4, all-horizon fixed-period
+rates, and the mixed-schedule bound 9/64. Adaptive sampling and adaptive restart rules,
+composite coordinate steps, and sharper weighted constants remain outside this result.
+Apache-2.0 attribution and dependency pins are unchanged.

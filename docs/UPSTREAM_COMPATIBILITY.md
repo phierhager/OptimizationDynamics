@@ -1,5 +1,36 @@
 # Upstream compatibility audit
 
+## Integrated predictable L² Brownian integral
+
+The [integral guide](ITO_INTEGRAL.md) records the precise constructed operator,
+isometry, elementary increment laws and uniqueness. Twelve mathematical modules
+from formal-mathfin revision `61178a4b01dcf27f4da05705c876d2dd6f6ae6c5`, four
+simple/predictable-process support modules from the BrownianMotion fork revision
+`5c2a915460b5616089741b52c1d7fe9ed1b37b23`, and two process-support ports from
+mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` supply the existing
+proof engine. The previously integrated real Brownian construction is reused.
+
+The selected closure was compiled separately against the exact pinned Lean/mathlib
+v4.34.1 revision before integration. Its semantic axiom audit covered 1279
+declarations in 41 source modules and found only the standard axioms. Native `Lp`,
+predictability, conditional expectations and Brownian finite-dimensional laws
+remain the definitions used by the proofs. No whole-project compatibility claim
+is made for either newer source project.
+
+Compatibility changes use the native `enorm` names, the older measurable-set
+arguments of indicator `Lp` lemmas, and `Iio_insert`; make one indicator-set
+equality explicitly extensional; use local `let` measurable-space bindings; and
+remove unused pricing and unavailable tactic imports. The filtration-completeness
+section and indistinguishability proofs are selected from the newer native source.
+The integral itself assumes neither filtration completeness nor an already supplied
+integral, isometry or density certificate. All selected modules retain exact source
+revisions and the available original author and license notices.
+
+The unique continuous-linear-map interface and its specialization to the original
+constructed Wiener probability are exposed in `Probability/ItoIntegral.lean`.
+This is an integration of known stochastic integration proofs. General Itô formulas,
+continuous integral-process versions and SDE existence remain further work.
+
 Observed on 2026-12-15. The repository pins Lean/mathlib v4.34.1 and mathlib commit
 `d13f23b723b8a846827a245b89c10fc7d3f11612`. The selected environment already contained the
 same mathlib revision, so the development used its existing cache without changing the manifest.

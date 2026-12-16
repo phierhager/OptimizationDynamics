@@ -915,6 +915,8 @@
 "OptimizationDynamics.FiniteProbability.markovChain_irreducible_gaussian_limit" = "Constructed Gaussian sampled limits for every finite irreducible observable and initial law"
 
 "OptimizationDynamics.existsUnique_wiener_measure" = "Constructed unique continuous-path Wiener probability with native Brownian laws and natural-filtration martingale structure"
+"OptimizationDynamics.existsUnique_brownian_ito_integral" = "Constructed unique predictable square-integrable integral for original filtered real Brownian data"
+"OptimizationDynamics.existsUnique_wiener_ito_integral" = "Constructed unique predictable square-integrable integral on the original continuous-path Wiener probability"
 
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }

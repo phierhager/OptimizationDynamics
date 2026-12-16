@@ -24,3 +24,106 @@ info: OptimizationDynamics.existsUnique_wiener_measure : ∃! P,
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.existsUnique_wiener_measure
+
+/--
+info: @OptimizationDynamics.predictableIndicator_ae : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω} {μ : MeasureTheory.Measure Ω}
+  [inst : MeasureTheory.IsProbabilityMeasure μ] {ℱ : MeasureTheory.Filtration NNReal mΩ} (T a b : NNReal) (hab : a ≤ b)
+  (hbT : b ≤ T) (F : Set Ω) (hF : MeasurableSet F),
+  ↑↑(OptimizationDynamics.predictableIndicator μ ℱ T a b hab hbT F
+          hF) =ᵐ[MathFin.FilteredIto.CommonPredictable.trimMeasureT T ℱ]
+    (Set.Ioc a b ×ˢ F).indicator fun x ↦ 1
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.predictableIndicator_ae
+
+/--
+info: @OptimizationDynamics.brownianItoIntegral_norm : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω} {μ : MeasureTheory.Measure Ω}
+  [inst : MeasureTheory.IsProbabilityMeasure μ] {ℱ : MeasureTheory.Filtration NNReal mΩ} {B : NNReal → Ω → ℝ}
+  (hB : ProbabilityTheory.IsFilteredPreBrownian B ℱ μ) (T : NNReal) (f : ↥(OptimizationDynamics.PredictableL2 μ ℱ T)),
+  ‖(OptimizationDynamics.brownianItoIntegral hB T) f‖ = ‖f‖
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.brownianItoIntegral_norm
+
+/--
+info: @OptimizationDynamics.brownianItoIntegral_rectangle : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} [inst : MeasureTheory.IsProbabilityMeasure μ] {ℱ : MeasureTheory.Filtration NNReal mΩ}
+  {B : NNReal → Ω → ℝ} (hB : ProbabilityTheory.IsFilteredPreBrownian B ℱ μ) (T a b : NNReal) (hab : a ≤ b) (hbT : b ≤ T)
+  (F : Set Ω) (hF : MeasurableSet F),
+  (fun ω ↦
+      ↑↑((OptimizationDynamics.brownianItoIntegral hB T)
+              ((MathFin.FilteredIto.CommonPredictable.simpleAssemblyT T ℱ)
+                (MathFin.FilteredIto.CommonPredictable.iocSPT ℱ hab hbT hF)))
+        ω) =ᵐ[μ]
+    F.indicator fun ω ↦ B b ω - B a ω
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.brownianItoIntegral_rectangle
+
+/--
+info: @OptimizationDynamics.brownianItoIntegral_predictableIndicator : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} [inst : MeasureTheory.IsProbabilityMeasure μ] {ℱ : MeasureTheory.Filtration NNReal mΩ}
+  {B : NNReal → Ω → ℝ} (hB : ProbabilityTheory.IsFilteredPreBrownian B ℱ μ) (T a b : NNReal) (hab : a ≤ b) (hbT : b ≤ T)
+  (F : Set Ω) (hF : MeasurableSet F),
+  (fun ω ↦
+      ↑↑((OptimizationDynamics.brownianItoIntegral hB T)
+              (OptimizationDynamics.predictableIndicator μ ℱ T a b hab hbT F hF))
+        ω) =ᵐ[μ]
+    F.indicator fun ω ↦ B b ω - B a ω
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.brownianItoIntegral_predictableIndicator
+
+/--
+info: @OptimizationDynamics.brownianItoIntegral_unique : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} [inst : MeasureTheory.IsProbabilityMeasure μ] {ℱ : MeasureTheory.Filtration NNReal mΩ}
+  {B : NNReal → Ω → ℝ} (hB : ProbabilityTheory.IsFilteredPreBrownian B ℱ μ) (T : NNReal)
+  {I : ↥(OptimizationDynamics.PredictableL2 μ ℱ T) →L[ℝ] ↥(MeasureTheory.Lp ℝ 2 μ)},
+  OptimizationDynamics.IsBrownianItoIntegral B T I → I = OptimizationDynamics.brownianItoIntegral hB T
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.brownianItoIntegral_unique
+
+/--
+info: @OptimizationDynamics.existsUnique_brownian_ito_integral : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} [inst : MeasureTheory.IsProbabilityMeasure μ] {ℱ : MeasureTheory.Filtration NNReal mΩ}
+  {B : NNReal → Ω → ℝ},
+  ProbabilityTheory.IsFilteredPreBrownian B ℱ μ → ∀ (T : NNReal), ∃! I, OptimizationDynamics.IsBrownianItoIntegral B T I
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.existsUnique_brownian_ito_integral
+
+/--
+info: OptimizationDynamics.isFilteredPreBrownian_wienerMeasure : ProbabilityTheory.IsFilteredPreBrownian (fun t ω ↦ ω t)
+  OptimizationDynamics.wienerFiltration ProbabilityTheory.wienerMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.isFilteredPreBrownian_wienerMeasure
+
+/--
+info: OptimizationDynamics.wienerItoIntegral_norm : ∀ (T : NNReal)
+  (f : ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T)),
+  ‖(OptimizationDynamics.wienerItoIntegral T) f‖ = ‖f‖
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerItoIntegral_norm
+
+/--
+info: OptimizationDynamics.wienerItoIntegral_predictableIndicator : ∀ (T a b : NNReal) (hab : a ≤ b) (hbT : b ≤ T)
+  (F : Set C(NNReal, ℝ)) (hF : MeasurableSet F),
+  (fun ω ↦
+      ↑↑((OptimizationDynamics.wienerItoIntegral T)
+              (OptimizationDynamics.predictableIndicator ProbabilityTheory.wienerMeasure
+                OptimizationDynamics.wienerFiltration T a b hab hbT F hF))
+        ω) =ᵐ[ProbabilityTheory.wienerMeasure]
+    F.indicator fun ω ↦ ω b - ω a
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerItoIntegral_predictableIndicator
+
+/--
+info: OptimizationDynamics.existsUnique_wiener_ito_integral : ∀ (T : NNReal),
+  ∃! I, OptimizationDynamics.IsBrownianItoIntegral (fun t ω ↦ ω t) T I
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.existsUnique_wiener_ito_integral

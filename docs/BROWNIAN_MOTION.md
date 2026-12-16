@@ -49,8 +49,8 @@ entire original coordinate history, and covariance `Cov(W₁,W₃) = 1`. Every t
 uses the constructed original Wiener probability.
 
 This integrates real Brownian motion and its basic filtration and path laws.
-It does not claim an Itô integral, Itô formula, SDE solver, or Brownian strong
-Markov theorem. The inspected BrownianMotion source describes its stochastic
-integral and Itô development as work in progress; its axiomatic integral
-interface is not counted as a constructed integral. Further stochastic calculus
-must reuse compatible proved upstream results.
+The [predictable L² integral](ITO_INTEGRAL.md) separately integrates an existing
+proved construction from formal-mathfin and specializes it to this original
+Wiener probability. An Itô formula, SDE solver and Brownian strong Markov theorem
+remain further scope. The BrownianMotion axiomatic integral interface is not
+counted as a constructed integral.

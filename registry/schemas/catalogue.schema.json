@@ -136,12 +136,10 @@
                       "roles": {
                         "type": "array",
                         "items": {
-                          "enum": [
-                            "mathematical-author",
-                            "proof-author",
-                            "formalizer"
-                          ]
-                        }
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9-]*$"
+                        },
+                        "minItems": 1
                       },
                       "evidence": {
                         "type": "string",
@@ -461,6 +459,24 @@
                     "limitations"
                   ],
                   "additionalProperties": false
+                },
+                "metadata_origin": {
+                  "type": "object",
+                  "properties": {
+                    "commit": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{40}$"
+                    },
+                    "subject_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  },
+                  "required": [
+                    "commit",
+                    "subject_sha256"
+                  ],
+                  "additionalProperties": false
                 }
               },
               "required": [
@@ -479,6 +495,10 @@
               ],
               "additionalProperties": false
             }
+          },
+          "archival_publisher": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-]+$"
           }
         },
         "required": [

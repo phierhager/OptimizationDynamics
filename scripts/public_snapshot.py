@@ -92,6 +92,21 @@ def verify_receipt(root: Path) -> tuple[str, str]:
     return version, repository
 
 
+def verified_current(root: Path) -> str:
+    """Use a clean immutable repository snapshot for continuously verified public documentation."""
+    # Publicly observed ledgers are independently validated against their providers. They may
+    # be ahead of a protected default branch while the data-only synchronization PR is checked.
+    changed = subprocess.check_output(["git", "status", "--porcelain"], cwd=root, text=True)
+    observed = {
+        "registry/reviews.json",
+        "registry/publications.json",
+        "registry/publication-intents.json",
+    }
+    if any(line[3:] not in observed for line in changed.splitlines()):
+        raise ValueError("Verified current documentation requires a clean committed source tree")
+    return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+
+
 def main() -> int:
     """Verify the current public checkout."""
     parser = argparse.ArgumentParser(description=__doc__)

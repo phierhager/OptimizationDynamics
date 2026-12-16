@@ -16,6 +16,8 @@ concurrency:
 
 jobs:
   registry:
+    env:
+      RESULT_REGISTRY_DOI_RESOLVER: global
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -33,6 +35,8 @@ jobs:
           build: false
           test: false
           lint: false
+      - name: Audit public scholarly content
+        run: python scripts/check_scholarly_content.py
       - name: Discover new theorem candidates from verified Lean declarations
         run: python scripts/result_registry.py sync
       - name: Test structural fingerprints
@@ -54,6 +58,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           python scripts/result_registry.py build --check-remote-reviews --output "$RUNNER_TEMP/result-catalogue"
+          python scripts/check_scholarly_content.py --generated "$RUNNER_TEMP/result-catalogue"
           git diff --binary -- registry/catalogue.json > "$RUNNER_TEMP/result-catalogue/new-candidates.patch"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:

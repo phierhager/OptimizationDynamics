@@ -376,10 +376,18 @@ def theorem_page(
         "This is a formalization date, not a claim of mathematical priority.</p>"
         "<h2>Attribution</h2>"
         + (f"<ul>{authors}</ul>" if authors else "<p>Theorem authorship has not been approved.</p>")
+        + (
+            "<p>External publication observed without a registry approval at import.</p>"
+            if publication
+            and publication.get("authorization_status") == "external_publication_observed"
+            else ""
+        )
         + "<h2>Novelty assessment</h2>"
         "<p>Confidence: <strong>"
         f"{escape(rev['novelty'].get('confidence', 'unassessed'))}</strong>. "
         f"Assessment method: {escape(rev['novelty'].get('assessment_method', 'legacy metadata'))}. "
+        "Confidence reflects comparative evidence independently of assessor type. "
+        "Automated assessments may have high confidence. "
         "This confidence is an assessment, not a proof of novelty. "
         "Citation and archival publication do not require a novelty certification.</p>"
         "<p>Potential contribution: "
@@ -462,6 +470,7 @@ def render_catalogue(
                     },
                     "novelty_review": assurance(record, rev, reviews, policy),
                     "novelty_confidence": rev["novelty"].get("confidence", "unassessed"),
+                    "publication": publication_for(publications, record, rev),
                 },
             )
             if not readiness(rev, bibliography):
@@ -480,6 +489,7 @@ def render_catalogue(
                 all_csl.append(metadata)
                 all_bib.append(citation)
         rev = record["revisions"][-1]
+        publication = publication_for(publications, record, rev)
         shutil.copyfile(directory / f"v{rev['version']}.html", directory / "index.html")
         status = assurance(record, rev, reviews, policy)
         if record["lifecycle"] == "withdrawn":
@@ -494,6 +504,8 @@ def render_catalogue(
                 rev["classification"],
                 status,
                 rev["novelty"].get("confidence", "unassessed"),
+                publication["doi"] if publication else "",
+                (publication["concept_doi"] or "") if publication else "",
                 " ".join(a["given_names"] + " " + a["family_names"] for a in rev["authors"]),
             ]
         )
@@ -506,7 +518,14 @@ def render_catalogue(
             f"<p>Novelty confidence: {escape(rev['novelty'].get('confidence', 'unassessed'))}; "
             "citation metadata: "
             f"{'ready' if not readiness(rev, bibliography) else 'incomplete'}.</p>"
-            f'<p>{escape(rev["statement"])}</p><p class="search-text">{escape(searchable)}</p></li>'
+            + (
+                f'<p>Archive DOI: <a href="https://doi.org/{escape(publication["doi"])}">'
+                f"{escape(publication['doi'])}</a></p>"
+                if publication
+                else ""
+            )
+            + f"<p>{escape(rev['statement'])}</p>"
+            + f'<p class="search-text">{escape(searchable)}</p></li>'
         )
         search.append(
             {
@@ -517,6 +536,7 @@ def render_catalogue(
                 "status": status,
                 "citation_eligible": not readiness(rev, bibliography),
                 "novelty_confidence": rev["novelty"].get("confidence", "unassessed"),
+                "doi": publication["doi"] if publication else None,
                 "url": record["id"] + "/index.html",
             }
         )
@@ -630,6 +650,7 @@ def zenodo_metadata(
     publication: Json | None,
     review_status: str = "automated_assessment",
     bibliography: dict[str, Entry] | None = None,
+    prior_doi: str | None = None,
 ) -> Json:
     """Prepare a per-result research object; IDs and DOI relations stay distinct from software."""
     metadata: Json = {
@@ -693,6 +714,10 @@ def zenodo_metadata(
     }
     if publication:
         metadata["doi"] = publication["doi"]
+    if prior_doi:
+        metadata["related_identifiers"].append(
+            {"identifier": prior_doi, "relation": "isNewVersionOf", "scheme": "doi"}
+        )
     if bibliography:
         references = []
         for citation in rev["novelty"]["literature"]:
@@ -743,6 +768,7 @@ def prepare_release(
             record["id"] in ids
             if ids is not None
             else not readiness(record["revisions"][-1], bibliography)
+            and publication_for(publications, record, record["revisions"][-1]) is None
         )
     ]
     if ids is not None and ids != {record["id"] for record in selected}:
@@ -800,6 +826,18 @@ def prepare_release(
                 publication=None,
                 review_status=assurance(record, rev, reviews, policy),
                 bibliography=entries,
+                prior_doi=next(
+                    (
+                        p["doi"]
+                        for p in sorted(
+                            publications["publications"],
+                            key=lambda item: item["version"],
+                            reverse=True,
+                        )
+                        if p["result_id"] == record["id"]
+                    ),
+                    None,
+                ),
             )
             result_reviews = [
                 r
@@ -886,8 +924,8 @@ def prepare_release(
             " reserved DOI, metadata and archive hash.\n"
             "Approve the exact archival publication and attribution in one authenticated"
             " checksum-bound publication-intent comment before scripts/zenodo_results.py publish.\n"
-            "Record only confirmed version and concept DOIs in"
-            " registry/publications.json with separate review evidence.\n",
+            "The publication pipeline synchronizes confirmed DOIs, citation metadata "
+            "and the public catalogue.\n",
             encoding="utf-8",
         )
         staged.rename(output)
@@ -898,5 +936,14 @@ def prepare_release(
 
 
 def subprocess_archive(root: Path, commit: str) -> bytes:
-    """Include a complete, deterministic Git source tree for independent verification."""
-    return subprocess.check_output(["git", "archive", "--format=tar", commit], cwd=root)
+    """Archive immutable Lean sources and build pins, excluding administrative documents."""
+    paths = git(root, "ls-tree", "-r", "--name-only", commit).splitlines()
+    selected = [
+        path
+        for path in paths
+        if path.endswith(".lean")
+        or path in {"lean-toolchain", "lake-manifest.json", "LICENSE", "CITATION.cff"}
+    ]
+    return subprocess.check_output(
+        ["git", "archive", "--format=tar", commit, "--", *selected], cwd=root
+    )

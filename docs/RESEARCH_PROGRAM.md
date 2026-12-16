@@ -1,10 +1,7 @@
 # P0/P1/P2 research program and coverage ledger
 
-This is the 635-entry program supplied with the request, organized by its original sections
-and priorities. The initial base revision was `85e401760069a6a0793c3331516421e4bd766a06`.
-The branch also includes the subsequent v0.2.0 release metadata from
-`af0bc3856c05606cb076cdc7c18a76c3d499ef2d`.
-The current branch develops controlled processes, finite-chain invariance and mixing, Poisson
+This roadmap records mathematical coverage, restricted interfaces and remaining generalizations.
+The library covers controlled processes, finite-chain invariance and mixing, Poisson
 equations, full-history discounted MDP optimality, Markov games, discrete control, and finite
 mean-field populations, fixed-point foundations, Berge optimization, KKM and minimax theory,
 topological, weakly compact and coercive VI existence, and finite Nash, quantal-response,
@@ -40,7 +37,7 @@ cases construct closest minima; the convex converse needs no completeness. Actua
 
 **Checked** identifies an implemented interface or reused upstream fact at the exact scope
 stated in its evidence. **Partial** identifies a restricted theorem, interface-only support,
-or a remaining generalization. **Unassessed** means this branch did not audit or develop the
+or a remaining generalization. **Unassessed** means the coverage assessment does not establish support for the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
 Coverage labels: 20 Checked, 125 Partial, 490 Unassessed. A label counts one roadmap entry, not a theorem.
@@ -75,7 +72,7 @@ its existing local and upstream coverage and select a precise full or restricted
 
 ## 2. Functional analysis and variational analysis — P0
 
-| ID | Requested entry | Status | Evidence and remaining scope |
+| ID | Research topic | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
 | 2.01 | Generalized equations and solution mappings. | Partial | [StrongMonotone](../OptimizationDynamics/VI/StrongMonotone.lean): Constructs the globally Lipschitz solution map of `p ∈ F(x) + N_s(x)` for strongly monotone hemicontinuous fields on nonempty closed convex domains in reflexive real normed spaces. [BrowderMinty](../OptimizationDynamics/Operator/BrowderMinty.lean): Coercive monotone surjectivity and actual two-sided inverses in the strongly monotone case. General nonconvex and multivalued generalized equations remain. |
 | 2.02 | General set-valued continuity calculus. | Partial | [SetValued](../OptimizationDynamics/ForMathlib/Topology/SetValued.lean): Lower hemicontinuity of continuous parameter-dependent images and upper hemicontinuity/compact values for compact source sets, using mathlib's correspondence definitions. [Selection guide](MEASURABLE_SELECTION.md): Measurable pullbacks, singleton maps, finite unions, event switches, closed hit sets and closed restrictions of compact-valued correspondences, distance probes, and measurable closed-valued graphs. A closed graph and a common local compact bound give upper hemicontinuity via a compact tube on arbitrary topological spaces; this criterion supplies weak-star Clarke-gradient upper hemicontinuity. General hemicontinuous composition and inverse-image calculus remain. |
@@ -100,7 +97,7 @@ its existing local and upstream coverage and select a precise full or restricted
 
 ## 3. Dynamical systems — P0
 
-| ID | Requested entry | Status | Evidence and remaining scope |
+| ID | Research topic | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
 | 3.01 | General discrete-time dynamical systems. | Partial | [ScheduledIteration](../OptimizationDynamics/Dynamics/FixedPoint/ScheduledIteration.lean): Constructed unique whole trajectories for arbitrary total time-dependent maps, autonomous-iterate compatibility, restart laws and time-dependent set preservation on arbitrary state spaces. [FiniteHorizon](../OptimizationDynamics/OptimalControl/FiniteHorizon.lean): Nonautonomous controlled updates and finite-horizon feedback costs. Further topological dynamics remain. |
 | 3.02 | Continuous-time semiflows. | Partial | [ODE flows](ODE_FLOWS.md): Standard mathlib Flow types, actual globally Lipschitz autonomous Banach-space flows and nonnegative-time semiflows, spatial estimates, and forward-invariant restrictions. An actual half-line time-one map is proved non-surjective. Broader local and nonunique semiflow generation remains. |
@@ -130,7 +127,7 @@ its existing local and upstream coverage and select a precise full or restricted
 
 ## 4. Probability and stochastic processes — P0
 
-| ID | Requested entry | Status | Evidence and remaining scope |
+| ID | Research topic | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
 | 4.01 | Unified controlled stochastic process interface. | Partial | [ControlledProcess](../OptimizationDynamics/Probability/ControlledProcess.lean): Measurable state-action Markov kernel; observation and controlled SDE interfaces remain open. |
 | 4.02 | Markov chain trajectory measures. | Checked | [StateActionProcess](../OptimizationDynamics/Probability/StateActionProcess.lean): General measurable infinite state-action trajectory probabilities via mathlib Ionescu–Tulcea, with prescribed initial marginals; [FiniteHistory](../OptimizationDynamics/Probability/FiniteHistory.lean): normalized, consistent finite histories. |
@@ -160,7 +157,7 @@ its existing local and upstream coverage and select a precise full or restricted
 
 ## 5. Convex optimization — P1
 
-| ID | Requested entry | Status | Evidence and remaining scope |
+| ID | Research topic | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
 | 5.01 | Linear programming duality integration. | Unassessed | — |
 | 5.02 | Conic programming. | Unassessed | — |
@@ -189,7 +186,7 @@ its existing local and upstream coverage and select a precise full or restricted
 
 ## 6. Nonconvex and nonsmooth optimization — P1
 
-| ID | Requested entry | Status | Evidence and remaining scope |
+| ID | Research topic | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
 | 6.01 | General criticality notions. | Partial | [Constructed PL minima](PL_QUADRATIC_GROWTH.md) gives finite-length convergence of the actual globally PL gradient path to a constructed global minimum and sharp metric quadratic growth in real Hilbert spaces without convexity. Closest minima are constructed for convex or finite-dimensional objectives; the convex metric-growth converse requires no completeness. [Variational geometry](VARIATIONAL_GEOMETRY.md) provides regular, norm-limiting, and Clarke Fermat rules and exact convex bridges. [Intrinsic KL](SUBDIFF_KL.md) constructs an actual norm-limiting critical limit from sufficient decrease, relative error, compact attraction, energy convergence, and local KL, on arbitrary real normed spaces. [Proximal backtracking](NONCONVEX_PROX.md) additionally constructs an actual finite-length path and critical limit from a compact initial composite sublevel and local KL at critical points, deriving subsequence energy continuity from lower semicontinuity and minimality. Generalized criticality beyond these shared gradient and normal interfaces remains. |
 | 6.02 | Second-order stationarity. | Unassessed | — |
@@ -218,7 +215,7 @@ its existing local and upstream coverage and select a precise full or restricted
 
 ## 7. Variational inequalities and operator theory — P0/P1
 
-| ID | Requested entry | Status | Evidence and remaining scope |
+| ID | Research topic | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
 | 7.01 | General compact-convex VI existence. | Checked | [TopologicalExistence](../OptimizationDynamics/VI/TopologicalExistence.lean): Linear-pairing VI on any real topological vector space, including weak topologies, under lower semicontinuity of displacement pairings on a nonempty compact convex domain. [Existence](../OptimizationDynamics/VI/Existence.lean): Every continuous normed-space dual field, without finite-dimensionality, completeness, or monotonicity. A countably infinite product cube regression exercises the non-normed interface. |
 | 7.02 | Coercive VI existence in unbounded domains. | Partial | [CoerciveExistence](../OptimizationDynamics/VI/CoerciveExistence.lean): Continuous fields in proper normed spaces without monotonicity; pairwise pseudomonotone hemicontinuous fields in arbitrary reflexive normed spaces, including monotone specializations. Closed convex domains may be unbounded. Both a one-sphere outward-pairing criterion and asymptotic normalized-pairing coercivity construct solutions. Brézis-type weak-sequential pseudomonotone generalizations remain. |
@@ -246,7 +243,7 @@ its existing local and upstream coverage and select a precise full or restricted
 
 ## 8. Stochastic optimization and approximation — P0/P1
 
-| ID | Requested entry | Status | Evidence and remaining scope |
+| ID | Research topic | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
 | 8.01 | General stochastic gradient descent theory. | Unassessed | — |
 | 8.02 | Biased stochastic gradient estimators. | Unassessed | — |
@@ -273,7 +270,7 @@ its existing local and upstream coverage and select a precise full or restricted
 
 ## 9. Complexity and performance estimation — P1
 
-| ID | Requested entry | Status | Evidence and remaining scope |
+| ID | Research topic | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
 | 9.01 | Arbitrary Gram matrix realization. | Unassessed | — |
 | 9.02 | Dimension and rank constraints. | Unassessed | — |
@@ -296,7 +293,7 @@ its existing local and upstream coverage and select a precise full or restricted
 
 ## 10. Static game theory — P0/P1
 
-| ID | Requested entry | Status | Evidence and remaining scope |
+| ID | Research topic | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
 | 10.01 | General finite mixed Nash existence. | Checked | [NashExistence](../OptimizationDynamics/Game/NashExistence.lean): Arbitrary finite player/action sets with nonempty actions, via continuous VI existence on product simplices. |
 | 10.02 | Debreu–Glicksberg–Fan equilibrium existence. | Unassessed | — |
@@ -327,7 +324,7 @@ its existing local and upstream coverage and select a precise full or restricted
 
 ## 11. Learning in games — P1
 
-| ID | Requested entry | Status | Evidence and remaining scope |
+| ID | Research topic | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
 | 11.01 | General best-response inclusion existence. | Unassessed | — |
 | 11.02 | Quantitative fictitious play rates. | Unassessed | — |
@@ -359,7 +356,7 @@ its existing local and upstream coverage and select a precise full or restricted
 
 ## 12. Online learning and bandits — P1
 
-| ID | Requested entry | Status | Evidence and remaining scope |
+| ID | Research topic | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
 | 12.01 | General online convex optimization. | Unassessed | — |
 | 12.02 | Dynamic regret. | Unassessed | — |
@@ -384,7 +381,7 @@ its existing local and upstream coverage and select a precise full or restricted
 
 ## 13. Deterministic optimal control — P0
 
-| ID | Requested entry | Status | Evidence and remaining scope |
+| ID | Research topic | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
 | 13.01 | General controlled dynamical systems. | Partial | [FiniteHorizon](../OptimizationDynamics/OptimalControl/FiniteHorizon.lean): Nonautonomous discrete-time control and measurable controlled transitions. |
 | 13.02 | Separate state, action and observation spaces. | Partial | [ControlledProcess](../OptimizationDynamics/Probability/ControlledProcess.lean): Separate state and action types; no observation model yet. |
@@ -423,7 +420,7 @@ its existing local and upstream coverage and select a precise full or restricted
 
 ## 14. Markov decision processes — P0
 
-| ID | Requested entry | Status | Evidence and remaining scope |
+| ID | Research topic | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
 | 14.01 | Finite-state MDP interface. | Checked | [Basic](../OptimizationDynamics/DecisionProcess/Finite/Basic.lean): `FiniteMDP`, with state-dependent action types and cost-minimization convention. |
 | 14.02 | General measurable-state MDP interface. | Partial | [ControlledProcess](../OptimizationDynamics/Probability/ControlledProcess.lean): Measurable controlled transition structure only; measurable costs and optimality are not developed. |
@@ -465,7 +462,7 @@ its existing local and upstream coverage and select a precise full or restricted
 
 ## 15. Reinforcement learning theory — P0
 
-| ID | Requested entry | Status | Evidence and remaining scope |
+| ID | Research topic | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
 | 15.01 | On-policy and off-policy sampling. | Unassessed | — |
 | 15.02 | Exploration assumptions. | Unassessed | — |
@@ -499,7 +496,7 @@ its existing local and upstream coverage and select a precise full or restricted
 
 ## 16. Stochastic optimal control — P0
 
-| ID | Requested entry | Status | Evidence and remaining scope |
+| ID | Research topic | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
 | 16.01 | Controlled stochastic processes. | Unassessed | — |
 | 16.02 | Adapted admissible controls. | Unassessed | — |
@@ -532,7 +529,7 @@ its existing local and upstream coverage and select a precise full or restricted
 
 ## 17. Markov games and stochastic games — P0
 
-| ID | Requested entry | Status | Evidence and remaining scope |
+| ID | Research topic | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
 | 17.01 | General stochastic game structure. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): Finite discounted general-sum games only. |
 | 17.02 | Joint action spaces. | Partial | [Basic](../OptimizationDynamics/Game/Stochastic/Basic.lean): Dependent player action types, finite product joint action space. |
@@ -575,7 +572,7 @@ its existing local and upstream coverage and select a precise full or restricted
 
 ## 18. Multi-agent reinforcement learning — P0/P1
 
-| ID | Requested entry | Status | Evidence and remaining scope |
+| ID | Research topic | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
 | 18.01 | Independent Q-learning. | Unassessed | — |
 | 18.02 | Minimax Q-learning. | Unassessed | — |
@@ -605,7 +602,7 @@ its existing local and upstream coverage and select a precise full or restricted
 
 ## 19. Differential games — P1
 
-| ID | Requested entry | Status | Evidence and remaining scope |
+| ID | Research topic | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
 | 19.01 | Multi-agent controlled ODEs. | Unassessed | — |
 | 19.02 | Agent-specific cost functionals. | Unassessed | — |
@@ -630,7 +627,7 @@ its existing local and upstream coverage and select a precise full or restricted
 
 ## 20. Mean-field games and mean-field control — P2
 
-| ID | Requested entry | Status | Evidence and remaining scope |
+| ID | Research topic | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
 | 20.01 | Probability-measure-valued states. | Unassessed | [FiniteOccupancy](../OptimizationDynamics/Game/MeanField/FiniteOccupancy.lean): Finite discounted occupation vectors, with mass `1/(1-discount)`; not general probability-measure dynamics. |
 | 20.02 | McKean–Vlasov dynamics. | Unassessed | — |
@@ -658,7 +655,7 @@ its existing local and upstream coverage and select a precise full or restricted
 
 ## 21. Distributed and decentralized optimization — P1
 
-| ID | Requested entry | Status | Evidence and remaining scope |
+| ID | Research topic | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
 | 21.01 | Graph-based communication models. | Unassessed | — |
 | 21.02 | Graph Laplacian spectral theory. | Unassessed | — |
@@ -685,7 +682,7 @@ its existing local and upstream coverage and select a precise full or restricted
 
 ## 22. Geometry and manifold optimization — P1
 
-| ID | Requested entry | Status | Evidence and remaining scope |
+| ID | Research topic | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
 | 22.01 | Riemannian metric calculus. | Unassessed | — |
 | 22.02 | Riemannian exponential map. | Unassessed | — |
@@ -708,7 +705,7 @@ its existing local and upstream coverage and select a precise full or restricted
 
 ## 23. Optimal transport and measure-valued optimization — P1/P2
 
-| ID | Requested entry | Status | Evidence and remaining scope |
+| ID | Research topic | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
 | 23.01 | General Wasserstein metric construction. | Unassessed | — |
 | 23.02 | Coupling gluing lemma. | Unassessed | — |
@@ -736,7 +733,7 @@ its existing local and upstream coverage and select a precise full or restricted
 
 ## 24. PDE-constrained optimization — P2
 
-| ID | Requested entry | Status | Evidence and remaining scope |
+| ID | Research topic | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
 | 24.01 | Sobolev-space control formulations. | Unassessed | — |
 | 24.02 | Weak PDE solution interfaces. | Unassessed | — |
@@ -759,7 +756,7 @@ its existing local and upstream coverage and select a precise full or restricted
 
 ## 25. Control-theoretic analysis of algorithms — P1
 
-| ID | Requested entry | Status | Evidence and remaining scope |
+| ID | Research topic | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
 | 25.01 | General LTI state-space systems. | Unassessed | — |
 | 25.02 | Transfer functions. | Unassessed | — |
@@ -785,7 +782,7 @@ its existing local and upstream coverage and select a precise full or restricted
 
 ## 26. Bridges between research fields — P0
 
-| ID | Requested entry | Status | Evidence and remaining scope |
+| ID | Research topic | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
 | 26.01 | Optimization ↔ subdifferential inclusions. | Partial | [Convex](../OptimizationDynamics/Prox/Convex.lean): Unconditional global Fermat equivalence between a feasible global minimum and zero in the existing supporting-inequality subdifferential. [SubdifferentialCalculus](../OptimizationDynamics/Prox/SubdifferentialCalculus.lean): Constructed multiplier optimality and qualified nonsmooth sum/chain rules on distinct effective domains. General nonconvex limiting-subdifferential formulations remain. |
 | 26.02 | Nash equilibrium ↔ variational inequalities. | Unassessed | — |
@@ -812,7 +809,7 @@ its existing local and upstream coverage and select a precise full or restricted
 
 ## 27. Research library infrastructure — P0
 
-| ID | Requested entry | Status | Evidence and remaining scope |
+| ID | Research topic | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
 | 27.01 | Audit existing upstream formalizations. | Partial | [Upstream audit](UPSTREAM_COMPATIBILITY.md): Exact revisions and licenses checked for the adopted fixed-point dependency and ported Schauder/KKM modules; all 354 dependency declarations are semantically audited. Other projects have toolchain or statement-inventory inspection only, as documented per project. |
 | 27.02 | Establish compatible dependencies across Lean projects. | Partial | [Upstream audit](UPSTREAM_COMPATIBILITY.md): The pinned harfe fixed-point dependency compiles unchanged on Lean/mathlib v4.34.1 while preserving the exact root mathlib revision. Selected Schauder and KKM sources from newer toolchains are ported locally. Compatibility of the other candidate libraries remains unestablished. |
@@ -833,7 +830,7 @@ its existing local and upstream coverage and select a precise full or restricted
 | 27.17 | Add checked cross-field examples. | Partial | [FiniteKernel](../OptimizationDynamics/Probability/FiniteKernel.lean): DecisionProcesses regression module checks control, MDP, occupancy, mixed minimax, and measure conversion. |
 | 27.18 | Add researcher-specific import guides. | Partial | [Basic](../OptimizationDynamics/DecisionProcess/Finite/Basic.lean): DECISION_PROCESSES.md lists narrow imports, conventions, and statement scope. |
 | 27.19 | Add theorem dependency graphs. | Unassessed | — |
-| 27.20 | Add formalization blueprints for major developments. | Partial | [ControlledProcess](../OptimizationDynamics/Probability/ControlledProcess.lean): This itemized ledger and the dependency sequence below cover the requested program. |
+| 27.20 | Add formalization blueprints for major developments. | Partial | [ControlledProcess](../OptimizationDynamics/Probability/ControlledProcess.lean): This itemized ledger and the dependency sequence below cover the research program. |
 | 27.21 | Add regression tests for cross-field equivalences. | Unassessed | — |
 | 27.22 | Maintain axiom audits and statement pinning. | Partial | [Basic](../OptimizationDynamics/DecisionProcess/Finite/Basic.lean): Existing audit reused; new headline contracts added to pinned.txt. |
 | 27.23 | Develop reusable numerical certificate interfaces. | Unassessed | — |

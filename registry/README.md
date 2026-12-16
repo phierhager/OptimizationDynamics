@@ -8,7 +8,7 @@ release and DOI policies. These files are authoritative inputs, not generated pu
 | `catalogue.json` | Committed permanent identities, candidate human metadata and immutable verified revisions |
 | `reviews.json` | Append-only publication/attribution approvals and optional human/independent novelty opinions |
 | `publication-intents.json` | Actual private Zenodo drafts, reserved DOIs and exact archives awaiting separate publication consent |
-| `publications.json` | Confirmed per-result version/concept DOIs and archive hashes; initially empty |
+| `publications.json` | Confirmed per-result version/concept DOIs and exact archive hashes |
 | `policy.json` | Independent reviewer allowlists, optional established catalogue URL and actual license |
 | `schemas/*.schema.json` | JSON Schema 2020-12 contracts; the CLI validates the subset used here without dependencies |
 

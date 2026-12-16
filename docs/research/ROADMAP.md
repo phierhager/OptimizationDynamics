@@ -1,7 +1,7 @@
 # Optimization frontier research roadmap
 
 Updated 16 December 2026. Working branch: `codex/resource-frontier`, based on
-`af0bc3856c05606cb076cdc7c18a76c3d499ef2d`. Cycles 1–4 are checkpoints of
+`af0bc3856c05606cb076cdc7c18a76c3d499ef2d`. Cycles 1–5 are checkpoints of
 an ongoing goal, not completion of M1–M7.
 
 ## Current evidence
@@ -52,7 +52,11 @@ an ongoing goal, not completion of M1–M7.
   any constant-rate scalar-FPL law on at most `M` atoms. A tail/central-atom
   adversary matches the finite-law upper bound's `T/M` dependence up to constants.
   The proof is complete on paper, with exact adversarial checks; external
-  priority and Lean verification remain open. See [the lower bound](finite_perturbation_lower_bound.md).
+  priority remains open; cycle 5 supplies the Lean proof. See [the lower bound](finite_perturbation_lower_bound.md).
+- **Cycle 5:** formalize the complete finite weighted two-action lower bound
+  and `M≥1/(4ε)-2` in Lean, with a simpler fixed-length warm-up. The external
+  literature audit identifies established FTL and variable-length sampling
+  ingredients; it does not settle novelty. See [formal scope](formal_finite_perturbation.md).
 
 ## Next falsifiable investigations
 
@@ -60,11 +64,12 @@ an ongoing goal, not completion of M1–M7.
 | --- | --- | --- |
 | 1 | Audit prior art on geometry-aware precision allocation, interval uncertainty, and inexact optimization | Identify which statements are genuinely new; reclassify known ones and cite exact locators |
 | 2 | Expand application validation and the resource sweep | Test further independent seeds, horizons, real data and bit budgets; account for setup/training amortization. Retain the negative decision-channel and cold-cost results |
-| 3 | Audit and formalize the finite-law regret obstruction and matching guarantee | Search prior art on quantized/discrete FPL; kernel-check the tail/central adversary, connect the policy to the established FTRL architecture, and keep adaptive or score-dependent laws outside the proved scope |
-| 4 | Scale general precision allocation with structured or SDP certificates | Report certified gaps and discovery/verification overhead; retain the proven linear-certificate counterexample |
-| 5 | Complete the Ulam/ACU/Scholze primary-source reconstruction | Pin bytes and declarations, separate existence from axiomatic consequences, and specify any transport into the library |
-| 6 | Reduce a concrete optimization task to a placed tensor transformation | Prove local-map, branching, approximation, denominator, and modulus hypotheses; abandon the lower-bound transfer if they fail |
-| 7 | Extend beyond the rank-one collinear prox | Compare general scored exterior/filtered-rank methods against established matroid algorithms; require a new guarantee or reproducible advantage |
+| 3 | Audit the finite-law result and formalize the matching spectral upper guarantee | Continue primary-literature review; connect the policy to the established FTRL architecture. The universal two-action lower construction and exact support constraint are now formalized |
+| 4 | Test certified variable-depth sampling | Compare expected and worst-case bits, numerical comparison cost, tail behavior and table-free setup; retain fixed-law restrictions and count all initialization |
+| 5 | Scale general precision allocation with structured or SDP certificates | Report certified gaps and discovery/verification overhead; retain the proven linear-certificate counterexample |
+| 6 | Complete the Ulam/ACU/Scholze primary-source reconstruction | Pin bytes and declarations, separate existence from axiomatic consequences, and specify any transport into the library |
+| 7 | Reduce a concrete optimization task to a placed tensor transformation | Prove local-map, branching, approximation, denominator, and modulus hypotheses; abandon the lower-bound transfer if they fail |
+| 8 | Extend beyond the rank-one collinear prox | Compare general scored exterior/filtered-rank methods against established matroid algorithms; require a new guarantee or reproducible advantage |
 
 ## File ownership and compatibility
 
@@ -74,13 +79,17 @@ Cycle 2 rechecked `a2458610c3ed6d7f64ee891d869d8ddd4f873a98`.
 Cycle 3 rechecked `6bf23f2eec93709c2a2819d1e09fcb9e0f842933`.
 Cycle 4 fetched that same peer head and searched it for overlapping precision
 work. Its mathematical files remain untouched.
+Cycle 5 rechecked peer head `5a39225424281a8e1bbfc128fa26a03b661b1469` and found
+no overlapping scalar/finite-perturbation module.
 Only `OptimizationDynamics/All.lean` overlaps its changed paths. Its
 established-result modules are not edited. New formal material
 belongs to `Complexity/Precision` and `LowerBound/Precision`; executable research
 belongs to `research/precision` and `research/ordered_prox`; records belong to
 `docs/research`. The collinear analytic module is in `Geometry/OrderedSimplex`.
 Finite Bernoulli coding belongs to `Geometry/Simplex`; its weighted precision
-composition is in `Complexity/Precision`. No existing definitions or public
+composition is in `Complexity/Precision`. The finite scalar learner is in
+`Dynamics/OnlineLearning`, and its universal obstruction in `LowerBound/OnlineLearning`.
+No existing definitions or public
 signatures change. The only necessary common import
 change is generated coverage in `OptimizationDynamics/All.lean`.
 
@@ -96,3 +105,4 @@ See [results](RESULTS.md), [bibliography](BIBLIOGRAPHY.md), and
 The [cycle 2 validation](VALIDATION_CYCLE2.md) covers the ordered spectral prox.
 The [cycle 3 validation](VALIDATION_CYCLE3.md) covers finite rational output.
 The [cycle 4 validation](VALIDATION_CYCLE4.md) covers the online workload.
+The [cycle 5 validation](VALIDATION_CYCLE5.md) covers the universal formal lower bound.

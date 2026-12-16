@@ -3,8 +3,9 @@
 Cycle 4, 16 December 2026. This argument was derived while testing the
 [finite-randomness learner](ordered_learning.md). It is a candidate original
 result relative to this project; external priority has not been established.
-It is a written mathematical proof with independently checked adversarial
-instances, **not yet a Lean theorem**.
+It has a written mathematical proof and independently checked adversarial
+instances. Cycle 5 adds a [Lean proof of the complete two-action construction
+and resource corollaries](formal_finite_perturbation.md); priority is still pending.
 
 ## Model and statement
 

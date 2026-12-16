@@ -43,7 +43,8 @@ See [the policy proof, application contract, and full comparison](ordered_learni
 | L-02 | Standard lower-bound argument plus certified construction | Any fixed law from `b` fair bits has discrepancy at least `1/(2*2^b)`. Rational tables certify at most `129/(256*2^b)`, within 0.78125% | A frontier for score-independent scalar-law approximation, not unrestricted online randomness complexity; mathematical proof is written, interval checks are exact instances |
 | L-03 | Application implementation and independent exact replay | Integer action selection and a different convex-hull verifier agree on all 15 held-out trajectories; expected regret sums over all 64 random states each round | Synthetic oblivious 1-Lipschitz full-information inputs, not an industrial workload. Python code is not formally verified |
 | L-04 | Scoped measured runtime/accuracy tradeoff | On the 256-action nonconvex case, expected regret 2.3633 versus fine Hedge 5.6996, and warm online time about 2.17 ms versus 5.46 ms. Hierarchical Hedge regret is 2.9071 | Cold scalar setup about 21.6 ms, first job including training about 301 ms versus fine Hedge 29 ms. Regret gains are inconsistent elsewhere; FTL is stronger on benign cases but fails on reversed alternation |
-| L-05 | Candidate original lower bound, complete written proof and exact adversarial replay | Every constant-rate scalar-FPL learner with a fixed law on at most `M` atoms has an oblivious `[0,1]²` loss sequence with expected regret at least `T/[4(M+2)]`, for `T` divisible by four. Matches the upper bound's `T/M` dependence up to constants | Restricted algorithm class, not an unrestricted oracle/randomness bound. Rational warm-up losses can need a finer grid than the main workload. Full Lean formalization and external priority audit pending; see [proof](finite_perturbation_lower_bound.md) |
+| L-05 | Candidate original lower bound, complete two-action Lean proof and exact adversarial replay | Every constant-rate scalar-FPL learner with a fixed law indexed by `M` labels has an oblivious bounded loss sequence with expected regret at least `T/[4(M+2)]`, for `T` divisible by four. The formal proof checks the full witness and comparator | Explicit finite weighted expectation; external priority and formal integration of the matching upper bound remain pending. Warm-up loss precision and the restricted class matter; see [formal proof scope](formal_finite_perturbation.md) |
+| L-06 | Lean-checked representational consequence | A uniform average-regret target `ε>0` in that model requires `M≥1/(4ε)-2`; fixed `b`-bit tables satisfy the corresponding `2^b` lower bound | A fixed-law support constraint, not a lower bound on expected random bits for arbitrary sampling algorithms |
 
 ## Rejected or unsupported approaches
 
@@ -93,6 +94,10 @@ See [the policy proof, application contract, and full comparison](ordered_learni
 - **F-15:** warm online speed does not establish lower first-job compute.
   Table verification and exact-audit-based training can dominate the scalar
   learner's runtime. Both cold and training-inclusive costs are retained.
+- **F-16:** the fixed-law theorem does not impose an unrestricted expected-bit
+  lower bound. Classical variable-length Bernoulli sampling can use two bits
+  in expectation while having unbounded stopping depth. Computing its policy
+  comparisons is a separate numerical/computational resource.
 
 No conjecture has been promoted to a proved theorem by a benchmark. No claim
 of a world-first discovery, stronger unrestricted oracle complexity, general

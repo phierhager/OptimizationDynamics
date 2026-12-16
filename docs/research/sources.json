@@ -106,6 +106,36 @@
         "Niederreiter, Random Number Generation and Quasi-Monte Carlo Methods (1992)"
       ],
       "status": "classical ingredients and primary-reading queue; exact source locators and external novelty audit pending; no priority claim for FPL, expert aggregation or discrepancy"
+    },
+    {
+      "key": "ATLAS-FTL",
+      "url": "https://github.com/facebookresearch/atlas-lean/blob/98736bd094d6b97ef8b3d7e4c94eb8291f1710df/CSLibExt/MachineLearning/FollowTheLeader.lean",
+      "blob_sha": "f0e27c132308ba66b32469c632b10840ab9d839d",
+      "status": "selected lines 1-230 and 250-390 read; classical FTL model and adversarial proof; no external kernel replay or code port",
+      "external_kernel_replay": false
+    },
+    {
+      "key": "ATLAS-DDG",
+      "url": "https://github.com/facebookresearch/atlas-lean/blob/98736bd094d6b97ef8b3d7e4c94eb8291f1710df/CSLibExt/Algorithms/Lean/Random/DDGTree.lean",
+      "blob_sha": "a705ebca53bb6322720e1c461c635bc82b979cee",
+      "status": "lines 1-150 read: bit-stream/stopping model and Knuth-Yao/Cover-Thomas metadata; optimal-tree construction explicitly outside source scope",
+      "external_kernel_replay": false
+    },
+    {
+      "key": "FINITE-FPL-PRIOR-ART-SEARCH",
+      "date": "2026-12-16",
+      "provider": "GitHub code search",
+      "queries": [
+        "follow perturbed leader discrete perturbations",
+        "follow perturbed leader finite support atoms regret",
+        "\"follow-the-perturbed-leader\" \"discrete\"",
+        "\"Efficient algorithms for online decision problems\"",
+        "\"perturbed-leader\" \"finite-support\"",
+        "\"perturbed-leader\" \"discrete perturbations\"",
+        "\"perturbed-leader\" \"density\"",
+        "\"complexity of nonuniform random number generation\""
+      ],
+      "status": "bounded search, largely unrelated or secondary output; pinned FTL and DDG sources inspected; not a comprehensive primary-paper search and not a novelty determination"
     }
   ]
 }

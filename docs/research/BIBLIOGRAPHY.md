@@ -36,6 +36,10 @@ has been studied.
 | KALAI-VEMPALA | A. Kalai and S. Vempala, *Efficient algorithms for online decision problems*, Journal of Computer and System Sciences 71(3) (2005), 291–307 | Established follow-the-perturbed-leader baseline; primary text and exact comparison locators pending. A single-scalar specialization is not automatically a new FPL principle |
 | CBL | N. Cesa-Bianchi and G. Lugosi, *Prediction, Learning, and Games*, Cambridge, 2006 | Expert aggregation and hierarchical composition baseline; primary audit pending. The benchmark includes a spatial tree, not just fine-grid Hedge |
 | NIEDERREITER | H. Niederreiter, *Random Number Generation and Quasi-Monte Carlo Methods*, SIAM, 1992 | Discrepancy/variation and quantile discretization prior-art queue; exact primary locators pending. Atomic half-jump and midpoint arguments are classical |
+| ATLAS-FTL | Meta, [`FollowTheLeader.lean`](https://github.com/facebookresearch/atlas-lean/blob/98736bd094d6b97ef8b3d7e4c94eb8291f1710df/CSLibExt/MachineLearning/FollowTheLeader.lean), pinned formal-source archive | Read selected models, references and the classical warm-up/alternation FTL lower-bound proof. External archive not kernel-replayed; no code copied or ported. Does not settle priority of the arbitrary finite-law `M` dependence |
+| ATLAS-DDG | Meta, [`DDGTree.lean`](https://github.com/facebookresearch/atlas-lean/blob/98736bd094d6b97ef8b3d7e4c94eb8291f1710df/CSLibExt/Algorithms/Lean/Random/DDGTree.lean), same pinned archive | Read the model of bit streams, stopping time, nontermination and per-flip costs. The source explicitly excludes an optimal-tree construction; no external kernel replay |
+| KNUTH-YAO | D. E. Knuth and A. C. Yao, *The Complexity of Nonuniform Random Number Generation*, in J. F. Traub (ed.), *Algorithms and Complexity: New Directions and Recent Results*, Academic Press, 1976, 357–428 | Metadata and model attribution read through the pinned DDG source; full primary text pending. Established variable-length sampling is outside the fixed-law table lower bound |
+| COVER-THOMAS | T. M. Cover and J. A. Thomas, *Elements of Information Theory*, second edition, 2006, §5.11 | Exact source locator supplied by the DDG reference; primary text not retrieved. Queue for expected-depth and entropy comparisons |
 
 Before making a priority claim for P-02/P-03, audit the interval-analysis,
 robust optimization, quantization/transform-coding, and inexact-solver
@@ -57,3 +61,8 @@ Cycle 4 separates the written spectral-policy/finite-randomness composition
 from established FPL, FTRL, hierarchical expert aggregation and discrepancy.
 Its 15 synthetic held-out inputs are evidence about the specified implementations,
 not evidence of world priority, a new minimax order, or industrial significance.
+
+Cycle 5 completes the local two-action Lean lower bound and identifies known
+FTL and variable-length sampling ingredients. Bounded GitHub code searches
+were not a comprehensive paper search. The quantified finite-law result's
+external priority remains unresolved.

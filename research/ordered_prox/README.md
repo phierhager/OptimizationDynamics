@@ -22,6 +22,8 @@ lake build --wfail OptimizationDynamics.Complexity.Precision.OrderedProx
 lake build --wfail OptimizationDynamicsTest.OrderedProx
 lake build --wfail OptimizationDynamics.Complexity.Precision.RationalOrderedProx
 lake build --wfail OptimizationDynamicsTest.RationalOrderedProx
+lake build --wfail OptimizationDynamics.LowerBound.OnlineLearning.FinitePerturbation
+lake build --wfail OptimizationDynamicsTest.FinitePerturbation
 ```
 
 The verifier uses the standard library only. It checks rational block KKT
@@ -67,10 +69,15 @@ int64 safety, exact expected regret, and the action transcript. It imports no
 NumPy or actor code. `benchmark_learning.py` compares held-out inputs with
 training-selected fine/coarse/hierarchical Hedge and FTL; all methods send the
 same size action stream. Setup, training, feedback input and traced allocation
-costs are retained. The new general learning guarantees have written proofs,
-not a completed Lean formalization; see [the application note](../../docs/research/ordered_learning.md).
+costs are retained. The spectral/FTRL upper guarantee still has a written
+proof rather than a completed Lean formalization; see [the application note](../../docs/research/ordered_learning.md).
 
 `finite_lower.py` constructs tail or central-atom oblivious adversaries for
 fixed finite scalar-FPL laws. Its independent verifier replays the original
 two-action score comparisons with exact rational losses. See [the universal
 lower-bound proof and scope](../../docs/research/finite_perturbation_lower_bound.md).
+Cycle 5 proves the complete finite weighted two-action theorem and exact
+support-size corollaries in Lean. Its equal-charge warm-up is a different
+valid witness from the Python constructor; neither the Python program nor the
+matching FTRL upper bound is thereby formally verified. See [formal proof
+scope and prior-art limits](../../docs/research/formal_finite_perturbation.md).

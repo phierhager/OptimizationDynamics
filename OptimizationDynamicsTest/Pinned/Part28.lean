@@ -341,3 +341,161 @@ info: @OptimizationDynamics.OptimalControl.Sobolev.existsUnique_optimal_control 
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.OptimalControl.Sobolev.existsUnique_optimal_control
+
+/--
+info: @MeasureTheory.Supermartingale.ville_finite_horizon : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure μ] {ℱ : MeasureTheory.Filtration ℕ mΩ} {f : ℕ → Ω → ℝ},
+  MeasureTheory.Supermartingale f ℱ μ →
+    (∀ (n : ℕ) (ω : Ω), 0 ≤ f n ω) →
+      ∀ {a : ℝ}, 0 < a → ∀ (N : ℕ), μ.real {ω | ∃ n ≤ N, a ≤ f n ω} ≤ (∫ (ω : Ω), f 0 ω ∂μ) / a
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.Supermartingale.ville_finite_horizon
+
+/--
+info: @MeasureTheory.Supermartingale.ville_inequality : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure μ] {ℱ : MeasureTheory.Filtration ℕ mΩ} {f : ℕ → Ω → ℝ},
+  MeasureTheory.Supermartingale f ℱ μ →
+    (∀ (n : ℕ) (ω : Ω), 0 ≤ f n ω) → ∀ {a : ℝ}, 0 < a → μ.real {ω | ∃ n, a ≤ f n ω} ≤ (∫ (ω : Ω), f 0 ω ∂μ) / a
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.Supermartingale.ville_inequality
+
+/--
+info: @OptimizationDynamics.condExp_exp_mul_le_condExp_sq : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {m : MeasurableSpace Ω},
+  m ≤ mΩ →
+    ∀ {X : Ω → ℝ},
+      MeasureTheory.AEStronglyMeasurable X μ →
+        ∀ (C : NNReal),
+          (∀ᵐ (ω : Ω) ∂μ, ‖X ω‖ ≤ ↑C) →
+            μ[X | m] =ᵐ[μ] 0 →
+              ∀ {t : ℝ},
+                |t| * ↑C ≤ 1 →
+                  μ[fun ω ↦ Real.exp (t * X ω) | m] ≤ᵐ[μ] fun ω ↦ Real.exp (μ[fun ω ↦ X ω ^ 2 | m] ω * t ^ 2)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.condExp_exp_mul_le_condExp_sq
+
+/--
+info: @OptimizationDynamics.predictableVariance : {Ω : Type u_1} →
+  {mΩ : MeasurableSpace Ω} → MeasureTheory.Measure Ω → MeasureTheory.Filtration ℕ mΩ → (ℕ → Ω → ℝ) → ℕ → Ω → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.predictableVariance
+
+/--
+info: @OptimizationDynamics.varianceExponential : {Ω : Type u_1} →
+  {mΩ : MeasurableSpace Ω} → MeasureTheory.Measure Ω → MeasureTheory.Filtration ℕ mΩ → (ℕ → Ω → ℝ) → ℝ → ℕ → Ω → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.varianceExponential
+
+/--
+info: @OptimizationDynamics.bounded_martingale_difference_exponential_supermartingale : ∀ {Ω : Type u_1}
+  {mΩ : MeasurableSpace Ω} {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ]
+  {ℱ : MeasureTheory.Filtration ℕ mΩ} {d : ℕ → Ω → ℝ},
+  (∀ (n : ℕ), MeasureTheory.StronglyMeasurable (d n)) →
+    (∀ (n : ℕ), μ[d n | ↑ℱ n] =ᵐ[μ] 0) →
+      ∀ (C : NNReal),
+        (∀ (n : ℕ), ∀ᵐ (ω : Ω) ∂μ, ‖d n ω‖ ≤ ↑C) →
+          ∀ {t : ℝ}, |t| * ↑C ≤ 1 → MeasureTheory.Supermartingale (OptimizationDynamics.varianceExponential μ ℱ d t) ℱ μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.bounded_martingale_difference_exponential_supermartingale
+
+/--
+info: @OptimizationDynamics.bounded_martingale_difference_freedman_exponential : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {ℱ : MeasureTheory.Filtration ℕ mΩ}
+  {d : ℕ → Ω → ℝ},
+  (∀ (n : ℕ), MeasureTheory.StronglyMeasurable (d n)) →
+    (∀ (n : ℕ), μ[d n | ↑ℱ n] =ᵐ[μ] 0) →
+      ∀ (C : NNReal),
+        (∀ (n : ℕ), ∀ᵐ (ω : Ω) ∂μ, ‖d n ω‖ ≤ ↑C) →
+          ∀ (v : NNReal) (ε : ℝ) {t : ℝ},
+            0 ≤ t →
+              |t| * ↑C ≤ 1 →
+                μ.real
+                    {ω |
+                      ∃ N, ε ≤ ∑ n ∈ Finset.range N, d n ω ∧ OptimizationDynamics.predictableVariance μ ℱ d N ω ≤ ↑v} ≤
+                  Real.exp (-t * ε + ↑v * t ^ 2)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.bounded_martingale_difference_freedman_exponential
+
+/--
+info: @OptimizationDynamics.bounded_martingale_difference_freedman : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {ℱ : MeasureTheory.Filtration ℕ mΩ}
+  {d : ℕ → Ω → ℝ},
+  (∀ (n : ℕ), MeasureTheory.StronglyMeasurable (d n)) →
+    (∀ (n : ℕ), μ[d n | ↑ℱ n] =ᵐ[μ] 0) →
+      ∀ (C : NNReal),
+        (∀ (n : ℕ), ∀ᵐ (ω : Ω) ∂μ, ‖d n ω‖ ≤ ↑C) →
+          ∀ (v : NNReal) {ε : ℝ},
+            0 ≤ ε →
+              μ.real
+                  {ω | ∃ N, ε ≤ ∑ n ∈ Finset.range N, d n ω ∧ OptimizationDynamics.predictableVariance μ ℱ d N ω ≤ ↑v} ≤
+                Real.exp (-ε ^ 2 / (4 * ↑v + 2 * ↑C * ε))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.bounded_martingale_difference_freedman
+
+/--
+info: @OptimizationDynamics.bounded_martingale_difference_freedman_two_sided : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {ℱ : MeasureTheory.Filtration ℕ mΩ}
+  {d : ℕ → Ω → ℝ},
+  (∀ (n : ℕ), MeasureTheory.StronglyMeasurable (d n)) →
+    (∀ (n : ℕ), μ[d n | ↑ℱ n] =ᵐ[μ] 0) →
+      ∀ (C : NNReal),
+        (∀ (n : ℕ), ∀ᵐ (ω : Ω) ∂μ, ‖d n ω‖ ≤ ↑C) →
+          ∀ (v : NNReal) {ε : ℝ},
+            0 ≤ ε →
+              μ.real
+                  {ω |
+                    ∃ N, ε ≤ |∑ n ∈ Finset.range N, d n ω| ∧ OptimizationDynamics.predictableVariance μ ℱ d N ω ≤ ↑v} ≤
+                2 * Real.exp (-ε ^ 2 / (4 * ↑v + 2 * ↑C * ε))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.bounded_martingale_difference_freedman_two_sided
+
+/--
+info: @OptimizationDynamics.poissonDifference_predictableVariance : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  [StandardBorelSpace S] [Nonempty S] (K : ProbabilityTheory.Kernel S S) [inst_3 : ProbabilityTheory.IsMarkovKernel K]
+  (μ : MeasureTheory.Measure S) [MeasureTheory.IsProbabilityMeasure μ] {b : S → ℝ},
+  MeasureTheory.StronglyMeasurable b →
+    ∀ (M : NNReal),
+      (∀ (x : S), ‖b x‖ ≤ ↑M) →
+        ∀ᵐ (ω : ℕ → S) ∂OptimizationDynamics.markovTrajectoryMeasure K μ,
+          ∀ (N : ℕ),
+            OptimizationDynamics.predictableVariance (OptimizationDynamics.markovTrajectoryMeasure K μ)
+                MeasureTheory.Filtration.piLE (OptimizationDynamics.poissonDifference K b) N ω =
+              ∑ n ∈ Finset.range N,
+                (OptimizationDynamics.markovOperator K (fun x ↦ b x ^ 2) (ω n) -
+                  OptimizationDynamics.markovOperator K b (ω n) ^ 2)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.poissonDifference_predictableVariance
+
+/--
+info: @OptimizationDynamics.markovChain_poisson_freedman : ∀ {S : Type u_1} [inst : MeasurableSpace S] [StandardBorelSpace S]
+  [Nonempty S] (K : ProbabilityTheory.Kernel S S) [inst_3 : ProbabilityTheory.IsMarkovKernel K]
+  (μ : MeasureTheory.Measure S) [MeasureTheory.IsProbabilityMeasure μ] {b f : S → ℝ},
+  MeasureTheory.StronglyMeasurable b →
+    ∀ (M : NNReal),
+      (∀ (x : S), ‖b x‖ ≤ ↑M) →
+        ∀ (c : ℝ),
+          (∀ (x : S), b x - OptimizationDynamics.markovOperator K b x = f x - c) →
+            ∀ (v : NNReal) {r : ℝ},
+              0 ≤ r →
+                (OptimizationDynamics.markovTrajectoryMeasure K μ).real
+                    {ω |
+                      ∃ N > 0,
+                        (2 * ↑M + r) / ↑N ≤ |(∑ n ∈ Finset.range N, f (ω n)) / ↑N - c| ∧
+                          ∑ n ∈ Finset.range N,
+                              (OptimizationDynamics.markovOperator K (fun x ↦ b x ^ 2) (ω n) -
+                                OptimizationDynamics.markovOperator K b (ω n) ^ 2) ≤
+                            ↑v} ≤
+                  2 * Real.exp (-r ^ 2 / (4 * ↑v + 4 * ↑M * r))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.markovChain_poisson_freedman

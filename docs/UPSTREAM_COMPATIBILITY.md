@@ -1699,8 +1699,8 @@ then uses original row variances. The existing finite Green-series bias norm
 bound derives an explicit variance bound from original Doeblin rows. The exact
 endpoint-event calculation is shared with the existing Azuma proof without
 changing its pinned statements. No stochastic-calculus engine or external
-package is added. Conservative constants and the remaining random-bracket and
-time-uniform Freedman scope are recorded in the [guide](MARTINGALE_BERNSTEIN.md).
+package is added. Conservative constants are recorded in the [guide](MARTINGALE_BERNSTEIN.md).
+The later Freedman integration below adds actual random-bracket and time-uniform bounds.
 
 ### Integration on the independent P2 branch
 
@@ -1743,3 +1743,45 @@ already has its native real Hilbert structure; no additional instance is added.
 Whole-space scope, H² tracking, the interval-load regression, provenance and
 the remaining domain/trace/PDE-adjoint dependencies are recorded in the
 [guide](SOBOLEV_ELLIPTIC_CONTROL.md).
+
+
+## Native optional stopping, Ville and actual predictable-variance budgets
+
+The native `maximal_ineq` controls nonnegative submartingales. For the
+nonnegative exponential supermartingale needed here, the [Ville wrapper](../OptimizationDynamics/ForMathlib/Probability/Martingale/Ville.lean)
+instead composes existing `Adapted.isStoppingTime_hittingBtwn`,
+`stoppedValue_hittingBtwn_mem`, stopped-value integrability and
+`Submartingale.expected_stoppedValue_mono` applied to the negative process.
+Native integral bounds give the finite-horizon probability estimate. Native
+`tendsto_measure_iUnion_atTop` extends it to all discrete times. No new optional
+stopping or hitting-time engine is introduced.
+
+The [Freedman module](../OptimizationDynamics/Probability/MartingaleFreedman.lean)
+uses the sum of original native conditional squares as its predictable variance.
+The existing Bernstein conditional exponential proof is factored before its
+constant-variance comparison; its original pinned statement is preserved. Native
+conditional pull-out and `supermartingale_nat` construct the actual compensated
+exponential process from original adaptedness, centering and boundedness.
+Ville then controls the random-variance crossing event at all times. Native
+conditional variance already identifies each [original Poisson row variance](../OptimizationDynamics/Probability/PoissonPredictableVariance.lean),
+so the [actual Markov result](MARTINGALE_FREEDMAN.md) needs no supplied variance
+process or martingale certificate. A two-state regression has different original
+row variances, making the accumulated budget path dependent. Constants are
+conservative, and the stronger absolute increment bound is recorded explicitly.
+The pinned toolchain and external stochastic-calculus dependencies are unchanged.
+
+
+### Integrated canonical Freedman extension
+
+The independent P2 branch incorporates canonical upstream
+`3b124ebb34fdeb9b64ac4c6ab4b04deabdb1097d`, whose exact parent is
+`a378cd82331154b26009a51d94feb511a55bc815`. All five affected source modules
+and the regression are retained byte-for-byte. The existing deterministic
+Bernstein conditional exponential statement is unchanged by the shared random
+conditional-square factorization. All eleven incoming contracts are appended
+after all 1,107 existing pins, including every Sobolev and McKean–Vlasov contract.
+Native general gluing, W1/W2 metrics and completeness are unchanged. Coverage
+rows 4.16 and 4.18 gain the reviewed scope without changing labels or P2 counts.
+Full integrated gates precede the merge commit. The first agent's branch,
+toolchain and dependency pins are unchanged. No particle, nonlinear mean-field
+sampling or propagation-of-chaos conclusion is inferred from this integration.

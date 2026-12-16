@@ -610,7 +610,7 @@ canonical Bessel H² tracking. Bounded domains, traces and boundary controls,
 physical L² tracking and PDE adjoint identification, evolution, state constraints,
 concrete finite elements and shape/topology problems remain explicit gaps.
 Remote upstream `3b124ebb34fdeb9b64ac4c6ab4b04deabdb1097d` was inspected during
-this milestone; its Freedman extension is pending separate review and validation.
+this milestone; its separately reviewed integration is recorded below.
 
 ## Incorporated upstream foundation
 
@@ -872,12 +872,32 @@ All eight affected source modules and both regression files are retained exactly
 from these canonical upstream revisions. All eighteen incoming contracts follow
 the existing 1,060 pins, with every prior P2 contract unchanged. Entries 4.16 and
 4.18 advance Unassessed→Partial; P2 counts stay 2 Checked, 35 Partial, 27 Open.
-Random predictable-variance events, time-uniform Freedman bounds, sharper
-constants, unbounded increments and new applications to actual interacting
+Sharper constants, unbounded increments and new applications to actual interacting
 particle or nonlinear mean-field laws still need their own proofs. No P2
 approximation or sampling claim follows just from these shared bounds. Full
 integrated gates precede the merge commit, with the first agent's branch and
 dependency pins unchanged.
+
+Upstream `3b124ebb34fdeb9b64ac4c6ab4b04deabdb1097d` extends the same original
+conditional exponential estimate to its actual random conditional square. It
+constructs a native nonnegative exponential supermartingale compensated by the
+original predictable variance. Native bounded hitting times and optional stopping
+give Ville's inequality, extended to all discrete times by native continuity
+from below. One- and two-sided Freedman bounds control all-time crossings while
+the actual conditional-variance sum stays within the given budget. Native actual
+Poisson conditional variances identify that budget from the original kernel rows
+at every horizon almost surely. A two-state regression has different row variances,
+so the sampled budget genuinely depends on the state path.
+
+All five affected source modules and the regression are retained exactly, and
+all eleven incoming contracts follow all 1,107 existing pins. The deterministic
+Bernstein statements, native transport metrics and general gluing are preserved.
+Entries 4.16 and 4.18 gain this reviewed scope with unchanged labels. P2 counts
+stay 2 Checked, 36 Partial, 26 Open. Constants are conservative and increments
+have an absolute bound; sharper constants, one-sided bounds, unbounded increments
+and applications to actual interacting particles or nonlinear mean-field sampling
+remain separate. Full integrated gates precede the merge commit; the first agent's
+branch and dependency pins are unchanged.
 
 ## Existing P2 foundations, without inflated coverage
 

@@ -71,6 +71,7 @@ public import OptimizationDynamics.Convergence.Langevin.Synchronous
 public import OptimizationDynamics.Convergence.MarkovChain.Bernstein
 public import OptimizationDynamics.Convergence.MarkovChain.Concentration
 public import OptimizationDynamics.Convergence.MarkovChain.Ergodic
+public import OptimizationDynamics.Convergence.MarkovChain.Freedman
 public import OptimizationDynamics.Convergence.MarkovChain.Mixing
 public import OptimizationDynamics.Convergence.MarkovChain.StrongLaw
 public import OptimizationDynamics.Convergence.MarkovChain.TrajectoryMixing
@@ -349,6 +350,7 @@ public import OptimizationDynamics.ForMathlib.Probability.Martingale.Convergence
 public import OptimizationDynamics.ForMathlib.Probability.Martingale.MartingaleType
 public import OptimizationDynamics.ForMathlib.Probability.Martingale.RobbinsSiegmund
 public import OptimizationDynamics.ForMathlib.Probability.Martingale.StrongLaw
+public import OptimizationDynamics.ForMathlib.Probability.Martingale.Ville
 public import OptimizationDynamics.ForMathlib.Probability.Moments.HoeffdingRange
 public import OptimizationDynamics.ForMathlib.Probability.Moments.SubGaussian
 public import OptimizationDynamics.ForMathlib.Probability.Process.Filtration
@@ -511,10 +513,12 @@ public import OptimizationDynamics.Probability.MarkovMarginal
 public import OptimizationDynamics.Probability.MartingaleBernstein
 public import OptimizationDynamics.Probability.MartingaleConcentration
 public import OptimizationDynamics.Probability.MartingaleDifference
+public import OptimizationDynamics.Probability.MartingaleFreedman
 public import OptimizationDynamics.Probability.McKeanVlasov
 public import OptimizationDynamics.Probability.MeanSquareContraction
 public import OptimizationDynamics.Probability.OracleNoise
 public import OptimizationDynamics.Probability.PoissonMartingale
+public import OptimizationDynamics.Probability.PoissonPredictableVariance
 public import OptimizationDynamics.Probability.PoissonVariance
 public import OptimizationDynamics.Probability.ProphetInequality
 public import OptimizationDynamics.Probability.RobbinsSiegmund

@@ -26,14 +26,14 @@ namespace OptimizationDynamics
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
 
-/-- An original bounded centered increment and its original conditional second
-moment derive a conditional exponential estimate for small parameters. -/
-theorem condExp_exp_mul_le_of_bounded_centered {m : MeasurableSpace Ω} (hm : m ≤ mΩ)
+/-- Original boundedness and conditional centering derive the exponential
+estimate with the original conditional second moment as a random function. -/
+theorem condExp_exp_mul_le_condExp_sq {m : MeasurableSpace Ω} (hm : m ≤ mΩ)
     {X : Ω → ℝ} (hX : AEStronglyMeasurable[mΩ] X μ) (C : ℝ≥0)
     (hC : ∀ᵐ ω ∂μ, ‖X ω‖ ≤ C) (hc : μ[X | m] =ᵐ[μ] 0)
-    (v : ℝ≥0) (hv : μ[fun ω ↦ (X ω) ^ 2 | m] ≤ᵐ[μ] fun _ ↦ (v : ℝ))
     {t : ℝ} (ht : |t| * C ≤ 1) :
-    μ[fun ω ↦ Real.exp (t * X ω) | m] ≤ᵐ[μ] fun _ ↦ Real.exp ((v : ℝ) * t ^ 2) := by
+    μ[fun ω ↦ Real.exp (t * X ω) | m] ≤ᵐ[μ]
+      fun ω ↦ Real.exp (μ[fun ω ↦ (X ω) ^ 2 | m] ω * t ^ 2) := by
   have hi : Integrable X μ := .of_bound hX C hC
   have hLp : MemLp X 2 μ := .of_bound hX C hC
   have hi2 : Integrable (fun ω ↦ (X ω) ^ 2) μ := hLp.integrable_sq
@@ -58,7 +58,7 @@ theorem condExp_exp_mul_le_of_bounded_centered {m : MeasurableSpace Ω} (hm : m 
   have hone := condExp_const (μ := μ) hm (1 : ℝ)
   filter_upwards [condExp_mono hiE
     (((integrable_const (1 : ℝ)).add (hi.const_mul t)).add (hi2.const_mul (t ^ 2))) hpoint,
-    hadd, hadd', hscale, hscale2, hc, hv] with ω hω ha hb hs hs2 hcω hvω
+    hadd, hadd', hscale, hscale2, hc] with ω hω ha hb hs hs2 hcω
   change μ[fun ω ↦ Real.exp (t * X ω) | m] ω ≤
     μ[fun ω ↦ 1 + t * X ω + t ^ 2 * (X ω) ^ 2 | m] ω at hω
   change μ[fun ω ↦ 1 + t * X ω + t ^ 2 * (X ω) ^ 2 | m] ω =
@@ -69,11 +69,20 @@ theorem condExp_exp_mul_le_of_bounded_centered {m : MeasurableSpace Ω} (hm : m 
   change μ[fun ω ↦ t ^ 2 * (X ω) ^ 2 | m] ω =
     t ^ 2 * μ[fun ω ↦ (X ω) ^ 2 | m] ω at hs2
   rw [ha, hb, hone, hs, hs2, hcω] at hω
-  have hsmall : 1 + t ^ 2 * μ[fun ω ↦ (X ω) ^ 2 | m] ω ≤ 1 + (v : ℝ) * t ^ 2 := by
-    nlinarith [mul_le_mul_of_nonneg_left hvω (sq_nonneg t)]
   simp only [Pi.zero_apply, mul_zero, add_zero] at hω
-  exact hω.trans (hsmall.trans (by linarith [Real.add_one_le_exp ((v : ℝ) * t ^ 2)]))
+  refine hω.trans ?_
+  linarith [Real.add_one_le_exp (μ[fun ω ↦ (X ω) ^ 2 | m] ω * t ^ 2)]
 
+/-- An original bounded centered increment and its original conditional second
+moment derive a conditional exponential estimate for small parameters. -/
+theorem condExp_exp_mul_le_of_bounded_centered {m : MeasurableSpace Ω} (hm : m ≤ mΩ)
+    {X : Ω → ℝ} (hX : AEStronglyMeasurable[mΩ] X μ) (C : ℝ≥0)
+    (hC : ∀ᵐ ω ∂μ, ‖X ω‖ ≤ C) (hc : μ[X | m] =ᵐ[μ] 0)
+    (v : ℝ≥0) (hv : μ[fun ω ↦ (X ω) ^ 2 | m] ≤ᵐ[μ] fun _ ↦ (v : ℝ))
+    {t : ℝ} (ht : |t| * C ≤ 1) :
+    μ[fun ω ↦ Real.exp (t * X ω) | m] ≤ᵐ[μ] fun _ ↦ Real.exp ((v : ℝ) * t ^ 2) := by
+  filter_upwards [condExp_exp_mul_le_condExp_sq hm hX C hC hc ht, hv] with ω hω hvω
+  exact hω.trans (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right hvω (sq_nonneg t)))
 
 /-- The sum's exponential moment is controlled by the original conditional
 second moments on the parameter interval given by the original increment bound. -/

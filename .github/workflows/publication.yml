@@ -20,6 +20,8 @@ concurrency:
 
 jobs:
   plan:
+    env:
+      RESULT_REGISTRY_DOI_RESOLVER: global
     if: >-
       (github.event_name != 'issue_comment' ||
       contains(github.event.comment.body, 'Result-Registry-Publication-Approval:')) &&
@@ -83,6 +85,8 @@ jobs:
           path: registry/reviews.json
 
   publish:
+    env:
+      RESULT_REGISTRY_DOI_RESOLVER: global
     needs: plan
     if: needs.plan.outputs.pending == 'true'
     runs-on: ubuntu-latest
@@ -135,6 +139,8 @@ jobs:
           fi
 
   catalogue:
+    env:
+      RESULT_REGISTRY_DOI_RESOLVER: global
     needs: [plan, publish]
     if: always() && needs.plan.result == 'success'
     runs-on: ubuntu-latest

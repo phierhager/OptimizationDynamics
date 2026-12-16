@@ -29,6 +29,8 @@ concurrency:
 
 jobs:
   research:
+    env:
+      RESULT_REGISTRY_DOI_RESOLVER: global
     # Never expose a publishing credential to pull-request code or arbitrary branches.
     if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest

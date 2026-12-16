@@ -998,10 +998,13 @@ def archive_sha256(url: str, expected_size: int) -> str:
 
 
 def resolve_public_doi(doi: str, record_url: str) -> str:
-    """Verify the archival provider's public DOI resolver reaches the exact version record."""
+    """Verify the selected public DOI resolver reaches the exact archival version."""
     if not re.fullmatch(r"10\.5281/zenodo\.[0-9]+", doi):
         raise ValueError("Unsupported archival DOI authority")
-    url = f"https://zenodo.org/doi/{doi}"
+    resolver = os.environ.get("RESULT_REGISTRY_DOI_RESOLVER", "provider")
+    if resolver not in {"provider", "global"}:
+        raise ValueError("DOI resolver must be provider or global")
+    url = f"https://doi.org/{doi}" if resolver == "global" else f"https://zenodo.org/doi/{doi}"
     request = urllib.request.Request(url, headers={"User-Agent": "scholarly-result-registry/1.0"})
     with urllib.request.urlopen(request, timeout=60) as response:
         target = response.geturl().rstrip("/")

@@ -201,7 +201,10 @@ Keep automatic Zenodo GitHub integration disabled for separate theorem deposits.
 and a six-hour schedule. Only trusted default-branch code receives credentials. All mutation
 workflows share a non-cancelling concurrency group. Transient failures receive bounded retries;
 submitted drafts are reconciled without a second publish request. Existing public records are
-checked against DOI metadata and downloaded archive bytes on every run. Structured status is
+checked against DOI metadata and downloaded archive bytes on every run. Hosted workflows also
+require the global `doi.org` resolver to reach the exact public version record. Local checks
+default to the provider resolver for restricted environments and record the actual checked URL;
+set `RESULT_REGISTRY_DOI_RESOLVER=global` for the same global check. Structured status is
 available in the workflow summary, evidence artifact and `publication-status.json` in the catalogue.
 Pending approvals do not prevent other outputs from being processed.
 

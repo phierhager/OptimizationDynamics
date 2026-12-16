@@ -14,6 +14,7 @@ open Lean OptimizationDynamics.Taxonomy
 run_cmd do
   let stable : List (String × List String × List (String × String)) := [
     ("problem", ["general", "discountedMDP", "discountedStochasticGame", "finiteMarkovChain",
+      "markovChain",
       "monotone", "stronglyMonotone", "cocoercive", "cohypomonotone",
       "minty", "weakMinty", "strongMinty", "linear", "convexConcave", "bilinear", "regularized",
       "potential", "harmonic", "finiteNormalForm", "bayesian", "budgetedAuction", "oligopoly",
@@ -35,7 +36,7 @@ run_cmd do
       "consensus"], algorithmClasses),
     ("mode", ["ergodic", "lastIterate", "flowTracking", "bestIterate", "subsequential",
       "almostSure", "inExpectation", "highProbability", "timeUniform", "regret", "lowerBound",
-      "nonConvergence", "totalVariation"], modes)
+      "nonConvergence", "totalVariation", "wassersteinOne"], modes)
   ]
   for (dimension, keys, vocabulary) in stable do
     for key in keys do

@@ -862,6 +862,14 @@
 "ProbabilityTheory.Kernel.compact_feller_invariant_probability" = "Invariant probability for compact-state Feller kernels"
 "ProbabilityTheory.Kernel.foster_lyapunov_invariant_probability" = "Foster–Lyapunov invariant probability with a finite moment"
 
+"ProbabilityTheory.Kernel.coupling_wasserstein_contraction" = "Wasserstein contraction from original joint kernel rows"
+"ProbabilityTheory.Kernel.randomMap_wasserstein_iterate_bound" = "Wasserstein contraction of original random-map law iterates"
+"ProbabilityTheory.Kernel.markovChain_wasserstein_error_bound" = "Geometric Wasserstein error of actual Markov laws"
+"ProbabilityTheory.Kernel.markovChain_wasserstein_pair_convergence" = "Vanishing Wasserstein distance of coupled actual Markov laws"
+"ProbabilityTheory.Kernel.markovChain_wasserstein_weak_convergence" = "Weak convergence of contractively coupled actual Markov laws"
+"ProbabilityTheory.Kernel.markovChain_wasserstein_invariant_unique" = "Invariant-law uniqueness at finite Wasserstein distance"
+"ProbabilityTheory.Kernel.randomMap_invariant_wasserstein_mixing" = "Constructed invariant law and mixing of original contractive random updates"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

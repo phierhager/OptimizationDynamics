@@ -1516,3 +1516,37 @@ The [guide](FOSTER_LYAPUNOV.md) records the continuous inf-compact Feller scope
 and the remaining Harris and non-Feller extensions. Regressions use native
 Gaussian integrability, identify the actual selected affine and Gaussian laws,
 and refute integrable translation invariance at the strict drift boundary.
+
+
+## Original kernel couplings and Wasserstein mixing
+
+The pinned mathlib and local transport APIs were audited before extending the
+Markov results. The local Wasserstein foundation already defines `IsCoupling`,
+the Wasserstein-1 cost as an infimum over couplings, independent and map-induced
+couplings, finite-moment bounds, and the easy Lipschitz integral inequality.
+Those existing notions are reused. No parallel coupling or transport distance
+is introduced. Native kernel composition, products and maps construct and
+propagate the original joint laws. Native bounded-Lipschitz Portmanteau supplies
+weak convergence from the existing cost, and native weak-limit uniqueness gives
+zero-cost separation on metric Borel state spaces.
+
+No kernel-coupling Wasserstein mixing engine was found in the audited native or
+local modules. The new [coupling foundation](../OptimizationDynamics/ForMathlib/Probability/Kernel/Coupling.lean)
+proves exact marginal propagation and a one-step cost bound, then takes the
+existing infimum over initial couplings. The
+[random-map foundation](../OptimizationDynamics/ForMathlib/Probability/Kernel/RandomMap.lean)
+constructs the original and synchronous transitions from a measurable update and
+noise probability. Native dominated convergence proves weak row continuity
+from statewise continuity; a statewise Lipschitz bound proves contraction and
+additive distance drift.
+
+The [mixing module](../OptimizationDynamics/Convergence/MarkovChain/Wasserstein.lean)
+combines the just-proved Feller/Foster invariant-probability engine with original
+contractive random updates on proper metric spaces. Both the invariant law and
+its finite first moment are derived before uniqueness and convergence. Native
+Gaussian integrability validates the unbounded-support autoregressive regression.
+The [guide](COUPLING_MIXING.md) records the finite-distance and proper-state scope,
+zero/unit-rate boundary checks, and remaining gluing, selection and nonproper
+extensions. No stochastic calculus or external engine is ported; dependency pins
+are unchanged. The taxonomy gains general `markovChain` and `wassersteinOne`
+keys, with regressions preserving every prior key.

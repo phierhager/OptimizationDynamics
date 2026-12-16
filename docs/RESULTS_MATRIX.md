@@ -7,7 +7,7 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 231 classified results.
+Summary: 236 classified results.
 
 ## Overview
 
@@ -17,6 +17,7 @@ Summary: 231 classified results.
 | Discounted mdp |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate | Last iterate | Last iterate | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | Discounted stochastic game |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | Finite markov chain |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | In expectation, Total variation |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Markov chain |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate, Wasserstein one |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | Monotone |  |  |  |  |  |  | Best iterate, Ergodic, High probability, In expectation, Last iterate |  |  | Last iterate | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | Strongly monotone |  |  |  |  |  |  |  |  |  | Last iterate | Last iterate |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  | Last iterate |  |  |
 | Cocoercive |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -121,6 +122,14 @@ Summary: 231 classified results.
 - **markovTransition**, totalVariation, (1 - minorization mass)^n times initial distance: `OptimizationDynamics.FiniteProbability.markovChain_l1_error_le` (folklore)
 - **markovTransition**, totalVariation, (1 - minorization mass)^n: `OptimizationDynamics.FiniteProbability.markovChain_l1_mixing_le` (folklore)
 - **markovTransition**, totalVariation, uniform geometric mixing: `OptimizationDynamics.FiniteProbability.markovChain_total_variation_convergence` (folklore)
+
+### `markovChain`
+
+- **markovTransition**, wassersteinOne, q^n times the initial Wasserstein-1 cost: `ProbabilityTheory.Kernel.markovChain_wasserstein_error_bound` (folklore)
+- **markovTransition**, wassersteinOne, uniqueness in each finite Wasserstein-distance class: `ProbabilityTheory.Kernel.markovChain_wasserstein_invariant_unique` (folklore)
+- **markovTransition**, wassersteinOne, geometric contraction at rate q < 1: `ProbabilityTheory.Kernel.markovChain_wasserstein_pair_convergence` (folklore)
+- **markovTransition**, lastIterate, weak convergence from geometric Wasserstein contraction: `ProbabilityTheory.Kernel.markovChain_wasserstein_weak_convergence` (folklore)
+- **markovTransition**, wassersteinOne, constructed invariant law and geometric mixing: `ProbabilityTheory.Kernel.randomMap_invariant_wasserstein_mixing` (folklore)
 
 ### `monotone`
 
@@ -343,6 +352,7 @@ Summary: 231 classified results.
 - `discountedMDP`: finite discounted Markov decision problems in cost form
 - `discountedStochasticGame`: finite discounted zero-sum stochastic games
 - `finiteMarkovChain`: finite-state Markov transition kernels and invariant laws
+- `markovChain`: Markov transition kernels and invariant laws on measurable state spaces
 - `monotone`: monotone operators / monotone games
 - `stronglyMonotone`: strongly monotone operators / games
 - `cocoercive`: cocoercive operators
@@ -426,6 +436,7 @@ Summary: 231 classified results.
 **Modes.**
 
 - `totalVariation`: convergence in total variation of probability laws
+- `wassersteinOne`: convergence of probability laws in Wasserstein-1 transport cost
 - `ergodic`: convergence of averaged iterates
 - `lastIterate`: convergence of the last iterate
 - `flowTracking`: vanishing tracking error over bounded forward time windows

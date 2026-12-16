@@ -43,7 +43,7 @@ stated in its evidence. **Partial** identifies a restricted theorem, interface-o
 or a remaining generalization. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 20 Checked, 135 Partial, 480 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 20 Checked, 137 Partial, 478 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -142,9 +142,9 @@ its existing local and upstream coverage and select a precise full or restricted
 | 4.08 | Irreducibility and aperiodicity. | Unassessed | — |
 | 4.09 | Ergodic theorems for Markov chains. | Partial | [Ergodic](../OptimizationDynamics/Convergence/MarkovChain/Ergodic.lean): Expected empirical-average convergence and O(1/N) bias from a Poisson solution. Pathwise ergodic theorems remain open. |
 | 4.10 | Total variation mixing bounds. | Partial | [Mixing](../OptimizationDynamics/Convergence/MarkovChain/Mixing.lean): Finite Doeblin geometric mixing and convergence; l1Distance is twice total variation. Other mixing conditions and general spaces remain open. |
-| 4.11 | Wasserstein mixing bounds. | Unassessed | — |
+| 4.11 | Wasserstein mixing bounds. | Partial | [Coupling and Wasserstein mixing](COUPLING_MIXING.md): Original joint kernel rows give geometric contraction of actual marginal-law iterates in the existing Wasserstein-1 cost, including zero contraction and infinite initial cost. Strict contraction gives weak convergence and finite-distance invariant-law uniqueness. Original measurable contractive random updates on proper metric state spaces construct an invariant probability from one finite noise-displacement moment, with a derived first-moment bound and geometric mixing for every finite-first-moment initial law. Gaussian autoregressive and zero/unit-rate regressions test actual laws. Noncontractive mixing and construction on nonproper complete spaces remain. |
 | 4.12 | Foster–Lyapunov drift criteria. | Partial | [Foster–Lyapunov](FOSTER_LYAPUNOV.md): Original weakly continuous Markov rows, a continuous inf-compact nonnegative function and additive drift with coefficient below one construct an actual native invariant probability with a finite moment. Actual orbit and Cesàro moment bounds derive tightness; native Prokhorov, the telescoping transition defect and Portmanteau construct and control the invariant law. Tests identify selected laws for an affine contraction and an unbounded-support Gaussian kernel, and refute integrable invariance for translation at drift coefficient one. General Harris recurrence and non-Feller drift criteria remain. |
-| 4.13 | Coupling methods. | Unassessed | — |
+| 4.13 | Coupling methods. | Partial | [Kernel couplings](COUPLING_MIXING.md): Existing IsCoupling is propagated through original joint transitions, including different marginal kernels. Original measurable random maps construct synchronous kernels with proved original row marginals and expected-distance contraction. Taking the existing infimum over all initial couplings yields actual Wasserstein contraction without optimal-plan assumptions. Native bounded-Lipschitz Portmanteau gives weak convergence and zero-cost separation. General measurable coupling selection, gluing and broader coupling constructions remain. |
 | 4.14 | Poisson equations for Markov chains. | Partial | [FinitePoisson](../OptimizationDynamics/Probability/FinitePoisson.lean): Constructed absolutely summable Green series and unique centered solution under finite positive common minorization. Weaker ergodicity and general spaces remain open. |
 | 4.15 | Martingale central limit theorems. | Unassessed | — |
 | 4.16 | Freedman and Bernstein inequalities. | Unassessed | — |

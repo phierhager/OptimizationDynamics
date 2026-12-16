@@ -2,6 +2,12 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.gradientStep_gradient_norm_sq_le_objective_gap" = "Gradient-square self-bound from the shared actual gradient step and a global objective floor"
+"OptimizationDynamics.gradientDescent_tendsto_minimum_of_pl" = "Constructed minimizing limit and finite length of the actual globally PL gradient-descent trajectory on real Hilbert spaces"
+"OptimizationDynamics.polyakLojasiewicz_minimum_exists_and_distance_sq_le" = "Constructed nonempty global minimum set and sharp metric quadratic growth from PL on real Hilbert spaces without convexity"
+"OptimizationDynamics.polyakLojasiewicz_nearest_minimizer_of_convex" = "Constructed closest minimum and sharp quadratic distance growth for convex PL objectives on real Hilbert spaces"
+"OptimizationDynamics.polyakLojasiewicz_nearest_minimizer_of_finite_dimensional" = "Constructed closest nonconvex PL minimum and sharp quadratic distance growth in finite-dimensional real inner-product spaces"
+"OptimizationDynamics.polyakLojasiewicz_of_convex_distance_growth" = "Convex metric quadratic growth implies the shared PL inequality without completeness or a nearest-point hypothesis"
 "OptimizationDynamics.acceleratedBlockGradientStep_averaged_energy_le" = "Uniformly averaged actual accelerated coordinate-step Lyapunov decrease from blockwise derivative regularity and convex supporting hyperplanes"
 "OptimizationDynamics.acceleratedBlockGradient_expected_objective_le" = "Nonnegative expected objective gaps and inverse-quadratic rates for actual uniformly sampled accelerated coordinate paths with rational extrapolation"
 "MeasureTheory.integral_infinitePi_finPrefix" = "Exact finite-sum Bochner integration of arbitrary finite-history functionals under independent nonidentical finite draws"

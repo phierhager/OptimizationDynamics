@@ -386,6 +386,29 @@ limiting normal construction. Those extensions and further generalized tangent/n
 calculus remain. All local declarations and auxiliaries enter the standard-axiom audit,
 and dependency pins remain unchanged.
 
+## Constructed PL minima and sharp distance growth
+
+The [gradient-dominance source](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Optimization/CoordinateDescent/GradientDominance.lean)
+was read in full (444 lines; blob `26baf85273eadf3830a95d8fbeb4503d74f7a230`).
+Selected proof arguments now use the existing actual `gradientStep`,
+`IsPolyakLojasiewicz`, derivative calculus, and PL objective-rate theorem. The source's
+parallel smoothness and quadratic-growth predicates and projection objects were not
+copied. Apache-2.0 attribution and its exact revision are retained.
+
+The [PL guide](PL_QUADRATIC_GROWTH.md) records the scope: actual finite-length
+minimizing paths and sharp metric quadratic growth on real Hilbert spaces without
+convexity; constructed closest minima when convex or finite-dimensional; and the
+convex converse without completeness, gradient Lipschitzness, or a closest-point
+witness. Existing metric projection and mathlib closed-set nearest-point APIs supply
+attainment at their respective scopes. No desired distance bound or minimizer
+existence is assumed in the forward direction.
+
+Regressions use a proved nonconvex sinusoidal PL objective with a nonterminating actual
+path, a flat minimum line preserving its inactive coordinate, an arbitrary incomplete
+inner-product-space converse, and failure of every positive PL modulus for a quartic
+at its true floor. Actual accelerated restart schedules remain separate unfinished
+work. Toolchain and dependency pins remain unchanged.
+
 ## Norm-limiting subdifferentials
 
 The [PaperLib limiting-subdifferential module](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Optimization/VariationalAnalysis/LimitingSubdiff.lean)

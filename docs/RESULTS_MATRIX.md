@@ -7,7 +7,7 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 201 classified results.
+Summary: 207 classified results.
 
 ## Overview
 
@@ -283,6 +283,7 @@ Summary: 201 classified results.
 - **gradientDescent**, bestIterate, O(1/T) squared gradient norm: `OptimizationDynamics.gradientDescent_best_gradient_norm_sq_le` ([nesterov2018], Section 1.2.3, the gradient method)
 - **gradientDescent**, subsequential: `OptimizationDynamics.gradientDescent_cluster_point_is_critical` ([nesterov2018], Section 1.2.3, stationarity of gradient descent)
 - **gradientDescent**, lastIterate, Summable squared gradients: `OptimizationDynamics.gradientDescent_gradient_norm_sq_summable` ([nesterov2018], Section 1.2.3, the gradient method)
+- **gradientDescent**, lastIterate, Actual gradient square at most 2L times the objective gap: `OptimizationDynamics.gradientStep_gradient_norm_sq_le_objective_gap` ([paperlib2026x])
 - **gradientDescent**, bestIterate, O(1/T) squared Riemannian gradient norm: `OptimizationDynamics.riemannianGradientDescent_best_gradient_norm_sq_le` ([boumal2019], Gradient-descent complexity for first-order stationarity)
 - **gradientDescent**, lastIterate, Riemannian sufficient decrease: `OptimizationDynamics.riemannianGradientStep_sufficient_decrease` ([boumal2019], Assumption A3, sufficient decrease for retraction gradient descent)
 
@@ -290,6 +291,11 @@ Summary: 201 classified results.
 
 - **gradientFlow**, lastIterate, Objective factor exp(−2 μ t): `OptimizationDynamics.IsGradientFlow.objective_gap_exponential_decay_of_pl` ([karimi2016], Section 2, the PL inequality)
 - **gradientDescent**, lastIterate, Geometric objective gap, factor 1 − η μ: `OptimizationDynamics.gradientDescent_linear_convergence_of_pl` ([karimi2016], Theorem 1, gradient descent under PL)
+- **gradientDescent**, lastIterate, Constructed minimizing limit and finite length in real Hilbert spaces: `OptimizationDynamics.gradientDescent_tendsto_minimum_of_pl` ([paperlib2026x])
+- **gradientDescent**, lastIterate, Constructed minimum attainment and sharp μ/2 quadratic distance bound: `OptimizationDynamics.polyakLojasiewicz_minimum_exists_and_distance_sq_le` ([paperlib2026x])
+- **gradientDescent**, lastIterate, Constructed closest convex minimum with μ/2 quadratic distance growth: `OptimizationDynamics.polyakLojasiewicz_nearest_minimizer_of_convex` ([paperlib2026x])
+- **gradientDescent**, lastIterate, Constructed closest finite-dimensional nonconvex minimum and sharp distance bound: `OptimizationDynamics.polyakLojasiewicz_nearest_minimizer_of_finite_dimensional` ([paperlib2026x])
+- **gradientDescent**, lastIterate, Convex metric quadratic growth implies μ/4 PL without completeness: `OptimizationDynamics.polyakLojasiewicz_of_convex_distance_growth` ([paperlib2026x])
 
 ### `kurdykaLojasiewicz`
 

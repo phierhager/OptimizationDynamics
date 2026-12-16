@@ -54,6 +54,7 @@ public import OptimizationDynamics.Convergence.GradientDescent.Nonconvex
 public import OptimizationDynamics.Convergence.GradientDescent.OneStep
 public import OptimizationDynamics.Convergence.GradientDescent.OptimalStep
 public import OptimizationDynamics.Convergence.GradientDescent.Performance
+public import OptimizationDynamics.Convergence.GradientDescent.QuadraticGrowth
 public import OptimizationDynamics.Convergence.GradientFlow.Basic
 public import OptimizationDynamics.Convergence.GridApproximation.BarlesSouganidis
 public import OptimizationDynamics.Convergence.Inertial.Accelerated

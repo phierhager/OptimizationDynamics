@@ -243,3 +243,105 @@ info: @OptimizationDynamics.acceleratedBlockGradient_expected_objective_le : ∀
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.acceleratedBlockGradient_expected_objective_le
+
+/--
+info: @OptimizationDynamics.gradientStep_gradient_norm_sq_le_objective_gap : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] {f : H → ℝ} {g : H → H} {L : NNReal} {fmin : ℝ},
+  (∀ (x : H), HasFDerivAt f ((innerSL ℝ) (g x)) x) →
+    LipschitzWith L g → 0 < ↑L → (∀ (x : H), fmin ≤ f x) → ∀ (x : H), ‖g x‖ ^ 2 ≤ 2 * ↑L * (f x - fmin)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.gradientStep_gradient_norm_sq_le_objective_gap
+
+/--
+info: @OptimizationDynamics.gradientDescent_tendsto_minimum_of_pl : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] {f : H → ℝ} {g : H → H} {L : NNReal} {μ fmin : ℝ} [CompleteSpace H],
+  (∀ (x : H), HasFDerivAt f ((innerSL ℝ) (g x)) x) →
+    LipschitzWith L g →
+      0 < ↑L →
+        0 < μ →
+          OptimizationDynamics.IsPolyakLojasiewicz μ f g fmin →
+            (∀ (x : H), fmin ≤ f x) →
+              ∀ {η : ℝ},
+                0 < η →
+                  η * ↑L ≤ 1 →
+                    η * μ ≤ 1 →
+                      ∀ (x₀ : H),
+                        ∃ xStar,
+                          Filter.Tendsto (fun k ↦ (OptimizationDynamics.gradientStep η g)^[k] x₀) Filter.atTop
+                              (nhds xStar) ∧
+                            f xStar = fmin ∧
+                              (Summable fun k ↦
+                                  dist ((OptimizationDynamics.gradientStep η g)^[k] x₀)
+                                    ((OptimizationDynamics.gradientStep η g)^[k + 1] x₀)) ∧
+                                (1 - η * ↑L / 2) * √(μ / 2) * ‖x₀ - xStar‖ ≤ √(f x₀ - fmin)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.gradientDescent_tendsto_minimum_of_pl
+
+/--
+info: @OptimizationDynamics.polyakLojasiewicz_minimum_exists_and_distance_sq_le : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] {f : H → ℝ} {g : H → H} {L : NNReal} {μ fmin : ℝ}
+  [CompleteSpace H],
+  (∀ (x : H), HasFDerivAt f ((innerSL ℝ) (g x)) x) →
+    LipschitzWith L g →
+      0 < ↑L →
+        0 < μ →
+          OptimizationDynamics.IsPolyakLojasiewicz μ f g fmin →
+            (∀ (x : H), fmin ≤ f x) →
+              ∀ (x₀ : H), {z | f z = fmin}.Nonempty ∧ μ / 2 * Metric.infDist x₀ {z | f z = fmin} ^ 2 ≤ f x₀ - fmin
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.polyakLojasiewicz_minimum_exists_and_distance_sq_le
+
+/--
+info: @OptimizationDynamics.polyakLojasiewicz_nearest_minimizer_of_convex : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] {f : H → ℝ} {g : H → H} {L : NNReal} {μ fmin : ℝ} [CompleteSpace H],
+  (∀ (x : H), HasFDerivAt f ((innerSL ℝ) (g x)) x) →
+    LipschitzWith L g →
+      0 < ↑L →
+        0 < μ →
+          OptimizationDynamics.IsPolyakLojasiewicz μ f g fmin →
+            (∀ (x : H), fmin ≤ f x) →
+              ConvexOn ℝ Set.univ f →
+                ∀ (x₀ : H),
+                  ∃ z,
+                    f z = fmin ∧
+                      IsMinOn f Set.univ z ∧
+                        ‖x₀ - z‖ = Metric.infDist x₀ {z | f z = fmin} ∧ μ / 2 * ‖x₀ - z‖ ^ 2 ≤ f x₀ - fmin
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.polyakLojasiewicz_nearest_minimizer_of_convex
+
+/--
+info: @OptimizationDynamics.polyakLojasiewicz_nearest_minimizer_of_finite_dimensional : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] {f : H → ℝ} {g : H → H} {L : NNReal} {μ fmin : ℝ}
+  [FiniteDimensional ℝ H],
+  (∀ (x : H), HasFDerivAt f ((innerSL ℝ) (g x)) x) →
+    LipschitzWith L g →
+      0 < ↑L →
+        0 < μ →
+          OptimizationDynamics.IsPolyakLojasiewicz μ f g fmin →
+            (∀ (x : H), fmin ≤ f x) →
+              ∀ (x₀ : H),
+                ∃ z,
+                  f z = fmin ∧
+                    IsMinOn f Set.univ z ∧
+                      ‖x₀ - z‖ = Metric.infDist x₀ {z | f z = fmin} ∧ μ / 2 * ‖x₀ - z‖ ^ 2 ≤ f x₀ - fmin
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.polyakLojasiewicz_nearest_minimizer_of_finite_dimensional
+
+/--
+info: @OptimizationDynamics.polyakLojasiewicz_of_convex_distance_growth : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] {f : H → ℝ} {g : H → H} {μ fmin : ℝ},
+  (∀ (x : H), HasFDerivAt f ((innerSL ℝ) (g x)) x) →
+    ConvexOn ℝ Set.univ f →
+      0 < μ →
+        (∀ (x : H), fmin ≤ f x) →
+          {z | f z = fmin}.Nonempty →
+            (∀ (x : H), μ / 2 * Metric.infDist x {z | f z = fmin} ^ 2 ≤ f x - fmin) →
+              OptimizationDynamics.IsPolyakLojasiewicz (μ / 4) f g fmin
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.polyakLojasiewicz_of_convex_distance_growth

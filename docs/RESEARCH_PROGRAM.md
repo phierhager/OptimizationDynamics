@@ -32,7 +32,10 @@ with constructed finite-length KL trajectories, ordinary critical limits, and ex
 objective and distance rates, and actual independently sampled finite-block gradient paths
 with derived expected residual summability, PL geometric gaps, convex inverse-linear
 gaps from bounded initial sublevels, and actual uniformly sampled accelerated coordinate
-paths with derived Lyapunov estimates and inverse-quadratic expected objective gaps. It does
+paths with derived Lyapunov estimates and inverse-quadratic expected objective gaps, and
+constructed actual finite-length global PL minimizing trajectories and sharp metric
+quadratic growth on real Hilbert spaces without convexity. Convex or finite-dimensional
+cases construct closest minima; the convex converse needs no completeness. It does
 **not** complete the full P0/P1/P2 program.
 
 **Checked** identifies an implemented interface or reused upstream fact at the exact scope
@@ -40,7 +43,7 @@ stated in its evidence. **Partial** identifies a restricted theorem, interface-o
 or a remaining generalization. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 19 Checked, 115 Partial, 501 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 19 Checked, 116 Partial, 500 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -188,7 +191,7 @@ its existing local and upstream coverage and select a precise full or restricted
 
 | ID | Requested entry | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
-| 6.01 | General criticality notions. | Partial | [Variational geometry](VARIATIONAL_GEOMETRY.md) provides regular, norm-limiting, and Clarke Fermat rules and exact convex bridges. [Intrinsic KL](SUBDIFF_KL.md) constructs an actual norm-limiting critical limit from sufficient decrease, relative error, compact attraction, energy convergence, and local KL, on arbitrary real normed spaces. [Proximal backtracking](NONCONVEX_PROX.md) additionally constructs an actual finite-length path and critical limit from a compact initial composite sublevel and local KL at critical points, deriving subsequence energy continuity from lower semicontinuity and minimality. Generalized criticality beyond these shared gradient and normal interfaces remains. |
+| 6.01 | General criticality notions. | Partial | [Constructed PL minima](PL_QUADRATIC_GROWTH.md) gives finite-length convergence of the actual globally PL gradient path to a constructed global minimum and sharp metric quadratic growth in real Hilbert spaces without convexity. Closest minima are constructed for convex or finite-dimensional objectives; the convex metric-growth converse requires no completeness. [Variational geometry](VARIATIONAL_GEOMETRY.md) provides regular, norm-limiting, and Clarke Fermat rules and exact convex bridges. [Intrinsic KL](SUBDIFF_KL.md) constructs an actual norm-limiting critical limit from sufficient decrease, relative error, compact attraction, energy convergence, and local KL, on arbitrary real normed spaces. [Proximal backtracking](NONCONVEX_PROX.md) additionally constructs an actual finite-length path and critical limit from a compact initial composite sublevel and local KL at critical points, deriving subsequence energy continuity from lower semicontinuity and minimality. Generalized criticality beyond these shared gradient and normal interfaces remains. |
 | 6.02 | Second-order stationarity. | Unassessed | — |
 | 6.03 | Constrained nonconvex KKT theory. | Partial | [Clarke constraints](../OptimizationDynamics/ForMathlib/Analysis/Calculus/ClarkeConstraints.lean): Constructed objective/constraint gradients, base-set Clarke normals, and nonnegative complementary multipliers at locally Lipschitz constrained local minima. Finite inequality families, including empty families, use one common tangent descent direction for active branches only, on arbitrary real seminormed spaces and arbitrary base sets. [Local KKT](../OptimizationDynamics/VI/KKT/Local.lean): Strict derivatives and a convex base set yield actual multipliers in the existing differentiable KKT and Lagrangian VI interfaces, allowing nonconvex objectives and constraints without global Slater points, completeness, closedness, or finite dimension. Active/inactive multiplier identities, empty types, and smooth square-constraint failure without Slater test the conditions. Equality systems and further qualifications remain. |
 | 6.04 | Constraint qualifications: LICQ, MFCQ, CRCQ. | Partial | [Clarke constraints](../OptimizationDynamics/ForMathlib/Analysis/Calculus/ClarkeConstraints.lean) and [local smooth KKT](../OptimizationDynamics/VI/KKT/Local.lean): The inequality-only common active tangent-descent qualification constructs complementary multipliers for finite families. The smooth form uses actual strict derivatives on a convex base set; the nonsmooth form uses Clarke derivatives on an arbitrary base set. Empty and strictly inactive families require no descent witness. LICQ, CRCQ, equality-constrained MFCQ, and general qualification implications remain. |

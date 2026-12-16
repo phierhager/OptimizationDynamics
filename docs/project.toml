@@ -1,3 +1,5 @@
+people = []
+
 [project]
 title = "Optimization Dynamics"
 description = "Machine-checked convergence theory for optimization, variational inequalities, and learning in games, formalized in Lean 4."
@@ -112,30 +114,8 @@ summary = "General results in ForMathlib include a Helly selection theorem for c
 declarations = ["hellySelection_monotone"]
 
 [people_page]
-introduction = """
-Philip Hierhager maintains Optimization Dynamics. The project grew in part from
-research collaborations with Jan-Sebastian Höhener and Martin Bichler on learning dynamics, games,
-markets, and related applications.
-"""
-contributors_intro = """
-Optimization Dynamics welcomes contributions to formalizations, mathematical infrastructure,
-documentation, and tooling.
-"""
-
-[[people]]
-name = "Philip Hierhager"
-role = "maintainer"
-contribution = "Library architecture, Lean development, optimization, variational inequalities, stochastic methods, and learning dynamics."
-
-[[people]]
-name = "Jan-Sebastian Höhener"
-role = "research-collaborator"
-contribution = "Learning dynamics, game theory, optimization, and economic applications."
-
-[[people]]
-name = "Martin Bichler"
-role = "research-collaborator"
-contribution = "Games, markets, auctions, pricing, and related economic applications."
+introduction = "Contributions to formal mathematics, software, documentation and scholarly review are welcome. Result-specific authorship and roles are recorded in the theorem catalogue and citation metadata."
+contributors_intro = "Use the contribution guidelines to submit improvements and record appropriate scholarly attribution."
 
 # Add software contributors explicitly as [[contributors]] with name, github, and contribution.
 # Associate cleared research papers with declarations by BibTeX key and full Lean name.

@@ -195,3 +195,34 @@ def test_internal_links_must_resolve_to_real_declaration_anchors(tmp_path: Path)
     (tmp_path / "api.html").write_text('<div id="B">Other declaration</div>')
     with pytest.raises(ValueError, match="missing anchor"):
         verify_project_links(tmp_path, {"results.html"})
+
+
+def test_api_root_and_pinned_dependency_links_resolve(tmp_path: Path) -> None:
+    api = tmp_path / "generated"
+    api.mkdir()
+    (api / "index.html").write_text('<a href="./">API home</a>')
+    (api / "OptimizationDynamics.html").write_text(
+        '<a href="Init.html">Imports</a><a href="#top">Top</a>'
+    )
+    module = api / "OptimizationDynamics/VI/Basic.html"
+    module.parent.mkdir(parents=True)
+    module.write_text('<a href="../../FixedPointTheorems/kakutani.html#kakutani">Dependency</a>')
+    output = tmp_path / "site"
+    pinned = "https://github.com/example/dependency/blob/" + "a" * 40
+    copy_api(
+        api,
+        output,
+        {MODULE},
+        set(),
+        preview=False,
+        dependency_sources={"FixedPointTheorems": pinned},
+    )
+    root = (output / "api/OptimizationDynamics.html").read_text()
+    assert 'href="https://leanprover-community.github.io/mathlib4_docs/Init.html"' in root
+    assert (
+        f'href="{pinned}/FixedPointTheorems/kakutani.lean"'
+        in (output / "api/OptimizationDynamics/VI/Basic.html").read_text()
+    )
+    verify_project_links(
+        output, {p.relative_to(output).as_posix() for p in (output / "api").rglob("*.html")}
+    )

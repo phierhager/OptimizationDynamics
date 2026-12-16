@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "result_id": "ODR-f362affc292a5ec584b0ee8a32df3753",
+      "version": 3,
+      "scope": "doi_publication",
+      "authority": "publication_approval",
+      "decision": "approved",
+      "reviewer": "phierhager",
+      "date": "2026-12-16",
+      "subject_sha256": "d98482d3e4da6f8cfa9ad7ae47632a3719d3baff6cac070868eab292e53feb13",
+      "reviewed_commit": "faf8a50ce97c0bf9b1b86bfca625170fe9daf367",
+      "evidence": "https://github.com/phierhager/OptimizationDynamics/pull/5#issuecomment-7771398103",
+      "attestation": "Result-Registry-Publication-Approval: doi_publication ODR-f362affc292a5ec584b0ee8a32df3753 v3 sha256:d98482d3e4da6f8cfa9ad7ae47632a3719d3baff6cac070868eab292e53feb13"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# P2 formalization: scope, dependencies, and milestones
+# P2 formalization: scope, dependencies, and results
 
 This work covers the 64 objectives in sections 20, 23, and 24 of
 [the research program](RESEARCH_PROGRAM.md). Section 23 has combined P1/P2 priority;
@@ -9,20 +9,17 @@ The audited P2 snapshot has 2 Checked, 39 Partial and 23 Open entries. The Check
 gluing and optimal-plan entries have their finite standard-Borel and probability/Polish
 cost scopes recorded in their evidence.
 
-## Branch and integration record
+## Foundations and provenance
 
-- Branch: `codex/p2-formalization`.
-- Exact starting HEAD of `codex/p0-p1-p2-formalization`:
+- The initial coercive-control development extends mathematical snapshot
   `6bf23f2eec93709c2a2819d1e09fcb9e0f842933`.
-- Repository: `https://github.com/phierhager/OptimizationDynamics.git`.
 - Lean: `v4.34.1`; mathlib: `d13f23b723b8a846827a245b89c10fc7d3f11612`.
-- The first agent's branch is an upstream input. Work and commits here do not
-  change it. Before each milestone, inspect its remote HEAD and new commits;
-  incorporate progress only after reviewing scope and validation and running the
-  full gates on the integrated branch. Record the exact incorporated revision.
-- New proofs reuse the existing continuous dual, coercivity, variational inequality,
-  simplex, occupancy, transport, and metric-flow definitions. No separate P0/P1
-  foundation is planned when the existing one suffices.
+- Proofs reuse the existing continuous dual, coercivity, variational inequality,
+  simplex, occupancy, transport, and metric-flow definitions. Integrated upstream
+  results and their exact revisions are recorded below.
+- Permanent theorem identities and immutable proof revisions are maintained in
+  the [result registry](RESULT_REGISTRY.md). Provenance tags record sources;
+  they do not establish mathematical originality or authorize archival publication.
 
 ## Milestone 1: coercive weak control and Galerkin approximation
 

@@ -1,0 +1,257 @@
+name: Publish and reconcile scholarly records
+
+on:
+  issue_comment:
+    types: [created, edited]
+  push:
+    branches: [main]
+    paths:
+      - registry/**
+      - scripts/**
+      - site/**
+      - docs/**
+      - docbuild/**
+      - OptimizationDynamics/**
+      - CONTRIBUTING.md
+      - DESIGN.md
+  workflow_run:
+    workflows: [CI, Citable result registry]
+    types: [completed]
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+  checks: read
+
+concurrency:
+  group: scholarly-publication
+  cancel-in-progress: false
+
+env:
+  RESULT_REGISTRY_DOI_RESOLVER: global
+  RESULT_REGISTRY_REQUIRED_CHECKS_JSON: ${{ vars.RESULT_REGISTRY_REQUIRED_CHECKS_JSON }}
+  RESULT_REGISTRY_AUTO_STAGE_PUBLISHERS: ${{ vars.RESULT_REGISTRY_AUTO_STAGE_PUBLISHERS }}
+  DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+
+jobs:
+  plan:
+    if: >-
+      (github.event_name != 'issue_comment' || contains(github.event.comment.body, 'Result-Registry-Publication-Approval:')) &&
+      (github.event_name != 'workflow_dispatch' || github.ref_name == github.event.repository.default_branch) &&
+      (github.event_name != 'workflow_run' ||
+       (github.event.workflow_run.head_branch == 'automation/registry-ledgers' &&
+        github.event.workflow_run.head_repository.full_name == github.repository &&
+        github.event.workflow_run.conclusion == 'success'))
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      pending: ${{ steps.plan.outputs.pending }}
+    steps:
+      # An approval never selects PR code or loads a Zenodo credential in this job.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          token: ${{ secrets.REGISTRY_AUTOMATION_TOKEN || github.token }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Resume checked ledger synchronization
+        env:
+          GH_TOKEN: ${{ secrets.REGISTRY_AUTOMATION_TOKEN || github.token }}
+        run: python scripts/sync_scholarly_ledgers.py --resume
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+      - name: Verify the mathematical corpus and public content
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/result_registry.py validate --verify --check-remote-reviews
+          python scripts/check_scholarly_content.py
+      - name: Discover public records, authenticate approvals and plan authorized staging
+        id: plan
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          COMMENT_ID: ${{ github.event.comment.id }}
+        run: |
+          args=()
+          if [[ -n "$COMMENT_ID" ]]; then args+=(--comment-id "$COMMENT_ID"); fi
+          python scripts/publication_pipeline.py "${args[@]}" --discover-approvals --plan --output "$RUNNER_TEMP/plan.json"
+          python - <<'PY'
+          import json, os
+          plan = json.load(open(os.environ['RUNNER_TEMP'] + '/plan.json'))
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('matrix=' + json.dumps(plan, separators=(',', ':')) + '\n')
+              output.write('pending=' + str(bool(plan['include'])).lower() + '\n')
+          PY
+      - name: Synchronize observed scholarly records under repository protections
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.REGISTRY_AUTOMATION_TOKEN || github.token }}
+        run: python scripts/sync_scholarly_ledgers.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: archival-planning-evidence
+          overwrite: true
+          path: |
+            registry/reviews.json
+            registry/publications.json
+            registry/publication-intents.json
+
+  publish:
+    needs: plan
+    if: needs.plan.outputs.pending == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    environment: zenodo-${{ matrix.publisher }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          token: ${{ secrets.REGISTRY_AUTOMATION_TOKEN || github.token }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Resume protected data queue
+        env:
+          GH_TOKEN: ${{ secrets.REGISTRY_AUTOMATION_TOKEN || github.token }}
+        run: python scripts/sync_scholarly_ledgers.py --resume
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+      - name: Verify current statement and attribution inputs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/result_registry.py validate --verify --check-remote-reviews
+      - name: Automatically prepare authorized drafts and publish exact approved owned archives
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ZENODO_ACCESS_TOKEN: ${{ secrets.ZENODO_PERSONAL_TOKEN }}
+          ZENODO_PROFILE_LOGIN: ${{ vars.ZENODO_PROFILE_LOGIN }}
+          ZENODO_AUTO_STAGE: ${{ vars.ZENODO_AUTO_STAGE }}
+          ZENODO_PUBLISHER: ${{ matrix.publisher }}
+        run: |
+          test -n "$ZENODO_PROFILE_LOGIN"
+          test "$ZENODO_PROFILE_LOGIN" = "$ZENODO_PUBLISHER"
+          python scripts/publication_pipeline.py --stage-directory "$RUNNER_TEMP/research-release" --output "$RUNNER_TEMP/publisher-catalogue"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: publication-status-${{ matrix.publisher }}
+          overwrite: true
+          path: |
+            ${{ runner.temp }}/research-release
+            registry/reviews.json
+            registry/publications.json
+            registry/publication-intents.json
+            .lake/build/publication-status.json
+            .lake/build/published-result-verification.json
+      - name: Synchronize verified intents and publications, including on interrupted verification
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.REGISTRY_AUTOMATION_TOKEN || github.token }}
+        run: python scripts/sync_scholarly_ledgers.py
+      - name: Report status
+        if: always()
+        run: |
+          if [[ -f .lake/build/publication-status.json ]]; then
+            echo '```json' >> "$GITHUB_STEP_SUMMARY"
+            cat .lake/build/publication-status.json >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  catalogue:
+    needs: [plan, publish]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    outputs:
+      manifest_sha256: ${{ steps.manifest.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          token: ${{ secrets.REGISTRY_AUTOMATION_TOKEN || github.token }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-dev.txt
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+      - name: Verify the current mathematical snapshot and reconcile public archival evidence
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/result_registry.py validate --verify --check-remote-reviews
+          python scripts/publication_pipeline.py --verify-only --output "$RUNNER_TEMP/registry-observation"
+      - name: Fingerprint the API documentation inputs
+        id: api-key
+        run: echo "key=$(python scripts/build_api.py --cache-key)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: docbuild/.lake/release-api
+          key: ${{ runner.os }}-academic-api-${{ steps.api-key.outputs.key }}
+      - name: Build the complete academic website with its permanent theorem registry
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/build_api.py --verified-current
+          python scripts/build_site.py --verified-current "$RUNNER_TEMP/site"
+          python scripts/check_scholarly_content.py --generated "$RUNNER_TEMP/site"
+      - name: Record the exact deployment artifact
+        id: manifest
+        run: echo "sha256=$(sha256sum "$RUNNER_TEMP/site/site-manifest.json" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ${{ runner.temp }}/site
+      - name: Synchronize any independently observed publications
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.REGISTRY_AUTOMATION_TOKEN || github.token }}
+        run: python scripts/sync_scholarly_ledgers.py
+
+  deploy:
+    needs: catalogue
+    if: always() && needs.catalogue.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Verify the live academic site, registry and published citations end to end
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          MANIFEST_SHA256: ${{ needs.catalogue.outputs.manifest_sha256 }}
+        run: python scripts/verify_deployed_site.py --base "$PAGE_URL" --manifest-sha256 "$MANIFEST_SHA256"

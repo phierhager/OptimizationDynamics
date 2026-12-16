@@ -113,9 +113,10 @@ Use `require OptimizationDynamics from "../OptimizationDynamics"` for a local ch
 
 ## Cite and contribute
 
-Cite the software by release or commit. When using a formalized theorem, cite its Lean
-declaration and the original mathematical source. [Software citation](CITATION.cff) ·
-[Theorem citations](docs/CITATIONS.md) · [Literature names](docs/LITERATURE_NAMES.md)
+Cite the software by release or commit. Individual mathematical contributions have permanent
+result IDs, independent citation metadata, disclosed novelty confidence, and immutable
+proof links. Credit identified mathematical sources as well. [Software citation](CITATION.cff) ·
+[Theorem registry](docs/RESULT_REGISTRY.md) · [Literature citations](docs/CITATIONS.md) · [Literature names](docs/LITERATURE_NAMES.md)
 
 Philip Hierhager maintains the project. Contribution guidelines cover mathematical scope,
 proof checks, and attribution. [Contributing and people](CONTRIBUTING.md) · [Design](DESIGN.md) ·

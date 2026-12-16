@@ -205,6 +205,7 @@ public import OptimizationDynamics.Dynamics.OnlineLearning.FTRL
 public import OptimizationDynamics.Dynamics.OnlineLearning.PastMirrorProx
 public import OptimizationDynamics.Dynamics.OptimalTransport.JKO
 public import OptimizationDynamics.Dynamics.OptimalTransport.Metric
+public import OptimizationDynamics.Dynamics.OptimalTransport.Variational
 public import OptimizationDynamics.Dynamics.OptimisticRotation
 public import OptimizationDynamics.Dynamics.PDHG
 public import OptimizationDynamics.Dynamics.PDHGAccelerated
@@ -407,6 +408,7 @@ public import OptimizationDynamics.Geometry.Bregman
 public import OptimizationDynamics.Geometry.BregmanCalculus
 public import OptimizationDynamics.Geometry.BregmanOn
 public import OptimizationDynamics.Geometry.Geodesic.Anchored
+public import OptimizationDynamics.Geometry.Geodesic.Wasserstein
 public import OptimizationDynamics.Geometry.Manifold.Gradient
 public import OptimizationDynamics.Geometry.Simplex.Basic
 public import OptimizationDynamics.Geometry.Simplex.Entropy

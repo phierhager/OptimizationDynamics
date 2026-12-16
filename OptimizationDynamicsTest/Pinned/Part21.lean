@@ -121,3 +121,206 @@ info: @ODE.filippovSolution_spec : ∀ {E : Type u_1} [inst : NormedAddCommGroup
 -/
 #guard_msgs (whitespace := lax) in
 #check @ODE.filippovSolution_spec
+
+/--
+info: @ProbabilityTheory.IsCoupling.integrable_lineMap_convex : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
+  {π : MeasureTheory.Measure (E × E)} {μ ν : MeasureTheory.Measure E},
+  ProbabilityTheory.IsCoupling π μ ν →
+    ∀ {V : E → ℝ},
+      Measurable V →
+        ConvexOn ℝ Set.univ V →
+          (∀ (x : E), 0 ≤ V x) →
+            MeasureTheory.Integrable V μ →
+              MeasureTheory.Integrable V ν →
+                ∀ {t : ℝ},
+                  t ∈ Set.Icc 0 1 →
+                    MeasureTheory.Integrable V (MeasureTheory.Measure.map (fun p ↦ (AffineMap.lineMap p.1 p.2) t) π) ∧
+                      ∫ (x : E), V x ∂MeasureTheory.Measure.map (fun p ↦ (AffineMap.lineMap p.1 p.2) t) π ≤
+                        (1 - t) * ∫ (x : E), V x ∂μ + t * ∫ (x : E), V x ∂ν
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.IsCoupling.integrable_lineMap_convex
+
+/--
+info: @ProbabilityTheory.WassersteinTwoProbability.anchoredJoint_map_fst : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : MeasurableSpace H] [inst_2 : BorelSpace H] [inst_3 : SecondCountableTopology H] [inst_4 : CompleteSpace H]
+  {o : H} (b μ ν : ProbabilityTheory.WassersteinTwoProbability o),
+  MeasureTheory.Measure.map Prod.fst ↑(b.anchoredJoint μ ν) = ↑(μ.optimalPlan b)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinTwoProbability.anchoredJoint_map_fst
+
+/--
+info: @ProbabilityTheory.WassersteinTwoProbability.anchoredJoint_map_right : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : MeasurableSpace H] [inst_2 : BorelSpace H] [inst_3 : SecondCountableTopology H] [inst_4 : CompleteSpace H]
+  {o : H} (b μ ν : ProbabilityTheory.WassersteinTwoProbability o),
+  MeasureTheory.Measure.map (fun p ↦ (p.1.2, p.2)) ↑(b.anchoredJoint μ ν) = ↑(b.optimalPlan ν)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinTwoProbability.anchoredJoint_map_right
+
+/--
+info: @ProbabilityTheory.WassersteinTwoProbability.isCoupling_anchoredPlan : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : MeasurableSpace H] [inst_2 : BorelSpace H] [inst_3 : SecondCountableTopology H] [inst_4 : CompleteSpace H]
+  {o : H} (b μ ν : ProbabilityTheory.WassersteinTwoProbability o),
+  ProbabilityTheory.IsCoupling ↑(b.anchoredPlan μ ν) ↑μ.toProbabilityMeasure ↑ν.toProbabilityMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinTwoProbability.isCoupling_anchoredPlan
+
+/--
+info: @ProbabilityTheory.WassersteinTwoProbability.anchoredJoint_left_cost : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : MeasurableSpace H] [inst_2 : BorelSpace H] [inst_3 : SecondCountableTopology H] [inst_4 : CompleteSpace H]
+  {o : H} (b μ ν : ProbabilityTheory.WassersteinTwoProbability o),
+  ∫⁻ (p : (H × H) × H), edist p.1.1 p.1.2 ^ 2 ∂↑(b.anchoredJoint μ ν) =
+    ProbabilityTheory.wassersteinTwoCost ↑μ.toProbabilityMeasure ↑b.toProbabilityMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinTwoProbability.anchoredJoint_left_cost
+
+/--
+info: @ProbabilityTheory.WassersteinTwoProbability.anchoredJoint_right_cost : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : MeasurableSpace H] [inst_2 : BorelSpace H] [inst_3 : SecondCountableTopology H] [inst_4 : CompleteSpace H]
+  {o : H} (b μ ν : ProbabilityTheory.WassersteinTwoProbability o),
+  ∫⁻ (p : (H × H) × H), edist p.2 p.1.2 ^ 2 ∂↑(b.anchoredJoint μ ν) =
+    ProbabilityTheory.wassersteinTwoCost ↑ν.toProbabilityMeasure ↑b.toProbabilityMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinTwoProbability.anchoredJoint_right_cost
+
+/--
+info: @ProbabilityTheory.WassersteinTwoProbability.anchoredInterpolation_dist_sq_le : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [inst_2 : MeasurableSpace H] [inst_3 : BorelSpace H]
+  [inst_4 : SecondCountableTopology H] [inst_5 : CompleteSpace H] {o : H}
+  (b μ ν : ProbabilityTheory.WassersteinTwoProbability o) (t : ↑unitInterval),
+  dist (b.anchoredInterpolation μ ν t) b ^ 2 ≤
+    (1 - ↑t) * dist μ b ^ 2 + ↑t * dist ν b ^ 2 - ↑t * (1 - ↑t) * dist μ ν ^ 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinTwoProbability.anchoredInterpolation_dist_sq_le
+
+/--
+info: @ProbabilityTheory.WassersteinTwoProbability.anchoredInterpolation_zero : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : MeasurableSpace H] [inst_3 : BorelSpace H]
+  [inst_4 : SecondCountableTopology H] [inst_5 : CompleteSpace H] {o : H}
+  (b μ ν : ProbabilityTheory.WassersteinTwoProbability o), b.anchoredInterpolation μ ν 0 = μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinTwoProbability.anchoredInterpolation_zero
+
+/--
+info: @ProbabilityTheory.WassersteinTwoProbability.anchoredInterpolation_one : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : MeasurableSpace H] [inst_3 : BorelSpace H]
+  [inst_4 : SecondCountableTopology H] [inst_5 : CompleteSpace H] {o : H}
+  (b μ ν : ProbabilityTheory.WassersteinTwoProbability o), b.anchoredInterpolation μ ν 1 = ν
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinTwoProbability.anchoredInterpolation_one
+
+/--
+info: @ProbabilityTheory.WassersteinTwoProbability.anchoredInterpolation_potential_integrable : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [inst_2 : MeasurableSpace H] [inst_3 : BorelSpace H]
+  [inst_4 : SecondCountableTopology H] [inst_5 : CompleteSpace H] {o : H}
+  (b μ ν : ProbabilityTheory.WassersteinTwoProbability o) {V : H → ℝ},
+  Measurable V →
+    ConvexOn ℝ Set.univ V →
+      (∀ (x : H), 0 ≤ V x) →
+        MeasureTheory.Integrable V ↑μ.toProbabilityMeasure →
+          MeasureTheory.Integrable V ↑ν.toProbabilityMeasure →
+            ∀ (t : ↑unitInterval),
+              MeasureTheory.Integrable V ↑(b.anchoredInterpolation μ ν t).toProbabilityMeasure ∧
+                ∫ (x : H), V x ∂↑(b.anchoredInterpolation μ ν t).toProbabilityMeasure ≤
+                  (1 - ↑t) * ∫ (x : H), V x ∂↑μ.toProbabilityMeasure + ↑t * ∫ (x : H), V x ∂↑ν.toProbabilityMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.WassersteinTwoProbability.anchoredInterpolation_potential_integrable
+
+/--
+info: @OptimizationDynamics.wassersteinTwoAnchoredGeodesicSpace_dsq : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : MeasurableSpace H] [inst_3 : BorelSpace H]
+  [inst_4 : SecondCountableTopology H] [inst_5 : CompleteSpace H] (o : H)
+  (μ ν : ProbabilityTheory.WassersteinTwoProbability o),
+  (OptimizationDynamics.wassersteinTwoAnchoredGeodesicSpace o).dsq μ ν = dist μ ν ^ 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wassersteinTwoAnchoredGeodesicSpace_dsq
+
+/--
+info: @OptimizationDynamics.wassersteinTwoAnchoredGeodesicSpace_interp : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : MeasurableSpace H] [inst_3 : BorelSpace H]
+  [inst_4 : SecondCountableTopology H] [inst_5 : CompleteSpace H] {o : H}
+  (b μ ν : ProbabilityTheory.WassersteinTwoProbability o) (t : ↑unitInterval),
+  (OptimizationDynamics.wassersteinTwoAnchoredGeodesicSpace o).interp b μ ν ↑t = b.anchoredInterpolation μ ν t
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wassersteinTwoAnchoredGeodesicSpace_interp
+
+/--
+info: @OptimizationDynamics.wassersteinTwoAnchoredGeodesicSpace_interp_one : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : MeasurableSpace H] [inst_3 : BorelSpace H]
+  [inst_4 : SecondCountableTopology H] [inst_5 : CompleteSpace H] {o : H}
+  (b μ ν : ProbabilityTheory.WassersteinTwoProbability o),
+  (OptimizationDynamics.wassersteinTwoAnchoredGeodesicSpace o).interp b μ ν 1 = ν
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wassersteinTwoAnchoredGeodesicSpace_interp_one
+
+/--
+info: @OptimizationDynamics.wassersteinTwoAnchoredGeodesicSpace_potential_domain : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [inst_2 : MeasurableSpace H] [inst_3 : BorelSpace H]
+  [inst_4 : SecondCountableTopology H] [inst_5 : CompleteSpace H] (o : H) {V : H → ℝ},
+  Measurable V →
+    ConvexOn ℝ Set.univ V →
+      (∀ (x : H), 0 ≤ V x) →
+        (OptimizationDynamics.wassersteinTwoAnchoredGeodesicSpace o).InterpClosed
+            {μ | MeasureTheory.Integrable V ↑μ.toProbabilityMeasure} ∧
+          (OptimizationDynamics.wassersteinTwoAnchoredGeodesicSpace o).GeodesicConvexOn
+            {μ | MeasureTheory.Integrable V ↑μ.toProbabilityMeasure} fun μ ↦ ∫ (x : H), V x ∂↑μ.toProbabilityMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wassersteinTwoAnchoredGeodesicSpace_potential_domain
+
+/--
+info: @OptimizationDynamics.IsJKOStep.isMinimizingMovementStep : ∀ {X : Type u_1} [inst : MetricSpace X]
+  [inst_1 : MeasurableSpace X] [inst_2 : BorelSpace X] [inst_3 : SecondCountableTopology X]
+  [inst_4 : StandardBorelSpace X] {o : X} {τ : ℝ} {E : MeasureTheory.Measure X → ℝ}
+  {μ ν : ProbabilityTheory.WassersteinTwoProbability o},
+  OptimizationDynamics.IsJKOStep o τ E ↑μ.toProbabilityMeasure ↑ν.toProbabilityMeasure →
+    OptimizationDynamics.IsMinimizingMovementStep (fun σ ↦ E ↑σ.toProbabilityMeasure) Set.univ τ μ ν
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsJKOStep.isMinimizingMovementStep
+
+/--
+info: @OptimizationDynamics.IsJKOStep.discrete_evi_wasserstein : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : MeasurableSpace H] [inst_3 : BorelSpace H]
+  [inst_4 : SecondCountableTopology H] [inst_5 : CompleteSpace H] {o : H} {τ κ : ℝ}
+  {μ ν : ProbabilityTheory.WassersteinTwoProbability o} {E : MeasureTheory.Measure H → ℝ},
+  OptimizationDynamics.IsJKOStep o τ E ↑μ.toProbabilityMeasure ↑ν.toProbabilityMeasure →
+    ((OptimizationDynamics.wassersteinTwoAnchoredGeodesicSpace o).StrongGeodesicConvexOn Set.univ κ fun σ ↦
+        E ↑σ.toProbabilityMeasure) →
+      ∀ (σ : ProbabilityTheory.WassersteinTwoProbability o),
+        (dist ν σ ^ 2 - dist μ σ ^ 2) / (2 * τ) + κ / 2 * dist ν σ ^ 2 + E ↑ν.toProbabilityMeasure ≤
+          E ↑σ.toProbabilityMeasure - dist ν μ ^ 2 / (2 * τ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsJKOStep.discrete_evi_wasserstein
+
+/--
+info: @OptimizationDynamics.IsJKOStep.discrete_evi_potential : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : MeasurableSpace H] [inst_3 : BorelSpace H]
+  [inst_4 : SecondCountableTopology H] [inst_5 : CompleteSpace H] {o : H} {τ : ℝ}
+  {μ ν : ProbabilityTheory.WassersteinTwoProbability o} {V : H → ℝ},
+  Measurable V →
+    ConvexOn ℝ Set.univ V →
+      (∀ (x : H), 0 ≤ V x) →
+        OptimizationDynamics.IsJKOStep o τ (fun ρ ↦ ∫ (x : H), V x ∂ρ) ↑μ.toProbabilityMeasure ↑ν.toProbabilityMeasure →
+          MeasureTheory.Integrable V ↑ν.toProbabilityMeasure →
+            ∀ (σ : ProbabilityTheory.WassersteinTwoProbability o),
+              MeasureTheory.Integrable V ↑σ.toProbabilityMeasure →
+                (dist ν σ ^ 2 - dist μ σ ^ 2) / (2 * τ) + ∫ (x : H), V x ∂↑ν.toProbabilityMeasure ≤
+                  ∫ (x : H), V x ∂↑σ.toProbabilityMeasure - dist ν μ ^ 2 / (2 * τ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsJKOStep.discrete_evi_potential

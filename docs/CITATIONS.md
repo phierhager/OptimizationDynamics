@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 669 literature results, 2 original results, 317 folklore facts.
+Summary: 669 literature results, 2 original results, 320 folklore facts.
 
 ## Results from the literature
 
@@ -825,6 +825,7 @@ Summary: 669 literature results, 2 original results, 317 folklore facts.
 | `OptimizationDynamics.Game.operator_eq_fderiv_of_potential` | **The game operator of a potential game is the gradient of the potential.** If at `x` every unilateral deviation changes the deviating player's loss by the change of `Φ`, and `Φ` is differentiable at `x`, then the game operator at `x` is `fderiv ℝ Φ x`. |
 | `OptimizationDynamics.Game.upperHemicontinuous_nashCorrespondence` | **Upper hemicontinuity of the Nash correspondence.** For closed and compact strategy sets and jointly continuous losses, the Nash equilibrium correspondence is upper hemicontinuous. |
 | `OptimizationDynamics.Hodge.eq_parts_of_eq_add_add` | **Uniqueness of the nested decomposition.** If `x = a + b + c` with `a ∈ K`, `b ∈ L ⊓ Kᗮ` and `c ∈ Lᗮ`, then `a`, `b`, `c` are the exact, harmonic and residual parts of `x`. |
+| `OptimizationDynamics.IsJKOStep.discrete_evi_potential` | For an original nonnegative measurable convex potential, an actual JKO minimizer with finite potential integral satisfies the discrete EVI against every finite-integral competitor. Domain closure and energy convexity are derived from pointwise potential conditions using the actual glued Wasserstein interpolation. |
 | `OptimizationDynamics.IsMetricProjection.firmlyNonexpansive` | **Firm nonexpansiveness** of the metric projection: `‖P a - P b‖² ≤ ⟪P a - P b, a - b⟫`. |
 | `OptimizationDynamics.KKM.IsKKMMap.exists_mem_forall_mem` | A KKM family with fibers closed only relative to a nonempty compact convex domain has a common point in that domain. No Hausdorff assumption or ambient closedness is required. |
 | `OptimizationDynamics.MirrorMapOn.hasDerivWithinAt_fenchelCoupling` | Along a score path differentiable within a set `S ⊆ ℝ`, the Fenchel coupling to a fixed `p` changes at rate `y' (Q y - p)`. |
@@ -978,6 +979,7 @@ Summary: 669 literature results, 2 original results, 317 folklore facts.
 | `OptimizationDynamics.upperHemicontinuous_nashCorrespondence_exAnteLoss` | **Upper hemicontinuity of ex-ante equilibria with continuous types.** Types are drawn from a compact space according to a prior varying weakly continuously with the parameter, each player observes a continuous signal of the type profile, and strategies are bounded continuous functions restricted to closed compact sets `S i`. If the ex-post losses are jointly continuous, the Nash correspondence of the ex-ante game is upper hemicontinuous. |
 | `OptimizationDynamics.upperHemicontinuous_nashCorrespondence_exAnteLoss_lipschitz` | **Ex-ante equilibria in Lipschitz strategies.** With compact metric type spaces, the strategies of player `i` ranging over the `K i`-Lipschitz functions with values in a compact set `C i`, a weakly continuous prior and jointly continuous ex-post losses, the Nash correspondence of the ex-ante game is upper hemicontinuous with compact values. |
 | `OptimizationDynamics.upperHemicontinuous_of_isClosed_graph_of_subset` | **Closed graph and compact range give upper hemicontinuity.** A correspondence with closed graph whose values all lie in a fixed compact set is upper hemicontinuous. |
+| `OptimizationDynamics.wassersteinTwoAnchoredGeodesicSpace_potential_domain` | The actual finite-integral domain of an original nonnegative measurable convex potential is closed under the constructed W2 generalized interpolations, and its real potential energy is convex there. No energy convexity witness is supplied. |
 | `OptimizationDynamics.weakLasallePrinciple` | **Weak LaSalle principle.** If an observable `D` vanishes along a trajectory `u` (along any filter, e.g. `atTop` on `ℕ` or on `ℝ`), and `D` is continuous at a cluster point `x` of the trajectory, then `D x = 0`. |
 | `OptimizationDynamics.weightedMinty_bregman_descent` | Weighted Minty implies Bregman descent under the dual evolution identity. The strict conclusion is expressed as a negative derivative at every off-equilibrium time. |
 | `ProbabilityTheory.IsCoupling.exists_gluedCoupling_cost_le` | A pointwise triangular bound on measurable extended nonnegative costs constructs an endpoint coupling with cost bounded by the two prescribed leg costs. The joint law is constructed by disintegration, including zero and empty cases. |
@@ -986,6 +988,7 @@ Summary: 669 literature results, 2 original results, 317 folklore facts.
 | `ProbabilityTheory.WassersteinOneProbability.dist_eq` | The constructed real metric is exactly the original real W1 cost on its finite domain. |
 | `ProbabilityTheory.WassersteinOneProbability.firstMoment_lt_top_iff` | Finiteness of a probability first moment is independent of its basepoint. |
 | `ProbabilityTheory.WassersteinOneProbability.isometry_dirac` | Actual Dirac probabilities embed the original metric space isometrically into W1. |
+| `ProbabilityTheory.WassersteinTwoProbability.anchoredInterpolation_dist_sq_le` | The actual glued interpolation obeys anchored convexity of the original W2 squared metric, including its endpoint separation defect. The proof integrates the existing Hilbert inequality and derives all finite-integral requirements. |
 | `ProbabilityTheory.WassersteinTwoProbability.continuous_toProbabilityMeasure` | The native probability projection is weakly continuous through the proved W1 projection. |
 | `ProbabilityTheory.WassersteinTwoProbability.displacementInterpolation_dist` | The constructed displacement curve has exact constant W2 speed on the unit interval, on complete second-countable real normed Borel states. The curve, its finite moments and its optimal coupling are constructed from the two marginals. |
 | `ProbabilityTheory.WassersteinTwoProbability.displacementInterpolation_potential_le` | Actual extended nonnegative convex potential energies are displacement convex along the constructed W2 geodesic. Only pointwise convexity, nonnegativity and measurability of the original potential are inputs; infinite energies are included. |

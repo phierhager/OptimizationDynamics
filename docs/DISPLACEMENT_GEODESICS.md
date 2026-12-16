@@ -78,7 +78,8 @@ results remain. The state-space completeness used for optimal-plan existence
 does not supply a completeness theorem for the W2 probability metric.
 
 The minimizing-movement framework uses separate anchored generalized
-interpolations with a specific squared-distance defect. This module does not
-construct that Wasserstein instance or establish general JKO existence,
-continuum limits or diffusion identification. Those dependencies remain in the
-[P2 plan](P2_FORMALIZATION.md).
+interpolations with a specific squared-distance defect. The later
+[anchored Wasserstein construction](ANCHORED_WASSERSTEIN.md) realizes that structure
+on separable real Hilbert states using glued optimal plans. W2 completeness,
+general JKO existence, continuum limits and diffusion identification remain in
+the [P2 plan](P2_FORMALIZATION.md).

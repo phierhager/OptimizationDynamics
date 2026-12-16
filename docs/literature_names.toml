@@ -2,6 +2,9 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"ProbabilityTheory.WassersteinTwoProbability.anchoredInterpolation_dist_sq_le" = "Constructed generalized Wasserstein interpolation with the anchored squared-distance defect"
+"OptimizationDynamics.wassersteinTwoAnchoredGeodesicSpace_potential_domain" = "Derived finite-potential domain closure and convexity on constructed anchored Wasserstein geometry"
+"OptimizationDynamics.IsJKOStep.discrete_evi_potential" = "Discrete EVI for original JKO potential steps on constructed Hilbert Wasserstein geometry"
 "ODE.filippovSet_congr_ae" = "Everywhere invariance of essential convexification under almost-everywhere field modifications"
 "ODE.filippovSet_of_continuousAt" = "Exact singleton essential convexification at a continuity point under positive-open measure"
 "ODE.isClosed_graph_filippovSet" = "Closed graph of the essential convexification of an arbitrary vector field"

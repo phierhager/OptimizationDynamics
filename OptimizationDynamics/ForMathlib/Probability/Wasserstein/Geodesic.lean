@@ -18,8 +18,8 @@ and exact constant W2 speed. The construction works on separable complete real
 normed spaces. Integrating pointwise convex potentials proves displacement
 convexity for actual extended nonnegative potential energies. These actual
 geodesics are distinct from the separate anchored generalized interpolation
-required by the minimizing-movement framework; no such realization or W2
-completeness is inferred here.
+required by the minimizing-movement framework. That separate Hilbert realization
+is constructed in `Geometry.Geodesic.Wasserstein`; W2 completeness remains separate.
 -/
 
 @[expose] public section
@@ -74,6 +74,33 @@ theorem IsCoupling.lintegral_lineMap_convex_le {π : Measure (E × E)} {μ ν : 
     lintegral_const_mul _ (by fun_prop),
     ← lintegral_map hV.ennreal_ofReal measurable_fst,
     ← lintegral_map hV.ennreal_ofReal measurable_snd, hπ.map_fst, hπ.map_snd]
+
+/-- A nonnegative measurable convex potential stays integrable along the actual affine
+push-forward of a coupling when its two original marginal integrals are finite. Its real
+integral satisfies the convexity bound. No probability normalization is needed. -/
+theorem IsCoupling.integrable_lineMap_convex {π : Measure (E × E)} {μ ν : Measure E}
+    (hπ : IsCoupling π μ ν) {V : E → ℝ} (hV : Measurable V)
+    (hconv : ConvexOn ℝ univ V) (hnonneg : ∀ x, 0 ≤ V x)
+    (hμ : Integrable V μ) (hν : Integrable V ν) {t : ℝ} (ht : t ∈ Icc 0 1) :
+    Integrable V (π.map (fun p ↦ AffineMap.lineMap p.1 p.2 t)) ∧
+      (∫ x, V x ∂π.map (fun p ↦ AffineMap.lineMap p.1 p.2 t)) ≤
+        (1 - t) * (∫ x, V x ∂μ) + t * (∫ x, V x ∂ν) := by
+  have ha : 0 ≤ 1 - t := sub_nonneg.mpr ht.2
+  have hb := hπ.lintegral_lineMap_convex_le hV hconv hnonneg ht
+  rw [← ofReal_integral_eq_lintegral_ofReal hμ (.of_forall hnonneg),
+    ← ofReal_integral_eq_lintegral_ofReal hν (.of_forall hnonneg)] at hb
+  have hfin := hb.trans_lt (show ENNReal.ofReal (1 - t) * ENNReal.ofReal (∫ x, V x ∂μ) +
+      ENNReal.ofReal t * ENNReal.ofReal (∫ x, V x ∂ν) < ∞ by finiteness)
+  have hI : Integrable V (π.map (fun p ↦ AffineMap.lineMap p.1 p.2 t)) :=
+    ⟨hV.aestronglyMeasurable, (hasFiniteIntegral_iff_ofReal (.of_forall hnonneg)).mpr hfin⟩
+  refine ⟨hI, ?_⟩
+  rw [← ofReal_integral_eq_lintegral_ofReal hI (.of_forall hnonneg),
+    ← ENNReal.ofReal_mul ha, ← ENNReal.ofReal_mul ht.1,
+    ← ENNReal.ofReal_add (mul_nonneg ha (integral_nonneg hnonneg))
+      (mul_nonneg ht.1 (integral_nonneg hnonneg))] at hb
+  exact (ENNReal.ofReal_le_ofReal_iff (add_nonneg
+    (mul_nonneg ha (integral_nonneg hnonneg))
+    (mul_nonneg ht.1 (integral_nonneg hnonneg)))).mp hb
 
 namespace WassersteinTwoProbability
 variable {o : E} (μ ν : WassersteinTwoProbability o)

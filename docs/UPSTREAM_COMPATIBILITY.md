@@ -1645,3 +1645,30 @@ from every initial probability. No external Markov or stochastic-calculus
 package is added. The conservative quadratic minorization dependence is stated
 explicitly; variance-sensitive and general Harris-chain concentration are not
 claimed.
+
+
+## Native exponential remainders and conditional variance for Bernstein bounds
+
+The pinned mathlib/local probability audit found conditional sub-Gaussian and
+Azuma machinery but no Freedman/Bernstein theorem. A variance-sensitive bound
+cannot be obtained by assigning the original conditional variance to the native
+all-parameter sub-Gaussian class. The new [Bernstein module](../OptimizationDynamics/Probability/MartingaleBernstein.lean)
+instead reuses native `Real.abs_exp_sub_one_sub_id_le` on the restricted
+parameter interval, `integrable_exp_mul_of_mem_Icc`, conditional expectation
+monotonicity/linearity, native conditional pull-out and the tower property.
+Native `measure_ge_le_exp_mul_mgf` supplies Chernoff. Original adaptedness,
+centering, boundedness and conditional second moments derive the sum estimate;
+there is no caller-supplied MGF or tail certificate. The probability space is
+arbitrary, with no standard-Borel requirement for this martingale theorem.
+
+Native `Mathlib.Probability.CondVar` already supplies
+`condVar_ae_eq_condExp_sq_sub_sq_condExp`. The new [Poisson variance bridge](../OptimizationDynamics/Probability/PoissonVariance.lean)
+combines this exact API with the actual chain's proved conditional transition
+identity for `b` and `b²`. It does not reprove conditional variance algebra.
+The [Markov Bernstein module](../OptimizationDynamics/Convergence/MarkovChain/Bernstein.lean)
+then uses original row variances. The existing finite Green-series bias norm
+bound derives an explicit variance bound from original Doeblin rows. The exact
+endpoint-event calculation is shared with the existing Azuma proof without
+changing its pinned statements. No stochastic-calculus engine or external
+package is added. Conservative constants and the remaining random-bracket and
+time-uniform Freedman scope are recorded in the [guide](MARTINGALE_BERNSTEIN.md).

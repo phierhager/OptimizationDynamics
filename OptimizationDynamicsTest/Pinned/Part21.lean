@@ -105,3 +105,159 @@ info: @OptimizationDynamics.FiniteProbability.markovChain_sampled_ergodic_concen
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.FiniteProbability.markovChain_sampled_ergodic_concentration
+
+/--
+info: @OptimizationDynamics.poissonDifference_empirical_event_subset : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  (K : ProbabilityTheory.Kernel S S) {b f : S → ℝ} (M : NNReal),
+  (∀ (x : S), ‖b x‖ ≤ ↑M) →
+    ∀ (c : ℝ),
+      (∀ (x : S), b x - OptimizationDynamics.markovOperator K b x = f x - c) →
+        ∀ {N : ℕ},
+          0 < N →
+            ∀ (ε : ℝ),
+              {ω | 2 * ↑M / ↑N + ε ≤ |(∑ k ∈ Finset.range N, f (ω k)) / ↑N - c|} ⊆
+                {ω | ↑N * ε ≤ |∑ k ∈ Finset.range N, OptimizationDynamics.poissonDifference K b k ω|}
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.poissonDifference_empirical_event_subset
+
+/--
+info: @OptimizationDynamics.condExp_exp_mul_le_of_bounded_centered : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {m : MeasurableSpace Ω},
+  m ≤ mΩ →
+    ∀ {X : Ω → ℝ},
+      MeasureTheory.AEStronglyMeasurable X μ →
+        ∀ (C : NNReal),
+          (∀ᵐ (ω : Ω) ∂μ, ‖X ω‖ ≤ ↑C) →
+            μ[X | m] =ᵐ[μ] 0 →
+              ∀ (v : NNReal),
+                (μ[fun ω ↦ X ω ^ 2 | m] ≤ᵐ[μ] fun x ↦ ↑v) →
+                  ∀ {t : ℝ}, |t| * ↑C ≤ 1 → μ[fun ω ↦ Real.exp (t * X ω) | m] ≤ᵐ[μ] fun x ↦ Real.exp (↑v * t ^ 2)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.condExp_exp_mul_le_of_bounded_centered
+
+/--
+info: @OptimizationDynamics.bounded_martingale_difference_local_mgf : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {ℱ : MeasureTheory.Filtration ℕ mΩ}
+  {d : ℕ → Ω → ℝ},
+  (∀ (n : ℕ), MeasureTheory.StronglyMeasurable (d n)) →
+    (∀ (n : ℕ), μ[d n | ↑ℱ n] =ᵐ[μ] 0) →
+      ∀ (C : NNReal),
+        (∀ (n : ℕ), ∀ᵐ (ω : Ω) ∂μ, ‖d n ω‖ ≤ ↑C) →
+          ∀ (v : ℕ → NNReal),
+            (∀ (n : ℕ), μ[fun ω ↦ d n ω ^ 2 | ↑ℱ n] ≤ᵐ[μ] fun x ↦ ↑(v n)) →
+              ∀ {t : ℝ},
+                |t| * ↑C ≤ 1 →
+                  ∀ (N : ℕ),
+                    MeasureTheory.Integrable (fun ω ↦ Real.exp (t * ∑ n ∈ Finset.range N, d n ω)) μ ∧
+                      ProbabilityTheory.mgf (fun ω ↦ ∑ n ∈ Finset.range N, d n ω) μ t ≤
+                        Real.exp ((∑ n ∈ Finset.range N, ↑(v n)) * t ^ 2)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.bounded_martingale_difference_local_mgf
+
+/--
+info: @OptimizationDynamics.bounded_martingale_difference_bernstein_upper_tail : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {ℱ : MeasureTheory.Filtration ℕ mΩ}
+  {d : ℕ → Ω → ℝ},
+  (∀ (n : ℕ), MeasureTheory.StronglyMeasurable (d n)) →
+    (∀ (n : ℕ), μ[d n | ↑ℱ n] =ᵐ[μ] 0) →
+      ∀ (C : NNReal),
+        (∀ (n : ℕ), ∀ᵐ (ω : Ω) ∂μ, ‖d n ω‖ ≤ ↑C) →
+          ∀ (v : ℕ → NNReal),
+            (∀ (n : ℕ), μ[fun ω ↦ d n ω ^ 2 | ↑ℱ n] ≤ᵐ[μ] fun x ↦ ↑(v n)) →
+              ∀ (N : ℕ) {ε : ℝ},
+                0 ≤ ε →
+                  μ.real {ω | ε ≤ ∑ n ∈ Finset.range N, d n ω} ≤
+                    Real.exp (-ε ^ 2 / (4 * ∑ n ∈ Finset.range N, ↑(v n) + 2 * ↑C * ε))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.bounded_martingale_difference_bernstein_upper_tail
+
+/--
+info: @OptimizationDynamics.bounded_martingale_difference_bernstein : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {ℱ : MeasureTheory.Filtration ℕ mΩ}
+  {d : ℕ → Ω → ℝ},
+  (∀ (n : ℕ), MeasureTheory.StronglyMeasurable (d n)) →
+    (∀ (n : ℕ), μ[d n | ↑ℱ n] =ᵐ[μ] 0) →
+      ∀ (C : NNReal),
+        (∀ (n : ℕ), ∀ᵐ (ω : Ω) ∂μ, ‖d n ω‖ ≤ ↑C) →
+          ∀ (v : ℕ → NNReal),
+            (∀ (n : ℕ), μ[fun ω ↦ d n ω ^ 2 | ↑ℱ n] ≤ᵐ[μ] fun x ↦ ↑(v n)) →
+              ∀ (N : ℕ) {ε : ℝ},
+                0 ≤ ε →
+                  μ.real {ω | ε ≤ |∑ n ∈ Finset.range N, d n ω|} ≤
+                    2 * Real.exp (-ε ^ 2 / (4 * ∑ n ∈ Finset.range N, ↑(v n) + 2 * ↑C * ε))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.bounded_martingale_difference_bernstein
+
+/--
+info: @OptimizationDynamics.poissonDifference_condExp_sq : ∀ {S : Type u_1} [inst : MeasurableSpace S] [StandardBorelSpace S]
+  [Nonempty S] (K : ProbabilityTheory.Kernel S S) [inst_3 : ProbabilityTheory.IsMarkovKernel K]
+  (μ : MeasureTheory.Measure S) [MeasureTheory.IsProbabilityMeasure μ] {b : S → ℝ},
+  MeasureTheory.StronglyMeasurable b →
+    ∀ (M : NNReal),
+      (∀ (x : S), ‖b x‖ ≤ ↑M) →
+        ∀ (n : ℕ),
+          (OptimizationDynamics.markovTrajectoryMeasure K μ)[fun ω ↦
+              OptimizationDynamics.poissonDifference K b n ω ^ 2 |
+              ↑MeasureTheory.Filtration.piLE n] =ᵐ[OptimizationDynamics.markovTrajectoryMeasure K μ]
+            fun ω ↦
+            OptimizationDynamics.markovOperator K (fun x ↦ b x ^ 2) (ω n) -
+              OptimizationDynamics.markovOperator K b (ω n) ^ 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.poissonDifference_condExp_sq
+
+/--
+info: @OptimizationDynamics.markovChain_poisson_bernstein : ∀ {S : Type u_1} [inst : MeasurableSpace S] [StandardBorelSpace S]
+  [Nonempty S] (K : ProbabilityTheory.Kernel S S) [inst_3 : ProbabilityTheory.IsMarkovKernel K]
+  (μ : MeasureTheory.Measure S) [MeasureTheory.IsProbabilityMeasure μ] {b f : S → ℝ},
+  MeasureTheory.StronglyMeasurable b →
+    ∀ (M : NNReal),
+      (∀ (x : S), ‖b x‖ ≤ ↑M) →
+        ∀ (σ2 : NNReal),
+          (∀ (x : S),
+              OptimizationDynamics.markovOperator K (fun y ↦ b y ^ 2) x -
+                  OptimizationDynamics.markovOperator K b x ^ 2 ≤
+                ↑σ2) →
+            ∀ (c : ℝ),
+              (∀ (x : S), b x - OptimizationDynamics.markovOperator K b x = f x - c) →
+                ∀ {N : ℕ},
+                  0 < N →
+                    ∀ {ε : ℝ},
+                      0 ≤ ε →
+                        (OptimizationDynamics.markovTrajectoryMeasure K μ).real
+                            {ω | 2 * ↑M / ↑N + ε ≤ |(∑ k ∈ Finset.range N, f (ω k)) / ↑N - c|} ≤
+                          2 * Real.exp (-↑N * ε ^ 2 / (4 * ↑σ2 + 4 * ↑M * ε))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.markovChain_poisson_bernstein
+
+/--
+info: @OptimizationDynamics.FiniteProbability.markovChain_sampled_bernstein_concentration : ∀ {S : Type u_1}
+  [inst : Fintype S] [Nonempty S] [inst_2 : MeasurableSpace S] [inst_3 : MeasurableSingletonClass S] {K : S → S → ℝ}
+  (hK : ∀ (s : S), K s ∈ OptimizationDynamics.simplex S) {η : S → ℝ},
+  η ∈ OptimizationDynamics.simplex S →
+    ∀ {δ : ℝ},
+      0 < δ →
+        δ ≤ 1 →
+          (∀ (s t : S), δ * η t ≤ K s t) →
+            ∃ π,
+              OptimizationDynamics.FiniteProbability.IsInvariant K π ∧
+                ∀ (f : S → ℝ) (μ : MeasureTheory.ProbabilityMeasure S) (N : ℕ),
+                  0 < N →
+                    ∀ (ε : ℝ),
+                      0 ≤ ε →
+                        (OptimizationDynamics.markovTrajectoryMeasure
+                                (OptimizationDynamics.FiniteProbability.toKernel hK) ↑μ).real
+                            {ω |
+                              4 * ‖f‖ / (δ * ↑N) + ε ≤
+                                |(∑ k ∈ Finset.range N, f (ω k)) / ↑N -
+                                    OptimizationDynamics.FiniteProbability.expectation π f|} ≤
+                          2 * Real.exp (-↑N * δ ^ 2 * ε ^ 2 / (16 * ‖f‖ ^ 2 + 8 * δ * ‖f‖ * ε))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.markovChain_sampled_bernstein_concentration

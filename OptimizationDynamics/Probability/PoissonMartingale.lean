@@ -94,4 +94,37 @@ theorem poissonDifference_telescope (b f : S → ℝ) (c : ℝ)
     dsimp only [poissonDifference] at ih ⊢
     linarith [hP (ω n)]
 
+omit [IsMarkovKernel K] in
+/-- The exact Poisson identity and the two original endpoint bounds transfer
+any empirical-average tail event to the actual innovation-sum tail event. -/
+theorem poissonDifference_empirical_event_subset {b f : S → ℝ} (M : ℝ≥0)
+    (hM : ∀ x, ‖b x‖ ≤ M) (c : ℝ)
+    (hP : ∀ x, b x - markovOperator K b x = f x - c)
+    {N : ℕ} (hN : 0 < N) (ε : ℝ) :
+    {ω : ℕ → S | 2 * (M : ℝ) / N + ε ≤ |(∑ k ∈ range N, f (ω k)) / N - c|} ⊆
+      {ω | (N : ℝ) * ε ≤ |∑ k ∈ range N, poissonDifference K b k ω|} := by
+  have hn : 0 < (N : ℝ) := by exact_mod_cast hN
+  intro ω hω
+  have htel := poissonDifference_telescope K b f c hP ω N
+  simp only [sum_sub_distrib, sum_const, card_range, nsmul_eq_mul] at htel
+  have hid : (∑ k ∈ range N, f (ω k)) / N - c =
+      (b (ω 0) - b (ω N) + ∑ k ∈ range N, poissonDifference K b k ω) / N := by
+    apply (eq_div_iff hn.ne').2
+    nlinarith [htel, div_mul_cancel₀ (∑ k ∈ range N, f (ω k)) hn.ne']
+  have hend : |b (ω 0) - b (ω N)| ≤ 2 * (M : ℝ) := by
+    simpa only [Real.norm_eq_abs] using
+      (norm_sub_le (b (ω 0)) (b (ω N))).trans
+        (show ‖b (ω 0)‖ + ‖b (ω N)‖ ≤ 2 * (M : ℝ) by
+          linarith [hM (ω 0), hM (ω N)])
+  have hu : |(∑ k ∈ range N, f (ω k)) / N - c| ≤
+      (2 * (M : ℝ) + |∑ k ∈ range N, poissonDifference K b k ω|) / N := by
+    rw [hid, abs_div, abs_of_pos hn]
+    exact div_le_div_of_nonneg_right
+      ((abs_add_le _ _).trans (add_le_add hend le_rfl)) hn.le
+  have hp := (le_div_iff₀ hn).mp (hω.trans hu)
+  have he : (2 * (M : ℝ) / N + ε) * N = 2 * (M : ℝ) + (N : ℝ) * ε := by
+    field_simp
+  rw [he] at hp
+  exact (add_le_add_iff_left (2 * (M : ℝ))).mp hp
+
 end OptimizationDynamics

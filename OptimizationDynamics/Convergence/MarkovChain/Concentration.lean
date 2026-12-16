@@ -51,31 +51,7 @@ theorem markovChain_poisson_concentration (K : Kernel S S) [IsMarkovKernel K]
     (poissonDifference_condExp K μ hb M hM) (2 * M)
     (fun n ↦ .of_forall (poissonDifference_bound K M hM n)) N
     (show 0 ≤ (N : ℝ) * ε by positivity)
-  have hsub : {ω : ℕ → S | 2 * (M : ℝ) / N + ε ≤
-      |(∑ k ∈ range N, f (ω k)) / N - c|} ⊆
-      {ω | (N : ℝ) * ε ≤ |∑ k ∈ range N, poissonDifference K b k ω|} := by
-    intro ω hω
-    have htel := poissonDifference_telescope K b f c hP ω N
-    simp only [sum_sub_distrib, sum_const, card_range, nsmul_eq_mul] at htel
-    have hid : (∑ k ∈ range N, f (ω k)) / N - c =
-        (b (ω 0) - b (ω N) + ∑ k ∈ range N, poissonDifference K b k ω) / N := by
-      apply (eq_div_iff hn.ne').2
-      nlinarith [htel, div_mul_cancel₀ (∑ k ∈ range N, f (ω k)) hn.ne']
-    have hend : |b (ω 0) - b (ω N)| ≤ 2 * (M : ℝ) := by
-      simpa only [Real.norm_eq_abs] using
-        (norm_sub_le (b (ω 0)) (b (ω N))).trans
-          (show ‖b (ω 0)‖ + ‖b (ω N)‖ ≤ 2 * (M : ℝ) by
-            linarith [hM (ω 0), hM (ω N)])
-    have hu : |(∑ k ∈ range N, f (ω k)) / N - c| ≤
-        (2 * (M : ℝ) + |∑ k ∈ range N, poissonDifference K b k ω|) / N := by
-      rw [hid, abs_div, abs_of_pos hn]
-      exact div_le_div_of_nonneg_right
-        ((abs_add_le _ _).trans (add_le_add hend le_rfl)) hn.le
-    have hp := (le_div_iff₀ hn).mp (hω.trans hu)
-    have he : (2 * (M : ℝ) / N + ε) * N = 2 * (M : ℝ) + (N : ℝ) * ε := by
-      field_simp
-    rw [he] at hp
-    exact (add_le_add_iff_left (2 * (M : ℝ))).mp hp
+  have hsub := poissonDifference_empirical_event_subset K M hM c hP hN ε
   have hprob := (measureReal_mono hsub).trans htail
   convert hprob using 1
   congr 2

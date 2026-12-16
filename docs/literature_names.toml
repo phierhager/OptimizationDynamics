@@ -883,6 +883,9 @@
 "OptimizationDynamics.bounded_martingale_difference_concentration" = "Two-sided Azuma–Hoeffding from original bounded martingale differences"
 "OptimizationDynamics.markovChain_poisson_concentration" = "Actual sampled-average concentration from an original bounded Poisson solution"
 "OptimizationDynamics.FiniteProbability.markovChain_sampled_ergodic_concentration" = "Constructed finite Doeblin invariant mean and actual-path empirical concentration"
+"OptimizationDynamics.bounded_martingale_difference_bernstein" = "Variance-sensitive Bernstein concentration for original bounded martingale differences"
+"OptimizationDynamics.markovChain_poisson_bernstein" = "Actual sampled Bernstein tail from original Poisson row variances"
+"OptimizationDynamics.FiniteProbability.markovChain_sampled_bernstein_concentration" = "Constructed finite Doeblin invariant mean and sampled Bernstein concentration"
 
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }

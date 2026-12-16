@@ -55,4 +55,7 @@ minorizing law with zero weights, while allowing a transient initial state.
 
 These are conservative Azuma bounds with a quadratic dependence on `δ`. Sharper
 mixing dependence, general Harris-chain concentration, unbounded observables,
-and variance-sensitive Freedman/Bernstein estimates remain further scope.
+and random-variance Freedman estimates remain further scope.
+[Variance-sensitive Bernstein bounds](MARTINGALE_BERNSTEIN.md) now use original
+conditional second moments and actual Poisson row variances for sharper
+small-deviation estimates, with the same endpoint correction.

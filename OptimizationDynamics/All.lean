@@ -68,6 +68,7 @@ public import OptimizationDynamics.Convergence.Inertial.Accelerated
 public import OptimizationDynamics.Convergence.Inertial.Bregman
 public import OptimizationDynamics.Convergence.Inertial.NesterovLimit
 public import OptimizationDynamics.Convergence.Langevin.Synchronous
+public import OptimizationDynamics.Convergence.MarkovChain.Bernstein
 public import OptimizationDynamics.Convergence.MarkovChain.Concentration
 public import OptimizationDynamics.Convergence.MarkovChain.Ergodic
 public import OptimizationDynamics.Convergence.MarkovChain.Mixing
@@ -469,11 +470,13 @@ public import OptimizationDynamics.Probability.FreshSampling
 public import OptimizationDynamics.Probability.FreshSamplingProduct
 public import OptimizationDynamics.Probability.ImportanceWeighting
 public import OptimizationDynamics.Probability.MarkovMarginal
+public import OptimizationDynamics.Probability.MartingaleBernstein
 public import OptimizationDynamics.Probability.MartingaleConcentration
 public import OptimizationDynamics.Probability.MartingaleDifference
 public import OptimizationDynamics.Probability.MeanSquareContraction
 public import OptimizationDynamics.Probability.OracleNoise
 public import OptimizationDynamics.Probability.PoissonMartingale
+public import OptimizationDynamics.Probability.PoissonVariance
 public import OptimizationDynamics.Probability.ProphetInequality
 public import OptimizationDynamics.Probability.RobbinsSiegmund
 public import OptimizationDynamics.Probability.StateActionProcess

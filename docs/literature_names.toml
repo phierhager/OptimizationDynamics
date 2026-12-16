@@ -840,6 +840,14 @@
 "OptimizationDynamics.Transport.transportCost_gluedCoupling_le" = "Triangular cost bound for constructed finite glued couplings with real ground costs"
 "OptimizationDynamics.Transport.optimalTransportCost_triangle" = "Finite primal transport triangle from compatible ground costs and constructed optimal leg plans"
 
+"OptimizationDynamics.Transport.strictConvexOn_couplingEntropy" = "Strict convexity of finite coupling entropy"
+"OptimizationDynamics.Transport.exists_unique_entropicCoupling_of_feasible" = "Unique entropic minimum on a nonempty finite coupling polytope"
+"OptimizationDynamics.Transport.exists_unique_entropicCoupling" = "Unique entropic coupling from nonnegative equal-mass marginals"
+"OptimizationDynamics.Transport.entropicCoupling_cost_gap_le" = "Log-cardinality bound on finite entropic regularization bias"
+"OptimizationDynamics.Transport.entropicCoupling_cost_tendsto" = "Zero-regularization limit of finite entropic transport costs"
+"OptimizationDynamics.Transport.entropicTransportCost_sub_eq_relativeEntropy" = "Relative-entropy objective gap from additive log potentials"
+"OptimizationDynamics.Transport.isMinOn_entropicTransportCost_of_potentials" = "Sufficient finite entropic optimality from positive log potentials"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

@@ -5,7 +5,7 @@ This work covers the 64 objectives in sections 20, 23, and 24 of
 its entire transport and measure-optimization scope is included here. An assessed
 missing theorem is **Open**. **Partial** records an actual restricted theorem or
 an explicitly conditional interface; neither means that the full objective is done.
-The audited P2 snapshot has 29 Partial and 35 Open entries, with none marked Checked.
+The audited P2 snapshot has 30 Partial and 34 Open entries, with none marked Checked.
 
 ## Branch and integration record
 
@@ -90,6 +90,25 @@ General measure disintegration and Polish optimal-plan existence remain open.
 The real-array triangle does not complete the general Wasserstein metric theory,
 and none of these theorems supplies strong duality or Sinkhorn convergence.
 
+## Milestone 4: actual finite entropic minimizers
+
+[The entropic transport guide](ENTROPIC_TRANSPORT.md) records seven folklore
+headlines and the pinned optimizer contracts. The existing negative entropy of
+the uncurried plan is continuous and strictly convex on the coupling polytope,
+so compactness constructs a unique minimizer for positive regularization and
+arbitrary equal finite masses. Zero marginal entries and empty types are allowed.
+For probability mass, the actual plan's linear-cost bias is at most
+`ε * log(card (α × β))`; any positive sequence tending to zero gives convergence
+of its linear costs to the attained unregularized value. Additive log potentials
+give an exact relative-entropy gap and sufficient optimality for positive plans.
+
+Tests identify a nonuniform actual optimizer with negative costs and a strictly
+positive unregularized gap, exhibit two distinct feasible minima at `ε = 0`, and
+check zero columns, rectangular marginals, zero mass and an explicit parameter
+sequence. Positivity/potential necessity, general measure entropy and actual
+Sinkhorn iterates/convergence remain open. The ledger records finite entropic
+transport as Partial; its parameter limit does not close the Sinkhorn objective.
+
 ## Incorporated upstream foundation
 
 This branch incorporates upstream `5a39225424281a8e1bbfc128fa26a03b661b1469`,
@@ -139,7 +158,7 @@ general evolution PDE. The complete gates are rerun before the integration commi
 | Next development | Roadmap entries | Required foundations and remaining proof |
 | --- | --- | --- |
 | General potential MFG and control | 20.03, 20.09, 20.12–20.14 | The finite occupancy case is proved in milestone 2. Extend to population-dependent transitions, time-dependent states and general measures after constructing the corresponding dynamics and compactness/regularity theory. |
-| Finite transport duality and entropy | 23.04–23.07 | Compactness, finite attainment and gluing are proved in milestone 3. Prove strong finite duality, entropic strict convexity and minimizers, actual scaling updates, and convergence with explicitly discharged support assumptions. |
+| Finite transport duality and scaling | 23.04–23.07 | Compactness, finite attainment/gluing and unique entropic minima are proved in milestones 3–4. Prove strong finite duality, support-dependent positivity and log-potential necessity, actual scaling updates, and convergence with explicitly discharged support assumptions. |
 | Coupling gluing and Wasserstein metric | 23.01–23.03, 23.08 | Audit pinned conditional-kernel/disintegration results; extend the proved finite-array gluing to a genuine measure joint law with prescribed pair marginals, then general triangle inequalities, separation, metric domains, and optimal-plan attainment. |
 | General measure optimization and JKO | 23.09–23.16, 23.23 | Establish weak/tight compactness and lower semicontinuity of the actual energies and costs. Instantiate the existing metric minimizing-movement theory after proving the required Wasserstein geometry. |
 | Mean-field approximation and learning | 20.15–20.19, 23.21 | Build actual finite-agent and particle laws, prove concentration/interaction error and propagation estimates, then derive representative-agent deviation bounds. Do not equate finite occupancy consistency with propagation of chaos. |

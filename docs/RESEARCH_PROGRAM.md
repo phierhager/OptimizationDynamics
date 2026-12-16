@@ -44,7 +44,7 @@ or a remaining generalization. **Open** identifies an audited entry whose reques
 has not been established. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 19 Checked, 146 Partial, 35 Open, 435 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 19 Checked, 147 Partial, 34 Open, 435 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -720,7 +720,7 @@ its existing local and upstream coverage and select a precise full or restricted
 | 23.03 | Optimal coupling existence. | Partial | [Compact](../OptimizationDynamics/Game/Transport/Compact.lean) characterizes finite coupling feasibility by nonnegative equal-mass marginals, proves compact convex coupling polytopes, and constructs actual optimal plans for every real cost matrix, including zero total mass, zero rows/columns and rectangular types. Existing real-line W1 quantile and sorted matching optima remain. General Polish-space optimal-plan existence is not established. |
 | 23.04 | Kantorovich duality. | Partial | [Basic](../OptimizationDynamics/ForMathlib/Probability/Wasserstein/Basic.lean) proves the easy Lipschitz expectation bound from couplings. Strong Kantorovich or Kantorovich–Rubinstein duality and dual attainment remain. |
 | 23.05 | Brenier theorem. | Open | Brenier transport-map existence, convex-potential representation, and the required absolute-continuity hypotheses are not established. |
-| 23.06 | Entropic optimal transport. | Open | An actual entropic transport objective, minimizer construction, and its optimality theory remain. |
+| 23.06 | Entropic optimal transport. | Partial | [Entropic transport](ENTROPIC_TRANSPORT.md) defines the actual finite objective using existing negative entropy and constructs unique minima for arbitrary nonnegative equal finite masses and positive regularization, including zero rows/columns. Probability-mass linear-cost bias is bounded by ε times log cardinality and tends to zero with ε; positive log-potential certificates give an exact KL gap and sufficient optimality. General measure entropy, support-dependent positivity and potential necessity remain. No Sinkhorn convergence is inferred. |
 | 23.07 | Sinkhorn convergence. | Open | Actual Sinkhorn scaling iterates and convergence under discharged marginal/support assumptions remain. |
 | 23.08 | Wasserstein geodesics. | Open | No actual Wasserstein geodesic construction is established. The abstract anchored-geodesic inequalities do not provide a measure-space instance. |
 | 23.09 | Displacement convexity. | Open | Displacement convexity of actual measure energies is not established; abstract geodesic convexity is a separate hypothesis. |

@@ -232,3 +232,142 @@ info: @ODE.not_isCaratheodoryBoundedOn_id : ∀ {E : Type u_1} [inst : NormedAdd
 -/
 #guard_msgs (whitespace := lax) in
 #check @ODE.not_isCaratheodoryBoundedOn_id
+
+/--
+info: @OptimizationDynamics.Transport.strictConvexOn_couplingEntropy : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α]
+  [inst_1 : Fintype β] (p : α → ℝ) (q : β → ℝ),
+  StrictConvexOn ℝ {π | OptimizationDynamics.Transport.IsCoupling p q π} OptimizationDynamics.Transport.couplingEntropy
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.strictConvexOn_couplingEntropy
+
+/--
+info: @OptimizationDynamics.Transport.exists_unique_entropicCoupling_of_feasible : ∀ {α : Type u_1} {β : Type u_2}
+  [inst : Fintype α] [inst_1 : Fintype β] {p : α → ℝ} {q : β → ℝ},
+  (∃ π, OptimizationDynamics.Transport.IsCoupling p q π) →
+    ∀ (c : α → β → ℝ) {ε : ℝ},
+      0 < ε →
+        ∃! π,
+          OptimizationDynamics.Transport.IsCoupling p q π ∧
+            IsMinOn (OptimizationDynamics.Transport.entropicTransportCost c ε)
+              {ρ | OptimizationDynamics.Transport.IsCoupling p q ρ} π
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.exists_unique_entropicCoupling_of_feasible
+
+/--
+info: @OptimizationDynamics.Transport.exists_unique_entropicCoupling : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α]
+  [inst_1 : Fintype β] {p : α → ℝ} {q : β → ℝ},
+  (∀ (a : α), 0 ≤ p a) →
+    (∀ (b : β), 0 ≤ q b) →
+      ∑ a, p a = ∑ b, q b →
+        ∀ (c : α → β → ℝ) {ε : ℝ},
+          0 < ε →
+            ∃! π,
+              OptimizationDynamics.Transport.IsCoupling p q π ∧
+                IsMinOn (OptimizationDynamics.Transport.entropicTransportCost c ε)
+                  {ρ | OptimizationDynamics.Transport.IsCoupling p q ρ} π
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.exists_unique_entropicCoupling
+
+/--
+info: @OptimizationDynamics.Transport.entropicCoupling_cost_gap_le : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α]
+  [inst_1 : Fintype β] {p : α → ℝ} {q : β → ℝ} (hfeas : ∃ π, OptimizationDynamics.Transport.IsCoupling p q π),
+  ∑ a, p a = 1 →
+    ∀ (c : α → β → ℝ) {ε : ℝ} (hε : 0 < ε),
+      0 ≤
+          OptimizationDynamics.Transport.transportCost c (OptimizationDynamics.Transport.entropicCoupling hfeas c hε) -
+            OptimizationDynamics.Transport.optimalTransportCost p q c ∧
+        OptimizationDynamics.Transport.transportCost c (OptimizationDynamics.Transport.entropicCoupling hfeas c hε) -
+            OptimizationDynamics.Transport.optimalTransportCost p q c ≤
+          ε * Real.log ↑(Fintype.card (α × β))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.entropicCoupling_cost_gap_le
+
+/--
+info: @OptimizationDynamics.Transport.entropicCoupling_cost_tendsto : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α]
+  [inst_1 : Fintype β] {p : α → ℝ} {q : β → ℝ} (hfeas : ∃ π, OptimizationDynamics.Transport.IsCoupling p q π),
+  ∑ a, p a = 1 →
+    ∀ (c : α → β → ℝ) {ε : ℕ → ℝ} (hε : ∀ (n : ℕ), 0 < ε n),
+      Filter.Tendsto ε Filter.atTop (nhds 0) →
+        Filter.Tendsto
+          (fun n ↦
+            OptimizationDynamics.Transport.transportCost c (OptimizationDynamics.Transport.entropicCoupling hfeas c ⋯))
+          Filter.atTop (nhds (OptimizationDynamics.Transport.optimalTransportCost p q c))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.entropicCoupling_cost_tendsto
+
+/--
+info: @OptimizationDynamics.Transport.entropicTransportCost_sub_eq_relativeEntropy : ∀ {α : Type u_1} {β : Type u_2}
+  [inst : Fintype α] [inst_1 : Fintype β] {p : α → ℝ} {q : β → ℝ} {π ρ : α → β → ℝ},
+  OptimizationDynamics.Transport.IsCoupling p q π →
+    OptimizationDynamics.Transport.IsCoupling p q ρ →
+      ∀ {c : α → β → ℝ} {ε : ℝ} {u : α → ℝ} {v : β → ℝ},
+        (∀ (a : α) (b : β), c a b + ε * Real.log (π a b) = u a + v b) →
+          OptimizationDynamics.Transport.entropicTransportCost c ε ρ -
+              OptimizationDynamics.Transport.entropicTransportCost c ε π =
+            ε * OptimizationDynamics.relativeEntropy (Function.uncurry ρ) (Function.uncurry π)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.entropicTransportCost_sub_eq_relativeEntropy
+
+/--
+info: @OptimizationDynamics.Transport.isMinOn_entropicTransportCost_of_potentials : ∀ {α : Type u_1} {β : Type u_2}
+  [inst : Fintype α] [inst_1 : Fintype β] {p : α → ℝ} {q : β → ℝ} {π : α → β → ℝ},
+  OptimizationDynamics.Transport.IsCoupling p q π →
+    (∀ (a : α) (b : β), 0 < π a b) →
+      ∀ {c : α → β → ℝ} {ε : ℝ},
+        0 ≤ ε →
+          ∀ {u : α → ℝ} {v : β → ℝ},
+            (∀ (a : α) (b : β), c a b + ε * Real.log (π a b) = u a + v b) →
+              IsMinOn (OptimizationDynamics.Transport.entropicTransportCost c ε)
+                {ρ | OptimizationDynamics.Transport.IsCoupling p q ρ} π
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.isMinOn_entropicTransportCost_of_potentials
+
+/--
+info: @OptimizationDynamics.Transport.entropicCoupling_isCoupling : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α]
+  [inst_1 : Fintype β] {p : α → ℝ} {q : β → ℝ} (hfeas : ∃ π, OptimizationDynamics.Transport.IsCoupling p q π)
+  (c : α → β → ℝ) {ε : ℝ} (hε : 0 < ε),
+  OptimizationDynamics.Transport.IsCoupling p q (OptimizationDynamics.Transport.entropicCoupling hfeas c hε)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.entropicCoupling_isCoupling
+
+/--
+info: @OptimizationDynamics.Transport.entropicCoupling_isMinOn : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α]
+  [inst_1 : Fintype β] {p : α → ℝ} {q : β → ℝ} (hfeas : ∃ π, OptimizationDynamics.Transport.IsCoupling p q π)
+  (c : α → β → ℝ) {ε : ℝ} (hε : 0 < ε),
+  IsMinOn (OptimizationDynamics.Transport.entropicTransportCost c ε)
+    {π | OptimizationDynamics.Transport.IsCoupling p q π} (OptimizationDynamics.Transport.entropicCoupling hfeas c hε)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.entropicCoupling_isMinOn
+
+/--
+info: @OptimizationDynamics.Transport.IsCoupling.couplingEntropy_bounds : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α]
+  [inst_1 : Fintype β] {p : α → ℝ} {q : β → ℝ} {π : α → β → ℝ},
+  OptimizationDynamics.Transport.IsCoupling p q π →
+    ∑ a, p a = 1 →
+      -Real.log ↑(Fintype.card (α × β)) ≤ OptimizationDynamics.Transport.couplingEntropy π ∧
+        OptimizationDynamics.Transport.couplingEntropy π ≤ 0
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.IsCoupling.couplingEntropy_bounds
+
+/--
+info: @OptimizationDynamics.Transport.entropicCoupling_eq_of_potentials : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α]
+  [inst_1 : Fintype β] {p : α → ℝ} {q : β → ℝ} (hfeas : ∃ π, OptimizationDynamics.Transport.IsCoupling p q π)
+  {π : α → β → ℝ},
+  OptimizationDynamics.Transport.IsCoupling p q π →
+    (∀ (a : α) (b : β), 0 < π a b) →
+      ∀ {c : α → β → ℝ} {ε : ℝ} (hε : 0 < ε) {u : α → ℝ} {v : β → ℝ},
+        (∀ (a : α) (b : β), c a b + ε * Real.log (π a b) = u a + v b) →
+          OptimizationDynamics.Transport.entropicCoupling hfeas c hε = π
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.entropicCoupling_eq_of_potentials

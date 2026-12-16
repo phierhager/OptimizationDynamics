@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 626 literature results, 2 original results, 273 folklore facts.
+Summary: 626 literature results, 2 original results, 280 folklore facts.
 
 ## Results from the literature
 
@@ -828,15 +828,22 @@ Summary: 626 literature results, 2 original results, 273 folklore facts.
 | `OptimizationDynamics.SubjectiveBayesianGame.isNashEquilibrium_exAnteGame_iff` | **Ex-ante equilibrium is interim best response on the support.** For nonnegative weights, a profile is a Nash equilibrium of the ex-ante game if and only if every type of positive weight plays a best response against the other players' strategies. |
 | `OptimizationDynamics.SubjectiveBayesianGame.upperHemicontinuous_bayesNashCorrespondence` | **Upper hemicontinuity of Bayes–Nash equilibria, finitely many signals.** Consider a family `G x` of Bayesian games with subjective beliefs, finitely many players and signals and compact action spaces, whose losses are continuous in the parameter and the action profile and whose belief weights are continuous in the parameter. Then the Bayes–Nash equilibrium correspondence is upper hemicontinuous (strategies carry the topology of pointwise convergence). |
 | `OptimizationDynamics.Transport.IsCoupling.gluedCoupling` | The endpoint marginal is an actual coupling of the endpoint weights. |
+| `OptimizationDynamics.Transport.entropicCoupling_cost_gap_le` | The constructed entropic plan has linear-cost excess between zero and `ε * log(card (α × β))` on probability-mass problems. Both optima are constructed. |
+| `OptimizationDynamics.Transport.entropicCoupling_cost_tendsto` | For any positive regularization sequence tending to zero, the actual entropic plans have linear costs tending to the attained unregularized value. This parameter limit is distinct from convergence of a scaling algorithm. |
+| `OptimizationDynamics.Transport.entropicTransportCost_sub_eq_relativeEntropy` | Additive log potentials give the exact objective gap as the existing real relative-entropy expression times `ε`. Its interpretation as KL and use of Gibbs inequality require a strictly positive reference plan. |
 | `OptimizationDynamics.Transport.exists_gluingPlan` | Two finite couplings with a common marginal have a constructed nonnegative joint array with both prescribed pair marginals. No positive-support assumption or pre-existing joint law is needed. |
 | `OptimizationDynamics.Transport.exists_isCoupling_iff` | Finite nonnegative marginals have a coupling exactly when their total masses agree. The proof constructs a normalized product, with explicit zero-mass handling. |
 | `OptimizationDynamics.Transport.exists_optimalCoupling` | Nonnegative finite marginals of equal mass have an actual optimal coupling for every finite real cost matrix, including zero total mass. |
 | `OptimizationDynamics.Transport.exists_optimalCoupling_of_feasible` | Every feasible finite transport problem attains its real optimal value. Costs may have either sign; no minimizing plan is supplied. |
+| `OptimizationDynamics.Transport.exists_unique_entropicCoupling` | Nonnegative finite marginals of equal mass construct a unique entropic minimizer for `ε > 0`, including zero mass, zero rows/columns and empty index types. |
+| `OptimizationDynamics.Transport.exists_unique_entropicCoupling_of_feasible` | Every feasible finite transport problem has a unique entropic minimizer for `ε > 0`. Compactness constructs a minimum; no optimizer is supplied. |
 | `OptimizationDynamics.Transport.isCompact_setOf_isCoupling` | The finite coupling polytope is compact, including when it is empty. |
 | `OptimizationDynamics.Transport.isLeast_quadraticCost` | **The sorted matching is optimal** (finite, equal-weight quadratic Kantorovich problem). If `x` and `y` monovary, the minimum of `N⁻¹ ∑ᵢ ∑ⱼ Pᵢⱼ (x i - y j)²` over doubly stochastic `P` is attained at the identity and equals `N⁻¹ ∑ᵢ (x i - y i)²`, where `N` is the number of points. |
+| `OptimizationDynamics.Transport.isMinOn_entropicTransportCost_of_potentials` | A strictly positive feasible plan with additive log potentials minimizes the entropic objective for nonnegative regularization, by the existing Gibbs inequality. |
 | `OptimizationDynamics.Transport.lipschitzExpectationBound_of_coupling` | **Lipschitz expectation bound.** If `π` couples `p` and `q` on `α` and `\|f a - f b\| ≤ L c a b` for all `a, b`, then `\|∑ a, p a * f a - ∑ a, q a * f a\| ≤ L * transportCost c π`. |
 | `OptimizationDynamics.Transport.optimalTransportCost_perturbation` | Uniform ground-cost perturbations change the actual optimal transport value by at most total mass times the perturbation, including zero total mass. |
 | `OptimizationDynamics.Transport.optimalTransportCost_triangle` | Finite optimal transport values satisfy a triangle inequality for compatible ground costs. Both leg problems are genuinely feasible, so no empty-infimum junk value or assumed optimizer enters the proof. |
+| `OptimizationDynamics.Transport.strictConvexOn_couplingEntropy` | Negative entropy is strictly convex on every finite coupling polytope, including its boundary. Distinct plans differ at a scalar strictly convex coordinate. |
 | `OptimizationDynamics.Transport.transportCost_gluedCoupling_le` | Ground-cost triangle inequalities give a cost bound for the actual glued coupling. Costs may have either sign. |
 | `OptimizationDynamics.VI.IsVISolution.eq_of_isStronglyMonotoneOn` | **Uniqueness of solutions for strongly monotone operators.** If `F` is `μ`-strongly monotone on `s` with `μ > 0`, the variational inequality has at most one solution. |
 | `OptimizationDynamics.VI.IsVISolution.norm_sub_le_dualResidual` | A feasible trial point's dual residual controls its distance to a strongly monotone VI solution, with constant the reciprocal of the positive monotonicity modulus. |

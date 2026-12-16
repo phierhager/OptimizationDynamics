@@ -66,8 +66,10 @@ All nine headline results are standard finite transport, compactness and gluing
 facts, tagged `@[folklore]`, with reviewed names and pinned statements. Existing
 sorted matching and real-line quantile results remain unchanged.
 
-General measure coupling gluing, Polish-space optimal-plan existence, Wasserstein
-triangle/separation/completeness, strong transport duality, entropic minimizer
-and Sinkhorn convergence, Brenier maps and the measure-valued optimization/PDE
-objectives remain in the [P2 dependency plan](P2_FORMALIZATION.md). The coverage
-ledger records these finite restrictions as Partial.
+[Finite entropic transport](ENTROPIC_TRANSPORT.md) now constructs unique
+regularized minima, quantitative probability-mass bias and log-potential
+optimality. General measure coupling gluing, Polish-space optimal-plan existence,
+Wasserstein triangle/separation/completeness, strong transport duality, general
+entropic transport, Sinkhorn convergence, Brenier maps and measure-valued
+optimization/PDE objectives remain in the [P2 dependency plan](P2_FORMALIZATION.md).
+The coverage ledger records these finite restrictions as Partial.

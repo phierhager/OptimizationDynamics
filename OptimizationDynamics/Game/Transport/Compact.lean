@@ -138,6 +138,11 @@ theorem continuous_transportCost (c : α → β → ℝ) : Continuous (transport
   unfold transportCost
   fun_prop
 
+/-- Finite transport cost is linear along affine combinations of plans. -/
+theorem transportCost_smul_add (c π ρ : α → β → ℝ) (a b : ℝ) :
+    transportCost c (a • π + b • ρ) = a * transportCost c π + b * transportCost c ρ := by
+  simp [transportCost, add_mul, Finset.sum_add_distrib, Finset.mul_sum, mul_assoc]
+
 /-- Compactness bounds the coupling costs below, even for infeasible marginals. -/
 theorem bddBelow_transportCost (p : α → ℝ) (q : β → ℝ) (c : α → β → ℝ) :
     BddBelow (transportCost c '' {π | IsCoupling p q π}) :=
@@ -166,6 +171,16 @@ theorem exists_optimalCoupling (hp : ∀ a, 0 ≤ p a) (hq : ∀ b, 0 ≤ q b)
     (hm : (∑ a, p a) = ∑ b, q b) (c : α → β → ℝ) :
     ∃ π, IsCoupling p q π ∧ transportCost c π = optimalTransportCost p q c :=
   exists_optimalCoupling_of_feasible (exists_isCoupling_iff.mpr ⟨hp, hq, hm⟩) c
+
+/-- The cost of additive row/column potentials depends only on the marginals. -/
+theorem IsCoupling.transportCost_add_potentials {π : α → β → ℝ} (hπ : IsCoupling p q π)
+    (u : α → ℝ) (v : β → ℝ) :
+    transportCost (fun a b ↦ u a + v b) π = (∑ a, p a * u a) + ∑ b, q b * v b := by
+  unfold transportCost
+  simp only [mul_add, sum_add_distrib, ← sum_mul, hπ.2.1]
+  congr 1
+  rw [sum_comm]
+  simp only [← sum_mul, hπ.2.2]
 
 /-- Constant ground cost is multiplied by the actual transported mass. -/
 theorem IsCoupling.transportCost_const (hπ : IsCoupling p q π) (k : ℝ) :

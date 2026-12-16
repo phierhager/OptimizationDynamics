@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 685 literature results, 2 tagged-original candidates, 522 folklore facts.
+Summary: 685 literature results, 2 tagged-original candidates, 543 folklore facts.
 
 ## Results from the literature
 
@@ -905,6 +905,27 @@ Novelty and theorem authorship require separate review in the [result registry](
 | `OptimizationDynamics.McKeanVlasovUpdate.step_lipschitz` | Original state and law sensitivities add to the Lipschitz constant of the actual nonlinear probability update. The joint coupling is constructed from one common original noise sample and an attained original initial coupling. |
 | `OptimizationDynamics.McKeanVlasovUpdate.trajectoryMeasure_marginal` | Every sampled coordinate of the constructed infinite path has exactly the current nonlinear population law used in the original update. No path law, output moment, marginal recurrence or population consistency is assumed. |
 | `OptimizationDynamics.McKeanVlasovUpdate.trajectory_stationary_convergence` | The actual self-consistent sampled marginals converge at the original combined geometric W1 rate and natively weakly to the constructed nonlinear stationary law. Its existence and finite moment are conclusions of the raw data. |
+| `OptimizationDynamics.MeanFieldPopulation.approx_nash` | Every original native kernel-VI solution gives an actual finite-player mixed approximate Nash equilibrium with error at most four kernel norms divided by the number of players. |
+| `OptimizationDynamics.MeanFieldPopulation.continuous_empirical` | The actual empirical native probability varies continuously with the original finite profile, in the native weak topology. |
+| `OptimizationDynamics.MeanFieldPopulation.continuous_pureCost` | Original continuous state and interaction costs derive continuity of the actual finite profile cost. |
+| `OptimizationDynamics.MeanFieldPopulation.empirical_deviation_bound` | Native Chebyshev gives an explicit deviation probability for the actual empirical integral of every original continuous observable. |
+| `OptimizationDynamics.MeanFieldPopulation.empirical_deviation_tendsto_zero` | For the actual native homogeneous product laws of increasing finite populations, every original continuous empirical observable converges in probability to its population integral. |
+| `OptimizationDynamics.MeanFieldPopulation.empirical_mean_sq_error` | The actual native empirical observable has mean squared error exactly the original population variance divided by the number of players. |
+| `OptimizationDynamics.MeanFieldPopulation.empirical_mean_sq_error_le` | The actual empirical observable has mean squared error at most the squared uniform norm of the original observation divided by the number of players. |
+| `OptimizationDynamics.MeanFieldPopulation.empirical_variance` | The actual empirical observable has native variance equal to the original population variance divided by the number of players. |
+| `OptimizationDynamics.MeanFieldPopulation.exists_approx_nash` | Original compact continuous cost data construct a native mean-field solution and an actual approximate Nash profile for any given nonempty finite set of players. |
+| `OptimizationDynamics.MeanFieldPopulation.exists_approx_nash_family` | Original compact continuous cost data construct one native mean-field law whose actual mixed profiles are approximate Nash for every positive finite population size. |
+| `OptimizationDynamics.MeanFieldPopulation.integral_coordinate` | Native integration of a coordinate cost recovers its original marginal integral. |
+| `OptimizationDynamics.MeanFieldPopulation.integral_empirical` | The actual native empirical integral is the finite average of the original observations. |
+| `OptimizationDynamics.MeanFieldPopulation.integral_empirical_mean` | The actual empirical observable has exactly the original population expectation under the native homogeneous product law. |
+| `OptimizationDynamics.MeanFieldPopulation.integral_pair` | Native integration of distinct coordinate interactions equals the original iterated mixed strategy integral. |
+| `OptimizationDynamics.MeanFieldPopulation.loss_deviate` | The original native mixed loss under any unilateral native mixed deviation is the frozen mean-field cost plus its exact self-interaction correction divided by the number of players. |
+| `OptimizationDynamics.MeanFieldPopulation.map_coordinate` | Each native product-law coordinate has exactly its original mixed strategy as marginal. |
+| `OptimizationDynamics.MeanFieldPopulation.map_pair` | Distinct original coordinates have the native product of their original mixed strategies as joint law. |
+| `OptimizationDynamics.MeanFieldPopulation.nash_error_tendsto_zero` | The proved native finite-player Nash error tends to zero as the number of players grows. |
+| `OptimizationDynamics.MeanFieldPopulation.profileLaw_isProbabilityMeasure` | The native independent product of original probability strategies has total mass one. |
+| `OptimizationDynamics.MeanFieldPopulation.pureCost_eq` | The original empirical-measure pure cost equals the actual finite pairwise average, including the diagonal term. |
+| `OptimizationDynamics.MeanFieldPopulation.selfInteractionCorrection_bound` | The absolute original self-interaction correction is at most twice the uniform norm of the original kernel, for all native population and deviation laws. |
 | `OptimizationDynamics.MeasureVI.continuous_energy` | Native weak continuity of the original moment energy on compact states. |
 | `OptimizationDynamics.MeasureVI.continuous_kernelField` | Original continuous kernel and potential data derive continuity from native weak probabilities into the uniform topology of continuous state costs. No field-continuity certificate is supplied. |
 | `OptimizationDynamics.MeasureVI.energy_gap` | The exact native energy gap is the original first-variation pairing plus half the squared feature-moment difference. Every competing native probability is retained. |

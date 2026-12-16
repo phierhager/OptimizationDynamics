@@ -5,7 +5,7 @@ This work covers the 64 objectives in sections 20, 23, and 24 of
 its entire transport and measure-optimization scope is included here. An assessed
 missing theorem is **Open**. **Partial** records an actual restricted theorem or
 an explicitly conditional interface; neither means that the full objective is done.
-The audited P2 snapshot has 3 Checked, 42 Partial and 19 Open entries. The Checked
+The audited P2 snapshot has 3 Checked, 44 Partial and 17 Open entries. The Checked
 gluing, optimal-plan and native measure-VI entries have their finite standard-Borel,
 probability/Polish cost and compact metric continuous-field scopes recorded in their evidence.
 
@@ -897,6 +897,50 @@ constraints, further feasible measure constraints, weaker field regularity and
 quantitative algorithms remain separate scope. No mathematical originality
 claim is made.
 
+## Milestone 33: original native finite populations and approximate Nash
+
+[Native finite-population approximation](FINITE_POPULATION_APPROXIMATION.md)
+constructs actual empirical probabilities and independent mixed product laws for
+original continuous state costs and pairwise empirical interactions on nonempty
+compact metric Borel states, including infinite state spaces. The actual
+self-inclusive empirical map is weakly continuous. Native marginal and distinct
+coordinate-pair integration derive the original mixed-game unilateral-deviation
+loss, including its exact diagonal correction. The game retains every native
+mixed strategy and uses the existing `Game` equilibrium definitions.
+
+The original continuous-kernel VI constructs a single native population law,
+independent of the number of players. Its actual homogeneous mixed profiles
+satisfy the original finite-player Nash inequalities with error `4‖k‖/N`, tending
+to zero. No finite-player equilibrium, payoff gap, symmetry, monotonicity,
+potential or Lipschitz hypothesis is supplied. Deviations are independent mixed
+actions chosen before observing opponents' actions.
+
+For every original continuous observable, actual empirical integration has the
+original population expectation, native variance and mean squared error exactly
+`Varμ(f)/N`, and squared error at most `‖f‖²/N`. Native Chebyshev gives actual
+finite-population deviation bounds and convergence of the event probabilities
+to zero as population size increases. The finite sample spaces can vary; no
+fixed-space almost-sure convergence is asserted.
+
+An original weighted two-state diagonal kernel has a native mean-field law with
+masses `1/3` and `2/3` and constant frozen cost `2/3`. Native atomic calculations
+give original homogeneous and pure-deviation costs, with a strictly profitable
+gap `1/(3N)`: `1/6` for two players and `1/9` for three. This refutes an exact-Nash
+overclaim and checks the diagonal correction. The original state indicator has
+nonzero native variance `2/9` and exact empirical error `2/(9N)`. Zero interaction
+gives an actual exact Nash equilibrium.
+
+Twenty-one public folklore proofs, four indexed headlines and five definitions
+have 26 contracts appended after all 1,355 earlier pins. Permanent IDs, proof
+revisions, previous mathematical sources and publication metadata are retained.
+Entries 20.18 and 20.19 advance Open→Partial, making P2
+3 Checked, 44 Partial, 17 Open. The scope is static one-period pairwise empirical
+games and continuous-observable approximation. Dynamic/controlled or nonlinear
+population games, interacting-particle evolution, common noise, stronger metric
+concentration and SDE/PDE limits remain. No propagation-of-chaos or interacting
+particle credit is assigned. These are classical formalizations without a
+mathematical originality claim.
+
 ## Incorporated upstream foundation
 
 This branch incorporates upstream `5a39225424281a8e1bbfc128fa26a03b661b1469`,
@@ -1327,7 +1371,7 @@ Lindeberg or triangular-array results are separate scope.
 | General measure optimization and JKO | 23.09–23.16 | The original JKO objective is identified with the constructed W2 metric in milestone 8; weak potential-energy semicontinuity and fixed-marginal compactness are proved in milestone 9, convex potential displacement inequalities in milestone 10, and finite-potential domain closure and original-step discrete EVIs on actual anchored W2 in milestone 11, constructed unique original-potential JKO minimizers in milestone 12, actual extended-potential minimizers without growth or input-energy bounds in milestone 13, compact-state minimizers for arbitrary weakly lower-semicontinuous nonnegative extended functionals in milestone 14, and noncompact-state minimizers from weakly compact finite energy sublevels in milestone 15. Establish actual entropy/interaction hypotheses, signed and broader penalty-based coercivity cases, then apply the proved W2 completeness to broader Wasserstein minimizers and continuum limits with discharged energy and slope hypotheses. |
 | Wasserstein robust optimization | 23.23 | Milestone 29 constructs an actual native worst-case law, attaining dual pair and W1 complementary slackness on finite metric spaces, including zero radius and zero source weights. Extend to continuous/noncompact state spaces, unbounded-payoff integrability, other Wasserstein orders and statistical or numerical guarantees. |
 | Measure-valued variational inequalities | 23.11 | Milestone 32 constructs native solutions for arbitrary weak-to-uniform continuous fields on compact metric Borel states, with derived original continuous-kernel fields, pointwise/ae/attained-state optimality and strict measure-monotonicity full-law uniqueness. Milestone 31 retains exact potential-energy gaps. Extend to noncompact coercive/moment settings, further feasible measure constraints, weaker field regularity and quantitative algorithms. |
-| Mean-field approximation and learning | 20.15–20.19, 23.21 | Milestone 16 constructs weighted discounted fictitious play, actual potential rates and full-history representative-agent gaps under explicit convex smooth-potential hypotheses. Extend to equal-weight, nonpotential and stochastic learning. Build actual finite-agent and particle laws, concentration/interaction and propagation estimates, then finite-population unilateral-deviation bounds. Representative-agent gaps do not establish propagation of chaos or finite-player approximate Nash guarantees. |
+| Mean-field approximation and learning | 20.15–20.19, 23.21 | Milestone 16 constructs weighted discounted fictitious play, actual potential rates and full-history representative-agent gaps under explicit convex smooth-potential hypotheses. Extend to equal-weight, nonpotential and stochastic learning. Milestone 33 constructs actual static empirical/product laws, continuous-observable mean squared errors and native probability convergence, and original pairwise finite-player mixed approximate Nash bounds with the exact self-interaction correction. Extend to dynamic/controlled and nonlinear population games, interacting particles and propagation estimates; static independent actions do not establish propagation of chaos. |
 | Measure differentiation and MFG PDEs | 20.02, 20.04, 20.11, 20.20–20.23 | Milestone 23 constructs actual discrete globally Lipschitz law-dependent dynamics and self-consistent infinite paths, with nonlinear stationary existence and convergence under strict combined sensitivity. Milestone 27 constructs actual real P2 law lifts, coherent mean/second-moment/variance Lions derivatives, native sum/chain rules and actual push-forward directional derivatives with W2 displacement bounds. Extend the scalar calculus to vector/Hilbert states, higher and intrinsic derivatives, then continuous-time SDE/PDE dynamics, weak forward equations, HJB verification and master/common-noise systems. Reuse validated P0/P1 ODE, stochastic-calculus and control progress. |
 | Elliptic realizations and discretized controls | 24.01–24.03, 24.06–24.09, 24.11–24.13, 24.16–24.18 | Milestones 24 and 28 construct native H² states, optimal controls and finite-player Nash equilibria for the concrete whole-space operator `I-(2π)⁻²Δ`, with H² tracking. Extend to bounded-domain H¹ spaces, traces, boundary controls, physical L² tracking and concrete PDE adjoints. Milestone 17 proves optimization with trial-space-independent rate and prefactor for the original abstract coercive weak data; discharge concrete finite-element approximation, coordinate-norm and inexact-solve hypotheses. |
 | Evolution, constrained and geometric PDE control | 24.04–24.05, 24.10, 24.14–24.15 | Prove parabolic/hyperbolic state well-posedness and adjoints, multiplier existence for state constraints, and differentiability/existence for shape and topology designs. |

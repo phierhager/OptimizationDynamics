@@ -416,6 +416,7 @@ public import OptimizationDynamics.Game.MeanField.FiniteControl
 public import OptimizationDynamics.Game.MeanField.FiniteExistence
 public import OptimizationDynamics.Game.MeanField.FiniteHistory
 public import OptimizationDynamics.Game.MeanField.FiniteOccupancy
+public import OptimizationDynamics.Game.MeanField.FinitePopulation
 public import OptimizationDynamics.Game.MeanField.FinitePotential
 public import OptimizationDynamics.Game.MeanField.LawDependent
 public import OptimizationDynamics.Game.MeanField.Lions

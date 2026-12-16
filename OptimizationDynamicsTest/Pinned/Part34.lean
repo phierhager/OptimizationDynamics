@@ -419,3 +419,48 @@ info: @OptimizationDynamics.MeasureVI.exists_kernel_solution : ∀ {X : Type u_1
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.MeasureVI.exists_kernel_solution
+
+/--
+info: @OptimizationDynamics.MeanFieldPopulation.profileLaw : {I : Type u_1} →
+  {X : Type u_2} →
+    [Fintype I] → [inst : MeasurableSpace X] → (I → MeasureTheory.ProbabilityMeasure X) → MeasureTheory.Measure (I → X)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeanFieldPopulation.profileLaw
+
+/--
+info: @OptimizationDynamics.MeanFieldPopulation.empirical : {I : Type u_1} →
+  {X : Type u_2} →
+    [Fintype I] → [Nonempty I] → [inst : MeasurableSpace X] → (I → X) → MeasureTheory.ProbabilityMeasure X
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeanFieldPopulation.empirical
+
+/--
+info: @OptimizationDynamics.MeanFieldPopulation.pureCost : {I : Type u_1} →
+  {X : Type u_2} →
+    [Fintype I] → [Nonempty I] → [inst : MetricSpace X] → [MeasurableSpace X] → C(X, ℝ) → C(X × X, ℝ) → I → (I → X) → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeanFieldPopulation.pureCost
+
+/--
+info: @OptimizationDynamics.MeanFieldPopulation.mixedGame : {I : Type u_1} →
+  {X : Type u_2} →
+    [Fintype I] →
+      [Nonempty I] →
+        [inst : MetricSpace X] →
+          [inst_1 : MeasurableSpace X] →
+            C(X, ℝ) → C(X × X, ℝ) → OptimizationDynamics.Game I fun x ↦ MeasureTheory.ProbabilityMeasure X
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeanFieldPopulation.mixedGame
+
+/--
+info: @OptimizationDynamics.MeanFieldPopulation.selfInteractionCorrection : {X : Type u_1} →
+  [inst : MetricSpace X] →
+    [inst_1 : MeasurableSpace X] →
+      C(X × X, ℝ) → MeasureTheory.ProbabilityMeasure X → MeasureTheory.ProbabilityMeasure X → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeanFieldPopulation.selfInteractionCorrection

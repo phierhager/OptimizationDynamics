@@ -2,6 +2,12 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+# Native empirical mean-field approximation and original finite-player Nash errors
+"OptimizationDynamics.MeanFieldPopulation.empirical_mean_sq_error" = "Exact original native empirical observable mean squared error"
+"OptimizationDynamics.MeanFieldPopulation.empirical_deviation_tendsto_zero" = "Actual native finite-population observable deviation probabilities vanish"
+"OptimizationDynamics.MeanFieldPopulation.approx_nash" = "Original self-inclusive native finite-player approximate Nash guarantee"
+"OptimizationDynamics.MeanFieldPopulation.exists_approx_nash_family" = "Constructed native mean-field law and original approximate Nash family"
+
 # General native compact probability continuous-field variational inequalities
 "OptimizationDynamics.MeasureVI.exists_field_solution" = "Constructed general native compact probability variational inequality"
 "OptimizationDynamics.MeasureVI.existsUnique_field_solution" = "Unique native probability VI under strict measure monotonicity"

@@ -41,3 +41,244 @@ info: @ProbabilityTheory.WassersteinTwoProbability.instCompleteSpace : ∀ {X : 
 -/
 #guard_msgs (whitespace := lax) in
 #check @ProbabilityTheory.WassersteinTwoProbability.instCompleteSpace
+
+/--
+info: @OptimizationDynamics.McKeanVlasovUpdate.mk : {X : Type u_1} →
+  [inst : MetricSpace X] →
+    [inst_1 : CompleteSpace X] →
+      [inst_2 : MeasurableSpace X] →
+        [inst_3 : BorelSpace X] →
+          [inst_4 : SecondCountableTopology X] →
+            {o : X} →
+              {N : Type u_2} →
+                [inst_5 : MeasurableSpace N] →
+                  (noise : MeasureTheory.ProbabilityMeasure N) →
+                    (update : ProbabilityTheory.WassersteinOneProbability o → X × N → X) →
+                      (∀ (μ : ProbabilityTheory.WassersteinOneProbability o), Measurable (update μ)) →
+                        (stateLip lawLip : NNReal) →
+                          (∀ (μ ν : ProbabilityTheory.WassersteinOneProbability o) (ξ : N) (x y : X),
+                              edist (update μ (x, ξ)) (update ν (y, ξ)) ≤ ↑stateLip * edist x y + ↑lawLip * edist μ ν) →
+                            ∫⁻ (ξ : N),
+                                  edist (update (ProbabilityTheory.WassersteinOneProbability.dirac o o) (o, ξ))
+                                    o ∂↑noise <
+                                ⊤ →
+                              OptimizationDynamics.McKeanVlasovUpdate o N
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.McKeanVlasovUpdate.mk
+
+/--
+info: @OptimizationDynamics.McKeanVlasovUpdate.transition : {X : Type u_1} →
+  {N : Type u_2} →
+    [inst : MetricSpace X] →
+      [inst_1 : CompleteSpace X] →
+        [inst_2 : MeasurableSpace X] →
+          [inst_3 : BorelSpace X] →
+            [inst_4 : SecondCountableTopology X] →
+              [inst_5 : MeasurableSpace N] →
+                {o : X} →
+                  OptimizationDynamics.McKeanVlasovUpdate o N →
+                    ProbabilityTheory.WassersteinOneProbability o → ProbabilityTheory.Kernel X X
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.McKeanVlasovUpdate.transition
+
+/--
+info: @OptimizationDynamics.McKeanVlasovUpdate.lawUpdate : {X : Type u_1} →
+  {N : Type u_2} →
+    [inst : MetricSpace X] →
+      [inst_1 : CompleteSpace X] →
+        [inst_2 : MeasurableSpace X] →
+          [inst_3 : BorelSpace X] →
+            [inst_4 : SecondCountableTopology X] →
+              [inst_5 : MeasurableSpace N] →
+                {o : X} →
+                  OptimizationDynamics.McKeanVlasovUpdate o N →
+                    ProbabilityTheory.WassersteinOneProbability o → MeasureTheory.ProbabilityMeasure X
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.McKeanVlasovUpdate.lawUpdate
+
+/--
+info: @OptimizationDynamics.McKeanVlasovUpdate.moment_lawUpdate_le : ∀ {X : Type u_1} {N : Type u_2} [inst : MetricSpace X]
+  [inst_1 : CompleteSpace X] [inst_2 : MeasurableSpace X] [inst_3 : BorelSpace X] [inst_4 : SecondCountableTopology X]
+  [inst_5 : MeasurableSpace N] {o : X} (R : OptimizationDynamics.McKeanVlasovUpdate o N)
+  (μ : ProbabilityTheory.WassersteinOneProbability o),
+  ∫⁻ (y : X), edist y o ∂↑(R.lawUpdate μ) ≤
+    ↑R.stateLip * ∫⁻ (x : X), edist x o ∂↑μ.toProbabilityMeasure +
+      (↑R.lawLip * edist μ (ProbabilityTheory.WassersteinOneProbability.dirac o o) +
+        ∫⁻ (ξ : N), edist (R.update (ProbabilityTheory.WassersteinOneProbability.dirac o o) (o, ξ)) o ∂↑R.noise)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.McKeanVlasovUpdate.moment_lawUpdate_le
+
+/--
+info: @OptimizationDynamics.McKeanVlasovUpdate.step : {X : Type u_1} →
+  {N : Type u_2} →
+    [inst : MetricSpace X] →
+      [inst_1 : CompleteSpace X] →
+        [inst_2 : MeasurableSpace X] →
+          [inst_3 : BorelSpace X] →
+            [inst_4 : SecondCountableTopology X] →
+              [inst_5 : MeasurableSpace N] →
+                {o : X} →
+                  OptimizationDynamics.McKeanVlasovUpdate o N →
+                    ProbabilityTheory.WassersteinOneProbability o → ProbabilityTheory.WassersteinOneProbability o
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.McKeanVlasovUpdate.step
+
+/--
+info: @OptimizationDynamics.McKeanVlasovUpdate.step_toProbabilityMeasure : ∀ {X : Type u_1} {N : Type u_2}
+  [inst : MetricSpace X] [inst_1 : CompleteSpace X] [inst_2 : MeasurableSpace X] [inst_3 : BorelSpace X]
+  [inst_4 : SecondCountableTopology X] [inst_5 : MeasurableSpace N] {o : X}
+  (R : OptimizationDynamics.McKeanVlasovUpdate o N) (μ : ProbabilityTheory.WassersteinOneProbability o),
+  (R.step μ).toProbabilityMeasure = R.lawUpdate μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.McKeanVlasovUpdate.step_toProbabilityMeasure
+
+/--
+info: @OptimizationDynamics.McKeanVlasovUpdate.step_lipschitz : ∀ {X : Type u_1} {N : Type u_2} [inst : MetricSpace X]
+  [inst_1 : CompleteSpace X] [inst_2 : MeasurableSpace X] [inst_3 : BorelSpace X] [inst_4 : SecondCountableTopology X]
+  [inst_5 : MeasurableSpace N] {o : X} (R : OptimizationDynamics.McKeanVlasovUpdate o N),
+  LipschitzWith (R.stateLip + R.lawLip) R.step
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.McKeanVlasovUpdate.step_lipschitz
+
+/--
+info: @OptimizationDynamics.McKeanVlasovUpdate.historyKernel : {X : Type u_1} →
+  {N : Type u_2} →
+    [inst : MetricSpace X] →
+      [inst_1 : CompleteSpace X] →
+        [inst_2 : MeasurableSpace X] →
+          [inst_3 : BorelSpace X] →
+            [inst_4 : SecondCountableTopology X] →
+              [inst_5 : MeasurableSpace N] →
+                {o : X} →
+                  OptimizationDynamics.McKeanVlasovUpdate o N →
+                    ProbabilityTheory.WassersteinOneProbability o →
+                      (n : ℕ) → ProbabilityTheory.Kernel (↥(Finset.Iic n) → X) X
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.McKeanVlasovUpdate.historyKernel
+
+/--
+info: @OptimizationDynamics.McKeanVlasovUpdate.trajectoryMeasure : {X : Type u_1} →
+  {N : Type u_2} →
+    [inst : MetricSpace X] →
+      [inst_1 : CompleteSpace X] →
+        [inst_2 : MeasurableSpace X] →
+          [inst_3 : BorelSpace X] →
+            [inst_4 : SecondCountableTopology X] →
+              [inst_5 : MeasurableSpace N] →
+                {o : X} →
+                  OptimizationDynamics.McKeanVlasovUpdate o N →
+                    ProbabilityTheory.WassersteinOneProbability o → MeasureTheory.Measure (ℕ → X)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.McKeanVlasovUpdate.trajectoryMeasure
+
+/--
+info: @OptimizationDynamics.McKeanVlasovUpdate.trajectoryMeasure_prefix_succ : ∀ {X : Type u_1} {N : Type u_2}
+  [inst : MetricSpace X] [inst_1 : CompleteSpace X] [inst_2 : MeasurableSpace X] [inst_3 : BorelSpace X]
+  [inst_4 : SecondCountableTopology X] [inst_5 : MeasurableSpace N] {o : X}
+  (R : OptimizationDynamics.McKeanVlasovUpdate o N) (μ : ProbabilityTheory.WassersteinOneProbability o) (n : ℕ),
+  (MeasureTheory.Measure.map (Preorder.frestrictLe n) (R.trajectoryMeasure μ)).compProd (R.historyKernel μ n) =
+    MeasureTheory.Measure.map (fun ω ↦ (Preorder.frestrictLe n ω, ω (n + 1))) (R.trajectoryMeasure μ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.McKeanVlasovUpdate.trajectoryMeasure_prefix_succ
+
+/--
+info: @OptimizationDynamics.McKeanVlasovUpdate.trajectoryMeasure_marginal : ∀ {X : Type u_1} {N : Type u_2}
+  [inst : MetricSpace X] [inst_1 : CompleteSpace X] [inst_2 : MeasurableSpace X] [inst_3 : BorelSpace X]
+  [inst_4 : SecondCountableTopology X] [inst_5 : MeasurableSpace N] {o : X}
+  (R : OptimizationDynamics.McKeanVlasovUpdate o N) (μ : ProbabilityTheory.WassersteinOneProbability o) (n : ℕ),
+  MeasureTheory.Measure.map (fun ω ↦ ω n) (R.trajectoryMeasure μ) = ↑(R.step^[n] μ).toProbabilityMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.McKeanVlasovUpdate.trajectoryMeasure_marginal
+
+/--
+info: @OptimizationDynamics.McKeanVlasovUpdate.stationary : {X : Type u_1} →
+  {N : Type u_2} →
+    [inst : MetricSpace X] →
+      [inst_1 : CompleteSpace X] →
+        [inst_2 : MeasurableSpace X] →
+          [inst_3 : BorelSpace X] →
+            [inst_4 : SecondCountableTopology X] →
+              [inst_5 : MeasurableSpace N] →
+                {o : X} →
+                  (R : OptimizationDynamics.McKeanVlasovUpdate o N) →
+                    R.stateLip + R.lawLip < 1 → ProbabilityTheory.WassersteinOneProbability o
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.McKeanVlasovUpdate.stationary
+
+/--
+info: @OptimizationDynamics.McKeanVlasovUpdate.lawUpdate_stationary : ∀ {X : Type u_1} {N : Type u_2} [inst : MetricSpace X]
+  [inst_1 : CompleteSpace X] [inst_2 : MeasurableSpace X] [inst_3 : BorelSpace X] [inst_4 : SecondCountableTopology X]
+  [inst_5 : MeasurableSpace N] {o : X} (R : OptimizationDynamics.McKeanVlasovUpdate o N)
+  (h : R.stateLip + R.lawLip < 1), R.lawUpdate (R.stationary h) = (R.stationary h).toProbabilityMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.McKeanVlasovUpdate.lawUpdate_stationary
+
+/--
+info: @OptimizationDynamics.McKeanVlasovUpdate.stationary_unique : ∀ {X : Type u_1} {N : Type u_2} [inst : MetricSpace X]
+  [inst_1 : CompleteSpace X] [inst_2 : MeasurableSpace X] [inst_3 : BorelSpace X] [inst_4 : SecondCountableTopology X]
+  [inst_5 : MeasurableSpace N] {o : X} (R : OptimizationDynamics.McKeanVlasovUpdate o N) (h : R.stateLip + R.lawLip < 1)
+  {μ : ProbabilityTheory.WassersteinOneProbability o}, R.lawUpdate μ = μ.toProbabilityMeasure → μ = R.stationary h
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.McKeanVlasovUpdate.stationary_unique
+
+/--
+info: @OptimizationDynamics.McKeanVlasovUpdate.existsUnique_stationary : ∀ {X : Type u_1} {N : Type u_2}
+  [inst : MetricSpace X] [inst_1 : CompleteSpace X] [inst_2 : MeasurableSpace X] [inst_3 : BorelSpace X]
+  [inst_4 : SecondCountableTopology X] [inst_5 : MeasurableSpace N] {o : X}
+  (R : OptimizationDynamics.McKeanVlasovUpdate o N),
+  R.stateLip + R.lawLip < 1 → ∃! μ, R.lawUpdate μ = μ.toProbabilityMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.McKeanVlasovUpdate.existsUnique_stationary
+
+/--
+info: @OptimizationDynamics.McKeanVlasovUpdate.dist_iterate_stationary_le : ∀ {X : Type u_1} {N : Type u_2}
+  [inst : MetricSpace X] [inst_1 : CompleteSpace X] [inst_2 : MeasurableSpace X] [inst_3 : BorelSpace X]
+  [inst_4 : SecondCountableTopology X] [inst_5 : MeasurableSpace N] {o : X}
+  (R : OptimizationDynamics.McKeanVlasovUpdate o N) (h : R.stateLip + R.lawLip < 1)
+  (μ : ProbabilityTheory.WassersteinOneProbability o) (n : ℕ),
+  dist (R.step^[n] μ) (R.stationary h) ≤ ↑(R.stateLip + R.lawLip) ^ n * dist μ (R.stationary h)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.McKeanVlasovUpdate.dist_iterate_stationary_le
+
+/--
+info: @OptimizationDynamics.McKeanVlasovUpdate.tendsto_iterate_stationary : ∀ {X : Type u_1} {N : Type u_2}
+  [inst : MetricSpace X] [inst_1 : CompleteSpace X] [inst_2 : MeasurableSpace X] [inst_3 : BorelSpace X]
+  [inst_4 : SecondCountableTopology X] [inst_5 : MeasurableSpace N] {o : X}
+  (R : OptimizationDynamics.McKeanVlasovUpdate o N) (h : R.stateLip + R.lawLip < 1)
+  (μ : ProbabilityTheory.WassersteinOneProbability o),
+  Filter.Tendsto (fun n ↦ R.step^[n] μ) Filter.atTop (nhds (R.stationary h))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.McKeanVlasovUpdate.tendsto_iterate_stationary
+
+/--
+info: @OptimizationDynamics.McKeanVlasovUpdate.trajectory_stationary_convergence : ∀ {X : Type u_1} {N : Type u_2}
+  [inst : MetricSpace X] [inst_1 : CompleteSpace X] [inst_2 : MeasurableSpace X] [inst_3 : BorelSpace X]
+  [inst_4 : SecondCountableTopology X] [inst_5 : MeasurableSpace N] {o : X}
+  (R : OptimizationDynamics.McKeanVlasovUpdate o N) (h : R.stateLip + R.lawLip < 1)
+  (μ : ProbabilityTheory.WassersteinOneProbability o),
+  (∀ (n : ℕ),
+      ProbabilityTheory.wassersteinOneEDist (MeasureTheory.Measure.map (fun ω ↦ ω n) (R.trajectoryMeasure μ))
+          ↑(R.stationary h).toProbabilityMeasure ≤
+        (↑R.stateLip + ↑R.lawLip) ^ n * edist μ (R.stationary h)) ∧
+    Filter.Tendsto (fun n ↦ (R.trajectoryMeasure μ).toProbabilityMeasure.map fun ω ↦ ω n) Filter.atTop
+      (nhds (R.stationary h).toProbabilityMeasure)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.McKeanVlasovUpdate.trajectory_stationary_convergence

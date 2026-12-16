@@ -5,7 +5,7 @@ This work covers the 64 objectives in sections 20, 23, and 24 of
 its entire transport and measure-optimization scope is included here. An assessed
 missing theorem is **Open**. **Partial** records an actual restricted theorem or
 an explicitly conditional interface; neither means that the full objective is done.
-The audited P2 snapshot has 2 Checked, 34 Partial and 28 Open entries. The Checked
+The audited P2 snapshot has 2 Checked, 35 Partial and 27 Open entries. The Checked
 gluing and optimal-plan entries have their finite standard-Borel and probability/Polish
 cost scopes recorded in their evidence.
 
@@ -546,6 +546,38 @@ both original W1/W2 metric domains under the stated complete-state hypotheses.
 Reverse weak-plus-moment criteria, general Wp theory and continuum-flow
 applications with discharged energy, epigraph and slope hypotheses remain.
 
+## Milestone 23: actual discrete law-dependent dynamics
+
+[The McKean–Vlasov guide](MCKEAN_VLASOV.md) records five folklore headlines and
+the eighteen pinned original-data and construction contracts. Original point
+updates on complete second-countable Borel metric states depend on both the
+state and its actual current P1 law. Original mixed state/law sensitivities and
+one reference noise-displacement moment derive the actual next law's finite
+moment and its combined W1 Lipschitz constant. No output-moment, law-map,
+contraction or stationary-law certificate is supplied.
+
+The native Ionescu–Tulcea engine constructs the infinite path from original
+law-dependent history transitions. Its full-history prefix/next-state identity
+and derived marginal recurrence identify every sampled coordinate law with the
+actual nonlinear law iterate used in that same update. Strict combined
+sensitivity and the earlier proved W1 completeness construct a unique nonlinear
+stationary P1 law, geometric W1 convergence and native weak convergence of actual
+sampled marginals. The original kernel, coupling, metric and Banach APIs are reused.
+
+A noncompact real mean-feedback regression derives the point sensitivities from
+the existing easy KR bound and input first-moment integrability. It computes
+actual Gaussian first marginals, distinguishes population-dependent rows at the
+same state, and checks the actual second point-started marginal 3/2 against the
+initially frozen row 5/4. The stationary law is independently identified as δ2.
+At combined sensitivity one, a second original model has two distinct stationary
+Dirac laws. The unit-rate failure is an actual model, not an omitted hypothesis.
+
+Entry 20.02 advances Open→Partial; 20.01 and 20.03 gain actual native probability
+and law-dependent transition evidence. P2 counts become 2 Checked, 35 Partial,
+27 Open. These are discrete dynamics; continuous-time SDEs/PDEs, controlled game
+equilibria and social optima, particles/propagation estimates, Lions calculus
+and conditional common-noise population laws remain separate gaps.
+
 ## Incorporated upstream foundation
 
 This branch incorporates upstream `5a39225424281a8e1bbfc128fa26a03b661b1469`,
@@ -823,13 +855,13 @@ gluing remain separate. W2 completeness is proved in milestone 22.
 
 | Next development | Roadmap entries | Required foundations and remaining proof |
 | --- | --- | --- |
-| General potential MFG and control | 20.03, 20.09, 20.12–20.14 | The finite occupancy case is proved in milestone 2. Extend to population-dependent transitions, time-dependent states and general measures after constructing the corresponding dynamics and compactness/regularity theory. |
+| General potential MFG and control | 20.03, 20.09, 20.12–20.14 | The finite occupancy case is proved in milestone 2. Milestone 23 separately constructs discrete law-dependent transitions and actual paths. Extend the controlled equilibrium and planning theory to those dynamics, continuous time and general measures after discharging the needed compactness/regularity and optimality hypotheses. |
 | Finite transport duality and scaling | 23.04–23.07 | Compactness, finite attainment/gluing and unique entropic minima are proved in milestones 3–4; full finite dual attainment and complementary slackness are proved in milestone 18. Prove general measure-space duality, support-dependent entropic positivity and log-potential necessity, actual scaling updates, and convergence with explicitly discharged support assumptions. |
 | Wasserstein completeness, geometry and attainment | 23.01, 23.03, 23.08 | Gluing and actual W1/W2 metric domains are proved in milestones 5–8; probability/Polish optimal plans for extended nonnegative lower-semicontinuous costs in milestone 9, Banach displacement geodesics in milestone 10, and compatible Hilbert anchored geometry in milestone 11. Milestone 20 constructs actual countable joint laws retaining every original adjacent probability coupling. Milestone 21 constructs actual summable-jump limit laws with original tail estimates and proves W1 completeness using coupled fast Cauchy subsequences. Milestone 22 proves quadratic mean tail estimates and W2 completeness from the same original countable joint laws. Prove reverse weak-plus-moment convergence criteria and general geodesic-state extensions. |
 | Wasserstein barycenters | 23.10 | Milestone 19 constructs actual finite-family compact-state barycenters over the original measure domain and exact W2 metric. Extend existence to broader noncompact states, and prove uniqueness, structural optimality, stability and approximation results under discharged hypotheses. |
 | General measure optimization and JKO | 23.09–23.16, 23.23 | The original JKO objective is identified with the constructed W2 metric in milestone 8; weak potential-energy semicontinuity and fixed-marginal compactness are proved in milestone 9, convex potential displacement inequalities in milestone 10, and finite-potential domain closure and original-step discrete EVIs on actual anchored W2 in milestone 11, constructed unique original-potential JKO minimizers in milestone 12, actual extended-potential minimizers without growth or input-energy bounds in milestone 13, compact-state minimizers for arbitrary weakly lower-semicontinuous nonnegative extended functionals in milestone 14, and noncompact-state minimizers from weakly compact finite energy sublevels in milestone 15. Establish actual entropy/interaction hypotheses, signed and broader penalty-based coercivity cases, then apply the proved W2 completeness to broader Wasserstein minimizers and continuum limits with discharged energy and slope hypotheses. |
 | Mean-field approximation and learning | 20.15–20.19, 23.21 | Milestone 16 constructs weighted discounted fictitious play, actual potential rates and full-history representative-agent gaps under explicit convex smooth-potential hypotheses. Extend to equal-weight, nonpotential and stochastic learning. Build actual finite-agent and particle laws, concentration/interaction and propagation estimates, then finite-population unilateral-deviation bounds. Representative-agent gaps do not establish propagation of chaos or finite-player approximate Nash guarantees. |
-| Measure differentiation and MFG PDEs | 20.02, 20.04, 20.11, 20.20–20.23 | Construct distribution-dependent dynamics and law lifts, prove Lions/Wasserstein derivatives, weak forward equations and HJB verification, then master/common-noise systems. Reuse validated P0/P1 ODE, stochastic-calculus and control progress. |
+| Measure differentiation and MFG PDEs | 20.02, 20.04, 20.11, 20.20–20.23 | Milestone 23 constructs actual discrete globally Lipschitz law-dependent dynamics and self-consistent infinite paths, with nonlinear stationary existence and convergence under strict combined sensitivity. Extend to continuous-time SDE/PDE dynamics and law lifts, prove Lions/Wasserstein derivatives, weak forward equations and HJB verification, then master/common-noise systems. Reuse validated P0/P1 ODE, stochastic-calculus and control progress. |
 | Elliptic realizations and discretized controls | 24.01–24.03, 24.06–24.09, 24.11–24.13, 24.16–24.18 | Milestone 17 proves actual projected optimization with trial-space-independent rate and prefactor from the original coercive weak data. Instantiate Sobolev and trace spaces, discharge coercivity from concrete PDE data, combine Galerkin approximation with control perturbation estimates, and extend to concrete finite elements, coordinate norms and inexact solves. |
 | Evolution, constrained and geometric PDE control | 24.04–24.05, 24.10, 24.14–24.15 | Prove parabolic/hyperbolic state well-posedness and adjoints, multiplier existence for state constraints, and differentiability/existence for shape and topology designs. |
 | Diffusions, free energies, bridges and sampling | 23.12, 23.17–23.22 | Construct the stochastic/PDE dynamics and reference measures; prove entropy lower semicontinuity, invariant-law identities, weak diffusion identification, bias and nonasymptotic sampling bounds, and Schrödinger optimization. |

@@ -972,6 +972,11 @@
 "ProbabilityTheory.WassersteinOneProbability.instCompleteSpace" = "Completeness of the original finite-first-moment Wasserstein-1 metric from constructed coupling limits"
 "ProbabilityTheory.exists_wassersteinTwo_limit_of_summable_couplings" = "Constructed quadratic transport limit law and original tail bounds from summable quadratic mean jumps"
 "ProbabilityTheory.WassersteinTwoProbability.instCompleteSpace" = "Completeness of the original finite-second-moment Wasserstein-2 metric from actual coupled limits"
+"OptimizationDynamics.McKeanVlasovUpdate.step_lipschitz" = "Derived W1 contraction of actual law-dependent random updates from original mixed state and law sensitivities"
+"OptimizationDynamics.McKeanVlasovUpdate.trajectoryMeasure_marginal" = "Constructed discrete McKean–Vlasov path with exact self-consistent nonlinear population marginals"
+"OptimizationDynamics.McKeanVlasovUpdate.existsUnique_stationary" = "Constructed unique nonlinear stationary P1 law from original contractive mean-field update data"
+"OptimizationDynamics.McKeanVlasovUpdate.dist_iterate_stationary_le" = "Original combined geometric W1 rate for nonlinear McKean–Vlasov law iterates"
+"OptimizationDynamics.McKeanVlasovUpdate.trajectory_stationary_convergence" = "Geometric W1 and native weak convergence of actual self-consistent McKean–Vlasov sampled laws"
 
 "ProbabilityTheory.couplingGlue_marginals" = "Gluing of original joint probabilities with a common middle marginal"
 "OptimizationDynamics.markovTrajectory_wasserstein_error_bound" = "Wasserstein error bound for actual sampled coordinate laws"

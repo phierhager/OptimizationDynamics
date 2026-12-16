@@ -505,6 +505,7 @@ public import OptimizationDynamics.Probability.FreshSamplingProduct
 public import OptimizationDynamics.Probability.ImportanceWeighting
 public import OptimizationDynamics.Probability.MarkovMarginal
 public import OptimizationDynamics.Probability.MartingaleDifference
+public import OptimizationDynamics.Probability.McKeanVlasov
 public import OptimizationDynamics.Probability.MeanSquareContraction
 public import OptimizationDynamics.Probability.OracleNoise
 public import OptimizationDynamics.Probability.ProphetInequality

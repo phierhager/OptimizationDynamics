@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 684 literature results, 2 original results, 394 folklore facts.
+Summary: 684 literature results, 2 original results, 399 folklore facts.
 
 ## Results from the literature
 
@@ -865,6 +865,11 @@ Summary: 684 literature results, 2 original results, 394 folklore facts.
 | `OptimizationDynamics.IsMetricProjection.firmlyNonexpansive` | **Firm nonexpansiveness** of the metric projection: `‖P a - P b‖² ≤ ⟪P a - P b, a - b⟫`. |
 | `OptimizationDynamics.IsProjectedSolution` | A forward projected solution is feasible, natively locally absolutely continuous, and has the actual projected-field derivative almost everywhere in positive time. |
 | `OptimizationDynamics.KKM.IsKKMMap.exists_mem_forall_mem` | A KKM family with fibers closed only relative to a nonempty compact convex domain has a common point in that domain. No Hausdorff assumption or ambient closedness is required. |
+| `OptimizationDynamics.McKeanVlasovUpdate.dist_iterate_stationary_le` | Actual nonlinear law iterates have the original combined geometric rate. |
+| `OptimizationDynamics.McKeanVlasovUpdate.existsUnique_stationary` | Raw law-dependent point updates with strict combined sensitivity construct a unique stationary native probability in the entire original P1 domain. |
+| `OptimizationDynamics.McKeanVlasovUpdate.step_lipschitz` | Original state and law sensitivities add to the Lipschitz constant of the actual nonlinear probability update. The joint coupling is constructed from one common original noise sample and an attained original initial coupling. |
+| `OptimizationDynamics.McKeanVlasovUpdate.trajectoryMeasure_marginal` | Every sampled coordinate of the constructed infinite path has exactly the current nonlinear population law used in the original update. No path law, output moment, marginal recurrence or population consistency is assumed. |
+| `OptimizationDynamics.McKeanVlasovUpdate.trajectory_stationary_convergence` | The actual self-consistent sampled marginals converge at the original combined geometric W1 rate and natively weakly to the constructed nonlinear stationary law. Its existence and finite moment are conclusions of the raw data. |
 | `OptimizationDynamics.MirrorMapOn.hasDerivWithinAt_fenchelCoupling` | Along a score path differentiable within a set `S ⊆ ℝ`, the Fenchel coupling to a fixed `p` changes at rate `y' (Q y - p)`. |
 | `OptimizationDynamics.OptimalControl.Elliptic.existsUnique_optimal_control` | Positive regularization constructs a unique optimal control for the coercive weak equation on every nonempty closed convex admissible set. |
 | `OptimizationDynamics.OptimalControl.Elliptic.galerkinProjectedGradient_uniform_convergence` | Original coercivity, forcing, observation and regularization data give the same geometric optimization estimate on every complete Galerkin trial subspace. The actual discrete optimum and iterates are outputs; both rate and prefactor have no trial-space dependence. |

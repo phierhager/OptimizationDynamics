@@ -18,9 +18,9 @@ public import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
 
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.MeasureTheory.Function.Floor
+import OptimizationDynamics.ForMathlib.MeasureTheory.Function.StronglyMeasurable.Caratheodory
 import Mathlib.MeasureTheory.Measure.Haar.Unique
-public import Mathlib.Topology.MetricSpace.Contracting
+public import Mathlib.Topology.MetricSpace.Contracting -- shake: keep
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
@@ -80,13 +80,8 @@ private lemma measurePreserving_sub_left_restrict_Icc (a b : ℝ) :
 
 private lemma integrableOn_mul_continuousOn {k u : ℝ → ℝ} {a b : ℝ}
     (hk : IntegrableOn k (Icc a b)) (hu : ContinuousOn u (Icc a b)) :
-    IntegrableOn (fun s ↦ k s * u s) (Icc a b) := by
-  obtain ⟨M, hM⟩ := isCompact_Icc.exists_bound_of_continuousOn hu
-  refine (hk.norm.mul_const (max M 0)).mono'
-    (hk.aestronglyMeasurable.mul (hu.aestronglyMeasurable measurableSet_Icc)) ?_
-  filter_upwards [ae_restrict_mem measurableSet_Icc] with s hs
-  rw [norm_mul]
-  exact mul_le_mul_of_nonneg_left ((hM s hs).trans (le_max_left M 0)) (norm_nonneg _)
+    IntegrableOn (fun s ↦ k s * u s) (Icc a b) :=
+  hk.mul_continuousOn hu isCompact_Icc
 
 private lemma intervalIntegrable_of_integrableOn_Icc {E : Type*} [NormedAddCommGroup E]
     {g : ℝ → E} {a b c d : ℝ} (hg : IntegrableOn g (Icc a b))
@@ -305,70 +300,18 @@ See [paperlib2026ac]. -/
 theorem IsCaratheodoryLipschitzOn.integrableOn_comp (hf : IsCaratheodoryLipschitzOn f a b k)
     {x : ℝ → E} (hx : ContinuousOn x (Icc a b)) :
     IntegrableOn (fun t ↦ f t (x t)) (Icc a b) := by
-  rcases hf.le.eq_or_lt with rfl | hab
-  · simp [IntegrableOn, Icc_self]
-  have hba : 0 < b - a := sub_pos.mpr hab
-  let g (n i : ℕ) : ℝ := a + (i : ℝ) / ((n : ℝ) + 1) * (b - a)
-  let idx (n : ℕ) (t : ℝ) : ℕ := min n ⌊((n : ℝ) + 1) * (t - a) / (b - a)⌋₊
-  let p (n : ℕ) (t : ℝ) : ℝ := g n (idx n t)
-  have hp_mem (n : ℕ) (t : ℝ) : p n t ∈ Icc a b := by
-    have h1 : (idx n t : ℝ) / ((n : ℝ) + 1) ≤ 1 := (div_le_one (by positivity)).mpr
-      (by exact_mod_cast (min_le_left n _).trans (Nat.le_succ n))
-    have h0 : 0 ≤ (idx n t : ℝ) / ((n : ℝ) + 1) := by positivity
-    exact ⟨by dsimp only [p, g]; nlinarith, by dsimp only [p, g]; nlinarith⟩
-  have hp_dist (n : ℕ) {t : ℝ} (ht : t ∈ Icc a b) : ‖p n t - t‖ ≤ (b - a) / ((n : ℝ) + 1) := by
-    set u : ℝ := ((n : ℝ) + 1) * (t - a) / (b - a)
-    have hu0 : 0 ≤ u := div_nonneg (mul_nonneg (by positivity) (sub_nonneg.mpr ht.1)) hba.le
-    have hu1 : u ≤ (n : ℝ) + 1 := (div_le_iff₀ hba).mpr (by nlinarith [ht.2])
-    have hbnd : (idx n t : ℝ) ≤ u ∧ u - (idx n t : ℝ) ≤ 1 := by
-      by_cases hfl : ⌊u⌋₊ ≤ n
-      · rw [show idx n t = ⌊u⌋₊ from min_eq_right hfl]
-        exact ⟨Nat.floor_le hu0, by linarith [Nat.lt_floor_add_one u]⟩
-      · have hfl' : n + 1 ≤ ⌊u⌋₊ := Nat.succ_le_of_lt (not_le.mp hfl)
-        rw [show idx n t = n from min_eq_left (Nat.le_of_succ_le hfl')]
-        have h1 : (n : ℝ) + 1 ≤ u := by
-          have : ((n + 1 : ℕ) : ℝ) ≤ (⌊u⌋₊ : ℝ) := by exact_mod_cast hfl'
-          push_cast at this; exact this.trans (Nat.floor_le hu0)
-        exact ⟨by linarith, by linarith⟩
-    have hdiff : t - p n t = (u - (idx n t : ℝ)) * ((b - a) / ((n : ℝ) + 1)) := by
-      have hpos1 : ((n : ℝ) + 1) ≠ 0 := by positivity
-      dsimp only [p, g, u]; field_simp [hba.ne', hpos1]; ring
-    have hnn : 0 ≤ t - p n t := by
-      rw [hdiff]; exact mul_nonneg (sub_nonneg.mpr hbnd.1) (by positivity)
-    rw [Real.norm_eq_abs, abs_sub_comm, abs_of_nonneg hnn, hdiff]
-    simpa only [one_mul] using mul_le_mul_of_nonneg_right hbnd.2 (by positivity)
-  have hmeas_step (n : ℕ) :
-      AEStronglyMeasurable (fun t ↦ f t (x (p n t))) (volume.restrict (Icc a b)) := by
-    have hidx_m : Measurable (idx n) := measurable_const.min (Nat.measurable_floor.comp
-      (((measurable_id.sub measurable_const).const_mul ((n : ℝ) + 1)).div_const (b - a)))
-    have hsum : (fun t ↦ f t (x (p n t))) = fun t ↦
-        ∑ i ∈ Finset.range (n + 1), {s | idx n s = i}.indicator (fun s ↦ f s (x (g n i))) t := by
-      ext t
-      refine Eq.symm ((Finset.sum_eq_single (idx n t)
-        (fun i _ hi ↦ by simp [Set.indicator_of_notMem, Ne.symm hi])
-        (fun hnot ↦ absurd (Finset.mem_range.mpr (Nat.lt_succ_of_le (min_le_left _ _)))
-          hnot)).trans (by simp [p]))
-    rw [hsum]
-    exact Finset.aestronglyMeasurable_fun_sum _ fun i _ ↦
-      (hf.aestronglyMeasurable (x (g n i))).indicator (hidx_m (measurableSet_singleton i))
-  have htend_ae : ∀ᵐ t ∂volume.restrict (Icc a b),
-      Tendsto (fun n ↦ f t (x (p n t))) atTop (𝓝 (f t (x t))) := by
-    filter_upwards [hf.ae_lipschitz, hf.ae_nonneg, ae_restrict_mem measurableSet_Icc]
-      with t hlip hk0 ht
-    have hp_tend : Tendsto (fun n ↦ p n t) atTop (𝓝 t) :=
-      tendsto_iff_norm_sub_tendsto_zero.mpr (squeeze_zero (fun _ ↦ norm_nonneg _)
-        (fun n ↦ hp_dist n ht) (tendsto_const_nhds.div_atTop
-          (tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds)))
-    have hx_tend : Tendsto (fun n ↦ x (p n t)) atTop (𝓝 (x t)) :=
-      (hx t ht).tendsto.comp (tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _
-        hp_tend (Eventually.of_forall fun n ↦ hp_mem n t))
-    have hcont_f : Continuous (f t) :=
+  have hmeas : AEStronglyMeasurable (fun t ↦ f t (x t)) (volume.restrict (Icc a b)) := by
+    apply (hx.aestronglyMeasurable measurableSet_Icc).apply_of_forall_of_continuousAt
+      hf.aestronglyMeasurable
+    filter_upwards [hf.ae_lipschitz, hf.ae_nonneg] with t hlip hk0
+    have hcont : Continuous (f t) :=
       (LipschitzWith.of_dist_le_mul (K := Real.toNNReal (k t)) fun z y ↦ by
-        rw [dist_eq_norm, dist_eq_norm, Real.coe_toNNReal _ hk0]; exact hlip z y).continuous
-    exact (hcont_f.tendsto (x t)).comp hx_tend
+        rw [dist_eq_norm, dist_eq_norm, Real.coe_toNNReal _ hk0]
+        exact hlip z y).continuous
+    exact hcont.continuousAt
   obtain ⟨M, hM⟩ := isCompact_Icc.exists_bound_of_continuousOn hx
   refine ((hf.integrableOn_bound.mul_const (max M 0)).add hf.integrableOn_zero.norm).mono'
-    (aestronglyMeasurable_of_tendsto_ae atTop hmeas_step htend_ae) ?_
+    hmeas ?_
   filter_upwards [hf.ae_lipschitz, hf.ae_nonneg, ae_restrict_mem measurableSet_Icc]
     with t hlip hk0 ht
   calc ‖f t (x t)‖ = ‖(f t (x t) - f t 0) + f t 0‖ := by abel_nf

@@ -101,6 +101,15 @@ all P2 pins are retained together. The integrated branch runs the complete gates
 before the merge commit. This supplies reusable evolution foundations; controlled
 SDEs, McKean–Vlasov dynamics and general parabolic PDE control remain open.
 
+Upstream `145d132b2d67a938b7859dc01fb850517093d361` adds actual bounded
+Carathéodory–Peano paths on proper real normed spaces, shared superposition
+measurability and continuous-map compactness, coupled L² feedback bounds, and
+signed L¹ comparisons. Its 19 new pins are retained alongside the P2 milestones;
+the imported proof and regression sources are unchanged. The global field
+envelope and proper-space compactness assumptions remain explicit. This does
+not establish local growth/continuation, controlled stochastic dynamics or a
+general evolution PDE. The complete gates are rerun before the integration commit.
+
 ## Existing P2 foundations, without inflated coverage
 
 - Finite discounted MFGs already construct occupancies, consistent equilibria,

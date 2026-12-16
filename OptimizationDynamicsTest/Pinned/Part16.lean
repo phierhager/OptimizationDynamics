@@ -477,3 +477,22 @@ info: @OptimizationDynamics.Transport.optimalTransportCost_triangle : ∀ {α : 
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.Transport.optimalTransportCost_triangle
+
+/--
+info: @ContinuousMap.isCompact_closure_range_of_equicontinuous : ∀ {X : Type u_1} {E : Type u_2} {ι : Type u_3}
+  [inst : TopologicalSpace X] [CompactSpace X] [inst_2 : MetricSpace E] {f : ι → C(X, E)} {s : Set E},
+  IsCompact s → (Equicontinuous fun i ↦ ⇑(f i)) → (∀ (i : ι) (x : X), (f i) x ∈ s) → IsCompact (closure (Set.range f))
+-/
+#guard_msgs (whitespace := lax) in
+#check @ContinuousMap.isCompact_closure_range_of_equicontinuous
+
+/--
+info: @MeasureTheory.AEStronglyMeasurable.apply_of_forall_of_continuousAt : ∀ {α : Type u_1} {E : Type u_2} {F : Type u_3}
+  [inst : MeasurableSpace α] [inst_1 : TopologicalSpace E] [inst_2 : NormedAddCommGroup F] {μ : MeasureTheory.Measure α}
+  {f : α → E → F} {x : α → E},
+  MeasureTheory.AEStronglyMeasurable x μ →
+    (∀ (z : E), MeasureTheory.AEStronglyMeasurable (fun t ↦ f t z) μ) →
+      (∀ᵐ (t : α) ∂μ, ContinuousAt (f t) (x t)) → MeasureTheory.AEStronglyMeasurable (fun t ↦ f t (x t)) μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.AEStronglyMeasurable.apply_of_forall_of_continuousAt

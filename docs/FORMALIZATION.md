@@ -85,6 +85,9 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
   Lipschitz bounds on arbitrary real Banach spaces. They provide interval
   uniqueness, initial-state and field-perturbation bounds, mutual endpoint
   inverses, and Hilbert-space linear adjoint existence and duality.
+  Bounded measurable-time fields on proper normed spaces construct Peano paths
+  from any initial time. L² feedback factories and signed integral comparison
+  supply additional continuous-control foundations.
 - [Smooth convex gradients](../OptimizationDynamics/Operator/SmoothGradient.lean) satisfy
   the descent lemma on a convex set and the global Baillon–Haddad cocoercivity
   inequality. [Proximal gradient](../OptimizationDynamics/Convergence/ProximalGradient/Basic.lean)

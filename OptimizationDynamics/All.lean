@@ -264,6 +264,7 @@ public import OptimizationDynamics.ForMathlib.Analysis.LocallyConvex.WeakDualSep
 public import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.EberleinSmulian
 public import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.WeakSpace
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory
+public import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory.Peano
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory.WellPosed
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.Evolution
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.Flow
@@ -272,6 +273,7 @@ public import OptimizationDynamics.ForMathlib.Analysis.ODE.Piecewise
 public import OptimizationDynamics.ForMathlib.Analysis.SpecialFunctions.ExpQuadratic
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Constructions.PiUpdate
 public import OptimizationDynamics.ForMathlib.MeasureTheory.CutoffIntegral
+public import OptimizationDynamics.ForMathlib.MeasureTheory.Function.StronglyMeasurable.Caratheodory
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.Aumann
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.AumannCompact
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.AumannCompactL1
@@ -315,6 +317,7 @@ public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Basic
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Real
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Two
 public import OptimizationDynamics.ForMathlib.Topology.AsymptoticCompactness
+public import OptimizationDynamics.ForMathlib.Topology.ContinuousMap.Ascoli
 public import OptimizationDynamics.ForMathlib.Topology.ContinuousMap.Bounded.Lipschitz
 public import OptimizationDynamics.ForMathlib.Topology.FixedPoint.Approximate
 public import OptimizationDynamics.ForMathlib.Topology.FixedPoint.CompactImage

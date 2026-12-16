@@ -1,180 +1,89 @@
 # Optimization frontier research roadmap
 
-Updated 16 December 2026. Working branch: `codex/resource-frontier`, based on
-`af0bc3856c05606cb076cdc7c18a76c3d499ef2d`. Cycles 1–10 are checkpoints of
-an ongoing goal, not completion of M1–M7.
+Updated 16 December 2026, cycle 10. Goal remains active. Research branch
+`codex/resource-frontier` is based on `af0bc3856c05606cb076cdc7c18a76c3d499ef2d`
+in `/workspace/OptimizationDynamics-frontier`. This is a sequence of research
+checkpoints, not completion of M1–M7.
 
-## Current evidence
+## Milestone status
 
-- **M1, partial:** read the pinned OpenAI tensor papers' main interfaces and
-  selected proofs/appendices. Record hypotheses and formalization scope in
-  [tensor geometry](tensor_geometry.md) and [the source manifest](sources.json).
-  The Ulam primary PDF and Scholze's text remain unread; secondary discussion
-  does not substitute for either. No replay of the external Lean archives.
-  Connected Drive searches found no supplied PDFs; web/PDF access is still
-  unresolved. These access gaps do not block the independent algorithm work.
-- **M2, partial:** a fixed linear optimization dynamics induces a geometric
-  box-error precision problem. Its directional constraints give exact integer
-  Lagrange certificates. The tensor-to-optimization reduction is still open.
-- **M2, concrete spectral bridge:** ATG Appendix B in collinear rank one is
-  a cumulative paired-entropy conjugate with a classical linear-work isotonic
-  prox. The bridge has a written proof and independent numerical checks;
-  its complete Lean formalization remains open. See [ordered prox](ordered_prox.md).
-- **M3, scoped:** derive an exact family in which scalarizing an orthogonal
-  transient doubles the required bit count. The proof is complete; novelty
-  relative to the literature is unestablished. It is not a lower bound against
-  all optimization algorithms.
-- **M3, additional obstruction:** linear directional certificates have an
-  integer gap even on two orthogonal channels; a squared-error certificate
-  closes it. This specific separation is proved in Lean; priority is pending.
-- **M4–M6, scoped:** implement an offline allocator, Lean proofs, independent
-  rational verification, and ten small exact frontiers, including three
-  quadratic-dynamics budget models. All ten budgets match certificate bounds.
-- **Cycle 2:** eight ordered spectral-prox instances have exact structural,
-  repair, and bit-envelope certificates; the analytic precision composition
-  is Lean checked. A sharp `l1` conditioning obstruction and a spatial-energy
-  FTRL consequence have written proofs, with priority and formalization pending.
-- **Cycle 3:** a square-root-odds codec produces exact rational probabilities
-  with a Lean-checked scalar error bound and conditional weighted composition.
-  Sixteen certificates cover uniform/mixed packets on the same eight inputs.
-  Complete dense-case packets save 14.49%; a classical water-filling planner
-  reduces decoding work relative to per-bit greedy. The uniform decoder remains
-  faster. See [finite output and resource accounting](rational_codec.md).
-- **M7, open:** no unified compute/communication/precision/memory/energy frontier
-  and no hardware speed or energy improvement has been established.
-- **Cycle 4:** test a finite-randomness scalar FPL policy on 15 held-out online
-  workloads against trained Hedge, coarse Hedge, hierarchical Hedge, and FTL.
-  A written policy-transfer proof and exact instance replay support the finite
-  guarantee. The table is within 0.8% of the fixed-law discrepancy lower bound.
-  Warm speed gains can vanish with setup/training; communication is identical.
-  See [ordered learning](ordered_learning.md). Full Lean proofs remain pending.
-- **Cycle 4 lower bound:** derive `T/[4(M+2)]` worst-case expected regret for
-  any constant-rate scalar-FPL law on at most `M` atoms. A tail/central-atom
-  adversary matches the finite-law upper bound's `T/M` dependence up to constants.
-  The proof is complete on paper, with exact adversarial checks; external
-  priority remains open; cycle 5 supplies the Lean proof. See [the lower bound](finite_perturbation_lower_bound.md).
-- **Cycle 5:** formalize the complete finite weighted two-action lower bound
-  and `M≥1/(4ε)-2` in Lean, with a simpler fixed-length warm-up. The external
-  literature audit identifies established FTL and variable-length sampling
-  ingredients; it does not settle novelty. See [formal scope](formal_finite_perturbation.md).
-- **Cycle 6:** evaluate the high-support law implicitly and certify early
-  stopping on pure random-bit prefixes. A written support-dependent expected
-  depth bound separates expected bits, worst-case cap and numerical work.
-  Eleven inputs and 33 independent trace audits show fewer requested bits,
-  sparse-case runtime gains and dense quadratic slowdowns. Both eager and
-  lazy methods avoid the literal table. Query-input rounding is enclosed
-  rigorously; its runtime benefit is inconsistent. See [lazy sampling](lazy_sampling.md).
-- **Cycle 7:** bound exact Taylor/squaring denominator growth and replace it
-  with certified directed dyadic arithmetic. A boundary-cover argument gives
-  a sharper expected-bit bound from rational hull-crossing spans, including
-  dense but inexpensive policies. Sixteen cases and 64 audited traces show
-  a 1.97–4.31× eager speed gain with unchanged canonical actions; memory rises.
-  A fixed four-level cutoff fails to improve runtime consistently. A concrete
-  true-log rounding counterexample motivates stricter canonical verification.
-  See [arithmetic and geometry](dyadic_sampling.md). Full Lean proofs and
-  external priority/SOTA comparisons remain pending.
-- **Cycle 8:** compare GMP/MPFR kernels on 80 independently audited traces,
-  including execution-plus-verification and complete process costs. Lazy
-  MPFR wins 13/16 verified pipelines against eager MPFR under a fresh-draw
-  contract; minimum envelope degree gives no consistent pipeline speed gain.
-  Correct inherited-RSS contamination and explicitly account for native
-  memory. Lean now checks the classical finite CDF/variation transfer and
-  actual two-action regret transfer. See [external arithmetic](external_arithmetic.md).
-- **Cycle 9:** Lean checks one-time perturbation/path expectation and the
-  two-action logistic upper bound. Combined with the finite-law obstruction,
-  these give a scoped total-randomness frontier. A stronger shared-draw
-  baseline removes repeated sampling on oblivious inputs, with 48 traces
-  and 144 complete-process measurements. A bounded causal probe attack and
-  exact risk calculation show why this does not preserve adaptive or
-  high-probability guarantees. See [shared randomness](shared_randomness.md).
-- **Cycle 9 discovery follow-up:** a two-round conditional-CDF argument gives
-  an arbitrary-law reuse obstruction and a sharp local PEP certificate.
-  Combined with finite-support and statistical bounds, it gives a candidate
-  matching frontier `sqrt(T)+T/M+(T-m)` for announced scalar-reuse blocks.
-  Five exact continuous-noise cases check global comparators and finite
-  comparison capacity. These new causal/composition results have written
-  proofs; Lean formalization and external priority remain open. See
-  [refresh bounds](perturbation_refresh.md).
+| Milestone | Current evidence | Remaining gap |
+| --- | --- | --- |
+| M1 — Understand | Selected OpenAI ATG/Euclidean-geometry interfaces and proofs read; source bytes pinned. Cumulative paired entropy, isotonic regression, FPL and interval-sampling ingredients identified | Ulam/Scholze primary texts unread; ACU/OpenAI external formal archives not replayed; broader spectral/continuous-dimension/Gaussian-filtration reconstruction incomplete |
+| M2 — Connect | Collinear rank-one ATG gives a cumulative-entropy prox; fixed dynamics give exact robust precision budgets. Uniform smoothing has a separate classical Gini/CRPS conjugate | No reduction from a general optimizer to an arithmetic placed-tensor transformation; no justified absolute-shtuka optimization transport |
+| M3 — Discover | Candidate precision/certificate separations, universal finite-law lower bound, sharp causal two-round support PEP, and matching restricted regret composition | External priority unresolved. Arbitrary-law/history refresh theorem and full three-parameter frontier have paper proofs, not complete Lean proofs |
+| M4 — Construct | Certified precision allocators, rational output codec, implicit canonical logistic policies, exact uniform/count policies and independent verifiers | Published sampler/application baselines and broader algorithm families still needed; classical components are not claimed as new algorithms |
+| M5 — Verify | Own Lean quality gates and kernel replay pass. Finite-law lower bound, CDF transfer, shared path/logistic guarantees and sharp finite causal pair statements are checked | Full spectral/PAVA bridge, general-grid smoothing guarantees, conditional-history composition and whole Python programs are not fully formalized |
+| M6 — Validate | Reproducible exact frontiers and synthetic online workloads. Latest comparison: 20 inputs, 124 traces, 372 complete fresh-process jobs, separate exact accuracy audits | No general SOTA, industrial, energy or statistically robust hardware claim. Accuracy and runtime improvements are conditional on the stated model/contract |
+| M7 — Unify | Candidate announced-block scalar frontier has order sqrt(T)+T/M+(T-m); separate computation, bit, proof-size and native-memory ledgers | No unified five-resource Pareto frontier, no unrestricted oracle lower bound, no general tensor-to-optimization theorem |
 
-- **Cycle 10:** Lean checks the actual finite-law causal two-round lower bound
-  and a four-atom witness sharp over all eight causal endpoint strategies.
-  The full arbitrary-law/history refresh theorem remains a paper proof.
-  A separate exact uniform-midpoint policy has a general-grid spatial-energy
-  proof, integer CDF counts, cell and binary prefix sampling, and independent
-  exact expected-regret/resource audits. Classical CRPS/Gini dispersion and
-  interval sampling are credited. See [uniform policy](uniform_sampling.md)
-  and [cycle 10 validation](VALIDATION_CYCLE10.md).
+## Evidence to preserve
+
+- **Precision:** exact integer certificates and ten small certified frontiers;
+  a family where scalarization doubles the required bits, and a Lean-checked
+  gap for every finite linear-direction certificate. Squared-error structure
+  closes that gap. Novelty is pending, and general box checking is NP-hard.
+- **Spectral geometry:** the collinear entropy/PAVA bridge and spatial-energy
+  FTRL proof are written. A sharp l1-conditioning obstruction rules out an
+  unqualified dimension-independent acceleration claim. Rational codec
+  packets include headers, partitions and endpoint bits; dense-case bit
+  savings do not imply a faster decoder.
+- **Finite randomness:** the complete finite-law lower bound T/[4(M+2)] is
+  Lean checked. Implicit quantiles avoid an exponential table. Certified
+  dyadic/GMP/MPFR kernels retain the canonical policy, and a true-log rounding
+  counterexample prevents replacing its finite coordinates silently.
+- **Feedback and confidence:** one-time FPL saves work on oblivious expected
+  regret, while a causal probe attack and an exact variance calculation
+  separate adaptive/confidence guarantees. The new pair PEP gives sharp
+  learner loss 1+1/min(M,4) against eight causal endpoint strategies; finite
+  lower/sharpness statements are Lean checked. Global aggregation is paper. Its sharp learner-loss law is not
+  regret-optimal; an exact two-round counterexample is retained.
+- **Measured tradeoffs:** uniform has lower expected regret on 13/16 original
+  cases, but loses three originals and all four binary additions. Against
+  one-time logistic it improves both regret and complete-job time on 12/16;
+  warm verified pipelines usually lose. Uniform prefix sampling saves bits
+  but loses all sixteen warm actor comparisons to eager integer sampling.
+  Keep these negative results and all complete-job costs.
+
+See the [results registry](RESULTS.md), [bibliography](BIBLIOGRAPHY.md) and
+[source manifest](sources.json) for established results, candidate discoveries,
+conjectures, failures and exact source-reading scope. Benchmarks do not
+promote conjectures or settle priority.
 
 ## Next falsifiable investigations
 
 | Priority | Investigation | Success or rejection criterion |
 | --- | --- | --- |
-| 1 | Audit prior art on geometry-aware precision allocation, interval uncertainty, and inexact optimization | Identify which statements are genuinely new; reclassify known ones and cite exact locators |
-| 2 | Expand application validation and the resource sweep | Test further independent seeds, horizons, real data and bit budgets; account for setup/training amortization. Retain the negative decision-channel and cold-cost results |
-| 3 | Compose the checked causal pair lemma and audit the matching frontier | Use existing finite-history APIs for the global comparator and refresh bound. Preserve the finite/general-law distinction and audit adaptive-FPL/low-switching prior art. The general-grid logistic upper bound remains open; the uniform alternative now has a complete written spatial-energy proof |
-| 4 | Quantify randomness refresh for specified confidence and feedback guarantees | Account for the classical full-feedback entropy lower bound as well as the few-probe attack. Compare block reuse, restarts and fresh draws under explicit observation/work restrictions. After integration, reuse the peer's `integral_infinitePi_finPrefix_step/block` for the causal fresh-noise upper argument, without introducing another sampling object. Audit primary limited-randomness literature before novelty claims |
-| 5 | Compare published samplers and broaden the accuracy–resource sweep | The exact uniform/count baseline is implemented with separate expected-regret audits. Test additional rates, capacities, seeds and application inputs against established learners and published Han–Hoshi, `librvg` and randomness-recycling samplers. Also test exact implicit logistic counts; charge numerical, verification and setup work |
-| 6 | Scale general precision allocation with structured or SDP certificates | Report certified gaps and discovery/verification overhead; retain the proven linear-certificate counterexample |
-| 7 | Complete the Ulam/ACU/Scholze primary-source reconstruction | Pin bytes and declarations, separate existence from axiomatic consequences, and specify any transport into the library |
-| 8 | Reduce a concrete optimization task to a placed tensor transformation | Prove local-map, branching, approximation, denominator, and modulus hypotheses; abandon the lower-bound transfer if they fail |
-| 9 | Extend beyond the rank-one collinear prox | Compare general scored exterior/filtered-rank methods against established matroid algorithms; require a new guarantee or reproducible advantage |
+| 1 | Audit novelty against primary adaptive-FPL, limited-randomness, precision-allocation and interval-sampling literature | Locate precise matching statements; reclassify known results and retain exact locators. Metadata and code searches alone do not establish priority |
+| 2 | Extend the causal PEP and compose actual histories | Certify longer finite-band games with their actual comparator, feasible cell masses and valid adversarial separation. Prove the conditional refresh theorem using existing history APIs; after integration, reuse the peer's integral_infinitePi_finPrefix_step/block instead of another sampling object |
+| 3 | Broaden accuracy–resource comparisons | Sweep rates, support caps, confidence contracts, independent workloads and real application data against established learners and published Han–Hoshi, librvg and randomness-recycling implementations. Charge setup, numerical and verification work; retain worse cases |
+| 4 | Exploit arithmetic only where it preserves the chosen policy/guarantee | Test effective binary uniform caps, exact implicit logistic CDF counts, and posterior/randomness recycling. Distinguish fewer requested bits from less arithmetic, memory and complete-job time |
+| 5 | Quantify confidence/feedback frontiers and more general refresh policies | Compare the classical entropy baseline, probe attack and structural reuse bound. Secret/adaptive refresh, rate changes and retained-source rescaling require separate analysis; abandon overbroad reuse claims |
+| 6 | Scale certified precision allocation and general-grid geometry | Try structured or SDP certificates on nonorthogonal channels and prove the relevant spectral/energy composition. Require a stronger certificate or reproducible advantage, rather than extra formalization volume |
+| 7 | Reconstruct Ulam/ACU/Scholze primary sources and prove a concrete arithmetic reduction | Pin bytes/declarations, audit axioms and distinguish existence from conditional calculus. Prove local-map, branching, approximation, denominator and modulus hypotheses before transferring a tensor lower bound; reject the connection if those hypotheses fail |
 
-## File ownership and compatibility
+## Ownership and integration
 
-The parallel `codex/p0-p1-p2-formalization` branch was inspected read-only at
-`e8e2223` and rechecked at `abd2dc11636559488ecc781fd1d6e530a89cb8e9`.
-Cycle 2 rechecked `a2458610c3ed6d7f64ee891d869d8ddd4f873a98`.
-Cycle 3 rechecked `6bf23f2eec93709c2a2819d1e09fcb9e0f842933`.
-Cycle 4 fetched that same peer head and searched it for overlapping precision
-work. Its mathematical files remain untouched.
-Cycle 5 rechecked peer head `5a39225424281a8e1bbfc128fa26a03b661b1469` and found
-no overlapping scalar/finite-perturbation module.
-Cycle 6 fetched peer head `145d132b2d67a938b7859dc01fb850517093d361` read-only;
-its new Peano/ODE work does not overlap this sampling experiment.
-Cycle 7 fetched peer head `6439171a1fd3310b3ce8a80992b71f844e6591d0` read-only;
-its constructed-flow recurrence work has no overlap with this cycle.
-Cycle 8 fetched peer head `91332abe7bb2efcb6c18d66f7de320d62372c079` read-only;
-its Carathéodory invariance/input-stability work has no overlap with the new
-CDF-transfer file. Peer FTRL/entropy modules remain untouched.
-Cycle 9 rechecked the same peer head. New shared-noise/logistic modules do
-not overlap its formalizations. A necessary one-line FPL algorithm entry
-extends `Meta/Taxonomy.lean`; its location is separate from the peer's
-problem/algorithm additions. The saved commit receives a merge-tree check.
-Generated `OptimizationDynamics/All.lean` and this vocabulary file overlap
-changed paths. Its
-established-result modules are not edited. New formal material
-belongs to `Complexity/Precision` and `LowerBound/Precision`; executable research
-belongs to `research/precision` and `research/ordered_prox`; records belong to
-`docs/research`. The collinear analytic module is in `Geometry/OrderedSimplex`.
-Finite Bernoulli coding belongs to `Geometry/Simplex`; its weighted precision
-composition is in `Complexity/Precision`. The finite scalar learner is in
-`Dynamics/OnlineLearning`, and its universal obstruction in `LowerBound/OnlineLearning`.
-The logistic upper guarantee belongs to `Convergence/OnlineLearning` and
-uses the existing provenance/taxonomy attributes, with classical ingredients
-marked folklore rather than original. No headline index entry is added.
-No existing mathematical definitions or public
-signatures change. The only necessary common import
-changes are generated coverage in `OptimizationDynamics/All.lean` and the
-single algorithm-vocabulary entry.
-The three classified convergence statements also require three literature
-names and regenerated citation/result/name indexes. On integration these
-generated files must be rebuilt from the combined module export, preserving
-both branches' entries.
+Contributions are organized by subject: precision in Complexity/Precision
+and LowerBound/Precision; ordered geometry in Geometry/OrderedSimplex and
+Geometry/Simplex; scalar learners and obstructions in Dynamics/OnlineLearning,
+Convergence/OnlineLearning and LowerBound/OnlineLearning. Executables are in
+research/precision and research/ordered_prox; research records are in
+docs/research. Modules remain independently importable.
 
-The modules stay opt-in through their individual imports. They are preliminary
-research interfaces, not newly reviewed headline entries in the main literature
-index. On integration, rerun the import generator after combining branches;
-do not replace the other branch's generated umbrella. No push, merge, or
-publication of unpublished research is part of this cycle.
+The parallel codex/p0-p1-p2-formalization branch was fetched read-only at
+cc8939fe692b00e979a9ff2dd51f959035974103. No new scalar-feedback module or
+declaration overlaps it. Across the whole research branch, formal changed
+paths overlap only in generated All and the taxonomy vocabulary (one FPL
+entry from cycle 9). This cycle changes only generated All among existing
+formal files. Existing mathematical signatures and the peer's ref are not
+modified. Generated citation/name/result indexes must be rebuilt from the
+combined export, preserving both branches. The disposable pinned integration
+check is recorded in [cycle 10 validation](VALIDATION_CYCLE10.md).
 
-See [results](RESULTS.md), [bibliography](BIBLIOGRAPHY.md), and
-[precision theory and experiments](precision.md). The
-[validation checkpoint](VALIDATION.md) records completed checks and their scope.
-The [cycle 2 validation](VALIDATION_CYCLE2.md) covers the ordered spectral prox.
-The [cycle 3 validation](VALIDATION_CYCLE3.md) covers finite rational output.
-The [cycle 4 validation](VALIDATION_CYCLE4.md) covers the online workload.
-The [cycle 5 validation](VALIDATION_CYCLE5.md) covers the universal formal lower bound.
-The [cycle 6 validation](VALIDATION_CYCLE6.md) covers implicit-law sampling and numerical comparisons.
-The [cycle 7 validation](VALIDATION_CYCLE7.md) covers directed arithmetic, boundary-cover bounds and canonical-policy checks.
-The [cycle 8 validation](VALIDATION_CYCLE8.md) covers external kernels, complete-job resources and formal CDF transfer.
-The [cycle 9 validation](VALIDATION_CYCLE9.md) covers shared randomness, the logistic upper bound and exact causal/risk limits.
+No push, merge into the peer branch or publication is part of these local
+checkpoints. Validation and ownership history remain in the detailed records:
+[1](VALIDATION.md), [2](VALIDATION_CYCLE2.md), [3](VALIDATION_CYCLE3.md),
+[4](VALIDATION_CYCLE4.md), [5](VALIDATION_CYCLE5.md), [6](VALIDATION_CYCLE6.md),
+[7](VALIDATION_CYCLE7.md), [8](VALIDATION_CYCLE8.md), [9](VALIDATION_CYCLE9.md),
+[10](VALIDATION_CYCLE10.md).

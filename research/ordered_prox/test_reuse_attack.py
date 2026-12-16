@@ -94,6 +94,34 @@ class ReuseAttackTests(unittest.TestCase):
             if index < 4:
                 self.assertEqual(max(values), 1 + Q(1, index + 1))
 
+    def test_learner_loss_sharpness_does_not_optimize_actual_regret(self) -> None:
+        laws = ([Q(-1, 2), Q(0), Q(1, 2), Q(1)], [Q(-1, 4), Q(1, 4)], [Q(0)])
+        maxima = []
+        for sites in laws:
+            bands = [0] * 4
+            for z in sites:
+                band = 0 if z <= Q(-1, 2) else 1 if z <= 0 else 2 if z <= Q(1, 2) else 3
+                bands[band] += 1
+            regrets, costs = [], []
+            for first, left, right in product((-1, 1), repeat=3):
+                regret = cost = 0
+                for z in sites:
+                    second = left if z <= 0 else right
+                    realized = max(-first, 0) if z <= 0 else max(first, 0)
+                    realized += max(-second, 0) if z <= Q(first, 2) else max(second, 0)
+                    comparator = min(
+                        max(-first, 0) + max(-second, 0),
+                        max(first, 0) + max(second, 0),
+                    )
+                    cost += realized
+                    regret += realized - comparator
+                regrets.append(Q(regret, len(sites)))
+                costs.append(Q(cost, len(sites)))
+            a, b, c, d = (Q(v, len(sites)) for v in bands)
+            self.assertEqual(max(regrets), max(2 * a + b, c + 2 * d))
+            maxima.append((max(costs), max(regrets)))
+        self.assertEqual(maxima, [(Q(5, 4), Q(3, 4)), (Q(3, 2), Q(1, 2)), (Q(2), Q(1))])
+
 
 if __name__ == "__main__":
     unittest.main()

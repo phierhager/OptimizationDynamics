@@ -167,6 +167,52 @@ so the **global** better fixed action loses at most `T/2` on every path.
 Subtracting this single comparator proves (1). This does not add lower
 bounds against different block comparators.
 
+### A different PEP for actual external regret
+
+The local learner-loss optimum does **not** minimize actual external regret.
+This distinction has an exact two-round counterexample, not just a missing
+global proof. Start at state zero with positive rate and the same four band
+masses a,b,c,d. Subtract the better fixed action on **each realized loss
+branch**, rather than replacing that comparator by its upper bound one.
+The exact maximum expected external regret over the eight strategies is
+
+\[
+                  \max\{2a+b,\ c+2d\}.
+\]
+
+To see this, first charge left. On the first-left branch, charging left
+again gives regret mass 2a+b, while charging right gives b. On the
+first-right branch both second losses have zero regret. Thus the maximum
+for this first choice is 2a+b. First charging right gives c+2d, by the
+symmetric calculation; the first-left branch now contributes zero.
+This includes all eight strategies and the branchwise comparator.
+
+Since (2a+b)+(c+2d)=1+a+d>=1, the minimum possible worst-case regret is
+1/2. It is attained at a=d=0,b=c=1/2 by two atoms at +/-eta/2.
+For one atom the minimum is one, attained in either middle band.
+These small-horizon regret constants are consistent with established
+binary prediction bounds; no new unrestricted minimax rate is claimed.
+
+By contrast, minimizing the learner-loss value in (5) forces all four
+masses to 1/4 and gives worst-case regret 3/4. At rate 1/2, the Lean
+learner-loss witness [-1/2,0,1/2,1] therefore has regret value 3/4,
+while [-1/4,1/4] with equal weights has value 1/2. The former's
+learner-loss value is 5/4, the latter's is 3/2. Sharpness of the
+learner-loss certificate does not select a regret-optimal perturbation.
+The symmetric four-midpoint law [-3/4,-1/4,1/4,3/4] has the same four
+band masses and values, so this separation also holds for zero-mean,
+bounded laws.
+These exact regret calculations are independently enumerated in the Python
+tests; this adaptive-regret PEP is a paper result, not a Lean theorem.
+
+For longer endpoint-loss games, all possible scalar comparisons lie on
+at most 2L threshold cells. A finite-history PEP can use their masses,
+posterior intervals and signed states, with the **actual comparator**
+in its terminal objective. A proposed LP/dynamic-program formulation
+must prove cell realizability and a valid adversarial separation oracle
+before its optima become theorem claims. This is a next investigation,
+not an implemented multi-round solver.
+
 ## Comparison capacity for long reuse blocks
 
 The same majority adversary also satisfies

@@ -198,6 +198,13 @@ See [the policy proof, application contract, and full comparison](ordered_learni
   A smaller-word baseline and published exact samplers are still needed
   before claiming a resource-optimal implementation.
 
+- **F-34:** minimizing the sharp local learner-loss PEP need not minimize
+  external regret. In the actual two-round endpoint game the regret value
+  is max(2a+b,c+2d), with optimum 1/2 at two middle-band atoms. Every
+  four-band learner-loss minimizer instead has regret 3/4. The full
+  branchwise-comparator calculation and all-eight-strategy checks are in
+  perturbation_refresh.md and the tests; it is not a Lean theorem.
+
 No conjecture has been promoted to a proved theorem by a benchmark. No claim
 of a world-first discovery, stronger unrestricted oracle complexity, general
 integer-optimization improvement, or practical AI acceleration is established.

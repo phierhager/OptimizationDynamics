@@ -19,6 +19,9 @@ not completion of M1–M7.
   Arbitrary conditional laws, history aggregation, the matching global
   regret frontier and the full adaptive upper bound are not Lean checked.
   Local learner-loss sharpness does not assert global regret sharpness.
+  An exact two-round counterexample separates the learner-loss and actual
+  external-regret PEP optima; all eight strategies/comparators are checked
+  in Python, and that regret identity is not a Lean theorem.
 - Uniform smoothing's cumulative Gini/CRPS conjugate, general-grid
   spatial-energy bound and exact midpoint-CDF composition have complete
   written proofs in uniform_sampling.md. These use established
@@ -46,7 +49,7 @@ assistant or a replay of the external OpenAI/ACU archives.
 
 ## Executable and artifact checks
 
-- All **85** ordered-prox Python tests pass. New tests exhaustively
+- All **86** ordered-prox Python tests pass. New tests exhaustively
   enumerate small finite quantile words and their first pure prefixes,
   independently integrate full small laws, cover every two-round endpoint
   strategy, and reject forged actions, counters and late pure prefixes.
@@ -95,5 +98,28 @@ cc8939fe692b00e979a9ff2dd51f959035974103. Searches found no conflicting
 ScalarFeedback/PerturbationReuse module or declaration. The other branch's
 mathematical files and ref remain untouched. New modules are independent;
 only the generated All umbrella changes among existing formal files in
-this cycle. The latest disposable integration check is recorded below
-after it completes. No push or publication is authorized by this checkpoint.
+this cycle.
+
+The disposable /tmp/optimization-cycle10-compat preview combines research
+mathematical source 9f2fe12 with that pinned peer revision in an uncommitted
+merge. Only docs/CITATIONS.md, docs/LITERATURE_NAMES.md and
+docs/RESULTS_MATRIX.md conflicted; their contents were regenerated from
+the combined module export. All mathematical sources merge without
+conflicts. The checked combined index tree is
+601133847dcb19dd56a2c4886891db00ff9a2a07.
+
+| combined check | outcome |
+| --- | --- |
+| warnings-as-errors build, examples and regression tests | all 4,576 jobs pass |
+| SPDX, default/umbrella/layering, linters and minimal imports | pass; default 28, All 515 imports |
+| axiom audit including the pinned FixedPointTheorems dependency | 8,600 declarations, 522 modules; only the same three standard axioms |
+| regenerated provenance/classification and literature names | 935/234 records and 782 tagged headline results consistent |
+| pinned statements | all 698 current |
+| new-root Leanchecker replay under combined dependencies | all three roots pass |
+
+The dependency remains pinned at
+d9c3aba7340f21a13df59c61d92bfe9622e40da2. The research branch retains
+its independent import graph and generated indexes; the combined changes
+remain in the disposable preview. Subsequent research edits only add the
+regret counterexample test and documentation, with all 86 Python tests
+passing. No peer ref changes, push or publication were performed.

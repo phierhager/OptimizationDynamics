@@ -32,3 +32,5 @@ jobs:
         run: python research/spectral_precision/audit_resources.py
       - name: Verify Gaussian frames and orientation controls
         run: python research/spectral_precision/audit_gaussian_resources.py
+      - name: Verify weighted geometry and complete coordinate budgets
+        run: python research/spectral_precision/audit_weighted_resources.py

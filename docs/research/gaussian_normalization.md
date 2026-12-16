@@ -217,6 +217,11 @@ storage costs; no algorithm-independent bit-complexity improvement follows.
 
 ## Reproducible resource experiment
 
+This ledger fixes the earlier Gaussian implementation. The later
+[weighted-geometry comparison](height_budget_frames.md) supplies a stronger
+distance-only arithmetic control and separates its benefit from Gaussian
+coordinate realization.
+
 The [saved ledger](../../research/spectral_precision/results/gaussian_resources.json.gz)
 contains 90 complete fresh-process jobs: five policies, six fixed inputs and
 three cyclically ordered repetitions. The policies are raw uniform,
@@ -302,7 +307,7 @@ treated as errors, environment linting, all minimal-import checks, 635 Lean
 headers, and the 9,255-declaration/530-module standard-axiom audit. Citation
 and pin checks cover 932 provenance records, 779 headline declarations and
 668 pinned statements. Fresh registry verification preserves all 859 main
-IDs and 1,209 main proof revisions; the current catalogue has 889 IDs and
+IDs and 1,209 main proof revisions; that checkpoint's catalogue had 889 IDs and
 1,239 revisions. The three review/publication ledgers are byte-identical.
 All 159 Python tooling tests and 207 research tests pass, together with the
 30 saved-artifact checks from the existing research workflows and both

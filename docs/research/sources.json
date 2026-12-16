@@ -512,6 +512,16 @@
       "status": "Complete README inspected as a secondary locator. The repository explicitly describes a conjectural reconstructed definition, excludes the third-party primary texts, and does not claim a proof of Selberg. Reports, code and claimed inequalities were not independently checked. It is not the Ulam primary edition or a replacement for the released Lean proof archive.",
       "used_as_theorem_assumption": false,
       "external_kernel_replay": false
+    },
+    {
+      "key": "GAUSSIAN-COORDINATE-BIT-BUDGET",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Nat/Size.lean",
+      "source_revision": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+      "read_sections": [
+        "lt_size_self, size_le, lt_size and size_pos, lines 72-93"
+      ],
+      "status": "Pinned formal binary-size calculus inspected and reused as established ingredients. Local norm-budget theorem and finite integer-frame application do not establish external mathematical priority.",
+      "external_kernel_replay": false
     }
   ]
 }

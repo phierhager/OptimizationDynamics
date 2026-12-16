@@ -5,7 +5,7 @@ This work covers the 64 objectives in sections 20, 23, and 24 of
 its entire transport and measure-optimization scope is included here. An assessed
 missing theorem is **Open**. **Partial** records an actual restricted theorem or
 an explicitly conditional interface; neither means that the full objective is done.
-The audited P2 snapshot has 28 Partial and 36 Open entries, with none marked Checked.
+The audited P2 snapshot has 29 Partial and 35 Open entries, with none marked Checked.
 
 ## Branch and integration record
 
@@ -74,6 +74,22 @@ The original transition, occupancy, MDP, policy, equilibrium and VI definitions
 are unchanged. Population-dependent dynamics and general measure/PDE potential
 and planning results remain open; the ledger retains Partial status.
 
+## Milestone 3: finite transport attainment and gluing
+
+[The finite transport guide](FINITE_TRANSPORT.md) records nine pinned headlines
+using the original coupling and cost definitions. Feasibility is characterized by
+nonnegative equal total masses, including zero mass. A compact convex coupling
+polytope constructs an optimal plan for any real cost matrix. The explicit joint
+gluing array retains both prescribed pair marginals even at zero intermediate
+mass. Its endpoint coupling and constructed optimal leg plans give a finite
+primal-cost triangle; cost perturbations give mass-scaled value stability.
+Tests include rectangular nonuniform marginals, negative costs, zero mass,
+zero columns, empty types and a concrete failure without feasibility.
+
+General measure disintegration and Polish optimal-plan existence remain open.
+The real-array triangle does not complete the general Wasserstein metric theory,
+and none of these theorems supplies strong duality or Sinkhorn convergence.
+
 ## Incorporated upstream foundation
 
 This branch incorporates upstream `5a39225424281a8e1bbfc128fa26a03b661b1469`,
@@ -114,8 +130,8 @@ SDEs, McKean–Vlasov dynamics and general parabolic PDE control remain open.
 | Next development | Roadmap entries | Required foundations and remaining proof |
 | --- | --- | --- |
 | General potential MFG and control | 20.03, 20.09, 20.12–20.14 | The finite occupancy case is proved in milestone 2. Extend to population-dependent transitions, time-dependent states and general measures after constructing the corresponding dynamics and compactness/regularity theory. |
-| Finite transport and entropy | 23.03–23.07 | Reuse `Transport.IsCoupling`; prove compactness and attainment for arbitrary finite marginals, strong finite duality, entropic strict convexity, actual scaling updates, and convergence with explicitly discharged support assumptions. |
-| Coupling gluing and Wasserstein metric | 23.01–23.03, 23.08 | Audit pinned conditional-kernel/disintegration results; construct a joint law with the prescribed pair marginals, then triangle inequalities, separation, metric domains, and general optimal-plan attainment. |
+| Finite transport duality and entropy | 23.04–23.07 | Compactness, finite attainment and gluing are proved in milestone 3. Prove strong finite duality, entropic strict convexity and minimizers, actual scaling updates, and convergence with explicitly discharged support assumptions. |
+| Coupling gluing and Wasserstein metric | 23.01–23.03, 23.08 | Audit pinned conditional-kernel/disintegration results; extend the proved finite-array gluing to a genuine measure joint law with prescribed pair marginals, then general triangle inequalities, separation, metric domains, and optimal-plan attainment. |
 | General measure optimization and JKO | 23.09–23.16, 23.23 | Establish weak/tight compactness and lower semicontinuity of the actual energies and costs. Instantiate the existing metric minimizing-movement theory after proving the required Wasserstein geometry. |
 | Mean-field approximation and learning | 20.15–20.19, 23.21 | Build actual finite-agent and particle laws, prove concentration/interaction error and propagation estimates, then derive representative-agent deviation bounds. Do not equate finite occupancy consistency with propagation of chaos. |
 | Measure differentiation and MFG PDEs | 20.02, 20.04, 20.11, 20.20–20.23 | Construct distribution-dependent dynamics and law lifts, prove Lions/Wasserstein derivatives, weak forward equations and HJB verification, then master/common-noise systems. Reuse validated P0/P1 ODE, stochastic-calculus and control progress. |

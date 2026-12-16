@@ -370,3 +370,110 @@ info: @ODE.IsCaratheodoryLipschitzOn.forwardSol_backwardSol : ∀ {E : Type u_1}
 -/
 #guard_msgs (whitespace := lax) in
 #check @ODE.IsCaratheodoryLipschitzOn.forwardSol_backwardSol
+
+/--
+info: @OptimizationDynamics.Transport.exists_isCoupling_iff : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α]
+  [inst_1 : Fintype β] {p : α → ℝ} {q : β → ℝ},
+  (∃ π, OptimizationDynamics.Transport.IsCoupling p q π) ↔
+    (∀ (a : α), 0 ≤ p a) ∧ (∀ (b : β), 0 ≤ q b) ∧ ∑ a, p a = ∑ b, q b
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.exists_isCoupling_iff
+
+/--
+info: @OptimizationDynamics.Transport.isCompact_setOf_isCoupling : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α]
+  [inst_1 : Fintype β] (p : α → ℝ) (q : β → ℝ), IsCompact {π | OptimizationDynamics.Transport.IsCoupling p q π}
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.isCompact_setOf_isCoupling
+
+/--
+info: @OptimizationDynamics.Transport.exists_optimalCoupling_of_feasible : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α]
+  [inst_1 : Fintype β] {p : α → ℝ} {q : β → ℝ},
+  (∃ π, OptimizationDynamics.Transport.IsCoupling p q π) →
+    ∀ (c : α → β → ℝ),
+      ∃ π,
+        OptimizationDynamics.Transport.IsCoupling p q π ∧
+          OptimizationDynamics.Transport.transportCost c π = OptimizationDynamics.Transport.optimalTransportCost p q c
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.exists_optimalCoupling_of_feasible
+
+/--
+info: @OptimizationDynamics.Transport.exists_optimalCoupling : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α]
+  [inst_1 : Fintype β] {p : α → ℝ} {q : β → ℝ},
+  (∀ (a : α), 0 ≤ p a) →
+    (∀ (b : β), 0 ≤ q b) →
+      ∑ a, p a = ∑ b, q b →
+        ∀ (c : α → β → ℝ),
+          ∃ π,
+            OptimizationDynamics.Transport.IsCoupling p q π ∧
+              OptimizationDynamics.Transport.transportCost c π =
+                OptimizationDynamics.Transport.optimalTransportCost p q c
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.exists_optimalCoupling
+
+/--
+info: @OptimizationDynamics.Transport.optimalTransportCost_perturbation : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α]
+  [inst_1 : Fintype β] {p : α → ℝ} {q : β → ℝ},
+  (∃ π, OptimizationDynamics.Transport.IsCoupling p q π) →
+    ∀ {C D : α → β → ℝ} {ε : ℝ},
+      (∀ (a : α) (b : β), |C a b - D a b| ≤ ε) →
+        |OptimizationDynamics.Transport.optimalTransportCost p q C -
+              OptimizationDynamics.Transport.optimalTransportCost p q D| ≤
+          (∑ a, p a) * ε
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.optimalTransportCost_perturbation
+
+/--
+info: @OptimizationDynamics.Transport.exists_gluingPlan : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : Fintype α]
+  [inst_1 : Fintype β] [inst_2 : Fintype γ] {p : α → ℝ} {q : β → ℝ} {r : γ → ℝ} {π : α → β → ℝ} {ρ : β → γ → ℝ},
+  OptimizationDynamics.Transport.IsCoupling p q π →
+    OptimizationDynamics.Transport.IsCoupling q r ρ →
+      ∃ Γ,
+        (∀ (a : α) (b : β) (c : γ), 0 ≤ Γ a b c) ∧
+          (∀ (a : α) (b : β), ∑ c, Γ a b c = π a b) ∧ ∀ (b : β) (c : γ), ∑ a, Γ a b c = ρ b c
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.exists_gluingPlan
+
+/--
+info: @OptimizationDynamics.Transport.IsCoupling.gluedCoupling : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3}
+  [inst : Fintype α] [inst_1 : Fintype β] [inst_2 : Fintype γ] {p : α → ℝ} {q : β → ℝ} {r : γ → ℝ} {π : α → β → ℝ}
+  {ρ : β → γ → ℝ},
+  OptimizationDynamics.Transport.IsCoupling p q π →
+    OptimizationDynamics.Transport.IsCoupling q r ρ →
+      OptimizationDynamics.Transport.IsCoupling p r (OptimizationDynamics.Transport.gluedCoupling q π ρ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.IsCoupling.gluedCoupling
+
+/--
+info: @OptimizationDynamics.Transport.transportCost_gluedCoupling_le : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3}
+  [inst : Fintype α] [inst_1 : Fintype β] [inst_2 : Fintype γ] {p : α → ℝ} {q : β → ℝ} {r : γ → ℝ} {π : α → β → ℝ}
+  {ρ : β → γ → ℝ},
+  OptimizationDynamics.Transport.IsCoupling p q π →
+    OptimizationDynamics.Transport.IsCoupling q r ρ →
+      ∀ {C : α → β → ℝ} {D : β → γ → ℝ} {E : α → γ → ℝ},
+        (∀ (a : α) (b : β) (c : γ), E a c ≤ C a b + D b c) →
+          OptimizationDynamics.Transport.transportCost E (OptimizationDynamics.Transport.gluedCoupling q π ρ) ≤
+            OptimizationDynamics.Transport.transportCost C π + OptimizationDynamics.Transport.transportCost D ρ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.transportCost_gluedCoupling_le
+
+/--
+info: @OptimizationDynamics.Transport.optimalTransportCost_triangle : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3}
+  [inst : Fintype α] [inst_1 : Fintype β] [inst_2 : Fintype γ] {p : α → ℝ} {q : β → ℝ} {r : γ → ℝ},
+  (∃ π, OptimizationDynamics.Transport.IsCoupling p q π) →
+    (∃ ρ, OptimizationDynamics.Transport.IsCoupling q r ρ) →
+      ∀ {C : α → β → ℝ} {D : β → γ → ℝ} {E : α → γ → ℝ},
+        (∀ (a : α) (b : β) (c : γ), E a c ≤ C a b + D b c) →
+          OptimizationDynamics.Transport.optimalTransportCost p r E ≤
+            OptimizationDynamics.Transport.optimalTransportCost p q C +
+              OptimizationDynamics.Transport.optimalTransportCost q r D
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.optimalTransportCost_triangle

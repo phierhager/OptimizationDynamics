@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 613 literature results, 2 original results, 262 folklore facts.
+Summary: 613 literature results, 2 original results, 271 folklore facts.
 
 ## Results from the literature
 
@@ -812,8 +812,17 @@ Summary: 613 literature results, 2 original results, 262 folklore facts.
 | `OptimizationDynamics.SubjectiveBayesianGame.isBayesNashEquilibrium_of_tendsto` | **Limits of approximate Bayes–Nash equilibria are Bayes–Nash equilibria.** Let `σ n` be an `ε n`-Bayes–Nash equilibrium of `G n` with `ε n → 0` along a nontrivial filter. If, at every type and action, the interim losses of `G n` along `σ n` converge to those of `G` along `σ` (both for the equilibrium action and for every deviation), and `σ` is measurable with integrable interim losses, then `σ` is a Bayes–Nash equilibrium of `G`. |
 | `OptimizationDynamics.SubjectiveBayesianGame.isNashEquilibrium_exAnteGame_iff` | **Ex-ante equilibrium is interim best response on the support.** For nonnegative weights, a profile is a Nash equilibrium of the ex-ante game if and only if every type of positive weight plays a best response against the other players' strategies. |
 | `OptimizationDynamics.SubjectiveBayesianGame.upperHemicontinuous_bayesNashCorrespondence` | **Upper hemicontinuity of Bayes–Nash equilibria, finitely many signals.** Consider a family `G x` of Bayesian games with subjective beliefs, finitely many players and signals and compact action spaces, whose losses are continuous in the parameter and the action profile and whose belief weights are continuous in the parameter. Then the Bayes–Nash equilibrium correspondence is upper hemicontinuous (strategies carry the topology of pointwise convergence). |
+| `OptimizationDynamics.Transport.IsCoupling.gluedCoupling` | The endpoint marginal is an actual coupling of the endpoint weights. |
+| `OptimizationDynamics.Transport.exists_gluingPlan` | Two finite couplings with a common marginal have a constructed nonnegative joint array with both prescribed pair marginals. No positive-support assumption or pre-existing joint law is needed. |
+| `OptimizationDynamics.Transport.exists_isCoupling_iff` | Finite nonnegative marginals have a coupling exactly when their total masses agree. The proof constructs a normalized product, with explicit zero-mass handling. |
+| `OptimizationDynamics.Transport.exists_optimalCoupling` | Nonnegative finite marginals of equal mass have an actual optimal coupling for every finite real cost matrix, including zero total mass. |
+| `OptimizationDynamics.Transport.exists_optimalCoupling_of_feasible` | Every feasible finite transport problem attains its real optimal value. Costs may have either sign; no minimizing plan is supplied. |
+| `OptimizationDynamics.Transport.isCompact_setOf_isCoupling` | The finite coupling polytope is compact, including when it is empty. |
 | `OptimizationDynamics.Transport.isLeast_quadraticCost` | **The sorted matching is optimal** (finite, equal-weight quadratic Kantorovich problem). If `x` and `y` monovary, the minimum of `N⁻¹ ∑ᵢ ∑ⱼ Pᵢⱼ (x i - y j)²` over doubly stochastic `P` is attained at the identity and equals `N⁻¹ ∑ᵢ (x i - y i)²`, where `N` is the number of points. |
 | `OptimizationDynamics.Transport.lipschitzExpectationBound_of_coupling` | **Lipschitz expectation bound.** If `π` couples `p` and `q` on `α` and `\|f a - f b\| ≤ L c a b` for all `a, b`, then `\|∑ a, p a * f a - ∑ a, q a * f a\| ≤ L * transportCost c π`. |
+| `OptimizationDynamics.Transport.optimalTransportCost_perturbation` | Uniform ground-cost perturbations change the actual optimal transport value by at most total mass times the perturbation, including zero total mass. |
+| `OptimizationDynamics.Transport.optimalTransportCost_triangle` | Finite optimal transport values satisfy a triangle inequality for compatible ground costs. Both leg problems are genuinely feasible, so no empty-infimum junk value or assumed optimizer enters the proof. |
+| `OptimizationDynamics.Transport.transportCost_gluedCoupling_le` | Ground-cost triangle inequalities give a cost bound for the actual glued coupling. Costs may have either sign. |
 | `OptimizationDynamics.VI.IsVISolution.eq_of_isStronglyMonotoneOn` | **Uniqueness of solutions for strongly monotone operators.** If `F` is `μ`-strongly monotone on `s` with `μ > 0`, the variational inequality has at most one solution. |
 | `OptimizationDynamics.VI.IsVISolution.norm_sub_le_dualResidual` | A feasible trial point's dual residual controls its distance to a strongly monotone VI solution, with constant the reciprocal of the positive monotonicity modulus. |
 | `OptimizationDynamics.VI.IsVISolution.norm_sub_le_load_difference` | Two solutions with different constant dual loads differ by at most the load difference divided by the positive strong-monotonicity modulus. Existence is not needed for this estimate. |

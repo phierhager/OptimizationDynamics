@@ -373,7 +373,9 @@ public import OptimizationDynamics.Game.Stochastic.PolicyGradient
 public import OptimizationDynamics.Game.Stochastic.StateDependent
 public import OptimizationDynamics.Game.Stochastic.StateDependentExistence
 public import OptimizationDynamics.Game.Stochastic.ZeroSum
+public import OptimizationDynamics.Game.Transport.Compact
 public import OptimizationDynamics.Game.Transport.Finite
+public import OptimizationDynamics.Game.Transport.Gluing
 public import OptimizationDynamics.Game.Transport.Measure
 public import OptimizationDynamics.Game.VariationalStability
 public import OptimizationDynamics.Game.ZeroSum

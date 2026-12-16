@@ -818,6 +818,16 @@
 "OptimizationDynamics.FiniteMeanFieldGame.isMinOn_socialObjective_iff_equilibrium_marginalCostGame" = "Convex social planner minimum equals equilibrium of the derived marginal-cost game"
 "OptimizationDynamics.FiniteMeanFieldGame.exists_social_minimizer_policy" = "Constructed social-minimizing stationary policy and marginal-cost equilibrium without convexity"
 
+"OptimizationDynamics.Transport.exists_isCoupling_iff" = "Finite coupling feasibility exactly from nonnegative equal-mass marginals including zero mass"
+"OptimizationDynamics.Transport.isCompact_setOf_isCoupling" = "Compact finite coupling polytopes for arbitrary real marginals"
+"OptimizationDynamics.Transport.exists_optimalCoupling_of_feasible" = "Constructed attained finite real transport value from feasible coupling constraints"
+"OptimizationDynamics.Transport.exists_optimalCoupling" = "Constructed optimal finite coupling from nonnegative equal-mass marginal data"
+"OptimizationDynamics.Transport.optimalTransportCost_perturbation" = "Mass-scaled stability of attained finite optimal values under uniform cost perturbations"
+"OptimizationDynamics.Transport.exists_gluingPlan" = "Constructed nonnegative finite joint gluing with both prescribed pair marginals and zero-mass handling"
+"OptimizationDynamics.Transport.IsCoupling.gluedCoupling" = "Actual endpoint coupling of the constructed finite joint gluing"
+"OptimizationDynamics.Transport.transportCost_gluedCoupling_le" = "Triangular cost bound for constructed finite glued couplings with real ground costs"
+"OptimizationDynamics.Transport.optimalTransportCost_triangle" = "Finite primal transport triangle from compatible ground costs and constructed optimal leg plans"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

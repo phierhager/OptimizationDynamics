@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 684 literature results, 2 original results, 426 folklore facts.
+Summary: 684 literature results, 2 original results, 434 folklore facts.
 
 ## Results from the literature
 
@@ -716,6 +716,7 @@ Summary: 684 literature results, 2 original results, 426 folklore facts.
 | `IsCompact.exists_tendsto_of_cauchySeq_of_tendsto_infDist_zero` | **Compact attraction of a Cauchy sequence.** A Cauchy sequence whose distance to a nonempty compact set tends to zero converges to a point of that set. Ambient completeness and membership of the iterates in the compact set are unnecessary. |
 | `LipschitzWith.exists_integral_velocity_hilbert` | **Constructed integral velocities of arbitrary Hilbert-valued Lipschitz curves.** Weak compactness of the native Hilbert-valued L² space identifies an actual integrable velocity representing the original curve at every time in the interval. No finite dimension, target separability or supplied integral representation is required. |
 | `LipschitzWith.hilbert_rademacher` | **Hilbert-valued Rademacher differentiation of real-parameter Lipschitz curves.** The target may be infinite dimensional and nonseparable. The actual integral velocity is constructed first, so no representation or a.e. differentiability is assumed. |
+| `Matrix.IsIrreducible.primitive_of_positive_diagonal` | Native graph irreducibility and original positive diagonal entries construct a strictly positive common power, without a supplied primitive exponent. |
 | `MeasureTheory.AEStronglyMeasurable.apply_of_forall_of_continuousAt` | **Carathéodory superposition measurability.** Almost everywhere strong measurability of the argument, measurability of every fixed-state section, and almost everywhere continuity at the argument imply strong measurability of the composed map. The state space can be any topological space; no global separability hypothesis is imposed. |
 | `MeasureTheory.IsStoppingTime.condExp_stoppedValue` | Deterministic conditional identities transfer to an almost surely finite stopping time through the native stopped sigma-algebra. Integrability is required for the deterministic and stopped variables; no bounded stopping time is assumed. |
 | `MeasureTheory.ProbabilityMeasure.tendsto_of_wassersteinOneEDist` | Vanishing existing Wasserstein-1 cost implies native weak convergence. |
@@ -831,13 +832,20 @@ Summary: 684 literature results, 2 original results, 426 folklore facts.
 | `OptimizationDynamics.FiniteMeanFieldGame.isMinOn_socialObjective_iff_equilibrium_marginalCostGame` | Convex social costs identify the actual planner minima with equilibria of the marginal-cost game, rather than equilibria of the uncorrected game. |
 | `OptimizationDynamics.FiniteMeanFieldGame.marginalCostGame_coupling` | The marginal population cost is the individual running cost plus the externality imposed on the rest of the population. |
 | `OptimizationDynamics.FiniteProbability.exists_invariant_and_unique_poisson_solution` | Every finite Markov chain with a positive common minorization has an invariant law and a unique centered solution of the Poisson equation for each observable. |
+| `OptimizationDynamics.FiniteProbability.irreducible_holding_power_minorization` | **Constructed common-power minorization from original graph data.** Original irreducibility, stochastic rows and positive holding entries produce the power, positive minorization mass and common component used for quantitative mixing. |
 | `OptimizationDynamics.FiniteProbability.markovChain_expected_average_convergence` | The expected empirical average converges to the invariant expectation whenever the centered Poisson equation is solvable. |
 | `OptimizationDynamics.FiniteProbability.markovChain_expected_average_error_le` | A Poisson solution gives an explicit bound for the bias of finite expected averages. |
+| `OptimizationDynamics.FiniteProbability.markovChain_irreducible_holding_mixing` | **Original irreducibility and holding imply quantitative mixing.** The positive common power, minorization, unique invariant probability and mixing bounds are all constructed from the original rows and graph/holding data. |
 | `OptimizationDynamics.FiniteProbability.markovChain_l1_error_le` | Every initial law approaches an invariant law at the Doeblin geometric rate. |
 | `OptimizationDynamics.FiniteProbability.markovChain_l1_mixing_le` | The distance between two evolving probability laws contracts geometrically. |
+| `OptimizationDynamics.FiniteProbability.markovChain_power_l1_error_le` | The invariant law of the original chain has the same geometric block error bound. |
+| `OptimizationDynamics.FiniteProbability.markovChain_power_l1_mixing_le` | A common component in the original transition power controls every horizon, including incomplete blocks through original one-step nonexpansion. |
+| `OptimizationDynamics.FiniteProbability.markovChain_power_total_variation_convergence` | A positive common component after a positive original block gives total-variation convergence. |
+| `OptimizationDynamics.FiniteProbability.markovChain_primitive_mixing` | **Constructed mixing for original primitive finite chains.** Native primitivity constructs the block and common mass; original stochastic rows construct the unique invariant law and every-horizon mixing bound. |
 | `OptimizationDynamics.FiniteProbability.markovChain_sampled_bernstein_concentration` | **Bernstein concentration for original finite Doeblin chains.** The original stochastic rows and minorization construct the invariant law and Poisson bias. The derived row-variance bound gives this empirical tail for every initial law. |
 | `OptimizationDynamics.FiniteProbability.markovChain_sampled_ergodic_concentration` | **Actual-path concentration for original finite Doeblin chains.** Original stochastic rows and a positive common minorization construct the invariant mean and give an explicit two-sided empirical-average tail from every initial law. The Poisson solution and its bound are derived from the original rows. |
 | `OptimizationDynamics.FiniteProbability.markovChain_total_variation_convergence` | Doeblin's condition gives total-variation convergence to the constructed invariant law. |
+| `OptimizationDynamics.FiniteProbability.matrix_irreducible_iff_kernel_count` | **The native irreducibility interfaces agree for original finite chains.** Graph irreducibility of the original stochastic matrix is equivalent to native counting-measure irreducibility of its actual Markov kernel. |
 | `OptimizationDynamics.FiniteStateMarkovGame.exists_coupled_bellman_best_response` | The coupled best-response Bellman equations have an actual common stationary solution. |
 | `OptimizationDynamics.FiniteStateMarkovGame.isMarkovPerfect_iff_bellman_best_response` | Stationary Markov perfection is equivalent to the coupled Bellman best-response equations, with independently randomized opponents and costs minimized at every state. |
 | `OptimizationDynamics.FiniteZeroSumGame.history_saddle_gap_le_residual` | Strategies extracted from any continuation vector have a full-history saddle gap at most twice the Shapley residual divided by `1-discount`. |

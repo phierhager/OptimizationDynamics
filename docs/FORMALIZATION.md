@@ -176,6 +176,11 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 
 ## Stochastic approximation, online learning, and games
 
+- [Native finite irreducibility and powered mixing](FINITE_PRIMITIVE_MIXING.md)
+  identifies original matrix powers with actual kernel powers and connects native
+  graph and counting-measure irreducibility. Original primitive or graph-and-holding
+  data construct unique invariant laws and every-horizon geometric bounds.
+
 - [Self-normalized martingale and sampled-chain confidence](MARTINGALE_SELF_NORMALIZED.md)
   selects the radius from the actual predictable variance through a proved dyadic
   cover and summable failure allocation. The bounds hold at all horizons without

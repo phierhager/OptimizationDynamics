@@ -684,8 +684,8 @@ Entries 20.03 and 20.05–20.08 gain evidence; the P2 snapshot remains 2 Checked
 population paths, finite-player approximation, propagation of chaos, common
 noise, law-dependent potential/planner identities and learning remain separate.
 New upstream `8632900dd1188becf53f03adc8fefbcdd278400c` was observed during
-this work; its native irreducibility/powered-mixing changes are scheduled for
-separate review and validation before incorporation.
+this work; its separately reviewed native irreducibility/powered-mixing
+integration is recorded below.
 
 ## Incorporated upstream foundation
 
@@ -994,6 +994,31 @@ unbounded-increment and sharper-mixture extensions, and applications to actual
 interacting particles or nonlinear mean-field sampling remain separate. Full
 integrated gates precede the merge commit; the first agent's branch and
 dependency pins are unchanged.
+
+## Incorporated native irreducibility and powered mixing
+
+Canonical upstream `8632900dd1188becf53f03adc8fefbcdd278400c` follows exact
+parent `e61b1940d4d73d6afabf8628d91c37f6e51eb4ca`. Its
+[native finite-chain guide](FINITE_PRIMITIVE_MIXING.md) records the exact
+matrix/kernel power and graph/counting-measure irreducibility equivalences.
+Original graph irreducibility and positive holding entries construct a positive
+power; native primitivity also supplies such a power directly. A finite column
+minimum then constructs a positive common component. Existing finite invariant
+existence, Doeblin contraction and original one-step nonexpansion give a unique
+original invariant law, every-horizon geometric block bound and actual limit.
+No invariant law, exponent, minorization or mixing certificate is supplied to
+the raw-data theorems.
+
+All five proof modules and the regression were read in full and are byte-exact
+canonical source. A sparse lazy three-cycle has no positive one-step common
+component, but has a checked two-step rate, including odd horizons; original
+invariant equations identify the constructed uniform law. A periodic toggle
+checks irreducibility without positive holding. All 18 new contracts are
+appended after the 1,161 existing pins, and the complete integrated gates run
+before the merge commit. Entry 4.08 advances Unassessed→Partial; P2 remains
+2 Checked, 37 Partial, 25 Open. General period/gcd and aperiodicity theory and
+general-state mixing remain. No finite-particle or propagation conclusion is
+credited, and the first agent's branch and dependency pins are unchanged.
 
 ## Existing P2 foundations, without inflated coverage
 

@@ -7,7 +7,7 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 255 classified results.
+Summary: 260 classified results.
 
 ## Overview
 
@@ -120,8 +120,13 @@ Summary: 255 classified results.
 
 - **markovTransition**, inExpectation, O(1 / horizon): `OptimizationDynamics.FiniteProbability.markovChain_expected_average_convergence` (folklore)
 - **markovTransition**, inExpectation, 2 times Poisson-bias norm / horizon: `OptimizationDynamics.FiniteProbability.markovChain_expected_average_error_le` (folklore)
+- **markovTransition**, totalVariation, constructed geometric mixing from irreducibility and holding: `OptimizationDynamics.FiniteProbability.markovChain_irreducible_holding_mixing` (folklore)
 - **markovTransition**, totalVariation, (1 - minorization mass)^n times initial distance: `OptimizationDynamics.FiniteProbability.markovChain_l1_error_le` (folklore)
 - **markovTransition**, totalVariation, (1 - minorization mass)^n: `OptimizationDynamics.FiniteProbability.markovChain_l1_mixing_le` (folklore)
+- **markovTransition**, totalVariation, power-minorization block error from the original invariant law: `OptimizationDynamics.FiniteProbability.markovChain_power_l1_error_le` (folklore)
+- **markovTransition**, totalVariation, (1 - power minorization mass)^(horizon / block length): `OptimizationDynamics.FiniteProbability.markovChain_power_l1_mixing_le` (folklore)
+- **markovTransition**, totalVariation, geometric convergence in completed original transition blocks: `OptimizationDynamics.FiniteProbability.markovChain_power_total_variation_convergence` (folklore)
+- **markovTransition**, totalVariation, constructed uniform geometric mixing through a positive power: `OptimizationDynamics.FiniteProbability.markovChain_primitive_mixing` (folklore)
 - **markovTransition**, highProbability, Doeblin Bernstein empirical tail with constructed variance bound: `OptimizationDynamics.FiniteProbability.markovChain_sampled_bernstein_concentration` (folklore)
 - **markovTransition**, highProbability, Doeblin sampled-average exponential tail with explicit bias: `OptimizationDynamics.FiniteProbability.markovChain_sampled_ergodic_concentration` (folklore)
 - **markovTransition**, almostSure, almost-sure actual sampled empirical averages: `OptimizationDynamics.FiniteProbability.markovChain_sampled_ergodic_strong_law` ([norris1997], Section 1.10, ergodic theorem)

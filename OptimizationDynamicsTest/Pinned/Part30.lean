@@ -33,3 +33,244 @@ info: @OptimizationDynamics.FiniteMeanFieldGame.LawDependent.IsEquilibrium.histo
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.FiniteMeanFieldGame.LawDependent.IsEquilibrium.historyReturn_le
+
+/--
+info: @OptimizationDynamics.FiniteProbability.matrix_rows_stochastic_iff : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : DecidableEq S] {K : Matrix S S ℝ},
+  K ∈ Matrix.rowStochastic ℝ S ↔ ∀ (s : S), K s ∈ OptimizationDynamics.simplex S
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.matrix_rows_stochastic_iff
+
+/--
+info: @OptimizationDynamics.FiniteProbability.matrix_power_rows_stochastic : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : DecidableEq S] {K : Matrix S S ℝ},
+  (∀ (s : S), K s ∈ OptimizationDynamics.simplex S) → ∀ (n : ℕ) (s : S), (K ^ n) s ∈ OptimizationDynamics.simplex S
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.matrix_power_rows_stochastic
+
+/--
+info: @OptimizationDynamics.FiniteProbability.mix_matrix_mul : ∀ {S : Type u_1} [inst : Fintype S] (p : S → ℝ)
+  (K L : Matrix S S ℝ),
+  OptimizationDynamics.FiniteProbability.mix p (K * L) =
+    OptimizationDynamics.FiniteProbability.mix (OptimizationDynamics.FiniteProbability.mix p K) L
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.mix_matrix_mul
+
+/--
+info: @OptimizationDynamics.FiniteProbability.iterate_mix_matrix_power : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : DecidableEq S] (K : Matrix S S ℝ) (p : S → ℝ) (n : ℕ),
+  (fun q ↦ OptimizationDynamics.FiniteProbability.mix q K)^[n] p = OptimizationDynamics.FiniteProbability.mix p (K ^ n)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.iterate_mix_matrix_power
+
+/--
+info: @OptimizationDynamics.FiniteProbability.toKernel_singleton : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : MeasurableSpace S] [inst_2 : MeasurableSingletonClass S] {K : Matrix S S ℝ}
+  (hK : ∀ (s : S), K s ∈ OptimizationDynamics.simplex S) (s t : S),
+  ((OptimizationDynamics.FiniteProbability.toKernel hK) s) {t} = ENNReal.ofReal (K s t)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.toKernel_singleton
+
+/--
+info: @OptimizationDynamics.FiniteProbability.kernel_power_singleton : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : DecidableEq S] [inst_2 : MeasurableSpace S] [inst_3 : MeasurableSingletonClass S] {K : Matrix S S ℝ}
+  (hK : ∀ (s : S), K s ∈ OptimizationDynamics.simplex S) (n : ℕ) (s t : S),
+  ((OptimizationDynamics.FiniteProbability.toKernel hK ^ n) s) {t} = ENNReal.ofReal ((K ^ n) s t)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.kernel_power_singleton
+
+/--
+info: @OptimizationDynamics.FiniteProbability.toKernel_matrix_power : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : DecidableEq S] [inst_2 : MeasurableSpace S] [inst_3 : MeasurableSingletonClass S] {K : Matrix S S ℝ}
+  (hK : ∀ (s : S), K s ∈ OptimizationDynamics.simplex S) (n : ℕ),
+  OptimizationDynamics.FiniteProbability.toKernel ⋯ = OptimizationDynamics.FiniteProbability.toKernel hK ^ n
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.toKernel_matrix_power
+
+/--
+info: @OptimizationDynamics.FiniteProbability.kernel_irreducible_of_matrix_irreducible : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : MeasurableSpace S] [inst_2 : MeasurableSingletonClass S] {K : Matrix S S ℝ}
+  (hK : ∀ (s : S), K s ∈ OptimizationDynamics.simplex S),
+  K.IsIrreducible →
+    ∀ (φ : MeasureTheory.Measure S),
+      ProbabilityTheory.Kernel.IsIrreducible φ (OptimizationDynamics.FiniteProbability.toKernel hK)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.kernel_irreducible_of_matrix_irreducible
+
+/--
+info: @OptimizationDynamics.FiniteProbability.matrix_irreducible_of_kernel_irreducible : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : MeasurableSpace S] [inst_2 : MeasurableSingletonClass S] {K : Matrix S S ℝ}
+  (hK : ∀ (s : S), K s ∈ OptimizationDynamics.simplex S),
+  ProbabilityTheory.Kernel.IsIrreducible MeasureTheory.Measure.count
+      (OptimizationDynamics.FiniteProbability.toKernel hK) →
+    K.IsIrreducible
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.matrix_irreducible_of_kernel_irreducible
+
+/--
+info: @OptimizationDynamics.FiniteProbability.matrix_irreducible_iff_kernel_count : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : MeasurableSpace S] [inst_2 : MeasurableSingletonClass S] {K : Matrix S S ℝ}
+  (hK : ∀ (s : S), K s ∈ OptimizationDynamics.simplex S),
+  K.IsIrreducible ↔
+    ProbabilityTheory.Kernel.IsIrreducible MeasureTheory.Measure.count
+      (OptimizationDynamics.FiniteProbability.toKernel hK)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.matrix_irreducible_iff_kernel_count
+
+/--
+info: @Matrix.IsIrreducible.primitive_of_positive_diagonal : ∀ {S : Type u_1} {R : Type u_2} [inst : Fintype S]
+  [inst_1 : DecidableEq S] [inst_2 : Ring R] [inst_3 : LinearOrder R] [IsOrderedRing R] [PosMulStrictMono R]
+  [Nontrivial R] {A : Matrix S S R}, A.IsIrreducible → (∀ (i : S), 0 < A i i) → A.IsPrimitive
+-/
+#guard_msgs (whitespace := lax) in
+#check @Matrix.IsIrreducible.primitive_of_positive_diagonal
+
+/--
+info: @OptimizationDynamics.FiniteProbability.primitive_matrix_minorization : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : DecidableEq S] [Nonempty S] {K : Matrix S S ℝ},
+  (∀ (s : S), K s ∈ OptimizationDynamics.simplex S) →
+    K.IsPrimitive → ∀ (a : S), ∃ N > 0, ∃ δ, 0 < δ ∧ δ ≤ 1 ∧ ∀ (s t : S), δ * Pi.single a 1 t ≤ (K ^ N) s t
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.primitive_matrix_minorization
+
+/--
+info: @OptimizationDynamics.FiniteProbability.irreducible_holding_power_minorization : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : DecidableEq S] [Nonempty S] {K : Matrix S S ℝ},
+  (∀ (s : S), K s ∈ OptimizationDynamics.simplex S) →
+    K.IsIrreducible →
+      (∀ (s : S), 0 < K s s) →
+        ∃ N > 0, ∃ η ∈ OptimizationDynamics.simplex S, ∃ δ, 0 < δ ∧ δ ≤ 1 ∧ ∀ (s t : S), δ * η t ≤ (K ^ N) s t
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.irreducible_holding_power_minorization
+
+/--
+info: @OptimizationDynamics.FiniteProbability.markovChain_power_l1_mixing_le : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : DecidableEq S] {K : Matrix S S ℝ},
+  (∀ (s : S), K s ∈ OptimizationDynamics.simplex S) →
+    ∀ (m : ℕ) {η : S → ℝ},
+      η ∈ OptimizationDynamics.simplex S →
+        ∀ {δ : ℝ},
+          δ ≤ 1 →
+            (∀ (s t : S), δ * η t ≤ (K ^ m) s t) →
+              ∀ {p q : S → ℝ},
+                p ∈ OptimizationDynamics.simplex S →
+                  q ∈ OptimizationDynamics.simplex S →
+                    ∀ (n : ℕ),
+                      OptimizationDynamics.FiniteProbability.l1Distance
+                          ((fun μ ↦ OptimizationDynamics.FiniteProbability.mix μ K)^[n] p)
+                          ((fun μ ↦ OptimizationDynamics.FiniteProbability.mix μ K)^[n] q) ≤
+                        (1 - δ) ^ (n / m) * OptimizationDynamics.FiniteProbability.l1Distance p q
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.markovChain_power_l1_mixing_le
+
+/--
+info: @OptimizationDynamics.FiniteProbability.markovChain_power_l1_error_le : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : DecidableEq S] {K : Matrix S S ℝ},
+  (∀ (s : S), K s ∈ OptimizationDynamics.simplex S) →
+    ∀ (m : ℕ) {η : S → ℝ},
+      η ∈ OptimizationDynamics.simplex S →
+        ∀ {δ : ℝ},
+          δ ≤ 1 →
+            (∀ (s t : S), δ * η t ≤ (K ^ m) s t) →
+              ∀ {p π : S → ℝ},
+                p ∈ OptimizationDynamics.simplex S →
+                  OptimizationDynamics.FiniteProbability.IsInvariant K π →
+                    ∀ (n : ℕ),
+                      OptimizationDynamics.FiniteProbability.l1Distance
+                          ((fun μ ↦ OptimizationDynamics.FiniteProbability.mix μ K)^[n] p) π ≤
+                        (1 - δ) ^ (n / m) * OptimizationDynamics.FiniteProbability.l1Distance p π
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.markovChain_power_l1_error_le
+
+/--
+info: @OptimizationDynamics.FiniteProbability.markovChain_power_total_variation_convergence : ∀ {S : Type u_1}
+  [inst : Fintype S] [inst_1 : DecidableEq S] {K : Matrix S S ℝ},
+  (∀ (s : S), K s ∈ OptimizationDynamics.simplex S) →
+    ∀ {m : ℕ},
+      0 < m →
+        ∀ {η : S → ℝ},
+          η ∈ OptimizationDynamics.simplex S →
+            ∀ {δ : ℝ},
+              0 < δ →
+                δ ≤ 1 →
+                  (∀ (s t : S), δ * η t ≤ (K ^ m) s t) →
+                    ∀ {p π : S → ℝ},
+                      p ∈ OptimizationDynamics.simplex S →
+                        OptimizationDynamics.FiniteProbability.IsInvariant K π →
+                          Filter.Tendsto
+                            (fun n ↦
+                              OptimizationDynamics.FiniteProbability.l1Distance
+                                ((fun μ ↦ OptimizationDynamics.FiniteProbability.mix μ K)^[n] p) π)
+                            Filter.atTop (nhds 0)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.markovChain_power_total_variation_convergence
+
+/--
+info: @OptimizationDynamics.FiniteProbability.markovChain_primitive_mixing : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : DecidableEq S] [Nonempty S] {K : Matrix S S ℝ},
+  (∀ (s : S), K s ∈ OptimizationDynamics.simplex S) →
+    K.IsPrimitive →
+      ∃ π,
+        OptimizationDynamics.FiniteProbability.IsInvariant K π ∧
+          (∀ (q : S → ℝ), OptimizationDynamics.FiniteProbability.IsInvariant K q → q = π) ∧
+            ∃ m > 0,
+              ∃ δ,
+                0 < δ ∧
+                  δ ≤ 1 ∧
+                    (∀ p ∈ OptimizationDynamics.simplex S,
+                        ∀ (n : ℕ),
+                          OptimizationDynamics.FiniteProbability.l1Distance
+                              ((fun μ ↦ OptimizationDynamics.FiniteProbability.mix μ K)^[n] p) π ≤
+                            (1 - δ) ^ (n / m) * OptimizationDynamics.FiniteProbability.l1Distance p π) ∧
+                      ∀ p ∈ OptimizationDynamics.simplex S,
+                        Filter.Tendsto
+                          (fun n ↦
+                            OptimizationDynamics.FiniteProbability.l1Distance
+                              ((fun μ ↦ OptimizationDynamics.FiniteProbability.mix μ K)^[n] p) π)
+                          Filter.atTop (nhds 0)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.markovChain_primitive_mixing
+
+/--
+info: @OptimizationDynamics.FiniteProbability.markovChain_irreducible_holding_mixing : ∀ {S : Type u_1} [inst : Fintype S]
+  [Nonempty S] {K : Matrix S S ℝ},
+  (∀ (s : S), K s ∈ OptimizationDynamics.simplex S) →
+    K.IsIrreducible →
+      (∀ (s : S), 0 < K s s) →
+        ∃ π,
+          OptimizationDynamics.FiniteProbability.IsInvariant K π ∧
+            (∀ (q : S → ℝ), OptimizationDynamics.FiniteProbability.IsInvariant K q → q = π) ∧
+              ∃ m > 0,
+                ∃ δ,
+                  0 < δ ∧
+                    δ ≤ 1 ∧
+                      (∀ p ∈ OptimizationDynamics.simplex S,
+                          ∀ (n : ℕ),
+                            OptimizationDynamics.FiniteProbability.l1Distance
+                                ((fun μ ↦ OptimizationDynamics.FiniteProbability.mix μ K)^[n] p) π ≤
+                              (1 - δ) ^ (n / m) * OptimizationDynamics.FiniteProbability.l1Distance p π) ∧
+                        ∀ p ∈ OptimizationDynamics.simplex S,
+                          Filter.Tendsto
+                            (fun n ↦
+                              OptimizationDynamics.FiniteProbability.l1Distance
+                                ((fun μ ↦ OptimizationDynamics.FiniteProbability.mix μ K)^[n] p) π)
+                            Filter.atTop (nhds 0)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.markovChain_irreducible_holding_mixing

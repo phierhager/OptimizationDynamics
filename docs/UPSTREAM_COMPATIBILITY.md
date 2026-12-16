@@ -1849,3 +1849,55 @@ gains actual variance-adaptive confidence evidence; P2 labels stay unchanged.
 Full integrated gates precede the merge commit. The first agent's branch and
 dependency pins are unchanged. These shared bounds alone establish no particle,
 propagation-of-chaos or nonlinear mean-field sampling conclusion.
+
+
+## Native matrix, graph and kernel interfaces for powered mixing
+
+The audit found the required structures already present in the pin:
+`Matrix.rowStochastic`, `Matrix.IsIrreducible`, `Matrix.IsPrimitive` and
+`Kernel.IsIrreducible`. The [matrix bridge](../OptimizationDynamics/Probability/FiniteKernelMatrix.lean)
+reuses native submonoid power closure, `Matrix.vecMul_vecMul`,
+`Kernel.pow_succ_apply_eq_lintegral`, `lintegral_fintype`, PMF singleton masses
+and `Measure.ext_of_singleton`. Every original matrix power defines exactly
+the native kernel power. No matrix or Markov-power engine is duplicated.
+
+The native graph criterion `isIrreducible_iff_exists_pow_pos` connects the
+[existing irreducibility objects](../OptimizationDynamics/Probability/FiniteIrreducible.lean).
+The native kernel definition allows time zero, so the converse uses original
+stochastic mass to construct positive return paths. The
+[positive-holding extension](../OptimizationDynamics/ForMathlib/LinearAlgebra/Matrix/Primitive.lean)
+uses native positive matrix-power entries and finite supremum to construct a
+common primitive exponent; no quiver/path theory is rebuilt. Native finite
+infimum constructs a positive common column component of the original power.
+
+The [powered convergence module](../OptimizationDynamics/Convergence/MarkovChain/Primitive.lean)
+reuses the existing finite Doeblin theorem, original one-step nonexpansion,
+native function iterate identities and `IsInvariant.unique_of_minorization`.
+The original chain's invariant law is constructed by the existing finite
+existence theorem. Complete blocks and remaining original steps give the
+natural-division exponent at every horizon. The [regressions](FINITE_PRIMITIVE_MIXING.md)
+prove absence of any one-step common component for a lazy three-cycle while
+obtaining a two-step rate, identify its constructed uniform invariant law,
+and retain a periodic irreducible toggle. General period/gcd calculus and
+general-state mixing are not claimed. The toolchain and dependencies are unchanged.
+
+
+### Integrated native powered mixing on the P2 branch
+
+The independent P2 branch incorporates canonical upstream
+`8632900dd1188becf53f03adc8fefbcdd278400c`, whose exact parent is
+`e61b1940d4d73d6afabf8628d91c37f6e51eb4ca`. All five new proof modules and
+the regression are retained byte-for-byte after full review. The canonical
+tree and commit objects are independently reproduced exactly from the published
+changes and metadata. No first-agent branch ref is changed.
+
+All 18 incoming contracts are appended after all 1,161 prior pins, including the
+original law-dependent MFG equilibrium, Sinkhorn, Sobolev and actual probability
+contracts. Original transport metrics, gluing and completeness, MFG occupancy
+and full-history APIs, and existing one-step mixing contracts are unchanged.
+Entry 4.08 advances Unassessed→Partial and 4.10 gains original powered-mixing
+evidence; P2 status labels are unchanged. The full integrated gates precede the
+merge commit. Primitivity, or the sufficient graph-and-positive-holding criterion,
+is explicit; general return-time period/gcd theory and general-state mixing
+remain. This finite-chain foundation alone establishes no interacting particle,
+propagation-of-chaos or nonlinear mean-field sampling conclusion.

@@ -4766,6 +4766,153 @@
       ]
     },
     {
+      "id": "ODR-040f4493390f573b9672625dfd3aff84",
+      "introduced": {
+        "commit": "c4ec4a1003eee19675191b13c5e5776a1c8b03f1",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/FiniteMeasure.lean",
+        "declaration_token": "isProbabilityMeasure_weightMeasure",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Transport.isProbabilityMeasure_weightMeasure",
+      "bindings": [
+        "OptimizationDynamics.Transport.isProbabilityMeasure_weightMeasure"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "isProbabilityMeasure weightMeasure",
+          "statement": "The existing weighted Dirac construction preserves probability mass. ",
+          "assumptions": [
+            "Parameter A: Type u_1",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.2026961736._hygCtx._hyg.4: Fintype A",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.2026961736._hygCtx._hyg.10: MeasurableSpace A",
+            "Parameter p: A → ℝ",
+            "Hypothesis hp: p ∈ OptimizationDynamics.simplex A"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes standard finite-measure atomic representation, marginal identities, integration and finite transport identification. Native measures and couplings are represented by their actual atom masses; the original compact finite transport theorem supplies feasibility and attainment for the exact native infimum. No new mathematical result, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Transport.isProbabilityMeasure_weightMeasure; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/c4ec4a1003eee19675191b13c5e5776a1c8b03f1/OptimizationDynamics/Game/Transport/FiniteMeasure.lean#L76"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or guessed authorship is asserted. The native robust-optimization statements treat finite metric spaces and finite nonnegative real radii. Continuous-state and noncompact problems, unbounded payoff integrability, other Wasserstein orders, statistical calibration and numerical guarantees remain separate scope. Auxiliary atomic results retain their exact quantified finiteness hypotheses; the complete formal type is authoritative.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the quantified Lean statements, native singleton masses and coupling definitions, original finite transport and attained Sion dependencies, proofs and independent two-point regressions; no external novelty survey.",
+            "potential_contribution": "Reusable checked bridges between native finite measures, actual atomic weights and the existing finite transport API, with exact original marginal/cost preservation and permanent theorem contracts. Formal verification and API integration are the assessed contributions."
+          },
+          "version": 1,
+          "formal_statement": "∀ {A : Type u_1} [inst : Fintype.{u_1} A] [inst_1 : MeasurableSpace.{u_1} A] {p : A → Real},\n  @Membership.mem.{u_1, u_1} (A → Real) (Set.{u_1} (A → Real)) (@Set.instMembership.{u_1} (A → Real))\n      (@OptimizationDynamics.simplex.{u_1} A inst) p →\n    @MeasureTheory.IsProbabilityMeasure.{u_1} A inst_1\n      (@OptimizationDynamics.Transport.weightMeasure.{u_1} A inst inst_1 p)",
+          "statement_fingerprint": "5ab57a3b631b7cdc59d665d6d611fa271cf1ccfee5021e520f51db7bb3ce9158",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "c4ec4a1003eee19675191b13c5e5776a1c8b03f1",
+            "path": "OptimizationDynamics/Game/Transport/FiniteMeasure.lean",
+            "line": 76,
+            "end_line": 83,
+            "source_sha256": "382d14ed39826b2a6c71b1027d4494a8bc62c04a9fbe7bab65e15b6e3057e4c6",
+            "declaration": "OptimizationDynamics.Transport.isProbabilityMeasure_weightMeasure",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "9fac362ec50fc77aae9a0c0bd6fe77d26f89e3b6c248c907bae69eb18d046bcf",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.Transport.weightMeasure",
+              "fingerprint": "8e82624de979654dbda4d1005d9055001983503edfb83e8864eb12b6c417f15b"
+            },
+            {
+              "decl": "OptimizationDynamics.Transport.weightMeasure._proof_1",
+              "fingerprint": "bc48aa0c864249975be09e1ee933e26b39fcae988aa4086cd511794029b2b624"
+            },
+            {
+              "decl": "OptimizationDynamics.simplex",
+              "fingerprint": "019f2b6c24eba371aca63f5053b10d2f4c81c86d349358c74975953b18b91c65"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-046b52aa101d58cdbfd76842a39635b5",
       "introduced": {
         "commit": "01cf8146a3b2d65ebd1723c23f1ac6c4adf6ebaa",
@@ -39137,6 +39284,158 @@
       ]
     },
     {
+      "id": "ODR-2ef503e677e751d8bb9a3349b8a5e73a",
+      "introduced": {
+        "commit": "c4ec4a1003eee19675191b13c5e5776a1c8b03f1",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/Robust.lean",
+        "declaration_token": "exists_wasserstein_robust_primal_dual",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Transport.exists_wasserstein_robust_primal_dual",
+      "bindings": [
+        "OptimizationDynamics.Transport.exists_wasserstein_robust_primal_dual"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Attained finite native Wasserstein robust primal and dual optimization",
+          "statement": "**Attained finite native Wasserstein robust duality.** Original probability\nmass, an arbitrary payoff and a nonnegative finite radius construct an actual\nworst-case native law, nonnegative multiplier and exact finite row-max potential.\nTheir values agree; they dominate every original law in the native Wasserstein\nball and minimize over every feasible dual pair. Complementary slackness uses\nthe actual native Wasserstein cost. Radius zero and zero source weights are included. ",
+          "assumptions": [
+            "Parameter A: Type u_1",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.Robust.263331575._hygCtx._hyg.6: MetricSpace A",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.Robust.263331575._hygCtx._hyg.9: MeasurableSpace A",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.Robust.263331575._hygCtx._hyg.12: MeasurableSingletonClass A",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.Robust.263331575._hygCtx._hyg.15: Finite A",
+            "Parameter μ: MeasureTheory.Measure A",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.Robust.263331575._hygCtx._hyg.20: MeasureTheory.IsProbabilityMeasure μ",
+            "Parameter f: A → ℝ",
+            "Parameter ρ: ℝ",
+            "Hypothesis hρ: 0 ≤ ρ"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes classical finite Wasserstein robust optimization and weak/strong duality. Original probability and payoff data derive the global finite Lipschitz bound, actual optimizer and multiplier; exact coupling identification retains every native competing law and actual Wasserstein complementary slackness. No new mathematical result, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Transport.exists_wasserstein_robust_primal_dual; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/c4ec4a1003eee19675191b13c5e5776a1c8b03f1/OptimizationDynamics/Game/Transport/Robust.lean#L370"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or guessed authorship is asserted. The native robust-optimization statements treat finite metric spaces and finite nonnegative real radii. Continuous-state and noncompact problems, unbounded payoff integrability, other Wasserstein orders, statistical calibration and numerical guarantees remain separate scope. Auxiliary atomic results retain their exact quantified finiteness hypotheses; the complete formal type is authoritative.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the quantified Lean statements, native singleton masses and coupling definitions, original finite transport and attained Sion dependencies, proofs and independent two-point regressions; no external novelty survey.",
+            "potential_contribution": "Reusable machine-checked optimization over the actual native finite Wasserstein ball, including radius zero and zero source weights, exact hypotheses, both attained global comparisons, native complementary slackness and independently computed distances, robust values and multipliers."
+          },
+          "version": 1,
+          "formal_statement": "∀ {A : Type u_1} [inst : MetricSpace.{u_1} A] [inst_1 : MeasurableSpace.{u_1} A]\n  [@MeasurableSingletonClass.{u_1} A inst_1] [Finite.{u_1 + 1} A] (μ : @MeasureTheory.Measure.{u_1} A inst_1)\n  [@MeasureTheory.IsProbabilityMeasure.{u_1} A inst_1 μ] (f : A → Real) {ρ : Real},\n  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ρ →\n    ∃ ν ℓ v,\n      And\n        (@LE.le.{0} ENNReal ENNReal.instLE\n          (@ProbabilityTheory.wassersteinOneEDist.{u_1} A\n            (@EMetricSpace.toPseudoEMetricSpace.{u_1} A (@MetricSpace.toEMetricSpace.{u_1} A inst)) inst_1 μ\n            (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} A inst_1 ν))\n          (ENNReal.ofReal ρ))\n        (And (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ℓ)\n          (And\n            (∀ (i j : A),\n              @LE.le.{0} Real Real.instLE\n                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (f j)\n                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) ℓ\n                    (@Dist.dist.{u_1} A\n                      (@PseudoMetricSpace.toDist.{u_1} A (@MetricSpace.toPseudoMetricSpace.{u_1} A inst)) i j)))\n                (v i))\n            (And\n              (∀ (i : A),\n                ∃ j,\n                  @Eq.{1} Real (v i)\n                    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (f j)\n                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) ℓ\n                        (@Dist.dist.{u_1} A\n                          (@PseudoMetricSpace.toDist.{u_1} A (@MetricSpace.toPseudoMetricSpace.{u_1} A inst)) i j))))\n              (And\n                (@Eq.{1} Real\n                  (@MeasureTheory.integral.{u_1, 0} A Real Real.normedAddCommGroup\n                    (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike\n                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)\n                      (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))\n                    inst_1 (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} A inst_1 ν) fun a => f a)\n                  (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) ℓ ρ)\n                    (@MeasureTheory.integral.{u_1, 0} A Real Real.normedAddCommGroup\n                      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike\n                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)\n                        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))\n                      inst_1 μ fun a => v a)))\n                (And\n                  (@Eq.{1} Real\n                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) ℓ\n                      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) ρ\n                        (@ProbabilityTheory.wassersteinOneEDist.{u_1} A\n                            (@EMetricSpace.toPseudoEMetricSpace.{u_1} A (@MetricSpace.toEMetricSpace.{u_1} A inst))\n                            inst_1 μ (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} A inst_1 ν)).toReal))\n                    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))\n                  (And\n                    (∀ (η : @MeasureTheory.ProbabilityMeasure.{u_1} A inst_1),\n                      @LE.le.{0} ENNReal ENNReal.instLE\n                          (@ProbabilityTheory.wassersteinOneEDist.{u_1} A\n                            (@EMetricSpace.toPseudoEMetricSpace.{u_1} A (@MetricSpace.toEMetricSpace.{u_1} A inst))\n                            inst_1 μ (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} A inst_1 η))\n                          (ENNReal.ofReal ρ) →\n                        @LE.le.{0} Real Real.instLE\n                          (@MeasureTheory.integral.{u_1, 0} A Real Real.normedAddCommGroup\n                            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike\n                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)\n                              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))\n                            inst_1 (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} A inst_1 η) fun a => f a)\n                          (@MeasureTheory.integral.{u_1, 0} A Real Real.normedAddCommGroup\n                            (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike\n                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)\n                              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))\n                            inst_1 (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} A inst_1 ν) fun a => f a))\n                    (∀ (r : Real) (w : A → Real),\n                      @LE.le.{0} Real Real.instLE\n                          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) r →\n                        (∀ (i j : A),\n                            @LE.le.{0} Real Real.instLE\n                              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (f j)\n                                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) r\n                                  (@Dist.dist.{u_1} A\n                                    (@PseudoMetricSpace.toDist.{u_1} A (@MetricSpace.toPseudoMetricSpace.{u_1} A inst))\n                                    i j)))\n                              (w i)) →\n                          @LE.le.{0} Real Real.instLE\n                            (@MeasureTheory.integral.{u_1, 0} A Real Real.normedAddCommGroup\n                              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike\n                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)\n                                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))\n                              inst_1 (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} A inst_1 ν) fun a => f a)\n                            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) r ρ)\n                              (@MeasureTheory.integral.{u_1, 0} A Real Real.normedAddCommGroup\n                                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike\n                                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)\n                                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))\n                                inst_1 μ fun a => w a)))))))))",
+          "statement_fingerprint": "f0c0f0c7b0eeff10bb89414c4eb6ea15276d9d4a6042204638831c57cd2d57bb",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "c4ec4a1003eee19675191b13c5e5776a1c8b03f1",
+            "path": "OptimizationDynamics/Game/Transport/Robust.lean",
+            "line": 370,
+            "end_line": 412,
+            "source_sha256": "d495493bf4ea6a963d931ac671c3dbf41713b104e6ea217c605f2622defa5608",
+            "declaration": "OptimizationDynamics.Transport.exists_wasserstein_robust_primal_dual",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "76ee363ccb80455b76784d354100472f9c24d0d5b2ce0668167d3697fe916943",
+          "semantic_dependencies": [
+            {
+              "decl": "ProbabilityTheory.IsCoupling",
+              "fingerprint": "4e79c95f9a818289e798164e8acd3362d5b42a42a3e651ad37b10c8c64ae7e32"
+            },
+            {
+              "decl": "ProbabilityTheory.IsCoupling.mk",
+              "fingerprint": "75c04b2b0647ea3bba19dd3a17a2749d160d7471022659f18c1b17b184fb3a74"
+            },
+            {
+              "decl": "ProbabilityTheory.wassersteinOneEDist",
+              "fingerprint": "98a7973977636c27e91d89eecefba8b19bf9112eee9f553df06e162dd4fd110c"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-2efc66c9009153d8b0fc0f5c22a0c827",
       "introduced": {
         "commit": "2ebecb0d200104282eabd1d71a6fb0dedc4f46c0",
@@ -41823,6 +42122,173 @@
             {
               "decl": "OptimizationDynamics.ConvexDuality.fenchelDualValue._proof_1",
               "fingerprint": "77588e28b555fadc38ae465931cec9c77df9336416501e047f54153286a76602"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-32c0ea6f4ecb5673808bd51926efef13",
+      "introduced": {
+        "commit": "c4ec4a1003eee19675191b13c5e5776a1c8b03f1",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/FiniteMeasure.lean",
+        "declaration_token": "wassersteinOneEDist_eq_finite_cost",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Transport.wassersteinOneEDist_eq_finite_cost",
+      "bindings": [
+        "OptimizationDynamics.Transport.wassersteinOneEDist_eq_finite_cost"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Exact finite native Wasserstein transport identification",
+          "statement": "**Exact finite native Wasserstein identification.** The existing infimum over\nall native measure couplings equals the existing finite optimal transport value\nof the actual marginal atoms. Feasibility and an optimal finite plan are derived. ",
+          "assumptions": [
+            "Parameter A: Type u_1",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.1298379582._hygCtx._hyg.4: Fintype A",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.1298379582._hygCtx._hyg.10: MeasurableSpace A",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.1298379582._hygCtx._hyg.16: MeasurableSingletonClass A",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.1298379582._hygCtx._hyg.22: MetricSpace A",
+            "Parameter μ: MeasureTheory.Measure A",
+            "Parameter ν: MeasureTheory.Measure A",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.1298379582._hygCtx._hyg.29: MeasureTheory.IsProbabilityMeasure μ",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.1298379582._hygCtx._hyg.32: MeasureTheory.IsProbabilityMeasure ν"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes standard finite-measure atomic representation, marginal identities, integration and finite transport identification. Native measures and couplings are represented by their actual atom masses; the original compact finite transport theorem supplies feasibility and attainment for the exact native infimum. No new mathematical result, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Transport.wassersteinOneEDist_eq_finite_cost; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/c4ec4a1003eee19675191b13c5e5776a1c8b03f1/OptimizationDynamics/Game/Transport/FiniteMeasure.lean#L137"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or guessed authorship is asserted. The native robust-optimization statements treat finite metric spaces and finite nonnegative real radii. Continuous-state and noncompact problems, unbounded payoff integrability, other Wasserstein orders, statistical calibration and numerical guarantees remain separate scope. Auxiliary atomic results retain their exact quantified finiteness hypotheses; the complete formal type is authoritative.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the quantified Lean statements, native singleton masses and coupling definitions, original finite transport and attained Sion dependencies, proofs and independent two-point regressions; no external novelty survey.",
+            "potential_contribution": "Reusable checked bridges between native finite measures, actual atomic weights and the existing finite transport API, with exact original marginal/cost preservation and permanent theorem contracts. Formal verification and API integration are the assessed contributions."
+          },
+          "version": 1,
+          "formal_statement": "∀ {A : Type u_1} [inst : Fintype.{u_1} A] [inst_1 : MeasurableSpace.{u_1} A] [@MeasurableSingletonClass.{u_1} A inst_1]\n  [inst_3 : MetricSpace.{u_1} A] (μ ν : @MeasureTheory.Measure.{u_1} A inst_1)\n  [@MeasureTheory.IsProbabilityMeasure.{u_1} A inst_1 μ] [@MeasureTheory.IsProbabilityMeasure.{u_1} A inst_1 ν],\n  @Eq.{1} ENNReal\n    (@ProbabilityTheory.wassersteinOneEDist.{u_1} A\n      (@EMetricSpace.toPseudoEMetricSpace.{u_1} A (@MetricSpace.toEMetricSpace.{u_1} A inst_3)) inst_1 μ ν)\n    (ENNReal.ofReal\n      (@OptimizationDynamics.Transport.optimalTransportCost.{u_1, u_1} A A inst inst\n        (@OptimizationDynamics.Transport.atomWeights.{u_1} A inst_1 μ)\n        (@OptimizationDynamics.Transport.atomWeights.{u_1} A inst_1 ν) fun a b =>\n        @Dist.dist.{u_1} A (@PseudoMetricSpace.toDist.{u_1} A (@MetricSpace.toPseudoMetricSpace.{u_1} A inst_3)) a b))",
+          "statement_fingerprint": "09a0037953511df0afd7c38ec1ba9c82572861f90be60102496f99dc2f7aace9",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "c4ec4a1003eee19675191b13c5e5776a1c8b03f1",
+            "path": "OptimizationDynamics/Game/Transport/FiniteMeasure.lean",
+            "line": 137,
+            "end_line": 154,
+            "source_sha256": "382d14ed39826b2a6c71b1027d4494a8bc62c04a9fbe7bab65e15b6e3057e4c6",
+            "declaration": "OptimizationDynamics.Transport.wassersteinOneEDist_eq_finite_cost",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "ad61126cf63af18fcd33e7e358cb31f4430181cf7a1d796b089a8dac3d48437d",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.Transport.IsCoupling",
+              "fingerprint": "1c86b61cfe8399f945804b60a5e14011179d79246188f4f24d33976e95f02c45"
+            },
+            {
+              "decl": "OptimizationDynamics.Transport.atomWeights",
+              "fingerprint": "be144f25584552e107efe5b7647155c6446589a3b33e989c73ca4cd1e90fad32"
+            },
+            {
+              "decl": "OptimizationDynamics.Transport.optimalTransportCost",
+              "fingerprint": "dac7d40c68ca45c176eb803dfc4d6f4a33882f930786ed8724af1ed47d3b5b53"
+            },
+            {
+              "decl": "OptimizationDynamics.Transport.transportCost",
+              "fingerprint": "7fae68201df80abc92bdb5bd60e17e60477b04a5d96cdf66e010f5db21dd473f"
+            },
+            {
+              "decl": "ProbabilityTheory.IsCoupling",
+              "fingerprint": "4e79c95f9a818289e798164e8acd3362d5b42a42a3e651ad37b10c8c64ae7e32"
+            },
+            {
+              "decl": "ProbabilityTheory.IsCoupling.mk",
+              "fingerprint": "75c04b2b0647ea3bba19dd3a17a2749d160d7471022659f18c1b17b184fb3a74"
+            },
+            {
+              "decl": "ProbabilityTheory.wassersteinOneEDist",
+              "fingerprint": "98a7973977636c27e91d89eecefba8b19bf9112eee9f553df06e162dd4fd110c"
             }
           ],
           "dependency_pins": [
@@ -44933,6 +45399,151 @@
             {
               "decl": "OptimizationDynamics.optimisticMirrorDescentOn",
               "fingerprint": "c91315749ff48116f86323523a9287d75b86e9486455a4cd2087d4145804b2a5"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-3704947896005dd681a2c924a99b055e",
+      "introduced": {
+        "commit": "c4ec4a1003eee19675191b13c5e5776a1c8b03f1",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/FiniteMeasure.lean",
+        "declaration_token": "weightMeasure_real_singleton",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Transport.weightMeasure_real_singleton",
+      "bindings": [
+        "OptimizationDynamics.Transport.weightMeasure_real_singleton"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "weightMeasure real singleton",
+          "statement": "A nonnegative finite weight vector is recovered from its original weighted\nDirac measure, including zero entries. ",
+          "assumptions": [
+            "Parameter A: Type u_1",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.2785370618._hygCtx._hyg.4: Fintype A",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.2785370618._hygCtx._hyg.10: MeasurableSpace A",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.2785370618._hygCtx._hyg.16: MeasurableSingletonClass A",
+            "Parameter p: A → ℝ",
+            "Hypothesis hp: ∀ (a : A), 0 ≤ p a",
+            "Parameter a: A"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes standard finite-measure atomic representation, marginal identities, integration and finite transport identification. Native measures and couplings are represented by their actual atom masses; the original compact finite transport theorem supplies feasibility and attainment for the exact native infimum. No new mathematical result, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Transport.weightMeasure_real_singleton; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/c4ec4a1003eee19675191b13c5e5776a1c8b03f1/OptimizationDynamics/Game/Transport/FiniteMeasure.lean#L58"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or guessed authorship is asserted. The native robust-optimization statements treat finite metric spaces and finite nonnegative real radii. Continuous-state and noncompact problems, unbounded payoff integrability, other Wasserstein orders, statistical calibration and numerical guarantees remain separate scope. Auxiliary atomic results retain their exact quantified finiteness hypotheses; the complete formal type is authoritative.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the quantified Lean statements, native singleton masses and coupling definitions, original finite transport and attained Sion dependencies, proofs and independent two-point regressions; no external novelty survey.",
+            "potential_contribution": "Reusable checked bridges between native finite measures, actual atomic weights and the existing finite transport API, with exact original marginal/cost preservation and permanent theorem contracts. Formal verification and API integration are the assessed contributions."
+          },
+          "version": 1,
+          "formal_statement": "∀ {A : Type u_1} [inst : Fintype.{u_1} A] [inst_1 : MeasurableSpace.{u_1} A] [@MeasurableSingletonClass.{u_1} A inst_1]\n  (p : A → Real),\n  (∀ (a : A),\n      @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (p a)) →\n    ∀ (a : A),\n      @Eq.{1} Real\n        (@MeasureTheory.Measure.real.{u_1} A inst_1\n          (@OptimizationDynamics.Transport.weightMeasure.{u_1} A inst inst_1 p)\n          (@Singleton.singleton.{u_1, u_1} A (Set.{u_1} A) (@Set.instSingletonSet.{u_1} A) a))\n        (p a)",
+          "statement_fingerprint": "344c9c9e00406699e86376d28ec9a3ce5e320f809700e01619acb1be1b1c9a40",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "c4ec4a1003eee19675191b13c5e5776a1c8b03f1",
+            "path": "OptimizationDynamics/Game/Transport/FiniteMeasure.lean",
+            "line": 58,
+            "end_line": 65,
+            "source_sha256": "382d14ed39826b2a6c71b1027d4494a8bc62c04a9fbe7bab65e15b6e3057e4c6",
+            "declaration": "OptimizationDynamics.Transport.weightMeasure_real_singleton",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "2c6f3edf76fadfde7d82414b92fd44ce008333f9c329281e00a067c643d94694",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.Transport.weightMeasure",
+              "fingerprint": "8e82624de979654dbda4d1005d9055001983503edfb83e8864eb12b6c417f15b"
+            },
+            {
+              "decl": "OptimizationDynamics.Transport.weightMeasure._proof_1",
+              "fingerprint": "bc48aa0c864249975be09e1ee933e26b39fcae988aa4086cd511794029b2b624"
             }
           ],
           "dependency_pins": [
@@ -75682,6 +76293,154 @@
       ]
     },
     {
+      "id": "ODR-5b119c9824155a5582a576866d09b670",
+      "introduced": {
+        "commit": "c4ec4a1003eee19675191b13c5e5776a1c8b03f1",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/FiniteMeasure.lean",
+        "declaration_token": "weightMeasure_atomWeights",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Transport.weightMeasure_atomWeights",
+      "bindings": [
+        "OptimizationDynamics.Transport.weightMeasure_atomWeights"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "weightMeasure atomWeights",
+          "statement": "Every finite native measure on a finite measurable discrete space is exactly\nthe existing weighted Dirac measure of its actual atom masses. ",
+          "assumptions": [
+            "Parameter A: Type u_1",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.1327182190._hygCtx._hyg.4: Fintype A",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.1327182190._hygCtx._hyg.10: MeasurableSpace A",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.1327182190._hygCtx._hyg.16: MeasurableSingletonClass A",
+            "Parameter μ: MeasureTheory.Measure A",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.1327182190._hygCtx._hyg.24: MeasureTheory.IsFiniteMeasure μ"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes standard finite-measure atomic representation, marginal identities, integration and finite transport identification. Native measures and couplings are represented by their actual atom masses; the original compact finite transport theorem supplies feasibility and attainment for the exact native infimum. No new mathematical result, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Transport.weightMeasure_atomWeights; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/c4ec4a1003eee19675191b13c5e5776a1c8b03f1/OptimizationDynamics/Game/Transport/FiniteMeasure.lean#L47"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or guessed authorship is asserted. The native robust-optimization statements treat finite metric spaces and finite nonnegative real radii. Continuous-state and noncompact problems, unbounded payoff integrability, other Wasserstein orders, statistical calibration and numerical guarantees remain separate scope. Auxiliary atomic results retain their exact quantified finiteness hypotheses; the complete formal type is authoritative.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the quantified Lean statements, native singleton masses and coupling definitions, original finite transport and attained Sion dependencies, proofs and independent two-point regressions; no external novelty survey.",
+            "potential_contribution": "Reusable checked bridges between native finite measures, actual atomic weights and the existing finite transport API, with exact original marginal/cost preservation and permanent theorem contracts. Formal verification and API integration are the assessed contributions."
+          },
+          "version": 1,
+          "formal_statement": "∀ {A : Type u_1} [inst : Fintype.{u_1} A] [inst_1 : MeasurableSpace.{u_1} A] [@MeasurableSingletonClass.{u_1} A inst_1]\n  (μ : @MeasureTheory.Measure.{u_1} A inst_1) [@MeasureTheory.IsFiniteMeasure.{u_1} A inst_1 μ],\n  @Eq.{u_1 + 1} (@MeasureTheory.Measure.{u_1} A inst_1)\n    (@OptimizationDynamics.Transport.weightMeasure.{u_1} A inst inst_1\n      (@OptimizationDynamics.Transport.atomWeights.{u_1} A inst_1 μ))\n    μ",
+          "statement_fingerprint": "67e5c87dcc3b996e3ccc1159fb35b1ca88fa66d64117143c6a07ab8c0c80d98c",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "c4ec4a1003eee19675191b13c5e5776a1c8b03f1",
+            "path": "OptimizationDynamics/Game/Transport/FiniteMeasure.lean",
+            "line": 47,
+            "end_line": 56,
+            "source_sha256": "382d14ed39826b2a6c71b1027d4494a8bc62c04a9fbe7bab65e15b6e3057e4c6",
+            "declaration": "OptimizationDynamics.Transport.weightMeasure_atomWeights",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "ebcd17c43e7cdbd1e665da7b102712834d02bd42d341e6ee5457a5bcb7965d23",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.Transport.atomWeights",
+              "fingerprint": "be144f25584552e107efe5b7647155c6446589a3b33e989c73ca4cd1e90fad32"
+            },
+            {
+              "decl": "OptimizationDynamics.Transport.weightMeasure",
+              "fingerprint": "8e82624de979654dbda4d1005d9055001983503edfb83e8864eb12b6c417f15b"
+            },
+            {
+              "decl": "OptimizationDynamics.Transport.weightMeasure._proof_1",
+              "fingerprint": "bc48aa0c864249975be09e1ee933e26b39fcae988aa4086cd511794029b2b624"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-5b4145fbf39e5e46814ab3c1e5d84d61",
       "introduced": {
         "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
@@ -76557,6 +77316,151 @@
             {
               "decl": "ODE.globalLipschitzEvolution",
               "fingerprint": "db36a59484703c4a7d1d8431f0d2e84b866ebd66f2e2ce78f9b1bd5e0b526a61"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-5c272152ebdf5c86a54b88aa9aab9cc5",
+      "introduced": {
+        "commit": "c4ec4a1003eee19675191b13c5e5776a1c8b03f1",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/FiniteMeasure.lean",
+        "declaration_token": "lintegral_edist_eq_finite_cost",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Transport.lintegral_edist_eq_finite_cost",
+      "bindings": [
+        "OptimizationDynamics.Transport.lintegral_edist_eq_finite_cost"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "lintegral edist eq finite cost",
+          "statement": "The original native distance integral is the original matrix transport cost\nof the actual joint atom masses, embedded in the extended nonnegative reals. ",
+          "assumptions": [
+            "Parameter A: Type u_1",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.900542225._hygCtx._hyg.4: Fintype A",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.900542225._hygCtx._hyg.10: MeasurableSpace A",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.900542225._hygCtx._hyg.16: MeasurableSingletonClass A",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.900542225._hygCtx._hyg.22: MetricSpace A",
+            "Parameter π: MeasureTheory.Measure (A × A)",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.900542225._hygCtx._hyg.33: MeasureTheory.IsFiniteMeasure π"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes standard finite-measure atomic representation, marginal identities, integration and finite transport identification. Native measures and couplings are represented by their actual atom masses; the original compact finite transport theorem supplies feasibility and attainment for the exact native infimum. No new mathematical result, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Transport.lintegral_edist_eq_finite_cost; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/c4ec4a1003eee19675191b13c5e5776a1c8b03f1/OptimizationDynamics/Game/Transport/FiniteMeasure.lean#L118"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or guessed authorship is asserted. The native robust-optimization statements treat finite metric spaces and finite nonnegative real radii. Continuous-state and noncompact problems, unbounded payoff integrability, other Wasserstein orders, statistical calibration and numerical guarantees remain separate scope. Auxiliary atomic results retain their exact quantified finiteness hypotheses; the complete formal type is authoritative.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the quantified Lean statements, native singleton masses and coupling definitions, original finite transport and attained Sion dependencies, proofs and independent two-point regressions; no external novelty survey.",
+            "potential_contribution": "Reusable checked bridges between native finite measures, actual atomic weights and the existing finite transport API, with exact original marginal/cost preservation and permanent theorem contracts. Formal verification and API integration are the assessed contributions."
+          },
+          "version": 1,
+          "formal_statement": "∀ {A : Type u_1} [inst : Fintype.{u_1} A] [inst_1 : MeasurableSpace.{u_1} A] [@MeasurableSingletonClass.{u_1} A inst_1]\n  [inst_3 : MetricSpace.{u_1} A]\n  (π : @MeasureTheory.Measure.{u_1} (Prod.{u_1, u_1} A A) (@Prod.instMeasurableSpace.{u_1, u_1} A A inst_1 inst_1))\n  [@MeasureTheory.IsFiniteMeasure.{u_1} (Prod.{u_1, u_1} A A) (@Prod.instMeasurableSpace.{u_1, u_1} A A inst_1 inst_1)\n      π],\n  @Eq.{1} ENNReal\n    (@MeasureTheory.lintegral.{u_1} (Prod.{u_1, u_1} A A) (@Prod.instMeasurableSpace.{u_1, u_1} A A inst_1 inst_1) π\n      fun x =>\n      @EDist.edist.{u_1} A\n        (@WeakPseudoEMetricSpace.toEDist.{u_1} A\n          (@UniformSpace.toTopologicalSpace.{u_1} A\n            (@PseudoEMetricSpace.toUniformSpace.{u_1} A\n              (@EMetricSpace.toPseudoEMetricSpace.{u_1} A (@MetricSpace.toEMetricSpace.{u_1} A inst_3))))\n          (@WeakEMetricSpace.toWeakPseudoEMetricSpace.{u_1} A\n            (@UniformSpace.toTopologicalSpace.{u_1} A\n              (@PseudoEMetricSpace.toUniformSpace.{u_1} A\n                (@EMetricSpace.toPseudoEMetricSpace.{u_1} A (@MetricSpace.toEMetricSpace.{u_1} A inst_3))))\n            (@EMetricSpace.toWeakEMetricSpace.{u_1} A (@MetricSpace.toEMetricSpace.{u_1} A inst_3))))\n        (@Prod.fst.{u_1, u_1} A A x) (@Prod.snd.{u_1, u_1} A A x))\n    (ENNReal.ofReal\n      (@OptimizationDynamics.Transport.transportCost.{u_1, u_1} A A inst inst\n        (fun a b =>\n          @Dist.dist.{u_1} A (@PseudoMetricSpace.toDist.{u_1} A (@MetricSpace.toPseudoMetricSpace.{u_1} A inst_3)) a b)\n        fun a b =>\n        @OptimizationDynamics.Transport.atomWeights.{u_1} (Prod.{u_1, u_1} A A)\n          (@Prod.instMeasurableSpace.{u_1, u_1} A A inst_1 inst_1) π (@Prod.mk.{u_1, u_1} A A a b)))",
+          "statement_fingerprint": "fed3a4c9a5cc1965a75cfee6f23b0d0dccce586e6b005f90c3b4f90d2336142d",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "c4ec4a1003eee19675191b13c5e5776a1c8b03f1",
+            "path": "OptimizationDynamics/Game/Transport/FiniteMeasure.lean",
+            "line": 118,
+            "end_line": 135,
+            "source_sha256": "382d14ed39826b2a6c71b1027d4494a8bc62c04a9fbe7bab65e15b6e3057e4c6",
+            "declaration": "OptimizationDynamics.Transport.lintegral_edist_eq_finite_cost",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "5802ade78e51b134963a856f96abef8bb85e1cd416f136b5c8190253695e9deb",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.Transport.atomWeights",
+              "fingerprint": "be144f25584552e107efe5b7647155c6446589a3b33e989c73ca4cd1e90fad32"
+            },
+            {
+              "decl": "OptimizationDynamics.Transport.transportCost",
+              "fingerprint": "7fae68201df80abc92bdb5bd60e17e60477b04a5d96cdf66e010f5db21dd473f"
             }
           ],
           "dependency_pins": [
@@ -88559,6 +89463,144 @@
             {
               "decl": "OptimizationDynamics.Splitting.IsProximalGradientBacktrackingUpdate._proof_1",
               "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-69dc216a1699517c8a994a5368b88e6c",
+      "introduced": {
+        "commit": "c4ec4a1003eee19675191b13c5e5776a1c8b03f1",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/FiniteMeasure.lean",
+        "declaration_token": "atomWeights_nonneg",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Transport.atomWeights_nonneg",
+      "bindings": [
+        "OptimizationDynamics.Transport.atomWeights_nonneg"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "atomWeights nonneg",
+          "statement": "Native singleton masses are nonnegative. ",
+          "assumptions": [
+            "Parameter A: Type u_1",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.1291578384._hygCtx._hyg.10: MeasurableSpace A",
+            "Parameter μ: MeasureTheory.Measure A",
+            "Parameter a: A"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes standard finite-measure atomic representation, marginal identities, integration and finite transport identification. Native measures and couplings are represented by their actual atom masses; the original compact finite transport theorem supplies feasibility and attainment for the exact native infimum. No new mathematical result, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Transport.atomWeights_nonneg; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/c4ec4a1003eee19675191b13c5e5776a1c8b03f1/OptimizationDynamics/Game/Transport/FiniteMeasure.lean#L43"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or guessed authorship is asserted. The native robust-optimization statements treat finite metric spaces and finite nonnegative real radii. Continuous-state and noncompact problems, unbounded payoff integrability, other Wasserstein orders, statistical calibration and numerical guarantees remain separate scope. Auxiliary atomic results retain their exact quantified finiteness hypotheses; the complete formal type is authoritative.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the quantified Lean statements, native singleton masses and coupling definitions, original finite transport and attained Sion dependencies, proofs and independent two-point regressions; no external novelty survey.",
+            "potential_contribution": "Reusable checked bridges between native finite measures, actual atomic weights and the existing finite transport API, with exact original marginal/cost preservation and permanent theorem contracts. Formal verification and API integration are the assessed contributions."
+          },
+          "version": 1,
+          "formal_statement": "∀ {A : Type u_1} [inst : MeasurableSpace.{u_1} A] (μ : @MeasureTheory.Measure.{u_1} A inst) (a : A),\n  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))\n    (@OptimizationDynamics.Transport.atomWeights.{u_1} A inst μ a)",
+          "statement_fingerprint": "a71cf46807bf971ce54782a7d62caf6f08ad3c97b6bfe9b12a917f295b97a872",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "c4ec4a1003eee19675191b13c5e5776a1c8b03f1",
+            "path": "OptimizationDynamics/Game/Transport/FiniteMeasure.lean",
+            "line": 43,
+            "end_line": 45,
+            "source_sha256": "382d14ed39826b2a6c71b1027d4494a8bc62c04a9fbe7bab65e15b6e3057e4c6",
+            "declaration": "OptimizationDynamics.Transport.atomWeights_nonneg",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "3bfd51aa16f77a600828fe48bb501a668cc82e352553348adf8a592900baf8d7",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.Transport.atomWeights",
+              "fingerprint": "be144f25584552e107efe5b7647155c6446589a3b33e989c73ca4cd1e90fad32"
             }
           ],
           "dependency_pins": [
@@ -126218,6 +127260,164 @@
             {
               "decl": "OptimizationDynamics.Prox.proximalPoints",
               "fingerprint": "c448911a746bf5311be57a9378a6c6d46e62200998d165927952fc6154273cb7"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-9873f5125b2d5d6d94c4a812daccde16",
+      "introduced": {
+        "commit": "c4ec4a1003eee19675191b13c5e5776a1c8b03f1",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/Robust.lean",
+        "declaration_token": "wasserstein_robust_weak_duality",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Transport.wasserstein_robust_weak_duality",
+      "bindings": [
+        "OptimizationDynamics.Transport.wasserstein_robust_weak_duality"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "wasserstein robust weak duality",
+          "statement": "**Finite native Wasserstein weak duality.** Every original law in the\nWasserstein ball is bounded by every nonnegative multiplier and pointwise\nfeasible potential. No optimizer or positive-support assumption is needed. ",
+          "assumptions": [
+            "Parameter A: Type u_1",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.Robust.562227531._hygCtx._hyg.6: MetricSpace A",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.Robust.562227531._hygCtx._hyg.9: MeasurableSpace A",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.Robust.562227531._hygCtx._hyg.12: MeasurableSingletonClass A",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.Robust.562227531._hygCtx._hyg.15: Finite A",
+            "Parameter μ: MeasureTheory.Measure A",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.Robust.562227531._hygCtx._hyg.20: MeasureTheory.IsProbabilityMeasure μ",
+            "Parameter ν: MeasureTheory.ProbabilityMeasure A",
+            "Parameter f: A → ℝ",
+            "Parameter v: A → ℝ",
+            "Parameter ρ: ℝ",
+            "Parameter ℓ: ℝ",
+            "Hypothesis hρ: 0 ≤ ρ",
+            "Hypothesis hℓ: 0 ≤ ℓ",
+            "Hypothesis hν: ProbabilityTheory.wassersteinOneEDist μ ↑ν ≤ ENNReal.ofReal ρ",
+            "Hypothesis hv: ∀ (i j : A), f j - ℓ * dist i j ≤ v i"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes classical finite Wasserstein robust optimization and weak/strong duality. Original probability and payoff data derive the global finite Lipschitz bound, actual optimizer and multiplier; exact coupling identification retains every native competing law and actual Wasserstein complementary slackness. No new mathematical result, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Transport.wasserstein_robust_weak_duality; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/c4ec4a1003eee19675191b13c5e5776a1c8b03f1/OptimizationDynamics/Game/Transport/Robust.lean#L353"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or guessed authorship is asserted. The native robust-optimization statements treat finite metric spaces and finite nonnegative real radii. Continuous-state and noncompact problems, unbounded payoff integrability, other Wasserstein orders, statistical calibration and numerical guarantees remain separate scope. Auxiliary atomic results retain their exact quantified finiteness hypotheses; the complete formal type is authoritative.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the quantified Lean statements, native singleton masses and coupling definitions, original finite transport and attained Sion dependencies, proofs and independent two-point regressions; no external novelty survey.",
+            "potential_contribution": "Reusable machine-checked optimization over the actual native finite Wasserstein ball, including radius zero and zero source weights, exact hypotheses, both attained global comparisons, native complementary slackness and independently computed distances, robust values and multipliers."
+          },
+          "version": 1,
+          "formal_statement": "∀ {A : Type u_1} [inst : MetricSpace.{u_1} A] [inst_1 : MeasurableSpace.{u_1} A]\n  [@MeasurableSingletonClass.{u_1} A inst_1] [Finite.{u_1 + 1} A] (μ : @MeasureTheory.Measure.{u_1} A inst_1)\n  [@MeasureTheory.IsProbabilityMeasure.{u_1} A inst_1 μ] (ν : @MeasureTheory.ProbabilityMeasure.{u_1} A inst_1)\n  {f v : A → Real} {ρ ℓ : Real},\n  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ρ →\n    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ℓ →\n      @LE.le.{0} ENNReal ENNReal.instLE\n          (@ProbabilityTheory.wassersteinOneEDist.{u_1} A\n            (@EMetricSpace.toPseudoEMetricSpace.{u_1} A (@MetricSpace.toEMetricSpace.{u_1} A inst)) inst_1 μ\n            (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} A inst_1 ν))\n          (ENNReal.ofReal ρ) →\n        (∀ (i j : A),\n            @LE.le.{0} Real Real.instLE\n              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (f j)\n                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) ℓ\n                  (@Dist.dist.{u_1} A\n                    (@PseudoMetricSpace.toDist.{u_1} A (@MetricSpace.toPseudoMetricSpace.{u_1} A inst)) i j)))\n              (v i)) →\n          @LE.le.{0} Real Real.instLE\n            (@MeasureTheory.integral.{u_1, 0} A Real Real.normedAddCommGroup\n              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike\n                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)\n                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))\n              inst_1 (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} A inst_1 ν) fun a => f a)\n            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) ℓ ρ)\n              (@MeasureTheory.integral.{u_1, 0} A Real Real.normedAddCommGroup\n                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike\n                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)\n                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))\n                inst_1 μ fun a => v a))",
+          "statement_fingerprint": "a627e17e2cda03efc87587a74ee10de12829f9f8d496241ca7843c410d4969bc",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "c4ec4a1003eee19675191b13c5e5776a1c8b03f1",
+            "path": "OptimizationDynamics/Game/Transport/Robust.lean",
+            "line": 353,
+            "end_line": 367,
+            "source_sha256": "d495493bf4ea6a963d931ac671c3dbf41713b104e6ea217c605f2622defa5608",
+            "declaration": "OptimizationDynamics.Transport.wasserstein_robust_weak_duality",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "52947ca25b805bf5dd32234b6b4618c719aeeeb7f364fd871c3aefcb2cc902e3",
+          "semantic_dependencies": [
+            {
+              "decl": "ProbabilityTheory.IsCoupling",
+              "fingerprint": "4e79c95f9a818289e798164e8acd3362d5b42a42a3e651ad37b10c8c64ae7e32"
+            },
+            {
+              "decl": "ProbabilityTheory.IsCoupling.mk",
+              "fingerprint": "75c04b2b0647ea3bba19dd3a17a2749d160d7471022659f18c1b17b184fb3a74"
+            },
+            {
+              "decl": "ProbabilityTheory.wassersteinOneEDist",
+              "fingerprint": "98a7973977636c27e91d89eecefba8b19bf9112eee9f553df06e162dd4fd110c"
             }
           ],
           "dependency_pins": [
@@ -170575,6 +171775,150 @@
       ]
     },
     {
+      "id": "ODR-cb3ae64155cd531b905c8f39e83035f2",
+      "introduced": {
+        "commit": "c4ec4a1003eee19675191b13c5e5776a1c8b03f1",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/FiniteMeasure.lean",
+        "declaration_token": "atomWeights_mem_simplex",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Transport.atomWeights_mem_simplex",
+      "bindings": [
+        "OptimizationDynamics.Transport.atomWeights_mem_simplex"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "atomWeights mem simplex",
+          "statement": "The actual atom masses of a native probability form the existing real simplex. ",
+          "assumptions": [
+            "Parameter A: Type u_1",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.3421590903._hygCtx._hyg.4: Fintype A",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.3421590903._hygCtx._hyg.10: MeasurableSpace A",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.3421590903._hygCtx._hyg.16: MeasurableSingletonClass A",
+            "Parameter μ: MeasureTheory.Measure A",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.3421590903._hygCtx._hyg.24: MeasureTheory.IsProbabilityMeasure μ"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes standard finite-measure atomic representation, marginal identities, integration and finite transport identification. Native measures and couplings are represented by their actual atom masses; the original compact finite transport theorem supplies feasibility and attainment for the exact native infimum. No new mathematical result, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Transport.atomWeights_mem_simplex; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/c4ec4a1003eee19675191b13c5e5776a1c8b03f1/OptimizationDynamics/Game/Transport/FiniteMeasure.lean#L67"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or guessed authorship is asserted. The native robust-optimization statements treat finite metric spaces and finite nonnegative real radii. Continuous-state and noncompact problems, unbounded payoff integrability, other Wasserstein orders, statistical calibration and numerical guarantees remain separate scope. Auxiliary atomic results retain their exact quantified finiteness hypotheses; the complete formal type is authoritative.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the quantified Lean statements, native singleton masses and coupling definitions, original finite transport and attained Sion dependencies, proofs and independent two-point regressions; no external novelty survey.",
+            "potential_contribution": "Reusable checked bridges between native finite measures, actual atomic weights and the existing finite transport API, with exact original marginal/cost preservation and permanent theorem contracts. Formal verification and API integration are the assessed contributions."
+          },
+          "version": 1,
+          "formal_statement": "∀ {A : Type u_1} [inst : Fintype.{u_1} A] [inst_1 : MeasurableSpace.{u_1} A] [@MeasurableSingletonClass.{u_1} A inst_1]\n  (μ : @MeasureTheory.Measure.{u_1} A inst_1) [@MeasureTheory.IsProbabilityMeasure.{u_1} A inst_1 μ],\n  @Membership.mem.{u_1, u_1} (A → Real) (Set.{u_1} (A → Real)) (@Set.instMembership.{u_1} (A → Real))\n    (@OptimizationDynamics.simplex.{u_1} A inst) (@OptimizationDynamics.Transport.atomWeights.{u_1} A inst_1 μ)",
+          "statement_fingerprint": "9b3098687f118e30bbdc00ae732511d63c5a4b5409fa467f03ced691eb94c8a1",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "c4ec4a1003eee19675191b13c5e5776a1c8b03f1",
+            "path": "OptimizationDynamics/Game/Transport/FiniteMeasure.lean",
+            "line": 67,
+            "end_line": 73,
+            "source_sha256": "382d14ed39826b2a6c71b1027d4494a8bc62c04a9fbe7bab65e15b6e3057e4c6",
+            "declaration": "OptimizationDynamics.Transport.atomWeights_mem_simplex",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "7a7551dfeeb703f188034c7887dfeaa222cc834a2e073ab5b12d3fb68972b805",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.Transport.atomWeights",
+              "fingerprint": "be144f25584552e107efe5b7647155c6446589a3b33e989c73ca4cd1e90fad32"
+            },
+            {
+              "decl": "OptimizationDynamics.simplex",
+              "fingerprint": "019f2b6c24eba371aca63f5053b10d2f4c81c86d349358c74975953b18b91c65"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-cb3c09c585a756669a4d6d7e82e15ee4",
       "introduced": {
         "commit": "5f8e3d22f1053aec0e7cee0085a7f66fe67c6483",
@@ -175503,6 +176847,147 @@
             {
               "decl": "OptimizationDynamics.bregmanLagrangianEnergy",
               "fingerprint": "16b34b458c526d39d3d0c8445cc1680239ee3c9629ccb8429c0cac5434cc06b8"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-d2f32f078e945fe8800918fcd446ed94",
+      "introduced": {
+        "commit": "c4ec4a1003eee19675191b13c5e5776a1c8b03f1",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/FiniteMeasure.lean",
+        "declaration_token": "integral_eq_atomWeights",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Transport.integral_eq_atomWeights",
+      "bindings": [
+        "OptimizationDynamics.Transport.integral_eq_atomWeights"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "integral eq atomWeights",
+          "statement": "Native finite-measure integration agrees with the original atomic weights. ",
+          "assumptions": [
+            "Parameter A: Type u_1",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.3771326181._hygCtx._hyg.4: Fintype A",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.3771326181._hygCtx._hyg.10: MeasurableSpace A",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.3771326181._hygCtx._hyg.16: MeasurableSingletonClass A",
+            "Parameter μ: MeasureTheory.Measure A",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.3771326181._hygCtx._hyg.24: MeasureTheory.IsFiniteMeasure μ",
+            "Parameter f: A → ℝ"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes standard finite-measure atomic representation, marginal identities, integration and finite transport identification. Native measures and couplings are represented by their actual atom masses; the original compact finite transport theorem supplies feasibility and attainment for the exact native infimum. No new mathematical result, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Transport.integral_eq_atomWeights; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/c4ec4a1003eee19675191b13c5e5776a1c8b03f1/OptimizationDynamics/Game/Transport/FiniteMeasure.lean#L85"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or guessed authorship is asserted. The native robust-optimization statements treat finite metric spaces and finite nonnegative real radii. Continuous-state and noncompact problems, unbounded payoff integrability, other Wasserstein orders, statistical calibration and numerical guarantees remain separate scope. Auxiliary atomic results retain their exact quantified finiteness hypotheses; the complete formal type is authoritative.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the quantified Lean statements, native singleton masses and coupling definitions, original finite transport and attained Sion dependencies, proofs and independent two-point regressions; no external novelty survey.",
+            "potential_contribution": "Reusable checked bridges between native finite measures, actual atomic weights and the existing finite transport API, with exact original marginal/cost preservation and permanent theorem contracts. Formal verification and API integration are the assessed contributions."
+          },
+          "version": 1,
+          "formal_statement": "∀ {A : Type u_1} [inst : Fintype.{u_1} A] [inst_1 : MeasurableSpace.{u_1} A] [@MeasurableSingletonClass.{u_1} A inst_1]\n  (μ : @MeasureTheory.Measure.{u_1} A inst_1) [@MeasureTheory.IsFiniteMeasure.{u_1} A inst_1 μ] (f : A → Real),\n  @Eq.{1} Real\n    (@MeasureTheory.integral.{u_1, 0} A Real Real.normedAddCommGroup\n      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike\n        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)\n        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))\n      inst_1 μ fun a => f a)\n    (∑ a,\n      @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n        (@OptimizationDynamics.Transport.atomWeights.{u_1} A inst_1 μ a) (f a))",
+          "statement_fingerprint": "61f5575a7129fed562335eeb1869746d6a3ba34c9c3900cb710fa87c6292e81d",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "c4ec4a1003eee19675191b13c5e5776a1c8b03f1",
+            "path": "OptimizationDynamics/Game/Transport/FiniteMeasure.lean",
+            "line": 85,
+            "end_line": 90,
+            "source_sha256": "382d14ed39826b2a6c71b1027d4494a8bc62c04a9fbe7bab65e15b6e3057e4c6",
+            "declaration": "OptimizationDynamics.Transport.integral_eq_atomWeights",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "ff5d918de19441b6aee6037a4b9514beab9ed7b4a50c5cd0a508c0e922b82144",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.Transport.atomWeights",
+              "fingerprint": "be144f25584552e107efe5b7647155c6446589a3b33e989c73ca4cd1e90fad32"
             }
           ],
           "dependency_pins": [
@@ -206530,6 +208015,165 @@
             {
               "decl": "ProbabilityTheory.wassersteinTwoEDist_triangle",
               "fingerprint": "e345b66dbb898b1c621d0caab46587665d797d22e10b06294e71c4679196338c"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-f871a74c3c0c502399d57a99ec5a0938",
+      "introduced": {
+        "commit": "c4ec4a1003eee19675191b13c5e5776a1c8b03f1",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/FiniteMeasure.lean",
+        "declaration_token": "isCoupling_atomWeights",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Transport.isCoupling_atomWeights",
+      "bindings": [
+        "OptimizationDynamics.Transport.isCoupling_atomWeights"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "isCoupling atomWeights",
+          "statement": "Every native finite coupling gives an original nonnegative real coupling\nmatrix by taking its actual singleton masses. No plan representation is assumed. ",
+          "assumptions": [
+            "Parameter A: Type u_1",
+            "Parameter B: Type u_2",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.2661162129._hygCtx._hyg.4: Fintype A",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.2661162129._hygCtx._hyg.7: Fintype B",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.2661162129._hygCtx._hyg.10: MeasurableSpace A",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.2661162129._hygCtx._hyg.13: MeasurableSpace B",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.2661162129._hygCtx._hyg.16: MeasurableSingletonClass A",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.2661162129._hygCtx._hyg.19: MeasurableSingletonClass B",
+            "Parameter μ: MeasureTheory.Measure A",
+            "Parameter ν: MeasureTheory.Measure B",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.FiniteMeasure.2661162129._hygCtx._hyg.26: MeasureTheory.IsFiniteMeasure μ",
+            "Parameter π: MeasureTheory.Measure (A × B)",
+            "Hypothesis hπ: ProbabilityTheory.IsCoupling π μ ν"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes standard finite-measure atomic representation, marginal identities, integration and finite transport identification. Native measures and couplings are represented by their actual atom masses; the original compact finite transport theorem supplies feasibility and attainment for the exact native infimum. No new mathematical result, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Transport.isCoupling_atomWeights; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/c4ec4a1003eee19675191b13c5e5776a1c8b03f1/OptimizationDynamics/Game/Transport/FiniteMeasure.lean#L92"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or guessed authorship is asserted. The native robust-optimization statements treat finite metric spaces and finite nonnegative real radii. Continuous-state and noncompact problems, unbounded payoff integrability, other Wasserstein orders, statistical calibration and numerical guarantees remain separate scope. Auxiliary atomic results retain their exact quantified finiteness hypotheses; the complete formal type is authoritative.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the quantified Lean statements, native singleton masses and coupling definitions, original finite transport and attained Sion dependencies, proofs and independent two-point regressions; no external novelty survey.",
+            "potential_contribution": "Reusable checked bridges between native finite measures, actual atomic weights and the existing finite transport API, with exact original marginal/cost preservation and permanent theorem contracts. Formal verification and API integration are the assessed contributions."
+          },
+          "version": 1,
+          "formal_statement": "∀ {A : Type u_1} {B : Type u_2} [inst : Fintype.{u_1} A] [inst_1 : Fintype.{u_2} B] [inst_2 : MeasurableSpace.{u_1} A]\n  [inst_3 : MeasurableSpace.{u_2} B] [@MeasurableSingletonClass.{u_1} A inst_2]\n  [@MeasurableSingletonClass.{u_2} B inst_3] {μ : @MeasureTheory.Measure.{u_1} A inst_2}\n  {ν : @MeasureTheory.Measure.{u_2} B inst_3} [@MeasureTheory.IsFiniteMeasure.{u_1} A inst_2 μ]\n  {π :\n    @MeasureTheory.Measure.{max u_2 u_1} (Prod.{u_1, u_2} A B)\n      (@Prod.instMeasurableSpace.{u_1, u_2} A B inst_2 inst_3)},\n  @ProbabilityTheory.IsCoupling.{u_1, u_2} A B inst_2 inst_3 π μ ν →\n    @OptimizationDynamics.Transport.IsCoupling.{u_1, u_2} A B inst inst_1\n      (@OptimizationDynamics.Transport.atomWeights.{u_1} A inst_2 μ)\n      (@OptimizationDynamics.Transport.atomWeights.{u_2} B inst_3 ν) fun a b =>\n      @OptimizationDynamics.Transport.atomWeights.{max u_1 u_2} (Prod.{u_1, u_2} A B)\n        (@Prod.instMeasurableSpace.{u_1, u_2} A B inst_2 inst_3) π (@Prod.mk.{u_1, u_2} A B a b)",
+          "statement_fingerprint": "6ceb56c49f9d1ce32e065d4c874e0d8440218b23530e2e0cae1bfdd69426c53c",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "c4ec4a1003eee19675191b13c5e5776a1c8b03f1",
+            "path": "OptimizationDynamics/Game/Transport/FiniteMeasure.lean",
+            "line": 92,
+            "end_line": 116,
+            "source_sha256": "382d14ed39826b2a6c71b1027d4494a8bc62c04a9fbe7bab65e15b6e3057e4c6",
+            "declaration": "OptimizationDynamics.Transport.isCoupling_atomWeights",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "51efa0b5f3772b90fc5ae0eec3634e4b09228fed8c8eb6b813741da7722d0aa9",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.Transport.IsCoupling",
+              "fingerprint": "1c86b61cfe8399f945804b60a5e14011179d79246188f4f24d33976e95f02c45"
+            },
+            {
+              "decl": "OptimizationDynamics.Transport.atomWeights",
+              "fingerprint": "be144f25584552e107efe5b7647155c6446589a3b33e989c73ca4cd1e90fad32"
+            },
+            {
+              "decl": "ProbabilityTheory.IsCoupling",
+              "fingerprint": "4e79c95f9a818289e798164e8acd3362d5b42a42a3e651ad37b10c8c64ae7e32"
+            },
+            {
+              "decl": "ProbabilityTheory.IsCoupling.mk",
+              "fingerprint": "75c04b2b0647ea3bba19dd3a17a2749d160d7471022659f18c1b17b184fb3a74"
             }
           ],
           "dependency_pins": [

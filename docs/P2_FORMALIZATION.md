@@ -722,8 +722,8 @@ Entries 20.20 and 20.21 advance Open→Partial; P2 becomes 2 Checked, 39 Partial
 atomless-reference equivalence, nonlinear law-evolution derivatives and master/
 common-noise PDE systems remain. No finite-particle/PDE credit is taken. Upstream
 `99d48f761b1cd415dcced3ac0fb8785a9b6e68b7` was observed during this milestone;
-its finite irreducible-chain confidence work and the earlier
-`5b8d28eca5dbf2396834fd529d63548750029220` remain separate review candidates.
+its separately reviewed integration with its original Poisson parent
+`5b8d28eca5dbf2396834fd529d63548750029220` is recorded below.
 
 ## Incorporated upstream foundation
 
@@ -1057,6 +1057,38 @@ before the merge commit. Entry 4.08 advances Unassessed→Partial; P2 remains
 2 Checked, 37 Partial, 25 Open. General period/gcd and aperiodicity theory and
 general-state mixing remain. No finite-particle or propagation conclusion is
 credited, and the first agent's branch and dependency pins are unchanged.
+
+## Incorporated original irreducible Poisson solutions and confidence
+
+Canonical upstream `5b8d28eca5dbf2396834fd529d63548750029220` follows
+`8632900dd1188becf53f03adc8fefbcdd278400c`; its direct child is
+`99d48f761b1cd415dcced3ac0fb8785a9b6e68b7`. The
+[original-chain Poisson guide](FINITE_IRREDUCIBLE_POISSON.md) records constructed
+unique invariant probabilities, centered original one-step Poisson solutions
+and uniform bias constants from finite native graph irreducibility, including
+periodic chains. A finite orbit of the existing powered Green-series solver,
+internal lazification and exact one-half rescaling recover the original equation.
+The existing native sampled-path martingale law then gives actual original
+empirical limits from every initial probability.
+
+The [confidence extension](IRREDUCIBLE_MARKOV_CONFIDENCE.md) derives native
+original row variances and their finite maximum, bounded by the squared bias
+norm. Constructed original biases give empirical exponential/Bernstein tails,
+all-time Freedman bounds and self-normalized confidence from original graph
+data. Every conclusion uses the original trajectory measure and original row
+variances. Periodic three-cycle tests compute the selected bias and refute
+summability of the original centered Green series; asymmetric two-state tests
+compute the selected bias and different row variances `1/3` and `4/9`. A periodic
+toggle has nonzero bias norm but zero original row variances.
+
+All six new proof modules, the matrix-to-kernel instance extension and both
+regressions were reviewed in full and retain exact canonical source. Both
+canonical objects reproduce their published hashes and pass `git fsck`. All
+37 new contracts follow the 1,210 prior names and statements, and complete
+integrated gates precede the merge commit. Entries 4.07, 4.09, 4.14 and 4.18 gain
+evidence; P2 stays 2 Checked, 39 Partial, 23 Open. General-state/unbounded theory,
+sharper constants and actual interacting-particle approximations remain. The
+first agent's branch and dependency pins are preserved.
 
 ## Existing P2 foundations, without inflated coverage
 

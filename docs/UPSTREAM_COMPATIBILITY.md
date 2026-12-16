@@ -1901,3 +1901,80 @@ merge commit. Primitivity, or the sufficient graph-and-positive-holding criterio
 is explicit; general return-time period/gcd theory and general-state mixing
 remain. This finite-chain foundation alone establishes no interacting particle,
 propagation-of-chaos or nonlinear mean-field sampling conclusion.
+
+## Finite transition-power Poisson construction and periodic sampled limits
+
+The [powered Poisson module](../OptimizationDynamics/Probability/FinitePoissonPower.lean)
+reuses the existing finite Green-series solver for an original transition power.
+Native `Matrix.mulVec_mulVec`, `Matrix.one_mulVec`, function iterate identities
+and `Finset.sum_range_sub'` identify original observable powers and telescope a
+finite original orbit of the powered bias. Original probability expectations
+give supremum-norm nonexpansion and the block-length-scaled bias bound. The
+existing one-step centered uniqueness theorem is applied to the powered
+harmonic difference. No second infinite-series engine is introduced.
+
+The [holding module](../OptimizationDynamics/Probability/FiniteLazy.lean) uses
+native matrix addition, scalar multiplication, vector action and quiver
+`Prefunctor.mapPath`. The native path API was read before the bridge was added;
+the local induction proves only preservation of length by that existing map.
+The earlier native positive-holding primitive criterion supplies a common
+positive power. Exact invariant-law equivalence and residual rescaling recover
+the original chain, including periodic chains. The
+[irreducible Poisson construction](FINITE_IRREDUCIBLE_POISSON.md) constructs
+solutions from original graph data and proves their original centered uniqueness.
+
+The [sampled extension](../OptimizationDynamics/Convergence/MarkovChain/Irreducible.lean)
+reuses the original finite-kernel integral bridge and existing actual-path
+Poisson martingale strong law. A native-matrix instance forwards the existing
+finite `IsMarkovKernel` instance without depending on semireducible `Matrix`
+unfolding during typeclass search. The periodic three-cycle regression computes
+the constructed original bias, proves the original Green series is not summable,
+and establishes the actual sampled mean without a supplied bias. The original
+toolchain, external dependencies and all earlier pinned contracts are retained.
+
+## Native finite row variances and constructed irreducible confidence
+
+The [finite variance module](../OptimizationDynamics/Probability/FiniteVariance.lean)
+uses mathlib's existing `ProbabilityTheory.variance`. The native
+`Moments/Variance` second-moment theorem was read before adding the bridge.
+`MemLp.of_bound` supplies the finite observable's second moment; native
+`variance_eq_sub` and the existing finite-kernel integral identity give exactly
+the original row expression. A native finite supremum of nonnegative-real
+variances constructs the budget. Original expectation monotonicity bounds it
+by the squared supremum norm. No variance definition or moment engine is copied.
+
+The [irreducible confidence module](IRREDUCIBLE_MARKOV_CONFIDENCE.md) reuses the
+proved original-data Poisson existence theorem and all four existing actual-path
+Poisson concentration interfaces. Native original row variances identify their
+conditional-variance expressions. The centered bias is constructed independently
+of the initial law and confidence parameters. Tests compute the constructed
+bias and unequal native row variances for original asymmetric rows, and zero
+native row variance for a periodic toggle. These extensions keep the same
+toolchain and dependency revisions and preserve all previous pinned statements.
+
+
+### Integrated original irreducible Poisson and confidence on the P2 branch
+
+The independent P2 branch incorporates canonical upstream
+`5b8d28eca5dbf2396834fd529d63548750029220` and its direct child
+`99d48f761b1cd415dcced3ac0fb8785a9b6e68b7`. Their first parent is
+`8632900dd1188becf53f03adc8fefbcdd278400c`. Both canonical trees and commit
+objects were independently reproduced exactly and checked with `git fsck`.
+All six new proof modules, the matrix-to-kernel instance extension, and both
+regressions were read in full and are byte-exact canonical source.
+
+All 37 incoming contracts are appended after all 1,210 earlier names and
+statements, including the actual L² law lifts, coherent Lions derivatives,
+transport directions, finite MFG policies, Sinkhorn and Sobolev contracts.
+The original probability, coupling, metric, PDE and control definitions are
+preserved. Default imports and dependency revisions are unchanged. The full
+integrated quality gates precede the merge commit, and the first agent's branch
+is untouched.
+
+Entries 4.07, 4.09, 4.14 and 4.18 gain original finite-chain evidence; all status
+labels remain unchanged. In particular P2 stays 2 Checked, 39 Partial, 23 Open.
+Periodicity is allowed for the original-chain Poisson, empirical-limit and
+confidence conclusions. The holding chain is an internal solver construction;
+original one-time mixing is not asserted. General-state and unbounded extensions,
+sharper confidence constants and finite interacting-particle/propagation estimates
+remain separate.

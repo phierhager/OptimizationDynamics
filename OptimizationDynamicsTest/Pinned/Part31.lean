@@ -100,3 +100,374 @@ info: OptimizationDynamics.Lions.HasLionsDerivativeAt.hasDerivAt_transport : ∀
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.Lions.HasLionsDerivativeAt.hasDerivAt_transport
+
+/--
+info: @OptimizationDynamics.FiniteProbability.matrix_toKernel_isMarkovKernel : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : MeasurableSpace S] [inst_2 : MeasurableSingletonClass S] {K : Matrix S S ℝ}
+  (hK : ∀ (s : S), K s ∈ OptimizationDynamics.simplex S),
+  ProbabilityTheory.IsMarkovKernel (OptimizationDynamics.FiniteProbability.toKernel hK)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.matrix_toKernel_isMarkovKernel
+
+/--
+info: @OptimizationDynamics.FiniteProbability.markovOperator_iterate_matrix_power : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : DecidableEq S] (K : Matrix S S ℝ) (f : S → ℝ) (n : ℕ),
+  (OptimizationDynamics.FiniteProbability.markovOperator K)^[n] f =
+    OptimizationDynamics.FiniteProbability.markovOperator (K ^ n) f
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.markovOperator_iterate_matrix_power
+
+/--
+info: @OptimizationDynamics.FiniteProbability.IsInvariant.matrix_power : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : DecidableEq S] {K : Matrix S S ℝ} {π : S → ℝ},
+  OptimizationDynamics.FiniteProbability.IsInvariant K π →
+    ∀ (n : ℕ), OptimizationDynamics.FiniteProbability.IsInvariant (K ^ n) π
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.IsInvariant.matrix_power
+
+/--
+info: @OptimizationDynamics.FiniteProbability.markovOperator_norm_le : ∀ {S : Type u_1} [inst : Fintype S] {K : S → S → ℝ},
+  (∀ (s : S), K s ∈ OptimizationDynamics.simplex S) →
+    ∀ (f : S → ℝ), ‖OptimizationDynamics.FiniteProbability.markovOperator K f‖ ≤ ‖f‖
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.markovOperator_norm_le
+
+/--
+info: @OptimizationDynamics.FiniteProbability.markovOperator_iterate_norm_le : ∀ {S : Type u_1} [inst : Fintype S]
+  {K : S → S → ℝ},
+  (∀ (s : S), K s ∈ OptimizationDynamics.simplex S) →
+    ∀ (f : S → ℝ) (n : ℕ), ‖(OptimizationDynamics.FiniteProbability.markovOperator K)^[n] f‖ ≤ ‖f‖
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.markovOperator_iterate_norm_le
+
+/--
+info: @OptimizationDynamics.FiniteProbability.markovOperator_finset_sum : ∀ {S : Type u_1} [inst : Fintype S] {I : Type u_2}
+  (K : Matrix S S ℝ) (u : Finset I) (g : I → S → ℝ),
+  OptimizationDynamics.FiniteProbability.markovOperator K (∑ i ∈ u, g i) =
+    ∑ i ∈ u, OptimizationDynamics.FiniteProbability.markovOperator K (g i)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.markovOperator_finset_sum
+
+/--
+info: @OptimizationDynamics.FiniteProbability.poissonBlockBias : {S : Type u_1} →
+  [Fintype S] → [DecidableEq S] → Matrix S S ℝ → (S → ℝ) → (S → ℝ) → ℕ → S → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.poissonBlockBias
+
+/--
+info: @OptimizationDynamics.FiniteProbability.poissonBlockBias_equation : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : DecidableEq S] {K : Matrix S S ℝ},
+  (∀ (s : S), K s ∈ OptimizationDynamics.simplex S) →
+    ∀ (m : ℕ) {η : S → ℝ},
+      η ∈ OptimizationDynamics.simplex S →
+        ∀ {δ : ℝ},
+          0 < δ →
+            δ ≤ 1 →
+              (∀ (s t : S), δ * η t ≤ (K ^ m) s t) →
+                ∀ {π : S → ℝ},
+                  OptimizationDynamics.FiniteProbability.IsInvariant K π →
+                    ∀ (f : S → ℝ),
+                      OptimizationDynamics.FiniteProbability.poissonBlockBias K π f m -
+                          OptimizationDynamics.FiniteProbability.markovOperator K
+                            (OptimizationDynamics.FiniteProbability.poissonBlockBias K π f m) =
+                        f - fun x ↦ OptimizationDynamics.FiniteProbability.expectation π f
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.poissonBlockBias_equation
+
+/--
+info: @OptimizationDynamics.FiniteProbability.expectation_poissonBlockBias : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : DecidableEq S] {K : Matrix S S ℝ},
+  (∀ (s : S), K s ∈ OptimizationDynamics.simplex S) →
+    ∀ (m : ℕ) {η : S → ℝ},
+      η ∈ OptimizationDynamics.simplex S →
+        ∀ {δ : ℝ},
+          0 < δ →
+            δ ≤ 1 →
+              (∀ (s t : S), δ * η t ≤ (K ^ m) s t) →
+                ∀ {π : S → ℝ},
+                  OptimizationDynamics.FiniteProbability.IsInvariant K π →
+                    ∀ (f : S → ℝ),
+                      OptimizationDynamics.FiniteProbability.expectation π
+                          (OptimizationDynamics.FiniteProbability.poissonBlockBias K π f m) =
+                        0
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.expectation_poissonBlockBias
+
+/--
+info: @OptimizationDynamics.FiniteProbability.poissonBlockBias_norm_le : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : DecidableEq S] {K : Matrix S S ℝ},
+  (∀ (s : S), K s ∈ OptimizationDynamics.simplex S) →
+    ∀ (m : ℕ) {η : S → ℝ},
+      η ∈ OptimizationDynamics.simplex S →
+        ∀ {δ : ℝ},
+          0 < δ →
+            δ ≤ 1 →
+              (∀ (s t : S), δ * η t ≤ (K ^ m) s t) →
+                ∀ {π : S → ℝ},
+                  OptimizationDynamics.FiniteProbability.IsInvariant K π →
+                    ∀ (f : S → ℝ),
+                      ‖OptimizationDynamics.FiniteProbability.poissonBlockBias K π f m‖ ≤ ↑m * (2 * ‖f‖ / δ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.poissonBlockBias_norm_le
+
+/--
+info: @OptimizationDynamics.FiniteProbability.poisson_solution_unique_of_power : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : DecidableEq S] {K : Matrix S S ℝ},
+  (∀ (s : S), K s ∈ OptimizationDynamics.simplex S) →
+    ∀ (m : ℕ) {η : S → ℝ},
+      η ∈ OptimizationDynamics.simplex S →
+        ∀ {δ : ℝ},
+          0 < δ →
+            δ ≤ 1 →
+              (∀ (s t : S), δ * η t ≤ (K ^ m) s t) →
+                ∀ {π f b c : S → ℝ},
+                  OptimizationDynamics.FiniteProbability.IsInvariant K π →
+                    (b - OptimizationDynamics.FiniteProbability.markovOperator K b =
+                        f - fun x ↦ OptimizationDynamics.FiniteProbability.expectation π f) →
+                      (c - OptimizationDynamics.FiniteProbability.markovOperator K c =
+                          f - fun x ↦ OptimizationDynamics.FiniteProbability.expectation π f) →
+                        OptimizationDynamics.FiniteProbability.expectation π b = 0 →
+                          OptimizationDynamics.FiniteProbability.expectation π c = 0 → b = c
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.poisson_solution_unique_of_power
+
+/--
+info: @OptimizationDynamics.FiniteProbability.exists_invariant_and_unique_poisson_solution_of_primitive : ∀ {S : Type u_1}
+  [inst : Fintype S] [inst_1 : DecidableEq S] [Nonempty S] {K : Matrix S S ℝ},
+  (∀ (s : S), K s ∈ OptimizationDynamics.simplex S) →
+    K.IsPrimitive →
+      ∃ π,
+        OptimizationDynamics.FiniteProbability.IsInvariant K π ∧
+          (∀ (q : S → ℝ), OptimizationDynamics.FiniteProbability.IsInvariant K q → q = π) ∧
+            ∃ m,
+              0 < m ∧
+                ∃ δ,
+                  0 < δ ∧
+                    δ ≤ 1 ∧
+                      ∀ (f : S → ℝ),
+                        ∃! b,
+                          OptimizationDynamics.FiniteProbability.expectation π b = 0 ∧
+                            (b - OptimizationDynamics.FiniteProbability.markovOperator K b =
+                                f - fun x ↦ OptimizationDynamics.FiniteProbability.expectation π f) ∧
+                              ‖b‖ ≤ ↑m * (2 * ‖f‖ / δ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.exists_invariant_and_unique_poisson_solution_of_primitive
+
+/--
+info: @OptimizationDynamics.FiniteProbability.lazyTransition : {S : Type u_1} → [DecidableEq S] → Matrix S S ℝ → Matrix S S ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.lazyTransition
+
+/--
+info: @OptimizationDynamics.FiniteProbability.lazyTransition_rows_stochastic : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : DecidableEq S] {K : Matrix S S ℝ},
+  (∀ (s : S), K s ∈ OptimizationDynamics.simplex S) →
+    ∀ (s : S), OptimizationDynamics.FiniteProbability.lazyTransition K s ∈ OptimizationDynamics.simplex S
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.lazyTransition_rows_stochastic
+
+/--
+info: @OptimizationDynamics.FiniteProbability.mix_lazyTransition : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : DecidableEq S] (K : Matrix S S ℝ) (p : S → ℝ),
+  OptimizationDynamics.FiniteProbability.mix p (OptimizationDynamics.FiniteProbability.lazyTransition K) = fun s ↦
+    (p s + OptimizationDynamics.FiniteProbability.mix p K s) / 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.mix_lazyTransition
+
+/--
+info: @OptimizationDynamics.FiniteProbability.invariant_lazyTransition_iff : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : DecidableEq S] (K : Matrix S S ℝ) (π : S → ℝ),
+  OptimizationDynamics.FiniteProbability.IsInvariant (OptimizationDynamics.FiniteProbability.lazyTransition K) π ↔
+    OptimizationDynamics.FiniteProbability.IsInvariant K π
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.invariant_lazyTransition_iff
+
+/--
+info: @OptimizationDynamics.FiniteProbability.markovOperator_lazyTransition : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : DecidableEq S] (K : Matrix S S ℝ) (f : S → ℝ),
+  OptimizationDynamics.FiniteProbability.markovOperator (OptimizationDynamics.FiniteProbability.lazyTransition K) f =
+    fun s ↦ (f s + OptimizationDynamics.FiniteProbability.markovOperator K f s) / 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.markovOperator_lazyTransition
+
+/--
+info: @OptimizationDynamics.FiniteProbability.lazyTransition_diagonal_pos : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : DecidableEq S] {K : Matrix S S ℝ},
+  (∀ (s : S), K s ∈ OptimizationDynamics.simplex S) →
+    ∀ (s : S), 0 < OptimizationDynamics.FiniteProbability.lazyTransition K s s
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.lazyTransition_diagonal_pos
+
+/--
+info: @OptimizationDynamics.FiniteProbability.lazyTransition_irreducible : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : DecidableEq S] {K : Matrix S S ℝ},
+  (∀ (s : S), K s ∈ OptimizationDynamics.simplex S) →
+    K.IsIrreducible → (OptimizationDynamics.FiniteProbability.lazyTransition K).IsIrreducible
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.lazyTransition_irreducible
+
+/--
+info: @OptimizationDynamics.FiniteProbability.lazyTransition_primitive : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : DecidableEq S] {K : Matrix S S ℝ},
+  (∀ (s : S), K s ∈ OptimizationDynamics.simplex S) →
+    K.IsIrreducible → (OptimizationDynamics.FiniteProbability.lazyTransition K).IsPrimitive
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.lazyTransition_primitive
+
+/--
+info: @OptimizationDynamics.FiniteProbability.poisson_lazy_rescale : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : DecidableEq S] (K : Matrix S S ℝ) (b : S → ℝ),
+  (1 / 2) • b - OptimizationDynamics.FiniteProbability.markovOperator K ((1 / 2) • b) =
+    b -
+      OptimizationDynamics.FiniteProbability.markovOperator (OptimizationDynamics.FiniteProbability.lazyTransition K) b
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.poisson_lazy_rescale
+
+/--
+info: @OptimizationDynamics.FiniteProbability.poisson_lazy_double : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : DecidableEq S] (K : Matrix S S ℝ) (b : S → ℝ),
+  2 • b -
+      OptimizationDynamics.FiniteProbability.markovOperator (OptimizationDynamics.FiniteProbability.lazyTransition K)
+        (2 • b) =
+    b - OptimizationDynamics.FiniteProbability.markovOperator K b
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.poisson_lazy_double
+
+/--
+info: @OptimizationDynamics.FiniteProbability.IsInvariant.unique_of_irreducible : ∀ {S : Type u_1} [inst : Fintype S]
+  {K : Matrix S S ℝ},
+  (∀ (s : S), K s ∈ OptimizationDynamics.simplex S) →
+    K.IsIrreducible →
+      ∀ {p q : S → ℝ},
+        OptimizationDynamics.FiniteProbability.IsInvariant K p →
+          OptimizationDynamics.FiniteProbability.IsInvariant K q → p = q
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.IsInvariant.unique_of_irreducible
+
+/--
+info: @OptimizationDynamics.FiniteProbability.existsUnique_invariant_distribution_of_irreducible : ∀ {S : Type u_1}
+  [inst : Fintype S] [Nonempty S] {K : Matrix S S ℝ},
+  (∀ (s : S), K s ∈ OptimizationDynamics.simplex S) →
+    K.IsIrreducible → ∃! π, OptimizationDynamics.FiniteProbability.IsInvariant K π
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.existsUnique_invariant_distribution_of_irreducible
+
+/--
+info: @OptimizationDynamics.FiniteProbability.poisson_solution_unique_of_irreducible : ∀ {S : Type u_1} [inst : Fintype S]
+  {K : Matrix S S ℝ},
+  (∀ (s : S), K s ∈ OptimizationDynamics.simplex S) →
+    K.IsIrreducible →
+      ∀ {π f b c : S → ℝ},
+        OptimizationDynamics.FiniteProbability.IsInvariant K π →
+          (b - OptimizationDynamics.FiniteProbability.markovOperator K b =
+              f - fun x ↦ OptimizationDynamics.FiniteProbability.expectation π f) →
+            (c - OptimizationDynamics.FiniteProbability.markovOperator K c =
+                f - fun x ↦ OptimizationDynamics.FiniteProbability.expectation π f) →
+              OptimizationDynamics.FiniteProbability.expectation π b = 0 →
+                OptimizationDynamics.FiniteProbability.expectation π c = 0 → b = c
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.poisson_solution_unique_of_irreducible
+
+/--
+info: @OptimizationDynamics.FiniteProbability.exists_invariant_and_unique_poisson_solution_of_irreducible : ∀ {S : Type u_1}
+  [inst : Fintype S] [Nonempty S] {K : Matrix S S ℝ},
+  (∀ (s : S), K s ∈ OptimizationDynamics.simplex S) →
+    K.IsIrreducible →
+      ∃ π,
+        OptimizationDynamics.FiniteProbability.IsInvariant K π ∧
+          (∀ (q : S → ℝ), OptimizationDynamics.FiniteProbability.IsInvariant K q → q = π) ∧
+            ∃ C,
+              0 < C ∧
+                ∀ (f : S → ℝ),
+                  ∃! b,
+                    OptimizationDynamics.FiniteProbability.expectation π b = 0 ∧
+                      (b - OptimizationDynamics.FiniteProbability.markovOperator K b =
+                          f - fun x ↦ OptimizationDynamics.FiniteProbability.expectation π f) ∧
+                        ‖b‖ ≤ C * ‖f‖
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.exists_invariant_and_unique_poisson_solution_of_irreducible
+
+/--
+info: @OptimizationDynamics.FiniteProbability.markovChain_primitive_sampled_strong_law : ∀ {S : Type u_1} [inst : Fintype S]
+  [Nonempty S] [inst_2 : MeasurableSpace S] [inst_3 : MeasurableSingletonClass S] [inst_4 : DecidableEq S]
+  {K : Matrix S S ℝ} (hK : ∀ (s : S), K s ∈ OptimizationDynamics.simplex S),
+  K.IsPrimitive →
+    ∃ π,
+      OptimizationDynamics.FiniteProbability.IsInvariant K π ∧
+        (∀ (q : S → ℝ), OptimizationDynamics.FiniteProbability.IsInvariant K q → q = π) ∧
+          ∀ (f : S → ℝ) (μ : MeasureTheory.ProbabilityMeasure S),
+            ∀ᵐ (ω :
+              ℕ →
+                S) ∂OptimizationDynamics.markovTrajectoryMeasure (OptimizationDynamics.FiniteProbability.toKernel hK)
+                ↑μ,
+              Filter.Tendsto (fun n ↦ (∑ k ∈ Finset.range n, f (ω k)) / ↑n) Filter.atTop
+                (nhds (OptimizationDynamics.FiniteProbability.expectation π f))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.markovChain_primitive_sampled_strong_law
+
+/--
+info: @OptimizationDynamics.FiniteProbability.markovChain_irreducible_sampled_strong_law : ∀ {S : Type u_1} [inst : Fintype S]
+  [Nonempty S] [inst_2 : MeasurableSpace S] [inst_3 : MeasurableSingletonClass S] {K : Matrix S S ℝ}
+  (hK : ∀ (s : S), K s ∈ OptimizationDynamics.simplex S),
+  K.IsIrreducible →
+    ∃ π,
+      OptimizationDynamics.FiniteProbability.IsInvariant K π ∧
+        (∀ (q : S → ℝ), OptimizationDynamics.FiniteProbability.IsInvariant K q → q = π) ∧
+          ∀ (f : S → ℝ) (μ : MeasureTheory.ProbabilityMeasure S),
+            ∀ᵐ (ω :
+              ℕ →
+                S) ∂OptimizationDynamics.markovTrajectoryMeasure (OptimizationDynamics.FiniteProbability.toKernel hK)
+                ↑μ,
+              Filter.Tendsto (fun n ↦ (∑ k ∈ Finset.range n, f (ω k)) / ↑n) Filter.atTop
+                (nhds (OptimizationDynamics.FiniteProbability.expectation π f))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.markovChain_irreducible_sampled_strong_law
+
+/--
+info: @OptimizationDynamics.FiniteProbability.variance_toKernel : ∀ {S : Type u_1} [inst : Fintype S]
+  [inst_1 : MeasurableSpace S] [inst_2 : MeasurableSingletonClass S] {K : Matrix S S ℝ}
+  (hK : ∀ (s : S), K s ∈ OptimizationDynamics.simplex S) (b : S → ℝ) (s : S),
+  ProbabilityTheory.variance b ((OptimizationDynamics.FiniteProbability.toKernel hK) s) =
+    (OptimizationDynamics.FiniteProbability.expectation (K s) fun t ↦ b t ^ 2) -
+      OptimizationDynamics.FiniteProbability.expectation (K s) b ^ 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.variance_toKernel
+
+/--
+info: @OptimizationDynamics.FiniteProbability.rowVarianceBound : {S : Type u_1} →
+  [inst : Fintype S] →
+    [inst_1 : MeasurableSpace S] →
+      [MeasurableSingletonClass S] →
+        {K : Matrix S S ℝ} → (∀ (s : S), K s ∈ OptimizationDynamics.simplex S) → (S → ℝ) → NNReal
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.rowVarianceBound

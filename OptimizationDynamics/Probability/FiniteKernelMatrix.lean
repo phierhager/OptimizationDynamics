@@ -55,6 +55,13 @@ theorem iterate_mix_matrix_power (K : Matrix S S ℝ) (p : S → ℝ) (n : ℕ) 
 variable [MeasurableSpace S] [MeasurableSingletonClass S]
 
 omit [DecidableEq S] in
+/-- The existing finite-kernel Markov instance also resolves for native matrices
+without unfolding `Matrix` during typeclass search. -/
+instance matrix_toKernel_isMarkovKernel {K : Matrix S S ℝ} (hK : ∀ s, K s ∈ simplex S) :
+    IsMarkovKernel (toKernel hK) :=
+  inferInstanceAs (IsMarkovKernel (toKernel (K := fun s t ↦ K s t) hK))
+
+omit [DecidableEq S] in
 /-- The original finite row entry is the actual native kernel's singleton mass. -/
 theorem toKernel_singleton {K : Matrix S S ℝ} (hK : ∀ s, K s ∈ simplex S) (s t : S) :
     toKernel hK s {t} = ENNReal.ofReal (K s t) := by

@@ -1,5 +1,11 @@
 # Almost-sure empirical limits on actual Markov paths
 
+[The irreducible finite-chain extension](FINITE_IRREDUCIBLE_POISSON.md) constructs
+the needed invariant law and Poisson bias directly from native graph
+irreducibility, including periodic chains. Native primitivity also suffices
+without a supplied one-step common component. Both extensions concern actual
+original trajectory laws from every initial probability.
+
 [StrongLaw](../OptimizationDynamics/Convergence/MarkovChain/StrongLaw.lean)
 proves empirical-average limits for the actual infinite path constructed from
 the original Markov kernel. The finite-chain theorem takes original stochastic

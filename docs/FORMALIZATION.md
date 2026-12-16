@@ -176,6 +176,12 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 
 ## Stochastic approximation, online learning, and games
 
+- [Feller and Foster–Lyapunov invariant probabilities](FOSTER_LYAPUNOV.md) are
+  constructed from original weakly continuous kernel rows. Compact state spaces
+  need only an initial state; continuous inf-compact additive geometric drift
+  derives tightness and a finite moment for the selected invariant probability
+  on separable metric Borel spaces. Native Prokhorov and Portmanteau are reused.
+
 - [Strong Markov identities](STRONG_MARKOV.md) hold for actual constructed discrete
   chain laws and stationary randomized controlled trajectories on standard Borel
   spaces. Native stopping times may be unbounded and finite almost surely; every

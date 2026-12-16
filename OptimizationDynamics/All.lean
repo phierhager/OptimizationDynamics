@@ -334,6 +334,7 @@ public import OptimizationDynamics.ForMathlib.Probability.FinitePrefix
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.Condexp
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.CondexpEval
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.Drift
+public import OptimizationDynamics.ForMathlib.Probability.Kernel.Feller
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.Trajectory
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.WeakContinuity
 public import OptimizationDynamics.ForMathlib.Probability.Martingale.Convergence
@@ -485,6 +486,7 @@ public import OptimizationDynamics.Probability.FiniteKernel
 public import OptimizationDynamics.Probability.FiniteKernelInvariant
 public import OptimizationDynamics.Probability.FiniteMarkovKernel
 public import OptimizationDynamics.Probability.FinitePoisson
+public import OptimizationDynamics.Probability.FosterLyapunov
 public import OptimizationDynamics.Probability.FreshSampling
 public import OptimizationDynamics.Probability.FreshSamplingProduct
 public import OptimizationDynamics.Probability.ImportanceWeighting

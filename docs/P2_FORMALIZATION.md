@@ -594,6 +594,25 @@ integrability and distribution-dependent dynamics remain separate. The full
 integrated gates precede the merge commit, without changing the first agent's
 branch or dependency pins.
 
+Upstream `a8ca33b26164da6645e7ff77609e8d07304e1268` constructs native
+invariant probabilities from original weakly continuous Markov rows and a
+continuous nonnegative function with compact sublevels and additive geometric
+drift coefficient below one. Actual marginal and Cesàro moment bounds derive
+tightness; a telescoping transition defect, native Prokhorov compactness and
+Portmanteau construct the invariant law and its finite moment. The shared
+Krylov–Bogoliubov theorem also supplies a subsequence of the actual averages;
+compact states require only original row continuity and an initial state.
+The separable metric Borel state space need not be complete or locally compact.
+The original two proof modules and regression are retained byte-for-byte and
+all sixteen upstream pins follow the existing P2 contracts. Noncompact real-line
+regressions identify the selected laws for an affine contraction and a Gaussian
+kernel and refute integrable invariance of translation at coefficient one.
+Entry 4.12 advances to Partial and 4.07 gains precise general-state evidence;
+P2 labels are unchanged. Harris recurrence, non-Feller criteria, general
+uniqueness, mixing and distribution-dependent dynamics remain separate. Full
+integrated gates precede the merge commit, with dependency pins and the first
+agent's branch unchanged.
+
 ## Existing P2 foundations, without inflated coverage
 
 - Finite discounted MFGs already construct occupancies, consistent equilibria,

@@ -1486,3 +1486,33 @@ compute two different future horizons at an actual random stopping time, includi
 a randomized controlled model, and prove that an anticipating rule is not a
 stopping time. The [guide](STRONG_MARKOV.md) records the exact discrete-time,
 standard-Borel, bounded-test scope. Dependency and toolchain pins are unchanged.
+
+
+## Feller invariant probabilities and additive Foster–Lyapunov drift
+
+The pinned mathlib and local probability modules were searched for Feller,
+Krylov–Bogoliubov and additive Foster–Lyapunov invariant-probability engines.
+The local geometric drift lemma propagates homogeneous multiplicative bounds;
+it does not construct invariant probabilities from additive drift. The local
+weak-continuity module concerns parametric integration on compact state spaces.
+Neither provides the general-state construction required here.
+
+Native probability measures already have the topology of weak convergence,
+bounded-continuous test characterizations and finite-measure extensionality.
+Native Prokhorov compactness and the Lévy–Prokhorov metrizability instance supply
+a convergent subsequence from tightness on a separable metric Borel space.
+Native Portmanteau controls continuous nonnegative unbounded moments. These
+existing APIs are reused directly, as are native Markov kernels, measure–kernel
+composition, kernel invariance and Markov's inequality. No external existence
+engine or stochastic calculus is ported, and dependency pins are unchanged.
+
+The [Feller kernel foundation](../OptimizationDynamics/ForMathlib/Probability/Kernel/Feller.lean)
+proves continuity of the original kernel action and the exact endpoint identity
+for actual Cesàro transition defects. The
+[drift module](../OptimizationDynamics/Probability/FosterLyapunov.lean) derives
+actual marginal and Cesàro moment bounds, tightness and a finite moment for the
+constructed invariant law. Completeness and local compactness are unnecessary.
+The [guide](FOSTER_LYAPUNOV.md) records the continuous inf-compact Feller scope
+and the remaining Harris and non-Feller extensions. Regressions use native
+Gaussian integrability, identify the actual selected affine and Gaussian laws,
+and refute integrable translation invariance at the strict drift boundary.

@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 683 literature results, 2 original results, 361 folklore facts.
+Summary: 683 literature results, 2 original results, 366 folklore facts.
 
 ## Results from the literature
 
@@ -724,6 +724,7 @@ Summary: 683 literature results, 2 original results, 361 folklore facts.
 | `MeasureTheory.isAtomless_of_nullSingletonClass` | **Regular-measure atomlessness.** Null singletons imply intrinsic atomlessness for outer regular measures on Lindelöf spaces whose open sets are measurable. |
 | `MeasureTheory.isCompact_range_measureReal` | **Lyapunov compact range theorem for finite measure families.** The measurable-set mass vectors of a finite family of finite intrinsically atomless measures form a compact set. A dominating measure and its integrable densities are constructed inside the proof. |
 | `MeasureTheory.isCompact_range_setIntegral` | **Lyapunov compact range theorem.** The measurable-set integral range of a Bochner integrable map into any finite-dimensional real normed space is compact over a finite intrinsically atomless measure. No target measurable structure or supplied event is needed. |
+| `MeasureTheory.isTightMeasureSet_of_lintegral_le` | Compact sublevels and a uniform original moment bound imply tightness. The measure family need not be a family of probabilities. |
 | `MeasureTheory.lowerSemicontinuous_lintegral_probability` | The actual integral of an extended nonnegative lower-semicontinuous cost is lower semicontinuous on native weak probability measures. The state space is separable and pseudo-metrizable, with measurable opens and the native Portmanteau approximation hypotheses. Costs and integrals may be infinite; no optimizer or finite moment is assumed. Native Portmanteau, layer cake and monotone truncation prove the claim. |
 | `ODE.IsCaratheodoryLipschitzOn.mono_Icc` | Restriction of the original field conditions to a closed subinterval. |
 | `ODE.IsLocallyCaratheodoryLipschitz.add_forcing` | Independent locally integrable forcing preserves the original spatial Lipschitz data. |
@@ -1038,7 +1039,11 @@ Summary: 683 literature results, 2 original results, 361 folklore facts.
 | `OptimizationDynamics.weakLasallePrinciple` | **Weak LaSalle principle.** If an observable `D` vanishes along a trajectory `u` (along any filter, e.g. `atTop` on `ℕ` or on `ℝ`), and `D` is continuous at a cluster point `x` of the trajectory, then `D x = 0`. |
 | `OptimizationDynamics.weightedMinty_bregman_descent` | Weighted Minty implies Bregman descent under the dual evolution identity. The strict conclusion is expressed as a negative derivative at every off-equilibrium time. |
 | `ProbabilityTheory.IsCoupling.exists_gluedCoupling_cost_le` | A pointwise triangular bound on measurable extended nonnegative costs constructs an endpoint coupling with cost bounded by the two prescribed leg costs. The joint law is constructed by disintegration, including zero and empty cases. |
+| `ProbabilityTheory.Kernel.compact_feller_invariant_probability` | Every weakly continuous Markov kernel on a nonempty compact separable metric space has an invariant probability, constructed from an arbitrary initial state. |
+| `ProbabilityTheory.Kernel.continuous_probabilityPush` | A weakly continuous original family of rows acts continuously on probabilities. |
+| `ProbabilityTheory.Kernel.foster_lyapunov_invariant_probability` | **Foster–Lyapunov invariant probability.** Original weakly continuous kernel rows and a continuous, inf-compact additive geometric drift function construct an actual native invariant probability with a finite moment. Tightness, a weakly convergent subsequence, and the invariant law are all conclusions. |
 | `ProbabilityTheory.Kernel.geometricDrift_bound` | **Geometric drift for Markov kernels.** If the chain cannot leave `S` and `∫⁻ V dκ x ≤ q V x` on `S` with `q < ∞`, then the `t`-th iterate of the Markov operator satisfies `T^t V ≤ q^t V` on `S`. |
+| `ProbabilityTheory.Kernel.krylov_bogoliubov_invariant_probability` | **Krylov–Bogoliubov invariant probability.** Weak continuity of the original kernel and tightness of its actual Cesàro orbit produce a native invariant probability and a convergent subsequence of those same orbit averages. |
 | `ProbabilityTheory.WassersteinOneProbability.continuous_toProbabilityMeasure` | The native probability projection is continuous for the topology of weak convergence, by the quantitative Lipschitz expectation bound and native Portmanteau. |
 | `ProbabilityTheory.WassersteinOneProbability.dist_eq` | The constructed real metric is exactly the original real W1 cost on its finite domain. |
 | `ProbabilityTheory.WassersteinOneProbability.firstMoment_lt_top_iff` | Finiteness of a probability first moment is independent of its basepoint. |

@@ -117,3 +117,187 @@ info: @OptimizationDynamics.Transport.isGreatest_dualTransportValue : ∀ {α : 
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.Transport.isGreatest_dualTransportValue
+
+/--
+info: @MeasureTheory.ProbabilityMeasure.cesaro : {S : Type u_1} →
+  [inst : MeasurableSpace S] → (ℕ → MeasureTheory.ProbabilityMeasure S) → ℕ → MeasureTheory.ProbabilityMeasure S
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.ProbabilityMeasure.cesaro
+
+/--
+info: @MeasureTheory.ProbabilityMeasure.integral_cesaro : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  (μ : ℕ → MeasureTheory.ProbabilityMeasure S) (n : ℕ) (g : S → ℝ),
+  (∀ (i : ℕ), MeasureTheory.Integrable g ↑(μ i)) →
+    ∫ (x : S), g x ∂↑(MeasureTheory.ProbabilityMeasure.cesaro μ n) =
+      (↑(n + 1))⁻¹ * ∑ i ∈ Finset.range (n + 1), ∫ (x : S), g x ∂↑(μ i)
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.ProbabilityMeasure.integral_cesaro
+
+/--
+info: @MeasureTheory.ProbabilityMeasure.lintegral_cesaro : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  (μ : ℕ → MeasureTheory.ProbabilityMeasure S) (n : ℕ) (g : S → ENNReal),
+  ∫⁻ (x : S), g x ∂↑(MeasureTheory.ProbabilityMeasure.cesaro μ n) =
+    (↑(n + 1))⁻¹ * ∑ i ∈ Finset.range (n + 1), ∫⁻ (x : S), g x ∂↑(μ i)
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.ProbabilityMeasure.lintegral_cesaro
+
+/--
+info: @ProbabilityTheory.Kernel.probabilityPush : {S : Type u_1} →
+  [inst : MeasurableSpace S] →
+    (K : ProbabilityTheory.Kernel S S) →
+      [ProbabilityTheory.IsMarkovKernel K] → MeasureTheory.ProbabilityMeasure S → MeasureTheory.ProbabilityMeasure S
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.Kernel.probabilityPush
+
+/--
+info: @ProbabilityTheory.Kernel.integral_probabilityPush : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  (K : ProbabilityTheory.Kernel S S) [inst_1 : ProbabilityTheory.IsMarkovKernel K]
+  (μ : MeasureTheory.ProbabilityMeasure S) (g : S → ℝ),
+  MeasureTheory.Integrable g ↑(K.probabilityPush μ) →
+    ∫ (y : S), g y ∂↑(K.probabilityPush μ) = ∫ (x : S), ∫ (y : S), g y ∂K x ∂↑μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.Kernel.integral_probabilityPush
+
+/--
+info: @ProbabilityTheory.Kernel.continuous_probabilityPush : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  (K : ProbabilityTheory.Kernel S S) [inst_1 : ProbabilityTheory.IsMarkovKernel K] [inst_2 : TopologicalSpace S]
+  [inst_3 : OpensMeasurableSpace S], (Continuous fun x ↦ (K x).toProbabilityMeasure) → Continuous K.probabilityPush
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.Kernel.continuous_probabilityPush
+
+/--
+info: @ProbabilityTheory.Kernel.integral_cesaro_probabilityPush_sub : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  (K : ProbabilityTheory.Kernel S S) [inst_1 : ProbabilityTheory.IsMarkovKernel K] [inst_2 : TopologicalSpace S]
+  [OpensMeasurableSpace S] (μ : MeasureTheory.ProbabilityMeasure S) (g : BoundedContinuousFunction S ℝ) (n : ℕ),
+  ∫ (x : S), g x ∂↑(K.probabilityPush (MeasureTheory.ProbabilityMeasure.cesaro (fun i ↦ K.probabilityPush^[i] μ) n)) -
+      ∫ (x : S), g x ∂↑(MeasureTheory.ProbabilityMeasure.cesaro (fun i ↦ K.probabilityPush^[i] μ) n) =
+    (↑(n + 1))⁻¹ * (∫ (x : S), g x ∂↑(K.probabilityPush^[n + 1] μ) - ∫ (x : S), g x ∂↑μ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.Kernel.integral_cesaro_probabilityPush_sub
+
+/--
+info: @ProbabilityTheory.Kernel.tendsto_integral_cesaro_probabilityPush_sub : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  (K : ProbabilityTheory.Kernel S S) [inst_1 : ProbabilityTheory.IsMarkovKernel K] [inst_2 : TopologicalSpace S]
+  [OpensMeasurableSpace S] (μ : MeasureTheory.ProbabilityMeasure S) (g : BoundedContinuousFunction S ℝ),
+  Filter.Tendsto
+    (fun n ↦
+      ∫ (x : S),
+          g x ∂↑(K.probabilityPush (MeasureTheory.ProbabilityMeasure.cesaro (fun i ↦ K.probabilityPush^[i] μ) n)) -
+        ∫ (x : S), g x ∂↑(MeasureTheory.ProbabilityMeasure.cesaro (fun i ↦ K.probabilityPush^[i] μ) n))
+    Filter.atTop (nhds 0)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.Kernel.tendsto_integral_cesaro_probabilityPush_sub
+
+/--
+info: @ProbabilityTheory.Kernel.krylov_bogoliubov_invariant_probability : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  [inst_1 : MetricSpace S] [TopologicalSpace.SeparableSpace S] [inst_3 : BorelSpace S]
+  (K : ProbabilityTheory.Kernel S S) [inst_4 : ProbabilityTheory.IsMarkovKernel K],
+  (Continuous fun x ↦ (K x).toProbabilityMeasure) →
+    ∀ (μ₀ : MeasureTheory.ProbabilityMeasure S),
+      MeasureTheory.IsTightMeasureSet
+          (Set.range fun n ↦ ↑(MeasureTheory.ProbabilityMeasure.cesaro (fun i ↦ K.probabilityPush^[i] μ₀) n)) →
+        ∃ μ,
+          K.Invariant ↑μ ∧
+            ∃ φ,
+              StrictMono φ ∧
+                Filter.Tendsto
+                  (fun n ↦ MeasureTheory.ProbabilityMeasure.cesaro (fun i ↦ K.probabilityPush^[i] μ₀) (φ n))
+                  Filter.atTop (nhds μ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.Kernel.krylov_bogoliubov_invariant_probability
+
+/--
+info: @ProbabilityTheory.Kernel.compact_feller_invariant_probability : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  [inst_1 : MetricSpace S] [TopologicalSpace.SeparableSpace S] [inst_3 : BorelSpace S]
+  (K : ProbabilityTheory.Kernel S S) [inst_4 : ProbabilityTheory.IsMarkovKernel K] [CompactSpace S],
+  (Continuous fun x ↦ (K x).toProbabilityMeasure) → ∀ (x₀ : S), ∃ μ, K.Invariant ↑μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.Kernel.compact_feller_invariant_probability
+
+/--
+info: @ProbabilityTheory.Kernel.lintegral_probabilityPush_drift : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  (K : ProbabilityTheory.Kernel S S) [inst_1 : ProbabilityTheory.IsMarkovKernel K] {V : S → NNReal},
+  Measurable V →
+    ∀ (a b : NNReal),
+      (∀ (x : S), ∫⁻ (y : S), ↑(V y) ∂K x ≤ ↑a * ↑(V x) + ↑b) →
+        ∀ (μ : MeasureTheory.ProbabilityMeasure S),
+          ∫⁻ (y : S), ↑(V y) ∂↑(K.probabilityPush μ) ≤ ↑a * ∫⁻ (x : S), ↑(V x) ∂↑μ + ↑b
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.Kernel.lintegral_probabilityPush_drift
+
+/--
+info: @ProbabilityTheory.Kernel.lintegral_iterate_probabilityPush_le : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  (K : ProbabilityTheory.Kernel S S) [inst_1 : ProbabilityTheory.IsMarkovKernel K] {V : S → NNReal},
+  Measurable V →
+    ∀ (a b M : NNReal),
+      (∀ (x : S), ∫⁻ (y : S), ↑(V y) ∂K x ≤ ↑a * ↑(V x) + ↑b) →
+        a * M + b ≤ M →
+          ∀ (μ : MeasureTheory.ProbabilityMeasure S),
+            ∫⁻ (x : S), ↑(V x) ∂↑μ ≤ ↑M → ∀ (n : ℕ), ∫⁻ (x : S), ↑(V x) ∂↑(K.probabilityPush^[n] μ) ≤ ↑M
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.Kernel.lintegral_iterate_probabilityPush_le
+
+/--
+info: @ProbabilityTheory.Kernel.lintegral_cesaro_iterate_probabilityPush_le : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  (K : ProbabilityTheory.Kernel S S) [inst_1 : ProbabilityTheory.IsMarkovKernel K] {V : S → NNReal},
+  Measurable V →
+    ∀ (a b M : NNReal),
+      (∀ (x : S), ∫⁻ (y : S), ↑(V y) ∂K x ≤ ↑a * ↑(V x) + ↑b) →
+        a * M + b ≤ M →
+          ∀ (μ : MeasureTheory.ProbabilityMeasure S),
+            ∫⁻ (x : S), ↑(V x) ∂↑μ ≤ ↑M →
+              ∀ (n : ℕ),
+                ∫⁻ (x : S), ↑(V x) ∂↑(MeasureTheory.ProbabilityMeasure.cesaro (fun i ↦ K.probabilityPush^[i] μ) n) ≤ ↑M
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.Kernel.lintegral_cesaro_iterate_probabilityPush_le
+
+/--
+info: @MeasureTheory.isTightMeasureSet_of_lintegral_le : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  [inst_1 : TopologicalSpace S] {V : S → NNReal},
+  Measurable V →
+    (∀ (R : NNReal), IsCompact {x | V x ≤ R}) →
+      ∀ (M : NNReal) {μs : Set (MeasureTheory.Measure S)},
+        (∀ μ ∈ μs, ∫⁻ (x : S), ↑(V x) ∂μ ≤ ↑M) → MeasureTheory.IsTightMeasureSet μs
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.isTightMeasureSet_of_lintegral_le
+
+/--
+info: @MeasureTheory.ProbabilityMeasure.lintegral_le_of_tendsto : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  [inst_1 : TopologicalSpace S] [inst_2 : OpensMeasurableSpace S] [HasOuterApproxClosed S]
+  {μs : ℕ → MeasureTheory.ProbabilityMeasure S} {μ : MeasureTheory.ProbabilityMeasure S},
+  Filter.Tendsto μs Filter.atTop (nhds μ) →
+    ∀ {V : S → NNReal},
+      Continuous V → ∀ (M : NNReal), (∀ (n : ℕ), ∫⁻ (x : S), ↑(V x) ∂↑(μs n) ≤ ↑M) → ∫⁻ (x : S), ↑(V x) ∂↑μ ≤ ↑M
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.ProbabilityMeasure.lintegral_le_of_tendsto
+
+/--
+info: @ProbabilityTheory.Kernel.foster_lyapunov_invariant_probability : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  [inst_1 : MetricSpace S] [TopologicalSpace.SeparableSpace S] [inst_3 : BorelSpace S]
+  (K : ProbabilityTheory.Kernel S S) [inst_4 : ProbabilityTheory.IsMarkovKernel K],
+  (Continuous fun x ↦ (K x).toProbabilityMeasure) →
+    ∀ {V : S → NNReal},
+      Continuous V →
+        (∀ (R : NNReal), IsCompact {x | V x ≤ R}) →
+          ∀ (a b : NNReal),
+            a < 1 →
+              (∀ (x : S), ∫⁻ (y : S), ↑(V y) ∂K x ≤ ↑a * ↑(V x) + ↑b) →
+                ∀ (x₀ : S), ∃ μ, K.Invariant ↑μ ∧ ∫⁻ (x : S), ↑(V x) ∂↑μ ≤ ↑(V x₀ + b / (1 - a))
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.Kernel.foster_lyapunov_invariant_probability

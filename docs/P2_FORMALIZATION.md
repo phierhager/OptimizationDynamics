@@ -5,7 +5,7 @@ This work covers the 64 objectives in sections 20, 23, and 24 of
 its entire transport and measure-optimization scope is included here. An assessed
 missing theorem is **Open**. **Partial** records an actual restricted theorem or
 an explicitly conditional interface; neither means that the full objective is done.
-The audited P2 snapshot has 26 Partial and 38 Open entries, with none marked Checked.
+The audited P2 snapshot has 28 Partial and 36 Open entries, with none marked Checked.
 
 ## Branch and integration record
 
@@ -57,6 +57,23 @@ above. Optimization existence reuses this repository's
 `VI.existsUnique_isVISolution_of_isStronglyMonotoneOn`. Public contracts are pinned
 and names are indexed in the existing provenance system.
 
+## Milestone 2: finite potential games and social planning
+
+[The finite potential guide](FINITE_POTENTIAL_GAMES.md) records two new modules
+and nine pinned headlines. The actual scalar potential has a computed derivative
+in the existing occupancy API. Global potential minima give equilibria without
+convexity; convexity gives the reverse implication and non-strict Lasry–Lions
+monotonicity. Compactness constructs a minimizing occupancy, an actual policy,
+and its frozen full-history deviation guarantee without requiring a continuous
+coupling. Social planning differentiates the actual aggregate cost, derives its
+externality correction, and constructs social optima and corrected-game equilibria.
+Tests separate equilibrium, potential minimum and planner optimum, including a
+nonconvex equilibrium which is not a potential minimum.
+
+The original transition, occupancy, MDP, policy, equilibrium and VI definitions
+are unchanged. Population-dependent dynamics and general measure/PDE potential
+and planning results remain open; the ledger retains Partial status.
+
 ## Existing P2 foundations, without inflated coverage
 
 - Finite discounted MFGs already construct occupancies, consistent equilibria,
@@ -85,7 +102,7 @@ and names are indexed in the existing provenance system.
 
 | Next development | Roadmap entries | Required foundations and remaining proof |
 | --- | --- | --- |
-| Finite potential MFG and control | 20.03, 20.09, 20.12–20.14 | Reuse the compact convex occupancy polytope; prove that an actual convex population potential generates the coupling, prove the exact optimization–equilibrium equivalence, construct potential minimizers, and separate planner marginal cost from individual cost. |
+| General potential MFG and control | 20.03, 20.09, 20.12–20.14 | The finite occupancy case is proved in milestone 2. Extend to population-dependent transitions, time-dependent states and general measures after constructing the corresponding dynamics and compactness/regularity theory. |
 | Finite transport and entropy | 23.03–23.07 | Reuse `Transport.IsCoupling`; prove compactness and attainment for arbitrary finite marginals, strong finite duality, entropic strict convexity, actual scaling updates, and convergence with explicitly discharged support assumptions. |
 | Coupling gluing and Wasserstein metric | 23.01–23.03, 23.08 | Audit pinned conditional-kernel/disintegration results; construct a joint law with the prescribed pair marginals, then triangle inequalities, separation, metric domains, and general optimal-plan attainment. |
 | General measure optimization and JKO | 23.09–23.16, 23.23 | Establish weak/tight compactness and lower semicontinuity of the actual energies and costs. Instantiate the existing metric minimizing-movement theory after proving the required Wasserstein geometry. |

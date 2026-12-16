@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 593 literature results, 2 original results, 252 folklore facts.
+Summary: 593 literature results, 2 original results, 261 folklore facts.
 
 ## Results from the literature
 
@@ -689,8 +689,17 @@ Summary: 593 literature results, 2 original results, 252 folklore facts.
 | `OptimizationDynamics.FiniteMarkovGame.player_policy_gradient_formula` | The individual policy gradient uses the actual joint-policy state occupancy and joint action values averaged over independently randomized opponents. |
 | `OptimizationDynamics.FiniteMarkovGame.player_policy_return_has_fderiv_at` | A smooth unilateral policy parameterization differentiates the player's actual expected cost, with no derivative of a value function assumed. |
 | `OptimizationDynamics.FiniteMeanFieldGame.IsEquilibrium.historyReturn_le` | At a consistent equilibrium, no full-history randomized deviation improves the representative agent's expected discounted return while the population is held fixed. |
+| `OptimizationDynamics.FiniteMeanFieldGame.coupling_pairing_nonneg_of_convex_potential` | A convex population potential gives the non-strict Lasry–Lions pairing inequality at any two points of its domain with the stated derivatives. |
 | `OptimizationDynamics.FiniteMeanFieldGame.exists_equilibrium_against_history` | Continuous coupling admits a consistent stationary policy whose actual discounted return is minimal among every representative-agent policy using the complete sampled history. |
+| `OptimizationDynamics.FiniteMeanFieldGame.exists_potential_equilibrium_policy` | Compactness constructs an actual potential-minimizing stationary policy which is a consistent mean-field equilibrium and defeats every randomized full-history representative-agent deviation in its own frozen population. Neither convexity of the potential nor continuity of the coupling is assumed. |
+| `OptimizationDynamics.FiniteMeanFieldGame.exists_social_minimizer_policy` | The actual finite discounted social objective attains a minimum at the occupancy of a stationary policy. Differentiable coupling also makes this policy an equilibrium of the correctly differentiated marginal-cost game; convexity is unnecessary for this existence result. |
+| `OptimizationDynamics.FiniteMeanFieldGame.hasFDerivAt_potentialObjective` | Differentiating the actual scalar population potential gives the existing representative-agent frozen-cost functional on occupancies. |
+| `OptimizationDynamics.FiniteMeanFieldGame.hasFDerivAt_socialPopulationCost` | The product rule computes the derivative of the actual aggregate population cost from the derivative of the given coupling map. |
+| `OptimizationDynamics.FiniteMeanFieldGame.isEquilibrium_iff_isMinOn_potentialObjective` | For a convex occupancy potential, equilibrium is equivalent to global potential minimization on the actual discounted occupancy polytope. |
 | `OptimizationDynamics.FiniteMeanFieldGame.isEquilibrium_iff_isVISolution` | A finite discounted mean-field equilibrium is exactly a variational-inequality solution on the discounted occupancy polytope, with its own population in the linear cost functional. |
+| `OptimizationDynamics.FiniteMeanFieldGame.isEquilibrium_of_isMinOn_potentialObjective` | Every global potential minimum is an equilibrium, without convexity of the potential and without assuming continuity of its gradient. |
+| `OptimizationDynamics.FiniteMeanFieldGame.isMinOn_socialObjective_iff_equilibrium_marginalCostGame` | Convex social costs identify the actual planner minima with equilibria of the marginal-cost game, rather than equilibria of the uncorrected game. |
+| `OptimizationDynamics.FiniteMeanFieldGame.marginalCostGame_coupling` | The marginal population cost is the individual running cost plus the externality imposed on the rest of the population. |
 | `OptimizationDynamics.FiniteProbability.exists_invariant_and_unique_poisson_solution` | Every finite Markov chain with a positive common minorization has an invariant law and a unique centered solution of the Poisson equation for each observable. |
 | `OptimizationDynamics.FiniteProbability.markovChain_expected_average_convergence` | The expected empirical average converges to the invariant expectation whenever the centered Poisson equation is solvable. |
 | `OptimizationDynamics.FiniteProbability.markovChain_expected_average_error_le` | A Poisson solution gives an explicit bound for the bias of finite expected averages. |

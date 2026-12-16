@@ -789,6 +789,16 @@
 "OptimizationDynamics.OptimalControl.Elliptic.isMinOn_reducedObjective_iff" = "Necessary and sufficient state–adjoint variational inequality for coercive weak control"
 "OptimizationDynamics.OptimalControl.Elliptic.existsUnique_optimal_control" = "Constructed unique regularized optimum for abstract coercive elliptic control"
 
+"OptimizationDynamics.FiniteMeanFieldGame.hasFDerivAt_potentialObjective" = "Computed frozen-cost derivative of an actual finite discounted mean-field potential"
+"OptimizationDynamics.FiniteMeanFieldGame.isEquilibrium_of_isMinOn_potentialObjective" = "Global potential minima give finite mean-field equilibria without convexity"
+"OptimizationDynamics.FiniteMeanFieldGame.isEquilibrium_iff_isMinOn_potentialObjective" = "Convex occupancy potential minimum equals finite discounted mean-field equilibrium"
+"OptimizationDynamics.FiniteMeanFieldGame.coupling_pairing_nonneg_of_convex_potential" = "Non-strict finite Lasry–Lions pairing from a convex population potential on its domain"
+"OptimizationDynamics.FiniteMeanFieldGame.exists_potential_equilibrium_policy" = "Constructed potential-minimizing equilibrium policy with frozen full-history optimality"
+"OptimizationDynamics.FiniteMeanFieldGame.hasFDerivAt_socialPopulationCost" = "Computed social population-cost derivative with the actual coupling externality"
+"OptimizationDynamics.FiniteMeanFieldGame.marginalCostGame_coupling" = "Derived marginal-cost game equals individual population cost plus its derivative externality"
+"OptimizationDynamics.FiniteMeanFieldGame.isMinOn_socialObjective_iff_equilibrium_marginalCostGame" = "Convex social planner minimum equals equilibrium of the derived marginal-cost game"
+"OptimizationDynamics.FiniteMeanFieldGame.exists_social_minimizer_policy" = "Constructed social-minimizing stationary policy and marginal-cost equilibrium without convexity"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

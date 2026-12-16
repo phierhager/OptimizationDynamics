@@ -44,7 +44,7 @@ or a remaining generalization. **Open** identifies an audited entry whose reques
 has not been established. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 19 Checked, 142 Partial, 38 Open, 436 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 19 Checked, 144 Partial, 36 Open, 436 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -52,7 +52,7 @@ provenance rather than inferring a general literature theorem from a topic name.
 
 The independent P2 branch starts at upstream `6bf23f2eec93709c2a2819d1e09fcb9e0f842933`.
 Its [P2 scope, dependencies and provenance record](P2_FORMALIZATION.md) audits all 64 entries
-in sections 20, 23 and 24 and records the constructed coercive weak-control milestone.
+in sections 20, 23 and 24 and records the constructed coercive weak-control and finite potential/planning milestones.
 
 ## Dependency sequence
 
@@ -644,13 +644,13 @@ its existing local and upstream coverage and select a precise full or restricted
 | 20.05 | Representative-agent control problems. | Partial | [FiniteOccupancy](../OptimizationDynamics/Game/MeanField/FiniteOccupancy.lean): A frozen-population finite discounted MDP and existence of an optimal occupancy response. |
 | 20.06 | Mean-field consistency conditions. | Partial | [FiniteExistence](../OptimizationDynamics/Game/MeanField/FiniteExistence.lean): Actual consistent population and stationary randomized policy for continuous additive coupling in the finite discounted model with population-independent transitions. General dynamics and PDE consistency remain. |
 | 20.07 | Mean-field Nash equilibrium. | Partial | [FiniteHistory](../OptimizationDynamics/Game/MeanField/FiniteHistory.lean): A constructed consistent stationary policy minimizes actual expected discounted return against every full-history representative-agent deviation in its frozen population, for the prescribed initial distribution. General spaces, population-dependent dynamics, and PDE games remain. |
-| 20.08 | Mean-field equilibrium existence. | Partial | [FiniteExistence](../OptimizationDynamics/Game/MeanField/FiniteExistence.lean): Continuous coupling gives a VI on the proved compact convex occupancy polytope; its solution constructs population consistency. General measurable and PDE formulations remain. |
-| 20.09 | Lasry–Lions monotonicity. | Partial | [FiniteOccupancy](../OptimizationDynamics/Game/MeanField/FiniteOccupancy.lean): Strict finite-vector coupling monotonicity; non-strict and continuous-state variants remain open. |
+| 20.08 | Mean-field equilibrium existence. | Partial | [FiniteExistence](../OptimizationDynamics/Game/MeanField/FiniteExistence.lean) constructs equilibria for continuous coupling via the compact convex occupancy polytope. [FinitePotential](../OptimizationDynamics/Game/MeanField/FinitePotential.lean) alternatively constructs a potential-minimizing policy with frozen full-history optimality from an actual differentiable potential, without convexity or continuity of the coupling. General measurable and PDE formulations remain. |
+| 20.09 | Lasry–Lions monotonicity. | Partial | [FinitePotential](../OptimizationDynamics/Game/MeanField/FinitePotential.lean) derives non-strict finite Lasry–Lions pairing from a convex scalar potential on any population domain with the stated derivatives. [FiniteOccupancy](../OptimizationDynamics/Game/MeanField/FiniteOccupancy.lean) retains its strict global finite-vector criterion. Non-strict nonpotential and continuous-state/measure-space developments remain; non-strict monotonicity does not imply uniqueness. |
 | 20.10 | Mean-field equilibrium uniqueness. | Partial | [FiniteExistence](../OptimizationDynamics/Game/MeanField/FiniteExistence.lean): A unique equilibrium population exists for continuous strictly Lasry–Lions-monotone coupling. Policy uniqueness and PDE solutions are not asserted. |
 | 20.11 | Coupled HJB–Fokker–Planck systems. | Open | Constructed coupled HJB–Fokker–Planck solutions and verification remain; finite discounted occupancy balance is not this PDE system. |
-| 20.12 | Variational mean-field games. | Partial | [FiniteExistence](../OptimizationDynamics/Game/MeanField/FiniteExistence.lean) proves exact equilibrium–VI equivalence on the finite discounted occupancy polytope. Continuous-state variational/PDE formulations and convex-potential optimization remain. |
-| 20.13 | Potential mean-field games. | Open | An actual population potential and its optimization–equilibrium characterization have not been established. Reuse the finite occupancy geometry first. |
-| 20.14 | Mean-field optimal control. | Open | Planner optimization with population-dependent running cost, its marginal-cost derivative, and the general mean-field control problem remain. |
+| 20.12 | Variational mean-field games. | Partial | [FiniteExistence](../OptimizationDynamics/Game/MeanField/FiniteExistence.lean) gives exact equilibrium–VI equivalence. [FinitePotential](../OptimizationDynamics/Game/MeanField/FinitePotential.lean) differentiates an actual scalar population potential, proves every global potential minimum is an equilibrium, and proves equivalence under convexity on the occupancy polytope. Continuous-state and PDE variational formulations remain. |
+| 20.13 | Potential mean-field games. | Partial | [Finite potential guide](FINITE_POTENTIAL_GAMES.md): actual scalar population energy with derivative equal to coupling gives a computed occupancy derivative, constructed global minimum and realizing equilibrium policy, including nonconvex potentials. Convexity gives the converse and non-strict monotonicity. General population-dependent dynamics and continuous-state/PDE potential games remain. |
+| 20.14 | Mean-field optimal control. | Partial | [FiniteControl](../OptimizationDynamics/Game/MeanField/FiniteControl.lean) minimizes the actual aggregate discounted occupancy objective, derives the externality term from the coupling derivative, constructs a social-minimizing stationary policy and corrected-game equilibrium, and proves equivalence for convex social objectives. General time-dependent, population-dependent and continuous-state mean-field control remain. |
 | 20.15 | Mean-field reinforcement learning. | Open | No mean-field reinforcement-learning convergence theorem is established; finite MFG equilibrium existence is separate from learning. |
 | 20.16 | Mean-field fictitious play. | Open | Actual population-response averaging dynamics and convergence for mean-field fictitious play remain. |
 | 20.17 | Mean-field mirror descent. | Open | Mean-field mirror iterates, their measure/population geometry, and a convergence theorem remain; generic mirror theory is reusable input. |

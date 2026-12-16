@@ -501,3 +501,27 @@ info: @OptimizationDynamics.OptimalControl.Elliptic.existsUnique_optimal_control
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.OptimalControl.Elliptic.existsUnique_optimal_control
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.hasFDerivAt_potentialObjective : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] (G : OptimizationDynamics.FiniteMeanFieldGame S A)
+  {Φ : (S → ℝ) → ℝ} (x : (s : S) → A s → ℝ),
+  HasFDerivAt Φ (G.couplingFunctional (OptimizationDynamics.FiniteMeanFieldGame.population x))
+      (OptimizationDynamics.FiniteMeanFieldGame.population x) →
+    HasFDerivAt (G.potentialObjective Φ) (G.objectiveFunctional (OptimizationDynamics.FiniteMeanFieldGame.population x))
+      x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.hasFDerivAt_potentialObjective
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.isEquilibrium_of_isMinOn_potentialObjective : ∀ {S : Type u_1}
+  {A : S → Type u_2} [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)]
+  (G : OptimizationDynamics.FiniteMeanFieldGame S A) {Φ : (S → ℝ) → ℝ} {μ : S → ℝ} {x : (s : S) → A s → ℝ},
+  G.base.IsOccupancy μ x →
+    HasFDerivAt Φ (G.couplingFunctional (OptimizationDynamics.FiniteMeanFieldGame.population x))
+        (OptimizationDynamics.FiniteMeanFieldGame.population x) →
+      IsMinOn (G.potentialObjective Φ) {y | G.base.IsOccupancy μ y} x → G.IsEquilibrium μ x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.isEquilibrium_of_isMinOn_potentialObjective

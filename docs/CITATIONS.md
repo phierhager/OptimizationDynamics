@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 685 literature results, 2 tagged-original candidates, 485 folklore facts.
+Summary: 685 literature results, 2 tagged-original candidates, 501 folklore facts.
 
 ## Results from the literature
 
@@ -991,6 +991,20 @@ Novelty and theorem authorship require separate review in the [result registry](
 | `OptimizationDynamics.Transport.Scaling.exists_scaling` | Strictly positive finite kernel and marginal data of equal mass construct positive scaling factors with both original marginals. No scaling, inverse, optimizer or contraction is supplied. |
 | `OptimizationDynamics.Transport.Scaling.gibbs_sinkhorn_convergence` | For original positive equal-mass marginals, positive regularization and every positive start, both actual alternating Sinkhorn plan sequences converge to the existing original entropic optimum. No scaling, optimum or contraction is assumed. |
 | `OptimizationDynamics.Transport.Scaling.gibbs_sinkhorn_geometric` | Original Gibbs data construct positive exact factors and one geometric rate valid for every positive start, with derived entrywise bounds on both actual alternating plan sequences relative to the existing entropic optimum. |
+| `OptimizationDynamics.Transport.Schrodinger.backwardOne_pos` | Positive original transition rows and endpoint factors give a positive backward expectation. |
+| `OptimizationDynamics.Transport.Schrodinger.backwardZero_pos` | The original two-transition backward expectation is positive. |
+| `OptimizationDynamics.Transport.Schrodinger.doobFirst_mem_positiveSimplex` | The derived first Doob row is a positive original probability vector. |
+| `OptimizationDynamics.Transport.Schrodinger.doobLast_mem_positiveSimplex` | The derived last Doob row is a positive original probability vector. |
+| `OptimizationDynamics.Transport.Schrodinger.endpointTilt_interior_ratio` | The actual finite conditional interior weights given the two endpoints are preserved by positive endpoint reweighting. All denominators are proved positive. |
+| `OptimizationDynamics.Transport.Schrodinger.endpoint_tilt_optimality` | Positive endpoint factors and the actual native density identity imply the native KL Pythagorean identity, global path-law optimality and full-path uniqueness. The existence theorem constructs these factors from original problem data. |
+| `OptimizationDynamics.Transport.Schrodinger.existsUnique_bridge` | A unique native finite path probability minimizes native KL under the original endpoint push-forward constraints. |
+| `OptimizationDynamics.Transport.Schrodinger.exists_bridge` | **Constructed finite native Schrödinger bridge.** A positive native reference path law and positive prescribed endpoint laws construct an actual native probability with those endpoints and an actual endpoint-factor density. Native KL Pythagoras, global minimality and full-path uniqueness hold against every original competing probability, including non-Markov laws and zero competitor atoms. No optimizer, scaling, density or bridge certificate is supplied. |
+| `OptimizationDynamics.Transport.Schrodinger.exists_markov_bridge` | **Constructed native Markov Schrödinger bridge.** Original positive initial and transition probabilities and positive endpoint targets construct a positive endpoint factor and derived stochastic Doob rows. Their actual native composition-product path law is the unique entropy minimizer among every original feasible path probability. The competitor need not be Markov. |
+| `OptimizationDynamics.Transport.Schrodinger.hasEndpoints_iff_hasEndpointWeights` | Native endpoint push-forwards are exactly the original finite marginal constraints. |
+| `OptimizationDynamics.Transport.Schrodinger.isProbabilityMeasure_markovPathLaw` | Original stochastic data make the native Markov path law a probability. |
+| `OptimizationDynamics.Transport.Schrodinger.markovPathLaw_eq_weightMeasure` | The original native composition-product path law has exactly the original finite Markov path weights. |
+| `OptimizationDynamics.Transport.Schrodinger.pathWeights_mem_positiveSimplex` | Original positive stochastic data give an actual positive path probability. |
+| `OptimizationDynamics.Transport.Schrodinger.withDensity_endpointTilt` | Endpoint reweighting is the actual native density transformation of the original finite path measure. Nonnegative original path weights are retained. |
 | `OptimizationDynamics.Transport.atomWeights_mem_simplex` | The actual atom masses of a native probability form the existing real simplex. |
 | `OptimizationDynamics.Transport.atomWeights_nonneg` | Native singleton masses are nonnegative. |
 | `OptimizationDynamics.Transport.entropicCoupling_cost_gap_le` | The constructed entropic plan has linear-cost excess between zero and `ε * log(card (α × β))` on probability-mass problems. Both optima are constructed. |
@@ -1011,6 +1025,8 @@ Novelty and theorem authorship require separate review in the [result registry](
 | `OptimizationDynamics.Transport.isMinOn_entropicTransportCost_of_potentials` | A strictly positive feasible plan with additive log potentials minimizes the entropic objective for nonnegative regularization, by the existing Gibbs inequality. |
 | `OptimizationDynamics.Transport.isMinOn_transportCost_iff_exists_dual` | Every actual finite transport minimizer has feasible complementary potentials, and these potentials characterize a global minimum without strict marginal assumptions. |
 | `OptimizationDynamics.Transport.isProbabilityMeasure_weightMeasure` | The existing weighted Dirac construction preserves probability mass. |
+| `OptimizationDynamics.Transport.klDiv_eq_relativeEntropy` | **Exact native finite KL identification.** Native probability KL divergence is the existing finite relative entropy of the actual singleton masses. All reference atoms are positive; no density or integrability certificate is supplied. |
+| `OptimizationDynamics.Transport.klDiv_weightMeasure` | Native KL of the existing finite weighted Dirac measures equals the existing real relative entropy. Reference weights are strictly positive; competing probabilities may have zero atoms. Native absolute continuity, density and Radon–Nikodym identities are derived. |
 | `OptimizationDynamics.Transport.lintegral_edist_eq_finite_cost` | The original native distance integral is the original matrix transport cost of the actual joint atom masses, embedded in the extended nonnegative reals. |
 | `OptimizationDynamics.Transport.lipschitzExpectationBound_of_coupling` | **Lipschitz expectation bound.** If `π` couples `p` and `q` on `α` and `\|f a - f b\| ≤ L c a b` for all `a, b`, then `\|∑ a, p a * f a - ∑ a, q a * f a\| ≤ L * transportCost c π`. |
 | `OptimizationDynamics.Transport.optimalTransportCost_perturbation` | Uniform ground-cost perturbations change the actual optimal transport value by at most total mass times the perturbation, including zero total mass. |

@@ -448,11 +448,14 @@ public import OptimizationDynamics.Game.Transport.Compact
 public import OptimizationDynamics.Game.Transport.Duality
 public import OptimizationDynamics.Game.Transport.Entropic
 public import OptimizationDynamics.Game.Transport.Finite
+public import OptimizationDynamics.Game.Transport.FiniteEntropy
 public import OptimizationDynamics.Game.Transport.FiniteMeasure
 public import OptimizationDynamics.Game.Transport.Gluing
 public import OptimizationDynamics.Game.Transport.Measure
 public import OptimizationDynamics.Game.Transport.Robust
 public import OptimizationDynamics.Game.Transport.Scaling
+public import OptimizationDynamics.Game.Transport.Schrodinger
+public import OptimizationDynamics.Game.Transport.SchrodingerMarkov
 public import OptimizationDynamics.Game.VariationalStability
 public import OptimizationDynamics.Game.ZeroSum
 public import OptimizationDynamics.GameDynamics

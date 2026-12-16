@@ -320,3 +320,221 @@ info: @OptimizationDynamics.Transport.exists_wasserstein_robust_primal_dual : �
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.Transport.exists_wasserstein_robust_primal_dual
+
+/--
+info: @OptimizationDynamics.Transport.klDiv_weightMeasure : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : MeasurableSpace A]
+  [MeasurableSingletonClass A] {p q : A → ℝ},
+  p ∈ OptimizationDynamics.positiveSimplex A →
+    q ∈ OptimizationDynamics.simplex A →
+      InformationTheory.klDiv (OptimizationDynamics.Transport.weightMeasure q)
+          (OptimizationDynamics.Transport.weightMeasure p) =
+        ENNReal.ofReal (OptimizationDynamics.relativeEntropy q p)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.klDiv_weightMeasure
+
+/--
+info: @OptimizationDynamics.Transport.klDiv_eq_relativeEntropy : ∀ {X : Type u_1} [inst : Fintype X]
+  [inst_1 : MeasurableSpace X] [MeasurableSingletonClass X] (Q P : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure Q] [MeasureTheory.IsProbabilityMeasure P],
+  (∀ (x : X), 0 < OptimizationDynamics.Transport.atomWeights P x) →
+    InformationTheory.klDiv Q P =
+      ENNReal.ofReal
+        (OptimizationDynamics.relativeEntropy (OptimizationDynamics.Transport.atomWeights Q)
+          (OptimizationDynamics.Transport.atomWeights P))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.klDiv_eq_relativeEntropy
+
+/--
+info: @OptimizationDynamics.Transport.Schrodinger.endpointTilt : {A : Type u_1} →
+  {I : Type u_2} → {B : Type u_3} → (A → ℝ) → (B → ℝ) → (A × I × B → ℝ) → A × I × B → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Schrodinger.endpointTilt
+
+/--
+info: @OptimizationDynamics.Transport.Schrodinger.HasEndpointWeights : {A : Type u_1} →
+  {I : Type u_2} → {B : Type u_3} → [Fintype A] → [Fintype I] → [Fintype B] → (A → ℝ) → (B → ℝ) → (A × I × B → ℝ) → Prop
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Schrodinger.HasEndpointWeights
+
+/--
+info: @OptimizationDynamics.Transport.Schrodinger.endpointTilt_interior_ratio : ∀ {A : Type u_1} {I : Type u_2} {B : Type u_3}
+  [inst : Fintype I] [Nonempty I] {a : A → ℝ} {b : B → ℝ} {P : A × I × B → ℝ},
+  (∀ (x : A), 0 < a x) →
+    (∀ (y : B), 0 < b y) →
+      (∀ (v : A × I × B), 0 < P v) →
+        ∀ (x : A) (i : I) (y : B),
+          OptimizationDynamics.Transport.Schrodinger.endpointTilt a b P (x, i, y) /
+              ∑ j, OptimizationDynamics.Transport.Schrodinger.endpointTilt a b P (x, j, y) =
+            P (x, i, y) / ∑ j, P (x, j, y)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Schrodinger.endpointTilt_interior_ratio
+
+/--
+info: @OptimizationDynamics.Transport.Schrodinger.HasEndpoints : {A : Type u_1} →
+  {I : Type u_2} →
+    {B : Type u_3} →
+      [inst : MeasurableSpace A] →
+        [inst_1 : MeasurableSpace I] →
+          [inst_2 : MeasurableSpace B] →
+            MeasureTheory.Measure (A × I × B) → MeasureTheory.Measure A → MeasureTheory.Measure B → Prop
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Schrodinger.HasEndpoints
+
+/--
+info: @OptimizationDynamics.Transport.Schrodinger.hasEndpoints_iff_hasEndpointWeights : ∀ {A : Type u_1} {I : Type u_2}
+  {B : Type u_3} [inst : Fintype A] [inst_1 : Fintype I] [inst_2 : Fintype B] [inst_3 : MeasurableSpace A]
+  [inst_4 : MeasurableSpace I] [inst_5 : MeasurableSpace B] [MeasurableSingletonClass A] [MeasurableSingletonClass I]
+  [MeasurableSingletonClass B] (R : MeasureTheory.Measure (A × I × B)) [MeasureTheory.IsProbabilityMeasure R]
+  (p : MeasureTheory.Measure A) [MeasureTheory.IsProbabilityMeasure p] (q : MeasureTheory.Measure B)
+  [MeasureTheory.IsProbabilityMeasure q],
+  OptimizationDynamics.Transport.Schrodinger.HasEndpoints R p q ↔
+    OptimizationDynamics.Transport.Schrodinger.HasEndpointWeights (OptimizationDynamics.Transport.atomWeights p)
+      (OptimizationDynamics.Transport.atomWeights q) (OptimizationDynamics.Transport.atomWeights R)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Schrodinger.hasEndpoints_iff_hasEndpointWeights
+
+/--
+info: @OptimizationDynamics.Transport.Schrodinger.withDensity_endpointTilt : ∀ {A : Type u_1} {I : Type u_2} {B : Type u_3}
+  [inst : Fintype A] [inst_1 : Fintype I] [inst_2 : Fintype B] [inst_3 : MeasurableSpace A] [inst_4 : MeasurableSpace I]
+  [inst_5 : MeasurableSpace B] [MeasurableSingletonClass A] [MeasurableSingletonClass I] [MeasurableSingletonClass B]
+  (P : A × I × B → ℝ),
+  (∀ (ω : A × I × B), 0 ≤ P ω) →
+    ∀ (a : A → ℝ) (b : B → ℝ),
+      ((OptimizationDynamics.Transport.weightMeasure P).withDensity fun ω ↦ ENNReal.ofReal (a ω.1 * b ω.2.2)) =
+        OptimizationDynamics.Transport.weightMeasure (OptimizationDynamics.Transport.Schrodinger.endpointTilt a b P)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Schrodinger.withDensity_endpointTilt
+
+/--
+info: @OptimizationDynamics.Transport.Schrodinger.endpoint_tilt_optimality : ∀ {A : Type u_1} {I : Type u_2} {B : Type u_3}
+  [inst : MeasurableSpace A] [inst_1 : MeasurableSpace I] [inst_2 : MeasurableSpace B] [MeasurableSingletonClass A]
+  [MeasurableSingletonClass I] [MeasurableSingletonClass B] [Finite A] [Finite I] [Finite B]
+  (P : MeasureTheory.Measure (A × I × B)) [MeasureTheory.IsProbabilityMeasure P],
+  (∀ (ω : A × I × B), 0 < OptimizationDynamics.Transport.atomWeights P ω) →
+    ∀ (p : MeasureTheory.Measure A) [MeasureTheory.IsProbabilityMeasure p] (q : MeasureTheory.Measure B)
+      [MeasureTheory.IsProbabilityMeasure q] (R : MeasureTheory.ProbabilityMeasure (A × I × B)) (a : A → ℝ) (b : B → ℝ),
+      (∀ (x : A), 0 < a x) →
+        (∀ (y : B), 0 < b y) →
+          OptimizationDynamics.Transport.Schrodinger.HasEndpoints (↑R) p q →
+            (↑R = P.withDensity fun ω ↦ ENNReal.ofReal (a ω.1 * b ω.2.2)) →
+              (∀ (Q : MeasureTheory.ProbabilityMeasure (A × I × B)),
+                  OptimizationDynamics.Transport.Schrodinger.HasEndpoints (↑Q) p q →
+                    InformationTheory.klDiv (↑Q) P = InformationTheory.klDiv ↑Q ↑R + InformationTheory.klDiv (↑R) P) ∧
+                (∀ (Q : MeasureTheory.ProbabilityMeasure (A × I × B)),
+                    OptimizationDynamics.Transport.Schrodinger.HasEndpoints (↑Q) p q →
+                      InformationTheory.klDiv (↑R) P ≤ InformationTheory.klDiv (↑Q) P) ∧
+                  ∀ (Q : MeasureTheory.ProbabilityMeasure (A × I × B)),
+                    OptimizationDynamics.Transport.Schrodinger.HasEndpoints (↑Q) p q →
+                      (InformationTheory.klDiv (↑Q) P = InformationTheory.klDiv (↑R) P ↔ Q = R)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Schrodinger.endpoint_tilt_optimality
+
+/--
+info: @OptimizationDynamics.Transport.Schrodinger.exists_bridge : ∀ {A : Type u_1} {I : Type u_2} {B : Type u_3}
+  [inst : MeasurableSpace A] [inst_1 : MeasurableSpace I] [inst_2 : MeasurableSpace B] [MeasurableSingletonClass A]
+  [MeasurableSingletonClass I] [MeasurableSingletonClass B] [Finite A] [Finite I] [Finite B]
+  (P : MeasureTheory.Measure (A × I × B)) [MeasureTheory.IsProbabilityMeasure P],
+  (∀ (ω : A × I × B), 0 < OptimizationDynamics.Transport.atomWeights P ω) →
+    ∀ (p : MeasureTheory.Measure A) [MeasureTheory.IsProbabilityMeasure p],
+      (∀ (x : A), 0 < OptimizationDynamics.Transport.atomWeights p x) →
+        ∀ (q : MeasureTheory.Measure B) [MeasureTheory.IsProbabilityMeasure q],
+          (∀ (y : B), 0 < OptimizationDynamics.Transport.atomWeights q y) →
+            ∃ R a b,
+              (∀ (x : A), 0 < a x) ∧
+                (∀ (y : B), 0 < b y) ∧
+                  OptimizationDynamics.Transport.Schrodinger.HasEndpoints (↑R) p q ∧
+                    (↑R = P.withDensity fun ω ↦ ENNReal.ofReal (a ω.1 * b ω.2.2)) ∧
+                      (∀ (Q : MeasureTheory.ProbabilityMeasure (A × I × B)),
+                          OptimizationDynamics.Transport.Schrodinger.HasEndpoints (↑Q) p q →
+                            InformationTheory.klDiv (↑Q) P =
+                              InformationTheory.klDiv ↑Q ↑R + InformationTheory.klDiv (↑R) P) ∧
+                        (∀ (Q : MeasureTheory.ProbabilityMeasure (A × I × B)),
+                            OptimizationDynamics.Transport.Schrodinger.HasEndpoints (↑Q) p q →
+                              InformationTheory.klDiv (↑R) P ≤ InformationTheory.klDiv (↑Q) P) ∧
+                          ∀ (Q : MeasureTheory.ProbabilityMeasure (A × I × B)),
+                            OptimizationDynamics.Transport.Schrodinger.HasEndpoints (↑Q) p q →
+                              (InformationTheory.klDiv (↑Q) P = InformationTheory.klDiv (↑R) P ↔ Q = R)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Schrodinger.exists_bridge
+
+/--
+info: @OptimizationDynamics.Transport.Schrodinger.existsUnique_bridge : ∀ {A : Type u_1} {I : Type u_2} {B : Type u_3}
+  [inst : MeasurableSpace A] [inst_1 : MeasurableSpace I] [inst_2 : MeasurableSpace B] [MeasurableSingletonClass A]
+  [MeasurableSingletonClass I] [MeasurableSingletonClass B] [Finite A] [Finite I] [Finite B]
+  (P : MeasureTheory.Measure (A × I × B)) [MeasureTheory.IsProbabilityMeasure P],
+  (∀ (ω : A × I × B), 0 < OptimizationDynamics.Transport.atomWeights P ω) →
+    ∀ (p : MeasureTheory.Measure A) [MeasureTheory.IsProbabilityMeasure p],
+      (∀ (x : A), 0 < OptimizationDynamics.Transport.atomWeights p x) →
+        ∀ (q : MeasureTheory.Measure B) [MeasureTheory.IsProbabilityMeasure q],
+          (∀ (y : B), 0 < OptimizationDynamics.Transport.atomWeights q y) →
+            ∃! R,
+              OptimizationDynamics.Transport.Schrodinger.HasEndpoints (↑R) p q ∧
+                ∀ (Q : MeasureTheory.ProbabilityMeasure (A × I × B)),
+                  OptimizationDynamics.Transport.Schrodinger.HasEndpoints (↑Q) p q →
+                    InformationTheory.klDiv (↑R) P ≤ InformationTheory.klDiv (↑Q) P
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Schrodinger.existsUnique_bridge
+
+/--
+info: @OptimizationDynamics.Transport.Schrodinger.pathWeights : {A : Type u_1} →
+  {I : Type u_2} → {B : Type u_3} → (A → ℝ) → (A → I → ℝ) → (I → B → ℝ) → A × I × B → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Schrodinger.pathWeights
+
+/--
+info: @OptimizationDynamics.Transport.Schrodinger.pathWeights_mem_positiveSimplex : ∀ {A : Type u_1} {I : Type u_2}
+  {B : Type u_3} [inst : Fintype A] [inst_1 : Fintype I] [inst_2 : Fintype B] {μ : A → ℝ} {K : A → I → ℝ}
+  {L : I → B → ℝ},
+  μ ∈ OptimizationDynamics.positiveSimplex A →
+    (∀ (x : A), K x ∈ OptimizationDynamics.positiveSimplex I) →
+      (∀ (i : I), L i ∈ OptimizationDynamics.positiveSimplex B) →
+        OptimizationDynamics.Transport.Schrodinger.pathWeights μ K L ∈ OptimizationDynamics.positiveSimplex (A × I × B)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Schrodinger.pathWeights_mem_positiveSimplex
+
+/--
+info: @OptimizationDynamics.Transport.Schrodinger.backwardOne : {I : Type u_1} →
+  {B : Type u_2} → [Fintype B] → (I → B → ℝ) → (B → ℝ) → I → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Schrodinger.backwardOne
+
+/--
+info: @OptimizationDynamics.Transport.Schrodinger.backwardZero : {A : Type u_1} →
+  {I : Type u_2} → {B : Type u_3} → [Fintype I] → [Fintype B] → (A → I → ℝ) → (I → B → ℝ) → (B → ℝ) → A → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Schrodinger.backwardZero
+
+/--
+info: @OptimizationDynamics.Transport.Schrodinger.backwardOne_pos : ∀ {I : Type u_1} {B : Type u_2} [inst : Fintype B]
+  [Nonempty B] {L : I → B → ℝ},
+  (∀ (i : I) (y : B), 0 < L i y) →
+    ∀ {b : B → ℝ}, (∀ (y : B), 0 < b y) → ∀ (i : I), 0 < OptimizationDynamics.Transport.Schrodinger.backwardOne L b i
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Schrodinger.backwardOne_pos
+
+/--
+info: @OptimizationDynamics.Transport.Schrodinger.backwardZero_pos : ∀ {A : Type u_1} {I : Type u_2} {B : Type u_3}
+  [inst : Fintype I] [inst_1 : Fintype B] [Nonempty I] [Nonempty B] {K : A → I → ℝ} {L : I → B → ℝ},
+  (∀ (x : A) (i : I), 0 < K x i) →
+    (∀ (i : I) (y : B), 0 < L i y) →
+      ∀ {b : B → ℝ},
+        (∀ (y : B), 0 < b y) → ∀ (x : A), 0 < OptimizationDynamics.Transport.Schrodinger.backwardZero K L b x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Schrodinger.backwardZero_pos

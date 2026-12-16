@@ -5,7 +5,7 @@ This work covers the 64 objectives in sections 20, 23, and 24 of
 its entire transport and measure-optimization scope is included here. An assessed
 missing theorem is **Open**. **Partial** records an actual restricted theorem or
 an explicitly conditional interface; neither means that the full objective is done.
-The audited P2 snapshot has 2 Checked, 41 Partial and 21 Open entries. The Checked
+The audited P2 snapshot has 2 Checked, 42 Partial and 20 Open entries. The Checked
 gluing and optimal-plan entries have their finite standard-Borel and probability/Polish
 cost scopes recorded in their evidence.
 
@@ -785,6 +785,40 @@ Continuous-state/noncompact cases, unbounded payoffs, other Wasserstein orders,
 statistical calibration and numerical guarantees remain. No mathematical
 originality claim is made.
 
+## Milestone 30: constructed native finite path Schrödinger bridges
+
+[The finite path-bridge guide](SCHRODINGER_BRIDGES.md) proves an actual unique
+minimizer of native measure KL divergence with original native endpoint
+push-forwards. Paths include a finite interior history. Positive reference
+and endpoint data construct endpoint factors, a full-path probability and its
+actual native density. Native absolute continuity and Radon–Nikodym identities
+identify finite KL; the existing positive finite scaling theorem constructs
+factors from the actual reference endpoint masses. Derived native KL Pythagoras
+gives global minimality and uniqueness against every original feasible law,
+including zero-atom and non-Markov competitors. Conditional interior weights
+are preserved with proved positive denominators.
+
+Original positive initial and transition rows give an actual native two-step
+Markov reference using the existing PMF/kernel conversion and native composition
+products. Constructed backward expectations give positive stochastic Doob rows.
+Their native path law is identified with the unique original entropy minimizer;
+no optimizer, density, scaling or Markov-factorization certificate is supplied.
+
+Independent two-state regressions compute nonuniform endpoint targets and
+explicit inhomogeneous Doob rows, then force the constructed optimizer to equal
+that independently calculated native law. Conditional interior mass `9/10` is
+retained. A feasible positive perturbation has the same endpoint joint law,
+is proved non-Markov and has strictly larger native KL. Another feasible law
+has zero interior atoms and finite native KL.
+
+Sixteen public proofs retain folklore provenance; three headlines are indexed
+and twenty-five public contracts are appended after all 1,303 earlier pins.
+Existing mathematical results, identities and publication records are preserved.
+Entry 23.22 advances Open→Partial; P2 becomes 2 Checked, 42 Partial, 20 Open.
+Infinite/general path spaces, zero-support reference or endpoints, continuous-time
+diffusion bridges, general multi-step Markov presentations and bridge algorithms
+remain. No mathematical originality claim is made.
+
 ## Incorporated upstream foundation
 
 This branch incorporates upstream `5a39225424281a8e1bbfc128fa26a03b661b1469`,
@@ -1218,7 +1252,7 @@ Lindeberg or triangular-array results are separate scope.
 | Measure differentiation and MFG PDEs | 20.02, 20.04, 20.11, 20.20–20.23 | Milestone 23 constructs actual discrete globally Lipschitz law-dependent dynamics and self-consistent infinite paths, with nonlinear stationary existence and convergence under strict combined sensitivity. Milestone 27 constructs actual real P2 law lifts, coherent mean/second-moment/variance Lions derivatives, native sum/chain rules and actual push-forward directional derivatives with W2 displacement bounds. Extend the scalar calculus to vector/Hilbert states, higher and intrinsic derivatives, then continuous-time SDE/PDE dynamics, weak forward equations, HJB verification and master/common-noise systems. Reuse validated P0/P1 ODE, stochastic-calculus and control progress. |
 | Elliptic realizations and discretized controls | 24.01–24.03, 24.06–24.09, 24.11–24.13, 24.16–24.18 | Milestones 24 and 28 construct native H² states, optimal controls and finite-player Nash equilibria for the concrete whole-space operator `I-(2π)⁻²Δ`, with H² tracking. Extend to bounded-domain H¹ spaces, traces, boundary controls, physical L² tracking and concrete PDE adjoints. Milestone 17 proves optimization with trial-space-independent rate and prefactor for the original abstract coercive weak data; discharge concrete finite-element approximation, coordinate-norm and inexact-solve hypotheses. |
 | Evolution, constrained and geometric PDE control | 24.04–24.05, 24.10, 24.14–24.15 | Prove parabolic/hyperbolic state well-posedness and adjoints, multiplier existence for state constraints, and differentiability/existence for shape and topology designs. |
-| Diffusions, free energies, bridges and sampling | 23.12, 23.17–23.22 | Construct the stochastic/PDE dynamics and reference measures; prove entropy lower semicontinuity, invariant-law identities, weak diffusion identification, bias and nonasymptotic sampling bounds, and Schrödinger optimization. |
+| Diffusions, free energies, bridges and sampling | 23.12, 23.17–23.22 | Milestone 30 constructs native finite full-path Schrödinger minimizers and actual two-step Doob Markov bridges from positive data. Extend to general and zero-support reference/endpoint laws, continuous-time diffusions and bridge algorithms. Construct stochastic/PDE dynamics and reference measures; prove entropy lower semicontinuity, invariant-law identities, weak diffusion identification, bias and nonasymptotic sampling bounds. |
 
 Every remaining entry has its exact current evidence or gap in
 [the primary coverage ledger](RESEARCH_PROGRAM.md). A reusable theorem may advance

@@ -2,6 +2,11 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+# Native finite relative entropy and full-path Schrödinger bridges
+"OptimizationDynamics.Transport.klDiv_eq_relativeEntropy" = "Exact native finite KL identification with actual atomic relative entropy"
+"OptimizationDynamics.Transport.Schrodinger.exists_bridge" = "Constructed native finite full-path Schrödinger entropy minimizer"
+"OptimizationDynamics.Transport.Schrodinger.exists_markov_bridge" = "Constructed native Markov Schrödinger bridge with derived stochastic Doob rows"
+
 # Native finite transport identification and Wasserstein robust optimization
 "OptimizationDynamics.Transport.wassersteinOneEDist_eq_finite_cost" = "Exact finite native Wasserstein transport identification"
 "OptimizationDynamics.Transport.exists_wasserstein_robust_primal_dual" = "Attained finite native Wasserstein robust primal and dual optimization"

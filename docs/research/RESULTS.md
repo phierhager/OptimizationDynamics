@@ -92,6 +92,17 @@ See [the policy proof, application contract, and full comparison](ordered_learni
 | L-50 | Candidate minimum ordinary-precision rule, complete written proof; generic certificate calculus Lean checked | Enclosing both L_T and G_T within width 2^-k requires exactly k or k+1 common fractional grid bits. For k>=1 the extra bit occurs precisely at j=1,k=q or j=2,k=q+1; at k=0 only T=3,5,7 need it. Thus ordinary approximate endpoints use Theta(log T+k) binary bits. All 992 saved certificates through 10^1000 pass an actor-independent sparse checker | External priority unresolved. Classical directed rounding and floor/ceiling optimality are established. Specialized selection rule is a written proof; the Python program is not formally extracted. Minimality concerns enclosing the known analytic interval, not the unknown exact minimax value. Binary arithmetic and decimal JSON costs are distinguished. See [proof](dyadic_pep.md) |
 | L-51 | Measured avoidance of expanded intermediates, all 24 jobs audited | At T=10^9,k=64, byte-identical ordinary certificates take 0.073432 versus 1.929427 median fresh-process seconds: 26.27 times faster. Sampled VmHWM is 13209600 versus 235368448 bytes, a 94.39 percent reduction. The baseline materializes a 333333335-bit exact denominator; the direct method materializes none of that geometric power | Comparison is against exact expansion then rounding; other sparse-number implementations might avoid it too. Both methods reuse fixed theorem setup, with build/replay/installation excluded. Direct rounding loses complete-job time at T=10003 and T=1000003. Three shared-host repetitions, no confidence intervals, energy or general optimizer/SOTA claim |
 
+## Planar spectral-price selection
+
+See [the full model, proof and comparison contract](mean_width_selection.md).
+
+| ID | Status | Statement / evidence | Scope / limitation |
+| --- | --- | --- | --- |
+| D-01 | Candidate finite-oracle composition, complete written proof | For the planar shared-binary-label price W, a rational 4N-gon yields c_N W<=w_N<=W with c_N=2N²/(2N²+1), uniformly over every site subset. Its 2N rational generators give an explicit deterministic approximation modulus | EG's diagonal mean-width identity and polygon approximation are established. General tensor prices still need an evaluable oracle. This is a structured succinct tensor class, not an unrestricted arithmetic or optimization reduction; external priority open |
+| D-02 | Candidate adaptive discrete algorithm and resource guarantee | For one mandatory anchor, nonnegative rewards and multiplier, a compact closure graph certifies an epsilon-optimal selection under the true Euclidean price. Final graph size is O(n max(1,sqrt(lambda R/epsilon))) with O(log(nN/epsilon)) fractional capacity bits plus magnitude/input costs. Sparse feasible flow and the polygon certificate bound every subset | Classical maximum closure and nested-chain compression are credited. All adaptive calls are charged. Polygon/graph/controller proofs are written; generic flow weak duality, factor arithmetic and certificate composition are Lean checked. No attainable physical-communication or exact fixed-cardinality guarantee |
+| D-03 | Candidate sharp capacity-precision obstruction, written construction; finite coefficient identity Lean checked | A dyadic collinear family has exact directional geometry but dual gap n(2N-1)2^-p; its rounded minimizer's true error is n(2N-2)2^-p for N>=2. Thus the O(nN2^-p) rounding budget has the correct order. Four saved witnesses and all 17 interval certificates audit independently | Specific floored-capacity scheme. Common-denominator and input-bit costs are explicit. Not a lower bound for exact rational flows, alternative rounding schemes or all optimizers. The classical uniform positive-direction circle bound separately gives Omega(delta^-1/2) directions |
+| D-04 | Measured compute/memory/certificate tradeoff; all 36 jobs admitted | Six synthetic instances match selected sets, objective intervals and refinement schedules. At n=512, two clusters, chain queries take 1.205405 versus 2.812850 seconds, 2.33 times faster, with sampled VmHWM 58462208 versus 160477184 bytes. Final arcs fall from 504429 to 16309 | Proof payload grows from 123763 to 146844 bytes, 18.65 percent. One small case also has slightly higher sampled memory. Both graphs prune zero-cost thresholds and share the same native kernel. Installation/Lean setup excluded, all refinements/imports/audit/output included. Three local runs, no SOTA, energy or industrial claim |
+
 ## Conjectures and resolutions
 
 | ID | Status | Statement | Falsifiable requirement |
@@ -269,6 +280,21 @@ See [the policy proof, application contract, and full comparison](ordered_learni
   is also not a uniform complete-job speed gain: at T=10003 the direct
   method takes 0.061042 versus 0.053720 seconds. The precision theorem and
   resource comparison retain both distinctions.
+- **F-41:** unanchored mean width with value zero on the empty set is not
+  submodular: two singleton prices vanish while their union can have price
+  one. The mandatory anchor permits the positive-projection closure model.
+  EG Proposition 5.2 only asserts intersecting-set submodularity.
+- **F-42:** supplying an int64 sparse capacity array does not establish a
+  64-bit native maximum-flow computation. SciPy 1.17 casts to int32, and a
+  two-node capacity 2^35 returned zero in the local probe. Explicit native
+  range checks and an exact integer fallback retain valid certificates;
+  the representation limit is not a new max-flow result or a library rewrite.
+- **F-43:** price multipliers cannot recover every cardinality optimum.
+  With anchor zero and sites (1,0),(7/25,24/25), singleton prices are one
+  and the joint price is 8/5. For all real lambda,
+  min(0,8lambda/5-2)<lambda-1. The scalar inequality is Lean checked;
+  exact rational norm tests check the geometry. The reward algorithm
+  therefore does not replace the primary fixed-cardinality outlier algorithms.
 
 No conjecture has been promoted to a proved theorem by a benchmark. No claim
 of a world-first discovery, stronger unrestricted oracle complexity, general

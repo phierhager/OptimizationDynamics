@@ -1,0 +1,32 @@
+name: Planar spectral selection research
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/spectral_selection/**'
+      - '.github/workflows/spectral-selection-research.yml'
+  pull_request:
+    paths:
+      - 'research/spectral_selection/**'
+      - '.github/workflows/spectral-selection-research.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  spectral-selection:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Independently audit saved selection certificates
+        run: |
+          python -S research/spectral_selection/verify.py research/spectral_selection/results/selection.json
+          python -S research/spectral_selection/verify_resources.py research/spectral_selection/results/selection_resources.json
+      - run: pip install -r research/spectral_selection/requirements.txt
+      - name: Check geometry, global intervals and precision failures
+        run: python -m unittest discover -s research/spectral_selection -p 'test_*.py' -v

@@ -6,10 +6,12 @@ SPDX-License-Identifier: Apache-2.0
 module  -- shake: keep-all --deprecated_module: ignore
 
 public import OptimizationDynamics.Complexity
+public import OptimizationDynamics.Complexity.Certificates.FiniteCut
 public import OptimizationDynamics.Complexity.Interpolation.Gram
 public import OptimizationDynamics.Complexity.Interpolation.Smooth
 public import OptimizationDynamics.Complexity.Interpolation.StronglyConvex
 public import OptimizationDynamics.Complexity.Precision.Certificates
+public import OptimizationDynamics.Complexity.Precision.DirectionalRounding
 public import OptimizationDynamics.Complexity.Precision.DyadicBracket
 public import OptimizationDynamics.Complexity.Precision.OrderedProx
 public import OptimizationDynamics.Complexity.Precision.RationalOrderedProx
@@ -259,6 +261,7 @@ public import OptimizationDynamics.Geometry.BregmanCalculus
 public import OptimizationDynamics.Geometry.BregmanOn
 public import OptimizationDynamics.Geometry.Geodesic.Anchored
 public import OptimizationDynamics.Geometry.Manifold.Gradient
+public import OptimizationDynamics.Geometry.MeanWidth.ApproximationBudget
 public import OptimizationDynamics.Geometry.OrderedSimplex.LogPartition
 public import OptimizationDynamics.Geometry.Simplex.Basic
 public import OptimizationDynamics.Geometry.Simplex.BernoulliQuantization

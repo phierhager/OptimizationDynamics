@@ -31,7 +31,8 @@
         "Introduction including Theorems 1.1 and 1.2",
         "Spectral point, direct-sum and cut-rank interfaces",
         "Proof strategy and related literature",
-        "Cycle 15: Theorem 6.1, complete displayed proof, transport estimate (6.1), and following seminorm/contraction argument, printed pages 27-29; compactness gives existence without a supplied finite evaluation/subgradient oracle"
+        "Cycle 15: Theorem 6.1, complete displayed proof, transport estimate (6.1), and following seminorm/contraction argument, printed pages 27-29; compactness gives existence without a supplied finite evaluation/subgradient oracle",
+        "Cycle 16: Lemma 5.1, Proposition 5.2 and complete copying proof, Theorem 5.3 and proof, Lemma 5.4 and proof, printed pages 23-27. Planar half-perimeter and shared-label invariance supply the structured price oracle; no external kernel replay."
       ],
       "external_kernel_replay": false
     },
@@ -387,6 +388,52 @@
         "Floor/Ring lines 88-145 and 280-300: floor bounds, floor_eq_iff and floor_div_natCast proof"
       ],
       "status": "selected primary library statements/proofs read and reused by DyadicBracket; classical directed rounding is not a discovery",
+      "novelty_claim": false
+    },
+    {
+      "key": "AMW-OUTLIERS",
+      "title": "Removing Outliers to Minimize Area and Perimeter",
+      "authors": [
+        "Rossen Atanassov",
+        "Pat Morin",
+        "Stefanie Wuhrer"
+      ],
+      "url": "https://github.com/patmorin/research/blob/be6a18d50cb717e3a21d472c69d45f1d765acf9f/outliers/outliers.tex",
+      "commit": "be6a18d50cb717e3a21d472c69d45f1d765acf9f",
+      "git_blob_sha": "c5e4978f5f04e53b4d312f38de787ae4bf9c7135",
+      "local_utf8_snapshot_sha256": "b7a56a5f75317b82447c6d6659640b128357bbfaaa2ec0066418521608b017e5",
+      "read_sections": [
+        "abstract/introduction, fixed-cardinality problem, prior-work/result statements and preliminaries, source lines 1-205",
+        "conclusion and theorem statement near end"
+      ],
+      "status": "primary author TeX retrieved; conference/journal macro variants, date blank, publication-edition metadata not inferred; full algorithm proofs not audited",
+      "comparison": "fixed-cardinality removal differs from reward-penalized anchored selection; no claim to surpass its exact algorithm",
+      "used_as_theorem_assumption": false
+    },
+    {
+      "key": "PICARD-CLOSURE",
+      "title": "Maximal Closure of a Graph and Applications to Combinatorial Problems",
+      "author": "Jean-Claude Picard",
+      "year": 1976,
+      "doi": "10.1287/mnsc.22.11.1268",
+      "metadata_source": "https://github.com/tamnd/math3-handbook/blob/e770fd2f82d22eefad27d51485011baf2871ad11/refs/picard1976.yaml",
+      "status": "secondary bibliographic excerpts read; primary paper not retrieved/read; classical closure/min-cut credited, local weak duality proved independently",
+      "novelty_claim": false
+    },
+    {
+      "key": "SCIPY-FLOW",
+      "version": "1.17.0",
+      "runtime_git_revision": "8c75ae75176236f233824e9a0483c26a69e6dfec",
+      "urls": [
+        "https://github.com/scipy/scipy/blob/8c75ae75176236f233824e9a0483c26a69e6dfec/scipy/sparse/csgraph/_flow.pyx#L225",
+        "https://github.com/scipy/scipy/blob/8c75ae75176236f233824e9a0483c26a69e6dfec/scipy/sparse/csgraph/parameters.pxi"
+      ],
+      "read_sections": [
+        "_flow.pyx lines 225-265: integer capacity acceptance and cast to ITYPE",
+        "parameters.pxi lines 1-18: ITYPE=np.int32 and Cython type definitions"
+      ],
+      "status": "selected primary runtime-source interfaces read; native algorithm and compiled binary not formally verified; exact feasible-flow checker does not trust maximality",
+      "probe": "two-node int64 input capacity 2^35 returned flow_value 0 and int32 flow dtype; guarded exact fallback regression passes",
       "novelty_claim": false
     }
   ]

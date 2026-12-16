@@ -1,161 +1,100 @@
 # Optimization frontier research roadmap
 
-Updated 16 December 2026, cycle 15. Goal remains active. Research branch
-`codex/resource-frontier` is based on `af0bc3856c05606cb076cdc7c18a76c3d499ef2d`
-in `/workspace/OptimizationDynamics-frontier`. This is a sequence of research
-checkpoints, not completion of M1–M7.
+Updated 16 December 2026, cycle 16. Goal remains active. Work is isolated on
+`codex/resource-frontier` in `/workspace/OptimizationDynamics-frontier`, based
+on `af0bc3856c05606cb076cdc7c18a76c3d499ef2d`. Candidate originality and
+mathematical validity are tracked separately in [RESULTS](RESULTS.md).
 
-## Milestone status
+## Milestones
 
 | Milestone | Current evidence | Remaining gap |
 | --- | --- | --- |
-| M1 — Understand | Selected OpenAI ATG/Euclidean-geometry interfaces and proofs read; source bytes pinned. Theorem 6.1's placement geometry and compactness construction now reconstructed. Cumulative paired entropy, isotonic regression, FPL and interval-sampling ingredients identified | Ulam/Scholze primary texts unread; ACU/OpenAI external formal archives not replayed; a general finite price oracle and broader continuous-dimension/Gaussian-filtration reconstruction remain needed |
-| M2 — Connect | Collinear rank-one ATG gives a cumulative-entropy prox; fixed dynamics give exact robust precision budgets. Uniform smoothing has a separate classical Gini/CRPS conjugate | No reduction from a general optimizer to an arithmetic placed-tensor transformation; no justified absolute-shtuka optimization transport |
-| M3 — Discover | Candidate precision/certificate separations, finite-law and causal-pair lower bounds, finite-error expert tracking, parity limits, an exact geometric-law recurrence and a minimum dyadic-precision rule | External priority unresolved. The fixed-law value is not the exact minimax value. Minimax integration/limits, general expert paths, conditional histories and the full resource frontier are not fully Lean formalized |
-| M4 — Construct | Certified precision allocators/codecs, implicit exact learners, graph-based near-minimax PEP intervals, a compact symbolic constructor and minimum-grid ordinary output without exact expansion | Published sampler/application baselines and broader algorithm families remain needed. The compact checker reuses fixed verified theorems; setup and expansion costs are separate resources |
-| M5 — Verify | The periodic lower bound is Lean checked for all real scalars and positive rates. The closed finite-geometric upper covers every public tree and its actual comparator. Generic dyadic containment, minimum precision and sparse clearing are Lean checked | Specialized dyadic selection, measure-level minimax/limits, general geometric attainment, expert graph descent/count, spectral/PAVA, general-grid smoothing and conditional histories remain written mathematics; Python programs are not fully formalized |
-| M6 — Validate | Exact minimax points reach 32; graph intervals 64; symbolic certificates 10^100. All 18 new matched jobs certify identical intervals. At T=32 reused-theory queries take 0.058781 versus 1.191831 seconds, with lower sampled worker memory and proof bytes | Cached build/kernel setup adds 30.269070 seconds and replay peaks reach 3.78 GB. First-use time and cold total memory worsen. Prior LP comparisons have stronger exact outputs. No general SOTA, industrial, energy or statistically robust hardware claim |
-| M7 — Unify | Candidate announced-block scalar frontier has order sqrt(T)+T/M+(T-m); separate computation, bit, proof-size and native-memory ledgers | No unified five-resource Pareto frontier, no unrestricted oracle lower bound, no general tensor-to-optimization theorem |
+| M1 — Understand | Pinned ATG/EG source bytes; selected interfaces and proofs reconstructed, including EG copying, mean width and placement seminorms | Ulam/Scholze primary texts unavailable/unread; external formal archives not replayed; broader continuous-dimension and filtration reconstruction incomplete |
+| M2 — Connect | Collinear ATG cumulative-entropy prox, robust precision budgets, and a finite deterministic oracle for planar shared-label prices | General tensor prices still need an evaluable oracle. No unrestricted tensor-to-optimization or absolute-shtuka reduction |
+| M3 — Discover | Candidate precision separations, finite-randomness/adaptive lower bounds, parity limits, geometric Bellman recurrence, minimum dyadic output precision, and a sharp directional-rounding obstruction | External priority unresolved. Exact scalar minimax values and the broad five-resource frontier remain open. Classical ingredients are explicitly credited |
+| M4 — Construct | Certified precision allocators/codecs, implicit learners, compact PEP certificates and adaptive graph-cut selection under a planar tensor price | Published same-objective geometric baselines, general expert paths and meaningful application error/reward models remain needed |
+| M5 — Verify | Operational scalar lower/finite-law upper guarantees; generic dyadic precision; finite flow/cut weak duality, rational factor/rounding identities and certificate composition in Lean | Full planar polygon/graph/controller proofs, general geometric attainment, measure-level limits, spectral/PAVA and conditional histories are not fully formalized |
+| M6 — Validate | New 36 matched selection jobs: largest case 2.33 times faster with 63.57 percent lower sampled RSS; all intervals independently audited. Earlier exact minimax, sampling and precision evidence retained | Proof payload grows 18.65 percent in that case, one small case uses slightly more memory, and small timing gaps have no confidence intervals. No SOTA, energy or industrial claim |
+| M7 — Unify | Explicit scoped bounds connecting geometric resolution, capacity precision, graph size and accuracy; separate computation, bit, proof-size and native-memory ledgers | No resource-optimality theorem across all algorithms or all five resource dimensions; physical communication achievability is separate from spectral price |
 
-## Evidence to preserve
+## Current mathematical and computational findings
 
-- **Precision:** exact integer certificates and ten small certified frontiers;
-  a family where scalarization doubles the required bits, and a Lean-checked
-  gap for every finite linear-direction certificate. Squared-error structure
-  closes that gap. Novelty is pending, and general box checking is NP-hard.
-- **Spectral geometry:** the collinear entropy/PAVA bridge and spatial-energy
-  FTRL proof are written. A sharp l1-conditioning obstruction rules out an
-  unqualified dimension-independent acceleration claim. Rational codec
-  packets include headers, partitions and endpoint bits; dense-case bit
-  savings do not imply a faster decoder.
-- **Finite randomness:** the complete finite-law lower bound T/[4(M+2)] is
-  Lean checked. Implicit quantiles avoid an exponential table. Certified
-  dyadic/GMP/MPFR kernels retain the canonical policy, and a true-log rounding
-  counterexample prevents replacing its finite coordinates silently.
-- **Feedback and confidence:** one-time FPL saves work on oblivious expected
-  regret, while a causal probe attack and an exact variance calculation
-  separate adaptive/confidence guarantees. The new pair PEP gives sharp
-  learner loss 1+1/min(M,4) against eight causal endpoint strategies; finite
-  lower/sharpness statements are Lean checked. Global aggregation is paper. Its sharp learner-loss law is not
-  regret-optimal; an exact two-round counterexample is retained.
-- **Cycle 11:** a law-independent lattice tracker gives actual regret
-  at least T/2-2 pathwise, and T/2-3/2 after one fair adversary bit, in Lean.
-  Classical FTL upper counting fixes the held-scalar minimax coefficient
-  at 1/2. A finite-horizon PEP has exact primal/dual certificates and a
-  cubic sparse formulation. Numerical tolerance can reverse which basis
-  certifies; retain all rejections. See [theory](causal_pep.md) and
-  [validation](VALIDATION_CYCLE11.md).
-- **Cycle 12:** periodic probing and a geometric-tail potential prove the
-  even/odd gap limits 5/6 and 2/3, with error at most
-  2^-max(0,floor((T-2)/3)). The complete [written proof](periodic_pep.md)
-  includes every terminal case and a rejected earlier policy mixture.
-  The explicit constructor produces independently checked near-minimax
-  intervals through horizon 64. Its resource comparison uses a predeclared
-  interval-width contract; exact LP values are a stronger output.
-- **Cycle 13:** the complete periodic lower bound is proved from an executed
-  public controller in Lean. An independent absolute-clock audit checks
-  3,072 exported executions and 188,608 decisions. The geometric upper
-  budget is interpreted by the classical Shannon chain rule and checked
-  on 80 exact information profiles. A one-round counterexample prevents
-  transferring private-seed entropy merely from comparison equivalence;
-  information content is not a measured communication reduction.
-- **Cycle 14:** the geometric law's exact written value has a three-round
-  halving remainder. Its operational finite-law upper guarantee and closed
-  form are Lean checked for every public tree. The [symbolic constructor](geometric_pep.md)
-  validates 67 certificates through T=10^100 without expanding huge powers.
-  An attaining public controller has 1,536 independently checked executions.
-  General attainment and the expanded-rational representation lower bound
-  remain written proofs. Eighteen matched jobs show faster/smaller queries
-  when fixed theory is reused, while first-use setup and cold memory cost
-  more. Both ledgers are in [cycle 14 validation](VALIDATION_CYCLE14.md).
-- **Cycle 15:** a complete [minimum-precision proof](dyadic_pep.md) separates
-  ordinary approximate endpoints from exact-rational expansion. Every feasible
-  width 2^-k request needs k or k+1 fractional grid bits, with explicit parity
-  and terminal exceptions. Generic enclosure/minimality and sparse clearing
-  are Lean checked; the specialized selection program is independently audited.
-  All 992 certificates through 10^1000 and 24 matched resource jobs pass.
-  At T=10^9,k=64 direct rounding takes 0.073432 versus 1.929427 seconds and
-  sampled RSS falls from 235.4 to 13.2 MB. It loses at the two smaller horizons;
-  both methods exclude reused theorem setup. This advances one stated output
-  contract rather than the unknown exact minimax value or unrestricted PEP.
-  Renewed primary-source requests and connected-file searches retrieved no
-  new primary paper, so the novelty audit remains open.
-  A further primary EG reading reconstructs the placement seminorm and
-  transport bound, with an elementary centered-error consequence. Its
-  compactness construction leaves the finite value/subgradient oracle to
-  be supplied before algorithmic use; see [the precise interface](spectral_price_oracles.md).
-- **Finite expert sets:** a law-blind comparison-learning controller makes
-  at most binom(n,2)+first-error mistakes against any fixed real offset
-  vector. The resulting minimax gap is O(n^2), independent of T. This has
-  a complete [written proof](expert_tracking.md) and independent exact
-  execution checks; the local lexicographic pair cut is now Lean checked,
-  while the general controller theorem is not. The
-  scalar endpoint reduction also applies to the sampled rank-one learner
-  on any ordered grid under linear unit-Lipschitz losses.
-- **Measured tradeoffs:** uniform has lower expected regret on 13/16 original
-  cases, but loses three originals and all four binary additions. Against
-  one-time logistic it improves both regret and complete-job time on 12/16;
-  warm verified pipelines usually lose. Uniform prefix sampling saves bits
-  but loses all sixteen warm actor comparisons to eager integer sampling.
-  Keep these negative results and all complete-job costs.
+- **Planar spectral selection:** EG's shared-label price is half a hull
+  perimeter. A rational 4N-gon gives a uniform relative approximation with
+  reciprocal excess 1/(2N²). Anchored reward selection reduces to a compact
+  O(nN) closure graph; feasible-flow certificates split geometric and
+  capacity errors exactly. A collinear family attains n(2N-1)2^-p dual gap.
+  The complete [written proof](mean_width_selection.md) distinguishes its
+  candidate composition from classical geometry, closure and chain tools.
+- **New measured tradeoff:** selected sets, bounds and refinement schedules
+  match a zero-threshold-pruned membership baseline in all 36 jobs. At
+  n=512 with two clusters, queries take 1.205405 versus 2.812850 seconds,
+  sampled VmHWM is 58.5 versus 160.5 MB, and proof payload is 146844 versus
+  123763 bytes. All adaptive calls, native imports, audit and output are
+  charged; installation and Lean setup are separate.
+- **Representation and PEP:** exact geometric bounds have a three-round
+  recurrence. Compact symbolic certificates avoid expanded denominators;
+  ordinary width-2^-k enclosures need k or k+1 fractional bits. Exact
+  representation bounds do not lower-bound approximate output. Reused
+  theory makes queries cheaper, while setup and peak-memory costs remain.
+- **Precision and geometry:** exact small integer budgets, a scalarization
+  gap, finite-direction certificate obstructions, the cumulative-entropy/PAVA
+  bridge and spatial-energy FTRL are retained. The sharp l1-conditioning
+  obstruction rules out unqualified dimension-independent acceleration.
+- **Learning and randomness:** finite-law support and causal lower bounds,
+  executed periodic policies, exact small minimax games, finite-expert
+  comparison learning and Shannon information budgets remain documented.
+  Observable information and private-seed entropy are distinct. Source
+  reuse changes adaptive/confidence guarantees.
 
-See the [results registry](RESULTS.md), [bibliography](BIBLIOGRAPHY.md) and
-[source manifest](sources.json) for established results, candidate discoveries,
-conjectures, failures and exact source-reading scope. Benchmarks do not
-promote conjectures or settle priority.
+The [registry](RESULTS.md), [bibliography](BIBLIOGRAPHY.md) and
+[source manifest](sources.json) preserve established results, candidate
+claims, failed approaches and exact reading scope. Counterexamples include
+unsupported cardinalities, unanchored non-submodularity, native integer
+range limits, failed finite-horizon formulas and losses in measured baselines.
 
 ## Next falsifiable investigations
 
 | Priority | Investigation | Success or rejection criterion |
 | --- | --- | --- |
-| 1 | Audit novelty against primary adaptive-FPL, limited-randomness, precision-allocation and interval-sampling literature | Locate precise matching statements; reclassify known results and retain exact locators. Metadata and code searches alone do not establish priority |
-| 2 | Strengthen the causal PEP and comparison learning | Extend the now-verified finite-geometric upper to measure-level minimax/limits and formal general attainment. Compare minimum-grid certificates with other sparse arithmetic and richer optimization certificates. Keep latent and observable entropy distinct. Exact minimax values still need richer policies/laws. Improve expert n-dependence and graph descent/count; add support, expected-bit and memory constraints |
-| 3 | Broaden accuracy–resource comparisons | Sweep rates, support caps, confidence contracts, independent workloads and real application data against established learners and published Han–Hoshi, librvg and randomness-recycling implementations. Charge setup, numerical and verification work; retain worse cases |
-| 4 | Exploit arithmetic only where it preserves the chosen policy/guarantee | Test effective binary uniform caps, exact implicit logistic CDF counts, and posterior/randomness recycling. Distinguish fewer requested bits from less arithmetic, memory and complete-job time |
-| 5 | Quantify confidence/feedback frontiers and more general refresh policies | Compare the classical entropy baseline, probe attack and structural reuse bound. Secret/adaptive refresh, rate changes and retained-source rescaling require separate analysis; abandon overbroad reuse claims |
-| 6 | Scale certified precision allocation and general-grid geometry | Try structured or SDP certificates on nonorthogonal channels and prove the relevant spectral/energy composition. Require a stronger certificate or reproducible advantage, rather than extra formalization volume |
-| 7 | Reconstruct Ulam/ACU/Scholze primary sources and prove a concrete arithmetic reduction | Pin bytes/declarations, audit axioms and distinguish existence from conditional calculus. For EG placement optimization, supply a finite certified value/subgradient oracle and charge its cost. Prove local-map, branching, approximation, denominator and modulus hypotheses before transferring a tensor lower bound; reject the connection if those hypotheses fail |
+| 1 | Audit priority and primary sources | Locate matching statements in weighted-perimeter selection, graph-representable potentials, adaptive FPL, limited randomness and precision allocation. Retrieve Ulam/Scholze editions and distinguish them. Metadata and code searches do not settle novelty |
+| 2 | Strengthen discrete spectral selection | Compare appropriate same-objective geometric/SFM algorithms; assess input-aware geometric certificates and capacity rounding. Preserve the fixed-cardinality counterexample. Require a stronger guarantee or measured tradeoff before expanding the implementation |
+| 3 | Broaden the spectral/arithmetic bridge | Find a further tractable tensor class with a finite value/subgradient oracle. Charge representation, approximation and oracle costs. Prove local-map/branch/denominator/modulus hypotheses before transporting an arithmetic exclusion |
+| 4 | Improve optimization and learning theory | Richer scalar policies/laws, expert n-dependence, conditional histories, stochastic confidence and precision-aware algorithms. Existing certificate formats serve as fixed tools; further serialization changes alone do not close these mathematical gaps |
+| 5 | Test practical resource frontiers | Independent workloads, published sampler/numerical baselines, rate/support/confidence sweeps and application data. Include setup, precision, verification and memory; retain worse cases. Improve structured nonorthogonal precision certificates only with evidence |
 
 ## Ownership and integration
 
-Contributions are organized by subject: precision in Complexity/Precision
-and LowerBound/Precision; ordered geometry in Geometry/OrderedSimplex and
-Geometry/Simplex; scalar learners and obstructions in Dynamics/OnlineLearning,
-Convergence/OnlineLearning and LowerBound/OnlineLearning. Executables are in
-research/precision and research/ordered_prox; research records are in
-docs/research. Modules remain independently importable.
+Precision, finite certificates, mean-width geometry and online learning have
+separate subject modules. Research executables live in `research/precision`,
+`research/ordered_prox` and `research/spectral_selection`. Independently
+importable modules and previous public interfaces are preserved.
 
-The parallel codex/p0-p1-p2-formalization branch was fetched read-only at
-8632900dd1188becf53f03adc8fefbcdd278400c. The new DyadicBracket module has
-no peer counterpart. Across the whole research branch, formal changed
-paths overlap only in generated All and the taxonomy vocabulary (one FPL
-entry from cycle 9). Cycle 14 extracted common comparator algebra in
-the research-owned SharedPerturbation and PeriodicScalar modules, which have
-no peer counterpart. Cycle 15 adds one independently importable precision
-module and its tests, with no new shared mathematical-source edit. Existing
-mathematical signatures and the peer's branch are preserved. Generated
-citation/name/result indexes must be rebuilt from the
-combined export, preserving both branches. The disposable pinned integration
-checks are recorded in [cycle 10](VALIDATION_CYCLE10.md) and
-[cycle 11](VALIDATION_CYCLE11.md), [cycle 12](VALIDATION_CYCLE12.md) and
-[cycle 13](VALIDATION_CYCLE13.md), [cycle 14](VALIDATION_CYCLE14.md) and
-[cycle 15 validation](VALIDATION_CYCLE15.md).
+This cycle adds `Complexity/Certificates/FiniteCut`,
+`Complexity/Precision/DirectionalRounding`, `Geometry/MeanWidth/ApproximationBudget`
+and one regression root. Their paths have no counterpart in the read-only
+peer pin `99d48f761b1cd415dcced3ac0fb8785a9b6e68b7` on
+`codex/p0-p1-p2-formalization`. The whole research branch's historical formal
+path overlap is limited to generated All and one earlier taxonomy entry.
+Compatibility is checked in disposable detached worktrees; generated
+citation/name/result indexes are rebuilt from the combined export.
+No peer-branch write, push or publication is part of these local checkpoints.
 
-No push, merge into the peer branch or publication is part of these local
-checkpoints. Validation and ownership history remain in the detailed records:
-[1](VALIDATION.md), [2](VALIDATION_CYCLE2.md), [3](VALIDATION_CYCLE3.md),
-[4](VALIDATION_CYCLE4.md), [5](VALIDATION_CYCLE5.md), [6](VALIDATION_CYCLE6.md),
-[7](VALIDATION_CYCLE7.md), [8](VALIDATION_CYCLE8.md), [9](VALIDATION_CYCLE9.md),
-[10](VALIDATION_CYCLE10.md).
+## Evidence index
 
-The [cycle 11 checkpoint](VALIDATION_CYCLE11.md) covers the tracking theorem,
-finite-horizon certificates, solver-basis resources and pinned compatibility.
-The [cycle 12 checkpoint](VALIDATION_CYCLE12.md) covers the parity proof,
-explicit interval constructor, resource comparison and local expert cut.
-The [cycle 13 checkpoint](VALIDATION_CYCLE13.md) covers the complete periodic
-lower formalization, independent execution traces and information-budget
-scope. The [cycle 14 checkpoint](VALIDATION_CYCLE14.md) covers the geometric
-recurrence, verified finite-law upper, symbolic representation and cost ledger.
-The [cycle 15 checkpoint](VALIDATION_CYCLE15.md) covers the minimum ordinary
-precision rule, sparse rounding, matched measured outputs and pinned compatibility.
-Measure-level limits and primary-source priority work remain open.
+[Cycle 16](VALIDATION_CYCLE16.md) records the planar selection proof, sharp
+rounding family, matched cost ledger and pinned compatibility. The
+[oracle note](spectral_price_oracles.md) distinguishes the shared-label
+oracle from the general compactness-based price construction.
+
+Earlier detailed evidence remains in [cycle 15](VALIDATION_CYCLE15.md)
+(ordinary precision), [14](VALIDATION_CYCLE14.md) (geometric recurrence and
+setup costs), [13](VALIDATION_CYCLE13.md) (operational periodic lower and
+information), [12](VALIDATION_CYCLE12.md) (parity proof and interval PEP),
+[11](VALIDATION_CYCLE11.md) (tracking and exact finite games),
+[10](VALIDATION_CYCLE10.md) (uniform alternative),
+[9](VALIDATION_CYCLE9.md) (reuse/confidence),
+[8](VALIDATION_CYCLE8.md), [7](VALIDATION_CYCLE7.md),
+[6](VALIDATION_CYCLE6.md), [5](VALIDATION_CYCLE5.md),
+[4](VALIDATION_CYCLE4.md), [3](VALIDATION_CYCLE3.md),
+[2](VALIDATION_CYCLE2.md) and [1](VALIDATION.md).

@@ -70,3 +70,8 @@ should start with a tractable tensor class and a certified oracle, then test
 whether its geometry improves an existing optimization bound. No general
 tensor-to-optimizer reduction, efficient oracle, or arithmetic-height transport
 is established by the present source reading.
+
+Cycle 16 supplies the proposed structured-class step: [planar shared-label
+selection](mean_width_selection.md) has a finite rational approximation
+oracle, a complete written selection guarantee and an independently audited
+cost comparison. The general-tensor oracle requirement above remains open.

@@ -271,6 +271,26 @@ maximum-norm counterexample guards the Hilbert condition. Existing point-space
 geometry and metric-flow proofs are reused. W2 completeness, general JKO
 existence, extended free energies and W2 continuum/PDE limits remain.
 
+## Milestone 12: constructed and unique original-potential JKO minimizers
+
+[The potential JKO guide](POTENTIAL_JKO.md) records two folklore headlines and
+eleven supporting contracts. Existing Hilbert point-prox existence and monotone
+resolvent theory construct a 1-Lipschitz measurable point map. Its native
+push-forward is an actual probability with a derived finite second moment.
+For original continuous nonnegative convex real potentials with a quadratic
+upper bound, every original feasible measure integrates the potential and every
+coupling has finite quadratic cost. Integrating pointwise prox minimality against
+constructed optimal competitor plans proves actual original JKO optimality on
+the entire original second-moment measure set. No measure optimizer is supplied.
+
+The constructed anchored W2 discrete EVI gives uniqueness and the actual-step
+variational estimate without W2 completeness. A nonsmooth absolute-value test
+independently identifies positive, negative and threshold point-prox values,
+calculates the actual non-Dirac output law and its energy, and checks original
+measure-space optimality, uniqueness and the discrete EVI. Entry 23.13 remains
+Partial: general entropy/interaction, extended-energy and nonconvex minimizers,
+W2 completeness, continuum limits and diffusion identification remain.
+
 ## Incorporated upstream foundation
 
 This branch incorporates upstream `5a39225424281a8e1bbfc128fa26a03b661b1469`,
@@ -375,14 +395,16 @@ General inclusion viability and broader infinite-dimensional sufficiency remain.
   in `Wasserstein.Compact`, using actual weak cost semicontinuity and native Prokhorov.
 - The easy Kantorovich–Rubinstein inequality bounds Lipschitz expectation
   differences. It is not strong transport duality.
-- `IsJKOStep` is a minimizer predicate with conditional dissipation and total-cost
-  bounds for finite real energies. It does not construct general JKO minimizers.
+- `IsJKOStep` is the original minimizer predicate with dissipation and total-cost
+  bounds. Milestone 12 constructs unique actual steps for continuous nonnegative
+  convex potentials with a quadratic upper bound. General entropy/interaction,
+  extended-energy and nonconvex JKO minimizers remain.
 - The metric minimizing-movement development constructs proximal steps and EVI
   limits on complete compatible anchored geometries, for finite energies with
   closed epigraphs, lower bounds, nonnegative curvature and finite initial slope.
   The compatible Hilbert Wasserstein geometry and original-step discrete EVI are
   constructed in milestone 11. W2 completeness, general Wasserstein minimizer
-  existence, continuum limits and diffusion identification remain.
+  existence beyond milestone 12, continuum limits and diffusion identification remain.
 - Synchronous Langevin contraction is a pathwise same-noise estimate. It does not
   prove existence of a diffusion, a Gibbs invariant law, or sampling error to that law.
 
@@ -393,7 +415,7 @@ General inclusion viability and broader infinite-dimensional sufficiency remain.
 | General potential MFG and control | 20.03, 20.09, 20.12–20.14 | The finite occupancy case is proved in milestone 2. Extend to population-dependent transitions, time-dependent states and general measures after constructing the corresponding dynamics and compactness/regularity theory. |
 | Finite transport duality and scaling | 23.04–23.07 | Compactness, finite attainment/gluing and unique entropic minima are proved in milestones 3–4. Prove strong finite duality, support-dependent positivity and log-potential necessity, actual scaling updates, and convergence with explicitly discharged support assumptions. |
 | Wasserstein completeness, geometry and attainment | 23.01, 23.03, 23.08 | Gluing and actual W1/W2 metric domains are proved in milestones 5–8; probability/Polish optimal plans for extended nonnegative lower-semicontinuous costs in milestone 9, Banach displacement geodesics in milestone 10, and compatible Hilbert anchored geometry in milestone 11. Prove completeness, weak-plus-moment convergence criteria and general geodesic-state extensions. |
-| General measure optimization and JKO | 23.09–23.16, 23.23 | The original JKO objective is identified with the constructed W2 metric in milestone 8; weak potential-energy semicontinuity and fixed-marginal compactness are proved in milestone 9, convex potential displacement inequalities in milestone 10, and finite-potential domain closure and original-step discrete EVIs on actual anchored W2 in milestone 11. Establish compactness and lower semicontinuity of actual varying-measure penalized objectives, entropy/interaction energies and W2 completeness before deriving general Wasserstein minimizers and continuum limits. |
+| General measure optimization and JKO | 23.09–23.16, 23.23 | The original JKO objective is identified with the constructed W2 metric in milestone 8; weak potential-energy semicontinuity and fixed-marginal compactness are proved in milestone 9, convex potential displacement inequalities in milestone 10, and finite-potential domain closure and original-step discrete EVIs on actual anchored W2 in milestone 11, and constructed unique original-potential JKO minimizers in milestone 12. Establish compactness and lower semicontinuity of actual varying-measure penalized objectives, entropy/interaction energies and W2 completeness before deriving general Wasserstein minimizers and continuum limits. |
 | Mean-field approximation and learning | 20.15–20.19, 23.21 | Build actual finite-agent and particle laws, prove concentration/interaction error and propagation estimates, then derive representative-agent deviation bounds. Do not equate finite occupancy consistency with propagation of chaos. |
 | Measure differentiation and MFG PDEs | 20.02, 20.04, 20.11, 20.20–20.23 | Construct distribution-dependent dynamics and law lifts, prove Lions/Wasserstein derivatives, weak forward equations and HJB verification, then master/common-noise systems. Reuse validated P0/P1 ODE, stochastic-calculus and control progress. |
 | Elliptic realizations and discretized controls | 24.01–24.03, 24.06–24.09, 24.11–24.13, 24.16–24.18 | Instantiate Sobolev and trace spaces, discharge coercivity from concrete PDE data, combine Galerkin approximation with control perturbation estimates, and analyze actual algorithms uniformly over meshes. |

@@ -389,3 +389,44 @@ info: @ODE.globalLipschitzFlow_nagumo_frontier_iff : ∀ {E : Type u_1} [inst : 
 -/
 #guard_msgs (whitespace := lax) in
 #check @ODE.globalLipschitzFlow_nagumo_frontier_iff
+
+/--
+info: @OptimizationDynamics.potential_epigraph_isClosed : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] {V : H → ℝ},
+  Continuous V → IsClosed {p | p.1 ∈ Set.univ ∧ V p.1 ≤ p.2}
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.potential_epigraph_isClosed
+
+/--
+info: @OptimizationDynamics.potentialProxMap_eq_choose : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H] {V : H → ℝ} {τ : ℝ} (hV : Continuous V)
+  (hconv : ConvexOn ℝ Set.univ V) (hτ : 0 < τ) (x : H),
+  OptimizationDynamics.potentialProxMap hV hconv hτ x = Exists.choose ⋯
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.potentialProxMap_eq_choose
+
+/--
+info: @OptimizationDynamics.potentialProxMap_mem : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H] {V : H → ℝ} {τ : ℝ} (hV : Continuous V)
+  (hconv : ConvexOn ℝ Set.univ V) (hτ : 0 < τ) (x : H),
+  OptimizationDynamics.potentialProxMap hV hconv hτ x ∈ OptimizationDynamics.proximalPoints τ V Set.univ x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.potentialProxMap_mem
+
+/--
+info: @OptimizationDynamics.lipschitzWith_potentialProxMap : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H] {V : H → ℝ} {τ : ℝ} (hV : Continuous V)
+  (hconv : ConvexOn ℝ Set.univ V) (hτ : 0 < τ), LipschitzWith 1 (OptimizationDynamics.potentialProxMap hV hconv hτ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.lipschitzWith_potentialProxMap
+
+/--
+info: @OptimizationDynamics.finiteSecondMoment_map_of_lipschitz_one : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : MeasurableSpace H] [BorelSpace H] {o : H} (μ : ProbabilityTheory.WassersteinTwoProbability o) (T : H → H),
+  LipschitzWith 1 T → ∫⁻ (x : H), edist x o ^ 2 ∂↑(μ.toProbabilityMeasure.map T) < ⊤
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.finiteSecondMoment_map_of_lipschitz_one

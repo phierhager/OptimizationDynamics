@@ -205,6 +205,7 @@ public import OptimizationDynamics.Dynamics.OnlineLearning.FTRL
 public import OptimizationDynamics.Dynamics.OnlineLearning.PastMirrorProx
 public import OptimizationDynamics.Dynamics.OptimalTransport.JKO
 public import OptimizationDynamics.Dynamics.OptimalTransport.Metric
+public import OptimizationDynamics.Dynamics.OptimalTransport.Potential
 public import OptimizationDynamics.Dynamics.OptimalTransport.Variational
 public import OptimizationDynamics.Dynamics.OptimisticRotation
 public import OptimizationDynamics.Dynamics.PDHG

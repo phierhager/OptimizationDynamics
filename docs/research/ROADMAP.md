@@ -1,7 +1,7 @@
 # Optimization frontier research roadmap
 
 Updated 16 December 2026. Working branch: `codex/resource-frontier`, based on
-`af0bc3856c05606cb076cdc7c18a76c3d499ef2d`. Cycles 1–6 are checkpoints of
+`af0bc3856c05606cb076cdc7c18a76c3d499ef2d`. Cycles 1–7 are checkpoints of
 an ongoing goal, not completion of M1–M7.
 
 ## Current evidence
@@ -64,6 +64,15 @@ an ongoing goal, not completion of M1–M7.
   sparse-case runtime gains and dense quadratic slowdowns. Both eager and
   lazy methods avoid the literal table. Query-input rounding is enclosed
   rigorously; its runtime benefit is inconsistent. See [lazy sampling](lazy_sampling.md).
+- **Cycle 7:** bound exact Taylor/squaring denominator growth and replace it
+  with certified directed dyadic arithmetic. A boundary-cover argument gives
+  a sharper expected-bit bound from rational hull-crossing spans, including
+  dense but inexpensive policies. Sixteen cases and 64 audited traces show
+  a 1.97–4.31× eager speed gain with unchanged canonical actions; memory rises.
+  A fixed four-level cutoff fails to improve runtime consistently. A concrete
+  true-log rounding counterexample motivates stricter canonical verification.
+  See [arithmetic and geometry](dyadic_sampling.md). Full Lean proofs and
+  external priority/SOTA comparisons remain pending.
 
 ## Next falsifiable investigations
 
@@ -72,7 +81,7 @@ an ongoing goal, not completion of M1–M7.
 | 1 | Audit prior art on geometry-aware precision allocation, interval uncertainty, and inexact optimization | Identify which statements are genuinely new; reclassify known ones and cite exact locators |
 | 2 | Expand application validation and the resource sweep | Test further independent seeds, horizons, real data and bit budgets; account for setup/training amortization. Retain the negative decision-channel and cold-cost results |
 | 3 | Audit the finite-law result and formalize the matching spectral upper guarantee | Continue primary-literature review; connect the policy to the established FTRL architecture. The universal two-action lower construction and exact support constraint are now formalized |
-| 4 | Compare sampling costs against established implementations and construct a mode-selection rule | Test optimized eager generation, Han–Hoshi interval sampling, CDF-based formal-guarantee samplers and randomness recycling on the same policy; charge CDF work and validate any adaptive switch. Cycle 6 preserves negative dense cases |
+| 4 | Compare sampling costs against established implementations and construct a mode-selection rule | Test MPFR, Han–Hoshi, CDF-based formal-guarantee samplers and randomness recycling. Preserve a specified finite policy or quantify the new law's error. Use boundary clustering/costs, retain the dense-support counterexample, and compare with cycle 7's faster eager kernel |
 | 5 | Scale general precision allocation with structured or SDP certificates | Report certified gaps and discovery/verification overhead; retain the proven linear-certificate counterexample |
 | 6 | Complete the Ulam/ACU/Scholze primary-source reconstruction | Pin bytes and declarations, separate existence from axiomatic consequences, and specify any transport into the library |
 | 7 | Reduce a concrete optimization task to a placed tensor transformation | Prove local-map, branching, approximation, denominator, and modulus hypotheses; abandon the lower-bound transfer if they fail |
@@ -90,6 +99,8 @@ Cycle 5 rechecked peer head `5a39225424281a8e1bbfc128fa26a03b661b1469` and found
 no overlapping scalar/finite-perturbation module.
 Cycle 6 fetched peer head `145d132b2d67a938b7859dc01fb850517093d361` read-only;
 its new Peano/ODE work does not overlap this sampling experiment.
+Cycle 7 fetched peer head `6439171a1fd3310b3ce8a80992b71f844e6591d0` read-only;
+its constructed-flow recurrence work has no overlap with this cycle.
 Only `OptimizationDynamics/All.lean` overlaps its changed paths. Its
 established-result modules are not edited. New formal material
 belongs to `Complexity/Precision` and `LowerBound/Precision`; executable research
@@ -116,3 +127,4 @@ The [cycle 3 validation](VALIDATION_CYCLE3.md) covers finite rational output.
 The [cycle 4 validation](VALIDATION_CYCLE4.md) covers the online workload.
 The [cycle 5 validation](VALIDATION_CYCLE5.md) covers the universal formal lower bound.
 The [cycle 6 validation](VALIDATION_CYCLE6.md) covers implicit-law sampling and numerical comparisons.
+The [cycle 7 validation](VALIDATION_CYCLE7.md) covers directed arithmetic, boundary-cover bounds and canonical-policy checks.

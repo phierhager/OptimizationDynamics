@@ -11,9 +11,12 @@ from __future__ import annotations
 
 import math
 import random
+from collections.abc import Callable
 from fractions import Fraction as Q
+from functools import partial
 from typing import Any
 
+import dyadic_math
 import numpy as np
 from codec import logistic_interval
 from learning import pack_actions, quantile_entry
@@ -151,6 +154,7 @@ def region(
     stats: dict,
     cache: dict,
     rounded: bool,
+    bounds: Callable = cdf_bounds,
 ) -> tuple[dict, Q, Q]:
     """Compute and certify the candidate action's entire winning interval."""
     n = len(cumulative)
@@ -167,14 +171,14 @@ def region(
         num = cumulative[action] - cumulative[:action]
         j = ratio_index(num, den, True, stats)
         r = eta * Q(int(num[j]), scale * int(den[j]))
-        _, lower, certificate = cdf_bounds(r, depth, stats, cache, rounded)
+        _, lower, certificate = bounds(r, depth, stats, cache, rounded)
         record.update(left=j, left_query=certificate)
     if action < n - 1:
         den = np.arange(1, n - action, dtype=np.int64)
         num = cumulative[action + 1 :] - cumulative[action]
         j = ratio_index(num, den, False, stats)
         r = eta * Q(int(num[j]), scale * int(den[j]))
-        upper, _, certificate = cdf_bounds(r, depth, stats, cache, rounded)
+        upper, _, certificate = bounds(r, depth, stats, cache, rounded)
         record.update(right=action + 1 + j, right_query=certificate)
     return record, lower, upper
 
@@ -188,12 +192,18 @@ def sample_lazy(
     stats: dict,
     *,
     rounded: bool = True,
+    cutoff: int | None = None,
+    entry: Callable = quantile_entry,
+    bounds: Callable = cdf_bounds,
 ) -> dict:
     """Accept only cells containing one action for every possible completion."""
     prefix = 0
+    limit = cap if cutoff is None else cutoff
+    if type(limit) is not int or not 0 <= limit <= cap:
+        raise ValueError("cutoff must lie between zero and the cap")
     cache: dict = {}
     sites = np.arange(len(cumulative), dtype=np.float64)
-    for depth in range(1, cap + 1):
+    for depth in range(1, limit + 1):
         prefix = 2 * prefix + source.getrandbits(1)
         low, high = Q(prefix, 2**depth), Q(prefix + 1, 2**depth)
         midpoint = (low + high) / 2
@@ -202,21 +212,22 @@ def sample_lazy(
             candidate = propose_float(cumulative, eta, scale, midpoint, sites)
             if candidate is not None:
                 record, left, right = region(
-                    cumulative, eta, scale, candidate, depth, stats, cache, rounded
+                    cumulative, eta, scale, candidate, depth, stats, cache, rounded, bounds
                 )
         except OverflowError:
             pass
         if record is None or not left < midpoint < right:
             stats["exact_proposal_fallbacks"] += 1
-            numerator, _ = quantile_entry(depth, prefix)
+            numerator, _ = entry(depth, prefix)
             stats["quantile_evaluations"] += 1
             candidate = exact_argmax(cumulative, eta, scale, numerator, depth + 10, stats)
             record, left, right = region(
-                cumulative, eta, scale, candidate, depth, stats, cache, rounded
+                cumulative, eta, scale, candidate, depth, stats, cache, rounded, bounds
             )
         if low >= left and high <= right:
             return record | {"kind": "cell", "depth": depth, "prefix": prefix}
-    numerator, order = quantile_entry(cap, prefix)
+    prefix = prefix * 2 ** (cap - limit) + source.getrandbits(cap - limit)
+    numerator, witness = entry(cap, prefix)
     stats["quantile_evaluations"] += 1
     action = exact_argmax(cumulative, eta, scale, numerator, cap + 10, stats)
     return {
@@ -225,8 +236,7 @@ def sample_lazy(
         "prefix": prefix,
         "action": action,
         "numerator": numerator,
-        "order": order,
-    }
+    } | ({"order": witness} if type(witness) is int else witness)
 
 
 def propose_float(
@@ -239,12 +249,24 @@ def propose_float(
 
 
 def run_implicit(
-    losses: np.ndarray, scale: int, eta: Q, cap: int, seed: int, *, lazy: bool, rounded: bool = True
+    losses: np.ndarray,
+    scale: int,
+    eta: Q,
+    cap: int,
+    seed: int,
+    *,
+    lazy: bool,
+    rounded: bool = True,
+    cutoff: int | None = None,
+    arithmetic: str = "rational",
 ) -> dict:
     """Run eager or lazy evaluation of the same capped implicit perturbation law."""
     horizon, n = losses.shape
     if type(cap) is not int or not 1 <= cap <= 24 or eta <= 0:
         raise ValueError("positive rate and cap 1..24 required")
+    limit = cap if cutoff is None else cutoff
+    if type(limit) is not int or not 0 <= limit <= cap or arithmetic not in ("rational", "dyadic"):
+        raise ValueError("invalid cutoff or arithmetic backend")
     if type(scale) is not int or scale <= 0 or losses.dtype.kind not in "iu":
         raise ValueError("positive integer scale and integer losses required")
     if not 2 <= n <= 4096 or not 1 <= horizon <= 4096:
@@ -255,14 +277,31 @@ def run_implicit(
     if 2 * horizon * loss_limit * (n - 1) > np.iinfo(np.int64).max:
         raise OverflowError("ratio-extremum cross-products would overflow")
     source, stats = BitReservoir(seed), stats_init()
+    entry = (
+        partial(dyadic_math.quantile_entry, stats=stats)
+        if arithmetic == "dyadic"
+        else quantile_entry
+    )
+    bounds = dyadic_math.cdf_bounds if arithmetic == "dyadic" else cdf_bounds
     cumulative = np.zeros(n, dtype=np.int64)
     trace = []
     for loss in losses:
         if lazy:
-            decision = sample_lazy(cumulative, eta, scale, cap, source, stats, rounded=rounded)
+            decision = sample_lazy(
+                cumulative,
+                eta,
+                scale,
+                cap,
+                source,
+                stats,
+                rounded=rounded,
+                cutoff=limit,
+                entry=entry,
+                bounds=bounds,
+            )
         else:
             j = source.getrandbits(cap)
-            numerator, order = quantile_entry(cap, j)
+            numerator, witness = entry(cap, j)
             stats["quantile_evaluations"] += 1
             action = exact_argmax(cumulative, eta, scale, numerator, cap + 10, stats)
             decision = {
@@ -271,8 +310,7 @@ def run_implicit(
                 "prefix": j,
                 "action": action,
                 "numerator": numerator,
-                "order": order,
-            }
+            } | ({"order": witness} if type(witness) is int else witness)
         trace.append(decision)
         cumulative += loss
     actions = [step["action"] for step in trace]
@@ -283,6 +321,8 @@ def run_implicit(
         "seed": seed,
         "lazy": lazy,
         "rounded_comparisons": rounded,
+        "cutoff": limit if lazy else 0,
+        "arithmetic": arithmetic,
         "trace": trace,
         "action_packet_hex": packet.hex(),
         "action_packet_bits": len(packet) * 8,

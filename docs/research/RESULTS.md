@@ -48,6 +48,10 @@ See [the policy proof, application contract, and full comparison](ordered_learni
 | L-07 | Classical interval-sampling specialization with a written certified composition | An implicit `2^B`-atom law can stop on pure probability prefixes and preserve exactly the eager actor's policy. With `s` active score-envelope lines, `E N≤min(B,ceil(log2(3(s-1)))+2)` | Program equality has a written argument and exhaustive small-word checks, not a full Lean proof. Fixed-law support is unchanged; neither implicit evaluation nor interval sampling is claimed as new |
 | L-08 | Certified adaptive comparison precision, implemented and independently checked | Round a depth-`m` CDF query input at precision `m+6`, widen by the sigmoid `1/4` Lipschitz bound, and require total CDF width `2^-m/64`. Exact scores are preserved | Reuses the earlier Lean scalar inequality, but Taylor/actor/stopping programs are not formalized. Four guard bits can leave no series-error budget. Priority pending |
 | L-09 | Scoped measured resource tradeoff | Eleven inputs, 33 traces and 2,112 decisions independently checked at cap 24. Observed mean requested bits fall from 24 to 1.55–8.67. At 256 alternating actions: 67.65 to 12.99 ms; at 256 quadratic actions: 55.10 to 134.70 ms | Three-run local medians with certificate construction; one seeded trajectory per input. Same-law expected regret, equal action-wire size, larger lazy traced allocations; no superiority over established samplers |
+| L-10 | Standard numerical ingredients with a written certified composition | Directed dyadic Taylor/squaring gives CDF width `κ x^N/[4(N+1)!]+[κ(N+1)+2]2^-w` and bounded-size integer operands. Same canonical quantiles; independent exact-series containment and leaf reconstruction | Not a new rounding principle; paper proof, no full Lean program proof. Exponential/log kernels and supported ranges are explicit; see `dyadic_sampling.md` |
+| L-11 | Locally derived complexity refinement, written proof and exact geometry audit | If `s-1` CDF boundaries fit in span `D≤min(1,(last_crossing-first_crossing)/4)`, failure probability at depth `m` is at most `min(1,3(s-1)2^-m,D+3*2^-m)`. Thus expected bits ≤`min(B,BD+4,ceil(log2(3(s-1)))+2)` | Strengthens this framework's support-only upper bound. Classical covering/interval-sampling ingredients; external priority and comparison with entropy bounds pending. Offline hull auditing is separately charged |
+| L-12 | Derived representation obstruction, paper proof and exact regressions | For dyadic `x=m/2^p` with odd `m`, exact Taylor/squaring CDF lower endpoints have denominator bit length ≥`2^s(pN+v₂(N!))+1` | Elementary valuation reasoning for this rational kernel, not an unrestricted computational or tensor lower bound |
+| L-13 | Measured computation improvement with preserved finite semantics | Across 16 cases, dyadic eager is 1.97–4.31× faster than rational eager (median 3.36×). All eager action packets agree byte for byte; 64 traces/7,168 decisions are independently audited | Traced allocation increases; same expected policy quality, bits and wire size. Full lazy beats optimized eager on only five cases. No external-sampler, hardware-energy or industrial claim |
 
 ## Rejected or unsupported approaches
 
@@ -110,6 +114,18 @@ See [the policy proof, application contract, and full comparison](ordered_learni
 - **F-19:** six guard bits leave room for finite CDF remainder bounds in
   L-08, while four guard bits can exhaust the width allowance at a rounding
   tie. Tests reject a certificate that ignores this remainder budget.
+- **F-20:** dense active support does not force high expected decision-bit
+  cost. Positive quadratic states can have arbitrarily clustered boundaries.
+  The 256-site small-amplitude cases have expected-bit upper bound 3.500775,
+  versus 11.49405 from the maximum-support-only tail sum.
+- **F-21:** a fixed four-level prefix cutoff is not uniformly faster. It
+  beats full dyadic lazy on seven of sixteen cases and loses on nine;
+  optimizing eager generation also erases many earlier lazy timing gains.
+- **F-22:** replacing a canonical approximate-log midpoint by a correctly
+  rounded true logit need not preserve a finite program's decisions.
+  An exact one-grid-step counterexample satisfies both CDF budgets yet
+  reverses a bounded two-action decision. The stronger leaf checker rejects
+  the noncanonical replacement. See `dyadic_sampling.md`.
 
 No conjecture has been promoted to a proved theorem by a benchmark. No claim
 of a world-first discovery, stronger unrestricted oracle complexity, general

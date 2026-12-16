@@ -20,6 +20,81 @@ from verify_codec import interval
 from verify_learning import decode_losses, lower_hull
 
 
+def cdf_enclosure(z: Q, certificate: dict) -> tuple[Q, Q]:
+    """Check a dyadic envelope against the independent exact reference series."""
+    lo, hi = interval(z, certificate["order"])
+    if "dyadic" not in certificate:
+        return lo, hi
+    grid = certificate["dyadic"]
+    work, left, right = grid["work"], grid["lower"], grid["upper"]
+    if (
+        any(type(v) is not int for v in (work, left, right))
+        or not 8 <= work <= 128
+        or not 0 <= left <= right <= 2**work
+    ):
+        raise ValueError("invalid directed dyadic CDF certificate")
+    a, b = Q(left, 2**work), Q(right, 2**work)
+    if not a <= lo <= hi <= b:
+        raise ValueError("dyadic envelope does not contain the exact reference interval")
+    return a, b
+
+
+def logarithm_enclosure(value: Q, order: int) -> tuple[Q, Q]:
+    """Independent exact atanh-series enclosure for a positive rational input."""
+    if value <= 0 or type(order) is not int or not 1 <= order <= 128:
+        raise ValueError("invalid logarithm enclosure parameters")
+    reduced, exponent = value, 0
+    while reduced >= 2:
+        reduced /= 2
+        exponent += 1
+    while reduced < 1:
+        reduced *= 2
+        exponent -= 1
+
+    def series(v: Q) -> tuple[Q, Q]:
+        lower = 2 * sum((v ** (2 * k + 1) / (2 * k + 1) for k in range(order)), Q(0))
+        upper = lower + 2 * v ** (2 * order + 1) / ((2 * order + 1) * (1 - v * v))
+        return lower, upper
+
+    a, b = series((reduced - 1) / (reduced + 1))
+    c, d = series(Q(1, 3))
+    return (
+        (a + exponent * c, b + exponent * d)
+        if exponent >= 0
+        else (a + exponent * d, b + exponent * c)
+    )
+
+
+def canonical_numerator(bits: int, j: int, claimed_order: int | None = None) -> int:
+    """Reconstruct the original exact logarithm midpoint, with no actor imports."""
+    odds = Q(2 * j + 1, 2 ** (bits + 1) - 2 * j - 1)
+    reduced, exponent = odds, 0
+    while reduced >= 2:
+        reduced /= 2
+        exponent += 1
+    while reduced < 1:
+        reduced *= 2
+        exponent -= 1
+    y = (reduced - 1) / (reduced + 1)
+    two = Q(1, 3)
+
+    def tail(v: Q, n: int) -> Q:
+        return 2 * v ** (2 * n + 1) / ((2 * n + 1) * (1 - v * v))
+
+    order = 4
+    while tail(y, order) + abs(exponent) * tail(two, order) > Q(1, 2 ** (bits + 12)):
+        order += 2
+        if order > 64:
+            raise ValueError("canonical logarithm witness limit exceeded")
+    if claimed_order is not None and (type(claimed_order) is not int or claimed_order != order):
+        raise ValueError("noncanonical logarithm-series order")
+
+    lo, hi = logarithm_enclosure(odds, order)
+    midpoint = (lo + hi) / 2
+    rounded = (abs(midpoint) * 2 ** (bits + 10) + Q(1, 2)).__floor__()
+    return -rounded if midpoint < 0 else rounded
+
+
 def query_interval(r: Q, certificate: dict, depth: int) -> tuple[Q, Q]:
     """Check a rounded-query Lipschitz envelope or a direct exact-input query."""
     precision = certificate["precision"]
@@ -33,7 +108,7 @@ def query_interval(r: Q, certificate: dict, depth: int) -> tuple[Q, Q]:
             raise ValueError("comparison input exceeds the rounding radius")
     elif certificate["numerator"] is not None:
         raise ValueError("unused query numerator")
-    a, b = interval(query, certificate["order"])
+    a, b = cdf_enclosure(query, certificate)
     radius = abs(query - r) / 4
     lo, hi = max(Q(0), a - radius), min(Q(1), b + radius)
     if hi - lo > Q(1, 64 * 2**depth):
@@ -46,12 +121,16 @@ def verify(data: dict, actor: dict) -> dict:
     losses = decode_losses(data)
     n, horizon, scale = data["actions"], data["horizon"], data["scale"]
     cap, eta = actor["cap"], Q(actor["eta"])
+    cutoff = actor.get("cutoff", cap if actor["lazy"] else 0)
     if (
         type(cap) is not int
         or not 1 <= cap <= 24
         or eta <= 0
         or type(scale) is not int
         or scale <= 0
+        or type(cutoff) is not int
+        or not 0 <= cutoff <= cap
+        or actor.get("arithmetic", "rational") not in ("rational", "dyadic")
     ):
         raise ValueError("invalid sampler parameters")
     if len(actor["trace"]) != horizon:
@@ -78,7 +157,7 @@ def verify(data: dict, actor: dict) -> dict:
         used += depth
         deepest = max(deepest, depth)
         if step["kind"] == "cell":
-            if not actor["lazy"]:
+            if not actor["lazy"] or depth > cutoff:
                 raise ValueError("eager method emitted a prefix cell")
             low, high = Q(prefix, 2**depth), Q(prefix + 1, 2**depth)
             left, right = step["left"], step["right"]
@@ -93,6 +172,8 @@ def verify(data: dict, actor: dict) -> dict:
                 ):
                     raise ValueError("lower crossing is not an exact maximum")
                 r = eta * Q(numerator, scale * denominator)
+                if not actor["rounded_comparisons"] and step["left_query"]["precision"] is not None:
+                    raise ValueError("exact-input mode used a rounded lower query")
                 _, bound_left = query_interval(r, step["left_query"], depth)
             elif left is not None or step["left_query"] is not None:
                 raise ValueError("unexpected lower boundary")
@@ -106,6 +187,11 @@ def verify(data: dict, actor: dict) -> dict:
                 ):
                     raise ValueError("upper crossing is not an exact minimum")
                 r = eta * Q(numerator, scale * denominator)
+                if (
+                    not actor["rounded_comparisons"]
+                    and step["right_query"]["precision"] is not None
+                ):
+                    raise ValueError("exact-input mode used a rounded upper query")
                 bound_right, _ = query_interval(r, step["right_query"], depth)
             elif right is not None or step["right_query"] is not None:
                 raise ValueError("unexpected upper boundary")
@@ -115,7 +201,9 @@ def verify(data: dict, actor: dict) -> dict:
             if depth != cap or type(step["numerator"]) is not int:
                 raise ValueError("invalid capped leaf")
             z = Q(step["numerator"], 2 ** (cap + 10))
-            a, b = interval(z, step["order"])
+            if step["numerator"] != canonical_numerator(cap, prefix, step.get("log_order")):
+                raise ValueError("leaf is not the canonical implicit-law coordinate")
+            a, b = cdf_enclosure(z, step)
             mid = Q(2 * prefix + 1, 2 ** (cap + 1))
             if max(abs(a - mid), abs(b - mid)) > Q(1, 256 * 2**cap):
                 raise ValueError("implicit quantile is outside its CDF radius")
@@ -158,7 +246,9 @@ def verify(data: dict, actor: dict) -> dict:
     }
 
 
-def expected_regret_interval(data: dict, eta: Q, cap: int) -> dict:
+def expected_regret_interval(
+    data: dict, eta: Q, cap: int, *, include_geometry: bool = False
+) -> dict:
     """Bound the entire implicit policy's expectation without enumerating its table.
 
     Outward dyadic rounding prevents denominator growth in accumulated bounds.
@@ -176,9 +266,21 @@ def expected_regret_interval(data: dict, eta: Q, cap: int) -> dict:
     queries = 0
     ambiguous = 0
     max_support = 0
+    geometry = []
     for row in losses:
         hull = lower_hull(cumulative)
         max_support = max(max_support, len(hull))
+        if include_geometry:
+            a, b = hull[:2]
+            c, d = hull[-2:]
+            first = eta * Q(cumulative[b] - cumulative[a], scale * (b - a))
+            last = eta * Q(cumulative[d] - cumulative[c], scale * (d - c))
+            geometry.append(
+                {
+                    "support": len(hull),
+                    "boundary_span_upper": str(min(Q(1), (last - first) / 4)),
+                }
+            )
         lrow = urow = Q(row[hull[-1]])
         for a, b in pairwise(hull):
             r = eta * Q(cumulative[b] - cumulative[a], scale * (b - a))
@@ -209,7 +311,7 @@ def expected_regret_interval(data: dict, eta: Q, cap: int) -> dict:
         upper += urow
         cumulative = [a + b for a, b in zip(cumulative, row, strict=True)]
     denominator = scale * (n - 1)
-    return {
+    result = {
         "expected_regret_lower": str((lower - min(cumulative)) / denominator),
         "expected_regret_upper": str((upper - min(cumulative)) / denominator),
         "cdf_discrepancy_bound": str(discrepancy),
@@ -218,6 +320,9 @@ def expected_regret_interval(data: dict, eta: Q, cap: int) -> dict:
         "ambiguous_cdf_queries": ambiguous,
         "exact_finite_table_enumeration": False,
     }
+    if include_geometry:
+        result["round_geometry"] = geometry
+    return result
 
 
 def verify_case(case: dict, cap: int) -> dict:

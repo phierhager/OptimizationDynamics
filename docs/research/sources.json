@@ -146,6 +146,25 @@
       "used_as_theorem_assumption": false
     },
     {
+      "key": "MPFR-MANUAL",
+      "url": "https://github.com/P-p-H-d/mpfr/blob/d25360cb0c1107aa529ad61b1b5d35853bac4bec/doc/mpfr.texi",
+      "read_sections": [
+        "Rounding modes and their exact directions, lines 886-985",
+        "Correct rounding and ternary values, selected lines 991-1025",
+        "mpfr_can_round and its error/rounding contract, lines 3471-3545",
+        "Reference entry for Fousse et al., selected lines 5090-5095"
+      ],
+      "status": "selected primary manual sections read; directed rounding and endpoint-based rounding decisions credited as established; no code copied, implementation audit or MPFR benchmark",
+      "external_kernel_replay": false
+    },
+    {
+      "key": "MPFR-PAPER",
+      "title": "MPFR: A Multiple-Precision Binary Floating-Point Library With Correct Rounding",
+      "url": "https://doi.org/10.1145/1236463.1236468",
+      "metadata_source": "MPFR-MANUAL reference entry",
+      "status": "metadata read in pinned primary manual; original 2007 article not retrieved or audited"
+    },
+    {
       "key": "FINITE-FPL-PRIOR-ART-SEARCH",
       "date": "2026-12-16",
       "provider": "GitHub code search",

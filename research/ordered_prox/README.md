@@ -20,6 +20,8 @@ python3 research/ordered_prox/finite_lower.py
 python3 research/ordered_prox/verify_finite_lower.py research/ordered_prox/results/finite_law_adversaries.json
 python3 research/ordered_prox/benchmark_lazy.py
 python3 research/ordered_prox/verify_lazy.py research/ordered_prox/results/lazy_frontiers.json
+python3 research/ordered_prox/benchmark_hybrid.py
+python3 research/ordered_prox/verify_hybrid.py research/ordered_prox/results/hybrid_frontiers.json
 lake build --wfail OptimizationDynamics.Complexity.Precision.OrderedProx
 lake build --wfail OptimizationDynamicsTest.OrderedProx
 lake build --wfail OptimizationDynamics.Complexity.Precision.RationalOrderedProx
@@ -93,8 +95,9 @@ Lipschitz bound; cumulative losses and score comparisons remain exact.
 capped leaves, bit-reservoir accounting and the action packet without NumPy
 or actor imports. It bounds policy expectation through exact hull crossings
 and quantile counts without enumerating the implicit table. It validates
-CDF-local quantile certificates, rather than formally verifying the entry
-generator or proving an exact identity of two executions.
+CDF-local quantile certificates. Cycle 7 strengthens this checker to
+reconstruct the canonical logarithm midpoint and rounding at every executed
+leaf. The entry generator and complete program are not formally verified.
 
 The saved 11 inputs compare three modes at a 24-bit cap. Lazy sampling reads
 fewer bits on every saved trajectory; runtime improves on sparse alternation
@@ -102,3 +105,13 @@ but worsens on dense quadratic geometry. Mean bits on one seeded trajectory
 are distinct from the proved expected-depth bound and the worst-case cap.
 All modes transmit the same size action packet. See [the sampling proof,
 comparison costs and negative cases](../../docs/research/lazy_sampling.md).
+
+`dyadic_math.py` uses directed integer rounding to control CDF denominator
+growth while preserving the original canonical quantiles. The checker uses
+exact reference series, without importing that recurrence. `lazy_learning.py`
+also supports a cutoff that completes the same random word when early
+stopping fails. The new benchmark retains the faster eager baseline, all
+raw timing repetitions, two action seeds, horizons 64/256 and exact
+geometry-dependent bit bounds. It also checks a counterexample where
+correct rounding of the true logit changes the original finite policy.
+See [arithmetic cost, boundary geometry and all measurements](../../docs/research/dyadic_sampling.md).

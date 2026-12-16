@@ -848,6 +848,11 @@
 "OptimizationDynamics.Transport.entropicTransportCost_sub_eq_relativeEntropy" = "Relative-entropy objective gap from additive log potentials"
 "OptimizationDynamics.Transport.isMinOn_entropicTransportCost_of_potentials" = "Sufficient finite entropic optimality from positive log potentials"
 
+"ProbabilityTheory.exists_gluingMeasure" = "Gluing of finite measure couplings with a standard Borel final space"
+"ProbabilityTheory.IsCoupling.exists_gluedCoupling_cost_le" = "Constructed endpoint coupling under extended triangular costs"
+"ProbabilityTheory.wassersteinOneEDist_triangle" = "Extended Wasserstein-1 triangle from finite measure gluing"
+"ProbabilityTheory.wassersteinOneDist_triangle" = "Real Wasserstein-1 triangle on finite extended-cost legs"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

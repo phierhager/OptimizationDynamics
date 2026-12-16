@@ -42,7 +42,8 @@ when no coupling of finite cost exists (in particular when `μ` and `ν` have di
 
 ## Implementation notes
 
-The triangle inequality (which needs the gluing lemma) is not proved here.
+The gluing construction and triangle inequalities are in the opt-in module
+`OptimizationDynamics.ForMathlib.Probability.Wasserstein.Gluing`.
 
 ## References
 
@@ -82,6 +83,11 @@ theorem IsCoupling.measure_preimage_snd (h : IsCoupling π μ ν) {s : Set β}
 
 theorem IsCoupling.measure_univ (h : IsCoupling π μ ν) : π univ = μ univ := by
   simpa using h.measure_preimage_fst MeasurableSet.univ
+
+/-- A coupling of a finite measure is a finite measure. -/
+theorem IsCoupling.isFiniteMeasure (h : IsCoupling π μ ν) [IsFiniteMeasure μ] :
+    IsFiniteMeasure π :=
+  ⟨by rw [h.measure_univ]; exact measure_lt_top _ _⟩
 
 /-- A coupling of a probability measure is a probability measure. -/
 theorem IsCoupling.isProbabilityMeasure (h : IsCoupling π μ ν) [IsProbabilityMeasure μ] :

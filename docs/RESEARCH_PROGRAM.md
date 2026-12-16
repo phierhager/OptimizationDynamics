@@ -44,7 +44,7 @@ or a remaining generalization. **Open** identifies an audited entry whose reques
 has not been established. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 19 Checked, 147 Partial, 34 Open, 435 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 20 Checked, 146 Partial, 34 Open, 435 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -715,8 +715,8 @@ its existing local and upstream coverage and select a precise full or restricted
 
 | ID | Requested entry | Status | Evidence and remaining scope |
 | --- | --- | --- | --- |
-| 23.01 | General Wasserstein metric construction. | Partial | [Basic](../OptimizationDynamics/ForMathlib/Probability/Wasserstein/Basic.lean) and [Two](../OptimizationDynamics/ForMathlib/Probability/Wasserstein/Two.lean) define coupling-infimum costs, symmetry, moment finiteness and expectation bounds. [Finite gluing](../OptimizationDynamics/Game/Transport/Gluing.lean) now proves the finite real primal-cost triangle using constructed optimal plans. General measure-space Wasserstein triangle, separation and metric/completeness constructions remain. |
-| 23.02 | Coupling gluing lemma. | Partial | [Gluing](../OptimizationDynamics/Game/Transport/Gluing.lean) constructs a nonnegative joint finite array with prescribed pair marginals, including zero intermediate masses, and its endpoint coupling. No positive-support assumption or supplied joint law is needed. General measure-space disintegration/gluing remains. |
+| 23.01 | General Wasserstein metric construction. | Partial | [Basic](../OptimizationDynamics/ForMathlib/Probability/Wasserstein/Basic.lean) and [Two](../OptimizationDynamics/ForMathlib/Probability/Wasserstein/Two.lean) define coupling-infimum costs, symmetry, moment finiteness and expectation bounds. [Measure gluing](WASSERSTEIN_GLUING.md) proves the extended W1 triangle on second-countable pseudo-extended metric spaces with measurable opens and standard Borel structure, for finite first/middle marginals; its real form requires finite extended legs. Separation, the genuine finite-moment metric domain/completeness and W2 triangle remain. |
+| 23.02 | Coupling gluing lemma. | Checked | [Measure gluing](WASSERSTEIN_GLUING.md) constructs a joint measure retaining both adjacent pair marginals for finite compatible couplings, with only the final space standard Borel. This includes the usual probability/Polish setting, zero mass and empty spaces. Endpoint couplings transfer arbitrary measurable extended nonnegative triangular costs. Native disintegration is reused; no joint law, conditional kernel, positive-support assumption or optimal plan is supplied. σ-finite/infinite extensions are not claimed. |
 | 23.03 | Optimal coupling existence. | Partial | [Compact](../OptimizationDynamics/Game/Transport/Compact.lean) characterizes finite coupling feasibility by nonnegative equal-mass marginals, proves compact convex coupling polytopes, and constructs actual optimal plans for every real cost matrix, including zero total mass, zero rows/columns and rectangular types. Existing real-line W1 quantile and sorted matching optima remain. General Polish-space optimal-plan existence is not established. |
 | 23.04 | Kantorovich duality. | Partial | [Basic](../OptimizationDynamics/ForMathlib/Probability/Wasserstein/Basic.lean) proves the easy Lipschitz expectation bound from couplings. Strong Kantorovich or Kantorovich–Rubinstein duality and dual attainment remain. |
 | 23.05 | Brenier theorem. | Open | Brenier transport-map existence, convex-potential representation, and the required absolute-continuity hypotheses are not established. |

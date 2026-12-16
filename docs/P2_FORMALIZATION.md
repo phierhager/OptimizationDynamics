@@ -5,7 +5,8 @@ This work covers the 64 objectives in sections 20, 23, and 24 of
 its entire transport and measure-optimization scope is included here. An assessed
 missing theorem is **Open**. **Partial** records an actual restricted theorem or
 an explicitly conditional interface; neither means that the full objective is done.
-The audited P2 snapshot has 30 Partial and 34 Open entries, with none marked Checked.
+The audited P2 snapshot has 1 Checked, 29 Partial and 34 Open entries. The Checked
+gluing entry has the finite standard-Borel scope recorded in its evidence.
 
 ## Branch and integration record
 
@@ -86,7 +87,8 @@ primal-cost triangle; cost perturbations give mass-scaled value stability.
 Tests include rectangular nonuniform marginals, negative costs, zero mass,
 zero columns, empty types and a concrete failure without feasibility.
 
-General measure disintegration and Polish optimal-plan existence remain open.
+The measure-space gluing extension is recorded in milestone 5. Polish optimal-plan
+existence remains open.
 The real-array triangle does not complete the general Wasserstein metric theory,
 and none of these theorems supplies strong duality or Sinkhorn convergence.
 
@@ -108,6 +110,25 @@ check zero columns, rectangular marginals, zero mass and an explicit parameter
 sequence. Positivity/potential necessity, general measure entropy and actual
 Sinkhorn iterates/convergence remain open. The ledger records finite entropic
 transport as Partial; its parameter limit does not close the Sinkhorn objective.
+
+## Milestone 5: measure gluing and extended W1 triangles
+
+[The measure gluing guide](WASSERSTEIN_GLUING.md) records four folklore headlines
+and five supporting contracts. Native standard-Borel disintegration constructs
+a joint measure with both prescribed pair marginals for finite compatible
+couplings. Only the final space needs a standard Borel structure. The existence
+theorem includes zero mass and empty spaces, without a supplied joint law or
+conditional kernel. Endpoint marginalization transfers measurable extended
+nonnegative triangular costs.
+
+The existing extended W1 infimum now has a triangle inequality on second-countable
+pseudo-extended metric spaces with measurable opens and standard Borel structure;
+the first two marginals are finite. No optimal-plan or finite-cost hypothesis is
+needed. The real form requires finite extended leg costs, with a checked
+counterexample if they are omitted. Tests calculate actual Dirac joints and
+prove mass one and both deterministic pair relations over a continuous uniform law.
+The canonical finite standard-Borel gluing objective 23.02 is Checked. Separation,
+metric/completeness, W2 geometry and Polish optimal-plan attainment remain open.
 
 ## Incorporated upstream foundation
 
@@ -136,9 +157,10 @@ general evolution PDE. The complete gates are rerun before the integration commi
   populations under strict finite-vector Lasry–Lions monotonicity. The population
   has mass `1/(1-discount)`, not one. These do not prove a continuous-state PDE MFG.
 - `Wasserstein.Basic` and `Wasserstein.Two` define coupling infima and prove
-  symmetry, self-cost, moment finiteness, and coupling bounds. `Basic` explicitly
-  lacks the gluing-based triangle inequality; `toReal` is not a genuine metric
-  when the extended cost is infinite.
+  symmetry, self-cost, moment finiteness and coupling bounds. `Wasserstein.Gluing`
+  now constructs finite measure gluing and the extended W1 triangle. Separation,
+  the W2 triangle and metric/completeness remain; `toReal` has a checked false
+  triangle when its extended leg costs are infinite.
 - `Wasserstein.Real` constructs the quantile coupling and proves optimal W1 cost
   on the real line. `Game.Transport.Finite` proves optimal sorted equal-weight
   quadratic matching. Neither is general Polish-space optimal-plan existence.
@@ -159,7 +181,7 @@ general evolution PDE. The complete gates are rerun before the integration commi
 | --- | --- | --- |
 | General potential MFG and control | 20.03, 20.09, 20.12–20.14 | The finite occupancy case is proved in milestone 2. Extend to population-dependent transitions, time-dependent states and general measures after constructing the corresponding dynamics and compactness/regularity theory. |
 | Finite transport duality and scaling | 23.04–23.07 | Compactness, finite attainment/gluing and unique entropic minima are proved in milestones 3–4. Prove strong finite duality, support-dependent positivity and log-potential necessity, actual scaling updates, and convergence with explicitly discharged support assumptions. |
-| Coupling gluing and Wasserstein metric | 23.01–23.03, 23.08 | Audit pinned conditional-kernel/disintegration results; extend the proved finite-array gluing to a genuine measure joint law with prescribed pair marginals, then general triangle inequalities, separation, metric domains, and optimal-plan attainment. |
+| Wasserstein metric, geometry and attainment | 23.01, 23.03, 23.08 | Finite standard-Borel measure gluing and extended W1 triangles are proved in milestone 5. Prove separation, the genuine finite-moment metric domain and completeness, the W2 triangle, geodesics, and Polish optimal-plan attainment from tightness/compactness and cost lower semicontinuity. |
 | General measure optimization and JKO | 23.09–23.16, 23.23 | Establish weak/tight compactness and lower semicontinuity of the actual energies and costs. Instantiate the existing metric minimizing-movement theory after proving the required Wasserstein geometry. |
 | Mean-field approximation and learning | 20.15–20.19, 23.21 | Build actual finite-agent and particle laws, prove concentration/interaction error and propagation estimates, then derive representative-agent deviation bounds. Do not equate finite occupancy consistency with propagation of chaos. |
 | Measure differentiation and MFG PDEs | 20.02, 20.04, 20.11, 20.20–20.23 | Construct distribution-dependent dynamics and law lifts, prove Lions/Wasserstein derivatives, weak forward equations and HJB verification, then master/common-noise systems. Reuse validated P0/P1 ODE, stochastic-calculus and control progress. |

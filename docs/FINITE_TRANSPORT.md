@@ -68,8 +68,10 @@ sorted matching and real-line quantile results remain unchanged.
 
 [Finite entropic transport](ENTROPIC_TRANSPORT.md) now constructs unique
 regularized minima, quantitative probability-mass bias and log-potential
-optimality. General measure coupling gluing, Polish-space optimal-plan existence,
-Wasserstein triangle/separation/completeness, strong transport duality, general
-entropic transport, Sinkhorn convergence, Brenier maps and measure-valued
+optimality. Polish-space optimal-plan existence, Wasserstein separation/completeness
+and W2 geometry, strong transport duality, general entropic transport, Sinkhorn
+convergence, Brenier maps and measure-valued
 optimization/PDE objectives remain in the [P2 dependency plan](P2_FORMALIZATION.md).
-The coverage ledger records these finite restrictions as Partial.
+[Measure gluing](WASSERSTEIN_GLUING.md) now constructs finite standard-Borel joint
+laws and proves extended W1 triangles. Its exact scope is recorded separately in
+the coverage ledger; the remaining metric and optimization entries stay Partial.

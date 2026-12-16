@@ -371,3 +371,117 @@ info: @OptimizationDynamics.Transport.entropicCoupling_eq_of_potentials : ∀ {�
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.Transport.entropicCoupling_eq_of_potentials
+
+/--
+info: @ProbabilityTheory.exists_gluingMeasure : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : MeasurableSpace α]
+  [inst_1 : MeasurableSpace β] [inst_2 : MeasurableSpace γ] {p : MeasureTheory.Measure α} {q : MeasureTheory.Measure β}
+  {r : MeasureTheory.Measure γ} {π : MeasureTheory.Measure (α × β)} {ρ : MeasureTheory.Measure (β × γ)}
+  [StandardBorelSpace γ] [MeasureTheory.IsFiniteMeasure π] [MeasureTheory.IsFiniteMeasure ρ],
+  ProbabilityTheory.IsCoupling π p q →
+    ProbabilityTheory.IsCoupling ρ q r →
+      ∃ Γ, MeasureTheory.Measure.map Prod.fst Γ = π ∧ MeasureTheory.Measure.map (fun x ↦ (x.1.2, x.2)) Γ = ρ
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.exists_gluingMeasure
+
+/--
+info: @ProbabilityTheory.IsCoupling.exists_gluedCoupling_cost_le : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3}
+  [inst : MeasurableSpace α] [inst_1 : MeasurableSpace β] [inst_2 : MeasurableSpace γ] {p : MeasureTheory.Measure α}
+  {q : MeasureTheory.Measure β} {r : MeasureTheory.Measure γ} {π : MeasureTheory.Measure (α × β)}
+  {ρ : MeasureTheory.Measure (β × γ)} [StandardBorelSpace γ] [MeasureTheory.IsFiniteMeasure π]
+  [MeasureTheory.IsFiniteMeasure ρ],
+  ProbabilityTheory.IsCoupling π p q →
+    ProbabilityTheory.IsCoupling ρ q r →
+      ∀ {C : α × β → ENNReal} {D : β × γ → ENNReal} {E : α × γ → ENNReal},
+        Measurable C →
+          Measurable D →
+            Measurable E →
+              (∀ (a : α) (b : β) (c : γ), E (a, c) ≤ C (a, b) + D (b, c)) →
+                ∃ η,
+                  ProbabilityTheory.IsCoupling η p r ∧
+                    ∫⁻ (x : α × γ), E x ∂η ≤ ∫⁻ (x : α × β), C x ∂π + ∫⁻ (x : β × γ), D x ∂ρ
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.IsCoupling.exists_gluedCoupling_cost_le
+
+/--
+info: @ProbabilityTheory.wassersteinOneEDist_triangle : ∀ {X : Type u_1} [inst : PseudoEMetricSpace X]
+  [inst_1 : MeasurableSpace X] [OpensMeasurableSpace X] [SecondCountableTopology X] [StandardBorelSpace X]
+  {p q r : MeasureTheory.Measure X} [MeasureTheory.IsFiniteMeasure p] [MeasureTheory.IsFiniteMeasure q],
+  ProbabilityTheory.wassersteinOneEDist p r ≤
+    ProbabilityTheory.wassersteinOneEDist p q + ProbabilityTheory.wassersteinOneEDist q r
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.wassersteinOneEDist_triangle
+
+/--
+info: @ProbabilityTheory.wassersteinOneDist_triangle : ∀ {X : Type u_1} [inst : PseudoEMetricSpace X]
+  [inst_1 : MeasurableSpace X] [OpensMeasurableSpace X] [SecondCountableTopology X] [StandardBorelSpace X]
+  {p q r : MeasureTheory.Measure X} [MeasureTheory.IsFiniteMeasure p] [MeasureTheory.IsFiniteMeasure q],
+  ProbabilityTheory.wassersteinOneEDist p q ≠ ⊤ →
+    ProbabilityTheory.wassersteinOneEDist q r ≠ ⊤ →
+      ProbabilityTheory.wassersteinOneDist p r ≤
+        ProbabilityTheory.wassersteinOneDist p q + ProbabilityTheory.wassersteinOneDist q r
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.wassersteinOneDist_triangle
+
+/--
+info: @ProbabilityTheory.gluingMeasure_map_fst : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : MeasurableSpace α]
+  [inst_1 : MeasurableSpace β] [inst_2 : MeasurableSpace γ] {π : MeasureTheory.Measure (α × β)}
+  {ρ : MeasureTheory.Measure (β × γ)} [inst_3 : StandardBorelSpace γ] [inst_4 : Nonempty γ]
+  [MeasureTheory.IsFiniteMeasure π] [inst_6 : MeasureTheory.IsFiniteMeasure ρ],
+  MeasureTheory.Measure.map Prod.fst (ProbabilityTheory.gluingMeasure π ρ) = π
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.gluingMeasure_map_fst
+
+/--
+info: @ProbabilityTheory.gluingMeasure_map_right : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : MeasurableSpace α]
+  [inst_1 : MeasurableSpace β] [inst_2 : MeasurableSpace γ] {p : MeasureTheory.Measure α} {q : MeasureTheory.Measure β}
+  {r : MeasureTheory.Measure γ} {π : MeasureTheory.Measure (α × β)} {ρ : MeasureTheory.Measure (β × γ)}
+  [inst_3 : StandardBorelSpace γ] [inst_4 : Nonempty γ] [MeasureTheory.IsFiniteMeasure π]
+  [inst_6 : MeasureTheory.IsFiniteMeasure ρ],
+  ProbabilityTheory.IsCoupling π p q →
+    ProbabilityTheory.IsCoupling ρ q r →
+      MeasureTheory.Measure.map (fun x ↦ (x.1.2, x.2)) (ProbabilityTheory.gluingMeasure π ρ) = ρ
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.gluingMeasure_map_right
+
+/--
+info: @ProbabilityTheory.IsCoupling.gluingMeasure_endpoints : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3}
+  [inst : MeasurableSpace α] [inst_1 : MeasurableSpace β] [inst_2 : MeasurableSpace γ] {p : MeasureTheory.Measure α}
+  {q : MeasureTheory.Measure β} {r : MeasureTheory.Measure γ} {π : MeasureTheory.Measure (α × β)}
+  {ρ : MeasureTheory.Measure (β × γ)} [inst_3 : StandardBorelSpace γ] [inst_4 : Nonempty γ]
+  [MeasureTheory.IsFiniteMeasure π] [inst_6 : MeasureTheory.IsFiniteMeasure ρ],
+  ProbabilityTheory.IsCoupling π p q →
+    ProbabilityTheory.IsCoupling ρ q r →
+      ProbabilityTheory.IsCoupling
+        (MeasureTheory.Measure.map (fun x ↦ (x.1.1, x.2)) (ProbabilityTheory.gluingMeasure π ρ)) p r
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.IsCoupling.gluingMeasure_endpoints
+
+/--
+info: @ProbabilityTheory.isCoupling_endpoints_of_pair_marginals : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3}
+  [inst : MeasurableSpace α] [inst_1 : MeasurableSpace β] [inst_2 : MeasurableSpace γ] {p : MeasureTheory.Measure α}
+  {q : MeasureTheory.Measure β} {r : MeasureTheory.Measure γ} {π : MeasureTheory.Measure (α × β)}
+  {ρ : MeasureTheory.Measure (β × γ)} {Γ : MeasureTheory.Measure ((α × β) × γ)},
+  MeasureTheory.Measure.map Prod.fst Γ = π →
+    MeasureTheory.Measure.map (fun x ↦ (x.1.2, x.2)) Γ = ρ →
+      ProbabilityTheory.IsCoupling π p q →
+        ProbabilityTheory.IsCoupling ρ q r →
+          ProbabilityTheory.IsCoupling (MeasureTheory.Measure.map (fun x ↦ (x.1.1, x.2)) Γ) p r
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.isCoupling_endpoints_of_pair_marginals
+
+/--
+info: @ProbabilityTheory.IsCoupling.isFiniteMeasure : ∀ {α : Type u_1} {β : Type u_2} [inst : MeasurableSpace α]
+  [inst_1 : MeasurableSpace β] {π : MeasureTheory.Measure (α × β)} {μ : MeasureTheory.Measure α}
+  {ν : MeasureTheory.Measure β},
+  ProbabilityTheory.IsCoupling π μ ν → ∀ [MeasureTheory.IsFiniteMeasure μ], MeasureTheory.IsFiniteMeasure π
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.IsCoupling.isFiniteMeasure

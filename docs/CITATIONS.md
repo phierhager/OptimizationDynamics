@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 680 literature results, 2 original results, 258 folklore facts.
+Summary: 680 literature results, 2 original results, 264 folklore facts.
 
 ## Results from the literature
 
@@ -936,6 +936,8 @@ Summary: 680 literature results, 2 original results, 258 folklore facts.
 | `OptimizationDynamics.isConsistentWithPrior_independentBelief` | **Independent beliefs are consistent with the product prior.** |
 | `OptimizationDynamics.isNashEquilibrium_interimSumGame_iff` | **Ex-ante equilibrium is interim best response on the support.** If the interim losses of player `i` do not depend on its own strategy (only on its action) and the weights are nonnegative, a profile is a Nash equilibrium of the ex-ante game if and only if every type of positive weight plays a best response. |
 | `OptimizationDynamics.isRelativelyStronglyMonotoneAt_gradient_add` | **A mirror gradient plus a skew operator is relatively strongly monotone with modulus one.** For every Bregman regularizer `ψ` and skew `S`, the operator `F = ψ' + S` satisfies `D_ψ(z, x) ≤ (F x - F z) (x - z)` for all `x, z`: the skew part contributes nothing, and the gradient increment is the symmetrized divergence. |
+| `OptimizationDynamics.linear_spectral_bound` | Uniform geometric bounds on actual continuous-linear-map iterates at every positive rate strictly above the original map's spectral radius. |
+| `OptimizationDynamics.linear_spectral_stability` | **Uniform spectral stability of linear dynamics.** Spectral radius below one is equivalent to one geometric estimate holding for every iterate and every initial state of the actual linear iteration on a complex Banach space. |
 | `OptimizationDynamics.mintyIntegralMap_top_not_surjective` | On a finite atomless measure on `ℝ` charging every nonempty open set, point evaluation on bounded continuous representatives extends to a functional on `L∞` that no `L¹` density represents. |
 | `OptimizationDynamics.minty_bregman_descent_of_dual` | The Banach-space argument behind the weighted Minty descent lemma. The derivative is strictly negative at each time whose pairing is strictly negative. |
 | `OptimizationDynamics.minty_cluster_point_solves_vi` | **Weak LaSalle principle for discrete learning.** Under the Lyapunov recursion with summable remainders at a Minty solution `z` such that every zero of the dissipation in `s` solves the variational inequality, every cluster point `x̂ ∈ s` of the iterates at which the dissipation map is continuous solves the variational inequality. No convergence is claimed. |
@@ -947,6 +949,10 @@ Summary: 680 literature results, 2 original results, 258 folklore facts.
 | `OptimizationDynamics.pointwiseIQC_quadratic_lyapunov_certificate_disturbance` | A perturbed trajectory inherits the weighted error budget of its quadratic certificate. `b n` bounds the energy increment due to the disturbance at step `n`. |
 | `OptimizationDynamics.prophetValue_thresholdUpperBound` | **The prophet upper bound.** For integrable random variables `X i` on a probability space and every threshold `τ`, `E[max_i X i] ≤ τ + ∑_i E[(X i - τ)⁺]`. No independence is assumed. |
 | `OptimizationDynamics.scheduledIteration_exists_unique` | Arbitrary total time-dependent updates construct a unique whole discrete trajectory. |
+| `OptimizationDynamics.spectral_power_bound` | **Uniform power bounds above the spectral radius.** Native Gelfand convergence controls the tail, and a finite prefix supplies the multiplicative constant. The operator norm itself need not be smaller than the requested rate. |
+| `OptimizationDynamics.spectral_radius_lt_one_of_power` | A positive power with norm below one forces the spectral radius below one. |
+| `OptimizationDynamics.spectral_radius_power_criterion` | **Power contraction criterion for spectral stability.** A strict contraction of one positive power is equivalent to spectral radius below one, even when the original element has large norm. |
+| `OptimizationDynamics.spectral_radius_stability` | **Spectral-radius stability in a complex Banach algebra.** Spectral radius below one is equivalent to norm convergence of the actual powers to zero. No finite-dimensionality, diagonalization or bound below one on the original norm is assumed. |
 | `OptimizationDynamics.stochasticContraction_mean_square_bound` | **Mean-square convergence of a stochastic contraction** (e.g. stochastic pacing). Let `x t` be square integrable around `x⋆` with the conditional recursion `μ[(x (t+1) - x⋆)² \| ℱ t] ≤ ρ² (x t - x⋆)² + σ²`, `\|ρ\| < 1`, `σ² ≥ 0`. Then `E[(x t - x⋆)²] ≤ (ρ²)ᵗ E[(x 0 - x⋆)²] + σ² / (1 - ρ²)`. |
 | `OptimizationDynamics.strictMinty_cluster_point_eq` | **Cluster points at a strict Minty solution.** Under the Lyapunov recursion with summable remainders at a strict Minty solution `z` (a globally variationally stable state in the sense of [mertikopoulos2018]), every cluster point `x̂ ∈ s` of the iterates at which the dissipation map `x ↦ F x (x - z)` is continuous equals `z`. No convergence is claimed: the iterates need not have a cluster point. |
 | `OptimizationDynamics.stronglyMonotone_surjective` | A positively strongly monotone hemicontinuous field on a reflexive real normed space is onto the continuous dual. The field need not be globally Lipschitz. |

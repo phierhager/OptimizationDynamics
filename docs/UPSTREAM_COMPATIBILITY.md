@@ -1372,3 +1372,32 @@ exists for that field, and force a selected multivalued inward path to remain ze
 The [guide](DIFFERENTIAL_INCLUSIONS.md) records the exact finite-dimensional,
 closed-space-time-graph scope and remaining merely measurable time dependence.
 Dependency and toolchain pins are unchanged.
+
+
+## Spectral-radius stability and native linear iterations
+
+The pinned mathlib and local dynamics modules were searched for a general
+spectral-radius stability bridge. Native
+`Mathlib.Analysis.Normed.Algebra.GelfandFormula` already proves strong Gelfand
+convergence of the norm roots to the complex spectral radius. Native
+`spectrum.spectralRadius_pow_le` and `spectralRadius_le_nnnorm` provide the
+converse power estimates. The new
+[linear stability module](../OptimizationDynamics/Dynamics/LinearStability.lean)
+reuses these declarations directly; no spectral radius, operator norm, function
+iteration, complexification or Gelfand proof is redefined or ported.
+
+Every strict positive upper rate has an eventual geometric power bound. A finite
+prefix constructs a positive constant valid at every index. Together with the
+native geometric limit and spectrum bounds, this proves equivalence of spectral
+radius below one, norm decay of powers, and contraction of a positive power in
+arbitrary complex Banach algebras. Native continuous-linear evaluation and
+`FunLike.coe_pow_eq_iterate` transport this to actual iterations, uniformly over
+all initial states on a complex Banach space.
+
+Regressions distinguish spectral stability from a one-step norm contraction:
+a nilpotent nonnormal map can amplify an input by any prescribed positive amount
+before its actual iterates vanish. A unit-circle scalar tests strictness, and
+complex sequence Hilbert-space halving tests infinite-dimensional applicability.
+The [guide](LINEAR_STABILITY.md) records the operator-norm scope and remaining
+real-complexification and continuous-time criteria. Dependency and toolchain
+pins are unchanged.

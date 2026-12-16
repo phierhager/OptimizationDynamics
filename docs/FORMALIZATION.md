@@ -257,6 +257,10 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 
 ## Stability and convergence of iterates
 
+- [Spectral-radius stability](LINEAR_STABILITY.md) characterizes norm decay of powers
+  and uniform geometric bounds for actual linear iterations on arbitrary complex
+  Banach spaces. Native Gelfand convergence supplies every positive rate strictly
+  above the spectral radius, including operators with large initial transients.
 - Summable additive errors preserve weak convergence for averaged fixed-point iteration.
   The Douglas–Rachford and Davis–Yin auxiliary iterates and both resolvent shadows converge
   weakly under this error model. In Davis–Yin the forward evaluation converges in norm.

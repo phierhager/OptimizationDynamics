@@ -64,11 +64,48 @@ reuses native Lp comparison and Minkowski, the proved finite measure gluing, and
 the existing W1 separation theorem at the pinned mathlib revision in the
 [P2 integration record](P2_FORMALIZATION.md).
 
+## The actual second-moment metric and JKO bridge
+
+[TwoMetric](../OptimizationDynamics/ForMathlib/Probability/Wasserstein/TwoMetric.lean)
+constructs `WassersteinTwoProbability o` from a native probability and its finite
+second moment about `o`. It derives finite first moment by Lp comparison.
+No first-moment proof or metric certificate is supplied as input. On a
+second-countable metric space with Borel measurable structure that is standard
+Borel, the proved transport triangle, separation and finite-cost bound construct
+actual extended and real metric instances. Completeness of the state space is
+not required for this construction.
+
+The extended metric is exactly `wassersteinTwoEDist` on the native measures,
+and its real squared distance is exactly the original
+`(wassersteinTwoCost μ ν).toReal`. Finite second moment is independent of the
+basepoint. An actual rebasing isometry preserves the native probability, and
+actual Dirac probabilities give an isometric embedding of the state space.
+The map to `WassersteinOneProbability o` derives its moment proof and is proved
+1-Lipschitz. Composing with the proved W1 weak projection gives weak continuity
+of the native probability projection without replacing its native topology.
+
+An explicit equivalence covers the entire original `secondMomentProbabilities o`
+set of measures. [The metric JKO bridge](../OptimizationDynamics/Dynamics/OptimalTransport/Metric.lean)
+then proves that the original `IsJKOStep` is exactly the metric proximal objective
+on this domain, with squared W2 distance as penalty. This theorem establishes
+identity of the two optimization problems; general existence is still missing.
+
+[WassersteinTwoMetric](../OptimizationDynamicsTest/WassersteinTwoMetric.lean)
+checks the actual two-atom squared distance `5`, the derived W1 distance `2`,
+rebasing to `100` with second moment `9605` and unchanged distance, and coverage
+of every original-domain measure by the explicit equivalence. It constructs the
+metric over incomplete `ℚ` and proves existence and uniqueness of the original
+zero-energy JKO step by comparison with every feasible measure.
+
+This extension adds six folklore headlines and twelve pinned supporting
+contracts, including the original pointwise squared-distance bound now exposed
+for reuse. The W1 inclusion and weak projection reuse the earlier metric and
+Portmanteau proofs.
+
 ## Remaining scope
 
-The finite-second-moment W2 metric domain, completeness, convergence criteria,
-general Wp geometry and Polish-space optimal-plan existence remain separate
-developments. No complete-space instance or general optimal plan is assumed.
+Completeness, convergence criteria, general Wp geometry and Polish-space
+optimal-plan existence remain separate developments. No complete-space instance or general optimal plan is assumed.
 Geodesics, displacement convexity, barycenters, JKO minimizer existence and PDE
 limits remain in the [P2 dependency plan](P2_FORMALIZATION.md). Entry 23.01 stays
 Partial.

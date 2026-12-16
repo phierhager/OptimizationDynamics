@@ -204,6 +204,7 @@ public import OptimizationDynamics.Dynamics.OnlineLearning.Entropy
 public import OptimizationDynamics.Dynamics.OnlineLearning.FTRL
 public import OptimizationDynamics.Dynamics.OnlineLearning.PastMirrorProx
 public import OptimizationDynamics.Dynamics.OptimalTransport.JKO
+public import OptimizationDynamics.Dynamics.OptimalTransport.Metric
 public import OptimizationDynamics.Dynamics.OptimisticRotation
 public import OptimizationDynamics.Dynamics.PDHG
 public import OptimizationDynamics.Dynamics.PDHGAccelerated
@@ -322,6 +323,7 @@ public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.One
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Real
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Separation
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Two
+public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.TwoMetric
 public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.TwoTriangle
 public import OptimizationDynamics.ForMathlib.Topology.AsymptoticCompactness
 public import OptimizationDynamics.ForMathlib.Topology.ContinuousMap.Ascoli

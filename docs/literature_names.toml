@@ -881,6 +881,13 @@
 "ProbabilityTheory.wassersteinTwoEDist_eq_zero_iff" = "Separation of Borel probabilities by extended Wasserstein-2 distance"
 "ProbabilityTheory.wassersteinTwoCost_dirac_right" = "Exact quadratic transport cost and actual optimizer to a Dirac probability"
 
+"ProbabilityTheory.WassersteinTwoProbability.secondMoment_lt_top_iff" = "Basepoint independence of finite probability second moments"
+"ProbabilityTheory.WassersteinTwoProbability.dist_sq_eq_cost" = "Metric realization of the original finite-second-moment quadratic transport cost"
+"ProbabilityTheory.WassersteinTwoProbability.isometry_dirac" = "Isometric Dirac embedding into the second-moment Wasserstein-2 metric"
+"ProbabilityTheory.WassersteinTwoProbability.lipschitzWith_toWassersteinOneProbability" = "Derived 1-Lipschitz inclusion from second-moment Wasserstein-2 to Wasserstein-1"
+"ProbabilityTheory.WassersteinTwoProbability.continuous_toProbabilityMeasure" = "Weak continuity of the second-moment Wasserstein-2 probability projection"
+"OptimizationDynamics.isJKOStep_iff_isMinOn_wassersteinTwoProbability" = "Exact original JKO objective on the constructed second-moment Wasserstein-2 metric domain"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

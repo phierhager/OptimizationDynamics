@@ -61,7 +61,8 @@ theorem wassersteinTwoCost_comm (μ ν : Measure X) :
   rw [edist_comm p.2]
 
 omit [MeasurableSpace X] in
-private theorem edist_sq_le_two_mul (x o y : X) :
+/-- Squared point distance is bounded by twice the two squared distances to a basepoint. -/
+theorem edist_sq_le_two_mul (x o y : X) :
     edist x y ^ 2 ≤ 2 * edist x o ^ 2 + 2 * edist y o ^ 2 := by
   simp only [edist_nndist, ← ENNReal.coe_pow, ← ENNReal.coe_ofNat, ← ENNReal.coe_mul,
     ← ENNReal.coe_add, ENNReal.coe_le_coe]

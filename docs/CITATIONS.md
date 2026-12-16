@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 654 literature results, 2 original results, 298 folklore facts.
+Summary: 654 literature results, 2 original results, 304 folklore facts.
 
 ## Results from the literature
 
@@ -934,6 +934,7 @@ Summary: 654 literature results, 2 original results, 298 folklore facts.
 | `OptimizationDynamics.implicitPowerDescent_finite_termination` | **Finite termination for implicit constant descent.** A nonnegative sequence tending to zero, whose positive new values require a fixed positive preceding decrease, eventually vanishes. |
 | `OptimizationDynamics.implicitPowerDescent_geometric_bound` | **Geometric implicit power descent.** If powers of the positive new values, with exponent in `(0, 1]`, are bounded by the preceding decrease, a nonnegative sequence tending to zero has an actual geometric tail envelope. |
 | `OptimizationDynamics.isConsistentWithPrior_independentBelief` | **Independent beliefs are consistent with the product prior.** |
+| `OptimizationDynamics.isJKOStep_iff_isMinOn_wassersteinTwoProbability` | The original measure-space JKO step is exactly the metric proximal objective on the constructed W2 space. The equivalence covers the entire original second-moment probability domain; it does not assume or construct a minimizer. |
 | `OptimizationDynamics.isNashEquilibrium_interimSumGame_iff` | **Ex-ante equilibrium is interim best response on the support.** If the interim losses of player `i` do not depend on its own strategy (only on its action) and the weights are nonnegative, a profile is a Nash equilibrium of the ex-ante game if and only if every type of positive weight plays a best response. |
 | `OptimizationDynamics.isRelativelyStronglyMonotoneAt_gradient_add` | **A mirror gradient plus a skew operator is relatively strongly monotone with modulus one.** For every Bregman regularizer `ψ` and skew `S`, the operator `F = ψ' + S` satisfies `D_ψ(z, x) ≤ (F x - F z) (x - z)` for all `x, z`: the skew part contributes nothing, and the gradient increment is the symmetrized divergence. |
 | `OptimizationDynamics.mintyIntegralMap_top_not_surjective` | On a finite atomless measure on `ℝ` charging every nonempty open set, point evaluation on bounded continuous representatives extends to a functional on `L∞` that no `L¹` density represents. |
@@ -963,6 +964,11 @@ Summary: 654 literature results, 2 original results, 298 folklore facts.
 | `ProbabilityTheory.WassersteinOneProbability.dist_eq` | The constructed real metric is exactly the original real W1 cost on its finite domain. |
 | `ProbabilityTheory.WassersteinOneProbability.firstMoment_lt_top_iff` | Finiteness of a probability first moment is independent of its basepoint. |
 | `ProbabilityTheory.WassersteinOneProbability.isometry_dirac` | Actual Dirac probabilities embed the original metric space isometrically into W1. |
+| `ProbabilityTheory.WassersteinTwoProbability.continuous_toProbabilityMeasure` | The native probability projection is weakly continuous through the proved W1 projection. |
+| `ProbabilityTheory.WassersteinTwoProbability.dist_sq_eq_cost` | The constructed squared metric distance is exactly the original real quadratic transport cost on its finite-second-moment domain. |
+| `ProbabilityTheory.WassersteinTwoProbability.isometry_dirac` | Actual Dirac probabilities embed the original metric space isometrically into W2. |
+| `ProbabilityTheory.WassersteinTwoProbability.lipschitzWith_toWassersteinOneProbability` | The actual second-moment to first-moment map is 1-Lipschitz by W1 ≤ W2. |
+| `ProbabilityTheory.WassersteinTwoProbability.secondMoment_lt_top_iff` | Finiteness of a probability second moment is independent of its basepoint. |
 | `ProbabilityTheory.cdfDifference_le_of_wassersteinOneDist` | **The Wasserstein distance controls the Kolmogorov distance under a Lipschitz bound.** Let `μ` and `ν` be probability measures carried by `[a, b]` with `F a = G a` (no differing atoms at `a`) whose distribution functions differ by an `M`-Lipschitz function on `[a, b]` (for instance, both have densities bounded by `M` on `[a, b]`). Then `\|F v - G v\| ≤ 2 √(M W₁(μ, ν))` on `[a, b]`. |
 | `ProbabilityTheory.exists_gluingMeasure` | Finite couplings with a common marginal have a joint law retaining both adjacent pair marginals when the final space is standard Borel. Only this final space needs the Borel hypothesis. Zero measures and empty spaces are included; no joint law or conditional kernel is supplied. |
 | `ProbabilityTheory.wassersteinOneDist_triangle` | The existing real Wasserstein-1 cost satisfies the triangle inequality when both extended leg costs are finite. These hypotheses exclude its documented infinite-cost `toReal` junk values. |

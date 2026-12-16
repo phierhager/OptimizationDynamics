@@ -410,6 +410,29 @@ sampling formulas. These foundations are reused by actual restarted trajectories
 and schedule rates. Apache-2.0 source attribution is retained,
 and toolchain and dependency pins remain unchanged.
 
+## Constructed universal coordinate restart schedule
+
+The selected universal-schedule argument from the same fully inspected restart source
+is now applied to a constructed ruler schedule. The source takes bucket counts as
+hypotheses about an unspecified schedule. The local
+`coordinateRestartPeriod K₀ r = 2^(padicValNat 2 (r+1)) K₀` instead derives them from
+mathlib's existing natural valuation and `Nat.card_multiples`. Exact valuation buckets
+are differences of nested divisibility filters. No new bit-counting, valuation, path,
+or cumulative-work object is introduced.
+
+The raw sum of actual epoch lengths equals `(p+2) 2^p K₀/2` after `2^p` epochs.
+The shared actual restart product theorem gives expected halving per counted long
+epoch, and the constructed schedule supplies at least `2^(p-i)` such epochs after
+the sufficient phase. A positive base period always admits a constructed sufficient
+phase, while the actual schedule itself uses no PL modulus or successful period.
+All assumptions on derivatives, convexity, block regularity, PL and completeness are
+unchanged from the actual restart theorem.
+
+The tests check concrete periods and work, failure of the count without its phase
+constraint, exact three-draw/two-epoch expectation, and the eventual-rate construction.
+Apache-2.0 attribution and the exact source revision remain in the modules; dependency
+and toolchain pins are unchanged.
+
 ## Constructed PL minima and sharp distance growth
 
 The [gradient-dominance source](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Optimization/CoordinateDescent/GradientDominance.lean)

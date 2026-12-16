@@ -500,3 +500,119 @@ info: @OptimizationDynamics.restartedAcceleratedBlockGradient_expected_objective
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.restartedAcceleratedBlockGradient_expected_objective_halving
+
+/--
+info: @OptimizationDynamics.coordinateRestartPeriod_count : ∀ {K₀ : ℕ},
+  0 < K₀ →
+    ∀ {j p : ℕ},
+      j < p →
+        {r ∈ Finset.range (2 ^ p - 1) | OptimizationDynamics.coordinateRestartPeriod K₀ r = 2 ^ j * K₀}.card =
+          2 ^ (p - 1 - j)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.coordinateRestartPeriod_count
+
+/--
+info: OptimizationDynamics.coordinateRestartPeriod_long_count : ∀ (K₀ : ℕ) {i p : ℕ},
+  i ≤ p → 2 ^ (p - i) ≤ {r ∈ Finset.range (2 ^ p) | 2 ^ i * K₀ ≤ OptimizationDynamics.coordinateRestartPeriod K₀ r}.card
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.coordinateRestartPeriod_long_count
+
+/--
+info: @OptimizationDynamics.coordinateRestartPeriod_work : ∀ {K₀ : ℕ},
+  0 < K₀ →
+    ∀ (p : ℕ), ∑ r ∈ Finset.range (2 ^ p), OptimizationDynamics.coordinateRestartPeriod K₀ r = (p + 2) * 2 ^ p * K₀ / 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.coordinateRestartPeriod_work
+
+/--
+info: @OptimizationDynamics.restartedAcceleratedBlockGradient_expected_objective_le_of_long_epochs : ∀ {ι : Type u_1}
+  [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Nonempty ι] {E : ι → Type u_2}
+  [inst_3 : (i : ι) → NormedAddCommGroup (E i)] [inst_4 : (i : ι) → InnerProductSpace ℝ (E i)]
+  [∀ (i : ι), CompleteSpace (E i)] [inst_6 : MeasurableSpace ι] [MeasurableSingletonClass ι] {f : PiLp 2 E → ℝ}
+  {g : PiLp 2 E → PiLp 2 E} {L : ι → ℝ} {B μ fmin : ℝ},
+  (∀ (x : PiLp 2 E), HasFDerivAt f ((innerSL ℝ) (g x)) x) →
+    (∀ (i : ι), 0 < L i) →
+      (∀ (i : ι) (x : PiLp 2 E) (h : E i), ‖(g (x + PiLp.single 2 i h)).ofLp i - (g x).ofLp i‖ ≤ L i * ‖h‖) →
+        ConvexOn ℝ Set.univ f →
+          0 < B →
+            (∀ (i : ι), L i ≤ B) →
+              0 < μ →
+                OptimizationDynamics.IsPolyakLojasiewicz μ f g fmin →
+                  (∀ (x : PiLp 2 E), fmin ≤ f x) →
+                    ∀ (K : ℕ → ℕ) (x₀ : PiLp 2 E) (R : ℕ),
+                      have M := ↑(Fintype.card ι);
+                      have t := ⌈√(8 * M ^ 2 * (1 - M⁻¹ + B / μ))⌉₊ + 1;
+                      have ν := MeasureTheory.Measure.infinitePi fun x ↦ (PMF.uniformOfFintype ι).toMeasure;
+                      ∫ (ω : ℕ → ι),
+                          f (OptimizationDynamics.restartedAcceleratedBlockGradient f L g K x₀ ω R) - fmin ∂ν ≤
+                        (1 / 2) ^ {r ∈ Finset.range R | t ≤ K r}.card * (f x₀ - fmin)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.restartedAcceleratedBlockGradient_expected_objective_le_of_long_epochs
+
+/--
+info: @OptimizationDynamics.restartedAcceleratedBlockGradient_expected_objective_le_of_universal_schedule : ∀ {ι : Type u_1}
+  [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Nonempty ι] {E : ι → Type u_2}
+  [inst_3 : (i : ι) → NormedAddCommGroup (E i)] [inst_4 : (i : ι) → InnerProductSpace ℝ (E i)]
+  [∀ (i : ι), CompleteSpace (E i)] [inst_6 : MeasurableSpace ι] [MeasurableSingletonClass ι] {f : PiLp 2 E → ℝ}
+  {g : PiLp 2 E → PiLp 2 E} {L : ι → ℝ} {B μ fmin : ℝ},
+  (∀ (x : PiLp 2 E), HasFDerivAt f ((innerSL ℝ) (g x)) x) →
+    (∀ (i : ι), 0 < L i) →
+      (∀ (i : ι) (x : PiLp 2 E) (h : E i), ‖(g (x + PiLp.single 2 i h)).ofLp i - (g x).ofLp i‖ ≤ L i * ‖h‖) →
+        ConvexOn ℝ Set.univ f →
+          0 < B →
+            (∀ (i : ι), L i ≤ B) →
+              0 < μ →
+                OptimizationDynamics.IsPolyakLojasiewicz μ f g fmin →
+                  (∀ (x : PiLp 2 E), fmin ≤ f x) →
+                    ∀ {K₀ i p : ℕ},
+                      0 < K₀ →
+                        i ≤ p →
+                          ⌈√(8 * ↑(Fintype.card ι) ^ 2 * (1 - (↑(Fintype.card ι))⁻¹ + B / μ))⌉₊ + 1 ≤ 2 ^ i * K₀ →
+                            ∀ (x₀ : PiLp 2 E),
+                              have ν := MeasureTheory.Measure.infinitePi fun x ↦ (PMF.uniformOfFintype ι).toMeasure;
+                              ∑ r ∈ Finset.range (2 ^ p), OptimizationDynamics.coordinateRestartPeriod K₀ r =
+                                  (p + 2) * 2 ^ p * K₀ / 2 ∧
+                                ∫ (ω : ℕ → ι),
+                                    f
+                                        (OptimizationDynamics.restartedAcceleratedBlockGradient f L g
+                                          (OptimizationDynamics.coordinateRestartPeriod K₀) x₀ ω (2 ^ p)) -
+                                      fmin ∂ν ≤
+                                  (1 / 2) ^ 2 ^ (p - i) * (f x₀ - fmin)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.restartedAcceleratedBlockGradient_expected_objective_le_of_universal_schedule
+
+/--
+info: @OptimizationDynamics.restartedAcceleratedBlockGradient_universal_rate_exists : ∀ {ι : Type u_1} [inst : Fintype ι]
+  [inst_1 : DecidableEq ι] [inst_2 : Nonempty ι] {E : ι → Type u_2} [inst_3 : (i : ι) → NormedAddCommGroup (E i)]
+  [inst_4 : (i : ι) → InnerProductSpace ℝ (E i)] [∀ (i : ι), CompleteSpace (E i)] [inst_6 : MeasurableSpace ι]
+  [MeasurableSingletonClass ι] {f : PiLp 2 E → ℝ} {g : PiLp 2 E → PiLp 2 E} {L : ι → ℝ} {B μ fmin : ℝ},
+  (∀ (x : PiLp 2 E), HasFDerivAt f ((innerSL ℝ) (g x)) x) →
+    (∀ (i : ι), 0 < L i) →
+      (∀ (i : ι) (x : PiLp 2 E) (h : E i), ‖(g (x + PiLp.single 2 i h)).ofLp i - (g x).ofLp i‖ ≤ L i * ‖h‖) →
+        ConvexOn ℝ Set.univ f →
+          0 < B →
+            (∀ (i : ι), L i ≤ B) →
+              0 < μ →
+                OptimizationDynamics.IsPolyakLojasiewicz μ f g fmin →
+                  (∀ (x : PiLp 2 E), fmin ≤ f x) →
+                    ∀ {K₀ : ℕ},
+                      0 < K₀ →
+                        ∀ (x₀ : PiLp 2 E),
+                          have ν := MeasureTheory.Measure.infinitePi fun x ↦ (PMF.uniformOfFintype ι).toMeasure;
+                          ∃ i,
+                            ∀ (p : ℕ),
+                              i ≤ p →
+                                ∫ (ω : ℕ → ι),
+                                    f
+                                        (OptimizationDynamics.restartedAcceleratedBlockGradient f L g
+                                          (OptimizationDynamics.coordinateRestartPeriod K₀) x₀ ω (2 ^ p)) -
+                                      fmin ∂ν ≤
+                                  (1 / 2) ^ 2 ^ (p - i) * (f x₀ - fmin)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.restartedAcceleratedBlockGradient_universal_rate_exists

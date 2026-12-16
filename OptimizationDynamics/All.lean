@@ -21,6 +21,7 @@ public import OptimizationDynamics.Convergence.BlockCoordinate.CyclicKL
 public import OptimizationDynamics.Convergence.BlockCoordinate.Gradient
 public import OptimizationDynamics.Convergence.BlockCoordinate.Randomized
 public import OptimizationDynamics.Convergence.BlockCoordinate.Restarted
+public import OptimizationDynamics.Convergence.BlockCoordinate.UniversalRestart
 public import OptimizationDynamics.Convergence.Consensus.Geometric
 public import OptimizationDynamics.Convergence.DecisionProcess.PolicyIteration
 public import OptimizationDynamics.Convergence.DecisionProcess.QIteration
@@ -126,6 +127,7 @@ public import OptimizationDynamics.Dynamics.BilinearRotation
 public import OptimizationDynamics.Dynamics.BlockCoordinate
 public import OptimizationDynamics.Dynamics.BlockGradient
 public import OptimizationDynamics.Dynamics.Consensus
+public import OptimizationDynamics.Dynamics.CoordinateRestartSchedule
 public import OptimizationDynamics.Dynamics.CyclicBlockCoordinate
 public import OptimizationDynamics.Dynamics.Exp3
 public import OptimizationDynamics.Dynamics.FISTA

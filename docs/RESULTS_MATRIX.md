@@ -7,7 +7,7 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 210 classified results.
+Summary: 213 classified results.
 
 ## Overview
 
@@ -292,6 +292,9 @@ Summary: 210 classified results.
 - **blockCoordinate**, inExpectation, Constructed fixed period and expected objective factor 1/2 per actual restart: `OptimizationDynamics.restartedAcceleratedBlockGradient_expected_objective_halving` ([paperlib2026y])
 - **blockCoordinate**, inExpectation, Product of derived epoch factors for actual accelerated coordinate restarts: `OptimizationDynamics.restartedAcceleratedBlockGradient_expected_objective_le` ([paperlib2026y])
 - **blockCoordinate**, inExpectation, Actual fixed-period accelerated coordinate restarts with geometric expected PL gaps: `OptimizationDynamics.restartedAcceleratedBlockGradient_expected_objective_le_of_fixed_period` ([paperlib2026y])
+- **blockCoordinate**, inExpectation, Expected factor 1/2 per counted epoch above a constructed length threshold: `OptimizationDynamics.restartedAcceleratedBlockGradient_expected_objective_le_of_long_epochs` ([paperlib2026y])
+- **blockCoordinate**, inExpectation, Universal actual restart decay after 2^p epochs with exact coordinate work: `OptimizationDynamics.restartedAcceleratedBlockGradient_expected_objective_le_of_universal_schedule` ([paperlib2026y])
+- **blockCoordinate**, inExpectation, Constructed eventual phase for PL-independent universal coordinate restart periods: `OptimizationDynamics.restartedAcceleratedBlockGradient_universal_rate_exists` ([paperlib2026y])
 - **gradientFlow**, lastIterate, Objective factor exp(−2 μ t): `OptimizationDynamics.IsGradientFlow.objective_gap_exponential_decay_of_pl` ([karimi2016], Section 2, the PL inequality)
 - **gradientDescent**, lastIterate, Geometric objective gap, factor 1 − η μ: `OptimizationDynamics.gradientDescent_linear_convergence_of_pl` ([karimi2016], Theorem 1, gradient descent under PL)
 - **gradientDescent**, lastIterate, Constructed minimizing limit and finite length in real Hilbert spaces: `OptimizationDynamics.gradientDescent_tendsto_minimum_of_pl` ([paperlib2026x])

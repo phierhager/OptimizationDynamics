@@ -177,6 +177,44 @@ Actual derivative and block regularity also give the all-horizon geometric bound
 period `5` on the two-coordinate quadratic. A mixed schedule of lengths `(0,5,1,5)`
 has the derived expected bound `9/64`, exercising both empty and too-short epoch factors.
 
-Adaptive sampling and adaptive restart rules, composite coordinate proximal updates,
+## Universal periods without a PL input
+
+```lean
+import OptimizationDynamics.Convergence.BlockCoordinate.UniversalRestart
+```
+
+The [constructed schedule](../OptimizationDynamics/Dynamics/CoordinateRestartSchedule.lean)
+`coordinateRestartPeriod K₀ r = 2^(padicValNat 2 (r+1)) K₀` has initial lengths
+`K₀, 2K₀, K₀, 4K₀, K₀, 2K₀, K₀, 8K₀, …`. Its algorithmic inputs contain no PL
+modulus, curvature estimate, successful epoch length, or supplied multiplicity facts.
+Existing natural-valuation and multiples-counting lemmas prove the bucket counts
+and the exact cumulative work after `2^p` epochs:
+
+```text
+T = (p+2) 2^p K₀ / 2.
+```
+
+The [rate module](../OptimizationDynamics/Convergence/BlockCoordinate/UniversalRestart.lean)
+first proves expected halving for each epoch above the constructed threshold, on
+any deterministic schedule. If `i ≤ p` and `2^i K₀` reaches that threshold, the actual
+universal trajectory therefore has expected gap at most
+
+```text
+(1/2)^(2^(p-i)) (f(x₀)-fmin).
+```
+
+The count of long epochs is proved for the actual schedule. The theorem also returns
+its exact work formula. For every positive `K₀`, a further theorem constructs a sufficient
+phase `i` and proves the bound for all `p ≥ i`; no phase or successful period is supplied.
+These are expected objective bounds at completed power-of-two epoch prefixes, with
+the same complete real inner-product blocks and actual convex PL assumptions as above.
+
+[Regressions](../OptimizationDynamicsTest/UniversalRestart.lean) check the first eight
+periods, total work `20` for `K₀=1` and eight epochs, and the phase constraint in the
+long-epoch count. Two actual epochs have lengths one and two, use three independent
+draws, and have exact expected objective `1/8` on the two-coordinate quadratic.
+The eventual-rate factory is exercised without a phase or tuned period as input.
+
+Adaptive sampling and history-dependent restart rules, composite coordinate proximal updates,
 and sharper weighted-radius constants remain outstanding in the research ledger.
 See the [source and compatibility audit](UPSTREAM_COMPATIBILITY.md).

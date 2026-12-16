@@ -82,6 +82,10 @@ def candidate(tmp_path: Path) -> Candidate:
         data = load(ROOT, name)
         if name == "catalogue":
             data["results"] = []
+        elif name == "reviews":
+            data["reviews"] = []
+        elif name == "publications":
+            data["publications"] = []
         write_json(root / "registry" / f"{name}.json", data)
     (root / "docs/references.bib").write_text(
         "@misc{fixture2000, title={Fixture source}, author={Fixture}, year={2000}}\n"
@@ -886,7 +890,7 @@ class FakeZenodo(zenodo_api.ZenodoClient):
             return {
                 "doi": f"10.5281/zenodo.{self.draft['id']}",
                 "conceptdoi": "10.5281/zenodo.100",
-                "links": {"html": "https://zenodo.org/records/123"},
+                "links": {"self_html": f"https://zenodo.org/records/{self.draft['id']}"},
                 "metadata": copy.deepcopy(self.draft["metadata"]),
             }
         return copy.deepcopy(self.draft)
@@ -1121,6 +1125,11 @@ def test_citation_and_archiving_need_no_novelty_certification(
     assert "no human novelty review" in page
     assert "Confidence: <strong>low</strong>" in page
     assert "no novelty certification" in page
+    indexed = json.loads((output / "search.json").read_text())[0]
+    assert indexed["doi"] == publication["doi"]
+    assert publication["doi"] in indexed["text"]
+    exported = json.loads((output / record["id"] / "v1.json").read_text())
+    assert exported["publication"] == publication
 
 
 def test_citable_revision_is_frozen_without_a_novelty_review(candidate: Candidate) -> None:

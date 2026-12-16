@@ -1,4 +1,18 @@
 {
   "schema_version": 1,
-  "reviews": []
+  "reviews": [
+    {
+      "result_id": "ODR-f362affc292a5ec584b0ee8a32df3753",
+      "version": 3,
+      "scope": "doi_publication",
+      "authority": "publication_approval",
+      "decision": "approved",
+      "reviewer": "phierhager",
+      "date": "2026-12-16",
+      "subject_sha256": "d98482d3e4da6f8cfa9ad7ae47632a3719d3baff6cac070868eab292e53feb13",
+      "reviewed_commit": "faf8a50ce97c0bf9b1b86bfca625170fe9daf367",
+      "evidence": "https://github.com/phierhager/OptimizationDynamics/pull/5#issuecomment-7771398103",
+      "attestation": "Philip Hierhager explicitly approved archival publication and attribution of ODR-f362affc292a5ec584b0ee8a32df3753 revision 3, reserved DOI 10.5281/zenodo.25291525, archive SHA-256 8aaae5a8512ba5750660bfb582846fa4bddee4c08d42807dc23023d0da435df7, with Philip Hierhager as sole mathematical author and formalizer (ORCID 0009-0009-9503-509X), under Apache-2.0. Novelty confidence remains low and automated. This is consent to archival publication and attribution, not certification of mathematical novelty or independent review."
+    }
+  ]
 }

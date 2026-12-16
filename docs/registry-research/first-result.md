@@ -1,6 +1,6 @@
 # First theorem archive: publication and attribution review
 
-**Status: machine-verified; private DOI reserved; archival publication awaits approval.**
+**Status: published; public archive bytes verified against the approved SHA-256.**
 
 Permanent ID: `ODR-f362affc292a5ec584b0ee8a32df3753`, revision 3.
 Metadata subject SHA-256: `bf04ff496c7541de78e492a94a4a5a396e475cde4d658ee180866eb3d1f24366`.
@@ -64,15 +64,16 @@ instructions for reproducing the type, semantic fingerprints and axiom audit.
 ## One publication approval
 
 Machine verification, citation eligibility and novelty assessment are separate. No personal
-novelty attestation is requested. A private Zenodo draft will supply the actual reserved DOI,
-metadata and exact archive SHA-256. The only required human decision is then approval of that
+novelty attestation is requested. The private Zenodo draft supplied the actual DOI, metadata and archive SHA-256.
+The required human decision covered the
 **archival publication and attribution**, with the uncertainty above preserved. A DOI identifies
 the archived result; it does not certify originality, independent review or journal publication.
 
-## Prepared private archive
+## Published archive and approval
 
-- Private Zenodo draft: [25291525](https://zenodo.org/deposit/25291525).
-- Reserved version DOI: `10.5281/zenodo.25291525` (**not published**).
+- Public Zenodo record: [25291525](https://zenodo.org/records/25291525).
+- Published version DOI: [10.5281/zenodo.25291525](https://doi.org/10.5281/zenodo.25291525).
+- Concept DOI: [10.5281/zenodo.25291524](https://doi.org/10.5281/zenodo.25291524).
 - Result revision: **3**; sole author/formalizer: **Philip Hierhager**.
 - Archive: `ODR-f362affc292a5ec584b0ee8a32df3753-v3.zip`, 14,963,673 bytes.
 - Archive SHA-256: `8aaae5a8512ba5750660bfb582846fa4bddee4c08d42807dc23023d0da435df7`.
@@ -83,3 +84,10 @@ The actual private archive was downloaded and matched this SHA-256. The standalo
 reproduced its theorem type, definition fingerprints, pinned dependencies and transitive axioms.
 Publication approval covers this exact archive and attribution, with automated **low** novelty
 confidence and no assertion of certified originality or independent review.
+
+Philip Hierhager explicitly approved this exact archive and attribution. The transparent consent
+transcription is [recorded on PR #5](https://github.com/phierhager/OptimizationDynamics/pull/5#issuecomment-7771398103).
+Zenodo confirmed publication on 16 December 2026. A separate public download reproduced SHA-256
+`8aaae5a8512ba5750660bfb582846fa4bddee4c08d42807dc23023d0da435df7`.
+The archived theorem remains **unassessed as an originality classification**, with **low automated
+novelty confidence**. Publication and attribution approval did not certify mathematical novelty.

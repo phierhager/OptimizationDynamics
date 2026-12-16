@@ -462,6 +462,7 @@ def render_catalogue(
                     },
                     "novelty_review": assurance(record, rev, reviews, policy),
                     "novelty_confidence": rev["novelty"].get("confidence", "unassessed"),
+                    "publication": publication_for(publications, record, rev),
                 },
             )
             if not readiness(rev, bibliography):
@@ -480,6 +481,7 @@ def render_catalogue(
                 all_csl.append(metadata)
                 all_bib.append(citation)
         rev = record["revisions"][-1]
+        publication = publication_for(publications, record, rev)
         shutil.copyfile(directory / f"v{rev['version']}.html", directory / "index.html")
         status = assurance(record, rev, reviews, policy)
         if record["lifecycle"] == "withdrawn":
@@ -494,6 +496,8 @@ def render_catalogue(
                 rev["classification"],
                 status,
                 rev["novelty"].get("confidence", "unassessed"),
+                publication["doi"] if publication else "",
+                (publication["concept_doi"] or "") if publication else "",
                 " ".join(a["given_names"] + " " + a["family_names"] for a in rev["authors"]),
             ]
         )
@@ -506,7 +510,14 @@ def render_catalogue(
             f"<p>Novelty confidence: {escape(rev['novelty'].get('confidence', 'unassessed'))}; "
             "citation metadata: "
             f"{'ready' if not readiness(rev, bibliography) else 'incomplete'}.</p>"
-            f'<p>{escape(rev["statement"])}</p><p class="search-text">{escape(searchable)}</p></li>'
+            + (
+                f'<p>Archive DOI: <a href="https://doi.org/{escape(publication["doi"])}">'
+                f"{escape(publication['doi'])}</a></p>"
+                if publication
+                else ""
+            )
+            + f"<p>{escape(rev['statement'])}</p>"
+            + f'<p class="search-text">{escape(searchable)}</p></li>'
         )
         search.append(
             {
@@ -517,6 +528,7 @@ def render_catalogue(
                 "status": status,
                 "citation_eligible": not readiness(rev, bibliography),
                 "novelty_confidence": rev["novelty"].get("confidence", "unassessed"),
+                "doi": publication["doi"] if publication else None,
                 "url": record["id"] + "/index.html",
             }
         )
@@ -743,6 +755,7 @@ def prepare_release(
             record["id"] in ids
             if ids is not None
             else not readiness(record["revisions"][-1], bibliography)
+            and publication_for(publications, record, record["revisions"][-1]) is None
         )
     ]
     if ids is not None and ids != {record["id"] for record in selected}:

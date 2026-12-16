@@ -12,7 +12,7 @@ paper, preprint or personal certification of mathematical novelty. Three questio
 Software citation in `CITATION.cff` remains separate. The integrated registry preserves the original
 349 identities and incorporates subsequent formalization results. Only actual public theorem
 declarations are counted: definitions/interfaces in the provenance index are not verified theorems.
-The [first archive proposal](registry-research/first-result.md) names Philip Hierhager as sole author
+The [first archive record](registry-research/first-result.md) names Philip Hierhager as sole author
 and explicitly discloses the uncertainty of its possible coefficient-level generalization.
 
 ## Permanent identity and immutable meaning

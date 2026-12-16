@@ -359,12 +359,15 @@ def publish_intent(root: Path, intent_hash: str, client: ZenodoClient) -> Json:
     public = client.request(f"records/{record_id}")
     if public.get("doi") != intent["reserved_doi"]:
         raise ValueError("Zenodo did not publish the actually reserved version DOI")
+    record_url = public["links"].get("self_html", public["links"].get("html"))
+    if not isinstance(record_url, str):
+        raise ValueError("Zenodo did not provide its public record landing page")
     publication = {
         "result_id": record["id"],
         "version": rev["version"],
         "doi": public["doi"],
         "concept_doi": public.get("conceptdoi"),
-        "record_url": public["links"]["html"],
+        "record_url": record_url,
         "published_date": public["metadata"]["publication_date"],
         "archive_sha256": intent["archive_sha256"],
         "metadata_sha256": subject(record, rev),

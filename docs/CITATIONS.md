@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 680 literature results, 2 original results, 327 folklore facts.
+Summary: 680 literature results, 2 original results, 329 folklore facts.
 
 ## Results from the literature
 
@@ -963,6 +963,8 @@ Summary: 680 literature results, 2 original results, 327 folklore facts.
 | `OptimizationDynamics.dissipation_tendsto_zero` | **Vanishing dissipation.** If `z` is a Minty solution of `F` on `s`, the iterates stay in `s` and the energy `V ≥ 0` satisfies `V (n + 1) ≤ V n - w n F (x n) (x n - z) + r n` with `w n ≥ w₀ > 0` and summable remainders `r ≥ 0`, then `F (x n) (x n - z) → 0`. |
 | `OptimizationDynamics.existsUnique_extended_jko_potential` | Every original P2 input has an actual unique measure-space extended potential JKO minimizer for any continuous nonnegative convex real potential. Growth bounds, input-energy finiteness and W2 completeness are not hypotheses. |
 | `OptimizationDynamics.existsUnique_jko_potential` | Every original second-moment probability has a unique positive-time JKO minimizer for an original continuous nonnegative convex potential with a quadratic upper bound. The witness is constructed; W2 completeness is not an input. |
+| `OptimizationDynamics.exists_finite_isExtendedJKOStep_of_compact` | One finite-energy competitor gives an actual finite-energy JKO minimizer and finite attained objective on compact states. The input may have infinite energy and the original functional need not be convex. |
+| `OptimizationDynamics.exists_isExtendedJKOStep_of_compact` | Every weakly lower-semicontinuous nonnegative extended energy on a compact metric state space has an actual positive-time JKO minimizer on the entire original second-moment measure domain, including infinite-energy competitors. |
 | `OptimizationDynamics.exists_isMetricProjection` | **Projection theorem.** Every nonempty complete convex subset of a real inner product space admits a metric projection. |
 | `OptimizationDynamics.exists_lipschitz_inverse_of_isStronglyMonotoneOn` | A positively strongly monotone hemicontinuous field has an actual two-sided inverse with Lipschitz constant the reciprocal of its monotonicity modulus. The ambient space may be any reflexive real normed space, and the original field needs no global Lipschitz bound. |
 | `OptimizationDynamics.extragradient_rotation_borderline_cycle` | **Energy conservation at the borderline step.** At `η = 1`, the update on `⟪x, y⟫` is the quarter turn `(x, y) ↦ (-y, x)`, by `rotationExtragradient_eq`. The initial squared distance to the saddle is preserved along the orbit. |

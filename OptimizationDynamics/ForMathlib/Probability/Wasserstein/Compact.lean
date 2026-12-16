@@ -182,3 +182,22 @@ theorem exists_optimal_wassersteinTwoCoupling (μ ν : Measure X)
   exact ⟨π, hπ, le_antisymm (le_iInf₂ hmin) (wassersteinTwoCost_le_lintegral hπ)⟩
 
 end ProbabilityTheory
+
+namespace ProbabilityTheory
+
+variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [CompactSpace X]
+
+/-- Every probability on a compact metric state space has a finite second moment.
+This uses a bound on the actual point distance, without any measurability hypothesis. -/
+theorem secondMoment_lt_top_of_compact (o : X) (μ : Measure X) [IsProbabilityMeasure μ] :
+    (∫⁻ x, edist x o ^ 2 ∂μ) < ∞ := by
+  obtain ⟨z, _, hz⟩ := isCompact_univ.exists_isMaxOn ⟨o, mem_univ o⟩
+    (by fun_prop : ContinuousOn (fun x : X ↦ dist x o ^ 2) univ)
+  have hp (x : X) : edist x o ^ 2 ≤ edist z o ^ 2 := by
+    have hr := ENNReal.ofReal_le_ofReal (hz (mem_univ x))
+    simpa only [ENNReal.ofReal_pow dist_nonneg, ← edist_dist] using hr
+  apply (lintegral_mono hp).trans_lt
+  simpa only [lintegral_const, measure_univ, mul_one] using
+    ENNReal.pow_lt_top (n := 2) (edist_lt_top z o)
+
+end ProbabilityTheory

@@ -2,6 +2,8 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.exists_isExtendedJKOStep_of_compact" = "Actual extended JKO minimizers for arbitrary weakly lower semicontinuous nonnegative energies on compact metric states"
+"OptimizationDynamics.exists_finite_isExtendedJKOStep_of_compact" = "Finite attained compact-state JKO objectives from one finite-energy competitor without convexity or finite input energy"
 "OptimizationDynamics.isExtendedJKOStep_potentialJKOStep" = "Constructed actual extended-energy potential JKO minimizers without growth bounds or finite input energy"
 "OptimizationDynamics.existsUnique_extended_jko_potential" = "Unique original measure-space extended potential JKO minimizers from continuous nonnegative convex point data"
 "OptimizationDynamics.isJKOStep_potentialJKOStep" = "Constructed original-potential JKO minimizers from actual measurable Hilbert prox push-forwards"

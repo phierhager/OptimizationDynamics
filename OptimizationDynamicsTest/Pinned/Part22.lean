@@ -502,3 +502,20 @@ info: @OptimizationDynamics.exists_hilbert_projected_dynamical_solution : ∀ {H
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.exists_hilbert_projected_dynamical_solution
+
+/--
+info: @ProbabilityTheory.secondMoment_lt_top_of_compact : ∀ {X : Type u_1} [inst : PseudoMetricSpace X]
+  [inst_1 : MeasurableSpace X] [CompactSpace X] (o : X) (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ], ∫⁻ (x : X), edist x o ^ 2 ∂μ < ⊤
+-/
+#guard_msgs (whitespace := lax) in
+#check @ProbabilityTheory.secondMoment_lt_top_of_compact
+
+/--
+info: @OptimizationDynamics.jkoCouplingObjective : {X : Type u_1} →
+  [MetricSpace X] →
+    [inst : MeasurableSpace X] →
+      ℝ → (MeasureTheory.Measure X → ENNReal) → MeasureTheory.ProbabilityMeasure (X × X) → ENNReal
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.jkoCouplingObjective

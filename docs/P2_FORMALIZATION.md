@@ -313,6 +313,30 @@ extended problem. Original statement pins are retained. Entries 23.12 and 23.13
 remain Partial: hard point-potential domains, signed energies, entropy,
 interactions, nonconvex minimizers and W2 continuum/PDE limits remain.
 
+## Milestone 14: compact-state JKO for general extended energies
+
+[The compact JKO guide](COMPACT_JKO.md) records two folklore headlines and three
+supporting pinned contracts. The original energy is any nonnegative extended
+functional weakly lower semicontinuous on native probabilities over a compact
+second-countable metric state space. Joint probabilities with the original input
+as second marginal form a compact nonempty set; their first marginal varies in
+the actual minimization. The existing integral lower-semicontinuity theorem and
+native compact minimization construct an actual plan. Actual quadratic optimal
+competitor plans transfer its minimality to the entire original second-moment
+measure domain. Compact point-distance bounds derive all needed moments. One
+finite-energy competitor gives finite output energy and objective even from an
+infinite-energy input. Convexity, a supplied optimizer and W2 completeness are
+not hypotheses.
+
+An independent hard-constraint functional on the native compact unit interval
+is infinite except at two endpoint Dirac laws. Its weak lower semicontinuity is
+proved. The half-endpoint input has infinite energy, and generic existence gives
+a finite update. Exact original transport calculations separately prove both
+endpoints minimize with objective 1/4 and classify every minimizer, checking the
+absence of an unsupported uniqueness conclusion. Entry 23.13 remains Partial:
+general noncompact coercivity, signed energies, actual entropy/interaction
+semicontinuity and continuum/PDE limits remain.
+
 ## Incorporated upstream foundation
 
 This branch incorporates upstream `5a39225424281a8e1bbfc128fa26a03b661b1469`,
@@ -444,14 +468,15 @@ closure retain the earlier continuous integral-solution scope.
 - `IsJKOStep` is the original minimizer predicate with dissipation and total-cost
   bounds. Milestone 12 constructs unique actual steps for continuous nonnegative
   convex potentials with a quadratic upper bound. General entropy/interaction,
-  extended-energy and nonconvex JKO minimizers beyond the actual convex
-  potential class of milestone 13 remain.
+  signed and noncompact JKO minimizers beyond the actual convex potential
+  class of milestone 13 and compact-state weakly lower-semicontinuous class of
+  milestone 14 remain.
 - The metric minimizing-movement development constructs proximal steps and EVI
   limits on complete compatible anchored geometries, for finite energies with
   closed epigraphs, lower bounds, nonnegative curvature and finite initial slope.
   The compatible Hilbert Wasserstein geometry and original-step discrete EVI are
-  constructed in milestone 11. W2 completeness, general Wasserstein minimizer
-  existence beyond milestone 12, continuum limits and diffusion identification remain.
+  constructed in milestone 11. W2 completeness, noncompact general Wasserstein
+  minimizers, continuum limits and diffusion identification remain.
 - Synchronous Langevin contraction is a pathwise same-noise estimate. It does not
   prove existence of a diffusion, a Gibbs invariant law, or sampling error to that law.
 
@@ -462,7 +487,7 @@ closure retain the earlier continuous integral-solution scope.
 | General potential MFG and control | 20.03, 20.09, 20.12–20.14 | The finite occupancy case is proved in milestone 2. Extend to population-dependent transitions, time-dependent states and general measures after constructing the corresponding dynamics and compactness/regularity theory. |
 | Finite transport duality and scaling | 23.04–23.07 | Compactness, finite attainment/gluing and unique entropic minima are proved in milestones 3–4. Prove strong finite duality, support-dependent positivity and log-potential necessity, actual scaling updates, and convergence with explicitly discharged support assumptions. |
 | Wasserstein completeness, geometry and attainment | 23.01, 23.03, 23.08 | Gluing and actual W1/W2 metric domains are proved in milestones 5–8; probability/Polish optimal plans for extended nonnegative lower-semicontinuous costs in milestone 9, Banach displacement geodesics in milestone 10, and compatible Hilbert anchored geometry in milestone 11. Prove completeness, weak-plus-moment convergence criteria and general geodesic-state extensions. |
-| General measure optimization and JKO | 23.09–23.16, 23.23 | The original JKO objective is identified with the constructed W2 metric in milestone 8; weak potential-energy semicontinuity and fixed-marginal compactness are proved in milestone 9, convex potential displacement inequalities in milestone 10, and finite-potential domain closure and original-step discrete EVIs on actual anchored W2 in milestone 11, constructed unique original-potential JKO minimizers in milestone 12, and actual extended-potential minimizers without growth or input-energy bounds in milestone 13. Establish compactness and lower semicontinuity of actual varying-measure penalized objectives, entropy/interaction energies and W2 completeness before deriving general Wasserstein minimizers and continuum limits. |
+| General measure optimization and JKO | 23.09–23.16, 23.23 | The original JKO objective is identified with the constructed W2 metric in milestone 8; weak potential-energy semicontinuity and fixed-marginal compactness are proved in milestone 9, convex potential displacement inequalities in milestone 10, and finite-potential domain closure and original-step discrete EVIs on actual anchored W2 in milestone 11, constructed unique original-potential JKO minimizers in milestone 12, actual extended-potential minimizers without growth or input-energy bounds in milestone 13, and compact-state minimizers for arbitrary weakly lower-semicontinuous nonnegative extended functionals in milestone 14. Establish noncompact coercivity, actual entropy/interaction semicontinuity and W2 completeness before deriving broader Wasserstein minimizers and continuum limits. |
 | Mean-field approximation and learning | 20.15–20.19, 23.21 | Build actual finite-agent and particle laws, prove concentration/interaction error and propagation estimates, then derive representative-agent deviation bounds. Do not equate finite occupancy consistency with propagation of chaos. |
 | Measure differentiation and MFG PDEs | 20.02, 20.04, 20.11, 20.20–20.23 | Construct distribution-dependent dynamics and law lifts, prove Lions/Wasserstein derivatives, weak forward equations and HJB verification, then master/common-noise systems. Reuse validated P0/P1 ODE, stochastic-calculus and control progress. |
 | Elliptic realizations and discretized controls | 24.01–24.03, 24.06–24.09, 24.11–24.13, 24.16–24.18 | Instantiate Sobolev and trace spaces, discharge coercivity from concrete PDE data, combine Galerkin approximation with control perturbation estimates, and analyze actual algorithms uniformly over meshes. |

@@ -876,6 +876,11 @@
 "OptimizationDynamics.markovTrajectory_weak_convergence" = "Weak convergence of actual sampled Markov coordinate laws"
 "OptimizationDynamics.ControlledMarkovProcess.stationary_trajectory_weak_convergence" = "Weak convergence of actual stationary controlled coordinate laws"
 
+"MeasureTheory.martingale_difference_strong_law" = "Martingale difference strong law under weighted second-moment summability"
+"MeasureTheory.martingale_difference_strong_law_of_bound" = "Strong law for bounded native martingale differences"
+"OptimizationDynamics.markovChain_poisson_strong_law" = "Almost-sure sampled empirical limits from a bounded Poisson bias"
+"OptimizationDynamics.FiniteProbability.markovChain_sampled_ergodic_strong_law" = "Constructed finite Doeblin invariant law and actual-path ergodic strong law"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

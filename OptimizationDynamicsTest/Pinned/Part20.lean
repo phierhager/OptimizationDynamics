@@ -401,3 +401,85 @@ info: @ProbabilityTheory.wassersteinOneEDist_triangle : ∀ {S : Type u_1} [inst
 -/
 #guard_msgs (whitespace := lax) in
 #check @ProbabilityTheory.wassersteinOneEDist_triangle
+
+/--
+info: @Filter.Tendsto.kronecker_average_convergence : ∀ {d : ℕ → ℝ} {l : ℝ},
+  Filter.Tendsto (fun n ↦ ∑ k ∈ Finset.range n, d k / ↑(k + 1)) Filter.atTop (nhds l) →
+    Filter.Tendsto (fun n ↦ (∑ k ∈ Finset.range n, d k) / ↑n) Filter.atTop (nhds 0)
+-/
+#guard_msgs (whitespace := lax) in
+#check @Filter.Tendsto.kronecker_average_convergence
+
+/--
+info: @MeasureTheory.martingale_difference_strong_law : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure μ] {ℱ : MeasureTheory.Filtration ℕ mΩ} {d : ℕ → Ω → ℝ},
+  (∀ (n : ℕ), MeasureTheory.StronglyMeasurable (d n)) →
+    (∀ (n : ℕ), MeasureTheory.MemLp (d n) 2 μ) →
+      (∀ (n : ℕ), μ[d n | ↑ℱ n] =ᵐ[μ] 0) →
+        (Summable fun n ↦ (∫ (ω : Ω), d n ω ^ 2 ∂μ) / ↑(n + 1) ^ 2) →
+          ∀ᵐ (ω : Ω) ∂μ, Filter.Tendsto (fun n ↦ (∑ k ∈ Finset.range n, d k ω) / ↑n) Filter.atTop (nhds 0)
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.martingale_difference_strong_law
+
+/--
+info: @MeasureTheory.martingale_difference_strong_law_of_variance_bound : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure μ] {ℱ : MeasureTheory.Filtration ℕ mΩ} {d : ℕ → Ω → ℝ},
+  (∀ (n : ℕ), MeasureTheory.StronglyMeasurable (d n)) →
+    (∀ (n : ℕ), MeasureTheory.MemLp (d n) 2 μ) →
+      (∀ (n : ℕ), μ[d n | ↑ℱ n] =ᵐ[μ] 0) →
+        ∀ (V : ℝ),
+          (∀ (n : ℕ), ∫ (ω : Ω), d n ω ^ 2 ∂μ ≤ V) →
+            ∀ᵐ (ω : Ω) ∂μ, Filter.Tendsto (fun n ↦ (∑ k ∈ Finset.range n, d k ω) / ↑n) Filter.atTop (nhds 0)
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.martingale_difference_strong_law_of_variance_bound
+
+/--
+info: @MeasureTheory.martingale_difference_strong_law_of_bound : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure μ] {ℱ : MeasureTheory.Filtration ℕ mΩ} {d : ℕ → Ω → ℝ},
+  (∀ (n : ℕ), MeasureTheory.StronglyMeasurable (d n)) →
+    (∀ (n : ℕ), μ[d n | ↑ℱ n] =ᵐ[μ] 0) →
+      ∀ (C : NNReal),
+        (∀ (n : ℕ), ∀ᵐ (ω : Ω) ∂μ, ‖d n ω‖ ≤ ↑C) →
+          ∀ᵐ (ω : Ω) ∂μ, Filter.Tendsto (fun n ↦ (∑ k ∈ Finset.range n, d k ω) / ↑n) Filter.atTop (nhds 0)
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.martingale_difference_strong_law_of_bound
+
+/--
+info: @OptimizationDynamics.markovChain_poisson_strong_law : ∀ {S : Type u_1} [inst : MeasurableSpace S]
+  [StandardBorelSpace S] [Nonempty S] (K : ProbabilityTheory.Kernel S S) [inst_3 : ProbabilityTheory.IsMarkovKernel K]
+  (μ : MeasureTheory.Measure S) [MeasureTheory.IsProbabilityMeasure μ] {b f : S → ℝ},
+  MeasureTheory.StronglyMeasurable b →
+    ∀ (M : NNReal),
+      (∀ (x : S), ‖b x‖ ≤ ↑M) →
+        ∀ (c : ℝ),
+          (∀ (x : S), b x - OptimizationDynamics.markovOperator K b x = f x - c) →
+            ∀ᵐ (ω : ℕ → S) ∂OptimizationDynamics.markovTrajectoryMeasure K μ,
+              Filter.Tendsto (fun n ↦ (∑ k ∈ Finset.range n, f (ω k)) / ↑n) Filter.atTop (nhds c)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.markovChain_poisson_strong_law
+
+/--
+info: @OptimizationDynamics.FiniteProbability.markovChain_sampled_ergodic_strong_law : ∀ {S : Type u_1} [inst : Fintype S]
+  [Nonempty S] [inst_2 : MeasurableSpace S] [inst_3 : MeasurableSingletonClass S] {K : S → S → ℝ}
+  (hK : ∀ (s : S), K s ∈ OptimizationDynamics.simplex S) {η : S → ℝ},
+  η ∈ OptimizationDynamics.simplex S →
+    ∀ {δ : ℝ},
+      0 < δ →
+        δ ≤ 1 →
+          (∀ (s t : S), δ * η t ≤ K s t) →
+            ∃ π,
+              OptimizationDynamics.FiniteProbability.IsInvariant K π ∧
+                ∀ (f : S → ℝ) (μ : MeasureTheory.ProbabilityMeasure S),
+                  ∀ᵐ (ω :
+                    ℕ →
+                      S) ∂OptimizationDynamics.markovTrajectoryMeasure
+                      (OptimizationDynamics.FiniteProbability.toKernel hK) ↑μ,
+                    Filter.Tendsto (fun n ↦ (∑ k ∈ Finset.range n, f (ω k)) / ↑n) Filter.atTop
+                      (nhds (OptimizationDynamics.FiniteProbability.expectation π f))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteProbability.markovChain_sampled_ergodic_strong_law

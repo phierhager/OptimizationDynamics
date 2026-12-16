@@ -1582,3 +1582,41 @@ metric, optimal-plan engine or stochastic calculus is recreated. Toolchain and
 dependency pins are unchanged. The [guide](SAMPLED_LAWS_AND_GLUING.md) records
 scope and regressions for actual Gaussian and controlled sampled coordinates,
 correlated original pair laws and exact point-mass transport costs.
+
+
+## Native martingale-series convergence and actual Markov ergodic limits
+
+Native `Probability.StrongLaw` was audited: its strong-law engine treats
+identically distributed pairwise independent variables. The local martingale
+convergence module already proves a.e. convergence of ordered martingale partial
+sums under summable second moments. That existing engine is reused for the
+original differences divided by `n + 1`. Native conditional-expectation scalar
+linearity, `MemLp` scaling and real p-series summability derive its hypotheses.
+No new martingale convergence or stochastic-calculus engine is built.
+
+Native `Filter.Tendsto.cesaro` in `Analysis.Asymptotics.SpecificAsymptotics` is
+reused after an exact finite summation-by-parts identity. The new
+[Kronecker lemma](../OptimizationDynamics/ForMathlib/Analysis/SpecificLimits/Kronecker.lean)
+uses ordered partial-sum convergence, which need not imply native unconditional
+`Summable`. The alternating-harmonic regression proves both ordered convergence
+and failure of absolute summability. The shared
+[martingale strong-law module](../OptimizationDynamics/ForMathlib/Probability/Martingale/StrongLaw.lean)
+then derives the weighted-variance, uniform-variance and bounded-difference laws
+with native filtration, conditional expectation and integrability predicates.
+
+The actual chain's next-step conditional identity is the previously proved
+identity under its constructed Ionescu–Tulcea path law. It derives the bounded
+Poisson martingale differences. Existing `FiniteKernel.integral_toKernel`
+identifies the finite matrix operator with the native kernel integral; the
+existing finite invariant-law and Poisson Green-series engines construct both
+objects from original common-minorization data. These APIs are reused directly
+in the [sampled strong-law module](../OptimizationDynamics/Convergence/MarkovChain/StrongLaw.lean).
+
+The finite result is recorded as an adaptation of [norris1997], Section 1.10:
+common minorization permits transient states, and the actual invariant law and
+Poisson bias are constructed before the sampled empirical limit. Regressions
+cover persistent random transitions, an absorbing transient state, and a
+periodic chain with a computed original Poisson bias. The
+[guide](MARKOV_STRONG_LAW.md) distinguishes these actual pathwise limits from
+marginal mixing and records the remaining Harris and unbounded-observable
+extensions. Toolchain and dependency pins are unchanged.

@@ -806,3 +806,12 @@ ODE.isFilippovSolutionFrom_iff
 ODE.isFilippovSolutionFrom_congr_ae
 ODE.exists_global_filippov_solution
 ODE.filippovSolution_spec
+
+# Nagumo tangency for actual constructed nonlinear flows
+ODE.hasDerivWithinAt_mem_posTangentConeAt
+ODE.le_of_lower_dini_nonpos
+ODE.nagumo_viability
+ODE.globalLipschitzFlow_tangent_of_forwardInvariant
+ODE.globalLipschitzFlow_nagumo_iff
+ODE.forall_mem_posTangentConeAt_iff_frontier
+ODE.globalLipschitzFlow_nagumo_frontier_iff

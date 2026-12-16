@@ -2,6 +2,8 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"ODE.le_of_lower_dini_nonpos" = "Scalar lower-right Dini comparison from native interval continuity and arbitrarily small one-sided increment bounds"
+"ODE.globalLipschitzFlow_nagumo_iff" = "Exact native contingent-cone characterization of closed-set forward invariance for actual constructed nonlinear Lipschitz flows"
 "ODE.filippovSet_congr_ae" = "Everywhere invariance of essential convexification under almost-everywhere field modifications"
 "ODE.filippovSet_of_continuousAt" = "Exact singleton essential convexification at a continuity point under positive-open measure"
 "ODE.isClosed_graph_filippovSet" = "Closed graph of the essential convexification of an arbitrary vector field"

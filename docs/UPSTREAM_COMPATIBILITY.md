@@ -1258,3 +1258,28 @@ Regressions identify selected paths after null modifications and at an inward
 jump, distinguish spatial a.e. equality from an ODE a.e. in time along a sliding
 curve, and guard positive-open measure by the empty zero-measure hull.
 Dependency and toolchain pins are unchanged.
+
+## Nagumo tangency and actual nonlinear flow invariance
+
+The entire `PaperLib/Analysis/ODE/NagumoViability.lean` at formal-papers commit
+`6fbdced1be1cb1154052f19f5ca64052e32dc819` was read. The repository's `LICENSE`
+at that revision was checked as Apache-2.0. Selected scalar lower-Dini comparison
+and nonlinear distance arguments are adapted as [paperlib2026ah]. Its tangent-cone
+foundation duplicates existing local/native coverage, so those definitions and
+characterizations are not ported. Native/local searches found no Nagumo or
+lower-Dini comparison theorem supplying this invariance statement.
+
+The [new module](../OptimizationDynamics/ForMathlib/Analysis/ODE/Nagumo.lean)
+reuses `posTangentConeAt`, the existing positive-step sequence and secant-limit
+criteria, native nearest-point attainment on proper spaces, and the already
+constructed standard global Lipschitz flow. It proves exact nonlinear forward
+invariance from original field data, together with a boundary-only form.
+Necessity retains arbitrary real Banach spaces and needs no closedness or
+properness. No second cone, flow or supplied-solution-family interface is added.
+
+The [guide](NAGUMO.md) states the scope. Regressions use an actual nonstationary
+sine-flow orbit in a disconnected closed set, actual backward translation escape,
+and the failure of open-set preservation despite interior tangency. General
+inclusion viability and the source's linear-exponential, Laplace-resolvent,
+backward-Euler and matrix equivalences are not claimed by this extension.
+Dependency and toolchain pins are unchanged.

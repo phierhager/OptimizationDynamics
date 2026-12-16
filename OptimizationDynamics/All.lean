@@ -279,6 +279,7 @@ public import OptimizationDynamics.ForMathlib.Analysis.ODE.Filippov.Compact
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.Filippov.Existence
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.Flow
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.GlobalLipschitz
+public import OptimizationDynamics.ForMathlib.Analysis.ODE.Nagumo
 public import OptimizationDynamics.ForMathlib.Analysis.ODE.Piecewise
 public import OptimizationDynamics.ForMathlib.Analysis.SpecialFunctions.ExpQuadratic
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Constructions.PiUpdate

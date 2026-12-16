@@ -80,6 +80,10 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 
 ## Optimization, splitting, and flows
 
+- [Nagumo tangency](NAGUMO.md) characterizes forward invariance of arbitrary closed
+  sets for actual constructed globally Lipschitz flows on proper real normed spaces.
+  Native contingent cones give exact feasible-point and boundary-only criteria;
+  necessity also holds on arbitrary real Banach spaces.
 - [Filippov solutions](FILIPPOV.md) construct actual global forward paths from
   original a.e. linear-growth bounds on discontinuous fields. Essential
   convexification regularity is derived, null modifications preserve solutions,

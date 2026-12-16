@@ -44,3 +44,68 @@ info: @ODE.filippovSolution_spec : ∀ {E : Type u_1} [inst : NormedAddCommGroup
 -/
 #guard_msgs (whitespace := lax) in
 #check @ODE.filippovSolution_spec
+
+/--
+info: @ODE.hasDerivWithinAt_mem_posTangentConeAt : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {S : Set E} {γ : ℝ → E} {x v : E},
+  γ 0 = x →
+    HasDerivWithinAt γ v (Set.Ici 0) 0 → (∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ici 0), γ t ∈ S) → v ∈ posTangentConeAt S x
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.hasDerivWithinAt_mem_posTangentConeAt
+
+/--
+info: @ODE.le_of_lower_dini_nonpos : ∀ {g : ℝ → ℝ} {T : ℝ},
+  ContinuousOn g (Set.Icc 0 T) →
+    (∀ t ∈ Set.Ico 0 T, ∀ ε > 0, ∀ δ > 0, ∃ h ∈ Set.Ioo 0 δ, g (t + h) ≤ g t + ε * h) → ∀ t ∈ Set.Icc 0 T, g t ≤ g 0
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.le_of_lower_dini_nonpos
+
+/--
+info: @ODE.nagumo_viability : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [ProperSpace E]
+  {S : Set E},
+  IsClosed S →
+    ∀ {L : NNReal} {f : E → E},
+      LipschitzWith L f →
+        (∀ x ∈ S, f x ∈ posTangentConeAt S x) →
+          ∀ {T : ℝ} {γ : ℝ → E}, γ 0 ∈ S → (∀ t ∈ Set.Icc 0 T, HasDerivAt γ (f (γ t)) t) → ∀ t ∈ Set.Icc 0 T, γ t ∈ S
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.nagumo_viability
+
+/--
+info: @ODE.globalLipschitzFlow_tangent_of_forwardInvariant : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : CompleteSpace E] {S : Set E} {L : NNReal} {f : E → E} (hf : LipschitzWith L f),
+  IsForwardInvariant (ODE.globalLipschitzFlow hf).toFun S → ∀ x ∈ S, f x ∈ posTangentConeAt S x
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.globalLipschitzFlow_tangent_of_forwardInvariant
+
+/--
+info: @ODE.globalLipschitzFlow_nagumo_iff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : ProperSpace E] {S : Set E},
+  IsClosed S →
+    ∀ {L : NNReal} {f : E → E} (hf : LipschitzWith L f),
+      IsForwardInvariant (ODE.globalLipschitzFlow hf).toFun S ↔ ∀ x ∈ S, f x ∈ posTangentConeAt S x
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.globalLipschitzFlow_nagumo_iff
+
+/--
+info: @ODE.forall_mem_posTangentConeAt_iff_frontier : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {S : Set E},
+  IsClosed S → ∀ (f : E → E), (∀ x ∈ S, f x ∈ posTangentConeAt S x) ↔ ∀ x ∈ frontier S, f x ∈ posTangentConeAt S x
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.forall_mem_posTangentConeAt_iff_frontier
+
+/--
+info: @ODE.globalLipschitzFlow_nagumo_frontier_iff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : ProperSpace E] {S : Set E},
+  IsClosed S →
+    ∀ {L : NNReal} {f : E → E} (hf : LipschitzWith L f),
+      IsForwardInvariant (ODE.globalLipschitzFlow hf).toFun S ↔ ∀ x ∈ frontier S, f x ∈ posTangentConeAt S x
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.globalLipschitzFlow_nagumo_frontier_iff

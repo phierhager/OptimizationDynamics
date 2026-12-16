@@ -1001,6 +1001,12 @@
 "OptimizationDynamics.bounded_martingale_difference_freedman" = "Time-uniform Freedman bound with the actual predictable variance"
 "OptimizationDynamics.markovChain_poisson_freedman" = "Time-uniform sampled Markov concentration with original row-variance budgets"
 
+"OptimizationDynamics.Transport.Scaling.exists_scaling" = "Constructed positive finite matrix scaling from original kernel and equal-mass marginal data"
+"OptimizationDynamics.Transport.Scaling.entropicCoupling_positive_potentials" = "Derived positivity and additive log potentials of the original full-support entropic optimizer"
+"OptimizationDynamics.Transport.Scaling.actual_row_column_error" = "Original common-weight bounds for both actual alternating finite Sinkhorn plans"
+"OptimizationDynamics.Transport.Scaling.gibbs_sinkhorn_convergence" = "Convergence of both actual finite Sinkhorn plan sequences to the original entropic optimum"
+"OptimizationDynamics.Transport.Scaling.gibbs_sinkhorn_geometric" = "Constructed common geometric rate for both actual alternating finite Sinkhorn plan errors"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }
@@ -1072,6 +1078,7 @@
 "OptimizationDynamics.Convergence.Splitting" = "Monotone operator splitting"
 "OptimizationDynamics.Convergence.StochasticApproximation" = "Stochastic approximation"
 "OptimizationDynamics.Convergence.Subgradient" = "Nonsmooth convex optimization"
+"OptimizationDynamics.Convergence.OptimalTransport" = "Optimal transport"
 "OptimizationDynamics.Convergence.TransportDamping" = "Transport–damping equations"
 "OptimizationDynamics.Dynamics" = "Dynamical systems and algorithms"
 "OptimizationDynamics.Dynamics.Consensus" = "Distributed optimization"

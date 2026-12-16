@@ -5,7 +5,7 @@ This work covers the 64 objectives in sections 20, 23, and 24 of
 its entire transport and measure-optimization scope is included here. An assessed
 missing theorem is **Open**. **Partial** records an actual restricted theorem or
 an explicitly conditional interface; neither means that the full objective is done.
-The audited P2 snapshot has 2 Checked, 36 Partial and 26 Open entries. The Checked
+The audited P2 snapshot has 2 Checked, 37 Partial and 25 Open entries. The Checked
 gluing and optimal-plan entries have their finite standard-Borel and probability/Polish
 cost scopes recorded in their evidence.
 
@@ -109,9 +109,10 @@ give an exact relative-entropy gap and sufficient optimality for positive plans.
 Tests identify a nonuniform actual optimizer with negative costs and a strictly
 positive unregularized gap, exhibit two distinct feasible minima at `ε = 0`, and
 check zero columns, rectangular marginals, zero mass and an explicit parameter
-sequence. Positivity/potential necessity, general measure entropy and actual
-Sinkhorn iterates/convergence remain open. The ledger records finite entropic
-transport as Partial; its parameter limit does not close the Sinkhorn objective.
+sequence. Milestone 25 separately supplies positive finite scaling, optimizer
+positivity/log potentials and actual Sinkhorn convergence. Further support-dependent
+potential theory and general measure entropy remain. The ledger records finite
+entropic transport as Partial; the parameter limit alone is not scaling convergence.
 
 ## Milestone 5: measure gluing and extended W1 triangles
 
@@ -438,7 +439,9 @@ a nonoptimal feasible plan with gap 2/3, a zero column, zero/empty cases, and
 nonprobability mass two. The existing primal cost, feasibility and compactness
 APIs are unchanged. Entry 23.04 remains Partial and P2 counts stay 2 Checked,
 33 Partial, 29 Open: general measure-space duality and dual attainment remain,
-as do entropic potential necessity, Sinkhorn convergence and optimal maps.
+as do general-support entropic potential necessity, general measure Sinkhorn
+convergence and optimal maps. The positive finite scaling extension is recorded
+in milestone 25.
 
 ## Milestone 19: actual compact-state Wasserstein barycenters
 
@@ -611,6 +614,41 @@ physical L² tracking and PDE adjoint identification, evolution, state constrain
 concrete finite elements and shape/topology problems remain explicit gaps.
 Remote upstream `3b124ebb34fdeb9b64ac4c6ab4b04deabdb1097d` was inspected during
 this milestone; its separately reviewed integration is recorded below.
+
+## Milestone 25: actual positive finite Sinkhorn convergence
+
+[The Sinkhorn guide](SINKHORN.md) records four folklore headlines. Original
+strictly positive finite kernels and equal-mass positive marginals construct
+positive scaling factors by applying the existing native Brouwer interface to
+the actual normalized scaling map. Original mass equality forces its eigenvalue
+to one, giving both prescribed marginal equations. For the original finite-cost
+Gibbs kernel, the proved log-potential identity and existing entropy-gap theorem
+identify the matrix with the existing unique entropic optimizer. Its positivity
+and additive log potentials are derived, rather than supplied as certificates.
+
+The actual algorithm repeatedly computes original row factors and then column
+factors from any positive start. Its row and column intermediate matrices have
+their respective exact marginals at every iteration. A derived common positive
+row weight contracts the spread of actual ratios to the constructed scaling,
+while the minimum ratio stays positive. Both actual plan sequences have derived
+entrywise geometric bounds and converge in the native finite matrix topology to
+the original entropic optimum. No contraction, limit, scaling or optimizer is
+an input to the original-data convergence theorem.
+
+The nonstationary two-state regression computes distinct actual row and column
+matrices, their different marginal errors, the next row entry, the independently
+identified original entropic optimizer and an explicit all-iterate geometric
+bound. A zero start stays zero and fails positive prescribed rows. Existing
+finite entropy, transport, simplex, fixed-point and native limit foundations are
+reused. The original coupling and optimizer definitions and all prior pins remain.
+
+Entry 23.07 advances Open→Partial; P2 counts become 2 Checked, 37 Partial,
+25 Open. Marginal masses may be arbitrary equal positive finite masses, and
+costs may be signed. Zero-support or zero-mass scaling, general measure kernels,
+inexact or stabilized numerical updates, sharper kernel-only constants and
+Schrödinger path-space bridges remain explicit gaps. Upstream
+`e61b1940d4d73d6afabf8628d91c37f6e51eb4ca` was inspected during this milestone;
+its self-normalized concentration extension awaits separate review and validation.
 
 ## Incorporated upstream foundation
 
@@ -941,7 +979,7 @@ branch and dependency pins are unchanged.
 | Next development | Roadmap entries | Required foundations and remaining proof |
 | --- | --- | --- |
 | General potential MFG and control | 20.03, 20.09, 20.12–20.14 | The finite occupancy case is proved in milestone 2. Milestone 23 separately constructs discrete law-dependent transitions and actual paths. Extend the controlled equilibrium and planning theory to those dynamics, continuous time and general measures after discharging the needed compactness/regularity and optimality hypotheses. |
-| Finite transport duality and scaling | 23.04–23.07 | Compactness, finite attainment/gluing and unique entropic minima are proved in milestones 3–4; full finite dual attainment and complementary slackness are proved in milestone 18. Prove general measure-space duality, support-dependent entropic positivity and log-potential necessity, actual scaling updates, and convergence with explicitly discharged support assumptions. |
+| Finite transport duality and scaling | 23.04–23.07 | Compactness, finite attainment/gluing and unique entropic minima are proved in milestones 3–4; full finite dual attainment and complementary slackness are proved in milestone 18. Milestone 25 constructs positive finite scaling factors and actual alternating Sinkhorn plans with derived geometric convergence to the original optimizer, including its positivity and log potentials. Extend to zero supports, general measure kernels and duality, inexact updates and stabilized numerics under discharged hypotheses. |
 | Wasserstein completeness, geometry and attainment | 23.01, 23.03, 23.08 | Gluing and actual W1/W2 metric domains are proved in milestones 5–8; probability/Polish optimal plans for extended nonnegative lower-semicontinuous costs in milestone 9, Banach displacement geodesics in milestone 10, and compatible Hilbert anchored geometry in milestone 11. Milestone 20 constructs actual countable joint laws retaining every original adjacent probability coupling. Milestone 21 constructs actual summable-jump limit laws with original tail estimates and proves W1 completeness using coupled fast Cauchy subsequences. Milestone 22 proves quadratic mean tail estimates and W2 completeness from the same original countable joint laws. Prove reverse weak-plus-moment convergence criteria and general geodesic-state extensions. |
 | Wasserstein barycenters | 23.10 | Milestone 19 constructs actual finite-family compact-state barycenters over the original measure domain and exact W2 metric. Extend existence to broader noncompact states, and prove uniqueness, structural optimality, stability and approximation results under discharged hypotheses. |
 | General measure optimization and JKO | 23.09–23.16, 23.23 | The original JKO objective is identified with the constructed W2 metric in milestone 8; weak potential-energy semicontinuity and fixed-marginal compactness are proved in milestone 9, convex potential displacement inequalities in milestone 10, and finite-potential domain closure and original-step discrete EVIs on actual anchored W2 in milestone 11, constructed unique original-potential JKO minimizers in milestone 12, actual extended-potential minimizers without growth or input-energy bounds in milestone 13, compact-state minimizers for arbitrary weakly lower-semicontinuous nonnegative extended functionals in milestone 14, and noncompact-state minimizers from weakly compact finite energy sublevels in milestone 15. Establish actual entropy/interaction hypotheses, signed and broader penalty-based coercivity cases, then apply the proved W2 completeness to broader Wasserstein minimizers and continuum limits with discharged energy and slope hypotheses. |

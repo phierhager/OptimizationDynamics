@@ -38,7 +38,8 @@ and bounds this difference by `ε * log(card (α × β))`. This estimate applies
 any real cost matrix and permits zero marginal entries. Any positive sequence
 `εₙ → 0` therefore gives convergence of these actual plans' linear costs to the
 attained unregularized value. It is a limit of exact regularized optimizers;
-no Sinkhorn iteration or algorithmic convergence theorem is claimed.
+that parameter limit is separate from the actual positive finite Sinkhorn
+iteration convergence proved in [the scaling extension](SINKHORN.md).
 
 ## Log potentials and exact gaps
 
@@ -55,8 +56,9 @@ entropy formula. Its interpretation as KL requires a strictly positive reference
 plan `π`. With that positivity and `ε ≥ 0`, the existing Gibbs inequality proves
 minimality. If `ε > 0`, strict
 convexity identifies `π` with the constructed optimizer. These are sufficient
-optimality certificates. Existence of log potentials or positive scaling factors
-for the constructed minimizer is not assumed or established here.
+optimality certificates. [The scaling extension](SINKHORN.md) now constructs positive factors and proves
+log-potential existence for the actual minimizer when both marginals are strictly
+positive. Further support-dependent necessity remains.
 
 ## Independent checks and provenance
 
@@ -77,6 +79,10 @@ feasibility/minimality and the entropy bounds and identification contract are
 also pinned. No additional reference locator or mathematical authorship is claimed.
 
 General measure entropic transport, extended relative-entropy objectives,
-support-dependent positivity and log-potential necessity, Sinkhorn scaling
-iterates and convergence, Schrödinger bridges, and strong transport duality remain
+further support-dependent positivity and log-potential necessity, general measure
+Sinkhorn convergence, Schrödinger bridges, and strong transport duality remain
 in the [P2 dependency plan](P2_FORMALIZATION.md). Roadmap entry 23.06 is Partial.
+
+[Actual finite positive Sinkhorn iterates](SINKHORN.md) now have derived geometric
+convergence to this same original optimizer. Their hypotheses exclude zero
+marginals; the broader minimizer theorem above retains its stated scope.

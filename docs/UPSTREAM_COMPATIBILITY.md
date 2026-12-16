@@ -1785,3 +1785,29 @@ rows 4.16 and 4.18 gain the reviewed scope without changing labels or P2 counts.
 Full integrated gates precede the merge commit. The first agent's branch,
 toolchain and dependency pins are unchanged. No particle, nonlinear mean-field
 sampling or propagation-of-chaos conclusion is inferred from this integration.
+
+
+## Native fixed points and finite ratio bounds for actual Sinkhorn updates
+
+The original finite transport and entropy APIs already supply the closed
+coupling polytope, unique primal optimizer and exact relative-entropy gap from
+log potentials. The new [scaling module](../OptimizationDynamics/Game/Transport/Scaling.lean)
+uses the existing audited `brouwer_fixedPoint` interface on the existing native
+finite simplex. Positivity and continuity of the normalized original scaling
+map are proved from raw positive kernel and marginal data. Original equal mass
+forces the fixed point's normalization eigenvalue to one. No new fixed-point
+engine, primal minimizer or coupling predicate is introduced.
+
+Native finite sums identify the row averaging and column harmonic-mean weights.
+Native finite minima give a common positive column weight at the constructed
+scaling. The actual ratio interval shrinks geometrically, with a retained
+positive lower bound; no projective metric or supplied contraction is needed.
+Native `tendsto_pow_atTop_nhds_zero_of_lt_one` and finite product convergence
+give convergence of both original alternating plan sequences. The public
+contracts retain the original factors, initial vector, respective marginal
+equations and existing entropic optimum. The
+[guide](SINKHORN.md) records the positive finite scope, derived rate and prefactor,
+nonstationary exact regression and remaining zero-support and measure-space
+dependencies. The toolchain, external fixed-point library and mathlib revision
+are unchanged. Four folklore headlines and three Sinkhorn-specific convergence
+classifications record this P2 application of the existing foundations.

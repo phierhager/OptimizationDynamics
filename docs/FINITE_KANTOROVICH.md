@@ -65,5 +65,8 @@ statement-pinned. The existing convex-duality engine retains its recorded
 provenance; no general linear-programming or separation engine is duplicated.
 
 Roadmap entry 23.04 remains Partial. General measure-space Kantorovich and
-Kantorovich–Rubinstein strong duality, optimal maps, entropic potential necessity,
-and actual Sinkhorn convergence remain in the [P2 plan](P2_FORMALIZATION.md).
+Kantorovich–Rubinstein strong duality, optimal maps, further support-dependent
+entropic potential necessity and general measure Sinkhorn convergence remain in
+the [P2 plan](P2_FORMALIZATION.md). [The positive finite scaling extension](SINKHORN.md)
+now derives original optimizer positivity, log potentials and actual alternating
+Sinkhorn convergence under its stated full-support hypotheses.

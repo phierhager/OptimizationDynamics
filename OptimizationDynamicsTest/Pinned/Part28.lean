@@ -499,3 +499,17 @@ info: @OptimizationDynamics.markovChain_poisson_freedman : ∀ {S : Type u_1} [i
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.markovChain_poisson_freedman
+
+/--
+info: @OptimizationDynamics.Transport.Scaling.rowScale : {α : Type u_1} →
+  {β : Type u_2} → [Fintype β] → (α → β → ℝ) → (α → ℝ) → (β → ℝ) → α → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Scaling.rowScale
+
+/--
+info: @OptimizationDynamics.Transport.Scaling.colScale : {α : Type u_1} →
+  {β : Type u_2} → [Fintype α] → (α → β → ℝ) → (β → ℝ) → (α → ℝ) → β → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Transport.Scaling.colScale

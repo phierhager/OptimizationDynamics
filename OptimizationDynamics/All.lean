@@ -95,6 +95,7 @@ public import OptimizationDynamics.Convergence.OnlineLearning.Hedge
 public import OptimizationDynamics.Convergence.OnlineLearning.Optimistic
 public import OptimizationDynamics.Convergence.OptimalControl.Galerkin
 public import OptimizationDynamics.Convergence.OptimalControl.LinearQuadratic
+public import OptimizationDynamics.Convergence.OptimalTransport.Sinkhorn
 public import OptimizationDynamics.Convergence.PDHG.Accelerated
 public import OptimizationDynamics.Convergence.PDHG.Ergodic
 public import OptimizationDynamics.Convergence.PDHG.Linear
@@ -224,6 +225,7 @@ public import OptimizationDynamics.Dynamics.OptimalTransport.ExtendedJKO
 public import OptimizationDynamics.Dynamics.OptimalTransport.JKO
 public import OptimizationDynamics.Dynamics.OptimalTransport.Metric
 public import OptimizationDynamics.Dynamics.OptimalTransport.Potential
+public import OptimizationDynamics.Dynamics.OptimalTransport.Sinkhorn
 public import OptimizationDynamics.Dynamics.OptimalTransport.Variational
 public import OptimizationDynamics.Dynamics.OptimisticRotation
 public import OptimizationDynamics.Dynamics.PDHG
@@ -438,6 +440,7 @@ public import OptimizationDynamics.Game.Transport.Entropic
 public import OptimizationDynamics.Game.Transport.Finite
 public import OptimizationDynamics.Game.Transport.Gluing
 public import OptimizationDynamics.Game.Transport.Measure
+public import OptimizationDynamics.Game.Transport.Scaling
 public import OptimizationDynamics.Game.VariationalStability
 public import OptimizationDynamics.Game.ZeroSum
 public import OptimizationDynamics.GameDynamics

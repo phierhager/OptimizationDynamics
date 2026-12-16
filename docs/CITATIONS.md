@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 684 literature results, 2 original results, 415 folklore facts.
+Summary: 684 literature results, 2 original results, 420 folklore facts.
 
 ## Results from the literature
 
@@ -936,6 +936,11 @@ Summary: 684 literature results, 2 original results, 415 folklore facts.
 | `OptimizationDynamics.SubjectiveBayesianGame.isNashEquilibrium_exAnteGame_iff` | **Ex-ante equilibrium is interim best response on the support.** For nonnegative weights, a profile is a Nash equilibrium of the ex-ante game if and only if every type of positive weight plays a best response against the other players' strategies. |
 | `OptimizationDynamics.SubjectiveBayesianGame.upperHemicontinuous_bayesNashCorrespondence` | **Upper hemicontinuity of Bayes–Nash equilibria, finitely many signals.** Consider a family `G x` of Bayesian games with subjective beliefs, finitely many players and signals and compact action spaces, whose losses are continuous in the parameter and the action profile and whose belief weights are continuous in the parameter. Then the Bayes–Nash equilibrium correspondence is upper hemicontinuous (strategies carry the topology of pointwise convergence). |
 | `OptimizationDynamics.Transport.IsCoupling.gluedCoupling` | The endpoint marginal is an actual coupling of the endpoint weights. |
+| `OptimizationDynamics.Transport.Scaling.actual_row_column_error` | A proved common positive weight controls both actual alternating plan errors through the original initial ratio spread and floor. |
+| `OptimizationDynamics.Transport.Scaling.entropicCoupling_positive_potentials` | Original positive equal-mass marginals and positive regularization derive positivity and additive log potentials of the existing constructed entropic minimizer. |
+| `OptimizationDynamics.Transport.Scaling.exists_scaling` | Strictly positive finite kernel and marginal data of equal mass construct positive scaling factors with both original marginals. No scaling, inverse, optimizer or contraction is supplied. |
+| `OptimizationDynamics.Transport.Scaling.gibbs_sinkhorn_convergence` | For original positive equal-mass marginals, positive regularization and every positive start, both actual alternating Sinkhorn plan sequences converge to the existing original entropic optimum. No scaling, optimum or contraction is assumed. |
+| `OptimizationDynamics.Transport.Scaling.gibbs_sinkhorn_geometric` | Original Gibbs data construct positive exact factors and one geometric rate valid for every positive start, with derived entrywise bounds on both actual alternating plan sequences relative to the existing entropic optimum. |
 | `OptimizationDynamics.Transport.entropicCoupling_cost_gap_le` | The constructed entropic plan has linear-cost excess between zero and `ε * log(card (α × β))` on probability-mass problems. Both optima are constructed. |
 | `OptimizationDynamics.Transport.entropicCoupling_cost_tendsto` | For any positive regularization sequence tending to zero, the actual entropic plans have linear costs tending to the attained unregularized value. This parameter limit is distinct from convergence of a scaling algorithm. |
 | `OptimizationDynamics.Transport.entropicTransportCost_sub_eq_relativeEntropy` | Additive log potentials give the exact objective gap as the existing real relative-entropy expression times `ε`. Its interpretation as KL and use of Gibbs inequality require a strictly positive reference plan. |

@@ -2,6 +2,7 @@
 
 ```lean
 import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory.WellPosed
+import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory.Peano
 ```
 
 Let `E` be any real Banach space and `f : ℝ → E → E`. The input
@@ -17,7 +18,7 @@ Let `E` be any real Banach space and `f : ℝ → E → E`. The input
 
 These are conditions on the field. They contain no trajectory, solution certificate,
 or assumption of integrability along unknown paths. The composition theorem derives
-integrability along every continuous path using finite time-grid approximations.
+integrability along every continuous path using shared simple-function superposition.
 The state space need not be finite dimensional or separable. The time dependence
 may be discontinuous, and the integrable spatial bound may be unbounded.
 
@@ -62,5 +63,51 @@ they do not yet prove the Pontryagin maximum principle.
 
 The [source audit](UPSTREAM_COMPATIBILITY.md) records the exact Apache-2.0 source
 revision. The adaptation uses the pinned mathlib and introduces no dependency
-or toolchain change. Local spatial Lipschitz domains, Peano existence without
-Lipschitz uniqueness, and differential inclusions remain further work.
+or toolchain change.
+
+## Bounded fields and nonunique Peano solutions
+
+`ODE.IsCaratheodoryBoundedOn f a b m` uses `a ≤ b`, an integrable real majorant
+`m`, strongly measurable fixed-state sections, almost everywhere spatial
+continuity, and the almost everywhere global value bound `∀ x, ‖f t x‖ ≤ m t`.
+Nonnegativity of `m` follows from these conditions. Integrability along every
+almost everywhere strongly measurable map is derived from the common
+[superposition theorem](../OptimizationDynamics/ForMathlib/MeasureTheory/Function/StronglyMeasurable/Caratheodory.lean).
+
+On any proper real normed space, `hf.exists_solution_of_mem_Icc ht₀ x₀` constructs
+a solution from any initial time `t₀ ∈ [a,b]`. This includes all finite-dimensional
+real normed spaces. Dominated convergence makes the standard Picard map continuous;
+the scalar primitive of `m` gives equicontinuity, and the integrated bound puts
+its values in a common compact ball. The
+[standard-map Arzelà–Ascoli corollary](../OptimizationDynamics/ForMathlib/Topology/ContinuousMap/Ascoli.lean)
+and the existing Schauder theorem then construct the fixed point.
+
+`hf.solution ht₀ x₀` chooses from this public proved existence theorem. It is
+continuous on the real line, absolutely continuous on `[a,b]`, has value `x₀`
+at `t₀`, stays in the ball of radius `∫[a,b] m` about `x₀`, and solves the
+original integral and a.e. differential equations on `[a,b]`.
+
+These hypotheses allow multiple solutions. The
+[regressions](../OptimizationDynamicsTest/CaratheodoryPeano.lean) identify the
+actual selected path for `x' = √(min |x| 1)` from `x₀=1` as `1+t` on `[0,1]`.
+From `x₀=0`, both the zero curve and `(t/2)²` solve that same field. Their
+distinctness also proves that no integrable global spatial Lipschitz weight
+can satisfy the earlier interface for this field. The Lipschitz interface
+continues to cover unbounded affine fields; the bounded-field interface uses
+compactness of state-space balls.
+
+Coupled feedback fields `(t,x) ↦ f t x (g t x)` have regularity factories from
+their original measurable sections and L² bounds. L² growth envelopes give an
+L¹ value majorant; L² Lipschitz moduli give the integrable coefficient
+`max (l_f t) 0 * (1 + max (l_g t) 0)`. The combined factory also derives
+integrability at the origin from growth data.
+
+Signed L¹ comparison gives variation-of-constants estimates for scalar
+inequalities with integrable forcing and coefficients of either sign. The
+a.e. derivative form uses an absolutely continuous curve. The interior right
+derivative form uses endpoint continuity and derivatives at every interior
+point. Tests instantiate decay with coefficient `-1`, and the source's endpoint
+jump example records the continuity guard.
+
+Local spatial domains, local state-dependent growth bounds, continuation,
+and differential inclusions remain further work.

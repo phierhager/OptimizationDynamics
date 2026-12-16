@@ -96,3 +96,238 @@ info: @ODE.IsCaratheodoryLipschitzOn.forwardSol_backwardSol : ∀ {E : Type u_1}
 -/
 #guard_msgs (whitespace := lax) in
 #check @ODE.IsCaratheodoryLipschitzOn.forwardSol_backwardSol
+
+/--
+info: @ContinuousMap.isCompact_closure_range_of_equicontinuous : ∀ {X : Type u_1} {E : Type u_2} {ι : Type u_3}
+  [inst : TopologicalSpace X] [CompactSpace X] [inst_2 : MetricSpace E] {f : ι → C(X, E)} {s : Set E},
+  IsCompact s → (Equicontinuous fun i ↦ ⇑(f i)) → (∀ (i : ι) (x : X), (f i) x ∈ s) → IsCompact (closure (Set.range f))
+-/
+#guard_msgs (whitespace := lax) in
+#check @ContinuousMap.isCompact_closure_range_of_equicontinuous
+
+/--
+info: @MeasureTheory.AEStronglyMeasurable.apply_of_forall_of_continuousAt : ∀ {α : Type u_1} {E : Type u_2} {F : Type u_3}
+  [inst : MeasurableSpace α] [inst_1 : TopologicalSpace E] [inst_2 : NormedAddCommGroup F] {μ : MeasureTheory.Measure α}
+  {f : α → E → F} {x : α → E},
+  MeasureTheory.AEStronglyMeasurable x μ →
+    (∀ (z : E), MeasureTheory.AEStronglyMeasurable (fun t ↦ f t z) μ) →
+      (∀ᵐ (t : α) ∂μ, ContinuousAt (f t) (x t)) → MeasureTheory.AEStronglyMeasurable (fun t ↦ f t (x t)) μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.AEStronglyMeasurable.apply_of_forall_of_continuousAt
+
+/--
+info: @ODE.IsCaratheodoryBoundedOn.aestronglyMeasurable_comp : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] {f : ℝ → E → E}
+  {a b : ℝ} {m : ℝ → ℝ},
+  ODE.IsCaratheodoryBoundedOn f a b m →
+    ∀ {x : ℝ → E},
+      MeasureTheory.AEStronglyMeasurable x (MeasureTheory.volume.restrict (Set.Icc a b)) →
+        MeasureTheory.AEStronglyMeasurable (fun t ↦ f t (x t)) (MeasureTheory.volume.restrict (Set.Icc a b))
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsCaratheodoryBoundedOn.aestronglyMeasurable_comp
+
+/--
+info: @ODE.IsCaratheodoryBoundedOn.integrableOn_comp_of_aestronglyMeasurable : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  {f : ℝ → E → E} {a b : ℝ} {m : ℝ → ℝ},
+  ODE.IsCaratheodoryBoundedOn f a b m →
+    ∀ {x : ℝ → E},
+      MeasureTheory.AEStronglyMeasurable x (MeasureTheory.volume.restrict (Set.Icc a b)) →
+        MeasureTheory.IntegrableOn (fun t ↦ f t (x t)) (Set.Icc a b) MeasureTheory.volume
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsCaratheodoryBoundedOn.integrableOn_comp_of_aestronglyMeasurable
+
+/--
+info: @ODE.isCaratheodoryBoundedOn_comp_of_memLp_two : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedAddCommGroup F] {f : ℝ → E → F → E} {g : ℝ → E → F} {a b : ℝ} {m_f m_g : ℝ → ℝ},
+  a ≤ b →
+    MeasureTheory.MemLp m_f 2 (MeasureTheory.volume.restrict (Set.Icc a b)) →
+      MeasureTheory.MemLp m_g 2 (MeasureTheory.volume.restrict (Set.Icc a b)) →
+        (∀ (x : E) (y : F),
+            MeasureTheory.AEStronglyMeasurable (fun t ↦ f t x y) (MeasureTheory.volume.restrict (Set.Icc a b))) →
+          (∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b), Continuous (Function.uncurry (f t))) →
+            (∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b),
+                ∀ (x : E) (y : F), ‖f t x y‖ ≤ m_f t * (1 + ‖y‖)) →
+              (∀ (x : E),
+                  MeasureTheory.AEStronglyMeasurable (fun t ↦ g t x) (MeasureTheory.volume.restrict (Set.Icc a b))) →
+                (∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b), Continuous (g t)) →
+                  (∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b), ∀ (x : E), ‖g t x‖ ≤ m_g t) →
+                    ODE.IsCaratheodoryBoundedOn (fun t x ↦ f t x (g t x)) a b fun t ↦ m_f t * (1 + m_g t)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.isCaratheodoryBoundedOn_comp_of_memLp_two
+
+/--
+info: @ODE.isCaratheodoryLipschitzOn_comp_of_memLp_two : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedAddCommGroup F] {f : ℝ → E → F → E} {g : ℝ → E → F} {a b : ℝ} {l_f l_g : ℝ → ℝ},
+  a ≤ b →
+    MeasureTheory.MemLp l_f 2 (MeasureTheory.volume.restrict (Set.Icc a b)) →
+      MeasureTheory.MemLp l_g 2 (MeasureTheory.volume.restrict (Set.Icc a b)) →
+        (∀ (x : E) (y : F),
+            MeasureTheory.AEStronglyMeasurable (fun t ↦ f t x y) (MeasureTheory.volume.restrict (Set.Icc a b))) →
+          (∀ (x : E),
+              MeasureTheory.AEStronglyMeasurable (fun t ↦ g t x) (MeasureTheory.volume.restrict (Set.Icc a b))) →
+            MeasureTheory.IntegrableOn (fun t ↦ f t 0 (g t 0)) (Set.Icc a b) MeasureTheory.volume →
+              (∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b),
+                  ∀ (x₁ x₂ : E) (y₁ y₂ : F), ‖f t x₁ y₁ - f t x₂ y₂‖ ≤ l_f t * (‖x₁ - x₂‖ + ‖y₁ - y₂‖)) →
+                (∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b),
+                    ∀ (x₁ x₂ : E), ‖g t x₁ - g t x₂‖ ≤ l_g t * ‖x₁ - x₂‖) →
+                  ODE.IsCaratheodoryLipschitzOn (fun t x ↦ f t x (g t x)) a b fun t ↦
+                    max (l_f t) 0 * (1 + max (l_g t) 0)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.isCaratheodoryLipschitzOn_comp_of_memLp_two
+
+/--
+info: @ODE.isCaratheodoryLipschitzOn_comp_of_memLp_two_bound : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedAddCommGroup F] {f : ℝ → E → F → E} {g : ℝ → E → F} {a b : ℝ} {m_f m_g l_f l_g : ℝ → ℝ},
+  a ≤ b →
+    MeasureTheory.MemLp m_f 2 (MeasureTheory.volume.restrict (Set.Icc a b)) →
+      MeasureTheory.MemLp m_g 2 (MeasureTheory.volume.restrict (Set.Icc a b)) →
+        MeasureTheory.MemLp l_f 2 (MeasureTheory.volume.restrict (Set.Icc a b)) →
+          MeasureTheory.MemLp l_g 2 (MeasureTheory.volume.restrict (Set.Icc a b)) →
+            (∀ (x : E) (y : F),
+                MeasureTheory.AEStronglyMeasurable (fun t ↦ f t x y) (MeasureTheory.volume.restrict (Set.Icc a b))) →
+              (∀ (x : E),
+                  MeasureTheory.AEStronglyMeasurable (fun t ↦ g t x) (MeasureTheory.volume.restrict (Set.Icc a b))) →
+                (∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b),
+                    ∀ (x : E) (y : F), ‖f t x y‖ ≤ m_f t * (1 + ‖y‖)) →
+                  (∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b), ∀ (x : E), ‖g t x‖ ≤ m_g t) →
+                    (∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b),
+                        ∀ (x₁ x₂ : E) (y₁ y₂ : F), ‖f t x₁ y₁ - f t x₂ y₂‖ ≤ l_f t * (‖x₁ - x₂‖ + ‖y₁ - y₂‖)) →
+                      (∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b),
+                          ∀ (x₁ x₂ : E), ‖g t x₁ - g t x₂‖ ≤ l_g t * ‖x₁ - x₂‖) →
+                        ODE.IsCaratheodoryLipschitzOn (fun t x ↦ f t x (g t x)) a b fun t ↦
+                          max (l_f t) 0 * (1 + max (l_g t) 0)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.isCaratheodoryLipschitzOn_comp_of_memLp_two_bound
+
+/--
+info: @ODE.IsCaratheodoryBoundedOn.exists_solution_of_mem_Icc : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [ProperSpace E] {f : ℝ → E → E} {a b t₀ : ℝ} {m : ℝ → ℝ},
+  ODE.IsCaratheodoryBoundedOn f a b m →
+    t₀ ∈ Set.Icc a b →
+      ∀ (x₀ : E),
+        ∃ x,
+          Continuous x ∧
+            AbsolutelyContinuousOnInterval x a b ∧
+              x t₀ = x₀ ∧
+                (∀ (t : ℝ), x t ∈ Metric.closedBall x₀ (∫ (s : ℝ) in Set.Icc a b, m s)) ∧
+                  (∀ t ∈ Set.Icc a b, x t = x₀ + ∫ (s : ℝ) in t₀..t, f s (x s)) ∧
+                    (∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b), HasDerivAt x (f t (x t)) t) ∧
+                      ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioo a b), HasDerivAt x (f t (x t)) t
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsCaratheodoryBoundedOn.exists_solution_of_mem_Icc
+
+/--
+info: @ODE.le_add_integral_exp_of_sub_le_integral_l1 : ∀ {e α β : ℝ → ℝ} {a b : ℝ},
+  ContinuousOn e (Set.Icc a b) →
+    MeasureTheory.IntegrableOn α (Set.Icc a b) MeasureTheory.volume →
+      MeasureTheory.IntegrableOn β (Set.Icc a b) MeasureTheory.volume →
+        (∀ s ∈ Set.Icc a b, ∀ t ∈ Set.Icc a b, s ≤ t → e t - e s ≤ ∫ (τ : ℝ) in s..t, β τ * e τ + α τ) →
+          ∀ t ∈ Set.Icc a b,
+            e t ≤ e a * Real.exp (∫ (τ : ℝ) in a..t, β τ) + ∫ (s : ℝ) in a..t, α s * Real.exp (∫ (τ : ℝ) in s..t, β τ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.le_add_integral_exp_of_sub_le_integral_l1
+
+/--
+info: @ODE.le_add_integral_exp_of_hasDerivWithinAt_right_le : ∀ {e α β : ℝ → ℝ} {a b : ℝ} {e' : ℝ → ℝ},
+  ContinuousOn e (Set.Icc a b) →
+    (∀ t ∈ Set.Ioo a b, HasDerivWithinAt e (e' t) (Set.Ioi t) t) →
+      MeasureTheory.IntegrableOn α (Set.Icc a b) MeasureTheory.volume →
+        MeasureTheory.IntegrableOn β (Set.Icc a b) MeasureTheory.volume →
+          (∀ t ∈ Set.Ioo a b, e' t ≤ β t * e t + α t) →
+            ∀ t ∈ Set.Icc a b,
+              e t ≤ e a * Real.exp (∫ (τ : ℝ) in a..t, β τ) + ∫ (s : ℝ) in a..t, α s * Real.exp (∫ (τ : ℝ) in s..t, β τ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.le_add_integral_exp_of_hasDerivWithinAt_right_le
+
+/--
+info: @ODE.le_add_integral_exp_of_ae_hasDerivAt_le : ∀ {e α β : ℝ → ℝ} {a b : ℝ} {e' : ℝ → ℝ},
+  AbsolutelyContinuousOnInterval e a b →
+    MeasureTheory.IntegrableOn α (Set.Icc a b) MeasureTheory.volume →
+      MeasureTheory.IntegrableOn β (Set.Icc a b) MeasureTheory.volume →
+        (∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b), HasDerivAt e (e' t) t) →
+          (∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b), e' t ≤ β t * e t + α t) →
+            ∀ t ∈ Set.Icc a b,
+              e t ≤ e a * Real.exp (∫ (τ : ℝ) in a..t, β τ) + ∫ (s : ℝ) in a..t, α s * Real.exp (∫ (τ : ℝ) in s..t, β τ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.le_add_integral_exp_of_ae_hasDerivAt_le
+
+/--
+info: @ODE.IsCaratheodoryBoundedOn.solution_ae_hasDerivAt : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : ProperSpace E] {f : ℝ → E → E} {a b t₀ : ℝ} {m : ℝ → ℝ}
+  (hf : ODE.IsCaratheodoryBoundedOn f a b m) (ht₀ : t₀ ∈ Set.Icc a b) (x₀ : E),
+  ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b),
+    HasDerivAt (hf.solution ht₀ x₀) (f t (hf.solution ht₀ x₀ t)) t
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsCaratheodoryBoundedOn.solution_ae_hasDerivAt
+
+/--
+info: @ODE.isCaratheodoryBoundedOn_iff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] (f : ℝ → E → E) (a b : ℝ) (m : ℝ → ℝ),
+  ODE.IsCaratheodoryBoundedOn f a b m ↔
+    a ≤ b ∧
+      MeasureTheory.IntegrableOn m (Set.Icc a b) MeasureTheory.volume ∧
+        (∀ (x : E), MeasureTheory.AEStronglyMeasurable (fun t ↦ f t x) (MeasureTheory.volume.restrict (Set.Icc a b))) ∧
+          (∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b), Continuous (f t)) ∧
+            ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc a b), ∀ (x : E), ‖f t x‖ ≤ m t
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.isCaratheodoryBoundedOn_iff
+
+/--
+info: @ODE.IsCaratheodoryBoundedOn.solution_initial : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : ProperSpace E] {f : ℝ → E → E} {a b t₀ : ℝ} {m : ℝ → ℝ}
+  (hf : ODE.IsCaratheodoryBoundedOn f a b m) (ht₀ : t₀ ∈ Set.Icc a b) (x₀ : E), hf.solution ht₀ x₀ t₀ = x₀
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsCaratheodoryBoundedOn.solution_initial
+
+/--
+info: @ODE.IsCaratheodoryBoundedOn.solution_mem_closedBall : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : ProperSpace E] {f : ℝ → E → E} {a b t₀ : ℝ} {m : ℝ → ℝ}
+  (hf : ODE.IsCaratheodoryBoundedOn f a b m) (ht₀ : t₀ ∈ Set.Icc a b) (x₀ : E) (t : ℝ),
+  hf.solution ht₀ x₀ t ∈ Metric.closedBall x₀ (∫ (s : ℝ) in Set.Icc a b, m s)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsCaratheodoryBoundedOn.solution_mem_closedBall
+
+/--
+info: @ODE.IsCaratheodoryBoundedOn.solution_eq_add_intervalIntegral : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : ProperSpace E] {f : ℝ → E → E} {a b t₀ : ℝ} {m : ℝ → ℝ}
+  (hf : ODE.IsCaratheodoryBoundedOn f a b m) (ht₀ : t₀ ∈ Set.Icc a b) (x₀ : E) {t : ℝ},
+  t ∈ Set.Icc a b → hf.solution ht₀ x₀ t = x₀ + ∫ (s : ℝ) in t₀..t, f s (hf.solution ht₀ x₀ s)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.IsCaratheodoryBoundedOn.solution_eq_add_intervalIntegral
+
+/--
+info: ODE.not_isCaratheodoryLipschitzOn_peanoCaratheodoryField : ∀ (k : ℝ → ℝ),
+  ¬ODE.IsCaratheodoryLipschitzOn ODE.peanoCaratheodoryField 0 1 k
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.not_isCaratheodoryLipschitzOn_peanoCaratheodoryField
+
+/--
+info: ODE.gronwall_counterexample_indicator_Ioi : have e := (Set.Ioi 0).indicator fun x ↦ 1;
+MeasureTheory.IntegrableOn e (Set.Icc 0 1) MeasureTheory.volume ∧
+  e 0 = 0 ∧
+    (∀ t ∈ Set.Ioo 0 1, DifferentiableAt ℝ e t ∧ deriv e t ≤ 0 * e t + 0) ∧
+      ¬e 1 ≤ e 0 * Real.exp (∫ (x : ℝ) in 0..1, 0) + ∫ (s : ℝ) in 0..1, 0 * Real.exp (∫ (x : ℝ) in s..1, 0)
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.gronwall_counterexample_indicator_Ioi
+
+/--
+info: @ODE.not_isCaratheodoryBoundedOn_id : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [NormedSpace ℝ E] [Nontrivial E]
+  (m : ℝ → ℝ), ¬ODE.IsCaratheodoryBoundedOn (fun x x_1 ↦ x_1) 0 1 m
+-/
+#guard_msgs (whitespace := lax) in
+#check @ODE.not_isCaratheodoryBoundedOn_id

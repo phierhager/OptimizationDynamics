@@ -2,6 +2,18 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"ContinuousMap.isCompact_closure_range_of_equicontinuous" = "Arzelà–Ascoli compactness for standard continuous maps with a common compact range"
+"MeasureTheory.AEStronglyMeasurable.apply_of_forall_of_continuousAt" = "Strong measurability of Carathéodory superposition from measurable sections and pointwise continuity"
+"ODE.IsCaratheodoryBoundedOn.aestronglyMeasurable_comp" = "Derived measurability of bounded Carathéodory fields along almost everywhere strongly measurable maps"
+"ODE.IsCaratheodoryBoundedOn.integrableOn_comp_of_aestronglyMeasurable" = "Derived integrability of bounded Carathéodory superposition under an integrable field envelope"
+"ODE.isCaratheodoryBoundedOn_comp_of_memLp_two" = "Bounded Carathéodory regularity of coupled feedback fields from original L² growth data"
+"ODE.isCaratheodoryLipschitzOn_comp_of_memLp_two" = "Integrable Lipschitz coefficients of coupled feedback fields from original L² moduli"
+"ODE.isCaratheodoryLipschitzOn_comp_of_memLp_two_bound" = "Combined L² growth and Lipschitz data derive whole-interval feedback-field regularity"
+"ODE.IsCaratheodoryBoundedOn.exists_solution_of_mem_Icc" = "Constructed Carathéodory–Peano solution from any initial time on a proper real normed space"
+"ODE.le_add_integral_exp_of_sub_le_integral_l1" = "Signed L¹ variation-of-constants comparison from continuous two-point increment inequalities"
+"ODE.le_add_integral_exp_of_hasDerivWithinAt_right_le" = "Signed L¹ comparison from interior right derivatives and endpoint continuity"
+"ODE.le_add_integral_exp_of_ae_hasDerivAt_le" = "Signed L¹ comparison from absolute continuity and an almost everywhere differential inequality"
+"ODE.IsCaratheodoryBoundedOn.solution_ae_hasDerivAt" = "Actual selected non-Lipschitz Carathéodory–Peano paths satisfy the original ODE almost everywhere"
 "IntervalIntegrable.absolutelyContinuousOnInterval_intervalIntegral_banach" = "Absolute continuity of Banach-valued indefinite Bochner integrals"
 "ODE.le_mul_exp_integral_of_le_add_integral_mul_l1" = "Forward integral Grönwall inequality with an integrable nonnegative coefficient"
 "ODE.le_mul_exp_integral_of_le_add_integral_mul_l1_right" = "Backward integral Grönwall inequality with an integrable nonnegative coefficient"

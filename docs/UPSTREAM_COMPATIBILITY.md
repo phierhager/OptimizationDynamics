@@ -1091,3 +1091,28 @@ A further theorem gives ordinary unique existence on the standard `C(Icc a b,E)`
 space, and differential-equation uniqueness and actual-path estimates yield
 mutual inverse endpoint maps. The [guide](CARATHEODORY.md) records the hypotheses,
 the constructed outputs, and the remaining local-domain and Peano scope.
+
+## Bounded non-Lipschitz Carathéodory–Peano construction
+
+The [Peano source](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Analysis/ODE/CaratheodoryPeano.lean)
+was read in full at the same Apache-2.0 revision (993 lines, blob
+`9c8418f84aafe1b96da5acfc226e762430d91373`). Selected bounded-field, coupled L²,
+Picard/Schauder, signed L¹ comparison and concrete witness arguments are adapted.
+The final TauCeti Cantor-function example is outside this selection.
+
+The native API audit supplies generic superposition measurability from simple
+functions and finite measurable fibers, with continuity only almost everywhere
+at the composed point. This shared theorem also replaces the earlier time-grid
+composition proof in the Lipschitz module, preserving its public statement.
+Native compact-range Arzelà–Ascoli transfers through the standard isometry
+between compact-source continuous maps and bounded continuous maps. The existing
+local Schauder theorem and native compact-set integrable-product API are reused.
+No TauCeti dependency or toolchain change is introduced.
+
+On proper real normed spaces, genuine field regularity and an integrable global
+value envelope construct AC solutions from any initial time. The exposed curve
+chooses from public proved existence; private Picard bodies remain internal.
+Regressions prove a nonconstant actual chosen path, two distinct explicit
+solutions from the same initial value, failure of every old Lipschitz weight,
+and signed-coefficient decay. The [guide](CARATHEODORY.md) states the compactness,
+global-envelope, comparison and remaining local-domain scope.

@@ -49,10 +49,20 @@
       "status": "primary source unavailable: HTTPS destination policy denied; host-grant confirmation did not complete",
       "access_checks_2026_12_16": [
         "Connected Google Drive searches for shtukas, Arithmetic Tensor Geometry, and the supplied PDF filenames returned no matching files.",
-        "Parallel web-search/PDF tools were offered for connection after the research checkpoint; connection is not confirmed. Independent research continues."
+        "Parallel web-search/PDF tools were offered for connection after the research checkpoint; connection is not confirmed. Independent research continues.",
+        "Cycle 3: a fresh request in the resumed environment returned HTTP 403 for both the Ulam primary PDF and Scholze's Gestalten URL; neither primary was retrieved."
       ],
       "reported_sha256_from_secondary_source_not_verified": "9288b5471eaed7db31e592e826bb8657de0a37c0e0dedf5f15ee6d3413ad3ba1",
       "external_kernel_replay": false
+    },
+    {
+      "key": "QUANTIZATION-PRIOR-ART",
+      "references": [
+        "Gray and Neuhoff, Quantization (1998)",
+        "Ibaraki and Katoh, Resource Allocation Problems (1988)",
+        "Tsybakov, Introduction to Nonparametric Estimation (2009)"
+      ],
+      "status": "metadata and comparison queue only; primary papers/books and exact locators not retrieved; classical ingredients are not claimed as discoveries"
     },
     {
       "key": "HEIGHTS",

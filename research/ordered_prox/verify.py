@@ -10,13 +10,8 @@ from pathlib import Path
 from typing import Any
 
 
-def verify(data: dict[str, Any]) -> dict[str, Any]:
-    """Check pooling KKT conditions, repair error, and optimal envelope bits.
-
-    No PAVA implementation, optimizer, sigmoid, or floating-point arithmetic
-    is imported. The certificate concerns mathematical sigmoid probabilities,
-    not rounding in an eventual transcendental library call.
-    """
+def verify_structure(data: dict[str, Any]) -> tuple[tuple[Q, ...], list[Q], list[Q]]:
+    """Check the exact ordered input and pooling KKT certificate."""
     x, t = tuple(map(Q, data["positions"])), tuple(map(Q, data["scores"]))
     if not x or len(x) != len(t) or any(a >= b for a, b in pairwise(x)):
         raise ValueError("invalid ordered problem")
@@ -47,6 +42,18 @@ def verify(data: dict[str, Any]) -> dict[str, Any]:
         expected_start = stop
     if expected_start != len(weights):
         raise ValueError("incomplete block partition")
+    return x, pooled_weights, truth
+
+
+def verify(data: dict[str, Any]) -> dict[str, Any]:
+    """Check pooling KKT conditions, repair error, and optimal envelope bits.
+
+    No PAVA implementation, optimizer, sigmoid, or floating-point arithmetic
+    is imported. The certificate concerns mathematical sigmoid probabilities,
+    not rounding in an eventual transcendental library call.
+    """
+    _, pooled_weights, truth = verify_structure(data)
+    blocks = data["blocks"]
     bits = data["bits"]
     rounded, repaired = list(map(Q, data["rounded_logits"])), list(map(Q, data["repaired_logits"]))
     if any(len(z) != len(blocks) for z in (bits, rounded, repaired)):

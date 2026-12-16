@@ -24,7 +24,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Independently verify saved rational certificates
-        run: python research/ordered_prox/verify.py research/ordered_prox/results/ordered_frontiers.json
+        run: |
+          python research/ordered_prox/verify.py research/ordered_prox/results/ordered_frontiers.json
+          python research/ordered_prox/verify_codec.py research/ordered_prox/results/rational_frontiers.json
       - run: pip install -r research/ordered_prox/requirements.txt
       - name: Check spectral identity, pooling, precision repair, and bit budgets
         run: python -m unittest discover -s research/ordered_prox -p 'test_*.py' -v

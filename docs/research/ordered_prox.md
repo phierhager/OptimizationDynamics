@@ -117,6 +117,9 @@ library's final sigmoid evaluations is **not** included. The code reports
 float64 probabilities for convenience, while its certificates retain exact
 rational logits. A complete production guarantee still needs to charge and
 bound the final transcendental evaluation and output representation.
+Cycle 3 supplies an alternative [finite rational codec](rational_codec.md)
+with a different conservative bound and complete packet accounting. The
+earlier float64/logit certificate retains its original, narrower meaning.
 
 ### A matching bit-budget certificate for the envelope
 

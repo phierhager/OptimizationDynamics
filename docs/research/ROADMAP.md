@@ -1,7 +1,7 @@
 # Optimization frontier research roadmap
 
 Updated 16 December 2026. Working branch: `codex/resource-frontier`, based on
-`af0bc3856c05606cb076cdc7c18a76c3d499ef2d`. Cycles 1–2 are checkpoints of
+`af0bc3856c05606cb076cdc7c18a76c3d499ef2d`. Cycles 1–3 are checkpoints of
 an ongoing goal, not completion of M1–M7.
 
 ## Current evidence
@@ -34,6 +34,12 @@ an ongoing goal, not completion of M1–M7.
   repair, and bit-envelope certificates; the analytic precision composition
   is Lean checked. A sharp `l1` conditioning obstruction and a spatial-energy
   FTRL consequence have written proofs, with priority and formalization pending.
+- **Cycle 3:** a square-root-odds codec produces exact rational probabilities
+  with a Lean-checked scalar error bound and conditional weighted composition.
+  Sixteen certificates cover uniform/mixed packets on the same eight inputs.
+  Complete dense-case packets save 14.49%; a classical water-filling planner
+  reduces decoding work relative to per-bit greedy. The uniform decoder remains
+  faster. See [finite output and resource accounting](rational_codec.md).
 - **M7, open:** no unified compute/communication/precision/memory/energy frontier
   and no hardware speed or energy improvement has been established.
 
@@ -42,7 +48,7 @@ an ongoing goal, not completion of M1–M7.
 | Priority | Investigation | Success or rejection criterion |
 | --- | --- | --- |
 | 1 | Audit prior art on geometry-aware precision allocation, interval uncertainty, and inexact optimization | Identify which statements are genuinely new; reclassify known ones and cite exact locators |
-| 2 | Complete ordered-prox numerical and representation guarantees | Bound final sigmoid/output rounding, include sign/integer/plan bits and construction cost, and report end-to-end certified errors |
+| 2 | Validate the finite ordered-prox codec on an actual application | Charge shared-site setup and any required proof transport; compare total compute, communication and memory against established codecs. Tighten the conservative scalar constant if it changes the attainable frontier |
 | 3 | Implement and test ordered full-information learning | Verify the spatial-energy regret and rounding terms; compare grids and compute/precision costs against tuned entropy and metric-aware baselines |
 | 4 | Scale general precision allocation with structured or SDP certificates | Report certified gaps and discovery/verification overhead; retain the proven linear-certificate counterexample |
 | 5 | Complete the Ulam/ACU/Scholze primary-source reconstruction | Pin bytes and declarations, separate existence from axiomatic consequences, and specify any transport into the library |
@@ -54,13 +60,15 @@ an ongoing goal, not completion of M1–M7.
 The parallel `codex/p0-p1-p2-formalization` branch was inspected read-only at
 `e8e2223` and rechecked at `abd2dc11636559488ecc781fd1d6e530a89cb8e9`.
 Cycle 2 rechecked `a2458610c3ed6d7f64ee891d869d8ddd4f873a98`.
+Cycle 3 rechecked `6bf23f2eec93709c2a2819d1e09fcb9e0f842933`.
 Only `OptimizationDynamics/All.lean` overlaps its changed paths. Its
 established-result modules are not edited. New formal material
 belongs to `Complexity/Precision` and `LowerBound/Precision`; executable research
 belongs to `research/precision` and `research/ordered_prox`; records belong to
 `docs/research`. The collinear analytic module is in `Geometry/OrderedSimplex`.
-No existing
-definitions or public signatures change. The only necessary common import
+Finite Bernoulli coding belongs to `Geometry/Simplex`; its weighted precision
+composition is in `Complexity/Precision`. No existing definitions or public
+signatures change. The only necessary common import
 change is generated coverage in `OptimizationDynamics/All.lean`.
 
 The modules stay opt-in through their individual imports. They are preliminary
@@ -73,3 +81,4 @@ See [results](RESULTS.md), [bibliography](BIBLIOGRAPHY.md), and
 [precision theory and experiments](precision.md). The
 [validation checkpoint](VALIDATION.md) records completed checks and their scope.
 The [cycle 2 validation](VALIDATION_CYCLE2.md) covers the ordered spectral prox.
+The [cycle 3 validation](VALIDATION_CYCLE3.md) covers finite rational output.

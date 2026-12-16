@@ -30,6 +30,9 @@ has been studied.
 | PAVA | F. M. T. A. Busing, *Monotone Regression: A Simple and Fast O(n) PAVA Implementation*, J. Statistical Software, Code Snippets 102(1) (2022), 1–25, [DOI](https://doi.org/10.18637/jss.v102.c01) | Established linear-time method, explicitly credited and used as a SciPy baseline; installed SciPy documentation read |
 | ISO-BREGMAN | A. I. Jordan, A. Mühlemann and J. F. Ziegel, *Characterizing the optimal solutions to the isotonic regression problem for identifiable functionals*, Ann. Inst. Stat. Math. 74 (2022), 489–514, [DOI](https://doi.org/10.1007/s10463-021-00808-0) | Prior-art baseline for generalized isotonic objectives; reference and invariance statement read in installed SciPy documentation, full paper pending |
 | ZATOR-ENTROPY | [A shared entropy estimate in rational abc and ERH](https://github.com/faccroot/lean-proof-atlas/blob/46146043dd9ee5c0b1e76e77c21673ba813fca0c/docs/entropy.md), Zator research note, 14 December 2026 | Read secondary analysis; identifies the established cumulative paired entropy, logistic quantile representation, and Gaussian-filtration application; not an independent replay of ACU proofs |
+| GRAY-NEUHOFF | R. M. Gray and D. L. Neuhoff, *Quantization*, IEEE Transactions on Information Theory 44(6) (1998), 2325–2383, [DOI](https://doi.org/10.1109/18.720541) | Prior-art queue for scalar companding and finite codebooks; primary paper and exact comparison locators pending |
+| IBARAKI-KATOH | T. Ibaraki and N. Katoh, *Resource Allocation Problems: Algorithmic Approaches*, MIT Press, 1988 | Established discrete allocation/water-filling literature; full primary audit pending. Neither marginal greedy nor water filling is claimed as new |
+| TSYBAKOV | A. B. Tsybakov, *Introduction to Nonparametric Estimation*, Springer, 2009 | Prior-art queue for Pinsker and chi-square comparisons and covering arguments; exact primary locators pending. The scalar inequalities used in Q-01 are directly proved in Lean |
 
 Before making a priority claim for P-02/P-03, audit the interval-analysis,
 robust optimization, quantization/transform-coding, and inexact-solver
@@ -41,3 +44,8 @@ Cycle 2 explicitly rejects a novelty claim for cumulative paired entropy,
 PAVA, or the classical isotonic/Bregman principle. Priority review of the
 spectral specialization, sharp geometry statement, and mixed-precision
 composition is still incomplete.
+
+Cycle 3 adds a finite rational coding composition and full packet accounting.
+Classical companding, KL inequalities, covering arguments, and water filling
+are explicitly credited; a new spectral application or implementation alone
+does not establish priority for those ingredients.

@@ -21,6 +21,18 @@ describes novelty status. The distinction is intentional.
 | O-04 | Locally derived sharp geometry, paper proof | Best `l1` strong-convexity constant is `(Σ 1/d_i)⁻¹`, hence `S/(n-1)²` on a uniform grid. An explicit Hessian construction approaches equality | Lean formalization and full prior-art audit pending; refutes an unqualified dimension-independent `l1` acceleration claim |
 | O-05 | Standard FTRL specialization and precision consequence, paper proof | Spatial loss energy gives regret ≤`S ln(2)/η + η Σ E(g_t)/8`; repaired uniform `b`-bit logits add at most `LS T 2⁻ᵇ/8` for `L`-Lipschitz losses | Full-information model; online implementation and complete formal proof pending. `sqrt(T)` minimax order is classical, not newly discovered |
 
+## Finite rational output and resource accounting
+
+See [the full codec proof, format, and measurements](rational_codec.md).
+
+| ID | Status | Statement / evidence | Scope / limitation |
+| --- | --- | --- | --- |
+| Q-01 | Locally derived analytic bound, Lean checked | Square-root-odds coding with radius `9/(16*2^b)` gives Bernoulli KL at most `16*4^-b`, including endpoint outputs and unbounded logits | Conservative constant; standard KL/companding ingredients; priority not audited |
+| Q-02 | Written composition proof and exact instance verification; conditional Lean theorem | Weighted probability PAVA contracts KL toward ordered truth, giving actual rational-output gap `16 sum D*4^-b` | Lean takes contraction explicitly; full spectral identification, PAVA proof, Taylor routine, and Python decoder are not fully formalized |
+| Q-03 | Standard covering argument, written proof | One-cut fixed codebooks need `0.5 log2(S/epsilon)-O(1)` bits, matching the finite grid's precision exponent | Classical Pinsker/covering reasoning, not a new lower-bound technique; no unrestricted multi-block or wire lower bound |
+| Q-04 | Reproducible complete-packet improvement in a specified protocol | At 1,024 dense sites: 14,536 versus 17,000 bits, including header/digests, partition, all index/endpoint bits and padding; 16 certificates pass on eight inputs | Shared exact sites, source scores at encoder; setup, proof transport and application framing are additional costs. Sparse gains mostly disappear after overhead |
+| Q-05 | Standard water-filling specialization, written proof and measurements | Same canonical plan as per-bit greedy using `O(B log B)` heap/comparison operations and fewer than `4B/3` removals. Recorded dense decoder about 0.030 s versus 0.155 s with the per-bit heap | Rational bit complexity remains; local three-run medians. Uniform decoder is still faster at about 0.016 s; no state-of-the-art runtime claim |
+
 ## Rejected or unsupported approaches
 
 - **F-01:** using an integral of flattening log ranks as a spectral point on
@@ -48,6 +60,15 @@ describes novelty status. The distinction is intentional.
 - **F-08:** exact rational certification is not a runtime improvement over an
   optimized C PAVA. The benchmark includes that stronger baseline and records
   planning and verification overhead separately.
+- **F-09:** fractional-bit savings do not equal complete communication savings.
+  Q-04 counts an actual packet and finds zero savings on three sparse cases.
+  Its 14.49% dense-case reduction and O-03's 29.25% refer to different models.
+- **F-10:** an optimal precision budget alone cannot certify regenerated
+  decoding. Equal-cost plans can change field boundaries; Q-04 verifies the
+  canonical tie order and tests a swapped optimal allocation.
+- **F-11:** smaller packets do not establish lower compute, memory or energy
+  in general. Regeneration consumes compute; rational numerators/denominators
+  and peak Python allocations are reported separately. Energy is unmeasured.
 
 No conjecture has been promoted to a proved theorem by a benchmark. No claim
 of a world-first discovery, stronger unrestricted oracle complexity, general

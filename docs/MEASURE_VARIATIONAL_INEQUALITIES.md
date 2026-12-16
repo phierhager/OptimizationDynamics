@@ -68,8 +68,10 @@ identities, quantified scope and independent continuous-state calculations. No
 mathematical originality, priority, first-formalization or external novelty-survey
 claim is made. Permanent IDs follow the [result registry](RESULT_REGISTRY.md).
 
-Entry 23.11 is Partial. General monotone fields without this finite-feature
-potential representation, further measure constraints, noncompact states,
-unbounded or nonsmooth energies, quantitative algorithms and full-law uniqueness
-under suitable additional hypotheses remain. No displacement-convexity,
+Entry 23.11 is Checked at the
+[general compact-state continuous-field scope](GENERAL_MEASURE_VARIATIONAL_INEQUALITIES.md),
+which constructs arbitrary native field VIs and
+strict measure-monotonicity full-law uniqueness. This guide retains the original
+moment-energy special case. Further measure constraints, noncompact states,
+unbounded or nonsmooth energies and quantitative algorithms remain. No displacement-convexity,
 Wasserstein-gradient-flow, PDE or mean-field-learning conclusion is inferred.

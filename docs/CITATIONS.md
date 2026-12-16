@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 685 literature results, 2 tagged-original candidates, 513 folklore facts.
+Summary: 685 literature results, 2 tagged-original candidates, 522 folklore facts.
 
 ## Results from the literature
 
@@ -906,15 +906,24 @@ Novelty and theorem authorship require separate review in the [result registry](
 | `OptimizationDynamics.McKeanVlasovUpdate.trajectoryMeasure_marginal` | Every sampled coordinate of the constructed infinite path has exactly the current nonlinear population law used in the original update. No path law, output moment, marginal recurrence or population consistency is assumed. |
 | `OptimizationDynamics.McKeanVlasovUpdate.trajectory_stationary_convergence` | The actual self-consistent sampled marginals converge at the original combined geometric W1 rate and natively weakly to the constructed nonlinear stationary law. Its existence and finite moment are conclusions of the raw data. |
 | `OptimizationDynamics.MeasureVI.continuous_energy` | Native weak continuity of the original moment energy on compact states. |
+| `OptimizationDynamics.MeasureVI.continuous_kernelField` | Original continuous kernel and potential data derive continuity from native weak probabilities into the uniform topology of continuous state costs. No field-continuity certificate is supplied. |
 | `OptimizationDynamics.MeasureVI.energy_gap` | The exact native energy gap is the original first-variation pairing plus half the squared feature-moment difference. Every competing native probability is retained. |
 | `OptimizationDynamics.MeasureVI.energy_mixture` | The energy of the actual original native mixture has an exact quadratic expansion, with the stated first variation as its linear term. |
+| `OptimizationDynamics.MeasureVI.existsUnique_field_solution` | **Unique native probability VI under strict measure monotonicity.** Original field continuity constructs a solution; strict monotonicity of its actual native pairing proves full-law uniqueness. |
+| `OptimizationDynamics.MeasureVI.exists_field_solution` | **Constructed general native probability VI.** Every original weak-to-uniform continuous state-cost field on a nonempty compact metric Borel state space has an actual native probability VI solution against every original native competitor. No potential, finite- feature representation, monotonicity, minimizer or VI certificate is supplied. |
+| `OptimizationDynamics.MeasureVI.exists_kernel_solution` | **Constructed original continuous-kernel probability VI.** Original continuous state potential and interaction kernel on a nonempty compact metric Borel state space construct a native VI solution against every native probability. Weak-to-uniform field continuity and all integrability are derived; no kernel symmetry, monotonicity, potential representation or optimizer is supplied. |
 | `OptimizationDynamics.MeasureVI.exists_solution` | **Constructed native compact probability VI solution.** Original continuous potential and feature data on a nonempty compact Hausdorff Borel state space construct a native probability satisfying the measure VI and minimizing the original energy over every competing native probability. Neither a minimizer nor a VI or gap certificate is supplied. |
+| `OptimizationDynamics.MeasureVI.field_solution_ae_eq` | An original native field VI solution attains its minimum state-cost level almost everywhere under its own law. Integrability and the zero integral are derived. |
+| `OptimizationDynamics.MeasureVI.field_solution_minimum_level` | The solution expected state cost is attained at an actual original state and is a global minimum of the frozen original field. The native probability and proved almost-everywhere identity derive a witness. |
+| `OptimizationDynamics.MeasureVI.field_solution_unique` | Strict monotonicity of the actual native measure pairing gives equality of the full original probability laws of any two VI solutions. No finite-feature representation is required. |
 | `OptimizationDynamics.MeasureVI.firstVariation_ae_eq` | At an original native VI solution, the actual first variation equals its minimum level almost everywhere. The zero integral and integrability are derived. |
 | `OptimizationDynamics.MeasureVI.firstVariation_monotone` | The original native first-variation field has a nonnegative measure pairing for every two native probabilities. The squared-moment identity proves monotonicity. |
 | `OptimizationDynamics.MeasureVI.integral_firstVariation` | The actual native first-variation integral equals the original potential integral and the feature-moment pairing. All integrability is derived. |
 | `OptimizationDynamics.MeasureVI.integral_mixture` | Integration of any original continuous function against the actual native probability mixture is the corresponding affine combination. Compactness derives integrability. |
+| `OptimizationDynamics.MeasureVI.isFieldSolution_iff_pointwise` | The original native field VI is equivalent to a pointwise global lower bound by the candidate expected cost. Native Dirac competitors derive necessity. |
 | `OptimizationDynamics.MeasureVI.isSolution_iff_minimum` | **Native measure VI and original global optimality.** For the original continuous potential and finite continuous features, the measure-valued VI is equivalent to minimum energy against every original native probability. The necessary condition is derived along actual feasible native mixtures. |
 | `OptimizationDynamics.MeasureVI.isSolution_iff_pointwise` | The original measure VI is equivalent to a global pointwise lower bound for the actual first variation by its value at the candidate probability. Native Dirac competitors derive necessity. |
+| `OptimizationDynamics.MeasureVI.kernelField_apply` | The constructed field is exactly the original state potential plus the original native interaction integral. |
 | `OptimizationDynamics.MeasureVI.moments_unique` | All original native VI solutions have identical feature expectations. This does not assert equality of the full probability laws. |
 | `OptimizationDynamics.MeasureVI.monotonicity_identity` | The actual native monotonicity pairing of the first variations is exactly the squared feature-moment difference. |
 | `OptimizationDynamics.MirrorMapOn.hasDerivWithinAt_fenchelCoupling` | Along a score path differentiable within a set `S ⊆ ℝ`, the Fenchel coupling to a fixed `p` changes at rate `y' (Q y - p)`. |

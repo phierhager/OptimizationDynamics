@@ -2,6 +2,11 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+# General native compact probability continuous-field variational inequalities
+"OptimizationDynamics.MeasureVI.exists_field_solution" = "Constructed general native compact probability variational inequality"
+"OptimizationDynamics.MeasureVI.existsUnique_field_solution" = "Unique native probability VI under strict measure monotonicity"
+"OptimizationDynamics.MeasureVI.exists_kernel_solution" = "Constructed original continuous-kernel native probability VI"
+
 # Native compact probability moment-energy variational inequalities
 "OptimizationDynamics.MeasureVI.isSolution_iff_minimum" = "Native probability moment-energy VI and global minimum equivalence"
 "OptimizationDynamics.MeasureVI.exists_solution" = "Constructed native compact probability moment-energy VI solutions"

@@ -5,9 +5,9 @@ This work covers the 64 objectives in sections 20, 23, and 24 of
 its entire transport and measure-optimization scope is included here. An assessed
 missing theorem is **Open**. **Partial** records an actual restricted theorem or
 an explicitly conditional interface; neither means that the full objective is done.
-The audited P2 snapshot has 2 Checked, 43 Partial and 19 Open entries. The Checked
-gluing and optimal-plan entries have their finite standard-Borel and probability/Polish
-cost scopes recorded in their evidence.
+The audited P2 snapshot has 3 Checked, 42 Partial and 19 Open entries. The Checked
+gluing, optimal-plan and native measure-VI entries have their finite standard-Borel,
+probability/Polish cost and compact metric continuous-field scopes recorded in their evidence.
 
 ## Foundations and provenance
 
@@ -855,6 +855,48 @@ nonsmooth energies and quantitative algorithms remain. Feature-moment
 uniqueness alone gives no full-law uniqueness. No mathematical originality
 claim is made.
 
+## Milestone 32: general native continuous-field probability VIs
+
+[General native probability VIs](GENERAL_MEASURE_VARIATIONAL_INEQUALITIES.md)
+construct an actual solution for every weak-to-uniform continuous original
+state-cost field over every native probability on a nonempty compact metric
+Borel state space. The domain can be infinite. Every original native probability
+remains a competitor. A potential, finite-feature representation, monotonicity,
+optimizer or VI certificate is absent from the existence hypotheses.
+
+The construction embeds native probabilities by all their actual continuous
+integrals into a real product space. Native weak compactness and integral
+extensionality give a homeomorphism onto the original image; actual native
+mixtures derive convexity. Continuous recovery of the original native law and
+native parametric integration discharge the existing topological Ky Fan VI
+hypotheses. The resulting coordinate solution is an actual original native law
+with the original native competitor pairings.
+
+Original continuous state potentials and interaction kernels additionally derive
+weak-to-uniform field continuity through native integration and currying.
+Native Dirac comparisons give pointwise minimum-cost bounds, almost-everywhere
+equality and an original state attaining the frozen minimum. Strict monotonicity
+of the actual native measure pairing constructs a unique full probability law.
+The prior moment-energy definitions and their exact gap theorems are preserved.
+
+Independent interval calculations use the original nonsymmetric polynomial
+interaction `xy²+2x²y`, reciprocal costs `1` and `-1`, a negative native monotonicity
+pairing and two proved distinct native solutions. A state-continuous threshold
+field has no native VI solution because its population dependence is discontinuous.
+Original two-state diagonal interactions identify the actual native field with
+singleton masses. The native pairing is a squared atom-weight difference;
+reconstruction proves strictness and the actual unique-solution constructor is
+forced to return the original uniform law with masses `1/2` and `1/2`.
+
+Nine public folklore proofs and three indexed headlines have eleven public
+contracts appended after all 1,344 earlier pins. Original theorem identities,
+proof revisions and publication metadata are preserved. Entry 23.11 advances
+Partial→Checked at the compact metric continuous-field scope; P2 becomes
+3 Checked, 42 Partial, 19 Open. Noncompact states with coercivity or moment
+constraints, further feasible measure constraints, weaker field regularity and
+quantitative algorithms remain separate scope. No mathematical originality
+claim is made.
+
 ## Incorporated upstream foundation
 
 This branch incorporates upstream `5a39225424281a8e1bbfc128fa26a03b661b1469`,
@@ -1284,7 +1326,7 @@ Lindeberg or triangular-array results are separate scope.
 | Wasserstein barycenters | 23.10 | Milestone 19 constructs actual finite-family compact-state barycenters over the original measure domain and exact W2 metric. Extend existence to broader noncompact states, and prove uniqueness, structural optimality, stability and approximation results under discharged hypotheses. |
 | General measure optimization and JKO | 23.09–23.16 | The original JKO objective is identified with the constructed W2 metric in milestone 8; weak potential-energy semicontinuity and fixed-marginal compactness are proved in milestone 9, convex potential displacement inequalities in milestone 10, and finite-potential domain closure and original-step discrete EVIs on actual anchored W2 in milestone 11, constructed unique original-potential JKO minimizers in milestone 12, actual extended-potential minimizers without growth or input-energy bounds in milestone 13, compact-state minimizers for arbitrary weakly lower-semicontinuous nonnegative extended functionals in milestone 14, and noncompact-state minimizers from weakly compact finite energy sublevels in milestone 15. Establish actual entropy/interaction hypotheses, signed and broader penalty-based coercivity cases, then apply the proved W2 completeness to broader Wasserstein minimizers and continuum limits with discharged energy and slope hypotheses. |
 | Wasserstein robust optimization | 23.23 | Milestone 29 constructs an actual native worst-case law, attaining dual pair and W1 complementary slackness on finite metric spaces, including zero radius and zero source weights. Extend to continuous/noncompact state spaces, unbounded-payoff integrability, other Wasserstein orders and statistical or numerical guarantees. |
-| Measure-valued variational inequalities | 23.11 | Milestone 31 constructs actual native compact-space solutions for continuous potential and finite-feature moment energies, with VI–minimum equivalence, native gaps, monotonicity, pointwise/ae optimality and feature-moment uniqueness. Extend to general monotone fields, further measure constraints, noncompact states, unbounded or nonsmooth energies and quantitative algorithms. |
+| Measure-valued variational inequalities | 23.11 | Milestone 32 constructs native solutions for arbitrary weak-to-uniform continuous fields on compact metric Borel states, with derived original continuous-kernel fields, pointwise/ae/attained-state optimality and strict measure-monotonicity full-law uniqueness. Milestone 31 retains exact potential-energy gaps. Extend to noncompact coercive/moment settings, further feasible measure constraints, weaker field regularity and quantitative algorithms. |
 | Mean-field approximation and learning | 20.15–20.19, 23.21 | Milestone 16 constructs weighted discounted fictitious play, actual potential rates and full-history representative-agent gaps under explicit convex smooth-potential hypotheses. Extend to equal-weight, nonpotential and stochastic learning. Build actual finite-agent and particle laws, concentration/interaction and propagation estimates, then finite-population unilateral-deviation bounds. Representative-agent gaps do not establish propagation of chaos or finite-player approximate Nash guarantees. |
 | Measure differentiation and MFG PDEs | 20.02, 20.04, 20.11, 20.20–20.23 | Milestone 23 constructs actual discrete globally Lipschitz law-dependent dynamics and self-consistent infinite paths, with nonlinear stationary existence and convergence under strict combined sensitivity. Milestone 27 constructs actual real P2 law lifts, coherent mean/second-moment/variance Lions derivatives, native sum/chain rules and actual push-forward directional derivatives with W2 displacement bounds. Extend the scalar calculus to vector/Hilbert states, higher and intrinsic derivatives, then continuous-time SDE/PDE dynamics, weak forward equations, HJB verification and master/common-noise systems. Reuse validated P0/P1 ODE, stochastic-calculus and control progress. |
 | Elliptic realizations and discretized controls | 24.01–24.03, 24.06–24.09, 24.11–24.13, 24.16–24.18 | Milestones 24 and 28 construct native H² states, optimal controls and finite-player Nash equilibria for the concrete whole-space operator `I-(2π)⁻²Δ`, with H² tracking. Extend to bounded-domain H¹ spaces, traces, boundary controls, physical L² tracking and concrete PDE adjoints. Milestone 17 proves optimization with trial-space-independent rate and prefactor for the original abstract coercive weak data; discharge concrete finite-element approximation, coordinate-norm and inexact-solve hypotheses. |

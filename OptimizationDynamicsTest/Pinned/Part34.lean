@@ -316,3 +316,106 @@ info: @OptimizationDynamics.MeasureVI.firstVariation_monotone : ∀ {X : Type u_
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.MeasureVI.firstVariation_monotone
+
+/--
+info: @OptimizationDynamics.MeasureVI.IsFieldSolution : {X : Type u_1} →
+  [inst : MetricSpace X] →
+    [inst_1 : MeasurableSpace X] →
+      (MeasureTheory.ProbabilityMeasure X → C(X, ℝ)) → MeasureTheory.ProbabilityMeasure X → Prop
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeasureVI.IsFieldSolution
+
+/--
+info: @OptimizationDynamics.MeasureVI.kernelField : {X : Type u_1} →
+  [inst : MetricSpace X] →
+    [CompactSpace X] →
+      [inst_2 : MeasurableSpace X] →
+        [BorelSpace X] → C(X, ℝ) → C(X × X, ℝ) → MeasureTheory.ProbabilityMeasure X → C(X, ℝ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeasureVI.kernelField
+
+/--
+info: @OptimizationDynamics.MeasureVI.continuous_kernelField : ∀ {X : Type u_1} [inst : MetricSpace X]
+  [inst_1 : CompactSpace X] [inst_2 : MeasurableSpace X] [inst_3 : BorelSpace X] (V : C(X, ℝ)) (k : C(X × X, ℝ)),
+  Continuous (OptimizationDynamics.MeasureVI.kernelField V k)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeasureVI.continuous_kernelField
+
+/--
+info: @OptimizationDynamics.MeasureVI.kernelField_apply : ∀ {X : Type u_1} [inst : MetricSpace X] [inst_1 : CompactSpace X]
+  [inst_2 : MeasurableSpace X] [inst_3 : BorelSpace X] (V : C(X, ℝ)) (k : C(X × X, ℝ))
+  (μ : MeasureTheory.ProbabilityMeasure X) (x : X),
+  (OptimizationDynamics.MeasureVI.kernelField V k μ) x = V x + ∫ (y : X), k (x, y) ∂↑μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeasureVI.kernelField_apply
+
+/--
+info: @OptimizationDynamics.MeasureVI.isFieldSolution_iff_pointwise : ∀ {X : Type u_1} [inst : MetricSpace X] [CompactSpace X]
+  [inst_2 : MeasurableSpace X] [BorelSpace X] (F : MeasureTheory.ProbabilityMeasure X → C(X, ℝ))
+  (μ : MeasureTheory.ProbabilityMeasure X),
+  OptimizationDynamics.MeasureVI.IsFieldSolution F μ ↔ ∀ (x : X), ∫ (y : X), (F μ) y ∂↑μ ≤ (F μ) x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeasureVI.isFieldSolution_iff_pointwise
+
+/--
+info: @OptimizationDynamics.MeasureVI.field_solution_ae_eq : ∀ {X : Type u_1} [inst : MetricSpace X] [CompactSpace X]
+  [inst_2 : MeasurableSpace X] [BorelSpace X] (F : MeasureTheory.ProbabilityMeasure X → C(X, ℝ))
+  (μ : MeasureTheory.ProbabilityMeasure X),
+  OptimizationDynamics.MeasureVI.IsFieldSolution F μ → ∀ᵐ (x : X) ∂↑μ, (F μ) x = ∫ (y : X), (F μ) y ∂↑μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeasureVI.field_solution_ae_eq
+
+/--
+info: @OptimizationDynamics.MeasureVI.field_solution_unique : ∀ {X : Type u_1} [inst : MetricSpace X] [CompactSpace X]
+  [inst_2 : MeasurableSpace X] [BorelSpace X] (F : MeasureTheory.ProbabilityMeasure X → C(X, ℝ)),
+  (∀ (μ ν : MeasureTheory.ProbabilityMeasure X),
+      μ ≠ ν → ∫ (x : X), (F μ) x - (F ν) x ∂↑ν < ∫ (x : X), (F μ) x - (F ν) x ∂↑μ) →
+    ∀ {μ ν : MeasureTheory.ProbabilityMeasure X},
+      OptimizationDynamics.MeasureVI.IsFieldSolution F μ → OptimizationDynamics.MeasureVI.IsFieldSolution F ν → μ = ν
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeasureVI.field_solution_unique
+
+/--
+info: @OptimizationDynamics.MeasureVI.field_solution_minimum_level : ∀ {X : Type u_1} [inst : MetricSpace X] [CompactSpace X]
+  [inst_2 : MeasurableSpace X] [BorelSpace X] (F : MeasureTheory.ProbabilityMeasure X → C(X, ℝ))
+  (μ : MeasureTheory.ProbabilityMeasure X),
+  OptimizationDynamics.MeasureVI.IsFieldSolution F μ →
+    ∃ x, (F μ) x = ∫ (y : X), (F μ) y ∂↑μ ∧ ∀ (y : X), (F μ) x ≤ (F μ) y
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeasureVI.field_solution_minimum_level
+
+/--
+info: @OptimizationDynamics.MeasureVI.exists_field_solution : ∀ {X : Type u_1} [inst : MetricSpace X] [CompactSpace X]
+  [inst_2 : MeasurableSpace X] [inst_3 : BorelSpace X] [Nonempty X] (F : MeasureTheory.ProbabilityMeasure X → C(X, ℝ)),
+  Continuous F → ∃ μ, OptimizationDynamics.MeasureVI.IsFieldSolution F μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeasureVI.exists_field_solution
+
+/--
+info: @OptimizationDynamics.MeasureVI.existsUnique_field_solution : ∀ {X : Type u_1} [inst : MetricSpace X] [CompactSpace X]
+  [inst_2 : MeasurableSpace X] [inst_3 : BorelSpace X] [Nonempty X] (F : MeasureTheory.ProbabilityMeasure X → C(X, ℝ)),
+  Continuous F →
+    (∀ (μ ν : MeasureTheory.ProbabilityMeasure X),
+        μ ≠ ν → ∫ (x : X), (F μ) x - (F ν) x ∂↑ν < ∫ (x : X), (F μ) x - (F ν) x ∂↑μ) →
+      ∃! μ, OptimizationDynamics.MeasureVI.IsFieldSolution F μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeasureVI.existsUnique_field_solution
+
+/--
+info: @OptimizationDynamics.MeasureVI.exists_kernel_solution : ∀ {X : Type u_1} [inst : MetricSpace X]
+  [inst_1 : CompactSpace X] [inst_2 : MeasurableSpace X] [inst_3 : BorelSpace X] [Nonempty X] (V : C(X, ℝ))
+  (k : C(X × X, ℝ)),
+  ∃ μ, OptimizationDynamics.MeasureVI.IsFieldSolution (OptimizationDynamics.MeasureVI.kernelField V k) μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeasureVI.exists_kernel_solution

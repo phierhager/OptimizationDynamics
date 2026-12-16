@@ -30394,6 +30394,162 @@
       ]
     },
     {
+      "id": "ODR-218739d491fb5178bc691c3175995f8e",
+      "introduced": {
+        "commit": "6187c15c2fcc410b6ec3a61e3caed8ba82e96587",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/MeasureVI.lean",
+        "declaration_token": "isSolution_iff_pointwise",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.MeasureVI.isSolution_iff_pointwise",
+      "bindings": [
+        "OptimizationDynamics.MeasureVI.isSolution_iff_pointwise"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "isSolution iff pointwise",
+          "statement": "The original measure VI is equivalent to a global pointwise lower bound for the actual\nfirst variation by its value at the candidate probability. Native Dirac competitors derive\nnecessity. ",
+          "assumptions": [
+            "Parameter X: Type u_1",
+            "Parameter J: Type u_2",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.725446602._hygCtx._hyg.4: TopologicalSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureVI.725446602._hygCtx._hyg.7: CompactSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.725446602._hygCtx._hyg.10: MeasurableSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureVI.725446602._hygCtx._hyg.13: BorelSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.725446602._hygCtx._hyg.16: Fintype J",
+            "Parameter V: C(X, ℝ)",
+            "Parameter φ: J → C(X, ℝ)",
+            "Parameter μ: MeasureTheory.ProbabilityMeasure X"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes classical compact probability optimization and potential-type measure variational inequalities. Native weak compactness and continuous integrals construct an original energy minimum; the actual native mixture expansion and squared moment gap derive VI equivalence, monotonicity, pointwise/ae optimality and uniqueness of feature expectations. No new mathematical statement, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.MeasureVI.isSolution_iff_pointwise; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/6187c15c2fcc410b6ec3a61e3caed8ba82e96587/OptimizationDynamics/Game/Transport/MeasureVI.lean#L211"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or inferred authorship is asserted. The energy is a continuous state-potential integral plus a convex quadratic energy of finitely many continuous feature expectations on compact states; existence also assumes a nonempty Hausdorff state space. The state space need not be finite and every original native probability is a competitor. Uniqueness concerns feature expectations, and independently computed laws show that full-law equality need not follow. General fields beyond this potential form, further measure constraints, noncompact states, unbounded/nonsmooth energies and quantitative algorithms remain. No displacement-convexity, PDE, gradient-flow or mean-field-learning result is inferred. Auxiliary statements retain their exact quantified hypotheses; the formal type is authoritative.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the exact quantified Lean statements, original native probability/energy/first-variation definitions, actual mixture mass and integration, native compactness and weak-continuity dependencies, one-sided derivative and gap proofs, and independently computed interval laws; no external novelty survey.",
+            "potential_contribution": "Reusable machine-checked VI construction over every original native probability on compact Borel states, including infinite states, with precise hypotheses, derived integrability, actual native mixture/gap/monotonicity identities and independently calculated distinct optimal laws and a nonconstant potential."
+          },
+          "version": 1,
+          "formal_statement": "∀ {X : Type u_1} {J : Type u_2} [inst : TopologicalSpace.{u_1} X] [@CompactSpace.{u_1} X inst]\n  [inst_2 : MeasurableSpace.{u_1} X] [@BorelSpace.{u_1} X inst inst_2] [inst_4 : Fintype.{u_2} J]\n  (V :\n    @ContinuousMap.{u_1, 0} X Real inst\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n  (φ :\n    J →\n      @ContinuousMap.{u_1, 0} X Real inst\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n  (μ : @MeasureTheory.ProbabilityMeasure.{u_1} X inst_2),\n  Iff (@OptimizationDynamics.MeasureVI.IsSolution.{u_1, u_2} X J inst inst_2 inst_4 V φ μ)\n    (∀ (x : X),\n      @LE.le.{0} Real Real.instLE\n        (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n          (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n          (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 μ) fun y =>\n          @DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n            (@ContinuousMap.{u_1, 0} X Real inst\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            X (fun x => Real)\n            (@ContinuousMap.instFunLike.{u_1, 0} X Real inst\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            (@OptimizationDynamics.MeasureVI.firstVariation.{u_1, u_2} X J inst inst_2 inst_4 V φ μ) y)\n        (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n          (@ContinuousMap.{u_1, 0} X Real inst\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n          X (fun x => Real)\n          (@ContinuousMap.instFunLike.{u_1, 0} X Real inst\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n          (@OptimizationDynamics.MeasureVI.firstVariation.{u_1, u_2} X J inst inst_2 inst_4 V φ μ) x))",
+          "statement_fingerprint": "36e8c8de620ce628d2f18c13269d03b822674b9f5bcdbd3a20e10d7da7147e8a",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "6187c15c2fcc410b6ec3a61e3caed8ba82e96587",
+            "path": "OptimizationDynamics/Game/Transport/MeasureVI.lean",
+            "line": 211,
+            "end_line": 228,
+            "source_sha256": "24e722dd641fa5d3a3b4026ba81613f15f8357512170147ae4727fe458520aa5",
+            "declaration": "OptimizationDynamics.MeasureVI.isSolution_iff_pointwise",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "37891b05f4bec5c8e75b70acd8be3c8262d2e1798e86f69bdf78a4a8ae6fef79",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.MeasureVI.IsSolution",
+              "fingerprint": "7083766b00c5bf9d411c9c83c05f79804ffde0b791f44c5348f96aa4c46b3a7d"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.firstVariation",
+              "fingerprint": "d08738f1f2874eb640f24779aac85770c054e8142f3939b78b6482c691de8ea8"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.firstVariation._proof_1",
+              "fingerprint": "6aead66bec84f5d3192c3df92991025dc1b1a9a2c9e418ca0ead2d8daa91ac6d"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.firstVariation._proof_2",
+              "fingerprint": "18eb51173bdca2efc6582a1e0fab64b510636ec8063f9be78d9b95d28d73cd29"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-21a6679508df5ed2abbaad076b818bc3",
       "introduced": {
         "commit": "d2158784b875007b636199b9345fb776bec3e0f4",
@@ -57139,6 +57295,159 @@
             {
               "decl": "OptimizationDynamics.simplex",
               "fingerprint": "019f2b6c24eba371aca63f5053b10d2f4c81c86d349358c74975953b18b91c65"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-42d0d4174b5a50f48c1f133561efb1d6",
+      "introduced": {
+        "commit": "6187c15c2fcc410b6ec3a61e3caed8ba82e96587",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/MeasureVI.lean",
+        "declaration_token": "monotonicity_identity",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.MeasureVI.monotonicity_identity",
+      "bindings": [
+        "OptimizationDynamics.MeasureVI.monotonicity_identity"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "monotonicity identity",
+          "statement": "The actual native monotonicity pairing of the first variations is exactly the squared\nfeature-moment difference. ",
+          "assumptions": [
+            "Parameter X: Type u_1",
+            "Parameter J: Type u_2",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.1966428044._hygCtx._hyg.4: TopologicalSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureVI.1966428044._hygCtx._hyg.7: CompactSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.1966428044._hygCtx._hyg.10: MeasurableSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureVI.1966428044._hygCtx._hyg.13: BorelSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.1966428044._hygCtx._hyg.16: Fintype J",
+            "Parameter V: C(X, ℝ)",
+            "Parameter φ: J → C(X, ℝ)",
+            "Parameter μ: MeasureTheory.ProbabilityMeasure X",
+            "Parameter ν: MeasureTheory.ProbabilityMeasure X"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes classical compact probability optimization and potential-type measure variational inequalities. Native weak compactness and continuous integrals construct an original energy minimum; the actual native mixture expansion and squared moment gap derive VI equivalence, monotonicity, pointwise/ae optimality and uniqueness of feature expectations. No new mathematical statement, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.MeasureVI.monotonicity_identity; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/6187c15c2fcc410b6ec3a61e3caed8ba82e96587/OptimizationDynamics/Game/Transport/MeasureVI.lean#L265"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or inferred authorship is asserted. The energy is a continuous state-potential integral plus a convex quadratic energy of finitely many continuous feature expectations on compact states; existence also assumes a nonempty Hausdorff state space. The state space need not be finite and every original native probability is a competitor. Uniqueness concerns feature expectations, and independently computed laws show that full-law equality need not follow. General fields beyond this potential form, further measure constraints, noncompact states, unbounded/nonsmooth energies and quantitative algorithms remain. No displacement-convexity, PDE, gradient-flow or mean-field-learning result is inferred. Auxiliary statements retain their exact quantified hypotheses; the formal type is authoritative.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the exact quantified Lean statements, original native probability/energy/first-variation definitions, actual mixture mass and integration, native compactness and weak-continuity dependencies, one-sided derivative and gap proofs, and independently computed interval laws; no external novelty survey.",
+            "potential_contribution": "Reusable machine-checked VI construction over every original native probability on compact Borel states, including infinite states, with precise hypotheses, derived integrability, actual native mixture/gap/monotonicity identities and independently calculated distinct optimal laws and a nonconstant potential."
+          },
+          "version": 1,
+          "formal_statement": "∀ {X : Type u_1} {J : Type u_2} [inst : TopologicalSpace.{u_1} X] [@CompactSpace.{u_1} X inst]\n  [inst_2 : MeasurableSpace.{u_1} X] [@BorelSpace.{u_1} X inst inst_2] [inst_4 : Fintype.{u_2} J]\n  (V :\n    @ContinuousMap.{u_1, 0} X Real inst\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n  (φ :\n    J →\n      @ContinuousMap.{u_1, 0} X Real inst\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n  (μ ν : @MeasureTheory.ProbabilityMeasure.{u_1} X inst_2),\n  @Eq.{1} Real\n    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n      (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n        (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n        (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 ν) fun x =>\n        @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n          (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n            (@ContinuousMap.{u_1, 0} X Real inst\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            X (fun x => Real)\n            (@ContinuousMap.instFunLike.{u_1, 0} X Real inst\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            (@OptimizationDynamics.MeasureVI.firstVariation.{u_1, u_2} X J inst inst_2 inst_4 V φ ν) x)\n          (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n            (@ContinuousMap.{u_1, 0} X Real inst\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            X (fun x => Real)\n            (@ContinuousMap.instFunLike.{u_1, 0} X Real inst\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            (@OptimizationDynamics.MeasureVI.firstVariation.{u_1, u_2} X J inst inst_2 inst_4 V φ μ) x))\n      (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n        (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n        (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 μ) fun x =>\n        @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n          (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n            (@ContinuousMap.{u_1, 0} X Real inst\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            X (fun x => Real)\n            (@ContinuousMap.instFunLike.{u_1, 0} X Real inst\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            (@OptimizationDynamics.MeasureVI.firstVariation.{u_1, u_2} X J inst inst_2 inst_4 V φ ν) x)\n          (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n            (@ContinuousMap.{u_1, 0} X Real inst\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            X (fun x => Real)\n            (@ContinuousMap.instFunLike.{u_1, 0} X Real inst\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            (@OptimizationDynamics.MeasureVI.firstVariation.{u_1, u_2} X J inst inst_2 inst_4 V φ μ) x)))\n    (∑ j,\n      @HPow.hPow.{0, 0, 0} Real Nat Real\n        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))\n        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n          (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n            (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n            (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 ν) fun x =>\n            @DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n              (@ContinuousMap.{u_1, 0} X Real inst\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              X (fun x => Real)\n              (@ContinuousMap.instFunLike.{u_1, 0} X Real inst\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              (φ j) x)\n          (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n            (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n            (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 μ) fun x =>\n            @DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n              (@ContinuousMap.{u_1, 0} X Real inst\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              X (fun x => Real)\n              (@ContinuousMap.instFunLike.{u_1, 0} X Real inst\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              (φ j) x))\n        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))",
+          "statement_fingerprint": "eabd3deb5c83f6c6de88070aca2ceabcf1e375ec82f68e4c8109bd404b6826fd",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "6187c15c2fcc410b6ec3a61e3caed8ba82e96587",
+            "path": "OptimizationDynamics/Game/Transport/MeasureVI.lean",
+            "line": 265,
+            "end_line": 287,
+            "source_sha256": "24e722dd641fa5d3a3b4026ba81613f15f8357512170147ae4727fe458520aa5",
+            "declaration": "OptimizationDynamics.MeasureVI.monotonicity_identity",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "f42bda0718bdbf5027a391119992da6660322b4537c172102f5fb74e01942d53",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.MeasureVI.firstVariation",
+              "fingerprint": "d08738f1f2874eb640f24779aac85770c054e8142f3939b78b6482c691de8ea8"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.firstVariation._proof_1",
+              "fingerprint": "6aead66bec84f5d3192c3df92991025dc1b1a9a2c9e418ca0ead2d8daa91ac6d"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.firstVariation._proof_2",
+              "fingerprint": "18eb51173bdca2efc6582a1e0fab64b510636ec8063f9be78d9b95d28d73cd29"
             }
           ],
           "dependency_pins": [
@@ -84430,6 +84739,181 @@
       ]
     },
     {
+      "id": "ODR-632989ccb18458458962ab7aed1432e0",
+      "introduced": {
+        "commit": "6187c15c2fcc410b6ec3a61e3caed8ba82e96587",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/MeasureVI.lean",
+        "declaration_token": "energy_mixture",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.MeasureVI.energy_mixture",
+      "bindings": [
+        "OptimizationDynamics.MeasureVI.energy_mixture"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "energy mixture",
+          "statement": "The energy of the actual original native mixture has an exact quadratic expansion, with the\nstated first variation as its linear term. ",
+          "assumptions": [
+            "Parameter X: Type u_1",
+            "Parameter J: Type u_2",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.1625436496._hygCtx._hyg.4: TopologicalSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureVI.1625436496._hygCtx._hyg.7: CompactSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.1625436496._hygCtx._hyg.10: MeasurableSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureVI.1625436496._hygCtx._hyg.13: BorelSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.1625436496._hygCtx._hyg.16: Fintype J",
+            "Parameter V: C(X, ℝ)",
+            "Parameter φ: J → C(X, ℝ)",
+            "Parameter μ: MeasureTheory.ProbabilityMeasure X",
+            "Parameter ν: MeasureTheory.ProbabilityMeasure X",
+            "Parameter t: ℝ",
+            "Hypothesis ht: t ∈ Set.Icc 0 1"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes classical compact probability optimization and potential-type measure variational inequalities. Native weak compactness and continuous integrals construct an original energy minimum; the actual native mixture expansion and squared moment gap derive VI equivalence, monotonicity, pointwise/ae optimality and uniqueness of feature expectations. No new mathematical statement, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.MeasureVI.energy_mixture; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/6187c15c2fcc410b6ec3a61e3caed8ba82e96587/OptimizationDynamics/Game/Transport/MeasureVI.lean#L136"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or inferred authorship is asserted. The energy is a continuous state-potential integral plus a convex quadratic energy of finitely many continuous feature expectations on compact states; existence also assumes a nonempty Hausdorff state space. The state space need not be finite and every original native probability is a competitor. Uniqueness concerns feature expectations, and independently computed laws show that full-law equality need not follow. General fields beyond this potential form, further measure constraints, noncompact states, unbounded/nonsmooth energies and quantitative algorithms remain. No displacement-convexity, PDE, gradient-flow or mean-field-learning result is inferred. Auxiliary statements retain their exact quantified hypotheses; the formal type is authoritative.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the exact quantified Lean statements, original native probability/energy/first-variation definitions, actual mixture mass and integration, native compactness and weak-continuity dependencies, one-sided derivative and gap proofs, and independently computed interval laws; no external novelty survey.",
+            "potential_contribution": "Reusable machine-checked VI construction over every original native probability on compact Borel states, including infinite states, with precise hypotheses, derived integrability, actual native mixture/gap/monotonicity identities and independently calculated distinct optimal laws and a nonconstant potential."
+          },
+          "version": 1,
+          "formal_statement": "∀ {X : Type u_1} {J : Type u_2} [inst : TopologicalSpace.{u_1} X] [@CompactSpace.{u_1} X inst]\n  [inst_2 : MeasurableSpace.{u_1} X] [@BorelSpace.{u_1} X inst inst_2] [inst_4 : Fintype.{u_2} J]\n  (V :\n    @ContinuousMap.{u_1, 0} X Real inst\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n  (φ :\n    J →\n      @ContinuousMap.{u_1, 0} X Real inst\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n  (μ ν : @MeasureTheory.ProbabilityMeasure.{u_1} X inst_2) (t : Real)\n  (ht :\n    @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)\n      (@Set.Icc.{0} Real Real.instPreorder (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))\n        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))\n      t),\n  @Eq.{1} Real\n    (@OptimizationDynamics.MeasureVI.energy.{u_1, u_2} X J inst inst_2 inst_4 V φ\n      (@OptimizationDynamics.MeasureVI.mixture.{u_1} X inst_2 μ ν t ht))\n    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n        (@OptimizationDynamics.MeasureVI.energy.{u_1, u_2} X J inst inst_2 inst_4 V φ μ)\n        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) t\n          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n            (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n              (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n              (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 ν) fun x =>\n              @DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n                (@ContinuousMap.{u_1, 0} X Real inst\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                X (fun x => Real)\n                (@ContinuousMap.instFunLike.{u_1, 0} X Real inst\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                (@OptimizationDynamics.MeasureVI.firstVariation.{u_1, u_2} X J inst inst_2 inst_4 V φ μ) x)\n            (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n              (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n              (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 μ) fun x =>\n              @DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n                (@ContinuousMap.{u_1, 0} X Real inst\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                X (fun x => Real)\n                (@ContinuousMap.instFunLike.{u_1, 0} X Real inst\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                (@OptimizationDynamics.MeasureVI.firstVariation.{u_1, u_2} X J inst inst_2 inst_4 V φ μ) x))))\n      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n          (@HPow.hPow.{0, 0, 0} Real Nat Real\n            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) t\n            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n          (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))\n        (∑ j,\n          @HPow.hPow.{0, 0, 0} Real Nat Real\n            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))\n            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n              (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n                (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n                (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 ν) fun x =>\n                @DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n                  (@ContinuousMap.{u_1, 0} X Real inst\n                    (@UniformSpace.toTopologicalSpace.{0} Real\n                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                  X (fun x => Real)\n                  (@ContinuousMap.instFunLike.{u_1, 0} X Real inst\n                    (@UniformSpace.toTopologicalSpace.{0} Real\n                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                  (φ j) x)\n              (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n                (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n                (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 μ) fun x =>\n                @DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n                  (@ContinuousMap.{u_1, 0} X Real inst\n                    (@UniformSpace.toTopologicalSpace.{0} Real\n                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                  X (fun x => Real)\n                  (@ContinuousMap.instFunLike.{u_1, 0} X Real inst\n                    (@UniformSpace.toTopologicalSpace.{0} Real\n                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                  (φ j) x))\n            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))",
+          "statement_fingerprint": "c966e10760ed30e9963930f86fefdd7843a40d5485e00b10923101189113f1d0",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "6187c15c2fcc410b6ec3a61e3caed8ba82e96587",
+            "path": "OptimizationDynamics/Game/Transport/MeasureVI.lean",
+            "line": 136,
+            "end_line": 158,
+            "source_sha256": "24e722dd641fa5d3a3b4026ba81613f15f8357512170147ae4727fe458520aa5",
+            "declaration": "OptimizationDynamics.MeasureVI.energy_mixture",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "d9491e0d51a82f1fb100c311c4156d735b91d7a793e01b5074f18a1ef9f58fa9",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.MeasureVI.energy",
+              "fingerprint": "29b248b1d4e9df474d41a396a9603e0e6cc4241382deb7be981177e59513431b"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.energy._proof_1",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.firstVariation",
+              "fingerprint": "d08738f1f2874eb640f24779aac85770c054e8142f3939b78b6482c691de8ea8"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.firstVariation._proof_1",
+              "fingerprint": "6aead66bec84f5d3192c3df92991025dc1b1a9a2c9e418ca0ead2d8daa91ac6d"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.firstVariation._proof_2",
+              "fingerprint": "18eb51173bdca2efc6582a1e0fab64b510636ec8063f9be78d9b95d28d73cd29"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.mixture",
+              "fingerprint": "32e938653d5c01df526e2e885105257ae3e0239e8b3630faf55dc19da98ac2d2"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.mixture._proof_1",
+              "fingerprint": "80d2b405249a86bacb7dfed5ec6ee9317c693dffb2db4c43a9305fd28bcae3d3"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.mixture._proof_2",
+              "fingerprint": "bc48aa0c864249975be09e1ee933e26b39fcae988aa4086cd511794029b2b624"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-632c802992da53af936701483e02b5a9",
       "introduced": {
         "commit": "d3b6166e6a521c88e2a5ecdf07d4b441c9f63ea0",
@@ -91695,6 +92179,158 @@
       ]
     },
     {
+      "id": "ODR-6bd70270d34a59ba861fc71e1fd0a1c6",
+      "introduced": {
+        "commit": "6187c15c2fcc410b6ec3a61e3caed8ba82e96587",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/MeasureVI.lean",
+        "declaration_token": "integral_mixture",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.MeasureVI.integral_mixture",
+      "bindings": [
+        "OptimizationDynamics.MeasureVI.integral_mixture"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "integral mixture",
+          "statement": "Integration of any original continuous function against the actual native probability\nmixture is the corresponding affine combination. Compactness derives integrability. ",
+          "assumptions": [
+            "Parameter X: Type u_1",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.1943266044._hygCtx._hyg.4: TopologicalSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureVI.1943266044._hygCtx._hyg.7: CompactSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.1943266044._hygCtx._hyg.10: MeasurableSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureVI.1943266044._hygCtx._hyg.13: BorelSpace X",
+            "Parameter f: C(X, ℝ)",
+            "Parameter μ: MeasureTheory.ProbabilityMeasure X",
+            "Parameter ν: MeasureTheory.ProbabilityMeasure X",
+            "Parameter t: ℝ",
+            "Hypothesis ht: t ∈ Set.Icc 0 1"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes classical compact probability optimization and potential-type measure variational inequalities. Native weak compactness and continuous integrals construct an original energy minimum; the actual native mixture expansion and squared moment gap derive VI equivalence, monotonicity, pointwise/ae optimality and uniqueness of feature expectations. No new mathematical statement, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.MeasureVI.integral_mixture; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/6187c15c2fcc410b6ec3a61e3caed8ba82e96587/OptimizationDynamics/Game/Transport/MeasureVI.lean#L121"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or inferred authorship is asserted. The energy is a continuous state-potential integral plus a convex quadratic energy of finitely many continuous feature expectations on compact states; existence also assumes a nonempty Hausdorff state space. The state space need not be finite and every original native probability is a competitor. Uniqueness concerns feature expectations, and independently computed laws show that full-law equality need not follow. General fields beyond this potential form, further measure constraints, noncompact states, unbounded/nonsmooth energies and quantitative algorithms remain. No displacement-convexity, PDE, gradient-flow or mean-field-learning result is inferred. Auxiliary statements retain their exact quantified hypotheses; the formal type is authoritative.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the exact quantified Lean statements, original native probability/energy/first-variation definitions, actual mixture mass and integration, native compactness and weak-continuity dependencies, one-sided derivative and gap proofs, and independently computed interval laws; no external novelty survey.",
+            "potential_contribution": "Reusable machine-checked VI construction over every original native probability on compact Borel states, including infinite states, with precise hypotheses, derived integrability, actual native mixture/gap/monotonicity identities and independently calculated distinct optimal laws and a nonconstant potential."
+          },
+          "version": 1,
+          "formal_statement": "∀ {X : Type u_1} [inst : TopologicalSpace.{u_1} X] [@CompactSpace.{u_1} X inst] [inst_2 : MeasurableSpace.{u_1} X]\n  [@BorelSpace.{u_1} X inst inst_2]\n  (f :\n    @ContinuousMap.{u_1, 0} X Real inst\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n  (μ ν : @MeasureTheory.ProbabilityMeasure.{u_1} X inst_2) (t : Real)\n  (ht :\n    @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)\n      (@Set.Icc.{0} Real Real.instPreorder (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))\n        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))\n      t),\n  @Eq.{1} Real\n    (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n      (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n      (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2\n        (@OptimizationDynamics.MeasureVI.mixture.{u_1} X inst_2 μ ν t ht))\n      fun x =>\n      @DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n        (@ContinuousMap.{u_1, 0} X Real inst\n          (@UniformSpace.toTopologicalSpace.{0} Real\n            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n        X (fun x => Real)\n        (@ContinuousMap.instFunLike.{u_1, 0} X Real inst\n          (@UniformSpace.toTopologicalSpace.{0} Real\n            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n        f x)\n    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) t)\n        (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n          (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n          (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 μ) fun x =>\n          @DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n            (@ContinuousMap.{u_1, 0} X Real inst\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            X (fun x => Real)\n            (@ContinuousMap.instFunLike.{u_1, 0} X Real inst\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            f x))\n      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) t\n        (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n          (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n          (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 ν) fun x =>\n          @DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n            (@ContinuousMap.{u_1, 0} X Real inst\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            X (fun x => Real)\n            (@ContinuousMap.instFunLike.{u_1, 0} X Real inst\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            f x)))",
+          "statement_fingerprint": "8dc1f0fd71014a5fa718a9bea76e2b1380dddb5981f7247b11024da675fcb6d0",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "6187c15c2fcc410b6ec3a61e3caed8ba82e96587",
+            "path": "OptimizationDynamics/Game/Transport/MeasureVI.lean",
+            "line": 121,
+            "end_line": 134,
+            "source_sha256": "24e722dd641fa5d3a3b4026ba81613f15f8357512170147ae4727fe458520aa5",
+            "declaration": "OptimizationDynamics.MeasureVI.integral_mixture",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "9c63fa61d2c0088306f33face7ac5e1080dd41cdceeabd03dfc898b77803a1d1",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.MeasureVI.mixture",
+              "fingerprint": "32e938653d5c01df526e2e885105257ae3e0239e8b3630faf55dc19da98ac2d2"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.mixture._proof_1",
+              "fingerprint": "80d2b405249a86bacb7dfed5ec6ee9317c693dffb2db4c43a9305fd28bcae3d3"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.mixture._proof_2",
+              "fingerprint": "bc48aa0c864249975be09e1ee933e26b39fcae988aa4086cd511794029b2b624"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-6c4f247adc805a4084d9303eb48f3601",
       "introduced": {
         "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
@@ -97835,6 +98471,159 @@
             {
               "decl": "OptimizationDynamics.reflected._proof_1",
               "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-7317fbaf8fa45f87847a588947d34be4",
+      "introduced": {
+        "commit": "6187c15c2fcc410b6ec3a61e3caed8ba82e96587",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/MeasureVI.lean",
+        "declaration_token": "integral_firstVariation",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.MeasureVI.integral_firstVariation",
+      "bindings": [
+        "OptimizationDynamics.MeasureVI.integral_firstVariation"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "integral firstVariation",
+          "statement": "The actual native first-variation integral equals the original potential integral and the\nfeature-moment pairing. All integrability is derived. ",
+          "assumptions": [
+            "Parameter X: Type u_1",
+            "Parameter J: Type u_2",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.1075730259._hygCtx._hyg.4: TopologicalSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureVI.1075730259._hygCtx._hyg.7: CompactSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.1075730259._hygCtx._hyg.10: MeasurableSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureVI.1075730259._hygCtx._hyg.13: BorelSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.1075730259._hygCtx._hyg.16: Fintype J",
+            "Parameter V: C(X, ℝ)",
+            "Parameter φ: J → C(X, ℝ)",
+            "Parameter μ: MeasureTheory.ProbabilityMeasure X",
+            "Parameter ν: MeasureTheory.ProbabilityMeasure X"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes classical compact probability optimization and potential-type measure variational inequalities. Native weak compactness and continuous integrals construct an original energy minimum; the actual native mixture expansion and squared moment gap derive VI equivalence, monotonicity, pointwise/ae optimality and uniqueness of feature expectations. No new mathematical statement, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.MeasureVI.integral_firstVariation; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/6187c15c2fcc410b6ec3a61e3caed8ba82e96587/OptimizationDynamics/Game/Transport/MeasureVI.lean#L80"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or inferred authorship is asserted. The energy is a continuous state-potential integral plus a convex quadratic energy of finitely many continuous feature expectations on compact states; existence also assumes a nonempty Hausdorff state space. The state space need not be finite and every original native probability is a competitor. Uniqueness concerns feature expectations, and independently computed laws show that full-law equality need not follow. General fields beyond this potential form, further measure constraints, noncompact states, unbounded/nonsmooth energies and quantitative algorithms remain. No displacement-convexity, PDE, gradient-flow or mean-field-learning result is inferred. Auxiliary statements retain their exact quantified hypotheses; the formal type is authoritative.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the exact quantified Lean statements, original native probability/energy/first-variation definitions, actual mixture mass and integration, native compactness and weak-continuity dependencies, one-sided derivative and gap proofs, and independently computed interval laws; no external novelty survey.",
+            "potential_contribution": "Reusable machine-checked VI construction over every original native probability on compact Borel states, including infinite states, with precise hypotheses, derived integrability, actual native mixture/gap/monotonicity identities and independently calculated distinct optimal laws and a nonconstant potential."
+          },
+          "version": 1,
+          "formal_statement": "∀ {X : Type u_1} {J : Type u_2} [inst : TopologicalSpace.{u_1} X] [@CompactSpace.{u_1} X inst]\n  [inst_2 : MeasurableSpace.{u_1} X] [@BorelSpace.{u_1} X inst inst_2] [inst_4 : Fintype.{u_2} J]\n  (V :\n    @ContinuousMap.{u_1, 0} X Real inst\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n  (φ :\n    J →\n      @ContinuousMap.{u_1, 0} X Real inst\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n  (μ ν : @MeasureTheory.ProbabilityMeasure.{u_1} X inst_2),\n  @Eq.{1} Real\n    (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n      (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n      (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 ν) fun x =>\n      @DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n        (@ContinuousMap.{u_1, 0} X Real inst\n          (@UniformSpace.toTopologicalSpace.{0} Real\n            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n        X (fun x => Real)\n        (@ContinuousMap.instFunLike.{u_1, 0} X Real inst\n          (@UniformSpace.toTopologicalSpace.{0} Real\n            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n        (@OptimizationDynamics.MeasureVI.firstVariation.{u_1, u_2} X J inst inst_2 inst_4 V φ μ) x)\n    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n      (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n        (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n        (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 ν) fun x =>\n        @DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n          (@ContinuousMap.{u_1, 0} X Real inst\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n          X (fun x => Real)\n          (@ContinuousMap.instFunLike.{u_1, 0} X Real inst\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n          V x)\n      (∑ j,\n        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n          (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n            (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n            (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 μ) fun x =>\n            @DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n              (@ContinuousMap.{u_1, 0} X Real inst\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              X (fun x => Real)\n              (@ContinuousMap.instFunLike.{u_1, 0} X Real inst\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              (φ j) x)\n          (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n            (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n            (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 ν) fun x =>\n            @DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n              (@ContinuousMap.{u_1, 0} X Real inst\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              X (fun x => Real)\n              (@ContinuousMap.instFunLike.{u_1, 0} X Real inst\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              (φ j) x)))",
+          "statement_fingerprint": "5134051ef1c3675c9f383f56e1df6c2905f3892bd605062588c2a182dfe6e624",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "6187c15c2fcc410b6ec3a61e3caed8ba82e96587",
+            "path": "OptimizationDynamics/Game/Transport/MeasureVI.lean",
+            "line": 80,
+            "end_line": 96,
+            "source_sha256": "24e722dd641fa5d3a3b4026ba81613f15f8357512170147ae4727fe458520aa5",
+            "declaration": "OptimizationDynamics.MeasureVI.integral_firstVariation",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "23a4b369d098b51ba108ce4d7860ae2ebc0ea79ef07a99c60fcb120f4fefc788",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.MeasureVI.firstVariation",
+              "fingerprint": "d08738f1f2874eb640f24779aac85770c054e8142f3939b78b6482c691de8ea8"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.firstVariation._proof_1",
+              "fingerprint": "6aead66bec84f5d3192c3df92991025dc1b1a9a2c9e418ca0ead2d8daa91ac6d"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.firstVariation._proof_2",
+              "fingerprint": "18eb51173bdca2efc6582a1e0fab64b510636ec8063f9be78d9b95d28d73cd29"
             }
           ],
           "dependency_pins": [
@@ -108484,6 +109273,159 @@
             {
               "decl": "ODE.IsLocallyCaratheodoryLipschitz._proof_1",
               "fingerprint": "de3c2e788bbb20a0bd0ed44947539c18f3a467a5eeacd5bce303dce258dda297"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-809eac9e5afe5bf5876b7f556b0529e6",
+      "introduced": {
+        "commit": "6187c15c2fcc410b6ec3a61e3caed8ba82e96587",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/MeasureVI.lean",
+        "declaration_token": "firstVariation_monotone",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.MeasureVI.firstVariation_monotone",
+      "bindings": [
+        "OptimizationDynamics.MeasureVI.firstVariation_monotone"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "firstVariation monotone",
+          "statement": "The original native first-variation field has a nonnegative measure pairing for every two\nnative probabilities. The squared-moment identity proves monotonicity. ",
+          "assumptions": [
+            "Parameter X: Type u_1",
+            "Parameter J: Type u_2",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.3407185586._hygCtx._hyg.4: TopologicalSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureVI.3407185586._hygCtx._hyg.7: CompactSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.3407185586._hygCtx._hyg.10: MeasurableSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureVI.3407185586._hygCtx._hyg.13: BorelSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.3407185586._hygCtx._hyg.16: Fintype J",
+            "Parameter V: C(X, ℝ)",
+            "Parameter φ: J → C(X, ℝ)",
+            "Parameter μ: MeasureTheory.ProbabilityMeasure X",
+            "Parameter ν: MeasureTheory.ProbabilityMeasure X"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes classical compact probability optimization and potential-type measure variational inequalities. Native weak compactness and continuous integrals construct an original energy minimum; the actual native mixture expansion and squared moment gap derive VI equivalence, monotonicity, pointwise/ae optimality and uniqueness of feature expectations. No new mathematical statement, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.MeasureVI.firstVariation_monotone; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/6187c15c2fcc410b6ec3a61e3caed8ba82e96587/OptimizationDynamics/Game/Transport/MeasureVI.lean#L289"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or inferred authorship is asserted. The energy is a continuous state-potential integral plus a convex quadratic energy of finitely many continuous feature expectations on compact states; existence also assumes a nonempty Hausdorff state space. The state space need not be finite and every original native probability is a competitor. Uniqueness concerns feature expectations, and independently computed laws show that full-law equality need not follow. General fields beyond this potential form, further measure constraints, noncompact states, unbounded/nonsmooth energies and quantitative algorithms remain. No displacement-convexity, PDE, gradient-flow or mean-field-learning result is inferred. Auxiliary statements retain their exact quantified hypotheses; the formal type is authoritative.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the exact quantified Lean statements, original native probability/energy/first-variation definitions, actual mixture mass and integration, native compactness and weak-continuity dependencies, one-sided derivative and gap proofs, and independently computed interval laws; no external novelty survey.",
+            "potential_contribution": "Reusable machine-checked VI construction over every original native probability on compact Borel states, including infinite states, with precise hypotheses, derived integrability, actual native mixture/gap/monotonicity identities and independently calculated distinct optimal laws and a nonconstant potential."
+          },
+          "version": 1,
+          "formal_statement": "∀ {X : Type u_1} {J : Type u_2} [inst : TopologicalSpace.{u_1} X] [@CompactSpace.{u_1} X inst]\n  [inst_2 : MeasurableSpace.{u_1} X] [@BorelSpace.{u_1} X inst inst_2] [inst_4 : Fintype.{u_2} J]\n  (V :\n    @ContinuousMap.{u_1, 0} X Real inst\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n  (φ :\n    J →\n      @ContinuousMap.{u_1, 0} X Real inst\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n  (μ ν : @MeasureTheory.ProbabilityMeasure.{u_1} X inst_2),\n  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))\n    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n      (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n        (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n        (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 ν) fun x =>\n        @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n          (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n            (@ContinuousMap.{u_1, 0} X Real inst\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            X (fun x => Real)\n            (@ContinuousMap.instFunLike.{u_1, 0} X Real inst\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            (@OptimizationDynamics.MeasureVI.firstVariation.{u_1, u_2} X J inst inst_2 inst_4 V φ ν) x)\n          (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n            (@ContinuousMap.{u_1, 0} X Real inst\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            X (fun x => Real)\n            (@ContinuousMap.instFunLike.{u_1, 0} X Real inst\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            (@OptimizationDynamics.MeasureVI.firstVariation.{u_1, u_2} X J inst inst_2 inst_4 V φ μ) x))\n      (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n        (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n        (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 μ) fun x =>\n        @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n          (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n            (@ContinuousMap.{u_1, 0} X Real inst\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            X (fun x => Real)\n            (@ContinuousMap.instFunLike.{u_1, 0} X Real inst\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            (@OptimizationDynamics.MeasureVI.firstVariation.{u_1, u_2} X J inst inst_2 inst_4 V φ ν) x)\n          (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n            (@ContinuousMap.{u_1, 0} X Real inst\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            X (fun x => Real)\n            (@ContinuousMap.instFunLike.{u_1, 0} X Real inst\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            (@OptimizationDynamics.MeasureVI.firstVariation.{u_1, u_2} X J inst inst_2 inst_4 V φ μ) x)))",
+          "statement_fingerprint": "bbf286718e554ed168f1ef11d081f8527e4a117ca55d453734eac669086d98c0",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "6187c15c2fcc410b6ec3a61e3caed8ba82e96587",
+            "path": "OptimizationDynamics/Game/Transport/MeasureVI.lean",
+            "line": 289,
+            "end_line": 297,
+            "source_sha256": "24e722dd641fa5d3a3b4026ba81613f15f8357512170147ae4727fe458520aa5",
+            "declaration": "OptimizationDynamics.MeasureVI.firstVariation_monotone",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "b3e5a28ad087ea357690ce9bf683ac7b6e830e0f4abd1ed979d6a94ac38804ce",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.MeasureVI.firstVariation",
+              "fingerprint": "d08738f1f2874eb640f24779aac85770c054e8142f3939b78b6482c691de8ea8"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.firstVariation._proof_1",
+              "fingerprint": "6aead66bec84f5d3192c3df92991025dc1b1a9a2c9e418ca0ead2d8daa91ac6d"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.firstVariation._proof_2",
+              "fingerprint": "18eb51173bdca2efc6582a1e0fab64b510636ec8063f9be78d9b95d28d73cd29"
             }
           ],
           "dependency_pins": [
@@ -131238,6 +132180,170 @@
       ]
     },
     {
+      "id": "ODR-9afbd717b547524ebae54a00c10a2a88",
+      "introduced": {
+        "commit": "6187c15c2fcc410b6ec3a61e3caed8ba82e96587",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/MeasureVI.lean",
+        "declaration_token": "isSolution_iff_minimum",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.MeasureVI.isSolution_iff_minimum",
+      "bindings": [
+        "OptimizationDynamics.MeasureVI.isSolution_iff_minimum"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Native probability moment-energy VI and global minimum equivalence",
+          "statement": "**Native measure VI and original global optimality.** For the original continuous potential\nand finite continuous features, the measure-valued VI is equivalent to minimum energy\nagainst every original native probability. The necessary condition is derived along actual\nfeasible native mixtures. ",
+          "assumptions": [
+            "Parameter X: Type u_1",
+            "Parameter J: Type u_2",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.3666238062._hygCtx._hyg.4: TopologicalSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureVI.3666238062._hygCtx._hyg.7: CompactSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.3666238062._hygCtx._hyg.10: MeasurableSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureVI.3666238062._hygCtx._hyg.13: BorelSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.3666238062._hygCtx._hyg.16: Fintype J",
+            "Parameter V: C(X, ℝ)",
+            "Parameter φ: J → C(X, ℝ)",
+            "Parameter μ: MeasureTheory.ProbabilityMeasure X"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes classical compact probability optimization and potential-type measure variational inequalities. Native weak compactness and continuous integrals construct an original energy minimum; the actual native mixture expansion and squared moment gap derive VI equivalence, monotonicity, pointwise/ae optimality and uniqueness of feature expectations. No new mathematical statement, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.MeasureVI.isSolution_iff_minimum; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/6187c15c2fcc410b6ec3a61e3caed8ba82e96587/OptimizationDynamics/Game/Transport/MeasureVI.lean#L160"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or inferred authorship is asserted. The energy is a continuous state-potential integral plus a convex quadratic energy of finitely many continuous feature expectations on compact states; existence also assumes a nonempty Hausdorff state space. The state space need not be finite and every original native probability is a competitor. Uniqueness concerns feature expectations, and independently computed laws show that full-law equality need not follow. General fields beyond this potential form, further measure constraints, noncompact states, unbounded/nonsmooth energies and quantitative algorithms remain. No displacement-convexity, PDE, gradient-flow or mean-field-learning result is inferred. Auxiliary statements retain their exact quantified hypotheses; the formal type is authoritative.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the exact quantified Lean statements, original native probability/energy/first-variation definitions, actual mixture mass and integration, native compactness and weak-continuity dependencies, one-sided derivative and gap proofs, and independently computed interval laws; no external novelty survey.",
+            "potential_contribution": "Reusable machine-checked VI construction over every original native probability on compact Borel states, including infinite states, with precise hypotheses, derived integrability, actual native mixture/gap/monotonicity identities and independently calculated distinct optimal laws and a nonconstant potential."
+          },
+          "version": 1,
+          "formal_statement": "∀ {X : Type u_1} {J : Type u_2} [inst : TopologicalSpace.{u_1} X] [@CompactSpace.{u_1} X inst]\n  [inst_2 : MeasurableSpace.{u_1} X] [@BorelSpace.{u_1} X inst inst_2] [inst_4 : Fintype.{u_2} J]\n  (V :\n    @ContinuousMap.{u_1, 0} X Real inst\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n  (φ :\n    J →\n      @ContinuousMap.{u_1, 0} X Real inst\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n  (μ : @MeasureTheory.ProbabilityMeasure.{u_1} X inst_2),\n  Iff (@OptimizationDynamics.MeasureVI.IsSolution.{u_1, u_2} X J inst inst_2 inst_4 V φ μ)\n    (∀ (ν : @MeasureTheory.ProbabilityMeasure.{u_1} X inst_2),\n      @LE.le.{0} Real Real.instLE (@OptimizationDynamics.MeasureVI.energy.{u_1, u_2} X J inst inst_2 inst_4 V φ μ)\n        (@OptimizationDynamics.MeasureVI.energy.{u_1, u_2} X J inst inst_2 inst_4 V φ ν))",
+          "statement_fingerprint": "613850b8a12e17cfa4157b6f7a253ee40cd0d936a0b92c7a76c81ba698611288",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "6187c15c2fcc410b6ec3a61e3caed8ba82e96587",
+            "path": "OptimizationDynamics/Game/Transport/MeasureVI.lean",
+            "line": 160,
+            "end_line": 193,
+            "source_sha256": "24e722dd641fa5d3a3b4026ba81613f15f8357512170147ae4727fe458520aa5",
+            "declaration": "OptimizationDynamics.MeasureVI.isSolution_iff_minimum",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "dfd84b2c1e0f999f76a4ca760af3655d8997525147827eba8f0464f3bc3fbdac",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.MeasureVI.IsSolution",
+              "fingerprint": "7083766b00c5bf9d411c9c83c05f79804ffde0b791f44c5348f96aa4c46b3a7d"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.energy",
+              "fingerprint": "29b248b1d4e9df474d41a396a9603e0e6cc4241382deb7be981177e59513431b"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.energy._proof_1",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.firstVariation",
+              "fingerprint": "d08738f1f2874eb640f24779aac85770c054e8142f3939b78b6482c691de8ea8"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.firstVariation._proof_1",
+              "fingerprint": "6aead66bec84f5d3192c3df92991025dc1b1a9a2c9e418ca0ead2d8daa91ac6d"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.firstVariation._proof_2",
+              "fingerprint": "18eb51173bdca2efc6582a1e0fab64b510636ec8063f9be78d9b95d28d73cd29"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-9b0af72dd1965f8b90c529546cba0e55",
       "introduced": {
         "commit": "91332abe7bb2efcb6c18d66f7de320d62372c079",
@@ -145452,6 +146558,167 @@
           "semantic_algorithm": "lean-semantic-v1",
           "semantic_fingerprint": "c3e726399f96235d72725d9566aa464b79aeda2d1e6d3a43932562c722f7a2e0",
           "semantic_dependencies": [],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-ab34bb67ec36583db4bab07b41a21475",
+      "introduced": {
+        "commit": "6187c15c2fcc410b6ec3a61e3caed8ba82e96587",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/MeasureVI.lean",
+        "declaration_token": "energy_gap",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.MeasureVI.energy_gap",
+      "bindings": [
+        "OptimizationDynamics.MeasureVI.energy_gap"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "energy gap",
+          "statement": "The exact native energy gap is the original first-variation pairing plus half the squared\nfeature-moment difference. Every competing native probability is retained. ",
+          "assumptions": [
+            "Parameter X: Type u_1",
+            "Parameter J: Type u_2",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.4193185554._hygCtx._hyg.4: TopologicalSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureVI.4193185554._hygCtx._hyg.7: CompactSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.4193185554._hygCtx._hyg.10: MeasurableSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureVI.4193185554._hygCtx._hyg.13: BorelSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.4193185554._hygCtx._hyg.16: Fintype J",
+            "Parameter V: C(X, ℝ)",
+            "Parameter φ: J → C(X, ℝ)",
+            "Parameter μ: MeasureTheory.ProbabilityMeasure X",
+            "Parameter ν: MeasureTheory.ProbabilityMeasure X"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes classical compact probability optimization and potential-type measure variational inequalities. Native weak compactness and continuous integrals construct an original energy minimum; the actual native mixture expansion and squared moment gap derive VI equivalence, monotonicity, pointwise/ae optimality and uniqueness of feature expectations. No new mathematical statement, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.MeasureVI.energy_gap; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/6187c15c2fcc410b6ec3a61e3caed8ba82e96587/OptimizationDynamics/Game/Transport/MeasureVI.lean#L98"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or inferred authorship is asserted. The energy is a continuous state-potential integral plus a convex quadratic energy of finitely many continuous feature expectations on compact states; existence also assumes a nonempty Hausdorff state space. The state space need not be finite and every original native probability is a competitor. Uniqueness concerns feature expectations, and independently computed laws show that full-law equality need not follow. General fields beyond this potential form, further measure constraints, noncompact states, unbounded/nonsmooth energies and quantitative algorithms remain. No displacement-convexity, PDE, gradient-flow or mean-field-learning result is inferred. Auxiliary statements retain their exact quantified hypotheses; the formal type is authoritative.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the exact quantified Lean statements, original native probability/energy/first-variation definitions, actual mixture mass and integration, native compactness and weak-continuity dependencies, one-sided derivative and gap proofs, and independently computed interval laws; no external novelty survey.",
+            "potential_contribution": "Reusable machine-checked VI construction over every original native probability on compact Borel states, including infinite states, with precise hypotheses, derived integrability, actual native mixture/gap/monotonicity identities and independently calculated distinct optimal laws and a nonconstant potential."
+          },
+          "version": 1,
+          "formal_statement": "∀ {X : Type u_1} {J : Type u_2} [inst : TopologicalSpace.{u_1} X] [@CompactSpace.{u_1} X inst]\n  [inst_2 : MeasurableSpace.{u_1} X] [@BorelSpace.{u_1} X inst inst_2] [inst_4 : Fintype.{u_2} J]\n  (V :\n    @ContinuousMap.{u_1, 0} X Real inst\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n  (φ :\n    J →\n      @ContinuousMap.{u_1, 0} X Real inst\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n  (μ ν : @MeasureTheory.ProbabilityMeasure.{u_1} X inst_2),\n  @Eq.{1} Real\n    (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n      (@OptimizationDynamics.MeasureVI.energy.{u_1, u_2} X J inst inst_2 inst_4 V φ ν)\n      (@OptimizationDynamics.MeasureVI.energy.{u_1, u_2} X J inst inst_2 inst_4 V φ μ))\n    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n        (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n          (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n          (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 ν) fun x =>\n          @DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n            (@ContinuousMap.{u_1, 0} X Real inst\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            X (fun x => Real)\n            (@ContinuousMap.instFunLike.{u_1, 0} X Real inst\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            (@OptimizationDynamics.MeasureVI.firstVariation.{u_1, u_2} X J inst inst_2 inst_4 V φ μ) x)\n        (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n          (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n          (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 μ) fun x =>\n          @DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n            (@ContinuousMap.{u_1, 0} X Real inst\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            X (fun x => Real)\n            (@ContinuousMap.instFunLike.{u_1, 0} X Real inst\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            (@OptimizationDynamics.MeasureVI.firstVariation.{u_1, u_2} X J inst inst_2 inst_4 V φ μ) x))\n      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))\n          (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)))\n        (∑ j,\n          @HPow.hPow.{0, 0, 0} Real Nat Real\n            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))\n            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n              (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n                (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n                (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 ν) fun x =>\n                @DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n                  (@ContinuousMap.{u_1, 0} X Real inst\n                    (@UniformSpace.toTopologicalSpace.{0} Real\n                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                  X (fun x => Real)\n                  (@ContinuousMap.instFunLike.{u_1, 0} X Real inst\n                    (@UniformSpace.toTopologicalSpace.{0} Real\n                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                  (φ j) x)\n              (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n                (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n                (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 μ) fun x =>\n                @DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n                  (@ContinuousMap.{u_1, 0} X Real inst\n                    (@UniformSpace.toTopologicalSpace.{0} Real\n                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                  X (fun x => Real)\n                  (@ContinuousMap.instFunLike.{u_1, 0} X Real inst\n                    (@UniformSpace.toTopologicalSpace.{0} Real\n                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                  (φ j) x))\n            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))",
+          "statement_fingerprint": "2397d13ab80731acfb6cd5a9d3e8f7e02717e670a564934a7cf41dd6f68335e1",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "6187c15c2fcc410b6ec3a61e3caed8ba82e96587",
+            "path": "OptimizationDynamics/Game/Transport/MeasureVI.lean",
+            "line": 98,
+            "end_line": 119,
+            "source_sha256": "24e722dd641fa5d3a3b4026ba81613f15f8357512170147ae4727fe458520aa5",
+            "declaration": "OptimizationDynamics.MeasureVI.energy_gap",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "11d1cd3398d9b624b1ada6d2adebe91ca293fd079db9a9854474f18cecaccb35",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.MeasureVI.energy",
+              "fingerprint": "29b248b1d4e9df474d41a396a9603e0e6cc4241382deb7be981177e59513431b"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.energy._proof_1",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.firstVariation",
+              "fingerprint": "d08738f1f2874eb640f24779aac85770c054e8142f3939b78b6482c691de8ea8"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.firstVariation._proof_1",
+              "fingerprint": "6aead66bec84f5d3192c3df92991025dc1b1a9a2c9e418ca0ead2d8daa91ac6d"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.firstVariation._proof_2",
+              "fingerprint": "18eb51173bdca2efc6582a1e0fab64b510636ec8063f9be78d9b95d28d73cd29"
+            }
+          ],
           "dependency_pins": [
             {
               "package": "Cli",
@@ -162226,6 +163493,166 @@
       ]
     },
     {
+      "id": "ODR-bf24e68d5cfa5fe28ecafb1bdc698e3b",
+      "introduced": {
+        "commit": "6187c15c2fcc410b6ec3a61e3caed8ba82e96587",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/MeasureVI.lean",
+        "declaration_token": "moments_unique",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.MeasureVI.moments_unique",
+      "bindings": [
+        "OptimizationDynamics.MeasureVI.moments_unique"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "moments unique",
+          "statement": "All original native VI solutions have identical feature expectations. This does not assert\nequality of the full probability laws. ",
+          "assumptions": [
+            "Parameter X: Type u_1",
+            "Parameter J: Type u_2",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.3977745623._hygCtx._hyg.4: TopologicalSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureVI.3977745623._hygCtx._hyg.7: CompactSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.3977745623._hygCtx._hyg.10: MeasurableSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureVI.3977745623._hygCtx._hyg.13: BorelSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.3977745623._hygCtx._hyg.16: Fintype J",
+            "Parameter V: C(X, ℝ)",
+            "Parameter φ: J → C(X, ℝ)",
+            "Parameter μ: MeasureTheory.ProbabilityMeasure X",
+            "Parameter ν: MeasureTheory.ProbabilityMeasure X",
+            "Hypothesis hμ: OptimizationDynamics.MeasureVI.IsSolution V φ μ",
+            "Hypothesis hν: OptimizationDynamics.MeasureVI.IsSolution V φ ν",
+            "Parameter j: J"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes classical compact probability optimization and potential-type measure variational inequalities. Native weak compactness and continuous integrals construct an original energy minimum; the actual native mixture expansion and squared moment gap derive VI equivalence, monotonicity, pointwise/ae optimality and uniqueness of feature expectations. No new mathematical statement, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.MeasureVI.moments_unique; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/6187c15c2fcc410b6ec3a61e3caed8ba82e96587/OptimizationDynamics/Game/Transport/MeasureVI.lean#L247"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or inferred authorship is asserted. The energy is a continuous state-potential integral plus a convex quadratic energy of finitely many continuous feature expectations on compact states; existence also assumes a nonempty Hausdorff state space. The state space need not be finite and every original native probability is a competitor. Uniqueness concerns feature expectations, and independently computed laws show that full-law equality need not follow. General fields beyond this potential form, further measure constraints, noncompact states, unbounded/nonsmooth energies and quantitative algorithms remain. No displacement-convexity, PDE, gradient-flow or mean-field-learning result is inferred. Auxiliary statements retain their exact quantified hypotheses; the formal type is authoritative.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the exact quantified Lean statements, original native probability/energy/first-variation definitions, actual mixture mass and integration, native compactness and weak-continuity dependencies, one-sided derivative and gap proofs, and independently computed interval laws; no external novelty survey.",
+            "potential_contribution": "Reusable machine-checked VI construction over every original native probability on compact Borel states, including infinite states, with precise hypotheses, derived integrability, actual native mixture/gap/monotonicity identities and independently calculated distinct optimal laws and a nonconstant potential."
+          },
+          "version": 1,
+          "formal_statement": "∀ {X : Type u_1} {J : Type u_2} [inst : TopologicalSpace.{u_1} X] [@CompactSpace.{u_1} X inst]\n  [inst_2 : MeasurableSpace.{u_1} X] [@BorelSpace.{u_1} X inst inst_2] [inst_4 : Fintype.{u_2} J]\n  (V :\n    @ContinuousMap.{u_1, 0} X Real inst\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n  (φ :\n    J →\n      @ContinuousMap.{u_1, 0} X Real inst\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n  {μ ν : @MeasureTheory.ProbabilityMeasure.{u_1} X inst_2},\n  @OptimizationDynamics.MeasureVI.IsSolution.{u_1, u_2} X J inst inst_2 inst_4 V φ μ →\n    @OptimizationDynamics.MeasureVI.IsSolution.{u_1, u_2} X J inst inst_2 inst_4 V φ ν →\n      ∀ (j : J),\n        @Eq.{1} Real\n          (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n            (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n            (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 μ) fun x =>\n            @DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n              (@ContinuousMap.{u_1, 0} X Real inst\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              X (fun x => Real)\n              (@ContinuousMap.instFunLike.{u_1, 0} X Real inst\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              (φ j) x)\n          (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n            (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n            (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 ν) fun x =>\n            @DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n              (@ContinuousMap.{u_1, 0} X Real inst\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              X (fun x => Real)\n              (@ContinuousMap.instFunLike.{u_1, 0} X Real inst\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              (φ j) x)",
+          "statement_fingerprint": "583ae1d2aaaf145d293aad6afce767c13c4792d79ccf44922cf845da994c3864",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "6187c15c2fcc410b6ec3a61e3caed8ba82e96587",
+            "path": "OptimizationDynamics/Game/Transport/MeasureVI.lean",
+            "line": 247,
+            "end_line": 263,
+            "source_sha256": "24e722dd641fa5d3a3b4026ba81613f15f8357512170147ae4727fe458520aa5",
+            "declaration": "OptimizationDynamics.MeasureVI.moments_unique",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "8d5f981bb4f4417d3c555b385ee3a345956dc54a2056eaad2f331b543a92c9e8",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.MeasureVI.IsSolution",
+              "fingerprint": "7083766b00c5bf9d411c9c83c05f79804ffde0b791f44c5348f96aa4c46b3a7d"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.firstVariation",
+              "fingerprint": "d08738f1f2874eb640f24779aac85770c054e8142f3939b78b6482c691de8ea8"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.firstVariation._proof_1",
+              "fingerprint": "6aead66bec84f5d3192c3df92991025dc1b1a9a2c9e418ca0ead2d8daa91ac6d"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.firstVariation._proof_2",
+              "fingerprint": "18eb51173bdca2efc6582a1e0fab64b510636ec8063f9be78d9b95d28d73cd29"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-bf3a1a7372e25c9687b738ff987eea11",
       "introduced": {
         "commit": "520cc84e846a90f71cd661863b497f99649640e1",
@@ -166038,6 +167465,153 @@
             {
               "decl": "ODE.IsCaratheodoryBoundedOn._proof_1",
               "fingerprint": "de3c2e788bbb20a0bd0ed44947539c18f3a467a5eeacd5bce303dce258dda297"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-c3ea23b9ca69589f8a782ce849d3de23",
+      "introduced": {
+        "commit": "6187c15c2fcc410b6ec3a61e3caed8ba82e96587",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/MeasureVI.lean",
+        "declaration_token": "continuous_energy",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.MeasureVI.continuous_energy",
+      "bindings": [
+        "OptimizationDynamics.MeasureVI.continuous_energy"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "continuous energy",
+          "statement": "Native weak continuity of the original moment energy on compact states. ",
+          "assumptions": [
+            "Parameter X: Type u_1",
+            "Parameter J: Type u_2",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.1335304279._hygCtx._hyg.4: TopologicalSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureVI.1335304279._hygCtx._hyg.7: CompactSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.1335304279._hygCtx._hyg.10: MeasurableSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureVI.1335304279._hygCtx._hyg.13: BorelSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.1335304279._hygCtx._hyg.16: Fintype J",
+            "Parameter V: C(X, ℝ)",
+            "Parameter φ: J → C(X, ℝ)"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes classical compact probability optimization and potential-type measure variational inequalities. Native weak compactness and continuous integrals construct an original energy minimum; the actual native mixture expansion and squared moment gap derive VI equivalence, monotonicity, pointwise/ae optimality and uniqueness of feature expectations. No new mathematical statement, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.MeasureVI.continuous_energy; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/6187c15c2fcc410b6ec3a61e3caed8ba82e96587/OptimizationDynamics/Game/Transport/MeasureVI.lean#L73"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or inferred authorship is asserted. The energy is a continuous state-potential integral plus a convex quadratic energy of finitely many continuous feature expectations on compact states; existence also assumes a nonempty Hausdorff state space. The state space need not be finite and every original native probability is a competitor. Uniqueness concerns feature expectations, and independently computed laws show that full-law equality need not follow. General fields beyond this potential form, further measure constraints, noncompact states, unbounded/nonsmooth energies and quantitative algorithms remain. No displacement-convexity, PDE, gradient-flow or mean-field-learning result is inferred. Auxiliary statements retain their exact quantified hypotheses; the formal type is authoritative.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the exact quantified Lean statements, original native probability/energy/first-variation definitions, actual mixture mass and integration, native compactness and weak-continuity dependencies, one-sided derivative and gap proofs, and independently computed interval laws; no external novelty survey.",
+            "potential_contribution": "Reusable machine-checked VI construction over every original native probability on compact Borel states, including infinite states, with precise hypotheses, derived integrability, actual native mixture/gap/monotonicity identities and independently calculated distinct optimal laws and a nonconstant potential."
+          },
+          "version": 1,
+          "formal_statement": "∀ {X : Type u_1} {J : Type u_2} [inst : TopologicalSpace.{u_1} X] [@CompactSpace.{u_1} X inst]\n  [inst_2 : MeasurableSpace.{u_1} X] [inst_3 : @BorelSpace.{u_1} X inst inst_2] [inst_4 : Fintype.{u_2} J]\n  (V :\n    @ContinuousMap.{u_1, 0} X Real inst\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n  (φ :\n    J →\n      @ContinuousMap.{u_1, 0} X Real inst\n        (@UniformSpace.toTopologicalSpace.{0} Real\n          (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))),\n  @Continuous.{u_1, 0} (@MeasureTheory.ProbabilityMeasure.{u_1} X inst_2) Real\n    (@MeasureTheory.ProbabilityMeasure.instTopologicalSpace.{u_1} X inst_2 inst ⋯)\n    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n    (@OptimizationDynamics.MeasureVI.energy.{u_1, u_2} X J inst inst_2 inst_4 V φ)",
+          "statement_fingerprint": "06693951608e9495b0744a9bf8b7c059ca102c0b87053021f204e75635986fad",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "6187c15c2fcc410b6ec3a61e3caed8ba82e96587",
+            "path": "OptimizationDynamics/Game/Transport/MeasureVI.lean",
+            "line": 73,
+            "end_line": 78,
+            "source_sha256": "24e722dd641fa5d3a3b4026ba81613f15f8357512170147ae4727fe458520aa5",
+            "declaration": "OptimizationDynamics.MeasureVI.continuous_energy",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "1248d0e9a46ca372911fc279244035f750200350502ca3ace635d2168422d0f7",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.MeasureVI.energy",
+              "fingerprint": "29b248b1d4e9df474d41a396a9603e0e6cc4241382deb7be981177e59513431b"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.energy._proof_1",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
             }
           ],
           "dependency_pins": [
@@ -179056,6 +180630,171 @@
             {
               "decl": "ProbabilityTheory.wassersteinOneEDist",
               "fingerprint": "98a7973977636c27e91d89eecefba8b19bf9112eee9f553df06e162dd4fd110c"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-d231f4703b295bd69b26ca414c516111",
+      "introduced": {
+        "commit": "6187c15c2fcc410b6ec3a61e3caed8ba82e96587",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/MeasureVI.lean",
+        "declaration_token": "exists_solution",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.MeasureVI.exists_solution",
+      "bindings": [
+        "OptimizationDynamics.MeasureVI.exists_solution"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Constructed native compact probability moment-energy VI solutions",
+          "statement": "**Constructed native compact probability VI solution.** Original continuous potential and\nfeature data on a nonempty compact Hausdorff Borel state space construct a native\nprobability satisfying the measure VI and minimizing the original energy over every\ncompeting native probability. Neither a minimizer nor a VI or gap certificate is supplied. ",
+          "assumptions": [
+            "Parameter X: Type u_1",
+            "Parameter J: Type u_2",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.1648309593._hygCtx._hyg.4: TopologicalSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureVI.1648309593._hygCtx._hyg.7: CompactSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.1648309593._hygCtx._hyg.10: MeasurableSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureVI.1648309593._hygCtx._hyg.13: BorelSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.1648309593._hygCtx._hyg.16: Fintype J",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureVI.1648309593._hygCtx._hyg.19: T2Space X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureVI.1648309593._hygCtx._hyg.22: Nonempty X",
+            "Parameter V: C(X, ℝ)",
+            "Parameter φ: J → C(X, ℝ)"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes classical compact probability optimization and potential-type measure variational inequalities. Native weak compactness and continuous integrals construct an original energy minimum; the actual native mixture expansion and squared moment gap derive VI equivalence, monotonicity, pointwise/ae optimality and uniqueness of feature expectations. No new mathematical statement, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.MeasureVI.exists_solution; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/6187c15c2fcc410b6ec3a61e3caed8ba82e96587/OptimizationDynamics/Game/Transport/MeasureVI.lean#L195"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or inferred authorship is asserted. The energy is a continuous state-potential integral plus a convex quadratic energy of finitely many continuous feature expectations on compact states; existence also assumes a nonempty Hausdorff state space. The state space need not be finite and every original native probability is a competitor. Uniqueness concerns feature expectations, and independently computed laws show that full-law equality need not follow. General fields beyond this potential form, further measure constraints, noncompact states, unbounded/nonsmooth energies and quantitative algorithms remain. No displacement-convexity, PDE, gradient-flow or mean-field-learning result is inferred. Auxiliary statements retain their exact quantified hypotheses; the formal type is authoritative.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the exact quantified Lean statements, original native probability/energy/first-variation definitions, actual mixture mass and integration, native compactness and weak-continuity dependencies, one-sided derivative and gap proofs, and independently computed interval laws; no external novelty survey.",
+            "potential_contribution": "Reusable machine-checked VI construction over every original native probability on compact Borel states, including infinite states, with precise hypotheses, derived integrability, actual native mixture/gap/monotonicity identities and independently calculated distinct optimal laws and a nonconstant potential."
+          },
+          "version": 1,
+          "formal_statement": "∀ {X : Type u_1} {J : Type u_2} [inst : TopologicalSpace.{u_1} X] [@CompactSpace.{u_1} X inst]\n  [inst_2 : MeasurableSpace.{u_1} X] [@BorelSpace.{u_1} X inst inst_2] [inst_4 : Fintype.{u_2} J]\n  [@T2Space.{u_1} X inst] [Nonempty.{u_1 + 1} X]\n  (V :\n    @ContinuousMap.{u_1, 0} X Real inst\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n  (φ :\n    J →\n      @ContinuousMap.{u_1, 0} X Real inst\n        (@UniformSpace.toTopologicalSpace.{0} Real\n          (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))),\n  ∃ μ,\n    And (@OptimizationDynamics.MeasureVI.IsSolution.{u_1, u_2} X J inst inst_2 inst_4 V φ μ)\n      (∀ (ν : @MeasureTheory.ProbabilityMeasure.{u_1} X inst_2),\n        @LE.le.{0} Real Real.instLE (@OptimizationDynamics.MeasureVI.energy.{u_1, u_2} X J inst inst_2 inst_4 V φ μ)\n          (@OptimizationDynamics.MeasureVI.energy.{u_1, u_2} X J inst inst_2 inst_4 V φ ν))",
+          "statement_fingerprint": "7ac80b84b9524f0e06cdbdf3e39cf1567490035145878078a1a942933dae04aa",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "6187c15c2fcc410b6ec3a61e3caed8ba82e96587",
+            "path": "OptimizationDynamics/Game/Transport/MeasureVI.lean",
+            "line": 195,
+            "end_line": 209,
+            "source_sha256": "24e722dd641fa5d3a3b4026ba81613f15f8357512170147ae4727fe458520aa5",
+            "declaration": "OptimizationDynamics.MeasureVI.exists_solution",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "495f179eaee4f84f0033415bcbbfd75470fe7495e0aae036fef208083eb062ab",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.MeasureVI.IsSolution",
+              "fingerprint": "7083766b00c5bf9d411c9c83c05f79804ffde0b791f44c5348f96aa4c46b3a7d"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.energy",
+              "fingerprint": "29b248b1d4e9df474d41a396a9603e0e6cc4241382deb7be981177e59513431b"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.energy._proof_1",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.firstVariation",
+              "fingerprint": "d08738f1f2874eb640f24779aac85770c054e8142f3939b78b6482c691de8ea8"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.firstVariation._proof_1",
+              "fingerprint": "6aead66bec84f5d3192c3df92991025dc1b1a9a2c9e418ca0ead2d8daa91ac6d"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.firstVariation._proof_2",
+              "fingerprint": "18eb51173bdca2efc6582a1e0fab64b510636ec8063f9be78d9b95d28d73cd29"
             }
           ],
           "dependency_pins": [
@@ -213480,6 +215219,163 @@
             {
               "decl": "OptimizationDynamics.Correspondence.integrableSelections",
               "fingerprint": "856b9bce602b14131466a6ce96a32823168617f38f0150822997a054042a5d9c"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-fc17e08a9c985e66867ca0225e15507b",
+      "introduced": {
+        "commit": "6187c15c2fcc410b6ec3a61e3caed8ba82e96587",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Game/Transport/MeasureVI.lean",
+        "declaration_token": "firstVariation_ae_eq",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.MeasureVI.firstVariation_ae_eq",
+      "bindings": [
+        "OptimizationDynamics.MeasureVI.firstVariation_ae_eq"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "firstVariation ae eq",
+          "statement": "At an original native VI solution, the actual first variation equals its minimum level\nalmost everywhere. The zero integral and integrability are derived. ",
+          "assumptions": [
+            "Parameter X: Type u_1",
+            "Parameter J: Type u_2",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.2831401703._hygCtx._hyg.4: TopologicalSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureVI.2831401703._hygCtx._hyg.7: CompactSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.2831401703._hygCtx._hyg.10: MeasurableSpace X",
+            "Hypothesis inst._@.OptimizationDynamics.Game.Transport.MeasureVI.2831401703._hygCtx._hyg.13: BorelSpace X",
+            "Instance inst._@.OptimizationDynamics.Game.Transport.MeasureVI.2831401703._hygCtx._hyg.16: Fintype J",
+            "Parameter V: C(X, ℝ)",
+            "Parameter φ: J → C(X, ℝ)",
+            "Parameter μ: MeasureTheory.ProbabilityMeasure X",
+            "Hypothesis h: OptimizationDynamics.MeasureVI.IsSolution V φ μ"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This formalizes classical compact probability optimization and potential-type measure variational inequalities. Native weak compactness and continuous integrals construct an original energy minimum; the actual native mixture expansion and squared moment gap derive VI equivalence, monotonicity, pointwise/ae optimality and uniqueness of feature expectations. No new mathematical statement, novel proof or first formalization is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.MeasureVI.firstVariation_ae_eq; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/6187c15c2fcc410b6ec3a61e3caed8ba82e96587/OptimizationDynamics/Game/Transport/MeasureVI.lean#L230"
+              }
+            ],
+            "limitations": "No external literature survey, mathematical priority claim, first-formalization claim, independent human novelty review or inferred authorship is asserted. The energy is a continuous state-potential integral plus a convex quadratic energy of finitely many continuous feature expectations on compact states; existence also assumes a nonempty Hausdorff state space. The state space need not be finite and every original native probability is a competitor. Uniqueness concerns feature expectations, and independently computed laws show that full-law equality need not follow. General fields beyond this potential form, further measure constraints, noncompact states, unbounded/nonsmooth energies and quantitative algorithms remain. No displacement-convexity, PDE, gradient-flow or mean-field-learning result is inferred. Auxiliary statements retain their exact quantified hypotheses; the formal type is authoritative.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted inspection of the exact quantified Lean statements, original native probability/energy/first-variation definitions, actual mixture mass and integration, native compactness and weak-continuity dependencies, one-sided derivative and gap proofs, and independently computed interval laws; no external novelty survey.",
+            "potential_contribution": "Reusable machine-checked VI construction over every original native probability on compact Borel states, including infinite states, with precise hypotheses, derived integrability, actual native mixture/gap/monotonicity identities and independently calculated distinct optimal laws and a nonconstant potential."
+          },
+          "version": 1,
+          "formal_statement": "∀ {X : Type u_1} {J : Type u_2} [inst : TopologicalSpace.{u_1} X] [@CompactSpace.{u_1} X inst]\n  [inst_2 : MeasurableSpace.{u_1} X] [@BorelSpace.{u_1} X inst inst_2] [inst_4 : Fintype.{u_2} J]\n  (V :\n    @ContinuousMap.{u_1, 0} X Real inst\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n  (φ :\n    J →\n      @ContinuousMap.{u_1, 0} X Real inst\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n  (μ : @MeasureTheory.ProbabilityMeasure.{u_1} X inst_2),\n  @OptimizationDynamics.MeasureVI.IsSolution.{u_1, u_2} X J inst inst_2 inst_4 V φ μ →\n    @Filter.Eventually.{u_1} X\n      (fun x =>\n        @Eq.{1} Real\n          (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n            (@ContinuousMap.{u_1, 0} X Real inst\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            X (fun x => Real)\n            (@ContinuousMap.instFunLike.{u_1, 0} X Real inst\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n            (@OptimizationDynamics.MeasureVI.firstVariation.{u_1, u_2} X J inst inst_2 inst_4 V φ μ) x)\n          (@MeasureTheory.integral.{u_1, 0} X Real Real.normedAddCommGroup\n            (@NormedField.toNormedSpace.{0} Real Real.normedField) inst_2\n            (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 μ) fun y =>\n            @DFunLike.coe.{u_1 + 1, u_1 + 1, 1}\n              (@ContinuousMap.{u_1, 0} X Real inst\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              X (fun x => Real)\n              (@ContinuousMap.instFunLike.{u_1, 0} X Real inst\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              (@OptimizationDynamics.MeasureVI.firstVariation.{u_1, u_2} X J inst inst_2 inst_4 V φ μ) y))\n      (@MeasureTheory.ae.{u_1, u_1} X (@MeasureTheory.Measure.{u_1} X inst_2)\n        (@MeasureTheory.Measure.instFunLike.{u_1} X inst_2) ⋯\n        (@MeasureTheory.ProbabilityMeasure.toMeasure.{u_1} X inst_2 μ))",
+          "statement_fingerprint": "9c52efd8b9c5a1e6e93b73a5fd515464013df05f4dbfb3b188f64e50dfc540cb",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "6187c15c2fcc410b6ec3a61e3caed8ba82e96587",
+            "path": "OptimizationDynamics/Game/Transport/MeasureVI.lean",
+            "line": 230,
+            "end_line": 245,
+            "source_sha256": "24e722dd641fa5d3a3b4026ba81613f15f8357512170147ae4727fe458520aa5",
+            "declaration": "OptimizationDynamics.MeasureVI.firstVariation_ae_eq",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "579a6d4b94f34ad61e093b6ca381d41889a76e30f393ee04d71bffc900ce0595",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.MeasureVI.IsSolution",
+              "fingerprint": "7083766b00c5bf9d411c9c83c05f79804ffde0b791f44c5348f96aa4c46b3a7d"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.firstVariation",
+              "fingerprint": "d08738f1f2874eb640f24779aac85770c054e8142f3939b78b6482c691de8ea8"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.firstVariation._proof_1",
+              "fingerprint": "6aead66bec84f5d3192c3df92991025dc1b1a9a2c9e418ca0ead2d8daa91ac6d"
+            },
+            {
+              "decl": "OptimizationDynamics.MeasureVI.firstVariation._proof_2",
+              "fingerprint": "18eb51173bdca2efc6582a1e0fab64b510636ec8063f9be78d9b95d28d73cd29"
             }
           ],
           "dependency_pins": [

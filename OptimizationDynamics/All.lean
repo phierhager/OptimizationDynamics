@@ -73,6 +73,7 @@ public import OptimizationDynamics.Convergence.MarkovChain.Concentration
 public import OptimizationDynamics.Convergence.MarkovChain.Ergodic
 public import OptimizationDynamics.Convergence.MarkovChain.Freedman
 public import OptimizationDynamics.Convergence.MarkovChain.Mixing
+public import OptimizationDynamics.Convergence.MarkovChain.SelfNormalized
 public import OptimizationDynamics.Convergence.MarkovChain.StrongLaw
 public import OptimizationDynamics.Convergence.MarkovChain.TrajectoryMixing
 public import OptimizationDynamics.Convergence.MarkovChain.Wasserstein
@@ -517,6 +518,7 @@ public import OptimizationDynamics.Probability.MartingaleBernstein
 public import OptimizationDynamics.Probability.MartingaleConcentration
 public import OptimizationDynamics.Probability.MartingaleDifference
 public import OptimizationDynamics.Probability.MartingaleFreedman
+public import OptimizationDynamics.Probability.MartingaleSelfNormalized
 public import OptimizationDynamics.Probability.McKeanVlasov
 public import OptimizationDynamics.Probability.MeanSquareContraction
 public import OptimizationDynamics.Probability.OracleNoise

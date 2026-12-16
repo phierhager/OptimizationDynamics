@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 684 literature results, 2 original results, 420 folklore facts.
+Summary: 684 literature results, 2 original results, 423 folklore facts.
 
 ## Results from the literature
 
@@ -1008,6 +1008,8 @@ Summary: 684 literature results, 2 original results, 420 folklore facts.
 | `OptimizationDynamics.bounded_martingale_difference_concentration` | **Two-sided Azuma–Hoeffding for original bounded martingale differences.** Native future adaptedness, conditional centering and an original a.e. norm bound derive the actual sum's probability bound. Independence and a supplied moment- generating-function estimate are unnecessary. |
 | `OptimizationDynamics.bounded_martingale_difference_freedman` | **Time-uniform Freedman bound with the actual predictable variance.** Original boundedness, future adaptedness and conditional centering derive a probability bound for crossing the sum threshold at any time while the original accumulated conditional second moments remain below `v`. Constants are conservative. |
 | `OptimizationDynamics.bounded_martingale_difference_freedman_two_sided` | The two-sided time-uniform Freedman bound uses the same original predictable variance for both signs of the original martingale sum. |
+| `OptimizationDynamics.bounded_martingale_difference_self_normalized` | **Self-normalized confidence at every horizon.** The radius is computed from the actual original predictable variance. Original bounded martingale differences and the chosen confidence level derive this all-time probability bound; no variance-budget certificate or level-selection hypothesis is supplied. |
+| `OptimizationDynamics.bounded_martingale_difference_self_normalized_levels` | **Time-uniform, variance-adaptive confidence by summable peeling.** The confidence event holds simultaneously across all dyadic variance budgets and all horizons. The variance level may therefore be selected after observing the original predictable variance. No deterministic variance bound is assumed. |
 | `OptimizationDynamics.commonPriorConsistency_iff_almostEverywhereConditionalAgreement` | **Consistency is almost-everywhere equality with the conditional distributions.** Finite kernels are consistent with the common prior `μ` if and only if, for every player, they agree with the regular conditional distribution of the profile given the own signal for almost every own signal. In particular consistent beliefs are unique up to null sets of types. This is mathlib's `condDistrib_ae_eq_iff_measure_eq_compProd` (with `X = eval i`, `Y = id`) in the language of common priors. |
 | `OptimizationDynamics.detectability` | **Detectability.** If `D n → 0`, `α` is monotone and positive on `(0, ∞)`, `d ≥ 0` and `α (d n) ≤ D n`, then `d n → 0`. |
 | `OptimizationDynamics.deterministicRobbinsSiegmund_convergence` | **Deterministic Robbins–Siegmund lemma, convergence**: if `V, a, p ≥ 0`, `V (t + 1) + a t ≤ V t + p t` and `p` is summable, then `V t` converges. |
@@ -1038,6 +1040,7 @@ Summary: 684 literature results, 2 original results, 420 folklore facts.
 | `OptimizationDynamics.markovChain_poisson_bernstein` | A Bernstein bound for actual sampled averages, using the original kernel's row variance of the original bounded Poisson solution. |
 | `OptimizationDynamics.markovChain_poisson_concentration` | Actual sampled empirical averages concentrate around the Poisson mean, with an explicit endpoint correction from the original bounded solution. |
 | `OptimizationDynamics.markovChain_poisson_freedman` | **Time-uniform Markov concentration with an original row-variance budget.** For the original bounded Poisson solution, the empirical average crosses this boundary at any positive horizon while its accumulated original row variance remains below `v` with at most the displayed probability. Every initial law is allowed; no deterministic variance bound or supplied martingale is required. |
+| `OptimizationDynamics.markovChain_poisson_self_normalized` | **Variance-adaptive confidence for actual Markov averages.** The confidence radius is computed from the accumulated original Poisson row variances. The bound holds at all positive horizons and from every initial probability, with no caller-supplied variance budget, level choice or martingale certificate. |
 | `OptimizationDynamics.markovChain_poisson_strong_law` | A bounded original Poisson solution gives an almost-sure empirical-average limit along the actual path constructed from the original Markov kernel. |
 | `OptimizationDynamics.markovHistoryKernel` | The original state kernel applied at the last state of a full history. |
 | `OptimizationDynamics.markovOperator` | The ordinary Markov operator on real test functions uses the original kernel. |

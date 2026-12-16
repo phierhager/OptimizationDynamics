@@ -7,7 +7,7 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 254 classified results.
+Summary: 255 classified results.
 
 ## Overview
 
@@ -133,6 +133,7 @@ Summary: 254 classified results.
 - **markovTransition**, highProbability, variance-sensitive Bernstein sampled-average tail: `OptimizationDynamics.markovChain_poisson_bernstein` (folklore)
 - **markovTransition**, highProbability, two-sided exponential sampled-average tail with endpoint correction: `OptimizationDynamics.markovChain_poisson_concentration` (folklore)
 - **markovTransition**, highProbability, time-uniform empirical tail with actual row-variance budget: `OptimizationDynamics.markovChain_poisson_freedman` (folklore)
+- **markovTransition**, highProbability, all-time self-normalized empirical confidence: `OptimizationDynamics.markovChain_poisson_self_normalized` (folklore)
 - **markovTransition**, almostSure, almost-sure sampled empirical-average convergence: `OptimizationDynamics.markovChain_poisson_strong_law` (folklore)
 - **markovTransition**, wassersteinOne, q^n times initial cost for sampled laws: `OptimizationDynamics.markovTrajectory_wasserstein_error_bound` (folklore)
 - **markovTransition**, lastIterate, weak convergence of actual sampled coordinate laws: `OptimizationDynamics.markovTrajectory_weak_convergence` (folklore)

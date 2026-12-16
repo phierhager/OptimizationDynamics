@@ -1000,6 +1000,8 @@
 "MeasureTheory.Supermartingale.ville_inequality" = "All-time Ville inequality from native optional stopping"
 "OptimizationDynamics.bounded_martingale_difference_freedman" = "Time-uniform Freedman bound with the actual predictable variance"
 "OptimizationDynamics.markovChain_poisson_freedman" = "Time-uniform sampled Markov concentration with original row-variance budgets"
+"OptimizationDynamics.bounded_martingale_difference_self_normalized" = "All-time self-normalized confidence from the actual predictable variance"
+"OptimizationDynamics.markovChain_poisson_self_normalized" = "Actual Markov empirical confidence selected from original row variances"
 
 "OptimizationDynamics.Transport.Scaling.exists_scaling" = "Constructed positive finite matrix scaling from original kernel and equal-mass marginal data"
 "OptimizationDynamics.Transport.Scaling.entropicCoupling_positive_potentials" = "Derived positivity and additive log potentials of the original full-support entropic optimizer"

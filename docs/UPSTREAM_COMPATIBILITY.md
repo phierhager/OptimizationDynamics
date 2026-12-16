@@ -1811,3 +1811,41 @@ nonstationary exact regression and remaining zero-support and measure-space
 dependencies. The toolchain, external fixed-point library and mathlib revision
 are unchanged. Four folklore headlines and three Sinkhorn-specific convergence
 classifications record this P2 application of the existing foundations.
+
+
+## Summable peeling and constructed variance-adaptive confidence
+
+The [self-normalized module](../OptimizationDynamics/Probability/MartingaleSelfNormalized.lean)
+reuses the existing original-data Freedman theorem, native countable
+`measure_iUnion_le`, `ENNReal.tsum_le_tsum`, `NNReal.hasSum_coe` and
+`ENNReal.tsum_coe_eq`. The polynomial confidence allocation is proved by native
+`Finset.sum_range_sub'`, `hasSum_iff_tendsto_nat_of_nonneg` and
+`tendsto_one_div_add_atTop_nhds_zero_nat`. Native square-root and logarithm
+identities calibrate each level's explicit radius. This adds no martingale or
+Gaussian-mixture engine.
+
+Native `exists_nat_pow_near` constructs the dyadic level from the actual observed
+variance. The proved level covers that variance and is at most twice the larger
+of it and the original positive regularization. The final radius is selected
+from actual data; no variance-bound or level-selection certificate is an input.
+The [actual Markov bridge](MARTINGALE_SELF_NORMALIZED.md) reuses the original
+Poisson row-variance identity and endpoint-event inclusion. Its regression has
+different variances in the original two state rows. The pinned toolchain and
+default import closure are preserved. Scalar absolute bounds are explicit;
+vector/matrix, unbounded and exact Gaussian-mixture extensions remain open.
+
+
+### Integrated self-normalized confidence on the P2 branch
+
+The independent P2 branch incorporates canonical upstream
+`e61b1940d4d73d6afabf8628d91c37f6e51eb4ca`, whose exact parent is
+`3b124ebb34fdeb9b64ac4c6ab4b04deabdb1097d`. Both new proof modules and the
+regression are retained byte-for-byte. The existing Freedman, predictable
+Poisson variance and endpoint-event contracts are unchanged. All ten incoming
+contracts are appended after all 1,144 earlier pins, including the actual
+Sinkhorn, Sobolev and McKean–Vlasov contracts. Native transport metrics, gluing
+and completeness are unchanged. Row 4.17 advances Unassessed→Partial and 4.18
+gains actual variance-adaptive confidence evidence; P2 labels stay unchanged.
+Full integrated gates precede the merge commit. The first agent's branch and
+dependency pins are unchanged. These shared bounds alone establish no particle,
+propagation-of-chaos or nonlinear mean-field sampling conclusion.

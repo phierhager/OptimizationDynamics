@@ -648,7 +648,7 @@ costs may be signed. Zero-support or zero-mass scaling, general measure kernels,
 inexact or stabilized numerical updates, sharper kernel-only constants and
 Schrödinger path-space bridges remain explicit gaps. Upstream
 `e61b1940d4d73d6afabf8628d91c37f6e51eb4ca` was inspected during this milestone;
-its self-normalized concentration extension awaits separate review and validation.
+its separately reviewed self-normalized integration is recorded below.
 
 ## Incorporated upstream foundation
 
@@ -936,6 +936,27 @@ have an absolute bound; sharper constants, one-sided bounds, unbounded increment
 and applications to actual interacting particles or nonlinear mean-field sampling
 remain separate. Full integrated gates precede the merge commit; the first agent's
 branch and dependency pins are unchanged.
+
+Upstream `e61b1940d4d73d6afabf8628d91c37f6e51eb4ca` calibrates actual
+predictable-variance Freedman events with an explicit square-root/log radius.
+A proved summable failure allocation controls every dyadic variance level and
+every horizon simultaneously. Native power approximation constructs a level
+from the observed original variance, with its covering bound within twice the
+larger of that variance and a positive regularization. Original bounded
+martingale differences therefore give all-time variance-adaptive confidence
+without a supplied variance budget or level-selection certificate. Actual
+Poisson row-variance sums give empirical confidence for every initial law.
+The state-dependent two-row regression checks the actual data-selected radius.
+
+Both proof modules and the regression are retained exactly; all ten incoming
+contracts follow all 1,144 earlier pins. Existing Freedman, native gluing and
+W1/W2 contracts remain unchanged. Entry 4.17 advances Unassessed→Partial and
+4.18 gains this evidence; P2 stays 2 Checked, 37 Partial, 25 Open. Positive
+regularization and an absolute increment bound remain explicit. Vector/matrix,
+unbounded-increment and sharper-mixture extensions, and applications to actual
+interacting particles or nonlinear mean-field sampling remain separate. Full
+integrated gates precede the merge commit; the first agent's branch and
+dependency pins are unchanged.
 
 ## Existing P2 foundations, without inflated coverage
 

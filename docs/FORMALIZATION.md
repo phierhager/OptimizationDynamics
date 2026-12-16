@@ -176,6 +176,11 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 
 ## Stochastic approximation, online learning, and games
 
+- [Self-normalized martingale and sampled-chain confidence](MARTINGALE_SELF_NORMALIZED.md)
+  selects the radius from the actual predictable variance through a proved dyadic
+  cover and summable failure allocation. The bounds hold at all horizons without
+  a supplied variance budget, including original Markov row-variance sums.
+
 - [Time-uniform Freedman and sampled-chain bounds](MARTINGALE_FREEDMAN.md)
   construct native exponential supermartingales from original bounded centered
   increments and their actual predictable variance. Native optional stopping and

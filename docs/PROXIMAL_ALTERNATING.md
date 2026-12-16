@@ -96,3 +96,9 @@ The results adapt the proximal alternating framework of Attouch, Bolte, Redont, 
 Soubeyran (2010), DOI [10.1287/moor.1100.0449](https://doi.org/10.1287/moor.1100.0449).
 They reuse the existing proximal, regular/limiting subgradient, product, and compact KL
 interfaces on the unchanged toolchain. See the [compatibility audit](UPSTREAM_COMPATIBILITY.md).
+
+
+[Ordinary exact coordinate minimization](BLOCK_COORDINATE.md) constructs unregularized
+slice minima from compact initial sublevels. Its cluster and convergence statements use
+separate uniqueness hypotheses; its oscillating tie example explains why monotone energy
+alone does not give convergence.

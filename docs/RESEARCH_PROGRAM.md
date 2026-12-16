@@ -23,7 +23,8 @@ inequalities, and finite length with constructed critical limits and exponent-de
 and distance rates for descent trajectories, and constructed nonconvex proximal minimizers
 and actual infinite proximal-gradient backtracking paths with uniform descent and relative error,
 and finite-length critical convergence from compact initial sublevels and local KL, including
-constructed two-block proximal alternating paths and their composite residuals. It does
+constructed two-block proximal alternating paths and their composite residuals, and exact
+two-block coordinate minima and critical cluster sets from compact initial sublevels. It does
 **not** complete the full P0/P1/P2 program.
 
 **Checked** identifies an implemented interface or reused upstream fact at the exact scope
@@ -31,7 +32,7 @@ stated in its evidence. **Partial** identifies a restricted theorem, interface-o
 or a remaining generalization. **Unassessed** means this branch did not audit or develop the
 entry; it does not mean that no relevant result exists in the base library or mathlib.
 
-Coverage labels: 19 Checked, 113 Partial, 503 Unassessed. A label counts one roadmap entry, not a theorem.
+Coverage labels: 19 Checked, 114 Partial, 502 Unassessed. A label counts one roadmap entry, not a theorem.
 
 No empty interface, assumed conclusion, `sorry`, or new mathematical axiom counts as a
 completed existence or convergence theorem. Consult the exact Lean statement and its
@@ -186,7 +187,7 @@ its existing local and upstream coverage and select a precise full or restricted
 | 6.05 | Uniformized KL inequality. | Checked | [Intrinsic KL](SUBDIFF_KL.md): Pointwise local norm-limiting KL on a nonempty compact constant finite level set constructs positive spatial and energy radii and one concave desingularizer on a tube. Both infinity guards are explicit; no finite dimension, completeness, lower semicontinuity, or supplied uniform inequality is assumed. Exact continuous-linear-equivalence invariance, actual norm witnesses, and an infinite positive-gap quadratic descent test the interfaces. Automatic KL for particular tame function classes is outside this uniformization statement; exponent rates are recorded in entry 6.06. |
 | 6.06 | KL exponent-dependent convergence rates. | Checked | [KL rates](SUBDIFF_KL.md#exponent-dependent-rates): Power KL with `θ ∈ [0,1)`, sufficient decrease, and standard new-iterate relative error yield finite termination at zero, geometric objective and distance envelopes up to one half, and objective order `n^(-1/(2θ-1))` with distance order `n^(-(1-θ)/(2θ-1))` above one half. Pointwise local power properties on an attracting compact constant finite level set construct the critical limit before its rates, without ambient completeness or finite dimension. Actual norm, quadratic, and quartic subgradients test all regimes; the positive quartic path rejects every geometric envelope. Automatic KL for function classes and algorithm-specific proximal/alternating specializations remain separate entries. |
 | 6.07 | Proximal alternating minimization. | Checked | [Proximal alternating guide](PROXIMAL_ALTERNATING.md): Jointly lower-semicontinuous real-bounded-below extended-real objectives on proper normed groups construct both successive full-slice proximal minima and an actual infinite path from a finite pair. Positive constant parameters give uniform sufficient decrease in the ordinary product max norm. For two lower-semicontinuous nonsmooth terms and an actually differentiable real coupling, a uniform cross bound on the first partial constructs a new-pair regular/limiting subgradient with standard relative error. A compact initial sublevel and local KL at critical points construct finite length and a critical limit; proximal comparison derives subsequence energy continuity without nonsmooth continuity or supplied minimizers, path, subgradient, level, or limit. Coupled quadratic and nonconvex disconnected-domain regressions exercise the construction. The stated scope is two blocks and constant positive parameters. |
-| 6.08 | Block-coordinate minimization. | Unassessed | — |
+| 6.08 | Block-coordinate minimization. | Partial | [Exact coordinate guide](BLOCK_COORDINATE.md): Joint lower semicontinuity and one compact initial sublevel construct both full-slice minima and an infinite two-block path on Hausdorff topological blocks, without supplied minimizers or global selectors. On metric blocks, continuity and uniqueness only of the first-block minimum at a cluster point give both coordinate minimum properties. On real normed products, differentiability constructs a path with a nonempty compact critical limit set; uniqueness of critical points in the initial sublevel constructs whole-path convergence. No finite dimension, completeness, or second-block uniqueness is needed. A coupled quadratic constructs its first update and limit; a smooth two-well path proves that compactness and constant energy can coexist with oscillation. General finite-block cycles, broader nonsmooth stationarity, and block-coordinate rates remain. |
 | 6.09 | Difference-of-convex programming. | Unassessed | — |
 | 6.10 | Majorization–minimization. | Unassessed | — |
 | 6.11 | Weakly convex optimization. | Unassessed | — |

@@ -347,3 +347,75 @@ info: @OptimizationDynamics.proximalAlternating_trajectory_tendsto_of_compact_su
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.proximalAlternating_trajectory_tendsto_of_compact_sublevel
+
+/--
+info: @OptimizationDynamics.blockCoordinate_update_exists : ∀ {E : Type u_1} {F : Type u_2} [inst : TopologicalSpace E]
+  [inst_1 : TopologicalSpace F] [T2Space E] [T2Space F] {Q : E × F → ℝ} {c : ℝ},
+  LowerSemicontinuous Q →
+    IsCompact {z | Q z ≤ c} →
+      ∀ (p : E × F), Q p ≤ c → ∃ q, OptimizationDynamics.IsBlockCoordinateUpdate Q p q ∧ Q q ≤ Q p ∧ Q (q.1, p.2) ≤ Q p
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.blockCoordinate_update_exists
+
+/--
+info: @OptimizationDynamics.blockCoordinate_trajectory_exists : ∀ {E : Type u_1} {F : Type u_2} [inst : TopologicalSpace E]
+  [inst_1 : TopologicalSpace F] [T2Space E] [T2Space F] {Q : E × F → ℝ} (p₀ : E × F),
+  LowerSemicontinuous Q →
+    IsCompact {z | Q z ≤ Q p₀} →
+      ∃ x,
+        x 0 = p₀ ∧
+          ∀ (n : ℕ),
+            OptimizationDynamics.IsBlockCoordinateUpdate Q (x n) (x (n + 1)) ∧
+              Q ((x (n + 1)).1, (x n).2) ≤ Q p₀ ∧ Q (x n) ≤ Q p₀
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.blockCoordinate_trajectory_exists
+
+/--
+info: @OptimizationDynamics.blockCoordinate_cluster_minima_of_unique_first : ∀ {E : Type u_1} {F : Type u_2}
+  [inst : MetricSpace E] [inst_1 : MetricSpace F] {Q : E × F → ℝ} {K : Set (E × F)} {x : ℕ → E × F} {p : E × F},
+  Continuous Q →
+    IsCompact K →
+      (∀ (n : ℕ), ((x (n + 1)).1, (x n).2) ∈ K) →
+        (∀ (n : ℕ), OptimizationDynamics.IsBlockCoordinateUpdate Q (x n) (x (n + 1))) →
+          p ∈ OptimizationDynamics.trajectoryLimitSet Filter.atTop x →
+            (∀ (u v : E), IsMinOn (fun u ↦ Q (u, p.2)) Set.univ u → IsMinOn (fun u ↦ Q (u, p.2)) Set.univ v → u = v) →
+              IsMinOn (fun u ↦ Q (u, p.2)) Set.univ p.1 ∧ IsMinOn (fun v ↦ Q (p.1, v)) Set.univ p.2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.blockCoordinate_cluster_minima_of_unique_first
+
+/--
+info: @OptimizationDynamics.blockCoordinate_critical_trajectory_exists : ∀ {E : Type u_1} {F : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  {Q : E × F → ℝ} (p₀ : E × F),
+  Differentiable ℝ Q →
+    IsCompact {p | Q p ≤ Q p₀} →
+      (∀ (y : F) (u v : E), IsMinOn (fun u ↦ Q (u, y)) Set.univ u → IsMinOn (fun u ↦ Q (u, y)) Set.univ v → u = v) →
+        ∃ x,
+          x 0 = p₀ ∧
+            (∀ (n : ℕ), OptimizationDynamics.IsBlockCoordinateUpdate Q (x n) (x (n + 1))) ∧
+              (∀ (n : ℕ), Q (x n) ≤ Q p₀) ∧
+                (OptimizationDynamics.trajectoryLimitSet Filter.atTop x).Nonempty ∧
+                  IsCompact (OptimizationDynamics.trajectoryLimitSet Filter.atTop x) ∧
+                    ∀ p ∈ OptimizationDynamics.trajectoryLimitSet Filter.atTop x, fderiv ℝ Q p = 0
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.blockCoordinate_critical_trajectory_exists
+
+/--
+info: @OptimizationDynamics.blockCoordinate_trajectory_tendsto_of_unique_critical : ∀ {E : Type u_1} {F : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  {Q : E × F → ℝ} (p₀ : E × F),
+  Differentiable ℝ Q →
+    IsCompact {p | Q p ≤ Q p₀} →
+      (∀ (y : F) (u v : E), IsMinOn (fun u ↦ Q (u, y)) Set.univ u → IsMinOn (fun u ↦ Q (u, y)) Set.univ v → u = v) →
+        (∀ p ∈ {p | Q p ≤ Q p₀}, ∀ q ∈ {p | Q p ≤ Q p₀}, fderiv ℝ Q p = 0 → fderiv ℝ Q q = 0 → p = q) →
+          ∃ x,
+            x 0 = p₀ ∧
+              (∀ (n : ℕ), OptimizationDynamics.IsBlockCoordinateUpdate Q (x n) (x (n + 1))) ∧
+                ∃ p ∈ {p | Q p ≤ Q p₀}, Filter.Tendsto x Filter.atTop (nhds p) ∧ fderiv ℝ Q p = 0
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.blockCoordinate_trajectory_tendsto_of_unique_critical

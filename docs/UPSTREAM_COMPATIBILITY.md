@@ -663,3 +663,38 @@ from a noncritical start. A second regression proves a disconnected effective do
 nonconvex and constructs its path and critical limit from lower-semicontinuous
 infinite-off-domain penalties. The taxonomy gains the explicit `proximalAlternating`
 algorithm key, with a stable-key regression. The toolchain and dependencies are unchanged.
+
+
+## Constructed exact block-coordinate paths and critical cluster sets
+
+The [ordinary alternating-minimization source](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Optimization/FirstOrder/AlternatingMinimization/Basic.lean)
+was subsequently read in full (802 original lines; blob
+`7bb8a6d358d571a1bae48bc29d8870a9f4b22d40`). It imports only mathlib calculus, gradients,
+product geometry, local extrema, and specific limits. Its actual greedy rollout assumes
+slice-minimum witnesses globally. Its cluster proof assumes compactness of every sublevel
+and existence/uniqueness of minima in both blocks. The local adaptation retains Apache-2.0
+notices and the exact revision, and does not claim that the entire foreign module was
+built as a dependency.
+
+Both exact block minima are now constructed from one compact initial sublevel and joint
+lower semicontinuity on Hausdorff topological blocks. A compact fixed-coordinate fiber
+attains its minimum, and outside-sublevel competitors have larger value. Iterating the
+constructed sublevel map supplies an actual path; no global slice-attainment hypothesis
+or optimizer selection is supplied. The existing `IsMinOn` and `trajectoryLimitSet` are
+reused. No new minimum, proximal, or cluster-set object is introduced.
+
+The selected cluster proof uses only one midpoint subsequence. First-block uniqueness at
+the cluster point identifies its first coordinate. Passing second-block inequalities to
+the limit then gives column optimality directly, without the source's second compact
+extraction or second-block uniqueness. Ordinary real normed-product Fermat calculus gives
+full derivative zero. One compact initial sublevel constructs a nonempty compact critical
+limit set, without finite dimension or ambient completeness. Critical uniqueness in that
+sublevel constructs a whole-sequence limit through the pinned mathlib compact
+unique-cluster theorem; a limit or critical point is not supplied.
+
+Regressions construct the first pair and critical limit for `x^2-x*y+y^2` from `(0,2)`.
+A two-well quartic has a compact initial two-point sublevel and an actual oscillating exact
+coordinate path with constant energy and no limit. The explicit `blockCoordinate` taxonomy
+key has a stable-key regression. The roadmap marks this two-block slice Partial, retaining
+general finite-block cycles, nonsmooth extensions, and rates as outstanding work. The
+Lean/mathlib and dependency pins are unchanged.

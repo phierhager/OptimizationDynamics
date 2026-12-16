@@ -2,6 +2,11 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.blockCoordinate_update_exists" = "Constructed exact two-block minima from one compact sublevel in Hausdorff topological blocks"
+"OptimizationDynamics.blockCoordinate_trajectory_exists" = "Constructed infinite exact coordinate path with compact full and intermediate pairs"
+"OptimizationDynamics.blockCoordinate_cluster_minima_of_unique_first" = "Coordinatewise global cluster optimality from first-block-only uniqueness and midpoint compactness"
+"OptimizationDynamics.blockCoordinate_critical_trajectory_exists" = "Constructed exact coordinate path with a nonempty compact critical limit set on real normed products"
+"OptimizationDynamics.blockCoordinate_trajectory_tendsto_of_unique_critical" = "Constructed whole-path coordinate convergence from uniqueness of critical points in the initial sublevel"
 "OptimizationDynamics.Prox.apply_add_quadratic_le_of_mem_proximalPoints" = "Extended-real proximal energy comparison on normed groups with guarded finite values"
 "OptimizationDynamics.proximalAlternating_energy_le" = "Two-block proximal sufficient decrease in the ordinary product max norm"
 "OptimizationDynamics.proximalAlternating_update_exists" = "Constructed successive proximal minima of the full extended-real objective slices"

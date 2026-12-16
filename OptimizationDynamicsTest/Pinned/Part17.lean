@@ -289,3 +289,28 @@ info: OptimizationDynamics.MeanWidth.IntegralPlacements.integer_chord_floor : �
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.MeanWidth.IntegralPlacements.integer_chord_floor
+
+/--
+info: GaussianInt.norm_gcd_eq_triangle_content : ∀ (z w : GaussianInt),
+  (EuclideanDomain.gcd z w).normNat = z.triangleContent w
+-/
+#guard_msgs (whitespace := lax) in
+#check @GaussianInt.norm_gcd_eq_triangle_content
+
+/--
+info: GaussianInt.norm_fold_gcd_eq_content : ∀ (xs : List GaussianInt),
+  (List.foldl EuclideanDomain.gcd 0 xs).normNat = GaussianInt.pointContent xs.toFinset
+-/
+#guard_msgs (whitespace := lax) in
+#check @GaussianInt.norm_fold_gcd_eq_content
+
+/--
+info: @GaussianInt.primitive_coordinate_height_minimal : ∀ {ι : Type u_1} [inst : Fintype ι]
+  (q y coefficients : ι → GaussianInt) (alpha : ℂ),
+  alpha ≠ 0 →
+    ∑ i, coefficients i * q i = 1 →
+      (∀ (i : ι), GaussianInt.toComplex (y i) = alpha * GaussianInt.toComplex (q i)) →
+        ∀ (i : ι), (q i).coordHeight ≤ (y i).coordHeight
+-/
+#guard_msgs (whitespace := lax) in
+#check @GaussianInt.primitive_coordinate_height_minimal

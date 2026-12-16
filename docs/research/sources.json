@@ -56,7 +56,11 @@
         "Cycle 15: the original primary PDF again returned proxy tunnel HTTP 403. Connected Drive searches for shtukas, Arithmetic Tensor Geometry and paper.pdf returned no matches; saved chat attachments contained the research worktree only. Neither primary edition was retrieved."
       ],
       "reported_sha256_from_secondary_source_not_verified": "9288b5471eaed7db31e592e826bb8657de0a37c0e0dedf5f15ee6d3413ad3ba1",
-      "external_kernel_replay": false
+      "external_kernel_replay": false,
+      "latest_access_check": {
+        "date": "2026-12-16",
+        "status": "HTTPS primary PDF request returned proxy tunnel HTTP 403; no new primary-text reading."
+      }
     },
     {
       "key": "QUANTIZATION-PRIOR-ART",
@@ -476,6 +480,26 @@
       ],
       "status": "primary Martins paper unread; secondary lecture attribution and bibliographic metadata only; no source runtime reused as a project measurement",
       "used_as_theorem_assumption": false
+    },
+    {
+      "key": "GAUSSIAN-NORMALIZATION-CONTEXT",
+      "title": "e213ips: exact verification and similarity classification of integral point sets",
+      "url": "https://github.com/jzz506/integral-point-set-verifier/tree/94fd22ab98db6c59b2bb29427b886cac33449f6a",
+      "source_revision": "94fd22ab98db6c59b2bb29427b886cac33449f6a",
+      "read_files": {
+        "README.md": "f39fd92e3d32e64c690a88617157f7a93422d8c4",
+        "e213ips/similarity.py": "68ab47beadc097aaa6827320da911b8a48d2026c"
+      },
+      "status": "Public README and complete similarity module read. Related normalization software, not a proof source for Gaussian norm-content identities; no external execution, data reuse or kernel replay.",
+      "external_kernel_replay": false
+    },
+    {
+      "key": "GAUSSIAN-NORMALIZATION-PRIMARY-QUEUE",
+      "references": [
+        "Antonov and Kurz, Maximal integral point sets over Z^2, arXiv:0804.1280",
+        "Kemnitz shared-characteristic theorem; exact primary locator pending"
+      ],
+      "status": "Metadata and software references only; primary mathematical statements have not been retrieved or compared."
     }
   ]
 }

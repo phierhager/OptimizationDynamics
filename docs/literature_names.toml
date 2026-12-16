@@ -2,6 +2,9 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"GaussianInt.norm_gcd_eq_triangle_content" = "Gaussian gcd norm from three anchored squared distances"
+"GaussianInt.norm_fold_gcd_eq_content" = "Finite squared-distance content from Gaussian gcd normalization"
+"GaussianInt.primitive_coordinate_height_minimal" = "Minimal coordinate height of primitive anchored Gaussian similarity frames"
 "OptimizationDynamics.Precision.SelectiveRounding.half_sum_floor_error_le" = "Selective half-perimeter floor-error budget"
 "OptimizationDynamics.MeanWidth.IntegralPlacements.integer_chord_floor" = "Exact integer-scale rounding of equal-norm Gaussian-square chords"
 "OptimizationDynamics.FiniteCut.weak_duality" = "Weak duality for finite rational flow and cut certificates"
@@ -850,6 +853,7 @@
 "OptimizationDynamics.proximalPoint" = { name = "Proximal point iteration with step-dependent resolvents", source = "rockafellar1976", locator = "Exact proximal point iteration" }
 
 [fields]
+"OptimizationDynamics.ForMathlib.NumberTheory" = "Number theory and arithmetic geometry"
 "OptimizationDynamics.Convergence.FrankWolfe" = "Conditional-gradient optimization"
 "OptimizationDynamics.Dynamics.FrankWolfe" = "Conditional-gradient optimization"
 "OptimizationDynamics.ForMathlib.MeasureTheory.Measure" = "Intrinsic atomlessness and measure splitting"

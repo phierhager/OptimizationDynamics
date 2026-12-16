@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 654 literature results, 4 tagged-original candidates, 270 folklore facts.
+Summary: 654 literature results, 7 tagged-original candidates, 271 folklore facts.
 
 ## Results from the literature
 
@@ -673,6 +673,9 @@ Novelty and theorem authorship require separate review in the [result registry](
 
 | Label | Statement | Note |
 |---|---|---|
+| `GaussianInt.norm_fold_gcd_eq_content` | Gaussian gcd normalization computes the squared-distance content of every finite integer configuration, including repeated or zero offsets. | Finite Gaussian norm-content identity; external priority unresolved |
+| `GaussianInt.norm_gcd_eq_triangle_content` | The norm of a Gaussian gcd is the gcd of the anchored squared distances. This identity does not require integral pairwise distances. | Gaussian norm-content identity; exact prior occurrence unresolved |
+| `GaussianInt.primitive_coordinate_height_minimal` | A primitive anchored Gaussian frame simultaneously minimizes every point's coordinate height among integer frames in its complex similarity orbit. | Primitive Gaussian height minimization; external priority unresolved |
 | `OptimizationDynamics.Game.MobiusPricing.LocalWeightedMintyWitness.positive_lp_pairing` | The positive integral contradicts the actual `L^p` dual pairing for every conjugate pair, including both endpoints. The same profile works for all exponents. |  |
 | `OptimizationDynamics.Game.MobiusPricing.local_weighted_minty_failure` | A local weighted Minty counterexample for any increasing interior rest profile with a positive gap above cost. The construction uses only continuity of the weight on the open type/action strip. The stationary assumptions are stated directly, as in the local construction of the manuscript’s weighted Minty obstruction. |  |
 | `OptimizationDynamics.ScalarPerturbation.Geometric.expected_regret_le_bellman` | Operational guarantee for the actual finite law and every public adversary. | Candidate: docs/research/geometric_pep.md; external priority unresolved |
@@ -685,6 +688,7 @@ Novelty and theorem authorship require separate review in the [result registry](
 | `BoundedContinuousFunction.arzelaAscoli_lipschitz` | **Arzelà–Ascoli for Lipschitz functions.** On a compact space, the bounded continuous functions with values in a compact set `s` and Lipschitz constant `K` form a compact set. |
 | `ContinuousMap.isCompact_closure_range_of_equicontinuous` | An equicontinuous family of continuous maps from a compact space, with values in a common compact subset of a metric space, has compact closure in the standard map space. |
 | `Flow.iterate_apply_eq_nsmul` | Iteration of one time map is evaluation at the corresponding natural multiple of time. |
+| `GaussianInt.coordHeight_le_mul` | Nonzero Gaussian-integer multiplication cannot decrease coordinate height. |
 | `IntervalIntegrable.absolutelyContinuousOnInterval_intervalIntegral_banach` | **Absolute continuity of a Banach-valued primitive.** Integrating a Bochner integrable function from any base point in the interval gives an absolutely continuous curve. |
 | `IsCompact.exists_tendsto_of_cauchySeq_of_tendsto_infDist_zero` | **Compact attraction of a Cauchy sequence.** A Cauchy sequence whose distance to a nonempty compact set tends to zero converges to a point of that set. Ambient completeness and membership of the iterates in the compact set are unnecessary. |
 | `MeasureTheory.AEStronglyMeasurable.apply_of_forall_of_continuousAt` | **Carathéodory superposition measurability.** Almost everywhere strong measurability of the argument, measurability of every fixed-state section, and almost everywhere continuity at the argument imply strong measurability of the composed map. The state space can be any topological space; no global separability hypothesis is imposed. |
@@ -1019,6 +1023,7 @@ Novelty and theorem authorship require separate review in the [result registry](
 - **[hohener2026]** Höhener and Bichler (2026), *Stability Beyond Minty: Numerical Lyapunov Certification for Equilibrium Learning in Bayesian Bertrand Competition* [link](https://arxiv.org/abs/2605.17607). Cited by: —
 - **[hsieh2019]** Hsieh et al. (2019), *On the Convergence of Single-Call Stochastic Extra-Gradient Methods* [link](https://arxiv.org/abs/1908.08465). Cited by: `OptimizationDynamics.pastMirrorProx_query_eq_optimisticMirrorDescentOn`, `OptimizationDynamics.projectedPopovStep_semiconj_pastMirrorProxStep`, `OptimizationDynamics.semiconj_optimisticGradientStep_popovStep`
 - **[jordan1998]** Jordan et al. (1998), *The Variational Formulation of the Fokker--Planck Equation* [link](https://doi.org/10.1137/S0036141096303359). Cited by: `OptimizationDynamics.IsJKOStep.energy_dissipation`
+- **[ju2026a]** Ju (2026), *e213ips: Exact verification and similarity classification of integral point sets* [link](https://github.com/jzz506/integral-point-set-verifier/tree/94fd22ab98db6c59b2bb29427b886cac33449f6a). Cited by: —
 - **[juditsky2011]** Juditsky et al. (2011), *Solving Variational Inequalities with Stochastic Mirror-Prox Algorithm* [link](https://doi.org/10.1287/10-ssy011). Cited by: `OptimizationDynamics.IsGhostIterateOn.sum_mul_apply_sub_le`, `OptimizationDynamics.IsStochasticMirrorProxOn.expected_ergodic_gap_le`, `OptimizationDynamics.IsStochasticMirrorProxOn.expected_ergodic_gap_le_const_step`, `OptimizationDynamics.IsStochasticMirrorProxOn.expected_ergodic_gap_le_of_continuous_prox`, `OptimizationDynamics.IsStochasticMirrorProxOn.high_probability_ergodic_gap`, `OptimizationDynamics.IsStochasticMirrorProxOn.sum_mul_apply_sum_smul_sub_le`, `OptimizationDynamics.ProxOracleOn.divergence_prox_prox_le`, `OptimizationDynamics.mirrorProxOn_ergodic_minty_gap_le`, `OptimizationDynamics.mirrorProx_ergodic_minty_gap_le`, `OptimizationDynamics.mirrorProx_ergodic_minty_gap_le_const_step`
 - **[kallenberg2021]** Kallenberg (2021), *Foundations of Modern Probability* [link](https://doi.org/10.1007/978-3-030-61871-1). Cited by: —
 - **[karimi2016]** Karimi et al. (2016), *Linear Convergence of Gradient and Proximal-Gradient Methods Under the Polyak--Łojasiewicz Condition* [link](https://doi.org/10.1007/978-3-319-46128-1_50). Cited by: `OptimizationDynamics.IsGradientFlow.objective_gap_exponential_decay_of_pl`, `OptimizationDynamics.gradientDescent_linear_convergence_of_pl`, `OptimizationDynamics.gradientFlow_exists_minimum_tendsto_of_pl`, `OptimizationDynamics.gradientStep_objective_le`, `OptimizationDynamics.isPolyakLojasiewicz_of_strongConvexOn`

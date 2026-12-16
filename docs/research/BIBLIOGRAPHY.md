@@ -148,6 +148,15 @@ not an audited primary adaptive-FPL theorem.
 
 ## Arithmetic precision sources
 
+- Ju's `e213ips` v0.1.0, pinned revision
+  `94fd22ab98db6c59b2bb29427b886cac33449f6a`, is related exact integral-point
+  normalization software. The public README and complete `similarity.py`
+  were read. Its area characteristic, distance signatures and normalization
+  domain are distinguished from Gaussian squared-distance content in
+  [the Gaussian normalization note](gaussian_normalization.md). This is a
+  software comparison, not a primary mathematical antecedent for the new
+  norm-content and coordinate-height statements.
+
 - The equal-norm Gaussian-square chord identity is elementary classical
   algebra. The integral-distance construction is used without a novelty
   claim; a comprehensive primary integral-point literature comparison is

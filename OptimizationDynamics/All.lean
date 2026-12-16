@@ -322,6 +322,8 @@ public import OptimizationDynamics.ForMathlib.MeasureTheory.Measure.Atomless
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Measure.AtomlessRegular
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Measure.Lyapunov
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Measure.LyapunovCompact
+public import OptimizationDynamics.ForMathlib.NumberTheory.GaussianInt.Content
+public import OptimizationDynamics.ForMathlib.NumberTheory.GaussianInt.Height
 public import OptimizationDynamics.ForMathlib.Probability.FinitePrefix
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.Condexp
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.CondexpEval

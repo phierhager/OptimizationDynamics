@@ -41,6 +41,10 @@ python3 research/ordered_prox/tracking_attack.py
 python3 research/ordered_prox/verify_tracking.py research/ordered_prox/results/tracking_adversaries.json
 python3 research/ordered_prox/expert_tracking.py
 python3 research/ordered_prox/verify_expert_tracking.py research/ordered_prox/results/expert_tracking.json
+python3 research/ordered_prox/periodic_pep.py
+python3 research/ordered_prox/verify_causal_pep.py research/ordered_prox/results/periodic_pep.json
+python3 research/ordered_prox/benchmark_periodic_pep.py
+python3 research/ordered_prox/verify_periodic_pep.py research/ordered_prox/results/periodic_pep_resources.json
 lake build --wfail OptimizationDynamics.Complexity.Precision.OrderedProx
 lake build --wfail OptimizationDynamicsTest.OrderedProx
 lake build --wfail OptimizationDynamics.Complexity.Precision.RationalOrderedProx
@@ -56,6 +60,8 @@ lake build --wfail OptimizationDynamics.LowerBound.OnlineLearning.PerturbationRe
 lake build --wfail OptimizationDynamicsTest.PerturbationReuse
 lake build --wfail OptimizationDynamics.LowerBound.OnlineLearning.ScalarTracking
 lake build --wfail OptimizationDynamicsTest.ScalarTracking
+lake build --wfail OptimizationDynamics.Dynamics.OnlineLearning.ExpertComparisons
+lake build --wfail OptimizationDynamicsTest.ExpertComparisons
 ```
 
 The verifier uses the standard library only. It checks rational block KKT
@@ -222,3 +228,17 @@ mistake identifies a new integer comparison cut. The independent checker
 uses graph reachability and counterfactual endpoint tests. The general
 binom(n,2)+first-error bound has a complete written proof and exact execution
 checks, but is not Lean formalized. See [the proof and endpoint reduction](../../docs/research/expert_tracking.md).
+
+periodic_pep.py constructs a near-minimax interval from four public periodic
+adversaries and a geometric noise law, with no LP solve. It exports the same
+finite-game format for the unchanged generic verifier. The all-horizon paper
+proof identifies even/odd gap limits 5/6 and 2/3 with an exponentially small
+remainder. The resource comparison requests an interval width in advance;
+its LP baselines usually provide the stronger exact value. Generic LP-size
+fields describe the interoperable formulation, not an allocated matrix.
+See [the parity proof and resource scope](../../docs/research/periodic_pep.md).
+
+ExpertComparisons.lean now proves the lexicographic unit-window step and
+the permanent cut for all future integer cost vectors, including ties.
+The general graph-descent controller/mistake bound and the stronger parity
+theorem still have written proofs rather than complete Lean formalizations.

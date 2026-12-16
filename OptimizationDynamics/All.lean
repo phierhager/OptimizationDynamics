@@ -150,6 +150,7 @@ public import OptimizationDynamics.Dynamics.MonotoneFlow.Integral
 public import OptimizationDynamics.Dynamics.Newton
 public import OptimizationDynamics.Dynamics.OnlineLearning.CDFTransfer
 public import OptimizationDynamics.Dynamics.OnlineLearning.Entropy
+public import OptimizationDynamics.Dynamics.OnlineLearning.ExpertComparisons
 public import OptimizationDynamics.Dynamics.OnlineLearning.FTRL
 public import OptimizationDynamics.Dynamics.OnlineLearning.PastMirrorProx
 public import OptimizationDynamics.Dynamics.OnlineLearning.ScalarFeedback

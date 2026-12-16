@@ -1,0 +1,302 @@
+# Parity limits for one fixed scalar: periodic probing and geometric noise
+
+16 December 2026, cycle 12. **Locally derived candidate results, external
+priority unresolved.** The proofs below are written mathematical proofs,
+not complete Lean formalizations. Finite certificates use the existing
+generic rational verifier. Bellman induction, geometric memorylessness,
+potential arguments and exact geometric sampling are established tools.
+
+## The restricted game and the result
+
+Use the scalar endpoint game of causal_pep.md. Normalize the positive
+constant rate. A fixed private integer cell K determines the action:
+left exactly when K<=s, where s is the cumulative right loss minus left
+loss. Any real scalar has this integer cell, including upper-endpoint ties.
+Each adversarial prediction is chosen before observing the current action;
+its chosen action receives unit loss. The actual global comparator is
+(T-|s_T|)/2. Let V_T be minimax expected external regret over scalar laws.
+
+Write p=T mod 2, C_0=5/6, C_1=2/3, and
+
+\[
+       h_T=\max\{0,\lceil(T-4)/3\rceil\}
+           =\max\{0,\lfloor(T-2)/3\rfloor\}.
+\]
+
+**Theorem.** For every integer T>=1,
+
+\[
+       T/2-C_p\ \le V_T\ \le T/2-C_p+2^{-h_T}.             \tag{1}
+\]
+
+In particular the even-horizon gap T/2-V_T tends to 5/6 and the odd-horizon
+gap tends to 2/3. This resolves CPEP-C1 **at written-proof level**, with an
+explicit exponentially converging sandwich. It does not give the exact
+finite-horizon minimax value. The earlier entropy-capacity argument already
+implied the coefficient 1/2; the new statements identify the constant gaps.
+
+## Four public periodic policies give the lower bound
+
+Draw a first prediction fairly. Independently draw mode m in {0,1}, with
+probability 2/3 for m=p and 1/3 for the other mode. Observe the first action
+only after charging the first prediction. Let c be the indicator that this
+first prediction was wrong, and let side be the first observed action.
+
+Before the first change from side, predict the opposite action precisely
+on rounds t congruent to m+1+2c modulo four, with t=0 already handled.
+Predict side on all other rounds. A first observed action change identifies
+the integer cell, as in ScalarTracking. Then charge the actual action
+predicted from that cell on every subsequent round. No prediction queries
+the private scalar, cell or CDF. Each of the four policies has fixed mode
+and initial prediction; all its later transitions use only public history.
+
+The mixing probabilities matter jointly over time. An earlier mixture
+with the same probe marginals but an always-flip branch fails at finite
+horizons. It is not interchangeable with these balanced periodic policies.
+
+### Complete trajectory normal form
+
+Reflect the right-initial-action case so that the initial action is left.
+Write the private cell K=-r, r>=0. In the reflected right case K=1+r.
+Put w=r mod 2. Until the first action change, all observed actions are side.
+The r-th new outward probe, starting with probe zero, changes the action.
+Its round number is
+
+\[
+        \tau=2r+1+2c+(1-2m)w.                            \tag{2}
+\]
+
+To check (2), after a correct first prediction, mode zero probes depths
+2j and 2j+1 at rounds 4j+1 and 4j+4; mode one uses 4j+1 and 4j+2.
+A wrong first prediction adds two known-action rounds. Every other
+pre-change observation is at an already known threshold. This proves the
+normal form directly from the four-round prediction schedule.
+
+If the change has not been observed by the horizon, the mistake count and
+regret are
+
+\[
+ e_0=c+\lfloor(T+2-m-2c)/4\rfloor,\qquad
+ R_T=\max\{T-2e_0,0\}\quad(T\le\tau).                   \tag{3}
+\]
+
+Once the switch has occurred, the total mistake count is
+
+\[
+ e_\infty=c+\lfloor(r+1-m)/2\rfloor+\mathbf1_{w\ne m}.
+\]
+
+The last term charges a switch predicted incorrectly. Define
+
+\[
+ H_0(r)=(r+w)/2,\qquad H_1(r)=(r-w+1)/2.
+\]
+
+These are half the absolute value of the cell endpoint with final parity p.
+Greedy correct predictions remain on the cell's two endpoints. A wrong
+switch prediction overshoots by one step, returning after the next round.
+Consequently, exactly for T>tau,
+
+\[
+ R_T=T/2-e_\infty+H_p(r)
+       +\mathbf1_{T=\tau+1,\ w\ne m}.                   \tag{4}
+\]
+
+The extra term accounts for the actual terminal comparator at a last-round
+overshoot. Omitting it is an incorrect boundary calculation.
+
+### Uniform weighted inequality, including every boundary
+
+Weight each c by 1/2 and each mode as above. Write T=4q+v and r=2u+w.
+If q-u>=2 all four paths have settled, and averaging (4) gives exactly
+T/2-C_p. If q-u<=-1 all are before the switch. In the remaining two cases
+substitute (2)-(4). The table gives the weighted regret minus (T/2-C_p),
+using the lower value T-2e_0 in (3) when its maximum is needed.
+
+| v | q-u<=-1, either w | q-u=0, w=0 | q-u=0, w=1 | q-u=1, w=0 | q-u=1, w=1 | q-u>=2 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 1/6 | 1/6 | 1/6 | 1/6 | 1/3 | 0 |
+| 1 | 1/6 | 1/6 | 1/6 | 0 | 1/3 | 0 |
+| 2 | 1/6 | 1/3 | 1/6 | 0 | 1/3 | 0 |
+| 3 | 1/6 | 1/3 | 1/2 | 0 | 1/6 | 0 |
+
+All entries are nonnegative, independent of q and u. They cover every
+T>=1 and r>=0; the maximum in (3) can only increase the stated value.
+Reflection covers the other initial side. Thus the four-policy average
+has actual regret at least T/2-C_p **pointwise in K**, proving the lower
+bound for every private law. Each execution uses its own comparator.
+
+## One geometric law gives the upper bound
+
+Use the horizon-independent law
+
+\[
+       \Pr(K=-r)=\Pr(K=1+r)=2^{-r-2},\qquad r\ge0.       \tag{5}
+\]
+
+Let R=|K-1/2|-1/2 be the nonnegative integer depth. Then
+Pr(R>=j)=2^-j. Before the first action change, the posterior is a geometric
+tail. Each new outward unit-threshold query is a fair comparison, by
+memorylessness. Queries at previously covered thresholds are determined
+by the public history. After the first change, every comparison is known.
+The first comparison is also fair. These facts hold for every deterministic
+causal adversary; averaging then covers arbitrary independent adversary coins.
+
+Let U count mistakes on comparisons not determined by the previous public
+history, Q count mistakes on determined comparisons, and A indicate that
+the cell is still unidentified after all T observations. At each new query,
+expected mistake is 1/2 and the expected remaining identification budget
+decreases by 1/2. Initially that budget is 3/2: half a first mistake and
+one expected further mistake. Thus the exact finite-horizon identity is
+
+\[
+                         \mathbb E U+\Pr(A)=3/2.        \tag{6}
+\]
+
+No optional-stopping limit is used: induction over the finite T rounds
+proves (6), including histories on which probing stops.
+
+Let a_p(K) be the cell endpoint in {K-1,K} having parity p, and put
+H=|a_p(K)|/2. From the geometric parity probabilities 2/3 and 1/3,
+
+\[
+                  \mathbb E H=\begin{cases}2/3,&p=0,\\5/6,&p=1.\end{cases}
+\]
+
+Given the terminal public history define
+
+\[
+ D=|s_T|/2-\mathbb E[H\mid\text{history}]+\mathbf1_A.
+\]
+
+Since R_T-T/2=-(U+Q)+|s_T|/2, equation (6) gives
+
+\[
+             \mathbb E R_T-T/2=-C_p+\mathbb E(D-Q).      \tag{7}
+\]
+
+It remains to bound a concrete terminal residual, rather than to assume
+that the adversary always charges a known action.
+
+### Terminal residual bound
+
+**Unidentified case.** Reflect so all observed actions are left. Write
+the minimum observed threshold as -r. The conditional depth is r+G,
+where G is geometric with mean one. Therefore the conditional mean of H
+is r/2+c_p(r), with c_p(r) either 2/3 or 5/6. Let U+Q be the actual
+mistake count. Then s_T=2(U+Q)-T, U<=r+1, r<=T-1, and s_T>=-r-1.
+
+If s_T<=0, then D<=3/2-c_p(r)<=5/6. Positivity of D-Q forces Q=0,
+and the position identity implies T<=3r+3. If s_T>=0, then
+
+\[
+ D-Q=U-T/2-r/2+1-c_p(r)
+       \le(r-T)/2+2-c_p(r)\le5/6.
+\]
+
+Positivity in this case forces r>T-8/3, hence r>=(T-4)/3 for T>=1.
+Thus in either case D-Q<=1, and positivity requires private depth
+R>=r>=(T-4)/3.
+
+**Identified case.** For one known K, greedy charged-action evolution is
+F(s)=s+1 when s<K and F(s)=s-1 otherwise. On integers of a fixed parity,
+F is nonexpansive: for x<=y, a crossing of K reduces their distance by
+two; otherwise it preserves their distance. Each deliberately wrong known
+prediction can move a path at most two further units from its greedy
+counterpart. Hence it increases |s_T|/2 by at most one.
+
+After the first switch the greedy path is in its cell immediately, or
+after one additional round if the switch prediction was wrong. Let Q_b
+and Q_a count known-comparison mistakes before and after identification.
+Unless the switch is on the last round, D<=Q_a, so D-Q<=0. At a last-round
+switch D<=1; positivity of D-Q forces Q_b=0. If the private depth is r,
+the switching query is at signed distance r+1. Before it there are at most
+r+1 unknown mistakes. The walk identity therefore gives switch time
+tau<=3r+3, hence T<=3r+4. Positivity again requires R=r>=(T-4)/3.
+
+Combining both cases,
+
+\[
+             D-Q\le\mathbf1_{R\ge h_T}.
+\]
+
+Its expectation is at most 2^-h_T by (5). Substitution into (7) proves
+the upper bound in (1). This argument charges deliberate known mistakes
+and includes last-round overshoots; neither can be discarded silently.
+
+## Resources, certificates and scope
+
+The lower controller uses a four-round phase, one initial action and the
+identified integer cell, with O(log T) bits of public mutable state and
+O(T log T) elementary integer bit work. Exact sampling of its initial
+mode and fair prediction uses a constant expected number of bits, with
+unbounded stopping depth. The finite distribution over policies has weights
+1/3,1/3,1/6,1/6. No fixed bit cap is asserted.
+
+The law (5) has a classical exact sampler: a fair side bit and a geometric
+run of fair bits, with three expected bits in total. For a finite horizon,
+capping the depth at T-1 gives the identical comparison-cell law with 2T
+atoms, expected bits 3-2^(2-T), worst-case T bits and O(log T) integer
+storage. These are source/model bounds, not a new geometric sampler or
+measured energy result. They do not prove minimum entropy among all
+near-minimax laws.
+
+periodic_pep.py constructs the four deterministic causal trees, merges
+their reach into generic dual flow, and uses the geometric cell law as
+the primal proposal. It performs no LP solve. Generic Bellman evaluation
+still checks the upper value exactly. The unchanged standard-library
+verify_causal_pep.py checks causal flow and each private-cell payoff,
+recomputes the actual-comparator upper bound, and verifies all dimensions.
+Its generic LP-size fields describe an interoperable formulation; the
+constructor does not allocate that matrix.
+
+The output is an interval containing V_T, generally of positive width.
+Any timing comparison with an exact LP must state the requested interval
+accuracy and retain that the LP often provides the stronger exact value.
+
+This theorem concerns one unchanged scalar over the whole horizon. Its
+proof uses the actual global comparator's terminal imbalance. Its regret
+bound cannot be summed over refresh blocks; it does not replace the
+learner-loss bounds used for the earlier announced-block profile. Changing
+rates, hidden refreshes, general tensor reductions and implicit exponential
+expert sets remain outside these statements.
+
+## Measured interval-computation tradeoff
+
+The saved 27 fresh-process jobs all pass the generic mathematical verifier
+and their predeclared interval-width contracts. Each setting has three
+rotated repetitions, with imports, construction, independent audit,
+serialization and parent capture included. The two LP configurations are
+the successful strong baselines retained from cycle 11.
+
+| T | requested width | explicit periodic | direct LP, 1e-9 | cumulative LP, 1e-7 |
+| --- | ---: | ---: | ---: | ---: |
+| 16 | 1/16 | 0.786 s | 1.120 s | 1.149 s |
+| 24 | 1/128 | 0.961 s | 2.474 s | 3.434 s |
+| 32 | 1/1024 | 1.270 s | 9.329 s | 14.391 s |
+
+The explicit interval widths are 7/192,13/3072,5/6144 respectively. Both
+LPs return exact values, of width zero; the explicit construction does
+not replace their exact finite-horizon results. At T=32 it is 7.34 times
+faster than the faster LP on the requested approximate-interval contract.
+
+| T | explicit median VmHWM bytes | direct LP bytes | cumulative LP bytes |
+| --- | ---: | ---: | ---: |
+| 16 | 61599744 | 72556544 | 71172096 |
+| 24 | 64987136 | 100724736 | 90263552 |
+| 32 | 70242304 | 165986304 | 132472832 |
+
+At T=32 the explicit constructor uses 57.7% less measured peak RSS than
+the faster LP and 47.0% less than the smaller-memory LP. VmHWM is sampled
+after proof serialization and includes native imported libraries. The
+largest proof payloads are 32,687 versus 58,562 and 57,451 JSON bytes.
+
+The new method has other costs: its T=32 certificate uses 33-bit maximum
+rational denominators versus 21 and 22 bits, and 64 positive noise-cell
+masses versus 22. These are certificate resources, not learner numerical
+precision or maximum source bits. A nonzero interval is also a weaker
+output. Thus this is a measured computation/memory gain at the stated
+accuracy, not dominance across every resource or a general SOTA claim.
+All six measured implementation hashes match the final sources. The
+run uses a shared virtual host without isolation or confidence intervals;
+no local proof builds or audits run concurrently with the timing jobs.

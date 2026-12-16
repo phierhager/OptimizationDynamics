@@ -54,6 +54,8 @@ has been studied.
 | GNEITING-RAFTERY | T. Gneiting and A. E. Raftery, *Strictly Proper Scoring Rules, Prediction, and Estimation*, JASA (2007), [DOI](https://doi.org/10.1198/016214506000001437) | Metadata/abstract and theorem attribution read in the pinned scoringrules bibliography/documentation; original paper not retrieved or read. Primary audit queued for entropy/Bregman and CRPS connections |
 | OPEN-SPIEL-SEQ-LP | OpenSpiel, [sequence-form LP header](https://github.com/google-deepmind/open_spiel/blob/4956843d7375e29a4c986425c66f897d7ac15340/open_spiel/algorithms/ortools/sequence_form_lp.h), pinned primary project source | Header comments and public interfaces read: information-state trees, reach/counterfactual constraints and policy extraction. Existing implementation demonstrates that Bellman/sequence-form LP machinery is established. Full implementation/proof and performance comparison not audited |
 | KOLLER-MEGIDDO-STENGEL | D. Koller, N. Megiddo and B. von Stengel, *Efficient computation of equilibria for extensive two-person games*, Games and Economic Behavior 14 (1996), 247–259 | Title/link read in the OpenSpiel source; author/journal/page metadata checked in [pinned Gambit bibliography](https://github.com/gambitproject/gambit/blob/a07e56e7f1580cbf349d1f5c9b31037eab503741/doc/references.bib). Original paper not retrieved/read. No new general extensive-game LP claim |
+| MATHLIB-LEX | Mathlib, [Data/Prod/Lex.lean](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Prod/Lex.lean), pinned source | Selected order definitions, comparison equivalences and order-instance proofs read. Imported and reused by ExpertComparisons; no duplicate lexicographic-order construction or novelty claim for finite-order descent |
+| MATHLIB-GEOMETRIC | Mathlib, [Probability/Distributions/Geometric.lean](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Probability/Distributions/Geometric.lean), pinned source | Selected definition, singleton masses, normalization and integral interfaces through line 150 read for planned parity-proof formalization. Established distribution; the new parity theorem is not thereby Lean formalized |
 
 
 Before making a priority claim for P-02/P-03, audit the interval-analysis,
@@ -124,3 +126,11 @@ specialized comparison-cell reduction, tracking attack and measured basis
 tradeoffs require their own priority review. A retrieved Hutter–Poland HTML
 lead contains generated TF-IDF sentence summaries and related-paper text;
 it is not a full primary-paper edition and does not close the reading gap.
+
+Cycle 12 resolves the parity-limit conjecture by a written periodic-policy
+lower bound and a geometric-tail potential upper bound. Geometric sampling,
+memorylessness, finite conditional-expectation identities and lexicographic
+order are established ingredients. Priority of their specialized game
+composition is unresolved. A fresh primary JMLR PDF request still returns
+HTTP 403; bounded GitHub searches again yield metadata/secondary content,
+not an audited primary adaptive-FPL theorem.

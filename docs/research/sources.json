@@ -208,7 +208,7 @@
       "url": "https://arxiv.org/abs/cs/0504078",
       "metadata_source": "https://github.com/lihebi/biber-dist/blob/ea61cdb00a0c0c0858561ab54bdbd7bc8fa846e4/JMLR/JMLR-2005.bib",
       "status": "title/authors/year excerpt located; JMLR 6 (2005) 639-660 metadata located in pinned arXiv listing; primary paper not retrieved or audited",
-      "primary_pdf_access": "https://www.jmlr.org/papers/volume6/hutter05a/hutter05a.pdf returned proxy tunnel HTTP 403 in cycle 9",
+      "primary_pdf_access": "https://www.jmlr.org/papers/volume6/hutter05a/hutter05a.pdf returned proxy tunnel HTTP 403 in cycle 9; a fresh cycle 12 request again returned HTTP 403",
       "used_as_theorem_assumption": false
     },
     {
@@ -291,6 +291,25 @@
       "sha256": "295deef0eb193046b6b2fbbdd00bc5e0725e893d1779d6dac352467ad50a009f",
       "status": "generated sentence summary/abstract and related-paper content inspected; not a full primary edition, formulas/Section 8 hypotheses not audited; primary reading gap retained",
       "used_as_theorem_assumption": false
+    },
+    {
+      "key": "MATHLIB-LEX",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Prod/Lex.lean",
+      "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+      "status": "selected definitions and comparison/order-instance proofs read; imported and reused in the Lean expert-comparison interface",
+      "novelty_claim": false
+    },
+    {
+      "key": "MATHLIB-GEOMETRIC",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Probability/Distributions/Geometric.lean",
+      "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+      "read_sections": [
+        "definition and singleton masses",
+        "normalization",
+        "integral interfaces through line 150"
+      ],
+      "status": "selected primary library interfaces/proofs read for future formalization; the parity theorem itself is a paper proof",
+      "novelty_claim": false
     }
   ]
 }

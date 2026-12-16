@@ -1,6 +1,6 @@
 # Optimization frontier research roadmap
 
-Updated 16 December 2026, cycle 11. Goal remains active. Research branch
+Updated 16 December 2026, cycle 12. Goal remains active. Research branch
 `codex/resource-frontier` is based on `af0bc3856c05606cb076cdc7c18a76c3d499ef2d`
 in `/workspace/OptimizationDynamics-frontier`. This is a sequence of research
 checkpoints, not completion of M1–M7.
@@ -11,10 +11,10 @@ checkpoints, not completion of M1–M7.
 | --- | --- | --- |
 | M1 — Understand | Selected OpenAI ATG/Euclidean-geometry interfaces and proofs read; source bytes pinned. Cumulative paired entropy, isotonic regression, FPL and interval-sampling ingredients identified | Ulam/Scholze primary texts unread; ACU/OpenAI external formal archives not replayed; broader spectral/continuous-dimension/Gaussian-filtration reconstruction incomplete |
 | M2 — Connect | Collinear rank-one ATG gives a cumulative-entropy prox; fixed dynamics give exact robust precision budgets. Uniform smoothing has a separate classical Gini/CRPS conjugate | No reduction from a general optimizer to an arithmetic placed-tensor transformation; no justified absolute-shtuka optimization transport |
-| M3 — Discover | Candidate precision/certificate separations, universal finite-law lower bound, sharp causal pair PEP, constant-gap scalar tracking, and a finite-error controller for arbitrary fixed private expert vectors | External priority unresolved. General expert comparison learning, conditional block/history composition and the full three-parameter frontier have paper proofs, not complete Lean proofs |
-| M4 — Construct | Certified precision allocators, rational output codec, implicit canonical logistic policies, exact uniform/count policies and independent verifiers | Published sampler/application baselines and broader algorithm families still needed; classical components are not claimed as new algorithms |
-| M5 — Verify | Own Lean quality gates and kernel replay pass. Finite-law lower bound, CDF transfer, shared path/logistic guarantees, sharp finite causal pairs and all-real-scalar tracking paths are checked | Full spectral/PAVA bridge, general-grid smoothing guarantees, conditional-history composition and whole Python programs are not fully formalized |
-| M6 — Validate | Exact finite-game certificates reach horizon 32. New 48-job solver comparison retains 42 certifications and six rejections; cumulative coordinates trade less memory for more time against the strongest valid baseline. General expert audit covers 225,600 decisions | No general SOTA, industrial, energy or statistically robust hardware claim. Accuracy and runtime improvements are conditional on the stated model/contract |
+| M3 — Discover | Candidate precision/certificate separations, finite-law and causal-pair lower bounds, finite-error expert tracking, and a written proof resolving the scalar parity limits with an exponential remainder | External priority unresolved. Strong parity limits, general expert paths, conditional block/history composition and the full three-parameter frontier are not fully Lean formalized |
+| M4 — Construct | Certified precision allocators/codecs, implicit exact learners and an explicit near-minimax PEP constructor avoiding an LP solve | Published sampler/application baselines and broader algorithm families still needed; classical sampling, Bellman and order components are not claimed as new algorithms |
+| M5 — Verify | Actual scalar paths and earlier precision/logistic bounds are Lean checked. The expert unit-window/permanent-cut step now uses Mathlib's lexicographic order | Full parity proof, expert graph descent/count, spectral/PAVA bridge, general-grid smoothing and conditional-history composition remain written mathematics; Python programs are not fully formalized |
+| M6 — Validate | Exact minimax points reach horizon 32; explicit near-minimax intervals reach 64. All 27 new fixed-width comparison jobs certify; at T=32 construction is 7.34 times faster than the faster LP and uses less measured memory than both. General expert audit covers 225,600 decisions | LPs return stronger exact values; the new certificate uses larger denominators. No general SOTA, industrial, energy or statistically robust hardware claim; improvements depend on the stated accuracy contract |
 | M7 — Unify | Candidate announced-block scalar frontier has order sqrt(T)+T/M+(T-m); separate computation, bit, proof-size and native-memory ledgers | No unified five-resource Pareto frontier, no unrestricted oracle lower bound, no general tensor-to-optimization theorem |
 
 ## Evidence to preserve
@@ -45,11 +45,19 @@ checkpoints, not completion of M1–M7.
   cubic sparse formulation. Numerical tolerance can reverse which basis
   certifies; retain all rejections. See [theory](causal_pep.md) and
   [validation](VALIDATION_CYCLE11.md).
+- **Cycle 12:** periodic probing and a geometric-tail potential prove the
+  even/odd gap limits 5/6 and 2/3, with error at most
+  2^-max(0,floor((T-2)/3)). The complete [written proof](periodic_pep.md)
+  includes every terminal case and a rejected earlier policy mixture.
+  The explicit constructor produces independently checked near-minimax
+  intervals through horizon 64. Its resource comparison uses a predeclared
+  interval-width contract; exact LP values are a stronger output.
 - **Finite expert sets:** a law-blind comparison-learning controller makes
   at most binom(n,2)+first-error mistakes against any fixed real offset
   vector. The resulting minimax gap is O(n^2), independent of T. This has
   a complete [written proof](expert_tracking.md) and independent exact
-  execution checks; the general theorem is not Lean formalized. The
+  execution checks; the local lexicographic pair cut is now Lean checked,
+  while the general controller theorem is not. The
   scalar endpoint reduction also applies to the sampled rank-one learner
   on any ordered grid under linear unit-Lipschitz losses.
 - **Measured tradeoffs:** uniform has lower expected regret on 13/16 original
@@ -69,7 +77,7 @@ promote conjectures or settle priority.
 | Priority | Investigation | Success or rejection criterion |
 | --- | --- | --- |
 | 1 | Audit novelty against primary adaptive-FPL, limited-randomness, precision-allocation and interval-sampling literature | Locate precise matching statements; reclassify known results and retain exact locators. Metadata and code searches alone do not establish priority |
-| 2 | Extend the causal PEP and comparison learning | Prove or refute the parity-limit conjecture, testing an analytic Bellman bound for the fixed bilateral-geometric law before extrapolating finite formulas. Improve the expert controller's n-dependence and formalize its lexicographic pair-learning induction. Extend the PEP to support/bit constraints; compose actual histories with existing finite-prefix APIs after integration |
+| 2 | Strengthen and formalize the causal PEP and comparison learning | Formalize the proved parity sandwich using existing geometric-measure and finite-prefix APIs; derive exact finite-horizon values without pattern extrapolation. Improve the expert controller's n-dependence and complete its graph-descent/count induction. Extend the PEP to support, expected-bit and memory constraints |
 | 3 | Broaden accuracy–resource comparisons | Sweep rates, support caps, confidence contracts, independent workloads and real application data against established learners and published Han–Hoshi, librvg and randomness-recycling implementations. Charge setup, numerical and verification work; retain worse cases |
 | 4 | Exploit arithmetic only where it preserves the chosen policy/guarantee | Test effective binary uniform caps, exact implicit logistic CDF counts, and posterior/randomness recycling. Distinguish fewer requested bits from less arithmetic, memory and complete-job time |
 | 5 | Quantify confidence/feedback frontiers and more general refresh policies | Compare the classical entropy baseline, probe attack and structural reuse bound. Secret/adaptive refresh, rate changes and retained-source rescaling require separate analysis; abandon overbroad reuse claims |
@@ -105,3 +113,5 @@ checkpoints. Validation and ownership history remain in the detailed records:
 
 The [cycle 11 checkpoint](VALIDATION_CYCLE11.md) covers the tracking theorem,
 finite-horizon certificates, solver-basis resources and pinned compatibility.
+The [cycle 12 checkpoint](VALIDATION_CYCLE12.md) covers the parity proof,
+explicit interval constructor, resource comparison and local expert cut.

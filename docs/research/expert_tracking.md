@@ -3,7 +3,8 @@
 16 December 2026, cycle 11. This is a **locally derived candidate theorem
 with a complete written proof and independent exact execution checks**.
 External priority remains open. The general finite-expert controller is
-not Lean formalized; its two-action tracking core is. Standard finite-order
+not fully Lean formalized; its two-action tracking core and local pair-cut
+step are. Standard finite-order
 descent, adjacent-threshold inference and FTL counting are established
 ingredients, not newly invented tools.
 
@@ -180,9 +181,12 @@ are 2,4,7,6,10,9. These are execution checks, not a hardware benchmark or
 a claim that the quadratic worst-case dependence is attained in general.
 
 The n=2 ScalarTracking module has complete Lean actual-path guarantees.
-The general graph-descent, lexicographic unit-window and pair-learning
-induction remain paper proofs. They require a separate formalization
-using existing finite-order APIs, rather than a duplicate sampling model.
+Dynamics/OnlineLearning/ExpertComparisons.lean now proves the lexicographic
+unit-window implication and the permanent integer cut for all future cost
+vectors. It uses Mathlib's existing product lexicographic order, including
+both index tie conventions. The general graph-descent and pair-count
+induction remain paper proofs; this local lemma is not the whole controller
+guarantee and does not add a duplicate sampling model.
 
 ## Relation to the ordered rank-one learner
 

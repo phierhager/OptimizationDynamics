@@ -329,14 +329,15 @@ resolve priority. Original adaptive-FPL and limited-randomness primary
 texts still need audit. No arithmetic-tensor or absolute-shtuka lower bound
 has been imported into this game without a reduction.
 
-The conjectured even/odd asymptotic gaps are 5/6 and 2/3, respectively;
-these are not proved by the finite certificates. For example, the simple
+Cycle 11 conjectured even/odd asymptotic gaps of 5/6 and 2/3. They are
+proved in the cycle 12 [periodic-probing note](periodic_pep.md) by an
+all-horizon analytic sandwich, not by the finite certificates. The full
+parity proof is not Lean formalized. For example, the simple
 formula V_(6k)=3k-5/6+2/[3(4^k-2)] fits k=2,3 but predicts 2837/254 at
 horizon 24, strictly larger than the certified 54371/4868. That exact
 closed-form extrapolation is rejected.
 
-A concrete candidate for a uniform-horizon upper construction is the
-fixed bilateral-geometric cell law
-w(-r)=w(1+r)=2^(-r-2) for integers r>=0. Its proposed parity-limit behavior
-still requires an analytic Bellman proof; it is not asserted from finite
-evaluations or identified with the horizon-specific certified optimizers.
+The fixed bilateral-geometric cell law w(-r)=w(1+r)=2^(-r-2), r>=0,
+now supplies the analytic upper construction. A conditional mistake
+potential and a geometric tail estimate prove its uniform-horizon bound.
+It is not identified with the horizon-specific exact minimax laws.

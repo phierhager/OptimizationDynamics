@@ -224,11 +224,11 @@ def introduction(root: Path, row: Json) -> Json:
     """Locate the first matching declaration token in the public defining path's history."""
     source = read_file(root, row["path"]).decode()
     section = "\n".join(source.splitlines()[row["line"] - 1 : row["end_line"]])
-    declaration = re.search(r"\b(?:theorem|lemma)\s+([^\s({:]+)", section)
+    declaration = re.search(r"\b(?:theorem|lemma|instance)\s+([^\s({:]+)", section)
     if not declaration:
         raise ValueError(f"Cannot identify source declaration token for {row['decl']}")
     token = declaration[1]
-    pattern = re.compile(r"\b(?:theorem|lemma)\s+" + re.escape(token) + r"(?=[\s({:])")
+    pattern = re.compile(r"\b(?:theorem|lemma|instance)\s+" + re.escape(token) + r"(?=[\s({:])")
     for commit in git(root, "log", "--reverse", "--format=%H", "--", row["path"]).splitlines():
         contents = commit_file(root, commit, row["path"]).decode()
         if pattern.search(contents):
@@ -683,7 +683,9 @@ def validate(
             raise ValueError(f"{rid}: introduction date differs from the public Git commit")
         intro_source = commit_file(root, first["commit"], first["path"]).decode()
         if not re.search(
-            r"\b(?:theorem|lemma)\s+" + re.escape(first["declaration_token"]) + r"(?=[\s({:])",
+            r"\b(?:theorem|lemma|instance)\s+"
+            + re.escape(first["declaration_token"])
+            + r"(?=[\s({:])",
             intro_source,
         ):
             raise ValueError(f"{rid}: introduction evidence lacks the declaration token")

@@ -9,8 +9,9 @@ paper, preprint or personal certification of mathematical novelty. Three questio
 | Citation eligibility | Verified revision plus a readable statement, precise hypotheses and attributable authors/roles | The research object can be identified and cited. No novelty opinion is required. |
 | Novelty assessment | Literature comparisons, potential contributions, limitations and optional human review | A disclosed, revisable judgment about originality. A DOI does not certify that judgment. |
 
-Software citation in `CITATION.cff` remains separate. Only public theorem declarations are
-counted: definitions and interfaces in the provenance index are not verified theorems.
+Software citation in `CITATION.cff` remains separate. Only public declarations exported by Lean as kernel theorems are
+counted, including named proposition-valued instances such as completeness proofs.
+Definitions, data-valued instances and interfaces are not verified theorems.
 
 ## Permanent identity and immutable meaning
 

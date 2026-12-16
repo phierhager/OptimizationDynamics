@@ -1553,7 +1553,7 @@ keys, with regressions preserving every prior key.
 
 ### Integrated P2 separation interface
 
-On `codex/p2-formalization`, the existing canonical
+The existing canonical
 `ProbabilityTheory.wassersteinOneEDist_eq_zero_iff` already covers unbundled
 Borel probabilities on pseudo-extended metric spaces. The incoming native
 metric-probability statement is therefore named
@@ -1648,7 +1648,7 @@ and both regression files byte-for-byte from
 `055671a9d22d064324fe4c3038fd82f61587d29d`. Together with its parent sampled-law
 commit, all twenty incoming contracts follow the existing 1,018 P2-branch pins,
 with only the native triangle namespace adaptation described above. Toolchain
-and dependency pins are unchanged, and the first agent's branch is not modified.
+and dependency pins are unchanged.
 
 
 ## Existing conditional MGF machinery and actual Markov concentration
@@ -1712,9 +1712,8 @@ innovation and endpoint refactors preserve the earlier strong-law and Azuma
 public statements. All eighteen incoming contracts are appended after all
 1,060 existing pins, preserving the prior P2 statements and native-probability
 namespace adaptations. The original general gluing and W1/W2 metric contracts
-are unchanged. Full integrated gates precede the merge commit; the first
-agent's branch and dependency pins are unchanged. These probability bounds
-alone give no particle, propagation-of-chaos or nonlinear mean-field sampling
+are unchanged. Full integrated quality gates pass with unchanged dependency pins.
+These probability bounds alone give no particle, propagation-of-chaos or nonlinear mean-field sampling
 theorem without the corresponding model and discharged hypotheses.
 
 
@@ -1782,9 +1781,8 @@ conditional-square factorization. All eleven incoming contracts are appended
 after all 1,107 existing pins, including every Sobolev and McKean–Vlasov contract.
 Native general gluing, W1/W2 metrics and completeness are unchanged. Coverage
 rows 4.16 and 4.18 gain the reviewed scope without changing labels or P2 counts.
-Full integrated gates precede the merge commit. The first agent's branch,
-toolchain and dependency pins are unchanged. No particle, nonlinear mean-field
-sampling or propagation-of-chaos conclusion is inferred from this integration.
+Full integrated quality gates pass. Toolchain and dependency pins are unchanged.
+No particle, nonlinear mean-field sampling or propagation-of-chaos conclusion is inferred from this integration.
 
 
 ## Native fixed points and finite ratio bounds for actual Sinkhorn updates
@@ -1846,9 +1844,8 @@ contracts are appended after all 1,144 earlier pins, including the actual
 Sinkhorn, Sobolev and McKean–Vlasov contracts. Native transport metrics, gluing
 and completeness are unchanged. Row 4.17 advances Unassessed→Partial and 4.18
 gains actual variance-adaptive confidence evidence; P2 labels stay unchanged.
-Full integrated gates precede the merge commit. The first agent's branch and
-dependency pins are unchanged. These shared bounds alone establish no particle,
-propagation-of-chaos or nonlinear mean-field sampling conclusion.
+Full integrated quality gates pass. Dependency pins are unchanged. These shared
+bounds alone establish no particle, propagation-of-chaos or nonlinear mean-field sampling conclusion.
 
 
 ## Native matrix, graph and kernel interfaces for powered mixing
@@ -1968,8 +1965,7 @@ statements, including the actual L² law lifts, coherent Lions derivatives,
 transport directions, finite MFG policies, Sinkhorn and Sobolev contracts.
 The original probability, coupling, metric, PDE and control definitions are
 preserved. Default imports and dependency revisions are unchanged. The full
-integrated quality gates precede the merge commit, and the first agent's branch
-is untouched.
+integrated quality gates pass.
 
 Entries 4.07, 4.09, 4.14 and 4.18 gain original finite-chain evidence; all status
 labels remain unchanged. In particular P2 stays 2 Checked, 39 Partial, 23 Open.

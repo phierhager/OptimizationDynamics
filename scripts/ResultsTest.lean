@@ -46,3 +46,15 @@ private def proof (value : Expr) : ConstantInfo := .thmInfo {
 -- References hidden inside definition bodies must enter the dependency closure.
 #guard (semanticPayload (definition (.const `OptimizationDynamics.hidden []))).2.contains
   `OptimizationDynamics.hidden
+
+-- A proposition-valued instance is a kernel theorem, unlike a data-valued instance.
+private class VerifiedProposition : Prop where
+  evidence : (0 : Nat) = 0
+
+private instance verifiedPropositionInstance : VerifiedProposition := ⟨rfl⟩
+
+run_meta do
+  let env ← getEnv
+  match env.find? ``verifiedPropositionInstance with
+  | some (.thmInfo _) => pure ()
+  | _ => throwError "Proposition-valued instance was not exported as a theorem"

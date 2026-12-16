@@ -767,8 +767,7 @@ and regression files are retained. The field assumptions, forward time and
 positive-damping restrictions remain explicit in the
 [invariance and input guide](INVARIANCE_AND_INPUTS.md). The two upstream coverage
 updates do not change P2 labels. No distribution-dependent dynamics or general
-PDE control conclusion is inferred. The first agent's branch remains untouched,
-and the complete gates are rerun before the integration commit.
+PDE control conclusion is inferred. The integrated sources pass the complete quality gates.
 
 Upstream `04a40edd7036bab44a84229210be2899761aae84` constructs actual
 finite-interval and global forward autonomous differential-inclusion trajectories
@@ -779,8 +778,7 @@ proof modules and regression source are retained. The
 derived trapping/envelope bounds and genuine nonconvex nonexistence counterexample.
 The two upstream coverage updates leave P2 labels unchanged. Raw nonautonomous,
 infinite-dimensional, controlled stochastic and general PDE existence remain
-separate. The first agent's branch remains untouched; the complete gates are
-rerun before the integration commit.
+separate. The integrated sources pass the complete quality gates.
 
 Upstream `c540723aeeea3fe76b4ec0057e1f1f6848b8615d` constructs actual global
 forward Filippov trajectories from original a.e. linear-growth data under a
@@ -790,8 +788,7 @@ and exact three proof modules and regression source are retained. The
 null-modification calculus and the distinction between spatial a.e. agreement
 and an ODE along a sliding trajectory. The upstream coverage update leaves P2
 labels unchanged. Controlled stochastic laws, McKean–Vlasov dynamics and general
-PDE control are not inferred. The first agent's branch remains untouched; the
-complete gates are rerun before the integration commit.
+PDE control are not inferred. The integrated sources pass the complete quality gates.
 
 Upstream `a643f51e15e2c3432271f54e5aeaab0e689ef2e7` adds the exact native
 positive-contingent-cone criterion for closed-set forward invariance under the
@@ -840,7 +837,7 @@ fiber. Merely measurable time dependence and general infinite-dimensional
 existence remain outside this construction. The original source and regression
 are preserved exactly, and its three pins follow all P2 pins. No P2 label changes
 or distribution-dependent stochastic/PDE conclusions are inferred. The full
-integrated gates precede the merge commit; the first agent's branch is untouched.
+integrated quality gates pass.
 
 Upstream `0b3882dbf7722b67bc591c6acedb762887f55bb8`,
 `9dbff2f68ead48b8b6ecc4ea8697366b151e48d0` and
@@ -860,8 +857,7 @@ states. All three source modules and three regression files are preserved
 exactly, and their seventeen pins follow all P2 pins. Three P0 entries advance
 to Partial; P2 labels are unchanged. Real spectral complexification, continuous
 time indirect stability and general Banach accretive generation remain explicit
-gaps in the respective guides. The integrated branch runs all gates before the
-merge commit; the first agent's branch remains untouched.
+gaps in the respective guides. The integrated sources pass all quality gates.
 
 Upstream `a9626ba57b4dd1d8981613571b8d9ca29bf220f2` constructs actual
 discrete chain laws from original Markov kernels and initial probabilities, using
@@ -877,8 +873,7 @@ probabilities at a nonconstant stopping time, including a randomized controlled
 model, and refute an anticipating stopping rule. Entry 4.06 advances to Partial;
 P2 labels are unchanged. Continuous-time strong Markov theory, broader test
 integrability and distribution-dependent dynamics remain separate. The full
-integrated gates precede the merge commit, without changing the first agent's
-branch or dependency pins.
+integrated quality gates pass with unchanged dependency pins.
 
 Upstream `a8ca33b26164da6645e7ff77609e8d07304e1268` constructs native
 invariant probabilities from original weakly continuous Markov rows and a
@@ -896,8 +891,7 @@ kernel and refute integrable invariance of translation at coefficient one.
 Entry 4.12 advances to Partial and 4.07 gains precise general-state evidence;
 P2 labels are unchanged. Harris recurrence, non-Feller criteria, general
 uniqueness, mixing and distribution-dependent dynamics remain separate. Full
-integrated gates precede the merge commit, with dependency pins and the first
-agent's branch unchanged.
+integrated quality gates pass with unchanged dependency pins.
 
 Upstream `c2c00da967c60a0b57993f4e3adb2d1f40e5a5b1` constructs original
 joint-kernel and same-noise random-map couplings and proves contraction of
@@ -923,8 +917,7 @@ are retained, with this one explicit namespace adaptation, after the existing
 991 pins. Entries 4.11 and 4.13 advance to Partial; P2 labels are unchanged.
 Measurable coupling selection, infinite-mass gluing, noncontractive mixing and
 invariant-law construction on nonproper complete states remain separate.
-The integrated branch runs every quality gate before the merge commit, without
-changing the first agent's branch or dependency pins.
+The integrated sources pass every quality gate with unchanged dependency pins.
 
 Upstream `0949bee67dc788d4d4b1cb917e75997d30c6c59e` identifies actual sampled
 Markov and stationary controlled coordinate laws with original kernel-law
@@ -953,8 +946,8 @@ trajectory, Poisson and invariant-law foundations instead of duplicating them.
 All twenty incoming contracts follow the existing 1,018 pins, with the single
 namespace adaptation above. Entry 4.09 gains exact pathwise evidence; 4.11 and
 4.13 gain actual-coordinate and conditional-product evidence. P2 labels and
-counts are unchanged. Full integrated gates precede the merge commit, with
-dependency pins and the first agent's branch unchanged. General Harris and
+counts are unchanged. Full integrated quality gates pass with unchanged
+dependency pins. General Harris and
 unbounded-observable laws, measurable coupling selection, infinite-mass
 gluing remain separate. W2 completeness is proved in milestone 22.
 
@@ -985,8 +978,7 @@ the existing 1,060 pins, with every prior P2 contract unchanged. Entries 4.16 an
 Sharper constants, unbounded increments and new applications to actual interacting
 particle or nonlinear mean-field laws still need their own proofs. No P2
 approximation or sampling claim follows just from these shared bounds. Full
-integrated gates precede the merge commit, with the first agent's branch and
-dependency pins unchanged.
+integrated quality gates pass with unchanged dependency pins.
 
 Upstream `3b124ebb34fdeb9b64ac4c6ab4b04deabdb1097d` extends the same original
 conditional exponential estimate to its actual random conditional square. It
@@ -1006,8 +998,7 @@ Entries 4.16 and 4.18 gain this reviewed scope with unchanged labels. P2 counts
 stay 2 Checked, 36 Partial, 26 Open. Constants are conservative and increments
 have an absolute bound; sharper constants, one-sided bounds, unbounded increments
 and applications to actual interacting particles or nonlinear mean-field sampling
-remain separate. Full integrated gates precede the merge commit; the first agent's
-branch and dependency pins are unchanged.
+remain separate. Full integrated quality gates pass with unchanged dependency pins.
 
 Upstream `e61b1940d4d73d6afabf8628d91c37f6e51eb4ca` calibrates actual
 predictable-variance Freedman events with an explicit square-root/log radius.
@@ -1027,8 +1018,7 @@ W1/W2 contracts remain unchanged. Entry 4.17 advances Unassessed→Partial and
 regularization and an absolute increment bound remain explicit. Vector/matrix,
 unbounded-increment and sharper-mixture extensions, and applications to actual
 interacting particles or nonlinear mean-field sampling remain separate. Full
-integrated gates precede the merge commit; the first agent's branch and
-dependency pins are unchanged.
+integrated quality gates pass with unchanged dependency pins.
 
 ## Incorporated native irreducibility and powered mixing
 
@@ -1053,7 +1043,7 @@ appended after the 1,161 existing pins, and the complete integrated gates run
 before the merge commit. Entry 4.08 advances Unassessed→Partial; P2 remains
 2 Checked, 37 Partial, 25 Open. General period/gcd and aperiodicity theory and
 general-state mixing remain. No finite-particle or propagation conclusion is
-credited, and the first agent's branch and dependency pins are unchanged.
+credited. Dependency pins are unchanged.
 
 ## Incorporated original irreducible Poisson solutions and confidence
 
@@ -1084,8 +1074,8 @@ canonical objects reproduce their published hashes and pass `git fsck`. All
 37 new contracts follow the 1,210 prior names and statements, and complete
 integrated gates precede the merge commit. Entries 4.07, 4.09, 4.14 and 4.18 gain
 evidence; P2 stays 2 Checked, 39 Partial, 23 Open. General-state/unbounded theory,
-sharper constants and actual interacting-particle approximations remain. The
-first agent's branch and dependency pins are preserved.
+sharper constants and actual interacting-particle approximations remain.
+Dependency pins are preserved.
 
 ## Existing P2 foundations, without inflated coverage
 

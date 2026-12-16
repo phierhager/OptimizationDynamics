@@ -222,6 +222,33 @@ def test_deprecated_provenance_alias_does_not_allocate_a_second_identity(
     validate(root, catalogue, reviews, policy, publications, evidence=evidence)
 
 
+def test_proposition_instance_keeps_source_identity_and_history(candidate: Candidate) -> None:
+    root, catalogue, reviews, policy, publications, evidence = candidate
+    path = root / "OptimizationDynamics/Test.lean"
+    source = b"instance test_complete : CompleteSpace Real := inferInstance\n"
+    path.write_bytes(source)
+    source_commit = commit(root, "Fixture named proposition instance")
+    row = {
+        **evidence["results"][0],
+        "decl": "OptimizationDynamics.test_complete",
+        "docstring": "The real numbers are complete.",
+        "formal_statement": "CompleteSpace Real",
+        "source_sha256": hashlib.sha256(source).hexdigest(),
+        "statement_fingerprint": digest("fixture-completeness-proposition"),
+    }
+    row.update(registry.semantic_signature(row, {}, []))
+    instance_evidence = {**evidence, "commit": source_commit, "results": [row]}
+    assert sync(root, catalogue, instance_evidence) == 1
+    record = next(r for r in catalogue["results"] if r["current_declaration"] == row["decl"])
+    assert record["introduced"]["commit"] == source_commit
+    assert record["introduced"]["declaration_token"] == "test_complete"
+    validate(root, catalogue, reviews, policy, publications)
+    before = copy.deepcopy(catalogue)
+    assert sync(root, catalogue, instance_evidence) == 0
+    preserve_history(before, catalogue, reviews)
+    validate(root, catalogue, reviews, policy, publications)
+
+
 def test_statement_change_requires_new_revision_and_reviews(candidate: Candidate) -> None:
     root, catalogue, reviews, policy, publications, evidence = candidate
     record, rev = clear_metadata(catalogue, reviews)

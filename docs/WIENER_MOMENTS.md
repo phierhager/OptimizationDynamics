@@ -43,6 +43,9 @@ of pathwise Hölder regularity at exponent one half.
 The [strong Doob L² bound](DOOB_L2.md) also proves square integrability of
 the actual continuous Wiener integral's path supremum and bounds its
 expected square by four times the original predictable integrand energy.
+The [path-moment extension](WIENER_EULER_UNIFORM.md) derives the actual drift
+supremum bound `T ‖β‖²` and the centered Itô supremum bound
+`2 T ‖β‖² + 8 ‖γ‖²`, including genuine square integrability.
 
 The [regressions](../OptimizationDynamicsTest/WienerMoments.lean) derive exact
 sub-band energy and actual integral-increment second moment one for the

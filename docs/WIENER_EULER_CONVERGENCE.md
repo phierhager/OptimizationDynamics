@@ -59,9 +59,11 @@ and the scope of the source comparison are recorded in the theorem registry.
 The original filtered Brownian construction, integration and strong-solution
 components retain their [upstream attribution](UPSTREAM_COMPATIBILITY.md).
 
-The theorem covers scalar autonomous globally Lipschitz coefficients and a
-deterministic initial value on the original Wiener probability. The estimates
-are uniform over grid points in expectation of squared error. A path-maximum
-error estimate, continuous Euler interpolation, weak-error rates, higher-order
-schemes, general initial laws and local, time-dependent or multidimensional
-coefficient classes require further proofs.
+The grid theorem covers scalar autonomous globally Lipschitz coefficients
+and a deterministic initial value on the original Wiener probability.
+The [continuous Euler extension](WIENER_EULER_UNIFORM.md) now proves explicit
+continuous predictable paths agreeing with every raw grid state, genuine
+square integrability of their actual uniform-path error, one expected squared
+path-maximum bound of order step size, and the corresponding refinement limit.
+Weak-error rates, higher-order schemes, general initial laws and local,
+time-dependent or multidimensional coefficient classes remain outside these results.

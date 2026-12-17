@@ -31,6 +31,7 @@ public import OptimizationDynamics.Convergence.Descent.KLRate
 public import OptimizationDynamics.Convergence.Descent.KurdykaLojasiewicz
 public import OptimizationDynamics.Convergence.Descent.SubdiffKL
 public import OptimizationDynamics.Convergence.EulerMaruyama
+public import OptimizationDynamics.Convergence.EulerMaruyamaUniform
 public import OptimizationDynamics.Convergence.Extragradient.Minty
 public import OptimizationDynamics.Convergence.ExtragradientPlus.Lipschitz
 public import OptimizationDynamics.Convergence.Feedback.Quadratic
@@ -306,6 +307,7 @@ public import OptimizationDynamics.ForMathlib.Analysis.SpecificLimits.Kronecker
 public import OptimizationDynamics.ForMathlib.LinearAlgebra.Matrix.Primitive
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Constructions.PiUpdate
 public import OptimizationDynamics.ForMathlib.MeasureTheory.CutoffIntegral
+public import OptimizationDynamics.ForMathlib.MeasureTheory.Function.ContinuousSupremum
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Function.StronglyMeasurable.Caratheodory
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.Aumann
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.AumannCompact
@@ -652,6 +654,8 @@ public import OptimizationDynamics.Probability.WienerEuler
 public import OptimizationDynamics.Probability.WienerEulerConvergence
 public import OptimizationDynamics.Probability.WienerEulerEnergy
 public import OptimizationDynamics.Probability.WienerEulerIntegrals
+public import OptimizationDynamics.Probability.WienerEulerInterpolation
+public import OptimizationDynamics.Probability.WienerEulerUniform
 public import OptimizationDynamics.Probability.WienerExpectations
 public import OptimizationDynamics.Probability.WienerForwardEquation
 public import OptimizationDynamics.Probability.WienerInfiniteIntegral
@@ -660,6 +664,7 @@ public import OptimizationDynamics.Probability.WienerItoProcess
 public import OptimizationDynamics.Probability.WienerLyapunov
 public import OptimizationDynamics.Probability.WienerMaximal
 public import OptimizationDynamics.Probability.WienerMoments
+public import OptimizationDynamics.Probability.WienerPathMoments
 public import OptimizationDynamics.Probability.WienerPredictableSteps
 public import OptimizationDynamics.Probability.WienerStopping
 public import OptimizationDynamics.Prox.AffineSandwich

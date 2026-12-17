@@ -38,6 +38,11 @@ For positive `h`, that condition is equivalent to `a² h + c² < 2a`.
 No moment recurrence or innovation-law certificate is an input. Constant
 coefficients also give the exact pointwise telescoping coordinate formula.
 
+The [continuous Euler construction](WIENER_EULER_UNIFORM.md) extends these
+raw states to explicit continuous predictable paths, proves pointwise agreement
+at every grid time and the exact clipped constant-coefficient formula, and
+derives actual strong convergence in the expected squared uniform path norm.
+
 The development adapts the proved unbounded-past-factor and adapted-increment
 components of [the attributed MathFin source](UPSTREAM_COMPATIBILITY.md).
 The stability calculation and predictable-step identities are classical;

@@ -2,6 +2,10 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"MeasureTheory.aestronglyMeasurable_iSup_of_ae_continuous" = "Derived measurability of actual almost surely continuous path suprema on compact separable time spaces"
+"OptimizationDynamics.wienerDriftProcess_max_l2" = "Original continuous drift path-supremum square integrability and time-energy bound"
+"OptimizationDynamics.wienerItoProcess_centered_max_l2" = "Original centered Itô path-supremum square integrability with drift and diffusion energy bounds"
+"OptimizationDynamics.exists_wiener_euler_continuous_mean_square_convergence" = "Constructed original continuous Euler–Maruyama strong convergence and expected squared uniform path error of order step size"
 "MeasureTheory.Submartingale.doob_l2_finite" = "Finite scalar Doob L² maximal inequality from original submartingale increments"
 "MeasureTheory.Submartingale.doob_l2_continuous" = "Continuous scalar submartingale Doob L² bound with derived path-supremum square integrability"
 "MeasureTheory.Martingale.doob_l2_continuous" = "Continuous scalar martingale Doob L² bound for the actual absolute path supremum"

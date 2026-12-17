@@ -7,7 +7,7 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 263 classified results.
+Summary: 264 classified results.
 
 ## Overview
 
@@ -90,6 +90,7 @@ Summary: 263 classified results.
 - **feedbackIteration**, lastIterate, Geometric transient with weighted disturbance budget: `OptimizationDynamics.pointwiseIQC_quadratic_lyapunov_certificate_disturbance` (folklore)
 - **newton**, lastIterate, Scaled error at most its initial value to the power 2ⁿ: `OptimizationDynamics.newton_local_quadratic_convergence` ([nocedal2006], Theorem 3.5, local quadratic convergence)
 - **consensus**, lastIterate, Supremum norm factor (1 − |I|δ)ⁿ: `OptimizationDynamics.consensus_distance_to_average_le_geometric` ([degroot1974], Linear consensus and stochastic matrices)
+- **eulerMaruyama**, inExpectation, O(h) expected squared uniform path error; RMS order 1/2: `OptimizationDynamics.exists_wiener_euler_continuous_mean_square_convergence` ([higham2001sde], strong convergence of the Euler–Maruyama method)
 - **eulerMaruyama**, inExpectation, O(h) mean-square grid error; RMS order 1/2: `OptimizationDynamics.exists_wiener_euler_mean_square_convergence` ([higham2001sde], strong convergence of the Euler–Maruyama method)
 
 ### `discountedMDP`

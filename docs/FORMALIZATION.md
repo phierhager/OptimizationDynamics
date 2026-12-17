@@ -176,6 +176,11 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 
 ## Stochastic approximation, online learning, and games
 
+- [Constructed Brownian motion and Wiener probability](BROWNIAN_MOTION.md)
+  integrates attributed upstream extension and continuity proofs with the pinned
+  native Gaussian family, then proves uniqueness and the actual coordinate
+  martingale in the native natural filtration.
+
 - [Martingale and sampled Markov Gaussian limits](MARTINGALE_CENTRAL_LIMIT.md)
   derives a bounded martingale CLT from the actual predictable-variance average,
   then constructs Gaussian sampled limits for every finite irreducible observable

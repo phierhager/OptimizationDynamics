@@ -1083,6 +1083,8 @@
 "OptimizationDynamics.Transport.Scaling.gibbs_sinkhorn_convergence" = "Convergence of both actual finite Sinkhorn plan sequences to the original entropic optimum"
 "OptimizationDynamics.Transport.Scaling.gibbs_sinkhorn_geometric" = "Constructed common geometric rate for both actual alternating finite Sinkhorn plan errors"
 
+"OptimizationDynamics.existsUnique_wiener_measure" = "Constructed unique continuous-path Wiener probability with native Brownian laws and natural-filtration martingale structure"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

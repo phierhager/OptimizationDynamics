@@ -40,6 +40,10 @@ The estimates use the same actual solution at every time in the horizon.
 The time-increment statement is a mean-square estimate, without a claim
 of pathwise Hölder regularity at exponent one half.
 
+The [strong Doob L² bound](DOOB_L2.md) also proves square integrability of
+the actual continuous Wiener integral's path supremum and bounds its
+expected square by four times the original predictable integrand energy.
+
 The [regressions](../OptimizationDynamicsTest/WienerMoments.lean) derive exact
 sub-band energy and actual integral-increment second moment one for the
 unbounded coefficient `W_1` on `(1,3]`, zero energy on a disjoint earlier band,

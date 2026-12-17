@@ -25,6 +25,12 @@ uniformly integrable martingale limit assertions are not imported as facts.
 Each module retains the actual source path, full revision, original available
 author notices and license, and an explicit selection/change description.
 
+The separate [scalar Doob L² development](DOOB_L2.md) now proves the
+factor-four strong maximal bound using a quadratic Abel inequality,
+conditional expectation and Fatou. It does not assume either excluded
+general-Lᵖ assertion. The original continuous Wiener integral consequently
+has a proved square-integrable path supremum with its original energy bound.
+
 Compatibility uses direct imports across the earlier minimal-import boundaries,
 native `enorm` names and measurable-set indicator APIs, explicit simple-function
 sums and set extensionality, and the pinned uniform-integrability definition.

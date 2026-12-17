@@ -490,3 +490,111 @@ info: OptimizationDynamics.exists_wiener_euler_mean_square_convergence : ∀ (T 
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.exists_wiener_euler_mean_square_convergence
+
+/--
+info: @MeasureTheory.partialSups_memLp_two : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω} {μ : MeasureTheory.Measure Ω}
+  {f : ℕ → Ω → ℝ}, (∀ (n : ℕ), MeasureTheory.MemLp (f n) 2 μ) → ∀ (n : ℕ), MeasureTheory.MemLp ((partialSups f) n) 2 μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.partialSups_memLp_two
+
+/--
+info: @MeasureTheory.partialSups_stronglyAdapted : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {ℱ : MeasureTheory.Filtration ℕ mΩ} {f : ℕ → Ω → ℝ},
+  MeasureTheory.StronglyAdapted ℱ f → MeasureTheory.StronglyAdapted ℱ ⇑(partialSups f)
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.partialSups_stronglyAdapted
+
+/--
+info: MeasureTheory.partialSups_sq_le_abel : ∀ (a : ℕ → ℝ) (n : ℕ),
+  (partialSups a) n ^ 2 ≤ 2 * (partialSups a) n * a n - 2 * ∑ k ∈ Finset.range n, (partialSups a) k * (a (k + 1) - a k)
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.partialSups_sq_le_abel
+
+/--
+info: @MeasureTheory.Submartingale.integral_mul_sub_nonneg_of_memLp : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure μ] {ℱ : MeasureTheory.Filtration ℕ mΩ} {f : ℕ → Ω → ℝ},
+  MeasureTheory.Submartingale f ℱ μ →
+    ∀ (n : ℕ) {g : Ω → ℝ},
+      MeasureTheory.StronglyMeasurable g →
+        MeasureTheory.MemLp g 2 μ →
+          (∀ (ω : Ω), 0 ≤ g ω) →
+            (∀ (n : ℕ), MeasureTheory.MemLp (f n) 2 μ) → 0 ≤ ∫ (ω : Ω), g ω * (f (n + 1) ω - f n ω) ∂μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.Submartingale.integral_mul_sub_nonneg_of_memLp
+
+/--
+info: @MeasureTheory.Submartingale.doob_l2_finite : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω} {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsFiniteMeasure μ] {ℱ : MeasureTheory.Filtration ℕ mΩ} {f : ℕ → Ω → ℝ},
+  MeasureTheory.Submartingale f ℱ μ →
+    (∀ (n : ℕ) (ω : Ω), 0 ≤ f n ω) →
+      (∀ (n : ℕ), MeasureTheory.MemLp (f n) 2 μ) →
+        ∀ (n : ℕ), ∫ (ω : Ω), (partialSups fun x ↦ f x ω) n ^ 2 ∂μ ≤ 4 * ∫ (ω : Ω), f n ω ^ 2 ∂μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.Submartingale.doob_l2_finite
+
+/--
+info: @MeasureTheory.memLp_two_and_integral_sq_le_of_ae_tendsto : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} {s : ℕ → Ω → ℝ} {g : Ω → ℝ} {C : ℝ},
+  (∀ (n : ℕ), MeasureTheory.MemLp (s n) 2 μ) →
+    MeasureTheory.AEStronglyMeasurable g μ →
+      (∀ᵐ (ω : Ω) ∂μ, Filter.Tendsto (fun n ↦ s n ω) Filter.atTop (nhds (g ω))) →
+        (∀ (n : ℕ), ∫ (ω : Ω), s n ω ^ 2 ∂μ ≤ C) → MeasureTheory.MemLp g 2 μ ∧ ∫ (ω : Ω), g ω ^ 2 ∂μ ≤ C
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.memLp_two_and_integral_sq_le_of_ae_tendsto
+
+/--
+info: @MeasureTheory.Submartingale.doob_l2_arbitrary_sequence : ∀ {ι : Type u_1} {Ω : Type u_2} [inst : LinearOrder ι]
+  [inst_1 : OrderTop ι] {mΩ : MeasurableSpace Ω} {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure μ]
+  {ℱ : MeasureTheory.Filtration ι mΩ} {f : ι → Ω → ℝ},
+  MeasureTheory.Submartingale f ℱ μ →
+    (∀ (t : ι) (ω : Ω), 0 ≤ f t ω) →
+      (∀ (t : ι), MeasureTheory.MemLp (f t) 2 μ) →
+        ∀ (u : ℕ → ι) (N : ℕ), ∫ (ω : Ω), (partialSups fun k ↦ f (u k) ω) N ^ 2 ∂μ ≤ 4 * ∫ (ω : Ω), f ⊤ ω ^ 2 ∂μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.Submartingale.doob_l2_arbitrary_sequence
+
+/--
+info: @MeasureTheory.Submartingale.doob_l2_continuous : ∀ {ι : Type u_1} {Ω : Type u_2} [inst : LinearOrder ι]
+  [inst_1 : OrderTop ι] [inst_2 : TopologicalSpace ι] [CompactSpace ι] [TopologicalSpace.SeparableSpace ι]
+  {mΩ : MeasurableSpace Ω} {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure μ]
+  {ℱ : MeasureTheory.Filtration ι mΩ} {f : ι → Ω → ℝ},
+  MeasureTheory.Submartingale f ℱ μ →
+    (∀ (t : ι) (ω : Ω), 0 ≤ f t ω) →
+      (∀ (t : ι), MeasureTheory.MemLp (f t) 2 μ) →
+        (∀ᵐ (ω : Ω) ∂μ, Continuous fun t ↦ f t ω) →
+          MeasureTheory.MemLp (fun ω ↦ ⨆ t, f t ω) 2 μ ∧ ∫ (ω : Ω), (⨆ t, f t ω) ^ 2 ∂μ ≤ 4 * ∫ (ω : Ω), f ⊤ ω ^ 2 ∂μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.Submartingale.doob_l2_continuous
+
+/--
+info: @MeasureTheory.Martingale.doob_l2_continuous : ∀ {ι : Type u_1} {Ω : Type u_2} [inst : LinearOrder ι]
+  [inst_1 : OrderTop ι] [inst_2 : TopologicalSpace ι] [CompactSpace ι] [TopologicalSpace.SeparableSpace ι]
+  {mΩ : MeasurableSpace Ω} {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure μ]
+  {ℱ : MeasureTheory.Filtration ι mΩ} {f : ι → Ω → ℝ},
+  MeasureTheory.Martingale f ℱ μ →
+    (∀ (t : ι), MeasureTheory.MemLp (f t) 2 μ) →
+      (∀ᵐ (ω : Ω) ∂μ, Continuous fun t ↦ f t ω) →
+        MeasureTheory.MemLp (fun ω ↦ ⨆ t, |f t ω|) 2 μ ∧ ∫ (ω : Ω), (⨆ t, |f t ω|) ^ 2 ∂μ ≤ 4 * ∫ (ω : Ω), f ⊤ ω ^ 2 ∂μ
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.Martingale.doob_l2_continuous
+
+/--
+info: OptimizationDynamics.wienerItoIntegralProcess_doob_l2 : ∀ (T : NNReal)
+  (φ : ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T)),
+  MeasureTheory.MemLp (fun ω ↦ ⨆ t, |OptimizationDynamics.wienerItoIntegralProcess T φ (↑t) ω|) 2
+      ProbabilityTheory.wienerMeasure ∧
+    ∫ (ω : C(NNReal, ℝ)),
+        (⨆ t, |OptimizationDynamics.wienerItoIntegralProcess T φ (↑t) ω|) ^ 2 ∂ProbabilityTheory.wienerMeasure ≤
+      4 * ‖φ‖ ^ 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerItoIntegralProcess_doob_l2

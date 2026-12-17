@@ -279,18 +279,129 @@ def introduction(root: Path, row: Json) -> Json:
     if not declaration:
         raise ValueError(f"Cannot identify source declaration token for {row['decl']}")
     token = declaration[1]
+    result = code_introduction(root, row["path"], token, git(root, "rev-parse", "HEAD"))
+    result["scope"] = "first-matching-declaration-in-public-path-history"
+    return result
+
+
+def code_introduction(root: Path, path: str, token: str, anchor: str) -> Json:
+    """Find the first matching code token in one immutable public-path history snapshot."""
     pattern = re.compile(r"\b(?:theorem|lemma|instance)\s+" + re.escape(token) + r"(?=[\s({:])")
-    for commit in git(root, "log", "--reverse", "--format=%H", "--", row["path"]).splitlines():
-        contents = commit_file(root, commit, row["path"]).decode()
-        if pattern.search(lean_declaration_code(contents)):
+    history = git(root, "log", "--reverse", "--format=%H", anchor, "--", path)
+    for commit in history.splitlines():
+        exists = subprocess.run(
+            ["git", "cat-file", "-e", f"{commit}:{path}"],
+            cwd=root,
+            capture_output=True,
+            check=False,
+        )
+        if exists.returncode:
+            continue  # Deletions in the anchored path history contain no declaration.
+        if pattern.search(lean_declaration_code(commit_file(root, commit, path).decode())):
             return {
                 "commit": commit,
                 "date": commit_date(root, commit),
-                "path": row["path"],
+                "path": path,
                 "declaration_token": token,
-                "scope": "first-matching-declaration-in-public-path-history",
+                "scope": "first-matching-code-declaration-in-public-path-history",
             }
-    raise ValueError(f"No introduction found for {row['decl']}")
+    raise ValueError(f"Anchored history contains no matching code declaration: {token}")
+
+
+def proof_declaration_token(root: Path, proof: Json) -> str:
+    """Locate a named code declaration inside an immutable, hash-bound proof source range."""
+    source = commit_file(root, proof["commit"], proof["path"])
+    if hashlib.sha256(source).hexdigest() != proof["source_sha256"]:
+        raise ValueError("Source evidence proof hash differs from immutable Git bytes")
+    if not 1 <= proof["line"] <= proof["end_line"] <= len(source.splitlines()):
+        raise ValueError("Source evidence has an invalid proof range")
+    code = lean_declaration_code(source.decode()).splitlines()
+    section = "\n".join(code[proof["line"] - 1 : proof["end_line"]])
+    declaration = re.search(r"\b(?:theorem|lemma|instance)\s+([^\s({:]+)", section)
+    if not declaration:
+        raise ValueError("Immutable proof range contains no named code declaration")
+    return declaration[1]
+
+
+def source_evidence_addendum(root: Path, record: Json) -> Json:
+    """Prepare an automated source audit from the original immutable proof and current history."""
+    proof = record["revisions"][0]["proof"]
+    anchor = git(root, "rev-parse", "HEAD")
+    token = proof_declaration_token(root, proof)
+    return {
+        "result_id": record["id"],
+        "proof_revision": 1,
+        "original_introduction": copy.deepcopy(record["introduced"]),
+        "proof": copy.deepcopy(proof),
+        "history_commit": anchor,
+        "audited_introduction": code_introduction(root, proof["path"], token, anchor),
+        "audited_on": dt.datetime.now(dt.UTC).date().isoformat(),
+        "method": "lean-code-source-audit-v1",
+    }
+
+
+def load_source_evidence(root: Path) -> Json:
+    """Read optional source-locator addenda without changing historical result records."""
+    path = root / "registry/source-evidence.json"
+    if path.exists() or path.is_symlink():
+        return load(root, "source-evidence")
+    return {"schema_version": 1, "addenda": []}
+
+
+def validate_source_evidence(root: Path, catalogue: Json, ledger: Json) -> None:
+    """Check code tokens, immutable proof bindings and an explicitly anchored Git history."""
+    if canonical(ledger) == canonical({"schema_version": 1, "addenda": []}):
+        return
+    schema = json.loads(read_file(root, "registry/schemas/source-evidence.schema.json"))
+    schema_check(ledger, schema, "source-evidence")
+    records = {record["id"]: record for record in catalogue["results"]}
+    seen: set[tuple[str, int]] = set()
+    for entry in ledger["addenda"]:
+        rid, version = entry["result_id"], entry["proof_revision"]
+        if rid not in records or (rid, version) in seen:
+            raise ValueError("Unknown result or duplicate/conflicting source evidence")
+        seen.add((rid, version))
+        record = records[rid]
+        proof = record["revisions"][version - 1]["proof"]
+        if entry["original_introduction"] != record["introduced"] or entry["proof"] != proof:
+            raise ValueError(f"{rid}: source evidence differs from the immutable record or proof")
+        audited = entry["audited_introduction"]
+        if audited["path"] != proof["path"] or audited["path"] != record["introduced"]["path"]:
+            raise ValueError(f"{rid}: source evidence changes the original public defining path")
+        code_token = proof_declaration_token(root, proof)
+        if code_token != audited["declaration_token"]:
+            raise ValueError(f"{rid}: audited token is not the declaration in the immutable proof")
+        token = code_token.removeprefix("_root_.")
+        if proof["declaration"] not in record["bindings"] or not (
+            proof["declaration"] == token or proof["declaration"].endswith("." + token)
+        ):
+            raise ValueError(
+                f"{rid}: audited token does not match the retained declaration binding"
+            )
+        anchor = entry["history_commit"]
+        for commit in (proof["commit"], audited["commit"]):
+            ancestor = subprocess.run(
+                ["git", "merge-base", "--is-ancestor", commit, anchor],
+                cwd=root,
+                capture_output=True,
+                check=False,
+            )
+            if ancestor.returncode:
+                raise ValueError(f"{rid}: source evidence is outside its anchored Git history")
+        if entry["audited_on"] < max(commit_date(root, anchor), commit_date(root, proof["commit"])):
+            raise ValueError(f"{rid}: source evidence audit predates its immutable evidence")
+        if commit_date(root, audited["commit"]) != audited["date"]:
+            raise ValueError(f"{rid}: audited introduction date differs from its Git commit")
+        expected = code_introduction(root, proof["path"], code_token, anchor)
+        if audited != expected:
+            raise ValueError(f"{rid}: audited introduction is not the first code occurrence")
+
+
+def preserve_source_evidence(previous: Json, current: Json) -> None:
+    """Keep source-locator audits append-only, including their order and exact contents."""
+    old = previous["addenda"]
+    if current["addenda"][: len(old)] != old:
+        raise ValueError("Source-evidence history was removed, reordered or rewritten")
 
 
 def revision(row: Json, evidence: Json, version: int, previous: Json | None = None) -> Json:
@@ -824,6 +935,7 @@ def validate(
                 or row["axioms"] != latest["proof"]["axioms"]
             ):
                 raise ValueError(f"{rid}: formal statement or axiom evidence differs from Lean")
+    validate_source_evidence(root, catalogue, load_source_evidence(root))
     if live is not None and (unregistered := live.keys() - bindings):
         raise ValueError(f"New theorem candidates need registry sync: {sorted(unregistered)}")
     for record in catalogue["results"]:
@@ -1254,7 +1366,16 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "command",
-        choices=("sync", "validate", "build", "bind", "revise", "review-digest", "prepare-release"),
+        choices=(
+            "sync",
+            "validate",
+            "build",
+            "bind",
+            "revise",
+            "review-digest",
+            "prepare-release",
+            "audit-source",
+        ),
     )
     parser.add_argument(
         "--revise",
@@ -1268,14 +1389,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--base", help="Git ref used to protect previously assigned identities and revisions"
     )
-    parser.add_argument("--id", help="permanent result ID (bind / review-digest)")
+    parser.add_argument("--id", help="permanent result ID (bind / review-digest / audit-source)")
     parser.add_argument("--declaration", help="new fully qualified Lean name (bind)")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--release-version")
     parser.add_argument("--release-date")
-    parser.add_argument(
-        "--ids", help="comma-separated result IDs; default: all approved active results"
-    )
+    parser.add_argument("--ids", help="comma-separated result IDs (prepare-release / audit-source)")
     args = parser.parse_args(argv)
     try:
         catalogue, reviews, policy, publications = (
@@ -1321,7 +1440,13 @@ def main(argv: list[str] | None = None) -> int:
         else:
             validate(ROOT, catalogue, reviews, policy, publications, evidence=evidence)
         if args.base:
-            for name in ("catalogue", "reviews", "publications", "publication-intents"):
+            for name in (
+                "catalogue",
+                "reviews",
+                "publications",
+                "publication-intents",
+                "source-evidence",
+            ):
                 exists = subprocess.run(
                     ["git", "cat-file", "-e", f"{args.base}:registry/{name}.json"],
                     cwd=ROOT,
@@ -1330,7 +1455,7 @@ def main(argv: list[str] | None = None) -> int:
                 )
                 if exists.returncode and name == "catalogue":
                     break  # First introduction of this infrastructure.
-                if exists.returncode and name == "publication-intents":
+                if exists.returncode and name in {"publication-intents", "source-evidence"}:
                     continue  # Additive upgrade from the original registry format.
                 if exists.returncode:
                     raise ValueError(f"Base history lacks {name}")
@@ -1353,10 +1478,34 @@ def main(argv: list[str] | None = None) -> int:
                     item not in load_intents(ROOT)["intents"] for item in old["intents"]
                 ):
                     raise ValueError("Publication-intent history was removed or rewritten")
+                elif name == "source-evidence":
+                    preserve_source_evidence(old, load_source_evidence(ROOT))
         verification = []
         if args.check_remote_reviews or args.command == "prepare-release":
             verification = verify_remote_reviews(ROOT, catalogue, reviews, publications)
-        if args.command == "review-digest":
+        if args.command == "audit-source":
+            selected = {
+                value.strip() for value in (args.ids or args.id or "").split(",") if value.strip()
+            }
+            if not selected:
+                raise ValueError("audit-source requires --id or --ids")
+            if args.id and args.ids:
+                raise ValueError("Choose --id or --ids for audit-source, not both")
+            if unknown := selected - {record["id"] for record in catalogue["results"]}:
+                raise ValueError(f"Unknown source-audit result IDs: {sorted(unknown)}")
+            before = load_source_evidence(ROOT)
+            ledger = copy.deepcopy(before)
+            existing = {entry["result_id"] for entry in ledger["addenda"]}
+            for record in catalogue["results"]:
+                if record["id"] in selected - existing:
+                    ledger["addenda"].append(source_evidence_addendum(ROOT, record))
+            validate_source_evidence(ROOT, catalogue, ledger)
+            preserve_source_evidence(before, ledger)
+            added = len(ledger["addenda"]) - len(before["addenda"])
+            if added:
+                write_json(ROOT / "registry/source-evidence.json", ledger)
+            print(f"Source audit: appended {added} addenda; original records retained.")
+        elif args.command == "review-digest":
             record = next(r for r in catalogue["results"] if r["id"] == args.id)
             print(subject(record, record["revisions"][-1]))
         elif args.command in {"build", "prepare-release"}:

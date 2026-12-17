@@ -33,10 +33,10 @@ before matching declaration tokens. This is scoped formalization evidence, not m
 or a manuscript's first-publication date.
 
 Earlier token scans sometimes selected wording from a mathematical docstring. Their committed
-introduction fields remain historical records and require an individual source audit before being
-treated as exact declaration evidence. Corrections must retain the original ID, record and proof
-revisions and add audited evidence. This limitation concerns the source locator; the separately
-verified theorem statements, proof source hashes and kernel axiom evidence remain available.
+introduction fields remain historical records. Separate source audits are described below; an
+unaudited historical token should not be treated as exact declaration evidence. This limitation
+concerns the source locator; the separately verified theorem statements, proof source hashes and
+kernel axiom evidence remain available.
 
 `lean-expr-v1` hashes the elaborated type and pinned toolchain. Binder names/metadata are ignored;
 constants, implicitness, universes and de Bruijn indices remain visible. `lean-semantic-v1` also
@@ -51,6 +51,43 @@ Hashes use UTF-8 canonical JSON: sorted object keys, no insignificant whitespace
 and SHA-256. Dependency/pin lists are sorted. These are change detectors, not equivalence or novelty
 proofs. Legacy revisions without semantic evidence remain accessible; current citation eligibility
 requires the stronger pinning.
+
+## Additive declaration-source audits
+
+`registry/source-evidence.json` contains optional, append-only source-locator addenda. Each binds
+a permanent result ID, its exact original `introduced` object and its first immutable proof
+revision. The validator checks the proof file's Git bytes, SHA-256 and source range, masks Lean
+comments and string literals, and compares the named code token with a retained declaration
+binding. It then finds the first matching code token in that public path's history, limited to
+the recorded `history_commit` and its ancestors. Deleted file versions are skipped. The audit
+records the actual UTC date, method, introduction commit and committer date. Fixing the history
+anchor makes the audit reproducible after later edits, moves or merges.
+
+Prepare evidence for explicitly selected results with:
+
+```sh
+python scripts/result_registry.py audit-source --id "$RESULT_ID"
+# Alternatively: audit-source --ids "$FIRST_ID,$SECOND_ID"
+python scripts/result_registry.py validate --verify --base origin/main
+python scripts/result_registry.py build --output ../source-audit-preview
+```
+
+`audit-source` writes only new addenda. Repeating an existing audit leaves its bytes, date and
+history anchor unchanged. It does not allocate theorem IDs, revise statements, infer authorship
+or replace fresh Lean verification. `validate --base` protects previously committed addenda from
+removal, reordering or rewriting; older checkouts without this ledger have an empty history.
+
+Catalogue pages disclose the retained historical token alongside the audited code token and
+immutable proof link. Separate global and per-result `source-evidence.json` exports carry the
+audit. The original catalogue records, proof revisions, citation exports, approval subjects and
+publication ledgers remain unchanged. Existing approved or published archive bytes are retained.
+The audited historical docstring tokens currently in the ledger have unchanged actual
+introduction commits and dates.
+
+This is an automated lexical source audit with a fixed Git history scope. It does not establish
+mathematical priority, first formalization, attribution approval or human novelty review, and
+does not parse all of Lean's command syntax. Its evidence supplements the independently checked
+formal types, definition semantics and kernel axiom reports.
 
 ## Automatic preparation and confidence
 

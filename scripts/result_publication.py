@@ -25,8 +25,10 @@ from result_registry import (
     canonical,
     digest,
     git,
+    load_source_evidence,
     readiness,
     subject,
+    validate_source_evidence,
     write_json,
 )
 
@@ -239,6 +241,41 @@ def html_page(title: str, body: str, prefix: str = "", metadata: Json | None = N
     )
 
 
+def source_evidence_note(repository: str, entries: list[Json]) -> str:
+    """Disclose audited code locators separately from immutable scholarly metadata."""
+    if not entries:
+        return ""
+    notes = []
+    for entry in entries:
+        old, audited, proof = (
+            entry["original_introduction"],
+            entry["audited_introduction"],
+            entry["proof"],
+        )
+        code_url = f"{repository}/blob/{audited['commit']}/{quote(audited['path'])}"
+        notes.append(
+            f"<p>Automated code-source audit on {escape(entry['audited_on'])}, method "
+            f"<code>{escape(entry['method'])}</code>. Retained historical token: "
+            f"<code>{escape(old['declaration_token'])}</code>; audited code token: "
+            f"<code>{escape(audited['declaration_token'])}</code>.</p>"
+            f"<p>First matching code token: {escape(audited['date'])}, "
+            f'<a href="{code_url}">{escape(audited["path"])}</a>. '
+            f'History is limited to <a href="{repository}/commit/{entry["history_commit"]}">'
+            f"<code>{entry['history_commit']}</code></a> and its ancestors.</p>"
+            f'<p>Bound to <a href="{proof_url(repository, {"proof": proof})}">'
+            f"immutable proof v{entry['proof_revision']}</a>, source SHA-256 "
+            f"<code>{proof['source_sha256']}</code>. The original introduction record, "
+            "proof revisions and citation metadata are retained.</p>"
+        )
+    return (
+        "<h2>Audited declaration locator</h2>"
+        + "".join(notes)
+        + '<p><a href="source-evidence.json">Machine-readable source evidence</a>. '
+        "This lexical code audit is not mathematical priority, attribution approval "
+        "or a human novelty review.</p>"
+    )
+
+
 def theorem_page(
     repository: str,
     policy: Json,
@@ -249,6 +286,7 @@ def theorem_page(
     publications: Json,
     bibliography: set[str],
     verification: Json | None = None,
+    source_evidence: list[Json] | None = None,
 ) -> str:
     """Show assumptions, verification boundaries, novelty evidence and versioned citations."""
     is_citable = not readiness(rev, bibliography)
@@ -323,6 +361,11 @@ def theorem_page(
         f'<a href="v{r["version"]}.html">v{r["version"]}</a>' for r in record["revisions"]
     )
     readable_statement = escape(rev["statement"] or "Human-readable statement awaits review.")
+    introduction_label = (
+        "Retained historical introduction locator"
+        if source_evidence
+        else "First matching declaration in public path history"
+    )
     assessment = escape(
         rev["novelty"]["assessment"] or "Unassessed; provenance tags do not establish novelty."
     )
@@ -371,10 +414,11 @@ def theorem_page(
         f"<p>Statement fingerprint ({rev['fingerprint_algorithm']}):"
         f" <code>{rev['statement_fingerprint']}</code></p>"
         + semantics
-        + f"<p>First matching declaration in public path history: {record['introduced']['date']}, "
+        + f"<p>{introduction_label}: {record['introduced']['date']}, "
         f'<a href="{repository}/commit/{record["introduced"]["commit"]}">commit</a>. '
         "This is a formalization date, not a claim of mathematical priority.</p>"
-        "<h2>Attribution</h2>"
+        + source_evidence_note(repository, source_evidence or [])
+        + "<h2>Attribution</h2>"
         + (f"<ul>{authors}</ul>" if authors else "<p>Theorem authorship has not been approved.</p>")
         + (
             "<p>External publication observed without a registry approval at import.</p>"
@@ -430,10 +474,19 @@ def render_catalogue(
     """Write catalogue files into an existing staging directory."""
     bibliography = {entry.key for entry in parse(read_file(root, "docs/references.bib").decode())}
     repository = catalogue["repository"]
+    source_ledger = load_source_evidence(root)
+    validate_source_evidence(root, catalogue, source_ledger)
     cards, search, all_csl, all_bib = [], [], [], []
     for record in catalogue["results"]:
         directory = output / record["id"]
         directory.mkdir()
+        addenda = [
+            entry for entry in source_ledger["addenda"] if entry["result_id"] == record["id"]
+        ]
+        if addenda:
+            write_json(
+                directory / "source-evidence.json", {"schema_version": 1, "addenda": addenda}
+            )
         for rev in record["revisions"]:
             stem = f"v{rev['version']}"
             (directory / f"{stem}.html").write_text(
@@ -445,6 +498,7 @@ def render_catalogue(
                     reviews,
                     publications=publications,
                     bibliography=bibliography,
+                    source_evidence=addenda,
                     verification=next(
                         (
                             v
@@ -577,6 +631,7 @@ def render_catalogue(
         "</select></label></form>"
         f'<p id="count" role="status">{len(cards)} results</p><p><a'
         f' href="catalogue.json">Registry JSON</a> · '
+        '<a href="source-evidence.json">Source-evidence addenda</a> · '
         '<a href="search.json">Search index</a> · <a href="results.bib">BibTeX</a> · '
         '<a href="results.csl.json">CSL-JSON</a></p><noscript>All results are'
         " listed below. Use browser find command to search.</noscript>"
@@ -589,6 +644,7 @@ def render_catalogue(
         shutil.copyfile(root / "site" / name, output / name)
     for name, value in (
         ("catalogue.json", catalogue),
+        ("source-evidence.json", source_ledger),
         ("search.json", search),
         ("results.csl.json", all_csl),
         ("reviews.json", reviews),

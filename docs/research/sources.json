@@ -60,7 +60,10 @@
       "latest_access_check": {
         "date": "2026-12-16",
         "status": "HTTPS primary PDF request returned proxy tunnel HTTP 403; no new primary-text reading."
-      }
+      },
+      "access_checks_2026_12_17": [
+        "Fresh primary PDF request returned HTTP 403. A pinned public secondary note on integrated rank heights and entropy allocation was read; it does not supply or verify the primary edition."
+      ]
     },
     {
       "key": "QUANTIZATION-PRIOR-ART",
@@ -546,6 +549,34 @@
         "References at lines 10940-10944 and 11032-11038: Bertot-Magaud-Zimmermann and Zimmermann report metadata only"
       ],
       "status": "Pinned primary manual section read. General square-root/remainder arithmetic is credited as established. This manual snapshot is distinct from the GMP 6.3.0 measured binary; its internal complexity and allocation claims are not independently proved or measured here. Referenced primary reports have not been retrieved/read.",
+      "external_kernel_replay": false
+    },
+    {
+      "key": "CPYTHON-DIVISION",
+      "title": "CPython bounded-quotient long division",
+      "url": "https://github.com/python/cpython/blob/2abcf904b8dac8c999d2b3aac76681abb333798a/Objects/longobject.c",
+      "source_revision": "2abcf904b8dac8c999d2b3aac76681abb333798a",
+      "sha256": "315c71c11dacfcffcbc33bc2d778533297f162438d02780ec02de569871a2879",
+      "read_sections": [
+        "x_divrem, lines 2999-3137, including quotient-digit loop and divisor-digit scans",
+        "small-quotient schoolbook versus _pylong dispatch, lines 4128-4161"
+      ],
+      "status": "Primary implementation sections read. Small-quotient division is explicitly documented as linear-time and the bounded quotient-digit loop supports the written near-square work argument. Knuth TAOCP volume 2 section 4.3.1 Algorithm D is credited by the source; the primary Knuth edition remains unread. No full CPython correctness or memory/elapsed-time theorem is asserted.",
+      "external_kernel_replay": false
+    },
+    {
+      "key": "SHTUKA-HEIGHT-SECONDARY",
+      "title": "Heights, subgradients and the exact joint entropy allowance",
+      "url": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a1f3f5c73c7434c8e8534b1435222e2f887a1ea6/research/intrinsic-comparison/ulam-heights.md",
+      "source_revision": "a1f3f5c73c7434c8e8534b1435222e2f887a1ea6",
+      "sha256": "15b52092a02f9c136cbe61ad0e5aa872c458d350916c4215c97fbb98789f871b",
+      "git_blob_sha": "2b6fa6c14f1c8303db7bb0fadb3d703542731205",
+      "license": "CC BY 4.0; original attribution retained at source",
+      "read_sections": [
+        "Complete public note: shift-independent dominated-measure allocation, subgradients including ties, entropy-transport duality and stated conditional arithmetic scope"
+      ],
+      "status": "Secondary source for Ulam; public written arguments read as a research lead. No independent formalization, benchmark, primary Ulam-definition audit or released-archive verification. The cited Bach Proposition 3.2 remains unread. No theorem in this library uses the note as an assumption.",
+      "used_as_theorem_assumption": false,
       "external_kernel_replay": false
     }
   ]

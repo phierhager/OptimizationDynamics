@@ -12,6 +12,21 @@ the declared numerical benchmark additionally requires
 `requirements-numerical.txt`. The benchmark refuses to overwrite saved evidence.
 
 ```sh
+python research/spectral_precision/audit_residual_resources.py
+```
+
+The admitted study retains 135 complete workers on nine batches and five
+policies, with 4,160 checked root outputs across its 45 distinct batch proofs.
+Reproduction uses source `c5e148706f7342ca85074c24ffe500f88e654086` and
+`benchmark_residual.py` in a separate checkout, after installing the pinned
+numerical requirement. Four project Python sources and one support Lean
+module are bound to both live hashes and immutable Git blobs. The existing
+optional plotting requirement and `plot_residual_resources.py` reproduce
+the resource figure. The report retains setup, seed recovery, full literal
+output, all fallback work, regressions and raw ranges. These numerical
+component results do not measure an improvement in the complete quota solver.
+
+```sh
 python -m unittest discover -s research/spectral_precision -v
 python research/spectral_precision/audit_resources.py
 ```

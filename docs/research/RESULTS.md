@@ -139,6 +139,8 @@ See [the selective error theorem and constructions](arithmetic_precision.md).
 | D-32 | Measured internal frontier; all 396 workers and 16,071 quotas admitted | On the 256-receiver, three-site H=4096 near tie, product-eight certifies all 257 optima with one solve: median 0.692360 seconds, VmHWM 23,416,832 bytes and proof 2,901,776 bytes, versus the best earlier adaptive exact control's 0.970009 seconds, 28,930,048 bytes and 3,040,066 bytes | [All eleven policies and raw ranges](squared_selection.md). The stronger one-pass full-accuracy reuse control has median 0.683103 seconds and 25,120,768 sampled VmHWM bytes. Product-eight trades 1.36 percent higher observed time for 6.78 percent less sampled memory; ranges overlap and proof sizes differ only 18 bytes. Output arguments remain 16,403 bits. Earlier policies win elsewhere; three shared-host repeats, no global optimum, external-solver or application claim |
 | D-33 | Classical residual square-root certificate and one-correction rule, Lean proofs | Recentered inequalities certify the exact scaled root; a rational correction bracket of width at most one permits one quotient estimate and at most one decrement | [Contract and proof](residual_roots.md). General integer-root and remainder techniques are established. Supplied integer parts are validated; recovering them from an arbitrary radicand is a separate cost. Wider brackets use an expanded-root fallback |
 | D-34 | Restricted resource envelope, Lean proof; priority unassessed | For H>=9, 2^H<=r<2^(H+1), d<=4 and t=512*2^H, the correction is at most 1024 and every candidate residual product needs at most 2H+22 bits. The literal floor numerator needs at least 2H+10 bits; the expanded radicand needs at least 4H+19 bits | [Formal scope](residual_roots.md). Classical binary-size and root inequalities. Precision upper and lower bounds match in order for this explicit representation; opaque kernel internals, symbolic representations, general optimizers and runtime optimality are outside the theorem |
+| D-35 | Written matching bit-work bound in a restricted output model | On n supplied near-squares in D-34's band, bounded-quotient long division, bounded-factor residual products and literal hexadecimal construction/admission use O(nH) bit work and stored bits. Writing the n required literal numerators takes Omega(nH) work and output bits | [Cost model and argument](residual_roots.md). Conditional on the near-square input contract and ordinary explicit output. No Lean operational-semantics proof, general root lower bound, streaming-memory optimum or physical-network measurement |
+| D-36 | Measured numerical component tradeoff; 135 complete workers admitted | On 128 near-squares at H=16384, supplied-seed residual construction and admission have median 0.160934 seconds versus 0.203452 for the strongest seed-recovery control, GMP: 20.90 percent less. Named operands are 32,789 versus expanded controls' 65,555 bits; literal output remains 32,778 bits | [All nine batches, five controls and raw ranges](residual_roots.md). Sampled VmHWM is 17,301,504 versus seeded GMP's 18,743,296 bytes, 7.69 percent less. Proof is 0.15 percent larger than expanded GMP's. Three shared-host repeats; regressions and common trivial branches retained. This is a supplied-near-square numerical interface, with no complete optimizer or application speedup measured |
 
 ## Conjectures and resolutions
 
@@ -148,6 +150,15 @@ See [the selective error theorem and constructions](arithmetic_precision.md).
 
 
 ## Rejected or unsupported approaches
+
+- **F-64:** lower residual operand heights do not improve every resource
+  or establish an unstructured-root speedup. The largest proof is 2,373
+  bytes larger than expanded GMP's, and the supplied-seed method is slower
+  than expanded Python on three of nine batches. Identical trivial-branch
+  arithmetic has different observed wall medians; excess precision uses
+  only fallbacks despite an apparent median gain. Such timings cannot be
+  attributed to the residual fast path. A complete optimizer must preserve
+  existing root caching and decision/output reuse before claiming a gain.
 
 - **F-63:** an unqualified single-correction estimate can be wrong. For
   r=1,d=2,t=16 it returns 31 instead of floor(16 sqrt(3))=27. The Lean

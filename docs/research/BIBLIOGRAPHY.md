@@ -229,6 +229,21 @@ here. It neither supplies the missing Ulam edition nor closes the released
 Lean-archive replay gap. None of its claims is used as an optimization
 assumption or as evidence of a new arithmetic inequality.
 
+A further public secondary lead is
+[`ulam-heights.md`](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a1f3f5c73c7434c8e8534b1435222e2f887a1ea6/research/intrinsic-comparison/ulam-heights.md)
+in the JoseBrox repository (CC BY 4.0; original attribution is retained in
+that source). Its complete text was read as a research lead. It proposes
+a shift-independent dominated-measure allocation formula for integrated
+rank heights, a subgradient interpretation, and an entropy-transport dual
+including ties. It explicitly credits the classical submodular greedy
+principle and Bach's Proposition 3.2. These arguments have not been
+independently formalized or benchmarked here; no theorem in the present
+library assumes their validity. In particular the text does not replace
+the unread Ulam definitions or verify the released arithmetic proof archive.
+The cited Bach primary proposition is also still unread. The useful next
+comparison is a finite rank-oracle model with explicit evaluation costs,
+before claiming an optimization or absolute-shtuka consequence.
+
 ## Numerical square roots and residual certificates
 
 - **CPYTHON-ISQRT:** CPython 3.12.14,
@@ -255,3 +270,12 @@ Mathlib `Nat.eq_sqrt`, `le_sqrt`, `size_le` and `lt_size` interfaces.
 Its exact certificate is a ring rearrangement; a small correction estimate
 does not establish a new general square-root algorithm. Priority of the
 specific resource envelope remains unassessed.
+
+- **CPYTHON-DIVISION:** CPython 3.12.14,
+  [pinned `longobject.c`](https://github.com/python/cpython/blob/2abcf904b8dac8c999d2b3aac76681abb333798a/Objects/longobject.c#L2999-L3137),
+  `x_divrem` at lines 2999–3137 and the dispatch at lines 4128–4161 read.
+  The source credits Knuth's *TAOCP*, volume 2, section 4.3.1, Algorithm D.
+  Its small-quotient branch explicitly retains linear-time schoolbook
+  division. The quotient-digit and divisor-digit loops support the written
+  near-square work bound. The primary Knuth edition and the complete CPython
+  allocator/conversion/kernel implementation have not been audited or formalized.

@@ -75,6 +75,36 @@ discard unnecessary remainder limbs. The explicit radicand comparison is
 not a bound on their internal limb allocation or operation count. Offset,
 symbolic and compressed representations have different output costs.
 
+## Written bit-complexity consequence
+
+For `n` supplied near-squares in the stated band, literal construction and
+independent admission can use `O(nH)` bit operations and `O(nH)` stored bits.
+This is a written cost-model argument, not a Lean theorem about the Python
+runtime. The family takes `p=H+9`, so its interval width is at most `2^(-H-9)`.
+
+Both quotient estimates are at most 1024. Binary long division therefore
+needs at most eleven quotient-bit steps, each comparing or subtracting
+`O(H)`-bit integers. The remaining products have an at-most-eleven-bit
+factor; shifts, additions and comparisons likewise take `O(H)` work.
+Only a constant number of these operations occurs per root. The checker
+uses the same bounded-factor inequalities, without an integer-root call.
+Parsing and writing ordinary hexadecimal numerators, and bytewise hashing,
+also take `O(H)` work per root. Holding the complete batch and serialized
+proof uses `O(nH)` space; no streaming-memory claim is needed.
+
+Conversely, the required `n` literal numerators each have at least `2H+10`
+bits. Writing the prescribed output takes `Omega(nH)` bit work and output
+bits. The construction and admission thus match this format-specific work
+bound in order. This is not a lower bound for compressed, shared or symbolic
+packets, and does not prove optimal memory for a streaming interface.
+
+The pinned CPython division implementation explicitly retains schoolbook
+division for small quotients because that case is linear. Its source loop
+has a bounded number of quotient digits and a linear scan of divisor digits.
+This supports the implementation interpretation; it is not an independent
+formal proof of CPython, its allocator or elapsed wall time. The general
+root/remainder and small-quotient division ingredients remain classical.
+
 ## Algorithms, controls and measurement protocol
 
 `residual_roots.py` implements five policies without changing any earlier
@@ -110,8 +140,145 @@ All complete worker objects are reconstructible from their archived shared
 proofs and raw receipts. Numerical component measurements cannot be claimed
 as complete optimization-solver improvements.
 
-The prospective benchmark is implemented; measured results must be admitted
-before any runtime or memory improvement is asserted.
+## Admitted numerical evidence
+
+All **135 workers** audit: nine batches, five policies and three rotated
+fresh-process repetitions. The archive contains 45 deterministic shared
+proofs, **4,160 root certificates across those configurations**, and receipts for 12,480
+certified root outputs across the complete workers. Among the unique
+certificates, 1,902 use the fast residual branch, 402 use its charged
+fallback and 320 use the shared trivial seed branch. Expanded controls
+account for the other 1,536 certificates.
+
+Every complete-wall median below is in **seconds**. Raw runs, proof bytes,
+operand counts, memory samples and phase clocks for every cell remain in
+the admitted ledger. Three repetitions do not establish confidence intervals
+or a statistical speed ranking.
+
+| Batch | Expanded Python | Expanded GMP | Seed recovery Python | Seed recovery GMP | Supplied seed residual |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| near-squares-H8 | 0.064645 | 0.076720 | 0.057211 | 0.059836 | 0.067534 |
+| near-squares-H128 | 0.058119 | 0.068841 | 0.058407 | 0.059821 | 0.055667 |
+| near-squares-H1024 | 0.078025 | 0.078906 | 0.081424 | 0.068921 | 0.064283 |
+| near-squares-H4096 | 0.114861 | 0.120611 | 0.088258 | 0.086355 | 0.079251 |
+| near-squares-H16384 | 0.317308 | 0.287044 | 0.250188 | 0.203452 | 0.160934 |
+| wide-remainders-H1024 | 0.066883 | 0.078157 | 0.069855 | 0.076238 | 0.070556 |
+| excess-fractional-H128-p2048 | 0.079120 | 0.075950 | 0.062109 | 0.079557 | 0.059522 |
+| mixed-magnitudes | 0.143098 | 0.128078 | 0.126344 | 0.116605 | 0.101355 |
+| trivial-seeds-H4096 | 0.063227 | 0.071974 | 0.074227 | 0.080133 | 0.074647 |
+
+On the largest batch, the supplied-seed method has median **0.160934 seconds**
+versus **0.203452** for the strongest seed-recovery control, using GMP:
+**20.90 percent less complete-worker time**. Their observed ranges are
+0.147509–0.189848 and 0.196262–0.209591 seconds. Compared with expanded GMP,
+median time is **43.93 percent lower**. These are measurements on the stated
+shared host and synthetic numerical contract.
+
+The largest named operand falls from **65,555 to 32,789 bits**; the literal
+output still needs **32,778 bits**. The structured method makes no root-kernel
+calls on this batch. Its sampled VmHWM is **17,301,504 bytes**, versus
+18,743,296 for seeded GMP (**7.69 percent less**) and 18,817,024 for expanded
+GMP. Native-library loading and allocator behavior are included in process
+memory; these observations cannot be attributed solely to scalar bit bounds.
+
+The proof is **1,589,611 bytes**, **2,373 bytes / 0.15 percent larger** than
+the expanded GMP proof. The residual correction witness is additional
+metadata. Time and precision improvements therefore do not imply that every
+resource improves.
+
+### Largest magnitude band: complete resources
+
+| Resource | Expanded Python | Expanded GMP | Seed recovery Python | Seed recovery GMP | Supplied seed residual |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Producer operand bits | 65,555 | 65,555 | 32,789 | 32,789 | 32,789 |
+| Checker operand bits | 65,555 | 65,555 | 32,789 | 32,789 | 32,789 |
+| Largest root-kernel input bits | 65,555 | 65,555 | 32,769 | 32,769 | 0 |
+| Root-kernel calls | 128 | 128 | 128 | 128 | 0 |
+| Fast residual certificates | 0 | 0 | 128 | 128 | 128 |
+| Literal output bits | 32,778 | 32,778 | 32,778 | 32,778 | 32,778 |
+| Complete proof bytes | 1,587,239 | 1,587,238 | 1,589,615 | 1,589,614 | 1,589,611 |
+| Median sampled VmHWM bytes | 17,956,864 | 18,817,024 | 17,301,504 | 18,743,296 | 17,301,504 |
+| Construction median, ms | 105.635 | 54.034 | 76.800 | 32.380 | 6.564 |
+| Admission median, ms | 102.863 | 118.480 | 76.579 | 75.417 | 70.048 |
+| Native setup median, ms | 0.001 | 2.633 | 0.001 | 1.647 | 0.001 |
+| Serialization/hash median, ms | 9.723 | 10.123 | 7.644 | 7.736 | 8.004 |
+
+Phase medians are taken separately and need not sum to a median total.
+Construction after native setup takes 6.564 milliseconds for the supplied
+seed, 32.380 for GMP seed recovery and 54.034 for expanded GMP. Thus the
+observed construction difference persists after setup is accounted for;
+these phases include representation, resource counters and certificate
+construction, rather than timing a native root kernel alone.
+
+| Policy | Raw complete-wall range, seconds | Raw sampled VmHWM range, bytes |
+| --- | --- | --- |
+| expanded-math | 0.314236–0.318013 | 17,956,864–17,956,864 |
+| expanded-gmp | 0.274931–0.322950 | 18,780,160–18,825,216 |
+| seeded-math | 0.235620–0.345197 | 17,301,504–17,301,504 |
+| seeded-gmp | 0.196262–0.209591 | 18,726,912–18,808,832 |
+| structured-residual | 0.147509–0.189848 | 17,301,504–17,301,504 |
+
+![Complete numerical worker precision and sampled-memory tradeoffs](../../research/spectral_precision/results/residual_root_resources.svg)
+
+The [PNG](../../research/spectral_precision/results/residual_root_resources.png)
+and SVG use linear axes from zero. Error bars show raw minima and maxima
+of three workers, not confidence intervals.
+
+### Retained losses and scope
+
+The supplied-seed median is slower than expanded Python on **three of nine**
+batches: `H=8`, wide remainders and the trivial-seed control. The `H=8`
+batch needs six fallbacks per residual policy; both wide-remainder and
+excess-fractional-precision batches need 64. Seed-recovery policies charge
+both their initial and fallback roots, giving 128 root calls on each of
+those latter batches.
+
+All five trivial-seed policies perform the same mathematical arithmetic,
+yet their measured medians differ. Likewise the excess-precision batch has
+no fast residual certificates despite a lower supplied-seed median. Those
+differences cannot establish a benefit from residual arithmetic. Startup,
+serialization and scheduling remain substantial costs, especially on small
+batches; overlapping ranges and regressions are retained.
+
+This largest batch has 128 distinct near-squares. The earlier three-site
+optimization fixture has only three distinct selected root classes and
+reuses its decision matrix. Transferring the numerical method to a complete
+optimizer requires preserving those caches, charging seed acquisition and
+comparing the full-accuracy reuse control again. **No complete polygon-solver,
+AI, industrial, energy or physical-network improvement is measured here.**
+
+The executable caps batches at 256 roots, integer-part length at 32,769 bits
+and fractional precision at 32,768 bits. The written work argument describes
+the same arithmetic family before these engineering caps. Alternative
+compressed or symbolic output protocols can avoid the literal-output lower
+bound. In particular, these power-of-two-heavy values compress strongly:
+gzip archival compression is outside the timed raw-output interface.
+
+### Reproduction and integrity
+
+Frozen measurement source is
+`c5e148706f7342ca85074c24ffe500f88e654086`. The ledger binds four project
+Python source files and the supporting Lean module by current hashes,
+immutable Git blobs and source ancestry. Python is 3.12.14; native workers
+use gmpy2 2.2.1 and GMP 6.3.0. Runtime versions identify the libraries;
+bit-identical native binary builds are not asserted.
+
+The archive `residual_root_resources.json.gz` is **160,425 bytes**, SHA-256
+`a23cb66e10bb9cc22f82df58e012707a6e4e819e1e0ab87f129ce6498cd737b5`.
+Its **15,882,890-byte** canonical JSON has SHA-256
+`2980c3f547babe11e5a004163d14ea741a4a30a9adaac086386851f4a1c8dd43`.
+Every original worker object is reconstructed with its exact stdout byte
+count and hash. Sharing repeated proofs in the archive changes neither
+measured serialization nor the reported complete proof size.
+
+`audit_residual_resources.py` uses only the standard library and imports no
+producer. Run the benchmark from a separate checkout of its frozen source,
+installing `requirements-numerical.txt`; it refuses to overwrite an existing
+ledger. `plot_residual_resources.py` uses the existing optional Matplotlib
+requirement. Continuous integration admits every saved worker and tests
+changed roots, source revisions, arithmetic receipts, native setup, clocks,
+byte counts and hashes.
+
 
 ## Permanent results and independent replay
 

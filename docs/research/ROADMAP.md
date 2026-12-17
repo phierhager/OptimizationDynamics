@@ -14,7 +14,7 @@ formal statements and immutable proof revisions follow the
 | M3 — Discover | Candidate precision separations, finite-randomness/adaptive lower bounds, parity limits, Gaussian norm-content/height theorems, and exact closed- and half-open root-interval thresholds | Classical ingredients and restricted domains are explicit. Projection ordering bypasses the coordinate-realized root bound; half-open endpoints bypass the Pell example; squared norms bypass the newer two-irrational-runner obstruction. External priority and the broad five-resource frontier remain open |
 | M4 — Construct | Certified precision allocators/codecs, implicit learners, compact PEP certificates, graph cuts, all-quota polygons, projection/Gram frames, twofold gap policies and true-cost onefold covers with checked radical cancellation | Onefold covers certify ties missed by runner-up gaps, but screening adds computation. Published geometric and filtered-comparison baselines, general expert paths and meaningful applications remain needed |
 | M5 — Verify | Earlier scalar, precision, cut, dominance, Gaussian and bit-budget guarantees plus signed finite-sum bounds, strict fractional endpoints, proportional-root identities and a half-open dyadic-gap characterization in Lean | Full planar polygon/graph/controller proofs, general geometric attainment, measure-level limits, spectral/PAVA and conditional histories are not fully formalized. Independent native and external kernel replays check the new component guarantees |
-| M6 — Validate | The new 396-job ledger checks 16,071 quotas, including 13,203 exact-selection certificates. On the 256-receiver H=4096 fixture, product-eight improves the best earlier adaptive exact control by 28.62 percent median time, 19.06 percent sampled memory and 4.55 percent proof bytes. Every previous ledger remains checked | The stronger one-pass output-reusing control is faster on the median: 0.683103 versus 0.692360 seconds, with overlapping ranges; product-eight uses 6.78 percent less sampled memory. Other inputs regress and output arguments remain 16,403 bits. Three shared-host repeats; published/application, energy and physical-communication gaps remain |
+| M6 — Validate | The 396-job optimizer ledger checks 16,071 quotas, including 13,203 exact selections. A separate 135-job numerical ledger checks 4,160 root outputs across 45 configurations; at H=16384 the supplied-seed method has 20.90 percent less median time than the strongest GMP seed-recovery control | Complete optimizer integration remains open: its strong one-pass matrix-reuse control often beats smaller decision words. Numerical proofs grow slightly; three numerical batches lose to expanded Python. Three shared-host repeats; no published-solver, application, energy or physical-network improvement |
 | M7 — Unify | Explicit scoped bounds connecting geometric resolution, capacity precision, graph size and accuracy; separate computation, bit, proof-size and native-memory ledgers | No resource-optimality theorem across all algorithms or all five resource dimensions; physical communication achievability is separate from spectral price |
 
 ## Current mathematical and computational findings
@@ -26,7 +26,12 @@ formal statements and immutable proof revisions follow the
   at least `4H+19` expanded-radicand bits, with literal output still requiring
   at least `2H+10` bits. Five implemented controls include GMP and the cost
   of recovering an unsupplied seed. The classical root method is credited;
-  complete-worker performance requires the prospective benchmark's admission.
+  all 135 numerical workers now admit. At `H=16384`, supplied-seed residual
+  output uses 32,789-bit operands and 20.90 percent less median complete
+  time than the strongest seed-recovery control, GMP. Its literal output
+  remains 32,778 bits and its proof is 0.15 percent larger than expanded
+  GMP's. The written linear bit-work bound matches literal output in order;
+  complete optimizer integration and application validation remain open.
 - **Exact products and interval limits:** the [versioned two-root filter](squared_selection.md)
   uses classical nonnegative squaring after cancellation. New Lean proofs
   characterize half-open separation at every positive integer scale and
@@ -128,7 +133,7 @@ range limits, failed finite-horizon formulas and losses in measured baselines.
 | --- | --- | --- |
 | 1 | Audit priority and primary sources | Locate matching statements in weighted-perimeter selection, graph-representable potentials, adaptive FPL, limited randomness and precision allocation. Retrieve Ulam/Scholze editions and distinguish them. Metadata and code searches do not settle novelty |
 | 2 | Strengthen discrete spectral selection | Audit and benchmark published cardinality geometry and reward/SFM alternatives. Seek a guarantee or measured improvement beyond current classical polygon/closure tools, and resolve priority of the certified composition. Preserve unsupported-cardinality and rounding counterexamples |
-| 3 | Couple decision precision, certified output and reusable arithmetic | Test output certificates from unshifted roots and squared remainders, with exact expanded-square checks and explicit bounds on every formed integer. Compare the new matrix-reuse control and optimized root implementations. Establish any matching dyadic-output lower bound in its stated representation model. Retain all eleven controls and reject full-pipeline gains unsupported by complete-worker data |
+| 3 | Couple decision precision, certified output and reusable arithmetic | Integrate the admitted residual-root component into a versioned complete optimizer while preserving historical proofs, unique-root caching and the full-accuracy matrix-reuse control. Charge seed acquisition and literal output, compare optimized kernels, and reject whole-solver gains unsupported by complete-worker data. The current bit-work and operand bounds are specific to supplied near-squares and literal outputs |
 | 4 | Improve optimization and learning theory | Richer scalar policies/laws, expert n-dependence, conditional histories, stochastic confidence and precision-aware algorithms. Existing certificate formats serve as fixed tools; further serialization changes alone do not close these mathematical gaps |
 | 5 | Test practical resource frontiers | Independent workloads, published sampler/numerical baselines, rate/support/confidence sweeps and application data. Include setup, precision, verification and memory; retain worse cases. Improve structured nonorthogonal precision certificates only with evidence |
 
@@ -165,6 +170,13 @@ General Gaussian ideal, height and signed-Gram facts live in independently impor
 frame planner and its independent checker share no Gaussian producer code.
 
 ## Evidence index
+
+The [residual-root study](residual_roots.md) records three permanent scalar
+guarantees, native and external kernel replay, the written matching
+literal-output work bound, 135 complete numerical workers and their limits.
+A newly read [secondary height/entropy note](BIBLIOGRAPHY.md) supplies a
+finite rank-oracle research lead; it does not close the primary Ulam or
+Scholze reading gap or become an assumption of any present theorem.
 
 The [exact-product study](squared_selection.md) records three permanent
 interfaces, the general integer-scale and dyadic-band thresholds, four v2

@@ -36,3 +36,5 @@ jobs:
         run: python research/spectral_precision/audit_weighted_resources.py
       - name: Verify projection order, signed Gram frames and large-coordinate controls
         run: python research/spectral_precision/audit_projection_resources.py
+      - name: Verify runner-up gaps, numerical outputs and direct physical controls
+        run: python research/spectral_precision/audit_selection_resources.py

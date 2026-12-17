@@ -1,6 +1,6 @@
 # Optimization frontier research roadmap
 
-Updated 16 December 2026. Candidate originality and mathematical validity are
+Updated 17 December 2026. Candidate originality and mathematical validity are
 tracked separately in [RESULTS](RESULTS.md). Permanent theorem identities,
 formal statements and immutable proof revisions follow the
 [result registry](../RESULT_REGISTRY.md).
@@ -11,14 +11,25 @@ formal statements and immutable proof revisions follow the
 | --- | --- | --- |
 | M1 — Understand | Pinned ATG/EG source bytes; selected interfaces and proofs reconstructed, including EG copying, mean width and placement seminorms | Ulam/Scholze primary texts unavailable/unread; external formal archives not replayed; broader continuous-dimension and filtration reconstruction incomplete |
 | M2 — Connect | Collinear ATG cumulative-entropy prox, robust precision budgets, and a finite deterministic oracle for planar shared-label prices | General tensor prices still need an evaluable oracle. No unrestricted tensor-to-optimization or absolute-shtuka reduction |
-| M3 — Discover | Candidate precision separations, finite-randomness/adaptive lower bounds, parity limits, count-frontier certificates, Gaussian norm-content and height theorems, and matching root counts for coordinate-realized integer frames | Projection ordering bypasses that restricted frame domain. External priority unresolved. Exact scalar minimax values and the broad five-resource frontier remain open. Classical ingredients are explicitly credited |
-| M4 — Construct | Certified precision allocators/codecs, implicit learners, compact PEP certificates, graph cuts, all-quota polygon optimization, independent projection order and cost normalization, signed-Gram controls and complete finite bit-budget frames | Published geometric baselines, general expert paths and meaningful application error/reward models remain needed. Classical reference-product normalization is an explicit competing construction |
-| M5 — Verify | Operational scalar guarantees; precision, flow/cut, dominating-label simulation, coordinate budgets, selective errors, Gaussian norm-content, primitive height, universal multiplier bit budgets and signed-Gram calculus in Lean | Full planar polygon/graph/controller proofs, general geometric attainment, measure-level limits, spectral/PAVA and conditional histories are not fully formalized |
-| M6 — Validate | A 162-job matched-frame ledger checks 4,122 quotas. At a 2,048-bit common complex factor, Gram takes 0.205052 versus 2.286670 seconds for projected distance and uses 27.18 percent fewer proof bytes than projected real gcd | Gaussian is similarly fast and uses fewer geometric bits. Smaller cases regress; ranges overlap and memory is similar. Three shared-host repeats, classical normalization, published and application baselines remain gaps; no measured energy or physical communication result |
+| M3 — Discover | Candidate precision separations, finite-randomness/adaptive lower bounds, parity limits, count-frontier certificates, Gaussian norm-content/height theorems and an exact directed runner-up isolation threshold | Classical ingredients and restricted certificate domains are explicit. Projection ordering bypasses the coordinate-realized root bound; symbolic comparisons bypass the interval threshold. External priority and the broad five-resource frontier remain open |
+| M4 — Construct | Certified precision allocators/codecs, implicit learners, compact PEP certificates, graph cuts, all-quota polygon optimization, projection and signed-Gram frames, and twofold gap policies for irrational edges with a strong direct physical control | Published geometric and filtered-comparison baselines, general expert paths and meaningful application models remain needed. Extra exact-selection information has a measurable runtime cost |
+| M5 — Verify | Scalar, precision, flow/cut, dominance, twofold-cover, coordinate-budget, selective-error, Gaussian norm-content, height, bit-budget, signed-Gram and exact integer-root guarantees in Lean | Full planar polygon/graph/controller proofs, general geometric attainment, measure-level limits, spectral/PAVA and conditional histories are not fully formalized |
+| M6 — Validate | The new 105-job irrational-edge ledger checks 2,265 quotas. At L=4096, word-budget versus uniform two gives 60 versus 4,129-bit DP cost bounds, 1.171175 versus 1.704765 seconds and 37.20 percent less sampled VmHWM with every selection exact. The earlier 162-job Gram ledger remains independently checked | Direct accuracy-only control is faster at 0.785473 seconds; eight-bit refinement loses on six of seven inputs. Compact proof sizes are nearly equal. High-precision input/output remains. Three shared-host repeats; published/application, energy and physical-communication gaps remain |
 | M7 — Unify | Explicit scoped bounds connecting geometric resolution, capacity precision, graph size and accuracy; separate computation, bit, proof-size and native-memory ledgers | No resource-optimality theorem across all algorithms or all five resource dimensions; physical communication achievability is separate from spectral price |
 
 ## Current mathematical and computational findings
 
+- **Selection versus output precision:** [twofold runner-up covers and
+  independent gap certificates](selection_precision.md) extend the tests
+  beyond the exact common-radical class. Fixed intrinsic positive gaps
+  permit decision words independent of common complex scale. The
+  word-budget policy avoids the repeated solves of eight-bit initialization
+  on three scaled irregular inputs and improves the measured internal
+  exact-selection frontier. Ties force an accuracy fallback; Pell near-ties
+  give an exact Lean-checked certificate threshold. A direct matrix-reuse
+  control remains faster for accuracy alone, and large numerical outputs
+  prevent a global precision claim. All five policies use the same compact
+  encoding and all 105 jobs are retained.
 - **Projection and signed-Gram controls:** [independent index ordering](projection_gram.md)
   obtains one root at the unchanged minimum stored-coordinate heights;
   larger sort keys and temporary checker coordinates remain charged.
@@ -93,7 +104,7 @@ range limits, failed finite-horizon formulas and losses in measured baselines.
 | --- | --- | --- |
 | 1 | Audit priority and primary sources | Locate matching statements in weighted-perimeter selection, graph-representable potentials, adaptive FPL, limited randomness and precision allocation. Retrieve Ulam/Scholze editions and distinguish them. Metadata and code searches do not settle novelty |
 | 2 | Strengthen discrete spectral selection | Audit and benchmark published cardinality geometry and reward/SFM alternatives. Seek a guarantee or measured improvement beyond current classical polygon/closure tools, and resolve priority of the certified composition. Preserve unsupported-cardinality and rounding counterexamples |
-| 3 | Broaden the spectral/arithmetic bridge | Extend normalized geometry beyond exact common-radical costs with an explicit accuracy contract; optimize actual label work and proof costs instead of the failed root-count proxy. Compare classical reference-ratio and published geometric implementations. Prove local-map/branch/denominator/modulus hypotheses before transporting an arithmetic exclusion |
+| 3 | Improve the irrational-edge frontier | Compare certified filtered one-best radical comparisons with the twofold policies, including common-term cancellation and exact ties. Use the norm-content theorem to test less expensive normalization with an independently verified Euclidean trace. Charge complete preprocessing and retain the direct physical baseline. Prove local-map/branch/denominator/modulus hypotheses before transporting an arithmetic exclusion |
 | 4 | Improve optimization and learning theory | Richer scalar policies/laws, expert n-dependence, conditional histories, stochastic confidence and precision-aware algorithms. Existing certificate formats serve as fixed tools; further serialization changes alone do not close these mathematical gaps |
 | 5 | Test practical resource frontiers | Independent workloads, published sampler/numerical baselines, rate/support/confidence sweeps and application data. Include setup, precision, verification and memory; retain worse cases. Improve structured nonorthogonal precision certificates only with evidence |
 
@@ -106,8 +117,11 @@ separate subject modules. Research executables live in `research/precision`,
 importable modules and previous public interfaces are preserved.
 
 `Complexity/Certificates/Dominance` supplies the reusable simulation argument;
+`Complexity/Certificates/TwoCover` supplies its classical distinct-witness
+runner-up calculus, and `Complexity/Precision/RunnerIsolation` supplies the
+exact integer-root threshold.
 `Geometry/MeanWidth/CoordinateBudget` supplies generic error composition.
-Neither module claims a complete formal proof of the planar enumeration
+These modules do not claim a complete formal proof of the planar enumeration
 program. Executable certificates and their independent validators provide
 additional evidence, distinct from the scope of the Lean theorems.
 `Complexity/Precision/SelectiveRounding` and
@@ -118,6 +132,11 @@ General Gaussian ideal, height and signed-Gram facts live in independently impor
 frame planner and its independent checker share no Gaussian producer code.
 
 ## Evidence index
+
+The [selection-precision study](selection_precision.md) records the exact
+threshold, twofold-cover scope, complete irrational-edge experiment, strong
+compact controls and independent kernel replay. Its measurements separate
+accuracy-only and exact-selection guarantees.
 
 The [projection and Gram study](projection_gram.md) records the matched
 bit-height experiment, full source/proof hashes, classical counterbaselines

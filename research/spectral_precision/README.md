@@ -40,3 +40,21 @@ comparison from committed sources. Earlier experiment source files remain
 frozen for their independent hash checks. Plot reproduction uses the optional
 `requirements-plot.txt` and `plot_projection_resources.py`; certificate
 verification requires only the Python standard library.
+
+The [selection-precision study](../../docs/research/selection_precision.md)
+extends the comparison to irrational normalized edge lengths. Distinct-path
+twofold certificates transfer runner-up lower bounds; gap tests can keep
+the DP cost words small while selected numerical outputs still need large
+integers. Five policies include a compact direct physical-edge control that
+reuses its matrix. The 105-job ledger retains all 2,265 quota certificates,
+ties, near ties and runtime regressions.
+
+```sh
+python research/spectral_precision/audit_selection_resources.py
+```
+
+`benchmark_selection.py` regenerates the seven-case, five-policy, three-run
+comparison only after its 31-source closure and six supporting Lean modules
+are committed. Their hashes and commit bind the saved measurement. The
+independent admission checks the complete source closure, every path cover,
+exact-selection status, interval, byte count and recorded resource counter.

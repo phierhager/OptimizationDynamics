@@ -1,6 +1,6 @@
 # Research results registry
 
-16 December 2026. **Proved** describes mathematical validity; **candidate**
+17 December 2026. **Proved** describes mathematical validity; **candidate**
 describes novelty status. The distinction is intentional.
 
 | ID | Classification | Statement and evidence | Limits |
@@ -127,6 +127,10 @@ See [the selective error theorem and constructions](arithmetic_precision.md).
 | D-20 | Established planar Gram calculus, two Lean proofs and a written invariance argument | Squared-distance content c divides every z_i conjugate(z_j), and c(aP)=N(a)c(P). Reference products divided by c and their ordinary coordinate gcd give an integer frame and metric factor invariant under nonzero common Gaussian multiplication | [Proofs and scope](projection_gram.md). Permanent IDs ODR-499c0878fe335960831096236b63f6fb and ODR-91834193de6b590882592ae6b1f4f119; originality not claimed. The frame also equals an ordinary product-gcd normalization, so scale removal is not uniquely Gaussian. Full-content Gram divisibility fails in dimension three |
 | D-21 | Classical projection control and exact scoped counterexamples | Ordering indices by an integer support direction gives one path root with unchanged 10- and 15-bit stored Gaussian coordinates on the two reanchored inputs. Temporary checker coordinates use 17 and 23 bits; retained labels are 560 and 4,960 | The old coordinate-realized lower bounds remain valid. Separate projection keys are an additional representation and work resource. This is a control on the interpretation of those bounds, not a new unrestricted oracle-complexity improvement or a new separating-hyperplane theorem |
 | D-22 | Measured bit-height tradeoff; all 162 jobs and 4,122 quotas admitted | With a common 2,048-bit coprime complex factor, projected Gram takes 0.205052 versus 2.286670 seconds for projected distance, an observed 11.15-fold ratio with identical normalized path work. Proofs use 211,066 versus 289,828 bytes for projected real gcd, 27.18 percent fewer. Projected Gaussian is also fast at 0.216260 seconds but uses 253,950 proof bytes | [Complete cohort and raw runs](projection_gram.md). Gaussian uses fewer geometric bits; Gram has smaller proofs. Small cases regress, time ranges overlap and memory is similar. All methods retain 2,067-bit inputs and 2,089-bit output numerators. Three shared-host observations, no confidence intervals, energy, physical-network, published-solver or application claim; classical reference normalization prevents a uniquely Gaussian interpretation |
+| D-23 | Classical multiplicity-cover calculus, three Lean proofs | Twofold covers compose, survive injective common extension, and transfer a runner-up lower bound because one of two distinct dominators differs from the incumbent | [Statement and proof scope](selection_precision.md); main identity ODR-a1a7afec96575ceeaf59f27ecb91c482. Classical k-best/simulation reasoning, originality not claimed. Full convex-path enumeration remains executable-certificate evidence |
+| D-24 | Exact certificate-isolation threshold, universal Lean proof | For natural x>=2 and t>=1, floor(t sqrt(x²-1))+1<tx iff t>=2x. Pell singleton sites realize the exact dyadic threshold ceil(log2(2x)) with only two receivers | ODR-a9fc2606ba6654a4a6bc63142b33c0de. Classical integer-root inequalities and Pell arithmetic; specialized priority unassessed with low novelty confidence. This lower-bounds this directed interval certificate, not every exact comparison or optimizer |
+| D-25 | Written gap/accuracy composition and independently checked algorithms | Fixed intrinsic unique-perimeter gap gamma admits the sufficient decision precision 2m*2^-p<gamma, independent of common complex scale. Twofold gap policies evaluate selected high-precision edges only after coarse selection; an absolute-accuracy fallback handles ties | [Algorithm, budgets and controls](selection_precision.md). Fixed-p invariance does not remove an accuracy cap or growing input/output bits. Established adaptive arithmetic and k-best ingredients; application priority unresolved. No full Python or unrestricted resource-optimality theorem |
+| D-26 | Measured computation/precision frontier; all 105 jobs and 2,265 quotas admitted | At common-factor parameter L=4096, word-budget and uniform two certify all 32 selections with identical 9,020 labels: DP cost bound 60 versus 4,129 bits, median 1.171175 versus 1.704765 seconds and VmHWM 25,333,760 versus 40,337,408 bytes | [All five controls and raw runs](selection_precision.md). Direct accuracy-only control is faster at 0.785473 seconds; eight-bit refinement is slower on six of seven inputs. Compact proofs differ by only 13 bytes. Output roots still reach 8,246-bit arguments and 4,120-bit numerators. Three shared-host repetitions; no global precision, published-solver, application, energy or communication improvement |
 
 ## Conjectures and resolutions
 
@@ -137,6 +141,28 @@ See [the selective error theorem and constructions](arithmetic_precision.md).
 
 ## Rejected or unsupported approaches
 
+- **F-55:** removing high-bit scalar costs from a path certificate prevents
+  a decision-bit reduction from automatically becoming a proof-size gain.
+  At L=4096, uniform two and word-budget proofs are 664,070 and 664,057
+  bytes despite 4,129- versus 60-bit DP cost bounds. Both use the same
+  compact encoding and retain high-precision numerical output.
+- **F-54:** fewer decision bits do not guarantee less complete work.
+  Eight-bit initialization performs two solves on the scaled irregular
+  inputs and takes 1.837302 seconds at L=4096, versus uniform two's
+  1.704765. The direct accuracy-only control takes 0.785473 seconds.
+  Exact-selection information and total-accuracy runtime are different
+  comparison contracts.
+- **F-53:** a two-best gap test does not handle all equal-cost classes.
+  Irrational tied optima on the square force the accuracy fallback even
+  after common scaling. An unscaled 32-site accuracy cap also stops with
+  only 31 exact-selection certificates out of 32. Positive-gap hypotheses
+  and actual stopping schedules remain necessary.
+- **F-52:** common scale does not remove every precision bottleneck.
+  The Pell family needs p>=ceil(log2(2x)) for its directed singleton gap
+  certificate, although symbolic squared-distance comparison can decide
+  the same order immediately. Largest scaled outputs still require
+  4,120-bit numerators. Neither a certificate-specific obstruction nor
+  small DP words establish unrestricted optimization or peak-bit bounds.
 - **F-51:** integral full-content Gram coordinates do not extend from the
   plane to arbitrary dimension. For v=(1,1,0) and w=(1,0,1), the anchored
   squared-distance content is two but their inner product is one. The

@@ -93,8 +93,19 @@ cache keys and independent inequality admission. The coordinate-only control
 isolates the benefit of the additional arithmetic information. Differences
 from v2 can also reflect the new certificate protocol and verification.
 
+Two established Gaussian controls are additionally retained on each ordinary
+circle input: primitive and orientation-aware frames. They already share one
+scalar root across all prices. Their independent checker admits exact quota
+selection and overlapping price intervals. Their existing 512-bit output
+precision cap excludes the two fine-tolerance inputs; this is an engineering
+limit, not a lower bound on the shared-scalar method. Lifting that cap and
+comparing shared scalar evaluation at fine accuracy remains necessary before
+claiming a new frontier for common-radical optimization. All earlier measured
+Gaussian sources and their caps remain unchanged.
+
 Each configuration runs in three fresh processes in a fixed rotated order:
-384 complete workers. Wall time includes interpreter startup and imports,
+Together with the twelve additional Gaussian workers, this gives 396 complete
+workers. Wall time includes interpreter startup and imports,
 generation, normalization, canonical seed acquisition, lazy native setup and
 conversions, every solve and screen, numerical output, independent checking,
 full proof serialization/hash and stdout transport. Parent readmission and

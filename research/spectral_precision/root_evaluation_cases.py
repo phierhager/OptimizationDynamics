@@ -10,7 +10,13 @@ from squared_cases import make_case as earlier_case
 BACKENDS = ("expanded-gmp", "geometric-gmp", "arithmetic-gmp")
 DECISIONS = ("squared-eight", "squared-uniform")
 POLICIES = (*DECISIONS, *(f"{b}:{d}" for b in BACKENDS for d in DECISIONS))
+SHARED_POLICIES = ("gaussian-primitive", "gaussian-oriented")
 CASE_COUNT = 16
+
+
+def policies_for(index: int) -> tuple:
+    """Retain both earlier shared-scalar routes where their precision cap permits."""
+    return (*POLICIES, *SHARED_POLICIES) if index in (12, 13) else POLICIES
 
 
 def make_case(index: int) -> tuple[dict, Q]:

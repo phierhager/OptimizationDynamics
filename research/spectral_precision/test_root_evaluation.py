@@ -9,10 +9,12 @@ import random
 import unittest
 from fractions import Fraction
 
+from gaussian_oracle import solve as shared_scalar
 from robust_precision import solve
 from root_evaluation import METHODS, RootBook
 from root_evaluation_cases import make_case as factor_case
 from squared_cases import make_case
+from verify_gaussian import verify_any as verify_shared
 from verify_robust_precision import verify_any
 from verify_root_evaluation import CheckRootBook
 
@@ -46,6 +48,25 @@ class RootEvaluationTests(unittest.TestCase):
                     self.assertEqual(checker.value(q, p, c), book.value(q, p, c))
                 self.assertEqual(checker.resources(), book.resources())
                 self.assertEqual(checker.finish()["verification_root_kernel_calls"], 0)
+
+    def test_existing_shared_scalar_controls_and_their_cap(self) -> None:
+        """Earlier exact routes agree on every quota and retain their actual cap."""
+        for index in (12, 13):
+            instance, epsilon = factor_case(index)
+            control = solve(instance, epsilon, "squared-uniform")
+            for frame in ("primitive", "oriented"):
+                case = shared_scalar(instance, epsilon, frame)
+                self.assertTrue(verify_shared(case)["exact_selection"])
+                self.assertTrue(
+                    all(
+                        max(Fraction(x["lower"]), Fraction(y["lower"]))
+                        <= min(Fraction(x["upper"]), Fraction(y["upper"]))
+                        for x, y in zip(case["profiles"], control["profiles"], strict=True)
+                    )
+                )
+        instance, epsilon = factor_case(14)
+        with self.assertRaisesRegex(ValueError, "512-bit cap"):
+            shared_scalar(instance, epsilon, "primitive")
 
     def test_known_square_transfer_and_its_exact_boundary(self) -> None:
         """The shared scale helps a non-axis vector only within its proven budget."""

@@ -16,8 +16,10 @@ from pathlib import Path
 from benchmark_gaussian import encoded
 from benchmark_squared import FORMAL_FILES as EARLIER_FORMAL
 from benchmark_squared import source_hashes as earlier_sources
+from gaussian_oracle import solve as shared_scalar
 from robust_precision import solve
-from root_evaluation_cases import CASE_COUNT, POLICIES, make_case
+from root_evaluation_cases import CASE_COUNT, POLICIES, SHARED_POLICIES, make_case, policies_for
+from verify_gaussian import verify_any as verify_shared
 from verify_robust_precision import verify_any
 
 HERE = Path(__file__).resolve().parent
@@ -56,13 +58,15 @@ def worker(index: int, method: str) -> dict:
     start = time.perf_counter()
     instance, epsilon = make_case(index)
     staged = time.perf_counter()
-    if ":" in method:
+    if method in SHARED_POLICIES:
+        certificate = shared_scalar(instance, epsilon, method.removeprefix("gaussian-"))
+    elif ":" in method:
         backend, decision = method.split(":", 1)
         certificate = solve(instance, epsilon, decision, root_method=backend)
     else:
         certificate = solve(instance, epsilon, method)
     constructed = time.perf_counter()
-    audit = verify_any(certificate)
+    audit = verify_shared(certificate) if method in SHARED_POLICIES else verify_any(certificate)
     checked = time.perf_counter()
     proof = encoded({"case": certificate, "audit": audit})
     digest = hashlib.sha256(proof).hexdigest()
@@ -105,11 +109,12 @@ def run() -> dict:
     measurements = []
     for index in range(CASE_COUNT):
         instance, epsilon = make_case(index)
-        runs = {method: [] for method in POLICIES}
+        policies = policies_for(index)
+        runs = {method: [] for method in policies}
         payloads, fingerprints, orders = {}, {}, []
         for repetition in range(3):
-            offset = (index + 2 * repetition) % len(POLICIES)
-            order = POLICIES[offset:] + POLICIES[:offset]
+            offset = (index + 2 * repetition) % len(policies)
+            order = policies[offset:] + policies[:offset]
             orders.append(list(order))
             for method in order:
                 start = time.perf_counter()
@@ -134,7 +139,12 @@ def run() -> dict:
                     if serialized != fingerprints[method]:
                         raise ArithmeticError("repetitions changed the mathematical proof")
                 else:
-                    if verify_any(payload["case"]) != payload["audit"]:
+                    admitted = (
+                        verify_shared(payload["case"])
+                        if method in SHARED_POLICIES
+                        else verify_any(payload["case"])
+                    )
+                    if admitted != payload["audit"]:
                         raise ArithmeticError("parent root-evaluation admission differs")
                     payloads[method], fingerprints[method] = payload, serialized
                 runs[method].append(
@@ -182,7 +192,8 @@ def run() -> dict:
         "scope": (
             "same normalized path optimizer and cached unique roots; two uninstrumented "
             "legacy controls and six versioned GMP/provider configurations; twelve earlier "
-            "inputs plus two shared-square-factor placements at two tolerances; no exclusions"
+            "inputs plus two shared-square-factor placements at two tolerances; both earlier "
+            "Gaussian shared-scalar routes retained on the two cap-compatible controls"
         ),
         "setup_scope": (
             "installation/Lean setup excluded; interpreter/imports, generation, normalization, "
@@ -201,6 +212,7 @@ def run() -> dict:
             "gmp": gmpy2.mp_version(),
         },
         "policy_order": list(POLICIES),
+        "shared_scalar_policy_order": list(SHARED_POLICIES),
         "measurements": measurements,
     }
 

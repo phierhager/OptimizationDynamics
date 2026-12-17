@@ -35,6 +35,11 @@ literal-serialization constraint. The fixed cohort stays within both limits.
 and the existing root provider. `verify_shared_precision.py` imports no
 producer and calls no root kernel. It independently verifies the algebraic
 certificate, root records, branch/precision choice and literal intervals.
+Dyadic precision is admitted with two exact integer inequalities: the
+supplied exponent must meet the error budget and its predecessor must fail.
+This replaces a linear number of rational comparisons in the exponent.
+It is a bound on comparison count, not constant bit work; operands still
+grow with requested accuracy. Additional checker operands are reported.
 The surrounding established geometry verifier still has its own arithmetic
 and root costs; this is not a rootless complete-program claim.
 

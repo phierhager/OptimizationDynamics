@@ -47,6 +47,7 @@ def verify(case: dict) -> dict:
         words = max(words, *(abs(v).bit_length() for v in values))
 
     book, tested, accepted = None, 0, False
+    extra_words = 0
     left = right = Q(0)
     width_top, width_bottom = 0, 1
     scalar = {"kind": "zero"}
@@ -80,13 +81,20 @@ def verify(case: dict) -> dict:
             observe(twice_c, numerator_left, numerator_right, width_bottom)
             scalar = {"kind": "rational"}
         else:
-            # Derive the minimal guaranteed dyadic budget by a loop, then
-            # reproduce the producer's named logarithmic-estimate operands.
-            p = 0
-            while Q(maximum, scale * (1 << p)) > epsilon:
-                p += 1
-                require(p <= 16384, "shared scalar precision cap exceeded")
+            # Verify minimality of the supplied exponent directly, without
+            # repeating one rational comparison for every requested bit.
+            p = case["scalar"].get("fractional_bits")
+            require(type(p) is int and 0 <= p <= 16384, "invalid scalar precision")
             ratio = Q(maximum, scale) / epsilon
+            budget = ratio.denominator << p
+            require(ratio.numerator <= budget, "insufficient shared scalar precision")
+            require(
+                p == 0 or (ratio.denominator << (p - 1)) < ratio.numerator,
+                "shared scalar precision is not minimal",
+            )
+            extra_words = budget.bit_length()
+            # The remaining estimate is resource reconstruction, rather
+            # than the mathematical admission of the exponent.
             estimate = max(0, ratio.numerator.bit_length() - ratio.denominator.bit_length())
             observe(ratio.numerator, ratio.denominator, ratio.denominator << estimate)
             value, nonexact = book.value(1, p, c)
@@ -127,6 +135,7 @@ def verify(case: dict) -> dict:
         **resources,
         "algebraic": algebraic,
         "root_verification": None if book is None else book.finish(),
+        "scalar_verification_operand_bits": max(words, extra_words),
         "quotas_certified": len(coefficients),
         "exact_selection_quotas": len(coefficients),
     }

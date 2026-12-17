@@ -122,6 +122,21 @@ class SharedPrecisionTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 solve({"anchor": [0, 0], "points": [[3, 0]]}, epsilon, method, frame)
 
+    def test_precision_witness_is_checked_for_sufficiency_and_minimality(self) -> None:
+        """Direct inequalities reject both underprecision and an unnecessarily large grid."""
+        instance = {"anchor": [0, 0], "points": [[1, 1], [2, 2]]}
+        case = solve(instance, Q(1, 1 << 1024), "expanded-python")
+        p = case["scalar"]["fractional_bits"]
+        for changed, message in (
+            (p - 1, "insufficient"),
+            (p + 1, "not minimal"),
+            (True, "invalid"),
+        ):
+            bad = copy.deepcopy(case)
+            bad["scalar"]["fractional_bits"] = changed
+            with self.subTest(precision=changed), self.assertRaisesRegex(ValueError, message):
+                verify(bad)
+
 
 if __name__ == "__main__":
     unittest.main()

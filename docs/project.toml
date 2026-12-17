@@ -125,9 +125,9 @@ declarations = ["hellySelection_monotone"]
 
 [people_page]
 introduction = """
-Philip Hierhager maintains Optimization Dynamics. Contributions to formal mathematics, software,
-documentation and scholarly review are welcome. Result-specific authorship and roles are recorded
-in the theorem catalogue and citation metadata.
+Philip Hierhager maintains Optimization Dynamics. Jan-Sebastian Höhener and Martin Bichler are
+research collaborators on learning dynamics, games, markets, and related applications.
+Result-specific authorship and roles are recorded in the theorem catalogue and citation metadata.
 """
 contributors_intro = "Use the contribution guidelines to submit improvements and record appropriate scholarly attribution."
 
@@ -140,3 +140,13 @@ contributors_intro = "Use the contribution guidelines to submit improvements and
 name = "Philip Hierhager"
 role = "maintainer"
 contribution = "Library architecture, Lean development, optimization, variational inequalities, stochastic methods, and learning dynamics."
+
+[[people]]
+name = "Jan-Sebastian Höhener"
+role = "research-collaborator"
+contribution = "Learning dynamics, game theory, optimization, and economic applications."
+
+[[people]]
+name = "Martin Bichler"
+role = "research-collaborator"
+contribution = "Games, markets, auctions, pricing, and related economic applications."

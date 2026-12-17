@@ -2,6 +2,8 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.existsUnique_wiener_predictable_step" = "Unique original Wiener predictable steps with unbounded square-integrable past coefficients and simultaneous continuous increment formulas"
+"OptimizationDynamics.wienerEulerState_linear_second_moment" = "Exact original-Wiener second moments and mean-square amplification of raw linear Euler states"
 "LipschitzWith.exists_integral_velocity_hilbert" = "Constructed integral velocities of arbitrary Hilbert-valued Lipschitz curves by weak L² compactness"
 "LipschitzWith.hilbert_rademacher" = "Native almost-everywhere differentiation of Hilbert-valued Lipschitz curves without finite dimension or target separability"
 "OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.mildEvolution_hilbert_strong_equation" = "Almost-everywhere strong maximal-monotone evolution from graph-domain points on arbitrary real Hilbert spaces"

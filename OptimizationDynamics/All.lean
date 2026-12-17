@@ -646,11 +646,13 @@ public import OptimizationDynamics.Probability.ProphetInequality
 public import OptimizationDynamics.Probability.RobbinsSiegmund
 public import OptimizationDynamics.Probability.StateActionProcess
 public import OptimizationDynamics.Probability.StrongMarkov
+public import OptimizationDynamics.Probability.WienerEuler
 public import OptimizationDynamics.Probability.WienerExpectations
 public import OptimizationDynamics.Probability.WienerForwardEquation
 public import OptimizationDynamics.Probability.WienerInfiniteIntegral
 public import OptimizationDynamics.Probability.WienerItoProcess
 public import OptimizationDynamics.Probability.WienerLyapunov
+public import OptimizationDynamics.Probability.WienerPredictableSteps
 public import OptimizationDynamics.Probability.WienerStopping
 public import OptimizationDynamics.Prox.AffineSandwich
 public import OptimizationDynamics.Prox.Basic

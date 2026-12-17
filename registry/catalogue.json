@@ -228095,6 +228095,156 @@
           }
         }
       ]
+    },
+    {
+      "id": "ODR-df90308fb32351c0825a68e84c5a6355",
+      "introduced": {
+        "commit": "6d2693de75065b38f92a06577879400077463a2c",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Probability/BrownianMotion.lean",
+        "declaration_token": "existsUnique_wiener_measure",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.existsUnique_wiener_measure",
+      "bindings": [
+        "OptimizationDynamics.existsUnique_wiener_measure"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Constructed unique continuous-path Wiener probability with native Brownian laws and natural-filtration martingale structure",
+          "statement": "**Constructed unique real Brownian probability on continuous-path space.**\nThe actual Wiener probability gives native Brownian finite-dimensional laws\nand the native natural-filtration martingale property, without a supplied\nprocess, probability law or continuity certificate. This differs from\n[brownian2026] by reusing the pinned native finite-dimensional Gaussian family\nand proving the probability and filtration interfaces for the original Wiener\npath measure after porting only the missing extension and continuity proofs. ",
+          "assumptions": [
+            "No additional quantified parameters or hypotheses; see the complete formal statement."
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "The source construction at BrownianMotion revision 8fd8dc52830cdd07cf9cc8eadd533e284425fa6f supplies continuous Brownian paths and the original Wiener pushforward measure. The present theorem reuses that construction and the pinned native Gaussian projective family, and derives uniqueness on the native continuous-path Borel space and the coordinate martingale in its natural filtration.",
+            "literature": [
+              {
+                "key": "brownian2026",
+                "locator": "Constructed Brownian motion and Wiener measure",
+                "relationship": "known-statement",
+                "comparison": "The selected source files construct continuous real Brownian motion and its Wiener measure. The present interface reuses those proofs with the pinned native projective Gaussian family and adds the native path-space uniqueness and natural-filtration martingale conclusions. No original mathematical construction or theorem is claimed."
+              }
+            ],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.existsUnique_wiener_measure; source attribution and exact elaborated type",
+                "date": "2026-12-16",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/ea7370871858be0fb798306414c8aeaf65988a68/OptimizationDynamics/Probability/BrownianMotion.lean#L108"
+              }
+            ],
+            "limitations": "The comparison is to the exact attributed source code and the pinned native probability APIs. No exhaustive literature search, priority determination or independent human novelty review was performed. The result does not establish an Ito integral, Ito formula or SDE solver.",
+            "confidence": "not_claimed",
+            "assessment_method": "Automated inspection of committed Lean statements, proof dependencies, attributed source revisions and checked regression examples; no external literature search or human novelty review",
+            "potential_contribution": "An integration of existing Brownian construction proofs with native path-space uniqueness and filtration APIs; no new probabilistic theorem is claimed."
+          },
+          "version": 1,
+          "formal_statement": "@ExistsUnique.{1}\n  (@MeasureTheory.ProbabilityMeasure.{0}\n    (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n    (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))))\n  fun P =>\n  And\n    (@ProbabilityTheory.IsBrownianReal.{0}\n      (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n      (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n      (fun t ω =>\n        @DFunLike.coe.{1, 1, 1}\n          (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n          NNReal (fun x => Real)\n          (@ContinuousMap.instFunLike.{0, 0} NNReal Real NNReal.instTopologicalSpace\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n          ω t)\n      (@MeasureTheory.ProbabilityMeasure.toMeasure.{0}\n        (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n          (@UniformSpace.toTopologicalSpace.{0} Real\n            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n        (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n          (@UniformSpace.toTopologicalSpace.{0} Real\n            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n        P))\n    (@MeasureTheory.Martingale.{0, 0, 0}\n      (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n      Real NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder)\n      (@inferInstance.{1}\n        (MeasurableSpace.{0}\n          (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))))\n        (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n          (@UniformSpace.toTopologicalSpace.{0} Real\n            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))))\n      Real.normedAddCommGroup\n      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike\n        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)\n        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))\n      (fun t ω =>\n        @DFunLike.coe.{1, 1, 1}\n          (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n          NNReal (fun x => Real)\n          (@ContinuousMap.instFunLike.{0, 0} NNReal Real NNReal.instTopologicalSpace\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n          ω t)\n      OptimizationDynamics.wienerFiltration\n      (@MeasureTheory.ProbabilityMeasure.toMeasure.{0}\n        (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n          (@UniformSpace.toTopologicalSpace.{0} Real\n            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n        (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n          (@UniformSpace.toTopologicalSpace.{0} Real\n            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n        P))",
+          "statement_fingerprint": "4ffa5113a23907d6ac6658561a63ed0ac480949bba86cd7b1dc0da63de2b1307",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "ea7370871858be0fb798306414c8aeaf65988a68",
+            "path": "OptimizationDynamics/Probability/BrownianMotion.lean",
+            "line": 108,
+            "end_line": 125,
+            "source_sha256": "e41980a3a55a7887cf7766d55507963f961d43d3fd3416fc7dd558e804e957f4",
+            "declaration": "OptimizationDynamics.existsUnique_wiener_measure",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "cite",
+            "key": "brownian2026",
+            "locator": "Constructed Brownian motion and Wiener measure",
+            "relation": "adapted",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "efbf4a1b4ce917da3457753398658b91ac15e1ff86003301da428cf93cb0059c",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.wienerFiltration",
+              "fingerprint": "822c7c9c5a23677ac22b8890d4d5a97dc1e65dc2ddf2064d2694d256aabe517d"
+            },
+            {
+              "decl": "OptimizationDynamics.wienerFiltration._proof_1",
+              "fingerprint": "08be2358e3000ed17997a94bd5405683633aed7d385f7e64c1c6a4bf5fc2773e"
+            },
+            {
+              "decl": "OptimizationDynamics.wienerFiltration._proof_2",
+              "fingerprint": "b2ae4ed597ba30988de86077ff4177aee8b9d7984d68b22c93b299d1955e1cd6"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
     }
   ],
   "repository": "https://github.com/phierhager/OptimizationDynamics"

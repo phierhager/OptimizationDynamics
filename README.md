@@ -10,7 +10,8 @@ and learning algorithms. The library connects problem structure, algorithmic geo
 assumptions to convergence rates, stability, and examples of failure.
 
 [Quick start](#quick-start) · [Theorem chains](docs/FORMALIZATION.md) ·
-[Results matrix](docs/RESULTS_MATRIX.md) · [Literature sources](docs/CITATIONS.md)
+[Results matrix](docs/RESULTS_MATRIX.md) · [Knowledge graph](docs/KNOWLEDGE_GRAPH.md) ·
+[Literature sources](docs/CITATIONS.md)
 
 ## Mathematics at a glance
 

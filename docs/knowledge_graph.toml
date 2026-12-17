@@ -1,0 +1,55 @@
+# Configuration of the interactive knowledge graph (scripts/knowledge_graph.py).
+#
+# The graph itself is never maintained by hand: nodes and verified edges are read from the compiled
+# Lean environment by `lake exe knowledgegraph`. This file only selects the scope of the export and
+# the display names of the top-level clusters.
+
+[extraction]
+# Modules imported by the exporter.
+roots = ["Mathlib", "OptimizationDynamics.All"]
+# Module prefixes whose declarations become nodes.
+include = ["OptimizationDynamics", "FixedPointTheorems", "Mathlib"]
+# Tooling, tactic implementation, and deprecated compatibility modules are not mathematics.
+exclude = [
+  "OptimizationDynamics.Meta",
+  "Mathlib.Tactic",
+  "Mathlib.Lean",
+  "Mathlib.Util",
+  "Mathlib.Testing",
+  "Mathlib.Deprecated",
+  "Mathlib.Std",
+  "Mathlib.Init",
+]
+# Packages with full statements, hypotheses, axioms, provenance and embedded Lean source.
+detail = ["OptimizationDynamics", "FixedPointTheorems"]
+# Packages that additionally receive pretty-printed signatures in the graph.
+signatures = ["Mathlib"]
+
+[display]
+# The package presented as "this library" (emphasized and coloured distinctly).
+project = "OptimizationDynamics"
+# Area multiplier for the library's modules, so that it stays legible next to mathlib.
+project_emphasis = 4.0
+
+# Display names for clusters whose automatic CamelCase split is not ideal.
+[display.labels]
+"Mathlib" = "mathlib"
+"Mathlib.AlgebraicGeometry" = "Algebraic geometry"
+"Mathlib.AlgebraicTopology" = "Algebraic topology"
+"Mathlib.CategoryTheory" = "Category theory"
+"Mathlib.FieldTheory" = "Field theory"
+"Mathlib.GroupTheory" = "Group theory"
+"Mathlib.InformationTheory" = "Information theory"
+"Mathlib.LinearAlgebra" = "Linear algebra"
+"Mathlib.MeasureTheory" = "Measure theory"
+"Mathlib.ModelTheory" = "Model theory"
+"Mathlib.NumberTheory" = "Number theory"
+"Mathlib.RepresentationTheory" = "Representation theory"
+"Mathlib.RingTheory" = "Ring theory"
+"Mathlib.SetTheory" = "Set theory"
+"Mathlib.InformationTheory.Hamming" = "Hamming distance"
+"OptimizationDynamics" = "Optimization Dynamics"
+"OptimizationDynamics.VI" = "Variational inequalities"
+"OptimizationDynamics.ODE" = "ODEs"
+"OptimizationDynamics.PDE" = "PDEs"
+"FixedPointTheorems" = "Fixed-point theorems"

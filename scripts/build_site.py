@@ -30,6 +30,7 @@ from check_citations import (
     load_export,
 )
 from check_imports import CORE, scan_imports
+from knowledge_graph import site_section as knowledge_graph_section
 from lean_headers import LEAN_HEADER
 from public_snapshot import RECEIPT, digest, verified_current, verify_receipt
 from result_publication import render_catalogue
@@ -53,6 +54,7 @@ TOPIC_GROUPS = {
     "applications": "Applications",
     "supporting-mathematics": "Supporting mathematics",
 }
+GRAPH_NAV = ("graph.html", "Knowledge graph")
 DECL_TAG = re.compile(r'<div class="decl(?: sorried)?" id="([^"]+)">')
 HTML_LINK = re.compile(r'href="([^"]+)"')
 HTML_ID = re.compile(r'\sid="([^"]+)"')
@@ -75,20 +77,30 @@ def list_of(items: list[str]) -> str:
     return "<ul>" + "".join(f"<li>{item}</li>" for item in items) + "</ul>"
 
 
-def page(project: str, description: str, path: str, title: str, body: str) -> str:
+def page(
+    project: str,
+    description: str,
+    path: str,
+    title: str,
+    body: str,
+    *,
+    nav: tuple[tuple[str, str], ...] = NAV,
+    stylesheets: tuple[str, ...] = (),
+) -> str:
     """Render the common academic site layout."""
     navigation = "".join(
         f'<a href="{target}"'
         + (' aria-current="page"' if path == target else "")
         + f">{escape(label)}</a>"
-        for target, label in NAV
+        for target, label in nav
     )
+    extra = "".join(f'<link rel="stylesheet" href="{escape(href_)}">' for href_ in stylesheets)
     return (
         '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         f'<meta name="description" content="{escape(description, quote=True)}">'
         f"<title>{escape(title)} · {escape(project)}</title>"
-        '<link rel="stylesheet" href="style.css"></head><body>'
+        f'<link rel="stylesheet" href="style.css">{extra}</head><body>'
         '<a class="skip" href="#content">Skip to content</a>'
         f'<header><div class="shell"><a class="wordmark" href="index.html">{escape(project)}</a>'
         f'<nav aria-label="Project">{navigation}</nav></div></header>'
@@ -497,8 +509,19 @@ def render_people(
         </section>"""
 
 
-def build(root: Path, output: Path, *, preview: bool, current: bool = False) -> None:
-    """Assemble local HTML and verified API links from a single candidate."""
+def build(
+    root: Path,
+    output: Path,
+    *,
+    preview: bool,
+    current: bool = False,
+    knowledge_graph: Path | None = None,
+) -> None:
+    """Assemble local HTML and verified API links from a single candidate.
+
+    `knowledge_graph` is an export of `lake exe knowledgegraph`; when given, the site gains the
+    interactive knowledge graph page (`scripts/knowledge_graph.py`).
+    """
     config = tomllib.loads((root / "docs/project.toml").read_text(encoding="utf-8"))
     project = config["project"]
     version, repository = project["version"], project["repository"]
@@ -599,6 +622,10 @@ def build(root: Path, output: Path, *, preview: bool, current: bool = False) -> 
             <pre><code>require OptimizationDynamics from git
   "{escape(github)}.git" @ "{escape(source_revision)}"</code></pre>"""
     theory_link = href("theory.html", "Follow theorem chains")
+    nav = NAV if knowledge_graph is None else (*NAV[:4], GRAPH_NAV, *NAV[4:])
+    graph_action = (
+        "" if knowledge_graph is None else href("graph.html", "Explore the knowledge graph")
+    )
     values = {
         "index.html": (
             "Overview",
@@ -606,7 +633,8 @@ def build(root: Path, output: Path, *, preview: bool, current: bool = False) -> 
             <section class="hero"><div><h1>{escape(project["title"])}</h1>
             <p class="intro">{escape(project["description"])}</p>
             <div class="actions">{href("mathematics.html", "Explore the mathematics")}
-            {href("results.html", "Browse results")}</div></div>
+            {href("results.html", "Browse results")}
+            {graph_action}</div></div>
             <aside><h2>From operators to convergence</h2>
             <p>Variational inequalities describe the problem. Proximal geometry shapes the
             algorithm. Convergence theorems explain what its iterates guarantee.</p>
@@ -738,9 +766,26 @@ def build(root: Path, output: Path, *, preview: bool, current: bool = False) -> 
         )
         for name in ("style.css", "results.js"):
             shutil.copyfile(root / "site" / name, staged / name)
+        stylesheets: dict[str, tuple[str, ...]] = {}
+        if knowledge_graph is not None:
+            values[GRAPH_NAV[0]] = (
+                GRAPH_NAV[1],
+                knowledge_graph_section(
+                    root, knowledge_graph, staged, revision or stamp.get("source_commit")
+                ),
+            )
+            stylesheets[GRAPH_NAV[0]] = ("graph/graph.css",)
         shutil.copyfile(root / "CITATION.cff", staged / "CITATION.cff")
         for path, (title, body) in values.items():
-            content = page(project["title"], project["description"], path, title, body)
+            content = page(
+                project["title"],
+                project["description"],
+                path,
+                title,
+                body,
+                nav=nav,
+                stylesheets=stylesheets.get(path, ()),
+            )
             (staged / path).write_text(content, encoding="utf-8")
         for registry_page in (staged / "registry").rglob("*.html"):
             parent = registry_page.parent.relative_to(staged).as_posix()
@@ -769,6 +814,8 @@ def build(root: Path, output: Path, *, preview: bool, current: bool = False) -> 
         }
         checks = set(values) | {"registry/index.html", "registry/catalogue.json", "CITATION.cff"}
         checks.update(name for name in files if name.endswith((".css", ".js")))
+        if "graph/data/meta.json" in files:
+            checks.add("graph/data/meta.json")
         if "api/index.html" in files:
             checks.add("api/index.html")
         for publication in publications["publications"]:
@@ -799,12 +846,21 @@ def main(argv: list[str] | None = None) -> int:
         "--private-preview", action="store_true", help="build a local draft for review"
     )
     parser.add_argument("--verified-current", action="store_true")
+    parser.add_argument(
+        "--knowledge-graph",
+        type=Path,
+        help="export of `lake exe knowledgegraph` (see scripts/knowledge_graph.py extract)",
+    )
     args = parser.parse_args(argv)
     try:
         if args.private_preview and args.verified_current:
             raise ValueError("Choose private preview or verified current mode")
         build(
-            ROOT, args.output.resolve(), preview=args.private_preview, current=args.verified_current
+            ROOT,
+            args.output.resolve(),
+            preview=args.private_preview,
+            current=args.verified_current,
+            knowledge_graph=args.knowledge_graph.resolve() if args.knowledge_graph else None,
         )
     except (OSError, ValueError, TypeError, KeyError) as error:
         print(f"Site: {error}", file=sys.stderr)

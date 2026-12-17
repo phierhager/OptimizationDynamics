@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Add an interactive knowledge graph of the library and its pinned mathlib to the academic site.
+  Declarations and their verified statement and proof dependencies are exported from the
+  compiled Lean environment (`lake exe knowledgegraph`). Inferred documentation, literature and
+  namespace relationships are kept separate. CI regenerates the graph whenever the library
+  changes. See [docs/KNOWLEDGE_GRAPH.md](docs/KNOWLEDGE_GRAPH.md).
 - Add finite and measurable controlled-process interfaces with a PMF/kernel bridge and
   state and full state-action trajectory measures using mathlib's Ionescu–Tulcea construction.
   Prove the prescribed initial marginal and conditional next-state law under full-history

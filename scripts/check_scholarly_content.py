@@ -21,6 +21,9 @@ PATTERNS = (
     r"\b(?:agent [123]|P0/P1 and P2) formalization\b",
 )
 TEXT_SUFFIXES = {".md", ".lean", ".py", ".json", ".toml", ".yml", ".yaml", ".html", ".txt"}
+# Documentation quoted verbatim from pinned dependencies (for example mathlib docstrings in the
+# knowledge graph) is not the project's prose; the project's own graph records stay audited.
+UPSTREAM_QUOTATIONS = ("graph/data/upstream/", "data/upstream/")
 
 
 def audit(root: Path, *, generated: bool = False) -> list[str]:
@@ -34,6 +37,8 @@ def audit(root: Path, *, generated: bool = False) -> list[str]:
     for name in sorted(paths):
         path = root / name
         if path.suffix not in TEXT_SUFFIXES or not path.is_file():
+            continue
+        if generated and name.startswith(UPSTREAM_QUOTATIONS):
             continue
         for number, line in enumerate(path.read_text().splitlines(), 1):
             patterns = (

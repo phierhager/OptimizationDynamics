@@ -12155,6 +12155,144 @@
       ]
     },
     {
+      "id": "ODR-1086829117065da8b9cd80ae6115c390",
+      "introduced": {
+        "commit": "eac6cfcf26504aa42417d35e905b12777721c347",
+        "date": "2026-12-17",
+        "path": "OptimizationDynamics/Complexity/Precision/RootIntervalOrder.lean",
+        "declaration_token": "dyadic_band_gap_iff",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Precision.RootIntervalOrder.dyadic_band_gap_iff",
+      "bindings": [
+        "OptimizationDynamics.Precision.RootIntervalOrder.dyadic_band_gap_iff"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "First half-open root-interval gap throughout a dyadic magnitude band",
+          "statement": "For natural x, H and p with 2^H <= x < 2^(H+1), floor(2^p sqrt(x^2+1))+1 <= floor(2^p sqrt(x^2+4)) holds if and only if H <= p.",
+          "assumptions": [
+            "x, H and p are natural numbers.",
+            "The magnitude x lies in the half-open dyadic band [2^H, 2^(H+1)).",
+            "There is no upper bound on p and no positive lower bound on H."
+          ],
+          "authors": [],
+          "classification": "unassessed",
+          "novelty": {
+            "assessment": "This is a routine monotonic-power consequence of the arbitrary integer-scale characterization, giving the first dyadic gap for a whole magnitude band and every queried precision. It generalizes the earlier x=2^H, p<=H fixture. Its exact formulation has not undergone an external priority search; no substantial independent novelty is asserted.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Precision.RootIntervalOrder.dyadic_band_gap_iff; source attribution and exact elaborated type",
+                "date": "2026-12-17",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/eac6cfcf26504aa42417d35e905b12777721c347/OptimizationDynamics/Complexity/Precision/RootIntervalOrder.lean#L75"
+              },
+              {
+                "source": "Pinned formal source read and direct mathematical comparison; no external priority search",
+                "query": "Apply the proved integer-scale halfopen_gap_iff with t=2^p, then use Nat.pow_le_pow_right. Compare the precise magnitude-band and precision hypotheses against the existing restricted root-interval theorem.",
+                "date": "2026-12-17",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/eac6cfcf26504aa42417d35e905b12777721c347/OptimizationDynamics/Complexity/Precision/RootIntervalOrder.lean#L75"
+              }
+            ],
+            "limitations": "The theorem proves its displayed scalar or integer-root statement. The planar realization, complete path enumeration, stopping controller and resource accounting are separate written/executable checks. The interval threshold is certificate-specific: exact integer products can bypass it. No unrestricted numerical-precision lower bound, global resource optimum, human review, authorship inference or publication approval is implied.",
+            "confidence": "low",
+            "assessment_method": "AI-assisted formal proof reconstruction and comparison with pinned Mathlib root/order interfaces; no external priority search",
+            "potential_contribution": "A reusable first-gap interface for complete dyadic bands, useful for testing interval-based stopping rules without restricting the queried precision."
+          },
+          "version": 1,
+          "formal_statement": "∀ (x H p : Nat),\n  @LE.le.{0} Nat instLENat\n      (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))\n        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) H)\n      x →\n    @LT.lt.{0} Nat instLTNat x\n        (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))\n          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))\n          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) H\n            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →\n      Iff\n        (@LE.le.{0} Nat instLENat\n          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)\n            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)\n                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) x x)\n                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))\n                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                  (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))\n                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) p)\n                  (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))\n                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) p))).sqrt\n            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))\n          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)\n                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) x x)\n                (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))\n              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))\n                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) p)\n                (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))\n                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) p))).sqrt)\n        (@LE.le.{0} Nat instLENat H p)",
+          "statement_fingerprint": "4fd4ec85c9ae4044564752b7a88d0be959ee45b458b393f5d7ebf210b03f315f",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "eac6cfcf26504aa42417d35e905b12777721c347",
+            "path": "OptimizationDynamics/Complexity/Precision/RootIntervalOrder.lean",
+            "line": 75,
+            "end_line": 98,
+            "source_sha256": "84fcb170117807c7262bf9cdf1b57bdc1538f749484de24f08a4bacf409dce41",
+            "declaration": "OptimizationDynamics.Precision.RootIntervalOrder.dyadic_band_gap_iff",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "8a6d3cbfff00cc5b1dc21046ba74684433995bea731176a38845de024808308b",
+          "semantic_dependencies": [],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-10f956d6559a5734a48eb9beaf8112f8",
       "introduced": {
         "commit": "4097f6fdf72a2b673c26209700e81da997fbe9a9",
@@ -55127,6 +55265,143 @@
       ]
     },
     {
+      "id": "ODR-50c73aea28945f40a2448ba910aaa47f",
+      "introduced": {
+        "commit": "eac6cfcf26504aa42417d35e905b12777721c347",
+        "date": "2026-12-17",
+        "path": "OptimizationDynamics/Complexity/Precision/RootIntervalOrder.lean",
+        "declaration_token": "halfopen_gap_iff",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Precision.RootIntervalOrder.halfopen_gap_iff",
+      "bindings": [
+        "OptimizationDynamics.Precision.RootIntervalOrder.halfopen_gap_iff"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Exact half-open root-interval threshold at arbitrary integer scales",
+          "statement": "For natural x and every positive integer scale t, floor(t sqrt(x^2+1))+1 <= floor(t sqrt(x^2+4)) holds exactly when x < 2t.",
+          "assumptions": [
+            "x and t are natural numbers.",
+            "The scale t is at least 1; x may be zero."
+          ],
+          "authors": [],
+          "classification": "unassessed",
+          "novelty": {
+            "assessment": "The exact threshold extends the earlier power-of-two root-interval fixture to every natural magnitude and positive integer scale. Classical integer-root inequalities prove the bounded-scale case, and a direct squared bound handles t>x. The characterization is mathematically checked, while its exact external priority remains unassessed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Precision.RootIntervalOrder.halfopen_gap_iff; source attribution and exact elaborated type",
+                "date": "2026-12-17",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/eac6cfcf26504aa42417d35e905b12777721c347/OptimizationDynamics/Complexity/Precision/RootIntervalOrder.lean#L52"
+              },
+              {
+                "source": "Pinned formal source read and direct mathematical comparison; no external priority search",
+                "query": "Nat.eq_sqrt, Nat.le_sqrt and Nat.sqrt_le read at lines 26–58; compare the arbitrary-scale threshold x<2t with the existing dyadic_halfopen_gap_iff power-of-two fixture. No external literature search.",
+                "date": "2026-12-17",
+                "url": "https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Nat/Sqrt.lean#L38"
+              }
+            ],
+            "limitations": "The theorem proves its displayed scalar or integer-root statement. The planar realization, complete path enumeration, stopping controller and resource accounting are separate written/executable checks. The interval threshold is certificate-specific: exact integer products can bypass it. No unrestricted numerical-precision lower bound, global resource optimum, human review, authorship inference or publication approval is implied.",
+            "confidence": "low",
+            "assessment_method": "AI-assisted formal proof reconstruction and comparison with pinned Mathlib root/order interfaces; no external priority search",
+            "potential_contribution": "A precise calibration of independent half-open root intervals for optimization certificates, extending the earlier restricted fixture. Elementary ingredients limit the possible novelty."
+          },
+          "version": 1,
+          "formal_statement": "∀ (x t : Nat),\n  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) t →\n    Iff\n      (@LE.le.{0} Nat instLENat\n        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)\n          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)\n                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) x x)\n                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))\n              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) t t)).sqrt\n          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))\n        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)\n              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) x x)\n              (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))\n            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) t t)).sqrt)\n      (@LT.lt.{0} Nat instLTNat x\n        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) t))",
+          "statement_fingerprint": "9d7392253bf547999fefb3fcfaaefe6470ebd06b4ac553029a82da64fdc1f39f",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "eac6cfcf26504aa42417d35e905b12777721c347",
+            "path": "OptimizationDynamics/Complexity/Precision/RootIntervalOrder.lean",
+            "line": 52,
+            "end_line": 73,
+            "source_sha256": "84fcb170117807c7262bf9cdf1b57bdc1538f749484de24f08a4bacf409dce41",
+            "declaration": "OptimizationDynamics.Precision.RootIntervalOrder.halfopen_gap_iff",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "424d381d6fd220b3593b3e4c2e4efc5b39bca36f780d2ab31ff3c9745b911ce4",
+          "semantic_dependencies": [],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-50dade5d92f55e6d8aacdc641b0c204e",
       "introduced": {
         "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
@@ -60840,6 +61115,143 @@
           },
           "semantic_algorithm": "lean-semantic-v1",
           "semantic_fingerprint": "c2b03c13735f602d01c65edcf54d25faea0e20fe3b2817176bb79ae4e1d1ef02",
+          "semantic_dependencies": [],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-5a7041913f045c39ba600d42876784ec",
+      "introduced": {
+        "commit": "eac6cfcf26504aa42417d35e905b12777721c347",
+        "date": "2026-12-17",
+        "path": "OptimizationDynamics/Complexity/Certificates/RadicalOrder.lean",
+        "declaration_token": "weighted_sqrt_le_iff",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Certificates.RadicalOrder.weighted_sqrt_le_iff",
+      "bindings": [
+        "OptimizationDynamics.Certificates.RadicalOrder.weighted_sqrt_le_iff"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Nonnegative weighted-root order by exact square products",
+          "statement": "For nonnegative real weights a and b and nonnegative real radicands q and r, a sqrt(q) <= b sqrt(r) if and only if a^2 q <= b^2 r.",
+          "assumptions": [
+            "a, b, q and r are real numbers.",
+            "All four parameters are nonnegative; zero values are allowed."
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "Monotonicity of squaring on nonnegative reals and the square-root self-square identities immediately give this weighted comparison. This is established scalar algebra; no new radical-order theorem is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Certificates.RadicalOrder.weighted_sqrt_le_iff; source attribution and exact elaborated type",
+                "date": "2026-12-17",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/eac6cfcf26504aa42417d35e905b12777721c347/OptimizationDynamics/Complexity/Certificates/RadicalOrder.lean#L24"
+              },
+              {
+                "source": "Pinned formal source read and direct mathematical comparison; no external priority search",
+                "query": "Real.sq_sqrt and sq_le_sq₀; pinned Real.Sqrt source at lines 175–240 and nonnegative squaring order at lines 748–760. The explicit sign hypotheses are necessary before squaring.",
+                "date": "2026-12-17",
+                "url": "https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/Order/GroupWithZero/Basic.lean#L759"
+              }
+            ],
+            "limitations": "The theorem proves its displayed scalar or integer-root statement. The planar realization, complete path enumeration, stopping controller and resource accounting are separate written/executable checks. The interval threshold is certificate-specific: exact integer products can bypass it. No unrestricted numerical-precision lower bound, global resource optimum, human review, authorship inference or publication approval is implied.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted formal proof reconstruction and comparison with pinned Mathlib root/order interfaces; no external priority search",
+            "potential_contribution": "A reusable proof interface for independently checked exact integer-product comparisons after path-term cancellation."
+          },
+          "version": 1,
+          "formal_statement": "∀ (a b q r : Real),\n  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a →\n    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) b →\n      @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q →\n        @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) r →\n          Iff\n            (@LE.le.{0} Real Real.instLE\n              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) a q.sqrt)\n              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) b r.sqrt))\n            (@LE.le.{0} Real Real.instLE\n              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                (@HPow.hPow.{0, 0, 0} Real Nat Real\n                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) a\n                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n                q)\n              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                (@HPow.hPow.{0, 0, 0} Real Nat Real\n                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) b\n                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n                r))",
+          "statement_fingerprint": "9d742ff4387b453cd64d654a6469d2481ae15b523bc883400f553cb05b203267",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "eac6cfcf26504aa42417d35e905b12777721c347",
+            "path": "OptimizationDynamics/Complexity/Certificates/RadicalOrder.lean",
+            "line": 24,
+            "end_line": 34,
+            "source_sha256": "a1e7ab8f037f9ddd8a844616044f0c9128dd98c60a627edd17332754856ea6af",
+            "declaration": "OptimizationDynamics.Certificates.RadicalOrder.weighted_sqrt_le_iff",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "3d6809cf1b0d153107f3e2d6747ea5c259e8a461e3f8902d72f042075cd15799",
           "semantic_dependencies": [],
           "dependency_pins": [
             {

@@ -74,6 +74,12 @@ and ordinary output remain charged.
 
 ## Versioning and falsifiable checks
 
+| Formal interface | Permanent theorem ID | Originality assessment |
+| --- | --- | --- |
+| Nonnegative weighted-root order | ODR-5a7041913f045c39ba600d42876784ec | Classical; not claimed |
+| All positive integer-scale interval thresholds | ODR-50c73aea28945f40a2448ba910aaa47f | Exact scoped characterization; priority unassessed, confidence low |
+| Full dyadic-band first-gap characterization | ODR-1086829117065da8b9cd80ae6115c390 | Routine corollary/generalization; priority unassessed, confidence low |
+
 Three adaptive policies start at zero bits, eight bits or the earlier
 intrinsic word allocation. A fourth control performs one full-accuracy
 solve followed by the same true-cost certification, so repeated refinement

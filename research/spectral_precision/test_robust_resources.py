@@ -5,9 +5,13 @@ from __future__ import annotations
 import gzip
 import json
 import unittest
+from fractions import Fraction
 from pathlib import Path
 
+from audit_gaussian_resources import encoded
 from audit_robust_resources import audit_ledger
+from robust_precision import solve
+from verify_robust_precision import verify_any
 
 
 class RobustResourceTests(unittest.TestCase):
@@ -44,14 +48,28 @@ class RobustResourceTests(unittest.TestCase):
         """Reject a changed executable or supporting mathematical source."""
         for key in ("implementation_sha256", "formal_support_sha256"):
             hashes = self.ledger[key]
-            name = next(iter(hashes))
-            before = hashes[name]
-            try:
-                hashes[name] = "0" * 64
-                with self.subTest(closure=key), self.assertRaises(ValueError):
-                    audit_ledger(self.ledger)
-            finally:
-                hashes[name] = before
+            names = [next(iter(hashes))]
+            if key == "implementation_sha256":
+                names.append("spectral_precision/robust_paths.py")
+            for name in names:
+                before = hashes[name]
+                try:
+                    hashes[name] = "0" * 64
+                    with self.subTest(closure=key, source=name), self.assertRaises(ValueError):
+                        audit_ledger(self.ledger)
+                finally:
+                    hashes[name] = before
+
+    def test_current_producer_replays_historical_payloads(self) -> None:
+        """Keep old policy semantics byte-identical on scaled, tied and near-tied inputs."""
+        for index, method in ((2, "robust-word"), (8, "robust-word"), (9, "robust-zero")):
+            row = self.ledger["measurements"][index]
+            expected = row["configurations"][method]["proof"]
+            actual = solve(row["instance"], Fraction(row["epsilon"]), method)
+            with self.subTest(case=row["name"], method=method):
+                self.assertEqual(
+                    encoded({"case": actual, "audit": verify_any(actual)}), encoded(expected)
+                )
 
     def test_clocks_raw_bytes_status_and_resource_forgeries(self) -> None:
         """Reject forged metrics, output bytes, cover statuses and arithmetic work."""
@@ -62,6 +80,7 @@ class RobustResourceTests(unittest.TestCase):
         proof = config["proof"]
         robust = row["configurations"]["robust-word"]["proof"]
         mutations = [
+            (self.ledger, "base_source_commit", "0" * 40),
             (run, "wall_seconds", -1),
             (worker["phases_seconds"], "construction", float("nan")),
             (worker, "proof_json_bytes", worker["proof_json_bytes"] - 1),

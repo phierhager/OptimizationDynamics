@@ -245,7 +245,13 @@ and applications remain needed before a state-of-the-art claim.
 
 The 37 Python sources and 11 supporting Lean files were committed and clean
 at source revision 9c61d6237569d7a2c9e814b05dc0286df0ce0252 before timing.
-Admission checks current source hashes, immutable Git blobs and ancestry.
+Admission checks immutable Git blobs and ancestry for the complete source
+closure. Frozen dependencies also match current files. The four policy
+modules can evolve through versioned interfaces; for this specific source
+revision their historical hashes are checked against Git, and the current
+independent checker must still admit every original v1 proof. Regression
+tests also reproduce representative v1 producer payloads byte for byte.
+These historical timings refer to the committed implementation above.
 The [ledger](../../research/spectral_precision/results/robust_selection_resources.json.gz)
 has 3,803,965 gzip bytes, SHA-256
 5b0c9559dda1762a52bc4751e1195b06dd506b46109bed432efd6f181c6c158f.
@@ -272,7 +278,10 @@ gain no credit from deduplication outside the worker clock.
     python -m unittest discover -s research/spectral_precision -v
 
 `benchmark_robust.py` deliberately regenerates the full experiment from
-committed clean sources. `plot_robust_resources.py` uses the optional pinned
+a separate checkout of its recorded source revision; the v1 study auditor
+requires that revision. This avoids attributing later policy extensions or
+new import dependencies to the historical timings.
+`plot_robust_resources.py` uses the optional pinned
 Matplotlib 3.10.8; certificate admission requires only the standard library.
 
 Lean 4.34.1 and mathlib d13f23b723b8a846827a245b89c10fc7d3f11612 check

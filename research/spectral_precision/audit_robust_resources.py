@@ -20,6 +20,16 @@ from verify_precision import require
 from verify_robust_precision import verify_any
 
 HERE = Path(__file__).resolve().parent
+HISTORICAL_POLICY_COMMIT = "9c61d6237569d7a2c9e814b05dc0286df0ce0252"
+EVOLVABLE_POLICY_FILES = {
+    f"research/spectral_precision/{name}"
+    for name in (
+        "robust_paths.py",
+        "verify_robust_paths.py",
+        "robust_precision.py",
+        "verify_robust_precision.py",
+    )
+}
 POLICIES = (
     "direct-physical",
     "uniform-one",
@@ -136,6 +146,7 @@ def audit_ledger(ledger: dict, *, check_sources: bool = True) -> dict:
     require(set(ledger["formal_support_sha256"]) == FORMAL_FILES, "incorrect formal source closure")
     commit = ledger["base_source_commit"]
     require(bool(re.fullmatch(r"[0-9a-f]{40}", commit)), "invalid selection source commit")
+    require(commit == HISTORICAL_POLICY_COMMIT, "historical study source revision changed")
     if check_sources:
         require(
             subprocess.run(
@@ -149,10 +160,14 @@ def audit_ledger(ledger: dict, *, check_sources: bool = True) -> dict:
             **ledger["formal_support_sha256"],
         }
         for name, digest in paths.items():
-            require(
-                hashlib.sha256((HERE.parent.parent / name).read_bytes()).hexdigest() == digest,
-                f"selection source changed: {name}",
-            )
+            # This measured revision remains reproducible from immutable Git
+            # blobs while its four policy modules acquire versioned extensions.
+            # Frozen dependencies and every other revision still match live files.
+            if commit != HISTORICAL_POLICY_COMMIT or name not in EVOLVABLE_POLICY_FILES:
+                require(
+                    hashlib.sha256((HERE.parent.parent / name).read_bytes()).hexdigest() == digest,
+                    f"selection source changed: {name}",
+                )
             blob = subprocess.check_output(["git", "show", f"{commit}:{name}"], cwd=HERE)
             require(
                 hashlib.sha256(blob).hexdigest() == digest, "immutable selection source differs"

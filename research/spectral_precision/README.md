@@ -72,7 +72,8 @@ class-pair test and large numerical output remains charged.
 python research/spectral_precision/audit_robust_resources.py
 ```
 
-`benchmark_robust.py` deliberately regenerates the comparison only from its
+`benchmark_robust.py` deliberately regenerates the comparison from a separate
+checkout of source revision `9c61d6237569d7a2c9e814b05dc0286df0ce0252`, with its
 committed, clean closure of 37 Python sources and 11 supporting Lean files.
 Identical mathematical proofs are stored once per configuration after the
 timed work. All three full worker objects can be reconstructed exactly,
@@ -80,3 +81,10 @@ including their raw stdout hashes and byte counts. This archival sharing
 reduces neither the measured serialization work nor the reported proof size.
 The optional pinned plotting requirements and `plot_robust_resources.py`
 reproduce the figure; the independent audit uses only the standard library.
+
+Historical v1 policy code is bound to its immutable source commit. Its four
+policy modules may evolve through versioned interfaces while original proof
+payloads remain checked, with representative producer replays byte-identical.
+All other executable dependencies and supporting Lean files still match
+their current hashes. A historical timing is never attributed to a later
+implementation by this compatibility rule.

@@ -2,6 +2,8 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.wienerEulerState_dissipative_second_moment" = "Actual original nonlinear dissipative Euler moments and fixed-step mean-square stability"
+"OptimizationDynamics.exists_global_wiener_dissipative_attracting" = "Constructed original nonlinear dissipative Wiener exponential moments and almost-sure attraction"
 "OptimizationDynamics.wienerEulerState_linear_integral" = "Exact original-coordinate linear Euler expectations from centered adapted Brownian increments"
 "OptimizationDynamics.exists_global_wiener_linear_moments" = "Constructed original global linear Wiener expectation, second moment, variance and mean-square regimes"
 "MeasureTheory.Supermartingale.ville_continuous_le_of_orderBot" = "Continuous Ville inequality without a greatest time"

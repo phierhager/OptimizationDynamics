@@ -133,3 +133,171 @@ info: @OptimizationDynamics.exists_global_wiener_linear_attracting : ∀ {a c : 
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.exists_global_wiener_linear_attracting
+
+/--
+info: @OptimizationDynamics.dissipative_euler_pointwise : ∀ {b σ : ℝ → ℝ} {Lb : NNReal},
+  LipschitzWith Lb b →
+    b 0 = 0 →
+      ∀ {κ : ℝ},
+        (∀ (x : ℝ), 2 * x * b x + σ x ^ 2 ≤ -κ * x ^ 2) →
+          ∀ (h : NNReal) (x : ℝ), (x + ↑h * b x) ^ 2 + ↑h * σ x ^ 2 ≤ (1 - κ * ↑h + ↑Lb ^ 2 * ↑h ^ 2) * x ^ 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.dissipative_euler_pointwise
+
+/--
+info: @OptimizationDynamics.dissipative_euler_factor_nonneg : ∀ {b σ : ℝ → ℝ} {Lb : NNReal},
+  LipschitzWith Lb b →
+    b 0 = 0 →
+      ∀ {κ : ℝ}, (∀ (x : ℝ), 2 * x * b x + σ x ^ 2 ≤ -κ * x ^ 2) → ∀ (h : NNReal), 0 ≤ 1 - κ * ↑h + ↑Lb ^ 2 * ↑h ^ 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.dissipative_euler_factor_nonneg
+
+/--
+info: @OptimizationDynamics.wienerEulerState_dissipative_second_moment : ∀ {b σ : ℝ → ℝ} {Lb Lσ : NNReal},
+  LipschitzWith Lb b →
+    LipschitzWith Lσ σ →
+      b 0 = 0 →
+        ∀ {κ : ℝ},
+          (∀ (x : ℝ), 2 * x * b x + σ x ^ 2 ≤ -κ * x ^ 2) →
+            ∀ (h : NNReal) (x₀ : ℝ) (N : ℕ),
+              ∫ (ω : C(NNReal, ℝ)),
+                  OptimizationDynamics.wienerEulerState b σ h x₀ N ω ^ 2 ∂ProbabilityTheory.wienerMeasure ≤
+                x₀ ^ 2 * (1 - κ * ↑h + ↑Lb ^ 2 * ↑h ^ 2) ^ N
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerEulerState_dissipative_second_moment
+
+/--
+info: @OptimizationDynamics.wienerEulerState_dissipative_tendsto_zero : ∀ {b σ : ℝ → ℝ} {Lb Lσ : NNReal},
+  LipschitzWith Lb b →
+    LipschitzWith Lσ σ →
+      b 0 = 0 →
+        ∀ {κ : ℝ},
+          (∀ (x : ℝ), 2 * x * b x + σ x ^ 2 ≤ -κ * x ^ 2) →
+            ∀ {h : NNReal},
+              0 < h →
+                ↑Lb ^ 2 * ↑h < κ →
+                  ∀ (x₀ : ℝ),
+                    Filter.Tendsto
+                      (fun N ↦
+                        ∫ (ω : C(NNReal, ℝ)),
+                          OptimizationDynamics.wienerEulerState b σ h x₀ N ω ^ 2 ∂ProbabilityTheory.wienerMeasure)
+                      Filter.atTop (nhds 0)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerEulerState_dissipative_tendsto_zero
+
+/--
+info: OptimizationDynamics.tendsto_dissipative_euler_factor : ∀ (κ : ℝ) (Lb T : NNReal),
+  Filter.Tendsto (fun N ↦ (1 - κ * ↑(T / ↑(N + 1)) + ↑Lb ^ 2 * ↑(T / ↑(N + 1)) ^ 2) ^ (N + 1)) Filter.atTop
+    (nhds (Real.exp (-κ * ↑T)))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.tendsto_dissipative_euler_factor
+
+/--
+info: @OptimizationDynamics.IsWienerSDESolution.dissipative_second_moment : ∀ {T : NNReal} {b σ : ℝ → ℝ} {x₀ : ℝ}
+  {X : NNReal → C(NNReal, ℝ) → ℝ}
+  {H : ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T)},
+  OptimizationDynamics.IsWienerSDESolution T b σ x₀ X H →
+    ∀ {Lb Lσ : NNReal},
+      LipschitzWith Lb b →
+        LipschitzWith Lσ σ →
+          b 0 = 0 →
+            ∀ {κ : ℝ},
+              (∀ (x : ℝ), 2 * x * b x + σ x ^ 2 ≤ -κ * x ^ 2) →
+                ∫ (ω : C(NNReal, ℝ)), X T ω ^ 2 ∂ProbabilityTheory.wienerMeasure ≤ x₀ ^ 2 * Real.exp (-κ * ↑T)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsWienerSDESolution.dissipative_second_moment
+
+/--
+info: @OptimizationDynamics.IsGlobalWienerSDESolution.dissipative_second_moment : ∀ {b σ : ℝ → ℝ} {x₀ : ℝ}
+  {X : NNReal → C(NNReal, ℝ) → ℝ},
+  OptimizationDynamics.IsGlobalWienerSDESolution b σ x₀ X →
+    ∀ {Lb Lσ : NNReal},
+      LipschitzWith Lb b →
+        LipschitzWith Lσ σ →
+          b 0 = 0 →
+            ∀ {κ : ℝ},
+              (∀ (x : ℝ), 2 * x * b x + σ x ^ 2 ≤ -κ * x ^ 2) →
+                ∀ (t : NNReal),
+                  ∫ (ω : C(NNReal, ℝ)), X t ω ^ 2 ∂ProbabilityTheory.wienerMeasure ≤ x₀ ^ 2 * Real.exp (-κ * ↑t)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsGlobalWienerSDESolution.dissipative_second_moment
+
+/--
+info: @OptimizationDynamics.IsGlobalWienerSDESolution.dissipative_second_moment_tendsto_zero : ∀ {b σ : ℝ → ℝ} {x₀ : ℝ}
+  {X : NNReal → C(NNReal, ℝ) → ℝ},
+  OptimizationDynamics.IsGlobalWienerSDESolution b σ x₀ X →
+    ∀ {Lb Lσ : NNReal},
+      LipschitzWith Lb b →
+        LipschitzWith Lσ σ →
+          b 0 = 0 →
+            ∀ {κ : ℝ},
+              0 < κ →
+                (∀ (x : ℝ), 2 * x * b x + σ x ^ 2 ≤ -κ * x ^ 2) →
+                  Filter.Tendsto (fun t ↦ ∫ (ω : C(NNReal, ℝ)), X t ω ^ 2 ∂ProbabilityTheory.wienerMeasure) Filter.atTop
+                    (nhds 0)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsGlobalWienerSDESolution.dissipative_second_moment_tendsto_zero
+
+/--
+info: @OptimizationDynamics.dissipative_boundedQuadratic_generator_nonpos : ∀ {b σ : ℝ → ℝ} {κ : ℝ},
+  0 ≤ κ →
+    (∀ (x : ℝ), 2 * x * b x + σ x ^ 2 ≤ -κ * x ^ 2) →
+      ∀ (x : ℝ),
+        OptimizationDynamics.scalarDiffusionGenerator b σ OptimizationDynamics.boundedQuadraticLyapunov'
+            OptimizationDynamics.boundedQuadraticLyapunov'' x ≤
+          0
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.dissipative_boundedQuadratic_generator_nonpos
+
+/--
+info: @OptimizationDynamics.IsGlobalWienerSDESolution.dissipative_tendsto_zero_ae : ∀ {b σ : ℝ → ℝ} {x₀ : ℝ}
+  {X : NNReal → C(NNReal, ℝ) → ℝ},
+  OptimizationDynamics.IsGlobalWienerSDESolution b σ x₀ X →
+    ∀ {Lb Lσ : NNReal},
+      LipschitzWith Lb b →
+        LipschitzWith Lσ σ →
+          b 0 = 0 →
+            ∀ {κ : ℝ},
+              0 < κ →
+                (∀ (x : ℝ), 2 * x * b x + σ x ^ 2 ≤ -κ * x ^ 2) →
+                  ∀ᵐ (ω : C(NNReal, ℝ)) ∂ProbabilityTheory.wienerMeasure,
+                    Filter.Tendsto (fun t ↦ X t ω) Filter.atTop (nhds 0)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsGlobalWienerSDESolution.dissipative_tendsto_zero_ae
+
+/--
+info: @OptimizationDynamics.exists_global_wiener_dissipative_attracting : ∀ {b σ : ℝ → ℝ} {Lb Lσ : NNReal},
+  LipschitzWith Lb b →
+    LipschitzWith Lσ σ →
+      b 0 = 0 →
+        ∀ {κ : ℝ},
+          0 < κ →
+            (∀ (x : ℝ), 2 * x * b x + σ x ^ 2 ≤ -κ * x ^ 2) →
+              ∀ (x₀ : ℝ),
+                ∃ X,
+                  OptimizationDynamics.IsGlobalWienerSDESolution b σ x₀ X ∧
+                    (∀ᵐ (ω : C(NNReal, ℝ)) ∂ProbabilityTheory.wienerMeasure, Continuous fun t ↦ X t ω) ∧
+                      (∀ (t : NNReal),
+                          MeasureTheory.MemLp (X t) 2 ProbabilityTheory.wienerMeasure ∧
+                            ∫ (ω : C(NNReal, ℝ)), X t ω ^ 2 ∂ProbabilityTheory.wienerMeasure ≤
+                              x₀ ^ 2 * Real.exp (-κ * ↑t)) ∧
+                        Filter.Tendsto (fun t ↦ ∫ (ω : C(NNReal, ℝ)), X t ω ^ 2 ∂ProbabilityTheory.wienerMeasure)
+                            Filter.atTop (nhds 0) ∧
+                          (∀ᵐ (ω : C(NNReal, ℝ)) ∂ProbabilityTheory.wienerMeasure,
+                              Filter.Tendsto (fun t ↦ X t ω) Filter.atTop (nhds 0)) ∧
+                            ∀ (Y : NNReal → C(NNReal, ℝ) → ℝ),
+                              OptimizationDynamics.IsGlobalWienerSDESolution b σ x₀ Y →
+                                ∀ᵐ (ω : C(NNReal, ℝ)) ∂ProbabilityTheory.wienerMeasure, ∀ (t : NNReal), Y t ω = X t ω
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.exists_global_wiener_dissipative_attracting

@@ -64,3 +64,9 @@ time-regularity estimates are classical; no mathematical originality is
 claimed. They support the [proved original scalar Euler convergence and mean-square
 grid error estimate](WIENER_EULER_CONVERGENCE.md). Local, time-dependent and
 multidimensional coefficient classes remain outside these results.
+
+[Nonlinear quadratic dissipativity](WIENER_DISSIPATIVE.md) further derives
+actual whole-time exponential second-moment bounds, mean-square decay
+and almost-sure continuous-time attraction for one original global
+solution. The raw nonlinear Euler moments and their original strong limit
+supply these estimates without an assumed moment equation.

@@ -53,6 +53,12 @@ They derive its full-time almost-sure limit from its actual expectations, and
 construct attracting original SDEs with nonzero diffusion, negative initial
 state and negative diffusion coefficient.
 
+[Nonlinear dissipative dynamics](WIENER_DISSIPATIVE.md) extend this actual
+original attraction construction to globally Lipschitz coefficients satisfying
+`b(0)=0` and `2x b(x)+σ(x)²≤−κx²` with `κ>0`. Actual exponential second
+moments and the bounded rational Lyapunov generator are derived from these
+raw data, including coefficients nondifferentiable at zero.
+
 These are classical maximal and stochastic Lyapunov arguments; no mathematical
 originality is claimed. The finite sorted-index reduction retains its exact
 upstream attribution. The mean-square damping condition is sufficient for the

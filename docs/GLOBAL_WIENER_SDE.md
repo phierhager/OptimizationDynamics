@@ -51,7 +51,10 @@ For `dX=-aX dt+cX dW`, the proved function `V(x)=x²/(1+x²)` gives the whole-ti
 exit bound `V(x₀)/V(ε)` from `c²≤2a`. This is a sufficient stability regime.
 [Full-time almost-sure attraction](GLOBAL_WIENER_ATTRACTION.md) is now derived
 for the same original global process when `c²<2a`, together with actual
-mean-square decay. A sharp almost-sure threshold is outside these results.
+mean-square decay. [Nonlinear quadratic dissipativity](WIENER_DISSIPATIVE.md)
+also gives actual exponential moment bounds and almost-sure attraction
+from raw globally Lipschitz coefficients, including nonsmooth coefficients.
+A sharp almost-sure threshold is outside these results.
 
 [Regressions](../OptimizationDynamicsTest/GlobalWienerSDE.lean) construct the
 original nonzero unbounded multiplicative diffusion from initial state `1/10`
@@ -78,4 +81,4 @@ recorded in the [finite SDE](LIPSCHITZ_SDE.md) and [calculus](WIENER_CALCULUS.md
 guides. No mathematical originality or external literature search is claimed.
 Time-dependent, multidimensional or local coefficients, general initial laws,
 broader weak-solution classes, general Lyapunov derivative growth and attraction
-beyond the proved strict linear mean-square regime remain further scope.
+beyond the proved quadratic dissipativity regime remain further scope.

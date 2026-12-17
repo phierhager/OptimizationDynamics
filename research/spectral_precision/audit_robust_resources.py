@@ -14,6 +14,7 @@ from dataclasses import dataclass
 from fractions import Fraction as Q
 from pathlib import Path
 
+from archived_sources import ARCHIVES, admit_source
 from audit_gaussian_resources import encoded
 from audit_selection_resources import EXPECTED_SOURCES as OLD_SOURCES
 from verify_gaussian import same
@@ -21,16 +22,7 @@ from verify_precision import require
 from verify_robust_precision import verify_any
 
 HERE = Path(__file__).resolve().parent
-HISTORICAL_POLICY_COMMIT = "9c61d6237569d7a2c9e814b05dc0286df0ce0252"
-EVOLVABLE_POLICY_FILES = {
-    f"research/spectral_precision/{name}"
-    for name in (
-        "robust_paths.py",
-        "verify_robust_paths.py",
-        "robust_precision.py",
-        "verify_robust_precision.py",
-    )
-}
+HISTORICAL_POLICY_COMMIT = ARCHIVES["robust-selection-resources-v1"][0]
 POLICIES = (
     "direct-physical",
     "uniform-one",
@@ -186,22 +178,7 @@ def audit_ledger(
             **ledger["formal_support_sha256"],
         }
         for name, digest in paths.items():
-            # This measured revision remains reproducible from immutable Git
-            # blobs while its four policy modules acquire versioned extensions.
-            # Frozen dependencies and every other revision still match live files.
-            historical_policy = (
-                commit == study.historical_commit == HISTORICAL_POLICY_COMMIT
-                and name in EVOLVABLE_POLICY_FILES
-            )
-            if not historical_policy:
-                require(
-                    hashlib.sha256((HERE.parent.parent / name).read_bytes()).hexdigest() == digest,
-                    f"selection source changed: {name}",
-                )
-            blob = subprocess.check_output(["git", "show", f"{commit}:{name}"], cwd=HERE)
-            require(
-                hashlib.sha256(blob).hexdigest() == digest, "immutable selection source differs"
-            )
+            admit_source(HERE.parent.parent, name, digest, commit, study.protocol)
     rows = ledger["measurements"]
     require(len(rows) == len(study.cohort), "missing selection workload")
     jobs, quotas, exact_jobs, exact_quotas, unique, largest = 0, 0, 0, 0, 0, Q()

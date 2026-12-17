@@ -238,9 +238,14 @@ and proof size. Both improvements and limitations are retained.
 
 The benchmark's 39 Python sources and 13 supporting Lean files were committed
 and clean at source revision 59b1d32e8f157733e3cfa8cb5b6567c55eb93240. The
-independent admission checks the complete implementation source set, current
-hashes, immutable Git blobs and commit ancestry. The earlier v1 experiment
-keeps its explicitly pinned historical policy revision and all original proofs.
+independent admission checks the complete implementation source set, immutable
+Git blobs and commit ancestry. Six path/policy API files may evolve through
+versioned interfaces, with their original source blobs and complete certificate
+semantics retained. Every other implementation source and all formal support
+still match current hashes. The earlier v1 experiment keeps its explicitly
+pinned historical revision and all original proofs. A timing is attributed to
+the original committed implementation; representative current default APIs
+replay the saved mathematical payloads byte-identically.
 
 The [new ledger](../../research/spectral_precision/results/squared_selection_resources.json.gz)
 has 6,848,934 gzip bytes, SHA-256

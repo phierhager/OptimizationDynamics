@@ -13,6 +13,7 @@ import subprocess
 from fractions import Fraction as Q
 from pathlib import Path
 
+from archived_sources import ARCHIVES, admit_source
 from audit_gaussian_resources import encoded
 from audit_projection_resources import EXPECTED_SOURCES as OLD_SOURCES
 from verify_gaussian import same
@@ -106,6 +107,10 @@ def audit_ledger(ledger: dict, *, check_sources: bool = True) -> dict:
     require(set(ledger["formal_support_sha256"]) == FORMAL_FILES, "incorrect formal source closure")
     commit = ledger["base_source_commit"]
     require(bool(re.fullmatch(r"[0-9a-f]{40}", commit)), "invalid selection source commit")
+    require(
+        commit == ARCHIVES["selection-precision-resources-v1"][0],
+        "historical selection source revision changed",
+    )
     if check_sources:
         require(
             subprocess.run(
@@ -119,13 +124,8 @@ def audit_ledger(ledger: dict, *, check_sources: bool = True) -> dict:
             **ledger["formal_support_sha256"],
         }
         for name, digest in paths.items():
-            require(
-                hashlib.sha256((HERE.parent.parent / name).read_bytes()).hexdigest() == digest,
-                f"selection source changed: {name}",
-            )
-            blob = subprocess.check_output(["git", "show", f"{commit}:{name}"], cwd=HERE)
-            require(
-                hashlib.sha256(blob).hexdigest() == digest, "immutable selection source differs"
+            admit_source(
+                HERE.parent.parent, name, digest, commit, "selection-precision-resources-v1"
             )
     rows = ledger["measurements"]
     require(len(rows) == len(COHORT), "missing selection workload")

@@ -260,7 +260,10 @@ speedup or state-of-the-art solver advantage.
 
 The benchmark's 31 Python sources and six supporting Lean files are bound
 to source commit 45e0b58699dc53ce93740abf5a55641820cc1231. Admission checks
-their current hashes, immutable Git blobs and commit ancestry. The ledger
+immutable Git blobs and commit ancestry. The two path API modules may evolve
+through versioned interfaces; their original blobs remain mandatory and
+representative complete payloads replay byte-identically. Every other source
+and all formal support still match their current hashes. The ledger
 is 7,600,081 gzip bytes with SHA-256
 fbb9ac754410127caa2c7c843c18860f57e7c98377e3e739af12662ff7cd157c.
 Its 391,006,343 decompressed bytes have SHA-256

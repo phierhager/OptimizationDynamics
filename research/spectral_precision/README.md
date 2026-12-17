@@ -104,12 +104,14 @@ reduces neither the measured serialization work nor the reported proof size.
 The optional pinned plotting requirements and `plot_robust_resources.py`
 reproduce the figure; the independent audit uses only the standard library.
 
-Historical v1 policy code is bound to its immutable source commit. Its four
-policy modules may evolve through versioned interfaces while original proof
-payloads remain checked, with representative producer replays byte-identical.
-All other executable dependencies and supporting Lean files still match
-their current hashes. A historical timing is never attributed to a later
-implementation by this compatibility rule.
+Historical selection, v1 and v2 policy code is bound to each study's exact
+immutable source commit. The two path APIs and four onefold policy APIs may
+evolve through versioned interfaces while original proof payloads remain
+checked, with representative complete producer/checker replays byte-identical.
+`archived_sources.py` enumerates the permitted study/commit/file triples;
+every original Git blob remains mandatory. All other executable dependencies
+and supporting Lean files still match current hashes. A historical timing is
+never attributed to a later implementation by this compatibility rule.
 
 The [exact-product study](../../docs/research/squared_selection.md) extends
 the true-cost filter after cancellation leaves two opposite-signed radicals.

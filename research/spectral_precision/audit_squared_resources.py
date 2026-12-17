@@ -8,6 +8,7 @@ import json
 from fractions import Fraction as Q
 from pathlib import Path
 
+from archived_sources import ARCHIVES
 from audit_robust_resources import COHORT as EARLIER_COHORT
 from audit_robust_resources import EXPECTED_SOURCES as EARLIER_SOURCES
 from audit_robust_resources import FORMAL_FILES as EARLIER_FORMAL
@@ -47,6 +48,7 @@ STUDY = ResourceStudy(
     frozenset(EXPECTED_SOURCES),
     frozenset(FORMAL_FILES),
     COHORT,
+    ARCHIVES["squared-selection-resources-v1"][0],
 )
 
 

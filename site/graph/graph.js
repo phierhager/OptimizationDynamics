@@ -1422,9 +1422,14 @@
     projectFlag = meta.flags.project;
     for (const c of meta.clusters) clusterColor.push(hexRgb(c.color));
     for (const m of meta.modules) moduleCluster.push(m[7]);
-    const top = host.getBoundingClientRect().top + window.scrollY;
-    host.style.setProperty('--kg-top', `${Math.round(top)}px`);
+    // The map fills the window below the site header, whose height depends on the width.
     document.body.classList.add('kg-page');
+    const fitHeight = () => {
+      const top = host.getBoundingClientRect().top + window.scrollY;
+      host.style.setProperty('--kg-top', `${Math.round(top)}px`);
+    };
+    fitHeight();
+    window.addEventListener('resize', fitHeight);
     setStatus(`Loading ${fmt(N)} declarations…`);
     const buffer = await fetchBuffer('nodes.bin');
     const mb = meta.module_index_bytes;

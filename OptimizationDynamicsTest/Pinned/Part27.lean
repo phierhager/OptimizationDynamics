@@ -103,3 +103,297 @@ info: OptimizationDynamics.wienerEulerState_linear_factor_lt_one_iff : ∀ (a c 
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.wienerEulerState_linear_factor_lt_one_iff
+
+/--
+info: OptimizationDynamics.wienerDriftProcess : (T : NNReal) →
+  ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T) →
+    NNReal → C(NNReal, ℝ) → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerDriftProcess
+
+/--
+info: OptimizationDynamics.wienerDriftProcess_memLp : ∀ (T : NNReal)
+  (β : ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T))
+  {s : NNReal},
+  s ≤ T → MeasureTheory.MemLp (OptimizationDynamics.wienerDriftProcess T β s) 2 ProbabilityTheory.wienerMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerDriftProcess_memLp
+
+/--
+info: OptimizationDynamics.wienerDriftProcess_second_moment_le : ∀ (T : NNReal)
+  (β : ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T))
+  {s : NNReal},
+  s ≤ T →
+    ∫ (ω : C(NNReal, ℝ)), OptimizationDynamics.wienerDriftProcess T β s ω ^ 2 ∂ProbabilityTheory.wienerMeasure ≤
+      ↑T * ‖β‖ ^ 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerDriftProcess_second_moment_le
+
+/--
+info: OptimizationDynamics.wienerItoIntegralProcess_memLp : ∀ (T : NNReal)
+  (γ : ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T))
+  {s : NNReal},
+  s ≤ T → MeasureTheory.MemLp (OptimizationDynamics.wienerItoIntegralProcess T γ s) 2 ProbabilityTheory.wienerMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerItoIntegralProcess_memLp
+
+/--
+info: OptimizationDynamics.wienerItoIntegralProcess_second_moment_le : ∀ (T : NNReal)
+  (γ : ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T))
+  {s : NNReal},
+  s ≤ T →
+    ∫ (ω : C(NNReal, ℝ)), OptimizationDynamics.wienerItoIntegralProcess T γ s ω ^ 2 ∂ProbabilityTheory.wienerMeasure ≤
+      ‖γ‖ ^ 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerItoIntegralProcess_second_moment_le
+
+/--
+info: OptimizationDynamics.wienerItoProcess_memLp : ∀ (T : NNReal) (x₀ : ℝ)
+  (β γ : ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T))
+  {s : NNReal},
+  s ≤ T → MeasureTheory.MemLp (OptimizationDynamics.wienerItoProcess T x₀ β γ s) 2 ProbabilityTheory.wienerMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerItoProcess_memLp
+
+/--
+info: OptimizationDynamics.wienerItoProcess_second_moment_le : ∀ (T : NNReal) (x₀ : ℝ)
+  (β γ : ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T))
+  {s : NNReal},
+  s ≤ T →
+    ∫ (ω : C(NNReal, ℝ)), OptimizationDynamics.wienerItoProcess T x₀ β γ s ω ^ 2 ∂ProbabilityTheory.wienerMeasure ≤
+      3 * (x₀ ^ 2 + ↑T * ‖β‖ ^ 2 + ‖γ‖ ^ 2)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerItoProcess_second_moment_le
+
+/--
+info: @OptimizationDynamics.IsWienerSDESolution.exists_uniform_second_moment : ∀ {T : NNReal} {b σ : ℝ → ℝ} {x₀ : ℝ}
+  {X : NNReal → C(NNReal, ℝ) → ℝ}
+  {H : ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T)},
+  OptimizationDynamics.IsWienerSDESolution T b σ x₀ X H →
+    ∀ {Lb : NNReal},
+      LipschitzWith Lb b →
+        ∃ K,
+          0 ≤ K ∧
+            ∀ s ≤ T,
+              MeasureTheory.MemLp (X s) 2 ProbabilityTheory.wienerMeasure ∧
+                ∫ (ω : C(NNReal, ℝ)), X s ω ^ 2 ∂ProbabilityTheory.wienerMeasure ≤ K
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsWienerSDESolution.exists_uniform_second_moment
+
+/--
+info: @OptimizationDynamics.wiener_lipschitz_comp_moments : ∀ {g : ℝ → ℝ} {L : NNReal},
+  LipschitzWith L g →
+    ∀ {Z : C(NNReal, ℝ) → ℝ},
+      MeasureTheory.StronglyMeasurable Z →
+        MeasureTheory.MemLp Z 2 ProbabilityTheory.wienerMeasure →
+          MeasureTheory.MemLp (fun ω ↦ g (Z ω)) 2 ProbabilityTheory.wienerMeasure ∧
+            ∫ (ω : C(NNReal, ℝ)), g (Z ω) ^ 2 ∂ProbabilityTheory.wienerMeasure ≤
+              2 * g 0 ^ 2 + 2 * ↑L ^ 2 * ∫ (ω : C(NNReal, ℝ)), Z ω ^ 2 ∂ProbabilityTheory.wienerMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wiener_lipschitz_comp_moments
+
+/--
+info: OptimizationDynamics.wienerBandIntegrand : (T : NNReal) →
+  NNReal →
+    NNReal →
+      ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T) →
+        ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerBandIntegrand
+
+/--
+info: OptimizationDynamics.wienerBandIntegrand_ae : ∀ (T a b : NNReal),
+  a ≤ b →
+    ∀
+      (φ :
+        ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T)),
+      ↑↑(OptimizationDynamics.wienerBandIntegrand T a b
+              φ) =ᵐ[MathFin.FilteredIto.CommonPredictable.trimMeasureT T OptimizationDynamics.wienerFiltration]
+        (Set.Ioc a b ×ˢ Set.univ).indicator fun z ↦ ↑↑φ z
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerBandIntegrand_ae
+
+/--
+info: OptimizationDynamics.wienerBandIntegrand_norm_sq : ∀ (T a b : NNReal),
+  a ≤ b →
+    b ≤ T →
+      ∀
+        (φ :
+          ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration
+              T)),
+        ‖OptimizationDynamics.wienerBandIntegrand T a b φ‖ ^ 2 =
+          ∫ (s : NNReal) in Set.Ioc a b,
+            ∫ (ω : C(NNReal, ℝ)),
+              ↑↑φ (s, ω) ^ 2 ∂ProbabilityTheory.wienerMeasure ∂OptimizationDynamics.brownianTimeMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerBandIntegrand_norm_sq
+
+/--
+info: OptimizationDynamics.wienerBandIntegrand_norm_sq_of_ae : ∀ (T a b : NNReal),
+  a ≤ b →
+    b ≤ T →
+      ∀
+        (φ :
+          ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T))
+        (f : NNReal → C(NNReal, ℝ) → ℝ),
+        ↑↑φ =ᵐ[MathFin.FilteredIto.CommonPredictable.trimMeasureT T OptimizationDynamics.wienerFiltration]
+            Function.uncurry f →
+          ‖OptimizationDynamics.wienerBandIntegrand T a b φ‖ ^ 2 =
+            ∫ (s : NNReal) in Set.Ioc a b,
+              ∫ (ω : C(NNReal, ℝ)), f s ω ^ 2 ∂ProbabilityTheory.wienerMeasure ∂OptimizationDynamics.brownianTimeMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerBandIntegrand_norm_sq_of_ae
+
+/--
+info: OptimizationDynamics.wienerBandIntegrand_norm_sq_le : ∀ (T a b : NNReal),
+  a ≤ b →
+    b ≤ T →
+      ∀
+        (φ :
+          ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T))
+        (f : NNReal → C(NNReal, ℝ) → ℝ),
+        ↑↑φ =ᵐ[MathFin.FilteredIto.CommonPredictable.trimMeasureT T OptimizationDynamics.wienerFiltration]
+            Function.uncurry f →
+          ∀ (C : ℝ),
+            (∀ s ∈ Set.Ioc a b, ∫ (ω : C(NNReal, ℝ)), f s ω ^ 2 ∂ProbabilityTheory.wienerMeasure ≤ C) →
+              ‖OptimizationDynamics.wienerBandIntegrand T a b φ‖ ^ 2 ≤ C * (↑b - ↑a)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerBandIntegrand_norm_sq_le
+
+/--
+info: OptimizationDynamics.wienerBandIntegrand_integral : ∀ (T a b : NNReal),
+  a ≤ b →
+    b ≤ T →
+      ∀
+        (φ :
+          ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration
+              T)),
+        (fun ω ↦
+            ↑↑((OptimizationDynamics.wienerItoIntegral T) (OptimizationDynamics.wienerBandIntegrand T a b φ))
+              ω) =ᵐ[ProbabilityTheory.wienerMeasure]
+          fun ω ↦
+          OptimizationDynamics.wienerItoIntegralProcess T φ b ω - OptimizationDynamics.wienerItoIntegralProcess T φ a ω
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerBandIntegrand_integral
+
+/--
+info: OptimizationDynamics.wienerItoIntegralProcess_increment_second_moment : ∀ (T a b : NNReal),
+  a ≤ b →
+    b ≤ T →
+      ∀
+        (φ :
+          ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration
+              T)),
+        ∫ (ω : C(NNReal, ℝ)),
+            (OptimizationDynamics.wienerItoIntegralProcess T φ b ω -
+                OptimizationDynamics.wienerItoIntegralProcess T φ a ω) ^
+              2 ∂ProbabilityTheory.wienerMeasure =
+          ‖OptimizationDynamics.wienerBandIntegrand T a b φ‖ ^ 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerItoIntegralProcess_increment_second_moment
+
+/--
+info: OptimizationDynamics.wienerBandIntegrand_drift : ∀ (T a b : NNReal),
+  a ≤ b →
+    b ≤ T →
+      ∀
+        (φ :
+          ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration
+              T)),
+        OptimizationDynamics.wienerDriftProcess T (OptimizationDynamics.wienerBandIntegrand T a b φ)
+            T =ᵐ[ProbabilityTheory.wienerMeasure]
+          fun ω ↦ OptimizationDynamics.wienerDriftProcess T φ b ω - OptimizationDynamics.wienerDriftProcess T φ a ω
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerBandIntegrand_drift
+
+/--
+info: OptimizationDynamics.wienerDriftProcess_increment_second_moment_le : ∀ (T a b : NNReal),
+  a ≤ b →
+    b ≤ T →
+      ∀
+        (φ :
+          ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration
+              T)),
+        ∫ (ω : C(NNReal, ℝ)),
+            (OptimizationDynamics.wienerDriftProcess T φ b ω - OptimizationDynamics.wienerDriftProcess T φ a ω) ^
+              2 ∂ProbabilityTheory.wienerMeasure ≤
+          ↑T * ‖OptimizationDynamics.wienerBandIntegrand T a b φ‖ ^ 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerDriftProcess_increment_second_moment_le
+
+/--
+info: OptimizationDynamics.wienerItoProcess_increment_second_moment_le : ∀ (T a b : NNReal),
+  a ≤ b →
+    b ≤ T →
+      ∀ (x₀ : ℝ)
+        (β γ :
+          ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration
+              T)),
+        ∫ (ω : C(NNReal, ℝ)),
+            (OptimizationDynamics.wienerItoProcess T x₀ β γ b ω - OptimizationDynamics.wienerItoProcess T x₀ β γ a ω) ^
+              2 ∂ProbabilityTheory.wienerMeasure ≤
+          2 * ↑T * ‖OptimizationDynamics.wienerBandIntegrand T a b β‖ ^ 2 +
+            2 * ‖OptimizationDynamics.wienerBandIntegrand T a b γ‖ ^ 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerItoProcess_increment_second_moment_le
+
+/--
+info: @OptimizationDynamics.IsWienerSDESolution.exists_increment_second_moment_bound : ∀ {T : NNReal} {b σ : ℝ → ℝ} {x₀ : ℝ}
+  {X : NNReal → C(NNReal, ℝ) → ℝ}
+  {H : ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T)},
+  OptimizationDynamics.IsWienerSDESolution T b σ x₀ X H →
+    ∀ {Lb Lσ : NNReal},
+      LipschitzWith Lb b →
+        LipschitzWith Lσ σ →
+          ∃ C,
+            0 ≤ C ∧
+              ∀ (a b : NNReal),
+                a ≤ b →
+                  b ≤ T →
+                    MeasureTheory.MemLp (fun ω ↦ X b ω - X a ω) 2 ProbabilityTheory.wienerMeasure ∧
+                      ∫ (ω : C(NNReal, ℝ)), (X b ω - X a ω) ^ 2 ∂ProbabilityTheory.wienerMeasure ≤ C * (↑b - ↑a)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsWienerSDESolution.exists_increment_second_moment_bound
+
+/--
+info: OptimizationDynamics.exists_wiener_lipschitz_second_moment_bounds : ∀ (T : NNReal) {b σ : ℝ → ℝ} {Lb Lσ : NNReal},
+  LipschitzWith Lb b →
+    LipschitzWith Lσ σ →
+      ∀ (x₀ : ℝ),
+        ∃ X H,
+          OptimizationDynamics.IsWienerSDESolution T b σ x₀ X H ∧
+            (∀ᵐ (ω : C(NNReal, ℝ)) ∂ProbabilityTheory.wienerMeasure, ContinuousOn (fun t ↦ X t ω) (Set.Icc 0 T)) ∧
+              ∃ K C,
+                0 ≤ K ∧
+                  0 ≤ C ∧
+                    (∀ s ≤ T,
+                        MeasureTheory.MemLp (X s) 2 ProbabilityTheory.wienerMeasure ∧
+                          ∫ (ω : C(NNReal, ℝ)), X s ω ^ 2 ∂ProbabilityTheory.wienerMeasure ≤ K) ∧
+                      ∀ (a d : NNReal),
+                        a ≤ d →
+                          d ≤ T →
+                            MeasureTheory.MemLp (fun ω ↦ X d ω - X a ω) 2 ProbabilityTheory.wienerMeasure ∧
+                              ∫ (ω : C(NNReal, ℝ)), (X d ω - X a ω) ^ 2 ∂ProbabilityTheory.wienerMeasure ≤ C * (↑d - ↑a)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.exists_wiener_lipschitz_second_moment_bounds

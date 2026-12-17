@@ -8,6 +8,9 @@ if [[ -x .venv/bin/python ]]; then PY=.venv/bin/python; fi
 
 step() { printf '\n==> %s\n' "$*"; }
 
+step "project metadata (version, toolchain, citation)"
+"$PY" scripts/project_metadata.py check
+
 step "SPDX headers"
 "$PY" scripts/lean_headers.py
 

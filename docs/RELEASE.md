@@ -10,7 +10,10 @@ corpus, start the public history from a clean snapshot.
 1. Confirm that the release files are cleared for distribution under Apache-2.0. Preserve author
    credits and applicable notices. Keep `LICENSE`, the Lean SPDX headers checked by
    `scripts/lean_headers.py`, the project metadata, and `CITATION.cff` consistent.
-2. Set the version and release notes. Check tracked files for the former project name, links to
+2. Set the version in `docs/project.toml` and the release notes, then run
+   `python scripts/project_metadata.py sync`. It updates `CITATION.cff`, the Lake package version
+   and the README badge; the Lean version is always read from `lean-toolchain`, and CI rejects
+   copies that drift. Set `date-released` in `CITATION.cff`. Check tracked files for the former project name, links to
    private repositories, and candidate-only language. Preserve the wording of published
    references. Verify the tagged Lake example in `README.md` and the documentation page against
    the release configuration.

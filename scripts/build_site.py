@@ -30,7 +30,9 @@ from check_citations import (
     load_export,
 )
 from check_imports import CORE, scan_imports
+from knowledge_graph import site_section as knowledge_graph_section
 from lean_headers import LEAN_HEADER
+from project_metadata import MATHLIB_DOCS, lean_version, package_name
 from public_snapshot import RECEIPT, digest, verified_current, verify_receipt
 from result_publication import render_catalogue
 from result_registry import load as load_registry
@@ -38,21 +40,24 @@ from result_registry import validate as validate_registry
 from result_registry import verify_remote_reviews
 
 ROOT = Path(__file__).resolve().parent.parent
+# Primary navigation; secondary pages are linked from the footer of every page.
 NAV = (
-    ("index.html", "Overview"),
     ("mathematics.html", "Mathematics"),
     ("results.html", "Results"),
-    ("registry/index.html", "Theorem registry"),
-    ("sources.html", "Papers & sources"),
+    ("registry/index.html", "Registry"),
     ("documentation.html", "Documentation"),
-    ("citation.html", "Citation"),
-    ("people.html", "Contributors"),
 )
-TOPIC_GROUPS = {
-    "core-theory": "Core theory",
-    "applications": "Applications",
-    "supporting-mathematics": "Supporting mathematics",
-}
+FOOTER = (
+    ("sources.html", "Papers & sources"),
+    ("citation.html", "Cite"),
+    ("people.html", "People"),
+)
+GRAPH_NAV = ("graph.html", "Knowledge graph")
+REGISTRY_PAGE = re.compile(
+    r"<title>(.*?) · [^<]*</title>(.*?)<link rel=\"stylesheet\"[^>]*>.*?"
+    r'<main id="content">(.*)</main></body></html>',
+    re.DOTALL,
+)
 DECL_TAG = re.compile(r'<div class="decl(?: sorried)?" id="([^"]+)">')
 HTML_LINK = re.compile(r'href="([^"]+)"')
 HTML_ID = re.compile(r'\sid="([^"]+)"')
@@ -75,26 +80,57 @@ def list_of(items: list[str]) -> str:
     return "<ul>" + "".join(f"<li>{item}</li>" for item in items) + "</ul>"
 
 
-def page(project: str, description: str, path: str, title: str, body: str) -> str:
-    """Render the common academic site layout."""
+def page(
+    project: str,
+    description: str,
+    path: str,
+    title: str,
+    body: str,
+    *,
+    nav: tuple[tuple[str, str], ...] = NAV,
+    footer: tuple[tuple[str, str], ...] = FOOTER,
+    colophon: str = "",
+    stylesheets: tuple[str, ...] = (),
+    head: str = "",
+) -> str:
+    """Render the common academic site layout for the page at `path` (relative to the root).
+
+    Site-relative `nav` and `footer` targets are resolved from the page's directory; `colophon`
+    (release and source information) is HTML with absolute links only.
+    """
+    base = "../" * path.count("/")
+
+    def link(target: str, label: str) -> str:
+        url = target if urlsplit(target).scheme else base + target
+        return f'<a href="{escape(url, quote=True)}">{escape(label)}</a>'
+
+    def current(target: str) -> bool:
+        section = target.removesuffix("index.html")
+        return path == target or (section.endswith("/") and path.startswith(section))
+
     navigation = "".join(
-        f'<a href="{target}"'
-        + (' aria-current="page"' if path == target else "")
+        f'<a href="{base}{target}"'
+        + (' aria-current="page"' if current(target) else "")
         + f">{escape(label)}</a>"
-        for target, label in NAV
+        for target, label in nav
+    )
+    links = "".join(
+        f'<link rel="stylesheet" href="{base}{escape(sheet)}">'
+        for sheet in ("style.css", *stylesheets)
     )
     return (
         '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         f'<meta name="description" content="{escape(description, quote=True)}">'
-        f"<title>{escape(title)} · {escape(project)}</title>"
-        '<link rel="stylesheet" href="style.css"></head><body>'
+        f"<title>{escape(title)} · {escape(project)}</title>{head}{links}</head><body>"
         '<a class="skip" href="#content">Skip to content</a>'
-        f'<header><div class="shell"><a class="wordmark" href="index.html">{escape(project)}</a>'
+        f'<header><div class="shell"><a class="wordmark" href="{base}index.html">'
+        f"{escape(project)}</a>"
         f'<nav aria-label="Project">{navigation}</nav></div></header>'
         f'<main class="shell" id="content">{body}</main>'
-        '<footer class="shell"><a href="citation.html">Cite the library</a>'
-        '<a href="people.html#contribute">Contribute</a></footer>'
+        f'<footer><div class="shell"><nav aria-label="More">'
+        f"{''.join(link(target, label) for target, label in footer)}</nav>"
+        f'<p class="colophon">{colophon}</p></div></footer>'
         "</body></html>\n"
     )
 
@@ -154,7 +190,7 @@ def upstream_links(
         if source := (dependency_sources or {}).get(prefix):
             target = f"{source}/{relative.removesuffix('.html')}.lean"
         elif prefix in external:
-            target = f"https://leanprover-community.github.io/mathlib4_docs/{relative}"
+            target = f"{MATHLIB_DOCS}{relative}"
             if url.fragment:
                 target += f"#{url.fragment}"
         else:
@@ -198,6 +234,7 @@ def copy_api(
     dependency_sources: dict[str, str] | None = None,
 ) -> None:
     """Copy the generated web assets and add links back to indexed results."""
+    namespaces = {module.split(".")[0] for module in modules}
     for source in sorted(api.rglob("*")):
         if source.is_symlink():
             raise ValueError(f"Unexpected symlink in API docs: {source.relative_to(api)}")
@@ -206,10 +243,12 @@ def copy_api(
         path = source.relative_to(api)
         if source.suffix not in ASSET_SUFFIXES:
             raise ValueError(f"Unexpected file in API docs: {path}")
-        if path.name.startswith("declaration-data-OptimizationDynamics"):
-            module = path.name.removeprefix("declaration-data-").removesuffix(".bmp")
-            if module not in modules:
-                raise ValueError(f"Search data includes a module outside the release: {module}")
+        module = path.name.removeprefix("declaration-data-").removesuffix(".bmp")
+        project_data = path.name.startswith("declaration-data-") and (
+            module.split(".")[0] in namespaces
+        )
+        if project_data and module not in modules:
+            raise ValueError(f"Search data includes a module outside the release: {module}")
         target = output / "api" / path
         target.parent.mkdir(parents=True, exist_ok=True)
         if path.suffix != ".html":
@@ -421,15 +460,22 @@ def render_sources(
         articles.append(
             list_of([href(f"#{anchor(key)}", bib[key].title()) for key in sorted(papers)])
         )
+        articles.append("<h2>All sources</h2>")
+
+    def results(label: str, names: list[str]) -> str:
+        links = (
+            href(f"results.html#{anchor(name)}", name.removeprefix("OptimizationDynamics."))
+            for name in names
+        )
+        return f'<p class="annotation">{label}: {" · ".join(links)}</p>' if names else ""
+
     for key, entry in sorted(bib.items()):
-        uses = [href(f"results.html#{anchor(name)}", name) for name in sorted(referred[key])]
-        related = [href(f"results.html#{anchor(name)}", name) for name in papers.get(key, [])]
         articles.append(
             f'<article class="reference" id="{escape(anchor(key))}">'
-            f"<h2>{href(source_url(entry), entry.title())}</h2>"
+            f"<h3>{href(source_url(entry), entry.title())}</h3>"
             f"<p>{bibliography_credit(entry)}</p>"
-            + (f"<p>Formal literature citations</p>{list_of(uses)}" if uses else "")
-            + (f"<p>Associated formal results</p>{list_of(related)}" if related else "")
+            + results("Formalized", sorted(referred[key]))
+            + results("Associated results", papers.get(key, []))
             + "</article>"
         )
     return "".join(articles)
@@ -481,7 +527,7 @@ def render_people(
             f'<ul class="areas collaborators">{collaborator_cards}</ul></section>'
         )
     return f"""
-        <h1>Contributors</h1><p class="intro">{escape(introduction.strip())}</p>
+        <h1>People</h1><p class="intro">{escape(" ".join(introduction.split()))}</p>
         <p>The corresponding papers, declarations, and citations record authorship of individual
         mathematical results.
         {href("results.html", "Formalized results")} ·
@@ -497,8 +543,19 @@ def render_people(
         </section>"""
 
 
-def build(root: Path, output: Path, *, preview: bool, current: bool = False) -> None:
-    """Assemble local HTML and verified API links from a single candidate."""
+def build(
+    root: Path,
+    output: Path,
+    *,
+    preview: bool,
+    current: bool = False,
+    knowledge_graph: Path | None = None,
+) -> None:
+    """Assemble local HTML and verified API links from a single candidate.
+
+    `knowledge_graph` is an export of `lake exe knowledgegraph`; when given, the site gains the
+    interactive knowledge graph page (`scripts/knowledge_graph.py`).
+    """
     config = tomllib.loads((root / "docs/project.toml").read_text(encoding="utf-8"))
     project = config["project"]
     version, repository = project["version"], project["repository"]
@@ -534,11 +591,13 @@ def build(root: Path, output: Path, *, preview: bool, current: bool = False) -> 
             raise ValueError(f"Unexpected module in provenance export: {record.module}")
     papers = related_papers(config.get("papers", {}), bib, api)
 
-    topic_sections: dict[str, list[str]] = {group: [] for group in TOPIC_GROUPS}
+    groups: dict[str, str] = config["topic_groups"]
+    featured = next(iter(groups))
+    topic_sections: dict[str, list[str]] = {group: [] for group in groups}
     cards = []
     for topic in config["topics"]:
         group = topic["group"]
-        if group not in TOPIC_GROUPS:
+        if group not in groups:
             raise ValueError(f"Unknown topic group {group!r} for {topic['id']}")
         links = []
         for name in topic["declarations"]:
@@ -550,18 +609,18 @@ def build(root: Path, output: Path, *, preview: bool, current: bool = False) -> 
             f'<section class="topic" id="{escape(topic["id"])}"><h3>{escape(topic["title"])}</h3>'
             f"<p>{escape(topic['summary'])}</p>{list_of(links)}</section>"
         )
-        if group == "core-theory":
+        if group == featured:
             link = href("mathematics.html#" + anchor(topic["id"]), topic["title"])
             cards.append(f"<li><h3>{link}</h3><p>{escape(topic['summary'])}</p></li>")
     mathematics = "".join(
         f'<section id="{group}"><h2>{title}</h2>{"".join(topic_sections[group])}</section>'
-        for group, title in TOPIC_GROUPS.items()
+        for group, title in groups.items()
         if topic_sections[group]
     )
     further_topics = " · ".join(
         href(f"mathematics.html#{group}", title)
-        for group, title in TOPIC_GROUPS.items()
-        if group != "core-theory" and topic_sections[group]
+        for group, title in groups.items()
+        if group != featured and topic_sections[group]
     )
     people_page = render_people(
         config["people_page"]["introduction"],
@@ -572,8 +631,10 @@ def build(root: Path, output: Path, *, preview: bool, current: bool = False) -> 
     github = f"https://github.com/{repository}"
     source_revision = revision or ("main" if preview else f"v{version}")
     status = f"v{version} release candidate" if preview else f"v{version}"
+    lean = escape(lean_version(root))
+    package = escape(package_name(root))
     release = (
-        href(f"{github}/tree/{revision}", "Verified development snapshot")
+        href(f"{github}/tree/{revision}", f"Development snapshot {(revision or '')[:7]}")
         if current
         else escape(status)
         if preview
@@ -587,36 +648,51 @@ def build(root: Path, output: Path, *, preview: bool, current: bool = False) -> 
     sample_source = (root / "docs/GettingStarted.lean").read_text(encoding="utf-8")
     sample = escape(sample_source.removeprefix(LEAN_HEADER))
     if preview:
-        installation = """
+        installation = f"""
             <p>Add the path to your private checkout to your Lake configuration and run
             <code>lake update</code>.</p>
-            <pre><code>require OptimizationDynamics from "../OptimizationDynamics"</code></pre>"""
+            <pre><code>require {package} from "../{package}"</code></pre>"""
     else:
         installation = f"""
             <p>Add this verified version to your Lake configuration.
             Run <code>lake update</code> and
             <code>lake exe cache get</code>.</p>
-            <pre><code>require OptimizationDynamics from git
+            <pre><code>require {package} from git
   "{escape(github)}.git" @ "{escape(source_revision)}"</code></pre>"""
-    theory_link = href("theory.html", "Follow theorem chains")
+    nav = NAV if knowledge_graph is None else (*NAV[:2], GRAPH_NAV, *NAV[2:])
+    actions = [
+        href("mathematics.html", "Explore the mathematics"),
+        *([] if knowledge_graph is None else [href("graph.html", "Knowledge graph")]),
+        href("results.html", "Browse results"),
+    ]
+    maintainers = [escape(p["name"]) for p in config["people"] if p["role"] == "maintainer"]
+    byline = (
+        f'<p class="byline">Maintained by {" and ".join(maintainers)} · '
+        f"{href('people.html', 'People')}</p>"
+        if maintainers
+        else ""
+    )
+    colophon = f"{release} · Lean {lean} · {href(github, 'Source on GitHub')}"
+    sections = " · ".join(
+        href(f"#{group}", title) for group, title in groups.items() if topic_sections[group]
+    )
     values = {
         "index.html": (
             "Overview",
             f"""
-            <section class="hero"><div><h1>{escape(project["title"])}</h1>
+            <section class="hero"><h1>{escape(project["title"])}</h1>
             <p class="intro">{escape(project["description"])}</p>
-            <div class="actions">{href("mathematics.html", "Explore the mathematics")}
-            {href("results.html", "Browse results")}</div></div>
-            <aside><h2>From operators to convergence</h2>
-            <p>Variational inequalities describe the problem. Proximal geometry shapes the
-            algorithm. Convergence theorems explain what its iterates guarantee.</p>
-            <p>{release} · Lean {escape(project["lean"])}</p></aside></section>
-            <h2>Core theory</h2><ul class="areas">{"".join(cards)}</ul>
-            <p>{further_topics}</p>""",
+            <p>{escape(config["site"]["lead"])}</p>
+            <div class="actions">{"".join(actions)}</div>{byline}</section>
+            <h2>{escape(groups[featured])}</h2><ul class="areas">{"".join(cards)}</ul>
+            <p>Further: {further_topics}</p>""",
         ),
         "mathematics.html": (
             "Mathematics",
-            f"<h1>Mathematics</h1><p>{theory_link}</p>{mathematics}",
+            f"""<h1>Mathematics</h1>
+            <p class="intro">The library's topics and their central results.</p>
+            <p class="toc">{sections} · {href("theory.html", "Theorem chains")}</p>
+            {mathematics}""",
         ),
         "results.html": ("Results", render_results(export, api, bib, papers, literature.results)),
         "sources.html": (
@@ -627,30 +703,28 @@ def build(root: Path, output: Path, *, preview: bool, current: bool = False) -> 
             "Documentation",
             f"""
             <h1>Documentation</h1>
-            <p class="intro">Use the library with Lean {escape(project["lean"])}.</p>
-            <p>{href("api/index.html", "Lean API reference")} ·
+            <p class="intro">Use the library with Lean {lean}.</p>
+            <p class="toc">{href("api/index.html", "API reference")} ·
             {href("theory.html", "Theorem chains and coverage")} ·
-            {href("literature.html", "Literature names")}</p><h2>Install</h2>
-            {installation}
+            {href("literature.html", "Literature names")} ·
+            {href("design.html", "Design")}</p>
+            <h2>Install</h2>{installation}
             <h2>Try a proof</h2><pre><code>{sample}</code></pre>
-            <p>Use <code>import OptimizationDynamics</code> for the VI foundations and
-            mirror descent and Mirror-Prox iterations. Import convergence, game, and PDE results
-            from their specific modules. <code>OptimizationDynamics.All</code> covers the reusable
-            library.</p>""",
+            {MARKDOWN.render(config["site"]["usage"])}""",
         ),
         "citation.html": (
-            "Citation",
+            "Cite",
             f"""
-            <h1>Citation</h1><p class="intro">Cite the software by version or commit. For an
-            individual theorem, also credit its mathematical source.</p>
-            <p>{escape(project["title"])}, {release}. Lean {escape(project["lean"])}.
+            <h1>Cite</h1><p class="intro">Cite the software by version or
+            commit. For an individual theorem, also credit its mathematical source.</p>
+            <p>{escape(project["title"])}, {release}. Lean {lean}.
             {escape(project["license"])}.</p>
             {doi_html}
-            <p>{href("CITATION.cff", "Software citation file")} ·
-            {href("registry/index.html", "Independent theorem citations")} ·
+            <p class="toc">{href("CITATION.cff", "Software citation file")} ·
+            {href("registry/index.html", "Theorem citations")} ·
             {href("sources.html", "Mathematical sources")}</p>""",
         ),
-        "people.html": ("Contributors", people_page),
+        "people.html": ("People", people_page),
     }
     guide_links = {
         "CONTRIBUTING.md": "contributing.html",
@@ -720,6 +794,7 @@ def build(root: Path, output: Path, *, preview: bool, current: bool = False) -> 
             policy,
             publications=publications,
             verification=verification,
+            statement=MARKDOWN.render,
         )
         results = records.keys() | papers.keys() | {tag.decl for tag in export.classifications}
         dependency_sources = {}
@@ -738,19 +813,31 @@ def build(root: Path, output: Path, *, preview: bool, current: bool = False) -> 
         )
         for name in ("style.css", "results.js"):
             shutil.copyfile(root / "site" / name, staged / name)
-        shutil.copyfile(root / "CITATION.cff", staged / "CITATION.cff")
-        for path, (title, body) in values.items():
-            content = page(project["title"], project["description"], path, title, body)
-            (staged / path).write_text(content, encoding="utf-8")
-        for registry_page in (staged / "registry").rglob("*.html"):
-            parent = registry_page.parent.relative_to(staged).as_posix()
-            home = posixpath.relpath("index.html", parent)
-            document = registry_page.read_text(encoding="utf-8")
-            registry_page.write_text(
-                document.replace(
-                    "</header>", href(home, "Academic documentation") + "</header>", 1
+        stylesheets: dict[str, tuple[str, ...]] = {}
+        if knowledge_graph is not None:
+            values[GRAPH_NAV[0]] = (
+                GRAPH_NAV[1],
+                knowledge_graph_section(
+                    root, knowledge_graph, staged, revision or stamp.get("source_commit")
                 ),
-                encoding="utf-8",
+            )
+            stylesheets[GRAPH_NAV[0]] = ("graph/graph.css",)
+        shutil.copyfile(root / "CITATION.cff", staged / "CITATION.cff")
+        shell = partial(page, project["title"], project["description"], nav=nav, colophon=colophon)
+        for path, (title, body) in values.items():
+            content = shell(path, title, body, stylesheets=stylesheets.get(path, ()))
+            (staged / path).write_text(content, encoding="utf-8")
+        (staged / "registry/registry.css").unlink()
+        # The registry renderer writes standalone pages (as archived in research releases);
+        # on the site they share the site's header, footer and stylesheet.
+        for registry_page in (staged / "registry").rglob("*.html"):
+            path = registry_page.relative_to(staged).as_posix()
+            match = REGISTRY_PAGE.search(registry_page.read_text(encoding="utf-8"))
+            if match is None:
+                raise ValueError(f"Unexpected registry page layout: {path}")
+            title, head, body = match.groups()
+            registry_page.write_text(
+                shell(path, unescape(title), body, head=head), encoding="utf-8"
             )
         registry_pages = {
             path.relative_to(staged).as_posix() for path in (staged / "registry").rglob("*.html")
@@ -769,6 +856,8 @@ def build(root: Path, output: Path, *, preview: bool, current: bool = False) -> 
         }
         checks = set(values) | {"registry/index.html", "registry/catalogue.json", "CITATION.cff"}
         checks.update(name for name in files if name.endswith((".css", ".js")))
+        if "graph/data/meta.json" in files:
+            checks.add("graph/data/meta.json")
         if "api/index.html" in files:
             checks.add("api/index.html")
         for publication in publications["publications"]:
@@ -799,12 +888,21 @@ def main(argv: list[str] | None = None) -> int:
         "--private-preview", action="store_true", help="build a local draft for review"
     )
     parser.add_argument("--verified-current", action="store_true")
+    parser.add_argument(
+        "--knowledge-graph",
+        type=Path,
+        help="export of `lake exe knowledgegraph` (see scripts/knowledge_graph.py extract)",
+    )
     args = parser.parse_args(argv)
     try:
         if args.private_preview and args.verified_current:
             raise ValueError("Choose private preview or verified current mode")
         build(
-            ROOT, args.output.resolve(), preview=args.private_preview, current=args.verified_current
+            ROOT,
+            args.output.resolve(),
+            preview=args.private_preview,
+            current=args.verified_current,
+            knowledge_graph=args.knowledge_graph.resolve() if args.knowledge_graph else None,
         )
     except (OSError, ValueError, TypeError, KeyError) as error:
         print(f"Site: {error}", file=sys.stderr)

@@ -214,12 +214,34 @@ jobs:
         with:
           path: docbuild/.lake/release-api
           key: ${{ runner.os }}-academic-api-${{ steps.api-key.outputs.key }}
+      - name: Fingerprint the knowledge graph inputs
+        id: graph-key
+        run: echo "key=$(python scripts/knowledge_graph.py cache-key)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/knowledge-graph
+          key: ${{ runner.os }}-knowledge-graph-${{ steps.graph-key.outputs.key }}
+      # The graph is derived documentation: a failure here never blocks publication of the
+      # registry; the site is then built without the graph page (see knowledge-graph.yml).
+      - name: Export the knowledge graph from the compiled Lean environment
+        id: graph
+        continue-on-error: true
+        run: python scripts/knowledge_graph.py extract --reuse
       - name: Build the complete academic website with its permanent theorem registry
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          GRAPH_OUTCOME: ${{ steps.graph.outcome }}
         run: |
+          graph=()
+          if [[ "$GRAPH_OUTCOME" == success ]]; then
+            graph=(--knowledge-graph .lake/knowledge-graph/declarations.jsonl)
+          fi
           python scripts/build_api.py --verified-current
-          python scripts/build_site.py --verified-current "$RUNNER_TEMP/site"
+          if ! python scripts/build_site.py --verified-current "${graph[@]}" "$RUNNER_TEMP/site"; then
+            [[ ${#graph[@]} -gt 0 ]] || exit 1
+            echo "::warning::Knowledge graph page failed; publishing the site without it."
+            python scripts/build_site.py --verified-current "$RUNNER_TEMP/site"
+          fi
           python scripts/check_scholarly_content.py --generated "$RUNNER_TEMP/site"
       - name: Record the exact deployment artifact
         id: manifest

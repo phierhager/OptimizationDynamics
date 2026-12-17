@@ -72,3 +72,10 @@ lean_exe results where
   srcDir := "scripts"
   root := `Results
   supportInterpreter := true
+
+/-- `lake exe knowledgegraph` exports the compiled declaration dependency graph of the library and
+mathlib for the interactive knowledge graph (`scripts/knowledge_graph.py`). -/
+lean_exe knowledgegraph where
+  srcDir := "scripts"
+  root := `KnowledgeGraph
+  supportInterpreter := true

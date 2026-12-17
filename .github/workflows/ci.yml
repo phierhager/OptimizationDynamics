@@ -44,6 +44,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements-dev.txt
+      - name: Version, toolchain and citation metadata agree with their sources
+        run: python scripts/project_metadata.py check
       - run: ruff check scripts
       - run: ruff format --check scripts
       - run: mypy

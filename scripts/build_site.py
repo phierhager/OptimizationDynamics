@@ -39,15 +39,16 @@ from result_registry import validate as validate_registry
 from result_registry import verify_remote_reviews
 
 ROOT = Path(__file__).resolve().parent.parent
+# Primary navigation; secondary pages are linked from the footer of every page.
 NAV = (
-    ("index.html", "Overview"),
     ("mathematics.html", "Mathematics"),
     ("results.html", "Results"),
-    ("registry/index.html", "Theorem registry"),
-    ("sources.html", "Papers & sources"),
+    ("registry/index.html", "Registry"),
     ("documentation.html", "Documentation"),
-    ("citation.html", "Citation"),
-    ("people.html", "Contributors"),
+)
+FOOTER = (
+    ("sources.html", "Papers & sources"),
+    ("citation.html", "Cite & contribute"),
 )
 TOPIC_GROUPS = {
     "core-theory": "Core theory",
@@ -55,6 +56,11 @@ TOPIC_GROUPS = {
     "supporting-mathematics": "Supporting mathematics",
 }
 GRAPH_NAV = ("graph.html", "Knowledge graph")
+REGISTRY_PAGE = re.compile(
+    r"<title>(.*?) · [^<]*</title>(.*?)<link rel=\"stylesheet\"[^>]*>.*?"
+    r'<main id="content">(.*)</main></body></html>',
+    re.DOTALL,
+)
 DECL_TAG = re.compile(r'<div class="decl(?: sorried)?" id="([^"]+)">')
 HTML_LINK = re.compile(r'href="([^"]+)"')
 HTML_ID = re.compile(r'\sid="([^"]+)"')
@@ -85,28 +91,49 @@ def page(
     body: str,
     *,
     nav: tuple[tuple[str, str], ...] = NAV,
+    footer: tuple[tuple[str, str], ...] = FOOTER,
+    colophon: str = "",
     stylesheets: tuple[str, ...] = (),
+    head: str = "",
 ) -> str:
-    """Render the common academic site layout."""
+    """Render the common academic site layout for the page at `path` (relative to the root).
+
+    Site-relative `nav` and `footer` targets are resolved from the page's directory; `colophon`
+    (release and source information) is HTML with absolute links only.
+    """
+    base = "../" * path.count("/")
+
+    def link(target: str, label: str) -> str:
+        url = target if urlsplit(target).scheme else base + target
+        return f'<a href="{escape(url, quote=True)}">{escape(label)}</a>'
+
+    def current(target: str) -> bool:
+        section = target.removesuffix("index.html")
+        return path == target or (section.endswith("/") and path.startswith(section))
+
     navigation = "".join(
-        f'<a href="{target}"'
-        + (' aria-current="page"' if path == target else "")
+        f'<a href="{base}{target}"'
+        + (' aria-current="page"' if current(target) else "")
         + f">{escape(label)}</a>"
         for target, label in nav
     )
-    extra = "".join(f'<link rel="stylesheet" href="{escape(href_)}">' for href_ in stylesheets)
+    links = "".join(
+        f'<link rel="stylesheet" href="{base}{escape(sheet)}">'
+        for sheet in ("style.css", *stylesheets)
+    )
     return (
         '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         f'<meta name="description" content="{escape(description, quote=True)}">'
-        f"<title>{escape(title)} · {escape(project)}</title>"
-        f'<link rel="stylesheet" href="style.css">{extra}</head><body>'
+        f"<title>{escape(title)} · {escape(project)}</title>{head}{links}</head><body>"
         '<a class="skip" href="#content">Skip to content</a>'
-        f'<header><div class="shell"><a class="wordmark" href="index.html">{escape(project)}</a>'
+        f'<header><div class="shell"><a class="wordmark" href="{base}index.html">'
+        f"{escape(project)}</a>"
         f'<nav aria-label="Project">{navigation}</nav></div></header>'
         f'<main class="shell" id="content">{body}</main>'
-        '<footer class="shell"><a href="citation.html">Cite the library</a>'
-        '<a href="people.html#contribute">Contribute</a></footer>'
+        f'<footer><div class="shell"><nav aria-label="More">'
+        f"{''.join(link(target, label) for target, label in footer)}</nav>"
+        f'<p class="colophon">{colophon}</p></div></footer>'
         "</body></html>\n"
     )
 
@@ -433,15 +460,22 @@ def render_sources(
         articles.append(
             list_of([href(f"#{anchor(key)}", bib[key].title()) for key in sorted(papers)])
         )
+        articles.append("<h2>All sources</h2>")
+
+    def results(label: str, names: list[str]) -> str:
+        links = (
+            href(f"results.html#{anchor(name)}", name.removeprefix("OptimizationDynamics."))
+            for name in names
+        )
+        return f'<p class="annotation">{label}: {" · ".join(links)}</p>' if names else ""
+
     for key, entry in sorted(bib.items()):
-        uses = [href(f"results.html#{anchor(name)}", name) for name in sorted(referred[key])]
-        related = [href(f"results.html#{anchor(name)}", name) for name in papers.get(key, [])]
         articles.append(
             f'<article class="reference" id="{escape(anchor(key))}">'
-            f"<h2>{href(source_url(entry), entry.title())}</h2>"
+            f"<h3>{href(source_url(entry), entry.title())}</h3>"
             f"<p>{bibliography_credit(entry)}</p>"
-            + (f"<p>Formal literature citations</p>{list_of(uses)}" if uses else "")
-            + (f"<p>Associated formal results</p>{list_of(related)}" if related else "")
+            + results("Formalized", sorted(referred[key]))
+            + results("Associated results", papers.get(key, []))
             + "</article>"
         )
     return "".join(articles)
@@ -493,7 +527,7 @@ def render_people(
             f'<ul class="areas collaborators">{collaborator_cards}</ul></section>'
         )
     return f"""
-        <h1>Contributors</h1><p class="intro">{escape(introduction.strip())}</p>
+        <h2 id="people">People</h2><p>{escape(introduction.strip())}</p>
         <p>The corresponding papers, declarations, and citations record authorship of individual
         mathematical results.
         {href("results.html", "Formalized results")} ·
@@ -621,30 +655,34 @@ def build(
             <code>lake exe cache get</code>.</p>
             <pre><code>require OptimizationDynamics from git
   "{escape(github)}.git" @ "{escape(source_revision)}"</code></pre>"""
-    theory_link = href("theory.html", "Follow theorem chains")
-    nav = NAV if knowledge_graph is None else (*NAV[:4], GRAPH_NAV, *NAV[4:])
-    graph_action = (
-        "" if knowledge_graph is None else href("graph.html", "Explore the knowledge graph")
+    nav = NAV if knowledge_graph is None else (*NAV[:2], GRAPH_NAV, *NAV[2:])
+    actions = [
+        href("mathematics.html", "Explore the mathematics"),
+        *([] if knowledge_graph is None else [href("graph.html", "Knowledge graph")]),
+        href("results.html", "Browse results"),
+    ]
+    colophon = f"{release} · Lean {escape(project['lean'])} · {href(github, 'Source on GitHub')}"
+    sections = " · ".join(
+        href(f"#{group}", title) for group, title in TOPIC_GROUPS.items() if topic_sections[group]
     )
     values = {
         "index.html": (
             "Overview",
             f"""
-            <section class="hero"><div><h1>{escape(project["title"])}</h1>
+            <section class="hero"><h1>{escape(project["title"])}</h1>
             <p class="intro">{escape(project["description"])}</p>
-            <div class="actions">{href("mathematics.html", "Explore the mathematics")}
-            {href("results.html", "Browse results")}
-            {graph_action}</div></div>
-            <aside><h2>From operators to convergence</h2>
             <p>Variational inequalities describe the problem. Proximal geometry shapes the
             algorithm. Convergence theorems explain what its iterates guarantee.</p>
-            <p>{release} · Lean {escape(project["lean"])}</p></aside></section>
+            <div class="actions">{"".join(actions)}</div></section>
             <h2>Core theory</h2><ul class="areas">{"".join(cards)}</ul>
-            <p>{further_topics}</p>""",
+            <p>Further: {further_topics}</p>""",
         ),
         "mathematics.html": (
             "Mathematics",
-            f"<h1>Mathematics</h1><p>{theory_link}</p>{mathematics}",
+            f"""<h1>Mathematics</h1>
+            <p class="intro">The library's topics and their central results.</p>
+            <p class="toc">{sections} · {href("theory.html", "Theorem chains")}</p>
+            {mathematics}""",
         ),
         "results.html": ("Results", render_results(export, api, bib, papers, literature.results)),
         "sources.html": (
@@ -656,10 +694,11 @@ def build(
             f"""
             <h1>Documentation</h1>
             <p class="intro">Use the library with Lean {escape(project["lean"])}.</p>
-            <p>{href("api/index.html", "Lean API reference")} ·
+            <p class="toc">{href("api/index.html", "API reference")} ·
             {href("theory.html", "Theorem chains and coverage")} ·
-            {href("literature.html", "Literature names")}</p><h2>Install</h2>
-            {installation}
+            {href("literature.html", "Literature names")} ·
+            {href("design.html", "Design")}</p>
+            <h2>Install</h2>{installation}
             <h2>Try a proof</h2><pre><code>{sample}</code></pre>
             <p>Use <code>import OptimizationDynamics</code> for the VI foundations and
             mirror descent and Mirror-Prox iterations. Import convergence, game, and PDE results
@@ -667,18 +706,18 @@ def build(
             library.</p>""",
         ),
         "citation.html": (
-            "Citation",
+            "Cite & contribute",
             f"""
-            <h1>Citation</h1><p class="intro">Cite the software by version or commit. For an
-            individual theorem, also credit its mathematical source.</p>
+            <h1>Cite &amp; contribute</h1><p class="intro">Cite the software by version or
+            commit. For an individual theorem, also credit its mathematical source.</p>
             <p>{escape(project["title"])}, {release}. Lean {escape(project["lean"])}.
             {escape(project["license"])}.</p>
             {doi_html}
-            <p>{href("CITATION.cff", "Software citation file")} ·
-            {href("registry/index.html", "Independent theorem citations")} ·
-            {href("sources.html", "Mathematical sources")}</p>""",
+            <p class="toc">{href("CITATION.cff", "Software citation file")} ·
+            {href("registry/index.html", "Theorem citations")} ·
+            {href("sources.html", "Mathematical sources")}</p>
+            {people_page}""",
         ),
-        "people.html": ("Contributors", people_page),
     }
     guide_links = {
         "CONTRIBUTING.md": "contributing.html",
@@ -748,6 +787,7 @@ def build(
             policy,
             publications=publications,
             verification=verification,
+            statement=MARKDOWN.render,
         )
         results = records.keys() | papers.keys() | {tag.decl for tag in export.classifications}
         dependency_sources = {}
@@ -776,26 +816,21 @@ def build(
             )
             stylesheets[GRAPH_NAV[0]] = ("graph/graph.css",)
         shutil.copyfile(root / "CITATION.cff", staged / "CITATION.cff")
+        shell = partial(page, project["title"], project["description"], nav=nav, colophon=colophon)
         for path, (title, body) in values.items():
-            content = page(
-                project["title"],
-                project["description"],
-                path,
-                title,
-                body,
-                nav=nav,
-                stylesheets=stylesheets.get(path, ()),
-            )
+            content = shell(path, title, body, stylesheets=stylesheets.get(path, ()))
             (staged / path).write_text(content, encoding="utf-8")
+        (staged / "registry/registry.css").unlink()
+        # The registry renderer writes standalone pages (as archived in research releases);
+        # on the site they share the site's header, footer and stylesheet.
         for registry_page in (staged / "registry").rglob("*.html"):
-            parent = registry_page.parent.relative_to(staged).as_posix()
-            home = posixpath.relpath("index.html", parent)
-            document = registry_page.read_text(encoding="utf-8")
+            path = registry_page.relative_to(staged).as_posix()
+            match = REGISTRY_PAGE.search(registry_page.read_text(encoding="utf-8"))
+            if match is None:
+                raise ValueError(f"Unexpected registry page layout: {path}")
+            title, head, body = match.groups()
             registry_page.write_text(
-                document.replace(
-                    "</header>", href(home, "Academic documentation") + "</header>", 1
-                ),
-                encoding="utf-8",
+                shell(path, unescape(title), body, head=head), encoding="utf-8"
             )
         registry_pages = {
             path.relative_to(staged).as_posix() for path in (staged / "registry").rglob("*.html")

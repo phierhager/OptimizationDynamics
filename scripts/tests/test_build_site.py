@@ -4,8 +4,10 @@ import pytest
 
 from bibtex import Entry
 from build_site import (
+    NAV,
     api_declarations,
     copy_api,
+    page,
     related_papers,
     render_people,
     render_results,
@@ -226,3 +228,21 @@ def test_api_root_and_pinned_dependency_links_resolve(tmp_path: Path) -> None:
     verify_project_links(
         output, {p.relative_to(output).as_posix() for p in (output / "api").rglob("*.html")}
     )
+
+
+def test_page_shell_resolves_nested_paths_and_marks_the_section() -> None:
+    html = page(
+        "Project",
+        "Description",
+        "registry/ODR-1/v1.html",
+        "A result",
+        "<h1>A result</h1>",
+        colophon='<a href="https://github.com/o/r">Source</a>',
+    )
+    assert '<link rel="stylesheet" href="../../style.css">' in html
+    assert '<a class="wordmark" href="../../index.html">' in html
+    assert '<a href="../../registry/index.html" aria-current="page">Registry</a>' in html
+    assert '<a href="../../mathematics.html">Mathematics</a>' in html
+    assert '<a href="../../sources.html">Papers &amp; sources</a>' in html
+    assert '<a href="https://github.com/o/r">Source</a>' in html
+    assert len(NAV) <= 5

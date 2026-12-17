@@ -13,6 +13,7 @@ import tempfile
 import uuid
 import zipfile
 import zlib
+from collections.abc import Callable
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
@@ -249,8 +250,13 @@ def theorem_page(
     publications: Json,
     bibliography: set[str],
     verification: Json | None = None,
+    statement: Callable[[str], str] | None = None,
 ) -> str:
-    """Show assumptions, verification boundaries, novelty evidence and versioned citations."""
+    """Show assumptions, verification boundaries, novelty evidence and versioned citations.
+
+    `statement` renders the human-readable statement as HTML blocks (for example from its
+    Markdown); by default it is shown verbatim, as in the archived research release.
+    """
     is_citable = not readiness(rev, bibliography)
     review_status = assurance(record, rev, reviews, policy)
     status = {
@@ -322,7 +328,12 @@ def theorem_page(
     versions = " · ".join(
         f'<a href="v{r["version"]}.html">v{r["version"]}</a>' for r in record["revisions"]
     )
-    readable_statement = escape(rev["statement"] or "Human-readable statement awaits review.")
+    readable = rev["statement"] or "Human-readable statement awaits review."
+    readable_statement = (
+        f'<p class="statement">{escape(readable)}</p>'
+        if statement is None
+        else f'<div class="statement">{statement(readable)}</div>'
+    )
     assessment = escape(
         rev["novelty"]["assessment"] or "Unassessed; provenance tags do not establish novelty."
     )
@@ -353,7 +364,7 @@ def theorem_page(
         f"<p>Permanent identity:"
         f" <code>{escape(identifier(record, rev))}</code></p><p>Versions: {versions}</p>"
         "<h2>Mathematical statement</h2>"
-        f'<p class="statement">{readable_statement}</p>'
+        f"{readable_statement}"
         "<h2>Assumptions</h2>"
         + (
             f"<ul>{assumptions}</ul>"
@@ -426,8 +437,12 @@ def render_catalogue(
     *,
     publications: Json,
     verification: list[Json] | None = None,
+    statement: Callable[[str], str] | None = None,
 ) -> None:
-    """Write catalogue files into an existing staging directory."""
+    """Write catalogue files into an existing staging directory.
+
+    `statement` optionally renders statements as HTML blocks (see `theorem_page`).
+    """
     bibliography = {entry.key for entry in parse(read_file(root, "docs/references.bib").decode())}
     repository = catalogue["repository"]
     cards, search, all_csl, all_bib = [], [], [], []
@@ -453,6 +468,7 @@ def render_catalogue(
                         ),
                         None,
                     ),
+                    statement=statement,
                 ),
                 encoding="utf-8",
             )
@@ -524,7 +540,11 @@ def render_catalogue(
                 if publication
                 else ""
             )
-            + f"<p>{escape(rev['statement'])}</p>"
+            + (
+                f"<p>{escape(rev['statement'])}</p>"
+                if statement is None
+                else f'<div class="summary">{statement(rev["statement"])}</div>'
+            )
             + f'<p class="search-text">{escape(searchable)}</p></li>'
         )
         search.append(

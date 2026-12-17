@@ -254,8 +254,9 @@ academic documentation. There is one Pages publisher.
 
 Continuously verified documentation uses a committed mathematical snapshot and immutable source
 links. This does not claim a new tagged software release or fabricate a release receipt. API caches
-are keyed by mathematical sources, build pins, bibliography and generator inputs; ledger-only
-updates reuse the matching API reference. All generated pages undergo content and link checks.
+are keyed by the documented library modules, build pins, bibliography, the repository and version
+used in source links, and the generator. Changes to ledgers, tests, examples, executables or site
+text reuse the matching API reference. All generated pages undergo content and link checks.
 The deployment includes a checksummed manifest, and the final job downloads the live homepage,
 academic sections, catalogue, published theorem citations and assets to compare actual served bytes.
 

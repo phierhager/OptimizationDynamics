@@ -10,7 +10,7 @@ import tempfile
 import tomllib
 from pathlib import Path
 
-from check_imports import scan_imports
+from check_imports import CORE, scan_imports
 from public_snapshot import (
     RECEIPT,
     digest,
@@ -25,22 +25,31 @@ API_OUTPUT = Path("docbuild/.lake/release-api")
 
 
 def inputs_fingerprint(root: Path) -> str:
-    """Key API caches by mathematical sources, build pins, bibliography and generator code."""
-    paths = {p for p in source_paths(root) if p.endswith(".lean")}
-    paths.update(
-        {
-            "lean-toolchain",
-            "lake-manifest.json",
-            "docbuild/lakefile.toml",
-            "docbuild/lake-manifest.json",
-            "docs/references.bib",
-            "docs/project.toml",
-            "scripts/build_api.py",
-        }
-    )
-    return digest(
-        json.dumps({p: digest(read_file(root, p)) for p in sorted(paths)}, sort_keys=True).encode()
-    )
+    """Key API caches by exactly what the generated pages are made from.
+
+    These are the documented library modules, the toolchain and dependency pins, the library's
+    build options, the bibliography, the repository and version used for source links, and the
+    generator. Tests, examples, executables and site text are not documented and leave the key
+    unchanged.
+    """
+    documented = {
+        path
+        for path in source_paths(root)
+        if path == f"{CORE}.lean" or (path.startswith(f"{CORE}/") and path.endswith(".lean"))
+    }
+    pins = {
+        "lean-toolchain",
+        "lake-manifest.json",
+        "lakefile.lean",
+        "docbuild/lakefile.toml",
+        "docbuild/lake-manifest.json",
+        "docs/references.bib",
+        "scripts/build_api.py",
+    }
+    project = tomllib.loads(read_file(root, "docs/project.toml").decode())["project"]
+    inputs: dict[str, object] = {p: digest(read_file(root, p)) for p in sorted(documented | pins)}
+    inputs["docs/project.toml"] = {key: project[key] for key in ("repository", "version")}
+    return digest(json.dumps(inputs, sort_keys=True).encode())
 
 
 def build_api(root: Path, *, preview: bool, current: bool = False) -> None:

@@ -171,30 +171,47 @@ def test_verified_documentation_allows_observed_ledgers_but_not_uncommitted_code
         verified_current(root)
 
 
-def test_api_cache_changes_with_mathematical_inputs_and_ignores_publication_observations(
-    tmp_path: Path,
-) -> None:
+def test_api_cache_changes_only_with_documented_inputs(tmp_path: Path) -> None:
     root = tmp_path / "api"
     root.mkdir()
     subprocess.run(["git", "init", "-q"], cwd=root, check=True)
     paths = [
-        "Example.lean",
+        "OptimizationDynamics.lean",
+        "OptimizationDynamics/Example.lean",
+        "OptimizationDynamicsTest/Example.lean",
+        "scripts/KnowledgeGraph.lean",
         "lean-toolchain",
         "lake-manifest.json",
+        "lakefile.lean",
         "docbuild/lakefile.toml",
         "docbuild/lake-manifest.json",
         "docs/references.bib",
-        "docs/project.toml",
         "scripts/build_api.py",
     ]
     for name in paths:
         path = root / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("Fixture input")
+    project = 'repository = "https://github.com/o/r"\nversion = "1.0.0"\n'
+    (root / "docs/project.toml").write_text(f'[project]\n{project}[site]\nlead = "Lead"\n')
     commit(root, "Fixture API input pins")
-    before = inputs_fingerprint(root)
-    (root / "Example.lean").write_text("Changed mathematical source")
-    assert inputs_fingerprint(root) != before
+    key = inputs_fingerprint(root)
+
+    def changed(name: str, text: str) -> bool:
+        (root / name).write_text(text)
+        commit(root, f"Change {name}")
+        return inputs_fingerprint(root) != key
+
+    # Not documented: the knowledge graph exporter, tests and site text.
+    assert not changed("scripts/KnowledgeGraph.lean", "Changed exporter")
+    assert not changed("OptimizationDynamicsTest/Example.lean", "Changed test")
+    assert not changed("docs/project.toml", f'[project]\n{project}[site]\nlead = "New lead"\n')
+    # Documented: library modules, pins and source-link fields.
+    assert changed("OptimizationDynamics/Example.lean", "Changed mathematical source")
+    key = inputs_fingerprint(root)
+    assert changed("lake-manifest.json", "Changed pin")
+    key = inputs_fingerprint(root)
+    assert changed("docs/project.toml", f"[project]\n{project.replace('o/r', 'o/s')}")
 
 
 def test_live_site_verification_requires_both_academic_docs_and_permanent_registry(

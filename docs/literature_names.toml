@@ -3,6 +3,20 @@
 
 [results]
 
+# Original native common-noise conditional populations and progressive equilibrium
+"OptimizationDynamics.condExp_prod_fst" = "Native product conditional expectation under arbitrary first-factor information"
+"OptimizationDynamics.CommonNoiseLQ.conditional_population" = "Constructed original P2 population as a full-common-history conditional law"
+"OptimizationDynamics.CommonNoiseLQ.conditional_mean" = "Native unbounded conditional mean of the original common-noise population state"
+"OptimizationDynamics.CommonNoiseLQ.centered_mean_hasLaw" = "Actual Brownian Gaussian law of the constructed conditional population mean"
+"OptimizationDynamics.CommonNoiseLQ.rawControl_progressive" = "Constructed original common-noise controls with native strong progressivity"
+"OptimizationDynamics.CommonNoiseLQ.particle_progressive" = "Constructed continuous common-noise states with native strong progressivity"
+"OptimizationDynamics.CommonNoiseLQ.originalCost_gap" = "Exact original common-noise L2 control cost gap"
+"OptimizationDynamics.CommonNoiseLQ.expected_original_cost_minimal" = "Attained expected original common-noise cost against every finite-cost feasible deviation"
+"OptimizationDynamics.CommonNoiseLQ.populationKernel_markov" = "Constructed native common-history Markov kernel with original P2 population laws"
+"OptimizationDynamics.CommonNoiseLQ.exists_common_noise_equilibrium" = "Constructed original common-noise mean-field equilibrium with conditional population consistency"
+"OptimizationDynamics.CommonNoiseLQ.expected_cost_eq_iff" = "Almost-sure native control uniqueness for the constructed common-noise population"
+"OptimizationDynamics.CommonNoiseLQ.expected_cost_eq_state" = "Almost-sure full-horizon optimal state uniqueness for the constructed common-noise population"
+
 # Original physical moving-domain Poisson shape optimization
 "OptimizationDynamics.IntervalShape.state_unique" = "Original classical Poisson state uniqueness on the changing physical domain"
 "OptimizationDynamics.IntervalShape.reducedCost_formula" = "Native original moving-domain Poisson tracking integral"

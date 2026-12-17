@@ -15,8 +15,10 @@ Its original physical dynamics and cost are
 
 The terminal population law is held fixed in each representative-agent deviation.
 The constructed population is then proved to be the actual law of its own
-optimal controlled states. Controls are deterministic time controls conditional
-on the initial state. Stochastic policies and common noise require further proofs.
+optimal controlled states. Controls here are deterministic time controls
+conditional on the initial state. The [common-noise extension](COMMON_NOISE_MEAN_FIELD_GAMES.md)
+constructs actual conditional populations and a progressive equilibrium for
+additive Wiener noise and the same terminal-mean coupling.
 
 ## Original states and attained control values
 
@@ -170,6 +172,6 @@ novelty review is asserted.
 Entries 20.11, 20.22 and 23.17 are **Partial** at this real, finite-horizon,
 terminal-mean, zero-diffusion scope. Nonzero diffusion and identification from
 stochastic dynamics or variational Wasserstein gradient flows, nonlinear or
-multidimensional games, running population couplings, common-noise conditional
-laws, general PDE regularity, higher Lions calculus, master uniqueness,
+multidimensional games, running population couplings, general common-noise PDE
+systems, general PDE regularity, higher Lions calculus, master uniqueness,
 finite-player approximation and stochastic learning remain separate developments.

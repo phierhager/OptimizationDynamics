@@ -441,6 +441,7 @@ public import OptimizationDynamics.Game.Hodge.HarmonicFlow
 public import OptimizationDynamics.Game.Hodge.Projection
 public import OptimizationDynamics.Game.Logit
 public import OptimizationDynamics.Game.MatrixValue
+public import OptimizationDynamics.Game.MeanField.CommonNoiseLinearQuadratic
 public import OptimizationDynamics.Game.MeanField.FiniteControl
 public import OptimizationDynamics.Game.MeanField.FiniteExistence
 public import OptimizationDynamics.Game.MeanField.FiniteHistory
@@ -554,6 +555,7 @@ public import OptimizationDynamics.PDE.Viscosity.Perron
 public import OptimizationDynamics.PDE.Viscosity.Stability
 public import OptimizationDynamics.PDE.Viscosity.Strip
 public import OptimizationDynamics.Probability.BrownianMotion
+public import OptimizationDynamics.Probability.ConditionalProduct
 public import OptimizationDynamics.Probability.ConditionalSubgaussian
 public import OptimizationDynamics.Probability.ControlledProcess
 public import OptimizationDynamics.Probability.FiniteControlledProcess

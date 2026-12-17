@@ -269,3 +269,84 @@ info: OptimizationDynamics.IntervalShape.hasDerivAt_reducedCost : ∀ (l : ℝ),
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.IntervalShape.hasDerivAt_reducedCost
+
+/--
+info: @OptimizationDynamics.condExp_prod_fst : ∀ {Ω : Type u_1} {S : Type u_2} [mS : MeasurableSpace S]
+  (m : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (μ : MeasureTheory.Measure S)
+  [MeasureTheory.IsProbabilityMeasure P] [MeasureTheory.IsProbabilityMeasure μ],
+  m ≤ mΩ →
+    ∀ (f : Ω × S → ℝ),
+      MeasureTheory.Integrable f (P.prod μ) →
+        MeasureTheory.StronglyMeasurable f →
+          (fun z ↦ ∫ (s : S), f (z.1, s) ∂μ) =ᵐ[P.prod μ] (P.prod μ)[f | MeasurableSpace.comap Prod.fst m]
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.condExp_prod_fst
+
+/--
+info: OptimizationDynamics.CommonNoiseLQ.Path : Type
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.CommonNoiseLQ.Path
+
+/--
+info: OptimizationDynamics.CommonNoiseLQ.commonSigma : NNReal → MeasurableSpace (OptimizationDynamics.CommonNoiseLQ.Path × ℝ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.CommonNoiseLQ.commonSigma
+
+/--
+info: OptimizationDynamics.CommonNoiseLQ.stateVariable : ℝ →
+  ℝ →
+    ℝ →
+      (μ : ProbabilityTheory.WassersteinTwoProbability 0) →
+        NNReal →
+          OptimizationDynamics.CommonNoiseLQ.Path → ↥(OptimizationDynamics.Lions.L2Variable μ.toProbabilityMeasure)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.CommonNoiseLQ.stateVariable
+
+/--
+info: OptimizationDynamics.CommonNoiseLQ.population : ℝ →
+  ℝ →
+    ℝ →
+      ProbabilityTheory.WassersteinTwoProbability 0 →
+        NNReal → OptimizationDynamics.CommonNoiseLQ.Path → ProbabilityTheory.WassersteinTwoProbability 0
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.CommonNoiseLQ.population
+
+/--
+info: OptimizationDynamics.CommonNoiseLQ.particle : ℝ →
+  ℝ → ℝ → ProbabilityTheory.WassersteinTwoProbability 0 → NNReal → OptimizationDynamics.CommonNoiseLQ.Path × ℝ → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.CommonNoiseLQ.particle
+
+/--
+info: OptimizationDynamics.CommonNoiseLQ.stateVariable_ae : ∀ (c T σ : ℝ) (μ : ProbabilityTheory.WassersteinTwoProbability 0)
+  (t : NNReal) (ω : OptimizationDynamics.CommonNoiseLQ.Path),
+  ↑↑(OptimizationDynamics.CommonNoiseLQ.stateVariable c T σ μ t ω) =ᵐ[↑μ.toProbabilityMeasure] fun x ↦
+    OptimizationDynamics.CommonNoiseLQ.particle c T σ μ t (ω, x)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.CommonNoiseLQ.stateVariable_ae
+
+/--
+info: OptimizationDynamics.CommonNoiseLQ.population_toMeasure : ∀ (c T σ : ℝ)
+  (μ : ProbabilityTheory.WassersteinTwoProbability 0) (t : NNReal) (ω : OptimizationDynamics.CommonNoiseLQ.Path),
+  ↑(OptimizationDynamics.CommonNoiseLQ.population c T σ μ t ω).toProbabilityMeasure =
+    MeasureTheory.Measure.map (fun x ↦ OptimizationDynamics.CommonNoiseLQ.particle c T σ μ t (ω, x))
+      ↑μ.toProbabilityMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.CommonNoiseLQ.population_toMeasure
+
+/--
+info: OptimizationDynamics.CommonNoiseLQ.population_mean : ∀ (c T σ : ℝ) (μ : ProbabilityTheory.WassersteinTwoProbability 0)
+  (t : NNReal) (ω : OptimizationDynamics.CommonNoiseLQ.Path),
+  OptimizationDynamics.Lions.mean (OptimizationDynamics.CommonNoiseLQ.population c T σ μ t ω) =
+    OptimizationDynamics.Lions.mean μ + σ * ω t
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.CommonNoiseLQ.population_mean

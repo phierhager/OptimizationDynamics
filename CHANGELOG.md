@@ -13,6 +13,10 @@
 - Derive the version, Lean toolchain and package name from single sources.
   `scripts/project_metadata.py sync` updates the static copies (`CITATION.cff`, Lake package
   version, README badge), and CI rejects copies that drift.
+- Retry transient GitHub and Zenodo failures (timeouts, HTTP 429 and 5xx) when verifying
+  published records, and wait up to 60 s per response. A slow Zenodo no longer stops the
+  publication workflow before the site is deployed. Missing records and mismatches still fail
+  at once. The deploy job refuses to publish while GitHub Pages builds from a branch.
 - Add finite and measurable controlled-process interfaces with a PMF/kernel bridge and
   state and full state-action trajectory measures using mathlib's Ionescu–Tulcea construction.
   Prove the prescribed initial marginal and conditional next-state law under full-history

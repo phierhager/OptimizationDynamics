@@ -7,11 +7,9 @@ import datetime as dt
 import json
 import os
 import re
-import time
 import urllib.error
-from collections.abc import Callable
 from pathlib import Path
-from typing import TypeVar, cast
+from typing import cast
 
 from bibtex import parse
 from public_snapshot import read_file
@@ -28,6 +26,7 @@ from result_registry import (
     publication_authorized,
     readiness,
     remote_json,
+    retry,
     validate,
     verify_remote_reviews,
     write_json,
@@ -39,8 +38,6 @@ from zenodo_results import (
     result_revision,
     stage_release,
 )
-
-T = TypeVar("T")
 
 
 def publisher_approved(reviews: Json, intent: Json) -> bool:
@@ -200,25 +197,6 @@ def publication_plan(root: Path) -> Json:
         ):
             publishers.add(intent["publisher"])
     return {"include": [{"publisher": account} for account in sorted(publishers)]}
-
-
-def retry(operation: Callable[[], T], attempts: int = 3) -> T:
-    """Retry bounded transient failures; mutations must reconcile remote state before retrying."""
-    for attempt in range(attempts):
-        try:
-            return operation()
-        except (OSError, ValueError) as error:
-            transient = (
-                isinstance(error, OSError)
-                and (
-                    not isinstance(error, urllib.error.HTTPError)
-                    or error.code in {429, 500, 502, 503, 504}
-                )
-            ) or bool(re.search(r"HTTP (429|500|502|503|504)\b", str(error)))
-            if not transient or attempt + 1 == attempts:
-                raise
-            time.sleep(2**attempt)
-    raise AssertionError("Unreachable retry state")
 
 
 def intent_commit(root: Path, intent: Json) -> str:

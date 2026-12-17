@@ -20512,6 +20512,170 @@
       ]
     },
     {
+      "id": "ODR-18d9c843eee750b3b749e6cddf2b2427",
+      "introduced": {
+        "commit": "d9daa7eb094d9fc43198428e4b7f3dc7d6561173",
+        "date": "2026-12-17",
+        "path": "OptimizationDynamics/ForMathlib/Probability/Martingale/DoobL2.lean",
+        "declaration_token": "Submartingale.doob_l2_finite",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "MeasureTheory.Submartingale.doob_l2_finite",
+      "bindings": [
+        "MeasureTheory.Submartingale.doob_l2_finite"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Finite scalar Doob L² maximal inequality from original submartingale increments",
+          "statement": "**Finite scalar Doob L2 inequality.** The actual maximum over every time up\nto the terminal index has expected square at most four times the terminal\nsecond moment. No maximal estimate is a hypothesis. ",
+          "assumptions": [
+            "Parameter Ω: Type u_1",
+            "Parameter mΩ: MeasurableSpace Ω",
+            "Parameter μ: MeasureTheory.Measure Ω",
+            "Hypothesis inst._@.OptimizationDynamics.ForMathlib.Probability.Martingale.DoobL2.1696268364._hygCtx._hyg.7: MeasureTheory.IsFiniteMeasure μ",
+            "Parameter ℱ: MeasureTheory.Filtration ℕ mΩ",
+            "Parameter f: ℕ → Ω → ℝ",
+            "Hypothesis hf: MeasureTheory.Submartingale f ℱ μ",
+            "Hypothesis hf0: ∀ (n : ℕ) (ω : Ω), 0 ≤ f n ω",
+            "Hypothesis hf2: ∀ (n : ℕ), MeasureTheory.MemLp (f n) 2 μ",
+            "Parameter n: ℕ"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "The scalar Doob L2 maximal inequality with factor four is classical. The checked result proves the actual finite or continuous path-maximum bound and derives the needed integrability from original submartingale or martingale hypotheses. Its specialization to the constructed original Wiener integral uses the existing predictable L2 energy. No mathematical originality is claimed.",
+            "literature": [
+              {
+                "key": "brownian2026calculus",
+                "locator": "DoobLp.lean, maximal_ineq_finset and the excluded integral_iSup_le_norm_rpow_le / integral_iSup_norm_rpow_le targets at revision 5c2a915460b5616089741b52c1d7fe9ed1b37b23",
+                "relationship": "related",
+                "comparison": "The exact inspected file proves weak maximal estimates and supremum measurability and states general-p strong maximal targets with unfinished proofs. The finite sorted-index reduction is reused with its original attribution. The new scalar p=2 proof instead establishes a quadratic Abel inequality, nonnegative expected weighted increments, Cauchy-Schwarz and Fatou, with genuine L2 membership of the actual continuous supremum. No excluded target or dependent unfinished limit result is assumed. This comparison supports formal proof completion at the specified scalar scope, without claiming new mathematics."
+              },
+              {
+                "key": "mathfin2026calculus",
+                "locator": "FiniteMeasureCauchySchwarz and Filtered.CommonContinuous at attributed revision 61178a4b01dcf27f4da05705c876d2dd6f6ae6c5",
+                "relationship": "related",
+                "comparison": "The completed source components supply the real L2 Cauchy-Schwarz inequality and the actual original continuous filtered Wiener integral martingale. Those proofs are credited and retained. The present development derives the actual scalar path-maximum L2 membership and factor-four bound, and specializes it to the same original predictable integral energy without a supplied maximal estimate or filtration augmentation."
+              }
+            ],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "MeasureTheory.Submartingale.doob_l2_finite; source attribution and exact elaborated type",
+                "date": "2026-12-17",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/d9daa7eb094d9fc43198428e4b7f3dc7d6561173/OptimizationDynamics/ForMathlib/Probability/Martingale/DoobL2.lean#L102"
+              },
+              {
+                "source": "Exact public BrownianMotion source file (automated full-file comparison)",
+                "query": "Compare proved finite sorting and weak maximal estimates with the two unfinished general-p strong targets; establish that the new scalar p=2 proof uses neither excluded assertion",
+                "date": "2026-12-17",
+                "url": "https://github.com/raphaelrrcoelho/brownian-motion/blob/5c2a915460b5616089741b52c1d7fe9ed1b37b23/BrownianMotion/StochasticIntegral/DoobLp.lean"
+              },
+              {
+                "source": "Pinned native mathlib conditional-expectation and submartingale interfaces (automated exact-code comparison)",
+                "query": "Native Submartingale.condExp_sub_nonneg and conditional-expectation L2-product pull-out compared with the unbounded running-maximum weights and proved quadratic Abel argument",
+                "date": "2026-12-17",
+                "url": "https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Probability/Martingale/Basic.lean"
+              }
+            ],
+            "limitations": "This is an automated exact-code comparison of the pinned native martingale and conditional-expectation interfaces, the exact attributed BrownianMotion DoobLp file and completed original Wiener integral components, plus compiled original-coordinate regressions. The general-Lp strong assertions in the inspected BrownianMotion revision contain unfinished proofs and were excluded; neither is used as evidence of a completed upstream strong theorem or assumed in this development. No full classical textbook text was retrieved, and no exhaustive external literature search, mathematical priority determination or independent human review is asserted. Unknown theorem authorship remains unassigned. The generic processes are real scalar and the measure is finite. The continuous bounds use compact separable linearly ordered time spaces and almost-sure continuous paths. General Lp exponents, vector-valued processes and merely right-continuous paths remain outside the theorem. This result alone does not assert a continuous Euler interpolation or path-maximum Euler error rate.",
+            "confidence": "not_claimed",
+            "assessment_method": "Automated full-file comparison at exact public Lean source revisions, compiled native conditional-expectation and original-coordinate statements, actual nonzero and unbounded-coefficient regression proofs, and semantic axiom audits; no exhaustive literature search or human originality review",
+            "potential_contribution": "A proved quadratic Abel inequality for actual running maxima, together with conditional-expectation pull-out for unbounded past-measurable L2 weights, gives the exact factor-four finite bound. Finite lattice operations derive maximum L2 membership; L2 products derive each weighted increment integral. The theorem assumes no maximal inequality or supplied error certificate."
+          },
+          "version": 1,
+          "formal_statement": "∀ {Ω : Type u_1} {mΩ : MeasurableSpace.{u_1} Ω} {μ : @MeasureTheory.Measure.{u_1} Ω mΩ}\n  [@MeasureTheory.IsFiniteMeasure.{u_1} Ω mΩ μ] {ℱ : @MeasureTheory.Filtration.{u_1, 0} Ω Nat Nat.instPreorder mΩ}\n  {f : Nat → Ω → Real},\n  @MeasureTheory.Submartingale.{u_1, 0, 0} Ω Real Nat Nat.instPreorder mΩ Real.normedAddCommGroup\n      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike\n        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)\n        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))\n      Real.instLE f ℱ μ →\n    (∀ (n : Nat) (ω : Ω),\n        @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))\n          (f n ω)) →\n      (∀ (n : Nat),\n          @MeasureTheory.MemLp.{u_1, 0} Ω Real mΩ\n            (@ContinuousENorm.toENorm.{0} Real\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real\n                  (@SeminormedAddGroup.toPseudoMetricSpace.{0} Real\n                    (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real\n                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real\n                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real\n                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real\n                            (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))))\n              (@SeminormedAddGroup.toContinuousENorm.{0} Real\n                (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real\n                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real\n                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real\n                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real\n                        (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing)))))))\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n            (f n)\n            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)\n              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)\n                (@AddMonoidWithOne.toNatCast.{0} ENNReal\n                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))\n                ⋯))\n            μ) →\n        ∀ (n : Nat),\n          @LE.le.{0} Real Real.instLE\n            (@MeasureTheory.integral.{u_1, 0} Ω Real Real.normedAddCommGroup\n              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike\n                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)\n                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))\n              mΩ μ fun ω =>\n              @HPow.hPow.{0, 0, 0} Real Nat Real\n                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))\n                (@DFunLike.coe.{1, 1, 1}\n                  (@OrderHom.{0, 0} Nat Real Nat.instPreorder\n                    (@PartialOrder.toPreorder.{0} Real\n                      (@SemilatticeSup.toPartialOrder.{0} Real Real.instSemilatticeSup)))\n                  Nat (fun x => Real)\n                  (@OrderHom.instFunLike.{0, 0} Nat Real Nat.instPreorder\n                    (@PartialOrder.toPreorder.{0} Real\n                      (@SemilatticeSup.toPartialOrder.{0} Real Real.instSemilatticeSup)))\n                  (@partialSups.{0, 0} Real Nat Real.instSemilatticeSup Nat.instPreorder\n                    (@LocallyFiniteOrder.toLocallyFiniteOrderBot.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder\n                      Nat.instOrderBot)\n                    fun x => f x ω)\n                  n)\n                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n              (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))\n              (@MeasureTheory.integral.{u_1, 0} Ω Real Real.normedAddCommGroup\n                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike\n                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)\n                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))\n                mΩ μ fun ω =>\n                @HPow.hPow.{0, 0, 0} Real Nat Real\n                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) (f n ω)\n                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))",
+          "statement_fingerprint": "19b9fb000f914f18d807563b0d1ff93c533be4eb0065c937dec5a740ae234f9f",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "d9daa7eb094d9fc43198428e4b7f3dc7d6561173",
+            "path": "OptimizationDynamics/ForMathlib/Probability/Martingale/DoobL2.lean",
+            "line": 102,
+            "end_line": 151,
+            "source_sha256": "6c7f0e0d32fe895bf74f3a4a3dc4598a4c2263ca6854fb89976a5971c8099aa5",
+            "declaration": "MeasureTheory.Submartingale.doob_l2_finite",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "efb90df1eeae6c5d968f001d61cc9654cfc9349836749616022760a317f1c9f4",
+          "semantic_dependencies": [],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-190a79154442539490fe715c8d0976e9",
       "introduced": {
         "commit": "89c3d4515492d46bda6f5879e1f4a1619b815879",
@@ -33518,6 +33682,175 @@
       ]
     },
     {
+      "id": "ODR-2c562c4118ee5e57809c52d7e0ea6259",
+      "introduced": {
+        "commit": "d9daa7eb094d9fc43198428e4b7f3dc7d6561173",
+        "date": "2026-12-17",
+        "path": "OptimizationDynamics/ForMathlib/Probability/Martingale/DoobL2.lean",
+        "declaration_token": "Martingale.doob_l2_continuous",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "MeasureTheory.Martingale.doob_l2_continuous",
+      "bindings": [
+        "MeasureTheory.Martingale.doob_l2_continuous"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Continuous scalar martingale Doob L² bound for the actual absolute path supremum",
+          "statement": "**Continuous scalar martingale Doob L2 inequality.** The actual supremum of\nabsolute path values is in L2, with expected square at most four times the\nterminal second moment. Neither a supplied supremum bound nor a completed\nor right-continuous filtration is required. ",
+          "assumptions": [
+            "Parameter ι: Type u_1",
+            "Parameter Ω: Type u_2",
+            "Instance inst._@.OptimizationDynamics.ForMathlib.Probability.Martingale.DoobL2.1038602152._hygCtx._hyg.4: LinearOrder ι",
+            "Instance inst._@.OptimizationDynamics.ForMathlib.Probability.Martingale.DoobL2.1038602152._hygCtx._hyg.7: OrderTop ι",
+            "Instance inst._@.OptimizationDynamics.ForMathlib.Probability.Martingale.DoobL2.1038602152._hygCtx._hyg.10: TopologicalSpace ι",
+            "Hypothesis inst._@.OptimizationDynamics.ForMathlib.Probability.Martingale.DoobL2.1038602152._hygCtx._hyg.13: CompactSpace ι",
+            "Hypothesis inst._@.OptimizationDynamics.ForMathlib.Probability.Martingale.DoobL2.1038602152._hygCtx._hyg.16: TopologicalSpace.SeparableSpace ι",
+            "Parameter mΩ: MeasurableSpace Ω",
+            "Parameter μ: MeasureTheory.Measure Ω",
+            "Hypothesis inst._@.OptimizationDynamics.ForMathlib.Probability.Martingale.DoobL2.1038602152._hygCtx._hyg.23: MeasureTheory.IsFiniteMeasure μ",
+            "Parameter ℱ: MeasureTheory.Filtration ι mΩ",
+            "Parameter f: ι → Ω → ℝ",
+            "Hypothesis hf: MeasureTheory.Martingale f ℱ μ",
+            "Hypothesis hf2: ∀ (t : ι), MeasureTheory.MemLp (f t) 2 μ",
+            "Hypothesis hcont: ∀ᵐ (ω : Ω) ∂μ, Continuous fun t => f t ω"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "The scalar Doob L2 maximal inequality with factor four is classical. The checked result proves the actual finite or continuous path-maximum bound and derives the needed integrability from original submartingale or martingale hypotheses. Its specialization to the constructed original Wiener integral uses the existing predictable L2 energy. No mathematical originality is claimed.",
+            "literature": [
+              {
+                "key": "brownian2026calculus",
+                "locator": "DoobLp.lean, maximal_ineq_finset and the excluded integral_iSup_le_norm_rpow_le / integral_iSup_norm_rpow_le targets at revision 5c2a915460b5616089741b52c1d7fe9ed1b37b23",
+                "relationship": "related",
+                "comparison": "The exact inspected file proves weak maximal estimates and supremum measurability and states general-p strong maximal targets with unfinished proofs. The finite sorted-index reduction is reused with its original attribution. The new scalar p=2 proof instead establishes a quadratic Abel inequality, nonnegative expected weighted increments, Cauchy-Schwarz and Fatou, with genuine L2 membership of the actual continuous supremum. No excluded target or dependent unfinished limit result is assumed. This comparison supports formal proof completion at the specified scalar scope, without claiming new mathematics."
+              },
+              {
+                "key": "mathfin2026calculus",
+                "locator": "FiniteMeasureCauchySchwarz and Filtered.CommonContinuous at attributed revision 61178a4b01dcf27f4da05705c876d2dd6f6ae6c5",
+                "relationship": "related",
+                "comparison": "The completed source components supply the real L2 Cauchy-Schwarz inequality and the actual original continuous filtered Wiener integral martingale. Those proofs are credited and retained. The present development derives the actual scalar path-maximum L2 membership and factor-four bound, and specializes it to the same original predictable integral energy without a supplied maximal estimate or filtration augmentation."
+              }
+            ],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "MeasureTheory.Martingale.doob_l2_continuous; source attribution and exact elaborated type",
+                "date": "2026-12-17",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/d9daa7eb094d9fc43198428e4b7f3dc7d6561173/OptimizationDynamics/ForMathlib/Probability/Martingale/DoobL2.lean#L296"
+              },
+              {
+                "source": "Exact public BrownianMotion source file (automated full-file comparison)",
+                "query": "Compare proved finite sorting and weak maximal estimates with the two unfinished general-p strong targets; establish that the new scalar p=2 proof uses neither excluded assertion",
+                "date": "2026-12-17",
+                "url": "https://github.com/raphaelrrcoelho/brownian-motion/blob/5c2a915460b5616089741b52c1d7fe9ed1b37b23/BrownianMotion/StochasticIntegral/DoobLp.lean"
+              },
+              {
+                "source": "Pinned native mathlib conditional-expectation and submartingale interfaces (automated exact-code comparison)",
+                "query": "Native Submartingale.condExp_sub_nonneg and conditional-expectation L2-product pull-out compared with the unbounded running-maximum weights and proved quadratic Abel argument",
+                "date": "2026-12-17",
+                "url": "https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Probability/Martingale/Basic.lean"
+              }
+            ],
+            "limitations": "This is an automated exact-code comparison of the pinned native martingale and conditional-expectation interfaces, the exact attributed BrownianMotion DoobLp file and completed original Wiener integral components, plus compiled original-coordinate regressions. The general-Lp strong assertions in the inspected BrownianMotion revision contain unfinished proofs and were excluded; neither is used as evidence of a completed upstream strong theorem or assumed in this development. No full classical textbook text was retrieved, and no exhaustive external literature search, mathematical priority determination or independent human review is asserted. Unknown theorem authorship remains unassigned. The generic processes are real scalar and the measure is finite. The continuous bounds use compact separable linearly ordered time spaces and almost-sure continuous paths. General Lp exponents, vector-valued processes and merely right-continuous paths remain outside the theorem. This result alone does not assert a continuous Euler interpolation or path-maximum Euler error rate.",
+            "confidence": "not_claimed",
+            "assessment_method": "Automated full-file comparison at exact public Lean source revisions, compiled native conditional-expectation and original-coordinate statements, actual nonzero and unbounded-coefficient regression proofs, and semantic axiom audits; no exhaustive literature search or human originality review",
+            "potential_contribution": "A finite sorted-index reduction controls observations in arbitrary order. A dense enumeration and a globally measurable limUnder identify the actual supremum almost surely on compact separable time spaces. Fatou derives genuine L2 membership and the same factor-four terminal bound under only almost-sure path continuity. The scalar martingale version applies the nonnegative bound to the maximum of the martingale and its negative."
+          },
+          "version": 1,
+          "formal_statement": "∀ {ι : Type u_1} {Ω : Type u_2} [inst : LinearOrder.{u_1} ι]\n  [inst_1 :\n    @OrderTop.{u_1} ι\n      (@Preorder.toLE.{u_1} ι\n        (@PartialOrder.toPreorder.{u_1} ι\n          (@SemilatticeInf.toPartialOrder.{u_1} ι\n            (@Lattice.toSemilatticeInf.{u_1} ι\n              (@DistribLattice.toLattice.{u_1} ι (@instDistribLatticeOfLinearOrder.{u_1} ι inst))))))]\n  [inst_2 : TopologicalSpace.{u_1} ι] [@CompactSpace.{u_1} ι inst_2] [@TopologicalSpace.SeparableSpace.{u_1} ι inst_2]\n  {mΩ : MeasurableSpace.{u_2} Ω} {μ : @MeasureTheory.Measure.{u_2} Ω mΩ} [@MeasureTheory.IsFiniteMeasure.{u_2} Ω mΩ μ]\n  {ℱ :\n    @MeasureTheory.Filtration.{u_2, u_1} Ω ι\n      (@PartialOrder.toPreorder.{u_1} ι\n        (@SemilatticeInf.toPartialOrder.{u_1} ι\n          (@Lattice.toSemilatticeInf.{u_1} ι\n            (@DistribLattice.toLattice.{u_1} ι (@instDistribLatticeOfLinearOrder.{u_1} ι inst)))))\n      mΩ}\n  {f : ι → Ω → Real},\n  @MeasureTheory.Martingale.{u_2, 0, u_1} Ω Real ι\n      (@PartialOrder.toPreorder.{u_1} ι\n        (@SemilatticeInf.toPartialOrder.{u_1} ι\n          (@Lattice.toSemilatticeInf.{u_1} ι\n            (@DistribLattice.toLattice.{u_1} ι (@instDistribLatticeOfLinearOrder.{u_1} ι inst)))))\n      mΩ Real.normedAddCommGroup\n      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike\n        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)\n        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))\n      f ℱ μ →\n    (∀ (t : ι),\n        @MeasureTheory.MemLp.{u_2, 0} Ω Real mΩ\n          (@ContinuousENorm.toENorm.{0} Real\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real\n                (@SeminormedAddGroup.toPseudoMetricSpace.{0} Real\n                  (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real\n                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real\n                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real\n                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real\n                          (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))))\n            (@SeminormedAddGroup.toContinuousENorm.{0} Real\n              (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real\n                (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real\n                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real\n                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real\n                      (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing)))))))\n          (@UniformSpace.toTopologicalSpace.{0} Real\n            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n          (f t)\n          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)\n            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)\n              (@AddMonoidWithOne.toNatCast.{0} ENNReal\n                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))\n              ⋯))\n          μ) →\n      @Filter.Eventually.{u_2} Ω\n          (fun ω =>\n            @Continuous.{u_1, 0} ι Real inst_2\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n              fun t => f t ω)\n          (@MeasureTheory.ae.{u_2, u_2} Ω (@MeasureTheory.Measure.{u_2} Ω mΩ)\n            (@MeasureTheory.Measure.instFunLike.{u_2} Ω mΩ) ⋯ μ) →\n        And\n          (@MeasureTheory.MemLp.{u_2, 0} Ω Real mΩ\n            (@ContinuousENorm.toENorm.{0} Real\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real\n                  (@SeminormedAddGroup.toPseudoMetricSpace.{0} Real\n                    (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real\n                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real\n                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real\n                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real\n                            (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))))\n              (@SeminormedAddGroup.toContinuousENorm.{0} Real\n                (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real\n                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real\n                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real\n                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real\n                        (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing)))))))\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n            (fun ω => ⨆ t, @abs.{0} Real Real.lattice Real.instAddGroup (f t ω))\n            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)\n              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)\n                (@AddMonoidWithOne.toNatCast.{0} ENNReal\n                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))\n                ⋯))\n            μ)\n          (@LE.le.{0} Real Real.instLE\n            (@MeasureTheory.integral.{u_2, 0} Ω Real Real.normedAddCommGroup\n              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike\n                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)\n                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))\n              mΩ μ fun ω =>\n              @HPow.hPow.{0, 0, 0} Real Nat Real\n                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))\n                (⨆ t, @abs.{0} Real Real.lattice Real.instAddGroup (f t ω))\n                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n              (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))\n              (@MeasureTheory.integral.{u_2, 0} Ω Real Real.normedAddCommGroup\n                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike\n                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)\n                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))\n                mΩ μ fun ω =>\n                @HPow.hPow.{0, 0, 0} Real Nat Real\n                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))\n                  (f\n                    (@Top.top.{u_1} ι\n                      (@OrderTop.toTop.{u_1} ι\n                        (@Preorder.toLE.{u_1} ι\n                          (@PartialOrder.toPreorder.{u_1} ι\n                            (@SemilatticeInf.toPartialOrder.{u_1} ι\n                              (@Lattice.toSemilatticeInf.{u_1} ι\n                                (@DistribLattice.toLattice.{u_1} ι (@instDistribLatticeOfLinearOrder.{u_1} ι inst))))))\n                        inst_1))\n                    ω)\n                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))",
+          "statement_fingerprint": "8bbe4fa4d1f9b9a0d7d68f4ec0a75c897d686c740c885948a798506f8a1537a8",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "d9daa7eb094d9fc43198428e4b7f3dc7d6561173",
+            "path": "OptimizationDynamics/ForMathlib/Probability/Martingale/DoobL2.lean",
+            "line": 296,
+            "end_line": 312,
+            "source_sha256": "6c7f0e0d32fe895bf74f3a4a3dc4598a4c2263ca6854fb89976a5971c8099aa5",
+            "declaration": "MeasureTheory.Martingale.doob_l2_continuous",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "1268ad5dbae379d17af23bf21f2ef8b3ff7c29a656bc2d00d66fce46f7f1de10",
+          "semantic_dependencies": [],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-2c9596807c8e58cd8227e32ed8a0c7f3",
       "introduced": {
         "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
@@ -37204,6 +37537,176 @@
               "fingerprint": "ae72c01a1a05a7cf3101966c43a7962eb729a8b2630cfa45cb0ff82c57d0e15e"
             }
           ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-31bd32a69b5b5d8292e5d243544cf1d7",
+      "introduced": {
+        "commit": "d9daa7eb094d9fc43198428e4b7f3dc7d6561173",
+        "date": "2026-12-17",
+        "path": "OptimizationDynamics/ForMathlib/Probability/Martingale/DoobL2.lean",
+        "declaration_token": "Submartingale.doob_l2_continuous",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "MeasureTheory.Submartingale.doob_l2_continuous",
+      "bindings": [
+        "MeasureTheory.Submartingale.doob_l2_continuous"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Continuous scalar submartingale Doob L² bound with derived path-supremum square integrability",
+          "statement": "**Continuous scalar submartingale Doob L2 inequality.** The actual path\nsupremum is in L2 and has the terminal factor-four bound on any compact\nseparable linearly ordered time space. Continuity is needed only almost surely. ",
+          "assumptions": [
+            "Parameter ι: Type u_1",
+            "Parameter Ω: Type u_2",
+            "Instance inst._@.OptimizationDynamics.ForMathlib.Probability.Martingale.DoobL2.1038602151._hygCtx._hyg.4: LinearOrder ι",
+            "Instance inst._@.OptimizationDynamics.ForMathlib.Probability.Martingale.DoobL2.1038602151._hygCtx._hyg.7: OrderTop ι",
+            "Instance inst._@.OptimizationDynamics.ForMathlib.Probability.Martingale.DoobL2.1038602151._hygCtx._hyg.10: TopologicalSpace ι",
+            "Hypothesis inst._@.OptimizationDynamics.ForMathlib.Probability.Martingale.DoobL2.1038602151._hygCtx._hyg.13: CompactSpace ι",
+            "Hypothesis inst._@.OptimizationDynamics.ForMathlib.Probability.Martingale.DoobL2.1038602151._hygCtx._hyg.16: TopologicalSpace.SeparableSpace ι",
+            "Parameter mΩ: MeasurableSpace Ω",
+            "Parameter μ: MeasureTheory.Measure Ω",
+            "Hypothesis inst._@.OptimizationDynamics.ForMathlib.Probability.Martingale.DoobL2.1038602151._hygCtx._hyg.23: MeasureTheory.IsFiniteMeasure μ",
+            "Parameter ℱ: MeasureTheory.Filtration ι mΩ",
+            "Parameter f: ι → Ω → ℝ",
+            "Hypothesis hf: MeasureTheory.Submartingale f ℱ μ",
+            "Hypothesis hf0: ∀ (t : ι) (ω : Ω), 0 ≤ f t ω",
+            "Hypothesis hf2: ∀ (t : ι), MeasureTheory.MemLp (f t) 2 μ",
+            "Hypothesis hcont: ∀ᵐ (ω : Ω) ∂μ, Continuous fun t => f t ω"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "The scalar Doob L2 maximal inequality with factor four is classical. The checked result proves the actual finite or continuous path-maximum bound and derives the needed integrability from original submartingale or martingale hypotheses. Its specialization to the constructed original Wiener integral uses the existing predictable L2 energy. No mathematical originality is claimed.",
+            "literature": [
+              {
+                "key": "brownian2026calculus",
+                "locator": "DoobLp.lean, maximal_ineq_finset and the excluded integral_iSup_le_norm_rpow_le / integral_iSup_norm_rpow_le targets at revision 5c2a915460b5616089741b52c1d7fe9ed1b37b23",
+                "relationship": "related",
+                "comparison": "The exact inspected file proves weak maximal estimates and supremum measurability and states general-p strong maximal targets with unfinished proofs. The finite sorted-index reduction is reused with its original attribution. The new scalar p=2 proof instead establishes a quadratic Abel inequality, nonnegative expected weighted increments, Cauchy-Schwarz and Fatou, with genuine L2 membership of the actual continuous supremum. No excluded target or dependent unfinished limit result is assumed. This comparison supports formal proof completion at the specified scalar scope, without claiming new mathematics."
+              },
+              {
+                "key": "mathfin2026calculus",
+                "locator": "FiniteMeasureCauchySchwarz and Filtered.CommonContinuous at attributed revision 61178a4b01dcf27f4da05705c876d2dd6f6ae6c5",
+                "relationship": "related",
+                "comparison": "The completed source components supply the real L2 Cauchy-Schwarz inequality and the actual original continuous filtered Wiener integral martingale. Those proofs are credited and retained. The present development derives the actual scalar path-maximum L2 membership and factor-four bound, and specializes it to the same original predictable integral energy without a supplied maximal estimate or filtration augmentation."
+              }
+            ],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "MeasureTheory.Submartingale.doob_l2_continuous; source attribution and exact elaborated type",
+                "date": "2026-12-17",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/d9daa7eb094d9fc43198428e4b7f3dc7d6561173/OptimizationDynamics/ForMathlib/Probability/Martingale/DoobL2.lean#L247"
+              },
+              {
+                "source": "Exact public BrownianMotion source file (automated full-file comparison)",
+                "query": "Compare proved finite sorting and weak maximal estimates with the two unfinished general-p strong targets; establish that the new scalar p=2 proof uses neither excluded assertion",
+                "date": "2026-12-17",
+                "url": "https://github.com/raphaelrrcoelho/brownian-motion/blob/5c2a915460b5616089741b52c1d7fe9ed1b37b23/BrownianMotion/StochasticIntegral/DoobLp.lean"
+              },
+              {
+                "source": "Pinned native mathlib conditional-expectation and submartingale interfaces (automated exact-code comparison)",
+                "query": "Native Submartingale.condExp_sub_nonneg and conditional-expectation L2-product pull-out compared with the unbounded running-maximum weights and proved quadratic Abel argument",
+                "date": "2026-12-17",
+                "url": "https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Probability/Martingale/Basic.lean"
+              }
+            ],
+            "limitations": "This is an automated exact-code comparison of the pinned native martingale and conditional-expectation interfaces, the exact attributed BrownianMotion DoobLp file and completed original Wiener integral components, plus compiled original-coordinate regressions. The general-Lp strong assertions in the inspected BrownianMotion revision contain unfinished proofs and were excluded; neither is used as evidence of a completed upstream strong theorem or assumed in this development. No full classical textbook text was retrieved, and no exhaustive external literature search, mathematical priority determination or independent human review is asserted. Unknown theorem authorship remains unassigned. The generic processes are real scalar and the measure is finite. The continuous bounds use compact separable linearly ordered time spaces and almost-sure continuous paths. General Lp exponents, vector-valued processes and merely right-continuous paths remain outside the theorem. This result alone does not assert a continuous Euler interpolation or path-maximum Euler error rate.",
+            "confidence": "not_claimed",
+            "assessment_method": "Automated full-file comparison at exact public Lean source revisions, compiled native conditional-expectation and original-coordinate statements, actual nonzero and unbounded-coefficient regression proofs, and semantic axiom audits; no exhaustive literature search or human originality review",
+            "potential_contribution": "A finite sorted-index reduction controls observations in arbitrary order. A dense enumeration and a globally measurable limUnder identify the actual supremum almost surely on compact separable time spaces. Fatou derives genuine L2 membership and the same factor-four terminal bound under only almost-sure path continuity. The scalar martingale version applies the nonnegative bound to the maximum of the martingale and its negative."
+          },
+          "version": 1,
+          "formal_statement": "∀ {ι : Type u_1} {Ω : Type u_2} [inst : LinearOrder.{u_1} ι]\n  [inst_1 :\n    @OrderTop.{u_1} ι\n      (@Preorder.toLE.{u_1} ι\n        (@PartialOrder.toPreorder.{u_1} ι\n          (@SemilatticeInf.toPartialOrder.{u_1} ι\n            (@Lattice.toSemilatticeInf.{u_1} ι\n              (@DistribLattice.toLattice.{u_1} ι (@instDistribLatticeOfLinearOrder.{u_1} ι inst))))))]\n  [inst_2 : TopologicalSpace.{u_1} ι] [@CompactSpace.{u_1} ι inst_2] [@TopologicalSpace.SeparableSpace.{u_1} ι inst_2]\n  {mΩ : MeasurableSpace.{u_2} Ω} {μ : @MeasureTheory.Measure.{u_2} Ω mΩ} [@MeasureTheory.IsFiniteMeasure.{u_2} Ω mΩ μ]\n  {ℱ :\n    @MeasureTheory.Filtration.{u_2, u_1} Ω ι\n      (@PartialOrder.toPreorder.{u_1} ι\n        (@SemilatticeInf.toPartialOrder.{u_1} ι\n          (@Lattice.toSemilatticeInf.{u_1} ι\n            (@DistribLattice.toLattice.{u_1} ι (@instDistribLatticeOfLinearOrder.{u_1} ι inst)))))\n      mΩ}\n  {f : ι → Ω → Real},\n  @MeasureTheory.Submartingale.{u_2, 0, u_1} Ω Real ι\n      (@PartialOrder.toPreorder.{u_1} ι\n        (@SemilatticeInf.toPartialOrder.{u_1} ι\n          (@Lattice.toSemilatticeInf.{u_1} ι\n            (@DistribLattice.toLattice.{u_1} ι (@instDistribLatticeOfLinearOrder.{u_1} ι inst)))))\n      mΩ Real.normedAddCommGroup\n      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike\n        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)\n        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))\n      Real.instLE f ℱ μ →\n    (∀ (t : ι) (ω : Ω),\n        @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))\n          (f t ω)) →\n      (∀ (t : ι),\n          @MeasureTheory.MemLp.{u_2, 0} Ω Real mΩ\n            (@ContinuousENorm.toENorm.{0} Real\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real\n                  (@SeminormedAddGroup.toPseudoMetricSpace.{0} Real\n                    (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real\n                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real\n                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real\n                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real\n                            (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))))\n              (@SeminormedAddGroup.toContinuousENorm.{0} Real\n                (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real\n                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real\n                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real\n                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real\n                        (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing)))))))\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n            (f t)\n            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)\n              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)\n                (@AddMonoidWithOne.toNatCast.{0} ENNReal\n                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))\n                ⋯))\n            μ) →\n        @Filter.Eventually.{u_2} Ω\n            (fun ω =>\n              @Continuous.{u_1, 0} ι Real inst_2\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n                fun t => f t ω)\n            (@MeasureTheory.ae.{u_2, u_2} Ω (@MeasureTheory.Measure.{u_2} Ω mΩ)\n              (@MeasureTheory.Measure.instFunLike.{u_2} Ω mΩ) ⋯ μ) →\n          And\n            (@MeasureTheory.MemLp.{u_2, 0} Ω Real mΩ\n              (@ContinuousENorm.toENorm.{0} Real\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real\n                    (@SeminormedAddGroup.toPseudoMetricSpace.{0} Real\n                      (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real\n                        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real\n                          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real\n                            (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real\n                              (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))))\n                (@SeminormedAddGroup.toContinuousENorm.{0} Real\n                  (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real\n                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real\n                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real\n                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real\n                          (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing)))))))\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n              (fun ω => ⨆ t, f t ω)\n              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)\n                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)\n                  (@AddMonoidWithOne.toNatCast.{0} ENNReal\n                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))\n                  ⋯))\n              μ)\n            (@LE.le.{0} Real Real.instLE\n              (@MeasureTheory.integral.{u_2, 0} Ω Real Real.normedAddCommGroup\n                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike\n                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)\n                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))\n                mΩ μ fun ω =>\n                @HPow.hPow.{0, 0, 0} Real Nat Real\n                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))\n                  (⨆ t, f t ω) (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))\n                (@MeasureTheory.integral.{u_2, 0} Ω Real Real.normedAddCommGroup\n                  (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike\n                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)\n                    (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))\n                  mΩ μ fun ω =>\n                  @HPow.hPow.{0, 0, 0} Real Nat Real\n                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))\n                    (f\n                      (@Top.top.{u_1} ι\n                        (@OrderTop.toTop.{u_1} ι\n                          (@Preorder.toLE.{u_1} ι\n                            (@PartialOrder.toPreorder.{u_1} ι\n                              (@SemilatticeInf.toPartialOrder.{u_1} ι\n                                (@Lattice.toSemilatticeInf.{u_1} ι\n                                  (@DistribLattice.toLattice.{u_1} ι\n                                    (@instDistribLatticeOfLinearOrder.{u_1} ι inst))))))\n                          inst_1))\n                      ω)\n                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))",
+          "statement_fingerprint": "5450e93a426ba2ca492df400905abfb3313946d748dba155403a09372367b506",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "d9daa7eb094d9fc43198428e4b7f3dc7d6561173",
+            "path": "OptimizationDynamics/ForMathlib/Probability/Martingale/DoobL2.lean",
+            "line": 247,
+            "end_line": 294,
+            "source_sha256": "6c7f0e0d32fe895bf74f3a4a3dc4598a4c2263ca6854fb89976a5971c8099aa5",
+            "declaration": "MeasureTheory.Submartingale.doob_l2_continuous",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "f807ec6f5d445a13c7027f103db9e41596fc8b1eee4af3549ef7fb904264e747",
+          "semantic_dependencies": [],
           "dependency_pins": [
             {
               "package": "Cli",
@@ -160303,6 +160806,623 @@
           "semantic_algorithm": "lean-semantic-v1",
           "semantic_fingerprint": "f6600841a5b3efe7ccaa8c2e743888289510b9cf741ed334312c28740239ddab",
           "semantic_dependencies": [],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-cd0e74e18648511cacd85df93be17062",
+      "introduced": {
+        "commit": "d9daa7eb094d9fc43198428e4b7f3dc7d6561173",
+        "date": "2026-12-17",
+        "path": "OptimizationDynamics/Probability/WienerMaximal.lean",
+        "declaration_token": "wienerItoIntegralProcess_doob_l2",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.wienerItoIntegralProcess_doob_l2",
+      "bindings": [
+        "OptimizationDynamics.wienerItoIntegralProcess_doob_l2"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Original Wiener integral path-supremum square integrability and factor-four energy bound",
+          "statement": "**Original Wiener integral strong L2 maximal inequality.**\nThis differs from [mathfin2026calculus] by deriving genuine L2 membership of the\nactual continuous integral's path supremum and its factor-four bound from the\noriginal predictable class, using the proved scalar Doob inequality.\n",
+          "assumptions": [
+            "Parameter T: NNReal",
+            "Parameter φ: ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T)"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "The scalar Doob L2 maximal inequality with factor four is classical. The checked result proves the actual finite or continuous path-maximum bound and derives the needed integrability from original submartingale or martingale hypotheses. Its specialization to the constructed original Wiener integral uses the existing predictable L2 energy. No mathematical originality is claimed.",
+            "literature": [
+              {
+                "key": "brownian2026calculus",
+                "locator": "DoobLp.lean, maximal_ineq_finset and the excluded integral_iSup_le_norm_rpow_le / integral_iSup_norm_rpow_le targets at revision 5c2a915460b5616089741b52c1d7fe9ed1b37b23",
+                "relationship": "related",
+                "comparison": "The exact inspected file proves weak maximal estimates and supremum measurability and states general-p strong maximal targets with unfinished proofs. The finite sorted-index reduction is reused with its original attribution. The new scalar p=2 proof instead establishes a quadratic Abel inequality, nonnegative expected weighted increments, Cauchy-Schwarz and Fatou, with genuine L2 membership of the actual continuous supremum. No excluded target or dependent unfinished limit result is assumed. This comparison supports formal proof completion at the specified scalar scope, without claiming new mathematics."
+              },
+              {
+                "key": "mathfin2026calculus",
+                "locator": "FiniteMeasureCauchySchwarz and Filtered.CommonContinuous at attributed revision 61178a4b01dcf27f4da05705c876d2dd6f6ae6c5",
+                "relationship": "related",
+                "comparison": "The completed source components supply the real L2 Cauchy-Schwarz inequality and the actual original continuous filtered Wiener integral martingale. Those proofs are credited and retained. The present development derives the actual scalar path-maximum L2 membership and factor-four bound, and specializes it to the same original predictable integral energy without a supplied maximal estimate or filtration augmentation."
+              }
+            ],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.wienerItoIntegralProcess_doob_l2; source attribution and exact elaborated type",
+                "date": "2026-12-17",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/d9daa7eb094d9fc43198428e4b7f3dc7d6561173/OptimizationDynamics/Probability/WienerMaximal.lean#L27"
+              },
+              {
+                "source": "Exact public BrownianMotion source file (automated full-file comparison)",
+                "query": "Compare proved finite sorting and weak maximal estimates with the two unfinished general-p strong targets; establish that the new scalar p=2 proof uses neither excluded assertion",
+                "date": "2026-12-17",
+                "url": "https://github.com/raphaelrrcoelho/brownian-motion/blob/5c2a915460b5616089741b52c1d7fe9ed1b37b23/BrownianMotion/StochasticIntegral/DoobLp.lean"
+              },
+              {
+                "source": "Pinned native mathlib conditional-expectation and submartingale interfaces (automated exact-code comparison)",
+                "query": "Native Submartingale.condExp_sub_nonneg and conditional-expectation L2-product pull-out compared with the unbounded running-maximum weights and proved quadratic Abel argument",
+                "date": "2026-12-17",
+                "url": "https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Probability/Martingale/Basic.lean"
+              }
+            ],
+            "limitations": "This is an automated exact-code comparison of the pinned native martingale and conditional-expectation interfaces, the exact attributed BrownianMotion DoobLp file and completed original Wiener integral components, plus compiled original-coordinate regressions. The general-Lp strong assertions in the inspected BrownianMotion revision contain unfinished proofs and were excluded; neither is used as evidence of a completed upstream strong theorem or assumed in this development. No full classical textbook text was retrieved, and no exhaustive external literature search, mathematical priority determination or independent human review is asserted. Unknown theorem authorship remains unassigned. The generic processes are real scalar and the measure is finite. The continuous bounds use compact separable linearly ordered time spaces and almost-sure continuous paths. General Lp exponents, vector-valued processes and merely right-continuous paths remain outside the theorem. This result alone does not assert a continuous Euler interpolation or path-maximum Euler error rate.",
+            "confidence": "not_claimed",
+            "assessment_method": "Automated full-file comparison at exact public Lean source revisions, compiled native conditional-expectation and original-coordinate statements, actual nonzero and unbounded-coefficient regression proofs, and semantic axiom audits; no exhaustive literature search or human originality review",
+            "potential_contribution": "The actual original Wiener integral has a proved square-integrable continuous path supremum and its expected square is at most four times the original predictable-class energy. The original Wiener probability and unaugmented natural filtration are retained. Regression proofs transfer this bound to the actual original coordinates 3(W_t-W_0) on [0,2], obtaining bound 72, to the unbounded coefficient W_1 on (1,3], obtaining bound eight, and to the actual zero-horizon maximum, obtaining zero."
+          },
+          "version": 1,
+          "formal_statement": "∀ (T : NNReal)\n  (φ :\n    ↥(@OptimizationDynamics.PredictableL2.{0}\n        (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n          (@UniformSpace.toTopologicalSpace.{0} Real\n            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n        (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n          (@UniformSpace.toTopologicalSpace.{0} Real\n            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n        ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T)),\n  And\n    (@MeasureTheory.MemLp.{0, 0}\n      (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n      Real\n      (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n      (@ContinuousENorm.toENorm.{0} Real\n        (@UniformSpace.toTopologicalSpace.{0} Real\n          (@PseudoMetricSpace.toUniformSpace.{0} Real\n            (@SeminormedAddGroup.toPseudoMetricSpace.{0} Real\n              (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real\n                (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real\n                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real\n                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real\n                      (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))))))\n        (@SeminormedAddGroup.toContinuousENorm.{0} Real\n          (@SeminormedAddCommGroup.toSeminormedAddGroup.{0} Real\n            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real\n              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real\n                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real\n                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing)))))))\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n      (fun ω =>\n        ⨆ t,\n          @abs.{0} Real Real.lattice Real.instAddGroup\n            (OptimizationDynamics.wienerItoIntegralProcess T φ\n              (@Subtype.val.{1} NNReal\n                (fun x =>\n                  @Membership.mem.{0, 0} NNReal (Set.{0} NNReal) (@Set.instMembership.{0} NNReal)\n                    (@Set.Iic.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder) T) x)\n                t)\n              ω))\n      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)\n        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)\n          (@AddMonoidWithOne.toNatCast.{0} ENNReal\n            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))\n          ⋯))\n      ProbabilityTheory.wienerMeasure)\n    (@LE.le.{0} Real Real.instLE\n      (@MeasureTheory.integral.{0, 0}\n        (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n          (@UniformSpace.toTopologicalSpace.{0} Real\n            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n        Real Real.normedAddCommGroup\n        (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike\n          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)\n          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))\n        (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n          (@UniformSpace.toTopologicalSpace.{0} Real\n            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n        ProbabilityTheory.wienerMeasure fun ω =>\n        @HPow.hPow.{0, 0, 0} Real Nat Real\n          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))\n          (⨆ t,\n            @abs.{0} Real Real.lattice Real.instAddGroup\n              (OptimizationDynamics.wienerItoIntegralProcess T φ\n                (@Subtype.val.{1} NNReal\n                  (fun x =>\n                    @Membership.mem.{0, 0} NNReal (Set.{0} NNReal) (@Set.instMembership.{0} NNReal)\n                      (@Set.Iic.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder) T) x)\n                  t)\n                ω))\n          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n        (@OfNat.ofNat.{0} Real (nat_lit 4) (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast ⋯))\n        (@HPow.hPow.{0, 0, 0} Real Nat Real\n          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))\n          (@Norm.norm.{0}\n            (↥(@OptimizationDynamics.PredictableL2.{0}\n                (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T))\n            (@MeasureTheory.Lp.instNorm.{0, 0}\n              (Prod.{0, 0} NNReal\n                (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))))\n              Real\n              (@MeasureTheory.Filtration.predictable.{0, 0}\n                (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                NNReal\n                (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                (@PartialOrder.toPreorder.{0} NNReal\n                  (@SemilatticeInf.toPartialOrder.{0} NNReal\n                    (@Lattice.toSemilatticeInf.{0} NNReal\n                      (@DistribLattice.toLattice.{0} NNReal\n                        (@instDistribLatticeOfLinearOrder.{0} NNReal NNReal.instLinearOrder)))))\n                NNReal.instOrderBot OptimizationDynamics.wienerFiltration)\n              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)\n                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)\n                  (@AddMonoidWithOne.toNatCast.{0} ENNReal\n                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))\n                  OptimizationDynamics.PredictableL2._proof_1))\n              (@MathFin.FilteredIto.CommonPredictable.trimMeasureT.{0}\n                (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                ProbabilityTheory.wienerMeasure T OptimizationDynamics.wienerFiltration)\n              Real.normedAddCommGroup)\n            φ)\n          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))",
+          "statement_fingerprint": "859c9bdc54b8a220ed050149530d95cd455f525f09a1ccecc1bfdd4fb28f1eb8",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "d9daa7eb094d9fc43198428e4b7f3dc7d6561173",
+            "path": "OptimizationDynamics/Probability/WienerMaximal.lean",
+            "line": 27,
+            "end_line": 50,
+            "source_sha256": "527e5d1b08cec8057c656765c51b894ae2c490e72552cd84501ce3ce25c81498",
+            "declaration": "OptimizationDynamics.wienerItoIntegralProcess_doob_l2",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "cite",
+            "key": "mathfin2026calculus",
+            "locator": "CommonContinuous: original integral martingale",
+            "relation": "adapted",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "8845ddc76584c61fd671e72a689db871f4811eb2fc2df754e89ac430d454b976",
+          "semantic_dependencies": [
+            {
+              "decl": "MathFin.FilteredIto.CommonContinuous.approxSeq",
+              "fingerprint": "5f4e65e4fb02ef3ee8fc154ea840e0ad55e3e9528b7b26f9ebe4127b92e95a38"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonContinuous.itoContinuousMod",
+              "fingerprint": "d7ea4ceefa38c56d7eda6a76b78aedd1429464484facb07b8d87ccb3fb8436c3"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonContinuous.itoContinuousMod._proof_1",
+              "fingerprint": "af84f1ac11dbe1731ad60fe65764a2408c177b71162053f4a608c20783bae136"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonContinuous.itoContinuousMod._proof_2",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonContinuous.itoContinuousMod._proof_3",
+              "fingerprint": "e1a550f49cf058260a145ec5b6fda9ba459a9af5c12ea721fec1bdff6bcf816a"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonContinuous.itoContinuousMod._proof_4",
+              "fingerprint": "2d7ac23b46db0fd9ceef4abbac5ba1bf009828c7d1f84e46208e2ab3c412d593"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.TBoundedSP",
+              "fingerprint": "7a4104f0619d68b076cf62290c9f6221bfda2d2c9f5ac5604b35223c78f766be"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.TBoundedSP._proof_1",
+              "fingerprint": "ac86d5b5e9858c7418a515aa6ba833bcbdda5b8a4e2f64678b48c000e3fdf417"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.TBoundedSP._proof_3",
+              "fingerprint": "460cd62e60d48fecaeedca8f9c4f55e7d0d3524c241d809d8c0bd00c44432edc"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.TBoundedSP._proof_4",
+              "fingerprint": "aeb910114c289e38f684411e1a5171c91c59654453161bedd07d0fa34319cb66"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.instIsFiniteMeasureProdNNRealTrimMeasureT",
+              "fingerprint": "224e89eb862c7b98e5cb81d01e6915400222dd3ae59beb1fd043f698c589340f"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.memLp_uncurry_of_isFiniteMeasure",
+              "fingerprint": "b15493d033d1bbc5dc6df0bc8af922613c8e56eaed0aafb549ed79cbea8ecc2f"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure",
+              "fingerprint": "7426619c6575680e7ad6f3864504a9675e2471e8e6114d8e9de394ca547aaf8d"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_1",
+              "fingerprint": "038e286116fee2c4c1b5def705df741aecd4d40ebde1f33a640385ab98e4920f"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_2",
+              "fingerprint": "da8f9b7514dcee582672051f3798e0789edb76a05004195f68ddd16ed2378073"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_3",
+              "fingerprint": "af84f1ac11dbe1731ad60fe65764a2408c177b71162053f4a608c20783bae136"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_4",
+              "fingerprint": "e1a550f49cf058260a145ec5b6fda9ba459a9af5c12ea721fec1bdff6bcf816a"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_5",
+              "fingerprint": "1e3f23c4bb8c0c704736251957a7e693d7fa55c36ae7dd78fed79d891f091ace"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_6",
+              "fingerprint": "6c2db1a085399102c61d8f5a9a8f047f2bbe7fd7c520aa3f739205a413149d28"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyT",
+              "fingerprint": "3d9afdd9f09befcd1d7f3ab27eee753c451ff3d66c522358242e29b0a84c7529"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleProcessL2T._proof_1",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.timeMeasureT",
+              "fingerprint": "4d232c3b0445296aab05cf78088388af5247f6e324d88e5f0b6b28dbf103b1f8"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.trimMeasureT",
+              "fingerprint": "3ca9ad0eca85324b22050302f40c6f532ffab26fe0e3326a10ecca2875ffc6f4"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonProcess.itoSimpleProcess",
+              "fingerprint": "39a009cd495c4781b76194123c23d2d3d6c685c45dff71e9d20a0339058a50f1"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonProcess.itoSimpleProcess._proof_1",
+              "fingerprint": "d88ebddba29dd7b6c5356acd9863643b3d9789bc56e8a7d86122bd8d0c175ff0"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonProcess.itoSimpleProcess._proof_2",
+              "fingerprint": "109d271f1f98db8b6efc28bc92bd8c18665c33bdc05e3a7013222e8869536353"
+            },
+            {
+              "decl": "MathFin.ItoIntegralL2.timeMeasure",
+              "fingerprint": "8682b570362ece473d8509f603e37607b4c7dfd85d77f9e1563f42eab2758664"
+            },
+            {
+              "decl": "MeasureTheory.Filtration.predictable_le_prod",
+              "fingerprint": "590e1c069fd7ff365b15ca702a9a73884a1720997ace4898620ba7b94cb2541a"
+            },
+            {
+              "decl": "MeasureTheory.isSigmaSubadditive_projectiveFamilyContent",
+              "fingerprint": "5ae6f19d9fab33541f5eeb92f62935116be52d515be4254a0e4f9b728e5aadf1"
+            },
+            {
+              "decl": "MeasureTheory.projectiveLimit",
+              "fingerprint": "94539ab48d833600fa2ef9ba70d760d26a4d316c40ca0adb443243cb0970fa44"
+            },
+            {
+              "decl": "MeasureTheory.projectiveLimit._proof_1",
+              "fingerprint": "997ca8e65710a14af221cae6df55965c92355edd10c8f29bb15023a4a32f4b2f"
+            },
+            {
+              "decl": "OptimizationDynamics.PredictableL2",
+              "fingerprint": "82eaf6465e0b81dc7a355c19088a0abd1fb66a4dc370a4095df29267817ba56d"
+            },
+            {
+              "decl": "OptimizationDynamics.PredictableL2._proof_1",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
+            },
+            {
+              "decl": "OptimizationDynamics.wienerFiltration",
+              "fingerprint": "822c7c9c5a23677ac22b8890d4d5a97dc1e65dc2ddf2064d2694d256aabe517d"
+            },
+            {
+              "decl": "OptimizationDynamics.wienerFiltration._proof_1",
+              "fingerprint": "08be2358e3000ed17997a94bd5405683633aed7d385f7e64c1c6a4bf5fc2773e"
+            },
+            {
+              "decl": "OptimizationDynamics.wienerFiltration._proof_2",
+              "fingerprint": "b2ae4ed597ba30988de86077ff4177aee8b9d7984d68b22c93b299d1955e1cd6"
+            },
+            {
+              "decl": "OptimizationDynamics.wienerItoIntegralAt._proof_1",
+              "fingerprint": "14ba5100208d021a1c16ae40fe720e4017ab1fe20555e9023158a05e6ab0fe5b"
+            },
+            {
+              "decl": "OptimizationDynamics.wienerItoIntegralProcess",
+              "fingerprint": "8dcc73f20bc67b98c6dc24960d152c808ff5d5b2f51e138326eeefe1473db60f"
+            },
+            {
+              "decl": "OptimizationDynamics.wienerItoIntegralProcess._proof_1",
+              "fingerprint": "af84f1ac11dbe1731ad60fe65764a2408c177b71162053f4a608c20783bae136"
+            },
+            {
+              "decl": "OptimizationDynamics.wienerMeasure_isProbabilityMeasure",
+              "fingerprint": "b6186ac7b3710d05dfc030657db534c80ccf074959e4d0b0459b73ad00b1c776"
+            },
+            {
+              "decl": "ProbabilityTheory.IsPreBrownianReal.exists_continuous_modification",
+              "fingerprint": "706b3a5993dd4071eed2023a2150d413de578bb7a5455d622136d63e4ebb52e9"
+            },
+            {
+              "decl": "ProbabilityTheory.IsPreBrownianReal.mk",
+              "fingerprint": "f1a5eaa2cfe69a6b0f68ababb9f51d3feed758283e1c53d0517884df8c3239aa"
+            },
+            {
+              "decl": "ProbabilityTheory.IsPreBrownianReal.mk._proof_1",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess",
+              "fingerprint": "7e6fc0d4a71574c84bd2ff4ac0dc79232b3b30948298e92851ab2b7cac4afd7b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd",
+              "fingerprint": "6c3906f9768554ebe0ae224318319c3dd66875e14a719bb2a88860d25c207c80"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd._proof_1",
+              "fingerprint": "c7866678600294bedec6f72099eaaf1131dd157daf761209c2dba0fa2646f896"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd._proof_2",
+              "fingerprint": "129e1d792798336aec9ff27dcad766fbc6dcf818915c82fb3eca0b4522177c6f"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd._proof_3",
+              "fingerprint": "c98410c86ba3c860bca8b62f10697b98215b509d27dcef5a5a60299ab08b2e25"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd._proof_6",
+              "fingerprint": "d249a8edb465b7a9ebc0c8aa6236ef8c6fdafa78727453dbff1b23f258d4a1a2"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd._proof_7",
+              "fingerprint": "28052dd6ac7c796b63e4a160ef9b0bf3648fac2fb9b25a72ad05f3e5beabfa82"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup",
+              "fingerprint": "642b5cc5fa0621d20bdd641a649f3e6f6b2c8069852528feb9b1dce2837de51a"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_1",
+              "fingerprint": "6cbbe05e2e8843cc6e019abb3c495580c33f8dffc9c81c5cd00c8aed64ae8ca2"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_10",
+              "fingerprint": "2c88ae61039315ca336944357962842785de2516ddf433bf167dd89d63a29533"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_11",
+              "fingerprint": "575703c79327682df57944b30c76ce1de1bad487d81b89fae7a1fa337b57ded5"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_2",
+              "fingerprint": "2037df419a2afe76cd0d42572be326ce6aae1f34eef25a5af86138d23180ca33"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_3",
+              "fingerprint": "2e69236001a59dc3eed8b4b59226b8432a4f0dc4feb4924aa229fa3dbd522f5d"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_4",
+              "fingerprint": "4a333da01a8575de8deeb49bcbb9594f097b7e65a8b4a0bd32f68451009ce962"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_5",
+              "fingerprint": "5c5f07ebd9b0ef48761dfe4eb00f95143776a3bf06318322f66f404f6cae630b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_6",
+              "fingerprint": "cc0aa78f8c9936022544a4f22623781153292d9f0e112cb1a225d0e509fa8a0a"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_7",
+              "fingerprint": "07b52f7891f2dff56e09148a8799ba22e511ec4aaaebcaa74c46a98217ea454c"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_8",
+              "fingerprint": "a2fc3421ed901e0b00e1e2fdb5a7013aed9fcf6d51e84771663fe843c4f0a5c4"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_9",
+              "fingerprint": "60492146e3fb10a0ee770ed8735d93c7a801ebd6f87520fe551bf445dab3f2d5"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule",
+              "fingerprint": "a4ffb4b9df61f1a51a438462a3ed4badb35d0ee3d7845a506ec6045e43c1ac71"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_1",
+              "fingerprint": "84f7d0983ddd8f9e816025b897e6f470ec139abc4eb664203216f1ad1fd477d3"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_2",
+              "fingerprint": "bd457ec511026191bae9b0a0fdc2799cf983945136749d230ccdc2b337293ea9"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_3",
+              "fingerprint": "3ad83e0eccd5169cc7fbda176dbce6a03c1c1b8b0623bc23816f132d2b119f4a"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_4",
+              "fingerprint": "3e60d041831e1526c9a8928c9516a221d57922fb8fba961487de06e67041f974"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_5",
+              "fingerprint": "e3d7092abf5ae1286b14b66cba7d6bc6df056942f589b13613aa74be6f24145d"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_6",
+              "fingerprint": "347c1069c526df4117391456d48a7a1b28a8b201edbb71f62f5dda6e761b7989"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg",
+              "fingerprint": "37a078539d4a06f9fc2f9b5727cf05fd8024a7eaabc31af6e354b060c4e56d22"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg._proof_1",
+              "fingerprint": "40efafe90b17faa09f9158c790f05839f9d99d4bc21c4d6c4254ea9430f9fc11"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg._proof_2",
+              "fingerprint": "6084af21147919be8a7d17a973cb8e12c765de83a9ccc7e38b054cac2135c605"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg._proof_3",
+              "fingerprint": "76481c31e8c4f89386edd3d6a6911894656e526812691dbf7f31eb97713a51b1"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg._proof_4",
+              "fingerprint": "5891023fec39da98af03a3bd61670ed75ce81d082c392ff52c0dd04f48bac7b4"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg._proof_6",
+              "fingerprint": "e3dd0c6ef73f64bbd3ba8167ce35fe541ee8eb17283ae134b6ad069df91a58a3"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul",
+              "fingerprint": "a82cf40957e316f6e9dfbad952d14bbcea6fb9ab1d09c6bba0841e93fab55090"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul._proof_1",
+              "fingerprint": "21fb222b4e543922bb078442d483ab6c54aaaa11bda34b38fb15a8921ec5014e"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul._proof_2",
+              "fingerprint": "60889006ccd1a73fb87f43be7d4a0f8a6af02147285b852d77263d1801fb86f2"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul._proof_3",
+              "fingerprint": "d6a7b815fad119c94ef464ce025fc8c04b1f3d2753811c03c85fe0c677442c8f"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul._proof_4",
+              "fingerprint": "de9b19d3aaacaa52cac2264ff707a334c14570cbde3828bb6dd49216e8d1434d"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul._proof_5",
+              "fingerprint": "be039ad7ab78639d3e36f2da32a80ed756689eed2824e570ac2e794e87c7ed94"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub",
+              "fingerprint": "9c5e82bd0e27e9ea5664a86baa4d864b3ddc172f56cfa7c69fd8969b293451f8"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub._proof_1",
+              "fingerprint": "c804491d88d871b925692003b544ec17d7b277c8f9d54ce5ae4a5ca858d561a7"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub._proof_2",
+              "fingerprint": "66ca4d75a7e9b61f8a7dd9284065ccb59ec467746e905a3deb6d7cfaa4eb8908"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub._proof_3",
+              "fingerprint": "7137cfaf3980d81070e5998583e20d610d95accf88e897b0ff3a3f005fdbfaab"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub._proof_6",
+              "fingerprint": "04ca6649d5e722f1dafc03e9c242e2085d7c4676d79869423ceb4ed9d4e17d9b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub._proof_7",
+              "fingerprint": "881974cb7b614f127855c7b564b06279c9dd359be15632b791dda55367715399"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero",
+              "fingerprint": "4332f6fe35754d1c44fa9b96ee1082437db3e61a931b2936e14d7dcb6c8e1cf6"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero._proof_1",
+              "fingerprint": "babaa9b4b58b03d7b60e63bd5daa2b03f2d212bf647c420d03601ec69a57df9d"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero._proof_2",
+              "fingerprint": "2e3c7a36ec891cc60a1fd15ea407722fdc42c36fa04fde0ba21e446bbadc1036"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero._proof_3",
+              "fingerprint": "a41b053f42ccab43230c104a63bfc436ef478cb633304efa2ff81e91ea83d4d4"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero._proof_4",
+              "fingerprint": "9e372f581d1176c58963600d0561bbed35c1f34cc1beb358eca88316ced48056"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero._proof_5",
+              "fingerprint": "569412069bc2705687983fb137f89bce72260bc51c5ffdc32f9d79907059362b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.integral",
+              "fingerprint": "ee44a631484341b2df667c810fb7c25c76c4d92c42232be1cddb365200dee4a8"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.integral._proof_1",
+              "fingerprint": "043cbd92d14a2af485fc13c5d3a056738f524d6fd0e2a7897a5bb19ac7021de5"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.integral._proof_2",
+              "fingerprint": "1a3f16b28bf441e93b8ac83302b89ce54040ab7cca4aad1d5b00224d9e4e3675"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.integral._proof_3",
+              "fingerprint": "d323d147c75d87a3ee5ae588545e72ae6fb58574805074cac0b4c9c17fc75742"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.integral._proof_4",
+              "fingerprint": "196abced48932ba9c03e5240df3816f060ebefff6538e49ba229cb2bcca1ca76"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.integral._proof_5",
+              "fingerprint": "3d86953001a082b479cf80ab30dacbdf4541afd119bd0b1e91d5e6b43fa55956"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.measurable_value'._autoParam",
+              "fingerprint": "1b286e5bc8f1a0ff6c0805f13302361b343758444f95becb4b8eadfe9baa771b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.measurable_valueBot._autoParam",
+              "fingerprint": "1b286e5bc8f1a0ff6c0805f13302361b343758444f95becb4b8eadfe9baa771b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.mk",
+              "fingerprint": "61a4adf1175285b51bb7a0e9d7033dc1ffd88d878c02add78cd44756dfd10792"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.toFun",
+              "fingerprint": "440072be2c7555be4652108acad5450879c4d80ba114394db56e1f28f4dc4f25"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.value",
+              "fingerprint": "36597e4aff971bf04196a40d80e975a28b1241e5a994a5a4e255d468461f0ad6"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.valueBot",
+              "fingerprint": "7c3d7fcf1c4d263aaa818c549e5d0e73c0271492d0e0ff609093e055380a7a75"
+            },
+            {
+              "decl": "ProbabilityTheory.brownian",
+              "fingerprint": "83e2b5652c6d65dd48eec1076be2301dff947e94e55842f5b70e328fdd54ad1f"
+            },
+            {
+              "decl": "ProbabilityTheory.continuous_brownian",
+              "fingerprint": "5f94c6d3b5ea1dc1d47ce9a08a556caeafd480226627de81b12f0028affa61d9"
+            },
+            {
+              "decl": "ProbabilityTheory.gaussianLimit",
+              "fingerprint": "18942a2fed1b541d076c01a835ae78ff66d621792b2e17680689b92028015231"
+            },
+            {
+              "decl": "ProbabilityTheory.gaussianLimit._proof_1",
+              "fingerprint": "1dbff155c1a8e22c31e8a641198daf09f1c6b9f56e76afe9d350c1026b49c08c"
+            },
+            {
+              "decl": "ProbabilityTheory.gaussianLimit._proof_2",
+              "fingerprint": "250d1e0e2fd220a40bfdcb805d19367e8c51e9ecea07dbfd8dca2fd2ba664d3c"
+            },
+            {
+              "decl": "ProbabilityTheory.isPreBrownianReal_preBrownian",
+              "fingerprint": "09ab067917839fcd46e746a1c66954aabf5c8bf490d14cbfbd6875416c872941"
+            },
+            {
+              "decl": "ProbabilityTheory.preBrownian",
+              "fingerprint": "531ed6d342e6c1b88b9ed5d62c9a76d90867cdcc8835be01068fe125a25541bb"
+            },
+            {
+              "decl": "ProbabilityTheory.wienerMeasure",
+              "fingerprint": "cb57b460842d419d50d6d3c16cfccb560b739c6bd286b3f0b1fa22c7c28d7959"
+            },
+            {
+              "decl": "ProbabilityTheory.wienerMeasure._proof_1",
+              "fingerprint": "4c0d49dc1c4cb541b61305fb04836ff3a0be6cac838a0ee826adc24156886c2a"
+            },
+            {
+              "decl": "ProbabilityTheory.wienerMeasureAux",
+              "fingerprint": "721edec6a6979b2caa46ec1143a1e8697e23ca63b4018d9364c82469a8fbe895"
+            }
+          ],
           "dependency_pins": [
             {
               "package": "Cli",

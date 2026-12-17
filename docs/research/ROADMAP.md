@@ -14,7 +14,7 @@ formal statements and immutable proof revisions follow the
 | M3 — Discover | Candidate precision separations, finite-randomness/adaptive lower bounds, parity limits, Gaussian norm-content/height theorems, and exact closed- and half-open root-interval thresholds | Classical ingredients and restricted domains are explicit. Projection ordering bypasses the coordinate-realized root bound; half-open endpoints bypass the Pell example; squared norms bypass the newer two-irrational-runner obstruction. External priority and the broad five-resource frontier remain open |
 | M4 — Construct | Certified precision allocators/codecs, implicit learners, compact PEP certificates, graph cuts, all-quota polygons, projection/Gram frames, twofold gap policies and true-cost onefold covers with checked radical cancellation | Onefold covers certify ties missed by runner-up gaps, but screening adds computation. Published geometric and filtered-comparison baselines, general expert paths and meaningful applications remain needed |
 | M5 — Verify | Earlier scalar, precision, cut, dominance, Gaussian and bit-budget guarantees plus signed finite-sum bounds, strict fractional endpoints, proportional-root identities and a half-open dyadic-gap characterization in Lean | Full planar polygon/graph/controller proofs, general geometric attainment, measure-level limits, spectral/PAVA and conditional histories are not fully formalized. Independent native and external kernel replays check the new component guarantees |
-| M6 — Validate | The new 210-job ledger checks 3,465 quotas, including 2,517 exact-selection certificates. At L=4096, word onefold versus half-open twofold saves 22.19 percent proof bytes and 11.28 percent sampled VmHWM, with 4,960 versus 9,020 labels. Every previous ledger remains independently checked | Complete time rises 21.29 percent: 1.306596 versus 1.077230 seconds. Direct accuracy-only takes 0.684119. H=128 exceeds 256-bit DP bounds; high-precision input/output remains. Three shared-host repeats; published/application, energy and physical-communication gaps remain |
+| M6 — Validate | The new 396-job ledger checks 16,071 quotas, including 13,203 exact-selection certificates. On the 256-receiver H=4096 fixture, product-eight improves the best earlier adaptive exact control by 28.62 percent median time, 19.06 percent sampled memory and 4.55 percent proof bytes. Every previous ledger remains checked | The stronger one-pass output-reusing control is faster on the median: 0.683103 versus 0.692360 seconds, with overlapping ranges; product-eight uses 6.78 percent less sampled memory. Other inputs regress and output arguments remain 16,403 bits. Three shared-host repeats; published/application, energy and physical-communication gaps remain |
 | M7 — Unify | Explicit scoped bounds connecting geometric resolution, capacity precision, graph size and accuracy; separate computation, bit, proof-size and native-memory ledgers | No resource-optimality theorem across all algorithms or all five resource dimensions; physical communication achievability is separate from spectral price |
 
 ## Current mathematical and computational findings
@@ -24,9 +24,12 @@ formal statements and immutable proof revisions follow the
   characterize half-open separation at every positive integer scale and
   throughout complete dyadic magnitude bands. Independent tests certify
   the near-tie controls in one solve while reporting full product bit
-  heights. Complete-worker measurement must determine whether this improves
-  computation after adding the new checks; general multiradical cases still
-  require refinement or the accuracy fallback.
+  heights. All 396 complete workers audit. A matched full-accuracy control
+  also uses one solve and reuses its numerical roots; it often beats the
+  lower-bit initializations. The largest near tie shows an observed
+  time/memory tradeoff, while general multiradical comparisons still need
+  refinement or the accuracy fallback. No general peak-precision reduction
+  follows from the smaller DP words.
 - **True-cost pruning and ties:** [onefold covers](robust_selection.md)
   use signed bounds and checked proportional roots to certify all quotas
   on ten inputs, including optima missed by both twofold controls. Four
@@ -117,7 +120,7 @@ range limits, failed finite-horizon formulas and losses in measured baselines.
 | --- | --- | --- |
 | 1 | Audit priority and primary sources | Locate matching statements in weighted-perimeter selection, graph-representable potentials, adaptive FPL, limited randomness and precision allocation. Retrieve Ulam/Scholze editions and distinguish them. Metadata and code searches do not settle novelty |
 | 2 | Strengthen discrete spectral selection | Audit and benchmark published cardinality geometry and reward/SFM alternatives. Seek a guarantee or measured improvement beyond current classical polygon/closure tools, and resolve priority of the certified composition. Preserve unsupported-cardinality and rounding counterexamples |
-| 3 | Reduce the measured onefold comparison cost | Test exact comparisons of two remaining radical terms on the H-runner family, with proved nonnegativity hypotheses before squaring and full integer-height charges. Compare reusable geometry and caches with the current repeated screening passes. Retain all seven controls and reject a claimed compute gain if full-worker costs do not improve. External filtered-comparison priority remains to be audited |
+| 3 | Couple decision precision, certified output and reusable arithmetic | Test output certificates from unshifted roots and squared remainders, with exact expanded-square checks and explicit bounds on every formed integer. Compare the new matrix-reuse control and optimized root implementations. Establish any matching dyadic-output lower bound in its stated representation model. Retain all eleven controls and reject full-pipeline gains unsupported by complete-worker data |
 | 4 | Improve optimization and learning theory | Richer scalar policies/laws, expert n-dependence, conditional histories, stochastic confidence and precision-aware algorithms. Existing certificate formats serve as fixed tools; further serialization changes alone do not close these mathematical gaps |
 | 5 | Test practical resource frontiers | Independent workloads, published sampler/numerical baselines, rate/support/confidence sweeps and application data. Include setup, precision, verification and memory; retain worse cases. Improve structured nonorthogonal precision certificates only with evidence |
 
@@ -151,6 +154,11 @@ General Gaussian ideal, height and signed-Gram facts live in independently impor
 frame planner and its independent checker share no Gaussian producer code.
 
 ## Evidence index
+
+The [exact-product study](squared_selection.md) records three permanent
+interfaces, the general integer-scale and dyadic-band thresholds, four v2
+policies, independent native/external proof replay, all 396 workers and the
+limits exposed by the matched matrix-reuse control.
 
 The [true-cost onefold study](robust_selection.md) records signed and
 proportional-root certificates, five permanent IDs, native/external proof

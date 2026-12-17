@@ -40,3 +40,5 @@ jobs:
         run: python research/spectral_precision/audit_selection_resources.py
       - name: Verify true-cost covers, radical ties and every complete worker
         run: python research/spectral_precision/audit_robust_resources.py
+      - name: Verify exact products, output matrix reuse and the complete policy comparison
+        run: python research/spectral_precision/audit_squared_resources.py

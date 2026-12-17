@@ -136,6 +136,7 @@ See [the selective error theorem and constructions](arithmetic_precision.md).
 | D-29 | Measured proof/memory versus computation tradeoff; 210 jobs and 3,465 quotas admitted | Each true-cost policy certifies all 165 quotas on ten inputs, versus 161 for each twofold control. At L=4096, word onefold uses 517,331 versus 664,893 proof bytes and 22,683,648 versus 25,567,232 sampled VmHWM bytes, with 4,960 versus 9,020 labels | [All seven controls and raw receipts](robust_selection.md). The half-open twofold control is faster: 1.077230 versus 1.306596 seconds. Direct accuracy-only takes 0.684119 seconds. All extra screening, failed refinements, class roots/gcds and high-bit numerical outputs are charged. Three shared-host repeats; internal tradeoff, no general runtime, state-of-the-art, energy, physical-communication or application improvement |
 | D-30 | Exact integer-scale and dyadic-band characterizations, Lean proofs | For every natural x and integer t>=1, floor(t sqrt(x²+1))+1<=floor(t sqrt(x²+4)) iff x<2t. Throughout 2^H<=x<2^(H+1), the dyadic predicate holds iff H<=p, with no upper restriction on p | [Proof and scope](squared_selection.md). Generalizes D-28's power-of-two fixture using classical integer-root inequalities. Precise formulation's mathematical priority is unassessed; no unrestricted comparison or optimization lower bound |
 | D-31 | Classical weighted-root equivalence, Lean proof; versioned executable filter | For nonnegative weights and radicands, a sqrt(q)<=b sqrt(r) iff a²q<=b²r. After path-term cancellation leaves two opposite-signed terms, exact integer products can certify true-cost domination without finer root intervals | [Algorithm and resource contract](squared_selection.md). Four v2 policies, including a one-pass full-accuracy control, and an independent checker charge every product and its bit length. Tests certify the near-tie fixtures in one solve, including 64/256 receiver multiplicities. General multiradical comparisons retain the accuracy fallback; feasibility alone establishes no runtime or global peak-precision improvement |
+| D-32 | Measured internal frontier; all 396 workers and 16,071 quotas admitted | On the 256-receiver, three-site H=4096 near tie, product-eight certifies all 257 optima with one solve: median 0.692360 seconds, VmHWM 23,416,832 bytes and proof 2,901,776 bytes, versus the best earlier adaptive exact control's 0.970009 seconds, 28,930,048 bytes and 3,040,066 bytes | [All eleven policies and raw ranges](squared_selection.md). The stronger one-pass full-accuracy reuse control has median 0.683103 seconds and 25,120,768 sampled VmHWM bytes. Product-eight trades 1.36 percent higher observed time for 6.78 percent less sampled memory; ranges overlap and proof sizes differ only 18 bytes. Output arguments remain 16,403 bits. Earlier policies win elsewhere; three shared-host repeats, no global optimum, external-solver or application claim |
 
 ## Conjectures and resolutions
 
@@ -146,6 +147,21 @@ See [the selective error theorem and constructions](arithmetic_precision.md).
 
 ## Rejected or unsupported approaches
 
+- **F-62:** a speed difference against full-accuracy normalization need
+  not come from the new product comparison. On the largest scaled irregular
+  cloud, product-word performs zero such comparisons. Its 1.212594-second
+  median improves the new uniform control's 1.446647, while the earlier
+  cover-word is faster at 1.175533. The established intrinsic word allocation
+  explains the useful precision choice; this case supplies no new-comparison
+  performance advantage.
+- **F-61:** avoiding repeated solves does not by itself beat a matched
+  one-pass algorithm. On the largest near tie, the full-accuracy control
+  reuses all three matrix roots for output, while the adaptive product
+  policies compute three additional output roots. Its median is 0.683103
+  seconds versus 0.753325 for product-zero and 0.692360 for product-eight.
+  Product-eight has lower sampled memory; timing ranges overlap. Ordinary
+  output still uses 16,403-bit enclosure arguments. Decision and output
+  resources must be assessed jointly.
 - **F-60:** two-term exact order does not make arbitrary coarse onefold
   pruning correct. On the unscaled 32-site input, the v2 filter still has
   unresolved comparisons at a deliberately loose zero-bit accuracy cap.

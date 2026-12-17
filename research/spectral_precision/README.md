@@ -88,3 +88,24 @@ payloads remain checked, with representative producer replays byte-identical.
 All other executable dependencies and supporting Lean files still match
 their current hashes. A historical timing is never attributed to a later
 implementation by this compatibility rule.
+
+The [exact-product study](../../docs/research/squared_selection.md) extends
+the true-cost filter after cancellation leaves two opposite-signed radicals.
+Three adaptive v2 policies and a one-pass full-accuracy control retain all
+eleven policies on twelve inputs: 396 complete jobs and 16,071 quota
+certificates. On the largest near tie, lower decision precision trades
+against output matrix reuse; the new control has the lowest observed median,
+while an adaptive product policy uses less sampled memory. All regressions
+and full output bit heights remain in the ledger.
+
+```sh
+python research/spectral_precision/audit_squared_resources.py
+```
+
+Reproduction uses source revision
+`59b1d32e8f157733e3cfa8cb5b6567c55eb93240` and `benchmark_squared.py`, with
+39 pinned Python sources and 13 supporting Lean files. Both current hashes
+and immutable Git blobs are checked. `plot_squared_resources.py` uses the
+same optional Matplotlib 3.10.8 requirement. Every worker serializes its
+complete proof; shared archival storage changes neither the reported proof
+bytes nor the measured work.

@@ -1,0 +1,172 @@
+"""Separate certified hull selection from numerical perimeter evaluation.
+
+Classical two-best dynamic programming and interval gap tests are composed
+with exact Gaussian normalization. Ties retain an accuracy-controlled fallback.
+"""
+
+from __future__ import annotations
+
+import math
+from fractions import Fraction as Q
+
+from gaussian_frames import recognize
+from projection_oracle import projection
+from runner_paths import pack_paths, solve_paths
+
+POLICIES = ("uniform-one", "uniform-two", "adaptive-gap", "word-gap")
+
+
+def edge_pairs(path: list) -> list:
+    return list(zip(path, path[1:] + path[:1], strict=True)) if len(path) > 1 else []
+
+
+def solve(instance: dict, epsilon: Q, method: str = "adaptive-gap") -> dict:
+    if epsilon <= 0 or method not in POLICIES:
+        raise ValueError("positive absolute tolerance and a supported decision policy required")
+    receipt = recognize(instance)
+    if receipt["kind"] == "site-limit":
+        raise ValueError("more than 64 distinct original sites")
+    scale, radical = receipt["scale"], receipt["content"] or 1
+    points = [tuple(z) for z in receipt["quotient_sites"]]
+    order = projection(points)
+    vx, vy = order["direction"]
+    vertices = sorted(
+        {(0, 0), *points}, key=lambda z: (vx * z[0] + vy * z[1], vx * z[1] - vy * z[0])
+    )
+    locations = [vertices.index(z) for z in points]
+    m = len(vertices)
+    squares = [[(a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 for b in vertices] for a in vertices]
+    small_roots = {q: math.isqrt(q) for q in {q for row in squares for q in row} if q}
+    small_roots[0] = 0
+    irrational = [[int(small_roots[q] ** 2 != q) for q in row] for row in squares]
+    all_exact = not any(any(row) for row in irrational)
+    root_ceiling = math.isqrt(radical)
+    root_ceiling += int(root_ceiling * root_ceiling != radical)
+    absolute_bits = 0
+    if not all_exact:
+        while Q(m * root_ceiling, 2 * scale * (1 << absolute_bits)) > epsilon / 4:
+            absolute_bits += 1
+            if absolute_bits > 16384:
+                raise ValueError("decision precision exceeds 16384 bits")
+    k = 1 if all_exact or method == "uniform-one" else 2
+    initial_bits = (
+        max(0, 60 - (m * (1 + small_roots[max(max(row) for row in squares)])).bit_length())
+        if method == "word-gap"
+        else 8
+    )
+    adaptive = method in ("adaptive-gap", "word-gap")
+    bits = min(initial_bits, absolute_bits) if adaptive else absolute_bits
+    attempts = []
+    while True:
+        inner = solve_paths(vertices, locations, vertices.index((0, 0)), bits, k)
+        statuses = []
+        for row in inner["profiles"]:
+            cost, path = row["best"][0]
+            errors = sum(irrational[u][v] for u, v in edge_pairs(path))
+            separated = k == 2 and (len(row["best"]) == 1 or cost + errors < row["best"][1][0])
+            statuses.append("exact-edges" if not errors else "gap" if separated else "rounded")
+        attempts.append({"paths": inner, "statuses": statuses})
+        if not adaptive or "rounded" not in statuses or bits == absolute_bits:
+            break
+        bits = min(absolute_bits, max(bits + 1, 2 * bits))
+    output_bits = 0
+    while Q(m if m > 1 else 0, 2 * scale * (1 << output_bits)) > epsilon / 4:
+        output_bits += 1
+        if output_bits > 16384:
+            raise ValueError("numerical output precision exceeds 16384 fractional bits")
+    selected_edges = sorted(
+        {
+            tuple(sorted((u, v)))
+            for row in inner["profiles"]
+            for u, v in edge_pairs(row["best"][0][1])
+        }
+    )
+    roots, numeric_cache = {}, {}
+    for u, v in selected_edges:
+        square = radical * squares[u][v] << (2 * output_bits)
+        q = squares[u][v]
+        if q not in numeric_cache:
+            lower = math.isqrt(square)
+            numeric_cache[q] = lower, lower + int(lower * lower != square)
+        roots[u, v] = numeric_cache[q]
+    grid_bits = 0
+    while m > 1 and Q(1, 1 << grid_bits) > epsilon / 4:
+        grid_bits += 1
+        if grid_bits > 16384:
+            raise ValueError("final output precision exceeds 16384 bits")
+    output_grid = 1 << grid_bits
+    denominator = 2 * scale * (1 << output_bits)
+    profiles = []
+    for row, status in zip(inner["profiles"], statuses, strict=True):
+        _, path = row["best"][0]
+        pairs = edge_pairs(path)
+        lo = Q(sum(roots[tuple(sorted((u, v)))][0] for u, v in pairs), denominator)
+        hi = Q(sum(roots[tuple(sorted((u, v)))][1] for u, v in pairs), denominator)
+        errors = sum(irrational[u][v] for u, v in pairs)
+        slack = Q(errors * root_ceiling, 2 * scale * (1 << bits)) if status == "rounded" else Q()
+        profiles.append(
+            {
+                "quota": row["quota"],
+                "polygon": path,
+                "status": status,
+                "selection_error_bound": str(slack),
+                "lower": str(Q((max(Q(), lo - slack) * output_grid).__floor__(), output_grid)),
+                "upper": str(Q(-((-hi * output_grid).__floor__()), output_grid)),
+            }
+        )
+    return {
+        "protocol": "separated-selection-v1",
+        "instance": instance,
+        "epsilon": str(epsilon),
+        "method": method,
+        "recognition": receipt,
+        "projection": order,
+        "absolute_decision_bits": absolute_bits,
+        "output_fractional_bits": output_bits,
+        "output_grid_bits": grid_bits,
+        "attempts": [{**a, "paths": pack_paths(a["paths"])} for a in attempts],
+        "numeric_edges": [[u, v] for u, v in roots],
+        "profiles": profiles,
+        "resources": {
+            "oracle_queries": len(attempts),
+            "label_records": sum(a["paths"]["resources"]["label_records"] for a in attempts),
+            "transition_relaxations": sum(
+                a["paths"]["resources"]["transition_relaxations"] for a in attempts
+            ),
+            "decision_edge_bits": bits,
+            "decision_cost_bound_bits": max(
+                (m * max(max(row) for row in a["paths"]["geometry"]["edge_units"])).bit_length()
+                for a in attempts
+            ),
+            "classification_matrix_roots": len(small_roots) - 1,
+            "recognition_root_tests": receipt["recognition_tests"],
+            "scale_root_tests": 1,
+            "word_budget_root_tests": 0,
+            "nominal_cost_word_bits": 60 if method == "word-gap" else 0,
+            "decision_matrix_roots": sum(
+                a["paths"]["resources"]["edge_square_root_classes"] for a in attempts
+            ),
+            "decision_root_input_bits": max(
+                (max(max(row) for row in squares) << (2 * a["paths"]["edge_bits"])).bit_length()
+                for a in attempts
+            ),
+            "verification_matrix_roots": sum(
+                a["paths"]["resources"]["edge_square_root_classes"] for a in attempts
+            ),
+            "numeric_edge_roots": len(numeric_cache),
+            "numeric_edge_pairs": len(roots),
+            "verification_numeric_roots": len(numeric_cache),
+            "numeric_root_bits": max((hi.bit_length() for _, hi in roots.values()), default=0),
+            "numeric_root_input_bits": max(
+                ((radical * squares[u][v]) << (2 * output_bits)).bit_length() for u, v in roots
+            )
+            if roots
+            else 0,
+            "input_coordinate_bits": max(abs(v).bit_length() for z in receipt["sites"] for v in z),
+            "frame_coordinate_bits": max(abs(v).bit_length() for z in points for v in z),
+            "projection_key_bits": max(
+                abs(t).bit_length() for x, y in vertices for t in (vx * x + vy * y, vx * y - vy * x)
+            ),
+            "gcd_divisions": sum(len(r["quotients"]) for r in receipt["gcd_trace"]),
+        },
+    }

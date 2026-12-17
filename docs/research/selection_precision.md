@@ -97,7 +97,14 @@ rounded physical edges once, run the same one-best geometry, and reuse the
 matrix for output. It needs one root-error budget and the final output-grid
 guard, without a separate numerical evaluation phase. This avoids assigning an advantage to redundant output-root
 work in a weaker baseline. Normalized one-best and two-best uniform controls
-and adaptive two-best gap selection are compared separately.
+and two adaptive two-best policies are compared separately. One starts with
+eight fractional decision bits and doubles on failure. The other spends
+the remaining capacity of a fixed 60-bit DP cost-word budget, computed from
+the intrinsic maximum edge length and vertex count, then doubles on failure.
+The budget is independent of a common complex scale. It is an initial
+arithmetic allocation rule, not a universal cap when intrinsic geometry or
+small gaps need more bits. Both policies stop at the absolute-accuracy
+fallback budget.
 
 The cohort contains two irregular integer polygons, three coprime complex
 scalings of the larger polygon, an irrational tie control and a Pell near-tie
@@ -110,6 +117,9 @@ serialized redundantly. Prefix-cost caches avoid repeated sum evaluation.
 Reconstruction and all high-precision square roots remain part of complete
 verification time. Proof-size changes must therefore be assessed after this
 stronger encoding control.
+Equal squared lengths share a cached root, including reverse edges. The
+same reconstruction rule applies to selected output roots, so numerical
+root witnesses receive the same compact treatment as DP edge weights.
 
 The permanent proof identities are `ODR-a1a7afec96575ceeaf59f27ecb91c482`
 for runner-up lower bounds and `ODR-a9fc2606ba6654a4a6bc63142b33c0de` for

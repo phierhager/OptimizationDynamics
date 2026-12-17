@@ -478,6 +478,7 @@ public import OptimizationDynamics.ForMathlib.Probability.Kernel.RandomMap
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.Trajectory
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.WeakContinuity
 public import OptimizationDynamics.ForMathlib.Probability.Martingale.ContinuousVille
+public import OptimizationDynamics.ForMathlib.Probability.Martingale.ContinuousVilleInfinite
 public import OptimizationDynamics.ForMathlib.Probability.Martingale.Convergence
 public import OptimizationDynamics.ForMathlib.Probability.Martingale.DoobL2
 public import OptimizationDynamics.ForMathlib.Probability.Martingale.MartingaleType
@@ -624,6 +625,7 @@ public import OptimizationDynamics.Probability.FiniteVariance
 public import OptimizationDynamics.Probability.FosterLyapunov
 public import OptimizationDynamics.Probability.FreshSampling
 public import OptimizationDynamics.Probability.FreshSamplingProduct
+public import OptimizationDynamics.Probability.GlobalWienerAttraction
 public import OptimizationDynamics.Probability.GlobalWienerForwardEquation
 public import OptimizationDynamics.Probability.GlobalWienerLyapunov
 public import OptimizationDynamics.Probability.GlobalWienerSDE

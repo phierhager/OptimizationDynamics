@@ -48,8 +48,10 @@ give an initial radius whose admissible initial states each have one global
 solution with the prescribed bound on their entire future exit event.
 
 For `dX=-aX dt+cX dW`, the proved function `V(x)=x²/(1+x²)` gives the whole-time
-exit bound `V(x₀)/V(ε)` from `c²≤2a`. This is a sufficient regime; a sharp
-threshold and asymptotic attraction are not asserted.
+exit bound `V(x₀)/V(ε)` from `c²≤2a`. This is a sufficient stability regime.
+[Full-time almost-sure attraction](GLOBAL_WIENER_ATTRACTION.md) is now derived
+for the same original global process when `c²<2a`, together with actual
+mean-square decay. A sharp almost-sure threshold is outside these results.
 
 [Regressions](../OptimizationDynamicsTest/GlobalWienerSDE.lean) construct the
 original nonzero unbounded multiplicative diffusion from initial state `1/10`
@@ -75,5 +77,5 @@ Wiener calculus and derived horizon coherence. Sources and author notices are
 recorded in the [finite SDE](LIPSCHITZ_SDE.md) and [calculus](WIENER_CALCULUS.md)
 guides. No mathematical originality or external literature search is claimed.
 Time-dependent, multidimensional or local coefficients, general initial laws,
-broader weak-solution classes, general Lyapunov derivative growth and asymptotic
-attraction remain further scope.
+broader weak-solution classes, general Lyapunov derivative growth and attraction
+beyond the proved strict linear mean-square regime remain further scope.

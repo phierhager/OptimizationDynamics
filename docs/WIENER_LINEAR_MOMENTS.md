@@ -56,6 +56,7 @@ These are classical scalar linear SDE moment and mean-square stability
 results; no mathematical originality is claimed. The original strong-solution
 and adapted-increment components retain their [exact attribution](UPSTREAM_COMPATIBILITY.md).
 The result does not identify a lognormal law or an explicit stochastic
-exponential path. Almost-sure attraction, affine forcing, local or
-time-dependent coefficients and multidimensional systems remain outside
+exponential path. [Full-time almost-sure attraction](GLOBAL_WIENER_ATTRACTION.md)
+is derived separately under strict mean-square damping. Affine forcing, local
+or time-dependent coefficients and multidimensional systems remain outside
 these moment theorems.

@@ -515,3 +515,14 @@ info: OptimizationDynamics.exists_global_wiener_linear_moments : ∀ (a c x₀ :
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.exists_global_wiener_linear_moments
+
+/--
+info: @MeasureTheory.Supermartingale.ville_finset_of_orderBot : ∀ {ι : Type u_1} {Ω : Type u_2} [inst : LinearOrder ι]
+  [inst_1 : OrderBot ι] {mΩ : MeasurableSpace Ω} {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure μ]
+  {ℱ : MeasureTheory.Filtration ι mΩ} {f : ι → Ω → ℝ},
+  MeasureTheory.Supermartingale f ℱ μ →
+    (∀ (t : ι) (ω : Ω), 0 ≤ f t ω) →
+      ∀ {a : ℝ}, 0 < a → ∀ (I : Finset ι), μ.real {ω | ∃ t ∈ I, a ≤ f t ω} ≤ (∫ (ω : Ω), f ⊥ ω ∂μ) / a
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.Supermartingale.ville_finset_of_orderBot

@@ -42,6 +42,11 @@ over `[0,2]`, and bound eight for the integral with the unbounded past
 coefficient `W_1` on `(1,3]`. They also identify the actual zero-horizon
 maximum as zero.
 
+[Whole-time Ville bounds](GLOBAL_WIENER_ATTRACTION.md) separately control
+actual future crossing events without a greatest time index, and give
+almost-sure attraction from vanishing means of continuous nonnegative
+supermartingales.
+
 These are classical inequalities; no mathematical originality is claimed.
 The finite sorted-index reduction retains its upstream attribution.
 The strong L² proof is supplied here independently of the unfinished

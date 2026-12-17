@@ -335,3 +335,19 @@ info: GaussianInt.pointContent_image_mul : ∀ (s : Finset GaussianInt) (a : Gau
 -/
 #guard_msgs (whitespace := lax) in
 #check @GaussianInt.pointContent_image_mul
+
+/--
+info: @OptimizationDynamics.Dominance.TwoCover.runner_up_lower : ∀ {α : Type u_1} {β : Type u_2} [inst : Preorder β]
+  {s : Set α} {D : α → α → Prop} {a incumbent : α} {cost : α → β} {lower : β},
+  OptimizationDynamics.Dominance.TwoCover s D a →
+    a ≠ incumbent → (∀ (x y : α), D x y → cost y ≤ cost x) → (∀ b ∈ s, b ≠ incumbent → lower ≤ cost b) → lower ≤ cost a
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Dominance.TwoCover.runner_up_lower
+
+/--
+info: OptimizationDynamics.Precision.RunnerIsolation.ceil_sqrt_strict_gap_iff : ∀ (x t : ℕ),
+  2 ≤ x → 1 ≤ t → (((x * x - 1) * (t * t)).sqrt + 1 < x * t ↔ 2 * x ≤ t)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Precision.RunnerIsolation.ceil_sqrt_strict_gap_iff

@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 654 literature results, 8 tagged-original candidates, 273 folklore facts.
+Summary: 654 literature results, 8 tagged-original candidates, 277 folklore facts.
 
 ## Results from the literature
 
@@ -749,6 +749,9 @@ Novelty and theorem authorship require separate review in the [result registry](
 | `OptimizationDynamics.Correspondence.upperHemicontinuous_parametricImage` | Continuous parameter-dependent images of a fixed compact set are upper hemicontinuous. |
 | `OptimizationDynamics.Dominance.Covers.accepted` | Count/anchor acceptance is upward closed under this dominance. |
 | `OptimizationDynamics.Dominance.Covers.advance` |  |
+| `OptimizationDynamics.Dominance.TwoCover.image` | A common extension must preserve distinctness as well as dominance. |
+| `OptimizationDynamics.Dominance.TwoCover.runner_up_lower` | At least one of two distinct dominators differs from a fixed incumbent, so a runner-up lower bound transfers to every other covered object. |
+| `OptimizationDynamics.Dominance.TwoCover.trans` | Twofold dominance survives a second pruning pass. |
 | `OptimizationDynamics.Dominance.reachable_cover` | Every reachable object has a represented dominating object if the initial cover and each one-step cover hold. This is ordinary simulation induction. |
 | `OptimizationDynamics.Dominance.reachable_lower_bound` | Lower bounds on all eligible representatives transfer to every eligible reachable object when dominance preserves eligibility and decreases cost. |
 | `OptimizationDynamics.FiniteCut.potential_identity` | Summation by parts for an arbitrary vertex potential. |
@@ -835,6 +838,7 @@ Novelty and theorem authorship require separate review in the [result registry](
 | `OptimizationDynamics.ParametricOptimization.measurable_minimumValue` | **Measurable minimum value with varying compact constraints.** No source topology, common compact bound, or minimizer is assumed. |
 | `OptimizationDynamics.Precision.DirectionalRounding.floor_scaled` | A coefficient just below its integer common-denominator multiple. |
 | `OptimizationDynamics.Precision.DirectionalRounding.partition_floor` | The exact total loss for any finite strictly positive rational partition. The common-denominator numerators are supplied, not numerically inferred. |
+| `OptimizationDynamics.Precision.RunnerIsolation.ceil_sqrt_strict_gap_iff` | The upper integer-root endpoint lies strictly below the runner-up exactly at scales t >= 2x. This characterizes this interval-separation test. |
 | `OptimizationDynamics.Precision.SelectiveRounding.half_sum_floor_error_le` | A half-perimeter floor certificate charges only its nonexact edges. Exactness outside the exceptional set is an explicit hypothesis. |
 | `OptimizationDynamics.Precision.SelectiveRounding.sum_fract_le_card` | An exceptional set bounds the total fractional part when all other values are supplied as exact integers. |
 | `OptimizationDynamics.Prox.exists_eq_add_const_of_subdifferentialOn_eq` | Equal subdifferentials determine the effective domain and the objective up to a constant. |

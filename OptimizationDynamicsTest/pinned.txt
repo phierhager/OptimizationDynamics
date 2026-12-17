@@ -793,3 +793,5 @@ GaussianInt.primitive_coordinate_height_minimal
 GaussianInt.norm_lt_of_coordSize_budget
 GaussianInt.pointContent_dvd_mul_star
 GaussianInt.pointContent_image_mul
+OptimizationDynamics.Dominance.TwoCover.runner_up_lower
+OptimizationDynamics.Precision.RunnerIsolation.ceil_sqrt_strict_gap_iff

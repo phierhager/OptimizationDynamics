@@ -12489,6 +12489,165 @@
       ]
     },
     {
+      "id": "ODR-0fd7274c82f556d59f763f4cc3e67161",
+      "introduced": {
+        "commit": "40657a4f4e04b70873335ffeea0bd269119e5823",
+        "date": "2026-12-17",
+        "path": "OptimizationDynamics/ForMathlib/Probability/Martingale/ContinuousVille.lean",
+        "declaration_token": "Supermartingale.ville_continuous",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "MeasureTheory.Supermartingale.ville_continuous",
+      "bindings": [
+        "MeasureTheory.Supermartingale.ville_continuous"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Continuous-time Ville bound from the original initial expectation and almost sure path continuity",
+          "statement": "**Continuous-time Ville bound under almost sure path continuity.**\nThis differs from [brownian2026calculus] by bounding the strict crossing event of\na nonnegative supermartingale by its original initial expectation, and by needing\npath continuity only almost surely. The time space need only be separable; no\nright-continuity or completeness of the filtration is assumed.\n",
+          "assumptions": [
+            "Parameter ι: Type u_1",
+            "Parameter Ω: Type u_2",
+            "Instance inst._@.OptimizationDynamics.ForMathlib.Probability.Martingale.ContinuousVille.4149537187._hygCtx._hyg.4: LinearOrder ι",
+            "Instance inst._@.OptimizationDynamics.ForMathlib.Probability.Martingale.ContinuousVille.4149537187._hygCtx._hyg.7: OrderBot ι",
+            "Instance inst._@.OptimizationDynamics.ForMathlib.Probability.Martingale.ContinuousVille.4149537187._hygCtx._hyg.10: OrderTop ι",
+            "Parameter mΩ: MeasurableSpace Ω",
+            "Parameter μ: MeasureTheory.Measure Ω",
+            "Hypothesis inst._@.OptimizationDynamics.ForMathlib.Probability.Martingale.ContinuousVille.4149537187._hygCtx._hyg.17: MeasureTheory.IsFiniteMeasure μ",
+            "Parameter ℱ: MeasureTheory.Filtration ι mΩ",
+            "Parameter f: ι → Ω → ℝ",
+            "Instance inst._@.OptimizationDynamics.ForMathlib.Probability.Martingale.ContinuousVille.4149537187._hygCtx._hyg.30: TopologicalSpace ι",
+            "Hypothesis inst._@.OptimizationDynamics.ForMathlib.Probability.Martingale.ContinuousVille.4149537187._hygCtx._hyg.33: TopologicalSpace.SeparableSpace ι",
+            "Hypothesis hf: MeasureTheory.Supermartingale f ℱ μ",
+            "Hypothesis hnonneg: ∀ (t : ι) (ω : Ω), 0 ≤ f t ω",
+            "Hypothesis hcont: ∀ᵐ (ω : Ω) ∂μ, Continuous fun t => f t ω",
+            "Parameter a: ℝ",
+            "Hypothesis ha: 0 < a"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "The continuous-time maximal inequality is a classical consequence of finite Ville bounds, continuity from below and dense-time approximation. The checked proof retains the original initial expectation and only assumes path continuity almost surely. This is a formalization of known supermartingale mathematics; no mathematical originality is claimed.",
+            "literature": [
+              {
+                "key": "brownian2026calculus",
+                "locator": "DoobLp: finite sorted-index reduction",
+                "relationship": "related",
+                "comparison": "The exact BrownianMotion DoobLp.maximal_ineq_finset proof sorts a finite collection of observation times and reindexes a submartingale. The present proof attributes and adapts that finite reduction to the already proved original discrete supermartingale Ville theorem. It then proves an arbitrary-sequence bound, reduces strict continuous crossings to a dense sequence outside the exceptional null set, and separately obtains closed thresholds by a limit from below. The source is credited for the finite reduction, not asserted to state the same supermartingale theorem."
+              }
+            ],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "MeasureTheory.Supermartingale.ville_continuous; source attribution and exact elaborated type",
+                "date": "2026-12-17",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/40657a4f4e04b70873335ffeea0bd269119e5823/OptimizationDynamics/ForMathlib/Probability/Martingale/ContinuousVille.lean#L109"
+              },
+              {
+                "source": "Exact attributed Lean proof components and checked regressions (automated code comparison)",
+                "query": "Exact finite sorted-index maximal-inequality reduction compared with original initial-expectation Ville bounds and almost sure dense-time reduction",
+                "date": "2026-12-17",
+                "url": "https://github.com/raphaelrrcoelho/brownian-motion/blob/5c2a915460b5616089741b52c1d7fe9ed1b37b23/BrownianMotion/StochasticIntegral/DoobLp.lean"
+              }
+            ],
+            "limitations": "The assessment compares exact attributed Lean proof components, compiled theorem statements and checked regressions. It is not an external mathematical literature search, priority determination or independent human review. Unknown theorem authorship remains unassigned. Original source author and license notices are retained. The theorem assumes an original nonnegative real supermartingale under a finite measure. Its time index has a linear order with bottom and top and a separable topology. The headline uses a strict threshold; the separately proved companion gives the closed threshold. The event is controlled in outer measure, without a separate uncountable-event measurability assertion. It does not construct a diffusion or prove infinite-horizon assembly.",
+            "confidence": "not_claimed",
+            "assessment_method": "Automated direct comparison of exact attributed Lean proof components, compiled original-Wiener statements, semantic axiom audits and checked raw-parameter, nonlinear, boundary and random-stopping regressions; no external mathematical literature search or human novelty review",
+            "potential_contribution": "A reusable native bound for the actual uncountable strict crossing event, with initial-expectation control, a merely separable time topology and almost sure path continuity. Companion theorems cover arbitrary unordered finite or countable collections and closed thresholds. The original Wiener diffusion regressions use the closed-threshold consequence."
+          },
+          "version": 1,
+          "formal_statement": "∀ {ι : Type u_1} {Ω : Type u_2} [inst : LinearOrder.{u_1} ι]\n  [inst_1 :\n    @OrderBot.{u_1} ι\n      (@Preorder.toLE.{u_1} ι\n        (@PartialOrder.toPreorder.{u_1} ι\n          (@SemilatticeInf.toPartialOrder.{u_1} ι\n            (@Lattice.toSemilatticeInf.{u_1} ι\n              (@DistribLattice.toLattice.{u_1} ι (@instDistribLatticeOfLinearOrder.{u_1} ι inst))))))]\n  [@OrderTop.{u_1} ι\n      (@Preorder.toLE.{u_1} ι\n        (@PartialOrder.toPreorder.{u_1} ι\n          (@SemilatticeInf.toPartialOrder.{u_1} ι\n            (@Lattice.toSemilatticeInf.{u_1} ι\n              (@DistribLattice.toLattice.{u_1} ι (@instDistribLatticeOfLinearOrder.{u_1} ι inst))))))]\n  {mΩ : MeasurableSpace.{u_2} Ω} {μ : @MeasureTheory.Measure.{u_2} Ω mΩ} [@MeasureTheory.IsFiniteMeasure.{u_2} Ω mΩ μ]\n  {ℱ :\n    @MeasureTheory.Filtration.{u_2, u_1} Ω ι\n      (@PartialOrder.toPreorder.{u_1} ι\n        (@SemilatticeInf.toPartialOrder.{u_1} ι\n          (@Lattice.toSemilatticeInf.{u_1} ι\n            (@DistribLattice.toLattice.{u_1} ι (@instDistribLatticeOfLinearOrder.{u_1} ι inst)))))\n      mΩ}\n  {f : ι → Ω → Real} [inst_4 : TopologicalSpace.{u_1} ι] [@TopologicalSpace.SeparableSpace.{u_1} ι inst_4],\n  @MeasureTheory.Supermartingale.{u_2, 0, u_1} Ω Real ι\n      (@PartialOrder.toPreorder.{u_1} ι\n        (@SemilatticeInf.toPartialOrder.{u_1} ι\n          (@Lattice.toSemilatticeInf.{u_1} ι\n            (@DistribLattice.toLattice.{u_1} ι (@instDistribLatticeOfLinearOrder.{u_1} ι inst)))))\n      mΩ Real.normedAddCommGroup\n      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike\n        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)\n        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))\n      Real.instLE f ℱ μ →\n    (∀ (t : ι) (ω : Ω),\n        @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))\n          (f t ω)) →\n      @Filter.Eventually.{u_2} Ω\n          (fun ω =>\n            @Continuous.{u_1, 0} ι Real inst_4\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n              fun t => f t ω)\n          (@MeasureTheory.ae.{u_2, u_2} Ω (@MeasureTheory.Measure.{u_2} Ω mΩ)\n            (@MeasureTheory.Measure.instFunLike.{u_2} Ω mΩ) ⋯ μ) →\n        ∀ {a : Real},\n          @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a →\n            @LE.le.{0} Real Real.instLE\n              (@MeasureTheory.Measure.real.{u_2} Ω mΩ μ\n                (@Set.ofPred.{u_2} Ω fun ω => ∃ t, @LT.lt.{0} Real Real.instLT a (f t ω)))\n              (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                (@MeasureTheory.integral.{u_2, 0} Ω Real Real.normedAddCommGroup\n                  (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike\n                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)\n                    (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))\n                  mΩ μ fun ω =>\n                  f\n                    (@Bot.bot.{u_1} ι\n                      (@OrderBot.toBot.{u_1} ι\n                        (@Preorder.toLE.{u_1} ι\n                          (@PartialOrder.toPreorder.{u_1} ι\n                            (@SemilatticeInf.toPartialOrder.{u_1} ι\n                              (@Lattice.toSemilatticeInf.{u_1} ι\n                                (@DistribLattice.toLattice.{u_1} ι (@instDistribLatticeOfLinearOrder.{u_1} ι inst))))))\n                        inst_1))\n                    ω)\n                a)",
+          "statement_fingerprint": "6b9e83b10546bc0c7ca9041a39d0d7b7c79a88e7cf327cc7edb9e40af84f418a",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "40657a4f4e04b70873335ffeea0bd269119e5823",
+            "path": "OptimizationDynamics/ForMathlib/Probability/Martingale/ContinuousVille.lean",
+            "line": 109,
+            "end_line": 130,
+            "source_sha256": "5e5eaf164b8571deedf04a6745d5f6ebc4d8a2b82721195dc97ee5852d54afb6",
+            "declaration": "MeasureTheory.Supermartingale.ville_continuous",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "cite",
+            "key": "brownian2026calculus",
+            "locator": "DoobLp: finite sorted-index reduction",
+            "relation": "adapted",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "70b1fede858370b66879c48559fb9599704548d1bd09d2c2d9761bb8333162ef",
+          "semantic_dependencies": [],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-0fdd0c83d07a5fa1aac2041aa9da7dd9",
       "introduced": {
         "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
@@ -38242,6 +38401,629 @@
             {
               "decl": "OptimizationDynamics.simplex",
               "fingerprint": "019f2b6c24eba371aca63f5053b10d2f4c81c86d349358c74975953b18b91c65"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-3405e67a02c55f0784c3a176bfde63f6",
+      "introduced": {
+        "commit": "40657a4f4e04b70873335ffeea0bd269119e5823",
+        "date": "2026-12-17",
+        "path": "OptimizationDynamics/Probability/MultiplicativeStability.lean",
+        "declaration_token": "exists_wiener_multiplicative_exit_bound",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.exists_wiener_multiplicative_exit_bound",
+      "bindings": [
+        "OptimizationDynamics.exists_wiener_multiplicative_exit_bound"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Constructed multiplicative Wiener diffusion exit bound from raw damping and noise parameters",
+          "statement": "**Constructed multiplicative-diffusion exit bound from the raw damping and noise.**\nThe classical sufficient condition `c² ≤ 2a` constructs the actual solution of\n`dX = -a X dt + c X dW` and bounds its whole finite-horizon exit event. The\nbounded Lyapunov function and its generator sign are proved here, rather than\nsupplied by the caller. The damping condition is sufficient and is not asserted\nto be the sharp stability threshold.\n",
+          "assumptions": [
+            "Parameter T: NNReal",
+            "Parameter a: ℝ",
+            "Parameter c: ℝ",
+            "Hypothesis hac: c ^ 2 ≤ 2 * a",
+            "Parameter x₀: ℝ",
+            "Parameter ε: ℝ",
+            "Hypothesis hε: 0 < ε"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "The bounded rational Lyapunov calculation for a linearly damped multiplicative diffusion is an elementary classical sufficient stability argument. The checked proof derives its derivatives, global bounds, generator sign and positive levels from the raw parameters before constructing the actual solution. No mathematical originality or sharp stability threshold is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.exists_wiener_multiplicative_exit_bound; source attribution and exact elaborated type",
+                "date": "2026-12-17",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/40657a4f4e04b70873335ffeea0bd269119e5823/OptimizationDynamics/Probability/MultiplicativeStability.lean#L119"
+              },
+              {
+                "source": "Exact attributed Lean proof components and checked regressions (automated code comparison)",
+                "query": "Exact original scalar solution and calculus proof components, explicit bounded rational Lyapunov algebra and raw-parameter multiplicative-noise regressions",
+                "date": "2026-12-17",
+                "url": "https://github.com/formal-applied-math/formal-mathfin/blob/61178a4b01dcf27f4da05705c876d2dd6f6ae6c5/MathFin/Probability/Brownian/Ito/Filtered/SDEGlobal.lean"
+              }
+            ],
+            "limitations": "The assessment compares exact attributed Lean proof components, compiled theorem statements and checked regressions. It is not an external mathematical literature search, priority determination or independent human review. Unknown theorem authorship remains unassigned. Original source author and license notices are retained. The sufficient regime is c^2<=2a for real scalar autonomous coefficients b(x)=-a*x and sigma(x)=c*x, deterministic initial value and finite nonnegative horizon. The bound is V(x0)/V(epsilon) and can exceed one for large initial values. The condition is not claimed sharp. Infinite-horizon assembly, asymptotic attraction and general coefficient classes are not asserted.",
+            "confidence": "not_claimed",
+            "assessment_method": "Automated direct comparison of exact attributed Lean proof components, compiled original-Wiener statements, semantic axiom audits and checked raw-parameter, nonlinear, boundary and random-stopping regressions; no external mathematical literature search or human novelty review",
+            "potential_contribution": "An actual constructed scalar multiplicative-noise solution and explicit whole-path exit outer-probability bound from only raw damping, noise, initial value and positive exit radius. Regressions derive the numerical bound 2/101, include c^2=2a with either noise sign, zero initial state and an original W_1-dependent stop; zero damping and nonzero noise give a checked positive generator near the origin. A companion proves uniform finite-horizon stability."
+          },
+          "version": 1,
+          "formal_statement": "∀ (T : NNReal) {a c : Real},\n  @LE.le.{0} Real Real.instLE\n      (@HPow.hPow.{0, 0, 0} Real Nat Real\n        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) c\n        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n        (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) a) →\n    ∀ (x₀ : Real) {ε : Real},\n      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ε →\n        ∃ X H,\n          And\n            (OptimizationDynamics.IsWienerSDESolution T\n              (fun x =>\n                @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (@Neg.neg.{0} Real Real.instNeg a)\n                  x)\n              (fun x => @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) c x) x₀ X H)\n            (@LE.le.{0} Real Real.instLE\n              (@MeasureTheory.Measure.real.{0}\n                (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                ProbabilityTheory.wienerMeasure\n                (@Set.ofPred.{0}\n                  (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                    (@UniformSpace.toTopologicalSpace.{0} Real\n                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                  fun ω =>\n                  ∃ t,\n                    And\n                      (@LE.le.{0} NNReal\n                        (@Preorder.toLE.{0} NNReal (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder)) t T)\n                      (@LE.le.{0} Real Real.instLE ε (@abs.{0} Real Real.lattice Real.instAddGroup (X t ω)))))\n              (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                  (@HPow.hPow.{0, 0, 0} Real Nat Real\n                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) x₀\n                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n                  (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))\n                    (@HPow.hPow.{0, 0, 0} Real Nat Real\n                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) x₀\n                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))\n                (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                  (@HPow.hPow.{0, 0, 0} Real Nat Real\n                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) ε\n                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n                  (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))\n                    (@HPow.hPow.{0, 0, 0} Real Nat Real\n                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) ε\n                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))))",
+          "statement_fingerprint": "0ebae617168cd3214c54122048043e5ee7fe65068ec5ec693286b030b0460b79",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "40657a4f4e04b70873335ffeea0bd269119e5823",
+            "path": "OptimizationDynamics/Probability/MultiplicativeStability.lean",
+            "line": 119,
+            "end_line": 140,
+            "source_sha256": "b1400ce97108e142de914ea0a7340358c38714696f100daf0c79edc21f8060b3",
+            "declaration": "OptimizationDynamics.exists_wiener_multiplicative_exit_bound",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "a723346630d8d9ae035303a98456b8e09a1eba6be5156ccfd00b983e7d43a877",
+          "semantic_dependencies": [
+            {
+              "decl": "MathFin.FilteredIto.CommonContinuous.approxSeq",
+              "fingerprint": "5f4e65e4fb02ef3ee8fc154ea840e0ad55e3e9528b7b26f9ebe4127b92e95a38"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonContinuous.itoContinuousMod",
+              "fingerprint": "d7ea4ceefa38c56d7eda6a76b78aedd1429464484facb07b8d87ccb3fb8436c3"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonContinuous.itoContinuousMod._proof_1",
+              "fingerprint": "af84f1ac11dbe1731ad60fe65764a2408c177b71162053f4a608c20783bae136"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonContinuous.itoContinuousMod._proof_2",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonContinuous.itoContinuousMod._proof_3",
+              "fingerprint": "e1a550f49cf058260a145ec5b6fda9ba459a9af5c12ea721fec1bdff6bcf816a"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonContinuous.itoContinuousMod._proof_4",
+              "fingerprint": "2d7ac23b46db0fd9ceef4abbac5ba1bf009828c7d1f84e46208e2ab3c412d593"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.TBoundedSP",
+              "fingerprint": "7a4104f0619d68b076cf62290c9f6221bfda2d2c9f5ac5604b35223c78f766be"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.TBoundedSP._proof_1",
+              "fingerprint": "ac86d5b5e9858c7418a515aa6ba833bcbdda5b8a4e2f64678b48c000e3fdf417"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.TBoundedSP._proof_3",
+              "fingerprint": "460cd62e60d48fecaeedca8f9c4f55e7d0d3524c241d809d8c0bd00c44432edc"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.TBoundedSP._proof_4",
+              "fingerprint": "aeb910114c289e38f684411e1a5171c91c59654453161bedd07d0fa34319cb66"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.instIsFiniteMeasureProdNNRealTrimMeasureT",
+              "fingerprint": "224e89eb862c7b98e5cb81d01e6915400222dd3ae59beb1fd043f698c589340f"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.memLp_uncurry_of_isFiniteMeasure",
+              "fingerprint": "b15493d033d1bbc5dc6df0bc8af922613c8e56eaed0aafb549ed79cbea8ecc2f"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure",
+              "fingerprint": "7426619c6575680e7ad6f3864504a9675e2471e8e6114d8e9de394ca547aaf8d"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_1",
+              "fingerprint": "038e286116fee2c4c1b5def705df741aecd4d40ebde1f33a640385ab98e4920f"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_2",
+              "fingerprint": "da8f9b7514dcee582672051f3798e0789edb76a05004195f68ddd16ed2378073"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_3",
+              "fingerprint": "af84f1ac11dbe1731ad60fe65764a2408c177b71162053f4a608c20783bae136"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_4",
+              "fingerprint": "e1a550f49cf058260a145ec5b6fda9ba459a9af5c12ea721fec1bdff6bcf816a"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_5",
+              "fingerprint": "1e3f23c4bb8c0c704736251957a7e693d7fa55c36ae7dd78fed79d891f091ace"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_6",
+              "fingerprint": "6c2db1a085399102c61d8f5a9a8f047f2bbe7fd7c520aa3f739205a413149d28"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyT",
+              "fingerprint": "3d9afdd9f09befcd1d7f3ab27eee753c451ff3d66c522358242e29b0a84c7529"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleProcessL2T._proof_1",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.timeMeasureT",
+              "fingerprint": "4d232c3b0445296aab05cf78088388af5247f6e324d88e5f0b6b28dbf103b1f8"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.trimMeasureT",
+              "fingerprint": "3ca9ad0eca85324b22050302f40c6f532ffab26fe0e3326a10ecca2875ffc6f4"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonProcess.itoSimpleProcess",
+              "fingerprint": "39a009cd495c4781b76194123c23d2d3d6c685c45dff71e9d20a0339058a50f1"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonProcess.itoSimpleProcess._proof_1",
+              "fingerprint": "d88ebddba29dd7b6c5356acd9863643b3d9789bc56e8a7d86122bd8d0c175ff0"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonProcess.itoSimpleProcess._proof_2",
+              "fingerprint": "109d271f1f98db8b6efc28bc92bd8c18665c33bdc05e3a7013222e8869536353"
+            },
+            {
+              "decl": "MathFin.FilteredIto.IsLipschitzSDESolution",
+              "fingerprint": "8f1ddcc1641316d42ab01da79aca63006ac5ee1ae4c397d59b27c7ab58e199c2"
+            },
+            {
+              "decl": "MathFin.FilteredIto.IsLipschitzSDESolution.mk",
+              "fingerprint": "5d7614ff7b37405c211abbe002860fa24450b4ce3c09fcbcfa2a51bee6bc6b80"
+            },
+            {
+              "decl": "MathFin.ItoIntegralL2.natFiltration",
+              "fingerprint": "5256507cb46964e47830ba3ba4b4f6a648ce77f2a80afad647b06a803cf01c05"
+            },
+            {
+              "decl": "MathFin.ItoIntegralL2.natFiltration._proof_1",
+              "fingerprint": "08be2358e3000ed17997a94bd5405683633aed7d385f7e64c1c6a4bf5fc2773e"
+            },
+            {
+              "decl": "MathFin.ItoIntegralL2.natFiltration._proof_2",
+              "fingerprint": "a940db28781fd65dc17f13e4fa4a23305fe4f4b8ef8a2f983429c3c3de2dcbe5"
+            },
+            {
+              "decl": "MathFin.ItoIntegralL2.timeMeasure",
+              "fingerprint": "8682b570362ece473d8509f603e37607b4c7dfd85d77f9e1563f42eab2758664"
+            },
+            {
+              "decl": "MeasureTheory.Filtration.predictable_le_prod",
+              "fingerprint": "590e1c069fd7ff365b15ca702a9a73884a1720997ace4898620ba7b94cb2541a"
+            },
+            {
+              "decl": "MeasureTheory.isSigmaSubadditive_projectiveFamilyContent",
+              "fingerprint": "5ae6f19d9fab33541f5eeb92f62935116be52d515be4254a0e4f9b728e5aadf1"
+            },
+            {
+              "decl": "MeasureTheory.projectiveLimit",
+              "fingerprint": "94539ab48d833600fa2ef9ba70d760d26a4d316c40ca0adb443243cb0970fa44"
+            },
+            {
+              "decl": "MeasureTheory.projectiveLimit._proof_1",
+              "fingerprint": "997ca8e65710a14af221cae6df55965c92355edd10c8f29bb15023a4a32f4b2f"
+            },
+            {
+              "decl": "OptimizationDynamics.IsWienerSDESolution",
+              "fingerprint": "5c3ef4b3b354ee7e6535c3c3f04f5e1517bc23a82713b074c3dd4312c867e323"
+            },
+            {
+              "decl": "OptimizationDynamics.IsWienerSDESolution._proof_1",
+              "fingerprint": "af84f1ac11dbe1731ad60fe65764a2408c177b71162053f4a608c20783bae136"
+            },
+            {
+              "decl": "OptimizationDynamics.IsWienerSDESolution._proof_2",
+              "fingerprint": "14ba5100208d021a1c16ae40fe720e4017ab1fe20555e9023158a05e6ab0fe5b"
+            },
+            {
+              "decl": "OptimizationDynamics.PredictableL2",
+              "fingerprint": "82eaf6465e0b81dc7a355c19088a0abd1fb66a4dc370a4095df29267817ba56d"
+            },
+            {
+              "decl": "OptimizationDynamics.PredictableL2._proof_1",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
+            },
+            {
+              "decl": "OptimizationDynamics.wienerFiltration",
+              "fingerprint": "822c7c9c5a23677ac22b8890d4d5a97dc1e65dc2ddf2064d2694d256aabe517d"
+            },
+            {
+              "decl": "OptimizationDynamics.wienerFiltration._proof_1",
+              "fingerprint": "08be2358e3000ed17997a94bd5405683633aed7d385f7e64c1c6a4bf5fc2773e"
+            },
+            {
+              "decl": "OptimizationDynamics.wienerFiltration._proof_2",
+              "fingerprint": "b2ae4ed597ba30988de86077ff4177aee8b9d7984d68b22c93b299d1955e1cd6"
+            },
+            {
+              "decl": "OptimizationDynamics.wienerMeasure_isProbabilityMeasure",
+              "fingerprint": "b6186ac7b3710d05dfc030657db534c80ccf074959e4d0b0459b73ad00b1c776"
+            },
+            {
+              "decl": "ProbabilityTheory.IsPreBrownianReal.exists_continuous_modification",
+              "fingerprint": "706b3a5993dd4071eed2023a2150d413de578bb7a5455d622136d63e4ebb52e9"
+            },
+            {
+              "decl": "ProbabilityTheory.IsPreBrownianReal.mk",
+              "fingerprint": "f1a5eaa2cfe69a6b0f68ababb9f51d3feed758283e1c53d0517884df8c3239aa"
+            },
+            {
+              "decl": "ProbabilityTheory.IsPreBrownianReal.mk._proof_1",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess",
+              "fingerprint": "7e6fc0d4a71574c84bd2ff4ac0dc79232b3b30948298e92851ab2b7cac4afd7b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd",
+              "fingerprint": "6c3906f9768554ebe0ae224318319c3dd66875e14a719bb2a88860d25c207c80"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd._proof_1",
+              "fingerprint": "c7866678600294bedec6f72099eaaf1131dd157daf761209c2dba0fa2646f896"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd._proof_2",
+              "fingerprint": "129e1d792798336aec9ff27dcad766fbc6dcf818915c82fb3eca0b4522177c6f"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd._proof_3",
+              "fingerprint": "c98410c86ba3c860bca8b62f10697b98215b509d27dcef5a5a60299ab08b2e25"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd._proof_6",
+              "fingerprint": "d249a8edb465b7a9ebc0c8aa6236ef8c6fdafa78727453dbff1b23f258d4a1a2"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd._proof_7",
+              "fingerprint": "28052dd6ac7c796b63e4a160ef9b0bf3648fac2fb9b25a72ad05f3e5beabfa82"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup",
+              "fingerprint": "642b5cc5fa0621d20bdd641a649f3e6f6b2c8069852528feb9b1dce2837de51a"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_1",
+              "fingerprint": "6cbbe05e2e8843cc6e019abb3c495580c33f8dffc9c81c5cd00c8aed64ae8ca2"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_10",
+              "fingerprint": "2c88ae61039315ca336944357962842785de2516ddf433bf167dd89d63a29533"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_11",
+              "fingerprint": "575703c79327682df57944b30c76ce1de1bad487d81b89fae7a1fa337b57ded5"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_2",
+              "fingerprint": "2037df419a2afe76cd0d42572be326ce6aae1f34eef25a5af86138d23180ca33"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_3",
+              "fingerprint": "2e69236001a59dc3eed8b4b59226b8432a4f0dc4feb4924aa229fa3dbd522f5d"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_4",
+              "fingerprint": "4a333da01a8575de8deeb49bcbb9594f097b7e65a8b4a0bd32f68451009ce962"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_5",
+              "fingerprint": "5c5f07ebd9b0ef48761dfe4eb00f95143776a3bf06318322f66f404f6cae630b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_6",
+              "fingerprint": "cc0aa78f8c9936022544a4f22623781153292d9f0e112cb1a225d0e509fa8a0a"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_7",
+              "fingerprint": "07b52f7891f2dff56e09148a8799ba22e511ec4aaaebcaa74c46a98217ea454c"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_8",
+              "fingerprint": "a2fc3421ed901e0b00e1e2fdb5a7013aed9fcf6d51e84771663fe843c4f0a5c4"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_9",
+              "fingerprint": "60492146e3fb10a0ee770ed8735d93c7a801ebd6f87520fe551bf445dab3f2d5"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule",
+              "fingerprint": "a4ffb4b9df61f1a51a438462a3ed4badb35d0ee3d7845a506ec6045e43c1ac71"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_1",
+              "fingerprint": "84f7d0983ddd8f9e816025b897e6f470ec139abc4eb664203216f1ad1fd477d3"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_2",
+              "fingerprint": "bd457ec511026191bae9b0a0fdc2799cf983945136749d230ccdc2b337293ea9"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_3",
+              "fingerprint": "3ad83e0eccd5169cc7fbda176dbce6a03c1c1b8b0623bc23816f132d2b119f4a"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_4",
+              "fingerprint": "3e60d041831e1526c9a8928c9516a221d57922fb8fba961487de06e67041f974"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_5",
+              "fingerprint": "e3d7092abf5ae1286b14b66cba7d6bc6df056942f589b13613aa74be6f24145d"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_6",
+              "fingerprint": "347c1069c526df4117391456d48a7a1b28a8b201edbb71f62f5dda6e761b7989"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg",
+              "fingerprint": "37a078539d4a06f9fc2f9b5727cf05fd8024a7eaabc31af6e354b060c4e56d22"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg._proof_1",
+              "fingerprint": "40efafe90b17faa09f9158c790f05839f9d99d4bc21c4d6c4254ea9430f9fc11"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg._proof_2",
+              "fingerprint": "6084af21147919be8a7d17a973cb8e12c765de83a9ccc7e38b054cac2135c605"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg._proof_3",
+              "fingerprint": "76481c31e8c4f89386edd3d6a6911894656e526812691dbf7f31eb97713a51b1"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg._proof_4",
+              "fingerprint": "5891023fec39da98af03a3bd61670ed75ce81d082c392ff52c0dd04f48bac7b4"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg._proof_6",
+              "fingerprint": "e3dd0c6ef73f64bbd3ba8167ce35fe541ee8eb17283ae134b6ad069df91a58a3"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul",
+              "fingerprint": "a82cf40957e316f6e9dfbad952d14bbcea6fb9ab1d09c6bba0841e93fab55090"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul._proof_1",
+              "fingerprint": "21fb222b4e543922bb078442d483ab6c54aaaa11bda34b38fb15a8921ec5014e"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul._proof_2",
+              "fingerprint": "60889006ccd1a73fb87f43be7d4a0f8a6af02147285b852d77263d1801fb86f2"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul._proof_3",
+              "fingerprint": "d6a7b815fad119c94ef464ce025fc8c04b1f3d2753811c03c85fe0c677442c8f"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul._proof_4",
+              "fingerprint": "de9b19d3aaacaa52cac2264ff707a334c14570cbde3828bb6dd49216e8d1434d"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul._proof_5",
+              "fingerprint": "be039ad7ab78639d3e36f2da32a80ed756689eed2824e570ac2e794e87c7ed94"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub",
+              "fingerprint": "9c5e82bd0e27e9ea5664a86baa4d864b3ddc172f56cfa7c69fd8969b293451f8"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub._proof_1",
+              "fingerprint": "c804491d88d871b925692003b544ec17d7b277c8f9d54ce5ae4a5ca858d561a7"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub._proof_2",
+              "fingerprint": "66ca4d75a7e9b61f8a7dd9284065ccb59ec467746e905a3deb6d7cfaa4eb8908"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub._proof_3",
+              "fingerprint": "7137cfaf3980d81070e5998583e20d610d95accf88e897b0ff3a3f005fdbfaab"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub._proof_6",
+              "fingerprint": "04ca6649d5e722f1dafc03e9c242e2085d7c4676d79869423ceb4ed9d4e17d9b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub._proof_7",
+              "fingerprint": "881974cb7b614f127855c7b564b06279c9dd359be15632b791dda55367715399"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero",
+              "fingerprint": "4332f6fe35754d1c44fa9b96ee1082437db3e61a931b2936e14d7dcb6c8e1cf6"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero._proof_1",
+              "fingerprint": "babaa9b4b58b03d7b60e63bd5daa2b03f2d212bf647c420d03601ec69a57df9d"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero._proof_2",
+              "fingerprint": "2e3c7a36ec891cc60a1fd15ea407722fdc42c36fa04fde0ba21e446bbadc1036"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero._proof_3",
+              "fingerprint": "a41b053f42ccab43230c104a63bfc436ef478cb633304efa2ff81e91ea83d4d4"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero._proof_4",
+              "fingerprint": "9e372f581d1176c58963600d0561bbed35c1f34cc1beb358eca88316ced48056"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero._proof_5",
+              "fingerprint": "569412069bc2705687983fb137f89bce72260bc51c5ffdc32f9d79907059362b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.integral",
+              "fingerprint": "ee44a631484341b2df667c810fb7c25c76c4d92c42232be1cddb365200dee4a8"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.integral._proof_1",
+              "fingerprint": "043cbd92d14a2af485fc13c5d3a056738f524d6fd0e2a7897a5bb19ac7021de5"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.integral._proof_2",
+              "fingerprint": "1a3f16b28bf441e93b8ac83302b89ce54040ab7cca4aad1d5b00224d9e4e3675"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.integral._proof_3",
+              "fingerprint": "d323d147c75d87a3ee5ae588545e72ae6fb58574805074cac0b4c9c17fc75742"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.integral._proof_4",
+              "fingerprint": "196abced48932ba9c03e5240df3816f060ebefff6538e49ba229cb2bcca1ca76"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.integral._proof_5",
+              "fingerprint": "3d86953001a082b479cf80ab30dacbdf4541afd119bd0b1e91d5e6b43fa55956"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.measurable_value'._autoParam",
+              "fingerprint": "1b286e5bc8f1a0ff6c0805f13302361b343758444f95becb4b8eadfe9baa771b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.measurable_valueBot._autoParam",
+              "fingerprint": "1b286e5bc8f1a0ff6c0805f13302361b343758444f95becb4b8eadfe9baa771b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.mk",
+              "fingerprint": "61a4adf1175285b51bb7a0e9d7033dc1ffd88d878c02add78cd44756dfd10792"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.toFun",
+              "fingerprint": "440072be2c7555be4652108acad5450879c4d80ba114394db56e1f28f4dc4f25"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.value",
+              "fingerprint": "36597e4aff971bf04196a40d80e975a28b1241e5a994a5a4e255d468461f0ad6"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.valueBot",
+              "fingerprint": "7c3d7fcf1c4d263aaa818c549e5d0e73c0271492d0e0ff609093e055380a7a75"
+            },
+            {
+              "decl": "ProbabilityTheory.brownian",
+              "fingerprint": "83e2b5652c6d65dd48eec1076be2301dff947e94e55842f5b70e328fdd54ad1f"
+            },
+            {
+              "decl": "ProbabilityTheory.continuous_brownian",
+              "fingerprint": "5f94c6d3b5ea1dc1d47ce9a08a556caeafd480226627de81b12f0028affa61d9"
+            },
+            {
+              "decl": "ProbabilityTheory.gaussianLimit",
+              "fingerprint": "18942a2fed1b541d076c01a835ae78ff66d621792b2e17680689b92028015231"
+            },
+            {
+              "decl": "ProbabilityTheory.gaussianLimit._proof_1",
+              "fingerprint": "1dbff155c1a8e22c31e8a641198daf09f1c6b9f56e76afe9d350c1026b49c08c"
+            },
+            {
+              "decl": "ProbabilityTheory.gaussianLimit._proof_2",
+              "fingerprint": "250d1e0e2fd220a40bfdcb805d19367e8c51e9ecea07dbfd8dca2fd2ba664d3c"
+            },
+            {
+              "decl": "ProbabilityTheory.isPreBrownianReal_preBrownian",
+              "fingerprint": "09ab067917839fcd46e746a1c66954aabf5c8bf490d14cbfbd6875416c872941"
+            },
+            {
+              "decl": "ProbabilityTheory.preBrownian",
+              "fingerprint": "531ed6d342e6c1b88b9ed5d62c9a76d90867cdcc8835be01068fe125a25541bb"
+            },
+            {
+              "decl": "ProbabilityTheory.wienerMeasure",
+              "fingerprint": "cb57b460842d419d50d6d3c16cfccb560b739c6bd286b3f0b1fa22c7c28d7959"
+            },
+            {
+              "decl": "ProbabilityTheory.wienerMeasure._proof_1",
+              "fingerprint": "4c0d49dc1c4cb541b61305fb04836ff3a0be6cac838a0ee826adc24156886c2a"
+            },
+            {
+              "decl": "ProbabilityTheory.wienerMeasureAux",
+              "fingerprint": "721edec6a6979b2caa46ec1143a1e8697e23ca63b4018d9364c82469a8fbe895"
             }
           ],
           "dependency_pins": [
@@ -87400,6 +88182,661 @@
       ]
     },
     {
+      "id": "ODR-75a1bc9e80b5543cb7fcbb8bbccdd6a8",
+      "introduced": {
+        "commit": "40657a4f4e04b70873335ffeea0bd269119e5823",
+        "date": "2026-12-17",
+        "path": "OptimizationDynamics/Probability/WienerLyapunov.lean",
+        "declaration_token": "exists_wiener_lyapunov_stable",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.exists_wiener_lyapunov_stable",
+      "bindings": [
+        "OptimizationDynamics.exists_wiener_lyapunov_stable"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Constructed scalar Wiener stability in probability with one initial radius for every finite horizon",
+          "statement": "**Uniform finite-horizon stability in probability from the original generator.**\nThis differs from [mathfin2026calculus] by constructing the original Wiener\nsolutions and deriving the stability estimate from a nonnegative C2 Lyapunov\nfunction with bounded derivatives, zero value at the origin and positive lower\nlevels outside every ball. A single initial-state radius works for every finite\nhorizon. This statement does not assemble a single infinite-horizon process.\n",
+          "assumptions": [
+            "Parameter b: ℝ → ℝ",
+            "Parameter σ: ℝ → ℝ",
+            "Parameter Lb: NNReal",
+            "Parameter Lσ: NNReal",
+            "Hypothesis hb: LipschitzWith Lb b",
+            "Hypothesis hσ: LipschitzWith Lσ σ",
+            "Parameter V: ℝ → ℝ",
+            "Parameter V': ℝ → ℝ",
+            "Parameter V'': ℝ → ℝ",
+            "Hypothesis hV: ∀ (x : ℝ), HasDerivAt V (V' x) x",
+            "Hypothesis hV': ∀ (x : ℝ), HasDerivAt V' (V'' x) x",
+            "Hypothesis hV'': Continuous V''",
+            "Parameter C₁: ℝ",
+            "Parameter C₂: ℝ",
+            "Hypothesis hV1: ∀ (x : ℝ), |V' x| ≤ C₁",
+            "Hypothesis hV2: ∀ (x : ℝ), |V'' x| ≤ C₂",
+            "Hypothesis hV0: ∀ (x : ℝ), 0 ≤ V x",
+            "Hypothesis hVz: V 0 = 0",
+            "Hypothesis hG: ∀ (x : ℝ), OptimizationDynamics.scalarDiffusionGenerator b σ V' V'' x ≤ 0",
+            "Hypothesis hlevel: ∀ ε > 0, ∃ a > 0, ∀ (x : ℝ), ε ≤ |x| → a ≤ V x",
+            "Parameter ε: ℝ",
+            "Parameter η: ℝ",
+            "Hypothesis hε: 0 < ε",
+            "Hypothesis hη: 0 < η"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "Stability in probability from a nonnegative Lyapunov function with zero initial equilibrium value, positive levels outside balls and nonpositive generator is a classical sufficient criterion. The checked proof constructs the actual scalar solutions from their original globally Lipschitz coefficients and chooses one initial radius before every finite horizon. This is formal integration of known mathematics, without a mathematical originality claim.",
+            "literature": [
+              {
+                "key": "mathfin2026calculus",
+                "locator": "ItoFormulaL2 and SDEGlobal: stability application",
+                "relationship": "related",
+                "comparison": "The exact MathFin SDEGlobal source constructs the original scalar strong solution on arbitrary finite horizons. ItoFormulaL2 and CommonStopping supply the attributed calculus proof components. The present proof derives the actual Lyapunov maximal estimate, then uses continuity of V at zero and its positive lower level outside the prescribed ball. The radius depends on the state and probability tolerances and Lyapunov data, with its quantifier before the horizon. No claim is made that the exact source already exposes this stability API."
+              }
+            ],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.exists_wiener_lyapunov_stable; source attribution and exact elaborated type",
+                "date": "2026-12-17",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/40657a4f4e04b70873335ffeea0bd269119e5823/OptimizationDynamics/Probability/WienerLyapunov.lean#L329"
+              },
+              {
+                "source": "Exact attributed Lean proof components and checked regressions (automated code comparison)",
+                "query": "Original arbitrary-horizon globally Lipschitz strong-solution construction compared with the derived uniform-finite-horizon Lyapunov stability criterion",
+                "date": "2026-12-17",
+                "url": "https://github.com/formal-applied-math/formal-mathfin/blob/61178a4b01dcf27f4da05705c876d2dd6f6ae6c5/MathFin/Probability/Brownian/Ito/Filtered/SDEGlobal.lean"
+              }
+            ],
+            "limitations": "The assessment compares exact attributed Lean proof components, compiled theorem statements and checked regressions. It is not an external mathematical literature search, priority determination or independent human review. Unknown theorem authorship remains unassigned. Original source author and license notices are retained. The coefficients are scalar, autonomous and globally Lipschitz and initial values deterministic. The Lyapunov function has globally bounded first and second derivatives, is nonnegative, vanishes at zero and has positive lower levels outside every ball. One radius works for all finite nonnegative horizons, but each horizon constructs its own solution. A single infinite-horizon process, asymptotic attraction, multidimensional or local theory and general derivative growth are not asserted.",
+            "confidence": "not_claimed",
+            "assessment_method": "Automated direct comparison of exact attributed Lean proof components, compiled original-Wiener statements, semantic axiom audits and checked raw-parameter, nonlinear, boundary and random-stopping regressions; no external mathematical literature search or human novelty review",
+            "potential_contribution": "A constructed-solution stability theorem on the original Wiener probability, retaining the uniform-in-finite-horizon quantifier order and deriving the whole-path outer-probability estimate. The caller supplies coefficient and Lyapunov conditions rather than a process, law or expected-bound certificate. A raw multiplicative diffusion example verifies all Lyapunov conditions explicitly."
+          },
+          "version": 1,
+          "formal_statement": "∀ {b σ : Real → Real} {Lb Lσ : NNReal},\n  @LipschitzWith.{0, 0} Real Real\n      (@EMetricSpace.toPseudoEMetricSpace.{0} Real (@MetricSpace.toEMetricSpace.{0} Real Real.metricSpace))\n      (@EMetricSpace.toPseudoEMetricSpace.{0} Real (@MetricSpace.toEMetricSpace.{0} Real Real.metricSpace)) Lb b →\n    @LipschitzWith.{0, 0} Real Real\n        (@EMetricSpace.toPseudoEMetricSpace.{0} Real (@MetricSpace.toEMetricSpace.{0} Real Real.metricSpace))\n        (@EMetricSpace.toPseudoEMetricSpace.{0} Real (@MetricSpace.toEMetricSpace.{0} Real Real.metricSpace)) Lσ σ →\n      ∀ {V V' V'' : Real → Real},\n        (∀ (x : Real),\n            @HasDerivAt.{0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)\n              Real Real.instAddCommGroup\n              (@Semiring.toModule.{0} Real\n                (@CommSemiring.toSemiring.{0} Real\n                  (@Semifield.toCommSemiring.{0} Real\n                    (@Field.toSemifield.{0} Real\n                      (@NormedField.toField.{0} Real\n                        (@NontriviallyNormedField.toNormedField.{0} Real\n                          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)))))))\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n              ⋯ V (V' x) x) →\n          (∀ (x : Real),\n              @HasDerivAt.{0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)\n                Real Real.instAddCommGroup\n                (@Semiring.toModule.{0} Real\n                  (@CommSemiring.toSemiring.{0} Real\n                    (@Semifield.toCommSemiring.{0} Real\n                      (@Field.toSemifield.{0} Real\n                        (@NormedField.toField.{0} Real\n                          (@NontriviallyNormedField.toNormedField.{0} Real\n                            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)))))))\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n                ⋯ V' (V'' x) x) →\n            @Continuous.{0, 0} Real Real\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n                V'' →\n              ∀ {C₁ C₂ : Real},\n                (∀ (x : Real), @LE.le.{0} Real Real.instLE (@abs.{0} Real Real.lattice Real.instAddGroup (V' x)) C₁) →\n                  (∀ (x : Real),\n                      @LE.le.{0} Real Real.instLE (@abs.{0} Real Real.lattice Real.instAddGroup (V'' x)) C₂) →\n                    (∀ (x : Real),\n                        @LE.le.{0} Real Real.instLE\n                          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (V x)) →\n                      @Eq.{1} Real (V (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))\n                          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) →\n                        (∀ (x : Real),\n                            @LE.le.{0} Real Real.instLE (OptimizationDynamics.scalarDiffusionGenerator b σ V' V'' x)\n                              (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))) →\n                          (∀ (ε : Real),\n                              @GT.gt.{0} Real Real.instLT ε\n                                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) →\n                                ∃ a,\n                                  And\n                                    (@GT.gt.{0} Real Real.instLT a\n                                      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))\n                                    (∀ (x : Real),\n                                      @LE.le.{0} Real Real.instLE ε (@abs.{0} Real Real.lattice Real.instAddGroup x) →\n                                        @LE.le.{0} Real Real.instLE a (V x))) →\n                            ∀ {ε η : Real},\n                              @LT.lt.{0} Real Real.instLT\n                                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ε →\n                                @LT.lt.{0} Real Real.instLT\n                                    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) η →\n                                  ∃ δ,\n                                    And\n                                      (@GT.gt.{0} Real Real.instLT δ\n                                        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))\n                                      (∀ (x₀ : Real),\n                                        @LT.lt.{0} Real Real.instLT (@abs.{0} Real Real.lattice Real.instAddGroup x₀)\n                                            δ →\n                                          ∀ (T : NNReal),\n                                            ∃ X H,\n                                              And (OptimizationDynamics.IsWienerSDESolution T b σ x₀ X H)\n                                                (@LE.le.{0} Real Real.instLE\n                                                  (@MeasureTheory.Measure.real.{0}\n                                                    (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                                                      (@UniformSpace.toTopologicalSpace.{0} Real\n                                                        (@PseudoMetricSpace.toUniformSpace.{0} Real\n                                                          Real.pseudoMetricSpace)))\n                                                    (@ContinuousMap.measurableSpace.{0, 0} NNReal Real\n                                                      NNReal.instTopologicalSpace\n                                                      (@UniformSpace.toTopologicalSpace.{0} Real\n                                                        (@PseudoMetricSpace.toUniformSpace.{0} Real\n                                                          Real.pseudoMetricSpace)))\n                                                    ProbabilityTheory.wienerMeasure\n                                                    (@Set.ofPred.{0}\n                                                      (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                                                        (@UniformSpace.toTopologicalSpace.{0} Real\n                                                          (@PseudoMetricSpace.toUniformSpace.{0} Real\n                                                            Real.pseudoMetricSpace)))\n                                                      fun ω =>\n                                                      ∃ t,\n                                                        And\n                                                          (@LE.le.{0} NNReal\n                                                            (@Preorder.toLE.{0} NNReal\n                                                              (@PartialOrder.toPreorder.{0} NNReal\n                                                                NNReal.instPartialOrder))\n                                                            t T)\n                                                          (@LE.le.{0} Real Real.instLE ε\n                                                            (@abs.{0} Real Real.lattice Real.instAddGroup (X t ω)))))\n                                                  η))",
+          "statement_fingerprint": "dc2a78bfc89ceaba338856762e3951e0153c66b8ba0bf5b3718285d3547411bc",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "40657a4f4e04b70873335ffeea0bd269119e5823",
+            "path": "OptimizationDynamics/Probability/WienerLyapunov.lean",
+            "line": 329,
+            "end_line": 362,
+            "source_sha256": "5774fba950add22f0c3ae735aa07222875f7bc705585bad892840ebc1ef0e18b",
+            "declaration": "OptimizationDynamics.exists_wiener_lyapunov_stable",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "cite",
+            "key": "mathfin2026calculus",
+            "locator": "ItoFormulaL2 and SDEGlobal: stability application",
+            "relation": "adapted",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "7c7729567f2717ce0d041b657f4132d0d128a4b16de05867104ea042958a0a6f",
+          "semantic_dependencies": [
+            {
+              "decl": "MathFin.FilteredIto.CommonContinuous.approxSeq",
+              "fingerprint": "5f4e65e4fb02ef3ee8fc154ea840e0ad55e3e9528b7b26f9ebe4127b92e95a38"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonContinuous.itoContinuousMod",
+              "fingerprint": "d7ea4ceefa38c56d7eda6a76b78aedd1429464484facb07b8d87ccb3fb8436c3"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonContinuous.itoContinuousMod._proof_1",
+              "fingerprint": "af84f1ac11dbe1731ad60fe65764a2408c177b71162053f4a608c20783bae136"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonContinuous.itoContinuousMod._proof_2",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonContinuous.itoContinuousMod._proof_3",
+              "fingerprint": "e1a550f49cf058260a145ec5b6fda9ba459a9af5c12ea721fec1bdff6bcf816a"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonContinuous.itoContinuousMod._proof_4",
+              "fingerprint": "2d7ac23b46db0fd9ceef4abbac5ba1bf009828c7d1f84e46208e2ab3c412d593"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.TBoundedSP",
+              "fingerprint": "7a4104f0619d68b076cf62290c9f6221bfda2d2c9f5ac5604b35223c78f766be"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.TBoundedSP._proof_1",
+              "fingerprint": "ac86d5b5e9858c7418a515aa6ba833bcbdda5b8a4e2f64678b48c000e3fdf417"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.TBoundedSP._proof_3",
+              "fingerprint": "460cd62e60d48fecaeedca8f9c4f55e7d0d3524c241d809d8c0bd00c44432edc"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.TBoundedSP._proof_4",
+              "fingerprint": "aeb910114c289e38f684411e1a5171c91c59654453161bedd07d0fa34319cb66"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.instIsFiniteMeasureProdNNRealTrimMeasureT",
+              "fingerprint": "224e89eb862c7b98e5cb81d01e6915400222dd3ae59beb1fd043f698c589340f"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.memLp_uncurry_of_isFiniteMeasure",
+              "fingerprint": "b15493d033d1bbc5dc6df0bc8af922613c8e56eaed0aafb549ed79cbea8ecc2f"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure",
+              "fingerprint": "7426619c6575680e7ad6f3864504a9675e2471e8e6114d8e9de394ca547aaf8d"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_1",
+              "fingerprint": "038e286116fee2c4c1b5def705df741aecd4d40ebde1f33a640385ab98e4920f"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_2",
+              "fingerprint": "da8f9b7514dcee582672051f3798e0789edb76a05004195f68ddd16ed2378073"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_3",
+              "fingerprint": "af84f1ac11dbe1731ad60fe65764a2408c177b71162053f4a608c20783bae136"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_4",
+              "fingerprint": "e1a550f49cf058260a145ec5b6fda9ba459a9af5c12ea721fec1bdff6bcf816a"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_5",
+              "fingerprint": "1e3f23c4bb8c0c704736251957a7e693d7fa55c36ae7dd78fed79d891f091ace"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_6",
+              "fingerprint": "6c2db1a085399102c61d8f5a9a8f047f2bbe7fd7c520aa3f739205a413149d28"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyT",
+              "fingerprint": "3d9afdd9f09befcd1d7f3ab27eee753c451ff3d66c522358242e29b0a84c7529"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleProcessL2T._proof_1",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.timeMeasureT",
+              "fingerprint": "4d232c3b0445296aab05cf78088388af5247f6e324d88e5f0b6b28dbf103b1f8"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.trimMeasureT",
+              "fingerprint": "3ca9ad0eca85324b22050302f40c6f532ffab26fe0e3326a10ecca2875ffc6f4"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonProcess.itoSimpleProcess",
+              "fingerprint": "39a009cd495c4781b76194123c23d2d3d6c685c45dff71e9d20a0339058a50f1"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonProcess.itoSimpleProcess._proof_1",
+              "fingerprint": "d88ebddba29dd7b6c5356acd9863643b3d9789bc56e8a7d86122bd8d0c175ff0"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonProcess.itoSimpleProcess._proof_2",
+              "fingerprint": "109d271f1f98db8b6efc28bc92bd8c18665c33bdc05e3a7013222e8869536353"
+            },
+            {
+              "decl": "MathFin.FilteredIto.IsLipschitzSDESolution",
+              "fingerprint": "8f1ddcc1641316d42ab01da79aca63006ac5ee1ae4c397d59b27c7ab58e199c2"
+            },
+            {
+              "decl": "MathFin.FilteredIto.IsLipschitzSDESolution.mk",
+              "fingerprint": "5d7614ff7b37405c211abbe002860fa24450b4ce3c09fcbcfa2a51bee6bc6b80"
+            },
+            {
+              "decl": "MathFin.ItoIntegralL2.natFiltration",
+              "fingerprint": "5256507cb46964e47830ba3ba4b4f6a648ce77f2a80afad647b06a803cf01c05"
+            },
+            {
+              "decl": "MathFin.ItoIntegralL2.natFiltration._proof_1",
+              "fingerprint": "08be2358e3000ed17997a94bd5405683633aed7d385f7e64c1c6a4bf5fc2773e"
+            },
+            {
+              "decl": "MathFin.ItoIntegralL2.natFiltration._proof_2",
+              "fingerprint": "a940db28781fd65dc17f13e4fa4a23305fe4f4b8ef8a2f983429c3c3de2dcbe5"
+            },
+            {
+              "decl": "MathFin.ItoIntegralL2.timeMeasure",
+              "fingerprint": "8682b570362ece473d8509f603e37607b4c7dfd85d77f9e1563f42eab2758664"
+            },
+            {
+              "decl": "MeasureTheory.Filtration.predictable_le_prod",
+              "fingerprint": "590e1c069fd7ff365b15ca702a9a73884a1720997ace4898620ba7b94cb2541a"
+            },
+            {
+              "decl": "MeasureTheory.isSigmaSubadditive_projectiveFamilyContent",
+              "fingerprint": "5ae6f19d9fab33541f5eeb92f62935116be52d515be4254a0e4f9b728e5aadf1"
+            },
+            {
+              "decl": "MeasureTheory.projectiveLimit",
+              "fingerprint": "94539ab48d833600fa2ef9ba70d760d26a4d316c40ca0adb443243cb0970fa44"
+            },
+            {
+              "decl": "MeasureTheory.projectiveLimit._proof_1",
+              "fingerprint": "997ca8e65710a14af221cae6df55965c92355edd10c8f29bb15023a4a32f4b2f"
+            },
+            {
+              "decl": "OptimizationDynamics.IsWienerSDESolution",
+              "fingerprint": "5c3ef4b3b354ee7e6535c3c3f04f5e1517bc23a82713b074c3dd4312c867e323"
+            },
+            {
+              "decl": "OptimizationDynamics.IsWienerSDESolution._proof_1",
+              "fingerprint": "af84f1ac11dbe1731ad60fe65764a2408c177b71162053f4a608c20783bae136"
+            },
+            {
+              "decl": "OptimizationDynamics.IsWienerSDESolution._proof_2",
+              "fingerprint": "14ba5100208d021a1c16ae40fe720e4017ab1fe20555e9023158a05e6ab0fe5b"
+            },
+            {
+              "decl": "OptimizationDynamics.PredictableL2",
+              "fingerprint": "82eaf6465e0b81dc7a355c19088a0abd1fb66a4dc370a4095df29267817ba56d"
+            },
+            {
+              "decl": "OptimizationDynamics.PredictableL2._proof_1",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
+            },
+            {
+              "decl": "OptimizationDynamics.scalarDiffusionGenerator",
+              "fingerprint": "a51a9d62af2a2e891084e061a723969c9a7fbaceb730b4f05d9e4d48370d64fb"
+            },
+            {
+              "decl": "OptimizationDynamics.scalarDiffusionGenerator._proof_1",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
+            },
+            {
+              "decl": "OptimizationDynamics.wienerFiltration",
+              "fingerprint": "822c7c9c5a23677ac22b8890d4d5a97dc1e65dc2ddf2064d2694d256aabe517d"
+            },
+            {
+              "decl": "OptimizationDynamics.wienerFiltration._proof_1",
+              "fingerprint": "08be2358e3000ed17997a94bd5405683633aed7d385f7e64c1c6a4bf5fc2773e"
+            },
+            {
+              "decl": "OptimizationDynamics.wienerFiltration._proof_2",
+              "fingerprint": "b2ae4ed597ba30988de86077ff4177aee8b9d7984d68b22c93b299d1955e1cd6"
+            },
+            {
+              "decl": "OptimizationDynamics.wienerMeasure_isProbabilityMeasure",
+              "fingerprint": "b6186ac7b3710d05dfc030657db534c80ccf074959e4d0b0459b73ad00b1c776"
+            },
+            {
+              "decl": "ProbabilityTheory.IsPreBrownianReal.exists_continuous_modification",
+              "fingerprint": "706b3a5993dd4071eed2023a2150d413de578bb7a5455d622136d63e4ebb52e9"
+            },
+            {
+              "decl": "ProbabilityTheory.IsPreBrownianReal.mk",
+              "fingerprint": "f1a5eaa2cfe69a6b0f68ababb9f51d3feed758283e1c53d0517884df8c3239aa"
+            },
+            {
+              "decl": "ProbabilityTheory.IsPreBrownianReal.mk._proof_1",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess",
+              "fingerprint": "7e6fc0d4a71574c84bd2ff4ac0dc79232b3b30948298e92851ab2b7cac4afd7b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd",
+              "fingerprint": "6c3906f9768554ebe0ae224318319c3dd66875e14a719bb2a88860d25c207c80"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd._proof_1",
+              "fingerprint": "c7866678600294bedec6f72099eaaf1131dd157daf761209c2dba0fa2646f896"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd._proof_2",
+              "fingerprint": "129e1d792798336aec9ff27dcad766fbc6dcf818915c82fb3eca0b4522177c6f"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd._proof_3",
+              "fingerprint": "c98410c86ba3c860bca8b62f10697b98215b509d27dcef5a5a60299ab08b2e25"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd._proof_6",
+              "fingerprint": "d249a8edb465b7a9ebc0c8aa6236ef8c6fdafa78727453dbff1b23f258d4a1a2"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd._proof_7",
+              "fingerprint": "28052dd6ac7c796b63e4a160ef9b0bf3648fac2fb9b25a72ad05f3e5beabfa82"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup",
+              "fingerprint": "642b5cc5fa0621d20bdd641a649f3e6f6b2c8069852528feb9b1dce2837de51a"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_1",
+              "fingerprint": "6cbbe05e2e8843cc6e019abb3c495580c33f8dffc9c81c5cd00c8aed64ae8ca2"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_10",
+              "fingerprint": "2c88ae61039315ca336944357962842785de2516ddf433bf167dd89d63a29533"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_11",
+              "fingerprint": "575703c79327682df57944b30c76ce1de1bad487d81b89fae7a1fa337b57ded5"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_2",
+              "fingerprint": "2037df419a2afe76cd0d42572be326ce6aae1f34eef25a5af86138d23180ca33"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_3",
+              "fingerprint": "2e69236001a59dc3eed8b4b59226b8432a4f0dc4feb4924aa229fa3dbd522f5d"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_4",
+              "fingerprint": "4a333da01a8575de8deeb49bcbb9594f097b7e65a8b4a0bd32f68451009ce962"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_5",
+              "fingerprint": "5c5f07ebd9b0ef48761dfe4eb00f95143776a3bf06318322f66f404f6cae630b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_6",
+              "fingerprint": "cc0aa78f8c9936022544a4f22623781153292d9f0e112cb1a225d0e509fa8a0a"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_7",
+              "fingerprint": "07b52f7891f2dff56e09148a8799ba22e511ec4aaaebcaa74c46a98217ea454c"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_8",
+              "fingerprint": "a2fc3421ed901e0b00e1e2fdb5a7013aed9fcf6d51e84771663fe843c4f0a5c4"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_9",
+              "fingerprint": "60492146e3fb10a0ee770ed8735d93c7a801ebd6f87520fe551bf445dab3f2d5"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule",
+              "fingerprint": "a4ffb4b9df61f1a51a438462a3ed4badb35d0ee3d7845a506ec6045e43c1ac71"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_1",
+              "fingerprint": "84f7d0983ddd8f9e816025b897e6f470ec139abc4eb664203216f1ad1fd477d3"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_2",
+              "fingerprint": "bd457ec511026191bae9b0a0fdc2799cf983945136749d230ccdc2b337293ea9"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_3",
+              "fingerprint": "3ad83e0eccd5169cc7fbda176dbce6a03c1c1b8b0623bc23816f132d2b119f4a"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_4",
+              "fingerprint": "3e60d041831e1526c9a8928c9516a221d57922fb8fba961487de06e67041f974"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_5",
+              "fingerprint": "e3d7092abf5ae1286b14b66cba7d6bc6df056942f589b13613aa74be6f24145d"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_6",
+              "fingerprint": "347c1069c526df4117391456d48a7a1b28a8b201edbb71f62f5dda6e761b7989"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg",
+              "fingerprint": "37a078539d4a06f9fc2f9b5727cf05fd8024a7eaabc31af6e354b060c4e56d22"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg._proof_1",
+              "fingerprint": "40efafe90b17faa09f9158c790f05839f9d99d4bc21c4d6c4254ea9430f9fc11"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg._proof_2",
+              "fingerprint": "6084af21147919be8a7d17a973cb8e12c765de83a9ccc7e38b054cac2135c605"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg._proof_3",
+              "fingerprint": "76481c31e8c4f89386edd3d6a6911894656e526812691dbf7f31eb97713a51b1"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg._proof_4",
+              "fingerprint": "5891023fec39da98af03a3bd61670ed75ce81d082c392ff52c0dd04f48bac7b4"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg._proof_6",
+              "fingerprint": "e3dd0c6ef73f64bbd3ba8167ce35fe541ee8eb17283ae134b6ad069df91a58a3"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul",
+              "fingerprint": "a82cf40957e316f6e9dfbad952d14bbcea6fb9ab1d09c6bba0841e93fab55090"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul._proof_1",
+              "fingerprint": "21fb222b4e543922bb078442d483ab6c54aaaa11bda34b38fb15a8921ec5014e"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul._proof_2",
+              "fingerprint": "60889006ccd1a73fb87f43be7d4a0f8a6af02147285b852d77263d1801fb86f2"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul._proof_3",
+              "fingerprint": "d6a7b815fad119c94ef464ce025fc8c04b1f3d2753811c03c85fe0c677442c8f"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul._proof_4",
+              "fingerprint": "de9b19d3aaacaa52cac2264ff707a334c14570cbde3828bb6dd49216e8d1434d"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul._proof_5",
+              "fingerprint": "be039ad7ab78639d3e36f2da32a80ed756689eed2824e570ac2e794e87c7ed94"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub",
+              "fingerprint": "9c5e82bd0e27e9ea5664a86baa4d864b3ddc172f56cfa7c69fd8969b293451f8"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub._proof_1",
+              "fingerprint": "c804491d88d871b925692003b544ec17d7b277c8f9d54ce5ae4a5ca858d561a7"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub._proof_2",
+              "fingerprint": "66ca4d75a7e9b61f8a7dd9284065ccb59ec467746e905a3deb6d7cfaa4eb8908"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub._proof_3",
+              "fingerprint": "7137cfaf3980d81070e5998583e20d610d95accf88e897b0ff3a3f005fdbfaab"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub._proof_6",
+              "fingerprint": "04ca6649d5e722f1dafc03e9c242e2085d7c4676d79869423ceb4ed9d4e17d9b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub._proof_7",
+              "fingerprint": "881974cb7b614f127855c7b564b06279c9dd359be15632b791dda55367715399"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero",
+              "fingerprint": "4332f6fe35754d1c44fa9b96ee1082437db3e61a931b2936e14d7dcb6c8e1cf6"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero._proof_1",
+              "fingerprint": "babaa9b4b58b03d7b60e63bd5daa2b03f2d212bf647c420d03601ec69a57df9d"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero._proof_2",
+              "fingerprint": "2e3c7a36ec891cc60a1fd15ea407722fdc42c36fa04fde0ba21e446bbadc1036"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero._proof_3",
+              "fingerprint": "a41b053f42ccab43230c104a63bfc436ef478cb633304efa2ff81e91ea83d4d4"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero._proof_4",
+              "fingerprint": "9e372f581d1176c58963600d0561bbed35c1f34cc1beb358eca88316ced48056"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero._proof_5",
+              "fingerprint": "569412069bc2705687983fb137f89bce72260bc51c5ffdc32f9d79907059362b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.integral",
+              "fingerprint": "ee44a631484341b2df667c810fb7c25c76c4d92c42232be1cddb365200dee4a8"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.integral._proof_1",
+              "fingerprint": "043cbd92d14a2af485fc13c5d3a056738f524d6fd0e2a7897a5bb19ac7021de5"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.integral._proof_2",
+              "fingerprint": "1a3f16b28bf441e93b8ac83302b89ce54040ab7cca4aad1d5b00224d9e4e3675"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.integral._proof_3",
+              "fingerprint": "d323d147c75d87a3ee5ae588545e72ae6fb58574805074cac0b4c9c17fc75742"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.integral._proof_4",
+              "fingerprint": "196abced48932ba9c03e5240df3816f060ebefff6538e49ba229cb2bcca1ca76"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.integral._proof_5",
+              "fingerprint": "3d86953001a082b479cf80ab30dacbdf4541afd119bd0b1e91d5e6b43fa55956"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.measurable_value'._autoParam",
+              "fingerprint": "1b286e5bc8f1a0ff6c0805f13302361b343758444f95becb4b8eadfe9baa771b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.measurable_valueBot._autoParam",
+              "fingerprint": "1b286e5bc8f1a0ff6c0805f13302361b343758444f95becb4b8eadfe9baa771b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.mk",
+              "fingerprint": "61a4adf1175285b51bb7a0e9d7033dc1ffd88d878c02add78cd44756dfd10792"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.toFun",
+              "fingerprint": "440072be2c7555be4652108acad5450879c4d80ba114394db56e1f28f4dc4f25"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.value",
+              "fingerprint": "36597e4aff971bf04196a40d80e975a28b1241e5a994a5a4e255d468461f0ad6"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.valueBot",
+              "fingerprint": "7c3d7fcf1c4d263aaa818c549e5d0e73c0271492d0e0ff609093e055380a7a75"
+            },
+            {
+              "decl": "ProbabilityTheory.brownian",
+              "fingerprint": "83e2b5652c6d65dd48eec1076be2301dff947e94e55842f5b70e328fdd54ad1f"
+            },
+            {
+              "decl": "ProbabilityTheory.continuous_brownian",
+              "fingerprint": "5f94c6d3b5ea1dc1d47ce9a08a556caeafd480226627de81b12f0028affa61d9"
+            },
+            {
+              "decl": "ProbabilityTheory.gaussianLimit",
+              "fingerprint": "18942a2fed1b541d076c01a835ae78ff66d621792b2e17680689b92028015231"
+            },
+            {
+              "decl": "ProbabilityTheory.gaussianLimit._proof_1",
+              "fingerprint": "1dbff155c1a8e22c31e8a641198daf09f1c6b9f56e76afe9d350c1026b49c08c"
+            },
+            {
+              "decl": "ProbabilityTheory.gaussianLimit._proof_2",
+              "fingerprint": "250d1e0e2fd220a40bfdcb805d19367e8c51e9ecea07dbfd8dca2fd2ba664d3c"
+            },
+            {
+              "decl": "ProbabilityTheory.isPreBrownianReal_preBrownian",
+              "fingerprint": "09ab067917839fcd46e746a1c66954aabf5c8bf490d14cbfbd6875416c872941"
+            },
+            {
+              "decl": "ProbabilityTheory.preBrownian",
+              "fingerprint": "531ed6d342e6c1b88b9ed5d62c9a76d90867cdcc8835be01068fe125a25541bb"
+            },
+            {
+              "decl": "ProbabilityTheory.wienerMeasure",
+              "fingerprint": "cb57b460842d419d50d6d3c16cfccb560b739c6bd286b3f0b1fa22c7c28d7959"
+            },
+            {
+              "decl": "ProbabilityTheory.wienerMeasure._proof_1",
+              "fingerprint": "4c0d49dc1c4cb541b61305fb04836ff3a0be6cac838a0ee826adc24156886c2a"
+            },
+            {
+              "decl": "ProbabilityTheory.wienerMeasureAux",
+              "fingerprint": "721edec6a6979b2caa46ec1143a1e8697e23ca63b4018d9364c82469a8fbe895"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-760ecbe0746c505e80c8ac0a87667e27",
       "introduced": {
         "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
@@ -114978,6 +116415,660 @@
           "semantic_algorithm": "lean-semantic-v1",
           "semantic_fingerprint": "f4917bbdd2501ad8699590f2bacc89257c1c25e8851dff4b4405d0df17efcb2c",
           "semantic_dependencies": [],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-994040aa03f85f2382b23061a8da3636",
+      "introduced": {
+        "commit": "40657a4f4e04b70873335ffeea0bd269119e5823",
+        "date": "2026-12-17",
+        "path": "OptimizationDynamics/Probability/WienerLyapunov.lean",
+        "declaration_token": "IsWienerSDESolution.lyapunov_maximal_le",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.IsWienerSDESolution.lyapunov_maximal_le",
+      "bindings": [
+        "OptimizationDynamics.IsWienerSDESolution.lyapunov_maximal_le"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Whole-path closed-threshold Lyapunov bound from the original scalar Wiener generator",
+          "statement": "**Generator Lyapunov bound for the entire original diffusion path.**\nThis differs from [mathfin2026calculus] by deriving a maximal probability bound\nfrom the original scalar generator and the constructed Wiener calculus. The\nnonnegative Lyapunov function has bounded first two derivatives. The conclusion\nconcerns all times in the finite horizon, without a supplied supermartingale or\nstopped-expectation certificate.\n",
+          "assumptions": [
+            "Parameter T: NNReal",
+            "Parameter b: ℝ → ℝ",
+            "Parameter σ: ℝ → ℝ",
+            "Parameter x₀: ℝ",
+            "Parameter X: NNReal → C(NNReal, ℝ) → ℝ",
+            "Parameter H: ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T)",
+            "Hypothesis hX: OptimizationDynamics.IsWienerSDESolution T b σ x₀ X H",
+            "Parameter Lb: NNReal",
+            "Hypothesis hb: LipschitzWith Lb b",
+            "Parameter V: ℝ → ℝ",
+            "Parameter V': ℝ → ℝ",
+            "Parameter V'': ℝ → ℝ",
+            "Hypothesis hV: ∀ (x : ℝ), HasDerivAt V (V' x) x",
+            "Hypothesis hV': ∀ (x : ℝ), HasDerivAt V' (V'' x) x",
+            "Hypothesis hV'': Continuous V''",
+            "Parameter C₁: ℝ",
+            "Parameter C₂: ℝ",
+            "Hypothesis hV1: ∀ (x : ℝ), |V' x| ≤ C₁",
+            "Hypothesis hV2: ∀ (x : ℝ), |V'' x| ≤ C₂",
+            "Hypothesis hV0: ∀ (x : ℝ), 0 ≤ V x",
+            "Hypothesis hG: ∀ (x : ℝ), OptimizationDynamics.scalarDiffusionGenerator b σ V' V'' x ≤ 0",
+            "Parameter a: ℝ",
+            "Hypothesis ha: 0 < a"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "A nonpositive diffusion generator giving a nonnegative Lyapunov supermartingale and a maximal probability estimate is classical. The checked proof derives the actual stopped Dynkin identity and all conditional expectation inequalities on the constructed original Wiener probability. No mathematical originality is claimed.",
+            "literature": [
+              {
+                "key": "mathfin2026calculus",
+                "locator": "ItoFormulaL2 and CommonStopping: Lyapunov application",
+                "relationship": "related",
+                "comparison": "MathFin ItoFormulaL2 proves the original chain rule and CommonStopping proves actual stopped-integrand identities. The present proof combines them with the centered original integral to derive random-stopped Dynkin identities and integrability. Event-dependent two-valued native stopping times derive the Lyapunov supermartingale from the pointwise generator sign. The proved continuous Ville bound then controls every time in the horizon. The exact source is the calculus proof engine, not an assertion that the source already states the same generator criterion."
+              }
+            ],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.IsWienerSDESolution.lyapunov_maximal_le; source attribution and exact elaborated type",
+                "date": "2026-12-17",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/40657a4f4e04b70873335ffeea0bd269119e5823/OptimizationDynamics/Probability/WienerLyapunov.lean#L274"
+              },
+              {
+                "source": "Exact attributed Lean proof components and checked regressions (automated code comparison)",
+                "query": "Actual stopped original integrands, Ito chain rule, random-prefix generator integrability and event-dependent stopping derivation of a Lyapunov supermartingale",
+                "date": "2026-12-17",
+                "url": "https://github.com/formal-applied-math/formal-mathfin/blob/61178a4b01dcf27f4da05705c876d2dd6f6ae6c5/MathFin/Probability/Brownian/Ito/Filtered/CommonStopping.lean"
+              }
+            ],
+            "limitations": "The assessment compares exact attributed Lean proof components, compiled theorem statements and checked regressions. It is not an external mathematical literature search, priority determination or independent human review. Unknown theorem authorship remains unassigned. Original source author and license notices are retained. The headline starts with an actual scalar autonomous predictable L2 Wiener solution and globally Lipschitz drift on one finite nonnegative horizon. The Lyapunov function is nonnegative C2 with globally bounded first two derivatives and nonpositive original generator. The bound concerns the whole closed-threshold crossing event in outer probability. It does not by itself construct a solution; the companion coefficient criterion does. Local or multidimensional coefficients, general derivative growth and asymptotic attraction are outside its statement.",
+            "confidence": "not_claimed",
+            "assessment_method": "Automated direct comparison of exact attributed Lean proof components, compiled original-Wiener statements, semantic axiom audits and checked raw-parameter, nonlinear, boundary and random-stopping regressions; no external mathematical literature search or human novelty review",
+            "potential_contribution": "A native original-solution maximal bound whose stochastic hypotheses concern the actual SDE and original generator, without a supplied supermartingale, conditional expectation or stopped-moment certificate. Companion proofs derive stopped Dynkin and exit bounds. Nonzero multiplicative-noise regressions include an original-coordinate-dependent stopping decision, equality damping and a positive-generator failure."
+          },
+          "version": 1,
+          "formal_statement": "∀ {T : NNReal} {b σ : Real → Real} {x₀ : Real}\n  {X :\n    NNReal →\n      @ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n          (@UniformSpace.toTopologicalSpace.{0} Real\n            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)) →\n        Real}\n  {H :\n    ↥(@OptimizationDynamics.PredictableL2.{0}\n        (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n          (@UniformSpace.toTopologicalSpace.{0} Real\n            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n        (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n          (@UniformSpace.toTopologicalSpace.{0} Real\n            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n        ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T)},\n  OptimizationDynamics.IsWienerSDESolution T b σ x₀ X H →\n    ∀ {Lb : NNReal},\n      @LipschitzWith.{0, 0} Real Real\n          (@EMetricSpace.toPseudoEMetricSpace.{0} Real (@MetricSpace.toEMetricSpace.{0} Real Real.metricSpace))\n          (@EMetricSpace.toPseudoEMetricSpace.{0} Real (@MetricSpace.toEMetricSpace.{0} Real Real.metricSpace)) Lb b →\n        ∀ {V V' V'' : Real → Real},\n          (∀ (x : Real),\n              @HasDerivAt.{0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)\n                Real Real.instAddCommGroup\n                (@Semiring.toModule.{0} Real\n                  (@CommSemiring.toSemiring.{0} Real\n                    (@Semifield.toCommSemiring.{0} Real\n                      (@Field.toSemifield.{0} Real\n                        (@NormedField.toField.{0} Real\n                          (@NontriviallyNormedField.toNormedField.{0} Real\n                            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)))))))\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n                ⋯ V (V' x) x) →\n            (∀ (x : Real),\n                @HasDerivAt.{0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)\n                  Real Real.instAddCommGroup\n                  (@Semiring.toModule.{0} Real\n                    (@CommSemiring.toSemiring.{0} Real\n                      (@Semifield.toCommSemiring.{0} Real\n                        (@Field.toSemifield.{0} Real\n                          (@NormedField.toField.{0} Real\n                            (@NontriviallyNormedField.toNormedField.{0} Real\n                              (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)))))))\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n                  ⋯ V' (V'' x) x) →\n              @Continuous.{0, 0} Real Real\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n                  V'' →\n                ∀ {C₁ C₂ : Real},\n                  (∀ (x : Real), @LE.le.{0} Real Real.instLE (@abs.{0} Real Real.lattice Real.instAddGroup (V' x)) C₁) →\n                    (∀ (x : Real),\n                        @LE.le.{0} Real Real.instLE (@abs.{0} Real Real.lattice Real.instAddGroup (V'' x)) C₂) →\n                      (∀ (x : Real),\n                          @LE.le.{0} Real Real.instLE\n                            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (V x)) →\n                        (∀ (x : Real),\n                            @LE.le.{0} Real Real.instLE (OptimizationDynamics.scalarDiffusionGenerator b σ V' V'' x)\n                              (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))) →\n                          ∀ {a : Real},\n                            @LT.lt.{0} Real Real.instLT\n                                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a →\n                              @LE.le.{0} Real Real.instLE\n                                (@MeasureTheory.Measure.real.{0}\n                                  (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                                    (@UniformSpace.toTopologicalSpace.{0} Real\n                                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                                  (@ContinuousMap.measurableSpace.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                                    (@UniformSpace.toTopologicalSpace.{0} Real\n                                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                                  ProbabilityTheory.wienerMeasure\n                                  (@Set.ofPred.{0}\n                                    (@ContinuousMap.{0, 0} NNReal Real NNReal.instTopologicalSpace\n                                      (@UniformSpace.toTopologicalSpace.{0} Real\n                                        (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n                                    fun ω =>\n                                    ∃ t,\n                                      And\n                                        (@LE.le.{0} NNReal\n                                          (@Preorder.toLE.{0} NNReal\n                                            (@PartialOrder.toPreorder.{0} NNReal NNReal.instPartialOrder))\n                                          t T)\n                                        (@LE.le.{0} Real Real.instLE a (V (X t ω)))))\n                                (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) (V x₀) a)",
+          "statement_fingerprint": "5758bc0f98b33c09fe77b40ed7fb1328e29b67706e6d8ff4e06c174271dc3078",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "40657a4f4e04b70873335ffeea0bd269119e5823",
+            "path": "OptimizationDynamics/Probability/WienerLyapunov.lean",
+            "line": 274,
+            "end_line": 310,
+            "source_sha256": "5774fba950add22f0c3ae735aa07222875f7bc705585bad892840ebc1ef0e18b",
+            "declaration": "OptimizationDynamics.IsWienerSDESolution.lyapunov_maximal_le",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "cite",
+            "key": "mathfin2026calculus",
+            "locator": "ItoFormulaL2 and CommonStopping: Lyapunov application",
+            "relation": "adapted",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "05e7e09b0decc4be88a60a5b8946bd85668050c8d7c491bc78d14ff701eaabce",
+          "semantic_dependencies": [
+            {
+              "decl": "MathFin.FilteredIto.CommonContinuous.approxSeq",
+              "fingerprint": "5f4e65e4fb02ef3ee8fc154ea840e0ad55e3e9528b7b26f9ebe4127b92e95a38"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonContinuous.itoContinuousMod",
+              "fingerprint": "d7ea4ceefa38c56d7eda6a76b78aedd1429464484facb07b8d87ccb3fb8436c3"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonContinuous.itoContinuousMod._proof_1",
+              "fingerprint": "af84f1ac11dbe1731ad60fe65764a2408c177b71162053f4a608c20783bae136"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonContinuous.itoContinuousMod._proof_2",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonContinuous.itoContinuousMod._proof_3",
+              "fingerprint": "e1a550f49cf058260a145ec5b6fda9ba459a9af5c12ea721fec1bdff6bcf816a"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonContinuous.itoContinuousMod._proof_4",
+              "fingerprint": "2d7ac23b46db0fd9ceef4abbac5ba1bf009828c7d1f84e46208e2ab3c412d593"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.TBoundedSP",
+              "fingerprint": "7a4104f0619d68b076cf62290c9f6221bfda2d2c9f5ac5604b35223c78f766be"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.TBoundedSP._proof_1",
+              "fingerprint": "ac86d5b5e9858c7418a515aa6ba833bcbdda5b8a4e2f64678b48c000e3fdf417"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.TBoundedSP._proof_3",
+              "fingerprint": "460cd62e60d48fecaeedca8f9c4f55e7d0d3524c241d809d8c0bd00c44432edc"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.TBoundedSP._proof_4",
+              "fingerprint": "aeb910114c289e38f684411e1a5171c91c59654453161bedd07d0fa34319cb66"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.instIsFiniteMeasureProdNNRealTrimMeasureT",
+              "fingerprint": "224e89eb862c7b98e5cb81d01e6915400222dd3ae59beb1fd043f698c589340f"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.memLp_uncurry_of_isFiniteMeasure",
+              "fingerprint": "b15493d033d1bbc5dc6df0bc8af922613c8e56eaed0aafb549ed79cbea8ecc2f"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure",
+              "fingerprint": "7426619c6575680e7ad6f3864504a9675e2471e8e6114d8e9de394ca547aaf8d"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_1",
+              "fingerprint": "038e286116fee2c4c1b5def705df741aecd4d40ebde1f33a640385ab98e4920f"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_2",
+              "fingerprint": "da8f9b7514dcee582672051f3798e0789edb76a05004195f68ddd16ed2378073"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_3",
+              "fingerprint": "af84f1ac11dbe1731ad60fe65764a2408c177b71162053f4a608c20783bae136"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_4",
+              "fingerprint": "e1a550f49cf058260a145ec5b6fda9ba459a9af5c12ea721fec1bdff6bcf816a"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_5",
+              "fingerprint": "1e3f23c4bb8c0c704736251957a7e693d7fa55c36ae7dd78fed79d891f091ace"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyOfMeasure._proof_6",
+              "fingerprint": "6c2db1a085399102c61d8f5a9a8f047f2bbe7fd7c520aa3f739205a413149d28"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleAssemblyT",
+              "fingerprint": "3d9afdd9f09befcd1d7f3ab27eee753c451ff3d66c522358242e29b0a84c7529"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.simpleProcessL2T._proof_1",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.timeMeasureT",
+              "fingerprint": "4d232c3b0445296aab05cf78088388af5247f6e324d88e5f0b6b28dbf103b1f8"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonPredictable.trimMeasureT",
+              "fingerprint": "3ca9ad0eca85324b22050302f40c6f532ffab26fe0e3326a10ecca2875ffc6f4"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonProcess.itoSimpleProcess",
+              "fingerprint": "39a009cd495c4781b76194123c23d2d3d6c685c45dff71e9d20a0339058a50f1"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonProcess.itoSimpleProcess._proof_1",
+              "fingerprint": "d88ebddba29dd7b6c5356acd9863643b3d9789bc56e8a7d86122bd8d0c175ff0"
+            },
+            {
+              "decl": "MathFin.FilteredIto.CommonProcess.itoSimpleProcess._proof_2",
+              "fingerprint": "109d271f1f98db8b6efc28bc92bd8c18665c33bdc05e3a7013222e8869536353"
+            },
+            {
+              "decl": "MathFin.FilteredIto.IsLipschitzSDESolution",
+              "fingerprint": "8f1ddcc1641316d42ab01da79aca63006ac5ee1ae4c397d59b27c7ab58e199c2"
+            },
+            {
+              "decl": "MathFin.FilteredIto.IsLipschitzSDESolution.mk",
+              "fingerprint": "5d7614ff7b37405c211abbe002860fa24450b4ce3c09fcbcfa2a51bee6bc6b80"
+            },
+            {
+              "decl": "MathFin.ItoIntegralL2.natFiltration",
+              "fingerprint": "5256507cb46964e47830ba3ba4b4f6a648ce77f2a80afad647b06a803cf01c05"
+            },
+            {
+              "decl": "MathFin.ItoIntegralL2.natFiltration._proof_1",
+              "fingerprint": "08be2358e3000ed17997a94bd5405683633aed7d385f7e64c1c6a4bf5fc2773e"
+            },
+            {
+              "decl": "MathFin.ItoIntegralL2.natFiltration._proof_2",
+              "fingerprint": "a940db28781fd65dc17f13e4fa4a23305fe4f4b8ef8a2f983429c3c3de2dcbe5"
+            },
+            {
+              "decl": "MathFin.ItoIntegralL2.timeMeasure",
+              "fingerprint": "8682b570362ece473d8509f603e37607b4c7dfd85d77f9e1563f42eab2758664"
+            },
+            {
+              "decl": "MeasureTheory.Filtration.predictable_le_prod",
+              "fingerprint": "590e1c069fd7ff365b15ca702a9a73884a1720997ace4898620ba7b94cb2541a"
+            },
+            {
+              "decl": "MeasureTheory.isSigmaSubadditive_projectiveFamilyContent",
+              "fingerprint": "5ae6f19d9fab33541f5eeb92f62935116be52d515be4254a0e4f9b728e5aadf1"
+            },
+            {
+              "decl": "MeasureTheory.projectiveLimit",
+              "fingerprint": "94539ab48d833600fa2ef9ba70d760d26a4d316c40ca0adb443243cb0970fa44"
+            },
+            {
+              "decl": "MeasureTheory.projectiveLimit._proof_1",
+              "fingerprint": "997ca8e65710a14af221cae6df55965c92355edd10c8f29bb15023a4a32f4b2f"
+            },
+            {
+              "decl": "OptimizationDynamics.IsWienerSDESolution",
+              "fingerprint": "5c3ef4b3b354ee7e6535c3c3f04f5e1517bc23a82713b074c3dd4312c867e323"
+            },
+            {
+              "decl": "OptimizationDynamics.IsWienerSDESolution._proof_1",
+              "fingerprint": "af84f1ac11dbe1731ad60fe65764a2408c177b71162053f4a608c20783bae136"
+            },
+            {
+              "decl": "OptimizationDynamics.IsWienerSDESolution._proof_2",
+              "fingerprint": "14ba5100208d021a1c16ae40fe720e4017ab1fe20555e9023158a05e6ab0fe5b"
+            },
+            {
+              "decl": "OptimizationDynamics.PredictableL2",
+              "fingerprint": "82eaf6465e0b81dc7a355c19088a0abd1fb66a4dc370a4095df29267817ba56d"
+            },
+            {
+              "decl": "OptimizationDynamics.PredictableL2._proof_1",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
+            },
+            {
+              "decl": "OptimizationDynamics.scalarDiffusionGenerator",
+              "fingerprint": "a51a9d62af2a2e891084e061a723969c9a7fbaceb730b4f05d9e4d48370d64fb"
+            },
+            {
+              "decl": "OptimizationDynamics.scalarDiffusionGenerator._proof_1",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
+            },
+            {
+              "decl": "OptimizationDynamics.wienerFiltration",
+              "fingerprint": "822c7c9c5a23677ac22b8890d4d5a97dc1e65dc2ddf2064d2694d256aabe517d"
+            },
+            {
+              "decl": "OptimizationDynamics.wienerFiltration._proof_1",
+              "fingerprint": "08be2358e3000ed17997a94bd5405683633aed7d385f7e64c1c6a4bf5fc2773e"
+            },
+            {
+              "decl": "OptimizationDynamics.wienerFiltration._proof_2",
+              "fingerprint": "b2ae4ed597ba30988de86077ff4177aee8b9d7984d68b22c93b299d1955e1cd6"
+            },
+            {
+              "decl": "OptimizationDynamics.wienerMeasure_isProbabilityMeasure",
+              "fingerprint": "b6186ac7b3710d05dfc030657db534c80ccf074959e4d0b0459b73ad00b1c776"
+            },
+            {
+              "decl": "ProbabilityTheory.IsPreBrownianReal.exists_continuous_modification",
+              "fingerprint": "706b3a5993dd4071eed2023a2150d413de578bb7a5455d622136d63e4ebb52e9"
+            },
+            {
+              "decl": "ProbabilityTheory.IsPreBrownianReal.mk",
+              "fingerprint": "f1a5eaa2cfe69a6b0f68ababb9f51d3feed758283e1c53d0517884df8c3239aa"
+            },
+            {
+              "decl": "ProbabilityTheory.IsPreBrownianReal.mk._proof_1",
+              "fingerprint": "a9b078f7093cdcc8b73741bc283e095d8cf88b7ee3562978cde5a6fefac6deac"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess",
+              "fingerprint": "7e6fc0d4a71574c84bd2ff4ac0dc79232b3b30948298e92851ab2b7cac4afd7b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd",
+              "fingerprint": "6c3906f9768554ebe0ae224318319c3dd66875e14a719bb2a88860d25c207c80"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd._proof_1",
+              "fingerprint": "c7866678600294bedec6f72099eaaf1131dd157daf761209c2dba0fa2646f896"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd._proof_2",
+              "fingerprint": "129e1d792798336aec9ff27dcad766fbc6dcf818915c82fb3eca0b4522177c6f"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd._proof_3",
+              "fingerprint": "c98410c86ba3c860bca8b62f10697b98215b509d27dcef5a5a60299ab08b2e25"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd._proof_6",
+              "fingerprint": "d249a8edb465b7a9ebc0c8aa6236ef8c6fdafa78727453dbff1b23f258d4a1a2"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAdd._proof_7",
+              "fingerprint": "28052dd6ac7c796b63e4a160ef9b0bf3648fac2fb9b25a72ad05f3e5beabfa82"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup",
+              "fingerprint": "642b5cc5fa0621d20bdd641a649f3e6f6b2c8069852528feb9b1dce2837de51a"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_1",
+              "fingerprint": "6cbbe05e2e8843cc6e019abb3c495580c33f8dffc9c81c5cd00c8aed64ae8ca2"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_10",
+              "fingerprint": "2c88ae61039315ca336944357962842785de2516ddf433bf167dd89d63a29533"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_11",
+              "fingerprint": "575703c79327682df57944b30c76ce1de1bad487d81b89fae7a1fa337b57ded5"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_2",
+              "fingerprint": "2037df419a2afe76cd0d42572be326ce6aae1f34eef25a5af86138d23180ca33"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_3",
+              "fingerprint": "2e69236001a59dc3eed8b4b59226b8432a4f0dc4feb4924aa229fa3dbd522f5d"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_4",
+              "fingerprint": "4a333da01a8575de8deeb49bcbb9594f097b7e65a8b4a0bd32f68451009ce962"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_5",
+              "fingerprint": "5c5f07ebd9b0ef48761dfe4eb00f95143776a3bf06318322f66f404f6cae630b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_6",
+              "fingerprint": "cc0aa78f8c9936022544a4f22623781153292d9f0e112cb1a225d0e509fa8a0a"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_7",
+              "fingerprint": "07b52f7891f2dff56e09148a8799ba22e511ec4aaaebcaa74c46a98217ea454c"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_8",
+              "fingerprint": "a2fc3421ed901e0b00e1e2fdb5a7013aed9fcf6d51e84771663fe843c4f0a5c4"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instAddCommGroup._proof_9",
+              "fingerprint": "60492146e3fb10a0ee770ed8735d93c7a801ebd6f87520fe551bf445dab3f2d5"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule",
+              "fingerprint": "a4ffb4b9df61f1a51a438462a3ed4badb35d0ee3d7845a506ec6045e43c1ac71"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_1",
+              "fingerprint": "84f7d0983ddd8f9e816025b897e6f470ec139abc4eb664203216f1ad1fd477d3"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_2",
+              "fingerprint": "bd457ec511026191bae9b0a0fdc2799cf983945136749d230ccdc2b337293ea9"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_3",
+              "fingerprint": "3ad83e0eccd5169cc7fbda176dbce6a03c1c1b8b0623bc23816f132d2b119f4a"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_4",
+              "fingerprint": "3e60d041831e1526c9a8928c9516a221d57922fb8fba961487de06e67041f974"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_5",
+              "fingerprint": "e3d7092abf5ae1286b14b66cba7d6bc6df056942f589b13613aa74be6f24145d"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instModule._proof_6",
+              "fingerprint": "347c1069c526df4117391456d48a7a1b28a8b201edbb71f62f5dda6e761b7989"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg",
+              "fingerprint": "37a078539d4a06f9fc2f9b5727cf05fd8024a7eaabc31af6e354b060c4e56d22"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg._proof_1",
+              "fingerprint": "40efafe90b17faa09f9158c790f05839f9d99d4bc21c4d6c4254ea9430f9fc11"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg._proof_2",
+              "fingerprint": "6084af21147919be8a7d17a973cb8e12c765de83a9ccc7e38b054cac2135c605"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg._proof_3",
+              "fingerprint": "76481c31e8c4f89386edd3d6a6911894656e526812691dbf7f31eb97713a51b1"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg._proof_4",
+              "fingerprint": "5891023fec39da98af03a3bd61670ed75ce81d082c392ff52c0dd04f48bac7b4"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instNeg._proof_6",
+              "fingerprint": "e3dd0c6ef73f64bbd3ba8167ce35fe541ee8eb17283ae134b6ad069df91a58a3"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul",
+              "fingerprint": "a82cf40957e316f6e9dfbad952d14bbcea6fb9ab1d09c6bba0841e93fab55090"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul._proof_1",
+              "fingerprint": "21fb222b4e543922bb078442d483ab6c54aaaa11bda34b38fb15a8921ec5014e"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul._proof_2",
+              "fingerprint": "60889006ccd1a73fb87f43be7d4a0f8a6af02147285b852d77263d1801fb86f2"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul._proof_3",
+              "fingerprint": "d6a7b815fad119c94ef464ce025fc8c04b1f3d2753811c03c85fe0c677442c8f"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul._proof_4",
+              "fingerprint": "de9b19d3aaacaa52cac2264ff707a334c14570cbde3828bb6dd49216e8d1434d"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSMul._proof_5",
+              "fingerprint": "be039ad7ab78639d3e36f2da32a80ed756689eed2824e570ac2e794e87c7ed94"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub",
+              "fingerprint": "9c5e82bd0e27e9ea5664a86baa4d864b3ddc172f56cfa7c69fd8969b293451f8"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub._proof_1",
+              "fingerprint": "c804491d88d871b925692003b544ec17d7b277c8f9d54ce5ae4a5ca858d561a7"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub._proof_2",
+              "fingerprint": "66ca4d75a7e9b61f8a7dd9284065ccb59ec467746e905a3deb6d7cfaa4eb8908"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub._proof_3",
+              "fingerprint": "7137cfaf3980d81070e5998583e20d610d95accf88e897b0ff3a3f005fdbfaab"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub._proof_6",
+              "fingerprint": "04ca6649d5e722f1dafc03e9c242e2085d7c4676d79869423ceb4ed9d4e17d9b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instSub._proof_7",
+              "fingerprint": "881974cb7b614f127855c7b564b06279c9dd359be15632b791dda55367715399"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero",
+              "fingerprint": "4332f6fe35754d1c44fa9b96ee1082437db3e61a931b2936e14d7dcb6c8e1cf6"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero._proof_1",
+              "fingerprint": "babaa9b4b58b03d7b60e63bd5daa2b03f2d212bf647c420d03601ec69a57df9d"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero._proof_2",
+              "fingerprint": "2e3c7a36ec891cc60a1fd15ea407722fdc42c36fa04fde0ba21e446bbadc1036"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero._proof_3",
+              "fingerprint": "a41b053f42ccab43230c104a63bfc436ef478cb633304efa2ff81e91ea83d4d4"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero._proof_4",
+              "fingerprint": "9e372f581d1176c58963600d0561bbed35c1f34cc1beb358eca88316ced48056"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.instZero._proof_5",
+              "fingerprint": "569412069bc2705687983fb137f89bce72260bc51c5ffdc32f9d79907059362b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.integral",
+              "fingerprint": "ee44a631484341b2df667c810fb7c25c76c4d92c42232be1cddb365200dee4a8"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.integral._proof_1",
+              "fingerprint": "043cbd92d14a2af485fc13c5d3a056738f524d6fd0e2a7897a5bb19ac7021de5"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.integral._proof_2",
+              "fingerprint": "1a3f16b28bf441e93b8ac83302b89ce54040ab7cca4aad1d5b00224d9e4e3675"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.integral._proof_3",
+              "fingerprint": "d323d147c75d87a3ee5ae588545e72ae6fb58574805074cac0b4c9c17fc75742"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.integral._proof_4",
+              "fingerprint": "196abced48932ba9c03e5240df3816f060ebefff6538e49ba229cb2bcca1ca76"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.integral._proof_5",
+              "fingerprint": "3d86953001a082b479cf80ab30dacbdf4541afd119bd0b1e91d5e6b43fa55956"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.measurable_value'._autoParam",
+              "fingerprint": "1b286e5bc8f1a0ff6c0805f13302361b343758444f95becb4b8eadfe9baa771b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.measurable_valueBot._autoParam",
+              "fingerprint": "1b286e5bc8f1a0ff6c0805f13302361b343758444f95becb4b8eadfe9baa771b"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.mk",
+              "fingerprint": "61a4adf1175285b51bb7a0e9d7033dc1ffd88d878c02add78cd44756dfd10792"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.toFun",
+              "fingerprint": "440072be2c7555be4652108acad5450879c4d80ba114394db56e1f28f4dc4f25"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.value",
+              "fingerprint": "36597e4aff971bf04196a40d80e975a28b1241e5a994a5a4e255d468461f0ad6"
+            },
+            {
+              "decl": "ProbabilityTheory.SimpleProcess.valueBot",
+              "fingerprint": "7c3d7fcf1c4d263aaa818c549e5d0e73c0271492d0e0ff609093e055380a7a75"
+            },
+            {
+              "decl": "ProbabilityTheory.brownian",
+              "fingerprint": "83e2b5652c6d65dd48eec1076be2301dff947e94e55842f5b70e328fdd54ad1f"
+            },
+            {
+              "decl": "ProbabilityTheory.continuous_brownian",
+              "fingerprint": "5f94c6d3b5ea1dc1d47ce9a08a556caeafd480226627de81b12f0028affa61d9"
+            },
+            {
+              "decl": "ProbabilityTheory.gaussianLimit",
+              "fingerprint": "18942a2fed1b541d076c01a835ae78ff66d621792b2e17680689b92028015231"
+            },
+            {
+              "decl": "ProbabilityTheory.gaussianLimit._proof_1",
+              "fingerprint": "1dbff155c1a8e22c31e8a641198daf09f1c6b9f56e76afe9d350c1026b49c08c"
+            },
+            {
+              "decl": "ProbabilityTheory.gaussianLimit._proof_2",
+              "fingerprint": "250d1e0e2fd220a40bfdcb805d19367e8c51e9ecea07dbfd8dca2fd2ba664d3c"
+            },
+            {
+              "decl": "ProbabilityTheory.isPreBrownianReal_preBrownian",
+              "fingerprint": "09ab067917839fcd46e746a1c66954aabf5c8bf490d14cbfbd6875416c872941"
+            },
+            {
+              "decl": "ProbabilityTheory.preBrownian",
+              "fingerprint": "531ed6d342e6c1b88b9ed5d62c9a76d90867cdcc8835be01068fe125a25541bb"
+            },
+            {
+              "decl": "ProbabilityTheory.wienerMeasure",
+              "fingerprint": "cb57b460842d419d50d6d3c16cfccb560b739c6bd286b3f0b1fa22c7c28d7959"
+            },
+            {
+              "decl": "ProbabilityTheory.wienerMeasure._proof_1",
+              "fingerprint": "4c0d49dc1c4cb541b61305fb04836ff3a0be6cac838a0ee826adc24156886c2a"
+            },
+            {
+              "decl": "ProbabilityTheory.wienerMeasureAux",
+              "fingerprint": "721edec6a6979b2caa46ec1143a1e8697e23ca63b4018d9364c82469a8fbe895"
+            }
+          ],
           "dependency_pins": [
             {
               "package": "Cli",

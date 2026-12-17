@@ -51,6 +51,8 @@ the library, runs the axiom audit, extracts parameter/hypothesis binders and con
 prepares readable metadata from those binders and existing mathematical docstrings. It also prepares
 source comparisons, potential contributions and explicit uncertainty. Authorship is never inferred
 from a Git author, software maintainer, citation tag or `@[original]`; an ORCID is verified or `null`.
+Repeated synchronization fills missing readable fields and preserves existing statement and
+hypothesis wording, including curated text with an automated origin and unknown authorship.
 
 The automatic baseline labels repository provenance as a research lead. It does **not** pretend to
 have searched external literature or compared an unread source. Detailed assessments can add actual

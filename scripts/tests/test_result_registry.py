@@ -1180,6 +1180,21 @@ def test_automated_metadata_prepares_hypotheses_and_uncertainty_without_authorsh
     assert catalogue == before
 
 
+def test_sync_preserves_curated_wording_with_automated_origin(candidate: Candidate) -> None:
+    root, catalogue, _, _, _, evidence = candidate
+    row = evidence["results"][0]
+    row["parameters"] = [{"role": "parameter", "name": "n", "type": "Nat"}]
+    rev = catalogue["results"][0]["revisions"][0]
+    registry.prepare_metadata(catalogue["repository"], rev, row)
+    assert rev["authors"] == []
+    assert rev["readable_metadata"]["source"] == "automated"
+    rev["statement"] = "Every natural number equals itself; no order claim is made."
+    rev["assumptions"] = ["n is an arbitrary natural number."]
+    before = copy.deepcopy(catalogue)
+    assert sync(root, catalogue, evidence) == 0
+    assert catalogue == before
+
+
 @pytest.mark.parametrize("other_owner", [False, True])
 def test_zenodo_new_revision_uses_same_concept_and_only_edits_new_private_draft(
     candidate: Candidate, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, other_owner: bool

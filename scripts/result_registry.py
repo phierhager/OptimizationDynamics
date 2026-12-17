@@ -357,18 +357,15 @@ def sync(root: Path, catalogue: Json, evidence: Json, *, revisions: bool = False
 
 
 def prepare_metadata(repository: str, rev: Json, row: Json) -> None:
-    """Prepare readable automated research leads without inferring novelty or authors."""
-    generated_candidate = (
-        not rev["authors"] and rev.get("readable_metadata", {}).get("source") == "automated"
-    )
-    if (not rev["assumptions"] or generated_candidate) and "parameters" in row:
+    """Fill missing readable fields without replacing existing wording or attribution."""
+    if not rev["assumptions"] and "parameters" in row:
         rev["assumptions"] = [
             f"{item['role'].capitalize()} {item['name']}: {item['type']}"
             for item in row["parameters"]
         ] or [
             "No additional quantified parameters or hypotheses; see the complete formal statement."
         ]
-    if not rev["statement"] or generated_candidate:
+    if not rev["statement"]:
         rev["statement"] = row["docstring"] or row.get("conclusion", row["formal_statement"])
     rev.setdefault(
         "readable_metadata",

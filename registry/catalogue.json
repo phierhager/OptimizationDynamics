@@ -116462,6 +116462,132 @@
             "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
             "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
           }
+        },
+        {
+          "title": "Strict closed-endpoint square-root isolation threshold",
+          "statement": "For natural x >= 2 and t >= 1, floor(t sqrt(x^2-1))+1 < tx holds exactly when 2x <= t. This characterizes strict separation of closed integer-root endpoints. Half-open endpoint information can already certify the associated Pell singleton optimum at zero fractional bits.",
+          "assumptions": [
+            "Parameter x: ℕ",
+            "Parameter t: ℕ",
+            "Hypothesis hx: 2 ≤ x",
+            "Hypothesis ht: 1 ≤ t"
+          ],
+          "authors": [],
+          "classification": "unassessed",
+          "novelty": {
+            "assessment": "The exact strict closed-endpoint threshold remains valid. Its integer-root and Pell ingredients are classical. A stronger interval control uses C_1+I_1 <= C_2 when I_1 > 0, since the first true cost is strictly below C_1+I_1. It certifies the Pell singleton optimum already at p=0. The threshold therefore does not establish a precision lower bound for interval optimality certificates or unrestricted optimization.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Precision.RunnerIsolation.ceil_sqrt_strict_gap_iff; source attribution and exact elaborated type",
+                "date": "2026-12-17",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/2bdba0b2f07ac568e51f7079a2da6fd39da24dbc/OptimizationDynamics/Complexity/Precision/RunnerIsolation.lean#L36"
+              },
+              {
+                "source": "Pinned mathlib natural square-root source read through line 85; direct proof and previous arithmetic-precision examples compared",
+                "query": "Nat.le_sqrt, Nat.sqrt_lt, Nat.eq_sqrt; exact isolation of sqrt(x^2-1) below integer x; distinct twofold dominance",
+                "date": "2026-12-17",
+                "url": "https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Nat/Sqrt.lean"
+              },
+              {
+                "source": "Exact integer Pell endpoint regressions and direct interval comparison; no external search",
+                "query": "Six Pell solutions: at p=0 the first rounded perimeter plus two nonexact edges equals the second rounded perimeter, while its true upper endpoint is strict. Compare closed-endpoint and half-open optimality criteria.",
+                "date": "2026-12-17",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/1a647e9af6e2a7a30bcbb8a87e8238d21d08f324/research/spectral_precision/test_selection_precision.py#L29"
+              }
+            ],
+            "limitations": "Limited primary-source comparison, not an exhaustive priority search. Strict separation of closed endpoints is stronger than necessary: half-open bounds bypass the Pell precision growth without symbolic radical elimination. The complete polygon program and its geometric enumeration are not Lean verified. No human review, authorship inference or publication approval is implied.",
+            "confidence": "low",
+            "assessment_method": "AI-assisted direct proof reconstruction and comparison with pinned integer-root and order calculus",
+            "potential_contribution": "An elementary exact arithmetic characterization of the stricter recorded comparison protocol. No improved intrinsic precision frontier on the Pell family is established; mathematical priority of the characterization remains unassessed."
+          },
+          "version": 2,
+          "formal_statement": "∀ (x t : Nat),\n  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) x →\n    @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) t →\n      Iff\n        (@LT.lt.{0} Nat instLTNat\n          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)\n            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)\n                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) x x)\n                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))\n                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) t t)).sqrt\n            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))\n          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) x t))\n        (@LE.le.{0} Nat instLENat\n          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) x)\n          t)",
+          "statement_fingerprint": "fd7907aca039e2ced9ba2faeeb1aaf10b5c475901239cae26faf37e9a79114af",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "1a647e9af6e2a7a30bcbb8a87e8238d21d08f324",
+            "path": "OptimizationDynamics/Complexity/Precision/RunnerIsolation.lean",
+            "line": 36,
+            "end_line": 63,
+            "source_sha256": "1c9192dc399b1fffac09773c37b666aa0ea3b6f8f18d708b4f242e3679a031fa",
+            "declaration": "OptimizationDynamics.Precision.RunnerIsolation.ceil_sqrt_strict_gap_iff",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "f1a0770272a4dec2b1952f1bb91508d0a1bb2a08015cc8d197d953272e581f00",
+          "semantic_dependencies": [],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
         }
       ]
     },

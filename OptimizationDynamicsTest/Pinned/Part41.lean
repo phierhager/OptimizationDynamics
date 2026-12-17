@@ -363,3 +363,56 @@ info: @OptimizationDynamics.MeanFieldLQ.masterValue_isLeast : ∀ {c T t : ℝ},
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.MeanFieldLQ.masterValue_isLeast
+
+/--
+info: OptimizationDynamics.IntervalShape.domain : ℝ → Set ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IntervalShape.domain
+
+/--
+info: OptimizationDynamics.IntervalShape.StateEquation : ℝ → (ℝ → ℝ) → Prop
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IntervalShape.StateEquation
+
+/--
+info: OptimizationDynamics.IntervalShape.state : ℝ → ℝ → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IntervalShape.state
+
+/--
+info: OptimizationDynamics.IntervalShape.hasDerivAt_state : ∀ (l x : ℝ),
+  HasDerivAt (OptimizationDynamics.IntervalShape.state l) (l / 2 - x) x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IntervalShape.hasDerivAt_state
+
+/--
+info: OptimizationDynamics.IntervalShape.deriv_state : ∀ (l : ℝ),
+  deriv (OptimizationDynamics.IntervalShape.state l) = fun x ↦ l / 2 - x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IntervalShape.deriv_state
+
+/--
+info: OptimizationDynamics.IntervalShape.state_equation : ∀ (l : ℝ),
+  OptimizationDynamics.IntervalShape.StateEquation l (OptimizationDynamics.IntervalShape.state l)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IntervalShape.state_equation
+
+/--
+info: @OptimizationDynamics.IntervalShape.StateEquation.derivative_formula : ∀ {l : ℝ} {y : ℝ → ℝ},
+  OptimizationDynamics.IntervalShape.StateEquation l y → ∀ {x : ℝ}, x ∈ Set.Icc 0 l → deriv y x = deriv y 0 - x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IntervalShape.StateEquation.derivative_formula
+
+/--
+info: @OptimizationDynamics.IntervalShape.StateEquation.state_formula : ∀ {l : ℝ} {y : ℝ → ℝ},
+  OptimizationDynamics.IntervalShape.StateEquation l y → ∀ {x : ℝ}, x ∈ Set.Icc 0 l → y x = deriv y 0 * x - x ^ 2 / 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IntervalShape.StateEquation.state_formula

@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 686 literature results, 2 tagged-original candidates, 730 folklore facts.
+Summary: 686 literature results, 2 tagged-original candidates, 761 folklore facts.
 
 ## Results from the literature
 
@@ -968,6 +968,37 @@ Novelty and theorem authorship require separate review in the [result registry](
 | `OptimizationDynamics.GaussianSampling.sqrt_defect_le` | The square-root variance deficit is bounded by the original parameter on `[0,1]`. |
 | `OptimizationDynamics.GaussianSampling.variance_succ` | The closed-form original sampled variance obeys the actual Gaussian transition recurrence, with nonnegative-real subtraction justified by `q ≤ 1`. |
 | `OptimizationDynamics.Hodge.eq_parts_of_eq_add_add` | **Uniqueness of the nested decomposition.** If `x = a + b + c` with `a ∈ K`, `b ∈ L ⊓ Kᗮ` and `c ∈ Lᗮ`, then `a`, `b`, `c` are the exact, harmonic and residual parts of `x`. |
+| `OptimizationDynamics.IntervalShape.StateEquation.derivative_formula` | Native FTC derives the first derivative of every original feasible state on its domain. |
+| `OptimizationDynamics.IntervalShape.StateEquation.state_formula` | Native FTC derives every original feasible state from its original left slope. |
+| `OptimizationDynamics.IntervalShape.StateEquation.tracking_intervalIntegrable` | Every original classical feasible state has an integrable physical tracking cost. |
+| `OptimizationDynamics.IntervalShape.continuous_deformation` | The actual original domain perturbation is continuous in its physical coordinate. |
+| `OptimizationDynamics.IntervalShape.cost_eq_domain_integral` | For physical lengths, the original cost is exactly the open-domain physical integral plus the actual domain-volume penalty. |
+| `OptimizationDynamics.IntervalShape.cost_of_equation` | Every original feasible state has the actual computed moving-domain cost. |
+| `OptimizationDynamics.IntervalShape.deformation_bijOn` | The original reference-domain perturbation is an actual bijection for every positive length. |
+| `OptimizationDynamics.IntervalShape.deformation_mem_domain` | The actual deformation maps exactly the reference interior onto the physical interior. |
+| `OptimizationDynamics.IntervalShape.deriv_state` | The original constructed state has native first derivative `l/2-x`. |
+| `OptimizationDynamics.IntervalShape.domain_volume` | The actual open physical domain has Lebesgue volume equal to its nonnegative length. |
+| `OptimizationDynamics.IntervalShape.exists_optimal_shape` | An actual optimal physical Poisson domain and state are constructed from the original data. The minimum is attained at length two with cost two-fifteenths; all original classical feasible pairs are compared and the optimal length is unique. Uniqueness of global state extensions outside the PDE domain is not claimed. |
+| `OptimizationDynamics.IntervalShape.gap_coefficient_pos` | The exact shape-gap coefficient is strictly positive for every admissible length. |
+| `OptimizationDynamics.IntervalShape.hasDerivAt_deformation_shape` | Native differentiation computes the actual physical velocity of the domain perturbation. |
+| `OptimizationDynamics.IntervalShape.hasDerivAt_deformation_space` | Native differentiation computes the spatial Jacobian of the actual domain perturbation. |
+| `OptimizationDynamics.IntervalShape.hasDerivAt_materialState` | Native differentiation gives the actual material derivative of the pulled physical state. |
+| `OptimizationDynamics.IntervalShape.hasDerivAt_reducedCost` | Native differentiation of the original moving-domain integral gives its physical shape derivative. |
+| `OptimizationDynamics.IntervalShape.hasDerivAt_shape` | The Eulerian derivative is the native derivative of the actual physical state with respect to shape. |
+| `OptimizationDynamics.IntervalShape.hasDerivAt_state` | The constructed physical state has its computed native spatial derivative. |
+| `OptimizationDynamics.IntervalShape.materialState_formula` | The actual pulled physical state is computed from the original deformation. |
+| `OptimizationDynamics.IntervalShape.material_boundary` | Both actual material boundary values remain zero throughout the domain perturbation. |
+| `OptimizationDynamics.IntervalShape.material_boundary_derivative` | The actual material derivatives vanish at both moving Dirichlet boundary points. |
+| `OptimizationDynamics.IntervalShape.material_eulerian_relation` | The original material derivative equals the Eulerian derivative plus the actual spatial derivative times domain velocity. In particular they are different quantities. |
+| `OptimizationDynamics.IntervalShape.original_cost_eq_minimum_iff` | Every original classical feasible pair attains the minimum exactly at shape length two. |
+| `OptimizationDynamics.IntervalShape.original_cost_minimal` | The constructed physical shape-state pair beats every original classical feasible pair. |
+| `OptimizationDynamics.IntervalShape.reducedCost_eq_minimum_iff` | Only length two attains the original minimal physical cost in the admissible family. |
+| `OptimizationDynamics.IntervalShape.reducedCost_formula` | Native integration computes the original moving-domain physical tracking cost. |
+| `OptimizationDynamics.IntervalShape.reducedCost_gap` | The exact global shape gap is computed from the original physical tracking integral. |
+| `OptimizationDynamics.IntervalShape.reducedCost_minimal` | The original constructed shape at length two beats every length at least three-halves. |
+| `OptimizationDynamics.IntervalShape.shape_derivative_equation` | The actual Eulerian state derivative solves the homogeneous differentiated Poisson equation and the original moving Dirichlet boundary condition. The right boundary datum is minus the original physical outward state derivative. |
+| `OptimizationDynamics.IntervalShape.state_equation` | The constructed physical state satisfies the original classical PDE and both boundaries. |
+| `OptimizationDynamics.IntervalShape.state_unique` | Every original classical feasible state equals the constructed state throughout the actual physical closed interval. This is not uniqueness of extensions outside that interval. |
 | `OptimizationDynamics.IsJKOStep.discrete_evi_potential` | For an original nonnegative measurable convex potential, an actual JKO minimizer with finite potential integral satisfies the discrete EVI against every finite-integral competitor. Domain closure and energy convexity are derived from pointwise potential conditions using the actual glued Wasserstein interpolation. |
 | `OptimizationDynamics.IsMetricProjection.firmlyNonexpansive` | **Firm nonexpansiveness** of the metric projection: `‖P a - P b‖² ≤ ⟪P a - P b, a - b⟫`. |
 | `OptimizationDynamics.IsProjectedSolution` | A forward projected solution is feasible, natively locally absolutely continuous, and has the actual projected-field derivative almost everywhere in positive time. |

@@ -5,7 +5,7 @@ This work covers the 64 objectives in sections 20, 23, and 24 of
 its entire transport and measure-optimization scope is included here. An assessed
 missing theorem is **Open**. **Partial** records an actual restricted theorem or
 an explicitly conditional interface; neither means that the full objective is done.
-The audited P2 snapshot has 3 Checked, 53 Partial and 8 Open entries. The Checked
+The audited P2 snapshot has 3 Checked, 54 Partial and 7 Open entries. The Checked
 gluing, optimal-plan and native measure-VI entries have their finite standard-Borel,
 probability/Polish cost and compact metric continuous-field scopes recorded in their evidence.
 
@@ -984,6 +984,29 @@ sources, arbitrary target laws, higher-dimensional Gaussian matrix transport and
 general multidimensional Brenier existence remain. No mathematical originality
 claim is made.
 
+## An actual moving-domain Poisson shape optimum
+
+[The interval shape guide](INTERVAL_SHAPE_OPTIMIZATION.md) records the actual
+physical domains `(0,l)`, `l∈[3/2,3]`, with original classical Dirichlet equation
+`-y″=1`. Native FTC derives every original feasible state and proves uniqueness
+on the physical domain. Native integration computes the original open-domain
+squared tracking error and volume penalty. An exact global cost gap constructs
+the actual optimum at length two, with cost `2/15`, and compares against every
+original classical feasible shape-state pair. Only the optimal length and the
+state inside its physical domain are unique.
+
+Actual reference-domain bijections and native domain Jacobian/velocity give the
+pulled-state material derivative and fixed-coordinate Eulerian state derivative.
+Their native relation and the differentiated physical PDE include the nonzero
+moving Dirichlet boundary datum. Native differentiation gives the original
+domain-integral cost derivative. Tests check nonstationary competitor domains,
+original physical integrals, different material/Eulerian boundary derivatives,
+a cheaper excluded interval and feasible extensions that differ outside the PDE
+domain. Entry 24.14 advances Open→Partial; the current P2 counts are
+3 Checked, 54 Partial and 7 Open. General shapes, Sobolev/traces,
+multidimensional or nonlinear PDE domains, adjoint/Hadamard sensitivity,
+shape algorithms and topology/material design remain.
+
 ## Constructed first-order real mean-field games and master values
 
 [The first-order mean-field guide](FIRST_ORDER_MEAN_FIELD_GAMES.md) records
@@ -1009,9 +1032,9 @@ forward derivative. A nonconstant native ramp control has the optimal terminal
 state but a strictly larger integrated kinetic cost. Native derivative uniqueness
 rejects an extra spatial factor in the master derivative. Zero weight and zero
 duration are checked. Entries 20.11, 20.22 and 23.17 advance Open→Partial, at
-this finite-horizon, real, terminal-mean and zero-diffusion scope. The current
-P2 counts are 3 Checked, 53 Partial and 8 Open. Diffusion, common-noise conditional
-laws, nonlinear or multidimensional PDEs, higher Lions calculus, master
+this finite-horizon, real, terminal-mean and zero-diffusion scope. At that
+revision, P2 had 3 Checked, 53 Partial and 8 Open entries. Diffusion, common-noise
+conditional laws, nonlinear or multidimensional PDEs, higher Lions calculus, master
 uniqueness, finite-player approximation and stochastic learning remain.
 
 ## Constructed physical Sobolev state constraints
@@ -1473,7 +1496,7 @@ Lindeberg or triangular-array results are separate scope.
 | Mean-field approximation and learning | 20.15–20.19, 23.21 | Milestone 16 constructs weighted discounted fictitious play, actual potential rates and full-history representative-agent gaps under explicit convex smooth-potential hypotheses. Extend to equal-weight, nonpotential and stochastic learning. Milestone 33 constructs actual static empirical/product laws, continuous-observable mean squared errors and native probability convergence, and original pairwise finite-player mixed approximate Nash bounds with the exact self-interaction correction. Extend to dynamic/controlled and nonlinear population games, interacting particles and propagation estimates; static independent actions do not establish propagation of chaos. |
 | Measure differentiation and MFG PDEs | 20.02, 20.04, 20.11, 20.20–20.23 | Milestone 23 constructs actual discrete globally Lipschitz law-dependent dynamics and self-consistent infinite paths, with nonlinear stationary existence and convergence under strict combined sensitivity. Milestone 27 constructs actual real P2 law lifts, coherent mean/second-moment/variance Lions derivatives, native sum/chain rules and actual push-forward directional derivatives with W2 displacement bounds. Extend the scalar calculus to vector/Hilbert states, higher and intrinsic derivatives, then higher and multidimensional continuous-time dynamics and diffusion. The constructed first-order terminal-mean model now has original all-L² control verification, actual native P2 population dynamics, weak zero-diffusion forward equations, HJB and a coherent first-order master value. Common-noise conditional laws and diffusive master systems remain. Reuse validated P0/P1 ODE, stochastic-calculus and control progress. |
 | Elliptic realizations and discretized controls | 24.01–24.03, 24.06–24.09, 24.11–24.13, 24.16–24.18 | Milestones 24 and 28 construct native H² states, optimal controls and finite-player Nash equilibria for the concrete whole-space operator `I-(2π)⁻²Δ`, with H² tracking. Extend to bounded-domain H¹ spaces, traces, boundary controls, physical L² tracking and concrete PDE adjoints. Milestone 17 proves optimization with trial-space-independent rate and prefactor for the original abstract coercive weak data; discharge concrete finite-element approximation, coordinate-norm and inexact-solve hypotheses. |
-| Evolution, constrained and geometric PDE control | 24.04–24.05, 24.10, 24.14–24.15 | Original whole-space H² state moments now have constructed optimal controls and finite complementary multipliers under physical Slater feasibility. Extend to pointwise and bounded-domain state constraints and infinite constraint-space multipliers. Prove parabolic/hyperbolic state well-posedness and adjoints, and differentiability/existence for shape and topology designs. |
+| Evolution, constrained and geometric PDE control | 24.04–24.05, 24.10, 24.14–24.15 | Original whole-space H² state moments now have constructed optimal controls and finite complementary multipliers under physical Slater feasibility. Extend to pointwise and bounded-domain state constraints and infinite constraint-space multipliers. The original moving-interval Poisson family has actual domain perturbations, material/Eulerian derivatives, differentiated moving-boundary PDE data and a constructed optimum over all original classical feasible pairs. Extend to general shapes, weak states and traces, adjoint/Hadamard sensitivity and algorithms. Prove parabolic/hyperbolic state well-posedness and adjoints, and admissible topology/material classes and existence. |
 | Diffusions, free energies, bridges and sampling | 23.12, 23.17–23.22 | Milestone 30 constructs native finite full-path Schrödinger minimizers and actual two-step Doob Markov bridges from positive data. Extend to general and zero-support reference/endpoint laws, continuous-time diffusions and bridge algorithms. Construct stochastic/PDE dynamics and reference measures; prove entropy lower semicontinuity, invariant-law identities, weak diffusion identification, bias and nonasymptotic sampling bounds. |
 
 Every remaining entry has its exact current evidence or gap in

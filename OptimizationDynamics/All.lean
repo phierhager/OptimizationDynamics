@@ -532,6 +532,7 @@ public import OptimizationDynamics.OptimalControl.Elliptic
 public import OptimizationDynamics.OptimalControl.Elliptic.Galerkin
 public import OptimizationDynamics.OptimalControl.EllipticGame
 public import OptimizationDynamics.OptimalControl.FiniteHorizon
+public import OptimizationDynamics.OptimalControl.IntervalShape
 public import OptimizationDynamics.OptimalControl.LinearQuadratic
 public import OptimizationDynamics.OptimalControl.MeanFieldLinearQuadratic
 public import OptimizationDynamics.OptimalControl.Sobolev

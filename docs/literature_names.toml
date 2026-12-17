@@ -3,6 +3,16 @@
 
 [results]
 
+# Original physical moving-domain Poisson shape optimization
+"OptimizationDynamics.IntervalShape.state_unique" = "Original classical Poisson state uniqueness on the changing physical domain"
+"OptimizationDynamics.IntervalShape.reducedCost_formula" = "Native original moving-domain Poisson tracking integral"
+"OptimizationDynamics.IntervalShape.reducedCost_gap" = "Exact global original physical Poisson shape cost gap"
+"OptimizationDynamics.IntervalShape.exists_optimal_shape" = "Constructed optimal physical Poisson shape with all-feasible-pair comparison"
+"OptimizationDynamics.IntervalShape.deformation_bijOn" = "Actual bijective reference-to-physical interval domain perturbation"
+"OptimizationDynamics.IntervalShape.hasDerivAt_materialState" = "Native material derivative of the original pulled physical Poisson state"
+"OptimizationDynamics.IntervalShape.shape_derivative_equation" = "Original Eulerian shape derivative satisfying the differentiated moving-boundary Poisson equation"
+"OptimizationDynamics.IntervalShape.hasDerivAt_reducedCost" = "Native shape derivative of the original changing-domain tracking integral"
+
 # Original finite-horizon real mean-field PDEs and master values
 "OptimizationDynamics.MeanFieldLQ.trajectory_hasDerivAt_ae" = "Constructed original L2-control states satisfying their almost-everywhere ODE"
 "OptimizationDynamics.MeanFieldLQ.trajectory_unique" = "Original absolutely continuous state uniqueness for native L2 controls"

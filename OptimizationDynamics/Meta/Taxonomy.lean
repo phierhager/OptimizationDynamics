@@ -127,7 +127,8 @@ def algorithmClasses : List (String × String) := [
   ("sufficientDecrease", "descent with sufficient decrease and a relative-error bound"),
   ("langevin", "the unadjusted Langevin algorithm"),
   ("newton", "Newton iteration for a differentiable equation"),
-  ("consensus", "linear consensus by a stochastic mixing matrix")
+  ("consensus", "linear consensus by a stochastic mixing matrix"),
+  ("eulerMaruyama", "Euler–Maruyama discretization of stochastic differential equations")
 ]
 
 /-- Modes of convergence, with descriptions. -/

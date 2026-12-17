@@ -30,6 +30,7 @@ public import OptimizationDynamics.Convergence.Descent.CompactKL
 public import OptimizationDynamics.Convergence.Descent.KLRate
 public import OptimizationDynamics.Convergence.Descent.KurdykaLojasiewicz
 public import OptimizationDynamics.Convergence.Descent.SubdiffKL
+public import OptimizationDynamics.Convergence.EulerMaruyama
 public import OptimizationDynamics.Convergence.Extragradient.Minty
 public import OptimizationDynamics.Convergence.ExtragradientPlus.Lipschitz
 public import OptimizationDynamics.Convergence.Feedback.Quadratic
@@ -647,6 +648,9 @@ public import OptimizationDynamics.Probability.RobbinsSiegmund
 public import OptimizationDynamics.Probability.StateActionProcess
 public import OptimizationDynamics.Probability.StrongMarkov
 public import OptimizationDynamics.Probability.WienerEuler
+public import OptimizationDynamics.Probability.WienerEulerConvergence
+public import OptimizationDynamics.Probability.WienerEulerEnergy
+public import OptimizationDynamics.Probability.WienerEulerIntegrals
 public import OptimizationDynamics.Probability.WienerExpectations
 public import OptimizationDynamics.Probability.WienerForwardEquation
 public import OptimizationDynamics.Probability.WienerInfiniteIntegral

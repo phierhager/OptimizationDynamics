@@ -49,6 +49,6 @@ with nonzero origin values, and initial second moment 25 on a zero horizon.
 The finite solution, integral and drift-energy proof components retain their
 [exact upstream attribution](UPSTREAM_COMPATIBILITY.md). These moment and
 time-regularity estimates are classical; no mathematical originality is
-claimed. They support [Euler analysis](WIENER_EULER.md), whose strong or weak
-convergence and rates require further proofs. Local, time-dependent and
-multidimensional coefficient classes remain outside this result.
+claimed. They support the [proved original scalar Euler convergence and mean-square
+grid error estimate](WIENER_EULER_CONVERGENCE.md). Local, time-dependent and
+multidimensional coefficient classes remain outside these results.

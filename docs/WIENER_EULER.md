@@ -49,7 +49,10 @@ unbounded coefficient `W_1` on `(1,3]`, verify its actual variance two, check
 four quarter-time steps with nonzero constant drift and noise, and derive
 contracting, boundary and growing second moments from original Brownian data.
 
-These are construction and discrete-stability results. Strong or weak
-Euler–Maruyama convergence to the constructed SDE solution, convergence
-rates, time-dependent or multidimensional coefficients, and higher-order
-schemes require further proofs.
+The [original scalar convergence theorem](WIENER_EULER_CONVERGENCE.md) now
+constructs the actual SDE solution and proves one mesh-independent
+mean-square error bound `E[|X_(n h) − Z_n|²] ≤ C h` at every grid point
+inside a fixed finite horizon, together with actual terminal mean-square
+convergence on refining meshes. Path-maximum estimates, weak-error rates,
+time-dependent or multidimensional coefficients and higher-order schemes
+require further proofs.

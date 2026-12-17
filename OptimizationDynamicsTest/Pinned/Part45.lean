@@ -234,3 +234,279 @@ info: @OptimizationDynamics.MaterialDesign.exists_optimal_binary : ∀ {l α β 
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.MaterialDesign.exists_optimal_binary
+
+/--
+info: OptimizationDynamics.MaterialDesign.leftCoefficientDerivativeLeft : ℝ → ℝ → ℝ → ℝ → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MaterialDesign.leftCoefficientDerivativeLeft
+
+/--
+info: OptimizationDynamics.MaterialDesign.leftCoefficientDerivativeRight : ℝ → ℝ → ℝ → ℝ → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MaterialDesign.leftCoefficientDerivativeRight
+
+/--
+info: OptimizationDynamics.MaterialDesign.leftCoefficientStateDerivative : ℝ → ℝ → ℝ → ℝ → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MaterialDesign.leftCoefficientStateDerivative
+
+/--
+info: @OptimizationDynamics.MaterialDesign.hasDerivAt_interfaceValue_left : ∀ {l a b : ℝ},
+  a + b ≠ 0 → HasDerivAt (fun q ↦ OptimizationDynamics.MaterialDesign.interfaceValue l q b) (-l ^ 2 / (a + b) ^ 2) a
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MaterialDesign.hasDerivAt_interfaceValue_left
+
+/--
+info: @OptimizationDynamics.MaterialDesign.hasDerivAt_cellState_left_coefficient : ∀ {l a b : ℝ},
+  a ≠ 0 →
+    a + b ≠ 0 →
+      ∀ (x : ℝ),
+        HasDerivAt
+          (fun q ↦
+            OptimizationDynamics.MaterialDesign.cellState l q (OptimizationDynamics.MaterialDesign.interfaceValue l q b)
+              x)
+          (OptimizationDynamics.MaterialDesign.leftCoefficientDerivativeLeft l a b x) a
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MaterialDesign.hasDerivAt_cellState_left_coefficient
+
+/--
+info: @OptimizationDynamics.MaterialDesign.hasDerivAt_cellState_right_trace : ∀ {l a b : ℝ},
+  l ≠ 0 →
+    a + b ≠ 0 →
+      ∀ (x : ℝ),
+        HasDerivAt
+          (fun q ↦
+            OptimizationDynamics.MaterialDesign.cellState l b (OptimizationDynamics.MaterialDesign.interfaceValue l q b)
+              x)
+          (OptimizationDynamics.MaterialDesign.leftCoefficientDerivativeRight l a b x) a
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MaterialDesign.hasDerivAt_cellState_right_trace
+
+/--
+info: @OptimizationDynamics.MaterialDesign.hasDerivAt_physicalState_left_coefficient : ∀ {l a b : ℝ},
+  l ≠ 0 →
+    a ≠ 0 →
+      a + b ≠ 0 →
+        ∀ (x : ℝ),
+          HasDerivAt
+            (fun q ↦
+              OptimizationDynamics.MaterialDesign.physicalState l
+                (OptimizationDynamics.MaterialDesign.cellState l q
+                  (OptimizationDynamics.MaterialDesign.interfaceValue l q b))
+                (OptimizationDynamics.MaterialDesign.cellState l b
+                  (OptimizationDynamics.MaterialDesign.interfaceValue l q b))
+                x)
+            (OptimizationDynamics.MaterialDesign.leftCoefficientStateDerivative l a b x) a
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MaterialDesign.hasDerivAt_physicalState_left_coefficient
+
+/--
+info: OptimizationDynamics.MaterialDesign.hasDerivAt_leftCoefficientDerivativeLeft : ∀ (l a b x : ℝ),
+  HasDerivAt (OptimizationDynamics.MaterialDesign.leftCoefficientDerivativeLeft l a b)
+    (-(l / 2 - x) / a ^ 2 - l / (a + b) ^ 2) x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MaterialDesign.hasDerivAt_leftCoefficientDerivativeLeft
+
+/--
+info: OptimizationDynamics.MaterialDesign.hasDerivAt_leftCoefficientDerivativeRight : ∀ (l a b x : ℝ),
+  HasDerivAt (OptimizationDynamics.MaterialDesign.leftCoefficientDerivativeRight l a b) (-l / (a + b) ^ 2) x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MaterialDesign.hasDerivAt_leftCoefficientDerivativeRight
+
+/--
+info: OptimizationDynamics.MaterialDesign.coefficientDerivative_second_derivative : ∀ (l a b x : ℝ),
+  HasDerivAt (deriv (OptimizationDynamics.MaterialDesign.leftCoefficientDerivativeLeft l a b)) (1 / a ^ 2) x ∧
+    HasDerivAt (deriv (OptimizationDynamics.MaterialDesign.leftCoefficientDerivativeRight l a b)) 0 x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MaterialDesign.coefficientDerivative_second_derivative
+
+/--
+info: OptimizationDynamics.MaterialDesign.coefficientDerivative_boundary : ∀ (l a b : ℝ),
+  OptimizationDynamics.MaterialDesign.leftCoefficientDerivativeLeft l a b 0 = 0 ∧
+    OptimizationDynamics.MaterialDesign.leftCoefficientDerivativeRight l a b 0 = 0 ∧
+      OptimizationDynamics.MaterialDesign.leftCoefficientDerivativeLeft l a b l =
+        OptimizationDynamics.MaterialDesign.leftCoefficientDerivativeRight l a b l
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MaterialDesign.coefficientDerivative_boundary
+
+/--
+info: @OptimizationDynamics.MaterialDesign.coefficientDerivative_transmission : ∀ {l a b : ℝ},
+  a ≠ 0 →
+    a + b ≠ 0 →
+      deriv
+              (OptimizationDynamics.MaterialDesign.cellState l a
+                (OptimizationDynamics.MaterialDesign.interfaceValue l a b))
+              l +
+            a * deriv (OptimizationDynamics.MaterialDesign.leftCoefficientDerivativeLeft l a b) l +
+          b * deriv (OptimizationDynamics.MaterialDesign.leftCoefficientDerivativeRight l a b) l =
+        0
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MaterialDesign.coefficientDerivative_transmission
+
+/--
+info: @OptimizationDynamics.MaterialDesign.compliance_reciprocal_formula : ∀ {l a b : ℝ},
+  0 < l →
+    0 < a →
+      0 < b →
+        OptimizationDynamics.MaterialDesign.compliance l a b = l ^ 3 / (12 * a) + l ^ 3 / (12 * b) + l ^ 3 / (a + b)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MaterialDesign.compliance_reciprocal_formula
+
+/--
+info: @OptimizationDynamics.MaterialDesign.hasDerivAt_compliance_left : ∀ {l a b : ℝ},
+  0 < l →
+    0 < a →
+      0 < b →
+        HasDerivAt (fun q ↦ OptimizationDynamics.MaterialDesign.compliance l q b)
+          (-l ^ 3 / (12 * a ^ 2) - l ^ 3 / (a + b) ^ 2) a
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MaterialDesign.hasDerivAt_compliance_left
+
+/--
+info: @OptimizationDynamics.MaterialDesign.hasDerivAt_original_state_family : ∀ {l a b : ℝ},
+  0 < l →
+    0 < a →
+      0 < b →
+        ∀ {u v : ℝ → ℝ → ℝ},
+          (∀ (q : ℝ), 0 < q → OptimizationDynamics.MaterialDesign.TransmissionState l q b (u q) (v q)) →
+            ∀ {x : ℝ},
+              x ∈ Set.Icc 0 (2 * l) →
+                HasDerivAt (fun q ↦ OptimizationDynamics.MaterialDesign.physicalState l (u q) (v q) x)
+                  (OptimizationDynamics.MaterialDesign.leftCoefficientStateDerivative l a b x) a
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MaterialDesign.hasDerivAt_original_state_family
+
+/--
+info: @OptimizationDynamics.MaterialDesign.hasDerivAt_original_cost_family : ∀ {l a b : ℝ},
+  0 < l →
+    0 < a →
+      0 < b →
+        ∀ {u v : ℝ → ℝ → ℝ},
+          (∀ (q : ℝ), 0 < q → OptimizationDynamics.MaterialDesign.TransmissionState l q b (u q) (v q)) →
+            HasDerivAt (fun q ↦ OptimizationDynamics.MaterialDesign.cost l (u q) (v q))
+              (-l ^ 3 / (12 * a ^ 2) - l ^ 3 / (a + b) ^ 2) a
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MaterialDesign.hasDerivAt_original_cost_family
+
+/--
+info: @OptimizationDynamics.MaterialDesign.cell_gradient_energy : ∀ {l a b : ℝ},
+  0 < l →
+    0 < a →
+      0 < b →
+        ∫ (x : ℝ) in 0..l,
+            deriv
+                (OptimizationDynamics.MaterialDesign.cellState l a
+                  (OptimizationDynamics.MaterialDesign.interfaceValue l a b))
+                x ^
+              2 =
+          l ^ 3 / (12 * a ^ 2) + l ^ 3 / (a + b) ^ 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MaterialDesign.cell_gradient_energy
+
+/--
+info: @OptimizationDynamics.MaterialDesign.hasDerivAt_compliance_energy : ∀ {l a b : ℝ},
+  0 < l →
+    0 < a →
+      0 < b →
+        HasDerivAt (fun q ↦ OptimizationDynamics.MaterialDesign.compliance l q b)
+          (-∫ (x : ℝ) in 0..l,
+              deriv
+                  (OptimizationDynamics.MaterialDesign.cellState l a
+                    (OptimizationDynamics.MaterialDesign.interfaceValue l a b))
+                  x ^
+                2)
+          a
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MaterialDesign.hasDerivAt_compliance_energy
+
+/--
+info: @OptimizationDynamics.MaterialDesign.hasDerivAt_original_cost_energy : ∀ {l a b : ℝ},
+  0 < l →
+    0 < a →
+      0 < b →
+        ∀ {u v : ℝ → ℝ → ℝ},
+          (∀ (q : ℝ), 0 < q → OptimizationDynamics.MaterialDesign.TransmissionState l q b (u q) (v q)) →
+            HasDerivAt (fun q ↦ OptimizationDynamics.MaterialDesign.cost l (u q) (v q))
+              (-∫ (x : ℝ) in 0..l, deriv (u a) x ^ 2) a
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MaterialDesign.hasDerivAt_original_cost_energy
+
+/--
+info: @OptimizationDynamics.MaterialDesign.coefficientDerivative_physical_flux : ∀ {l a b : ℝ},
+  0 < l →
+    0 < a →
+      0 < b →
+        ∀ {x : ℝ},
+          x ≠ l →
+            OptimizationDynamics.MaterialDesign.conductivity l a b x *
+                  deriv (OptimizationDynamics.MaterialDesign.leftCoefficientStateDerivative l a b) x +
+                OptimizationDynamics.MaterialDesign.conductivity l 1 0 x *
+                  deriv
+                    (OptimizationDynamics.MaterialDesign.cellState l a
+                      (OptimizationDynamics.MaterialDesign.interfaceValue l a b))
+                    x =
+              l * b / (a + b) ^ 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MaterialDesign.coefficientDerivative_physical_flux
+
+/--
+info: @OptimizationDynamics.MaterialDesign.conductivity_intervalIntegrable : ∀ {l : ℝ},
+  0 < l →
+    ∀ (a b : ℝ),
+      IntervalIntegrable (OptimizationDynamics.MaterialDesign.conductivity l a b) MeasureTheory.volume 0 (2 * l)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MaterialDesign.conductivity_intervalIntegrable
+
+/--
+info: @OptimizationDynamics.MaterialDesign.coefficientDerivative_weak_equation : ∀ {l a b : ℝ},
+  0 < l →
+    0 < a →
+      0 < b →
+        ∀ {ψ : ℝ → ℝ},
+          OptimizationDynamics.MaterialDesign.DirichletTest l ψ →
+            ∫ (x : ℝ) in 0..2 * l,
+                OptimizationDynamics.MaterialDesign.conductivity l a b x *
+                    deriv (OptimizationDynamics.MaterialDesign.leftCoefficientStateDerivative l a b) x *
+                  deriv ψ x =
+              -∫ (x : ℝ) in 0..2 * l,
+                  OptimizationDynamics.MaterialDesign.conductivity l 1 0 x *
+                      deriv
+                        (OptimizationDynamics.MaterialDesign.cellState l a
+                          (OptimizationDynamics.MaterialDesign.interfaceValue l a b))
+                        x *
+                    deriv ψ x
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MaterialDesign.coefficientDerivative_weak_equation
+
+/--
+info: @OptimizationDynamics.MaterialDesign.hasDerivAt_compliance_right : ∀ {l a b : ℝ},
+  0 < l →
+    0 < a →
+      0 < b →
+        HasDerivAt (fun q ↦ OptimizationDynamics.MaterialDesign.compliance l a q)
+          (-l ^ 3 / (12 * b ^ 2) - l ^ 3 / (a + b) ^ 2) b
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MaterialDesign.hasDerivAt_compliance_right

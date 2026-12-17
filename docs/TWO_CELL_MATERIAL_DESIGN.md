@@ -106,6 +106,72 @@ and `1/16`, so they differ. Tests check the actual physical flux, volume integra
 coefficient values, arbitrary-original-state comparisons, endpoint budgets,
 non-unit domains and the original weak identity.
 
+## Native coefficient and density sensitivities
+
+[Material sensitivity](../OptimizationDynamics/OptimalControl/MaterialDesign/Sensitivity.lean)
+varies the original left conductivity `a`, holding `b` and the geometry fixed.
+Writing `S=a+b`, native parameter differentiation gives the actual local state
+variations
+
+`zL(x)=-x(l-x)/(2a²)-lx/S²`, `zR(ξ)=-lξ/S²`.
+
+The assembled physical state has this native parameter derivative even at the
+material interface. Every family satisfying the original transmission equations
+for positive conductivities has the same derivative inside the physical domain.
+No parameter regularity, derivative, inverse or state-formula certificate is an
+input: original physical state uniqueness derives the parameter dependence.
+
+Native spatial derivatives verify the original linearized cell equations
+
+`-a zL″=u″`, `-b zR″=0`,
+
+with zero outer boundary values, matching interface traces and the differentiated
+original flux condition
+
+`u′(l)+a zL′(l)+b zR′(l)=0`.
+
+The original state slope in this condition comes from differentiating the actual
+conductivity. The physical modified flux is derived, away from the interface, as
+
+`k z′ + 1_left y′ = lb/S²`.
+
+Native interval integrability, singleton nullity and the fundamental theorem
+therefore prove the actual linearized weak equation
+
+`∫₀²ˡ k z′ ψ′ = -∫₀ˡ u′ ψ′`
+
+for every declared classical Dirichlet test. The source can be the left state
+of **every original feasible pair**, using its original native derivative.
+
+Native differentiation and actual physical gradient integration give
+
+`∂a J=-l³/(12a²)-l³/S²=-∫₀ˡ (u′)²`,
+
+`∂b J=-l³/(12b²)-l³/S²`.
+
+The first identity holds for the actual compliance of every original feasible
+positive-parameter state family. State variations here concern the left
+conductivity; the right-conductivity cost derivative follows by reflection.
+
+For the declared interpolation with `d=β-α>0`, the left-density derivative is
+`d ∂a J<0`. A material-preserving transfer `(s,t)→(s+q,t-q)` has native derivative
+
+`d l³/12 (1/b²-1/a²)` at `q=0`.
+
+It vanishes at the constructed equal-density optimum. Its unconstrained partial
+derivatives remain negative. These derivatives concern the positive-conductivity
+extension. At zero or full budgets, small nonzero transfers need not satisfy the
+density box constraints. At interior budgets, sufficiently small transfers do.
+
+[Independent native checks](../OptimizationDynamicsTest/MaterialSensitivity.lean)
+compute `∂a J=-31/3456` and `∂b J=-7/384` at `l=1/2,a=3,b=1`, nonzero interface and
+physical-state variations, and the nonhomogeneous differentiated interface flux.
+The concrete test `ψ=x(1-x)/2` gives weak source integral `11/576` and linearized
+left-hand side `-11/576`. At the half-volume density optimum, an unconstrained
+partial is `-1/48` while the material-transfer derivative is zero. A feasible
+unbalanced density pair has transfer derivative `4/675` and strictly larger
+physical cost. Endpoint-budget tests reject false box feasibility.
+
 ## Scope and provenance
 
 These results use folklore provenance and make no mathematical originality,
@@ -117,5 +183,5 @@ survey, human novelty review or inferred result authorship is asserted.
 
 Research objective 24.15 is Partial. General material/topology function spaces,
 homogenized or continuum relaxed existence, weak/Sobolev states and traces,
-material sensitivity, nonlinear phase laws or SIMP powers, arbitrary cell families,
+general material sensitivity, nonlinear phase laws or SIMP powers, arbitrary cell families,
 true void/topology limits and numerical optimization remain.

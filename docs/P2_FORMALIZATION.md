@@ -984,6 +984,35 @@ sources, arbitrary target laws, higher-dimensional Gaussian matrix transport and
 general multidimensional Brenier existence remain. No mathematical originality
 claim is made.
 
+## Native material sensitivities for original transmission states
+
+[The physical material guide](TWO_CELL_MATERIAL_DESIGN.md) now includes
+[native sensitivity](../OptimizationDynamics/OptimalControl/MaterialDesign/Sensitivity.lean)
+with fixed geometry and varying left conductivity. Native parameter calculus
+constructs the physical state derivative, its differentiated cell equations,
+zero outer boundary values, matched interface traces and the original
+nonhomogeneous conductive-flux derivative. A derived constant modified physical
+flux, native integrability and singleton nullity give the actual linearized
+weak Poisson equation for every declared classical Dirichlet test and original
+feasible state source.
+
+Original transmission uniqueness derives native parameter differentiability
+for every original feasible positive-parameter family, without a parameter
+regularity or derivative certificate. The actual compliance derivative is the
+negative original left-cell gradient energy. Both conductivity cost derivatives
+and the declared linear-density chain rule are computed. A material-preserving
+transfer has its actual derivative, zero at equal density, while unconstrained
+density partials there are negative. Native physical tests compute nonzero
+state, interface, cost and weak-source derivatives, reject a homogeneous
+interface-flux linearization and distinguish admissible interior transfers
+from inadmissible endpoint-budget transfers.
+
+Entry 24.15 remains Partial; P2 stays 3 Checked, 56 Partial and 5 Open. The new
+scope concerns the existing positive two-cell piecewise classical model. General
+material/topology function spaces, weak states and traces, nonlinear phase laws,
+moving geometry or interfaces, arbitrary cell families and true void limits
+remain. The classical results use folklore provenance with no originality claim.
+
 ## Actual physical binary and density material optima
 
 [The two-cell material guide](TWO_CELL_MATERIAL_DESIGN.md) records original
@@ -1009,7 +1038,7 @@ Only entry 24.15 advances Open→Partial; current P2 coverage is
 proof revisions and publication metadata are preserved. This is a finite-cell
 box extension of binary designs with positive phases and linear interpolation,
 not a homogenized or continuum relaxation theorem. General material/topology
-spaces, weak states and traces, material sensitivity, nonlinear phase laws,
+spaces, weak states and traces, general material sensitivity, nonlinear phase laws,
 arbitrary cell families, true void/topology limits and algorithms remain.
 The classical calculations use folklore provenance with no originality claim.
 
@@ -1562,7 +1591,7 @@ Lindeberg or triangular-array results are separate scope.
 | Mean-field approximation and learning | 20.15–20.19, 23.21 | Milestone 16 constructs weighted discounted fictitious play, actual potential rates and full-history representative-agent gaps under explicit convex smooth-potential hypotheses. Extend to equal-weight, nonpotential and stochastic learning. Milestone 33 constructs actual static empirical/product laws, continuous-observable mean squared errors and native probability convergence, and original pairwise finite-player mixed approximate Nash bounds with the exact self-interaction correction. Extend to dynamic/controlled and nonlinear population games, interacting particles and propagation estimates; static independent actions do not establish propagation of chaos. |
 | Measure differentiation and MFG PDEs | 20.02, 20.04, 20.11, 20.20–20.23 | Milestone 23 constructs actual discrete globally Lipschitz law-dependent dynamics and self-consistent infinite paths, with nonlinear stationary existence and convergence under strict combined sensitivity. Milestone 27 constructs actual real P2 law lifts, coherent mean/second-moment/variance Lions derivatives, native sum/chain rules and actual push-forward directional derivatives with W2 displacement bounds. Extend the scalar calculus to vector/Hilbert states, higher and intrinsic derivatives, then higher and multidimensional continuous-time dynamics and diffusion. The constructed first-order terminal-mean model has original all-L² control verification, actual native P2 population dynamics, weak zero-diffusion forward equations, HJB and a coherent first-order master value. Its real additive common-noise extension now constructs actual native conditional population kernels given the full common history, original progressive controls/states and an all-finite-cost-deviation equilibrium. General common-noise HJB/forward SPDEs and master systems, idiosyncratic diffusion and nonlinear couplings remain. Reuse validated ODE, stochastic-calculus and control progress. |
 | Elliptic realizations and discretized controls | 24.01–24.03, 24.06–24.09, 24.11–24.13, 24.16–24.18 | Milestones 24 and 28 construct native H² states, optimal controls and finite-player Nash equilibria for the concrete whole-space operator `I-(2π)⁻²Δ`, with H² tracking. Extend to bounded-domain H¹ spaces, traces, boundary controls, physical L² tracking and concrete PDE adjoints. Milestone 17 proves optimization with trial-space-independent rate and prefactor for the original abstract coercive weak data; discharge concrete finite-element approximation, coordinate-norm and inexact-solve hypotheses. |
-| Evolution, constrained and geometric PDE control | 24.04–24.05, 24.10, 24.14–24.15 | Original whole-space H² state moments now have constructed optimal controls and finite complementary multipliers under physical Slater feasibility. Extend to pointwise and bounded-domain state constraints and infinite constraint-space multipliers. The original moving-interval Poisson family has actual domain perturbations, material/Eulerian derivatives, differentiated moving-boundary PDE data and a constructed optimum over all original classical feasible pairs. Extend to general shapes, weak states and traces, adjoint/Hadamard sensitivity and algorithms. The actual two-cell material family now has original transmission/weak PDE states, physical compliance and volume integrals, and constructed density and binary optima. Extend to general material/topology spaces, continuum relaxed existence, material sensitivity and true void limits. Prove parabolic/hyperbolic state well-posedness and adjoints. |
+| Evolution, constrained and geometric PDE control | 24.04–24.05, 24.10, 24.14–24.15 | Original whole-space H² state moments now have constructed optimal controls and finite complementary multipliers under physical Slater feasibility. Extend to pointwise and bounded-domain state constraints and infinite constraint-space multipliers. The original moving-interval Poisson family has actual domain perturbations, material/Eulerian derivatives, differentiated moving-boundary PDE data and a constructed optimum over all original classical feasible pairs. Extend to general shapes, weak states and traces, adjoint/Hadamard sensitivity and algorithms. The actual two-cell material family now has original transmission/weak PDE states, physical compliance and volume integrals, and constructed density and binary optima. The native left-coefficient state derivative, differentiated physical/interface/weak equations and actual gradient-energy compliance sensitivity are constructed for every original feasible parameter family. Extend to general material/topology spaces, continuum relaxed existence, general material sensitivity and true void limits. Prove parabolic/hyperbolic state well-posedness and adjoints. |
 | Diffusions, free energies, bridges and sampling | 23.12, 23.17–23.22 | Milestone 30 constructs native finite full-path Schrödinger minimizers and actual two-step Doob Markov bridges from positive data. Extend to general and zero-support reference/endpoint laws, continuous-time diffusions and bridge algorithms. Construct stochastic/PDE dynamics and reference measures; prove entropy lower semicontinuity, invariant-law identities, weak diffusion identification, bias and nonasymptotic sampling bounds. |
 
 Every remaining entry has its exact current evidence or gap in

@@ -3,6 +3,20 @@
 
 [results]
 
+# Native physical material sensitivities.
+"OptimizationDynamics.MaterialDesign.hasDerivAt_physicalState_left_coefficient" = "Native physical transmission state derivative with respect to material conductivity"
+"OptimizationDynamics.MaterialDesign.coefficientDerivative_transmission" = "Differentiated original conductive-flux transmission condition"
+"OptimizationDynamics.MaterialDesign.hasDerivAt_compliance_left" = "Native left-conductivity derivative of the physical compliance integral"
+"OptimizationDynamics.MaterialDesign.hasDerivAt_original_state_family" = "Native material state sensitivity for every original feasible transmission family"
+"OptimizationDynamics.MaterialDesign.hasDerivAt_original_cost_energy" = "Original all-feasible-family compliance derivative as negative physical cell gradient energy"
+"OptimizationDynamics.MaterialDesign.coefficientDerivative_weak_equation" = "Actual linearized weak Poisson equation for the constructed material state derivative"
+"OptimizationDynamics.MaterialDesign.hasDerivAt_compliance_right" = "Native right-conductivity derivative of the physical compliance integral"
+"OptimizationDynamics.MaterialDesign.density_derivative_neg" = "Strictly negative unconstrained density derivative of actual material compliance"
+"OptimizationDynamics.MaterialDesign.density_transfer_derivative" = "Native physical compliance derivative under material-preserving density transfer"
+"OptimizationDynamics.MaterialDesign.balanced_density_transfer_derivative" = "Zero physical compliance derivative along balanced material-preserving transfers"
+"OptimizationDynamics.MaterialDesign.coefficientDerivative_equation" = "Actual differentiated original physical cell Poisson equations"
+"OptimizationDynamics.MaterialDesign.original_coefficientDerivative_weak_equation" = "Linearized weak material equation sourced by every original feasible transmission state"
+
 # Physical two-cell material and transmission results.
 "OptimizationDynamics.MaterialDesign.transmission_trace" = "Interface value derived from original conductive-flux transmission"
 "OptimizationDynamics.MaterialDesign.constructed_transmission" = "Constructed original physical two-cell Poisson transmission state"

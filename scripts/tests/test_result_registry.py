@@ -767,6 +767,55 @@ def test_deposited_archive_hash_uses_actual_bounded_bytes(
             registry.archive_sha256(url, size)
 
 
+def flaky_urlopen(
+    monkeypatch: pytest.MonkeyPatch, failures: list[Exception], response: object
+) -> list[float]:
+    """Make urlopen raise each failure in turn and then answer; return the requested timeouts."""
+    timeouts: list[float] = []
+
+    def urlopen(request: urllib.request.Request, timeout: float) -> object:
+        timeouts.append(timeout)
+        if failures:
+            raise failures.pop(0)
+        return response
+
+    monkeypatch.setattr(urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(time, "sleep", lambda seconds: None)
+    return timeouts
+
+
+def test_remote_reads_survive_slow_or_briefly_failing_services(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    url = "https://zenodo.org/api/records/123"
+    server_error = urllib.error.HTTPError(url, 503, "Unavailable", Message(), None)
+    timeouts = flaky_urlopen(
+        monkeypatch, [TimeoutError("The read operation timed out"), server_error], io.BytesIO(b"{}")
+    )
+    assert registry.remote_json(url) == {}
+    assert timeouts == [registry.TIMEOUT] * 3
+
+    content = b"actual archive bytes"
+    flaky_urlopen(monkeypatch, [TimeoutError()], ArchiveResponse(content, url))
+    assert registry.archive_sha256(url, len(content)) == hashlib.sha256(content).hexdigest()
+
+
+@pytest.mark.parametrize("persistent", [True, False])
+def test_remote_reads_fail_on_missing_records_and_persistent_outages(
+    monkeypatch: pytest.MonkeyPatch, persistent: bool
+) -> None:
+    url = "https://zenodo.org/api/records/123"
+    failure = (
+        TimeoutError("The read operation timed out")
+        if persistent
+        else urllib.error.HTTPError(url, 404, "Not Found", Message(), None)
+    )
+    timeouts = flaky_urlopen(monkeypatch, [failure] * 10, io.BytesIO(b"{}"))
+    with pytest.raises(OSError):
+        registry.remote_json(url)
+    assert len(timeouts) == (3 if persistent else 1)
+
+
 def published_fixture(record: Json, rev: Json) -> tuple[Json, Json]:
     publication = {
         "result_id": record["id"],

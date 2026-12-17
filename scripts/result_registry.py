@@ -11,11 +11,14 @@ import os
 import re
 import subprocess
 import sys
+import time
 import tomllib
+import urllib.error
 import urllib.request
 import uuid
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, cast
+from typing import Any, TypeVar, cast
 from urllib.parse import urlsplit
 
 from bibtex import parse
@@ -963,14 +966,42 @@ def preserve_history(previous: Json, current: Json, previous_reviews: Json) -> N
                 )
 
 
+T = TypeVar("T")
+# Seconds to wait for a single response. Zenodo's public API regularly takes 20-30 s to answer.
+TIMEOUT = 60
+
+
+def retry(operation: Callable[[], T], attempts: int = 3) -> T:
+    """Retry bounded transient failures; mutations must reconcile remote state before retrying."""
+    for attempt in range(attempts):
+        try:
+            return operation()
+        except (OSError, ValueError) as error:
+            transient = (
+                isinstance(error, OSError)
+                and (
+                    not isinstance(error, urllib.error.HTTPError)
+                    or error.code in {429, 500, 502, 503, 504}
+                )
+            ) or bool(re.search(r"HTTP (429|500|502|503|504)\b", str(error)))
+            if not transient or attempt + 1 == attempts:
+                raise
+            time.sleep(2**attempt)
+    raise AssertionError("Unreachable retry state")
+
+
 def remote_json(url: str) -> Json:
     """Read public review/DOI evidence with a bounded timeout and no write operations."""
     headers = {"Accept": "application/json", "User-Agent": "OptimizationDynamics-result-registry"}
     if url.startswith("https://api.github.com/") and (token := os.environ.get("GITHUB_TOKEN")):
         headers["Authorization"] = f"Bearer {token}"
     request = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return cast(Json, json.load(response))
+
+    def read() -> Json:
+        with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+            return cast(Json, json.load(response))
+
+    return retry(read)
 
 
 def archive_sha256(url: str, expected_size: int) -> str:
@@ -986,27 +1017,31 @@ def archive_sha256(url: str, expected_size: int) -> str:
         raise ValueError("A deposited archive must be served from HTTPS Zenodo")
     if type(expected_size) is not int or not 0 < expected_size <= limit:
         raise ValueError("Invalid or oversized deposited archive")
-    checksum, received = hashlib.sha256(), 0
     request = urllib.request.Request(
         url, headers={"User-Agent": "OptimizationDynamics-result-registry"}
     )
-    with urllib.request.urlopen(request, timeout=30) as response:
-        final = urlsplit(response.geturl())
-        if (
-            final.scheme != "https"
-            or final.hostname != "zenodo.org"
-            or final.port not in {None, 443}
-            or final.username
-        ):
-            raise ValueError("Zenodo archive redirected outside its verified origin")
-        while chunk := response.read(256 * 1024):
-            received += len(chunk)
-            if received > expected_size or received > limit:
-                raise ValueError("Deposited archive is larger than its recorded size")
-            checksum.update(chunk)
-    if received != expected_size:
-        raise ValueError("Deposited archive was truncated or differs from its recorded size")
-    return checksum.hexdigest()
+
+    def download() -> str:
+        checksum, received = hashlib.sha256(), 0
+        with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+            final = urlsplit(response.geturl())
+            if (
+                final.scheme != "https"
+                or final.hostname != "zenodo.org"
+                or final.port not in {None, 443}
+                or final.username
+            ):
+                raise ValueError("Zenodo archive redirected outside its verified origin")
+            while chunk := response.read(256 * 1024):
+                received += len(chunk)
+                if received > expected_size or received > limit:
+                    raise ValueError("Deposited archive is larger than its recorded size")
+                checksum.update(chunk)
+        if received != expected_size:
+            raise ValueError("Deposited archive was truncated or differs from its recorded size")
+        return checksum.hexdigest()
+
+    return retry(download)
 
 
 def resolve_public_doi(doi: str, record_url: str) -> str:
@@ -1018,10 +1053,13 @@ def resolve_public_doi(doi: str, record_url: str) -> str:
         raise ValueError("DOI resolver must be provider or global")
     url = f"https://doi.org/{doi}" if resolver == "global" else f"https://zenodo.org/doi/{doi}"
     request = urllib.request.Request(url, headers={"User-Agent": "scholarly-result-registry/1.0"})
-    with urllib.request.urlopen(request, timeout=60) as response:
-        target = response.geturl().rstrip("/")
-        if target != record_url.rstrip("/") or response.status != 200:
-            raise ValueError("Public DOI resolver does not reach the recorded archival version")
+
+    def resolve() -> str:
+        with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+            return f"{response.status} {response.geturl().rstrip('/')}"
+
+    if retry(resolve) != f"200 {record_url.rstrip('/')}":
+        raise ValueError("Public DOI resolver does not reach the recorded archival version")
     return url
 
 

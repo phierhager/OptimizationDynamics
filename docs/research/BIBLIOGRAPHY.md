@@ -271,6 +271,14 @@ Its exact certificate is a ring rearrangement; a small correction estimate
 does not establish a new general square-root algorithm. Priority of the
 specific resource envelope remains unassessed.
 
+The [complete-optimizer integration](root_evaluation.md) additionally uses
+`Nat.eq_sqrt` at pinned Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`,
+`Mathlib/Data/Nat/Sqrt.lean` lines 37–58 (read). Its exact shared-factor
+threshold follows by expanding the square and cancelling positive natural
+factors. This direct specialization supports a `literature_formalization` /
+`not_claimed` assessment. No source is represented as establishing priority
+for the complete cached algorithmic composition; that question remains open.
+
 - **CPYTHON-DIVISION:** CPython 3.12.14,
   [pinned `longobject.c`](https://github.com/python/cpython/blob/2abcf904b8dac8c999d2b3aac76681abb333798a/Objects/longobject.c#L2999-L3137),
   `x_divrem` at lines 2999–3137 and the dispatch at lines 4128–4161 read.

@@ -95,3 +95,21 @@ need not be the lifetime peak or exclusive physical memory.
 No complete-worker speedup is claimed before the frozen-source ledger is
 measured and admitted. Time, memory and proof regressions will be retained.
 Energy, physical communication, AI and industrial outcomes are not measured.
+
+## Permanent theorem and independent replay
+
+`OptimizationDynamics.Precision.RootProductSeed.scaled_product_floor_iff`
+has permanent ID **`ODR-1ab95cc385ab541e8f051fead59733ec`**. Its source
+revision is `51922725a320925da8a2d58d111c60a5a39c7d5d`. The registry records
+`literature_formalization` and `not_claimed`, with natural parameters and
+zero cases explicit. Unknown authorship remains empty; neither provenance
+nor mathematical verification supplies an attribution or publication approval.
+
+Native `leanchecker` accepted the library and regression modules. Nanoda
+independently accepted the targeted theorem export and its 2,144 logical
+dependencies with no errors. Only `propext`, `Classical.choice` and `Quot.sound`
+were permitted; no skip or compiler-trust option was used. Export SHA-256:
+`b0656543e4d43bd3f06102ba0c091c36fd63e8fbcf1601321fb2e31abaa50391`.
+The exporter is pinned at `076e8e57707e813375e8f9da8bf989799ace9680` and
+Nanoda at `7aa17cf6d5aca6a298db935f5a317076db2d1e25`. The dependency count
+does not count new results or establish computational performance.

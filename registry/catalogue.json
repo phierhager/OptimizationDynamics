@@ -19690,6 +19690,142 @@
       ]
     },
     {
+      "id": "ODR-1ab95cc385ab541e8f051fead59733ec",
+      "introduced": {
+        "commit": "51922725a320925da8a2d58d111c60a5a39c7d5d",
+        "date": "2026-12-17",
+        "path": "OptimizationDynamics/Complexity/Precision/RootProductSeed.lean",
+        "declaration_token": "scaled_product_floor_iff",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Precision.RootProductSeed.scaled_product_floor_iff",
+      "bindings": [
+        "OptimizationDynamics.Precision.RootProductSeed.scaled_product_floor_iff"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Exact scaled-root transfer through a known-square norm coefficient",
+          "statement": "For all natural k,s,d,t, floor(sqrt(k^2 (s^2+d) t^2))=kst if and only if kdt<=2s. Zero coefficients and scales are included.",
+          "assumptions": [
+            "k, s, d and t are natural numbers; no positivity or near-square normalization is assumed."
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "A direct specialization of the two integer-square bounds in Mathlib Nat.eq_sqrt. Expanding the target and cancelling positive k*t gives the exact threshold, with zero factors handled separately. No mathematical originality is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Precision.RootProductSeed.scaled_product_floor_iff; source attribution and exact elaborated type",
+                "date": "2026-12-17",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/51922725a320925da8a2d58d111c60a5a39c7d5d/OptimizationDynamics/Complexity/Precision/RootProductSeed.lean#L27"
+              },
+              {
+                "source": "Pinned Mathlib formal source read",
+                "query": "Nat.le_sqrt, sqrt_lt and eq_sqrt at lines 37-58; compare expansion of k^2(s^2+d)t^2 and cancellation of positive k*t. The exact threshold is elementary integer-root arithmetic.",
+                "date": "2026-12-17",
+                "url": "https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Nat/Sqrt.lean#L37-L58"
+              }
+            ],
+            "limitations": "The formal theorem is classical natural-number arithmetic. It does not supply the square decomposition, establish a general root complexity bound, or formalize the complete Python optimizer. Priority of the cached algorithmic composition is unassessed; runtime and native-kernel internals require separate measurements. No human review or authorship attribution is inferred.",
+            "confidence": "not_claimed",
+            "assessment_method": "Automated mathematical comparison with the pinned Mathlib formal source; no exhaustive external priority search",
+            "potential_contribution": "A reusable exact test for transferring a checked shared scalar remainder through an already classified square norm coefficient, suitable for cached numerical-output certificates."
+          },
+          "version": 1,
+          "formal_statement": "∀ (k s d t : Nat),\n  Iff\n    (@Eq.{1} Nat\n      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) k k)\n            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)\n              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) s s) d))\n          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) t t)).sqrt\n      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) k s) t))\n    (@LE.le.{0} Nat instLENat\n      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) k d) t)\n      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) s))",
+          "statement_fingerprint": "50b6fd7218bda2cd5a7cc6f472a43d106518311e1a6ea1622209633d71bd58a3",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "51922725a320925da8a2d58d111c60a5a39c7d5d",
+            "path": "OptimizationDynamics/Complexity/Precision/RootProductSeed.lean",
+            "line": 27,
+            "end_line": 65,
+            "source_sha256": "4dca1eefc36a60cae6302a90a7b02fd3a542b1716623e24e17bbcfb05d0fcb3c",
+            "declaration": "OptimizationDynamics.Precision.RootProductSeed.scaled_product_floor_iff",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "70b5faa0b0b6378c5efd309626229a6acbde7a143ba4f24a12e790366feff388",
+          "semantic_dependencies": [],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled formal type and mathematical docstring, with automated exact mathematical wording and comparison to pinned Mathlib source",
+            "limitations": "Curated automated wording; the full elaborated type and pinned semantics are authoritative. No human interpretation review or authorship inference is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-1acf1a2b8540532b9f0e2b4749fa4486",
       "introduced": {
         "commit": "b367086d60359debe418bec274e3a02323742852",

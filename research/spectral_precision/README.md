@@ -1,5 +1,14 @@
 # Arithmetic quota precision
 
+The [cached root-evaluation study](../../docs/research/root_evaluation.md)
+integrates coordinate residuals and checked shared-square-factor transfers
+into the complete normalized optimizer. Versioned certificates retain unique
+norm caches and matrix/output reuse. Legacy controls have no descriptor
+overhead; the fourteen-case comparison includes every earlier exact-product
+workload. The independent provider checker uses no root kernel, while the
+surrounding recognition and comparison routines remain charged. The new
+transfer threshold is classical arithmetic, not a mathematical novelty claim.
+
 The [mathematical note](../../docs/research/arithmetic_precision.md) gives the
 contract, selective edge-error theorem, exact-distance examples and limitations.
 The existing `spectral_frontier` solver and checker are composed without edits.

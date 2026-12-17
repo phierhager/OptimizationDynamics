@@ -69,7 +69,7 @@ Eight unfinished upstream statements and their dependent limit results are
 excluded: two stronger maximal `Lᵖ` bounds, submartingale stopped-value uniform
 integrability, three uniformly integrable martingale limit/conditional
 identities, submartingale stability and general continuous-time submartingale
-sampling. They are not assumptions of the selected results. The complete
+sampling. They are not assumptions of the selected results. The initial
 selected mathematical closure was separately compiled and semantically audited:
 3130 declarations in 130 modules use only the standard axioms. The constructed
 Wiener interfaces were audited as well.
@@ -87,5 +87,13 @@ prefix of a fixed horizon. The actual scalar Lipschitz solution laws satisfy a
 normalized weak forward equation, with the required generator integrability
 derived from the original data.
 
-General Ito formulas without these derivative bounds, local integrands,
-semimartingale integration and infinite-horizon assembly remain further scope.
+[Whole-half-line integration](WIENER_INFINITE_INTEGRAL.md) constructs one
+continuous global integral martingale for coefficients with finite total
+predictable L² energy. It agrees with every finite-horizon continuous integral
+and uses the explicitly stated null-augmented original filtration. The
+original exponential coefficient exp(−t) has centered terminal integral with
+variance 1/2, checked from its actual full-time energy.
+
+General Ito formulas without these derivative bounds, locally square-integrable
+integrands, semimartingale integration and infinite-horizon SDE assembly remain
+further scope.

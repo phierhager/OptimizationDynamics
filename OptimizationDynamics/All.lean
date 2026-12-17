@@ -442,7 +442,9 @@ public import OptimizationDynamics.ForMathlib.Probability.Ito.ItoIntegralProcess
 public import OptimizationDynamics.ForMathlib.Probability.Ito.ItoIntegralProcessGeneral
 public import OptimizationDynamics.ForMathlib.Probability.Ito.ItoIntegralProcessIsometry
 public import OptimizationDynamics.ForMathlib.Probability.Ito.ItoIntegralProcessL2Inf
+public import OptimizationDynamics.ForMathlib.Probability.Ito.ItoIntegralProcessL2Infinite
 public import OptimizationDynamics.ForMathlib.Probability.Ito.ItoIntegralProcessLocalMartingaleGeneral
+public import OptimizationDynamics.ForMathlib.Probability.Ito.ItoIntegralProcessLocalMartingaleInfinite
 public import OptimizationDynamics.ForMathlib.Probability.Ito.ItoIntegralRiemannBridgeAdapted
 public import OptimizationDynamics.ForMathlib.Probability.Ito.ItoIntegralRiemannBridgeTD
 public import OptimizationDynamics.ForMathlib.Probability.Ito.ItoIsometryAdapted
@@ -643,6 +645,7 @@ public import OptimizationDynamics.Probability.StateActionProcess
 public import OptimizationDynamics.Probability.StrongMarkov
 public import OptimizationDynamics.Probability.WienerExpectations
 public import OptimizationDynamics.Probability.WienerForwardEquation
+public import OptimizationDynamics.Probability.WienerInfiniteIntegral
 public import OptimizationDynamics.Probability.WienerItoProcess
 public import OptimizationDynamics.Probability.WienerLyapunov
 public import OptimizationDynamics.Probability.WienerStopping

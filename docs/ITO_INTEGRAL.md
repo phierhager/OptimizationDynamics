@@ -32,6 +32,13 @@ probability. The interval `(1,3]` has integral `W₃ − W₁` with squared `L²
 `1_{W₁≤0}(W₃ − W₁)` and has mean zero. The zero-horizon construction is also
 checked.
 
+[Whole-half-line integration](WIENER_INFINITE_INTEGRAL.md) adds the original
+global terminal integral for coefficients with finite total predictable L²
+energy, its centered isometry and variance identity, and one continuous
+global martingale in the null-augmented original filtration. Its restriction
+agrees with the existing continuous integral on every finite horizon. The
+noncompact-support coefficient exp(−t) has actual integral variance 1/2.
+
 The proof engine is an attributed port of existing mathematics:
 
 - [formal-mathfin](https://github.com/formal-applied-math/formal-mathfin/tree/61178a4b01dcf27f4da05705c876d2dd6f6ae6c5):

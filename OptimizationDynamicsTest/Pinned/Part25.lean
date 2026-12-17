@@ -519,3 +519,81 @@ info: @OptimizationDynamics.exists_wiener_multiplicative_stable : ∀ {a c : ℝ
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.exists_wiener_multiplicative_stable
+
+/--
+info: @OptimizationDynamics.predictableTime_memLpInfinite : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure μ] (ℱ : MeasureTheory.Filtration NNReal mΩ)
+  {g : NNReal → ℝ},
+  Continuous g →
+    MeasureTheory.MemLp g 2 MathFin.ItoIntegralL2.timeMeasure →
+      MeasureTheory.MemLp (fun z ↦ g z.1) 2 ((MathFin.ItoIntegralL2.timeMeasure.prod μ).trim ⋯)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.predictableTime_memLpInfinite
+
+/--
+info: @OptimizationDynamics.predictableTimeL2Infinite_ae : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} [inst : MeasureTheory.IsFiniteMeasure μ] (ℱ : MeasureTheory.Filtration NNReal mΩ)
+  (g : NNReal → ℝ) (hg : Continuous g) (hL2 : MeasureTheory.MemLp g 2 MathFin.ItoIntegralL2.timeMeasure),
+  ↑↑(OptimizationDynamics.predictableTimeL2Infinite ℱ g hg hL2) =ᵐ[(MathFin.ItoIntegralL2.timeMeasure.prod μ).trim ⋯]
+    fun z ↦ g z.1
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.predictableTimeL2Infinite_ae
+
+/--
+info: OptimizationDynamics.wienerItoIntegralInfinite_norm : ∀
+  (φ :
+    ↥(OptimizationDynamics.PredictableL2Infinite ProbabilityTheory.wienerMeasure
+        OptimizationDynamics.wienerFiltration)),
+  ‖OptimizationDynamics.wienerItoIntegralInfinite φ‖ = ‖φ‖
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerItoIntegralInfinite_norm
+
+/--
+info: OptimizationDynamics.wienerRestrictIntegrand_ae : ∀ (T : NNReal)
+  (φ :
+    ↥(OptimizationDynamics.PredictableL2Infinite ProbabilityTheory.wienerMeasure
+        OptimizationDynamics.wienerFiltration)),
+  ↑↑((OptimizationDynamics.wienerRestrictIntegrand T)
+          φ) =ᵐ[MathFin.FilteredIto.CommonPredictable.trimMeasureT T OptimizationDynamics.wienerFiltration]
+    ↑↑φ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerRestrictIntegrand_ae
+
+/--
+info: OptimizationDynamics.wienerItoIntegralInfiniteAt_eq_finite : ∀ (T t : NNReal),
+  t ≤ T →
+    ∀
+      (φ :
+        ↥(OptimizationDynamics.PredictableL2Infinite ProbabilityTheory.wienerMeasure
+            OptimizationDynamics.wienerFiltration)),
+      (OptimizationDynamics.wienerItoIntegralInfiniteAt t) φ =
+        (OptimizationDynamics.wienerItoIntegralAt T t) ((OptimizationDynamics.wienerRestrictIntegrand T) φ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerItoIntegralInfiniteAt_eq_finite
+
+/--
+info: OptimizationDynamics.wienerItoIntegralInfiniteAt_zero : ∀
+  (φ :
+    ↥(OptimizationDynamics.PredictableL2Infinite ProbabilityTheory.wienerMeasure
+        OptimizationDynamics.wienerFiltration)),
+  (OptimizationDynamics.wienerItoIntegralInfiniteAt 0) φ = 0
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerItoIntegralInfiniteAt_zero
+
+/--
+info: OptimizationDynamics.wienerItoIntegralInfiniteAt_condExp : ∀ (t : NNReal)
+  (φ :
+    ↥(OptimizationDynamics.PredictableL2Infinite ProbabilityTheory.wienerMeasure
+        OptimizationDynamics.wienerFiltration)),
+  (fun ω ↦ ↑↑((OptimizationDynamics.wienerItoIntegralInfiniteAt t) φ) ω) =ᵐ[ProbabilityTheory.wienerMeasure]
+    ProbabilityTheory.wienerMeasure[↑↑(OptimizationDynamics.wienerItoIntegralInfinite φ) |
+      ↑OptimizationDynamics.wienerFiltration t]
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerItoIntegralInfiniteAt_condExp

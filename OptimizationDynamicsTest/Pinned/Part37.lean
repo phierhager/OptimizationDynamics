@@ -178,3 +178,174 @@ info: OptimizationDynamics.GaussianSampling.sampler_gibbs_invariant : ∀ (m : �
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.GaussianSampling.sampler_gibbs_invariant
+
+/--
+info: @OptimizationDynamics.GaussianParticles.product : {I : Type u_1} →
+  [Fintype I] → ℝ → NNReal → MeasureTheory.Measure (I → ℝ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.GaussianParticles.product
+
+/--
+info: @OptimizationDynamics.GaussianParticles.product_probability : ∀ {I : Type u_1} [inst : Fintype I] (m : ℝ) (s : NNReal),
+  MeasureTheory.IsProbabilityMeasure (OptimizationDynamics.GaussianParticles.product m s)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.GaussianParticles.product_probability
+
+/--
+info: @OptimizationDynamics.GaussianParticles.average : {I : Type u_1} → [Fintype I] → (I → ℝ) → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.GaussianParticles.average
+
+/--
+info: @OptimizationDynamics.GaussianParticles.average_measurable : ∀ {I : Type u_1} [inst : Fintype I],
+  Measurable OptimizationDynamics.GaussianParticles.average
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.GaussianParticles.average_measurable
+
+/--
+info: @OptimizationDynamics.GaussianParticles.coordinate_law : ∀ {I : Type u_1} [inst : Fintype I] (m : ℝ) (s : NNReal)
+  (i : I),
+  ProbabilityTheory.HasLaw (fun y ↦ y i) (ProbabilityTheory.gaussianReal m (s ^ 2))
+    (OptimizationDynamics.GaussianParticles.product m s)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.GaussianParticles.coordinate_law
+
+/--
+info: @OptimizationDynamics.GaussianParticles.average_gaussian : ∀ {I : Type u_1} [inst : Fintype I] (m : ℝ) (s : NNReal),
+  ProbabilityTheory.HasGaussianLaw OptimizationDynamics.GaussianParticles.average
+    (OptimizationDynamics.GaussianParticles.product m s)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.GaussianParticles.average_gaussian
+
+/--
+info: @OptimizationDynamics.GaussianParticles.coordinate_memLp : ∀ {I : Type u_1} [inst : Fintype I] (m : ℝ) (s : NNReal)
+  (i : I), MeasureTheory.MemLp (fun y ↦ y i) 2 (OptimizationDynamics.GaussianParticles.product m s)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.GaussianParticles.coordinate_memLp
+
+/--
+info: @OptimizationDynamics.GaussianParticles.average_mean : ∀ {I : Type u_1} [inst : Fintype I] [Nonempty I] (m : ℝ)
+  (s : NNReal),
+  ∫ (y : I → ℝ), OptimizationDynamics.GaussianParticles.average y ∂OptimizationDynamics.GaussianParticles.product m s =
+    m
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.GaussianParticles.average_mean
+
+/--
+info: @OptimizationDynamics.GaussianParticles.average_variance : ∀ {I : Type u_1} [inst : Fintype I] [Nonempty I] (m : ℝ)
+  (s : NNReal),
+  ProbabilityTheory.variance OptimizationDynamics.GaussianParticles.average
+      (OptimizationDynamics.GaussianParticles.product m s) =
+    ↑s ^ 2 / ↑(Fintype.card I)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.GaussianParticles.average_variance
+
+/--
+info: @OptimizationDynamics.GaussianParticles.average_law : ∀ {I : Type u_1} [inst : Fintype I] [Nonempty I] (m : ℝ)
+  (s : NNReal),
+  MeasureTheory.Measure.map OptimizationDynamics.GaussianParticles.average
+      (OptimizationDynamics.GaussianParticles.product m s) =
+    ProbabilityTheory.gaussianReal m (s ^ 2 / ↑(Fintype.card I))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.GaussianParticles.average_law
+
+/--
+info: @OptimizationDynamics.GaussianParticles.fresh_pair_comp : ∀ {S : Type u_1} {N : Type u_2} {T : Type u_3}
+  [inst : MeasurableSpace S] [inst_1 : MeasurableSpace N] [inst_2 : MeasurableSpace T] (ρ : MeasureTheory.Measure S)
+  [MeasureTheory.SFinite ρ] (ν : MeasureTheory.ProbabilityMeasure N) (f : S → T),
+  Measurable f →
+    ρ.bind ⇑(ProbabilityTheory.Kernel.randomMap ν fun p ↦ (f p.1, p.2)) = (MeasureTheory.Measure.map f ρ).prod ↑ν
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.GaussianParticles.fresh_pair_comp
+
+/--
+info: @OptimizationDynamics.GaussianParticles.centered_average_law : ∀ {I : Type u_1} [inst : Fintype I] [Nonempty I] (m : ℝ)
+  (s : NNReal),
+  MeasureTheory.Measure.map (fun y ↦ OptimizationDynamics.GaussianParticles.average y - m)
+      (OptimizationDynamics.GaussianParticles.product m s) =
+    ProbabilityTheory.gaussianReal 0 (s ^ 2 / ↑(Fintype.card I))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.GaussianParticles.centered_average_law
+
+/--
+info: @OptimizationDynamics.GaussianParticles.average_shift : ∀ {I : Type u_1} [inst : Fintype I] [Nonempty I] (d : ℝ)
+  (y : I → ℝ),
+  (OptimizationDynamics.GaussianParticles.average fun i ↦ d + y i) =
+    d + OptimizationDynamics.GaussianParticles.average y
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.GaussianParticles.average_shift
+
+/--
+info: @OptimizationDynamics.GaussianParticles.noise : {I : Type u_1} →
+  [Fintype I] → ℝ → NNReal → MeasureTheory.ProbabilityMeasure (I → ℝ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.GaussianParticles.noise
+
+/--
+info: @OptimizationDynamics.GaussianParticles.particleUpdate : {I : Type u_1} →
+  [Fintype I] → ℝ → NNReal → (I → ℝ) × (I → ℝ) → I → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.GaussianParticles.particleUpdate
+
+/--
+info: @OptimizationDynamics.GaussianParticles.particleKernel : {I : Type u_1} →
+  [Fintype I] → ℝ → NNReal → NNReal → ProbabilityTheory.Kernel (I → ℝ) (I → ℝ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.GaussianParticles.particleKernel
+
+/--
+info: @OptimizationDynamics.GaussianParticles.measurable_particleUpdate : ∀ {I : Type u_1} [inst : Fintype I] (m : ℝ)
+  (b : NNReal), Measurable (OptimizationDynamics.GaussianParticles.particleUpdate m b)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.GaussianParticles.measurable_particleUpdate
+
+/--
+info: @OptimizationDynamics.GaussianParticles.particleKernel_markov : ∀ {I : Type u_1} [inst : Fintype I] (m : ℝ)
+  (s b : NNReal), ProbabilityTheory.IsMarkovKernel (OptimizationDynamics.GaussianParticles.particleKernel m s b)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.GaussianParticles.particleKernel_markov
+
+/--
+info: @OptimizationDynamics.GaussianParticles.errorUpdate : {I : Type u_1} → [Fintype I] → ℝ → NNReal → ℝ × (I → ℝ) → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.GaussianParticles.errorUpdate
+
+/--
+info: @OptimizationDynamics.GaussianParticles.coupledKernel : {I : Type u_1} →
+  [Fintype I] → ℝ → NNReal → NNReal → ProbabilityTheory.Kernel (ℝ × (I → ℝ)) (ℝ × (I → ℝ))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.GaussianParticles.coupledKernel
+
+/--
+info: @OptimizationDynamics.GaussianParticles.measurable_errorUpdate : ∀ {I : Type u_1} [inst : Fintype I] (m : ℝ)
+  (b : NNReal), Measurable (OptimizationDynamics.GaussianParticles.errorUpdate m b)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.GaussianParticles.measurable_errorUpdate
+
+/--
+info: @OptimizationDynamics.GaussianParticles.coupledKernel_markov : ∀ {I : Type u_1} [inst : Fintype I] (m : ℝ)
+  (s b : NNReal), ProbabilityTheory.IsMarkovKernel (OptimizationDynamics.GaussianParticles.coupledKernel m s b)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.GaussianParticles.coupledKernel_markov

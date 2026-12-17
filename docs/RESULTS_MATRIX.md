@@ -7,7 +7,7 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 274 classified results.
+Summary: 278 classified results.
 
 ## Overview
 
@@ -143,6 +143,10 @@ Summary: 274 classified results.
 ### `markovChain`
 
 - **markovTransition**, lastIterate, weak convergence of actual stationary controlled marginals: `OptimizationDynamics.ControlledMarkovProcess.stationary_trajectory_weak_convergence` (folklore)
+- **markovTransition**, lastIterate, fixed-coordinate W1 chaos for every time schedule: `OptimizationDynamics.GaussianParticles.particle_chaos` (folklore)
+- **markovTransition**, lastIterate, uniform-in-time sqrt(b²s²/(N(1-b²))): `OptimizationDynamics.GaussianParticles.particle_projection_uniform_bound` (folklore)
+- **markovTransition**, lastIterate, actual common-shift standard deviation: `OptimizationDynamics.GaussianParticles.particle_projection_wasserstein_le` (folklore)
+- **markovTransition**, lastIterate, native weak fixed-coordinate chaos for every time schedule: `OptimizationDynamics.GaussianParticles.particle_weak_chaos` (folklore)
 - **markovTransition**, lastIterate, exact original squared W2 sampling error: `OptimizationDynamics.GaussianSampling.sampler_wasserstein_cost_eq` (folklore)
 - **markovTransition**, lastIterate, q^(2n) times the original centered second-moment bound: `OptimizationDynamics.GaussianSampling.sampler_wasserstein_cost_le` (folklore)
 - **markovTransition**, lastIterate, vanishing original squared W2 sampling error: `OptimizationDynamics.GaussianSampling.sampler_wasserstein_cost_tendsto_zero` (folklore)

@@ -3,6 +3,16 @@
 
 [results]
 
+# Original Gaussian empirical-mean feedback particles
+"OptimizationDynamics.GaussianParticles.particle_law" = "Actual common-shift mixture laws of empirical-mean interacting Gaussian particles"
+"OptimizationDynamics.GaussianParticles.particle_coordinate_gaussian" = "Computed native Gaussian coordinate laws of the original interacting particles"
+"OptimizationDynamics.GaussianParticles.particle_covariance" = "Actual distinct-particle covariances of the original Gaussian mean-feedback system"
+"OptimizationDynamics.GaussianParticles.population_iterates" = "Stationary iterates of the original nonlinear Gaussian population-law update"
+"OptimizationDynamics.GaussianParticles.particle_projection_wasserstein_le" = "Original projected interacting-particle W1 error from the computed Gaussian common shift"
+"OptimizationDynamics.GaussianParticles.particle_projection_uniform_bound" = "Uniform-in-time quantitative W1 chaos for original Gaussian mean-feedback particles"
+"OptimizationDynamics.GaussianParticles.particle_chaos" = "Fixed-coordinate W1 chaos for original interacting Gaussian particles along every time schedule"
+"OptimizationDynamics.GaussianParticles.particle_weak_chaos" = "Native weak fixed-coordinate chaos for original interacting Gaussian particles along every time schedule"
+
 # Actual Gaussian Gibbs sampling to the original potential-defined target
 "OptimizationDynamics.GaussianSampling.integral_gibbs_weight" = "Computed original quadratic Gibbs normalizer from native integration"
 "OptimizationDynamics.GaussianSampling.sampler_marginal_gaussian" = "Actual Gaussian coordinate laws of the original calibrated Gibbs sampler"

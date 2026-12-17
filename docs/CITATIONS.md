@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 686 literature results, 2 tagged-original candidates, 597 folklore facts.
+Summary: 686 literature results, 2 tagged-original candidates, 640 folklore facts.
 
 ## Results from the literature
 
@@ -887,6 +887,49 @@ Novelty and theorem authorship require separate review in the [result registry](
 | `OptimizationDynamics.Game.logitBestResponse_converges_to_qre` | Small Lipschitz interaction in each temperature-scaled loss vector gives a logit QRE reached by iterating the simultaneous logit map from any feasible starting profile. |
 | `OptimizationDynamics.Game.operator_eq_fderiv_of_potential` | **The game operator of a potential game is the gradient of the potential.** If at `x` every unilateral deviation changes the deviating player's loss by the change of `Φ`, and `Φ` is differentiable at `x`, then the game operator at `x` is `fderiv ℝ Φ x`. |
 | `OptimizationDynamics.Game.upperHemicontinuous_nashCorrespondence` | **Upper hemicontinuity of the Nash correspondence.** For closed and compact strategy sets and jointly continuous losses, the Nash equilibrium correspondence is upper hemicontinuous. |
+| `OptimizationDynamics.GaussianParticles.average_empirical` | The finite average in the original particle update is exactly the mean of the existing native self-inclusive empirical probability, without compactness. |
+| `OptimizationDynamics.GaussianParticles.average_gaussian` | The original empirical mean is Gaussian, by native independence of product coordinates. |
+| `OptimizationDynamics.GaussianParticles.average_law` | The actual unbounded Gaussian empirical mean has exactly the native law `N(m,s²/N)`. |
+| `OptimizationDynamics.GaussianParticles.average_mean` | The original empirical mean has expectation equal to the prescribed population mean. |
+| `OptimizationDynamics.GaussianParticles.average_measurable` | The finite empirical mean is measurable on the original real population space. |
+| `OptimizationDynamics.GaussianParticles.average_shift` | A common shift of all particles shifts the original empirical mean by the same amount. |
+| `OptimizationDynamics.GaussianParticles.average_variance` | The original empirical mean has native variance `s²/N`, including degenerate Gaussians. No compactness or supplied moment certificate is needed. |
+| `OptimizationDynamics.GaussianParticles.centered_average_law` | The centered original empirical mean has native Gaussian law `N(0,s²/N)`. |
+| `OptimizationDynamics.GaussianParticles.coordinate_law` | Each original product-law coordinate has the prescribed native Gaussian distribution. |
+| `OptimizationDynamics.GaussianParticles.coordinate_memLp` | Native Gaussian moments derive square integrability of each original coordinate. |
+| `OptimizationDynamics.GaussianParticles.coupledKernel_markov` | The coupled common-shift construction has probability rows. |
+| `OptimizationDynamics.GaussianParticles.coupled_law` | Every actual coupled marginal is the computed centered Gaussian shift times the original reference product law. The independence and recurrence are derived. |
+| `OptimizationDynamics.GaussianParticles.coupled_map_project` | The actual coupled kernel intertwines exactly with the original interacting particle kernel under the common-shift projection. |
+| `OptimizationDynamics.GaussianParticles.coupled_push` | The original coupled transition derives the next centered Gaussian error law and its independence from the newly sampled reference vector. |
+| `OptimizationDynamics.GaussianParticles.errorVariance_bound` | Strict empirical-mean feedback bounds the computed actual common-shift variance uniformly in time by `b²s²/(N(1-b²))`. |
+| `OptimizationDynamics.GaussianParticles.errorVariance_critical` | At unit feedback, the actual common-shift variance grows as `n s²/N`. This identity concerns the variance already identified with the original particle laws. |
+| `OptimizationDynamics.GaussianParticles.error_map` | Independent native Gaussian convolution computes the next common-shift law with variance `b²(v+s²/N)` from the actual product state. |
+| `OptimizationDynamics.GaussianParticles.fresh_pair_comp` | A native random-map transition computes a function of the old state and replaces the second coordinate by independent fresh noise. Its actual pushed law is a product. |
+| `OptimizationDynamics.GaussianParticles.gaussian_abs_moment_le` | Native Gaussian second moments and nonnegative variance bound the centered Gaussian absolute first moment by the square root of its variance. |
+| `OptimizationDynamics.GaussianParticles.initial_probability` | The original coupled initial law is a native probability. |
+| `OptimizationDynamics.GaussianParticles.initial_projection` | The original coupled initial law projects to the prescribed particle initial law. |
+| `OptimizationDynamics.GaussianParticles.measurable_errorUpdate` | The common-shift update is measurable in the actual coupled state. |
+| `OptimizationDynamics.GaussianParticles.measurable_particleUpdate` | The original interacting update is jointly measurable in population and noise. |
+| `OptimizationDynamics.GaussianParticles.measurable_project` | The common-shift projection to the original population is measurable. |
+| `OptimizationDynamics.GaussianParticles.particleKernel_markov` | The original interacting transition has probability rows. |
+| `OptimizationDynamics.GaussianParticles.particleLaw_probability` | Every actual original interacting-particle time marginal has total mass one. |
+| `OptimizationDynamics.GaussianParticles.particle_chaos` | For every fixed number of coordinates and every time schedule, the original interacting-particle W1 error to the intended product law vanishes as population size grows. Strict feedback and the derived uniform time bound establish quantitative chaos. |
+| `OptimizationDynamics.GaussianParticles.particle_coordinate_gaussian` | Every actual interacting-particle coordinate has native Gaussian law `N(m,s²+vₙ)`, including time zero and zero variance. |
+| `OptimizationDynamics.GaussianParticles.particle_coordinate_row` | Each original interacting transition coordinate has the Gaussian law determined by the actual current empirical mean. |
+| `OptimizationDynamics.GaussianParticles.particle_covariance` | Every pair of distinct actual interacting particles has native covariance equal to the computed common-shift variance. Finite-particle independence is not assumed. |
+| `OptimizationDynamics.GaussianParticles.particle_empirical_row` | Every original particle transition coordinate is exactly the original law-dependent population row evaluated at the existing native empirical probability. |
+| `OptimizationDynamics.GaussianParticles.particle_law` | Every actual original particle marginal is the common-shift mixture of the computed centered Gaussian with the prescribed product population. No Gaussian marginal, independence of interacting particles, coupling or recurrence certificate is supplied. |
+| `OptimizationDynamics.GaussianParticles.particle_law_projection` | Native finite-prefix consistency and exact kernel intertwining identify every actual original interacting-particle marginal with the projected coupled marginal. |
+| `OptimizationDynamics.GaussianParticles.particle_projection_uniform_bound` | For strict feedback, the original interacting-particle W1 error is bounded uniformly in time by `sqrt(b²s²/(N(1-b²)))` in the native finite-product maximum metric. The same bound applies to every injected coordinate set, including the full population. |
+| `OptimizationDynamics.GaussianParticles.particle_projection_wasserstein_le` | For any finite coordinate injection, the original interacting-particle marginal has native W1 distance to the intended product population at most the computed common-shift standard deviation. The original coupling infimum is unrestricted. |
+| `OptimizationDynamics.GaussianParticles.particle_weak_chaos` | The actual original fixed-coordinate native probabilities converge weakly to the independent Gaussian population for every time schedule as population size grows. All projected laws inhabit the same fixed finite-coordinate space. |
+| `OptimizationDynamics.GaussianParticles.population_apply` | Every original law-dependent population row has the computed native Gaussian law determined by that law's own mean. |
+| `OptimizationDynamics.GaussianParticles.population_gaussian_push` | Applying the original law-dependent population kernel to its given Gaussian input derives the actual nonlinear next law, with mean `m+b(a-m)` and variance `s²`. |
+| `OptimizationDynamics.GaussianParticles.population_iterates` | Every original nonlinear population iterate from the prescribed Gaussian is that same law. Thus the product target in the chaos theorem comes from the original law-dependent dynamics at its stationary initial population. |
+| `OptimizationDynamics.GaussianParticles.population_selfconsistent` | The prescribed Gaussian is self-consistent for the original population row defined using that same law's mean. Invariance is derived from the original data. |
+| `OptimizationDynamics.GaussianParticles.product_probability` | The given native product Gaussian law has total mass one. |
+| `OptimizationDynamics.GaussianParticles.product_projection` | Any injection of a finite coordinate set preserves the prescribed product population law. Native product independence derives the projected joint distribution. |
+| `OptimizationDynamics.GaussianParticles.projection_comp` | Projecting an actual coupled-law push equals applying the original particle transition to the projected law. |
 | `OptimizationDynamics.GaussianSampling.gaussian_affine_noise_comp` | Native kernel composition with fresh Gaussian noise is the original affine Gaussian convolution. The source and noise variances may vanish; no law certificate is supplied. |
 | `OptimizationDynamics.GaussianSampling.gaussian_pdf_eq` | The native Gaussian density is the computed normalized original Gibbs weight. |
 | `OptimizationDynamics.GaussianSampling.gibbs_eq_gaussian` | The original normalized potential-defined Gibbs measure is the given native Gaussian, with its mean and variance determined by the original parameters. |

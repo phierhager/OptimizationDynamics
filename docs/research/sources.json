@@ -15,7 +15,7 @@
         "Appendix A Theorem A.1 and segment-extrusion argument",
         "Appendix B Theorem B.1, finite-sector error and its proof outline",
         "References",
-        "Cycle 2: Appendix B.2\u2013B.4 through the rank-one logistic law and its normal-scale-mixture representation"
+        "Cycle 2: Appendix B.2–B.4 through the rank-one logistic law and its normal-scale-mixture representation"
       ],
       "edition_note": "Archive directory says December 11; PDF title page says December 9; metadata creation is December 12. The digest identifies the actual bytes, not a guessed equivalent edition.",
       "external_kernel_replay": false
@@ -577,6 +577,17 @@
       ],
       "status": "Secondary source for Ulam; public written arguments read as a research lead. No independent formalization, benchmark, primary Ulam-definition audit or released-archive verification. The cited Bach Proposition 3.2 remains unread. No theorem in this library uses the note as an assumption.",
       "used_as_theorem_assumption": false,
+      "external_kernel_replay": false
+    },
+    {
+      "key": "MATHLIB-REAL-ROOT-ENCLOSURE",
+      "title": "Mathlib real square-root identities and order interfaces",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/Real/Sqrt.lean",
+      "sha256": "f4e96c735ead60a8983bcf8eb6e38dfd05d8102c3f741094f73639858605bb6a",
+      "status": "pinned formal source retrieved; selected statements and proofs read",
+      "read_sections": [
+        "Lines 166-245: square identity, nonnegativity/order interfaces and their proofs; compare elementary rational near-square enclosures."
+      ],
       "external_kernel_replay": false
     }
   ]

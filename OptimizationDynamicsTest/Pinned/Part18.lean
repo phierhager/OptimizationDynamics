@@ -23,3 +23,14 @@ info: OptimizationDynamics.Precision.RootProductSeed.scaled_product_floor_iff : 
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.Precision.RootProductSeed.scaled_product_floor_iff
+
+/--
+info: OptimizationDynamics.Precision.RationalRoot.near_square_enclosure : ∀ (r d : ℝ),
+  0 < r →
+    0 ≤ d →
+      d ≤ 2 * r →
+        r + d / (2 * r + 1) ≤ √(r * r + d) ∧
+          √(r * r + d) ≤ r + d / (2 * r) ∧ r + d / (2 * r) - (r + d / (2 * r + 1)) = d / (2 * r * (2 * r + 1))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Precision.RationalRoot.near_square_enclosure

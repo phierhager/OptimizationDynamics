@@ -271,6 +271,13 @@ Its exact certificate is a ring rearrangement; a small correction estimate
 does not establish a new general square-root algorithm. Priority of the
 specific resource envelope remains unassessed.
 
+The [shared-scalar numerical wrapper](shared_scalar_precision.md) also uses
+the pinned Mathlib `Analysis/Real/Sqrt.lean` lines 166–245 (read): square-root
+squaring, nonnegativity and order equivalences. Its rational near-square
+enclosure is elementary difference-of-squares arithmetic. The component is
+classified as a literature formalization with no originality claim; an
+engineering precision extension is not evidence of new mathematical priority.
+
 The [complete-optimizer integration](root_evaluation.md) additionally uses
 `Nat.eq_sqrt` at pinned Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`,
 `Mathlib/Data/Nat/Sqrt.lean` lines 37–58 (read). Its exact shared-factor

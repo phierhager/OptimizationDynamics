@@ -9,6 +9,24 @@ workload. The independent provider checker uses no root kernel, while the
 surrounding recognition and comparison routines remain charged. The new
 transfer threshold is classical arithmetic, not a mathematical novelty claim.
 
+All 396 complete workers and 14,280 exact quota certificates admit. On the
+fine H=4096 control, named provider operands fall from 16,440 to 8,248 bits,
+but complete time does not consistently improve. Both earlier shared-scalar
+Gaussian routes are retained on ordinary circle inputs and win complete
+time, proof size and sampled memory. Their fine-output precision cap remains
+an explicit comparison gap. See the report for all losses and raw ranges.
+
+```sh
+python research/spectral_precision/audit_root_evaluation_resources.py
+```
+
+Reproduce the benchmark from frozen source
+`210d819111325dcb0d858b1f004377ba8e0ef447`, installing the pinned numerical
+requirements. The benchmark refuses to overwrite existing evidence. Its
+43 Python and 15 Lean support files require live hashes, matching original
+Git blobs and ancestry. The optional plotting requirements and
+`plot_root_evaluation_resources.py` reproduce the complete-worker figure.
+
 The [mathematical note](../../docs/research/arithmetic_precision.md) gives the
 contract, selective edge-error theorem, exact-distance examples and limitations.
 The existing `spectral_frontier` solver and checker are composed without edits.

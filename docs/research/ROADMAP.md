@@ -14,11 +14,21 @@ formal statements and immutable proof revisions follow the
 | M3 — Discover | Candidate precision separations, finite-randomness/adaptive lower bounds, parity limits, Gaussian norm-content/height theorems, and exact closed- and half-open root-interval thresholds | Classical ingredients and restricted domains are explicit. Projection ordering bypasses the coordinate-realized root bound; half-open endpoints bypass the Pell example; squared norms bypass the newer two-irrational-runner obstruction. External priority and the broad five-resource frontier remain open |
 | M4 — Construct | Certified precision allocators/codecs, implicit learners, compact PEP certificates, graph cuts, all-quota polygons, projection/Gram frames, twofold gap policies and true-cost onefold covers with checked radical cancellation | Onefold covers certify ties missed by runner-up gaps, but screening adds computation. Published geometric and filtered-comparison baselines, general expert paths and meaningful applications remain needed |
 | M5 — Verify | Earlier scalar, precision, cut, dominance, Gaussian and bit-budget guarantees plus signed finite-sum bounds, strict fractional endpoints, proportional-root identities and a half-open dyadic-gap characterization in Lean | Full planar polygon/graph/controller proofs, general geometric attainment, measure-level limits, spectral/PAVA and conditional histories are not fully formalized. Independent native and external kernel replays check the new component guarantees |
-| M6 — Validate | The 396-job optimizer ledger checks 16,071 quotas, including 13,203 exact selections. A separate 135-job numerical ledger checks 4,160 root outputs across 45 configurations; at H=16384 the supplied-seed method has 20.90 percent less median time than the strongest GMP seed-recovery control | Complete optimizer integration remains open: its strong one-pass matrix-reuse control often beats smaller decision words. Numerical proofs grow slightly; three numerical batches lose to expanded Python. Three shared-host repeats; no published-solver, application, energy or physical-network improvement |
+| M6 — Validate | Two 396-worker optimizer ledgers check 16,071 earlier quotas and 14,280 new exact selections. The new complete integration retains caches, matrix reuse and earlier shared-scalar controls. A separate 135-worker numerical study checks 4,160 outputs and finds a restricted supplied-seed gain | Halving root-provider operand height does not produce consistent complete-solver speedups. The older Gaussian shared-scalar controls win all three complete resource measures on ordinary circles; their fine-accuracy cap must be lifted for the remaining comparison. No published-solver, application, energy or physical-network advance |
 | M7 — Unify | Explicit scoped bounds connecting geometric resolution, capacity precision, graph size and accuracy; separate computation, bit, proof-size and native-memory ledgers | No resource-optimality theorem across all algorithms or all five resource dimensions; physical communication achievability is separate from spectral price |
 
 ## Current mathematical and computational findings
 
+- **Complete root integration:** the [cached provider study](root_evaluation.md)
+  retains all sixteen inputs and 396 workers, with 14,280 exact quota
+  certificates. A classical Lean threshold transfers known-square norm
+  factors through a checked scalar remainder; factored seeds also permit
+  residual corrections. Fine H=4096 provider operands fall from 16,440 to
+  8,248 bits, but the arithmetic full-accuracy policy is slower than its
+  coordinate control. Earlier shared-scalar Gaussian routes win complete
+  time, proof size and sampled memory on ordinary circles. This is a
+  scoped arithmetic tradeoff and a rejected general speedup claim; the
+  fine-accuracy shared-scalar comparison remains open.
 - **Residual numerical output:** the [near-square component](residual_roots.md)
   replaces an expanded radicand with checked residual products. Three Lean
   interfaces cover exactness, a conditional one-correction rule and a
@@ -31,7 +41,8 @@ formal statements and immutable proof revisions follow the
   time than the strongest seed-recovery control, GMP. Its literal output
   remains 32,778 bits and its proof is 0.15 percent larger than expanded
   GMP's. The written linear bit-work bound matches literal output in order;
-  complete optimizer integration and application validation remain open.
+  complete integration is now tested in the cached-provider study, while
+  application validation remains open.
 - **Exact products and interval limits:** the [versioned two-root filter](squared_selection.md)
   uses classical nonnegative squaring after cancellation. New Lean proofs
   characterize half-open separation at every positive integer scale and
@@ -133,7 +144,7 @@ range limits, failed finite-horizon formulas and losses in measured baselines.
 | --- | --- | --- |
 | 1 | Audit priority and primary sources | Locate matching statements in weighted-perimeter selection, graph-representable potentials, adaptive FPL, limited randomness and precision allocation. Retrieve Ulam/Scholze editions and distinguish them. Metadata and code searches do not settle novelty |
 | 2 | Strengthen discrete spectral selection | Audit and benchmark published cardinality geometry and reward/SFM alternatives. Seek a guarantee or measured improvement beyond current classical polygon/closure tools, and resolve priority of the certified composition. Preserve unsupported-cardinality and rounding counterexamples |
-| 3 | Couple decision precision, certified output and reusable arithmetic | Integrate the admitted residual-root component into a versioned complete optimizer while preserving historical proofs, unique-root caching and the full-accuracy matrix-reuse control. Charge seed acquisition and literal output, compare optimized kernels, and reject whole-solver gains unsupported by complete-worker data. The current bit-work and operand bounds are specific to supplied near-squares and literal outputs |
+| 3 | Couple decision precision, certified output and reusable arithmetic | Compare one shared scalar at matching fine accuracy by composing the existing algebraic quota certificate with a versioned numerical wrapper, preserving the historical 512-bit route. Charge scalar seed acquisition, native setup, verification and literal output. Require a complete resource improvement over both the general backend and shared-scalar controls; smaller provider operands alone do not suffice |
 | 4 | Improve optimization and learning theory | Richer scalar policies/laws, expert n-dependence, conditional histories, stochastic confidence and precision-aware algorithms. Existing certificate formats serve as fixed tools; further serialization changes alone do not close these mathematical gaps |
 | 5 | Test practical resource frontiers | Independent workloads, published sampler/numerical baselines, rate/support/confidence sweeps and application data. Include setup, precision, verification and memory; retain worse cases. Improve structured nonorthogonal precision certificates only with evidence |
 
@@ -158,6 +169,8 @@ arbitrary integer scales and complete dyadic magnitude bands.
 `Complexity/Precision/ResidualRoot` supplies recentered scalar certificates,
 the one-correction rule and explicit near-square bit bounds. These numerical
 interfaces are independent of the geometric enumeration.
+`Complexity/Precision/RootProductSeed` supplies the classical exact threshold
+for transferring a checked scalar remainder through a known-square norm.
 `Geometry/MeanWidth/CoordinateBudget` supplies generic error composition.
 These modules do not claim a complete formal proof of the planar enumeration
 program. Executable certificates and their independent validators provide
@@ -170,6 +183,10 @@ General Gaussian ideal, height and signed-Gram facts live in independently impor
 frame planner and its independent checker share no Gaussian producer code.
 
 ## Evidence index
+
+The [complete root-provider study](root_evaluation.md) records its permanent
+threshold theorem, native/external replay, all 396 workers and the failure
+of root-provider precision savings to establish a general optimizer speedup.
 
 The [residual-root study](residual_roots.md) records three permanent scalar
 guarantees, native and external kernel replay, the written matching

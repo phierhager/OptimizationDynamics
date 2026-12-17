@@ -46,3 +46,5 @@ jobs:
         run: python research/spectral_precision/audit_squared_resources.py
       - name: Verify residual roots, literal outputs and every numerical worker receipt
         run: python research/spectral_precision/audit_residual_resources.py
+      - name: Verify cached root providers, earlier shared-scalar controls and complete workers
+        run: python research/spectral_precision/audit_root_evaluation_resources.py

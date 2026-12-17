@@ -142,6 +142,9 @@ See [the selective error theorem and constructions](arithmetic_precision.md).
 | D-35 | Written matching bit-work bound in a restricted output model | On n supplied near-squares in D-34's band, bounded-quotient long division, bounded-factor residual products and literal hexadecimal construction/admission use O(nH) bit work and stored bits. Writing the n required literal numerators takes Omega(nH) work and output bits | [Cost model and argument](residual_roots.md). Conditional on the near-square input contract and ordinary explicit output. No Lean operational-semantics proof, general root lower bound, streaming-memory optimum or physical-network measurement |
 | D-36 | Measured numerical component tradeoff; 135 complete workers admitted | On 128 near-squares at H=16384, supplied-seed residual construction and admission have median 0.160934 seconds versus 0.203452 for the strongest seed-recovery control, GMP: 20.90 percent less. Named operands are 32,789 versus expanded controls' 65,555 bits; literal output remains 32,778 bits | [All nine batches, five controls and raw ranges](residual_roots.md). Sampled VmHWM is 17,301,504 versus seeded GMP's 18,743,296 bytes, 7.69 percent less. Proof is 0.15 percent larger than expanded GMP's. Three shared-host repeats; regressions and common trivial branches retained. This is a supplied-near-square numerical interface, with no complete optimizer or application speedup measured |
 
+| D-37 | Classical shared-square-factor threshold, Lean proof and checked cached composition | For natural k,s,d,t, floor(sqrt(k²(s²+d)t²))=kst iff kdt<=2s, including zero cases. If only kd<=2s holds, the seed (ks,k²d) can feed the conditional residual rule. The versioned provider preserves classification/decision/output caches and matrix reuse | [Theorem and executable scope](root_evaluation.md). Permanent ID ODR-1ab95cc385ab541e8f051fead59733ec; literature formalization, originality not claimed. The complete cached composition's priority is unassessed. Canonical seed discovery and every expanded fallback are charged; full Python correctness is outside Lean |
+| D-38 | Measured precision/representation tradeoff and a failed general speedup; all 396 complete workers admitted | All 14,280 quota selections certify exactly. On the fine 32-vertex H=4096 circle, named producer/checker root-provider operands fall from 16,440 to 8,248 bits, with literal output still 8,217 bits. Arithmetic full-accuracy proof uses 678,183 versus expanded GMP's 766,607 bytes | [All sixteen inputs, ten policies where applicable and raw ranges](root_evaluation.md). Arithmetic takes 1.129836 versus 1.001832 seconds for coordinate residuals and has a larger proof than the legacy control. On the ordinary circle the earlier Gaussian shared-scalar control wins complete time, proof size and sampled memory. Its 512-bit fine-output cap is an engineering limit; no framework-wide frontier or application advance is established |
+
 ## Conjectures and resolutions
 
 | ID | Status | Statement | Falsifiable requirement |
@@ -150,6 +153,17 @@ See [the selective error theorem and constructions](arithmetic_precision.md).
 
 
 ## Rejected or unsupported approaches
+
+- **F-65:** removing large physical root calls does not establish a
+  complete-optimizer speedup. On the fine H=4096 circle, arithmetic
+  full-accuracy evaluation halves the named provider operand height but
+  takes 1.129836 versus coordinate residuals' 1.001832 seconds. The older
+  shared-scalar Gaussian route wins time, proof size and sampled memory
+  on both ordinary circle controls. A fine-accuracy shared-scalar comparison
+  requires lifting its engineering cap; excluding that control cannot
+  establish an unrestricted optimization frontier. The largest near-tie
+  coordinate and arithmetic providers also have identical root branches,
+  so their differing wall medians are not evidence for the factor rule.
 
 - **F-64:** lower residual operand heights do not improve every resource
   or establish an unstructured-root speedup. The largest proof is 2,373

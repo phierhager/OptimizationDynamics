@@ -3,6 +3,13 @@
 
 [results]
 
+# Constructed discounted mean-field quartic mirror descent
+"OptimizationDynamics.FiniteMeanFieldGame.mirrorDescent_step_minimizes" = "Constructed quartic mirror steps minimize the original frozen mean-field occupancy cost"
+"OptimizationDynamics.FiniteMeanFieldGame.mirrorDescentPolicy_occupancy" = "Actual reconstructed policies realize the original mean-field mirror occupancies"
+"OptimizationDynamics.FiniteMeanFieldGame.mirrorDescent_objective_gap_le" = "Last-iterate potential error for constructed discounted mean-field quartic mirror descent"
+"OptimizationDynamics.FiniteMeanFieldGame.mirrorDescent_exists_equilibrium_history_rate" = "Constructed mean-field equilibrium and last-iterate full-history mirror deviation rate"
+"OptimizationDynamics.FiniteMeanFieldGame.mirrorDescent_exists_equilibrium_objective_limit" = "Actual mean-field quartic mirror values converge to a constructed equilibrium value"
+
 # Original Gaussian empirical-mean feedback particles
 "OptimizationDynamics.GaussianParticles.particle_law" = "Actual common-shift mixture laws of empirical-mean interacting Gaussian particles"
 "OptimizationDynamics.GaussianParticles.particle_coordinate_gaussian" = "Computed native Gaussian coordinate laws of the original interacting particles"

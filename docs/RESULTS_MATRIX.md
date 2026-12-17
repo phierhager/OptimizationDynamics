@@ -7,7 +7,7 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 278 classified results.
+Summary: 281 classified results.
 
 ## Overview
 
@@ -27,7 +27,7 @@ Summary: 278 classified results.
 | Convex-concave |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Ergodic, Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | Bilinear |  |  | Non convergence |  |  |  | Last iterate, Non convergence | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate, Subsequential |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | Regularized |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Potential |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Best iterate, Last iterate, Subsequential | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Potential |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Best iterate, Last iterate, Subsequential | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | Harmonic |  |  |  |  | Non convergence |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | Finite normal form |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | Mobius pricing |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Last iterate, Lower bound |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -256,6 +256,9 @@ Summary: 278 classified results.
 
 ### `potential`
 
+- **mirrorDescent**, lastIterate, O(1/sqrt(n)) original full-history representative-agent deviation bound: `OptimizationDynamics.FiniteMeanFieldGame.mirrorDescent_exists_equilibrium_history_rate` (folklore)
+- **mirrorDescent**, lastIterate, Actual quartic mirror potential values converge to a constructed equilibrium value: `OptimizationDynamics.FiniteMeanFieldGame.mirrorDescent_exists_equilibrium_objective_limit` (folklore)
+- **mirrorDescent**, lastIterate, O(1/n) original mean-field potential error for constructed quartic mirror iterates: `OptimizationDynamics.FiniteMeanFieldGame.mirrorDescent_objective_gap_le` (folklore)
 - **fictitiousPlay**, lastIterate, Actual potential values converge to a constructed mean-field equilibrium value: `OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_exists_equilibrium_objective_limit` (folklore)
 - **fictitiousPlay**, bestIterate, Full-history representative-agent deviation gap at most 9 L diam(C)^2/(2(K+1)): `OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_exists_history_return_le_add` (folklore)
 - **fictitiousPlay**, lastIterate, Potential error at most 2 L diam(C)^2/(n+2) for actual discounted occupancies: `OptimizationDynamics.FiniteMeanFieldGame.fictitiousPlay_objective_le` (folklore)

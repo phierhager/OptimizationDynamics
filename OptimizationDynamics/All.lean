@@ -83,6 +83,7 @@ public import OptimizationDynamics.Convergence.MarkovChain.TrajectoryMixing
 public import OptimizationDynamics.Convergence.MarkovChain.VarianceCentralLimit
 public import OptimizationDynamics.Convergence.MarkovChain.Wasserstein
 public import OptimizationDynamics.Convergence.MeanField.FiniteFictitiousPlay
+public import OptimizationDynamics.Convergence.MeanField.FiniteMirror
 public import OptimizationDynamics.Convergence.MeanField.GaussianParticles
 public import OptimizationDynamics.Convergence.Minty.Discrete
 public import OptimizationDynamics.Convergence.MirrorDescent.Expected
@@ -190,6 +191,7 @@ public import OptimizationDynamics.Dynamics.Lyapunov.Detectability
 public import OptimizationDynamics.Dynamics.Lyapunov.Discrete
 public import OptimizationDynamics.Dynamics.Lyapunov.Invariant
 public import OptimizationDynamics.Dynamics.MeanField.FiniteFictitiousPlay
+public import OptimizationDynamics.Dynamics.MeanField.FiniteMirror
 public import OptimizationDynamics.Dynamics.MeanField.GaussianParticles
 public import OptimizationDynamics.Dynamics.MinimizingMovement.Basic
 public import OptimizationDynamics.Dynamics.MinimizingMovement.EVI

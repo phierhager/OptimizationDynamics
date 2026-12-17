@@ -339,3 +339,36 @@ info: OptimizationDynamics.GaussianParticles.population_iterates : ∀ (m : ℝ)
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.GaussianParticles.population_iterates
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.occupancyMirrorPotential : {S : Type u_1} →
+  {A : S → Type u_2} → [Fintype S] → [(s : S) → Fintype (A s)] → ((s : S) → A s → ℝ) → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.occupancyMirrorPotential
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.occupancyMirrorGradient : {S : Type u_1} →
+  {A : S → Type u_2} → [Fintype S] → [(s : S) → Fintype (A s)] → ((s : S) → A s → ℝ) → StrongDual ℝ ((s : S) → A s → ℝ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.occupancyMirrorGradient
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.occupancyMirrorGradient_apply : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] (x h : (s : S) → A s → ℝ),
+  (OptimizationDynamics.FiniteMeanFieldGame.occupancyMirrorGradient x) h = ∑ s, ∑ a, (x s a + x s a ^ 3) * h s a
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.occupancyMirrorGradient_apply
+
+/--
+info: @OptimizationDynamics.FiniteMeanFieldGame.occupancyMirror_divergence_eq : ∀ {S : Type u_1} {A : S → Type u_2}
+  [inst : Fintype S] [inst_1 : (s : S) → Fintype (A s)] (x y : (s : S) → A s → ℝ),
+  OptimizationDynamics.FiniteMeanFieldGame.occupancyMirrorPotential x -
+        OptimizationDynamics.FiniteMeanFieldGame.occupancyMirrorPotential y -
+      (OptimizationDynamics.FiniteMeanFieldGame.occupancyMirrorGradient y) (x - y) =
+    ∑ s, ∑ a, ((x s a - y s a) ^ 2 / 2 + (x s a - y s a) ^ 2 * ((x s a + y s a) ^ 2 + 2 * y s a ^ 2) / 4)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.FiniteMeanFieldGame.occupancyMirror_divergence_eq

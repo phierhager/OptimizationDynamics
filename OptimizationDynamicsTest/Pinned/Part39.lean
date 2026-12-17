@@ -272,3 +272,295 @@ info: @OptimizationDynamics.FiniteMeanFieldGame.mirrorDescent_exists_equilibrium
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.FiniteMeanFieldGame.mirrorDescent_exists_equilibrium_objective_limit
+
+/--
+info: @OptimizationDynamics.OptimalControl.Sobolev.stateObservation : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℝ E] →
+      [inst_2 : FiniteDimensional ℝ E] →
+        [inst_3 : MeasurableSpace E] →
+          [inst_4 : BorelSpace E] → SchwartzMap E ℂ → ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume) →L[ℝ] ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Sobolev.stateObservation
+
+/--
+info: @OptimizationDynamics.OptimalControl.Sobolev.stateObservation_apply : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]
+  (φ : SchwartzMap E ℂ) (g : ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)),
+  (OptimizationDynamics.OptimalControl.Sobolev.stateObservation φ) g =
+    ((OptimizationDynamics.PDE.Elliptic.Bessel.solution g) φ).re
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Sobolev.stateObservation_apply
+
+/--
+info: @OptimizationDynamics.OptimalControl.Sobolev.observation_of_equation : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]
+  (φ : SchwartzMap E ℂ) (g : ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) {y : TemperedDistribution E ℂ},
+  OptimizationDynamics.PDE.Elliptic.Bessel.ellipticOperator y = MeasureTheory.Lp.toTemperedDistribution g →
+    (y φ).re = (OptimizationDynamics.OptimalControl.Sobolev.stateObservation φ) g
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Sobolev.observation_of_equation
+
+/--
+info: @OptimizationDynamics.OptimalControl.Sobolev.observation_elliptic_test : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]
+  (ψ : SchwartzMap E ℂ) (g : ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)),
+  (OptimizationDynamics.OptimalControl.Sobolev.stateObservation (ψ - ((2 * Real.pi) ^ 2)⁻¹ • Laplacian.laplacian ψ)) g =
+    ((MeasureTheory.Lp.toTemperedDistribution g) ψ).re
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Sobolev.observation_elliptic_test
+
+/--
+info: @OptimizationDynamics.OptimalControl.Sobolev.stateAdmissible : {E : Type u_1} →
+  {U : Type u_2} →
+    {I : Type u_3} →
+      [inst : NormedAddCommGroup E] →
+        [inst_1 : InnerProductSpace ℝ E] →
+          [inst_2 : FiniteDimensional ℝ E] →
+            [inst_3 : MeasurableSpace E] →
+              [inst_4 : BorelSpace E] →
+                [inst_5 : NormedAddCommGroup U] →
+                  [inst_6 : InnerProductSpace ℝ U] →
+                    (U →L[ℝ] ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) →
+                      ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume) → (I → SchwartzMap E ℂ) → (I → ℝ) → Set U
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Sobolev.stateAdmissible
+
+/--
+info: @OptimizationDynamics.OptimalControl.Sobolev.mem_stateAdmissible_iff : ∀ {E : Type u_1} {U : Type u_2} {I : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E]
+  [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E] [inst_5 : NormedAddCommGroup U] [inst_6 : InnerProductSpace ℝ U]
+  (B : U →L[ℝ] ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) (f : ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume))
+  (φ : I → SchwartzMap E ℂ) (b : I → ℝ) (u : U),
+  u ∈ OptimizationDynamics.OptimalControl.Sobolev.stateAdmissible B f φ b ↔
+    ∀ (i : I),
+      (OptimizationDynamics.OptimalControl.Sobolev.stateObservation (φ i)) f +
+          (OptimizationDynamics.OptimalControl.Sobolev.stateObservation (φ i) ∘SL B) u ≤
+        b i
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Sobolev.mem_stateAdmissible_iff
+
+/--
+info: @OptimizationDynamics.OptimalControl.Sobolev.convex_stateAdmissible : ∀ {E : Type u_1} {U : Type u_2} {I : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E]
+  [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E] [inst_5 : NormedAddCommGroup U] [inst_6 : InnerProductSpace ℝ U]
+  (B : U →L[ℝ] ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) (f : ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume))
+  (φ : I → SchwartzMap E ℂ) (b : I → ℝ), Convex ℝ (OptimizationDynamics.OptimalControl.Sobolev.stateAdmissible B f φ b)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Sobolev.convex_stateAdmissible
+
+/--
+info: @OptimizationDynamics.OptimalControl.Sobolev.isClosed_stateAdmissible : ∀ {E : Type u_1} {U : Type u_2} {I : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E]
+  [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E] [inst_5 : NormedAddCommGroup U] [inst_6 : InnerProductSpace ℝ U]
+  (B : U →L[ℝ] ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) (f : ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume))
+  (φ : I → SchwartzMap E ℂ) (b : I → ℝ), IsClosed (OptimizationDynamics.OptimalControl.Sobolev.stateAdmissible B f φ b)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Sobolev.isClosed_stateAdmissible
+
+/--
+info: @OptimizationDynamics.OptimalControl.Sobolev.IsStateConstrainedOptimal : {E : Type u_1} →
+  {U : Type u_2} →
+    {I : Type u_3} →
+      [inst : NormedAddCommGroup E] →
+        [inst_1 : InnerProductSpace ℝ E] →
+          [inst_2 : FiniteDimensional ℝ E] →
+            [inst_3 : MeasurableSpace E] →
+              [inst_4 : BorelSpace E] →
+                [inst_5 : NormedAddCommGroup U] →
+                  [inst_6 : InnerProductSpace ℝ U] →
+                    (U →L[ℝ] ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) →
+                      ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume) →
+                        ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume) →
+                          ℝ → Set U → (I → SchwartzMap E ℂ) → (I → ℝ) → U → Prop
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Sobolev.IsStateConstrainedOptimal
+
+/--
+info: @OptimizationDynamics.OptimalControl.Sobolev.isStateConstrainedOptimal_iff : ∀ {E : Type u_1} {U : Type u_2}
+  {I : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E]
+  [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E] [inst_5 : NormedAddCommGroup U] [inst_6 : InnerProductSpace ℝ U]
+  (B : U →L[ℝ] ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) (f z : ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume))
+  (α : ℝ) (K : Set U) (φ : I → SchwartzMap E ℂ) (b : I → ℝ) (u : U),
+  OptimizationDynamics.OptimalControl.Sobolev.IsStateConstrainedOptimal B f z α K φ b u ↔
+    OptimizationDynamics.OptimalControl.Sobolev.IsOptimalControl B f z α
+      (K ∩ OptimizationDynamics.OptimalControl.Sobolev.stateAdmissible B f φ b) u
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Sobolev.isStateConstrainedOptimal_iff
+
+/--
+info: @OptimizationDynamics.OptimalControl.Sobolev.existsUnique_stateConstrainedOptimal : ∀ {E : Type u_1} {U : Type u_2}
+  {I : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E]
+  [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E] [inst_5 : NormedAddCommGroup U] [inst_6 : InnerProductSpace ℝ U]
+  [CompleteSpace U] (B : U →L[ℝ] ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume))
+  (f z : ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) (α : ℝ) {K : Set U},
+  Convex ℝ K →
+    IsClosed K →
+      ∀ (φ : I → SchwartzMap E ℂ) (b : I → ℝ),
+        (∃ u ∈ K, ∀ (i : I), ((OptimizationDynamics.OptimalControl.Sobolev.state B f u) (φ i)).re ≤ b i) →
+          0 < α → ∃! u, OptimizationDynamics.OptimalControl.Sobolev.IsStateConstrainedOptimal B f z α K φ b u
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Sobolev.existsUnique_stateConstrainedOptimal
+
+/--
+info: @OptimizationDynamics.OptimalControl.Sobolev.hasFDerivAt_stateObservation : ∀ {E : Type u_1} {U : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E]
+  [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E] [inst_5 : NormedAddCommGroup U] [inst_6 : InnerProductSpace ℝ U]
+  (B : U →L[ℝ] ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) (f : ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume))
+  (φ : SchwartzMap E ℂ) (u : U),
+  HasFDerivAt (fun v ↦ ((OptimizationDynamics.OptimalControl.Sobolev.state B f v) φ).re)
+    (OptimizationDynamics.OptimalControl.Sobolev.stateObservation φ ∘SL B) u
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Sobolev.hasFDerivAt_stateObservation
+
+/--
+info: @OptimizationDynamics.OptimalControl.Sobolev.IsStateKKT : {E : Type u_1} →
+  {U : Type u_2} →
+    {I : Type u_3} →
+      [inst : NormedAddCommGroup E] →
+        [inst_1 : InnerProductSpace ℝ E] →
+          [inst_2 : FiniteDimensional ℝ E] →
+            [inst_3 : MeasurableSpace E] →
+              [inst_4 : BorelSpace E] →
+                [inst_5 : NormedAddCommGroup U] →
+                  [inst_6 : InnerProductSpace ℝ U] →
+                    [CompleteSpace U] →
+                      (U →L[ℝ] ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) →
+                        ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume) →
+                          ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume) →
+                            ℝ → Set U → (I → SchwartzMap E ℂ) → (I → ℝ) → [Fintype I] → U → (I → ℝ) → Prop
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Sobolev.IsStateKKT
+
+/--
+info: @OptimizationDynamics.OptimalControl.Sobolev.exists_stateKKT_of_optimal : ∀ {E : Type u_1} {U : Type u_2} {I : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E]
+  [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E] [inst_5 : NormedAddCommGroup U] [inst_6 : InnerProductSpace ℝ U]
+  [inst_7 : CompleteSpace U] [inst_8 : Fintype I] (B : U →L[ℝ] ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume))
+  (f z : ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) (α : ℝ) {K : Set U},
+  Convex ℝ K →
+    0 ≤ α →
+      ∀ (φ : I → SchwartzMap E ℂ) (b : I → ℝ) {u : U},
+        OptimizationDynamics.OptimalControl.Sobolev.IsStateConstrainedOptimal B f z α K φ b u →
+          (∃ v ∈ K, ∀ (i : I), ((OptimizationDynamics.OptimalControl.Sobolev.state B f v) (φ i)).re < b i) →
+            ∃ q, OptimizationDynamics.OptimalControl.Sobolev.IsStateKKT B f z α K φ b u q
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Sobolev.exists_stateKKT_of_optimal
+
+/--
+info: @OptimizationDynamics.OptimalControl.Sobolev.IsStateKKT.optimal : ∀ {E : Type u_1} {U : Type u_2} {I : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E]
+  [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E] [inst_5 : NormedAddCommGroup U] [inst_6 : InnerProductSpace ℝ U]
+  [inst_7 : CompleteSpace U] [inst_8 : Fintype I] {B : U →L[ℝ] ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)}
+  {f z : ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)} {α : ℝ} {K : Set U},
+  Convex ℝ K →
+    0 ≤ α →
+      ∀ {φ : I → SchwartzMap E ℂ} {b : I → ℝ} {u : U} {q : I → ℝ},
+        OptimizationDynamics.OptimalControl.Sobolev.IsStateKKT B f z α K φ b u q →
+          OptimizationDynamics.OptimalControl.Sobolev.IsStateConstrainedOptimal B f z α K φ b u
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Sobolev.IsStateKKT.optimal
+
+/--
+info: @OptimizationDynamics.OptimalControl.Sobolev.isStateConstrainedOptimal_iff_exists_multiplier : ∀ {E : Type u_1}
+  {U : Type u_2} {I : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E] [inst_5 : NormedAddCommGroup U]
+  [inst_6 : InnerProductSpace ℝ U] [inst_7 : CompleteSpace U] [inst_8 : Fintype I]
+  (B : U →L[ℝ] ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) (f z : ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume))
+  (α : ℝ) {K : Set U},
+  Convex ℝ K →
+    0 ≤ α →
+      ∀ (φ : I → SchwartzMap E ℂ) (b : I → ℝ),
+        (∃ v ∈ K, ∀ (i : I), ((OptimizationDynamics.OptimalControl.Sobolev.state B f v) (φ i)).re < b i) →
+          ∀ (u : U),
+            OptimizationDynamics.OptimalControl.Sobolev.IsStateConstrainedOptimal B f z α K φ b u ↔
+              ∃ q, OptimizationDynamics.OptimalControl.Sobolev.IsStateKKT B f z α K φ b u q
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Sobolev.isStateConstrainedOptimal_iff_exists_multiplier
+
+/--
+info: @OptimizationDynamics.OptimalControl.Sobolev.exists_stateConstrainedOptimal_multiplier : ∀ {E : Type u_1} {U : Type u_2}
+  {I : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E]
+  [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E] [inst_5 : NormedAddCommGroup U] [inst_6 : InnerProductSpace ℝ U]
+  [inst_7 : CompleteSpace U] [inst_8 : Fintype I] (B : U →L[ℝ] ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume))
+  (f z : ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) (α : ℝ) {K : Set U},
+  Convex ℝ K →
+    IsClosed K →
+      0 < α →
+        ∀ (φ : I → SchwartzMap E ℂ) (b : I → ℝ),
+          (∃ v ∈ K, ∀ (i : I), ((OptimizationDynamics.OptimalControl.Sobolev.state B f v) (φ i)).re < b i) →
+            ∃ u q,
+              OptimizationDynamics.OptimalControl.Sobolev.IsStateConstrainedOptimal B f z α K φ b u ∧
+                OptimizationDynamics.OptimalControl.Sobolev.IsStateKKT B f z α K φ b u q ∧
+                  ∀ (v : U),
+                    OptimizationDynamics.OptimalControl.Sobolev.IsStateConstrainedOptimal B f z α K φ b v → v = u
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Sobolev.exists_stateConstrainedOptimal_multiplier
+
+/--
+info: @OptimizationDynamics.OptimalControl.Sobolev.IsStateKKT.stationarity_univ : ∀ {E : Type u_1} {U : Type u_2}
+  {I : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E]
+  [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E] [inst_5 : NormedAddCommGroup U] [inst_6 : InnerProductSpace ℝ U]
+  [inst_7 : CompleteSpace U] [inst_8 : Fintype I] {B : U →L[ℝ] ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)}
+  {f z : ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)} {α : ℝ} {φ : I → SchwartzMap E ℂ} {b : I → ℝ} {u : U}
+  {q : I → ℝ},
+  OptimizationDynamics.OptimalControl.Sobolev.IsStateKKT B f z α Set.univ φ b u q →
+    (innerSL ℝ) (OptimizationDynamics.OptimalControl.trackingGradient B (z - f) α u) +
+        ∑ i, q i • OptimizationDynamics.OptimalControl.Sobolev.stateObservation (φ i) ∘SL B =
+      0
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Sobolev.IsStateKKT.stationarity_univ
+
+/--
+info: @OptimizationDynamics.OptimalControl.Sobolev.IsStateKKT.multiplier_eq_zero_of_strict : ∀ {E : Type u_1} {U : Type u_2}
+  {I : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E]
+  [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E] [inst_5 : NormedAddCommGroup U] [inst_6 : InnerProductSpace ℝ U]
+  [inst_7 : CompleteSpace U] [inst_8 : Fintype I] {B : U →L[ℝ] ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)}
+  {f z : ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)} {α : ℝ} {K : Set U} {φ : I → SchwartzMap E ℂ} {b : I → ℝ} {u : U}
+  {q : I → ℝ},
+  OptimizationDynamics.OptimalControl.Sobolev.IsStateKKT B f z α K φ b u q →
+    ∀ (i : I), ((OptimizationDynamics.OptimalControl.Sobolev.state B f u) (φ i)).re < b i → q i = 0
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Sobolev.IsStateKKT.multiplier_eq_zero_of_strict
+
+/--
+info: @OptimizationDynamics.OptimalControl.Sobolev.IsStateKKT.quadratic_growth : ∀ {E : Type u_1} {U : Type u_2}
+  {I : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E]
+  [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E] [inst_5 : NormedAddCommGroup U] [inst_6 : InnerProductSpace ℝ U]
+  [inst_7 : CompleteSpace U] [inst_8 : Fintype I] {B : U →L[ℝ] ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)}
+  {f z : ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)} {α : ℝ} {K : Set U},
+  Convex ℝ K →
+    0 ≤ α →
+      ∀ {φ : I → SchwartzMap E ℂ} {b : I → ℝ} {u : U} {q : I → ℝ},
+        OptimizationDynamics.OptimalControl.Sobolev.IsStateKKT B f z α K φ b u q →
+          ∀ {v : U},
+            v ∈ K →
+              ∀ (y : TemperedDistribution E ℂ) (hy : TemperedDistribution.MemSobolev 2 2 y),
+                OptimizationDynamics.PDE.Elliptic.Bessel.ellipticOperator y =
+                    MeasureTheory.Lp.toTemperedDistribution (f + B v) →
+                  (∀ (i : I), (y (φ i)).re ≤ b i) →
+                    α / 2 * ‖v - u‖ ^ 2 ≤
+                      OptimizationDynamics.OptimalControl.Sobolev.objective z α v y hy -
+                        OptimizationDynamics.OptimalControl.Sobolev.reducedObjective B f z α u
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.OptimalControl.Sobolev.IsStateKKT.quadratic_growth

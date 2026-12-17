@@ -79,6 +79,11 @@ minimum theorems; it does not rebuild P0/P1 convex optimization. Public original
 data and construction contracts are pinned. The axiom audit and complete
 repository gates run before committing the milestone.
 
+[Physical state-moment constraints](SOBOLEV_STATE_CONSTRAINTS.md) extend this
+actual PDE problem with constructed original feasible-pair optima and finite
+complementary multipliers under strict physical feasibility. The earlier
+closed-control-set theorem retains its original scope.
+
 ## Coverage and remaining dependencies
 
 Entry 24.01 advances Open→Partial for this concrete native Sobolev formulation.
@@ -88,7 +93,7 @@ this original whole-space elliptic problem and its H² tracking cost.
 Bounded-domain H¹ formulations, traces, boundary conditions and boundary
 actuators still need their own spaces and domain hypotheses. Physical L²
 tracking, PDE adjoint identification, nonlinear or variable-coefficient
-equations, evolution equations, state constraints, concrete finite-element
+equations, evolution equations, pointwise state constraints, concrete finite-element
 rates, and shape/topology optimization remain in the
 [P2 dependency plan](P2_FORMALIZATION.md). The earlier abstract coercive weak
 state/adjoint and Galerkin theorems retain their separate stated scope.

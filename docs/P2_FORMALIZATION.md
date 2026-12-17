@@ -5,7 +5,7 @@ This work covers the 64 objectives in sections 20, 23, and 24 of
 its entire transport and measure-optimization scope is included here. An assessed
 missing theorem is **Open**. **Partial** records an actual restricted theorem or
 an explicitly conditional interface; neither means that the full objective is done.
-The audited P2 snapshot has 3 Checked, 45 Partial and 16 Open entries. The Checked
+The audited P2 snapshot has 3 Checked, 50 Partial and 11 Open entries. The Checked
 gluing, optimal-plan and native measure-VI entries have their finite standard-Borel,
 probability/Polish cost and compact metric continuous-field scopes recorded in their evidence.
 
@@ -984,6 +984,31 @@ sources, arbitrary target laws, higher-dimensional Gaussian matrix transport and
 general multidimensional Brenier existence remain. No mathematical originality
 claim is made.
 
+## Constructed physical Sobolev state constraints
+
+[The physical state-moment guide](SOBOLEV_STATE_CONSTRAINTS.md) records actual
+constraints on the tempered H² state solving `I-(2π)⁻²Δ`, with its original
+complex L² load and distributed actuator. Native inverse-Bessel observations
+are computed from the original Schwartz tests, and uniqueness proves their
+value for every original feasible state. An arbitrary family defines a derived
+closed convex feasible control set. Positive control regularization constructs
+a unique original feasible-pair optimum whenever a physical feasible control
+exists. For finite families, an original strictly feasible control constructs
+nonnegative complementary state multipliers and the actual Lagrangian VI.
+The converse, unrestricted-control derivative identity and physical feasible-
+pair quadratic growth are proved with the existing Sobolev, quadratic-control
+and Slater foundations.
+
+The native real-line regression constructs a smooth bump test and computes its
+state moment for the actual interval load. Active and inactive thresholds,
+a nonzero reduced gradient and multiplier, infeasible original data, empty
+families and redundant constraints check existence and uniqueness scope.
+Entry 24.10 advances Open→Partial. Together with the actual Gaussian Gibbs,
+interacting-particle and discounted mirror-learning results in the primary
+coverage ledger, the current P2 counts are 3 Checked, 50 Partial and 11 Open.
+Pointwise state bounds, boundary traces, physical L² tracking, PDE adjoint
+multipliers and infinite constraint-space multipliers remain.
+
 ## Incorporated upstream foundation
 
 This branch incorporates upstream `5a39225424281a8e1bbfc128fa26a03b661b1469`,
@@ -1418,7 +1443,7 @@ Lindeberg or triangular-array results are separate scope.
 | Mean-field approximation and learning | 20.15–20.19, 23.21 | Milestone 16 constructs weighted discounted fictitious play, actual potential rates and full-history representative-agent gaps under explicit convex smooth-potential hypotheses. Extend to equal-weight, nonpotential and stochastic learning. Milestone 33 constructs actual static empirical/product laws, continuous-observable mean squared errors and native probability convergence, and original pairwise finite-player mixed approximate Nash bounds with the exact self-interaction correction. Extend to dynamic/controlled and nonlinear population games, interacting particles and propagation estimates; static independent actions do not establish propagation of chaos. |
 | Measure differentiation and MFG PDEs | 20.02, 20.04, 20.11, 20.20–20.23 | Milestone 23 constructs actual discrete globally Lipschitz law-dependent dynamics and self-consistent infinite paths, with nonlinear stationary existence and convergence under strict combined sensitivity. Milestone 27 constructs actual real P2 law lifts, coherent mean/second-moment/variance Lions derivatives, native sum/chain rules and actual push-forward directional derivatives with W2 displacement bounds. Extend the scalar calculus to vector/Hilbert states, higher and intrinsic derivatives, then continuous-time SDE/PDE dynamics, weak forward equations, HJB verification and master/common-noise systems. Reuse validated P0/P1 ODE, stochastic-calculus and control progress. |
 | Elliptic realizations and discretized controls | 24.01–24.03, 24.06–24.09, 24.11–24.13, 24.16–24.18 | Milestones 24 and 28 construct native H² states, optimal controls and finite-player Nash equilibria for the concrete whole-space operator `I-(2π)⁻²Δ`, with H² tracking. Extend to bounded-domain H¹ spaces, traces, boundary controls, physical L² tracking and concrete PDE adjoints. Milestone 17 proves optimization with trial-space-independent rate and prefactor for the original abstract coercive weak data; discharge concrete finite-element approximation, coordinate-norm and inexact-solve hypotheses. |
-| Evolution, constrained and geometric PDE control | 24.04–24.05, 24.10, 24.14–24.15 | Prove parabolic/hyperbolic state well-posedness and adjoints, multiplier existence for state constraints, and differentiability/existence for shape and topology designs. |
+| Evolution, constrained and geometric PDE control | 24.04–24.05, 24.10, 24.14–24.15 | Original whole-space H² state moments now have constructed optimal controls and finite complementary multipliers under physical Slater feasibility. Extend to pointwise and bounded-domain state constraints and infinite constraint-space multipliers. Prove parabolic/hyperbolic state well-posedness and adjoints, and differentiability/existence for shape and topology designs. |
 | Diffusions, free energies, bridges and sampling | 23.12, 23.17–23.22 | Milestone 30 constructs native finite full-path Schrödinger minimizers and actual two-step Doob Markov bridges from positive data. Extend to general and zero-support reference/endpoint laws, continuous-time diffusions and bridge algorithms. Construct stochastic/PDE dynamics and reference measures; prove entropy lower semicontinuity, invariant-law identities, weak diffusion identification, bias and nonasymptotic sampling bounds. |
 
 Every remaining entry has its exact current evidence or gap in

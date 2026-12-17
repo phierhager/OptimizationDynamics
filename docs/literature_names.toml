@@ -3,6 +3,14 @@
 
 [results]
 
+# Original physical Sobolev state constraints and complementary multipliers
+"OptimizationDynamics.OptimalControl.Sobolev.existsUnique_stateConstrainedOptimal" = "Constructed unique original Sobolev optimum with physical state moments"
+"OptimizationDynamics.OptimalControl.Sobolev.exists_stateKKT_of_optimal" = "Constructed complementary multipliers for original physical Sobolev state constraints"
+"OptimizationDynamics.OptimalControl.Sobolev.isStateConstrainedOptimal_iff_exists_multiplier" = "Physical Sobolev state optimality characterized by computed complementary multipliers"
+"OptimizationDynamics.OptimalControl.Sobolev.exists_stateConstrainedOptimal_multiplier" = "Constructed unique physical Sobolev optimum and complementary state multipliers"
+"OptimizationDynamics.OptimalControl.Sobolev.IsStateKKT.stationarity_univ" = "Zero computed Lagrangian derivative for original physical state constraints"
+"OptimizationDynamics.OptimalControl.Sobolev.IsStateKKT.quadratic_growth" = "Physical feasible-pair quadratic growth from original state multipliers"
+
 # Constructed discounted mean-field quartic mirror descent
 "OptimizationDynamics.FiniteMeanFieldGame.mirrorDescent_step_minimizes" = "Constructed quartic mirror steps minimize the original frozen mean-field occupancy cost"
 "OptimizationDynamics.FiniteMeanFieldGame.mirrorDescentPolicy_occupancy" = "Actual reconstructed policies realize the original mean-field mirror occupancies"

@@ -534,6 +534,7 @@ public import OptimizationDynamics.OptimalControl.FiniteHorizon
 public import OptimizationDynamics.OptimalControl.LinearQuadratic
 public import OptimizationDynamics.OptimalControl.Sobolev
 public import OptimizationDynamics.OptimalControl.SobolevGame
+public import OptimizationDynamics.OptimalControl.SobolevStateConstraints
 public import OptimizationDynamics.Oracle.ApproxMin
 public import OptimizationDynamics.Oracle.LinearSpan
 public import OptimizationDynamics.PDE.Elliptic.Bessel

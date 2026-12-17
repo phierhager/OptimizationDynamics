@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 686 literature results, 2 tagged-original candidates, 656 folklore facts.
+Summary: 686 literature results, 2 tagged-original candidates, 672 folklore facts.
 
 ## Results from the literature
 
@@ -1043,9 +1043,25 @@ Novelty and theorem authorship require separate review in the [result registry](
 | `OptimizationDynamics.OptimalControl.EllipticGame.loss_deviate` | The unilateral loss is exactly the existing elliptic reduced functional, with the fixed other-player load, rather than an assumed derivative model. |
 | `OptimizationDynamics.OptimalControl.EllipticGame.state_deviate` | An actual unilateral control deviation has exactly the single-controller weak state with the other controls included in its original forcing. |
 | `OptimizationDynamics.OptimalControl.EllipticGame.state_spec` | The original state equation holds for every test vector. |
+| `OptimizationDynamics.OptimalControl.Sobolev.IsStateKKT.multiplier_eq_zero_of_strict` | Every strictly inactive original physical observation has zero multiplier. |
+| `OptimizationDynamics.OptimalControl.Sobolev.IsStateKKT.optimal` | The computed physical-state KKT system implies global comparison with every original feasible control and H² state. |
+| `OptimizationDynamics.OptimalControl.Sobolev.IsStateKKT.quadratic_growth` | The actual complementary multipliers imply a quadratic control-error bound against every original feasible physical H² state. |
+| `OptimizationDynamics.OptimalControl.Sobolev.IsStateKKT.stationarity_univ` | With unrestricted controls, the computed physical-state Lagrangian derivative is the zero continuous-dual functional. |
+| `OptimizationDynamics.OptimalControl.Sobolev.convex_stateAdmissible` | Every family of original linear state observations defines a convex feasible control set. |
 | `OptimizationDynamics.OptimalControl.Sobolev.existsUnique_optimal_control` | Original L² forcing, actuator, target and positive regularization construct a unique optimal control and its actual H² state on every nonempty closed convex admissible subset of the real Hilbert control space. |
+| `OptimizationDynamics.OptimalControl.Sobolev.existsUnique_stateConstrainedOptimal` | Positive regularization and one feasible original control construct a unique optimum and its physical H² state. The observation family may be infinite. |
+| `OptimizationDynamics.OptimalControl.Sobolev.exists_stateConstrainedOptimal_multiplier` | Original PDE data, positive regularization and a strict physical feasible point construct the unique optimal control and complementary state multipliers. |
+| `OptimizationDynamics.OptimalControl.Sobolev.exists_stateKKT_of_optimal` | Strict physical state feasibility constructs complementary multipliers at every attained optimum for finitely many original observations. |
 | `OptimizationDynamics.OptimalControl.Sobolev.hasFDerivAt_reducedObjective` | The scalar reduced derivative is computed from the original Sobolev cost and the actual physical state, using the existing real Hilbert adjoint. |
+| `OptimizationDynamics.OptimalControl.Sobolev.hasFDerivAt_stateObservation` | The original state observations have their computed bounded-linear control derivatives. |
+| `OptimizationDynamics.OptimalControl.Sobolev.isClosed_stateAdmissible` | Every family of original Schwartz state inequalities defines a closed feasible control set. |
 | `OptimizationDynamics.OptimalControl.Sobolev.isOptimalControl_iff_variationalInequality` | The computed variational inequality is necessary and sufficient for an original feasible-pair global optimum on a convex control set. |
+| `OptimizationDynamics.OptimalControl.Sobolev.isStateConstrainedOptimal_iff` | The original feasible-pair minimum equals minimization over the derived state-feasible controls. |
+| `OptimizationDynamics.OptimalControl.Sobolev.isStateConstrainedOptimal_iff_exists_multiplier` | Under strict physical feasibility, original global optimality is equivalent to the existence of computed complementary state multipliers. |
+| `OptimizationDynamics.OptimalControl.Sobolev.mem_stateAdmissible_iff` | The original physical inequalities are exactly affine inequalities in the original controls. |
+| `OptimizationDynamics.OptimalControl.Sobolev.observation_elliptic_test` | Tests in the range of the original elliptic operator can be evaluated directly on the load. |
+| `OptimizationDynamics.OptimalControl.Sobolev.observation_of_equation` | Every original feasible distribution has the computed state observation; no Sobolev witness is needed. |
+| `OptimizationDynamics.OptimalControl.Sobolev.stateObservation_apply` | The original observation is the real part of the constructed physical state tested at φ. |
 | `OptimizationDynamics.OptimalControl.SobolevGame.exists_nash_equilibrium` | Original L² actuators, forcing and targets construct a Nash equilibrium of the actual H² state-tracking game on nonempty closed convex real Hilbert control sets. Neither finite-dimensional controls nor compactness is assumed. |
 | `OptimizationDynamics.OptimalControl.SobolevGame.exists_state_nash` | Original distributed-control data construct an actual native H² PDE state and an equilibrium satisfying all original unilateral feasible-pair comparisons. |
 | `OptimizationDynamics.OptimalControl.SobolevGame.hasFDerivAt_loss_deviate` | The native Fréchet derivative of the actual Sobolev unilateral loss is the computed real Hilbert adjoint gradient of the original distributed actuator. |

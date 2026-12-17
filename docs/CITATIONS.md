@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 654 literature results, 8 tagged-original candidates, 281 folklore facts.
+Summary: 654 literature results, 8 tagged-original candidates, 282 folklore facts.
 
 ## Results from the literature
 
@@ -706,6 +706,7 @@ Novelty and theorem authorship require separate review in the [result registry](
 | `ODE.IsCaratheodoryLipschitzOn.mono_Icc` | Restriction of the original field conditions to a closed subinterval. |
 | `ODE.IsLocallyCaratheodoryLipschitz.add_forcing` | Independent locally integrable forcing preserves the original spatial Lipschitz data. |
 | `ODE.IsLocallyCaratheodoryLipschitz.add_linear_input` | Original drift data and a locally integrable input construct the driven field data. |
+| `OptimizationDynamics.Certificates.RadicalClasses.sqrt_proportional_of_square` | A square-product identity gives proportional nonnegative square roots. When r>0 the identity also justifies the coefficient k/r relative to sqrt(r). |
 | `OptimizationDynamics.Certificates.SignedBounds.nonneg_sum_of_signed_lower` | A nonnegative signed lower certificate proves nonnegativity of the true difference. Equal terms may be cancelled before supplying coefficients. |
 | `OptimizationDynamics.Certificates.SignedBounds.signed_sum_lower_le` | Signed interval evaluation is a lower bound for the true finite sum. |
 | `OptimizationDynamics.ConvexDuality.apply_sub_le_fenchelConjugateOn` | The defining Fenchel–Young lower bound, valid for arbitrary objectives. |

@@ -144,6 +144,49 @@ def solve(instance: dict, epsilon: Q, method: str = "robust-word") -> dict:
         "profiles": profiles,
         "resources": {
             "oracle_queries": len(attempts),
+            "class_records": sum(
+                a["class_records"]
+                for a in [a["screen"] for a in attempts if a["screen"] is not None]
+            ),
+            "class_pair_tests": sum(
+                a["class_pair_tests"]
+                for a in [a["screen"] for a in attempts if a["screen"] is not None]
+            ),
+            "producer_class_root_tests": sum(
+                a["class_pair_tests"]
+                for a in [a["screen"] for a in attempts if a["screen"] is not None]
+            ),
+            "verification_class_root_tests": 2
+            * sum(
+                a["class_pair_tests"]
+                for a in [a["screen"] for a in attempts if a["screen"] is not None]
+            ),
+            "verification_class_gcd_calls": sum(
+                a["class_pair_tests"]
+                for a in [a["screen"] for a in attempts if a["screen"] is not None]
+            ),
+            "class_root_input_bits_bound": max(
+                (
+                    a["class_product_bits_bound"]
+                    for a in [a["screen"] for a in attempts if a["screen"] is not None]
+                ),
+                default=0,
+            ),
+            "class_sum_bits_bound": max(
+                (
+                    a["class_sum_bits_bound"]
+                    for a in [a["screen"] for a in attempts if a["screen"] is not None]
+                ),
+                default=0,
+            ),
+            "verification_class_root_input_bits_bound": (
+                max(max(row) for row in squares)
+            ).bit_length()
+            if any(
+                a["class_pair_tests"]
+                for a in [a["screen"] for a in attempts if a["screen"] is not None]
+            )
+            else 0,
             "screening_geometry_replays": 0 if halfopen else len(attempts),
             "verification_geometry_replays": len(attempts),
             "screen_comparisons": sum(

@@ -40,6 +40,7 @@ NEW_SOURCES = (
 FORMAL_FILES = (
     *OLD_FORMAL,
     "OptimizationDynamics/Complexity/Certificates/Dominance.lean",
+    "OptimizationDynamics/Complexity/Certificates/RadicalClasses.lean",
     "OptimizationDynamics/Complexity/Certificates/SignedBounds.lean",
     "OptimizationDynamics/Complexity/Precision/HalfOpenRounding.lean",
     "OptimizationDynamics/Complexity/Precision/RootSeparation.lean",
@@ -111,7 +112,7 @@ def run() -> dict:
     ):
         subprocess.run(args, cwd=HERE.parent.parent, check=True, stdout=subprocess.DEVNULL)
     measurements = []
-    for index in range(9):
+    for index in range(10):
         instance, epsilon = make_case(index)
         runs = {method: [] for method in POLICIES}
         payloads, fingerprints, orders = {}, {}, []
@@ -154,7 +155,7 @@ def run() -> dict:
                     }
                 )
                 print(
-                    f"case {index + 1}/9, repetition {repetition + 1}/3, {method}: {wall:.4f}s",
+                    f"case {index + 1}/10, repetition {repetition + 1}/3, {method}: {wall:.4f}s",
                     file=sys.stderr,
                     flush=True,
                 )

@@ -134,7 +134,7 @@ class RobustPrecisionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify_any(changed)
 
-    def test_identical_norm_cancellation_is_not_full_radical_equality(self):
+    def test_proportional_roots_certify_without_factoring(self):
         vertices = [[0, 0], [1, 1], [2, 2]]
         bits = 8
         edges = [
@@ -142,19 +142,48 @@ class RobustPrecisionTests(unittest.TestCase):
             for a in vertices
         ]
         bounds = RootBounds(vertices, edges, bits, 1)
-        # sqrt(8)=2sqrt(2), but the two radicands have different signatures.
-        self.assertFalse(bounds.compare((0, 2), (0, 1, 2), False, "local"))
-        self.assertEqual(bounds.counts["local"]["unresolved"], 1)
+        # sqrt(8)=2sqrt(2), despite distinct radicand signatures.
+        self.assertTrue(bounds.compare((0, 2), (0, 1, 2), False, "local"))
+        self.assertEqual(bounds.counts["local"]["class_cancelled"], 1)
+        self.assertEqual(bounds.class_pairs, 1)
+
+    def test_distinct_radical_perimeters_on_valid_hulls(self):
+        instance, epsilon = comparison_case(9)
+        certificate = solve(instance, epsilon, "robust-word")
+        audit = verify_any(certificate)
+        self.assertEqual(certificate["recognition"]["content"], 1)
+        self.assertEqual(audit["exact_selection_quotas"], 8)
+        self.assertGreater(audit["class_pair_tests"], 0)
+        self.assertEqual(
+            audit["verification_class_root_tests"], 2 * audit["producer_class_root_tests"]
+        )
+        self.assertGreater(certificate["attempts"][-1]["screen"]["terminal"]["class_cancelled"], 0)
+        # Segment 2sqrt(18) and rectangle 2sqrt(2)+2sqrt(8) tie.
+        # Marginal directed root intervals cannot certify this equality.
+        for bits in (0, 8, 32):
+            roots = {q: math.isqrt(q << (2 * bits)) for q in (2, 8, 18)}
+            self.assertLess(2 * roots[18] - 2 * (roots[2] + 1) - 2 * (roots[8] + 1), 0)
+            self.assertLess(2 * roots[2] + 2 * roots[8] - 2 * (roots[18] + 1), 0)
+        control = solve(instance, epsilon, "halfopen-word")
+        verify_any(control)
+        self.assertEqual(control["profiles"][3]["status"], "rounded")
+        truth = subset_bounds(instance)
+        for row, (lo, hi) in zip(certificate["profiles"], truth, strict=True):
+            self.assertLessEqual(Q(row["lower"]), lo)
+            self.assertLessEqual(hi, Q(row["upper"]))
 
     def test_forged_cover_status_resources_and_paths(self):
         instance, epsilon = make_case(0)
         original = solve(instance, epsilon, "robust-zero")
         mutations = [
-            lambda c: c["attempts"][0]["screen"].update(local_covered=True),
+            lambda c: c["attempts"][0]["screen"].update(
+                local_covered=not c["attempts"][0]["screen"]["local_covered"]
+            ),
             lambda c: c["attempts"][-1]["screen"]["terminal"].update(interval=0),
             lambda c: c["resources"].update(screen_comparisons=0),
             lambda c: c["resources"].update(screen_sum_bound_bits=1),
             lambda c: c["resources"].update(screening_geometry_replays=0),
+            lambda c: c["resources"].update(verification_class_root_tests=-1),
             lambda c: c["numeric_edges"].clear(),
             lambda c: c["attempts"][-1]["paths"]["roots"][0]["states"][0]["labels"][0][2].clear(),
         ]

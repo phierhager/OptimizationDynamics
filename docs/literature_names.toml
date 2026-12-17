@@ -2,6 +2,7 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.Certificates.RadicalClasses.sqrt_proportional_of_square" = "Square-root proportionality from checked square products"
 "OptimizationDynamics.Certificates.SignedBounds.nonneg_sum_of_signed_lower" = "True-cost nonnegativity from signed interval certificates"
 "OptimizationDynamics.Precision.SelectiveRounding.sum_fract_lt_card" = "Strict floor-error endpoints for nonempty exceptional sets"
 "OptimizationDynamics.Precision.RootSeparation.dyadic_halfopen_gap_iff" = "First half-open separation of two irrational dyadic root intervals"

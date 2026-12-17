@@ -377,3 +377,10 @@ info: OptimizationDynamics.Precision.RootSeparation.dyadic_halfopen_gap_iff : �
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.Precision.RootSeparation.dyadic_halfopen_gap_iff
+
+/--
+info: OptimizationDynamics.Certificates.RadicalClasses.sqrt_proportional_of_square : ∀ (q r k : ℝ),
+  0 ≤ q → 0 ≤ r → 0 ≤ k → q * r = k * k → r * √q = k * √r
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Certificates.RadicalClasses.sqrt_proportional_of_square

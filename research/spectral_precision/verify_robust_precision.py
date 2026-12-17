@@ -168,6 +168,28 @@ def verify(case: dict) -> dict:
     same(case["profiles"], expected, "incorrect numerical price or selection interval")
     resources = {
         "oracle_queries": len(attempts),
+        "class_records": sum(a["class_records"] for a in [a for a in screens if a is not None]),
+        "class_pair_tests": sum(
+            a["class_pair_tests"] for a in [a for a in screens if a is not None]
+        ),
+        "producer_class_root_tests": sum(
+            a["class_pair_tests"] for a in [a for a in screens if a is not None]
+        ),
+        "verification_class_root_tests": 2
+        * sum(a["class_pair_tests"] for a in [a for a in screens if a is not None]),
+        "verification_class_gcd_calls": sum(
+            a["class_pair_tests"] for a in [a for a in screens if a is not None]
+        ),
+        "class_root_input_bits_bound": max(
+            (a["class_product_bits_bound"] for a in [a for a in screens if a is not None]),
+            default=0,
+        ),
+        "class_sum_bits_bound": max(
+            (a["class_sum_bits_bound"] for a in [a for a in screens if a is not None]), default=0
+        ),
+        "verification_class_root_input_bits_bound": (max(max(row) for row in norms)).bit_length()
+        if any(a["class_pair_tests"] for a in [a for a in screens if a is not None])
+        else 0,
         "screening_geometry_replays": 0 if halfopen else len(attempts),
         "verification_geometry_replays": len(attempts),
         "screen_comparisons": sum(

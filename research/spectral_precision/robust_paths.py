@@ -9,10 +9,11 @@ from __future__ import annotations
 
 from bisect import bisect_left
 from collections import Counter
+from math import isqrt
 
 from runner_paths import COUNT_GRID
 
-KINDS = ("literal", "interval", "cancelled", "signed", "unresolved", "reversed")
+KINDS = ("literal", "interval", "cancelled", "signed", "class_cancelled", "unresolved", "reversed")
 
 
 class Bounds:
@@ -30,7 +31,31 @@ class Bounds:
             q: int(root * root != q << (2 * self.bits)) for q, root in self.roots.items()
         }
         self.signatures = {}
+        self.classes, self.representatives = {}, []
+        self.class_pairs, self.class_product_bits = 0, 0
         self.counts = {phase: dict.fromkeys(KINDS, 0) for phase in ("local", "terminal")}
+
+    def class_zero(self, coefficients: dict) -> bool:
+        """Use integer square certificates, without factorization or rational sums."""
+        sums = {}
+        for q, coefficient in sorted(coefficients.items()):
+            if q not in self.classes:
+                for representative in self.representatives:
+                    self.class_pairs += 1
+                    self.class_product_bits = max(
+                        self.class_product_bits, q.bit_length() + representative.bit_length()
+                    )
+                    product = q * representative
+                    root = isqrt(product)
+                    if root * root == product:
+                        self.classes[q] = representative, root
+                        break
+                else:
+                    self.representatives.append(q)
+                    self.classes[q] = q, q
+            representative, numerator = self.classes[q]
+            sums[representative] = sums.get(representative, 0) + coefficient * numerator
+        return all(value == 0 for value in sums.values())
 
     def signature(self, path: tuple, closed: bool) -> Counter:
         key = closed, path
@@ -54,7 +79,13 @@ class Bounds:
         upper = sum(
             c * (self.roots[q] + (self.nonexact[q] if c > 0 else 0)) for q, c in delta.items()
         )
-        self.counts[phase]["reversed" if upper < 0 else "unresolved"] += 1
+        if upper < 0:
+            self.counts[phase]["reversed"] += 1
+            return False
+        if self.class_zero(delta):
+            self.counts[phase]["class_cancelled"] += 1
+            return True
+        self.counts[phase]["unresolved"] += 1
         return False
 
 
@@ -162,4 +193,10 @@ def screen(inner: dict) -> dict:
         **bounds.counts,
         "signature_records": len(bounds.signatures),
         "signature_entries": sum(len(s) for s in bounds.signatures.values()),
+        "class_records": len(bounds.classes),
+        "class_pair_tests": bounds.class_pairs,
+        "class_product_bits_bound": bounds.class_product_bits,
+        "class_sum_bits_bound": (2 * len(vertices) * max(bounds.roots)).bit_length()
+        if bounds.classes
+        else 0,
     }

@@ -20,6 +20,12 @@ POLICIES = (
 def make_case(index: int) -> tuple[dict, Q]:
     if 0 <= index < 7:
         return earlier_case(index)
+    if index == 9:
+        return {
+            "name": "proportional-radical-tie",
+            "anchor": [0, 0],
+            "points": [[1, 1], [3, -1], [2, -2], [3, 3], [3, 3], [3, 3], [101, 0]],
+        }, Q(1, 64)
     if index not in (7, 8):
         raise ValueError("unknown robust comparison workload")
     height = (16, 128)[index - 7]

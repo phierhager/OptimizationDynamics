@@ -7,11 +7,13 @@ failure recorded; only proved true-cost covers authorize exact selection.
 
 from __future__ import annotations
 
+import math
+
 from verify_gaussian import CHECKER, same
 from verify_precision import require
 from verify_runner import _CostCover, expand_paths
 
-KINDS = ("literal", "interval", "cancelled", "signed", "unresolved", "reversed")
+KINDS = ("literal", "interval", "cancelled", "signed", "class_cancelled", "unresolved", "reversed")
 
 
 class RootBounds:
@@ -27,7 +29,35 @@ class RootBounds:
         }
         self.errors = {q: int(v * v != q << (2 * bits)) for q, v in self.floors.items()}
         self.cache = {}
+        self.classes, self.representatives = {}, []
+        self.class_pairs, self.class_product_bits = 0, 0
         self.counts = {p: dict.fromkeys(KINDS, 0) for p in ("local", "terminal")}
+
+    def proportional_zero(self, coefficients: dict) -> bool:
+        """Independently check two reduced squares rather than sqrt(q*r)."""
+        totals = {}
+        for q in sorted(coefficients):
+            if q not in self.classes:
+                for r in self.representatives:
+                    self.class_pairs += 1
+                    self.class_product_bits = max(
+                        self.class_product_bits, q.bit_length() + r.bit_length()
+                    )
+                    divisor = math.gcd(q, r)
+                    a, b = math.isqrt(q // divisor), math.isqrt(r // divisor)
+                    if divisor * a * a == q and divisor * b * b == r:
+                        numerator = divisor * a * b
+                        require(
+                            numerator * numerator == q * r, "invalid proportional-root identity"
+                        )
+                        self.classes[q] = r, numerator
+                        break
+                else:
+                    self.classes[q] = q, q
+                    self.representatives.append(q)
+            r, numerator = self.classes[q]
+            totals[r] = totals.get(r, 0) + coefficients[q] * numerator
+        return all(numerator == 0 for numerator in totals.values())
 
     def terms(self, path: tuple, closed: bool) -> dict:
         key = closed, path
@@ -57,7 +87,13 @@ class RootBounds:
         if lo >= 0:
             self.counts[phase]["signed" if coefficients else "cancelled"] += 1
             return True
-        self.counts[phase]["reversed" if hi < 0 else "unresolved"] += 1
+        if hi < 0:
+            self.counts[phase]["reversed"] += 1
+            return False
+        if self.proportional_zero(coefficients):
+            self.counts[phase]["class_cancelled"] += 1
+            return True
+        self.counts[phase]["unresolved"] += 1
         return False
 
 
@@ -270,5 +306,11 @@ def verify_paths(inner: dict, points: list, direction: list, radical: int = 1) -
             **bounds.counts,
             "signature_records": len(bounds.cache),
             "signature_entries": sum(len(s) for s in bounds.cache.values()),
+            "class_records": len(bounds.classes),
+            "class_pair_tests": bounds.class_pairs,
+            "class_product_bits_bound": bounds.class_product_bits,
+            "class_sum_bits_bound": (2 * m * max(bounds.floors)).bit_length()
+            if bounds.classes
+            else 0,
         },
     }

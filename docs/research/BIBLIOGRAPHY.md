@@ -200,6 +200,14 @@ not an audited primary adaptive-FPL theorem.
   and common-term cancellation are also established techniques; no new
   interval-arithmetic principle or primary priority search is claimed.
 
+
+- The pinned [real square-root calculus](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/Real/Sqrt.lean)
+  was read at lines 145–170 and 362–384, including multiplication and
+  nonnegative self-square identities and their proofs. These established
+  facts justify the checked proportional-root rule in
+  [true-cost covers](robust_selection.md). Grouping scalar roots by rational
+  proportionality is classical; no new radical-algebra theorem is claimed.
+
 ## Absolute-shtuka secondary reading boundary
 
 The complete README of [Absolute shtuka gauntlet](https://github.com/tobiasosborne/absolute-shtuka-gauntlet/tree/072c6d5fe1b45ef032308c5cb1b3fab1833ee1d6)

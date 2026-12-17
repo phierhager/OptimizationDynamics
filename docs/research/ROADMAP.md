@@ -11,7 +11,7 @@ formal statements and immutable proof revisions follow the
 | --- | --- | --- |
 | M1 — Understand | Pinned ATG/EG source bytes; selected interfaces and proofs reconstructed, including EG copying, mean width and placement seminorms | Ulam/Scholze primary texts unavailable/unread; external formal archives not replayed; broader continuous-dimension and filtration reconstruction incomplete |
 | M2 — Connect | Collinear ATG cumulative-entropy prox, robust precision budgets, and a finite deterministic oracle for planar shared-label prices | General tensor prices still need an evaluable oracle. No unrestricted tensor-to-optimization or absolute-shtuka reduction |
-| M3 — Discover | Candidate precision separations, finite-randomness/adaptive lower bounds, parity limits, count-frontier certificates, Gaussian norm-content/height theorems and an exact directed runner-up isolation threshold | Classical ingredients and restricted certificate domains are explicit. Projection ordering bypasses the coordinate-realized root bound; symbolic comparisons bypass the interval threshold. External priority and the broad five-resource frontier remain open |
+| M3 — Discover | Candidate precision separations, finite-randomness/adaptive lower bounds, parity limits, count-frontier certificates, Gaussian norm-content/height theorems and an exact closed-endpoint runner-up isolation threshold | Classical ingredients and restricted certificate domains are explicit. Projection ordering bypasses the coordinate-realized root bound; half-open endpoint checks bypass the Pell interval threshold. External priority and the broad five-resource frontier remain open |
 | M4 — Construct | Certified precision allocators/codecs, implicit learners, compact PEP certificates, graph cuts, all-quota polygon optimization, projection and signed-Gram frames, and twofold gap policies for irrational edges with a strong direct physical control | Published geometric and filtered-comparison baselines, general expert paths and meaningful application models remain needed. Extra exact-selection information has a measurable runtime cost |
 | M5 — Verify | Scalar, precision, flow/cut, dominance, twofold-cover, coordinate-budget, selective-error, Gaussian norm-content, height, bit-budget, signed-Gram and exact integer-root guarantees in Lean | Full planar polygon/graph/controller proofs, general geometric attainment, measure-level limits, spectral/PAVA and conditional histories are not fully formalized |
 | M6 — Validate | The new 105-job irrational-edge ledger checks 2,265 quotas. At L=4096, word-budget versus uniform two gives 60 versus 4,129-bit DP cost bounds, 1.171175 versus 1.704765 seconds and 37.20 percent less sampled VmHWM with every selection exact. The earlier 162-job Gram ledger remains independently checked | Direct accuracy-only control is faster at 0.785473 seconds; eight-bit refinement loses on six of seven inputs. Compact proof sizes are nearly equal. High-precision input/output remains. Three shared-host repeats; published/application, energy and physical-communication gaps remain |
@@ -25,8 +25,9 @@ formal statements and immutable proof revisions follow the
   permit decision words independent of common complex scale. The
   word-budget policy avoids the repeated solves of eight-bit initialization
   on three scaled irregular inputs and improves the measured internal
-  exact-selection frontier. Ties force an accuracy fallback; Pell near-ties
-  give an exact Lean-checked certificate threshold. A direct matrix-reuse
+  exact-selection frontier. Ties force an accuracy fallback. The Pell
+  threshold is Lean checked for strict closed-endpoint separation, but
+  half-open bounds already certify its optimum at zero bits. A direct matrix-reuse
   control remains faster for accuracy alone, and large numerical outputs
   prevent a global precision claim. All five policies use the same compact
   encoding and all 105 jobs are retained.

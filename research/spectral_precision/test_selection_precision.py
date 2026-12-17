@@ -26,6 +26,27 @@ def produce(instance: dict, epsilon: Q, method: str) -> dict:
 
 
 class SelectionPrecisionTests(unittest.TestCase):
+    def test_strict_endpoint_gap_is_not_an_optimality_lower_bound(self):
+        x, y = 1, 0
+        for _ in range(6):
+            x, y = 3 * x + 4 * y, 2 * x + 3 * y
+            square = 2 * y * y
+            floor = math.isqrt(square)
+            between = math.isqrt((x - y) ** 2 + y * y)
+            self.assertEqual(x * x - square, 1)
+            self.assertLess(floor * floor, square)
+            self.assertLess(square, (floor + 1) ** 2)
+            # All three feasible hulls for the singleton quota, at p=0.
+            perimeters = sorted((2 * floor, 2 * x, floor + x + between))
+            first, second = perimeters[:2]
+            self.assertEqual(first + 2, second)
+            self.assertEqual(second, 2 * x)
+            self.assertFalse(first + 2 < second)
+            # The first true perimeter is STRICTLY below this common endpoint.
+            # A closed-endpoint strict-gap rejection therefore does not show
+            # that more bits are necessary to certify an optimal selection.
+            self.assertEqual(floor + 1, x)
+
     def test_all_quotas_against_independent_exact_subsets(self):
         rng = random.Random(2222)
         cases = [

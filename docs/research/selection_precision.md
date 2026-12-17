@@ -88,8 +88,24 @@ The singleton price gap is
 gamma_x=1/(x+sqrt(x²-1)), between 1/(2x) and 1/x. The exact threshold
 therefore matches the sufficient logarithmic dependence on inverse gap,
 up to additive constants for fixed vertex count, within this directed
-interval protocol. This matching order does not lower-bound symbolic
+strict closed-endpoint protocol. This matching order does not lower-bound symbolic
 algebraic comparison.
+
+There is a stronger interval control as well. When I_1>0, the first true
+normalized perimeter is strictly below C_1+I_1, because each counted
+nonexact edge has fractional part strictly below one. Consequently
+C_1+I_1<=C_2 already proves a unique optimum. On the Pell singleton,
+even p=0 has C_1=2x-2, I_1=2 and C_2=2x. Its nonexact upper endpoint
+equals the competitor's exact lower endpoint, which suffices for strict
+true ordering. No growing precision or symbolic radical elimination is
+needed for this stronger certificate.
+
+Thus the Lean threshold describes separation of closed numerical endpoints,
+not an intrinsic near-tie obstruction. The saved version-one policies use
+the stricter test and deliberately retain their measured refinement
+history. The regression tests preserve this counterexample to a broader
+precision interpretation. Half-open endpoints, cancellation and robust
+onefold covers are stronger controls for subsequent algorithm comparisons.
 
 Equal irrational-cost optima give a separate obstruction: retaining two
 best distinct hulls does not identify an entire exact cost class. Such

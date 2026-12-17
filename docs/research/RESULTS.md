@@ -141,6 +141,14 @@ See [the selective error theorem and constructions](arithmetic_precision.md).
 
 ## Rejected or unsupported approaches
 
+- **F-56:** the Pell threshold for strict closed-endpoint separation is not
+  a lower bound even for all interval certificates. At p=0 the first
+  perimeter has C_1=2x-2 and two nonexact edges, while C_2=2x. Its true
+  perimeter is strictly below C_1+2=C_2. Using this half-open endpoint
+  already certifies a unique optimum without refinement. D-24 remains a
+  correct theorem about the stricter test; the saved version-one policy
+  and benchmark history are retained. Six Pell regressions check this
+  limitation independently of the controller.
 - **F-55:** removing high-bit scalar costs from a path certificate prevents
   a decision-bit reduction from automatically becoming a proof-size gain.
   At L=4096, uniform two and word-budget proofs are 664,070 and 664,057

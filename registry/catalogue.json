@@ -12155,6 +12155,145 @@
       ]
     },
     {
+      "id": "ODR-10f956d6559a5734a48eb9beaf8112f8",
+      "introduced": {
+        "commit": "4097f6fdf72a2b673c26209700e81da997fbe9a9",
+        "date": "2026-12-17",
+        "path": "OptimizationDynamics/Complexity/Precision/RootSeparation.lean",
+        "declaration_token": "dyadic_halfopen_gap_iff",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Precision.RootSeparation.dyadic_halfopen_gap_iff",
+      "bindings": [
+        "OptimizationDynamics.Precision.RootSeparation.dyadic_halfopen_gap_iff"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "First half-open dyadic separation of two irrational root intervals",
+          "statement": "For natural H >= 1 and p <= H, the directed root endpoint inequality floor(2^p sqrt(2^(2H)+1))+1 <= floor(2^p sqrt(2^(2H)+4)) holds exactly when p=H. This is the first-gap threshold for this independent-root interval predicate, not for arbitrary exact comparison.",
+          "assumptions": [
+            "Parameter H: ℕ",
+            "Parameter p: ℕ",
+            "Hypothesis hH: 1 ≤ H",
+            "Hypothesis hp: p ≤ H"
+          ],
+          "authors": [],
+          "classification": "unassessed",
+          "novelty": {
+            "assessment": "An exact dyadic first-gap characterization was derived for two irrational planar singleton-distance intervals. Classical integer-root inequalities prove it. Unlike the earlier Pell closed-endpoint example, overlap persists below H after half-open endpoints are allowed. Squared-norm comparison nevertheless orders the singleton distances directly; no unrestricted numerical precision or optimization lower bound is established.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Precision.RootSeparation.dyadic_halfopen_gap_iff; source attribution and exact elaborated type",
+                "date": "2026-12-17",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/4097f6fdf72a2b673c26209700e81da997fbe9a9/OptimizationDynamics/Complexity/Precision/RootSeparation.lean#L54"
+              },
+              {
+                "source": "Pinned formal interfaces and direct mathematical comparison; no external literature search",
+                "query": "Nat.eq_sqrt and Nat.sqrt_add_eq, source inspected through line85; compare the first half-open gap for x^2+1 and x^2+4 with the earlier sqrt(x^2-1) Pell endpoint counterexample.",
+                "date": "2026-12-17",
+                "url": "https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Nat/Sqrt.lean"
+              }
+            ],
+            "limitations": "Source comparison is limited to the stated pinned interfaces and direct mathematical arguments, not an exhaustive priority search. The formal result covers its displayed scalar or integer-root hypotheses. The planar realization, path-to-coefficient transformation, full polygon enumeration and executable controller are separate written/executable checks. No universal resource optimum, human review, authorship inference or publication approval is implied.",
+            "confidence": "low",
+            "assessment_method": "AI-assisted direct proof reconstruction and comparison with pinned Mathlib interfaces; no external priority search",
+            "potential_contribution": "A precise certificate-specific near-tie control that survives half-open endpoint strengthening. The exact formulation uses classical ingredients, and its mathematical priority remains unassessed."
+          },
+          "version": 1,
+          "formal_statement": "∀ (H p : Nat),\n  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) H →\n    @LE.le.{0} Nat instLENat p H →\n      Iff\n        (@LE.le.{0} Nat instLENat\n          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)\n            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)\n                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                    (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))\n                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) H)\n                    (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))\n                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) H))\n                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))\n                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                  (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))\n                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) p)\n                  (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))\n                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) p))).sqrt\n            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))\n          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)\n                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                  (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))\n                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) H)\n                  (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))\n                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) H))\n                (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))\n              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))\n                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) p)\n                (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))\n                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) p))).sqrt)\n        (@Eq.{1} Nat p H)",
+          "statement_fingerprint": "3797303e9de7f7933111f355039c2eb98151e73248e8f6b06a21bb3000cb3f49",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "4097f6fdf72a2b673c26209700e81da997fbe9a9",
+            "path": "OptimizationDynamics/Complexity/Precision/RootSeparation.lean",
+            "line": 54,
+            "end_line": 72,
+            "source_sha256": "af45de6e910f671f395ea6f56482112389cd10b1101de0eaa549e54c6d74bfa1",
+            "declaration": "OptimizationDynamics.Precision.RootSeparation.dyadic_halfopen_gap_iff",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "436852d17c4cff50d5b27993c661071b0c9d759c02413ac49528702019b569f7",
+          "semantic_dependencies": [],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-1128bda58c0f5f3e8110d820af39466f",
       "introduced": {
         "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
@@ -67204,6 +67343,148 @@
       ]
     },
     {
+      "id": "ODR-635afc836530538dab403195059ee7d0",
+      "introduced": {
+        "commit": "35068ccad463367d7b576f2a5672672438e10c47",
+        "date": "2026-12-17",
+        "path": "OptimizationDynamics/Complexity/Certificates/RadicalClasses.lean",
+        "declaration_token": "sqrt_proportional_of_square",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Certificates.RadicalClasses.sqrt_proportional_of_square",
+      "bindings": [
+        "OptimizationDynamics.Certificates.RadicalClasses.sqrt_proportional_of_square"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Square-root proportionality from checked square products",
+          "statement": "A square-product identity gives proportional nonnegative square roots.\nWhen r>0 the identity also justifies the coefficient k/r relative to sqrt(r). ",
+          "assumptions": [
+            "Parameter q: ℝ",
+            "Parameter r: ℝ",
+            "Parameter k: ℝ",
+            "Hypothesis hq: 0 ≤ q",
+            "Hypothesis hr: 0 ≤ r",
+            "Hypothesis hk: 0 ≤ k",
+            "Hypothesis hcertificate: q * r = k * k"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "The checked square-product identity gives proportional nonnegative roots by classical sqrt multiplication and self-square identities. This is a reusable formalization of established scalar algebra, not a new radical-algebra theorem or mathematical novelty claim.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Certificates.RadicalClasses.sqrt_proportional_of_square; source attribution and exact elaborated type",
+                "date": "2026-12-17",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/35068ccad463367d7b576f2a5672672438e10c47/OptimizationDynamics/Complexity/Certificates/RadicalClasses.lean#L24"
+              },
+              {
+                "source": "Pinned real square-root source read at145-170and362-384; direct proof reconstruction",
+                "query": "Real.sqrt_mul, Real.sqrt_mul_self, Real.mul_self_sqrt; derive r*sqrt(q)=k*sqrt(r) from q*r=k*k with nonnegative operands.",
+                "date": "2026-12-17",
+                "url": "https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/Real/Sqrt.lean"
+              }
+            ],
+            "limitations": "The theorem assumes the stated nonnegative real operands and exact square-product identity. The integer class-search algorithm, all class-cache operations, planar attainment, path enumeration and complete resource model are separately checked executable or written arguments, not formalized by this scalar lemma. No human review, authorship inference or publication approval is implied.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted direct proof reconstruction against pinned real square-root multiplicativity",
+            "potential_contribution": "A proof interface for factorization-free equality certificates used by the independent path-cost filter."
+          },
+          "version": 1,
+          "formal_statement": "∀ (q r k : Real),\n  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q →\n    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) r →\n      @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) k →\n        @Eq.{1} Real (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) q r)\n            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) k k) →\n          @Eq.{1} Real (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) r q.sqrt)\n            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) k r.sqrt)",
+          "statement_fingerprint": "741314e01379d5b32d1b5bb4c8c4823e7c15c953035da3be5d7fa66be1107b6e",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "35068ccad463367d7b576f2a5672672438e10c47",
+            "path": "OptimizationDynamics/Complexity/Certificates/RadicalClasses.lean",
+            "line": 24,
+            "end_line": 37,
+            "source_sha256": "4102a30849c0d4f09451fdabc63015631c81c0846058e604d23d9550af0abf0b",
+            "declaration": "OptimizationDynamics.Certificates.RadicalClasses.sqrt_proportional_of_square",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "32ee80404d9f37e7d9dfe8a4b0862615e4298f8c11275b9e4589432001bb1959",
+          "semantic_dependencies": [],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-63bee1877f5d5c54bb98cca1980b6929",
       "introduced": {
         "commit": "5a39225424281a8e1bbfc128fa26a03b661b1469",
@@ -71001,6 +71282,154 @@
             {
               "decl": "OptimizationDynamics.VI.IsMintySolution",
               "fingerprint": "38c643e187941bb82b5afb3a13f143f8abcf5421fcdbc9a4bbfc00d9e8934ec1"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-698a349c4f4f543e846b5f10c923c6f8",
+      "introduced": {
+        "commit": "4097f6fdf72a2b673c26209700e81da997fbe9a9",
+        "date": "2026-12-17",
+        "path": "OptimizationDynamics/Complexity/Certificates/SignedBounds.lean",
+        "declaration_token": "signed_sum_lower_le",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Certificates.SignedBounds.signed_sum_lower_le",
+      "bindings": [
+        "OptimizationDynamics.Certificates.SignedBounds.signed_sum_lower_le"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "signed sum lower le",
+          "statement": "Signed interval evaluation is a lower bound for the true finite sum. ",
+          "assumptions": [
+            "Parameter ι: Type u_1",
+            "Parameter s: Finset ι",
+            "Parameter coefficient: ι → ℝ",
+            "Parameter lower: ι → ℝ",
+            "Parameter upper: ι → ℝ",
+            "Parameter value: ι → ℝ",
+            "Hypothesis hlo: ∀ i ∈ s, lower i ≤ value i",
+            "Hypothesis hhi: ∀ i ∈ s, value i ≤ upper i"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This is classical signed interval evaluation: positive coefficients use lower endpoints and negative coefficients use upper endpoints. Finite-sum order then transfers a nonnegative certificate to the true signed sum. No new interval-arithmetic or generic dynamic-programming theorem is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Certificates.SignedBounds.signed_sum_lower_le; source attribution and exact elaborated type",
+                "date": "2026-12-17",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/4097f6fdf72a2b673c26209700e81da997fbe9a9/OptimizationDynamics/Complexity/Certificates/SignedBounds.lean#L34"
+              },
+              {
+                "source": "Pinned formal interfaces and direct mathematical comparison; no external literature search",
+                "query": "Pinned ordered-real multiplication and Finset.sum_le_sum interfaces used in direct proof reconstruction; generic signed interval bounds are classical.",
+                "date": "2026-12-17",
+                "url": "https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/Order/BigOperators/Group/Finset.lean"
+              }
+            ],
+            "limitations": "Source comparison is limited to the stated pinned interfaces and direct mathematical arguments, not an exhaustive priority search. The formal result covers its displayed scalar or integer-root hypotheses. The planar realization, path-to-coefficient transformation, full polygon enumeration and executable controller are separate written/executable checks. No universal resource optimum, human review, authorship inference or publication approval is implied.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted direct proof reconstruction and comparison with pinned Mathlib interfaces; no external priority search",
+            "potential_contribution": "A reusable proof interface for true-cost domination after common-term cancellation; the underlying scalar inequality is established mathematics."
+          },
+          "version": 1,
+          "formal_statement": "∀ {ι : Type u_1} (s : Finset.{u_1} ι) (coefficient lower upper value : ι → Real),\n  (∀ (i : ι),\n      @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)\n          (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) s i →\n        @LE.le.{0} Real Real.instLE (lower i) (value i)) →\n    (∀ (i : ι),\n        @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)\n            (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) s i →\n          @LE.le.{0} Real Real.instLE (value i) (upper i)) →\n      @LE.le.{0} Real Real.instLE\n        (∑ i ∈ s, OptimizationDynamics.Certificates.SignedBounds.lowerTerm (coefficient i) (lower i) (upper i))\n        (∑ i ∈ s, @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (coefficient i) (value i))",
+          "statement_fingerprint": "d3571ed3da64bd524c220a593371f9d7da8e419b588fac7b4cbd9594a4fcf8e7",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "4097f6fdf72a2b673c26209700e81da997fbe9a9",
+            "path": "OptimizationDynamics/Complexity/Certificates/SignedBounds.lean",
+            "line": 34,
+            "end_line": 46,
+            "source_sha256": "97f1df1c10c3dfa773cc1b932189bdd24a6702ed9e6c2089fc2bc83c519dbee8",
+            "declaration": "OptimizationDynamics.Certificates.SignedBounds.signed_sum_lower_le",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "4235c4cd6595668212defb5591387107cc9a33ca37ee72336d628532fb598fb4",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.Certificates.SignedBounds.lowerTerm",
+              "fingerprint": "e17236f1aaee9617ea8784aefc45a65963a95972870d2db2b4ceeb494bf84f3d"
             }
           ],
           "dependency_pins": [
@@ -121128,6 +121557,148 @@
       ]
     },
     {
+      "id": "ODR-af65f1e42e635d8481c140c5d60b8505",
+      "introduced": {
+        "commit": "4097f6fdf72a2b673c26209700e81da997fbe9a9",
+        "date": "2026-12-17",
+        "path": "OptimizationDynamics/Complexity/Precision/HalfOpenRounding.lean",
+        "declaration_token": "sum_fract_lt_card",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Precision.SelectiveRounding.sum_fract_lt_card",
+      "bindings": [
+        "OptimizationDynamics.Precision.SelectiveRounding.sum_fract_lt_card"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Strict floor-error endpoint for a nonempty exceptional set",
+          "statement": "A nonempty exceptional set gives a strict total floor-error endpoint.\nThe set may overapproximate the indices with nonzero fractional parts. ",
+          "assumptions": [
+            "Parameter ι: Type u_1",
+            "Parameter s: Finset ι",
+            "Parameter bad: Finset ι",
+            "Parameter x: ι → ℝ",
+            "Hypothesis hbad: bad ⊆ s",
+            "Hypothesis hne: bad.Nonempty",
+            "Hypothesis hexact: ∀ i ∈ s, i ∉ bad → ∃ z, x i = ↑z"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This is classical finite-sum comparison of fractional parts strictly below one, with exact terms outside a supplied nonempty exceptional set. It formalizes the established half-open endpoint control; no new rounding principle is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Precision.SelectiveRounding.sum_fract_lt_card; source attribution and exact elaborated type",
+                "date": "2026-12-17",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/4097f6fdf72a2b673c26209700e81da997fbe9a9/OptimizationDynamics/Complexity/Precision/HalfOpenRounding.lean#L30"
+              },
+              {
+                "source": "Pinned formal interfaces and direct mathematical comparison; no external literature search",
+                "query": "Int.fract_nonneg and Int.fract_lt_one, source read at380-408; Finset.sum_lt_sum and exactness outside the exceptional set.",
+                "date": "2026-12-17",
+                "url": "https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/Order/Floor/Ring.lean#L384-L394"
+              }
+            ],
+            "limitations": "Source comparison is limited to the stated pinned interfaces and direct mathematical arguments, not an exhaustive priority search. The formal result covers its displayed scalar or integer-root hypotheses. The planar realization, path-to-coefficient transformation, full polygon enumeration and executable controller are separate written/executable checks. No universal resource optimum, human review, authorship inference or publication approval is implied.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted direct proof reconstruction and comparison with pinned Mathlib interfaces; no external priority search",
+            "potential_contribution": "A reusable strict endpoint interface for finite rounding certificates and an explicit nonempty-set hypothesis."
+          },
+          "version": 1,
+          "formal_statement": "∀ {ι : Type u_1} (s bad : Finset.{u_1} ι) (x : ι → Real),\n  @LE.le.{u_1} (Finset.{u_1} ι)\n      (@Preorder.toLE.{u_1} (Finset.{u_1} ι)\n        (@PartialOrder.toPreorder.{u_1} (Finset.{u_1} ι) (@Finset.instPartialOrder.{u_1} ι)))\n      bad s →\n    @Finset.Nonempty.{u_1} ι bad →\n      (∀ (i : ι),\n          @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)\n              (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) s i →\n            i ∉ bad → ∃ z, @Eq.{1} Real (x i) (@Int.cast.{0} Real Real.instIntCast z)) →\n        @LT.lt.{0} Real Real.instLT\n          (∑ i ∈ s, @Int.fract.{0} Real Real.instRing Real.linearOrder Real.instFloorRing (x i))\n          (@Nat.cast.{0} Real Real.instNatCast (@Finset.card.{u_1} ι bad))",
+          "statement_fingerprint": "8521bfa41a48248cd254a6727345903e9496c4ce26df17b2678465f0ca327050",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "4097f6fdf72a2b673c26209700e81da997fbe9a9",
+            "path": "OptimizationDynamics/Complexity/Precision/HalfOpenRounding.lean",
+            "line": 30,
+            "end_line": 52,
+            "source_sha256": "bddb1062bdd0e1755202f919da827d43b2a6aa0ed68c5fd5e5e6f227fe53fe75",
+            "declaration": "OptimizationDynamics.Precision.SelectiveRounding.sum_fract_lt_card",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "f2a4e8fd47535ed308b0bd584eef70d4c4b563c2df77225699548abdbde1ca78",
+          "semantic_dependencies": [],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-afa19cdce3725b5481d438c2fe42f209",
       "introduced": {
         "commit": "c37686fd8df14e17457b042e2259d2edb3048545",
@@ -166166,6 +166737,155 @@
             {
               "decl": "OptimizationDynamics.VariationalAnalysis.dualClarkeNormalCone",
               "fingerprint": "40fb57fb869348ca9257828709ca8ac5fa2b62c645504ad5eac398358c02c6c4"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-f70b271bfc945ce28214b155597be28b",
+      "introduced": {
+        "commit": "4097f6fdf72a2b673c26209700e81da997fbe9a9",
+        "date": "2026-12-17",
+        "path": "OptimizationDynamics/Complexity/Certificates/SignedBounds.lean",
+        "declaration_token": "nonneg_sum_of_signed_lower",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Certificates.SignedBounds.nonneg_sum_of_signed_lower",
+      "bindings": [
+        "OptimizationDynamics.Certificates.SignedBounds.nonneg_sum_of_signed_lower"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "True-cost nonnegativity from signed interval certificates",
+          "statement": "A nonnegative signed lower certificate proves nonnegativity of the\ntrue difference. Equal terms may be cancelled before supplying coefficients. ",
+          "assumptions": [
+            "Parameter ι: Type u_1",
+            "Parameter s: Finset ι",
+            "Parameter coefficient: ι → ℝ",
+            "Parameter lower: ι → ℝ",
+            "Parameter upper: ι → ℝ",
+            "Parameter value: ι → ℝ",
+            "Hypothesis hlo: ∀ i ∈ s, lower i ≤ value i",
+            "Hypothesis hhi: ∀ i ∈ s, value i ≤ upper i",
+            "Hypothesis hcertificate: 0 ≤ ∑ i ∈ s, OptimizationDynamics.Certificates.SignedBounds.lowerTerm (coefficient i) (lower i) (upper i)"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "This is classical signed interval evaluation: positive coefficients use lower endpoints and negative coefficients use upper endpoints. Finite-sum order then transfers a nonnegative certificate to the true signed sum. No new interval-arithmetic or generic dynamic-programming theorem is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Certificates.SignedBounds.nonneg_sum_of_signed_lower; source attribution and exact elaborated type",
+                "date": "2026-12-17",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/4097f6fdf72a2b673c26209700e81da997fbe9a9/OptimizationDynamics/Complexity/Certificates/SignedBounds.lean#L48"
+              },
+              {
+                "source": "Pinned formal interfaces and direct mathematical comparison; no external literature search",
+                "query": "Pinned ordered-real multiplication and Finset.sum_le_sum interfaces used in direct proof reconstruction; generic signed interval bounds are classical.",
+                "date": "2026-12-17",
+                "url": "https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/Order/BigOperators/Group/Finset.lean"
+              }
+            ],
+            "limitations": "Source comparison is limited to the stated pinned interfaces and direct mathematical arguments, not an exhaustive priority search. The formal result covers its displayed scalar or integer-root hypotheses. The planar realization, path-to-coefficient transformation, full polygon enumeration and executable controller are separate written/executable checks. No universal resource optimum, human review, authorship inference or publication approval is implied.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted direct proof reconstruction and comparison with pinned Mathlib interfaces; no external priority search",
+            "potential_contribution": "A reusable proof interface for true-cost domination after common-term cancellation; the underlying scalar inequality is established mathematics."
+          },
+          "version": 1,
+          "formal_statement": "∀ {ι : Type u_1} (s : Finset.{u_1} ι) (coefficient lower upper value : ι → Real),\n  (∀ (i : ι),\n      @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)\n          (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) s i →\n        @LE.le.{0} Real Real.instLE (lower i) (value i)) →\n    (∀ (i : ι),\n        @Membership.mem.{u_1, u_1} ι (Finset.{u_1} ι)\n            (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} ι) ι (@Finset.instSetLike.{u_1} ι)) s i →\n          @LE.le.{0} Real Real.instLE (value i) (upper i)) →\n      @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))\n          (∑ i ∈ s, OptimizationDynamics.Certificates.SignedBounds.lowerTerm (coefficient i) (lower i) (upper i)) →\n        @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))\n          (∑ i ∈ s, @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (coefficient i) (value i))",
+          "statement_fingerprint": "30b36894f28944a9afec3d33f6e7e7676d9a0ca1ad51bae77773c0d44fb0ecb8",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "4097f6fdf72a2b673c26209700e81da997fbe9a9",
+            "path": "OptimizationDynamics/Complexity/Certificates/SignedBounds.lean",
+            "line": 48,
+            "end_line": 56,
+            "source_sha256": "97f1df1c10c3dfa773cc1b932189bdd24a6702ed9e6c2089fc2bc83c519dbee8",
+            "declaration": "OptimizationDynamics.Certificates.SignedBounds.nonneg_sum_of_signed_lower",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "c024875c19b8ad802c3121ed3d9a83e0c53d4258ce7c61fe09fa1ab4fb37fe4e",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.Certificates.SignedBounds.lowerTerm",
+              "fingerprint": "e17236f1aaee9617ea8784aefc45a65963a95972870d2db2b4ceeb494bf84f3d"
             }
           ],
           "dependency_pins": [

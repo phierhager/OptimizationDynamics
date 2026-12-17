@@ -57,6 +57,16 @@ when to refine. Both computations are part of complete execution.
 The reusable Lean dominance theorem supplies the order-theoretic step;
 the complete planar enumeration and Python program are not Lean verified.
 
+The permanent formal interfaces are:
+
+| Guarantee | Permanent ID | Assessment |
+| --- | --- | --- |
+| Signed finite-sum lower bound | ODR-698a349c4f4f543e846b5f10c923c6f8 | Classical; originality not claimed |
+| Nonnegative true difference from a signed certificate | ODR-f70b271bfc945ce28214b155597be28b | Classical; originality not claimed |
+| Strict finite fractional-part endpoint | ODR-af65f1e42e635d8481c140c5d60b8505 | Classical; originality not claimed |
+| First half-open dyadic gap for the two irrational runners | ODR-10f956d6559a5734a48eb9beaf8112f8 | Exact scoped characterization; priority unassessed, confidence low |
+| Proportional roots from checked square products | ODR-635afc836530538dab403195059ee7d0 | Classical; originality not claimed |
+
 ## Accuracy fallback and limits
 
 The producer begins at zero bits, eight bits, or the existing intrinsic

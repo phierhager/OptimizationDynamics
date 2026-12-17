@@ -228,3 +228,30 @@ reports, claimed inequalities and code have not been independently verified
 here. It neither supplies the missing Ulam edition nor closes the released
 Lean-archive replay gap. None of its claims is used as an optimization
 assumption or as evidence of a new arithmetic inequality.
+
+## Numerical square roots and residual certificates
+
+- **CPYTHON-ISQRT:** CPython 3.12.14,
+  [pinned `mathmodule.c`](https://github.com/python/cpython/blob/2abcf904b8dac8c999d2b3aac76681abb333798a/Modules/mathmodule.c#L1487-L1570),
+  integer-root commentary and initial proof sketch at lines 1487–1570 read.
+  It explicitly describes adaptive integer Newton iteration, a final correction
+  and an earlier Lean proof. The linked proof is not replayed here. These are
+  established techniques, including when the local interface uses a supplied seed.
+- **GMP-ROOT-ALGORITHM:** GNU MP,
+  [pinned manual source](https://github.com/gmp-mirror/gmp/blob/4b3b66d3328e390af894b97e0438aed90c3305be/doc/gmp.texi#L9133-L9220),
+  complete **Square Root Algorithm** section read. It credits Paul Zimmermann's
+  Karatsuba square-root algorithm and describes the recursive root/remainder,
+  division estimate and one-step correction. The manual snapshot is distinct
+  from the measured GMP 6.3.0 binary. Native internal allocation and asymptotic
+  costs are not independently verified by the local explicit-integer counters.
+- **ZIMMERMANN-ROOT / BERTOT-MAGAUD-ZIMMERMANN:** *Karatsuba Square Root*,
+  INRIA RR-3805 (1999), and *A Proof of GMP Square Root*, JAR 29 (2002),
+  225–252 / INRIA RR-4475. Metadata and report links in the pinned GMP manual's
+  references at lines 10940–10944 and 11032–11038 read; primary reports unread.
+  They remain required comparisons before a mathematical priority claim.
+
+The [residual-root study](residual_roots.md) uses the already inspected
+Mathlib `Nat.eq_sqrt`, `le_sqrt`, `size_le` and `lt_size` interfaces.
+Its exact certificate is a ring rearrangement; a small correction estimate
+does not establish a new general square-root algorithm. Priority of the
+specific resource envelope remains unassessed.

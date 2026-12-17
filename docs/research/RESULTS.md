@@ -137,6 +137,8 @@ See [the selective error theorem and constructions](arithmetic_precision.md).
 | D-30 | Exact integer-scale and dyadic-band characterizations, Lean proofs | For every natural x and integer t>=1, floor(t sqrt(x²+1))+1<=floor(t sqrt(x²+4)) iff x<2t. Throughout 2^H<=x<2^(H+1), the dyadic predicate holds iff H<=p, with no upper restriction on p | [Proof and scope](squared_selection.md). Generalizes D-28's power-of-two fixture using classical integer-root inequalities. Precise formulation's mathematical priority is unassessed; no unrestricted comparison or optimization lower bound |
 | D-31 | Classical weighted-root equivalence, Lean proof; versioned executable filter | For nonnegative weights and radicands, a sqrt(q)<=b sqrt(r) iff a²q<=b²r. After path-term cancellation leaves two opposite-signed terms, exact integer products can certify true-cost domination without finer root intervals | [Algorithm and resource contract](squared_selection.md). Four v2 policies, including a one-pass full-accuracy control, and an independent checker charge every product and its bit length. Tests certify the near-tie fixtures in one solve, including 64/256 receiver multiplicities. General multiradical comparisons retain the accuracy fallback; feasibility alone establishes no runtime or global peak-precision improvement |
 | D-32 | Measured internal frontier; all 396 workers and 16,071 quotas admitted | On the 256-receiver, three-site H=4096 near tie, product-eight certifies all 257 optima with one solve: median 0.692360 seconds, VmHWM 23,416,832 bytes and proof 2,901,776 bytes, versus the best earlier adaptive exact control's 0.970009 seconds, 28,930,048 bytes and 3,040,066 bytes | [All eleven policies and raw ranges](squared_selection.md). The stronger one-pass full-accuracy reuse control has median 0.683103 seconds and 25,120,768 sampled VmHWM bytes. Product-eight trades 1.36 percent higher observed time for 6.78 percent less sampled memory; ranges overlap and proof sizes differ only 18 bytes. Output arguments remain 16,403 bits. Earlier policies win elsewhere; three shared-host repeats, no global optimum, external-solver or application claim |
+| D-33 | Classical residual square-root certificate and one-correction rule, Lean proofs | Recentered inequalities certify the exact scaled root; a rational correction bracket of width at most one permits one quotient estimate and at most one decrement | [Contract and proof](residual_roots.md). General integer-root and remainder techniques are established. Supplied integer parts are validated; recovering them from an arbitrary radicand is a separate cost. Wider brackets use an expanded-root fallback |
+| D-34 | Restricted resource envelope, Lean proof; priority unassessed | For H>=9, 2^H<=r<2^(H+1), d<=4 and t=512*2^H, the correction is at most 1024 and every candidate residual product needs at most 2H+22 bits. The literal floor numerator needs at least 2H+10 bits; the expanded radicand needs at least 4H+19 bits | [Formal scope](residual_roots.md). Classical binary-size and root inequalities. Precision upper and lower bounds match in order for this explicit representation; opaque kernel internals, symbolic representations, general optimizers and runtime optimality are outside the theorem |
 
 ## Conjectures and resolutions
 
@@ -146,6 +148,11 @@ See [the selective error theorem and constructions](arithmetic_precision.md).
 
 
 ## Rejected or unsupported approaches
+
+- **F-63:** an unqualified single-correction estimate can be wrong. For
+  r=1,d=2,t=16 it returns 31 instead of floor(16 sqrt(3))=27. The Lean
+  regression rejects dropping the rational-bracket condition. Large
+  remainders and excess requested precision retain the charged fallback.
 
 - **F-62:** a speed difference against full-accuracy normalization need
   not come from the new product comparison. On the largest scaled irregular

@@ -21,6 +21,7 @@ public import OptimizationDynamics.Complexity.Precision.DyadicBracket
 public import OptimizationDynamics.Complexity.Precision.HalfOpenRounding
 public import OptimizationDynamics.Complexity.Precision.OrderedProx
 public import OptimizationDynamics.Complexity.Precision.RationalOrderedProx
+public import OptimizationDynamics.Complexity.Precision.ResidualRoot
 public import OptimizationDynamics.Complexity.Precision.RobustError
 public import OptimizationDynamics.Complexity.Precision.RootIntervalOrder
 public import OptimizationDynamics.Complexity.Precision.RootSeparation

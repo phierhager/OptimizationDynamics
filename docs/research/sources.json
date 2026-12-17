@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-16",
+  "checked_on": "2026-12-17",
   "openai_archive_commit": "d8a83e95f2784780115951f4e26343f0de305676",
   "sources": [
     {
@@ -521,6 +521,31 @@
         "lt_size_self, size_le, lt_size and size_pos, lines 72-93"
       ],
       "status": "Pinned formal binary-size calculus inspected and reused as established ingredients. Local norm-budget theorem and finite integer-frame application do not establish external mathematical priority.",
+      "external_kernel_replay": false
+    },
+    {
+      "key": "CPYTHON-ISQRT",
+      "title": "CPython integer square-root implementation and proof sketch",
+      "url": "https://github.com/python/cpython/blob/2abcf904b8dac8c999d2b3aac76681abb333798a/Modules/mathmodule.c",
+      "source_revision": "2abcf904b8dac8c999d2b3aac76681abb333798a",
+      "sha256": "436a01da195e3c2b9576a4b9188d5d62e9883e62e74f2d60bc55194bfce98281",
+      "read_sections": [
+        "Integer square-root description, equivalent Python algorithm, initial invariant proof sketch, lines 1487-1570"
+      ],
+      "status": "Primary implementation commentary read. Adaptive precision and the final one-step correction are established; its linked earlier Lean proof has not been retrieved or replayed here. Runtime baseline is CPython 3.12.14.",
+      "external_kernel_replay": false
+    },
+    {
+      "key": "GMP-ROOT-ALGORITHM",
+      "title": "GNU MP manual: Square Root Algorithm",
+      "url": "https://github.com/gmp-mirror/gmp/blob/4b3b66d3328e390af894b97e0438aed90c3305be/doc/gmp.texi",
+      "source_revision": "4b3b66d3328e390af894b97e0438aed90c3305be",
+      "sha256": "439989c6db1f4e387732f700ce14913bba604c56988bd5a0e2cea72c73b80a81",
+      "read_sections": [
+        "Square Root Algorithm section, lines 9133-9220: recursive high-part root, division estimate, signed remainder and one-step correction, documented multiplication costs and omitted remainder optimization",
+        "References at lines 10940-10944 and 11032-11038: Bertot-Magaud-Zimmermann and Zimmermann report metadata only"
+      ],
+      "status": "Pinned primary manual section read. General square-root/remainder arithmetic is credited as established. This manual snapshot is distinct from the GMP 6.3.0 measured binary; its internal complexity and allocation claims are not independently proved or measured here. Referenced primary reports have not been retrieved/read.",
       "external_kernel_replay": false
     }
   ]

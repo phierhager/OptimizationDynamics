@@ -19,6 +19,14 @@ formal statements and immutable proof revisions follow the
 
 ## Current mathematical and computational findings
 
+- **Residual numerical output:** the [near-square component](residual_roots.md)
+  replaces an expanded radicand with checked residual products. Three Lean
+  interfaces cover exactness, a conditional one-correction rule and a
+  representation-specific precision envelope: `2H+22` comparison bits versus
+  at least `4H+19` expanded-radicand bits, with literal output still requiring
+  at least `2H+10` bits. Five implemented controls include GMP and the cost
+  of recovering an unsupplied seed. The classical root method is credited;
+  complete-worker performance requires the prospective benchmark's admission.
 - **Exact products and interval limits:** the [versioned two-root filter](squared_selection.md)
   uses classical nonnegative squaring after cancellation. New Lean proofs
   characterize half-open separation at every positive integer scale and
@@ -142,6 +150,9 @@ true-cost filter interfaces; `Complexity/Precision/HalfOpenRounding` and
 `Complexity/Certificates/RadicalOrder` supplies nonnegative weighted-root
 order; `Complexity/Precision/RootIntervalOrder` extends the gap threshold to
 arbitrary integer scales and complete dyadic magnitude bands.
+`Complexity/Precision/ResidualRoot` supplies recentered scalar certificates,
+the one-correction rule and explicit near-square bit bounds. These numerical
+interfaces are independent of the geometric enumeration.
 `Geometry/MeanWidth/CoordinateBudget` supplies generic error composition.
 These modules do not claim a complete formal proof of the planar enumeration
 program. Executable certificates and their independent validators provide

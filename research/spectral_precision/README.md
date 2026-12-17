@@ -4,6 +4,13 @@ The [mathematical note](../../docs/research/arithmetic_precision.md) gives the
 contract, selective edge-error theorem, exact-distance examples and limitations.
 The existing `spectral_frontier` solver and checker are composed without edits.
 
+The [residual-root component](../../docs/research/residual_roots.md) studies
+literal numerical output for supplied near-squares. It leaves every earlier
+measured module unchanged. Five policies include GMP and separate seed-recovery
+controls. Certificate admission uses only the standard library; reproducing
+the declared numerical benchmark additionally requires
+`requirements-numerical.txt`. The benchmark refuses to overwrite saved evidence.
+
 ```sh
 python -m unittest discover -s research/spectral_precision -v
 python research/spectral_precision/audit_resources.py

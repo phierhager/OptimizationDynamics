@@ -15,6 +15,7 @@ from robust_paths import screen
 from runner_paths import pack_paths, solve_paths
 
 POLICIES = ("robust-zero", "robust-eight", "robust-word", "halfopen-word")
+SQUARED_POLICIES = ("squared-zero", "squared-eight", "squared-word", "squared-uniform")
 
 
 def edge_pairs(path: list) -> list:
@@ -22,8 +23,10 @@ def edge_pairs(path: list) -> list:
 
 
 def solve(instance: dict, epsilon: Q, method: str = "robust-word") -> dict:
-    if epsilon <= 0 or method not in POLICIES:
+    if epsilon <= 0 or method not in (*POLICIES, *SQUARED_POLICIES):
         raise ValueError("positive absolute tolerance and a supported decision policy required")
+    squared = method in SQUARED_POLICIES
+    family = method.replace("squared-", "robust-", 1) if squared else method
     receipt = recognize(instance)
     if receipt["kind"] == "site-limit":
         raise ValueError("more than 64 distinct original sites")
@@ -53,17 +56,17 @@ def solve(instance: dict, epsilon: Q, method: str = "robust-word") -> dict:
     k = 1 if all_exact or not halfopen else 2
     initial_bits = (
         max(0, 60 - (m * (1 + small_roots[max(max(row) for row in squares)])).bit_length())
-        if method in ("robust-word", "halfopen-word")
+        if family in ("robust-word", "halfopen-word")
         else 0
-        if method == "robust-zero"
+        if family == "robust-zero"
         else 8
     )
-    adaptive = True
+    adaptive = family != "robust-uniform"
     bits = min(initial_bits, absolute_bits) if adaptive else absolute_bits
     attempts = []
     while True:
         inner = solve_paths(vertices, locations, vertices.index((0, 0)), bits, k)
-        analysis = None if halfopen else screen(inner)
+        analysis = None if halfopen else screen(inner, squared=squared)
         statuses = []
         for row in inner["profiles"]:
             cost, path = row["best"][0]
@@ -130,7 +133,7 @@ def solve(instance: dict, epsilon: Q, method: str = "robust-word") -> dict:
             }
         )
     return {
-        "protocol": "robust-selection-v1",
+        "protocol": "robust-selection-v2" if squared else "robust-selection-v1",
         "instance": instance,
         "epsilon": str(epsilon),
         "method": method,
@@ -222,7 +225,7 @@ def solve(instance: dict, epsilon: Q, method: str = "robust-word") -> dict:
             "recognition_root_tests": receipt["recognition_tests"],
             "scale_root_tests": 1,
             "word_budget_root_tests": 0,
-            "nominal_cost_word_bits": 60 if method in ("robust-word", "halfopen-word") else 0,
+            "nominal_cost_word_bits": 60 if family in ("robust-word", "halfopen-word") else 0,
             "decision_matrix_roots": sum(
                 a["paths"]["resources"]["edge_square_root_classes"] for a in attempts
             ),
@@ -248,5 +251,26 @@ def solve(instance: dict, epsilon: Q, method: str = "robust-word") -> dict:
                 abs(t).bit_length() for x, y in vertices for t in (vx * x + vy * y, vx * y - vy * x)
             ),
             "gcd_divisions": sum(len(r["quotients"]) for r in receipt["gcd_trace"]),
+            **(
+                {
+                    "squared_comparisons": sum(
+                        a["screen"]["squared_comparisons"] for a in attempts
+                    ),
+                    "producer_squared_products": 2
+                    * sum(a["screen"]["squared_comparisons"] for a in attempts),
+                    "verification_squared_products": 2
+                    * sum(a["screen"]["squared_comparisons"] for a in attempts),
+                    "squared_product_bits": max(
+                        a["screen"]["squared_product_bits"] for a in attempts
+                    ),
+                    "squared_product_bits_bound": (
+                        m * m * max(max(row) for row in squares)
+                    ).bit_length()
+                    if any(a["screen"]["squared_comparisons"] for a in attempts)
+                    else 0,
+                }
+                if squared
+                else {}
+            ),
         },
     }

@@ -17,7 +17,9 @@ KINDS = ("literal", "interval", "cancelled", "signed", "class_cancelled", "unres
 
 
 class RootBounds:
-    def __init__(self, vertices: list, edges: list, bits: int, radical: int):
+    def __init__(
+        self, vertices: list, edges: list, bits: int, radical: int, *, squared: bool = False
+    ):
         self.norms = [
             [radical * ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) for b in vertices]
             for a in vertices
@@ -31,7 +33,9 @@ class RootBounds:
         self.cache = {}
         self.classes, self.representatives = {}, []
         self.class_pairs, self.class_product_bits = 0, 0
-        self.counts = {p: dict.fromkeys(KINDS, 0) for p in ("local", "terminal")}
+        self.squared, self.square_tests, self.square_bits = squared, 0, 0
+        kinds = (*KINDS, "squared", "squared_reversed") if squared else KINDS
+        self.counts = {p: dict.fromkeys(kinds, 0) for p in ("local", "terminal")}
 
     def proportional_zero(self, coefficients: dict) -> bool:
         """Independently check two reduced squares rather than sqrt(q*r)."""
@@ -90,6 +94,15 @@ class RootBounds:
         if hi < 0:
             self.counts[phase]["reversed"] += 1
             return False
+        terms = sorted(coefficients.items()) if self.squared else []
+        if len(terms) == 2 and terms[0][1] * terms[1][1] < 0:
+            (q, c), (r, d) = terms
+            first, second = q * c * c, r * d * d
+            self.square_tests += 1
+            self.square_bits = max(self.square_bits, first.bit_length(), second.bit_length())
+            answer = first >= second if c > 0 else second >= first
+            self.counts[phase]["squared" if answer else "squared_reversed"] += 1
+            return answer
         if self.proportional_zero(coefficients):
             self.counts[phase]["class_cancelled"] += 1
             return True
@@ -124,7 +137,9 @@ class VerifiedCover:
         return answer
 
 
-def verify_paths(inner: dict, points: list, direction: list, radical: int = 1) -> dict:
+def verify_paths(
+    inner: dict, points: list, direction: list, radical: int = 1, *, squared: bool = False
+) -> dict:
     if inner["protocol"] == "runner-paths-compact-v1":
         inner = expand_paths(inner, points, direction, radical)
     require(inner["protocol"] == "runner-paths-v1", "unknown runner protocol")
@@ -183,7 +198,7 @@ def verify_paths(inner: dict, points: list, direction: list, radical: int = 1) -
             path_cache[path] = count, flag, cost
         return path_cache[path]
 
-    bounds = RootBounds(vertices, edges, bits, radical)
+    bounds = RootBounds(vertices, edges, bits, radical, squared=squared)
     local_ok = True
     certified = []
     terminals = {((anchor,), 0, mass[anchor])}
@@ -312,5 +327,13 @@ def verify_paths(inner: dict, points: list, direction: list, radical: int = 1) -
             "class_sum_bits_bound": (2 * m * max(bounds.floors)).bit_length()
             if bounds.classes
             else 0,
+            **(
+                {
+                    "squared_comparisons": bounds.square_tests,
+                    "squared_product_bits": bounds.square_bits,
+                }
+                if squared
+                else {}
+            ),
         },
     }

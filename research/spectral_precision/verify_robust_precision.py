@@ -23,12 +23,22 @@ from verify_selection_precision import verify_any as verify_previous
 
 
 def verify(case: dict) -> dict:
-    require(case["protocol"] == "robust-selection-v1", "unknown selection precision protocol")
-    epsilon, method = Q(case["epsilon"]), case["method"]
     require(
-        epsilon > 0 and method in ("robust-zero", "robust-eight", "robust-word", "halfopen-word"),
+        case["protocol"] in ("robust-selection-v1", "robust-selection-v2"),
+        "unknown selection precision protocol",
+    )
+    use_squared = case["protocol"] == "robust-selection-v2"
+    epsilon, method = Q(case["epsilon"]), case["method"]
+    allowed = (
+        ("squared-zero", "squared-eight", "squared-word", "squared-uniform")
+        if use_squared
+        else ("robust-zero", "robust-eight", "robust-word", "halfopen-word")
+    )
+    require(
+        epsilon > 0 and method in allowed,
         "invalid policy contract",
     )
+    family = method.replace("squared-", "robust-", 1) if use_squared else method
     receipt = case["recognition"]
     scale, sites, divisions, recognition_tests = check_recognition(case["instance"], receipt)
     require(receipt["kind"] != "site-limit", "unsupported exact geometry size")
@@ -59,12 +69,12 @@ def verify(case: dict) -> dict:
     multiplicity = 1 if exact or not halfopen else 2
     start = (
         max(0, 60 - (m * (1 + small_roots[max(max(row) for row in norms)])).bit_length())
-        if method in ("robust-word", "halfopen-word")
+        if family in ("robust-word", "halfopen-word")
         else 0
-        if method == "robust-zero"
+        if family == "robust-zero"
         else 8
     )
-    adaptive = True
+    adaptive = family != "robust-uniform"
     expected_bits = min(start, limit) if adaptive else limit
     attempts = case["attempts"]
     require(bool(attempts), "missing decision attempts")
@@ -79,7 +89,7 @@ def verify(case: dict) -> dict:
         if halfopen:
             checked = {"paths": verify_coarse_paths(inner, points, direction), "screen": None}
         else:
-            checked = verify_paths(inner, points, direction)
+            checked = verify_paths(inner, points, direction, squared=use_squared)
         audits.append(checked["paths"])
         analysis = checked["screen"]
         screens.append(analysis)
@@ -214,7 +224,7 @@ def verify(case: dict) -> dict:
         "recognition_root_tests": recognition_tests,
         "scale_root_tests": 1,
         "word_budget_root_tests": 0,
-        "nominal_cost_word_bits": 60 if method in ("robust-word", "halfopen-word") else 0,
+        "nominal_cost_word_bits": 60 if family in ("robust-word", "halfopen-word") else 0,
         "decision_matrix_roots": sum(a["edge_square_root_classes"] for a in audits),
         "decision_root_input_bits": max(
             (max(max(row) for row in norms) << (2 * inner["edge_bits"])).bit_length()
@@ -236,6 +246,19 @@ def verify(case: dict) -> dict:
             abs(v).bit_length() for x, y in vertices for v in (vx * x + vy * y, vx * y - vy * x)
         ),
         "gcd_divisions": divisions,
+        **(
+            {
+                "squared_comparisons": sum(a["squared_comparisons"] for a in screens),
+                "producer_squared_products": sum(2 * a["squared_comparisons"] for a in screens),
+                "verification_squared_products": sum(2 * a["squared_comparisons"] for a in screens),
+                "squared_product_bits": max(a["squared_product_bits"] for a in screens),
+                "squared_product_bits_bound": (m * m * max(max(row) for row in norms)).bit_length()
+                if any(a["squared_comparisons"] for a in screens)
+                else 0,
+            }
+            if use_squared
+            else {}
+        ),
     }
     same(case["resources"], resources, "incorrect separated resource accounting")
     return {
@@ -253,7 +276,7 @@ def verify(case: dict) -> dict:
 
 
 def verify_any(case: dict) -> dict:
-    if case["protocol"] != "robust-selection-v1":
+    if case["protocol"] not in ("robust-selection-v1", "robust-selection-v2"):
         return verify_previous(case)
     report = verify(case)
     inner = case["attempts"][-1]["paths"]

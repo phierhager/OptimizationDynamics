@@ -17,7 +17,7 @@ KINDS = ("literal", "interval", "cancelled", "signed", "class_cancelled", "unres
 
 
 class Bounds:
-    def __init__(self, inner: dict):
+    def __init__(self, inner: dict, *, squared: bool = False):
         self.vertices = inner["geometry"]["vertices"]
         self.bits = inner["edge_bits"]
         self.edges = inner["geometry"]["edge_units"]
@@ -33,7 +33,9 @@ class Bounds:
         self.signatures = {}
         self.classes, self.representatives = {}, []
         self.class_pairs, self.class_product_bits = 0, 0
-        self.counts = {phase: dict.fromkeys(KINDS, 0) for phase in ("local", "terminal")}
+        self.squared, self.square_tests, self.square_bits = squared, 0, 0
+        kinds = (*KINDS, "squared", "squared_reversed") if squared else KINDS
+        self.counts = {phase: dict.fromkeys(kinds, 0) for phase in ("local", "terminal")}
 
     def class_zero(self, coefficients: dict) -> bool:
         """Use integer square certificates, without factorization or rational sums."""
@@ -82,6 +84,18 @@ class Bounds:
         if upper < 0:
             self.counts[phase]["reversed"] += 1
             return False
+        if self.squared and len(delta) == 2:
+            positive = [(q, c) for q, c in delta.items() if c > 0]
+            negative = [(q, -c) for q, c in delta.items() if c < 0]
+            if len(positive) == len(negative) == 1:
+                q, c = positive[0]
+                r, d = negative[0]
+                left, right = c * c * q, d * d * r
+                self.square_tests += 1
+                self.square_bits = max(self.square_bits, left.bit_length(), right.bit_length())
+                good = left >= right
+                self.counts[phase]["squared" if good else "squared_reversed"] += 1
+                return good
         if self.class_zero(delta):
             self.counts[phase]["class_cancelled"] += 1
             return True
@@ -122,10 +136,10 @@ class Cover:
         return self.bounds.cancelled_bound(path, coarse[j][1], self.closed, phase)
 
 
-def screen(inner: dict) -> dict:
+def screen(inner: dict, *, squared: bool = False) -> dict:
     if inner["protocol"] != "runner-paths-v1" or inner["multiplicity"] != 1:
         raise ValueError("expanded onefold paths required")
-    bounds = Bounds(inner)
+    bounds = Bounds(inner, squared=squared)
     grid = inner["geometry"]
     geometry = COUNT_GRID.Geometry(grid)
     vertices, edges = grid["vertices"], grid["edge_units"]
@@ -199,4 +213,9 @@ def screen(inner: dict) -> dict:
         "class_sum_bits_bound": (2 * len(vertices) * max(bounds.roots)).bit_length()
         if bounds.classes
         else 0,
+        **(
+            {"squared_comparisons": bounds.square_tests, "squared_product_bits": bounds.square_bits}
+            if squared
+            else {}
+        ),
     }

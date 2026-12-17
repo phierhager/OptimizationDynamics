@@ -9,6 +9,7 @@ public import OptimizationDynamics.Complexity
 public import OptimizationDynamics.Complexity.Certificates.Dominance
 public import OptimizationDynamics.Complexity.Certificates.FiniteCut
 public import OptimizationDynamics.Complexity.Certificates.RadicalClasses
+public import OptimizationDynamics.Complexity.Certificates.RadicalOrder
 public import OptimizationDynamics.Complexity.Certificates.SignedBounds
 public import OptimizationDynamics.Complexity.Certificates.TwoCover
 public import OptimizationDynamics.Complexity.Interpolation.Gram
@@ -21,6 +22,7 @@ public import OptimizationDynamics.Complexity.Precision.HalfOpenRounding
 public import OptimizationDynamics.Complexity.Precision.OrderedProx
 public import OptimizationDynamics.Complexity.Precision.RationalOrderedProx
 public import OptimizationDynamics.Complexity.Precision.RobustError
+public import OptimizationDynamics.Complexity.Precision.RootIntervalOrder
 public import OptimizationDynamics.Complexity.Precision.RootSeparation
 public import OptimizationDynamics.Complexity.Precision.RunnerIsolation
 public import OptimizationDynamics.Complexity.Precision.SelectiveRounding

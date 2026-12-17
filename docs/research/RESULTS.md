@@ -134,6 +134,8 @@ See [the selective error theorem and constructions](arithmetic_precision.md).
 | D-27 | Classical signed-bound and proportional-root lemmas, Lean proofs; candidate certificate composition | True-cost onefold covers compose under the existing dominance simulation. Signed integer intervals, common-term cancellation and checked square products certify tied quota optima without a distinct runner-up gap. Four new classical theorem interfaces have permanent IDs in the [study](robust_selection.md) | No originality claimed for interval arithmetic, square-root algebra or dominance. Priority of the specialized all-quota composition is unassessed. Full geometry and Python correctness remain independently checked executable evidence, distinct from the component Lean proofs. Unresolved comparisons retain the accuracy fallback |
 | D-28 | Exact half-open certificate threshold, universal Lean proof | For H>=1 and p<=H, floor(2^p sqrt(2^(2H)+1))+1<=floor(2^p sqrt(2^(2H)+4)) iff p=H. Rational planar sites (2^H,1),(2^H,2) realize the two irrational runners | ODR-10f956d6559a5734a48eb9beaf8112f8. Classical root inequalities; exact formulation's priority unassessed with low confidence. This survives half-open endpoint strengthening but bounds only independent root-interval separation. Comparing squared norms immediately orders the singleton distances; no unrestricted precision or optimization lower bound |
 | D-29 | Measured proof/memory versus computation tradeoff; 210 jobs and 3,465 quotas admitted | Each true-cost policy certifies all 165 quotas on ten inputs, versus 161 for each twofold control. At L=4096, word onefold uses 517,331 versus 664,893 proof bytes and 22,683,648 versus 25,567,232 sampled VmHWM bytes, with 4,960 versus 9,020 labels | [All seven controls and raw receipts](robust_selection.md). The half-open twofold control is faster: 1.077230 versus 1.306596 seconds. Direct accuracy-only takes 0.684119 seconds. All extra screening, failed refinements, class roots/gcds and high-bit numerical outputs are charged. Three shared-host repeats; internal tradeoff, no general runtime, state-of-the-art, energy, physical-communication or application improvement |
+| D-30 | Exact integer-scale and dyadic-band characterizations, Lean proofs | For every natural x and integer t>=1, floor(t sqrt(x²+1))+1<=floor(t sqrt(x²+4)) iff x<2t. Throughout 2^H<=x<2^(H+1), the dyadic predicate holds iff H<=p, with no upper restriction on p | [Proof and scope](squared_selection.md). Generalizes D-28's power-of-two fixture using classical integer-root inequalities. Precise formulation's mathematical priority is unassessed; no unrestricted comparison or optimization lower bound |
+| D-31 | Classical weighted-root equivalence, Lean proof; versioned executable filter | For nonnegative weights and radicands, a sqrt(q)<=b sqrt(r) iff a²q<=b²r. After path-term cancellation leaves two opposite-signed terms, exact integer products can certify true-cost domination without finer root intervals | [Algorithm and resource contract](squared_selection.md). Four v2 policies, including a one-pass full-accuracy control, and an independent checker charge every product and its bit length. Tests certify the near-tie fixtures in one solve, including 64/256 receiver multiplicities. General multiradical comparisons retain the accuracy fallback; feasibility alone establishes no runtime or global peak-precision improvement |
 
 ## Conjectures and resolutions
 
@@ -144,6 +146,13 @@ See [the selective error theorem and constructions](arithmetic_precision.md).
 
 ## Rejected or unsupported approaches
 
+- **F-60:** two-term exact order does not make arbitrary coarse onefold
+  pruning correct. On the unscaled 32-site input, the v2 filter still has
+  unresolved comparisons at a deliberately loose zero-bit accuracy cap.
+  Exact square products do not decide a general sum of radical terms;
+  failed covers remain recorded and cannot authorize exact selection.
+  The high-bit near-tie tests also charge 8,195-bit products, so zero
+  fractional decision precision is not zero total integer precision.
 - **F-59:** half-open endpoints do not remove every intrinsic interval
   bottleneck. On D-28's two irrational runners with H=128, both half-open
   twofold and word-initialized true-cost onefold require p=128 and nine

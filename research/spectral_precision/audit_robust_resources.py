@@ -10,6 +10,7 @@ import math
 import re
 import statistics
 import subprocess
+from dataclasses import dataclass
 from fractions import Fraction as Q
 from pathlib import Path
 
@@ -127,26 +128,51 @@ COHORT = (
 )
 
 
+@dataclass(frozen=True)
+class ResourceStudy:
+    """Pin the protocol, policy cohort and complete source closure of one study."""
+
+    protocol: str
+    policies: tuple[str, ...]
+    sources: frozenset[str]
+    formal: frozenset[str]
+    cohort: tuple[tuple[str, int, str, str], ...]
+    historical_commit: str | None = None
+
+
+ROBUST_STUDY = ResourceStudy(
+    "robust-selection-resources-v1",
+    POLICIES,
+    frozenset(EXPECTED_SOURCES),
+    frozenset(FORMAL_FILES),
+    COHORT,
+    HISTORICAL_POLICY_COMMIT,
+)
+
+
 def restore_worker(config: dict, run: dict) -> dict:
     """Rebuild the exact full worker whose JSON was measured and received."""
     return {**config["proof"], **run["worker"]}
 
 
-def audit_ledger(ledger: dict, *, check_sources: bool = True) -> dict:
+def audit_ledger(
+    ledger: dict, *, check_sources: bool = True, study: ResourceStudy = ROBUST_STUDY
+) -> dict:
     """Check source provenance, all shared proofs and every raw worker receipt."""
     require(
-        ledger["protocol"] == "robust-selection-resources-v1",
+        ledger["protocol"] == study.protocol,
         "unknown selection resource protocol",
     )
-    same(ledger["policy_order"], list(POLICIES), "incorrect selection policy cohort")
+    same(ledger["policy_order"], list(study.policies), "incorrect selection policy cohort")
     require(
-        set(ledger["implementation_sha256"]) == EXPECTED_SOURCES,
+        set(ledger["implementation_sha256"]) == study.sources,
         "incorrect selection source closure",
     )
-    require(set(ledger["formal_support_sha256"]) == FORMAL_FILES, "incorrect formal source closure")
+    require(set(ledger["formal_support_sha256"]) == study.formal, "incorrect formal source closure")
     commit = ledger["base_source_commit"]
     require(bool(re.fullmatch(r"[0-9a-f]{40}", commit)), "invalid selection source commit")
-    require(commit == HISTORICAL_POLICY_COMMIT, "historical study source revision changed")
+    if study.historical_commit is not None:
+        require(commit == study.historical_commit, "historical study source revision changed")
     if check_sources:
         require(
             subprocess.run(
@@ -163,7 +189,11 @@ def audit_ledger(ledger: dict, *, check_sources: bool = True) -> dict:
             # This measured revision remains reproducible from immutable Git
             # blobs while its four policy modules acquire versioned extensions.
             # Frozen dependencies and every other revision still match live files.
-            if commit != HISTORICAL_POLICY_COMMIT or name not in EVOLVABLE_POLICY_FILES:
+            historical_policy = (
+                commit == study.historical_commit == HISTORICAL_POLICY_COMMIT
+                and name in EVOLVABLE_POLICY_FILES
+            )
+            if not historical_policy:
                 require(
                     hashlib.sha256((HERE.parent.parent / name).read_bytes()).hexdigest() == digest,
                     f"selection source changed: {name}",
@@ -173,9 +203,11 @@ def audit_ledger(ledger: dict, *, check_sources: bool = True) -> dict:
                 hashlib.sha256(blob).hexdigest() == digest, "immutable selection source differs"
             )
     rows = ledger["measurements"]
-    require(len(rows) == len(COHORT), "missing selection workload")
+    require(len(rows) == len(study.cohort), "missing selection workload")
     jobs, quotas, exact_jobs, exact_quotas, unique, largest = 0, 0, 0, 0, 0, Q()
-    for index, (row, (name, n, tolerance, digest)) in enumerate(zip(rows, COHORT, strict=True)):
+    for index, (row, (name, n, tolerance, digest)) in enumerate(
+        zip(rows, study.cohort, strict=True)
+    ):
         require(
             row["name"] == name and row["receivers"] == n == len(row["instance"]["points"]),
             "incorrect selection case size",
@@ -188,14 +220,14 @@ def audit_ledger(ledger: dict, *, check_sources: bool = True) -> dict:
         require(Q(row["epsilon"]) == epsilon, "selection case tolerance changed")
         order = [
             list(
-                POLICIES[(index + 2 * r) % len(POLICIES) :]
-                + POLICIES[: (index + 2 * r) % len(POLICIES)]
+                study.policies[(index + 2 * r) % len(study.policies) :]
+                + study.policies[: (index + 2 * r) % len(study.policies)]
             )
             for r in range(3)
         ]
         same(row["run_order"], order, "incorrect complete-worker run order")
         configs = row["configurations"]
-        require(set(configs) == set(POLICIES), "missing selection comparison")
+        require(set(configs) == set(study.policies), "missing selection comparison")
         quota_intervals = [[] for _ in range(n + 1)]
         for method, config in configs.items():
             runs = config["runs3"]
@@ -223,6 +255,8 @@ def audit_ledger(ledger: dict, *, check_sources: bool = True) -> dict:
                         if method == "direct-physical"
                         else "separated-selection-v1"
                         if method in ("uniform-one", "word-gap")
+                        else "robust-selection-v2"
+                        if method.startswith("squared-")
                         else "robust-selection-v1"
                     )
                     and certificate["method"] == method,

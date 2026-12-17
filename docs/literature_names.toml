@@ -2,6 +2,9 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.Certificates.RadicalOrder.weighted_sqrt_le_iff" = "Nonnegative weighted-root order by exact square products"
+"OptimizationDynamics.Precision.RootIntervalOrder.halfopen_gap_iff" = "Exact half-open root-interval threshold at arbitrary integer scales"
+"OptimizationDynamics.Precision.RootIntervalOrder.dyadic_band_gap_iff" = "First half-open root-interval gap throughout a dyadic magnitude band"
 "OptimizationDynamics.Certificates.RadicalClasses.sqrt_proportional_of_square" = "Square-root proportionality from checked square products"
 "OptimizationDynamics.Certificates.SignedBounds.nonneg_sum_of_signed_lower" = "True-cost nonnegativity from signed interval certificates"
 "OptimizationDynamics.Precision.SelectiveRounding.sum_fract_lt_card" = "Strict floor-error endpoints for nonempty exceptional sets"

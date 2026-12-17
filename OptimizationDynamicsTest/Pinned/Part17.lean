@@ -384,3 +384,25 @@ info: OptimizationDynamics.Certificates.RadicalClasses.sqrt_proportional_of_squa
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.Certificates.RadicalClasses.sqrt_proportional_of_square
+
+/--
+info: OptimizationDynamics.Certificates.RadicalOrder.weighted_sqrt_le_iff : ∀ (a b q r : ℝ),
+  0 ≤ a → 0 ≤ b → 0 ≤ q → 0 ≤ r → (a * √q ≤ b * √r ↔ a ^ 2 * q ≤ b ^ 2 * r)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Certificates.RadicalOrder.weighted_sqrt_le_iff
+
+/--
+info: OptimizationDynamics.Precision.RootIntervalOrder.halfopen_gap_iff : ∀ (x t : ℕ),
+  1 ≤ t → (((x * x + 1) * (t * t)).sqrt + 1 ≤ ((x * x + 4) * (t * t)).sqrt ↔ x < 2 * t)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Precision.RootIntervalOrder.halfopen_gap_iff
+
+/--
+info: OptimizationDynamics.Precision.RootIntervalOrder.dyadic_band_gap_iff : ∀ (x H p : ℕ),
+  2 ^ H ≤ x →
+    x < 2 ^ (H + 1) → (((x * x + 1) * (2 ^ p * 2 ^ p)).sqrt + 1 ≤ ((x * x + 4) * (2 ^ p * 2 ^ p)).sqrt ↔ H ≤ p)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Precision.RootIntervalOrder.dyadic_band_gap_iff

@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 654 literature results, 8 tagged-original candidates, 282 folklore facts.
+Summary: 654 literature results, 8 tagged-original candidates, 285 folklore facts.
 
 ## Results from the literature
 
@@ -707,6 +707,7 @@ Novelty and theorem authorship require separate review in the [result registry](
 | `ODE.IsLocallyCaratheodoryLipschitz.add_forcing` | Independent locally integrable forcing preserves the original spatial Lipschitz data. |
 | `ODE.IsLocallyCaratheodoryLipschitz.add_linear_input` | Original drift data and a locally integrable input construct the driven field data. |
 | `OptimizationDynamics.Certificates.RadicalClasses.sqrt_proportional_of_square` | A square-product identity gives proportional nonnegative square roots. When r>0 the identity also justifies the coefficient k/r relative to sqrt(r). |
+| `OptimizationDynamics.Certificates.RadicalOrder.weighted_sqrt_le_iff` | Nonnegative weighted roots are ordered by their squared integer-compatible products. The sign hypotheses are essential before squaring. |
 | `OptimizationDynamics.Certificates.SignedBounds.nonneg_sum_of_signed_lower` | A nonnegative signed lower certificate proves nonnegativity of the true difference. Equal terms may be cancelled before supplying coefficients. |
 | `OptimizationDynamics.Certificates.SignedBounds.signed_sum_lower_le` | Signed interval evaluation is a lower bound for the true finite sum. |
 | `OptimizationDynamics.ConvexDuality.apply_sub_le_fenchelConjugateOn` | The defining Fenchel–Young lower bound, valid for arbitrary objectives. |
@@ -841,6 +842,8 @@ Novelty and theorem authorship require separate review in the [result registry](
 | `OptimizationDynamics.ParametricOptimization.measurable_minimumValue` | **Measurable minimum value with varying compact constraints.** No source topology, common compact bound, or minimizer is assumed. |
 | `OptimizationDynamics.Precision.DirectionalRounding.floor_scaled` | A coefficient just below its integer common-denominator multiple. |
 | `OptimizationDynamics.Precision.DirectionalRounding.partition_floor` | The exact total loss for any finite strictly positive rational partition. The common-denominator numerators are supplied, not numerically inferred. |
+| `OptimizationDynamics.Precision.RootIntervalOrder.dyadic_band_gap_iff` | Every natural magnitude in one dyadic band has the same first dyadic half-open gap. No upper bound on the queried precision p is required. |
+| `OptimizationDynamics.Precision.RootIntervalOrder.halfopen_gap_iff` | Exact threshold for independent half-open root intervals, at every positive integer scale. Both the boundary and the unbounded-scale case occur. |
 | `OptimizationDynamics.Precision.RootSeparation.dyadic_halfopen_gap_iff` | Up to the intrinsic bit height H, the first non-strict endpoint gap between these two irrational root intervals occurs exactly at p=H. |
 | `OptimizationDynamics.Precision.RunnerIsolation.ceil_sqrt_strict_gap_iff` | The upper integer-root endpoint lies strictly below the runner-up exactly at scales t >= 2x. This characterizes this interval-separation test. |
 | `OptimizationDynamics.Precision.SelectiveRounding.half_sum_floor_error_le` | A half-perimeter floor certificate charges only its nonexact edges. Exactness outside the exceptional set is an explicit hypothesis. |

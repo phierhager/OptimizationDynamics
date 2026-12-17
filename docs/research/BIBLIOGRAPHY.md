@@ -208,6 +208,17 @@ not an audited primary adaptive-FPL theorem.
   [true-cost covers](robust_selection.md). Grouping scalar roots by rational
   proportionality is classical; no new radical-algebra theorem is claimed.
 
+The [weighted-root comparison study](squared_selection.md) additionally
+uses the pinned real-root source at lines 175–240, read for square identities
+and monotonicity, and the pinned
+[nonnegative squaring order](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/Order/GroupWithZero/Basic.lean#L748-L760),
+read at lines 748–760. Squaring two nonnegative weighted roots is classical;
+no new radical-comparison principle is claimed. The natural-root source's
+`eq_sqrt` and `le_sqrt` also give the exact integer-scale threshold and its
+dyadic-band corollary. Their precise formulation's priority is unassessed;
+these local source comparisons are not an external sum-of-square-roots
+literature search.
+
 ## Absolute-shtuka secondary reading boundary
 
 The complete README of [Absolute shtuka gauntlet](https://github.com/tobiasosborne/absolute-shtuka-gauntlet/tree/072c6d5fe1b45ef032308c5cb1b3fab1833ee1d6)

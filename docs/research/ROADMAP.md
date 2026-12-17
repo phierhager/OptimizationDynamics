@@ -19,6 +19,14 @@ formal statements and immutable proof revisions follow the
 
 ## Current mathematical and computational findings
 
+- **Exact products and interval limits:** the [versioned two-root filter](squared_selection.md)
+  uses classical nonnegative squaring after cancellation. New Lean proofs
+  characterize half-open separation at every positive integer scale and
+  throughout complete dyadic magnitude bands. Independent tests certify
+  the near-tie controls in one solve while reporting full product bit
+  heights. Complete-worker measurement must determine whether this improves
+  computation after adding the new checks; general multiradical cases still
+  require refinement or the accuracy fallback.
 - **True-cost pruning and ties:** [onefold covers](robust_selection.md)
   use signed bounds and checked proportional roots to certify all quotas
   on ten inputs, including optima missed by both twofold controls. Four
@@ -128,6 +136,9 @@ exact integer-root threshold.
 `Complexity/Certificates/SignedBounds` and `RadicalClasses` supply the scalar
 true-cost filter interfaces; `Complexity/Precision/HalfOpenRounding` and
 `RootSeparation` supply strict endpoint and first-gap facts.
+`Complexity/Certificates/RadicalOrder` supplies nonnegative weighted-root
+order; `Complexity/Precision/RootIntervalOrder` extends the gap threshold to
+arbitrary integer scales and complete dyadic magnitude bands.
 `Geometry/MeanWidth/CoordinateBudget` supplies generic error composition.
 These modules do not claim a complete formal proof of the planar enumeration
 program. Executable certificates and their independent validators provide

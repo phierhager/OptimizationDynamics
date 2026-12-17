@@ -535,6 +535,8 @@ public import OptimizationDynamics.OptimalControl.EllipticGame
 public import OptimizationDynamics.OptimalControl.FiniteHorizon
 public import OptimizationDynamics.OptimalControl.IntervalShape
 public import OptimizationDynamics.OptimalControl.LinearQuadratic
+public import OptimizationDynamics.OptimalControl.MaterialDesign.Transmission
+public import OptimizationDynamics.OptimalControl.MaterialDesign.TwoCell
 public import OptimizationDynamics.OptimalControl.MeanFieldLinearQuadratic
 public import OptimizationDynamics.OptimalControl.Sobolev
 public import OptimizationDynamics.OptimalControl.SobolevGame

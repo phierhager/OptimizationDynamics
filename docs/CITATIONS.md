@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 686 literature results, 2 tagged-original candidates, 797 folklore facts.
+Summary: 686 literature results, 2 tagged-original candidates, 839 folklore facts.
 
 ## Results from the literature
 
@@ -1047,6 +1047,48 @@ Novelty and theorem authorship require separate review in the [result registry](
 | `OptimizationDynamics.Lions.hasLionsDerivativeAt_variance` | The original variance functional has the coherent Lions derivative `x ↦ 2*(x-mean μ)`. |
 | `OptimizationDynamics.Lions.law_identityVariable` | Every original real P2 law is exactly the law of its constructed canonical L² realization. |
 | `OptimizationDynamics.Lions.lipschitz_law` | The original native L² law map is one-Lipschitz into the existing W2 metric. |
+| `OptimizationDynamics.MaterialDesign.binary_cost_lt_low` | A single high-phase cell strictly improves original physical compliance compared with the all-low design. |
+| `OptimizationDynamics.MaterialDesign.binary_density_gap` | The exact original physical cost difference between a binary one-high-cell design and the equal-density design at the same total conductivity. |
+| `OptimizationDynamics.MaterialDesign.binary_improvement` | Replacing one low-conductivity cell by the high phase gives the exact improvement in original physical compliance. |
+| `OptimizationDynamics.MaterialDesign.boundary_derivative_formula` | The original local equation determines the native first derivative of every feasible state, including both closed-cell endpoints. |
+| `OptimizationDynamics.MaterialDesign.boundary_state_formula` | The original local Poisson equation and boundary data determine every feasible state throughout its physical closed cell. |
+| `OptimizationDynamics.MaterialDesign.cellState_boundary` | The constructed local state satisfies the original classical cell equation and both endpoint values. |
+| `OptimizationDynamics.MaterialDesign.cellState_integral` | Native calculus and the fundamental theorem compute the integral of the constructed local state. |
+| `OptimizationDynamics.MaterialDesign.compliance_eq_iff` | The original physical compliance reaches the global bound exactly for equal conductivities and a saturated total-conductivity budget. |
+| `OptimizationDynamics.MaterialDesign.compliance_formula` | Native integration computes the original physical compliance from positive original conductivities and cell length. |
+| `OptimizationDynamics.MaterialDesign.compliance_gap` | The original physical compliance has an exact sum of a conductivity-imbalance gap and an unused-budget gap, with no stationarity or optimizer certificate. |
+| `OptimizationDynamics.MaterialDesign.compliance_minimal` | The exact physical compliance gap gives a global lower bound against every positive-conductivity pair satisfying the stated total-conductivity budget. |
+| `OptimizationDynamics.MaterialDesign.compliance_symm` | Reflection exchanges the two original material cells without changing the computed physical compliance. |
+| `OptimizationDynamics.MaterialDesign.conductivity_integral` | The actual physical integral of a two-cell coefficient or density is the cell length times the sum of its two values. |
+| `OptimizationDynamics.MaterialDesign.conductivity_phase` | The physical coefficient is the declared phase interpolation applied pointwise to the actual physical density. |
+| `OptimizationDynamics.MaterialDesign.constructed_state_continuous` | The constructed assembled physical state is continuous, including at the material interface. |
+| `OptimizationDynamics.MaterialDesign.constructed_transmission` | The explicitly constructed two-cell state satisfies every original Poisson, endpoint, interface and conductive-flux condition. |
+| `OptimizationDynamics.MaterialDesign.cost_eq_domain_integral` | The original compliance is the actual Lebesgue integral over the open physical PDE domain. |
+| `OptimizationDynamics.MaterialDesign.cost_of_transmission` | Every original transmission-feasible state has the computed physical compliance; comparison includes all states in the declared classical admissible class. |
+| `OptimizationDynamics.MaterialDesign.cost_split` | Native interval integration splits the actual physical compliance into the two original local-cell integrals. |
+| `OptimizationDynamics.MaterialDesign.density_budget` | Every original admissible density satisfies the derived total-conductivity budget. |
+| `OptimizationDynamics.MaterialDesign.density_cost_lt_binary` | For distinct positive phases, the equal-density design has strictly smaller original physical compliance than either one-high-cell binary design. |
+| `OptimizationDynamics.MaterialDesign.density_feasible_iff_volume` | The original density constraints are exactly the two cell box constraints and the actual physical Lebesgue volume bound. |
+| `OptimizationDynamics.MaterialDesign.density_optimum_cost` | The actual constructed equal-density transmission state attains the computed original physical compliance. |
+| `OptimizationDynamics.MaterialDesign.density_optimum_feasible` | The constructed equal-density design satisfies all original box and volume constraints, including endpoint budgets. |
+| `OptimizationDynamics.MaterialDesign.deriv_cellState` | The native spatial derivative of the constructed local state is its affine slope. |
+| `OptimizationDynamics.MaterialDesign.exists_optimal_binary` | An actual admissible binary material layout and original physical PDE state attain the global binary compliance minimum against all original feasible design-state pairs. |
+| `OptimizationDynamics.MaterialDesign.exists_optimal_density` | An actual admissible material density and original physical PDE state are constructed and attain the global original compliance minimum against every declared feasible design-state pair. |
+| `OptimizationDynamics.MaterialDesign.hasDerivAt_cellState` | The constructed local physical state has the computed native spatial derivative. |
+| `OptimizationDynamics.MaterialDesign.normalization_state` | Every original positive-conductivity cell state normalizes to the existing unit-load, zero-boundary interval Poisson equation. |
+| `OptimizationDynamics.MaterialDesign.original_binary_cost_eq_iff` | Exactly the two reflected one-high-cell binary placements attain the original physical minimum at budget one. No binary uniqueness is claimed. |
+| `OptimizationDynamics.MaterialDesign.original_binary_cost_minimal` | The constructed one-high-cell binary design globally minimizes original physical compliance against every original binary feasible design-state pair at budget one. |
+| `OptimizationDynamics.MaterialDesign.original_density_cost_eq_iff` | The actual physical minimum among all original feasible density-state pairs determines both cell densities uniquely. Only physical-domain state uniqueness is intended. |
+| `OptimizationDynamics.MaterialDesign.original_density_cost_minimal` | The constructed equal-density design has no larger original physical compliance than every original admissible density and transmission-state pair. |
+| `OptimizationDynamics.MaterialDesign.phase_pos` | The original positive lower phase and nonnegative material density derive strictly positive physical conductivity. |
+| `OptimizationDynamics.MaterialDesign.physical_boundary` | Every original transmission-feasible physical state has the prescribed zero physical endpoint values. |
+| `OptimizationDynamics.MaterialDesign.physical_continuous` | Every original transmission-feasible physical state is continuous on its closed domain. |
+| `OptimizationDynamics.MaterialDesign.physical_eq_right` | Interface continuity identifies the assembled state with its reflected right-cell representation also at the interface. |
+| `OptimizationDynamics.MaterialDesign.physical_flux` | The original transmission conditions imply that the actual physical conductive flux equals the derived affine flux away from the interface. |
+| `OptimizationDynamics.MaterialDesign.physical_state_unique` | Every original transmission-feasible state equals the constructed assembled state throughout the physical closed domain. |
+| `OptimizationDynamics.MaterialDesign.transmission_state_unique` | Every original feasible state agrees with the constructed state in both physical closed cells. Uniqueness of global extensions is not asserted. |
+| `OptimizationDynamics.MaterialDesign.transmission_trace` | The original interface flux equation determines the shared interface value; no prescribed solution trace is an input. |
+| `OptimizationDynamics.MaterialDesign.weak_equation` | Every original transmission-feasible physical state satisfies the actual divergence-form weak Poisson identity for every declared Dirichlet test. The interface is handled using its zero Lebesgue measure, and the identity follows from the derived physical flux and native integration by parts. |
 | `OptimizationDynamics.McKeanVlasovUpdate.dist_iterate_stationary_le` | Actual nonlinear law iterates have the original combined geometric rate. |
 | `OptimizationDynamics.McKeanVlasovUpdate.existsUnique_stationary` | Raw law-dependent point updates with strict combined sensitivity construct a unique stationary native probability in the entire original P1 domain. |
 | `OptimizationDynamics.McKeanVlasovUpdate.step_lipschitz` | Original state and law sensitivities add to the Lipschitz constant of the actual nonlinear probability update. The joint coupling is constructed from one common original noise sample and an attained original initial coupling. |

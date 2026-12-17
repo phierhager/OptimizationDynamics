@@ -3,6 +3,21 @@
 
 [results]
 
+# Physical two-cell material and transmission results.
+"OptimizationDynamics.MaterialDesign.transmission_trace" = "Interface value derived from original conductive-flux transmission"
+"OptimizationDynamics.MaterialDesign.constructed_transmission" = "Constructed original physical two-cell Poisson transmission state"
+"OptimizationDynamics.MaterialDesign.physical_state_unique" = "Original physical two-cell transmission state uniqueness"
+"OptimizationDynamics.MaterialDesign.compliance_formula" = "Native original physical two-cell compliance integral"
+"OptimizationDynamics.MaterialDesign.weak_equation" = "Original divergence-form weak Poisson equation across a material interface"
+"OptimizationDynamics.MaterialDesign.compliance_gap" = "Exact original physical material compliance and unused-budget gaps"
+"OptimizationDynamics.MaterialDesign.original_density_cost_minimal" = "Original all-feasible-density-state global physical compliance bound"
+"OptimizationDynamics.MaterialDesign.original_density_cost_eq_iff" = "Unique original optimal material density from physical cost equality"
+"OptimizationDynamics.MaterialDesign.exists_optimal_density" = "Constructed globally optimal original material density and physical PDE state"
+"OptimizationDynamics.MaterialDesign.binary_density_gap" = "Exact original physical cost advantage of equal density over binary placement"
+"OptimizationDynamics.MaterialDesign.density_cost_lt_binary" = "Strict original physical compliance advantage of the equal-density design"
+"OptimizationDynamics.MaterialDesign.original_binary_cost_eq_iff" = "Exactly two original optimal binary material placements"
+"OptimizationDynamics.MaterialDesign.exists_optimal_binary" = "Constructed globally optimal original binary material and physical PDE state"
+
 # Original native common-noise conditional populations and progressive equilibrium
 "OptimizationDynamics.condExp_prod_fst" = "Native product conditional expectation under arbitrary first-factor information"
 "OptimizationDynamics.CommonNoiseLQ.conditional_population" = "Constructed original P2 population as a full-common-history conditional law"

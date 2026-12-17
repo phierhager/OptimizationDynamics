@@ -5,7 +5,7 @@ This work covers the 64 objectives in sections 20, 23, and 24 of
 its entire transport and measure-optimization scope is included here. An assessed
 missing theorem is **Open**. **Partial** records an actual restricted theorem or
 an explicitly conditional interface; neither means that the full objective is done.
-The audited P2 snapshot has 3 Checked, 55 Partial and 6 Open entries. The Checked
+The audited P2 snapshot has 3 Checked, 56 Partial and 5 Open entries. The Checked
 gluing, optimal-plan and native measure-VI entries have their finite standard-Borel,
 probability/Polish cost and compact metric continuous-field scopes recorded in their evidence.
 
@@ -984,6 +984,35 @@ sources, arbitrary target laws, higher-dimensional Gaussian matrix transport and
 general multidimensional Brenier existence remain. No mathematical originality
 claim is made.
 
+## Actual physical binary and density material optima
+
+[The two-cell material guide](TWO_CELL_MATERIAL_DESIGN.md) records original
+positive-coefficient Poisson transmission on `(0,2l)`. Original cell equations,
+zero endpoints, state continuity and conductive-flux continuity determine the
+interface value and every physical feasible state. The existing interval Poisson
+uniqueness is reused after scaling and an affine boundary lift. Native calculus,
+Lebesgue-null interface handling and integration by parts derive the actual
+physical weak equation. Native integration computes the original compliance.
+
+The original material densities determine the physical coefficient by declared
+linear interpolation between distinct positive phases. Native physical volume
+integration identifies the original budget. An exact nonnegative compliance gap
+constructs a global equal-density optimum and proves density uniqueness against
+every original feasible design-state pair. At budget one, exactly two reflected
+binary placements minimize; an exact strict gap separates their actual physical
+cost from the density optimum. Native checks distinguish the reflected states,
+compute the physical cost, flux and volume, and include arbitrary original states,
+endpoint budgets, non-unit domains and the weak equation.
+
+Only entry 24.15 advances Open→Partial; current P2 coverage is
+3 Checked, 56 Partial and 5 Open. All earlier mathematical modules, theorem IDs,
+proof revisions and publication metadata are preserved. This is a finite-cell
+box extension of binary designs with positive phases and linear interpolation,
+not a homogenized or continuum relaxation theorem. General material/topology
+spaces, weak states and traces, material sensitivity, nonlinear phase laws,
+arbitrary cell families, true void/topology limits and algorithms remain.
+The classical calculations use folklore provenance with no originality claim.
+
 ## A constructed original common-noise mean-field equilibrium
 
 [The common-noise guide](COMMON_NOISE_MEAN_FIELD_GAMES.md) records the original
@@ -1013,7 +1042,7 @@ Native two-atom tests compute random conditional laws, variances, a Gaussian
 conditional mean, a distinct unconditional mean, original expected costs and a
 strictly worse feasible competitor. Borel-indicator conditional expectations,
 zero noise/weight/duration and a rejected false pointwise initial law test the
-scope. Only entry 20.23 advances Open→Partial; current P2 coverage is
+scope. Only entry 20.23 advances Open→Partial; at that revision P2 coverage was
 3 Checked, 55 Partial and 6 Open. General stochastic HJB/forward SPDEs,
 common-noise master equations, higher measure calculus, idiosyncratic diffusion,
 nonlinear or multidimensional games, additional private randomization, general
@@ -1533,7 +1562,7 @@ Lindeberg or triangular-array results are separate scope.
 | Mean-field approximation and learning | 20.15–20.19, 23.21 | Milestone 16 constructs weighted discounted fictitious play, actual potential rates and full-history representative-agent gaps under explicit convex smooth-potential hypotheses. Extend to equal-weight, nonpotential and stochastic learning. Milestone 33 constructs actual static empirical/product laws, continuous-observable mean squared errors and native probability convergence, and original pairwise finite-player mixed approximate Nash bounds with the exact self-interaction correction. Extend to dynamic/controlled and nonlinear population games, interacting particles and propagation estimates; static independent actions do not establish propagation of chaos. |
 | Measure differentiation and MFG PDEs | 20.02, 20.04, 20.11, 20.20–20.23 | Milestone 23 constructs actual discrete globally Lipschitz law-dependent dynamics and self-consistent infinite paths, with nonlinear stationary existence and convergence under strict combined sensitivity. Milestone 27 constructs actual real P2 law lifts, coherent mean/second-moment/variance Lions derivatives, native sum/chain rules and actual push-forward directional derivatives with W2 displacement bounds. Extend the scalar calculus to vector/Hilbert states, higher and intrinsic derivatives, then higher and multidimensional continuous-time dynamics and diffusion. The constructed first-order terminal-mean model has original all-L² control verification, actual native P2 population dynamics, weak zero-diffusion forward equations, HJB and a coherent first-order master value. Its real additive common-noise extension now constructs actual native conditional population kernels given the full common history, original progressive controls/states and an all-finite-cost-deviation equilibrium. General common-noise HJB/forward SPDEs and master systems, idiosyncratic diffusion and nonlinear couplings remain. Reuse validated ODE, stochastic-calculus and control progress. |
 | Elliptic realizations and discretized controls | 24.01–24.03, 24.06–24.09, 24.11–24.13, 24.16–24.18 | Milestones 24 and 28 construct native H² states, optimal controls and finite-player Nash equilibria for the concrete whole-space operator `I-(2π)⁻²Δ`, with H² tracking. Extend to bounded-domain H¹ spaces, traces, boundary controls, physical L² tracking and concrete PDE adjoints. Milestone 17 proves optimization with trial-space-independent rate and prefactor for the original abstract coercive weak data; discharge concrete finite-element approximation, coordinate-norm and inexact-solve hypotheses. |
-| Evolution, constrained and geometric PDE control | 24.04–24.05, 24.10, 24.14–24.15 | Original whole-space H² state moments now have constructed optimal controls and finite complementary multipliers under physical Slater feasibility. Extend to pointwise and bounded-domain state constraints and infinite constraint-space multipliers. The original moving-interval Poisson family has actual domain perturbations, material/Eulerian derivatives, differentiated moving-boundary PDE data and a constructed optimum over all original classical feasible pairs. Extend to general shapes, weak states and traces, adjoint/Hadamard sensitivity and algorithms. Prove parabolic/hyperbolic state well-posedness and adjoints, and admissible topology/material classes and existence. |
+| Evolution, constrained and geometric PDE control | 24.04–24.05, 24.10, 24.14–24.15 | Original whole-space H² state moments now have constructed optimal controls and finite complementary multipliers under physical Slater feasibility. Extend to pointwise and bounded-domain state constraints and infinite constraint-space multipliers. The original moving-interval Poisson family has actual domain perturbations, material/Eulerian derivatives, differentiated moving-boundary PDE data and a constructed optimum over all original classical feasible pairs. Extend to general shapes, weak states and traces, adjoint/Hadamard sensitivity and algorithms. The actual two-cell material family now has original transmission/weak PDE states, physical compliance and volume integrals, and constructed density and binary optima. Extend to general material/topology spaces, continuum relaxed existence, material sensitivity and true void limits. Prove parabolic/hyperbolic state well-posedness and adjoints. |
 | Diffusions, free energies, bridges and sampling | 23.12, 23.17–23.22 | Milestone 30 constructs native finite full-path Schrödinger minimizers and actual two-step Doob Markov bridges from positive data. Extend to general and zero-support reference/endpoint laws, continuous-time diffusions and bridge algorithms. Construct stochastic/PDE dynamics and reference measures; prove entropy lower semicontinuity, invariant-law identities, weak diffusion identification, bias and nonasymptotic sampling bounds. |
 
 Every remaining entry has its exact current evidence or gap in

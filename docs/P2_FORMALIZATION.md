@@ -5,7 +5,7 @@ This work covers the 64 objectives in sections 20, 23, and 24 of
 its entire transport and measure-optimization scope is included here. An assessed
 missing theorem is **Open**. **Partial** records an actual restricted theorem or
 an explicitly conditional interface; neither means that the full objective is done.
-The audited P2 snapshot has 3 Checked, 50 Partial and 11 Open entries. The Checked
+The audited P2 snapshot has 3 Checked, 53 Partial and 8 Open entries. The Checked
 gluing, optimal-plan and native measure-VI entries have their finite standard-Borel,
 probability/Polish cost and compact metric continuous-field scopes recorded in their evidence.
 
@@ -984,6 +984,36 @@ sources, arbitrary target laws, higher-dimensional Gaussian matrix transport and
 general multidimensional Brenier existence remain. No mathematical originality
 claim is made.
 
+## Constructed first-order real mean-field games and master values
+
+[The first-order mean-field guide](FIRST_ORDER_MEAN_FIELD_GAMES.md) records
+original real dynamics with every native L² time control, actual absolutely
+continuous states, native almost-everywhere ODEs and original state uniqueness.
+Kinetic and terminal population-mean costs have a derived exact tracking gap,
+a unique constructed native control and an attained original value. The
+original action Hamiltonian minimum and the actual value's HJB are computed.
+
+An arbitrary native real P2 initial law constructs the actual optimal-state
+population, its preserved mean and W2 Lipschitz continuity. The original
+current-law feedback and native differentiation under the initial-law integral
+identify the weak zero-diffusion Fokker–Planck equation for every Schwartz test.
+A coupled existence theorem constructs the value, population and own-law
+optimal controls with verification against every original admissible control
+and physical state. The attained remaining-horizon value has a computed coherent
+native Lions derivative and solves the first-order master equation for every
+current native P2 law. Actual continuation controls are optimal along the flow.
+
+Native two-atom calculations identify the moving law, second moments, actual
+controls and costs, time/space/Lions derivatives and a nonzero Schwartz-test
+forward derivative. A nonconstant native ramp control has the optimal terminal
+state but a strictly larger integrated kinetic cost. Native derivative uniqueness
+rejects an extra spatial factor in the master derivative. Zero weight and zero
+duration are checked. Entries 20.11, 20.22 and 23.17 advance Open→Partial, at
+this finite-horizon, real, terminal-mean and zero-diffusion scope. The current
+P2 counts are 3 Checked, 53 Partial and 8 Open. Diffusion, common-noise conditional
+laws, nonlinear or multidimensional PDEs, higher Lions calculus, master
+uniqueness, finite-player approximation and stochastic learning remain.
+
 ## Constructed physical Sobolev state constraints
 
 [The physical state-moment guide](SOBOLEV_STATE_CONSTRAINTS.md) records actual
@@ -1005,7 +1035,7 @@ a nonzero reduced gradient and multiplier, infeasible original data, empty
 families and redundant constraints check existence and uniqueness scope.
 Entry 24.10 advances Open→Partial. Together with the actual Gaussian Gibbs,
 interacting-particle and discounted mirror-learning results in the primary
-coverage ledger, the current P2 counts are 3 Checked, 50 Partial and 11 Open.
+coverage ledger, the P2 counts at that revision were 3 Checked, 50 Partial and 11 Open.
 Pointwise state bounds, boundary traces, physical L² tracking, PDE adjoint
 multipliers and infinite constraint-space multipliers remain.
 
@@ -1441,7 +1471,7 @@ Lindeberg or triangular-array results are separate scope.
 | Wasserstein robust optimization | 23.23 | Milestone 29 constructs an actual native worst-case law, attaining dual pair and W1 complementary slackness on finite metric spaces, including zero radius and zero source weights. Extend to continuous/noncompact state spaces, unbounded-payoff integrability, other Wasserstein orders and statistical or numerical guarantees. |
 | Measure-valued variational inequalities | 23.11 | Milestone 32 constructs native solutions for arbitrary weak-to-uniform continuous fields on compact metric Borel states, with derived original continuous-kernel fields, pointwise/ae/attained-state optimality and strict measure-monotonicity full-law uniqueness. Milestone 31 retains exact potential-energy gaps. Extend to noncompact coercive/moment settings, further feasible measure constraints, weaker field regularity and quantitative algorithms. |
 | Mean-field approximation and learning | 20.15–20.19, 23.21 | Milestone 16 constructs weighted discounted fictitious play, actual potential rates and full-history representative-agent gaps under explicit convex smooth-potential hypotheses. Extend to equal-weight, nonpotential and stochastic learning. Milestone 33 constructs actual static empirical/product laws, continuous-observable mean squared errors and native probability convergence, and original pairwise finite-player mixed approximate Nash bounds with the exact self-interaction correction. Extend to dynamic/controlled and nonlinear population games, interacting particles and propagation estimates; static independent actions do not establish propagation of chaos. |
-| Measure differentiation and MFG PDEs | 20.02, 20.04, 20.11, 20.20–20.23 | Milestone 23 constructs actual discrete globally Lipschitz law-dependent dynamics and self-consistent infinite paths, with nonlinear stationary existence and convergence under strict combined sensitivity. Milestone 27 constructs actual real P2 law lifts, coherent mean/second-moment/variance Lions derivatives, native sum/chain rules and actual push-forward directional derivatives with W2 displacement bounds. Extend the scalar calculus to vector/Hilbert states, higher and intrinsic derivatives, then continuous-time SDE/PDE dynamics, weak forward equations, HJB verification and master/common-noise systems. Reuse validated P0/P1 ODE, stochastic-calculus and control progress. |
+| Measure differentiation and MFG PDEs | 20.02, 20.04, 20.11, 20.20–20.23 | Milestone 23 constructs actual discrete globally Lipschitz law-dependent dynamics and self-consistent infinite paths, with nonlinear stationary existence and convergence under strict combined sensitivity. Milestone 27 constructs actual real P2 law lifts, coherent mean/second-moment/variance Lions derivatives, native sum/chain rules and actual push-forward directional derivatives with W2 displacement bounds. Extend the scalar calculus to vector/Hilbert states, higher and intrinsic derivatives, then higher and multidimensional continuous-time dynamics and diffusion. The constructed first-order terminal-mean model now has original all-L² control verification, actual native P2 population dynamics, weak zero-diffusion forward equations, HJB and a coherent first-order master value. Common-noise conditional laws and diffusive master systems remain. Reuse validated P0/P1 ODE, stochastic-calculus and control progress. |
 | Elliptic realizations and discretized controls | 24.01–24.03, 24.06–24.09, 24.11–24.13, 24.16–24.18 | Milestones 24 and 28 construct native H² states, optimal controls and finite-player Nash equilibria for the concrete whole-space operator `I-(2π)⁻²Δ`, with H² tracking. Extend to bounded-domain H¹ spaces, traces, boundary controls, physical L² tracking and concrete PDE adjoints. Milestone 17 proves optimization with trial-space-independent rate and prefactor for the original abstract coercive weak data; discharge concrete finite-element approximation, coordinate-norm and inexact-solve hypotheses. |
 | Evolution, constrained and geometric PDE control | 24.04–24.05, 24.10, 24.14–24.15 | Original whole-space H² state moments now have constructed optimal controls and finite complementary multipliers under physical Slater feasibility. Extend to pointwise and bounded-domain state constraints and infinite constraint-space multipliers. Prove parabolic/hyperbolic state well-posedness and adjoints, and differentiability/existence for shape and topology designs. |
 | Diffusions, free energies, bridges and sampling | 23.12, 23.17–23.22 | Milestone 30 constructs native finite full-path Schrödinger minimizers and actual two-step Doob Markov bridges from positive data. Extend to general and zero-support reference/endpoint laws, continuous-time diffusions and bridge algorithms. Construct stochastic/PDE dynamics and reference measures; prove entropy lower semicontinuity, invariant-law identities, weak diffusion identification, bias and nonasymptotic sampling bounds. |

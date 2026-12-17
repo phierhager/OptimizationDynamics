@@ -447,6 +447,7 @@ public import OptimizationDynamics.Game.MeanField.FiniteHistory
 public import OptimizationDynamics.Game.MeanField.FiniteOccupancy
 public import OptimizationDynamics.Game.MeanField.FinitePopulation
 public import OptimizationDynamics.Game.MeanField.FinitePotential
+public import OptimizationDynamics.Game.MeanField.FirstOrderLinearQuadratic
 public import OptimizationDynamics.Game.MeanField.LawDependent
 public import OptimizationDynamics.Game.MeanField.Lions
 public import OptimizationDynamics.Game.MixedExtension
@@ -532,6 +533,7 @@ public import OptimizationDynamics.OptimalControl.Elliptic.Galerkin
 public import OptimizationDynamics.OptimalControl.EllipticGame
 public import OptimizationDynamics.OptimalControl.FiniteHorizon
 public import OptimizationDynamics.OptimalControl.LinearQuadratic
+public import OptimizationDynamics.OptimalControl.MeanFieldLinearQuadratic
 public import OptimizationDynamics.OptimalControl.Sobolev
 public import OptimizationDynamics.OptimalControl.SobolevGame
 public import OptimizationDynamics.OptimalControl.SobolevStateConstraints

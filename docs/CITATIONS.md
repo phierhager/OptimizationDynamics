@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 686 literature results, 2 tagged-original candidates, 672 folklore facts.
+Summary: 686 literature results, 2 tagged-original candidates, 730 folklore facts.
 
 ## Results from the literature
 
@@ -986,6 +986,64 @@ Novelty and theorem authorship require separate review in the [result registry](
 | `OptimizationDynamics.McKeanVlasovUpdate.step_lipschitz` | Original state and law sensitivities add to the Lipschitz constant of the actual nonlinear probability update. The joint coupling is constructed from one common original noise sample and an attained original initial coupling. |
 | `OptimizationDynamics.McKeanVlasovUpdate.trajectoryMeasure_marginal` | Every sampled coordinate of the constructed infinite path has exactly the current nonlinear population law used in the original update. No path law, output moment, marginal recurrence or population consistency is assumed. |
 | `OptimizationDynamics.McKeanVlasovUpdate.trajectory_stationary_convergence` | The actual self-consistent sampled marginals converge at the original combined geometric W1 rate and natively weakly to the constructed nonlinear stationary law. Its existence and finite moment are conclusions of the raw data. |
+| `OptimizationDynamics.MeanFieldLQ.constantControl_smul` | The actual constant-control construction is real linear in amplitude. |
+| `OptimizationDynamics.MeanFieldLQ.continuation_optimal_control` | The actual feedback path has optimal native continuation controls at every physical remaining horizon. |
+| `OptimizationDynamics.MeanFieldLQ.controlCost_eq` | The actual integrated kinetic energy is the native squared L² norm, with the original terminal state explicitly computed. |
+| `OptimizationDynamics.MeanFieldLQ.controlCost_eq_value_iff` | Exactly the constructed native control attains the original value, including zero weight or zero duration. |
+| `OptimizationDynamics.MeanFieldLQ.controlCost_gap` | The original cost gap is an exact sum of nonnegative squared temporal and native L² control displacements. |
+| `OptimizationDynamics.MeanFieldLQ.controlCost_minimal` | The computed value bounds the original cost of every native L² time control. |
+| `OptimizationDynamics.MeanFieldLQ.controlCost_optimal` | The original cost of the constructed control is exactly the computed value. |
+| `OptimizationDynamics.MeanFieldLQ.controlCost_tracking` | The original kinetic and terminal costs equal the existing quadratic-tracking functional with a computed temporal observation map. |
+| `OptimizationDynamics.MeanFieldLQ.controlHamiltonian_gap` | The original pointwise Hamiltonian gap is a computed nonnegative square. |
+| `OptimizationDynamics.MeanFieldLQ.controlHamiltonian_isLeast` | The original real action Hamiltonian has its actual attained global minimum. |
+| `OptimizationDynamics.MeanFieldLQ.control_intervalIntegrable` | Native L² time controls have original physical interval integrability. |
+| `OptimizationDynamics.MeanFieldLQ.denominator_pos` | Nonnegative original weight and physical duration imply strict positivity of the computed denominator. |
+| `OptimizationDynamics.MeanFieldLQ.equilibrium_deviation` | The actual equilibrium value bounds every original L² time-control deviation and every absolutely continuous state satisfying its original ODE. |
+| `OptimizationDynamics.MeanFieldLQ.equilibrium_optimal_control` | The actual constructed representative-agent control attains its value against the terminal mean of its own original population law. |
+| `OptimizationDynamics.MeanFieldLQ.exists_coupled_equilibrium` | Original nonnegative terminal weight, finite nonnegative horizon and an arbitrary real P2 law construct an actual coupled HJB–weak-Fokker–Planck solution, its own-law optimal controls and verification against all original admissible states and controls. |
+| `OptimizationDynamics.MeanFieldLQ.exists_unique_optimalControl` | Original nonnegative terminal weight and duration construct a unique actual optimum over the entire native L² control space. |
+| `OptimizationDynamics.MeanFieldLQ.feedback_eq_neg_value_derivative` | The actual current-law population feedback is the negative spatial derivative of the original equilibrium value. |
+| `OptimizationDynamics.MeanFieldLQ.feedback_particle` | The actual current-law feedback along each original particle path equals its constructed optimal velocity. |
+| `OptimizationDynamics.MeanFieldLQ.fokker_planck` | The actual native population curve solves the original weak zero-diffusion Fokker–Planck equation with its own current population feedback. |
+| `OptimizationDynamics.MeanFieldLQ.hamilton_jacobi` | The actual attained original control value solves its first-order Hamilton–Jacobi equation on the physical time domain. |
+| `OptimizationDynamics.MeanFieldLQ.hamilton_jacobi_infimum` | The actual attained control value solves HJB with the infimum of its original action Hamiltonian, whose minimum is constructed rather than supplied. |
+| `OptimizationDynamics.MeanFieldLQ.hasDerivAt_particle` | The actual physical particle trajectory has its computed original optimal velocity. |
+| `OptimizationDynamics.MeanFieldLQ.hasDerivAt_riccati` | The actual scalar Riccati coefficient satisfies its computed original differential equation. |
+| `OptimizationDynamics.MeanFieldLQ.hasDerivAt_value_space` | The native spatial derivative of the original attained control value is computed. |
+| `OptimizationDynamics.MeanFieldLQ.hasDerivAt_value_time` | The native backward-time derivative of the original attained control value is computed. |
+| `OptimizationDynamics.MeanFieldLQ.inner_constantControl` | Native L² pairing with a constant control computes its amplitude times the temporal integral. |
+| `OptimizationDynamics.MeanFieldLQ.integral_feedback` | The actual mean-field feedback has zero integral under its original native P2 population. |
+| `OptimizationDynamics.MeanFieldLQ.masterValue_hamilton_jacobi` | The actual attained value solves the original first-order HJB equation for each fixed current population mean. |
+| `OptimizationDynamics.MeanFieldLQ.masterValue_isLeast` | The original master value is the actual attained least cost over the entire native remaining-horizon L² control space. |
+| `OptimizationDynamics.MeanFieldLQ.masterValue_lions_derivative` | The attained original value has the computed coherent Lions derivative in every native L² realization. |
+| `OptimizationDynamics.MeanFieldLQ.masterValue_on_population` | Evaluating the master value along the actual population curve agrees with the original fixed-mean equilibrium value. |
+| `OptimizationDynamics.MeanFieldLQ.master_equation` | The actual attained value and its coherent native Lions derivative solve the original first- order master equation. |
+| `OptimizationDynamics.MeanFieldLQ.master_terminal` | The actual master value satisfies its original population-mean terminal coupling condition. |
+| `OptimizationDynamics.MeanFieldLQ.master_transport_zero` | The original master transport term vanishes by the computed coherent law derivative and centered population feedback. |
+| `OptimizationDynamics.MeanFieldLQ.meanLinearMap_const` | The native mean functional computes the actual mean of a constant original probability-space variable. |
+| `OptimizationDynamics.MeanFieldLQ.mean_velocityVariable` | The constructed population velocity has mean zero under the original initial probability. |
+| `OptimizationDynamics.MeanFieldLQ.norm_constantControl_sq` | The squared native L² norm of a constant control is duration times squared amplitude. |
+| `OptimizationDynamics.MeanFieldLQ.optimalControl_normal_equation` | The actual constructed control satisfies its computed original tracking normal equation. |
+| `OptimizationDynamics.MeanFieldLQ.particle_trajectory` | Every physical particle path is the actual original state of its constructed optimal native L² time control. |
+| `OptimizationDynamics.MeanFieldLQ.population_controlled_law` | The actual population equals the original law of the native physical states driven by the constructed optimal controls. |
+| `OptimizationDynamics.MeanFieldLQ.population_initial` | At time zero the actual constructed native population equals the prescribed original law. |
+| `OptimizationDynamics.MeanFieldLQ.population_lipschitz` | The actual native P2 population curve is Lipschitz in the original W2 metric with its native L² velocity bound. |
+| `OptimizationDynamics.MeanFieldLQ.population_mean` | The original native population mean is preserved by the actual constructed dynamics. |
+| `OptimizationDynamics.MeanFieldLQ.population_toMeasure` | The native population is exactly the push-forward of the original initial law by the actual particle trajectory. |
+| `OptimizationDynamics.MeanFieldLQ.totalControl_apply` | The native bounded functional is exactly the original time-control integral. |
+| `OptimizationDynamics.MeanFieldLQ.totalControl_constant` | The original constant-control integral is duration times amplitude. |
+| `OptimizationDynamics.MeanFieldLQ.trackingGradient_constant` | The actual native adjoint tracking gradient at a constant control is computed from original physical data. |
+| `OptimizationDynamics.MeanFieldLQ.trackingGradient_optimal` | The actual constructed optimal control has zero native tracking gradient. |
+| `OptimizationDynamics.MeanFieldLQ.trajectory_absolutelyContinuous` | The original integral state has native absolute continuity on its physical horizon. |
+| `OptimizationDynamics.MeanFieldLQ.trajectory_constant` | The physical trajectory of a native constant control is computed throughout the original horizon. |
+| `OptimizationDynamics.MeanFieldLQ.trajectory_hasDerivAt_ae` | Every original L² control constructs a state solving its original ODE almost everywhere on the physical horizon. |
+| `OptimizationDynamics.MeanFieldLQ.trajectory_initial` | Every original time control constructs the prescribed physical initial state. |
+| `OptimizationDynamics.MeanFieldLQ.trajectory_terminal` | The actual terminal state equals the initial state plus the bounded temporal integral. |
+| `OptimizationDynamics.MeanFieldLQ.trajectory_unique` | Every original absolutely continuous state with the same initial condition and original almost-everywhere ODE equals the constructed state throughout the physical horizon. |
+| `OptimizationDynamics.MeanFieldLQ.value_le_original_cost` | The attained value compares against every native L² control and every original absolutely continuous state satisfying its initial condition and ODE. |
+| `OptimizationDynamics.MeanFieldLQ.value_terminal` | Zero remaining duration recovers the original quadratic terminal population-mean cost. |
+| `OptimizationDynamics.MeanFieldLQ.velocityVariable_ae` | The native L² velocity variable realizes the original centered initial-state formula almost everywhere. |
+| `OptimizationDynamics.MeanFieldLQ.weak_population_derivative` | The actual transported population has a derived weak derivative for every original Schwartz test, with domination derived from the native second moment. |
 | `OptimizationDynamics.MeanFieldPopulation.approx_nash` | Every original native kernel-VI solution gives an actual finite-player mixed approximate Nash equilibrium with error at most four kernel norms divided by the number of players. |
 | `OptimizationDynamics.MeanFieldPopulation.continuous_empirical` | The actual empirical native probability varies continuously with the original finite profile, in the native weak topology. |
 | `OptimizationDynamics.MeanFieldPopulation.continuous_pureCost` | Original continuous state and interaction costs derive continuity of the actual finite profile cost. |

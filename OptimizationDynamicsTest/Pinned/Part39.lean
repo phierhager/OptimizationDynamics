@@ -564,3 +564,15 @@ info: @OptimizationDynamics.OptimalControl.Sobolev.IsStateKKT.quadratic_growth :
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.OptimalControl.Sobolev.IsStateKKT.quadratic_growth
+
+/--
+info: OptimizationDynamics.MeanFieldLQ.Control : (h : ℝ) → AddSubgroup (ℝ →ₘ[MeasureTheory.volume.restrict (Set.Icc 0 h)] ℝ)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeanFieldLQ.Control
+
+/--
+info: OptimizationDynamics.MeanFieldLQ.constantControl : (h : ℝ) → ℝ → ↥(OptimizationDynamics.MeanFieldLQ.Control h)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.MeanFieldLQ.constantControl

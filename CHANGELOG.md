@@ -17,6 +17,8 @@
   published records, and wait up to 60 s per response. A slow Zenodo no longer stops the
   publication workflow before the site is deployed. Missing records and mismatches still fail
   at once. The deploy job refuses to publish while GitHub Pages builds from a branch.
+- Key the cached API reference only by what it is generated from. Editing tests, examples,
+  the knowledge graph exporter or site text no longer regenerates every API page.
 - Add finite and measurable controlled-process interfaces with a PMF/kernel bridge and
   state and full state-action trajectory measures using mathlib's Ionescu–Tulcea construction.
   Prove the prescribed initial marginal and conditional next-state law under full-history

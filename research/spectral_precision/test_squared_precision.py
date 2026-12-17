@@ -126,6 +126,9 @@ class SquaredPrecisionTests(unittest.TestCase):
         self.assertEqual(audit["decision_edge_bits"], certificate["absolute_decision_bits"])
         self.assertEqual(audit["exact_selection_quotas"], 3)
         self.assertGreater(audit["decision_edge_bits"], 128)
+        self.assertEqual(audit["reused_numeric_edge_roots"], 3)
+        self.assertEqual(audit["numeric_edge_roots"], 0)
+        self.assertEqual(audit["verification_numeric_roots"], 0)
 
     def test_protocol_and_integer_work_forgeries(self) -> None:
         """Reject cross-version claims and understated products or comparison work."""
@@ -142,6 +145,7 @@ class SquaredPrecisionTests(unittest.TestCase):
             lambda c: c["resources"].update(squared_product_bits_bound=1),
             lambda c: c["resources"].update(producer_squared_products=0),
             lambda c: c["resources"].update(verification_squared_products=0),
+            lambda c: c["resources"].update(reused_numeric_edge_roots=1),
             lambda c: c["attempts"][0]["screen"]["terminal"].update(squared=0),
         ]
         for index, mutate in enumerate(mutations):

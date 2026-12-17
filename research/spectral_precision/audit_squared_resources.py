@@ -62,6 +62,12 @@ def audit_ledger(ledger: dict, *, check_sources: bool = True) -> dict:
             and uniform["audit"]["exact_selection_quotas"] == row["receivers"] + 1,
             "single-pass absolute-precision exact-selection control changed",
         )
+        require(
+            uniform["audit"]["reused_numeric_edge_roots"] == 3
+            and uniform["audit"]["numeric_edge_roots"] == 0
+            and uniform["audit"]["verification_numeric_roots"] == 0,
+            "single-pass control stopped reusing its checked output matrix",
+        )
         for method, bits in (("squared-word", 0), ("squared-zero", 0), ("squared-eight", 8)):
             a = row["configurations"][method]["proof"]["audit"]
             require(

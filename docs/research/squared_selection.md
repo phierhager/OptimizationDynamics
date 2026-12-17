@@ -84,6 +84,12 @@ Three adaptive policies start at zero bits, eight bits or the earlier
 intrinsic word allocation. A fourth control performs one full-accuracy
 solve followed by the same true-cost certification, so repeated refinement
 is not the only baseline for exact selection.
+Whenever a v2 decision matrix already has the same metric factor and
+fractional precision as the numerical output, both producer and checker
+reuse its roots. Reused roots and additional root calls are counted
+separately. In particular the full-accuracy near-tie control reuses all
+three pairwise roots. This established matrix-reuse optimization prevents
+charging that control for unnecessary numerical recomputation.
 Their certificates use `robust-selection-v2`;
 the original policies retain `robust-selection-v1`, identical proof payloads
 and historical source revisions. The checker rejects a policy under the

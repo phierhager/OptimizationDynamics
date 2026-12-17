@@ -100,11 +100,16 @@ def solve(instance: dict, epsilon: Q, method: str = "robust-word") -> dict:
         }
     )
     roots, numeric_cache = {}, {}
+    reused_numeric_roots = 0
     for u, v in selected_edges:
         square = radical * squares[u][v] << (2 * output_bits)
         q = squares[u][v]
         if q not in numeric_cache:
-            lower = math.isqrt(square)
+            if squared and radical == 1 and bits == output_bits:
+                lower = inner["geometry"]["edge_units"][u][v]
+                reused_numeric_roots += 1
+            else:
+                lower = math.isqrt(square)
             numeric_cache[q] = lower, lower + int(lower * lower != square)
         roots[u, v] = numeric_cache[q]
     grid_bits = 0
@@ -236,9 +241,9 @@ def solve(instance: dict, epsilon: Q, method: str = "robust-word") -> dict:
             "verification_matrix_roots": sum(
                 a["paths"]["resources"]["edge_square_root_classes"] for a in attempts
             ),
-            "numeric_edge_roots": len(numeric_cache),
+            "numeric_edge_roots": len(numeric_cache) - reused_numeric_roots,
             "numeric_edge_pairs": len(roots),
-            "verification_numeric_roots": len(numeric_cache),
+            "verification_numeric_roots": len(numeric_cache) - reused_numeric_roots,
             "numeric_root_bits": max((hi.bit_length() for _, hi in roots.values()), default=0),
             "numeric_root_input_bits": max(
                 ((radical * squares[u][v]) << (2 * output_bits)).bit_length() for u, v in roots
@@ -253,6 +258,7 @@ def solve(instance: dict, epsilon: Q, method: str = "robust-word") -> dict:
             "gcd_divisions": sum(len(r["quotients"]) for r in receipt["gcd_trace"]),
             **(
                 {
+                    "reused_numeric_edge_roots": reused_numeric_roots,
                     "squared_comparisons": sum(
                         a["screen"]["squared_comparisons"] for a in attempts
                     ),

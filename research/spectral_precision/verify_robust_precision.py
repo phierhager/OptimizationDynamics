@@ -135,11 +135,16 @@ def verify(case: dict) -> dict:
     )
     same(case["numeric_edges"], [list(pair) for pair in pairs], "incorrect evaluated edge set")
     roots, numeric_cache = {}, {}
+    reused_numeric_roots = 0
     for u, v in pairs:
         squared = norms[u][v]
         if squared not in numeric_cache:
             physical = radical * squared << (2 * output_bits)
-            floor = math.isqrt(physical)
+            if use_squared and radical == 1 and bits == output_bits:
+                floor = final["geometry"]["edge_units"][u][v]
+                reused_numeric_roots += 1
+            else:
+                floor = math.isqrt(physical)
             require(
                 floor * floor <= physical < (floor + 1) ** 2, "invalid reconstructed numeric root"
             )
@@ -231,9 +236,9 @@ def verify(case: dict) -> dict:
             for inner in checked_paths
         ),
         "verification_matrix_roots": sum(a["edge_square_root_classes"] for a in audits),
-        "numeric_edge_roots": len({norms[u][v] for u, v in roots}),
+        "numeric_edge_roots": len({norms[u][v] for u, v in roots}) - reused_numeric_roots,
         "numeric_edge_pairs": len(roots),
-        "verification_numeric_roots": len(numeric_cache),
+        "verification_numeric_roots": len(numeric_cache) - reused_numeric_roots,
         "numeric_root_bits": max((hi.bit_length() for _, hi in roots.values()), default=0),
         "numeric_root_input_bits": max(
             ((radical * norms[u][v]) << (2 * output_bits)).bit_length() for u, v in roots
@@ -248,6 +253,7 @@ def verify(case: dict) -> dict:
         "gcd_divisions": divisions,
         **(
             {
+                "reused_numeric_edge_roots": reused_numeric_roots,
                 "squared_comparisons": sum(a["squared_comparisons"] for a in screens),
                 "producer_squared_products": sum(2 * a["squared_comparisons"] for a in screens),
                 "verification_squared_products": sum(2 * a["squared_comparisons"] for a in screens),

@@ -176,6 +176,10 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 
 ## Stochastic approximation, online learning, and games
 
+- [Gaussian Gibbs sampling with identified target-law error](GAUSSIAN_GIBBS_SAMPLING.md)
+  computes the original normalizer, actual sampled Gaussian laws, exact quadratic
+  Wasserstein error and native weak convergence from original calibrated noise.
+
 - [Constructed Brownian motion and Wiener probability](BROWNIAN_MOTION.md)
   integrates attributed upstream extension and continuity proofs with the pinned
   native Gaussian family, then proves uniqueness and the actual coordinate

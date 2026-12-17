@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 686 literature results, 2 tagged-original candidates, 576 folklore facts.
+Summary: 686 literature results, 2 tagged-original candidates, 597 folklore facts.
 
 ## Results from the literature
 
@@ -887,6 +887,27 @@ Novelty and theorem authorship require separate review in the [result registry](
 | `OptimizationDynamics.Game.logitBestResponse_converges_to_qre` | Small Lipschitz interaction in each temperature-scaled loss vector gives a logit QRE reached by iterating the simultaneous logit map from any feasible starting profile. |
 | `OptimizationDynamics.Game.operator_eq_fderiv_of_potential` | **The game operator of a potential game is the gradient of the potential.** If at `x` every unilateral deviation changes the deviating player's loss by the change of `Φ`, and `Φ` is differentiable at `x`, then the game operator at `x` is `fderiv ℝ Φ x`. |
 | `OptimizationDynamics.Game.upperHemicontinuous_nashCorrespondence` | **Upper hemicontinuity of the Nash correspondence.** For closed and compact strategy sets and jointly continuous losses, the Nash equilibrium correspondence is upper hemicontinuous. |
+| `OptimizationDynamics.GaussianSampling.gaussian_affine_noise_comp` | Native kernel composition with fresh Gaussian noise is the original affine Gaussian convolution. The source and noise variances may vanish; no law certificate is supplied. |
+| `OptimizationDynamics.GaussianSampling.gaussian_pdf_eq` | The native Gaussian density is the computed normalized original Gibbs weight. |
+| `OptimizationDynamics.GaussianSampling.gibbs_eq_gaussian` | The original normalized potential-defined Gibbs measure is the given native Gaussian, with its mean and variance determined by the original parameters. |
+| `OptimizationDynamics.GaussianSampling.gibbs_isProbabilityMeasure` | The identified original Gibbs measure has mass one; positivity of `s` is essential. |
+| `OptimizationDynamics.GaussianSampling.gibbs_weight_eq` | The original unnormalized Gibbs weight is the normalizer times the native density. |
+| `OptimizationDynamics.GaussianSampling.integrable_gibbs_weight` | Native Gaussian integrability derives integrability of the original Gibbs weight. |
+| `OptimizationDynamics.GaussianSampling.integral_gibbs_weight` | The actual Lebesgue integral of the original Gibbs weight equals the explicit normalizer. Neither integrability nor a normalization certificate is supplied. |
+| `OptimizationDynamics.GaussianSampling.measurable_update` | The original update is jointly measurable in the state and noise. |
+| `OptimizationDynamics.GaussianSampling.normalizer_pos` | Positive original standard deviation makes the computed normalizer strictly positive. |
+| `OptimizationDynamics.GaussianSampling.sampler_apply` | Every actual transition row has its original state-dependent Gaussian mean and calibrated variance. |
+| `OptimizationDynamics.GaussianSampling.sampler_gaussian_comp` | Applying the original kernel to any native Gaussian derives its actual next mean and variance from native product composition and Gaussian convolution. |
+| `OptimizationDynamics.GaussianSampling.sampler_gaussian_invariant` | The calibrated original kernel preserves the given native Gaussian when `q ≤ 1`. This includes the nonmixing threshold `q = 1` and zero variance. |
+| `OptimizationDynamics.GaussianSampling.sampler_gibbs_invariant` | The actual calibrated kernel preserves the original potential-defined Gibbs measure. Normalization and Gaussian identification are derived from the original potential. |
+| `OptimizationDynamics.GaussianSampling.sampler_isMarkovKernel` | The original fresh-noise transition has probability rows. |
+| `OptimizationDynamics.GaussianSampling.sampler_marginal_gaussian` | Every coordinate of the original constructed infinite Markov trajectory has this computed native Gaussian law. Original finite-prefix consistency supplies the recurrence; no marginal sequence, Gaussianity or independence certificate is assumed. |
+| `OptimizationDynamics.GaussianSampling.sampler_wasserstein_cost_eq` | The original quadratic Wasserstein infimum between the actual sampled coordinate law and the potential-defined Gibbs target has this exact finite value. The proof reuses Gaussian Brenier optimality over every original native coupling. Time zero and `q = 0` are included without a nondegenerate sampled-law assumption. |
+| `OptimizationDynamics.GaussianSampling.sampler_wasserstein_cost_le` | Every actual sampled coordinate has this nonasymptotic squared Wasserstein error to the identified original Gibbs target. The factor is geometric for `q < 1`; the bound remains valid at `q = 1` without asserting decay. |
+| `OptimizationDynamics.GaussianSampling.sampler_wasserstein_cost_tendsto_zero` | Strict original contraction gives vanishing actual quadratic transport error to the potential-defined Gibbs law, from every deterministic original starting state. |
+| `OptimizationDynamics.GaussianSampling.sampler_weak_convergence` | The actual sampled native probabilities converge weakly to the original normalized Gibbs probability. Actual W2 error and the existing W1 weak bridge derive this conclusion; neither invariance nor a convergence certificate is assumed. |
+| `OptimizationDynamics.GaussianSampling.sqrt_defect_le` | The square-root variance deficit is bounded by the original parameter on `[0,1]`. |
+| `OptimizationDynamics.GaussianSampling.variance_succ` | The closed-form original sampled variance obeys the actual Gaussian transition recurrence, with nonnegative-real subtraction justified by `q ≤ 1`. |
 | `OptimizationDynamics.Hodge.eq_parts_of_eq_add_add` | **Uniqueness of the nested decomposition.** If `x = a + b + c` with `a ∈ K`, `b ∈ L ⊓ Kᗮ` and `c ∈ Lᗮ`, then `a`, `b`, `c` are the exact, harmonic and residual parts of `x`. |
 | `OptimizationDynamics.IsJKOStep.discrete_evi_potential` | For an original nonnegative measurable convex potential, an actual JKO minimizer with finite potential integral satisfies the discrete EVI against every finite-integral competitor. Domain closure and energy convexity are derived from pointwise potential conditions using the actual glued Wasserstein interpolation. |
 | `OptimizationDynamics.IsMetricProjection.firmlyNonexpansive` | **Firm nonexpansiveness** of the metric projection: `‖P a - P b‖² ≤ ⟪P a - P b, a - b⟫`. |

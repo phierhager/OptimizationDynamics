@@ -118,6 +118,7 @@ public import OptimizationDynamics.Convergence.ProximalGradient.Strong
 public import OptimizationDynamics.Convergence.ProximalPoint.Basic
 public import OptimizationDynamics.Convergence.RiemannianGradient.Basic
 public import OptimizationDynamics.Convergence.RiemannianGradient.Convex
+public import OptimizationDynamics.Convergence.Sampling.GaussianGibbs
 public import OptimizationDynamics.Convergence.Splitting.DavisYin
 public import OptimizationDynamics.Convergence.Splitting.DouglasRachford
 public import OptimizationDynamics.Convergence.Splitting.ForwardBackward
@@ -244,6 +245,7 @@ public import OptimizationDynamics.Dynamics.ProjectedPopov
 public import OptimizationDynamics.Dynamics.ProximalPoint
 public import OptimizationDynamics.Dynamics.Recurrence
 public import OptimizationDynamics.Dynamics.RestartedAcceleratedBlockGradient
+public import OptimizationDynamics.Dynamics.Sampling.GaussianGibbs
 public import OptimizationDynamics.Dynamics.Splitting.ADMM
 public import OptimizationDynamics.Dynamics.Splitting.Backtracking
 public import OptimizationDynamics.Dynamics.Splitting.Basic

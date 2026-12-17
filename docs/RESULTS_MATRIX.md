@@ -7,7 +7,7 @@ includes projected extragradient and the two-step Euclidean variant EG+. The
 `@[convergence (problem := …) (algorithm := …) (mode := …)]` attribute
 records each classification in `OptimizationDynamics/Meta/Taxonomy.lean`.
 
-Summary: 270 classified results.
+Summary: 274 classified results.
 
 ## Overview
 
@@ -143,6 +143,10 @@ Summary: 270 classified results.
 ### `markovChain`
 
 - **markovTransition**, lastIterate, weak convergence of actual stationary controlled marginals: `OptimizationDynamics.ControlledMarkovProcess.stationary_trajectory_weak_convergence` (folklore)
+- **markovTransition**, lastIterate, exact original squared W2 sampling error: `OptimizationDynamics.GaussianSampling.sampler_wasserstein_cost_eq` (folklore)
+- **markovTransition**, lastIterate, q^(2n) times the original centered second-moment bound: `OptimizationDynamics.GaussianSampling.sampler_wasserstein_cost_le` (folklore)
+- **markovTransition**, lastIterate, vanishing original squared W2 sampling error: `OptimizationDynamics.GaussianSampling.sampler_wasserstein_cost_tendsto_zero` (folklore)
+- **markovTransition**, lastIterate, native weak convergence to the identified Gibbs probability: `OptimizationDynamics.GaussianSampling.sampler_weak_convergence` (folklore)
 - **markovTransition**, highProbability, variance-sensitive Bernstein sampled-average tail: `OptimizationDynamics.markovChain_poisson_bernstein` (folklore)
 - **markovTransition**, inDistribution, Gaussian limit under square-root normalization: `OptimizationDynamics.markovChain_poisson_central_limit` (folklore)
 - **markovTransition**, inDistribution, Gaussian limit from actual averaged row variance: `OptimizationDynamics.markovChain_poisson_central_limit_of_variance_average` (folklore)

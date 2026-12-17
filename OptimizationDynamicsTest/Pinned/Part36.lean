@@ -343,3 +343,73 @@ info: OptimizationDynamics.existsUnique_wiener_measure : ∃! P,
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.existsUnique_wiener_measure
+
+/--
+info: OptimizationDynamics.GaussianSampling.gaussian_affine_noise_comp : ∀ (m r b : ℝ) (v w : NNReal),
+  (ProbabilityTheory.gaussianReal m v).bind
+      ⇑(ProbabilityTheory.Kernel.randomMap (ProbabilityTheory.gaussianReal 0 w).toProbabilityMeasure fun p ↦
+          OptimizationDynamics.Transport.Gaussian.affine r b p.1 + p.2) =
+    ProbabilityTheory.gaussianReal (r * m + b) (NNReal.mk (r ^ 2) ⋯ * v + w)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.GaussianSampling.gaussian_affine_noise_comp
+
+/--
+info: OptimizationDynamics.GaussianSampling.update : ℝ → NNReal → ℝ × ℝ → ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.GaussianSampling.update
+
+/--
+info: OptimizationDynamics.GaussianSampling.sampler : ℝ → NNReal → NNReal → ProbabilityTheory.Kernel ℝ ℝ
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.GaussianSampling.sampler
+
+/--
+info: OptimizationDynamics.GaussianSampling.measurable_update : ∀ (m : ℝ) (q : NNReal),
+  Measurable (OptimizationDynamics.GaussianSampling.update m q)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.GaussianSampling.measurable_update
+
+/--
+info: OptimizationDynamics.GaussianSampling.sampler_isMarkovKernel : ∀ (m : ℝ) (s q : NNReal),
+  ProbabilityTheory.IsMarkovKernel (OptimizationDynamics.GaussianSampling.sampler m s q)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.GaussianSampling.sampler_isMarkovKernel
+
+/--
+info: OptimizationDynamics.GaussianSampling.sampler_gaussian_comp : ∀ (m a : ℝ) (s q v : NNReal),
+  (ProbabilityTheory.gaussianReal a v).bind ⇑(OptimizationDynamics.GaussianSampling.sampler m s q) =
+    ProbabilityTheory.gaussianReal (m + ↑q * (a - m)) (q ^ 2 * v + s ^ 2 * (1 - q ^ 2))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.GaussianSampling.sampler_gaussian_comp
+
+/--
+info: OptimizationDynamics.GaussianSampling.sampler_gaussian_invariant : ∀ (m : ℝ) (s q : NNReal),
+  q ≤ 1 → (OptimizationDynamics.GaussianSampling.sampler m s q).Invariant (ProbabilityTheory.gaussianReal m (s ^ 2))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.GaussianSampling.sampler_gaussian_invariant
+
+/--
+info: OptimizationDynamics.GaussianSampling.variance_succ : ∀ (s q : NNReal),
+  q ≤ 1 → ∀ (n : ℕ), q ^ 2 * (s ^ 2 * (1 - q ^ (2 * n))) + s ^ 2 * (1 - q ^ 2) = s ^ 2 * (1 - q ^ (2 * (n + 1)))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.GaussianSampling.variance_succ
+
+/--
+info: OptimizationDynamics.GaussianSampling.sampler_marginal_gaussian : ∀ (m x₀ : ℝ) (s q : NNReal),
+  q ≤ 1 →
+    ∀ (n : ℕ),
+      MeasureTheory.Measure.map (fun ω ↦ ω n)
+          (OptimizationDynamics.markovTrajectoryMeasure (OptimizationDynamics.GaussianSampling.sampler m s q)
+            (MeasureTheory.Measure.dirac x₀)) =
+        ProbabilityTheory.gaussianReal (m + ↑q ^ n * (x₀ - m)) (s ^ 2 * (1 - q ^ (2 * n)))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.GaussianSampling.sampler_marginal_gaussian

@@ -2,6 +2,15 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+
+# Actual Gaussian Gibbs sampling to the original potential-defined target
+"OptimizationDynamics.GaussianSampling.integral_gibbs_weight" = "Computed original quadratic Gibbs normalizer from native integration"
+"OptimizationDynamics.GaussianSampling.sampler_marginal_gaussian" = "Actual Gaussian coordinate laws of the original calibrated Gibbs sampler"
+"OptimizationDynamics.GaussianSampling.sampler_wasserstein_cost_eq" = "Exact original quadratic Wasserstein sampling error to an identified Gibbs target"
+"OptimizationDynamics.GaussianSampling.sampler_wasserstein_cost_le" = "Nonasymptotic squared Wasserstein error for actual Gaussian Gibbs samples"
+"OptimizationDynamics.GaussianSampling.sampler_wasserstein_cost_tendsto_zero" = "Vanishing original quadratic transport error of the calibrated Gibbs sampler"
+"OptimizationDynamics.GaussianSampling.sampler_weak_convergence" = "Native weak convergence of actual samples to the identified Gaussian Gibbs probability"
+
 # Original native Gaussian Brenier transport
 "OptimizationDynamics.Transport.Gaussian.integral_gap" = "Exact original native Gaussian coupling quadratic-cost gap"
 "OptimizationDynamics.Transport.Gaussian.wassersteinTwoCost_gaussian" = "Original native Gaussian quadratic Wasserstein infimum"

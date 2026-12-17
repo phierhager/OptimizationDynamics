@@ -110,3 +110,10 @@ serialized redundantly. Prefix-cost caches avoid repeated sum evaluation.
 Reconstruction and all high-precision square roots remain part of complete
 verification time. Proof-size changes must therefore be assessed after this
 stronger encoding control.
+
+The permanent proof identities are `ODR-a1a7afec96575ceeaf59f27ecb91c482`
+for runner-up lower bounds and `ODR-a9fc2606ba6654a4a6bc63142b33c0de` for
+the exact integer-root threshold. Their mathematical sources are committed
+at `2bdba0b2f07ac568e51f7079a2da6fd39da24dbc`. The generic covers are recorded
+as classical formalizations. The specialized threshold's mathematical
+priority remains unresolved; its arithmetic ingredients are classical.

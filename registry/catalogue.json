@@ -17187,6 +17187,152 @@
       ]
     },
     {
+      "id": "ODR-178efc2fd4ac5b6a8ffe3088c7b2b45e",
+      "introduced": {
+        "commit": "2bdba0b2f07ac568e51f7079a2da6fd39da24dbc",
+        "date": "2026-12-17",
+        "path": "OptimizationDynamics/Complexity/Certificates/TwoCover.lean",
+        "declaration_token": "TwoCover.image",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Dominance.TwoCover.image",
+      "bindings": [
+        "OptimizationDynamics.Dominance.TwoCover.image"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "image",
+          "statement": "A common extension must preserve distinctness as well as dominance. ",
+          "assumptions": [
+            "Parameter α: Type u_1",
+            "Parameter β: Type u_2",
+            "Parameter s: Set α",
+            "Parameter D: α → α → Prop",
+            "Parameter E: β → β → Prop",
+            "Parameter a: α",
+            "Hypothesis ha: OptimizationDynamics.Dominance.TwoCover s D a",
+            "Parameter f: α → β",
+            "Hypothesis hf: Function.Injective f",
+            "Hypothesis hD: ∀ (x y : α), D x y → E (f x) (f y)"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "Direct formalization of classical multiplicity-preserving dominance and order reasoning. Two distinct representatives, literal retention and injectivity are explicit hypotheses. No originality is claimed for this generic simulation calculus.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Dominance.TwoCover.image; source attribution and exact elaborated type",
+                "date": "2026-12-17",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/2bdba0b2f07ac568e51f7079a2da6fd39da24dbc/OptimizationDynamics/Complexity/Certificates/TwoCover.lean#L53"
+              },
+              {
+                "source": "Pinned mathlib natural square-root source read through line 85; direct proof and previous arithmetic-precision examples compared",
+                "query": "Nat.le_sqrt, Nat.sqrt_lt, Nat.eq_sqrt; exact isolation of sqrt(x^2-1) below integer x; distinct twofold dominance",
+                "date": "2026-12-17",
+                "url": "https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Nat/Sqrt.lean"
+              }
+            ],
+            "limitations": "Limited direct source comparison, not an exhaustive priority search. The complete polygon program and its geometric enumeration are not Lean verified. No human review, mathematical authorship inference or publication approval is implied.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted direct proof reconstruction and comparison with pinned integer-root and order calculus",
+            "potential_contribution": "A reusable formal interface supporting independently checked runner-up certificates without silently replacing two distinct competitors by one."
+          },
+          "version": 1,
+          "formal_statement": "∀ {α : Type u_1} {β : Type u_2} {s : Set.{u_1} α} {D : α → α → Prop} {E : β → β → Prop} {a : α},\n  @OptimizationDynamics.Dominance.TwoCover.{u_1} α s D a →\n    ∀ (f : α → β),\n      @Function.Injective.{u_1 + 1, u_2 + 1} α β f →\n        (∀ (x y : α), D x y → E (f x) (f y)) →\n          @OptimizationDynamics.Dominance.TwoCover.{u_2} β (@Set.image.{u_1, u_2} α β f s) E (f a)",
+          "statement_fingerprint": "b94238cb0cf9ae20d28e80aedc7802e3657ecb8c565b7524dd70c40a80bad35c",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "2bdba0b2f07ac568e51f7079a2da6fd39da24dbc",
+            "path": "OptimizationDynamics/Complexity/Certificates/TwoCover.lean",
+            "line": 53,
+            "end_line": 62,
+            "source_sha256": "67fbd35ff95b0d6932c526620134a86a565f0bc427b6ba55b336923faebf5f04",
+            "declaration": "OptimizationDynamics.Dominance.TwoCover.image",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "9efeba69ebce36e1901e3ef55b1288a7defe32f8c44e0943b9bba4649fe6e0fe",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.Dominance.TwoCover",
+              "fingerprint": "921db95ea65c692093d043ec50b123710025e6bae5d550c7cd99de0f3eed67d3"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-17f2c7c6c3d25e379a3bfa477a90eef1",
       "introduced": {
         "commit": "3902b818570b8899dd2e2e665f78ba76912243aa",
@@ -78711,6 +78857,150 @@
       ]
     },
     {
+      "id": "ODR-758d97f33c2a503a9ec6aa175ce1132c",
+      "introduced": {
+        "commit": "2bdba0b2f07ac568e51f7079a2da6fd39da24dbc",
+        "date": "2026-12-17",
+        "path": "OptimizationDynamics/Complexity/Certificates/TwoCover.lean",
+        "declaration_token": "TwoCover.trans",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Dominance.TwoCover.trans",
+      "bindings": [
+        "OptimizationDynamics.Dominance.TwoCover.trans"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "trans",
+          "statement": "Twofold dominance survives a second pruning pass. ",
+          "assumptions": [
+            "Parameter α: Type u_1",
+            "Parameter first: Set α",
+            "Parameter second: Set α",
+            "Parameter D: α → α → Prop",
+            "Hypothesis htrans: ∀ {x y z : α}, D x y → D y z → D x z",
+            "Parameter a: α",
+            "Hypothesis ha: OptimizationDynamics.Dominance.TwoCover first D a",
+            "Hypothesis hcover: ∀ b ∈ first, OptimizationDynamics.Dominance.TwoCover second D b"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "Direct formalization of classical multiplicity-preserving dominance and order reasoning. Two distinct representatives, literal retention and injectivity are explicit hypotheses. No originality is claimed for this generic simulation calculus.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Dominance.TwoCover.trans; source attribution and exact elaborated type",
+                "date": "2026-12-17",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/2bdba0b2f07ac568e51f7079a2da6fd39da24dbc/OptimizationDynamics/Complexity/Certificates/TwoCover.lean#L40"
+              },
+              {
+                "source": "Pinned mathlib natural square-root source read through line 85; direct proof and previous arithmetic-precision examples compared",
+                "query": "Nat.le_sqrt, Nat.sqrt_lt, Nat.eq_sqrt; exact isolation of sqrt(x^2-1) below integer x; distinct twofold dominance",
+                "date": "2026-12-17",
+                "url": "https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Nat/Sqrt.lean"
+              }
+            ],
+            "limitations": "Limited direct source comparison, not an exhaustive priority search. The complete polygon program and its geometric enumeration are not Lean verified. No human review, mathematical authorship inference or publication approval is implied.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted direct proof reconstruction and comparison with pinned integer-root and order calculus",
+            "potential_contribution": "A reusable formal interface supporting independently checked runner-up certificates without silently replacing two distinct competitors by one."
+          },
+          "version": 1,
+          "formal_statement": "∀ {α : Type u_1} {first second : Set.{u_1} α} {D : α → α → Prop},\n  (∀ {x y z : α}, D x y → D y z → D x z) →\n    ∀ {a : α},\n      @OptimizationDynamics.Dominance.TwoCover.{u_1} α first D a →\n        (∀ (b : α),\n            @Membership.mem.{u_1, u_1} α (Set.{u_1} α) (@Set.instMembership.{u_1} α) first b →\n              @OptimizationDynamics.Dominance.TwoCover.{u_1} α second D b) →\n          @OptimizationDynamics.Dominance.TwoCover.{u_1} α second D a",
+          "statement_fingerprint": "e0a7ee47768e39665b3ad9efb4589b1d4f6617ce964a948272e782d19bb8bed0",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "2bdba0b2f07ac568e51f7079a2da6fd39da24dbc",
+            "path": "OptimizationDynamics/Complexity/Certificates/TwoCover.lean",
+            "line": 40,
+            "end_line": 51,
+            "source_sha256": "67fbd35ff95b0d6932c526620134a86a565f0bc427b6ba55b336923faebf5f04",
+            "declaration": "OptimizationDynamics.Dominance.TwoCover.trans",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "0eef850a12eb5c458a8bf05bbf56244f7f50f77de9878719c22dc83cfb8992b3",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.Dominance.TwoCover",
+              "fingerprint": "921db95ea65c692093d043ec50b123710025e6bae5d550c7cd99de0f3eed67d3"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-760ecbe0746c505e80c8ac0a87667e27",
       "introduced": {
         "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
@@ -111167,6 +111457,159 @@
       ]
     },
     {
+      "id": "ODR-a1a7afec96575ceeaf59f27ecb91c482",
+      "introduced": {
+        "commit": "2bdba0b2f07ac568e51f7079a2da6fd39da24dbc",
+        "date": "2026-12-17",
+        "path": "OptimizationDynamics/Complexity/Certificates/TwoCover.lean",
+        "declaration_token": "TwoCover.runner_up_lower",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Dominance.TwoCover.runner_up_lower",
+      "bindings": [
+        "OptimizationDynamics.Dominance.TwoCover.runner_up_lower"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Runner-up lower bounds from distinct twofold dominating covers",
+          "statement": "At least one of two distinct dominators differs from a fixed incumbent,\nso a runner-up lower bound transfers to every other covered object. ",
+          "assumptions": [
+            "Parameter α: Type u_1",
+            "Parameter β: Type u_2",
+            "Instance inst._@.OptimizationDynamics.Complexity.Certificates.TwoCover.3316041498._hygCtx._hyg.4: Preorder β",
+            "Parameter s: Set α",
+            "Parameter D: α → α → Prop",
+            "Parameter a: α",
+            "Parameter incumbent: α",
+            "Parameter cost: α → β",
+            "Parameter lower: β",
+            "Hypothesis ha: OptimizationDynamics.Dominance.TwoCover s D a",
+            "Hypothesis hne: a ≠ incumbent",
+            "Hypothesis hcost: ∀ (x y : α), D x y → cost y ≤ cost x",
+            "Hypothesis hbound: ∀ b ∈ s, b ≠ incumbent → lower ≤ cost b"
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "Direct formalization of classical multiplicity-preserving dominance and order reasoning. Two distinct representatives, literal retention and injectivity are explicit hypotheses. No originality is claimed for this generic simulation calculus.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Dominance.TwoCover.runner_up_lower; source attribution and exact elaborated type",
+                "date": "2026-12-17",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/2bdba0b2f07ac568e51f7079a2da6fd39da24dbc/OptimizationDynamics/Complexity/Certificates/TwoCover.lean#L64"
+              },
+              {
+                "source": "Pinned mathlib natural square-root source read through line 85; direct proof and previous arithmetic-precision examples compared",
+                "query": "Nat.le_sqrt, Nat.sqrt_lt, Nat.eq_sqrt; exact isolation of sqrt(x^2-1) below integer x; distinct twofold dominance",
+                "date": "2026-12-17",
+                "url": "https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Nat/Sqrt.lean"
+              }
+            ],
+            "limitations": "Limited direct source comparison, not an exhaustive priority search. The complete polygon program and its geometric enumeration are not Lean verified. No human review, mathematical authorship inference or publication approval is implied.",
+            "confidence": "not_claimed",
+            "assessment_method": "AI-assisted direct proof reconstruction and comparison with pinned integer-root and order calculus",
+            "potential_contribution": "A reusable formal interface supporting independently checked runner-up certificates without silently replacing two distinct competitors by one."
+          },
+          "version": 1,
+          "formal_statement": "∀ {α : Type u_1} {β : Type u_2} [inst : Preorder.{u_2} β] {s : Set.{u_1} α} {D : α → α → Prop} {a incumbent : α}\n  {cost : α → β} {lower : β},\n  @OptimizationDynamics.Dominance.TwoCover.{u_1} α s D a →\n    @Ne.{u_1 + 1} α a incumbent →\n      (∀ (x y : α), D x y → @LE.le.{u_2} β (@Preorder.toLE.{u_2} β inst) (cost y) (cost x)) →\n        (∀ (b : α),\n            @Membership.mem.{u_1, u_1} α (Set.{u_1} α) (@Set.instMembership.{u_1} α) s b →\n              @Ne.{u_1 + 1} α b incumbent → @LE.le.{u_2} β (@Preorder.toLE.{u_2} β inst) lower (cost b)) →\n          @LE.le.{u_2} β (@Preorder.toLE.{u_2} β inst) lower (cost a)",
+          "statement_fingerprint": "1d668592935ad83239b2b199ca6fa791e9c11d282facdda1ae54f023c0857ec7",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "2bdba0b2f07ac568e51f7079a2da6fd39da24dbc",
+            "path": "OptimizationDynamics/Complexity/Certificates/TwoCover.lean",
+            "line": 64,
+            "end_line": 78,
+            "source_sha256": "67fbd35ff95b0d6932c526620134a86a565f0bc427b6ba55b336923faebf5f04",
+            "declaration": "OptimizationDynamics.Dominance.TwoCover.runner_up_lower",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "add2504a8af33583de1848d246bc3a63386f9c56c29beb48a34096c778054248",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.Dominance.TwoCover",
+              "fingerprint": "921db95ea65c692093d043ec50b123710025e6bae5d550c7cd99de0f3eed67d3"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-a1e63631286552af91a05d6ab50e894c",
       "introduced": {
         "commit": "c37686fd8df14e17457b042e2259d2edb3048545",
@@ -115823,6 +116266,145 @@
               "fingerprint": "5ab3b46a59e70142584526fbcd67f5e6839c7ad58e807540067871b2cf7bcac1"
             }
           ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
+            "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-a9fc2606ba6654a4a6bc63142b33c0de",
+      "introduced": {
+        "commit": "2bdba0b2f07ac568e51f7079a2da6fd39da24dbc",
+        "date": "2026-12-17",
+        "path": "OptimizationDynamics/Complexity/Precision/RunnerIsolation.lean",
+        "declaration_token": "ceil_sqrt_strict_gap_iff",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Precision.RunnerIsolation.ceil_sqrt_strict_gap_iff",
+      "bindings": [
+        "OptimizationDynamics.Precision.RunnerIsolation.ceil_sqrt_strict_gap_iff"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Exact directed square-root precision threshold for an integer runner-up",
+          "statement": "The upper integer-root endpoint lies strictly below the runner-up exactly\nat scales t >= 2x. This characterizes this interval-separation test. ",
+          "assumptions": [
+            "Parameter x: ℕ",
+            "Parameter t: ℕ",
+            "Hypothesis hx: 2 ≤ x",
+            "Hypothesis ht: 1 ≤ t"
+          ],
+          "authors": [],
+          "classification": "unassessed",
+          "novelty": {
+            "assessment": "The exact threshold is locally derived for a specified directed integer-root comparison. Its algebraic ingredients and Pell near-integer construction are classical, and the earlier selective-rounding study already uses the same near-integer family. No new universal numerical-precision lower bound is established.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Precision.RunnerIsolation.ceil_sqrt_strict_gap_iff; source attribution and exact elaborated type",
+                "date": "2026-12-17",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/2bdba0b2f07ac568e51f7079a2da6fd39da24dbc/OptimizationDynamics/Complexity/Precision/RunnerIsolation.lean#L36"
+              },
+              {
+                "source": "Pinned mathlib natural square-root source read through line 85; direct proof and previous arithmetic-precision examples compared",
+                "query": "Nat.le_sqrt, Nat.sqrt_lt, Nat.eq_sqrt; exact isolation of sqrt(x^2-1) below integer x; distinct twofold dominance",
+                "date": "2026-12-17",
+                "url": "https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Nat/Sqrt.lean"
+              }
+            ],
+            "limitations": "Limited direct source comparison, not an exhaustive priority search. The complete polygon program and its geometric enumeration are not Lean verified. No human review, mathematical authorship inference or publication approval is implied.",
+            "confidence": "low",
+            "assessment_method": "AI-assisted direct proof reconstruction and comparison with pinned integer-root and order calculus",
+            "potential_contribution": "A matching scale threshold for a particular runner-up decision certificate and a precise obstruction to constant decision precision; priority of that specialized optimization composition is unresolved."
+          },
+          "version": 1,
+          "formal_statement": "∀ (x t : Nat),\n  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) x →\n    @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) t →\n      Iff\n        (@LT.lt.{0} Nat instLTNat\n          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)\n            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)\n                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) x x)\n                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))\n                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) t t)).sqrt\n            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))\n          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) x t))\n        (@LE.le.{0} Nat instLENat\n          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) x)\n          t)",
+          "statement_fingerprint": "fd7907aca039e2ced9ba2faeeb1aaf10b5c475901239cae26faf37e9a79114af",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "2bdba0b2f07ac568e51f7079a2da6fd39da24dbc",
+            "path": "OptimizationDynamics/Complexity/Precision/RunnerIsolation.lean",
+            "line": 36,
+            "end_line": 63,
+            "source_sha256": "1c9192dc399b1fffac09773c37b666aa0ea3b6f8f18d708b4f242e3679a031fa",
+            "declaration": "OptimizationDynamics.Precision.RunnerIsolation.ceil_sqrt_strict_gap_iff",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "f1a0770272a4dec2b1952f1bb91508d0a1bb2a08015cc8d197d953272e581f00",
+          "semantic_dependencies": [],
           "dependency_pins": [
             {
               "package": "Cli",

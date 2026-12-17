@@ -927,6 +927,11 @@
 "OptimizationDynamics.exists_wiener_lyapunov_stable" = "Constructed scalar Wiener stability in probability with one initial radius for every finite horizon"
 "OptimizationDynamics.exists_wiener_multiplicative_exit_bound" = "Constructed multiplicative Wiener diffusion exit bound from raw damping and noise parameters"
 "OptimizationDynamics.exists_wiener_infinite_integral_process" = "Constructed continuous global Wiener integral martingale with all finite-horizon restrictions and global version uniqueness"
+"OptimizationDynamics.exists_unique_global_wiener_lipschitz_sde" = "One constructed original global scalar Lipschitz Wiener SDE solution with whole-time pathwise uniqueness"
+"OptimizationDynamics.IsGlobalWienerSDESolution.lyapunov_maximal_le" = "Whole-time closed-threshold Lyapunov bound for a single original global Wiener solution"
+"OptimizationDynamics.exists_global_wiener_lyapunov_stable" = "Infinite-horizon stability in probability of one constructed original scalar Wiener solution"
+"OptimizationDynamics.exists_global_wiener_multiplicative_exit_bound" = "Constructed whole-time multiplicative Wiener diffusion exit bound from raw damping and noise"
+"OptimizationDynamics.exists_global_wiener_lipschitz_forward_law" = "One constructed whole-time original Wiener marginal family with every normalized local weak forward law"
 
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }

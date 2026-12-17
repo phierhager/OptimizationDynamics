@@ -78,6 +78,8 @@ engine is the attributed MathFin integration described in
 [the calculus guide](WIENER_CALCULUS.md). No mathematical originality or
 exhaustive external literature search is claimed. The results concern scalar,
 autonomous, globally Lipschitz coefficients, deterministic initial values,
-bounded-derivative Lyapunov functions and finite horizons. A single assembled
-infinite-horizon process, asymptotic attraction, local coefficients,
-multidimensional diffusions and general derivative growth remain further scope.
+bounded-derivative Lyapunov functions and finite horizons. The
+[global construction](GLOBAL_WIENER_SDE.md) assembles one original scalar
+Lipschitz solution and proves its entire-future crossing bound and stability
+in probability. Asymptotic attraction, local coefficients, multidimensional
+diffusions and general derivative growth remain further scope.

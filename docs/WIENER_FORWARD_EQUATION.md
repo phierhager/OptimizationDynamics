@@ -80,7 +80,11 @@ v4.34.1 toolchain and all dependency revisions are retained. The contribution
 is formal integration and derived original-law interfaces; mathematical
 originality and an exhaustive external literature search are not claimed.
 
-This is a scalar finite-horizon integral weak forward equation for the stated
-test class. General initial probabilities, time-dependent or multidimensional
-coefficients, density and strong-PDE regularity, uniqueness among arbitrary
-weak forward-equation solutions, and infinite-horizon assembly remain further scope.
+The stated test class gives the scalar finite-horizon integral weak forward
+equation. [Global original laws](GLOBAL_WIENER_SDE.md) now construct one
+whole-time strong solution and one actual pushforward family satisfying every
+finite restriction, with all local integrability clauses retained. The actual
+mean is checked as 3+2t at every time for nonzero constant drift and diffusion.
+General initial probabilities, time-dependent or multidimensional coefficients,
+density and strong-PDE regularity, and uniqueness among arbitrary weak
+forward-equation solutions remain further scope.

@@ -124,3 +124,286 @@ info: OptimizationDynamics.exists_wiener_infinite_integral_process : ∀
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.exists_wiener_infinite_integral_process
+
+/--
+info: OptimizationDynamics.wienerRestrictIntegrand_extend : ∀ (T : NNReal)
+  (H : ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T)),
+  (OptimizationDynamics.wienerRestrictIntegrand T) ((OptimizationDynamics.wienerExtendIntegrand T) H) = H
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerRestrictIntegrand_extend
+
+/--
+info: @OptimizationDynamics.wienerTrimMeasure_mono : ∀ {T N : NNReal},
+  T ≤ N →
+    MathFin.FilteredIto.CommonPredictable.trimMeasureT T OptimizationDynamics.wienerFiltration ≤
+      MathFin.FilteredIto.CommonPredictable.trimMeasureT N OptimizationDynamics.wienerFiltration
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerTrimMeasure_mono
+
+/--
+info: @OptimizationDynamics.wienerRestrictBetweenIntegrand_ae : ∀ {T N : NNReal},
+  T ≤ N →
+    ∀
+      (H :
+        ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration N)),
+      ↑↑(OptimizationDynamics.wienerRestrictBetweenIntegrand T N
+              H) =ᵐ[MathFin.FilteredIto.CommonPredictable.trimMeasureT T OptimizationDynamics.wienerFiltration]
+        ↑↑H
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerRestrictBetweenIntegrand_ae
+
+/--
+info: @OptimizationDynamics.wienerItoIntegralProcess_restrict_horizon : ∀ {T N : NNReal},
+  T ≤ N →
+    ∀
+      (H :
+        ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration N)),
+      ∀ᵐ (ω : C(NNReal, ℝ)) ∂ProbabilityTheory.wienerMeasure,
+        ∀ t ≤ T,
+          OptimizationDynamics.wienerItoIntegralProcess N H t ω =
+            OptimizationDynamics.wienerItoIntegralProcess T (OptimizationDynamics.wienerRestrictBetweenIntegrand T N H)
+              t ω
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerItoIntegralProcess_restrict_horizon
+
+/--
+info: @OptimizationDynamics.IsWienerSDESolution.restrict_horizon : ∀ {T N : NNReal},
+  T ≤ N →
+    ∀ {b σ : ℝ → ℝ} {x₀ : ℝ} {X : NNReal → C(NNReal, ℝ) → ℝ}
+      {H :
+        ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration N)},
+      OptimizationDynamics.IsWienerSDESolution N b σ x₀ X H →
+        OptimizationDynamics.IsWienerSDESolution T b σ x₀ X (OptimizationDynamics.wienerRestrictBetweenIntegrand T N H)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsWienerSDESolution.restrict_horizon
+
+/--
+info: @OptimizationDynamics.IsWienerSDESolution.congr_pathwise : ∀ {T : NNReal} {b σ : ℝ → ℝ} {x₀ : ℝ}
+  {X Y : NNReal → C(NNReal, ℝ) → ℝ}
+  {H : ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T)},
+  OptimizationDynamics.IsWienerSDESolution T b σ x₀ X H →
+    MeasureTheory.IsStronglyPredictable OptimizationDynamics.wienerFiltration Y →
+      (∀ᵐ (ω : C(NNReal, ℝ)) ∂ProbabilityTheory.wienerMeasure, ∀ t ≤ T, X t ω = Y t ω) →
+        OptimizationDynamics.IsWienerSDESolution T b σ x₀ Y H
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsWienerSDESolution.congr_pathwise
+
+/--
+info: OptimizationDynamics.wienerHorizonGlue_predictable : ∀ (X : ℕ → NNReal → C(NNReal, ℝ) → ℝ),
+  (∀ (n : ℕ), MeasureTheory.IsStronglyPredictable OptimizationDynamics.wienerFiltration (X n)) →
+    MeasureTheory.IsStronglyPredictable OptimizationDynamics.wienerFiltration (OptimizationDynamics.wienerHorizonGlue X)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerHorizonGlue_predictable
+
+/--
+info: OptimizationDynamics.wienerHorizonGlue_agree : ∀ (X : ℕ → NNReal → C(NNReal, ℝ) → ℝ),
+  (∀ (n m : ℕ), n ≤ m → ∀ᵐ (ω : C(NNReal, ℝ)) ∂ProbabilityTheory.wienerMeasure, ∀ t ≤ ↑n + 1, X n t ω = X m t ω) →
+    ∀ᵐ (ω : C(NNReal, ℝ)) ∂ProbabilityTheory.wienerMeasure,
+      ∀ (n : ℕ), ∀ t ≤ ↑n + 1, OptimizationDynamics.wienerHorizonGlue X t ω = X n t ω
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerHorizonGlue_agree
+
+/--
+info: OptimizationDynamics.wienerHorizonGlue_continuous : ∀ (X : ℕ → NNReal → C(NNReal, ℝ) → ℝ),
+  (∀ (n m : ℕ), n ≤ m → ∀ᵐ (ω : C(NNReal, ℝ)) ∂ProbabilityTheory.wienerMeasure, ∀ t ≤ ↑n + 1, X n t ω = X m t ω) →
+    (∀ (n : ℕ),
+        ∀ᵐ (ω : C(NNReal, ℝ)) ∂ProbabilityTheory.wienerMeasure, ContinuousOn (fun t ↦ X n t ω) (Set.Icc 0 (↑n + 1))) →
+      ∀ᵐ (ω : C(NNReal, ℝ)) ∂ProbabilityTheory.wienerMeasure,
+        Continuous fun t ↦ OptimizationDynamics.wienerHorizonGlue X t ω
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerHorizonGlue_continuous
+
+/--
+info: @OptimizationDynamics.IsGlobalWienerSDESolution.predictable : ∀ {b σ : ℝ → ℝ} {x₀ : ℝ} {X : NNReal → C(NNReal, ℝ) → ℝ},
+  OptimizationDynamics.IsGlobalWienerSDESolution b σ x₀ X →
+    MeasureTheory.IsStronglyPredictable OptimizationDynamics.wienerFiltration X
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsGlobalWienerSDESolution.predictable
+
+/--
+info: @OptimizationDynamics.IsGlobalWienerSDESolution.memLp : ∀ {b σ : ℝ → ℝ} {x₀ : ℝ} {X : NNReal → C(NNReal, ℝ) → ℝ},
+  OptimizationDynamics.IsGlobalWienerSDESolution b σ x₀ X →
+    ∀ (T : NNReal),
+      MeasureTheory.MemLp (Function.uncurry X) 2
+        (MathFin.FilteredIto.CommonPredictable.trimMeasureT T OptimizationDynamics.wienerFiltration)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsGlobalWienerSDESolution.memLp
+
+/--
+info: @OptimizationDynamics.IsGlobalWienerSDESolution.indistinguishable : ∀ {b σ : ℝ → ℝ} {x₀ : ℝ}
+  {X Y : NNReal → C(NNReal, ℝ) → ℝ},
+  OptimizationDynamics.IsGlobalWienerSDESolution b σ x₀ X →
+    OptimizationDynamics.IsGlobalWienerSDESolution b σ x₀ Y →
+      ∀ {Lb Lσ : NNReal},
+        LipschitzWith Lb b →
+          LipschitzWith Lσ σ → ∀ᵐ (ω : C(NNReal, ℝ)) ∂ProbabilityTheory.wienerMeasure, ∀ (t : NNReal), X t ω = Y t ω
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsGlobalWienerSDESolution.indistinguishable
+
+/--
+info: @OptimizationDynamics.exists_unique_global_wiener_lipschitz_sde : ∀ {b σ : ℝ → ℝ} {Lb Lσ : NNReal},
+  LipschitzWith Lb b →
+    LipschitzWith Lσ σ →
+      ∀ (x₀ : ℝ),
+        ∃ X,
+          OptimizationDynamics.IsGlobalWienerSDESolution b σ x₀ X ∧
+            (∀ᵐ (ω : C(NNReal, ℝ)) ∂ProbabilityTheory.wienerMeasure, Continuous fun t ↦ X t ω) ∧
+              ∀ (Y : NNReal → C(NNReal, ℝ) → ℝ),
+                OptimizationDynamics.IsGlobalWienerSDESolution b σ x₀ Y →
+                  ∀ᵐ (ω : C(NNReal, ℝ)) ∂ProbabilityTheory.wienerMeasure, ∀ (t : NNReal), Y t ω = X t ω
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.exists_unique_global_wiener_lipschitz_sde
+
+/--
+info: @OptimizationDynamics.IsGlobalWienerSDESolution.lyapunov_maximal_le : ∀ {b σ : ℝ → ℝ} {x₀ : ℝ}
+  {X : NNReal → C(NNReal, ℝ) → ℝ},
+  OptimizationDynamics.IsGlobalWienerSDESolution b σ x₀ X →
+    ∀ {Lb : NNReal},
+      LipschitzWith Lb b →
+        ∀ {V V' V'' : ℝ → ℝ},
+          (∀ (x : ℝ), HasDerivAt V (V' x) x) →
+            (∀ (x : ℝ), HasDerivAt V' (V'' x) x) →
+              Continuous V'' →
+                ∀ {C₁ C₂ : ℝ},
+                  (∀ (x : ℝ), |V' x| ≤ C₁) →
+                    (∀ (x : ℝ), |V'' x| ≤ C₂) →
+                      (∀ (x : ℝ), 0 ≤ V x) →
+                        (∀ (x : ℝ), OptimizationDynamics.scalarDiffusionGenerator b σ V' V'' x ≤ 0) →
+                          ∀ {a : ℝ}, 0 < a → ProbabilityTheory.wienerMeasure.real {ω | ∃ t, a ≤ V (X t ω)} ≤ V x₀ / a
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsGlobalWienerSDESolution.lyapunov_maximal_le
+
+/--
+info: @OptimizationDynamics.IsGlobalWienerSDESolution.lyapunov_exit_probability_le : ∀ {b σ : ℝ → ℝ} {x₀ : ℝ}
+  {X : NNReal → C(NNReal, ℝ) → ℝ},
+  OptimizationDynamics.IsGlobalWienerSDESolution b σ x₀ X →
+    ∀ {Lb : NNReal},
+      LipschitzWith Lb b →
+        ∀ {V V' V'' : ℝ → ℝ},
+          (∀ (x : ℝ), HasDerivAt V (V' x) x) →
+            (∀ (x : ℝ), HasDerivAt V' (V'' x) x) →
+              Continuous V'' →
+                ∀ {C₁ C₂ : ℝ},
+                  (∀ (x : ℝ), |V' x| ≤ C₁) →
+                    (∀ (x : ℝ), |V'' x| ≤ C₂) →
+                      (∀ (x : ℝ), 0 ≤ V x) →
+                        (∀ (x : ℝ), OptimizationDynamics.scalarDiffusionGenerator b σ V' V'' x ≤ 0) →
+                          ∀ {ε a : ℝ},
+                            0 < a →
+                              (∀ (x : ℝ), ε ≤ |x| → a ≤ V x) →
+                                ProbabilityTheory.wienerMeasure.real {ω | ∃ t, ε ≤ |X t ω|} ≤ V x₀ / a
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsGlobalWienerSDESolution.lyapunov_exit_probability_le
+
+/--
+info: @OptimizationDynamics.exists_global_wiener_lyapunov_stable : ∀ {b σ : ℝ → ℝ} {Lb Lσ : NNReal},
+  LipschitzWith Lb b →
+    LipschitzWith Lσ σ →
+      ∀ {V V' V'' : ℝ → ℝ},
+        (∀ (x : ℝ), HasDerivAt V (V' x) x) →
+          (∀ (x : ℝ), HasDerivAt V' (V'' x) x) →
+            Continuous V'' →
+              ∀ {C₁ C₂ : ℝ},
+                (∀ (x : ℝ), |V' x| ≤ C₁) →
+                  (∀ (x : ℝ), |V'' x| ≤ C₂) →
+                    (∀ (x : ℝ), 0 ≤ V x) →
+                      V 0 = 0 →
+                        (∀ (x : ℝ), OptimizationDynamics.scalarDiffusionGenerator b σ V' V'' x ≤ 0) →
+                          (∀ ε > 0, ∃ a > 0, ∀ (x : ℝ), ε ≤ |x| → a ≤ V x) →
+                            ∀ {ε η : ℝ},
+                              0 < ε →
+                                0 < η →
+                                  ∃ δ > 0,
+                                    ∀ (x₀ : ℝ),
+                                      |x₀| < δ →
+                                        ∃ X,
+                                          OptimizationDynamics.IsGlobalWienerSDESolution b σ x₀ X ∧
+                                            (∀ᵐ (ω : C(NNReal, ℝ)) ∂ProbabilityTheory.wienerMeasure,
+                                                Continuous fun t ↦ X t ω) ∧
+                                              ProbabilityTheory.wienerMeasure.real {ω | ∃ t, ε ≤ |X t ω|} ≤ η
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.exists_global_wiener_lyapunov_stable
+
+/--
+info: @OptimizationDynamics.exists_global_wiener_multiplicative_exit_bound : ∀ {a c : ℝ},
+  c ^ 2 ≤ 2 * a →
+    ∀ (x₀ : ℝ) {ε : ℝ},
+      0 < ε →
+        ∃ X,
+          OptimizationDynamics.IsGlobalWienerSDESolution (fun x ↦ -a * x) (fun x ↦ c * x) x₀ X ∧
+            (∀ᵐ (ω : C(NNReal, ℝ)) ∂ProbabilityTheory.wienerMeasure, Continuous fun t ↦ X t ω) ∧
+              ProbabilityTheory.wienerMeasure.real {ω | ∃ t, ε ≤ |X t ω|} ≤
+                x₀ ^ 2 / (1 + x₀ ^ 2) / (ε ^ 2 / (1 + ε ^ 2))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.exists_global_wiener_multiplicative_exit_bound
+
+/--
+info: @OptimizationDynamics.exists_global_wiener_multiplicative_stable : ∀ {a c : ℝ},
+  c ^ 2 ≤ 2 * a →
+    ∀ {ε η : ℝ},
+      0 < ε →
+        0 < η →
+          ∃ δ > 0,
+            ∀ (x₀ : ℝ),
+              |x₀| < δ →
+                ∃ X,
+                  OptimizationDynamics.IsGlobalWienerSDESolution (fun x ↦ -a * x) (fun x ↦ c * x) x₀ X ∧
+                    (∀ᵐ (ω : C(NNReal, ℝ)) ∂ProbabilityTheory.wienerMeasure, Continuous fun t ↦ X t ω) ∧
+                      ProbabilityTheory.wienerMeasure.real {ω | ∃ t, ε ≤ |X t ω|} ≤ η
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.exists_global_wiener_multiplicative_stable
+
+/--
+info: @OptimizationDynamics.IsGlobalWienerSDESolution.forward_law : ∀ {b σ : ℝ → ℝ} {x₀ : ℝ} {X : NNReal → C(NNReal, ℝ) → ℝ},
+  OptimizationDynamics.IsGlobalWienerSDESolution b σ x₀ X →
+    ∀ {Lb Lσ : NNReal},
+      LipschitzWith Lb b →
+        LipschitzWith Lσ σ →
+          ∀ (T : NNReal),
+            OptimizationDynamics.IsScalarDiffusionForwardLaw T b σ x₀ (OptimizationDynamics.wienerProcessLaw X)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsGlobalWienerSDESolution.forward_law
+
+/--
+info: @OptimizationDynamics.IsGlobalWienerSDESolution.law_eq : ∀ {b σ : ℝ → ℝ} {x₀ : ℝ} {X Y : NNReal → C(NNReal, ℝ) → ℝ},
+  OptimizationDynamics.IsGlobalWienerSDESolution b σ x₀ X →
+    OptimizationDynamics.IsGlobalWienerSDESolution b σ x₀ Y →
+      ∀ {Lb Lσ : NNReal},
+        LipschitzWith Lb b →
+          LipschitzWith Lσ σ → OptimizationDynamics.wienerProcessLaw X = OptimizationDynamics.wienerProcessLaw Y
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsGlobalWienerSDESolution.law_eq
+
+/--
+info: @OptimizationDynamics.exists_global_wiener_lipschitz_forward_law : ∀ {b σ : ℝ → ℝ} {Lb Lσ : NNReal},
+  LipschitzWith Lb b →
+    LipschitzWith Lσ σ →
+      ∀ (x₀ : ℝ),
+        ∃ X,
+          OptimizationDynamics.IsGlobalWienerSDESolution b σ x₀ X ∧
+            (∀ᵐ (ω : C(NNReal, ℝ)) ∂ProbabilityTheory.wienerMeasure, Continuous fun t ↦ X t ω) ∧
+              ∀ (T : NNReal),
+                OptimizationDynamics.IsScalarDiffusionForwardLaw T b σ x₀ (OptimizationDynamics.wienerProcessLaw X)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.exists_global_wiener_lipschitz_forward_law

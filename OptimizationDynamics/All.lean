@@ -619,6 +619,9 @@ public import OptimizationDynamics.Probability.FiniteVariance
 public import OptimizationDynamics.Probability.FosterLyapunov
 public import OptimizationDynamics.Probability.FreshSampling
 public import OptimizationDynamics.Probability.FreshSamplingProduct
+public import OptimizationDynamics.Probability.GlobalWienerForwardEquation
+public import OptimizationDynamics.Probability.GlobalWienerLyapunov
+public import OptimizationDynamics.Probability.GlobalWienerSDE
 public import OptimizationDynamics.Probability.ImportanceWeighting
 public import OptimizationDynamics.Probability.ItoFormula
 public import OptimizationDynamics.Probability.ItoIntegral

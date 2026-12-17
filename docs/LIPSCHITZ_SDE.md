@@ -61,8 +61,15 @@ with positive levels outside balls gives uniform finite-horizon stability in
 probability. The multiplicative diffusion example proves all hypotheses from
 the raw damping and noise parameters.
 
+[One global solution](GLOBAL_WIENER_SDE.md) assembles a single original process
+on the whole half-line. Derived coefficient restriction and continuous-integral
+coherence give the actual equation on every finite horizon, with local energy,
+original-filtration predictability, almost sure global continuity and global
+pathwise uniqueness. The generator criterion gives infinite-horizon stability
+and a bound on this same process's entire future exit event.
+
 The contribution is the checked integration of known SDE proofs and their
 original-Wiener interfaces. No mathematical originality claim is made. Time-
 dependent or local coefficients, multidimensional states and noise, weak
-solutions, comparison with broader local solution classes and a single assembled
-infinite-horizon solution remain further scope.
+solutions, general initial laws and comparison with broader local solution
+classes remain further scope.

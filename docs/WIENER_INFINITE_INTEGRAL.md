@@ -64,5 +64,7 @@ reused. All Lean and dependency pins are unchanged.
 This is an integration of known stochastic calculus, without a mathematical
 originality claim or an external literature search. Finite **total** `L²`
 energy is required. General locally square-integrable integrands, general
-local martingales and semimartingales, local Itô formulas, and assembly of
-infinite-horizon SDE solutions remain further scope.
+local martingales and semimartingales, and local Itô formulas remain further
+scope. [Global scalar Lipschitz SDEs](GLOBAL_WIENER_SDE.md) use the derived
+coherence to assemble one original solution with local energy on every finite
+horizon, without imposing finite total energy on its coefficients.

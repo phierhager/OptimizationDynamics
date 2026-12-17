@@ -94,6 +94,9 @@ and uses the explicitly stated null-augmented original filtration. The
 original exponential coefficient exp(−t) has centered terminal integral with
 variance 1/2, checked from its actual full-time energy.
 
-General Ito formulas without these derivative bounds, locally square-integrable
-integrands, semimartingale integration and infinite-horizon SDE assembly remain
-further scope.
+[Global scalar Lipschitz solutions](GLOBAL_WIENER_SDE.md) use the derived
+integral coherence to construct one original whole-time SDE process, global
+pathwise uniqueness, infinite-horizon Lyapunov stability and one actual marginal
+family satisfying every local weak forward equation. General Ito formulas
+without these derivative bounds, locally square-integrable integrands and
+semimartingale integration remain further scope.

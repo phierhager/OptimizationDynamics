@@ -24,6 +24,7 @@ public import OptimizationDynamics.Complexity.Precision.RationalOrderedProx
 public import OptimizationDynamics.Complexity.Precision.ResidualRoot
 public import OptimizationDynamics.Complexity.Precision.RobustError
 public import OptimizationDynamics.Complexity.Precision.RootIntervalOrder
+public import OptimizationDynamics.Complexity.Precision.RootProductSeed
 public import OptimizationDynamics.Complexity.Precision.RootSeparation
 public import OptimizationDynamics.Complexity.Precision.RunnerIsolation
 public import OptimizationDynamics.Complexity.Precision.SelectiveRounding

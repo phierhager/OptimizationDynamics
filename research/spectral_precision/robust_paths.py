@@ -17,7 +17,7 @@ KINDS = ("literal", "interval", "cancelled", "signed", "class_cancelled", "unres
 
 
 class Bounds:
-    def __init__(self, inner: dict, *, squared: bool = False):
+    def __init__(self, inner: dict, *, squared: bool = False, edge_exact=None):
         self.vertices = inner["geometry"]["vertices"]
         self.bits = inner["edge_bits"]
         self.edges = inner["geometry"]["edge_units"]
@@ -27,9 +27,11 @@ class Bounds:
             for j, b in enumerate(self.vertices)
         }
         self.roots = {q: self.edges[i][j] for (i, j), q in self.squares.items()}
-        self.nonexact = {
-            q: int(root * root != q << (2 * self.bits)) for q, root in self.roots.items()
-        }
+        self.nonexact = (
+            {q: int(root * root != q << (2 * self.bits)) for q, root in self.roots.items()}
+            if edge_exact is None
+            else {q: int(edge_exact(q, self.bits)) for q in self.roots}
+        )
         self.signatures = {}
         self.classes, self.representatives = {}, []
         self.class_pairs, self.class_product_bits = 0, 0
@@ -136,10 +138,10 @@ class Cover:
         return self.bounds.cancelled_bound(path, coarse[j][1], self.closed, phase)
 
 
-def screen(inner: dict, *, squared: bool = False) -> dict:
+def screen(inner: dict, *, squared: bool = False, edge_exact=None) -> dict:
     if inner["protocol"] != "runner-paths-v1" or inner["multiplicity"] != 1:
         raise ValueError("expanded onefold paths required")
-    bounds = Bounds(inner, squared=squared)
+    bounds = Bounds(inner, squared=squared, edge_exact=edge_exact)
     grid = inner["geometry"]
     geometry = COUNT_GRID.Geometry(grid)
     vertices, edges = grid["vertices"], grid["edge_units"]

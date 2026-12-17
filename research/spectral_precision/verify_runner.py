@@ -42,7 +42,9 @@ class _CostCover:
         return threshold is not None and threshold <= cost
 
 
-def expand_paths(inner: dict, points: list, direction: list, radical: int = 1) -> dict:
+def expand_paths(
+    inner: dict, points: list, direction: list, radical: int = 1, *, edge_root=None
+) -> dict:
     """Reconstruct costs independently; no producer code is imported."""
     require(inner["protocol"] == "runner-paths-compact-v1", "noncompact path certificate")
     bits = inner["edge_bits"]
@@ -63,7 +65,11 @@ def expand_paths(inner: dict, points: list, direction: list, radical: int = 1) -
                 vertices[i][1] - vertices[j][1]
             ) ** 2
             if squared not in root_cache:
-                root_cache[squared] = math.isqrt((radical * squared) << (2 * bits))
+                root_cache[squared] = (
+                    math.isqrt((radical * squared) << (2 * bits))
+                    if edge_root is None
+                    else edge_root(radical * squared, bits)[0]
+                )
             edges[i][j] = edges[j][i] = root_cache[squared]
 
     cost_cache = {}

@@ -1,0 +1,97 @@
+# Cached root evaluation in complete optimization workers
+
+The [residual numerical component](residual_roots.md) admits a near-square
+root without forming its expanded shifted radicand. Its numerical timing
+results do not establish a complete optimizer improvement. This study
+integrates that arithmetic with the existing normalized path solver, retaining
+unique-norm caching, complete decision histories and matrix/output reuse.
+
+## Exact transfer of a shared remainder
+
+Suppose an already classified norm is `k²` and the common physical metric
+is `s²+d`, with natural parameters. For any natural integer scale `t`,
+
+\[
+\left\lfloor\sqrt{k^2(s^2+d)t^2}\right\rfloor=kst
+\quad\Longleftrightarrow\quad kdt\le2s.
+\]
+
+`RootProductSeed.scaled_product_floor_iff` proves the equivalence, including
+zero coefficient and scale. Expand the target as `(kst)²+k²dt²` and use
+the two integer-square bounds. For positive `k,t`, the upper bound reduces
+exactly to the displayed threshold. This is classical arithmetic; the
+formal statement makes no claim of mathematical originality. For example,
+`k=2,s=8,d=1,t=8` meets the threshold exactly; `t=16` fails and requires
+a correction. Scaling an approximate root without this test is unsound.
+
+The executable uses `t=2^p`. If the coefficient is known exact and the
+checked shared remainder passes the threshold, it constructs the ordinary
+literal numerator `kst`. Its nonexact flag is `d>0`. Otherwise it tries the
+coordinate residual filter or calls a charged expanded-root kernel. The
+theorem does not show that every norm is a square, supply a common factor,
+or eliminate all roots from geometry recognition and comparison.
+
+## Executable interfaces and scope
+
+`root_evaluation.py` caches by normalized norm, physical metric and precision.
+It records coordinate seeds, exact rescalings, shared-factor transfers,
+residual corrections and expanded fallbacks separately. Seeds come from
+the first coordinate difference encountered for a norm, plus the unit
+direction for the shared scalar. This deterministic representative is not
+an optimal search over all representations. Construction of physical
+descriptors is charged, even if a transfer then succeeds.
+
+`verify_root_evaluation.py` independently rebuilds those descriptors. It
+imports no producer and uses square or residual inequalities, not a root
+kernel, to admit each record. The outer path checker binds every use to
+the admitted cache and rejects unused or missing records. The existing
+recognition, class-comparison and path verification routines remain in use.
+Thus zero **provider-checker** root calls do not mean a rootless complete
+verifier. Component Lean proofs do not formalize the Python optimizer.
+
+The versioned certificate is `robust-selection-v3`. Legacy v1/v2 payloads
+remain byte-compatible; their archives retain the original Git source
+bindings. Provider counts and named explicit operand heights describe actual
+arithmetic in the provider, excluding opaque Python/GMP internals. Earlier
+model counts are explicitly labeled `root_value_model`; hypothetical
+expanded argument heights are not reported as operands actually formed.
+Neither counter is a whole-program precision or instruction count.
+
+## Predeclared complete-worker comparison
+
+Fourteen fixed inputs retain all twelve [exact-product workloads](squared_selection.md)
+and add integer-distance circles with 16 and 32 vertices. The latter are
+multiplied by `((2^1024+1),1)` and `((2^4096+1),1)`, respectively. Their
+normalized distances are integers while their common physical scalar is
+nonintegral, isolating the additional square-factor information. Input
+generation and all recognition work remain charged. These are structured
+controls, not a distribution of industrial instances.
+
+Each input compares adaptive eight-bit and full-accuracy one-pass decisions.
+The two original policies carry no provider-descriptor overhead. Six v3
+configurations combine those decisions with expanded GMP, coordinate-residual
+GMP and arithmetic-transfer GMP. All v3 controls share exact/trivial shortcuts,
+cache keys and independent inequality admission. The coordinate-only control
+isolates the benefit of the additional arithmetic information. Differences
+from v2 can also reflect the new certificate protocol and verification.
+
+Each configuration runs in three fresh processes in a fixed rotated order:
+336 complete workers. Wall time includes interpreter startup and imports,
+generation, normalization, canonical seed acquisition, lazy native setup and
+conversions, every solve and screen, numerical output, independent checking,
+full proof serialization/hash and stdout transport. Parent readmission and
+archive compression/sharing are outside that timing. No flushed-cache claim
+is made. Native setup is included in construction rather than separately
+timed. Lazy loading can avoid setup when no native kernel is needed.
+
+Every raw stdout object is reconstructible from shared deterministic proofs
+and complete receipts. The independent resource auditor checks immutable
+Git/current source hashes, ancestry, fixed input hashes, all quota certificates,
+backend-equivalent prices and decisions, clocks, sampled memory, proof sizes,
+raw output digests and all three repetitions. `VmHWM` is sampled after proof
+serialization and before stdout; it includes interpreter/shared pages and
+need not be the lifetime peak or exclusive physical memory.
+
+No complete-worker speedup is claimed before the frozen-source ledger is
+measured and admitted. Time, memory and proof regressions will be retained.
+Energy, physical communication, AI and industrial outcomes are not measured.

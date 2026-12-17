@@ -60,7 +60,14 @@ def prune(table: dict, k: int) -> dict:
 
 
 def solve_paths(
-    vertices: list, locations: list, anchor: int, bits: int, k: int, radical: int = 1
+    vertices: list,
+    locations: list,
+    anchor: int,
+    bits: int,
+    k: int,
+    radical: int = 1,
+    *,
+    edge_root=None,
 ) -> dict:
     if k not in (1, 2) or not 0 <= bits <= 16384:
         raise ValueError("one/two-best paths and bounded nonnegative edge precision required")
@@ -77,7 +84,11 @@ def solve_paths(
             b = vertices[j]
             square = (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2
             if square not in roots_by_square:
-                roots_by_square[square] = math.isqrt((radical * square) << (2 * bits))
+                roots_by_square[square] = (
+                    math.isqrt((radical * square) << (2 * bits))
+                    if edge_root is None
+                    else edge_root(radical * square, bits)[0]
+                )
             edges[i][j] = edges[j][i] = roots_by_square[square]
     geometry = COUNT_GRID.Geometry({"vertices": vertices, "mass": mass, "anchor_index": anchor})
     terminals, roots, transitions = {}, [], 0

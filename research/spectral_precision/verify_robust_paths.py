@@ -18,7 +18,14 @@ KINDS = ("literal", "interval", "cancelled", "signed", "class_cancelled", "unres
 
 class RootBounds:
     def __init__(
-        self, vertices: list, edges: list, bits: int, radical: int, *, squared: bool = False
+        self,
+        vertices: list,
+        edges: list,
+        bits: int,
+        radical: int,
+        *,
+        squared: bool = False,
+        edge_root=None,
     ):
         self.norms = [
             [radical * ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) for b in vertices]
@@ -29,7 +36,11 @@ class RootBounds:
             for i in range(len(vertices))
             for j in range(len(vertices))
         }
-        self.errors = {q: int(v * v != q << (2 * bits)) for q, v in self.floors.items()}
+        self.errors = (
+            {q: int(v * v != q << (2 * bits)) for q, v in self.floors.items()}
+            if edge_root is None
+            else {q: int(edge_root(q, bits)[1]) for q in self.floors}
+        )
         self.cache = {}
         self.classes, self.representatives = {}, []
         self.class_pairs, self.class_product_bits = 0, 0
@@ -138,10 +149,16 @@ class VerifiedCover:
 
 
 def verify_paths(
-    inner: dict, points: list, direction: list, radical: int = 1, *, squared: bool = False
+    inner: dict,
+    points: list,
+    direction: list,
+    radical: int = 1,
+    *,
+    squared: bool = False,
+    edge_root=None,
 ) -> dict:
     if inner["protocol"] == "runner-paths-compact-v1":
-        inner = expand_paths(inner, points, direction, radical)
+        inner = expand_paths(inner, points, direction, radical, edge_root=edge_root)
     require(inner["protocol"] == "runner-paths-v1", "unknown runner protocol")
     require(type(radical) is int and radical > 0, "invalid squared metric scale")
     same(inner["radical"], radical, "runner metric scale changed")
@@ -168,12 +185,21 @@ def verify_paths(
     require(len(edges) == m and all(len(row) == m for row in edges), "invalid edge shape")
     for i, a in enumerate(vertices):
         for j, b in enumerate(vertices):
-            square = (radical * ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2)) << (2 * bits)
             value = edges[i][j]
-            require(
-                type(value) is int and 0 <= value and value * value <= square < (value + 1) ** 2,
-                "incorrect runner edge enclosure",
-            )
+            norm = radical * ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2)
+            if edge_root is None:
+                square = norm << (2 * bits)
+                require(
+                    type(value) is int
+                    and 0 <= value
+                    and value * value <= square < (value + 1) ** 2,
+                    "incorrect runner edge enclosure",
+                )
+            else:
+                require(
+                    type(value) is int and value == edge_root(norm, bits)[0],
+                    "root witness binding changed",
+                )
     transported = [(vx * x + vy * y, vx * y - vy * x) for x, y in vertices]
     geometry = CHECKER.AuditGeometry(transported, mass, anchor)
     path_cache = {}
@@ -198,7 +224,7 @@ def verify_paths(
             path_cache[path] = count, flag, cost
         return path_cache[path]
 
-    bounds = RootBounds(vertices, edges, bits, radical, squared=squared)
+    bounds = RootBounds(vertices, edges, bits, radical, squared=squared, edge_root=edge_root)
     local_ok = True
     certified = []
     terminals = {((anchor,), 0, mass[anchor])}

@@ -24,11 +24,16 @@ from verify_selection_precision import verify_any as verify_previous
 
 def verify(case: dict) -> dict:
     require(
-        case["protocol"] in ("robust-selection-v1", "robust-selection-v2"),
+        case["protocol"] in ("robust-selection-v1", "robust-selection-v2", "robust-selection-v3"),
         "unknown selection precision protocol",
     )
-    use_squared = case["protocol"] == "robust-selection-v2"
+    versioned_roots = case["protocol"] == "robust-selection-v3"
+    use_squared = case["protocol"] != "robust-selection-v1"
     epsilon, method = Q(case["epsilon"]), case["method"]
+    root_method = None
+    if versioned_roots:
+        require(isinstance(method, str) and method.count(":") == 1, "invalid versioned root policy")
+        root_method, method = method.split(":")
     allowed = (
         ("squared-zero", "squared-eight", "squared-word", "squared-uniform")
         if use_squared
@@ -51,14 +56,36 @@ def verify(case: dict) -> dict:
     )
     m, n = len(vertices), len(points)
     norms = [[(x[0] - y[0]) ** 2 + (x[1] - y[1]) ** 2 for y in vertices] for x in vertices]
-    small_roots = {v: math.isqrt(v) for v in {v for row in norms for v in row} if v}
-    small_roots[0] = 0
-    exceptions = [[int(small_roots[v] ** 2 != v) for v in row] for row in norms]
-    exact = all(not value for row in exceptions for value in row)
     radical = receipt["content"] or 1
-    ceiling = math.isqrt(radical)
-    if ceiling * ceiling < radical:
-        ceiling += 1
+    book = None
+    if versioned_roots:
+        from verify_root_evaluation import CheckRootBook  # noqa: PLC0415
+
+        book = CheckRootBook(
+            vertices,
+            receipt["divisor"] if receipt["content"] else [1, 0],
+            radical,
+            root_method,
+            case["root_receipts"],
+        )
+    small_roots = {
+        v: math.isqrt(v) if book is None else book.value(v, 0)[0]
+        for v in sorted({v for row in norms for v in row})
+        if v
+    }
+    small_roots[0] = 0
+    exceptions = [
+        [int(small_roots[v] ** 2 != v) if book is None else int(book.nonexact(v, 0)) for v in row]
+        for row in norms
+    ]
+    exact = all(not value for row in exceptions for value in row)
+    if book is None:
+        ceiling = math.isqrt(radical)
+        if ceiling * ceiling < radical:
+            ceiling += 1
+    else:
+        floor, error = book.value(1, 0, radical)
+        ceiling = floor + int(error)
     limit = 0
     if not exact:
         while Q(m * ceiling, scale * (1 << (limit + 1))) > epsilon / 4:
@@ -80,7 +107,9 @@ def verify(case: dict) -> dict:
     require(bool(attempts), "missing decision attempts")
     audits, reports, checked_paths, screens = [], [], [], []
     for index, attempt in enumerate(attempts):
-        inner = expand_paths(attempt["paths"], points, direction)
+        inner = expand_paths(
+            attempt["paths"], points, direction, edge_root=None if book is None else book.value
+        )
         checked_paths.append(inner)
         require(
             inner["multiplicity"] == multiplicity and inner["edge_bits"] == expected_bits,
@@ -89,7 +118,13 @@ def verify(case: dict) -> dict:
         if halfopen:
             checked = {"paths": verify_coarse_paths(inner, points, direction), "screen": None}
         else:
-            checked = verify_paths(inner, points, direction, squared=use_squared)
+            checked = verify_paths(
+                inner,
+                points,
+                direction,
+                squared=use_squared,
+                edge_root=None if book is None else book.value,
+            )
         audits.append(checked["paths"])
         analysis = checked["screen"]
         screens.append(analysis)
@@ -139,16 +174,23 @@ def verify(case: dict) -> dict:
     for u, v in pairs:
         squared = norms[u][v]
         if squared not in numeric_cache:
-            physical = radical * squared << (2 * output_bits)
-            if use_squared and radical == 1 and bits == output_bits:
+            if book is not None:
+                reused_numeric_roots += int(book.known(squared, output_bits, radical))
+                floor, error = book.value(squared, output_bits, radical)
+                numeric_cache[squared] = floor, floor + int(error)
+            elif use_squared and radical == 1 and bits == output_bits:
                 floor = final["geometry"]["edge_units"][u][v]
                 reused_numeric_roots += 1
             else:
+                physical = radical * squared << (2 * output_bits)
                 floor = math.isqrt(physical)
-            require(
-                floor * floor <= physical < (floor + 1) ** 2, "invalid reconstructed numeric root"
-            )
-            numeric_cache[squared] = floor, floor + int(floor * floor != physical)
+            if book is None:
+                physical = radical * squared << (2 * output_bits)
+                require(
+                    floor * floor <= physical < (floor + 1) ** 2,
+                    "invalid reconstructed numeric root",
+                )
+                numeric_cache[squared] = floor, floor + int(floor * floor != physical)
         roots[u, v] = numeric_cache[squared]
     grid_bits = 0
     while m > 1 and Q(1, 1 << grid_bits) > epsilon / 4:
@@ -233,6 +275,8 @@ def verify(case: dict) -> dict:
         "decision_matrix_roots": sum(a["edge_square_root_classes"] for a in audits),
         "decision_root_input_bits": max(
             (max(max(row) for row in norms) << (2 * inner["edge_bits"])).bit_length()
+            if book is None
+            else max(max(row) for row in norms).bit_length() + 2 * inner["edge_bits"]
             for inner in checked_paths
         ),
         "verification_matrix_roots": sum(a["edge_square_root_classes"] for a in audits),
@@ -241,7 +285,10 @@ def verify(case: dict) -> dict:
         "verification_numeric_roots": len(numeric_cache) - reused_numeric_roots,
         "numeric_root_bits": max((hi.bit_length() for _, hi in roots.values()), default=0),
         "numeric_root_input_bits": max(
-            ((radical * norms[u][v]) << (2 * output_bits)).bit_length() for u, v in roots
+            ((radical * norms[u][v]) << (2 * output_bits)).bit_length()
+            if book is None
+            else (radical * norms[u][v]).bit_length() + 2 * output_bits
+            for u, v in roots
         )
         if roots
         else 0,
@@ -266,9 +313,27 @@ def verify(case: dict) -> dict:
             else {}
         ),
     }
+    root_audit = {}
+    if book is not None:
+        model_fields = {
+            "classified_norms": "classification_matrix_roots",
+            "scale_values": "scale_root_tests",
+            "decision_values": "decision_matrix_roots",
+            "verification_decision_values": "verification_matrix_roots",
+            "additional_numeric_values": "numeric_edge_roots",
+            "verification_numeric_values": "verification_numeric_roots",
+            "hypothetical_decision_argument_bits": "decision_root_input_bits",
+            "hypothetical_numeric_argument_bits": "numeric_root_input_bits",
+        }
+        resources["root_value_model"] = {
+            name: resources.pop(old) for name, old in model_fields.items()
+        }
+        resources["root_provider"] = book.resources()
+        root_audit = {"root_verification": book.finish()}
     same(case["resources"], resources, "incorrect separated resource accounting")
     return {
         **resources,
+        **root_audit,
         "quotas_certified": n + 1,
         "exact_selection_quotas": sum(s != "rounded" for s in statuses),
         "max_interval_width": str(max(Q(p["upper"]) - Q(p["lower"]) for p in expected)),
@@ -282,7 +347,11 @@ def verify(case: dict) -> dict:
 
 
 def verify_any(case: dict) -> dict:
-    if case["protocol"] not in ("robust-selection-v1", "robust-selection-v2"):
+    if case["protocol"] not in (
+        "robust-selection-v1",
+        "robust-selection-v2",
+        "robust-selection-v3",
+    ):
         return verify_previous(case)
     report = verify(case)
     inner = case["attempts"][-1]["paths"]

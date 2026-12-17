@@ -2,6 +2,7 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.Precision.RootProductSeed.scaled_product_floor_iff" = "Exact scaled-root transfer through a known-square norm coefficient"
 "OptimizationDynamics.Precision.ResidualRoot.residual_iff" = "Integer-root certificates from recentered square remainders"
 "OptimizationDynamics.Precision.ResidualRoot.single_correction" = "Exact residual roots from a one-step rational correction bracket"
 "OptimizationDynamics.Precision.ResidualRoot.near_square_bit_envelope" = "Literal output and residual operand bounds in a near-square dyadic band"

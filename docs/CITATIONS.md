@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 654 literature results, 8 tagged-original candidates, 288 folklore facts.
+Summary: 654 literature results, 8 tagged-original candidates, 289 folklore facts.
 
 ## Results from the literature
 
@@ -847,6 +847,7 @@ Novelty and theorem authorship require separate review in the [result registry](
 | `OptimizationDynamics.Precision.ResidualRoot.single_correction` | A rational bracket of width at most one makes one residual correction exact. Wider brackets require a different algorithm or a root fallback. |
 | `OptimizationDynamics.Precision.RootIntervalOrder.dyadic_band_gap_iff` | Every natural magnitude in one dyadic band has the same first dyadic half-open gap. No upper bound on the queried precision p is required. |
 | `OptimizationDynamics.Precision.RootIntervalOrder.halfopen_gap_iff` | Exact threshold for independent half-open root intervals, at every positive integer scale. Both the boundary and the unbounded-scale case occur. |
+| `OptimizationDynamics.Precision.RootProductSeed.scaled_product_floor_iff` | A known-square coefficient needs no scaled-root correction exactly when its amplified remainder fits below the next integer-square boundary. Zero coefficients and zero scales are included. |
 | `OptimizationDynamics.Precision.RootSeparation.dyadic_halfopen_gap_iff` | Up to the intrinsic bit height H, the first non-strict endpoint gap between these two irrational root intervals occurs exactly at p=H. |
 | `OptimizationDynamics.Precision.RunnerIsolation.ceil_sqrt_strict_gap_iff` | The upper integer-root endpoint lies strictly below the runner-up exactly at scales t >= 2x. This characterizes this interval-separation test. |
 | `OptimizationDynamics.Precision.SelectiveRounding.half_sum_floor_error_le` | A half-perimeter floor certificate charges only its nonexact edges. Exactness outside the exceptional set is an explicit hypothesis. |

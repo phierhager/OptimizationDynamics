@@ -22,10 +22,14 @@ def edge_pairs(path: list) -> list:
     return list(zip(path, path[1:] + path[:1], strict=True)) if len(path) > 1 else []
 
 
-def solve(instance: dict, epsilon: Q, method: str = "robust-word") -> dict:
+def solve(
+    instance: dict, epsilon: Q, method: str = "robust-word", *, root_method: str | None = None
+) -> dict:
     if epsilon <= 0 or method not in (*POLICIES, *SQUARED_POLICIES):
         raise ValueError("positive absolute tolerance and a supported decision policy required")
     squared = method in SQUARED_POLICIES
+    if root_method is not None and not squared:
+        raise ValueError("versioned root providers require onefold squared-cover decisions")
     family = method.replace("squared-", "robust-", 1) if squared else method
     receipt = recognize(instance)
     if receipt["kind"] == "site-limit":
@@ -40,12 +44,30 @@ def solve(instance: dict, epsilon: Q, method: str = "robust-word") -> dict:
     locations = [vertices.index(z) for z in points]
     m = len(vertices)
     squares = [[(a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 for b in vertices] for a in vertices]
-    small_roots = {q: math.isqrt(q) for q in {q for row in squares for q in row} if q}
+    book = None
+    if root_method is not None:
+        from root_evaluation import RootBook  # noqa: PLC0415
+
+        book = RootBook(
+            vertices, receipt["divisor"] if receipt["content"] else [1, 0], radical, root_method
+        )
+    small_roots = {
+        q: math.isqrt(q) if book is None else book.value(q, 0)[0]
+        for q in sorted({q for row in squares for q in row})
+        if q
+    }
     small_roots[0] = 0
-    irrational = [[int(small_roots[q] ** 2 != q) for q in row] for row in squares]
+    irrational = [
+        [int(small_roots[q] ** 2 != q) if book is None else int(book.nonexact(q, 0)) for q in row]
+        for row in squares
+    ]
     all_exact = not any(any(row) for row in irrational)
-    root_ceiling = math.isqrt(radical)
-    root_ceiling += int(root_ceiling * root_ceiling != radical)
+    if book is None:
+        root_ceiling = math.isqrt(radical)
+        root_ceiling += int(root_ceiling * root_ceiling != radical)
+    else:
+        floor, error = book.value(1, 0, radical)
+        root_ceiling = floor + int(error)
     absolute_bits = 0
     if not all_exact:
         while Q(m * root_ceiling, 2 * scale * (1 << absolute_bits)) > epsilon / 4:
@@ -65,8 +87,19 @@ def solve(instance: dict, epsilon: Q, method: str = "robust-word") -> dict:
     bits = min(initial_bits, absolute_bits) if adaptive else absolute_bits
     attempts = []
     while True:
-        inner = solve_paths(vertices, locations, vertices.index((0, 0)), bits, k)
-        analysis = None if halfopen else screen(inner, squared=squared)
+        inner = solve_paths(
+            vertices,
+            locations,
+            vertices.index((0, 0)),
+            bits,
+            k,
+            edge_root=None if book is None else book.value,
+        )
+        analysis = (
+            None
+            if halfopen
+            else screen(inner, squared=squared, edge_exact=None if book is None else book.nonexact)
+        )
         statuses = []
         for row in inner["profiles"]:
             cost, path = row["best"][0]
@@ -102,9 +135,15 @@ def solve(instance: dict, epsilon: Q, method: str = "robust-word") -> dict:
     roots, numeric_cache = {}, {}
     reused_numeric_roots = 0
     for u, v in selected_edges:
-        square = radical * squares[u][v] << (2 * output_bits)
         q = squares[u][v]
-        if q not in numeric_cache:
+        if book is not None:
+            if q not in numeric_cache:
+                reused_numeric_roots += int(book.known(q, output_bits, radical))
+                lower, error = book.value(q, output_bits, radical)
+                numeric_cache[q] = lower, lower + int(error)
+        else:
+            square = radical * squares[u][v] << (2 * output_bits)
+        if book is None and q not in numeric_cache:
             if squared and radical == 1 and bits == output_bits:
                 lower = inner["geometry"]["edge_units"][u][v]
                 reused_numeric_roots += 1
@@ -137,11 +176,15 @@ def solve(instance: dict, epsilon: Q, method: str = "robust-word") -> dict:
                 "upper": str(Q(-((-hi * output_grid).__floor__()), output_grid)),
             }
         )
-    return {
-        "protocol": "robust-selection-v2" if squared else "robust-selection-v1",
+    result = {
+        "protocol": "robust-selection-v3"
+        if book is not None
+        else "robust-selection-v2"
+        if squared
+        else "robust-selection-v1",
         "instance": instance,
         "epsilon": str(epsilon),
-        "method": method,
+        "method": method if book is None else root_method + ":" + method,
         "recognition": receipt,
         "projection": order,
         "absolute_decision_bits": absolute_bits,
@@ -236,6 +279,8 @@ def solve(instance: dict, epsilon: Q, method: str = "robust-word") -> dict:
             ),
             "decision_root_input_bits": max(
                 (max(max(row) for row in squares) << (2 * a["paths"]["edge_bits"])).bit_length()
+                if book is None
+                else max(max(row) for row in squares).bit_length() + 2 * a["paths"]["edge_bits"]
                 for a in attempts
             ),
             "verification_matrix_roots": sum(
@@ -246,7 +291,10 @@ def solve(instance: dict, epsilon: Q, method: str = "robust-word") -> dict:
             "verification_numeric_roots": len(numeric_cache) - reused_numeric_roots,
             "numeric_root_bits": max((hi.bit_length() for _, hi in roots.values()), default=0),
             "numeric_root_input_bits": max(
-                ((radical * squares[u][v]) << (2 * output_bits)).bit_length() for u, v in roots
+                ((radical * squares[u][v]) << (2 * output_bits)).bit_length()
+                if book is None
+                else (radical * squares[u][v]).bit_length() + 2 * output_bits
+                for u, v in roots
             )
             if roots
             else 0,
@@ -280,3 +328,20 @@ def solve(instance: dict, epsilon: Q, method: str = "robust-word") -> dict:
             ),
         },
     }
+    if book is not None:
+        model_fields = {
+            "classified_norms": "classification_matrix_roots",
+            "scale_values": "scale_root_tests",
+            "decision_values": "decision_matrix_roots",
+            "verification_decision_values": "verification_matrix_roots",
+            "additional_numeric_values": "numeric_edge_roots",
+            "verification_numeric_values": "verification_numeric_roots",
+            "hypothetical_decision_argument_bits": "decision_root_input_bits",
+            "hypothetical_numeric_argument_bits": "numeric_root_input_bits",
+        }
+        result["resources"]["root_value_model"] = {
+            name: result["resources"].pop(old) for name, old in model_fields.items()
+        }
+        result["resources"]["root_provider"] = book.resources()
+        result["root_receipts"] = book.receipts()
+    return result

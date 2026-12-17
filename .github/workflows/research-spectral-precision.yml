@@ -38,3 +38,5 @@ jobs:
         run: python research/spectral_precision/audit_projection_resources.py
       - name: Verify runner-up gaps, numerical outputs and direct physical controls
         run: python research/spectral_precision/audit_selection_resources.py
+      - name: Verify true-cost covers, radical ties and every complete worker
+        run: python research/spectral_precision/audit_robust_resources.py

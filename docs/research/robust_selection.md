@@ -107,14 +107,14 @@ Pell closed-endpoint obstruction and prevents attributing that elementary
 boundary improvement to onefold propagation. The stricter earlier policy
 and all its historical measurements remain unchanged.
 
-## Falsifiable tests and prospective comparison
+## Falsifiable tests and comparison
 
 Independent exhaustive subsets check rational clouds, duplicates and
 collinear inputs. Other tests retain failed local comparisons at p=8,
 successful p=12 covers on the unscaled 32-site fixture, exact square ties
 by cancellation, Pell selection at zero bits, inaccurate exactness claims
-at the fallback cap, proportional-root certificates and forged paths/counters. No performance conclusion
-follows from these feasibility checks.
+at the fallback cap, proportional-root certificates and forged paths/counters.
+These feasibility checks are separate from the measurements below.
 
 A proportional-root control uses receivers (1,1), (3,-1), (2,-2), three
 copies of (3,3), and (101,0), with mandatory anchor zero. At quota three,
@@ -138,13 +138,158 @@ independent root-interval certificate: squared-norm comparison orders
 the singleton distances immediately. No unrestricted precision lower
 bound is asserted.
 
-The planned comparison retains the direct physical matrix-reuse control,
-uniform onefold precision, strict and half-open twofold word allocation,
-and three robust onefold initializations on ten inputs. Sources and cohort must be
-committed before complete-worker measurement. Retained labels, screening
-comparisons, all replay passes, signed-sum bit bounds, proof bytes,
-numerical output and sampled executable memory are separate resources.
-Published geometric and filtered-arithmetic baselines remain needed before
-a state-of-the-art claim.
+## Complete-worker experiment
+
+The fixed cohort contains the seven inputs of the earlier twofold study,
+the H=16 and H=128 irrational-runner controls, and the proportional-root
+tie above. All seven policies use the same geometry, compact paths and
+numerical-output contract. Three fresh workers per configuration give
+210 jobs, 70 shared mathematical proof payloads and 3,465 quota certificates.
+The independent admission checks every payload and all three raw receipts.
+All intervals have width at most epsilon; the largest is 3/256. There are
+2,517 exact-selection quota certificates, and 132 jobs certify an optimum
+at every quota.
+
+The following are median complete-worker seconds. Direct means the physical
+matrix-reuse control; uniform is normalized onefold absolute precision;
+strict and half-open are the twofold controls. Word, eight and zero are
+the true-cost onefold policies. The ledger retains all three raw times,
+including every slower configuration.
+
+| Input | Direct | Uniform | Strict | Half-open | Word | Eight | Zero |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Irregular 16 sites | 0.100060 | 0.104655 | 0.142877 | 0.118501 | 0.132651 | 0.115621 | 0.234670 |
+| Irregular 32 sites | 0.438432 | 0.417596 | 0.692046 | 0.680274 | 0.909479 | 1.349554 | 2.977450 |
+| Same primitive 32, L=128 | 0.408500 | 0.576679 | 0.754716 | 0.673578 | 0.991833 | 1.384622 | 3.043861 |
+| Same primitive 32, L=1024 | 0.425709 | 0.467060 | 0.884488 | 0.667484 | 0.848095 | 1.352808 | 3.371915 |
+| Same primitive 32, L=4096 | 0.684119 | 1.040963 | 1.086936 | 1.077230 | 1.306596 | 1.737245 | 3.489643 |
+| Scaled irrational square | 0.076397 | 0.076574 | 0.088423 | 0.077519 | 0.083225 | 0.080629 | 0.081778 |
+| Pell x=3363 | 0.076706 | 0.066329 | 0.078916 | 0.070516 | 0.077438 | 0.081443 | 0.081810 |
+| Irrational runners H=16 | 0.068898 | 0.077652 | 0.085656 | 0.078394 | 0.092539 | 0.073509 | 0.087193 |
+| Irrational runners H=128 | 0.087098 | 0.074301 | 0.071982 | 0.080514 | 0.074462 | 0.080010 | 0.094927 |
+| Proportional-root tie | 0.083923 | 0.079381 | 0.082113 | 0.080575 | 0.074655 | 0.089963 | 0.078559 |
+
+Each true-cost policy certifies all 165 quotas across the ten unique inputs.
+Both twofold policies certify 161: 31/32 on the unscaled irregular cloud,
+3/4 on the square, and 6/8 on the proportional-root control. The direct
+and uniform controls certify 10 and 12 exact selections, respectively;
+their primary contract is interval accuracy. Thus the extra exactness
+on these tied and locally ambiguous cases is independently checked,
+not inferred from agreement between algorithms.
+
+### Largest-input resource tradeoff
+
+For L=4096, all exact-selection policies select the same optimal quota
+witnesses. The complete execution includes the additional onefold screening
+pass and the independent replay. Retained labels are counts across every
+attempt, rather than a peak-live-memory estimate.
+
+| Resource | Direct | Uniform | Strict | Half-open | Word | Eight | Zero |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Complete solves | 1 | 1 | 1 | 1 | 1 | 2 | 6 |
+| Final fractional edge bits | 11 | 4110 | 41 | 41 | 41 | 16 | 16 |
+| DP cost bound, bits | 4127 | 4129 | 60 | 60 | 60 | 35 | 35 |
+| Retained label records | 4960 | 4960 | 9020 | 9020 | 4960 | 9920 | 29760 |
+| Transition relaxations | 35960 | 35960 | 63365 | 63365 | 35960 | 71920 | 215760 |
+| True-cost screen comparisons | 0 | 0 | 0 | 0 | 87328 | 123753 | 269453 |
+| Class-pair tests | 0 | 0 | 0 | 0 | 0 | 45 | 4807 |
+| Full proof JSON bytes | 517718 | 592476 | 664057 | 664893 | 517331 | 707596 | 1468739 |
+| Median executable VmHWM, bytes | 30289920 | 30539776 | 25559040 | 25567232 | 22683648 | 25436160 | 37875712 |
+| Exact-selection quotas / 32 | 1 | 1 | 32 | 32 | 32 | 32 | 32 |
+
+Compared with half-open twofold propagation, word-budget onefold uses
+**22.19 percent fewer proof bytes** and **11.28 percent less sampled
+VmHWM**, with 4,960 versus 9,020 retained labels. Its median complete time
+is **21.29 percent greater**: 1.306596 versus 1.077230 seconds. All three
+times span 1.281543–1.351837 versus 0.998751–1.109747 seconds. Relative to
+the strict twofold control, the proof and memory reductions are 22.10 and
+11.25 percent, with a 20.21 percent time increase. This supplies a smaller
+proof and memory point at additional computational cost on the measured
+internal exact-selection frontier.
+
+The direct accuracy control is faster at 0.684119 seconds, with raw range
+0.658802–0.877728. Onefold screening is slower than the half-open control
+on eight of ten inputs. Zero-bit initialization is slower than the same
+half-open control on nine of ten, and the eight-bit policy on seven.
+Smaller initial words alone do not minimize complete execution.
+
+For all three scaled irregular inputs the word policy's sole p=41 decision
+certificate is byte-identical, as checked independently. The signed-sum
+bound is 61 bits. Its screening needs no class-pair tests on these inputs.
+Eight-bit and zero-bit refinement instead repeat the geometry and compare
+radical classes. At L=4096 the latter uses 4,807 additional producer roots,
+9,614 checker roots and 4,807 checker gcds across its attempts. Each solve
+also needs its 496 cached matrix roots; selected numerical evaluation
+uses 61 additional roots. Classification, normalization, replay and all
+repeated work are separately recorded, not hidden in a single root count.
+
+The square certifies all selections in one p=0 solve by common-term
+cancellation. The proportional-root tie uses two class-pair tests under
+word initialization, charging two producer roots, four checker roots and
+two checker gcds. Both use exact identities. Conversely H=128 requires
+nine word-initialized onefold solves through p=128; its DP bound exceeds
+256 bits. The nominal 60-bit initialization does not impose a universal
+precision cap or remove intrinsic near ties.
+
+Every largest input still has 4,111-bit coordinates. Selected numerical
+roots reach 8,246-bit arguments and ordinary output numerators 4,120 bits;
+denominators use at most nine bits. The computation and memory measurements
+do not establish lower energy or physical communication. Three shared-host
+repetitions give observed medians and ranges, not confidence intervals.
+Published geometric and filtered-arithmetic baselines, independent workloads
+and applications remain needed before a state-of-the-art claim.
+
+![Complete worker times and full proof sizes](../../research/spectral_precision/results/robust_selection_resources.svg)
+
+## Reproduction and formal evidence
+
+The 37 Python sources and 11 supporting Lean files were committed and clean
+at source revision 9c61d6237569d7a2c9e814b05dc0286df0ce0252 before timing.
+Admission checks current source hashes, immutable Git blobs and ancestry.
+The [ledger](../../research/spectral_precision/results/robust_selection_resources.json.gz)
+has 3,803,965 gzip bytes, SHA-256
+5b0c9559dda1762a52bc4751e1195b06dd506b46109bed432efd6f181c6c158f.
+Its 186,882,724 decompressed bytes have SHA-256
+676fc48541f881acf1220c7ecbafba7bcb91226de95ad72239da257d90879e67.
+
+Every worker includes imports, generation, normalization, all solves and
+screening passes, numerical output, independent checking, full proof
+serialization and hashing. Wall time additionally includes process startup
+and receipt of stdout. Installation, Lean setup, parent re-admission and
+aggregate archival compression are excluded. VmHWM is sampled from the
+current executable after serialization and before stdout; it includes the
+interpreter and shared resident pages. It is neither peak-live labels nor
+unique physical memory.
+
+The archive stores each byte-identical mathematical payload once per
+configuration, alongside all three worker receipts. Combining the payload
+with a receipt reconstructs the exact full worker JSON, including its
+original output-byte count and hash. Every worker serialized the entire
+proof before this archival sharing. The reported proof sizes and timing
+gain no credit from deduplication outside the worker clock.
+
+    python research/spectral_precision/audit_robust_resources.py
+    python -m unittest discover -s research/spectral_precision -v
+
+`benchmark_robust.py` deliberately regenerates the full experiment from
+committed clean sources. `plot_robust_resources.py` uses the optional pinned
+Matplotlib 3.10.8; certificate admission requires only the standard library.
+
+Lean 4.34.1 and mathlib d13f23b723b8a846827a245b89c10fc7d3f11612 check
+the four new subject modules and their examples. Native `leanchecker`
+accepts all eight modules. Exporter
+076e8e57707e813375e8f9da8bf989799ace9680 and independent Nanoda
+7aa17cf6d5aca6a298db935f5a317076db2d1e25 replay the first four guarantees'
+combined closure, checking 207,378 declarations, and the targeted
+proportional-root theorem's closure, checking 11,145 declarations, without
+errors. These overlapping counts are not unique project theorem counts.
+The broad example export permits imported metaprogramming's
+`Lean.trustCompiler` and skips unused `sorryAx` and reduction axioms;
+the targeted proportional-root replay permits only `propext`,
+`Classical.choice` and `Quot.sound`. The complete project axiom audit also
+permits only those three standard axioms. These checks establish the stated
+formal lemmas, independently of the executable-certificate evidence for
+planar enumeration. They do not settle mathematical priority or verify
+the complete Python program in Lean.
 
     python -m unittest discover -s research/spectral_precision -p 'test_robust_precision.py' -v

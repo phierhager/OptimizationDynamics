@@ -131,6 +131,9 @@ See [the selective error theorem and constructions](arithmetic_precision.md).
 | D-24 | Exact certificate-isolation threshold, universal Lean proof | For natural x>=2 and t>=1, floor(t sqrt(x²-1))+1<tx iff t>=2x. Pell singleton sites realize the exact dyadic threshold ceil(log2(2x)) with only two receivers | ODR-a9fc2606ba6654a4a6bc63142b33c0de. Classical integer-root inequalities and Pell arithmetic; specialized priority unassessed with low novelty confidence. This lower-bounds this directed interval certificate, not every exact comparison or optimizer |
 | D-25 | Written gap/accuracy composition and independently checked algorithms | Fixed intrinsic unique-perimeter gap gamma admits the sufficient decision precision 2m*2^-p<gamma, independent of common complex scale. Twofold gap policies evaluate selected high-precision edges only after coarse selection; an absolute-accuracy fallback handles ties | [Algorithm, budgets and controls](selection_precision.md). Fixed-p invariance does not remove an accuracy cap or growing input/output bits. Established adaptive arithmetic and k-best ingredients; application priority unresolved. No full Python or unrestricted resource-optimality theorem |
 | D-26 | Measured computation/precision frontier; all 105 jobs and 2,265 quotas admitted | At common-factor parameter L=4096, word-budget and uniform two certify all 32 selections with identical 9,020 labels: DP cost bound 60 versus 4,129 bits, median 1.171175 versus 1.704765 seconds and VmHWM 25,333,760 versus 40,337,408 bytes | [All five controls and raw runs](selection_precision.md). Direct accuracy-only control is faster at 0.785473 seconds; eight-bit refinement is slower on six of seven inputs. Compact proofs differ by only 13 bytes. Output roots still reach 8,246-bit arguments and 4,120-bit numerators. Three shared-host repetitions; no global precision, published-solver, application, energy or communication improvement |
+| D-27 | Classical signed-bound and proportional-root lemmas, Lean proofs; candidate certificate composition | True-cost onefold covers compose under the existing dominance simulation. Signed integer intervals, common-term cancellation and checked square products certify tied quota optima without a distinct runner-up gap. Four new classical theorem interfaces have permanent IDs in the [study](robust_selection.md) | No originality claimed for interval arithmetic, square-root algebra or dominance. Priority of the specialized all-quota composition is unassessed. Full geometry and Python correctness remain independently checked executable evidence, distinct from the component Lean proofs. Unresolved comparisons retain the accuracy fallback |
+| D-28 | Exact half-open certificate threshold, universal Lean proof | For H>=1 and p<=H, floor(2^p sqrt(2^(2H)+1))+1<=floor(2^p sqrt(2^(2H)+4)) iff p=H. Rational planar sites (2^H,1),(2^H,2) realize the two irrational runners | ODR-10f956d6559a5734a48eb9beaf8112f8. Classical root inequalities; exact formulation's priority unassessed with low confidence. This survives half-open endpoint strengthening but bounds only independent root-interval separation. Comparing squared norms immediately orders the singleton distances; no unrestricted precision or optimization lower bound |
+| D-29 | Measured proof/memory versus computation tradeoff; 210 jobs and 3,465 quotas admitted | Each true-cost policy certifies all 165 quotas on ten inputs, versus 161 for each twofold control. At L=4096, word onefold uses 517,331 versus 664,893 proof bytes and 22,683,648 versus 25,567,232 sampled VmHWM bytes, with 4,960 versus 9,020 labels | [All seven controls and raw receipts](robust_selection.md). The half-open twofold control is faster: 1.077230 versus 1.306596 seconds. Direct accuracy-only takes 0.684119 seconds. All extra screening, failed refinements, class roots/gcds and high-bit numerical outputs are charged. Three shared-host repeats; internal tradeoff, no general runtime, state-of-the-art, energy, physical-communication or application improvement |
 
 ## Conjectures and resolutions
 
@@ -141,6 +144,28 @@ See [the selective error theorem and constructions](arithmetic_precision.md).
 
 ## Rejected or unsupported approaches
 
+- **F-59:** half-open endpoints do not remove every intrinsic interval
+  bottleneck. On D-28's two irrational runners with H=128, both half-open
+  twofold and word-initialized true-cost onefold require p=128 and nine
+  solves. Their DP bound exceeds 256 bits despite a nominal 60-bit initial
+  allocation. Squared-norm comparison bypasses this restriction, so the
+  experiment rejects a universal word-size interpretation of the filter,
+  not the existence of a better exact comparison algorithm.
+- **F-58:** one retained path does not imply faster complete execution.
+  Word-initialized true-cost covers screen 87,328 comparisons on the
+  largest input and are 21.29 percent slower than half-open twofold despite
+  smaller proofs and memory. Zero-bit initialization is slower on nine of
+  ten inputs against that control; repeated solves and class caches are
+  retained in the ledger. Lower label counts or fractional precision alone
+  do not prove minimum computation.
+- **F-57:** identical-radicand cancellation misses valid geometric ties.
+  With anchor zero and the proportional-root workload in D-27, quota three
+  has a rectangle of perimeter 2sqrt(2)+2sqrt(8) and a segment of perimeter
+  2sqrt(18), both equal to 6sqrt(2). Common Gaussian content is one. The
+  signature-only filter misses this optimum at its accuracy cap; checked
+  proportional-root identities fix it. Marginal interval failure and the
+  stronger attained-hull certificate are both tested; the former source
+  implementation remains in Git history.
 - **F-56:** the Pell threshold for strict closed-endpoint separation is not
   a lower bound even for all interval certificates. At p=0 the first
   perimeter has C_1=2x-2 and two nonexact edges, while C_2=2x. Its true

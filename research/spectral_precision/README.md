@@ -58,3 +58,25 @@ comparison only after its 31-source closure and six supporting Lean modules
 are committed. Their hashes and commit bind the saved measurement. The
 independent admission checks the complete source closure, every path cover,
 exact-selection status, interval, byte count and recorded resource counter.
+
+The [true-cost onefold study](../../docs/research/robust_selection.md) checks
+local pruning against the true radical objective. Signed intervals,
+common-term cancellation and independently verified proportional-root
+identities certify tied optima without a runner-up gap. Seven policies on
+ten inputs retain all 210 complete jobs and 3,465 quota certificates.
+The largest onefold proof and memory sample are smaller than the twofold
+controls, while complete execution is slower. Every failed refinement,
+class-pair test and large numerical output remains charged.
+
+```sh
+python research/spectral_precision/audit_robust_resources.py
+```
+
+`benchmark_robust.py` deliberately regenerates the comparison only from its
+committed, clean closure of 37 Python sources and 11 supporting Lean files.
+Identical mathematical proofs are stored once per configuration after the
+timed work. All three full worker objects can be reconstructed exactly,
+including their raw stdout hashes and byte counts. This archival sharing
+reduces neither the measured serialization work nor the reported proof size.
+The optional pinned plotting requirements and `plot_robust_resources.py`
+reproduce the figure; the independent audit uses only the standard library.

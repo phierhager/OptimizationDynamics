@@ -26,8 +26,19 @@ a correction. Scaling an approximate root without this test is unsound.
 
 The executable uses `t=2^p`. If the coefficient is known exact and the
 checked shared remainder passes the threshold, it constructs the ordinary
-literal numerator `kst`. Its nonexact flag is `d>0`. Otherwise it tries the
-coordinate residual filter or calls a charged expanded-root kernel. The
+literal numerator `kst`. Its nonexact flag is `d>0`. If that test fails but
+`kd<=2s`, the identity
+
+\[
+k^2(s^2+d)=(ks)^2+k^2d
+\]
+
+supplies a valid near-square seed `r'=ks,d'=k²d`. The existing residual
+bracket and one-correction rule then apply. A separate `factor_residual`
+record identifies this branch only when the seed differs from the coordinate
+seed. Failed bracket tests still call a charged expanded-root kernel. The
+factor seed can work on balanced physical vectors for which the coordinate
+remainder is too large; it does not require an axis-aligned placement. The
 theorem does not show that every norm is a square, supply a common factor,
 or eliminate all roots from geometry recognition and comparison.
 
@@ -35,7 +46,7 @@ or eliminate all roots from geometry recognition and comparison.
 
 `root_evaluation.py` caches by normalized norm, physical metric and precision.
 It records coordinate seeds, exact rescalings, shared-factor transfers,
-residual corrections and expanded fallbacks separately. Seeds come from
+coordinate/factor residual corrections and expanded fallbacks separately. Seeds come from
 the first coordinate difference encountered for a norm, plus the unit
 direction for the shared scalar. This deterministic representative is not
 an optimal search over all representations. Construction of physical
@@ -59,13 +70,20 @@ Neither counter is a whole-program precision or instruction count.
 
 ## Predeclared complete-worker comparison
 
-Fourteen fixed inputs retain all twelve [exact-product workloads](squared_selection.md)
+Sixteen fixed inputs retain all twelve [exact-product workloads](squared_selection.md)
 and add integer-distance circles with 16 and 32 vertices. The latter are
 multiplied by `((2^1024+1),1)` and `((2^4096+1),1)`, respectively. Their
 normalized distances are integers while their common physical scalar is
 nonintegral, isolating the additional square-factor information. Input
 generation and all recognition work remain charged. These are structured
 controls, not a distribution of industrial instances.
+
+Both new placements also run at absolute tolerance `1/(64*2^H)`, with
+`H=1024` or `4096`. These two added controls test factor residuals beyond
+the zero-correction threshold. They were specified before any complete-worker
+timing was collected; the initial fourteen-case cohort is retained. On the
+circle inputs, exact normalized edges make both decision initializations use
+zero fractional bits; only the physical output accuracy differs.
 
 Each input compares adaptive eight-bit and full-accuracy one-pass decisions.
 The two original policies carry no provider-descriptor overhead. Six v3
@@ -76,7 +94,7 @@ isolates the benefit of the additional arithmetic information. Differences
 from v2 can also reflect the new certificate protocol and verification.
 
 Each configuration runs in three fresh processes in a fixed rotated order:
-336 complete workers. Wall time includes interpreter startup and imports,
+384 complete workers. Wall time includes interpreter startup and imports,
 generation, normalization, canonical seed acquisition, lazy native setup and
 conversions, every solve and screen, numerical output, independent checking,
 full proof serialization/hash and stdout transport. Parent readmission and

@@ -128,6 +128,43 @@ class RootEvaluationTests(unittest.TestCase):
                         geometric["root_kernel_input_bit_total"],
                     )
 
+    def test_shared_factor_residuals_beyond_zero_correction(self) -> None:
+        """A balanced vector can use a factored seed even when zero correction fails."""
+        height = 1024
+        divisor = [1 << height, 1]
+        metric = sum(v * v for v in divisor)
+        for backend in AVAILABLE:
+            book = RootBook([(0, 0), (3, 4)], divisor, metric, backend)
+            book.value(25, 0)
+            book.value(1, 0, metric)
+            floor, error = book.value(25, height + 9, metric)
+            self.assertEqual(floor, math.isqrt((25 * metric) << (2 * (height + 9))))
+            self.assertTrue(error)
+            checker = CheckRootBook([(0, 0), (3, 4)], divisor, metric, backend, book.receipts())
+            for q, p, c in ((25, 0, 1), (1, 0, metric), (25, height + 9, metric)):
+                checker.value(q, p, c)
+            self.assertEqual(checker.resources(), book.resources())
+            checker.finish()
+            stats = book.resources()
+            self.assertEqual(
+                stats["root_factor_residual_records"], int(backend.startswith("arithmetic-"))
+            )
+            self.assertEqual(stats["root_product_records"], 0)
+            if backend.startswith("arithmetic-"):
+                self.assertLess(stats["root_operand_bits"], 2 * height + 30)
+
+        for index in (14, 15):
+            instance, epsilon = factor_case(index)
+            control = solve(instance, epsilon, "squared-uniform")
+            case = solve(instance, epsilon, "squared-uniform", root_method="arithmetic-python")
+            audit = verify_any(case)
+            self.assertEqual(case["profiles"], control["profiles"])
+            self.assertGreater(audit["root_provider"]["root_factor_residual_records"], 0)
+            factor = next(r for r in case["root_receipts"] if r["kind"] == "factor_residual")
+            factor["correction"] += 1
+            with self.assertRaises(ValueError):
+                verify_any(case)
+
     def test_mutated_root_bindings_output_and_accounting_are_rejected(self) -> None:
         """No changed witness or resource receipt can bypass independent path admission."""
         instance, epsilon = make_case(7)

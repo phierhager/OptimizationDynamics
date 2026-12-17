@@ -91,7 +91,7 @@ def worker(index: int, method: str) -> dict:
 
 
 def run() -> dict:
-    """Keep all fourteen predeclared inputs and three rotated fresh repetitions."""
+    """Keep all sixteen predeclared inputs and three rotated fresh repetitions."""
     import gmpy2  # noqa: PLC0415 — parent version record; workers import lazily.
 
     sources, formal = source_hashes(), formal_hashes()
@@ -182,7 +182,7 @@ def run() -> dict:
         "scope": (
             "same normalized path optimizer and cached unique roots; two uninstrumented "
             "legacy controls and six versioned GMP/provider configurations; twelve earlier "
-            "inputs plus two fixed shared-square-factor placements; no cohort exclusions"
+            "inputs plus two shared-square-factor placements at two tolerances; no exclusions"
         ),
         "setup_scope": (
             "installation/Lean setup excluded; interpreter/imports, generation, normalization, "

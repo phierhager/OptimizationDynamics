@@ -4,7 +4,7 @@ The [cached root-evaluation study](../../docs/research/root_evaluation.md)
 integrates coordinate residuals and checked shared-square-factor transfers
 into the complete normalized optimizer. Versioned certificates retain unique
 norm caches and matrix/output reuse. Legacy controls have no descriptor
-overhead; the fourteen-case comparison includes every earlier exact-product
+overhead; the sixteen-case comparison includes every earlier exact-product
 workload. The independent provider checker uses no root kernel, while the
 surrounding recognition and comparison routines remain charged. The new
 transfer threshold is classical arithmetic, not a mathematical novelty claim.

@@ -56,6 +56,18 @@ COHORT = (
         "1/64",
         "07781756efef17b7f1027afbc95da6b915a8c70accb7b2e5e976a5ca49c29784",
     ),
+    (
+        "integral-circle-16-g1024-fine",
+        15,
+        str(Q(1, 64 * (1 << 1024))),
+        "f6388fa21f84e9394a2e6fb34c3b6c02fab2f771238e3bfd2b1f2c262c326b49",
+    ),
+    (
+        "integral-circle-32-g4096-fine",
+        31,
+        str(Q(1, 64 * (1 << 4096))),
+        "2813e57ec0e35add8c627a1fd46e6bb8539b4cbcf8465197bfe5381da4609307",
+    ),
 )
 
 
@@ -136,7 +148,7 @@ def audit_ledger(ledger: dict, *, check_sources: bool = True) -> dict:
             admit_source(HERE.parent.parent, path, digest, commit, protocol)
     rows = ledger["measurements"]
     require(len(rows) == len(COHORT), "missing root-evaluation workload")
-    jobs = unique = quotas = exact = roots = products = residuals = fallbacks = 0
+    jobs = unique = quotas = exact = roots = products = residuals = factors = fallbacks = 0
     largest = Q()
     for index, (row, (name, n, tolerance, digest)) in enumerate(zip(rows, COHORT, strict=True)):
         require(
@@ -185,6 +197,8 @@ def audit_ledger(ledger: dict, *, check_sources: bool = True) -> dict:
                 roots += provider["root_records"]
                 products += provider["root_product_records"]
                 residuals += provider["root_residual_records"]
+                residuals += provider["root_factor_residual_records"]
+                factors += provider["root_factor_residual_records"]
                 fallbacks += provider["root_fallbacks"]
                 require(
                     audit["root_verification"]["verification_root_kernel_calls"] == 0,
@@ -216,6 +230,7 @@ def audit_ledger(ledger: dict, *, check_sources: bool = True) -> dict:
         "unique_provider_root_records": roots,
         "unique_product_transfers": products,
         "unique_residual_roots": residuals,
+        "unique_factor_residual_roots": factors,
         "unique_provider_fallbacks": fallbacks,
     }
 

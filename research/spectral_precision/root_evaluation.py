@@ -37,7 +37,10 @@ class RootBook:
         self.descriptors, self.cache, self.records, self.remainders = {}, {}, {}, {}
         self.words = max(metric.bit_length(), *(abs(x).bit_length() for x in divisor))
         self.input_bits = self.input_bit_total = self.kernels = self.fallbacks = 0
-        self.counts = dict.fromkeys(("seed", "exact", "residual", "expanded", "product"), 0)
+        self.factor_seeds = 0
+        self.counts = dict.fromkeys(
+            ("seed", "exact", "residual", "factor_residual", "expanded", "product"), 0
+        )
         for i, a in enumerate(vertices):
             for b in vertices[i + 1 :]:
                 dx, dy = a[0] - b[0], a[1] - b[1]
@@ -80,7 +83,6 @@ class RootBook:
             return self.cache[key]
         q, r, d = self.descriptor(square, metric)
         self.note(bits, 2 * bits)
-        seed = d <= 2 * r
         record = {"square": square, "physical": metric != 1, "bits": bits}
         zero = self.cache.get((square, metric, 0))
         scale = self.cache.get((1, metric, 0)) if metric != 1 else None
@@ -97,6 +99,22 @@ class RootBook:
                 if budget <= 2 * s:
                     product = k * s << bits
                     self.note(product)
+        factor_seed = (
+            product is None
+            and self.method.startswith("arithmetic-")
+            and scale is not None
+            and normalized is not None
+            and not normalized[1]
+            and noise <= 2 * s
+        )
+        if factor_seed:
+            factor_r, factor_d = k * s, k * k * remainder
+            self.note(factor_r, k * k, factor_d, 2 * factor_r)
+            factor_seed = (r, d) != (factor_r, factor_d)
+            if factor_seed:
+                r, d = factor_r, factor_d
+                self.factor_seeds += 1
+        seed = d <= 2 * r
         if product is not None:
             floor, error = product, remainder != 0
             record["kind"] = "product"
@@ -132,7 +150,7 @@ class RootBook:
                     self.note(u, factor, product)
                 floor, error = rt + u, product != target
                 self.note(floor)
-                record.update(kind="residual", correction=u)
+                record.update(kind="factor_residual" if factor_seed else "residual", correction=u)
             else:
                 target = q << (2 * bits)
                 self.note(target)
@@ -176,5 +194,6 @@ class RootBook:
             "root_kernel_input_bit_total": self.input_bit_total,
             "root_operand_bits": self.words,
             "root_fallbacks": self.fallbacks,
+            "root_factor_seed_uses": self.factor_seeds,
             **{f"root_{kind}_records": n for kind, n in self.counts.items()},
         }

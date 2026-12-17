@@ -37,7 +37,10 @@ class CheckRootBook:
             metric.bit_length(), *(abs(v).bit_length() for v in divisor)
         )
         self.kernels = self.kernel_bits = self.kernel_bit_total = self.fallbacks = 0
-        self.counts = dict.fromkeys(("seed", "exact", "residual", "expanded", "product"), 0)
+        self.factor_seeds = 0
+        self.counts = dict.fromkeys(
+            ("seed", "exact", "residual", "factor_residual", "expanded", "product"), 0
+        )
         for i in range(len(vertices)):
             for j in range(i + 1, len(vertices)):
                 x = vertices[i][0] - vertices[j][0]
@@ -89,7 +92,6 @@ class CheckRootBook:
         q, physical, p = key
         target, r, d = self.descriptor(q, physical)
         self.observe(p, 2 * p)
-        seed = d <= 2 * r
         previous = self.values.get((q, physical, 0))
         scale = self.values.get((1, True, 0)) if physical else None
         normalized = (1, False) if q == 1 else self.values.get((q, False, 0))
@@ -104,6 +106,22 @@ class CheckRootBook:
                 if budget <= 2 * base:
                     product = coefficient * base << p
                     self.observe(product)
+        factor_seed = (
+            product is None
+            and self.method.startswith("arithmetic-")
+            and scale is not None
+            and normalized is not None
+            and not normalized[1]
+            and noise <= 2 * base
+        )
+        if factor_seed:
+            factor_r, factor_d = coefficient * base, coefficient * coefficient * remainder
+            self.observe(factor_r, coefficient * coefficient, factor_d, 2 * factor_r)
+            factor_seed = (r, d) != (factor_r, factor_d)
+            if factor_seed:
+                r, d = factor_r, factor_d
+                self.factor_seeds += 1
+        seed = d <= 2 * r
         payload = set()
         if product is not None:
             expected_kind, floor, error = "product", product, remainder != 0
@@ -124,9 +142,10 @@ class CheckRootBook:
                 self.observe(dt, divisor, successor, lo, hi, width)
                 residual = width <= 1
             if residual:
-                expected_kind, payload = "residual", {"correction"}
+                expected_kind = "factor_residual" if factor_seed else "residual"
+                payload = {"correction"}
                 require(
-                    record.get("kind") == "residual" and "correction" in record,
+                    record.get("kind") == expected_kind and "correction" in record,
                     "missing residual witness",
                 )
                 u = record["correction"]
@@ -205,6 +224,7 @@ class CheckRootBook:
             "root_kernel_input_bit_total": self.kernel_bit_total,
             "root_operand_bits": self.words,
             "root_fallbacks": self.fallbacks,
+            "root_factor_seed_uses": self.factor_seeds,
             **{f"root_{kind}_records": n for kind, n in self.counts.items()},
         }
 

@@ -54,6 +54,13 @@ same finite horizon. The original generator's integrability and all tested
 marginal moments are derived. Strong-solution pathwise uniqueness also gives
 equality of their original marginals throughout the common horizon.
 
+[Generator Lyapunov criteria](WIENER_LYAPUNOV.md) derive stopped Dynkin
+identities, a native Lyapunov supermartingale and whole-path maximal bounds
+from this actual solution. A bounded-derivative nonnegative Lyapunov function
+with positive levels outside balls gives uniform finite-horizon stability in
+probability. The multiplicative diffusion example proves all hypotheses from
+the raw damping and noise parameters.
+
 The contribution is the checked integration of known SDE proofs and their
 original-Wiener interfaces. No mathematical originality claim is made. Time-
 dependent or local coefficients, multidimensional states and noise, weak

@@ -922,6 +922,10 @@
 "OptimizationDynamics.exists_unique_wiener_lipschitz_sde" = "Constructed pathwise-unique scalar autonomous globally Lipschitz SDE solutions on every finite Wiener horizon"
 "OptimizationDynamics.wiener_ito_dynkin" = "Dynkin expectation identity with derived integrability for actual predictable square-integrable Wiener processes"
 "OptimizationDynamics.exists_wiener_lipschitz_forward_law" = "Constructed normalized scalar Lipschitz Wiener laws with the weak forward equation at every finite-horizon time"
+"MeasureTheory.Supermartingale.ville_continuous" = "Continuous-time Ville bound from the original initial expectation and almost sure path continuity"
+"OptimizationDynamics.IsWienerSDESolution.lyapunov_maximal_le" = "Whole-path closed-threshold Lyapunov bound from the original scalar Wiener generator"
+"OptimizationDynamics.exists_wiener_lyapunov_stable" = "Constructed scalar Wiener stability in probability with one initial radius for every finite horizon"
+"OptimizationDynamics.exists_wiener_multiplicative_exit_bound" = "Constructed multiplicative Wiener diffusion exit bound from raw damping and noise parameters"
 
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }

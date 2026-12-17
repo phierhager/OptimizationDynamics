@@ -471,6 +471,7 @@ public import OptimizationDynamics.ForMathlib.Probability.Kernel.Feller
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.RandomMap
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.Trajectory
 public import OptimizationDynamics.ForMathlib.Probability.Kernel.WeakContinuity
+public import OptimizationDynamics.ForMathlib.Probability.Martingale.ContinuousVille
 public import OptimizationDynamics.ForMathlib.Probability.Martingale.Convergence
 public import OptimizationDynamics.ForMathlib.Probability.Martingale.MartingaleType
 public import OptimizationDynamics.ForMathlib.Probability.Martingale.RobbinsSiegmund
@@ -631,6 +632,7 @@ public import OptimizationDynamics.Probability.MartingaleSelfNormalized
 public import OptimizationDynamics.Probability.MartingaleVarianceCentralLimit
 public import OptimizationDynamics.Probability.MartingaleVarianceCharacteristic
 public import OptimizationDynamics.Probability.MeanSquareContraction
+public import OptimizationDynamics.Probability.MultiplicativeStability
 public import OptimizationDynamics.Probability.OracleNoise
 public import OptimizationDynamics.Probability.PoissonMartingale
 public import OptimizationDynamics.Probability.PoissonPredictableVariance
@@ -642,6 +644,7 @@ public import OptimizationDynamics.Probability.StrongMarkov
 public import OptimizationDynamics.Probability.WienerExpectations
 public import OptimizationDynamics.Probability.WienerForwardEquation
 public import OptimizationDynamics.Probability.WienerItoProcess
+public import OptimizationDynamics.Probability.WienerLyapunov
 public import OptimizationDynamics.Probability.WienerStopping
 public import OptimizationDynamics.Prox.AffineSandwich
 public import OptimizationDynamics.Prox.Basic

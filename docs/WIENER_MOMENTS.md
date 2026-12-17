@@ -47,6 +47,11 @@ The [path-moment extension](WIENER_EULER_UNIFORM.md) derives the actual drift
 supremum bound `T ‖β‖²` and the centered Itô supremum bound
 `2 T ‖β‖² + 8 ‖γ‖²`, including genuine square integrability.
 
+For original scalar linear coefficients, the [exact moment development](WIENER_LINEAR_MOMENTS.md)
+constructs one global solution and derives its actual expectation, second
+moment and variance at every time, including the exact mean-square decay,
+boundary and growth regimes.
+
 The [regressions](../OptimizationDynamicsTest/WienerMoments.lean) derive exact
 sub-band energy and actual integral-increment second moment one for the
 unbounded coefficient `W_1` on `(1,3]`, zero energy on a disjoint earlier band,

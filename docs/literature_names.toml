@@ -2,6 +2,8 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.wienerEulerState_linear_integral" = "Exact original-coordinate linear Euler expectations from centered adapted Brownian increments"
+"OptimizationDynamics.exists_global_wiener_linear_moments" = "Constructed original global linear Wiener expectation, second moment, variance and mean-square regimes"
 "MeasureTheory.aestronglyMeasurable_iSup_of_ae_continuous" = "Derived measurability of actual almost surely continuous path suprema on compact separable time spaces"
 "OptimizationDynamics.wienerDriftProcess_max_l2" = "Original continuous drift path-supremum square integrability and time-energy bound"
 "OptimizationDynamics.wienerItoProcess_centered_max_l2" = "Original centered Itô path-supremum square integrability with drift and diffusion energy bounds"

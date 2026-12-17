@@ -33,6 +33,11 @@ For raw real coefficients `b(x) = −a x`, `σ(x) = c x`, the exact result is
 E[Z_n²] = x₀² ((1−a h)² + c² h)^n.
 ```
 
+[Original linear moments](WIENER_LINEAR_MOMENTS.md) also derives the exact
+raw Euler mean `x₀(1−a h)^n`. The actual Euler strong limit transfers these
+moments to one original global linear SDE solution, with exact whole-time
+expectation, second moment, variance and mean-square regimes.
+
 The moments tend to zero whenever the amplification factor is below one.
 For positive `h`, that condition is equivalent to `a² h + c² < 2a`.
 No moment recurrence or innovation-law certificate is an input. Constant

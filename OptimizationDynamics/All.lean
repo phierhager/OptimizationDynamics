@@ -323,6 +323,7 @@ public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.LyapunovCom
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.LyapunovPartition
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.LyapunovWeighted
 public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.LyapunovWeightedL2
+public import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.MeanSquareLimits
 public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.Castaing
 public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.CompactCorrespondence
 public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.ConvexCombination
@@ -655,12 +656,14 @@ public import OptimizationDynamics.Probability.WienerEulerConvergence
 public import OptimizationDynamics.Probability.WienerEulerEnergy
 public import OptimizationDynamics.Probability.WienerEulerIntegrals
 public import OptimizationDynamics.Probability.WienerEulerInterpolation
+public import OptimizationDynamics.Probability.WienerEulerMoments
 public import OptimizationDynamics.Probability.WienerEulerUniform
 public import OptimizationDynamics.Probability.WienerExpectations
 public import OptimizationDynamics.Probability.WienerForwardEquation
 public import OptimizationDynamics.Probability.WienerInfiniteIntegral
 public import OptimizationDynamics.Probability.WienerIntervals
 public import OptimizationDynamics.Probability.WienerItoProcess
+public import OptimizationDynamics.Probability.WienerLinearMoments
 public import OptimizationDynamics.Probability.WienerLyapunov
 public import OptimizationDynamics.Probability.WienerMaximal
 public import OptimizationDynamics.Probability.WienerMoments

@@ -314,3 +314,204 @@ info: OptimizationDynamics.exists_wiener_euler_continuous_mean_square_convergenc
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.exists_wiener_euler_continuous_mean_square_convergence
+
+/--
+info: OptimizationDynamics.tendsto_linear_euler_factor : ∀ (a c : ℝ) (T : NNReal),
+  Filter.Tendsto (fun N ↦ ((1 - a * ↑(T / ↑(N + 1))) ^ 2 + c ^ 2 * ↑(T / ↑(N + 1))) ^ (N + 1)) Filter.atTop
+    (nhds (Real.exp ((c ^ 2 - 2 * a) * ↑T)))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.tendsto_linear_euler_factor
+
+/--
+info: @MeasureTheory.integral_sq_tendsto_of_mean_square : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} {X : Ω → ℝ} {Y : ℕ → Ω → ℝ},
+  MeasureTheory.MemLp X 2 μ →
+    (∀ (n : ℕ), MeasureTheory.MemLp (Y n) 2 μ) →
+      Filter.Tendsto (fun n ↦ ∫ (ω : Ω), (Y n ω - X ω) ^ 2 ∂μ) Filter.atTop (nhds 0) →
+        Filter.Tendsto (fun n ↦ ∫ (ω : Ω), Y n ω ^ 2 ∂μ) Filter.atTop (nhds (∫ (ω : Ω), X ω ^ 2 ∂μ))
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.integral_sq_tendsto_of_mean_square
+
+/--
+info: @OptimizationDynamics.IsWienerSDESolution.linear_second_moment : ∀ {T : NNReal} {a c x₀ : ℝ}
+  {X : NNReal → C(NNReal, ℝ) → ℝ}
+  {H : ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T)},
+  OptimizationDynamics.IsWienerSDESolution T (fun x ↦ -a * x) (fun x ↦ c * x) x₀ X H →
+    ∫ (ω : C(NNReal, ℝ)), X T ω ^ 2 ∂ProbabilityTheory.wienerMeasure = x₀ ^ 2 * Real.exp ((c ^ 2 - 2 * a) * ↑T)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsWienerSDESolution.linear_second_moment
+
+/--
+info: @OptimizationDynamics.IsWienerSDESolution.linear_second_moment_at : ∀ {T : NNReal} {a c x₀ : ℝ}
+  {X : NNReal → C(NNReal, ℝ) → ℝ}
+  {H : ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T)},
+  OptimizationDynamics.IsWienerSDESolution T (fun x ↦ -a * x) (fun x ↦ c * x) x₀ X H →
+    ∀ t ≤ T, ∫ (ω : C(NNReal, ℝ)), X t ω ^ 2 ∂ProbabilityTheory.wienerMeasure = x₀ ^ 2 * Real.exp ((c ^ 2 - 2 * a) * ↑t)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsWienerSDESolution.linear_second_moment_at
+
+/--
+info: @OptimizationDynamics.IsGlobalWienerSDESolution.linear_second_moment : ∀ {a c x₀ : ℝ} {X : NNReal → C(NNReal, ℝ) → ℝ},
+  OptimizationDynamics.IsGlobalWienerSDESolution (fun x ↦ -a * x) (fun x ↦ c * x) x₀ X →
+    ∀ (t : NNReal),
+      ∫ (ω : C(NNReal, ℝ)), X t ω ^ 2 ∂ProbabilityTheory.wienerMeasure = x₀ ^ 2 * Real.exp ((c ^ 2 - 2 * a) * ↑t)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsGlobalWienerSDESolution.linear_second_moment
+
+/--
+info: @OptimizationDynamics.IsGlobalWienerSDESolution.linear_second_moment_tendsto_zero : ∀ {a c x₀ : ℝ}
+  {X : NNReal → C(NNReal, ℝ) → ℝ},
+  OptimizationDynamics.IsGlobalWienerSDESolution (fun x ↦ -a * x) (fun x ↦ c * x) x₀ X →
+    c ^ 2 < 2 * a →
+      Filter.Tendsto (fun t ↦ ∫ (ω : C(NNReal, ℝ)), X t ω ^ 2 ∂ProbabilityTheory.wienerMeasure) Filter.atTop (nhds 0)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsGlobalWienerSDESolution.linear_second_moment_tendsto_zero
+
+/--
+info: @OptimizationDynamics.IsGlobalWienerSDESolution.linear_second_moment_boundary : ∀ {a c x₀ : ℝ}
+  {X : NNReal → C(NNReal, ℝ) → ℝ},
+  OptimizationDynamics.IsGlobalWienerSDESolution (fun x ↦ -a * x) (fun x ↦ c * x) x₀ X →
+    c ^ 2 = 2 * a → ∀ (t : NNReal), ∫ (ω : C(NNReal, ℝ)), X t ω ^ 2 ∂ProbabilityTheory.wienerMeasure = x₀ ^ 2
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsGlobalWienerSDESolution.linear_second_moment_boundary
+
+/--
+info: @OptimizationDynamics.IsGlobalWienerSDESolution.linear_second_moment_tendsto_atTop : ∀ {a c x₀ : ℝ}
+  {X : NNReal → C(NNReal, ℝ) → ℝ},
+  OptimizationDynamics.IsGlobalWienerSDESolution (fun x ↦ -a * x) (fun x ↦ c * x) x₀ X →
+    2 * a < c ^ 2 →
+      x₀ ≠ 0 →
+        Filter.Tendsto (fun t ↦ ∫ (ω : C(NNReal, ℝ)), X t ω ^ 2 ∂ProbabilityTheory.wienerMeasure) Filter.atTop
+          Filter.atTop
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsGlobalWienerSDESolution.linear_second_moment_tendsto_atTop
+
+/--
+info: OptimizationDynamics.exists_global_wiener_linear_second_moments : ∀ (a c x₀ : ℝ),
+  ∃ X,
+    OptimizationDynamics.IsGlobalWienerSDESolution (fun x ↦ -a * x) (fun x ↦ c * x) x₀ X ∧
+      (∀ᵐ (ω : C(NNReal, ℝ)) ∂ProbabilityTheory.wienerMeasure, Continuous fun t ↦ X t ω) ∧
+        (∀ (t : NNReal),
+            MeasureTheory.MemLp (X t) 2 ProbabilityTheory.wienerMeasure ∧
+              ∫ (ω : C(NNReal, ℝ)), X t ω ^ 2 ∂ProbabilityTheory.wienerMeasure =
+                x₀ ^ 2 * Real.exp ((c ^ 2 - 2 * a) * ↑t)) ∧
+          (c ^ 2 < 2 * a →
+              Filter.Tendsto (fun t ↦ ∫ (ω : C(NNReal, ℝ)), X t ω ^ 2 ∂ProbabilityTheory.wienerMeasure) Filter.atTop
+                (nhds 0)) ∧
+            (c ^ 2 = 2 * a →
+                ∀ (t : NNReal), ∫ (ω : C(NNReal, ℝ)), X t ω ^ 2 ∂ProbabilityTheory.wienerMeasure = x₀ ^ 2) ∧
+              (2 * a < c ^ 2 →
+                x₀ ≠ 0 →
+                  Filter.Tendsto (fun t ↦ ∫ (ω : C(NNReal, ℝ)), X t ω ^ 2 ∂ProbabilityTheory.wienerMeasure) Filter.atTop
+                    Filter.atTop)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.exists_global_wiener_linear_second_moments
+
+/--
+info: @MeasureTheory.integral_tendsto_of_mean_square : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω} {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {X : Ω → ℝ} {Y : ℕ → Ω → ℝ},
+  MeasureTheory.MemLp X 2 μ →
+    (∀ (n : ℕ), MeasureTheory.MemLp (Y n) 2 μ) →
+      Filter.Tendsto (fun n ↦ ∫ (ω : Ω), (Y n ω - X ω) ^ 2 ∂μ) Filter.atTop (nhds 0) →
+        Filter.Tendsto (fun n ↦ ∫ (ω : Ω), Y n ω ∂μ) Filter.atTop (nhds (∫ (ω : Ω), X ω ∂μ))
+-/
+#guard_msgs (whitespace := lax) in
+#check @MeasureTheory.integral_tendsto_of_mean_square
+
+/--
+info: @OptimizationDynamics.wienerEulerState_integral_succ : ∀ {b σ : ℝ → ℝ} {Lb Lσ : NNReal},
+  LipschitzWith Lb b →
+    LipschitzWith Lσ σ →
+      ∀ (h : NNReal) (x₀ : ℝ) (n : ℕ),
+        ∫ (ω : C(NNReal, ℝ)),
+            OptimizationDynamics.wienerEulerState b σ h x₀ (n + 1) ω ∂ProbabilityTheory.wienerMeasure =
+          ∫ (ω : C(NNReal, ℝ)), OptimizationDynamics.wienerEulerState b σ h x₀ n ω ∂ProbabilityTheory.wienerMeasure +
+            ↑h *
+              ∫ (ω : C(NNReal, ℝ)),
+                b (OptimizationDynamics.wienerEulerState b σ h x₀ n ω) ∂ProbabilityTheory.wienerMeasure
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerEulerState_integral_succ
+
+/--
+info: OptimizationDynamics.wienerEulerState_linear_integral : ∀ (a c : ℝ) (h : NNReal) (x₀ : ℝ) (N : ℕ),
+  ∫ (ω : C(NNReal, ℝ)),
+      OptimizationDynamics.wienerEulerState (fun x ↦ -a * x) (fun x ↦ c * x) h x₀ N ω ∂ProbabilityTheory.wienerMeasure =
+    x₀ * (1 - a * ↑h) ^ N
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.wienerEulerState_linear_integral
+
+/--
+info: @OptimizationDynamics.IsWienerSDESolution.linear_integral : ∀ {T : NNReal} {a c x₀ : ℝ} {X : NNReal → C(NNReal, ℝ) → ℝ}
+  {H : ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T)},
+  OptimizationDynamics.IsWienerSDESolution T (fun x ↦ -a * x) (fun x ↦ c * x) x₀ X H →
+    ∫ (ω : C(NNReal, ℝ)), X T ω ∂ProbabilityTheory.wienerMeasure = x₀ * Real.exp (-a * ↑T)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsWienerSDESolution.linear_integral
+
+/--
+info: @OptimizationDynamics.IsWienerSDESolution.linear_variance : ∀ {T : NNReal} {a c x₀ : ℝ} {X : NNReal → C(NNReal, ℝ) → ℝ}
+  {H : ↥(OptimizationDynamics.PredictableL2 ProbabilityTheory.wienerMeasure OptimizationDynamics.wienerFiltration T)},
+  OptimizationDynamics.IsWienerSDESolution T (fun x ↦ -a * x) (fun x ↦ c * x) x₀ X H →
+    ProbabilityTheory.variance (X T) ProbabilityTheory.wienerMeasure =
+      x₀ ^ 2 * (Real.exp ((c ^ 2 - 2 * a) * ↑T) - Real.exp (-2 * a * ↑T))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsWienerSDESolution.linear_variance
+
+/--
+info: @OptimizationDynamics.IsGlobalWienerSDESolution.linear_integral : ∀ {a c x₀ : ℝ} {X : NNReal → C(NNReal, ℝ) → ℝ},
+  OptimizationDynamics.IsGlobalWienerSDESolution (fun x ↦ -a * x) (fun x ↦ c * x) x₀ X →
+    ∀ (t : NNReal), ∫ (ω : C(NNReal, ℝ)), X t ω ∂ProbabilityTheory.wienerMeasure = x₀ * Real.exp (-a * ↑t)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsGlobalWienerSDESolution.linear_integral
+
+/--
+info: @OptimizationDynamics.IsGlobalWienerSDESolution.linear_variance : ∀ {a c x₀ : ℝ} {X : NNReal → C(NNReal, ℝ) → ℝ},
+  OptimizationDynamics.IsGlobalWienerSDESolution (fun x ↦ -a * x) (fun x ↦ c * x) x₀ X →
+    ∀ (t : NNReal),
+      ProbabilityTheory.variance (X t) ProbabilityTheory.wienerMeasure =
+        x₀ ^ 2 * (Real.exp ((c ^ 2 - 2 * a) * ↑t) - Real.exp (-2 * a * ↑t))
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.IsGlobalWienerSDESolution.linear_variance
+
+/--
+info: OptimizationDynamics.exists_global_wiener_linear_moments : ∀ (a c x₀ : ℝ),
+  ∃ X,
+    OptimizationDynamics.IsGlobalWienerSDESolution (fun x ↦ -a * x) (fun x ↦ c * x) x₀ X ∧
+      (∀ᵐ (ω : C(NNReal, ℝ)) ∂ProbabilityTheory.wienerMeasure, Continuous fun t ↦ X t ω) ∧
+        (∀ (t : NNReal),
+            MeasureTheory.MemLp (X t) 2 ProbabilityTheory.wienerMeasure ∧
+              ∫ (ω : C(NNReal, ℝ)), X t ω ∂ProbabilityTheory.wienerMeasure = x₀ * Real.exp (-a * ↑t) ∧
+                ∫ (ω : C(NNReal, ℝ)), X t ω ^ 2 ∂ProbabilityTheory.wienerMeasure =
+                    x₀ ^ 2 * Real.exp ((c ^ 2 - 2 * a) * ↑t) ∧
+                  ProbabilityTheory.variance (X t) ProbabilityTheory.wienerMeasure =
+                    x₀ ^ 2 * (Real.exp ((c ^ 2 - 2 * a) * ↑t) - Real.exp (-2 * a * ↑t))) ∧
+          (c ^ 2 < 2 * a →
+              Filter.Tendsto (fun t ↦ ∫ (ω : C(NNReal, ℝ)), X t ω ^ 2 ∂ProbabilityTheory.wienerMeasure) Filter.atTop
+                (nhds 0)) ∧
+            (c ^ 2 = 2 * a →
+                ∀ (t : NNReal), ∫ (ω : C(NNReal, ℝ)), X t ω ^ 2 ∂ProbabilityTheory.wienerMeasure = x₀ ^ 2) ∧
+              (2 * a < c ^ 2 →
+                  x₀ ≠ 0 →
+                    Filter.Tendsto (fun t ↦ ∫ (ω : C(NNReal, ℝ)), X t ω ^ 2 ∂ProbabilityTheory.wienerMeasure)
+                      Filter.atTop Filter.atTop) ∧
+                ∀ (Y : NNReal → C(NNReal, ℝ) → ℝ),
+                  OptimizationDynamics.IsGlobalWienerSDESolution (fun x ↦ -a * x) (fun x ↦ c * x) x₀ Y →
+                    ∀ᵐ (ω : C(NNReal, ℝ)) ∂ProbabilityTheory.wienerMeasure, ∀ (t : NNReal), Y t ω = X t ω
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.exists_global_wiener_linear_moments

@@ -10,6 +10,7 @@ from fractions import Fraction as Q
 
 from gaussian_frames import recognize
 from projection_oracle import projection
+from robust_cases import make_case as comparison_case
 from robust_paths import screen
 from robust_precision import POLICIES, solve
 from runner_paths import pack_paths, solve_paths
@@ -32,6 +33,22 @@ def low_certificate(instance: dict, bits: int) -> tuple:
 
 
 class RobustPrecisionTests(unittest.TestCase):
+    def test_large_intrinsic_gap_is_not_a_constant_word_bound(self):
+        instance, epsilon = comparison_case(8)
+        certificate = solve(instance, epsilon, "robust-word")
+        audit = verify_any(certificate)
+        self.assertEqual(
+            [a["paths"]["edge_bits"] for a in certificate["attempts"]],
+            [0, 1, 2, 4, 8, 16, 32, 64, 128],
+        )
+        self.assertEqual(audit["exact_selection_quotas"], 3)
+        self.assertGreater(audit["decision_cost_bound_bits"], 256)
+        self.assertEqual(audit["nominal_cost_word_bits"], 60)
+        control = solve(instance, epsilon, "halfopen-word")
+        report = verify_any(control)
+        self.assertEqual(report["exact_selection_quotas"], 3)
+        self.assertEqual(report["decision_edge_bits"], 128)
+
     def test_all_policies_against_independent_subsets(self):
         rng = random.Random(2301)
         cases = [

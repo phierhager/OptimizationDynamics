@@ -351,3 +351,29 @@ info: OptimizationDynamics.Precision.RunnerIsolation.ceil_sqrt_strict_gap_iff : 
 -/
 #guard_msgs (whitespace := lax) in
 #check @OptimizationDynamics.Precision.RunnerIsolation.ceil_sqrt_strict_gap_iff
+
+/--
+info: @OptimizationDynamics.Certificates.SignedBounds.nonneg_sum_of_signed_lower : ∀ {ι : Type u_1} (s : Finset ι)
+  (coefficient lower upper value : ι → ℝ),
+  (∀ i ∈ s, lower i ≤ value i) →
+    (∀ i ∈ s, value i ≤ upper i) →
+      0 ≤ ∑ i ∈ s, OptimizationDynamics.Certificates.SignedBounds.lowerTerm (coefficient i) (lower i) (upper i) →
+        0 ≤ ∑ i ∈ s, coefficient i * value i
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Certificates.SignedBounds.nonneg_sum_of_signed_lower
+
+/--
+info: @OptimizationDynamics.Precision.SelectiveRounding.sum_fract_lt_card : ∀ {ι : Type u_1} (s bad : Finset ι) (x : ι → ℝ),
+  bad ⊆ s → bad.Nonempty → (∀ i ∈ s, i ∉ bad → ∃ z, x i = ↑z) → ∑ i ∈ s, Int.fract (x i) < ↑bad.card
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Precision.SelectiveRounding.sum_fract_lt_card
+
+/--
+info: OptimizationDynamics.Precision.RootSeparation.dyadic_halfopen_gap_iff : ∀ (H p : ℕ),
+  1 ≤ H →
+    p ≤ H → (((2 ^ H * 2 ^ H + 1) * (2 ^ p * 2 ^ p)).sqrt + 1 ≤ ((2 ^ H * 2 ^ H + 4) * (2 ^ p * 2 ^ p)).sqrt ↔ p = H)
+-/
+#guard_msgs (whitespace := lax) in
+#check @OptimizationDynamics.Precision.RootSeparation.dyadic_halfopen_gap_iff

@@ -6,7 +6,7 @@ Every headline result of the library records its provenance with one of the attr
 `@[cite key "locator" (relation := r)]`, `@[original]` or `@[folklore]`
 (see `OptimizationDynamics/Meta/Provenance.lean`). The *label* of a result is its Lean name.
 
-Summary: 654 literature results, 8 tagged-original candidates, 277 folklore facts.
+Summary: 654 literature results, 8 tagged-original candidates, 281 folklore facts.
 
 ## Results from the literature
 
@@ -706,6 +706,8 @@ Novelty and theorem authorship require separate review in the [result registry](
 | `ODE.IsCaratheodoryLipschitzOn.mono_Icc` | Restriction of the original field conditions to a closed subinterval. |
 | `ODE.IsLocallyCaratheodoryLipschitz.add_forcing` | Independent locally integrable forcing preserves the original spatial Lipschitz data. |
 | `ODE.IsLocallyCaratheodoryLipschitz.add_linear_input` | Original drift data and a locally integrable input construct the driven field data. |
+| `OptimizationDynamics.Certificates.SignedBounds.nonneg_sum_of_signed_lower` | A nonnegative signed lower certificate proves nonnegativity of the true difference. Equal terms may be cancelled before supplying coefficients. |
+| `OptimizationDynamics.Certificates.SignedBounds.signed_sum_lower_le` | Signed interval evaluation is a lower bound for the true finite sum. |
 | `OptimizationDynamics.ConvexDuality.apply_sub_le_fenchelConjugateOn` | The defining Fenchel–Young lower bound, valid for arbitrary objectives. |
 | `OptimizationDynamics.ConvexDuality.exists_fenchelDualValue_eq_primal_of_continuousAt` | The usual continuity qualification supplies the explicit local finite upper bound: the second objective is continuous at an interior effective-domain image of a feasible point. |
 | `OptimizationDynamics.ConvexDuality.fenchelConjugateOn_eq_coe_iff` | Attainment of the Fenchel–Young bound is exactly the subgradient inequality. No convexity or continuity of the objective is needed. |
@@ -838,9 +840,11 @@ Novelty and theorem authorship require separate review in the [result registry](
 | `OptimizationDynamics.ParametricOptimization.measurable_minimumValue` | **Measurable minimum value with varying compact constraints.** No source topology, common compact bound, or minimizer is assumed. |
 | `OptimizationDynamics.Precision.DirectionalRounding.floor_scaled` | A coefficient just below its integer common-denominator multiple. |
 | `OptimizationDynamics.Precision.DirectionalRounding.partition_floor` | The exact total loss for any finite strictly positive rational partition. The common-denominator numerators are supplied, not numerically inferred. |
+| `OptimizationDynamics.Precision.RootSeparation.dyadic_halfopen_gap_iff` | Up to the intrinsic bit height H, the first non-strict endpoint gap between these two irrational root intervals occurs exactly at p=H. |
 | `OptimizationDynamics.Precision.RunnerIsolation.ceil_sqrt_strict_gap_iff` | The upper integer-root endpoint lies strictly below the runner-up exactly at scales t >= 2x. This characterizes this interval-separation test. |
 | `OptimizationDynamics.Precision.SelectiveRounding.half_sum_floor_error_le` | A half-perimeter floor certificate charges only its nonexact edges. Exactness outside the exceptional set is an explicit hypothesis. |
 | `OptimizationDynamics.Precision.SelectiveRounding.sum_fract_le_card` | An exceptional set bounds the total fractional part when all other values are supplied as exact integers. |
+| `OptimizationDynamics.Precision.SelectiveRounding.sum_fract_lt_card` | A nonempty exceptional set gives a strict total floor-error endpoint. The set may overapproximate the indices with nonzero fractional parts. |
 | `OptimizationDynamics.Prox.exists_eq_add_const_of_subdifferentialOn_eq` | Equal subdifferentials determine the effective domain and the objective up to a constant. |
 | `OptimizationDynamics.Prox.isMinOn_add_comp_iff_exists_subdifferential` | A feasible point minimizes a qualified convex composite sum exactly when the two existing subdifferential graphs balance through the adjoint of the linear map. Multipliers are constructed from the continuous-dual separation theorem. |
 | `OptimizationDynamics.Prox.mem_epigraph_iff_forall_moreauEnvelope_le` | **Moreau epigraph recovery.** A proper closed convex function's full epigraph is determined by its positive-parameter Moreau envelopes. No closedness of the effective domain is assumed. |

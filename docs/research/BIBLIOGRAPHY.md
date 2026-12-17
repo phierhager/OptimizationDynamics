@@ -191,6 +191,15 @@ not an audited primary adaptive-FPL theorem.
   as established methods; exact priority of the all-quota resource
   composition remains unassessed.
 
+
+- The pinned [fractional-part calculus](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/Order/Floor/Ring.lean#L384-L394)
+  was read at lines 380–408, including the proofs of nonnegativity and the
+  strict upper bound by one. Together with finite-sum comparison, these
+  classical inequalities justify the half-open endpoint control in the
+  [true-cost cover study](robust_selection.md). Signed interval evaluation
+  and common-term cancellation are also established techniques; no new
+  interval-arithmetic principle or primary priority search is claimed.
+
 ## Absolute-shtuka secondary reading boundary
 
 The complete README of [Absolute shtuka gauntlet](https://github.com/tobiasosborne/absolute-shtuka-gauntlet/tree/072c6d5fe1b45ef032308c5cb1b3fab1833ee1d6)

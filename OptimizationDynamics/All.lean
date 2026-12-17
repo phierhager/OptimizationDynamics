@@ -8,6 +8,7 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import OptimizationDynamics.Complexity
 public import OptimizationDynamics.Complexity.Certificates.Dominance
 public import OptimizationDynamics.Complexity.Certificates.FiniteCut
+public import OptimizationDynamics.Complexity.Certificates.SignedBounds
 public import OptimizationDynamics.Complexity.Certificates.TwoCover
 public import OptimizationDynamics.Complexity.Interpolation.Gram
 public import OptimizationDynamics.Complexity.Interpolation.Smooth
@@ -15,9 +16,11 @@ public import OptimizationDynamics.Complexity.Interpolation.StronglyConvex
 public import OptimizationDynamics.Complexity.Precision.Certificates
 public import OptimizationDynamics.Complexity.Precision.DirectionalRounding
 public import OptimizationDynamics.Complexity.Precision.DyadicBracket
+public import OptimizationDynamics.Complexity.Precision.HalfOpenRounding
 public import OptimizationDynamics.Complexity.Precision.OrderedProx
 public import OptimizationDynamics.Complexity.Precision.RationalOrderedProx
 public import OptimizationDynamics.Complexity.Precision.RobustError
+public import OptimizationDynamics.Complexity.Precision.RootSeparation
 public import OptimizationDynamics.Complexity.Precision.RunnerIsolation
 public import OptimizationDynamics.Complexity.Precision.SelectiveRounding
 public import OptimizationDynamics.Control

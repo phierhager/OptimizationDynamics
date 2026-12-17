@@ -2,6 +2,9 @@
 # after adding a headline or classified theorem or changing its literature metadata.
 
 [results]
+"OptimizationDynamics.Certificates.SignedBounds.nonneg_sum_of_signed_lower" = "True-cost nonnegativity from signed interval certificates"
+"OptimizationDynamics.Precision.SelectiveRounding.sum_fract_lt_card" = "Strict floor-error endpoints for nonempty exceptional sets"
+"OptimizationDynamics.Precision.RootSeparation.dyadic_halfopen_gap_iff" = "First half-open separation of two irrational dyadic root intervals"
 "OptimizationDynamics.Dominance.TwoCover.runner_up_lower" = "Runner-up lower bounds from distinct twofold dominating covers"
 "OptimizationDynamics.Precision.RunnerIsolation.ceil_sqrt_strict_gap_iff" = "Exact directed square-root precision threshold for an integer runner-up"
 "GaussianInt.pointContent_dvd_mul_star" = "Integral planar Gram products after distance-content normalization"

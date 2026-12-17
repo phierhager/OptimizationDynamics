@@ -58,6 +58,8 @@ At that cap the original rounded certificate remains valid even if
 true-cost domination is unresolved. Selection error, numerical evaluation
 and the ordinary dyadic output grid retain their separate budgets.
 Every solve, screening pass, root and signature cache remains charged.
+The executable retains the previous limits of 64 distinct sites, 4,096
+receivers and 16,384 fractional bits; requests beyond them are rejected.
 
 Only an exact-edge witness or independently successful true-cost covers
 receive an exact-selection status. A failed cover cannot be promoted by

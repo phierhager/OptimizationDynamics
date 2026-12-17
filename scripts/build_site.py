@@ -32,6 +32,7 @@ from check_citations import (
 from check_imports import CORE, scan_imports
 from knowledge_graph import site_section as knowledge_graph_section
 from lean_headers import LEAN_HEADER
+from project_metadata import MATHLIB_DOCS, lean_version, package_name
 from public_snapshot import RECEIPT, digest, verified_current, verify_receipt
 from result_publication import render_catalogue
 from result_registry import load as load_registry
@@ -48,13 +49,9 @@ NAV = (
 )
 FOOTER = (
     ("sources.html", "Papers & sources"),
-    ("citation.html", "Cite & contribute"),
+    ("citation.html", "Cite"),
+    ("people.html", "People"),
 )
-TOPIC_GROUPS = {
-    "core-theory": "Core theory",
-    "applications": "Applications",
-    "supporting-mathematics": "Supporting mathematics",
-}
 GRAPH_NAV = ("graph.html", "Knowledge graph")
 REGISTRY_PAGE = re.compile(
     r"<title>(.*?) · [^<]*</title>(.*?)<link rel=\"stylesheet\"[^>]*>.*?"
@@ -193,7 +190,7 @@ def upstream_links(
         if source := (dependency_sources or {}).get(prefix):
             target = f"{source}/{relative.removesuffix('.html')}.lean"
         elif prefix in external:
-            target = f"https://leanprover-community.github.io/mathlib4_docs/{relative}"
+            target = f"{MATHLIB_DOCS}{relative}"
             if url.fragment:
                 target += f"#{url.fragment}"
         else:
@@ -237,6 +234,7 @@ def copy_api(
     dependency_sources: dict[str, str] | None = None,
 ) -> None:
     """Copy the generated web assets and add links back to indexed results."""
+    namespaces = {module.split(".")[0] for module in modules}
     for source in sorted(api.rglob("*")):
         if source.is_symlink():
             raise ValueError(f"Unexpected symlink in API docs: {source.relative_to(api)}")
@@ -245,10 +243,12 @@ def copy_api(
         path = source.relative_to(api)
         if source.suffix not in ASSET_SUFFIXES:
             raise ValueError(f"Unexpected file in API docs: {path}")
-        if path.name.startswith("declaration-data-OptimizationDynamics"):
-            module = path.name.removeprefix("declaration-data-").removesuffix(".bmp")
-            if module not in modules:
-                raise ValueError(f"Search data includes a module outside the release: {module}")
+        module = path.name.removeprefix("declaration-data-").removesuffix(".bmp")
+        project_data = path.name.startswith("declaration-data-") and (
+            module.split(".")[0] in namespaces
+        )
+        if project_data and module not in modules:
+            raise ValueError(f"Search data includes a module outside the release: {module}")
         target = output / "api" / path
         target.parent.mkdir(parents=True, exist_ok=True)
         if path.suffix != ".html":
@@ -527,7 +527,7 @@ def render_people(
             f'<ul class="areas collaborators">{collaborator_cards}</ul></section>'
         )
     return f"""
-        <h2 id="people">People</h2><p>{escape(introduction.strip())}</p>
+        <h1>People</h1><p class="intro">{escape(" ".join(introduction.split()))}</p>
         <p>The corresponding papers, declarations, and citations record authorship of individual
         mathematical results.
         {href("results.html", "Formalized results")} ·
@@ -591,11 +591,13 @@ def build(
             raise ValueError(f"Unexpected module in provenance export: {record.module}")
     papers = related_papers(config.get("papers", {}), bib, api)
 
-    topic_sections: dict[str, list[str]] = {group: [] for group in TOPIC_GROUPS}
+    groups: dict[str, str] = config["topic_groups"]
+    featured = next(iter(groups))
+    topic_sections: dict[str, list[str]] = {group: [] for group in groups}
     cards = []
     for topic in config["topics"]:
         group = topic["group"]
-        if group not in TOPIC_GROUPS:
+        if group not in groups:
             raise ValueError(f"Unknown topic group {group!r} for {topic['id']}")
         links = []
         for name in topic["declarations"]:
@@ -607,18 +609,18 @@ def build(
             f'<section class="topic" id="{escape(topic["id"])}"><h3>{escape(topic["title"])}</h3>'
             f"<p>{escape(topic['summary'])}</p>{list_of(links)}</section>"
         )
-        if group == "core-theory":
+        if group == featured:
             link = href("mathematics.html#" + anchor(topic["id"]), topic["title"])
             cards.append(f"<li><h3>{link}</h3><p>{escape(topic['summary'])}</p></li>")
     mathematics = "".join(
         f'<section id="{group}"><h2>{title}</h2>{"".join(topic_sections[group])}</section>'
-        for group, title in TOPIC_GROUPS.items()
+        for group, title in groups.items()
         if topic_sections[group]
     )
     further_topics = " · ".join(
         href(f"mathematics.html#{group}", title)
-        for group, title in TOPIC_GROUPS.items()
-        if group != "core-theory" and topic_sections[group]
+        for group, title in groups.items()
+        if group != featured and topic_sections[group]
     )
     people_page = render_people(
         config["people_page"]["introduction"],
@@ -629,8 +631,10 @@ def build(
     github = f"https://github.com/{repository}"
     source_revision = revision or ("main" if preview else f"v{version}")
     status = f"v{version} release candidate" if preview else f"v{version}"
+    lean = escape(lean_version(root))
+    package = escape(package_name(root))
     release = (
-        href(f"{github}/tree/{revision}", "Verified development snapshot")
+        href(f"{github}/tree/{revision}", f"Development snapshot {(revision or '')[:7]}")
         if current
         else escape(status)
         if preview
@@ -644,16 +648,16 @@ def build(
     sample_source = (root / "docs/GettingStarted.lean").read_text(encoding="utf-8")
     sample = escape(sample_source.removeprefix(LEAN_HEADER))
     if preview:
-        installation = """
+        installation = f"""
             <p>Add the path to your private checkout to your Lake configuration and run
             <code>lake update</code>.</p>
-            <pre><code>require OptimizationDynamics from "../OptimizationDynamics"</code></pre>"""
+            <pre><code>require {package} from "../{package}"</code></pre>"""
     else:
         installation = f"""
             <p>Add this verified version to your Lake configuration.
             Run <code>lake update</code> and
             <code>lake exe cache get</code>.</p>
-            <pre><code>require OptimizationDynamics from git
+            <pre><code>require {package} from git
   "{escape(github)}.git" @ "{escape(source_revision)}"</code></pre>"""
     nav = NAV if knowledge_graph is None else (*NAV[:2], GRAPH_NAV, *NAV[2:])
     actions = [
@@ -661,9 +665,16 @@ def build(
         *([] if knowledge_graph is None else [href("graph.html", "Knowledge graph")]),
         href("results.html", "Browse results"),
     ]
-    colophon = f"{release} · Lean {escape(project['lean'])} · {href(github, 'Source on GitHub')}"
+    maintainers = [escape(p["name"]) for p in config["people"] if p["role"] == "maintainer"]
+    byline = (
+        f'<p class="byline">Maintained by {" and ".join(maintainers)} · '
+        f"{href('people.html', 'People')}</p>"
+        if maintainers
+        else ""
+    )
+    colophon = f"{release} · Lean {lean} · {href(github, 'Source on GitHub')}"
     sections = " · ".join(
-        href(f"#{group}", title) for group, title in TOPIC_GROUPS.items() if topic_sections[group]
+        href(f"#{group}", title) for group, title in groups.items() if topic_sections[group]
     )
     values = {
         "index.html": (
@@ -671,10 +682,9 @@ def build(
             f"""
             <section class="hero"><h1>{escape(project["title"])}</h1>
             <p class="intro">{escape(project["description"])}</p>
-            <p>Variational inequalities describe the problem. Proximal geometry shapes the
-            algorithm. Convergence theorems explain what its iterates guarantee.</p>
-            <div class="actions">{"".join(actions)}</div></section>
-            <h2>Core theory</h2><ul class="areas">{"".join(cards)}</ul>
+            <p>{escape(config["site"]["lead"])}</p>
+            <div class="actions">{"".join(actions)}</div>{byline}</section>
+            <h2>{escape(groups[featured])}</h2><ul class="areas">{"".join(cards)}</ul>
             <p>Further: {further_topics}</p>""",
         ),
         "mathematics.html": (
@@ -693,31 +703,28 @@ def build(
             "Documentation",
             f"""
             <h1>Documentation</h1>
-            <p class="intro">Use the library with Lean {escape(project["lean"])}.</p>
+            <p class="intro">Use the library with Lean {lean}.</p>
             <p class="toc">{href("api/index.html", "API reference")} ·
             {href("theory.html", "Theorem chains and coverage")} ·
             {href("literature.html", "Literature names")} ·
             {href("design.html", "Design")}</p>
             <h2>Install</h2>{installation}
             <h2>Try a proof</h2><pre><code>{sample}</code></pre>
-            <p>Use <code>import OptimizationDynamics</code> for the VI foundations and
-            mirror descent and Mirror-Prox iterations. Import convergence, game, and PDE results
-            from their specific modules. <code>OptimizationDynamics.All</code> covers the reusable
-            library.</p>""",
+            {MARKDOWN.render(config["site"]["usage"])}""",
         ),
         "citation.html": (
-            "Cite & contribute",
+            "Cite",
             f"""
-            <h1>Cite &amp; contribute</h1><p class="intro">Cite the software by version or
+            <h1>Cite</h1><p class="intro">Cite the software by version or
             commit. For an individual theorem, also credit its mathematical source.</p>
-            <p>{escape(project["title"])}, {release}. Lean {escape(project["lean"])}.
+            <p>{escape(project["title"])}, {release}. Lean {lean}.
             {escape(project["license"])}.</p>
             {doi_html}
             <p class="toc">{href("CITATION.cff", "Software citation file")} ·
             {href("registry/index.html", "Theorem citations")} ·
-            {href("sources.html", "Mathematical sources")}</p>
-            {people_page}""",
+            {href("sources.html", "Mathematical sources")}</p>""",
         ),
+        "people.html": ("People", people_page),
     }
     guide_links = {
         "CONTRIBUTING.md": "contributing.html",

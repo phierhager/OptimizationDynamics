@@ -1,12 +1,22 @@
-people = []
-
 [project]
 title = "Optimization Dynamics"
 description = "Machine-checked convergence theory for optimization, variational inequalities, and learning in games, formalized in Lean 4."
 version = "0.2.0"
 repository = "phierhager/OptimizationDynamics"
-lean = "v4.34.1"
 license = "Apache-2.0"
+# The Lean version is read from lean-toolchain and the Lake package name from lake-manifest.json.
+
+[site]
+# Shown under the title on the home page.
+lead = "Variational inequalities describe the problem. Proximal geometry shapes the algorithm. Convergence theorems explain what its iterates guarantee."
+# Import guidance on the documentation page (Markdown).
+usage = "Use `import OptimizationDynamics` for the VI foundations and mirror descent and Mirror-Prox iterations. Import convergence, game, and PDE results from their specific modules. `OptimizationDynamics.All` covers the reusable library."
+
+# Topic groups in display order; the first group is featured on the home page.
+[topic_groups]
+core-theory = "Core theory"
+applications = "Applications"
+supporting-mathematics = "Supporting mathematics"
 
 [[topics]]
 id = "dynamics"
@@ -114,10 +124,19 @@ summary = "General results in ForMathlib include a Helly selection theorem for c
 declarations = ["hellySelection_monotone"]
 
 [people_page]
-introduction = "Contributions to formal mathematics, software, documentation and scholarly review are welcome. Result-specific authorship and roles are recorded in the theorem catalogue and citation metadata."
+introduction = """
+Philip Hierhager maintains Optimization Dynamics. Contributions to formal mathematics, software,
+documentation and scholarly review are welcome. Result-specific authorship and roles are recorded
+in the theorem catalogue and citation metadata.
+"""
 contributors_intro = "Use the contribution guidelines to submit improvements and record appropriate scholarly attribution."
 
 # Add software contributors explicitly as [[contributors]] with name, github, and contribution.
 # Associate cleared research papers with declarations by BibTeX key and full Lean name.
 # A paper association is separate from the source cited in a theorem's provenance.
 [papers]
+
+[[people]]
+name = "Philip Hierhager"
+role = "maintainer"
+contribution = "Library architecture, Lean development, optimization, variational inequalities, stochastic methods, and learning dynamics."

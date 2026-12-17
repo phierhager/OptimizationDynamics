@@ -8,9 +8,11 @@
   namespace relationships are kept separate. CI regenerates the graph whenever the library
   changes. See [docs/KNOWLEDGE_GRAPH.md](docs/KNOWLEDGE_GRAPH.md).
 - Simplify the academic site. The header links only Mathematics, Results, Knowledge graph,
-  Registry and Documentation. Sources, citation and contributors move to the footer, and
-  citation and contributors share one page. Registry pages use the site layout and render
-  their statements.
+  Registry and Documentation. Sources, citation and people move to the footer, and the home page
+  names the maintainer. Registry pages use the site layout and render their statements.
+- Derive the version, Lean toolchain and package name from single sources.
+  `scripts/project_metadata.py sync` updates the static copies (`CITATION.cff`, Lake package
+  version, README badge), and CI rejects copies that drift.
 - Add finite and measurable controlled-process interfaces with a PMF/kernel bridge and
   state and full state-action trajectory measures using mathlib's Ionescu–Tulcea construction.
   Prove the prescribed initial marginal and conditional next-state law under full-history

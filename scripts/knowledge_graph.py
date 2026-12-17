@@ -34,6 +34,7 @@ from typing import Any
 
 from bibtex import parse as parse_bibliography
 from graph_layout import TreeNode, oklch_hex, pack_tree, spiral
+from project_metadata import MATHLIB_DOCS, lean_version, package_name
 from public_snapshot import digest, read_file, source_paths
 from result_publication import identifier, publication_for
 from result_registry import load, readiness
@@ -86,7 +87,6 @@ FLAG_BITS = {
 MENTION_TOKEN = re.compile(r"`([^`\s]+)`")
 IDENTIFIER = re.compile(r"[^\W\d][\w.'!?₀-₉ᵢ-ᵪ]*")
 PRIVATE = re.compile(r"^_private(?:\.[^.]+)*?\.0\.")
-MATHLIB_DOCS = "https://leanprover-community.github.io/mathlib4_docs/"
 
 
 @dataclass(frozen=True)
@@ -101,6 +101,7 @@ class Config:
     project: str
     emphasis: float
     labels: dict[str, str]
+    max_bytes: int
 
     def exporter_args(self) -> list[str]:
         """Command-line flags for `lake exe knowledgegraph`."""
@@ -136,9 +137,10 @@ def load_config(root: Path) -> Config:
         excludes=names("exclude"),
         detail=names("detail"),
         signatures=names("signatures"),
-        project=str(display["project"]),
+        project=package_name(root),
         emphasis=float(display.get("project_emphasis", 1.0)),
         labels={str(k): str(v) for k, v in display.get("labels", {}).items()},
+        max_bytes=int(data.get("publication", {}).get("max_megabytes", 700) * 1024**2),
     )
     if not config.roots or not config.includes:
         raise ValueError(f"{CONFIG}: roots and include must not be empty")
@@ -267,7 +269,7 @@ class Package:
 def packages(root: Path, repository: str, revision: str | None) -> list[Package]:
     """Return the project and its pinned dependencies from the Lake manifest."""
     manifest = json.loads(read_file(root, "lake-manifest.json"))
-    found = [Package("OptimizationDynamics", root, f"https://github.com/{repository}", revision)]
+    found = [Package(package_name(root), root, f"https://github.com/{repository}", revision)]
     directory = root / manifest.get("packagesDir", ".lake/packages")
     for package in manifest["packages"]:
         name = package["name"].strip("«»")
@@ -884,7 +886,7 @@ def build(
         "title": project["title"],
         "repository": project["repository"],
         "source_commit": revision,
-        "lean": project.get("lean", ""),
+        "lean": lean_version(root),
         "project": config.project,
         "count": len(layout.ordered),
         "edge_shards": edge_shards.starts,
@@ -914,6 +916,11 @@ def build(
     (output / "meta.json").write_text(
         json.dumps(meta, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
     )
+    size = sum(path.stat().st_size for path in output.rglob("*") if path.is_file())
+    if size > config.max_bytes:
+        raise ValueError(
+            f"The graph data takes {size / 1024**2:.0f} MB, above max_megabytes in {CONFIG}"
+        )
     return meta
 
 

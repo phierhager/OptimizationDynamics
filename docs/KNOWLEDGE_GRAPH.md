@@ -60,15 +60,19 @@ each other. The hue of a region follows its top-level domain, with this library 
 reveals domain names, then module names, then declaration names. At overview scale, aggregated
 routes show the strongest dependencies between domains.
 
-The full export (about 310,000 declarations and 8 million verified edges) takes five to seven
-minutes on four cores, with a peak of about 9 GB of memory, so it fits a standard GitHub runner.
-Building the assets takes about 40 seconds. The viewer only downloads `meta.json`, `nodes.bin` and
-`names.txt` (about 16 MB, served compressed) before the first frame.
+The full export of the pinned mathlib takes a few minutes on a four-core runner and several
+gigabytes of memory. Building the assets takes under a minute. The viewer downloads only
+`meta.json`, `nodes.bin` and `names.txt` before the first frame. Every CI run writes the current
+declaration and edge counts to its job summary.
 
 ## Configuration
 
 `docs/knowledge_graph.toml` selects the exported roots, included and excluded module prefixes,
-the packages with full detail, the emphasis of this library, and readable cluster names. Changing
+the packages with full detail, the emphasis of this library, readable cluster names, and the
+maximum data size. The library itself is the root package of `lake-manifest.json`, and the Lean
+version shown is read from `lean-toolchain`. If the data would exceed `max_megabytes` (for
+example after mathlib grows), the build fails. The publication workflow then deploys the site
+without the graph page and records a warning, rather than exceeding the GitHub Pages limit. Changing
 it, any Lean source, the toolchain or the manifest changes the extraction cache key.
 
 ## Regeneration

@@ -37,7 +37,8 @@ h3 { margin: 0 0 .45rem; line-height: 1.35; }
 p { max-width: 68ch; margin: .25rem 0 1rem; }
 .intro { font-size: clamp(1.05rem, 2.8vw, 1.38rem); color: var(--muted); }
 .hero { margin-bottom: clamp(1.5rem, 5vw, 3rem); }
-.toc { color: var(--muted); }
+.toc, .byline { color: var(--muted); }
+.byline { font-size: .95rem; }
 .actions { display: flex; gap: 1.2rem; flex-wrap: wrap; align-items: center; margin: 1.5rem 0; }
 .actions a:first-child { padding: .48rem .9rem; background: var(--accent); color: white; text-decoration: none; }
 .areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem 2rem; padding: 0; list-style: none; }

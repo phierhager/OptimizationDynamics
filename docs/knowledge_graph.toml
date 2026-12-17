@@ -25,9 +25,13 @@ detail = ["OptimizationDynamics", "FixedPointTheorems"]
 # Packages that additionally receive pretty-printed signatures in the graph.
 signatures = ["Mathlib"]
 
+[publication]
+# Upper bound on the generated data. A larger graph fails its build; the site is then published
+# without the graph page (with a warning) instead of exceeding the GitHub Pages size limit.
+max_megabytes = 700
+
 [display]
-# The package presented as "this library" (emphasized and coloured distinctly).
-project = "OptimizationDynamics"
+# The root Lake package (lake-manifest.json) is presented as "this library".
 # Area multiplier for the library's modules, so that it stays legible next to mathlib.
 project_emphasis = 4.0
 

@@ -1404,7 +1404,7 @@
       el('p', { class: 'kg-meta' },
         commit ? ['Snapshot ', el('a', { href: `https://github.com/${meta.repository}/tree/${commit}`, rel: 'noopener' }, commit.slice(0, 10))] : 'Local snapshot',
         meta.lean ? ` · Lean ${meta.lean}` : '',
-        mathlib && mathlib.rev ? [' · mathlib ', el('a', { href: `https://github.com/leanprover-community/mathlib4/tree/${mathlib.rev}`, rel: 'noopener' }, mathlib.rev.slice(0, 10))] : ''),
+        mathlib && mathlib.rev && mathlib.blob ? [' · mathlib ', el('a', { href: mathlib.blob.replace('/blob/', '/tree/'), rel: 'noopener' }, mathlib.rev.slice(0, 10))] : ''),
     );
   }
 

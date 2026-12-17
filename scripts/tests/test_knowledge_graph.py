@@ -10,6 +10,7 @@ import pytest
 
 import knowledge_graph as kg
 from graph_layout import Circle, TreeNode, enclose, pack_tree, spiral, spiral_radius
+from project_metadata import MATHLIB_DOCS
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -17,7 +18,6 @@ PROJECT_TOML = """
 [project]
 title = "Test library"
 repository = "owner/test"
-lean = "v4.0.0"
 
 [[topics]]
 id = "core"
@@ -82,6 +82,7 @@ def library(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     (root / "docs/project.toml").write_text(PROJECT_TOML)
     (root / "docs/references.bib").write_text(BIB)
     manifest = {
+        "name": "OptimizationDynamics",
         "packagesDir": ".lake/packages",
         "packages": [
             {
@@ -92,6 +93,7 @@ def library(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
         ],
     }
     (root / "lake-manifest.json").write_text(json.dumps(manifest))
+    (root / "lean-toolchain").write_text("leanprover/lean4:v4.0.0\n")
     (root / "OptimizationDynamics").mkdir()
     (root / "OptimizationDynamics/Core.lean").write_text(PROJECT_SOURCE)
     mathlib = root / ".lake/packages/mathlib/Mathlib/Order"
@@ -231,7 +233,7 @@ def test_build_separates_verified_dependencies_from_inferred_relationships(
     assert "decl" not in record["prov"]
     package = meta["packages"][meta["modules"][0][6]]
     assert package["rev"] in ("a" * 40, "f" * 40)
-    assert meta["docs"] == {"project": None, "registry": None, "external": kg.MATHLIB_DOCS}
+    assert meta["docs"] == {"project": None, "registry": None, "external": MATHLIB_DOCS}
 
     with pytest.raises(ValueError, match="fresh"):
         kg.build(library, library / "export.jsonl", data)

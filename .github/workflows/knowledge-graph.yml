@@ -19,6 +19,7 @@ on:
       - scripts/KnowledgeGraph.lean
       - scripts/knowledge_graph.py
       - scripts/graph_layout.py
+      - scripts/project_metadata.py
       - site/graph/**
       - .github/workflows/knowledge-graph.yml
   pull_request:
@@ -35,6 +36,7 @@ on:
       - scripts/KnowledgeGraph.lean
       - scripts/knowledge_graph.py
       - scripts/graph_layout.py
+      - scripts/project_metadata.py
       - site/graph/**
       - .github/workflows/knowledge-graph.yml
   workflow_dispatch:

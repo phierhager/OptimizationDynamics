@@ -9,6 +9,7 @@ from __future__ import annotations
 import datetime as dt
 import gzip
 import hashlib
+import importlib
 import json
 import platform
 import statistics
@@ -50,6 +51,11 @@ def worker(index: int, method: str) -> dict:
     start = time.perf_counter()
     instance = make_case(index)
     staged = time.perf_counter()
+    if method.endswith("-gmp") and any(
+        row["remainder"] != "0" and row["bits"] > 0 for row in instance["roots"]
+    ):
+        importlib.import_module("gmpy2")
+    native_ready = time.perf_counter()
     case = solve(instance, method)
     constructed = time.perf_counter()
     audit = verify(case)
@@ -71,7 +77,8 @@ def worker(index: int, method: str) -> dict:
         "worker_seconds": serialized - start,
         "phases_seconds": {
             "instances": staged - start,
-            "construction": constructed - staged,
+            "native_setup": native_ready - staged,
+            "construction": constructed - native_ready,
             "independent_audit": checked - constructed,
             "serialization_and_hash": serialized - checked,
         },

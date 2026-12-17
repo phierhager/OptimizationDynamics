@@ -3,9 +3,14 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import importlib.util
+import json
 import math
+import subprocess
+import sys
 import unittest
+from pathlib import Path
 
 from residual_cases import make_case
 from residual_roots import METHODS, solve
@@ -117,6 +122,26 @@ class ResidualRootTests(unittest.TestCase):
         for method in AVAILABLE:
             with self.subTest(method=method), self.assertRaises(ValueError):
                 solve(instance, method)
+
+    def test_complete_cli_workers_retain_literal_proofs_and_setup(self) -> None:
+        """A fresh worker's serialized proof and phase accounting independently agree."""
+        executable = Path(__file__).resolve().parent / "benchmark_residual.py"
+        for method in AVAILABLE:
+            process = subprocess.run(
+                [sys.executable, str(executable), "--worker", "0", method],
+                capture_output=True,
+                check=True,
+                timeout=30,
+            )
+            self.assertFalse(process.stderr)
+            result = json.loads(process.stdout)
+            proof = result["proof"]
+            self.assertEqual(verify(proof["case"]), proof["audit"])
+            raw = json.dumps(proof, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+            self.assertEqual(len(raw), result["proof_json_bytes"])
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), result["proof_sha256"])
+            self.assertAlmostEqual(sum(result["phases_seconds"].values()), result["worker_seconds"])
+            self.assertIn("native_setup", result["phases_seconds"])
 
 
 if __name__ == "__main__":

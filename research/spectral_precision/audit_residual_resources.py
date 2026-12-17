@@ -145,7 +145,13 @@ def audit_ledger(ledger: dict, *, check_sources: bool = True) -> dict:
                 phases = worker["phases_seconds"]
                 require(
                     set(phases)
-                    == {"instances", "construction", "independent_audit", "serialization_and_hash"},
+                    == {
+                        "instances",
+                        "native_setup",
+                        "construction",
+                        "independent_audit",
+                        "serialization_and_hash",
+                    },
                     "changed numerical timing phases",
                 )
                 require(

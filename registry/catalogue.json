@@ -4783,6 +4783,154 @@
       ]
     },
     {
+      "id": "ODR-050b931f2669591893eb4431135b415a",
+      "introduced": {
+        "commit": "8798990d7c45b661121cc1a9fc7d16d251d1ebca",
+        "date": "2026-12-17",
+        "path": "OptimizationDynamics/Complexity/Precision/ResidualRoot.lean",
+        "declaration_token": "residual_iff",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Precision.ResidualRoot.residual_iff",
+      "bindings": [
+        "OptimizationDynamics.Precision.ResidualRoot.residual_iff"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Integer-root certificates from recentered square remainders",
+          "statement": "For natural r,d,t,u, rt+u=floor(sqrt((r^2+d)t^2)) if and only if u(2rt+u)<=dt^2<(u+1)(2rt+u+1).",
+          "assumptions": [
+            "r, d, t and u are natural numbers; no positivity or seed-normalization assumptions are required."
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "Expanding the two endpoint squares and cancelling r^2 t^2 is a direct reformulation of Mathlib Nat.eq_sqrt. Recentered square remainders are classical; no mathematical originality is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Precision.ResidualRoot.residual_iff; source attribution and exact elaborated type",
+                "date": "2026-12-17",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/8798990d7c45b661121cc1a9fc7d16d251d1ebca/OptimizationDynamics/Complexity/Precision/ResidualRoot.lean#L30"
+              },
+              {
+                "source": "Pinned Mathlib formal source read",
+                "query": "Nat.eq_sqrt and le_sqrt at lines 37-58; Nat.size_le and lt_size in Data/Nat/Size.lean at lines 79-93. Compare residual algebra and explicit binary-size hypotheses.",
+                "date": "2026-12-17",
+                "url": "https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Nat/Sqrt.lean#L37-L58"
+              },
+              {
+                "source": "Pinned primary CPython implementation commentary read",
+                "query": "Lines 1487-1570: adaptive integer Newton method, final correction, equivalent Python implementation and initial invariant proof sketch. Its linked earlier Lean proof was not retrieved/replayed.",
+                "date": "2026-12-17",
+                "url": "https://github.com/python/cpython/blob/2abcf904b8dac8c999d2b3aac76681abb333798a/Modules/mathmodule.c#L1487-L1570"
+              },
+              {
+                "source": "Pinned primary GMP manual section read",
+                "query": "Lines 9133-9220: recursive high-part root/remainder, division estimate and one-step correction; compare with the restricted supplied-seed interface. Referenced Zimmermann and Bertot-Magaud-Zimmermann primary reports remain unread.",
+                "date": "2026-12-17",
+                "url": "https://github.com/gmp-mirror/gmp/blob/4b3b66d3328e390af894b97e0438aed90c3305be/doc/gmp.texi#L9133-L9220"
+              }
+            ],
+            "limitations": "The formal result concerns the displayed scalar certificate or binary-size profile. The complete Python controller, runtime, opaque native-kernel internals and polygon solver are outside its Lean proof. A supplied seed is side information, and recovering it is a separate cost. Literal-output bounds do not apply to offset or symbolic encodings. No human review or mathematical priority determination is implied.",
+            "confidence": "not_claimed",
+            "assessment_method": "Automated mathematical comparison with pinned formal and primary implementation/manual sources; no exhaustive priority search",
+            "potential_contribution": "An independently reusable exact residual certificate that avoids requiring a checker to form the square of a large literal endpoint."
+          },
+          "version": 1,
+          "formal_statement": "∀ (r d t u : Nat),\n  Iff\n    (@Eq.{1} Nat\n      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)\n        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) r t) u)\n      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)\n            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) r r) d)\n          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) t t)).sqrt)\n    (And\n      (@LE.le.{0} Nat instLENat\n        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) u\n          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)\n            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) r)\n              t)\n            u))\n        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) d\n          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) t t)))\n      (@LT.lt.{0} Nat instLTNat\n        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) d\n          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) t t))\n        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) u\n            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))\n          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)\n            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)\n              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) r)\n                t)\n              u)\n            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))))",
+          "statement_fingerprint": "ee63286952120a19785406428b08cc178ba49fff9ccda3d4deea98fb2da4ca91",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "8798990d7c45b661121cc1a9fc7d16d251d1ebca",
+            "path": "OptimizationDynamics/Complexity/Precision/ResidualRoot.lean",
+            "line": 30,
+            "end_line": 37,
+            "source_sha256": "33d3bdcd04e40b1c1b03a108fb79bff894b1b9f5e76e3dfff927187f7176aa19",
+            "declaration": "OptimizationDynamics.Precision.ResidualRoot.residual_iff",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "86e35ec438868a3da879ccf53cafe5c038feaa02f631a0b7db1468abe0e2e209",
+          "semantic_dependencies": [],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled formal type and mathematical docstring, with automated mathematical wording and explicit source comparisons",
+            "limitations": "Curated automated wording; the full elaborated type and pinned definition semantics are authoritative. No human interpretation review or authorship inference is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-05b9d7ba0f10547aab6f51214946af36",
       "introduced": {
         "commit": "3902b818570b8899dd2e2e665f78ba76912243aa",
@@ -66129,6 +66277,158 @@
       ]
     },
     {
+      "id": "ODR-609e7782483350e68974d2d6c9f33434",
+      "introduced": {
+        "commit": "8798990d7c45b661121cc1a9fc7d16d251d1ebca",
+        "date": "2026-12-17",
+        "path": "OptimizationDynamics/Complexity/Precision/ResidualRoot.lean",
+        "declaration_token": "near_square_bit_envelope",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Precision.ResidualRoot.near_square_bit_envelope",
+      "bindings": [
+        "OptimizationDynamics.Precision.ResidualRoot.near_square_bit_envelope"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Literal output and residual operand bounds in a near-square dyadic band",
+          "statement": "For H>=9, 2^H<=r<2^(H+1), d<=4 and t=512*2^H, write rt+u=floor(sqrt((r^2+d)t^2)). Then u<=1024; every j<=1025 has binary size of j(2rt+j) at most 2H+22; the literal floor numerator has size at least 2H+10; the expanded radicand has size at least 4H+19; and floor(dt/(2r))<=floor(dt/(2r+1))+1.",
+          "assumptions": [
+            "H, r, d and u are natural numbers.",
+            "H>=9 and r lies in the half-open band [2^H,2^(H+1)).",
+            "d<=4 and t denotes the fixed scale 512*2^H.",
+            "The correction u is exact: rt+u=floor(sqrt((r^2+d)t^2)).",
+            "Binary size is Nat.size; the output bound concerns the literal expanded integer numerator."
+          ],
+          "authors": [],
+          "classification": "unassessed",
+          "novelty": {
+            "assessment": "The envelope combines elementary square-root estimates and Mathlib binary-size inequalities with classical residual-root arithmetic. The specific joint resource profile has not undergone an exhaustive external priority search. Both expanded and residual heights remain linear in H; no substantial new general complexity order is asserted.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Precision.ResidualRoot.near_square_bit_envelope; source attribution and exact elaborated type",
+                "date": "2026-12-17",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/8798990d7c45b661121cc1a9fc7d16d251d1ebca/OptimizationDynamics/Complexity/Precision/ResidualRoot.lean#L99"
+              },
+              {
+                "source": "Pinned Mathlib formal source read",
+                "query": "Nat.eq_sqrt and le_sqrt at lines 37-58; Nat.size_le and lt_size in Data/Nat/Size.lean at lines 79-93. Compare residual algebra and explicit binary-size hypotheses.",
+                "date": "2026-12-17",
+                "url": "https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Nat/Sqrt.lean#L37-L58"
+              },
+              {
+                "source": "Pinned primary CPython implementation commentary read",
+                "query": "Lines 1487-1570: adaptive integer Newton method, final correction, equivalent Python implementation and initial invariant proof sketch. Its linked earlier Lean proof was not retrieved/replayed.",
+                "date": "2026-12-17",
+                "url": "https://github.com/python/cpython/blob/2abcf904b8dac8c999d2b3aac76681abb333798a/Modules/mathmodule.c#L1487-L1570"
+              },
+              {
+                "source": "Pinned primary GMP manual section read",
+                "query": "Lines 9133-9220: recursive high-part root/remainder, division estimate and one-step correction; compare with the restricted supplied-seed interface. Referenced Zimmermann and Bertot-Magaud-Zimmermann primary reports remain unread.",
+                "date": "2026-12-17",
+                "url": "https://github.com/gmp-mirror/gmp/blob/4b3b66d3328e390af894b97e0438aed90c3305be/doc/gmp.texi#L9133-L9220"
+              }
+            ],
+            "limitations": "The formal result concerns the displayed scalar certificate or binary-size profile. The complete Python controller, runtime, opaque native-kernel internals and polygon solver are outside its Lean proof. A supplied seed is side information, and recovering it is a separate cost. Literal-output bounds do not apply to offset or symbolic encodings. No human review or mathematical priority determination is implied.",
+            "confidence": "low",
+            "assessment_method": "Automated mathematical comparison with pinned formal and primary implementation/manual sources; no exhaustive priority search",
+            "potential_contribution": "An explicit representation-specific comparison between avoidable intermediates and required literal output, supporting reproducible numerical resource experiments."
+          },
+          "version": 1,
+          "formal_statement": "∀ (H r d u : Nat),\n  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))) H →\n    @LE.le.{0} Nat instLENat\n        (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))\n          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) H)\n        r →\n      @LT.lt.{0} Nat instLTNat r\n          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))\n            (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))\n              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) H)) →\n        @LE.le.{0} Nat instLENat d (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) →\n          @Eq.{1} Nat\n              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)\n                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) r\n                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                    (@OfNat.ofNat.{0} Nat (nat_lit 512) (instOfNatNat (nat_lit 512)))\n                    (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))\n                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) H)))\n                u)\n              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)\n                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) r r) d)\n                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                      (@OfNat.ofNat.{0} Nat (nat_lit 512) (instOfNatNat (nat_lit 512)))\n                      (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))\n                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) H))\n                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                      (@OfNat.ofNat.{0} Nat (nat_lit 512) (instOfNatNat (nat_lit 512)))\n                      (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))\n                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) H)))).sqrt →\n            And (@LE.le.{0} Nat instLENat u (@OfNat.ofNat.{0} Nat (nat_lit 1024) (instOfNatNat (nat_lit 1024))))\n              (And\n                (∀ (j : Nat),\n                  @LE.le.{0} Nat instLENat j (@OfNat.ofNat.{0} Nat (nat_lit 1025) (instOfNatNat (nat_lit 1025))) →\n                    @LE.le.{0} Nat instLENat\n                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) j\n                          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)\n                            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) r)\n                              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                                (@OfNat.ofNat.{0} Nat (nat_lit 512) (instOfNatNat (nat_lit 512)))\n                                (@HPow.hPow.{0, 0, 0} Nat Nat Nat\n                                  (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))\n                                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) H)))\n                            j)).size\n                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)\n                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) H)\n                        (@OfNat.ofNat.{0} Nat (nat_lit 22) (instOfNatNat (nat_lit 22)))))\n                (And\n                  (@LE.le.{0} Nat instLENat\n                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)\n                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) H)\n                      (@OfNat.ofNat.{0} Nat (nat_lit 10) (instOfNatNat (nat_lit 10))))\n                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)\n                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) r\n                          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                            (@OfNat.ofNat.{0} Nat (nat_lit 512) (instOfNatNat (nat_lit 512)))\n                            (@HPow.hPow.{0, 0, 0} Nat Nat Nat\n                              (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))\n                              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) H)))\n                        u).size)\n                  (And\n                    (@LE.le.{0} Nat instLENat\n                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)\n                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                          (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) H)\n                        (@OfNat.ofNat.{0} Nat (nat_lit 19) (instOfNatNat (nat_lit 19))))\n                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)\n                            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) r r) d)\n                          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                              (@OfNat.ofNat.{0} Nat (nat_lit 512) (instOfNatNat (nat_lit 512)))\n                              (@HPow.hPow.{0, 0, 0} Nat Nat Nat\n                                (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))\n                                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) H))\n                            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                              (@OfNat.ofNat.{0} Nat (nat_lit 512) (instOfNatNat (nat_lit 512)))\n                              (@HPow.hPow.{0, 0, 0} Nat Nat Nat\n                                (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))\n                                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) H)))).size)\n                    (@LE.le.{0} Nat instLENat\n                      (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv)\n                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) d\n                          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                            (@OfNat.ofNat.{0} Nat (nat_lit 512) (instOfNatNat (nat_lit 512)))\n                            (@HPow.hPow.{0, 0, 0} Nat Nat Nat\n                              (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))\n                              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) H)))\n                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) r))\n                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)\n                        (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv)\n                          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) d\n                            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                              (@OfNat.ofNat.{0} Nat (nat_lit 512) (instOfNatNat (nat_lit 512)))\n                              (@HPow.hPow.{0, 0, 0} Nat Nat Nat\n                                (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))\n                                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) H)))\n                          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)\n                            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) r)\n                            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))\n                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))))",
+          "statement_fingerprint": "33dd087bb3fe6be1e438d939c57a78d5f56b3a990d8b067810c3cb7e4a2f4510",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "8798990d7c45b661121cc1a9fc7d16d251d1ebca",
+            "path": "OptimizationDynamics/Complexity/Precision/ResidualRoot.lean",
+            "line": 99,
+            "end_line": 150,
+            "source_sha256": "33d3bdcd04e40b1c1b03a108fb79bff894b1b9f5e76e3dfff927187f7176aa19",
+            "declaration": "OptimizationDynamics.Precision.ResidualRoot.near_square_bit_envelope",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "b25079150eb0d210dfe188eaa87a0ffa89f3823d177e9ee5c0eb29af95ff99a6",
+          "semantic_dependencies": [],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled formal type and mathematical docstring, with automated mathematical wording and explicit source comparisons",
+            "limitations": "Curated automated wording; the full elaborated type and pinned definition semantics are authoritative. No human interpretation review or authorship inference is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-61dde9073d565501a8dd727207260ef2",
       "introduced": {
         "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
@@ -112607,6 +112907,161 @@
             "source": "automated",
             "method": "Compiled Lean binders/conclusion and existing mathematical docstrings",
             "limitations": "Automatically assembled wording; the complete formal type and definition semantics are authoritative. No human interpretation review is implied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ODR-a20c4d7328f053aebd7ddc9d3b5ecdd4",
+      "introduced": {
+        "commit": "8798990d7c45b661121cc1a9fc7d16d251d1ebca",
+        "date": "2026-12-17",
+        "path": "OptimizationDynamics/Complexity/Precision/ResidualRoot.lean",
+        "declaration_token": "single_correction",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Precision.ResidualRoot.single_correction",
+      "bindings": [
+        "OptimizationDynamics.Precision.ResidualRoot.single_correction"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Exact residual roots from a one-step rational correction bracket",
+          "statement": "For positive natural r,t and natural d<=2r, put L=floor(dt/(2r+1)) and A=floor(dt/(2r)). If A<=L+1, let u=A when A(2rt+A)<=dt^2 and u=A-1 otherwise. Then rt+u=floor(sqrt((r^2+d)t^2)).",
+          "assumptions": [
+            "r, d and t are natural numbers, with r>0 and t>0.",
+            "The supplied integer part is valid: d<=2r.",
+            "The rational correction bracket has width at most one: floor(dt/(2r))<=floor(dt/(2r+1))+1."
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "A quotient estimate followed by a checked downward correction is established in the CPython and GMP descriptions read. This theorem supplies a restricted near-square interface with an explicit rational-bracket hypothesis. It is not a new general integer-root algorithm.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Precision.ResidualRoot.single_correction; source attribution and exact elaborated type",
+                "date": "2026-12-17",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/8798990d7c45b661121cc1a9fc7d16d251d1ebca/OptimizationDynamics/Complexity/Precision/ResidualRoot.lean#L157"
+              },
+              {
+                "source": "Pinned Mathlib formal source read",
+                "query": "Nat.eq_sqrt and le_sqrt at lines 37-58; Nat.size_le and lt_size in Data/Nat/Size.lean at lines 79-93. Compare residual algebra and explicit binary-size hypotheses.",
+                "date": "2026-12-17",
+                "url": "https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Nat/Sqrt.lean#L37-L58"
+              },
+              {
+                "source": "Pinned primary CPython implementation commentary read",
+                "query": "Lines 1487-1570: adaptive integer Newton method, final correction, equivalent Python implementation and initial invariant proof sketch. Its linked earlier Lean proof was not retrieved/replayed.",
+                "date": "2026-12-17",
+                "url": "https://github.com/python/cpython/blob/2abcf904b8dac8c999d2b3aac76681abb333798a/Modules/mathmodule.c#L1487-L1570"
+              },
+              {
+                "source": "Pinned primary GMP manual section read",
+                "query": "Lines 9133-9220: recursive high-part root/remainder, division estimate and one-step correction; compare with the restricted supplied-seed interface. Referenced Zimmermann and Bertot-Magaud-Zimmermann primary reports remain unread.",
+                "date": "2026-12-17",
+                "url": "https://github.com/gmp-mirror/gmp/blob/4b3b66d3328e390af894b97e0438aed90c3305be/doc/gmp.texi#L9133-L9220"
+              }
+            ],
+            "limitations": "The formal result concerns the displayed scalar certificate or binary-size profile. The complete Python controller, runtime, opaque native-kernel internals and polygon solver are outside its Lean proof. A supplied seed is side information, and recovering it is a separate cost. Literal-output bounds do not apply to offset or symbolic encodings. No human review or mathematical priority determination is implied.",
+            "confidence": "not_claimed",
+            "assessment_method": "Automated mathematical comparison with pinned formal and primary implementation/manual sources; no exhaustive priority search",
+            "potential_contribution": "A checked stopping condition for a residual numerical primitive, with an exact counterexample when that condition is dropped."
+          },
+          "version": 1,
+          "formal_statement": "∀ (r d t : Nat),\n  @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r →\n    @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) t →\n      @LE.le.{0} Nat instLENat d\n          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) r) →\n        @LE.le.{0} Nat instLENat\n            (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv)\n              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) d t)\n              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) r))\n            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)\n              (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv)\n                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) d t)\n                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)\n                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) r)\n                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))\n              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →\n          @Eq.{1} Nat\n            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)\n              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) r t)\n              (OptimizationDynamics.Precision.ResidualRoot.correction r d t))\n            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)\n                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)\n                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) r r) d)\n                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) t t)).sqrt",
+          "statement_fingerprint": "1feb02cde1aa332a61ce56a71530622c998468bee13025bda32be45cdacc39c9",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "8798990d7c45b661121cc1a9fc7d16d251d1ebca",
+            "path": "OptimizationDynamics/Complexity/Precision/ResidualRoot.lean",
+            "line": 157,
+            "end_line": 188,
+            "source_sha256": "33d3bdcd04e40b1c1b03a108fb79bff894b1b9f5e76e3dfff927187f7176aa19",
+            "declaration": "OptimizationDynamics.Precision.ResidualRoot.single_correction",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "1d03e9bbb1799696454b02c4fb381387156385666b6abecbe5aaadd38bb7eaeb",
+          "semantic_dependencies": [
+            {
+              "decl": "OptimizationDynamics.Precision.ResidualRoot.correction",
+              "fingerprint": "1613ab8d8711d3822a50386359a9bd634c958ff82fe38254e7214b9663525e09"
+            }
+          ],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled formal type and mathematical docstring, with automated mathematical wording and explicit source comparisons",
+            "limitations": "Curated automated wording; the full elaborated type and pinned definition semantics are authoritative. No human interpretation review or authorship inference is implied."
           }
         }
       ]

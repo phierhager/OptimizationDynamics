@@ -65,8 +65,10 @@ bounds ensure both fall in the stated range. All other named nonnegative
 residual operands are bounded by those products or their factors. Thus
 this implementation has `2H+O(1)` explicit arithmetic operands, matching
 the `Omega(H)` size of its required literal output. The constant gap is
-not claimed optimal. This is a precision result for this representation
-and family, not an unrestricted computational or optimization lower bound.
+not claimed optimal. Both residual and expanded heights remain linear in
+`H`; their leading constants differ. This is a precision result for this
+representation and family, not an unrestricted computational or optimization
+lower bound.
 
 Ordinary shifted-root kernels can internally use adaptive precision and
 discard unnecessary remainder limbs. The explicit radicand comparison is
@@ -110,6 +112,26 @@ as complete optimization-solver improvements.
 
 The prospective benchmark is implemented; measured results must be admitted
 before any runtime or memory improvement is asserted.
+
+## Permanent results and independent replay
+
+| Declaration in `OptimizationDynamics.Precision.ResidualRoot` | Permanent ID | Assessment |
+| --- | --- | --- |
+| `residual_iff` | `ODR-050b931f2669591893eb4431135b415a` | Classical formal interface; originality not claimed |
+| `single_correction` | `ODR-a20c4d7328f053aebd7ddc9d3b5ecdd4` | Classical quotient/correction interface; originality not claimed |
+| `near_square_bit_envelope` | `ODR-609e7782483350e68974d2d6c9f33434` | Restricted resource profile; unassessed priority, low confidence |
+
+Proof source revision is
+`8798990d7c45b661121cc1a9fc7d16d251d1ebca`. Native `leanchecker` accepted
+the library and regression modules. A targeted export of all three interfaces
+was independently accepted by Nanoda: **4,250 logical dependency declarations**,
+no errors, and only `propext`, `Classical.choice` and `Quot.sound` permitted.
+This counts the dependency closure, not new mathematical results.
+Export SHA-256 is
+`81143e0ff0052caf84d401ffbadd45c722f7c0cc573ecb10282885c65baaf51c`.
+The exporter revision is `076e8e57707e813375e8f9da8bf989799ace9680`;
+Nanoda is `7aa17cf6d5aca6a298db935f5a317076db2d1e25`.
+The runtime and complete numerical program remain outside those kernel proofs.
 
 ## Literature and originality
 

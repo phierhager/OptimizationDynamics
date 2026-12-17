@@ -141153,6 +141153,143 @@
       ]
     },
     {
+      "id": "ODR-cb62abd1565a561f8e7695f23ab3ffb7",
+      "introduced": {
+        "commit": "0d3f09312c45b783e96ce435bbe3f68785593041",
+        "date": "2026-12-17",
+        "path": "OptimizationDynamics/Complexity/Precision/RationalRoot.lean",
+        "declaration_token": "near_square_enclosure",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "current_declaration": "OptimizationDynamics.Precision.RationalRoot.near_square_enclosure",
+      "bindings": [
+        "OptimizationDynamics.Precision.RationalRoot.near_square_enclosure"
+      ],
+      "lifecycle": "active",
+      "replacement_id": null,
+      "withdrawal_reason": "",
+      "revisions": [
+        {
+          "title": "Rational near-square enclosures and exact interval width",
+          "statement": "For real r>0 and 0<=d<=2r, r+d/(2r+1)<=sqrt(r^2+d)<=r+d/(2r), and the displayed interval has exact width d/((2r)(2r+1)).",
+          "assumptions": [
+            "r and d are real numbers.",
+            "r>0 and 0<=d<=2r; integrality is not required by this component theorem."
+          ],
+          "authors": [],
+          "classification": "literature_formalization",
+          "novelty": {
+            "assessment": "Classical square-root inequalities and difference-of-squares algebra. Bounding sqrt(r^2+d)+r between 2r and 2r+1 yields the enclosure; a rational identity gives its width. No mathematical originality is claimed.",
+            "literature": [],
+            "searches": [
+              {
+                "source": "Compiled provenance (automated; no external literature search)",
+                "query": "OptimizationDynamics.Precision.RationalRoot.near_square_enclosure; source attribution and exact elaborated type",
+                "date": "2026-12-17",
+                "url": "https://github.com/phierhager/OptimizationDynamics/blob/0d3f09312c45b783e96ce435bbe3f68785593041/OptimizationDynamics/Complexity/Precision/RationalRoot.lean#L25"
+              },
+              {
+                "source": "Pinned Mathlib formal source read",
+                "query": "Analysis/Real/Sqrt.lean lines 166-245: square-root squaring, nonnegativity and order equivalences, with proofs. Compare elementary rational bounds obtained from (sqrt(r^2+d)-r)(sqrt(r^2+d)+r)=d.",
+                "date": "2026-12-17",
+                "url": "https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/Real/Sqrt.lean#L166-L245"
+              }
+            ],
+            "limitations": "The theorem concerns the displayed enclosure, not the optimal rational approximation. Newton and continued-fraction intervals may improve other accuracy/representation regimes. Complete Python correctness, runtime, root-kernel internals, geometry and global resource optimality are outside this proof. No human review or authorship attribution is inferred.",
+            "confidence": "not_claimed",
+            "assessment_method": "Automated mathematical comparison with pinned Mathlib real-square-root statements and proofs; no exhaustive external priority search",
+            "potential_contribution": "An independently reusable formal numerical certificate allowing a checked near-square seed to produce rational output intervals without a fractionally scaled integer root."
+          },
+          "version": 1,
+          "formal_statement": "∀ (r d : Real),\n  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) r →\n    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) d →\n      @LE.le.{0} Real Real.instLE d\n          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n            (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯)) r) →\n        And\n          (@LE.le.{0} Real Real.instLE\n            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r\n              (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) d\n                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))\n                    r)\n                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))))\n            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) r r) d).sqrt)\n          (And\n            (@LE.le.{0} Real Real.instLE\n              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) r r) d).sqrt\n              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r\n                (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) d\n                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))\n                    r))))\n            (@Eq.{1} Real\n              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r\n                  (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) d\n                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))\n                      r)))\n                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) r\n                  (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) d\n                    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                        (@OfNat.ofNat.{0} Real (nat_lit 2)\n                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))\n                        r)\n                      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))))\n              (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) d\n                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                    (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))\n                    r)\n                  (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))\n                      r)\n                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))))))",
+          "statement_fingerprint": "582573c7e9c89ec72090d5e16120ecc0b73ecd3be60bd2909bfe774e0eaa52ff",
+          "fingerprint_algorithm": "lean-expr-v1",
+          "proof": {
+            "commit": "0d3f09312c45b783e96ce435bbe3f68785593041",
+            "path": "OptimizationDynamics/Complexity/Precision/RationalRoot.lean",
+            "line": 25,
+            "end_line": 55,
+            "source_sha256": "c7a652a98c137e58c11ce3b5ad502dd6c0293b9783884c102f58aacf18b32acf",
+            "declaration": "OptimizationDynamics.Precision.RationalRoot.near_square_enclosure",
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "status": "kernel-checked"
+          },
+          "provenance": {
+            "kind": "folklore",
+            "key": "",
+            "locator": "",
+            "relation": "",
+            "note": ""
+          },
+          "semantic_algorithm": "lean-semantic-v1",
+          "semantic_fingerprint": "ce01e08cc2063035964b612fc4363d4c51d22d9d81ef78af120ef1ee8cfcf912",
+          "semantic_dependencies": [],
+          "dependency_pins": [
+            {
+              "package": "Cli",
+              "url": "https://github.com/leanprover/lean4-cli",
+              "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+            },
+            {
+              "package": "LeanSearchClient",
+              "url": "https://github.com/leanprover-community/LeanSearchClient",
+              "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+            },
+            {
+              "package": "Qq",
+              "url": "https://github.com/leanprover-community/quote4",
+              "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+            },
+            {
+              "package": "aesop",
+              "url": "https://github.com/leanprover-community/aesop",
+              "commit": "355695d523e41d0554926416cba2a2b3544fbbc9"
+            },
+            {
+              "package": "batteries",
+              "url": "https://github.com/leanprover-community/batteries",
+              "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+            },
+            {
+              "package": "fixed-point-theorems",
+              "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+              "commit": "d9c3aba7340f21a13df59c61d92bfe9622e40da2"
+            },
+            {
+              "package": "importGraph",
+              "url": "https://github.com/leanprover-community/import-graph",
+              "commit": "e928b72544873815af278d38681b31c0293588e3"
+            },
+            {
+              "package": "mathlib",
+              "url": "https://github.com/leanprover-community/mathlib4.git",
+              "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+            },
+            {
+              "package": "plausible",
+              "url": "https://github.com/leanprover-community/plausible",
+              "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+            },
+            {
+              "package": "proofwidgets",
+              "url": "https://github.com/leanprover-community/ProofWidgets4",
+              "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+            }
+          ],
+          "readable_metadata": {
+            "source": "automated",
+            "method": "Compiled formal type and mathematical docstring, with automated exact wording and comparison to pinned Mathlib formal source",
+            "limitations": "Curated automated wording; the full quantified formal type and pinned semantics are authoritative. No human interpretation review or authorship inference is implied."
+          }
+        }
+      ]
+    },
+    {
       "id": "ODR-cb709c33285f5f968f6375a00f2c4c65",
       "introduced": {
         "commit": "e8e2223880455747cba07713c4c603088a464b0d",

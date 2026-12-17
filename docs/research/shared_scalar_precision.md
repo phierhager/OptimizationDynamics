@@ -119,3 +119,28 @@ factoring `(sqrt(c)-r)(sqrt(c)+r)=d` and bounding the second factor. The
 CPython and GMP sources already credited in the [bibliography](BIBLIOGRAPHY.md)
 remain the numerical-kernel comparisons. No exhaustive external priority
 search, human review or full Python formalization is implied.
+
+Newton and continued-fraction enclosures can offer different accuracy and
+representation tradeoffs. They remain relevant before any optimality claim
+for the displayed rational policy. The present experiment compares its
+declared policies, rather than exhausting rational representations.
+
+## Permanent theorem and independent replay
+
+`OptimizationDynamics.Precision.RationalRoot.near_square_enclosure` has
+permanent ID **`ODR-cb62abd1565a561f8e7695f23ab3ffb7`**. Its proof source
+is `0d3f09312c45b783e96ce435bbe3f68785593041`. The registry records a
+literature formalization with originality not claimed; unknown authorship
+remains empty. Mathematical verification does not approve publication.
+
+Native `leanchecker` accepted the theorem and regression modules. Nanoda
+independently accepted **11,302 logical declarations** in the targeted
+theorem's dependency closure with no errors, permitting only `propext`,
+`Classical.choice` and `Quot.sound`. There was no skip or compiler-trust
+option. This is a dependency count, not new mathematical results.
+
+Export SHA-256 is
+`5ad27caf8ce1f283232390d3b3e266495bd53938706e6856b5d1bfca4d53f305`.
+The exporter is pinned at `076e8e57707e813375e8f9da8bf989799ace9680` and
+Nanoda at `7aa17cf6d5aca6a298db935f5a317076db2d1e25`. The complete numerical
+program remains outside these kernel proofs.

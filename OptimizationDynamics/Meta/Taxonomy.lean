@@ -43,6 +43,7 @@ def problemClasses : List (String × String) := [
   ("discountedMDP", "finite discounted Markov decision problems in cost form"),
   ("discountedStochasticGame", "finite discounted zero-sum stochastic games"),
   ("finiteMarkovChain", "finite-state Markov transition kernels and invariant laws"),
+  ("markovChain", "Markov transition kernels and invariant laws on measurable state spaces"),
   ("monotone", "monotone operators / monotone games"),
   ("stronglyMonotone", "strongly monotone operators / games"),
   ("cocoercive", "cocoercive operators"),
@@ -61,6 +62,7 @@ def problemClasses : List (String × String) := [
   ("bayesian", "Bayesian games and auctions"),
   ("mobiusPricing", "Möbius Bayesian bidding and pricing games under symmetric self-play"),
   ("transportDamping", "first-order transport–damping equations"),
+  ("entropicTransport", "finite entropic optimal transport with positive marginals"),
   ("budgetedAuction",
     "repeated auctions with budget- or ROI-constrained bidders (pacing, autobidding)"),
   ("oligopoly", "oligopoly pricing and quantity games (Bertrand, Cournot)"),
@@ -91,6 +93,7 @@ def algorithmClasses : List (String × String) := [
   ("proximalAlternating", "successive proximal minimization of two objective slices"),
   ("blockCoordinate", "successive exact minimization of two coordinate slices"),
   ("frankWolfe", "conditional gradient / Frank–Wolfe methods"),
+  ("sinkhorn", "alternating finite Sinkhorn row and column scalings"),
   ("acceleratedProximalGradient",
     "Nesterov's estimate-sequence acceleration for composite minimization"),
   ("projectedGradient", "projected gradient / projection method"),
@@ -107,6 +110,8 @@ def algorithmClasses : List (String × String) := [
   ("douglasRachford", "Douglas–Rachford splitting"),
   ("davisYin", "Davis–Yin three-operator splitting"),
   ("chambollePock", "Chambolle–Pock primal–dual hybrid gradient (PDHG)"),
+  ("augmentedLagrangian", "augmented Lagrangian method / method of multipliers"),
+  ("admm", "alternating direction method of multipliers (ADMM)"),
   ("robbinsMonro", "Robbins–Monro stochastic approximation"),
   ("halpern", "Halpern iteration / anchoring"),
   ("fictitiousPlay", "fictitious play"),
@@ -126,12 +131,14 @@ def algorithmClasses : List (String × String) := [
   ("sufficientDecrease", "descent with sufficient decrease and a relative-error bound"),
   ("langevin", "the unadjusted Langevin algorithm"),
   ("newton", "Newton iteration for a differentiable equation"),
-  ("consensus", "linear consensus by a stochastic mixing matrix")
+  ("consensus", "linear consensus by a stochastic mixing matrix"),
+  ("eulerMaruyama", "Euler–Maruyama discretization of stochastic differential equations")
 ]
 
 /-- Modes of convergence, with descriptions. -/
 def modes : List (String × String) := [
   ("totalVariation", "convergence in total variation of probability laws"),
+  ("wassersteinOne", "convergence of probability laws in Wasserstein-1 transport cost"),
   ("ergodic", "convergence of averaged iterates"),
   ("lastIterate", "convergence of the last iterate"),
   ("flowTracking", "vanishing tracking error over bounded forward time windows"),
@@ -139,6 +146,7 @@ def modes : List (String × String) := [
   ("subsequential", "every cluster point of the iterates is a solution (no convergence claimed)"),
   ("almostSure", "almost-sure convergence of a stochastic method"),
   ("inExpectation", "convergence in expectation of a stochastic method"),
+  ("inDistribution", "convergence in distribution of actual normalized stochastic samples"),
   ("highProbability", "high-probability bounds for a stochastic method"),
   ("timeUniform", "time-uniform (anytime) high-probability bounds"),
   ("regret", "regret bounds"),

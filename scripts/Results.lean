@@ -28,24 +28,114 @@ private def levelKey (params : List Name) : Level → Json
   | .param n => array [toJson "param", toJson (params.idxOf n)]
   | .mvar n => array [toJson "mvar", toJson n.name.toString]
 
-/-- A versioned structural representation: ignore binder names and metadata, retain constants,
-implicitness, universe structure and de Bruijn indices. Not a semantic equivalence test. -/
-def expressionKey (params : List Name) : Expr → Json
+/-- Wrapper comparing `Expr` by strict equality (including binder names, binder info, and
+metadata) for memoization caches. -/
+private structure RawExpr where
+  val : Expr
+
+private instance : BEq RawExpr := ⟨fun a b => a.val.equal b.val⟩
+private instance : Hashable RawExpr := ⟨fun a => a.val.hash⟩
+
+/-- Unshared tree-node threshold above which `expressionKey` emits a canonical hash-consed DAG
+(`["dag-v2", root, nodes]`). Expressions at or below this threshold keep the exact `lean-expr-v1`
+JSON tree representation. -/
+def dagThreshold : Nat := 1000000
+
+private def cappedUnsharedSize (cap : Nat) (e : Expr) : Nat := Id.run do
+  let rec go (x : Expr) : StateM (Std.HashMap RawExpr Nat) Nat := do
+    let key : RawExpr := ⟨x⟩
+    if let some v := (← get).get? key then return v
+    let res ← match x with
+      | .app f a => pure (min cap (1 + (← go f) + (← go a)))
+      | .lam _ t b _ => pure (min cap (1 + (← go t) + (← go b)))
+      | .forallE _ t b _ => pure (min cap (1 + (← go t) + (← go b)))
+      | .letE _ t v b _ => pure (min cap (1 + (← go t) + (← go v) + (← go b)))
+      | .mdata _ inner => go inner
+      | .proj _ _ inner => pure (min cap (1 + (← go inner)))
+      | _ => pure 1
+    modify (·.insert key res)
+    return res
+  return (go e).run' {}
+
+private def expressionTreeKey (params : List Name) : Expr → Json
   | .bvar i => array [toJson "bvar", toJson i]
   | .fvar n => array [toJson "fvar", toJson n.name.toString]
   | .mvar n => array [toJson "mvar", toJson n.name.toString]
   | .sort u => array [toJson "sort", levelKey params u]
   | .const n us => array [toJson "const", toJson n.toString, array (us.map (levelKey params))]
-  | .app f a => array [toJson "app", expressionKey params f, expressionKey params a]
+  | .app f a => array [toJson "app", expressionTreeKey params f, expressionTreeKey params a]
   | .lam _ t b bi => array [toJson "lam", toJson (reprStr bi),
-      expressionKey params t, expressionKey params b]
+      expressionTreeKey params t, expressionTreeKey params b]
   | .forallE _ t b bi => array [toJson "forall", toJson (reprStr bi),
-      expressionKey params t, expressionKey params b]
-  | .letE _ t v b _ => array [toJson "let", expressionKey params t,
-      expressionKey params v, expressionKey params b]
+      expressionTreeKey params t, expressionTreeKey params b]
+  | .letE _ t v b _ => array [toJson "let", expressionTreeKey params t,
+      expressionTreeKey params v, expressionTreeKey params b]
   | .lit l => array [toJson "lit", toJson (reprStr l)]
-  | .mdata _ e => expressionKey params e
-  | .proj n i e => array [toJson "proj", toJson n.toString, toJson i, expressionKey params e]
+  | .mdata _ e => expressionTreeKey params e
+  | .proj n i e => array [toJson "proj", toJson n.toString, toJson i, expressionTreeKey params e]
+
+private structure DagState where
+  nodes : Array Json := #[]
+  nodeCache : Std.HashMap String Nat := {}
+  exprCache : Std.HashMap RawExpr Nat := {}
+
+/-- Canonical deterministic post-order hash-consed DAG representation (`O(shared_size)`).
+Invariant to binder names, metadata, universe parameter names, and pointer sharing vs unshared
+allocation while preserving constants, implicitness, universe structure, and de Bruijn indices. -/
+def expressionDagKey (params : List Name) (e : Expr) : Json :=
+  let intern (node : Json) : StateM DagState Nat := do
+    let key := node.compress
+    if let some id := (← get).nodeCache.get? key then return id
+    let st ← get
+    let id := st.nodes.size
+    set { st with nodes := st.nodes.push node, nodeCache := st.nodeCache.insert key id }
+    return id
+  let rec go (x : Expr) : StateM DagState Nat := do
+    let key : RawExpr := ⟨x⟩
+    if let some id := (← get).exprCache.get? key then return id
+    let id ← match x with
+      | .bvar i => intern (array [toJson "bvar", toJson i])
+      | .fvar n => intern (array [toJson "fvar", toJson n.name.toString])
+      | .mvar n => intern (array [toJson "mvar", toJson n.name.toString])
+      | .sort u => intern (array [toJson "sort", levelKey params u])
+      | .const n us =>
+        intern (array [toJson "const", toJson n.toString, array (us.map (levelKey params))])
+      | .app f a =>
+        let fi ← go f
+        let ai ← go a
+        intern (array [toJson "app", toJson fi, toJson ai])
+      | .lam _ t b bi =>
+        let ti ← go t
+        let bi' ← go b
+        intern (array [toJson "lam", toJson (reprStr bi), toJson ti, toJson bi'])
+      | .forallE _ t b bi =>
+        let ti ← go t
+        let bi' ← go b
+        intern (array [toJson "forall", toJson (reprStr bi), toJson ti, toJson bi'])
+      | .letE _ t v b _ =>
+        let ti ← go t
+        let vi ← go v
+        let bi' ← go b
+        intern (array [toJson "let", toJson ti, toJson vi, toJson bi'])
+      | .lit l => intern (array [toJson "lit", toJson (reprStr l)])
+      | .mdata _ inner => go inner
+      | .proj n i inner =>
+        let ii ← go inner
+        intern (array [toJson "proj", toJson n.toString, toJson i, toJson ii])
+    modify (fun st => { st with exprCache := st.exprCache.insert key id })
+    return id
+  let (root, st) := (go e).run {}
+  array [toJson "dag-v2", toJson root, Json.arr st.nodes]
+
+/-- A versioned structural representation: ignore binder names and metadata, retain constants,
+implicitness, universe structure and de Bruijn indices. Not a semantic equivalence test.
+Uses the exact `lean-expr-v1` tree representation up to `dagThreshold`, and switches to the
+canonical `O(shared_size)` hash-consed DAG (`["dag-v2", root, nodes]`) above it. -/
+def expressionKey (params : List Name) (e : Expr) : Json :=
+  if cappedUnsharedSize (dagThreshold + 1) e > dagThreshold then
+    expressionDagKey params e
+  else
+    expressionTreeKey params e
 
 private def projectModule? (env : Environment) (decl : Name) : Option Name := do
   let idx ← env.getModuleIdxFor? decl

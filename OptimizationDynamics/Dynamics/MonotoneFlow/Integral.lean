@@ -7,6 +7,7 @@ module
 
 public import OptimizationDynamics.Dynamics.MonotoneFlow.ImplicitEuler
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import OptimizationDynamics.ForMathlib.Analysis.Calculus.HilbertRademacher
 public import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import OptimizationDynamics.Meta.Provenance
@@ -400,6 +401,21 @@ theorem IsMonotoneIntegralSolution.neg_mem_of_hasDerivAt {u : ℝ → H}
   rw [inner_sub_left, inner_neg_left]
   dsimp only [g] at hnonpos
   linarith only [hnonpos]
+
+/-- **Strong maximal-monotone evolution on arbitrary real Hilbert spaces.** The actual
+implicit-Euler semigroup from a graph-domain point has a native derivative in the negative
+graph almost everywhere, as in [brezis1973]. Hilbert-valued differentiation is derived from
+constructed integral velocities and weak L² compactness, without finite dimension. -/
+@[main_result, cite brezis1973 "Strong solutions from the graph domain" (relation := exact)]
+theorem IsMaximallyMonotone.mildEvolution_hilbert_strong_equation
+    (hp : p ∈ A.domain) :
+    ∀ᵐ t : ℝ ∂volume.restrict (Ioi 0), ∃ d : H,
+      HasDerivAt (fun s ↦ hA.mildEvolution s p) d t ∧ -d ∈ A (hA.mildEvolution t p) := by
+  obtain ⟨w, hw⟩ := hp
+  have hu := hA.mildEvolution_isIntegralSolution (subset_closure ⟨w, hw⟩)
+  filter_upwards [(hA.lipschitzOnWith_mildEvolution hw).ae_hasDerivAt_hilbert_Ioi,
+    ae_restrict_mem (μ := volume) measurableSet_Ioi] with t hd ht
+  exact ⟨_, hd, hu.neg_mem_of_hasDerivAt hA ht hd⟩
 
 /-- In finite dimensions the maximal-monotone semigroup from a domain point
 solves `u' + A u ∋ 0` almost everywhere. Together with absolute continuity

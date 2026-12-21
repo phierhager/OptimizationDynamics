@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/phierhager/OptimizationDynamics/registry/schemas/source-evidence.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "enum": [
+        1
+      ]
+    },
+    "addenda": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "result_id": {
+            "type": "string",
+            "pattern": "^ODR-[0-9a-f]{32}$"
+          },
+          "proof_revision": {
+            "type": "integer",
+            "enum": [
+              1
+            ]
+          },
+          "original_introduction": {
+            "type": "object",
+            "properties": {
+              "commit": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "path": {
+                "type": "string",
+                "pattern": "^OptimizationDynamics/[A-Za-z0-9_/]+\\.lean$"
+              },
+              "declaration_token": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scope": {
+                "enum": [
+                  "first-matching-declaration-in-public-path-history"
+                ]
+              }
+            },
+            "required": [
+              "commit",
+              "date",
+              "path",
+              "declaration_token",
+              "scope"
+            ],
+            "additionalProperties": false
+          },
+          "proof": {
+            "type": "object",
+            "properties": {
+              "commit": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "path": {
+                "type": "string",
+                "pattern": "^OptimizationDynamics/[A-Za-z0-9_/]+\\.lean$"
+              },
+              "line": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "end_line": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "source_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "declaration": {
+                "type": "string",
+                "minLength": 1
+              },
+              "toolchain": {
+                "type": "string",
+                "minLength": 1
+              },
+              "axioms": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "status": {
+                "enum": [
+                  "kernel-checked"
+                ]
+              }
+            },
+            "required": [
+              "commit",
+              "path",
+              "line",
+              "end_line",
+              "source_sha256",
+              "declaration",
+              "toolchain",
+              "axioms",
+              "status"
+            ],
+            "additionalProperties": false
+          },
+          "history_commit": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "audited_introduction": {
+            "type": "object",
+            "properties": {
+              "commit": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "path": {
+                "type": "string",
+                "pattern": "^OptimizationDynamics/[A-Za-z0-9_/]+\\.lean$"
+              },
+              "declaration_token": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scope": {
+                "enum": [
+                  "first-matching-code-declaration-in-public-path-history"
+                ]
+              }
+            },
+            "required": [
+              "commit",
+              "date",
+              "path",
+              "declaration_token",
+              "scope"
+            ],
+            "additionalProperties": false
+          },
+          "audited_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "method": {
+            "enum": [
+              "lean-code-source-audit-v1"
+            ]
+          }
+        },
+        "required": [
+          "result_id",
+          "proof_revision",
+          "original_introduction",
+          "proof",
+          "history_commit",
+          "audited_introduction",
+          "audited_on",
+          "method"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "addenda"
+  ],
+  "additionalProperties": false
+}

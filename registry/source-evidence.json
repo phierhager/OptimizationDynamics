@@ -1,0 +1,1301 @@
+{
+  "schema_version": 1,
+  "addenda": [
+    {
+      "result_id": "ODR-03f7254e3f00594a9216e42a54612053",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "0e7e257a133c6763026c5469de811f375ab7f966",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Operator/BlockSmoothGradient.lean",
+        "declaration_token": "and",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "507fe2441133945ed1effb6a1507cc1d3973425f",
+        "path": "OptimizationDynamics/Operator/BlockSmoothGradient.lean",
+        "line": 124,
+        "end_line": 158,
+        "source_sha256": "5c6da8d246bb997d61229690bdadf8a532395b8f109932f6b495bc74b335c2d1",
+        "declaration": "OptimizationDynamics.lipschitzWith_gradient_of_convex_block_regular",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "0e7e257a133c6763026c5469de811f375ab7f966",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Operator/BlockSmoothGradient.lean",
+        "declaration_token": "lipschitzWith_gradient_of_convex_block_regular",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-1533e1601d5557c7b4eaa9763f6e7ca5",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
+        "date": "2026-12-14",
+        "path": "OptimizationDynamics/Operator/SmoothGradient.lean",
+        "declaration_token": "for",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "af0bc3856c05606cb076cdc7c18a76c3d499ef2d",
+        "path": "OptimizationDynamics/Operator/SmoothGradient.lean",
+        "line": 33,
+        "end_line": 79,
+        "source_sha256": "78dec5cdf8d1d28ed0a5c0e5bdb90de2a16ac6167c71e8d89f1507909f113439",
+        "declaration": "OptimizationDynamics.descentLemma_fderiv",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
+        "date": "2026-12-14",
+        "path": "OptimizationDynamics/Operator/SmoothGradient.lean",
+        "declaration_token": "descentLemma_fderiv",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-1a1cc69c6e055c79977596fdc31489df",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "6aacb2ac546a060b9dfa39ddde27441007051aef",
+        "date": "2026-12-15",
+        "path": "OptimizationDynamics/ForMathlib/MeasureTheory/Measure/LyapunovCompact.lean",
+        "declaration_token": "for",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "507fe2441133945ed1effb6a1507cc1d3973425f",
+        "path": "OptimizationDynamics/ForMathlib/MeasureTheory/Measure/LyapunovCompact.lean",
+        "line": 37,
+        "end_line": 68,
+        "source_sha256": "1df3b0f18a20833dd5e3a02d0a4cbf6cadd516fb27d944049abfc4d4d53a41fa",
+        "declaration": "MeasureTheory.isCompact_range_measureReal",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "6aacb2ac546a060b9dfa39ddde27441007051aef",
+        "date": "2026-12-15",
+        "path": "OptimizationDynamics/ForMathlib/MeasureTheory/Measure/LyapunovCompact.lean",
+        "declaration_token": "isCompact_range_measureReal",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-1b19378924fd575a821a15d5cc2bb09c",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "1a38dab14f3b247019fe26857ef30fd6053594a5",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Convergence/ProximalGradient/BacktrackingKL.lean",
+        "declaration_token": "is",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "507fe2441133945ed1effb6a1507cc1d3973425f",
+        "path": "OptimizationDynamics/Convergence/ProximalGradient/BacktrackingKL.lean",
+        "line": 37,
+        "end_line": 207,
+        "source_sha256": "0132f166ea7b1f481a666628db28e4ec27660c502ae98e6a362412f80f88b247",
+        "declaration": "OptimizationDynamics.proximalGradient_backtracking_trajectory_tendsto_of_compact_sublevel",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "1a38dab14f3b247019fe26857ef30fd6053594a5",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Convergence/ProximalGradient/BacktrackingKL.lean",
+        "declaration_token": "proximalGradient_backtracking_trajectory_tendsto_of_compact_sublevel",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-272b0ade78b95a89a9eb713ba6de57c9",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "88a5a5550aa1310eda859a344186c24a2ed364fd",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Convergence/FrankWolfe/Basic.lean",
+        "declaration_token": "rather",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "507fe2441133945ed1effb6a1507cc1d3973425f",
+        "path": "OptimizationDynamics/Convergence/FrankWolfe/Basic.lean",
+        "line": 44,
+        "end_line": 64,
+        "source_sha256": "e4d40bc5293df0b5abbbf2f5d2c3696992ec116df9c642e07e4fdc9e1e5ae0fb",
+        "declaration": "OptimizationDynamics.frankWolfe_objective_le",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "88a5a5550aa1310eda859a344186c24a2ed364fd",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Convergence/FrankWolfe/Basic.lean",
+        "declaration_token": "frankWolfe_objective_le",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-2b78bd57d7e75ce69c74d127a2c85155",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
+        "date": "2026-12-14",
+        "path": "OptimizationDynamics/Convergence/Splitting/DouglasRachford.lean",
+        "declaration_token": "in",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "af0bc3856c05606cb076cdc7c18a76c3d499ef2d",
+        "path": "OptimizationDynamics/Convergence/Splitting/DouglasRachford.lean",
+        "line": 34,
+        "end_line": 52,
+        "source_sha256": "e285ff797bf2a593bcc4cda66137d2b809b6600ee8c46fe904e560ed9a134806",
+        "declaration": "OptimizationDynamics.douglasRachford_weak_convergence",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
+        "date": "2026-12-14",
+        "path": "OptimizationDynamics/Convergence/Splitting/DouglasRachford.lean",
+        "declaration_token": "_root_.OptimizationDynamics.douglasRachford_weak_convergence",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-40b121ecc45550d59e60ca96bc509b98",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "3329490fd18d91af53eab3f81b8b4aa7191d4888",
+        "date": "2026-12-15",
+        "path": "OptimizationDynamics/ForMathlib/Analysis/Convex/KKM.lean",
+        "declaration_token": "extends",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "507fe2441133945ed1effb6a1507cc1d3973425f",
+        "path": "OptimizationDynamics/ForMathlib/Analysis/Convex/KKM.lean",
+        "line": 178,
+        "end_line": 196,
+        "source_sha256": "f8fe21ea5bfec327534a90fcf51498180bb42440a27f8ac062ba42bfe926448a",
+        "declaration": "OptimizationDynamics.KKM.IsKKMMap.convexHull_inter_iInter_nonempty",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "3329490fd18d91af53eab3f81b8b4aa7191d4888",
+        "date": "2026-12-15",
+        "path": "OptimizationDynamics/ForMathlib/Analysis/Convex/KKM.lean",
+        "declaration_token": "IsKKMMap.convexHull_inter_iInter_nonempty",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-4163c5d82f9052779afeafdd91f62740",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "91332abe7bb2efcb6c18d66f7de320d62372c079",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/ForMathlib/Analysis/ODE/Caratheodory/Invariance.lean",
+        "declaration_token": "and",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "5468451ded7c42bbe47be4d1e06bdd0abc93782c",
+        "path": "OptimizationDynamics/ForMathlib/Analysis/ODE/Caratheodory/Invariance.lean",
+        "line": 150,
+        "end_line": 172,
+        "source_sha256": "69135062906a8cc38d4c8454b5718ef47ceb57ee002b34f12605656516ff3e2b",
+        "declaration": "ODE.le_affine_exp_of_absolutelyContinuousOnInterval_ae_deriv_le",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "91332abe7bb2efcb6c18d66f7de320d62372c079",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/ForMathlib/Analysis/ODE/Caratheodory/Invariance.lean",
+        "declaration_token": "le_affine_exp_of_absolutelyContinuousOnInterval_ae_deriv_le",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-442aefd64ad05319987baf6bd57ce623",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "e9dd00f6d369de7dc37f8b66a00d6966481e45ca",
+        "date": "2026-12-15",
+        "path": "OptimizationDynamics/ForMathlib/Topology/Order/Berge.lean",
+        "declaration_token": "[berge1963].",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "507fe2441133945ed1effb6a1507cc1d3973425f",
+        "path": "OptimizationDynamics/ForMathlib/Topology/Order/Berge.lean",
+        "line": 161,
+        "end_line": 199,
+        "source_sha256": "73c38d762af0c7749bbf3de2365ca5efcad72608e1f202c7d8c1287d1e216f06",
+        "declaration": "OptimizationDynamics.ParametricOptimization.berge_upperHemicontinuous_minimizers",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "e9dd00f6d369de7dc37f8b66a00d6966481e45ca",
+        "date": "2026-12-15",
+        "path": "OptimizationDynamics/ForMathlib/Topology/Order/Berge.lean",
+        "declaration_token": "berge_upperHemicontinuous_minimizers",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-460d4b4569265366bf4fd42ca4f366ab",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "8abf1c6673f2b891fe23524e07f99954ad4307d5",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Convergence/BlockCoordinate/Gradient.lean",
+        "declaration_token": "on",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "507fe2441133945ed1effb6a1507cc1d3973425f",
+        "path": "OptimizationDynamics/Convergence/BlockCoordinate/Gradient.lean",
+        "line": 36,
+        "end_line": 57,
+        "source_sha256": "a4f07656d107644eaa6dff060c31072de8935a7a69917c6ff90a137bad1f73e9",
+        "declaration": "OptimizationDynamics.blockGradientStep_objective_le",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "8abf1c6673f2b891fe23524e07f99954ad4307d5",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Convergence/BlockCoordinate/Gradient.lean",
+        "declaration_token": "blockGradientStep_objective_le",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-4d590831557458dea80e0288b558bec1",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "82e9f8b1c96d9e5568cb1067a04666ef87cdf185",
+        "date": "2026-12-15",
+        "path": "OptimizationDynamics/ForMathlib/MeasureTheory/Integral/LyapunovPartition.lean",
+        "declaration_token": "holds",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "507fe2441133945ed1effb6a1507cc1d3973425f",
+        "path": "OptimizationDynamics/ForMathlib/MeasureTheory/Integral/LyapunovPartition.lean",
+        "line": 267,
+        "end_line": 301,
+        "source_sha256": "fbcd3ddee0f5402b11d2ef2d66b29ab6c21f6a20eb4bbd807f8ece67e767e27f",
+        "declaration": "MeasureTheory.exists_partition_setIntegral_eq_fintype",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "82e9f8b1c96d9e5568cb1067a04666ef87cdf185",
+        "date": "2026-12-15",
+        "path": "OptimizationDynamics/ForMathlib/MeasureTheory/Integral/LyapunovPartition.lean",
+        "declaration_token": "exists_partition_setIntegral_eq_fintype",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-531d72d439f35bdebc767df4c99212f8",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
+        "date": "2026-12-14",
+        "path": "OptimizationDynamics/Dynamics/StochasticApproximation/ChainTransitive.lean",
+        "declaration_token": "of",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "af0bc3856c05606cb076cdc7c18a76c3d499ef2d",
+        "path": "OptimizationDynamics/Dynamics/StochasticApproximation/ChainTransitive.lean",
+        "line": 79,
+        "end_line": 151,
+        "source_sha256": "75e63ab6ed63d1dad707a333d02465fdc3668a163f407632a2e12a0caf34c849",
+        "declaration": "OptimizationDynamics.IsDifferentialInclusionPerturbedSolution.limitSet_internallyChainTransitive",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
+        "date": "2026-12-14",
+        "path": "OptimizationDynamics/Dynamics/StochasticApproximation/ChainTransitive.lean",
+        "declaration_token": "IsDifferentialInclusionPerturbedSolution.limitSet_internallyChainTransitive",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-56f9e422a57551829939b2520c263641",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
+        "date": "2026-12-14",
+        "path": "OptimizationDynamics/Complexity/Interpolation/Smooth.lean",
+        "declaration_token": "of",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "af0bc3856c05606cb076cdc7c18a76c3d499ef2d",
+        "path": "OptimizationDynamics/Complexity/Interpolation/Smooth.lean",
+        "line": 34,
+        "end_line": 145,
+        "source_sha256": "67f4683ba2cbc17f0e08ea227d7b2a0afa6c44686d1b66f9d10be5fc8ee584d7",
+        "declaration": "OptimizationDynamics.smoothConvex_interpolation_iff",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
+        "date": "2026-12-14",
+        "path": "OptimizationDynamics/Complexity/Interpolation/Smooth.lean",
+        "declaration_token": "smoothConvex_interpolation_iff",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-67004f4f5b84531585352721ba87ff2a",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "e8e2223880455747cba07713c4c603088a464b0d",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Dynamics/FrankWolfe/Smooth.lean",
+        "declaration_token": "and",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "507fe2441133945ed1effb6a1507cc1d3973425f",
+        "path": "OptimizationDynamics/Dynamics/FrankWolfe/Smooth.lean",
+        "line": 97,
+        "end_line": 109,
+        "source_sha256": "d3278c7ff268b7e466d028df18132da21682a602bc1641d2dd848a734aef644c",
+        "declaration": "OptimizationDynamics.frankWolfeStep_objective_le_diam",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "e8e2223880455747cba07713c4c603088a464b0d",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Dynamics/FrankWolfe/Smooth.lean",
+        "declaration_token": "frankWolfeStep_objective_le_diam",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-6a4eec6c65d2509da71046f3d8d7be85",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "145d132b2d67a938b7859dc01fb850517093d361",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/ForMathlib/Analysis/ODE/Caratheodory/Peano.lean",
+        "declaration_token": "from",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "507fe2441133945ed1effb6a1507cc1d3973425f",
+        "path": "OptimizationDynamics/ForMathlib/Analysis/ODE/Caratheodory/Peano.lean",
+        "line": 472,
+        "end_line": 534,
+        "source_sha256": "7c8b3b9f4ac0a5b9b57a1a66ec829c092943ecdb594782e44c1bff24a6f6e13b",
+        "declaration": "ODE.IsCaratheodoryBoundedOn.exists_solution_of_mem_Icc",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "145d132b2d67a938b7859dc01fb850517093d361",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/ForMathlib/Analysis/ODE/Caratheodory/Peano.lean",
+        "declaration_token": "IsCaratheodoryBoundedOn.exists_solution_of_mem_Icc",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-7658b0a9a7505ad7b6ef302a88c5fbbf",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
+        "date": "2026-12-14",
+        "path": "OptimizationDynamics/Operator/SmoothGradient.lean",
+        "declaration_token": "of",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "af0bc3856c05606cb076cdc7c18a76c3d499ef2d",
+        "path": "OptimizationDynamics/Operator/SmoothGradient.lean",
+        "line": 81,
+        "end_line": 91,
+        "source_sha256": "78dec5cdf8d1d28ed0a5c0e5bdb90de2a16ac6167c71e8d89f1507909f113439",
+        "declaration": "OptimizationDynamics.descentLemma",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
+        "date": "2026-12-14",
+        "path": "OptimizationDynamics/Operator/SmoothGradient.lean",
+        "declaration_token": "descentLemma",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-778a4a9143dd5f1da8d0437a6a7b9423",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
+        "date": "2026-12-14",
+        "path": "OptimizationDynamics/Convergence/FixedPoint/Halpern.lean",
+        "declaration_token": "for",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "af0bc3856c05606cb076cdc7c18a76c3d499ef2d",
+        "path": "OptimizationDynamics/Convergence/FixedPoint/Halpern.lean",
+        "line": 46,
+        "end_line": 194,
+        "source_sha256": "44150ad83251f446193a0ef913da5c7dc19e5d718d6ce742781064efae360b58",
+        "declaration": "OptimizationDynamics.halpern_strong_convergence",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
+        "date": "2026-12-14",
+        "path": "OptimizationDynamics/Convergence/FixedPoint/Halpern.lean",
+        "declaration_token": "halpern_strong_convergence",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-78c4707cdf0658c1a71f5ec9e7116924",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "e9dd00f6d369de7dc37f8b66a00d6966481e45ca",
+        "date": "2026-12-15",
+        "path": "OptimizationDynamics/ForMathlib/Topology/Order/Berge.lean",
+        "declaration_token": "[berge1963].",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "507fe2441133945ed1effb6a1507cc1d3973425f",
+        "path": "OptimizationDynamics/ForMathlib/Topology/Order/Berge.lean",
+        "line": 254,
+        "end_line": 260,
+        "source_sha256": "73c38d762af0c7749bbf3de2365ca5efcad72608e1f202c7d8c1287d1e216f06",
+        "declaration": "OptimizationDynamics.ParametricOptimization.berge_continuous_maximumValue",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "e9dd00f6d369de7dc37f8b66a00d6966481e45ca",
+        "date": "2026-12-15",
+        "path": "OptimizationDynamics/ForMathlib/Topology/Order/Berge.lean",
+        "declaration_token": "berge_continuous_maximumValue",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-794d7ec32fce5361b8cf6cc086a1661e",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "e8e2223880455747cba07713c4c603088a464b0d",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Dynamics/FrankWolfe/Smooth.lean",
+        "declaration_token": "gives",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "507fe2441133945ed1effb6a1507cc1d3973425f",
+        "path": "OptimizationDynamics/Dynamics/FrankWolfe/Smooth.lean",
+        "line": 65,
+        "end_line": 77,
+        "source_sha256": "d3278c7ff268b7e466d028df18132da21682a602bc1641d2dd848a734aef644c",
+        "declaration": "OptimizationDynamics.frankWolfeStep_objective_le",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "e8e2223880455747cba07713c4c603088a464b0d",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Dynamics/FrankWolfe/Smooth.lean",
+        "declaration_token": "frankWolfeStep_objective_le",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-7ff3673d1b655baf847ba5d019054859",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
+        "date": "2026-12-14",
+        "path": "OptimizationDynamics/ForMathlib/Probability/Martingale/MartingaleType.lean",
+        "declaration_token": "of",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "af0bc3856c05606cb076cdc7c18a76c3d499ef2d",
+        "path": "OptimizationDynamics/ForMathlib/Probability/Martingale/MartingaleType.lean",
+        "line": 275,
+        "end_line": 294,
+        "source_sha256": "17cb5cbc96974f0f6135353e602e3f6facd1ce2cc01bb1a62f91ca1edd1774c7",
+        "declaration": "ProbabilityTheory.HasSmoothnessData.hasMartingaleType",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
+        "date": "2026-12-14",
+        "path": "OptimizationDynamics/ForMathlib/Probability/Martingale/MartingaleType.lean",
+        "declaration_token": "HasSmoothnessData.hasMartingaleType",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-84df0df9fbcf5525988cbf175a7b2d1e",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
+        "date": "2026-12-14",
+        "path": "OptimizationDynamics/ForMathlib/Analysis/BoundedVariation/Helly.lean",
+        "declaration_token": "for",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "af0bc3856c05606cb076cdc7c18a76c3d499ef2d",
+        "path": "OptimizationDynamics/ForMathlib/Analysis/BoundedVariation/Helly.lean",
+        "line": 166,
+        "end_line": 209,
+        "source_sha256": "3136f173db1df8d55b6760285433ab107466d985f16fbec5c53642f32dd34534",
+        "declaration": "hellySelection_boundedVariation",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
+        "date": "2026-12-14",
+        "path": "OptimizationDynamics/ForMathlib/Analysis/BoundedVariation/Helly.lean",
+        "declaration_token": "hellySelection_boundedVariation",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-86f4411c798f5851a1f4a5c098299b47",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "8ea5f824ec559e76d868f161d26fde3a3daeb712",
+        "date": "2026-12-15",
+        "path": "OptimizationDynamics/Operator/Perturbation.lean",
+        "declaration_token": "constructs",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "507fe2441133945ed1effb6a1507cc1d3973425f",
+        "path": "OptimizationDynamics/Operator/Perturbation.lean",
+        "line": 69,
+        "end_line": 85,
+        "source_sha256": "9166a4ff5fcedd86a14b8c8b05a5565e4ad01fca9f20825b889a271d924dc24a",
+        "declaration": "OptimizationDynamics.SetValuedOperator.IsMaximallyMonotone.add_of_lipschitz",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "8ea5f824ec559e76d868f161d26fde3a3daeb712",
+        "date": "2026-12-15",
+        "path": "OptimizationDynamics/Operator/Perturbation.lean",
+        "declaration_token": "IsMaximallyMonotone.add_of_lipschitz",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-8c23816e6a2955cda046996f3e07196f",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
+        "date": "2026-12-14",
+        "path": "OptimizationDynamics/Convergence/Game/MatrixFictitiousPlay.lean",
+        "declaration_token": "for",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "af0bc3856c05606cb076cdc7c18a76c3d499ef2d",
+        "path": "OptimizationDynamics/Convergence/Game/MatrixFictitiousPlay.lean",
+        "line": 96,
+        "end_line": 112,
+        "source_sha256": "c6608b5a9ef98287bcb84494ac2892b6a5b691cd071db4790bdfab79a128b7a1",
+        "declaration": "OptimizationDynamics.Game.IsMatrixFictitiousPlay.robinson_duality_gap_tendsto_zero",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
+        "date": "2026-12-14",
+        "path": "OptimizationDynamics/Convergence/Game/MatrixFictitiousPlay.lean",
+        "declaration_token": "IsMatrixFictitiousPlay.robinson_duality_gap_tendsto_zero",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-9559a9480ab75efcaf5553ddcda01164",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
+        "date": "2026-12-14",
+        "path": "OptimizationDynamics/Convergence/FixedPoint/KrasnoselskiiMann.lean",
+        "declaration_token": "in",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "af0bc3856c05606cb076cdc7c18a76c3d499ef2d",
+        "path": "OptimizationDynamics/Convergence/FixedPoint/KrasnoselskiiMann.lean",
+        "line": 44,
+        "end_line": 84,
+        "source_sha256": "dc6e6cbad897b28785e4653b5e9dfb4450d1093cb62004114900fbba402e18e9",
+        "declaration": "OptimizationDynamics.krasnoselskiiMann_weak_convergence",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
+        "date": "2026-12-14",
+        "path": "OptimizationDynamics/Convergence/FixedPoint/KrasnoselskiiMann.lean",
+        "declaration_token": "krasnoselskiiMann_weak_convergence",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-a889284beabb5cb6acb25f5a1f8ac134",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "6439171a1fd3310b3ce8a80992b71f844e6591d0",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Dynamics/Recurrence.lean",
+        "declaration_token": "for",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "507fe2441133945ed1effb6a1507cc1d3973425f",
+        "path": "OptimizationDynamics/Dynamics/Recurrence.lean",
+        "line": 111,
+        "end_line": 121,
+        "source_sha256": "986426cf220948d2444bcd4d43f4fb9d6c69943f9b3d2ef456913c0232e1ac33",
+        "declaration": "Flow.exists_poincare_recurrent_point",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "6439171a1fd3310b3ce8a80992b71f844e6591d0",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Dynamics/Recurrence.lean",
+        "declaration_token": "Flow.exists_poincare_recurrent_point",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-b5abef24b28e5558a0fa79e7ac8fc435",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "e9dd00f6d369de7dc37f8b66a00d6966481e45ca",
+        "date": "2026-12-15",
+        "path": "OptimizationDynamics/ForMathlib/Topology/Order/Berge.lean",
+        "declaration_token": "[berge1963].",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "507fe2441133945ed1effb6a1507cc1d3973425f",
+        "path": "OptimizationDynamics/ForMathlib/Topology/Order/Berge.lean",
+        "line": 135,
+        "end_line": 144,
+        "source_sha256": "73c38d762af0c7749bbf3de2365ca5efcad72608e1f202c7d8c1287d1e216f06",
+        "declaration": "OptimizationDynamics.ParametricOptimization.berge_continuous_minimumValue",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "e9dd00f6d369de7dc37f8b66a00d6966481e45ca",
+        "date": "2026-12-15",
+        "path": "OptimizationDynamics/ForMathlib/Topology/Order/Berge.lean",
+        "declaration_token": "berge_continuous_minimumValue",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-b87588661ea558f296e2d4351b34facd",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
+        "date": "2026-12-14",
+        "path": "OptimizationDynamics/Convergence/FixedPoint/KrasnoselskiiMann.lean",
+        "declaration_token": "of",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "af0bc3856c05606cb076cdc7c18a76c3d499ef2d",
+        "path": "OptimizationDynamics/Convergence/FixedPoint/KrasnoselskiiMann.lean",
+        "line": 86,
+        "end_line": 114,
+        "source_sha256": "dc6e6cbad897b28785e4653b5e9dfb4450d1093cb62004114900fbba402e18e9",
+        "declaration": "OptimizationDynamics.IsAveraged.iterate_weak_convergence",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
+        "date": "2026-12-14",
+        "path": "OptimizationDynamics/Convergence/FixedPoint/KrasnoselskiiMann.lean",
+        "declaration_token": "IsAveraged.iterate_weak_convergence",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-baa049afe4f350fea4a920c692f14fb6",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "0e7e257a133c6763026c5469de811f375ab7f966",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Operator/BlockSmoothGradient.lean",
+        "declaration_token": "to",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "507fe2441133945ed1effb6a1507cc1d3973425f",
+        "path": "OptimizationDynamics/Operator/BlockSmoothGradient.lean",
+        "line": 36,
+        "end_line": 70,
+        "source_sha256": "5c6da8d246bb997d61229690bdadf8a532395b8f109932f6b495bc74b335c2d1",
+        "declaration": "OptimizationDynamics.blockGradient_slice_objective_le",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "0e7e257a133c6763026c5469de811f375ab7f966",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Operator/BlockSmoothGradient.lean",
+        "declaration_token": "blockGradient_slice_objective_le",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-c50a2e45ec7958a5816df025cbe45631",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
+        "date": "2026-12-14",
+        "path": "OptimizationDynamics/Dynamics/GradientDescent.lean",
+        "declaration_token": "gives",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "af0bc3856c05606cb076cdc7c18a76c3d499ef2d",
+        "path": "OptimizationDynamics/Dynamics/GradientDescent.lean",
+        "line": 68,
+        "end_line": 80,
+        "source_sha256": "f66bcf4cf896ac00adb732d42db2ddee161764eee7ec84b1c6bfb939c91b56fb",
+        "declaration": "OptimizationDynamics.gradientStep_objective_le",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
+        "date": "2026-12-14",
+        "path": "OptimizationDynamics/Dynamics/GradientDescent.lean",
+        "declaration_token": "gradientStep_objective_le",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-d136db3dedfc574b8d94e21f44f414cc",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
+        "date": "2026-12-14",
+        "path": "OptimizationDynamics/ForMathlib/Probability/Martingale/RobbinsSiegmund.lean",
+        "declaration_token": "of",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "af0bc3856c05606cb076cdc7c18a76c3d499ef2d",
+        "path": "OptimizationDynamics/ForMathlib/Probability/Martingale/RobbinsSiegmund.lean",
+        "line": 360,
+        "end_line": 417,
+        "source_sha256": "e1dbfe8f62f2188308078d0f8d8c6f9c50c59e30e7cc2d0e8ece091b119bab64",
+        "declaration": "MeasureTheory.robbinsSiegmund",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
+        "date": "2026-12-14",
+        "path": "OptimizationDynamics/ForMathlib/Probability/Martingale/RobbinsSiegmund.lean",
+        "declaration_token": "robbinsSiegmund",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-d30d81b51d3150bf80a61e3132b6f850",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
+        "date": "2026-12-14",
+        "path": "OptimizationDynamics/Convergence/Splitting/DavisYin.lean",
+        "declaration_token": "of",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "af0bc3856c05606cb076cdc7c18a76c3d499ef2d",
+        "path": "OptimizationDynamics/Convergence/Splitting/DavisYin.lean",
+        "line": 34,
+        "end_line": 54,
+        "source_sha256": "602fdd46c187a7772518bbe111728c4efda3b90f39bd84dfe1684744c2fddb22",
+        "declaration": "OptimizationDynamics.davisYin_weak_convergence",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
+        "date": "2026-12-14",
+        "path": "OptimizationDynamics/Convergence/Splitting/DavisYin.lean",
+        "declaration_token": "_root_.OptimizationDynamics.davisYin_weak_convergence",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-d952cc9a5aab59d3a25daef83d4471e7",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "084d708464c485b2398e32352e1a30b05ac4474a",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/ForMathlib/Analysis/Convex/FlatDerivative.lean",
+        "declaration_token": "and",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "507fe2441133945ed1effb6a1507cc1d3973425f",
+        "path": "OptimizationDynamics/ForMathlib/Analysis/Convex/FlatDerivative.lean",
+        "line": 30,
+        "end_line": 70,
+        "source_sha256": "836094005b6e51136486f88708ba5a335017fa74c2e31cc31056190e64399bfe",
+        "declaration": "ConvexOn.fderiv_eq_of_eq_midpoint",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "084d708464c485b2398e32352e1a30b05ac4474a",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/ForMathlib/Analysis/Convex/FlatDerivative.lean",
+        "declaration_token": "ConvexOn.fderiv_eq_of_eq_midpoint",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-dabfb53a8d2e5aaf8b281e0b24fe5e08",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "abd2dc11636559488ecc781fd1d6e530a89cb8e9",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Dynamics/FrankWolfe/Smooth.lean",
+        "declaration_token": "for",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "507fe2441133945ed1effb6a1507cc1d3973425f",
+        "path": "OptimizationDynamics/Dynamics/FrankWolfe/Smooth.lean",
+        "line": 79,
+        "end_line": 95,
+        "source_sha256": "d3278c7ff268b7e466d028df18132da21682a602bc1641d2dd848a734aef644c",
+        "declaration": "OptimizationDynamics.frankWolfeSegment_objective_le_diam",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "abd2dc11636559488ecc781fd1d6e530a89cb8e9",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/Dynamics/FrankWolfe/Smooth.lean",
+        "declaration_token": "frankWolfeSegment_objective_le_diam",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-e83d5fb7c0a950e6a2048ce1d0643cb9",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "e9dd00f6d369de7dc37f8b66a00d6966481e45ca",
+        "date": "2026-12-15",
+        "path": "OptimizationDynamics/ForMathlib/Topology/Order/Berge.lean",
+        "declaration_token": "constructs",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "507fe2441133945ed1effb6a1507cc1d3973425f",
+        "path": "OptimizationDynamics/ForMathlib/Topology/Order/Berge.lean",
+        "line": 201,
+        "end_line": 216,
+        "source_sha256": "73c38d762af0c7749bbf3de2365ca5efcad72608e1f202c7d8c1287d1e216f06",
+        "declaration": "OptimizationDynamics.ParametricOptimization.exists_continuous_minimizer",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "e9dd00f6d369de7dc37f8b66a00d6966481e45ca",
+        "date": "2026-12-15",
+        "path": "OptimizationDynamics/ForMathlib/Topology/Order/Berge.lean",
+        "declaration_token": "exists_continuous_minimizer",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-f4a00f08a51e5215b83a837f1eadef01",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
+        "date": "2026-12-14",
+        "path": "OptimizationDynamics/Dynamics/FixedPoint/Fejer.lean",
+        "declaration_token": "in",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "af0bc3856c05606cb076cdc7c18a76c3d499ef2d",
+        "path": "OptimizationDynamics/Dynamics/FixedPoint/Fejer.lean",
+        "line": 88,
+        "end_line": 101,
+        "source_sha256": "a134fedbf2b41b601973d9c4d47a3f26463b30dc1b0f220dd12455a2258f92e0",
+        "declaration": "OptimizationDynamics.FejerMonotone.weak_convergence",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "dd6edd4bc2b4d4ba7ee11390e2fb6d1ddc97f78b",
+        "date": "2026-12-14",
+        "path": "OptimizationDynamics/Dynamics/FixedPoint/Fejer.lean",
+        "declaration_token": "FejerMonotone.weak_convergence",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    },
+    {
+      "result_id": "ODR-f62797253c815b059dc952397ca7a712",
+      "proof_revision": 1,
+      "original_introduction": {
+        "commit": "6bf23f2eec93709c2a2819d1e09fcb9e0f842933",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/VI/StrongMonotone/Hilbert.lean",
+        "declaration_token": "construct",
+        "scope": "first-matching-declaration-in-public-path-history"
+      },
+      "proof": {
+        "commit": "507fe2441133945ed1effb6a1507cc1d3973425f",
+        "path": "OptimizationDynamics/VI/StrongMonotone/Hilbert.lean",
+        "line": 23,
+        "end_line": 44,
+        "source_sha256": "c8cbfba5053e957cb9811833614b601a846e7f61f01ca25ff020f3aef93505c1",
+        "declaration": "OptimizationDynamics.VI.exists_unique_zero_of_continuous_of_isStronglyMonotoneOn",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel-checked"
+      },
+      "history_commit": "a185c82f09fe8c7113767a353198dcb6e82d9b33",
+      "audited_introduction": {
+        "commit": "6bf23f2eec93709c2a2819d1e09fcb9e0f842933",
+        "date": "2026-12-16",
+        "path": "OptimizationDynamics/VI/StrongMonotone/Hilbert.lean",
+        "declaration_token": "exists_unique_zero_of_continuous_of_isStronglyMonotoneOn",
+        "scope": "first-matching-code-declaration-in-public-path-history"
+      },
+      "audited_on": "2026-12-16",
+      "method": "lean-code-source-audit-v1"
+    }
+  ]
+}

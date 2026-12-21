@@ -8,8 +8,8 @@ module
 public import OptimizationDynamics.DecisionProcess.Finite.HistoryOptimality
 import OptimizationDynamics.DecisionProcess.Finite.Optimality
 import OptimizationDynamics.Meta.Provenance
-public import OptimizationDynamics.Game.MeanField.FiniteOccupancy
-import OptimizationDynamics.Game.MeanField.FiniteExistence
+public import OptimizationDynamics.Game.MeanField.FiniteExistence
+public import OptimizationDynamics.VI.Gap
 
 /-!
 # Full-history representative-agent guarantees
@@ -37,6 +37,42 @@ theorem objective_occupancy_eq_policyValue (m : S → ℝ) (π : StationaryPolic
   exact (G.frozenMDP m).occupancyCost_eq_policyValue π hμ
 
 
+/-- A frozen occupancy-objective gap bounds actual discounted return against every
+full-history representative-agent deviation. The frozen Bellman optimum supplies
+the comparator; a full-history bound is not an input. -/
+theorem historyReturn_le_add_of_frozen_objective_gap (m : S → ℝ)
+    {μ : S → ℝ} (hμ : μ ∈ simplex S) {π : StationaryPolicy S A} {ε : ℝ}
+    (hgap : ∀ y, G.base.IsOccupancy μ y →
+      G.objective m (G.base.occupancy π μ) - G.objective m y ≤ ε)
+    (σ : FullHistoryPolicy A) :
+    (G.frozenMDP m).historyReturn (fun _ _ ↦ π) μ ≤
+      (G.frozenMDP m).historyReturn σ μ + ε := by
+  let : ∀ s, Nonempty (A s) := fun s ↦ nonempty_of_mem_simplex (π s).property
+  let M := G.frozenMDP m
+  have hopt := hgap (G.base.occupancy M.optimalPolicy μ)
+    (G.base.occupancy_feasible M.optimalPolicy hμ)
+  rw [G.objective_occupancy_eq_policyValue _ _ hμ,
+    G.objective_occupancy_eq_policyValue _ _ hμ, M.policyValue_optimalPolicy] at hopt
+  rw [M.historyReturn_stationary π hμ]
+  have hb := M.optimalValue_le_historyReturn σ hμ
+  linarith
+
+/-- The actual occupancy VI gap gives the same full-history deviation bound when
+the population is the realized policy's own discounted population. -/
+theorem historyReturn_le_add_of_gapLE {μ : S → ℝ} (hμ : μ ∈ simplex S)
+    {π : StationaryPolicy S A} {ε : ℝ}
+    (hgap : VI.GapLE (fun x ↦ G.objectiveFunctional (population x))
+      {x | G.base.IsOccupancy μ x} (G.base.occupancy π μ) ε) (σ : FullHistoryPolicy A) :
+    (G.frozenMDP (population (G.base.occupancy π μ))).historyReturn (fun _ _ ↦ π) μ ≤
+      (G.frozenMDP (population (G.base.occupancy π μ))).historyReturn σ μ + ε := by
+  apply G.historyReturn_le_add_of_frozen_objective_gap _ hμ (σ := σ)
+  intro y hy
+  have h := hgap hy
+  change G.objectiveFunctional (population (G.base.occupancy π μ))
+    (G.base.occupancy π μ - y) ≤ ε at h
+  rw [map_sub, G.objectiveFunctional_apply, G.objectiveFunctional_apply] at h
+  exact h
+
 /-- At a consistent equilibrium, no full-history randomized deviation improves the
 representative agent's expected discounted return while the population is held fixed. -/
 @[main_result, folklore]
@@ -45,15 +81,10 @@ theorem IsEquilibrium.historyReturn_le {μ : S → ℝ} {π : StationaryPolicy S
     (σ : FullHistoryPolicy A) :
     (G.frozenMDP (population (G.base.occupancy π μ))).historyReturn (fun _ _ ↦ π) μ ≤
       (G.frozenMDP (population (G.base.occupancy π μ))).historyReturn σ μ := by
-  let : ∀ s, Nonempty (A s) := fun s ↦ nonempty_of_mem_simplex (π s).property
-  let m := population (G.base.occupancy π μ)
-  let M := G.frozenMDP m
-  have hopt := hπ.2 (G.base.occupancy M.optimalPolicy μ)
-    (G.base.occupancy_feasible M.optimalPolicy hμ)
-  rw [G.objective_occupancy_eq_policyValue _ _ hμ,
-    G.objective_occupancy_eq_policyValue _ _ hμ, M.policyValue_optimalPolicy] at hopt
-  rw [M.historyReturn_stationary π hμ]
-  exact hopt.trans (M.optimalValue_le_historyReturn σ hμ)
+  apply (G.historyReturn_le_add_of_frozen_objective_gap _ hμ (ε := 0) ?_ σ).trans
+    (by rw [add_zero])
+  intro y hy
+  exact sub_nonpos.mpr (hπ.2 y hy)
 
 variable [∀ s, Nonempty (A s)]
 

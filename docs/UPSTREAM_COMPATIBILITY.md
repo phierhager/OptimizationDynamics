@@ -1,5 +1,83 @@
 # Upstream compatibility audit
 
+## Integrated continuous Wiener calculus and scalar SDEs
+
+The [calculus guide](WIENER_CALCULUS.md) and [SDE guide](LIPSCHITZ_SDE.md) state
+the exact real, finite-horizon interfaces. An additional 71 mathematical modules
+from formal-mathfin revision `61178a4b01dcf27f4da05705c876d2dd6f6ae6c5`, 16 selected
+BrownianMotion support modules from fork revision
+`5c2a915460b5616089741b52c1d7fe9ed1b37b23`, and two selected native preservation
+ports from mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` extend the
+earlier terminal-integral construction. The exact pinned mathlib remains
+`d13f23b723b8a846827a245b89c10fc7d3f11612` under Lean v4.34.1.
+
+The complete selected mathematical closure compiled separately with warnings
+treated as errors. Its semantic audit covered 3130 declarations in 130 modules
+and found only the standard axioms. The constructed-Wiener interfaces also
+passed a semantic audit, covering 3333 declarations in 136 modules. Native
+predictable `Lp`, conditional expectation, original filtrations, Gaussian laws,
+the Wiener probability and the existing terminal integral are reused.
+
+The selected fork files omit eight unfinished bounds, submartingale and limit
+statements and the results depending on them. The proved weak maximal inequality
+suffices for continuous modification; unfinished stronger inequalities and
+uniformly integrable martingale limit assertions are not imported as facts.
+Each module retains the actual source path, full revision, original available
+author notices and license, and an explicit selection/change description.
+
+The separate [scalar Doob L² development](DOOB_L2.md) now proves the
+factor-four strong maximal bound using a quadratic Abel inequality,
+conditional expectation and Fatou. It does not assume either excluded
+general-Lᵖ assertion. The original continuous Wiener integral consequently
+has a proved square-integrable path supremum with its original energy bound.
+
+Compatibility uses direct imports across the earlier minimal-import boundaries,
+native `enorm` names and measurable-set indicator APIs, explicit simple-function
+sums and set extensionality, and the pinned uniform-integrability definition.
+Its existing finite bound is proved equivalent to a finite norm supremum, so the
+source proofs retain the native definition. Missing limit-process preservation
+lemmas reuse the existing native limit process; stopping-time congruence reuses
+the earlier native filtration-completeness section. No source definition in a
+pinned dependency is overwritten, and the unused pricing convention is excluded.
+
+The public interfaces give the continuous original integral martingale and
+version uniqueness, the bounded-derivative C² Itô formula for actual predictable
+L² integrands, and predictable square-integrable scalar autonomous Lipschitz SDE
+solutions on every finite horizon, with the simultaneous original equation and
+pathwise uniqueness in the stated class. General local and semimartingale
+integration, broader SDE coefficients and infinite-horizon assembly remain.
+
+## Integrated predictable L² Brownian integral
+
+The [integral guide](ITO_INTEGRAL.md) records the precise constructed operator,
+isometry, elementary increment laws and uniqueness. Twelve mathematical modules
+from formal-mathfin revision `61178a4b01dcf27f4da05705c876d2dd6f6ae6c5`, four
+simple/predictable-process support modules from the BrownianMotion fork revision
+`5c2a915460b5616089741b52c1d7fe9ed1b37b23`, and two process-support ports from
+mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` supply the existing
+proof engine. The previously integrated real Brownian construction is reused.
+
+The selected closure was compiled separately against the exact pinned Lean/mathlib
+v4.34.1 revision before integration. Its semantic axiom audit covered 1279
+declarations in 41 source modules and found only the standard axioms. Native `Lp`,
+predictability, conditional expectations and Brownian finite-dimensional laws
+remain the definitions used by the proofs. No whole-project compatibility claim
+is made for either newer source project.
+
+Compatibility changes use the native `enorm` names, the older measurable-set
+arguments of indicator `Lp` lemmas, and `Iio_insert`; make one indicator-set
+equality explicitly extensional; use local `let` measurable-space bindings; and
+remove unused pricing and unavailable tactic imports. The filtration-completeness
+section and indistinguishability proofs are selected from the newer native source.
+The integral itself assumes neither filtration completeness nor an already supplied
+integral, isometry or density certificate. All selected modules retain exact source
+revisions and the available original author and license notices.
+
+The unique continuous-linear-map interface and its specialization to the original
+constructed Wiener probability are exposed in `Probability/ItoIntegral.lean`.
+This is an integration of known stochastic integration proofs. General Itô formulas,
+continuous integral-process versions and SDE existence remain further work.
+
 Observed on 2026-12-15. The repository pins Lean/mathlib v4.34.1 and mathlib commit
 `d13f23b723b8a846827a245b89c10fc7d3f11612`. The selected environment already contained the
 same mathlib revision, so the development used its existing cache without changing the manifest.
@@ -1169,10 +1247,11 @@ are unchanged.
 The entire Apache-2.0 source `PaperLib/Analysis/ODE/CaratheodoryMarchaud.lean`
 at formal-papers commit `6fbdced1be1cb1154052f19f5ca64052e32dc819` was read.
 The selected last-exit, affine-comparison and quadratic Lyapunov arguments are
-credited as [paperlib2026ae]. Its raw differential-inclusion existence engine
-and its separate integral-representation absolute-continuity predicate are not
-adopted. The existing stochastic-approximation inclusion module was also
-checked; it supplies perturbed-solution calculus rather than this ODE existence.
+credited as [paperlib2026ae]. The separate inclusion extension below subsequently
+adapts selected raw existence arguments. The source's integral-representation
+absolute-continuity predicate is not adopted. The existing stochastic-approximation
+inclusion module was also checked; it supplies perturbed-solution calculus rather
+than this ODE existence.
 
 The [invariance module](../OptimizationDynamics/ForMathlib/Analysis/ODE/Caratheodory/Invariance.lean)
 instead reuses native absolute continuity, the native scalar FTC and squared-norm
@@ -1191,3 +1270,710 @@ input gain and eventual gain-ball entry. The
 additive-input and positive-damping scope. Regressions identify the actual driven
 path and its attained gain, and guard time direction, barrier location and zero
 damping. No toolchain or dependency changes are introduced.
+
+## Raw autonomous differential-inclusion and Marchaud existence
+
+The full Apache-2.0 files `CaratheodoryMarchaud.lean` (1176 lines) and
+`DifferentialInclusion.lean` (1435 lines) at formal-papers commit
+`6fbdced1be1cb1154052f19f5ca64052e32dc819` were read before adaptation.
+The selected Euler-grid, compact-limit, convex-average and unit-continuation
+arguments are credited as [paperlib2026ae]. The correspondence interface is
+credited as [paperlib2026af]. Its source predicate uses closed graphs and local
+boundedness; the local classical `ODE.IsMarchaudMap` additionally requires genuine
+global linear growth and uses native upper hemicontinuity and compact fibers.
+
+The pinned mathlib was searched for inclusion, Marchaud and Filippov existence
+engines. Existing local stochastic-approximation results concern perturbed
+trajectories, and the existing monotone-flow construction requires monotonicity.
+Neither supplies raw upper-hemicontinuous correspondence existence. Native
+Rademacher differentiation and standard continuous-map compactness do supply the
+needed analytic components. The new bounded engine reuses these, the shared
+Ascoli result, native convex set averages, and native upper hemicontinuity.
+It constructs actual paths from the original correspondence data.
+
+The linear-growth extension derives a norm-growth estimate directly from native
+absolute continuity and scalar a.e. differentiation. Radial truncation and that
+estimate prove trapping, rather than taking the source globalization's trapping
+certificate as an input. Proved finite-interval existence then constructs global
+forward paths. The closed-graph factory reuses the existing compact-tube criterion;
+no parallel absolute-continuity, upper-hemicontinuity or closed-graph definition is
+introduced. Original regularity conditions precede every selected trajectory.
+
+The [guide](DIFFERENTIAL_INCLUSIONS.md) records the finite-dimensional autonomous
+scope. Regressions test actual selected exponential growth, genuine multivalued
+inward dynamics, and failure of existence without convexity. This extension does
+not claim general infinite-dimensional existence. The nonautonomous extension is
+recorded below. Dependency
+and toolchain pins are unchanged.
+
+## Essential convexification and actual Filippov existence
+
+The entire 935-line Apache-2.0 `PaperLib/Analysis/ODE/FilippovSolution.lean`
+at formal-papers commit `6fbdced1be1cb1154052f19f5ca64052e32dc819` was read.
+Selected essential-convexification, null-modification, local-agreement, and
+open-cluster arguments are adapted as [paperlib2026ag]. Its separate integral-AC
+solution predicate and its planar sliding-geometry dependencies are not imported.
+The local continuity-value proof instead uses closed-ball bounds directly.
+
+Native and local searches found no essential-convexification existence engine.
+The source file supplies calculus and supplied-trajectory interfaces, rather than
+raw nonemptiness, Marchaud regularity or global existence. The new extension
+therefore proves a closed graph directly by shrinking neighborhood radii, and
+constructs nonempty values from an original a.e. local bound using native
+positivity of open sets and compact directed intersections. Finite dimension is
+needed only for target compactness; the basic calculus and closed-ball bound
+retain arbitrary real normed targets.
+
+An original a.e. linear-growth bound gives the same pointwise coefficient for the
+essential convexification. The existing compact-tube criterion then proves native
+upper hemicontinuity. The already proved raw Marchaud engine constructs the
+actual global forward curve, native absolute continuity, local Lipschitz bounds,
+and its exponential norm envelope. Field measurability is not needed for this
+essential-convexification construction. Original field bounds precede all curve
+selection; no hull regularity, supplied solution or trapping region is an input.
+
+The [guide](FILIPPOV.md) describes the autonomous finite-dimensional scope.
+Regressions identify selected paths after null modifications and at an inward
+jump, distinguish spatial a.e. equality from an ODE a.e. in time along a sliding
+curve, and guard positive-open measure by the empty zero-measure hull.
+Dependency and toolchain pins are unchanged.
+
+## Nagumo tangency and actual nonlinear flow invariance
+
+The entire `PaperLib/Analysis/ODE/NagumoViability.lean` at formal-papers commit
+`6fbdced1be1cb1154052f19f5ca64052e32dc819` was read. The repository's `LICENSE`
+at that revision was checked as Apache-2.0. Selected scalar lower-Dini comparison
+and nonlinear distance arguments are adapted as [paperlib2026ah]. Its tangent-cone
+foundation duplicates existing local/native coverage, so those definitions and
+characterizations are not ported. Native/local searches found no Nagumo or
+lower-Dini comparison theorem supplying this invariance statement.
+
+The [new module](../OptimizationDynamics/ForMathlib/Analysis/ODE/Nagumo.lean)
+reuses `posTangentConeAt`, the existing positive-step sequence and secant-limit
+criteria, native nearest-point attainment on proper spaces, and the already
+constructed standard global Lipschitz flow. It proves exact nonlinear forward
+invariance from original field data, together with a boundary-only form.
+Necessity retains arbitrary real Banach spaces and needs no closedness or
+properness. No second cone, flow or supplied-solution-family interface is added.
+
+The [guide](NAGUMO.md) states the scope. Regressions use an actual nonstationary
+sine-flow orbit in a disconnected closed set, actual backward translation escape,
+and the failure of open-set preservation despite interior tangency. General
+inclusion viability and the source's linear-exponential, Laplace-resolvent,
+backward-Euler and matrix equivalences are not claimed by this extension.
+Dependency and toolchain pins are unchanged.
+
+## Actual projected dynamics from the existing monotone semigroup
+
+The existing [normal-cone maximality](../OptimizationDynamics/Operator/NormalCone.lean),
+[continuous monotone sum](../OptimizationDynamics/Operator/MaximalSum.lean),
+[implicit-Euler construction](../OptimizationDynamics/Dynamics/MonotoneFlow/ImplicitEuler.lean),
+and [integral/strong-solution bridge](../OptimizationDynamics/Dynamics/MonotoneFlow/Integral.lean)
+were audited before constructing projected dynamics. They already provide actual
+normal-cone-plus-field trajectories. The existing projection variational API,
+positive tangent-cone secant criterion, convex contingent/Clarke equality, and dual
+normal polarity supply the geometric components. No new external engine is ported.
+
+The [projected-flow module](../OptimizationDynamics/Dynamics/ProjectedFlow.lean)
+proves the sum's domain equals the original constraint, constructs feasibility
+at all forward times, and identifies the a.e. normal-inclusion derivative as the
+actual tangent-cone metric projection. Native scalar Fermat gives the required
+normal/velocity orthogonality along the feasible curve. Original continuous
+monotonicity and closed convex constraint data derive every operator condition.
+The raw existence theorem assumes no maximality certificate, trajectory, growth
+bound or global field Lipschitz constant. The [brezis1973] references specialize
+the already implemented maximal-monotone construction.
+
+Actual initial values, feasibility, restart, contraction and stationarity at VI
+equilibria retain arbitrary real Hilbert spaces. The a.e. projected equation uses
+the Hilbert strong-solution theorem described below. The
+[guide](PROJECTED_FLOWS.md) records the exact scope. Cubic regressions exercise
+an original field with no global Lipschitz constant, actual constrained boundary
+stationarity, nonstationary upper-endpoint motion, and the same family's restart
+and contraction laws. General nonmonotone projected fields require an additional
+perturbation construction. Dependency and toolchain pins are unchanged.
+
+## Constructed Hilbert curve velocities and strong evolution
+
+The pinned Rademacher module was audited: its target differentiability statements
+require finite dimension. Native/local searches found no Hilbert-valued curve
+Radon–Nikodym theorem. The native vector-measure Radon–Nikodym file treats signed
+measures and transport of already supplied Bochner densities. It does not provide
+the needed curve representation. Existing weak sequential compactness of bounded
+Hilbert sequences, the native Hilbert structure on `Lp H 2 μ`, native indicator
+inner products, translation of interval integrals and native Bochner differentiation
+do supply the components.
+
+The [new curve module](../OptimizationDynamics/ForMathlib/Analysis/Calculus/HilbertRademacher.lean)
+constructs a weak L² limit of bounded moving quotients. Native indicator tests and
+the strong primitive limit identify all subinterval integrals with the original
+curve's increments. The actual integrable velocity is obtained before any a.e.
+derivative conclusion. The interval FTC then gives native `HasDerivAt`, and countable
+interval coverage and half-line clamping give global and half-line results.
+No finite-dimensionality, target separability, representation, derivative, or
+second absolute-continuity predicate is assumed.
+
+The actual maximal-monotone semigroup from a graph-domain point now satisfies its
+strong equation on arbitrary real Hilbert spaces. The existing integral solution
+inequality and maximality identify the derivative's graph value. Projected dynamics
+inherit the a.e. tangent-cone metric-projection equation on those spaces. The earlier
+finite-dimensional contracts remain unchanged. No new external engine is ported.
+
+The [guide](HILBERT_DERIVATIVES.md) records the construction and initial-domain scope.
+Infinite-dimensional `ℓ²` regressions exercise integral velocity across a corner,
+the a.e. qualification, and the exact actual projected exponential trajectory.
+Dependency and toolchain pins are unchanged.
+
+
+## Nonautonomous inclusion existence by a proved clock reduction
+
+The local and pinned native APIs were searched for nonautonomous inclusion
+existence. The existing unit-continuation theorem already accepts time-dependent
+fields, but requires proved unit-interval existence. The new
+[nonautonomous module](../OptimizationDynamics/ForMathlib/Analysis/ODE/DifferentialInclusion/Nonautonomous.lean)
+supplies that step directly from the original closed space-time graph, nonempty
+convex fibers and linear state growth uniform on the requested compact time
+interval. No additional external source is ported.
+
+A clamped-time augmented correspondence satisfies the already proved autonomous
+closed-graph Marchaud factory and linear-growth existence theorem. Native product
+norm bounds control its velocities. Continuous-linear coordinate projections
+supply the clock and state derivatives; native absolute continuity proves that
+a clock initialized at the interval endpoint with derivative one is the original
+time everywhere. The resulting state path satisfies the original time-dependent
+inclusion. Original growth coefficients on successive compact intervals then
+instantiate the existing continuation theorem and construct global forward paths.
+
+The selected native trajectory is defined after public proved existence. Tests
+identify it for x′=t*x, prove that no whole-time uniform linear-growth coefficient
+exists for that field, and force a selected multivalued inward path to remain zero.
+The [guide](DIFFERENTIAL_INCLUSIONS.md) records the exact finite-dimensional,
+closed-space-time-graph scope and remaining merely measurable time dependence.
+Dependency and toolchain pins are unchanged.
+
+
+## Spectral-radius stability and native linear iterations
+
+The pinned mathlib and local dynamics modules were searched for a general
+spectral-radius stability bridge. Native
+`Mathlib.Analysis.Normed.Algebra.GelfandFormula` already proves strong Gelfand
+convergence of the norm roots to the complex spectral radius. Native
+`spectrum.spectralRadius_pow_le` and `spectralRadius_le_nnnorm` provide the
+converse power estimates. The new
+[linear stability module](../OptimizationDynamics/Dynamics/LinearStability.lean)
+reuses these declarations directly; no spectral radius, operator norm, function
+iteration, complexification or Gelfand proof is redefined or ported.
+
+Every strict positive upper rate has an eventual geometric power bound. A finite
+prefix constructs a positive constant valid at every index. Together with the
+native geometric limit and spectrum bounds, this proves equivalence of spectral
+radius below one, norm decay of powers, and contraction of a positive power in
+arbitrary complex Banach algebras. Native continuous-linear evaluation and
+`FunLike.coe_pow_eq_iterate` transport this to actual iterations, uniformly over
+all initial states on a complex Banach space.
+
+Regressions distinguish spectral stability from a one-step norm contraction:
+a nilpotent nonnormal map can amplify an input by any prescribed positive amount
+before its actual iterates vanish. A unit-circle scalar tests strictness, and
+complex sequence Hilbert-space halving tests infinite-dimensional applicability.
+The [guide](LINEAR_STABILITY.md) records the operator-norm scope and remaining
+real-complexification and continuous-time criteria. Dependency and toolchain
+pins are unchanged.
+
+
+## Nonlinear indirect stability from a derivative power
+
+The native calculus and dynamics APIs and existing local Lyapunov interfaces
+were searched before this extension. Native `HasFDerivAt.iterate` computes the
+derivative of every iterate at a fixed point, and the native little-o remainder
+bound supplies radial estimates from differentiability at that point alone.
+The new [linearization module](../OptimizationDynamics/Dynamics/Linearization.lean)
+reuses these facts and the proved spectral-radius positive-power criterion.
+No external source is ported or derivative, trajectory or stability predicate
+redefined.
+
+A strictly contracting derivative power gives a radial bound for the matching
+nonlinear iterate on a derived neighborhood. Native finite filter intersections
+bound all shorter prefixes on one common neighborhood. Induction derives block
+trapping and geometric decay for the actual map iteration. Natural-number
+division and the native iterate multiplication law then bound every intermediate
+step. Native geometric limits prove attraction, while the same bound constructs
+the radius for every requested stability neighborhood.
+
+The power argument needs no completeness or finite dimension and works over
+arbitrary nontrivially normed scalar fields. The spectral corollaries use complex
+Banach spaces, where the already proved Gelfand bridge constructs the positive
+block length. Polynomial regressions exercise nonnormal derivatives of arbitrarily
+large norm, distinguish the actual initial transient from the eventual local
+convergence, and exhibit another fixed point to rule out global attraction.
+A real scalar polynomial tests the power criterion without complexification.
+The [guide](LINEARIZATION.md) states the exact scope. Dependency and toolchain
+pins are unchanged.
+
+
+## Time-uniform Euler convergence and the native contraction semiflow
+
+The existing local maximal-monotone implicit-Euler engine was audited before
+this extension. It already constructs the actual nonlinear exponential-formula
+limit, proves mesh independence at a fixed elapsed time, contraction, restart
+and strong continuity on the closure of the graph domain. Its Kobayashi estimate
+against the actual limit supplies the quantitative starting point. The
+[semigroup module](../OptimizationDynamics/Dynamics/MonotoneFlow/Semigroup.lean)
+reuses these results; no additional external source or existence engine is ported.
+
+The shared time-mesh floor estimates derive an error uniform in the elapsed
+time over a bounded interval. Native uniform convergence follows for graph-domain
+points. Spatial contraction and density extend it to closure-domain points.
+Strong orbit continuity and spatial contraction also prove joint time-state
+continuity. These results bundle the original evolution in native
+`Flow NNReal (closure A.domain)`, preserving the standard topology and metric.
+The construction retains the existing Hilbert-space provenance [brezis1973].
+
+Regressions derive the actual resolvent and evolution for a half-line normal
+cone with constant drift. The explicit path reaches the constraint and stops,
+and a native semiflow time map is proved noninjective. The
+[guide](CRANDALL_LIGGETT.md) distinguishes this real Hilbert maximal-monotone
+scope from general Banach-space accretive generation. Dependency and toolchain
+pins are unchanged.
+
+
+## Strong Markov identities from native trajectory and stopping-time APIs
+
+The pinned mathlib and local probability APIs were searched for a general strong
+Markov engine. Native stopping times, stopped values, stopped sigma-algebras,
+conditional expectation under restrictions and the tower property are available.
+The native Ionescu–Tulcea construction already supplies actual infinite chain
+probabilities and deterministic next-step conditional distributions. The new
+[strong Markov module](../OptimizationDynamics/Probability/StrongMarkov.lean)
+reuses these APIs, including the existing local initial-marginal and history
+filtration lemmas. No stochastic calculus or external existence engine is ported.
+
+A shared native conditional-expectation transfer theorem localizes to each finite
+stopping-time level set, where the stopped sigma-algebra equals the deterministic
+filtration. Countable a.e. gluing proves the result for a.s. finite, potentially
+unbounded stopping times. The actual kernel chain derives its next-step test
+expectations from the native conditional distribution, and the native tower
+property gives every finite future horizon. Boundedness and countable-time
+measurability derive stopped-variable integrability.
+
+The existing controlled history interface is reused for stationary randomized
+policies. The history transition equals the induced state kernel at the current
+state, so the existing controlled trajectory law equals the constructed Markov
+law. A raw stationary controlled strong Markov corollary follows. Regressions
+compute two different future horizons at an actual random stopping time, including
+a randomized controlled model, and prove that an anticipating rule is not a
+stopping time. The [guide](STRONG_MARKOV.md) records the exact discrete-time,
+standard-Borel, bounded-test scope. Dependency and toolchain pins are unchanged.
+
+
+## Feller invariant probabilities and additive Foster–Lyapunov drift
+
+The pinned mathlib and local probability modules were searched for Feller,
+Krylov–Bogoliubov and additive Foster–Lyapunov invariant-probability engines.
+The local geometric drift lemma propagates homogeneous multiplicative bounds;
+it does not construct invariant probabilities from additive drift. The local
+weak-continuity module concerns parametric integration on compact state spaces.
+Neither provides the general-state construction required here.
+
+Native probability measures already have the topology of weak convergence,
+bounded-continuous test characterizations and finite-measure extensionality.
+Native Prokhorov compactness and the Lévy–Prokhorov metrizability instance supply
+a convergent subsequence from tightness on a separable metric Borel space.
+Native Portmanteau controls continuous nonnegative unbounded moments. These
+existing APIs are reused directly, as are native Markov kernels, measure–kernel
+composition, kernel invariance and Markov's inequality. No external existence
+engine or stochastic calculus is ported, and dependency pins are unchanged.
+
+The [Feller kernel foundation](../OptimizationDynamics/ForMathlib/Probability/Kernel/Feller.lean)
+proves continuity of the original kernel action and the exact endpoint identity
+for actual Cesàro transition defects. The
+[drift module](../OptimizationDynamics/Probability/FosterLyapunov.lean) derives
+actual marginal and Cesàro moment bounds, tightness and a finite moment for the
+constructed invariant law. Completeness and local compactness are unnecessary.
+The [guide](FOSTER_LYAPUNOV.md) records the continuous inf-compact Feller scope
+and the remaining Harris and non-Feller extensions. Regressions use native
+Gaussian integrability, identify the actual selected affine and Gaussian laws,
+and refute integrable translation invariance at the strict drift boundary.
+
+
+## Original kernel couplings and Wasserstein mixing
+
+The pinned mathlib and local transport APIs were audited before extending the
+Markov results. The local Wasserstein foundation already defines `IsCoupling`,
+the Wasserstein-1 cost as an infimum over couplings, independent and map-induced
+couplings, finite-moment bounds, and the easy Lipschitz integral inequality.
+Those existing notions are reused. No parallel coupling or transport distance
+is introduced. Native kernel composition, products and maps construct and
+propagate the original joint laws. Native bounded-Lipschitz Portmanteau supplies
+weak convergence from the existing cost, and native weak-limit uniqueness gives
+zero-cost separation on metric Borel state spaces.
+
+No kernel-coupling Wasserstein mixing engine was found in the audited native or
+local modules. The new [coupling foundation](../OptimizationDynamics/ForMathlib/Probability/Kernel/Coupling.lean)
+proves exact marginal propagation and a one-step cost bound, then takes the
+existing infimum over initial couplings. The
+[random-map foundation](../OptimizationDynamics/ForMathlib/Probability/Kernel/RandomMap.lean)
+constructs the original and synchronous transitions from a measurable update and
+noise probability. Native dominated convergence proves weak row continuity
+from statewise continuity; a statewise Lipschitz bound proves contraction and
+additive distance drift.
+
+The [mixing module](../OptimizationDynamics/Convergence/MarkovChain/Wasserstein.lean)
+combines the just-proved Feller/Foster invariant-probability engine with original
+contractive random updates on proper metric spaces. Both the invariant law and
+its finite first moment are derived before uniqueness and convergence. Native
+Gaussian integrability validates the unbounded-support autoregressive regression.
+The [guide](COUPLING_MIXING.md) records the finite-distance and proper-state scope,
+zero/unit-rate boundary checks, and remaining gluing, selection and nonproper
+extensions. No stochastic calculus or external engine is ported; dependency pins
+are unchanged. The taxonomy gains general `markovChain` and `wassersteinOne`
+keys, with regressions preserving every prior key.
+
+
+## Actual sampled marginals and native disintegration gluing
+
+The native Ionescu–Tulcea finite-prefix consistency identity was audited before
+connecting the existing law iteration and path constructions. Mapping its last
+coordinate proves the original kernel's marginal recurrence without regular
+conditional distributions or a standard-Borel assumption. The
+[marginal module](../OptimizationDynamics/Probability/MarkovMarginal.lean)
+reuses this identity and the existing exact initial law. It connects the actual
+stationary controlled path through the already proved induced-kernel trajectory
+identity. The [mixing bridge](../OptimizationDynamics/Convergence/MarkovChain/TrajectoryMixing.lean)
+then transfers existing estimates to actual sampled coordinate probabilities.
+
+The existing transport foundation lacked gluing and the triangle inequality.
+Native `Measure.condKernel`, its Markov instance and `Measure.disintegrate`
+provide conditional kernels and the exact reconstruction of each original pair
+law. Native products of these kernels construct the outside coordinates given
+the shared middle state. Exact kernel-product marginals and measure composition
+prove both prescribed pair laws of the resulting triple. The outside spaces
+need to be standard Borel, while the middle space is an arbitrary measurable
+space. Original joint probabilities supply finite measures and the needed
+nonempty outside spaces.
+
+The [gluing module](../OptimizationDynamics/ForMathlib/Probability/Wasserstein/Gluing.lean)
+reuses `IsCoupling` and the original Wasserstein-1 cost. The pointwise extended
+metric triangle inequality bounds the cost of the constructed outside coupling;
+native `ENNReal.le_iInf₂_add_iInf₂` takes the two original infima. No transport
+metric, optimal-plan engine or stochastic calculus is recreated. Toolchain and
+dependency pins are unchanged. The [guide](SAMPLED_LAWS_AND_GLUING.md) records
+scope and regressions for actual Gaussian and controlled sampled coordinates,
+correlated original pair laws and exact point-mass transport costs.
+
+
+## Native martingale-series convergence and actual Markov ergodic limits
+
+Native `Probability.StrongLaw` was audited: its strong-law engine treats
+identically distributed pairwise independent variables. The local martingale
+convergence module already proves a.e. convergence of ordered martingale partial
+sums under summable second moments. That existing engine is reused for the
+original differences divided by `n + 1`. Native conditional-expectation scalar
+linearity, `MemLp` scaling and real p-series summability derive its hypotheses.
+No new martingale convergence or stochastic-calculus engine is built.
+
+Native `Filter.Tendsto.cesaro` in `Analysis.Asymptotics.SpecificAsymptotics` is
+reused after an exact finite summation-by-parts identity. The new
+[Kronecker lemma](../OptimizationDynamics/ForMathlib/Analysis/SpecificLimits/Kronecker.lean)
+uses ordered partial-sum convergence, which need not imply native unconditional
+`Summable`. The alternating-harmonic regression proves both ordered convergence
+and failure of absolute summability. The shared
+[martingale strong-law module](../OptimizationDynamics/ForMathlib/Probability/Martingale/StrongLaw.lean)
+then derives the weighted-variance, uniform-variance and bounded-difference laws
+with native filtration, conditional expectation and integrability predicates.
+
+The actual chain's next-step conditional identity is the previously proved
+identity under its constructed Ionescu–Tulcea path law. It derives the bounded
+Poisson martingale differences. Existing `FiniteKernel.integral_toKernel`
+identifies the finite matrix operator with the native kernel integral; the
+existing finite invariant-law and Poisson Green-series engines construct both
+objects from original common-minorization data. These APIs are reused directly
+in the [sampled strong-law module](../OptimizationDynamics/Convergence/MarkovChain/StrongLaw.lean).
+
+The finite result is recorded as an adaptation of [norris1997], Section 1.10:
+common minorization permits transient states, and the actual invariant law and
+Poisson bias are constructed before the sampled empirical limit. Regressions
+cover persistent random transitions, an absorbing transient state, and a
+periodic chain with a computed original Poisson bias. The
+[guide](MARKOV_STRONG_LAW.md) distinguishes these actual pathwise limits from
+marginal mixing and records the remaining Harris and unbounded-observable
+extensions. Toolchain and dependency pins are unchanged.
+
+
+## Existing conditional MGF machinery and actual Markov concentration
+
+The pinned mathlib and local API audit found the needed concentration engine
+already present. Local `hasCondSubgaussianMGF_of_abs_le_of_condExp_eq_zero`
+derives the conditional Hoeffding proxy from original boundedness and native
+conditional centering. Existing `hasSubgaussianMGF_sum_range_of_conditional_succ`
+already handles differences measurable at history time `n + 1` and centered
+given history time `n`. Existing `HasSubgaussianMGF.measureReal_abs_ge_le` gives
+the two-sided tail. The new [bounded-difference wrapper](../OptimizationDynamics/Probability/MartingaleConcentration.lean)
+composes these APIs; it does not introduce another sum or exponential-martingale
+engine. The default import closure remains subject to the existing import gate.
+
+The [shared Poisson innovations](../OptimizationDynamics/Probability/PoissonMartingale.lean)
+extract the original process, future measurability, actual-path conditional
+centering, uniform bound and exact telescope from the existing strong-law proof.
+The strong-law public statements are preserved. Native `tsum_of_norm_bounded`
+and `hasSum_geometric_of_lt_one` bound the existing original finite Green series
+by `2‖f‖/δ`. Original stochastic rows and minorization therefore construct the
+invariant law, bias and explicit [sampled-average concentration](MARKOV_CONCENTRATION.md)
+from every initial probability. No external Markov or stochastic-calculus
+package is added. The conservative quadratic minorization dependence is stated
+explicitly; variance-sensitive and general Harris-chain concentration are not
+claimed.
+
+
+## Native exponential remainders and conditional variance for Bernstein bounds
+
+The pinned mathlib/local probability audit found conditional sub-Gaussian and
+Azuma machinery but no Freedman/Bernstein theorem. A variance-sensitive bound
+cannot be obtained by assigning the original conditional variance to the native
+all-parameter sub-Gaussian class. The new [Bernstein module](../OptimizationDynamics/Probability/MartingaleBernstein.lean)
+instead reuses native `Real.abs_exp_sub_one_sub_id_le` on the restricted
+parameter interval, `integrable_exp_mul_of_mem_Icc`, conditional expectation
+monotonicity/linearity, native conditional pull-out and the tower property.
+Native `measure_ge_le_exp_mul_mgf` supplies Chernoff. Original adaptedness,
+centering, boundedness and conditional second moments derive the sum estimate;
+there is no caller-supplied MGF or tail certificate. The probability space is
+arbitrary, with no standard-Borel requirement for this martingale theorem.
+
+Native `Mathlib.Probability.CondVar` already supplies
+`condVar_ae_eq_condExp_sq_sub_sq_condExp`. The new [Poisson variance bridge](../OptimizationDynamics/Probability/PoissonVariance.lean)
+combines this exact API with the actual chain's proved conditional transition
+identity for `b` and `b²`. It does not reprove conditional variance algebra.
+The [Markov Bernstein module](../OptimizationDynamics/Convergence/MarkovChain/Bernstein.lean)
+then uses original row variances. The existing finite Green-series bias norm
+bound derives an explicit variance bound from original Doeblin rows. The exact
+endpoint-event calculation is shared with the existing Azuma proof without
+changing its pinned statements. No stochastic-calculus engine or external
+package is added. Conservative constants are recorded in the [guide](MARTINGALE_BERNSTEIN.md).
+The following section adds random-bracket and time-uniform Freedman bounds.
+
+
+## Native optional stopping, Ville and actual predictable-variance budgets
+
+The native `maximal_ineq` controls nonnegative submartingales. For the
+nonnegative exponential supermartingale needed here, the [Ville wrapper](../OptimizationDynamics/ForMathlib/Probability/Martingale/Ville.lean)
+instead composes existing `Adapted.isStoppingTime_hittingBtwn`,
+`stoppedValue_hittingBtwn_mem`, stopped-value integrability and
+`Submartingale.expected_stoppedValue_mono` applied to the negative process.
+Native integral bounds give the finite-horizon probability estimate. Native
+`tendsto_measure_iUnion_atTop` extends it to all discrete times. No new optional
+stopping or hitting-time engine is introduced.
+
+The [Freedman module](../OptimizationDynamics/Probability/MartingaleFreedman.lean)
+uses the sum of original native conditional squares as its predictable variance.
+The existing Bernstein conditional exponential proof is factored before its
+constant-variance comparison; its original pinned statement is preserved. Native
+conditional pull-out and `supermartingale_nat` construct the actual compensated
+exponential process from original adaptedness, centering and boundedness.
+Ville then controls the random-variance crossing event at all times. Native
+conditional variance already identifies each [original Poisson row variance](../OptimizationDynamics/Probability/PoissonPredictableVariance.lean),
+so the [actual Markov result](MARTINGALE_FREEDMAN.md) needs no supplied variance
+process or martingale certificate. A two-state regression has different original
+row variances, making the accumulated budget path dependent. Constants are
+conservative, and the stronger absolute increment bound is recorded explicitly.
+The pinned toolchain and external stochastic-calculus dependencies are unchanged.
+
+
+## Summable peeling and constructed variance-adaptive confidence
+
+The [self-normalized module](../OptimizationDynamics/Probability/MartingaleSelfNormalized.lean)
+reuses the existing original-data Freedman theorem, native countable
+`measure_iUnion_le`, `ENNReal.tsum_le_tsum`, `NNReal.hasSum_coe` and
+`ENNReal.tsum_coe_eq`. The polynomial confidence allocation is proved by native
+`Finset.sum_range_sub'`, `hasSum_iff_tendsto_nat_of_nonneg` and
+`tendsto_one_div_add_atTop_nhds_zero_nat`. Native square-root and logarithm
+identities calibrate each level's explicit radius. This adds no martingale or
+Gaussian-mixture engine.
+
+Native `exists_nat_pow_near` constructs the dyadic level from the actual observed
+variance. The proved level covers that variance and is at most twice the larger
+of it and the original positive regularization. The final radius is selected
+from actual data; no variance-bound or level-selection certificate is an input.
+The [actual Markov bridge](MARTINGALE_SELF_NORMALIZED.md) reuses the original
+Poisson row-variance identity and endpoint-event inclusion. Its regression has
+different variances in the original two state rows. The pinned toolchain and
+default import closure are preserved. Scalar absolute bounds are explicit;
+vector/matrix, unbounded and exact Gaussian-mixture extensions remain open.
+
+
+## Native matrix, graph and kernel interfaces for powered mixing
+
+The audit found the required structures already present in the pin:
+`Matrix.rowStochastic`, `Matrix.IsIrreducible`, `Matrix.IsPrimitive` and
+`Kernel.IsIrreducible`. The [matrix bridge](../OptimizationDynamics/Probability/FiniteKernelMatrix.lean)
+reuses native submonoid power closure, `Matrix.vecMul_vecMul`,
+`Kernel.pow_succ_apply_eq_lintegral`, `lintegral_fintype`, PMF singleton masses
+and `Measure.ext_of_singleton`. Every original matrix power defines exactly
+the native kernel power. No matrix or Markov-power engine is duplicated.
+
+The native graph criterion `isIrreducible_iff_exists_pow_pos` connects the
+[existing irreducibility objects](../OptimizationDynamics/Probability/FiniteIrreducible.lean).
+The native kernel definition allows time zero, so the converse uses original
+stochastic mass to construct positive return paths. The
+[positive-holding extension](../OptimizationDynamics/ForMathlib/LinearAlgebra/Matrix/Primitive.lean)
+uses native positive matrix-power entries and finite supremum to construct a
+common primitive exponent; no quiver/path theory is rebuilt. Native finite
+infimum constructs a positive common column component of the original power.
+
+The [powered convergence module](../OptimizationDynamics/Convergence/MarkovChain/Primitive.lean)
+reuses the existing finite Doeblin theorem, original one-step nonexpansion,
+native function iterate identities and `IsInvariant.unique_of_minorization`.
+The original chain's invariant law is constructed by the existing finite
+existence theorem. Complete blocks and remaining original steps give the
+natural-division exponent at every horizon. The [regressions](FINITE_PRIMITIVE_MIXING.md)
+prove absence of any one-step common component for a lazy three-cycle while
+obtaining a two-step rate, identify its constructed uniform invariant law,
+and retain a periodic irreducible toggle. General period/gcd calculus and
+general-state mixing are not claimed. The toolchain and dependencies are unchanged.
+
+## Finite transition-power Poisson construction and periodic sampled limits
+
+The [powered Poisson module](../OptimizationDynamics/Probability/FinitePoissonPower.lean)
+reuses the existing finite Green-series solver for an original transition power.
+Native `Matrix.mulVec_mulVec`, `Matrix.one_mulVec`, function iterate identities
+and `Finset.sum_range_sub'` identify original observable powers and telescope a
+finite original orbit of the powered bias. Original probability expectations
+give supremum-norm nonexpansion and the block-length-scaled bias bound. The
+existing one-step centered uniqueness theorem is applied to the powered
+harmonic difference. No second infinite-series engine is introduced.
+
+The [holding module](../OptimizationDynamics/Probability/FiniteLazy.lean) uses
+native matrix addition, scalar multiplication, vector action and quiver
+`Prefunctor.mapPath`. The native path API was read before the bridge was added;
+the local induction proves only preservation of length by that existing map.
+The earlier native positive-holding primitive criterion supplies a common
+positive power. Exact invariant-law equivalence and residual rescaling recover
+the original chain, including periodic chains. The
+[irreducible Poisson construction](FINITE_IRREDUCIBLE_POISSON.md) constructs
+solutions from original graph data and proves their original centered uniqueness.
+
+The [sampled extension](../OptimizationDynamics/Convergence/MarkovChain/Irreducible.lean)
+reuses the original finite-kernel integral bridge and existing actual-path
+Poisson martingale strong law. A native-matrix instance forwards the existing
+finite `IsMarkovKernel` instance without depending on semireducible `Matrix`
+unfolding during typeclass search. The periodic three-cycle regression computes
+the constructed original bias, proves the original Green series is not summable,
+and establishes the actual sampled mean without a supplied bias. The original
+toolchain, external dependencies and all earlier pinned contracts are retained.
+
+## Native finite row variances and constructed irreducible confidence
+
+The [finite variance module](../OptimizationDynamics/Probability/FiniteVariance.lean)
+uses mathlib's existing `ProbabilityTheory.variance`. The native
+`Moments/Variance` second-moment theorem was read before adding the bridge.
+`MemLp.of_bound` supplies the finite observable's second moment; native
+`variance_eq_sub` and the existing finite-kernel integral identity give exactly
+the original row expression. A native finite supremum of nonnegative-real
+variances constructs the budget. Original expectation monotonicity bounds it
+by the squared supremum norm. No variance definition or moment engine is copied.
+
+The [irreducible confidence module](IRREDUCIBLE_MARKOV_CONFIDENCE.md) reuses the
+proved original-data Poisson existence theorem and all four existing actual-path
+Poisson concentration interfaces. Native original row variances identify their
+conditional-variance expressions. The centered bias is constructed independently
+of the initial law and confidence parameters. Tests compute the constructed
+bias and unequal native row variances for original asymmetric rows, and zero
+native row variance for a periodic toggle. These extensions keep the same
+toolchain and dependency revisions and preserve all previous pinned statements.
+
+## Native characteristic remainders and a martingale Gaussian limit
+
+Mathlib's pinned `Probability/CentralLimitTheorem` was read in full. It supplies
+an i.i.d. real CLT, including zero variance. Its independence-based product
+argument does not prove the present original martingale result. The
+[Taylor bridge](../OptimizationDynamics/ForMathlib/Analysis/SpecialFunctions/Complex/CharacteristicTaylor.lean)
+instead specializes native `Complex.exp_bound` at order three. The
+[conditional characteristic proof](../OptimizationDynamics/Probability/MartingaleCharacteristic.lean)
+reuses native conditional additivity, general scalar multiplication,
+`Complex.ofRealCLM.comp_condExp_comm`, conditional norm bounds, bilinear complex
+pull-out and `integral_condExp`. No conditional expectation or series engine is
+reimplemented. The bound on the actual characteristic recursion is derived from
+original conditional means, second moments and increment bounds.
+
+The [martingale CLT](../OptimizationDynamics/Probability/MartingaleCentralLimit.lean)
+uses native square-root identities, complex `tendsto_one_add_div_pow_exp`, actual
+pushforward characteristic functions and
+`TendstoInDistribution.of_tendsto_charFun`. Native Gaussian characteristic
+functions identify the canonical limit law, including variance zero. The
+[actual Markov extension](MARTINGALE_CENTRAL_LIMIT.md) reuses the existing native
+conditional original row-variance identity and exact Poisson telescoping. Native
+`tendstoInMeasure_of_tendsto_ae` and Slutsky transfer the limit after the bounded
+endpoint correction vanishes. These native APIs were read before use.
+
+This original proof retains its common conditional second moment hypothesis;
+the varying-variance extension below supplies the stronger bounded result. The periodic five-state regression has
+original row laws with different fourth moments and the same variance. It tests
+the actual sampled Gaussian limit from raw graph data and every initial law.
+No external probability implementation, toolchain change or new axiom is added.
+
+## Actual averaged predictable variance and finite irreducible Gaussian limits
+
+The [varying-variance martingale CLT](../OptimizationDynamics/Probability/MartingaleVarianceCentralLimit.lean)
+reuses the existing native conditional-square sum as its predictable variance.
+Native conditional nonnegativity and `condExp_le_nonneg_const` derive its
+original increment and horizon bounds. The native real exponential remainder
+controls compensation, while native complex bilinear conditional pull-out and
+the tower identity accumulate the actual compensated characteristic error.
+No alternate variance object, series implementation or assumed approximation
+is introduced.
+
+The pinned `TendstoInMeasure.exists_seq_tendsto_ae`,
+`Filter.tendsto_of_subseq_tendsto` and
+`tendsto_integral_of_dominated_convergence` statements were read before use.
+They replace the random variance compensation under bounded oscillating phases,
+without a new convergence-in-measure or uniform-integrability engine. Native
+Gaussian characteristic functions and Levy convergence identify the limit.
+
+The [finite sampled extension](../OptimizationDynamics/Convergence/MarkovChain/VarianceCentralLimit.lean)
+reuses the previously constructed invariant law and original centered Poisson
+bias, actual conditional row variances, and the raw irreducible sampled strong
+law. Applying that law to the native row variances derives the martingale
+variance criterion for every observable and initial probability. Native Slutsky
+handles the original bounded endpoint correction. Unequal row variances give
+the computed Gaussian variance `10/27`; a periodic toggle gives variance zero.
+All previous pinned contracts, the toolchain and dependency revisions remain.
+General Lindeberg and unbounded-increment martingale forms remain further scope.
+
+## Integrated real Brownian construction on the pinned toolchain
+
+The [Brownian integration](BROWNIAN_MOTION.md) uses selected proofs from
+`RemyDegenne/brownian-motion` at exact revision
+`8fd8dc52830cdd07cf9cc8eadd533e284425fa6f`. Its original toolchain is v4.36.0-rc2
+with mathlib `6135ffb78e8bcd3fcc8ec02f3f82ea0b0737358b`. The complete project is
+not a dependency or a claimed compatible build. An isolated selected construction
+closure compiled under the root's unchanged v4.34.1 pin before integration.
+
+The integrated closure contains 23 attributed proof modules. It reuses pinned
+mathlib's native `BrownianReal.projectiveFamily`, projective-family consistency,
+Gaussian distributions, Brownian predicates, Kolmogorov moment predicates,
+compact systems, contents, and continuous-path measurable equivalence. The
+missing compact-system cylinder and content proofs and Kolmogorov extension are
+selected ports from the exact newer mathlib revision above. The existing native
+cylinder/content definitions are retained. The upstream continuity, Gaussian
+moment and Brownian construction proofs are ported with source notices.
+
+Compatibility edits change imports, old extended-nonnegative-real sum and
+summability theorem names, one native measurability argument, and two explicit
+nonnegative exponent facts needed by the pinned congruence tactic. The original
+Brownian finite-dimensional Gaussian construction is replaced by the exact
+pinned native family, avoiding its duplicate upstream modules. Original proof
+sources, revisions, Apache-2.0 attribution and modification notices are retained
+in every port; the full semantic axiom audit includes every ported declaration.
+
+The public path-space interface proves probability, coordinate Brownian laws,
+uniqueness and the actual natural-filtration martingale property of the original
+upstream Wiener measure. Native continuous-path evaluation measurability and
+the exact native evaluation sigma algebra prove uniqueness without a measurable
+continuous-function-range assumption. Tests use actual Gaussian increments,
+conditional expectations, full future/history independence and covariance.
+
+The source README and `StochasticIntegral/StochasticIntegral.lean` at the same
+revision were inspected. That file gives an axiomatic characterization; it does
+not construct an Itô integral or prove Itô's formula. The README explicitly says
+stochastic integration and Itô's lemma are in progress. No such characterization
+is counted as a completed integral, and no stochastic calculus is rebuilt from
+scratch. Broader proved upstream calculus and SDE compatibility remain to audit.

@@ -80,6 +80,31 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 
 ## Optimization, splitting, and flows
 
+- [Projected dynamics](PROJECTED_FLOWS.md) construct actual constrained paths from
+  continuous monotone fields and closed convex constraints. Native normal and
+  tangent geometry derive the projected velocity a.e. on arbitrary real Hilbert spaces;
+  the actual Hilbert-space evolution preserves feasibility, restarts, contracts,
+  and fixes variational-inequality equilibria.
+- [Hilbert-valued curve velocities](HILBERT_DERIVATIVES.md) construct an integral
+  representation and native a.e. derivatives for Lipschitz curves without finite
+  dimension or target separability. Actual maximal-monotone trajectories from
+  graph-domain points satisfy their strong inclusion a.e. on arbitrary real Hilbert spaces.
+- [Nagumo tangency](NAGUMO.md) characterizes forward invariance of arbitrary closed
+  sets for actual constructed globally Lipschitz flows on proper real normed spaces.
+  Native contingent cones give exact feasible-point and boundary-only criteria;
+  necessity also holds on arbitrary real Banach spaces.
+- [Filippov solutions](FILIPPOV.md) construct actual global forward paths from
+  original a.e. linear-growth bounds on discontinuous fields. Essential
+  convexification regularity is derived, null modifications preserve solutions,
+  and paths may slide along a null discontinuity surface for a whole time interval.
+- [Differential inclusions](DIFFERENTIAL_INCLUSIONS.md) construct actual bounded
+  and linearly growing autonomous inclusion trajectories from original native
+  upper-hemicontinuous, nonempty closed convex data on finite-dimensional real
+  normed spaces. Classical Marchaud data and a closed-graph factory give global
+  forward paths with native absolute continuity and derived exponential bounds.
+  Nonautonomous fields with a closed space-time graph, nonempty convex values and
+  linear state growth uniform on each compact time interval also construct actual
+  global forward paths; a whole-time uniform growth coefficient is unnecessary.
 - [Forward invariance and inputs](INVARIANCE_AND_INPUTS.md) derive closed-ball
   invariance, quantitative dissipativity and additive input-to-state bounds for
   actual constructed measurable-time ODE trajectories in Hilbert spaces.
@@ -151,6 +176,88 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 
 ## Stochastic approximation, online learning, and games
 
+- [Gaussian Gibbs sampling with identified target-law error](GAUSSIAN_GIBBS_SAMPLING.md)
+  computes the original normalizer, actual sampled Gaussian laws, exact quadratic
+  Wasserstein error and native weak convergence from original calibrated noise.
+
+- [Constructed Brownian motion and Wiener probability](BROWNIAN_MOTION.md)
+  integrates attributed upstream extension and continuity proofs with the pinned
+  native Gaussian family, then proves uniqueness and the actual coordinate
+  martingale in the native natural filtration.
+
+- [Martingale and sampled Markov Gaussian limits](MARTINGALE_CENTRAL_LIMIT.md)
+  derives a bounded martingale CLT from the actual predictable-variance average,
+  then constructs Gaussian sampled limits for every finite irreducible observable
+  from every initial law, including unequal row variances and periodic chains.
+
+- [Original irreducible-chain confidence](IRREDUCIBLE_MARKOV_CONFIDENCE.md)
+  constructs the bias and native original row-variance budgets from graph data,
+  then gives empirical exponential and Bernstein tails, all-time Freedman bounds,
+  and self-normalized confidence, including periodic chains.
+
+- [Irreducible finite Poisson solutions and sampled averages](FINITE_IRREDUCIBLE_POISSON.md)
+  constructs unique original invariant laws and centered Poisson solutions from
+  native finite irreducibility, including periodic chains, then proves actual
+  sampled empirical limits from every initial probability.
+
+- [Native finite irreducibility and powered mixing](FINITE_PRIMITIVE_MIXING.md)
+  identifies original matrix powers with actual kernel powers and connects native
+  graph and counting-measure irreducibility. Original primitive or graph-and-holding
+  data construct unique invariant laws and every-horizon geometric bounds.
+
+- [Self-normalized martingale and sampled-chain confidence](MARTINGALE_SELF_NORMALIZED.md)
+  selects the radius from the actual predictable variance through a proved dyadic
+  cover and summable failure allocation. The bounds hold at all horizons without
+  a supplied variance budget, including original Markov row-variance sums.
+
+- [Time-uniform Freedman and sampled-chain bounds](MARTINGALE_FREEDMAN.md)
+  construct native exponential supermartingales from original bounded centered
+  increments and their actual predictable variance. Native optional stopping and
+  Ville control all-time crossings, including original Markov row-variance budgets.
+
+- [Variance-sensitive martingale and sampled-chain bounds](MARTINGALE_BERNSTEIN.md)
+  derive finite-horizon Bernstein tails from original conditional second moments.
+  Native conditional variance identifies actual Poisson innovation variances from
+  the original kernel rows; finite Doeblin rows construct all needed bounds.
+
+- [Actual-path Markov concentration](MARKOV_CONCENTRATION.md) derives explicit
+  two-sided empirical-average tails from original finite common-minorization
+  rows and every initial probability. The constructed Green-series bias has a
+  proved norm bound; shared original Poisson innovations and existing conditional
+  MGF machinery give Azuma–Hoeffding bounds with an endpoint correction.
+
+- [Actual-path Markov strong laws](MARKOV_STRONG_LAW.md) construct the invariant
+  law and Poisson bias from original finite common-minorization rows, then prove
+  almost-sure sampled empirical-average limits for every real observable and
+  every initial probability. Native martingale differences and ordered weighted
+  series convergence supply the shared strong-law engine; a bounded Poisson bias
+  also covers general standard-Borel kernels and periodic chain examples.
+
+- [Actual sampled laws and transport gluing](SAMPLED_LAWS_AND_GLUING.md) identify
+  every coordinate probability of the constructed Markov and stationary controlled
+  paths with the original kernel-law iterate, and transfer Wasserstein and weak
+  mixing estimates. Native disintegration constructs conditional-product triples
+  with prescribed original pair marginals; the native triangle interface reuses
+  the broader existing finite-measure Wasserstein-1 theorem.
+
+- [Couplings and Wasserstein mixing](COUPLING_MIXING.md) propagate existing
+  couplings through original joint kernels and derive geometric contraction of
+  actual marginal-law iterates. Original measurable random updates construct
+  synchronous couplings. Strict contraction and one finite noise-displacement
+  moment on a proper metric space construct a finite-moment invariant law,
+  prove its finite-moment uniqueness, and give geometric Wasserstein bounds and
+  weak convergence from every finite-first-moment initial law.
+
+- [Feller and Foster–Lyapunov invariant probabilities](FOSTER_LYAPUNOV.md) are
+  constructed from original weakly continuous kernel rows. Compact state spaces
+  need only an initial state; continuous inf-compact additive geometric drift
+  derives tightness and a finite moment for the selected invariant probability
+  on separable metric Borel spaces. Native Prokhorov and Portmanteau are reused.
+
+- [Strong Markov identities](STRONG_MARKOV.md) hold for actual constructed discrete
+  chain laws and stationary randomized controlled trajectories on standard Borel
+  spaces. Native stopping times may be unbounded and finite almost surely; every
+  bounded measurable future test has the prescribed conditional expectation.
 - The [Robbins–Monro recursion](../OptimizationDynamics/Dynamics/StochasticApproximation.lean)
   and its [almost-sure convergence theorem](../OptimizationDynamics/Convergence/StochasticApproximation/RobbinsMonro.lean)
   use one-point coercivity, conditionally centered oracle noise with a conditional
@@ -232,6 +339,14 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 
 ## Stability and convergence of iterates
 
+- [Nonlinear linearization](LINEARIZATION.md) derives a local basin, geometric
+  bounds on all actual iterates and Lyapunov neighborhood stability from the
+  derivative at a fixed point. A contracting positive derivative power suffices;
+  complex Banach spectral-radius data derive that power.
+- [Spectral-radius stability](LINEAR_STABILITY.md) characterizes norm decay of powers
+  and uniform geometric bounds for actual linear iterations on arbitrary complex
+  Banach spaces. Native Gelfand convergence supplies every positive rate strictly
+  above the spectral radius, including operators with large initial transients.
 - Summable additive errors preserve weak convergence for averaged fixed-point iteration.
   The Douglas–Rachford and Davis–Yin auxiliary iterates and both resolvent shadows converge
   weakly under this error model. In Davis–Yin the forward evaluation converges in norm.
@@ -247,7 +362,10 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
   agrees with classical trajectories with continuous velocity. Its graph-tested
   integral inequality characterizes the trajectory for each initial point in the
   closure of the domain. From a domain point, trajectories are locally absolutely
-  continuous. In finite dimensions the inclusion holds almost everywhere.
+  continuous and satisfy the inclusion almost everywhere on arbitrary real Hilbert spaces.
+  [Time-uniform convergence and native semiflow](CRANDALL_LIGGETT.md) give a derived
+  Euler error on each bounded time interval and joint time-state continuity.
+  The actual native semiflow can merge distinct states at a positive time.
   [Exponential formula](../OptimizationDynamics/Dynamics/MonotoneFlow/ImplicitEuler.lean) ·
   [Integral and strong solutions](../OptimizationDynamics/Dynamics/MonotoneFlow/Integral.lean)
 - In compatible anchored metric spaces, the discrete EVI gives unique proximal steps for
@@ -290,7 +408,7 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 | Operator splitting | Relative-error resolvent evaluations and inexact forward–backward and forward–backward–forward variants. |
 | Variational inequalities | Brézis-type weak-sequential pseudomonotone existence and further constraint qualifications for KKT beyond convex Slater. Topological, weakly compact, and pairwise pseudomonotone coercive existence are covered in the [minimax guide](MINIMAX.md). |
 | Primal–dual methods | Acceleration on the dual side, adaptive steps, and broader linear-rate regimes. |
-| Flows | Almost-everywhere strong solutions in infinite-dimensional Hilbert spaces, and EVI construction from infinite initial slope or for negative curvature. |
+| Flows | Nonautonomous perturbations of maximal-monotone evolution, and EVI construction from infinite initial slope or for negative curvature. |
 | Acceleration | Existence at the singular initial time and mesh convergence under the full original regularity hypotheses. |
 | Dynamical systems | Spectral stability and quantitative robustness of invariant sets. |
 | Stochastic approximation | High-probability bounds under weaker oracle assumptions and boundedness criteria for specific set-valued stochastic recursions. |
@@ -318,7 +436,30 @@ Run the examples together with `lake build OptimizationDynamicsExamples`.
 | Riemannian optimization | [Tangent-bundle gradients and retractions](../OptimizationDynamics/Geometry/Manifold/Gradient.lean) give uniqueness, the critical-point test, and the first-order pullback identity. The [retraction gradient bound](../OptimizationDynamics/Convergence/RiemannianGradient/Basic.lean) gives an `O(1/T)` best-iterate squared gradient bound. [Convex comparison segments](../OptimizationDynamics/Convergence/RiemannianGradient/Convex.lean) give an `O(1/n)` last-iterate objective bound when these segments reach a minimizer with uniformly bounded tangent length. The geodesic case takes exponential segments. | Construction of the exponential map, curvature comparison, gradient flow, and vector transport. |
 | Randomized block gradients | [Randomized coordinate guide](RANDOMIZED_COORDINATE.md): Actual sampled finite-block paths on existing PiLp products and product laws. Derived descent yields expected gradient-square summability, best expected O(1/T) residuals, PL geometric gaps, and convex O(1/n) gaps on bounded initial sublevels. Actual accelerated states with rational extrapolation and a derived Lyapunov estimate have O(1/n²) expected gaps without a radius bound. Actual monotone accelerated restarts use fresh disjoint epochs; convexity, block regularity and PL on complete blocks construct the needed minima. Every deterministic schedule has a derived product envelope, and a constructed fixed period halves expected gaps. A universal ruler schedule uses no PL input and has proved bucket counts, exact work and an eventual expected rate. Exact path and expectation regressions test sampling, momentum, acceptance, empty epochs and mixed schedules. | Adaptive sampling and history-dependent restart rules, composite coordinate steps, and sharper weighted-radius bounds. |
 | Information geometry and evolutionary dynamics | [Categorical Fisher geometry](../OptimizationDynamics/Geometry/Simplex/Fisher.lean) identifies replicator as the unique Fisher gradient on the zero-mass tangent space, gives the score variance identity, and differentiates the softmax of a score path to recover the replicator ODE. | General coordinate invariance and Fisher metrics, simplex invariance from ODE hypotheses, potential-game Lyapunov convergence and other evolutionary families. |
-| Wasserstein minimizing movements | [Quadratic transport cost](../OptimizationDynamics/ForMathlib/Probability/Wasserstein/Two.lean) reuses the coupling API and is finite for probabilities with finite second moments. [JKO](../OptimizationDynamics/Dynamics/OptimalTransport/JKO.lean) gives a variational step for a supplied finite energy, exact energy decrease, and a constant-step summed-cost bound. | Extended free-energy domains, minimizer existence, the metric gluing theory, continuum limits, and Fokker–Planck identification. |
+| Finite optimal transport | [Finite transport](FINITE_TRANSPORT.md) gives exact coupling feasibility, compact convex polytopes, arbitrary finite real-cost optima, zero-mass gluing, primal triangles and mass-scaled value perturbation. [Finite Kantorovich duality](FINITE_KANTOROVICH.md) constructs attained original dual values for signed costs and all zero/empty cases, with exact gaps and complementary slackness. [Entropic transport](ENTROPIC_TRANSPORT.md) constructs unique regularized optima, probability-mass bias bounds, a zero-regularization cost limit, and exact KL gaps with sufficient log-potential optimality. | Reverse Wasserstein convergence criteria, general measure-space strong duality, general measure entropy, further support-dependent potential necessity and general measure Sinkhorn convergence. |
+| Wasserstein robust optimization | [Native finite robust duality](WASSERSTEIN_ROBUST.md) constructs an actual worst-case probability, exact row-max potential and minimizing multiplier over the original W1 ball, with equality of attained values and native complementary slackness. Radius zero and zero source atoms are included; original two-point regressions compute exact costs, a worst-case value and selected multiplier. | Continuous-state/noncompact ambiguity sets, unbounded payoffs, other Wasserstein orders, statistical calibration and numerical guarantees. |
+| Schrödinger path bridges | [Native finite path bridges](SCHRODINGER_BRIDGES.md) construct a unique actual full-path native KL minimizer with prescribed native endpoint laws, actual endpoint density and native Pythagorean identity. Original positive Markov rows give derived stochastic Doob transitions and an identified native composition-product bridge, compared against all feasible path laws. | Infinite/general path spaces, zero-support reference and endpoints, continuous-time diffusion bridges, general multi-step Markov presentations and bridge algorithms. |
+| Native measure variational inequalities | [General probability VIs](GENERAL_MEASURE_VARIATIONAL_INEQUALITIES.md) construct solutions for arbitrary weak-to-uniform continuous fields over every native probability on compact metric Borel states, derive continuous interaction-kernel fields, pointwise/ae/attained-state optimality and strict measure-monotonicity full-law uniqueness. [Moment-energy VIs](MEASURE_VARIATIONAL_INEQUALITIES.md) retain exact native energy gaps and feature-moment uniqueness. Infinite-state nonsymmetric interactions, a discontinuous-field failure and an identified native uniform solution test the hypotheses. | Noncompact states with coercivity or moment constraints, further feasible measure constraints, weaker field regularity and quantitative algorithms. |
+| Measure coupling gluing and W1/W2 geometry | [Measure gluing](WASSERSTEIN_GLUING.md) constructs finite standard-Borel joint laws and W1 triangles, including zero/empty cases. [The W1 metric](WASSERSTEIN_ONE.md) proves separation, constructs a genuine finite-first-moment metric with original transport distances, basepoint isometries and Dirac embeddings, and proves its native probability projection weakly continuous. [W2 geometry](WASSERSTEIN_TWO.md) has the actual square-root triangle, probability separation and second-moment metric with original squared cost, basepoint and Dirac isometries, a 1-Lipschitz derived W1 inclusion and a weakly continuous native probability projection. Real unbundled W1 triangle and separation require explicit extended-cost finiteness, with checked counterexamples. [W1](WASSERSTEIN_ONE_COMPLETENESS.md) and [W2 completeness](WASSERSTEIN_TWO_COMPLETENESS.md) construct actual limits and finite output moments on complete second-countable Borel metric states. | Reverse weak-plus-moment convergence criteria, general Wp geometry and strong duality; no general JKO existence or PDE limit is inferred. |
+| Native real Gaussian Brenier transport | [Given native Gaussian endpoints](GAUSSIAN_BRENIER.md) derive source absolute continuity, an actual continuous convex-gradient map to the original target, native Monge/Kantorovich attainment, exact original quadratic transport cost, full optimal-coupling uniqueness and almost-everywhere optimal-map uniqueness. Every original coupling's moments and integrability are derived; Dirac targets are allowed. Native reflected and independent competitors have computed strictly higher costs. | General absolutely continuous sources, arbitrary target laws, higher-dimensional Gaussian matrix transport and the general multidimensional Brenier theorem. |
+| Actual finite Sinkhorn scaling | [Positive original scalings and actual alternating plans](SINKHORN.md) derive factor existence, respective exact marginals, optimizer positivity and log potentials, entrywise geometric bounds and convergence of both actual intermediate plan sequences to the existing entropic optimizer. Positive equal finite masses and signed finite costs are allowed. | Zero supports, general measure kernels, extended costs, stabilized or inexact numerical updates and sharper constants. |
+| General measure transport and potential energies | [Polish transport](POLISH_TRANSPORT.md) proves weak compactness of fixed-marginal probability couplings, weak lower semicontinuity of actual extended nonnegative cost integrals, and constructed optimal couplings for every lower-semicontinuous cost on complete second-countable Borel metric states, including infinite values. Both original W1/W2 infima are attained. The same integral theorem proves weak lower semicontinuity and closed sublevels of actual extended potential energies. | Signed-cost and non-Polish extensions, strong duality, optimal maps, entropy, interaction energies, coercivity and general JKO existence. |
+| Constructed W2 displacement curves | [Displacement geodesics](DISPLACEMENT_GEODESICS.md) constructs actual affine push-forwards of proved optimal couplings on separable real Banach states, derives finite moments, endpoints, exact constant speed, native weak continuity and intrinsic rebasing. Actual extended nonnegative measurable convex potential integrals obey a derived displacement inequality; tests guard optimality and convexity with genuine counterexamples. | General geodesic-state constructions, entropy/interaction displacement convexity and JKO/PDE limits. The separate anchored Hilbert geometry is recorded below. |
+| Wasserstein minimizing movements | [Quadratic transport cost](../OptimizationDynamics/ForMathlib/Probability/Wasserstein/Two.lean) reuses the coupling API and is finite for probabilities with finite second moments. [JKO](../OptimizationDynamics/Dynamics/OptimalTransport/JKO.lean) gives a variational step for a supplied finite energy, exact energy decrease, and a constant-step summed-cost bound. [The metric bridge](../OptimizationDynamics/Dynamics/OptimalTransport/Metric.lean) identifies its exact penalty and entire feasible set with the constructed W2 metric domain. [Actual anchored Hilbert W2 geometry](ANCHORED_WASSERSTEIN.md) supplies the squared-distance defect, finite-potential domain convexity and the original-step discrete EVI. [Constructed potential JKO steps](POTENTIAL_JKO.md) are actual unique minimizers for continuous nonnegative convex potentials with a quadratic upper bound, with derived integrability and actual prox push-forward laws. [Extended potential JKO](EXTENDED_JKO.md) constructs unique actual extended-energy minimizers for continuous nonnegative convex real potentials with arbitrary growth, including infinite-energy inputs. | Hard point-potential domains, signed and entropy/interaction free energies, broader nonconvex minimizer existence, continuum limits and Fokker–Planck identification. |
+| First-order real mean-field PDEs and master values | [Original L² controls and native P2 populations](FIRST_ORDER_MEAN_FIELD_GAMES.md) construct unique original control states and optima, actual controlled population laws, W2 continuity, coupled HJB–weak-Fokker–Planck verification and an attained first-order master value with its coherent native Lions derivative. Native changing-law, kinetic-cost and Schwartz-test calculations check the scope. | Nonzero diffusion, nonlinear or multidimensional games, running population coupling, general common-noise PDE/master systems, higher Lions derivatives, master uniqueness and stochastic learning. |
+| Original common-noise mean-field games | [Actual conditional populations and progressive best responses](COMMON_NOISE_MEAN_FIELD_GAMES.md) construct native P2 population kernels from original canonical Wiener and initial-state probability, identify conditional state laws given the full common history, construct original progressive controls and physical integral states, and prove an attained expected minimum against every original finite-cost feasible deviation. The resulting coupled equilibrium has almost-sure optimal-control and full-horizon state uniqueness for its fixed population. Native random-law, Gaussian-mean and original-cost calculations check the scope. | General stochastic HJB/forward SPDEs, common-noise master equations, idiosyncratic diffusion, nonlinear or multidimensional games, running couplings, general equilibrium uniqueness, additional private randomization and finite-player limits. |
+| Discounted mean-field quartic mirror descent | [Original occupancy mirror updates](MEAN_FIELD_MIRROR_DESCENT.md) construct actual constrained quartic prox steps from the original discounted flow polytope, preserve feasibility and population mass, and reconstruct exact realizing policies. Convex original potential and Lipschitz original frozen costs give actual `O(1/n)` potential error and `O(1/√n)` last-iterate bounds against every original full-history representative-agent deviation, with objective convergence to a constructed equilibrium value. Native controlled-game calculations identify the first update, policy, positive deviation and value limit. | Nonpotential, nonsmooth or stochastic learning, population-dependent transitions, intrinsic measure geometry, continuous-state/PDE learning, physical-time population evolution and policy convergence. |
+| Interacting Gaussian particles and chaos | [Original mean-feedback particles](GAUSSIAN_PARTICLE_CHAOS.md) use the actual native empirical probability, product Gaussian initial population and fresh Gaussian noises. Exact kernel intertwining derives every original native particle marginal, its common-shift mixture and distinct-particle covariance. The original nonlinear population law stays Gaussian. Strict feedback gives uniform-time `O(N⁻¹ᐟ²)` W1 error in the product maximum metric and native weak fixed-coordinate chaos along every time schedule. | General state feedback, nonlinear or controlled interactions, nonstationary or non-Gaussian initial populations, continuous time, path-space chaos, empirical-law concentration and finite-player deviation guarantees. |
+| Discrete McKean–Vlasov dynamics | [Actual law-dependent updates](MCKEAN_VLASOV.md) derive finite next moments and nonlinear W1 sensitivity from original point updates and one anchor noise moment. Native Ionescu–Tulcea constructs self-consistent infinite paths with the original full-history next-state kernels. Strict combined sensitivity and proved W1 completeness construct a unique nonlinear stationary P1 law, original geometric W1 bounds and native weak convergence of actual sampled laws. Gaussian mean feedback and a unit-sensitivity failure test the exact scope. | Continuous-time SDE/PDE dynamics, weaker regularity, controlled equilibria, general interacting approximations beyond the separate Gaussian mean-feedback case, derivatives of these nonlinear law dynamics and general nonlinear common-noise population laws. |
+| Real law lifts and Lions derivatives | [Actual native L² laws](LIONS_DERIVATIVES.md) construct every real P2 law, prove a one-Lipschitz law map into W2 and derive coherent original mean, second-moment and variance derivatives with almost-everywhere uniqueness, sum and chain rules. Actual push-forward paths have a W2 displacement bound and scalar directional derivative. | Vector/Hilbert states, higher and intrinsic calculus, a fixed atomless-reference equivalence, nonlinear law-evolution derivatives and master/common-noise systems. |
+| Law-dependent finite mean-field games | [Original continuous costs and stochastic transition rows](LAW_DEPENDENT_MFG.md) construct a self-consistent normalized discounted population, optimal occupancy and actual policy beating every frozen-population full-history deviation. Native Bellman continuity and the closed response graph are proved from original data. | General measurable and continuous-time/PDE games, dynamic population paths, finite-player approximation, potential/planner and learning extensions. |
+| Native finite-population approximation | [Original empirical pairwise games](FINITE_POPULATION_APPROXIMATION.md) construct a native kernel-VI law giving actual mixed approximate Nash profiles for all positive finite sizes, with exact self-interaction correction and error `4‖k‖/N`. Actual empirical continuous observables have mean squared error `Varμ(f)/N`, native Chebyshev bounds and deviation probabilities tending to zero. A weighted diagonal game has a strictly profitable `1/(3N)` deviation. | General controlled and nonlinear population games, common noise, interacting approximation beyond the separate Gaussian mean-feedback case, uniform empirical metric concentration and stronger empirical convergence. |
+| Finite potential games and planning | [Actual scalar potentials and social objectives](FINITE_POTENTIAL_GAMES.md) have computed derivatives, constructed minimizing occupancies and stationary policies, full-history representative-agent guarantees, convex optimization–equilibrium equivalences, non-strict monotonicity, and the derived planner externality correction. | Potential and planner optimization with population-dependent dynamics, time-dependent/PDE and continuous-state potential/control formulations, and finite-player approximation. |
+| Wasserstein barycenters | [Actual compact-state barycenters](WASSERSTEIN_BARYCENTERS.md) constructs a finite-objective minimum over the entire original second-moment measure domain and an actual weighted squared-W2-distance minimum, from original finite weights and probability targets. Zero weights and empty target families are included. | Noncompact-state existence, uniqueness, structural characterization, stability and approximation algorithms. |
+| Coercive weak PDE control | [Constructed variational control](P2_FORMALIZATION.md) gives weak state and transposed adjoint solvers, actual control-to-state and reduced derivatives, necessary and sufficient control optimality, unique regularized optima on closed convex Hilbert control sets, Galerkin orthogonality and Céa best approximation, and optimal-control perturbation bounds. [Galerkin optimization](GALERKIN_OPTIMIZATION.md) constructs actual projected-gradient paths and their optima with rate and prefactor independent of the trial space, from original weak problem data. | Further Sobolev and boundary realizations, evolution equations, state constraints, finite-element rates, coordinate norms and inexact optimization solves, and shape/topology optimization. |
+| Concrete whole-space Sobolev control | [Actual H² elliptic states and controls](SOBOLEV_ELLIPTIC_CONTROL.md) identify `I-(2π)⁻²Δ` with the native Bessel potential, construct H² states from complex L² loads and prove uniqueness among all tempered distributions. The original feasible-pair H² tracking cost has a derived reduced derivative, control VI and constructed unique optimum on nonempty closed convex real Hilbert control sets. An interval load gives distinct actual states and active constrained optima. | Bounded-domain H¹ formulations, traces, boundary controls, physical L² tracking and concrete PDE adjoints, evolution equations, pointwise state constraints and concrete finite elements. |
+| Physical Sobolev state constraints | [Actual H² state moments and complementary multipliers](SOBOLEV_STATE_CONSTRAINTS.md) compute the physical observations from original Schwartz tests and PDE data, construct a unique original feasible-pair optimum with positive regularization, and construct finite nonnegative complementary multipliers under strict physical feasibility. Native active, inactive, infeasible, empty and redundant constraints test the scope. | Pointwise and bounded-domain state constraints, physical L² tracking, PDE adjoint multipliers and infinite-dimensional constraint multipliers. |
+| Physical interval shape optimization | [Original moving Poisson domains](INTERVAL_SHAPE_OPTIMIZATION.md) have constructed classical states, uniqueness throughout the physical interval, original domain-integral tracking costs, actual domain deformations, native material/Eulerian state derivatives and differentiated moving-boundary PDE data. The derived exact cost gap constructs an actual optimal shape and compares against every original classical feasible pair, with unique optimal length. | General or multidimensional shapes, weak Sobolev states and traces, general shape compactness/existence, adjoint/Hadamard sensitivity, nonlinear PDEs, algorithms and topology/material design. |
 | Langevin | [Synchronous ULA](../OptimizationDynamics/Convergence/Langevin/Synchronous.lean) couples two Euler recursions with the same increments and bounds their squared separation by `(1 − 2hμ + h²L²)ⁿ` times the initial separation. The [Euler scheme](../OptimizationDynamics/Dynamics/Langevin.lean) recovers gradient descent when the increments vanish. | Gaussian sampling models, invariant measures, the SDE, and discretization bias. |
 | Bandits | [EXP3](../OptimizationDynamics/Convergence/OnlineLearning/Exp3.lean) proves the expected regret bound `log(K)/η + η T K/2` through the actual history-indexed finite sampling tree for nonanticipating losses in `[0,1]`. | High-probability adversarial regret, stochastic-bandit UCB, and Thompson sampling. |
 | Distributed consensus | [Consensus](../OptimizationDynamics/Convergence/Consensus/Geometric.lean) gives arithmetic-average conservation for doubly stochastic matrices and a supremum-norm factor `(1 − Kδ)ⁿ` when every entry is at least `δ`. | Time-varying mixing conditions, gradient tracking, and decentralized optimization. |

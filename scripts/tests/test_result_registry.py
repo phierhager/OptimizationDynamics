@@ -1,6 +1,7 @@
 """Exercise durable citations, real Git evidence, and approval and publication failure cases."""
 
 import copy
+import datetime as dt
 import hashlib
 import io
 import json
@@ -220,6 +221,69 @@ def test_deprecated_provenance_alias_does_not_allocate_a_second_identity(
     assert evidence["results"][0]["decl"] == old
     assert sync(root, catalogue, evidence) == 0
     validate(root, catalogue, reviews, policy, publications, evidence=evidence)
+
+
+def test_proposition_instance_keeps_source_identity_and_history(candidate: Candidate) -> None:
+    root, catalogue, reviews, policy, publications, evidence = candidate
+    path = root / "OptimizationDynamics/Test.lean"
+    source = b"instance test_complete : CompleteSpace Real := inferInstance\n"
+    path.write_bytes(source)
+    source_commit = commit(root, "Fixture named proposition instance")
+    row = {
+        **evidence["results"][0],
+        "decl": "OptimizationDynamics.test_complete",
+        "docstring": "The real numbers are complete.",
+        "formal_statement": "CompleteSpace Real",
+        "source_sha256": hashlib.sha256(source).hexdigest(),
+        "statement_fingerprint": digest("fixture-completeness-proposition"),
+    }
+    row.update(registry.semantic_signature(row, {}, []))
+    instance_evidence = {**evidence, "commit": source_commit, "results": [row]}
+    assert sync(root, catalogue, instance_evidence) == 1
+    record = next(r for r in catalogue["results"] if r["current_declaration"] == row["decl"])
+    assert record["introduced"]["commit"] == source_commit
+    assert record["introduced"]["declaration_token"] == "test_complete"
+    validate(root, catalogue, reviews, policy, publications)
+    before = copy.deepcopy(catalogue)
+    assert sync(root, catalogue, instance_evidence) == 0
+    preserve_history(before, catalogue, reviews)
+    validate(root, catalogue, reviews, policy, publications)
+
+
+@pytest.mark.parametrize("keyword", ["theorem", "lemma", "instance"])
+def test_introduction_excludes_narrative_and_earlier_comment_mentions(
+    candidate: Candidate, keyword: str
+) -> None:
+    root, _, _, _, _, evidence = candidate
+    path = root / "OptimizationDynamics/Test.lean"
+    mentions = (
+        "/- theorem actual_result : True := trivial\n"
+        "   /- instance actual_result : CompleteSpace Real := inferInstance -/ -/\n"
+        "-- lemma actual_result : True := trivial\n"
+        'def narrative : String := "escaped \\" theorem actual_result : True"\n'
+        'def rawNarrative : String := r##"bare " theorem actual_result : True"##\n'
+        "def quote : Char := '\"'\n"
+    )
+    path.write_text(mentions)
+    comment_commit = commit(root, "Fixture declaration mentions without a declaration")
+    declaration = (
+        "instance actual_result : CompleteSpace Real := inferInstance\n"
+        if keyword == "instance"
+        else f"{keyword} actual_result : True := trivial\n"
+    )
+    source = mentions + "/-- The theorem constructs a checked object. -/\n" + declaration
+    path.write_text(source)
+    source_commit = commit(root, "Fixture actual named declaration")
+    row = {
+        **evidence["results"][0],
+        "decl": "OptimizationDynamics.actual_result",
+        "line": len(mentions.splitlines()) + 1,
+        "end_line": len(source.splitlines()),
+    }
+    first = registry.introduction(root, row)
+    assert first["declaration_token"] == "actual_result"
+    assert first["commit"] == source_commit != comment_commit
+    assert len(registry.lean_declaration_code(source).splitlines()) == len(source.splitlines())
 
 
 def test_statement_change_requires_new_revision_and_reviews(candidate: Candidate) -> None:
@@ -1741,3 +1805,374 @@ def test_withdrawal_preserves_archived_citations_without_publishing_candidates(
         page = tmp_path / "withdrawn-catalogue" / record["id"] / "v1.html"
         assert publication["doi"] in page.read_text()
         assert "Fixture withdrawal" in page.read_text()
+
+
+@pytest.fixture
+def source_locator_candidate(
+    candidate: Candidate,
+    request: pytest.FixtureRequest,
+) -> tuple[Candidate, Json]:
+    root, catalogue, _, _, _, evidence = candidate
+    path = root / "OptimizationDynamics/Test.lean"
+    mentions = (
+        "/-- A theorem for natural numbers; theorem audited_result is discussed here. -/\n"
+        'def narrative : String := "theorem audited_result : True"\n'
+        'def rawNote : String := r##"lemma audited_result : True"##\n'
+    )
+    path.write_text(mentions)
+    narrative_commit = commit(root, "Fixture narrative before the named declaration")
+    if getattr(request, "param", False):
+        path.unlink()
+        commit(root, "Fixture deletion before the actual code declaration")
+    source = (
+        mentions + "namespace OptimizationDynamics\n"
+        "/-- The actual named natural-number identity. -/\n"
+        "theorem audited_result (n : Nat) : n = n := rfl\n"
+        "end OptimizationDynamics\n"
+    )
+    path.write_text(source)
+    proof_commit = commit(root, "Fixture actual audited declaration")
+    row = evidence["results"][0]
+    row.update(
+        decl="OptimizationDynamics.audited_result",
+        line=len(mentions.splitlines()) + 2,
+        end_line=len(source.splitlines()) - 1,
+        source_sha256=hashlib.sha256(source.encode()).hexdigest(),
+    )
+    evidence["commit"] = proof_commit
+    catalogue["results"] = []
+    sync(root, catalogue, evidence)
+    record = catalogue["results"][0]
+    record["introduced"].update(
+        commit=narrative_commit,
+        date=registry.commit_date(root, narrative_commit),
+        declaration_token="for",
+    )
+    ledger = {
+        "schema_version": 1,
+        "addenda": [
+            {
+                "result_id": record["id"],
+                "proof_revision": 1,
+                "original_introduction": copy.deepcopy(record["introduced"]),
+                "proof": copy.deepcopy(record["revisions"][0]["proof"]),
+                "history_commit": proof_commit,
+                "audited_introduction": {
+                    "commit": proof_commit,
+                    "date": registry.commit_date(root, proof_commit),
+                    "path": row["path"],
+                    "declaration_token": "audited_result",
+                    "scope": "first-matching-code-declaration-in-public-path-history",
+                },
+                "audited_on": registry.commit_date(root, proof_commit),
+                "method": "lean-code-source-audit-v1",
+            }
+        ],
+    }
+    return candidate, ledger
+
+
+def test_source_locator_addendum_keeps_original_record_and_ignores_narrative(
+    source_locator_candidate: tuple[Candidate, Json],
+) -> None:
+    (root, catalogue, reviews, policy, publications, evidence), ledger = source_locator_candidate
+    before = registry.canonical(catalogue)
+    record = catalogue["results"][0]
+    before_subject = subject(record, record["revisions"][0])
+    registry.validate_source_evidence(root, catalogue, ledger)
+    write_json(root / "registry/source-evidence.json", ledger)
+    validate(root, catalogue, reviews, policy, publications, evidence=evidence)
+    assert registry.load_source_evidence(root) == ledger
+    assert ledger["addenda"][0]["audited_introduction"]["commit"] != record["introduced"]["commit"]
+    assert registry.canonical(catalogue) == before
+    assert subject(record, record["revisions"][0]) == before_subject
+    assert record["introduced"]["declaration_token"] == "for"
+
+
+@pytest.mark.parametrize(
+    "mutation",
+    [
+        "unknown-id",
+        "revision",
+        "original",
+        "proof-hash",
+        "proof-range",
+        "token",
+        "path",
+        "date",
+        "before-evidence",
+        "method",
+        "unknown-field",
+        "duplicate",
+        "comment-commit",
+        "anchor-before-proof",
+    ],
+)
+def test_source_locator_rejects_forged_or_conflicting_evidence(
+    source_locator_candidate: tuple[Candidate, Json],
+    mutation: str,
+) -> None:
+    (root, catalogue, _, _, _, _), ledger = source_locator_candidate
+    entry = ledger["addenda"][0]
+    if mutation == "unknown-id":
+        entry["result_id"] = "ODR-" + "0" * 32
+    elif mutation == "revision":
+        entry["proof_revision"] = 2
+    elif mutation == "original":
+        entry["original_introduction"]["declaration_token"] = "different"
+    elif mutation == "proof-hash":
+        entry["proof"]["source_sha256"] = "0" * 64
+    elif mutation == "proof-range":
+        entry["proof"]["line"] += 1
+    elif mutation == "token":
+        entry["audited_introduction"]["declaration_token"] = "for"
+    elif mutation == "path":
+        entry["audited_introduction"]["path"] = "OptimizationDynamics/Other.lean"
+    elif mutation == "date":
+        entry["audited_introduction"]["date"] = "1900-01-01"
+    elif mutation == "before-evidence":
+        entry["audited_on"] = "1900-01-01"
+    elif mutation == "method":
+        entry["method"] = "human-novelty-review"
+    elif mutation == "unknown-field":
+        entry["reviewer"] = "invented-review"
+    elif mutation == "duplicate":
+        ledger["addenda"].append(copy.deepcopy(entry))
+    elif mutation == "comment-commit":
+        entry["audited_introduction"].update(
+            commit=entry["original_introduction"]["commit"],
+            date=entry["original_introduction"]["date"],
+        )
+    else:
+        entry["history_commit"] = entry["original_introduction"]["commit"]
+    with pytest.raises(ValueError):
+        registry.validate_source_evidence(root, catalogue, ledger)
+
+
+@pytest.mark.parametrize("mutation", ["hash", "range", "binding"])
+def test_source_locator_independently_checks_immutable_source_and_binding(
+    source_locator_candidate: tuple[Candidate, Json],
+    mutation: str,
+) -> None:
+    (root, catalogue, _, _, _, _), ledger = source_locator_candidate
+    record = catalogue["results"][0]
+    entry = ledger["addenda"][0]
+    if mutation == "hash":
+        record["revisions"][0]["proof"]["source_sha256"] = "0" * 64
+    elif mutation == "range":
+        record["revisions"][0]["proof"]["end_line"] = 1000
+    else:
+        record["bindings"] = ["Other.unrelated"]
+    entry["proof"] = copy.deepcopy(record["revisions"][0]["proof"])
+    with pytest.raises(ValueError):
+        registry.validate_source_evidence(root, catalogue, ledger)
+
+
+def test_source_locator_history_is_anchored_and_rejects_a_later_code_occurrence(
+    source_locator_candidate: tuple[Candidate, Json],
+) -> None:
+    (root, catalogue, _, _, _, _), ledger = source_locator_candidate
+    path = root / "OptimizationDynamics/Test.lean"
+    path.write_text(path.read_text() + "-- Later unrelated source edit.\n")
+    later = commit(root, "Fixture later code occurrence")
+    registry.validate_source_evidence(root, catalogue, ledger)
+    forged = copy.deepcopy(ledger)
+    forged["addenda"][0]["history_commit"] = later
+    forged["addenda"][0]["audited_introduction"].update(
+        commit=later, date=registry.commit_date(root, later)
+    )
+    with pytest.raises(ValueError, match="first code occurrence"):
+        registry.validate_source_evidence(root, catalogue, forged)
+    path.write_text("-- The current source has moved; immutable proof remains available.\n")
+    commit(root, "Fixture changed current path")
+    registry.validate_source_evidence(root, catalogue, ledger)
+
+
+@pytest.mark.parametrize("source_locator_candidate", [True], indirect=True)
+def test_source_locator_skips_deleted_paths_before_actual_code(
+    source_locator_candidate: tuple[Candidate, Json],
+) -> None:
+    (root, catalogue, _, _, _, _), ledger = source_locator_candidate
+    registry.validate_source_evidence(root, catalogue, ledger)
+
+
+@pytest.mark.parametrize("mutation", ["delete", "rewrite", "prepend", "reorder"])
+def test_source_locator_history_is_append_only(
+    source_locator_candidate: tuple[Candidate, Json],
+    mutation: str,
+) -> None:
+    _, ledger = source_locator_candidate
+    other = copy.deepcopy(ledger["addenda"][0])
+    other["result_id"] = "ODR-" + "0" * 32
+    previous = copy.deepcopy(ledger)
+    previous["addenda"].append(other)
+    current = copy.deepcopy(previous)
+    registry.preserve_source_evidence(ledger, previous)
+    if mutation == "delete":
+        current["addenda"].pop()
+    elif mutation == "rewrite":
+        current["addenda"][0]["audited_on"] = "1900-01-01"
+    elif mutation == "prepend":
+        current["addenda"].insert(0, copy.deepcopy(other))
+    else:
+        current["addenda"].reverse()
+    with pytest.raises(ValueError, match="history"):
+        registry.preserve_source_evidence(previous, current)
+
+
+@pytest.mark.parametrize("deletion", ["empty", "missing"])
+def test_cli_base_protects_source_locator_evidence_even_when_optional(
+    source_locator_candidate: tuple[Candidate, Json],
+    monkeypatch: pytest.MonkeyPatch,
+    deletion: str,
+) -> None:
+    (root, catalogue, _, _, _, _), ledger = source_locator_candidate
+    write_json(root / "registry/catalogue.json", catalogue)
+    write_json(root / "registry/publication-intents.json", {"schema_version": 1, "intents": []})
+    target = root / "registry/source-evidence.json"
+    write_json(target, ledger)
+    baseline = commit(root, "Fixture committed audited evidence")
+    monkeypatch.setattr(registry, "ROOT", root)
+    assert registry.main(["validate", "--base", baseline]) == 0
+    if deletion == "empty":
+        write_json(target, {"schema_version": 1, "addenda": []})
+    else:
+        target.unlink()
+    assert registry.main(["validate", "--base", baseline]) == 1
+
+
+def test_source_locator_rendering_exports_separate_evidence_and_preserves_citations(
+    source_locator_candidate: tuple[Candidate, Json],
+    tmp_path: Path,
+) -> None:
+    (root, catalogue, reviews, policy, publications, _), ledger = source_locator_candidate
+    record, rev = clear_metadata(catalogue, reviews)
+    before, after = tmp_path / "before", tmp_path / "after"
+    originals = {
+        name: (root / "registry" / name).read_bytes()
+        for name in ("catalogue.json", "reviews.json", "publications.json", "policy.json")
+    }
+    frozen_subject = subject(record, rev)
+    build_catalogue(root, before, catalogue, reviews, policy, publications=publications)
+    write_json(root / "registry/source-evidence.json", ledger)
+    build_catalogue(root, after, catalogue, reviews, policy, publications=publications)
+    directory = after / record["id"]
+    html = (directory / "v1.html").read_text()
+    assert "Audited declaration locator" in html and "Retained historical token" in html
+    assert "audited_result" in html and "immutable proof v1" in html
+    assert "not mathematical priority" in html and ledger["addenda"][0]["history_commit"] in html
+    assert json.loads((after / "source-evidence.json").read_text()) == ledger
+    assert json.loads((directory / "source-evidence.json").read_text()) == ledger
+    for name in (
+        "catalogue.json",
+        "results.bib",
+        "results.csl.json",
+        "reviews.json",
+        "publications.json",
+    ):
+        assert (before / name).read_bytes() == (after / name).read_bytes()
+    for name in ("v1.json", "v1.bib", "v1.csl.json", "v1.cff"):
+        assert (before / record["id"] / name).read_bytes() == (directory / name).read_bytes()
+    assert subject(record, rev) == frozen_subject
+    for name, data in originals.items():
+        assert (root / "registry" / name).read_bytes() == data
+
+
+def test_source_locator_loading_rejects_duplicate_json_keys_and_empty_invalid_schema(
+    candidate: Candidate,
+) -> None:
+    root = candidate[0]
+    assert registry.load_source_evidence(root) == {"schema_version": 1, "addenda": []}
+    path = root / "registry/source-evidence.json"
+    path.write_text('{"schema_version":1,"schema_version":1,"addenda":[]}')
+    with pytest.raises(ValueError, match="Duplicate JSON key"):
+        registry.load_source_evidence(root)
+    with pytest.raises(ValueError):
+        registry.validate_source_evidence(
+            root, candidate[1], {"schema_version": True, "addenda": []}
+        )
+
+
+@pytest.mark.parametrize("selector", ["--id", "--ids"])
+def test_cli_source_audit_appends_git_evidence_without_changing_scholarly_records(
+    source_locator_candidate: tuple[Candidate, Json],
+    monkeypatch: pytest.MonkeyPatch,
+    selector: str,
+) -> None:
+    (root, catalogue, _, _, _, _), expected = source_locator_candidate
+    write_json(root / "registry/catalogue.json", catalogue)
+    write_json(root / "registry/publication-intents.json", {"schema_version": 1, "intents": []})
+    retained = {path: path.read_bytes() for path in (root / "registry").glob("*.json")}
+    record = catalogue["results"][0]
+    before_subject = subject(record, record["revisions"][0])
+    monkeypatch.setattr(registry, "ROOT", root)
+    selected = record["id"] if selector == "--id" else f" {record['id']}, {record['id']} "
+    assert registry.main(["audit-source", selector, selected]) == 0
+    actual = registry.load_source_evidence(root)
+    assert len(actual["addenda"]) == 1
+    for key, value in expected["addenda"][0].items():
+        if key != "audited_on":
+            assert actual["addenda"][0][key] == value
+    assert actual["addenda"][0]["audited_on"] == dt.datetime.now(dt.UTC).date().isoformat()
+    for path, data in retained.items():
+        assert path.read_bytes() == data
+    assert subject(record, record["revisions"][0]) == before_subject
+
+
+@pytest.mark.parametrize("selection", ["none", "unknown", "both"])
+def test_cli_source_audit_rejects_invalid_selection_without_writing(
+    source_locator_candidate: tuple[Candidate, Json],
+    monkeypatch: pytest.MonkeyPatch,
+    selection: str,
+) -> None:
+    (root, catalogue, _, _, _, _), _ = source_locator_candidate
+    write_json(root / "registry/catalogue.json", catalogue)
+    monkeypatch.setattr(registry, "ROOT", root)
+    rid = catalogue["results"][0]["id"]
+    if selection == "none":
+        options: list[str] = []
+    elif selection == "unknown":
+        options = ["--ids", f"{rid},ODR-{'0' * 32}"]
+    else:
+        options = ["--id", rid, "--ids", rid]
+    assert registry.main(["audit-source", *options]) == 1
+    assert not (root / "registry/source-evidence.json").exists()
+
+
+def test_cli_repeated_source_audit_retains_literal_bytes_and_history_anchor(
+    source_locator_candidate: tuple[Candidate, Json],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    (root, catalogue, _, _, _, _), ledger = source_locator_candidate
+    write_json(root / "registry/catalogue.json", catalogue)
+    write_json(root / "registry/publication-intents.json", {"schema_version": 1, "intents": []})
+    target = root / "registry/source-evidence.json"
+    retained = json.dumps(ledger, separators=(",", ":")).encode()
+    target.write_bytes(retained)
+    baseline = commit(root, "Fixture immutable audit snapshot")
+    (root / "docs/later.md").write_text("Later unrelated documentation.\n")
+    later = commit(root, "Fixture new history after source audit")
+    assert later != ledger["addenda"][0]["history_commit"]
+    monkeypatch.setattr(registry, "ROOT", root)
+    assert (
+        registry.main(["audit-source", "--id", catalogue["results"][0]["id"], "--base", baseline])
+        == 0
+    )
+    assert target.read_bytes() == retained
+
+
+def test_catalogue_gzip_roundtrip_and_git_show_fallback(candidate: Candidate) -> None:
+    root, catalogue, _, _, _, _ = candidate
+    legacy = root / "registry/catalogue.json"
+    write_json(legacy, catalogue)
+    registry.write_catalogue(root, catalogue)
+    gz = root / "registry/catalogue.json.gz"
+    assert gz.exists()
+    assert not legacy.exists()
+    first_bytes = gz.read_bytes()
+    registry.write_catalogue(root, catalogue)
+    assert gz.read_bytes() == first_bytes
+    assert registry.load(root, "catalogue") == catalogue
+    ref = commit(root, "Fixture gzipped catalogue")
+    assert registry.git_show_catalogue(root, ref) == catalogue
+    assert registry.git_show_catalogue(root, "nonexistent-ref") is None

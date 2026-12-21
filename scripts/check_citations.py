@@ -21,6 +21,7 @@ produced by it). The script fails if
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import re
 import subprocess
@@ -581,9 +582,15 @@ def main(argv: list[str] | None = None) -> int:
     project = _read(ROOT / "docs" / "project.toml")
     paper_keys = set(tomllib.loads(project).get("papers", {})) if project else set()
     registry_path = ROOT / "registry/catalogue.json"
+    registry_gz_path = ROOT / "registry/catalogue.json.gz"
     registry_keys = set()
-    if registry_path.exists():
-        catalogue = json.loads(registry_path.read_text(encoding="utf-8"))
+    if registry_path.exists() or registry_gz_path.exists():
+        raw_catalogue = (
+            registry_path.read_bytes()
+            if registry_path.exists()
+            else gzip.decompress(registry_gz_path.read_bytes())
+        )
+        catalogue = json.loads(raw_catalogue.decode("utf-8"))
         registry_keys = {
             reference["key"]
             for result in catalogue["results"]

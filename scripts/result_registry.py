@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import copy
 import datetime as dt
+import gzip
 import hashlib
 import json
 import os
@@ -18,7 +19,7 @@ import urllib.request
 import uuid
 from collections.abc import Callable
 from pathlib import Path
-from typing import Any, TypeVar, cast
+from typing import IO, Any, TypeVar, cast
 from urllib.parse import urlsplit
 
 from bibtex import parse
@@ -44,6 +45,42 @@ def write_json(path: Path, value: object) -> None:
     """Write human-reviewable, deterministic JSON."""
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def write_catalogue(root: Path, catalogue: Json) -> None:
+    """Write the catalogue as deterministic gzip-compressed JSON under GitHub's size limit."""
+    raw = (json.dumps(catalogue, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+    target = root / "registry/catalogue.json.gz"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with (
+        target.open("wb") as stream,
+        gzip.GzipFile(filename="", mode="wb", fileobj=stream, mtime=0, compresslevel=6) as gz,
+    ):
+        gz.write(raw)
+    legacy = root / "registry/catalogue.json"
+    if legacy.exists():
+        legacy.unlink()
+
+
+def git_show_catalogue(root: Path, ref: str) -> Json | None:
+    """Read a committed catalogue from either JSON or gzip-compressed JSON."""
+    plain = subprocess.run(
+        ["git", "show", f"{ref}:registry/catalogue.json"],
+        cwd=root,
+        capture_output=True,
+        check=False,
+    )
+    if plain.returncode == 0:
+        return cast(Json, json.loads(plain.stdout.decode("utf-8")))
+    compressed = subprocess.run(
+        ["git", "show", f"{ref}:registry/catalogue.json.gz"],
+        cwd=root,
+        capture_output=True,
+        check=False,
+    )
+    if compressed.returncode == 0:
+        return cast(Json, json.loads(gzip.decompress(compressed.stdout).decode("utf-8")))
+    return None
 
 
 def schema_check(value: object, schema: Json, location: str = "$") -> None:
@@ -99,7 +136,11 @@ def load(root: Path, name: str) -> Json:
             result[key] = value
         return result
 
-    data = json.loads(read_file(root, f"registry/{name}.json"), object_pairs_hook=unique_keys)
+    if name == "catalogue" and not (root / "registry/catalogue.json").exists():
+        raw = gzip.decompress(read_file(root, "registry/catalogue.json.gz"))
+    else:
+        raw = read_file(root, f"registry/{name}.json")
+    data = json.loads(raw, object_pairs_hook=unique_keys)
     schema = json.loads(read_file(root, f"registry/schemas/{name}.schema.json"))
     schema_check(data, schema, name)
     return cast(Json, data)
@@ -127,6 +168,219 @@ def commit_date(root: Path, commit: str) -> str:
     )
 
 
+_JSON_OBJ_TOKEN_RE = re.compile(rb'["\\{}]')
+_JSON_ARR_TOKEN_RE = re.compile(rb'["\\\[\]]')
+_JSON_STR_TOKEN_RE = re.compile(rb'["\\]')
+
+
+class _JsonByteReader:
+    """Incrementally scan top-level JSON fields/arrays from a binary stream with bounded RAM."""
+
+    def __init__(self, stream: IO[bytes], chunk_size: int = 8 * 1024 * 1024) -> None:
+        self._stream = stream
+        self._chunk_size = chunk_size
+        self._buf = b""
+        self._pos = 0
+        self._eof = False
+
+    def _fill(self) -> bool:
+        if self._pos < len(self._buf):
+            return True
+        if self._eof:
+            return False
+        data = self._stream.read(self._chunk_size)
+        if not data:
+            self._eof = True
+            return False
+        self._buf = data
+        self._pos = 0
+        return True
+
+    def seek_byte(self, target: int) -> None:
+        """Advance past any preamble bytes until the target byte is reached."""
+        while self._fill():
+            idx = self._buf.find(target, self._pos)
+            if idx != -1:
+                self._pos = idx
+                return
+            self._pos = len(self._buf)
+        raise ValueError(f"Expected byte {chr(target)!r} in JSON stream")
+
+    def skip_ws(self) -> None:
+        while self._fill():
+            while self._pos < len(self._buf) and self._buf[self._pos] in b" \t\r\n":
+                self._pos += 1
+            if self._pos < len(self._buf):
+                return
+
+    def peek_byte(self) -> int:
+        self.skip_ws()
+        if not self._fill():
+            raise ValueError("Unexpected end of JSON stream")
+        return self._buf[self._pos]
+
+    def expect_byte(self, target: int) -> None:
+        ch = self.peek_byte()
+        if ch != target:
+            raise ValueError(f"Expected {chr(target)!r}, got {chr(ch)!r}")
+        self._pos += 1
+
+    def read_delimited(self, open_b: int, close_b: int, *, only_str: bool = False) -> bytes:
+        """Read one balanced JSON value (string, object, or array) into bytes."""
+        self.expect_byte(open_b)
+        parts: list[bytes] = [bytes([open_b])]
+        if only_str:
+            escape = False
+            while self._fill():
+                start = self._pos
+                if escape:
+                    escape = False
+                    self._pos += 1
+                    parts.append(self._buf[start : self._pos])
+                    continue
+                m = _JSON_STR_TOKEN_RE.search(self._buf, self._pos)
+                if not m:
+                    parts.append(self._buf[start:])
+                    self._pos = len(self._buf)
+                    continue
+                tok = m.group(0)
+                self._pos = m.start() + 1
+                parts.append(self._buf[start : self._pos])
+                if tok == b"\\":
+                    escape = True
+                else:
+                    return b"".join(parts)
+            raise ValueError("Unterminated JSON string in stream")
+        depth = 1
+        in_str = False
+        escape = False
+        token_re = _JSON_OBJ_TOKEN_RE if open_b == ord("{") else _JSON_ARR_TOKEN_RE
+        while self._fill():
+            start = self._pos
+            if in_str:
+                if escape:
+                    escape = False
+                    self._pos += 1
+                    parts.append(self._buf[start : self._pos])
+                    continue
+                m = _JSON_STR_TOKEN_RE.search(self._buf, self._pos)
+                if not m:
+                    parts.append(self._buf[start:])
+                    self._pos = len(self._buf)
+                    continue
+                tok = m.group(0)
+                self._pos = m.start() + 1
+                parts.append(self._buf[start : self._pos])
+                if tok == b"\\":
+                    escape = True
+                else:
+                    in_str = False
+                continue
+            m = token_re.search(self._buf, self._pos)
+            if not m:
+                parts.append(self._buf[start:])
+                self._pos = len(self._buf)
+                continue
+            tok = m.group(0)
+            self._pos = m.start() + 1
+            parts.append(self._buf[start : self._pos])
+            if tok == b'"':
+                in_str = True
+            elif tok[0] == open_b:
+                depth += 1
+            elif tok[0] == close_b:
+                depth -= 1
+                if depth == 0:
+                    return b"".join(parts)
+        raise ValueError("Unterminated JSON container in stream")
+
+    def read_scalar(self) -> object:
+        ch = self.peek_byte()
+        if ch == ord('"'):
+            return json.loads(self.read_delimited(ord('"'), ord('"'), only_str=True))
+        if ch == ord("{"):
+            return json.loads(self.read_delimited(ord("{"), ord("}")))
+        if ch == ord("["):
+            return json.loads(self.read_delimited(ord("["), ord("]")))
+        parts: list[bytes] = []
+        while self._fill():
+            start = self._pos
+            while self._pos < len(self._buf) and self._buf[self._pos] not in b",}] \t\r\n":
+                self._pos += 1
+            parts.append(self._buf[start : self._pos])
+            if self._pos < len(self._buf):
+                return json.loads(b"".join(parts))
+        return json.loads(b"".join(parts))
+
+
+def parse_results_stream(stream: IO[bytes], toolchain: str) -> tuple[Json, dict[str, Json]]:
+    """Stream `lake exe results` JSON, hashing expressions and graph payloads per element."""
+    reader = _JsonByteReader(stream)
+    reader.seek_byte(ord("{"))
+    reader.expect_byte(ord("{"))
+    data: Json = {}
+    results: list[Json] = []
+    graph: dict[str, Json] = {}
+    while True:
+        ch = reader.peek_byte()
+        if ch == ord("}"):
+            reader.expect_byte(ord("}"))
+            break
+        key = cast(str, json.loads(reader.read_delimited(ord('"'), ord('"'), only_str=True)))
+        reader.expect_byte(ord(":"))
+        if key == "results":
+            if data.get("format") != "lean-expr-v1":
+                raise ValueError("Unsupported Lean statement representation")
+            reader.expect_byte(ord("["))
+            while True:
+                item_ch = reader.peek_byte()
+                if item_ch == ord("]"):
+                    reader.expect_byte(ord("]"))
+                    break
+                row = cast(Json, json.loads(reader.read_delimited(ord("{"), ord("}"))))
+                row["statement_fingerprint"] = digest(
+                    {
+                        "algorithm": data["format"],
+                        "toolchain": toolchain,
+                        "expression": row.pop("expression"),
+                    }
+                )
+                results.append(row)
+                sep = reader.peek_byte()
+                if sep == ord(","):
+                    reader.expect_byte(ord(","))
+                elif sep != ord("]"):
+                    raise ValueError(f"Expected ',' or ']' in results, got {chr(sep)!r}")
+        elif key == "semantic_graph":
+            reader.expect_byte(ord("["))
+            while True:
+                item_ch = reader.peek_byte()
+                if item_ch == ord("]"):
+                    reader.expect_byte(ord("]"))
+                    break
+                node = cast(Json, json.loads(reader.read_delimited(ord("{"), ord("}"))))
+                graph[node["decl"]] = {
+                    "fingerprint": digest(node["payload"]),
+                    "dependencies": node["dependencies"],
+                }
+                sep = reader.peek_byte()
+                if sep == ord(","):
+                    reader.expect_byte(ord(","))
+                elif sep != ord("]"):
+                    raise ValueError(f"Expected ',' or ']' in semantic_graph, got {chr(sep)!r}")
+        else:
+            data[key] = reader.read_scalar()
+        sep = reader.peek_byte()
+        if sep == ord(","):
+            reader.expect_byte(ord(","))
+        elif sep != ord("}"):
+            raise ValueError(f"Expected ',' or '}}' at top level, got {chr(sep)!r}")
+    if data.get("format") != "lean-expr-v1":
+        raise ValueError("Unsupported Lean statement representation")
+    data["results"] = results
+    return data, graph
+
+
 def extract(root: Path) -> Json:
     """Build and axiom-audit actual Lean modules before extracting their elaborated types."""
     protected = [
@@ -146,32 +400,27 @@ def extract(root: Path) -> Json:
     ):
         subprocess.run(command, cwd=root, check=True, stdout=sys.stderr)
     pins = dependency_pins(root)
-    output = subprocess.check_output(["lake", "exe", "results"], cwd=root, text=True)
-    data: Json = json.loads(output[output.index("{") :])
-    if data["format"] != "lean-expr-v1":
-        raise ValueError("Unsupported Lean statement representation")
+    toolchain = read_file(root, "lean-toolchain").decode().strip()
+    proc = subprocess.Popen(["lake", "exe", "results"], cwd=root, stdout=subprocess.PIPE)
+    assert proc.stdout is not None
+    try:
+        data, graph = parse_results_stream(proc.stdout, toolchain)
+    finally:
+        proc.stdout.close()
+        ret = proc.wait()
+    if ret != 0:
+        raise subprocess.CalledProcessError(ret, ["lake", "exe", "results"])
     data["commit"] = git(root, "rev-parse", "HEAD")
-    data["toolchain"] = read_file(root, "lean-toolchain").decode().strip()
+    data["toolchain"] = toolchain
     titles = tomllib.loads(read_file(root, "docs/literature_names.toml").decode())["results"]
     if data["toolchain"] != f"leanprover/lean4:v{data['lean_version']}":
         raise ValueError("Extractor runtime does not match the pinned Lean toolchain")
-    graph = {
-        node["decl"]: {"fingerprint": digest(node["payload"]), "dependencies": node["dependencies"]}
-        for node in data.pop("semantic_graph")
-    }
     for row in data["results"]:
         row["title"] = titles.get(row["decl"], row["decl"].split(".")[-1].replace("_", " "))
         if set(row["axioms"]) - STANDARD_AXIOMS:
             raise ValueError(f"Forbidden axioms in {row['decl']}")
         row["path"] = row["module"].replace(".", "/") + ".lean"
         row["source_sha256"] = hashlib.sha256(read_file(root, row["path"])).hexdigest()
-        row["statement_fingerprint"] = digest(
-            {
-                "algorithm": data["format"],
-                "toolchain": data["toolchain"],
-                "expression": row.pop("expression"),
-            }
-        )
         row["axioms"] = sorted(row["axioms"])
         row.update(semantic_signature(row, graph, pins))
     return data
@@ -223,26 +472,188 @@ def semantic_signature(row: Json, nodes: dict[str, Json], pins: list[Json]) -> J
     }
 
 
+def lean_declaration_code(source: str) -> str:
+    """Mask nested Lean comments and string literals while retaining source line positions."""
+    code = list(source)
+    cursor = 0
+    while cursor < len(source):
+        end = cursor
+        if source.startswith("/-", cursor):
+            end, depth = cursor + 2, 1
+            while end < len(source) and depth:
+                if source.startswith("/-", end):
+                    depth += 1
+                    end += 2
+                elif source.startswith("-/", end):
+                    depth -= 1
+                    end += 2
+                else:
+                    end += 1
+        elif source.startswith("--", cursor):
+            end = source.find("\n", cursor)
+            if end == -1:
+                end = len(source)
+        elif source[cursor] == "r" and (raw := re.match(r'r(\#*)"', source[cursor:])):
+            delimiter = '"' + raw[1]
+            closing = source.find(delimiter, cursor + raw.end())
+            end = len(source) if closing == -1 else closing + len(delimiter)
+        elif source[cursor] == "'" and (
+            char := re.match(
+                r"'(?:\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|.)|[^\\'\n])'", source[cursor:]
+            )
+        ):
+            end = cursor + char.end()
+        elif source[cursor] == '"':
+            end = cursor + 1
+            while end < len(source):
+                if source[end] == "\\":
+                    end += 2
+                elif source[end] == '"':
+                    end += 1
+                    break
+                else:
+                    end += 1
+        else:
+            cursor += 1
+            continue
+        for index in range(cursor, min(end, len(source))):
+            if source[index] != "\n":
+                code[index] = " "
+        cursor = end
+    return "".join(code)
+
+
 def introduction(root: Path, row: Json) -> Json:
     """Locate the first matching declaration token in the public defining path's history."""
-    source = read_file(root, row["path"]).decode()
+    source = lean_declaration_code(read_file(root, row["path"]).decode())
     section = "\n".join(source.splitlines()[row["line"] - 1 : row["end_line"]])
-    declaration = re.search(r"\b(?:theorem|lemma)\s+([^\s({:]+)", section)
+    declaration = re.search(r"\b(?:theorem|lemma|instance)\s+([^\s({:]+)", section)
     if not declaration:
         raise ValueError(f"Cannot identify source declaration token for {row['decl']}")
     token = declaration[1]
-    pattern = re.compile(r"\b(?:theorem|lemma)\s+" + re.escape(token) + r"(?=[\s({:])")
-    for commit in git(root, "log", "--reverse", "--format=%H", "--", row["path"]).splitlines():
-        contents = commit_file(root, commit, row["path"]).decode()
-        if pattern.search(contents):
+    result = code_introduction(root, row["path"], token, git(root, "rev-parse", "HEAD"))
+    result["scope"] = "first-matching-declaration-in-public-path-history"
+    return result
+
+
+def code_introduction(root: Path, path: str, token: str, anchor: str) -> Json:
+    """Find the first matching code token in one immutable public-path history snapshot."""
+    pattern = re.compile(r"\b(?:theorem|lemma|instance)\s+" + re.escape(token) + r"(?=[\s({:])")
+    history = git(root, "log", "--reverse", "--format=%H", anchor, "--", path)
+    for commit in history.splitlines():
+        exists = subprocess.run(
+            ["git", "cat-file", "-e", f"{commit}:{path}"],
+            cwd=root,
+            capture_output=True,
+            check=False,
+        )
+        if exists.returncode:
+            continue  # Deletions in the anchored path history contain no declaration.
+        if pattern.search(lean_declaration_code(commit_file(root, commit, path).decode())):
             return {
                 "commit": commit,
                 "date": commit_date(root, commit),
-                "path": row["path"],
+                "path": path,
                 "declaration_token": token,
-                "scope": "first-matching-declaration-in-public-path-history",
+                "scope": "first-matching-code-declaration-in-public-path-history",
             }
-    raise ValueError(f"No introduction found for {row['decl']}")
+    raise ValueError(f"Anchored history contains no matching code declaration: {token}")
+
+
+def proof_declaration_token(root: Path, proof: Json) -> str:
+    """Locate a named code declaration inside an immutable, hash-bound proof source range."""
+    source = commit_file(root, proof["commit"], proof["path"])
+    if hashlib.sha256(source).hexdigest() != proof["source_sha256"]:
+        raise ValueError("Source evidence proof hash differs from immutable Git bytes")
+    if not 1 <= proof["line"] <= proof["end_line"] <= len(source.splitlines()):
+        raise ValueError("Source evidence has an invalid proof range")
+    code = lean_declaration_code(source.decode()).splitlines()
+    section = "\n".join(code[proof["line"] - 1 : proof["end_line"]])
+    declaration = re.search(r"\b(?:theorem|lemma|instance)\s+([^\s({:]+)", section)
+    if not declaration:
+        raise ValueError("Immutable proof range contains no named code declaration")
+    return declaration[1]
+
+
+def source_evidence_addendum(root: Path, record: Json) -> Json:
+    """Prepare an automated source audit from the original immutable proof and current history."""
+    proof = record["revisions"][0]["proof"]
+    anchor = git(root, "rev-parse", "HEAD")
+    token = proof_declaration_token(root, proof)
+    return {
+        "result_id": record["id"],
+        "proof_revision": 1,
+        "original_introduction": copy.deepcopy(record["introduced"]),
+        "proof": copy.deepcopy(proof),
+        "history_commit": anchor,
+        "audited_introduction": code_introduction(root, proof["path"], token, anchor),
+        "audited_on": dt.datetime.now(dt.UTC).date().isoformat(),
+        "method": "lean-code-source-audit-v1",
+    }
+
+
+def load_source_evidence(root: Path) -> Json:
+    """Read optional source-locator addenda without changing historical result records."""
+    path = root / "registry/source-evidence.json"
+    if path.exists() or path.is_symlink():
+        return load(root, "source-evidence")
+    return {"schema_version": 1, "addenda": []}
+
+
+def validate_source_evidence(root: Path, catalogue: Json, ledger: Json) -> None:
+    """Check code tokens, immutable proof bindings and an explicitly anchored Git history."""
+    if canonical(ledger) == canonical({"schema_version": 1, "addenda": []}):
+        return
+    schema = json.loads(read_file(root, "registry/schemas/source-evidence.schema.json"))
+    schema_check(ledger, schema, "source-evidence")
+    records = {record["id"]: record for record in catalogue["results"]}
+    seen: set[tuple[str, int]] = set()
+    for entry in ledger["addenda"]:
+        rid, version = entry["result_id"], entry["proof_revision"]
+        if rid not in records or (rid, version) in seen:
+            raise ValueError("Unknown result or duplicate/conflicting source evidence")
+        seen.add((rid, version))
+        record = records[rid]
+        proof = record["revisions"][version - 1]["proof"]
+        if entry["original_introduction"] != record["introduced"] or entry["proof"] != proof:
+            raise ValueError(f"{rid}: source evidence differs from the immutable record or proof")
+        audited = entry["audited_introduction"]
+        if audited["path"] != proof["path"] or audited["path"] != record["introduced"]["path"]:
+            raise ValueError(f"{rid}: source evidence changes the original public defining path")
+        code_token = proof_declaration_token(root, proof)
+        if code_token != audited["declaration_token"]:
+            raise ValueError(f"{rid}: audited token is not the declaration in the immutable proof")
+        token = code_token.removeprefix("_root_.")
+        if proof["declaration"] not in record["bindings"] or not (
+            proof["declaration"] == token or proof["declaration"].endswith("." + token)
+        ):
+            raise ValueError(
+                f"{rid}: audited token does not match the retained declaration binding"
+            )
+        anchor = entry["history_commit"]
+        for commit in (proof["commit"], audited["commit"]):
+            ancestor = subprocess.run(
+                ["git", "merge-base", "--is-ancestor", commit, anchor],
+                cwd=root,
+                capture_output=True,
+                check=False,
+            )
+            if ancestor.returncode:
+                raise ValueError(f"{rid}: source evidence is outside its anchored Git history")
+        if entry["audited_on"] < max(commit_date(root, anchor), commit_date(root, proof["commit"])):
+            raise ValueError(f"{rid}: source evidence audit predates its immutable evidence")
+        if commit_date(root, audited["commit"]) != audited["date"]:
+            raise ValueError(f"{rid}: audited introduction date differs from its Git commit")
+        expected = code_introduction(root, proof["path"], code_token, anchor)
+        if audited != expected:
+            raise ValueError(f"{rid}: audited introduction is not the first code occurrence")
+
+
+def preserve_source_evidence(previous: Json, current: Json) -> None:
+    """Keep source-locator audits append-only, including their order and exact contents."""
+    old = previous["addenda"]
+    if current["addenda"][: len(old)] != old:
+        raise ValueError("Source-evidence history was removed, reordered or rewritten")
 
 
 def revision(row: Json, evidence: Json, version: int, previous: Json | None = None) -> Json:
@@ -686,7 +1097,9 @@ def validate(
             raise ValueError(f"{rid}: introduction date differs from the public Git commit")
         intro_source = commit_file(root, first["commit"], first["path"]).decode()
         if not re.search(
-            r"\b(?:theorem|lemma)\s+" + re.escape(first["declaration_token"]) + r"(?=[\s({:])",
+            r"\b(?:theorem|lemma|instance)\s+"
+            + re.escape(first["declaration_token"])
+            + r"(?=[\s({:])",
             intro_source,
         ):
             raise ValueError(f"{rid}: introduction evidence lacks the declaration token")
@@ -695,9 +1108,9 @@ def validate(
                 raise ValueError(f"{rid}: revisions must be consecutively numbered from 1")
             if "metadata_origin" in rev:
                 origin = rev["metadata_origin"]
-                archived = json.loads(
-                    git(root, "show", f"{origin['commit']}:registry/catalogue.json")
-                )
+                archived = git_show_catalogue(root, origin["commit"])
+                if archived is None:
+                    raise ValueError("Immutable metadata origin lacks catalogue")
                 old_record = next(item for item in archived["results"] if item["id"] == rid)
                 old_rev = old_record["revisions"][number - 1]
                 if (
@@ -774,6 +1187,7 @@ def validate(
                 or row["axioms"] != latest["proof"]["axioms"]
             ):
                 raise ValueError(f"{rid}: formal statement or axiom evidence differs from Lean")
+    validate_source_evidence(root, catalogue, load_source_evidence(root))
     if live is not None and (unregistered := live.keys() - bindings):
         raise ValueError(f"New theorem candidates need registry sync: {sorted(unregistered)}")
     for record in catalogue["results"]:
@@ -1129,9 +1543,9 @@ def verify_remote_reviews(
         submitted = dt.datetime.fromisoformat(submitted_at.replace("Z", "+00:00"))
         if submitted.astimezone(dt.UTC).date().isoformat() != review["date"]:
             raise ValueError("Review date differs from the authenticated GitHub submission")
-        snapshot = json.loads(
-            git(root, "show", f"{review['reviewed_commit']}:registry/catalogue.json")
-        )
+        snapshot = git_show_catalogue(root, review["reviewed_commit"])
+        if snapshot is None:
+            raise ValueError("Reviewed commit lacks catalogue")
         match = next(r for r in snapshot["results"] if r["id"] == review["result_id"])
         if review["scope"] == "doi_publication":
             intents = load_intents(root)
@@ -1239,7 +1653,16 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "command",
-        choices=("sync", "validate", "build", "bind", "revise", "review-digest", "prepare-release"),
+        choices=(
+            "sync",
+            "validate",
+            "build",
+            "bind",
+            "revise",
+            "review-digest",
+            "prepare-release",
+            "audit-source",
+        ),
     )
     parser.add_argument(
         "--revise",
@@ -1253,14 +1676,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--base", help="Git ref used to protect previously assigned identities and revisions"
     )
-    parser.add_argument("--id", help="permanent result ID (bind / review-digest)")
+    parser.add_argument("--id", help="permanent result ID (bind / review-digest / audit-source)")
     parser.add_argument("--declaration", help="new fully qualified Lean name (bind)")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--release-version")
     parser.add_argument("--release-date")
-    parser.add_argument(
-        "--ids", help="comma-separated result IDs; default: all approved active results"
-    )
+    parser.add_argument("--ids", help="comma-separated result IDs (prepare-release / audit-source)")
     args = parser.parse_args(argv)
     try:
         catalogue, reviews, policy, publications = (
@@ -1275,7 +1696,7 @@ def main(argv: list[str] | None = None) -> int:
             assert evidence is not None
             added = sync(ROOT, catalogue, evidence, revisions=args.revise)
             validate(ROOT, catalogue, reviews, policy, publications, evidence=evidence)
-            write_json(ROOT / "registry/catalogue.json", catalogue)
+            write_catalogue(ROOT, catalogue)
             print(f"Registry: allocated {added} IDs; {len(catalogue['results'])} results.")
         elif args.command in {"bind", "revise"}:
             if not args.id or evidence is None:
@@ -1302,27 +1723,35 @@ def main(argv: list[str] | None = None) -> int:
             if declaration not in record["bindings"]:
                 record["bindings"].append(declaration)
             validate(ROOT, catalogue, reviews, policy, publications, evidence=evidence)
-            write_json(ROOT / "registry/catalogue.json", catalogue)
+            write_catalogue(ROOT, catalogue)
         else:
             validate(ROOT, catalogue, reviews, policy, publications, evidence=evidence)
         if args.base:
-            for name in ("catalogue", "reviews", "publications", "publication-intents"):
+            for name in (
+                "catalogue",
+                "reviews",
+                "publications",
+                "publication-intents",
+                "source-evidence",
+            ):
+                if name == "catalogue":
+                    old_catalogue = git_show_catalogue(ROOT, args.base)
+                    if old_catalogue is None:
+                        break  # First introduction of this infrastructure.
+                    previous = old_catalogue
+                    continue
                 exists = subprocess.run(
                     ["git", "cat-file", "-e", f"{args.base}:registry/{name}.json"],
                     cwd=ROOT,
                     capture_output=True,
                     check=False,
                 )
-                if exists.returncode and name == "catalogue":
-                    break  # First introduction of this infrastructure.
-                if exists.returncode and name == "publication-intents":
+                if exists.returncode and name in {"publication-intents", "source-evidence"}:
                     continue  # Additive upgrade from the original registry format.
                 if exists.returncode:
                     raise ValueError(f"Base history lacks {name}")
                 old = json.loads(git(ROOT, "show", f"{args.base}:registry/{name}.json"))
-                if name == "catalogue":
-                    previous = old
-                elif name == "reviews":
+                if name == "reviews":
                     preserve_history(previous, catalogue, old)
                     if any(
                         scholarly_review(item)
@@ -1338,10 +1767,34 @@ def main(argv: list[str] | None = None) -> int:
                     item not in load_intents(ROOT)["intents"] for item in old["intents"]
                 ):
                     raise ValueError("Publication-intent history was removed or rewritten")
+                elif name == "source-evidence":
+                    preserve_source_evidence(old, load_source_evidence(ROOT))
         verification = []
         if args.check_remote_reviews or args.command == "prepare-release":
             verification = verify_remote_reviews(ROOT, catalogue, reviews, publications)
-        if args.command == "review-digest":
+        if args.command == "audit-source":
+            selected = {
+                value.strip() for value in (args.ids or args.id or "").split(",") if value.strip()
+            }
+            if not selected:
+                raise ValueError("audit-source requires --id or --ids")
+            if args.id and args.ids:
+                raise ValueError("Choose --id or --ids for audit-source, not both")
+            if unknown := selected - {record["id"] for record in catalogue["results"]}:
+                raise ValueError(f"Unknown source-audit result IDs: {sorted(unknown)}")
+            before = load_source_evidence(ROOT)
+            ledger = copy.deepcopy(before)
+            existing = {entry["result_id"] for entry in ledger["addenda"]}
+            for record in catalogue["results"]:
+                if record["id"] in selected - existing:
+                    ledger["addenda"].append(source_evidence_addendum(ROOT, record))
+            validate_source_evidence(ROOT, catalogue, ledger)
+            preserve_source_evidence(before, ledger)
+            added = len(ledger["addenda"]) - len(before["addenda"])
+            if added:
+                write_json(ROOT / "registry/source-evidence.json", ledger)
+            print(f"Source audit: appended {added} addenda; original records retained.")
+        elif args.command == "review-digest":
             record = next(r for r in catalogue["results"] if r["id"] == args.id)
             print(subject(record, record["revisions"][-1]))
         elif args.command in {"build", "prepare-release"}:

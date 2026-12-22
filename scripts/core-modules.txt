@@ -5,8 +5,8 @@
 export Dynamics.MirrorDescent.On
 export Dynamics.MirrorProx.Basic
 support Dynamics.MirrorProx.On
-support ForMathlib.Analysis.Normed.Module.WeakSpace
-support ForMathlib.Topology.Sequences
+support Foundations.Analysis.Normed.Module.WeakSpace
+support Foundations.Topology.Sequences
 export Geometry.Bregman
 export Geometry.BregmanOn
 export Geometry.Simplex.Basic

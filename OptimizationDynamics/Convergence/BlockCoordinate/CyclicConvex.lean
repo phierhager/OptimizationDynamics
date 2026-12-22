@@ -18,11 +18,11 @@ public import OptimizationDynamics.Dynamics.CyclicBlockCoordinate
 public import OptimizationDynamics.Dynamics.LimitSet
 public import Mathlib.Analysis.Calculus.FDeriv.Defs
 import OptimizationDynamics.Convergence.BlockCoordinate.CyclicBasic
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FlatDerivative
+import OptimizationDynamics.Foundations.Analysis.Convex.FlatDerivative
 import Mathlib.Analysis.Calculus.FDeriv.Pi
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Meta.Taxonomy
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
 
 /-!
 # Convex finite cyclic minimization without slice uniqueness

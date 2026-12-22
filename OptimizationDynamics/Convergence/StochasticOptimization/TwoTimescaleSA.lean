@@ -8,7 +8,7 @@ module
 public import OptimizationDynamics.Meta.Provenance
 public import OptimizationDynamics.Meta.Taxonomy
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
-import OptimizationDynamics.ForMathlib.Probability.Martingale.RobbinsSiegmund
+import OptimizationDynamics.Foundations.Probability.Martingale.RobbinsSiegmund
 public import Mathlib.Probability.Process.Filtration
 
 /-!

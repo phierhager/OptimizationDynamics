@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.ForMathlib.Analysis.Calculus.SubdiffKL
+public import OptimizationDynamics.Foundations.Analysis.Calculus.SubdiffKL
 public import OptimizationDynamics.Dynamics.Splitting.ProximalAlternating
 import OptimizationDynamics.Convergence.ProximalAlternating.Basic
 import OptimizationDynamics.Prox.Nonconvex

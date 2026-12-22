@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.VI.CoerciveExistence
-import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.EberleinSmulian
+import OptimizationDynamics.Foundations.Analysis.Normed.Module.EberleinSmulian
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.VI.TopologicalExistence
 

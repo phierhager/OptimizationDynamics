@@ -8,9 +8,9 @@ module
 public import OptimizationDynamics.Dynamics.Sampling.GaussianGibbs
 public import OptimizationDynamics.Probability.BrownianMotion
 import Mathlib.Probability.Independence.CharacteristicFunction
-import OptimizationDynamics.ForMathlib.Probability.Kernel.Coupling
-import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Weak
-import OptimizationDynamics.ForMathlib.Probability.Wasserstein.TwoTriangle
+import OptimizationDynamics.Foundations.Probability.Kernel.Coupling
+import OptimizationDynamics.Foundations.Probability.Wasserstein.Weak
+import OptimizationDynamics.Foundations.Probability.Wasserstein.TwoTriangle
 import OptimizationDynamics.Meta.Provenance
 
 /-!

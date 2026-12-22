@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Game.Bayesian.CommonPrior
-import OptimizationDynamics.ForMathlib.MeasureTheory.Constructions.PiUpdate
+import OptimizationDynamics.Foundations.MeasureTheory.Constructions.PiUpdate
 import OptimizationDynamics.Meta.Provenance
 
 /-!

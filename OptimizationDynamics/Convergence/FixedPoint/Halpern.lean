@@ -9,8 +9,8 @@ public import OptimizationDynamics.Dynamics.FixedPoint.Halpern
 public import OptimizationDynamics.Prox.Projection
 import Mathlib.Dynamics.FixedPoints.Topology
 import OptimizationDynamics.Dynamics.FixedPoint.Demiclosed
-import OptimizationDynamics.ForMathlib.Analysis.InnerProductSpace.WeakConvergence
-import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.EberleinSmulian
+import OptimizationDynamics.Foundations.Analysis.InnerProductSpace.WeakConvergence
+import OptimizationDynamics.Foundations.Analysis.Normed.Module.EberleinSmulian
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Meta.Taxonomy
 import OptimizationDynamics.Probability.RobbinsSiegmund

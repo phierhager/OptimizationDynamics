@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Probability.BrownianMotion
-import OptimizationDynamics.ForMathlib.Probability.Ito.GaussianMoments
+import OptimizationDynamics.Foundations.Probability.Ito.GaussianMoments
 
 /-! # Multidimensional Orthogonal Filtered Brownian Systems (`4.20`)
 

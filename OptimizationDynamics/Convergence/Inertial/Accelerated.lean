@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Dynamics.Inertial
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import OptimizationDynamics.Meta.Provenance

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Audit `OptimizationDynamics/ForMathlib/` for mathlib4 upstream staging (`27.04`).
+"""Audit `OptimizationDynamics/Foundations/` for mathlib4 upstream staging (`27.04`).
 
-Verifies every `.lean` module under `OptimizationDynamics/ForMathlib/`:
+Verifies every `.lean` module under `OptimizationDynamics/Foundations/`:
 1. Apache-2.0 SPDX license header and Lean `module` declaration.
 2. Zero forbidden code tokens (`sorry`, `admit`, `axiom`, `implemented_by`, `unsafe`)
    after stripping nested block comments and line comments.
-3. Exact classification of non-`ForMathlib` `OptimizationDynamics.*` imports into:
-   - `pure_mathlib_ready`: imports only `Mathlib.*` / `ForMathlib.*` (PR-ready now)
-   - `metadata_only`: imports only `OptimizationDynamics.Meta.Provenance` outside `ForMathlib`
+3. Exact classification of non-`Foundations` `OptimizationDynamics.*` imports into:
+   - `pure_mathlib_ready`: imports only `Mathlib.*` / `Foundations.*` (zero project dependencies)
+   - `metadata_only`: imports only `OptimizationDynamics.Meta.Provenance` outside `Foundations`
    - `mathematical_upward`: imports another `OptimizationDynamics.*` module (blocker list)
 """
 
@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
-FORMATHLIB_DIR = ROOT / "OptimizationDynamics" / "ForMathlib"
+FORMATHLIB_DIR = ROOT / "OptimizationDynamics" / "Foundations"
 METADATA_IMPORTS = {"OptimizationDynamics.Meta.Provenance"}
 FORBIDDEN_TOKEN_RE = re.compile(r"\b(sorry|admit|axiom|implemented_by|unsafe)\b")
 IMPORT_RE = re.compile(r"^(?:public\s+)?import\s+(OptimizationDynamics\.\S+)", re.MULTILINE)
@@ -60,7 +60,7 @@ def strip_lean_comments(text: str) -> str:
 
 
 def audit_formathlib(base_dir: Path = FORMATHLIB_DIR, repo_root: Path = ROOT) -> dict[str, Any]:
-    """Return a structured upstream-readiness audit report for `ForMathlib/`."""
+    """Return a structured upstream-readiness audit report for `Foundations/`."""
     files = sorted(base_dir.rglob("*.lean"))
     missing_spdx: list[str] = []
     missing_module: list[str] = []
@@ -92,7 +92,7 @@ def audit_formathlib(base_dir: Path = FORMATHLIB_DIR, repo_root: Path = ROOT) ->
             {
                 imp
                 for imp in IMPORT_RE.findall(code)
-                if not imp.startswith("OptimizationDynamics.ForMathlib.")
+                if not imp.startswith("OptimizationDynamics.Foundations.")
             }
         )
         for imp in external:
@@ -121,7 +121,7 @@ def audit_formathlib(base_dir: Path = FORMATHLIB_DIR, repo_root: Path = ROOT) ->
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Run the `ForMathlib/` upstream staging audit CLI."""
+    """Run the `Foundations/` upstream staging audit CLI."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Exit nonzero on hygiene errors.")
     parser.add_argument("--json", action="store_true", help="Print full JSON report.")
@@ -132,7 +132,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(report, indent=2, sort_keys=True))
     else:
         print(
-            f"ForMathlib audit: total={report['total_files']} "
+            f"Foundations audit: total={report['total_files']} "
             f"pure_ready={report['pure_mathlib_ready_count']} "
             f"metadata_only={report['metadata_only_count']} "
             f"upward_blockers={report['upward_blocker_count']} "

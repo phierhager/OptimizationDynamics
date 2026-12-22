@@ -5,14 +5,14 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Two
+public import OptimizationDynamics.Foundations.Probability.Wasserstein.Two
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import OptimizationDynamics.Meta.Provenance
 public import Mathlib.Analysis.Calculus.FDeriv.Defs
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.Probability.Independence.Basic
 import Mathlib.Tactic.Positivity.Finset
-import OptimizationDynamics.ForMathlib.Probability.Moments.HoeffdingRange
+import OptimizationDynamics.Foundations.Probability.Moments.HoeffdingRange
 
 /-!
 # General Wasserstein-`p` Distributionally Robust Optimization (`5.24`)

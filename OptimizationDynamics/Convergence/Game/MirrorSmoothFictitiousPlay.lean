@@ -8,7 +8,7 @@ module
 public import OptimizationDynamics.Game.Learning.GeneralFTRL
 public import OptimizationDynamics.Meta.Taxonomy
 import Mathlib.Topology.MetricSpace.Contracting
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
 import OptimizationDynamics.Meta.Provenance
 
 /-!

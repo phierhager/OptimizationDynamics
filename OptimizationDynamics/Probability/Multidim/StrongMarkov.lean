@@ -6,9 +6,9 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Probability.StrongMarkov
-import OptimizationDynamics.ForMathlib.Probability.Process.Filtration
-import OptimizationDynamics.ForMathlib.Probability.Process.StoppingCondexp
-import OptimizationDynamics.ForMathlib.Probability.Ito.GaussianMoments
+import OptimizationDynamics.Foundations.Probability.Process.Filtration
+import OptimizationDynamics.Foundations.Probability.Process.StoppingCondexp
+import OptimizationDynamics.Foundations.Probability.Ito.GaussianMoments
 import OptimizationDynamics.Meta.Provenance
 public import OptimizationDynamics.Probability.Multidim.BrownianSystem
 import Mathlib.Order.CompletePartialOrder

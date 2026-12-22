@@ -8,8 +8,8 @@ module
 public import OptimizationDynamics.OptimalControl.Stochastic.MultidimGirsanovStep
 import Mathlib.Analysis.PSeries
 import OptimizationDynamics.Meta.Provenance
-import OptimizationDynamics.ForMathlib.Probability.Ito.Analysis.FiniteMeasureCauchySchwarz
-import OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.CommonPredictableProcess
+import OptimizationDynamics.Foundations.Probability.Ito.Analysis.FiniteMeasureCauchySchwarz
+import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonPredictableProcess
 
 /-! # Multidimensional Doléans–Dade Martingale (`16.08`)
 Approximation by `GridPredictableStep` sequences and `multidim_doleans_dade_martingale`. -/

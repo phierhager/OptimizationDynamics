@@ -9,7 +9,7 @@ public import OptimizationDynamics.PDE.Elliptic.Semilinear
 public import OptimizationDynamics.OptimalControl.Elliptic
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.Normed.Module.WeakDual
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
 import OptimizationDynamics.Meta.Provenance
 
 /-!

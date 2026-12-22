@@ -10,7 +10,7 @@ import OptimizationDynamics.DecisionProcess.Finite.Optimality
 import OptimizationDynamics.DecisionProcess.Finite.OccupancyPolicy
 import OptimizationDynamics.Game.MeanField.FiniteHistory
 import OptimizationDynamics.Dynamics.StochasticApproximation
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FanGlicksberg
+import OptimizationDynamics.Foundations.Analysis.Convex.FanGlicksberg
 import OptimizationDynamics.Meta.Provenance
 public import OptimizationDynamics.Meta.Taxonomy
 public import Mathlib.Probability.Process.Adapted

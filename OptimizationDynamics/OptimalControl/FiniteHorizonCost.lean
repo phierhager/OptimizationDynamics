@@ -7,8 +7,8 @@ module
 
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory.WellPosed
-import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import OptimizationDynamics.Foundations.Analysis.ODE.Caratheodory.WellPosed
+import OptimizationDynamics.Foundations.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 public import OptimizationDynamics.OptimalControl.FeedbackPolicies
 
 /-! # Finite-horizon Bolza, Mayer, and Lagrange cost functionals

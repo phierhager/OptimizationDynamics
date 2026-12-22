@@ -6,8 +6,8 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Game.Learning.ClassicalPopulationDynamics
-import OptimizationDynamics.ForMathlib.Analysis.Calculus.ClarkeGeometry
-import OptimizationDynamics.ForMathlib.Analysis.Calculus.TangentCone
+import OptimizationDynamics.Foundations.Analysis.Calculus.ClarkeGeometry
+import OptimizationDynamics.Foundations.Analysis.Calculus.TangentCone
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Meta.Taxonomy
 public import OptimizationDynamics.Dynamics.ProjectedFlow

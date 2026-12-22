@@ -12,7 +12,7 @@ import Mathlib.Probability.Kernel.MeasurableLIntegral
 import OptimizationDynamics.Meta.Provenance
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
-import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.Selection
+import OptimizationDynamics.Foundations.MeasureTheory.MeasurableSpace.Selection
 
 /-!
 # Continuous-state discounted mean-field games (`20.05`–`20.08`)

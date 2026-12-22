@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Game.Bayesian.Subjective
-public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Basic
+public import OptimizationDynamics.Foundations.Probability.Wasserstein.Basic
 import OptimizationDynamics.Meta.Provenance
 
 /-!

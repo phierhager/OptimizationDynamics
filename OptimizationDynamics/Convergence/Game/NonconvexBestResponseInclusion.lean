@@ -12,7 +12,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import OptimizationDynamics.Meta.Provenance
 public import OptimizationDynamics.Meta.Taxonomy
-public import OptimizationDynamics.ForMathlib.Analysis.ODE.DifferentialInclusion.Marchaud
+public import OptimizationDynamics.Foundations.Analysis.ODE.DifferentialInclusion.Marchaud
 
 /-!
 # Nonconvex and discontinuous best-response differential inclusions (`11.01`)

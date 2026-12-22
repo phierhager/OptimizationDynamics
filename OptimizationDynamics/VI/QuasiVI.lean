@@ -7,8 +7,8 @@ module
 
 public import OptimizationDynamics.Game.GeneralizedNashQVI
 public import OptimizationDynamics.VI.Perturbation
-import OptimizationDynamics.ForMathlib.Analysis.Convex.KyFan
-import OptimizationDynamics.ForMathlib.Topology.FixedPoint.FanGlicksberg
+import OptimizationDynamics.Geometry.Simplex.KyFan
+import OptimizationDynamics.Geometry.Simplex.FanGlicksberg
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.VI.WeakExistence
 import Mathlib.Topology.MetricSpace.Contracting

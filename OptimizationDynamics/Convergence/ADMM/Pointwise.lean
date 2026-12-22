@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.WeakSpace
+import OptimizationDynamics.Foundations.Analysis.Normed.Module.WeakSpace
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Meta.Taxonomy
 public import OptimizationDynamics.Dynamics.ADMM

@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 import OptimizationDynamics.Meta.Provenance
-import OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.CommonPredictableProcess
+import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonPredictableProcess
 public import OptimizationDynamics.OptimalControl.Stochastic.MultidimGirsanovStep
 import OptimizationDynamics.OptimalControl.Stochastic.MultidimGirsanovMartingale
 

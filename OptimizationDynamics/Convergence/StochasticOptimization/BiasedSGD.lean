@@ -7,7 +7,7 @@ module
 
 public import OptimizationDynamics.Dynamics.GradientDescent
 import OptimizationDynamics.Convergence.GradientDescent.QuadraticGrowth
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
 import OptimizationDynamics.Sequences.Recurrence
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 public import OptimizationDynamics.Dynamics.StochasticApproximation

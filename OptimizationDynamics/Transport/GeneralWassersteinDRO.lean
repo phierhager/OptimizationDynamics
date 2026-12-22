@@ -5,14 +5,14 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.WeakLowerSemicontinuity
+import OptimizationDynamics.Foundations.MeasureTheory.Integral.WeakLowerSemicontinuity
 import OptimizationDynamics.Meta.Provenance
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
-public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Basic
+public import OptimizationDynamics.Foundations.Probability.Wasserstein.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Measure.Prokhorov
-import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Compact
+import OptimizationDynamics.Foundations.Probability.Wasserstein.Compact
 
 /-!
 # General Polish-Space Wasserstein Distributionally Robust Optimization

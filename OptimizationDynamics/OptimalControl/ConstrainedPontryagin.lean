@@ -8,7 +8,7 @@ module
 public import OptimizationDynamics.OptimalControl.MeasureAdjoint
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import OptimizationDynamics.Meta.Provenance
-import OptimizationDynamics.ForMathlib.Analysis.ODE.ForwardInvariance
+import OptimizationDynamics.Foundations.Analysis.ODE.ForwardInvariance
 import OptimizationDynamics.OptimalControl.RadonFritzJohn
 
 /-!

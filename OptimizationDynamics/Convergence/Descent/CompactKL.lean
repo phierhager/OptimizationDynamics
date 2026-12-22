@@ -15,7 +15,7 @@ shared KL convergence and scalar descent lemmas, and explicit finite-energy guar
 module
 
 public import OptimizationDynamics.Dynamics.LimitSet
-public import OptimizationDynamics.ForMathlib.Analysis.Calculus.SubdiffKL
+public import OptimizationDynamics.Foundations.Analysis.Calculus.SubdiffKL
 import OptimizationDynamics.Convergence.Descent.SubdiffKL
 import OptimizationDynamics.Sequences.Descent
 import OptimizationDynamics.Meta.Provenance

@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Probability.ControlledProcess
-import OptimizationDynamics.ForMathlib.Probability.Kernel.Trajectory
+import OptimizationDynamics.Foundations.Probability.Kernel.Trajectory
 
 /-!
 # Measurable state-action trajectories under full-history policies

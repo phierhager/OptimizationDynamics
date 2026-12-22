@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-import OptimizationDynamics.ForMathlib.Probability.Martingale.DoobL2
+import OptimizationDynamics.Foundations.Probability.Martingale.DoobL2
 import OptimizationDynamics.Meta.Provenance
 public import OptimizationDynamics.Probability.WienerItoProcess
 import OptimizationDynamics.Probability.WienerMoments

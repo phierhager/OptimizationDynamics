@@ -59,7 +59,7 @@
   `policyEvaluation`, `policyIteration`, `finiteMarkovChain`, `markovTransition`, and
   `totalVariation`; preserve every existing vocabulary key.
 - Add an itemized P0/P1/P2 coverage ledger and an external toolchain audit. See the
-  [decision-process guide](docs/DECISION_PROCESSES.md) for precise import and statement scope.
+  [decision-process guide](docs/guides/DECISION_PROCESSES.md) for precise import and statement scope.
 
 ## v0.2.0 — 2026-12-15
 
@@ -70,7 +70,7 @@
 - Add the L∞ dual-representation obstruction and the coefficient-level local weighted
   Minty counterexample, including its positive pairing in every Lp geometry.
 - These additions are opt-in; the v0.1 default import and its API remain available.
-  See [the Minty and Bregman guide](docs/MINTY_BREGMAN.md).
+  See [the Minty and Bregman guide](docs/guides/MINTY_BREGMAN.md).
 
 ## v0.1.0 — 2026-12-14
 

@@ -10,7 +10,7 @@ license = "Apache-2.0"
 # Shown under the title on the home page.
 lead = "Variational inequalities describe the problem. Proximal geometry shapes the algorithm. Convergence theorems explain what its iterates guarantee."
 # Import guidance on the documentation page (Markdown).
-usage = "Use `import OptimizationDynamics` for the VI foundations and mirror descent and Mirror-Prox iterations. Import convergence, control, RL, game, PDE, and systems results from their specific modules or topic umbrellas (`OptimizationDynamics.Control`, `OptimizationDynamics.GameDynamics`, `OptimizationDynamics.DistributedOptimization`, etc.). `OptimizationDynamics.All` covers the reusable library. See the [guide index](guides.html) to browse all 268 guides."
+usage = "Use `import OptimizationDynamics` for the VI foundations and mirror descent and Mirror-Prox iterations. Import convergence, control, RL, game, PDE, and systems results from their specific modules or topic umbrellas (`OptimizationDynamics.Control`, `OptimizationDynamics.GameDynamics`, `OptimizationDynamics.DistributedOptimization`, etc.). `OptimizationDynamics.All` covers the reusable library. See the [guide index](guides.html) to browse all 254 topic guides and core handbooks."
 
 # Topic groups in display order; the first group is featured on the home page.
 [topic_groups]
@@ -145,10 +145,10 @@ summary = "Passivity, small-gain, circle criterion, dynamic IQCs, KYP lemma, LMI
 declarations = ["OptimizationDynamics.Systems.kyp_positive_real_lmi_iff_passive", "OptimizationDynamics.CrossField.mdp_iff_single_agent_markov_game"]
 
 [[topics]]
-id = "for-mathlib"
+id = "foundations"
 group = "supporting-mathematics"
-title = "Upstream candidates for mathlib"
-summary = "General results in ForMathlib include a Helly selection theorem for countable families of monotone functions and reusable probability, convexity, and topology lemmas."
+title = "Foundations"
+summary = "Domain-independent results in Foundations include a Helly selection theorem for countable families of monotone functions and reusable probability, convexity, and topology lemmas."
 declarations = ["hellySelection_monotone"]
 
 [people_page]

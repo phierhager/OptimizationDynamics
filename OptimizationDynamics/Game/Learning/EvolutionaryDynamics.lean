@@ -12,7 +12,7 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.Bernstein
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import Mathlib.Data.Nat.Factorial.DoubleFactorial
-import OptimizationDynamics.ForMathlib.Topology.FixedPoint.FiniteDimensional
+import OptimizationDynamics.Foundations.Topology.FixedPoint.FiniteDimensional
 
 /-!
 # General Evolutionary Dynamics, ESS, Replicator–Mutator, Stochastic Replicator, and Harmonic Flows

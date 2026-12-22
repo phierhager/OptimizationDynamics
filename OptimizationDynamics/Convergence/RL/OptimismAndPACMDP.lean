@@ -9,7 +9,7 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Probability.Independence.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Set
-import OptimizationDynamics.ForMathlib.Probability.Moments.HoeffdingRange
+import OptimizationDynamics.Foundations.Probability.Moments.HoeffdingRange
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Meta.Taxonomy
 

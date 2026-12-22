@@ -12,9 +12,9 @@ import Mathlib.Analysis.Convex.Continuous
 import Mathlib.Analysis.Convex.Measure
 import Mathlib.MeasureTheory.Measure.Support
 import Mathlib.Probability.Distributions.Gaussian.Fernique
-import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Compact
+import OptimizationDynamics.Foundations.Probability.Wasserstein.Compact
 import OptimizationDynamics.Meta.Provenance
-public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Barycenter
+public import OptimizationDynamics.Foundations.Probability.Wasserstein.Barycenter
 import OptimizationDynamics.Dynamics.OptimalTransport.GeneralBarycenters
 
 /-!

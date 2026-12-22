@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.ForMathlib.Probability.Kernel.WeightedTV
+public import OptimizationDynamics.Foundations.Probability.Kernel.WeightedTV
 public import OptimizationDynamics.Meta.Taxonomy
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Probability.Kernel.Composition.IntegralCompProd

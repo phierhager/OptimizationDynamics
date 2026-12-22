@@ -5,13 +5,13 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory
+public import OptimizationDynamics.Foundations.Analysis.ODE.Caratheodory
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.InnerProductSpace.LaxMilgram
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import Mathlib.MeasureTheory.Covering.Besicovitch
-import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import OptimizationDynamics.Foundations.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 
 /-!
 # Finite-Horizon LQR and Differential Riccati Equations on Hilbert Spaces

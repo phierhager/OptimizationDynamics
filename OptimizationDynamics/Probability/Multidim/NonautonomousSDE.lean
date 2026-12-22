@@ -7,8 +7,8 @@ module
 
 import OptimizationDynamics.Meta.Provenance
 public import OptimizationDynamics.Probability.Multidim.ItoIntegral
-import OptimizationDynamics.ForMathlib.Probability.Ito.Analysis.LpMulIsometry
-import OptimizationDynamics.ForMathlib.Probability.Ito.SDE.VolterraPicard
+import OptimizationDynamics.Foundations.Probability.Ito.Analysis.LpMulIsometry
+import OptimizationDynamics.Foundations.Probability.Ito.SDE.VolterraPicard
 import OptimizationDynamics.Probability.Multidim.ItoFormulaLift
 
 /-! # Multidimensional Nonautonomous Lipschitz SDEs (`4.21`)

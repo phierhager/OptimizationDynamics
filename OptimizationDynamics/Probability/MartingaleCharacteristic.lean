@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Probability.Process.Filtration
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
-import OptimizationDynamics.ForMathlib.Analysis.SpecialFunctions.Complex.CharacteristicTaylor
+import OptimizationDynamics.Foundations.Analysis.SpecialFunctions.Complex.CharacteristicTaylor
 
 /-! # Conditional characteristic estimates from original martingale differences
 

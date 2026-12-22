@@ -64,6 +64,34 @@ jobs:
           build: false
           test: false
           lint: false
+      - name: Compute layer cache keys
+        id: layer-keys
+        run: python scripts/layer_build.py keys --github-output >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L0-foundations.tar.gz
+          key: ${{ runner.os }}-lake-L0-foundations-${{ steps.layer-keys.outputs.L0_foundations }}
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L1-core.tar.gz
+          key: ${{ runner.os }}-lake-L1-core-${{ steps.layer-keys.outputs.L1_core }}
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L2-mid.tar.gz
+          key: ${{ runner.os }}-lake-L2-mid-${{ steps.layer-keys.outputs.L2_mid }}
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L3-upper.tar.gz
+          key: ${{ runner.os }}-lake-L3-upper-${{ steps.layer-keys.outputs.L3_upper }}
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L4-top.tar.gz
+          key: ${{ runner.os }}-lake-L4-top-${{ steps.layer-keys.outputs.L4_top }}
+      - name: Unpack any cached Lean layers
+        run: |
+          for layer in L0-foundations L1-core L2-mid L3-upper L4-top; do
+            python scripts/layer_build.py unpack "$layer" .lake/layer-cache
+          done
       - name: Fingerprint the knowledge graph inputs
         id: graph-key
         run: echo "key=$(python scripts/knowledge_graph.py cache-key)" >> "$GITHUB_OUTPUT"

@@ -11,8 +11,8 @@ public import Mathlib.Probability.ProbabilityMassFunction.Basic
 public import Mathlib.Probability.ProductMeasure
 import Mathlib.Probability.ProbabilityMassFunction.Integrals
 import OptimizationDynamics.Convergence.BlockCoordinate.Gradient
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
-import OptimizationDynamics.ForMathlib.Probability.FinitePrefix
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Probability.FinitePrefix
 import OptimizationDynamics.Meta.Provenance
 public import OptimizationDynamics.Meta.Taxonomy
 import OptimizationDynamics.Operator.BlockSmoothGradient

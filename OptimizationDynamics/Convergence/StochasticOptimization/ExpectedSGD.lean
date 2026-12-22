@@ -7,8 +7,8 @@ module
 
 public import OptimizationDynamics.Dynamics.GradientDescent
 import OptimizationDynamics.Convergence.GradientDescent.QuadraticGrowth
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
-import OptimizationDynamics.ForMathlib.Analysis.Convex.Strong
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Analysis.Convex.Strong
 import OptimizationDynamics.Sequences.Recurrence
 public import OptimizationDynamics.Dynamics.StochasticApproximation
 import OptimizationDynamics.Convergence.StochasticOptimization.Basic

@@ -5,8 +5,8 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-import OptimizationDynamics.ForMathlib.Probability.Martingale.StrongLaw
-import OptimizationDynamics.ForMathlib.Probability.Process.Filtration
+import OptimizationDynamics.Foundations.Probability.Martingale.StrongLaw
+import OptimizationDynamics.Foundations.Probability.Process.Filtration
 import Mathlib.Analysis.PSeries
 public import Mathlib.Probability.Kernel.Invariance
 public import OptimizationDynamics.Meta.Taxonomy

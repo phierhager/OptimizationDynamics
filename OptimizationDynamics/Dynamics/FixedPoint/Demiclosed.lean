@@ -7,10 +7,10 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Defs
 import Mathlib.Analysis.InnerProductSpace.Basic
-import OptimizationDynamics.ForMathlib.Analysis.InnerProductSpace.WeakConvergence
+import OptimizationDynamics.Foundations.Analysis.InnerProductSpace.WeakConvergence
 import OptimizationDynamics.Meta.Provenance
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
-import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.WeakSpace
+import OptimizationDynamics.Foundations.Analysis.Normed.Module.WeakSpace
 
 /-!
 # The demiclosedness principle

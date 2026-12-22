@@ -5,10 +5,10 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.ForMathlib.Analysis.Calculus.WeakStarLimitingCalculus
-public import OptimizationDynamics.ForMathlib.Analysis.Calculus.ClarkeGeometry
+public import OptimizationDynamics.Foundations.Analysis.Calculus.WeakStarLimitingCalculus
+public import OptimizationDynamics.Foundations.Analysis.Calculus.ClarkeGeometry
 public import OptimizationDynamics.Prox.Convex
-import OptimizationDynamics.ForMathlib.Analysis.Calculus.ClarkeConstraints
+import OptimizationDynamics.Foundations.Analysis.Calculus.ClarkeConstraints
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Prox.ClarkeConvex
 

@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Probability.Process.Adapted
 public import OptimizationDynamics.Dynamics.FixedPoint.Iteration
-import OptimizationDynamics.ForMathlib.Probability.Martingale.RobbinsSiegmund
+import OptimizationDynamics.Foundations.Probability.Martingale.RobbinsSiegmund
 import OptimizationDynamics.Probability.RobbinsSiegmund
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 

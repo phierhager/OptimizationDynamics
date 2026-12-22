@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Probability.ControlledSDE
-import OptimizationDynamics.ForMathlib.Probability.Ito.Analysis.LpMulIsometry
+import OptimizationDynamics.Foundations.Probability.Ito.Analysis.LpMulIsometry
 import OptimizationDynamics.Meta.Provenance
 
 /-! # Multidimensional non-Lipschitz controlled SDEs and control stability (`16.04`)

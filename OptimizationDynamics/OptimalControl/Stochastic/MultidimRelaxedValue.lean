@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 import OptimizationDynamics.Meta.Provenance
-import OptimizationDynamics.ForMathlib.Probability.Ito.Analysis.FiniteMeasureCauchySchwarz
+import OptimizationDynamics.Foundations.Probability.Ito.Analysis.FiniteMeasureCauchySchwarz
 import OptimizationDynamics.Probability.Multidim.EulerConvergence
 import Mathlib.Probability.Kernel.MeasurableIntegral
 public import OptimizationDynamics.OptimalControl.Stochastic.MultidimRelaxedAvg

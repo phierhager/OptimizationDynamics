@@ -8,10 +8,10 @@ module
 public import OptimizationDynamics.Prox.RobinsonUrsescu
 public import OptimizationDynamics.VI.KKT.ConstraintQualifications
 import Mathlib.Topology.MetricSpace.Contracting
-import OptimizationDynamics.ForMathlib.Analysis.Calculus.TangentCone
+import OptimizationDynamics.Foundations.Analysis.Calculus.TangentCone
 import OptimizationDynamics.Meta.Provenance
-public import OptimizationDynamics.ForMathlib.Analysis.Calculus.ClarkeGeometry
-import OptimizationDynamics.ForMathlib.Analysis.Calculus.ClarkeConstraints
+public import OptimizationDynamics.Foundations.Analysis.Calculus.ClarkeGeometry
+import OptimizationDynamics.Foundations.Analysis.Calculus.ClarkeConstraints
 
 /-!
 # Clarke equality-inequality KKT and Zowe–Kurcyusz / Robinson regularity (`6.03`)

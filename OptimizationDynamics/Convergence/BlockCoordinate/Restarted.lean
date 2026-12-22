@@ -21,7 +21,7 @@ public import Mathlib.Probability.ProductMeasure
 import OptimizationDynamics.Convergence.BlockCoordinate.Accelerated
 import OptimizationDynamics.Convergence.GradientDescent.QuadraticGrowth
 import OptimizationDynamics.Operator.BlockSmoothGradient
-import OptimizationDynamics.ForMathlib.Probability.FinitePrefix
+import OptimizationDynamics.Foundations.Probability.FinitePrefix
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Meta.Taxonomy
 

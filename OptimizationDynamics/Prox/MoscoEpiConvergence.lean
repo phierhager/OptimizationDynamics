@@ -5,10 +5,10 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.WeakSpace
+public import OptimizationDynamics.Foundations.Analysis.Normed.Module.WeakSpace
 public import OptimizationDynamics.Prox.Projection
-import OptimizationDynamics.ForMathlib.Analysis.InnerProductSpace.WeakConvergence
-import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.EberleinSmulian
+import OptimizationDynamics.Foundations.Analysis.InnerProductSpace.WeakConvergence
+import OptimizationDynamics.Foundations.Analysis.Normed.Module.EberleinSmulian
 import OptimizationDynamics.Meta.Provenance
 
 /-! # Epi-Convergence and Mosco Convergence in Reflexive Banach Spaces (`2.17`)

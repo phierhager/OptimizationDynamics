@@ -11,7 +11,7 @@ public import OptimizationDynamics.DecisionProcess.Finite.HistoryOptimality
 import OptimizationDynamics.DecisionProcess.Finite.OccupancyPolicy
 import OptimizationDynamics.DecisionProcess.Finite.Optimality
 import OptimizationDynamics.DecisionProcess.Finite.OccupancyGeometry
-import OptimizationDynamics.ForMathlib.Topology.FixedPoint.FiniteDimensional
+import OptimizationDynamics.Foundations.Topology.FixedPoint.FiniteDimensional
 import OptimizationDynamics.Meta.Provenance
 
 /-!

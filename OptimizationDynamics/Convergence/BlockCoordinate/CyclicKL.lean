@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Analysis.Convex.Strong
 public import OptimizationDynamics.Dynamics.CyclicBlockCoordinate
-public import OptimizationDynamics.ForMathlib.Analysis.Calculus.SubdiffKL
+public import OptimizationDynamics.Foundations.Analysis.Calculus.SubdiffKL
 import OptimizationDynamics.Convergence.BlockCoordinate.CyclicBasic
 import OptimizationDynamics.Convergence.BlockCoordinate.CyclicDescent
 import OptimizationDynamics.Convergence.Descent.CompactKL

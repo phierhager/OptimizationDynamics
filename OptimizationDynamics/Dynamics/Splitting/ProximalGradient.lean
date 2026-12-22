@@ -10,8 +10,8 @@ public import OptimizationDynamics.Prox.Convex
 public import Mathlib.Analysis.Calculus.FDeriv.Defs
 public import Mathlib.Analysis.Convex.Strong
 import OptimizationDynamics.Operator.SmoothGradient
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
-import OptimizationDynamics.ForMathlib.Analysis.Convex.Strong
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Analysis.Convex.Strong
 import OptimizationDynamics.Meta.Provenance
 
 /-!

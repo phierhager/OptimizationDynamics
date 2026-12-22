@@ -7,7 +7,7 @@ module
 
 public import OptimizationDynamics.OptimalControl.Stochastic.BSDE
 import OptimizationDynamics.Probability.WienerForwardEquation
-import OptimizationDynamics.ForMathlib.Probability.Ito.Analysis.LpMulIsometry
+import OptimizationDynamics.Foundations.Probability.Ito.Analysis.LpMulIsometry
 import OptimizationDynamics.Meta.Provenance
 
 /-!

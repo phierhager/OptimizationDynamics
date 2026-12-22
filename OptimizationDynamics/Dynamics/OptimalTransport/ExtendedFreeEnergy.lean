@@ -8,7 +8,7 @@ module
 public import Mathlib.InformationTheory.KullbackLeibler.Basic
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
-import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.WeakLowerSemicontinuity
+import OptimizationDynamics.Foundations.MeasureTheory.Integral.WeakLowerSemicontinuity
 import Mathlib.MeasureTheory.Function.ContinuousMapDense
 import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
 import Mathlib.MeasureTheory.Measure.Prokhorov

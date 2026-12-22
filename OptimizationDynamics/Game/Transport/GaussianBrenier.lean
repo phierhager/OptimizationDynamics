@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Two
+public import OptimizationDynamics.Foundations.Probability.Wasserstein.Two
 public import Mathlib.Probability.Distributions.Gaussian.Real
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 import OptimizationDynamics.Meta.Provenance

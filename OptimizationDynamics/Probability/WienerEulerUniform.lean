@@ -8,7 +8,7 @@ module
 public import OptimizationDynamics.Probability.WienerEulerInterpolation
 import OptimizationDynamics.Probability.WienerPathMoments
 import OptimizationDynamics.Probability.WienerForwardEquation
-import OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.DriftContinuous
+import OptimizationDynamics.Foundations.Probability.Ito.Filtered.DriftContinuous
 public import OptimizationDynamics.Probability.WienerEulerEnergy
 import Mathlib.Tactic.NormNum.RealSqrt
 import OptimizationDynamics.Probability.WienerEulerConvergence

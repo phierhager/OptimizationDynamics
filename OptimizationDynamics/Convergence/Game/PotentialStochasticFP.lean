@@ -9,8 +9,8 @@ public import Mathlib.Probability.Process.Adapted
 public import OptimizationDynamics.Meta.Taxonomy
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import OptimizationDynamics.ForMathlib.Probability.Martingale.Convergence
-import OptimizationDynamics.ForMathlib.Probability.Martingale.RobbinsSiegmund
+import OptimizationDynamics.Foundations.Probability.Martingale.Convergence
+import OptimizationDynamics.Foundations.Probability.Martingale.RobbinsSiegmund
 import OptimizationDynamics.Operator.SmoothGradient
 public import OptimizationDynamics.Meta.Provenance
 public import OptimizationDynamics.Game.MixedExtension

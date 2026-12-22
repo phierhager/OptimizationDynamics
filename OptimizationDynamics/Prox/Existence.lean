@@ -8,7 +8,7 @@ module
 public import OptimizationDynamics.Prox.Convex
 import Mathlib.Analysis.Convex.Mul
 import OptimizationDynamics.Meta.Provenance
-import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.WeakSpace
+import OptimizationDynamics.Foundations.Analysis.Normed.Module.WeakSpace
 
 /-!
 # Proximal existence and maximal monotonicity of convex subdifferentials

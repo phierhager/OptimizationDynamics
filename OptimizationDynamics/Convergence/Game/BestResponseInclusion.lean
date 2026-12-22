@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Dynamics.FictitiousPlay
-public import OptimizationDynamics.ForMathlib.Analysis.ODE.DifferentialInclusion.Marchaud
+public import OptimizationDynamics.Foundations.Analysis.ODE.DifferentialInclusion.Marchaud
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import OptimizationDynamics.Meta.Provenance

@@ -8,7 +8,7 @@ module
 public import OptimizationDynamics.OptimalControl.OpenLoop
 public import OptimizationDynamics.OptimalControl.FiniteHorizon
 public import OptimizationDynamics.Probability.ControlledProcess
-import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory.WellPosed
+import OptimizationDynamics.Foundations.Analysis.ODE.Caratheodory.WellPosed
 import OptimizationDynamics.Meta.Provenance
 
 /-! # General controlled dynamical systems (`13.01`)

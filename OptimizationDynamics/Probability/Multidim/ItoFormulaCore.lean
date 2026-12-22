@@ -7,8 +7,8 @@ module
 
 public import OptimizationDynamics.Probability.Multidim.ItoFormulaSimple
 public import OptimizationDynamics.Probability.Multidim.StepGrid
-import OptimizationDynamics.ForMathlib.Probability.Ito.Analysis.FiniteMeasureCauchySchwarz
-import OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.CommonProcessIsometry
+import OptimizationDynamics.Foundations.Probability.Ito.Analysis.FiniteMeasureCauchySchwarz
+import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonProcessIsometry
 
 /-! # Multidimensional `C^{1,2}` Itô Formula for Simple Coefficients (Main Theorem)
 

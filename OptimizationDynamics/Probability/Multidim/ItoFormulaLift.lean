@@ -6,9 +6,9 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Probability.Multidim.ItoFormulaSimple
-import OptimizationDynamics.ForMathlib.Probability.Ito.Analysis.FiniteMeasureCauchySchwarz
-import OptimizationDynamics.ForMathlib.Probability.Ito.Analysis.LpMulIsometry
-import OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.CommonProcessIsometry
+import OptimizationDynamics.Foundations.Probability.Ito.Analysis.FiniteMeasureCauchySchwarz
+import OptimizationDynamics.Foundations.Probability.Ito.Analysis.LpMulIsometry
+import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonProcessIsometry
 import OptimizationDynamics.Probability.Multidim.ItoFormulaCore
 
 /-! # Approximation Infrastructure for the General `L²` Multidimensional Itô Formula (`4.20`)

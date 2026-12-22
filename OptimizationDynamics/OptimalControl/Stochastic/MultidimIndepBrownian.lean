@@ -7,7 +7,7 @@ module
 
 import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
-import OptimizationDynamics.ForMathlib.Probability.Ito.GaussianMoments
+import OptimizationDynamics.Foundations.Probability.Ito.GaussianMoments
 public import OptimizationDynamics.Probability.Multidim.BrownianSystem
 
 /-! # Independent Filtered Multidimensional Brownian Systems (`16.08`)

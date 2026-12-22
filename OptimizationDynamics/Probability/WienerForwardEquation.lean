@@ -7,7 +7,7 @@ module
 
 public import OptimizationDynamics.Probability.LipschitzSDE
 import OptimizationDynamics.Meta.Provenance
-import OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.LipschitzSDE
+import OptimizationDynamics.Foundations.Probability.Ito.Filtered.LipschitzSDE
 import OptimizationDynamics.Probability.WienerStopping
 
 /-! # Original Wiener solution laws and their weak forward equation

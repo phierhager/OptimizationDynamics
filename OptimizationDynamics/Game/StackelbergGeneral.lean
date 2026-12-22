@@ -6,8 +6,8 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-public import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.WeakSpace
-public import OptimizationDynamics.ForMathlib.Topology.Order.Berge
+public import OptimizationDynamics.Foundations.Analysis.Normed.Module.WeakSpace
+public import OptimizationDynamics.Foundations.Topology.Order.Berge
 public import OptimizationDynamics.Game.Stackelberg
 import Mathlib.Topology.Semicontinuity.Hemicontinuity
 import OptimizationDynamics.Meta.Provenance

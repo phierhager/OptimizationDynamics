@@ -7,7 +7,7 @@ module
 
 public import OptimizationDynamics.OptimalControl.Stochastic.MultidimControlledSDE
 import OptimizationDynamics.Meta.Provenance
-public import OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.CommonStopping
+public import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonStopping
 import OptimizationDynamics.Probability.Multidim.ItoFormulaSimple
 
 /-! # Global untruncated locally Lipschitz controlled SDEs (`16.04`)

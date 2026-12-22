@@ -6,10 +6,10 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 import OptimizationDynamics.Meta.Provenance
-import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory.WellPosed
+import OptimizationDynamics.Foundations.Analysis.ODE.Caratheodory.WellPosed
 public import OptimizationDynamics.OptimalControl.OpenLoop
-public import OptimizationDynamics.ForMathlib.Analysis.Calculus.Clarke
-import OptimizationDynamics.ForMathlib.Analysis.ODE.ForwardInvariance
+public import OptimizationDynamics.Foundations.Analysis.Calculus.Clarke
+import OptimizationDynamics.Foundations.Analysis.ODE.ForwardInvariance
 
 /-! # Continuous-time feedback policies in optimal control
 

@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.VI.NormalConeCharacterization
-public import OptimizationDynamics.ForMathlib.Analysis.Calculus.ClarkeGeometry
+public import OptimizationDynamics.Foundations.Analysis.Calculus.ClarkeGeometry
 import OptimizationDynamics.Meta.Provenance
 
 /-!

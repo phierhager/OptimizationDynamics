@@ -7,7 +7,7 @@ module
 
 public import OptimizationDynamics.Dynamics.Popov
 public import Mathlib.Analysis.Complex.Basic
-import OptimizationDynamics.ForMathlib.Analysis.Complex.Polynomial.SchurCohn
+import OptimizationDynamics.Foundations.Analysis.Complex.Polynomial.SchurCohn
 
 /-!
 # The bilinear rotation mode of optimistic gradient

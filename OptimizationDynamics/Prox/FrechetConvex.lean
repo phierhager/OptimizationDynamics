@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Prox.Convex
-public import OptimizationDynamics.ForMathlib.Analysis.Calculus.LimitingSubdiff
+public import OptimizationDynamics.Foundations.Analysis.Calculus.LimitingSubdiff
 import OptimizationDynamics.Meta.Provenance
 
 /-!

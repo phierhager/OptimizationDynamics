@@ -8,7 +8,7 @@ module
 public import OptimizationDynamics.Distributed.CommunicationGraph
 public import Mathlib.Analysis.Convex.Strong
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import OptimizationDynamics.ForMathlib.Analysis.Convex.Strong
+import OptimizationDynamics.Foundations.Analysis.Convex.Strong
 import OptimizationDynamics.Operator.SmoothGradient
 
 /-!

@@ -7,7 +7,7 @@ module
 
 public import OptimizationDynamics.Game.Potential
 public import Mathlib.Analysis.Calculus.Deriv.Basic
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import OptimizationDynamics.VI.Existence

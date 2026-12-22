@@ -6,9 +6,9 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Dynamics.Lyapunov.StabilityHierarchy
-public import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory
+public import OptimizationDynamics.Foundations.Analysis.ODE.Caratheodory
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import OptimizationDynamics.ForMathlib.Analysis.ODE.Nagumo
+import OptimizationDynamics.Foundations.Analysis.ODE.Nagumo
 import OptimizationDynamics.Meta.Provenance
 
 /-!

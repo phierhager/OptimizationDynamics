@@ -7,7 +7,7 @@ module
 
 public import OptimizationDynamics.Game.MeanField.FinitePopulation
 public import OptimizationDynamics.Probability.StrongMarkov
-public import OptimizationDynamics.ForMathlib.Probability.Kernel.RandomMap
+public import OptimizationDynamics.Foundations.Probability.Kernel.RandomMap
 public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Def
 import OptimizationDynamics.Dynamics.Sampling.GaussianGibbs
 import OptimizationDynamics.Probability.MarkovMarginal

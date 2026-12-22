@@ -11,7 +11,7 @@ import OptimizationDynamics.Game.MeanField.FiniteHistory
 import OptimizationDynamics.DecisionProcess.Finite.OccupancyGeometry
 import OptimizationDynamics.Convergence.MirrorDescent.RelativeSmooth
 import OptimizationDynamics.Operator.SmoothGradient
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Meta.Taxonomy
 

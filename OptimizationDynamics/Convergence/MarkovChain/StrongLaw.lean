@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Probability.FiniteKernel
-import OptimizationDynamics.ForMathlib.Probability.Martingale.StrongLaw
+import OptimizationDynamics.Foundations.Probability.Martingale.StrongLaw
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Meta.Taxonomy
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure

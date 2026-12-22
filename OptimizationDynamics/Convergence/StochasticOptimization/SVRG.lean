@@ -8,7 +8,7 @@ module
 public import OptimizationDynamics.Convergence.StochasticOptimization.VarianceReductionBasic
 public import Mathlib.Probability.Process.Adapted
 public import Mathlib.Analysis.Convex.Strong
-import OptimizationDynamics.ForMathlib.Analysis.Convex.Strong
+import OptimizationDynamics.Foundations.Analysis.Convex.Strong
 
 /-! # Stochastic Variance Reduced Gradient (SVRG, `8.17`)
 

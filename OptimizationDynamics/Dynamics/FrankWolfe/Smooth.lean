@@ -18,7 +18,7 @@ public import OptimizationDynamics.Dynamics.FrankWolfe
 public import OptimizationDynamics.VI.Gap
 public import Mathlib.Analysis.Calculus.FDeriv.Defs
 import OptimizationDynamics.Operator.SmoothGradient
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Tactic.Positivity.Finset
 

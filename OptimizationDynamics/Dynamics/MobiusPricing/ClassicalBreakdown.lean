@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.PDE.TransportDamping.Singular
-public import OptimizationDynamics.ForMathlib.Analysis.Calculus.CoordinatePartials
+public import OptimizationDynamics.Foundations.Analysis.Calculus.CoordinatePartials
 public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Topology.Algebra.Module.ModuleTopology
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension

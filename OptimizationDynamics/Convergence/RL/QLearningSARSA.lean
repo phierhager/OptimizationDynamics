@@ -9,7 +9,7 @@ public import Mathlib.Probability.Process.Adapted
 public import OptimizationDynamics.Meta.Provenance
 public import OptimizationDynamics.Meta.Taxonomy
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
-import OptimizationDynamics.ForMathlib.Probability.Martingale.RobbinsSiegmund
+import OptimizationDynamics.Foundations.Probability.Martingale.RobbinsSiegmund
 import OptimizationDynamics.Probability.RobbinsSiegmund
 import Mathlib.Tactic.Positivity.Finset
 import Mathlib.Topology.MetricSpace.Contracting

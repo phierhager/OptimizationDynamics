@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.DecisionProcess.General.OccupancyFlow
-public import OptimizationDynamics.ForMathlib.Probability.Kernel.WeightedTV
+public import OptimizationDynamics.Foundations.Probability.Kernel.WeightedTV
 public import OptimizationDynamics.Game.Stochastic.GeneralPoliciesAndCorrelated
 import OptimizationDynamics.Meta.Provenance
 
@@ -15,7 +15,7 @@ import OptimizationDynamics.Meta.Provenance
 
 Builds directly on `GeneralPoliciesAndCorrelated.lean`,
 `OptimizationDynamics.DecisionProcess.General.OccupancyFlow`, and
-`OptimizationDynamics.ForMathlib.Probability.Kernel.WeightedTV` to formalize:
+`OptimizationDynamics.Foundations.Probability.Kernel.WeightedTV` to formalize:
 
 * **`17.07` (Policy-induced state transitions & Chapman–Kolmogorov kernels):**
   * `inducedStepKernel`, `inducedNStepKernel`, `inducedNonstationaryKernel`.

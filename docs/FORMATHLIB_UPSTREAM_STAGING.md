@@ -1,7 +1,7 @@
 # `ForMathlib` Upstream Staging Audit (`27.04`)
 
-Automated audit and staging manifest for all **299** reusable Lean modules under
-`OptimizationDynamics/ForMathlib/`, generated and enforced by
+Automated audit and staging manifest for all **294** reusable Lean modules under
+`OptimizationDynamics/Foundations/`, generated and enforced by
 [`scripts/audit_formathlib_upstream.py`](../scripts/audit_formathlib_upstream.py) with tests in
 [`scripts/tests/test_audit_formathlib_upstream.py`](../scripts/tests/test_audit_formathlib_upstream.py).
 
@@ -9,36 +9,35 @@ Automated audit and staging manifest for all **299** reusable Lean modules under
 
 | Metric | Count | Status |
 | --- | ---: | --- |
-| Total `OptimizationDynamics/ForMathlib/**/*.lean` modules | 299 | Audited |
+| Total `OptimizationDynamics/Foundations/**/*.lean` modules | 294 | Audited |
 | Missing `SPDX-License-Identifier: Apache-2.0` header | 0 | Pass |
 | Missing Lean `module` declaration | 0 | Pass |
 | Forbidden code tokens (`sorry`/`admit`/`axiom`/`implemented_by`/`unsafe`) | 0 | Pass |
 | **Pure mathlib-ready** (zero non-`ForMathlib` `OptimizationDynamics.*` imports) | **157** | Ready |
-| **Metadata-only** (imports only `OptimizationDynamics.Meta.Provenance`) | **138** | Ready after stripping tags |
-| **Mathematical upward imports** (depends on a downstream module) | **4** | Listed below |
+| **Metadata-only** (imports only `OptimizationDynamics.Meta.Provenance`) | **137** | Ready after stripping tags |
+| **Mathematical upward imports** (depends on a downstream module) | **0** | Resolved |
 
 *(All 4 raw regex matches for `admit`/`axiom` in `ForMathlib/` occur in ordinary English prose
 inside docstrings; comment-stripped Lean code has **0** forbidden tokens.)*
 
-## 2. Exact Mathematical Upward Import Blockers (4 / 299 Files)
+## 2. Former Upward Import Blockers (Resolved — 0 Remaining)
 
-Only four modules under `OptimizationDynamics/ForMathlib/` import a mathematical module outside
-`OptimizationDynamics.ForMathlib.*`:
+The 4 former upward blockers (plus `KyFan.lean`, which depended on `KKM.lean`) were moved out of
+`OptimizationDynamics/Foundations/` into their owning domain directories:
 
-| `ForMathlib` Module | Upward Dependency |
+| Former `ForMathlib` Module | New Location |
 | --- | --- |
-| `Analysis/Calculus/WeakStarLimitingChainRule.lean` | `OptimizationDynamics.Prox.RobinsonUrsescu` |
-| `Analysis/Convex/KKM.lean` | `OptimizationDynamics.Geometry.Simplex.Basic` |
-| `Probability/Wasserstein/LpConvergence.lean` | `OptimizationDynamics.Game.Transport.PolishKantorovich` |
-| `Topology/FixedPoint/FanGlicksberg.lean` | `OptimizationDynamics.Geometry.Simplex.Basic` |
+| `Analysis/Calculus/WeakStarLimitingChainRule.lean` | `OptimizationDynamics/Prox/WeakStarLimitingChainRule.lean` |
+| `Analysis/Convex/KKM.lean` | `OptimizationDynamics/Geometry/Simplex/KKM.lean` |
+| `Analysis/Convex/KyFan.lean` | `OptimizationDynamics/Geometry/Simplex/KyFan.lean` |
+| `Probability/Wasserstein/LpConvergence.lean` | `OptimizationDynamics/Game/Transport/LpConvergence.lean` |
+| `Topology/FixedPoint/FanGlicksberg.lean` | `OptimizationDynamics/Geometry/Simplex/FanGlicksberg.lean` |
 
 Upstream PR ordering:
 1. Submit the **157** `pure_mathlib_ready` modules directly in their matching `Mathlib/` paths.
-2. Strip `@[main_result]`/`cite` attributes from the **138** `metadata_only` modules and submit.
-3. Relocate or inline the 3 shared prerequisites (`Simplex.Basic`, `RobinsonUrsescu`,
-   `PolishKantorovich`) to unblock the remaining **4** files.
+2. Strip `@[main_result]`/`cite` attributes from the **137** `metadata_only` modules and submit.
 
-## 3. Domain Category Breakdown (299 Modules)
+## 3. Domain Category Breakdown (294 Modules)
 
 | Mathlib Target Subtree | Modules |
 | --- | ---: |

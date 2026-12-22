@@ -7,9 +7,9 @@ module
 
 public import OptimizationDynamics.Probability.Multidim.ItoIntegral
 import OptimizationDynamics.Meta.Provenance
-import OptimizationDynamics.ForMathlib.Probability.Ito.Analysis.FiniteMeasureCauchySchwarz
-import OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.CommonPredictableProcess
-import OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.CommonProcessIsometry
+import OptimizationDynamics.Foundations.Probability.Ito.Analysis.FiniteMeasureCauchySchwarz
+import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonPredictableProcess
+import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonProcessIsometry
 
 /-! # Multidimensional Itô Product Expectation and Weighted Energy Identities
 

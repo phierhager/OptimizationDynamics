@@ -6,11 +6,11 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Prox.CalmnessAndErrorBounds
-import OptimizationDynamics.ForMathlib.Analysis.Calculus.FuzzyFrechetSum
-import OptimizationDynamics.ForMathlib.Analysis.ODE.ForwardInvariance
+import OptimizationDynamics.Foundations.Analysis.Calculus.FuzzyFrechetSum
+import OptimizationDynamics.Foundations.Analysis.ODE.ForwardInvariance
 import OptimizationDynamics.Meta.Provenance
-public import OptimizationDynamics.ForMathlib.Analysis.Calculus.VariationalGeometry
-import OptimizationDynamics.ForMathlib.Analysis.Calculus.LimitingSubdiff
+public import OptimizationDynamics.Foundations.Analysis.Calculus.VariationalGeometry
+import OptimizationDynamics.Foundations.Analysis.Calculus.LimitingSubdiff
 
 /-! # Metric Regularity, Lyusternik–Graves Stability, and Mordukhovich Coderivatives (`2.15`)
 

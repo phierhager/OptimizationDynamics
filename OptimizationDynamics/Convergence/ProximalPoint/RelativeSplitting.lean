@@ -9,8 +9,8 @@ public import OptimizationDynamics.Convergence.ProximalPoint.HPE
 public import OptimizationDynamics.Dynamics.Splitting.Basic
 import OptimizationDynamics.Convergence.ProximalPoint.Inexact
 import OptimizationDynamics.Dynamics.Splitting.DavisYin
-import OptimizationDynamics.ForMathlib.Analysis.InnerProductSpace.WeakConvergence
-import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.WeakSpace
+import OptimizationDynamics.Foundations.Analysis.InnerProductSpace.WeakConvergence
+import OptimizationDynamics.Foundations.Analysis.Normed.Module.WeakSpace
 import OptimizationDynamics.Meta.Provenance
 
 /-!

@@ -6,8 +6,8 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Probability.WienerIntervals
-import OptimizationDynamics.ForMathlib.Probability.Ito.Analysis.LpMulIsometry
-import OptimizationDynamics.ForMathlib.Probability.Ito.DriftProcessModification
+import OptimizationDynamics.Foundations.Probability.Ito.Analysis.LpMulIsometry
+import OptimizationDynamics.Foundations.Probability.Ito.DriftProcessModification
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.OptimalControl.Stochastic.TimeDependentDynkin
 

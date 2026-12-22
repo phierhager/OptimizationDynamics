@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.ForMathlib.Probability.BrownianMotion.Gaussian.BrownianMotion
+public import OptimizationDynamics.Foundations.Probability.BrownianMotion.Gaussian.BrownianMotion
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Algebra.Order.Floor.Extended

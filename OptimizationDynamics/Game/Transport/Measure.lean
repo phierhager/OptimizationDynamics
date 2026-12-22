@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Game.Transport.Finite
-public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Basic
+public import OptimizationDynamics.Foundations.Probability.Wasserstein.Basic
 
 /-!
 # Finite couplings as couplings of measures

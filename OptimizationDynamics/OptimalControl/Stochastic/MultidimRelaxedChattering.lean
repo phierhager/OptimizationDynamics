@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.OptimalControl.Stochastic.MultidimCyclingControl
-import OptimizationDynamics.ForMathlib.Probability.Ito.Analysis.FiniteMeasureCauchySchwarz
+import OptimizationDynamics.Foundations.Probability.Ito.Analysis.FiniteMeasureCauchySchwarz
 import Mathlib.Probability.Kernel.MeasurableIntegral
 
 /-! # Banach-Valued Chattering Averaging Lemma (`16.07`)

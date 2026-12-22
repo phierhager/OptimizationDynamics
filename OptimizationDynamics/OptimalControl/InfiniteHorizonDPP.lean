@@ -7,9 +7,9 @@ module
 
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import OptimizationDynamics.Foundations.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import OptimizationDynamics.Meta.Provenance
-public import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory
+public import OptimizationDynamics.Foundations.Analysis.ODE.Caratheodory
 
 /-!
 # Continuous-Time Infinite-Horizon Dynamic Programming Principle (`13.18`)

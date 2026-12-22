@@ -7,7 +7,7 @@ module
 
 public import OptimizationDynamics.Operator.SetValued
 public import Mathlib.Analysis.InnerProductSpace.GramMatrix
-import OptimizationDynamics.ForMathlib.Analysis.InnerProductSpace.Kirszbraun
+import OptimizationDynamics.Foundations.Analysis.InnerProductSpace.Kirszbraun
 import OptimizationDynamics.Meta.Provenance
 
 /-!

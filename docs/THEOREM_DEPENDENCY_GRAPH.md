@@ -18,11 +18,11 @@ backed by the Lean soundness proofs in
 | --- | ---: |
 | `OptimizationDynamics.Meta.Provenance` | 1056 |
 | `OptimizationDynamics.Meta.Taxonomy` | 268 |
-| `OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv` | 50 |
+| `OptimizationDynamics.Foundations.Analysis.Convex.FDeriv` | 50 |
 | `OptimizationDynamics.Operator.SmoothGradient` | 44 |
 | `OptimizationDynamics.Sequences.Recurrence` | 37 |
-| `OptimizationDynamics.ForMathlib.Probability.Ito.Analysis.LpMulIsometry` | 33 |
-| `OptimizationDynamics.ForMathlib.Analysis.Normed.Module.WeakSpace` | 32 |
+| `OptimizationDynamics.Foundations.Probability.Ito.Analysis.LpMulIsometry` | 33 |
+| `OptimizationDynamics.Foundations.Analysis.Normed.Module.WeakSpace` | 32 |
 | `OptimizationDynamics.Sequences.Descent` | 32 |
 
 ## Section-Level Dependency Graph

@@ -31,7 +31,7 @@ individual registered kernel-checked theorem in the permanent result registry.
 
 ## Browse the formalized results
 
-- **[Guide index (`docs/README.md`)](docs/README.md)** — topic-by-topic index of all 268 guides.
+- **[Guide index (`docs/README.md`)](docs/README.md)** — categorized index of 13 core handbooks and 254 guides in `docs/guides/`.
 - **[Roadmap (`docs/RESEARCH_PROGRAM.md`)](docs/RESEARCH_PROGRAM.md)** — all 635 entries by section (Sections 2–27).
 - **[Results matrix (`docs/RESULTS_MATRIX.md`)](docs/RESULTS_MATRIX.md)** — proved convergence statements by problem, algorithm, and mode.
 - **[Literature names (`docs/LITERATURE_NAMES.md`)](docs/LITERATURE_NAMES.md)** — canonical Lean names, aliases, and former spellings.
@@ -60,23 +60,23 @@ flowchart TD
 
 | Area | Start here |
 | --- | --- |
-| Variational, convex, and nonsmooth analysis | Berge stability, measurable selection, Aumann integrals, Fenchel–Rockafellar duality, Clarke subdifferentials, limiting normals, KKT, and Rockafellar potentials. [Clarke](docs/CLARKE.md) · [Variational geometry](docs/VARIATIONAL_GEOMETRY.md) · [Fenchel](docs/FENCHEL_DUALITY.md) |
-| Monotone inclusions, VIs, and splitting | Minty surjectivity, resolvents, proximal point, splitting methods, KKM/Ky Fan/Sion minimax, and complementarity. [Monotone](OptimizationDynamics/Monotone.lean) · [VI foundations](OptimizationDynamics/VI/Basic.lean) · [Monotone sums](docs/MONOTONE_SUMS.md) |
-| Convex, nonconvex, and stochastic optimization | Gradient/proximal/FISTA, KL backtracking, coordinate methods, variance reduction, heavy-tailed SGD, Riemannian manifolds, and Hadamard spaces. [Convex](OptimizationDynamics/ConvexOptimization.lean) · [Intrinsic KL](docs/SUBDIFF_KL.md) · [Riemannian](docs/RIEMANNIAN_FOUNDATIONS_CHECKED.md) |
+| Variational, convex, and nonsmooth analysis | Berge stability, measurable selection, Aumann integrals, Fenchel–Rockafellar duality, Clarke subdifferentials, limiting normals, KKT, and Rockafellar potentials. [Clarke](docs/guides/CLARKE.md) · [Variational geometry](docs/guides/VARIATIONAL_GEOMETRY.md) · [Fenchel](docs/guides/FENCHEL_DUALITY.md) |
+| Monotone inclusions, VIs, and splitting | Minty surjectivity, resolvents, proximal point, splitting methods, KKM/Ky Fan/Sion minimax, and complementarity. [Monotone](OptimizationDynamics/Monotone.lean) · [VI foundations](OptimizationDynamics/VI/Basic.lean) · [Monotone sums](docs/guides/MONOTONE_SUMS.md) |
+| Convex, nonconvex, and stochastic optimization | Gradient/proximal/FISTA, KL backtracking, coordinate methods, variance reduction, heavy-tailed SGD, Riemannian manifolds, and Hadamard spaces. [Convex](OptimizationDynamics/ConvexOptimization.lean) · [Intrinsic KL](docs/guides/SUBDIFF_KL.md) · [Riemannian](docs/guides/RIEMANNIAN_FOUNDATIONS_CHECKED.md) |
 | Complexity, PEP, and lower bounds | Smooth/Bregman interpolation, Gram certificates, exact performance estimation, and oracle/RL sample-complexity lower bounds. [Complexity](OptimizationDynamics/Complexity.lean) |
 | Distributed and decentralized optimization | Consensus, gradient tracking, EXTRA, push-sum, gossip, asynchronous and federated optimization. [Distributed](OptimizationDynamics/DistributedOptimization.lean) |
-| Online learning, mirror methods, and bandits | Bregman geometry, mirror descent, Mirror-Prox, OCO, dynamic/adaptive regret, and stochastic/adversarial/linear bandits. [Online learning](OptimizationDynamics/OnlineLearning.lean) · [Mirror methods](docs/MIRROR_METHODS.md) |
-| Dynamical systems, ODEs, and inclusions | Carathéodory ODEs, projected flows, Filippov and differential inclusions, Lyapunov/LaSalle, semigroups, and Poincaré recurrence. [ODE flows](docs/ODE_FLOWS.md) · [Filippov](docs/FILIPPOV.md) |
-| Probability, martingales, and stochastic calculus | Wiener probability, predictable L² integrals, multidimensional Itô calculus, Lipschitz SDEs, Fokker–Planck, and Markov/ergodic theory. [Wiener calculus](docs/WIENER_CALCULUS.md) · [Lipschitz SDEs](docs/LIPSCHITZ_SDE.md) · [Stochastic approximation](OptimizationDynamics/StochasticApproximation.lean) |
-| Optimal and stochastic control | Pontryagin PMP, DPP, HJB/viscosity solutions, BSDEs, Peng SMP, LQG/Riccati, DRO, stochastic MPC, and partial observation. [Control](OptimizationDynamics/Control.lean) · [Section 16 LQ/Riccati](docs/SECTION16_LQ_RICCATI_LQG_CHECKED.md) |
-| MDPs and reinforcement learning | Discounted/average Bellman & Shapley theory, occupancy LPs, policy gradient, Q-learning, REINFORCE, NPG, PMD, actor–critic, SAC, TRPO, offline RL, PAC-MDP, and regret bounds. [Decision processes](docs/DECISION_PROCESSES.md) · [Offline/PAC/regret](docs/RL_OFFLINE_PAC_REGRET_LB_CHECKED.md) |
-| Games, stochastic & differential games, and MARL | Nash, correlated, extensive, Bayesian, and potential games; stochastic/POSG/cooperative games; Isaacs/HJI/LQ differential games; MARL & CTDE; Möbius pricing. [Game dynamics](OptimizationDynamics/GameDynamics.lean) · [Differential games](docs/DIFFGAME_ISAACS_HJI_PMP_CHECKED.md) · [Möbius pricing](OptimizationDynamics/Game/MobiusPricing.lean) |
-| Mean-field games, optimal transport, and PDEs | Wasserstein distances and flows, JKO, Sinkhorn, Langevin, mean-field games/control, and Sobolev/elliptic/parabolic PDE control. [Wasserstein flows](docs/WASSERSTEIN_FLOWS_CHECKED.md) · [MFG/MFC bridge](docs/FINAL_WAVE_CROSS_FIELD_CHECKED.md) |
-| Systems, IQCs, LMIs, and cross-field bridges | Passivity, small-gain, circle criterion, dynamic IQCs, KYP lemma, LMIs, robust stability, and cross-field equivalence theorems. [IQC & KYP](docs/PASSIVITY_SMALLGAIN_IQC_KYP_CHECKED.md) · [Section 26 bridges](docs/SECTION26_BRIDGES_CHECKED.md) |
+| Online learning, mirror methods, and bandits | Bregman geometry, mirror descent, Mirror-Prox, OCO, dynamic/adaptive regret, and stochastic/adversarial/linear bandits. [Online learning](OptimizationDynamics/OnlineLearning.lean) · [Mirror methods](docs/guides/MIRROR_METHODS.md) |
+| Dynamical systems, ODEs, and inclusions | Carathéodory ODEs, projected flows, Filippov and differential inclusions, Lyapunov/LaSalle, semigroups, and Poincaré recurrence. [ODE flows](docs/guides/ODE_FLOWS.md) · [Filippov](docs/guides/FILIPPOV.md) |
+| Probability, martingales, and stochastic calculus | Wiener probability, predictable L² integrals, multidimensional Itô calculus, Lipschitz SDEs, Fokker–Planck, and Markov/ergodic theory. [Wiener calculus](docs/guides/WIENER_CALCULUS.md) · [Lipschitz SDEs](docs/guides/LIPSCHITZ_SDE.md) · [Stochastic approximation](OptimizationDynamics/StochasticApproximation.lean) |
+| Optimal and stochastic control | Pontryagin PMP, DPP, HJB/viscosity solutions, BSDEs, Peng SMP, LQG/Riccati, DRO, stochastic MPC, and partial observation. [Control](OptimizationDynamics/Control.lean) · [Section 16 LQ/Riccati](docs/guides/SECTION16_LQ_RICCATI_LQG_CHECKED.md) |
+| MDPs and reinforcement learning | Discounted/average Bellman & Shapley theory, occupancy LPs, policy gradient, Q-learning, REINFORCE, NPG, PMD, actor–critic, SAC, TRPO, offline RL, PAC-MDP, and regret bounds. [Decision processes](docs/guides/DECISION_PROCESSES.md) · [Offline/PAC/regret](docs/guides/RL_OFFLINE_PAC_REGRET_LB_CHECKED.md) |
+| Games, stochastic & differential games, and MARL | Nash, correlated, extensive, Bayesian, and potential games; stochastic/POSG/cooperative games; Isaacs/HJI/LQ differential games; MARL & CTDE; Möbius pricing. [Game dynamics](OptimizationDynamics/GameDynamics.lean) · [Differential games](docs/guides/DIFFGAME_ISAACS_HJI_PMP_CHECKED.md) · [Möbius pricing](OptimizationDynamics/Game/MobiusPricing.lean) |
+| Mean-field games, optimal transport, and PDEs | Wasserstein distances and flows, JKO, Sinkhorn, Langevin, mean-field games/control, and Sobolev/elliptic/parabolic PDE control. [Wasserstein flows](docs/guides/WASSERSTEIN_FLOWS_CHECKED.md) · [MFG/MFC bridge](docs/guides/FINAL_WAVE_CROSS_FIELD_CHECKED.md) |
+| Systems, IQCs, LMIs, and cross-field bridges | Passivity, small-gain, circle criterion, dynamic IQCs, KYP lemma, LMIs, robust stability, and cross-field equivalence theorems. [IQC & KYP](docs/guides/PASSIVITY_SMALLGAIN_IQC_KYP_CHECKED.md) · [Section 26 bridges](docs/guides/SECTION26_BRIDGES_CHECKED.md) |
 
 See [docs/FORMALIZATION.md](docs/FORMALIZATION.md) for topic imports and full theorem chains, and
 [docs/FORMATHLIB_UPSTREAM_STAGING.md](docs/FORMATHLIB_UPSTREAM_STAGING.md) for reusable
-`ForMathlib/` results (`299` modules audited).
+`Foundations/` results (`294` modules audited, `0` upward blockers).
 
 ## Quick start
 
@@ -130,10 +130,28 @@ Run `lake update` and `lake exe cache get` with the matching Lean toolchain, or 
 
 ## Cite
 
-Cite the software by tagged release (`v0.2.0`) or exact commit SHA. Individual mathematical
-contributions have permanent `ODR-…` IDs, independent citation metadata, disclosed novelty
-confidence, and immutable proof links. Credit identified mathematical sources as well.
-[Software citation](CITATION.cff) · [Theorem registry](docs/RESULT_REGISTRY.md) ·
+Cite the software by tagged release (`v0.2.0`) or exact commit SHA. GitHub's **"Cite this
+repository"** button reads [`CITATION.cff`](CITATION.cff) directly.
+
+```bibtex
+@software{hierhager2026optimizationdynamics_v0_2_0,
+  author       = {Hierhager, Philip},
+  orcid        = {https://orcid.org/0009-0009-9503-509X},
+  title        = {Optimization Dynamics},
+  year         = {2026},
+  version      = {v0.2.0},
+  date         = {2026-12-15},
+  url          = {https://github.com/phierhager/OptimizationDynamics/releases/tag/v0.2.0},
+  license      = {Apache-2.0},
+  note         = {Lean v4.34.1 formalization. Repository: https://github.com/phierhager/OptimizationDynamics}
+}
+```
+
+For an exact `main` snapshot (unreleased post-`v0.2.0`), cite the commit URL and SHA (for example
+`f052aef2026d526a1d712faac81f2a618170216c`). Individual mathematical contributions have permanent
+`ODR-…` IDs with per-theorem BibTeX, CSL-JSON, and CFF exports in the result registry. Credit
+identified mathematical sources as well.
+[Software citation (`CITATION.cff`)](CITATION.cff) · [Theorem registry](docs/RESULT_REGISTRY.md) ·
 [Literature citations](docs/CITATIONS.md) · [Release notes](CHANGELOG.md)
 
 ## Maintainer

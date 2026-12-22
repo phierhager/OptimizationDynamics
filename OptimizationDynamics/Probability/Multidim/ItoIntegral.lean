@@ -6,10 +6,10 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Probability.Multidim.BrownianSystem
-public import OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.CommonContinuous
-import OptimizationDynamics.ForMathlib.Probability.Ito.Analysis.FiniteMeasureCauchySchwarz
-import OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.CommonPredictableProcess
-import OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.CommonProcessIsometry
+public import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonContinuous
+import OptimizationDynamics.Foundations.Probability.Ito.Analysis.FiniteMeasureCauchySchwarz
+import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonPredictableProcess
+import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonProcessIsometry
 
 /-! # Multidimensional Itô Integrals and Continuous Itô Processes (`4.20`)
 

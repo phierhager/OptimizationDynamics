@@ -7,7 +7,7 @@ module
 
 public import OptimizationDynamics.Convergence.Distributed.Gossip
 import OptimizationDynamics.Distributed.GradientHelpers
-import OptimizationDynamics.ForMathlib.Probability.FinitePrefix
+import OptimizationDynamics.Foundations.Probability.FinitePrefix
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Meta.Taxonomy
 import OptimizationDynamics.Sequences.Recurrence

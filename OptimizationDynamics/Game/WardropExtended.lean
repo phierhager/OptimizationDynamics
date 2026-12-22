@@ -8,7 +8,7 @@ module
 public import OptimizationDynamics.Game.CongestionAndEfficiency
 public import OptimizationDynamics.VI.CoerciveExistence
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.VI.Existence
 import Mathlib.Analysis.MeanInequalities

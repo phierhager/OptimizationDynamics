@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.DecisionProcess.General.Basic
-import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.Graph
+import OptimizationDynamics.Foundations.MeasureTheory.MeasurableSpace.Graph
 import OptimizationDynamics.Meta.Provenance
 
 /-!

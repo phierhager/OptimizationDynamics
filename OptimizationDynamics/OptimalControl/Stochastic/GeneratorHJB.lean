@@ -8,7 +8,7 @@ module
 public import OptimizationDynamics.OptimalControl.Stochastic.ControlledSDE
 public import OptimizationDynamics.Probability.WienerForwardEquation
 import OptimizationDynamics.Probability.WienerStopping
-import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.MeasurableBerge
+import OptimizationDynamics.Foundations.MeasureTheory.MeasurableSpace.MeasurableBerge
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.PDE.Viscosity.Basic
 

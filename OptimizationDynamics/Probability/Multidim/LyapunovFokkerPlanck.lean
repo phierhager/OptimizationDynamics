@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 import OptimizationDynamics.Meta.Provenance
-public import OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.CommonStopping
+public import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonStopping
 public import OptimizationDynamics.Probability.Multidim.ItoFormula
 public import OptimizationDynamics.Probability.Multidim.NonautonomousSDE
 

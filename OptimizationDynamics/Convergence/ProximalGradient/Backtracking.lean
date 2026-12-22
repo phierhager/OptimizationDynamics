@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Dynamics.Splitting.Backtracking
-public import OptimizationDynamics.ForMathlib.Analysis.Calculus.LimitingSubdiff
+public import OptimizationDynamics.Foundations.Analysis.Calculus.LimitingSubdiff
 import OptimizationDynamics.Prox.Nonconvex
 import OptimizationDynamics.Operator.SmoothGradient
 import OptimizationDynamics.Meta.Provenance

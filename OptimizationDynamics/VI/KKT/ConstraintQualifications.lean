@@ -8,7 +8,7 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import OptimizationDynamics.Convex.LinearProgramming
-import OptimizationDynamics.ForMathlib.Analysis.Calculus.TangentCone
+import OptimizationDynamics.Foundations.Analysis.Calculus.TangentCone
 import OptimizationDynamics.Meta.Provenance
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 

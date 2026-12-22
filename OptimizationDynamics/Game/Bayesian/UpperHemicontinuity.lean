@@ -9,8 +9,8 @@ public import OptimizationDynamics.Game.Bayesian.Subjective
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import OptimizationDynamics.Game.Bayesian.ExAnte
 import OptimizationDynamics.Meta.Provenance
-import OptimizationDynamics.ForMathlib.Topology.ContinuousMap.Bounded.Lipschitz
-import OptimizationDynamics.ForMathlib.Probability.Kernel.WeakContinuity
+import OptimizationDynamics.Foundations.Topology.ContinuousMap.Bounded.Lipschitz
+import OptimizationDynamics.Foundations.Probability.Kernel.WeakContinuity
 public import OptimizationDynamics.Game.Stability
 
 /-!

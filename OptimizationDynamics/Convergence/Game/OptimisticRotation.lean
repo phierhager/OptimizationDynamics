@@ -12,7 +12,7 @@ import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.Analysis.Complex.Basic
 public import OptimizationDynamics.Dynamics.Popov
 import OptimizationDynamics.Dynamics.OptimisticRotation
-import OptimizationDynamics.ForMathlib.Analysis.Complex.Polynomial.SchurCohn
+import OptimizationDynamics.Foundations.Analysis.Complex.Polynomial.SchurCohn
 
 /-!
 # OGDA on the bilinear rotation game

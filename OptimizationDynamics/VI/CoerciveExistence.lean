@@ -9,7 +9,7 @@ public import OptimizationDynamics.VI.Pseudomonotone
 import Mathlib.Analysis.Convex.Extrema
 import OptimizationDynamics.VI.Existence
 import OptimizationDynamics.Meta.Provenance
-public import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.WeakSpace
+public import OptimizationDynamics.Foundations.Analysis.Normed.Module.WeakSpace
 import OptimizationDynamics.VI.WeakExistence
 
 /-!

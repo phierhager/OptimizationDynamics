@@ -5,9 +5,9 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-import OptimizationDynamics.ForMathlib.Probability.Ito.Analysis.FiniteMeasureCauchySchwarz
-import OptimizationDynamics.ForMathlib.Probability.Ito.Analysis.LpMulIsometry
-import OptimizationDynamics.ForMathlib.Probability.Ito.DriftProcessModification
+import OptimizationDynamics.Foundations.Probability.Ito.Analysis.FiniteMeasureCauchySchwarz
+import OptimizationDynamics.Foundations.Probability.Ito.Analysis.LpMulIsometry
+import OptimizationDynamics.Foundations.Probability.Ito.DriftProcessModification
 public import OptimizationDynamics.Probability.LipschitzSDE
 import Mathlib.Tactic.NormNum.RealSqrt
 import OptimizationDynamics.Probability.WienerForwardEquation

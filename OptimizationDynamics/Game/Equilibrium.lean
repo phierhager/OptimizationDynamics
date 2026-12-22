@@ -7,7 +7,7 @@ module
 
 public import OptimizationDynamics.Game.Basic
 public import OptimizationDynamics.VI.Basic
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Tactic.Positivity.Finset

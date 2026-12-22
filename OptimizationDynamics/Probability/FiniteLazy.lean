@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
-import OptimizationDynamics.ForMathlib.LinearAlgebra.Matrix.Primitive
+import OptimizationDynamics.Foundations.LinearAlgebra.Matrix.Primitive
 import OptimizationDynamics.Probability.FiniteKernelMatrix
 public import OptimizationDynamics.Probability.FinitePoisson
 

@@ -10,7 +10,7 @@ public import Mathlib.Probability.Process.Adapted
 
 import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Analysis.Convex.Strong
-import OptimizationDynamics.ForMathlib.Analysis.Convex.Strong
+import OptimizationDynamics.Foundations.Analysis.Convex.Strong
 import OptimizationDynamics.Operator.SmoothGradient
 
 /-! # SAGA Incremental Variance-Reduced Gradient Method (`8.18`)

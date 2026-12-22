@@ -10,7 +10,7 @@ import OptimizationDynamics.VI.VariationalNormals
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import OptimizationDynamics.Meta.Provenance
 public import Mathlib.Analysis.Calculus.TangentCone.Defs
-import OptimizationDynamics.ForMathlib.Analysis.Calculus.ClarkeConstraints
+import OptimizationDynamics.Foundations.Analysis.Calculus.ClarkeConstraints
 
 /-!
 # Constructed local KKT multipliers under common active descent

@@ -481,6 +481,217 @@ def render_sources(
     return "".join(articles)
 
 
+def parse_cff_metadata(cff_text: str) -> dict[str, str]:
+    """Extract author, ORCID, and release date fields from `CITATION.cff` without PyYAML."""
+    info = {
+        "family": "",
+        "given": "",
+        "orcid": "",
+        "date_released": "",
+        "version": "",
+    }
+    for line in cff_text.splitlines():
+        s = line.strip()
+        if m := re.match(r'^family-names:\s*"?([^"]+)"?$', s):
+            info["family"] = m[1].strip()
+        elif m := re.match(r'^given-names:\s*"?([^"]+)"?$', s):
+            info["given"] = m[1].strip()
+        elif m := re.match(r'^orcid:\s*"?([^"]+)"?$', s):
+            info["orcid"] = m[1].strip()
+        elif m := re.match(r'^date-released:\s*"?([^"]+)"?$', s):
+            info["date_released"] = m[1].strip()
+        elif m := re.match(r'^version:\s*"?([^"]+)"?$', s):
+            info["version"] = m[1].strip()
+    return info
+
+
+def software_citation_assets(
+    *,
+    title: str,
+    repository: str,
+    version: str,
+    license_id: str,
+    lean: str,
+    cff_text: str,
+    revision: str | None = None,
+    doi: str | None = None,
+) -> tuple[str, str, str, str]:
+    """Generate BibTeX, `@misc` BibTeX, RIS, and CSL-JSON citations from `CITATION.cff`."""
+    meta = parse_cff_metadata(cff_text)
+    family = meta["family"] or "Hierhager"
+    given = meta["given"] or "Philip"
+    author_display = f"{given} {family}"
+    author_bib = f"{family}, {given}"
+    date_released = meta["date_released"] or "2026-12-15"
+    year = date_released[:4]
+    github = f"https://github.com/{repository}"
+    release_url = f"{github}/releases/tag/v{version}"
+    key_base = re.sub(r"[^a-z0-9]", "", f"{family.lower()}{year}optimizationdynamics")
+    rel_key = f"{key_base}_v{version.replace('.', '_')}"
+    doi_line = f"  doi          = {{{doi}}},\n" if doi else ""
+    orcid_line = f"  orcid        = {{{meta['orcid']}}},\n" if meta["orcid"] else ""
+    bib_release = (
+        f"@software{{{rel_key},\n"
+        f"  author       = {{{author_bib}}},\n"
+        f"{orcid_line}"
+        f"  title        = {{{title}}},\n"
+        f"  year         = {{{year}}},\n"
+        f"  version      = {{v{version}}},\n"
+        f"  date         = {{{date_released}}},\n"
+        f"  url          = {{{release_url}}},\n"
+        f"{doi_line}"
+        f"  license      = {{{license_id}}},\n"
+        f"  note         = {{Lean {lean} formalization. Repository: {github}}}\n"
+        "}\n"
+    )
+    bib_misc = (
+        f"@misc{{{rel_key}_misc,\n"
+        f"  author       = {{{author_bib}}},\n"
+        f"  title        = {{{title} (v{version})}},\n"
+        f"  year         = {{{year}}},\n"
+        f"  howpublished = {{\\url{{{release_url}}}}},\n"
+        f"{doi_line}"
+        f"  note         = {{Software, Lean {lean}, {license_id}. Repository: {github}}}\n"
+        "}\n"
+    )
+    bib_parts = [bib_release, bib_misc]
+    if revision:
+        short = revision[:7]
+        bib_parts.append(
+            f"@software{{{key_base}_{short},\n"
+            f"  author       = {{{author_bib}}},\n"
+            f"{orcid_line}"
+            f"  title        = {{{title}}},\n"
+            f"  year         = {{{year}}},\n"
+            f"  version      = {{commit {short}}},\n"
+            f"  url          = {{{github}/tree/{revision}}},\n"
+            f"  license      = {{{license_id}}},\n"
+            f"  note         = {{Development snapshot (unreleased post-v{version}); "
+            f"Lean {lean}.}}\n"
+            "}\n"
+        )
+    bib_file = "\n".join(bib_parts)
+    ris_lines = [
+        "TY  - COMP",
+        f"AU  - {family}, {given}",
+        f"TI  - {title}",
+        f"PY  - {year}",
+        f"DA  - {date_released.replace('-', '/')}/",
+        f"ET  - v{version}",
+        f"UR  - {release_url}",
+        *([] if not doi else [f"DO  - {doi}"]),
+        f"N1  - Lean {lean}; License: {license_id}; Repository: {github}",
+        "ER  - ",
+    ]
+    ris_file = "\n".join(ris_lines) + "\n"
+    csl = {
+        "id": rel_key,
+        "type": "software",
+        "title": title,
+        "author": [{"family": family, "given": given}],
+        "issued": {"date-parts": [[int(part) for part in date_released.split("-")]]},
+        "version": f"v{version}",
+        "URL": release_url,
+        **({"DOI": doi} if doi else {}),
+        "note": f"Lean {lean}; {license_id}; {author_display}; {github}",
+    }
+    return bib_file, ris_file, json.dumps(csl, indent=2, ensure_ascii=False) + "\n", bib_release
+
+
+def render_citation_page(
+    *,
+    title: str,
+    repository: str,
+    version: str,
+    license_id: str,
+    lean: str,
+    release_html: str,
+    cff_text: str,
+    revision: str | None = None,
+    doi: str | None = None,
+) -> tuple[str, str, str, str]:
+    """Render the full Citation page alongside downloadable `.bib`, `.ris`, and CSL-JSON."""
+    meta = parse_cff_metadata(cff_text)
+    bib_file, ris_file, csl_file, bib_release = software_citation_assets(
+        title=title,
+        repository=repository,
+        version=version,
+        license_id=license_id,
+        lean=lean,
+        cff_text=cff_text,
+        revision=revision,
+        doi=doi,
+    )
+    github = f"https://github.com/{repository}"
+    release_url = f"{github}/releases/tag/v{version}"
+    family = meta["family"] or "Hierhager"
+    given = meta["given"] or "Philip"
+    date_released = meta["date_released"] or "2026-12-15"
+    year = date_released[:4]
+    author_html = (
+        f"{escape(given)} {escape(family)} ({href(meta['orcid'], meta['orcid'])})"
+        if meta["orcid"]
+        else f"{escape(given)} {escape(family)}"
+    )
+    doi_row = (
+        f'<tr><th scope="row">DOI</th><td>{href(f"https://doi.org/{doi}", doi)}</td></tr>'
+        if doi
+        else ""
+    )
+    snapshot_block = ""
+    if revision:
+        short = revision[:7]
+        bib_snap = bib_file.split("\n\n")[-1].strip()
+        snapshot_block = (
+            f"<h2>Citing this development snapshot (<code>{short}</code>)</h2>"
+            f"<p>For reproducibility against the exact <code>main</code> commit shown on this site "
+            f"(unreleased post-{href(release_url, f'v{version}')}):</p>"
+            f"<pre><code>{escape(bib_snap)}</code></pre>"
+        )
+    plain = (
+        f"{given} {family} ({year}). {title} (Version v{version}) [Computer software]. "
+        f"Lean {lean}. {license_id}. {release_url}"
+    )
+    html = (
+        "<h1>Cite</h1>"
+        '<p class="intro">Cite the software by tagged release or exact commit. '
+        "For an individual theorem, also credit its mathematical source.</p>"
+        f"<p>Viewing {release_html} (latest tagged release: "
+        f"{href(release_url, f'v{version}')}, {escape(date_released)}). "
+        f"GitHub&rsquo;s &ldquo;Cite this repository&rdquo; button reads "
+        f"{href('CITATION.cff', 'CITATION.cff')} directly.</p>"
+        '<p class="toc">'
+        f"{href('citation.bib', 'Download BibTeX (.bib)')} · "
+        f"{href('citation.ris', 'Download RIS (.ris)')} · "
+        f"{href('citation.json', 'Download CSL-JSON (.json)')} · "
+        f"{href('CITATION.cff', 'CITATION.cff')}</p>"
+        "<h2>Plain-text citation (latest tagged release)</h2>"
+        f'<div class="statement"><p>{escape(plain)}</p></div>'
+        f"<h2>BibTeX (latest tagged release, <code>v{escape(version)}</code>)</h2>"
+        f"<pre><code>{escape(bib_release.strip())}</code></pre>"
+        "<p>If your LaTeX style does not support <code>@software</code> (BibLaTeX), "
+        f"{href('citation.bib', 'citation.bib')} also includes an <code>@misc</code> entry.</p>"
+        f"{snapshot_block}"
+        "<h2>Software metadata</h2>"
+        '<div class="matrix"><table><tbody>'
+        f'<tr><th scope="row">Title</th><td>{escape(title)}</td></tr>'
+        f'<tr><th scope="row">Author</th><td>{author_html}</td></tr>'
+        f'<tr><th scope="row">Latest release</th>'
+        f"<td>{href(release_url, f'v{version}')} ({escape(date_released)})</td></tr>"
+        f'<tr><th scope="row">Lean toolchain</th><td>{escape(lean)}</td></tr>'
+        f'<tr><th scope="row">License</th><td>{escape(license_id)}</td></tr>'
+        f'<tr><th scope="row">Repository</th><td>{href(github, github)}</td></tr>'
+        f"{doi_row}"
+        "</tbody></table></div>"
+        "<h2>Citing individual theorems &amp; sources</h2>"
+        f"<p>Every registered theorem has a permanent <code>ODR-&hellip;</code> identifier with "
+        f"its own versioned BibTeX, CSL-JSON, and CFF exports in the "
+        f"{href('registry/index.html', 'Theorem registry')}. Always credit the underlying "
+        f"mathematical literature listed in {href('sources.html', 'Papers &amp; sources')}.</p>"
+    )
+    return html, bib_file, ris_file, csl_file
+
+
 def roadmap_counts(root: Path) -> dict[str, int]:
     """Count roadmap status entries in `docs/RESEARCH_PROGRAM.md`."""
     counts = {"Checked": 0, "Partial": 0, "Open": 0, "Unassessed": 0}
@@ -651,11 +862,18 @@ def build(
         if preview
         else href(f"{github}/releases/tag/v{version}", status)
     )
-    doi_html = ""
-    if doi := project.get("doi"):
-        if not re.fullmatch(r"10\.\d{4,9}/\S+", doi):
-            raise ValueError("Invalid software DOI in project metadata")
-        doi_html = f"<p>{href(f'https://doi.org/{doi}', doi)}</p>"
+    cff_text = (root / "CITATION.cff").read_text(encoding="utf-8")
+    citation_html, citation_bib, citation_ris, citation_csl = render_citation_page(
+        title=project["title"],
+        repository=repository,
+        version=version,
+        license_id=project["license"],
+        lean=lean_version(root),
+        release_html=release,
+        cff_text=cff_text,
+        revision=revision,
+        doi=project.get("doi"),
+    )
     sample_source = (root / "docs/GettingStarted.lean").read_text(encoding="utf-8")
     sample = escape(sample_source.removeprefix(LEAN_HEADER))
     if preview:
@@ -726,19 +944,7 @@ def build(
             <h2>Try a proof</h2><pre><code>{sample}</code></pre>
             {MARKDOWN.render(config["site"]["usage"])}""",
         ),
-        "citation.html": (
-            "Cite",
-            f"""
-            <h1>Cite</h1><p class="intro">Cite the software by version or
-            commit. For an individual theorem, also credit its mathematical source.</p>
-            <p>{escape(project["title"])}, {release} (latest tagged release:
-            {href(f"{github}/releases/tag/v{version}", f"v{version}")}). Lean {lean}.
-            {escape(project["license"])}.</p>
-            {doi_html}
-            <p class="toc">{href("CITATION.cff", "Software citation file")} ·
-            {href("registry/index.html", "Theorem citations")} ·
-            {href("sources.html", "Mathematical sources")}</p>""",
-        ),
+        "citation.html": ("Cite", citation_html),
         "people.html": ("People", people_page),
     }
     guide_links = {
@@ -869,6 +1075,9 @@ def build(
             )
             stylesheets[GRAPH_NAV[0]] = ("graph/graph.css",)
         shutil.copyfile(root / "CITATION.cff", staged / "CITATION.cff")
+        (staged / "citation.bib").write_text(citation_bib, encoding="utf-8")
+        (staged / "citation.ris").write_text(citation_ris, encoding="utf-8")
+        (staged / "citation.json").write_text(citation_csl, encoding="utf-8")
         shell = partial(page, project["title"], project["description"], nav=nav, colophon=colophon)
         for path, (title, body) in values.items():
             content = shell(path, title, body, stylesheets=stylesheets.get(path, ()))
@@ -900,7 +1109,14 @@ def build(
             for p in staged.rglob("*")
             if p.is_file()
         }
-        checks = set(values) | {"registry/index.html", "registry/catalogue.json", "CITATION.cff"}
+        checks = set(values) | {
+            "registry/index.html",
+            "registry/catalogue.json",
+            "CITATION.cff",
+            "citation.bib",
+            "citation.ris",
+            "citation.json",
+        }
         checks.update(name for name in files if name.endswith((".css", ".js")))
         if "graph/data/meta.json" in files:
             checks.add("graph/data/meta.json")

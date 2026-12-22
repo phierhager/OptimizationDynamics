@@ -8,7 +8,7 @@ module
 public import OptimizationDynamics.Game.MeanField.ContinuousStateMFG
 import Mathlib.MeasureTheory.Measure.Prokhorov
 import OptimizationDynamics.Meta.Provenance
-public import OptimizationDynamics.ForMathlib.Analysis.Convex.FanGlicksberg
+public import OptimizationDynamics.Foundations.Analysis.Convex.FanGlicksberg
 
 /-!
 # Continuous-state mean-field games: consistency, equilibrium, existence (`20.06`–`20.08`)

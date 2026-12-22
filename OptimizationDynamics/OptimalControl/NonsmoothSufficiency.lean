@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.ForMathlib.Analysis.Calculus.Clarke
+public import OptimizationDynamics.Foundations.Analysis.Calculus.Clarke
 public import OptimizationDynamics.OptimalControl.MeasureAdjoint
 public import OptimizationDynamics.OptimalControl.Pontryagin
 import Mathlib.MeasureTheory.Integral.DominatedConvergence

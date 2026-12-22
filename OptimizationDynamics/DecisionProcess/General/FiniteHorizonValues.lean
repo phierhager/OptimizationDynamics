@@ -7,8 +7,8 @@ module
 
 public import OptimizationDynamics.DecisionProcess.General.PerformanceDifference
 public import OptimizationDynamics.DecisionProcess.General.WeightedBellman
-import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.Graph
-import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.MeasurableBerge
+import OptimizationDynamics.Foundations.MeasureTheory.MeasurableSpace.Graph
+import OptimizationDynamics.Foundations.MeasureTheory.MeasurableSpace.MeasurableBerge
 import OptimizationDynamics.Meta.Provenance
 
 /-!

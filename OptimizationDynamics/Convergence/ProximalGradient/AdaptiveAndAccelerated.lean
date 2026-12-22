@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Analysis.Convex.Strong
 import OptimizationDynamics.Dynamics.Splitting.ProximalGradient
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Meta.Taxonomy
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv

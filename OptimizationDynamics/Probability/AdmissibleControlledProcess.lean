@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Probability.StateActionProcess
-public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.Selection
+public import OptimizationDynamics.Foundations.MeasureTheory.MeasurableSpace.Selection
 import OptimizationDynamics.Meta.Provenance
 
 /-! # State-Dependent Admissible Controlled Processes (`4.04`)

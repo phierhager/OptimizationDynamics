@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.OptimalControl.Stochastic.ControlledSDE
-import OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.DriftContinuous
+import OptimizationDynamics.Foundations.Probability.Ito.Filtered.DriftContinuous
 public import OptimizationDynamics.OptimalControl.Stochastic.BSDE
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.OptimalControl.Stochastic.BSDEExistence

@@ -6,12 +6,12 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 import OptimizationDynamics.Game.Transport.Compact
-import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Compact
+import OptimizationDynamics.Foundations.Probability.Wasserstein.Compact
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import OptimizationDynamics.Meta.Provenance
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Topology.ContinuousMap.Bounded.Basic
-public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Basic
+public import OptimizationDynamics.Foundations.Probability.Wasserstein.Basic
 import OptimizationDynamics.Game.Transport.Duality
 import OptimizationDynamics.Game.Transport.KantorovichDuality
 

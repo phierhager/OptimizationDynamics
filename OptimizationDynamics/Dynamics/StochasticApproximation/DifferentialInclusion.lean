@@ -7,7 +7,7 @@ module
 
 public import OptimizationDynamics.Dynamics.StochasticApproximation.Interpolation
 public import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
-import OptimizationDynamics.ForMathlib.Probability.Martingale.Convergence
+import OptimizationDynamics.Foundations.Probability.Martingale.Convergence
 import OptimizationDynamics.Meta.Provenance
 
 /-!

@@ -86,7 +86,7 @@ string literals, tracks `namespace`/`section`/`end` stacks with full Unicode ide
 
 | Directory | `.lean` Files |
 | --- | ---: |
-| `OptimizationDynamics/ForMathlib` | 299 |
+| `OptimizationDynamics/Foundations` | 299 |
 | `OptimizationDynamics/Convergence` | 237 |
 | `OptimizationDynamics/Dynamics` | 144 |
 | `OptimizationDynamics/Game` | 139 |

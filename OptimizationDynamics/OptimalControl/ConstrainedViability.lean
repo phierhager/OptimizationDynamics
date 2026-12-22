@@ -8,11 +8,11 @@ module
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import Mathlib.Topology.Semicontinuity.Hemicontinuity
-import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory.WellPosed
-public import OptimizationDynamics.ForMathlib.Analysis.ODE.ForwardInvariance
+import OptimizationDynamics.Foundations.Analysis.ODE.Caratheodory.WellPosed
+public import OptimizationDynamics.Foundations.Analysis.ODE.ForwardInvariance
 public import OptimizationDynamics.OptimalControl.OpenLoop
-import OptimizationDynamics.ForMathlib.Analysis.ODE.InclusionViability
-import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.BanachAumann
+import OptimizationDynamics.Foundations.Analysis.ODE.InclusionViability
+import OptimizationDynamics.Foundations.MeasureTheory.Integral.BanachAumann
 
 /-! # State and control constraints in continuous-time optimal control
 

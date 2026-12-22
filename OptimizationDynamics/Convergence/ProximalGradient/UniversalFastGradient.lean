@@ -7,7 +7,7 @@ module
 
 public import OptimizationDynamics.Convergence.ProximalGradient.AdaptiveAndAccelerated
 public import OptimizationDynamics.Dynamics.Splitting.Basic
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
 import OptimizationDynamics.Meta.Provenance
 public import OptimizationDynamics.Meta.Taxonomy
 import Mathlib.Tactic.Positivity.Finset

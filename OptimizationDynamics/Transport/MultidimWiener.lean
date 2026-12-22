@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Transport.EuclideanGibbs
-public import OptimizationDynamics.ForMathlib.Probability.BrownianMotion.Gaussian.BrownianMotion
+public import OptimizationDynamics.Foundations.Probability.BrownianMotion.Gaussian.BrownianMotion
 import OptimizationDynamics.Probability.BrownianMotion
 
 /-!

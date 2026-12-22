@@ -7,9 +7,9 @@ module
 
 import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
-import OptimizationDynamics.ForMathlib.Probability.Martingale.DoobL2
-import OptimizationDynamics.ForMathlib.Probability.Martingale.RobbinsSiegmund
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Probability.Martingale.DoobL2
+import OptimizationDynamics.Foundations.Probability.Martingale.RobbinsSiegmund
 import OptimizationDynamics.Operator.SmoothGradient
 public import Mathlib.Analysis.Calculus.FDeriv.Defs
 public import OptimizationDynamics.Dynamics.StochasticApproximation

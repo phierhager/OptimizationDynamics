@@ -22,7 +22,7 @@ def test_strip_lean_comments_nested() -> None:
 def test_audit_formathlib_synthetic_classification() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
-        fm = root / "OptimizationDynamics" / "ForMathlib" / "Analysis"
+        fm = root / "OptimizationDynamics" / "Foundations" / "Analysis"
         fm.mkdir(parents=True)
 
         (fm / "Pure.lean").write_text(
@@ -42,7 +42,7 @@ def test_audit_formathlib_synthetic_classification() -> None:
             encoding="utf-8",
         )
 
-        report = audit_formathlib(root / "OptimizationDynamics" / "ForMathlib", root)
+        report = audit_formathlib(root / "OptimizationDynamics" / "Foundations", root)
         assert report["total_files"] == 3
         assert report["missing_spdx"] == []
         assert report["missing_module"] == []

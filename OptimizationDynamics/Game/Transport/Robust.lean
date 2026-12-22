@@ -5,12 +5,12 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Basic
+public import OptimizationDynamics.Foundations.Probability.Wasserstein.Basic
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import OptimizationDynamics.Game.Transport.FiniteMeasure
 import OptimizationDynamics.Game.Transport.Compact
-import OptimizationDynamics.ForMathlib.Analysis.Convex.Minimax
+import OptimizationDynamics.Foundations.Analysis.Convex.Minimax
 import OptimizationDynamics.Meta.Provenance
 
 /-!

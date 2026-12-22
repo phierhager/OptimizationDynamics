@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Topology.Algebra.MulAction
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import Mathlib.Topology.Semicontinuity.Defs
-import OptimizationDynamics.ForMathlib.Analysis.Convex.KyFan
+import OptimizationDynamics.Geometry.Simplex.KyFan
 
 /-!
 # Compact-convex variational inequalities in topological vector spaces

@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Probability.StrongMarkov
-import OptimizationDynamics.ForMathlib.Probability.Process.Filtration
+import OptimizationDynamics.Foundations.Probability.Process.Filtration
 
 /-! # Poisson martingale differences on the actual Markov path
 

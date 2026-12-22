@@ -6,10 +6,10 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Game.MeanField.HilbertLions
-public import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory.Global
-import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory.Peano
+public import OptimizationDynamics.Foundations.Analysis.ODE.Caratheodory.Global
+import OptimizationDynamics.Foundations.Analysis.ODE.Caratheodory.Peano
 import OptimizationDynamics.Meta.Provenance
-import OptimizationDynamics.ForMathlib.Probability.Wasserstein.TwoComplete
+import OptimizationDynamics.Foundations.Probability.Wasserstein.TwoComplete
 public import OptimizationDynamics.Probability.BrownianMotion -- shake: keep
 
 /-!

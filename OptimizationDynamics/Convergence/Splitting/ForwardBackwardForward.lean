@@ -11,7 +11,7 @@ import OptimizationDynamics.Dynamics.FixedPoint.Fejer
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Meta.Taxonomy
 import OptimizationDynamics.Sequences.Descent
-import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.WeakSpace
+import OptimizationDynamics.Foundations.Analysis.Normed.Module.WeakSpace
 import OptimizationDynamics.Operator.Perturbation
 import OptimizationDynamics.Dynamics.Splitting.ForwardBackwardForward
 

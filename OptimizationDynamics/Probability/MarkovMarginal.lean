@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Probability.StrongMarkov
-public import OptimizationDynamics.ForMathlib.Probability.Kernel.Feller
+public import OptimizationDynamics.Foundations.Probability.Kernel.Feller
 import OptimizationDynamics.Meta.Provenance
 
 /-! # Coordinate laws of actual constructed Markov trajectories

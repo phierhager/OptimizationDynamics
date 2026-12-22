@@ -12,8 +12,8 @@ public import Mathlib.Probability.Distributions.Uniform
 public import Mathlib.Probability.ProductMeasure
 import Mathlib.Analysis.Calculus.FDeriv.Basic
 import OptimizationDynamics.Dynamics.FrankWolfe.Smooth
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
-import OptimizationDynamics.ForMathlib.Probability.FinitePrefix
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Probability.FinitePrefix
 import OptimizationDynamics.Meta.Provenance
 public import OptimizationDynamics.Meta.Taxonomy
 import OptimizationDynamics.Operator.SmoothGradient

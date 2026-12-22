@@ -7,9 +7,9 @@ module
 
 public import OptimizationDynamics.Transport.LangevinDiffusion
 public import OptimizationDynamics.Dynamics.Langevin
-public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.TwoTriangle
+public import OptimizationDynamics.Foundations.Probability.Wasserstein.TwoTriangle
 import OptimizationDynamics.Meta.Provenance
-import OptimizationDynamics.ForMathlib.Probability.Kernel.Coupling
+import OptimizationDynamics.Foundations.Probability.Kernel.Coupling
 import OptimizationDynamics.Probability.MarkovMarginal
 
 /-!

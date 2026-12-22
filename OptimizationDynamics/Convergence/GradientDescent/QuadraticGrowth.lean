@@ -18,7 +18,7 @@ public import OptimizationDynamics.Dynamics.GradientDescent
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import OptimizationDynamics.Convergence.GradientDescent.Nonconvex
 import OptimizationDynamics.Prox.Projection
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
 import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import OptimizationDynamics.Meta.Provenance

@@ -9,9 +9,9 @@ public import OptimizationDynamics.Operator.Resolvent
 import OptimizationDynamics.Operator.Minty
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Topology.MetricSpace.Contracting
-import OptimizationDynamics.ForMathlib.Analysis.InnerProductSpace.WeakConvergence
+import OptimizationDynamics.Foundations.Analysis.InnerProductSpace.WeakConvergence
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
-import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.WeakSpace
+import OptimizationDynamics.Foundations.Analysis.Normed.Module.WeakSpace
 
 /-!
 # Maximal monotonicity of a Lipschitz perturbation

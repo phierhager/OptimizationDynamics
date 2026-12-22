@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Probability.Multidim.ItoFormulaSimple
-import OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.CommonProcessIsometry
+import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonProcessIsometry
 import OptimizationDynamics.Probability.Multidim.ItoFormulaAlgebra
 import OptimizationDynamics.Probability.Multidim.ItoFormulaCore
 import OptimizationDynamics.Probability.Multidim.ItoFormulaGridError

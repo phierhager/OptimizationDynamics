@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.ForMathlib.Probability.Martingale.VectorSelfNormalized
+public import OptimizationDynamics.Foundations.Probability.Martingale.VectorSelfNormalized
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import OptimizationDynamics.Meta.Provenance

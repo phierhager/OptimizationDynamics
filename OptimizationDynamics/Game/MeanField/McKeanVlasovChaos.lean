@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Game.MeanField.MeanFieldInteractions
-import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory.Peano
+import OptimizationDynamics.Foundations.Analysis.ODE.Caratheodory.Peano
 import Mathlib.Probability.Independence.Integration
 import OptimizationDynamics.Meta.Provenance
 

@@ -6,8 +6,8 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.VI.Pseudomonotone
-public import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.WeakSpace
-import OptimizationDynamics.ForMathlib.Analysis.Convex.KKM
+public import OptimizationDynamics.Foundations.Analysis.Normed.Module.WeakSpace
+import OptimizationDynamics.Geometry.Simplex.KKM
 import OptimizationDynamics.Meta.Provenance
 
 /-!

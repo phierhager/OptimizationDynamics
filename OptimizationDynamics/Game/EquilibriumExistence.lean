@@ -9,7 +9,7 @@ public import OptimizationDynamics.Game.Logit
 public import OptimizationDynamics.Game.CorrelatedEquilibrium
 import OptimizationDynamics.Game.NashExistence
 import OptimizationDynamics.Game.BestResponse
-import OptimizationDynamics.ForMathlib.Topology.FixedPoint.FiniteDimensional
+import OptimizationDynamics.Foundations.Topology.FixedPoint.FiniteDimensional
 import OptimizationDynamics.Meta.Provenance
 
 /-!

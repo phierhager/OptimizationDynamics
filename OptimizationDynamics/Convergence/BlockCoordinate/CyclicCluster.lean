@@ -16,7 +16,7 @@ module
 
 public import OptimizationDynamics.Dynamics.CyclicBlockCoordinate
 public import OptimizationDynamics.Dynamics.LimitSet
-public import OptimizationDynamics.ForMathlib.Analysis.Calculus.LimitingSubdiff
+public import OptimizationDynamics.Foundations.Analysis.Calculus.LimitingSubdiff
 import OptimizationDynamics.Convergence.BlockCoordinate.CyclicBasic
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Meta.Taxonomy

@@ -8,7 +8,7 @@ module
 import OptimizationDynamics.Meta.Provenance
 public import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
 public import OptimizationDynamics.Geometry.Simplex.Basic
-import OptimizationDynamics.ForMathlib.LinearAlgebra.Matrix.Primitive
+import OptimizationDynamics.Foundations.LinearAlgebra.Matrix.Primitive
 import OptimizationDynamics.Probability.FiniteKernelMatrix
 
 /-! # Constructed minorization for original primitive finite chains

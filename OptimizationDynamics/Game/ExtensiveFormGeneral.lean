@@ -8,7 +8,7 @@ module
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.Probability.Kernel.IonescuTulcea.Traj
 public import OptimizationDynamics.Game.ExtensiveForm
-import OptimizationDynamics.ForMathlib.Probability.Kernel.Trajectory
+import OptimizationDynamics.Foundations.Probability.Kernel.Trajectory
 import OptimizationDynamics.Meta.Provenance
 
 /-!

@@ -5,10 +5,10 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.WeakSpace
-import OptimizationDynamics.ForMathlib.Analysis.Convex.KKM
-import OptimizationDynamics.ForMathlib.Analysis.Convex.KyFan
-import OptimizationDynamics.ForMathlib.Analysis.Convex.Minimax
+public import OptimizationDynamics.Foundations.Analysis.Normed.Module.WeakSpace
+import OptimizationDynamics.Geometry.Simplex.KKM
+import OptimizationDynamics.Geometry.Simplex.KyFan
+import OptimizationDynamics.Foundations.Analysis.Convex.Minimax
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Analysis.InnerProductSpace.Basic
 

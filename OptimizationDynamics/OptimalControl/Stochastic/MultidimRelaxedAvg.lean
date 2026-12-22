@@ -6,8 +6,8 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Probability.ControlledSDE
-import OptimizationDynamics.ForMathlib.Probability.Ito.Analysis.FiniteMeasureCauchySchwarz
-import OptimizationDynamics.ForMathlib.Probability.Ito.TimeMeasureIntegral
+import OptimizationDynamics.Foundations.Probability.Ito.Analysis.FiniteMeasureCauchySchwarz
+import OptimizationDynamics.Foundations.Probability.Ito.TimeMeasureIntegral
 
 /-! # Multidimensional Relaxed Stochastic Controls and Chattering Approximation (`16.07`)
 

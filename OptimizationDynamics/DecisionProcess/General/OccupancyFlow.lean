@@ -7,7 +7,7 @@ module
 
 public import OptimizationDynamics.DecisionProcess.General.Bellman
 public import OptimizationDynamics.DecisionProcess.General.Sufficiency
-import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.Graph
+import OptimizationDynamics.Foundations.MeasureTheory.MeasurableSpace.Graph
 import OptimizationDynamics.Meta.Provenance
 
 /-!

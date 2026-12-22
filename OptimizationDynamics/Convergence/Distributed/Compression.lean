@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Distributed.GradientHelpers
-import OptimizationDynamics.ForMathlib.Analysis.Convex.Strong
+import OptimizationDynamics.Foundations.Analysis.Convex.Strong
 public import Mathlib.Probability.Process.Filtration
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Meta.Taxonomy

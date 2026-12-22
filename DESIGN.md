@@ -28,7 +28,7 @@ problem to its algorithms and convergence guarantees.
   both the game model and the reusable PDE results. The Möbius model and equilibrium files
   depend on the payoff and coefficient APIs, and its metric flow and stationary profile live
   under `Dynamics/MobiusPricing`.
-- `ForMathlib` holds general results in existing mathlib namespaces, arranged by subject.
+- `Foundations` holds general results in existing mathlib namespaces, arranged by subject.
   When an upstream version becomes available, use it and retire the local copy. Generalize
   results where that makes the upstream statement more useful and reference the mathlib PR
   when it exists.
@@ -123,3 +123,16 @@ and rights holders' approval. Keep paper-specific unpublished results in the ori
 project and port a reusable statement once it is ready. Check the exact files and generated
 artifacts through the [release review](docs/RELEASE.md). Credit software contributions in the
 project history and mathematical authorship with the relevant theorem and paper.
+
+## Directory layout
+
+- `OptimizationDynamics/<Domain>/`: definitions, models, and foundational theorems for a domain
+  (for example `Game/`, `Geometry/Simplex/`, `Prox/`, `VI/`, `OptimalControl/`, `Systems/`).
+- `OptimizationDynamics/Dynamics/<Domain>/`: discrete iterations, flows, and dynamical systems.
+- `OptimizationDynamics/Convergence/<Domain>/`: convergence, rate, stability, and regret theorems.
+- `OptimizationDynamics/Foundations/`: general mathlib-eligible results with **zero upward imports**
+  into project domains (verified by `scripts/audit_formathlib_upstream.py --check`).
+- `OptimizationDynamicsTest/<Domain>/`: domain-grouped regression tests (`Pinned/` stays at the
+  root of `OptimizationDynamicsTest/` for `scripts/pin_statements.py`).
+- `docs/`: core handbooks, indexes, and configuration files; `docs/guides/`: topic and section
+  guides (`SECTION*_` naming).

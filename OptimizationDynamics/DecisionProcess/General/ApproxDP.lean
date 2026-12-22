@@ -7,7 +7,7 @@ module
 
 public import OptimizationDynamics.DecisionProcess.General.ActionValue
 public import OptimizationDynamics.DecisionProcess.General.PolicyIteration
-import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.MeasurableBerge
+import OptimizationDynamics.Foundations.MeasureTheory.MeasurableSpace.MeasurableBerge
 import OptimizationDynamics.Meta.Provenance
 public import OptimizationDynamics.DecisionProcess.General.Sufficiency
 import OptimizationDynamics.DecisionProcess.General.OccupancyFlow

@@ -8,7 +8,7 @@ module
 public import OptimizationDynamics.Dynamics.Exp3
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Algebra.BigOperators.Field
-import OptimizationDynamics.ForMathlib.Analysis.SpecialFunctions.ExpQuadratic
+import OptimizationDynamics.Foundations.Analysis.SpecialFunctions.ExpQuadratic
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Meta.Taxonomy
 

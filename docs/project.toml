@@ -1,6 +1,6 @@
 [project]
 title = "Optimization Dynamics"
-description = "Machine-checked convergence theory for optimization, variational inequalities, and learning in games, formalized in Lean 4."
+description = "Machine-checked convergence theory for optimization, control, variational inequalities, and games, formalized in Lean 4."
 version = "0.2.0"
 repository = "phierhager/OptimizationDynamics"
 license = "Apache-2.0"
@@ -10,7 +10,7 @@ license = "Apache-2.0"
 # Shown under the title on the home page.
 lead = "Variational inequalities describe the problem. Proximal geometry shapes the algorithm. Convergence theorems explain what its iterates guarantee."
 # Import guidance on the documentation page (Markdown).
-usage = "Use `import OptimizationDynamics` for the VI foundations and mirror descent and Mirror-Prox iterations. Import convergence, game, and PDE results from their specific modules. `OptimizationDynamics.All` covers the reusable library."
+usage = "Use `import OptimizationDynamics` for the VI foundations and mirror descent and Mirror-Prox iterations. Import convergence, control, RL, game, PDE, and systems results from their specific modules or topic umbrellas (`OptimizationDynamics.Control`, `OptimizationDynamics.GameDynamics`, `OptimizationDynamics.DistributedOptimization`, etc.). `OptimizationDynamics.All` covers the reusable library. See the [guide index](guides.html) to browse all 254 topic guides and core handbooks."
 
 # Topic groups in display order; the first group is featured on the home page.
 [topic_groups]
@@ -117,19 +117,47 @@ summary = "The threshold prophet inequality compares a stopping rule with the ex
 declarations = ["OptimizationDynamics.prophetInequality_halfGuarantee"]
 
 [[topics]]
-id = "for-mathlib"
+id = "riemannian"
+group = "core-theory"
+title = "Riemannian optimization and information geometry"
+summary = "Banach-modeled Riemannian metric calculus, exponential maps, CAT(0) curvature comparisons, acceleration, natural gradient invariance, Fisher–Rao flows, and Stiefel/Grassmann optimization."
+declarations = ["OptimizationDynamics.RiemannianGeometry.riemannian_ragd_linear_rate"]
+
+[[topics]]
+id = "control-and-rl"
+group = "applications"
+title = "Control, MDPs, and reinforcement learning"
+summary = "Pontryagin maximum principle, HJB/viscosity theory, stochastic LQ/Riccati, Bellman and Shapley operators, policy gradient, Q-learning, PMD, actor–critic, TRPO, offline RL, and PAC-MDP bounds."
+declarations = ["OptimizationDynamics.GeneralMDP.pmd_monotone_policy_improvement", "OptimizationDynamics.GeneralMarkovGame.stochastic_game_approx_value_error_bound"]
+
+[[topics]]
+id = "differential-and-marl-games"
+group = "applications"
+title = "Differential, stochastic, and multi-agent games"
+summary = "Isaacs and Hamilton–Jacobi–Isaacs differential games, coupled Riccati systems, Markov potential games, V-learning for Markov CCE, and mean-field control bridges."
+declarations = ["OptimizationDynamics.DifferentialGame.differential_game_hji_verification_saddle", "OptimizationDynamics.MARL.v_learning_markov_cce_gap_bound", "OptimizationDynamics.MFCBridge.mfc_social_opt_iff_potential_measure_min_and_vi"]
+
+[[topics]]
+id = "systems-and-bridges"
 group = "supporting-mathematics"
-title = "Upstream candidates for mathlib"
-summary = "General results in ForMathlib include a Helly selection theorem for countable families of monotone functions."
+title = "Systems stability and cross-field bridges"
+summary = "Passivity, small-gain, circle criterion, dynamic IQCs, KYP lemma, LMI certificates, and equivalence bridges linking games, VIs, MDPs, control, and feedback stability."
+declarations = ["OptimizationDynamics.Systems.kyp_positive_real_lmi_iff_passive", "OptimizationDynamics.CrossField.mdp_iff_single_agent_markov_game"]
+
+[[topics]]
+id = "foundations"
+group = "supporting-mathematics"
+title = "Foundations"
+summary = "Domain-independent results in Foundations include a Helly selection theorem for countable families of monotone functions and reusable probability, convexity, and topology lemmas."
 declarations = ["hellySelection_monotone"]
 
 [people_page]
 introduction = """
-Philip Hierhager maintains Optimization Dynamics. Jan-Sebastian Höhener and Martin Bichler are
-research collaborators on learning dynamics, games, markets, and related applications.
-Result-specific authorship and roles are recorded in the theorem catalogue and citation metadata.
+Result-specific authorship, contributor roles, and scholarly sources are recorded in the theorem
+catalogue and citation metadata.
 """
 contributors_intro = "Use the contribution guidelines to submit improvements and record appropriate scholarly attribution."
+origin = "Optimization Dynamics grew out of research with Jan-Sebastian Höhener (learning dynamics, game theory, optimization, and economic applications) and Martin Bichler (games, markets, auctions, pricing, and related economic applications)."
 
 # Add software contributors explicitly as [[contributors]] with name, github, and contribution.
 # Associate cleared research papers with declarations by BibTeX key and full Lean name.
@@ -139,14 +167,4 @@ contributors_intro = "Use the contribution guidelines to submit improvements and
 [[people]]
 name = "Philip Hierhager"
 role = "maintainer"
-contribution = "Library architecture, Lean development, optimization, variational inequalities, stochastic methods, and learning dynamics."
-
-[[people]]
-name = "Jan-Sebastian Höhener"
-role = "research-collaborator"
-contribution = "Learning dynamics, game theory, optimization, and economic applications."
-
-[[people]]
-name = "Martin Bichler"
-role = "research-collaborator"
-contribution = "Games, markets, auctions, pricing, and related economic applications."
+contribution = "Library architecture, Lean development, optimization, variational inequalities, stochastic methods, control, and learning dynamics."

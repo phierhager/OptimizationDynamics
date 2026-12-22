@@ -5,8 +5,8 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-import OptimizationDynamics.ForMathlib.Analysis.Calculus.ClarkeGeometry
-import OptimizationDynamics.ForMathlib.Analysis.Calculus.TangentCone
+import OptimizationDynamics.Foundations.Analysis.Calculus.ClarkeGeometry
+import OptimizationDynamics.Foundations.Analysis.Calculus.TangentCone
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import OptimizationDynamics.Meta.Provenance

@@ -9,7 +9,7 @@ public import OptimizationDynamics.OptimalControl.Stochastic.MeasurabilityTheory
 public import OptimizationDynamics.OptimalControl.Stochastic.StoppingControls -- shake: keep
 public import OptimizationDynamics.Probability.ControlledObservation
 import OptimizationDynamics.Meta.Provenance
-public import OptimizationDynamics.ForMathlib.Probability.BrownianMotion.StochasticIntegral.Cadlag
+public import OptimizationDynamics.Foundations.Probability.BrownianMotion.StochasticIntegral.Cadlag
 
 /-! # Partial-observation, càdlàg, and compensated Poisson controlled processes (`16.01`)
 

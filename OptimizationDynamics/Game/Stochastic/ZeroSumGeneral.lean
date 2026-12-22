@@ -10,11 +10,11 @@ import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 import Mathlib.MeasureTheory.Measure.Prokhorov
 import Mathlib.Topology.Semicontinuity.Hemicontinuity
-import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.MeasurableBerge
+import OptimizationDynamics.Foundations.MeasureTheory.MeasurableSpace.MeasurableBerge
 import OptimizationDynamics.Meta.Provenance
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.Order.SaddlePoint
-import OptimizationDynamics.ForMathlib.Analysis.Convex.Minimax
+import OptimizationDynamics.Foundations.Analysis.Convex.Minimax
 import OptimizationDynamics.Game.StaticExistenceInfinite
 
 /-!

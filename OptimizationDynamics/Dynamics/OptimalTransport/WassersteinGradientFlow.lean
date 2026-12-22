@@ -8,13 +8,13 @@ module
 public import OptimizationDynamics.Dynamics.MinimizingMovement.Limit
 public import OptimizationDynamics.Geometry.Geodesic.Wasserstein
 import OptimizationDynamics.Dynamics.OptimalTransport.Variational
-import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.WeakLowerSemicontinuity
-import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Weak
+import OptimizationDynamics.Foundations.MeasureTheory.Integral.WeakLowerSemicontinuity
+import OptimizationDynamics.Foundations.Probability.Wasserstein.Weak
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Sequences.TimeMesh
 public import OptimizationDynamics.Dynamics.OptimalTransport.JKO
 import OptimizationDynamics.Dynamics.OptimalTransport.Potential
-import OptimizationDynamics.ForMathlib.Probability.Wasserstein.TwoComplete
+import OptimizationDynamics.Foundations.Probability.Wasserstein.TwoComplete
 
 /-!
 # Wasserstein Gradient Flows, Discharged JKO Continuum Limits, and Extended Metric EVIs

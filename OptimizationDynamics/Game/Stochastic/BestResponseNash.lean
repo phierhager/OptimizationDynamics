@@ -9,7 +9,7 @@ public import OptimizationDynamics.Game.Stochastic.GeneralMarkovGame
 public import OptimizationDynamics.Game.StaticExistenceInfinite
 import Mathlib.MeasureTheory.Measure.Portmanteau
 import Mathlib.MeasureTheory.Measure.Prokhorov
-import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.MeasurableBerge
+import OptimizationDynamics.Foundations.MeasureTheory.MeasurableSpace.MeasurableBerge
 import OptimizationDynamics.Meta.Provenance
 
 /-!

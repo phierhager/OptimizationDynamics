@@ -7,7 +7,7 @@ module
 
 public import OptimizationDynamics.Geometry.BregmanCalculus
 import Mathlib.Analysis.Complex.ExponentialBounds
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
 import OptimizationDynamics.Meta.Provenance
 
 /-!

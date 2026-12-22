@@ -6,10 +6,10 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Game.MeanField.McKeanVlasovFlow
-import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Compact
+import OptimizationDynamics.Foundations.Probability.Wasserstein.Compact
 import OptimizationDynamics.Meta.Provenance
-import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory.Invariance
-import OptimizationDynamics.ForMathlib.Probability.Wasserstein.TwoComplete
+import OptimizationDynamics.Foundations.Analysis.ODE.Caratheodory.Invariance
+import OptimizationDynamics.Foundations.Probability.Wasserstein.TwoComplete
 public import OptimizationDynamics.Game.MeanField.ContinuousStateMFG -- shake: keep
 
 /-!

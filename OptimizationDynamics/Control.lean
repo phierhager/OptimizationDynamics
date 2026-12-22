@@ -7,8 +7,8 @@ module -- shake: keep-all
 
 public import OptimizationDynamics.Convergence.Feedback.Quadratic
 public import OptimizationDynamics.Dynamics.Feedback
-public import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory.WellPosed
-public import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory.Peano
+public import OptimizationDynamics.Foundations.Analysis.ODE.Caratheodory.WellPosed
+public import OptimizationDynamics.Foundations.Analysis.ODE.Caratheodory.Peano
 
 /-!
 # Control-theoretic analysis of optimization algorithms

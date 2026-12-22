@@ -7,10 +7,10 @@ module
 
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
-public import OptimizationDynamics.ForMathlib.Analysis.ODE.MaximalLocal
+public import OptimizationDynamics.Foundations.Analysis.ODE.MaximalLocal
 public import OptimizationDynamics.OptimalControl.OpenLoop
-import OptimizationDynamics.ForMathlib.Analysis.ODE.BanachNagumo
-import OptimizationDynamics.ForMathlib.Analysis.ODE.ForwardInvariance
+import OptimizationDynamics.Foundations.Analysis.ODE.BanachNagumo
+import OptimizationDynamics.Foundations.Analysis.ODE.ForwardInvariance
 
 /-! # Local, explosive, differentiable, and viable control-to-state operators
 

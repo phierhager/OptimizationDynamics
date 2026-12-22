@@ -14,7 +14,7 @@ import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 import OptimizationDynamics.Convergence.GradientDescent.QuadraticGrowth
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
 import OptimizationDynamics.Operator.SmoothGradient
 
 /-!

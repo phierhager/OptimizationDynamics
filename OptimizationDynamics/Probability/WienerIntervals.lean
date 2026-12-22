@@ -6,8 +6,8 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Probability.WienerMoments
-public import OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.CommonStopping
-import OptimizationDynamics.ForMathlib.Probability.Ito.Analysis.LpMulIsometry
+public import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonStopping
+import OptimizationDynamics.Foundations.Probability.Ito.Analysis.LpMulIsometry
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Tactic.NormNum.RealSqrt
 import OptimizationDynamics.Probability.WienerForwardEquation

@@ -6,10 +6,10 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Probability.ItoIntegral
-public import OptimizationDynamics.ForMathlib.Probability.BrownianMotion.Auxiliary.Filtration
+public import OptimizationDynamics.Foundations.Probability.BrownianMotion.Auxiliary.Filtration
 import OptimizationDynamics.Meta.Provenance
-public import OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.CommonContinuous
-import OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.CommonPredictableProcess
+public import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonContinuous
+import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonPredictableProcess
 
 /-! # The constructed continuous Wiener integral process
 

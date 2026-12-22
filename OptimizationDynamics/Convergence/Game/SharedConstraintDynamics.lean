@@ -9,8 +9,8 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import OptimizationDynamics.Meta.Taxonomy
 public import OptimizationDynamics.Prox.Projection
-import OptimizationDynamics.ForMathlib.Analysis.InnerProductSpace.WeakConvergence
-import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.WeakSpace
+import OptimizationDynamics.Foundations.Analysis.InnerProductSpace.WeakConvergence
+import OptimizationDynamics.Foundations.Analysis.Normed.Module.WeakSpace
 import OptimizationDynamics.Dynamics.FixedPoint.Fejer
 import OptimizationDynamics.Meta.Provenance
 

@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.Probability.Kernel.IonescuTulcea.Traj
-import OptimizationDynamics.ForMathlib.Probability.Kernel.CondexpEval
+import OptimizationDynamics.Foundations.Probability.Kernel.CondexpEval
 
 /-!
 # Fresh sampling: i.i.d. streams as Ionescu–Tulcea trajectories

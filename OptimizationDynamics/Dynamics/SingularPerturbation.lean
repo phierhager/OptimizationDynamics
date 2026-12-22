@@ -9,7 +9,7 @@ import OptimizationDynamics.Meta.Provenance
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import OptimizationDynamics.ForMathlib.Analysis.ODE.GlobalLipschitz
+import OptimizationDynamics.Foundations.Analysis.ODE.GlobalLipschitz
 
 /-!
 # Banach-space singular perturbation theory (`3.21`)

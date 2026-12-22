@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.ForMathlib.Probability.Kernel.Feller
+public import OptimizationDynamics.Foundations.Probability.Kernel.Feller
 import Mathlib.MeasureTheory.Measure.Portmanteau
 import OptimizationDynamics.Meta.Provenance
 

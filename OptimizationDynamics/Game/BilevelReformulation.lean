@@ -7,7 +7,7 @@ module
 
 public import OptimizationDynamics.Game.Stackelberg
 import OptimizationDynamics.Meta.Provenance
-public import OptimizationDynamics.ForMathlib.Analysis.Calculus.Clarke
+public import OptimizationDynamics.Foundations.Analysis.Calculus.Clarke
 public import OptimizationDynamics.VI.KKT.Basic
 public import OptimizationDynamics.VI.KKT.ConstraintQualifications
 import OptimizationDynamics.VI.KKT.ClarkeEqIneq

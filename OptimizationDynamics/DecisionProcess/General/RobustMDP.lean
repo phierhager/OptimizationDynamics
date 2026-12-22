@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.MeasurableBerge
+import OptimizationDynamics.Foundations.MeasureTheory.MeasurableSpace.MeasurableBerge
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.MeasureTheory.Integral.Layercake
 public import OptimizationDynamics.DecisionProcess.General.Bellman

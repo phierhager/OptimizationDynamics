@@ -6,14 +6,14 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.OptimalControl.Stochastic.ControlledSDE
-public import OptimizationDynamics.ForMathlib.MeasureTheory.Measure.Atomless
-public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.Selection
-import OptimizationDynamics.ForMathlib.Analysis.Convex.Compact
-import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.AumannPurification
-import OptimizationDynamics.ForMathlib.MeasureTheory.Measure.AtomlessRegular
-import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.Castaing
-import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.MeasurableBerge
-import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.Products
+public import OptimizationDynamics.Foundations.MeasureTheory.Measure.Atomless
+public import OptimizationDynamics.Foundations.MeasureTheory.MeasurableSpace.Selection
+import OptimizationDynamics.Foundations.Analysis.Convex.Compact
+import OptimizationDynamics.Foundations.MeasureTheory.Integral.AumannPurification
+import OptimizationDynamics.Foundations.MeasureTheory.Measure.AtomlessRegular
+import OptimizationDynamics.Foundations.MeasureTheory.MeasurableSpace.Castaing
+import OptimizationDynamics.Foundations.MeasureTheory.MeasurableSpace.MeasurableBerge
+import OptimizationDynamics.Foundations.MeasureTheory.MeasurableSpace.Products
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Analysis.Convex.Integral
 import Mathlib.Probability.Kernel.Integral

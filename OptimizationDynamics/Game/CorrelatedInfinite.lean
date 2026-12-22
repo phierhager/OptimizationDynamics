@@ -8,8 +8,8 @@ module
 public import OptimizationDynamics.Game.CorrelatedEquilibrium
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Integral.Prod
-import OptimizationDynamics.ForMathlib.Analysis.Convex.Minimax
-import OptimizationDynamics.ForMathlib.Topology.FixedPoint.Schauder
+import OptimizationDynamics.Foundations.Analysis.Convex.Minimax
+import OptimizationDynamics.Foundations.Topology.FixedPoint.Schauder
 import OptimizationDynamics.Meta.Provenance
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import Mathlib.MeasureTheory.Measure.Prokhorov

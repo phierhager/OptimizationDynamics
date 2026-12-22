@@ -6,15 +6,15 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 import OptimizationDynamics.Dynamics.ProjectedFlow.Nonmonotone
-import OptimizationDynamics.ForMathlib.Analysis.Calculus.ClarkeGeometry
-import OptimizationDynamics.ForMathlib.Analysis.Calculus.HilbertRademacher
-import OptimizationDynamics.ForMathlib.Analysis.Calculus.TangentCone
-import OptimizationDynamics.ForMathlib.Topology.ContinuousMap.Ascoli
+import OptimizationDynamics.Foundations.Analysis.Calculus.ClarkeGeometry
+import OptimizationDynamics.Foundations.Analysis.Calculus.HilbertRademacher
+import OptimizationDynamics.Foundations.Analysis.Calculus.TangentCone
+import OptimizationDynamics.Foundations.Topology.ContinuousMap.Ascoli
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 public import OptimizationDynamics.Dynamics.ProjectedFlow
-import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import OptimizationDynamics.Foundations.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 
 /-! # Continuous nonmonotone and pseudomonotone projected dynamical systems
 

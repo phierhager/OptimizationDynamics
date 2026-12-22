@@ -10,7 +10,7 @@ import OptimizationDynamics.Meta.Provenance
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Data.Nat.Choose.Multinomial
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import OptimizationDynamics.Foundations.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 
 /-!
 # Hamilton–Jacobi–Bellman Theory, Viscosity Solutions, and Pontryagin Equivalence

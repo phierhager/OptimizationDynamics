@@ -7,7 +7,7 @@ module
 
 public import OptimizationDynamics.Game.Stochastic.StateDependent
 public import OptimizationDynamics.DecisionProcess.Finite.PolicyGradient
-import OptimizationDynamics.ForMathlib.Topology.FixedPoint.FiniteDimensional
+import OptimizationDynamics.Foundations.Topology.FixedPoint.FiniteDimensional
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.DecisionProcess.Finite.Optimality
 import Mathlib.Analysis.Calculus.FDeriv.Basic

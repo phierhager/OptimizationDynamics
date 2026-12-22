@@ -6,11 +6,11 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Game.Rosen
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import OptimizationDynamics.Meta.Provenance
-import OptimizationDynamics.ForMathlib.Analysis.Convex.KyFan
+import OptimizationDynamics.Geometry.Simplex.KyFan
 import OptimizationDynamics.VI.Existence
 import OptimizationDynamics.VI.KKT.Existence
 

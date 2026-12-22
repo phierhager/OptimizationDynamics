@@ -15,7 +15,7 @@ mathlib lower-semicontinuity and compact minima, shared subgradients, and pinned
 module
 
 public import OptimizationDynamics.Prox.Convex
-public import OptimizationDynamics.ForMathlib.Analysis.Calculus.LimitingSubdiff
+public import OptimizationDynamics.Foundations.Analysis.Calculus.LimitingSubdiff
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import OptimizationDynamics.Meta.Provenance
 

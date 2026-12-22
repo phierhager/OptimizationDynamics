@@ -1,4 +1,6 @@
 # Quality gates for every push and pull request. See CONTRIBUTING.md for local checks.
+# Builds are stratified into 5 DAG layers with per-layer `.olean` caching so unchanged
+# lower layers are restored from cache and lint/shake run in parallel across layers.
 name: CI
 
 on:
@@ -15,13 +17,34 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  lean:
-    name: Lean (build, lint, test, audit, imports, citations)
+  layer-keys:
+    name: Compute layer cache keys
+    runs-on: ubuntu-latest
+    outputs:
+      L0_foundations: ${{ steps.keys.outputs.L0_foundations }}
+      L1_core: ${{ steps.keys.outputs.L1_core }}
+      L2_mid: ${{ steps.keys.outputs.L2_mid }}
+      L3_upper: ${{ steps.keys.outputs.L3_upper }}
+      L4_top: ${{ steps.keys.outputs.L4_top }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Compute cumulative SHA-256 keys per layer
+        id: keys
+        run: |
+          python scripts/layer_build.py check
+          python scripts/layer_build.py keys --github-output >> "$GITHUB_OUTPUT"
+
+  build-layers:
+    name: Build Lean layers (per-layer .olean cache)
+    needs: layer-keys
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0 # Immutable theorem proof and introduction commits must be available.
+          fetch-depth: 0
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
@@ -32,8 +55,128 @@ jobs:
           build: false
           test: false
           lint: false
-      - name: Verify the complete Lean corpus
-        run: bash scripts/check_all.sh --lean-only
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        id: cache-l0
+        with:
+          path: .lake/layer-cache/L0-foundations.tar.gz
+          key: ${{ runner.os }}-lake-L0-foundations-${{ needs.layer-keys.outputs.L0_foundations }}
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        id: cache-l1
+        with:
+          path: .lake/layer-cache/L1-core.tar.gz
+          key: ${{ runner.os }}-lake-L1-core-${{ needs.layer-keys.outputs.L1_core }}
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        id: cache-l2
+        with:
+          path: .lake/layer-cache/L2-mid.tar.gz
+          key: ${{ runner.os }}-lake-L2-mid-${{ needs.layer-keys.outputs.L2_mid }}
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        id: cache-l3
+        with:
+          path: .lake/layer-cache/L3-upper.tar.gz
+          key: ${{ runner.os }}-lake-L3-upper-${{ needs.layer-keys.outputs.L3_upper }}
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        id: cache-l4
+        with:
+          path: .lake/layer-cache/L4-top.tar.gz
+          key: ${{ runner.os }}-lake-L4-top-${{ needs.layer-keys.outputs.L4_top }}
+      - name: Restore cached layers and build missing/changed layers
+        run: |
+          set -euo pipefail
+          for layer in L0-foundations L1-core L2-mid L3-upper L4-top; do
+            if [[ -f ".lake/layer-cache/${layer}.tar.gz" ]]; then
+              python scripts/layer_build.py unpack "$layer" .lake/layer-cache
+            else
+              python scripts/layer_build.py build "$layer"
+              python scripts/layer_build.py pack "$layer" .lake/layer-cache
+            fi
+          done
+          # Build external dependency not covered by mathlib's cache or layer tarballs,
+          # then fail fast if any layer archive is missing a Lake-tracked output (e.g. `.c`).
+          lake build FixedPointTheorems.kakutani
+          lake build --no-build OptimizationDynamics OptimizationDynamics.All
+      - name: Check metadata, headers, imports, default import, examples, tests, and linters
+        run: |
+          set -euo pipefail
+          python scripts/project_metadata.py check
+          python scripts/lean_headers.py
+          python scripts/check_imports.py
+          lake build --wfail
+          lake env lean docs/GettingStarted.lean
+          lake build --wfail +OptimizationDynamics.All OptimizationDynamicsExamples OptimizationDynamicsTest
+          lake lint -- OptimizationDynamics.All
+      - name: Audit axioms, citations, pins, and result registry
+        run: |
+          set -euo pipefail
+          lake exe audit
+          python scripts/check_citations.py
+          python scripts/pin_statements.py --check
+          python scripts/result_registry.py validate --verify
+          lake env lean scripts/ResultsTest.lean
+          lake env lean scripts/RegistryScopeTest.lean
+
+  lint-and-shake:
+    name: Shake (${{ matrix.layer }})
+    needs: [layer-keys, build-layers]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        layer: [L0-foundations, L1-core, L2-mid, L3-upper, L4-top]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L0-foundations.tar.gz
+          key: ${{ runner.os }}-lake-L0-foundations-${{ needs.layer-keys.outputs.L0_foundations }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L1-core.tar.gz
+          key: ${{ runner.os }}-lake-L1-core-${{ needs.layer-keys.outputs.L1_core }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L2-mid.tar.gz
+          key: ${{ runner.os }}-lake-L2-mid-${{ needs.layer-keys.outputs.L2_mid }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L3-upper.tar.gz
+          key: ${{ runner.os }}-lake-L3-upper-${{ needs.layer-keys.outputs.L3_upper }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L4-top.tar.gz
+          key: ${{ runner.os }}-lake-L4-top-${{ needs.layer-keys.outputs.L4_top }}
+          fail-on-cache-miss: true
+      - name: Unpack layers and run lake shake for ${{ matrix.layer }}
+        run: |
+          set -euo pipefail
+          for layer in L0-foundations L1-core L2-mid L3-upper L4-top; do
+            python scripts/layer_build.py unpack "$layer" .lake/layer-cache
+          done
+          lake build FixedPointTheorems.kakutani
+          mapfile -t mods < <(python scripts/layer_build.py modules "${{ matrix.layer }}")
+          shake_mods=()
+          for m in "${mods[@]}"; do
+            if [[ "$m" != "OptimizationDynamics" && "$m" != "OptimizationDynamics.All" ]]; then
+              shake_mods+=("$m")
+            fi
+          done
+          if [[ "${#shake_mods[@]}" -gt 0 ]]; then
+            lake shake "${shake_mods[@]}"
+          fi
 
   python:
     name: Python tooling (ruff, mypy --strict, pytest)
@@ -46,6 +189,10 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - name: Version, toolchain and citation metadata agree with their sources
         run: python scripts/project_metadata.py check
+      - name: Layer DAG and Foundations boundary check
+        run: |
+          python scripts/layer_build.py check
+          python scripts/audit_formathlib_upstream.py --check
       - run: ruff check scripts
       - run: ruff format --check scripts
       - run: mypy

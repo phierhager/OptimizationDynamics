@@ -8,7 +8,7 @@ module
 public import OptimizationDynamics.Probability.WienerForwardEquation
 public import OptimizationDynamics.Probability.WienerStopping
 import OptimizationDynamics.Meta.Provenance
-import OptimizationDynamics.ForMathlib.Probability.Martingale.ContinuousVille
+import OptimizationDynamics.Foundations.Probability.Martingale.ContinuousVille
 
 /-! # Lyapunov estimates for the original Wiener diffusion
 

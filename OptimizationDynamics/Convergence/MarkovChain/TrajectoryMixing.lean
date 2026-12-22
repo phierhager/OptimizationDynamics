@@ -8,7 +8,7 @@ module
 public import OptimizationDynamics.Probability.MarkovMarginal
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Meta.Taxonomy
-public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Basic
+public import OptimizationDynamics.Foundations.Probability.Wasserstein.Basic
 import OptimizationDynamics.Convergence.MarkovChain.Wasserstein
 
 /-! # Mixing of actual sampled Markov and stationary controlled trajectories

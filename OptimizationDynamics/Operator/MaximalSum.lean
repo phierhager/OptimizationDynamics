@@ -21,7 +21,7 @@ import OptimizationDynamics.Operator.Yosida
 import OptimizationDynamics.Operator.Perturbation
 import OptimizationDynamics.Operator.GraphClosedness
 import OptimizationDynamics.Operator.BrowderMinty
-import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.EberleinSmulian
+import OptimizationDynamics.Foundations.Analysis.Normed.Module.EberleinSmulian
 import Mathlib.Analysis.InnerProductSpace.Subspace
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Operator.Minty

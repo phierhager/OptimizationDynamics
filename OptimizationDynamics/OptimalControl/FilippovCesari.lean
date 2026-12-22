@@ -6,13 +6,13 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.OptimalControl.OpenLoop
-import OptimizationDynamics.ForMathlib.Topology.ContinuousMap.Ascoli
+import OptimizationDynamics.Foundations.Topology.ContinuousMap.Ascoli
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import Mathlib.Analysis.Convex.Integral
 import Mathlib.Analysis.Calculus.Rademacher
 import OptimizationDynamics.Meta.Provenance
-import OptimizationDynamics.ForMathlib.Analysis.ODE.DifferentialInclusion.Nonautonomous
-import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.Selection
+import OptimizationDynamics.Foundations.Analysis.ODE.DifferentialInclusion.Nonautonomous
+import OptimizationDynamics.Foundations.MeasureTheory.MeasurableSpace.Selection
 
 /-! # Filippov measurable selection and Filippov–Cesari existence theorem
 

@@ -8,7 +8,7 @@ module
 public import OptimizationDynamics.Game.Equilibrium
 public import Mathlib.Order.SaddlePoint
 public import Mathlib.Analysis.Convex.Quasiconvex
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Topology.Sion

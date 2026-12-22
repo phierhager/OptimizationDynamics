@@ -7,7 +7,7 @@ module
 
 public import OptimizationDynamics.OptimalControl.Stochastic.Multidim.MultiAdjointSMP
 import OptimizationDynamics.Meta.Provenance
-import OptimizationDynamics.ForMathlib.Probability.Ito.TimeMeasureIntegral
+import OptimizationDynamics.Foundations.Probability.Ito.TimeMeasureIntegral
 import OptimizationDynamics.OptimalControl.Stochastic.Multidim.MultiBSDEEnergy
 import OptimizationDynamics.Probability.Multidim.EulerConvergence
 

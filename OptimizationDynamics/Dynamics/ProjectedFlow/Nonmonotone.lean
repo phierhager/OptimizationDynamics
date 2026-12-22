@@ -5,10 +5,10 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-import OptimizationDynamics.ForMathlib.Analysis.Calculus.ClarkeGeometry
-import OptimizationDynamics.ForMathlib.Analysis.Calculus.HilbertRademacher
-import OptimizationDynamics.ForMathlib.Analysis.Calculus.TangentCone
-import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import OptimizationDynamics.Foundations.Analysis.Calculus.ClarkeGeometry
+import OptimizationDynamics.Foundations.Analysis.Calculus.HilbertRademacher
+import OptimizationDynamics.Foundations.Analysis.Calculus.TangentCone
+import OptimizationDynamics.Foundations.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Dynamics.MonotoneFlow.Integral
 import Mathlib.Analysis.InnerProductSpace.Calculus

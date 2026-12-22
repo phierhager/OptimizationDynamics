@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-import OptimizationDynamics.ForMathlib.Analysis.SpecialFunctions.ExpQuadratic
+import OptimizationDynamics.Foundations.Analysis.SpecialFunctions.ExpQuadratic
 import OptimizationDynamics.Meta.Provenance
 public import Mathlib.Analysis.InnerProductSpace.Defs
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic

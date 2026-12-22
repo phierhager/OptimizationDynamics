@@ -6,9 +6,9 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 import Mathlib.MeasureTheory.Function.L2Space
-import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.EberleinSmulian
-import OptimizationDynamics.ForMathlib.Analysis.ODE.DifferentialInclusion.SupportWeakL1
-import OptimizationDynamics.ForMathlib.Topology.ContinuousMap.Ascoli
+import OptimizationDynamics.Foundations.Analysis.Normed.Module.EberleinSmulian
+import OptimizationDynamics.Foundations.Analysis.ODE.DifferentialInclusion.SupportWeakL1
+import OptimizationDynamics.Foundations.Topology.ContinuousMap.Ascoli
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
 public import OptimizationDynamics.OptimalControl.OpenLoop

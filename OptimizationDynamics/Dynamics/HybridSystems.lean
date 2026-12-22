@@ -9,7 +9,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import OptimizationDynamics.Meta.Provenance
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Tactic.Positivity.Finset
-import OptimizationDynamics.ForMathlib.Analysis.ODE.GlobalLipschitz
+import OptimizationDynamics.Foundations.Analysis.ODE.GlobalLipschitz
 
 /-!
 # Hybrid dynamical systems: well-posedness, invariance, and stability (`3.23`)

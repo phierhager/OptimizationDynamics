@@ -6,12 +6,12 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Dynamics.LimitSet
-public import OptimizationDynamics.ForMathlib.Analysis.Calculus.SubdiffKL
+public import OptimizationDynamics.Foundations.Analysis.Calculus.SubdiffKL
 public import OptimizationDynamics.Meta.Provenance
 public import OptimizationDynamics.Meta.Taxonomy
 import OptimizationDynamics.Convergence.Descent.CompactKL
 import OptimizationDynamics.Convergence.Descent.KLRate
-import OptimizationDynamics.ForMathlib.Analysis.Calculus.SeparableSubdiff
+import OptimizationDynamics.Foundations.Analysis.Calculus.SeparableSubdiff
 public import OptimizationDynamics.Prox.Convex
 import OptimizationDynamics.Prox.Nonconvex
 

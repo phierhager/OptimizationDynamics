@@ -19,10 +19,10 @@ public import OptimizationDynamics.Dynamics.GradientDescent
 public import Mathlib.Probability.ProductMeasure
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
 import OptimizationDynamics.Convergence.BlockCoordinate.Gradient
-import OptimizationDynamics.ForMathlib.Probability.FinitePrefix
+import OptimizationDynamics.Foundations.Probability.FinitePrefix
 import OptimizationDynamics.Sequences.Descent
 import OptimizationDynamics.Sequences.Recurrence
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
 import Mathlib.Analysis.Convex.Integral
 import Mathlib.Probability.ProbabilityMassFunction.Integrals
 import OptimizationDynamics.Meta.Provenance

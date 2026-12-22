@@ -9,7 +9,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import OptimizationDynamics.Dynamics.Lyapunov.SemiflowLaSalle
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Tactic.Positivity.Finset
-import OptimizationDynamics.ForMathlib.Analysis.ODE.Nagumo
+import OptimizationDynamics.Foundations.Analysis.ODE.Nagumo
 import OptimizationDynamics.Meta.Provenance
 
 /-!

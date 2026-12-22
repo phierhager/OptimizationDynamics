@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Analysis.Convex.Strong
 import Mathlib.Analysis.InnerProductSpace.Calculus
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
 import OptimizationDynamics.Meta.Provenance
 public import Mathlib.Analysis.Calculus.FDeriv.Defs
 public import Mathlib.Analysis.InnerProductSpace.LinearMap

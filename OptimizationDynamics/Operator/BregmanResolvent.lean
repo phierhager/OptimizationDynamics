@@ -7,7 +7,7 @@ module
 
 public import OptimizationDynamics.Geometry.BregmanCalculus
 public import OptimizationDynamics.Operator.Resolvent
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import OptimizationDynamics.Meta.Provenance

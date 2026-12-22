@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 import OptimizationDynamics.Convergence.GradientDescent.QuadraticGrowth
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
 import OptimizationDynamics.Operator.SmoothGradient
 public import Mathlib.Analysis.Calculus.FDeriv.Defs
 public import OptimizationDynamics.Dynamics.StochasticApproximation

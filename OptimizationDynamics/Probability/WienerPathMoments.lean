@@ -6,10 +6,10 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Probability.WienerMoments
-import OptimizationDynamics.ForMathlib.MeasureTheory.Function.ContinuousSupremum
-import OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.DriftContinuous
-import OptimizationDynamics.ForMathlib.Probability.Ito.Analysis.FiniteMeasureCauchySchwarz
-import OptimizationDynamics.ForMathlib.Probability.Ito.Analysis.LpMulIsometry
+import OptimizationDynamics.Foundations.MeasureTheory.Function.ContinuousSupremum
+import OptimizationDynamics.Foundations.Probability.Ito.Filtered.DriftContinuous
+import OptimizationDynamics.Foundations.Probability.Ito.Analysis.FiniteMeasureCauchySchwarz
+import OptimizationDynamics.Foundations.Probability.Ito.Analysis.LpMulIsometry
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Tactic.NormNum.RealSqrt
 import OptimizationDynamics.Probability.WienerMaximal

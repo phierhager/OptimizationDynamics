@@ -9,7 +9,7 @@ public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import Mathlib.MeasureTheory.Measure.Prokhorov
 import OptimizationDynamics.Game.Transport.MeasureVI
 import OptimizationDynamics.VI.TopologicalExistence
-import OptimizationDynamics.ForMathlib.Probability.Kernel.WeakContinuity
+import OptimizationDynamics.Foundations.Probability.Kernel.WeakContinuity
 import OptimizationDynamics.Meta.Provenance
 
 /-!

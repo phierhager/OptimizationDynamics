@@ -10,10 +10,10 @@ public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Analysis.Convex.Integral
 import Mathlib.MeasureTheory.Function.Floor
-import OptimizationDynamics.ForMathlib.Analysis.Convex.Compact
-import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.AumannPurification
-import OptimizationDynamics.ForMathlib.MeasureTheory.Measure.AtomlessRegular
-import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.Products
+import OptimizationDynamics.Foundations.Analysis.Convex.Compact
+import OptimizationDynamics.Foundations.MeasureTheory.Integral.AumannPurification
+import OptimizationDynamics.Foundations.MeasureTheory.Measure.AtomlessRegular
+import OptimizationDynamics.Foundations.MeasureTheory.MeasurableSpace.Products
 
 /-!
 # Relaxed Controls, Young Measures, and Relaxation Density

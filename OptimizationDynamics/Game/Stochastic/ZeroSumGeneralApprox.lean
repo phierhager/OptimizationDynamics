@@ -9,7 +9,7 @@ public import OptimizationDynamics.Game.Stochastic.ZeroSumGeneralValue
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 import Mathlib.MeasureTheory.Measure.Prokhorov
-import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.MeasurableBerge
+import OptimizationDynamics.Foundations.MeasureTheory.MeasurableSpace.MeasurableBerge
 import OptimizationDynamics.Meta.Provenance
 
 /-!

@@ -12,8 +12,8 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Data.Nat.Totient
 import Mathlib.Data.Sym.Sym2.Init
 import Mathlib.Tactic.NormNum.GCD
-import OptimizationDynamics.ForMathlib.Analysis.Convex.KyFan
-import OptimizationDynamics.ForMathlib.Topology.FixedPoint.FiniteDimensional
+import OptimizationDynamics.Geometry.Simplex.KyFan
+import OptimizationDynamics.Foundations.Topology.FixedPoint.FiniteDimensional
 
 /-!
 # Debreu–Glicksberg–Fan equilibrium existence in continuous games

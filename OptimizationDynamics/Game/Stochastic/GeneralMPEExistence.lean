@@ -7,7 +7,7 @@ module
 
 import Mathlib.MeasureTheory.Measure.Prokhorov
 import OptimizationDynamics.Meta.Provenance
-import OptimizationDynamics.ForMathlib.Topology.FixedPoint.FanGlicksberg
+import OptimizationDynamics.Geometry.Simplex.FanGlicksberg
 public import OptimizationDynamics.Game.Stochastic.GeneralMarkovGame
 import OptimizationDynamics.Game.StaticExistenceInfinite
 

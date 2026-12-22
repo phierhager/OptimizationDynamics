@@ -5,10 +5,10 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Barycenter
+public import OptimizationDynamics.Foundations.Probability.Wasserstein.Barycenter
 import Mathlib.MeasureTheory.Measure.Prokhorov
-import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.WeakLowerSemicontinuity
-import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Compact
+import OptimizationDynamics.Foundations.MeasureTheory.Integral.WeakLowerSemicontinuity
+import OptimizationDynamics.Foundations.Probability.Wasserstein.Compact
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Probability.FosterLyapunov
 

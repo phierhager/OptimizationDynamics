@@ -7,7 +7,7 @@ module
 
 public import OptimizationDynamics.Probability.FreshSampling
 public import Mathlib.Probability.ProductMeasure
-import OptimizationDynamics.ForMathlib.Probability.Process.Filtration
+import OptimizationDynamics.Foundations.Probability.Process.Filtration
 
 /-!
 # Fresh samples: martingale differences and the product model

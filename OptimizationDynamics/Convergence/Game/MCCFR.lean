@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.ForMathlib.Probability.Martingale.SharpFreedman
+public import OptimizationDynamics.Foundations.Probability.Martingale.SharpFreedman
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 import OptimizationDynamics.Meta.Provenance
 public import OptimizationDynamics.Game.Learning.CounterfactualRegret

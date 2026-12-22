@@ -108,8 +108,8 @@ flowchart TD
 
 - `27.01`–`27.03`: upstream compatibility audit (`docs/UPSTREAM_AND_DEDUP_AUDIT.md`) + automated
   duplicate-definition checker (`scripts/check_duplication.py` + pytest unit tests).
-- `27.13`, `27.15`, `27.16`, `27.22`: `docs/GOVERNANCE_AND_ASSUMPTION_LEDGER.md` (this batch).
-- `27.18`: `docs/DOMAIN_IMPORT_GUIDES.md` (this batch).
+- `27.13`, `27.15`, `27.16`, `27.22`: `docs/guides/GOVERNANCE_AND_ASSUMPTION_LEDGER.md` (this batch).
+- `27.18`: `docs/guides/DOMAIN_IMPORT_GUIDES.md` (this batch).
 - `27.20`: `docs/FORMALIZATION_BLUEPRINTS.md` (this document).
 
 ## 3. Major `Unassessed` Tracks (Phase 2 Blueprints)

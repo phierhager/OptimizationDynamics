@@ -7,12 +7,12 @@ module
 
 public import OptimizationDynamics.Probability.Multidim.SteinerSelection
 public import OptimizationDynamics.Probability.Multidim.EulerGrid
-public import OptimizationDynamics.ForMathlib.Analysis.ODE.DifferentialInclusion.Marchaud
+public import OptimizationDynamics.Foundations.Analysis.ODE.DifferentialInclusion.Marchaud
 import Mathlib.Probability.Independence.Integration
-import OptimizationDynamics.ForMathlib.Probability.Ito.GaussianMoments
+import OptimizationDynamics.Foundations.Probability.Ito.GaussianMoments
 import OptimizationDynamics.Probability.Multidim.GlobalMultiSDE
 import OptimizationDynamics.Meta.Provenance
-import OptimizationDynamics.ForMathlib.Analysis.ODE.DifferentialInclusion.Nonautonomous
+import OptimizationDynamics.Foundations.Analysis.ODE.DifferentialInclusion.Nonautonomous
 import OptimizationDynamics.Probability.StochasticInclusion
 
 /-! # Multidimensional Stochastic Differential Inclusions (`4.22`)

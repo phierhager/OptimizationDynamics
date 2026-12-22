@@ -11,7 +11,7 @@ import OptimizationDynamics.Meta.Taxonomy
 import OptimizationDynamics.Sequences.Recurrence
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 public import Mathlib.Probability.ProductMeasure
-import OptimizationDynamics.ForMathlib.Probability.FinitePrefix
+import OptimizationDynamics.Foundations.Probability.FinitePrefix
 
 /-!
 # Randomized gossip consensus

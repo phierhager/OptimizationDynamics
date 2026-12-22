@@ -5,12 +5,12 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.OneComplete
-public import OptimizationDynamics.ForMathlib.Probability.Kernel.RandomMap
-import OptimizationDynamics.ForMathlib.Probability.Kernel.Coupling
-import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Compact
+public import OptimizationDynamics.Foundations.Probability.Wasserstein.OneComplete
+public import OptimizationDynamics.Foundations.Probability.Kernel.RandomMap
+import OptimizationDynamics.Foundations.Probability.Kernel.Coupling
+import OptimizationDynamics.Foundations.Probability.Wasserstein.Compact
 public import Mathlib.Probability.Kernel.IonescuTulcea.Traj
-import OptimizationDynamics.ForMathlib.Probability.Kernel.Trajectory
+import OptimizationDynamics.Foundations.Probability.Kernel.Trajectory
 public import Mathlib.Topology.MetricSpace.Contracting
 import OptimizationDynamics.Meta.Provenance
 

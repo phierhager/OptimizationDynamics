@@ -6,9 +6,9 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 import OptimizationDynamics.Meta.Provenance
-import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory.WellPosed
+import OptimizationDynamics.Foundations.Analysis.ODE.Caratheodory.WellPosed
 public import OptimizationDynamics.DecisionProcess.General.OccupancyFlow
-public import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory.Global
+public import OptimizationDynamics.Foundations.Analysis.ODE.Caratheodory.Global
 public import OptimizationDynamics.OptimalControl.OpenLoop
 public import OptimizationDynamics.Probability.FiniteKernel
 import OptimizationDynamics.DecisionProcess.General.HistoryAndTrajectory

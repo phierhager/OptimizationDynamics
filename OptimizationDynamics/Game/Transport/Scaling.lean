@@ -7,7 +7,7 @@ module
 
 public import OptimizationDynamics.Game.Transport.Entropic
 public import OptimizationDynamics.Game.Transport.Compact
-import OptimizationDynamics.ForMathlib.Topology.FixedPoint.FiniteDimensional
+import OptimizationDynamics.Foundations.Topology.FixedPoint.FiniteDimensional
 import OptimizationDynamics.Meta.Provenance
 
 /-!

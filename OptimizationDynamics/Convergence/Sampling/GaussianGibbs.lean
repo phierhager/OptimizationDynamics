@@ -7,8 +7,8 @@ module
 
 public import OptimizationDynamics.Dynamics.Sampling.GaussianGibbs
 public import OptimizationDynamics.Probability.MarkovMarginal
-import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Weak
-import OptimizationDynamics.ForMathlib.Probability.Wasserstein.TwoTriangle
+import OptimizationDynamics.Foundations.Probability.Wasserstein.Weak
+import OptimizationDynamics.Foundations.Probability.Wasserstein.TwoTriangle
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Meta.Taxonomy
 

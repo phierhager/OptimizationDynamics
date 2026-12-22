@@ -7,9 +7,9 @@ module
 
 import Mathlib.Probability.Independence.Integration
 public import OptimizationDynamics.Probability.Multidim.ItoIntegral
-import OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.CommonPredictableProcess
-import OptimizationDynamics.ForMathlib.Probability.Ito.GaussianMoments
-import OptimizationDynamics.ForMathlib.Probability.Ito.QuadraticVariationL2
+import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonPredictableProcess
+import OptimizationDynamics.Foundations.Probability.Ito.GaussianMoments
+import OptimizationDynamics.Foundations.Probability.Ito.QuadraticVariationL2
 import OptimizationDynamics.Probability.Multidim.StepGrid
 
 /-! # Multidimensional `C^{1,2}` Itô Formula for Simple Coefficients

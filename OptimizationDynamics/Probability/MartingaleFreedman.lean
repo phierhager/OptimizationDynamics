@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.Probability.Martingale.Basic
-import OptimizationDynamics.ForMathlib.Probability.Martingale.Ville
+import OptimizationDynamics.Foundations.Probability.Martingale.Ville
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Probability.MartingaleBernstein
 

@@ -8,7 +8,7 @@ module
 public import OptimizationDynamics.Game.Transport.GaussianBrenier
 public import OptimizationDynamics.Probability.StrongMarkov
 import OptimizationDynamics.Probability.MarkovMarginal
-public import OptimizationDynamics.ForMathlib.Probability.Kernel.RandomMap
+public import OptimizationDynamics.Foundations.Probability.Kernel.RandomMap
 import OptimizationDynamics.Meta.Provenance
 
 /-!

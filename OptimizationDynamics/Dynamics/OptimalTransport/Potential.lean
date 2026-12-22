@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.TwoMetric
+public import OptimizationDynamics.Foundations.Probability.Wasserstein.TwoMetric
 public import OptimizationDynamics.Dynamics.OptimalTransport.JKO
 public import OptimizationDynamics.Prox.Existence
 import OptimizationDynamics.Dynamics.OptimalTransport.Variational

@@ -6,9 +6,9 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 import OptimizationDynamics.Meta.Provenance
-public import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory
-import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory.WellPosed
-public import OptimizationDynamics.ForMathlib.MeasureTheory.Function.StronglyMeasurable.Caratheodory -- shake: keep
+public import OptimizationDynamics.Foundations.Analysis.ODE.Caratheodory
+import OptimizationDynamics.Foundations.Analysis.ODE.Caratheodory.WellPosed
+public import OptimizationDynamics.Foundations.MeasureTheory.Function.StronglyMeasurable.Caratheodory -- shake: keep
 
 /-! # Open-loop policies and control-to-state operators
 

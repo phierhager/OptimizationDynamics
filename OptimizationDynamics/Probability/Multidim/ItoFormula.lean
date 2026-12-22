@@ -7,8 +7,8 @@ module
 
 import OptimizationDynamics.Meta.Provenance
 public import OptimizationDynamics.Probability.Multidim.ItoFormulaSimple
-import OptimizationDynamics.ForMathlib.Probability.Ito.Analysis.FiniteMeasureCauchySchwarz
-import OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.CommonProcessIsometry
+import OptimizationDynamics.Foundations.Probability.Ito.Analysis.FiniteMeasureCauchySchwarz
+import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonProcessIsometry
 import OptimizationDynamics.Probability.Multidim.ItoFormulaCore
 import OptimizationDynamics.Probability.Multidim.ItoFormulaLift
 import OptimizationDynamics.Probability.Multidim.ItoFormulaMain

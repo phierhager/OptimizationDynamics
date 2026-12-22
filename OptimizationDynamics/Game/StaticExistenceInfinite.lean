@@ -10,7 +10,7 @@ public import OptimizationDynamics.Game.Equilibrium
 public import OptimizationDynamics.VI.CoerciveExistence
 import Mathlib.MeasureTheory.Integral.Pi
 import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-import OptimizationDynamics.ForMathlib.Topology.FixedPoint.FanGlicksberg
+import OptimizationDynamics.Geometry.Simplex.FanGlicksberg
 import OptimizationDynamics.Game.ContinuousExistence
 import OptimizationDynamics.Meta.Provenance
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure

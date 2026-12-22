@@ -6,10 +6,10 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Dynamics.LimitSet
-public import OptimizationDynamics.ForMathlib.Analysis.ODE.Flow
+public import OptimizationDynamics.Foundations.Analysis.ODE.Flow
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Slope
-import OptimizationDynamics.ForMathlib.Analysis.ODE.Nagumo
+import OptimizationDynamics.Foundations.Analysis.ODE.Nagumo
 import OptimizationDynamics.Meta.Provenance
 
 /-!

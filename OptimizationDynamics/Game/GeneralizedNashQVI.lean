@@ -9,8 +9,8 @@ public import Mathlib.Analysis.Convex.Quasiconvex
 public import OptimizationDynamics.Game.GeneralizedNash
 public import OptimizationDynamics.VI.CoerciveExistence
 import Mathlib.Analysis.Calculus.FDeriv.Basic
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
-import OptimizationDynamics.ForMathlib.Topology.FixedPoint.FiniteDimensional
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Topology.FixedPoint.FiniteDimensional
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.VI.Existence
 import OptimizationDynamics.VI.StrongMonotone

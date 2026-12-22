@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.ItoFormulaL2
+public import OptimizationDynamics.Foundations.Probability.Ito.Filtered.ItoFormulaL2
 import OptimizationDynamics.Meta.Provenance
 public import OptimizationDynamics.Probability.ItoIntegral
 import Mathlib.CategoryTheory.Category.Init

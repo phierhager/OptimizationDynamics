@@ -8,8 +8,8 @@ module
 public import Mathlib.Analysis.Convex.Strong
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 import OptimizationDynamics.Convergence.GradientDescent.QuadraticGrowth
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
-import OptimizationDynamics.ForMathlib.Analysis.Convex.Strong
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Analysis.Convex.Strong
 public import Mathlib.Analysis.Calculus.FDeriv.Defs
 public import OptimizationDynamics.Dynamics.StochasticApproximation
 import OptimizationDynamics.Convergence.StochasticOptimization.Basic

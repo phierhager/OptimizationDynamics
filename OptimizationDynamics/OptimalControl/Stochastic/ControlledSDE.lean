@@ -7,13 +7,13 @@ module
 
 public import OptimizationDynamics.OptimalControl.Stochastic.AdmissibleControl
 public import OptimizationDynamics.Probability.WienerMoments
-import OptimizationDynamics.ForMathlib.Probability.Ito.DriftProcessModification
-import OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.CommonPredictableProcess
-import OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.CommonRiemann
-import OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.DriftContinuous
-import OptimizationDynamics.ForMathlib.Probability.Ito.SDE.VolterraPicard
-import OptimizationDynamics.ForMathlib.MeasureTheory.Function.StronglyMeasurable.Caratheodory
-import OptimizationDynamics.ForMathlib.Probability.Ito.Analysis.LpMulIsometry
+import OptimizationDynamics.Foundations.Probability.Ito.DriftProcessModification
+import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonPredictableProcess
+import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonRiemann
+import OptimizationDynamics.Foundations.Probability.Ito.Filtered.DriftContinuous
+import OptimizationDynamics.Foundations.Probability.Ito.SDE.VolterraPicard
+import OptimizationDynamics.Foundations.MeasureTheory.Function.StronglyMeasurable.Caratheodory
+import OptimizationDynamics.Foundations.Probability.Ito.Analysis.LpMulIsometry
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Probability.WienerEulerIntegrals
 

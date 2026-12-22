@@ -13,8 +13,8 @@ public import OptimizationDynamics.Geometry.Simplex.Fisher
 
 Develops the Fisher information bilinear form on general measurable state/action spaces `(S, A)`
 and arbitrary real normed/Hilbert parameter spaces `Θ`, connecting `DiffPolicyDensity`
-(`DecisionProcess/General/PolicyGradient.lean`) and `simplexFisher`
-(`Geometry/Simplex/Fisher.lean`).
+(`OptimizationDynamics.DecisionProcess.General.PolicyGradient`) and `simplexFisher`
+(`OptimizationDynamics.Geometry.Simplex.Fisher`).
 
 Main results:
 - `policy_fisher_symm_psd_cs`: symmetry, positive semidefiniteness, and Cauchy–Schwarz inequality

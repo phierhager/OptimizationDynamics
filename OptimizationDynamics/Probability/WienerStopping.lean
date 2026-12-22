@@ -7,9 +7,9 @@ module
 
 public import OptimizationDynamics.Probability.WienerExpectations
 public import OptimizationDynamics.Probability.WienerItoProcess
-public import OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.CommonStopping
-import OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.DriftContinuous
-import OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.SDEGlobal
+public import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonStopping
+import OptimizationDynamics.Foundations.Probability.Ito.Filtered.DriftContinuous
+import OptimizationDynamics.Foundations.Probability.Ito.Filtered.SDEGlobal
 
 /-! # Stopping the original Wiener integrands and processes
 

@@ -9,8 +9,8 @@ public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import OptimizationDynamics.Prox.Convex
 public import OptimizationDynamics.Prox.Projection
-public import OptimizationDynamics.ForMathlib.Analysis.Calculus.Clarke
-import OptimizationDynamics.ForMathlib.Analysis.Calculus.ClarkeCalculus
+public import OptimizationDynamics.Foundations.Analysis.Calculus.Clarke
+import OptimizationDynamics.Foundations.Analysis.Calculus.ClarkeCalculus
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Meta.Taxonomy
 

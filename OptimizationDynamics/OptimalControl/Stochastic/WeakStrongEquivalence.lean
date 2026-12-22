@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.OptimalControl.Stochastic.WeakStrongMultidim
-import OptimizationDynamics.ForMathlib.Probability.Ito.GaussianMoments
+import OptimizationDynamics.Foundations.Probability.Ito.GaussianMoments
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Probability.Independence.Integration
 public import Mathlib.MeasureTheory.Measure.Tight

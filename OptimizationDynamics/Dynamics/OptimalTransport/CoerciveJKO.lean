@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Dynamics.OptimalTransport.CompactJKO
-import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Compact
+import OptimizationDynamics.Foundations.Probability.Wasserstein.Compact
 import Mathlib.MeasureTheory.Measure.Prokhorov
 import OptimizationDynamics.Meta.Provenance
 

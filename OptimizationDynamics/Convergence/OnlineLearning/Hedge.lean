@@ -9,7 +9,7 @@ public import OptimizationDynamics.Dynamics.Hedge
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
-import OptimizationDynamics.ForMathlib.Analysis.SpecialFunctions.ExpQuadratic
+import OptimizationDynamics.Foundations.Analysis.SpecialFunctions.ExpQuadratic
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Meta.Taxonomy
 

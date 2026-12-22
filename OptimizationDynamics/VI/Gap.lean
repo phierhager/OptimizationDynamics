@@ -7,7 +7,7 @@ module
 
 public import OptimizationDynamics.VI.Basic
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
-import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.WeakSpace
+import OptimizationDynamics.Foundations.Analysis.Normed.Module.WeakSpace
 import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 
 /-!

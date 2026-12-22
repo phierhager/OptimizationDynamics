@@ -9,7 +9,7 @@ public import OptimizationDynamics.Dynamics.CyclicBlockCoordinate
 public import Mathlib.Analysis.Calculus.FDeriv.Defs
 public import Mathlib.Analysis.Convex.Strong
 public import Mathlib.Analysis.Normed.Operator.Basic
-import OptimizationDynamics.ForMathlib.Analysis.Convex.Strong
+import OptimizationDynamics.Foundations.Analysis.Convex.Strong
 import Mathlib.Analysis.Calculus.FDeriv.Pi
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import OptimizationDynamics.Meta.Provenance

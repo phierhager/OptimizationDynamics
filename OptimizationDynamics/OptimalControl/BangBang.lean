@@ -11,11 +11,11 @@ public import OptimizationDynamics.OptimalControl.OpenLoop
 import Mathlib.Analysis.Calculus.LocalExtr.Rolle
 import Mathlib.Analysis.Convex.KreinMilman
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import OptimizationDynamics.ForMathlib.Analysis.Convex.Compact
-import OptimizationDynamics.ForMathlib.MeasureTheory.Measure.AtomlessRegular
+import OptimizationDynamics.Foundations.Analysis.Convex.Compact
+import OptimizationDynamics.Foundations.MeasureTheory.Measure.AtomlessRegular
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Analysis.Normed.Affine.AddTorsorBases
-import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.AumannPurification
+import OptimizationDynamics.Foundations.MeasureTheory.Integral.AumannPurification
 
 /-!
 # Bang-bang control, Lyapunov convexity, and switching-time uniqueness

@@ -15,7 +15,8 @@ import OptimizationDynamics.Probability.Multidim.EulerGrid
 /-! # Multidimensional `d`-Simplex Stochastic Replicator Dynamics (`11.20`)
 
 This module upgrades the 2-strategy scalar log-odds stochastic replicator analysis in
-`Convergence/Game/EvolutionaryDynamics.lean` to arbitrary `d`-strategy simplex dynamics on
+`OptimizationDynamics.Convergence.Game.EvolutionaryDynamics` to arbitrary `d`-strategy simplex
+dynamics on
 `Δ^{d-1}` driven by `m`-dimensional orthogonal filtered Brownian motion `W` (`MultiState d` logit
 coordinates `Y_t` with strategy shares `X_t = multiSoftmax Y_t`):
 

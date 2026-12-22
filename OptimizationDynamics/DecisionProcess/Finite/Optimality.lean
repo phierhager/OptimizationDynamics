@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.DecisionProcess.Finite.Basic
-import OptimizationDynamics.ForMathlib.Topology.MetricSpace.ContractingOrder
+import OptimizationDynamics.Foundations.Topology.MetricSpace.ContractingOrder
 import OptimizationDynamics.Meta.Provenance
 
 /-!

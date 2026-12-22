@@ -14,8 +14,8 @@ import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 import OptimizationDynamics.Convergence.StochasticOptimization.Basic
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
-import OptimizationDynamics.ForMathlib.Probability.Martingale.SharpFreedman
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Probability.Martingale.SharpFreedman
 import OptimizationDynamics.Operator.SmoothGradient
 import Mathlib.Analysis.Calculus.Deriv.Mul
 

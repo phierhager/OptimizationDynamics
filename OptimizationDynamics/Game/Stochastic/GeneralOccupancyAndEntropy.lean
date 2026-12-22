@@ -9,7 +9,7 @@ public import OptimizationDynamics.Game.Stochastic.GeneralActionValueAndGap
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Tactic.Positivity.Finset
 public import OptimizationDynamics.DecisionProcess.General.OccupancyFlow
-public import OptimizationDynamics.ForMathlib.Probability.Kernel.WeightedTV
+public import OptimizationDynamics.Foundations.Probability.Kernel.WeightedTV
 public import OptimizationDynamics.Game.Stochastic.GeneralPoliciesAndCorrelated
 
 /-!

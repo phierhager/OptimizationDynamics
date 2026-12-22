@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Probability.MartingaleFreedman
-import OptimizationDynamics.ForMathlib.Analysis.SpecialFunctions.Complex.CharacteristicTaylor
+import OptimizationDynamics.Foundations.Analysis.SpecialFunctions.Complex.CharacteristicTaylor
 import OptimizationDynamics.Probability.MartingaleCharacteristic
 
 /-! # Characteristic compensation by the actual predictable variance

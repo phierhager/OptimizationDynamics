@@ -7,8 +7,8 @@ module
 
 public import OptimizationDynamics.Dynamics.AugmentedLagrangian
 public import OptimizationDynamics.Dynamics.FixedPoint.Fejer
-import OptimizationDynamics.ForMathlib.Analysis.InnerProductSpace.WeakConvergence
-import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.WeakSpace
+import OptimizationDynamics.Foundations.Analysis.InnerProductSpace.WeakConvergence
+import OptimizationDynamics.Foundations.Analysis.Normed.Module.WeakSpace
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Meta.Taxonomy
 

@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-import OptimizationDynamics.ForMathlib.Probability.Moments.SubGaussian
+import OptimizationDynamics.Foundations.Probability.Moments.SubGaussian
 import OptimizationDynamics.Meta.Provenance
 public import Mathlib.Probability.Moments.SubGaussian
 import OptimizationDynamics.Probability.ConditionalSubgaussian

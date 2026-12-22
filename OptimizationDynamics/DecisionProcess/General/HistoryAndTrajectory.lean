@@ -7,7 +7,7 @@ module
 
 public import OptimizationDynamics.DecisionProcess.General.WeightedBellman
 public import OptimizationDynamics.Probability.ControlledObservation
-import OptimizationDynamics.ForMathlib.Probability.Kernel.Trajectory
+import OptimizationDynamics.Foundations.Probability.Kernel.Trajectory
 import OptimizationDynamics.Meta.Provenance
 
 /-!

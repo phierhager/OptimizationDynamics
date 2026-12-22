@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Operator.Resolvent
-import OptimizationDynamics.ForMathlib.Analysis.InnerProductSpace.Kirszbraun
+import OptimizationDynamics.Foundations.Analysis.InnerProductSpace.Kirszbraun
 import OptimizationDynamics.Meta.Provenance
 
 /-!

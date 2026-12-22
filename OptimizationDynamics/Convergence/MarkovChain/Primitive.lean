@@ -11,7 +11,7 @@ import OptimizationDynamics.Convergence.MarkovChain.Mixing
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Meta.Taxonomy
 public import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
-import OptimizationDynamics.ForMathlib.LinearAlgebra.Matrix.Primitive
+import OptimizationDynamics.Foundations.LinearAlgebra.Matrix.Primitive
 import OptimizationDynamics.Probability.FiniteKernelMatrix
 import OptimizationDynamics.Probability.FinitePrimitive
 

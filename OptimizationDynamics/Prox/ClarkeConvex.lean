@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Prox.Convex
-public import OptimizationDynamics.ForMathlib.Analysis.Calculus.Clarke
+public import OptimizationDynamics.Foundations.Analysis.Calculus.Clarke
 import OptimizationDynamics.Meta.Provenance
 
 /-!

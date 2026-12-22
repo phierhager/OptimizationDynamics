@@ -6,8 +6,8 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Dynamics.OptimalTransport.ExtendedJKO
-import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Compact
-import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.WeakLowerSemicontinuity
+import OptimizationDynamics.Foundations.Probability.Wasserstein.Compact
+import OptimizationDynamics.Foundations.MeasureTheory.Integral.WeakLowerSemicontinuity
 import Mathlib.MeasureTheory.Measure.Prokhorov
 import OptimizationDynamics.Meta.Provenance
 

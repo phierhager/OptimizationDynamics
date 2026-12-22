@@ -8,7 +8,7 @@ module
 public import OptimizationDynamics.Probability.BrownianMotion
 import OptimizationDynamics.Meta.Provenance
 
-public import OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.CommonIntegral
+public import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonIntegral
 
 /-! # A unique predictable square-integrable Brownian integral
 

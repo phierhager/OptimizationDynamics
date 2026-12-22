@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Probability.WienerForwardEquation
-import OptimizationDynamics.ForMathlib.Probability.Martingale.ContinuousVilleInfinite
+import OptimizationDynamics.Foundations.Probability.Martingale.ContinuousVilleInfinite
 import OptimizationDynamics.Probability.WienerLyapunov
 import OptimizationDynamics.Probability.WienerMoments
 import OptimizationDynamics.Probability.MultiplicativeStability

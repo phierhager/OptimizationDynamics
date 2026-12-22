@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Defs
 public import OptimizationDynamics.Game.MeanField.FiniteExistence
 import OptimizationDynamics.DecisionProcess.Finite.OccupancyGeometry
 import OptimizationDynamics.DecisionProcess.Finite.OccupancyPolicy
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import OptimizationDynamics.Meta.Provenance
 

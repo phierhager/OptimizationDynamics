@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.WeakSpace
+public import OptimizationDynamics.Foundations.Analysis.Normed.Module.WeakSpace
 import OptimizationDynamics.Meta.Provenance
 public import OptimizationDynamics.Probability.Multidim.NonautonomousSDE
 import Mathlib.MeasureTheory.Measure.Prokhorov

@@ -11,7 +11,7 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import OptimizationDynamics.Convergence.Descent.SubdiffKL
 import OptimizationDynamics.Meta.Provenance
 public import Mathlib.Probability.ProductMeasure
-import OptimizationDynamics.ForMathlib.Probability.FinitePrefix
+import OptimizationDynamics.Foundations.Probability.FinitePrefix
 
 /-!
 # Inexact, First-Order Surrogate, Stochastic MM, and MISO

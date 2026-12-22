@@ -7,7 +7,7 @@ module
 
 public import OptimizationDynamics.Dynamics.Inertial.Bregman
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Meta.Taxonomy
 

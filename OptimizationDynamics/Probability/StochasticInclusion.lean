@@ -5,8 +5,8 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.Selection
-import OptimizationDynamics.ForMathlib.Probability.Ito.TimeMeasureIntegral
+public import OptimizationDynamics.Foundations.MeasureTheory.MeasurableSpace.Selection
+import OptimizationDynamics.Foundations.Probability.Ito.TimeMeasureIntegral
 import OptimizationDynamics.Probability.WienerForwardEquation
 import OptimizationDynamics.Meta.Provenance
 public import OptimizationDynamics.Probability.WienerEuler

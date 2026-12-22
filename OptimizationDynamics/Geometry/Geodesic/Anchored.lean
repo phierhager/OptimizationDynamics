@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Geometry.Bregman
-import OptimizationDynamics.ForMathlib.Analysis.InnerProductSpace.Basic
+import OptimizationDynamics.Foundations.Analysis.InnerProductSpace.Basic
 import OptimizationDynamics.Meta.Provenance
 
 /-!

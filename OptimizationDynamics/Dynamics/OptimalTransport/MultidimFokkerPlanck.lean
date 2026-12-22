@@ -8,7 +8,7 @@ module
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 public import OptimizationDynamics.Dynamics.OptimalTransport.MultidimContinuity
 import Mathlib.Probability.Distributions.Gaussian.Fernique
-import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Compact
+import OptimizationDynamics.Foundations.Probability.Wasserstein.Compact
 import OptimizationDynamics.Meta.Provenance
 
 /-!

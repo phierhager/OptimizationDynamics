@@ -8,9 +8,9 @@ module
 public import OptimizationDynamics.Prox.CalmnessAndErrorBounds
 public import OptimizationDynamics.Prox.Projection
 import Mathlib.Topology.MetricSpace.Contracting
-import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.EberleinSmulian
+import OptimizationDynamics.Foundations.Analysis.Normed.Module.EberleinSmulian
 import OptimizationDynamics.Meta.Provenance
-public import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.WeakSpace
+public import OptimizationDynamics.Foundations.Analysis.Normed.Module.WeakSpace
 import OptimizationDynamics.VI.StrongMonotone
 
 /-!

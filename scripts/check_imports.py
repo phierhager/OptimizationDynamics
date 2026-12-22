@@ -38,7 +38,7 @@ OPT_IN_AREAS = frozenset({"Convergence", "Game", "PDE"})
 FOUNDATION_AREAS = frozenset(
     {
         "DecisionProcess",
-        "ForMathlib",
+        "Foundations",
         "Geometry",
         "Operator",
         "Oracle",

@@ -5,12 +5,12 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.ForMathlib.Probability.Martingale.SubexpBernstein
+public import OptimizationDynamics.Foundations.Probability.Martingale.SubexpBernstein
 import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
-import OptimizationDynamics.ForMathlib.Probability.Martingale.SharpFreedman
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Probability.Martingale.SharpFreedman
 import OptimizationDynamics.Operator.SmoothGradient
 public import Mathlib.Analysis.Calculus.FDeriv.Defs
 public import OptimizationDynamics.Dynamics.StochasticApproximation

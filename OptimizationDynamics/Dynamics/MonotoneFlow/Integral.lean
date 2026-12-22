@@ -7,7 +7,7 @@ module
 
 public import OptimizationDynamics.Dynamics.MonotoneFlow.ImplicitEuler
 import Mathlib.Analysis.InnerProductSpace.Calculus
-import OptimizationDynamics.ForMathlib.Analysis.Calculus.HilbertRademacher
+import OptimizationDynamics.Foundations.Analysis.Calculus.HilbertRademacher
 public import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import OptimizationDynamics.Meta.Provenance

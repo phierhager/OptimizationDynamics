@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Geometry.BregmanOn
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Convex.Deriv
 /-!

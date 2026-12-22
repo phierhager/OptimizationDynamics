@@ -9,7 +9,7 @@ public import OptimizationDynamics.Game.MixedExtension
 public import OptimizationDynamics.Game.Rosen
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Analysis.Calculus.FDeriv.Add
-public import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.WeakSpace
+public import OptimizationDynamics.Foundations.Analysis.Normed.Module.WeakSpace
 import OptimizationDynamics.VI.StrongMonotone
 
 /-!

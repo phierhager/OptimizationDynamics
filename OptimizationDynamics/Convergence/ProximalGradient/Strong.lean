@@ -8,7 +8,7 @@ module
 public import OptimizationDynamics.Dynamics.FISTA
 public import Mathlib.Analysis.Convex.Strong
 import OptimizationDynamics.Convergence.ProximalGradient.FISTA
-import OptimizationDynamics.ForMathlib.Analysis.Convex.Strong
+import OptimizationDynamics.Foundations.Analysis.Convex.Strong
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Meta.Taxonomy
 import OptimizationDynamics.Sequences.Recurrence

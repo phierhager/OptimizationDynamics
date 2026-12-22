@@ -8,13 +8,13 @@ module
 public import OptimizationDynamics.Probability.GeneralPoisson
 public import OptimizationDynamics.Probability.MarkovMarginal
 public import OptimizationDynamics.Probability.PoissonMartingale
-public import OptimizationDynamics.ForMathlib.Probability.Martingale.SharpFreedman
-public import OptimizationDynamics.ForMathlib.Probability.Martingale.SubexpBernstein
-public import OptimizationDynamics.ForMathlib.Probability.Martingale.VectorSelfNormalized
+public import OptimizationDynamics.Foundations.Probability.Martingale.SharpFreedman
+public import OptimizationDynamics.Foundations.Probability.Martingale.SubexpBernstein
+public import OptimizationDynamics.Foundations.Probability.Martingale.VectorSelfNormalized
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Meta.Taxonomy
 import OptimizationDynamics.Convergence.MarkovChain.Concentration
-import OptimizationDynamics.ForMathlib.Probability.Martingale.SelfNormalizedSubGaussian
+import OptimizationDynamics.Foundations.Probability.Martingale.SelfNormalizedSubGaussian
 
 /-! # General Harris-Chain Empirical, Freedman, and Self-Normalized Concentration (`4.18`)
 

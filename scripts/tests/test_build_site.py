@@ -9,8 +9,10 @@ from build_site import (
     copy_api,
     page,
     related_papers,
+    render_citation_page,
     render_people,
     render_results,
+    roadmap_counts,
     verify_project_links,
     verify_search_index,
 )
@@ -91,44 +93,69 @@ def test_index_links_classification_to_the_verified_api_and_bibliography(tmp_pat
     assert f"../../../results.html#{DECL}" in linked.read_text()
 
 
-def test_people_distinguishes_maintenance_collaboration_and_credit() -> None:
+def test_people_has_maintainer_and_contributors_as_primary_sections() -> None:
     people = render_people(
         "About the project.",
         [
-            {
-                "name": "B. Collaborator",
-                "role": "research-collaborator",
-                "contribution": "Learning dynamics.",
-            },
             {
                 "name": "A. Maintainer",
                 "role": "maintainer",
                 "contribution": "Lean development.",
             },
-            {
-                "name": "C. Collaborator",
-                "role": "research-collaborator",
-                "contribution": "Games and markets.",
-            },
         ],
         "Optimization Dynamics welcomes contributions.",
         [],
+        "Example Library grew out of research with B. Collaborator and C. Collaborator.",
     )
-    maintainer = people.index('<h2 id="maintainer-heading">Project Maintainer</h2>')
+    maintainer = people.index('<h2 id="maintainer-heading">Maintainer</h2>')
     assert people.index("citations record authorship") < maintainer
-    assert maintainer < people.index('<h2 id="research-collaborators">Research collaborators</h2>')
+    assert maintainer < people.index('<h2 id="contribute">Contributors</h2>')
+    assert "research-collaborators" not in people
     assert '<div class="topic maintainer"><h3>A. Maintainer</h3>' in people
-    assert "<li><h3>B. Collaborator</h3>" in people
-    assert "<li><h3>C. Collaborator</h3>" in people
     contributors = people.split('<section aria-labelledby="contribute">', 1)[1].split(
         "</section>", 1
     )[0]
     assert '<h2 id="contribute">Contributors</h2>' in contributors
     assert "Optimization Dynamics welcomes contributions." in contributors
     assert "Software contributors are credited here" in contributors
-    assert "<ul" not in contributors
+    assert "grew out of research with B. Collaborator and C. Collaborator." in contributors
     assert '<a href="results.html">Formalized results</a>' in people
     assert '<a href="sources.html">Papers and sources</a>' in people
+
+
+def test_roadmap_counts_reads_research_program(tmp_path: Path) -> None:
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs/RESEARCH_PROGRAM.md").write_text(
+        "| 2.01 | Foo | `Checked` |\n| 2.02 | Bar | Partial |\n| 3.01 | Baz | `Unassessed` |\n"
+    )
+    assert roadmap_counts(tmp_path) == {"Checked": 1, "Partial": 1, "Open": 0, "Unassessed": 1}
+
+
+def test_render_citation_page_generates_bibtex_ris_csl_and_snapshot() -> None:
+    cff = (
+        'cff-version: 1.2.0\nversion: "0.2.0"\ndate-released: 2026-12-15\n'
+        "authors:\n  - family-names: Hierhager\n    given-names: Philip\n"
+        '    orcid: "https://orcid.org/0009-0009-9503-509X"\n'
+    )
+    rev = "f052aef2026d526a1d712faac81f2a618170216c"
+    html, bib, ris, csl = render_citation_page(
+        title="Optimization Dynamics",
+        repository="phierhager/OptimizationDynamics",
+        version="0.2.0",
+        license_id="Apache-2.0",
+        lean="v4.34.1",
+        release_html='<a href="https://example.com">Development snapshot f052aef</a>',
+        cff_text=cff,
+        revision=rev,
+    )
+    assert "@software{hierhager2026optimizationdynamics_v0_2_0," in bib
+    assert "@misc{hierhager2026optimizationdynamics_v0_2_0_misc," in bib
+    assert "@software{hierhager2026optimizationdynamics_f052aef," in bib
+    assert "orcid        = {https://orcid.org/0009-0009-9503-509X}" in bib
+    assert "TY  - COMP" in ris and "AU  - Hierhager, Philip" in ris
+    assert '"type": "software"' in csl and '"version": "v0.2.0"' in csl
+    assert 'href="citation.bib"' in html and 'href="citation.ris"' in html
+    assert 'href="citation.json"' in html and "f052aef" in html
 
 
 def test_people_renders_only_explicit_software_contributors() -> None:

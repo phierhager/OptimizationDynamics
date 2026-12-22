@@ -7,7 +7,7 @@ module
 
 import OptimizationDynamics.Meta.Provenance
 public import OptimizationDynamics.Geometry.Simplex.Basic
-import OptimizationDynamics.ForMathlib.Topology.FixedPoint.FiniteDimensional
+import OptimizationDynamics.Foundations.Topology.FixedPoint.FiniteDimensional
 import OptimizationDynamics.Game.MixedExtension
 
 /-!

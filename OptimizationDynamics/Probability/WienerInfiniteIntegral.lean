@@ -6,10 +6,10 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Probability.WienerItoProcess
-import OptimizationDynamics.ForMathlib.Probability.BrownianMotion.Gaussian.StochasticProcesses
+import OptimizationDynamics.Foundations.Probability.BrownianMotion.Gaussian.StochasticProcesses
 import OptimizationDynamics.Meta.Provenance
-import OptimizationDynamics.ForMathlib.Probability.Ito.ItoIntegralProcessL2Infinite
-public import OptimizationDynamics.ForMathlib.Probability.Ito.ItoIntegralProcessLocalMartingaleInfinite -- shake: keep
+import OptimizationDynamics.Foundations.Probability.Ito.ItoIntegralProcessL2Infinite
+public import OptimizationDynamics.Foundations.Probability.Ito.ItoIntegralProcessLocalMartingaleInfinite -- shake: keep
 
 /-! # Original Wiener integrals on the whole half-line
 

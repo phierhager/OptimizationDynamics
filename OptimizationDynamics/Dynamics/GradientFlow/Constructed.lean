@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Dynamics.GradientFlow
-public import OptimizationDynamics.ForMathlib.Analysis.ODE.Flow -- shake: keep
+public import OptimizationDynamics.Foundations.Analysis.ODE.Flow -- shake: keep
 import Mathlib.Analysis.ODE.ExistUnique
 import OptimizationDynamics.Meta.Provenance
 

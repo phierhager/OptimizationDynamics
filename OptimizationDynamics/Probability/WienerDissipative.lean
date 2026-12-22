@@ -5,8 +5,8 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-import OptimizationDynamics.ForMathlib.Probability.Martingale.ContinuousVilleInfinite
-import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.MeanSquareLimits
+import OptimizationDynamics.Foundations.Probability.Martingale.ContinuousVilleInfinite
+import OptimizationDynamics.Foundations.MeasureTheory.Integral.MeanSquareLimits
 import OptimizationDynamics.Probability.WienerEulerConvergence
 public import OptimizationDynamics.Probability.MultiplicativeStability
 import OptimizationDynamics.Meta.Provenance

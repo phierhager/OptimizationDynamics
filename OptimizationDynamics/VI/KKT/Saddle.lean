@@ -8,7 +8,7 @@ module
 public import OptimizationDynamics.VI.KKT.Basic
 public import Mathlib.Order.SaddlePoint
 import Mathlib.Analysis.Calculus.FDeriv.Basic
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
 import OptimizationDynamics.Meta.Provenance
 
 /-!

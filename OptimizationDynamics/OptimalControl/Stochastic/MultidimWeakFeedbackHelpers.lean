@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 import Mathlib.Analysis.PSeries
-import OptimizationDynamics.ForMathlib.Probability.Ito.Analysis.FiniteMeasureCauchySchwarz
+import OptimizationDynamics.Foundations.Probability.Ito.Analysis.FiniteMeasureCauchySchwarz
 public import OptimizationDynamics.Probability.Multidim.ItoFormulaSimple
 public import OptimizationDynamics.Probability.Multidim.NonautonomousSDE
 import OptimizationDynamics.OptimalControl.Stochastic.MultidimDynkin

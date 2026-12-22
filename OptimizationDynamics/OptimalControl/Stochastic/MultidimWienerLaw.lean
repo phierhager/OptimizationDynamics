@@ -7,7 +7,7 @@ module
 
 public import OptimizationDynamics.OptimalControl.Stochastic.MultidimIndepBrownian
 import Mathlib.Analysis.PSeries
-import OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.CommonPredictableProcess
+import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonPredictableProcess
 public import OptimizationDynamics.Probability.Multidim.ItoIntegral
 
 /-! # Multidimensional Wiener Law Uniqueness and Itô Pullback (`16.08`)

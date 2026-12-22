@@ -5,9 +5,9 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.ForMathlib.Analysis.Calculus.SubdiffKL
+public import OptimizationDynamics.Foundations.Analysis.Calculus.SubdiffKL
 import OptimizationDynamics.Convergence.Descent.KurdykaLojasiewicz
-import OptimizationDynamics.ForMathlib.Topology.AsymptoticCompactness
+import OptimizationDynamics.Foundations.Topology.AsymptoticCompactness
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Meta.Taxonomy
 

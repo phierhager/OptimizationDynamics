@@ -6,10 +6,10 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 import OptimizationDynamics.Meta.Provenance
-import OptimizationDynamics.ForMathlib.Analysis.ODE.Caratheodory
+import OptimizationDynamics.Foundations.Analysis.ODE.Caratheodory
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
-public import OptimizationDynamics.ForMathlib.Analysis.ODE.DifferentialInclusion.Marchaud
-import OptimizationDynamics.ForMathlib.Analysis.ODE.InclusionViability
+public import OptimizationDynamics.Foundations.Analysis.ODE.DifferentialInclusion.Marchaud
+import OptimizationDynamics.Foundations.Analysis.ODE.InclusionViability
 
 /-! # Reachability sets, viability kernels, and capture basins
 

@@ -5,15 +5,15 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.ForMathlib.Probability.Kernel.MaximalCoupling
-public import OptimizationDynamics.ForMathlib.Probability.Kernel.RandomMap
+public import OptimizationDynamics.Foundations.Probability.Kernel.MaximalCoupling
+public import OptimizationDynamics.Foundations.Probability.Kernel.RandomMap
 public import OptimizationDynamics.Probability.GeneralInvariant
 public import OptimizationDynamics.Probability.MarkovMarginal
 import OptimizationDynamics.Meta.Provenance
 public import OptimizationDynamics.Meta.Taxonomy
 import Mathlib.Probability.Independence.InfinitePi
-import OptimizationDynamics.ForMathlib.Probability.Kernel.Coupling
-import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Weak
+import OptimizationDynamics.Foundations.Probability.Kernel.Coupling
+import OptimizationDynamics.Foundations.Probability.Wasserstein.Weak
 
 /-! # Nonproper and Noncontractive Harris Wasserstein Mixing (`4.11`)
 

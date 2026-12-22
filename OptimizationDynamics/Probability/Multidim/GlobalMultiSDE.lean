@@ -8,8 +8,8 @@ module
 public import OptimizationDynamics.Probability.Multidim.NonautonomousSDE
 import Mathlib.MeasureTheory.Function.Floor
 import OptimizationDynamics.Meta.Provenance
-import OptimizationDynamics.ForMathlib.Probability.Ito.Analysis.LpMulIsometry
-import OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.CommonStopping
+import OptimizationDynamics.Foundations.Probability.Ito.Analysis.LpMulIsometry
+import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonStopping
 
 /-! # Global Continuation and Stability of Multidimensional Nonautonomous SDEs (`4.21`)
 

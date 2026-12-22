@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.Geodesic
+public import OptimizationDynamics.Foundations.Probability.Wasserstein.Geodesic
 public import OptimizationDynamics.Geometry.Geodesic.Anchored
 import OptimizationDynamics.Meta.Provenance
 

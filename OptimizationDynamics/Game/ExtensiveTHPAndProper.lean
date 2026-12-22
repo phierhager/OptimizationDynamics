@@ -9,7 +9,7 @@ public import OptimizationDynamics.Game.SequentialEquilibrium
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.VI.Existence
 public import OptimizationDynamics.Game.TremblingHand
-import OptimizationDynamics.ForMathlib.Topology.FixedPoint.FiniteDimensional
+import OptimizationDynamics.Foundations.Topology.FixedPoint.FiniteDimensional
 
 /-!
 # Extensive-form trembling-hand perfection and Myerson proper equilibria

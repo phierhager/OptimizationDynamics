@@ -6,8 +6,8 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.OptimalControl.Stochastic.MultidimGenerator
-import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.MeasurableBerge
-import OptimizationDynamics.ForMathlib.Probability.Ito.SDE.VolterraPicard
+import OptimizationDynamics.Foundations.MeasureTheory.MeasurableSpace.MeasurableBerge
+import OptimizationDynamics.Foundations.Probability.Ito.SDE.VolterraPicard
 import OptimizationDynamics.Meta.Provenance
 
 /-! # Multidimensional Stochastic HJB Equations, Verification, and Regularity (`16.11`)

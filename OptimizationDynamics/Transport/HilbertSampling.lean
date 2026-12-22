@@ -5,15 +5,15 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.ForMathlib.Probability.Wasserstein.LpMetric
-public import OptimizationDynamics.ForMathlib.Probability.Kernel.RandomMap
+public import OptimizationDynamics.Foundations.Probability.Wasserstein.LpMetric
+public import OptimizationDynamics.Foundations.Probability.Kernel.RandomMap
 public import OptimizationDynamics.Dynamics.Langevin
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Topology.MetricSpace.Contracting
-import OptimizationDynamics.ForMathlib.Probability.Kernel.Coupling
+import OptimizationDynamics.Foundations.Probability.Kernel.Coupling
 
 /-!
 # General Separable-Hilbert `W₂` Contractive Sampling and Convex Smooth Potentials (`23.20`)

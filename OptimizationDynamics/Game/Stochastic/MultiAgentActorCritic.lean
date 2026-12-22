@@ -13,7 +13,8 @@ public import OptimizationDynamics.Convergence.RL.ActorCritic
 
 Formalizes fully decentralized networked multi-agent actor–critic (`[zhang2018]`) on arbitrary
 finite communication graphs `ι` and arbitrary real inner-product parameter spaces `E`, reusing
-`IsSmoothGrad` and `actor_critic_gradient_norm_bound` from `Convergence/RL/ActorCritic.lean`.
+`IsSmoothGrad` and `actor_critic_gradient_norm_bound` from
+`OptimizationDynamics.Convergence.RL.ActorCritic`.
 
 Main results:
 - `ma_ac_consensus_contraction_rate`: exact global-average preservation and geometric consensus

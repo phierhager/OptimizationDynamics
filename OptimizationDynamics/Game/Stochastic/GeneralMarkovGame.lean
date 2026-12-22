@@ -7,7 +7,7 @@ module
 
 public import OptimizationDynamics.Game.Stochastic.ZeroSumGeneral
 import Mathlib.MeasureTheory.Integral.Prod
-import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.MeasurableBerge
+import OptimizationDynamics.Foundations.MeasureTheory.MeasurableSpace.MeasurableBerge
 import OptimizationDynamics.Game.StaticExistenceInfinite
 import OptimizationDynamics.Meta.Provenance
 

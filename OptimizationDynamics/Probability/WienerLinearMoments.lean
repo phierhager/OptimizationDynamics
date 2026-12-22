@@ -8,7 +8,7 @@ module
 public import OptimizationDynamics.Probability.GlobalWienerSDE
 import OptimizationDynamics.Probability.WienerEulerConvergence
 import OptimizationDynamics.Probability.WienerEulerMoments
-import OptimizationDynamics.ForMathlib.MeasureTheory.Integral.MeanSquareLimits
+import OptimizationDynamics.Foundations.MeasureTheory.Integral.MeanSquareLimits
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Tactic.NormNum.RealSqrt
 

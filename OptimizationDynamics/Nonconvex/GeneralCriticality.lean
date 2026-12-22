@@ -5,12 +5,12 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.ForMathlib.Analysis.Calculus.LimitingSubdiff
-import OptimizationDynamics.ForMathlib.Analysis.Calculus.ClarkeGraph
+public import OptimizationDynamics.Foundations.Analysis.Calculus.LimitingSubdiff
+import OptimizationDynamics.Foundations.Analysis.Calculus.ClarkeGraph
 import OptimizationDynamics.Meta.Provenance
-public import OptimizationDynamics.ForMathlib.Analysis.Calculus.Clarke
-import OptimizationDynamics.ForMathlib.Analysis.Calculus.BorweinPreiss
-import OptimizationDynamics.ForMathlib.Analysis.Calculus.ClarkeCalculus
+public import OptimizationDynamics.Foundations.Analysis.Calculus.Clarke
+import OptimizationDynamics.Foundations.Analysis.Calculus.BorweinPreiss
+import OptimizationDynamics.Foundations.Analysis.Calculus.ClarkeCalculus
 
 /-!
 # General Criticality Notions: Hierarchy, Constrained Fermat Rules, and Variational Stationarity

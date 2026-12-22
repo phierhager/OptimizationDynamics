@@ -10,12 +10,12 @@ public import OptimizationDynamics.Nonconvex.DCAAndMajorization
 public import OptimizationDynamics.Prox.FenchelConjugate
 import OptimizationDynamics.Convergence.Descent.CompactKL
 import OptimizationDynamics.Convergence.Descent.KLRate
-import OptimizationDynamics.ForMathlib.Analysis.InnerProductSpace.WeakConvergence
-import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.EberleinConverse
+import OptimizationDynamics.Foundations.Analysis.InnerProductSpace.WeakConvergence
+import OptimizationDynamics.Foundations.Analysis.Normed.Module.EberleinConverse
 import OptimizationDynamics.Meta.Provenance
-public import OptimizationDynamics.ForMathlib.Analysis.Calculus.Clarke
-import OptimizationDynamics.ForMathlib.Analysis.Calculus.ClarkeGraph
-import OptimizationDynamics.ForMathlib.Analysis.Normed.Module.WeakSpace
+public import OptimizationDynamics.Foundations.Analysis.Calculus.Clarke
+import OptimizationDynamics.Foundations.Analysis.Calculus.ClarkeGraph
+import OptimizationDynamics.Foundations.Analysis.Normed.Module.WeakSpace
 
 /-!
 # General Difference-of-Convex Analysis: Toland–Singer Duality, Hilbert DCA, iDCA, and KL Rates

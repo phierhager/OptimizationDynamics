@@ -9,7 +9,7 @@ public import OptimizationDynamics.Game.Learning.FictitiousPlay
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Meta.Taxonomy
-import OptimizationDynamics.ForMathlib.Probability.Martingale.Convergence
+import OptimizationDynamics.Foundations.Probability.Martingale.Convergence
 
 /-!
 # Quantitative, stochastic, and smooth fictitious play (`11.02`–`11.04`)

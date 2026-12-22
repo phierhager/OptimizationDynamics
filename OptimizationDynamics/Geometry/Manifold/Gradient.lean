@@ -10,7 +10,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 public import Mathlib.Topology.VectorBundle.Riemannian
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import Mathlib.Analysis.Calculus.Deriv.Mul
-import OptimizationDynamics.ForMathlib.Analysis.Convex.FDeriv
+import OptimizationDynamics.Foundations.Analysis.Convex.FDeriv
 
 /-!
 # Riemannian gradients and retractions

@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Probability.Distributions.Gaussian.Real
 public import Mathlib.Analysis.Convex.Strong
-public import OptimizationDynamics.ForMathlib.Probability.Kernel.WeightedTV
+public import OptimizationDynamics.Foundations.Probability.Kernel.WeightedTV
 import Mathlib.Probability.Kernel.Composition.RadonNikodym
 import OptimizationDynamics.Meta.Provenance
 public import Mathlib.InformationTheory.KullbackLeibler.Basic

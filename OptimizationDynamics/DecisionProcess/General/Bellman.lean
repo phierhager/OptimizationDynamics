@@ -7,8 +7,8 @@ module
 
 public import OptimizationDynamics.DecisionProcess.General.Basic
 public import Mathlib.Topology.MetricSpace.Contracting
-public import OptimizationDynamics.ForMathlib.Topology.Order.Berge
-import OptimizationDynamics.ForMathlib.MeasureTheory.MeasurableSpace.MeasurableBerge
+public import OptimizationDynamics.Foundations.Topology.Order.Berge
+import OptimizationDynamics.Foundations.MeasureTheory.MeasurableSpace.MeasurableBerge
 import OptimizationDynamics.Meta.Provenance
 
 /-!

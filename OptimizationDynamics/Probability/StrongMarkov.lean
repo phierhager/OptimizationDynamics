@@ -6,10 +6,10 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Probability.ControlledProcess
-import OptimizationDynamics.ForMathlib.Probability.Process.StoppingCondexp
-import OptimizationDynamics.ForMathlib.Probability.Process.Filtration
+import OptimizationDynamics.Foundations.Probability.Process.StoppingCondexp
+import OptimizationDynamics.Foundations.Probability.Process.Filtration
 import OptimizationDynamics.Meta.Provenance
-import OptimizationDynamics.ForMathlib.Probability.Kernel.Trajectory
+import OptimizationDynamics.Foundations.Probability.Kernel.Trajectory
 
 /-! # Strong Markov identities for actual kernel trajectories
 

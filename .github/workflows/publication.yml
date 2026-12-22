@@ -98,7 +98,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.REGISTRY_AUTOMATION_TOKEN || github.token }}
         run: python scripts/sync_scholarly_ledgers.py
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: archival-planning-evidence
@@ -152,7 +152,7 @@ jobs:
           test -n "$ZENODO_PROFILE_LOGIN"
           test "$ZENODO_PROFILE_LOGIN" = "$ZENODO_PUBLISHER"
           python scripts/publication_pipeline.py --stage-directory "$RUNNER_TEMP/research-release" --output "$RUNNER_TEMP/publisher-catalogue"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: publication-status-${{ matrix.publisher }}

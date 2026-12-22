@@ -91,9 +91,11 @@ jobs:
               python scripts/layer_build.py pack "$layer" .lake/layer-cache
             fi
           done
-          # Fail fast if any layer archive is missing a Lake-tracked output (e.g. `.c`).
+          # Build external dependency not covered by mathlib's cache or layer tarballs,
+          # then fail fast if any layer archive is missing a Lake-tracked output (e.g. `.c`).
+          lake build FixedPointTheorems.kakutani
           lake build --no-build OptimizationDynamics OptimizationDynamics.All
-      - name: Check metadata, headers, imports, default import, examples, and tests
+      - name: Check metadata, headers, imports, default import, examples, tests, and linters
         run: |
           set -euo pipefail
           python scripts/project_metadata.py check
@@ -102,6 +104,7 @@ jobs:
           lake build --wfail
           lake env lean docs/GettingStarted.lean
           lake build --wfail +OptimizationDynamics.All OptimizationDynamicsExamples OptimizationDynamicsTest
+          lake lint -- OptimizationDynamics.All
       - name: Audit axioms, citations, pins, and result registry
         run: |
           set -euo pipefail
@@ -113,7 +116,7 @@ jobs:
           lake env lean scripts/RegistryScopeTest.lean
 
   lint-and-shake:
-    name: Lint & shake (${{ matrix.layer }})
+    name: Shake (${{ matrix.layer }})
     needs: [layer-keys, build-layers]
     runs-on: ubuntu-latest
     strategy:
@@ -157,14 +160,14 @@ jobs:
           path: .lake/layer-cache/L4-top.tar.gz
           key: ${{ runner.os }}-lake-L4-top-${{ needs.layer-keys.outputs.L4_top }}
           fail-on-cache-miss: true
-      - name: Unpack layers and run lake lint & lake shake for ${{ matrix.layer }}
+      - name: Unpack layers and run lake shake for ${{ matrix.layer }}
         run: |
           set -euo pipefail
           for layer in L0-foundations L1-core L2-mid L3-upper L4-top; do
             python scripts/layer_build.py unpack "$layer" .lake/layer-cache
           done
+          lake build FixedPointTheorems.kakutani
           mapfile -t mods < <(python scripts/layer_build.py modules "${{ matrix.layer }}")
-          lake lint -- "${mods[@]}"
           shake_mods=()
           for m in "${mods[@]}"; do
             if [[ "$m" != "OptimizationDynamics" && "$m" != "OptimizationDynamics.All" ]]; then

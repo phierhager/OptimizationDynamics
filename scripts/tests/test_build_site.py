@@ -11,6 +11,7 @@ from build_site import (
     related_papers,
     render_people,
     render_results,
+    roadmap_counts,
     verify_project_links,
     verify_search_index,
 )
@@ -91,44 +92,42 @@ def test_index_links_classification_to_the_verified_api_and_bibliography(tmp_pat
     assert f"../../../results.html#{DECL}" in linked.read_text()
 
 
-def test_people_distinguishes_maintenance_collaboration_and_credit() -> None:
+def test_people_has_maintainer_and_contributors_as_primary_sections() -> None:
     people = render_people(
         "About the project.",
         [
-            {
-                "name": "B. Collaborator",
-                "role": "research-collaborator",
-                "contribution": "Learning dynamics.",
-            },
             {
                 "name": "A. Maintainer",
                 "role": "maintainer",
                 "contribution": "Lean development.",
             },
-            {
-                "name": "C. Collaborator",
-                "role": "research-collaborator",
-                "contribution": "Games and markets.",
-            },
         ],
         "Optimization Dynamics welcomes contributions.",
         [],
+        "Example Library grew out of research with B. Collaborator and C. Collaborator.",
     )
-    maintainer = people.index('<h2 id="maintainer-heading">Project Maintainer</h2>')
+    maintainer = people.index('<h2 id="maintainer-heading">Maintainer</h2>')
     assert people.index("citations record authorship") < maintainer
-    assert maintainer < people.index('<h2 id="research-collaborators">Research collaborators</h2>')
+    assert maintainer < people.index('<h2 id="contribute">Contributors</h2>')
+    assert "research-collaborators" not in people
     assert '<div class="topic maintainer"><h3>A. Maintainer</h3>' in people
-    assert "<li><h3>B. Collaborator</h3>" in people
-    assert "<li><h3>C. Collaborator</h3>" in people
     contributors = people.split('<section aria-labelledby="contribute">', 1)[1].split(
         "</section>", 1
     )[0]
     assert '<h2 id="contribute">Contributors</h2>' in contributors
     assert "Optimization Dynamics welcomes contributions." in contributors
     assert "Software contributors are credited here" in contributors
-    assert "<ul" not in contributors
+    assert "grew out of research with B. Collaborator and C. Collaborator." in contributors
     assert '<a href="results.html">Formalized results</a>' in people
     assert '<a href="sources.html">Papers and sources</a>' in people
+
+
+def test_roadmap_counts_reads_research_program(tmp_path: Path) -> None:
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs/RESEARCH_PROGRAM.md").write_text(
+        "| 2.01 | Foo | `Checked` |\n| 2.02 | Bar | Partial |\n| 3.01 | Baz | `Unassessed` |\n"
+    )
+    assert roadmap_counts(tmp_path) == {"Checked": 1, "Partial": 1, "Open": 0, "Unassessed": 1}
 
 
 def test_people_renders_only_explicit_software_contributors() -> None:

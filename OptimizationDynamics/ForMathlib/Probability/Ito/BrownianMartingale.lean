@@ -34,7 +34,7 @@ import OptimizationDynamics.ForMathlib.Probability.Ito.Jumps.ExpMartingaleIndepI
 For a filtered pre-Brownian motion `X`, the following are martingales w.r.t. the filtration `𝓕`:
 
 * `X` itself (already provided as `IsPreBrownianReal.isMartingale` in
-  `Gaussian/BrownianMotion.lean`)
+  `OptimizationDynamics.ForMathlib.Probability.BrownianMotion.Gaussian.BrownianMotion`)
 * `t ↦ (X t)² − t`
 * `t ↦ exp(α X_t − α² t / 2)` (Wald exponential), for any `α : ℝ`: the exponential martingale of
   the process `αX`, whose increments are independent of the past with Gaussian exponential

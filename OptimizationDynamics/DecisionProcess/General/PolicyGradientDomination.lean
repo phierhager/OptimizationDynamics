@@ -15,7 +15,8 @@ import Mathlib.Tactic.Positivity.Finset
 
 This module establishes global policy-gradient domination (Łojasiewicz / distribution-mismatch)
 bounds for general measurable-state MDPs `GeneralMDP S A`, extending the finite tabular coverage
-results in `Finite/PolicyGradientDomination.lean` to arbitrary measurable state spaces, arbitrary
+results in `OptimizationDynamics.DecisionProcess.Finite.PolicyGradientDomination` to arbitrary
+measurable state spaces, arbitrary
 action spaces, and Hilbert-space compatible function approximation (`[agarwal2021]`):
 
 1. **Concentrability / distribution-mismatch domination:**

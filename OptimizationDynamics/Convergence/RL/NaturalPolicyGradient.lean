@@ -17,8 +17,9 @@ Formalizes natural policy gradient (NPG) steepest descent, its exact equivalence
 and replicator dynamics on the simplex, finite-time compatible-FA error bounds, and global
 linear convergence under entropy regularization — reusing `GeneralMDP`, `PosFinitePolicy`,
 `klDiv`, `mirrorStep`, `npg_mirror_descent_rate_inv_steps`, and `entropy_npg_linear_convergence`
-from `DecisionProcess/General/GlobalPolicyOptimization.lean`, and `simplexFisher`, `replicator`,
-and `eq_replicator_of_simplexFisher` from `Geometry/Simplex/Fisher.lean`.
+from `OptimizationDynamics.DecisionProcess.General.GlobalPolicyOptimization`, and `simplexFisher`,
+`replicator`, and `eq_replicator_of_simplexFisher` from
+`OptimizationDynamics.Geometry.Simplex.Fisher`.
 
 Main results:
 - `npg_fisher_steepest_descent`: Kakade's `[kakade2001]` steepest-descent theorem in arbitrary
@@ -129,7 +130,8 @@ On any finite nonempty action space `A` and positive simplex policy `p ∈ posit
    `t ↦ mirrorStep p f t a` at `t = 0` is `replicator p (-f) a`.
 
 This differs from `[kakade2001]` by bridging `simplexFisher`/`eq_replicator_of_simplexFisher`
-(`Geometry/Simplex/Fisher.lean`) directly to `mirrorStep` (`GlobalPolicyOptimization.lean`). -/
+(`OptimizationDynamics.Geometry.Simplex.Fisher`) directly to `mirrorStep`
+(`OptimizationDynamics.DecisionProcess.General.GlobalPolicyOptimization`). -/
 @[main_result,
   convergence (problem := discountedMDP) (algorithm := mirrorDescent) (mode := lastIterate),
   cite kakade2001 "Section 2 (Tabular softmax natural gradient)" (relation := adapted)]

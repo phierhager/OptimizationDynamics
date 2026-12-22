@@ -66,8 +66,7 @@ continuous limit, which is deferred).
 The "Itô correction" `(1/2) f''(X_k)·(ΔX_k)²` appears here as a purely
 algebraic structural fact — no probability assumed. The Itô correction
 becomes *probabilistically* meaningful only in the continuous limit, when
-`(ΔX_k)² ≈ ΔW_k² ≈ Δt_k` (the L¹ quadratic-variation identity proved in
-`Probability/Brownian/BrownianQuadraticVariation.lean`). Then the discrete formula
+`(ΔX_k)² ≈ ΔW_k² ≈ Δt_k` (the L¹ quadratic-variation identity). Then the discrete formula
 becomes Itô's lemma `df(X_t) = f'(X_t) dX_t + (1/2) f''(X_t) σ²(X_t) dt`.
 
 This file establishes the algebraic backbone; the QV identity (phase 32)

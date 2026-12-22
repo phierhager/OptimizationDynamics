@@ -46,8 +46,10 @@ p { max-width: 68ch; margin: .25rem 0 1rem; }
 .topic h2 { margin-top: .25rem; }
 .topic ul, .reference ul { overflow-wrap: anywhere; }
 .maintainer h3 { font-size: 1.35rem; }
-.collaborators { margin-block: .7rem 1rem; }
-.collaborators p:last-child { margin-bottom: 0; }
+.origin-note { margin-top: 1rem; font-size: .92rem; color: var(--muted); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .75rem 1.5rem; margin: 1.25rem 0; padding: .9rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.stats dt { font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.stats dd { margin: .15rem 0 0; font-size: .95rem; color: var(--ink); }
 .matrix { overflow: auto; margin: 1.7rem 0 2.3rem; }
 table { border-collapse: collapse; width: 100%; text-align: left; }
 caption { text-align: left; margin: 0 0 .5rem; font-weight: 650; }

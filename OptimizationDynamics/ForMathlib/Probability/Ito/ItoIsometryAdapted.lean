@@ -30,7 +30,7 @@ import OptimizationDynamics.ForMathlib.Probability.Ito.WienerIntegralL2
 /-!
 # The adapted Itô isometry (the increment-independence cornerstone)
 
-The Wiener integral (`Probability/Brownian/Wiener/WienerIntegralL2.lean`) handles
+The Wiener integral (`OptimizationDynamics.ForMathlib.Probability.Ito.WienerIntegralL2`) handles
 *deterministic* integrands: there the cross-terms vanish by the BM
 covariance `E[(B_t-B_s)(B_v-B_u)] = vol((s,t]∩(u,v])`. That is *not* the
 Itô integral. The Itô integral allows a **random, adapted** integrand
@@ -65,7 +65,7 @@ Degenne's `BrownianMotion/StochasticIntegral/` already abstracts the
 simple-predictable-integrand objects (`SimpleProcess`, `ElementaryPredictableSet`,
 `L2Predictable`) — but proves no *integrand-to-integral* isometry; that is the gap
 this file fills. (Since the 2026-07-27 pin bump upstream does prove an isometry,
-`SquareIntegrable.toL2Isom` in `StochasticIntegral/SquareIntegrable.lean` — but it
+`SquareIntegrable.toL2Isom` in the upstream `StochasticIntegral.SquareIntegrable` module — but it
 is the other one: the `LinearIsometryEquiv` sending a square-integrable martingale
 to its terminal value `X ∞` in `L²`, i.e. the Doob-space isomorphism, not
 `‖∫ φ dB‖₂² = ∫ 𝔼[φ²] dt`. The two compose rather than compete, and consuming

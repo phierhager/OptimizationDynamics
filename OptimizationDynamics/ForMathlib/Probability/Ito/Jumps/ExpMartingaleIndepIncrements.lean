@@ -40,8 +40,8 @@ the conditional expectation (`condExp_mul_of_stronglyMeasurable_left`).
 For a Lévy process started at `0`, `ψ(t) = t·log 𝔼[e^{X_1}]` is linear in `t`. The Wald
 martingale of Brownian motion is the case `αX`, `ψ(t) = α²t/2`, and is derived from this lemma
 (`IsFilteredPreBrownian.waldExponential_isMartingale`,
-`Probability/Brownian/BrownianMartingale.lean`);
-`Models/Jumps/JumpDiffusionProcess.lean` applies it to the log-price of a jump-diffusion.
+`OptimizationDynamics.ForMathlib.Probability.Ito.BrownianMartingale`), and applies naturally to
+the log-price of a jump-diffusion.
 
 ## Main results
 

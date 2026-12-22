@@ -31,7 +31,9 @@ public import OptimizationDynamics.ForMathlib.Probability.Ito.ItoIntegralProcess
 The first pathwise-regularity result for the **general** integrand: a continuous
 modification of the `L²`-valued process `t ↦ itoProcessCLM T t φ` on a finite
 horizon `[0,T]`. The pathwise limit `itoContinuousMod`, its continuity, and the maximal
-estimate behind them live in `Filtered/CommonContinuous.lean`, for an arbitrary filtration; this
+estimate behind them live in
+`OptimizationDynamics.ForMathlib.Probability.Ito.Filtered.CommonContinuous`,
+for an arbitrary filtration; this
 file identifies that limit with the natural-filtration Itô process `itoProcessCLM`, the CLM built
 through the unbounded-horizon route (`ItoIntegralProcessGeneral`), and bundles the two as the gate.
 

@@ -27,7 +27,8 @@ libraries without duplicating underlying models:
      entropic mirror flow `y' t i = -g (x t) i + ⟨x t, g (x t)⟩` and satisfying the exact KL
      Lyapunov derivative identity.
   3. `replicator_vs_fenchel_coupling_dissipation`: bridges `IsMirrorFlow.fenchelCoupling_
-     lyapunovIdentity` (`Dynamics/MirrorFlow/Basic.lean`) with Fisher variance dissipation
+     lyapunovIdentity` (`OptimizationDynamics.Dynamics.MirrorFlow.Basic`) with Fisher variance
+     dissipation
      `d/dt ⟨x t, g⟩ = -Var_{x t}(g)` (`sum_mul_replicator_eq_variance`).
 
 * **`26.16` — Stochastic approximation ↔ perturbed dynamical systems:**
@@ -48,7 +49,7 @@ libraries without duplicating underlying models:
      `Game.isApproxCoarseCorrelatedEquilibrium_empiricalDistribution_iff`).
   8. `no_swap_regret_iff_average_ce`: exact `iff` unifying mixed average-play and pure
      empirical-play `ε`-correlated equilibrium with bounded cumulative swap regret, bridged to
-     `internalRegret_eq_swapRegret` from `Game/Learning/RegretMatching.lean`.
+     `internalRegret_eq_swapRegret` from `OptimizationDynamics.Game.Learning.RegretMatching`.
   9. `no_regret_hierarchy_ce_cce_nash_bridge`: unifies the full equilibrium hierarchy on finite
      games: `CE ⇒ CCE`, product-distribution `CE ↔ CCE ↔ Nash`, and pairwise-internal-regret
      to swap-regret `|A i| * ε`-correlated equilibrium conversion.
@@ -159,7 +160,8 @@ theorem entropic_mirror_flow_log_score_bridge
   ring
 
 /-- **Mirror-flow Fenchel coupling dissipation bridges to Fisher variance dissipation (`26.15`).**
-Unifies `IsMirrorFlow.fenchelCoupling_lyapunovIdentity` (`Dynamics/MirrorFlow/Basic.lean`) on an
+Unifies `IsMirrorFlow.fenchelCoupling_lyapunovIdentity`
+(`OptimizationDynamics.Dynamics.MirrorFlow.Basic`) on an
 arbitrary real normed space `E` with the exact Fisher-metric payoff-variance dissipation identity
 `d/dt ⟨x t, g⟩ = -Var_{x t}(g)` along simplex replicator dynamics
 (`sum_mul_replicator_eq_variance`).
@@ -322,7 +324,7 @@ theorem no_external_regret_iff_average_cce [∀ i, DecidableEq (A i)]
 /-- **No swap regret iff average/empirical correlated equilibrium (`26.17`).**
 Unifies mixed average play (`averageDistribution μ T`), realized pure play
 (`empiricalDistribution a T`), and the internal-regret decomposition `internalRegret_eq_swapRegret`
-(`Game/Learning/RegretMatching.lean`), directly composing
+(`OptimizationDynamics.Game.Learning.RegretMatching`), directly composing
 `Game.isApproxCorrelatedEquilibrium_averageDistribution_iff` and
 `Game.isApproxCorrelatedEquilibrium_empiricalDistribution_iff`.
 

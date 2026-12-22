@@ -481,27 +481,40 @@ def render_sources(
     return "".join(articles)
 
 
+def roadmap_counts(root: Path) -> dict[str, int]:
+    """Count roadmap status entries in `docs/RESEARCH_PROGRAM.md`."""
+    counts = {"Checked": 0, "Partial": 0, "Open": 0, "Unassessed": 0}
+    path = root / "docs/RESEARCH_PROGRAM.md"
+    if not path.is_file():
+        return counts
+    pattern = re.compile(
+        r"^\|\s*`?\d+\.\d+`?\s*\|.*\|\s*`?(Checked|Partial|Open|Unassessed)`?\s*\|"
+    )
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if match := pattern.match(line):
+            counts[match[1]] += 1
+    return counts
+
+
 def render_people(
     introduction: str,
     people: list[dict[str, str]],
     contributors_intro: str,
     contributors: list[dict[str, str]],
+    origin: str = "",
 ) -> str:
-    """Render maintenance, research collaboration, and explicit software credits."""
-    cards_by_role: dict[str, list[str]] = {"maintainer": [], "research-collaborator": []}
+    """Render Maintainer and Contributors as the two primary credit sections."""
+    maintainer_cards = []
+    other_credits = []
     for person in people:
         role = person["role"]
-        if role not in cards_by_role:
+        card = f"<h3>{escape(person['name'])}</h3><p>{escape(person['contribution'])}</p>"
+        if role == "maintainer":
+            maintainer_cards.append(f'<div class="topic maintainer">{card}</div>')
+        elif role == "research-collaborator":
+            other_credits.append(f"<li>{card}</li>")
+        else:
             raise ValueError(f"Unknown People page role {role!r} for {person['name']}")
-        cards_by_role[role].append(
-            f"<h3>{escape(person['name'])}</h3><p>{escape(person['contribution'])}</p>"
-        )
-    maintainer_cards = "".join(
-        f'<div class="topic maintainer">{card}</div>' for card in cards_by_role["maintainer"]
-    )
-    collaborator_cards = "".join(
-        f"<li>{card}</li>" for card in cards_by_role["research-collaborator"]
-    )
     contributor_cards = []
     for person in contributors:
         name = escape(person["name"])
@@ -510,35 +523,32 @@ def render_people(
                 raise ValueError(f"Invalid GitHub handle for {person['name']}")
             name = href(f"https://github.com/{github}", person["name"])
         contributor_cards.append(f"<li><h3>{name}</h3><p>{escape(person['contribution'])}</p></li>")
+    contributor_items = contributor_cards + other_credits
     contributor_list = (
-        f'<ul class="areas">{"".join(contributor_cards)}</ul>' if contributor_cards else ""
+        f'<ul class="areas">{"".join(contributor_items)}</ul>' if contributor_items else ""
     )
-    role_sections = ""
-    if maintainer_cards:
-        role_sections += (
-            '<section aria-labelledby="maintainer-heading">'
-            '<h2 id="maintainer-heading">Project Maintainer</h2>'
-            f"{maintainer_cards}</section>"
-        )
-    if collaborator_cards:
-        role_sections += (
-            '<section aria-labelledby="research-collaborators">'
-            '<h2 id="research-collaborators">Research collaborators</h2>'
-            f'<ul class="areas collaborators">{collaborator_cards}</ul></section>'
-        )
+    maintainer_section = (
+        '<section aria-labelledby="maintainer-heading">'
+        '<h2 id="maintainer-heading">Maintainer</h2>'
+        f"{''.join(maintainer_cards)}</section>"
+        if maintainer_cards
+        else ""
+    )
+    origin_note = f'<p class="origin-note">{escape(origin.strip())}</p>' if origin.strip() else ""
     return f"""
         <h1>People</h1><p class="intro">{escape(" ".join(introduction.split()))}</p>
         <p>The corresponding papers, declarations, and citations record authorship of individual
         mathematical results.
         {href("results.html", "Formalized results")} ·
         {href("sources.html", "Papers and sources")}</p>
-        {role_sections}
+        {maintainer_section}
         <section aria-labelledby="contribute">
           <h2 id="contribute">Contributors</h2>
           <p>{escape(contributors_intro.strip())}</p>
           <p>Software contributors are credited here, in the public Git history,
           and in release notes.</p>
           {contributor_list}
+          {origin_note}
           <p>{href("contributing.html", "Contribution guide")}</p>
         </section>"""
 
@@ -627,6 +637,7 @@ def build(
         config["people"],
         config["people_page"]["contributors_intro"],
         config.get("contributors", []),
+        config["people_page"].get("origin", ""),
     )
     github = f"https://github.com/{repository}"
     source_revision = revision or ("main" if preview else f"v{version}")
@@ -705,9 +716,12 @@ def build(
             <h1>Documentation</h1>
             <p class="intro">Use the library with Lean {lean}.</p>
             <p class="toc">{href("api/index.html", "API reference")} ·
+            {href("guides.html", "Guide index")} ·
             {href("theory.html", "Theorem chains and coverage")} ·
             {href("literature.html", "Literature names")} ·
             {href("design.html", "Design")}</p>
+            <p class="annotation">Viewing {release}. Latest tagged release:
+            {href(f"{github}/releases/tag/v{version}", f"v{version}")}.</p>
             <h2>Install</h2>{installation}
             <h2>Try a proof</h2><pre><code>{sample}</code></pre>
             {MARKDOWN.render(config["site"]["usage"])}""",
@@ -717,7 +731,8 @@ def build(
             f"""
             <h1>Cite</h1><p class="intro">Cite the software by version or
             commit. For an individual theorem, also credit its mathematical source.</p>
-            <p>{escape(project["title"])}, {release}. Lean {lean}.
+            <p>{escape(project["title"])}, {release} (latest tagged release:
+            {href(f"{github}/releases/tag/v{version}", f"v{version}")}). Lean {lean}.
             {escape(project["license"])}.</p>
             {doi_html}
             <p class="toc">{href("CITATION.cff", "Software citation file")} ·
@@ -729,6 +744,7 @@ def build(
     guide_links = {
         "CONTRIBUTING.md": "contributing.html",
         "DESIGN.md": "design.html",
+        "docs/README.md": "guides.html",
         "docs/FORMALIZATION.md": "theory.html",
         "docs/LITERATURE_NAMES.md": "literature.html",
         "docs/RESULTS_MATRIX.md": "results.html",
@@ -759,6 +775,7 @@ def build(
     for source, title in (
         ("CONTRIBUTING.md", "Contributing"),
         ("DESIGN.md", "Design"),
+        ("docs/README.md", "Guide index"),
         ("docs/FORMALIZATION.md", "Theorem chains and coverage"),
         ("docs/LITERATURE_NAMES.md", "Literature names"),
     ):
@@ -782,6 +799,35 @@ def build(
             load_registry(root, name) for name in ("catalogue", "reviews", "policy", "publications")
         )
         validate_registry(root, catalogue, reviews, policy, publications)
+        rm = roadmap_counts(root)
+        rm_total = sum(rm.values())
+        cat_total = len(catalogue["results"])
+        snapshot_label = f"main snapshot ({(revision or '')[:7]})" if current else escape(status)
+        release_link = href(f"{github}/releases/tag/v{version}", f"v{version}")
+        stats_html = (
+            '<dl class="stats">'
+            f"<div><dt>Roadmap entries</dt><dd><strong>{rm['Checked']} / {rm_total}</strong>"
+            " Checked</dd></div>"
+            f"<div><dt>Result catalogue</dt><dd><strong>{cat_total:,}</strong>"
+            f" {href('registry/index.html', 'registered results')}</dd></div>"
+            f"<div><dt>Provenance</dt><dd><strong>{len(records):,}</strong>"
+            f" records · {len(modules):,} modules</dd></div>"
+            f"<div><dt>Release status</dt><dd><strong>{snapshot_label}</strong>"
+            f" · latest tag {release_link}</dd></div>"
+            "</dl>"
+        )
+        values["index.html"] = (
+            "Overview",
+            f"""
+            <section class="hero"><h1>{escape(project["title"])}</h1>
+            <p class="intro">{escape(project["description"])}</p>
+            <p>{escape(config["site"]["lead"])}</p>
+            <div class="actions">{"".join(actions)}</div>
+            {stats_html}{byline}</section>
+            <h2>{escape(groups[featured])}</h2><ul class="areas">{"".join(cards)}</ul>
+            <p>Further: {further_topics} · {href("guides.html", "Guide index")} ·
+            {href("registry/index.html", "Theorem registry")}</p>""",
+        )
         verification = (
             [] if preview else verify_remote_reviews(root, catalogue, reviews, publications)
         )

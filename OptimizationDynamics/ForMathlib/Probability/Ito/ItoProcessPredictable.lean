@@ -39,7 +39,7 @@ one genuinely new regularity fact the construction needs: everything before
 `ItoIntegralProcessGeneral` only ever needed the process to be adapted at each
 fixed time (into `Lp μ`), never jointly predictable in `(t, ω)`.
 
-Mathlib's `Probability/Process/Predictable.lean` supplies only the easy
+Mathlib's `Mathlib.Probability.Process.Predictable` supplies only the easy
 direction (predictable ⟹ adapted). The hard direction — a left-continuous
 adapted process is predictable — is **Degenne's**
 `StronglyAdapted.isStronglyPredictable_of_leftContinuous`, which needs left-continuity on

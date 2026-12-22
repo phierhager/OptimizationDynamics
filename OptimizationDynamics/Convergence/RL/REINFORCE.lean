@@ -16,7 +16,8 @@ import Mathlib.Tactic.Positivity.Finset
 Formalizes the REINFORCE (likelihood-ratio / score-function) Monte-Carlo policy-gradient
 algorithm on general measurable state/action spaces `(S, A)` and real Hilbert parameter spaces
 `Θ`, reusing `GeneralMDP`, `DiffPolicyDensity`, `policy_gradient_general_score`, and
-`policy_gradient_general_advantage_baseline` from `DecisionProcess/General/PolicyGradient.lean`.
+`policy_gradient_general_advantage_baseline` from
+`OptimizationDynamics.DecisionProcess.General.PolicyGradient`.
 
 Main results:
 - `reinforce_estimator_unbiased`: exact unbiasedness of the single-sample Monte-Carlo REINFORCE

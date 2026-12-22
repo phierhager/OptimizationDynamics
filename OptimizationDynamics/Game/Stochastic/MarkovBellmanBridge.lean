@@ -35,7 +35,8 @@ stochastic games (`GeneralMarkovGame`), while proving exact compatibility with t
   perfect equilibrium (`ε`-MPE) characterization via coupled Bellman optimality residuals across
   all players `i : ι` (recovering exact MPE at `ε = 0`).
 * **`finite_markov_game_to_general_compatibility`**: exact embedding `toGeneralMarkovGame`
-  bridging `FiniteMarkovGame` (`Game/Stochastic/Basic.lean`) into `GeneralMarkovGame` with
+  bridging `FiniteMarkovGame` (`OptimizationDynamics.Game.Stochastic.Basic`) into
+  `GeneralMarkovGame` with
   pointwise value equality and exact MPE / `ε`-MPE compatibility.
 -/
 
@@ -641,8 +642,8 @@ omit [Nonempty S] in
    probability measure `μ₀` in `G.toGeneralMarkovGame`.
 
 This formalization differs from `[shapley1953]` by proving exact functorial agreement between
-`FiniteMarkovGame` (`Game/Stochastic/Basic.lean`) and `GeneralMarkovGame`
-(`Game/Stochastic/GeneralMarkovGame.lean`). -/
+`FiniteMarkovGame` (`OptimizationDynamics.Game.Stochastic.Basic`) and `GeneralMarkovGame`
+(`OptimizationDynamics.Game.Stochastic.GeneralMarkovGame`). -/
 @[main_result, cite shapley1953 "Stochastic games, finite-to-general compatibility"
   (relation := adapted)]
 theorem finite_markov_game_to_general_compatibility (G : FiniteMarkovGame I S A)

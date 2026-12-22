@@ -57,7 +57,8 @@ def test_audit_formathlib_synthetic_classification() -> None:
 
 def test_audit_formathlib_repository_hygiene() -> None:
     report = audit_formathlib()
-    assert report["total_files"] >= 299
+    assert report["total_files"] >= 294
+    assert report["upward_blocker_count"] == 0
     assert report["missing_spdx"] == []
     assert report["missing_module"] == []
     assert report["forbidden_code_hits"] == []

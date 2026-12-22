@@ -61,13 +61,24 @@ def test_pack_and_unpack_roundtrip_preserves_contents(tmp_path: Path) -> None:
     olean = tmp_path / ".lake/build/lib/lean/OptimizationDynamics/Foundations/Base.olean"
     olean.parent.mkdir(parents=True, exist_ok=True)
     olean.write_bytes(b"fake-olean-bytes")
+    c_file = tmp_path / ".lake/build/ir/OptimizationDynamics/Foundations/Base.c"
+    c_file.parent.mkdir(parents=True, exist_ok=True)
+    c_file.write_bytes(b"fake-c-bytes")
+    c_hash = tmp_path / ".lake/build/ir/OptimizationDynamics/Foundations/Base.c.hash"
+    c_hash.write_bytes(b"0123456789abcdef")
+    setup_json = tmp_path / ".lake/build/ir/OptimizationDynamics/Foundations/Base.setup.json"
+    setup_json.write_bytes(b"{}")
     plan = lb.compute_layers(tmp_path)
     archive_dir = tmp_path / "cache"
     lb.pack_layer(tmp_path, plan, "L0-foundations", archive_dir)
     olean.unlink()
+    c_file.unlink()
+    c_hash.unlink()
     restored = lb.unpack_layer(tmp_path, "L0-foundations", archive_dir)
-    assert restored == 1
+    assert restored == 3
     assert olean.read_bytes() == b"fake-olean-bytes"
+    assert c_file.read_bytes() == b"fake-c-bytes"
+    assert c_hash.read_bytes() == b"0123456789abcdef"
 
 
 def test_compute_layers_rejects_cycles(tmp_path: Path) -> None:

@@ -17,6 +17,8 @@ CORE_DIR = "OptimizationDynamics"
 IMPORT_RE = re.compile(r"^(?:public\s+)?import\s+(OptimizationDynamics(?:\.[A-Za-z0-9_]+)*)", re.M)
 LAYER_NAMES = ("L0-foundations", "L1-core", "L2-mid", "L3-upper", "L4-top")
 LIB_ROOT = Path(".lake/build/lib/lean")
+IR_ROOT = Path(".lake/build/ir")
+CACHE_SCHEMA_VERSION = "layer-cache-v2"
 ARTIFACT_SUFFIXES = (
     ".olean",
     ".olean.hash",
@@ -31,6 +33,10 @@ ARTIFACT_SUFFIXES = (
     ".ir.sig",
     ".ir.sig.hash",
     ".trace",
+)
+IR_ARTIFACT_SUFFIXES = (
+    ".c",
+    ".c.hash",
 )
 
 
@@ -131,6 +137,7 @@ def _file_sha256(path: Path) -> str:
 def layer_keys(root: Path, plan: LayerPlan) -> dict[str, str]:
     """Compute cumulative deterministic cache keys per layer (invalidated by upstream layers)."""
     base = hashlib.sha256()
+    base.update(f"schema:{CACHE_SCHEMA_VERSION}\n".encode("ascii"))
     for config in ("lean-toolchain", "lake-manifest.json", "lakefile.lean"):
         p = root / config
         if p.is_file():
@@ -153,13 +160,20 @@ def layer_keys(root: Path, plan: LayerPlan) -> dict[str, str]:
 
 
 def artifact_files(root: Path, plan: LayerPlan, layer: str) -> list[Path]:
-    """List compiled `.olean`/`.ilean`/`.ir`/`.hash`/`.trace` files belonging to `layer`."""
+    """List compiled library and C-IR artifacts (excluding transient `.setup.json`) for `layer`."""
     files: list[Path] = []
     lib_dir = root / LIB_ROOT
+    ir_dir = root / IR_ROOT
     for mod in plan.modules_by_layer[layer]:
-        stem = lib_dir / _module_rel_path(mod)
+        rel = _module_rel_path(mod)
+        lib_stem = lib_dir / rel
         for suffix in ARTIFACT_SUFFIXES:
-            candidate = Path(f"{stem}{suffix}")
+            candidate = Path(f"{lib_stem}{suffix}")
+            if candidate.is_file():
+                files.append(candidate)
+        ir_stem = ir_dir / rel
+        for suffix in IR_ARTIFACT_SUFFIXES:
+            candidate = Path(f"{ir_stem}{suffix}")
             if candidate.is_file():
                 files.append(candidate)
     return files
@@ -189,13 +203,16 @@ def unpack_layer(root: Path, layer: str, archive_dir: Path) -> int:
         print(f"No archive for {layer} at {archive}; skipping unpack.")
         return 0
     count = 0
+    allowed_prefixes = (LIB_ROOT.as_posix() + "/", IR_ROOT.as_posix() + "/")
     with tarfile.open(archive, mode="r:gz") as tar:
         for member in tar.getmembers():
             rel = Path(member.name)
             if rel.is_absolute() or ".." in rel.parts or not member.isfile():
                 raise ValueError(f"Unsafe tar member in {archive}: {member.name}")
-            if not member.name.startswith(LIB_ROOT.as_posix() + "/"):
-                raise ValueError(f"Unexpected tar member outside {LIB_ROOT}: {member.name}")
+            if not member.name.startswith(allowed_prefixes):
+                raise ValueError(
+                    f"Unexpected tar member outside {LIB_ROOT} or {IR_ROOT}: {member.name}"
+                )
             dest = root / rel
             dest.parent.mkdir(parents=True, exist_ok=True)
             extracted = tar.extractfile(member)

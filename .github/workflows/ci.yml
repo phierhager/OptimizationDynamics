@@ -91,6 +91,8 @@ jobs:
               python scripts/layer_build.py pack "$layer" .lake/layer-cache
             fi
           done
+          # Fail fast if any layer archive is missing a Lake-tracked output (e.g. `.c`).
+          lake build --no-build OptimizationDynamics OptimizationDynamics.All
       - name: Check metadata, headers, imports, default import, examples, and tests
         run: |
           set -euo pipefail

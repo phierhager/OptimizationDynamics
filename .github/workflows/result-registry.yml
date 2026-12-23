@@ -1,11 +1,8 @@
 name: Citable result registry
 
 on:
-  workflow_run:
-    workflows: [CI]
-    types: [completed]
-    branches: [main]
-  pull_request:
+  push:
+    branches: [automation/registry-ledgers]
   workflow_dispatch:
 
 permissions:
@@ -13,16 +10,11 @@ permissions:
   pull-requests: read
 
 concurrency:
-  group: result-registry-${{ github.event.workflow_run.head_branch || github.ref }}
+  group: result-registry-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   registry:
-    if: >-
-      github.event_name != 'workflow_run' ||
-      (github.event.workflow_run.head_branch == 'main' &&
-       github.event.workflow_run.head_repository.full_name == github.repository &&
-       github.event.workflow_run.conclusion == 'success')
     env:
       RESULT_REGISTRY_DOI_RESOLVER: global
     runs-on: ubuntu-latest
@@ -31,7 +23,7 @@ jobs:
         with:
           fetch-depth: 0
           # A generated patch must reference a permanent source commit, not a synthetic merge.
-          ref: ${{ github.event.pull_request.head.sha || github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ github.sha }}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"

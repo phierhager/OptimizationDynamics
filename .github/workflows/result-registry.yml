@@ -32,6 +32,7 @@ jobs:
         with:
           auto-config: false
           use-mathlib-cache: true
+          use-github-cache: false
           build: false
           test: false
           lint: false

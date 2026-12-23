@@ -16,8 +16,6 @@ permissions:
 jobs:
   kernel:
     runs-on: ubuntu-latest
-    env:
-      LEAN_NUM_THREADS: "1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -27,6 +25,7 @@ jobs:
         with:
           auto-config: false
           use-mathlib-cache: true
+          use-github-cache: false
           build: false
           test: false
           lint: false
@@ -58,5 +57,8 @@ jobs:
           for layer in L0-foundations L1-core L2-mid L3-upper L4-top; do
             python scripts/layer_build.py unpack "$layer" .lake/layer-cache
           done
+          lake build FixedPointTheorems.kakutani
       - run: lake build --wfail +OptimizationDynamics.All
-      - run: bash scripts/check_kernel.sh
+      - env:
+          LEAN_NUM_THREADS: "1"
+        run: bash scripts/check_kernel.sh

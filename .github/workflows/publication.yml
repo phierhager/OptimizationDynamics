@@ -68,9 +68,38 @@ jobs:
         with:
           auto-config: false
           use-mathlib-cache: true
+          use-github-cache: false
           build: false
           test: false
           lint: false
+      - name: Compute layer cache keys
+        id: layer-keys
+        run: python scripts/layer_build.py keys --github-output >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L0-foundations.tar.gz
+          key: ${{ runner.os }}-lake-L0-foundations-${{ steps.layer-keys.outputs.L0_foundations }}
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L1-core.tar.gz
+          key: ${{ runner.os }}-lake-L1-core-${{ steps.layer-keys.outputs.L1_core }}
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L2-mid.tar.gz
+          key: ${{ runner.os }}-lake-L2-mid-${{ steps.layer-keys.outputs.L2_mid }}
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L3-upper.tar.gz
+          key: ${{ runner.os }}-lake-L3-upper-${{ steps.layer-keys.outputs.L3_upper }}
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L4-top.tar.gz
+          key: ${{ runner.os }}-lake-L4-top-${{ steps.layer-keys.outputs.L4_top }}
+      - name: Unpack any cached Lean layers
+        run: |
+          for layer in L0-foundations L1-core L2-mid L3-upper L4-top; do
+            python scripts/layer_build.py unpack "$layer" .lake/layer-cache
+          done
       - name: Verify the mathematical corpus and public content
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -134,9 +163,38 @@ jobs:
         with:
           auto-config: false
           use-mathlib-cache: true
+          use-github-cache: false
           build: false
           test: false
           lint: false
+      - name: Compute layer cache keys
+        id: layer-keys
+        run: python scripts/layer_build.py keys --github-output >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L0-foundations.tar.gz
+          key: ${{ runner.os }}-lake-L0-foundations-${{ steps.layer-keys.outputs.L0_foundations }}
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L1-core.tar.gz
+          key: ${{ runner.os }}-lake-L1-core-${{ steps.layer-keys.outputs.L1_core }}
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L2-mid.tar.gz
+          key: ${{ runner.os }}-lake-L2-mid-${{ steps.layer-keys.outputs.L2_mid }}
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L3-upper.tar.gz
+          key: ${{ runner.os }}-lake-L3-upper-${{ steps.layer-keys.outputs.L3_upper }}
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L4-top.tar.gz
+          key: ${{ runner.os }}-lake-L4-top-${{ steps.layer-keys.outputs.L4_top }}
+      - name: Unpack any cached Lean layers
+        run: |
+          for layer in L0-foundations L1-core L2-mid L3-upper L4-top; do
+            python scripts/layer_build.py unpack "$layer" .lake/layer-cache
+          done
       - name: Verify current statement and attribution inputs
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -198,9 +256,38 @@ jobs:
         with:
           auto-config: false
           use-mathlib-cache: true
+          use-github-cache: false
           build: false
           test: false
           lint: false
+      - name: Compute layer cache keys
+        id: layer-keys
+        run: python scripts/layer_build.py keys --github-output >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L0-foundations.tar.gz
+          key: ${{ runner.os }}-lake-L0-foundations-${{ steps.layer-keys.outputs.L0_foundations }}
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L1-core.tar.gz
+          key: ${{ runner.os }}-lake-L1-core-${{ steps.layer-keys.outputs.L1_core }}
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L2-mid.tar.gz
+          key: ${{ runner.os }}-lake-L2-mid-${{ steps.layer-keys.outputs.L2_mid }}
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L3-upper.tar.gz
+          key: ${{ runner.os }}-lake-L3-upper-${{ steps.layer-keys.outputs.L3_upper }}
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L4-top.tar.gz
+          key: ${{ runner.os }}-lake-L4-top-${{ steps.layer-keys.outputs.L4_top }}
+      - name: Unpack any cached Lean layers
+        run: |
+          for layer in L0-foundations L1-core L2-mid L3-upper L4-top; do
+            python scripts/layer_build.py unpack "$layer" .lake/layer-cache
+          done
       - name: Verify the current mathematical snapshot and reconcile public archival evidence
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -210,7 +297,8 @@ jobs:
       - name: Fingerprint the API documentation inputs
         id: api-key
         run: echo "key=$(python scripts/build_api.py --cache-key)" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        id: api-cache
         with:
           path: docbuild/.lake/release-api
           key: ${{ runner.os }}-academic-api-${{ steps.api-key.outputs.key }}
@@ -227,6 +315,14 @@ jobs:
         id: graph
         continue-on-error: true
         run: python scripts/knowledge_graph.py extract --reuse
+      - name: Generate API documentation
+        id: build-api
+        run: python scripts/build_api.py --verified-current
+      - uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        if: steps.build-api.outcome == 'success' && steps.api-cache.outputs.cache-hit != 'true'
+        with:
+          path: docbuild/.lake/release-api
+          key: ${{ runner.os }}-academic-api-${{ steps.api-key.outputs.key }}
       - name: Build the complete academic website with its permanent theorem registry
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -236,7 +332,6 @@ jobs:
           if [[ "$GRAPH_OUTCOME" == success ]]; then
             graph=(--knowledge-graph .lake/knowledge-graph/declarations.jsonl)
           fi
-          python scripts/build_api.py --verified-current
           if ! python scripts/build_site.py --verified-current "${graph[@]}" "$RUNNER_TEMP/site"; then
             [[ ${#graph[@]} -gt 0 ]] || exit 1
             echo "::warning::Knowledge graph page failed; publishing the site without it."

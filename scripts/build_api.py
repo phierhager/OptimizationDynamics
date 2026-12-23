@@ -4,10 +4,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import shutil
+import sqlite3
 import subprocess
 import sys
 import tempfile
 import tomllib
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from check_imports import CORE, scan_imports
@@ -52,8 +56,125 @@ def inputs_fingerprint(root: Path) -> str:
     return digest(json.dumps(inputs, sort_keys=True).encode())
 
 
-def build_api(root: Path, *, preview: bool, current: bool = False) -> None:
-    """Run the pinned generator on the project corpus, using a fresh index database."""
+def default_jobs() -> int:
+    """Choose a bounded default worker count safe for both CI runners and laptops."""
+    raw = os.environ.get("DOCGEN_JOBS")
+    if raw:
+        value = int(raw)
+        if value < 1:
+            raise ValueError(f"DOCGEN_JOBS must be >= 1, got {raw!r}")
+        return value
+    return max(1, min(os.cpu_count() or 1, 8))
+
+
+def parse_null_env(raw: bytes) -> dict[str, str]:
+    """Parse NUL-delimited `KEY=VALUE` output from `lake env printenv -0`."""
+    env: dict[str, str] = {}
+    for entry in raw.split(b"\0"):
+        if not entry:
+            continue
+        key, sep, value = entry.partition(b"=")
+        if not sep:
+            continue
+        env[os.fsdecode(key)] = os.fsdecode(value)
+    return env
+
+
+def capture_lake_env(docbuild: Path) -> dict[str, str]:
+    """Resolve `lake env` once instead of invoking Lake separately for every module."""
+    raw = subprocess.check_output(["lake", "env", "printenv", "-0"], cwd=docbuild)
+    return parse_null_env(raw)
+
+
+def partition_modules(modules: list[str], jobs: int) -> list[list[str]]:
+    """Split sorted module names into up to `jobs` non-empty contiguous shards."""
+    if not modules:
+        return []
+    count = max(1, min(jobs, len(modules)))
+    base, rem = divmod(len(modules), count)
+    shards: list[list[str]] = []
+    start = 0
+    for index in range(count):
+        size = base + (1 if index < rem else 0)
+        shards.append(modules[start : start + size])
+        start += size
+    return shards
+
+
+def merge_sqlite_shards(shards: list[Path], target: Path) -> None:
+    """Merge independent `doc-gen4 single` SQLite shards into `target`."""
+    if not shards:
+        raise ValueError("No SQLite shards were produced")
+    shutil.copyfile(shards[0], target)
+    if len(shards) == 1:
+        return
+    conn = sqlite3.connect(str(target))
+    try:
+        for shard in shards[1:]:
+            conn.execute("ATTACH DATABASE ? AS shard", (str(shard),))
+            try:
+                tables = [
+                    row[0]
+                    for row in conn.execute(
+                        "SELECT name FROM shard.sqlite_master "
+                        "WHERE type = 'table' AND name NOT LIKE 'sqlite_%' "
+                        "ORDER BY name"
+                    )
+                ]
+                with conn:
+                    for table in tables:
+                        quoted = table.replace('"', '""')
+                        conn.execute(
+                            f'INSERT OR REPLACE INTO main."{quoted}" SELECT * FROM shard."{quoted}"'
+                        )
+            finally:
+                conn.execute("DETACH DATABASE shard")
+    finally:
+        conn.close()
+
+
+def _build_shard(
+    *,
+    tool: str,
+    docbuild: Path,
+    build_dir: Path,
+    shard_name: str,
+    modules: list[str],
+    root: Path,
+    repository: str,
+    revision: str | None,
+    preview: bool,
+    env: dict[str, str],
+) -> Path:
+    """Populate one worker-local SQLite shard for its assigned module slice."""
+    for module in modules:
+        path = module.replace(".", "/") + ".lean"
+        source = (
+            (root / path).as_uri()
+            if preview
+            else f"https://github.com/{repository}/blob/{revision}/{path}"
+        )
+        subprocess.run(
+            [tool, "single", "--build", str(build_dir), module, shard_name, source],
+            cwd=docbuild,
+            env=env,
+            check=True,
+        )
+    return build_dir / shard_name
+
+
+def build_api(
+    root: Path,
+    *,
+    preview: bool,
+    current: bool = False,
+    jobs: int | None = None,
+) -> None:
+    """Run the pinned generator on the project corpus in parallel SQLite shards."""
+    worker_count = default_jobs() if jobs is None else jobs
+    if worker_count < 1:
+        raise ValueError(f"--jobs must be >= 1, got {worker_count}")
+
     project = tomllib.loads((root / "docs/project.toml").read_text(encoding="utf-8"))["project"]
     repository, version = project["repository"], project["version"]
     receipt_hash = None
@@ -88,32 +209,63 @@ def build_api(root: Path, *, preview: bool, current: bool = False) -> None:
     tool = json.loads(
         subprocess.check_output(["lake", "query", "--json", "doc-gen4:exe"], cwd=docbuild)
     )
+    lean_env = capture_lake_env(docbuild)
     output.parent.mkdir(exist_ok=True)
 
+    sorted_modules = sorted(graph)
+    shards = partition_modules(sorted_modules, worker_count)
     with tempfile.TemporaryDirectory(prefix="lig-api-", dir=output.parent) as temp:
         build_dir = Path(temp) / "build"
         build_dir.mkdir()
-        command = ["lake", "env", tool]
         subprocess.run(
-            [*command, "bibPrepass", "--build", str(build_dir), str(root / "docs/references.bib")],
+            [tool, "bibPrepass", "--build", str(build_dir), str(root / "docs/references.bib")],
             cwd=docbuild,
+            env=lean_env,
             check=True,
         )
-        for module in sorted(graph):
-            path = module.replace(".", "/") + ".lean"
-            source = (
-                (root / path).as_uri()
-                if preview
-                else f"https://github.com/{repository}/blob/{revision}/{path}"
-            )
-            subprocess.run(
-                [*command, "single", "--build", str(build_dir), module, "api-docs.db", source],
-                cwd=docbuild,
-                check=True,
-            )
+        shard_names = [f"api-docs-{index}.db" for index in range(len(shards))]
+        if len(shards) == 1:
+            shard_paths = [
+                _build_shard(
+                    tool=tool,
+                    docbuild=docbuild,
+                    build_dir=build_dir,
+                    shard_name=shard_names[0],
+                    modules=shards[0],
+                    root=root,
+                    repository=repository,
+                    revision=revision,
+                    preview=preview,
+                    env=lean_env,
+                )
+            ]
+        else:
+            with ThreadPoolExecutor(max_workers=len(shards)) as pool:
+                futures = [
+                    pool.submit(
+                        _build_shard,
+                        tool=tool,
+                        docbuild=docbuild,
+                        build_dir=build_dir,
+                        shard_name=shard_name,
+                        modules=shard_modules,
+                        root=root,
+                        repository=repository,
+                        revision=revision,
+                        preview=preview,
+                        env=lean_env,
+                    )
+                    for shard_name, shard_modules in zip(shard_names, shards, strict=True)
+                ]
+                shard_paths = [future.result() for future in futures]
+        db_path = build_dir / "api-docs.db"
+        merge_sqlite_shards(shard_paths, db_path)
+        for shard_path in shard_paths:
+            shard_path.unlink()
         subprocess.run(
-            [*command, "fromDb", "--build", str(build_dir), str(build_dir / "api-docs.db")],
+            [tool, "fromDb", "--build", str(build_dir), str(db_path)],
             cwd=docbuild,
+            env=lean_env,
             check=True,
         )
         (build_dir / "release-build.json").write_text(
@@ -127,9 +279,9 @@ def build_api(root: Path, *, preview: bool, current: bool = False) -> None:
             ),
             encoding="utf-8",
         )
-        (build_dir / "api-docs.db").unlink()
+        db_path.unlink()
         build_dir.rename(output)
-    print(f"Generated API pages for {len(graph)} project modules.")
+    print(f"Generated API pages for {len(graph)} project modules ({len(shards)} shards).")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -138,6 +290,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--private-preview", action="store_true")
     parser.add_argument("--verified-current", action="store_true")
     parser.add_argument("--cache-key", action="store_true")
+    parser.add_argument("--jobs", type=int, default=None)
     args = parser.parse_args(argv)
     try:
         if args.cache_key:
@@ -145,8 +298,13 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.private_preview and args.verified_current:
             raise ValueError("Choose private preview or verified current mode")
-        build_api(ROOT, preview=args.private_preview, current=args.verified_current)
-    except (OSError, KeyError, ValueError, subprocess.CalledProcessError) as error:
+        build_api(
+            ROOT,
+            preview=args.private_preview,
+            current=args.verified_current,
+            jobs=args.jobs,
+        )
+    except (OSError, KeyError, ValueError, sqlite3.Error, subprocess.CalledProcessError) as error:
         print(f"API documentation: {error}", file=sys.stderr)
         return 1
     return 0

@@ -275,11 +275,13 @@ def test_page_shell_resolves_nested_paths_and_marks_the_section() -> None:
     assert len(NAV) <= 5
 
 
-def test_verify_project_links_ignores_docgen_internal_anchors_only(tmp_path: Path) -> None:
+def test_verify_project_links_ignores_docgen_internal_links_only(tmp_path: Path) -> None:
     (tmp_path / "api/M").mkdir(parents=True)
     (tmp_path / "results.html").write_text('<h2 id="ok">OK</h2>', encoding="utf-8")
     (tmp_path / "api/M/A.html").write_text(
-        '<a href="A.html#missing-field">f</a><a href="../../results.html#ok">r</a>',
+        '<a href="A.html#missing-field">f</a>'
+        '<a href="Filtered/Common*.html">g</a>'
+        '<a href="../../results.html#ok">r</a>',
         encoding="utf-8",
     )
     verify_project_links(tmp_path, {"results.html", "api/M/A.html"})
@@ -290,6 +292,6 @@ def test_verify_project_links_ignores_docgen_internal_anchors_only(tmp_path: Pat
     with pytest.raises(ValueError, match="missing anchor"):
         verify_project_links(tmp_path, {"results.html", "api/M/A.html"})
 
-    (tmp_path / "api/M/A.html").write_text('<a href="Missing.html">m</a>', encoding="utf-8")
+    (tmp_path / "api/M/A.html").write_text('<a href="../../missing.html">m</a>', encoding="utf-8")
     with pytest.raises(ValueError, match="missing page or file"):
         verify_project_links(tmp_path, {"results.html", "api/M/A.html"})

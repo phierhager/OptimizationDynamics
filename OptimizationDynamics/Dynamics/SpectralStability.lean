@@ -17,7 +17,7 @@ import Mathlib.Analysis.InnerProductSpace.Adjoint
 
 /-! # Real complexification, spectral mapping, and continuous-time spectral stability
 
-This module extends [LinearStability](LinearStability.lean) in three directions:
+This module extends `OptimizationDynamics.Dynamics.LinearStability` in three directions:
 
 1. **Real Banach space complexification** (`Complexification E`) equipped with the exact
    Taylor norm `‖(x, y)‖_ℂ = sup_{θ ∈ ℝ} ‖cos θ • x - sin θ • y‖`, giving an isometric

@@ -2,8 +2,7 @@ name: Citable result registry
 
 on:
   push:
-    branches: [main]
-  pull_request:
+    branches: [automation/registry-ledgers]
   workflow_dispatch:
 
 permissions:
@@ -24,7 +23,7 @@ jobs:
         with:
           fetch-depth: 0
           # A generated patch must reference a permanent source commit, not a synthetic merge.
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.sha }}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"

@@ -1,6 +1,7 @@
 # Quality gates for every push and pull request. See CONTRIBUTING.md for local checks.
 # Builds are stratified into 5 DAG layers with per-layer `.olean` caching so unchanged
-# lower layers are restored from cache and lint/shake run in parallel across layers.
+# lower layers are restored from cache. `build-layers` builds and saves missing layers once,
+# then `audit-and-test`, `registry`, `knowledge-graph`, and `Shake (L0–L4)` fan out in parallel.
 name: CI
 
 on:
@@ -43,8 +44,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
@@ -56,27 +55,27 @@ jobs:
           build: false
           test: false
           lint: false
-      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         id: cache-l0
         with:
           path: .lake/layer-cache/L0-foundations.tar.gz
           key: ${{ runner.os }}-lake-L0-foundations-${{ needs.layer-keys.outputs.L0_foundations }}
-      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         id: cache-l1
         with:
           path: .lake/layer-cache/L1-core.tar.gz
           key: ${{ runner.os }}-lake-L1-core-${{ needs.layer-keys.outputs.L1_core }}
-      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         id: cache-l2
         with:
           path: .lake/layer-cache/L2-mid.tar.gz
           key: ${{ runner.os }}-lake-L2-mid-${{ needs.layer-keys.outputs.L2_mid }}
-      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         id: cache-l3
         with:
           path: .lake/layer-cache/L3-upper.tar.gz
           key: ${{ runner.os }}-lake-L3-upper-${{ needs.layer-keys.outputs.L3_upper }}
-      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         id: cache-l4
         with:
           path: .lake/layer-cache/L4-top.tar.gz
@@ -96,9 +95,85 @@ jobs:
           # then fail fast if any layer archive is missing a Lake-tracked output (e.g. `.c`).
           lake build FixedPointTheorems.kakutani
           lake build --no-build OptimizationDynamics OptimizationDynamics.All
-      - name: Check metadata, headers, imports, default import, examples, tests, and linters
+      # Save newly built layers immediately so downstream parallel jobs always hit warm cache
+      # and a later lint/audit failure never wastes a compiled layer.
+      - uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        if: steps.cache-l0.outputs.cache-hit != 'true'
+        with:
+          path: .lake/layer-cache/L0-foundations.tar.gz
+          key: ${{ runner.os }}-lake-L0-foundations-${{ needs.layer-keys.outputs.L0_foundations }}
+      - uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        if: steps.cache-l1.outputs.cache-hit != 'true'
+        with:
+          path: .lake/layer-cache/L1-core.tar.gz
+          key: ${{ runner.os }}-lake-L1-core-${{ needs.layer-keys.outputs.L1_core }}
+      - uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        if: steps.cache-l2.outputs.cache-hit != 'true'
+        with:
+          path: .lake/layer-cache/L2-mid.tar.gz
+          key: ${{ runner.os }}-lake-L2-mid-${{ needs.layer-keys.outputs.L2_mid }}
+      - uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        if: steps.cache-l3.outputs.cache-hit != 'true'
+        with:
+          path: .lake/layer-cache/L3-upper.tar.gz
+          key: ${{ runner.os }}-lake-L3-upper-${{ needs.layer-keys.outputs.L3_upper }}
+      - uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        if: steps.cache-l4.outputs.cache-hit != 'true'
+        with:
+          path: .lake/layer-cache/L4-top.tar.gz
+          key: ${{ runner.os }}-lake-L4-top-${{ needs.layer-keys.outputs.L4_top }}
+
+  audit-and-test:
+    name: Lint, examples, tests, axioms, citations, and pins
+    needs: [layer-keys, build-layers]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L0-foundations.tar.gz
+          key: ${{ runner.os }}-lake-L0-foundations-${{ needs.layer-keys.outputs.L0_foundations }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L1-core.tar.gz
+          key: ${{ runner.os }}-lake-L1-core-${{ needs.layer-keys.outputs.L1_core }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L2-mid.tar.gz
+          key: ${{ runner.os }}-lake-L2-mid-${{ needs.layer-keys.outputs.L2_mid }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L3-upper.tar.gz
+          key: ${{ runner.os }}-lake-L3-upper-${{ needs.layer-keys.outputs.L3_upper }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L4-top.tar.gz
+          key: ${{ runner.os }}-lake-L4-top-${{ needs.layer-keys.outputs.L4_top }}
+          fail-on-cache-miss: true
+      - name: Unpack layers and run metadata, headers, imports, examples, tests, and linters
         run: |
           set -euo pipefail
+          for layer in L0-foundations L1-core L2-mid L3-upper L4-top; do
+            python scripts/layer_build.py unpack "$layer" .lake/layer-cache
+          done
+          lake build FixedPointTheorems.kakutani
           python scripts/project_metadata.py check
           python scripts/lean_headers.py
           python scripts/check_imports.py
@@ -106,15 +181,168 @@ jobs:
           lake env lean docs/GettingStarted.lean
           lake build --wfail +OptimizationDynamics.All OptimizationDynamicsExamples OptimizationDynamicsTest
           lake lint -- OptimizationDynamics.All
-      - name: Audit axioms, citations, pins, and result registry
+      - name: Audit axioms, citations, and pins
         run: |
           set -euo pipefail
           lake exe audit
           python scripts/check_citations.py
           python scripts/pin_statements.py --check
-          python scripts/result_registry.py validate --verify
+
+  registry:
+    name: Citable result registry
+    needs: [layer-keys, build-layers]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    env:
+      RESULT_REGISTRY_DOI_RESOLVER: global
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          # A generated patch must reference a permanent source commit, not a synthetic merge.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L0-foundations.tar.gz
+          key: ${{ runner.os }}-lake-L0-foundations-${{ needs.layer-keys.outputs.L0_foundations }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L1-core.tar.gz
+          key: ${{ runner.os }}-lake-L1-core-${{ needs.layer-keys.outputs.L1_core }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L2-mid.tar.gz
+          key: ${{ runner.os }}-lake-L2-mid-${{ needs.layer-keys.outputs.L2_mid }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L3-upper.tar.gz
+          key: ${{ runner.os }}-lake-L3-upper-${{ needs.layer-keys.outputs.L3_upper }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L4-top.tar.gz
+          key: ${{ runner.os }}-lake-L4-top-${{ needs.layer-keys.outputs.L4_top }}
+          fail-on-cache-miss: true
+      - name: Unpack cached Lean layers
+        run: |
+          for layer in L0-foundations L1-core L2-mid L3-upper L4-top; do
+            python scripts/layer_build.py unpack "$layer" .lake/layer-cache
+          done
+      - name: Audit public scholarly content
+        run: python scripts/check_scholarly_content.py
+      - name: Discover new theorem candidates from verified Lean declarations
+        run: python scripts/result_registry.py sync
+      - name: Test structural fingerprints
+        run: |
           lake env lean scripts/ResultsTest.lean
           lake env lean scripts/RegistryScopeTest.lean
+      - name: Validate metadata, review evidence and permanent history
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BASE_REVISION: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          args=()
+          if [[ -n "$BASE_REVISION" && "$BASE_REVISION" != 0000000000000000000000000000000000000000 ]]; then
+            args+=(--base "$BASE_REVISION")
+          fi
+          python scripts/result_registry.py validate --check-remote-reviews "${args[@]}"
+      - name: Generate the searchable theorem catalogue and citations
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/result_registry.py build --check-remote-reviews --output "$RUNNER_TEMP/result-catalogue"
+          python scripts/check_scholarly_content.py --generated "$RUNNER_TEMP/result-catalogue"
+          git diff --binary -- registry/catalogue.json registry/catalogue.json.gz > "$RUNNER_TEMP/result-catalogue/new-candidates.patch"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: theorem-catalogue
+          path: ${{ runner.temp }}/result-catalogue
+          if-no-files-found: error
+      - name: Require new permanent identities to be committed
+        run: git diff --exit-code -- registry/catalogue.json registry/catalogue.json.gz
+
+  knowledge-graph:
+    name: Extract, build and check the knowledge graph
+    needs: [layer-keys, build-layers]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L0-foundations.tar.gz
+          key: ${{ runner.os }}-lake-L0-foundations-${{ needs.layer-keys.outputs.L0_foundations }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L1-core.tar.gz
+          key: ${{ runner.os }}-lake-L1-core-${{ needs.layer-keys.outputs.L1_core }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L2-mid.tar.gz
+          key: ${{ runner.os }}-lake-L2-mid-${{ needs.layer-keys.outputs.L2_mid }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L3-upper.tar.gz
+          key: ${{ runner.os }}-lake-L3-upper-${{ needs.layer-keys.outputs.L3_upper }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/layer-cache/L4-top.tar.gz
+          key: ${{ runner.os }}-lake-L4-top-${{ needs.layer-keys.outputs.L4_top }}
+          fail-on-cache-miss: true
+      - name: Unpack cached Lean layers
+        run: |
+          for layer in L0-foundations L1-core L2-mid L3-upper L4-top; do
+            python scripts/layer_build.py unpack "$layer" .lake/layer-cache
+          done
+      - name: Fingerprint the knowledge graph inputs
+        id: graph-key
+        run: echo "key=$(python scripts/knowledge_graph.py cache-key)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .lake/knowledge-graph
+          key: ${{ runner.os }}-knowledge-graph-${{ steps.graph-key.outputs.key }}
+      - name: Export declarations and verified dependencies from the compiled environment
+        run: python scripts/knowledge_graph.py extract --reuse
+      - name: Build the standalone viewer and validate the graph
+        run: |
+          python scripts/knowledge_graph.py preview "$RUNNER_TEMP/knowledge-graph"
+          python scripts/check_scholarly_content.py --generated "$RUNNER_TEMP/knowledge-graph"
+          python scripts/knowledge_graph.py summary "$RUNNER_TEMP/knowledge-graph/data" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: knowledge-graph-preview
+          path: ${{ runner.temp }}/knowledge-graph
+          if-no-files-found: error
 
   lint-and-shake:
     name: Shake (${{ matrix.layer }})
@@ -188,6 +416,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
+          cache: "pip"
       - run: pip install -r requirements-dev.txt
       - name: Version, toolchain and citation metadata agree with their sources
         run: python scripts/project_metadata.py check

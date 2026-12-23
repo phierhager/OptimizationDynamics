@@ -4,41 +4,6 @@
 name: Knowledge graph
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - OptimizationDynamics/**
-      - OptimizationDynamics.lean
-      - lakefile.lean
-      - lake-manifest.json
-      - lean-toolchain
-      - registry/**
-      - docs/knowledge_graph.toml
-      - docs/project.toml
-      - docs/references.bib
-      - scripts/KnowledgeGraph.lean
-      - scripts/knowledge_graph.py
-      - scripts/graph_layout.py
-      - scripts/project_metadata.py
-      - site/graph/**
-      - .github/workflows/knowledge-graph.yml
-  pull_request:
-    paths:
-      - OptimizationDynamics/**
-      - OptimizationDynamics.lean
-      - lakefile.lean
-      - lake-manifest.json
-      - lean-toolchain
-      - registry/**
-      - docs/knowledge_graph.toml
-      - docs/project.toml
-      - docs/references.bib
-      - scripts/KnowledgeGraph.lean
-      - scripts/knowledge_graph.py
-      - scripts/graph_layout.py
-      - scripts/project_metadata.py
-      - site/graph/**
-      - .github/workflows/knowledge-graph.yml
   workflow_dispatch:
 
 permissions:

@@ -122,6 +122,7 @@ def page(
         '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         f'<meta name="description" content="{escape(description, quote=True)}">'
+        f'<link rel="icon" type="image/svg+xml" href="{base}favicon.svg">'
         f"<title>{escape(title)} · {escape(project)}</title>{head}{links}</head><body>"
         '<a class="skip" href="#content">Skip to content</a>'
         f'<header><div class="shell"><a class="wordmark" href="{base}index.html">'
@@ -1063,7 +1064,7 @@ def build(
             preview=preview,
             dependency_sources=dependency_sources,
         )
-        for name in ("style.css", "results.js"):
+        for name in ("style.css", "results.js", "favicon.svg"):
             shutil.copyfile(root / "site" / name, staged / name)
         stylesheets: dict[str, tuple[str, ...]] = {}
         if knowledge_graph is not None:

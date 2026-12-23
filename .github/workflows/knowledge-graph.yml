@@ -4,24 +4,10 @@
 name: Knowledge graph
 
 on:
-  push:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
     branches: [main]
-    paths:
-      - OptimizationDynamics/**
-      - OptimizationDynamics.lean
-      - lakefile.lean
-      - lake-manifest.json
-      - lean-toolchain
-      - registry/**
-      - docs/knowledge_graph.toml
-      - docs/project.toml
-      - docs/references.bib
-      - scripts/KnowledgeGraph.lean
-      - scripts/knowledge_graph.py
-      - scripts/graph_layout.py
-      - scripts/project_metadata.py
-      - site/graph/**
-      - .github/workflows/knowledge-graph.yml
   pull_request:
     paths:
       - OptimizationDynamics/**
@@ -45,15 +31,22 @@ permissions:
   contents: read
 
 concurrency:
-  group: knowledge-graph-${{ github.ref }}
+  group: knowledge-graph-${{ github.event.workflow_run.head_branch || github.ref }}
   cancel-in-progress: true
 
 jobs:
   graph:
     name: Extract, build and check the knowledge graph
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.head_repository.full_name == github.repository &&
+       github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"

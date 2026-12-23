@@ -20,7 +20,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 /-! # Discrete and continuous-time indirect Lyapunov stability and instability
 
-This module extends [Linearization](Linearization.lean) with:
+This module extends `OptimizationDynamics.Dynamics.Linearization` with:
 
 1. **Real Banach discrete linearization stability** (`nonlinear_real_spectral_stability`,
    `nonlinear_real_spectral_asymptotic_stability`) via `Complexification E`.

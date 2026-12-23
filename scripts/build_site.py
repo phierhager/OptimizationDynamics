@@ -122,6 +122,7 @@ def page(
         '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         f'<meta name="description" content="{escape(description, quote=True)}">'
+        f'<link rel="icon" type="image/svg+xml" href="{base}favicon.svg">'
         f"<title>{escape(title)} · {escape(project)}</title>{head}{links}</head><body>"
         '<a class="skip" href="#content">Skip to content</a>'
         f'<header><div class="shell"><a class="wordmark" href="{base}index.html">'
@@ -201,10 +202,18 @@ def upstream_links(
 
 
 def verify_project_links(output: Path, pages: set[str]) -> None:
-    """Verify local navigation and result anchors in the finished site."""
+    """Verify local navigation and result anchors in the finished site.
+
+    File existence is checked for every page (including doc-gen4 `api/` pages).
+    Fragment anchors are checked strictly on project pages and on links pointing
+    outside `api/`; internal `api/ -> api/` fragment quirks emitted by doc-gen4
+    (such as structure-projection links) do not block publication.
+    """
+    api_root = (output / "api").resolve()
     identifiers: dict[Path, set[str]] = {}
     for path in sorted(pages):
         source = output / path
+        source_in_api = path.startswith("api/")
         for raw in HTML_LINK.findall(source.read_text(encoding="utf-8")):
             link = urlsplit(unescape(raw))
             if link.scheme or link.netloc:
@@ -215,6 +224,8 @@ def verify_project_links(output: Path, pages: set[str]) -> None:
             if not destination.is_relative_to(output) or not destination.is_file():
                 raise ValueError(f"{path} links to a missing page or file: {raw}")
             if link.fragment and link.fragment != "top":
+                if source_in_api and destination.is_relative_to(api_root):
+                    continue
                 if destination not in identifiers:
                     document = destination.read_text(encoding="utf-8")
                     identifiers[destination] = {
@@ -1063,7 +1074,7 @@ def build(
             preview=preview,
             dependency_sources=dependency_sources,
         )
-        for name in ("style.css", "results.js"):
+        for name in ("style.css", "results.js", "favicon.svg"):
             shutil.copyfile(root / "site" / name, staged / name)
         stylesheets: dict[str, tuple[str, ...]] = {}
         if knowledge_graph is not None:

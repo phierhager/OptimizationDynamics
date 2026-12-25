@@ -555,6 +555,7 @@ public import OptimizationDynamics.Dynamics.TransportDamping.Floor
 public import OptimizationDynamics.Dynamics.TransportDamping.PowerDecay
 public import OptimizationDynamics.Dynamics.TransportDamping.Stationary
 public import OptimizationDynamics.Dynamics.TransportDamping.StationaryAverage
+public import OptimizationDynamics.Dynamics.TrotterKato
 public import OptimizationDynamics.Dynamics.TwoTimescale
 public import OptimizationDynamics.Dynamics.VI.Evolutionary
 public import OptimizationDynamics.Dynamics.VI.Stochastic
@@ -621,7 +622,9 @@ public import OptimizationDynamics.Foundations.Analysis.ODE.MaximalLocal
 public import OptimizationDynamics.Foundations.Analysis.ODE.Nagumo
 public import OptimizationDynamics.Foundations.Analysis.ODE.Piecewise
 public import OptimizationDynamics.Foundations.Analysis.RoughODE
+public import OptimizationDynamics.Foundations.Analysis.RoughPathStability
 public import OptimizationDynamics.Foundations.Analysis.SewingLemma
+public import OptimizationDynamics.Foundations.Analysis.SignatureAlgebra
 public import OptimizationDynamics.Foundations.Analysis.SpecialFunctions.Complex.CharacteristicTaylor
 public import OptimizationDynamics.Foundations.Analysis.SpecialFunctions.ExpQuadratic
 public import OptimizationDynamics.Foundations.Analysis.SpecificLimits.Kronecker
@@ -1099,6 +1102,7 @@ public import OptimizationDynamics.Operator.Basic
 public import OptimizationDynamics.Operator.BlockSmoothGradient
 public import OptimizationDynamics.Operator.BregmanRegularization
 public import OptimizationDynamics.Operator.BregmanResolvent
+public import OptimizationDynamics.Operator.BrezisEkeland
 public import OptimizationDynamics.Operator.BrowderMinty
 public import OptimizationDynamics.Operator.CyclicMonotone
 public import OptimizationDynamics.Operator.GraphClosedness
@@ -1208,6 +1212,8 @@ public import OptimizationDynamics.OptimalControl.Stochastic.GeneratorHJB
 public import OptimizationDynamics.OptimalControl.Stochastic.ItoFormulaPathwiseTD
 public import OptimizationDynamics.OptimalControl.Stochastic.ItoProduct
 public import OptimizationDynamics.OptimalControl.Stochastic.KalmanSeparation
+public import OptimizationDynamics.OptimalControl.Stochastic.KhasminskiiAndJump
+public import OptimizationDynamics.OptimalControl.Stochastic.LevyAndStratonovich
 public import OptimizationDynamics.OptimalControl.Stochastic.LinearQuadraticGaussian
 public import OptimizationDynamics.OptimalControl.Stochastic.MaximumPrinciple
 public import OptimizationDynamics.OptimalControl.Stochastic.MeasurabilityTheory
@@ -1265,6 +1271,7 @@ public import OptimizationDynamics.OptimalControl.Stochastic.WeakStrongMultidim
 public import OptimizationDynamics.OptimalControl.Stochastic.WienerMRT
 public import OptimizationDynamics.OptimalControl.TonelliCesariHelpers
 public import OptimizationDynamics.OptimalControl.TonelliCesariUnbounded
+public import OptimizationDynamics.OptimalControl.TrotterKatoControl
 public import OptimizationDynamics.OptimalControl.Variations
 public import OptimizationDynamics.OptimalControl.VariationsAdvanced
 public import OptimizationDynamics.Oracle.ApproxMin
@@ -1294,10 +1301,12 @@ public import OptimizationDynamics.PDE.HamiltonJacobi.HopfLax
 public import OptimizationDynamics.PDE.HamiltonJacobi.HopfLaxViscosity
 public import OptimizationDynamics.PDE.HamiltonJacobi.Semiconcavity
 public import OptimizationDynamics.PDE.HamiltonJacobi.WeakKAMExistence
+public import OptimizationDynamics.PDE.Hyperbolic.BeamAndIngham
 public import OptimizationDynamics.PDE.Hyperbolic.Evolution
 public import OptimizationDynamics.PDE.Hyperbolic.HyperbolicBackstepping1D
 public import OptimizationDynamics.PDE.Hyperbolic.L2Operators
 public import OptimizationDynamics.PDE.Hyperbolic.Variational
+public import OptimizationDynamics.PDE.Hyperbolic.WaveMultiplier
 public import OptimizationDynamics.PDE.Hyperbolic.WaveObservability1D
 public import OptimizationDynamics.PDE.Parabolic.Backstepping1D
 public import OptimizationDynamics.PDE.Parabolic.Carleman1D
@@ -1305,6 +1314,7 @@ public import OptimizationDynamics.PDE.Parabolic.Evolution
 public import OptimizationDynamics.PDE.Parabolic.HeatNullControllability1D
 public import OptimizationDynamics.PDE.Parabolic.LionsMagenesTrace
 public import OptimizationDynamics.PDE.Parabolic.NavierStokesEvolution
+public import OptimizationDynamics.PDE.Parabolic.PorousMedium1D
 public import OptimizationDynamics.PDE.Parabolic.Semilinear
 public import OptimizationDynamics.PDE.Parabolic.TimeStepping
 public import OptimizationDynamics.PDE.Parabolic.Variational
@@ -1500,6 +1510,8 @@ public import OptimizationDynamics.Transport.MultidimLangevinSDE
 public import OptimizationDynamics.Transport.MultidimWiener
 public import OptimizationDynamics.Transport.NonasymptoticLangevin
 public import OptimizationDynamics.Transport.PropagationOfChaos
+public import OptimizationDynamics.Transport.SchrodingerPythagoras
+public import OptimizationDynamics.Transport.SinkhornConvergence
 public import OptimizationDynamics.Unification.ComplexityTaxonomy
 public import OptimizationDynamics.Unification.ControlPMDAndFisherBridges
 public import OptimizationDynamics.Unification.ConvergenceModeTaxonomy

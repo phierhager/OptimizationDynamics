@@ -153,7 +153,7 @@ theorem hasDerivWithinAt_Ici_of_hasGeneratorValue [NormedSpace ℝ E] [IsScalarT
       (by filter_upwards [self_mem_nhdsWithin] with s (hs : t < s); exact sub_pos.mpr hs)
   have hcomp : Tendsto (fun s : ℝ ↦ (((s - t)⁻¹ : ℝ) : 𝕜) • (T.op (s - t) (T.op t x) - T.op t x))
       (𝓝[>] t) (𝓝 (T.op t y)) := hlim.comp hshift
-  rw [show Ici t \ {t} = Ioi t by ext s; simp [lt_iff_le_and_ne, eq_comm]]
+  rw [show Ici t \ {t} = Ioi t by ext s; simp [lt_iff_le_and_ne]]
   refine hcomp.congr' ?_
   filter_upwards [self_mem_nhdsWithin] with s (hs : t < s)
   have hst : 0 ≤ s - t := (sub_pos.mpr hs).le
@@ -210,7 +210,8 @@ theorem hasDerivAt_of_hasGeneratorValue [NormedSpace ℝ E] [IsScalarTower ℝ �
           (by filter_upwards [Ioo_mem_nhdsLT ht] with s hs; exact hs.1.le))
     have hsum := hdiff_lim.add hcont_y
     rw [zero_add] at hsum
-    have hcongr_eq : (fun s : ℝ ↦ T.op s ((((t - s)⁻¹ : ℝ) : 𝕜) • (T.op (t - s) x - x) - y) + T.op s y)
+    have hcongr_eq :
+      (fun s : ℝ ↦ T.op s ((((t - s)⁻¹ : ℝ) : 𝕜) • (T.op (t - s) x - x) - y) + T.op s y)
         =ᶠ[𝓝[<] t] slope (fun s : ℝ ↦ T.op s x) t := by
       filter_upwards [Ioo_mem_nhdsLT ht] with s hs
       have hts : 0 ≤ t - s := (sub_pos.mpr hs.2).le
@@ -224,12 +225,13 @@ theorem hasDerivAt_of_hasGeneratorValue [NormedSpace ℝ E] [IsScalarTower ℝ �
         show (s - t)⁻¹ = -(t - s)⁻¹ by rw [← neg_sub t s, inv_neg], neg_smul, ← smul_neg, neg_sub]
     have hleft_lim : Tendsto (slope (fun s : ℝ ↦ T.op s x) t) (𝓝[<] t) (𝓝 (T.op t y)) :=
       hsum.congr' hcongr_eq
-    have heq_set : Iio t \ {t} = Iio t := diff_singleton_eq_self (by simp)
+    have heq_set : Iio t \ {t} = Iio t := sdiff_singleton_eq_self (by simp)
     exact (tendsto_congr' (Eventually.of_forall fun _ ↦ rfl)).mpr
       (by rw [heq_set]; exact hleft_lim)
   rw [hasDerivAt_iff_tendsto_slope]
   have hunion : Iio t ∪ Ioi t = ({t}ᶜ : Set ℝ) := by
-    ext s; simp only [mem_union, mem_Iio, mem_Ioi, mem_compl_iff, mem_singleton_iff]; exact lt_or_lt_iff_ne
+    ext s; simp only [mem_union, mem_Iio, mem_Ioi, mem_compl_iff, mem_singleton_iff];
+      exact lt_or_lt_iff_ne
   rw [← hunion, nhdsWithin_union, tendsto_sup]
   refine ⟨?_, ?_⟩
   · have := hasDerivWithinAt_iff_tendsto_slope.mp hleft
@@ -254,7 +256,7 @@ theorem op_sub_eq_integral [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E] [Compl
     (hcont_y.intervalIntegrable_of_Icc ht)
     ((hcont_x 0 (left_mem_Icc.mpr ht)).mono_left (nhdsWithin_le_iff.mpr (Icc_mem_nhdsGT hpos)))
     ((hcont_x t (right_mem_Icc.mpr ht)).mono_left (nhdsWithin_le_iff.mpr (Icc_mem_nhdsLT hpos)))
-  simpa only [T.op_zero, ContinuousLinearMap.one_apply] using hftc.symm
+  simpa only [T.op_zero, one_apply_eq_self] using hftc.symm
 
 /-- Short-time average convergence: `h⁻¹ • ∫₀ʰ T(s) x ds → x` as `h → 0⁺`. -/
 theorem tendsto_intervalAverage [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E] [CompleteSpace E]
@@ -296,7 +298,8 @@ theorem hasGeneratorValue_intervalAverage [NormedSpace ℝ E] [IsScalarTower ℝ
     T.HasGeneratorValue (t⁻¹ • ∫ s in (0 : ℝ)..t, T.op s x) (t⁻¹ • (T.op t x - x)) := by
   have hcont : ContinuousOn (fun s ↦ T.op s x) (Ici 0) := T.strong_continuous x
   have hftc_0 := T.tendsto_intervalAverage x
-  have hftc_t : Tendsto (fun h : ℝ ↦ h⁻¹ • ∫ s in t..(t + h), T.op s x) (𝓝[>] 0) (𝓝 (T.op t x)) := by
+  have hftc_t : Tendsto (fun h : ℝ ↦ h⁻¹ • ∫ s in t..(t + h), T.op s x) (𝓝[>] 0) (𝓝 (T.op t x)) :=
+    by
     have hderiv := intervalIntegral.integral_hasDerivAt_right (a := (0 : ℝ)) (b := t)
       ((hcont.mono fun _ hs ↦ (uIcc_of_le ht.le ▸ hs).1).intervalIntegrable)
       ((hcont.mono Ioi_subset_Ici_self).stronglyMeasurableAtFilter isOpen_Ioi t ht)
@@ -309,7 +312,7 @@ theorem hasGeneratorValue_intervalAverage [NormedSpace ℝ E] [IsScalarTower ℝ
     have h2 : IntervalIntegrable (fun s ↦ T.op s x) volume t (t + h) :=
       (hcont.mono fun _ hs ↦ by
         have hm := (uIcc_of_le (by linarith : t ≤ t + h) ▸ hs).1
-        show (0 : ℝ) ≤ _; linarith [ht, hm]).intervalIntegrable
+        change (0 : ℝ) ≤ _; linarith [ht, hm]).intervalIntegrable
     rw [← intervalIntegral.integral_add_adjacent_intervals h1 h2, add_sub_cancel_left]
   refine ((hftc_t.sub hftc_0).const_smul t⁻¹).congr' ?_
   filter_upwards [Ioo_mem_nhdsGT ht] with h hh
@@ -327,7 +330,7 @@ theorem hasGeneratorValue_intervalAverage [NormedSpace ℝ E] [IsScalarTower ℝ
   have hht : IntervalIntegrable (fun s ↦ T.op s x) volume h t :=
     (hcont.mono fun _ hs ↦ by
       have hm := (uIcc_of_le hh.2.le ▸ hs).1
-      show (0 : ℝ) ≤ _; linarith [hh.1, hm]).intervalIntegrable
+      change (0 : ℝ) ≤ _; linarith [hh.1, hm]).intervalIntegrable
   have hth : IntervalIntegrable (fun s ↦ T.op s x) volume t (t + h) :=
     (hcont.mono fun _ hs ↦ by
       have hm := (uIcc_of_le (by linarith [hh.1] : t ≤ t + h) ▸ hs).1
@@ -441,7 +444,8 @@ theorem op_eq_of_generator_eq [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E] [Co
                 change (0 : ℝ) ≤ t - (s + h)
                 linarith [hh.2])
           simpa only [sub_self, norm_zero, Function.comp_def] using
-            (((S.strong_continuous (T.op s y) (t - s) (sub_nonneg.mpr hs.2.le)).tendsto.comp hlin).sub
+            (((S.strong_continuous (T.op s y) (t - s) (sub_nonneg.mpr hs.2.le)).tendsto.comp
+              hlin).sub
               (tendsto_const_nhds (x := S.op (t - s) (T.op s y)))).norm
         rw [tendsto_zero_iff_norm_tendsto_zero]
         refine squeeze_zero' (Eventually.of_forall fun _ ↦ norm_nonneg _) ?_
@@ -482,7 +486,8 @@ theorem op_eq_of_generator_eq [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E] [Co
         simpa only [neg_add_cancel, slope_def_module] using hadd_lim
       refine ((hterm1.add hterm2).congr fun h ↦ ?_).trans (by rw [zero_add])
       change (S.op (t - (s + h)) (h⁻¹ • (T.op (s + h) x - T.op s x)) - S.op (t - s) (T.op s y)) +
-          (h⁻¹ • (S.op (t - (s + h)) (T.op s x) - S.op (t - s) (T.op s x)) + S.op (t - s) (T.op s y)) =
+          (h⁻¹ • (S.op (t - (s + h)) (T.op s x) - S.op (t - s) (T.op s x)) + S.op (t - s)
+            (T.op s y)) =
         h⁻¹ • (S.op (t - (s + h)) (T.op (s + h) x) - S.op (t - s) (T.op s x))
       rw [← algebraMap_smul 𝕜 h⁻¹, map_smul, algebraMap_smul, map_sub, smul_sub, smul_sub]
       generalize S.op (t - (s + h)) (T.op (s + h) x) = u
@@ -593,7 +598,8 @@ theorem eq_zero_of_generator_eq_smul [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜
   by_contra hx0
   have hnorm_pos : 0 < ‖x‖ := norm_pos_iff.mpr hx0
   have hbound : ∀ t : ℝ, 0 ≤ t → Real.exp ((lam - ω) * t) ≤ M := fun t ht ↦ by
-    have h1 := ((T.op t).le_opNorm x).trans (mul_le_mul_of_nonneg_right (hgb.2 t ht) (norm_nonneg x))
+    have h1 :=
+      ((T.op t).le_opNorm x).trans (mul_le_mul_of_nonneg_right (hgb.2 t ht) (norm_nonneg x))
     rw [heq t ht, norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le] at h1
     have h2 : Real.exp (lam * t) ≤ M * Real.exp (ω * t) := by nlinarith only [h1, hnorm_pos]
     rw [show (lam - ω) * t = lam * t - ω * t by ring, Real.exp_sub]
@@ -611,6 +617,7 @@ section LaplaceResolventLink
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
+omit [CompleteSpace H] in
 /-- Integrability of `t ↦ e^{-z t} T(t) x` on `(0, ∞)` when `Re z > ω`. -/
 lemma integrableOn_laplace_integrand (T : C0Semigroup ℂ H) {M ω : ℝ}
     (hgb : T.HasGrowthBound M ω) {z : ℂ} (hz : ω < z.re) (x : H) :
@@ -618,7 +625,8 @@ lemma integrableOn_laplace_integrand (T : C0Semigroup ℂ H) {M ω : ℝ}
   have hmeas : AEStronglyMeasurable (fun t : ℝ ↦ Complex.exp (-z * t) • T.op t x)
       (volume.restrict (Ioi 0)) := by
     have hc : ContinuousOn (fun t : ℝ ↦ Complex.exp (-z * t) • T.op t x) (Ioi 0) :=
-      ((Complex.continuous_exp.comp (continuous_const.mul Complex.continuous_ofReal)).continuousOn).smul
+      ((Complex.continuous_exp.comp
+        (continuous_const.mul Complex.continuous_ofReal)).continuousOn).smul
         ((T.strong_continuous x).mono Ioi_subset_Ici_self)
     exact hc.aestronglyMeasurable measurableSet_Ioi
   have hdom : IntegrableOn (fun t : ℝ ↦ M * ‖x‖ * Real.exp (-(z.re - ω) * t)) (Ioi 0) volume :=
@@ -680,7 +688,8 @@ theorem laplaceResolvent_sub_generator (T : C0Semigroup ℂ H) {M ω : ℝ}
     simp only [g, Complex.ofReal_zero, mul_zero, Complex.exp_zero, one_smul, T.op_zero,
       one_apply_eq_self, sub_neg_eq_add] at hftc
     rw [hftc]; abel
-  have htail : Tendsto (fun R : ℝ ↦ x.val - Complex.exp (-z * R) • T.op R x.val) atTop (𝓝 x.val) := by
+  have htail : Tendsto (fun R : ℝ ↦ x.val - Complex.exp (-z * R) • T.op R x.val) atTop (𝓝 x.val)
+    := by
     have h0 : Tendsto (fun R : ℝ ↦ Complex.exp (-z * R) • T.op R x.val) atTop (𝓝 0) := by
       rw [tendsto_zero_iff_norm_tendsto_zero]
       have hdom : Tendsto (fun R : ℝ ↦ M * ‖x.val‖ * Real.exp (-(z.re - ω) * R)) atTop (𝓝 0) := by
@@ -722,7 +731,7 @@ theorem hasGeneratorValue_laplaceResolvent (T : C0Semigroup ℂ H) {M ω : ℝ}
     have hlim := (hasDerivAt_iff_tendsto_slope_zero.mp hd).mono_left
       (nhdsWithin_mono (0 : ℝ) (s := Ioi 0) (t := {0}ᶜ) fun _ hh ↦ ne_of_gt hh)
     refine hlim.congr fun h ↦ ?_
-    simp [slope_def_module, Complex.real_smul]
+    simp [Complex.real_smul]
   have h2 : Tendsto (fun h : ℝ ↦ Complex.exp (z * h) •
       (h⁻¹ • ∫ s in (0 : ℝ)..h, Complex.exp (-z * s) • T.op s x)) (𝓝[>] 0) (𝓝 x) := by
     have hexp : Tendsto (fun h : ℝ ↦ Complex.exp (z * h)) (𝓝[>] 0) (𝓝 1) := by
@@ -737,7 +746,8 @@ theorem hasGeneratorValue_laplaceResolvent (T : C0Semigroup ℂ H) {M ω : ℝ}
             (T.strong_continuous x)
       rw [Metric.tendsto_nhds]
       intro ε hε
-      obtain ⟨δ, hδ, hball⟩ := Metric.continuousWithinAt_iff.mp (hcont 0 le_rfl) (ε / 2) (half_pos hε)
+      obtain ⟨δ, hδ, hball⟩ :=
+        Metric.continuousWithinAt_iff.mp (hcont 0 le_rfl) (ε / 2) (half_pos hε)
       filter_upwards [Ioo_mem_nhdsGT hδ] with h hh
       have hih : IntervalIntegrable (fun s : ℝ ↦ Complex.exp (-z * s) • T.op s x) volume 0 h :=
         (hcont.mono fun _ hs ↦ (uIcc_of_le hh.1.le ▸ hs).1).intervalIntegrable
@@ -750,9 +760,11 @@ theorem hasGeneratorValue_laplaceResolvent (T : C0Semigroup ℂ H) {M ω : ℝ}
       have hbd : ‖∫ s in (0 : ℝ)..h, (Complex.exp (-z * s) • T.op s x - x)‖ ≤ (ε / 2) * |h - 0| :=
         intervalIntegral.norm_integral_le_of_norm_le_const fun s hs ↦ by
           have hm : s ∈ Ioc 0 h := uIoc_of_le hh.1.le ▸ hs
-          have hdx := hball hm.1.le (by rw [Real.dist_eq, sub_zero, abs_of_pos hm.1]; exact hm.2.trans_lt hh.2)
+          have hdx :=
+            hball hm.1.le (by
+              rw [Real.dist_eq, sub_zero, abs_of_pos hm.1]; exact hm.2.trans_lt hh.2)
           simpa only [Complex.ofReal_zero, mul_zero, Complex.exp_zero, one_smul, T.op_zero,
-            ContinuousLinearMap.one_apply, dist_eq_norm] using hdx.le
+            one_apply_eq_self, dist_eq_norm] using hdx.le
       rw [sub_zero, abs_of_pos hh.1] at hbd
       have : h⁻¹ * ‖∫ s in (0 : ℝ)..h, (Complex.exp (-z * s) • T.op s x - x)‖ ≤ ε / 2 :=
         (mul_le_mul_of_nonneg_left hbd (inv_nonneg.mpr hh.1.le)).trans_eq (by field_simp [hh.1.ne'])
@@ -807,7 +819,7 @@ theorem hasGeneratorValue_laplaceResolvent (T : C0Semigroup ℂ H) {M ω : ℝ}
         intervalIntegral.integral_of_le hh.le]
     rw [hpull, hshift, hsplit, add_sub_cancel_left]
   rw [hcomm, ← Complex.real_smul, smul_sub, smul_sub]
-  simp only [Complex.real_smul, sub_smul, one_smul, smul_smul, mul_sub, mul_one, mul_comm]
+  simp only [Complex.real_smul, sub_smul, smul_smul, mul_one, mul_comm]
   module
 
 end LaplaceResolventLink
@@ -820,6 +832,7 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜
   [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E]
   [NormedAlgebra ℝ (E →L[𝕜] E)] [NormedAlgebra ℚ (E →L[𝕜] E)]
 
+omit [NormedAlgebra ℝ (E →L[𝕜] E)] [NormedAlgebra ℚ (E →L[𝕜] E)] in
 /-- Helper: `HasDerivAt (fun r : ℝ ↦ exp (r • B)) (exp (s • B) * B) s` without `SMul` diamonds. -/
 private lemma hasDerivAt_exp_smul_clm [CompleteSpace E] (B : E →L[𝕜] E) (s : ℝ) :
     HasDerivAt (fun r : ℝ ↦ NormedSpace.exp (r • B)) (NormedSpace.exp (s • B) * B) s := by
@@ -848,6 +861,7 @@ private lemma commute_exp_smul_of_commute [CompleteSpace E] {B C : E →L[𝕜] 
     Commute (NormedSpace.exp (t • B)) C :=
   ((hBC.smul_left t).symm.exp_right).symm
 
+omit [NormedAlgebra ℝ (E →L[𝕜] E)] [NormedAlgebra ℚ (E →L[𝕜] E)] in
 /-- Helper: `exp (s • (1 : E →L[𝕜] E)) = Real.exp s • 1`. -/
 private lemma exp_smul_one [CompleteSpace E] (s : ℝ) :
     NormedSpace.exp (s • (1 : E →L[𝕜] E)) = Real.exp s • (1 : E →L[𝕜] E) := by
@@ -874,7 +888,7 @@ structure IsHYGenerator (D : Submodule 𝕜 E) (A : D →ₗ[𝕜] E) (M ω : �
   bijective_sub : ∀ lam : ℝ, ω < lam →
     Function.Bijective (fun x : D ↦ (lam : 𝕜) • (x : E) - A x)
   /-- Uniform bound on all powers of the resolvent. -/
-  norm_iter_resolvent_le : ∀ (lam : ℝ) (h : ω < lam) (R : E →ₗ[𝕜] E),
+  norm_iter_resolvent_le : ∀ (lam : ℝ) (_h : ω < lam) (R : E →ₗ[𝕜] E),
     (∀ z : E, ∃ x : D, R z = x.val ∧ (lam : 𝕜) • (x : E) - A x = z) →
     ∀ (n : ℕ) (z : E), ‖(R^[n]) z‖ ≤ M / (lam - ω) ^ n * ‖z‖
 
@@ -893,7 +907,8 @@ noncomputable def subLinearEquiv (hA : IsHYGenerator D A M ω) (lam : ℝ) (h : 
     ({ toFun := fun x : D ↦ (lam : 𝕜) • (x : E) - A x
        map_add' := fun x y ↦ by rw [Submodule.coe_add, smul_add, map_add]; abel
        map_smul' := fun c x ↦ by
-         rw [Submodule.coe_smul_of_tower, map_smul, RingHom.id_apply, smul_sub, smul_comm c (lam : 𝕜)] } :
+         rw [Submodule.coe_smul_of_tower, map_smul, RingHom.id_apply, smul_sub,
+           smul_comm c (lam : 𝕜)] } :
       D →ₗ[𝕜] E)
     (hA.bijective_sub lam h)
 
@@ -910,18 +925,27 @@ noncomputable def resolvent (hA : IsHYGenerator D A M ω) (lam : ℝ) (h : ω < 
     have h1 := hA.norm_iter_resolvent_le lam h Rlin hspec 1 z
     simpa only [Function.iterate_one, pow_one] using h1
 
+omit [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E] [NormedAlgebra ℝ (E →L[𝕜] E)]
+  [NormedAlgebra ℚ (E →L[𝕜] E)] in
 lemma resolvent_mem_domain (hA : IsHYGenerator D A M ω) (lam : ℝ) (h : ω < lam) (z : E) :
     hA.resolvent lam h z ∈ D :=
   ((hA.subLinearEquiv lam h).symm z).property
 
+omit [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E]
+  [NormedAlgebra ℝ (E →L[𝕜] E)] [NormedAlgebra ℚ (E →L[𝕜] E)] in
 lemma sub_generator_resolvent (hA : IsHYGenerator D A M ω) (lam : ℝ) (h : ω < lam) (z : E) :
-    (lam : 𝕜) • hA.resolvent lam h z - A ⟨hA.resolvent lam h z, hA.resolvent_mem_domain lam h z⟩ = z :=
+    (lam : 𝕜) • hA.resolvent lam h z - A ⟨hA.resolvent lam h z, hA.resolvent_mem_domain lam h z⟩ =
+      z :=
   (hA.subLinearEquiv lam h).apply_symm_apply z
 
+omit [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E] [NormedAlgebra ℝ (E →L[𝕜] E)]
+  [NormedAlgebra ℚ (E →L[𝕜] E)] in
 lemma resolvent_sub_generator (hA : IsHYGenerator D A M ω) (lam : ℝ) (h : ω < lam) (x : D) :
     hA.resolvent lam h ((lam : 𝕜) • (x : E) - A x) = x.val :=
   congrArg Subtype.val ((hA.subLinearEquiv lam h).symm_apply_apply x)
 
+omit [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E]
+  [NormedAlgebra ℝ (E →L[𝕜] E)] [NormedAlgebra ℚ (E →L[𝕜] E)] in
 lemma norm_resolvent_pow_le (hA : IsHYGenerator D A M ω) (lam : ℝ) (h : ω < lam) (n : ℕ) :
     ‖(hA.resolvent lam h) ^ n‖ ≤ M / (lam - ω) ^ n := by
   refine ((hA.resolvent lam h) ^ n).opNorm_le_bound
@@ -931,26 +955,31 @@ lemma norm_resolvent_pow_le (hA : IsHYGenerator D A M ω) (lam : ℝ) (h : ω < 
     ⟨⟨hA.resolvent lam h w, hA.resolvent_mem_domain lam h w⟩, rfl,
       hA.sub_generator_resolvent lam h w⟩
   have hiter := hA.norm_iter_resolvent_le lam h (hA.resolvent lam h).toLinearMap hspec n z
-  have hpow : ∀ k : ℕ, ((hA.resolvent lam h) ^ k) z = (((hA.resolvent lam h).toLinearMap)^[k]) z := by
+  have hpow : ∀ k : ℕ, ((hA.resolvent lam h) ^ k) z =
+    (((hA.resolvent lam h).toLinearMap)^[k]) z := by
     intro k
     induction k with
     | zero => rfl
     | succ k ih =>
-      rw [pow_succ', ContinuousLinearMap.mul_apply, ih, Function.iterate_succ_apply']
+      rw [pow_succ', mul_apply_eq_comp, ih, Function.iterate_succ_apply']
       rfl
   rwa [hpow n]
 
+omit [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E]
+  [NormedAlgebra ℝ (E →L[𝕜] E)] [NormedAlgebra ℚ (E →L[𝕜] E)] in
 lemma norm_resolvent_le (hA : IsHYGenerator D A M ω) (lam : ℝ) (h : ω < lam) :
     ‖hA.resolvent lam h‖ ≤ M / (lam - ω) := by
   simpa only [pow_one] using hA.norm_resolvent_pow_le lam h 1
 
+omit [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E]
+  [NormedAlgebra ℝ (E →L[𝕜] E)] [NormedAlgebra ℚ (E →L[𝕜] E)] in
 /-- Resolvent identity: `R(λ) - R(μ) = (μ - λ) R(λ) R(μ)`. -/
 lemma resolvent_identity (hA : IsHYGenerator D A M ω)
     {lam mu : ℝ} (hlam : ω < lam) (hmu : ω < mu) :
     hA.resolvent lam hlam - hA.resolvent mu hmu =
       ((mu - lam : ℝ) : 𝕜) • (hA.resolvent lam hlam * hA.resolvent mu hmu) := by
   ext z
-  simp only [sub_apply, smul_apply, ContinuousLinearMap.mul_apply]
+  simp only [sub_apply, smul_apply, mul_apply_eq_comp]
   let y : D := ⟨hA.resolvent mu hmu z, hA.resolvent_mem_domain mu hmu z⟩
   have hmu_y : (mu : 𝕜) • (y : E) - A y = z := hA.sub_generator_resolvent mu hmu z
   have heq : z = ((lam : 𝕜) • (y : E) - A y) + ((mu - lam : ℝ) : 𝕜) • (y : E) := by
@@ -962,6 +991,8 @@ lemma resolvent_identity (hA : IsHYGenerator D A M ω)
   rw [hy_eq]
   abel
 
+omit [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E]
+  [NormedAlgebra ℝ (E →L[𝕜] E)] [NormedAlgebra ℚ (E →L[𝕜] E)] in
 /-- Resolvents commute: `R(λ) R(μ) = R(μ) R(λ)`. -/
 lemma resolvent_comm (hA : IsHYGenerator D A M ω)
     {lam mu : ℝ} (hlam : ω < lam) (hmu : ω < mu) :
@@ -984,6 +1015,8 @@ noncomputable def yosidaCLM (hA : IsHYGenerator D A M ω) (lam : ℝ) (h : ω < 
     E →L[𝕜] E :=
   (lam : 𝕜) • ((lam : 𝕜) • hA.resolvent lam h - 1)
 
+omit [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E]
+  [NormedAlgebra ℝ (E →L[𝕜] E)] [NormedAlgebra ℚ (E →L[𝕜] E)] in
 lemma yosidaCLM_comm (hA : IsHYGenerator D A M ω)
     {lam mu : ℝ} (hlam : ω < lam) (hmu : ω < mu) :
     Commute (hA.yosidaCLM lam hlam) (hA.yosidaCLM mu hmu) := by
@@ -997,6 +1030,8 @@ lemma yosidaCLM_comm (hA : IsHYGenerator D A M ω)
     mul_comm (lam : 𝕜) (mu : 𝕜)]
   abel
 
+omit [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E]
+  [NormedAlgebra ℝ (E →L[𝕜] E)] [NormedAlgebra ℚ (E →L[𝕜] E)] in
 /-- On `D`, `A_λ x = λ R(λ) (A x)`. -/
 lemma yosidaCLM_apply_eq (hA : IsHYGenerator D A M ω) (lam : ℝ) (h : ω < lam) (x : D) :
     hA.yosidaCLM lam h x.val = (lam : 𝕜) • hA.resolvent lam h (A x) := by
@@ -1009,6 +1044,7 @@ lemma yosidaCLM_apply_eq (hA : IsHYGenerator D A M ω) (lam : ℝ) (h : ω < lam
     eq_add_of_sub_eq h1
   rw [h3, add_sub_cancel_left]
 
+omit [NormedAlgebra ℝ (E →L[𝕜] E)] in
 /-- Exact exponential bound for the Yosida approximation semigroup:
 `‖exp (t • A_λ)‖ ≤ M * exp (t * λ * ω / (λ - ω))` for all `t ≥ 0` and `λ > max ω 0`. -/
 theorem norm_exp_yosidaCLM_le [CompleteSpace E] (hA : IsHYGenerator D A M ω)
@@ -1025,8 +1061,8 @@ theorem norm_exp_yosidaCLM_le [CompleteSpace E] (hA : IsHYGenerator D A M ω)
       (-(t * lam)) • (1 : E →L[𝕜] E) + (t * lam ^ 2) • hA.resolvent lam hlamω := by
     dsimp only [yosidaCLM]
     ext x
-    simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.add_apply,
-      ContinuousLinearMap.sub_apply, one_apply_eq_self, smul_sub,
+    simp only [smul_apply, add_apply,
+      sub_apply, one_apply_eq_self, smul_sub,
       ← algebraMap_smul 𝕜 t, ← algebraMap_smul 𝕜 (-(t * lam)),
       ← algebraMap_smul 𝕜 (t * lam ^ 2), smul_smul]
     push_cast
@@ -1051,7 +1087,8 @@ theorem norm_exp_yosidaCLM_le [CompleteSpace E] (hA : IsHYGenerator D A M ω)
             gcongr; exact hA.norm_resolvent_pow_le lam hlamω n
         _ = M * ((t * lam ^ 2 / (lam - ω)) ^ n / (n.factorial : ℕ)) := by
             rw [div_pow]; ring
-    have hsum_maj : Summable (fun n : ℕ ↦ M * ((t * lam ^ 2 / (lam - ω)) ^ n / (n.factorial : ℕ))) :=
+    have hsum_maj : Summable (fun n : ℕ ↦ M * ((t * lam ^ 2 / (lam - ω)) ^ n / (n.factorial : ℕ)))
+      :=
       (Real.summable_pow_div_factorial _).mul_left M
     have hsum_norm : Summable (fun n : ℕ ↦
         ‖((n.factorial : ℕ) : ℝ)⁻¹ • ((t * lam ^ 2) • hA.resolvent lam hlamω) ^ n‖) :=
@@ -1074,6 +1111,8 @@ theorem norm_exp_yosidaCLM_le [CompleteSpace E] (hA : IsHYGenerator D A M ω)
         field_simp [(sub_pos.mpr hlamω).ne']
         ring
 
+omit [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E]
+  [NormedAlgebra ℝ (E →L[𝕜] E)] [NormedAlgebra ℚ (E →L[𝕜] E)] in
 /-- Strong convergence `λ R(λ) x → x` as `λ → +∞` along any sequence diverging to `+∞`. -/
 theorem tendsto_smul_resolvent (hA : IsHYGenerator D A M ω)
     {lam : ℕ → ℝ} (hω : ∀ n, ω < lam n) (hlim : Tendsto lam atTop atTop) (x : E) :
@@ -1145,19 +1184,25 @@ theorem tendsto_smul_resolvent (hA : IsHYGenerator D A M ω)
       _ = ε / 3 := by field_simp [hMpos.ne']
   linarith
 
+omit [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E]
+  [NormedAlgebra ℝ (E →L[𝕜] E)] [NormedAlgebra ℚ (E →L[𝕜] E)] in
 /-- Strong convergence `A_λ x → A x` for every `x ∈ D`. -/
 theorem tendsto_yosidaCLM_apply (hA : IsHYGenerator D A M ω)
     {lam : ℕ → ℝ} (hω : ∀ n, ω < lam n) (hlim : Tendsto lam atTop atTop) (x : D) :
     Tendsto (fun n : ℕ ↦ hA.yosidaCLM (lam n) (hω n) x.val) atTop (𝓝 (A x)) :=
-  (hA.tendsto_smul_resolvent hω hlim (A x)).congr fun n ↦ (hA.yosidaCLM_apply_eq (lam n) (hω n) x).symm
+  (hA.tendsto_smul_resolvent hω hlim (A x)).congr
+    fun n ↦ (hA.yosidaCLM_apply_eq (lam n) (hω n) x).symm
 
+omit [NormedAlgebra ℝ (E →L[𝕜] E)] in
 /-- Difference estimate between commuting Yosida approximation semigroups via the mean value
 inequality (no interval integral required). -/
 lemma norm_exp_yosidaCLM_sub_le [CompleteSpace E] (hA : IsHYGenerator D A M ω)
     {lam mu : ℝ} (hlam : max (2 * ω) 1 ≤ lam) (hmu : max (2 * ω) 1 ≤ mu)
     {t : ℝ} (ht : 0 ≤ t) (x : E) :
-    ‖NormedSpace.exp (t • hA.yosidaCLM lam (by linarith [le_max_left (2 * ω) 1, le_max_right (2 * ω) 1])) x -
-      NormedSpace.exp (t • hA.yosidaCLM mu (by linarith [le_max_left (2 * ω) 1, le_max_right (2 * ω) 1])) x‖ ≤
+    ‖NormedSpace.exp (t • hA.yosidaCLM lam (by
+      linarith [le_max_left (2 * ω) 1, le_max_right (2 * ω) 1])) x -
+      NormedSpace.exp (t • hA.yosidaCLM mu (by
+        linarith [le_max_left (2 * ω) 1, le_max_right (2 * ω) 1])) x‖ ≤
       t * M ^ 2 * Real.exp (max (2 * ω) 0 * t) *
         ‖hA.yosidaCLM lam (by linarith [le_max_left (2 * ω) 1, le_max_right (2 * ω) 1]) x -
           hA.yosidaCLM mu (by linarith [le_max_left (2 * ω) 1, le_max_right (2 * ω) 1]) x‖ := by
@@ -1192,7 +1237,8 @@ lemma norm_exp_yosidaCLM_sub_le [CompleteSpace E] (hA : IsHYGenerator D A M ω)
   have hcomm : Commute A₁ A₂ := hA.yosidaCLM_comm hlamω hmuω
   have hderiv : ∀ s ∈ Icc (0 : ℝ) t,
       HasDerivWithinAt g
-        ((NormedSpace.exp ((t - s) • A₂) * NormedSpace.exp (s • A₁)) ((A₁ - A₂) x)) (Icc 0 t) s := by
+        ((NormedSpace.exp ((t - s) • A₂) * NormedSpace.exp (s • A₁)) ((A₁ - A₂) x)) (Icc 0 t) s :=
+          by
     intro s _
     have hd1 : HasDerivAt (fun r : ℝ ↦ NormedSpace.exp (r • A₁))
         (NormedSpace.exp (s • A₁) * A₁) s := hasDerivAt_exp_smul_clm A₁ s
@@ -1203,7 +1249,8 @@ lemma norm_exp_yosidaCLM_sub_le [CompleteSpace E] (hA : IsHYGenerator D A M ω)
           ((-1 : ℝ) • (NormedSpace.exp ((t - s) • A₂) * A₂)) s := hcomp
       simpa only [neg_one_smul] using hcomp'
     let ev : (E →L[𝕜] E) →L[ℝ] E := (ContinuousLinearMap.apply 𝕜 E x).restrictScalars ℝ
-    have hmul_op : HasDerivAt (fun r : ℝ ↦ NormedSpace.exp ((t - r) • A₂) * NormedSpace.exp (r • A₁))
+    have hmul_op : HasDerivAt
+      (fun r : ℝ ↦ NormedSpace.exp ((t - r) • A₂) * NormedSpace.exp (r • A₁))
         (-(NormedSpace.exp ((t - s) • A₂) * A₂) * NormedSpace.exp (s • A₁) +
           NormedSpace.exp ((t - s) • A₂) * (NormedSpace.exp (s • A₁) * A₁)) s := by
       have hprod := hd2.prodMk hd1
@@ -1213,7 +1260,8 @@ lemma norm_exp_yosidaCLM_sub_le [CompleteSpace E] (hA : IsHYGenerator D A M ω)
       simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.toSpanSingleton_apply,
         one_smul, IsBoundedBilinearMap.deriv_apply, Function.comp_def,
         ContinuousLinearMap.mul_apply', add_comm] using hcomp
-    have hmul : HasDerivAt (fun r : ℝ ↦ ev (NormedSpace.exp ((t - r) • A₂) * NormedSpace.exp (r • A₁)))
+    have hmul : HasDerivAt
+      (fun r : ℝ ↦ ev (NormedSpace.exp ((t - r) • A₂) * NormedSpace.exp (r • A₁)))
         (ev (-(NormedSpace.exp ((t - s) • A₂) * A₂) * NormedSpace.exp (s • A₁) +
           NormedSpace.exp ((t - s) • A₂) * (NormedSpace.exp (s • A₁) * A₁))) s := by
       simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.toSpanSingleton_apply,
@@ -1223,7 +1271,7 @@ lemma norm_exp_yosidaCLM_sub_le [CompleteSpace E] (hA : IsHYGenerator D A M ω)
         (NormedSpace.exp ((t - s) • A₂) * NormedSpace.exp (s • A₁)) ((A₁ - A₂) x) := by
       change (-(NormedSpace.exp ((t - s) • A₂) * A₂) * NormedSpace.exp (s • A₁) +
         NormedSpace.exp ((t - s) • A₂) * (NormedSpace.exp (s • A₁) * A₁)) x = _
-      simp only [add_apply, neg_apply, sub_apply, ContinuousLinearMap.mul_apply, map_sub]
+      simp only [add_apply, neg_apply, sub_apply, mul_apply_eq_comp, map_sub]
       have hce : Commute (NormedSpace.exp (s • A₁)) A₂ :=
         commute_exp_smul_of_commute hcomm s
       have heq : A₂ (NormedSpace.exp (s • A₁) x) = NormedSpace.exp (s • A₁) (A₂ x) :=
@@ -1410,7 +1458,8 @@ theorem hille_yosida {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [Norm
       exact ((Real.continuous_exp.tendsto _).comp hmul).const_mul M |>.mul_const ‖x‖
     refine le_of_tendsto_of_tendsto hlhs hrhs (Eventually.of_forall fun n ↦ ?_)
     exact ((Sn n t).le_opNorm x).trans
-      (mul_le_mul_of_nonneg_right (hA.norm_exp_yosidaCLM_le (hlam_pos n) (hlam_gt n) ht) (norm_nonneg x))
+      (mul_le_mul_of_nonneg_right (hA.norm_exp_yosidaCLM_le (hlam_pos n) (hlam_gt n) ht)
+        (norm_nonneg x))
   let Top : ℝ → E →L[𝕜] E := fun t ↦
     if ht : 0 ≤ t then
       LinearMap.mkContinuous
@@ -1460,7 +1509,8 @@ theorem hille_yosida {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [Norm
             le_rfl)
         have hsem : ∀ n : ℕ, Sn n (s + t) x = Sn n s (Sn n t x) := fun n ↦ by
           dsimp only [Sn]
-          have hc : Commute (s • An n) (t • An n) := ((Commute.refl (An n)).smul_left s).smul_right t
+          have hc : Commute (s • An n) (t • An n) :=
+            ((Commute.refl (An n)).smul_left s).smul_right t
           rw [add_smul, NormedSpace.exp_add_of_commute hc]; rfl
         exact tendsto_nhds_unique hL (hR.congr fun n ↦ (hsem n).symm)
       strong_continuous := fun x t ht ↦ by
@@ -1470,7 +1520,8 @@ theorem hille_yosida {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [Norm
         have hc : ContinuousOn (fun s ↦ Tfun s x) (Icc 0 (t + 1)) :=
           hu.continuousOn ((Eventually.of_forall fun n ↦
             (((ContinuousLinearMap.apply 𝕜 E x).restrictScalars ℝ).continuous.comp
-              (NormedSpace.exp_continuous.comp (continuous_id.smul continuous_const))).continuousOn).frequently)
+              (NormedSpace.exp_continuous.comp
+                (continuous_id.smul continuous_const))).continuousOn).frequently)
         have hcw : ContinuousWithinAt (fun s ↦ Top s x) (Ici 0) t := by
           have hsub : Icc (0 : ℝ) (t + 1) ∈ 𝓝[Ici 0] t := by
             filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds (Iio_mem_nhds (lt_add_one t))]
@@ -1501,7 +1552,8 @@ theorem hille_yosida {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [Norm
             intro ε hε
             let B : ℝ := M * Real.exp (γ * t)
             have hB_pos : 0 < B := mul_pos hA.pos_const (Real.exp_pos _)
-            filter_upwards [eventually_atTop.mpr (Metric.tendsto_atTop.mp hAn_lim (ε / (2 * B)) (by positivity)),
+            filter_upwards
+              [eventually_atTop.mpr (Metric.tendsto_atTop.mp hAn_lim (ε / (2 * B)) (by positivity)),
               Metric.tendstoUniformlyOn_iff.mp hu_Ax (ε / 2) (half_pos hε)] with n hn1 hn2 s hs
             have hγ : 0 ≤ γ := le_max_right _ _
             have hM0 : 0 ≤ M := hA.pos_const.le
@@ -1554,7 +1606,7 @@ theorem hille_yosida {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [Norm
               simpa only [ev, Sn, ContinuousLinearMap.comp_apply,
                 ContinuousLinearMap.toSpanSingleton_apply, one_smul,
                 ContinuousLinearMap.apply_apply, ContinuousLinearMap.coe_restrictScalars',
-                ContinuousLinearMap.mul_apply, Function.comp_def] using hd
+                mul_apply_eq_comp, Function.comp_def] using hd
             have hi : IntervalIntegrable (fun s ↦ Sn n s (An n x.val)) volume 0 t :=
               ((NormedSpace.exp_continuous.comp (continuous_id.smul continuous_const)).clm_apply
                 continuous_const).intervalIntegrable 0 t
@@ -1578,7 +1630,8 @@ theorem hille_yosida {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [Norm
     rw [hsub, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hh.1.le)]
     have hbd := intervalIntegral.norm_integral_le_of_norm_le_const (C := ε / 2) fun s hs ↦ by
       have hm : s ∈ Ioc 0 h := uIoc_of_le hh.1.le ▸ hs
-      have hdx := hball hm.1.le (by rw [Real.dist_eq, sub_zero, abs_of_pos hm.1]; exact hm.2.trans_lt hh.2)
+      have hdx :=
+        hball hm.1.le (by rw [Real.dist_eq, sub_zero, abs_of_pos hm.1]; exact hm.2.trans_lt hh.2)
       simpa only [T.op_zero, one_apply_eq_self, dist_eq_norm] using hdx.le
     rw [sub_zero, abs_of_pos hh.1] at hbd
     have : h⁻¹ * ‖∫ s in (0 : ℝ)..h, (T.op s (A x) - A x)‖ ≤ ε / 2 :=
@@ -1684,7 +1737,8 @@ theorem isDissipative_iff_norm_le (D : Submodule ℝ E) (A : D →ₗ[ℝ] E) :
       _ ≤ lam * ‖x.val + -(lam⁻¹ • A x)‖ := h2
       _ = ‖lam • (x.val + -(lam⁻¹ • A x))‖ := (norm_smul_of_nonneg hlam.le _).symm
       _ = ‖lam • x.val - A x‖ := by
-          congr 1; rw [smul_add, smul_neg, smul_smul, mul_inv_cancel₀ hlam.ne', one_smul, sub_eq_add_neg]
+          congr 1;
+            rw [smul_add, smul_neg, smul_smul, mul_inv_cancel₀ hlam.ne', one_smul, sub_eq_add_neg]
   · intro h x y u v hu hv lam hlam
     rcases hu with ⟨hx, rfl⟩
     rcases hv with ⟨hy, rfl⟩
@@ -1709,7 +1763,8 @@ theorem isDissipative_of_contractive_semigroup (T : C0Semigroup ℝ E)
     IsDissipative T.generatorDomain T.generator := fun x ↦ by
   obtain ⟨f, hf_norm, hf_eq⟩ := SetValuedOperator.dualityMap_nonempty x.val
   refine ⟨f, ⟨hf_norm, hf_eq⟩, ?_⟩
-  have hlim : Tendsto (fun h : ℝ ↦ f (h⁻¹ • (T.op h x.val - x.val))) (𝓝[>] 0) (𝓝 (f (T.generator x))) :=
+  have hlim : Tendsto (fun h : ℝ ↦ f (h⁻¹ • (T.op h x.val - x.val))) (𝓝[>] 0)
+    (𝓝 (f (T.generator x))) :=
     (f.continuous.tendsto _).comp (T.hasGeneratorValue_generator x)
   refine le_of_tendsto hlim ?_
   filter_upwards [self_mem_nhdsWithin] with h (hh : 0 < h)
@@ -1806,7 +1861,8 @@ theorem lumer_phillips_iff [CompleteSpace E] {D : Submodule ℝ E} {A : D →ₗ
       exact isDissipative_of_contractive_semigroup T hcont ⟨x.val, hx⟩
     · -- Construct `x = ∫₀^∞ e^{-t} T(t) z dt ∈ D(A)` solving `x - A x = z`.
       have hgb : T.HasGrowthBound 1 0 :=
-        ⟨zero_lt_one, fun t ht ↦ by simpa only [zero_mul, Real.exp_zero, mul_one, one_mul] using hcont t ht⟩
+        ⟨zero_lt_one, fun t ht ↦ by
+          simpa only [zero_mul, Real.exp_zero, mul_one, one_mul] using hcont t ht⟩
       have hint : IntegrableOn (fun t : ℝ ↦ Real.exp (-t) • T.op t z) (Ioi 0) volume := by
         have hc : ContinuousOn (fun t : ℝ ↦ Real.exp (-t) • T.op t z) (Ioi 0) :=
           ((Real.continuous_exp.comp continuous_neg).continuousOn).smul
@@ -1837,7 +1893,8 @@ theorem lumer_phillips_iff [CompleteSpace E] {D : Submodule ℝ E} {A : D →ₗ
               Real.exp (-s) • T.op s z) (𝓝[>] 0) (𝓝 z) := by
             rw [Metric.tendsto_nhds]
             intro ε hε
-            obtain ⟨δ, hδ, hball⟩ := Metric.continuousWithinAt_iff.mp (hc 0 le_rfl) (ε / 2) (half_pos hε)
+            obtain ⟨δ, hδ, hball⟩ :=
+              Metric.continuousWithinAt_iff.mp (hc 0 le_rfl) (ε / 2) (half_pos hε)
             filter_upwards [Ioo_mem_nhdsGT hδ] with h hh
             have hih : IntervalIntegrable (fun s ↦ Real.exp (-s) • T.op s z) volume 0 h :=
               (hc.mono fun _ hs ↦ (uIcc_of_le hh.1.le ▸ hs).1).intervalIntegrable
@@ -1847,7 +1904,8 @@ theorem lumer_phillips_iff [CompleteSpace E] {D : Submodule ℝ E} {A : D →ₗ
                 intervalIntegral.integral_const, sub_zero, smul_sub,
                 smul_smul, inv_mul_cancel₀ hh.1.ne', one_smul]
             rw [dist_eq_norm, hsub, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hh.1.le)]
-            have hbd := intervalIntegral.norm_integral_le_of_norm_le_const (C := ε / 2) fun s hs ↦ by
+            have hbd :=
+              intervalIntegral.norm_integral_le_of_norm_le_const (C := ε / 2) fun s hs ↦ by
               have hm : s ∈ Ioc 0 h := uIoc_of_le hh.1.le ▸ hs
               have hdx := hball hm.1.le
                 (by rw [Real.dist_eq, sub_zero, abs_of_pos hm.1]; exact hm.2.trans_lt hh.2)
@@ -1855,7 +1913,8 @@ theorem lumer_phillips_iff [CompleteSpace E] {D : Submodule ℝ E} {A : D →ₗ
                 one_apply_eq_self, dist_eq_norm] using hdx.le
             rw [sub_zero, abs_of_pos hh.1] at hbd
             have : h⁻¹ * ‖∫ s in (0 : ℝ)..h, (Real.exp (-s) • T.op s z - z)‖ ≤ ε / 2 :=
-              (mul_le_mul_of_nonneg_left hbd (inv_nonneg.mpr hh.1.le)).trans_eq (by field_simp [hh.1.ne'])
+              (mul_le_mul_of_nonneg_left hbd (inv_nonneg.mpr hh.1.le)).trans_eq (by
+                field_simp [hh.1.ne'])
             linarith
           simpa only [one_smul] using hexp.smul havg
         have hcomb : Tendsto (fun h : ℝ ↦

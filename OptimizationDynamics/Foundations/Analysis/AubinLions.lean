@@ -147,7 +147,8 @@ theorem aubin_lions_continuous_of_equicontinuous
     (hu_cont : ∀ n, ContinuousOn (fun t ↦ i (u n t)) (Icc a b))
     (hu_eq : Equicontinuous (fun n (t : Icc a b) ↦ j (i (u n t)))) :
     ∃ (φ : ℕ → ℕ) (w : C(Icc a b, X)), StrictMono φ ∧
-      TendstoUniformlyOn (fun n t ↦ i (u (φ n) t)) (fun t ↦ if ht : t ∈ Icc a b then w ⟨t, ht⟩ else 0)
+      TendstoUniformlyOn (fun n t ↦ i (u (φ n) t)) (fun t ↦ if ht : t ∈ Icc a b then w ⟨t,
+        ht⟩ else 0)
         atTop (Icc a b) := by
   let f : ℕ → C(Icc a b, X) := fun n ↦ ⟨fun t ↦ i (u n t), (hu_cont n).domRestrict⟩
   have hK_cpt : IsCompact (closure (i '' Metric.closedBall (0 : X₀) M₀)) := by
@@ -191,7 +192,7 @@ theorem aubin_lions_continuous_of_equicontinuous
   rw [Metric.tendstoUniformlyOn_iff]
   intro ε hε
   filter_upwards [eventually_atTop.mpr (Metric.tendsto_atTop.mp hw ε hε)] with n hn t ht
-  rw [dif_pos ht, dist_comm]
+  rw [dite_eq_left ht, dist_comm]
   exact (continuousMap_dist_coe_le_dist (f (φ n)) w ⟨t, ht⟩).trans_lt hn
 
 /-- **Aubin–Lions–Simon compactness for `L^∞(a, b; X₀) ∩ W^{1,∞}(a, b; X₁)`**: uniform
@@ -205,7 +206,8 @@ theorem aubin_lions_continuous_lipschitz
     (hu_bd : ∀ n, ∀ t ∈ Icc a b, ‖u n t‖ ≤ M₀)
     (hu_lip : ∀ n, ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ‖j (i (u n t)) - j (i (u n s))‖ ≤ L * |t - s|) :
     ∃ (φ : ℕ → ℕ) (w : C(Icc a b, X)), StrictMono φ ∧
-      TendstoUniformlyOn (fun n t ↦ i (u (φ n) t)) (fun t ↦ if ht : t ∈ Icc a b then w ⟨t, ht⟩ else 0)
+      TendstoUniformlyOn (fun n t ↦ i (u (φ n) t)) (fun t ↦ if ht : t ∈ Icc a b then w ⟨t,
+        ht⟩ else 0)
         atTop (Icc a b) := by
   have hu_eq : Equicontinuous (fun n (t : Icc a b) ↦ j (i (u n t))) := fun t ↦ by
     rw [Metric.equicontinuousAt_iff]
@@ -265,7 +267,8 @@ theorem aubin_lions_continuous
     (hftc : ∀ n, ∀ s ∈ Icc a b, ∀ t ∈ Icc a b,
       j (i (u n t)) - j (i (u n s)) = ∫ r in s..t, v n r) :
     ∃ (φ : ℕ → ℕ) (w : C(Icc a b, X)), StrictMono φ ∧
-      TendstoUniformlyOn (fun n t ↦ i (u (φ n) t)) (fun t ↦ if ht : t ∈ Icc a b then w ⟨t, ht⟩ else 0)
+      TendstoUniformlyOn (fun n t ↦ i (u (φ n) t)) (fun t ↦ if ht : t ∈ Icc a b then w ⟨t,
+        ht⟩ else 0)
         atTop (Icc a b) := by
   let q : ℝ := p / (p - 1)
   have hp_pos : 0 < p := by linarith
@@ -386,7 +389,8 @@ private lemma measurePreserving_sub_left' (T : ℝ) :
     MeasurePreserving (fun t : ℝ ↦ T - t) volume volume :=
   Measure.measurePreserving_sub_left (volume : Measure ℝ) T
 
-/-- Elementary convexity inequality `(a + b)^p ≤ 2^(p - 1) * (a^p + b^p)` for `a, b ≥ 0`, `p ≥ 1`. -/
+/-- Elementary convexity inequality `(a + b)^p ≤ 2^(p - 1) * (a^p + b^p)` for `a, b ≥ 0`, `p ≥ 1`.
+-/
 private lemma add_rpow_le_two_pow {a b p : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hp : 1 ≤ p) :
     (a + b) ^ p ≤ 2 ^ (p - 1) * (a ^ p + b ^ p) := by
   have hconv := (convexOn_rpow hp).2 (mem_Ici.mpr ha) (mem_Ici.mpr hb)
@@ -468,7 +472,8 @@ private lemma memLp_shift_Ioc {E : Type*} [NormedAddCommGroup E] [NormedSpace �
     ext s hs
     rw [Measure.map_apply (measurable_const_add t) hs,
       Measure.restrict_apply ((measurable_const_add t) hs), Measure.restrict_apply hs]
-    have hset : (fun r : ℝ ↦ t + r) ⁻¹' s ∩ Ioc 0 h = (fun r : ℝ ↦ t + r) ⁻¹' (Ioc t (t + h) ∩ s) := by
+    have hset : (fun r : ℝ ↦ t + r) ⁻¹' s ∩ Ioc 0 h =
+      (fun r : ℝ ↦ t + r) ⁻¹' (Ioc t (t + h) ∩ s) := by
       ext r; simp only [mem_inter_iff, mem_preimage, mem_Ioc]
       exact ⟨fun ⟨hs', h1, h2⟩ ↦ ⟨⟨by linarith, by linarith⟩, hs'⟩,
              fun ⟨⟨h1, h2⟩, hs'⟩ ↦ ⟨hs', by linarith, by linarith⟩⟩
@@ -490,7 +495,8 @@ private lemma norm_steklovFwd_le {E : Type*} [NormedAddCommGroup E] [NormedSpace
     rw [add_zero] at hcomp
     rw [hcomp, intervalIntegral.integral_of_le (by linarith : t ≤ t + h)]
     have hX0 : IntegrableOn (fun r ↦ ‖u r‖ ^ p) (Icc 0 T) volume := by
-      have h1 := hu_mem.integrable_norm_rpow (ENNReal.ofReal_pos.mpr hp_pos).ne' ENNReal.ofReal_ne_top
+      have h1 :=
+        hu_mem.integrable_norm_rpow (ENNReal.ofReal_pos.mpr hp_pos).ne' ENNReal.ofReal_ne_top
       rwa [ENNReal.toReal_ofReal hp_pos.le] at h1
     exact (setIntegral_mono_set hX0 (Eventually.of_forall fun _ ↦ by positivity)
       (Eventually.of_forall fun r hr ↦
@@ -505,7 +511,8 @@ private lemma norm_steklovFwd_le {E : Type*} [NormedAddCommGroup E] [NormedSpace
   exact le_of_not_gt fun hlt ↦ not_le_of_gt
     (Real.rpow_lt_rpow (mul_nonneg (Real.rpow_nonneg hh.le _) hM₀) hlt hp_pos) hpow
 
-/-- Uniform `(M₁ / h)`-Lipschitz bound in `X₁` on `j ∘ i ∘ steklovFwd u h` for fixed `h ∈ (0, T / 2]`. -/
+/-- Uniform `(M₁ / h)`-Lipschitz bound in `X₁` on `j ∘ i ∘ steklovFwd u h` for fixed `h ∈ (0, T /
+2]`. -/
 private lemma steklovFwd_lip_X1 {X₀ X X₁ : Type*}
     [NormedAddCommGroup X₀] [NormedSpace ℝ X₀] [CompleteSpace X₀]
     [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -547,9 +554,11 @@ private lemma steklovFwd_lip_X1 {X₀ X X₁ : Type*}
     have hi_1 : IntervalIntegrable (fun r ↦ j (i (u r))) volume t₁ t₂ :=
       hint_jiu t₁ t₂ ⟨ht₁.1, by linarith [ht₁.2]⟩ ⟨ht₂.1, by linarith [ht₂.2]⟩
     have hi_2 : IntervalIntegrable (fun r ↦ j (i (u r))) volume t₂ (t₂ + h) :=
-      hint_jiu t₂ (t₂ + h) ⟨ht₂.1, by linarith [ht₂.2]⟩ ⟨by linarith [ht₂.1], by linarith [ht₂.2, hhT]⟩
+      hint_jiu t₂ (t₂ + h) ⟨ht₂.1, by linarith [ht₂.2]⟩ ⟨by linarith [ht₂.1], by
+        linarith [ht₂.2, hhT]⟩
     have hi_3 : IntervalIntegrable (fun r ↦ j (i (u r))) volume t₁ (t₁ + h) :=
-      hint_jiu t₁ (t₁ + h) ⟨ht₁.1, by linarith [ht₁.2]⟩ ⟨by linarith [ht₁.1], by linarith [ht₁.2, hhT]⟩
+      hint_jiu t₁ (t₁ + h) ⟨ht₁.1, by linarith [ht₁.2]⟩ ⟨by linarith [ht₁.1], by
+        linarith [ht₁.2, hhT]⟩
     have hi_4 : IntervalIntegrable (fun r ↦ j (i (u r))) volume (t₁ + h) (t₂ + h) :=
       hint_jiu (t₁ + h) (t₂ + h) ⟨by linarith [ht₁.1], by linarith [ht₁.2, hhT]⟩
         ⟨by linarith [ht₂.1], by linarith [ht₂.2, hhT]⟩
@@ -619,7 +628,8 @@ private lemma steklovFwd_approx_lp {X₀ X X₁ : Type*}
     exact measure_mono_null hsub' (by rwa [hpres])
   have hmeas_S : AEStronglyMeasurable (fun t ↦ steklovFwd u h t)
       (volume.restrict (Icc 0 (T / 2))) := by
-    have hm := (hu_mem.aestronglyMeasurable.comp_quasiMeasurePreserving hqmp_add).integral_prod_right'
+    have hm :=
+      (hu_mem.aestronglyMeasurable.comp_quasiMeasurePreserving hqmp_add).integral_prod_right'
     exact (hm.const_smul h⁻¹).congr (Eventually.of_forall fun t ↦ by
       simp [steklovFwd, intervalIntegral.integral_of_le hh.le])
   have hX0_int : IntegrableOn (fun t ↦ ‖u t‖ ^ p) (Icc 0 T) volume :=
@@ -640,7 +650,8 @@ private lemma steklovFwd_approx_lp {X₀ X X₁ : Type*}
       rw [Real.norm_of_nonneg (setIntegral_nonneg measurableSet_Ioc fun _ _ ↦ norm_nonneg _)]
       have heq : ∫ s in Ioc 0 h, ‖‖u (t + s)‖ ^ p‖ = ∫ r in Ioc t (t + h), ‖u r‖ ^ p := by
         simp_rw [Real.norm_of_nonneg (Real.rpow_nonneg (norm_nonneg _) _)]
-        have hcomp := intervalIntegral.integral_comp_add_left (fun r ↦ ‖u r‖ ^ p) t (a := 0) (b := h)
+        have hcomp :=
+          intervalIntegral.integral_comp_add_left (fun r ↦ ‖u r‖ ^ p) t (a := 0) (b := h)
         rwa [add_zero, intervalIntegral.integral_of_le hh.le,
           intervalIntegral.integral_of_le (by linarith : t ≤ t + h)] at hcomp
       change ∫ s in Ioc 0 h, ‖‖u (t + s)‖ ^ p‖ ≤ M₀ ^ p
@@ -668,18 +679,21 @@ private lemma steklovFwd_approx_lp {X₀ X X₁ : Type*}
     have hpt : ∀ t ∈ Icc (0 : ℝ) (T / 2),
         ‖u t - steklovFwd u h t‖ ^ p ≤
           2 ^ (p - 1) * (‖u t‖ ^ p + h⁻¹ * ∫ s in Ioc 0 h, ‖u (t + s)‖ ^ p) := fun t ht ↦ by
-      have htri := Real.rpow_le_rpow (norm_nonneg _) (norm_sub_le (u t) (steklovFwd u h t)) hp_pos.le
+      have htri :=
+        Real.rpow_le_rpow (norm_nonneg _) (norm_sub_le (u t) (steklovFwd u h t)) hp_pos.le
       have hadd := add_rpow_le_two_pow (norm_nonneg (u t)) (norm_nonneg (steklovFwd u h t)) hp
       have hj := norm_avg_rpow_le hh hp (h1 t ht)
       dsimp only [steklovFwd] at htri hadd ⊢
       simp_rw [intervalIntegral.integral_of_le hh.le] at hj htri hadd ⊢
-      exact (htri.trans hadd).trans (mul_le_mul_of_nonneg_left (add_le_add le_rfl hj) (by positivity))
+      exact (htri.trans hadd).trans (mul_le_mul_of_nonneg_left (add_le_add le_rfl hj) (by
+        positivity))
     have hsecond : h⁻¹ * ∫ t in Icc (0 : ℝ) (T / 2), ∫ s in Ioc 0 h, ‖u (t + s)‖ ^ p ≤ M₀ ^ p := by
       rw [integral_integral_swap hprod_int]
       have hinner : ∀ s ∈ Ioc (0 : ℝ) h,
           ∫ t in Icc (0 : ℝ) (T / 2), ‖u (t + s)‖ ^ p ≤ M₀ ^ p := fun s hs ↦ by
         rw [MeasureTheory.integral_Icc_eq_integral_Ioc]
-        have hcomp := intervalIntegral.integral_comp_add_right (fun r ↦ ‖u r‖ ^ p) s (a := 0) (b := T / 2)
+        have hcomp :=
+          intervalIntegral.integral_comp_add_right (fun r ↦ ‖u r‖ ^ p) s (a := 0) (b := T / 2)
         rw [zero_add, intervalIntegral.integral_of_le (by linarith : (0 : ℝ) ≤ T / 2),
           intervalIntegral.integral_of_le (by linarith : s ≤ T / 2 + s)] at hcomp
         rw [hcomp]
@@ -712,7 +726,8 @@ private lemma steklovFwd_approx_lp {X₀ X X₁ : Type*}
           rw [← two_mul, ← mul_assoc, h2]
   -- Bound `∫_{Icc 0 (T/2)} ‖j (i (u t - steklovFwd u h t))‖^p ≤ M₁^p * h` via Tonelli.
   let F : ℝ × ℝ → ℝ := fun q ↦ if q.2 ∈ Ioc q.1 (q.1 + h) then ‖v q.2‖ else 0
-  have hF_int : Integrable F ((volume.restrict (Icc 0 (T / 2))).prod (volume.restrict (Icc 0 T))) := by
+  have hF_int : Integrable F ((volume.restrict (Icc 0 (T / 2))).prod (volume.restrict (Icc 0 T)))
+    := by
     have hmeas_S' : MeasurableSet {q : ℝ × ℝ | q.2 ∈ Ioc q.1 (q.1 + h)} :=
       (measurableSet_lt measurable_fst measurable_snd).inter
         (measurableSet_le measurable_snd (measurable_fst.add measurable_const))
@@ -803,7 +818,8 @@ private lemma steklovFwd_approx_lp {X₀ X X₁ : Type*}
               have hiff : (t < r ∧ r ≤ t + h) ↔ (r - h ≤ t ∧ t < r) :=
                 ⟨fun ⟨a, b⟩ ↦ ⟨by linarith, a⟩, fun ⟨a, b⟩ ↦ ⟨b, by linarith⟩⟩
               simp only [hiff]
-            rw [heq, setIntegral_indicator measurableSet_Ico, setIntegral_const, smul_eq_mul, mul_comm]
+            rw [heq, setIntegral_indicator measurableSet_Ico, setIntegral_const, smul_eq_mul,
+              mul_comm]
             refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
             have hto := ENNReal.toReal_mono (by simp : volume (Ico (r - h) r) ≠ ∞)
               (measure_mono (inter_subset_right (s := Icc (0 : ℝ) (T / 2)) (t := Ico (r - h) r)))
@@ -852,7 +868,8 @@ private lemma steklovFwd_approx_lp {X₀ X X₁ : Type*}
           2 ^ (p - 1) * (ε ^ p * ‖u t - steklovFwd u h t‖ ^ p +
             C ^ p * ‖j (i (u t - steklovFwd u h t))‖ ^ p) :=
         setIntegral_mono_on hint_X
-          (((hint_diff0.const_mul (ε ^ p)).add (hint_diff1.const_mul (C ^ p))).const_mul (2 ^ (p - 1)))
+          (((hint_diff0.const_mul (ε ^ p)).add (hint_diff1.const_mul (C ^ p))).const_mul
+            (2 ^ (p - 1)))
           measurableSet_Icc hpt_X
     _ = 2 ^ (p - 1) * (ε ^ p * (∫ t in Icc (0 : ℝ) (T / 2), ‖u t - steklovFwd u h t‖ ^ p) +
           C ^ p * (∫ t in Icc (0 : ℝ) (T / 2), ‖j (i (u t - steklovFwd u h t))‖ ^ p)) := by
@@ -982,7 +999,7 @@ private lemma totallyBounded_steklovFwd_lp {X₀ X X₁ : Type*}
           (Icc 0 (T / 2)) :=
         continuousOn_iff_continuous_domRestrict.mpr (g.continuous.congr fun t ↦ by
           change g t = if ht : (t : ℝ) ∈ Icc (0 : ℝ) (T / 2) then g ⟨t, ht⟩ else 0
-          rw [dif_pos t.2])
+          rw [dite_eq_left t.2])
       exact MemLp.of_bound (hcont.aestronglyMeasurable measurableSet_Icc) ‖g‖
         (by filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
             simp [ht, ContinuousMap.norm_coe_le_norm])
@@ -992,7 +1009,8 @@ private lemma totallyBounded_steklovFwd_lp {X₀ X X₁ : Type*}
   obtain ⟨g, hgFC, hdist⟩ := mem_iUnion₂.mp (hFC_cover (subset_closure (mem_range_self n)))
   rw [Metric.mem_ball] at hdist
   refine ⟨toLpC g, Finset.mem_image.mpr ⟨g, hFC_fin.mem_toFinset.mpr hgFC, rfl⟩, ?_⟩
-  have hto_ae : (toLpC g : ℝ → X) =ᵐ[μ] fun t ↦ if ht : t ∈ Icc (0 : ℝ) (T / 2) then g ⟨t, ht⟩ else 0 :=
+  have hto_ae : (toLpC g : ℝ → X) =ᵐ[μ] fun t ↦ if ht : t ∈ Icc (0 : ℝ) (T / 2) then g ⟨t,
+    ht⟩ else 0 :=
     MemLp.coeFn_toLp _
   have hle_eLp : eLpNorm (fun t ↦ i (S n t) - toLpC g t) (ENNReal.ofReal p) μ ≤
       ENNReal.ofReal (η * (T / 2) ^ (1 / p)) := by
@@ -1005,14 +1023,15 @@ private lemma totallyBounded_steklovFwd_lp {X₀ X X₁ : Type*}
         (Icc 0 (T / 2)) :=
       continuousOn_iff_continuous_domRestrict.mpr (g.continuous.congr fun t ↦ by
         change g t = if ht : (t : ℝ) ∈ Icc (0 : ℝ) (T / 2) then g ⟨t, ht⟩ else 0
-        rw [dif_pos t.2])
+        rw [dite_eq_left t.2])
     have hstep := eLpNorm_le_of_ae_bound (μ := μ) (p := ENNReal.ofReal p) (C := η)
       (((hS_cont n).sub hcont_g).aestronglyMeasurable measurableSet_Icc)
       (by filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
-          rw [Pi.sub_apply, dif_pos ht, ← dist_eq_norm]
+          rw [Pi.sub_apply, dite_eq_left ht, ← dist_eq_norm]
           exact (continuousMap_dist_coe_le_dist (fC n) g ⟨t, ht⟩).trans hdist.le)
     refine hstep.trans ?_
-    simp only [μ, Measure.restrict_apply_univ, Real.volume_Icc, sub_zero, ENNReal.toReal_ofReal hp_pos.le]
+    simp only [μ, Measure.restrict_apply_univ, Real.volume_Icc, sub_zero,
+      ENNReal.toReal_ofReal hp_pos.le]
     rw [ENNReal.ofReal_mul hη.le, mul_comm (ENNReal.ofReal η),
       ENNReal.ofReal_rpow_of_nonneg (by linarith : 0 ≤ T / 2) (by positivity)]
     simp [one_div]
@@ -1055,7 +1074,8 @@ theorem aubin_lions_lp {X₀ X X₁ : Type*}
   let μ := volume.restrict (Icc (0 : ℝ) T)
   let μL := volume.restrict (Icc (0 : ℝ) (T / 2))
   let μR := volume.restrict (Ioc (T / 2) T)
-  let f : ℕ → Lp X (ENNReal.ofReal p) μ := fun n ↦ (memLp_comp_clm i (hu_mem n)).toLp (fun t ↦ i (u n t))
+  let f : ℕ → Lp X (ENNReal.ofReal p) μ :=
+    fun n ↦ (memLp_comp_clm i (hu_mem n)).toLp (fun t ↦ i (u n t))
   -- Show `range f` is totally bounded in the complete space `Lp X p μ`.
   have htb : TotallyBounded (range f) := by
     rw [Metric.totallyBounded_iff]
@@ -1077,7 +1097,8 @@ theorem aubin_lions_lp {X₀ X X₁ : Type*}
     have happrox_val : 2 ^ (p - 1) * (2 ^ p * M₀ ^ p * ε ^ p + C ^ p * M₁ ^ p * h) < α := by
       have h1 : 2 ^ (p - 1) * 2 ^ p * M₀ ^ p * ε ^ p < α / 2 := by
         have hεp : ε ^ p = α / (2 * K₀) := by
-          dsimp only [ε]; rw [← Real.rpow_mul (by positivity), one_div_mul_cancel hp_pos.ne', Real.rpow_one]
+          dsimp only [ε];
+            rw [← Real.rpow_mul (by positivity), one_div_mul_cancel hp_pos.ne', Real.rpow_one]
         rw [hεp]
         have : 2 ^ (p - 1) * 2 ^ p * M₀ ^ p < K₀ := by dsimp [K₀]; linarith
         calc 2 ^ (p - 1) * 2 ^ p * M₀ ^ p * (α / (2 * K₀))
@@ -1100,10 +1121,12 @@ theorem aubin_lions_lp {X₀ X X₁ : Type*}
     have huRev_mem : ∀ n, MemLp (uRev n) (ENNReal.ofReal p) μ := fun n ↦ memLp_comp_sub (hu_mem n)
     have huRev_lp : ∀ n, ∫ t in Icc (0 : ℝ) T, ‖uRev n t‖ ^ p ≤ M₀ ^ p := fun n ↦ by
       rw [MeasureTheory.integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le hT.le]
-      have hcomp := intervalIntegral.integral_comp_sub_left (fun r ↦ ‖u n r‖ ^ p) T (a := 0) (b := T)
+      have hcomp :=
+        intervalIntegral.integral_comp_sub_left (fun r ↦ ‖u n r‖ ^ p) T (a := 0) (b := T)
       rw [sub_zero, sub_self] at hcomp
       change ∫ t in (0 : ℝ)..T, ‖u n (T - t)‖ ^ p ≤ M₀ ^ p
-      rw [hcomp, intervalIntegral.integral_of_le hT.le, ← MeasureTheory.integral_Icc_eq_integral_Ioc]
+      rw [hcomp, intervalIntegral.integral_of_le hT.le,
+        ← MeasureTheory.integral_Icc_eq_integral_Ioc]
       exact hu_lp n
     have hvRev_int : ∀ n, IntegrableOn (vRev n) (Icc 0 T) volume := fun n ↦ by
       have h1 : MemLp (v n) (ENNReal.ofReal 1) μ := by
@@ -1116,7 +1139,8 @@ theorem aubin_lions_lp {X₀ X X₁ : Type*}
       rw [MeasureTheory.integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le hT.le]
       have hcomp := intervalIntegral.integral_comp_sub_left (fun r ↦ ‖v n r‖) T (a := 0) (b := T)
       rw [sub_zero, sub_self] at hcomp
-      rw [hcomp, intervalIntegral.integral_of_le hT.le, ← MeasureTheory.integral_Icc_eq_integral_Ioc]
+      rw [hcomp, intervalIntegral.integral_of_le hT.le,
+        ← MeasureTheory.integral_Icc_eq_integral_Ioc]
       exact hv_l1 n
     have hftcRev : ∀ n, ∀ s ∈ Icc (0 : ℝ) T, ∀ t ∈ Icc (0 : ℝ) T,
         j (i (uRev n t)) - j (i (uRev n s)) = ∫ r in s..t, vRev n r := fun n s hs t ht ↦ by
@@ -1130,7 +1154,8 @@ theorem aubin_lions_lp {X₀ X X₁ : Type*}
       huRev_mem huRev_lp hvRev_int hvRev_l1 hftcRev (η / 6) (by positivity)
     -- Combine pairs `(yL, yR) ∈ FL ×ˢ FR` into piecewise functions in `Lp X p μ`.
     classical
-    have hmp_rev : MeasurePreserving (fun t : ℝ ↦ T - t) μR (volume.restrict (Ico (0 : ℝ) (T / 2))) := by
+    have hmp_rev : MeasurePreserving (fun t : ℝ ↦ T - t) μR
+      (volume.restrict (Ico (0 : ℝ) (T / 2))) := by
       have hvol := measurePreserving_sub_left' T
       refine ⟨measurable_const_sub T, ?_⟩
       ext s hs
@@ -1171,12 +1196,14 @@ theorem aubin_lions_lp {X₀ X X₁ : Type*}
       have hfinL : ∫⁻ t, ‖F t‖ₑ ^ p ∂μL < ∞ := by
         have hltL := hL.eLpNorm_lt_top
         rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (ENNReal.ofReal_pos.mpr hp_pos).ne'
-          ENNReal.ofReal_ne_top hL.aestronglyMeasurable, ENNReal.toReal_ofReal hp_pos.le, one_div] at hltL
+          ENNReal.ofReal_ne_top hL.aestronglyMeasurable, ENNReal.toReal_ofReal hp_pos.le,
+            one_div] at hltL
         exact (ENNReal.rpow_lt_top_iff_of_pos (inv_pos.mpr hp_pos)).mp hltL
       have hfinR : ∫⁻ t, ‖F t‖ₑ ^ p ∂μR < ∞ := by
         have hltR := hR.eLpNorm_lt_top
         rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (ENNReal.ofReal_pos.mpr hp_pos).ne'
-          ENNReal.ofReal_ne_top hR.aestronglyMeasurable, ENNReal.toReal_ofReal hp_pos.le, one_div] at hltR
+          ENNReal.ofReal_ne_top hR.aestronglyMeasurable, ENNReal.toReal_ofReal hp_pos.le,
+            one_div] at hltR
         exact (ENNReal.rpow_lt_top_iff_of_pos (inv_pos.mpr hp_pos)).mp hltR
       exact ENNReal.rpow_lt_top_of_nonneg (inv_nonneg.mpr hp_pos.le)
         (ENNReal.add_lt_top.mpr ⟨hfinL, hfinR⟩).ne
@@ -1218,13 +1245,16 @@ theorem aubin_lions_lp {X₀ X X₁ : Type*}
       rw [Measure.restrict_apply ((measurable_add hs).preimage measurable_prodMk_left)]
       exact measure_mono_null hsub' (by rwa [hpres])
     have hm_SL : AEStronglyMeasurable (fun t ↦ i (steklovFwd (u n) h t)) μL := by
-      have hm := ((hu_mem n).aestronglyMeasurable.comp_quasiMeasurePreserving hqmp_fwd).integral_prod_right'
+      have hm :=
+        ((hu_mem n).aestronglyMeasurable.comp_quasiMeasurePreserving hqmp_fwd).integral_prod_right'
       have hmS : AEStronglyMeasurable (fun t ↦ steklovFwd (u n) h t) μL :=
         (hm.const_smul h⁻¹).congr (Eventually.of_forall fun t ↦ by
           simp [steklovFwd, intervalIntegral.integral_of_le hh.le])
       exact i.continuous.comp_aestronglyMeasurable hmS
     have hm_SR : AEStronglyMeasurable (fun t ↦ i (steklovFwd (uRev n) h (T - t))) μR := by
-      have hm := ((huRev_mem n).aestronglyMeasurable.comp_quasiMeasurePreserving hqmp_fwd).integral_prod_right'
+      have hm :=
+        ((huRev_mem n).aestronglyMeasurable.comp_quasiMeasurePreserving
+          hqmp_fwd).integral_prod_right'
       have hmS : AEStronglyMeasurable (fun s ↦ i (steklovFwd (uRev n) h s)) μL :=
         i.continuous.comp_aestronglyMeasurable ((hm.const_smul h⁻¹).congr
           (Eventually.of_forall fun t ↦ by
@@ -1246,7 +1276,9 @@ theorem aubin_lions_lp {X₀ X X₁ : Type*}
     have hmem_SR : MemLp (fun t ↦ i (steklovFwd (uRev n) h (T - t))) (ENNReal.ofReal p) μR := by
       have hm_rev : MemLp (fun s ↦ i (steklovFwd (uRev n) h s)) (ENNReal.ofReal p) μL :=
         MemLp.of_bound (by
-          have hm := ((huRev_mem n).aestronglyMeasurable.comp_quasiMeasurePreserving hqmp_fwd).integral_prod_right'
+          have hm :=
+            ((huRev_mem n).aestronglyMeasurable.comp_quasiMeasurePreserving
+              hqmp_fwd).integral_prod_right'
           exact i.continuous.comp_aestronglyMeasurable ((hm.const_smul h⁻¹).congr
             (Eventually.of_forall fun t ↦ by
               simp [steklovFwd, intervalIntegral.integral_of_le hh.le])))
@@ -1273,11 +1305,13 @@ theorem aubin_lions_lp {X₀ X X₁ : Type*}
         refine setIntegral_congr_fun measurableSet_Ioc fun t ht ↦ ?_
         have hnot : ¬ t ≤ T / 2 := not_le_of_gt ht.1
         simp [diff1, gFn, hnot, uRev]
-      rw [heq, MeasureTheory.integral_Ico_eq_integral_Ioc, ← MeasureTheory.integral_Icc_eq_integral_Ioc]
+      rw [heq, MeasureTheory.integral_Ico_eq_integral_Ioc,
+        ← MeasureTheory.integral_Icc_eq_integral_Ioc]
       exact hap.trans_lt happrox_val
     have hm_d1L : AEStronglyMeasurable diff1 μL :=
       (((memLp_comp_clm i (hu_mem n)).mono_measure (Measure.restrict_mono
-        (Icc_subset_Icc le_rfl (by linarith : T / 2 ≤ T)) le_rfl)).aestronglyMeasurable.sub hm_SL).congr
+        (Icc_subset_Icc le_rfl (by
+          linarith : T / 2 ≤ T)) le_rfl)).aestronglyMeasurable.sub hm_SL).congr
         (by filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht; simp [diff1, gFn, ht.2])
     have hm_d1R : AEStronglyMeasurable diff1 μR :=
       (((memLp_comp_clm i (hu_mem n)).mono_measure (Measure.restrict_mono
@@ -1311,7 +1345,8 @@ theorem aubin_lions_lp {X₀ X X₁ : Type*}
           simp [diff1, gFn, not_le_of_gt ht.1])
       have hL_le : ∫⁻ t, ‖diff1 t‖ₑ ^ p ∂μL ≤ ENNReal.ofReal α := by
         have hint : Integrable (fun t ↦ ‖diff1 t‖ ^ p) μL := by
-          have h1 := hmem_d1L.integrable_norm_rpow (ENNReal.ofReal_pos.mpr hp_pos).ne' ENNReal.ofReal_ne_top
+          have h1 :=
+            hmem_d1L.integrable_norm_rpow (ENNReal.ofReal_pos.mpr hp_pos).ne' ENNReal.ofReal_ne_top
           rwa [ENNReal.toReal_ofReal hp_pos.le] at h1
         have heq : ∫⁻ t, ‖diff1 t‖ₑ ^ p ∂μL = ENNReal.ofReal (∫ t, ‖diff1 t‖ ^ p ∂μL) := by
           rw [ofReal_integral_eq_lintegral_ofReal hint (Eventually.of_forall fun _ ↦ by positivity)]
@@ -1320,7 +1355,8 @@ theorem aubin_lions_lp {X₀ X X₁ : Type*}
         rw [heq]; exact ENNReal.ofReal_le_ofReal h1_L.le
       have hR_le : ∫⁻ t, ‖diff1 t‖ₑ ^ p ∂μR ≤ ENNReal.ofReal α := by
         have hint : Integrable (fun t ↦ ‖diff1 t‖ ^ p) μR := by
-          have h1 := hmem_d1R.integrable_norm_rpow (ENNReal.ofReal_pos.mpr hp_pos).ne' ENNReal.ofReal_ne_top
+          have h1 :=
+            hmem_d1R.integrable_norm_rpow (ENNReal.ofReal_pos.mpr hp_pos).ne' ENNReal.ofReal_ne_top
           rwa [ENNReal.toReal_ofReal hp_pos.le] at h1
         have heq : ∫⁻ t, ‖diff1 t‖ₑ ^ p ∂μR = ENNReal.ofReal (∫ t, ‖diff1 t‖ ^ p ∂μR) := by
           rw [ofReal_integral_eq_lintegral_ofReal hint (Eventually.of_forall fun _ ↦ by positivity)]
@@ -1339,10 +1375,13 @@ theorem aubin_lions_lp {X₀ X X₁ : Type*}
     have htot2 : eLpNorm diff2 (ENNReal.ofReal p) μ ≤ ENNReal.ofReal (η / 3) := by
       have hm_SRev : AEStronglyMeasurable (fun s ↦ i (steklovFwd (uRev n) h s) - yR s)
           (volume.restrict (Ico (0 : ℝ) (T / 2))) := by
-        have hm := ((huRev_mem n).aestronglyMeasurable.comp_quasiMeasurePreserving hqmp_fwd).integral_prod_right'
+        have hm :=
+          ((huRev_mem n).aestronglyMeasurable.comp_quasiMeasurePreserving
+            hqmp_fwd).integral_prod_right'
         have hmS : AEStronglyMeasurable (fun s ↦ i (steklovFwd (uRev n) h s)) μL :=
           i.continuous.comp_aestronglyMeasurable ((hm.const_smul h⁻¹).congr
-            (Eventually.of_forall fun t ↦ by simp [steklovFwd, intervalIntegral.integral_of_le hh.le]))
+            (Eventually.of_forall fun t ↦ by
+              simp [steklovFwd, intervalIntegral.integral_of_le hh.le]))
         exact (hmS.sub (Lp.aestronglyMeasurable yR)).mono_measure hμR_le
       have hdL' : eLpNorm diff2 (ENNReal.ofReal p) μL < ENNReal.ofReal (η / 6) := by
         have heq : eLpNorm diff2 (ENNReal.ofReal p) μL =

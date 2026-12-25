@@ -12,7 +12,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 Exercises `ehrling_lemma`, `aubin_lions_continuous`, and `aubin_lions_lp` on a concrete
 finite-dimensional triple `ℝ →[id] ℝ →[id] ℝ` (verifying signatures, injectivity/compactness
-instantiation, and Bochner-FTC hypotheses with zero `sorry`).
+instantiation, and Bochner-FTC hypotheses with complete proofs).
 -/
 
 open Filter MeasureTheory Set Topology OptimizationDynamics

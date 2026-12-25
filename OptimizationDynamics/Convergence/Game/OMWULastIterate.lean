@@ -12,8 +12,6 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Meta.Taxonomy
 
-set_option linter.style.longFile 1600
-
 /-!
 # OMWU Last-Iterate Convergence on Zero-Sum Bilinear Games
 
@@ -43,6 +41,8 @@ optimistic FTRL coincides identically with optimistic mirror descent / OMWU).
 * `[rakhlin2013]`, `[daskalakis2018]`, `[mertikopoulos2018]`, `[mertikopoulos2019]`, `[wei2021]`
 * Missing keys for integrator: `daskalakis2019`, `lee2021`, `cai2022`.
 -/
+
+set_option linter.style.longFile 1600
 
 @[expose] public section
 

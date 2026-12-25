@@ -72,7 +72,7 @@ example (c : ℝ) :
     ∀ ε > 0, ∃ J₀ : ℕ, ∀ j ≥ J₀, ∀ n : ℕ, (n : ℝ) * h j ≤ 1 → ∀ y ∈ nodes j,
       |V j n y - relaxedUpper 1 nodes h V ((n : ℝ) * h j) y| < ε := by
   intro K nodes h V
-  have hg : IsRefiningGrid K nodes h :=
+  have hg : IsRefiningMultidimGrid K nodes h :=
     ⟨fun _ ↦ subset_rfl, fun _ ↦ finite_singleton 0,
       fun j ↦ by positivity, tendsto_one_div_add_atTop_nhds_zero_nat,
       ⟨fun _ ↦ 0, tendsto_const_nhds, fun _ x hx ↦ ⟨0, rfl, by

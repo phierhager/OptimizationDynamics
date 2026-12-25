@@ -50,7 +50,7 @@ variable {H : Type*} [NormedAddCommGroup H]
 
 /-- A refining sequence of finite spatial node sets covering a compact domain `K ⊆ H` with
 vanishing mesh size `η j → 0` and positive time steps `h j → 0`. -/
-structure IsRefiningGrid (K : Set H) (nodes : ℕ → Set H) (h : ℕ → ℝ) : Prop where
+structure IsRefiningMultidimGrid (K : Set H) (nodes : ℕ → Set H) (h : ℕ → ℝ) : Prop where
   /-- Every node lies in the spatial domain `K`. -/
   subset : ∀ j, nodes j ⊆ K
   /-- Each spatial grid level has finitely many nodes. -/
@@ -117,7 +117,7 @@ private def nearbyVals (T : ℝ) (nodes : ℕ → Set H) (h : ℕ → ℝ) (V : 
     ‖y - x‖ < 1 / (m + 1 : ℝ) ∧ r = V j n y }
 
 private theorem nearbyVals_nonempty {K : Set H} {T : ℝ} {nodes : ℕ → Set H} {h : ℕ → ℝ}
-    {V : ℕ → ℕ → H → ℝ} (hg : IsRefiningGrid K nodes h)
+    {V : ℕ → ℕ → H → ℝ} (hg : IsRefiningMultidimGrid K nodes h)
     {t : ℝ} (ht : t ∈ Icc 0 T) {x : H} (hx : x ∈ K) (m : ℕ) :
     (nearbyVals T nodes h V t x m).Nonempty := by
   obtain ⟨η, hη_tend, hη_mesh⟩ := hg.mesh
@@ -146,7 +146,7 @@ private theorem nearbyVals_bddAbove {T R : ℝ} {nodes : ℕ → Set H} {h : ℕ
   exact (le_abs_self _).trans (hV j n hnt y hy)
 
 private theorem nearbyVals_sSup_ge {K : Set H} {T R : ℝ} {nodes : ℕ → Set H} {h : ℕ → ℝ}
-    {V : ℕ → ℕ → H → ℝ} (hg : IsRefiningGrid K nodes h)
+    {V : ℕ → ℕ → H → ℝ} (hg : IsRefiningMultidimGrid K nodes h)
     (hV : ∀ j (n : ℕ), (n : ℝ) * h j ≤ T → ∀ x ∈ nodes j, |V j n x| ≤ R)
     {t : ℝ} (ht : t ∈ Icc 0 T) {x : H} (hx : x ∈ K) (m : ℕ) :
     -R ≤ sSup (nearbyVals T nodes h V t x m) := by
@@ -156,7 +156,7 @@ private theorem nearbyVals_sSup_ge {K : Set H} {T R : ℝ} {nodes : ℕ → Set 
 
 /-- Upper semicontinuity of the upper half-relaxed limit on `[0, T] × K`. -/
 theorem relaxedUpper_upperSemicontinuousOn {K : Set H} {T R : ℝ} {nodes : ℕ → Set H}
-    {h : ℕ → ℝ} {V : ℕ → ℕ → H → ℝ} (hg : IsRefiningGrid K nodes h)
+    {h : ℕ → ℝ} {V : ℕ → ℕ → H → ℝ} (hg : IsRefiningMultidimGrid K nodes h)
     (hV : ∀ j (n : ℕ), (n : ℝ) * h j ≤ T → ∀ x ∈ nodes j, |V j n x| ≤ R) :
     UpperSemicontinuousOn (Function.uncurry (relaxedUpper T nodes h V)) (Icc 0 T ×ˢ K) := by
   intro q hq y hy
@@ -205,7 +205,7 @@ theorem relaxedUpper_upperSemicontinuousOn {K : Set H} {T R : ℝ} {nodes : ℕ 
 
 /-- Lower semicontinuity of the lower half-relaxed limit on `[0, T] × K`. -/
 theorem relaxedLower_lowerSemicontinuousOn {K : Set H} {T R : ℝ} {nodes : ℕ → Set H}
-    {h : ℕ → ℝ} {V : ℕ → ℕ → H → ℝ} (hg : IsRefiningGrid K nodes h)
+    {h : ℕ → ℝ} {V : ℕ → ℕ → H → ℝ} (hg : IsRefiningMultidimGrid K nodes h)
     (hV : ∀ j (n : ℕ), (n : ℝ) * h j ≤ T → ∀ x ∈ nodes j, |V j n x| ≤ R) :
     LowerSemicontinuousOn (Function.uncurry (relaxedLower T nodes h V)) (Icc 0 T ×ˢ K) := by
   have hneg : ∀ j (n : ℕ), (n : ℝ) * h j ≤ T → ∀ x ∈ nodes j, |-V j n x| ≤ R :=
@@ -215,7 +215,7 @@ theorem relaxedLower_lowerSemicontinuousOn {K : Set H} {T R : ℝ} {nodes : ℕ 
 
 /-- `relaxedLower ≤ relaxedUpper` everywhere on `[0, T] × K`. -/
 theorem relaxedLower_le_relaxedUpper {K : Set H} {T R : ℝ} {nodes : ℕ → Set H}
-    {h : ℕ → ℝ} {V : ℕ → ℕ → H → ℝ} (hg : IsRefiningGrid K nodes h)
+    {h : ℕ → ℝ} {V : ℕ → ℕ → H → ℝ} (hg : IsRefiningMultidimGrid K nodes h)
     (hV : ∀ j (n : ℕ), (n : ℝ) * h j ≤ T → ∀ x ∈ nodes j, |V j n x| ≤ R)
     {t : ℝ} (ht : t ∈ Icc 0 T) {x : H} (hx : x ∈ K) :
     relaxedLower T nodes h V t x ≤ relaxedUpper T nodes h V t x := by
@@ -270,7 +270,7 @@ theorem relaxedLower_le_relaxedUpper {K : Set H} {T R : ℝ} {nodes : ℕ → Se
 /-- Uniform upper bound of grid values by any continuous function strictly above `relaxedUpper`
 on a compact set `S ⊆ [0, T] × K`. -/
 theorem relaxedUpper_uniform {K : Set H} {T R : ℝ} {nodes : ℕ → Set H} {h : ℕ → ℝ}
-    {V : ℕ → ℕ → H → ℝ} (hg : IsRefiningGrid K nodes h)
+    {V : ℕ → ℕ → H → ℝ} (hg : IsRefiningMultidimGrid K nodes h)
     (hV : ∀ j (n : ℕ), (n : ℝ) * h j ≤ T → ∀ x ∈ nodes j, |V j n x| ≤ R)
     {S : Set (ℝ × H)} (hSc : IsCompact S) (hSK : S ⊆ Icc 0 T ×ˢ K)
     {g : ℝ × H → ℝ} (hgcont : ContinuousOn g S) {C : ℝ}
@@ -378,7 +378,7 @@ one-step scheme on a compact cylinder `[0, T] × K`. -/
 theorem upperHalfRelaxedLimit_isSubsolution {K : Set H} {T : ℝ} {J : Set ℝ} {X : Set H}
     {nodes : ℕ → Set H} {h : ℕ → ℝ} {V : ℕ → ℕ → H → ℝ}
     {F : H → ℝ → H → ℝ} {step : ℕ → (H → ℝ) → H → ℝ}
-    (hg : IsRefiningGrid K nodes h) (hKc : IsCompact K)
+    (hg : IsRefiningMultidimGrid K nodes h) (hKc : IsCompact K)
     (hJK : J ⊆ Ioc 0 T) (hXK : X ⊆ K)
     (hV : IsStable T nodes h V) (hm : IsMonotoneStep nodes step)
     (hc : IsConsistentOn F J X nodes h step)
@@ -589,7 +589,7 @@ and PDE. -/
 theorem lowerHalfRelaxedLimit_isSupersolution {K : Set H} {T : ℝ} {J : Set ℝ} {X : Set H}
     {nodes : ℕ → Set H} {h : ℕ → ℝ} {V : ℕ → ℕ → H → ℝ}
     {F : H → ℝ → H → ℝ} {step : ℕ → (H → ℝ) → H → ℝ}
-    (hg : IsRefiningGrid K nodes h) (hKc : IsCompact K)
+    (hg : IsRefiningMultidimGrid K nodes h) (hKc : IsCompact K)
     (hJK : J ⊆ Ioc 0 T) (hXK : X ⊆ K)
     (hV : IsStable T nodes h V) (hm : IsMonotoneStep nodes step)
     (hc : IsConsistentOn F J X nodes h step)
@@ -650,7 +650,7 @@ omit [InnerProductSpace ℝ H] in
 on `[0, T] × K`. -/
 theorem tendstoUniformlyOn_grid_of_relaxed_comparison {K : Set H} {T : ℝ}
     {nodes : ℕ → Set H} {h : ℕ → ℝ} {V : ℕ → ℕ → H → ℝ}
-    (hg : IsRefiningGrid K nodes h) (hKc : IsCompact K) (hV : IsStable T nodes h V)
+    (hg : IsRefiningMultidimGrid K nodes h) (hKc : IsCompact K) (hV : IsStable T nodes h V)
     (hcomp : ∀ z ∈ Icc 0 T ×ˢ K,
       relaxedUpper T nodes h V z.1 z.2 ≤ relaxedLower T nodes h V z.1 z.2) :
     ContinuousOn (Function.uncurry (relaxedUpper T nodes h V)) (Icc 0 T ×ˢ K) ∧
@@ -695,7 +695,7 @@ time-marching schemes on a compact cylinder `[0, T] × K ⊆ ℝ × H`. -/
 theorem barlesSouganidis_uniform_grid_convergence_multidim {K : Set H} {T : ℝ}
     {J : Set ℝ} {X : Set H} {nodes : ℕ → Set H} {h : ℕ → ℝ} {V : ℕ → ℕ → H → ℝ}
     {F : H → ℝ → H → ℝ} {step : ℕ → (H → ℝ) → H → ℝ}
-    (hg : IsRefiningGrid K nodes h) (hKc : IsCompact K)
+    (hg : IsRefiningMultidimGrid K nodes h) (hKc : IsCompact K)
     (hJK : J ⊆ Ioc 0 T) (hXK : X ⊆ K)
     (hV : IsStable T nodes h V) (hm : IsMonotoneStep nodes step)
     (hc : IsConsistentOn F J X nodes h step)

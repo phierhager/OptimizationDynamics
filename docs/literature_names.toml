@@ -3934,6 +3934,20 @@
 "OptimizationDynamics.DifferentialGame.hjb_continuous_value_iff_dpp_and_viscosity" = "Unification of classical HJB verification, Bellman DPP, and viscosity solutions"
 "OptimizationDynamics.DifferentialGame.hjb_time_discretized_bellman_operator_convergence" = "Monotonicity, shift equivariance, and consistency error of discrete Bellman operators"
 
+"OptimizationDynamics.FiniteAvgMDP.blackwell_optimal_implies_multichain_gain_and_bias_optimal" = "Blackwell optimality implies multichain gain and bias optimality"
+"OptimizationDynamics.FiniteAvgMDP.exists_blackwell_optimal_policy" = "Existence of a deterministic Blackwell-optimal stationary policy"
+"OptimizationDynamics.FiniteAvgMDP.exists_multichain_acoe_solution" = "Existence of a solution to the multichain average-cost optimality equations"
+"OptimizationDynamics.FiniteAvgMDP.multichain_policy_eval_eq" = "Multichain policy evaluation equations for gain and bias"
+"OptimizationDynamics.FiniteAvgMDP.policyValue_laurent_expansion" = "Laurent expansion of discounted finite MDP policy values"
+"OptimizationDynamics.PDE.Parabolic.backwardEuler_homogeneous_error_le" = "O(τ) backward Euler error estimate for parabolic evolutions"
+"OptimizationDynamics.PDE.Parabolic.backwardEuler_semigroup_domain_error_le" = "O(τ) backward Euler error on variational semigroup domain trajectories"
+"OptimizationDynamics.PDE.Parabolic.crankNicolson_energy_identity" = "Discrete energy dissipation identity for Crank–Nicolson"
+"OptimizationDynamics.PDE.Parabolic.crankNicolson_homogeneous_error_le" = "O(τ²) Crank–Nicolson error estimate for parabolic evolutions"
+"OptimizationDynamics.PDE.Parabolic.crankNicolson_semigroup_domain_error_le" = "O(τ²) Crank–Nicolson error on variational semigroup domain trajectories"
+"OptimizationDynamics.PDE.Parabolic.resolventH_energy_identity" = "Discrete energy dissipation identity for backward Euler"
+"OptimizationDynamics.exists_unique_cesaroLimit" = "Existence and uniqueness of the Cesàro limit of a finite stochastic matrix"
+"OptimizationDynamics.resolvent_laurent_expansion" = "Laurent series expansion of the discounted Markov resolvent"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

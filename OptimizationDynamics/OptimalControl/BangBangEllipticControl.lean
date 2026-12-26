@@ -43,7 +43,6 @@ Tröltzsch (2010, Ch. 2.8) / Casas (2012) / Wachsmuth (2013) bang-bang structura
 * [evans2010]
 * [brezis2011]
 * [casasm1986]
-* [lions1979]
 -/
 
 @[expose] public section

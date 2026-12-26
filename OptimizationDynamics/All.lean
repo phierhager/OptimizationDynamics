@@ -343,6 +343,7 @@ public import OptimizationDynamics.Convex.SimplexAlgorithm
 public import OptimizationDynamics.Convex.VolumetricCuttingPlane
 public import OptimizationDynamics.ConvexOptimization
 public import OptimizationDynamics.DecisionProcess.Finite.ActionValue
+public import OptimizationDynamics.DecisionProcess.Finite.ApproxDPBounds
 public import OptimizationDynamics.DecisionProcess.Finite.AverageCostMDP
 public import OptimizationDynamics.DecisionProcess.Finite.Basic
 public import OptimizationDynamics.DecisionProcess.Finite.Blackwell
@@ -350,12 +351,14 @@ public import OptimizationDynamics.DecisionProcess.Finite.ConstrainedMDP
 public import OptimizationDynamics.DecisionProcess.Finite.HistoryOptimality
 public import OptimizationDynamics.DecisionProcess.Finite.HistoryVerification
 public import OptimizationDynamics.DecisionProcess.Finite.MarginalFlow
+public import OptimizationDynamics.DecisionProcess.Finite.NaturalPolicyGradient
 public import OptimizationDynamics.DecisionProcess.Finite.Occupancy
 public import OptimizationDynamics.DecisionProcess.Finite.OccupancyGeometry
 public import OptimizationDynamics.DecisionProcess.Finite.OccupancyPolicy
 public import OptimizationDynamics.DecisionProcess.Finite.Optimality
 public import OptimizationDynamics.DecisionProcess.Finite.PolicyGradient
 public import OptimizationDynamics.DecisionProcess.Finite.PolicyGradientDomination
+public import OptimizationDynamics.DecisionProcess.Finite.TDLambda
 public import OptimizationDynamics.DecisionProcess.General.ActionValue
 public import OptimizationDynamics.DecisionProcess.General.ApproxDP
 public import OptimizationDynamics.DecisionProcess.General.AverageRewardMDP
@@ -408,6 +411,7 @@ public import OptimizationDynamics.Dynamics.Consensus
 public import OptimizationDynamics.Dynamics.CoordinateRestartSchedule
 public import OptimizationDynamics.Dynamics.CrandallLiggett
 public import OptimizationDynamics.Dynamics.CyclicBlockCoordinate
+public import OptimizationDynamics.Dynamics.DahlquistAStability
 public import OptimizationDynamics.Dynamics.DiscreteContinuousApprox
 public import OptimizationDynamics.Dynamics.Exp3
 public import OptimizationDynamics.Dynamics.FISTA
@@ -428,6 +432,7 @@ public import OptimizationDynamics.Dynamics.FrankWolfe.LineSearch
 public import OptimizationDynamics.Dynamics.FrankWolfe.ShortStep
 public import OptimizationDynamics.Dynamics.FrankWolfe.ShortStepSmooth
 public import OptimizationDynamics.Dynamics.FrankWolfe.Smooth
+public import OptimizationDynamics.Dynamics.GMRESAndArnoldi
 public import OptimizationDynamics.Dynamics.GlobalAttractors
 public import OptimizationDynamics.Dynamics.GradientDescent
 public import OptimizationDynamics.Dynamics.GradientFlow
@@ -446,6 +451,7 @@ public import OptimizationDynamics.Dynamics.Inertial
 public import OptimizationDynamics.Dynamics.Inertial.Bregman
 public import OptimizationDynamics.Dynamics.InvariantManifolds
 public import OptimizationDynamics.Dynamics.Langevin
+public import OptimizationDynamics.Dynamics.LaxRichtmyer
 public import OptimizationDynamics.Dynamics.LimitSet
 public import OptimizationDynamics.Dynamics.LinearStability
 public import OptimizationDynamics.Dynamics.Linearization
@@ -541,6 +547,7 @@ public import OptimizationDynamics.Dynamics.Splitting.DouglasRachford
 public import OptimizationDynamics.Dynamics.Splitting.ForwardBackwardForward
 public import OptimizationDynamics.Dynamics.Splitting.ProximalAlternating
 public import OptimizationDynamics.Dynamics.Splitting.ProximalGradient
+public import OptimizationDynamics.Dynamics.SteihaugTrustRegion
 public import OptimizationDynamics.Dynamics.StochasticApproximation
 public import OptimizationDynamics.Dynamics.StochasticApproximation.AffinePath
 public import OptimizationDynamics.Dynamics.StochasticApproximation.ChainTransitive
@@ -912,11 +919,14 @@ public import OptimizationDynamics.Game.Learning.ClassicalPopulationDynamics
 public import OptimizationDynamics.Game.Learning.CounterfactualRegret
 public import OptimizationDynamics.Game.Learning.EvolutionaryDynamics
 public import OptimizationDynamics.Game.Learning.EvolutionaryESS
+public import OptimizationDynamics.Game.Learning.EvolutionaryFolkTheorem
+public import OptimizationDynamics.Game.Learning.FTRLZeroSumHamiltonian
 public import OptimizationDynamics.Game.Learning.FictitiousPlay
 public import OptimizationDynamics.Game.Learning.GeneralFTRL
 public import OptimizationDynamics.Game.Learning.LastIterateGames
 public import OptimizationDynamics.Game.Learning.RegretMatching
 public import OptimizationDynamics.Game.Learning.SmoothPriceOfAnarchy
+public import OptimizationDynamics.Game.Learning.SwapRegretAndCE
 public import OptimizationDynamics.Game.Learning.TimescaleAndNonconvergence
 public import OptimizationDynamics.Game.Logit
 public import OptimizationDynamics.Game.MatrixValue
@@ -983,6 +993,7 @@ public import OptimizationDynamics.Game.StackelbergGeneral
 public import OptimizationDynamics.Game.StaticExistenceInfinite
 public import OptimizationDynamics.Game.Stochastic.Approximate
 public import OptimizationDynamics.Game.Stochastic.AsymptoticValue
+public import OptimizationDynamics.Game.Stochastic.AumannMaschler
 public import OptimizationDynamics.Game.Stochastic.AverageAndApproxGames
 public import OptimizationDynamics.Game.Stochastic.Basic
 public import OptimizationDynamics.Game.Stochastic.BestResponseNash
@@ -1098,7 +1109,10 @@ public import OptimizationDynamics.Nonconvex.DCAAndMajorization
 public import OptimizationDynamics.Nonconvex.DCAGeneral
 public import OptimizationDynamics.Nonconvex.DavisDrusvyatskiyStochastic
 public import OptimizationDynamics.Nonconvex.ERealMoreau
+public import OptimizationDynamics.Nonconvex.EkelandCaristi
 public import OptimizationDynamics.Nonconvex.GeneralCriticality
+public import OptimizationDynamics.Nonconvex.KurdykaLojasiewicz
+public import OptimizationDynamics.Nonconvex.LyusternikGraves
 public import OptimizationDynamics.Nonconvex.NonsmoothSecondOrder
 public import OptimizationDynamics.Nonconvex.ProxRegularityAndTilt
 public import OptimizationDynamics.Nonconvex.QuasiNewtonPotential
@@ -1114,6 +1128,7 @@ public import OptimizationDynamics.Operator.BregmanRegularization
 public import OptimizationDynamics.Operator.BregmanResolvent
 public import OptimizationDynamics.Operator.BrezisEkeland
 public import OptimizationDynamics.Operator.BrowderMinty
+public import OptimizationDynamics.Operator.CGNERegularization
 public import OptimizationDynamics.Operator.CyclicMonotone
 public import OptimizationDynamics.Operator.GraphClosedness
 public import OptimizationDynamics.Operator.InterpolationGram
@@ -1134,6 +1149,7 @@ public import OptimizationDynamics.Operator.SmoothInterpolation
 public import OptimizationDynamics.Operator.SpectralRegularization
 public import OptimizationDynamics.Operator.StrongSmoothInterpolation
 public import OptimizationDynamics.Operator.Tikhonov
+public import OptimizationDynamics.Operator.TotalVariationROF1D
 public import OptimizationDynamics.Operator.VariableMetricSplitting
 public import OptimizationDynamics.Operator.Yosida
 public import OptimizationDynamics.OptimalControl.AdmissibleSemigroup
@@ -1155,6 +1171,7 @@ public import OptimizationDynamics.OptimalControl.FilippovCesari
 public import OptimizationDynamics.OptimalControl.FilippovCesariAdvanced
 public import OptimizationDynamics.OptimalControl.FiniteHorizon
 public import OptimizationDynamics.OptimalControl.FiniteHorizonCost
+public import OptimizationDynamics.OptimalControl.FullerChattering
 public import OptimizationDynamics.OptimalControl.GeneralSystem
 public import OptimizationDynamics.OptimalControl.HJB
 public import OptimizationDynamics.OptimalControl.HJBComparison
@@ -1211,6 +1228,7 @@ public import OptimizationDynamics.OptimalControl.SobolevEvolution
 public import OptimizationDynamics.OptimalControl.SobolevGame
 public import OptimizationDynamics.OptimalControl.SobolevStateConstraints
 public import OptimizationDynamics.OptimalControl.SparsePDEControl
+public import OptimizationDynamics.OptimalControl.SpectralShapeOpt
 public import OptimizationDynamics.OptimalControl.Stochastic.AdmissibleControl
 public import OptimizationDynamics.OptimalControl.Stochastic.BDGAndMartingaleProblem
 public import OptimizationDynamics.OptimalControl.Stochastic.BSDE
@@ -1227,8 +1245,10 @@ public import OptimizationDynamics.OptimalControl.Stochastic.GExpectation
 public import OptimizationDynamics.OptimalControl.Stochastic.GeneratorHJB
 public import OptimizationDynamics.OptimalControl.Stochastic.ItoFormulaPathwiseTD
 public import OptimizationDynamics.OptimalControl.Stochastic.ItoProduct
+public import OptimizationDynamics.OptimalControl.Stochastic.KalmanBucyFilter
 public import OptimizationDynamics.OptimalControl.Stochastic.KalmanSeparation
 public import OptimizationDynamics.OptimalControl.Stochastic.KhasminskiiAndJump
+public import OptimizationDynamics.OptimalControl.Stochastic.KushnerDupuis
 public import OptimizationDynamics.OptimalControl.Stochastic.LevyAndStratonovich
 public import OptimizationDynamics.OptimalControl.Stochastic.LevyCharAndKazamaki
 public import OptimizationDynamics.OptimalControl.Stochastic.LinearQuadraticGaussian
@@ -1288,6 +1308,8 @@ public import OptimizationDynamics.OptimalControl.Stochastic.TimeDependentDynkin
 public import OptimizationDynamics.OptimalControl.Stochastic.WeakStrongEquivalence
 public import OptimizationDynamics.OptimalControl.Stochastic.WeakStrongMultidim
 public import OptimizationDynamics.OptimalControl.Stochastic.WienerMRT
+public import OptimizationDynamics.OptimalControl.Stochastic.WongZakaiCorrection
+public import OptimizationDynamics.OptimalControl.TimeOptimalControl
 public import OptimizationDynamics.OptimalControl.TonelliCesariHelpers
 public import OptimizationDynamics.OptimalControl.TonelliCesariUnbounded
 public import OptimizationDynamics.OptimalControl.TopologicalDerivative
@@ -1308,11 +1330,13 @@ public import OptimizationDynamics.PDE.Elliptic.AubinNitsche
 public import OptimizationDynamics.PDE.Elliptic.Bessel
 public import OptimizationDynamics.PDE.Elliptic.BoxSobolev
 public import OptimizationDynamics.PDE.Elliptic.BoxSobolev1D
+public import OptimizationDynamics.PDE.Elliptic.CrouzeixRaviart2D
 public import OptimizationDynamics.PDE.Elliptic.DiscontinuousGalerkin1D
 public import OptimizationDynamics.PDE.Elliptic.FortinAndPrecond
 public import OptimizationDynamics.PDE.Elliptic.Galerkin
 public import OptimizationDynamics.PDE.Elliptic.HomogenizationBounds
 public import OptimizationDynamics.PDE.Elliptic.KKTPreconditioning
+public import OptimizationDynamics.PDE.Elliptic.MaximumPrincipleHopf
 public import OptimizationDynamics.PDE.Elliptic.Mixed1DP1P0
 public import OptimizationDynamics.PDE.Elliptic.MixedEllipticControl
 public import OptimizationDynamics.PDE.Elliptic.MixedVariational
@@ -1325,6 +1349,7 @@ public import OptimizationDynamics.PDE.Elliptic.Semilinear
 public import OptimizationDynamics.PDE.Elliptic.SobolevW1p1D
 public import OptimizationDynamics.PDE.Elliptic.Stokes
 public import OptimizationDynamics.PDE.Elliptic.TorusSobolev
+public import OptimizationDynamics.PDE.Elliptic.TwoGridMultigrid1D
 public import OptimizationDynamics.PDE.Elliptic.Variational
 public import OptimizationDynamics.PDE.HamiltonJacobi.AubryMather
 public import OptimizationDynamics.PDE.HamiltonJacobi.Homogenization
@@ -1350,6 +1375,7 @@ public import OptimizationDynamics.PDE.Parabolic.HeatNullControllability1D
 public import OptimizationDynamics.PDE.Parabolic.LebeauRobbiano
 public import OptimizationDynamics.PDE.Parabolic.LionsMagenesTrace
 public import OptimizationDynamics.PDE.Parabolic.NavierStokesEvolution
+public import OptimizationDynamics.PDE.Parabolic.ParabolicMaxPrinciple
 public import OptimizationDynamics.PDE.Parabolic.PorousMedium1D
 public import OptimizationDynamics.PDE.Parabolic.Semilinear
 public import OptimizationDynamics.PDE.Parabolic.TimeStepping
@@ -1373,12 +1399,14 @@ public import OptimizationDynamics.PDE.Viscosity.Strip
 public import OptimizationDynamics.PDE.Viscosity.VanishingViscosityRate
 public import OptimizationDynamics.Probability.AdmissibleControlledProcess
 public import OptimizationDynamics.Probability.BayesianInverse
+public import OptimizationDynamics.Probability.BrownianBridgeKL
 public import OptimizationDynamics.Probability.BrownianMotion
 public import OptimizationDynamics.Probability.ConditionalProduct
 public import OptimizationDynamics.Probability.ConditionalSubgaussian
 public import OptimizationDynamics.Probability.ControlledObservation
 public import OptimizationDynamics.Probability.ControlledProcess
 public import OptimizationDynamics.Probability.ControlledSDE
+public import OptimizationDynamics.Probability.DoobMartingale
 public import OptimizationDynamics.Probability.FiniteControlledProcess
 public import OptimizationDynamics.Probability.FiniteHistory
 public import OptimizationDynamics.Probability.FiniteInvariant
@@ -1407,6 +1435,7 @@ public import OptimizationDynamics.Probability.GlobalWienerSDE
 public import OptimizationDynamics.Probability.ImportanceWeighting
 public import OptimizationDynamics.Probability.ItoFormula
 public import OptimizationDynamics.Probability.ItoIntegral
+public import OptimizationDynamics.Probability.LevyKhintchine
 public import OptimizationDynamics.Probability.LipschitzSDE
 public import OptimizationDynamics.Probability.MarkovMarginal
 public import OptimizationDynamics.Probability.MartingaleBernstein
@@ -1515,6 +1544,7 @@ public import OptimizationDynamics.Systems.AlgConvergenceFeedbackBridge
 public import OptimizationDynamics.Systems.AlgorithmIQCCertificates
 public import OptimizationDynamics.Systems.CLFAndBrockett
 public import OptimizationDynamics.Systems.CircleCriterionIQC
+public import OptimizationDynamics.Systems.ContinuousHInfinity
 public import OptimizationDynamics.Systems.ContractionAnalysis
 public import OptimizationDynamics.Systems.ControlBarrierFunctions
 public import OptimizationDynamics.Systems.DiscreteHInfinity
@@ -1523,13 +1553,16 @@ public import OptimizationDynamics.Systems.ExtragradientAndStochasticCerts
 public import OptimizationDynamics.Systems.FeedbackOptAndAutoLyap
 public import OptimizationDynamics.Systems.GeometricControl
 public import OptimizationDynamics.Systems.HeisenbergGeodesics
+public import OptimizationDynamics.Systems.HybridSwitchingStability
 public import OptimizationDynamics.Systems.KYPLemma
 public import OptimizationDynamics.Systems.LMIAndRobustStability
 public import OptimizationDynamics.Systems.LTIStateSpace
 public import OptimizationDynamics.Systems.PassivitySmallGain
 public import OptimizationDynamics.Systems.SchurHurwitzLyapunov
+public import OptimizationDynamics.Systems.SmallGainISS
 public import OptimizationDynamics.Transport.ContinuousPropagationOfChaos
 public import OptimizationDynamics.Transport.EmpiricalWasserstein
+public import OptimizationDynamics.Transport.EntropicOTBiasAndBirkhoff
 public import OptimizationDynamics.Transport.EuclideanGibbs
 public import OptimizationDynamics.Transport.GaussianSmoothing
 public import OptimizationDynamics.Transport.GeneralEntropicOT

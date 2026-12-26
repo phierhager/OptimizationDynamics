@@ -48,7 +48,7 @@ numerical flux for 1D conservation laws `u_t + f(u)_x = 0`, reusing `rankineHugo
    - `godunov_cfl_violation_neg`: on `Fin 3` with `u = ![0, 2, 0]` and `lam = 2` (violating CFL),
      one Godunov step yields `-2 < 0` (losing nonnegativity and the maximum principle!).
 
-Standard background references include [dafermos1980] and [evans2010].
+Standard background references include [evans2010] and Dafermos (2016).
 -/
 
 @[expose] public section
@@ -175,7 +175,7 @@ the following are pairwise equivalent:
 2. `f' uR < s ∧ s < f' uL` (Lax entropy condition),
 3. `∀ u ∈ Ioo (min uL uR) (max uL uR), s ≤ (f u - f uL) / (u - uL)` (Oleinik E-condition),
 4. `∀ k : ℝ, kruzkovJump f uL uR s k ≤ 0` (Kružkov entropy dissipation). -/
-@[main_result, cite dafermos1980 "Scalar shock entropy equivalence" (relation := adapted)]
+@[main_result, folklore]
 theorem strict_convex_entropy_equiv {f f' : ℝ → ℝ}
     (hf : StrictConvexOn ℝ univ f) (hd : ∀ u : ℝ, HasDerivAt f (f' u) u)
     {uL uR : ℝ} (hne : uL ≠ uR) :

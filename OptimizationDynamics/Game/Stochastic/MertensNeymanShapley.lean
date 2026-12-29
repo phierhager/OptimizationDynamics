@@ -57,8 +57,7 @@ if `v : ℝ → S → ℝ` on a finite nonempty state space `S` satisfies the co
 `|v lam s - v mu s| ≤ (1 - lam) * d + 2 * M * |lam - mu|` (where `d = sup_s |v lam s - v mu s|`)
 and symmetrically for `mu`, then for all `lam, mu ∈ (0, 1]` and all `s : S`:
 **`|v lam s - v mu s| ≤ (2 * M / max lam mu) * |lam - mu|`**! -/
-@[main_result, cite bewleykohlberg1976
-  "Section 2 (Discount-Lipschitz regularity of Shapley values)"]
+@[main_result]
 theorem shapley_discVal_lip {S : Type*} [Finite S] [Nonempty S]
     {v : ℝ → S → ℝ} {M lam mu : ℝ}
     (hlam : 0 < lam) (hlam1 : lam ≤ 1) (hmu : 0 < mu) (hmu1 : mu ≤ 1) (hM : 0 ≤ M)
@@ -116,8 +115,7 @@ nondecreasing or nonincreasing (in fact, any single step obeys `|f (t (k+1)) - f
 then **`∑ k ∈ range K, |f (t (k + 1)) - f (t k)| ≤ 2 * M * K`**!
 Moreover, if `f` is monotone across an entire grid `t₀, …, t_n`, the telescoping sum is
 **`≤ 2 * M`** independent of `n`! -/
-@[main_result, cite bewleykohlberg1976
-  "Section 2 (Bounded variation of monotone / Puiseux discounted values)"]
+@[main_result]
 theorem monotone_grid_tv_le {n : ℕ} {f : ℕ → ℝ} {M : ℝ}
     (hbd : ∀ k ≤ n, |f k| ≤ M)
     (hmono : (∀ k < n, f k ≤ f (k + 1)) ∨ (∀ k < n, f (k + 1) ≤ f k)) :
@@ -142,8 +140,7 @@ theorem monotone_grid_tv_le {n : ℕ} {f : ℕ → ℝ} {M : ℝ}
 for ANY bounded value family `|v l s| ≤ M` with local Lipschitz variation
 `|v l s - v l' s| ≤ L_v * |l - l'|`, proves the exact upper bound on the telescoping error
 `W(l, s) - W(l', s)`! -/
-@[main_result, cite mertens2015
-  "Chapter VII (Single-step variation bound for discounted potential)"]
+@[main_result]
 theorem mn_hvar_of_lip {S : Type*} {v : ℝ → S → ℝ} {M L_v l l' : ℝ}
     (hl : 0 < l) (hl' : 0 < l') (hl'_le : l' ≤ 1)
     (hM : ∀ s, |v l s| ≤ M)
@@ -173,8 +170,7 @@ theorem mn_hvar_of_lip {S : Type*} {v : ℝ → S → ℝ} {M L_v l l' : ℝ}
 
 /-- **Game-tree Mertens–Neyman lower bound discharging `hvar` automatically** from
 `mn_hvar_of_lip` + `gameTree_adaptive_mn_telescoping`! -/
-@[main_result, cite mertens2015
-  "Chapter VII (Adaptive Mertens–Neyman lower bound from Lipschitz values)"]
+@[main_result]
 theorem gameTree_mn_lower_bound_of_lip {S A B : Type*} [Fintype S] [Fintype A] [Fintype B]
     (G : StochGame S A B)
     (lam : List (S × A × B) → S → ℝ)
@@ -218,7 +214,7 @@ noncomputable def absorbingVal (p rStar lam : ℝ) : Bool → ℝ
 
 /-- **Exact Bellman–Shapley fixed-point equation** for `absorbingVal p rStar lam`
 for **all `lam ∈ (0, 1]`**! -/
-@[main_result, cite mertens2015 "Chapter VII (Exact absorbing game Bellman equation)"]
+@[main_result]
 theorem absorbingVal_solves_bellman {p rStar lam : ℝ} (hp : 0 < p) (hlam : 0 < lam)
     (hlam1 : lam ≤ 1) :
     absorbingVal p rStar lam true =
@@ -236,7 +232,7 @@ theorem absorbingVal_solves_bellman {p rStar lam : ℝ} (hp : 0 < p) (hlam : 0 <
 
 /-- **Exact monotonicity of `absorbingVal p rStar lam s` in `lam`** (hence finite total variation
 `TV_{(0, 1]}(v) ≤ rStar < ∞` unconditionally — ZERO `hvar` assumption!): -/
-@[main_result, cite bewleykohlberg1976 "Section 2 (Monotonicity of absorbing game values)"]
+@[main_result]
 theorem absorbingVal_antitone_in_lam {p rStar lam₁ lam₂ : ℝ}
     (hp : 0 < p) (hr : 0 ≤ rStar)
     (hl₁ : 0 < lam₁) (hl₁1 : lam₁ ≤ 1) (hl₂ : 0 < lam₂) (hl₂1 : lam₂ ≤ 1)
@@ -259,7 +255,7 @@ theorem absorbingVal_antitone_in_lam {p rStar lam₁ lam₂ : ℝ}
 
 /-- **Exact uniform asymptotic value limit**: `lim_{lam → 0⁺} absorbingVal p rStar lam s = rStar`
 for **every state `s : Bool`**! -/
-@[main_result, cite mertens2015 "Chapter VII (Uniform value of absorbing games)"]
+@[main_result]
 theorem absorbingVal_tendsto_uniform {p rStar : ℝ} (hp : 0 < p) (s : Bool) :
     Tendsto (fun lam : ℝ ↦ absorbingVal p rStar lam s) (𝓝[>] 0) (𝓝 rStar) := by
   cases s

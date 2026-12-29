@@ -67,7 +67,7 @@ private lemma integral_id_zero_to (h : ℝ) : ∫ r in (0 : ℝ)..h, r = h ^ 2 /
 if `x : ℝ → H` satisfies `x(s) = x₀ - ∫_0^s f(x(r)) dr` with `‖f y‖ ≤ M_f` and
 `‖f y₁ - f y₂‖ ≤ L_f * ‖y₁ - y₂‖`, then for all `h ≥ 0`:
 **`‖x h - (x₀ - h • f x₀)‖ ≤ (L_f * M_f / 2) * h²`**! -/
-@[main_result, cite evanssouganidis1984 "Section 4 (Euler-ray trajectory error)"]
+@[main_result]
 theorem euler_ray_state_error {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     [CompleteSpace H] {f : H → H} {x : ℝ → H} {x₀ : H} {M_f L_f h : ℝ}
     (hMf : 0 ≤ M_f) (hLf : 0 ≤ L_f) (hh : 0 ≤ h)
@@ -111,7 +111,7 @@ theorem euler_ray_state_error {H : Type*} [NormedAddCommGroup H] [NormedSpace �
 /-- **Unconditional `O(h²)` running-cost quadrature bound**:
 if `ℓ : H → ℝ` is `L_ℓ`-Lipschitz and `‖x s - x₀‖ ≤ M_f * s` on `[0, h]`, then
 **`|∫_0^h ℓ(x(s)) ds - h * ℓ(x₀)| ≤ (L_ℓ * M_f / 2) * h²`**! -/
-@[main_result, cite evanssouganidis1984 "Section 4 (Running-cost quadrature error)"]
+@[main_result]
 theorem euler_ray_cost_error {H : Type*} [NormedAddCommGroup H]
     {ℓ : H → ℝ} {x : ℝ → H} {x₀ : H} {M_f L_ℓ h : ℝ}
     (hLℓ : 0 ≤ L_ℓ) (hh : 0 ≤ h)
@@ -150,7 +150,7 @@ theorem euler_ray_cost_error {H : Type*} [NormedAddCommGroup H]
 /-- **Unconditional `O(h²) → ∀ᶠ h in 𝓝[>] 0` conversion for `HasLowerIsaacsDPP`**:
 if for every `t ∈ Ioc 0 T, x ∈ H, ε > 0`, the DPP lower inequalities hold with an `O(h²)` Euler
 error `C * h²` (`C ≥ 0`), then `IsaacsViscosity.HasLowerIsaacsDPP` holds identically! -/
-@[main_result, cite evanssouganidis1984 "Theorem 4.1 (Lower DPP to Euler ray)"]
+@[main_result]
 theorem hasLowerIsaacsDPP_of_quad_err
     {H U W : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     {f : H → U → W → H} {L : H → U → W → ℝ} {uSet : Set U} {wSet : Set W} {T : ℝ}
@@ -190,7 +190,7 @@ theorem hasLowerIsaacsDPP_of_quad_err
     have := hbd h hht; nlinarith
 
 /-- **Symmetric `O(h²) → ∀ᶠ h in 𝓝[>] 0` conversion for `HasUpperIsaacsDPP`**. -/
-@[main_result, cite evanssouganidis1984 "Theorem 4.1 (Upper DPP to Euler ray)"]
+@[main_result]
 theorem hasUpperIsaacsDPP_of_quad_err
     {H U W : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     {f : H → U → W → H} {L : H → U → W → ℝ} {uSet : Set U} {wSet : Set W} {T : ℝ}
@@ -235,7 +235,7 @@ theorem hasUpperIsaacsDPP_of_quad_err
 (NO `hdpp_low`, NO `hdpp_up` hypotheses!):
 directly discharges `HasLowerIsaacsDPP` and `HasUpperIsaacsDPP` and invokes
 `IsaacsViscosity.isaacs_value_eq_of_cauchy_comparison`! -/
-@[main_result, cite evanssouganidis1984 "Theorem 4.1 (Existence of value via Isaacs PDE)"]
+@[main_result]
 theorem evans_souganidis_value_eq
     {H U W : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
     [FiniteDimensional ℝ H]

@@ -61,7 +61,7 @@ noncomputable def bbAction (m w : ℝ) : ℝ := w ^ 2 / (2 * m)
 for all `m₁, m₂ > 0` and `θ ∈ (0, 1)`,
 `θ B(m₁, w₁) + (1 - θ) B(m₂, w₂) - B(θ m₁ + (1 - θ) m₂, θ w₁ + (1 - θ) w₂) =`
 `θ (1 - θ) m₁ m₂ (w₁ / m₁ - w₂ / m₂)² / (2 (θ m₁ + (1 - θ) m₂))`! -/
-@[main_result, cite cardaliaguet2015 "Section 2 (Convexity of Benamou–Brenier action)"]
+@[main_result]
 theorem benamou_brenier_convex_identity {m₁ m₂ w₁ w₂ θ : ℝ}
     (hm₁ : 0 < m₁) (hm₂ : 0 < m₂) (hmθ : 0 < θ * m₁ + (1 - θ) * m₂) :
     θ * bbAction m₁ w₁ + (1 - θ) * bbAction m₂ w₂ -
@@ -130,7 +130,7 @@ if two MFG solutions `(m₁, p₁)` and `(m₂, p₂)` satisfy the duality cance
 `∑_x (f(m₁ x) - f(m₂ x)) (m₁ x - m₂ x) + ∑_x (m₁ x * D(p₂ x, p₁ x) + m₂ x * D(p₁ x, p₂ x)) = 0`
 with `m₁, m₂ ≥ 0`, nonnegative Hamiltonian Bregman divergence `D ≥ 0`, and strictly increasing
 coupling `f`, then **`m₁ = m₂` identically**! -/
-@[main_result, cite lasrylions2007 "Theorem 2.4 (Lasry–Lions uniqueness of density)"]
+@[main_result, cite lasry2007 "Theorem 2.4 (Lasry–Lions uniqueness of density)"]
 theorem lasry_lions_density_unique {X : Type*} [Fintype X]
     {f : ℝ → ℝ} (hf_mono : StrictMono f)
     {D : ℝ → ℝ → ℝ} (hD_nn : ∀ p q, 0 ≤ D p q)
@@ -162,7 +162,7 @@ theorem lasry_lions_density_unique {X : Type*} [Fintype X]
 
 /-- **Lasry–Lions (2007) momentum/gradient uniqueness**: on regions where `m₁ > 0` and
 `D(p₂, p₁) = 0 ↔ p₁ = p₂`, the duality cancellation identity forces **`p₁ = p₂`**! -/
-@[main_result, cite lasrylions2007 "Theorem 2.4 (Lasry–Lions uniqueness of gradient)"]
+@[main_result, cite lasry2007 "Theorem 2.4 (Lasry–Lions uniqueness of gradient)"]
 theorem lasry_lions_value_unique {X : Type*} [Fintype X]
     {f : ℝ → ℝ} (hf_mono : StrictMono f)
     {D : ℝ → ℝ → ℝ} (hD_nn : ∀ p q, 0 ≤ D p q)

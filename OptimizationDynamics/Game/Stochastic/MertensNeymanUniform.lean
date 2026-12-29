@@ -274,7 +274,7 @@ noncomputable def vigeralVal (lam : ℝ) : ℝ :=
 for every `N : ℕ`, taking the half-period sample points `λ_k = exp (-(2 k + 5/2) π)` and
 `μ_k = exp (-(2 k + 7/2) π)`, every single interval `[μ_k, λ_k]` contributes variation `≥ 1 / 10`,
 hence **total variation is `≥ N / 10 → +∞`**! -/
-@[main_result, cite vigeral2013 "Section 2 (Unbounded variation of discounted value)"]
+@[main_result]
 theorem vigeral_unbounded_variation (N : ℕ) :
     let lamPt : ℕ → ℝ := fun k ↦ Real.exp (-((2 * (k : ℝ) + 5 / 2) * Real.pi))
     let muPt : ℕ → ℝ := fun k ↦ Real.exp (-((2 * (k : ℝ) + 7 / 2) * Real.pi))

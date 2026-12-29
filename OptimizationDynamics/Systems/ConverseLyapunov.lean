@@ -42,7 +42,7 @@ on arbitrary real Hilbert spaces `H` and metric spaces `E`:
    - `tendsto_infDist_omegaLimit`: exact convergence **`infDist (φ t x) (Ω(x)) → 0` as `t → ∞`**!
 
 ## References
-* Existing keys in `docs/references.bib`: `khalil2002`, `lasalle1960`, `sontag1989`.
+* Existing keys in `docs/references.bib`: `khalil2002`, `lasalle1960`.
 -/
 
 @[expose] public section

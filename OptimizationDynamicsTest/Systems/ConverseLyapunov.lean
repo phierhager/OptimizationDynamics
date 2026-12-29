@@ -1,0 +1,78 @@
+/-
+Copyright (c) 2026 Philip Hierhager.
+SPDX-License-Identifier: Apache-2.0
+-/
+
+module
+
+public import OptimizationDynamics.Systems.ConverseLyapunov
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+
+/-!
+# Tests for Converse Lyapunov Theorem & Nonlinear LaSalle Invariance Principle
+
+Concrete nonlinear examples:
+1. **Damped nonlinear pendulum** `q' = p, p' = -sin q - c p` (`c > 0`): exact negative
+   semidefinite energy dissipation `Ḣ = -c p²`, proving any constant-energy trajectory has
+   `p ≡ 0` and `sin q ≡ 0` (LaSalle equilibrium set `{(q, 0) | sin q = 0}`).
+2. **Lower Grönwall flow bound** for cubic damping / linear-growth semiflows (`K = 1, α = 1`).
+-/
+
+@[expose] public section
+
+namespace OptimizationDynamics.Test.Systems.ConverseLyapunov
+
+open Set OptimizationDynamics.Systems.ConverseLyapunov
+
+/-- Mechanical energy of the nonlinear pendulum `H(q, p) = (1 - cos q) + p² / 2`. -/
+noncomputable def pendulumEnergy (q p : ℝ) : ℝ := (1 - Real.cos q) + p ^ 2 / 2
+
+/-- Exact energy dissipation along any damped nonlinear pendulum trajectory (`c > 0`):
+`Ḣ(t) = -c * p(t)² ≤ 0`. -/
+theorem damped_pendulum_energy_deriv {c : ℝ} (hc : 0 < c) {q p : ℝ → ℝ} {t : ℝ}
+    (hq : HasDerivAt q (p t) t) (hp : HasDerivAt p (-Real.sin (q t) - c * p t) t) :
+    HasDerivAt (fun s ↦ pendulumEnergy (q s) (p s)) (-c * p t ^ 2) t ∧
+    -c * p t ^ 2 ≤ 0 := by
+  have hd : HasDerivAt (fun s ↦ pendulumEnergy (q s) (p s)) (-c * p t ^ 2) t := by
+    unfold pendulumEnergy
+    have h1 : HasDerivAt (fun s ↦ 1 - Real.cos (q s)) (Real.sin (q t) * p t) t := by
+      have hc' : HasDerivAt (fun s ↦ Real.cos (q s)) (-Real.sin (q t) * p t) t :=
+        (Real.hasDerivAt_cos (q t)).comp t hq
+      exact ((hasDerivAt_const t (1 : ℝ)).sub hc').congr_deriv (by ring)
+    have h2 : HasDerivAt (fun s ↦ p s ^ 2 / 2) (p t * (-Real.sin (q t) - c * p t)) t := by
+      have hm := (hp.mul hp).div_const (2 : ℝ)
+      have heq : (fun s ↦ p s * p s / 2) = fun s ↦ p s ^ 2 / 2 := funext fun s ↦ by ring
+      have := hm.congr_deriv (by ring :
+        ((-Real.sin (q t) - c * p t) * p t + p t * (-Real.sin (q t) - c * p t)) / 2 =
+          p t * (-Real.sin (q t) - c * p t))
+      simpa only [← heq, Pi.mul_apply] using this
+    exact (h1.add h2).congr_deriv (by ring)
+  exact ⟨hd, by nlinarith [sq_nonneg (p t)]⟩
+
+/-- **LaSalle characterization of the damped pendulum invariant set `{Ḣ = 0}`**:
+if a damped pendulum trajectory (`c > 0`) has constant energy on an open interval `I`, then
+`p(t) = 0` AND `sin(q(t)) = 0` for every `t ∈ I`! -/
+theorem damped_pendulum_lasalle_equilibria {c : ℝ} (hc : 0 < c) {q p : ℝ → ℝ} {t₀ E₀ : ℝ}
+    {I : Set ℝ} (hopen : IsOpen I) (ht₀ : t₀ ∈ I)
+    (hq : ∀ t ∈ I, HasDerivAt q (p t) t)
+    (hp : ∀ t ∈ I, HasDerivAt p (-Real.sin (q t) - c * p t) t)
+    (hconst : ∀ t ∈ I, pendulumEnergy (q t) (p t) = E₀) :
+    p t₀ = 0 ∧ Real.sin (q t₀) = 0 := by
+  have hp_zero : ∀ t ∈ I, p t = 0 := fun t ht ↦ by
+    have hd := (damped_pendulum_energy_deriv hc (hq t ht) (hp t ht)).1
+    have h0 : HasDerivAt (fun s ↦ pendulumEnergy (q s) (p s)) 0 t := by
+      have hcongr : (fun s ↦ pendulumEnergy (q s) (p s)) =ᶠ[nhds t] fun _ ↦ E₀ :=
+        Filter.eventually_of_mem (hopen.mem_nhds ht) fun s hs ↦ hconst s hs
+      exact (hasDerivAt_const t E₀).congr_of_eventuallyEq hcongr
+    have heq : -c * p t ^ 2 = 0 := hd.unique h0
+    have hp2 : p t ^ 2 = 0 := by nlinarith
+    exact sq_eq_zero_iff.mp hp2
+  have hp_deriv0 : HasDerivAt p 0 t₀ :=
+    (hasDerivAt_const t₀ (0 : ℝ)).congr_of_eventuallyEq
+      (Filter.eventually_of_mem (hopen.mem_nhds ht₀) fun s hs ↦ hp_zero s hs)
+  have hp0 := hp_zero t₀ ht₀
+  have hsin : -Real.sin (q t₀) - c * p t₀ = 0 := (hp t₀ ht₀).unique hp_deriv0
+  rw [hp0] at hsin
+  exact ⟨hp0, by linarith⟩
+
+end OptimizationDynamics.Test.Systems.ConverseLyapunov

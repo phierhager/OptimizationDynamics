@@ -1,0 +1,58 @@
+/-
+Copyright (c) 2026 Philip Hierhager.
+SPDX-License-Identifier: Apache-2.0
+-/
+
+module
+
+public import OptimizationDynamics.OptimalControl.Stochastic.DaPratoZabczykEndToEnd
+
+/-! # Tests for End-to-End Da Prato–Zabczyk (2014) Thm. 7.2
+
+Instantiates `parseval_semigroup_apply` and `diag_mult_heat_hs_bound` on an arbitrary
+separable real Hilbert space `H` with geometric multiplicative noise `σ_k = 2^{-k}`
+(`∑' k, σ_k² = 4 / 3`).
+-/
+
+@[expose] public section
+
+noncomputable section
+
+open OptimizationDynamics
+open OptimizationDynamics.Dynamics
+open OptimizationDynamics.OptimalControl.Stochastic.DaPratoZabczykEndToEnd
+open scoped RealInnerProductSpace
+
+namespace OptimizationDynamicsTest.OptimalControl.DaPratoZabczykEndToEnd
+
+/-- Geometric noise `σ_k = (1 / 2)^k` satisfies exact `∑' k, σ_k² = 4 / 3` and the
+diagonal multiplicative stochastic heat bound on any separable real Hilbert space `H`. -/
+theorem geometric_heat_hs_bound {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [CompleteSpace H] {M a : ℝ} (S : C0Semigroup ℝ H) (hG : S.HasGrowthBound M a)
+    (e : HilbertBasis ℕ ℝ H) (x y : H) {τ : ℝ} (hτ : 0 ≤ τ) :
+    ∑' p : ℕ × ℕ,
+      ⟪e p.2, S.op τ (((1 / 2 : ℝ) ^ p.1) • x - ((1 / 2 : ℝ) ^ p.1) • y)⟫ ^ 2 ≤
+      M ^ 2 * Real.exp (2 * max a 0 * τ) * (4 / 3) * ‖x - y‖ ^ 2 := by
+  have hsq : (fun k : ℕ ↦ ((1 / 2 : ℝ) ^ k) ^ 2) = fun k : ℕ ↦ (1 / 4 : ℝ) ^ k := by
+    ext k; rw [← pow_mul, mul_comm, pow_mul]; norm_num
+  have hsum : Summable fun k : ℕ ↦ ((1 / 2 : ℝ) ^ k) ^ 2 := by
+    rw [hsq]; exact summable_geometric_of_lt_one (by norm_num) (by norm_num)
+  have hval : (∑' k : ℕ, ((1 / 2 : ℝ) ^ k) ^ 2) = 4 / 3 := by
+    rw [hsq, tsum_geometric_of_lt_one (by norm_num) (by norm_num)]; norm_num
+  have h := diag_mult_heat_hs_bound S hG e hsum x y hτ
+  rwa [hval] at h
+
+/-- Exact Parseval identity for the identity `C₀`-semigroup on any separable Hilbert space `H`. -/
+theorem parseval_id_semigroup {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [CompleteSpace H] (e : HilbertBasis ℕ ℝ H) (v : H) :
+    (∑' j : ℕ, ⟪e j, v⟫ ^ 2) = ‖v‖ ^ 2 := by
+  let hid : C0Semigroup ℝ H :=
+    { op := fun _ ↦ ContinuousLinearMap.id ℝ H
+      op_zero := rfl
+      op_add := fun _ _ _ _ ↦ by ext; simp
+      strong_continuous := fun _ ↦ continuousOn_const }
+  have hG : hid.HasGrowthBound 1 0 :=
+    ⟨one_pos, fun _ _ ↦ by simpa [hid] using ContinuousLinearMap.norm_id_le⟩
+  exact (parseval_semigroup_apply hid hG e le_rfl v).2.1
+
+end OptimizationDynamicsTest.OptimalControl.DaPratoZabczykEndToEnd

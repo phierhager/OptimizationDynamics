@@ -292,4 +292,239 @@ theorem furstenberg_kesten_diag_strict_gap :
     simp_rw [this]; rw [integral_const, probReal_univ, one_smul]
   exact ⟨hfk, hI1, by linarith⟩
 
+section MatrixTest
+
+open scoped Matrix.Norms.Operator
+
+/-- **Non-commuting `2 × 2` matrix Furstenberg–Kesten witness**:
+on `Bool` with uniform probability measure and ergodic shift `Bool.not`, let
+`A false = diag(e, e⁻¹)` and `A true = [[0, 1], [1, 0]]` (permutation matrix). Then:
+1. `A true` and `A false` do **not** commute,
+2. `A(f^{n-1} b) ⋯ A(b)` satisfies `log ‖cocycleProd A Bool.not n b‖ / n → 0` a.e. via
+   `furstenberg_kesten_matrix_ergodic_const`,
+3. strictly below the one-step average `∫ log ‖A b‖ dμ = 1 / 2 > 0`. -/
+theorem furstenberg_kesten_matrix_2x2_noncomm_test :
+    letI : MeasurableSpace Bool := ⊤
+    let μ : Measure Bool := (1 / 2 : ℝ≥0∞) • Measure.dirac true +
+      (1 / 2 : ℝ≥0∞) • Measure.dirac false
+    let M₀ : Matrix (Fin 2) (Fin 2) ℝ := Matrix.of fun i j ↦
+      if i = 0 ∧ j = 0 then Real.exp 1 else if i = 1 ∧ j = 1 then Real.exp (-1) else 0
+    let M₁ : Matrix (Fin 2) (Fin 2) ℝ := Matrix.of fun i j ↦
+      if i ≠ j then 1 else 0
+    let A : Bool → Matrix (Fin 2) (Fin 2) ℝ := fun b ↦ if b then M₁ else M₀
+    M₁ * M₀ ≠ M₀ * M₁ ∧
+    (∀ᵐ b ∂μ, Tendsto (fun n : ℕ ↦ Real.log ‖cocycleProd A Bool.not n b‖ / (n : ℝ))
+      atTop (𝓝 0)) ∧
+    ∫ b, Real.log ‖A b‖ ∂μ = 1 / 2 := by
+  let : MeasurableSpace Bool := ⊤
+  let μ : Measure Bool := (1 / 2 : ℝ≥0∞) • Measure.dirac true +
+    (1 / 2 : ℝ≥0∞) • Measure.dirac false
+  have : IsProbabilityMeasure μ := ⟨by
+    simp only [μ, Measure.add_apply, Measure.smul_apply, smul_eq_mul,
+      Measure.dirac_apply' _ MeasurableSet.univ, indicator_univ, Pi.one_apply, mul_one, one_div]
+    exact ENNReal.inv_two_add_inv_two⟩
+  have hmp : MeasurePreserving Bool.not μ μ := by
+    refine ⟨measurable_of_countable _, Measure.ext fun s hs ↦ ?_⟩
+    rw [Measure.map_apply (measurable_of_countable _) hs]
+    simp only [μ, Measure.add_apply, Measure.smul_apply, smul_eq_mul,
+      Measure.dirac_apply' _ hs, Measure.dirac_apply' _ (measurable_of_countable _ hs)]
+    have ht : (true ∈ Bool.not ⁻¹' s) ↔ (false ∈ s) := by simp
+    have hf : (false ∈ Bool.not ⁻¹' s) ↔ (true ∈ s) := by simp
+    rw [show s.indicator (fun _ ↦ (1 : ℝ≥0∞)) true =
+          (Bool.not ⁻¹' s).indicator (fun _ ↦ (1 : ℝ≥0∞)) false from by
+            by_cases h : true ∈ s <;> simp [h, hf],
+        show s.indicator (fun _ ↦ (1 : ℝ≥0∞)) false =
+          (Bool.not ⁻¹' s).indicator (fun _ ↦ (1 : ℝ≥0∞)) true from by
+            by_cases h : false ∈ s <;> simp [h, ht],
+        add_comm]
+  have herg : Ergodic Bool.not μ := by
+    refine ⟨hmp, ⟨fun s _ hs ↦ ?_⟩⟩
+    by_cases ht : true ∈ s
+    · have hf : false ∈ s := by
+        have := Set.ext_iff.mp hs false
+        exact this.mp (by simpa [Bool.not_false] using ht)
+      have hsu : s = univ := by ext b; cases b <;> simp [ht, hf]
+      exact Or.inr (by simp [hsu])
+    · have hf : false ∉ s := by
+        intro h; exact ht (by
+          have := Set.ext_iff.mp hs false
+          simpa [Bool.not_false] using this.mpr h)
+      have hse : s = ∅ := by ext b; cases b <;> simp [ht, hf]
+      exact Or.inl (by simp [hse])
+  let M₀ : Matrix (Fin 2) (Fin 2) ℝ := Matrix.of fun i j ↦
+    if i = 0 ∧ j = 0 then Real.exp 1 else if i = 1 ∧ j = 1 then Real.exp (-1) else 0
+  let M₁ : Matrix (Fin 2) (Fin 2) ℝ := Matrix.of fun i j ↦
+    if i ≠ j then 1 else 0
+  let A : Bool → Matrix (Fin 2) (Fin 2) ℝ := fun b ↦ if b then M₁ else M₀
+  have hnc : M₁ * M₀ ≠ M₀ * M₁ := by
+    intro h
+    have h01 := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℝ ↦ M 0 1) h
+    simp [M₀, M₁, Matrix.mul_apply, Fin.sum_univ_two] at h01
+    have hlt : Real.exp (-1) < Real.exp 1 := Real.exp_lt_exp.mpr (by norm_num)
+    linarith
+  have hprod_01 : M₀ * M₁ = Matrix.of fun i j ↦
+      if i = 0 ∧ j = 1 then Real.exp 1 else if i = 1 ∧ j = 0 then Real.exp (-1) else 0 := by
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [M₀, M₁, Matrix.mul_apply]
+  have hprod_10 : M₁ * M₀ = Matrix.of fun i j ↦
+      if i = 0 ∧ j = 1 then Real.exp (-1) else if i = 1 ∧ j = 0 then Real.exp 1 else 0 := by
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [M₀, M₁, Matrix.mul_apply]
+  have hsq_01 : (M₀ * M₁) * (M₀ * M₁) = 1 := by
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [hprod_01, Matrix.mul_apply, ← Real.exp_add]
+  have hsq_10 : (M₁ * M₀) * (M₁ * M₀) = 1 := by
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [hprod_10, Matrix.mul_apply, ← Real.exp_add]
+  have hcp_2 : ∀ b : Bool, cocycleProd A Bool.not 2 b =
+      if b then M₀ * M₁ else M₁ * M₀ := fun b ↦ by
+    cases b <;> simp [cocycleProd, A]
+  have hcp_4 : ∀ b : Bool, cocycleProd A Bool.not 4 b = 1 := fun b ↦ by
+    rw [show (4 : ℕ) = 2 + 2 by rfl, cocycleProd_add, hcp_2, hcp_2]
+    cases b
+    · simpa [Bool.not_false] using hsq_10
+    · simpa [Bool.not_true] using hsq_01
+  have hcp_mod : ∀ (q r : ℕ) (b : Bool),
+      cocycleProd A Bool.not (4 * q + r) b = cocycleProd A Bool.not r b := fun q r b ↦ by
+    induction q with
+    | zero => simp
+    | succ q ih =>
+      rw [show 4 * (q + 1) + r = (4 * q + r) + 4 by omega, cocycleProd_add,
+          hcp_4, one_mul, ih]
+  have hnorm_row : ∀ (M : Matrix (Fin 2) (Fin 2) ℝ) (r : ℝ) (i₀ : Fin 2),
+      0 ≤ r →
+      (∀ i : Fin 2, ∑ j : Fin 2, ‖M i j‖₊ ≤ Real.toNNReal r) →
+      Real.toNNReal r ≤ ∑ j : Fin 2, ‖M i₀ j‖₊ →
+      ‖M‖ = r := fun M r i₀ hr hle hge ↦ by
+    rw [Matrix.linfty_opNorm_def]
+    have hsup : (Finset.univ : Finset (Fin 2)).sup (fun i ↦ ∑ j : Fin 2, ‖M i j‖₊) =
+        Real.toNNReal r :=
+      le_antisymm (Finset.sup_le fun i _ ↦ hle i)
+        (hge.trans (Finset.le_sup (f := fun i : Fin 2 ↦ ∑ j : Fin 2, ‖M i j‖₊)
+          (Finset.mem_univ i₀)))
+    rw [hsup, Real.coe_toNNReal _ hr]
+  have hnorm_M0 : ‖M₀‖ = Real.exp 1 :=
+    hnorm_row M₀ (Real.exp 1) 0 (Real.exp_pos 1).le
+      (fun i ↦ by
+        fin_cases i
+        · rw [← NNReal.coe_le_coe]
+          simp [M₀, Fin.sum_univ_two, Real.coe_toNNReal _ (Real.exp_pos 1).le]
+        · rw [← NNReal.coe_le_coe]
+          simp [M₀, Fin.sum_univ_two, Real.coe_toNNReal _ (Real.exp_pos 1).le,
+            Real.exp_le_exp.mpr (by norm_num : (-1 : ℝ) ≤ 1)])
+      (by rw [← NNReal.coe_le_coe]
+          simp [M₀, Fin.sum_univ_two, Real.coe_toNNReal _ (Real.exp_pos 1).le])
+  have hnorm_M1 : ‖M₁‖ = 1 :=
+    hnorm_row M₁ 1 0 zero_le_one
+      (fun i ↦ by fin_cases i <;> simp [M₁, Fin.sum_univ_two])
+      (by simp [M₁, Fin.sum_univ_two])
+  have hnorm_M01 : ‖M₀ * M₁‖ = Real.exp 1 :=
+    hnorm_row (M₀ * M₁) (Real.exp 1) 0 (Real.exp_pos 1).le
+      (fun i ↦ by
+        fin_cases i
+        · rw [← NNReal.coe_le_coe]
+          simp [hprod_01, Fin.sum_univ_two, Real.coe_toNNReal _ (Real.exp_pos 1).le]
+        · rw [← NNReal.coe_le_coe]
+          simp [hprod_01, Fin.sum_univ_two, Real.coe_toNNReal _ (Real.exp_pos 1).le,
+            Real.exp_le_exp.mpr (by norm_num : (-1 : ℝ) ≤ 1)])
+      (by rw [← NNReal.coe_le_coe]
+          simp [hprod_01, Fin.sum_univ_two, Real.coe_toNNReal _ (Real.exp_pos 1).le])
+  have hnorm_M10 : ‖M₁ * M₀‖ = Real.exp 1 :=
+    hnorm_row (M₁ * M₀) (Real.exp 1) 1 (Real.exp_pos 1).le
+      (fun i ↦ by
+        fin_cases i
+        · rw [← NNReal.coe_le_coe]
+          simp [hprod_10, Fin.sum_univ_two, Real.coe_toNNReal _ (Real.exp_pos 1).le,
+            Real.exp_le_exp.mpr (by norm_num : (-1 : ℝ) ≤ 1)]
+        · rw [← NNReal.coe_le_coe]
+          simp [hprod_10, Fin.sum_univ_two, Real.coe_toNNReal _ (Real.exp_pos 1).le])
+      (by rw [← NNReal.coe_le_coe]
+          simp [hprod_10, Fin.sum_univ_two, Real.coe_toNNReal _ (Real.exp_pos 1).le])
+  have hcp_3 : ∀ b : Bool, ‖cocycleProd A Bool.not 3 b‖ = 1 ∨
+      ‖cocycleProd A Bool.not 3 b‖ = Real.exp 1 := fun b ↦ by
+    rw [show (3 : ℕ) = 2 + 1 by rfl, cocycleProd_add, hcp_2]
+    cases b
+    · left
+      have hcp1 : cocycleProd A Bool.not 1 (Bool.not^[2] false) = M₀ := by
+        simp [cocycleProd, A]
+      rw [hcp1]
+      have hM : M₀ * (M₁ * M₀) = M₁ := by
+        ext i j; fin_cases i <;> fin_cases j <;>
+          simp [M₀, M₁, Matrix.mul_apply, ← Real.exp_add]
+      change ‖M₀ * (M₁ * M₀)‖ = 1
+      rw [hM, hnorm_M1]
+    · right
+      have hcp1 : cocycleProd A Bool.not 1 (Bool.not^[2] true) = M₁ := by
+        simp [cocycleProd, A]
+      rw [hcp1]
+      have hM : M₁ * (M₀ * M₁) = Matrix.of fun i j ↦
+          if i = 0 ∧ j = 0 then Real.exp (-1) else if i = 1 ∧ j = 1 then Real.exp 1 else 0 := by
+        ext i j; fin_cases i <;> fin_cases j <;>
+          simp [M₀, M₁, Matrix.mul_apply]
+      change ‖M₁ * (M₀ * M₁)‖ = Real.exp 1
+      rw [hM]
+      exact hnorm_row _ (Real.exp 1) 1 (Real.exp_pos 1).le
+        (fun i ↦ by
+          fin_cases i
+          · rw [← NNReal.coe_le_coe]
+            simp [Fin.sum_univ_two, Real.coe_toNNReal _ (Real.exp_pos 1).le,
+              Real.exp_le_exp.mpr (by norm_num : (-1 : ℝ) ≤ 1)]
+          · rw [← NNReal.coe_le_coe]
+            simp [Fin.sum_univ_two, Real.coe_toNNReal _ (Real.exp_pos 1).le])
+        (by rw [← NNReal.coe_le_coe]
+            simp [Fin.sum_univ_two, Real.coe_toNNReal _ (Real.exp_pos 1).le])
+  have hcp_bd : ∀ (n : ℕ) (b : Bool), 1 ≤ ‖cocycleProd A Bool.not n b‖ ∧
+      ‖cocycleProd A Bool.not n b‖ ≤ Real.exp 1 := fun n b ↦ by
+    rw [show n = 4 * (n / 4) + n % 4 by omega, hcp_mod]
+    have hrem : n % 4 < 4 := Nat.mod_lt n (by omega)
+    interval_cases h : n % 4
+    · simp [cocycleProd]
+    · cases b <;>
+        simp [cocycleProd, A, hnorm_M0, hnorm_M1, Real.one_le_exp (by norm_num : (0 : ℝ) ≤ 1)]
+    · rw [hcp_2]; cases b <;>
+        simp [hnorm_M01, hnorm_M10, Real.one_le_exp (by norm_num : (0 : ℝ) ≤ 1)]
+    · rcases hcp_3 b with h1 | h1 <;> rw [h1]
+      · exact ⟨le_rfl, Real.one_le_exp (by norm_num)⟩
+      · exact ⟨Real.one_le_exp (by norm_num), le_rfl⟩
+  have hlog_int : ∀ n : ℕ, 1 ≤ n →
+      Integrable (fun b : Bool ↦ Real.log ‖cocycleProd A Bool.not n b‖) μ := fun _ _ ↦
+    Integrable.of_finite
+  have hpos : ∀ n : ℕ, 1 ≤ n → ∀ᵐ b ∂μ, 0 < ‖cocycleProd A Bool.not n b‖ := fun n _ ↦
+    Eventually.of_forall fun b ↦ lt_of_lt_of_le zero_lt_one (hcp_bd n b).1
+  have hbdd : ∃ C : ℝ, ∀ n : ℕ, 1 ≤ n →
+      -C * (n : ℝ) ≤ ∫ b, Real.log ‖cocycleProd A Bool.not n b‖ ∂μ :=
+    ⟨0, fun n _ ↦ by
+      simp only [neg_zero, zero_mul]
+      exact integral_nonneg fun b ↦ Real.log_nonneg (hcp_bd n b).1⟩
+  have hfk := (furstenberg_kesten_matrix_ergodic_const herg hlog_int hpos hbdd).1
+  have hlam : sInf {r : ℝ | ∃ n : ℕ, 1 ≤ n ∧
+      r = (∫ b, Real.log ‖cocycleProd A Bool.not n b‖ ∂μ) / (n : ℝ)} = 0 := by
+    refine le_antisymm ?_ ?_
+    · refine csInf_le ⟨0, by
+        rintro _ ⟨n, _, rfl⟩
+        exact div_nonneg (integral_nonneg fun b ↦ Real.log_nonneg (hcp_bd n b).1)
+          (Nat.cast_nonneg _)⟩ ⟨4, by omega, ?_⟩
+      simp [hcp_4]
+    · refine le_csInf ⟨(∫ b, Real.log ‖cocycleProd A Bool.not 1 b‖ ∂μ) / (1 : ℕ), 1, le_rfl, rfl⟩ ?_
+      rintro _ ⟨n, _, rfl⟩
+      exact div_nonneg (integral_nonneg fun b ↦ Real.log_nonneg (hcp_bd n b).1)
+        (Nat.cast_nonneg _)
+  rw [hlam] at hfk
+  have hI1 : ∫ b, Real.log ‖A b‖ ∂μ = 1 / 2 := by
+    have hfi : ∀ x : Bool, Integrable (fun b : Bool ↦ Real.log ‖A b‖)
+        ((1 / 2 : ℝ≥0∞) • Measure.dirac x) := fun x ↦ by
+      have : IsFiniteMeasure ((1 / 2 : ℝ≥0∞) • Measure.dirac x) :=
+        ⟨by simp [Measure.smul_apply]⟩
+      exact Integrable.of_finite
+    rw [show μ = (1 / 2 : ℝ≥0∞) • Measure.dirac true + (1 / 2 : ℝ≥0∞) • Measure.dirac false
+          from rfl,
+        integral_add_measure (hfi true) (hfi false),
+        integral_smul_measure, integral_smul_measure,
+        integral_dirac' _ true (measurable_of_countable _).stronglyMeasurable,
+        integral_dirac' _ false (measurable_of_countable _).stronglyMeasurable]
+    simp [A, hnorm_M0, hnorm_M1, smul_eq_mul]
+  exact ⟨hnc, hfk, hI1⟩
+
+end MatrixTest
+
 end OptimizationDynamics.Test.Foundations.KingmanSubadditiveErgodic

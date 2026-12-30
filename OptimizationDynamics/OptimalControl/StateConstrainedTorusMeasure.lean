@@ -35,7 +35,7 @@ regular finite nonnegative Borel Radon multiplier measure `μ : Measure (TorusD 
    concrete `d = 2` and `d = 3` specializations.
 
 ## References
-* Existing keys in `docs/references.bib`: `casasm1986`, `brezis2011`.
+* Existing key in `docs/references.bib`: `casasm1986`.
 -/
 
 @[expose] public section

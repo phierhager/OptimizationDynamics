@@ -1142,6 +1142,35 @@ theorem birkhoff_ergodic_ae_const_complex [IsProbabilityMeasure μ]
   simp only [Function.comp_apply, birkhoffAverage, birkhoffSum, Complex.real_smul]
   apply Complex.ext <;> simp [Complex.re_sum, Complex.im_sum]
 
+/-- Non-breaking refinement of `birkhoff_ergodic_pointwise_and_l1` that also explicitly exposes
+`Measurable gStar` in the existential conclusion. -/
+@[main_result, cite kallenberg2021 "Chapter 10 (Birkhoff pointwise ergodic theorem)"]
+theorem birkhoff_ergodic_pointwise_and_l1_measurable [IsFiniteMeasure μ]
+    (hf : MeasurePreserving f μ μ) {g : α → ℝ} (hg : Integrable g μ) :
+    ∃ gStar : α → ℝ,
+      Measurable gStar ∧
+      Integrable gStar μ ∧
+      (gStar ∘ f =ᵐ[μ] gStar) ∧
+      (∀ᵐ x ∂μ, Tendsto (fun n ↦ birkhoffAverage ℝ f g n x) atTop (𝓝 (gStar x))) ∧
+      Tendsto (fun n ↦ ∫ x, |birkhoffAverage ℝ f g n x - gStar x| ∂μ) atTop (𝓝 0) ∧
+      (∀ A : Set α, MeasurableSet A → f ⁻¹' A = A →
+        ∫ x in A, gStar x ∂μ = ∫ x in A, g x ∂μ) := by
+  obtain ⟨g₀, hg₀_int, hg₀_inv, hg₀_ae, hg₀_l1, hg₀_set⟩ :=
+    birkhoff_ergodic_pointwise_and_l1 hf hg
+  let gStar : α → ℝ := hg₀_int.aestronglyMeasurable.mk g₀
+  have hmk : g₀ =ᵐ[μ] gStar := hg₀_int.aestronglyMeasurable.ae_eq_mk
+  have hgStar_m : Measurable gStar := hg₀_int.aestronglyMeasurable.stronglyMeasurable_mk.measurable
+  refine ⟨gStar, hgStar_m, hg₀_int.congr hmk, ?_, ?_, ?_, ?_⟩
+  · exact (hf.quasiMeasurePreserving.ae_eq_comp hmk.symm).trans (hg₀_inv.trans hmk)
+  · filter_upwards [hg₀_ae, hmk] with x hx heq
+    rwa [← heq]
+  · refine hg₀_l1.congr fun n ↦ integral_congr_ae ?_
+    filter_upwards [hmk] with x hx
+    rw [hx]
+  · intro A hA hinv
+    rw [← setIntegral_congr_ae hA (hmk.mono fun x hx _ ↦ hx)]
+    exact hg₀_set A hA hinv
+
 end HopfMaximal
 
 end OptimizationDynamics.Foundations.MeasureTheory.BirkhoffErgodicTheorem

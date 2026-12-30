@@ -40,7 +40,8 @@ regular finite Borel measures `ν⁺, ν⁻ : Measure K`:
    `Λ` with `(μ univ).toReal = ‖Λ‖`.
 
 ## References
-* Existing keys in `docs/references.bib`: `brezis2011`, `kallenberg2021`.
+* Standard textbook statement: W. Rudin, *Real and Complex Analysis*, Theorem 6.19, and
+  G. B. Folland, *Real Analysis*, Theorem 7.17 (not yet listed in `docs/references.bib`).
 -/
 
 @[expose] public section
@@ -480,7 +481,7 @@ private lemma regular_add {μ ν : Measure K} [μ.Regular] [ν.Regular] :
 /-- **Uniqueness for Signed Riesz–Markov–Kakutani**: if `(μ₁⁺, μ₁⁻)` and `(μ₂⁺, μ₂⁻)` are
 mutually singular regular finite Borel measures representing the same linear functional on
 `C(K, ℝ)`, then `μ₁⁺ = μ₂⁺ ∧ μ₁⁻ = μ₂⁻`. -/
-@[main_result, cite brezis2011 "Theorem 4.10 / Riesz representation uniqueness"]
+@[main_result]
 theorem signed_riesz_markov_unique
     {μ₁p μ₁m μ₂p μ₂m : Measure K}
     [IsFiniteMeasure μ₁p] [IsFiniteMeasure μ₁m] [IsFiniteMeasure μ₂p] [IsFiniteMeasure μ₂m]
@@ -534,7 +535,7 @@ on any compact Hausdorff Borel space `K` (no metrizability or separability assum
 `Λ : StrongDual ℝ C(K, ℝ)` is uniquely represented by a pair of mutually singular regular finite
 Borel measures `ν⁺, ν⁻ : Measure K` with exact total-variation norm
 `(ν⁺ univ + ν⁻ univ).toReal = ‖Λ‖`. -/
-@[main_result, cite brezis2011 "Theorem 4.10 / Riesz–Markov–Kakutani representation"]
+@[main_result]
 theorem signed_riesz_markov_kakutani (Λ : StrongDual ℝ C(K, ℝ)) :
     ∃ (νp νm : Measure K),
       IsFiniteMeasure νp ∧ IsFiniteMeasure νm ∧
@@ -703,7 +704,7 @@ theorem signed_riesz_markov_kakutani (Λ : StrongDual ℝ C(K, ℝ)) :
 /-- **Positive-Cone Riesz–Markov–Kakutani Corollary**:
 if `Λ : StrongDual ℝ C(K, ℝ)` is positive (`∀ f ≥ 0, 0 ≤ Λ f`), then there exists a unique
 regular finite Borel measure `μ` representing `Λ`, with exact mass `(μ univ).toReal = ‖Λ‖`. -/
-@[main_result, cite brezis2011 "Theorem 4.10 / Positive Riesz–Markov–Kakutani"]
+@[main_result]
 theorem pos_strongDual_riesz_measure (Λ : StrongDual ℝ C(K, ℝ))
     (hpos : ∀ f : C(K, ℝ), 0 ≤ f → 0 ≤ Λ f) :
     ∃! μ : Measure K,

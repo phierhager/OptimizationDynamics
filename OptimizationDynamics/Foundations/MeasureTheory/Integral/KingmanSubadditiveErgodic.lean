@@ -5,6 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
+public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.Analysis.Normed.Ring.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.PosLog
 public import OptimizationDynamics.Foundations.MeasureTheory.Integral.BirkhoffErgodicTheorem
@@ -1896,6 +1897,50 @@ theorem furstenberg_kesten_ergodic_const {α R : Type*} [MeasurableSpace α] {μ
     refine Real.log_le_log hmn ?_
     rw [cocycleProd_add, mul_comm]
     exact norm_mul_le _ _) hbdd
+
+section MatrixCorollaries
+
+open scoped Matrix.Norms.Operator
+
+/-- **Classical Furstenberg–Kesten (1960) Theorem for `d × d` Real Matrices**:
+for any nonempty dimension `d` (`[NeZero d]`), measure-preserving `f : α → α` on a finite measure
+space, and matrix cocycle `A : α → Matrix (Fin d) (Fin d) ℝ` with measurable `ℓ^∞` operator norms
+of products and `Integrable (fun x ↦ Real.posLog ‖A x‖) μ` (allowing singular or zero matrices),
+`erealLog ‖A(f^{n-1} x) ⋯ A(x)‖ / n` converges a.e. to an `f`-invariant top Lyapunov exponent
+`lyap x : EReal`. -/
+@[main_result, cite kallenberg2021 "Theorem 10.16 (Furstenberg–Kesten matrix cocycle)"]
+theorem furstenberg_kesten_matrix_lyapunov {α : Type*} [MeasurableSpace α] {μ : Measure α}
+    [IsFiniteMeasure μ] {f : α → α} (hf : MeasurePreserving f μ μ)
+    {d : ℕ} [NeZero d] {A : α → Matrix (Fin d) (Fin d) ℝ}
+    (hA_m : ∀ n : ℕ, 1 ≤ n → AEStronglyMeasurable (fun x ↦ ‖cocycleProd A f n x‖) μ)
+    (hA_int : Integrable (fun x ↦ Real.posLog ‖A x‖) μ) :
+    ∃ lyap : α → EReal,
+      Measurable lyap ∧
+      (∀ x, lyap x ≠ ⊤) ∧
+      (lyap ∘ f =ᵐ[μ] lyap) ∧
+      (∀ᵐ x ∂μ, Tendsto (fun n : ℕ ↦ erealLog ‖cocycleProd A f n x‖ / (n : EReal))
+        atTop (𝓝 (lyap x))) :=
+  furstenberg_kesten_lyapunov hf hA_m hA_int
+
+/-- **Ergodic Furstenberg–Kesten (1960) Theorem for `d × d` Real Matrices**:
+when `f : α → α` is ergodic on a probability space, `Real.log ‖cocycleProd A f n x‖` is integrable
+with positive norm a.e. for all `n ≥ 1`, and the mean log-norm grows at least linearly below
+(`-C * n ≤ ∫ log ‖cocycleProd A f n x‖`), the normalized log-norm converges a.e. and in `L¹` to
+the deterministic constant `lam = inf_{n ≥ 1} (1/n) ∫ log ‖cocycleProd A f n x‖ dμ`. -/
+@[main_result, cite kallenberg2021 "Theorem 10.16 (Ergodic Furstenberg–Kesten matrix cocycle)"]
+theorem furstenberg_kesten_matrix_ergodic_const {α : Type*} [MeasurableSpace α] {μ : Measure α}
+    [IsProbabilityMeasure μ] {f : α → α} (hf : Ergodic f μ)
+    {d : ℕ} [NeZero d] {A : α → Matrix (Fin d) (Fin d) ℝ}
+    (hlog_int : ∀ n : ℕ, 1 ≤ n → Integrable (fun x ↦ Real.log ‖cocycleProd A f n x‖) μ)
+    (hpos : ∀ n : ℕ, 1 ≤ n → ∀ᵐ x ∂μ, 0 < ‖cocycleProd A f n x‖)
+    (hbdd : ∃ C : ℝ, ∀ n : ℕ, 1 ≤ n → -C * (n : ℝ) ≤ ∫ x, Real.log ‖cocycleProd A f n x‖ ∂μ) :
+    let lam : ℝ := sInf {r : ℝ | ∃ n : ℕ, 1 ≤ n ∧
+      r = (∫ x, Real.log ‖cocycleProd A f n x‖ ∂μ) / (n : ℝ)}
+    (∀ᵐ x ∂μ, Tendsto (fun n : ℕ ↦ Real.log ‖cocycleProd A f n x‖ / (n : ℝ)) atTop (𝓝 lam)) ∧
+    Tendsto (fun n : ℕ ↦ ∫ x, |Real.log ‖cocycleProd A f n x‖ / (n : ℝ) - lam| ∂μ) atTop (𝓝 0) :=
+  furstenberg_kesten_ergodic_const hf hlog_int hpos hbdd
+
+end MatrixCorollaries
 
 end FurstenbergKesten
 

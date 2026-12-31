@@ -21,6 +21,8 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Order.SaddlePoint
 import OptimizationDynamics.Meta.Provenance
 
+set_option linter.style.longFile 2000
+
 /-!
 # End-to-End Mertens–Neyman (1981) Adaptive Discount Strategies on Finite Game Trees
 
@@ -124,7 +126,7 @@ theorem mnPsi_ge_neg_mnPhi {K L z : ℝ} (hK : 1 ≤ K) (hL : 0 < L) (hz : L ≤
   unfold mnPsi mnPhi
   have hK_pos : 0 < K := by linarith
   have hpow : z ^ (-(1 / (2 * K))) ≤ L ^ (-(1 / (2 * K))) :=
-    Real.rpow_le_rpow_of_nonpos hL hz (by have : 0 < 1 / (2 * K) := by positivity; linarith)
+    Real.rpow_le_rpow_of_nonpos hL hz (neg_nonpos.mpr (by positivity : (0 : ℝ) ≤ 1 / (2 * K)))
   have hmul : 2 * K * z ^ (-(1 / (2 * K))) ≤ 2 * K * L ^ (-(1 / (2 * K))) :=
     mul_le_mul_of_nonneg_left hpow (by linarith)
   linarith
@@ -216,15 +218,11 @@ theorem mnPsi_taylor_lower_bound {K L Δ z z' : ℝ} (hK : 1 ≤ K) (hL : 1 ≤ 
           mul_le_mul_of_nonneg_left hsq (by positivity)
   have hm_pow : m ^ (-(mnBeta K + 1)) ≤
       (2 : ℝ) ^ (mnBeta K + 1) * z ^ (-1 : ℝ) * mnLam K z := by
-    have h1 : (z / 2) ^ (-(mnBeta K + 1)) ≤ m ^ (-(mnBeta K + 1)) := by
-      have : m ≥ z / 2 := by linarith
-      exact Real.rpow_le_rpow_of_nonpos (by positivity) this (by linarith)
-    have h2 : m ^ (-(mnBeta K + 1)) ≤ (z / 2) ^ (-(mnBeta K + 1)) := by
-      exact Real.rpow_le_rpow_of_nonpos (by positivity) (by linarith : z / 2 ≤ m) (by linarith)
-    have _ := h1
+    have h2 : m ^ (-(mnBeta K + 1)) ≤ (z / 2) ^ (-(mnBeta K + 1)) :=
+      Real.rpow_le_rpow_of_nonpos (by positivity) (by linarith : z / 2 ≤ m) (by linarith)
     refine h2.trans_eq ?_
     rw [Real.div_rpow hz_pos.le (by norm_num : (0 : ℝ) ≤ 2),
-      Real.rpow_neg (by norm_num : (0 : ℝ) ≤ 2), div_inv_eq_mul, mul_comm]
+      Real.rpow_neg (by norm_num : (0 : ℝ) ≤ 2), div_inv_eq_mul, mul_comm, mul_assoc]
     congr 1
     unfold mnLam
     rw [← Real.rpow_add hz_pos]
@@ -380,7 +378,8 @@ theorem mn_puiseux_drift_bound {K L Δ z₁ z₂ : ℝ} (hK : 1 ≤ K) (hL : 1 �
     exact hstep1.trans (mul_le_mul
       (Real.rpow_le_rpow_of_exponent_le (by norm_num) hβ_le)
       ((Real.rpow_le_rpow_of_exponent_le (hL.trans hm_ge_L) hexp_le).trans
-        (Real.rpow_le_rpow_of_nonpos hL_pos hm_ge_L (by positivity |> fun h ↦ by linarith)))
+        (Real.rpow_le_rpow_of_nonpos hL_pos hm_ge_L
+          (neg_nonpos.mpr (by positivity : (0 : ℝ) ≤ 1 / (2 * K)))))
       (Real.rpow_pos_of_pos hm_pos _).le (Real.rpow_pos_of_pos (by norm_num) _).le)
   have hmul : z₁ ^ mnBeta K * mnLam K z₁ = 1 := by
     unfold mnLam; rw [← Real.rpow_add hz₁_pos, add_neg_cancel, Real.rpow_zero]
@@ -445,7 +444,9 @@ theorem swapHist_swapHist {S A B : Type*} (h : List (S × A × B)) :
     swapHist (swapHist h) = h := by
   induction h with
   | nil => rfl
-  | cons x xs ih => simp [swapHist] at ih ⊢; exact ih
+  | cons x xs ih =>
+    change (x.1, x.2.1, x.2.2) :: swapHist (swapHist xs) = x :: xs
+    rw [ih]
 
 /-- Exact finite-horizon game-tree expectation of the cumulative `n`-stage payoff starting at
 history `h` and state `s`, under arbitrary history-dependent strategies `(σ, τ)`. -/
@@ -479,11 +480,29 @@ theorem gameTree_neg_expect {S A B : Type*} [Fintype S] [Fintype A] [Fintype B]
             -gameTreeExpect G σ τ.unswap n ((s, a, b) :: h) s' := fun s' ↦ by
           rw [← hcons a b]; exact ih ((s, a, b) :: h) s'
         simp_rw [this, mul_neg, sum_neg_distrib]; ring
-    simp_rw [hswap, mul_neg, sum_neg_distrib]
-    rw [← sum_neg_distrib]
-    simp_rw [mul_sum]
-    rw [sum_comm]
-    refine sum_congr rfl fun a _ ↦ sum_congr rfl fun b _ ↦ by ring
+    have hrhs_eq :
+        ∑ b : B, τ.act (swapHist h) s b * ∑ a : A, σ.act h s a *
+          (-G.reward s a b +
+            ∑ s', G.trans s a b s' * gameTreeExpect G.neg τ σ.swap n ((s, b, a) :: swapHist h) s') =
+        ∑ b : B, -(τ.act (swapHist h) s b * ∑ a : A, σ.act h s a *
+          (G.reward s a b + ∑ s', G.trans s a b s' *
+            gameTreeExpect G σ τ.unswap n ((s, a, b) :: h) s')) :=
+      sum_congr rfl fun b _ ↦ by
+        rw [show ∑ a : A, σ.act h s a *
+            (-G.reward s a b +
+              ∑ s', G.trans s a b s' *
+                gameTreeExpect G.neg τ σ.swap n ((s, b, a) :: swapHist h) s') =
+            -(∑ a : A, σ.act h s a *
+              (G.reward s a b + ∑ s', G.trans s a b s' *
+                gameTreeExpect G σ τ.unswap n ((s, a, b) :: h) s')) by
+          rw [← sum_neg_distrib]
+          exact sum_congr rfl fun a _ ↦ by rw [hswap b a]; ring]
+        ring
+    refine Eq.trans hrhs_eq ?_
+    rw [sum_neg_distrib]; congr 1
+    simp_rw [mul_sum]; rw [sum_comm]
+    exact sum_congr rfl fun a _ ↦ sum_congr rfl fun b _ ↦ by
+      dsimp only [HistStrat.unswap]; ring
 
 /-- Exact finite-horizon game-tree expectation of an arbitrary stage-additive functional `φ`. -/
 def gameTreeSum {S A B : Type*} [Fintype S] [Fintype A] [Fintype B]
@@ -532,17 +551,11 @@ theorem gameTreeSum_add {S A B : Type*} [Fintype S] [Fintype A] [Fintype B]
   | succ n ih =>
     intro h s; dsimp [gameTreeSum]
     simp_rw [ih]
-    have hinner : ∀ a b,
-        ∑ s', G.trans s a b s' *
-          ((φ₁ h s a b s' + φ₂ h s a b s') +
-            (gameTreeSum G σ τ φ₁ n ((s, a, b) :: h) s' +
-             gameTreeSum G σ τ φ₂ n ((s, a, b) :: h) s')) =
-        (∑ s', G.trans s a b s' * (φ₁ h s a b s' + gameTreeSum G σ τ φ₁ n ((s, a, b) :: h) s')) +
-        (∑ s', G.trans s a b s' * (φ₂ h s a b s' + gameTreeSum G σ τ φ₂ n ((s, a, b) :: h) s')) :=
-      fun a b ↦ by
-        rw [← sum_add_distrib]
-        exact sum_congr rfl fun s' _ ↦ by ring
-    simp_rw [hinner, mul_add, sum_add_distrib]
+    rw [← sum_add_distrib]; refine sum_congr rfl fun a _ ↦ ?_
+    rw [← mul_add]; congr 1
+    rw [← sum_add_distrib]; refine sum_congr rfl fun b _ ↦ ?_
+    rw [← mul_add]; congr 1
+    rw [← sum_add_distrib]; exact sum_congr rfl fun s' _ ↦ by ring
 
 theorem gameTreeSum_sub {S A B : Type*} [Fintype S] [Fintype A] [Fintype B]
     (G : StochGame S A B) (σ : HistStrat S A B A) (τ : HistStrat S A B B)
@@ -554,17 +567,11 @@ theorem gameTreeSum_sub {S A B : Type*} [Fintype S] [Fintype A] [Fintype B]
   | succ n ih =>
     intro h s; dsimp [gameTreeSum]
     simp_rw [ih]
-    have hinner : ∀ a b,
-        ∑ s', G.trans s a b s' *
-          ((φ₁ h s a b s' - φ₂ h s a b s') +
-            (gameTreeSum G σ τ φ₁ n ((s, a, b) :: h) s' -
-             gameTreeSum G σ τ φ₂ n ((s, a, b) :: h) s')) =
-        (∑ s', G.trans s a b s' * (φ₁ h s a b s' + gameTreeSum G σ τ φ₁ n ((s, a, b) :: h) s')) -
-        (∑ s', G.trans s a b s' * (φ₂ h s a b s' + gameTreeSum G σ τ φ₂ n ((s, a, b) :: h) s')) :=
-      fun a b ↦ by
-        rw [← sum_sub_distrib]
-        exact sum_congr rfl fun s' _ ↦ by ring
-    simp_rw [hinner, mul_sub, sum_sub_distrib]
+    rw [← sum_sub_distrib]; refine sum_congr rfl fun a _ ↦ ?_
+    rw [← mul_sub]; congr 1
+    rw [← sum_sub_distrib]; refine sum_congr rfl fun b _ ↦ ?_
+    rw [← mul_sub]; congr 1
+    rw [← sum_sub_distrib]; exact sum_congr rfl fun s' _ ↦ by ring
 
 theorem gameTreeSum_smul {S A B : Type*} [Fintype S] [Fintype A] [Fintype B]
     (G : StochGame S A B) (σ : HistStrat S A B A) (τ : HistStrat S A B B)
@@ -582,7 +589,9 @@ theorem gameTreeSum_smul {S A B : Type*} [Fintype S] [Fintype A] [Fintype B]
         c * ∑ s', G.trans s a b s' *
           (φ h s a b s' + gameTreeSum G σ τ φ n ((s, a, b) :: h) s') := fun a b ↦ by
       rw [mul_sum]; exact sum_congr rfl fun s' _ ↦ by ring
-    simp_rw [hinner, mul_left_comm _ c, ← mul_sum]
+    simp_rw [hinner, mul_sum]
+    refine sum_congr rfl fun a _ ↦ sum_congr rfl fun b _ ↦
+      sum_congr rfl fun s' _ ↦ by ring
 
 theorem gameTreeSum_nonneg {S A B : Type*} [Fintype S] [Fintype A] [Fintype B]
     (G : StochGame S A B) (σ : HistStrat S A B A) (τ : HistStrat S A B B)
@@ -691,8 +700,15 @@ theorem gameTreeSum_next_eq_sum_terminal {S A B : Type*} [Fintype S] [Fintype A]
   | zero => intro _ _; simp [gameTreeSum]
   | succ n ih =>
     intro h s
-    rw [Finset.sum_range_succ']
-    dsimp [gameTreeSum, gameTreeTerminal]
+    rw [Finset.sum_range_succ', add_comm (∑ k ∈ range n, _)]
+    change ∑ a : A, σ.act h s a * ∑ b : B, τ.act h s b *
+        ∑ s' : S, G.trans s a b s' *
+          (W ((s, a, b) :: h) s' +
+           gameTreeSum G σ τ (fun h s a b s' ↦ W ((s, a, b) :: h) s') n ((s, a, b) :: h) s') =
+      (∑ a : A, σ.act h s a * ∑ b : B, τ.act h s b *
+        ∑ s' : S, G.trans s a b s' * W ((s, a, b) :: h) s') +
+      ∑ k ∈ range n, ∑ a : A, σ.act h s a * ∑ b : B, τ.act h s b *
+        ∑ s' : S, G.trans s a b s' * gameTreeTerminal G σ τ W (k + 1) ((s, a, b) :: h) s'
     simp_rw [ih]
     have hsplit : ∀ a b,
         ∑ s', G.trans s a b s' *
@@ -703,17 +719,43 @@ theorem gameTreeSum_next_eq_sum_terminal {S A B : Type*} [Fintype S] [Fintype A]
           gameTreeTerminal G σ τ W (k + 1) ((s, a, b) :: h) s' := fun a b ↦ by
       simp_rw [mul_add, sum_add_distrib, mul_sum]
       congr 1; exact sum_comm
-    simp_rw [hsplit, mul_add, sum_add_distrib, mul_sum]
-    have hcomm :
-        ∑ a, ∑ k ∈ range n, ∑ b, σ.act h s a * (τ.act h s b *
-          ∑ s', G.trans s a b s' * gameTreeTerminal G σ τ W (k + 1) ((s, a, b) :: h) s') =
-        ∑ k ∈ range n, ∑ a, σ.act h s a * ∑ b, τ.act h s b *
-          ∑ s', G.trans s a b s' * gameTreeTerminal G σ τ W (k + 1) ((s, a, b) :: h) s' := by
-      rw [sum_comm]; refine sum_congr rfl fun k _ ↦ sum_congr rfl fun a _ ↦ ?_
-      rw [mul_sum]
-    rw [add_comm]; congr 1
-    · convert hcomm using 2; exact sum_congr rfl fun b _ ↦ by ring
-    · exact sum_congr rfl fun a _ ↦ by rw [mul_sum]
+    have hinner : ∀ a,
+        σ.act h s a * ∑ b, τ.act h s b *
+          ((∑ s', G.trans s a b s' * W ((s, a, b) :: h) s') +
+           ∑ k ∈ range n, ∑ s', G.trans s a b s' *
+             gameTreeTerminal G σ τ W (k + 1) ((s, a, b) :: h) s') =
+        (σ.act h s a * ∑ b, τ.act h s b * ∑ s', G.trans s a b s' * W ((s, a, b) :: h) s') +
+        ∑ k ∈ range n, σ.act h s a * ∑ b, τ.act h s b *
+          ∑ s', G.trans s a b s' * gameTreeTerminal G σ τ W (k + 1) ((s, a, b) :: h) s' :=
+      fun a ↦ by
+        simp_rw [mul_add, sum_add_distrib]
+        rw [mul_add]; congr 1
+        simp_rw [mul_sum]
+        rw [sum_comm (s := univ) (t := range n)]
+    calc ∑ a : A, σ.act h s a * ∑ b : B, τ.act h s b *
+            ∑ s' : S, G.trans s a b s' *
+              (W ((s, a, b) :: h) s' +
+               ∑ k ∈ range n, gameTreeTerminal G σ τ W (k + 1) ((s, a, b) :: h) s')
+        = ∑ a : A, ((σ.act h s a * ∑ b, τ.act h s b *
+              ∑ s', G.trans s a b s' * W ((s, a, b) :: h) s') +
+            ∑ k ∈ range n, σ.act h s a * ∑ b, τ.act h s b *
+              ∑ s', G.trans s a b s' * gameTreeTerminal G σ τ W (k + 1) ((s, a, b) :: h) s') :=
+          sum_congr rfl fun a _ ↦ by
+            rw [show ∑ b, τ.act h s b *
+                ∑ s', G.trans s a b s' *
+                  (W ((s, a, b) :: h) s' +
+                   ∑ k ∈ range n, gameTreeTerminal G σ τ W (k + 1) ((s, a, b) :: h) s') =
+                ∑ b, τ.act h s b *
+                  ((∑ s', G.trans s a b s' * W ((s, a, b) :: h) s') +
+                   ∑ k ∈ range n, ∑ s', G.trans s a b s' *
+                     gameTreeTerminal G σ τ W (k + 1) ((s, a, b) :: h) s') from
+              sum_congr rfl fun b _ ↦ congrArg (τ.act h s b * ·) (hsplit a b)]
+            exact hinner a
+      _ = (∑ a : A, σ.act h s a * ∑ b : B, τ.act h s b *
+            ∑ s' : S, G.trans s a b s' * W ((s, a, b) :: h) s') +
+          ∑ k ∈ range n, ∑ a : A, σ.act h s a * ∑ b : B, τ.act h s b *
+            ∑ s' : S, G.trans s a b s' * gameTreeTerminal G σ τ W (k + 1) ((s, a, b) :: h) s' :=
+          by rw [sum_add_distrib, sum_comm (s := univ) (t := range n)]
 
 /-! ### Part 3: Unconditional Shapley (1953) operator, discounted value & optimal strategies -/
 
@@ -721,13 +763,37 @@ section Shapley
 
 variable {S A B : Type*} [Fintype S] [Fintype A] [Fintype B] [Nonempty A] [Nonempty B]
 
+/-- Probability simplex `{p : X → ℝ | IsMix p}` (avoids deprecated `stdSimplex`). -/
+def simplexSet (X : Type*) [Fintype X] : Set (X → ℝ) := {p | IsMix p}
+
+theorem convex_simplexSet (X : Type*) [Fintype X] : Convex ℝ (simplexSet X) := by
+  intro p hp q hq a b ha hb hab
+  refine ⟨fun x ↦ add_nonneg (mul_nonneg ha (hp.1 x)) (mul_nonneg hb (hq.1 x)), ?_⟩
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, sum_add_distrib, ← mul_sum, hp.2, hq.2]
+  linarith
+
+theorem isCompact_simplexSet (X : Type*) [Fintype X] : IsCompact (simplexSet X) := by
+  have hsub : simplexSet X =
+      (Set.univ.pi fun _ : X ↦ Set.Icc (0 : ℝ) 1) ∩ {p : X → ℝ | ∑ x : X, p x = 1} := by
+    ext p; simp only [simplexSet, IsMix, Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_univ_pi,
+      Set.mem_Icc]
+    constructor
+    · intro ⟨hnn, hsum⟩
+      refine ⟨fun x ↦ ⟨hnn x, ?_⟩, hsum⟩
+      calc p x ≤ ∑ y : X, p y := single_le_sum (fun y _ ↦ hnn y) (mem_univ x)
+        _ = 1 := hsum
+    · intro ⟨hI, hsum⟩; exact ⟨fun x ↦ (hI x).1, hsum⟩
+  rw [hsub]
+  refine (isCompact_univ_pi fun _ ↦ isCompact_Icc).inter_right ?_
+  exact isClosed_eq (continuous_finsetSum _ fun x _ ↦ continuous_apply x) continuous_const
+
 /-- Bilinear expected payoff of a finite matrix game under independent mixed strategies. -/
 def matPayoff (C : A → B → ℝ) (p : A → ℝ) (q : B → ℝ) : ℝ :=
   ∑ a : A, p a * ∑ b : B, q b * C a b
 
 omit [Nonempty A] [Nonempty B] in
 theorem matPayoff_mono {C D : A → B → ℝ} (h : ∀ a b, C a b ≤ D a b)
-    {p : A → ℝ} {q : B → ℝ} (hp : p ∈ stdSimplex ℝ A) (hq : q ∈ stdSimplex ℝ B) :
+    {p : A → ℝ} {q : B → ℝ} (hp : p ∈ simplexSet A) (hq : q ∈ simplexSet B) :
     matPayoff C p q ≤ matPayoff D p q :=
   sum_le_sum fun a _ ↦ mul_le_mul_of_nonneg_left
     (sum_le_sum fun b _ ↦ mul_le_mul_of_nonneg_left (h a b) (hq.1 b)) (hp.1 a)
@@ -735,7 +801,7 @@ theorem matPayoff_mono {C D : A → B → ℝ} (h : ∀ a b, C a b ≤ D a b)
 omit [Nonempty A] [Nonempty B] in
 theorem abs_matPayoff_sub_le {C D : A → B → ℝ} {ε : ℝ}
     (h : ∀ a b, |C a b - D a b| ≤ ε) {p : A → ℝ} {q : B → ℝ}
-    (hp : p ∈ stdSimplex ℝ A) (hq : q ∈ stdSimplex ℝ B) :
+    (hp : p ∈ simplexSet A) (hq : q ∈ simplexSet B) :
     |matPayoff C p q - matPayoff D p q| ≤ ε := by
   have hsub : matPayoff C p q - matPayoff D p q =
       ∑ a : A, p a * ∑ b : B, q b * (C a b - D a b) := by
@@ -760,45 +826,48 @@ theorem abs_matPayoff_sub_le {C D : A → B → ℝ} {ε : ℝ}
 
 /-- Mixed saddle certificate for a finite matrix game (row minimizes, column maximizes). -/
 structure MatSaddle (C : A → B → ℝ) where
-  row : {p : A → ℝ // p ∈ stdSimplex ℝ A}
-  col : {q : B → ℝ // q ∈ stdSimplex ℝ B}
-  isSaddle : IsSaddlePointOn (stdSimplex ℝ A) (stdSimplex ℝ B) (matPayoff C) row.1 col.1
+  row : {p : A → ℝ // p ∈ simplexSet A}
+  col : {q : B → ℝ // q ∈ simplexSet B}
+  isSaddle : IsSaddlePointOn (simplexSet A) (simplexSet B) (matPayoff C) row.1 col.1
 
 /-- Von Neumann minimax via Mathlib's `Sion.exists_isSaddlePointOn`. -/
 theorem nonempty_matSaddle (C : A → B → ℝ) : Nonempty (MatSaddle C) := by
-  have hneA : (stdSimplex ℝ A).Nonempty :=
-    ⟨Pi.single (Classical.arbitrary A) 1, by
-      classical exact ⟨fun a ↦ by simp [Pi.single_apply]; split_ifs <;> norm_num, by simp⟩⟩
-  have hneB : (stdSimplex ℝ B).Nonempty :=
-    ⟨Pi.single (Classical.arbitrary B) 1, by
-      classical exact ⟨fun b ↦ by simp [Pi.single_apply]; split_ifs <;> norm_num, by simp⟩⟩
+  classical
+  have hneA : (simplexSet A).Nonempty :=
+    ⟨Pi.single (Classical.arbitrary A) 1,
+      fun a ↦ by by_cases h : a = Classical.arbitrary A <;> simp [h], by simp⟩
+  have hneB : (simplexSet B).Nonempty :=
+    ⟨Pi.single (Classical.arbitrary B) 1,
+      fun b ↦ by by_cases h : b = Classical.arbitrary B <;> simp [h], by simp⟩
   let Bmap : (A → ℝ) →ₗ[ℝ] (B → ℝ) →ₗ[ℝ] ℝ :=
     LinearMap.mk₂ ℝ (matPayoff C)
       (fun p₁ p₂ q ↦ by
         unfold matPayoff; rw [← sum_add_distrib]
         exact sum_congr rfl fun a _ ↦ by simp [add_mul])
       (fun r p q ↦ by
-        unfold matPayoff; rw [mul_sum]
-        exact sum_congr rfl fun a _ ↦ by simp [mul_assoc])
+        unfold matPayoff; dsimp only [Pi.smul_apply, smul_eq_mul]
+        rw [mul_sum]; exact sum_congr rfl fun a _ ↦ by ring)
       (fun p q₁ q₂ ↦ by
         unfold matPayoff; rw [← sum_add_distrib]
         refine sum_congr rfl fun a _ ↦ ?_
         rw [← mul_add, ← sum_add_distrib]
         congr 1; exact sum_congr rfl fun b _ ↦ by simp [add_mul])
       (fun r p q ↦ by
-        unfold matPayoff; rw [mul_sum]
-        refine sum_congr rfl fun a _ ↦ ?_
-        rw [mul_left_comm, mul_sum]
-        congr 1; exact sum_congr rfl fun b _ ↦ by simp [mul_assoc])
+        unfold matPayoff; dsimp only [Pi.smul_apply, smul_eq_mul]
+        rw [mul_sum]; refine sum_congr rfl fun a _ ↦ ?_
+        calc p a * ∑ b, r * q b * C a b
+            = p a * (r * ∑ b, q b * C a b) := by
+              congr 1; rw [mul_sum]; exact sum_congr rfl fun b _ ↦ by ring
+          _ = r * (p a * ∑ b, q b * C a b) := by ring)
   obtain ⟨p, hp, q, hq, hsad⟩ := Sion.exists_isSaddlePointOn
-    hneA (convex_stdSimplex ℝ A) (isCompact_stdSimplex A)
+    hneA (convex_simplexSet A) (isCompact_simplexSet A)
     (fun y _ ↦ (LinearMap.continuous_of_finiteDimensional (Bmap.flip y)).lowerSemicontinuous
       |>.lowerSemicontinuousOn _)
-    (fun y _ ↦ ((Bmap.flip y).convexOn (convex_stdSimplex ℝ A)).quasiconvexOn)
-    (convex_stdSimplex ℝ B) hneB (isCompact_stdSimplex B)
+    (fun y _ ↦ ((Bmap.flip y).convexOn (convex_simplexSet A)).quasiconvexOn)
+    (convex_simplexSet B) hneB (isCompact_simplexSet B)
     (fun x _ ↦ (LinearMap.continuous_of_finiteDimensional (Bmap x)).upperSemicontinuous
       |>.upperSemicontinuousOn _)
-    (fun x _ ↦ ((Bmap x).concaveOn (convex_stdSimplex ℝ B)).quasiconcaveOn)
+    (fun x _ ↦ ((Bmap x).concaveOn (convex_simplexSet B)).quasiconcaveOn)
   exact ⟨⟨⟨p, hp⟩, ⟨q, hq⟩, hsad⟩⟩
 
 /-- Selected mixed saddle point for `C`. -/
@@ -856,7 +925,12 @@ theorem maxMatrixValue_const (c : ℝ) : maxMatrixValue (fun (_ : A) (_ : B) ↦
   let z := matSaddle (fun (_ : A) (_ : B) ↦ -c)
   change -matPayoff (fun _ _ ↦ -c) z.row.1 z.col.1 = c
   unfold matPayoff
-  simp_rw [← sum_mul, z.col.2.2, one_mul, ← sum_mul, z.row.2.2, one_mul, neg_neg]
+  have hrow : ∑ a : A, z.row.1 a = 1 := z.row.2.2
+  have hcol : ∑ b : B, z.col.1 b = 1 := z.col.2.2
+  calc -(∑ a : A, z.row.1 a * ∑ b : B, z.col.1 b * -c)
+      = -(∑ a : A, z.row.1 a * (-c)) := by simp_rw [← sum_mul, hcol, one_mul]
+    _ = -(-c) := by rw [← sum_mul, hrow, one_mul]
+    _ = c := neg_neg c
 
 theorem abs_maxMatrixValue_sub_le {C D : A → B → ℝ} {ε : ℝ}
     (h : ∀ a b, |C a b - D a b| ≤ ε) :
@@ -883,11 +957,14 @@ theorem shapleyOp_contracting (G : StochGame S A B) {l : ℝ} (hl0 : 0 < l) (hl1
   refine (pi_norm_le_iff_of_nonneg (mul_nonneg (sub_nonneg.mpr hl1) (norm_nonneg _))).2 fun s ↦ ?_
   change |shapleyOp G l v s - shapleyOp G l w s| ≤ (1 - l) * ‖v - w‖
   refine abs_maxMatrixValue_sub_le fun a b ↦ ?_
-  rw [show (l * G.reward s a b + (1 - l) * ∑ s', G.trans s a b s' * v s') -
+  have hdiff : (l * G.reward s a b + (1 - l) * ∑ s', G.trans s a b s' * v s') -
         (l * G.reward s a b + (1 - l) * ∑ s', G.trans s a b s' * w s') =
-      (1 - l) * ∑ s', G.trans s a b s' * (v s' - w s') by
-    rw [← sum_sub_distrib]; simp_rw [mul_sub]; ring]
-  rw [abs_mul, abs_of_nonneg (sub_nonneg.mpr hl1)]
+      (1 - l) * ∑ s', G.trans s a b s' * (v s' - w s') := by
+    have : ∑ s', G.trans s a b s' * (v s' - w s') =
+        (∑ s', G.trans s a b s' * v s') - ∑ s', G.trans s a b s' * w s' := by
+      rw [← sum_sub_distrib]; exact sum_congr rfl fun s' _ ↦ by ring
+    rw [this]; ring
+  rw [hdiff, abs_mul, abs_of_nonneg (sub_nonneg.mpr hl1)]
   refine mul_le_mul_of_nonneg_left ?_ (sub_nonneg.mpr hl1)
   calc |∑ s', G.trans s a b s' * (v s' - w s')|
       ≤ ∑ s', |G.trans s a b s' * (v s' - w s')| := abs_sum_le_sum_abs _ _
@@ -908,13 +985,15 @@ noncomputable def discVal (G : StochGame S A B) (l : ℝ) : S → ℝ :=
 
 theorem discVal_fixed (G : StochGame S A B) {l : ℝ} (hl0 : 0 < l) (hl1 : l ≤ 1) :
     shapleyOp G l (discVal G l) = discVal G l := by
-  simp only [discVal, dif_pos ⟨hl0, hl1⟩]
-  exact (shapleyOp_contracting G hl0 hl1).fixedPoint_isFixedPt
+  have h : discVal G l = (shapleyOp_contracting G hl0 hl1).fixedPoint (shapleyOp G l) := by
+    unfold discVal; rw [dite_eq_left ⟨hl0, hl1⟩]
+  rw [h]; exact (shapleyOp_contracting G hl0 hl1).fixedPoint_isFixedPt
 
 theorem discVal_unique (G : StochGame S A B) {l : ℝ} (hl0 : 0 < l) (hl1 : l ≤ 1)
     {v : S → ℝ} (hv : shapleyOp G l v = v) : v = discVal G l := by
-  simp only [discVal, dif_pos ⟨hl0, hl1⟩]
-  exact (shapleyOp_contracting G hl0 hl1).fixedPoint_unique hv
+  have h : discVal G l = (shapleyOp_contracting G hl0 hl1).fixedPoint (shapleyOp G l) := by
+    unfold discVal; rw [dite_eq_left ⟨hl0, hl1⟩]
+  rw [h]; exact (shapleyOp_contracting G hl0 hl1).fixedPoint_unique hv
 
 /-- Uniform bound `|discVal G l s| ≤ M` whenever `|G.reward s a b| ≤ M`. -/
 theorem discVal_abs_le (G : StochGame S A B) {M l : ℝ} (hM : 0 ≤ M)
@@ -925,30 +1004,36 @@ theorem discVal_abs_le (G : StochGame S A B) {M l : ℝ} (hM : 0 ≤ M)
     have hdiff : ‖discVal G l‖ ≤ l * M + (1 - l) * ‖discVal G l‖ := by
       refine (pi_norm_le_iff_of_nonneg (by positivity)).2 fun s' ↦ ?_
       change |discVal G l s'| ≤ l * M + (1 - l) * ‖discVal G l‖
-      rw [← congrFun hfp s', ← maxMatrixValue_const (A := A) (B := B) 0]
-      refine (abs_maxMatrixValue_sub_le (ε := l * M + (1 - l) * ‖discVal G l‖) fun a b ↦ ?_)
-      simp only [sub_zero]
-      calc |l * G.reward s' a b + (1 - l) * ∑ s'', G.trans s' a b s'' * discVal G l s''|
-          ≤ |l * G.reward s' a b| +
-            |(1 - l) * ∑ s'', G.trans s' a b s'' * discVal G l s''| := abs_add_le _ _
-        _ = l * |G.reward s' a b| +
-            (1 - l) * |∑ s'', G.trans s' a b s'' * discVal G l s''| := by
-            rw [abs_mul, abs_mul, abs_of_pos hl0, abs_of_nonneg (sub_nonneg.mpr hl1)]
-        _ ≤ l * M + (1 - l) * ‖discVal G l‖ := by
-            refine add_le_add (mul_le_mul_of_nonneg_left (hrew s' a b) hl0.le)
-              (mul_le_mul_of_nonneg_left ?_ (sub_nonneg.mpr hl1))
-            calc |∑ s'', G.trans s' a b s'' * discVal G l s''|
-                ≤ ∑ s'', |G.trans s' a b s'' * discVal G l s''| := abs_sum_le_sum_abs _ _
-              _ = ∑ s'', G.trans s' a b s'' * |discVal G l s''| :=
-                  sum_congr rfl fun s'' _ ↦ by
-                    rw [abs_mul, abs_of_nonneg (G.trans_nonneg s' a b s'')]
-              _ ≤ ∑ s'', G.trans s' a b s'' * ‖discVal G l‖ :=
-                  sum_le_sum fun s'' _ ↦ mul_le_mul_of_nonneg_left
-                    (by simpa [Real.norm_eq_abs] using norm_le_pi_norm (discVal G l) s'')
-                    (G.trans_nonneg s' a b s'')
-              _ = ‖discVal G l‖ := by rw [← sum_mul, G.trans_sum, one_mul]
+      rw [← congrFun hfp s']
+      have h0 : maxMatrixValue (fun (_ : A) (_ : B) ↦ (0 : ℝ)) = 0 := maxMatrixValue_const 0
+      have hsub : |shapleyOp G l (discVal G l) s' -
+          maxMatrixValue (fun (_ : A) (_ : B) ↦ (0 : ℝ))| ≤ l * M + (1 - l) * ‖discVal G l‖ :=
+        abs_maxMatrixValue_sub_le fun a b ↦ by
+          simp only [sub_zero]
+          calc |l * G.reward s' a b + (1 - l) * ∑ s'', G.trans s' a b s'' * discVal G l s''|
+              ≤ |l * G.reward s' a b| +
+                |(1 - l) * ∑ s'', G.trans s' a b s'' * discVal G l s''| := abs_add_le _ _
+            _ = l * |G.reward s' a b| +
+                (1 - l) * |∑ s'', G.trans s' a b s'' * discVal G l s''| := by
+                rw [abs_mul, abs_mul, abs_of_pos hl0, abs_of_nonneg (sub_nonneg.mpr hl1)]
+            _ ≤ l * M + (1 - l) * ‖discVal G l‖ := by
+                refine add_le_add (mul_le_mul_of_nonneg_left (hrew s' a b) hl0.le)
+                  (mul_le_mul_of_nonneg_left ?_ (sub_nonneg.mpr hl1))
+                calc |∑ s'', G.trans s' a b s'' * discVal G l s''|
+                    ≤ ∑ s'', |G.trans s' a b s'' * discVal G l s''| := abs_sum_le_sum_abs _ _
+                  _ = ∑ s'', G.trans s' a b s'' * |discVal G l s''| :=
+                      sum_congr rfl fun s'' _ ↦ by
+                        rw [abs_mul, abs_of_nonneg (G.trans_nonneg s' a b s'')]
+                  _ ≤ ∑ s'', G.trans s' a b s'' * ‖discVal G l‖ :=
+                      sum_le_sum fun s'' _ ↦ mul_le_mul_of_nonneg_left
+                        (by simpa [Real.norm_eq_abs] using norm_le_pi_norm (discVal G l) s'')
+                        (G.trans_nonneg s' a b s'')
+                  _ = ‖discVal G l‖ := by rw [← sum_mul, G.trans_sum, one_mul]
+      rwa [h0, sub_zero] at hsub
     nlinarith
-  exact (by simpa [Real.norm_eq_abs] using norm_le_pi_norm (discVal G l) s).trans hle
+  have hle_s : |discVal G l s| ≤ ‖discVal G l‖ := by
+    simpa [Real.norm_eq_abs] using norm_le_pi_norm (discVal G l) s
+  exact hle_s.trans hle
 
 /-- Exact Bellman–Shapley negation symmetry: `discVal G.neg l s = -discVal G l s`. -/
 theorem discVal_neg (G : StochGame S A B) {l : ℝ} (hl0 : 0 < l) (hl1 : l ≤ 1) (s : S) :
@@ -976,9 +1061,10 @@ theorem discVal_neg (G : StochGame S A B) {l : ℝ} (hl0 : 0 < l) (hl1 : l ≤ 1
       isSaddle := fun q hq p hp ↦ by
         simp only [matPayoff, hDC]
         rw [hswap q z.row.1 C, hswap z.col.1 p C]
-        have hs := z.isSaddle p hp q hq
-        simp only [matPayoff, mul_neg, sum_neg_distrib] at hs
-        exact ⟨by linarith [hs.2], by linarith [hs.1]⟩
+        have hs1 := z.isSaddle z.row.1 z.row.2 q hq
+        have hs2 := z.isSaddle p hp z.col.1 z.col.2
+        simp only [matPayoff, mul_neg, sum_neg_distrib] at hs1 hs2
+        linarith
     }
     change -matValue D = matValue (fun a b ↦ -C a b)
     rw [← w.payoff_eq_value, ← z.payoff_eq_value]
@@ -1010,15 +1096,17 @@ theorem optStrat1_bellman_ge (G : StochGame S A B) {l : ℝ} (hl0 : 0 < l) (hl1 
   have hval : discVal G l s = -matPayoff C z.row.1 z.col.1 := by
     have hfix := congrFun (discVal_fixed G hl0 hl1) s
     rw [← hfix]; rfl
-  have hpure : (Pi.single b (1 : ℝ) : B → ℝ) ∈ stdSimplex ℝ B := by
-    refine ⟨fun b' ↦ ?_, by simp⟩
-    by_cases h : b' = b <;> simp [h]
-  have hsad := (z.isSaddle z.row.1 z.row.2 (Pi.single b 1) hpure).1
+  have hpure : (Pi.single b (1 : ℝ) : B → ℝ) ∈ simplexSet B :=
+    ⟨fun b' ↦ by by_cases h : b' = b <;> simp [h], by simp⟩
+  have hsad := z.isSaddle z.row.1 z.row.2 (Pi.single b 1) hpure
   rw [hval]
   have hpay : matPayoff C z.row.1 (Pi.single b 1) =
       -(∑ a : A, optStrat1 G l s a *
         (l * G.reward s a b + (1 - l) * ∑ s' : S, G.trans s a b s' * discVal G l s')) := by
-    simp [matPayoff, optStrat1, C, Pi.single_apply, sum_neg_distrib]
+    simp only [matPayoff, optStrat1, C, Pi.single_apply, ite_mul, one_mul, zero_mul,
+      Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, z]
+    rw [← sum_neg_distrib]
+    exact sum_congr rfl fun a _ ↦ by ring
   linarith
 
 /-- **Unconditional Bellman difference inequality** between any `l, μ ∈ (0, 1]`. -/
@@ -1199,6 +1287,7 @@ theorem mn_submartingale_step (G : StochGame S A B) {K L ε M C l₀ : ℝ}
         mnBeta K * (2 : ℝ) ^ (mnBeta K + 1) * Δ ^ 2 * z₀ ^ (-1 : ℝ) ≤ ε / 4 := by
       have hz_inv : z₀ ^ (-1 : ℝ) ≤ L ^ (-1 : ℝ) :=
         Real.rpow_le_rpow_of_nonpos (by linarith) hz₀_ge (by norm_num)
+      have hβ_pos : 0 < mnBeta K := by linarith [(mnBeta_bounds hK).1]
       exact (mul_le_mul_of_nonneg_left hz_inv (by positivity)).trans hL_taylor
     have hpsi_lb : l * (z₁ - z₀) - (ε / 4) * l ≤ mnPsi K z₁ - mnPsi K z₀ := by
       have := mul_le_mul_of_nonneg_right htay_err hl_pos.le
@@ -1346,8 +1435,35 @@ theorem mn_submartingale_tree (G : StochGame S A B) {K L ε M C l₀ : ℝ}
           ∑ s', G.trans s a b s' *
             gameTreeSum G σ τ (fun h' s' _ _ _ ↦ mnLam K (z h' s')) n ((s, a, b) :: h) s' :=
         fun a b ↦ by simp_rw [mul_add, sum_add_distrib, ← sum_mul, G.trans_sum, one_mul]
-      simp_rw [hin, mul_add, sum_add_distrib, ← sum_mul, (τ.isMix h s).2, one_mul]
-      simp_rw [← sum_mul, (σ.isMix h s).2, one_mul]
+      have hτ : ∀ _a : A, ∑ b, τ.act h s b * mnLam K (z h s) = mnLam K (z h s) := fun _ ↦ by
+        rw [← sum_mul, (τ.isMix h s).2, one_mul]
+      have hinner_a : ∀ a : A,
+          σ.act h s a * ∑ b, τ.act h s b *
+            (mnLam K (z h s) +
+              ∑ s', G.trans s a b s' *
+                gameTreeSum G σ τ (fun h' s' _ _ _ ↦ mnLam K (z h' s')) n ((s, a, b) :: h) s') =
+          σ.act h s a * mnLam K (z h s) +
+          σ.act h s a * ∑ b, τ.act h s b *
+            ∑ s', G.trans s a b s' *
+              gameTreeSum G σ τ (fun h' s' _ _ _ ↦ mnLam K (z h' s')) n ((s, a, b) :: h) s' :=
+        fun a ↦ by
+          simp_rw [mul_add, sum_add_distrib, hτ a]
+          rw [mul_add]
+      calc ∑ a, σ.act h s a * ∑ b, τ.act h s b *
+              ∑ s', G.trans s a b s' *
+                (mnLam K (z h s) +
+                  gameTreeSum G σ τ (fun h' s' _ _ _ ↦ mnLam K (z h' s')) n ((s, a, b) :: h) s')
+          = ∑ a, (σ.act h s a * mnLam K (z h s) +
+              σ.act h s a * ∑ b, τ.act h s b *
+                ∑ s', G.trans s a b s' *
+                  gameTreeSum G σ τ (fun h' s' _ _ _ ↦ mnLam K (z h' s'))
+                    n ((s, a, b) :: h) s') := sum_congr rfl fun a _ ↦ by
+            simp_rw [hin a]; exact hinner_a a
+        _ = mnLam K (z h s) + ∑ a, σ.act h s a * ∑ b, τ.act h s b *
+              ∑ s', G.trans s a b s' *
+                gameTreeSum G σ τ (fun h' s' _ _ _ ↦ mnLam K (z h' s')) n ((s, a, b) :: h) s' :=
+            by rw [sum_add_distrib, ← sum_mul, (σ.isMix h s).2, one_mul]
+    rw [hsum_eq]
     linarith
 
 /-- **Exact Mertens–Neyman (1981) finite-horizon lower-value guarantee on the actual game tree**:
@@ -1412,9 +1528,10 @@ theorem mn_gameTree_lower_bound (G : StochGame S A B) {K L ε M C l₀ : ℝ}
       (n : ℝ) * (vStar s₀ - 2 * ε) ≤
         gameTreeSum G σ τ (fun h' s' a b s'' ↦ discVal G (mnLam K (z ((s', a, b) :: h') s'')) s'')
           n [] s₀ := by
-    rw [gameTreeSum_next_eq_sum_terminal]
+    rw [gameTreeSum_next_eq_sum_terminal G σ τ
+      (fun h' s' ↦ discVal G (mnLam K (z h' s')) s') n [] s₀]
     calc (n : ℝ) * (vStar s₀ - 2 * ε)
-        = ∑ _t ∈ range n, (vStar s₀ - 2 * ε) := by simp
+        = ∑ _t ∈ range n, (vStar s₀ - 2 * ε) := by simp [mul_sub]
       _ ≤ ∑ t ∈ range n,
             gameTreeTerminal G σ τ (fun h' s' ↦ discVal G (mnLam K (z h' s')) s') (t + 1) [] s₀ :=
           sum_le_sum fun t _ ↦ by
@@ -1427,7 +1544,9 @@ theorem mn_gameTree_lower_bound (G : StochGame S A B) {K L ε M C l₀ : ℝ}
                 (mnLam_pos (by linarith [mnZFun_ge_floor G K L ε h' s'])).le) (t + 1) [] s₀
             have h1 := hsub (t + 1) [] s₀
             have h2 := gameTreeTerminal_mono G σ τ hW_le_v (t + 1) [] s₀
-            nlinarith
+            have h3 : 0 ≤ (ε / 2) * gameTreeSum G σ τ (fun h' s' _ _ _ ↦ mnLam K (z h' s'))
+                (t + 1) [] s₀ := mul_nonneg (by linarith) hlam_nn
+            linarith
   have hv_step_lb : ∀ h' s' a b s'',
       discVal G (mnLam K (z ((s', a, b) :: h') s'')) s'' - (ε / 4) * mnLam K (z h' s') ≤
         discVal G (mnLam K (z h' s')) s'' := fun h' s' a b s'' ↦ by
@@ -1470,7 +1589,7 @@ theorem mn_gameTree_lower_bound (G : StochGame S A B) {K L ε M C l₀ : ℝ}
     refine max_le (by positivity) ?_
     by_cases hhit : L - (z₁ + G.reward s' a b - discVal G (mnLam K z₁) s'' + ε) ≤ 0
     · exact hhit.trans (by positivity)
-    · push_neg at hhit
+    · push Not at hhit
       have hsmall : z₁ ≤ L + Δ := by dsimp [Δ]; linarith
       have hgap : L - (z₁ + G.reward s' a b - discVal G (mnLam K z₁) s'' + ε) ≤ Δ := by
         dsimp [Δ]; linarith
@@ -1602,12 +1721,14 @@ theorem mertens_neyman_uniform_lower_value (G : StochGame S A B) {K C l₀ : ℝ
       sum_nonneg fun _ _ ↦ sum_nonneg fun _ _ ↦ sum_nonneg fun _ _ ↦ abs_nonneg _,
       fun s a b ↦ ?_⟩
     calc |G.reward s a b|
-        ≤ ∑ b' : B, |G.reward s a b'| := single_le_sum (fun _ _ ↦ abs_nonneg _) (mem_univ b)
+        ≤ ∑ b' : B, |G.reward s a b'| :=
+          single_le_sum (f := fun b' : B ↦ |G.reward s a b'|) (fun _ _ ↦ abs_nonneg _) (mem_univ b)
       _ ≤ ∑ a' : A, ∑ b' : B, |G.reward s a' b'| :=
-          single_le_sum (fun _ _ ↦ sum_nonneg fun _ _ ↦ abs_nonneg _) (mem_univ a)
+          single_le_sum (f := fun a' : A ↦ ∑ b' : B, |G.reward s a' b'|)
+            (fun _ _ ↦ sum_nonneg fun _ _ ↦ abs_nonneg _) (mem_univ a)
       _ ≤ ∑ s' : S, ∑ a' : A, ∑ b' : B, |G.reward s' a' b'| :=
-          single_le_sum (fun _ _ ↦ sum_nonneg fun _ _ ↦ sum_nonneg fun _ _ ↦ abs_nonneg _)
-            (mem_univ s)
+          single_le_sum (f := fun s' : S ↦ ∑ a' : A, ∑ b' : B, |G.reward s' a' b'|)
+            (fun _ _ ↦ sum_nonneg fun _ _ ↦ sum_nonneg fun _ _ ↦ abs_nonneg _) (mem_univ s)
   obtain ⟨M, hM, hrew⟩ := hM_exists
   set η : ℝ := ε / 4
   have hη : 0 < η := by positivity
@@ -1680,7 +1801,7 @@ theorem mertens_neyman_uniform_lower_value (G : StochGame S A B) {K C l₀ : ℝ
       have hb := (mnBeta_bounds hK).1
       rw [show -mnBeta K * (1 / K) = -(mnBeta K / K) by ring]
       have hgt : 1 / (2 * K) ≤ mnBeta K / K := by
-        rw [div_le_div_iff₀ (by positivity) hK_pos]; linarith
+        rw [div_le_div_iff₀ (by positivity) hK_pos]; nlinarith
       linarith
     have hbd : C * mnLam K L ^ (1 / K) ≤ η :=
       (mul_le_mul_of_nonneg_left hexp hC).trans (hL_pow_bound c₄ hC h1)
@@ -1765,7 +1886,7 @@ theorem gameTree_constant_lam_lower_bound (G : StochGame S A B) {l vMin vMax : �
   have hn_pos : (0 : ℝ) < n := Nat.cast_pos.mpr (by omega)
   have hc_nn : 0 ≤ (1 - l) / l := div_nonneg (sub_nonneg.mpr hl_le) hl_pos.le
   set W : List (S × A × B) → S → ℝ := fun _ s ↦ ((1 - l) / l) * discVal G l s
-  suffices hmain : ∀ m h s,
+  suffices hmain : ∀ (m : ℕ) h s,
       (m : ℝ) * vMin - (gameTreeTerminal G σ τ W m h s - W h s) ≤
         gameTreeExpect G σ τ m h s by
     have ht := hmain n h₀ s₀
@@ -1832,8 +1953,9 @@ theorem gameTree_constant_lam_lower_bound (G : StochGame S A B) {l vMin vMax : �
           G.reward s a b + ∑ s', G.trans s a b s' *
             ((m : ℝ) * vMin - (gameTreeTerminal G σ τ W m ((s, a, b) :: h) s' -
               W ((s, a, b) :: h) s')) := fun a b ↦ by
-        simp_rw [← sum_sub_distrib, ← sum_add_distrib]
-        congr 1; exact sum_congr rfl fun s' _ ↦ by ring
+        rw [add_assoc]; congr 1
+        rw [← sum_sub_distrib, ← sum_add_distrib]
+        exact sum_congr rfl fun s' _ ↦ by ring
       rw [hm_eq, ← sum_sub_distrib, ← sum_add_distrib]
       refine sum_le_sum fun a _ ↦ ?_
       rw [← mul_sub, ← mul_add]

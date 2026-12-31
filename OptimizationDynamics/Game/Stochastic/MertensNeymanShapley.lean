@@ -90,18 +90,20 @@ theorem discVal_continuousOn {S A B : Type*} [Fintype S] [Fintype A] [Fintype B]
       sum_nonneg fun _ _ ↦ sum_nonneg fun _ _ ↦ sum_nonneg fun _ _ ↦ abs_nonneg _,
       fun s' a b ↦ ?_⟩
     calc |G.reward s' a b|
-        ≤ ∑ b' : B, |G.reward s' a b'| := single_le_sum (fun _ _ ↦ abs_nonneg _) (mem_univ b)
+        ≤ ∑ b' : B, |G.reward s' a b'| :=
+          single_le_sum (f := fun b' : B ↦ |G.reward s' a b'|) (fun _ _ ↦ abs_nonneg _) (mem_univ b)
       _ ≤ ∑ a' : A, ∑ b' : B, |G.reward s' a' b'| :=
-          single_le_sum (fun _ _ ↦ sum_nonneg fun _ _ ↦ abs_nonneg _) (mem_univ a)
+          single_le_sum (f := fun a' : A ↦ ∑ b' : B, |G.reward s' a' b'|)
+            (fun _ _ ↦ sum_nonneg fun _ _ ↦ abs_nonneg _) (mem_univ a)
       _ ≤ ∑ s'' : S, ∑ a' : A, ∑ b' : B, |G.reward s'' a' b'| :=
-          single_le_sum (fun _ _ ↦ sum_nonneg fun _ _ ↦ sum_nonneg fun _ _ ↦ abs_nonneg _)
-            (mem_univ s')
+          single_le_sum (f := fun s'' : S ↦ ∑ a' : A, ∑ b' : B, |G.reward s'' a' b'|)
+            (fun _ _ ↦ sum_nonneg fun _ _ ↦ sum_nonneg fun _ _ ↦ abs_nonneg _) (mem_univ s')
   obtain ⟨M, hM, hrew⟩ := hM_ex
   intro l hl
   rw [Metric.continuousWithinAt_iff]
   intro ε hε
   set Lc : ℝ := 2 * M / l + 1
-  have hLc_pos : 0 < Lc := by positivity
+  have hLc_pos : 0 < Lc := by have : 0 ≤ 2 * M / l := div_nonneg (by linarith) hl.1.le; linarith
   refine ⟨ε / Lc, by positivity, fun μ hμ hdist ↦ ?_⟩
   rw [Real.dist_eq] at hdist ⊢
   have hlip := discVal_lip G hrew hμ.1 hμ.2 hl.1 hl.2 s
@@ -177,7 +179,7 @@ def absorbingGame (p rStar : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) : StochGame Bo
     if s then (if s' then 1 else 0)
     else (if s' then p else 1 - p)
   trans_nonneg s _ _ s' := by cases s <;> cases s' <;> simp <;> linarith
-  trans_sum s _ _ := by cases s <;> simp [Fintype.sum_bool]
+  trans_sum s _ _ := by cases s <;> simp
 
 /-- **Exact Bellman–Shapley fixed-point equation** for `absorbingVal p rStar lam`. -/
 @[main_result]
@@ -245,7 +247,7 @@ theorem absorbingVal_antitone_in_lam {p rStar lam₁ lam₂ : ℝ}
 
 /-- **Exact uniform Lipschitz bound** for `absorbingVal p rStar` on `(0, 1]`. -/
 theorem absorbingVal_lipschitz {p rStar l μ : ℝ} (hp : 0 < p) (hp1 : p ≤ 1)
-    (hl : 0 < l) (hl1 : l ≤ 1) (hμ : 0 < μ) (hμ1 : μ ≤ 1) (s : Bool) :
+    (hl : 0 < l) (_hl1 : l ≤ 1) (hμ : 0 < μ) (_hμ1 : μ ≤ 1) (s : Bool) :
     |absorbingVal p rStar l s - absorbingVal p rStar μ s| ≤ (|rStar| / p) * |l - μ| := by
   cases s
   · simp only [absorbingVal]
@@ -256,7 +258,9 @@ theorem absorbingVal_lipschitz {p rStar l μ : ℝ} (hp : 0 < p) (hp1 : p ≤ 1)
     have hdiff :
         (1 - l) * p * rStar / (l + (1 - l) * p) - (1 - μ) * p * rStar / (μ + (1 - μ) * p) =
         p * rStar * (μ - l) / ((l + (1 - l) * p) * (μ + (1 - μ) * p)) := by
-      field_simp [hd1_pos.ne', hd2_pos.ne']; ring
+      have h1 : l + (1 - l) * p ≠ 0 := hd1_pos.ne'
+      have h2 : μ + (1 - μ) * p ≠ 0 := hd2_pos.ne'
+      rw [div_sub_div _ _ h1 h2]; congr 1; ring
     rw [hdiff, abs_div, abs_mul, abs_mul, abs_of_pos hp, abs_of_pos (mul_pos hd1_pos hd2_pos),
       abs_sub_comm μ l]
     have hden : p * p ≤ (l + (1 - l) * p) * (μ + (1 - μ) * p) :=

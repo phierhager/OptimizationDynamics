@@ -19,7 +19,12 @@ public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
+public import Mathlib.Topology.Algebra.Polynomial
+public import Mathlib.RingTheory.PrincipalIdealDomain
 import OptimizationDynamics.Meta.Provenance
+
+set_option linter.style.longFile 1800
 
 /-!
 # Real-Algebraic Puiseux Regularity, Bounded Variation & Mertens–Neyman Uniform Value
@@ -79,7 +84,25 @@ noncomputable def bivEval (P : ℝ[X][X]) (x y : ℝ) : ℝ :=
 
 /-- Formal derivative of `P : ℝ[X][X]` with respect to the inner variable `x`. -/
 noncomputable def bivDx (P : ℝ[X][X]) : ℝ[X][X] :=
-  P.map Polynomial.derivative
+  P.sum fun n q ↦ monomial n q.derivative
+
+@[simp] theorem bivDx_zero : bivDx 0 = 0 := by simp [bivDx]
+
+theorem bivDx_add (P Q : ℝ[X][X]) : bivDx (P + Q) = bivDx P + bivDx Q := by
+  unfold bivDx
+  exact Polynomial.sum_add_index P Q _ (fun _ ↦ by simp) (fun _ _ _ ↦ by simp [map_add])
+
+theorem bivDx_monomial (n : ℕ) (q : ℝ[X]) :
+    bivDx (monomial n q) = monomial n q.derivative := by
+  unfold bivDx
+  exact Polynomial.sum_monomial_index (f := fun k p ↦ monomial k p.derivative) q (by simp)
+
+theorem natDegree_bivDx_le (P : ℝ[X][X]) : (bivDx P).natDegree ≤ P.natDegree := by
+  unfold bivDx
+  refine Polynomial.natDegree_sum_le _ _ |>.trans ?_
+  rw [Finset.fold_max_le]
+  refine ⟨Nat.zero_le _, fun n hn ↦ ?_⟩
+  exact (Polynomial.natDegree_monomial_le _).trans (Polynomial.le_natDegree_of_mem_supp n hn)
 
 /-- Formal derivative of `P : ℝ[X][X]` with respect to the outer variable `y`. -/
 noncomputable def bivDy (P : ℝ[X][X]) : ℝ[X][X] :=
@@ -111,29 +134,30 @@ theorem bivEval_continuous (P : ℝ[X][X]) :
         fun p : ℝ × ℝ ↦ q.eval p.1 * p.2 ^ n := by
       funext p; simp [bivEval, Polynomial.map_monomial, eval_monomial]
     rw [h]
-    exact (q.continuous.comp continuous_fst).mul (continuous_snd.pow n)
+    exact ((q.continuous_eval₂ (RingHom.id ℝ)).comp continuous_fst).mul (continuous_snd.pow n)
 
 /-- Partial derivative identity in `x` for `bivEval`. -/
 theorem hasDerivAt_bivEval_x (P : ℝ[X][X]) (x y : ℝ) :
     HasDerivAt (fun t ↦ bivEval P t y) (bivEval (bivDx P) x y) x := by
   induction P using Polynomial.induction_on' with
   | add P Q ihP ihQ =>
-    have := (ihP.add ihQ).congr_deriv (by simp [bivDx])
+    have := (ihP.add ihQ).congr_deriv (show bivEval (bivDx P) x y + bivEval (bivDx Q) x y =
+      bivEval (bivDx (P + Q)) x y by rw [bivDx_add, bivEval_add])
     exact this.congr_of_eventuallyEq (Eventually.of_forall fun t ↦ by simp [bivEval_add])
   | monomial n q =>
     have h1 : (fun t ↦ bivEval (monomial n q) t y) = fun t ↦ q.eval t * y ^ n := by
       funext t; simp [bivEval, Polynomial.map_monomial, eval_monomial]
     have h2 : bivEval (bivDx (monomial n q)) x y = q.derivative.eval x * y ^ n := by
-      simp [bivEval, bivDx, Polynomial.map_monomial, eval_monomial]
+      rw [bivDx_monomial]; simp [bivEval, Polynomial.map_monomial, eval_monomial]
     rw [h1, h2]
-    exact (q.hasDerivAt x).mul_const (y ^ n)
+    exact (Polynomial.hasDerivAt q x).mul_const (y ^ n)
 
 /-- Partial derivative identity in `y` for `bivEval`. -/
 theorem hasDerivAt_bivEval_y (P : ℝ[X][X]) (x y : ℝ) :
     HasDerivAt (fun s ↦ bivEval P x s) (bivEval (bivDy P) x y) y := by
   unfold bivEval bivDy
-  rw [Polynomial.derivative_map]
-  exact (P.map (Polynomial.evalRingHom x)).hasDerivAt y
+  rw [← Polynomial.derivative_map]
+  exact Polynomial.hasDerivAt (P.map (Polynomial.evalRingHom x)) y
 
 /-- **Exact chain rule for `t ↦ bivEval P t (v t)`** when `HasDerivAt v v' x`. -/
 theorem hasDerivAt_bivEval_comp (P : ℝ[X][X]) {v : ℝ → ℝ} {v' x : ℝ}
@@ -144,15 +168,17 @@ theorem hasDerivAt_bivEval_comp (P : ℝ[X][X]) {v : ℝ → ℝ} {v' x : ℝ}
   | add P Q ihP ihQ =>
     refine (ihP.add ihQ).congr_of_eventuallyEq (Eventually.of_forall fun t ↦ by simp)
       |>.congr_deriv ?_
-    simp [bivDx, bivDy]; ring
+    rw [bivDx_add, bivEval_add, show bivDy (P + Q) = bivDy P + bivDy Q by simp [bivDy],
+      bivEval_add]
+    ring
   | monomial n q =>
     have h1 : (fun t ↦ bivEval (monomial n q) t (v t)) = fun t ↦ q.eval t * (v t) ^ n := by
       funext t; simp [bivEval, Polynomial.map_monomial, eval_monomial]
-    have hmul := (q.hasDerivAt x).mul (hv.pow n)
+    have hmul := (Polynomial.hasDerivAt q x).mul (hv.pow n)
     rw [h1]
     refine hmul.congr_deriv ?_
-    simp [bivEval, bivDx, bivDy, Polynomial.map_monomial, eval_monomial,
-      derivative_monomial]
+    rw [bivDx_monomial]
+    simp [bivEval, bivDy, Polynomial.map_monomial, eval_monomial, derivative_monomial]
     ring
 
 /-- **1D Implicit Function Theorem for polynomial curves**:
@@ -198,13 +224,14 @@ theorem hasDerivAt_of_bivEval_eq_zero (P : ℝ[X][X]) {v : ℝ → ℝ} {x : ℝ
         obtain ⟨q₁, hq₁, hd₁⟩ := ih₁
         obtain ⟨q₂, hq₂, hd₂⟩ := ih₂
         refine ⟨q₁ + q₂, fun t s ↦ ?_, fun t ↦ ?_⟩
-        · simp [hq₁ t s, hq₂ t s]; ring
-        · simp [bivDy, hd₁ t, hd₂ t]
+        · rw [bivEval_add, bivEval_add, bivEval_add]
+          linarith [hq₁ t s, hq₂ t s]
+        · rw [bivEval_add, hd₁ t, hd₂ t, show bivDy (p₁ + p₂) = bivDy p₁ + bivDy p₂ by simp [bivDy],
+            bivEval_add]
       | monomial n a =>
         cases n with
         | zero =>
-          exact ⟨0, fun t s ↦ by simp [bivEval, Polynomial.map_monomial, eval_monomial],
-            fun t ↦ by simp [bivDy]⟩
+          exact ⟨0, fun t s ↦ by simp [bivEval], fun t ↦ by simp [bivDy]⟩
         | succ n =>
           refine ⟨∑ k ∈ range (n + 1), monomial k (a * Polynomial.C (v x ^ (n - k))),
             fun t s ↦ ?_, fun t ↦ ?_⟩
@@ -221,42 +248,38 @@ theorem hasDerivAt_of_bivEval_eq_zero (P : ℝ[X][X]) {v : ℝ → ℝ} {x : ℝ
                     have hkm : m + 1 - k = m - k + 1 := by
                       have := mem_range.mp hk; omega
                     rw [hkm, pow_succ]; ring
-                  rw [hre]
-                  calc u ^ (m + 1) * u - w ^ (m + 1) * w
-                      = (u ^ (m + 1) - w ^ (m + 1)) * w + u ^ (m + 1) * (u - w) := by ring
-                    _ = (u - w) * (w * ∑ k ∈ range (m + 1), u ^ k * w ^ (m - k) +
-                          u ^ (m + 1) * w ^ (m + 1 - (m + 1))) := by
-                        rw [ih]; simp; ring
+                  rw [hre, show m + 1 - (m + 1) = 0 by omega, pow_zero, mul_one]
+                  linear_combination w * ih
             have heval_sum :
                 bivEval (∑ k ∈ range (n + 1), monomial k (a * C (v x ^ (n - k)))) t s =
                 a.eval t * ∑ k ∈ range (n + 1), s ^ k * (v x) ^ (n - k) := by
               unfold bivEval
-              rw [Polynomial.map_sum, eval_finset_sum, mul_sum]
+              rw [Polynomial.map_sum, eval_finsetSum, mul_sum]
               refine sum_congr rfl fun k _ ↦ ?_
               simp [Polynomial.map_monomial, eval_monomial]; ring
             simp only [bivEval, Polynomial.map_monomial, eval_monomial, ← mul_sub]
             rw [hgeom s (v x) n]
             unfold bivEval at heval_sum
-            rw [heval_sum]; ring
+            rw [heval_sum]; simp only [Polynomial.coe_evalRingHom]; ring
           · have heval_sum :
                 bivEval (∑ k ∈ range (n + 1), monomial k (a * C (v x ^ (n - k)))) t (v x) =
                 a.eval t * ∑ _k ∈ range (n + 1), (v x) ^ n := by
               unfold bivEval
-              rw [Polynomial.map_sum, eval_finset_sum, mul_sum]
+              rw [Polynomial.map_sum, eval_finsetSum, mul_sum]
               refine sum_congr rfl fun k hk ↦ ?_
-              simp only [Polynomial.map_monomial, eval_monomial, map_mul, eval_mul,
-                eval_C, Polynomial.evalRingHom_apply]
+              simp only [Polynomial.map_monomial, eval_monomial, map_mul, eval_C,
+                Polynomial.coe_evalRingHom, map_pow]
               rw [mul_assoc, mul_comm ((v x) ^ (n - k)), ← pow_add,
                 show k + (n - k) = n by have := mem_range.mp hk; omega]
             rw [heval_sum]
-            simp [bivEval, bivDy, derivative_monomial, Polynomial.map_monomial, eval_monomial]
+            simp [bivEval, bivDy]
             ring
     obtain ⟨Q, hQ_eq, hQ_diag⟩ := hdiv P
     have hgy_eq : ∀ t s, gy t s = bivEval Q t s := fun t s ↦ by
       dsimp [gy]
       by_cases hs : s = v x
       · subst hs; simp [hQ_diag t]
-      · rw [if_neg hs, hQ_eq t s]
+      · rw [ite_eq_right hs, hQ_eq t s]
         exact mul_div_cancel_left₀ _ (sub_ne_zero.mpr hs)
     simp_rw [hgy_eq]
     rw [← hQ_diag x]
@@ -267,12 +290,12 @@ theorem hasDerivAt_of_bivEval_eq_zero (P : ℝ[X][X]) {v : ℝ → ℝ} {x : ℝ
       dsimp [gx]
       by_cases htx : t = x
       · subst htx; simp
-      · rw [if_neg htx, mul_div_cancel₀ _ (sub_ne_zero.mpr htx)]
+      · rw [ite_eq_right htx, mul_div_cancel₀ _ (sub_ne_zero.mpr htx)]
     have h2 : (v t - v x) * gy t (v t) = bivEval P t (v t) - bivEval P t (v x) := by
       dsimp [gy]
       by_cases hvx : v t = v x
       · rw [hvx]; simp
-      · rw [if_neg hvx, mul_div_cancel₀ _ (sub_ne_zero.mpr hvx)]
+      · rw [ite_eq_right hvx, mul_div_cancel₀ _ (sub_ne_zero.mpr hvx)]
     rw [h1, h2]; linarith
   have hgy_ne : ∀ᶠ t in 𝓝 x, gy t (v t) ≠ 0 :=
     hgy_lim.eventually (isOpen_ne.mem_nhds hdy)
@@ -301,11 +324,12 @@ theorem biv_strip_X (P : ℝ[X][X]) (hP : P ≠ 0) :
       have hci : P.coeff i ≠ 0 := mem_support_iff.mp hi
       have heq : P.coeff i = X ^ n * Q.coeff i := by
         rw [hPQ, coeff_C_mul]
-      have hqi : Q.coeff i ≠ 0 := fun h ↦ by simp [h] at heq; exact hci heq
+      have hqi : Q.coeff i ≠ 0 := fun h ↦ hci (by rw [heq, h, mul_zero])
       have hdeg : n ≤ (P.coeff i).natDegree := by
         rw [heq, natDegree_mul (pow_ne_zero n X_ne_zero) hqi, natDegree_X_pow]
         omega
-      exact hdeg.trans (single_le_sum (fun _ _ ↦ Nat.zero_le _) hi)
+      exact hdeg.trans (single_le_sum (f := fun j ↦ (P.coeff j).natDegree)
+        (fun _ _ ↦ Nat.zero_le _) hi)
     let S : Set ℕ := {n | ∃ Q : ℝ[X][X], P = C (X ^ n) * Q}
     have hS_ne : S.Nonempty := ⟨0, P, by simp⟩
     have hS_bdd : BddAbove S := ⟨∑ i ∈ P.support, (P.coeff i).natDegree, fun n ⟨Q, hQ⟩ ↦ hbd n Q hQ⟩
@@ -321,19 +345,19 @@ theorem biv_strip_X (P : ℝ[X][X]) (hP : P ≠ 0) :
       have hc : (Q.coeff i).eval 0 = 0 := by
         have := congrArg (fun p : ℝ[X] ↦ p.coeff i) h0
         simpa [coeff_map] using this
-      exact Polynomial.X_dvd_iff.mpr (by simpa [eval_zero] using hc)
+      exact Polynomial.X_dvd_iff.mpr (by rw [Polynomial.coeff_zero_eq_eval_zero]; exact hc)
     choose R hR using hdvd
     let Q' : ℝ[X][X] := ∑ i ∈ Q.support, monomial i (R i)
     have hQeq : Q = C X * Q' := by
       ext i
       rw [coeff_C_mul]
       by_cases hi : i ∈ Q.support
-      · rw [finset_sum_coeff, Finset.sum_eq_single i]
-        · simp [coeff_monomial, hR i]
+      · rw [finsetSum_coeff, Finset.sum_eq_single i]
+        · simp [hR i]
         · intro j _ hji; simp [coeff_monomial, hji]
         · intro h; exact absurd hi h
       · have hci : Q.coeff i = 0 := notMem_support_iff.mp hi
-        rw [hci, finset_sum_coeff, Finset.sum_eq_zero]
+        rw [hci, finsetSum_coeff, Finset.sum_eq_zero]
         · simp
         · intro j hj
           simp [coeff_monomial, show j ≠ i from fun h ↦ hi (h ▸ hj)]
@@ -375,7 +399,7 @@ theorem real_algebraic_branch_tendsto {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M
       exact hy.2 (Set.mem_biUnion hr (Metric.mem_ball_self hε))
     by_cases hKne : K.Nonempty
     · obtain ⟨y₀, hy₀, hmin⟩ :=
-        hK_compact.exists_isMinOn hKne (Q₀.continuous.abs.continuousOn)
+        hK_compact.exists_isMinOn hKne ((Q₀.continuous_eval₂ (RingHom.id ℝ)).abs.continuousOn)
       set c : ℝ := |Q₀.eval y₀|
       have hc_pos : 0 < c := lt_of_le_of_ne (abs_nonneg _) (Ne.symm (hK_ne_zero y₀ hy₀))
       have hunif : UniformContinuousOn (fun p : ℝ × ℝ ↦ bivEval Q p.1 p.2)
@@ -387,7 +411,7 @@ theorem real_algebraic_branch_tendsto {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M
       set δ : ℝ := min δ₀ δ₁
       refine ⟨δ, lt_min hδ₀ hδ₁_pos, min_le_left _ _, fun l hl ↦ ?_⟩
       by_contra hnone
-      push_neg at hnone
+      push Not at hnone
       have hvl_K : v l ∈ K := by
         refine ⟨abs_le.mp (hbd l ⟨hl.1, hl.2.trans_le (min_le_left _ _)⟩), ?_⟩
         simp only [Set.mem_iUnion, Metric.mem_ball, Real.dist_eq, not_exists, not_lt]
@@ -401,11 +425,11 @@ theorem real_algebraic_branch_tendsto {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M
       have hz := hQeq l ⟨hl.1, hl.2.trans_le (min_le_left _ _)⟩
       have h0eq : bivEval Q 0 (v l) = Q₀.eval (v l) := rfl
       rw [Real.dist_eq, hz, h0eq, zero_sub, abs_neg] at hclose
-      have := hmin hvl_K
+      have hmin_l : c ≤ |Q₀.eval (v l)| := hmin hvl_K
       linarith
     · refine ⟨δ₀, hδ₀, le_rfl, fun l hl ↦ ?_⟩
       by_contra hnone
-      push_neg at hnone
+      push Not at hnone
       have hvl_K : v l ∈ K := by
         refine ⟨abs_le.mp (hbd l hl), ?_⟩
         simp only [Set.mem_iUnion, Metric.mem_ball, Real.dist_eq, not_exists, not_lt]
@@ -453,10 +477,6 @@ theorem real_algebraic_branch_tendsto {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M
         simpa [sub_add_sub_cancel] using abs_add_le (r - v l) (v l - r₀)
       rw [abs_sub_comm r (v l)] at htri
       linarith
-    have hopenU : IsOpenOn (v ⁻¹' (Metric.ball r₀ ε)) (Set.Ioo 0 δ) := by
-      exact ((hcont.mono (Set.Ioo_subset_Ioo_right hδ_le)).isOpen_inter_preimage
-        isOpen_Ioo Metric.isOpen_ball)
-    -- Use `isPreconnected_iff_subset_of_disjoint` via `v '' (Ioo 0 δ)`.
     have hvconn : IsPreconnected (v '' Set.Ioo 0 δ) :=
       hconn.isPreconnected.image v (hcont.mono (Set.Ioo_subset_Ioo_right hδ_le))
     have hdisj_v : (v '' Set.Ioo 0 δ ∩
@@ -519,7 +539,7 @@ theorem exists_pos_forall_Ioo_eval_ne_zero {p : ℝ[X]} (hp : p ≠ 0) :
     refine ⟨r₀, hr₀_pos, fun l hl h0 ↦ ?_⟩
     have hm : l ∈ R := mem_filter.mpr
       ⟨Multiset.mem_toFinset.mpr ((mem_roots hp).mpr h0), hl.1⟩
-    have := hmin l hm
+    have hle : r₀ ≤ l := hmin l hm
     linarith [hl.2]
   · refine ⟨1, zero_lt_one, fun l hl h0 ↦ ?_⟩
     exact hR ⟨l, mem_filter.mpr ⟨Multiset.mem_toFinset.mpr ((mem_roots hp).mpr h0), hl.1⟩⟩
@@ -547,8 +567,8 @@ theorem ratFunc_poly_clear_denom (p : (RatFunc ℝ)[X]) :
   rw [coeff_map, coeff_C_mul]
   by_cases hi : i ∈ p.support
   · rw [show P.coeff i = (∏ j ∈ p.support.erase i, di j) * ai i by
-      rw [finset_sum_coeff, Finset.sum_eq_single i]
-      · simp [coeff_monomial]
+      rw [finsetSum_coeff, Finset.sum_eq_single i]
+      · simp
       · intro j _ hji; simp [coeff_monomial, hji]
       · intro h; exact absurd hi h]
     have hD_split : D = (∏ j ∈ p.support.erase i, di j) * di i :=
@@ -557,7 +577,7 @@ theorem ratFunc_poly_clear_denom (p : (RatFunc ℝ)[X]) :
   · have hpi : p.coeff i = 0 := notMem_support_iff.mp hi
     rw [hpi, mul_zero]
     have hPi : P.coeff i = 0 := by
-      rw [finset_sum_coeff, Finset.sum_eq_zero]
+      rw [finsetSum_coeff, Finset.sum_eq_zero]
       intro j hj
       simp [coeff_monomial, show j ≠ i from fun h ↦ hi (h ▸ hj)]
     rw [hPi, map_zero]
@@ -598,24 +618,26 @@ theorem real_algebraic_puiseux_holder {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M
   have hF_norm : ∀ f ∈ F, normalize f = f := fun f hf ↦
     UniqueFactorizationMonoid.normalize_normalized_factor f (Multiset.mem_toFinset.mp hf)
   have hF_coprime : ∀ f ∈ F, ∀ g ∈ F, f ≠ g → IsCoprime f g := fun f hf g hg hfg ↦ by
-    refine Irreducible.coprime_or_dvd (hF_irred f hf) g |>.resolve_right fun hdvd ↦ hfg ?_
+    refine (dvd_or_isCoprime f g (hF_irred f hf)).resolve_left fun hdvd ↦ hfg ?_
     have hassoc : Associated f g := (hF_irred f hf).associated_of_dvd (hF_irred g hg) hdvd
     rw [← hF_norm f hf, ← hF_norm g hg]
-    exact hassoc.normalize_eq_normalize
+    exact normalize_eq_normalize_iff_associated.mpr hassoc
   set m_pow : ℕ := (UniqueFactorizationMonoid.normalizedFactors PK).card
   have hPK_dvd_prod : PK ∣ (∏ f ∈ F, f) ^ m_pow := by
     have hassoc : Associated (UniqueFactorizationMonoid.normalizedFactors PK).prod PK :=
-      UniqueFactorizationMonoid.normalizedFactors_prod hPK_ne
+      UniqueFactorizationMonoid.prod_normalizedFactors hPK_ne
     refine dvd_trans hassoc.symm.dvd ?_
-    have h1 : ∀ f ∈ UniqueFactorizationMonoid.normalizedFactors PK, f ∈ F := fun f hf ↦
-      Multiset.mem_toFinset.mpr hf
-    induction (UniqueFactorizationMonoid.normalizedFactors PK) using Multiset.induction with
-    | empty => simp
-    | cons a s ih =>
-      simp only [Multiset.prod_cons, Multiset.card_cons, pow_succ']
-      exact mul_dvd_mul
-        (Finset.dvd_prod_of_mem (fun x ↦ x) (h1 a (Multiset.mem_cons_self a s)))
-        (ih (fun f hf ↦ h1 f (Multiset.mem_cons_of_mem hf)))
+    have haux : ∀ (ms : Multiset (RatFunc ℝ)[X]), (∀ f ∈ ms, f ∈ F) →
+        ms.prod ∣ (∏ f ∈ F, f) ^ ms.card := fun ms ↦ by
+      induction ms using Multiset.induction with
+      | empty => intro _; simp
+      | cons a s ih =>
+        intro hm
+        simp only [Multiset.prod_cons, Multiset.card_cons, pow_succ']
+        exact mul_dvd_mul
+          (Finset.dvd_prod_of_mem (fun x ↦ x) (hm a (Multiset.mem_cons_self a s)))
+          (ih (fun f hf ↦ hm f (Multiset.mem_cons_of_mem hf)))
+    exact haux _ (fun f hf ↦ Multiset.mem_toFinset.mpr hf)
   -- Clear denominators on each irreducible factor `f ∈ F`.
   choose dF PF hdF_ne hPF_eq using fun f : (RatFunc ℝ)[X] ↦ ratFunc_poly_clear_denom f
   -- Also clear denominator of the cofactor `PK * Q_cof = (∏ f ∈ F, f) ^ m_pow`.
@@ -635,10 +657,14 @@ theorem real_algebraic_puiseux_holder {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M
       have hmap : Polynomial.resultant
           ((PF f).map (algebraMap ℝ[X] (RatFunc ℝ)))
           ((PF g).map (algebraMap ℝ[X] (RatFunc ℝ))) = 0 := by
-        have h1 := Polynomial.resultant_map_map (algebraMap ℝ[X] (RatFunc ℝ))
-          (PF f) (PF g) (PF f).natDegree (PF g).natDegree
-        rw [natDegree_map_eq_of_injective hinj, natDegree_map_eq_of_injective hinj] at h1
-        rw [← h1, h0, map_zero]
+        have h1 := Polynomial.resultant_map_map
+          (PF f) (PF g) (PF f).natDegree (PF g).natDegree (algebraMap ℝ[X] (RatFunc ℝ))
+        rw [h0, map_zero] at h1
+        change Polynomial.resultant _ _
+          ((PF f).map (algebraMap ℝ[X] (RatFunc ℝ))).natDegree
+          ((PF g).map (algebraMap ℝ[X] (RatFunc ℝ))).natDegree = 0
+        rw [natDegree_map_eq_of_injective hinj, natDegree_map_eq_of_injective hinj]
+        exact h1
       rw [hPF_eq f, hPF_eq g] at hmap
       have hdf_ne : algebraMap ℝ[X] (RatFunc ℝ) (dF f) ≠ 0 :=
         (map_ne_zero_iff _ hinj).mpr (hdF_ne f)
@@ -655,7 +681,7 @@ theorem real_algebraic_puiseux_holder {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M
       have hf_irr := hF_irred f hf
       have hf_deg_pos : 0 < f.natDegree := by
         by_contra h
-        push_neg at h
+        push Not at h
         have h0d : f.natDegree = 0 := by omega
         obtain ⟨c, hc⟩ := natDegree_eq_zero.mp h0d
         have hc_ne : c ≠ 0 := fun hcz ↦ hf_irr.ne_zero (by rw [← hc, hcz, map_zero])
@@ -664,24 +690,30 @@ theorem real_algebraic_puiseux_holder {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M
         intro hd
         have hlead : f.derivative.coeff (f.natDegree - 1) =
             (f.natDegree : RatFunc ℝ) * f.leadingCoeff := by
-          rw [coeff_derivative, Nat.sub_add_cancel hf_deg_pos, coeff_natDegree]
-          push_cast; simp [Nat.cast_sub hf_deg_pos]
+          rw [coeff_derivative, Nat.sub_add_cancel hf_deg_pos, coeff_natDegree,
+            Nat.cast_sub hf_deg_pos, Nat.cast_one, sub_add_cancel]
+          ring
         rw [hd, coeff_zero] at hlead
         have hn_ne : (f.natDegree : RatFunc ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hf_deg_pos.ne'
         exact hf_irr.ne_zero
           (leadingCoeff_eq_zero.mp ((mul_eq_zero.mp hlead.symm).resolve_left hn_ne))
       have hcop : IsCoprime f f.derivative := by
-        refine hf_irr.coprime_or_dvd f.derivative |>.resolve_right fun hdvd ↦ ?_
+        refine (dvd_or_isCoprime f f.derivative hf_irr).resolve_left fun hdvd ↦ ?_
         have hle := Polynomial.natDegree_le_of_dvd hdvd hderiv_ne
-        have hlt := Polynomial.natDegree_derivative_lt hderiv_ne
+        have hlt := Polynomial.natDegree_derivative_lt hf_deg_pos.ne'
         omega
       have hmap : Polynomial.resultant
           ((PF f).map (algebraMap ℝ[X] (RatFunc ℝ)))
           ((PF f).derivative.map (algebraMap ℝ[X] (RatFunc ℝ))) = 0 := by
-        have h1 := Polynomial.resultant_map_map (algebraMap ℝ[X] (RatFunc ℝ))
+        have h1 := Polynomial.resultant_map_map
           (PF f) (PF f).derivative (PF f).natDegree (PF f).derivative.natDegree
-        rw [natDegree_map_eq_of_injective hinj, natDegree_map_eq_of_injective hinj] at h1
-        rw [← h1, h0, map_zero]
+          (algebraMap ℝ[X] (RatFunc ℝ))
+        rw [h0, map_zero] at h1
+        change Polynomial.resultant _ _
+          ((PF f).map (algebraMap ℝ[X] (RatFunc ℝ))).natDegree
+          ((PF f).derivative.map (algebraMap ℝ[X] (RatFunc ℝ))).natDegree = 0
+        rw [natDegree_map_eq_of_injective hinj, natDegree_map_eq_of_injective hinj]
+        exact h1
       rw [← derivative_map, hPF_eq f, derivative_C_mul] at hmap
       have hdf_ne : algebraMap ℝ[X] (RatFunc ℝ) (dF f) ≠ 0 :=
         (map_ne_zero_iff _ hinj).mpr (hdF_ne f)
@@ -713,7 +745,8 @@ theorem real_algebraic_puiseux_holder {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M
         (Polynomial.resultant (PF f) (PF f).derivative).eval l ≠ 0 := fun l hl f hf h0 ↦ by
       apply hnot l hl
       rw [eval_mul, eval_mul, eval_prod,
-        Finset.prod_eq_zero hf (by simp [h0]), mul_zero, zero_mul]
+        Finset.prod_eq_zero hf (by
+          rw [eval_mul, h0, mul_zero]), mul_zero, zero_mul]
     have hne_fg : ∀ l ∈ Set.Ioo 0 δ₁, ∀ f ∈ F, ∀ g ∈ F, f ≠ g →
         (Polynomial.resultant (PF f) (PF g)).eval l ≠ 0 := fun l hl f hf g hg hfg h0 ↦ by
       apply hnot l hl
@@ -724,7 +757,7 @@ theorem real_algebraic_puiseux_holder {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M
         rw [eval_prod]
         exact Finset.prod_eq_zero (mem_erase.mpr ⟨hfg.symm, hg⟩) h0
       rw [hG2z, mul_zero]
-    -- Show `∏ f ∈ F, PF f` divides `C c_poly * P` up to the power `m_pow`.
+    -- Show `∏ f ∈ F, PF f` divides `C dcof * P` up to the power `m_pow`.
     have hpoly_rel :
         C dcof * (∏ f ∈ F, PF f) ^ m_pow =
           C ((∏ f ∈ F, dF f) ^ m_pow) * Pcof * P := by
@@ -747,7 +780,7 @@ theorem real_algebraic_puiseux_holder {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M
     have hlead_ne : dcof.eval l ≠ 0 := hne_dcof l hl
     have hprod_z : (bivEval (∏ f ∈ F, PF f) l (v l)) ^ m_pow = 0 :=
       (mul_eq_zero.mp h).resolve_left hlead_ne
-    have hprod_z' : bivEval (∏ f ∈ F, PF f) l (v l) = 0 := pow_eq_zero hprod_z
+    have hprod_z' : bivEval (∏ f ∈ F, PF f) l (v l) = 0 := eq_zero_of_pow_eq_zero hprod_z
     rw [show bivEval (∏ f ∈ F, PF f) l (v l) = ∏ f ∈ F, bivEval (PF f) l (v l) by
       unfold bivEval; rw [Polynomial.map_prod, eval_prod]] at hprod_z'
     exact Finset.prod_eq_zero_iff.mp hprod_z'
@@ -758,9 +791,6 @@ theorem real_algebraic_puiseux_holder {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M
         ¬ (bivEval (PF f) l (v l) = 0 ∧ bivEval (PF g) l (v l) = 0) := by
       intro l hl f hf g hg hfg ⟨h1, h2⟩
       have hne := hne_fg l hl f hf g hg hfg
-      have hmap := Polynomial.resultant_map_map (Polynomial.evalRingHom l)
-        (PF f) (PF g) (PF f).natDegree (PF g).natDegree
-      -- Check if degrees drop; even cleaner: use `exists_mul_add_mul_eq_C_resultant`!
       have hdeg_pos : (PF f).natDegree ≠ 0 ∨ (PF g).natDegree ≠ 0 := by
         left; intro hz
         have h := congrArg (fun p : (RatFunc ℝ)[X] ↦ p.natDegree) (hPF_eq f)
@@ -786,7 +816,7 @@ theorem real_algebraic_puiseux_holder {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M
       by_cases hne : (F.erase f₀).Nonempty
       · have heq' : Set.Ioo 0 δ₁ ∩ {l | ∀ g ∈ F.erase f₀, bivEval (PF g) l (v l) ≠ 0} =
             ⋂ g ∈ F.erase f₀, (Set.Ioo 0 δ₁ ∩ {l | bivEval (PF g) l (v l) ≠ 0}) := by
-          ext l; simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_iInter]
+          ext l; simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_iInter]
           exact ⟨fun ⟨hl, hg⟩ g hgm ↦ ⟨hl, hg g hgm⟩,
             fun h ↦ let ⟨g0, hg0⟩ := hne; ⟨(h g0 hg0).1, fun g hgm ↦ (h g hgm).2⟩⟩
         rw [heq']
@@ -806,9 +836,8 @@ theorem real_algebraic_puiseux_holder {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M
     have hdisj : Set.Ioo 0 δ₁ ∩
         ((Set.Ioo 0 δ₁ ∩ {l | bivEval (PF f₀) l (v l) ≠ 0}) ∩
          (Set.Ioo 0 δ₁ ∩ {l | ∀ g ∈ F.erase f₀, bivEval (PF g) l (v l) ≠ 0})) = ∅ := by
-      ext l; simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_empty_iff_false,
-        iff_false, not_and]
-      intro hl _ h1 _ h2
+      ext l; simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
+      rintro ⟨hl, ⟨_, h1⟩, ⟨_, h2⟩⟩
       obtain ⟨g, hg, hg0⟩ := hvan l hl
       by_cases hgf : g = f₀
       · subst hgf; exact h1 hg0
@@ -833,16 +862,17 @@ theorem real_algebraic_puiseux_holder {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M
     rw [hPF_eq f₀]
     have hd_unit : IsUnit (C (algebraMap ℝ[X] (RatFunc ℝ) (dF f₀)) : (RatFunc ℝ)[X]) :=
       isUnit_C.mpr ((map_ne_zero_iff _ hinj).mpr (hdF_ne f₀)).isUnit
-    exact (associated_unit_mul_left _ _ hd_unit).irreducible (hF_irred f₀ hf₀)
+    exact (associated_unit_mul_left f₀ _ hd_unit).symm.irreducible (hF_irred f₀ hf₀)
   have hQ_deg_pos : 0 < Q.natDegree := by
     have h1 := congrArg (fun p : (RatFunc ℝ)[X] ↦ p.natDegree) (hPF_eq f₀)
     have hf_deg : 0 < f₀.natDegree := by
-      by_contra h; push_neg at h
+      by_contra h; push Not at h
       obtain ⟨c, hc⟩ := natDegree_eq_zero.mp (by omega : f₀.natDegree = 0)
       have hc_ne : c ≠ 0 := fun hcz ↦ (hF_irred f₀ hf₀).ne_zero (by rw [← hc, hcz, map_zero])
       exact (hF_irred f₀ hf₀).not_isUnit (by rw [← hc]; exact isUnit_C.mpr hc_ne.isUnit)
     rw [natDegree_map_eq_of_injective hinj,
       natDegree_C_mul ((map_ne_zero_iff _ hinj).mpr (hdF_ne f₀))] at h1
+    change Q.natDegree = f₀.natDegree at h1
     omega
   -- Step 3: `bivEval (bivDy Q) l (v l) ≠ 0` and `v` is differentiable on `(0, δ₁)`.
   have hdy_ne : ∀ l ∈ Set.Ioo 0 δ₁, bivEval (bivDy Q) l (v l) ≠ 0 := fun l hl h0 ↦ by
@@ -876,9 +906,10 @@ theorem real_algebraic_puiseux_holder {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M
   have hLu_deg : Lu.natDegree ≤ Q.natDegree := by
     refine (natDegree_add_le _ _).trans (max_le ?_ ?_)
     · refine (natDegree_C_mul_le _ _).trans ?_
-      exact natDegree_map_le.trans (Polynomial.natDegree_derivative_le Q)
+      exact natDegree_map_le.trans
+        ((Polynomial.natDegree_derivative_le Q).trans (Nat.sub_le _ _))
     · refine (natDegree_C_mul_le _ _).trans ?_
-      exact natDegree_map_le.trans natDegree_map_le
+      exact natDegree_map_le.trans (natDegree_bivDx_le Q)
   have hS_ne : S ≠ 0 := by
     intro hS0
     -- Specialize `U ↦ c` for `c = 0` and `c = 1`, obtaining `Q_K ∣ Q_K.derivative`!
@@ -890,7 +921,7 @@ theorem real_algebraic_puiseux_holder {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M
             (bivDx Q).map (algebraMap ℝ[X] (RatFunc ℝ)) := fun c ↦ by
       let evc : ℝ[X][X] →+* RatFunc ℝ :=
         (algebraMap ℝ[X] (RatFunc ℝ)).comp (Polynomial.evalRingHom (C c))
-      have hres_ev := Polynomial.resultant_map_map evc Qu Lu Q.natDegree Q.natDegree
+      have hres_ev := Polynomial.resultant_map_map Qu Lu Q.natDegree Q.natDegree evc
       have hmap_zero : evc S = 0 := by rw [hS0, map_zero]
       have hQ_map : Qu.map evc = Q.map (algebraMap ℝ[X] (RatFunc ℝ)) := by
         ext i; simp [Qu, evc]
@@ -899,30 +930,40 @@ theorem real_algebraic_puiseux_holder {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M
             (Q.map (algebraMap ℝ[X] (RatFunc ℝ))).derivative +
           C (algebraMap ℝ[X] (RatFunc ℝ) X) *
             (bivDx Q).map (algebraMap ℝ[X] (RatFunc ℝ)) := by
-        simp [Lu, evc, bivDy, derivative_map, Polynomial.map_add, Polynomial.map_mul,
-          Polynomial.map_C]
+        simp only [Lu, bivDy, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_C,
+          Polynomial.map_map, derivative_map]
+        have hcomp : evc.comp (Polynomial.C : ℝ[X] →+* ℝ[X][X]) = algebraMap ℝ[X] (RatFunc ℝ) :=
+          RingHom.ext fun p ↦ by simp [evc]
+        rw [hcomp]
+        congr 1
+        · simp [evc]
+        · simp [evc]
       rw [hQ_map, hL_map] at hres_ev
       change Polynomial.resultant _ _ Q.natDegree Q.natDegree = evc S at hres_ev
       rw [hmap_zero] at hres_ev
       set QK := Q.map (algebraMap ℝ[X] (RatFunc ℝ))
       set LK := C (algebraMap ℝ[X] (RatFunc ℝ) (C c)) * QK.derivative +
         C (algebraMap ℝ[X] (RatFunc ℝ) X) * (bivDx Q).map (algebraMap ℝ[X] (RatFunc ℝ))
-      have hQK_deg : QK.natDegree = Q.natDegree := natDegree_map_eq_of_injective hinj
+      have hQK_deg : QK.natDegree = Q.natDegree := natDegree_map_eq_of_injective hinj Q
       have hLK_deg : LK.natDegree ≤ Q.natDegree := by
         refine (natDegree_add_le _ _).trans (max_le ?_ ?_)
         · exact (natDegree_C_mul_le _ _).trans
-            ((Polynomial.natDegree_derivative_le QK).trans hQK_deg.le)
-        · exact (natDegree_C_mul_le _ _).trans (natDegree_map_le.trans natDegree_map_le)
-      rw [← hQK_deg] at hres_ev
-      have hpad := Polynomial.resultant_add_right_deg QK LK QK.natDegree LK.natDegree
+            ((Polynomial.natDegree_derivative_le QK).trans
+              ((Nat.sub_le _ _).trans hQK_deg.le))
+        · exact (natDegree_C_mul_le _ _).trans (natDegree_map_le.trans (natDegree_bivDx_le Q))
+      have hpad := Polynomial.resultant_add_right_deg QK LK Q.natDegree LK.natDegree
         (Q.natDegree - LK.natDegree) le_rfl
-      rw [Nat.add_sub_cancel' hLK_deg, hQK_deg] at hpad
+      rw [Nat.add_sub_cancel' hLK_deg] at hpad
       rw [hres_ev] at hpad
       have hQK_ne : QK ≠ 0 := hQ_irr.ne_zero
-      have hres_nat : Polynomial.resultant QK LK = 0 :=
-        (mul_eq_zero.mp hpad.symm).resolve_left
-          (pow_ne_zero _ (leadingCoeff_ne_zero.mpr hQK_ne))
-      exact (hQ_irr.coprime_or_dvd LK).resolve_left (resultant_eq_zero_iff.mp hres_nat).2
+      have hres_nat : Polynomial.resultant QK LK = 0 := by
+        rw [show Polynomial.resultant QK LK = Polynomial.resultant QK LK Q.natDegree LK.natDegree by
+          rw [← hQK_deg]]
+        exact (mul_eq_zero.mp hpad.symm).resolve_left
+          (pow_ne_zero _ (by
+            rw [← hQK_deg, coeff_natDegree]; exact leadingCoeff_ne_zero.mpr hQK_ne))
+      exact (dvd_or_isCoprime QK LK hQ_irr).resolve_right
+        (resultant_eq_zero_iff.mp hres_nat).2
     have h0 := hdvd_c 0
     have h1 := hdvd_c 1
     have hsub := dvd_sub h1 h0
@@ -934,27 +975,36 @@ theorem real_algebraic_puiseux_holder {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M
       intro hd
       have hlead : QK.derivative.coeff (QK.natDegree - 1) =
           (QK.natDegree : RatFunc ℝ) * QK.leadingCoeff := by
-        rw [coeff_derivative, Nat.sub_add_cancel hQK_deg_pos, coeff_natDegree]
-        push_cast; simp [Nat.cast_sub hQK_deg_pos]
+        rw [coeff_derivative, Nat.sub_add_cancel hQK_deg_pos, coeff_natDegree,
+          Nat.cast_sub hQK_deg_pos, Nat.cast_one, sub_add_cancel]
+        ring
       rw [hd, coeff_zero] at hlead
       exact hQ_irr.ne_zero (leadingCoeff_eq_zero.mp
         ((mul_eq_zero.mp hlead.symm).resolve_left (Nat.cast_ne_zero.mpr hQK_deg_pos.ne')))
     have hle := Polynomial.natDegree_le_of_dvd hsub hder_ne
-    have hlt := Polynomial.natDegree_derivative_lt hder_ne
+    have hlt := Polynomial.natDegree_derivative_lt hQK_deg_pos.ne'
     omega
   have hS_van : ∀ l ∈ Set.Ioo 0 δ₁, bivEval S l (u l) = 0 := fun l hl ↦ by
     obtain ⟨A, B, _, _, hbez⟩ := Polynomial.exists_mul_add_mul_eq_C_resultant
       Qu Lu hQu_deg hLu_deg (Or.inl hQ_deg_pos.ne')
     let evlu : ℝ[X][X] →+* ℝ :=
       (Polynomial.evalRingHom (u l)).comp (Polynomial.mapRingHom (Polynomial.evalRingHom l))
+    have hmap_evlu : ∀ R : ℝ[X][X],
+        ((R.map (Polynomial.C : ℝ[X] →+* ℝ[X][X])).map evlu).eval (v l) = bivEval R l (v l) :=
+      fun R ↦ by
+        unfold bivEval; congr 1
+        rw [Polynomial.map_map]
+        have hcomp : evlu.comp (Polynomial.C : ℝ[X] →+* ℝ[X][X]) = Polynomial.evalRingHom l :=
+          RingHom.ext fun p ↦ by simp [evlu]
+        rw [hcomp]
     have hev_Q : (Qu.map evlu).eval (v l) = 0 := by
-      have : (Qu.map evlu).eval (v l) = bivEval Q l (v l) := by
-        unfold bivEval; congr 1; ext i; simp [Qu, evlu]
-      rw [this]; exact hf₀_van l hl
+      rw [hmap_evlu Q]; exact hf₀_van l hl
     have hev_L : (Lu.map evlu).eval (v l) = 0 := by
       have : (Lu.map evlu).eval (v l) =
           u l * bivEval (bivDy Q) l (v l) + l * bivEval (bivDx Q) l (v l) := by
-        simp [Lu, evlu, bivEval, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_C]
+        simp only [Lu, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_C,
+          eval_add, eval_mul, eval_C, hmap_evlu]
+        simp [evlu]
       rw [this]
       dsimp [u, v']
       have hd := hdy_ne l hl
@@ -980,12 +1030,12 @@ theorem real_algebraic_puiseux_holder {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M
       let inf_set : Set ℝ := Set.Ioo 0 ε \ (bad : Set ℝ)
       have hne : inf_set.Nonempty := by
         have hinf : (Set.Ioo (0 : ℝ) ε).Infinite := Set.Ioo_infinite hε
-        exact (hinf.diff bad.finite_toSet).nonempty
+        exact (hinf.sdiff bad.finite_toSet).nonempty
       obtain ⟨r, ⟨hr0, hrε⟩, hnb⟩ := hne
       have hr1 : S₀.eval r ≠ 0 := fun h0 ↦ hnb (by
-        simp [bad, Multiset.mem_toFinset, mem_roots hS₁0_ne, h0])
+        simp [bad, hS₁0_ne, h0])
       have hr2 : S₀.eval (-r) ≠ 0 := fun h0 ↦ hnb (by
-        simp only [bad, Finset.mem_coe, Finset.mem_union, Multiset.mem_toFinset, mem_roots]
+        simp only [bad, Finset.mem_coe, Finset.mem_union, Multiset.mem_toFinset]
         right
         refine (mem_roots ?_).mpr (by simpa [eval_comp] using h0)
         intro hcomp; apply hS₁0_ne
@@ -1018,10 +1068,11 @@ theorem real_algebraic_puiseux_holder {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M
       set a := b * Real.exp (-(2 * M + 1) / r)
       have ha_pos : 0 < a := by positivity
       have ha_lt_b : a < b := by
+        have hM_nn : 0 ≤ M :=
+          (abs_nonneg _).trans (hbd (δ₀ / 2) ⟨by linarith, by linarith⟩)
         have hlt1 : Real.exp (-(2 * M + 1) / r) < 1 := by
           rw [Real.exp_lt_one_iff]
-          exact div_neg_of_neg_of_pos (by linarith [show 0 ≤ M from (abs_nonneg _).trans
-            (hbd (δ₀ / 2) ⟨by linarith, by linarith⟩)]) hr_pos
+          exact div_neg_of_neg_of_pos (by linarith) hr_pos
         dsimp [a]; nlinarith
       let g : ℝ → ℝ := fun l ↦ s * v l - r * Real.log l
       have hg_d : ∀ l ∈ Set.Icc a b, HasDerivAt g (s * v' l - r / l) l := fun l hl ↦ by
@@ -1034,7 +1085,7 @@ theorem real_algebraic_puiseux_holder {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M
         have h := hgt l ⟨hl_pos, hl.2.trans_lt hb_lt⟩
         have heq_u : s * u l = l * (s * v' l) := by dsimp [u]; ring
         rw [heq_u] at h
-        have := (div_lt_iff₀ hl_pos).mpr h
+        have hlt : r / l < s * v' l := (div_lt_iff₀ hl_pos).mpr (by linarith)
         linarith
       have hmono : g a ≤ g b :=
         monotoneOn_of_deriv_nonneg (convex_Icc a b)
@@ -1059,30 +1110,30 @@ theorem real_algebraic_puiseux_holder {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M
         (isConnected_Ioo hδr_pos).isPreconnected.image u
           (hu_cont.mono (Set.Ioo_subset_Ioo_right (min_le_left _ _)))
       by_contra hnot
-      push_neg at hnot
+      push Not at hnot
       have hl_gt : r < u l ∨ u l < -r := by
         have hne := hu_ne l hl
         rcases le_or_gt r (u l) with h | h
         · left; exact lt_of_le_of_ne h hne.1.symm
         · right
           have : u l ≤ -r := by
-            by_contra hn; push_neg at hn; exact absurd (abs_lt.mpr ⟨hn, h⟩) (not_lt.mpr hnot)
+            by_contra hn; push Not at hn; exact absurd (abs_lt.mpr ⟨hn, h⟩) (not_lt.mpr hnot)
           exact lt_of_le_of_ne this hne.2
       rcases hl_gt with hpos | hneg
       · refine hlog_contra 1 (Or.inl rfl) fun x hx ↦ ?_
         have hnot_neg : ¬ (u x < r) := fun hxr ↦ by
-          obtain ⟨y, hy, hyr⟩ := hconn.intermediate_value
-            ⟨x, hx, rfl⟩ ⟨l, hl, rfl⟩ ⟨hxr.le, hpos.le⟩
-          obtain ⟨z, hz, rfl⟩ := hy
-          exact (hu_ne z hz).1 hyr
+          have hr_mem : r ∈ u '' Set.Ioo 0 δr :=
+            hconn.Icc_subset ⟨x, hx, rfl⟩ ⟨l, hl, rfl⟩ ⟨hxr.le, hpos.le⟩
+          obtain ⟨z, hz, hzr⟩ := hr_mem
+          exact (hu_ne z hz).1 hzr
         have hge : r ≤ u x := le_of_not_gt hnot_neg
         simpa using lt_of_le_of_ne hge (hu_ne x hx).1.symm
       · refine hlog_contra (-1) (Or.inr rfl) fun x hx ↦ ?_
         have hnot_pos : ¬ (-r < u x) := fun hxr ↦ by
-          obtain ⟨y, hy, hyr⟩ := hconn.intermediate_value
-            ⟨l, hl, rfl⟩ ⟨x, hx, rfl⟩ ⟨hneg.le, hxr.le⟩
-          obtain ⟨z, hz, rfl⟩ := hy
-          exact (hu_ne z hz).2 hyr
+          have hr_mem : -r ∈ u '' Set.Ioo 0 δr :=
+            hconn.Icc_subset ⟨l, hl, rfl⟩ ⟨x, hx, rfl⟩ ⟨hneg.le, hxr.le⟩
+          obtain ⟨z, hz, hzr⟩ := hr_mem
+          exact (hu_ne z hz).2 hzr
         have hle : u x ≤ -r := le_of_not_gt hnot_pos
         have hlt := lt_of_le_of_ne hle (hu_ne x hx).2
         linarith
@@ -1122,69 +1173,76 @@ theorem real_algebraic_puiseux_holder {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M
     ∑ k ∈ S₁.support.filter (fun k ↦ j ≤ k), monomial (k - j) (S₁.coeff k)
   have hsplit : S₁ = lowSum + X ^ j * hiPoly := by
     ext k
-    rw [coeff_add, finset_sum_coeff, coeff_X_pow_mul']
+    rw [coeff_add, finsetSum_coeff, coeff_X_pow_mul']
     by_cases hk : k < j
-    · rw [if_neg (by omega), add_zero]
+    · rw [ite_eq_right (by omega), add_zero]
       rw [Finset.sum_eq_single k]
-      · simp [coeff_monomial]
+      · simp
       · intro i _ hik; simp [coeff_monomial, hik]
       · intro h; exact absurd (mem_range.mpr hk) h
-    · push_neg at hk
-      rw [if_pos hk]
+    · push Not at hk
+      rw [ite_eq_left hk]
       have hlow0 : ∑ i ∈ range j, (monomial i (S₁.coeff i)).coeff k = 0 :=
         Finset.sum_eq_zero fun i hi ↦ by
           simp [coeff_monomial, show i ≠ k by have := mem_range.mp hi; omega]
       rw [hlow0, zero_add]
-      dsimp [hiPoly]; rw [finset_sum_coeff]
+      dsimp [hiPoly]; rw [finsetSum_coeff]
       by_cases hks : k ∈ S₁.support
       · rw [Finset.sum_eq_single k]
-        · simp [coeff_monomial]
+        · simp
         · intro i hi hik
           have hi_ge : j ≤ i := (mem_filter.mp hi).2
           simp [coeff_monomial, show i - j ≠ k - j by omega]
         · intro h; exact absurd (mem_filter.mpr ⟨hks, hk⟩) h
       · rw [notMem_support_iff.mp hks]
-        exact (Finset.sum_eq_zero fun i hi ↦ by
-          have hi_ge : j ≤ i := (mem_filter.mp hi).2
-          have hik : i ≠ k := fun h ↦ hks (h ▸ (mem_filter.mp hi).1)
-          simp [coeff_monomial, show i - j ≠ k - j by omega]).symm
+        have hsum0 : ∑ i ∈ S₁.support.filter (fun k ↦ j ≤ k),
+            (monomial (i - j) (S₁.coeff i)).coeff (k - j) = 0 :=
+          Finset.sum_eq_zero fun i hi ↦ by
+            have hi_ge : j ≤ i := (mem_filter.mp hi).2
+            have hik : i ≠ k := fun h ↦ hks (h ▸ (mem_filter.mp hi).1)
+            rw [coeff_monomial, ite_eq_right (show i - j ≠ k - j by omega)]
+        rw [hsum0]
   have hhi0 : bivEval hiPoly 0 0 = S₀.coeff j := by
     unfold bivEval
     dsimp [hiPoly]
-    rw [Polynomial.map_sum, eval_finset_sum]
+    rw [Polynomial.map_sum, eval_finsetSum]
     have hjm : j ∈ S₁.support.filter (fun k ↦ j ≤ k) := by
       refine mem_filter.mpr ⟨?_, le_rfl⟩
       rw [mem_support_iff]
       intro h; apply hj_ne
       simp [S₀, coeff_map, h]
     rw [Finset.sum_eq_single j]
-    · simp [S₀, coeff_map, Polynomial.map_monomial, eval_monomial]
+    · simp [S₀, coeff_map]
     · intro i hi hij
       have hi_ge : j ≤ i := (mem_filter.mp hi).2
       have hpos : i - j ≠ 0 := by omega
       simp [Polynomial.map_monomial, eval_monomial, zero_pow hpos]
     · intro h; exact absurd hjm h
   -- For each `k < j`, `S₁.coeff k` vanishes at `0`, so `S₁.coeff k = X * t_k`.
-  have hlow_dvd : ∀ k < j, ∃ t : ℝ[X], S₁.coeff k = X * t := fun k hk ↦ by
-    have h0 : (S₁.coeff k).eval 0 = 0 := by
-      have := hj_min k hk
-      simpa [S₀, coeff_map] using this
-    exact Polynomial.X_dvd_iff.mpr (by simpa [eval_zero] using h0) |> fun ⟨t, ht⟩ ↦ ⟨t, ht⟩
-  choose tk htk using fun k : ℕ ↦
-    if hk : k < j then hlow_dvd k hk else ⟨0, by simp⟩
+  have hlow_dvd : ∀ k : ℕ, ∃ t : ℝ[X], k < j → S₁.coeff k = X * t := fun k ↦ by
+    by_cases hk : k < j
+    · have h0 : (S₁.coeff k).eval 0 = 0 := by
+        have := hj_min k hk
+        simpa [S₀, coeff_map] using this
+      have hd : (X : ℝ[X]) ∣ S₁.coeff k :=
+        Polynomial.X_dvd_iff.mpr (by rw [Polynomial.coeff_zero_eq_eval_zero]; exact h0)
+      obtain ⟨t, ht⟩ := hd
+      exact ⟨t, fun _ ↦ ht⟩
+    · exact ⟨0, fun h ↦ absurd h hk⟩
+  choose tk htk using hlow_dvd
   have hlow_bd : ∃ L₀ : ℝ, 0 ≤ L₀ ∧ ∀ l ∈ Set.Ioo 0 (min δ₁ 1),
       |u l| ≤ 1 → |bivEval lowSum l (u l)| ≤ L₀ * l := by
-    -- Bound each `|(tk k).eval l|` uniformly on `[0, 1]`.
     have htk_bd : ∀ k : ℕ, ∃ B : ℝ, 0 ≤ B ∧ ∀ l ∈ Set.Icc (0 : ℝ) 1, |(tk k).eval l| ≤ B :=
       fun k ↦ by
-        obtain ⟨x, _, hx⟩ := isCompact_Icc.exists_isMaxOn ⟨0, left_mem_Icc.mpr zero_le_one⟩
-          (tk k).continuous.abs.continuousOn
+        obtain ⟨x, _, hx⟩ := (isCompact_Icc (a := (0 : ℝ)) (b := 1)).exists_isMaxOn
+          ⟨0, Set.left_mem_Icc.mpr zero_le_one⟩
+          ((tk k).continuous_eval₂ (RingHom.id ℝ)).abs.continuousOn
         exact ⟨|(tk k).eval x|, abs_nonneg _, fun l hl ↦ hx hl⟩
     choose Bk hBk_nn hBk using htk_bd
     refine ⟨∑ k ∈ range j, Bk k, sum_nonneg fun k _ ↦ hBk_nn k, fun l hl hu1 ↦ ?_⟩
     unfold bivEval
     dsimp [lowSum]
-    rw [Polynomial.map_sum, eval_finset_sum]
+    rw [Polynomial.map_sum, eval_finsetSum]
     calc |∑ k ∈ range j, ((monomial k (S₁.coeff k)).map (Polynomial.evalRingHom l)).eval (u l)|
         ≤ ∑ k ∈ range j,
             |((monomial k (S₁.coeff k)).map (Polynomial.evalRingHom l)).eval (u l)| :=
@@ -1192,16 +1250,19 @@ theorem real_algebraic_puiseux_holder {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M
       _ ≤ ∑ k ∈ range j, Bk k * l := by
           refine sum_le_sum fun k hk ↦ ?_
           have hkj : k < j := mem_range.mp hk
-          have htk' : S₁.coeff k = X * tk k := by
-            have := htk k; simp only [dif_pos hkj] at this; exact this
-          simp only [Polynomial.map_monomial, eval_monomial, htk', eval_mul, eval_X,
-            abs_mul, abs_of_pos hl.1, abs_pow]
+          have htk' : S₁.coeff k = X * tk k := htk k hkj
+          have hterm : ((monomial k (S₁.coeff k)).map (Polynomial.evalRingHom l)).eval (u l) =
+              l * (tk k).eval l * (u l) ^ k := by
+            rw [htk']; simp [Polynomial.map_monomial, eval_monomial]
+          rw [hterm, abs_mul, abs_mul, abs_of_pos hl.1, abs_pow]
+          have hBk_l : |(tk k).eval l| ≤ Bk k :=
+            hBk k l ⟨hl.1.le, (hl.2.trans_le (min_le_right _ _)).le⟩
+          have hBk_k_nn : 0 ≤ Bk k := hBk_nn k
           calc l * |(tk k).eval l| * |u l| ^ k
               ≤ l * Bk k * 1 := mul_le_mul
-                (mul_le_mul_of_nonneg_left
-                  (hBk k l ⟨hl.1.le, (hl.2.trans_le (min_le_right _ _)).le⟩)
-                  hl.1.le)
-                (pow_le_one₀ (abs_nonneg _) hu1) (by positivity) (by positivity)
+                (mul_le_mul_of_nonneg_left hBk_l hl.1.le)
+                (pow_le_one₀ (abs_nonneg _) hu1) (pow_nonneg (abs_nonneg _) _)
+                (mul_nonneg hl.1.le hBk_k_nn)
             _ = Bk k * l := by ring
       _ = (∑ k ∈ range j, Bk k) * l := by rw [sum_mul]
   obtain ⟨L₀, hL₀_nn, hlow_le⟩ := hlow_bd
@@ -1215,7 +1276,8 @@ theorem real_algebraic_puiseux_holder {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M
   have hev_final : ∀ᶠ l in 𝓝[>] 0,
       |u l| ≤ 1 ∧ |S₀.coeff j| / 2 ≤ |bivEval hiPoly l (u l)| :=
     (hu_tendsto.eventually (Metric.ball_mem_nhds 0 zero_lt_one) |>.mono fun l hl ↦ by
-      rw [Metric.mem_ball, Real.dist_eq, sub_zero] at hl; exact hl.le).and
+      change dist (u l) 0 < 1 at hl
+      rw [Real.dist_eq, sub_zero] at hl; exact hl.le).and
     (hhi_tend.eventually (Ici_mem_nhds (by linarith : |S₀.coeff j| / 2 < |S₀.coeff j|)))
   obtain ⟨δ₂, hδ₂_pos, hδ₂⟩ := Metric.mem_nhdsWithin_iff.mp hev_final
   set δ := min (min δ₁ 1) δ₂
@@ -1236,7 +1298,7 @@ theorem real_algebraic_puiseux_holder {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M
       calc |u l| ^ j * (|S₀.coeff j| / 2)
           ≤ |u l| ^ j * |bivEval hiPoly l (u l)| :=
             mul_le_mul_of_nonneg_left hhi_lb (by positivity)
-        _ = |(u l) ^ j * bivEval hiPoly l (u l)| := by rw [abs_mul, abs_pow]
+        _ = |(u l) ^ j * bivEval hiPoly l (u l)| := by rw [← abs_pow, ← abs_mul]
         _ = |bivEval lowSum l (u l)| := by rw [hpow_eq, abs_neg]
         _ ≤ L₀ * l := hlow_le l ⟨hl.1, hl.2.trans_le (min_le_left _ _)⟩ hu1
     have hj_rpos : (0 : ℝ) < j := Nat.cast_pos.mpr (by omega)
@@ -1287,8 +1349,10 @@ theorem real_algebraic_puiseux_holder {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M
         (fun x hx ↦ by
           have hx_ioo : x ∈ Set.Ioo 0 δ :=
             ⟨lt_of_lt_of_le hl0 (interior_subset hx).1, (interior_subset hx).2.trans_lt hμδ⟩
-          rw [((hderiv_v x ⟨hx_ioo.1, hx_ioo.2.trans_le hδ_le_δ₁⟩).sub
-            (hpow_d x hx_ioo.1)).deriv]
+          have hd : HasDerivAt (fun t ↦ v t - C * t ^ (1 / (j : ℝ)))
+              (v' x - C₁ * x ^ (1 / (j : ℝ) - 1)) x :=
+            (hderiv_v x ⟨hx_ioo.1, hx_ioo.2.trans_le hδ_le_δ₁⟩).sub (hpow_d x hx_ioo.1)
+          rw [hd.deriv]
           have := (abs_le.mp (hv'_bd x hx_ioo)).2
           linarith)
     have hmono : MonotoneOn (fun x ↦ v x + C * x ^ (1 / (j : ℝ))) (Set.Icc l μ) :=
@@ -1304,8 +1368,10 @@ theorem real_algebraic_puiseux_holder {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M
         (fun x hx ↦ by
           have hx_ioo : x ∈ Set.Ioo 0 δ :=
             ⟨lt_of_lt_of_le hl0 (interior_subset hx).1, (interior_subset hx).2.trans_lt hμδ⟩
-          rw [((hderiv_v x ⟨hx_ioo.1, hx_ioo.2.trans_le hδ_le_δ₁⟩).add
-            (hpow_d x hx_ioo.1)).deriv]
+          have hd : HasDerivAt (fun t ↦ v t + C * t ^ (1 / (j : ℝ)))
+              (v' x + C₁ * x ^ (1 / (j : ℝ) - 1)) x :=
+            (hderiv_v x ⟨hx_ioo.1, hx_ioo.2.trans_le hδ_le_δ₁⟩).add (hpow_d x hx_ioo.1)
+          rw [hd.deriv]
           have := (abs_le.mp (hv'_bd x hx_ioo)).1
           linarith)
     have h1 := hanti ⟨le_rfl, hle⟩ ⟨hle, le_rfl⟩ hle
@@ -1370,18 +1436,20 @@ theorem mertens_neyman_uniform_value_of_algebraic
       sum_nonneg fun _ _ ↦ sum_nonneg fun _ _ ↦ sum_nonneg fun _ _ ↦ abs_nonneg _,
       fun s a b ↦ ?_⟩
     calc |G.reward s a b|
-        ≤ ∑ b' : B, |G.reward s a b'| := single_le_sum (fun _ _ ↦ abs_nonneg _) (mem_univ b)
+        ≤ ∑ b' : B, |G.reward s a b'| :=
+          single_le_sum (f := fun b' : B ↦ |G.reward s a b'|) (fun _ _ ↦ abs_nonneg _) (mem_univ b)
       _ ≤ ∑ a' : A, ∑ b' : B, |G.reward s a' b'| :=
-          single_le_sum (fun _ _ ↦ sum_nonneg fun _ _ ↦ abs_nonneg _) (mem_univ a)
+          single_le_sum (f := fun a' : A ↦ ∑ b' : B, |G.reward s a' b'|)
+            (fun _ _ ↦ sum_nonneg fun _ _ ↦ abs_nonneg _) (mem_univ a)
       _ ≤ ∑ s' : S, ∑ a' : A, ∑ b' : B, |G.reward s' a' b'| :=
-          single_le_sum (fun _ _ ↦ sum_nonneg fun _ _ ↦ sum_nonneg fun _ _ ↦ abs_nonneg _)
-            (mem_univ s)
+          single_le_sum (f := fun s' : S ↦ ∑ a' : A, ∑ b' : B, |G.reward s' a' b'|)
+            (fun _ _ ↦ sum_nonneg fun _ _ ↦ sum_nonneg fun _ _ ↦ abs_nonneg _) (mem_univ s)
   obtain ⟨M, hM, hrew⟩ := hM_ex
   have hcont_s : ∀ s : S, ContinuousOn (fun l ↦ discVal G l s) (Set.Ioo 0 δ₀) := fun s l hl ↦ by
     rw [Metric.continuousWithinAt_iff]
     intro ε hε
     set Lc : ℝ := 2 * M / l + 1
-    have hLc_pos : 0 < Lc := by positivity
+    have hLc_pos : 0 < Lc := by have : 0 ≤ 2 * M / l := div_nonneg (by linarith) hl.1.le; linarith
     refine ⟨ε / Lc, by positivity, fun μ hμ hdist ↦ ?_⟩
     rw [Real.dist_eq] at hdist ⊢
     have hlip := discVal_lip G hrew hμ.1 (hμ.2.le.trans hδ₀1) hl.1 (hl.2.le.trans hδ₀1) s
@@ -1456,7 +1524,8 @@ theorem mertens_neyman_uniform_value_of_algebraic
       have h1 := hholds s l ⟨hl0, hl1.trans_lt (hδmin_lt s)⟩ μ ⟨hμ0, hμ1.trans_lt (hδmin_lt s)⟩
       have h2 := hpow_lift s l μ hl0 hl1 hμ0 hμ1
       have hCs_le : Cs s * ((K : ℝ) / (Ks s : ℝ)) ≤ Cuni :=
-        single_le_sum (fun s' _ ↦ by have := hCs s'; have := hKs s'; positivity) (mem_univ s)
+        single_le_sum (f := fun s' : S ↦ Cs s' * ((K : ℝ) / (Ks s' : ℝ)))
+          (fun s' _ ↦ by have := hCs s'; have := hKs s'; positivity) (mem_univ s)
       calc |discVal G l s - discVal G μ s|
           ≤ Cs s * |l ^ (1 / (Ks s : ℝ)) - μ ^ (1 / (Ks s : ℝ))| := h1
         _ ≤ Cs s * (((K : ℝ) / (Ks s : ℝ)) * |l ^ (1 / (K : ℝ)) - μ ^ (1 / (K : ℝ))|) :=

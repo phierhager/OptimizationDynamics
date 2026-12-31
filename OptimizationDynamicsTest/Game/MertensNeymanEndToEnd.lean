@@ -50,26 +50,26 @@ theorem twoStateSwitch_discVal_eq_half {l : ℝ} (hl0 : 0 < l) (hl1 : l ≤ 1) (
     set C : Fin 2 → Fin 2 → ℝ := fun a b ↦
       -(l * twoStateSwitch.reward s' a b +
         (1 - l) * ∑ s'' : Fin 2, twoStateSwitch.trans s' a b s'' * (1 / 2))
-    have hmem : (fun _ : Fin 2 ↦ (1 / 2 : ℝ)) ∈ stdSimplex ℝ (Fin 2) :=
-      ⟨fun _ ↦ by norm_num, by simp [Fin.sum_univ_two]; norm_num⟩
+    have hmem : (fun _ : Fin 2 ↦ (1 / 2 : ℝ)) ∈ simplexSet (Fin 2) :=
+      ⟨fun _ ↦ by norm_num, by simp⟩
     let z : MatSaddle C := {
       row := ⟨fun _ ↦ 1 / 2, hmem⟩
       col := ⟨fun _ ↦ 1 / 2, hmem⟩
       isSaddle := fun p hp q hq ↦ by
-        have hrow : ∀ q', q' ∈ stdSimplex ℝ (Fin 2) →
+        have hrow : ∀ q', q' ∈ simplexSet (Fin 2) →
             matPayoff C (fun _ ↦ 1 / 2) q' = -(1 / 2) :=
           fun q' hq' ↦ by
             have hsum : q' 0 + q' 1 = 1 := by simpa [Fin.sum_univ_two] using hq'.2
             fin_cases s' <;>
               simp [matPayoff, C, twoStateSwitch, Fin.sum_univ_two] <;> linarith
-        have hcol : ∀ p', p' ∈ stdSimplex ℝ (Fin 2) →
+        have hcol : ∀ p', p' ∈ simplexSet (Fin 2) →
             matPayoff C p' (fun _ ↦ 1 / 2) = -(1 / 2) :=
           fun p' hp' ↦ by
             have hsum : p' 0 + p' 1 = 1 := by simpa [Fin.sum_univ_two] using hp'.2
             fin_cases s' <;>
               simp [matPayoff, C, twoStateSwitch, Fin.sum_univ_two] <;> linarith
-        rw [hrow q hq, hrow (fun _ ↦ 1 / 2) hmem, hcol p hp]
-        exact ⟨le_rfl, le_rfl⟩
+        change matPayoff C (fun _ ↦ 1 / 2) q ≤ matPayoff C p (fun _ ↦ 1 / 2)
+        rw [hrow q hq, hcol p hp]
     }
     rw [← z.payoff_eq_value]
     fin_cases s' <;>
@@ -92,7 +92,7 @@ theorem twoStateSwitch_uniform_lower_value
     (fun s ↦ by rw [twoStateSwitch_discVal_eq_half (by norm_num) (by norm_num) s])
     (fun s ↦ by rw [twoStateSwitch_discVal_eq_half (by norm_num) (by norm_num) s])
     τ hn [] s₀
-  simpa using h
+  convert h using 2; norm_num
 
 /-- **Exact two-sided uniform value `v_∞ ≡ 1 / 2` on `twoStateSwitch`** fired directly from
 `mertens_neyman_uniform_value_exists`! -/

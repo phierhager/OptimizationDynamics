@@ -11,13 +11,18 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.Analysis.Calculus.BumpFunction.Basic
-import Mathlib.Analysis.Calculus.BumpFunction.Normed
+public import Mathlib.Analysis.Calculus.BumpFunction.Basic
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Analysis.Calculus.BumpFunction.Normed
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Analysis.Calculus.FDeriv.Defs
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
+public import Mathlib.Analysis.Convolution
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 import Mathlib.Analysis.Calculus.ContDiff.Convolution
 import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Calculus.FDeriv.Basic
-import Mathlib.Analysis.Convolution
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
@@ -58,7 +63,7 @@ on arbitrary bounded measurable sets `Ω ⊆ ℝ^d` for ALL `d ≥ 1` and ALL `1
 
 @[expose] public section
 
-set_option linter.style.longFile 2200
+set_option linter.style.longFile 1700
 
 noncomputable section
 
@@ -522,7 +527,9 @@ lemma rkBump_normed_zero_of_notMem {d : ℕ} (δ : ℝ) (hδ : 0 < δ) {y : Fin 
     (hy : y ∉ Metric.closedBall (0 : Fin d → ℝ) δ) :
     (rkBump (d := d) δ hδ).normed volume y = 0 :=
   image_eq_zero_of_notMem_tsupport fun hm ↦
-    hy (by simpa [(rkBump (d := d) δ hδ).tsupport_normed_eq (μ := volume)] using hm)
+    hy (by
+      rw [(rkBump (d := d) δ hδ).tsupport_normed_eq (μ := volume)] at hm
+      exact hm)
 
 /-- Jensen inequality on `ℝ≥0∞` for normalized bump weights:
 `(∫ η(y) |F(y)| dy)^p ≤ ∫ η(y) |F(y)|^p dy` for all `1 ≤ p < ∞`. -/
@@ -531,12 +538,6 @@ lemma lintegral_rpow_le_of_prob_weight {d : ℕ} {η : (Fin d → ℝ) → ℝ} 
     {F : (Fin d → ℝ) → ℝ} (hF : AEMeasurable F volume) :
     (∫⁻ y, ENNReal.ofReal (η y) * ‖F y‖ₑ) ^ p ≤
       ∫⁻ y, ENNReal.ofReal (η y) * ‖F y‖ₑ ^ p := by
-  let ν : Measure (Fin d → ℝ) := volume.withDensity (fun y ↦ ENNReal.ofReal (η y))
-  have hν_prob : IsProbabilityMeasure ν := ⟨by
-    simp only [ν, withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ]
-    rw [← ofReal_integral_eq_lintegral_ofReal hη_int (Eventually.of_forall hη_nn),
-      hη_one, ENNReal.ofReal_one]⟩
-  have hconv : ConvexOn ℝ (Ici (0 : ℝ)) (fun t : ℝ ↦ t ^ p) := convexOn_rpow hp
   by_cases hp1 : p = 1
   · subst hp1; simp
   · have hplt : 1 < p := lt_of_le_of_ne hp (Ne.symm hp1)
@@ -570,6 +571,8 @@ lemma lintegral_rpow_le_of_prob_weight {d : ℕ} {η : (Fin d → ℝ) → ℝ} 
         rw [← ENNReal.rpow_mul, one_div_mul_cancel hq, ENNReal.rpow_one]
       rw [hcon, ← ofReal_integral_eq_lintegral_ofReal hη_int (Eventually.of_forall hη_nn),
         hη_one, ENNReal.ofReal_one, ENNReal.one_rpow]
+    change ∫⁻ a, (ENNReal.ofReal (η a) ^ (1 / p) * ‖F a‖ₑ) *
+        ENNReal.ofReal (η a) ^ (1 / (p / (p - 1))) ≤ _ at h1
     rw [← hL, hR1, hR2, mul_one] at h1
     have hp_le := ENNReal.rpow_le_rpow h1 (by linarith : 0 ≤ p)
     rwa [← ENNReal.rpow_mul, one_div_mul_cancel (by linarith : p ≠ 0), ENNReal.rpow_one] at hp_le
@@ -580,44 +583,55 @@ lemma rkMollify_eLpNorm_le {d : ℕ} (δ : ℝ) (hδ : 0 < δ) {p : ℝ≥0∞}
     (hp1 : 1 ≤ p) (hptop : p ≠ ⊤) {u : (Fin d → ℝ) → ℝ} (hu : MemLp u p volume) :
     eLpNorm (rkMollify δ hδ u) p volume ≤ eLpNorm u p volume := by
   let η : (Fin d → ℝ) → ℝ := (rkBump (d := d) δ hδ).normed volume
+  let um : (Fin d → ℝ) → ℝ := hu.aestronglyMeasurable.mk u
+  have hum_m : Measurable um := hu.aestronglyMeasurable.stronglyMeasurable_mk.measurable
+  have hum_ae : u =ᵐ[volume] um := hu.aestronglyMeasurable.ae_eq_mk
   have hη_nn : ∀ y, 0 ≤ η y := (rkBump (d := d) δ hδ).nonneg_normed
   have hη_int : Integrable η volume := (rkBump (d := d) δ hδ).integrable_normed
   have hη_one : ∫ y, η y = 1 := (rkBump (d := d) δ hδ).integral_normed
   have hη_c : Continuous η := (rkBump (d := d) δ hδ).continuous_normed
   have hp_pos : 0 < p.toReal := ENNReal.toReal_pos (lt_of_lt_of_le zero_lt_one hp1).ne' hptop
-  have hp_ge1 : 1 ≤ p.toReal := by
-    simpa using ENNReal.toReal_mono hptop hp1
-  rw [eLpNorm_eq_lintegral_rpow_enorm (lt_of_lt_of_le zero_lt_one hp1).ne' hptop,
-    eLpNorm_eq_lintegral_rpow_enorm (lt_of_lt_of_le zero_lt_one hp1).ne' hptop]
+  have hp_ge1 : 1 ≤ p.toReal := by simpa using ENNReal.toReal_mono hptop hp1
+  have hconv_eq : ∀ x, rkMollify δ hδ u x = rkMollify δ hδ um x := fun x ↦ by
+    refine integral_congr_ae ?_
+    filter_upwards [(volume.measurePreserving_sub_left x).quasiMeasurePreserving.ae_eq_comp
+      hum_ae] with y hy
+    exact congrArg (η y * ·) hy
+  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (lt_of_lt_of_le zero_lt_one hp1).ne' hptop
+        (rkMollify_contDiff δ hδ (hu.locallyIntegrable hp1)).continuous.aestronglyMeasurable,
+      eLpNorm_eq_lintegral_rpow_enorm_toReal (lt_of_lt_of_le zero_lt_one hp1).ne' hptop
+        hu.aestronglyMeasurable]
   refine ENNReal.rpow_le_rpow ?_ (by positivity)
   have hm_prod : AEMeasurable
-      (fun q : (Fin d → ℝ) × (Fin d → ℝ) ↦ ENNReal.ofReal (η q.2) * ‖u (q.1 - q.2)‖ₑ ^ p.toReal)
+      (fun q : (Fin d → ℝ) × (Fin d → ℝ) ↦ ENNReal.ofReal (η q.2) * ‖um (q.1 - q.2)‖ₑ ^ p.toReal)
       (volume.prod volume) :=
-    ((hη_c.comp continuous_snd).aemeasurable.ennreal_ofReal).mul
-      ((hu.aestronglyMeasurable.comp_quasiMeasurePreserving
-        MeasureTheory.quasiMeasurePreserving_sub).enorm.pow_const p.toReal)
+    (((hη_c.comp continuous_snd).measurable.ennreal_ofReal).mul
+      ((hum_m.comp (measurable_fst.sub measurable_snd)).enorm.pow_const p.toReal)).aemeasurable
   calc ∫⁻ x, ‖rkMollify δ hδ u x‖ₑ ^ p.toReal
-      ≤ ∫⁻ x, (∫⁻ y, ENNReal.ofReal (η y) * ‖u (x - y)‖ₑ) ^ p.toReal := by
+      = ∫⁻ x, ‖rkMollify δ hδ um x‖ₑ ^ p.toReal := lintegral_congr fun x ↦ by rw [hconv_eq x]
+    _ ≤ ∫⁻ x, (∫⁻ y, ENNReal.ofReal (η y) * ‖um (x - y)‖ₑ) ^ p.toReal := by
         refine lintegral_mono fun x ↦ ENNReal.rpow_le_rpow ?_ hp_pos.le
         rw [rkMollify_apply]
-        calc ‖∫ y, η y * u (x - y)‖ₑ
-            ≤ ∫⁻ y, ‖η y * u (x - y)‖ₑ := enorm_integral_le_lintegral_enorm _
-          _ = ∫⁻ y, ENNReal.ofReal (η y) * ‖u (x - y)‖ₑ :=
+        calc ‖∫ y, η y * um (x - y)‖ₑ
+            ≤ ∫⁻ y, ‖η y * um (x - y)‖ₑ := enorm_integral_le_lintegral_enorm _
+          _ = ∫⁻ y, ENNReal.ofReal (η y) * ‖um (x - y)‖ₑ :=
               lintegral_congr fun y ↦ by rw [enorm_mul, Real.enorm_eq_ofReal (hη_nn y)]
-    _ ≤ ∫⁻ x, ∫⁻ y, ENNReal.ofReal (η y) * ‖u (x - y)‖ₑ ^ p.toReal :=
+    _ ≤ ∫⁻ x, ∫⁻ y, ENNReal.ofReal (η y) * ‖um (x - y)‖ₑ ^ p.toReal :=
         lintegral_mono fun x ↦ lintegral_rpow_le_of_prob_weight hp_ge1 hη_nn hη_int hη_one
-          (hu.aestronglyMeasurable.comp_quasiMeasurePreserving
-            (MeasureTheory.measurePreserving_sub_left volume x).quasiMeasurePreserving).aemeasurable
-    _ = ∫⁻ y, ∫⁻ x, ENNReal.ofReal (η y) * ‖u (x - y)‖ₑ ^ p.toReal :=
+          (hum_m.comp (measurable_const.sub measurable_id)).aemeasurable
+    _ = ∫⁻ y, ∫⁻ x, ENNReal.ofReal (η y) * ‖um (x - y)‖ₑ ^ p.toReal :=
         lintegral_lintegral_swap hm_prod
-    _ = ∫⁻ y, ENNReal.ofReal (η y) * ∫⁻ z, ‖u z‖ₑ ^ p.toReal :=
+    _ = ∫⁻ y, ENNReal.ofReal (η y) * ∫⁻ z, ‖um z‖ₑ ^ p.toReal :=
         lintegral_congr fun y ↦ by
-          rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-          congr 1; exact lintegral_sub_right_eq_self (fun z ↦ ‖u z‖ₑ ^ p.toReal) y
-    _ = (∫⁻ y, ENNReal.ofReal (η y)) * ∫⁻ z, ‖u z‖ₑ ^ p.toReal := lintegral_mul_const _ _
-    _ = ∫⁻ z, ‖u z‖ₑ ^ p.toReal := by
+          rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
+            lintegral_sub_right_eq_self (fun z ↦ ‖um z‖ₑ ^ p.toReal) y]
+    _ = (∫⁻ y, ENNReal.ofReal (η y)) * ∫⁻ z, ‖um z‖ₑ ^ p.toReal :=
+        lintegral_mul_const _ (hη_c.measurable.ennreal_ofReal)
+    _ = ∫⁻ z, ‖um z‖ₑ ^ p.toReal := by
         rw [← ofReal_integral_eq_lintegral_ofReal hη_int (Eventually.of_forall hη_nn),
           hη_one, ENNReal.ofReal_one, one_mul]
+    _ = ∫⁻ z, ‖u z‖ₑ ^ p.toReal :=
+        lintegral_congr_ae (hum_ae.symm.mono fun z hz ↦ by dsimp only; rw [hz])
 
 /-- Uniform `L^p` approximation by mollification: if
 `∀ y ∈ ball 0 δ, eLpNorm (u(· - y) - u) p volume ≤ ω`, then
@@ -628,6 +642,9 @@ lemma rkMollify_sub_eLpNorm_le {d : ℕ} (δ : ℝ) (hδ : 0 < δ) {p : ℝ≥0�
       eLpNorm (fun x ↦ u (x - y) - u x) p volume ≤ ω) :
     eLpNorm (fun x ↦ rkMollify δ hδ u x - u x) p volume ≤ ω := by
   let η : (Fin d → ℝ) → ℝ := (rkBump (d := d) δ hδ).normed volume
+  let um : (Fin d → ℝ) → ℝ := hu.aestronglyMeasurable.mk u
+  have hum_m : Measurable um := hu.aestronglyMeasurable.stronglyMeasurable_mk.measurable
+  have hum_ae : u =ᵐ[volume] um := hu.aestronglyMeasurable.ae_eq_mk
   have hη_nn : ∀ y, 0 ≤ η y := (rkBump (d := d) δ hδ).nonneg_normed
   have hη_int : Integrable η volume := (rkBump (d := d) δ hδ).integrable_normed
   have hη_one : ∫ y, η y = 1 := (rkBump (d := d) δ hδ).integral_normed
@@ -641,73 +658,104 @@ lemma rkMollify_sub_eLpNorm_le {d : ℕ} (δ : ℝ) (hδ : 0 < δ) {p : ℝ≥0�
   have hp_ge1 : 1 ≤ p.toReal := by simpa using ENNReal.toReal_mono hptop hp1
   have hm_prod : AEMeasurable
       (fun q : (Fin d → ℝ) × (Fin d → ℝ) ↦
-        ENNReal.ofReal (η q.2) * ‖u (q.1 - q.2) - u q.1‖ₑ ^ p.toReal)
+        ENNReal.ofReal (η q.2) * ‖um (q.1 - q.2) - um q.1‖ₑ ^ p.toReal)
       (volume.prod volume) :=
-    ((hη_c.comp continuous_snd).aemeasurable.ennreal_ofReal).mul
-      (((hu.aestronglyMeasurable.comp_quasiMeasurePreserving
-        MeasureTheory.quasiMeasurePreserving_sub).sub
-        (hu.aestronglyMeasurable.comp_fst)).enorm.pow_const p.toReal)
-  have hpt : ∀ x, ‖rkMollify δ hδ u x - u x‖ₑ ≤
-      ∫⁻ y, ENNReal.ofReal (η y) * ‖u (x - y) - u x‖ₑ := fun x ↦ by
-    have hη_u_int : Integrable (fun y ↦ η y * u (x - y)) volume := by
-      have hK := (rkBump (d := d) δ hδ).hasCompactSupport_normed.isCompact
-      have hu_sub : IntegrableOn (fun y ↦ u (x - y)) (tsupport η) volume := by
-        have hcomp := (MeasureTheory.measurePreserving_sub_left volume x).integrableOn_comp_preimage
-          (MeasurableEquiv.subLeft x).measurableEmbedding (s := (fun y ↦ x - y) '' tsupport η)
-        have hui : IntegrableOn u ((fun y ↦ x - y) '' tsupport η) volume :=
-          (hu.locallyIntegrable hp1).integrableOn_isCompact
+    (((hη_c.comp continuous_snd).measurable.ennreal_ofReal).mul
+      (((hum_m.comp (measurable_fst.sub measurable_snd)).sub
+        (hum_m.comp measurable_fst)).enorm.pow_const p.toReal)).aemeasurable
+  have hconv_eq : ∀ x, rkMollify δ hδ u x = rkMollify δ hδ um x := fun x ↦ by
+    refine integral_congr_ae ?_
+    filter_upwards [(volume.measurePreserving_sub_left x).quasiMeasurePreserving.ae_eq_comp
+      hum_ae] with y hy
+    exact congrArg (η y * ·) hy
+  have hpt : ∀ x, ‖rkMollify δ hδ um x - um x‖ₑ ≤
+      ∫⁻ y, ENNReal.ofReal (η y) * ‖um (x - y) - um x‖ₑ := fun x ↦ by
+    have hη_u_int : Integrable (fun y ↦ η y * um (x - y)) volume := by
+      have hK := ((rkBump (d := d) δ hδ).hasCompactSupport_normed (μ := volume)).isCompact
+      have hu_sub : IntegrableOn (fun y ↦ um (x - y)) (tsupport η) volume := by
+        have hcomp := (volume.measurePreserving_sub_left x).integrableOn_comp_preimage
+          (f := um) (MeasurableEquiv.subLeft x).measurableEmbedding
+          (s := (fun y ↦ x - y) '' tsupport η)
+        have hui : IntegrableOn um ((fun y ↦ x - y) '' tsupport η) volume :=
+          ((hu.ae_eq hum_ae).locallyIntegrable hp1).integrableOn_isCompact
             (hK.image (continuous_const.sub continuous_id))
-        rw [hcomp] at hui; exact hui.mono_set (subset_preimage_image _ _)
+        exact (hcomp.mpr hui).mono_set (subset_preimage_image _ _)
       obtain ⟨M, hM⟩ := hK.exists_bound_of_continuousOn hη_c.continuousOn
-      refine ((integrable_indicator_iff hK.isClosed.measurableSet).mpr
-        (hu_sub.norm.const_mul (max M 0))).mono'
-        (hη_c.aestronglyMeasurable.mul
-          (hu.aestronglyMeasurable.comp_quasiMeasurePreserving
-            (MeasureTheory.measurePreserving_sub_left volume x).quasiMeasurePreserving))
+      have hdom : Integrable ((tsupport η).indicator fun y ↦ max M 0 * ‖um (x - y)‖) volume :=
+        (integrable_indicator_iff hK.isClosed.measurableSet).mpr
+          ((Integrable.norm hu_sub).const_mul (max M 0))
+      refine hdom.mono'
+        (hη_c.measurable.mul (hum_m.comp (measurable_const.sub measurable_id))).aestronglyMeasurable
         (Eventually.of_forall fun y ↦ by
           by_cases hy : y ∈ tsupport η
           · rw [Set.indicator_of_mem hy, norm_mul]
             exact mul_le_mul_of_nonneg_right ((hM y hy).trans (le_max_left _ _)) (norm_nonneg _)
           · rw [Set.indicator_of_notMem hy, image_eq_zero_of_notMem_tsupport hy]; simp)
-    have hsub : rkMollify δ hδ u x - u x = ∫ y, η y * (u (x - y) - u x) := by
-      rw [rkMollify_apply, ← show ∫ y, η y * u x = u x by
-        rw [integral_mul_const, hη_one, one_mul], ← integral_sub hη_u_int (hη_int.mul_const _)]
+    have hsub : rkMollify δ hδ um x - um x = ∫ y, η y * (um (x - y) - um x) := by
+      rw [rkMollify_apply]
+      conv_lhs =>
+        rw [← show ∫ y, η y * um x = um x by rw [integral_mul_const, hη_one, one_mul]]
+      rw [← integral_sub hη_u_int (hη_int.mul_const _)]
       exact integral_congr_ae (Eventually.of_forall fun y ↦ by ring)
     rw [hsub]
     exact (enorm_integral_le_lintegral_enorm _).trans_eq
       (lintegral_congr fun y ↦ by rw [enorm_mul, Real.enorm_eq_ofReal (hη_nn y)])
-  rw [eLpNorm_eq_lintegral_rpow_enorm (lt_of_lt_of_le zero_lt_one hp1).ne' hptop]
-  have hlint : ∫⁻ x, ‖rkMollify δ hδ u x - u x‖ₑ ^ p.toReal ≤ ω ^ p.toReal := by
-    calc ∫⁻ x, ‖rkMollify δ hδ u x - u x‖ₑ ^ p.toReal
-        ≤ ∫⁻ x, (∫⁻ y, ENNReal.ofReal (η y) * ‖u (x - y) - u x‖ₑ) ^ p.toReal :=
+  have hsub_ae : (fun x ↦ rkMollify δ hδ u x - u x) =ᵐ[volume]
+      fun x ↦ rkMollify δ hδ um x - um x :=
+    hum_ae.mono fun x hx ↦ by dsimp only; rw [hconv_eq x, hx]
+  have hum_loc : LocallyIntegrable um volume := (hu.ae_eq hum_ae).locallyIntegrable hp1
+  rw [eLpNorm_congr_ae hsub_ae,
+    eLpNorm_eq_lintegral_rpow_enorm_toReal (f := fun x ↦ rkMollify δ hδ um x - um x)
+      (lt_of_lt_of_le zero_lt_one hp1).ne' hptop
+      ((rkMollify_contDiff δ hδ hum_loc).continuous.aestronglyMeasurable.sub
+        hum_m.aestronglyMeasurable)]
+  have hlint : ∫⁻ x, ‖rkMollify δ hδ um x - um x‖ₑ ^ p.toReal ≤ ω ^ p.toReal := by
+    calc ∫⁻ x, ‖rkMollify δ hδ um x - um x‖ₑ ^ p.toReal
+        ≤ ∫⁻ x, (∫⁻ y, ENNReal.ofReal (η y) * ‖um (x - y) - um x‖ₑ) ^ p.toReal :=
           lintegral_mono fun x ↦ ENNReal.rpow_le_rpow (hpt x) hp_pos.le
-      _ ≤ ∫⁻ x, ∫⁻ y, ENNReal.ofReal (η y) * ‖u (x - y) - u x‖ₑ ^ p.toReal :=
+      _ ≤ ∫⁻ x, ∫⁻ y, ENNReal.ofReal (η y) * ‖um (x - y) - um x‖ₑ ^ p.toReal :=
           lintegral_mono fun x ↦ lintegral_rpow_le_of_prob_weight hp_ge1 hη_nn hη_int hη_one
-            ((hu.aestronglyMeasurable.comp_quasiMeasurePreserving
-              (MeasureTheory.measurePreserving_sub_left volume x).quasiMeasurePreserving).sub
-              aestronglyMeasurable_const).aemeasurable
-      _ = ∫⁻ y, ∫⁻ x, ENNReal.ofReal (η y) * ‖u (x - y) - u x‖ₑ ^ p.toReal :=
+            ((hum_m.comp (measurable_const.sub measurable_id)).sub measurable_const).aemeasurable
+      _ = ∫⁻ y, ∫⁻ x, ENNReal.ofReal (η y) * ‖um (x - y) - um x‖ₑ ^ p.toReal :=
           lintegral_lintegral_swap hm_prod
       _ = ∫⁻ y in Metric.ball (0 : Fin d → ℝ) δ,
-            ENNReal.ofReal (η y) * ∫⁻ x, ‖u (x - y) - u x‖ₑ ^ p.toReal := by
+            ENNReal.ofReal (η y) * ∫⁻ x, ‖um (x - y) - um x‖ₑ ^ p.toReal := by
           rw [← lintegral_indicator measurableSet_ball]
           refine lintegral_congr fun y ↦ ?_
           by_cases hy : y ∈ Metric.ball (0 : Fin d → ℝ) δ
           · rw [Set.indicator_of_mem hy, ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
           · rw [Set.indicator_of_notMem hy, hη_sup y hy]; simp
       _ ≤ ∫⁻ y in Metric.ball (0 : Fin d → ℝ) δ, ENNReal.ofReal (η y) * ω ^ p.toReal := by
-          refine setLIntegral_mono' measurableSet_ball fun y hy ↦ mul_le_mul_left' ?_ _
-          have h := hω y hy
-          rw [eLpNorm_eq_lintegral_rpow_enorm (lt_of_lt_of_le zero_lt_one hp1).ne' hptop] at h
-          have hp' := ENNReal.rpow_le_rpow h hp_pos.le
-          rwa [← ENNReal.rpow_mul, one_div_mul_cancel hp_pos.ne', ENNReal.rpow_one] at hp'
+          refine setLIntegral_mono' measurableSet_ball fun y hy ↦ by
+            gcongr
+            have h := hω y hy
+            have hae_y : (fun x ↦ um (x - y) - um x) =ᵐ[volume] fun x ↦ u (x - y) - u x := by
+              have hsh_ae : (fun x ↦ um (x - y)) =ᵐ[volume] fun x ↦ u (x - y) :=
+                ((MeasureTheory.measurePreserving_add_right volume
+                  (-y)).quasiMeasurePreserving.ae_eq_comp hum_ae.symm).mono fun x hx ↦ by
+                  simpa [sub_eq_add_neg] using hx
+              filter_upwards [hsh_ae, hum_ae.symm] with x h1 h2
+              rw [h1, h2]
+            rw [← eLpNorm_congr_ae hae_y,
+              eLpNorm_eq_lintegral_rpow_enorm_toReal (f := fun x ↦ um (x - y) - um x)
+                (lt_of_lt_of_le zero_lt_one hp1).ne' hptop
+                ((hum_m.comp (measurable_id.sub measurable_const)).sub hum_m).aestronglyMeasurable]
+              at h
+            have hp' := ENNReal.rpow_le_rpow h hp_pos.le
+            rwa [← ENNReal.rpow_mul, one_div_mul_cancel hp_pos.ne', ENNReal.rpow_one] at hp'
       _ = (∫⁻ y in Metric.ball (0 : Fin d → ℝ) δ, ENNReal.ofReal (η y)) * ω ^ p.toReal :=
-          lintegral_mul_const _ _
+          lintegral_mul_const _ (hη_c.measurable.ennreal_ofReal)
       _ = ω ^ p.toReal := by
-          rw [setLIntegral_eq_lintegral_of_support_subset (by
-            rw [(rkBump (d := d) δ hδ).support_normed_eq (μ := volume)]),
-            ← ofReal_integral_eq_lintegral_ofReal hη_int (Eventually.of_forall hη_nn),
-            hη_one, ENNReal.ofReal_one, one_mul]
+          have h1 : ∫⁻ y in Metric.ball (0 : Fin d → ℝ) δ, ENNReal.ofReal (η y) = 1 := by
+            rw [← lintegral_indicator measurableSet_ball,
+              show (Metric.ball (0 : Fin d → ℝ) δ).indicator (fun y ↦ ENNReal.ofReal (η y)) =
+                fun y ↦ ENNReal.ofReal (η y) from funext fun y ↦ by
+                  by_cases hy : y ∈ Metric.ball (0 : Fin d → ℝ) δ
+                  · simp [hy]
+                  · simp [hy, hη_sup y hy],
+              ← ofReal_integral_eq_lintegral_ofReal hη_int (Eventually.of_forall hη_nn),
+              hη_one, ENNReal.ofReal_one]
+          rw [h1, one_mul]
   have hp' := ENNReal.rpow_le_rpow hlint (by positivity : 0 ≤ 1 / p.toReal)
   rwa [← ENNReal.rpow_mul, mul_one_div_cancel hp_pos.ne', ENNReal.rpow_one] at hp'
 
@@ -726,11 +774,13 @@ theorem frechet_kolmogorov_compact_lp {d : ℕ} {p : ℝ≥0∞} (hp1 : 1 ≤ p)
     ∃ (g : (Fin d → ℝ) → ℝ) (σ : ℕ → ℕ),
       MemLp g p volume ∧ StrictMono σ ∧
       Tendsto (fun k ↦ eLpNorm (fun x ↦ u (σ k) x - g x) p volume) atTop (𝓝 0) := by
-  haveI : Fact (1 ≤ p) := ⟨hp1⟩
+  classical
+  have _ := hR
+  have : Fact (1 ≤ p) := ⟨hp1⟩
   have hp_pos : 0 < p.toReal := ENNReal.toReal_pos (lt_of_lt_of_le zero_lt_one hp1).ne' hptop
   -- Compact domain `K₁ := closedBall 0 (R + 1)` supports `rkMollify δ (u n)` for all `0 < δ ≤ 1`.
   let K₁ : Set (Fin d → ℝ) := Metric.closedBall (0 : Fin d → ℝ) (R + 1)
-  haveI : CompactSpace K₁ := isCompact_iff_compactSpace.mp (isCompact_closedBall 0 (R + 1))
+  have : CompactSpace K₁ := isCompact_iff_compactSpace.mp (isCompact_closedBall 0 (R + 1))
   let δ : ℕ → ℝ := fun m ↦ ((m : ℝ) + 1)⁻¹
   have hδ_pos : ∀ m, 0 < δ m := fun m ↦ by dsimp [δ]; positivity
   have hδ_le1 : ∀ m, δ m ≤ 1 := fun m ↦
@@ -750,7 +800,7 @@ theorem frechet_kolmogorov_compact_lp {d : ℕ} {p : ℝ≥0∞} (hp1 : 1 ≤ p)
   -- Pointwise `L¹` bound via Hölder (`p` on `u n` and `1` on `K₁`) gives uniform bound & Lip!
   have hL1_le : ∀ n, ∫ x, |u n x| ≤ M * volume.real K₁ ^ (1 - 1 / p.toReal) := fun n ↦ by
     have hK_fin : volume K₁ < ⊤ := (isCompact_closedBall 0 (R + 1)).measure_lt_top
-    have h1 := eLpNorm_le_eLpNorm_mul_rpow_measure_univ hp1 (μ := volume.restrict K₁) (f := u n)
+    have h1 := eLpNorm_le_eLpNorm_mul_rpow_measure_univ (μ := volume.restrict K₁) (f := u n) hp1
     have heq_l : eLpNorm (u n) 1 volume = eLpNorm (u n) 1 (volume.restrict K₁) := by
       have : u n = K₁.indicator (u n) := funext fun x ↦ by
         by_cases hx : x ∈ K₁
@@ -758,37 +808,43 @@ theorem frechet_kolmogorov_compact_lp {d : ℕ} {p : ℝ≥0∞} (hp1 : 1 ≤ p)
         · rw [Set.indicator_of_notMem hx, hsupp n x fun hm ↦ hx (Metric.closedBall_subset_closedBall
             (by linarith) hm)]
       conv_lhs => rw [this]
-      exact eLpNorm_indicator_eq_eLpNorm_restrict (isClosed_closedBall.measurableSet)
+      exact eLpNorm_indicator_eq_eLpNorm_restrict measurableSet_closedBall
     have heq_r : eLpNorm (u n) p (volume.restrict K₁) ≤ ENNReal.ofReal M :=
-      (eLpNorm_restrict_le _ _ _).trans (hbdd n)
+      (eLpNorm_mono_measure (u n) Measure.restrict_le_self).trans (hbdd n)
     have hbd_enn : eLpNorm (u n) 1 volume ≤
         ENNReal.ofReal M * volume K₁ ^ (1 / (1 : ℝ) - 1 / p.toReal) := by
       rw [heq_l]
-      simpa [Measure.restrict_apply_univ] using
-        h1.trans (mul_le_mul_right' heq_r _)
+      have h1' := h1 ((hmem n).aestronglyMeasurable.mono_measure Measure.restrict_le_self)
+      simp only [Measure.restrict_apply_univ, ENNReal.toReal_one] at h1'
+      exact h1'.trans (by gcongr)
     have hfi : Integrable (u n) volume := by
-      have : u n = K₁.indicator (u n) := funext fun x ↦ by
+      have hu_ind : u n = K₁.indicator (u n) := funext fun x ↦ by
         by_cases hx : x ∈ K₁
         · simp [hx]
         · rw [Set.indicator_of_notMem hx, hsupp n x fun hm ↦ hx (Metric.closedBall_subset_closedBall
             (by linarith) hm)]
-      haveI : IsFiniteMeasure (volume.restrict K₁) := ⟨by simpa using hK_fin⟩
-      rw [this]
-      exact (integrable_indicator_iff isClosed_closedBall.measurableSet).mpr
+      have : IsFiniteMeasure (volume.restrict K₁) := ⟨by simpa using hK_fin⟩
+      rw [hu_ind]
+      exact (integrable_indicator_iff measurableSet_closedBall).mpr
         (((hmem n).mono_measure Measure.restrict_le_self).integrable hp1)
     rw [eLpNorm_one_eq_lintegral_enorm,
       show ∫⁻ x, ‖u n x‖ₑ = ENNReal.ofReal (∫ x, |u n x|) from by
-        rw [← ofReal_integral_eq_lintegral_ofReal hfi.abs
+        rw [ofReal_integral_eq_lintegral_ofReal hfi.abs
           (Eventually.of_forall fun _ ↦ abs_nonneg _)]
         exact lintegral_congr fun x ↦ by rw [Real.enorm_eq_ofReal_abs],
       show volume K₁ = ENNReal.ofReal (volume.real K₁) from
         (ENNReal.ofReal_toReal hK_fin.ne).symm,
-      ← ENNReal.ofReal_rpow_of_nonneg ENNReal.toReal_nonneg (by
-        have : 1 ≤ p.toReal := by simpa using ENNReal.toReal_mono hptop hp1
-        have : 1 / p.toReal ≤ 1 := by rwa [div_le_one hp_pos]
-        linarith),
+      show ENNReal.ofReal (volume.real K₁) ^ (1 / (1 : ℝ) - 1 / p.toReal) =
+        ENNReal.ofReal (volume.real K₁ ^ (1 / (1 : ℝ) - 1 / p.toReal)) from
+        by
+          rw [ENNReal.ofReal_rpow_of_nonneg MeasureTheory.measureReal_nonneg (by
+            have : 1 ≤ p.toReal := by simpa using ENNReal.toReal_mono hptop hp1
+            have : 1 / p.toReal ≤ 1 := by rwa [div_le_one hp_pos]
+            linarith)],
       ← ENNReal.ofReal_mul hM] at hbd_enn
-    simpa [one_div] using (ENNReal.ofReal_le_ofReal_iff (by positivity)).mp hbd_enn
+    · rw [show (1 / (1 : ℝ) : ℝ) = 1 by norm_num] at hbd_enn
+      exact (ENNReal.ofReal_le_ofReal_iff (by positivity)).mp hbd_enn
+    · exact (hmem n).aestronglyMeasurable
   set L1M : ℝ := M * volume.real K₁ ^ (1 - 1 / p.toReal)
   -- For any fixed `m : ℕ`, `{rkMollify (δ m) (u n)}` is relatively compact in `C_b(K₁, ℝ)`.
   have harzela : ∀ m : ℕ, ∀ (τ : ℕ → ℕ),
@@ -804,33 +860,34 @@ theorem frechet_kolmogorov_compact_lp {d : ℕ} {p : ℝ≥0∞} (hp1 : 1 ≤ p)
     obtain ⟨Bη, hBη⟩ := hη_cs.isCompact.exists_bound_of_continuousOn hη_c.continuousOn
     have hη_bd : ∀ y, |η y| ≤ max Bη 0 := fun y ↦ by
       by_cases hy : y ∈ tsupport η
-      · exact (by simpa [Real.norm_eq_abs] using hBη y hy).trans (le_max_left _ _)
+      · exact (show |η y| ≤ Bη by simpa [Real.norm_eq_abs] using hBη y hy).trans (le_max_left _ _)
       · rw [image_eq_zero_of_notMem_tsupport hy, abs_zero]; exact le_max_right _ _
     obtain ⟨Lη, hLη⟩ := (hη_cs.fderiv ℝ).isCompact.exists_bound_of_continuousOn
       (hη_c1.continuous_fderiv one_ne_zero).continuousOn
     have hη_lip : ∀ x x' : Fin d → ℝ, |η x - η x'| ≤ max Lη 0 * ‖x - x'‖ := fun x x' ↦ by
       have hmvt := Convex.norm_image_sub_le_of_norm_fderiv_le (𝕜 := ℝ) (s := univ) (f := η)
+        (C := max Lη 0)
         (fun z _ ↦ hη_c1.differentiable one_ne_zero z)
         (fun z _ ↦ by
           by_cases hz : z ∈ tsupport (fderiv ℝ η)
-          · exact (hLη z hz).trans (le_max_left _ _)
-          · rw [image_eq_zero_of_notMem_tsupport hz, norm_zero]; exact le_max_right _ _)
+          · exact (hLη z hz).trans (le_max_left Lη 0)
+          · rw [image_eq_zero_of_notMem_tsupport hz, norm_zero]; exact le_max_right Lη 0)
         convex_univ (mem_univ x') (mem_univ x)
       simpa [Real.norm_eq_abs] using hmvt
     have hu_int : ∀ n, Integrable (u n) volume := fun n ↦ by
-      have : u n = K₁.indicator (u n) := funext fun x ↦ by
+      have hu_ind : u n = K₁.indicator (u n) := funext fun x ↦ by
         by_cases hx : x ∈ K₁
         · simp [hx]
         · rw [Set.indicator_of_notMem hx, hsupp n x fun hm ↦ hx (Metric.closedBall_subset_closedBall
             (by linarith) hm)]
-      haveI : IsFiniteMeasure (volume.restrict K₁) :=
+      have : IsFiniteMeasure (volume.restrict K₁) :=
         ⟨by simpa using (isCompact_closedBall (0 : Fin d → ℝ) (R + 1)).measure_lt_top⟩
-      rw [this]
-      exact (integrable_indicator_iff isClosed_closedBall.measurableSet).mpr
+      rw [hu_ind]
+      exact (integrable_indicator_iff measurableSet_closedBall).mpr
         (((hmem n).mono_measure Measure.restrict_le_self).integrable hp1)
     let B : ℝ := max Bη 0 * L1M
     let fseq : ℕ → K₁ →ᵇ ℝ := fun k ↦
-      ContinuousMap.mkOfCompact
+      BoundedContinuousFunction.mkOfCompact
         ⟨fun x : K₁ ↦ rkMollify (δ m) (hδ_pos m) (u (τ k)) x.1,
           (rkMollify_contDiff (δ m) (hδ_pos m)
             ((hmem (τ k)).locallyIntegrable hp1)).continuous.comp continuous_subtype_val⟩
@@ -841,31 +898,30 @@ theorem frechet_kolmogorov_compact_lp {d : ℕ} {p : ℝ≥0∞} (hp1 : 1 ≤ p)
             ≤ ∫ y, |η y * u (τ k) (x.1 - y)| := abs_integral_le_integral_abs
           _ ≤ ∫ y, max Bη 0 * |u (τ k) (x.1 - y)| := by
               refine integral_mono ?_
-                (((MeasureTheory.measurePreserving_sub_left volume x.1).integrable_comp_emb
+                (((volume.measurePreserving_sub_left x.1).integrable_comp_emb
                   (MeasurableEquiv.subLeft x.1).measurableEmbedding).mpr (hu_int (τ k))
                   |>.abs.const_mul _)
                 fun y ↦ by rw [abs_mul]; exact mul_le_mul_of_nonneg_right (hη_bd y) (abs_nonneg _)
-              exact (((MeasureTheory.measurePreserving_sub_left volume x.1).integrable_comp_emb
+              exact (((volume.measurePreserving_sub_left x.1).integrable_comp_emb
                 (MeasurableEquiv.subLeft x.1).measurableEmbedding).mpr (hu_int (τ k))
                 |>.abs.const_mul (max Bη 0)).mono'
-                (hη_c.aestronglyMeasurable.mul
+                (continuous_abs.comp_aestronglyMeasurable (hη_c.aestronglyMeasurable.mul
                   ((hu_int (τ k)).aestronglyMeasurable.comp_quasiMeasurePreserving
-                    (MeasureTheory.measurePreserving_sub_left volume x.1).quasiMeasurePreserving)
-                  |>.abs)
+                    (volume.measurePreserving_sub_left x.1).quasiMeasurePreserving)))
                 (Eventually.of_forall fun y ↦ by
                   rw [Real.norm_eq_abs, abs_abs, abs_mul]
                   exact mul_le_mul_of_nonneg_right (hη_bd y) (abs_nonneg _))
           _ = max Bη 0 * ∫ z, |u (τ k) z| := by
               rw [integral_const_mul, integral_sub_left_eq_self (fun z ↦ |u (τ k) z|) volume x.1]
           _ ≤ B := mul_le_mul_of_nonneg_left (hL1_le (τ k)) (le_max_right _ _)
-      exact abs_le.mp habs
+      exact abs_le.mp (by simpa [fseq] using habs)
     let L : ℝ := max Lη 0 * L1M
     have hf_lip : ∀ k (x x' : K₁), |fseq k x - fseq k x'| ≤ L * dist x x' := fun k x x' ↦ by
       have hcov : ∀ z : Fin d → ℝ, rkMollify (δ m) (hδ_pos m) (u (τ k)) z =
           ∫ y, η (z - y) * u (τ k) y := fun z ↦ by
         rw [rkMollify_apply, ← integral_sub_left_eq_self
           (fun y ↦ η (z - y) * u (τ k) y) volume z]
-        exact integral_congr_ae (Eventually.of_forall fun y ↦ by rw [sub_sub_cancel])
+        exact integral_congr_ae (Eventually.of_forall fun y ↦ by dsimp only; rw [sub_sub_cancel])
       have hi_z : ∀ z : Fin d → ℝ, Integrable (fun y ↦ η (z - y) * u (τ k) y) volume := fun z ↦
         ((hu_int (τ k)).abs.const_mul (max Bη 0)).mono'
           ((hη_c.comp (continuous_const.sub continuous_id)).aestronglyMeasurable.mul
@@ -883,9 +939,10 @@ theorem frechet_kolmogorov_compact_lp {d : ℕ} {p : ℝ≥0∞} (hp1 : 1 ≤ p)
         _ ≤ ∫ y, (max Lη 0 * ‖x.1 - x'.1‖) * |u (τ k) y| := by
             refine integral_mono ?_ ((hu_int (τ k)).abs.const_mul _) fun y ↦ ?_
             · exact ((hu_int (τ k)).abs.const_mul (max Lη 0 * ‖x.1 - x'.1‖)).mono'
-                ((((hη_c.comp (continuous_const.sub continuous_id)).sub
-                  (hη_c.comp (continuous_const.sub continuous_id))).aestronglyMeasurable.mul
-                  (hu_int (τ k)).aestronglyMeasurable).abs)
+                (continuous_abs.comp_aestronglyMeasurable
+                  (((hη_c.comp (continuous_const.sub continuous_id)).sub
+                    (hη_c.comp (continuous_const.sub continuous_id))).aestronglyMeasurable.mul
+                    (hu_int (τ k)).aestronglyMeasurable))
                 (Eventually.of_forall fun y ↦ by
                   rw [Real.norm_eq_abs, abs_abs, abs_mul]
                   refine mul_le_mul_of_nonneg_right ?_ (abs_nonneg _)
@@ -900,18 +957,19 @@ theorem frechet_kolmogorov_compact_lp {d : ℕ} {p : ℝ≥0∞} (hp1 : 1 ≤ p)
     let A : Set (K₁ →ᵇ ℝ) := closure (range fseq)
     have hA_in : ∀ (f : K₁ →ᵇ ℝ) (x : K₁), f ∈ A → f x ∈ Icc (-B) B := fun f x hf ↦ by
       have hcl : IsClosed {g : K₁ →ᵇ ℝ | g x ∈ Icc (-B) B} :=
-        isClosed_Icc.preimage (BoundedContinuousFunction.continuous_eval_const x)
+        isClosed_Icc.preimage (BoundedContinuousFunction.evalCLM ℝ x).continuous
       exact closure_minimal (by rintro _ ⟨k, rfl⟩; exact hf_bd k x) hcl hf
     have hA_eq : Equicontinuous ((↑) : A → K₁ → ℝ) := by
-      refine Metric.equicontinuous_iff.mpr fun x ε hε ↦ ?_
+      intro x
+      refine Metric.equicontinuousAt_iff.mpr fun ε hε ↦ ?_
       refine ⟨ε / (L + 1), by positivity, fun x' hx' ⟨f, hf⟩ ↦ ?_⟩
       have hle : |f x' - f x| ≤ L * dist x' x := by
         have hcl : IsClosed {g : K₁ →ᵇ ℝ | |g x' - g x| ≤ L * dist x' x} :=
-          isClosed_le (((BoundedContinuousFunction.continuous_eval_const x').sub
-            (BoundedContinuousFunction.continuous_eval_const x)).abs) continuous_const
+          isClosed_le ((((BoundedContinuousFunction.evalCLM ℝ x').continuous).sub
+            ((BoundedContinuousFunction.evalCLM ℝ x).continuous)).abs) continuous_const
         exact closure_minimal (by rintro _ ⟨k, rfl⟩; exact hf_lip k x' x) hcl hf
       have hL_nn : 0 ≤ L := by dsimp [L, L1M]; positivity
-      rw [Real.dist_eq]
+      rw [Real.dist_eq, abs_sub_comm]
       calc |f x' - f x| ≤ L * dist x' x := hle
         _ ≤ (L + 1) * dist x' x := by nlinarith [dist_nonneg (x := x') (y := x)]
         _ < (L + 1) * (ε / (L + 1)) := mul_lt_mul_of_pos_left hx' (by positivity)
@@ -934,18 +992,29 @@ theorem frechet_kolmogorov_compact_lp {d : ℕ} {p : ℝ≥0∞} (hp1 : 1 ≤ p)
     refine Filter.eventually_atTop.mpr ⟨N, fun k hk ↦ ?_⟩
     have hsup : ∀ x : K₁, |fseq (ρ k) x - F x| ≤ ε.toReal / cK := fun x ↦
       (BoundedContinuousFunction.dist_coe_le_dist x).trans (hN k hk).le
-    rw [eLpNorm_eq_lintegral_rpow_enorm (lt_of_lt_of_le zero_lt_one hp1).ne' hptop]
+    have hm_F_k : AEStronglyMeasurable (fun x ↦ rkMollify (δ m) (hδ_pos m) (u (τ (ρ k))) x -
+          (if hx : x ∈ K₁ then F ⟨x, hx⟩ else 0)) volume := by
+      refine (rkMollify_contDiff (δ m) (hδ_pos m)
+        ((hmem (τ (ρ k))).locallyIntegrable hp1)).continuous.aestronglyMeasurable.sub ?_
+      rw [show (fun x ↦ if hx : x ∈ K₁ then F ⟨x, hx⟩ else 0) =
+        K₁.indicator (fun x ↦ if hx : x ∈ K₁ then F ⟨x, hx⟩ else 0) from funext fun x ↦ by
+          by_cases hx : x ∈ K₁ <;> simp [hx]]
+      refine (aestronglyMeasurable_indicator_iff measurableSet_closedBall).mpr ?_
+      exact (continuousOn_iff_continuous_domRestrict.mpr (F.continuous.congr fun x ↦ by
+        change F x = if hx : x.1 ∈ K₁ then F ⟨x.1, hx⟩ else 0; simp [x.2])).aestronglyMeasurable
+        measurableSet_closedBall
+    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (lt_of_lt_of_le zero_lt_one hp1).ne' hptop hm_F_k]
     have hlin : ∫⁻ x, ‖rkMollify (δ m) (hδ_pos m) (u (τ (ρ k))) x -
           (if hx : x ∈ K₁ then F ⟨x, hx⟩ else 0)‖ₑ ^ p.toReal ≤
         ∫⁻ x in K₁, ENNReal.ofReal (ε.toReal / cK) ^ p.toReal := by
-      rw [← lintegral_indicator isClosed_closedBall.measurableSet]
+      rw [← lintegral_indicator measurableSet_closedBall]
       refine lintegral_mono fun x ↦ ?_
       by_cases hx : x ∈ K₁
-      · rw [Set.indicator_of_mem hx, dif_pos hx]
+      · rw [Set.indicator_of_mem hx, dite_eq_left hx]
         refine ENNReal.rpow_le_rpow ?_ hp_pos.le
         rw [Real.enorm_eq_ofReal_abs]
         exact ENNReal.ofReal_le_ofReal (hsup ⟨x, hx⟩)
-      · rw [Set.indicator_of_notMem hx, dif_neg hx, hsupp_m m (τ (ρ k)) x hx]; simp
+      · rw [Set.indicator_of_notMem hx, dite_eq_right hx, hsupp_m m (τ (ρ k)) x hx]; simp [hp_pos]
     calc (∫⁻ x, _ ^ p.toReal) ^ (1 / p.toReal)
         ≤ (∫⁻ _ in K₁, ENNReal.ofReal (ε.toReal / cK) ^ p.toReal) ^ (1 / p.toReal) :=
           ENNReal.rpow_le_rpow hlin (by positivity)
@@ -955,7 +1024,9 @@ theorem frechet_kolmogorov_compact_lp {d : ℕ} {p : ℝ≥0∞} (hp1 : 1 ≤ p)
       _ = ENNReal.ofReal ((ε.toReal / cK) * volume.real K₁ ^ (1 / p.toReal)) := by
           rw [show volume K₁ = ENNReal.ofReal (volume.real K₁) from
             (ENNReal.ofReal_toReal hK_fin.ne).symm,
-            ← ENNReal.ofReal_rpow_of_nonneg ENNReal.toReal_nonneg (by positivity),
+            show ENNReal.ofReal (volume.real K₁) ^ (1 / p.toReal) =
+              ENNReal.ofReal (volume.real K₁ ^ (1 / p.toReal)) from by
+              rw [ENNReal.ofReal_rpow_of_nonneg MeasureTheory.measureReal_nonneg (by positivity)],
             ← ENNReal.ofReal_mul (by positivity)]
       _ ≤ ENNReal.ofReal ε.toReal := ENNReal.ofReal_le_ofReal <| by
           have h1 : (volume.real K₁) ^ (1 / p.toReal) ≤ cK := by dsimp [cK]; linarith
@@ -1010,7 +1081,7 @@ theorem frechet_kolmogorov_compact_lp {d : ℕ} {p : ℝ≥0∞} (hp1 : 1 ≤ p)
     have hδm_lt : δ m < δ₀ := by
       dsimp [δ]
       rw [inv_lt_comm₀ (by positivity) hδ₀_pos]
-      linarith
+      rw [one_div] at hm; linarith
     obtain ⟨F, hF_lim⟩ := hseq_conv m
     obtain ⟨τ, hτ⟩ := hσ_tail m
     have hF_ev := (ENNReal.tendsto_nhds_zero.mp hF_lim)
@@ -1021,7 +1092,8 @@ theorem frechet_kolmogorov_compact_lp {d : ℕ} {p : ℝ≥0∞} (hp1 : 1 ≤ p)
     have hlm : m ≤ l := (le_max_left _ _).trans hl
     have hkN : N₀ ≤ τ k := ((le_max_right _ _).trans hk).trans (hτ k hkm).2
     have hlN : N₀ ≤ τ l := ((le_max_right _ _).trans hl).trans (hτ l hlm).2
-    rw [dist_eq_norm, Lp.norm_def, ENNReal.toReal_lt_of_lt_ofReal hε.le]
+    rw [dist_eq_norm, Lp.norm_def]
+    refine ENNReal.toReal_lt_of_lt_ofReal ?_
     have hsub_ae : ⇑(ulp k - ulp l) =ᵐ[volume] fun x ↦ u (σ k) x - u (σ l) x := by
       filter_upwards [Lp.coeFn_sub (ulp k) (ulp l), (hmem (σ k)).coeFn_toLp,
         (hmem (σ l)).coeFn_toLp] with x hs h1 h2
@@ -1064,10 +1136,10 @@ theorem frechet_kolmogorov_compact_lp {d : ℕ} {p : ℝ≥0∞} (hp1 : 1 ≤ p)
         by_cases hx : x ∈ K₁ <;> simp [fF, hx]
       rw [heq]
       have hcon : ContinuousOn fF K₁ :=
-        continuousOn_iff_continuous_restrict.mpr (F.continuous.congr fun x ↦ by
+        continuousOn_iff_continuous_domRestrict.mpr (F.continuous.congr fun x ↦ by
           change F x = if hx : x.1 ∈ K₁ then F ⟨x.1, hx⟩ else 0; simp [x.2])
-      exact (aestronglyMeasurable_indicator_iff isClosed_closedBall.measurableSet).mpr
-        (hcon.aestronglyMeasurable isClosed_closedBall.measurableSet)
+      exact (aestronglyMeasurable_indicator_iff measurableSet_closedBall).mpr
+        (hcon.aestronglyMeasurable measurableSet_closedBall)
     have hm_F : ∀ i, AEStronglyMeasurable (fun x ↦
         rkMollify (δ m) (hδ_pos m) (u (σ i)) x - fF x) volume := fun i ↦
       (rkMollify_contDiff (δ m) (hδ_pos m) ((hmem (σ i)).locallyIntegrable hp1)
@@ -1077,22 +1149,23 @@ theorem frechet_kolmogorov_compact_lp {d : ℕ} {p : ℝ≥0∞} (hp1 : 1 ≤ p)
          (fun x ↦ rkMollify (δ m) (hδ_pos m) (u (σ k)) x - fF x)) +
         ((fun x ↦ fF x - rkMollify (δ m) (hδ_pos m) (u (σ l)) x) +
          (fun x ↦ rkMollify (δ m) (hδ_pos m) (u (σ l)) x - u (σ l) x)) :=
-      funext fun x ↦ by simp; ring
+      funext fun x ↦ by dsimp only [Pi.add_apply, Pi.neg_apply]; ring
     rw [hsplit]
     calc eLpNorm _ p volume
         ≤ eLpNorm _ p volume + eLpNorm _ p volume :=
-          eLpNorm_add_le ((hm_u k).add (hm_F k)) (((hm_F l).neg).add ((hm_u l).neg)) hp1
+          eLpNorm_add_le hp1
       _ ≤ (eLpNorm _ p volume + eLpNorm _ p volume) +
             (eLpNorm _ p volume + eLpNorm _ p volume) :=
-          add_le_add (eLpNorm_add_le (hm_u k) (hm_F k) hp1)
-            (eLpNorm_add_le (hm_F l).neg (hm_u l).neg hp1)
+          add_le_add (eLpNorm_add_le hp1)
+            (eLpNorm_add_le hp1)
       _ ≤ (ENNReal.ofReal (ε / 5) + ENNReal.ofReal (ε / 5)) +
             (ENNReal.ofReal (ε / 5) + ENNReal.ofReal (ε / 5)) :=
           add_le_add (add_le_add ha1 ha2) (add_le_add ha3 ha4)
       _ = ENNReal.ofReal (4 * ε / 5) := by
-          rw [← ENNReal.ofReal_add (by positivity) (by positivity),
-            ← ENNReal.ofReal_add (by positivity) (by positivity),
-            ← ENNReal.ofReal_add (by positivity) (by positivity)]
+          have h2 : ENNReal.ofReal (ε / 5) + ENNReal.ofReal (ε / 5) =
+              ENNReal.ofReal (2 * ε / 5) := by
+            rw [← ENNReal.ofReal_add (by positivity) (by positivity)]; congr 1; ring
+          rw [h2, ← ENNReal.ofReal_add (by positivity) (by positivity)]
           congr 1; ring
       _ < ENNReal.ofReal ε := ENNReal.ofReal_lt_ofReal_iff hε |>.mpr (by linarith)
   obtain ⟨g_lp, hg_lim⟩ := cauchySeq_tendsto_of_complete hcauchy
@@ -1105,7 +1178,8 @@ theorem frechet_kolmogorov_compact_lp {d : ℕ} {p : ℝ≥0∞} (hp1 : 1 ≤ p)
       filter_upwards [Lp.coeFn_sub (ulp k) g_lp, (hmem (σ k)).coeFn_toLp] with x hs h1
       rw [hs, Pi.sub_apply, h1])
   rw [heq]
-  simpa [ENNReal.ofReal_zero] using ENNReal.continuous_ofReal.continuousAt.tendsto.comp ht
+  simpa [Function.comp_def, ENNReal.ofReal_zero] using
+    ENNReal.continuous_ofReal.continuousAt.tendsto.comp ht
 
 /-- Partial derivative commutes with `rkMollify` for weak derivatives on `ℝ^d`. -/
 lemma HasWeakPartialR.rkMollify_pDeriv {d : ℕ} {j : Fin d} {u g : (Fin d → ℝ) → ℝ}
@@ -1117,7 +1191,7 @@ lemma HasWeakPartialR.rkMollify_pDeriv {d : ℕ} {j : Fin d} {u g : (Fin d → �
   have hfd := hη_cs.hasFDerivAt_convolution_left (ContinuousLinearMap.lsmul ℝ ℝ) hη_c1 hw.1 x
   have hpd : fderiv ℝ (rkMollify δ hδ u) x (Pi.single j 1) =
       ∫ y, fderiv ℝ η y (Pi.single j 1) * u (x - y) := by
-    rw [hfd.fderiv]
+    unfold rkMollify; rw [hfd.fderiv]
     have hcont_fd : Continuous (fderiv ℝ η) := hη_c1.continuous_fderiv one_ne_zero
     have hcs_fd : HasCompactSupport (fderiv ℝ η) := hη_cs.fderiv ℝ
     have hint_fd : Integrable (fun y ↦
@@ -1125,18 +1199,28 @@ lemma HasWeakPartialR.rkMollify_pDeriv {d : ℕ} {j : Fin d} {u g : (Fin d → �
           (fderiv ℝ η y) (u (x - y))) volume := by
       let Kη := tsupport (fderiv ℝ η)
       have hKη : IsCompact Kη := hcs_fd.isCompact
+      have hcomp := (volume.measurePreserving_sub_left x).integrableOn_comp_preimage
+        (f := u) (MeasurableEquiv.subLeft x).measurableEmbedding (s := (fun y ↦ x - y) '' Kη)
+      have hui : IntegrableOn u ((fun y ↦ x - y) '' Kη) volume :=
+        hw.1.integrableOn_isCompact (hKη.image (continuous_const.sub continuous_id))
       have hu_sub : IntegrableOn (fun y ↦ u (x - y)) Kη volume := by
-        have hcomp := (MeasureTheory.measurePreserving_sub_left volume x).integrableOn_comp_preimage
-          (MeasurableEquiv.subLeft x).measurableEmbedding (s := (fun y ↦ x - y) '' Kη)
-        have hui := hw.1.integrableOn_isCompact (hKη.image (continuous_const.sub continuous_id))
-        rw [hcomp] at hui; exact hui.mono_set (subset_preimage_image _ _)
+        exact (hcomp.mpr hui).mono_set (subset_preimage_image _ _)
       obtain ⟨M, hM⟩ := hKη.exists_bound_of_continuousOn hcont_fd.continuousOn
-      refine ((integrable_indicator_iff hKη.isClosed.measurableSet).mpr
-        (hu_sub.norm.const_mul (max M 0))).mono'
-        (((ContinuousLinearMap.lsmul ℝ ℝ).precompL (Fin d → ℝ)).continuous.comp hcont_fd
-          |>.aestronglyMeasurable.clm_apply
-            (hw.1.aestronglyMeasurable.comp_quasiMeasurePreserving
-              (MeasureTheory.measurePreserving_sub_left volume x).quasiMeasurePreserving))
+      have hdom : Integrable (Kη.indicator fun y ↦ max M 0 * ‖u (x - y)‖) volume :=
+        (integrable_indicator_iff hKη.isClosed.measurableSet).mpr
+          (hu_sub.norm.const_mul (max M 0))
+      let Aop : (Fin d → ℝ) → (ℝ →L[ℝ] (Fin d → ℝ) →L[ℝ] ℝ) :=
+        fun y ↦ (ContinuousLinearMap.lsmul ℝ ℝ).precompL (Fin d → ℝ) (fderiv ℝ η y)
+      have hAop_c : Continuous Aop :=
+        ((ContinuousLinearMap.lsmul ℝ ℝ).precompL (Fin d → ℝ)).continuous.comp hcont_fd
+      have hclm : AEStronglyMeasurable (fun y ↦ Aop y (u (x - y))) volume := by
+        have heq : (fun y ↦ Aop y (u (x - y))) = fun y ↦ (u (x - y)) • fderiv ℝ η y :=
+          funext fun y ↦ by ext v; simp [Aop, mul_comm]
+        rw [heq]
+        exact (hw.1.aestronglyMeasurable.comp_quasiMeasurePreserving
+          (volume.measurePreserving_sub_left x).quasiMeasurePreserving).smul
+            hcont_fd.aestronglyMeasurable
+      refine hdom.mono' hclm
         (Eventually.of_forall fun y ↦ by
           by_cases hy : y ∈ Kη
           · rw [Set.indicator_of_mem hy]
@@ -1160,7 +1244,8 @@ lemma HasWeakPartialR.rkMollify_pDeriv {d : ℕ} {j : Fin d} {u g : (Fin d → �
     HasCompactSupport.of_support_subset_isCompact (isCompact_closedBall x δ) fun z hz ↦ by
       have : x - z ∈ tsupport η := subset_tsupport η hz
       rw [(rkBump (d := d) δ hδ).tsupport_normed_eq (μ := volume)] at this
-      simpa [Metric.mem_closedBall, dist_eq_norm, norm_sub_rev] using this
+      rw [Metric.mem_closedBall, dist_eq_norm, norm_sub_rev]
+      exact show ‖x - z‖ ≤ δ by simpa [rkBump, Metric.mem_closedBall, dist_zero_right] using this
   have hpd_φ : ∀ z, fderiv ℝ φ z (Pi.single j 1) = - fderiv ℝ η (x - z) (Pi.single j 1) :=
     fun z ↦ by
       have h1 : HasFDerivAt φ
@@ -1173,14 +1258,15 @@ lemma HasWeakPartialR.rkMollify_pDeriv {d : ℕ} {j : Fin d} {u g : (Fin d → �
     _ = - ∫ y, u (x - y) * fderiv ℝ φ (x - y) (Pi.single j 1) := by
         rw [← integral_neg]
         exact integral_congr_ae (Eventually.of_forall fun y ↦ by
-          rw [hpd_φ (x - y), sub_sub_cancel]; ring)
+          dsimp only; rw [hpd_φ (x - y), sub_sub_cancel]; ring)
     _ = - ∫ z, u z * fderiv ℝ φ z (Pi.single j 1) := by
-        rw [(MeasureTheory.measurePreserving_sub_left volume x).integral_comp
-          (MeasurableEquiv.subLeft x).measurableEmbedding]
+        rw [(volume.measurePreserving_sub_left x).integral_comp
+          (MeasurableEquiv.subLeft x).measurableEmbedding
+          (fun z ↦ u z * fderiv ℝ φ z (Pi.single j 1))]
     _ = ∫ z, g z * φ z := by rw [hw.2.2 φ hφ_c1 hφ_cs, neg_neg]
     _ = ∫ y, g (x - y) * φ (x - y) :=
-        ((MeasureTheory.measurePreserving_sub_left volume x).integral_comp
-          (MeasurableEquiv.subLeft x).measurableEmbedding).symm
+        ((volume.measurePreserving_sub_left x).integral_comp
+          (MeasurableEquiv.subLeft x).measurableEmbedding (fun z ↦ g z * φ z)).symm
     _ = rkMollify δ hδ g x := by
         rw [rkMollify_apply]
         exact integral_congr_ae (Eventually.of_forall fun y ↦ by
@@ -1245,7 +1331,8 @@ theorem eLpNorm_sub_translate_le_weak {d : ℕ} {p : ℝ≥0∞} (hp1 : 1 ≤ p)
         _ ≤ ∫⁻ t in Icc (0 : ℝ) 1, ENNReal.ofReal ‖h‖ * ‖G (x + t • h)‖ₑ :=
             setLIntegral_mono' measurableSet_Icc fun t _ ↦ by
               rw [Real.enorm_eq_ofReal_abs, Real.enorm_eq_ofReal_abs,
-                abs_of_nonneg (Finset.sum_nonneg fun _ _ ↦ abs_nonneg _),
+                abs_of_nonneg (show 0 ≤ G (x + t • h) from
+                  Finset.sum_nonneg fun _ _ ↦ abs_nonneg _),
                 ← ENNReal.ofReal_mul (norm_nonneg h)]
               exact ENNReal.ofReal_le_ofReal (hfd_le _)
         _ = ENNReal.ofReal ‖h‖ * ∫⁻ t in Icc (0 : ℝ) 1, ‖G (x + t • h)‖ₑ :=
@@ -1253,16 +1340,20 @@ theorem eLpNorm_sub_translate_le_weak {d : ℕ} {p : ℝ≥0∞} (hp1 : 1 ≤ p)
     have hG_m : Continuous G := continuous_finsetSum _ fun i _ ↦
       (rkMollify_contDiff (δ m) (hδ_pos m) ((hg i).locallyIntegrable hp1)).continuous.abs
     have hG_lp : eLpNorm G p volume ≤ ∑ i : Fin d, eLpNorm (g i) p volume := by
-      have : G = ∑ i : Fin d, fun z ↦ |rkMollify (δ m) (hδ_pos m) (g i) z| := rfl
-      calc eLpNorm G p volume
+      have hG_eq : G = ∑ i : Fin d, fun z ↦ |rkMollify (δ m) (hδ_pos m) (g i) z| :=
+        funext fun z ↦ by simp [G]
+      rw [hG_eq]
+      calc eLpNorm (∑ i : Fin d, fun z ↦ |rkMollify (δ m) (hδ_pos m) (g i) z|) p volume
           ≤ ∑ i : Fin d, eLpNorm (fun z ↦ |rkMollify (δ m) (hδ_pos m) (g i) z|) p volume :=
-            eLpNorm_sum_le (fun i _ ↦
-              (rkMollify_contDiff (δ m) (hδ_pos m) ((hg i).locallyIntegrable hp1)
-                |>.continuous.abs.aestronglyMeasurable)) hp1
+            eLpNorm_sum_le hp1
         _ = ∑ i : Fin d, eLpNorm (rkMollify (δ m) (hδ_pos m) (g i)) p volume :=
             Finset.sum_congr rfl fun i _ ↦ by
-              rw [eLpNorm_eq_lintegral_rpow_enorm (lt_of_lt_of_le zero_lt_one hp1).ne' hptop,
-                eLpNorm_eq_lintegral_rpow_enorm (lt_of_lt_of_le zero_lt_one hp1).ne' hptop]
+              rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (lt_of_lt_of_le zero_lt_one hp1).ne' hptop
+                  (rkMollify_contDiff (δ m) (hδ_pos m)
+                    ((hg i).locallyIntegrable hp1)).continuous.abs.aestronglyMeasurable,
+                eLpNorm_eq_lintegral_rpow_enorm_toReal (lt_of_lt_of_le zero_lt_one hp1).ne' hptop
+                  (rkMollify_contDiff (δ m) (hδ_pos m)
+                    ((hg i).locallyIntegrable hp1)).continuous.aestronglyMeasurable]
               congr 1; exact lintegral_congr fun z ↦ by simp
         _ ≤ ∑ i : Fin d, eLpNorm (g i) p volume :=
             Finset.sum_le_sum fun i _ ↦ rkMollify_eLpNorm_le (δ m) (hδ_pos m) hp1 hptop (hg i)
@@ -1279,14 +1370,17 @@ theorem eLpNorm_sub_translate_le_weak {d : ℕ} {p : ℝ≥0∞} (hp1 : 1 ≤ p)
           (f := fun t ↦ ‖G (x + t • h)‖ₑ) (g := fun _ ↦ (1 : ℝ≥0∞))
           ((hG_m.comp (by fun_prop)).measurable.enorm.aemeasurable) aemeasurable_const
         have hvol1 : volume (Icc (0 : ℝ) 1) = 1 := by simp [Real.volume_Icc]
-        simp only [mul_one, one_rpow, setLIntegral_one, hvol1, ENNReal.one_rpow] at h1
+        simp only [Pi.mul_apply, mul_one, ENNReal.one_rpow, setLIntegral_one, hvol1] at h1
         have hp' := ENNReal.rpow_le_rpow h1 hp_pos.le
         rwa [← ENNReal.rpow_mul, one_div_mul_cancel hp_pos.ne', ENNReal.rpow_one] at hp'
     have hm_prod : AEMeasurable
         (fun q : (Fin d → ℝ) × ℝ ↦ ‖G (q.1 + q.2 • h)‖ₑ ^ p.toReal)
         (volume.prod (volume.restrict (Icc (0 : ℝ) 1))) :=
       (hG_m.comp (by fun_prop)).measurable.enorm.pow_const p.toReal |>.aemeasurable
-    rw [eLpNorm_eq_lintegral_rpow_enorm (lt_of_lt_of_le zero_lt_one hp1).ne' hptop]
+    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (f := fun x ↦ um (x + h) - um x)
+      (lt_of_lt_of_le zero_lt_one hp1).ne' hptop
+      ((hum_c1.continuous.comp (continuous_id.add continuous_const)).sub
+        hum_c1.continuous).aestronglyMeasurable]
     have hlint : ∫⁻ x, ‖um (x + h) - um x‖ₑ ^ p.toReal ≤
         ENNReal.ofReal ‖h‖ ^ p.toReal * (∫⁻ z, ‖G z‖ₑ ^ p.toReal) := by
       calc ∫⁻ x, ‖um (x + h) - um x‖ₑ ^ p.toReal
@@ -1299,22 +1393,23 @@ theorem eLpNorm_sub_translate_le_weak {d : ℕ} {p : ℝ≥0∞} (hp1 : 1 ≤ p)
               ∫⁻ x, ∫⁻ t in Icc (0 : ℝ) 1, ‖G (x + t • h)‖ₑ ^ p.toReal := by
             rw [← lintegral_const_mul' _ _
               (ENNReal.rpow_ne_top_of_nonneg hp_pos.le ENNReal.ofReal_ne_top)]
-            exact lintegral_mono fun x ↦ mul_le_mul_left' (hjensen x) _
+            exact lintegral_mono fun x ↦ by gcongr; exact hjensen x
         _ = ENNReal.ofReal ‖h‖ ^ p.toReal *
               ∫⁻ t in Icc (0 : ℝ) 1, ∫⁻ x, ‖G (x + t • h)‖ₑ ^ p.toReal := by
             congr 1; exact lintegral_lintegral_swap hm_prod
         _ = ENNReal.ofReal ‖h‖ ^ p.toReal * ∫⁻ z, ‖G z‖ₑ ^ p.toReal := by
             congr 1
-            have : ∀ t, ∫⁻ x, ‖G (x + t • h)‖ₑ ^ p.toReal = ∫⁻ z, ‖G z‖ₑ ^ p.toReal := fun t ↦
+            have hsh : ∀ t : ℝ, ∫⁻ x, ‖G (x + t • h)‖ₑ ^ p.toReal =
+                ∫⁻ z, ‖G z‖ₑ ^ p.toReal := fun t ↦
               lintegral_add_right_eq_self (fun z ↦ ‖G z‖ₑ ^ p.toReal) (t • h)
-            simp_rw [this, setLIntegral_const, Real.volume_Icc, sub_zero, ENNReal.ofReal_one,
-              mul_one]
+            simp_rw [hsh]
+            rw [setLIntegral_const, Real.volume_Icc, sub_zero, ENNReal.ofReal_one, mul_one]
     have hp' := ENNReal.rpow_le_rpow hlint (by positivity : 0 ≤ 1 / p.toReal)
-    rw [← ENNReal.rpow_mul, mul_one_div_cancel hp_pos.ne', ENNReal.rpow_one,
-      ENNReal.mul_rpow_of_nonneg _ _ (by positivity),
+    rw [ENNReal.mul_rpow_of_nonneg _ _ (by positivity),
       ← ENNReal.rpow_mul, mul_one_div_cancel hp_pos.ne', ENNReal.rpow_one,
-      ← eLpNorm_eq_lintegral_rpow_enorm (lt_of_lt_of_le zero_lt_one hp1).ne' hptop] at hp'
-    exact hp'.trans (mul_le_mul_left' hG_lp _)
+      ← eLpNorm_eq_lintegral_rpow_enorm_toReal (lt_of_lt_of_le zero_lt_one hp1).ne' hptop
+        hG_m.aestronglyMeasurable] at hp'
+    exact hp'.trans (by gcongr)
   -- Pass `m → ∞` using a.e. convergence `rkMollify (δ m) u → u` + Fatou's lemma!
   have hae : ∀ᵐ x ∂volume, Tendsto (fun m ↦ rkMollify (δ m) (hδ_pos m) u x) atTop (𝓝 (u x)) :=
     ContDiffBump.ae_convolution_tendsto_right_of_locallyIntegrable
@@ -1330,23 +1425,33 @@ theorem eLpNorm_sub_translate_le_weak {d : ℕ} {p : ℝ≥0∞} (hp1 : 1 ≤ p)
         fun x ↦ liminf (fun m ↦ ‖rkMollify (δ m) (hδ_pos m) u (x + h) -
           rkMollify (δ m) (hδ_pos m) u x‖ₑ ^ p.toReal) atTop := by
       filter_upwards [hae_sh, hae] with x h1 h2
-      have ht := ((h1.sub h2).enorm).rpow_const (Or.inr hp_pos.le)
-      exact (ht.liminf_eq).symm
+      have ht := (ENNReal.continuous_rpow_const (y := p.toReal)).tendsto _ |>.comp (h1.sub h2).enorm
+      exact ht.liminf_eq.symm
     rw [lintegral_congr_ae hcongr]
     exact lintegral_liminf_le fun m ↦
       ((rkMollify_contDiff (δ m) (hδ_pos m) (hu.locallyIntegrable hp1)).continuous.comp
         (continuous_id.add continuous_const) |>.sub
         (rkMollify_contDiff (δ m) (hδ_pos m) (hu.locallyIntegrable hp1)).continuous
-        |>.enorm.pow_const p.toReal).measurable
+        |>.enorm.measurable).pow_const p.toReal
   have hlim_le : liminf (fun m ↦ ∫⁻ x, ‖rkMollify (δ m) (hδ_pos m) u (x + h) -
       rkMollify (δ m) (hδ_pos m) u x‖ₑ ^ p.toReal) atTop ≤
       (ENNReal.ofReal ‖h‖ * ∑ i : Fin d, eLpNorm (g i) p volume) ^ p.toReal :=
     liminf_le_of_frequently_le' (Eventually.of_forall fun m ↦ by
       have hm := hbd_m m
-      rw [eLpNorm_eq_lintegral_rpow_enorm (lt_of_lt_of_le zero_lt_one hp1).ne' hptop] at hm
+      rw [eLpNorm_eq_lintegral_rpow_enorm_toReal
+        (f := fun x ↦ rkMollify (δ m) (hδ_pos m) u (x + h) - rkMollify (δ m) (hδ_pos m) u x)
+        (lt_of_lt_of_le zero_lt_one hp1).ne' hptop
+        (((rkMollify_contDiff (δ m) (hδ_pos m) (hu.locallyIntegrable hp1)).continuous.comp
+          (continuous_id.add continuous_const)).sub
+          (rkMollify_contDiff (δ m) (hδ_pos m)
+            (hu.locallyIntegrable hp1)).continuous).aestronglyMeasurable] at hm
       have hp' := ENNReal.rpow_le_rpow hm hp_pos.le
       rwa [← ENNReal.rpow_mul, one_div_mul_cancel hp_pos.ne', ENNReal.rpow_one] at hp').frequently
-  rw [eLpNorm_eq_lintegral_rpow_enorm (lt_of_lt_of_le zero_lt_one hp1).ne' hptop]
+  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (f := fun x ↦ u (x + h) - u x)
+    (lt_of_lt_of_le zero_lt_one hp1).ne' hptop
+    ((hu.aestronglyMeasurable.comp_quasiMeasurePreserving
+      (MeasureTheory.measurePreserving_add_right volume h).quasiMeasurePreserving).sub
+      hu.aestronglyMeasurable)]
   have hp' := ENNReal.rpow_le_rpow (hfatou.trans hlim_le) (by positivity : 0 ≤ 1 / p.toReal)
   rwa [← ENNReal.rpow_mul, mul_one_div_cancel hp_pos.ne', ENNReal.rpow_one] at hp'
 
@@ -1373,7 +1478,8 @@ theorem rellich_kondrachov_w1p_lp {d : ℕ} {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp
     hu_mem (fun n x hx ↦ hsupp n x fun hm ↦ hx (hΩ_bdd hm)) hbdd_u
     (fun ε hε ↦ ⟨ε / (M + 1), by positivity, fun h hh n ↦ by
       refine (eLpNorm_sub_translate_le_weak hp1 hptop (hu_mem n) (hg_mem n) (hweak n) h).trans ?_
-      refine (mul_le_mul_left' (hbdd_g n) _).trans ?_
+      refine (show ENNReal.ofReal ‖h‖ * ∑ i : Fin d, eLpNorm (g n i) p volume ≤
+        ENNReal.ofReal ‖h‖ * ENNReal.ofReal M by gcongr; exact hbdd_g n).trans ?_
       rw [← ENNReal.ofReal_mul (norm_nonneg h)]
       refine ENNReal.ofReal_le_ofReal ?_
       calc ‖h‖ * M ≤ ‖h‖ * (M + 1) := by nlinarith [norm_nonneg h]
@@ -1381,18 +1487,17 @@ theorem rellich_kondrachov_w1p_lp {d : ℕ} {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp
         _ = ε := div_mul_cancel₀ ε (by positivity)⟩)
   -- Show `v = 0` a.e. outside `Ω` (since `eLpNorm v p (Ωᶜ) ≤ eLpNorm (u (σ k) - v) p → 0`).
   have hv_zero : ∀ᵐ x ∂volume, x ∉ Ω → v x = 0 := by
-    have heq_0 : eLpNorm v p (volume.restrict Ωᶜ) = 0 := by
-      refine le_antisymm (le_of_tendsto hconv (Eventually.of_forall fun k ↦ ?_)) (zero_le _)
-      have : eLpNorm v p (volume.restrict Ωᶜ) =
-          eLpNorm (fun x ↦ u (σ k) x - v x) p (volume.restrict Ωᶜ) := by
-        refine eLpNorm_congr_ae ?_
-        filter_upwards [(ae_restrict_iff' hΩ.compl).mpr (Eventually.of_forall fun x hx ↦
-          hsupp (σ k) x hx)] with x hx
-        simp [hx]
-      rw [this]; exact eLpNorm_restrict_le _ _ _
-    have hae := (eLpNorm_eq_zero_iff
-      (hv_mem.mono_measure Measure.restrict_le_self).aestronglyMeasurable
-      (lt_of_lt_of_le zero_lt_one hp1).ne').mp heq_0
+    have heq_0 : eLpNorm v p (volume.restrict Ωᶜ) = 0 :=
+      le_antisymm (ge_of_tendsto hconv (Eventually.of_forall fun k ↦ by
+        have : eLpNorm v p (volume.restrict Ωᶜ) =
+            eLpNorm (fun x ↦ u (σ k) x - v x) p (volume.restrict Ωᶜ) := by
+          rw [← eLpNorm_neg]
+          refine eLpNorm_congr_ae ?_
+          filter_upwards [(ae_restrict_iff' hΩ.compl).mpr (Eventually.of_forall fun x hx ↦
+            hsupp (σ k) x hx)] with x hx
+          simp [hx]
+        rw [this]; exact eLpNorm_mono_measure _ Measure.restrict_le_self)) bot_le
+    have hae := (eLpNorm_eq_zero_iff (lt_of_lt_of_le zero_lt_one hp1).ne').mp heq_0
     exact (ae_restrict_iff' hΩ.compl).mp hae
   exact ⟨v, σ, hv_mem, hv_zero, hσ_mono, hconv⟩
 
@@ -1428,62 +1533,57 @@ theorem rellich_kondrachov_w1p_lq_of_lpstar {d : ℕ} {p q r : ℝ≥0∞}
   have hqr_r : q.toReal < r.toReal := ENNReal.toReal_strict_mono hrtop hqr
   -- Extract a.e. convergent subsequence (to get `eLpNorm v r ≤ M` by Fatou).
   have hnorm_v_r : eLpNorm v r volume ≤ ENNReal.ofReal M := by
-    have ht_real : Tendsto (fun k ↦ (eLpNorm (fun x ↦ u (σ k) x - v x) p volume).toReal)
-        atTop (𝓝 0) := by
-      have := (ENNReal.continuousAt_toReal ENNReal.zero_ne_top).tendsto.comp hconv_p
-      simpa using this
-    obtain ⟨τ, hτ_m, hae⟩ :=
-      MeasureTheory.tendstoInMeasure_of_tendsto_eLpNorm (lt_of_lt_of_le zero_lt_one hp1).ne'
-        (fun k ↦ (hu_mem (σ k)).aestronglyMeasurable) hv_p.aestronglyMeasurable hconv_p
-        |>.exists_seq_tendsto_ae
-    rw [eLpNorm_eq_lintegral_rpow_enorm
-      (lt_of_lt_of_le zero_lt_one ((hp1.trans hpq).trans hqr.le)).ne' hrtop]
+    have htm : TendstoInMeasure volume (fun k ↦ u (σ k)) atTop v :=
+      MeasureTheory.tendstoInMeasure_of_tendsto_eLpNorm_of_ne_top
+        (lt_of_lt_of_le zero_lt_one hp1).ne' hptop
+        (by simpa [Pi.sub_def] using hconv_p)
+    obtain ⟨τ, _, hae⟩ := htm.exists_seq_tendsto_ae
+    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal
+      (lt_of_lt_of_le zero_lt_one ((hp1.trans hpq).trans hqr.le)).ne' hrtop
+      hv_p.aestronglyMeasurable]
     have hfatou : ∫⁻ x, ‖v x‖ₑ ^ r.toReal ≤
         liminf (fun k ↦ ∫⁻ x, ‖u (σ (τ k)) x‖ₑ ^ r.toReal) atTop := by
       have hcon : (fun x ↦ ‖v x‖ₑ ^ r.toReal) =ᵐ[volume]
           fun x ↦ liminf (fun k ↦ ‖u (σ (τ k)) x‖ₑ ^ r.toReal) atTop := by
         filter_upwards [hae] with x hx
-        exact ((hx.enorm).rpow_const (Or.inr hr_pos.le)).liminf_eq.symm
+        exact ((ENNReal.continuous_rpow_const (y := r.toReal)).tendsto _
+          |>.comp hx.enorm).liminf_eq.symm
       rw [lintegral_congr_ae hcon]
       exact lintegral_liminf_le' fun k ↦
-        ((hu_r (σ (τ k))).aestronglyMeasurable.enorm.pow_const r.toReal).aemeasurable
+        (hu_r (σ (τ k))).aestronglyMeasurable.enorm.pow_const r.toReal
     have hlim : liminf (fun k ↦ ∫⁻ x, ‖u (σ (τ k)) x‖ₑ ^ r.toReal) atTop ≤
         ENNReal.ofReal M ^ r.toReal :=
       liminf_le_of_frequently_le' (Eventually.of_forall fun k ↦ by
         have h := hbdd_r (σ (τ k))
-        rw [eLpNorm_eq_lintegral_rpow_enorm
-          (lt_of_lt_of_le zero_lt_one ((hp1.trans hpq).trans hqr.le)).ne' hrtop] at h
+        rw [eLpNorm_eq_lintegral_rpow_enorm_toReal
+          (lt_of_lt_of_le zero_lt_one ((hp1.trans hpq).trans hqr.le)).ne' hrtop
+          (hu_r (σ (τ k))).aestronglyMeasurable] at h
         have hp' := ENNReal.rpow_le_rpow h hr_pos.le
         rwa [← ENNReal.rpow_mul, one_div_mul_cancel hr_pos.ne', ENNReal.rpow_one] at hp').frequently
     have hp' := ENNReal.rpow_le_rpow (hfatou.trans hlim) (by positivity : 0 ≤ 1 / r.toReal)
     rwa [← ENNReal.rpow_mul, mul_one_div_cancel hr_pos.ne', ENNReal.rpow_one] at hp'
-  have hv_r : MemLp v r volume :=
-    ⟨hv_p.aestronglyMeasurable, lt_of_le_of_lt hnorm_v_r ENNReal.ofReal_lt_top⟩
+  have hv_r : MemLp v r volume := lt_of_le_of_lt hnorm_v_r ENNReal.ofReal_lt_top
   -- Hölder interpolation: `‖f‖_q ≤ ‖f‖_p^θ * ‖f‖_r^(1 - θ)` with `1/q = θ/p + (1-θ)/r`.
   have hinterp : ∀ f : (Fin d → ℝ) → ℝ, MemLp f p volume → MemLp f r volume →
       let θ : ℝ := p.toReal * (r.toReal - q.toReal) / (q.toReal * (r.toReal - p.toReal))
       eLpNorm f q volume ≤ eLpNorm f p volume ^ θ * eLpNorm f r volume ^ (1 - θ) := by
     intro f hf_p hf_r θ
-    have hθ_nn : 0 ≤ θ := by
-      dsimp [θ]
-      exact div_nonneg (mul_nonneg hp_pos.le (by linarith)) (mul_nonneg hq_pos.le (by linarith))
-    have h1θ_pos : 0 < 1 - θ := by
-      have : 1 - θ = r.toReal * (q.toReal - p.toReal) / (q.toReal * (r.toReal - p.toReal)) := by
-        dsimp [θ]; field_simp [hq_pos.ne', (show r.toReal - p.toReal ≠ 0 by linarith)]; ring
-      rw [this]
-      by_cases hpq_eq : p.toReal = q.toReal
-      · exfalso; linarith
-      · exact div_pos (mul_pos hr_pos (by linarith)) (mul_pos hq_pos (by linarith))
     by_cases hpq_eq : q = p
     · subst hpq_eq
       have hθ1 : θ = 1 := by
-        dsimp [θ]; field_simp [hp_pos.ne', (show r.toReal - p.toReal ≠ 0 by linarith)]
+        dsimp [θ]
+        exact div_self (mul_ne_zero hq_pos.ne' (sub_ne_zero.mpr hqr_r.ne'))
       rw [hθ1, sub_self, ENNReal.rpow_one, ENNReal.rpow_zero, mul_one]
     · have hpq_lt : p.toReal < q.toReal :=
         lt_of_le_of_ne hpq_r fun heq ↦
           hpq_eq ((ENNReal.toReal_eq_toReal_iff' hqtop hptop).mp heq.symm)
       have hθ_pos : 0 < θ := by
         dsimp [θ]; exact div_pos (mul_pos hp_pos (by linarith)) (mul_pos hq_pos (by linarith))
+      have h1θ_eq : 1 - θ =
+          r.toReal * (q.toReal - p.toReal) / (q.toReal * (r.toReal - p.toReal)) := by
+        dsimp [θ]; field_simp [hq_pos.ne', (show r.toReal - p.toReal ≠ 0 by linarith)]; ring
+      have h1θ_pos : 0 < 1 - θ := by
+        rw [h1θ_eq]; exact div_pos (mul_pos hr_pos (by linarith)) (mul_pos hq_pos (by linarith))
       set α : ℝ := p.toReal / (q.toReal * θ)
       set β : ℝ := r.toReal / (q.toReal * (1 - θ))
       have hα_eq : α = (r.toReal - p.toReal) / (r.toReal - q.toReal) := by
@@ -1491,10 +1591,7 @@ theorem rellich_kondrachov_w1p_lq_of_lpstar {d : ℕ} {p q r : ℝ≥0∞}
           (show r.toReal - p.toReal ≠ 0 by linarith),
           (show r.toReal - q.toReal ≠ 0 by linarith)]
       have hβ_eq : β = (r.toReal - p.toReal) / (q.toReal - p.toReal) := by
-        have h1θ : 1 - θ =
-            r.toReal * (q.toReal - p.toReal) / (q.toReal * (r.toReal - p.toReal)) := by
-          dsimp [θ]; field_simp [hq_pos.ne', (show r.toReal - p.toReal ≠ 0 by linarith)]; ring
-        dsimp [β]; rw [h1θ]
+        dsimp [β]; rw [h1θ_eq]
         field_simp [hr_pos.ne', hq_pos.ne', (show r.toReal - p.toReal ≠ 0 by linarith),
           (show q.toReal - p.toReal ≠ 0 by linarith)]
       have hconj : Real.HolderConjugate α β := by
@@ -1523,11 +1620,15 @@ theorem rellich_kondrachov_w1p_lq_of_lpstar {d : ℕ} {p q r : ℝ≥0∞}
           rw [← ENNReal.rpow_mul]; congr 1; dsimp [β]
           field_simp [hq_pos.ne', h1θ_pos.ne']
         simp_rw [h1]; congr 1; dsimp [β]; field_simp [hr_pos.ne']
+      change ∫⁻ a, ‖f a‖ₑ ^ (q.toReal * θ) * ‖f a‖ₑ ^ (q.toReal * (1 - θ)) ≤ _ at hlin
       rw [← hL, hR1, hR2] at hlin
-      rw [eLpNorm_eq_lintegral_rpow_enorm (lt_of_lt_of_le zero_lt_one (hp1.trans hpq)).ne' hqtop,
-        eLpNorm_eq_lintegral_rpow_enorm (lt_of_lt_of_le zero_lt_one hp1).ne' hptop,
-        eLpNorm_eq_lintegral_rpow_enorm
-          (lt_of_lt_of_le zero_lt_one ((hp1.trans hpq).trans hqr.le)).ne' hrtop]
+      rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (lt_of_lt_of_le zero_lt_one (hp1.trans hpq)).ne'
+            hqtop hf_p.aestronglyMeasurable,
+        eLpNorm_eq_lintegral_rpow_enorm_toReal (lt_of_lt_of_le zero_lt_one hp1).ne' hptop
+            hf_p.aestronglyMeasurable,
+        eLpNorm_eq_lintegral_rpow_enorm_toReal
+          (lt_of_lt_of_le zero_lt_one ((hp1.trans hpq).trans hqr.le)).ne' hrtop
+            hf_r.aestronglyMeasurable]
       have hp' := ENNReal.rpow_le_rpow hlin (by positivity : 0 ≤ 1 / q.toReal)
       rw [ENNReal.mul_rpow_of_nonneg _ _ (by positivity),
         ← ENNReal.rpow_mul, ← ENNReal.rpow_mul] at hp'
@@ -1537,33 +1638,35 @@ theorem rellich_kondrachov_w1p_lq_of_lpstar {d : ℕ} {p q r : ℝ≥0∞}
   set θ : ℝ := p.toReal * (r.toReal - q.toReal) / (q.toReal * (r.toReal - p.toReal))
   have hθ_pos : 0 < θ := by
     dsimp [θ]; exact div_pos (mul_pos hp_pos (by linarith)) (mul_pos hq_pos (by linarith))
-  have hv_q : MemLp v q volume :=
-    ⟨hv_p.aestronglyMeasurable, lt_of_le_of_lt (hinterp v hv_p hv_r)
+  have h1θ_nn : 0 ≤ 1 - θ := by
+    have : 1 - θ = r.toReal * (q.toReal - p.toReal) / (q.toReal * (r.toReal - p.toReal)) := by
+      dsimp [θ]; field_simp [hq_pos.ne', (show r.toReal - p.toReal ≠ 0 by linarith)]; ring
+    rw [this]
+    exact div_nonneg (mul_nonneg hr_pos.le (by linarith)) (mul_nonneg hq_pos.le (by linarith))
+  have hv_q : MemLp v q volume := by
+    exact lt_of_le_of_lt (hinterp v hv_p hv_r)
       (ENNReal.mul_lt_top (ENNReal.rpow_lt_top_of_nonneg hθ_pos.le hv_p.eLpNorm_lt_top.ne)
-        (ENNReal.rpow_lt_top_of_nonneg (by
-          have : 1 - θ = r.toReal * (q.toReal - p.toReal) / (q.toReal * (r.toReal - p.toReal)) := by
-            dsimp [θ]; field_simp [hq_pos.ne', (show r.toReal - p.toReal ≠ 0 by linarith)]; ring
-          rw [this]; positivity) hv_r.eLpNorm_lt_top.ne))⟩
+        (ENNReal.rpow_lt_top_of_nonneg h1θ_nn hv_r.eLpNorm_lt_top.ne))
   have hconv_q : Tendsto (fun k ↦ eLpNorm (fun x ↦ u (σ k) x - v x) q volume) atTop (𝓝 0) := by
-    have h1θ_nn : 0 ≤ 1 - θ := by
-      have : 1 - θ = r.toReal * (q.toReal - p.toReal) / (q.toReal * (r.toReal - p.toReal)) := by
-        dsimp [θ]; field_simp [hq_pos.ne', (show r.toReal - p.toReal ≠ 0 by linarith)]; ring
-      rw [this]; positivity
     have hdom_t : Tendsto (fun k ↦
         eLpNorm (fun x ↦ u (σ k) x - v x) p volume ^ θ *
-          ENNReal.ofReal (2 * M) ^ (1 - θ)) atTop (𝓝 0) := by
+          (2 * ENNReal.ofReal M) ^ (1 - θ)) atTop (𝓝 0) := by
       have ht := (ENNReal.continuous_rpow_const (y := θ)).tendsto 0 |>.comp hconv_p
       rw [ENNReal.zero_rpow_of_pos hθ_pos] at ht
-      simpa using ht.mul_const (ENNReal.ofReal (2 * M) ^ (1 - θ))
+      simpa using ENNReal.Tendsto.mul_const ht (Or.inr
+        (ENNReal.rpow_ne_top_of_nonneg h1θ_nn
+          (ENNReal.mul_ne_top (by norm_num) ENNReal.ofReal_ne_top)))
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hdom_t
-      (fun _ ↦ zero_le _) (fun k ↦ ?_)
-    refine (hinterp (fun x ↦ u (σ k) x - v x) ((hu_mem (σ k)).sub hv_p)
-      ((hu_r (σ k)).sub hv_r)).trans (mul_le_mul_left' (ENNReal.rpow_le_rpow ?_ h1θ_nn) _)
-    refine (eLpNorm_sub_le (hu_r (σ k)).aestronglyMeasurable hv_r.aestronglyMeasurable
-      ((hp1.trans hpq).trans hqr.le)).trans ?_
-    calc eLpNorm (u (σ k)) r volume + eLpNorm v r volume
-        ≤ ENNReal.ofReal M + ENNReal.ofReal M := add_le_add (hbdd_r (σ k)) hnorm_v_r
-      _ = ENNReal.ofReal (2 * M) := by rw [← ENNReal.ofReal_add hM hM]; congr 1; ring
+      (fun _ ↦ bot_le) (fun k ↦ ?_)
+    have hsub_r : eLpNorm (fun x ↦ u (σ k) x - v x) r volume ≤ 2 * ENNReal.ofReal M := by
+      have h1 : eLpNorm (u (σ k) - v) r volume ≤ eLpNorm (u (σ k)) r volume + eLpNorm v r volume :=
+        eLpNorm_sub_le ((hp1.trans hpq).trans hqr.le)
+      calc eLpNorm (fun x ↦ u (σ k) x - v x) r volume
+          ≤ eLpNorm (u (σ k)) r volume + eLpNorm v r volume := h1
+        _ ≤ ENNReal.ofReal M + ENNReal.ofReal M := add_le_add (hbdd_r (σ k)) hnorm_v_r
+        _ = 2 * ENNReal.ofReal M := (two_mul _).symm
+    exact (hinterp (fun x ↦ u (σ k) x - v x) ((hu_mem (σ k)).sub hv_p)
+      ((hu_r (σ k)).sub hv_r)).trans (by gcongr)
   exact ⟨v, σ, hv_q, hv_zero, hσ_mono, hconv_q⟩
 
 end GeometricRellichKondrachov

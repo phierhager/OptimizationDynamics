@@ -143,4 +143,137 @@ theorem borell_tis_sin_pi (d : ℕ) (hd : 0 < d) {v : ℝ≥0} (hv : 0 < v) {t :
       nlinarith [Real.sin_sq_add_cos_sq (x i₀)])
     ht
 
+/-- Sharp 1D Lipschitz Gross Gaussian LSI on the **non-smooth, unbounded** function `f(x) = |x|`. -/
+theorem gaussian_lsi_1d_abs_lip :
+    let γ := gaussianReal 0 (1 : ℝ≥0)
+    Integrable (fun x : ℝ ↦ |x| ^ 2 * Real.log (|x| ^ 2)) γ ∧
+    muEnt γ (fun x : ℝ ↦ |x| ^ 2) ≤ 2 * ∫ x : ℝ, (deriv abs x) ^ 2 ∂γ ∧
+    muEnt γ (fun x : ℝ ↦ |x| ^ 2) ≤ 2 := by
+  have h := gaussian_gross_lsi_1d_lip (v := 1) (K := 1) one_pos (f := abs)
+    (LipschitzWith.of_dist_le_mul fun x y ↦ by
+      simp only [NNReal.coe_one, one_mul, Real.dist_eq]
+      exact abs_abs_sub_abs_le_abs_sub x y)
+  simpa using h
+
+/-- Direct 1D `H¹(γ_v)` Gross Gaussian LSI on `f(x) = |x|` (`v = 3`) with weak derivative `sign`. -/
+theorem gaussian_lsi_1d_abs_h1 :
+    let γ := gaussianReal 0 (3 : ℝ≥0)
+    let g : ℝ → ℝ := fun x ↦ if 0 ≤ x then 1 else -1
+    Integrable (fun x : ℝ ↦ |x| ^ 2 * Real.log (|x| ^ 2)) γ ∧
+    muEnt γ (fun x : ℝ ↦ |x| ^ 2) ≤ 6 * ∫ x : ℝ, (g x) ^ 2 ∂γ := by
+  intro γ g
+  have hf_mem : MemLp (abs : ℝ → ℝ) 2 γ := by
+    simpa [Real.norm_eq_abs] using (memLp_id_gaussianReal 2 (μ := 0) (v := 3)).norm
+  have hg_m : Measurable g :=
+    Measurable.ite measurableSet_Ici measurable_const measurable_const
+  have hg_mem : MemLp g 2 γ := MemLp.of_bound hg_m.aestronglyMeasurable 1 (ae_of_all _ fun x ↦ by
+    dsimp only [g]; split_ifs <;> norm_num)
+  have hweak : ∀ φ : ℝ → ℝ, ContDiff ℝ 1 φ → HasCompactSupport φ →
+      ∫ x, |x| * deriv φ x ∂volume = -∫ x, g x * φ x ∂volume := fun φ hφc hφs ↦ by
+    obtain ⟨R, hR⟩ := hφs.isBounded.subset_closedBall (0 : ℝ)
+    set M := max R 0 + 1
+    have hφ_out : ∀ x, M ≤ |x| → φ x = 0 := fun x hx ↦ by
+      by_contra hne
+      have hm := hR (subset_tsupport _ hne)
+      rw [Metric.mem_closedBall, Real.dist_eq, sub_zero] at hm
+      linarith [le_max_left R 0]
+    have hφ'_out : ∀ x, M ≤ |x| → deriv φ x = 0 := fun x hx ↦ by
+      by_contra hne
+      have hm := hR (tsupport_deriv_subset (subset_tsupport _ hne))
+      rw [Metric.mem_closedBall, Real.dist_eq, sub_zero] at hm
+      linarith [le_max_left R 0]
+    have hM_nn : 0 ≤ M := by linarith [le_max_right R 0]
+    have hpos_ibp : ∫ x in (0 : ℝ)..M, x * deriv φ x = -∫ x in (0 : ℝ)..M, φ x := by
+      have h := intervalIntegral.integral_deriv_mul_eq_sub
+        (a := (0 : ℝ)) (b := M) (u := id) (v := φ) (u' := fun _ ↦ 1) (v' := deriv φ)
+        (fun x _ ↦ hasDerivAt_id x)
+        (fun x _ ↦ (hφc.differentiable one_ne_zero x).hasDerivAt)
+        intervalIntegrable_const ((hφc.continuous_deriv le_rfl).intervalIntegrable 0 M)
+      rw [hφ_out M (by rw [abs_of_nonneg hM_nn])] at h
+      simp only [id_eq, one_mul, mul_zero, zero_mul, sub_self] at h
+      have hadd := intervalIntegral.integral_add
+        (hφc.continuous.intervalIntegrable (μ := volume) 0 M)
+        ((continuous_id.mul (hφc.continuous_deriv le_rfl)).intervalIntegrable (μ := volume) 0 M)
+      simp only [Pi.mul_apply, id_eq] at hadd; linarith
+    have hneg_ibp : ∫ x in (-M)..(0 : ℝ), (-x) * deriv φ x = ∫ x in (-M)..(0 : ℝ), φ x := by
+      have h := intervalIntegral.integral_deriv_mul_eq_sub
+        (a := -M) (b := (0 : ℝ)) (u := fun x ↦ -x) (v := φ) (u' := fun _ ↦ -1) (v' := deriv φ)
+        (fun x _ ↦ (hasDerivAt_id x).neg)
+        (fun x _ ↦ (hφc.differentiable one_ne_zero x).hasDerivAt)
+        intervalIntegrable_const ((hφc.continuous_deriv le_rfl).intervalIntegrable (-M) 0)
+      rw [hφ_out (-M) (by rw [abs_neg, abs_of_nonneg hM_nn])] at h
+      simp only [neg_zero, zero_mul, mul_zero, sub_self, neg_one_mul] at h
+      have hadd := intervalIntegral.integral_add
+        ((hφc.continuous.intervalIntegrable (μ := volume) (-M) 0).neg)
+        ((continuous_neg.mul (hφc.continuous_deriv le_rfl)).intervalIntegrable
+          (μ := volume) (-M) 0)
+      simp only [Pi.neg_apply, Pi.mul_apply, intervalIntegral.integral_neg] at hadd; linarith
+    have hsplit_L : ∫ x, |x| * deriv φ x ∂volume =
+        (∫ x in (-M)..(0 : ℝ), (-x) * deriv φ x) + ∫ x in (0 : ℝ)..M, x * deriv φ x := by
+      have h1 : ∫ x, |x| * deriv φ x ∂volume = ∫ x in (-M)..M, |x| * deriv φ x := by
+        rw [intervalIntegral.integral_of_le (by linarith), ← integral_indicator measurableSet_Ioc]
+        exact integral_congr_ae (ae_of_all _ fun x ↦ by
+          by_cases hx : x ∈ Set.Ioc (-M) M
+          · rw [Set.indicator_of_mem hx]
+          · dsimp only; rw [Set.indicator_of_notMem hx]
+            have hge : M ≤ |x| := by
+              by_cases h1 : x ≤ -M
+              · rw [abs_of_nonpos (by linarith)]; linarith
+              · push Not at h1
+                have h2 : M < x := lt_of_not_ge fun hle ↦ hx ⟨h1, hle⟩
+                rw [abs_of_pos (by linarith)]; linarith
+            rw [hφ'_out x hge, mul_zero])
+      have hc1 : Continuous (fun x : ℝ ↦ |x| * deriv φ x) :=
+        continuous_abs.mul (hφc.continuous_deriv le_rfl)
+      rw [h1, ← intervalIntegral.integral_add_adjacent_intervals
+        (hc1.intervalIntegrable (-M) 0) (hc1.intervalIntegrable 0 M)]
+      congr 1
+      · refine intervalIntegral.integral_congr fun x hx ↦ ?_
+        rw [Set.uIcc_of_le (by linarith)] at hx; rw [abs_of_nonpos hx.2]
+      · refine intervalIntegral.integral_congr fun x hx ↦ ?_
+        rw [Set.uIcc_of_le hM_nn] at hx; rw [abs_of_nonneg hx.1]
+    have hsplit_R : ∫ x, g x * φ x ∂volume =
+        -(∫ x in (-M)..(0 : ℝ), φ x) + ∫ x in (0 : ℝ)..M, φ x := by
+      have h1 : ∫ x, g x * φ x ∂volume = ∫ x in (-M)..M, g x * φ x := by
+        rw [intervalIntegral.integral_of_le (by linarith), ← integral_indicator measurableSet_Ioc]
+        exact integral_congr_ae (ae_of_all _ fun x ↦ by
+          by_cases hx : x ∈ Set.Ioc (-M) M
+          · rw [Set.indicator_of_mem hx]
+          · dsimp only; rw [Set.indicator_of_notMem hx]
+            have hge : M ≤ |x| := by
+              by_cases h1 : x ≤ -M
+              · rw [abs_of_nonpos (by linarith)]; linarith
+              · push Not at h1
+                have h2 : M < x := lt_of_not_ge fun hle ↦ hx ⟨h1, hle⟩
+                rw [abs_of_pos (by linarith)]; linarith
+            rw [hφ_out x hge, mul_zero])
+      have hgi_int : ∀ {a b : ℝ}, a ≤ b → IntervalIntegrable (fun x ↦ g x * φ x) volume a b :=
+        fun {a b} hab ↦ by
+          obtain ⟨C, hC⟩ := (isCompact_Icc (a := a) (b := b)).exists_bound_of_continuousOn
+            hφc.continuous.continuousOn
+          rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hab]
+          exact (integrableOn_const (hs := measure_Ioc_lt_top.ne) (C := max C 0)).mono'
+            (hg_m.mul hφc.continuous.measurable).aestronglyMeasurable
+            (ae_restrict_of_forall_mem measurableSet_Ioc fun x hx ↦ by
+              rw [Real.norm_eq_abs, abs_mul]
+              have hg1 : |g x| = 1 := by dsimp only [g]; split_ifs <;> norm_num
+              rw [hg1, one_mul]
+              exact (show |φ x| ≤ C by simpa [Real.norm_eq_abs] using hC x ⟨hx.1.le, hx.2⟩).trans
+                (le_max_left _ _))
+      rw [h1, ← intervalIntegral.integral_add_adjacent_intervals
+        (hgi_int (by linarith)) (hgi_int hM_nn)]
+      congr 1
+      · rw [← intervalIntegral.integral_neg]
+        have hne0 : ∀ᵐ x : ℝ ∂volume, x ≠ 0 := by simp [ae_iff]
+        refine intervalIntegral.integral_congr_ae (hne0.mono fun x hx0 hx ↦ ?_)
+        rw [Set.uIoc_of_le (by linarith)] at hx
+        have hlt0 : x < 0 := lt_of_le_of_ne hx.2 hx0
+        dsimp only [g]; rw [ite_eq_right (not_le.mpr hlt0)]; ring
+      · refine intervalIntegral.integral_congr fun x hx ↦ ?_
+        rw [Set.uIcc_of_le hM_nn] at hx
+        dsimp only [g]; rw [ite_eq_left hx.1, one_mul]
+    rw [hsplit_L, hsplit_R, hneg_ibp, hpos_ibp]; ring
+  have hres := gaussian_gross_lsi_1d_h1 (v := 3) (by norm_num) hf_mem hg_mem hweak
+  simpa [γ, show (2 : ℝ) * (3 : ℝ) = 6 by norm_num] using hres
+
 end OptimizationDynamicsTest.Probability.GrossGaussianLSI

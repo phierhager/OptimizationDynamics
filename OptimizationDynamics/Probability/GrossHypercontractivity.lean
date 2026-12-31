@@ -47,7 +47,7 @@ open OptimizationDynamics.Probability.GrossGaussianLSI
 open OptimizationDynamics.Foundations.MeasureTheory.BrezisLiebAndYoung
 open scoped ENNReal NNReal BigOperators
 
-set_option linter.style.longFile 4100
+set_option linter.style.longFile 4200
 
 namespace OptimizationDynamics.Probability.GrossHypercontractivity
 
@@ -1614,7 +1614,11 @@ theorem bonami_beckner_l1_contraction : ∀ (n : ℕ) {ρ : ℝ}, -1 ≤ ρ ∧ 
         ∫ y, |boolNoiseOp (k + 1) ρ f (e.symm (b, y))| ∂γk ≤
           (1 + ρ) / 2 * ∫ y, |boolNoiseOp k ρ (fun z ↦ f (e.symm (b, z))) y| ∂γk +
           (1 - ρ) / 2 * ∫ y, |boolNoiseOp k ρ (fun z ↦ f (e.symm (!b, z))) y| ∂γk := fun b ↦ by
-      refine (integral_mono Integrable.of_finite Integrable.of_finite fun y ↦ ?_).trans_eq ?_
+      have hint_rhs : Integrable (fun y ↦
+          (1 + ρ) / 2 * |boolNoiseOp k ρ (fun z ↦ f (e.symm (b, z))) y| +
+          (1 - ρ) / 2 * |boolNoiseOp k ρ (fun z ↦ f (e.symm (!b, z))) y|) γk :=
+        Integrable.of_finite
+      refine (integral_mono Integrable.of_finite hint_rhs fun y ↦ ?_).trans_eq ?_
       · rw [hT_split b y]
         refine (abs_add_le _ _).trans (add_le_add ?_ ?_)
         · rw [abs_mul, abs_of_nonneg hp1]
@@ -1659,7 +1663,7 @@ theorem bonami_beckner_hypercontractivity_ge_one (n : ℕ) {p q ρ : ℝ} (hp : 
     · subst hq1
       simp only [and_self, ↓reduceIte] at hρ
       simpa [Real.rpow_one] using bonami_beckner_l1_contraction n ⟨by linarith, hρ⟩ f
-    · rw [if_neg (by simp [hq1])] at hρ
+    · rw [ite_eq_right (by simp [hq1])] at hρ
       have hρz : ρ = 0 := le_antisymm (by simpa using hρ) hρ0
       subst hρz
       have hq_pos : 0 < q := lt_of_lt_of_le zero_lt_one hpq
@@ -1669,7 +1673,7 @@ theorem bonami_beckner_hypercontractivity_ge_one (n : ℕ) {p q ρ : ℝ} (hp : 
         div_one, Real.rpow_one]
       simpa [Real.rpow_one] using (abs_integral_le_integral_abs (μ := γ) (f := f))
   · have hp_gt : 1 < p := lt_of_le_of_ne hp (Ne.symm hp1)
-    rw [if_neg (by tauto)] at hρ
+    rw [ite_eq_right (by tauto)] at hρ
     exact bonami_beckner_hypercontractivity n hp_gt hpq hρ0 hρ f
 
 /-! ### 5. Gross (1975) Equivalence on the Discrete Hypercube Markov Semigroup -/
@@ -1698,9 +1702,7 @@ lemma cubeNoisePoly_eq_boolNoiseOp : ∀ (n : ℕ) {ρ : ℝ}, -1 ≤ ρ ∧ ρ 
     have : ∀ i : Fin 0, IsProbabilityMeasure (berBias (x i) ρ) := fun i ↦ i.elim0
     rw [show f = fun _ ↦ f x from funext fun y ↦ congrArg f (funext fun i ↦ i.elim0),
       integral_const]
-    have hsum : (Finset.univ : Finset (Fin 0 → Bool)) = {x} := by
-      ext y; simp [show y = x from funext fun i ↦ i.elim0]
-    simp [hsum, show (Measure.pi fun i : Fin 0 ↦ berBias (x i) ρ).real Set.univ = 1 by simp]
+    simp [show (Measure.pi fun i : Fin 0 ↦ berBias (x i) ρ).real Set.univ = 1 by simp]
   | k + 1, ρ, hρ, f, x => by
     have : ∀ b : Bool, IsProbabilityMeasure (berBias b ρ) := fun b ↦ isProbBerBias b hρ
     let e := MeasurableEquiv.piFinSuccAbove (fun _ : Fin (k + 1) ↦ Bool) 0
@@ -1716,20 +1718,25 @@ lemma cubeNoisePoly_eq_boolNoiseOp : ∀ (n : ℕ) {ρ : ℝ}, -1 ≤ ρ ∧ ρ 
     unfold cubeNoisePoly
     rw [← Equiv.sum_comp e.symm.toEquiv, Fintype.sum_prod_type]
     have hbool : ∀ h : Bool → ℝ, ∑ b : Bool, h b = h (x 0) + h (!(x 0)) := fun h ↦ by
-      cases hx : x 0 <;> simp [Fintype.sum_bool, add_comm]
+      cases x 0 <;> simp [add_comm]
     rw [hbool, Finset.mul_sum, Finset.mul_sum]
     congr 1 <;> refine Finset.sum_congr rfl fun w _ ↦ ?_
-    · rw [Fin.prod_univ_succ]
+    · change ((∏ i : Fin (k + 1),
+          if x i = e.symm (x 0, w) i then (1 + ρ) / 2 else (1 - ρ) / 2) * f (e.symm (x 0, w))) = _
+      rw [Fin.prod_univ_succ]
       have h0 : e.symm (x 0, w) 0 = x 0 := congrArg Prod.fst (e.apply_symm_apply _)
       have hs : ∀ j : Fin k, e.symm (x 0, w) j.succ = w j := fun j ↦
         congrFun (congrArg Prod.snd (e.apply_symm_apply _)) j
-      simp [h0, hs]; ring
-    · rw [Fin.prod_univ_succ]
+      simp only [h0, hs, ↓reduceIte]; ring
+    · change ((∏ i : Fin (k + 1),
+          if x i = e.symm (!(x 0), w) i then (1 + ρ) / 2 else (1 - ρ) / 2) *
+          f (e.symm (!(x 0), w))) = _
+      rw [Fin.prod_univ_succ]
       have h0 : e.symm (!(x 0), w) 0 = !(x 0) := congrArg Prod.fst (e.apply_symm_apply _)
       have hs : ∀ j : Fin k, e.symm (!(x 0), w) j.succ = w j := fun j ↦
         congrFun (congrArg Prod.snd (e.apply_symm_apply _)) j
       have hne : x 0 ≠ !(x 0) := by cases hx : x 0 <;> decide
-      simp [h0, hs, hne]; ring
+      simp only [h0, hs, hne, ↓reduceIte]; ring
 
 /-- Exact integration by parts: `∫ f * (-L g) ∂γ = ℰ(f, g)`. -/
 theorem cube_dirichletForm_eq_neg_gen (n : ℕ) (f g : (Fin n → Bool) → ℝ) :
@@ -1750,11 +1757,11 @@ theorem cube_dirichletForm_eq_neg_gen (n : ℕ) (f g : (Fin n → Bool) → ℝ)
       let e := MeasurableEquiv.piFinSuccAbove (fun _ : Fin (k + 1) ↦ Bool) i
       have hmp := (measurePreserving_piFinSuccAbove (fun _ : Fin (k + 1) ↦ uniformBool) i).symm e
       have hnot : MeasurePreserving Bool.not uniformBool uniformBool :=
-        ⟨measurable_of_countable _, by
-          rw [uniformBool, Measure.map_add, Measure.map_smul, Measure.map_smul,
-            Measure.map_dirac' (measurable_of_countable _),
-            Measure.map_dirac' (measurable_of_countable _)]
-          simp [add_comm]⟩
+        ⟨measurable_of_countable _, Measure.ext fun S _ ↦ by
+          rw [Measure.map_apply (measurable_of_countable _) MeasurableSet.of_discrete]
+          simp only [uniformBool, Measure.add_apply, Measure.smul_apply,
+            Measure.dirac_apply' _ MeasurableSet.of_discrete, smul_eq_mul]
+          by_cases h1 : true ∈ S <;> by_cases h2 : false ∈ S <;> simp [h1, h2, add_comm]⟩
       have hprod_mp : MeasurePreserving (fun q : Bool × (Fin k → Bool) ↦ (!q.1, q.2))
           (uniformBool.prod (Measure.pi fun _ : Fin k ↦ uniformBool))
           (uniformBool.prod (Measure.pi fun _ : Fin k ↦ uniformBool)) :=
@@ -1767,9 +1774,12 @@ theorem cube_dirichletForm_eq_neg_gen (n : ℕ) (f g : (Fin n → Bool) → ℝ)
         · funext j
           change Function.update x i (!x i) (i.succAbove j) = x (i.succAbove j)
           rw [Function.update_of_ne (Fin.succAbove_ne i j)]
-      rw [hconj]
-      exact (hmp.comp hprod_mp).comp
-        (measurePreserving_piFinSuccAbove (fun _ : Fin (k + 1) ↦ uniformBool) i)
+      have hgoal : MeasurePreserving (e.symm ∘ (fun q : Bool × (Fin k → Bool) ↦ (!q.1, q.2)) ∘ e)
+          (Measure.pi fun _ : Fin (k + 1) ↦ uniformBool)
+          (Measure.pi fun _ : Fin (k + 1) ↦ uniformBool) :=
+        hmp.comp (hprod_mp.comp
+          (measurePreserving_piFinSuccAbove (fun _ : Fin (k + 1) ↦ uniformBool) i))
+      rw [hconj]; exact hgoal
   have hsum : ∫ x, f x * (-cubeGen n g x) ∂γ =
       ∑ i : Fin n, ∫ x, f x * ((g x - g (Function.update x i (!x i))) / 2) ∂γ := by
     have hrew : (fun x ↦ f x * (-cubeGen n g x)) =
@@ -1777,7 +1787,7 @@ theorem cube_dirichletForm_eq_neg_gen (n : ℕ) (f g : (Fin n → Bool) → ℝ)
       funext fun x ↦ by
         unfold cubeGen; rw [← Finset.sum_neg_distrib, Finset.mul_sum]
         exact Finset.sum_congr rfl fun i _ ↦ by ring
-    rw [hrew, integral_finset_sum _ fun _ _ ↦ Integrable.of_finite]
+    rw [hrew, integral_finsetSum _ fun _ _ ↦ Integrable.of_finite]
   rw [hsum, cubeDirichletForm, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   have hswap : ∫ x, f x * ((g x - g (Function.update x i (!x i))) / 2) ∂γ =
@@ -1793,11 +1803,12 @@ theorem cube_dirichletForm_eq_neg_gen (n : ℕ) (f g : (Fin n → Bool) → ℝ)
     have hmp_f : MeasurePreserving flipEquiv γ γ := hflip_mp i
     have h := hmp_f.integral_comp'
       (fun x ↦ f x * ((g x - g (Function.update x i (!x i))) / 2))
+    dsimp only [Function.comp_def, flipEquiv, MeasurableEquiv.coe_mk, Equiv.coe_fn_mk] at h
     rw [← h]; refine integral_congr_ae (ae_of_all _ fun x ↦ ?_)
     have hinv : Function.update (Function.update x i (!x i)) i
         (!(Function.update x i (!x i) i)) = x := by
       simp [Function.update_idem, Function.update_eq_self]
-    simp [hinv]
+    simp
   have hadd : 2 * ∫ x, f x * ((g x - g (Function.update x i (!x i))) / 2) ∂γ =
       (1 / 2) * ∫ x, (f x - f (Function.update x i (!x i))) *
         (g x - g (Function.update x i (!x i))) ∂γ := by
@@ -1824,10 +1835,12 @@ theorem hasDerivAt_cubeNoisePoly_exp : ∀ (n : ℕ) (f : (Fin n → Bool) → �
     have hconst : (fun s : ℝ ↦ cubeNoisePoly 0 (Real.exp (-s)) f x) = fun _ ↦ f x :=
       funext fun s ↦ by
         unfold cubeNoisePoly
-        have : (Finset.univ : Finset (Fin 0 → Bool)) = {x} := by
-          ext y; simp [show y = x from funext fun i ↦ i.elim0]
-        simp [this]
-    rw [hconst]; unfold cubeGen; simpa using hasDerivAt_const t (f x)
+        have hsing : (Finset.univ : Finset (Fin 0 → Bool)) = {x} := by
+          ext y; exact ⟨fun _ ↦ Finset.mem_singleton.mpr (funext fun i ↦ i.elim0),
+            fun _ ↦ Finset.mem_univ _⟩
+        rw [hsing]; simp
+    rw [hconst]; unfold cubeGen
+    exact (hasDerivAt_const t (f x)).congr_deriv Finset.sum_empty.symm
   | k + 1, f, x, t => by
     let e := MeasurableEquiv.piFinSuccAbove (fun _ : Fin (k + 1) ↦ Bool) 0
     let b := x 0; let y : Fin k → Bool := fun j ↦ x j.succ
@@ -1841,27 +1854,33 @@ theorem hasDerivAt_cubeNoisePoly_exp : ∀ (n : ℕ) (f : (Fin n → Bool) → �
         unfold cubeNoisePoly
         rw [← Equiv.sum_comp e.symm.toEquiv, Fintype.sum_prod_type]
         have hbool : ∀ h : Bool → ℝ, ∑ c : Bool, h c = h (z 0) + h (!(z 0)) := fun h ↦ by
-          cases hz : z 0 <;> simp [Fintype.sum_bool, add_comm]
+          cases z 0 <;> simp [add_comm]
         rw [hbool, Finset.mul_sum, Finset.mul_sum]
         congr 1 <;> refine Finset.sum_congr rfl fun w _ ↦ ?_
-        · rw [Fin.prod_univ_succ]
+        · change ((∏ i : Fin (k + 1),
+              if z i = e.symm (z 0, w) i then (1 + ρ) / 2 else (1 - ρ) / 2) *
+              f (e.symm (z 0, w))) = _
+          rw [Fin.prod_univ_succ]
           have h0 : e.symm (z 0, w) 0 = z 0 := congrArg Prod.fst (e.apply_symm_apply _)
           have hs : ∀ j : Fin k, e.symm (z 0, w) j.succ = w j := fun j ↦
             congrFun (congrArg Prod.snd (e.apply_symm_apply _)) j
-          simp [h0, hs]; ring
-        · rw [Fin.prod_univ_succ]
+          simp only [h0, hs, ↓reduceIte]; ring
+        · change ((∏ i : Fin (k + 1),
+              if z i = e.symm (!(z 0), w) i then (1 + ρ) / 2 else (1 - ρ) / 2) *
+              f (e.symm (!(z 0), w))) = _
+          rw [Fin.prod_univ_succ]
           have h0 : e.symm (!(z 0), w) 0 = !(z 0) := congrArg Prod.fst (e.apply_symm_apply _)
           have hs : ∀ j : Fin k, e.symm (!(z 0), w) j.succ = w j := fun j ↦
             congrFun (congrArg Prod.snd (e.apply_symm_apply _)) j
           have hne : z 0 ≠ !(z 0) := by cases hz : z 0 <;> decide
-          simp [h0, hs, hne]; ring
+          simp only [h0, hs, hne, ↓reduceIte]; ring
     have hd0 := hasDerivAt_cubeNoisePoly_exp k f₀ y t
     have hd1 := hasDerivAt_cubeNoisePoly_exp k f₁ y t
     have he : HasDerivAt (fun r : ℝ ↦ Real.exp (-r)) (-Real.exp (-t)) t :=
       ((hasDerivAt_id t).neg.exp).congr_deriv
         (by change Real.exp (-t) * -1 = -Real.exp (-t); ring)
-    have hmul := ((((he.const_add 1).div_const 2).congr_deriv (by ring)).mul hd0).add
-      (((((hasDerivAt_const t 1).sub he).div_const 2).congr_deriv (by ring)).mul hd1)
+    have hmul := (((he.const_add 1).div_const 2).mul hd0).add
+      ((((hasDerivAt_const t 1).sub he).div_const 2).mul hd1)
     have hfun : (fun s ↦ cubeNoisePoly (k + 1) (Real.exp (-s)) f x) =
         fun s ↦ (1 + Real.exp (-s)) / 2 * cubeNoisePoly k (Real.exp (-s)) f₀ y +
           (1 - Real.exp (-s)) / 2 * cubeNoisePoly k (Real.exp (-s)) f₁ y :=
@@ -1886,7 +1905,7 @@ theorem hasDerivAt_cubeNoisePoly_exp : ∀ (n : ℕ) (f : (Fin n → Bool) → �
         refine Finset.sum_congr rfl fun j _ ↦ ?_
         rw [hsplit _ (Function.update x j.succ (!x j.succ)), hsplit _ x]
         have h0 : Function.update x j.succ (!x j.succ) 0 = b :=
-          Function.update_of_ne (Fin.succ_ne_zero j).symm
+          Function.update_of_ne (Fin.succ_ne_zero j).symm (!x j.succ) x
         have ht' : (fun m : Fin k ↦ Function.update x j.succ (!x j.succ) m.succ) =
             Function.update y j (!y j) := funext fun m ↦ by
           by_cases hm : m = j
@@ -1898,7 +1917,7 @@ theorem hasDerivAt_cubeNoisePoly_exp : ∀ (n : ℕ) (f : (Fin n → Bool) → �
     have h0 : Function.update x 0 (!x 0) 0 = !b := by simp [b]
     have ht' : (fun m : Fin k ↦ Function.update x 0 (!x 0) m.succ) = y := funext fun m ↦ by
       rw [Function.update_of_ne (Fin.succ_ne_zero m)]
-    rw [h0, ht', Bool.not_not]; dsimp only [f₀, f₁]; ring
+    rw [h0, ht', Bool.not_not]; dsimp only [Pi.sub_apply, f₀, f₁]; ring
 
 /-- **Exact Kolmogorov forward equation** for `boolNoiseOp n (e^{-t}) f` on `t > 0`. -/
 theorem hasDerivAt_boolNoiseOp_exp (n : ℕ) (f : (Fin n → Bool) → ℝ)
@@ -1962,7 +1981,7 @@ theorem gross_hypercube_hc_of_lsi (n : ℕ) {c : ℝ} (hc : 0 < c)
         ⟨by linarith [Real.exp_pos (-s)], Real.exp_le_one_iff.mpr (by linarith)⟩ g x
     have hu_pos : ∀ s, 0 ≤ s → ∀ x, 0 < u s x := fun s hs x ↦ by
       rw [hu_eq s hs x]
-      haveI : ∀ i : Fin n, IsProbabilityMeasure (berBias (x i) (Real.exp (-s))) := fun i ↦
+      have : ∀ i : Fin n, IsProbabilityMeasure (berBias (x i) (Real.exp (-s))) := fun i ↦
         isProbBerBias (x i) ⟨by linarith [Real.exp_pos (-s)],
           Real.exp_le_one_iff.mpr (by linarith)⟩
       obtain ⟨m, _, hm_le⟩ := Finset.exists_min_image Finset.univ g ⟨x, Finset.mem_univ x⟩
@@ -1987,7 +2006,7 @@ theorem gross_hypercube_hc_of_lsi (n : ℕ) {c : ℝ} (hc : 0 < c)
         funext fun r ↦ by dsimp only [M]; rw [integral_fintype Integrable.of_finite]; rfl
       rw [hsum]
       have hca : ContinuousAt (fun r ↦ ∑ x : Fin n → Bool, γ.real {x} * (u r x) ^ qt r) s :=
-        tendsto_finset_sum _ fun x _ ↦
+        tendsto_finsetSum _ fun x _ ↦
           ((hasDerivAt_cubeNoisePoly_exp n g x s).continuousAt.tendsto.rpow
             (hq_d s).continuousAt.tendsto (Or.inl (hu_pos s hs.1 x).ne')).const_mul (γ.real {x})
       exact hca.continuousWithinAt
@@ -2028,9 +2047,10 @@ theorem gross_hypercube_hc_of_lsi (n : ℕ) {c : ℝ} (hc : 0 < c)
       have hgross : E s ≤ (qt s ^ 2 / (4 * (qt s - 1))) *
           cubeDirichletForm n (fun x ↦ (u s x) ^ (qt s - 1)) (u s) := by
         dsimp only [E, cubeDirichletForm]
-        rw [← mul_assoc, mul_comm (qt s ^ 2 / (4 * (qt s - 1))) (1 / 4), mul_assoc,
-          Finset.mul_sum]
-        refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun i _ ↦ ?_) (by norm_num)
+        rw [← mul_assoc, mul_comm (qt s ^ 2 / (4 * (qt s - 1))) (1 / 4), mul_assoc]
+        conv_rhs => rw [Finset.mul_sum]
+        have h4 : (0 : ℝ) ≤ 1 / 4 := by norm_num
+        refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun i _ ↦ ?_) h4
         rw [← integral_const_mul]
         refine integral_mono Integrable.of_finite Integrable.of_finite fun x ↦ ?_
         have hgl := two_point_gross_lemma hqs_gt (hu_pos s hs.1.le x).le
@@ -2040,7 +2060,7 @@ theorem gross_hypercube_hc_of_lsi (n : ℕ) {c : ℝ} (hc : 0 < c)
         have : (u s x ^ (qt s / 2) - u s (Function.update x i (!x i)) ^ (qt s / 2)) *
             (u s x ^ (qt s / 2) - u s (Function.update x i (!x i)) ^ (qt s / 2)) =
             (u s x ^ (qt s / 2) - u s (Function.update x i (!x i)) ^ (qt s / 2)) ^ 2 := by ring
-        rw [this]; exact hgl
+        rw [this]; exact hgl.trans_eq (by ring)
       have hmul := mul_le_mul_of_nonneg_left hgross
         (by positivity : 0 ≤ 4 * (qt s - 1) / qt s)
       have hcoef : 4 * (qt s - 1) / qt s * (qt s ^ 2 / (4 * (qt s - 1))) = qt s := by
@@ -2083,7 +2103,7 @@ theorem gross_hypercube_hc_of_lsi (n : ℕ) {c : ℝ} (hc : 0 < c)
   have hadd : ∀ ε : ℝ, ∀ x,
       boolNoiseOp n (Real.exp (-t)) (fun y ↦ |f y| + ε) x =
         boolNoiseOp n (Real.exp (-t)) (fun y ↦ |f y|) x + ε := fun ε x ↦ by
-    haveI : ∀ i : Fin n, IsProbabilityMeasure (berBias (x i) (Real.exp (-t))) := fun i ↦
+    have : ∀ i : Fin n, IsProbabilityMeasure (berBias (x i) (Real.exp (-t))) := fun i ↦
       isProbBerBias (x i) ⟨by linarith [Real.exp_pos (-t)], Real.exp_le_one_iff.mpr (by linarith)⟩
     unfold boolNoiseOp
     rw [integral_add Integrable.of_finite (integrable_const ε), integral_const]; simp
@@ -2094,7 +2114,7 @@ theorem gross_hypercube_hc_of_lsi (n : ℕ) {c : ℝ} (hc : 0 < c)
     have hcont : Continuous (fun ε : ℝ ↦
         (∑ x : Fin n → Bool, γ.real {x} *
           (boolNoiseOp n (Real.exp (-t)) (fun y ↦ |f y|) x + ε) ^ q) ^ (1 / q)) :=
-      (continuous_finset_sum _ fun _ _ ↦ continuous_const.mul
+      (continuous_finsetSum _ fun _ _ ↦ continuous_const.mul
         ((continuous_const.add continuous_id).rpow_const fun _ ↦ Or.inr (by linarith))).rpow_const
         fun _ ↦ Or.inr (by positivity)
     have heq : ∀ ε : ℝ,
@@ -2103,21 +2123,25 @@ theorem gross_hypercube_hc_of_lsi (n : ℕ) {c : ℝ} (hc : 0 < c)
           (boolNoiseOp n (Real.exp (-t)) (fun y ↦ |f y|) x + ε) ^ q) ^ (1 / q) := fun ε ↦ by
       rw [integral_fintype Integrable.of_finite]; rfl
     simp_rw [heq]
-    simpa [add_zero] using
-      (hcont.continuousAt (x := 0)).tendsto.mono_left (nhdsWithin_le_nhds (s := Set.Ioi 0))
+    have h := (hcont.continuousAt (x := 0)).tendsto.mono_left
+      (nhdsWithin_le_nhds (s := Set.Ioi 0))
+    rw [integral_fintype Integrable.of_finite]
+    simpa [Function.comp_def, add_zero, one_div, smul_eq_mul] using h
   have h2 : Tendsto (fun ε : ℝ ↦ (∫ x, (|f x| + ε) ^ p ∂γ) ^ (1 / p))
       (𝓝[>] 0) (𝓝 ((∫ x, |f x| ^ p ∂γ) ^ (1 / p))) := by
     have hcont : Continuous (fun ε : ℝ ↦
         (∑ x : Fin n → Bool, γ.real {x} * (|f x| + ε) ^ p) ^ (1 / p)) :=
-      (continuous_finset_sum _ fun _ _ ↦ continuous_const.mul
+      (continuous_finsetSum _ fun _ _ ↦ continuous_const.mul
         ((continuous_const.add continuous_id).rpow_const fun _ ↦ Or.inr (by linarith))).rpow_const
         fun _ ↦ Or.inr (by positivity)
     have heq : ∀ ε : ℝ, (∫ x, (|f x| + ε) ^ p ∂γ) ^ (1 / p) =
         (∑ x : Fin n → Bool, γ.real {x} * (|f x| + ε) ^ p) ^ (1 / p) := fun ε ↦ by
       rw [integral_fintype Integrable.of_finite]; rfl
     simp_rw [heq]
-    simpa [add_zero] using
-      (hcont.continuousAt (x := 0)).tendsto.mono_left (nhdsWithin_le_nhds (s := Set.Ioi 0))
+    have h := (hcont.continuousAt (x := 0)).tendsto.mono_left
+      (nhdsWithin_le_nhds (s := Set.Ioi 0))
+    rw [integral_fintype Integrable.of_finite]
+    simpa [Function.comp_def, add_zero, one_div, smul_eq_mul] using h
   have hle_abs := le_of_tendsto_of_tendsto h1 h2 (by
     filter_upwards [self_mem_nhdsWithin] with ε (hε : 0 < ε)
     exact hpos_case (fun y ↦ |f y| + ε) fun y ↦ by linarith [abs_nonneg (f y)])
@@ -2201,20 +2225,22 @@ theorem gross_hypercube_lsi_of_hc (n : ℕ) {c : ℝ} (hc : 0 < c)
         (M t) ^ (1 / (1 + Real.exp (2 * t / c))) ≤ (M 0) ^ (1 / (2 : ℝ)) := fun t ht ↦ by
       have hbound := hhc t ht.1 h
       have hnn : ∀ x, 0 ≤ boolNoiseOp n (Real.exp (-t)) h x := fun x ↦ by
-        haveI : ∀ i : Fin n, IsProbabilityMeasure (berBias (x i) (Real.exp (-t))) := fun i ↦
+        have : ∀ i : Fin n, IsProbabilityMeasure (berBias (x i) (Real.exp (-t))) := fun i ↦
           isProbBerBias (x i) ⟨by linarith [Real.exp_pos (-t)],
             Real.exp_le_one_iff.mpr (by linarith [ht.1])⟩
         exact integral_nonneg fun y ↦ (hh y).le
-      have hL : (∫ x, |boolNoiseOp n (Real.exp (-t)) h x| ^ qt t ∂γ) ^ (1 / qt t) =
-          (M t) ^ (1 / qt t) := by
-        dsimp only [M]; congr 1
+      dsimp only [γ] at hbound
+      have hL : (∫ x, |boolNoiseOp n (Real.exp (-t)) h x| ^ (1 + Real.exp (2 * t / c)) ∂γ) ^
+            (1 / (1 + Real.exp (2 * t / c))) =
+          (M t) ^ (1 / (1 + Real.exp (2 * t / c))) := by
+        dsimp only [M, qt]; congr 1
         exact integral_congr_ae (ae_of_all _ fun x ↦ by
           dsimp only; rw [abs_of_nonneg (hnn x), hu_eq t ht.1 x])
       have hR : (∫ x, |h x| ^ (2 : ℝ) ∂γ) ^ (1 / (2 : ℝ)) = (M 0) ^ (1 / (2 : ℝ)) := by
         rw [hM0_eq]; congr 1
         exact integral_congr_ae (ae_of_all _ fun x ↦ by
           dsimp only; rw [abs_of_pos (hh x)]; norm_cast)
-      rwa [hL, hR] at hbound
+      exact hL ▸ hR ▸ hbound
     have hres := gross_lsi_of_hypercontractivity hc one_pos hM0_pos hM_d0 hhc_t
     rwa [hM0_eq] at hres
   have h1 : Tendsto (fun ε : ℝ ↦
@@ -2231,11 +2257,11 @@ theorem gross_hypercube_lsi_of_hc (n : ℕ) {c : ℝ} (hc : 0 < c)
     have hsum1 : Tendsto (fun ε : ℝ ↦ ∫ x, (|g x| + ε) ^ 2 * Real.log ((|g x| + ε) ^ 2) ∂γ)
         (𝓝[>] 0) (𝓝 (∫ x, g x ^ 2 * Real.log (g x ^ 2) ∂γ)) := by
       simp_rw [integral_fintype Integrable.of_finite]
-      exact tendsto_finset_sum _ fun x _ ↦ (hterm x).const_mul _
+      exact tendsto_finsetSum _ fun x _ ↦ (hterm x).const_mul _
     have hsum2 : Tendsto (fun ε : ℝ ↦ ∫ x, (|g x| + ε) ^ 2 ∂γ)
         (𝓝[>] 0) (𝓝 (∫ x, g x ^ 2 ∂γ)) := by
       simp_rw [integral_fintype Integrable.of_finite]
-      refine tendsto_finset_sum _ fun x _ ↦ ?_
+      refine tendsto_finsetSum _ fun x _ ↦ ?_
       have hc2 : Continuous (fun ε : ℝ ↦ (|g x| + ε) ^ 2) :=
         (continuous_const.add continuous_id).pow 2
       simpa [add_zero, sq_abs] using
@@ -2439,7 +2465,10 @@ private lemma ou_hasDerivAt_space_bdd {r : ℝ} (hr : 0 < r) {φ : ℝ → ℝ} 
       (measurable_gaussianPDF 0 1) (ae_of_all _ fun _ ↦ gaussianPDF_lt_top)]
     have h1 : (fun z : ℝ ↦ (gaussianPDF 0 1 z).toReal • (φ (c * y + s * z) * ψ z)) =
         fun z ↦ φ (c * y + s * z) * (ψ z * pdf z) := funext fun z ↦ by
-      rw [smul_eq_mul, gaussianPDF, ENNReal.toReal_ofReal (gaussianPDFReal_nonneg 0 1 z)]; ring
+      rw [smul_eq_mul, gaussianPDF, ENNReal.toReal_ofReal (gaussianPDFReal_nonneg 0 1 z)]
+      change gaussianPDFReal 0 1 z * (φ (c * y + s * z) * ψ z) =
+        φ (c * y + s * z) * (ψ z * gaussianPDFReal 0 1 z)
+      ring
     rw [h1]
     have hsc : ∫ z : ℝ, φ (c * y + s * z) * (ψ z * pdf z) =
         s⁻¹ * ∫ w : ℝ, φ (c * y + w) * (ψ (w / s) * pdf (w / s)) := by
@@ -2455,8 +2484,8 @@ private lemma ou_hasDerivAt_space_bdd {r : ℝ} (hr : 0 < r) {φ : ℝ → ℝ} 
   have hcore : Integrable (fun u : ℝ ↦
       (|u| + c) / s * Real.exp (-(u ^ 2 / (4 * s ^ 2)))) volume := by
     have h1 : Integrable (fun u : ℝ ↦ Real.exp (-(u ^ 2 / (4 * s ^ 2)))) volume := by
-      simpa [show (4 * s ^ 2)⁻¹ = 1 / (4 * s ^ 2) by ring, mul_comm, div_eq_mul_inv]
-        using integrable_exp_neg_mul_sq (by positivity : 0 < (4 * s ^ 2)⁻¹)
+      have h0 := integrable_exp_neg_mul_sq (by positivity : 0 < (4 * s ^ 2)⁻¹)
+      exact h0.congr (ae_of_all _ fun u ↦ congrArg Real.exp (by ring))
     have h2 : Integrable (fun u : ℝ ↦ |u| * Real.exp (-(u ^ 2 / (4 * s ^ 2)))) volume := by
       have hg := integrable_exp_neg_mul_sq (by positivity : 0 < (8 * s ^ 2)⁻¹)
       refine (hg.const_mul (4 * s)).mono' (by fun_prop) (ae_of_all _ fun u ↦ by
@@ -2475,7 +2504,8 @@ private lemma ou_hasDerivAt_space_bdd {r : ℝ} (hr : 0 < r) {φ : ℝ → ℝ} 
             -(8 * s ^ 2)⁻¹ * u ^ 2 by field_simp [hs_pos.ne']; ring] at hm
         have := mul_le_mul_of_nonneg_left hm (by positivity : 0 ≤ 4 * s)
         field_simp [hs_pos.ne'] at this ⊢; linarith)
-    exact ((h2.add (h1.const_mul c)).div_const s).congr (ae_of_all _ fun u ↦ by ring)
+    exact ((h2.add (h1.const_mul c)).div_const s).congr (ae_of_all _ fun u ↦ by
+      dsimp only [Pi.add_apply]; ring)
   have hd_int := (hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := volume)
     (F := fun y w ↦ φ w * (1 * pdf ((w - c * y) / s)))
     (F' := fun y w ↦ (c / s) * (φ w * ((w - c * y) / s * pdf ((w - c * y) / s))))
@@ -2484,10 +2514,11 @@ private lemma ou_hasDerivAt_space_bdd {r : ℝ} (hr : 0 < r) {φ : ℝ → ℝ} 
         Real.exp (-((w - c * x) ^ 2 / (4 * s ^ 2)) + c ^ 2 / (2 * s ^ 2))))
     (Metric.ball_mem_nhds x one_pos)
     (Eventually.of_forall fun y ↦
-      (hφm.mul (measurable_stdGpdf.comp
-        ((measurable_id.sub measurable_const).div_const s))).aestronglyMeasurable)
+      (hφm.mul (measurable_const.mul (measurable_stdGpdf.comp
+        ((measurable_id.sub measurable_const).div_const s)))).aestronglyMeasurable)
     (((hpdf_int.comp_div hs_pos.ne').comp_sub_right (c * x) |>.const_mul B).mono'
-      (hφm.mul (by exact measurable_stdGpdf.comp (by fun_prop))).aestronglyMeasurable
+      (hφm.mul (measurable_const.mul (measurable_stdGpdf.comp
+        ((measurable_id.sub measurable_const).div_const s)))).aestronglyMeasurable
       (ae_of_all _ fun w ↦ by
         rw [Real.norm_eq_abs, abs_mul, one_mul, abs_of_pos (hpdf_pos _)]
         exact mul_le_mul_of_nonneg_right (hB w) (hpdf_pos _).le))
@@ -2517,10 +2548,12 @@ private lemma ou_hasDerivAt_space_bdd {r : ℝ} (hr : 0 < r) {φ : ℝ → ℝ} 
             ((w - c * y) / s) ^ 2 / 2 := by
           rw [div_pow]; field_simp [hs_pos.ne']; linarith
         linarith
+      have hsqpi : (0 : ℝ) ≤ (Real.sqrt (2 * Real.pi))⁻¹ := by positivity
       have hstep := mul_le_mul (hB w) (mul_le_mul (div_le_div_of_nonneg_right hd_y hs_pos.le)
-        (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr hexp_le) (by positivity))
+        (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr hexp_le) hsqpi)
         (by positivity) (by positivity)) (by positivity) hB_nn
-      exact (mul_le_mul_of_nonneg_left hstep (by positivity)).trans_eq (by ring))
+      exact le_trans (mul_le_mul_of_nonneg_left hstep (div_pos hc_pos hs_pos).le)
+        (le_of_eq (by ring)))
     (((hcore.comp_sub_right (c * x)).const_mul
       ((c / s) * B * (Real.sqrt (2 * Real.pi))⁻¹ *
         Real.exp (c ^ 2 / (2 * s ^ 2)))).congr (ae_of_all _ fun w ↦ by
@@ -2528,12 +2561,14 @@ private lemma ou_hasDerivAt_space_bdd {r : ℝ} (hr : 0 < r) {φ : ℝ → ℝ} 
     (ae_of_all _ fun w y _ ↦ by
       have hinner : HasDerivAt (fun u : ℝ ↦ (w - c * u) / s) (-c / s) y :=
         (((hasDerivAt_const y w).sub ((hasDerivAt_id y).const_mul c)).div_const s).congr_deriv
-          (by dsimp only [id_eq]; ring)
+          (by ring)
       exact (((hpdf_d _).comp y hinner).const_mul (φ w)).congr_deriv (by ring)
-        |>.congr_of_eventuallyEq (Eventually.of_forall fun _ ↦ by ring))).2
+        |>.congr_of_eventuallyEq (Eventually.of_forall fun _ ↦ by
+          change φ w * (1 * pdf ((w - c * _) / s)) = φ w * pdf ((w - c * _) / s); ring))).2
   have hres := ((hd_int.const_mul s⁻¹).congr_of_eventuallyEq (Eventually.of_forall fun y ↦ by
     simpa [mul_one] using hchg (fun _ ↦ 1) y)).congr_deriv (by
-      rw [integral_const_mul, hchg id x]; ring)
+      have h1 := hchg id x; dsimp only [id_eq] at h1
+      rw [integral_const_mul, ← mul_assoc, mul_comm s⁻¹ (c / s), mul_assoc, ← h1])
   have hbd : |(c / s) * ∫ z, φ (c * x + s * z) * z ∂(gaussianReal 0 1)| ≤ (c / s) * B := by
     rw [abs_mul, abs_of_pos (div_pos hc_pos hs_pos)]
     refine mul_le_mul_of_nonneg_left ?_ (div_pos hc_pos hs_pos).le
@@ -2583,7 +2618,10 @@ private lemma ou_hasDerivAt_space_second_bdd {r : ℝ} (hr : 0 < r) {φ : ℝ �
       (measurable_gaussianPDF 0 1) (ae_of_all _ fun _ ↦ gaussianPDF_lt_top)]
     have h1 : (fun z : ℝ ↦ (gaussianPDF 0 1 z).toReal • (φ (c * y + s * z) * ψ z)) =
         fun z ↦ φ (c * y + s * z) * (ψ z * pdf z) := funext fun z ↦ by
-      rw [smul_eq_mul, gaussianPDF, ENNReal.toReal_ofReal (gaussianPDFReal_nonneg 0 1 z)]; ring
+      rw [smul_eq_mul, gaussianPDF, ENNReal.toReal_ofReal (gaussianPDFReal_nonneg 0 1 z)]
+      change gaussianPDFReal 0 1 z * (φ (c * y + s * z) * ψ z) =
+        φ (c * y + s * z) * (ψ z * gaussianPDFReal 0 1 z)
+      ring
     rw [h1]
     have hsc : ∫ z : ℝ, φ (c * y + s * z) * (ψ z * pdf z) =
         s⁻¹ * ∫ w : ℝ, φ (c * y + w) * (ψ (w / s) * pdf (w / s)) := by
@@ -2595,17 +2633,28 @@ private lemma ou_hasDerivAt_space_second_bdd {r : ℝ} (hr : 0 < r) {φ : ℝ �
       (fun w : ℝ ↦ φ w * (ψ ((w - c * y) / s) * pdf ((w - c * y) / s))) (c * y)
     simp only [add_sub_cancel_left] at htr; rw [hsc, htr]
   have h1d_abs : Integrable (fun z : ℝ ↦ |z| * pdf z) volume := by
-    have h := (integrable_withDensity_iff (μ := volume) (measurable_gaussianPDF 0 1)
-      (ae_of_all _ fun _ ↦ gaussianPDF_lt_top) (f := fun z : ℝ ↦ |z|)).mp
-      (by simpa [gaussianReal_of_var_ne_zero 0 one_ne_zero] using integrable_abs_std_gauss)
-    exact h.congr (ae_of_all _ fun z ↦ by
-      simp [pdf, stdGpdf, gaussianPDF, ENNReal.toReal_ofReal (gaussianPDFReal_nonneg 0 1 z)])
+    have hg := integrable_exp_neg_mul_sq (by positivity : 0 < (4 : ℝ)⁻¹)
+    refine (hg.const_mul (2 * (Real.sqrt (2 * Real.pi))⁻¹)).mono'
+      (continuous_abs.measurable.mul measurable_stdGpdf).aestronglyMeasurable
+      (ae_of_all _ fun z ↦ by
+        rw [Real.norm_eq_abs, abs_mul, abs_abs, abs_of_pos (hpdf_pos z), hpdf_eq]
+        have hpoly : |z| / 2 ≤ Real.exp (z ^ 2 / 4) := by
+          have : |z| / 2 ≤ z ^ 2 / 4 + 1 := by
+            by_cases h1 : |z| ≤ 2
+            · linarith [show 0 ≤ z ^ 2 / 4 by positivity]
+            · push Not at h1; nlinarith [sq_nonneg (|z| - 2), sq_abs z]
+          exact this.trans (Real.add_one_le_exp _)
+        have hm := mul_le_mul_of_nonneg_right hpoly (Real.exp_pos (-z ^ 2 / 2)).le
+        rw [← Real.exp_add, show z ^ 2 / 4 + -z ^ 2 / 2 = -(4 : ℝ)⁻¹ * z ^ 2 by ring] at hm
+        have h2 := mul_le_mul_of_nonneg_left hm
+          (by positivity : 0 ≤ 2 * (Real.sqrt (2 * Real.pi))⁻¹)
+        linarith)
   have hcore : Integrable (fun u : ℝ ↦
       ((|u| + c) / s) ^ 2 * Real.exp (-(u ^ 2 / (4 * s ^ 2))) +
         Real.exp (-(u ^ 2 / (4 * s ^ 2)))) volume := by
     have h1 : Integrable (fun u : ℝ ↦ Real.exp (-(u ^ 2 / (4 * s ^ 2)))) volume := by
-      simpa [show (4 * s ^ 2)⁻¹ = 1 / (4 * s ^ 2) by ring, mul_comm, div_eq_mul_inv]
-        using integrable_exp_neg_mul_sq (by positivity : 0 < (4 * s ^ 2)⁻¹)
+      have h0 := integrable_exp_neg_mul_sq (by positivity : 0 < (4 * s ^ 2)⁻¹)
+      exact h0.congr (ae_of_all _ fun u ↦ congrArg Real.exp (by ring))
     have h2 : Integrable (fun u : ℝ ↦ u ^ 2 * Real.exp (-(u ^ 2 / (4 * s ^ 2)))) volume := by
       have hg := integrable_exp_neg_mul_sq (by positivity : 0 < (8 * s ^ 2)⁻¹)
       refine (hg.const_mul (8 * s ^ 2)).mono' (by fun_prop) (ae_of_all _ fun u ↦ by
@@ -2624,7 +2673,12 @@ private lemma ou_hasDerivAt_space_second_bdd {r : ℝ} (hr : 0 < r) {φ : ℝ �
         have hsq : ((|u| + c) / s) ^ 2 ≤ 2 * u ^ 2 / s ^ 2 + 2 * c ^ 2 / s ^ 2 := by
           rw [div_pow]; field_simp [hs_pos.ne']; nlinarith [sq_nonneg (|u| - c), sq_abs u]
         dsimp only [Pi.add_apply]
-        linarith [mul_le_mul_of_nonneg_right hsq (Real.exp_pos (-(u ^ 2 / (4 * s ^ 2)))).le])
+        have hm := mul_le_mul_of_nonneg_right hsq (Real.exp_pos (-(u ^ 2 / (4 * s ^ 2)))).le
+        have hrw : (2 * u ^ 2 / s ^ 2 + 2 * c ^ 2 / s ^ 2) * Real.exp (-(u ^ 2 / (4 * s ^ 2))) =
+            2 / s ^ 2 * (u ^ 2 * Real.exp (-(u ^ 2 / (4 * s ^ 2)))) +
+              2 * c ^ 2 / s ^ 2 * Real.exp (-(u ^ 2 / (4 * s ^ 2))) := by ring
+        have he_nn : 0 ≤ Real.exp (-(u ^ 2 / (4 * s ^ 2))) := (Real.exp_pos _).le
+        linarith)
   have hd_int := (hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := volume)
     (F := fun y w ↦ φ w * ((w - c * y) / s * pdf ((w - c * y) / s)))
     (F' := fun y w ↦ (c / s) * (φ w * (((w - c * y) / s) ^ 2 - 1) * pdf ((w - c * y) / s)))
@@ -2633,14 +2687,18 @@ private lemma ou_hasDerivAt_space_second_bdd {r : ℝ} (hr : 0 < r) {φ : ℝ �
         Real.exp (-((w - c * x) ^ 2 / (4 * s ^ 2)) + c ^ 2 / (2 * s ^ 2))))
     (Metric.ball_mem_nhds x one_pos)
     (Eventually.of_forall fun y ↦
-      (hφm.mul (measurable_stdGpdf.comp
-        ((measurable_id.sub measurable_const).div_const s))).aestronglyMeasurable)
+      (hφm.mul (((measurable_id.sub measurable_const).div_const s).mul
+        (measurable_stdGpdf.comp
+          ((measurable_id.sub measurable_const).div_const s)))).aestronglyMeasurable)
     ((((h1d_abs.comp_div hs_pos.ne').comp_sub_right (c * x)).const_mul B).mono'
-      (hφm.mul (by exact measurable_stdGpdf.comp (by fun_prop))).aestronglyMeasurable
+      (hφm.mul (((measurable_id.sub measurable_const).div_const s).mul
+        (measurable_stdGpdf.comp
+          ((measurable_id.sub measurable_const).div_const s)))).aestronglyMeasurable
       (ae_of_all _ fun w ↦ by
         rw [Real.norm_eq_abs, abs_mul, abs_mul, abs_of_pos (hpdf_pos _), abs_div,
           abs_of_pos hs_pos]
-        exact mul_le_mul_of_nonneg_right (hB w) (by positivity)))
+        exact mul_le_mul_of_nonneg_right (hB w)
+          (mul_nonneg (div_nonneg (abs_nonneg _) hs_pos.le) (hpdf_pos _).le)))
     (measurable_const.mul
       ((hφm.mul ((((measurable_id.sub measurable_const).div_const s).pow_const 2).sub
         measurable_const)).mul
@@ -2672,22 +2730,42 @@ private lemma ou_hasDerivAt_space_second_bdd {r : ℝ} (hr : 0 < r) {φ : ℝ �
             ((w - c * y) / s) ^ 2 / 2 := by
           rw [div_pow]; field_simp [hs_pos.ne']; linarith
         linarith
+      have hsqpi : (0 : ℝ) ≤ (Real.sqrt (2 * Real.pi))⁻¹ := by positivity
       have hstep := mul_le_mul (mul_le_mul (hB w) hpoly (abs_nonneg _) hB_nn)
-        (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr hexp_le) (by positivity))
+        (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr hexp_le) hsqpi)
         (by positivity) (by positivity)
-      exact (mul_le_mul_of_nonneg_left hstep (by positivity)).trans_eq (by ring))
+      exact le_trans (mul_le_mul_of_nonneg_left hstep (div_pos hc_pos hs_pos).le)
+        (le_of_eq (by ring)))
     (((hcore.comp_sub_right (c * x)).const_mul
       ((c / s) * B * (Real.sqrt (2 * Real.pi))⁻¹ * Real.exp (c ^ 2 / (2 * s ^ 2)))).congr
-      (ae_of_all _ fun w ↦ by rw [Real.exp_add]; ring))
+      (ae_of_all _ fun w ↦ by dsimp only [Function.comp_def]; rw [Real.exp_add]; ring))
     (ae_of_all _ fun w y _ ↦ by
       have hinner : HasDerivAt (fun u : ℝ ↦ (w - c * u) / s) (-c / s) y :=
         (((hasDerivAt_const y w).sub ((hasDerivAt_id y).const_mul c)).div_const s).congr_deriv
-          (by dsimp only [id_eq]; ring)
+          (by ring)
       exact (((hinner.mul ((hpdf_d _).comp y hinner))).const_mul (φ w)).congr_deriv
-        (by ring))).2
-  have hres := ((hd_int.const_mul ((c / s) * s⁻¹)).congr_of_eventuallyEq
-    (Eventually.of_forall fun y ↦ by rw [hchg id y]; ring)).congr_deriv (by
-      rw [integral_const_mul, hchg (fun z ↦ z ^ 2 - 1) x]; ring_nf; rfl)
+        (by change φ w * (-c / s * pdf ((w - c * y) / s) +
+              (w - c * y) / s * (-((w - c * y) / s) * pdf ((w - c * y) / s) * (-c / s))) =
+            c / s * (φ w * (((w - c * y) / s) ^ 2 - 1) * pdf ((w - c * y) / s)); ring))).2
+  have hres : HasDerivAt (fun y ↦ (c / s) * ∫ z, φ (c * y + s * z) * z ∂(gaussianReal 0 1))
+      ((c / s) ^ 2 * ∫ z, φ (c * x + s * z) * (z ^ 2 - 1) ∂(gaussianReal 0 1)) x := by
+    refine ((hd_int.const_mul ((c / s) * s⁻¹)).congr_of_eventuallyEq
+      (Eventually.of_forall fun y ↦ by
+        have h1 := hchg id y; dsimp only [id_eq] at h1
+        change (c / s) * ∫ z, φ (c * y + s * z) * z ∂(gaussianReal 0 1) =
+          (c / s) * s⁻¹ * ∫ w, φ w * ((w - c * y) / s * pdf ((w - c * y) / s))
+        rw [h1, mul_assoc])).congr_deriv ?_
+    have h2 := hchg (fun z ↦ z ^ 2 - 1) x
+    have hassoc : (fun a ↦ φ a * (((a - c * x) / s) ^ 2 - 1) * pdf ((a - c * x) / s)) =
+        fun a ↦ φ a * ((((a - c * x) / s) ^ 2 - 1) * pdf ((a - c * x) / s)) :=
+      funext fun _ ↦ by ring
+    rw [integral_const_mul, hassoc]
+    calc (c / s) * s⁻¹ * ((c / s) *
+            ∫ a, φ a * ((((a - c * x) / s) ^ 2 - 1) * pdf ((a - c * x) / s)))
+        = (c / s) ^ 2 *
+            (s⁻¹ * ∫ a, φ a * ((((a - c * x) / s) ^ 2 - 1) * pdf ((a - c * x) / s))) := by ring
+      _ = (c / s) ^ 2 * ∫ z, φ (c * x + s * z) * (z ^ 2 - 1) ∂(gaussianReal 0 1) := by
+            rw [← h2]
   have hbd : |(c / s) ^ 2 * ∫ z, φ (c * x + s * z) * (z ^ 2 - 1) ∂(gaussianReal 0 1)| ≤
       2 * (c / s) ^ 2 * B := by
     have hfi : Integrable (fun z : ℝ ↦ |φ (c * x + s * z) * (z ^ 2 - 1)|) (gaussianReal 0 1) :=
@@ -2717,6 +2795,11 @@ for all `d : ℕ`, `1 ≤ p ≤ q < ∞`, `t ≥ 0` (with `e^{-2t} ≤ (p - 1) /
 `¬(p = 1 ∧ q = 1)`), and any `f : (Fin d → ℝ) → ℝ` with `MemLp f (ENNReal.ofReal p) γ_d`, we have
 `MemLp (ouSemigroupPi d t f) (ENNReal.ofReal q) γ_d` and
 `(∫ |ouSemigroupPi d t f| ^ q ∂γ_d)^{1/q} ≤ (∫ |f| ^ p ∂γ_d)^{1/p}`. -/
+private lemma measurable_ou_shift {d : ℕ} (c s : ℝ) (x : Fin d → ℝ) :
+    Measurable (fun z : Fin d → ℝ ↦ fun j ↦ c * x j + s * z j) :=
+  measurable_pi_iff.mpr fun j ↦
+    measurable_const.add (measurable_const.mul (measurable_pi_apply j))
+
 theorem nelson_ou_hypercontractivity_pi_lp (d : ℕ) {p q t : ℝ} (hp : 1 ≤ p) (hpq : p ≤ q)
     (ht : 0 ≤ t)
     (hsharp : if p = 1 ∧ q = 1 then True else Real.exp (-2 * t) ≤ (p - 1) / (q - 1))
@@ -2745,15 +2828,19 @@ theorem nelson_ou_hypercontractivity_pi_lp (d : ℕ) {p q t : ℝ} (hp : 1 ≤ p
     let g0 : (Fin d → ℝ) → ℝ := hg.aestronglyMeasurable.mk g
     have hg0_m : Measurable g0 := hg.aestronglyMeasurable.stronglyMeasurable_mk.measurable
     have hg_ae : g =ᵐ[γ] g0 := hg.aestronglyMeasurable.ae_eq_mk
+    have hΦ_m : Measurable (fun p : (Fin d → ℝ) × (Fin d → ℝ) ↦
+        fun i ↦ c * p.1 i + s * p.2 i) :=
+      measurable_pi_iff.mpr fun i ↦
+        (measurable_const.mul ((measurable_pi_apply i).comp measurable_fst)).add
+        (measurable_const.mul ((measurable_pi_apply i).comp measurable_snd))
     have hcomp_ae : (fun p : (Fin d → ℝ) × (Fin d → ℝ) ↦ g (fun i ↦ c * p.1 i + s * p.2 i))
         =ᵐ[γ.prod γ] fun p ↦ g0 (fun i ↦ c * p.1 i + s * p.2 i) :=
-      ae_of_ae_map (f := fun p : (Fin d → ℝ) × (Fin d → ℝ) ↦
-          fun i ↦ c * p.1 i + s * p.2 i) (by fun_prop) (by rwa [hmap_ou])
+      ae_of_ae_map (p := fun y ↦ g y = g0 y) hΦ_m.aemeasurable (by rwa [hmap_ou])
     have hg_r_int : Integrable (fun x ↦ |g x| ^ r) γ := by
       have h := hg.integrable_norm_rpow (ENNReal.ofReal_pos.mpr hr0).ne' ENNReal.ofReal_ne_top
       simpa [Real.norm_eq_abs, ENNReal.toReal_ofReal hr0.le] using h
     have hg0_r_int : Integrable (fun x ↦ |g0 x| ^ r) γ :=
-      hg_r_int.congr (hg_ae.mono fun x hx ↦ by rw [hx])
+      hg_r_int.congr (hg_ae.mono fun x hx ↦ by dsimp only; rw [hx])
     have hg_1_int : Integrable g γ :=
       hg.integrable (by
         calc (1 : ℝ≥0∞) = ENNReal.ofReal 1 := by simp
@@ -2790,22 +2877,29 @@ theorem nelson_ou_hypercontractivity_pi_lp (d : ℕ) {p q t : ℝ} (hp : 1 ≤ p
         (hpt_jensen.mono fun x hx ↦ by
           rw [Real.norm_eq_abs, abs_of_nonneg (Real.rpow_nonneg (abs_nonneg _) _)]; exact hx)
     have hP_r_int : Integrable (fun x ↦ |ouSemigroupPi d t g x| ^ r) γ :=
-      hP0_r_int.congr (hP_ae.symm.mono fun x hx ↦ by rw [hx])
+      hP0_r_int.congr (hP_ae.symm.mono fun x hx ↦ by dsimp only; rw [hx])
     have hP_mem : MemLp (ouSemigroupPi d t g) (ENNReal.ofReal r) γ :=
       (integrable_norm_rpow_iff (hP0_m.aestronglyMeasurable.congr hP_ae.symm)
         (ENNReal.ofReal_pos.mpr hr0).ne' ENNReal.ofReal_ne_top).mp
         (by simpa [Real.norm_eq_abs, ENNReal.toReal_ofReal hr0.le] using hP_r_int)
     have hle_int : ∫ x, |ouSemigroupPi d t g x| ^ r ∂γ ≤ ∫ x, |g x| ^ r ∂γ := by
-      rw [integral_congr_ae (hP_ae.mono fun x hx ↦ by rw [hx]),
-        integral_congr_ae (hg_ae.mono fun x hx ↦ by rw [hx])]
+      have heq1 : ∫ x, |ouSemigroupPi d t g x| ^ r ∂γ = ∫ x, |ouSemigroupPi d t g0 x| ^ r ∂γ :=
+        integral_congr_ae (hP_ae.mono fun x hx ↦ by dsimp only; rw [hx])
+      have heq2 : ∫ x, |g x| ^ r ∂γ = ∫ x, |g0 x| ^ r ∂γ :=
+        integral_congr_ae (hg_ae.mono fun x hx ↦ by dsimp only; rw [hx])
+      rw [heq1, heq2]
       exact (integral_mono_ae hP0_r_int hprod_r.integral_prod_left hpt_jensen).trans_eq
-        (by rw [← integral_prod _ hprod_r, hmp_ou.integral_comp' (fun y ↦ |g0 y| ^ r)])
+        (by
+          rw [← integral_prod _ hprod_r]
+          have h := integral_map (μ := γ.prod γ) hΦ_m.aemeasurable
+            ((continuous_abs.measurable.comp hg0_m).pow_const r).aestronglyMeasurable
+          rw [hmap_ou] at h; exact h.symm)
     exact ⟨hae_int, hP_mem,
       Real.rpow_le_rpow (integral_nonneg fun _ ↦ Real.rpow_nonneg (abs_nonneg _) _) hle_int
         (by positivity)⟩
   by_cases h11 : p = 1 ∧ q = 1
   · rcases h11 with ⟨rfl, rfl⟩; exact (hlp_contract le_rfl hf).2
-  have hsharp' : Real.exp (-2 * t) ≤ (p - 1) / (q - 1) := by rwa [if_neg h11] at hsharp
+  have hsharp' : Real.exp (-2 * t) ≤ (p - 1) / (q - 1) := by rwa [ite_eq_right h11] at hsharp
   have hq_gt : 1 < q := by
     by_contra h; push Not at h
     have hq1 : q = 1 := le_antisymm h (hp.trans hpq)
@@ -2860,10 +2954,9 @@ theorem nelson_ou_hypercontractivity_pi_lp (d : ℕ) {p q t : ℝ} (hp : 1 ≤ p
               ((measurable_pi_apply j).comp measurable_snd)))).stronglyMeasurable).measurable).add
           measurable_const
       have hh_bd : ∀ x, ε ≤ h x ∧ h x ≤ M + ε := fun x ↦ by
-        have hi := bdd_int_abs γ (hg_m.comp (measurable_pi_iff.mpr fun j ↦
-          (measurable_const (a := cδ * x j)).add
-            ((measurable_const (a := sδ)).mul (measurable_pi_apply j)))) fun _ ↦ hg_abs _
+        have hi := bdd_int_abs γ (hg_m.comp (measurable_ou_shift cδ sδ x)) fun _ ↦ hg_abs _
         have havg := avg_Icc_of_bd γ hi fun _ ↦ hg_bd _
+        dsimp only [Function.comp_def, cδ, sδ] at havg
         exact ⟨by dsimp only [h, ouSemigroupPi]; linarith [havg.1],
           by dsimp only [h, ouSemigroupPi]; linarith [havg.2]⟩
       let h1 : Fin d → (Fin d → ℝ) → ℝ := fun i x ↦
@@ -2945,9 +3038,10 @@ theorem nelson_ou_hypercontractivity_pi_lp (d : ℕ) {p q t : ℝ} (hp : 1 ≤ p
               (Eventually.of_forall fun y ↦ (hFm y).aestronglyMeasurable)
               (bdd_int_abs _ (hFm (x i)) fun w ↦
                 abs_integral_le_integral_abs.trans
-                  ((integral_mono (bdd_int_abs _ ((hφm _).comp (by fun_prop))
+                  ((integral_mono (bdd_int_abs _ ((hφm _).comp
+                    (measurable_const.add (measurable_const.mul measurable_id)))
                     fun _ ↦ hg_abs _).abs (integrable_const M) fun _ ↦ hg_abs _).trans_eq
-                    (by simp)))
+                    (by rw [integral_const, probReal_univ, one_smul])))
               hF'm.aestronglyMeasurable
               (ae_of_all _ fun w y _ ↦ by
                 rw [Real.norm_eq_abs]
@@ -2960,9 +3054,7 @@ theorem nelson_ou_hypercontractivity_pi_lp (d : ℕ) {p q t : ℝ} (hp : 1 ≤ p
             rw [integral_const_mul]; dsimp only [h1]; congr 1
             have hg1_i : Integrable (fun z : Fin (k + 1) → ℝ ↦
                 g (fun j ↦ cδ * x j + sδ * z j) * z i) γ :=
-              ((hiz_pi i).const_mul M).mono' ((hg_m.comp (measurable_pi_iff.mpr fun j ↦
-                (measurable_const (a := cδ * x j)).add
-                  ((measurable_const (a := sδ)).mul (measurable_pi_apply j)))).mul
+              ((hiz_pi i).const_mul M).mono' ((hg_m.comp (measurable_ou_shift cδ sδ x)).mul
                 (measurable_pi_apply i)).aestronglyMeasurable
                 (ae_of_all _ fun z ↦ by
                   rw [Real.norm_eq_abs, abs_mul]
@@ -3085,9 +3177,7 @@ theorem nelson_ou_hypercontractivity_pi_lp (d : ℕ) {p q t : ℝ} (hp : 1 ≤ p
             rw [integral_const_mul]; dsimp only [h2]; congr 1
             have hg2_i : Integrable (fun z : Fin (k + 1) → ℝ ↦
                 g (fun j ↦ cδ * x j + sδ * z j) * ((z i) ^ 2 - 1)) γ :=
-              ((hiz2_pi i).const_mul M).mono' ((hg_m.comp (measurable_pi_iff.mpr fun j ↦
-                (measurable_const (a := cδ * x j)).add
-                  ((measurable_const (a := sδ)).mul (measurable_pi_apply j)))).mul
+              ((hiz2_pi i).const_mul M).mono' ((hg_m.comp (measurable_ou_shift cδ sδ x)).mul
                 (((measurable_pi_apply i).pow_const 2).sub measurable_const)).aestronglyMeasurable
                 (ae_of_all _ fun z ↦ by
                   rw [Real.norm_eq_abs, abs_mul]
@@ -3137,8 +3227,9 @@ theorem nelson_ou_hypercontractivity_pi_lp (d : ℕ) {p q t : ℝ} (hp : 1 ≤ p
           have hmp := (measurePreserving_piFinSuccAbove
             (fun _ : Fin (k + 1) ↦ gaussianReal 0 (1 : ℝ≥0)) i).symm e
           have hiz1_i : ∫ z : Fin (k + 1) → ℝ, |z i| ∂γ ≤ 1 := by
-            rw [← hmp.integral_comp' (fun z : Fin (k + 1) → ℝ ↦ |z i|),
-              integral_prod _ (hmp.integrable_comp_of_integrable (hiz_pi i))]
+            rw [← hmp.integral_comp' (fun z : Fin (k + 1) → ℝ ↦ |z i|)]
+            rw [integral_prod (f := fun q : ℝ × (Fin k → ℝ) ↦ |e.symm q i|)
+              (hmp.integrable_comp_of_integrable (hiz_pi i))]
             have : (fun a : ℝ ↦ ∫ w : Fin k → ℝ, |e.symm (a, w) i|
                 ∂(Measure.pi fun _ : Fin k ↦ gaussianReal 0 1)) = fun a ↦ |a| :=
               funext fun a ↦ by
@@ -3149,9 +3240,7 @@ theorem nelson_ou_hypercontractivity_pi_lp (d : ℕ) {p q t : ℝ} (hp : 1 ≤ p
             rw [this]; exact integral_std_gauss_abs_le_one
           have hg1_i : Integrable (fun z : Fin (k + 1) → ℝ ↦
               g (fun j ↦ cδ * x j + sδ * z j) * z i) γ :=
-            ((hiz_pi i).const_mul M).mono' ((hg_m.comp (measurable_pi_iff.mpr fun j ↦
-              (measurable_const (a := cδ * x j)).add
-                ((measurable_const (a := sδ)).mul (measurable_pi_apply j)))).mul
+            ((hiz_pi i).const_mul M).mono' ((hg_m.comp (measurable_ou_shift cδ sδ x)).mul
               (measurable_pi_apply i)).aestronglyMeasurable
               (ae_of_all _ fun z ↦ by
                 rw [Real.norm_eq_abs, abs_mul]
@@ -3173,8 +3262,9 @@ theorem nelson_ou_hypercontractivity_pi_lp (d : ℕ) {p q t : ℝ} (hp : 1 ≤ p
           have hmp := (measurePreserving_piFinSuccAbove
             (fun _ : Fin (k + 1) ↦ gaussianReal 0 (1 : ℝ≥0)) i).symm e
           have hval : ∫ z : Fin (k + 1) → ℝ, ((z i) ^ 2 + 1) ∂γ = 2 := by
-            rw [← hmp.integral_comp' (fun z : Fin (k + 1) → ℝ ↦ (z i) ^ 2 + 1),
-              integral_prod _ (hmp.integrable_comp_of_integrable (hiz2_pi i))]
+            rw [← hmp.integral_comp' (fun z : Fin (k + 1) → ℝ ↦ (z i) ^ 2 + 1)]
+            rw [integral_prod (f := fun q : ℝ × (Fin k → ℝ) ↦ (e.symm q i) ^ 2 + 1)
+              (hmp.integrable_comp_of_integrable (hiz2_pi i))]
             have : (fun a : ℝ ↦ ∫ w : Fin k → ℝ, (e.symm (a, w) i) ^ 2 + 1
                 ∂(Measure.pi fun _ : Fin k ↦ gaussianReal 0 1)) = fun a ↦ a ^ 2 + 1 :=
               funext fun a ↦ by
@@ -3186,9 +3276,7 @@ theorem nelson_ou_hypercontractivity_pi_lp (d : ℕ) {p q t : ℝ} (hp : 1 ≤ p
             rw [this]; exact integral_std_gauss_sq_add_one
           have hg2_i : Integrable (fun z : Fin (k + 1) → ℝ ↦
               g (fun j ↦ cδ * x j + sδ * z j) * ((z i) ^ 2 - 1)) γ :=
-            ((hiz2_pi i).const_mul M).mono' ((hg_m.comp (measurable_pi_iff.mpr fun j ↦
-              (measurable_const (a := cδ * x j)).add
-                ((measurable_const (a := sδ)).mul (measurable_pi_apply j)))).mul
+            ((hiz2_pi i).const_mul M).mono' ((hg_m.comp (measurable_ou_shift cδ sδ x)).mul
               (((measurable_pi_apply i).pow_const 2).sub measurable_const)).aestronglyMeasurable
               (ae_of_all _ fun z ↦ by
                 rw [Real.norm_eq_abs, abs_mul]
@@ -3219,11 +3307,12 @@ theorem nelson_ou_hypercontractivity_pi_lp (d : ℕ) {p q t : ℝ} (hp : 1 ≤ p
             ((measurable_pi_apply j).comp measurable_snd)))).stronglyMeasurable).measurable).add
         measurable_const
     have hgn_bd : ∀ n x, 0 ≤ gn n x ∧ gn n x ≤ M + 1 := fun n x ↦ by
-      have hi := bdd_int_abs γ (hg_m.comp (measurable_pi_iff.mpr fun j ↦
-        (measurable_const (a := Real.exp (-(1 / ((n : ℝ) + 1))) * x j)).add
-          ((measurable_const (a := Real.sqrt (1 - Real.exp (-2 * (1 / ((n : ℝ) + 1)))))).mul
-            (measurable_pi_apply j)))) fun _ ↦ hg_abs _
+      have hi := bdd_int_abs γ
+        (hg_m.comp (measurable_ou_shift (Real.exp (-(1 / ((n : ℝ) + 1))))
+          (Real.sqrt (1 - Real.exp (-2 * (1 / ((n : ℝ) + 1))))) x))
+        fun _ ↦ hg_abs _
       have havg := avg_Icc_of_bd γ hi fun _ ↦ hg_bd _
+      dsimp only [Function.comp_def] at havg
       have h1 : 1 / ((n : ℝ) + 1) ≤ 1 := by rw [div_le_one (by positivity)]; linarith
       exact ⟨by
           dsimp only [gn, ouSemigroupPi]
@@ -3235,10 +3324,8 @@ theorem nelson_ou_hypercontractivity_pi_lp (d : ℕ) {p q t : ℝ} (hp : 1 ≤ p
     have hgn_pt : ∀ x, Tendsto (fun n : ℕ ↦ gn n x) atTop (𝓝 (g x)) := fun x ↦ by
       have h0 : Tendsto (fun n : ℕ ↦ ouSemigroupPi d (1 / ((n : ℝ) + 1)) g x) atTop (𝓝 (g x)) :=
         (tendsto_integral_of_dominated_convergence (fun _ ↦ M)
-          (fun n ↦ (hg_m.comp (measurable_pi_iff.mpr fun j ↦
-            (measurable_const (a := Real.exp (-(1 / ((n : ℝ) + 1))) * x j)).add
-              ((measurable_const (a := Real.sqrt (1 - Real.exp (-2 * (1 / ((n : ℝ) + 1)))))).mul
-                (measurable_pi_apply j)))).aestronglyMeasurable)
+          (fun n ↦ (hg_m.comp (measurable_ou_shift (Real.exp (-(1 / ((n : ℝ) + 1))))
+            (Real.sqrt (1 - Real.exp (-2 * (1 / ((n : ℝ) + 1))))) x)).aestronglyMeasurable)
           (integrable_const M)
           (fun _ ↦ ae_of_all _ fun _ ↦ by rw [Real.norm_eq_abs]; exact hg_abs _)
           (ae_of_all _ fun z ↦ by
@@ -3251,13 +3338,11 @@ theorem nelson_ou_hypercontractivity_pi_lp (d : ℕ) {p q t : ℝ} (hp : 1 ≤ p
                   continuous_const))
             have h := hcont.continuousAt (x := 0) |>.tendsto.comp hinv_t
             simpa [Function.comp_def] using h)).trans_eq (by simp)
-      simpa [add_zero] using h0.add hinv_t
+      simpa [gn, add_zero, one_div] using h0.add hinv_t
     have hPgn_pt : ∀ x, Tendsto (fun n : ℕ ↦ ouSemigroupPi d t (gn n) x) atTop
         (𝓝 (ouSemigroupPi d t g x)) := fun x ↦
       tendsto_integral_of_dominated_convergence (fun _ ↦ M + 1)
-        (fun n ↦ ((hgn_m n).comp (measurable_pi_iff.mpr fun j ↦
-          (measurable_const (a := c * x j)).add
-            ((measurable_const (a := s)).mul (measurable_pi_apply j)))).aestronglyMeasurable)
+        (fun n ↦ ((hgn_m n).comp (measurable_ou_shift c s x)).aestronglyMeasurable)
         (integrable_const (M + 1))
         (fun n ↦ ae_of_all _ fun z ↦ by
           rw [Real.norm_eq_abs, abs_of_nonneg (hgn_bd n _).1]; exact (hgn_bd n _).2)
@@ -3276,11 +3361,13 @@ theorem nelson_ou_hypercontractivity_pi_lp (d : ℕ) {p q t : ℝ} (hp : 1 ≤ p
         (tendsto_integral_of_dominated_convergence (fun _ ↦ (M + 1) ^ q)
           (fun n ↦ ((hPgn_m n).pow_const q).aestronglyMeasurable) (integrable_const _)
           (fun n ↦ ae_of_all _ fun x ↦ by
-            have hi := bdd_int_abs γ ((hgn_m n).comp (measurable_pi_iff.mpr fun j ↦
-              (measurable_const (a := c * x j)).add
-                ((measurable_const (a := s)).mul (measurable_pi_apply j))))
-              fun _ ↦ by rw [abs_of_nonneg (hgn_bd n _).1]; exact (hgn_bd n _).2
+            have hi := bdd_int_abs γ ((hgn_m n).comp (measurable_ou_shift c s x))
+              fun _ ↦ by
+                dsimp only [Function.comp_def]
+                rw [abs_of_nonneg (hgn_bd n _).1]; exact (hgn_bd n _).2
             have havg := avg_Icc_of_bd γ hi fun _ ↦ hgn_bd n _
+            dsimp only [Function.comp_def, c, s] at havg
+            dsimp only [ouSemigroupPi]
             rw [Real.norm_eq_abs, abs_of_nonneg (Real.rpow_nonneg havg.1 _)]
             exact Real.rpow_le_rpow havg.1 havg.2 hq0.le)
           (ae_of_all _ fun x ↦
@@ -3317,11 +3404,11 @@ theorem nelson_ou_hypercontractivity_pi_lp (d : ℕ) {p q t : ℝ} (hp : 1 ≤ p
       have hh_bd : ∀ x, 0 ≤ h x ∧ h x ≤ M := fun x ↦
         ⟨le_max_left _ _, max_le hM_nn (min_le_left _ _)⟩
       have he_le : eLpNorm (g - h) (ENNReal.ofReal p) γ ≤ eLpNorm (g - h0) (ENNReal.ofReal p) γ :=
-        eLpNorm_mono fun x ↦ by
+        eLpNorm_mono (hg_m.sub hh_c.measurable).aestronglyMeasurable fun x ↦ by
           simp only [Pi.sub_apply, Real.norm_eq_abs, h]
           have hg_cl : g x = max 0 (min M (g x)) := by
             rw [min_eq_right (hg_bd x).2, max_eq_right (hg_bd x).1]
-          rw [hg_cl]
+          nth_rw 1 [hg_cl]
           refine (abs_max_sub_max_le_max 0 (min M (g x)) 0 (min M (h0 x))).trans ?_
           rw [sub_self, abs_zero, max_eq_right (abs_nonneg _)]
           refine (abs_min_sub_min_le_max M (g x) M (h0 x)).trans ?_
@@ -3331,26 +3418,29 @@ theorem nelson_ou_hypercontractivity_pi_lp (d : ℕ) {p q t : ℝ} (hp : 1 ≤ p
     have htm : TendstoInMeasure γ h atTop g :=
       tendstoInMeasure_of_tendsto_eLpNorm_of_ne_top (p := ENNReal.ofReal p)
         (ENNReal.ofReal_pos.mpr hp0).ne' ENNReal.ofReal_ne_top
-        (fun n ↦ (hh_c n).aestronglyMeasurable) hg_m.aestronglyMeasurable
-        (tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
+        (tendsto_of_tendsto_of_tendsto_of_le_of_le
+          (g := fun _ : ℕ ↦ (0 : ℝ≥0∞))
+          (h := fun n : ℕ ↦ ENNReal.ofReal (1 / ((n : ℝ) + 1)))
+          tendsto_const_nhds
           (by
-            simpa using ENNReal.continuous_ofReal.continuousAt.tendsto.comp
-              tendsto_one_div_add_atTop_nhds_zero_nat)
-          (fun _ ↦ zero_le _) (fun n ↦ by
-            rw [show h n - g = -(g - h n) by funext x; simp, eLpNorm_neg]; exact hh_e n))
+            have h0 : Tendsto (fun n : ℕ ↦ ENNReal.ofReal (1 / ((n : ℝ) + 1))) atTop
+                (𝓝 (ENNReal.ofReal 0)) :=
+              ENNReal.continuous_ofReal.continuousAt.tendsto.comp
+                tendsto_one_div_add_atTop_nhds_zero_nat
+            simpa using h0)
+          (fun _ ↦ bot_le) (fun n ↦ by
+            rw [show h n - g = -(g - h n) by funext x; simp, eLpNorm_neg]
+            exact hh_e n))
     obtain ⟨ns, _, hns_ae⟩ := htm.exists_seq_tendsto_ae
     have hcomp_ae : ∀ᵐ x ∂γ, ∀ᵐ z ∂γ,
         Tendsto (fun k : ℕ ↦ h (ns k) (fun i ↦ c * x i + s * z i)) atTop
           (𝓝 (g (fun i ↦ c * x i + s * z i))) :=
-      Measure.ae_ae_of_ae_prod (ae_of_ae_map (f := fun p : (Fin d → ℝ) × (Fin d → ℝ) ↦
-          fun i ↦ c * p.1 i + s * p.2 i) (by fun_prop) (by rwa [hmap_ou]))
+      Measure.ae_ae_of_ae_prod (ae_of_ae_map hmp_ou.measurable.aemeasurable (by rwa [hmap_ou]))
     have hPh_ae : ∀ᵐ x ∂γ, Tendsto (fun k : ℕ ↦ ouSemigroupPi d t (h (ns k)) x) atTop
         (𝓝 (ouSemigroupPi d t g x)) := by
       filter_upwards [hcomp_ae] with x hx
       exact tendsto_integral_of_dominated_convergence (fun _ ↦ M)
-        (fun k ↦ ((hh_c (ns k)).measurable.comp (measurable_pi_iff.mpr fun j ↦
-          (measurable_const (a := c * x j)).add
-            ((measurable_const (a := s)).mul (measurable_pi_apply j)))).aestronglyMeasurable)
+        (fun k ↦ ((hh_c (ns k)).measurable.comp (measurable_ou_shift c s x)).aestronglyMeasurable)
         (integrable_const M)
         (fun k ↦ ae_of_all _ fun _ ↦ by
           rw [Real.norm_eq_abs, abs_of_nonneg (hh_bd (ns k) _).1]; exact (hh_bd (ns k) _).2) hx
@@ -3368,11 +3458,13 @@ theorem nelson_ou_hypercontractivity_pi_lp (d : ℕ) {p q t : ℝ} (hp : 1 ≤ p
         (tendsto_integral_of_dominated_convergence (fun _ ↦ M ^ q)
           (fun k ↦ ((hPh_m k).pow_const q).aestronglyMeasurable) (integrable_const _)
           (fun k ↦ ae_of_all _ fun x ↦ by
-            have hi := bdd_int_abs γ ((hh_c (ns k)).measurable.comp (measurable_pi_iff.mpr fun j ↦
-              (measurable_const (a := c * x j)).add
-                ((measurable_const (a := s)).mul (measurable_pi_apply j))))
-              fun _ ↦ by rw [abs_of_nonneg (hh_bd (ns k) _).1]; exact (hh_bd (ns k) _).2
+            have hi := bdd_int_abs γ ((hh_c (ns k)).measurable.comp (measurable_ou_shift c s x))
+              fun _ ↦ by
+                dsimp only [Function.comp_def]
+                rw [abs_of_nonneg (hh_bd (ns k) _).1]; exact (hh_bd (ns k) _).2
             have havg := avg_Icc_of_bd γ hi fun _ ↦ hh_bd (ns k) _
+            dsimp only [Function.comp_def, c, s] at havg
+            dsimp only [ouSemigroupPi]
             rw [Real.norm_eq_abs, abs_of_nonneg (Real.rpow_nonneg havg.1 _)]
             exact Real.rpow_le_rpow havg.1 havg.2 hq0.le)
           (hPh_ae.mono fun x hx ↦
@@ -3397,13 +3489,13 @@ theorem nelson_ou_hypercontractivity_pi_lp (d : ℕ) {p q t : ℝ} (hp : 1 ≤ p
     have h := hf.integrable_norm_rpow (ENNReal.ofReal_pos.mpr hp0).ne' ENNReal.ofReal_ne_top
     simpa [Real.norm_eq_abs, ENNReal.toReal_ofReal hp0.le] using h
   have hf0_p_int : Integrable (fun x ↦ |f0 x| ^ p) γ :=
-    hf_p_int.congr (hf_ae.mono fun x hx ↦ by rw [hx])
+    hf_p_int.congr (hf_ae.mono fun x hx ↦ by dsimp only; rw [hx])
   have hf_abs_mem : MemLp (fun x ↦ |f0 x|) (ENNReal.ofReal p) γ :=
     (integrable_norm_rpow_iff (continuous_abs.measurable.comp hf0_m).aestronglyMeasurable
       (ENNReal.ofReal_pos.mpr hp0).ne' ENNReal.ofReal_ne_top).mp
       (by simpa [Real.norm_eq_abs, ENNReal.toReal_ofReal hp0.le] using hf0_p_int)
-  have hcomp_ae := ae_of_ae_map (f := fun p : (Fin d → ℝ) × (Fin d → ℝ) ↦
-      fun i ↦ c * p.1 i + s * p.2 i) (by fun_prop) (by rwa [hmap_ou])
+  have hcomp_ae := ae_of_ae_map (p := fun y ↦ f y = f0 y)
+    hmp_ou.measurable.aemeasurable (by rwa [hmap_ou])
   have hPf0_ae : ouSemigroupPi d t f =ᵐ[γ] ouSemigroupPi d t f0 := by
     filter_upwards [Measure.ae_ae_of_ae_prod hcomp_ae] with x hx
     exact integral_congr_ae hx
@@ -3429,10 +3521,8 @@ theorem nelson_ou_hypercontractivity_pi_lp (d : ℕ) {p q t : ℝ} (hp : 1 ≤ p
       (𝓝 (ouSemigroupPi d t (fun y ↦ |f0 y|) x)) := by
     filter_upwards [(hlp_contract hp hf_abs_mem).1] with x hx
     exact tendsto_integral_of_dominated_convergence (fun z ↦ |f0 (fun j ↦ c * x j + s * z j)|)
-      (fun n ↦ ((hfn_m n).comp (measurable_pi_iff.mpr fun j ↦
-        (measurable_const (a := c * x j)).add
-          ((measurable_const (a := s)).mul (measurable_pi_apply j)))).aestronglyMeasurable)
-      hx (fun n ↦ ae_of_all _ fun _ ↦ by
+      (fun n ↦ ((hfn_m n).comp (measurable_ou_shift c s x)).aestronglyMeasurable)
+      hx (fun n ↦ ae_of_all _ fun z ↦ by
         rw [Real.norm_eq_abs, abs_of_nonneg (hfn_bd n _).1]; exact min_le_right _ _)
       (ae_of_all _ fun _ ↦ hfn_tend _)
   have hPfn_m : ∀ n, Measurable (ouSemigroupPi d t (fn n)) := fun n ↦
@@ -3463,11 +3553,15 @@ theorem nelson_ou_hypercontractivity_pi_lp (d : ℕ) {p q t : ℝ} (hp : 1 ≤ p
       one_div_mul_eq_div] at hcomb
     have hPfn_q_int : Integrable (fun x ↦ (ouSemigroupPi d t (fn n) x) ^ q) γ :=
       bdd_int_abs γ ((hPfn_m n).pow_const q) fun x ↦ by
-        have hi := bdd_int_abs γ ((hfn_m n).comp (measurable_pi_iff.mpr fun j ↦
-          (measurable_const (a := c * x j)).add
-            ((measurable_const (a := s)).mul (measurable_pi_apply j))))
-          fun _ ↦ by rw [abs_of_nonneg (hfn_bd n _).1]; exact (hfn_bd n _).2
+        have hi := bdd_int_abs γ ((hfn_m n).comp (measurable_ou_shift c s x))
+          fun _ ↦ by
+            dsimp only [Function.comp_def]
+            rw [abs_of_nonneg (hfn_bd n _).1]; exact (hfn_bd n _).2
         have havg := avg_Icc_of_bd γ hi fun _ ↦ hfn_bd n _
+        dsimp only [Function.comp_def, c, s] at havg
+        dsimp only [ouSemigroupPi]
+        change |(∫ z, fn n (fun j ↦ Real.exp (-t) * x j +
+            Real.sqrt (1 - Real.exp (-2 * t)) * z j) ∂γ) ^ q| ≤ (n : ℝ) ^ q
         rw [abs_of_nonneg (Real.rpow_nonneg havg.1 _)]
         exact Real.rpow_le_rpow havg.1 havg.2 hq0.le
     rw [← ofReal_integral_eq_lintegral_ofReal hPfn_q_int
@@ -3475,13 +3569,19 @@ theorem nelson_ou_hypercontractivity_pi_lp (d : ℕ) {p q t : ℝ} (hp : 1 ≤ p
     exact ENNReal.ofReal_le_ofReal hcomb
   have hlint_lim : ∫⁻ x, ENNReal.ofReal ((ouSemigroupPi d t (fun y ↦ |f0 y|) x) ^ q) ∂γ ≤
       ENNReal.ofReal ((∫ x, |f0 x| ^ p ∂γ) ^ (q / p)) := by
-    have hfatou := lintegral_liminf_le' (μ := γ)
-      (f := fun n x ↦ ENNReal.ofReal ((ouSemigroupPi d t (fn n) x) ^ q))
-      (fun n ↦ (((hPfn_m n).pow_const q).ennreal_ofReal).aemeasurable)
+    have hfatou : ∫⁻ x, Filter.liminf
+        (fun n : ℕ ↦ ENNReal.ofReal ((ouSemigroupPi d t (fn n) x) ^ q)) atTop ∂γ ≤
+        Filter.liminf (fun n : ℕ ↦
+          ∫⁻ x, ENNReal.ofReal ((ouSemigroupPi d t (fn n) x) ^ q) ∂γ) atTop :=
+      lintegral_liminf_le' (fun n ↦ (((hPfn_m n).pow_const q).ennreal_ofReal).aemeasurable)
     have hlim_ae : (fun x ↦ ENNReal.ofReal ((ouSemigroupPi d t (fun y ↦ |f0 y|) x) ^ q)) =ᵐ[γ]
         fun x ↦ Filter.liminf (fun n ↦ ENNReal.ofReal ((ouSemigroupPi d t (fn n) x) ^ q)) atTop :=
-      hPfn_tend.mono fun _ hx ↦ (ENNReal.continuous_ofReal.continuousAt.tendsto.comp
-        ((Real.continuous_rpow_const hq0.le).continuousAt.tendsto.comp hx)).liminf_eq.symm
+      hPfn_tend.mono fun x hx ↦ by
+        have htend : Tendsto (fun n : ℕ ↦ ENNReal.ofReal ((ouSemigroupPi d t (fn n) x) ^ q))
+            atTop (𝓝 (ENNReal.ofReal ((ouSemigroupPi d t (fun y ↦ |f0 y|) x) ^ q))) :=
+          ENNReal.continuous_ofReal.continuousAt.tendsto.comp
+            ((Real.continuous_rpow_const hq0.le).continuousAt.tendsto.comp hx)
+        exact htend.liminf_eq.symm
     rw [lintegral_congr_ae hlim_ae]
     exact hfatou.trans (liminf_le_of_frequently_le' (Eventually.of_forall hlint_step).frequently)
   have hlint_f : ∫⁻ x, ENNReal.ofReal (|ouSemigroupPi d t f x| ^ q) ∂γ ≤
@@ -3489,7 +3589,9 @@ theorem nelson_ou_hypercontractivity_pi_lp (d : ℕ) {p q t : ℝ} (hp : 1 ≤ p
     (lintegral_mono_ae (hP_ae_abs.mono fun _ hx ↦
       ENNReal.ofReal_le_ofReal (Real.rpow_le_rpow (abs_nonneg _) hx hq0.le))).trans hlint_lim
   have hf_q_int : Integrable (fun x ↦ |ouSemigroupPi d t f x| ^ q) γ :=
-    ⟨(hPf0_m.aestronglyMeasurable.congr hPf0_ae.symm).norm.pow_const q, by
+    ⟨((hPf0_m.norm.pow_const q).aestronglyMeasurable.congr
+        (hPf0_ae.symm.mono fun x hx ↦ by
+          dsimp only; rw [hx, Real.norm_eq_abs])), by
       rw [hasFiniteIntegral_iff_ofReal (ae_of_all _ fun _ ↦ Real.rpow_nonneg (abs_nonneg _) _)]
       exact lt_of_le_of_lt hlint_f ENNReal.ofReal_lt_top⟩
   have hmem_q : MemLp (ouSemigroupPi d t f) (ENNReal.ofReal q) γ :=
@@ -3500,11 +3602,16 @@ theorem nelson_ou_hypercontractivity_pi_lp (d : ℕ) {p q t : ℝ} (hp : 1 ≤ p
     rw [← ofReal_integral_eq_lintegral_ofReal hf_q_int
       (ae_of_all _ fun _ ↦ Real.rpow_nonneg (abs_nonneg _) _)] at hlint_f
     have h := ENNReal.toReal_mono ENNReal.ofReal_ne_top hlint_f
-    rwa [ENNReal.toReal_ofReal (integral_nonneg fun _ ↦ Real.rpow_nonneg (abs_nonneg _) _),
-      ENNReal.toReal_ofReal (Real.rpow_nonneg
-        (integral_nonneg fun _ ↦ Real.rpow_nonneg (abs_nonneg _) _) _)] at h
+    have hnn_l : 0 ≤ ∫ x, |ouSemigroupPi d t f x| ^ q ∂γ :=
+      integral_nonneg fun _ ↦ Real.rpow_nonneg (abs_nonneg _) _
+    have hnn_r : 0 ≤ (∫ x, |f0 x| ^ p ∂γ) ^ (q / p) :=
+      Real.rpow_nonneg (integral_nonneg fun _ ↦ Real.rpow_nonneg (abs_nonneg _) _) _
+    rw [ENNReal.toReal_ofReal hnn_l, ENNReal.toReal_ofReal hnn_r] at h
+    exact h
   refine ⟨hmem_q, ?_⟩
-  rw [integral_congr_ae (hf_ae.mono fun x hx ↦ by rw [hx])]
+  have hf_eq : ∫ x, |f x| ^ p ∂γ = ∫ x, |f0 x| ^ p ∂γ :=
+    integral_congr_ae (hf_ae.mono fun x hx ↦ by dsimp only; rw [hx])
+  rw [hf_eq]
   have h := Real.rpow_le_rpow (integral_nonneg fun _ ↦ Real.rpow_nonneg (abs_nonneg _) _)
     hreal_q (by positivity : 0 ≤ 1 / q)
   rwa [← Real.rpow_mul (integral_nonneg fun _ ↦ Real.rpow_nonneg (abs_nonneg _) _),
@@ -3522,7 +3629,7 @@ theorem nelson_ou_hypercontractivity_1d_lp {p q t : ℝ} (hp : 1 ≤ p) (hpq : p
   let e : (Fin 1 → ℝ) ≃ᵐ ℝ := MeasurableEquiv.funUnique (Fin 1) ℝ
   have hmp : MeasurePreserving e (Measure.pi fun _ : Fin 1 ↦ gaussianReal 0 (1 : ℝ≥0))
       (gaussianReal 0 (1 : ℝ≥0)) :=
-    measurePreserving_funUnique (gaussianReal 0 (1 : ℝ≥0))
+    measurePreserving_funUnique (gaussianReal 0 (1 : ℝ≥0)) (Fin 1)
   have hfg : MemLp (f ∘ e) (ENNReal.ofReal p)
       (Measure.pi fun _ : Fin 1 ↦ gaussianReal 0 (1 : ℝ≥0)) := hf.comp_measurePreserving hmp
   obtain ⟨hm, hle⟩ := nelson_ou_hypercontractivity_pi_lp 1 hp hpq ht hsharp hfg
@@ -3538,7 +3645,12 @@ theorem nelson_ou_hypercontractivity_1d_lp {p q t : ℝ} (hp : 1 ≤ p) (hpq : p
   refine ⟨hm', ?_⟩
   rw [← hmp.integral_comp' (fun y ↦ |ouSemigroup t f y| ^ q),
     ← hmp.integral_comp' (fun y ↦ |f y| ^ p)]
-  simpa only [hP_eq, Function.comp_def] using hle
+  have heq_l : ∫ x, |ouSemigroupPi 1 t (f ∘ e) x| ^ q
+      ∂(Measure.pi fun _ : Fin 1 ↦ gaussianReal 0 (1 : ℝ≥0)) =
+      ∫ x, |ouSemigroup t f (e x)| ^ q
+      ∂(Measure.pi fun _ : Fin 1 ↦ gaussianReal 0 (1 : ℝ≥0)) :=
+    integral_congr_ae (ae_of_all _ fun x ↦ by dsimp only; rw [hP_eq])
+  rw [← heq_l]; exact hle
 
 /-- **Gross (1975) converse for the 1D Ornstein–Uhlenbeck Markov semigroup:**
 recovers the classical 1D Gaussian LSI `Ent_{γ}(f²) ≤ 2 ∫ (f')² ∂γ` directly from
@@ -3643,10 +3755,12 @@ theorem ou_gaussian_lsi_of_hypercontractivity_1d {f f' f'' : ℝ → ℝ}
         have hc_d : HasDerivAt c (-c w) w :=
           ((hasDerivAt_id w).neg.exp).congr_deriv
             (by change Real.exp (-w) * -1 = -Real.exp (-w); ring)
-        have hs_d : HasDerivAt s (Real.exp (-2 * w) / s w) w :=
-          ((((hasDerivAt_id w).const_mul (-2)).exp.const_sub 1).congr_deriv
-            (by dsimp only [id_eq]) |>.sqrt hsw_p.ne').congr_deriv
-            (by dsimp only [s]; field_simp [(Real.sqrt_pos.mpr hsw_p).ne'])
+        have hs_d : HasDerivAt s (Real.exp (-2 * w) / s w) w := by
+          have h1 : HasDerivAt (fun r : ℝ ↦ 1 - Real.exp (-2 * r)) (2 * Real.exp (-2 * w)) w := by
+            have := (((hasDerivAt_id w).const_mul (-2)).exp).const_sub 1
+            exact this.congr_deriv (by dsimp only [id_eq]; ring)
+          exact (h1.sqrt hsw_p.ne').congr_deriv (by
+            dsimp only [s]; field_simp [(Real.sqrt_pos.mpr hsw_p).ne'])
         exact (hf_d _).comp w ((hc_d.mul_const x).add (hs_d.mul_const z)))
     have hibp := gaussian_stein_ibp (h := fun z ↦ f' (c t * x + s t * z))
       (h' := fun z ↦ s t * f'' (c t * x + s t * z)) (C := C₁) (C' := s t * C₂)
@@ -3662,10 +3776,11 @@ theorem ou_gaussian_lsi_of_hypercontractivity_1d {f f' f'' : ℝ → ℝ}
           rw [Real.norm_eq_abs, abs_mul, mul_comm]
           exact mul_le_mul_of_nonneg_right (hf'_bd _) (abs_nonneg z))
     refine hdt.2.congr_deriv ?_
+    have hfm_sh : Measurable (fun z : ℝ ↦ f' (c t * x + s t * z)) :=
+      hf'm.comp (measurable_const.add (measurable_const.mul measurable_id))
     have hrew := integral_add
-      ((bdd_int_abs γ (hf'm.comp (by fun_prop)) hf'_bd).const_mul (-c t * x))
+      ((bdd_int_abs γ hfm_sh (fun _ ↦ hf'_bd _)).const_mul (-c t * x))
       (hzi.const_mul (Real.exp (-2 * t) / s t))
-    dsimp only [Pi.add_apply] at hrew
     rw [show (fun z ↦ f' (c t * x + s t * z) * (-c t * x + Real.exp (-2 * t) / s t * z)) =
         fun z ↦ (-c t * x) * f' (c t * x + s t * z) +
           (Real.exp (-2 * t) / s t) * (z * f' (c t * x + s t * z)) from funext fun _ ↦ by ring,
@@ -3816,9 +3931,10 @@ theorem ou_gaussian_lsi_of_hypercontractivity_1d {f f' f'' : ℝ → ℝ}
       (C := B1 * C₁)
       (C' := (q t - 1) * max (m ^ (q t - 2)) (M ^ (q t - 2)) * C₁ ^ 2 + B1 * C₂)
       (fun x ↦ by
-        have hdu : HasDerivAt (u t) (ux t x) x := ou_hasDerivAt_space t hf_d hf_abs hf'_bd x
+        have hdu : HasDerivAt (u t) (ux t x) x :=
+          ou_hasDerivAt_space t hf_d hf'm hf_abs hf'_bd x
         have hdux : HasDerivAt (ux t) (uxx t x) x := by
-          have := (ou_hasDerivAt_space t hf'_d hf'_bd hf''_bd x).const_mul (Real.exp (-t))
+          have := (ou_hasDerivAt_space t hf'_d hf''_m hf'_bd hf''_bd x).const_mul (Real.exp (-t))
           exact this.congr_deriv (by
             dsimp only [uxx]; rw [← mul_assoc, ← Real.exp_add, show -t + -t = -2 * t by ring])
         exact ((hdu.rpow_const (Or.inl (lt_of_lt_of_le hm (hub t x).1).ne')).mul hdux).congr_deriv
@@ -3842,7 +3958,6 @@ theorem ou_gaussian_lsi_of_hypercontractivity_1d {f f' f'' : ℝ → ℝ}
           exact mul_le_mul (hpow_B1 (Set.Ioo_subset_Icc_self ht)) (huxxb t ht.1.le x)
             (abs_nonneg _) (by positivity))))
     have hst_add := integral_add (hi_2.const_mul (q t - 1)) hi_1
-    dsimp only [Pi.add_apply] at hst_add
     have hst_rew : ∫ x, ((q t - 1) * (u t x) ^ (q t - 2) * (ux t x) ^ 2 +
           (u t x) ^ (q t - 1) * uxx t x) ∂γ =
         (q t - 1) * ∫ x, (u t x) ^ (q t - 2) * (ux t x) ^ 2 ∂γ +
@@ -3854,7 +3969,6 @@ theorem ou_gaussian_lsi_of_hypercontractivity_1d {f f' f'' : ℝ → ℝ}
       rw [this, hst_add, integral_const_mul]
     rw [hst_rew] at hstein
     have hsub_i := integral_sub hi_1 hi_3
-    dsimp only [Pi.sub_apply] at hsub_i
     have htot_i := integral_add (hi_ent.const_mul (2 * Real.exp (2 * t) / q t))
       ((hi_1.sub hi_3).const_mul (q t))
     dsimp only [Pi.add_apply, Pi.sub_apply] at htot_i
@@ -3910,9 +4024,11 @@ theorem ou_gaussian_lsi_of_hypercontractivity_1d {f f' f'' : ℝ → ℝ}
     have hqd : HasDerivAt q (2 * Real.exp (2 * t)) t :=
       ((hasDerivAt_const t (1 : ℝ)).add (((hasDerivAt_id t).const_mul 2).exp)).congr_deriv
         (by dsimp only [id_eq]; ring)
-    have h1 := ((hasDerivAt_const t (1 : ℝ)).div hqd hqt_p.ne').congr_deriv (by ring)
+    have h1 := (hasDerivAt_const t (1 : ℝ)).div hqd hqt_p.ne'
     exact (h1.mul ((hG_d t ht).log (hG_pos t (Set.Ioo_subset_Icc_self ht)).ne')).congr_deriv
-      (by field_simp [hqt_p.ne', (hG_pos t (Set.Ioo_subset_Icc_self ht)).ne']; ring)
+      (by
+        dsimp only [Pi.div_apply]
+        field_simp [hqt_p.ne', (hG_pos t (Set.Ioo_subset_Icc_self ht)).ne']; ring)
   have hseq : ∀ n : ℕ, ∃ ξ ∈ Set.Ioo (0 : ℝ) (1 / ((n : ℝ) + 1)),
       2 * Real.exp (2 * ξ) * (∫ x, (u ξ x) ^ q ξ * Real.log ((u ξ x) ^ q ξ) ∂γ -
         G ξ * Real.log (G ξ)) -
@@ -3937,12 +4053,16 @@ theorem ou_gaussian_lsi_of_hypercontractivity_1d {f f' f'' : ℝ → ℝ}
       rw [Real.rpow_def_of_pos (hG_pos δ ⟨hδ_p.le, hδ_le1⟩), Real.rpow_def_of_pos hG0_pos] at h
       have hl := Real.exp_le_exp.mp h
       dsimp only [F]; rw [hq0]; linarith
-    have hnp : (1 / ((q ξ) ^ 2 * G ξ)) * _ ≤ 0 := by
-      rw [hslope]; exact div_nonpos_of_nonpos_of_nonneg (by linarith) hδ_p.le
+    have hqξ_p : 0 < q ξ := by dsimp only [q]; linarith [Real.exp_pos (2 * ξ)]
+    have hnp : (1 / ((q ξ) ^ 2 * G ξ)) *
+        (2 * Real.exp (2 * ξ) * (∫ x, (u ξ x) ^ q ξ * Real.log ((u ξ x) ^ q ξ) ∂γ -
+          G ξ * Real.log (G ξ)) -
+          (q ξ) ^ 2 * (q ξ - 1) * ∫ x, (u ξ x) ^ (q ξ - 2) * (ux ξ x) ^ 2 ∂γ) ≤ 0 := by
+      rw [hslope]; exact div_nonpos_of_nonpos_of_nonneg (by linarith) (by linarith)
     have hc_p : 0 < 1 / ((q ξ) ^ 2 * G ξ) :=
-      div_pos one_pos (mul_pos (sq_pos_of_pos (by dsimp only [q]; linarith [Real.exp_pos (2 * ξ)]))
+      div_pos one_pos (mul_pos (sq_pos_of_pos hqξ_p)
         (hG_pos ξ ⟨hξ.1.le, hξ.2.le.trans hδ_le1⟩))
-    nlinarith
+    exact nonpos_of_mul_nonpos_right hnp hc_p
   choose ξ hξ_mem hξ_le using hseq
   have hξ_t : Tendsto ξ atTop (𝓝 0) :=
     tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
@@ -3984,8 +4104,8 @@ theorem ou_gaussian_lsi_of_hypercontractivity_1d {f f' f'' : ℝ → ℝ}
   have hq_t : Tendsto (fun n : ℕ ↦ q (ξ n)) atTop (𝓝 2) := by
     have hc : Continuous q := continuous_const.add
       (Real.continuous_exp.comp (continuous_const.mul continuous_id))
-    have h := hc.continuousAt.tendsto.comp hξ_t
-    simpa [q, show (1 : ℝ) + 1 = 2 by norm_num] using h
+    have h := hc.continuousAt (x := 0) |>.tendsto.comp hξ_t
+    simpa [Function.comp_def, q, show (1 : ℝ) + 1 = 2 by norm_num] using h
   have hG_t : Tendsto (fun n : ℕ ↦ G (ξ n)) atTop (𝓝 (∫ x, (f x) ^ 2 ∂γ)) := by
     rw [← hG0_eq]
     exact (hG_cont 0 ⟨le_rfl, zero_le_one⟩).tendsto.comp
@@ -4050,14 +4170,27 @@ theorem ou_gaussian_lsi_of_hypercontractivity_1d {f f' f'' : ℝ → ℝ}
           simpa using (hu_t x).rpow (hq_t.sub (tendsto_const_nhds (x := (2 : ℝ))))
             (Or.inl (lt_of_lt_of_le hm (hf_bd x).1).ne')
         simpa [one_mul] using hpow_t.mul ((hux_t x).pow 2))
-  have hlim_tot := ((((Real.continuous_exp.comp (continuous_const.mul continuous_id)).const_mul 2)
-    |>.continuousAt.tendsto.comp hξ_t).mul (hEnt_t.sub (hG_t.mul
-      ((Real.continuousAt_log (by rw [← hG0_eq]; exact hG0_pos.ne')).tendsto.comp hG_t)))).sub
-    (((hq_t.pow 2).mul (hq_t.sub tendsto_const_nhds)).mul hDir_t)
+  have h2e_t : Tendsto (fun n : ℕ ↦ 2 * Real.exp (2 * ξ n)) atTop (𝓝 2) := by
+    have hc : Continuous (fun r : ℝ ↦ 2 * Real.exp (2 * r)) :=
+      continuous_const.mul (Real.continuous_exp.comp (continuous_const.mul continuous_id))
+    simpa [Function.comp_def] using hc.continuousAt (x := 0) |>.tendsto.comp hξ_t
+  have hlogG_t : Tendsto (fun n : ℕ ↦ Real.log (G (ξ n))) atTop
+      (𝓝 (Real.log (∫ x, (f x) ^ 2 ∂γ))) :=
+    (Real.continuousAt_log (by rw [← hG0_eq]; exact hG0_pos.ne')).tendsto.comp hG_t
+  have hlim_tot : Tendsto (fun n : ℕ ↦
+      2 * Real.exp (2 * ξ n) * (∫ x, (u (ξ n) x) ^ q (ξ n) *
+          Real.log ((u (ξ n) x) ^ q (ξ n)) ∂γ - G (ξ n) * Real.log (G (ξ n))) -
+        (q (ξ n)) ^ 2 * (q (ξ n) - 1) * ∫ x, (u (ξ n) x) ^ (q (ξ n) - 2) * (ux (ξ n) x) ^ 2 ∂γ)
+      atTop (𝓝 (2 * (∫ x, (f x) ^ 2 * Real.log ((f x) ^ 2) ∂γ -
+        (∫ x, (f x) ^ 2 ∂γ) * Real.log (∫ x, (f x) ^ 2 ∂γ)) -
+        4 * ∫ x, (f' x) ^ 2 ∂γ)) := by
+    have hL := h2e_t.mul (hEnt_t.sub (hG_t.mul hlogG_t))
+    have hR := ((hq_t.pow 2).mul (hq_t.sub (tendsto_const_nhds (x := (1 : ℝ))))).mul hDir_t
+    have hsub := hL.sub hR
+    simpa only [show (2 : ℝ) ^ 2 * (2 - 1) = 4 by norm_num] using hsub
   have hnp : 2 * (∫ x, (f x) ^ 2 * Real.log ((f x) ^ 2) ∂γ -
-      (∫ x, (f x) ^ 2 ∂γ) * Real.log (∫ x, (f x) ^ 2 ∂γ)) - 4 * ∫ x, (f' x) ^ 2 ∂γ ≤ 0 := by
-    have := le_of_tendsto hlim_tot (Eventually.of_forall hξ_le)
-    simpa only [mul_zero, Real.exp_zero, mul_one] using this
+      (∫ x, (f x) ^ 2 ∂γ) * Real.log (∫ x, (f x) ^ 2 ∂γ)) - 4 * ∫ x, (f' x) ^ 2 ∂γ ≤ 0 :=
+    le_of_tendsto hlim_tot (Eventually.of_forall hξ_le)
   linarith
 
 end OptimizationDynamics.Probability.GrossHypercontractivity

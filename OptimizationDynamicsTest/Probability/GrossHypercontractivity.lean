@@ -193,7 +193,7 @@ theorem nelson_ou_1d_abs_lp_sharp :
     (by norm_num) (by norm_num)
     (by dsimp only [t]; exact div_nonneg (Real.log_nonneg (by norm_num)) (by norm_num))
     (by
-      rw [if_neg (by norm_num)]
+      rw [ite_eq_right (by norm_num)]
       dsimp only [t]
       rw [show -2 * (Real.log 3 / 2) = -Real.log 3 by ring, Real.exp_neg,
         Real.exp_log (by norm_num : (0 : ℝ) < 3)]

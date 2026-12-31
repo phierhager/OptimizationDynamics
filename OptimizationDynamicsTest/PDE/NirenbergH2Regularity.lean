@@ -195,4 +195,39 @@ example (e : Fin 2 → ℝ) {h : ℝ} (hh : h ≠ 0) {u : (Fin 2 → ℝ) → �
       ∫ x : Fin 2 → ℝ, ‖fderiv ℝ u x e‖ ^ (3 : ℝ) :=
   dirDiffQuot_lp_le e hh (by norm_num) hu hpd_int
 
+/-- Concrete weak `H¹_loc → H²_loc` interior Nirenberg test (`d = 2`, `A = (2 + sin x₀) I₂`,
+`c = cos x₁`, NO `ContDiff` on `u` or `f`, NO compact support on `u`). -/
+example {M_ζ : ℝ} (hMζ : 0 ≤ M_ζ)
+    {Ω V : Set (Fin 2 → ℝ)} (hΩ : IsOpen Ω) (hV : MeasurableSet V)
+    (hV_sub : V ⊆ Ω) (hV_fin : volume V < ⊤) (hV_open : IsOpen V)
+    {ζ : (Fin 2 → ℝ) → ℝ} (hζ : ContDiff ℝ 1 ζ) (hζ_cs : HasCompactSupport ζ)
+    (hζ_nn : ∀ x, 0 ≤ ζ x) (hζ_le : ∀ x, ζ x ≤ 1)
+    (hζ_grad : ∀ x, Real.sqrt (gradNormSq ζ x) ≤ M_ζ)
+    (hζ_sub : tsupport ζ ⊆ Ω) (hζ_one : ∀ x ∈ V, ζ x = 1)
+    {u f : (Fin 2 → ℝ) → ℝ} {g : Fin 2 → (Fin 2 → ℝ) → ℝ}
+    (hu_mem : MemLp u 2 (volume.restrict Ω))
+    (hg_mem : ∀ j, MemLp (g j) 2 (volume.restrict Ω))
+    (hu_weak : ∀ j, HasWeakPartialOn Ω j u (g j))
+    (hf_mem : MemLp f 2 (volume.restrict Ω))
+    (hweak : ∀ ψ : (Fin 2 → ℝ) → ℝ, ContDiff ℝ 1 ψ → HasCompactSupport ψ → tsupport ψ ⊆ Ω →
+      ∫ x, (matBilin (varEllipticMat 2 (by decide)) x (fun j ↦ g j x) (fun i ↦ pDeriv i ψ x) +
+        Real.cos (x 1) * u x * ψ x) = ∫ x, f x * ψ x) :
+    ∃ H : Fin 2 → Fin 2 → (Fin 2 → ℝ) → ℝ,
+      (∀ j k, MemLp (H j k) 2 (volume.restrict V) ∧ HasWeakPartialOn V k (g j) (H j k)) ∧
+      ∀ k : Fin 2, ∫ x in V, ∑ j : Fin 2, (H j k x) ^ 2 ≤
+        2 * (nirenbergInteriorConst 1 3 1 M_ζ * (∫ x in Ω, ∑ j : Fin 2, g j x ^ 2) +
+          6 * ((∫ x in Ω, f x ^ 2) + (∫ x in Ω, u x ^ 2))) := by
+  have h := nirenberg_h2_weak_interior (θ := 1) (Λ := 3) (M_A := 1) (M_c := 1)
+    one_pos (by norm_num) zero_le_one hMζ hΩ hV hV_sub hV_fin hV_open
+    (fun i j ↦ (varEllipticMat_cont (by decide) i j).aestronglyMeasurable)
+    (fun x _ ξ ↦ varEllipticMat_elliptic (by decide) x ξ)
+    (fun x _ ξ η ↦ varEllipticMat_bdd (by decide) x ξ η)
+    (fun k h _ x _ _ ξ η ↦ varEllipticMat_lip (by decide) k h x ξ η)
+    hζ hζ_cs hζ_nn hζ_le hζ_grad hζ_sub hζ_one
+    hu_mem hg_mem hu_weak
+    (Real.continuous_cos.comp (continuous_apply 1)).aestronglyMeasurable
+    (fun x _ ↦ Real.abs_cos_le_one (x 1)) hf_mem hweak
+  norm_num at h ⊢
+  exact h
+
 end NirenbergH2Tests

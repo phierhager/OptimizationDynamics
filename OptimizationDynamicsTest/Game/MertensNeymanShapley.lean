@@ -10,10 +10,12 @@ public import OptimizationDynamics.Game.Stochastic.MertensNeymanShapley
 /-!
 # Tests for Shapley-Operator Lipschitz Regularity & Exact Absorbing Game Value
 
-Concrete smoke test on the **2-state absorbing game** with `p = 1/2`, `rStar = 1`:
-1. Exact Bellman equation at all `lam ∈ (0, 1]`.
-2. Exact finite total variation `TV ≤ 1` along any decreasing discount grid `lam_0 ≥ ... ≥ lam_n`.
-3. Exact asymptotic uniform value `v_lam(s) → 1` as `lam → 0⁺` for both states!
+Concrete checks on the actual 2-state absorbing game `absorbingGame (1/2) 1`:
+1. Exact Bellman equation and `discVal (absorbingGame (1/2) 1) lam s = absorbingVal (1/2) 1 lam s`.
+2. Unconditional discount-Lipschitz bound via `shapley_discVal_lip_of_game` (zero `hcontr`!).
+3. Exact uniform total variation bound `TV ≤ 2` along any decreasing discount grid in `(0, 1]`.
+4. Exact asymptotic limit `v_lam(s) → 1` as `lam → 0⁺` for both states.
+5. Exact two-sided game-tree uniform value `1` against ALL history-dependent opponent strategies!
 -/
 
 @[expose] public section
@@ -21,6 +23,7 @@ Concrete smoke test on the **2-state absorbing game** with `p = 1/2`, `rStar = 1
 namespace OptimizationDynamics.Test.Game.Stochastic.MertensNeymanShapley
 
 open Finset Filter Topology
+open OptimizationDynamics.Game.Stochastic.MertensNeymanE2E
 open OptimizationDynamics.Game.Stochastic.MertensNeymanShapley
 
 /-- Exact Bellman–Shapley equation for the `(p = 1/2, rStar = 1)` absorbing game. -/
@@ -29,6 +32,23 @@ theorem absorbing_half_bellman {lam : ℝ} (hlam : 0 < lam) (hlam1 : lam ≤ 1) 
       (1 - lam) * ((1 / 2) * absorbingVal (1 / 2) 1 lam true +
         (1 - 1 / 2) * absorbingVal (1 / 2) 1 lam false) := by
   have h := (absorbingVal_solves_bellman (p := 1 / 2) (rStar := 1) (by norm_num) hlam hlam1).2
+  simpa using h
+
+/-- Exact identification of `discVal (absorbingGame (1/2) 1)` with `absorbingVal (1/2) 1`. -/
+theorem absorbing_half_discVal_eq {lam : ℝ} (hlam : 0 < lam) (hlam1 : lam ≤ 1) (s : Bool) :
+    discVal (absorbingGame (1 / 2) 1 (by norm_num) (by norm_num)) lam s =
+      absorbingVal (1 / 2) 1 lam s :=
+  discVal_absorbingGame_eq (by norm_num) (by norm_num) hlam hlam1 s
+
+/-- Unconditional discount-Lipschitz bound on `absorbingGame (1/2) 1` (zero `hcontr`!). -/
+theorem absorbing_half_discVal_lip {l μ : ℝ}
+    (hl : 0 < l) (hl1 : l ≤ 1) (hμ : 0 < μ) (hμ1 : μ ≤ 1) (s : Bool) :
+    |discVal (absorbingGame (1 / 2) 1 (by norm_num) (by norm_num)) l s -
+     discVal (absorbingGame (1 / 2) 1 (by norm_num) (by norm_num)) μ s| ≤
+      (2 / max l μ) * |l - μ| := by
+  have h := shapley_discVal_lip_of_game
+    (absorbingGame (1 / 2) 1 (by norm_num) (by norm_num)) (M := 1)
+    (fun s' _ _ ↦ by cases s' <;> simp [absorbingGame]) hl hl1 hμ hμ1 s
   simpa using h
 
 /-- Exact uniform total variation bound `TV ≤ 2` across any monotone discount grid in `(0, 1]`. -/
@@ -56,5 +76,16 @@ theorem absorbing_half_tv_le {n : ℕ} (lam : ℕ → ℝ)
 theorem absorbing_half_uniform_val (s : Bool) :
     Tendsto (fun lam : ℝ ↦ absorbingVal (1 / 2) 1 lam s) (𝓝[>] 0) (𝓝 1) :=
   absorbingVal_tendsto_uniform (by norm_num) s
+
+/-- End-to-end two-sided uniform value `1` on the actual game tree of `absorbingGame (1/2) 1`! -/
+theorem absorbing_half_gameTree_uniform_value :
+    let G := absorbingGame (1 / 2) 1 (by norm_num) (by norm_num)
+    (∀ ε : ℝ, 0 < ε → ∃ σ : HistStrat Bool (Fin 1) (Fin 1) (Fin 1), ∃ N₁ : ℕ,
+      ∀ n ≥ N₁, ∀ τ : HistStrat Bool (Fin 1) (Fin 1) (Fin 1), ∀ s₀ : Bool,
+        1 - ε ≤ gameTreeExpect G σ τ n [] s₀ / n) ∧
+    (∀ ε : ℝ, 0 < ε → ∃ τ : HistStrat Bool (Fin 1) (Fin 1) (Fin 1), ∃ N₂ : ℕ,
+      ∀ n ≥ N₂, ∀ σ : HistStrat Bool (Fin 1) (Fin 1) (Fin 1), ∀ s₀ : Bool,
+        gameTreeExpect G σ τ n [] s₀ / n ≤ 1 + ε) :=
+  absorbingGame_uniform_value_exists (by norm_num) (by norm_num)
 
 end OptimizationDynamics.Test.Game.Stochastic.MertensNeymanShapley

@@ -447,4 +447,128 @@ theorem stein_kolmogorov_from_w1_complete {ν : Measure ℝ} [IsProbabilityMeasu
       2 * Real.sqrt (32 * ρ / Real.sqrt (n : ℝ) / Real.sqrt (2 * Real.pi)) :=
   kolmogorov_le_of_wasserstein1 (by positivity) hW1 z
 
+/-! ### 5. Fully Unconditional Stein Wasserstein-1 & `O(n^{-1/4})` Kolmogorov CLT (ZERO `h_loo`!) -/
+
+/-- **Fully Unconditional Stein Wasserstein-1 CLT Bound (Chen–Goldstein–Shao 2011 Thm. 4.1):**
+**ZERO** `h_loo`, **ZERO** `hf_bound`, **ZERO** `hf'_bound`, **ZERO** `hf'_lip`, **ZERO** `h_eq`,
+**ZERO** `hf_deriv`! For **ANY** mutually independent centered random variables `X : Fin n → Ω → ℝ`
+with `∑_i E[X_i²] = 1` and `∀ i, E[|X_i|³] < ∞`, and **ANY** bounded `1`-Lipschitz `h : ℝ → ℝ`:
+**`|E[h(∑_i X_i)] - E[h(Z)]| ≤ 24 * ∑_{i : Fin n} E[|X_i|³]`**! -/
+@[main_result, cite kallenberg2021
+  "Fully unconditional Stein Wasserstein-1 CLT bound (constant 24, zero h_loo)"
+  (relation := adapted)]
+theorem stein_wasserstein1_complete_uncond {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    [IsProbabilityMeasure μ] {n : ℕ}
+    {X : Fin n → Ω → ℝ} {h : ℝ → ℝ} {M : ℝ}
+    (hIndep : iIndepFun X μ)
+    (hmeas : ∀ i : Fin n, Measurable (X i))
+    (hzero : ∀ i : Fin n, ∫ ω, X i ω ∂μ = 0)
+    (hvar : ∑ i : Fin n, ∫ ω, (X i ω) ^ 2 ∂μ = 1)
+    (hL3 : ∀ i : Fin n, Integrable (fun ω ↦ |X i ω| ^ 3) μ)
+    (hlip_h : ∀ u v, |h u - h v| ≤ |u - v|)
+    (hbd_h : ∀ x, |h x| ≤ M) :
+    |(∫ ω, h (∑ i, X i ω) ∂μ) - ∫ z : ℝ, h z ∂(gaussianReal 0 1)| ≤
+      24 * ∑ i : Fin n, ∫ ω, |X i ω| ^ 3 ∂μ := by
+  have := stein_wasserstein1_of_deriv_lip_uncond (K := 16) (by norm_num) hIndep hmeas
+    hzero hvar hL3 hlip_h hbd_h (steinSol_deriv_lipschitz_uncond hlip_h)
+  linarith
+
+/-- **Fully Unconditional `O(1/√n)` i.i.d. Wasserstein-1 CLT Rate:**
+for i.i.d. centered unit-variance `X_i` with `E[|X_i|³] = ρ`,
+**`|E[h(∑_i X_i / √n)] - E[h(Z)]| ≤ 24 * ρ / √n`** (ZERO `h_loo`, ZERO `hf'_lip`!)! -/
+@[main_result, cite kallenberg2021
+  "Fully unconditional O(1/sqrt(n)) Wasserstein-1 CLT rate (constant 24)"
+  (relation := adapted)]
+theorem stein_wasserstein1_iid_uncond {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    [IsProbabilityMeasure μ] {n : ℕ} (hn : 0 < n)
+    {X : Fin n → Ω → ℝ} {h : ℝ → ℝ} {ρ M : ℝ}
+    (hIndep : iIndepFun X μ)
+    (hmeas : ∀ i : Fin n, Measurable (X i))
+    (hzero : ∀ i : Fin n, ∫ ω, X i ω ∂μ = 0)
+    (hvar_i : ∀ i : Fin n, ∫ ω, (X i ω) ^ 2 ∂μ = 1)
+    (hL3 : ∀ i : Fin n, Integrable (fun ω ↦ |X i ω| ^ 3) μ)
+    (hρ_eq : ∀ i : Fin n, ∫ ω, |X i ω| ^ 3 ∂μ = ρ)
+    (hlip_h : ∀ u v, |h u - h v| ≤ |u - v|)
+    (hbd_h : ∀ x, |h x| ≤ M) :
+    |(∫ ω, h (∑ i, X i ω / Real.sqrt (n : ℝ)) ∂μ) - ∫ z : ℝ, h z ∂(gaussianReal 0 1)| ≤
+      24 * ρ / Real.sqrt (n : ℝ) := by
+  have hn_pos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr hn
+  have hsq_pos : 0 < Real.sqrt (n : ℝ) := Real.sqrt_pos.mpr hn_pos
+  let Y : Fin n → Ω → ℝ := fun i ω ↦ X i ω / Real.sqrt (n : ℝ)
+  have hY_indep : iIndepFun Y μ :=
+    hIndep.comp (fun _ x ↦ x / Real.sqrt (n : ℝ)) (fun _ ↦ measurable_id.div_const _)
+  have hY_meas : ∀ i, Measurable (Y i) := fun i ↦ (hmeas i).div_const _
+  have hY_zero : ∀ i, ∫ ω, Y i ω ∂μ = 0 := fun i ↦ by
+    dsimp [Y]; rw [integral_div, hzero i, zero_div]
+  have hY_var : ∑ i : Fin n, ∫ ω, (Y i ω) ^ 2 ∂μ = 1 := by
+    have ht : ∀ i : Fin n, ∫ ω, (Y i ω) ^ 2 ∂μ = (n : ℝ)⁻¹ := fun i ↦ by
+      dsimp [Y]; simp_rw [div_pow, Real.sq_sqrt hn_pos.le]
+      rw [integral_div, hvar_i i, one_div]
+    simp_rw [ht]; simp [hn_pos.ne']
+  have hY_L3 : ∀ i, Integrable (fun ω ↦ |Y i ω| ^ 3) μ := fun i ↦ by
+    have heq : (fun ω ↦ |Y i ω| ^ 3) = fun ω ↦ |X i ω| ^ 3 / (Real.sqrt (n : ℝ)) ^ 3 :=
+      funext fun ω ↦ by dsimp [Y]; rw [abs_div, abs_of_pos hsq_pos, div_pow]
+    rw [heq]; exact (hL3 i).div_const _
+  have h := stein_wasserstein1_complete_uncond hY_indep hY_meas hY_zero hY_var hY_L3 hlip_h hbd_h
+  have hsum : ∑ i : Fin n, ∫ ω, |Y i ω| ^ 3 ∂μ = ρ / Real.sqrt (n : ℝ) := by
+    have ht : ∀ i : Fin n, ∫ ω, |Y i ω| ^ 3 ∂μ = ρ / (Real.sqrt (n : ℝ)) ^ 3 := fun i ↦ by
+      have heq : (fun ω ↦ |Y i ω| ^ 3) = fun ω ↦ |X i ω| ^ 3 / (Real.sqrt (n : ℝ)) ^ 3 :=
+        funext fun ω ↦ by dsimp [Y]; rw [abs_div, abs_of_pos hsq_pos, div_pow]
+      rw [heq, integral_div, hρ_eq i]
+    simp_rw [ht]; exact stein_lyapunov_iid_scaling hn ρ
+  rw [hsum] at h; simpa only [Y, mul_div_assoc] using h
+
+/-- **Fully Unconditional `O(n^{-1/4})` Kolmogorov CLT Bound** directly from independent
+centered random variables `X : Fin n → Ω → ℝ` with `∑_i E[X_i²] = 1` and `∀ i, E[|X_i|³] < ∞`!
+**ZERO** `h_loo`, **ZERO** `hf'_lip`, **ZERO** `hW1`! -/
+@[main_result, cite kallenberg2021
+  "Fully unconditional O(Lyap^{1/2}) Kolmogorov CLT bound via Stein Wasserstein-1"
+  (relation := adapted)]
+theorem stein_kolmogorov_complete_uncond {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    [IsProbabilityMeasure μ] {n : ℕ}
+    {X : Fin n → Ω → ℝ}
+    (hIndep : iIndepFun X μ)
+    (hmeas : ∀ i : Fin n, Measurable (X i))
+    (hzero : ∀ i : Fin n, ∫ ω, X i ω ∂μ = 0)
+    (hvar : ∑ i : Fin n, ∫ ω, (X i ω) ^ 2 ∂μ = 1)
+    (hL3 : ∀ i : Fin n, Integrable (fun ω ↦ |X i ω| ^ 3) μ) (z : ℝ) :
+    let lyap := ∑ i : Fin n, ∫ ω, |X i ω| ^ 3 ∂μ
+    |(μ.map (fun ω ↦ ∑ i, X i ω)).real (Set.Iic z) - (gaussianReal 0 1).real (Set.Iic z)| ≤
+      2 * Real.sqrt (24 * lyap / Real.sqrt (2 * Real.pi)) := by
+  intro lyap
+  let W : Ω → ℝ := fun ω ↦ ∑ i : Fin n, X i ω
+  have hW_m : Measurable W := Finset.measurable_sum Finset.univ fun i _ ↦ hmeas i
+  have : IsProbabilityMeasure (μ.map W) :=
+    ⟨by rw [Measure.map_apply hW_m MeasurableSet.univ, Set.preimage_univ, measure_univ]⟩
+  have hlyap_nn : 0 ≤ lyap := Finset.sum_nonneg fun i _ ↦
+    integral_nonneg fun _ ↦ pow_nonneg (abs_nonneg _) 3
+  refine kolmogorov_le_of_wasserstein1 (by positivity : 0 ≤ 24 * lyap) (fun h L hL hbd hlip ↦ ?_) z
+  by_cases hL0 : L = 0
+  · subst hL0
+    have hc : ∀ x : ℝ, h x = h 0 := fun x ↦ by
+      have := hlip x 0; simp only [zero_mul, abs_nonpos_iff, sub_eq_zero] at this; exact this
+    simp_rw [hc]; simp
+  have hL_pos : 0 < L := lt_of_le_of_ne hL (Ne.symm hL0)
+  let h1 : ℝ → ℝ := fun x ↦ h x / L
+  have h1_lip : ∀ u v, |h1 u - h1 v| ≤ |u - v| := fun u v ↦ by
+    dsimp [h1]; rw [← sub_div, abs_div, abs_of_pos hL_pos, div_le_iff₀ hL_pos]
+    linarith [hlip u v]
+  have h1_bd : ∀ x, |h1 x| ≤ 1 / L := fun x ↦ by
+    dsimp [h1]; rw [abs_div, abs_of_pos hL_pos, abs_of_nonneg (hbd x).1]
+    exact div_le_div_of_nonneg_right (hbd x).2 hL_pos.le
+  have h1_cont : Continuous h1 := (LipschitzWith.of_dist_le_mul (K := 1) fun a b ↦ by
+    simpa [Real.dist_eq] using h1_lip a b).continuous
+  have hmap_eq : ∫ x, h x ∂(μ.map W) = L * ∫ ω, h1 (W ω) ∂μ := by
+    rw [integral_map hW_m.aemeasurable ((h1_cont.const_mul L).congr fun x ↦ by
+      dsimp [h1]; field_simp [hL_pos.ne']).aestronglyMeasurable, ← integral_const_mul]
+    exact integral_congr_ae (ae_of_all _ fun ω ↦ by dsimp [h1]; field_simp [hL_pos.ne'])
+  have hg_eq : ∫ x, h x ∂(gaussianReal 0 1) = L * ∫ x, h1 x ∂(gaussianReal 0 1) := by
+    rw [← integral_const_mul]
+    exact integral_congr_ae (ae_of_all _ fun x ↦ by dsimp [h1]; field_simp [hL_pos.ne'])
+  rw [hmap_eq, hg_eq, ← mul_sub, abs_mul, abs_of_pos hL_pos]
+  have hbd1 := stein_wasserstein1_complete_uncond hIndep hmeas hzero hvar hL3 h1_lip h1_bd
+  calc L * |(∫ ω, h1 (W ω) ∂μ) - ∫ x, h1 x ∂(gaussianReal 0 1)|
+      ≤ L * (24 * lyap) := mul_le_mul_of_nonneg_left hbd1 hL_pos.le
+    _ = 24 * lyap * L := by ring
+
 end OptimizationDynamics.Probability.SteinLemma24Complete

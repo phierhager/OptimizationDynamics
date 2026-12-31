@@ -67,4 +67,28 @@ example {d : ℕ} (hd : 0 < d) :
   rw [le_div_iff₀ hsub_pos]
   nlinarith
 
+/-- Full weak Sobolev `W^{1,4}(ℝ²) ↪ C^{0, 1/2}(ℝ²) ∩ L^∞(ℝ²)` embedding (no `ContDiff`!). -/
+example {u : (Fin 2 → ℝ) → ℝ} {g : Fin 2 → (Fin 2 → ℝ) → ℝ} (hu : MemW1p 4 u g) :
+    ∃! uTilde : (Fin 2 → ℝ) → ℝ,
+      Continuous uTilde ∧
+      (uTilde =ᵐ[volume] u) ∧
+      (∀ x : Fin 2 → ℝ,
+        |uTilde x| ≤ (∫ w, |u w| ^ (4 : ℝ)) ^ (1 / 4 : ℝ) +
+          2 * (∫ w, weakGradL1 g w ^ (4 : ℝ)) ^ (1 / 4 : ℝ)) ∧
+      (∀ x y : Fin 2 → ℝ,
+        |uTilde x - uTilde y| ≤
+          4 * ‖x - y‖ ^ (1 / 2 : ℝ) * (∫ w, weakGradL1 g w ^ (4 : ℝ)) ^ (1 / 4 : ℝ)) := by
+  have h := morrey_sobolev_w1p_representative (d := 2) (by decide) (p := 4) (by norm_num) hu
+  norm_num at h ⊢
+  exact h
+
+/-- A.e. global `W^{1,6}(ℝ³)` Morrey Hölder estimate (no `ContDiff`!). -/
+example {u : (Fin 3 → ℝ) → ℝ} {g : Fin 3 → (Fin 3 → ℝ) → ℝ} (hu : MemW1p 6 u g) :
+    ∀ᵐ x : Fin 3 → ℝ, ∀ᵐ y : Fin 3 → ℝ,
+      |u x - u y| ≤ 4 * ‖x - y‖ ^ (1 / 2 : ℝ) *
+        (∫ w, weakGradL1 g w ^ (6 : ℝ)) ^ (1 / 6 : ℝ) := by
+  have h := morrey_holder_w1p_ae (d := 3) (by decide) (p := 6) (by norm_num) hu
+  norm_num at h ⊢
+  exact h
+
 end MorreySobolevTests

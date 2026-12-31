@@ -58,4 +58,17 @@ theorem linear_qv_bounded (t : ℝ≥0) :
   · simpa using qvStopTime_qv_le_n (A := A) (T := 5) (n := 4) (ω := ()) (by simp [A])
       (by dsimp [A]; fun_prop) hm t
 
+/-- Smoke test instantiating `novikov_criterion_full` from `E[exp(½⟨M⟩_T)] < ∞` alone. -/
+theorem novikov_full_smoke {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
+    [IsProbabilityMeasure μ] {ℱ : Filtration ℝ≥0 mΩ} {m : ℕ} {W : Fin m → ℝ≥0 → Ω → ℝ}
+    (hW : OptimizationDynamics.OptimalControl.Stochastic.IsIndepCexpFilteredBrownian W ℱ μ)
+    (T : ℝ≥0)
+    (θ : Fin m →
+      OptimizationDynamics.PredictableL2 μ ℱ T)
+    (hNov : Integrable (fun ω ↦ Real.exp ((1 / 2 : ℝ) *
+      OptimizationDynamics.OptimalControl.Stochastic.NovikovCriterion.quadVarProcess
+        T θ T ω)) μ) :
+    ∫ ω, OptimizationDynamics.OptimalControl.Stochastic.doleansDadeExp hW T θ T ω ∂μ = 1 :=
+  (novikov_criterion_full hW T θ hNov).2.1
+
 end OptimizationDynamicsTest.OptimalControl.NovikovLocalization

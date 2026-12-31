@@ -10,8 +10,12 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Defs
 public import Mathlib.Topology.Compactness.Compact
 import Mathlib.Analysis.Calculus.ContDiff.Basic
+import Mathlib.Analysis.Calculus.ContDiff.Convolution
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.BumpFunction.Normed
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
@@ -29,8 +33,9 @@ import OptimizationDynamics.Meta.Provenance
 /-!
 # Multidimensional Loomis–Whitney and Gagliardo–Nirenberg–Sobolev Inequalities (1 ≤ p < d)
 
-Formalizes the twin pillar of Evans §5.6.1 / Brezis Thm. 9.9 on `Fin d → ℝ` for **all dimensions
-`d ≥ 2` and all exponents `1 ≤ p < d`**, with critical Sobolev conjugate `p* = d p / (d - p)`:
+Formalizes Evans §5.6.1 / Brezis Thm. 9.9 on `Fin d → ℝ` for **all dimensions `d ≥ 1`** and
+**all exponents `1 ≤ p < d`** (plus the endpoint `d = 1, p = 1`), with critical Sobolev
+conjugate `p* = d p / (d - p)`:
 
 1. **Generalized Hölder inequality on `ℝ≥0∞` (`lintegral_finset_prod_le`)**:
    for any nonempty `s : Finset ι` and `AEMeasurable` functions `f i : α → ℝ≥0∞`:
@@ -38,23 +43,24 @@ Formalizes the twin pillar of Evans §5.6.1 / Brezis Thm. 9.9 on `Fin d → ℝ`
 2. **Exact `d`-D Loomis–Whitney inequality (`loomis_whitney_lintegral`, ALL `d ≥ 2`)**:
    for any `g : Fin (n + 2) → (Fin (n + 1) → ℝ) → ℝ≥0∞`:
    `∫⁻ x, ∏ i, g i (i.removeNth x) ≤ ∏ i, (∫⁻ y, g i y ^ (n + 1)) ^ (n + 1)⁻¹`.
-   Proved by direct induction on `n` via `volume_preserving_piFinSuccAbove`, Tonelli swap, and
-   generalized Hölder.
 3. **Sharp `p = 1` Gagliardo–Nirenberg–Sobolev inequality (`gns_p1_lintegral`, ALL `d ≥ 2`)**:
-   for any compactly supported `C¹` `u : (Fin d → ℝ) → ℝ`:
-   `(∫⁻ x, ‖u x‖ₑ^(d/(d-1)))^((d-1)/d) ≤ (1 / 2) * ∏ i, (∫⁻ x, ‖∂_i u x‖ₑ)^(1/d)`
-   and its AM–GM corollary `gns_p1_sum_le` with sharp constant `1 / (2 * d)`.
+   for compactly supported `C¹` `u`, extended to all of `W^{1,1}(ℝ^d)` in `gns_p1_w11_lintegral`
+   and `gns_p1_w11_sum_le` (sharp constants `1 / 2` and `1 / (2 * d)`).
 4. **General `1 < p < d` Gagliardo–Nirenberg–Sobolev inequality (`gns_lp_lintegral`, ALL `d ≥ 2`)**:
-   for any compactly supported `C¹` `u : (Fin d → ℝ) → ℝ` and `1 < p < d` with
-   `p* = d * p / (d - p)` and `γ = p * (d - 1) / (d - p)`:
-   `(∫⁻ x, ‖u x‖ₑ ^ p*) ^ p*⁻¹ ≤
-     ENNReal.ofReal (γ / (2 * d)) * ∑ i, (∫⁻ x, ‖∂_i u x‖ₑ ^ p) ^ p⁻¹`.
-   Includes `d = 2, p = 1 → p* = 2`, `d = 3, p = 2 → p* = 6`, and `d = 4, p = 2 → p* = 4`!
+   for compactly supported `C¹` `u`, extended to all of `W^{1,p}(ℝ^d)` in `gns_lp_w1p_lintegral`
+   with exact constant `γ / (2 * d)`.
+5. **Dimension `d = 1` endpoint (`gns_d1_p1_linfty_cc`, `gns_d1_p1_w11_linfty`)**:
+   `‖u‖_{L^∞(ℝ)} ≤ (1 / 2) * ‖u'‖_{L¹(ℝ)}` for both `C_c¹(ℝ)` and full `W^{1,1}(ℝ)`!
+6. **Full `W^{1,p}(ℝ^d)` density extension** via `ContDiffBump` mollification, exact weak-derivative
+   commutation `∂_i (η_n ⋆ u) = η_n ⋆ g_i`, Young/Jensen `L^p` bound, smooth cutoffs `χ_{n+1}`,
+   Lebesgue differentiation (`ae_convolution_tendsto_right_of_locallyIntegrable`), and Fatou!
 
 Background references: [evans2010] and [brezis2011].
 -/
 
 @[expose] public section
+
+set_option linter.style.longFile 1800
 
 noncomputable section
 
@@ -845,5 +851,751 @@ lemma sobolevConj_scaling_exponent {d : ℕ} {p : ℝ} (hd : 0 < d) (hp : 0 < p)
   have hd_pos : (0 : ℝ) < d := by exact_mod_cast hd
   unfold sobolevConj
   field_simp [hd_pos.ne', hp.ne', hsub.ne']
+
+/-! ### Part 5: Endpoint `d = 1` and Full Weak Sobolev `W^{1,p}(ℝ^d)` Extension -/
+
+open scoped Convolution
+
+/-- Weak partial derivative `∂_i u = g` in the sense of distributions on `ℝ^d`:
+for every compactly supported `C¹` test function `φ`,
+`∫ u(x) ∂_i φ(x) dx = -∫ g(x) φ(x) dx`. -/
+def HasWeakPartial {d : ℕ} (u g : (Fin d → ℝ) → ℝ) (i : Fin d) : Prop :=
+  ∀ φ : (Fin d → ℝ) → ℝ, ContDiff ℝ 1 φ → HasCompactSupport φ →
+    ∫ x : Fin d → ℝ, u x * partialDeriv φ i x = -∫ x : Fin d → ℝ, g x * φ x
+
+/-- Membership in the Sobolev space `W^{1,p}(ℝ^d)` with weak gradient `g`. -/
+def MemW1p {d : ℕ} (p : ℝ) (u : (Fin d → ℝ) → ℝ) (g : Fin d → (Fin d → ℝ) → ℝ) : Prop :=
+  MemLp u (ENNReal.ofReal p) volume ∧
+  (∀ i : Fin d, MemLp (g i) (ENNReal.ofReal p) volume) ∧
+  (∀ i : Fin d, HasWeakPartial u (g i) i)
+
+/-- Standard shrinking `ContDiffBump` sequence `rIn = (2(n+1))⁻¹`, `rOut = (n+1)⁻¹`. -/
+private def mollBump (d : ℕ) (n : ℕ) : ContDiffBump (0 : Fin d → ℝ) :=
+  { rIn := (2 * ((n : ℝ) + 1))⁻¹
+    rOut := ((n : ℝ) + 1)⁻¹
+    rIn_pos := by positivity
+    rIn_lt_rOut := by
+      rw [inv_lt_inv₀ (by positivity) (by positivity)]
+      linarith }
+
+private lemma mollBump_rOut_tendsto (d : ℕ) :
+    Tendsto (fun n : ℕ ↦ (mollBump d n).rOut) atTop (𝓝 0) :=
+  (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).congr fun n ↦ by
+    dsimp [mollBump]; exact one_div _
+
+private lemma mollBump_ratio (d n : ℕ) :
+    (mollBump d n).rOut ≤ 2 * (mollBump d n).rIn := by
+  dsimp [mollBump]
+  have h : (0 : ℝ) < (n : ℝ) + 1 := by positivity
+  field_simp [h.ne']
+  exact le_rfl
+
+/-- Exact weak-derivative commutation with bump mollification:
+`∂_i (η ⋆ u)(x) = (η ⋆ g_i)(x)` for every `x ∈ ℝ^d`. -/
+private lemma partialDeriv_mollify_eq {d : ℕ} (φ : ContDiffBump (0 : Fin d → ℝ))
+    {u g : (Fin d → ℝ) → ℝ} {i : Fin d}
+    (hu_loc : LocallyIntegrable u volume)
+    (hweak : HasWeakPartial u g i) (x : Fin d → ℝ) :
+    partialDeriv (φ.normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] u) i x =
+      (φ.normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] g) x := by
+  set η : (Fin d → ℝ) → ℝ := φ.normed volume
+  set L : ℝ →L[ℝ] ℝ →L[ℝ] ℝ := ContinuousLinearMap.lsmul ℝ ℝ
+  have hη_cs : HasCompactSupport η := φ.hasCompactSupport_normed
+  have hη_c1 : ContDiff ℝ 1 η := φ.contDiff_normed
+  have hfderiv := hη_cs.hasFDerivAt_convolution_left L hη_c1 hu_loc x
+  have hint_fd : Integrable (fun y : Fin d → ℝ ↦
+      L.precompL (Fin d → ℝ) (fderiv ℝ η y) (u (x - y))) volume := by
+    have hcf : HasCompactSupport (fderiv ℝ η) := hη_cs.fderiv ℝ
+    exact hcf.convolutionExists_left (L.precompL (Fin d → ℝ))
+      (hη_c1.continuous_fderiv (by decide)) hu_loc x
+  have hpd_lhs : partialDeriv (η ⋆[L, volume] u) i x =
+      ∫ y : Fin d → ℝ, partialDeriv η i y * u (x - y) := by
+    unfold partialDeriv
+    rw [hfderiv.fderiv]
+    change (∫ y : Fin d → ℝ, L.precompL (Fin d → ℝ) (fderiv ℝ η y) (u (x - y)))
+      (Pi.single i 1) = _
+    rw [ContinuousLinearMap.integral_apply hint_fd]
+    simp [L, ContinuousLinearMap.precompL_apply, mul_comm]
+  let ψ : (Fin d → ℝ) → ℝ := fun z ↦ η (x - z)
+  have hψ_c1 : ContDiff ℝ 1 ψ := hη_c1.comp (contDiff_const.sub contDiff_id)
+  have hψ_cs : HasCompactSupport ψ := hη_cs.comp_homeomorph (Homeomorph.subLeft x)
+  have hpd_ψ : ∀ z : Fin d → ℝ, partialDeriv ψ i z = -partialDeriv η i (x - z) := fun z ↦ by
+    unfold partialDeriv
+    have hs : HasFDerivAt (fun w : Fin d → ℝ ↦ x - w) (-ContinuousLinearMap.id ℝ _) z := by
+      simpa using (hasFDerivAt_const (𝕜 := ℝ) x z).sub (hasFDerivAt_id (𝕜 := ℝ) z)
+    have hc := (hη_c1.differentiable (by decide) (x - z)).hasFDerivAt.comp z hs
+    change (fderiv ℝ (η ∘ fun w ↦ x - w) z) (Pi.single i 1) = _
+    rw [hc.fderiv]; simp
+  calc partialDeriv (η ⋆[L, volume] u) i x
+      = ∫ y : Fin d → ℝ, partialDeriv η i y * u (x - y) := hpd_lhs
+    _ = ∫ z : Fin d → ℝ, partialDeriv η i (x - z) * u z :=
+        (integral_sub_left_eq_self (fun y ↦ partialDeriv η i y * u (x - y)) volume x).symm |>
+          fun h ↦ by simpa only [sub_sub_cancel] using h
+    _ = -∫ z : Fin d → ℝ, u z * partialDeriv ψ i z := by
+        rw [← integral_neg]; congr 1; funext z; rw [hpd_ψ z]; ring
+    _ = ∫ z : Fin d → ℝ, g z * ψ z := by rw [hweak ψ hψ_c1 hψ_cs, neg_neg]
+    _ = ∫ y : Fin d → ℝ, η y * g (x - y) := by
+        rw [← integral_sub_left_eq_self (fun z ↦ g z * ψ z) volume x]
+        congr 1; funext y; dsimp [ψ]; rw [sub_sub_cancel, mul_comm]
+    _ = (η ⋆[L, volume] g) x := rfl
+
+/-- Young/Jensen `L^p` contraction for normalized bump mollification (`1 ≤ p < ∞`):
+`∫⁻ ‖(η ⋆ g) x‖ₑ ^ p ≤ ∫⁻ ‖g x‖ₑ ^ p`. -/
+private lemma lintegral_enorm_mollify_rpow_le {d : ℕ} (φ : ContDiffBump (0 : Fin d → ℝ))
+    {p : ℝ} (hp : 1 ≤ p) {g : (Fin d → ℝ) → ℝ} (hg : MemLp g (ENNReal.ofReal p) volume) :
+    ∫⁻ x : Fin d → ℝ, ‖(φ.normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] g) x‖ₑ ^ p ≤
+      ∫⁻ x : Fin d → ℝ, ‖g x‖ₑ ^ p := by
+  set η : (Fin d → ℝ) → ℝ := φ.normed volume
+  set L : ℝ →L[ℝ] ℝ →L[ℝ] ℝ := ContinuousLinearMap.lsmul ℝ ℝ
+  let gm : (Fin d → ℝ) → ℝ := hg.aestronglyMeasurable.mk g
+  have hgm_meas : Measurable gm := hg.aestronglyMeasurable.stronglyMeasurable_mk.measurable
+  have hgm_ae : g =ᵐ[volume] gm := hg.aestronglyMeasurable.ae_eq_mk
+  have hp_pos : 0 < p := by linarith
+  have hη_nn : ∀ y, 0 ≤ η y := fun y ↦ φ.nonneg_normed y
+  have hη_int : Integrable η volume := φ.integrable_normed
+  have hη_one : ∫⁻ y : Fin d → ℝ, ‖η y‖ₑ = 1 := by
+    have heq : (fun y : Fin d → ℝ ↦ ‖η y‖ₑ) = fun y ↦ ENNReal.ofReal (η y) :=
+      funext fun y ↦ Real.enorm_eq_ofReal (hη_nn y)
+    rw [heq, ← ofReal_integral_eq_lintegral_ofReal hη_int (Eventually.of_forall hη_nn),
+      φ.integral_normed, ENNReal.ofReal_one]
+  have hη_m : Measurable (fun y : Fin d → ℝ ↦ ‖η y‖ₑ) :=
+    φ.continuous_normed.measurable.enorm
+  have hconv_eq : ∀ x : Fin d → ℝ, (η ⋆[L, volume] g) x = (η ⋆[L, volume] gm) x := fun x ↦ by
+    refine integral_congr_ae ?_
+    have hmp := (volume : Measure (Fin d → ℝ)).measurePreserving_sub_left x
+    have hsub_ae : (fun y ↦ g (x - y)) =ᵐ[volume] fun y ↦ gm (x - y) :=
+      hmp.quasiMeasurePreserving.ae_eq_comp hgm_ae
+    filter_upwards [hsub_ae] with y hy
+    simp [L, hy]
+  have hg_lint_eq : ∫⁻ x : Fin d → ℝ, ‖gm x‖ₑ ^ p = ∫⁻ x : Fin d → ℝ, ‖g x‖ₑ ^ p :=
+    lintegral_congr_ae (hgm_ae.symm.mono fun x hx ↦ by dsimp only; rw [hx])
+  have hprod_m : AEMeasurable (fun z : (Fin d → ℝ) × (Fin d → ℝ) ↦
+      ‖η z.2‖ₑ * ‖gm (z.1 - z.2)‖ₑ ^ p) (volume.prod volume) :=
+    ((hη_m.comp measurable_snd).mul
+      ((hgm_meas.comp (measurable_fst.sub measurable_snd)).enorm.pow_const p)).aemeasurable
+  have hpt : ∀ x : Fin d → ℝ,
+      ‖(η ⋆[L, volume] gm) x‖ₑ ^ p ≤ ∫⁻ y : Fin d → ℝ, ‖η y‖ₑ * ‖gm (x - y)‖ₑ ^ p := by
+    intro x
+    have h1 : ‖(η ⋆[L, volume] gm) x‖ₑ ≤ ∫⁻ y : Fin d → ℝ, ‖η y‖ₑ * ‖gm (x - y)‖ₑ := by
+      calc ‖∫ y, η y * gm (x - y)‖ₑ
+          ≤ ∫⁻ y, ‖η y * gm (x - y)‖ₑ := enorm_integral_le_lintegral_enorm _
+        _ = ∫⁻ y, ‖η y‖ₑ * ‖gm (x - y)‖ₑ := lintegral_congr fun y ↦ enorm_mul _ _
+    rcases eq_or_lt_of_le hp with rfl | hp1
+    · simpa only [ENNReal.rpow_one] using h1
+    · set q : ℝ := p / (p - 1)
+      have hq_pos : 0 < q := div_pos hp_pos (sub_pos.mpr hp1)
+      have hqp : q.HolderConjugate p := by
+        rw [Real.holderConjugate_iff]
+        refine ⟨(one_lt_div (sub_pos.mpr hp1)).mpr (by linarith), ?_⟩
+        dsimp [q]; field_simp [(sub_pos.mpr hp1).ne', hp_pos.ne']; ring
+      have hgm_x : AEMeasurable (fun y : Fin d → ℝ ↦ ‖gm (x - y)‖ₑ) volume :=
+        (hgm_meas.comp (measurable_const.sub measurable_id)).enorm.aemeasurable
+      have hsplit : ∀ y : Fin d → ℝ,
+          ‖η y‖ₑ * ‖gm (x - y)‖ₑ =
+            ‖η y‖ₑ ^ (1 / q) * (‖η y‖ₑ ^ (1 / p) * ‖gm (x - y)‖ₑ) := fun y ↦ by
+        have hadd : 1 / q + 1 / p = 1 := by
+          simpa only [one_div] using hqp.inv_add_inv_eq_one
+        rw [← mul_assoc, ← ENNReal.rpow_add_of_nonneg _ _ (by positivity) (by positivity),
+          hadd, ENNReal.rpow_one]
+      have hhold := ENNReal.lintegral_mul_le_Lp_mul_Lq volume hqp
+        (hη_m.aemeasurable.pow_const (1 / q)) ((hη_m.aemeasurable.pow_const (1 / p)).mul hgm_x)
+      have hpow1 : ∫⁻ y, (‖η y‖ₑ ^ (1 / q)) ^ q = 1 := by
+        have heq : (fun y ↦ (‖η y‖ₑ ^ (1 / q)) ^ q) = fun y ↦ ‖η y‖ₑ := funext fun y ↦ by
+          rw [← ENNReal.rpow_mul, one_div_mul_cancel hq_pos.ne', ENNReal.rpow_one]
+        rw [heq, hη_one]
+      have hpow2 : ∫⁻ y, (‖η y‖ₑ ^ (1 / p) * ‖gm (x - y)‖ₑ) ^ p =
+          ∫⁻ y, ‖η y‖ₑ * ‖gm (x - y)‖ₑ ^ p := lintegral_congr fun y ↦ by
+        rw [ENNReal.mul_rpow_of_nonneg _ _ hp_pos.le,
+          ← ENNReal.rpow_mul, one_div_mul_cancel hp_pos.ne', ENNReal.rpow_one]
+      have hhold' : ∫⁻ y, ‖η y‖ₑ ^ (1 / q) * (‖η y‖ₑ ^ (1 / p) * ‖gm (x - y)‖ₑ) ≤
+          (∫⁻ y, ‖η y‖ₑ * ‖gm (x - y)‖ₑ ^ p) ^ (1 / p) := by
+        simpa only [Pi.mul_apply, hpow1, ENNReal.one_rpow, one_mul, hpow2] using hhold
+      have hhold := hhold'
+      calc ‖(η ⋆[L, volume] gm) x‖ₑ ^ p
+          ≤ (∫⁻ y, ‖η y‖ₑ * ‖gm (x - y)‖ₑ) ^ p := ENNReal.rpow_le_rpow h1 hp_pos.le
+        _ = (∫⁻ y, ‖η y‖ₑ ^ (1 / q) * (‖η y‖ₑ ^ (1 / p) * ‖gm (x - y)‖ₑ)) ^ p := by
+            simp_rw [hsplit]
+        _ ≤ ((∫⁻ y, ‖η y‖ₑ * ‖gm (x - y)‖ₑ ^ p) ^ (1 / p)) ^ p :=
+            ENNReal.rpow_le_rpow hhold hp_pos.le
+        _ = ∫⁻ y, ‖η y‖ₑ * ‖gm (x - y)‖ₑ ^ p := by
+            rw [← ENNReal.rpow_mul, one_div_mul_cancel hp_pos.ne', ENNReal.rpow_one]
+  simp_rw [hconv_eq]
+  rw [← hg_lint_eq]
+  calc ∫⁻ x, ‖(η ⋆[L, volume] gm) x‖ₑ ^ p
+      ≤ ∫⁻ x, ∫⁻ y, ‖η y‖ₑ * ‖gm (x - y)‖ₑ ^ p := lintegral_mono hpt
+    _ = ∫⁻ y, ∫⁻ x, ‖η y‖ₑ * ‖gm (x - y)‖ₑ ^ p := lintegral_lintegral_swap hprod_m
+    _ = ∫⁻ y, ‖η y‖ₑ * ∫⁻ x, ‖gm (x - y)‖ₑ ^ p :=
+        lintegral_congr fun y ↦ lintegral_const_mul'' _
+          ((hgm_meas.comp (measurable_id.sub measurable_const)).enorm.pow_const p).aemeasurable
+    _ = ∫⁻ y, ‖η y‖ₑ * ∫⁻ z, ‖gm z‖ₑ ^ p :=
+        lintegral_congr fun y ↦ by
+          congr 1; exact lintegral_sub_right_eq_self (fun z ↦ ‖gm z‖ₑ ^ p) y
+    _ = (∫⁻ y, ‖η y‖ₑ) * ∫⁻ z, ‖gm z‖ₑ ^ p := lintegral_mul_const'' _ hη_m.aemeasurable
+    _ = ∫⁻ z, ‖gm z‖ₑ ^ p := by rw [hη_one, one_mul]
+
+/-- Smooth compactly supported cutoff `χ_R(x) = ψ(R⁻¹ • x)` with `χ_R = 1` on `closedBall 0 R`,
+`0 ≤ χ_R ≤ 1`, and uniform gradient bound `|∂_i χ_R(x)| ≤ C_ψ / R`. -/
+private lemma exists_smooth_cutoff (d : ℕ) :
+    ∃ (ψ : ContDiffBump (0 : Fin d → ℝ)) (Cψ : ℝ),
+      ψ.rIn = 1 ∧ ψ.rOut = 2 ∧ 0 ≤ Cψ ∧
+      ∀ (x : Fin d → ℝ) (i : Fin d), |partialDeriv ψ i x| ≤ Cψ := by
+  let ψ : ContDiffBump (0 : Fin d → ℝ) :=
+    { rIn := 1, rOut := 2, rIn_pos := zero_lt_one, rIn_lt_rOut := one_lt_two }
+  have hbd : ∀ i : Fin d, ∃ C : ℝ, ∀ x : Fin d → ℝ, |partialDeriv ψ i x| ≤ C := fun i ↦ by
+    have hc : Continuous (fun x ↦ |partialDeriv ψ i x|) :=
+      ((ContinuousLinearMap.apply ℝ ℝ (Pi.single i 1)).continuous.comp
+        ((ψ.contDiff (n := 1)).continuous_fderiv (by decide))).abs
+    have hcs : HasCompactSupport (fun x ↦ |partialDeriv ψ i x|) :=
+      (ψ.hasCompactSupport.fderiv ℝ).comp_left (g := fun f : (Fin d → ℝ) →L[ℝ] ℝ ↦
+        |f (Pi.single i 1)|) (by simp)
+    exact hc.bounded_above_of_compact_support hcs |> fun ⟨C, hC⟩ ↦
+      ⟨C, fun x ↦ by simpa [Real.norm_eq_abs, abs_abs] using hC x⟩
+  choose C hC using hbd
+  refine ⟨ψ, ∑ i : Fin d, max (C i) 0, rfl, rfl,
+    Finset.sum_nonneg fun i _ ↦ le_max_right _ _, fun x i ↦ ?_⟩
+  exact (hC i x).trans ((le_max_left _ _).trans
+    (Finset.single_le_sum (fun j _ ↦ le_max_right (C j) 0) (Finset.mem_univ i)))
+
+/-- **Dimension `d = 1` GNS endpoint (`C_c¹(ℝ)`)**:
+`‖u x‖ₑ ≤ (1 / 2) * ∫⁻ y, ‖u' y‖ₑ` for every `x : Fin 1 → ℝ` (see [brezis2011], Theorem 8.8). -/
+@[main_result, cite brezis2011 "Theorem 8.8 (1D Sobolev W^{1,1}(R) -> L^∞(R) embedding)"]
+theorem gns_d1_p1_linfty_cc {u : (Fin 1 → ℝ) → ℝ}
+    (hu : ContDiff ℝ 1 u) (hcs : HasCompactSupport u) (x : Fin 1 → ℝ) :
+    ‖u x‖ₑ ≤ ENNReal.ofReal (1 / 2 : ℝ) * ∫⁻ y : Fin 1 → ℝ, ‖partialDeriv u 0 y‖ₑ := by
+  have h1 := abs_le_half_lintegral_partialDeriv hu hcs 0 x
+  have heq : ∫⁻ t : ℝ, ‖partialDeriv u 0 (Function.update x 0 t)‖ₑ =
+      ∫⁻ y : Fin 1 → ℝ, ‖partialDeriv u 0 y‖ₑ := by
+    have hcomp := (volume_preserving_funUnique (Fin 1) ℝ).symm.lintegral_comp_emb
+      (MeasurableEquiv.funUnique (Fin 1) ℝ).symm.measurableEmbedding
+      (fun y : Fin 1 → ℝ ↦ ‖partialDeriv u 0 y‖ₑ)
+    calc ∫⁻ t : ℝ, ‖partialDeriv u 0 (Function.update x 0 t)‖ₑ
+        = ∫⁻ t : ℝ, ‖partialDeriv u 0 ((MeasurableEquiv.funUnique (Fin 1) ℝ).symm t)‖ₑ := by
+          refine lintegral_congr fun t ↦ ?_
+          congr 2; ext j; fin_cases j; simp
+      _ = ∫⁻ y : Fin 1 → ℝ, ‖partialDeriv u 0 y‖ₑ := hcomp
+  rwa [heq] at h1
+
+/-- **Dimension `d = 1` full `W^{1,1}(ℝ) ↪ L^∞(ℝ)` Sobolev embedding** (NO `ContDiff`,
+NO `HasCompactSupport`! See [brezis2011], Theorem 8.8):
+`∀ᵐ x : Fin 1 → ℝ, ‖u x‖ₑ ≤ (1 / 2) * ∫⁻ y, ‖g 0 y‖ₑ`. -/
+@[main_result, cite brezis2011 "Theorem 8.8 (1D Sobolev W^{1,1}(R) -> L^∞(R) embedding)"]
+theorem gns_d1_p1_w11_linfty {u : (Fin 1 → ℝ) → ℝ} {g : Fin 1 → (Fin 1 → ℝ) → ℝ}
+    (hu : MemW1p 1 u g) :
+    ∀ᵐ x : Fin 1 → ℝ, ‖u x‖ₑ ≤ ENNReal.ofReal (1 / 2 : ℝ) * ∫⁻ y : Fin 1 → ℝ, ‖g 0 y‖ₑ := by
+  set L : ℝ →L[ℝ] ℝ →L[ℝ] ℝ := ContinuousLinearMap.lsmul ℝ ℝ
+  obtain ⟨ψ, Cψ, hrIn, _, hCψ_nn, hCψ_bd⟩ := exists_smooth_cutoff 1
+  have hu_loc : LocallyIntegrable u volume :=
+    (memLp_one_iff_integrable.mp (by simpa [ENNReal.ofReal_one] using hu.1)).locallyIntegrable
+  have hae := ContDiffBump.ae_convolution_tendsto_right_of_locallyIntegrable
+    (φ := mollBump 1) (K := 2) (mollBump_rOut_tendsto 1)
+    (Eventually.of_forall (mollBump_ratio 1)) hu_loc
+  filter_upwards [hae] with x hx
+  let R : ℕ → ℝ := fun n ↦ (n : ℝ) + 1
+  let χ : ℕ → (Fin 1 → ℝ) → ℝ := fun n y ↦ ψ ((R n)⁻¹ • y)
+  let un : ℕ → (Fin 1 → ℝ) → ℝ := fun n ↦ (mollBump 1 n).normed volume ⋆[L, volume] u
+  let wn : ℕ → (Fin 1 → ℝ) → ℝ := fun n y ↦ χ n y * un n y
+  have hbound : ∀ n : ℕ, ‖wn n x‖ₑ ≤
+      ENNReal.ofReal (1 / 2 : ℝ) *
+        ((∫⁻ y : Fin 1 → ℝ, ‖g 0 y‖ₑ) +
+          ENNReal.ofReal (Cψ / R n) * ∫⁻ y : Fin 1 → ℝ, ‖u y‖ₑ) := fun n ↦ by
+    have hR_pos : 0 < R n := by dsimp [R]; positivity
+    have hχ_c1 : ContDiff ℝ 1 (χ n) :=
+      (ψ.contDiff (n := 1)).comp (contDiff_const_smul (R n)⁻¹)
+    have hχ_cs : HasCompactSupport (χ n) := by
+      let e : (Fin 1 → ℝ) ≃ₜ (Fin 1 → ℝ) :=
+        Homeomorph.smulOfNeZero (R n)⁻¹ (inv_ne_zero hR_pos.ne')
+      change HasCompactSupport (ψ ∘ e)
+      exact ψ.hasCompactSupport.comp_homeomorph e
+    have hun_c1 : ContDiff ℝ 1 (un n) :=
+      (mollBump 1 n).hasCompactSupport_normed.contDiff_convolution_left L
+        (mollBump 1 n).contDiff_normed hu_loc
+    have hwn_c1 : ContDiff ℝ 1 (wn n) := hχ_c1.mul hun_c1
+    have hwn_cs : HasCompactSupport (wn n) := hχ_cs.mul_right
+    have h1 := gns_d1_p1_linfty_cc hwn_c1 hwn_cs x
+    have hpd_wn : ∀ y : Fin 1 → ℝ,
+        ‖partialDeriv (wn n) 0 y‖ₑ ≤
+          ‖partialDeriv (un n) 0 y‖ₑ + ENNReal.ofReal (Cψ / R n) * ‖un n y‖ₑ := fun y ↦ by
+      have hpr := (hχ_c1.differentiable (by decide) y).hasFDerivAt.mul
+        (hun_c1.differentiable (by decide) y).hasFDerivAt
+      have heq : partialDeriv (wn n) 0 y =
+          χ n y * partialDeriv (un n) 0 y + un n y * partialDeriv (χ n) 0 y := by
+        unfold partialDeriv
+        change (fderiv ℝ (χ n * un n) y) (Pi.single 0 1) = _
+        rw [hpr.fderiv]; simp
+      have hχ_bd : ‖χ n y‖ₑ ≤ 1 := by
+        rw [Real.enorm_eq_ofReal (ψ.nonneg)]
+        exact ENNReal.ofReal_le_one.mpr ψ.le_one
+      have hpd_χ : |partialDeriv (χ n) 0 y| ≤ Cψ / R n := by
+        unfold partialDeriv
+        have hs := (hasFDerivAt_id (𝕜 := ℝ) y).const_smul (R n)⁻¹
+        have hc := (ψ.contDiff (n := 1) |>.differentiable (by decide)
+          ((R n)⁻¹ • y)).hasFDerivAt.comp y hs
+        change |(fderiv ℝ (ψ ∘ fun w ↦ (R n)⁻¹ • w) y) (Pi.single 0 1)| ≤ _
+        rw [hc.fderiv]; simp only [ContinuousLinearMap.comp_apply, smul_apply,
+          ContinuousLinearMap.id_apply, map_smul, smul_eq_mul, abs_mul,
+          abs_of_pos (inv_pos.mpr hR_pos)]
+        rw [div_eq_inv_mul]
+        exact mul_le_mul_of_nonneg_left (hCψ_bd _ 0) (inv_nonneg.mpr hR_pos.le)
+      rw [heq]
+      calc ‖χ n y * partialDeriv (un n) 0 y + un n y * partialDeriv (χ n) 0 y‖ₑ
+          ≤ ‖χ n y‖ₑ * ‖partialDeriv (un n) 0 y‖ₑ + ‖un n y‖ₑ * ‖partialDeriv (χ n) 0 y‖ₑ := by
+            refine (enorm_add_le _ _).trans ?_; rw [enorm_mul, enorm_mul]
+        _ ≤ 1 * ‖partialDeriv (un n) 0 y‖ₑ + ‖un n y‖ₑ * ENNReal.ofReal (Cψ / R n) :=
+            add_le_add (mul_le_mul_of_nonneg_right hχ_bd zero_le)
+              (mul_le_mul_of_nonneg_left (by
+                rw [Real.enorm_eq_ofReal_abs]; exact ENNReal.ofReal_le_ofReal hpd_χ) zero_le)
+        _ = ‖partialDeriv (un n) 0 y‖ₑ + ENNReal.ofReal (Cψ / R n) * ‖un n y‖ₑ := by
+            rw [one_mul, mul_comm (‖un n y‖ₑ)]
+    have hI_le : ∫⁻ y : Fin 1 → ℝ, ‖partialDeriv (wn n) 0 y‖ₑ ≤
+        (∫⁻ y : Fin 1 → ℝ, ‖g 0 y‖ₑ) + ENNReal.ofReal (Cψ / R n) * ∫⁻ y : Fin 1 → ℝ, ‖u y‖ₑ := by
+      have hm_pd : AEMeasurable (fun y ↦ ‖partialDeriv (un n) 0 y‖ₑ) volume :=
+        ((ContinuousLinearMap.apply ℝ ℝ (Pi.single 0 1)).continuous.comp
+          (hun_c1.continuous_fderiv (by decide))).measurable.enorm.aemeasurable
+      calc ∫⁻ y, ‖partialDeriv (wn n) 0 y‖ₑ
+          ≤ ∫⁻ y, (‖partialDeriv (un n) 0 y‖ₑ + ENNReal.ofReal (Cψ / R n) * ‖un n y‖ₑ) :=
+            lintegral_mono hpd_wn
+        _ = (∫⁻ y, ‖partialDeriv (un n) 0 y‖ₑ) +
+              ENNReal.ofReal (Cψ / R n) * ∫⁻ y, ‖un n y‖ₑ := by
+            rw [lintegral_add_left' hm_pd, lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+        _ ≤ (∫⁻ y, ‖g 0 y‖ₑ) + ENNReal.ofReal (Cψ / R n) * ∫⁻ y, ‖u y‖ₑ := by
+            refine add_le_add ?_ (mul_le_mul_of_nonneg_left ?_ zero_le)
+            · have heq : (fun y ↦ ‖partialDeriv (un n) 0 y‖ₑ) =
+                  fun y ↦ ‖((mollBump 1 n).normed volume ⋆[L, volume] g 0) y‖ₑ :=
+                funext fun y ↦ by rw [partialDeriv_mollify_eq _ hu_loc (hu.2.2 0) y]
+              rw [heq]
+              simpa only [ENNReal.rpow_one] using
+                lintegral_enorm_mollify_rpow_le (mollBump 1 n) le_rfl (hu.2.1 0)
+            · simpa only [ENNReal.rpow_one] using
+                lintegral_enorm_mollify_rpow_le (mollBump 1 n) le_rfl hu.1
+    exact h1.trans (mul_le_mul_of_nonneg_left hI_le zero_le)
+  have hwn_lim : Tendsto (fun n ↦ ‖wn n x‖ₑ) atTop (𝓝 ‖u x‖ₑ) := by
+    obtain ⟨N, hN⟩ := exists_nat_gt ‖x‖
+    have hev : (fun n ↦ wn n x) =ᶠ[atTop] fun n ↦ un n x := by
+      filter_upwards [eventually_ge_atTop N] with n hn
+      have hxR : ‖(R n)⁻¹ • x‖ ≤ 1 := by
+        rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr (by dsimp [R]; positivity))]
+        have hlt : ‖x‖ ≤ R n := by
+          have : (N : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
+          dsimp [R]; linarith
+        exact (inv_mul_le_iff₀ (by dsimp [R]; positivity)).mpr (by linarith)
+      have h1 : χ n x = 1 := ψ.one_of_mem_closedBall (by
+        rw [Metric.mem_closedBall, dist_zero_right, hrIn]; exact hxR)
+      simp [wn, h1]
+    exact (hx.enorm).congr' (hev.mono fun n hn ↦ by dsimp only; exact congrArg enorm hn.symm)
+  have hu_fin : ∫⁻ y : Fin 1 → ℝ, ‖u y‖ₑ ≠ ⊤ :=
+    (memLp_one_iff_integrable.mp (by simpa [ENNReal.ofReal_one] using hu.1)).2.ne
+  have hrhs_lim : Tendsto (fun n ↦ ENNReal.ofReal (1 / 2 : ℝ) *
+      ((∫⁻ y : Fin 1 → ℝ, ‖g 0 y‖ₑ) +
+        ENNReal.ofReal (Cψ / R n) * ∫⁻ y : Fin 1 → ℝ, ‖u y‖ₑ)) atTop
+      (𝓝 (ENNReal.ofReal (1 / 2 : ℝ) * ∫⁻ y : Fin 1 → ℝ, ‖g 0 y‖ₑ)) := by
+    have hc0 : Tendsto (fun n : ℕ ↦ Cψ / R n) atTop (𝓝 0) := by
+      have h := (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul Cψ
+      simpa [R, div_eq_mul_inv] using h
+    have h1 : Tendsto (fun n ↦ ENNReal.ofReal (Cψ / R n)) atTop (𝓝 0) := by
+      have := ENNReal.continuous_ofReal.continuousAt.tendsto.comp hc0
+      simpa only [Function.comp_def, ENNReal.ofReal_zero] using this
+    have h2 : Tendsto (fun n ↦ ENNReal.ofReal (Cψ / R n) * ∫⁻ y, ‖u y‖ₑ) atTop (𝓝 0) := by
+      simpa only [zero_mul] using ENNReal.Tendsto.mul_const h1 (Or.inr hu_fin)
+    have h3 : Tendsto (fun n ↦ (∫⁻ y, ‖g 0 y‖ₑ) +
+        ENNReal.ofReal (Cψ / R n) * ∫⁻ y, ‖u y‖ₑ) atTop (𝓝 (∫⁻ y, ‖g 0 y‖ₑ)) := by
+      simpa only [add_zero] using (tendsto_const_nhds (x := ∫⁻ y, ‖g 0 y‖ₑ)).add h2
+    exact ENNReal.Tendsto.const_mul h3 (Or.inr ENNReal.ofReal_ne_top)
+  exact le_of_tendsto_of_tendsto' hwn_lim hrhs_lim hbound
+
+/-- **Full `W^{1,p}(ℝ^d)` Gagliardo–Nirenberg–Sobolev Inequality (`1 < p < d`, ALL `d ≥ 2`)**
+(NO `ContDiff`, NO `HasCompactSupport`! Proved by bump mollification, weak-derivative commutation,
+Young/Jensen `L^p` bound, smooth cutoffs `χ_{n+1}`, Lebesgue differentiation, and Fatou's lemma):
+**`(∫⁻ x, ‖u x‖ₑ ^ p*) ^ p*⁻¹ ≤
+  ENNReal.ofReal (γ / (2 * d)) * ∑ i : Fin d, (∫⁻ x, ‖g i x‖ₑ ^ p) ^ p⁻¹`!**
+See [evans2010], Section 5.6.1, Theorem 1 and [brezis2011], Theorem 9.9. -/
+@[main_result, cite evans2010 "Section 5.6.1, Theorem 1 (W^{1,p} Gagliardo–Nirenberg–Sobolev)"]
+theorem gns_lp_w1p_lintegral {n : ℕ} {p : ℝ}
+    (hp1 : 1 < p) (hpd : p < ((n + 2 : ℕ) : ℝ))
+    {u : (Fin (n + 2) → ℝ) → ℝ} {g : Fin (n + 2) → (Fin (n + 2) → ℝ) → ℝ}
+    (hu : MemW1p p u g) :
+    let d := n + 2
+    let pStar := sobolevConj d p
+    let γ := gnsGamma d p
+    (∫⁻ x : Fin d → ℝ, ‖u x‖ₑ ^ pStar) ^ pStar⁻¹ ≤
+      ENNReal.ofReal (γ / (2 * (d : ℝ))) *
+        ∑ i : Fin d, (∫⁻ x : Fin d → ℝ, ‖g i x‖ₑ ^ p) ^ p⁻¹ := by
+  intro d pStar γ
+  have hp_pos : 0 < p := by linarith
+  have hp_ge1 : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by
+    rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal hp1.le
+  have hpS_pos : 0 < pStar := by
+    dsimp [pStar, sobolevConj]; have : 0 < (d : ℝ) - p := sub_pos.mpr hpd; positivity
+  obtain ⟨ψ, Cψ, hrIn, _, hCψ_nn, hCψ_bd⟩ := exists_smooth_cutoff d
+  set L : ℝ →L[ℝ] ℝ →L[ℝ] ℝ := ContinuousLinearMap.lsmul ℝ ℝ
+  have hu_loc : LocallyIntegrable u volume := hu.1.locallyIntegrable hp_ge1
+  let R : ℕ → ℝ := fun k ↦ (k : ℝ) + 1
+  let χ : ℕ → (Fin d → ℝ) → ℝ := fun k x ↦ ψ ((R k)⁻¹ • x)
+  let un : ℕ → (Fin d → ℝ) → ℝ := fun k ↦ (mollBump d k).normed volume ⋆[L, volume] u
+  let wn : ℕ → (Fin d → ℝ) → ℝ := fun k x ↦ χ k x * un k x
+  have hwn_m : ∀ k, AEMeasurable (fun x ↦ ‖wn k x‖ₑ ^ pStar) volume := fun k ↦ by
+    have hχ_c : Continuous (χ k) := ψ.continuous.comp (continuous_const_smul (R k)⁻¹)
+    have hun_c : Continuous (un k) :=
+      ((mollBump d k).hasCompactSupport_normed.contDiff_convolution_left L
+        (mollBump d k).contDiff_normed hu_loc (n := 1)).continuous
+    exact (hχ_c.mul hun_c).measurable.enorm.pow_const pStar |>.aemeasurable
+  have hae_lim : ∀ᵐ x : Fin d → ℝ,
+      Tendsto (fun k ↦ ‖wn k x‖ₑ ^ pStar) atTop (𝓝 (‖u x‖ₑ ^ pStar)) := by
+    have hae := ContDiffBump.ae_convolution_tendsto_right_of_locallyIntegrable
+      (φ := mollBump d) (K := 2) (mollBump_rOut_tendsto d)
+      (Eventually.of_forall (mollBump_ratio d)) hu_loc
+    filter_upwards [hae] with x hx
+    obtain ⟨N, hN⟩ := exists_nat_gt ‖x‖
+    have hev : (fun k ↦ wn k x) =ᶠ[atTop] fun k ↦ un k x := by
+      filter_upwards [eventually_ge_atTop N] with k hk
+      have hxR : ‖(R k)⁻¹ • x‖ ≤ 1 := by
+        rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr (by dsimp [R]; positivity))]
+        have hlt : ‖x‖ ≤ R k := by
+          have : (N : ℝ) ≤ (k : ℝ) := by exact_mod_cast hk
+          dsimp [R]; linarith
+        exact (inv_mul_le_iff₀ (by dsimp [R]; positivity)).mpr (by linarith)
+      have h1 : χ k x = 1 := ψ.one_of_mem_closedBall (by
+        rw [Metric.mem_closedBall, dist_zero_right, hrIn]; exact hxR)
+      simp [wn, h1]
+    have hlim_n : Tendsto (fun k ↦ ‖wn k x‖ₑ) atTop (𝓝 ‖u x‖ₑ) :=
+      hx.enorm.congr' (hev.mono fun k hk ↦ by dsimp only; exact congrArg enorm hk.symm)
+    exact (ENNReal.continuous_rpow_const (y := pStar)).continuousAt.tendsto.comp hlim_n
+  have hfatou : ∫⁻ x : Fin d → ℝ, ‖u x‖ₑ ^ pStar ≤
+      Filter.liminf (fun k ↦ ∫⁻ x : Fin d → ℝ, ‖wn k x‖ₑ ^ pStar) atTop := by
+    have heq : ∫⁻ x, ‖u x‖ₑ ^ pStar =
+        ∫⁻ x, Filter.liminf (fun k ↦ ‖wn k x‖ₑ ^ pStar) atTop :=
+      lintegral_congr_ae (hae_lim.mono fun x hx ↦ hx.liminf_eq.symm)
+    rw [heq]; exact lintegral_liminf_le' hwn_m
+  have hstep : ∀ k : ℕ, (∫⁻ x : Fin d → ℝ, ‖wn k x‖ₑ ^ pStar) ^ pStar⁻¹ ≤
+      ENNReal.ofReal (γ / (2 * (d : ℝ))) *
+        ∑ i : Fin d, ((∫⁻ x, ‖g i x‖ₑ ^ p) ^ p⁻¹ +
+          ENNReal.ofReal (Cψ / R k) * (∫⁻ x, ‖u x‖ₑ ^ p) ^ p⁻¹) := fun k ↦ by
+    have hR_pos : 0 < R k := by dsimp [R]; positivity
+    have hχ_c1 : ContDiff ℝ 1 (χ k) :=
+      (ψ.contDiff (n := 1)).comp (contDiff_const_smul (R k)⁻¹)
+    have hχ_cs : HasCompactSupport (χ k) := by
+      let e : (Fin d → ℝ) ≃ₜ (Fin d → ℝ) :=
+        Homeomorph.smulOfNeZero (R k)⁻¹ (inv_ne_zero hR_pos.ne')
+      change HasCompactSupport (ψ ∘ e)
+      exact ψ.hasCompactSupport.comp_homeomorph e
+    have hun_c1 : ContDiff ℝ 1 (un k) :=
+      (mollBump d k).hasCompactSupport_normed.contDiff_convolution_left L
+        (mollBump d k).contDiff_normed hu_loc
+    have hwn_c1 : ContDiff ℝ 1 (wn k) := hχ_c1.mul hun_c1
+    have hwn_cs : HasCompactSupport (wn k) := hχ_cs.mul_right
+    have hgns := gns_lp_lintegral hp1 hpd hwn_c1 hwn_cs
+    refine hgns.trans (mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun i _ ↦ ?_) zero_le)
+    have hpd_bd : ∀ x : Fin d → ℝ,
+        ‖partialDeriv (wn k) i x‖ₑ ≤
+          ‖partialDeriv (un k) i x‖ₑ + ENNReal.ofReal (Cψ / R k) * ‖un k x‖ₑ := fun x ↦ by
+      have hpr := (hχ_c1.differentiable (by decide) x).hasFDerivAt.mul
+        (hun_c1.differentiable (by decide) x).hasFDerivAt
+      have heq : partialDeriv (wn k) i x =
+          χ k x * partialDeriv (un k) i x + un k x * partialDeriv (χ k) i x := by
+        unfold partialDeriv
+        change (fderiv ℝ (χ k * un k) x) (Pi.single i 1) = _
+        rw [hpr.fderiv]; simp
+      have hχ_bd : ‖χ k x‖ₑ ≤ 1 := by
+        rw [Real.enorm_eq_ofReal ψ.nonneg]; exact ENNReal.ofReal_le_one.mpr ψ.le_one
+      have hpd_χ : |partialDeriv (χ k) i x| ≤ Cψ / R k := by
+        unfold partialDeriv
+        have hs := (hasFDerivAt_id (𝕜 := ℝ) x).const_smul (R k)⁻¹
+        have hc := (ψ.contDiff (n := 1) |>.differentiable (by decide)
+          ((R k)⁻¹ • x)).hasFDerivAt.comp x hs
+        change |(fderiv ℝ (ψ ∘ fun w ↦ (R k)⁻¹ • w) x) (Pi.single i 1)| ≤ _
+        rw [hc.fderiv]; simp only [ContinuousLinearMap.comp_apply, smul_apply,
+          ContinuousLinearMap.id_apply, map_smul, smul_eq_mul, abs_mul,
+          abs_of_pos (inv_pos.mpr hR_pos)]
+        rw [div_eq_inv_mul]
+        exact mul_le_mul_of_nonneg_left (hCψ_bd _ i) (inv_nonneg.mpr hR_pos.le)
+      rw [heq]
+      calc ‖χ k x * partialDeriv (un k) i x + un k x * partialDeriv (χ k) i x‖ₑ
+          ≤ ‖χ k x‖ₑ * ‖partialDeriv (un k) i x‖ₑ + ‖un k x‖ₑ * ‖partialDeriv (χ k) i x‖ₑ := by
+            refine (enorm_add_le _ _).trans ?_; rw [enorm_mul, enorm_mul]
+        _ ≤ 1 * ‖partialDeriv (un k) i x‖ₑ + ‖un k x‖ₑ * ENNReal.ofReal (Cψ / R k) :=
+            add_le_add (mul_le_mul_of_nonneg_right hχ_bd zero_le)
+              (mul_le_mul_of_nonneg_left (by
+                rw [Real.enorm_eq_ofReal_abs]; exact ENNReal.ofReal_le_ofReal hpd_χ) zero_le)
+        _ = ‖partialDeriv (un k) i x‖ₑ + ENNReal.ofReal (Cψ / R k) * ‖un k x‖ₑ := by
+            rw [one_mul, mul_comm (‖un k x‖ₑ)]
+    have hmink := ENNReal.lintegral_Lp_add_le (μ := volume) (p := p)
+      (f := fun x ↦ ‖partialDeriv (un k) i x‖ₑ)
+      (g := fun x ↦ ENNReal.ofReal (Cψ / R k) * ‖un k x‖ₑ)
+      ((ContinuousLinearMap.apply ℝ ℝ (Pi.single i 1)).continuous.comp
+        (hun_c1.continuous_fderiv (by decide))).measurable.enorm.aemeasurable
+      (aemeasurable_const.mul hun_c1.continuous.measurable.enorm.aemeasurable) hp1.le
+    have hsm : (∫⁻ x, (ENNReal.ofReal (Cψ / R k) * ‖un k x‖ₑ) ^ p) ^ p⁻¹ =
+        ENNReal.ofReal (Cψ / R k) * (∫⁻ x, ‖un k x‖ₑ ^ p) ^ p⁻¹ := by
+      simp_rw [ENNReal.mul_rpow_of_nonneg _ _ hp_pos.le]
+      rw [lintegral_const_mul' _ _ (ENNReal.rpow_lt_top_of_nonneg hp_pos.le
+          ENNReal.ofReal_ne_top).ne,
+        ENNReal.mul_rpow_of_nonneg _ _ (by positivity),
+        ← ENNReal.rpow_mul, mul_inv_cancel₀ hp_pos.ne', ENNReal.rpow_one]
+    have h1 : (∫⁻ x, ‖partialDeriv (wn k) i x‖ₑ ^ p) ^ p⁻¹ ≤
+        (∫⁻ x, ‖partialDeriv (un k) i x‖ₑ ^ p) ^ p⁻¹ +
+        ENNReal.ofReal (Cψ / R k) * (∫⁻ x, ‖un k x‖ₑ ^ p) ^ p⁻¹ := by
+      have hle1 : (∫⁻ x, ‖partialDeriv (wn k) i x‖ₑ ^ p) ^ p⁻¹ ≤
+          (∫⁻ x, (‖partialDeriv (un k) i x‖ₑ + ENNReal.ofReal (Cψ / R k) * ‖un k x‖ₑ) ^ p) ^
+            p⁻¹ :=
+        ENNReal.rpow_le_rpow (lintegral_mono fun x ↦ ENNReal.rpow_le_rpow (hpd_bd x) hp_pos.le)
+          (by positivity)
+      simp only [one_div] at hmink
+      exact hle1.trans (hmink.trans_eq (by rw [hsm]))
+    refine h1.trans (add_le_add ?_ (mul_le_mul_of_nonneg_left ?_ zero_le))
+    · refine ENNReal.rpow_le_rpow ?_ (by positivity)
+      have heq : (fun x ↦ ‖partialDeriv (un k) i x‖ₑ ^ p) =
+          fun x ↦ ‖((mollBump d k).normed volume ⋆[L, volume] g i) x‖ₑ ^ p :=
+        funext fun x ↦ by rw [partialDeriv_mollify_eq _ hu_loc (hu.2.2 i) x]
+      rw [heq]; exact lintegral_enorm_mollify_rpow_le (mollBump d k) hp1.le (hu.2.1 i)
+    · exact ENNReal.rpow_le_rpow
+        (lintegral_enorm_mollify_rpow_le (mollBump d k) hp1.le hu.1) (by positivity)
+  have hu_p_fin : (∫⁻ x : Fin d → ℝ, ‖u x‖ₑ ^ p) ^ p⁻¹ ≠ ⊤ := by
+    have hlt : eLpNorm u (ENNReal.ofReal p) volume < ⊤ := hu.1.eLpNorm_lt_top
+    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by positivity) ENNReal.ofReal_ne_top
+      hu.1.aestronglyMeasurable] at hlt
+    simp only [ENNReal.toReal_ofReal hp_pos.le, one_div] at hlt
+    exact hlt.ne
+  have hrhs_lim : Tendsto (fun k ↦ ENNReal.ofReal (γ / (2 * (d : ℝ))) *
+      ∑ i : Fin d, ((∫⁻ x, ‖g i x‖ₑ ^ p) ^ p⁻¹ +
+        ENNReal.ofReal (Cψ / R k) * (∫⁻ x, ‖u x‖ₑ ^ p) ^ p⁻¹)) atTop
+      (𝓝 (ENNReal.ofReal (γ / (2 * (d : ℝ))) *
+        ∑ i : Fin d, (∫⁻ x, ‖g i x‖ₑ ^ p) ^ p⁻¹)) := by
+    have hc0 : Tendsto (fun k : ℕ ↦ Cψ / R k) atTop (𝓝 0) := by
+      have h := (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul Cψ
+      simpa [R, div_eq_mul_inv] using h
+    have h1 : Tendsto (fun k ↦ ENNReal.ofReal (Cψ / R k)) atTop (𝓝 0) := by
+      have := ENNReal.continuous_ofReal.continuousAt.tendsto.comp hc0
+      simpa only [Function.comp_def, ENNReal.ofReal_zero] using this
+    have h2 : Tendsto (fun k ↦ ENNReal.ofReal (Cψ / R k) * (∫⁻ x, ‖u x‖ₑ ^ p) ^ p⁻¹) atTop
+        (𝓝 0) := by
+      simpa only [zero_mul] using ENNReal.Tendsto.mul_const h1 (Or.inr hu_p_fin)
+    have hsum : Tendsto (fun k ↦ ∑ i : Fin d, ((∫⁻ x, ‖g i x‖ₑ ^ p) ^ p⁻¹ +
+        ENNReal.ofReal (Cψ / R k) * (∫⁻ x, ‖u x‖ₑ ^ p) ^ p⁻¹)) atTop
+        (𝓝 (∑ i : Fin d, (∫⁻ x, ‖g i x‖ₑ ^ p) ^ p⁻¹)) := by
+      refine tendsto_finsetSum _ fun i _ ↦ ?_
+      simpa only [add_zero] using (tendsto_const_nhds (x := (∫⁻ x, ‖g i x‖ₑ ^ p) ^ p⁻¹)).add h2
+    exact ENNReal.Tendsto.const_mul hsum (Or.inr ENNReal.ofReal_ne_top)
+  have hpow_step : ∀ k : ℕ, ∫⁻ x : Fin d → ℝ, ‖wn k x‖ₑ ^ pStar ≤
+      (ENNReal.ofReal (γ / (2 * (d : ℝ))) *
+        ∑ i : Fin d, ((∫⁻ x, ‖g i x‖ₑ ^ p) ^ p⁻¹ +
+          ENNReal.ofReal (Cψ / R k) * (∫⁻ x, ‖u x‖ₑ ^ p) ^ p⁻¹)) ^ pStar := fun k ↦ by
+    have := ENNReal.rpow_le_rpow (hstep k) hpS_pos.le
+    rwa [← ENNReal.rpow_mul, inv_mul_cancel₀ hpS_pos.ne', ENNReal.rpow_one] at this
+  have hrhs_pow : Tendsto (fun k ↦ (ENNReal.ofReal (γ / (2 * (d : ℝ))) *
+      ∑ i : Fin d, ((∫⁻ x, ‖g i x‖ₑ ^ p) ^ p⁻¹ +
+        ENNReal.ofReal (Cψ / R k) * (∫⁻ x, ‖u x‖ₑ ^ p) ^ p⁻¹)) ^ pStar) atTop
+      (𝓝 ((ENNReal.ofReal (γ / (2 * (d : ℝ))) *
+        ∑ i : Fin d, (∫⁻ x, ‖g i x‖ₑ ^ p) ^ p⁻¹) ^ pStar)) :=
+    (ENNReal.continuous_rpow_const (y := pStar)).continuousAt.tendsto.comp hrhs_lim
+  have hres := hfatou.trans ((Filter.liminf_le_liminf (Eventually.of_forall hpow_step)).trans_eq
+    hrhs_pow.liminf_eq)
+  have := ENNReal.rpow_le_rpow hres (inv_nonneg.mpr hpS_pos.le)
+  rwa [← ENNReal.rpow_mul, mul_inv_cancel₀ hpS_pos.ne', ENNReal.rpow_one] at this
+
+/-- **Full `W^{1,1}(ℝ^d)` Gagliardo–Nirenberg–Sobolev Inequality (ALL `d ≥ 2`, sharp const `1/2`)**
+(NO `ContDiff`, NO `HasCompactSupport`! See [evans2010], Section 5.6.1, Theorem 1). -/
+@[main_result, cite evans2010 "Section 5.6.1, Theorem 1 (W^{1,1} Gagliardo–Nirenberg–Sobolev)"]
+theorem gns_p1_w11_lintegral {n : ℕ} {u : (Fin (n + 2) → ℝ) → ℝ}
+    {g : Fin (n + 2) → (Fin (n + 2) → ℝ) → ℝ} (hu : MemW1p 1 u g) :
+    let d := n + 2
+    (∫⁻ x : Fin d → ℝ, ‖u x‖ₑ ^ ((d : ℝ) / ((n + 1 : ℕ) : ℝ))) ^
+        (((n + 1 : ℕ) : ℝ) / (d : ℝ)) ≤
+      ENNReal.ofReal (1 / 2 : ℝ) *
+        ∏ i : Fin d, (∫⁻ x : Fin d → ℝ, ‖g i x‖ₑ) ^ ((d : ℝ)⁻¹) := by
+  intro d
+  have h1_pos : (0 : ℝ) < (n + 1 : ℕ) := by positivity
+  have hd_pos : (0 : ℝ) < d := by positivity
+  set q : ℝ := (d : ℝ) / ((n + 1 : ℕ) : ℝ)
+  have hq_pos : 0 < q := div_pos hd_pos h1_pos
+  obtain ⟨ψ, Cψ, hrIn, _, hCψ_nn, hCψ_bd⟩ := exists_smooth_cutoff d
+  set L : ℝ →L[ℝ] ℝ →L[ℝ] ℝ := ContinuousLinearMap.lsmul ℝ ℝ
+  have hu_loc : LocallyIntegrable u volume :=
+    (memLp_one_iff_integrable.mp (by simpa [ENNReal.ofReal_one] using hu.1)).locallyIntegrable
+  let R : ℕ → ℝ := fun k ↦ (k : ℝ) + 1
+  let χ : ℕ → (Fin d → ℝ) → ℝ := fun k x ↦ ψ ((R k)⁻¹ • x)
+  let un : ℕ → (Fin d → ℝ) → ℝ := fun k ↦ (mollBump d k).normed volume ⋆[L, volume] u
+  let wn : ℕ → (Fin d → ℝ) → ℝ := fun k x ↦ χ k x * un k x
+  have hwn_m : ∀ k, AEMeasurable (fun x ↦ ‖wn k x‖ₑ ^ q) volume := fun k ↦ by
+    have hχ_c : Continuous (χ k) := ψ.continuous.comp (continuous_const_smul (R k)⁻¹)
+    have hun_c : Continuous (un k) :=
+      ((mollBump d k).hasCompactSupport_normed.contDiff_convolution_left L
+        (mollBump d k).contDiff_normed hu_loc (n := 1)).continuous
+    exact (hχ_c.mul hun_c).measurable.enorm.pow_const q |>.aemeasurable
+  have hae_lim : ∀ᵐ x : Fin d → ℝ,
+      Tendsto (fun k ↦ ‖wn k x‖ₑ ^ q) atTop (𝓝 (‖u x‖ₑ ^ q)) := by
+    have hae := ContDiffBump.ae_convolution_tendsto_right_of_locallyIntegrable
+      (φ := mollBump d) (K := 2) (mollBump_rOut_tendsto d)
+      (Eventually.of_forall (mollBump_ratio d)) hu_loc
+    filter_upwards [hae] with x hx
+    obtain ⟨N, hN⟩ := exists_nat_gt ‖x‖
+    have hev : (fun k ↦ wn k x) =ᶠ[atTop] fun k ↦ un k x := by
+      filter_upwards [eventually_ge_atTop N] with k hk
+      have hxR : ‖(R k)⁻¹ • x‖ ≤ 1 := by
+        rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr (by dsimp [R]; positivity))]
+        have hlt : ‖x‖ ≤ R k := by
+          have : (N : ℝ) ≤ (k : ℝ) := by exact_mod_cast hk
+          dsimp [R]; linarith
+        exact (inv_mul_le_iff₀ (by dsimp [R]; positivity)).mpr (by linarith)
+      have h1 : χ k x = 1 := ψ.one_of_mem_closedBall (by
+        rw [Metric.mem_closedBall, dist_zero_right, hrIn]; exact hxR)
+      simp [wn, h1]
+    exact (ENNReal.continuous_rpow_const (y := q)).continuousAt.tendsto.comp
+      (hx.enorm.congr' (hev.mono fun k hk ↦ by dsimp only; exact congrArg enorm hk.symm))
+  have hfatou : ∫⁻ x : Fin d → ℝ, ‖u x‖ₑ ^ q ≤
+      Filter.liminf (fun k ↦ ∫⁻ x : Fin d → ℝ, ‖wn k x‖ₑ ^ q) atTop := by
+    rw [lintegral_congr_ae (hae_lim.mono fun x hx ↦ hx.liminf_eq.symm)]
+    exact lintegral_liminf_le' hwn_m
+  have hstep : ∀ k : ℕ, (∫⁻ x : Fin d → ℝ, ‖wn k x‖ₑ ^ q) ^ q⁻¹ ≤
+      ENNReal.ofReal (1 / 2 : ℝ) *
+        ∏ i : Fin d, ((∫⁻ x, ‖g i x‖ₑ) +
+          ENNReal.ofReal (Cψ / R k) * ∫⁻ x, ‖u x‖ₑ) ^ ((d : ℝ)⁻¹) := fun k ↦ by
+    have hR_pos : 0 < R k := by dsimp [R]; positivity
+    have hχ_c1 : ContDiff ℝ 1 (χ k) :=
+      (ψ.contDiff (n := 1)).comp (contDiff_const_smul (R k)⁻¹)
+    have hχ_cs : HasCompactSupport (χ k) := by
+      let e : (Fin d → ℝ) ≃ₜ (Fin d → ℝ) :=
+        Homeomorph.smulOfNeZero (R k)⁻¹ (inv_ne_zero hR_pos.ne')
+      change HasCompactSupport (ψ ∘ e)
+      exact ψ.hasCompactSupport.comp_homeomorph e
+    have hun_c1 : ContDiff ℝ 1 (un k) :=
+      (mollBump d k).hasCompactSupport_normed.contDiff_convolution_left L
+        (mollBump d k).contDiff_normed hu_loc
+    have hgns := gns_p1_lintegral (hχ_c1.mul hun_c1) hχ_cs.mul_right
+    have hq_inv : q⁻¹ = ((n + 1 : ℕ) : ℝ) / (d : ℝ) := by dsimp [q]; rw [inv_div]
+    rw [hq_inv]
+    refine hgns.trans (mul_le_mul_of_nonneg_left (Finset.prod_le_prod fun i _ ↦ ?_) zero_le)
+    refine ENNReal.rpow_le_rpow ?_ (by positivity)
+    have hm_pd : AEMeasurable (fun x ↦ ‖partialDeriv (un k) i x‖ₑ) volume :=
+      ((ContinuousLinearMap.apply ℝ ℝ (Pi.single i 1)).continuous.comp
+        (hun_c1.continuous_fderiv (by decide))).measurable.enorm.aemeasurable
+    have hpd_bd : ∀ x : Fin d → ℝ,
+        ‖partialDeriv (wn k) i x‖ₑ ≤
+          ‖partialDeriv (un k) i x‖ₑ + ENNReal.ofReal (Cψ / R k) * ‖un k x‖ₑ := fun x ↦ by
+      have hpr := (hχ_c1.differentiable (by decide) x).hasFDerivAt.mul
+        (hun_c1.differentiable (by decide) x).hasFDerivAt
+      have heq : partialDeriv (wn k) i x =
+          χ k x * partialDeriv (un k) i x + un k x * partialDeriv (χ k) i x := by
+        unfold partialDeriv
+        change (fderiv ℝ (χ k * un k) x) (Pi.single i 1) = _
+        rw [hpr.fderiv]; simp
+      have hχ_bd : ‖χ k x‖ₑ ≤ 1 := by
+        rw [Real.enorm_eq_ofReal ψ.nonneg]; exact ENNReal.ofReal_le_one.mpr ψ.le_one
+      have hpd_χ : |partialDeriv (χ k) i x| ≤ Cψ / R k := by
+        unfold partialDeriv
+        have hs := (hasFDerivAt_id (𝕜 := ℝ) x).const_smul (R k)⁻¹
+        have hc := (ψ.contDiff (n := 1) |>.differentiable (by decide)
+          ((R k)⁻¹ • x)).hasFDerivAt.comp x hs
+        change |(fderiv ℝ (ψ ∘ fun w ↦ (R k)⁻¹ • w) x) (Pi.single i 1)| ≤ _
+        rw [hc.fderiv]; simp only [ContinuousLinearMap.comp_apply, smul_apply,
+          ContinuousLinearMap.id_apply, map_smul, smul_eq_mul, abs_mul,
+          abs_of_pos (inv_pos.mpr hR_pos)]
+        rw [div_eq_inv_mul]
+        exact mul_le_mul_of_nonneg_left (hCψ_bd _ i) (inv_nonneg.mpr hR_pos.le)
+      rw [heq]
+      calc ‖χ k x * partialDeriv (un k) i x + un k x * partialDeriv (χ k) i x‖ₑ
+          ≤ ‖χ k x‖ₑ * ‖partialDeriv (un k) i x‖ₑ + ‖un k x‖ₑ * ‖partialDeriv (χ k) i x‖ₑ := by
+            refine (enorm_add_le _ _).trans ?_; rw [enorm_mul, enorm_mul]
+        _ ≤ 1 * ‖partialDeriv (un k) i x‖ₑ + ‖un k x‖ₑ * ENNReal.ofReal (Cψ / R k) :=
+            add_le_add (mul_le_mul_of_nonneg_right hχ_bd zero_le)
+              (mul_le_mul_of_nonneg_left (by
+                rw [Real.enorm_eq_ofReal_abs]; exact ENNReal.ofReal_le_ofReal hpd_χ) zero_le)
+        _ = ‖partialDeriv (un k) i x‖ₑ + ENNReal.ofReal (Cψ / R k) * ‖un k x‖ₑ := by
+            rw [one_mul, mul_comm (‖un k x‖ₑ)]
+    calc ∫⁻ x, ‖partialDeriv (wn k) i x‖ₑ
+        ≤ ∫⁻ x, (‖partialDeriv (un k) i x‖ₑ + ENNReal.ofReal (Cψ / R k) * ‖un k x‖ₑ) :=
+          lintegral_mono hpd_bd
+      _ = (∫⁻ x, ‖partialDeriv (un k) i x‖ₑ) +
+            ENNReal.ofReal (Cψ / R k) * ∫⁻ x, ‖un k x‖ₑ := by
+          rw [lintegral_add_left' hm_pd, lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+      _ ≤ (∫⁻ x, ‖g i x‖ₑ) + ENNReal.ofReal (Cψ / R k) * ∫⁻ x, ‖u x‖ₑ := by
+          refine add_le_add ?_ (mul_le_mul_of_nonneg_left ?_ zero_le)
+          · have heq : (fun x ↦ ‖partialDeriv (un k) i x‖ₑ) =
+                fun x ↦ ‖((mollBump d k).normed volume ⋆[L, volume] g i) x‖ₑ :=
+              funext fun x ↦ by rw [partialDeriv_mollify_eq _ hu_loc (hu.2.2 i) x]
+            rw [heq]
+            simpa only [ENNReal.rpow_one] using
+              lintegral_enorm_mollify_rpow_le (mollBump d k) le_rfl (hu.2.1 i)
+          · simpa only [ENNReal.rpow_one] using
+              lintegral_enorm_mollify_rpow_le (mollBump d k) le_rfl hu.1
+  have hu_fin : ∫⁻ x : Fin d → ℝ, ‖u x‖ₑ ≠ ⊤ :=
+    (memLp_one_iff_integrable.mp (by simpa [ENNReal.ofReal_one] using hu.1)).2.ne
+  have hg_fin : ∀ i : Fin d, ∫⁻ x : Fin d → ℝ, ‖g i x‖ₑ ≠ ⊤ := fun i ↦
+    (memLp_one_iff_integrable.mp (by simpa [ENNReal.ofReal_one] using hu.2.1 i)).2.ne
+  have hprod_lim : Tendsto (fun k ↦ ENNReal.ofReal (1 / 2 : ℝ) *
+      ∏ i : Fin d, ((∫⁻ x, ‖g i x‖ₑ) +
+        ENNReal.ofReal (Cψ / R k) * ∫⁻ x, ‖u x‖ₑ) ^ ((d : ℝ)⁻¹)) atTop
+      (𝓝 (ENNReal.ofReal (1 / 2 : ℝ) *
+        ∏ i : Fin d, (∫⁻ x, ‖g i x‖ₑ) ^ ((d : ℝ)⁻¹))) := by
+    have hc0 : Tendsto (fun k : ℕ ↦ Cψ / R k) atTop (𝓝 0) := by
+      have h := (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul Cψ
+      simpa [R, div_eq_mul_inv] using h
+    have h1 : Tendsto (fun k ↦ ENNReal.ofReal (Cψ / R k)) atTop (𝓝 0) := by
+      have := ENNReal.continuous_ofReal.continuousAt.tendsto.comp hc0
+      simpa only [Function.comp_def, ENNReal.ofReal_zero] using this
+    have h2 : Tendsto (fun k ↦ ENNReal.ofReal (Cψ / R k) * ∫⁻ x, ‖u x‖ₑ) atTop (𝓝 0) := by
+      simpa only [zero_mul] using ENNReal.Tendsto.mul_const h1 (Or.inr hu_fin)
+    have hf : ∀ i : Fin d,
+        Tendsto (fun k ↦ ((∫⁻ x, ‖g i x‖ₑ) +
+            ENNReal.ofReal (Cψ / R k) * ∫⁻ x, ‖u x‖ₑ) ^ ((d : ℝ)⁻¹)) atTop
+          (𝓝 ((∫⁻ x, ‖g i x‖ₑ) ^ ((d : ℝ)⁻¹))) := fun i ↦
+      (ENNReal.continuous_rpow_const (y := (d : ℝ)⁻¹)).continuousAt.tendsto.comp
+        (by simpa only [add_zero] using (tendsto_const_nhds (x := ∫⁻ x, ‖g i x‖ₑ)).add h2)
+    have hprod_fin : ∀ S : Finset (Fin d),
+        Tendsto (fun k ↦ ∏ i ∈ S, ((∫⁻ x, ‖g i x‖ₑ) +
+            ENNReal.ofReal (Cψ / R k) * ∫⁻ x, ‖u x‖ₑ) ^ ((d : ℝ)⁻¹)) atTop
+          (𝓝 (∏ i ∈ S, (∫⁻ x, ‖g i x‖ₑ) ^ ((d : ℝ)⁻¹))) ∧
+        (∏ i ∈ S, (∫⁻ x, ‖g i x‖ₑ) ^ ((d : ℝ)⁻¹)) ≠ ⊤ := fun S ↦ by
+      induction S using Finset.cons_induction with
+      | empty => exact ⟨by simp, by simp⟩
+      | cons i S hi ih =>
+        have hi_fin : (∫⁻ x, ‖g i x‖ₑ) ^ ((d : ℝ)⁻¹) ≠ ⊤ :=
+          (ENNReal.rpow_lt_top_of_nonneg (by positivity) (hg_fin i)).ne
+        refine ⟨?_, by rw [Finset.prod_cons]; exact ENNReal.mul_ne_top hi_fin ih.2⟩
+        simp_rw [Finset.prod_cons]
+        exact ENNReal.Tendsto.mul (hf i) (Or.inr ih.2) ih.1 (Or.inr hi_fin)
+    exact ENNReal.Tendsto.const_mul (hprod_fin Finset.univ).1 (Or.inr ENNReal.ofReal_ne_top)
+  have hpow_step : ∀ k : ℕ, ∫⁻ x : Fin d → ℝ, ‖wn k x‖ₑ ^ q ≤
+      (ENNReal.ofReal (1 / 2 : ℝ) *
+        ∏ i : Fin d, ((∫⁻ x, ‖g i x‖ₑ) +
+          ENNReal.ofReal (Cψ / R k) * ∫⁻ x, ‖u x‖ₑ) ^ ((d : ℝ)⁻¹)) ^ q := fun k ↦ by
+    have := ENNReal.rpow_le_rpow (hstep k) hq_pos.le
+    rwa [← ENNReal.rpow_mul, inv_mul_cancel₀ hq_pos.ne', ENNReal.rpow_one] at this
+  have hprod_pow : Tendsto (fun k ↦ (ENNReal.ofReal (1 / 2 : ℝ) *
+      ∏ i : Fin d, ((∫⁻ x, ‖g i x‖ₑ) +
+        ENNReal.ofReal (Cψ / R k) * ∫⁻ x, ‖u x‖ₑ) ^ ((d : ℝ)⁻¹)) ^ q) atTop
+      (𝓝 ((ENNReal.ofReal (1 / 2 : ℝ) *
+        ∏ i : Fin d, (∫⁻ x, ‖g i x‖ₑ) ^ ((d : ℝ)⁻¹)) ^ q)) :=
+    (ENNReal.continuous_rpow_const (y := q)).continuousAt.tendsto.comp hprod_lim
+  have hq_inv : q⁻¹ = ((n + 1 : ℕ) : ℝ) / (d : ℝ) := by dsimp [q]; rw [inv_div]
+  rw [← hq_inv]
+  have hres := hfatou.trans ((Filter.liminf_le_liminf (Eventually.of_forall hpow_step)).trans_eq
+    hprod_pow.liminf_eq)
+  have := ENNReal.rpow_le_rpow hres (inv_nonneg.mpr hq_pos.le)
+  rwa [← ENNReal.rpow_mul, mul_inv_cancel₀ hq_pos.ne', ENNReal.rpow_one] at this
+
+/-- **Full `W^{1,1}(ℝ^d)` Gagliardo–Nirenberg–Sobolev AM–GM corollary (sharp const `1 / (2 * d)`)**
+(see [brezis2011], Theorem 9.9). -/
+@[main_result, cite brezis2011 "Theorem 9.9 (W^{1,1} Gagliardo–Nirenberg–Sobolev)"]
+theorem gns_p1_w11_sum_le {n : ℕ} {u : (Fin (n + 2) → ℝ) → ℝ}
+    {g : Fin (n + 2) → (Fin (n + 2) → ℝ) → ℝ} (hu : MemW1p 1 u g) :
+    let d := n + 2
+    (∫⁻ x : Fin d → ℝ, ‖u x‖ₑ ^ ((d : ℝ) / ((n + 1 : ℕ) : ℝ))) ^
+        (((n + 1 : ℕ) : ℝ) / (d : ℝ)) ≤
+      ENNReal.ofReal (1 / (2 * (d : ℝ))) * ∑ i : Fin d, ∫⁻ x : Fin d → ℝ, ‖g i x‖ₑ := by
+  intro d
+  have hd_pos : (0 : ℝ) < d := by positivity
+  have hgm := ennreal_geom_mean_le_arith_mean (d := d) (by omega)
+    (fun i ↦ ∫⁻ x : Fin d → ℝ, ‖g i x‖ₑ)
+  have hc : ENNReal.ofReal (1 / 2 : ℝ) * (d : ℝ≥0∞)⁻¹ = ENNReal.ofReal (1 / (2 * (d : ℝ))) := by
+    rw [show (d : ℝ≥0∞)⁻¹ = ENNReal.ofReal ((d : ℝ)⁻¹) by
+          rw [ENNReal.ofReal_inv_of_pos hd_pos, ENNReal.ofReal_natCast],
+      ← ENNReal.ofReal_mul (by norm_num)]
+    congr 1; ring
+  calc _ ≤ ENNReal.ofReal (1 / 2 : ℝ) *
+            ∏ i : Fin d, (∫⁻ x, ‖g i x‖ₑ) ^ ((d : ℝ)⁻¹) := gns_p1_w11_lintegral hu
+    _ ≤ ENNReal.ofReal (1 / 2 : ℝ) *
+          ((d : ℝ≥0∞)⁻¹ * ∑ i : Fin d, ∫⁻ x, ‖g i x‖ₑ) :=
+        mul_le_mul_of_nonneg_left hgm zero_le
+    _ = ENNReal.ofReal (1 / (2 * (d : ℝ))) * ∑ i : Fin d, ∫⁻ x, ‖g i x‖ₑ := by
+        rw [← mul_assoc, hc]
 
 end OptimizationDynamics.PDE.Elliptic.GagliardoNirenbergSobolev

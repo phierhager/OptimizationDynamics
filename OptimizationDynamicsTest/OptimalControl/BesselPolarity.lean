@@ -48,4 +48,9 @@ theorem polarity_and_recurrence_2d :
 theorem unit_ball_exit_3d : ballMeanExitTime 3 1 0 = 1 / 3 := by
   unfold ballMeanExitTime; norm_num
 
+/-- Genuine singleton polarity of 3D Brownian motion on `wienerPi 3` at the origin. -/
+theorem polarity_3d_origin_check :
+    wienerPi 3 {ω : Fin 3 → C(NNReal, ℝ) | ∃ t : NNReal, 0 < t ∧ ∀ i : Fin 3, ω i t = 0} = 0 := by
+  simpa using brownian_polarity_singletons_d_ge_3 (d := 3) (by norm_num) 0
+
 end OptimizationDynamicsTest.OptimalControl.BesselPolarity

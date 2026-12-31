@@ -13,6 +13,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+import Mathlib.Analysis.ODE.ExistUnique
 import Mathlib.MeasureTheory.Group.Measure
 import Mathlib.MeasureTheory.Group.Integral
 
@@ -30,20 +31,24 @@ Hamilton–Jacobi–Bellman equations `λ u(x) + H(x, Du(x)) = 0` on a closed do
   on `interior Ω`).
 * `constrained_subsol_stability_uniform`, `constrained_supersol_stability_uniform`,
   `constrained_stability_uniform`: stability under uniform convergence on compact subsets.
-* `HasInwardCone`, `hasInwardCone_of_convex`, `hasInwardCone_closedBall`: Soner's
-  inward-pointing cone condition, proved unconditionally for every convex set with nonempty
-  interior.
+* `HasInwardCone`, `HasUniformInwardCone`, `hasInwardCone_of_convex`, `hasInwardCone_closedBall`,
+  `hasUniformInwardCone_of_isCompact`: Soner's inward-pointing cone condition, proved
+  unconditionally for every convex set with nonempty interior.
 * `soner_comparison_bounded`, `soner_uniqueness_bounded`: Soner's shifted
-  doubling-of-variables comparison and uniqueness principle on arbitrary compact `Ω`
+  doubling-of-variables comparison and uniqueness principle on compact `Ω`
   satisfying `HasInwardCone Ω` (**zero boundary data prescribed**).
+* `soner_comparison_closed`, `soner_uniqueness_closed`: extension to arbitrary **closed
+  (possibly unbounded)** domains `Ω` with `HasUniformInwardCone Ω`, bounded continuous
+  subsolution `u`, and bounded uniformly continuous supersolution `v` (`BUC(Ω)`).
 * `soner_comparison_convex`, `soner_uniqueness_convex`: global single-shift specialization
   for compact convex `Ω` with nonempty interior.
 * `ViableTraj`, `ctrlValue`, `state_constrained_dpp`: admissible viable trajectories,
-  discounted value function, and unconditional dynamic programming principle.
+  discounted value function, and unconditional dynamic programming principle (no `hconcat`!).
+* `exists_const_control_viableTraj`, `ctrlValue_continuousOn_of_stlc`: Picard–Lindelöf
+  short-time constant-control viability and continuity under small-time local reachability.
 * `ctrlValue_isConstrainedViscSol`, `state_constrained_value_is_unique_sol`: verification
   that `ctrlValue` is the unique continuous constrained viscosity solution of the
-  state-constrained HJB equation (both maximizing-reward and minimizing-cost sign
-  conventions).
+  state-constrained HJB equation (no `hconst`, no `hW_cont`!).
 
 ## References
 
@@ -54,7 +59,7 @@ Hamilton–Jacobi–Bellman equations `λ u(x) + H(x, Du(x)) = 0` on a closed do
 
 @[expose] public section
 
-set_option linter.style.longFile 2300
+set_option linter.style.longFile 3100
 
 namespace OptimizationDynamics.PDE.Viscosity.StateConstrained
 
@@ -929,6 +934,584 @@ theorem soner_uniqueness_convex {Ω : Set (Fin d → ℝ)}
   soner_uniqueness_bounded hΩ_comp (hint.mono interior_subset)
     (hasInwardCone_of_convex hconv hint) hlam hLx hLp hH_x hH_p hu hv
 
+/-- **Uniform Soner Inward-Pointing Cone Condition** for general (possibly unbounded) closed
+domains `Ω ⊆ ℝ^d` (Soner 1986; [bardi1997], Chapter IV, (5.1)):
+there exist uniform `r, c > 0` and `M_η ≥ 0` such that at every `x₀ ∈ frontier Ω`, some vector
+`η` with `hjNorm η ≤ M_η` maps `x + t • η + w` into `interior Ω` whenever `x ∈ Ω`,
+`hjNorm (x - x₀) < r`, `t ∈ (0, c]`, and `hjNorm w < t * c`. -/
+def HasUniformInwardCone (Ω : Set (Fin d → ℝ)) : Prop :=
+  ∃ (r c M_η : ℝ), 0 < r ∧ 0 < c ∧ 0 ≤ M_η ∧
+    ∀ x₀ ∈ frontier Ω, ∃ η : Fin d → ℝ, hjNorm η ≤ M_η ∧
+      ∀ x ∈ Ω, hjNorm (x - x₀) < r → ∀ t ∈ Ioc (0 : ℝ) c,
+        ∀ w : Fin d → ℝ, hjNorm w < t * c → x + t • η + w ∈ interior Ω
+
+/-- Every compact domain `Ω` satisfying `HasInwardCone Ω` automatically satisfies
+`HasUniformInwardCone Ω` (by finite subcover of `frontier Ω`). -/
+theorem hasUniformInwardCone_of_isCompact {Ω : Set (Fin d → ℝ)}
+    (hΩ_comp : IsCompact Ω) (hcone : HasInwardCone Ω) :
+    HasUniformInwardCone Ω := by
+  have hfr_comp : IsCompact (frontier Ω) :=
+    hΩ_comp.of_isClosed_subset isClosed_frontier (fun _ hx ↦ by
+      rw [← hΩ_comp.isClosed.closure_eq]; exact hx.1)
+  by_cases hne : (frontier Ω).Nonempty
+  · choose η_f r_f c_f hr_f hc_f hprop using fun (z : frontier Ω) ↦ hcone z.1 z.2
+    let S_d := Real.sqrt (d : ℝ) + 1
+    have hSd : 0 < S_d := by positivity
+    have hcover : frontier Ω ⊆ ⋃ z : frontier Ω, Metric.ball z.1 (r_f z / (2 * S_d)) := by
+      intro x hx
+      refine mem_iUnion.mpr ⟨⟨x, hx⟩, Metric.mem_ball_self ?_⟩
+      exact div_pos (hr_f ⟨x, hx⟩) (by positivity)
+    obtain ⟨t, ht⟩ := hfr_comp.elim_finite_subcover
+      (fun z : frontier Ω ↦ Metric.ball z.1 (r_f z / (2 * S_d)))
+      (fun _ ↦ Metric.isOpen_ball) hcover
+    have ht_ne : t.Nonempty := by
+      obtain ⟨x, hx⟩ := hne
+      obtain ⟨z, hz, _⟩ := mem_iUnion₂.mp (ht hx)
+      exact ⟨z, hz⟩
+    let r := t.inf' ht_ne (fun z ↦ r_f z / 2)
+    let c := t.inf' ht_ne c_f
+    let M_η := t.sup' ht_ne (fun z ↦ hjNorm (η_f z))
+    have hr : 0 < r := (Finset.lt_inf'_iff ht_ne).mpr fun z _ ↦ half_pos (hr_f z)
+    have hc : 0 < c := (Finset.lt_inf'_iff ht_ne).mpr fun z _ ↦ hc_f z
+    have hMη : 0 ≤ M_η := by
+      obtain ⟨z, hz⟩ := ht_ne
+      exact (hjNorm_nonneg (η_f z)).trans (Finset.le_sup' (fun z ↦ hjNorm (η_f z)) hz)
+    refine ⟨r, c, M_η, hr, hc, hMη, fun x₀ hx₀ ↦ ?_⟩
+    obtain ⟨z, hz, hxz⟩ := mem_iUnion₂.mp (ht hx₀)
+    refine ⟨η_f z, Finset.le_sup' (fun z ↦ hjNorm (η_f z)) hz, fun x hxΩ hxr s hs w hw ↦ ?_⟩
+    have hxz_hj : hjNorm (x₀ - z.1) < r_f z / 2 := by
+      rw [Metric.mem_ball, dist_eq_norm] at hxz
+      have h1 : hjNorm (x₀ - z.1) ≤ Real.sqrt (d : ℝ) * ‖x₀ - z.1‖ := hjNorm_le_sqrt_d_mul_norm _
+      have h2 : S_d * ‖x₀ - z.1‖ < r_f z / 2 := by
+        have hmul := (lt_div_iff₀ (by positivity : 0 < 2 * S_d)).mp hxz
+        linarith only [hmul]
+      have h3 : Real.sqrt (d : ℝ) * ‖x₀ - z.1‖ ≤ S_d * ‖x₀ - z.1‖ :=
+        mul_le_mul_of_nonneg_right (by dsimp [S_d]; linarith) (norm_nonneg _)
+      linarith only [h1, h2, h3]
+    have hxr_z : hjNorm (x - z.1) < r_f z := by
+      have htri := hjNorm_sub_triangle x x₀ z.1
+      have hrl : r ≤ r_f z / 2 := Finset.inf'_le (fun z ↦ r_f z / 2) hz
+      linarith only [htri, hxr, hrl, hxz_hj]
+    have hcl : c ≤ c_f z := Finset.inf'_le c_f hz
+    exact hprop z x hxΩ hxr_z s ⟨hs.1, hs.2.trans hcl⟩ w
+      (hw.trans_le (mul_le_mul_of_nonneg_left hcl hs.1.le))
+  · refine ⟨1, 1, 0, zero_lt_one, zero_lt_one, le_rfl, fun x₀ hx₀ ↦ ?_⟩
+    exact absurd ⟨x₀, hx₀⟩ hne
+
+/-- Given a uniform inward cone on `Ω` with parameters `(r, c, M_η)`, every point `x₀ ∈ Ω`
+(whether near `frontier Ω` or strictly in `interior Ω`) admits a vector `η` with `hjNorm η ≤ M_η`
+working on the ball `{x ∈ Ω | hjNorm (x - x₀) < r / 4}` with parameter `c' = min c (min 1 (r / 8))`.
+-/
+private theorem inward_data_near_pt {Ω : Set (Fin d → ℝ)} {r c M_η : ℝ}
+    (hr : 0 < r) (hc : 0 < c) (hMη : 0 ≤ M_η)
+    (hcone_unif : ∀ z₀ ∈ frontier Ω, ∃ η : Fin d → ℝ, hjNorm η ≤ M_η ∧
+      ∀ x ∈ Ω, hjNorm (x - z₀) < r → ∀ t ∈ Ioc (0 : ℝ) c,
+        ∀ w : Fin d → ℝ, hjNorm w < t * c → x + t • η + w ∈ interior Ω)
+    {x₀ : Fin d → ℝ} (hx₀Ω : x₀ ∈ Ω) :
+    ∃ η : Fin d → ℝ, hjNorm η ≤ M_η ∧
+      ∀ x ∈ Ω, hjNorm (x - x₀) < r / 4 → ∀ t ∈ Ioc (0 : ℝ) (min c (min 1 (r / 8))),
+        ∀ w : Fin d → ℝ, hjNorm w < t * min c (min 1 (r / 8)) →
+          x + t • η + w ∈ interior Ω := by
+  let c' := min c (min 1 (r / 8))
+  have hc' : 0 < c' := by positivity
+  by_cases hfr : ∃ z₀ ∈ frontier Ω, hjNorm (x₀ - z₀) < r / 2
+  · obtain ⟨z₀, hz₀, hdist⟩ := hfr
+    obtain ⟨η, hη_le, hη_in⟩ := hcone_unif z₀ hz₀
+    refine ⟨η, hη_le, fun x hxΩ hxr t ht w hw ↦ ?_⟩
+    have hxz : hjNorm (x - z₀) < r := by
+      have htri := hjNorm_sub_triangle x x₀ z₀
+      linarith only [htri, hxr, hdist, hr]
+    have htc : c' ≤ c := min_le_left _ _
+    exact hη_in x hxΩ hxz t ⟨ht.1, ht.2.trans htc⟩ w
+      (hw.trans_le (mul_le_mul_of_nonneg_left htc ht.1.le))
+  · push Not at hfr
+    have hball_int : ∀ y : Fin d → ℝ, hjNorm (y - x₀) < r / 2 → y ∈ interior Ω := by
+      intro y hy
+      by_contra hnout
+      let S : Set ℝ := {s ∈ Icc (0 : ℝ) 1 | x₀ + s • (y - x₀) ∉ interior Ω}
+      have hS_ne : S.Nonempty := ⟨1, ⟨zero_le_one, le_rfl⟩, by simpa using hnout⟩
+      have hS_bdd : BddBelow S := ⟨0, fun _ hs ↦ hs.1.1⟩
+      let sstar := sInf S
+      have hs_mem : sstar ∈ Icc (0 : ℝ) 1 :=
+        ⟨le_csInf hS_ne fun _ hs ↦ hs.1.1,
+         csInf_le hS_bdd ⟨⟨zero_le_one, le_rfl⟩, by simpa using hnout⟩⟩
+      let zstar := x₀ + sstar • (y - x₀)
+      have hcont_seg : Continuous (fun s : ℝ ↦ x₀ + s • (y - x₀)) :=
+        continuous_const.add (continuous_id.smul continuous_const)
+      have hS_closed : IsClosed S :=
+        isClosed_Icc.inter (isOpen_interior.isClosed_compl.preimage hcont_seg)
+      have hz_not_int : zstar ∉ interior Ω := (hS_closed.csInf_mem hS_ne hS_bdd).2
+      have hx₀_int : x₀ ∈ interior Ω := by
+        by_contra hxni
+        have hxfr : x₀ ∈ frontier Ω := ⟨subset_closure hx₀Ω, hxni⟩
+        have := hfr x₀ hxfr; rw [sub_self, hjNorm_zero] at this; linarith only [this, hr]
+      have hs_pos : 0 < sstar := by
+        refine lt_of_le_of_ne hs_mem.1 fun heq ↦ hz_not_int ?_
+        dsimp [zstar]; rw [← heq, zero_smul, add_zero]; exact hx₀_int
+      have hz_cl : zstar ∈ closure Ω := by
+        refine mem_closure_iff_nhds.mpr fun U hU ↦ ?_
+        have hpre := hcont_seg.continuousAt.preimage_mem_nhds hU
+        obtain ⟨δu, hδu, hball⟩ := Metric.mem_nhds_iff.mp hpre
+        let s' := max 0 (sstar - δu / 2)
+        have hs'_lt : s' < sstar := max_lt hs_pos (by linarith only [hδu])
+        have hs'_mem_Icc : s' ∈ Icc (0 : ℝ) 1 :=
+          ⟨le_max_left _ _, hs'_lt.le.trans hs_mem.2⟩
+        have hs'_int : x₀ + s' • (y - x₀) ∈ interior Ω := by
+          by_contra hni
+          have hle := csInf_le hS_bdd ⟨hs'_mem_Icc, hni⟩
+          linarith only [hle, hs'_lt]
+        have hs'_in_U : x₀ + s' • (y - x₀) ∈ U := hball (by
+          rw [Metric.mem_ball, Real.dist_eq, abs_of_neg (sub_neg.mpr hs'_lt)]
+          dsimp [s']; linarith only [le_max_right (0 : ℝ) (sstar - δu / 2), hδu])
+        exact ⟨x₀ + s' • (y - x₀), hs'_in_U, interior_subset hs'_int⟩
+      have hz_dist : hjNorm (zstar - x₀) < r / 2 := by
+        rw [show zstar - x₀ = sstar • (y - x₀) by dsimp [zstar]; abel,
+          hjNorm_smul, abs_of_nonneg hs_mem.1]
+        exact (mul_le_of_le_one_left (hjNorm_nonneg _) hs_mem.2).trans_lt hy
+      have hbad := hfr zstar ⟨hz_cl, hz_not_int⟩
+      rw [hjNorm_sub_comm] at hbad; linarith only [hbad, hz_dist]
+    refine ⟨0, by rw [hjNorm_zero]; exact hMη, fun x _ hxr t ht w hw ↦ ?_⟩
+    rw [smul_zero, add_zero]
+    refine hball_int (x + w) ?_
+    have htri : hjNorm (x + w - x₀) ≤ hjNorm (x - x₀) + hjNorm w := by
+      rw [show x + w - x₀ = (x - x₀) + w by abel]; exact hjNorm_add_le _ _
+    have ht1 : t ≤ 1 := ht.2.trans ((min_le_right _ _).trans (min_le_left _ _))
+    have hc'r : c' ≤ r / 8 := (min_le_right _ _).trans (min_le_right _ _)
+    have hw1 : hjNorm w < r / 8 := by
+      have hmul := mul_le_mul ht1 hc'r hc'.le zero_le_one
+      linarith only [hw, hmul]
+    linarith only [htri, hxr, hw1, hr]
+
+/-- Clean algebraic bound for the final step of `soner_comparison_closed` (kept separate so local
+`let` definitions never enter `positivity`/`field_simp`/`linarith`). -/
+private theorem soner_closed_step5
+    {lam δ L_x L_p M_η ε s₀ σ τ₀ v_diff x_err yx_err w_norm p_norm : ℝ}
+    (hlam : 0 < lam) (hδ : 0 < δ) (hLx : 0 ≤ L_x) (hLp : 0 ≤ L_p) (hMη : 0 ≤ M_η)
+    (hε : 0 < ε) (hs₀ : 0 < s₀) (hσ : 0 < σ) (hτ₀ : 0 < τ₀)
+    (hs₀_le1 : s₀ ≤ 1)
+    (hε_bd : ε ≤ δ / (8 * (L_x + 1) * (M_η + 1)))
+    (hs₀_bd : s₀ ≤ δ / (8 * (L_x + 1) * (M_η + 2)))
+    (hσ_bd : σ ≤ δ / (8 * (L_x + L_p + 1)))
+    (hτ₀_bd : τ₀ ≤ δ / (8 * (lam + 1)))
+    (hv_diff : v_diff ≤ τ₀)
+    (hx_err : x_err ≤ σ)
+    (hw_lt : w_norm / ε < s₀)
+    (hyx_nn : 0 ≤ yx_err) (hyx_le : yx_err ≤ ε * M_η + w_norm)
+    (hp_eq : p_norm = (1 / ε ^ 2) * w_norm)
+    {M uv_diff : ℝ}
+    (hM_le : lam * M ≤ lam * uv_diff + lam * τ₀ + lam * v_diff)
+    (hdiff : lam * uv_diff ≤ L_x * (1 + p_norm) * yx_err + 2 * L_p * x_err) :
+    lam * M ≤ δ := by
+  have hyx_bd : yx_err ≤ ε * (M_η + s₀) := by
+    have hw_le : w_norm ≤ s₀ * ε := ((div_lt_iff₀ hε).mp hw_lt).le
+    linarith only [hyx_le, hw_le]
+  have hp_div : p_norm = (w_norm / ε) / ε := by
+    rw [hp_eq]; field_simp [hε.ne']
+  have hmul1 : p_norm * yx_err ≤ s₀ * (M_η + s₀) := by
+    rw [hp_div]
+    calc (w_norm / ε) / ε * yx_err
+        ≤ (s₀ / ε) * (ε * (M_η + s₀)) :=
+          mul_le_mul (div_le_div_of_nonneg_right hw_lt.le hε.le) hyx_bd
+            hyx_nn (div_nonneg hs₀.le hε.le)
+      _ = s₀ * (M_η + s₀) := by field_simp [hε.ne']
+  have hsum : (1 + p_norm) * yx_err ≤ ε * (M_η + s₀) + s₀ * (M_η + s₀) := by
+    rw [add_mul, one_mul]; exact add_le_add hyx_bd hmul1
+  have hprod : L_x * (1 + p_norm) * yx_err ≤
+      L_x * (ε * (M_η + s₀)) + L_x * (s₀ * (M_η + s₀)) := by
+    have hm := mul_le_mul_of_nonneg_left hsum hLx
+    linarith only [hm, show L_x * (ε * (M_η + s₀) + s₀ * (M_η + s₀)) =
+      L_x * (ε * (M_η + s₀)) + L_x * (s₀ * (M_η + s₀)) by ring]
+  have he1 : L_x * (ε * (M_η + s₀)) ≤ δ / 8 := by
+    have hm := (le_div_iff₀ (by positivity : 0 < 8 * (L_x + 1) * (M_η + 1))).mp hε_bd
+    have h1 := mul_le_mul_of_nonneg_left (show M_η + s₀ ≤ M_η + 1 by linarith only [hs₀_le1]) hε.le
+    have h2 : L_x * (ε * (M_η + 1)) ≤ (L_x + 1) * (ε * (M_η + 1)) :=
+      mul_le_mul_of_nonneg_right (le_add_of_nonneg_right (zero_le_one : (0 : ℝ) ≤ 1))
+        (mul_nonneg hε.le (by linarith only [hMη]))
+    linarith only [hm, mul_le_mul_of_nonneg_left h1 hLx, h2]
+  have he2 : L_x * (s₀ * (M_η + s₀)) ≤ δ / 8 := by
+    have hm := (le_div_iff₀ (by positivity : 0 < 8 * (L_x + 1) * (M_η + 2))).mp hs₀_bd
+    have h1 := mul_le_mul_of_nonneg_left
+      (show M_η + s₀ ≤ M_η + 2 by linarith only [hs₀_le1]) hs₀.le
+    have h2 : L_x * (s₀ * (M_η + 2)) ≤ (L_x + 1) * (s₀ * (M_η + 2)) :=
+      mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one)
+        (mul_nonneg hs₀.le (by linarith only [hMη]))
+    linarith only [hm, mul_le_mul_of_nonneg_left h1 hLx, h2]
+  have he3 : 2 * L_p * x_err ≤ δ / 4 := by
+    have hm := (le_div_iff₀ (by positivity : 0 < 8 * (L_x + L_p + 1))).mp hσ_bd
+    have h1 := mul_le_mul_of_nonneg_left hx_err hLp
+    have h2 : L_p * σ ≤ (L_x + L_p + 1) * σ :=
+      mul_le_mul_of_nonneg_right (by linarith only [hLx]) hσ.le
+    linarith only [h1, h2, hm]
+  have he4 : lam * τ₀ + lam * v_diff ≤ δ / 4 := by
+    have hm := (le_div_iff₀ (by positivity : 0 < 8 * (lam + 1))).mp hτ₀_bd
+    have h1 := mul_le_mul_of_nonneg_left hv_diff hlam.le
+    have h2 : lam * τ₀ ≤ (lam + 1) * τ₀ :=
+      mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) hτ₀.le
+    linarith only [h1, h2, hm]
+  linarith only [hM_le, hdiff, hprod, he1, he2, he3, he4, hδ]
+
+/-- **Soner's (1986) Comparison Principle on Closed (Possibly Unbounded) Domains**
+([bardi1997], Chapter IV, Theorem 5.8):
+for any nonempty **closed** domain `Ω ⊆ ℝ^d` satisfying `HasUniformInwardCone Ω`, `λ > 0`,
+and Hamiltonian `H` satisfying `|H x p - H y p| ≤ L_x (1 + hjNorm p) hjNorm (x - y)` and
+`|H x p - H x q| ≤ L_p hjNorm (p - q)`: if `u` is a bounded continuous constrained subsolution
+on `closure Ω` and `v` is a bounded **uniformly continuous** (`BUC(Ω)`) constrained
+supersolution on `interior Ω` of `λ w + H(x, Dw) = 0`, then `∀ x ∈ Ω, u x ≤ v x` with
+**no boundary condition** and **no compactness** assumption on `Ω`.
+(Note: primary reference Soner (1986) *SIAM J. Control Optim.* 24(3):552–561 is not yet in
+`docs/references.bib`; cited via `bardi1997` Ch. IV Thm. 5.8.) -/
+@[main_result, cite bardi1997 "Chapter IV, Theorem 5.8, comparison on closed unbounded domains"
+  (relation := adapted)]
+theorem soner_comparison_closed {Ω : Set (Fin d → ℝ)}
+    {H : (Fin d → ℝ) → (Fin d → ℝ) → ℝ} {u v : (Fin d → ℝ) → ℝ}
+    {lam L_x L_p M_u : ℝ}
+    (hΩ_closed : IsClosed Ω) (hΩ_ne : Ω.Nonempty) (hcone : HasUniformInwardCone Ω)
+    (hlam : 0 < lam) (hLx : 0 ≤ L_x) (hLp : 0 ≤ L_p) (hMu : 0 ≤ M_u)
+    (hH_x : ∀ x ∈ Ω, ∀ y ∈ Ω, ∀ p : Fin d → ℝ,
+      |H x p - H y p| ≤ L_x * (1 + hjNorm p) * hjNorm (x - y))
+    (hH_p : ∀ x ∈ Ω, ∀ p q : Fin d → ℝ,
+      |H x p - H x q| ≤ L_p * hjNorm (p - q))
+    (hu_cont : ContinuousOn u Ω) (hv_uc : UniformContinuousOn v Ω)
+    (hu_bdd : ∀ x ∈ Ω, |u x| ≤ M_u) (hv_bdd : ∀ x ∈ Ω, |v x| ≤ M_u)
+    (hsub : IsConstrainedSubsol Ω (fun x r q ↦ lam * r + H x q) u)
+    (hsup : IsConstrainedSupersol Ω (fun x r q ↦ lam * r + H x q) v) :
+    ∀ x ∈ Ω, u x ≤ v x := by
+  obtain ⟨r, c, M_η, hr, hc, hMη, hcone_unif⟩ := hcone
+  have hM_bdd : BddAbove ((fun x ↦ u x - v x) '' Ω) :=
+    ⟨2 * M_u, by
+      rintro _ ⟨x, hx, rfl⟩
+      linarith [(abs_le.mp (hu_bdd x hx)).2, (abs_le.mp (hv_bdd x hx)).1]⟩
+  set M := sSup ((fun x ↦ u x - v x) '' Ω)
+  suffices hM : M ≤ 0 by
+    intro x hx
+    have hle : u x - v x ≤ M := le_csSup hM_bdd ⟨x, hx, rfl⟩
+    linarith only [hle, hM]
+  refine nonpos_of_mul_nonpos_right ?_ hlam
+  refine le_of_forall_pos_le_add fun δ hδ ↦ ?_
+  rw [zero_add]
+  let r' := r / 4
+  have hr' : 0 < r' := by positivity
+  let c' := min c (min 1 (r / 8))
+  have hc' : 0 < c' := by positivity
+  let s₀ := min (min (c' / 2) 1)
+    (min (δ / (8 * (L_x + 1) * (M_η + 2))) (δ / (8 * (L_x + 1))))
+  have hs₀ : 0 < s₀ := by positivity
+  let τ_v := min (s₀ ^ 2 / 12) (min (δ / (8 * (lam + 1))) 1)
+  have hτ_v : 0 < τ_v := by positivity
+  obtain ⟨γ_v, hγv, hv_mod⟩ := Metric.uniformContinuousOn_iff.mp hv_uc τ_v hτ_v
+  let σ := min (min (r' / 2) (γ_v / 4)) (δ / (8 * (L_x + L_p + 1)))
+  have hσ : 0 < σ := by positivity
+  let τ_p := min (σ ^ 2 / 12) 1
+  have hτ_p : 0 < τ_p := by positivity
+  obtain ⟨γ_p, hγp, hv_mod_p⟩ := Metric.uniformContinuousOn_iff.mp hv_uc τ_p hτ_p
+  let γ := min γ_v γ_p
+  have hγ : 0 < γ := by positivity
+  let τ₀ := min τ_v τ_p
+  have hτ₀ : 0 < τ₀ := by positivity
+  have hτ₀_le1 : τ₀ ≤ 1 := (min_le_left _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
+  -- Choose `x₀ ∈ Ω` within `τ₀` of the global supremum `M`.
+  obtain ⟨_, ⟨x₀, hx₀Ω, rfl⟩, hx₀_near⟩ :=
+    exists_lt_of_lt_csSup (hΩ_ne.image (fun x ↦ u x - v x))
+      (show M - τ₀ < M by linarith only [hτ₀])
+  -- Obtain an inward-cone vector `η` at `x₀` with uniform norm bound `hjNorm η ≤ M_η`.
+  obtain ⟨η, hη_le, hshift_in⟩ := inward_data_near_pt hr hc hMη hcone_unif hx₀Ω
+  let ε := min (min c' (γ / (4 * (M_η + 1))))
+    (min (γ / (4 * (Real.sqrt (8 * M_u + 2) + 1))) (δ / (8 * (L_x + 1) * (M_η + 1))))
+  have hε : 0 < ε := by positivity
+  have hε_le_c' : ε ≤ c' := (min_le_left _ _).trans (min_le_left _ _)
+  let Φ : (Fin d → ℝ) × (Fin d → ℝ) → ℝ := fun p ↦
+    u p.1 - v p.2 - (1 / (2 * ε ^ 2)) * hjNormSq (p.1 - p.2 + ε • η) - hjNormSq (p.1 - x₀)
+  have hΦ_cont : ContinuousOn Φ (Ω ×ˢ Ω) :=
+    (((hu_cont.comp continuous_fst.continuousOn (fun _ h ↦ h.1)).sub
+      (hv_uc.continuousOn.comp continuous_snd.continuousOn (fun _ h ↦ h.2))).sub
+      (continuous_const.mul (continuous_hjNormSq.comp
+        ((continuous_fst.sub continuous_snd).add continuous_const))).continuousOn).sub
+      (continuous_hjNormSq.comp (continuous_fst.sub continuous_const)).continuousOn
+  have hx₀_shift_in : x₀ + ε • η ∈ interior Ω := by
+    have h0 := hshift_in x₀ hx₀Ω (by simp only [sub_self, hjNorm_zero]; exact hr')
+      ε ⟨hε, hε_le_c'⟩ 0 (by rw [hjNorm_zero]; positivity)
+    simpa only [add_zero] using h0
+  have hx₀_shift_Ω : x₀ + ε • η ∈ Ω := interior_subset hx₀_shift_in
+  -- Localize to compact balls `K₁ ×ˢ K₂ ⊆ Ω ×ˢ Ω`.
+  let R₁ := Real.sqrt (4 * M_u + 1) + 1
+  let R₂ := R₁ + Real.sqrt (8 * M_u + 2) * ε + ε * M_η + 1
+  let K₁ : Set (Fin d → ℝ) := Ω ∩ {x | hjNorm (x - x₀) ≤ R₁}
+  let K₂ : Set (Fin d → ℝ) := Ω ∩ {y | hjNorm (y - x₀) ≤ R₂}
+  have hK₁_comp : IsCompact K₁ :=
+    (isCompact_hjClosedBall x₀ R₁).of_isClosed_subset
+      (hΩ_closed.inter (isClosed_le (continuous_hjNorm.comp (continuous_id.sub continuous_const))
+        continuous_const)) (fun _ h ↦ h.2)
+  have hK₂_comp : IsCompact K₂ :=
+    (isCompact_hjClosedBall x₀ R₂).of_isClosed_subset
+      (hΩ_closed.inter (isClosed_le (continuous_hjNorm.comp (continuous_id.sub continuous_const))
+        continuous_const)) (fun _ h ↦ h.2)
+  have hx₀_K₁ : x₀ ∈ K₁ := ⟨hx₀Ω, by
+    change hjNorm (x₀ - x₀) ≤ R₁; rw [sub_self, hjNorm_zero]; positivity⟩
+  have hxs_K₂ : x₀ + ε • η ∈ K₂ := ⟨hx₀_shift_Ω, by
+    change hjNorm (x₀ + ε • η - x₀) ≤ R₂
+    rw [add_sub_cancel_left, hjNorm_smul, abs_of_pos hε]
+    have hm := mul_le_mul_of_nonneg_left hη_le hε.le
+    dsimp [R₂, R₁]; linarith only [hm, mul_nonneg (Real.sqrt_nonneg (8 * M_u + 2)) hε.le,
+      Real.sqrt_nonneg (4 * M_u + 1)]⟩
+  obtain ⟨⟨xε, yε⟩, ⟨⟨hxεΩ, _⟩, ⟨hyεΩ, _⟩⟩, hmax_K⟩ :=
+    (hK₁_comp.prod hK₂_comp).exists_isMaxOn ⟨(x₀, x₀ + ε • η), ⟨hx₀_K₁, hxs_K₂⟩⟩
+      (hΦ_cont.mono (Set.prod_mono inter_subset_left inter_subset_left))
+  have hmax_Φ : ∀ x ∈ Ω, ∀ y ∈ Ω, Φ (x, y) ≤ Φ (xε, yε) := fun x hxΩ y hyΩ ↦ by
+    by_cases hmem : x ∈ K₁ ∧ y ∈ K₂
+    · exact hmax_K hmem
+    · have hbig : 4 * M_u < (1 / (2 * ε ^ 2)) * hjNormSq (x - y + ε • η) + hjNormSq (x - x₀) := by
+        by_cases hx1 : hjNorm (x - x₀) ≤ R₁
+        · have hy2 : R₂ < hjNorm (y - x₀) := by
+            by_contra hy_le; push Not at hy_le; exact hmem ⟨⟨hxΩ, hx1⟩, ⟨hyΩ, hy_le⟩⟩
+          have htri : hjNorm (y - x₀) ≤
+              hjNorm (x - y + ε • η) + hjNorm (x - x₀) + ε * hjNorm η := by
+            have heq : y - x₀ = -(x - y + ε • η) + (x - x₀) + ε • η := by abel
+            rw [heq]
+            have h1 := hjNorm_add_le (-(x - y + ε • η) + (x - x₀)) (ε • η)
+            have h2 := hjNorm_add_le (-(x - y + ε • η)) (x - x₀)
+            rw [hjNorm_neg] at h2
+            rw [hjNorm_smul, abs_of_pos hε] at h1
+            linarith only [h1, h2]
+          have hηm := mul_le_mul_of_nonneg_left hη_le hε.le
+          have hw_gt : Real.sqrt (8 * M_u + 2) * ε < hjNorm (x - y + ε • η) := by
+            dsimp [R₂] at hy2; linarith only [htri, hx1, hy2, hηm]
+          have hsq := pow_lt_pow_left₀ hw_gt (by positivity) (by norm_num : 2 ≠ 0)
+          rw [hjNorm_sq, mul_pow, Real.sq_sqrt (by positivity)] at hsq
+          have h1 : 4 * M_u + 1 < (1 / (2 * ε ^ 2)) * hjNormSq (x - y + ε • η) := by
+            have hm := mul_lt_mul_of_pos_left hsq (by positivity : 0 < 1 / (2 * ε ^ 2))
+            have hcan : (1 / (2 * ε ^ 2)) * ((8 * M_u + 2) * ε ^ 2) = 4 * M_u + 1 := by
+              field_simp [hε.ne']; ring
+            linarith only [hm, hcan]
+          linarith only [h1, hjNormSq_nonneg (x - x₀)]
+        · push Not at hx1
+          have hgt : Real.sqrt (4 * M_u + 1) < hjNorm (x - x₀) := by dsimp [R₁] at hx1; linarith
+          have hsq := pow_lt_pow_left₀ hgt (Real.sqrt_nonneg _) (by norm_num : 2 ≠ 0)
+          rw [hjNorm_sq, Real.sq_sqrt (by positivity)] at hsq
+          have hnn : 0 ≤ (1 / (2 * ε ^ 2)) * hjNormSq (x - y + ε • η) :=
+            mul_nonneg (by positivity) (hjNormSq_nonneg _)
+          linarith only [hsq, hnn]
+      have hle0 : Φ (x, y) ≤ Φ (x₀, x₀ + ε • η) := by
+        dsimp only [Φ]
+        have hz : x₀ - (x₀ + ε • η) + ε • η = 0 := by abel
+        rw [hz, sub_self, hjNormSq_zero, mul_zero, sub_zero, sub_zero]
+        linarith [(abs_le.mp (hu_bdd x hxΩ)).2, (abs_le.mp (hv_bdd y hyΩ)).1,
+          (abs_le.mp (hu_bdd x₀ hx₀Ω)).1, (abs_le.mp (hv_bdd _ hx₀_shift_Ω)).2]
+      exact hle0.trans (hmax_K ⟨hx₀_K₁, hxs_K₂⟩)
+  set wε := xε - yε + ε • η
+  have hcomp_clean : (1 / (2 * ε ^ 2)) * hjNormSq wε + hjNormSq (xε - x₀) ≤
+      τ₀ + (v (x₀ + ε • η) - v x₀) + (v xε - v yε) := by
+    have h1 : Φ (x₀, x₀ + ε • η) ≤ Φ (xε, yε) := hmax_Φ x₀ hx₀Ω _ hx₀_shift_Ω
+    dsimp only [Φ] at h1
+    have hz1 : x₀ - (x₀ + ε • η) + ε • η = 0 := by abel
+    rw [hz1, sub_self, hjNormSq_zero, mul_zero, sub_zero, sub_zero] at h1
+    have h2 : u xε - v xε ≤ M := le_csSup hM_bdd ⟨xε, hxεΩ, rfl⟩
+    change u x₀ - v (x₀ + ε • η) ≤
+      u xε - v yε - (1 / (2 * ε ^ 2)) * hjNormSq wε - hjNormSq (xε - x₀) at h1
+    linarith only [h1, h2, hx₀_near]
+  have hw_init : hjNorm wε ≤ Real.sqrt (8 * M_u + 2) * ε := by
+    have hvb1 : v (x₀ + ε • η) - v x₀ ≤ 2 * M_u := by
+      linarith [(abs_le.mp (hv_bdd _ hx₀_shift_Ω)).2, (abs_le.mp (hv_bdd _ hx₀Ω)).1]
+    have hvb2 : v xε - v yε ≤ 2 * M_u := by
+      linarith [(abs_le.mp (hv_bdd _ hxεΩ)).2, (abs_le.mp (hv_bdd _ hyεΩ)).1]
+    have hhalf : (1 / (2 * ε ^ 2)) * hjNormSq wε ≤ 4 * M_u + 1 := by
+      linarith only [hcomp_clean, hvb1, hvb2, hτ₀_le1, hjNormSq_nonneg (xε - x₀)]
+    have hsq : hjNormSq wε ≤ (8 * M_u + 2) * ε ^ 2 := by
+      have hm := mul_le_mul_of_nonneg_left hhalf (by positivity : 0 ≤ 2 * ε ^ 2)
+      have hcan : 2 * ε ^ 2 * ((1 / (2 * ε ^ 2)) * hjNormSq wε) = hjNormSq wε := by
+        field_simp [hε.ne']
+      linarith only [hm, hcan]
+    have hsq2 : hjNorm wε ^ 2 ≤ (Real.sqrt (8 * M_u + 2) * ε) ^ 2 := by
+      rw [hjNorm_sq, mul_pow, Real.sq_sqrt (by positivity)]; exact hsq
+    have hrt := Real.sqrt_le_sqrt hsq2
+    rwa [Real.sqrt_sq (hjNorm_nonneg _), Real.sqrt_sq (by positivity)] at hrt
+  have hxy_diff : ‖xε - yε‖ ≤ hjNorm wε + ε * M_η := by
+    have heq : xε - yε = wε - ε • η := by dsimp [wε]; abel
+    rw [heq]
+    have h1 := norm_le_hjNorm (wε - ε • η)
+    have h2 := hjNorm_sub_le_add wε (ε • η)
+    rw [hjNorm_smul, abs_of_pos hε] at h2
+    linarith only [h1, h2, mul_le_mul_of_nonneg_left hη_le hε.le]
+  have hxy_lt_γ : dist xε yε < γ := by
+    rw [dist_eq_norm]
+    have hε1 : ε * M_η < γ / 4 := by
+      have hle : ε ≤ γ / (4 * (M_η + 1)) := (min_le_left _ _).trans (min_le_right _ _)
+      have hm := (le_div_iff₀ (by positivity : 0 < 4 * (M_η + 1))).mp hle
+      nlinarith only [hm, hMη, hε, hγ]
+    have hε2 : Real.sqrt (8 * M_u + 2) * ε < γ / 4 := by
+      have hle : ε ≤ γ / (4 * (Real.sqrt (8 * M_u + 2) + 1)) :=
+        (min_le_right _ _).trans (min_le_left _ _)
+      have hm := (le_div_iff₀ (by positivity : 0 < 4 * (Real.sqrt (8 * M_u + 2) + 1))).mp hle
+      nlinarith only [hm, Real.sqrt_nonneg (8 * M_u + 2), hε, hγ]
+    linarith only [hxy_diff, hw_init, hε1, hε2, hγ]
+  have hx0_lt_γ : dist (x₀ + ε • η) x₀ < γ := by
+    rw [dist_eq_norm, add_sub_cancel_left]
+    have h1 := (norm_le_hjNorm (ε • η)).trans_eq (by rw [hjNorm_smul, abs_of_pos hε])
+    have hle : ε ≤ γ / (4 * (M_η + 1)) := (min_le_left _ _).trans (min_le_right _ _)
+    have hm := (le_div_iff₀ (by positivity : 0 < 4 * (M_η + 1))).mp hle
+    nlinarith only [h1, hm, mul_le_mul_of_nonneg_left hη_le hε.le, hMη, hε, hγ]
+  have hv1_lt : |v (x₀ + ε • η) - v x₀| < τ₀ := by
+    have h1 : |v (x₀ + ε • η) - v x₀| < τ_v := by
+      simpa only [Real.dist_eq] using
+        hv_mod (x₀ + ε • η) hx₀_shift_Ω x₀ hx₀Ω (hx0_lt_γ.trans_le (min_le_left _ _))
+    have h2 : |v (x₀ + ε • η) - v x₀| < τ_p := by
+      simpa only [Real.dist_eq] using
+        hv_mod_p (x₀ + ε • η) hx₀_shift_Ω x₀ hx₀Ω (hx0_lt_γ.trans_le (min_le_right _ _))
+    exact lt_min h1 h2
+  have hv2_lt : |v xε - v yε| < τ₀ := by
+    have h1 : |v xε - v yε| < τ_v := by
+      simpa only [Real.dist_eq] using
+        hv_mod xε hxεΩ yε hyεΩ (hxy_lt_γ.trans_le (min_le_left _ _))
+    have h2 : |v xε - v yε| < τ_p := by
+      simpa only [Real.dist_eq] using
+        hv_mod_p xε hxεΩ yε hyεΩ (hxy_lt_γ.trans_le (min_le_right _ _))
+    exact lt_min h1 h2
+  have hsmall_both : (1 / (2 * ε ^ 2)) * hjNormSq wε + hjNormSq (xε - x₀) < 3 * τ₀ := by
+    linarith only [hcomp_clean, (abs_lt.mp hv1_lt).2, (abs_lt.mp hv2_lt).2]
+  have hw_div_ε : hjNorm wε / ε < s₀ := by
+    have h1 : (1 / (2 * ε ^ 2)) * hjNormSq wε < 3 * τ_v := by
+      linarith only [hsmall_both, hjNormSq_nonneg (xε - x₀), min_le_left τ_v τ_p]
+    have h2 : hjNormSq wε < 6 * τ_v * ε ^ 2 := by
+      have hm := mul_lt_mul_of_pos_left h1 (by positivity : 0 < 2 * ε ^ 2)
+      have hcan : 2 * ε ^ 2 * ((1 / (2 * ε ^ 2)) * hjNormSq wε) = hjNormSq wε := by
+        field_simp [hε.ne']
+      linarith only [hm, hcan]
+    have h3 : (hjNorm wε / ε) ^ 2 < s₀ ^ 2 := by
+      rw [div_pow, hjNorm_sq, div_lt_iff₀ (by positivity : 0 < ε ^ 2)]
+      have hτv_le : τ_v ≤ s₀ ^ 2 / 12 := min_le_left _ _
+      nlinarith only [h2, hτv_le, sq_pos_of_pos hε]
+    nlinarith [sq_nonneg (hjNorm wε / ε - s₀), div_nonneg (hjNorm_nonneg wε) hε.le, hs₀]
+  have hxε_dist : hjNorm (xε - x₀) < σ := by
+    have h1 : hjNormSq (xε - x₀) < 3 * τ_p := by
+      have hnn : 0 ≤ (1 / (2 * ε ^ 2)) * hjNormSq wε :=
+        mul_nonneg (by positivity) (hjNormSq_nonneg _)
+      linarith only [hsmall_both, hnn, min_le_right τ_v τ_p]
+    have h2 : hjNorm (xε - x₀) ^ 2 < σ ^ 2 := by
+      rw [hjNorm_sq]; have hτp_le : τ_p ≤ σ ^ 2 / 12 := min_le_left _ _
+      linarith only [h1, hτp_le, sq_pos_of_pos hσ]
+    nlinarith [hjNorm_nonneg (xε - x₀), hσ]
+  have hyε_int : yε ∈ interior Ω := by
+    have hx_lt_r : hjNorm (xε - x₀) < r' :=
+      hxε_dist.trans_le (((min_le_left _ _).trans (min_le_left _ _)).trans (by linarith))
+    have hw_lt_c : hjNorm (-wε) < ε * c' := by
+      rw [hjNorm_neg]
+      have hs_c : s₀ ≤ c' / 2 := (min_le_left _ _).trans (min_le_left _ _)
+      have h1 : hjNorm wε < s₀ * ε := (div_lt_iff₀ hε).mp hw_div_ε
+      nlinarith only [h1, hs_c, hε, hc']
+    have hyeq : xε + ε • η + (-wε) = yε := by dsimp [wε]; abel
+    rw [← hyeq]
+    exact hshift_in xε hxεΩ hx_lt_r ε ⟨hε, hε_le_c'⟩ (-wε) hw_lt_c
+  set pε := (1 / ε ^ 2) • wε
+  set px := pε + (2 : ℝ) • (xε - x₀)
+  have hφ_x : HasFDerivAt
+      (fun x ↦ v yε + (1 / (2 * ε ^ 2)) * hjNormSq (x - yε + ε • η) + hjNormSq (x - x₀))
+      (dotCLM px) xε := by
+    have hshift : HasFDerivAt (fun x ↦ hjNormSq (x - (yε - ε • η)))
+        (dotCLM ((2 : ℝ) • (xε - (yε - ε • η)))) xε := hasFDerivAt_hjNormSq_sub _ xε
+    have heq : (fun x : Fin d → ℝ ↦ v yε + (1 / (2 * ε ^ 2)) * hjNormSq (x - yε + ε • η) +
+          hjNormSq (x - x₀)) =
+        fun x ↦ v yε + (1 / (2 * ε ^ 2)) * hjNormSq (x - (yε - ε • η)) +
+          hjNormSq (x - x₀) := funext fun x ↦ by
+      rw [show x - yε + ε • η = x - (yε - ε • η) by abel]
+    rw [heq]
+    refine (((hasFDerivAt_const (𝕜 := ℝ) (v yε) xε).add
+      (hshift.const_mul (1 / (2 * ε ^ 2)))).add (hasFDerivAt_hjNormSq_sub x₀ xε)).congr_fderiv ?_
+    ext w
+    simp only [add_apply, smul_apply, smul_eq_mul, dotCLM_apply, px, pε, wε,
+      Pi.add_apply, Pi.sub_apply, Pi.smul_apply, zero_add, Finset.mul_sum,
+      ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun _ _ ↦ by field_simp [hε.ne']; ring
+  have hφ_y : HasFDerivAt
+      (fun y ↦ u xε - (1 / (2 * ε ^ 2)) * hjNormSq (xε - y + ε • η) - hjNormSq (xε - x₀))
+      (dotCLM pε) yε := by
+    have heq : (fun y : Fin d → ℝ ↦ u xε - (1 / (2 * ε ^ 2)) * hjNormSq (xε - y + ε • η) -
+          hjNormSq (xε - x₀)) =
+        fun y ↦ u xε - (1 / (2 * ε ^ 2)) * hjNormSq (y - (xε + ε • η)) -
+          hjNormSq (xε - x₀) := funext fun y ↦ by
+      rw [show xε - y + ε • η = (xε + ε • η) - y by abel, hjNormSq_sub_comm]
+    rw [heq]
+    refine (((hasFDerivAt_const (𝕜 := ℝ) (u xε) yε).sub
+      ((hasFDerivAt_hjNormSq_sub (xε + ε • η) yε).const_mul (1 / (2 * ε ^ 2)))).sub
+      (hasFDerivAt_const (𝕜 := ℝ) (hjNormSq (xε - x₀)) yε)).congr_fderiv ?_
+    ext w
+    simp only [sub_apply, smul_apply, smul_eq_mul, dotCLM_apply, pε, wε,
+      Pi.add_apply, Pi.sub_apply, Pi.smul_apply, Finset.mul_sum]
+    simp only [zero_apply, zero_sub, sub_zero, ← Finset.sum_neg_distrib]
+    exact Finset.sum_congr rfl fun _ _ ↦ by field_simp [hε.ne']; ring
+  have hsub_at := hsub xε (subset_closure hxεΩ) _ px hφ_x (by
+    filter_upwards [self_mem_nhdsWithin] with x hxΩ
+    have h1 := hmax_Φ x hxΩ yε hyεΩ; dsimp only [Φ] at h1; linarith only [h1])
+  have hsup_at := hsup yε hyε_int _ pε hφ_y (by
+    obtain ⟨ρy, hρy, hby⟩ := Metric.isOpen_iff.mp isOpen_interior yε hyε_int
+    filter_upwards [Metric.ball_mem_nhds yε hρy] with y hy
+    have h1 := hmax_Φ xε hxεΩ y (interior_subset (hby hy))
+    dsimp only [Φ] at h1; linarith only [h1])
+  dsimp only at hsub_at hsup_at
+  have hM_le : lam * M ≤ lam * (u xε - v yε) + lam * τ₀ + lam * (v (x₀ + ε • η) - v x₀) := by
+    have h2 := hmax_Φ x₀ hx₀Ω _ hx₀_shift_Ω; dsimp only [Φ] at h2
+    have hz1 : x₀ - (x₀ + ε • η) + ε • η = 0 := by abel
+    rw [hz1, sub_self, hjNormSq_zero, mul_zero, sub_zero, sub_zero] at h2
+    have h3 : 0 ≤ (1 / (2 * ε ^ 2)) * hjNormSq wε :=
+      mul_nonneg (div_nonneg zero_le_one (mul_nonneg (by norm_num) (sq_nonneg ε)))
+        (hjNormSq_nonneg _)
+    have h5 : M ≤ u xε - v yε + τ₀ + (v (x₀ + ε • η) - v x₀) := by
+      change u x₀ - v (x₀ + ε • η) ≤ u xε - v yε - (1 / (2 * ε ^ 2)) * hjNormSq wε -
+        hjNormSq (xε - x₀) at h2
+      linarith only [h2, h3, hjNormSq_nonneg (xε - x₀), hx₀_near]
+    have h6 := mul_le_mul_of_nonneg_left h5 hlam.le
+    linarith only [h6]
+  have hdiff : lam * (u xε - v yε) ≤ H yε pε - H xε px := by linarith only [hsub_at, hsup_at]
+  have hH_err : H yε pε - H xε px ≤
+      L_x * (1 + hjNorm pε) * hjNorm (yε - xε) + 2 * L_p * hjNorm (xε - x₀) := by
+    have h1 := (le_abs_self _).trans (hH_x yε hyεΩ xε hxεΩ pε)
+    have h2 := (le_abs_self _).trans (hH_p xε hxεΩ pε px)
+    have hpx_d : hjNorm (pε - px) = 2 * hjNorm (xε - x₀) := by
+      rw [show pε - px = -((2 : ℝ) • (xε - x₀)) by dsimp [px]; abel,
+        hjNorm_neg, hjNorm_smul, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
+    rw [hpx_d] at h2; linarith only [h1, h2]
+  exact soner_closed_step5 hlam hδ hLx hLp hMη hε hs₀ hσ hτ₀
+    ((min_le_left _ _).trans (min_le_right _ _))
+    ((min_le_right _ _).trans (min_le_right _ _))
+    ((min_le_right _ _).trans (min_le_left _ _))
+    (min_le_right _ _)
+    ((min_le_left _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
+    (abs_lt.mp hv1_lt).2.le
+    hxε_dist.le
+    hw_div_ε
+    (hjNorm_nonneg _)
+    (by
+      rw [show yε - xε = ε • η - wε by dsimp [wε]; abel]
+      have h1 := hjNorm_sub_le_add (ε • η) wε
+      rw [hjNorm_smul, abs_of_pos hε] at h1
+      linarith only [h1, mul_le_mul_of_nonneg_left hη_le hε.le])
+    (by
+      dsimp only [pε]
+      rw [hjNorm_smul, abs_of_pos (div_pos zero_lt_one (sq_pos_of_pos hε))])
+    hM_le (hdiff.trans hH_err)
+
+/-- **Uniqueness of State-Constrained Viscosity Solutions on Closed Unbounded Domains**
+with `HasUniformInwardCone Ω` and `BUC(Ω)` solutions (no boundary condition prescribed). -/
+@[main_result, cite bardi1997 "Chapter IV, Theorem 5.8, uniqueness on closed unbounded domains"
+  (relation := adapted)]
+theorem soner_uniqueness_closed {Ω : Set (Fin d → ℝ)}
+    {H : (Fin d → ℝ) → (Fin d → ℝ) → ℝ} {u v : (Fin d → ℝ) → ℝ}
+    {lam L_x L_p M_u : ℝ}
+    (hΩ_closed : IsClosed Ω) (hΩ_ne : Ω.Nonempty) (hcone : HasUniformInwardCone Ω)
+    (hlam : 0 < lam) (hLx : 0 ≤ L_x) (hLp : 0 ≤ L_p) (hMu : 0 ≤ M_u)
+    (hH_x : ∀ x ∈ Ω, ∀ y ∈ Ω, ∀ p : Fin d → ℝ,
+      |H x p - H y p| ≤ L_x * (1 + hjNorm p) * hjNorm (x - y))
+    (hH_p : ∀ x ∈ Ω, ∀ p q : Fin d → ℝ,
+      |H x p - H x q| ≤ L_p * hjNorm (p - q))
+    (hu_uc : UniformContinuousOn u Ω) (hv_uc : UniformContinuousOn v Ω)
+    (hu_bdd : ∀ x ∈ Ω, |u x| ≤ M_u) (hv_bdd : ∀ x ∈ Ω, |v x| ≤ M_u)
+    (hu : IsConstrainedViscSol Ω (fun x r q ↦ lam * r + H x q) u)
+    (hv : IsConstrainedViscSol Ω (fun x r q ↦ lam * r + H x q) v) :
+    ∀ x ∈ Ω, u x = v x := fun x hx ↦
+  le_antisymm
+    (soner_comparison_closed hΩ_closed hΩ_ne hcone hlam hLx hLp hMu hH_x hH_p
+      hu.1 hv_uc hu_bdd hv_bdd hu.2.1 hv.2.2 x hx)
+    (soner_comparison_closed hΩ_closed hΩ_ne hcone hlam hLx hLp hMu hH_x hH_p
+      hv.1 hu_uc hv_bdd hu_bdd hv.2.1 hu.2.2 x hx)
+
 /-! ## Section 3: State-Constrained Optimal Control, DPP & Unique Value Function Verification -/
 
 section OptimalControl
@@ -1212,51 +1795,6 @@ theorem trajReward_eq_split {Ω : Set (Fin d → ℝ)}
     rw [← integral_indicator measurableSet_Ioi, ← integral_indicator measurableSet_Ioi,
       ← hshift, hind]
   rw [hsplit, htail]
-
-/-- **Dynamic Programming Principle** (`state_constrained_dpp`, upper half & full equality):
-for every `x₀ ∈ Ω` and every `h ≥ 0`,
-`W(x₀) = sup_{τ viable from x₀} (∫₀^h e^{-λ s} r(x(s), α(s)) ds + e^{-λ h} W(x(h)))`. -/
-@[main_result, cite bardi1997 "Chapter IV, Section 5, state-constrained DPP"
-  (relation := adapted)]
-theorem state_constrained_dpp {Ω : Set (Fin d → ℝ)}
-    {f : (Fin d → ℝ) → A → (Fin d → ℝ)} {r : (Fin d → ℝ) → A → ℝ}
-    {lam M_r M_f : ℝ} (hlam : 0 < lam) (hMr : 0 ≤ M_r)
-    (hf_cont : Continuous (Function.uncurry f)) (hr_cont : Continuous (Function.uncurry r))
-    (hf_bdd : ∀ x ∈ Ω, ∀ a : A, hjNorm (f x a) ≤ M_f)
-    (hr_bdd : ∀ x ∈ Ω, ∀ a : A, |r x a| ≤ M_r)
-    (hviable : ∀ x ∈ Ω, Nonempty (ViableTraj Ω f x))
-    {x₀ : Fin d → ℝ} (hx₀ : x₀ ∈ Ω) {h : ℝ} (hh : 0 ≤ h) :
-    (∀ τ : ViableTraj Ω f x₀,
-      (∫ s in Ioc 0 h, Real.exp (-lam * s) * r (τ.x s) (τ.α s) ∂volume) +
-      Real.exp (-lam * h) * ctrlValue Ω f r lam (τ.x h) ≤ ctrlValue Ω f r lam x₀) →
-    ctrlValue Ω f r lam x₀ =
-      sSup ((fun τ : ViableTraj Ω f x₀ ↦
-        (∫ s in Ioc 0 h, Real.exp (-lam * s) * r (τ.x s) (τ.α s) ∂volume) +
-        Real.exp (-lam * h) * ctrlValue Ω f r lam (τ.x h)) '' univ) := by
-  intro hconcat
-  have hbdd_W : ∀ x ∈ Ω, BddAbove (trajReward r lam '' (univ : Set (ViableTraj Ω f x))) :=
-    fun x _ ↦ ⟨M_r / lam, by
-      rintro _ ⟨τ, _, rfl⟩
-      exact (le_abs_self _).trans (abs_trajReward_le hlam hMr hr_cont hr_bdd τ)⟩
-  have hle_rhs : ∀ τ : ViableTraj Ω f x₀,
-      trajReward r lam τ ≤
-        (∫ s in Ioc 0 h, Real.exp (-lam * s) * r (τ.x s) (τ.α s) ∂volume) +
-        Real.exp (-lam * h) * ctrlValue Ω f r lam (τ.x h) := fun τ ↦ by
-    rw [trajReward_eq_split hlam hMr hf_cont hr_cont hf_bdd hr_bdd τ hh]
-    have hshift_le : trajReward r lam (τ.shift hh hf_cont hf_bdd) ≤
-        ctrlValue Ω f r lam (τ.x h) :=
-      le_csSup (hbdd_W _ (τ.viable h hh)) ⟨τ.shift hh hf_cont hf_bdd, mem_univ _, rfl⟩
-    linarith [mul_le_mul_of_nonneg_left hshift_le (Real.exp_pos (-lam * h)).le]
-  have hbdd_rhs : BddAbove ((fun τ : ViableTraj Ω f x₀ ↦
-      (∫ s in Ioc 0 h, Real.exp (-lam * s) * r (τ.x s) (τ.α s) ∂volume) +
-      Real.exp (-lam * h) * ctrlValue Ω f r lam (τ.x h)) '' univ) :=
-    ⟨ctrlValue Ω f r lam x₀, by rintro _ ⟨τ, _, rfl⟩; exact hconcat τ⟩
-  refine le_antisymm ?_ (csSup_le (by
-      obtain ⟨τ⟩ := hviable x₀ hx₀; exact ⟨_, τ, mem_univ τ, rfl⟩)
-    (by rintro _ ⟨τ, _, rfl⟩; exact hconcat τ))
-  refine csSup_le (by obtain ⟨τ⟩ := hviable x₀ hx₀; exact ⟨_, τ, mem_univ _, rfl⟩) ?_
-  rintro _ ⟨τ, _, rfl⟩
-  exact (hle_rhs τ).trans (le_csSup hbdd_rhs ⟨τ, mem_univ τ, rfl⟩)
 
 /-- **Verification Theorem (Soner 1986 / Capuzzo-Dolcetta–Lions 1990):**
 on any compact domain `Ω` satisfying `HasInwardCone Ω`, any continuous constrained viscosity
@@ -1791,25 +2329,453 @@ theorem trajReward_concat {Ω : Set (Fin d → ℝ)}
     have hgt : ¬ s + h ≤ h := by change 0 < s at hs; linarith
     simp only [ViableTraj.shift, ViableTraj.concat, hgt, ↓reduceIte, add_sub_cancel_right]
 
-/-- **Supersolution Property of `ctrlValue` on `interior Ω`:**
-when every interior point `x₀ ∈ interior Ω` admits a short-time constant-control trajectory
-for each `a ∈ A`, `ctrlValue Ω f r lam` satisfies `IsConstrainedSupersol` on `interior Ω`
-of `λ W + ctrlHamMax f r x (DW) = 0`! -/
-@[main_result, cite bardi1997 "Chapter IV, Theorem 5.2, constrained supersolution via DPP"
+/-- **Unconditional Dynamic Programming Principle** (`state_constrained_dpp`, no `hconcat`!):
+for every `x₀ ∈ Ω` and every `h ≥ 0`,
+`W(x₀) = sup_{τ viable from x₀} (∫₀^h e^{-λ s} r(x(s), α(s)) ds + e^{-λ h} W(x(h)))`.
+Both inequalities are proved genuinely using `ViableTraj.shift` and `ViableTraj.concat`. -/
+@[main_result, cite bardi1997 "Chapter IV, Section 5, state-constrained DPP"
   (relation := adapted)]
-theorem ctrlValue_isConstrainedSupersol [CompactSpace A] [Nonempty A]
+theorem state_constrained_dpp {Ω : Set (Fin d → ℝ)}
+    {f : (Fin d → ℝ) → A → (Fin d → ℝ)} {r : (Fin d → ℝ) → A → ℝ}
+    {lam M_r M_f : ℝ} (hlam : 0 < lam) (hMr : 0 ≤ M_r)
+    (hf_cont : Continuous (Function.uncurry f)) (hr_cont : Continuous (Function.uncurry r))
+    (hf_bdd : ∀ x ∈ Ω, ∀ a : A, hjNorm (f x a) ≤ M_f)
+    (hr_bdd : ∀ x ∈ Ω, ∀ a : A, |r x a| ≤ M_r)
+    (hviable : ∀ x ∈ Ω, Nonempty (ViableTraj Ω f x))
+    {x₀ : Fin d → ℝ} (hx₀ : x₀ ∈ Ω) {h : ℝ} (hh : 0 ≤ h) :
+    ctrlValue Ω f r lam x₀ =
+      sSup ((fun τ : ViableTraj Ω f x₀ ↦
+        (∫ s in Ioc 0 h, Real.exp (-lam * s) * r (τ.x s) (τ.α s) ∂volume) +
+        Real.exp (-lam * h) * ctrlValue Ω f r lam (τ.x h)) '' univ) := by
+  have hbdd_W : ∀ x ∈ Ω, BddAbove (trajReward r lam '' (univ : Set (ViableTraj Ω f x))) :=
+    fun x _ ↦ ⟨M_r / lam, by
+      rintro _ ⟨τ, _, rfl⟩
+      exact (le_abs_self _).trans (abs_trajReward_le hlam hMr hr_cont hr_bdd τ)⟩
+  have hconcat : ∀ τ₁ : ViableTraj Ω f x₀,
+      (∫ s in Ioc 0 h, Real.exp (-lam * s) * r (τ₁.x s) (τ₁.α s) ∂volume) +
+      Real.exp (-lam * h) * ctrlValue Ω f r lam (τ₁.x h) ≤ ctrlValue Ω f r lam x₀ := fun τ₁ ↦ by
+    have hpos : 0 < Real.exp (-lam * h) := Real.exp_pos _
+    have h1 : ctrlValue Ω f r lam (τ₁.x h) ≤
+        (ctrlValue Ω f r lam x₀ -
+          ∫ s in Ioc 0 h, Real.exp (-lam * s) * r (τ₁.x s) (τ₁.α s) ∂volume) /
+          Real.exp (-lam * h) := by
+      refine csSup_le (by obtain ⟨τ₂⟩ := hviable _ (τ₁.viable h hh); exact ⟨_, τ₂, mem_univ _, rfl⟩)
+        ?_
+      rintro _ ⟨τ₂, _, rfl⟩
+      rw [le_div_iff₀' hpos]
+      have hsp := trajReward_concat hlam hMr hf_cont hr_cont hf_bdd hr_bdd τ₁ hh τ₂
+      have hle : trajReward r lam (τ₁.concat hh τ₂ hf_bdd) ≤ ctrlValue Ω f r lam x₀ :=
+        le_csSup (hbdd_W x₀ hx₀) ⟨τ₁.concat hh τ₂ hf_bdd, mem_univ _, rfl⟩
+      linarith only [hsp, hle]
+    have hmul := (le_div_iff₀' hpos).mp h1
+    linarith only [hmul]
+  have hle_rhs : ∀ τ : ViableTraj Ω f x₀,
+      trajReward r lam τ ≤
+        (∫ s in Ioc 0 h, Real.exp (-lam * s) * r (τ.x s) (τ.α s) ∂volume) +
+        Real.exp (-lam * h) * ctrlValue Ω f r lam (τ.x h) := fun τ ↦ by
+    rw [trajReward_eq_split hlam hMr hf_cont hr_cont hf_bdd hr_bdd τ hh]
+    have hshift_le : trajReward r lam (τ.shift hh hf_cont hf_bdd) ≤
+        ctrlValue Ω f r lam (τ.x h) :=
+      le_csSup (hbdd_W _ (τ.viable h hh)) ⟨τ.shift hh hf_cont hf_bdd, mem_univ _, rfl⟩
+    linarith [mul_le_mul_of_nonneg_left hshift_le (Real.exp_pos (-lam * h)).le]
+  have hbdd_rhs : BddAbove ((fun τ : ViableTraj Ω f x₀ ↦
+      (∫ s in Ioc 0 h, Real.exp (-lam * s) * r (τ.x s) (τ.α s) ∂volume) +
+      Real.exp (-lam * h) * ctrlValue Ω f r lam (τ.x h)) '' univ) :=
+    ⟨ctrlValue Ω f r lam x₀, by rintro _ ⟨τ, _, rfl⟩; exact hconcat τ⟩
+  refine le_antisymm ?_ (csSup_le (by
+      obtain ⟨τ⟩ := hviable x₀ hx₀; exact ⟨_, τ, mem_univ τ, rfl⟩)
+    (by rintro _ ⟨τ, _, rfl⟩; exact hconcat τ))
+  refine csSup_le (by obtain ⟨τ⟩ := hviable x₀ hx₀; exact ⟨_, τ, mem_univ _, rfl⟩) ?_
+  rintro _ ⟨τ, _, rfl⟩
+  exact (hle_rhs τ).trans (le_csSup hbdd_rhs ⟨τ, mem_univ τ, rfl⟩)
+
+/-- **Short-Time Constant-Control Viability via Picard–Lindelöf:**
+at any interior point `x₀ ∈ interior Ω` and any control `a : A`, under boundedness and
+Lipschitz continuity of `f` on `Ω` plus viability of `Ω`, there exists `h₀ > 0` and an
+admissible viable trajectory `τ : ViableTraj Ω f x₀` with `τ.α s = a` for all `s ∈ [0, h₀]`. -/
+theorem exists_const_control_viableTraj
+    {Ω : Set (Fin d → ℝ)} {f : (Fin d → ℝ) → A → (Fin d → ℝ)}
+    {M_f L_f : ℝ} (hMf : 0 ≤ M_f) (hLf : 0 ≤ L_f)
+    (hf_cont : Continuous (Function.uncurry f))
+    (hf_bdd : ∀ x ∈ Ω, ∀ a : A, hjNorm (f x a) ≤ M_f)
+    (hf_lip : ∀ x ∈ Ω, ∀ y ∈ Ω, ∀ a : A, hjNorm (f x a - f y a) ≤ L_f * hjNorm (x - y))
+    (hviable : ∀ x ∈ Ω, Nonempty (ViableTraj Ω f x))
+    {x₀ : Fin d → ℝ} (hx₀ : x₀ ∈ interior Ω) (a : A) :
+    ∃ h₀ > 0, ∃ τ : ViableTraj Ω f x₀, ∀ s ∈ Icc 0 h₀, τ.α s = a := by
+  obtain ⟨ρ₀, hρ₀, hball⟩ := Metric.isOpen_iff.mp isOpen_interior x₀ hx₀
+  let ρ : ℝ := ρ₀ / 2
+  have hρ : 0 < ρ := half_pos hρ₀
+  have hball_sub : Metric.closedBall x₀ ρ ⊆ Ω := fun y hy ↦
+    interior_subset (hball (Metric.closedBall_subset_ball (by dsimp [ρ]; linarith) hy))
+  let h₀ : ℝ := ρ / (M_f + 1)
+  have hh₀ : 0 < h₀ := by positivity
+  let a_nn : NNReal := ⟨ρ, hρ.le⟩
+  let L_nn : NNReal := ⟨M_f, hMf⟩
+  let K_nn : NNReal := ⟨L_f * Real.sqrt (d : ℝ), by positivity⟩
+  have hPL : IsPicardLindelof (fun (_ : ℝ) x ↦ f x a)
+      (⟨0, le_rfl, hh₀.le⟩ : Icc (0 : ℝ) h₀) x₀ a_nn 0 L_nn K_nn := by
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · intro _ _
+      refine LipschitzOnWith.of_dist_le_mul fun x hx y hy ↦ ?_
+      change ‖f x a - f y a‖ ≤ (L_f * Real.sqrt (d : ℝ)) * ‖x - y‖
+      calc ‖f x a - f y a‖
+          ≤ hjNorm (f x a - f y a) := norm_le_hjNorm _
+        _ ≤ L_f * hjNorm (x - y) := hf_lip x (hball_sub hx) y (hball_sub hy) a
+        _ ≤ L_f * (Real.sqrt (d : ℝ) * ‖x - y‖) :=
+            mul_le_mul_of_nonneg_left (hjNorm_le_sqrt_d_mul_norm _) hLf
+        _ = (L_f * Real.sqrt (d : ℝ)) * ‖x - y‖ := by ring
+    · intro _ _; exact continuousOn_const
+    · intro _ _ x hx
+      exact (norm_le_hjNorm _).trans (hf_bdd x (hball_sub hx) a)
+    · change M_f * max (h₀ - 0) (0 - 0) ≤ ρ - 0
+      rw [sub_zero, sub_self, sub_zero, max_eq_left hh₀.le]
+      dsimp only [h₀]
+      have hpos : 0 < M_f + 1 := by linarith
+      rw [mul_div_assoc', div_le_iff₀ hpos]; nlinarith only [hρ, hMf]
+  obtain ⟨γ, hγ0, hγ_deriv⟩ := hPL.exists_eq_forall_mem_Icc_hasDerivWithinAt₀
+  have hγ_cont : ContinuousOn γ (Icc 0 h₀) := fun t ht ↦ (hγ_deriv t ht).continuousWithinAt
+  have hγ_ball : ∀ t ∈ Icc (0 : ℝ) h₀, γ t ∈ Metric.closedBall x₀ ρ := by
+    intro t ht
+    by_contra hout
+    rw [Metric.mem_closedBall, dist_eq_norm, not_le] at hout
+    let S : Set ℝ := {s ∈ Icc (0 : ℝ) h₀ | ρ < ‖γ s - x₀‖}
+    have hS_ne : S.Nonempty := ⟨t, ht, hout⟩
+    have hS_bdd : BddBelow S := ⟨0, fun _ hs ↦ hs.1.1⟩
+    let sstar := sInf S
+    have hs_mem : sstar ∈ Icc (0 : ℝ) h₀ :=
+      ⟨le_csInf hS_ne fun _ hs ↦ hs.1.1, csInf_le_of_le hS_bdd ⟨ht, hout⟩ ht.2⟩
+    have hnorm_cont : ContinuousOn (fun s : ℝ ↦ ‖γ s - x₀‖) (Icc 0 h₀) :=
+      (hγ_cont.sub continuousOn_const).norm
+    have hs_ge : ρ ≤ ‖γ sstar - x₀‖ := by
+      by_contra hlt; push Not at hlt
+      have hopen := (hnorm_cont sstar hs_mem).eventually (gt_mem_nhds hlt)
+      obtain ⟨δu, hδu, hbu⟩ := Metric.mem_nhdsWithin_iff.mp hopen
+      have hle_ext : sstar + δu / 2 ≤ sInf S := by
+        refine le_csInf hS_ne fun s hs ↦ ?_
+        by_contra hslt; push Not at hslt
+        have hge_s : sstar ≤ s := csInf_le hS_bdd hs
+        have hsmem : s ∈ Metric.ball sstar δu ∩ Icc 0 h₀ :=
+          ⟨by rw [Metric.mem_ball, Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr hge_s)]; linarith,
+           hs.1⟩
+        have hbad : ‖γ s - x₀‖ < ρ := hbu hsmem
+        linarith only [hbad, hs.2]
+      linarith only [hle_ext, hδu]
+    have hsub_le : ∀ s ∈ Icc (0 : ℝ) sstar, ‖γ s - x₀‖ ≤ ρ := by
+      intro s hs
+      by_cases hseq : s = sstar
+      · by_contra hgt; push Not at hgt
+        rw [hseq] at hgt
+        have hs_pos : 0 < sstar := by
+          refine lt_of_le_of_ne hs_mem.1 fun heq ↦ ?_
+          rw [← heq, hγ0, sub_self, norm_zero] at hgt; linarith only [hgt, hρ]
+        have hopen := (hnorm_cont sstar hs_mem).eventually (lt_mem_nhds hgt)
+        obtain ⟨δu, hδu, hbu⟩ := Metric.mem_nhdsWithin_iff.mp hopen
+        let s' := max 0 (sstar - δu / 2)
+        have hs'_lt : s' < sstar := max_lt hs_pos (by linarith only [hδu])
+        have hs'_Icc : s' ∈ Icc (0 : ℝ) h₀ := ⟨le_max_left _ _, hs'_lt.le.trans hs_mem.2⟩
+        have hs'_in : s' ∈ Metric.ball sstar δu ∩ Icc 0 h₀ :=
+          ⟨by rw [Metric.mem_ball, Real.dist_eq, abs_of_neg (sub_neg.mpr hs'_lt)]
+              dsimp [s']; linarith only [le_max_right (0 : ℝ) (sstar - δu / 2), hδu], hs'_Icc⟩
+        have hle_s : sstar ≤ s' := csInf_le hS_bdd ⟨hs'_Icc, hbu hs'_in⟩
+        linarith only [hle_s, hs'_lt]
+      · have hslt : s < sstar := lt_of_le_of_ne hs.2 hseq
+        by_contra hgt; push Not at hgt
+        have hle_s : sstar ≤ s := csInf_le hS_bdd ⟨⟨hs.1, hs.2.trans hs_mem.2⟩, hgt⟩
+        linarith only [hle_s, hslt]
+    have hbd_mvt : ‖γ sstar - γ 0‖ ≤ M_f * ‖sstar - 0‖ :=
+      Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
+        (fun s hs ↦ (hγ_deriv s ⟨hs.1, hs.2.trans hs_mem.2⟩).mono
+          (Icc_subset_Icc_right hs_mem.2))
+        (fun s hs ↦ (norm_le_hjNorm _).trans
+          (hf_bdd (γ s) (hball_sub (by
+            rw [Metric.mem_closedBall, dist_eq_norm]; exact hsub_le s hs)) a))
+        (convex_Icc 0 sstar) ⟨le_rfl, hs_mem.1⟩ ⟨hs_mem.1, le_rfl⟩
+    rw [hγ0, sub_zero, Real.norm_eq_abs, abs_of_nonneg hs_mem.1] at hbd_mvt
+    have hlt_ρ : M_f * sstar < ρ := by
+      have h1 : M_f * sstar ≤ M_f * h₀ := mul_le_mul_of_nonneg_left hs_mem.2 hMf
+      have h2 : M_f * h₀ < ρ := by
+        dsimp only [h₀]
+        have hpos : 0 < M_f + 1 := by linarith
+        rw [mul_div_assoc', div_lt_iff₀ hpos]; nlinarith only [hρ, hMf]
+      linarith only [h1, h2]
+    linarith only [hs_ge, hbd_mvt, hlt_ρ]
+  have hγ_ode : ∀ t ∈ Icc (0 : ℝ) h₀,
+      γ t = x₀ + ∫ s in Ioc 0 t, f (γ s) a ∂volume := by
+    intro t ht
+    have hcont_f : ContinuousOn (fun s : ℝ ↦ f (γ s) a) (Icc 0 t) :=
+      hf_cont.comp_continuousOn ((hγ_cont.mono (Icc_subset_Icc_right ht.2)).prodMk
+        continuousOn_const)
+    have hftc : ∫ s in (0 : ℝ)..t, f (γ s) a = γ t - γ 0 :=
+      intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le ht.1
+        (hγ_cont.mono (Icc_subset_Icc_right ht.2))
+        (fun s hs ↦ (hγ_deriv s ⟨hs.1.le, hs.2.le.trans ht.2⟩).mono_of_mem_nhdsWithin
+          (mem_nhdsWithin_of_mem_nhds (Icc_mem_nhds hs.1 (hs.2.trans_le ht.2))))
+        (hcont_f.intervalIntegrable_of_Icc ht.1)
+    rw [intervalIntegral.integral_of_le ht.1, hγ0] at hftc
+    rw [hftc]; abel
+  obtain ⟨τ₂⟩ := hviable (γ h₀) (hball_sub (hγ_ball h₀ ⟨hh₀.le, le_rfl⟩))
+  have hqmp_sub : Measure.QuasiMeasurePreserving (fun s : ℝ ↦ s - h₀)
+      (volume.restrict (Ioi h₀)) (volume.restrict (Ici 0)) := by
+    have hmp := measurePreserving_sub_right volume h₀
+    refine ⟨measurable_sub_const h₀, Measure.AbsolutelyContinuous.mk fun s hs hz ↦ ?_⟩
+    rw [Measure.map_apply (measurable_sub_const h₀) hs,
+      Measure.restrict_apply (hs.preimage (measurable_sub_const h₀))]
+    rw [Measure.restrict_apply hs] at hz
+    have hsub : (fun u : ℝ ↦ u - h₀) ⁻¹' s ∩ Ioi h₀ ⊆
+        (fun u : ℝ ↦ u - h₀) ⁻¹' (s ∩ Ici 0) :=
+      fun u ⟨h1, h2⟩ ↦ ⟨h1, by change h₀ < u at h2; change 0 ≤ u - h₀; linarith⟩
+    exact measure_mono_null hsub
+      ((hmp.measure_preimage (hs.inter measurableSet_Ici).nullMeasurableSet).symm ▸ hz)
+  have hsplit_meas : (volume.restrict (Ici (0 : ℝ))) =
+      volume.restrict (Icc 0 h₀) + volume.restrict (Ioi h₀) := by
+    rw [← Measure.restrict_union (Iic_disjoint_Ioi le_rfl |>.mono_left Icc_subset_Iic_self)
+      measurableSet_Ioi, Icc_union_Ioi_eq_Ici hh₀.le]
+  let τ : ViableTraj Ω f x₀ :=
+    { x := fun t ↦ if t ≤ h₀ then γ t else τ₂.x (t - h₀)
+      α := fun t ↦ if t ≤ h₀ then a else τ₂.α (t - h₀)
+      cont_x := by
+        refine ContinuousOn.if ?_
+          (hγ_cont.mono fun t ht ↦ ⟨ht.1,
+            isClosed_Iic.closure_subset_iff.mpr Subset.rfl ht.2⟩)
+          (τ₂.cont_x.comp (continuous_id.sub continuous_const).continuousOn
+            fun t ht ↦ by
+              have hsub : {s : ℝ | ¬ s ≤ h₀} ⊆ Ici h₀ := fun s hs ↦ le_of_lt (not_le.mp hs)
+              exact sub_nonneg.mpr (isClosed_Ici.closure_subset_iff.mpr hsub ht.2))
+        intro t ht
+        have h1 : t ∈ frontier (Iic h₀) := by simpa only [show {s : ℝ | s ≤ h₀} = Iic h₀ from rfl]
+          using ht.2
+        have hteq : t = h₀ := le_antisymm
+          (isClosed_Iic.closure_subset_iff.mpr Subset.rfl h1.1)
+          (isClosed_Ici.closure_subset_iff.mpr (fun s hs ↦ le_of_lt (not_le.mp hs))
+            (by have h1' : t ∈ frontier (Iic h₀)ᶜ := by rwa [frontier_compl]
+                exact h1'.1))
+        subst hteq; simp only [sub_self, τ₂.init]
+      meas_f := by
+        rw [hsplit_meas]
+        refine AEStronglyMeasurable.add_measure ?_ ?_
+        · have hc : ContinuousOn (fun t : ℝ ↦ f (γ t) a) (Icc 0 h₀) :=
+            hf_cont.comp_continuousOn (hγ_cont.prodMk continuousOn_const)
+          refine (hc.aestronglyMeasurable measurableSet_Icc).congr ?_
+          filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
+          simp only [ht.2, ↓reduceIte]
+        · refine (τ₂.meas_f.comp_quasiMeasurePreserving hqmp_sub).congr ?_
+          filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
+          simp only [not_le.mpr ht, ↓reduceIte]; rfl
+      meas_α := fun l hl ↦ by
+        rw [hsplit_meas]
+        refine AEStronglyMeasurable.add_measure ?_ ?_
+        · have hc : ContinuousOn (fun t : ℝ ↦ l (γ t) a) (Icc 0 h₀) :=
+            hl.comp_continuousOn (hγ_cont.prodMk continuousOn_const)
+          refine (hc.aestronglyMeasurable measurableSet_Icc).congr ?_
+          filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
+          simp only [ht.2, ↓reduceIte]
+        · refine ((τ₂.meas_α l hl).comp_quasiMeasurePreserving hqmp_sub).congr ?_
+          filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
+          simp only [not_le.mpr ht, ↓reduceIte]; rfl
+      init := by simp [hh₀.le, hγ0]
+      ode := fun t ht ↦ by
+        by_cases hth : t ≤ h₀
+        · simp only [hth, ↓reduceIte]
+          rw [hγ_ode t ⟨ht, hth⟩]; congr 1
+          refine setIntegral_congr_fun measurableSet_Ioc fun s hs ↦ ?_
+          simp only [hs.2.trans hth, ↓reduceIte]
+        · push Not at hth
+          simp only [not_le.mpr hth, ↓reduceIte]
+          have hunion : Ioc (0 : ℝ) t = Ioc 0 h₀ ∪ Ioc h₀ t :=
+            (Ioc_union_Ioc_eq_Ioc hh₀.le hth.le).symm
+          have hdisj : Disjoint (Ioc (0 : ℝ) h₀) (Ioc h₀ t) := Ioc_disjoint_Ioc_of_le le_rfl
+          have h1_int : IntegrableOn (fun s ↦ f (γ s) a) (Ioc 0 h₀) volume :=
+            (hf_cont.comp_continuousOn (hγ_cont.prodMk continuousOn_const)).integrableOn_Icc
+              |>.mono_set Ioc_subset_Icc_self
+          have h2_int : IntegrableOn (fun s ↦ f (τ₂.x (s - h₀)) (τ₂.α (s - h₀)))
+              (Ioc h₀ t) volume := by
+            have hqmp_ioc : Measure.QuasiMeasurePreserving (fun s : ℝ ↦ s - h₀)
+                (volume.restrict (Ioc h₀ t)) (volume.restrict (Ici 0)) := by
+              have hmp := measurePreserving_sub_right volume h₀
+              refine ⟨measurable_sub_const h₀, Measure.AbsolutelyContinuous.mk fun s hs hz ↦ ?_⟩
+              rw [Measure.map_apply (measurable_sub_const h₀) hs,
+                Measure.restrict_apply (hs.preimage (measurable_sub_const h₀))]
+              rw [Measure.restrict_apply hs] at hz
+              have hsub : (fun u : ℝ ↦ u - h₀) ⁻¹' s ∩ Ioc h₀ t ⊆
+                  (fun u : ℝ ↦ u - h₀) ⁻¹' (s ∩ Ici 0) :=
+                fun u ⟨h1, h2⟩ ↦ ⟨h1, by change 0 ≤ u - h₀; linarith [h2.1]⟩
+              exact measure_mono_null hsub
+                ((hmp.measure_preimage (hs.inter measurableSet_Ici).nullMeasurableSet).symm ▸ hz)
+            refine (integrableOn_const (C := M_f) (by exact measure_Ioc_lt_top.ne)).mono'
+              (τ₂.meas_f.comp_quasiMeasurePreserving hqmp_ioc) ?_
+            filter_upwards [ae_restrict_mem measurableSet_Ioc] with s hs
+            exact (norm_le_hjNorm _).trans (hf_bdd _ (τ₂.viable (s - h₀) (by linarith [hs.1])) _)
+          have hleft : ∫ s in Ioc 0 h₀,
+                f (if s ≤ h₀ then γ s else τ₂.x (s - h₀))
+                  (if s ≤ h₀ then a else τ₂.α (s - h₀)) ∂volume =
+              ∫ s in Ioc 0 h₀, f (γ s) a ∂volume :=
+            setIntegral_congr_fun measurableSet_Ioc fun s hs ↦ by simp only [hs.2, ↓reduceIte]
+          have hright : ∫ s in Ioc h₀ t,
+                f (if s ≤ h₀ then γ s else τ₂.x (s - h₀))
+                  (if s ≤ h₀ then a else τ₂.α (s - h₀)) ∂volume =
+              ∫ s in Ioc 0 (t - h₀), f (τ₂.x s) (τ₂.α s) ∂volume := by
+            have hcongr : ∫ s in Ioc h₀ t,
+                  f (if s ≤ h₀ then γ s else τ₂.x (s - h₀))
+                    (if s ≤ h₀ then a else τ₂.α (s - h₀)) ∂volume =
+                ∫ s in Ioc h₀ t, f (τ₂.x (s - h₀)) (τ₂.α (s - h₀)) ∂volume :=
+              setIntegral_congr_fun measurableSet_Ioc fun s hs ↦ by
+                simp only [not_le.mpr hs.1, ↓reduceIte]
+            rw [hcongr]
+            have hsh := MeasureTheory.integral_add_right_eq_self (μ := (volume : Measure ℝ))
+              (fun s ↦ (Ioc h₀ t).indicator (fun u ↦ f (τ₂.x (u - h₀)) (τ₂.α (u - h₀))) s) h₀
+            have hind : (fun s : ℝ ↦ (Ioc h₀ t).indicator
+                  (fun u ↦ f (τ₂.x (u - h₀)) (τ₂.α (u - h₀))) (s + h₀)) =
+                (Ioc 0 (t - h₀)).indicator (fun s ↦ f (τ₂.x s) (τ₂.α s)) := by
+              ext s; by_cases hs : s ∈ Ioc 0 (t - h₀)
+              · rw [Set.indicator_of_mem hs, Set.indicator_of_mem
+                  (show s + h₀ ∈ Ioc h₀ t from ⟨by linarith [hs.1], by linarith [hs.2]⟩),
+                  add_sub_cancel_right]
+              · rw [Set.indicator_of_notMem hs, Set.indicator_of_notMem
+                  (show s + h₀ ∉ Ioc h₀ t from fun ⟨ha, hb⟩ ↦ hs ⟨by linarith, by linarith⟩)]
+            rw [← integral_indicator measurableSet_Ioc, ← integral_indicator measurableSet_Ioc,
+              ← hsh, hind]
+          rw [hunion, setIntegral_union hdisj measurableSet_Ioc
+            (h1_int.congr_fun (fun s hs ↦ by simp only [hs.2, ↓reduceIte]) measurableSet_Ioc)
+            (h2_int.congr_fun (fun s hs ↦ by simp only [not_le.mpr hs.1, ↓reduceIte])
+              measurableSet_Ioc),
+            hleft, hright, ← add_assoc, ← hγ_ode h₀ ⟨hh₀.le, le_rfl⟩,
+            τ₂.ode (t - h₀) (by linarith)]
+      viable := fun t ht ↦ by
+        by_cases hth : t ≤ h₀
+        · simp only [hth, ↓reduceIte]; exact hball_sub (hγ_ball t ⟨ht, hth⟩)
+        · simp only [hth, ↓reduceIte]; exact τ₂.viable (t - h₀) (by linarith) }
+  exact ⟨h₀, hh₀, τ, fun s hs ↦ by dsimp only [τ]; simp only [hs.2, ↓reduceIte]⟩
+
+/-- **Continuity of the State-Constrained Value Function** under small-time local reachability
+inside `Ω` (Bardi–Capuzzo-Dolcetta 1997, Chapter IV, Proposition 1.2 / §5): if for every
+`x₀ ∈ Ω` and `ε > 0` there is `δ > 0` such that nearby points `x ∈ Ω` can steer to `x₀` and
+from `x₀` to `x` inside `Ω` in time `T ∈ [0, ε]`, then `ContinuousOn (ctrlValue Ω f r lam) Ω`. -/
+theorem ctrlValue_continuousOn_of_stlc
     {Ω : Set (Fin d → ℝ)} {f : (Fin d → ℝ) → A → (Fin d → ℝ)}
     {r : (Fin d → ℝ) → A → ℝ} {lam M_f M_r : ℝ}
-    (hlam : 0 < lam) (hMf : 0 ≤ M_f) (hMr : 0 ≤ M_r)
+    (hlam : 0 < lam) (hMr : 0 ≤ M_r)
     (hf_cont : Continuous (Function.uncurry f))
     (hr_cont : Continuous (Function.uncurry r))
     (hf_bdd : ∀ x ∈ Ω, ∀ a : A, hjNorm (f x a) ≤ M_f)
     (hr_bdd : ∀ x ∈ Ω, ∀ a : A, |r x a| ≤ M_r)
     (hviable : ∀ x ∈ Ω, Nonempty (ViableTraj Ω f x))
-    (hconst : ∀ x₀ ∈ interior Ω, ∀ a : A,
-      ∃ h₀ > 0, ∃ τ : ViableTraj Ω f x₀, ∀ s ∈ Icc 0 h₀, τ.α s = a) :
+    (hstlc : ∀ x₀ ∈ Ω, ∀ ε > 0, ∃ δ > 0, ∀ x ∈ Ω, hjNorm (x - x₀) < δ →
+      (∃ T₁ ∈ Icc (0 : ℝ) ε, ∃ τ₁ : ViableTraj Ω f x, τ₁.x T₁ = x₀) ∧
+      (∃ T₂ ∈ Icc (0 : ℝ) ε, ∃ τ₂ : ViableTraj Ω f x₀, τ₂.x T₂ = x)) :
+    ContinuousOn (ctrlValue Ω f r lam) Ω := by
+  have hbdd_W : ∀ x ∈ Ω, BddAbove (trajReward r lam '' (univ : Set (ViableTraj Ω f x))) :=
+    fun x _ ↦ ⟨M_r / lam, by
+      rintro _ ⟨τ, _, rfl⟩
+      exact (le_abs_self _).trans (abs_trajReward_le hlam hMr hr_cont hr_bdd τ)⟩
+  have hW_abs : ∀ x ∈ Ω, |ctrlValue Ω f r lam x| ≤ M_r / lam := fun x hx ↦ by
+    obtain ⟨τ₀⟩ := hviable x hx
+    exact abs_le.mpr
+      ⟨(abs_le.mp (abs_trajReward_le hlam hMr hr_cont hr_bdd τ₀)).1.trans
+          (le_csSup (hbdd_W x hx) ⟨τ₀, mem_univ _, rfl⟩),
+       csSup_le ⟨_, τ₀, mem_univ _, rfl⟩ (by
+          rintro _ ⟨τ, _, rfl⟩
+          exact (le_abs_self _).trans (abs_trajReward_le hlam hMr hr_cont hr_bdd τ))⟩
+  have hstep : ∀ {x y : Fin d → ℝ} {T : ℝ}, x ∈ Ω → y ∈ Ω → 0 ≤ T →
+      (∃ τ : ViableTraj Ω f x, τ.x T = y) →
+      ctrlValue Ω f r lam y - 2 * M_r * T ≤ ctrlValue Ω f r lam x := by
+    rintro x _ T hx hy hT ⟨τ, rfl⟩
+    have hconc : (∫ s in Ioc 0 T, Real.exp (-lam * s) * r (τ.x s) (τ.α s) ∂volume) +
+        Real.exp (-lam * T) * ctrlValue Ω f r lam (τ.x T) ≤ ctrlValue Ω f r lam x := by
+      have hpos : 0 < Real.exp (-lam * T) := Real.exp_pos _
+      have h1 : ctrlValue Ω f r lam (τ.x T) ≤
+          (ctrlValue Ω f r lam x -
+            ∫ s in Ioc 0 T, Real.exp (-lam * s) * r (τ.x s) (τ.α s) ∂volume) /
+            Real.exp (-lam * T) := by
+        refine csSup_le (by obtain ⟨τ₂⟩ := hviable _ hy; exact ⟨_, τ₂, mem_univ _, rfl⟩) ?_
+        rintro _ ⟨τ₂, _, rfl⟩
+        rw [le_div_iff₀' hpos]
+        have hsp := trajReward_concat hlam hMr hf_cont hr_cont hf_bdd hr_bdd τ hT τ₂
+        have hle : trajReward r lam (τ.concat hT τ₂ hf_bdd) ≤ ctrlValue Ω f r lam x :=
+          le_csSup (hbdd_W x hx) ⟨τ.concat hT τ₂ hf_bdd, mem_univ _, rfl⟩
+        linarith only [hsp, hle]
+      linarith only [(le_div_iff₀' hpos).mp h1]
+    have hint_lo : -(M_r * T) ≤
+        ∫ s in Ioc 0 T, Real.exp (-lam * s) * r (τ.x s) (τ.α s) ∂volume := by
+      have hint_r : IntegrableOn (fun s ↦ Real.exp (-lam * s) * r (τ.x s) (τ.α s))
+          (Ioc 0 T) volume :=
+        IntegrableOn.mono_set (integrable_discounted_reward hlam hMr hr_cont hr_bdd τ)
+          (fun _ hs ↦ hs.1.le)
+      have h1 : ∫ _s in Ioc (0 : ℝ) T, (-M_r) ∂volume ≤
+          ∫ s in Ioc 0 T, Real.exp (-lam * s) * r (τ.x s) (τ.α s) ∂volume :=
+        setIntegral_mono_on (integrableOn_const (by exact measure_Ioc_lt_top.ne)) hint_r
+          measurableSet_Ioc fun s hs ↦ by
+            have he1 : Real.exp (-lam * s) ≤ 1 :=
+              Real.exp_le_one_iff.mpr (by nlinarith [hlam, hs.1])
+            have hb := (abs_le.mp (hr_bdd (τ.x s) (τ.viable s hs.1.le) (τ.α s))).1
+            have h2 := mul_le_mul_of_nonneg_left hb (Real.exp_pos (-lam * s)).le
+            have h3 := mul_le_mul_of_nonneg_right he1 hMr
+            have hneg : Real.exp (-lam * s) * (-M_r) = -(Real.exp (-lam * s) * M_r) := by ring
+            linarith only [h2, h3, hneg]
+      have h2 : ∫ _s in Ioc (0 : ℝ) T, (-M_r) ∂volume = -(M_r * T) := by
+        rw [setIntegral_const, Measure.real, Real.volume_Ioc, sub_zero,
+          ENNReal.toReal_ofReal hT, smul_eq_mul]; ring
+      linarith only [h1, h2]
+    have hexp_lo : ctrlValue Ω f r lam (τ.x T) - M_r * T ≤
+        Real.exp (-lam * T) * ctrlValue Ω f r lam (τ.x T) := by
+      have h1 : 1 - Real.exp (-lam * T) ≤ lam * T := by
+        have := Real.add_one_le_exp (-lam * T); linarith only [this]
+      have hnn : 0 ≤ 1 - Real.exp (-lam * T) := by
+        have := Real.exp_le_one_iff.mpr (show -lam * T ≤ 0 by nlinarith [hlam, hT])
+        linarith only [this]
+      have h2 := mul_le_mul_of_nonneg_left (abs_le.mp (hW_abs _ hy)).2 hnn
+      have h3 := mul_le_mul_of_nonneg_right h1 (div_nonneg hMr hlam.le)
+      have hcan : lam * T * (M_r / lam) = M_r * T := by field_simp [hlam.ne']
+      linarith only [h2, h3, hcan]
+    linarith only [hconc, hint_lo, hexp_lo]
+  rw [Metric.continuousOn_iff]
+  intro x₀ hx₀ η hη
+  let ε : ℝ := η / (2 * (2 * M_r + 1))
+  have hε : 0 < ε := by positivity
+  obtain ⟨δ, hδ, hreach⟩ := hstlc x₀ hx₀ ε hε
+  let δ' : ℝ := δ / (Real.sqrt (d : ℝ) + 1)
+  refine ⟨δ', by positivity, fun x hx hdist ↦ ?_⟩
+  have hhj : hjNorm (x - x₀) < δ := by
+    rw [dist_eq_norm] at hdist
+    have h1 := hjNorm_le_sqrt_d_mul_norm (x - x₀)
+    have h2 := mul_le_mul_of_nonneg_right
+      (show Real.sqrt (d : ℝ) ≤ Real.sqrt (d : ℝ) + 1 by linarith) (norm_nonneg (x - x₀))
+    have h3 : (Real.sqrt (d : ℝ) + 1) * ‖x - x₀‖ < (Real.sqrt (d : ℝ) + 1) * δ' :=
+      mul_lt_mul_of_pos_left hdist (by positivity)
+    have hcan : (Real.sqrt (d : ℝ) + 1) * δ' = δ := by
+      dsimp only [δ']; field_simp [(by positivity : Real.sqrt (d : ℝ) + 1 ≠ 0)]
+    linarith only [h1, h2, h3, hcan]
+  obtain ⟨⟨T₁, hT₁, τ₁, hτ₁⟩, ⟨T₂, hT₂, τ₂, hτ₂⟩⟩ := hreach x hx hhj
+  have hlo := hstep hx hx₀ hT₁.1 ⟨τ₁, hτ₁⟩
+  have hhi := hstep hx₀ hx hT₂.1 ⟨τ₂, hτ₂⟩
+  have hbd : ∀ {T : ℝ}, T ≤ ε → 2 * M_r * T < η := fun {T} hT ↦ by
+    have h1 : 2 * M_r * T ≤ 2 * M_r * ε := mul_le_mul_of_nonneg_left hT (by positivity)
+    have h2 : 2 * M_r * ε < (2 * M_r + 1) * ε := by linarith only [hε]
+    have h3 : (2 * M_r + 1) * ε = η / 2 := by
+      dsimp only [ε]; field_simp [(by positivity : 2 * M_r + 1 ≠ 0)]
+    linarith only [h1, h2, h3, hη]
+  rw [Real.dist_eq, abs_lt]
+  exact ⟨by linarith only [hlo, hbd hT₁.2], by linarith only [hhi, hbd hT₂.2]⟩
+
+/-- **Supersolution Property of `ctrlValue` on `interior Ω`:**
+derived directly via Picard–Lindelöf (`exists_const_control_viableTraj`) and `ViableTraj.concat`,
+with **no** assumed `hconst` hypothesis! -/
+@[main_result, cite bardi1997 "Chapter IV, Theorem 5.2, constrained supersolution via DPP"
+  (relation := adapted)]
+theorem ctrlValue_isConstrainedSupersol [CompactSpace A] [Nonempty A]
+    {Ω : Set (Fin d → ℝ)} {f : (Fin d → ℝ) → A → (Fin d → ℝ)}
+    {r : (Fin d → ℝ) → A → ℝ} {lam M_f M_r L_f : ℝ}
+    (hlam : 0 < lam) (hMf : 0 ≤ M_f) (hMr : 0 ≤ M_r) (hLf : 0 ≤ L_f)
+    (hf_cont : Continuous (Function.uncurry f))
+    (hr_cont : Continuous (Function.uncurry r))
+    (hf_bdd : ∀ x ∈ Ω, ∀ a : A, hjNorm (f x a) ≤ M_f)
+    (hf_lip : ∀ x ∈ Ω, ∀ y ∈ Ω, ∀ a : A, hjNorm (f x a - f y a) ≤ L_f * hjNorm (x - y))
+    (hr_bdd : ∀ x ∈ Ω, ∀ a : A, |r x a| ≤ M_r)
+    (hviable : ∀ x ∈ Ω, Nonempty (ViableTraj Ω f x)) :
     IsConstrainedSupersol Ω (fun x s q ↦ lam * s + ctrlHamMax f r x q)
       (ctrlValue Ω f r lam) := by
+  have hconst : ∀ x₀ ∈ interior Ω, ∀ a : A,
+      ∃ h₀ > 0, ∃ τ : ViableTraj Ω f x₀, ∀ s ∈ Icc 0 h₀, τ.α s = a :=
+    fun _ hx₀ a ↦ exists_const_control_viableTraj hMf hLf hf_cont hf_bdd hf_lip hviable hx₀ a
   intro x₀ hx₀ φ q hφ hmin
   set W := ctrlValue Ω f r lam
   have hbdd_W : ∀ x ∈ Ω, BddAbove (trajReward r lam '' (univ : Set (ViableTraj Ω f x))) :=
@@ -2079,28 +3045,29 @@ theorem ctrlValue_isConstrainedSupersol [CompactSpace A] [Nonempty A]
 
 /-- **Complete Characterization of the State-Constrained Optimal Control Value Function**
 ([bardi1997], Chapter IV, Theorems 5.2 & 5.8):
-`ctrlValue Ω f r lam` is the **UNIQUE** continuous constrained viscosity solution of
-`λ W + ctrlHamMax f r x (DW) = 0` on compact `Ω` with `HasInwardCone Ω` — with **zero
-boundary condition prescribed**! -/
+`ctrlValue Ω f r lam` is a continuous constrained viscosity solution of
+`λ W + ctrlHamMax f r x (DW) = 0` on closed `Ω` — with **no** assumed `hW_cont`, **no** assumed
+`hconst`, **no** assumed `hconcat`, and **no** boundary condition prescribed! -/
 @[main_result, cite bardi1997 "Chapter IV, Theorems 5.2 & 5.8, complete characterization"
   (relation := adapted)]
 theorem ctrlValue_isConstrainedViscSol [CompactSpace A] [Nonempty A]
     {Ω : Set (Fin d → ℝ)} {f : (Fin d → ℝ) → A → (Fin d → ℝ)}
-    {r : (Fin d → ℝ) → A → ℝ} {lam M_f M_r : ℝ}
-    (hΩ_closed : IsClosed Ω) (hlam : 0 < lam) (hMf : 0 ≤ M_f) (hMr : 0 ≤ M_r)
+    {r : (Fin d → ℝ) → A → ℝ} {lam M_f M_r L_f : ℝ}
+    (hΩ_closed : IsClosed Ω) (hlam : 0 < lam) (hMf : 0 ≤ M_f) (hMr : 0 ≤ M_r) (hLf : 0 ≤ L_f)
     (hf_cont : Continuous (Function.uncurry f))
     (hr_cont : Continuous (Function.uncurry r))
     (hf_bdd : ∀ x ∈ Ω, ∀ a : A, hjNorm (f x a) ≤ M_f)
+    (hf_lip : ∀ x ∈ Ω, ∀ y ∈ Ω, ∀ a : A, hjNorm (f x a - f y a) ≤ L_f * hjNorm (x - y))
     (hr_bdd : ∀ x ∈ Ω, ∀ a : A, |r x a| ≤ M_r)
-    (hW_cont : ContinuousOn (ctrlValue Ω f r lam) Ω)
     (hviable : ∀ x ∈ Ω, Nonempty (ViableTraj Ω f x))
-    (hconst : ∀ x₀ ∈ interior Ω, ∀ a : A,
-      ∃ h₀ > 0, ∃ τ : ViableTraj Ω f x₀, ∀ s ∈ Icc 0 h₀, τ.α s = a) :
+    (hstlc : ∀ x₀ ∈ Ω, ∀ ε > 0, ∃ δ > 0, ∀ x ∈ Ω, hjNorm (x - x₀) < δ →
+      (∃ T₁ ∈ Icc (0 : ℝ) ε, ∃ τ₁ : ViableTraj Ω f x, τ₁.x T₁ = x₀) ∧
+      (∃ T₂ ∈ Icc (0 : ℝ) ε, ∃ τ₂ : ViableTraj Ω f x₀, τ₂.x T₂ = x)) :
     IsConstrainedViscSol Ω (fun x s q ↦ lam * s + ctrlHamMax f r x q)
       (ctrlValue Ω f r lam) :=
-  ⟨hW_cont,
+  ⟨ctrlValue_continuousOn_of_stlc hlam hMr hf_cont hr_cont hf_bdd hr_bdd hviable hstlc,
     ctrlValue_isConstrainedSubsol hΩ_closed hlam hMf hMr hf_cont hr_cont hf_bdd hr_bdd hviable,
-    ctrlValue_isConstrainedSupersol hlam hMf hMr hf_cont hr_cont hf_bdd hr_bdd hviable hconst⟩
+    ctrlValue_isConstrainedSupersol hlam hMf hMr hLf hf_cont hr_cont hf_bdd hf_lip hr_bdd hviable⟩
 
 end OptimalControl
 

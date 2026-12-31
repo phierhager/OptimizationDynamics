@@ -75,4 +75,25 @@ theorem mills_lower_unit :
   have h := mills_ratio_lower_bound (x := 1) zero_lt_one
   convert h using 2 <;> norm_num
 
+/-- Small-noise exponential deviation bound for the 2D Ornstein–Uhlenbeck SDE
+`dX_ε = -X_ε dt + ε dW` on actual `wienerPi 2` over `[0, 1]`. -/
+theorem fw_2d_ou_deviation_check {δ ε : ℝ} (hδ : 0 < δ) (hε : 0 < ε) :
+    let wOf (ω : Fin 2 → C(NNReal, ℝ)) : C(Set.Icc (0 : ℝ) 1, EuclideanSpace ℝ (Fin 2)) :=
+      ⟨fun t ↦ WithLp.toLp 2 (fun i : Fin 2 ↦ ε * ω i (Real.toNNReal t.1)),
+        (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i ↦
+          continuous_const.mul ((ω i).continuous.comp (continuous_real_toNNReal.comp
+            continuous_subtype_val)))⟩
+    let hb : ∀ x y : EuclideanSpace ℝ (Fin 2), ‖(-x) - (-y)‖ ≤ 1 * ‖x - y‖ := fun x y ↦ by
+      rw [one_mul, show (-x) - (-y) = -(x - y) by abel, norm_neg]
+    (OptimizationDynamics.OptimalControl.Stochastic.BesselPolarity.wienerPi 2).real
+      {ω | ∃ t : Set.Icc (0 : ℝ) 1,
+        δ ≤ ‖sdeFlow zero_le_one zero_le_one hb 0 (wOf ω) t -
+          sdeFlow zero_le_one zero_le_one hb 0 0 t‖} ≤
+      4 * Real.exp (-δ ^ 2 / (4 * Real.exp 2 * ε ^ 2)) := by
+  intro wOf hb
+  have h := fw_sde_small_noise_deviation_bound (d := 2) (by norm_num) zero_lt_one zero_le_one
+    hb 0 hδ hε
+  norm_num at h ⊢
+  exact h
+
 end OptimizationDynamicsTest.OptimalControl.FreidlinWentzellLDP

@@ -504,3 +504,232 @@ theorem nilp2_no_norm_eigenvalue :
   exact ⟨hcomp, hnorm, hnsa, hno⟩
 
 end Counterexample
+
+section IndefSymMatrix
+
+/-- Indefinite non-diagonal real symmetric `2 × 2` matrix `[[1, 2], [2, 1]]` with eigenvalues
+`3` and `-1` on `EuclideanSpace ℝ (Fin 2)`. -/
+noncomputable def indefSym2 : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 2) :=
+  LinearMap.mkContinuous
+    { toFun := fun x ↦ WithLp.toLp 2 (fun i : Fin 2 ↦
+        if i = 0 then x.ofLp 0 + 2 * x.ofLp 1 else 2 * x.ofLp 0 + x.ofLp 1)
+      map_add' := fun _ _ ↦ by ext i; fin_cases i <;> simp <;> ring
+      map_smul' := fun _ _ ↦ by ext i; fin_cases i <;> simp <;> ring }
+    3 fun x ↦ by
+      let y : EuclideanSpace ℝ (Fin 2) := WithLp.toLp 2 (fun i : Fin 2 ↦
+        if i = 0 then x.ofLp 0 + 2 * x.ofLp 1 else 2 * x.ofLp 0 + x.ofLp 1)
+      change ‖y‖ ≤ 3 * ‖x‖
+      have hx : ‖x‖ ^ 2 = x.ofLp 0 ^ 2 + x.ofLp 1 ^ 2 := by
+        rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]; simp [Real.norm_eq_abs, sq_abs]
+      have hy : ‖y‖ ^ 2 =
+          (x.ofLp 0 + 2 * x.ofLp 1) ^ 2 + (2 * x.ofLp 0 + x.ofLp 1) ^ 2 := by
+        rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]
+        simp [y, Real.norm_eq_abs, sq_abs]
+      have hsq : ‖y‖ ^ 2 ≤ (3 * ‖x‖) ^ 2 := by
+        rw [mul_pow, hx, hy]
+        nlinarith [sq_nonneg (x.ofLp 0 - x.ofLp 1)]
+      nlinarith [norm_nonneg y, norm_nonneg x]
+
+private lemma isCompactOperator_indefSym2 : IsCompactOperator indefSym2 := by
+  refine (isCompactOperator_iff_isCompact_closure_image_closedBall _ zero_lt_one).mpr ?_
+  have : ProperSpace (EuclideanSpace ℝ (Fin 2)) := FiniteDimensional.proper ℝ _
+  have hsub : indefSym2 '' closedBall 0 1 ⊆
+      closedBall (0 : EuclideanSpace ℝ (Fin 2)) ‖indefSym2‖ := by
+    rintro _ ⟨x, hx, rfl⟩
+    rw [mem_closedBall, dist_zero_right]
+    have hx1 : ‖x‖ ≤ 1 := by simpa [mem_closedBall, dist_zero_right] using hx
+    exact (indefSym2.le_opNorm x).trans (by nlinarith [norm_nonneg indefSym2])
+  exact (isCompact_closedBall 0 ‖indefSym2‖).of_isClosed_subset isClosed_closure
+    (closure_minimal hsub isClosed_closedBall)
+
+private lemma isSelfAdjoint_indefSym2 : IsSelfAdjoint indefSym2 := by
+  refine ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mpr fun x y ↦ ?_
+  rw [EuclideanSpace.inner_eq_star_dotProduct, EuclideanSpace.inner_eq_star_dotProduct,
+    dotProduct, dotProduct, Fin.sum_univ_two, Fin.sum_univ_two]
+  simp [indefSym2]
+  ring
+
+/-- **Indefinite operator test (general Courant–Fischer & Weyl without `hpos`)**:
+`indefSym2 = [[1, 2], [2, 1]]` is **not** positive semidefinite, has exact positive spectrum
+`(3, 0)` (via `courant_fischer_pos_max_min`), exact negative spectrum `(-1, 0)` (via
+`courant_fischer_neg_min_max`), and satisfies the general Weyl perturbation bounds against `0`
+and `symMat2` (`[[2, 1], [1, 2]]`). -/
+theorem indefSym2_general_courant_fischer_and_weyl :
+    ¬ (∀ x : EuclideanSpace ℝ (Fin 2), 0 ≤ inner ℝ (indefSym2 x) x) ∧
+    posEigValSeq indefSym2 isCompactOperator_indefSym2 isSelfAdjoint_indefSym2 0 = 3 ∧
+    posEigValSeq indefSym2 isCompactOperator_indefSym2 isSelfAdjoint_indefSym2 1 = 0 ∧
+    negEigValSeq indefSym2 isCompactOperator_indefSym2 isSelfAdjoint_indefSym2 0 = -1 ∧
+    negEigValSeq indefSym2 isCompactOperator_indefSym2 isSelfAdjoint_indefSym2 1 = 0 ∧
+    |posEigValSeq symMat2 isCompactOperator_symMat2 isSelfAdjoint_symMat2 1 -
+      posEigValSeq indefSym2 isCompactOperator_indefSym2 isSelfAdjoint_indefSym2 1| ≤
+      ‖symMat2 - indefSym2‖ ∧
+    |negEigValSeq symMat2 isCompactOperator_symMat2 isSelfAdjoint_symMat2 0 -
+      negEigValSeq indefSym2 isCompactOperator_indefSym2 isSelfAdjoint_indefSym2 0| ≤
+      ‖symMat2 - indefSym2‖ := by
+  let v₀ : EuclideanSpace ℝ (Fin 2) := WithLp.toLp 2 (fun _ : Fin 2 ↦ (Real.sqrt 2)⁻¹)
+  let v₁ : EuclideanSpace ℝ (Fin 2) := WithLp.toLp 2 (fun i : Fin 2 ↦
+    if i = 0 then (Real.sqrt 2)⁻¹ else -(Real.sqrt 2)⁻¹)
+  have hsq2 : (Real.sqrt 2)⁻¹ ^ 2 = 1 / 2 := by
+    rw [inv_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]; norm_num
+  have hv₀_norm : ‖v₀‖ = 1 := by
+    have hsq : ‖v₀‖ ^ 2 = 1 := by
+      rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]
+      simp [v₀, Real.norm_eq_abs, sq_abs]; norm_num
+    nlinarith [norm_nonneg v₀]
+  have hv₁_norm : ‖v₁‖ = 1 := by
+    have hsq : ‖v₁‖ ^ 2 = 1 := by
+      rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]
+      simp [v₁, Real.norm_eq_abs, sq_abs]; norm_num
+    nlinarith [norm_nonneg v₁]
+  have hq : ∀ x : EuclideanSpace ℝ (Fin 2),
+      inner ℝ (indefSym2 x) x =
+        x.ofLp 0 ^ 2 + 4 * x.ofLp 0 * x.ofLp 1 + x.ofLp 1 ^ 2 := fun x ↦ by
+    rw [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_two]
+    simp [indefSym2]; ring
+  have hsqn : ∀ x : EuclideanSpace ℝ (Fin 2),
+      ‖x‖ ^ 2 = x.ofLp 0 ^ 2 + x.ofLp 1 ^ 2 := fun x ↦ by
+    rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]; simp [Real.norm_eq_abs, sq_abs]
+  have hnot_pos : ¬ (∀ x : EuclideanSpace ℝ (Fin 2), 0 ≤ inner ℝ (indefSym2 x) x) := fun hp ↦ by
+    have h := hp v₁
+    rw [hq] at h
+    simp [v₁, hsq2] at h
+    nlinarith [hsq2]
+  have hray_bdd : ∀ (A : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 2))
+      (S : Submodule ℝ (EuclideanSpace ℝ (Fin 2))),
+      BddAbove (range fun x : {x : EuclideanSpace ℝ (Fin 2) // x ∈ Sᗮ ∧ ‖x‖ ≤ 1} ↦
+        inner ℝ (A x.1) x.1) := fun A S ↦ by
+    refine ⟨‖A‖, ?_⟩
+    rintro _ ⟨⟨x, _, hx1⟩, rfl⟩
+    calc inner ℝ (A x) x ≤ ‖inner ℝ (A x) x‖ := le_abs_self _
+      _ ≤ ‖A x‖ * ‖x‖ := norm_inner_le_norm _ _
+      _ ≤ (‖A‖ * ‖x‖) * ‖x‖ :=
+          mul_le_mul_of_nonneg_right (A.le_opNorm x) (norm_nonneg x)
+      _ ≤ ‖A‖ * 1 * 1 :=
+          mul_le_mul (mul_le_mul_of_nonneg_left hx1 (norm_nonneg _)) hx1 (norm_nonneg x)
+            (by positivity)
+      _ = ‖A‖ := by ring
+  have hpos0 : posEigValSeq indefSym2 isCompactOperator_indefSym2 isSelfAdjoint_indefSym2 0 =
+      3 := by
+    have hk0 : ∃ S : Submodule ℝ (EuclideanSpace ℝ (Fin 2)),
+        FiniteDimensional ℝ S ∧ Module.finrank ℝ S = 0 := ⟨⊥, inferInstance, finrank_bot _ _⟩
+    rw [courant_fischer_pos_max_min _ _ _ hk0]
+    have : Nonempty {S : Submodule ℝ (EuclideanSpace ℝ (Fin 2)) //
+        FiniteDimensional ℝ S ∧ Module.finrank ℝ S = 0} := ⟨⟨⊥, inferInstance, finrank_bot _ _⟩⟩
+    have hS0 : ∀ S : {S : Submodule ℝ (EuclideanSpace ℝ (Fin 2)) //
+        FiniteDimensional ℝ S ∧ Module.finrank ℝ S = 0}, S.1 = ⊥ := fun S ↦ by
+      have : FiniteDimensional ℝ S.1 := S.2.1
+      exact Submodule.finrank_eq_zero.mp S.2.2
+    have hmr : ∀ S : {S : Submodule ℝ (EuclideanSpace ℝ (Fin 2)) //
+        FiniteDimensional ℝ S ∧ Module.finrank ℝ S = 0}, maxRayleigh indefSym2 S.1 = 3 := by
+      intro S
+      rw [hS0 S]
+      have : Nonempty {x : EuclideanSpace ℝ (Fin 2) // x ∈ (⊥ : Submodule ℝ _)ᗮ ∧ ‖x‖ ≤ 1} :=
+        ⟨⟨0, Submodule.zero_mem _, by simp⟩⟩
+      refine le_antisymm (ciSup_le fun ⟨x, _, hx1⟩ ↦ ?_) ?_
+      · change inner ℝ (indefSym2 x) x ≤ 3
+        rw [hq]
+        nlinarith [hsqn x, sq_nonneg (x.ofLp 0 - x.ofLp 1), norm_nonneg x]
+      · refine le_ciSup_of_le (hray_bdd indefSym2 ⊥) ⟨v₀, by simp, hv₀_norm.le⟩ ?_
+        change (3 : ℝ) ≤ inner ℝ (indefSym2 v₀) v₀
+        rw [hq]; simp [v₀]; nlinarith [hsq2]
+    simp_rw [hmr, ciInf_const]
+  have hpos1 : posEigValSeq indefSym2 isCompactOperator_indefSym2 isSelfAdjoint_indefSym2 1 =
+      0 := by
+    have hfd_v0 : FiniteDimensional ℝ (ℝ ∙ v₀) :=
+      Module.Finite.span_of_finite ℝ (Set.finite_singleton v₀)
+    have hfin_v0 : Module.finrank ℝ (ℝ ∙ v₀) = 1 :=
+      finrank_span_singleton (fun h ↦ by simp [h] at hv₀_norm)
+    have hk1 : ∃ S : Submodule ℝ (EuclideanSpace ℝ (Fin 2)),
+        FiniteDimensional ℝ S ∧ Module.finrank ℝ S = 1 := ⟨ℝ ∙ v₀, hfd_v0, hfin_v0⟩
+    refine le_antisymm ?_ (posEigValSeq_nonneg _ _ _ 1)
+    rw [courant_fischer_pos_max_min _ _ _ hk1]
+    have hbdd_inf : BddBelow (range fun
+        S : {S : Submodule ℝ (EuclideanSpace ℝ (Fin 2)) //
+          FiniteDimensional ℝ S ∧ Module.finrank ℝ S = 1} ↦ maxRayleigh indefSym2 S.1) :=
+      ⟨0, by
+        rintro _ ⟨S, rfl⟩
+        exact le_ciSup_of_le (hray_bdd indefSym2 S.1) ⟨0, S.1ᗮ.zero_mem, by simp⟩ (by simp)⟩
+    refine ciInf_le_of_le hbdd_inf ⟨ℝ ∙ v₀, hfd_v0, hfin_v0⟩ ?_
+    have : Nonempty {x : EuclideanSpace ℝ (Fin 2) // x ∈ (ℝ ∙ v₀)ᗮ ∧ ‖x‖ ≤ 1} :=
+      ⟨⟨0, (ℝ ∙ v₀)ᗮ.zero_mem, by simp⟩⟩
+    refine ciSup_le fun ⟨x, hx, _⟩ ↦ ?_
+    have horth : inner ℝ v₀ x = 0 := hx v₀ (Submodule.subset_span (Set.mem_singleton v₀))
+    rw [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_two] at horth
+    simp only [star_trivial, v₀] at horth
+    have hsum0 : x.ofLp 0 + x.ofLp 1 = 0 := by
+      have hp : (0 : ℝ) < (Real.sqrt 2)⁻¹ := by positivity
+      nlinarith
+    change inner ℝ (indefSym2 x) x ≤ 0
+    rw [hq]; nlinarith [sq_nonneg (x.ofLp 0)]
+  have hneg0 : negEigValSeq indefSym2 isCompactOperator_indefSym2 isSelfAdjoint_indefSym2 0 =
+      -1 := by
+    have hk0 : ∃ S : Submodule ℝ (EuclideanSpace ℝ (Fin 2)),
+        FiniteDimensional ℝ S ∧ Module.finrank ℝ S = 0 := ⟨⊥, inferInstance, finrank_bot _ _⟩
+    rw [courant_fischer_neg_min_max _ _ _ hk0]
+    have : Nonempty {S : Submodule ℝ (EuclideanSpace ℝ (Fin 2)) //
+        FiniteDimensional ℝ S ∧ Module.finrank ℝ S = 0} := ⟨⟨⊥, inferInstance, finrank_bot _ _⟩⟩
+    have hS0 : ∀ S : {S : Submodule ℝ (EuclideanSpace ℝ (Fin 2)) //
+        FiniteDimensional ℝ S ∧ Module.finrank ℝ S = 0}, S.1 = ⊥ := fun S ↦ by
+      have : FiniteDimensional ℝ S.1 := S.2.1
+      exact Submodule.finrank_eq_zero.mp S.2.2
+    have hmr : ∀ S : {S : Submodule ℝ (EuclideanSpace ℝ (Fin 2)) //
+        FiniteDimensional ℝ S ∧ Module.finrank ℝ S = 0}, minRayleigh indefSym2 S.1 = -1 := by
+      intro S
+      rw [hS0 S]
+      have : Nonempty {x : EuclideanSpace ℝ (Fin 2) // x ∈ (⊥ : Submodule ℝ _)ᗮ ∧ ‖x‖ ≤ 1} :=
+        ⟨⟨0, Submodule.zero_mem _, by simp⟩⟩
+      have hbdd_lo : BddBelow (range fun x :
+          {x : EuclideanSpace ℝ (Fin 2) // x ∈ (⊥ : Submodule ℝ _)ᗮ ∧ ‖x‖ ≤ 1} ↦
+          inner ℝ (indefSym2 x.1) x.1) := ⟨-1, by
+        rintro _ ⟨⟨x, _, hx1⟩, rfl⟩
+        dsimp only
+        rw [hq]
+        nlinarith [hsqn x, sq_nonneg (x.ofLp 0 + x.ofLp 1), norm_nonneg x]⟩
+      refine le_antisymm ?_ (le_ciInf fun ⟨x, _, hx1⟩ ↦ ?_)
+      · refine ciInf_le_of_le hbdd_lo ⟨v₁, by simp, hv₁_norm.le⟩ ?_
+        change inner ℝ (indefSym2 v₁) v₁ ≤ -1
+        rw [hq]; simp [v₁]; nlinarith [hsq2]
+      · change -1 ≤ inner ℝ (indefSym2 x) x
+        rw [hq]
+        nlinarith [hsqn x, sq_nonneg (x.ofLp 0 + x.ofLp 1), norm_nonneg x]
+    simp_rw [hmr, ciSup_const]
+  have hneg1 : negEigValSeq indefSym2 isCompactOperator_indefSym2 isSelfAdjoint_indefSym2 1 =
+      0 := by
+    have hfd_v1 : FiniteDimensional ℝ (ℝ ∙ v₁) :=
+      Module.Finite.span_of_finite ℝ (Set.finite_singleton v₁)
+    have hfin_v1 : Module.finrank ℝ (ℝ ∙ v₁) = 1 :=
+      finrank_span_singleton (fun h ↦ by simp [h] at hv₁_norm)
+    have hk1 : ∃ S : Submodule ℝ (EuclideanSpace ℝ (Fin 2)),
+        FiniteDimensional ℝ S ∧ Module.finrank ℝ S = 1 := ⟨ℝ ∙ v₁, hfd_v1, hfin_v1⟩
+    refine le_antisymm (negEigValSeq_nonpos _ _ _ 1) ?_
+    rw [courant_fischer_neg_min_max _ _ _ hk1]
+    have hbdd_sup : BddAbove (range fun
+        S : {S : Submodule ℝ (EuclideanSpace ℝ (Fin 2)) //
+          FiniteDimensional ℝ S ∧ Module.finrank ℝ S = 1} ↦ minRayleigh indefSym2 S.1) := by
+      refine ⟨0, ?_⟩
+      rintro _ ⟨S, rfl⟩
+      dsimp only
+      rw [minRayleigh_eq_neg_maxRayleigh_neg]
+      exact neg_nonpos.mpr (le_ciSup_of_le (hray_bdd (-indefSym2) S.1)
+        ⟨0, S.1ᗮ.zero_mem, by simp⟩ (by simp))
+    refine le_ciSup_of_le hbdd_sup ⟨ℝ ∙ v₁, hfd_v1, hfin_v1⟩ ?_
+    have : Nonempty {x : EuclideanSpace ℝ (Fin 2) // x ∈ (ℝ ∙ v₁)ᗮ ∧ ‖x‖ ≤ 1} :=
+      ⟨⟨0, (ℝ ∙ v₁)ᗮ.zero_mem, by simp⟩⟩
+    refine le_ciInf fun ⟨x, hx, _⟩ ↦ ?_
+    have horth : inner ℝ v₁ x = 0 := hx v₁ (Submodule.subset_span (Set.mem_singleton v₁))
+    rw [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_two] at horth
+    simp only [star_trivial, v₁, ↓reduceIte, one_ne_zero] at horth
+    have hdiff0 : x.ofLp 0 - x.ofLp 1 = 0 := by
+      have hp : (0 : ℝ) < (Real.sqrt 2)⁻¹ := by positivity
+      nlinarith
+    change 0 ≤ inner ℝ (indefSym2 x) x
+    rw [hq]; nlinarith [sq_nonneg (x.ofLp 0)]
+  exact ⟨hnot_pos, hpos0, hpos1, hneg0, hneg1,
+    weyl_pos_eigenvalue_diff_le symMat2 indefSym2
+      isCompactOperator_symMat2 isSelfAdjoint_symMat2
+      isCompactOperator_indefSym2 isSelfAdjoint_indefSym2 1,
+    weyl_neg_eigenvalue_diff_le symMat2 indefSym2
+      isCompactOperator_symMat2 isSelfAdjoint_symMat2
+      isCompactOperator_indefSym2 isSelfAdjoint_indefSym2 0⟩
+
+end IndefSymMatrix

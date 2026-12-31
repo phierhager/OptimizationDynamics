@@ -6,6 +6,8 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.OptimalControl.Stochastic.WienerMRT
+public import OptimizationDynamics.OptimalControl.Stochastic.ItoFormulaPathwiseTD
+import OptimizationDynamics.OptimalControl.Stochastic.ItoProduct
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
@@ -418,5 +420,661 @@ theorem tanaka_expected_local_time_zero (t : ℝ≥0) :
         (Real.sqrt_pos.mpr ht_pos).ne']
       exact (Real.sq_sqrt ht_pos.le).symm
     linarith
+
+/-! ### 4. Unconditional Tanaka's Formula & Local Time on Brownian Motion (`wienerMeasure`) -/
+
+section BrownianTanaka
+
+open MathFin.FilteredIto.CommonPredictable
+open MathFin.FilteredIto.CommonProcessGeneral
+
+lemma wiener_eval_zero_ae : ∀ᵐ ω : C(ℝ≥0, ℝ) ∂wienerMeasure, ω 0 = 0 := by
+  have h0 : wienerMeasure.map (fun ω : C(ℝ≥0, ℝ) ↦ ω 0) = Measure.dirac 0 := by
+    simpa using (isBrownianReal_wienerMeasure.toIsPreBrownianReal.hasLaw_eval 0).map_eq
+  rw [ae_iff]
+  have h := congrArg (fun ν : Measure ℝ ↦ ν {0}ᶜ) h0
+  rw [Measure.map_apply (ContinuousMap.measurable_eval 0)
+    (measurableSet_singleton 0).compl] at h
+  rw [show {a : C(ℝ≥0, ℝ) | ¬a 0 = 0} =
+    (fun f : C(ℝ≥0, ℝ) ↦ f 0) ⁻¹' {0}ᶜ from rfl, h]
+  simp
+
+lemma measurable_eval_wienerFiltration (t : ℝ≥0) :
+    Measurable[wienerFiltration t] (fun ω : C(ℝ≥0, ℝ) ↦ ω t) :=
+  (Filtration.stronglyAdapted_natural (u := fun s (ω : C(ℝ≥0, ℝ)) ↦ ω s)
+    (fun s ↦ (ContinuousMap.measurable_eval s).stronglyMeasurable) t).measurable
+
+lemma continuous_tanakaMollDeriv (a : ℝ) {ε : ℝ} (hε : 0 < ε) :
+    Continuous (tanakaMollDeriv a ε) := by
+  unfold tanakaMollDeriv
+  exact (continuous_id.sub continuous_const).div
+    (((continuous_id.sub continuous_const).pow 2).add continuous_const).sqrt
+    fun x ↦ (Real.sqrt_pos.mpr (by positivity)).ne'
+
+lemma continuous_tanakaMollSecond (a : ℝ) {ε : ℝ} (hε : 0 < ε) :
+    Continuous (tanakaMollSecond a ε) := by
+  unfold tanakaMollSecond
+  exact continuous_const.div
+    ((((continuous_id.sub continuous_const).pow 2).add continuous_const).sqrt.pow 3)
+    fun x ↦ pow_ne_zero 3 (Real.sqrt_pos.mpr (by positivity)).ne'
+
+/-- Canonical Brownian evaluation process `(s, ω) ↦ ω s` is predictable for `wienerFiltration`,
+proved directly by dyadic left-endpoint approximation (continuous + adapted ⇒ predictable). -/
+lemma wienerEval_stronglyPredictable :
+    StronglyMeasurable[wienerFiltration.predictable]
+      (fun z : ℝ≥0 × C(ℝ≥0, ℝ) ↦ z.2 z.1) := by
+  have hIoc_ind : ∀ (a b : ℝ≥0) (g : C(ℝ≥0, ℝ) → ℝ), Measurable[wienerFiltration a] g →
+      StronglyMeasurable[wienerFiltration.predictable]
+        (fun z : ℝ≥0 × C(ℝ≥0, ℝ) ↦ if z.1 ∈ Set.Ioc a b then g z.2 else 0) := by
+    intro a b g hg
+    refine Measurable.stronglyMeasurable (fun U hU ↦ ?_)
+    by_cases h0 : (0 : ℝ) ∈ U
+    · have heq : (fun z : ℝ≥0 × C(ℝ≥0, ℝ) ↦ if z.1 ∈ Set.Ioc a b then g z.2 else 0) ⁻¹' U =
+          (Set.Ioc a b ×ˢ Set.univ)ᶜ ∪ (Set.Ioc a b ×ˢ (g ⁻¹' U)) := by
+        ext ⟨s, ω⟩; by_cases hs : s ∈ Set.Ioc a b
+        · simp only [Set.mem_preimage, Set.mem_union, Set.mem_compl_iff, Set.mem_prod,
+            Set.mem_univ, and_true, hs, ite_true, not_true_eq_false, false_or, true_and]
+        · simp only [Set.mem_preimage, Set.mem_union, Set.mem_compl_iff, Set.mem_prod,
+            Set.mem_univ, and_true, hs, ite_false, h0, not_false_eq_true, true_or]
+      rw [heq]
+      exact (measurableSet_predictable_Ioc_prod a b MeasurableSet.univ).compl.union
+        (measurableSet_predictable_Ioc_prod a b (hg hU))
+    · have heq : (fun z : ℝ≥0 × C(ℝ≥0, ℝ) ↦ if z.1 ∈ Set.Ioc a b then g z.2 else 0) ⁻¹' U =
+          Set.Ioc a b ×ˢ (g ⁻¹' U) := by
+        ext ⟨s, ω⟩; by_cases hs : s ∈ Set.Ioc a b
+        · simp only [Set.mem_preimage, Set.mem_prod, hs, ite_true, true_and]
+        · simp only [Set.mem_preimage, Set.mem_prod, hs, ite_false, h0, false_and]
+      rw [heq]
+      exact measurableSet_predictable_Ioc_prod a b (hg hU)
+  have hbot_ind : ∀ (g : C(ℝ≥0, ℝ) → ℝ), Measurable[wienerFiltration 0] g →
+      StronglyMeasurable[wienerFiltration.predictable]
+        (fun z : ℝ≥0 × C(ℝ≥0, ℝ) ↦ if z.1 = 0 then g z.2 else 0) := by
+    intro g hg
+    refine Measurable.stronglyMeasurable (fun U hU ↦ ?_)
+    by_cases h0 : (0 : ℝ) ∈ U
+    · have heq : (fun z : ℝ≥0 × C(ℝ≥0, ℝ) ↦ if z.1 = 0 then g z.2 else 0) ⁻¹' U =
+          (({0} : Set ℝ≥0) ×ˢ Set.univ)ᶜ ∪ (({0} : Set ℝ≥0) ×ˢ (g ⁻¹' U)) := by
+        ext ⟨s, ω⟩; by_cases hs : s = 0 <;> simp [hs, h0]
+      rw [heq]
+      exact (measurableSet_predictable_singleton_bot_prod MeasurableSet.univ).compl.union
+        (measurableSet_predictable_singleton_bot_prod (hg hU))
+    · have heq : (fun z : ℝ≥0 × C(ℝ≥0, ℝ) ↦ if z.1 = 0 then g z.2 else 0) ⁻¹' U =
+          ({0} : Set ℝ≥0) ×ˢ (g ⁻¹' U) := by
+        ext ⟨s, ω⟩; by_cases hs : s = 0 <;> simp [hs, h0]
+      rw [heq]
+      exact measurableSet_predictable_singleton_bot_prod (hg hU)
+  let approx (k : ℕ) (z : ℝ≥0 × C(ℝ≥0, ℝ)) : ℝ :=
+    (if z.1 = 0 then z.2 0 else 0) +
+    ∑ r ∈ Finset.range (k * 2 ^ k),
+      if z.1 ∈ Set.Ioc ((r : ℝ≥0) / (2 ^ k : ℝ≥0)) (((r + 1 : ℕ) : ℝ≥0) / (2 ^ k : ℝ≥0)) then
+        z.2 ((r : ℝ≥0) / (2 ^ k : ℝ≥0))
+      else 0
+  have hsm_k : ∀ k : ℕ, StronglyMeasurable[wienerFiltration.predictable] (approx k) := fun k ↦
+    (hbot_ind (fun ω ↦ ω 0) (measurable_eval_wienerFiltration 0)).add
+      (Finset.stronglyMeasurable_fun_sum _ fun r _ ↦
+        hIoc_ind _ _ (fun ω ↦ ω _) (measurable_eval_wienerFiltration _))
+  refine stronglyMeasurable_of_tendsto (atTop : Filter ℕ) hsm_k
+    (tendsto_pi_nhds.mpr fun ⟨s, ω⟩ ↦ ?_)
+  by_cases hs0 : s = 0
+  · subst hs0
+    refine tendsto_const_nhds.congr fun k ↦ ?_
+    simp [approx]
+  have hs_pos : 0 < (s : ℝ) := NNReal.coe_pos.mpr (pos_iff_ne_zero.mpr hs0)
+  have hlim_pt : Tendsto (fun k : ℕ ↦
+      ((Nat.ceil ((s : ℝ) * (2 ^ k : ℝ)) - 1 : ℕ) : ℝ≥0) / (2 ^ k : ℝ≥0)) atTop (𝓝 s) := by
+    rw [Metric.tendsto_atTop]; intro ε hε
+    obtain ⟨N, hN⟩ := exists_nat_gt (1 / ε)
+    refine ⟨N, fun k hk ↦ ?_⟩
+    change |(((Nat.ceil ((s : ℝ) * (2 ^ k : ℝ)) - 1 : ℕ) : ℝ) / (2 ^ k : ℝ)) - (s : ℝ)| < ε
+    set u := (s : ℝ) * (2 ^ k : ℝ)
+    have hcp : 0 < Nat.ceil u := Nat.ceil_pos.mpr (by positivity)
+    have h1 : ((Nat.ceil u - 1 : ℕ) : ℝ) < u := by
+      exact_mod_cast (Nat.lt_ceil.mp (by omega : Nat.ceil u - 1 < Nat.ceil u))
+    have h2 : u ≤ ((Nat.ceil u - 1 : ℕ) : ℝ) + 1 := by
+      have : ((Nat.ceil u - 1 : ℕ) : ℝ) + 1 = (Nat.ceil u : ℝ) := by
+        exact_mod_cast (by omega : Nat.ceil u - 1 + 1 = Nat.ceil u)
+      rw [this]; exact Nat.le_ceil u
+    have hpow : (0 : ℝ) < (2 ^ k : ℝ) := by positivity
+    rw [abs_of_neg (sub_neg.mpr ((div_lt_iff₀ hpow).mpr h1))]
+    have hgap : (s : ℝ) - ((Nat.ceil u - 1 : ℕ) : ℝ) / (2 ^ k : ℝ) ≤ 1 / (2 ^ k : ℝ) := by
+      rw [sub_le_iff_le_add, ← add_div, le_div_iff₀ hpow]; dsimp [u] at h2; linarith
+    have hN_lt : 1 / ε < (2 ^ k : ℝ) := by
+      have ht1 : (N : ℝ) < (2 ^ N : ℝ) := by exact_mod_cast Nat.lt_two_pow_self
+      have ht2 : (2 ^ N : ℝ) ≤ (2 ^ k : ℝ) := by
+        exact_mod_cast Nat.pow_le_pow_right (by norm_num) hk
+      linarith
+    have hinv : 1 / (2 ^ k : ℝ) < ε := by
+      rw [div_lt_iff₀ hpow]; linarith [(div_lt_iff₀ hε).mp hN_lt]
+    linarith
+  have hcomp := (ω.continuous.tendsto s).comp hlim_pt
+  refine hcomp.congr' ?_
+  obtain ⟨K, hK⟩ := exists_nat_gt (s : ℝ)
+  filter_upwards [Filter.eventually_ge_atTop K] with k hk
+  set u := (s : ℝ) * (2 ^ k : ℝ)
+  set r0 := Nat.ceil u - 1
+  have hcp : 0 < Nat.ceil u := Nat.ceil_pos.mpr (by positivity)
+  have hr0_lt : r0 < k * 2 ^ k := by
+    have hk_ge : (s : ℝ) < (k : ℝ) := lt_of_lt_of_le hK (by exact_mod_cast hk)
+    have hceil_le : Nat.ceil u ≤ k * 2 ^ k := Nat.ceil_le.mpr (by
+      push_cast; dsimp [u]; nlinarith [show (0 : ℝ) < (2 ^ k : ℝ) by positivity])
+    omega
+  have hmem : s ∈ Set.Ioc ((r0 : ℝ≥0) / (2 ^ k : ℝ≥0))
+      (((r0 + 1 : ℕ) : ℝ≥0) / (2 ^ k : ℝ≥0)) := by
+    constructor
+    · rw [← NNReal.coe_lt_coe]; push_cast
+      rw [div_lt_iff₀ (by positivity : (0 : ℝ) < (2 : ℝ) ^ k)]
+      exact Nat.lt_ceil.mp (by omega : r0 < Nat.ceil u)
+    · rw [← NNReal.coe_le_coe]; push_cast
+      rw [le_div_iff₀ (by positivity : (0 : ℝ) < (2 : ℝ) ^ k)]
+      have heq : ((r0 + 1 : ℕ) : ℝ) = (Nat.ceil u : ℝ) := by
+        exact_mod_cast (by omega : r0 + 1 = Nat.ceil u)
+      rw [show (r0 : ℝ) + 1 = ((r0 + 1 : ℕ) : ℝ) by push_cast; ring, heq]; exact Nat.le_ceil u
+  dsimp [approx]
+  rw [ite_eq_right hs0, zero_add, Finset.sum_eq_single r0]
+  · rw [ite_eq_left hmem]
+  · intro r _ hr
+    refine ite_eq_right fun hr_mem ↦ hr ?_
+    by_contra hne
+    rcases lt_or_gt_of_ne hne with hlt | hgt
+    · have h1 : (((r + 1 : ℕ) : ℝ≥0) / (2 ^ k : ℝ≥0)) ≤ (r0 : ℝ≥0) / (2 ^ k : ℝ≥0) := by
+        gcongr; exact Nat.succ_le_of_lt hlt
+      exact not_lt_of_ge (hr_mem.2.trans h1) hmem.1
+    · have h1 : (((r0 + 1 : ℕ) : ℝ≥0) / (2 ^ k : ℝ≥0)) ≤ (r : ℝ≥0) / (2 ^ k : ℝ≥0) := by
+        gcongr; exact Nat.succ_le_of_lt hgt
+      exact not_lt_of_ge (hmem.2.trans h1) hr_mem.1
+  · intro hn; exact absurd (Finset.mem_range.mpr hr0_lt) hn
+
+/-- Predictable `L²` lift of `(s, ω) ↦ tanakaMollDeriv a ε (ω s)` on `[0, T]`. -/
+def tanakaMollPred (T : ℝ≥0) (a ε : ℝ) (hε : 0 < ε) :
+    PredictableL2 wienerMeasure wienerFiltration T :=
+  have hsm : StronglyMeasurable[wienerFiltration.predictable]
+      (fun z : ℝ≥0 × C(ℝ≥0, ℝ) ↦ tanakaMollDeriv a ε (z.2 z.1)) :=
+    ((continuous_tanakaMollDeriv a hε).measurable.comp
+      wienerEval_stronglyPredictable.measurable).stronglyMeasurable
+  have hmem : MemLp (fun z : ℝ≥0 × C(ℝ≥0, ℝ) ↦ tanakaMollDeriv a ε (z.2 z.1)) 2
+      (trimMeasureT (μ := wienerMeasure) T wienerFiltration) :=
+    MemLp.of_bound hsm.aestronglyMeasurable 1 (ae_of_all _ fun z ↦ by
+      rw [Real.norm_eq_abs]; exact tanakaMollDeriv_abs_le_one a hε (z.2 z.1))
+  hmem.toLp _
+
+/-- Predictable `L²` lift of `(s, ω) ↦ sgnReal (ω s - a)` on `[0, T]`. -/
+def tanakaSgnPred (T : ℝ≥0) (a : ℝ) :
+    PredictableL2 wienerMeasure wienerFiltration T :=
+  have hm_sgn : Measurable (fun y : ℝ ↦ sgnReal (y - a)) := by
+    unfold sgnReal
+    exact Measurable.ite
+      (measurableSet_lt measurable_const (measurable_id.sub measurable_const))
+      measurable_const
+      (Measurable.ite (measurableSet_lt (measurable_id.sub measurable_const) measurable_const)
+        measurable_const measurable_const)
+  have hsm : StronglyMeasurable[wienerFiltration.predictable]
+      (fun z : ℝ≥0 × C(ℝ≥0, ℝ) ↦ sgnReal (z.2 z.1 - a)) :=
+    (hm_sgn.comp wienerEval_stronglyPredictable.measurable).stronglyMeasurable
+  have hmem : MemLp (fun z : ℝ≥0 × C(ℝ≥0, ℝ) ↦ sgnReal (z.2 z.1 - a)) 2
+      (trimMeasureT (μ := wienerMeasure) T wienerFiltration) :=
+    MemLp.of_bound hsm.aestronglyMeasurable 1 (ae_of_all _ fun z ↦ by
+      rw [Real.norm_eq_abs]; unfold sgnReal; split_ifs <;> norm_num)
+  hmem.toLp _
+
+lemma tanakaMollPred_ae (T : ℝ≥0) (a : ℝ) {ε : ℝ} (hε : 0 < ε) :
+    ⇑(tanakaMollPred T a ε hε) =ᵐ[trimMeasureT (μ := wienerMeasure) T wienerFiltration]
+      fun z ↦ tanakaMollDeriv a ε (z.2 z.1) :=
+  MemLp.coeFn_toLp (MemLp.of_bound
+    (((continuous_tanakaMollDeriv a hε).measurable.comp
+      wienerEval_stronglyPredictable.measurable).stronglyMeasurable.aestronglyMeasurable)
+    1 (ae_of_all _ fun z ↦ by
+      rw [Real.norm_eq_abs]; exact tanakaMollDeriv_abs_le_one a hε (z.2 z.1)))
+
+lemma tanakaSgnPred_ae (T : ℝ≥0) (a : ℝ) :
+    ⇑(tanakaSgnPred T a) =ᵐ[trimMeasureT (μ := wienerMeasure) T wienerFiltration]
+      fun z ↦ sgnReal (z.2 z.1 - a) := by
+  unfold tanakaSgnPred; exact MemLp.coeFn_toLp _
+
+/-- **Actual Brownian local time `L_t^a(ω)` on canonical Wiener space `C(ℝ≥0, ℝ)`**
+defined via the Tanaka stochastic integral `∫₀ᵗ sgn(W_s - a) dW_s`. -/
+def brownianLocalTime (T : ℝ≥0) (a : ℝ) (t : ℝ≥0) (ω : C(ℝ≥0, ℝ)) : ℝ :=
+  (1 / 2 : ℝ) * (|ω t - a| - |ω 0 - a| -
+    wienerItoIntegralProcess T (tanakaSgnPred T a) t ω)
+
+/-- **Exact Mollified Tanaka Formula on Actual Brownian Motion (`wienerMeasure`):**
+derived unconditionally from `ItoFormulaPathwiseTD.wiener_ito_formula_td`! -/
+@[main_result, cite karatzasshreve1991
+  "Theorem 3.7.1 (Exact mollified Tanaka formula on Brownian motion)"
+  (relation := adapted)]
+theorem tanaka_moll_brownian_ae {T t : ℝ≥0} (htT : t ≤ T) (a : ℝ) {ε : ℝ} (hε : 0 < ε) :
+    (fun ω : C(ℝ≥0, ℝ) ↦ tanakaMoll a ε (ω t) - tanakaMoll a ε (ω 0)) =ᵐ[wienerMeasure]
+      fun ω ↦ wienerItoIntegralProcess T (tanakaMollPred T a ε hε) t ω +
+        (1 / 2 : ℝ) * ∫ s in Set.Ioc (0 : ℝ≥0) t, tanakaMollSecond a ε (ω s)
+          ∂brownianTimeMeasure := by
+  have hX_ae := wienerItoProcess_zero_zero_one_ae T
+  have hΓ : ⇑(tanakaMollPred T a ε hε) =ᵐ[trimMeasureT (μ := wienerMeasure) T wienerFiltration]
+      fun z ↦ tanakaMollDeriv a ε (wienerItoProcess T 0 0 (wienerOnePred T) z.1 z.2) *
+        wienerOnePred T z := by
+    have hX_trim : ∀ᵐ z : ℝ≥0 × C(ℝ≥0, ℝ)
+        ∂(trimMeasureT (μ := wienerMeasure) T wienerFiltration),
+        wienerItoProcess T 0 0 (wienerOnePred T) z.1 z.2 = z.2 z.1 := by
+      have hprod : ∀ᵐ z : ℝ≥0 × C(ℝ≥0, ℝ) ∂((timeMeasureT T).prod wienerMeasure),
+          wienerItoProcess T 0 0 (wienerOnePred T) z.1 z.2 = z.2 z.1 := by
+        filter_upwards [Measure.quasiMeasurePreserving_fst.ae (ae_restrict_mem measurableSet_Ioc),
+          Measure.quasiMeasurePreserving_snd.ae hX_ae] with z hzt hω
+        exact hω z.1 hzt.2
+      have hX_sm : StronglyMeasurable[wienerFiltration.predictable]
+          (Function.uncurry (wienerItoProcess T 0 0 (wienerOnePred T))) :=
+        wienerItoProcess_predictable T 0 0 (wienerOnePred T)
+      have hset : MeasurableSet[wienerFiltration.predictable]
+          {z : ℝ≥0 × C(ℝ≥0, ℝ) | wienerItoProcess T 0 0 (wienerOnePred T) z.1 z.2 = z.2 z.1} :=
+        measurableSet_eq_fun hX_sm.measurable wienerEval_stronglyPredictable.measurable
+      exact ae_trimMeasureT_of_ae_prod T wienerFiltration hset hprod
+    filter_upwards [tanakaMollPred_ae T a hε, hX_trim, wienerOnePred_ae T] with z h1 h2 h3
+    rw [h1, h2, h3, mul_one]
+  have hC2 : ∀ (_s x : ℝ), |tanakaMollSecond a ε x| ≤ ε⁻¹ := fun _ x ↦ by
+    rw [abs_of_pos (tanakaMollSecond_pos a hε x)]; unfold tanakaMollSecond
+    have hd : ε ≤ Real.sqrt ((x - a) ^ 2 + ε ^ 2) := by
+      calc ε = Real.sqrt (ε ^ 2) := (Real.sqrt_sq hε.le).symm
+        _ ≤ Real.sqrt ((x - a) ^ 2 + ε ^ 2) := Real.sqrt_le_sqrt (by linarith [sq_nonneg (x - a)])
+    calc ε ^ 2 / Real.sqrt ((x - a) ^ 2 + ε ^ 2) ^ 3
+        ≤ ε ^ 2 / ε ^ 3 := div_le_div_of_nonneg_left (sq_nonneg ε) (pow_pos hε 3)
+          (pow_le_pow_left₀ hε.le hd 3)
+      _ = ε⁻¹ := by field_simp [hε.ne']
+  have hito := wiener_ito_formula_td htT 0 0 (wienerOnePred T)
+    (V := fun _ x ↦ tanakaMoll a ε x) (V_t := fun _ _ ↦ 0)
+    (V_x := fun _ x ↦ tanakaMollDeriv a ε x) (V_xx := fun _ x ↦ tanakaMollSecond a ε x)
+    (fun _ x ↦ hasDerivAt_const _ _)
+    (fun _ x ↦ tanakaMoll_hasDerivAt a hε x)
+    (fun _ x ↦ tanakaMoll_second_hasDerivAt a hε x)
+    continuous_const
+    ((continuous_tanakaMollDeriv a hε).comp continuous_snd)
+    ((continuous_tanakaMollSecond a hε).comp continuous_snd)
+    (C₀ := 0) (fun _ _ ↦ by simp)
+    (fun _ x ↦ tanakaMollDeriv_abs_le_one a hε x)
+    hC2
+    (tanakaMollPred T a ε hε) hΓ
+  have h1_prod' : ∀ᵐ ω : C(ℝ≥0, ℝ) ∂wienerMeasure,
+      ∀ᵐ s : ℝ≥0 ∂(brownianTimeMeasure.restrict (Set.Ioc 0 t)), (wienerOnePred T) (s, ω) = 1 := by
+    have hprod_ae := ae_of_ae_trim wienerFiltration.predictable_le_prod (wienerOnePred_ae T)
+    have hmeas1 : MeasurableSet {z : C(ℝ≥0, ℝ) × ℝ≥0 | (wienerOnePred T) (z.2, z.1) = 1} :=
+      measurableSet_eq_fun
+        (((Lp.stronglyMeasurable (wienerOnePred T)).mono
+          wienerFiltration.predictable_le_prod).measurable.comp measurable_swap)
+        measurable_const
+    have hswap : ∀ᵐ z : C(ℝ≥0, ℝ) × ℝ≥0 ∂(wienerMeasure.prod (timeMeasureT T)),
+        (wienerOnePred T) (z.2, z.1) = 1 := by
+      rw [← Measure.prod_swap, ae_map_iff measurable_swap.aemeasurable hmeas1]
+      exact hprod_ae
+    filter_upwards [Measure.ae_ae_of_ae_prod hswap] with ω hω
+    have hle : brownianTimeMeasure.restrict (Set.Ioc 0 t) ≤ timeMeasureT T :=
+      Measure.restrict_mono (Set.Ioc_subset_Ioc_right htT) le_rfl
+    exact hω.filter_mono (ae_mono hle)
+  have h0_prod' : ∀ᵐ ω : C(ℝ≥0, ℝ) ∂wienerMeasure,
+      ∀ᵐ s : ℝ≥0 ∂(brownianTimeMeasure.restrict (Set.Ioc 0 t)),
+        (0 : PredictableL2 wienerMeasure wienerFiltration T) (s, ω) = 0 := by
+    have hprod_ae : ∀ᵐ z : ℝ≥0 × C(ℝ≥0, ℝ) ∂((timeMeasureT T).prod wienerMeasure),
+        (0 : PredictableL2 wienerMeasure wienerFiltration T) z = 0 :=
+      ae_of_ae_trim wienerFiltration.predictable_le_prod
+        (Lp.coeFn_zero ℝ 2 (trimMeasureT (μ := wienerMeasure) T wienerFiltration))
+    have hmeas0 : MeasurableSet
+        {z : C(ℝ≥0, ℝ) × ℝ≥0 |
+          (0 : PredictableL2 wienerMeasure wienerFiltration T) (z.2, z.1) = 0} :=
+      measurableSet_eq_fun
+        (((Lp.stronglyMeasurable (0 : PredictableL2 wienerMeasure wienerFiltration T)).mono
+          wienerFiltration.predictable_le_prod).measurable.comp measurable_swap)
+        measurable_const
+    have hswap : ∀ᵐ z : C(ℝ≥0, ℝ) × ℝ≥0 ∂(wienerMeasure.prod (timeMeasureT T)),
+        (0 : PredictableL2 wienerMeasure wienerFiltration T) (z.2, z.1) = 0 := by
+      rw [← Measure.prod_swap, ae_map_iff measurable_swap.aemeasurable hmeas0]
+      exact hprod_ae
+    filter_upwards [Measure.ae_ae_of_ae_prod hswap] with ω hω
+    have hle : brownianTimeMeasure.restrict (Set.Ioc 0 t) ≤ timeMeasureT T :=
+      Measure.restrict_mono (Set.Ioc_subset_Ioc_right htT) le_rfl
+    exact hω.filter_mono (ae_mono hle)
+  filter_upwards [hito, hX_ae, wiener_eval_zero_ae, h1_prod', h0_prod'] with ω hω hX h0 h1 h0p
+  have ht_eq : wienerItoProcess T 0 0 (wienerOnePred T) t ω = ω t := hX t htT
+  rw [ht_eq] at hω
+  change tanakaMoll a ε (ω t) - tanakaMoll a ε (ω 0) = _
+  rw [h0, hω]; congr 1
+  rw [← integral_const_mul]
+  refine integral_congr_ae ?_
+  filter_upwards [ae_restrict_mem measurableSet_Ioc, h1, h0p] with s hs hs1 hs0
+  rw [hX s (hs.2.trans htT), hs1, hs0]; ring
+
+/-- **Exact `L²(wienerMeasure)` convergence of the mollified Tanaka stochastic integral**
+`∫₀ᵗ φ_ε'(W_s) dW_s → ∫₀ᵗ sgn(W_s - a) dW_s` as `ε → 0⁺`! -/
+theorem tanaka_brownian_stoch_l2_tendsto {T t : ℝ≥0} (htT : t ≤ T) (a : ℝ) :
+    Tendsto (fun ε : ℝ ↦
+      if hε : 0 < ε then
+        ∫ ω : C(ℝ≥0, ℝ),
+          (wienerItoIntegralProcess T (tanakaMollPred T a ε hε) t ω -
+            wienerItoIntegralProcess T (tanakaSgnPred T a) t ω) ^ 2 ∂wienerMeasure
+      else 0) (𝓝[>] 0) (𝓝 0) := by
+  have heq : ∀ᶠ ε : ℝ in 𝓝[>] 0,
+      (if hε : 0 < ε then
+        ∫ ω : C(ℝ≥0, ℝ),
+          (wienerItoIntegralProcess T (tanakaMollPred T a ε hε) t ω -
+            wienerItoIntegralProcess T (tanakaSgnPred T a) t ω) ^ 2 ∂wienerMeasure
+      else 0) =
+      ∫ s in Set.Ioc (0 : ℝ≥0) t,
+        ∫ ω : C(ℝ≥0, ℝ), (tanakaMollDeriv a ε (ω s) - sgnReal (ω s - a)) ^ 2 ∂wienerMeasure
+        ∂brownianTimeMeasure := by
+    filter_upwards [self_mem_nhdsWithin] with ε (hε : 0 < ε)
+    rw [dite_eq_left hε]
+    let γ := tanakaMollPred T a ε hε - tanakaSgnPred T a
+    have hsub_ae : (fun ω : C(ℝ≥0, ℝ) ↦
+          (wienerItoIntegralProcess T (tanakaMollPred T a ε hε) t ω -
+            wienerItoIntegralProcess T (tanakaSgnPred T a) t ω) ^ 2) =ᵐ[wienerMeasure]
+        fun ω ↦ wienerItoIntegralProcess T γ t ω * wienerItoIntegralProcess T γ t ω := by
+      filter_upwards [wienerItoIntegralProcess_modification T (tanakaMollPred T a ε hε) htT,
+        wienerItoIntegralProcess_modification T (tanakaSgnPred T a) htT,
+        wienerItoIntegralProcess_modification T γ htT,
+        Lp.coeFn_sub (wienerItoIntegralAt T t (tanakaMollPred T a ε hε))
+          (wienerItoIntegralAt T t (tanakaSgnPred T a))] with ω h1 h2 h3 h4
+      have hlin : wienerItoIntegralAt T t γ =
+          wienerItoIntegralAt T t (tanakaMollPred T a ε hε) -
+            wienerItoIntegralAt T t (tanakaSgnPred T a) := map_sub _ _ _
+      change (wienerItoIntegralProcess T (tanakaMollPred T a ε hε) t ω -
+          wienerItoIntegralProcess T (tanakaSgnPred T a) t ω) ^ 2 =
+        wienerItoIntegralProcess T γ t ω * wienerItoIntegralProcess T γ t ω
+      rw [h1, h2, h3, hlin, h4, Pi.sub_apply, sq]
+    rw [integral_congr_ae hsub_ae, wienerItoIntegralProcess_prod_expected_eq htT γ γ]
+    have hγ_ae : ∀ᵐ z : ℝ≥0 × C(ℝ≥0, ℝ) ∂((timeMeasureT T).prod wienerMeasure),
+        γ z = tanakaMollDeriv a ε (z.2 z.1) - sgnReal (z.2 z.1 - a) := by
+      refine ae_of_ae_trim wienerFiltration.predictable_le_prod ?_
+      filter_upwards [Lp.coeFn_sub (tanakaMollPred T a ε hε) (tanakaSgnPred T a),
+        tanakaMollPred_ae T a hε, tanakaSgnPred_ae T a] with z h1 h2 h3
+      change (tanakaMollPred T a ε hε - tanakaSgnPred T a) z = _
+      rw [h1, Pi.sub_apply, h2, h3]
+    have hγ_s : ∀ᵐ s : ℝ≥0 ∂(brownianTimeMeasure.restrict (Set.Ioc 0 t)),
+        ∀ᵐ ω : C(ℝ≥0, ℝ) ∂wienerMeasure,
+          γ (s, ω) = tanakaMollDeriv a ε (ω s) - sgnReal (ω s - a) := by
+      have hle : brownianTimeMeasure.restrict (Set.Ioc 0 t) ≤ timeMeasureT T :=
+        Measure.restrict_mono (Set.Ioc_subset_Ioc_right htT) le_rfl
+      exact (Measure.ae_ae_of_ae_prod hγ_ae).filter_mono (ae_mono hle)
+    refine integral_congr_ae (hγ_s.mono fun s hs ↦ ?_)
+    exact integral_congr_ae (hs.mono fun ω hω ↦ by dsimp only; rw [hω, sq])
+  rw [tendsto_congr' heq]
+  have hm_sgn : Measurable (fun y : ℝ ↦ sgnReal (y - a)) := by
+    unfold sgnReal
+    exact Measurable.ite
+      (measurableSet_lt measurable_const (measurable_id.sub measurable_const))
+      measurable_const
+      (Measurable.ite (measurableSet_lt (measurable_id.sub measurable_const) measurable_const)
+        measurable_const measurable_const)
+  have hdom := tendsto_integral_filter_of_dominated_convergence (l := 𝓝[>] (0 : ℝ))
+    (fun _ : ℝ≥0 ↦ (4 : ℝ))
+    (by
+      filter_upwards [self_mem_nhdsWithin] with ε (hε : (0 : ℝ) < ε)
+      have hsm_sq : StronglyMeasurable[wienerFiltration.predictable]
+          (fun z : ℝ≥0 × C(ℝ≥0, ℝ) ↦
+            (tanakaMollDeriv a ε (z.2 z.1) - sgnReal (z.2 z.1 - a)) ^ 2) :=
+        ((((continuous_tanakaMollDeriv a hε).measurable.comp
+          wienerEval_stronglyPredictable.measurable).sub
+          (hm_sgn.comp wienerEval_stronglyPredictable.measurable)).pow_const 2).stronglyMeasurable
+      exact (MeasureTheory.StronglyMeasurable.integral_prod_right' (ν := wienerMeasure)
+        (hsm_sq.mono wienerFiltration.predictable_le_prod)).aestronglyMeasurable)
+    (by
+      filter_upwards [self_mem_nhdsWithin] with ε (hε : 0 < ε)
+      exact ae_of_all _ fun s ↦ by
+        rw [Real.norm_of_nonneg (integral_nonneg fun _ ↦ sq_nonneg _)]
+        calc ∫ ω : C(ℝ≥0, ℝ), (tanakaMollDeriv a ε (ω s) - sgnReal (ω s - a)) ^ 2 ∂wienerMeasure
+            ≤ ∫ _ω : C(ℝ≥0, ℝ), (4 : ℝ) ∂wienerMeasure :=
+              integral_mono_of_nonneg (ae_of_all _ fun _ ↦ sq_nonneg _) (integrable_const 4)
+                (ae_of_all _ fun ω ↦ by
+                  have h1 := tanakaMollDeriv_abs_le_one a hε (ω s)
+                  have h2 : |sgnReal (ω s - a)| ≤ 1 := by unfold sgnReal; split_ifs <;> norm_num
+                  have ht := abs_sub (tanakaMollDeriv a ε (ω s)) (sgnReal (ω s - a))
+                  nlinarith [sq_abs (tanakaMollDeriv a ε (ω s) - sgnReal (ω s - a)),
+                    abs_nonneg (tanakaMollDeriv a ε (ω s) - sgnReal (ω s - a))])
+          _ = 4 := by simp)
+    (integrableOn_const (by
+      change brownianTimeMeasure (Set.Ioc 0 t) ≠ ⊤
+      rw [MathFin.ItoIntegralL2.timeMeasure_Ioc]; exact ENNReal.ofReal_lt_top.ne))
+    ((ae_restrict_mem measurableSet_Ioc).mono fun s hs ↦ by
+      have hlaw := isBrownianReal_wienerMeasure.toIsPreBrownianReal.hasLaw_eval s
+      have hnull : wienerMeasure {ω : C(ℝ≥0, ℝ) | ω s = a} = 0 := by
+        have hm := Measure.map_apply (μ := wienerMeasure)
+          (ContinuousMap.measurable_eval s) (measurableSet_singleton a)
+        rw [hlaw.map_eq] at hm
+        have := tanaka_gaussian_level_zero (ne_of_gt hs.1) a
+        exact hm.symm.trans this
+      exact tanaka_integrand_l2_tendsto (ContinuousMap.measurable_eval s) a hnull)
+  simpa only [integral_zero] using hdom
+
+/-- **Unconditional `L²` Tanaka Formula on Actual Brownian Motion (`wienerMeasure`):**
+`(1 / 4) * ∫₀ᵗ tanakaMollSecond a ε (W_s) ds → brownianLocalTime T a t` in `L²(wienerMeasure)`
+as `ε → 0⁺`, proving **EXACT** `|W_t - a| = |W_0 - a| + ∫₀ᵗ sgn(W_s - a) dW_s + 2 L_t^a`! -/
+@[main_result, cite karatzasshreve1991
+  "Theorem 3.7.1 (Full Brownian Tanaka formula and L² local-time limit)"
+  (relation := adapted)]
+theorem tanaka_brownian_local_time_l2_tendsto {T t : ℝ≥0} (htT : t ≤ T) (a : ℝ) :
+    (∀ ω : C(ℝ≥0, ℝ), |ω t - a| = |ω 0 - a| +
+      wienerItoIntegralProcess T (tanakaSgnPred T a) t ω + 2 * brownianLocalTime T a t ω) ∧
+    Tendsto (fun ε : ℝ ↦
+      ∫ ω : C(ℝ≥0, ℝ),
+        ((1 / 4 : ℝ) * ∫ s in Set.Ioc (0 : ℝ≥0) t, tanakaMollSecond a ε (ω s)
+            ∂brownianTimeMeasure - brownianLocalTime T a t ω) ^ 2 ∂wienerMeasure)
+      (𝓝[>] 0) (𝓝 0) := by
+  refine ⟨fun ω ↦ by unfold brownianLocalTime; ring, ?_⟩
+  have hst := tanaka_brownian_stoch_l2_tendsto htT a
+  have hmaj : Tendsto (fun ε : ℝ ↦ (1 / 2 : ℝ) * ε ^ 2 + (1 / 2 : ℝ) *
+      (if hε : 0 < ε then
+        ∫ ω : C(ℝ≥0, ℝ),
+          (wienerItoIntegralProcess T (tanakaMollPred T a ε hε) t ω -
+            wienerItoIntegralProcess T (tanakaSgnPred T a) t ω) ^ 2 ∂wienerMeasure
+      else 0)) (𝓝[>] 0) (𝓝 0) := by
+    have h1 : Tendsto (fun ε : ℝ ↦ (1 / 2 : ℝ) * ε ^ 2) (𝓝[>] 0) (𝓝 0) := by
+      have hc : Continuous (fun ε : ℝ ↦ (1 / 2 : ℝ) * ε ^ 2) :=
+        continuous_const.mul (continuous_pow 2)
+      simpa using (hc.tendsto 0).mono_left nhdsWithin_le_nhds
+    have h2 : Tendsto (fun ε : ℝ ↦ (1 / 2 : ℝ) *
+        (if hε : 0 < ε then
+          ∫ ω : C(ℝ≥0, ℝ),
+            (wienerItoIntegralProcess T (tanakaMollPred T a ε hε) t ω -
+              wienerItoIntegralProcess T (tanakaSgnPred T a) t ω) ^ 2 ∂wienerMeasure
+        else 0)) (𝓝[>] 0) (𝓝 0) := by
+      simpa using hst.const_mul (1 / 2 : ℝ)
+    simpa using h1.add h2
+  refine squeeze_zero' (Eventually.of_forall fun _ ↦ integral_nonneg fun _ ↦ sq_nonneg _) ?_ hmaj
+  filter_upwards [self_mem_nhdsWithin] with ε (hε : 0 < ε)
+  rw [dite_eq_left hε]
+  have hmoll := tanaka_moll_brownian_ae htT a hε
+  have hae : (fun ω : C(ℝ≥0, ℝ) ↦
+        ((1 / 4 : ℝ) * ∫ s in Set.Ioc (0 : ℝ≥0) t, tanakaMollSecond a ε (ω s)
+            ∂brownianTimeMeasure - brownianLocalTime T a t ω) ^ 2)
+      =ᵐ[wienerMeasure]
+      fun ω ↦ ((1 / 2 : ℝ) * ((tanakaMoll a ε (ω t) - |ω t - a|) -
+          (tanakaMoll a ε (ω 0) - |ω 0 - a|)) -
+        (1 / 2 : ℝ) * (wienerItoIntegralProcess T (tanakaMollPred T a ε hε) t ω -
+          wienerItoIntegralProcess T (tanakaSgnPred T a) t ω)) ^ 2 := by
+    filter_upwards [hmoll] with ω hω
+    congr 1; unfold brownianLocalTime; linarith
+  have hle_ae : ∀ ω : C(ℝ≥0, ℝ),
+      ((1 / 2 : ℝ) * ((tanakaMoll a ε (ω t) - |ω t - a|) -
+          (tanakaMoll a ε (ω 0) - |ω 0 - a|)) -
+        (1 / 2 : ℝ) * (wienerItoIntegralProcess T (tanakaMollPred T a ε hε) t ω -
+          wienerItoIntegralProcess T (tanakaSgnPred T a) t ω)) ^ 2 ≤
+      (1 / 2 : ℝ) * ε ^ 2 + (1 / 2 : ℝ) *
+        (wienerItoIntegralProcess T (tanakaMollPred T a ε hε) t ω -
+          wienerItoIntegralProcess T (tanakaSgnPred T a) t ω) ^ 2 := fun ω ↦ by
+    have h1 := tanakaMoll_approx_abs a hε.le (ω t)
+    have h0 := tanakaMoll_approx_abs a hε.le (ω 0)
+    have hd : |(tanakaMoll a ε (ω t) - |ω t - a|) - (tanakaMoll a ε (ω 0) - |ω 0 - a|)| ≤ ε :=
+      abs_le.mpr ⟨by linarith, by linarith⟩
+    have hsq : ((tanakaMoll a ε (ω t) - |ω t - a|) - (tanakaMoll a ε (ω 0) - |ω 0 - a|)) ^ 2 ≤
+        ε ^ 2 := by nlinarith [abs_le.mp hd]
+    have hmix := sq_nonneg (((tanakaMoll a ε (ω t) - |ω t - a|) -
+      (tanakaMoll a ε (ω 0) - |ω 0 - a|)) +
+      (wienerItoIntegralProcess T (tanakaMollPred T a ε hε) t ω -
+        wienerItoIntegralProcess T (tanakaSgnPred T a) t ω))
+    linarith [hsq, hmix]
+  have hi_st : Integrable (fun ω : C(ℝ≥0, ℝ) ↦
+      (wienerItoIntegralProcess T (tanakaMollPred T a ε hε) t ω -
+        wienerItoIntegralProcess T (tanakaSgnPred T a) t ω) ^ 2) wienerMeasure := by
+    have hm := wienerItoIntegralProcess_modification T (tanakaMollPred T a ε hε) htT
+    have hs := wienerItoIntegralProcess_modification T (tanakaSgnPred T a) htT
+    have hlp := (Lp.memLp (wienerItoIntegralAt T t (tanakaMollPred T a ε hε))).sub
+      (Lp.memLp (wienerItoIntegralAt T t (tanakaSgnPred T a)))
+    exact (hlp.integrable_norm_pow (by norm_num)).congr (by
+      filter_upwards [hm, hs] with ω h1 h2
+      rw [Pi.sub_apply, ← h1, ← h2, Real.norm_eq_abs, sq_abs])
+  rw [integral_congr_ae hae]
+  calc _ ≤ ∫ ω : C(ℝ≥0, ℝ), ((1 / 2 : ℝ) * ε ^ 2 + (1 / 2 : ℝ) *
+            (wienerItoIntegralProcess T (tanakaMollPred T a ε hε) t ω -
+              wienerItoIntegralProcess T (tanakaSgnPred T a) t ω) ^ 2) ∂wienerMeasure :=
+          integral_mono_of_nonneg (ae_of_all _ fun _ ↦ sq_nonneg _)
+            ((integrable_const _).add (hi_st.const_mul _)) (ae_of_all _ hle_ae)
+    _ = _ := by
+          rw [integral_add (integrable_const _) (hi_st.const_mul _), integral_const,
+            integral_const_mul]; simp
+
+/-- **Almost-sure nonnegativity of actual Brownian local time** `brownianLocalTime T a t ≥ 0`. -/
+@[main_result, cite karatzasshreve1991
+  "Section 3.7 (Almost-sure nonnegativity of Brownian local time)" (relation := adapted)]
+theorem brownianLocalTime_nonneg_ae {T t : ℝ≥0} (htT : t ≤ T) (a : ℝ) :
+    ∀ᵐ ω : C(ℝ≥0, ℝ) ∂wienerMeasure, 0 ≤ brownianLocalTime T a t ω := by
+  let Lε (k : ℕ) (ω : C(ℝ≥0, ℝ)) : ℝ :=
+    (1 / 4 : ℝ) * ∫ s in Set.Ioc (0 : ℝ≥0) t, tanakaMollSecond a ((k : ℝ) + 1)⁻¹ (ω s)
+      ∂brownianTimeMeasure
+  have hL2 : Tendsto (fun k : ℕ ↦ ∫ ω : C(ℝ≥0, ℝ),
+      (Lε k ω - brownianLocalTime T a t ω) ^ 2 ∂wienerMeasure) atTop (𝓝 0) :=
+    (tanaka_brownian_local_time_l2_tendsto htT a).2.comp
+      (tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _
+        ((tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).congr fun k ↦ one_div _)
+        (Eventually.of_forall fun k ↦ by
+          change (0 : ℝ) < ((k : ℝ) + 1)⁻¹; positivity))
+  have hmeas_ε : ∀ k : ℕ, AEStronglyMeasurable (Lε k) wienerMeasure := fun k ↦ by
+    have hε : 0 < ((k : ℝ) + 1)⁻¹ := by positivity
+    have hsm := ((continuous_tanakaMollSecond a hε).measurable.comp
+      wienerEval_stronglyPredictable.measurable).mono wienerFiltration.predictable_le_prod le_rfl
+    exact (hsm.stronglyMeasurable.integral_prod_left'.aestronglyMeasurable.const_mul (1 / 4))
+  have hmeas_lt : AEStronglyMeasurable (brownianLocalTime T a t) wienerMeasure := by
+    have hm1 : Measurable (fun ω : C(ℝ≥0, ℝ) ↦ |ω t - a|) :=
+      continuous_abs.measurable.comp ((ContinuousMap.measurable_eval t).sub measurable_const)
+    have hm0 : Measurable (fun ω : C(ℝ≥0, ℝ) ↦ |ω 0 - a|) :=
+      continuous_abs.measurable.comp ((ContinuousMap.measurable_eval 0).sub measurable_const)
+    have hmI : AEStronglyMeasurable
+        (wienerItoIntegralProcess T (tanakaSgnPred T a) t) wienerMeasure :=
+      (Lp.aestronglyMeasurable (wienerItoIntegralAt T t (tanakaSgnPred T a))).congr
+        (wienerItoIntegralProcess_modification T (tanakaSgnPred T a) htT).symm
+    exact ((hm1.aestronglyMeasurable.sub hm0.aestronglyMeasurable).sub hmI).const_mul (1 / 2)
+  have htm : TendstoInMeasure wienerMeasure Lε atTop (brownianLocalTime T a t) := by
+    rw [tendstoInMeasure_iff_norm]
+    intro δ hδ
+    have hbd : ∀ k : ℕ, wienerMeasure {ω | δ ≤ ‖Lε k ω - brownianLocalTime T a t ω‖} ≤
+        ENNReal.ofReal ((∫ ω, (Lε k ω - brownianLocalTime T a t ω) ^ 2 ∂wienerMeasure) / δ ^ 2) :=
+      fun k ↦ by
+        have h1 : ∀ ω ∈ {ω | δ ≤ ‖Lε k ω - brownianLocalTime T a t ω‖},
+            ENNReal.ofReal (δ ^ 2) ≤ ENNReal.ofReal ((Lε k ω - brownianLocalTime T a t ω) ^ 2) :=
+          fun ω hω ↦ ENNReal.ofReal_le_ofReal (by
+            have hω' : δ ≤ |Lε k ω - brownianLocalTime T a t ω| := by
+              simpa [Real.norm_eq_abs] using hω
+            nlinarith [sq_abs (Lε k ω - brownianLocalTime T a t ω)])
+        have hmark := mul_meas_ge_le_lintegral₀
+          (((hmeas_ε k).sub hmeas_lt).pow 2).aemeasurable.ennreal_ofReal
+          (ENNReal.ofReal (δ ^ 2))
+        have hsub : {ω | δ ≤ ‖Lε k ω - brownianLocalTime T a t ω‖} ⊆
+            {ω | ENNReal.ofReal (δ ^ 2) ≤
+              ENNReal.ofReal ((Lε k ω - brownianLocalTime T a t ω) ^ 2)} := h1
+        have hlint_eq : ∫⁻ ω, ENNReal.ofReal ((Lε k ω - brownianLocalTime T a t ω) ^ 2)
+            ∂wienerMeasure =
+            ENNReal.ofReal (∫ ω, (Lε k ω - brownianLocalTime T a t ω) ^ 2 ∂wienerMeasure) := by
+          refine (ofReal_integral_eq_lintegral_ofReal ?_ (ae_of_all _ fun _ ↦ sq_nonneg _)).symm
+          have hε : 0 < ((k : ℝ) + 1)⁻¹ := by positivity
+          have hm := tanaka_moll_brownian_ae htT a hε
+          have hlp := (Lp.memLp (wienerItoIntegralAt T t
+            (tanakaMollPred T a ((k : ℝ) + 1)⁻¹ hε))).sub
+            (Lp.memLp (wienerItoIntegralAt T t (tanakaSgnPred T a)))
+          exact ((integrable_const (1 / 2 * ((k : ℝ) + 1)⁻¹ ^ 2)).add
+            ((hlp.integrable_norm_pow (by norm_num)).congr (by
+              filter_upwards [wienerItoIntegralProcess_modification T
+                  (tanakaMollPred T a ((k : ℝ) + 1)⁻¹ hε) htT,
+                wienerItoIntegralProcess_modification T (tanakaSgnPred T a) htT] with ω h1 h2
+              rw [Pi.sub_apply, ← h1, ← h2, Real.norm_eq_abs, sq_abs]) |>.const_mul (1 / 2))).mono'
+            (((hmeas_ε k).sub hmeas_lt).pow 2)
+            (by filter_upwards [hm] with ω hω
+                rw [Real.norm_of_nonneg (sq_nonneg _)]
+                have ha := tanakaMoll_approx_abs a hε.le (ω t)
+                have h0 := tanakaMoll_approx_abs a hε.le (ω 0)
+                have he : Lε k ω - brownianLocalTime T a t ω =
+                    (1 / 2 : ℝ) * ((tanakaMoll a ((k : ℝ) + 1)⁻¹ (ω t) - |ω t - a|) -
+                      (tanakaMoll a ((k : ℝ) + 1)⁻¹ (ω 0) - |ω 0 - a|)) -
+                    (1 / 2 : ℝ) * (wienerItoIntegralProcess T
+                        (tanakaMollPred T a ((k : ℝ) + 1)⁻¹ hε) t ω -
+                      wienerItoIntegralProcess T (tanakaSgnPred T a) t ω) := by
+                  dsimp [Lε]; unfold brownianLocalTime; linarith
+                rw [he]
+                have hd : |(tanakaMoll a ((k : ℝ) + 1)⁻¹ (ω t) - |ω t - a|) -
+                    (tanakaMoll a ((k : ℝ) + 1)⁻¹ (ω 0) - |ω 0 - a|)| ≤ ((k : ℝ) + 1)⁻¹ :=
+                  abs_le.mpr ⟨by linarith, by linarith⟩
+                have hsq : ((tanakaMoll a ((k : ℝ) + 1)⁻¹ (ω t) - |ω t - a|) -
+                    (tanakaMoll a ((k : ℝ) + 1)⁻¹ (ω 0) - |ω 0 - a|)) ^ 2 ≤
+                    ((k : ℝ) + 1)⁻¹ ^ 2 := by nlinarith [abs_le.mp hd]
+                have hmix := sq_nonneg (((tanakaMoll a ((k : ℝ) + 1)⁻¹ (ω t) - |ω t - a|) -
+                    (tanakaMoll a ((k : ℝ) + 1)⁻¹ (ω 0) - |ω 0 - a|)) +
+                  (wienerItoIntegralProcess T (tanakaMollPred T a ((k : ℝ) + 1)⁻¹ hε) t ω -
+                    wienerItoIntegralProcess T (tanakaSgnPred T a) t ω))
+                have hle_pt : (1 / 2 * ((tanakaMoll a ((k : ℝ) + 1)⁻¹ (ω t) - |ω t - a|) -
+                    (tanakaMoll a ((k : ℝ) + 1)⁻¹ (ω 0) - |ω 0 - a|)) -
+                  1 / 2 * (wienerItoIntegralProcess T (tanakaMollPred T a ((k : ℝ) + 1)⁻¹ hε) t ω -
+                    wienerItoIntegralProcess T (tanakaSgnPred T a) t ω)) ^ 2 ≤
+                  1 / 2 * ((k : ℝ) + 1)⁻¹ ^ 2 +
+                  1 / 2 * (wienerItoIntegralProcess T (tanakaMollPred T a ((k : ℝ) + 1)⁻¹ hε) t ω -
+                    wienerItoIntegralProcess T (tanakaSgnPred T a) t ω) ^ 2 := by
+                  linarith [hsq, hmix]
+                exact hle_pt)
+        calc wienerMeasure {ω | δ ≤ ‖Lε k ω - brownianLocalTime T a t ω‖}
+            ≤ wienerMeasure {ω | ENNReal.ofReal (δ ^ 2) ≤
+                ENNReal.ofReal ((Lε k ω - brownianLocalTime T a t ω) ^ 2)} := measure_mono hsub
+          _ ≤ (ENNReal.ofReal (δ ^ 2))⁻¹ *
+                ∫⁻ ω, ENNReal.ofReal ((Lε k ω - brownianLocalTime T a t ω) ^ 2) ∂wienerMeasure := by
+              rw [← ENNReal.mul_le_iff_le_inv (by positivity) ENNReal.ofReal_ne_top]
+              exact hmark
+          _ = ENNReal.ofReal
+                ((∫ ω, (Lε k ω - brownianLocalTime T a t ω) ^ 2 ∂wienerMeasure) / δ ^ 2) := by
+              rw [hlint_eq, div_eq_inv_mul,
+                ENNReal.ofReal_mul (inv_nonneg.mpr (sq_nonneg δ)),
+                ENNReal.ofReal_inv_of_pos (sq_pos_of_pos hδ)]
+    exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
+      (by simpa [Function.comp_def] using
+        ENNReal.continuous_ofReal.continuousAt.tendsto.comp (hL2.div_const (δ ^ 2)))
+      (fun _ ↦ bot_le) hbd
+  obtain ⟨ns, _, hns⟩ := htm.exists_seq_tendsto_ae
+  filter_upwards [hns] with ω hω
+  exact ge_of_tendsto hω (Eventually.of_forall fun k ↦
+    mul_nonneg (by norm_num) (setIntegral_nonneg measurableSet_Ioc fun s _ ↦
+      (tanakaMollSecond_pos a (by positivity) (ω s)).le))
+
+/-- **Exact expected Brownian local time at zero on actual `wienerMeasure`:**
+`E[brownianLocalTime T 0 t] = √(t / (2 * π))` for ALL `t ≤ T`! -/
+@[main_result, cite karatzasshreve1991
+  "Section 3.7 (Exact expected local time E[L_t^0] = sqrt(t / (2 pi)) on wienerMeasure)"
+  (relation := adapted)]
+theorem brownianLocalTime_zero_expectation {T t : ℝ≥0} (htT : t ≤ T) :
+    ∫ ω : C(ℝ≥0, ℝ), brownianLocalTime T 0 t ω ∂wienerMeasure =
+      Real.sqrt ((t : ℝ) / (2 * Real.pi)) := by
+  have hlaw := isBrownianReal_wienerMeasure.toIsPreBrownianReal.hasLaw_eval t
+  have habs : ∫ ω : C(ℝ≥0, ℝ), |ω t| ∂wienerMeasure = ∫ w : ℝ, |w| ∂(gaussianReal 0 t) := by
+    rw [← hlaw.map_eq, integral_map (ContinuousMap.measurable_eval t).aemeasurable
+      continuous_abs.aestronglyMeasurable]
+  have hI0 : ∫ ω : C(ℝ≥0, ℝ), wienerItoIntegralProcess T (tanakaSgnPred T 0) t ω
+      ∂wienerMeasure = 0 :=
+    wienerItoIntegralProcess_integral_eq_zero htT (tanakaSgnPred T 0)
+  have hi_abs : Integrable (fun ω : C(ℝ≥0, ℝ) ↦ |ω t|) wienerMeasure := by
+    have h2 : Integrable (fun w : ℝ ↦ |w|) (gaussianReal 0 t) :=
+      (memLp_id_gaussianReal (μ := 0) (v := t) 1).integrable le_rfl |>.abs
+    rw [← hlaw.map_eq] at h2
+    exact (integrable_map_measure h2.aestronglyMeasurable
+      (ContinuousMap.measurable_eval t).aemeasurable).mp h2
+  have hi_I : Integrable (fun ω : C(ℝ≥0, ℝ) ↦
+      wienerItoIntegralProcess T (tanakaSgnPred T 0) t ω) wienerMeasure :=
+    ((Lp.memLp (wienerItoIntegralAt T t (tanakaSgnPred T 0))).integrable one_le_two).congr
+      (wienerItoIntegralProcess_modification T (tanakaSgnPred T 0) htT).symm
+  have hω0 : ∀ᵐ ω : C(ℝ≥0, ℝ) ∂wienerMeasure, |ω 0| = 0 :=
+    wiener_eval_zero_ae.mono fun ω hω ↦ by simp [hω]
+  have heq : (fun ω : C(ℝ≥0, ℝ) ↦ brownianLocalTime T 0 t ω) =ᵐ[wienerMeasure]
+      fun ω ↦ (1 / 2 : ℝ) * (|ω t| - wienerItoIntegralProcess T (tanakaSgnPred T 0) t ω) :=
+    hω0.mono fun ω h0 ↦ by unfold brownianLocalTime; simp [h0]
+  rw [integral_congr_ae heq, integral_const_mul, integral_sub hi_abs hi_I, hI0, sub_zero, habs]
+  exact tanaka_expected_local_time_zero t
+
+end BrownianTanaka
 
 end OptimizationDynamics.OptimalControl.Stochastic.TanakaLocalTime

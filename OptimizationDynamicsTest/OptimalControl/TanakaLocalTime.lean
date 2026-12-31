@@ -18,7 +18,7 @@ Instantiates `tanaka_expected_local_time_zero` at `t = 2π` (`E[L_{2π}^0] = 1`)
 
 noncomputable section
 
-open ProbabilityTheory
+open ProbabilityTheory MeasureTheory
 open OptimizationDynamics.OptimalControl.Stochastic.TanakaLocalTime
 open scoped NNReal
 
@@ -46,6 +46,19 @@ theorem moll_second_tail_one :
     ∫ x in Set.Ioi (1 : ℝ), tanakaMollSecond 0 1 x = 1 - 1 / Real.sqrt 2 := by
   have h := tanakaMoll_second_tail_integral 0 one_pos one_pos
   norm_num at h ⊢
+  exact h
+
+/-- Almost-sure nonnegativity of actual Brownian local time `brownianLocalTime T a t ≥ 0`. -/
+theorem brownian_local_time_nonneg_check {T t : ℝ≥0} (htT : t ≤ T) (a : ℝ) :
+    ∀ᵐ ω : C(ℝ≥0, ℝ) ∂wienerMeasure, 0 ≤ brownianLocalTime T a t ω :=
+  brownianLocalTime_nonneg_ae htT a
+
+/-- Exact expected Brownian local time at zero on `wienerMeasure` at `t = 2π`: `E[L_{2π}^0] = 1`. -/
+theorem brownian_expected_local_time_two_pi :
+    MeasureTheory.integral wienerMeasure
+      (brownianLocalTime (Real.toNNReal (2 * Real.pi)) 0 (Real.toNNReal (2 * Real.pi))) = 1 := by
+  have h := brownianLocalTime_zero_expectation (le_refl (Real.toNNReal (2 * Real.pi)))
+  rw [Real.coe_toNNReal _ (by positivity), div_self (by positivity), Real.sqrt_one] at h
   exact h
 
 end OptimizationDynamicsTest.OptimalControl.TanakaLocalTime

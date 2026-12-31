@@ -70,3 +70,63 @@ example {n : ℕ} (hn : 0 < n) (z₀ : Fin n → ℝ) {R a : ℝ} (hR : 0 < R) (
     (fun x _ ↦ (hasFDerivAt_const (0 : Fin n → ℝ) x).congr_fderiv (by ext v i; simp))
     (fun _ _ ↦ hI) (fun _ _ ↦ hI') (fun _ _ ↦ ha) measurable_const
     (fun _ _ ↦ by simp) (by simp [zero_pow hn.ne'])
+
+/-- Constant functions satisfy `IsPucciViscSol lam Lam Ω (fun _ ↦ a) (fun _ ↦ 0)`. -/
+private lemma const_isPucciViscSol_fh {n : ℕ} {lam Lam a : ℝ} (hlam : 0 < lam) (hll : lam ≤ Lam)
+    {Ω : Set (Fin n → ℝ)} (hΩ : IsOpen Ω) :
+    IsPucciViscSol lam Lam Ω (fun _ ↦ a) (fun _ ↦ 0) := by
+  have hmk : ∀ c : ℝ, IsPucciViscSuper lam Lam Ω (fun _ ↦ c) (fun _ ↦ 0) := fun c ↦
+    isPucciViscSuper_of_c2 hlam (Lam := Lam) (A := fun _ ↦ lam • 1)
+      (u := fun _ ↦ c) (f := fun _ ↦ 0) (g := fun _ ↦ 0) (H := fun _ ↦ 0) hΩ
+      (fun x _ ↦ (hasFDerivAt_const c x).congr_fderiv (by ext v; simp [dotCLM]))
+      (fun _ _ ↦ Matrix.isSymm_zero)
+      (fun x _ ↦ (hasFDerivAt_const (0 : Fin n → ℝ) x).congr_fderiv (by ext v i; simp))
+      (fun _ _ ↦ by simp [Matrix.PosSemidef])
+      (fun _ _ ↦ by
+        have heq : Lam • (1 : Matrix (Fin n) (Fin n) ℝ) - lam • 1 = (Lam - lam) • 1 := by
+          ext i j; simp [Matrix.one_apply]; split_ifs <;> ring
+        rw [heq]
+        refine Matrix.posSemidef_iff_dotProduct_mulVec.mpr ⟨by
+          rw [Matrix.IsHermitian, Matrix.conjTranspose_eq_transpose_of_trivial]
+          exact Matrix.isSymm_one.smul _, fun v ↦ by
+          rw [star_trivial, Matrix.smul_mulVec, Matrix.one_mulVec, dotProduct_smul,
+            smul_eq_mul]
+          exact mul_nonneg (sub_nonneg.mpr hll) (euclSq_nonneg v)⟩)
+      (fun _ _ ↦ by simp)
+  exact ⟨continuousOn_const, hmk a, by simpa [Pi.neg_def] using (hmk (-a)).neg_sub hll⟩
+
+/-- Smoke test: `krylov_safonov_full_harnack_visc` on constant `u(x) = a ≥ 0`. -/
+example {n : ℕ} (hn : 0 < n) (z₀ : Fin n → ℝ) {lam Lam R a : ℝ}
+    (hlam : 0 < lam) (hll : lam ≤ Lam) (hR : 0 < R) (ha : 0 ≤ a) :
+    ∀ x ∈ euclBall z₀ (R / 2), ∀ y ∈ euclBall z₀ (R / 2),
+      a ≤ ksHarnackConst n lam Lam *
+        (a + R *
+          (∫⁻ _ in euclBall z₀ R, ENNReal.ofReal (|(0 : ℝ)| ^ n)).toReal ^ (1 / (n : ℝ))) :=
+  krylov_safonov_full_harnack_visc hn hlam hll hR continuousOn_const continuousOn_const
+    (const_isPucciViscSol_fh hlam hll (isOpen_euclBall z₀ R)) (fun _ _ ↦ ha) measurable_const
+
+/-- Smoke test: bounded-below viscosity Liouville (`krylov_safonov_liouville_bddBelow_visc`). -/
+example {n : ℕ} (hn : 0 < n) {lam Lam : ℝ} (hlam : 0 < lam) (hll : lam ≤ Lam)
+    {u : (Fin n → ℝ) → ℝ} (hcont : Continuous u)
+    (hsol : IsPucciViscSol lam Lam univ u (fun _ ↦ 0))
+    (hu_meas : Measurable u) (hbdd : BddBelow (Set.range u)) :
+    ∀ x y : Fin n → ℝ, u x = u y :=
+  krylov_safonov_liouville_bddBelow_visc hn hlam hll hcont hsol hu_meas hbdd
+
+/-- Smoke test: sub-`C^{0,α}` viscosity Liouville (`krylov_safonov_liouville_visc`). -/
+example {n : ℕ} (hn : 0 < n) {lam Lam M : ℝ} (hlam : 0 < lam) (hll : lam ≤ Lam) (hM : 0 ≤ M)
+    {u : (Fin n → ℝ) → ℝ} (hcont : Continuous u)
+    (hsol : IsPucciViscSol lam Lam univ u (fun _ ↦ 0))
+    (hu_meas : Measurable u) (hbdd : ∀ x, |u x| ≤ M) :
+    ∀ x y : Fin n → ℝ, u x = u y :=
+  krylov_safonov_liouville_visc hn hlam hll (C_u := 2 * M) (by linarith)
+    (ksFullHolderAlpha_pos n lam Lam) hcont hsol hu_meas
+    (fun R hR ↦ by
+      have h1 : sSup (u '' euclBall 0 R) ≤ M :=
+        csSup_le ⟨u 0, 0, mem_euclBall_self (by linarith), rfl⟩ fun _ ⟨x, _, hx⟩ ↦
+          hx ▸ (abs_le.mp (hbdd x)).2
+      have h2 : -M ≤ sInf (u '' euclBall 0 R) :=
+        le_csInf ⟨u 0, 0, mem_euclBall_self (by linarith), rfl⟩ fun _ ⟨x, _, hx⟩ ↦
+          hx ▸ (abs_le.mp (hbdd x)).1
+      simp only [Real.rpow_zero, mul_one]; linarith)
+

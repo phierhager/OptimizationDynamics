@@ -62,7 +62,7 @@ with standard axioms only:
 
 @[expose] public section
 
-set_option linter.style.longFile 3700
+set_option linter.style.longFile 3800
 
 namespace OptimizationDynamics.PDE.HamiltonJacobi
 
@@ -1989,12 +1989,32 @@ theorem lpv_discounted_lip_p {H : (Fin d → ℝ) → (Fin d → ℝ) → ℝ}
     rw [hjNorm_sub_comm] at this; linarith
   · exact hside hv₁_cont hv₂_cont hv₁_per hv₂_per (Or.inl hv₁_lip) hv₁_sol.2.1 hv₂_sol.2.2 y
 
-/-- **Lipschitz Continuity of `lpvEffHam`:**
-if `|H y q₁ - H y q₂| ≤ L_q * hjNorm (q₁ - q₂)`, then
-`|lpvEffHam H p₁ - lpvEffHam H p₂| ≤ L_q * hjNorm (p₁ - p₂)`! -/
-@[main_result, cite bardi1997 "Chapter VI, Lipschitz continuity of LPV effective Hamiltonian"
-  (relation := adapted)]
-theorem lpvEffHam_lipschitz {H : (Fin d → ℝ) → (Fin d → ℝ) → ℝ}
+/-- Derive per-momentum cell bounds `(M₀, L)` automatically from continuity, `ℤ^d`-periodicity,
+and global coercivity of `H`. -/
+private theorem exists_cell_params_of_coercive {H : (Fin d → ℝ) → (Fin d → ℝ) → ℝ}
+    (hH_cont : Continuous (Function.uncurry H))
+    (hH_per : ∀ q, IsPeriodicZd (fun y ↦ H y q))
+    (hcoerc : ∀ R : ℝ, ∃ L : ℝ, ∀ y q, H y q ≤ R → hjNorm q ≤ L)
+    (p : Fin d → ℝ) :
+    ∃ (M₀ L : ℝ), 0 ≤ M₀ ∧ 0 ≤ L ∧
+      (∀ y, |H y p| ≤ M₀) ∧
+      (∀ y q, H y (p + q) ≤ M₀ → hjNorm q ≤ L) := by
+  have hp_cont : Continuous (fun y ↦ H y p) :=
+    hH_cont.comp (continuous_id.prodMk continuous_const)
+  obtain ⟨M₀, hM₀_nn, hM₀_bdd⟩ := (hH_per p).exists_abs_le hp_cont
+  obtain ⟨L₀, hL₀⟩ := hcoerc M₀
+  refine ⟨M₀, max L₀ 0 + hjNorm p, hM₀_nn, add_nonneg (le_max_right _ _) (hjNorm_nonneg p),
+    hM₀_bdd, fun y q hq ↦ ?_⟩
+  have h1 : hjNorm (p + q) ≤ L₀ := hL₀ y (p + q) hq
+  have htri : hjNorm q ≤ hjNorm (p + q) + hjNorm p := by
+    have h := hjNorm_add_le (p + q) (-p)
+    rwa [show p + q + -p = q by abel, hjNorm_neg] at h
+  linarith [le_max_left L₀ 0]
+
+/-- **Lipschitz Continuity of `lpvEffHam` from given Lipschitz correctors:**
+helper used by the corrector-free theorem `lpvEffHam_lipschitz` and by
+`homogenization_rate_discounted` (under local coercivity). -/
+theorem lpvEffHam_lipschitz_of_corrector {H : (Fin d → ℝ) → (Fin d → ℝ) → ℝ}
     {p₁ p₂ : Fin d → ℝ} {c₁ c₂ L L_q : ℝ} {w₁ w₂ : (Fin d → ℝ) → ℝ}
     (hL : 0 ≤ L) (hH_cont : Continuous (Function.uncurry H))
     (hH_lip_p : ∀ y q₁ q₂, |H y q₁ - H y q₂| ≤ L_q * hjNorm (q₁ - q₂))
@@ -2053,12 +2073,36 @@ theorem lpvEffHam_lipschitz {H : (Fin d → ℝ) → (Fin d → ℝ) → ℝ}
   · have := hle hw₂_cont hw₁_cont hw₂_per hw₁_per hw₂_lip hsol₂.2.1 hsol₁.2.2
     rw [hjNorm_sub_comm] at this; linarith
 
-/-- **Convexity of `lpvEffHam` via Rademacher + `ContDiffBump` Mollification + Jensen:**
-whenever `∀ y, ConvexOn ℝ univ (H y)`, `lpvEffHam H` is convex on `ℝ^d` — ZERO `C¹` corrector
-assumption! -/
-@[main_result, cite bardi1997 "Chapter VI, Convexity of the LPV effective Hamiltonian"
+/-- **Lipschitz Continuity of `lpvEffHam` (corrector-free, LPV 1987):**
+if `H` is continuous, `ℤ^d`-periodic, coercive, and `L_q`-Lipschitz in `q`, then
+`|lpvEffHam H p₁ - lpvEffHam H p₂| ≤ L_q * hjNorm (p₁ - p₂)` — with correctors constructed
+unconditionally by `lpv_cell_problem_exists` (zero `w₁, w₂` hypotheses!). -/
+@[main_result, cite bardi1997 "Chapter VI, Lipschitz continuity of LPV effective Hamiltonian"
   (relation := adapted)]
-theorem lpvEffHam_convex {H : (Fin d → ℝ) → (Fin d → ℝ) → ℝ}
+theorem lpvEffHam_lipschitz {H : (Fin d → ℝ) → (Fin d → ℝ) → ℝ}
+    {p₁ p₂ : Fin d → ℝ} {L_q : ℝ}
+    (hH_cont : Continuous (Function.uncurry H))
+    (hH_per : ∀ q, IsPeriodicZd (fun y ↦ H y q))
+    (hH_lip_p : ∀ y q₁ q₂, |H y q₁ - H y q₂| ≤ L_q * hjNorm (q₁ - q₂))
+    (hcoerc : ∀ R : ℝ, ∃ L : ℝ, ∀ y q, H y q ≤ R → hjNorm q ≤ L) :
+    |lpvEffHam H p₁ - lpvEffHam H p₂| ≤ L_q * hjNorm (p₁ - p₂) := by
+  obtain ⟨M₁, L₁, hM₁, hL₁, hbdd₁, hcoerc₁⟩ :=
+    exists_cell_params_of_coercive hH_cont hH_per hcoerc p₁
+  obtain ⟨M₂, L₂, hM₂, hL₂, hbdd₂, hcoerc₂⟩ :=
+    exists_cell_params_of_coercive hH_cont hH_per hcoerc p₂
+  obtain ⟨c₁, w₁, _, hw₁c, hw₁p, _, hw₁l, hs₁⟩ :=
+    lpv_cell_problem_exists hM₁ hL₁ hH_cont hH_per hbdd₁ hcoerc₁
+  obtain ⟨c₂, w₂, _, hw₂c, hw₂p, _, hw₂l, hs₂⟩ :=
+    lpv_cell_problem_exists hM₂ hL₂ hH_cont hH_per hbdd₂ hcoerc₂
+  exact lpvEffHam_lipschitz_of_corrector (le_trans hL₁ (le_max_left L₁ L₂)) hH_cont hH_lip_p
+    hw₁c hw₂c hw₁p hw₂p
+    (fun x y ↦ (hw₁l x y).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (hjNorm_nonneg _)))
+    (fun x y ↦ (hw₂l x y).trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (hjNorm_nonneg _)))
+    hs₁ hs₂
+
+/-- **Convexity of `lpvEffHam` from given Lipschitz correctors** (Rademacher + `ContDiffBump`
+mollification + Jensen): helper used by the corrector-free theorem `lpvEffHam_convex`. -/
+theorem lpvEffHam_convex_of_corrector {H : (Fin d → ℝ) → (Fin d → ℝ) → ℝ}
     {p₁ p₂ : Fin d → ℝ} {t c₁ c₂ c_p L₁ L₂ L_p : ℝ} {w₁ w₂ w_p : (Fin d → ℝ) → ℝ}
     (ht0 : 0 ≤ t) (ht1 : t ≤ 1)
     (hL₁ : 0 ≤ L₁) (hL₂ : 0 ≤ L₂) (hLp : 0 ≤ L_p)
@@ -2666,6 +2710,38 @@ theorem lpvEffHam_convex {H : (Fin d → ℝ) → (Fin d → ℝ) → ℝ}
     exact mul_lt_of_lt_one_right hgap ((div_lt_one hpos).mpr (by linarith))
   linarith
 
+/-- **Convexity of `lpvEffHam` (corrector-free, LPV 1987):**
+for any continuous, `ℤ^d`-periodic, coercive Hamiltonian `H` that is convex in `q` for every `y`,
+`lpvEffHam H` is convex on all of `ℝ^d` (`ConvexOn ℝ univ (lpvEffHam H)`), with correctors
+constructed unconditionally by `lpv_cell_problem_exists` (zero `w₁, w₂, w_p` hypotheses!). -/
+@[main_result, cite bardi1997 "Chapter VI, Convexity of the LPV effective Hamiltonian"
+  (relation := adapted)]
+theorem lpvEffHam_convex {H : (Fin d → ℝ) → (Fin d → ℝ) → ℝ}
+    (hH_cont : Continuous (Function.uncurry H))
+    (hH_per : ∀ q, IsPeriodicZd (fun y ↦ H y q))
+    (hcoerc : ∀ R : ℝ, ∃ L : ℝ, ∀ y q, H y q ≤ R → hjNorm q ≤ L)
+    (hH_conv : ∀ y, ConvexOn ℝ univ (H y)) :
+    ConvexOn ℝ univ (lpvEffHam H) := by
+  refine ⟨convex_univ, fun p₁ _ p₂ _ a b ha hb hab ↦ ?_⟩
+  have hbt : b = 1 - a := by linarith
+  have ha1 : a ≤ 1 := by linarith
+  subst hbt
+  obtain ⟨M₁, L₁, hM₁, hL₁, hbdd₁, hcoerc₁⟩ :=
+    exists_cell_params_of_coercive hH_cont hH_per hcoerc p₁
+  obtain ⟨M₂, L₂, hM₂, hL₂, hbdd₂, hcoerc₂⟩ :=
+    exists_cell_params_of_coercive hH_cont hH_per hcoerc p₂
+  obtain ⟨Mp, Lp, hMp, hLp, hbddp, hcoercp⟩ :=
+    exists_cell_params_of_coercive hH_cont hH_per hcoerc (a • p₁ + (1 - a) • p₂)
+  obtain ⟨c₁, w₁, _, hw₁c, hw₁p, _, hw₁l, hs₁⟩ :=
+    lpv_cell_problem_exists hM₁ hL₁ hH_cont hH_per hbdd₁ hcoerc₁
+  obtain ⟨c₂, w₂, _, hw₂c, hw₂p, _, hw₂l, hs₂⟩ :=
+    lpv_cell_problem_exists hM₂ hL₂ hH_cont hH_per hbdd₂ hcoerc₂
+  obtain ⟨cp, wp, _, hwpc, hwpp, _, hwpl, hsp⟩ :=
+    lpv_cell_problem_exists hMp hLp hH_cont hH_per hbddp hcoercp
+  simpa only [smul_eq_mul] using
+    lpvEffHam_convex_of_corrector ha ha1 hL₁ hL₂ hLp hH_cont hH_per hH_conv
+      hw₁c hw₂c hwpc hw₁p hw₂p hwpp hw₁l hw₂l hwpl hs₁ hs₂ hsp
+
 end LPVErgodicCell
 
 /-! ## Section 5: Unconditional `d`-D Quantitative Periodic Homogenization (`O(ε^{1/3})` Rate) -/
@@ -2674,15 +2750,6 @@ section QuantitativeHomogenization
 
 variable {d : ℕ}
 
-/-- **Quantitative Periodic Homogenization Rate (`O(ε^{1/3})`, Capuzzo-Dolcetta–Ishii 2001):**
-for arbitrary `d : ℕ`, `ℤ^d`-periodic coercive globally-Lipschitz `H`, bounded `L_f`-Lipschitz `f`,
-and any families of bounded viscosity solutions `u_ε` of `u_ε(x) + H(x / ε, Du_ε(x)) = f(x)`
-(`ε ∈ Ioc 0 1`) and `u₀` of `u₀(x) + lpvEffHam H (Du₀(x)) = f(x)` on `ℝ^d` (**zero `hcorr`,
-zero `C¹` corrector, zero `u_ε` Lipschitz hypothesis!**):
-**`∃ C > 0, ∀ ε ∈ Ioc 0 1, ∀ x : Fin d → ℝ, |u_ε x - u₀ x| ≤ C * ε ^ (1 / 3 : ℝ)`!** -/
-@[main_result, cite bardi1997
-  "Chapter VI, O(eps^(1/3)) quantitative periodic homogenization rate"
-  (relation := adapted)]
 private theorem hasFDerivAt_neg_hjNormSq_sub_smul {ε γ : ℝ} (hε : ε ≠ 0) (hγ : γ ≠ 0)
     (xstar zstar : Fin d → ℝ) :
     HasFDerivAt (fun z : Fin d → ℝ ↦ -(1 / (2 * ε * γ)) * hjNormSq (xstar - ε • z))
@@ -2709,6 +2776,15 @@ private theorem hasFDerivAt_neg_hjNormSq_sub_smul {ε γ : ℝ} (hε : ε ≠ 0)
 
 set_option maxHeartbeats 800000 in
 -- Long two-sided Evans perturbed test-function proof (upper and lower halves in one theorem).
+/-- **Quantitative Periodic Homogenization Rate (`O(ε^{1/3})`, Capuzzo-Dolcetta–Ishii 2001):**
+for arbitrary `d : ℕ`, `ℤ^d`-periodic coercive globally-Lipschitz `H`, bounded `L_f`-Lipschitz `f`,
+and any families of bounded viscosity solutions `u_ε` of `u_ε(x) + H(x / ε, Du_ε(x)) = f(x)`
+(`ε ∈ Ioc 0 1`) and `u₀` of `u₀(x) + lpvEffHam H (Du₀(x)) = f(x)` on `ℝ^d` (**zero `hcorr`,
+zero `C¹` corrector, zero `u_ε` Lipschitz hypothesis!**):
+**`∃ C > 0, ∀ ε ∈ Ioc 0 1, ∀ x : Fin d → ℝ, |u_ε x - u₀ x| ≤ C * ε ^ (1 / 3 : ℝ)`!** -/
+@[main_result, cite bardi1997
+  "Chapter VI, O(eps^(1/3)) quantitative periodic homogenization rate"
+  (relation := adapted)]
 theorem homogenization_rate_discounted
     {H : (Fin d → ℝ) → (Fin d → ℝ) → ℝ} {f : (Fin d → ℝ) → ℝ}
     {uε : ℝ → (Fin d → ℝ) → ℝ} {u₀ : (Fin d → ℝ) → ℝ}
@@ -2749,7 +2825,8 @@ theorem homogenization_rate_discounted
       lpv_cell_problem_exists hMcell_nn hLc hH_cont hH_per (hH_bdd_p p₁ hp₁) (hcoerc_cell p₁ hp₁)
     obtain ⟨c₂, w₂, _, hw₂c, hw₂p, _, hw₂l, hs₂⟩ :=
       lpv_cell_problem_exists hMcell_nn hLc hH_cont hH_per (hH_bdd_p p₂ hp₂) (hcoerc_cell p₂ hp₂)
-    exact lpvEffHam_lipschitz hLc hH_cont hH_lip_p hw₁c hw₂c hw₁p hw₂p hw₁l hw₂l hs₁ hs₂
+    exact lpvEffHam_lipschitz_of_corrector hLc hH_cont hH_lip_p
+      hw₁c hw₂c hw₁p hw₂p hw₁l hw₂l hs₁ hs₂
   set B_v := L_c * Real.sqrt (d : ℝ)
   have hBv_nn : 0 ≤ B_v := by positivity
   set C₁ := Real.sqrt (4 * B_v)
@@ -3581,16 +3658,36 @@ theorem homogenization_rate_discounted
   exact abs_le.mpr ⟨by linarith, hupper⟩
 
 /-- **Qualitative Uniform Convergence Corollary:** `u_ε → u₀` uniformly on all of `ℝ^d` as
-`ε → 0⁺` (immediate consequence of `homogenization_rate_discounted`). -/
+`ε → 0⁺`, deduced directly from `homogenization_rate_discounted` under the PDE hypotheses
+(zero `hrate`, zero `hcorr`). -/
 @[main_result, cite bardi1997
   "Chapter VI, Uniform convergence for periodic homogenization"
   (relation := adapted)]
 theorem homogenization_tendstoUniformly
-    {_H : (Fin d → ℝ) → (Fin d → ℝ) → ℝ} {_f : (Fin d → ℝ) → ℝ}
+    {H : (Fin d → ℝ) → (Fin d → ℝ) → ℝ} {f : (Fin d → ℝ) → ℝ}
     {uε : ℝ → (Fin d → ℝ) → ℝ} {u₀ : (Fin d → ℝ) → ℝ}
-    {C : ℝ} (_hC : 0 < C)
-    (hrate : ∀ ε ∈ Ioc (0 : ℝ) 1, ∀ x : Fin d → ℝ, |uε ε x - u₀ x| ≤ C * ε ^ (1 / 3 : ℝ)) :
+    {L_H L_f M_u L_0 L_c M_H0 : ℝ}
+    (hLH : 0 ≤ L_H) (hLf : 0 ≤ L_f) (hMu : 0 ≤ M_u) (hL0 : 0 ≤ L_0)
+    (hLc : 0 ≤ L_c) (hMH0 : 0 ≤ M_H0)
+    (hH_cont : Continuous (Function.uncurry H))
+    (hH_per : ∀ q, IsPeriodicZd (fun y ↦ H y q))
+    (hH_lip : ∀ y₁ y₂ q₁ q₂,
+      |H y₁ q₁ - H y₂ q₂| ≤ L_H * (hjNorm (y₁ - y₂) + hjNorm (q₁ - q₂)))
+    (hH_bdd0 : ∀ y, |H y 0| ≤ M_H0)
+    (hcoerc_cell : ∀ p : Fin d → ℝ, hjNorm p ≤ 2 * L_0 + 2 →
+      ∀ y q, H y (p + q) ≤ M_H0 + L_H * (2 * L_0 + 2) → hjNorm q ≤ L_c)
+    (hu₀_cont : Continuous u₀) (hu₀_bdd : ∀ x, |u₀ x| ≤ M_u)
+    (hu₀_lip : ∀ x y, |u₀ x - u₀ y| ≤ L_0 * hjNorm (x - y))
+    (huε_cont : ∀ ε ∈ Ioc (0 : ℝ) 1, Continuous (uε ε))
+    (huε_bdd : ∀ ε ∈ Ioc (0 : ℝ) 1, ∀ x, |uε ε x| ≤ M_u)
+    (hf_lip : ∀ x y, |f x - f y| ≤ L_f * hjNorm (x - y))
+    (hu₀_sol : IsViscSol (fun x r p ↦ r + lpvEffHam H p - f x) u₀)
+    (huε_sol : ∀ ε ∈ Ioc (0 : ℝ) 1,
+      IsViscSol (fun x r p ↦ r + H ((ε⁻¹) • x) p - f x) (uε ε)) :
     TendstoUniformly uε u₀ (𝓝[>] 0) := by
+  obtain ⟨C, _, hrate⟩ := homogenization_rate_discounted hLH hLf hMu hL0 hLc hMH0
+    hH_cont hH_per hH_lip hH_bdd0 hcoerc_cell hu₀_cont hu₀_bdd hu₀_lip huε_cont huε_bdd
+    hf_lip hu₀_sol huε_sol
   rw [Metric.tendstoUniformly_iff]
   intro δ hδ
   have hlim : Tendsto (fun ε : ℝ ↦ C * ε ^ (1 / 3 : ℝ)) (𝓝[>] 0) (𝓝 0) := by

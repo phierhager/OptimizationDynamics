@@ -59,4 +59,28 @@ example {u : (Fin 4 → ℝ) → ℝ} (hu : ContDiff ℝ 1 u) (hcs : HasCompactS
 example : (3 : ℝ) / sobolevConj 3 2 = (3 : ℝ) / 2 - 1 :=
   sobolevConj_scaling_exponent (by decide) (by norm_num) (by norm_num)
 
+/-- **Dimension `d = 1` full `W^{1,1}(ℝ) ↪ L^∞(ℝ)` Sobolev embedding** (no `ContDiff`!). -/
+example {u : (Fin 1 → ℝ) → ℝ} {g : Fin 1 → (Fin 1 → ℝ) → ℝ} (hu : MemW1p 1 u g) :
+    ∀ᵐ x : Fin 1 → ℝ, ‖u x‖ₑ ≤ ENNReal.ofReal (1 / 2 : ℝ) * ∫⁻ y : Fin 1 → ℝ, ‖g 0 y‖ₑ :=
+  gns_d1_p1_w11_linfty hu
+
+/-- **Full `W^{1,1}(ℝ²)` GNS embedding** (no `ContDiff`, no `HasCompactSupport`, const `1 / 4`). -/
+example {u : (Fin 2 → ℝ) → ℝ} {g : Fin 2 → (Fin 2 → ℝ) → ℝ} (hu : MemW1p 1 u g) :
+    (∫⁻ x : Fin 2 → ℝ, ‖u x‖ₑ ^ (2 : ℝ)) ^ (1 / 2 : ℝ) ≤
+      ENNReal.ofReal (1 / 4 : ℝ) * ∑ i : Fin 2, ∫⁻ x : Fin 2 → ℝ, ‖g i x‖ₑ := by
+  have h := gns_p1_w11_sum_le (n := 0) hu
+  convert h using 3 <;> norm_num
+
+/-- **Full `H¹(ℝ³) ↪ L⁶(ℝ³)` GNS embedding** (no `ContDiff`, no `HasCompactSupport`). -/
+example {u : (Fin 3 → ℝ) → ℝ} {g : Fin 3 → (Fin 3 → ℝ) → ℝ} (hu : MemW1p 2 u g) :
+    (∫⁻ x : Fin 3 → ℝ, ‖u x‖ₑ ^ (6 : ℝ)) ^ (1 / 6 : ℝ) ≤
+      ENNReal.ofReal (2 / 3 : ℝ) *
+        ∑ i : Fin 3, (∫⁻ x : Fin 3 → ℝ, ‖g i x‖ₑ ^ (2 : ℝ)) ^ (1 / 2 : ℝ) := by
+  have h := gns_lp_w1p_lintegral (n := 1) (p := 2) (by norm_num) (by norm_num) hu
+  have hpS : sobolevConj 3 2 = 6 := by unfold sobolevConj; norm_num
+  have hγ : gnsGamma 3 2 = 4 := by unfold gnsGamma; norm_num
+  simp only [hpS, hγ] at h
+  norm_num at h ⊢
+  exact h
+
 end GagliardoNirenbergSobolevTests

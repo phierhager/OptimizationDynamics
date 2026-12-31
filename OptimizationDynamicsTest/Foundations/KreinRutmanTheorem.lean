@@ -6,6 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 import OptimizationDynamics.Foundations.Analysis.Normed.KreinRutmanTheorem
 import OptimizationDynamics.Foundations.Analysis.Normed.RieszSchauderFredholm
 import Mathlib.Analysis.Matrix.Normed
+import Mathlib.Analysis.Normed.Lp.lpSpace
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Topology.ContinuousMap.Compact
@@ -18,21 +19,25 @@ Verifies:
 1. **Classical Perron–Frobenius Theorem (`perron_frobenius_pos_matrix`)**:
    for arbitrary `n ≥ 1` and ANY entrywise strictly positive real matrix
    `A : Matrix (Fin n) (Fin n) ℝ` (`∀ i j, 0 < A i j`), yields positive spectral radius `r`,
-   a strictly positive eigenvector `∀ i, 0 < v i`, algebraic/geometric simplicity
-   dual eigenvector with `finrank ker (r • 1 - A*) = 1`, and uniqueness of the positive eigenpair.
+   a strictly positive eigenvector `∀ i, 0 < v i`, algebraic/geometric simplicity,
+   dual eigenvector with `finrank ker (r • 1 - A*) = 1` and algebraic simplicity, and uniqueness.
 2. **Infinite-Dimensional Jentzsch Integral Operator (`jentzsch_integral_operator`)**:
    on `C(Icc (0 : ℝ) 1, ℝ)` with strictly positive continuous kernel `k(x, y) = 1 + x * y`,
    compactness is proved via Arzelà–Ascoli (`BoundedContinuousFunction.arzela_ascoli`), and
-   `krein_rutman_strong` yields a strictly positive eigenfunction, simple principal eigenvalue,
-   strictly positive dual eigenvector, and uniqueness of the positive eigenpair.
-3. **Counterexample (`diag_one_one_not_simple`)**:
+   `krein_rutman_strong` yields a strictly positive eigenfunction, algebraically simple principal
+   eigenvalue, strictly positive dual eigenvector, and uniqueness of the positive eigenpair.
+3. **Non-Solid Total Cone Test (`total_cone_l2_krein_rutman_test`)**:
+   on `ℓ²(ℕ, ℝ)` with nonnegative cone `nonnegL2`, proves `interior nonnegL2 = ∅`,
+   `closure (nonnegL2 - nonnegL2) = Set.univ`, and applies `krein_rutman_weak` to a rank-1
+   compact positive operator with `opSpecRadius = 1`.
+4. **Counterexample (`diag_one_one_not_simple`)**:
    the identity operator `diag(1, 1)` on `Fin 2 → ℝ` is compact and positive on the nonnegative
    orthant with `opSpecRadius = 1 > 0`, fails strong positivity, and has `finrank ker = 2 ≠ 1`
    with two linearly independent positive eigenvectors.
 -/
 
 open Metric Set Filter Topology Module MeasureTheory
-open scoped BigOperators Matrix ContinuousMap BoundedContinuousFunction
+open scoped BigOperators Matrix ContinuousMap BoundedContinuousFunction Pointwise ENNReal
 open OptimizationDynamics.Foundations.Analysis.Normed.KreinRutmanTheorem
 open OptimizationDynamics.Foundations.Analysis.Normed.RieszSchauderFredholm
 
@@ -105,13 +110,21 @@ theorem perron_frobenius_pos_matrix {n : ℕ} (hn : 1 ≤ n)
         A *ᵥ v = r • v ∧
         Module.finrank ℝ (LinearMap.ker (r • (1 : (Fin n → ℝ) →L[ℝ] (Fin n → ℝ)) - T).toLinearMap)
           = 1 ∧
+        LinearMap.ker (((r • (1 : (Fin n → ℝ) →L[ℝ] (Fin n → ℝ)) - T).toLinearMap) ^ 2) =
+          LinearMap.ker (r • (1 : (Fin n → ℝ) →L[ℝ] (Fin n → ℝ)) - T).toLinearMap ∧
         (∃ φ ∈ dualCone (nonnegOrthant n),
           (∀ x ∈ nonnegOrthant n, x ≠ 0 → 0 < φ x) ∧
           clmDual T φ = r • φ ∧
           Module.finrank ℝ
             (LinearMap.ker
               (r • (1 : StrongDual ℝ (Fin n → ℝ) →L[ℝ] StrongDual ℝ (Fin n → ℝ)) -
-                clmDual T).toLinearMap) = 1) ∧
+                clmDual T).toLinearMap) = 1 ∧
+          LinearMap.ker
+            (((r • (1 : StrongDual ℝ (Fin n → ℝ) →L[ℝ] StrongDual ℝ (Fin n → ℝ)) -
+                clmDual T).toLinearMap) ^ 2) =
+            LinearMap.ker
+              (r • (1 : StrongDual ℝ (Fin n → ℝ) →L[ℝ] StrongDual ℝ (Fin n → ℝ)) -
+                clmDual T).toLinearMap) ∧
         (∀ w : Fin n → ℝ, (∀ i, 0 ≤ w i) → w ≠ 0 → ∀ μ : ℝ, A *ᵥ w = μ • w →
           μ = r ∧ ∃ c : ℝ, 0 < c ∧ w = c • v) := by
   have : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
@@ -135,9 +148,9 @@ theorem perron_frobenius_pos_matrix {n : ℕ} (hn : 1 ≤ n)
     change 0 < ∑ j : Fin n, A i j * x j
     exact lt_of_lt_of_le (mul_pos (hA i j₀) hj₀)
       (Finset.single_le_sum (fun j _ ↦ mul_nonneg (hA i j).le (hx j)) (Finset.mem_univ j₀))
-  obtain ⟨hr, v, hv_int, hv_eig, hfin, hdual, huniq⟩ :=
+  obtain ⟨hr, v, hv_int, hv_eig, hfin, halg, hdual, huniq⟩ :=
     krein_rutman_strong (salient_nonnegOrthant n) hK_ne hcomp hstr
-  exact ⟨hr, v, mem_interior_nonnegOrthant_iff.mp hv_int, hv_eig, hfin, hdual, huniq⟩
+  exact ⟨hr, v, mem_interior_nonnegOrthant_iff.mp hv_int, hv_eig, hfin, halg, hdual, huniq⟩
 
 end PerronFrobenius
 
@@ -391,13 +404,22 @@ theorem jentzsch_integral_operator :
         jentzschOp v = r • v ∧
         Module.finrank ℝ
           (LinearMap.ker (r • (1 : C(UnitI, ℝ) →L[ℝ] C(UnitI, ℝ)) - jentzschOp).toLinearMap) = 1 ∧
+        LinearMap.ker
+          (((r • (1 : C(UnitI, ℝ) →L[ℝ] C(UnitI, ℝ)) - jentzschOp).toLinearMap) ^ 2) =
+          LinearMap.ker (r • (1 : C(UnitI, ℝ) →L[ℝ] C(UnitI, ℝ)) - jentzschOp).toLinearMap ∧
         (∃ φ ∈ dualCone nonnegContCone,
           (∀ f ∈ nonnegContCone, f ≠ 0 → 0 < φ f) ∧
           clmDual jentzschOp φ = r • φ ∧
           Module.finrank ℝ
             (LinearMap.ker
               (r • (1 : StrongDual ℝ C(UnitI, ℝ) →L[ℝ] StrongDual ℝ C(UnitI, ℝ)) -
-                clmDual jentzschOp).toLinearMap) = 1) ∧
+                clmDual jentzschOp).toLinearMap) = 1 ∧
+          LinearMap.ker
+            (((r • (1 : StrongDual ℝ C(UnitI, ℝ) →L[ℝ] StrongDual ℝ C(UnitI, ℝ)) -
+                clmDual jentzschOp).toLinearMap) ^ 2) =
+            LinearMap.ker
+              (r • (1 : StrongDual ℝ C(UnitI, ℝ) →L[ℝ] StrongDual ℝ C(UnitI, ℝ)) -
+                clmDual jentzschOp).toLinearMap) ∧
         (∀ w ∈ nonnegContCone, w ≠ 0 → ∀ μ : ℝ, jentzschOp w = μ • w →
           μ = r ∧ ∃ c : ℝ, 0 < c ∧ w = c • v) := by
   have hK_ne : ∃ f ∈ nonnegContCone, f ≠ 0 := by
@@ -439,3 +461,147 @@ theorem diag_one_one_not_simple :
     simp
 
 end Counterexample
+
+section TotalConeL2
+
+/-- The Hilbert sequence space `ℓ²(ℕ, ℝ)`. -/
+abbrev L2Seq : Type := lp (fun _ : ℕ ↦ ℝ) 2
+
+/-- The nonnegative cone `{x ∈ ℓ²(ℕ, ℝ) | ∀ n, 0 ≤ x n}` as a `ProperCone ℝ L2Seq`. -/
+def nonnegL2 : ProperCone ℝ L2Seq where
+  carrier := {x | ∀ n : ℕ, 0 ≤ x.1 n}
+  add_mem' hx hy n := add_nonneg (hx n) (hy n)
+  zero_mem' _ := le_rfl
+  smul_mem' c _ hx n := mul_nonneg c.2 (hx n)
+  isClosed' := by
+    have : {x : L2Seq | ∀ n : ℕ, 0 ≤ x.1 n} = ⋂ n : ℕ, {x : L2Seq | 0 ≤ x.1 n} := by
+      ext x; simp
+    rw [this]
+    refine isClosed_iInter fun n ↦ ?_
+    change IsClosed ((lp.evalCLM ℝ (fun _ : ℕ ↦ ℝ) 2 n) ⁻¹' Ici (0 : ℝ))
+    exact isClosed_Ici.preimage (lp.evalCLM ℝ (fun _ : ℕ ↦ ℝ) 2 n).continuous
+
+/-- **Non-solid total-cone Krein–Rutman test on `ℓ²(ℕ, ℝ)`**:
+`nonnegL2` is salient and total (`closure (K - K) = univ`, in fact `K - K = univ`), yet has
+**empty interior** (`interior nonnegL2 = ∅`). Applying `krein_rutman_weak` to the compact positive
+rank-1 projection `T x := x 0 • e₀` (`opSpecRadius T = 1 > 0`) yields nonzero primal and dual
+eigenvectors in `nonnegL2` and `dualCone nonnegL2`. -/
+theorem total_cone_l2_krein_rutman_test :
+    let e₀ : L2Seq := lp.single 2 (0 : ℕ) (1 : ℝ)
+    let T : L2Seq →L[ℝ] L2Seq := (lp.evalCLM ℝ (fun _ : ℕ ↦ ℝ) 2 0).smulRight e₀
+    interior (nonnegL2 : Set L2Seq) = ∅ ∧
+      closure ((nonnegL2 : Set L2Seq) - (nonnegL2 : Set L2Seq)) = Set.univ ∧
+      (∃ v ∈ nonnegL2, v ≠ 0 ∧ T v = opSpecRadius T • v) ∧
+      (∃ φ ∈ dualCone nonnegL2, φ ≠ 0 ∧ clmDual T φ = opSpecRadius T • φ) := by
+  let e₀ : L2Seq := lp.single 2 (0 : ℕ) (1 : ℝ)
+  let T : L2Seq →L[ℝ] L2Seq := (lp.evalCLM ℝ (fun _ : ℕ ↦ ℝ) 2 0).smulRight e₀
+  have hsal : (nonnegL2 : ConvexCone ℝ L2Seq).Salient := fun x hx hx0 hnx ↦ by
+    apply hx0; ext n
+    have h1 : 0 ≤ x.1 n := hx n
+    have h2 : 0 ≤ -x.1 n := hnx n
+    change x.1 n = 0
+    linarith
+  have hempty : interior (nonnegL2 : Set L2Seq) = ∅ := by
+    refine eq_empty_of_forall_notMem fun x hx ↦ ?_
+    obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp isOpen_interior x hx
+    have h2 : (0 : ℝ) < (2 : ℝ≥0∞).toReal := by norm_num
+    have hsum : Summable (fun n : ℕ ↦ ‖x.1 n‖ ^ (2 : ℝ)) := by
+      simpa [show (2 : ℝ≥0∞).toReal = 2 by norm_num] using (memℓp_gen_iff h2).mp x.2
+    have ht0 : Tendsto (fun n : ℕ ↦ ‖x.1 n‖ ^ (2 : ℝ)) atTop (𝓝 0) := hsum.tendsto_atTop_zero
+    have hev : ∀ᶠ n : ℕ in atTop, ‖x.1 n‖ ^ (2 : ℝ) < (ε / 2) ^ (2 : ℝ) :=
+      ht0.eventually (gt_mem_nhds (by positivity))
+    obtain ⟨N, hN⟩ := hev.exists
+    have hlt : |x.1 N| < ε / 2 := by
+      have hsq : |x.1 N| ^ (2 : ℝ) < (ε / 2) ^ (2 : ℝ) := by simpa [Real.norm_eq_abs] using hN
+      have hr := Real.rpow_lt_rpow (by positivity) hsq (show (0 : ℝ) < 1 / 2 by norm_num)
+      simpa only [← Real.rpow_mul (abs_nonneg _), ← Real.rpow_mul (by positivity : 0 ≤ ε / 2),
+        show (2 : ℝ) * (1 / 2) = 1 by norm_num, Real.rpow_one] using hr
+    let y : L2Seq := x - (ε / 2) • lp.single 2 N (1 : ℝ)
+    have hdist : dist y x < ε := by
+      rw [dist_eq_norm]
+      have hsub : y - x = -((ε / 2) • lp.single 2 N (1 : ℝ)) := by dsimp [y]; abel
+      rw [hsub, norm_neg, norm_smul, Real.norm_of_nonneg (by positivity),
+        lp.norm_single (by norm_num : (0 : ℝ≥0∞) < 2), norm_one, mul_one]
+      linarith
+    have hym : y ∈ nonnegL2 := interior_subset (hball hdist)
+    have hyn : 0 ≤ y.1 N := hym N
+    have hyval : y.1 N = x.1 N - ε / 2 := by
+      dsimp [y]
+      change x.1 N - (ε / 2) * (lp.single 2 N (1 : ℝ) : L2Seq).1 N = x.1 N - ε / 2
+      simp
+    rw [hyval] at hyn
+    linarith [(abs_lt.mp hlt).2]
+  have htotal : closure ((nonnegL2 : Set L2Seq) - (nonnegL2 : Set L2Seq)) = Set.univ := by
+    refine eq_univ_of_forall fun x ↦ subset_closure ?_
+    have h2 : (0 : ℝ) < (2 : ℝ≥0∞).toReal := by norm_num
+    have hmem_pos : Memℓp (fun n : ℕ ↦ max (x.1 n) 0) 2 := by
+      rw [memℓp_gen_iff h2]
+      refine Summable.of_nonneg_of_le (fun _ ↦ by positivity) (fun n ↦ ?_)
+        ((memℓp_gen_iff h2).mp x.2)
+      refine Real.rpow_le_rpow (norm_nonneg _) ?_ h2.le
+      rw [Real.norm_of_nonneg (le_max_right _ _), Real.norm_eq_abs]
+      exact max_le (le_abs_self _) (abs_nonneg _)
+    have hmem_neg : Memℓp (fun n : ℕ ↦ max (-x.1 n) 0) 2 := by
+      rw [memℓp_gen_iff h2]
+      refine Summable.of_nonneg_of_le (fun _ ↦ by positivity) (fun n ↦ ?_)
+        ((memℓp_gen_iff h2).mp x.2)
+      refine Real.rpow_le_rpow (norm_nonneg _) ?_ h2.le
+      rw [Real.norm_of_nonneg (le_max_right _ _), Real.norm_eq_abs]
+      exact max_le (neg_le_abs _) (abs_nonneg _)
+    refine ⟨⟨fun n ↦ max (x.1 n) 0, hmem_pos⟩, fun n ↦ le_max_right _ _,
+      ⟨fun n ↦ max (-x.1 n) 0, hmem_neg⟩, fun n ↦ le_max_right _ _, ?_⟩
+    ext n
+    change max (x.1 n) 0 - max (-x.1 n) 0 = x.1 n
+    rcases le_total (x.1 n) 0 with h | h
+    · rw [max_eq_right h, max_eq_left (by linarith)]; ring
+    · rw [max_eq_left h, max_eq_right (by linarith)]; ring
+  have hcomp : IsCompactOperator T := by
+    have hle : LinearMap.range T.toLinearMap ≤ ℝ ∙ e₀ := by
+      rintro _ ⟨x, rfl⟩
+      exact Submodule.mem_span_singleton.mpr ⟨x.1 0, rfl⟩
+    have : FiniteDimensional ℝ (ℝ ∙ e₀) :=
+      Module.Finite.span_of_finite ℝ (Set.finite_singleton e₀)
+    exact isCompactOperator_of_finiteDimensional_range (Submodule.finiteDimensional_of_le hle)
+  have hpos : ∀ x ∈ nonnegL2, T x ∈ nonnegL2 := fun x hx n ↦ by
+    change 0 ≤ (x.1 0 • e₀).1 n
+    by_cases h0 : n = 0
+    · subst h0; simpa [e₀] using hx 0
+    · simp [e₀, h0]
+  have hTe0 : T e₀ = e₀ := by
+    ext m
+    change (lp.evalCLM ℝ (fun _ : ℕ ↦ ℝ) 2 0 e₀) * e₀.1 m = e₀.1 m
+    have heval : lp.evalCLM ℝ (fun _ : ℕ ↦ ℝ) 2 0 e₀ = 1 := by
+      change (lp.single 2 (0 : ℕ) (1 : ℝ) : L2Seq).1 0 = 1
+      simp
+    rw [heval, one_mul]
+  have hpow : ∀ n : ℕ, 1 ≤ n → T ^ n = T := fun n hn ↦ by
+    obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hn
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      rw [show k + 1 + 1 = (k + 1) + 1 by omega, pow_succ', ih (Nat.succ_pos k)]
+      ext x m
+      change (T (x.1 0 • e₀)).1 m = (T x).1 m
+      rw [map_smul, hTe0]; rfl
+  have hnormT : ‖T‖ = 1 := by
+    have he₀ : ‖e₀‖ = 1 := by
+      simp [e₀, lp.norm_single (by norm_num : (0 : ℝ≥0∞) < 2)]
+    refine le_antisymm ?_ ?_
+    · refine ContinuousLinearMap.opNorm_le_bound T zero_le_one fun x ↦ ?_
+      change ‖x.1 0 • e₀‖ ≤ 1 * ‖x‖
+      rw [norm_smul, he₀, mul_one, one_mul]
+      exact lp.norm_apply_le_norm (by norm_num : (2 : ℝ≥0∞) ≠ 0) x 0
+    · have h := T.le_opNorm e₀
+      rwa [hTe0, he₀, mul_one] at h
+  have hr : opSpecRadius T = 1 := by
+    have ht := tendsto_pow_norm_rpow_inv T
+    have hc : Tendsto (fun n : ℕ ↦ ‖T ^ (n + 1)‖ ^ (((n : ℝ) + 1)⁻¹)) atTop (𝓝 1) := by
+      have : (fun n : ℕ ↦ ‖T ^ (n + 1)‖ ^ (((n : ℝ) + 1)⁻¹)) = fun _ ↦ (1 : ℝ) := funext fun n ↦ by
+        rw [hpow (n + 1) (Nat.succ_pos n), hnormT, Real.one_rpow]
+      rw [this]; exact tendsto_const_nhds
+    exact tendsto_nhds_unique ht hc
+  have hr_pos : 0 < opSpecRadius T := by rw [hr]; norm_num
+  have hkr := krein_rutman_weak hsal htotal hcomp hpos hr_pos
+  exact ⟨hempty, htotal, hkr.1, hkr.2⟩
+
+end TotalConeL2

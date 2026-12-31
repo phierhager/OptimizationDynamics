@@ -19,6 +19,8 @@ noncomputable section
 
 open OptimizationDynamics.Probability.BrownianReflectionAndLIL
 open OptimizationDynamics.Probability.BrownianHittingLaplace
+open MeasureTheory
+open scoped NNReal
 
 namespace OptimizationDynamicsTest.Probability.BrownianHittingLaplace
 
@@ -44,5 +46,19 @@ theorem mean_hit_one_top :
 theorem arcsine_conv_five :
     ∫ s in Set.Ioo (0 : ℝ) 5, (Real.pi * Real.sqrt (s * (5 - s)))⁻¹ = 1 :=
   arcsine_last_zero_conv (by norm_num)
+
+/-- Unconditional hitting-time Laplace transform on `wienerMeasure` at `(a, λ) = (1, 1/2)`. -/
+theorem wiener_laplace_one_half :
+    ∫ ω : C(ℝ≥0, ℝ),
+      (if bmHitTime 1 ω = ⊤ then 0 else Real.exp (-(1 / 2) * (bmHitTime 1 ω).toReal))
+      ∂ProbabilityTheory.wienerMeasure = Real.exp (-1) := by
+  have h := wiener_hitting_laplace_eq (a := 1) (lam := 1 / 2) one_pos (by norm_num)
+  norm_num at h ⊢; exact h
+
+/-- Almost-sure finiteness and infinite mean of `bmHitTime 1` on `wienerMeasure`. -/
+theorem wiener_hit_one_finite_inf_mean :
+    ProbabilityTheory.wienerMeasure {ω : C(ℝ≥0, ℝ) | bmHitTime 1 ω < ⊤} = 1 ∧
+    ∫⁻ ω : C(ℝ≥0, ℝ), bmHitTime 1 ω ∂ProbabilityTheory.wienerMeasure = ⊤ :=
+  ⟨wiener_hitting_time_lt_top_ae one_pos, wiener_hitting_mean_eq_top one_pos⟩
 
 end OptimizationDynamicsTest.Probability.BrownianHittingLaplace

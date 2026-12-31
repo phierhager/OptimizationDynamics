@@ -23,6 +23,7 @@ Instantiates:
 noncomputable section
 
 open OptimizationDynamics.OptimalControl.Stochastic.WienerClarkOcone
+open MeasureTheory
 open scoped NNReal
 
 namespace OptimizationDynamicsTest.OptimalControl.WienerClarkOcone
@@ -52,5 +53,41 @@ theorem chain_rule_two_dir {Ω : Type*} (df : Fin 2 → (Fin 2 → ℝ) → ℝ)
     malliavinDeriv (fun i x ↦ 5 * df i x) h Wvec t ω =
       5 * malliavinDeriv df h Wvec t ω :=
   malliavinDeriv_chain_rule 5 df h Wvec t ω
+
+/-- Scaled Gaussian IBP verified on `f(x) = exp(c x)` under `N(0, 2)`. -/
+theorem gaussian_ibp_var_exp (c : ℝ) :
+    (2 : ℝ) * ∫ x : ℝ, c * Real.exp (c * x) ∂(ProbabilityTheory.gaussianReal 0 2) =
+      ∫ x : ℝ, x * Real.exp (c * x) ∂(ProbabilityTheory.gaussianReal 0 2) := by
+  refine gaussian_ibp_var 2 (C := max 1 |c|) (r := |c|) (by positivity) (abs_nonneg c)
+    (fun x ↦ ((hasDerivAt_id x).const_mul c).exp.congr_deriv (by simp only [id_eq]; ring))
+    (continuous_const.mul (Real.continuous_exp.comp (continuous_const.mul continuous_id)))
+    (fun x ↦ ?_) (fun x ↦ ?_)
+  · rw [abs_of_pos (Real.exp_pos _)]
+    calc Real.exp (c * x) ≤ Real.exp (|c| * |x|) :=
+          Real.exp_le_exp.mpr ((le_abs_self _).trans_eq (abs_mul c x))
+      _ = 1 * Real.exp (|c| * |x|) := (one_mul _).symm
+      _ ≤ max 1 |c| * Real.exp (|c| * |x|) :=
+          mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.exp_pos _).le
+  · rw [abs_mul, abs_of_pos (Real.exp_pos _)]
+    calc |c| * Real.exp (c * x) ≤ |c| * Real.exp (|c| * |x|) :=
+          mul_le_mul_of_nonneg_left
+            (Real.exp_le_exp.mpr ((le_abs_self _).trans_eq (abs_mul c x))) (abs_nonneg c)
+      _ ≤ max 1 |c| * Real.exp (|c| * |x|) :=
+          mul_le_mul_of_nonneg_right (le_max_right _ _) (Real.exp_pos _).le
+
+/-- Unconditional rectangle Malliavin–Itô IBP on `wienerMeasure` for `f(W_T) = exp(W_T)`. -/
+theorem wiener_rect_ibp_exp_unit {T a b : ℝ≥0} (hab : a ≤ b) (hbT : b ≤ T)
+    {A : Set C(ℝ≥0, ℝ)}
+    (hA : MeasurableSet[OptimizationDynamics.wienerFiltration a] A) :
+    ∫ ω in A, Real.exp (ω T) * (ω b - ω a) ∂
+      ProbabilityTheory.wienerMeasure =
+      ((b : ℝ) - (a : ℝ)) * ∫ ω in A, Real.exp (ω T) ∂
+        ProbabilityTheory.wienerMeasure :=
+  wiener_rect_ibp_terminal_fn hab hbT hA (C := 1) (r := 1) zero_le_one zero_le_one
+    Real.hasDerivAt_exp Real.continuous_exp
+    (fun x ↦ by rw [abs_of_pos (Real.exp_pos _), one_mul, one_mul]; exact
+      Real.exp_le_exp.mpr (le_abs_self x))
+    (fun x ↦ by rw [abs_of_pos (Real.exp_pos _), one_mul, one_mul]; exact
+      Real.exp_le_exp.mpr (le_abs_self x))
 
 end OptimizationDynamicsTest.OptimalControl.WienerClarkOcone

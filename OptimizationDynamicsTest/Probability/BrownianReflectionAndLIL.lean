@@ -19,6 +19,8 @@ Verifies exact `arcsinePdf_cdf` at `x = 1/2` (`1/2`) and `x = 1` (`1`), exact
 noncomputable section
 
 open OptimizationDynamics.Probability.BrownianReflectionAndLIL
+open MeasureTheory
+open scoped NNReal
 
 namespace OptimizationDynamicsTest.Probability.BrownianReflectionAndLIL
 
@@ -47,5 +49,28 @@ theorem max_and_hit_normalizations :
 theorem lil_tail_summable_check :
     Summable fun n : ℕ ↦ Real.exp (-(lilThreshold 2 (1 / 10) n) ^ 2 / (2 * (2 : ℝ) ^ n)) :=
   lil_exp_tail_summable (by norm_num) (by norm_num)
+
+/-- Unconditional Doob exponential maximal inequality on `wienerMeasure` at `t = 1, a = 2`. -/
+theorem wiener_max_tail_check :
+    ProbabilityTheory.wienerMeasure {ω : C(ℝ≥0, ℝ) | 2 ≤ bmRunningMax 1 ω} ≤
+      ENNReal.ofReal (Real.exp (-2)) := by
+  have h := wiener_exp_maximal_ineq (t := 1) one_pos (a := 2) (by norm_num)
+  norm_num at h ⊢; exact h
+
+/-- Exact Mills ratio lower bound at `x = 1`. -/
+theorem mills_lower_one :
+    OptimizationDynamics.Probability.SteinSolRegularity.stdPdf 1 / 2 ≤
+      OptimizationDynamics.Probability.SteinSolRegularity.stdPhiBar 1 := by
+  have h := stdPhiBar_lower_mills (x := 1) zero_le_one
+  norm_num at h ⊢; exact h
+
+/-- Full unconditional Khintchine LIL (`limsup = 1` a.s.) on `wienerMeasure`. -/
+theorem wiener_lil_full_check :
+    ∀ᵐ ω : C(ℝ≥0, ℝ) ∂ProbabilityTheory.wienerMeasure,
+      (∀ ε : ℝ, 0 < ε → ∀ᶠ t : ℝ≥0 in Filter.atTop,
+        ω t < (1 + ε) * Real.sqrt (2 * (t : ℝ) * Real.log (Real.log (t : ℝ)))) ∧
+      (∀ ε : ℝ, 0 < ε → ∃ᶠ t : ℝ≥0 in Filter.atTop,
+        (1 - ε) * Real.sqrt (2 * (t : ℝ) * Real.log (Real.log (t : ℝ))) < ω t) :=
+  wiener_khintchine_lil_full
 
 end OptimizationDynamicsTest.Probability.BrownianReflectionAndLIL

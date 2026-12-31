@@ -45,12 +45,13 @@ Three pillars of subadditive ergodic theory built directly on `BirkhoffErgodicTh
      `Integrable (fun x ↦ Real.log ‖cocycleProd A f n x‖) μ` for all `n ≥ 1` and bounded below.
 
 ## References
-* Existing key in `docs/references.bib`: `kallenberg2021`.
+* Existing key in `docs/references.bib`: `kallenberg2021` (3rd ed., Chapter 25: Stationary
+  Processes and Ergodic Theory).
 -/
 
 @[expose] public section
 
-set_option linter.style.longFile 2000
+set_option linter.style.longFile 2200
 
 open Filter MeasureTheory Set Topology
 open scoped ENNReal NNReal
@@ -336,7 +337,7 @@ private lemma ae_eq_comp_of_ae_le_comp {α : Type*} [MeasurableSpace α] {μ : M
 /-- **Fekete's Subadditive Lemma (`EReal` form)**: for any sequence `a : ℕ → ℝ` satisfying
 `a (m + n) ≤ a m + a n` for all `m, n ≥ 1`, `(a n / n : EReal)` converges to
 `⨅ n : {n : ℕ // 1 ≤ n}, (a n / n : EReal)`. -/
-@[main_result, cite kallenberg2021 "Chapter 10 (Fekete's subadditive lemma)"]
+@[main_result, cite kallenberg2021 "Chapter 25 (Fekete's subadditive lemma)"]
 theorem fekete_subadditive_ereal {a : ℕ → ℝ}
     (hsub : ∀ m n : ℕ, 1 ≤ m → 1 ≤ n → a (m + n) ≤ a m + a n) :
     Tendsto (fun n : ℕ ↦ ((a n / (n : ℝ) : ℝ) : EReal)) atTop
@@ -449,7 +450,7 @@ theorem fekete_subadditive_ereal {a : ℕ → ℝ}
 
 /-- **Fekete's Subadditive Lemma (`ℝ` form)**: when `a n / n` is bounded below
 (`∃ C, ∀ n ≥ 1, -C * n ≤ a n`), `a n / n → sInf {a n / n | n ≥ 1}`. -/
-@[main_result, cite kallenberg2021 "Chapter 10 (Fekete's subadditive lemma, real form)"]
+@[main_result, cite kallenberg2021 "Chapter 25 (Fekete's subadditive lemma, real form)"]
 theorem fekete_subadditive_tendsto {a : ℕ → ℝ}
     (hsub : ∀ m n : ℕ, 1 ≤ m → 1 ≤ n → a (m + n) ≤ a m + a n)
     (hbdd : ∃ C : ℝ, ∀ n : ℕ, 1 ≤ n → -C * (n : ℝ) ≤ a n) :
@@ -493,7 +494,7 @@ a.e.-subadditive cocycle `h : ℕ → α → ℝ`, there exists a measurable `f`
 Moreover, whenever `inf_{n ≥ 1} (∫ h n) / n > -∞`, `hStar.toReal` is integrable,
 `h n x / n → (hStar x).toReal` both a.e. and in `L¹(μ)`, and
 `(∫ h n) / n → ∫ (hStar x).toReal ∂μ`. -/
-@[main_result, cite kallenberg2021 "Chapter 10 (Kingman's subadditive ergodic theorem)"]
+@[main_result, cite kallenberg2021 "Chapter 25 (Kingman's subadditive ergodic theorem)"]
 theorem kingman_nonpos_subadditive_ergodic [IsFiniteMeasure μ]
     (hf : MeasurePreserving f μ μ) {h : ℕ → α → ℝ}
     (hh_int : ∀ n : ℕ, 1 ≤ n → Integrable (h n) μ)
@@ -1423,7 +1424,7 @@ for all `m, n ≥ 1`), produces a measurable `f`-invariant `gStar : α → EReal
 everywhere) such that `(g n x / n : EReal) → gStar x` a.e.
 Whenever `∃ C, ∀ n ≥ 1, -C * n ≤ ∫ g n`, `gStar.toReal` is integrable, `g n x / n → gStar.toReal`
 both a.e. and in `L¹(μ)`, and `(∫ g n) / n → ∫ gStar.toReal`. -/
-@[main_result, cite kallenberg2021 "Chapter 10 (Kingman's subadditive ergodic theorem)"]
+@[main_result, cite kallenberg2021 "Chapter 25 (Kingman's subadditive ergodic theorem)"]
 theorem kingman_subadditive_ergodic [IsFiniteMeasure μ]
     (hf : MeasurePreserving f μ μ) {g : ℕ → α → ℝ}
     (hg_int : ∀ n : ℕ, 1 ≤ n → Integrable (g n) μ)
@@ -1596,7 +1597,7 @@ theorem kingman_subadditive_ergodic [IsFiniteMeasure μ]
 `Ergodic f μ`, and integrable a.e.-subadditive cocycle `g : ℕ → α → ℝ` with
 `∃ C, ∀ n ≥ 1, -C * n ≤ ∫ g n`, the normalized cocycle `g n x / n` converges both a.e. and in
 `L¹(μ)` to the constant `sInf {(∫ x, g n x ∂μ) / n | n ≥ 1}`. -/
-@[main_result, cite kallenberg2021 "Chapter 10 (Kingman ergodic theorem for ergodic maps)"]
+@[main_result, cite kallenberg2021 "Chapter 25 (Kingman ergodic theorem for ergodic maps)"]
 theorem kingman_ergodic_ae_const [IsProbabilityMeasure μ]
     (hf : Ergodic f μ) {g : ℕ → α → ℝ}
     (hg_int : ∀ n : ℕ, 1 ≤ n → Integrable (g n) μ)
@@ -1683,11 +1684,12 @@ lemma norm_cocycleProd_le {α R : Type*} [NormedRing R] [NormOneClass R]
 `[NormedRing R] [NormOneClass R]`
 (including matrix algebras `Matrix (Fin d) (Fin d) ℝ` with submultiplicative operator norm):
 for ANY `[MeasurableSpace α]`, `[IsFiniteMeasure μ]`, `MeasurePreserving f μ μ`, and ANY
-for ANY , , ,
+`A : α → R` with `AEStronglyMeasurable (fun x ↦ ‖cocycleProd A f n x‖) μ` for all `n ≥ 1` and
+`Integrable (fun x ↦ Real.posLog ‖A x‖) μ`,
 allowing singular/zero elements (`erealLog 0 = ⊥`) and `∫ log ‖A‖ = -∞`, there exists a
 measurable `f`-invariant top Lyapunov exponent `lyap : α → EReal` (`lyap < ⊤`) such that
 `erealLog ‖cocycleProd A f n x‖ / (n : EReal) → lyap x` a.e. -/
-@[main_result, cite kallenberg2021 "Chapter 10 (Furstenberg–Kesten theorem)"]
+@[main_result, cite kallenberg2021 "Chapter 25 (Furstenberg–Kesten theorem)"]
 theorem furstenberg_kesten_lyapunov {α R : Type*} [MeasurableSpace α] {μ : Measure α}
     [IsFiniteMeasure μ] {f : α → α} (hf : MeasurePreserving f μ μ)
     [NormedRing R] [NormOneClass R] {A : α → R}
@@ -1873,12 +1875,106 @@ theorem furstenberg_kesten_lyapunov {α R : Type*} [MeasurableSpace α] {μ : Me
       (le_antisymm hlimsup (hliminf.trans hll))
   exact ⟨lyap, hlyap_m, hlyap_ne_top, hlyap_inv, hconv⟩
 
+private lemma ae_eq_const_ereal_of_ae_eq_comp_ae {α : Type*} [MeasurableSpace α] {μ : Measure α}
+    [IsProbabilityMeasure μ] {f : α → α} (hf : Ergodic f μ) {φ : α → EReal}
+    (hφ : Measurable φ) (hinv : φ ∘ f =ᵐ[μ] φ) :
+    ∃ c : EReal, φ =ᵐ[μ] Function.const α c := by
+  let enc : EReal → ℝ := fun z ↦
+    if z = ⊥ then -2 else if z = ⊤ then 2 else z.toReal / (1 + |z.toReal|)
+  have henc_lt : ∀ r : ℝ, |r / (1 + |r|)| < 1 := fun r ↦ by
+    have hpos : 0 < 1 + |r| := by positivity
+    rw [abs_div, abs_of_pos hpos, div_lt_one hpos]
+    linarith
+  have henc_inj : Function.Injective enc := fun x y hxy ↦ by
+    cases x with
+    | bot =>
+      cases y with
+      | bot => rfl
+      | top => simp [enc] at hxy; norm_num at hxy
+      | coe s =>
+        simp only [enc, ↓reduceIte, EReal.coe_ne_bot, EReal.coe_ne_top, EReal.toReal_coe] at hxy
+        have h1 : |s / (1 + |s|)| = 2 := by rw [← hxy]; norm_num
+        linarith [henc_lt s]
+    | top =>
+      cases y with
+      | bot => simp [enc] at hxy; norm_num at hxy
+      | top => rfl
+      | coe s =>
+        simp only [enc, top_ne_bot, ↓reduceIte, EReal.coe_ne_bot, EReal.coe_ne_top,
+          EReal.toReal_coe] at hxy
+        have h1 : |s / (1 + |s|)| = 2 := by rw [← hxy]; norm_num
+        linarith [henc_lt s]
+    | coe r =>
+      cases y with
+      | bot =>
+        simp only [enc, ↓reduceIte, EReal.coe_ne_bot, EReal.coe_ne_top, EReal.toReal_coe] at hxy
+        have h1 : |r / (1 + |r|)| = 2 := by rw [hxy]; norm_num
+        linarith [henc_lt r]
+      | top =>
+        simp only [enc, top_ne_bot, ↓reduceIte, EReal.coe_ne_bot, EReal.coe_ne_top,
+          EReal.toReal_coe] at hxy
+        have h1 : |r / (1 + |r|)| = 2 := by rw [hxy]; norm_num
+        linarith [henc_lt r]
+      | coe s =>
+        simp only [enc, EReal.coe_ne_bot, EReal.coe_ne_top, ↓reduceIte, EReal.toReal_coe] at hxy
+        have hpr : 0 < 1 + |r| := by positivity
+        have hps : 0 < 1 + |s| := by positivity
+        have hmul : r * (1 + |s|) = s * (1 + |r|) := (div_eq_div_iff hpr.ne' hps.ne').mp hxy
+        have hr_sgn : 0 ≤ r ↔ 0 ≤ s := by
+          constructor <;> intro h
+          · nlinarith [mul_nonneg h hps.le]
+          · nlinarith [mul_nonneg h hpr.le]
+        congr 1
+        by_cases hr : 0 ≤ r
+        · have hs : 0 ≤ s := hr_sgn.mp hr
+          rw [abs_of_nonneg hr, abs_of_nonneg hs] at hmul; linarith
+        · have hs : s < 0 := not_le.mp (mt hr_sgn.mpr hr)
+          rw [abs_of_neg (not_le.mp hr), abs_of_neg hs] at hmul; linarith
+  have henc_m : Measurable enc := by
+    refine Measurable.ite (measurableSet_singleton ⊥) measurable_const ?_
+    refine Measurable.ite (measurableSet_singleton ⊤) measurable_const ?_
+    exact measurable_ereal_toReal.div
+      (measurable_const.add (continuous_abs.measurable.comp measurable_ereal_toReal))
+  have hinv_r : (enc ∘ φ) ∘ f =ᵐ[μ] (enc ∘ φ) := hinv.mono fun x hx ↦ congrArg enc hx
+  obtain ⟨c₀, hc₀⟩ := hf.ae_eq_const_of_ae_eq_comp_ae (henc_m.comp hφ).aestronglyMeasurable hinv_r
+  obtain ⟨x₀, hx₀⟩ := hc₀.exists
+  refine ⟨φ x₀, hc₀.mono fun x hx ↦ henc_inj ?_⟩
+  exact hx.trans hx₀.symm
+
+/-- **Furstenberg–Kesten Theorem (Ergodic Case, general `EReal` form)**:
+for `[IsProbabilityMeasure μ]`, `Ergodic f μ`, ANY unital normed ring
+`[NormedRing R] [NormOneClass R]`, and ANY `A : α → R` with measurable cocycle norms and
+`Integrable (fun x ↦ Real.posLog ‖A x‖) μ` (allowing singular/zero elements and `lam = ⊥`),
+there exists a deterministic constant `lam : EReal` (`lam < ⊤`) such that
+`erealLog ‖cocycleProd A f n x‖ / (n : EReal) → lam` a.e. -/
+@[main_result, cite kallenberg2021 "Chapter 25 (Ergodic Furstenberg–Kesten theorem, EReal form)"]
+theorem furstenberg_kesten_ergodic_ereal_const {α R : Type*} [MeasurableSpace α] {μ : Measure α}
+    [IsProbabilityMeasure μ] {f : α → α} (hf : Ergodic f μ)
+    [NormedRing R] [NormOneClass R] {A : α → R}
+    (hA_m : ∀ n : ℕ, 1 ≤ n → AEStronglyMeasurable (fun x ↦ ‖cocycleProd A f n x‖) μ)
+    (hA_int : Integrable (fun x ↦ Real.posLog ‖A x‖) μ) :
+    ∃ lam : EReal,
+      lam ≠ ⊤ ∧
+      (∀ᵐ x ∂μ, Tendsto (fun n : ℕ ↦ erealLog ‖cocycleProd A f n x‖ / (n : EReal))
+        atTop (𝓝 lam)) := by
+  obtain ⟨lyap, hlyap_m, hlyap_ne_top, hlyap_inv, hconv⟩ :=
+    furstenberg_kesten_lyapunov hf.toMeasurePreserving hA_m hA_int
+  obtain ⟨lam, hlam⟩ := ae_eq_const_ereal_of_ae_eq_comp_ae hf hlyap_m hlyap_inv
+  obtain ⟨x₀, hx₀⟩ := hlam.exists
+  have hlam_ne_top : lam ≠ ⊤ := by
+    have : lam = lyap x₀ := hx₀.symm
+    exact this ▸ hlyap_ne_top x₀
+  refine ⟨lam, hlam_ne_top, ?_⟩
+  filter_upwards [hconv, hlam] with x hx heq
+  have : lyap x = lam := heq
+  rwa [this] at hx
+
 /-- **Furstenberg–Kesten Theorem (Ergodic Case, finite Lyapunov exponent)**:
 when `[IsProbabilityMeasure μ]`, `Ergodic f μ`, `log ‖cocycleProd A f n‖ ∈ L¹(μ)` for all
 `n ≥ 1`, and `∃ C, ∀ n ≥ 1, -C * n ≤ ∫ log ‖cocycleProd A f n‖`, the normalized log-norms
 converge a.e. and in `L¹(μ)` to the constant top Lyapunov exponent
 `sInf {(∫ x, Real.log ‖cocycleProd A f n x‖ ∂μ) / n | n ≥ 1}`. -/
-@[main_result, cite kallenberg2021 "Chapter 10 (Furstenberg–Kesten ergodic Lyapunov exponent)"]
+@[main_result, cite kallenberg2021 "Chapter 25 (Furstenberg–Kesten ergodic Lyapunov exponent)"]
 theorem furstenberg_kesten_ergodic_const {α R : Type*} [MeasurableSpace α] {μ : Measure α}
     [IsProbabilityMeasure μ] {f : α → α} (hf : Ergodic f μ)
     [NormedRing R] [NormOneClass R] {A : α → R}
@@ -1902,17 +1998,66 @@ section MatrixCorollaries
 
 open scoped Matrix.Norms.Operator
 
+private lemma aestronglyMeasurable_norm_cocycleProd_of_entrywise {α : Type*} [MeasurableSpace α]
+    {μ : Measure α} {f : α → α} (hf : MeasurePreserving f μ μ)
+    {d : ℕ} {A : α → Matrix (Fin d) (Fin d) ℝ}
+    (hA_m : ∀ i j : Fin d, AEMeasurable (fun x ↦ A x i j) μ) :
+    ∀ n : ℕ, 1 ≤ n → AEStronglyMeasurable (fun x ↦ ‖cocycleProd A f n x‖) μ := by
+  have hent : ∀ (n : ℕ) (i j : Fin d),
+      AEMeasurable (fun x ↦ cocycleProd A f n x i j) μ := fun n ↦ by
+    induction n with
+    | zero => intro i j; exact aemeasurable_const
+    | succ n ih =>
+      intro i j
+      have heq : (fun x ↦ cocycleProd A f (n + 1) x i j) =
+          fun x ↦ ∑ k : Fin d, cocycleProd A f n (f x) i k * A x k j := by
+        funext x; simp [cocycleProd, Matrix.mul_apply]
+      rw [heq]
+      have hsum_m : ∀ S : Finset (Fin d),
+          AEMeasurable (fun x ↦ ∑ k ∈ S, cocycleProd A f n (f x) i k * A x k j) μ := fun S ↦ by
+        induction S using Finset.induction_on with
+        | empty => simp
+        | @insert k s hks ihs =>
+          simp_rw [Finset.sum_insert hks]
+          exact (((ih i k).comp_quasiMeasurePreserving hf.quasiMeasurePreserving).mul
+            (hA_m k j)).add ihs
+      exact hsum_m Finset.univ
+  intro n _
+  have hnn : AEMeasurable (fun x ↦ ‖cocycleProd A f n x‖) μ := by
+    have heq : (fun x ↦ ‖cocycleProd A f n x‖) =
+        fun x ↦ (((Finset.univ : Finset (Fin d)).sup
+          fun i : Fin d ↦ ∑ j : Fin d, ‖cocycleProd A f n x i j‖₊ : ℝ≥0) : ℝ) := by
+      funext x; exact Matrix.linfty_opNorm_def (cocycleProd A f n x)
+    rw [heq]
+    have hrow : ∀ (i : Fin d) (S : Finset (Fin d)),
+        AEMeasurable (fun x ↦ ∑ j ∈ S, ‖cocycleProd A f n x i j‖₊) μ := fun i S ↦ by
+      induction S using Finset.induction_on with
+      | empty => simp
+      | @insert j s hjs ihs =>
+        simp_rw [Finset.sum_insert hjs]
+        exact (hent n i j).nnnorm.add ihs
+    have hsup_aux : ∀ S : Finset (Fin d),
+        AEMeasurable (fun x ↦ S.sup
+          fun i : Fin d ↦ ∑ j : Fin d, ‖cocycleProd A f n x i j‖₊) μ := fun S ↦ by
+      induction S using Finset.induction_on with
+      | empty => simp
+      | @insert i s his ihs =>
+        simp_rw [Finset.sup_insert]
+        exact (hrow i Finset.univ).sup ihs
+    exact NNReal.continuous_coe.measurable.comp_aemeasurable (hsup_aux Finset.univ)
+  exact hnn.aestronglyMeasurable
+
 /-- **Classical Furstenberg–Kesten (1960) Theorem for `d × d` Real Matrices**:
 for any nonempty dimension `d` (`[NeZero d]`), measure-preserving `f : α → α` on a finite measure
-space, and matrix cocycle `A : α → Matrix (Fin d) (Fin d) ℝ` with measurable `ℓ^∞` operator norms
-of products and `Integrable (fun x ↦ Real.posLog ‖A x‖) μ` (allowing singular or zero matrices),
-`erealLog ‖A(f^{n-1} x) ⋯ A(x)‖ / n` converges a.e. to an `f`-invariant top Lyapunov exponent
-`lyap x : EReal`. -/
-@[main_result, cite kallenberg2021 "Theorem 10.16 (Furstenberg–Kesten matrix cocycle)"]
+space, and random matrix `A : α → Matrix (Fin d) (Fin d) ℝ` with a.e.-measurable entries and
+`Integrable (fun x ↦ Real.posLog ‖A x‖) μ` (under the `ℓ^∞` operator norm, allowing singular or
+zero matrices), `erealLog ‖A(f^{n-1} x) ⋯ A(x)‖ / n` converges a.e. to an `f`-invariant top
+Lyapunov exponent `lyap x : EReal`. -/
+@[main_result, cite kallenberg2021 "Chapter 25 (Furstenberg–Kesten matrix cocycle)"]
 theorem furstenberg_kesten_matrix_lyapunov {α : Type*} [MeasurableSpace α] {μ : Measure α}
     [IsFiniteMeasure μ] {f : α → α} (hf : MeasurePreserving f μ μ)
     {d : ℕ} [NeZero d] {A : α → Matrix (Fin d) (Fin d) ℝ}
-    (hA_m : ∀ n : ℕ, 1 ≤ n → AEStronglyMeasurable (fun x ↦ ‖cocycleProd A f n x‖) μ)
+    (hA_m : ∀ i j : Fin d, AEMeasurable (fun x ↦ A x i j) μ)
     (hA_int : Integrable (fun x ↦ Real.posLog ‖A x‖) μ) :
     ∃ lyap : α → EReal,
       Measurable lyap ∧
@@ -1920,14 +2065,33 @@ theorem furstenberg_kesten_matrix_lyapunov {α : Type*} [MeasurableSpace α] {μ
       (lyap ∘ f =ᵐ[μ] lyap) ∧
       (∀ᵐ x ∂μ, Tendsto (fun n : ℕ ↦ erealLog ‖cocycleProd A f n x‖ / (n : EReal))
         atTop (𝓝 (lyap x))) :=
-  furstenberg_kesten_lyapunov hf hA_m hA_int
+  furstenberg_kesten_lyapunov hf
+    (aestronglyMeasurable_norm_cocycleProd_of_entrywise hf hA_m) hA_int
 
-/-- **Ergodic Furstenberg–Kesten (1960) Theorem for `d × d` Real Matrices**:
+/-- **Ergodic Furstenberg–Kesten (1960) Theorem for `d × d` Real Matrices (`EReal` form)**:
+when `f : α → α` is ergodic on a probability space, `A : α → Matrix (Fin d) (Fin d) ℝ` has
+a.e.-measurable entries and `Integrable (fun x ↦ Real.posLog ‖A x‖) μ` (allowing singular or zero
+matrices and `lam = ⊥`), `erealLog ‖A(f^{n-1} x) ⋯ A(x)‖ / n` converges a.e. to a deterministic
+top Lyapunov exponent `lam : EReal` with `lam ≠ ⊤`. -/
+@[main_result, cite kallenberg2021 "Chapter 25 (Ergodic Furstenberg–Kesten matrix cocycle, EReal)"]
+theorem furstenberg_kesten_matrix_ergodic_ereal_const {α : Type*} [MeasurableSpace α]
+    {μ : Measure α} [IsProbabilityMeasure μ] {f : α → α} (hf : Ergodic f μ)
+    {d : ℕ} [NeZero d] {A : α → Matrix (Fin d) (Fin d) ℝ}
+    (hA_m : ∀ i j : Fin d, AEMeasurable (fun x ↦ A x i j) μ)
+    (hA_int : Integrable (fun x ↦ Real.posLog ‖A x‖) μ) :
+    ∃ lam : EReal,
+      lam ≠ ⊤ ∧
+      (∀ᵐ x ∂μ, Tendsto (fun n : ℕ ↦ erealLog ‖cocycleProd A f n x‖ / (n : EReal))
+        atTop (𝓝 lam)) :=
+  furstenberg_kesten_ergodic_ereal_const hf
+    (aestronglyMeasurable_norm_cocycleProd_of_entrywise hf.toMeasurePreserving hA_m) hA_int
+
+/-- **Ergodic Furstenberg–Kesten (1960) Theorem for `d × d` Real Matrices (finite `L¹` case)**:
 when `f : α → α` is ergodic on a probability space, `Real.log ‖cocycleProd A f n x‖` is integrable
 with positive norm a.e. for all `n ≥ 1`, and the mean log-norm grows at least linearly below
 (`-C * n ≤ ∫ log ‖cocycleProd A f n x‖`), the normalized log-norm converges a.e. and in `L¹` to
 the deterministic constant `lam = inf_{n ≥ 1} (1/n) ∫ log ‖cocycleProd A f n x‖ dμ`. -/
-@[main_result, cite kallenberg2021 "Theorem 10.16 (Ergodic Furstenberg–Kesten matrix cocycle)"]
+@[main_result, cite kallenberg2021 "Chapter 25 (Ergodic Furstenberg–Kesten matrix cocycle)"]
 theorem furstenberg_kesten_matrix_ergodic_const {α : Type*} [MeasurableSpace α] {μ : Measure α}
     [IsProbabilityMeasure μ] {f : α → α} (hf : Ergodic f μ)
     {d : ℕ} [NeZero d] {A : α → Matrix (Fin d) (Fin d) ℝ}

@@ -33,7 +33,9 @@ example : ∃ C : ℝ, 0 < C ∧ ∀ u : EuclideanSpace ℝ (Fin 2) → ℝ, Con
     (α := 1 / 2) (lam := 1) (Lam := 1) (by norm_num) (by norm_num) (by norm_num) le_rfl
   refine ⟨C, hC, fun u hu hH ↦ h 1 ?_ u hu hH⟩
   refine ⟨by norm_num, le_rfl, Matrix.isSymm_one, fun ξ ↦ ?_⟩
-  simp [Matrix.one_apply]
+  simp only [Fin.sum_univ_two, Fin.isValue, one_mul, Matrix.one_apply_eq, ne_eq, zero_ne_one,
+    not_false_eq_true, Matrix.one_apply_ne, zero_mul, add_zero, one_ne_zero, zero_add]
+  exact ⟨by nlinarith, by nlinarith⟩
 
 /-- Concrete 2D instantiation of `schauder_interior_variable_coeff` for
 `L u(x) = (2 + sin x₀) Δu(x)` on `closedBall 0 1`, `α = 1/2`, `λ = 1`, `Λ = 3`. -/
@@ -51,11 +53,11 @@ example : ∃ C : ℝ, 0 < C ∧ ∀ u : EuclideanSpace ℝ (Fin 2) → ℝ, Con
   have ha_ell : ∀ x ∈ closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1,
       IsUniformEllipticMat 1 3 (fun i j ↦ a i j x) := fun x _ ↦ by
     refine ⟨by norm_num, by norm_num, ?_, fun ξ ↦ ?_⟩
-    · ext i j; simp [a, eq_comm]
+    · ext i j; change a j i x = a i j x; simp [a, eq_comm]
     · have hs := Real.sin_mem_Icc (x.ofLp 0)
       have hval : ∑ i : Fin 2, ∑ j : Fin 2, a i j x * ξ i * ξ j =
           (2 + Real.sin (x.ofLp 0)) * ∑ i : Fin 2, ξ i ^ 2 := by
-        simp [a, Finset.mul_sum]; congr 1; funext i; ring
+        simp [a]; ring
       rw [hval]
       have hsq : 0 ≤ ∑ i : Fin 2, ξ i ^ 2 := Finset.sum_nonneg fun _ _ ↦ sq_nonneg _
       exact ⟨by nlinarith [hs.1], by nlinarith [hs.2]⟩
@@ -80,7 +82,9 @@ example : ∃ C : ℝ, 0 < C ∧ ∀ u : EuclideanSpace ℝ (Fin 2) → ℝ, Con
             _ ≤ (2 : ℝ) ^ (1 : ℝ) :=
                 Real.rpow_le_rpow_of_exponent_le (by norm_num) (by norm_num)
             _ = 2 := Real.rpow_one 2
-        rw [h1]; exact mul_le_mul_of_nonneg_right h2 (Real.rpow_nonneg (norm_nonneg _) _)
+        calc ‖x - y‖ = ‖x - y‖ ^ (1 / 2 : ℝ) * ‖x - y‖ ^ (1 / 2 : ℝ) := h1
+          _ ≤ 2 * ‖x - y‖ ^ (1 / 2 : ℝ) :=
+              mul_le_mul_of_nonneg_right h2 (Real.rpow_nonneg (norm_nonneg _) _)
       exact hlip.trans hp
   have ha_hol : ∀ i j,
       HasHolderBound (1 / 2) (closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1) (a i j) ∧
@@ -110,7 +114,8 @@ example : ∃ C : ℝ, 0 < C ∧ ∀ u : EuclideanSpace ℝ (Fin 2) → ℝ, Con
         refine ⟨hasHolderBound_const _ 0 _, ?_⟩
         unfold holderNorm
         rw [holderSemi_const, add_zero]
-        have hsup : supNormOn (closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1) (fun _ ↦ (0 : ℝ)) = 0 := by
+        have hsup : supNormOn (closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1)
+            (fun _ ↦ (0 : ℝ)) = 0 := by
           unfold supNormOn
           have : (fun _ : EuclideanSpace ℝ (Fin 2) ↦ |(0 : ℝ)|) '' closedBall 0 1 = {0} := by
             ext t; constructor
@@ -161,7 +166,7 @@ example : (1 : ℝ) ≤ (2 * (2 : ℝ) + 13) * 1 ^ 2 / 1 ^ 2 := by
     change fderiv ℝ w x (stdBasis 2 j) = _
     rw [hw_eq, (innerSL ℝ (stdBasis 2 0)).fderiv, innerSL_apply_apply,
       real_inner_comm, inner_stdBasis]
-    simp [stdBasis, Pi.single_apply]
+    simp [stdBasis, eq_comm]
   have hharm : ∀ x ∈ ball (0 : EuclideanSpace ℝ (Fin 2)) 1, coordLap w x = 0 := fun x _ ↦ by
     unfold coordLap coordHess
     simp_rw [show ∀ j, coordDeriv j w = fun _ ↦ if j = 0 then (1 : ℝ) else 0 from
@@ -172,5 +177,52 @@ example : (1 : ℝ) ≤ (2 * (2 : ℝ) + 13) * 1 ^ 2 / 1 ^ 2 := by
   have hg := harmonic_gradient_estimate (d := 2) (w := w) (x₀ := 0) (R := 1) (M := 1)
     zero_lt_one zero_le_one hw_c3 hharm hbd
   simpa [hd1] using hg
+
+/-- Concrete 2D instantiation of `schauder_interior_variable_coeff_full` for the Laplacian
+on `ball 0 1`, bounding the full `C^{2,1/2}` norm on `closedBall 0 (1/4)` from local
+`ContDiffOn ℝ 2 u (ball 0 1)`. -/
+example : ∃ C : ℝ, 0 < C ∧ ∀ u : EuclideanSpace ℝ (Fin 2) → ℝ,
+    ContDiffOn ℝ 2 u (ball (0 : EuclideanSpace ℝ (Fin 2)) 1) →
+    (∀ i j, HasHolderBound (1 / 2) (closedBall (0 : EuclideanSpace ℝ (Fin 2)) (2 * 1 / 3))
+      (coordHess i j u)) →
+    supNormOn (closedBall (0 : EuclideanSpace ℝ (Fin 2)) (1 / 4)) u +
+      gradSupNorm (closedBall (0 : EuclideanSpace ℝ (Fin 2)) (1 / 4)) u +
+      gradHolderSemi (1 / 2) (closedBall (0 : EuclideanSpace ℝ (Fin 2)) (1 / 4)) u +
+      hessSupNorm (closedBall (0 : EuclideanSpace ℝ (Fin 2)) (1 / 4)) u +
+      hessHolderSemi (1 / 2) (closedBall (0 : EuclideanSpace ℝ (Fin 2)) (1 / 4)) u ≤
+      C * (holderNorm (1 / 2) (closedBall (0 : EuclideanSpace ℝ (Fin 2)) (2 * 1 / 3))
+        (varEllipticOp (fun i j _ ↦ if i = j then (1 : ℝ) else 0)
+          (fun _ _ ↦ 0) (fun _ ↦ 0) u) +
+        supNormOn (closedBall (0 : EuclideanSpace ℝ (Fin 2)) (2 * 1 / 3)) u) := by
+  have hconst_le : ∀ v : ℝ, |v| ≤ 1 →
+      HasHolderBound (1 / 2) (closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1) (fun _ ↦ v) ∧
+      holderNorm (1 / 2) (closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1) (fun _ ↦ v) ≤ 1 :=
+    fun v hv ↦ by
+      refine ⟨hasHolderBound_const _ v _, ?_⟩
+      unfold holderNorm
+      rw [holderSemi_const, add_zero]
+      have : supNormOn (closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1) (fun _ ↦ v) = |v| := by
+        unfold supNormOn
+        have heq : (fun _ : EuclideanSpace ℝ (Fin 2) ↦ |v|) '' closedBall 0 1 = {|v|} := by
+          ext t; constructor
+          · rintro ⟨_, _, rfl⟩; simp
+          · rintro rfl; exact ⟨0, mem_closedBall_self zero_le_one, rfl⟩
+        rw [heq, csSup_singleton]
+      rw [this]; exact hv
+  exact schauder_interior_variable_coeff_full (d := 2) (by decide)
+    (α := 1 / 2) (lam := 1) (Lam := 1) (K := 1) (R := 1)
+    (by norm_num) (by norm_num) (by norm_num) le_rfl (by norm_num) (by norm_num)
+    (fun _ _ ↦ ⟨by norm_num, le_rfl,
+      by ext i j; change (if j = i then (1 : ℝ) else 0) = _; simp [eq_comm],
+      fun ξ ↦ by
+        simp only [Fin.sum_univ_two, Fin.isValue, one_mul, ite_mul, zero_mul,
+          Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
+        exact ⟨by nlinarith, by nlinarith⟩⟩)
+    (fun i j ↦ by
+      by_cases hij : i = j
+      · simpa [hij] using hconst_le 1 (by norm_num)
+      · simpa [hij] using hconst_le 0 (by norm_num))
+    (fun _ ↦ hconst_le 0 (by norm_num))
+    (hconst_le 0 (by norm_num))
 
 end OptimizationDynamicsTest.PDE.Elliptic.SchauderC2Alpha

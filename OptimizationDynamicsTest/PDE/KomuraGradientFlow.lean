@@ -76,4 +76,34 @@ theorem softThresh_yosida_abs_le_one {γ : ℝ} (hγ : 0 < γ) (x : ℝ) :
   · rw [h]; norm_num
   · rw [Real.norm_eq_abs, abs_le]; exact ⟨h1, h2⟩
 
+/-- `absSubdiff` (`∂|·|` on `ℝ`) is maximally monotone via its soft-thresholding resolvent. -/
+theorem absSubdiff_isMaximallyMonotone : absSubdiff.IsMaximallyMonotone :=
+  absSubdiff_isMonotone.isMaximallyMonotone_of_isResolvent one_pos (softThresh_isResolvent one_pos)
+
+/-- Concrete end-to-end instantiation of `brezis_komura_gradient_flow` on `∂|·|` starting at
+`x₀ = 2` (`1 ∈ ∂|2|`), with zero assumed `J`, `u`, `hcauchy`, or `hlip` hypotheses: yields
+uniformly convergent Yosida ODE solutions, everywhere right-differentiability with minimal
+section `A⁰`, and a.e. strong inclusion `-u'(t) = A⁰(u(t)) ∈ ∂|u(t)|` on `(0, ∞)`. -/
+theorem absSubdiff_komura_flow_exists :
+    ∃ uLim : ℝ → ℝ,
+      uLim 0 = 2 ∧
+      (∀ s t : ℝ, 0 ≤ s → 0 ≤ t → ‖uLim t - uLim s‖ ≤ |t - s|) ∧
+      (∀ t : ℝ, 0 ≤ t → ∀ w₀ : ℝ, IsMinimalSection absSubdiff (uLim t) w₀ →
+        HasDerivWithinAt uLim (-w₀) (Set.Ici t) t) ∧
+      (∀ᵐ t : ℝ ∂MeasureTheory.volume.restrict (Set.Ioi 0),
+        HasDerivAt uLim (deriv uLim t) t ∧
+          IsMinimalSection absSubdiff (uLim t) (-deriv uLim t)) := by
+  have hv₀ : (1 : ℝ) ∈ absSubdiff 2 := Or.inl ⟨by norm_num, rfl⟩
+  obtain ⟨_, _, uLim, _, _, _, h0, _, _, _, hlip, _, _, _, _, hright, _, hae⟩ :=
+    brezis_komura_gradient_flow absSubdiff_isMaximallyMonotone hv₀
+  exact ⟨uLim, h0, fun s t hs ht ↦ by simpa using hlip s t hs ht, hright, hae⟩
+
+/-- Unique minimal-norm section of `∂|·|` at `0` is `0`. -/
+theorem absSubdiff_minimalSection_zero :
+    IsMinimalSection absSubdiff 0 0 ∧
+      ∀ w : ℝ, IsMinimalSection absSubdiff 0 w → w = 0 := by
+  have hmin : IsMinimalSection absSubdiff 0 0 :=
+    ⟨Or.inr (Or.inr ⟨rfl, by norm_num, by norm_num⟩), fun v _ ↦ by simp⟩
+  exact ⟨hmin, fun w hw ↦ hw.unique absSubdiff_isMaximallyMonotone hmin⟩
+
 end OptimizationDynamics.Test.KomuraGradientFlow

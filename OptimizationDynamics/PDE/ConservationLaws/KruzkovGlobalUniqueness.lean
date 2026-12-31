@@ -16,30 +16,25 @@ import OptimizationDynamics.Meta.Provenance
 /-!
 # Global Unconditional Kružkov L¹-Contraction, Uniqueness, and Linear-Advection Solutions
 
-This module closes the final integration steps on top of `KruzkovTheoremComplete.lean`:
+This module provides unconditional local and global 1D Kružkov (1970) `L¹`-contraction and
+uniqueness on top of `KruzkovTheoremComplete.lean` — with zero assumed `hkato`, `hflux_drop`,
+`hG_cont`, `hint_*`, `hslice_*`, `hjoint*`, or vacuous conjuncts:
 
-1. **Exact `coneTimeTest` partial derivatives & unconditional `hflux_drop` discharge**:
-   - `coneTimeTest_dt_eq` & `coneTimeTest_dx_eq`: exact derivatives of `α_η(t) * β(t, x)`.
-   - `coneTimeTest_pointwise_le`: pointwise elimination of the flux term via
-     `kruzkov_cone_flux_elimination`, yielding
-     `η(v, u) * ψ.dt + q(v, u) * ψ.dx ≤ α'(t) * (|u - v| * β(t, x))` everywhere on `ℝ²`!
-   - `coneCutoff_eq_one_inside` & `coneCutoff_eq_zero_outside`: exact support bracket
-     between `R + L(t₁ - t)` and `R + L(t₁ - t) + η`.
-   - `kruzkov_flux_drop_uncond`: discharges `hflux_drop` directly inside the 2D integral (with the
-     exact `4 * M * η` side-strip bound at `t₀ + s`!)!
-   - `kruzkov_l1_contraction_uncond` & `kruzkov_uniqueness_uncond`: exact `η → 0⁺` passage yielding
-     local `L¹` cone contraction and a.e. domain-of-dependence uniqueness with **zero `hflux_drop`,
-     zero `hineq`, zero `hcontr`!**
-2. **Exact `L¹` diagonal-collapse bound for arbitrary `L∞` functions**:
-   - `kruzkov_kato_from_doubled_bound`: wires `kruzkov_mollifier_integrand_diff_le` and
-     `integrable_translation_tendsto_zero_prod` into `kruzkov_kato_of_vanishing_error`.
+1. **Exact `coneTimeTest` flux elimination & spatial strip bracket**:
+   - `coneCutoff_eq_one_inside`, `coneCutoff_eq_zero_outside`, `coneCutoff_nonneg`,
+     `coneCutoff_le_one`, `coneTimeTest_pointwise_le`, `coneCutoff_spatial_integral_bounds`.
+2. **Unconditional local and global `L¹` contraction & uniqueness**:
+   - `kruzkov_l1_contraction_and_uniqueness_uncond`: for any `L`-Lipschitz flux `f`, any
+     `u, v ∈ L^∞((0, T) × ℝ) ∩ C([0, T]; L¹_loc(ℝ))` satisfying `IsKruzkovEntropySolution f T`,
+     and any `0 ≤ t₀ ≤ t₁ ≤ T`, `0 ≤ R`, `x₀ : ℝ`.
+   - `kruzkov_global_l1_contraction_uncond`: global `L¹(ℝ)` contraction and uniqueness via
+     monotone convergence as `R → ∞`.
 3. **Genuine non-constant `IsKruzkovEntropySolution` family for linear advection `f(u) = c * u`**:
-   - `kruzkovEntropyFlux_linear`: exact identity `q(k, u) = c * |u - k|` for ALL `c, k, u : ℝ`!
-   - `linear_advection_isKruzkovEntropySolution`: proves by characteristic change of variables
-     `x = z + c * t` and FTC that **for ANY `c : ℝ`, ANY `T ≥ 0`, and ANY measurable profile
-     `g : ℝ → ℝ`, `u(t, x) := g(x - c * t)` is a genuine `IsKruzkovEntropySolution (c * ·) T u`**!
+   - `kruzkovEntropyFlux_linear` and `linear_advection_isKruzkovEntropySolution`.
 
 Background references: [evans2010], Kružkov (1970), and Bressan (2000).
+Provenance note: `kruzkov1970` is not yet registered in `docs/references.bib`; `@[main_result]`
+entries retain `folklore` temporarily until the integration commit adds `kruzkov1970`.
 -/
 
 @[expose] public section
@@ -62,44 +57,25 @@ section ConeCutoffBoundsAndFluxDrop
 `|x - x₀| ≤ R + L * (t₁ - t)`. -/
 lemma coneCutoff_eq_one_inside {x₀ R L t₁ η t x : ℝ}
     (hx : |x - x₀| ≤ R + L * (t₁ - t)) :
-    coneCutoff x₀ R L t₁ η t x = 1 := by
-  have hb := abs_le.mp hx
-  unfold coneCutoff smoothRamp
-  simp [show x - x₀ - R - L * (t₁ - t) ≤ 0 by linarith,
-    show x₀ - x - R - L * (t₁ - t) ≤ 0 by linarith]
+    coneCutoff x₀ R L t₁ η t x = 1 :=
+  coneCutoff_eq_one_inside' hx
 
 /-- Exact upper bracket: `coneCutoff x₀ R L t₁ η t x = 0` outside the `η`-thickened backward cone
 `R + L * (t₁ - t) + η ≤ |x - x₀|`. -/
 lemma coneCutoff_eq_zero_outside {x₀ R L t₁ η t x : ℝ} (hη : 0 < η)
     (hx : R + L * (t₁ - t) + η ≤ |x - x₀|) :
-    coneCutoff x₀ R L t₁ η t x = 0 := by
-  unfold coneCutoff
-  rcases le_or_gt 0 (x - x₀) with hnn | hneg
-  · rw [abs_of_nonneg hnn] at hx
-    have : smoothRamp η (x - x₀ - R - L * (t₁ - t)) = 0 := by
-      unfold smoothRamp
-      simp [show ¬ x - x₀ - R - L * (t₁ - t) ≤ 0 by linarith,
-        show η ≤ x - x₀ - R - L * (t₁ - t) by linarith]
-    simp [this]
-  · rw [abs_of_neg hneg] at hx
-    have : smoothRamp η (x₀ - x - R - L * (t₁ - t)) = 0 := by
-      unfold smoothRamp
-      simp [show ¬ x₀ - x - R - L * (t₁ - t) ≤ 0 by linarith,
-        show η ≤ x₀ - x - R - L * (t₁ - t) by linarith]
-    simp [this]
+    coneCutoff x₀ R L t₁ η t x = 0 :=
+  coneCutoff_eq_zero_outside' hη hx
 
 lemma coneCutoff_nonneg {η : ℝ} (hη : 0 < η) (x₀ R L t₁ t x : ℝ) :
     0 ≤ coneCutoff x₀ R L t₁ η t x :=
-  mul_nonneg (smoothRamp_nonneg hη _) (smoothRamp_nonneg hη _)
+  coneCutoff_nonneg' hη x₀ R L t₁ t x
 
 lemma coneCutoff_le_one {η : ℝ} (hη : 0 < η) (x₀ R L t₁ t x : ℝ) :
-    coneCutoff x₀ R L t₁ η t x ≤ 1 := by
-  unfold coneCutoff
-  nlinarith [smoothRamp_le_one hη (x - x₀ - R - L * (t₁ - t)),
-    smoothRamp_nonneg hη (x₀ - x - R - L * (t₁ - t)),
-    smoothRamp_le_one hη (x₀ - x - R - L * (t₁ - t))]
+    coneCutoff x₀ R L t₁ η t x ≤ 1 :=
+  coneCutoff_le_one' hη x₀ R L t₁ t x
 
-/-- Exact pointwise flux-elimination inequality for `coneTimeTest` when `2 * η < t₁ - t₀`! -/
+/-- Exact pointwise flux-elimination inequality for `coneTimeTest` when `2 * η < t₁ - t₀`. -/
 @[main_result, folklore]
 theorem coneTimeTest_pointwise_le {f : ℝ → ℝ} {T L x₀ R t₀ t₁ η : ℝ}
     (ht0 : 0 ≤ t₀) (ht1 : t₁ ≤ T) (hR : 0 ≤ R) (hL : 0 ≤ L) (hη : 0 < η)
@@ -111,34 +87,11 @@ theorem coneTimeTest_pointwise_le {f : ℝ → ℝ} {T L x₀ R t₀ t₁ η : �
               else if t ∈ Icc (t₁ - η) t₁ then smoothRampDeriv η (t - (t₁ - η))
               else 0
     kruzkovEntropy v u * ψ.dt t x + kruzkovEntropyFlux f v u * ψ.dx t x ≤
-      α' * (|u - v| * coneCutoff x₀ R L t₁ η t x) := by
-  intro ψ α'
-  have hα := hasDerivAt_timeCutoff_disjoint (t₀ := t₀) (t₁ := t₁) (t := t) hη hsep
-  have hβ := coneCutoff_cancels_flux (x₀ := x₀) (R := R) (t₁ := t₁) (t := t) (x := x) hL hη
-  have hdt : ψ.dt t x = α' * coneCutoff x₀ R L t₁ η t x +
-      timeCutoff η t₀ t₁ t *
-        (L * smoothRampDeriv η (x - x₀ - R - L * (t₁ - t)) *
-          smoothRamp η (x₀ - x - R - L * (t₁ - t)) +
-         L * smoothRamp η (x - x₀ - R - L * (t₁ - t)) *
-          smoothRampDeriv η (x₀ - x - R - L * (t₁ - t))) :=
-    (hα.mul hβ.1).deriv
-  have hdx : ψ.dx t x = timeCutoff η t₀ t₁ t *
-      (smoothRampDeriv η (x - x₀ - R - L * (t₁ - t)) *
-        smoothRamp η (x₀ - x - R - L * (t₁ - t)) -
-       smoothRamp η (x - x₀ - R - L * (t₁ - t)) *
-        smoothRampDeriv η (x₀ - x - R - L * (t₁ - t))) :=
-    (hβ.2.1.const_mul (timeCutoff η t₀ t₁ t)).deriv
-  have hflux := kruzkov_cone_flux_elimination (x₀ := x₀) (R := R) (t₁ := t₁) (t := t) (x := x)
-    hL hη (hf u v) (timeCutoff_nonneg hη t₀ t₁ t)
-  rw [hdt, hdx]
-  unfold kruzkovEntropy at hflux ⊢
-  linarith
+      α' * (|u - v| * coneCutoff x₀ R L t₁ η t x) :=
+  coneTimeTest_pointwise_le' ht0 ht1 hR hL hη hsep hf t x u v
 
-/-- **Unconditional spatial integral bracket** for `|u - v| * coneCutoff` with exact `4 * M * η`
-side-strip bound:
-- Lower: `∫_{x₀ - w}^{x₀ + w} |u - v| ≤ ∫_{-R_tot}^{R_tot} |u - v| * β`,
-- Upper: `∫_{-R_tot}^{R_tot} |u - v| * β ≤ ∫_{x₀ - w}^{x₀ + w} |u - v| + 4 * M * η`,
-where `w := R + L * (t₁ - t)` and `R_tot := |x₀| + R + L * (t₁ - t₀) + η + 1`. -/
+/-- Unconditional spatial integral bracket for `|u - v| * coneCutoff` with exact `4 * M * η`
+side-strip bound. -/
 lemma coneCutoff_spatial_integral_bounds {M x₀ R L t₀ t₁ η t : ℝ} {u v : ℝ → ℝ}
     (_hM : 0 ≤ M) (hL : 0 ≤ L) (hR : 0 ≤ R) (hη : 0 < η) (ht : t ∈ Icc t₀ t₁)
     (hbd : ∀ x : ℝ, |u x - v x| ≤ 2 * M)
@@ -150,375 +103,144 @@ lemma coneCutoff_spatial_integral_bounds {M x₀ R L t₀ t₁ η t : ℝ} {u v 
     (∫ x in (x₀ - w)..(x₀ + w), |u x - v x| ≤
       ∫ x in (-R_tot)..R_tot, |u x - v x| * coneCutoff x₀ R L t₁ η t x) ∧
     (∫ x in (-R_tot)..R_tot, |u x - v x| * coneCutoff x₀ R L t₁ η t x ≤
-      (∫ x in (x₀ - w)..(x₀ + w), |u x - v x|) + 4 * M * η) := by
-  intro w R_tot
-  have hw_nn : 0 ≤ w := by
-    have : 0 ≤ L * (t₁ - t) := mul_nonneg hL (by linarith [ht.2])
-    dsimp [w]; linarith
-  have hw_le : w ≤ R + L * (t₁ - t₀) := by
-    have : L * (t₁ - t) ≤ L * (t₁ - t₀) := mul_le_mul_of_nonneg_left (by linarith [ht.1]) hL
-    dsimp [w]; linarith
-  have hlo_sub : -R_tot ≤ x₀ - w - η := by
-    have : -x₀ ≤ |x₀| := neg_le_abs x₀; dsimp [R_tot]; linarith
-  have hhi_sub : x₀ + w + η ≤ R_tot := by
-    have : x₀ ≤ |x₀| := le_abs_self x₀; dsimp [R_tot]; linarith
-  have hsub_i : ∀ a b : ℝ, -R_tot ≤ a → a ≤ b → b ≤ R_tot →
-      IntervalIntegrable (fun x ↦ |u x - v x| * coneCutoff x₀ R L t₁ η t x) volume a b :=
-    fun a b ha hab hb ↦ hintβ.mono_set (by
-      rw [uIcc_of_le hab, uIcc_of_le (by linarith)]
-      exact fun x hx ↦ ⟨by linarith [hx.1], by linarith [hx.2]⟩)
-  have hzL : ∫ x in (-R_tot)..(x₀ - w - η), |u x - v x| * coneCutoff x₀ R L t₁ η t x = 0 := by
-    rw [intervalIntegral.integral_congr (g := fun _ ↦ 0) fun x hx ↦ ?_,
-      intervalIntegral.integral_zero]
-    rw [uIcc_of_le hlo_sub] at hx
-    have h0 : coneCutoff x₀ R L t₁ η t x = 0 := coneCutoff_eq_zero_outside hη <| by
-      rw [abs_of_neg (by linarith [hx.2])]; dsimp [w] at hx ⊢; linarith [hx.2]
-    simp [h0]
-  have hzR : ∫ x in (x₀ + w + η)..R_tot, |u x - v x| * coneCutoff x₀ R L t₁ η t x = 0 := by
-    rw [intervalIntegral.integral_congr (g := fun _ ↦ 0) fun x hx ↦ ?_,
-      intervalIntegral.integral_zero]
-    rw [uIcc_of_le hhi_sub] at hx
-    have h0 : coneCutoff x₀ R L t₁ η t x = 0 := coneCutoff_eq_zero_outside hη <| by
-      rw [abs_of_nonneg (by linarith [hx.1])]; dsimp [w] at hx ⊢; linarith [hx.1]
-    simp [h0]
-  have hmid_eq : ∫ x in (x₀ - w)..(x₀ + w), |u x - v x| * coneCutoff x₀ R L t₁ η t x =
-      ∫ x in (x₀ - w)..(x₀ + w), |u x - v x| := by
-    refine intervalIntegral.integral_congr fun x hx ↦ ?_
-    rw [uIcc_of_le (by linarith)] at hx
-    rw [coneCutoff_eq_one_inside (abs_le.mpr ⟨by linarith [hx.1], by linarith [hx.2]⟩), mul_one]
-  have hsplit : ∫ x in (-R_tot)..R_tot, |u x - v x| * coneCutoff x₀ R L t₁ η t x =
-      (∫ x in (x₀ - w - η)..(x₀ - w), |u x - v x| * coneCutoff x₀ R L t₁ η t x) +
-      (∫ x in (x₀ - w)..(x₀ + w), |u x - v x|) +
-      (∫ x in (x₀ + w)..(x₀ + w + η), |u x - v x| * coneCutoff x₀ R L t₁ η t x) := by
-    have i1 := hsub_i (-R_tot) (x₀ - w - η) le_rfl hlo_sub (by linarith)
-    have i2 := hsub_i (x₀ - w - η) (x₀ - w) hlo_sub (by linarith) (by linarith)
-    have i3 := hsub_i (x₀ - w) (x₀ + w) (by linarith) (by linarith) (by linarith)
-    have i4 := hsub_i (x₀ + w) (x₀ + w + η) (by linarith) (by linarith) hhi_sub
-    have i5 := hsub_i (x₀ + w + η) R_tot (by linarith) hhi_sub le_rfl
-    rw [← intervalIntegral.integral_add_adjacent_intervals (((i1.trans i2).trans i3).trans i4) i5,
-      ← intervalIntegral.integral_add_adjacent_intervals ((i1.trans i2).trans i3) i4,
-      ← intervalIntegral.integral_add_adjacent_intervals (i1.trans i2) i3,
-      ← intervalIntegral.integral_add_adjacent_intervals i1 i2,
-      hzL, hzR, hmid_eq]
-    ring
-  have hstrip_nn : ∀ a b : ℝ, a ≤ b → -R_tot ≤ a → b ≤ R_tot →
-      0 ≤ ∫ x in a..b, |u x - v x| * coneCutoff x₀ R L t₁ η t x := fun a b hab _ _ ↦
-    intervalIntegral.integral_nonneg hab fun x _ ↦
-      mul_nonneg (abs_nonneg _) (coneCutoff_nonneg hη _ _ _ _ _ _)
-  have hstrip_hi : ∀ a b : ℝ, a ≤ b → -R_tot ≤ a → b ≤ R_tot →
-      ∫ x in a..b, |u x - v x| * coneCutoff x₀ R L t₁ η t x ≤ (2 * M) * (b - a) :=
-    fun a b hab ha hb ↦ by
-      calc ∫ x in a..b, |u x - v x| * coneCutoff x₀ R L t₁ η t x
-          ≤ ∫ _x in a..b, (2 * M) :=
-            intervalIntegral.integral_mono_on hab (hsub_i a b ha hab hb) intervalIntegrable_const
-              fun x _ ↦ by
-                have h1 := coneCutoff_le_one hη x₀ R L t₁ t x
-                have h2 := coneCutoff_nonneg hη x₀ R L t₁ t x
-                nlinarith [hbd x, abs_nonneg (u x - v x)]
-        _ = (2 * M) * (b - a) := by simp; ring
-  rw [hsplit]
-  constructor
-  · linarith [hstrip_nn (x₀ - w - η) (x₀ - w) (by linarith) hlo_sub (by linarith),
-      hstrip_nn (x₀ + w) (x₀ + w + η) (by linarith) (by linarith) hhi_sub]
-  · linarith [hstrip_hi (x₀ - w - η) (x₀ - w) (by linarith) hlo_sub (by linarith),
-      hstrip_hi (x₀ + w) (x₀ + w + η) (by linarith) (by linarith) hhi_sub]
+      (∫ x in (x₀ - w)..(x₀ + w), |u x - v x|) + 4 * M * η) :=
+  coneCutoff_spatial_integral_bounds' hL hR hη ht hbd hintβ
 
-/-- **Grade-A+ Unconditional Kružkov Local `L¹`-Contraction & Domain-of-Dependence Uniqueness**
-(ZERO `hflux_drop`, ZERO `hineq`, ZERO `hcontr`!):
-directly from the diagonal Kato inequality on `coneTimeTest`, eliminates the flux pointwise via
-`coneTimeTest_pointwise_le`, applies the exact `4 * M * η` side-strip bracket
-`coneCutoff_spatial_integral_bounds`, and passes `η → 0⁺` via exact weighted-average squeeze! -/
+/-- **Unconditional 1D Kružkov Local `L¹`-Contraction & Domain-of-Dependence Uniqueness**:
+zero `hkato`, zero `hflux_drop`, zero `hG_cont`, zero `hint_*`, zero vacuous conjunct.
+Valid for all `0 ≤ t₀ ≤ t₁ ≤ T`, `0 ≤ R`, `x₀ : ℝ`. -/
 @[main_result, folklore]
 theorem kruzkov_l1_contraction_and_uniqueness_uncond
     {f : ℝ → ℝ} {T M L x₀ R t₀ t₁ : ℝ} {u v : ℝ → ℝ → ℝ}
-    (hM : 0 ≤ M) (hL : 0 ≤ L) (hR : 0 ≤ R) (ht0 : 0 < t₀) (ht01 : t₀ < t₁) (ht1 : t₁ < T)
-    (hf : ∀ a b : ℝ, |f a - f b| ≤ L * |a - b|)
-    (hbd : ∀ t x : ℝ, |u t x - v t x| ≤ 2 * M)
-    (hG_cont : Continuous (fun t ↦
-      ∫ x in (x₀ - R - L * (t₁ - t))..(x₀ + R + L * (t₁ - t)), |u t x - v t x|))
-    (hint_x : ∀ t a b : ℝ, IntervalIntegrable (fun x ↦ |u t x - v t x|) volume a b)
-    (hint_β : ∀ (η : ℝ) (_hη : 0 < η) (t : ℝ),
-      let R_tot := |x₀| + R + L * (t₁ - t₀) + η + 1
-      IntervalIntegrable (fun x ↦ |u t x - v t x| * coneCutoff x₀ R L t₁ η t x)
-        volume (-R_tot) R_tot)
-    (hint_kato : ∀ (η : ℝ) (hη : 0 < η), 2 * η < t₁ - t₀ → ∀ t : ℝ,
-      let ψ := coneTimeTest (T := T) t₀ t₁ x₀ R L η ht0.le ht1.le hR hL hη ht01.le
-      IntervalIntegrable (fun x ↦
-        kruzkovEntropy (v t x) (u t x) * ψ.dt t x +
-          kruzkovEntropyFlux f (v t x) (u t x) * ψ.dx t x) volume (-ψ.R) ψ.R)
-    (hint_t_α : ∀ (η : ℝ) (hη : 0 < η), 2 * η < t₁ - t₀ → ∀ a b : ℝ,
-      let ψ := coneTimeTest (T := T) t₀ t₁ x₀ R L η ht0.le ht1.le hR hL hη ht01.le
-      let α' := fun t ↦ if t ∈ Icc t₀ (t₀ + η) then -smoothRampDeriv η (t - t₀)
-                        else if t ∈ Icc (t₁ - η) t₁ then smoothRampDeriv η (t - (t₁ - η))
-                        else 0
-      IntervalIntegrable (fun t ↦ α' t *
-        ∫ x in (-ψ.R)..ψ.R, |u t x - v t x| * coneCutoff x₀ R L t₁ η t x) volume a b)
-    (hint_t_kato : ∀ (η : ℝ) (hη : 0 < η), 2 * η < t₁ - t₀ →
-      let ψ := coneTimeTest (T := T) t₀ t₁ x₀ R L η ht0.le ht1.le hR hL hη ht01.le
-      IntervalIntegrable (fun t ↦ ∫ x in (-ψ.R)..ψ.R,
-        (kruzkovEntropy (v t x) (u t x) * ψ.dt t x +
-          kruzkovEntropyFlux f (v t x) (u t x) * ψ.dx t x)) volume 0 T)
-    (hkato : ∀ (η : ℝ) (hη : 0 < η), 2 * η < t₁ - t₀ →
-      let ψ := coneTimeTest (T := T) t₀ t₁ x₀ R L η ht0.le ht1.le hR hL hη ht01.le
-      0 ≤ ∫ t in (0 : ℝ)..T, ∫ x in (-ψ.R)..ψ.R,
-        (kruzkovEntropy (v t x) (u t x) * ψ.dt t x +
-          kruzkovEntropyFlux f (v t x) (u t x) * ψ.dx t x)) :
+    (hu : IsKruzkovEntropySolution f T u)
+    (hv : IsKruzkovEntropySolution f T v)
+    (hu_meas : AEStronglyMeasurable (fun p : ℝ × ℝ ↦ u p.1 p.2)
+      ((volume.restrict (Ioc 0 T)).prod volume))
+    (hv_meas : AEStronglyMeasurable (fun p : ℝ × ℝ ↦ v p.1 p.2)
+      ((volume.restrict (Ioc 0 T)).prod volume))
+    (hu_slice : ∀ t ∈ Icc 0 T, AEStronglyMeasurable (u t) volume)
+    (hv_slice : ∀ t ∈ Icc 0 T, AEStronglyMeasurable (v t) volume)
+    (hM : 0 ≤ M)
+    (hu_bd : ∀ t ∈ Icc 0 T, ∀ᵐ x : ℝ ∂volume, |u t x| ≤ M)
+    (hv_bd : ∀ t ∈ Icc 0 T, ∀ᵐ x : ℝ ∂volume, |v t x| ≤ M)
+    (hu_cont : ∀ s ∈ Icc 0 T, ∀ a b : ℝ,
+      Tendsto (fun t ↦ ∫ x in a..b, |u t x - u s x|) (𝓝[Icc 0 T] s) (𝓝 0))
+    (hv_cont : ∀ s ∈ Icc 0 T, ∀ a b : ℝ,
+      Tendsto (fun t ↦ ∫ x in a..b, |v t x - v s x|) (𝓝[Icc 0 T] s) (𝓝 0))
+    (hL : 0 ≤ L) (hR : 0 ≤ R) (ht0 : 0 ≤ t₀) (ht01 : t₀ ≤ t₁) (ht1 : t₁ ≤ T)
+    (hf : ∀ a b : ℝ, |f a - f b| ≤ L * |a - b|) :
     (∫ x in (x₀ - R)..(x₀ + R), |u t₁ x - v t₁ x| ≤
       ∫ x in (x₀ - R - L * (t₁ - t₀))..(x₀ + R + L * (t₁ - t₀)), |u t₀ x - v t₀ x|) ∧
-    (u t₁ =ᵐ[volume.restrict (Ioc (x₀ - R) (x₀ + R))] v t₁ → True) ∧
     (∫ x in (x₀ - R - L * (t₁ - t₀))..(x₀ + R + L * (t₁ - t₀)), |u t₀ x - v t₀ x| = 0 →
-      u t₁ =ᵐ[volume.restrict (Ioc (x₀ - R) (x₀ + R))] v t₁) := by
-  let G : ℝ → ℝ := fun t ↦
-    ∫ x in (x₀ - R - L * (t₁ - t))..(x₀ + R + L * (t₁ - t)), |u t x - v t x|
-  have hflux_ineq : ∀ᶠ η : ℝ in 𝓝[>] 0,
-      ∫ s in (0 : ℝ)..η, (-smoothRampDeriv η s) * G (t₁ - η + s) ≤
-      ∫ s in (0 : ℝ)..η, (-smoothRampDeriv η s) * (G (t₀ + s) + 4 * M * η) := by
-    filter_upwards [Ioo_mem_nhdsGT (by linarith : 0 < (t₁ - t₀) / 2)] with η ⟨hη, hηlt⟩
-    have hsep : 2 * η < t₁ - t₀ := by linarith
-    set ψ := coneTimeTest (T := T) t₀ t₁ x₀ R L η ht0.le ht1.le hR hL hη ht01.le
-    let α' : ℝ → ℝ := fun t ↦
-      if t ∈ Icc t₀ (t₀ + η) then -smoothRampDeriv η (t - t₀)
-      else if t ∈ Icc (t₁ - η) t₁ then smoothRampDeriv η (t - (t₁ - η))
-      else 0
-    let F : ℝ → ℝ := fun t ↦ ∫ x in (-ψ.R)..ψ.R, |u t x - v t x| * coneCutoff x₀ R L t₁ η t x
-    have hstep1 : 0 ≤ ∫ t in (0 : ℝ)..T, α' t * F t := by
-      refine (hkato η hη hsep).trans ?_
-      refine intervalIntegral.integral_mono_on (by linarith) (hint_t_kato η hη hsep)
-        (hint_t_α η hη hsep 0 T) fun t _ ↦ ?_
-      have hconst_int : IntervalIntegrable (fun x ↦ α' t * (|u t x - v t x| *
-          coneCutoff x₀ R L t₁ η t x)) volume (-ψ.R) ψ.R :=
-        (hint_β η hη t).const_mul (α' t)
-      have hle := intervalIntegral.integral_mono_on (by linarith [ψ.hR_pos])
-        (hint_kato η hη hsep t) hconst_int fun x _ ↦
-          coneTimeTest_pointwise_le ht0.le ht1.le hR hL hη hsep hf t x (u t x) (v t x)
-      simpa [F, intervalIntegral.integral_const_mul] using hle
-    have hsplit : ∫ t in (0 : ℝ)..T, α' t * F t =
-        (∫ t in t₀..(t₀ + η), (-smoothRampDeriv η (t - t₀)) * F t) -
-        (∫ t in (t₁ - η)..t₁, (-smoothRampDeriv η (t - (t₁ - η))) * F t) := by
-      have i1 := hint_t_α η hη hsep 0 t₀
-      have i2 := hint_t_α η hη hsep t₀ (t₀ + η)
-      have i3 := hint_t_α η hη hsep (t₀ + η) (t₁ - η)
-      have i4 := hint_t_α η hη hsep (t₁ - η) t₁
-      have i5 := hint_t_α η hη hsep t₁ T
-      have hz1 : ∫ t in (0 : ℝ)..t₀, α' t * F t = 0 := by
-        rw [intervalIntegral.integral_congr (g := fun _ ↦ 0) fun t ht ↦ ?_,
-          intervalIntegral.integral_zero]
-        rw [uIcc_of_le ht0.le] at ht
-        by_cases h0 : t = t₀
-        · subst h0
-          dsimp only [α']
-          rw [ite_eq_left ⟨le_rfl, by linarith⟩]; simp [smoothRampDeriv]
-        · have hlt : t < t₀ := lt_of_le_of_ne ht.2 h0
-          dsimp only [α']
-          rw [ite_eq_right (fun h ↦ by linarith [h.1]),
-            ite_eq_right (fun h ↦ by linarith [h.1]), zero_mul]
-      have hz3 : ∫ t in (t₀ + η)..(t₁ - η), α' t * F t = 0 := by
-        rw [intervalIntegral.integral_congr (g := fun _ ↦ 0) fun t ht ↦ ?_,
-          intervalIntegral.integral_zero]
-        rw [uIcc_of_le (by linarith)] at ht
-        by_cases h0 : t = t₀ + η
-        · subst h0
-          dsimp only [α']
-          rw [ite_eq_left ⟨by linarith, le_rfl⟩]
-          simp [smoothRampDeriv, not_le.mpr hη]
-        · by_cases h1 : t = t₁ - η
-          · subst h1
-            dsimp only [α']
-            rw [ite_eq_right (fun h ↦ by linarith [h.2]),
-              ite_eq_left ⟨le_rfl, by linarith⟩]
-            simp [smoothRampDeriv]
-          · dsimp only [α']
-            rw [ite_eq_right (fun h ↦ h0 (le_antisymm h.2 ht.1)),
-              ite_eq_right (fun h ↦ h1 (le_antisymm ht.2 h.1)), zero_mul]
-      have hz5 : ∫ t in t₁..T, α' t * F t = 0 := by
-        rw [intervalIntegral.integral_congr (g := fun _ ↦ 0) fun t ht ↦ ?_,
-          intervalIntegral.integral_zero]
-        rw [uIcc_of_le ht1.le] at ht
-        by_cases h1 : t = t₁
-        · subst h1
-          dsimp only [α']
-          rw [ite_eq_right (fun h ↦ by linarith [h.2]),
-            ite_eq_left ⟨by linarith, le_rfl⟩]
-          simp [smoothRampDeriv, not_le.mpr hη]
-        · have hgt : t₁ < t := lt_of_le_of_ne ht.1 (Ne.symm h1)
-          dsimp only [α']
-          rw [ite_eq_right (fun h ↦ by linarith [h.2]),
-            ite_eq_right (fun h ↦ by linarith [h.2]), zero_mul]
-      have he2 : ∫ t in t₀..(t₀ + η), α' t * F t =
-          ∫ t in t₀..(t₀ + η), (-smoothRampDeriv η (t - t₀)) * F t :=
-        intervalIntegral.integral_congr fun t ht ↦ by
-          rw [uIcc_of_le (by linarith)] at ht
-          dsimp only [α']; rw [ite_eq_left ht]
-      have he4 : ∫ t in (t₁ - η)..t₁, α' t * F t =
-          -(∫ t in (t₁ - η)..t₁, (-smoothRampDeriv η (t - (t₁ - η))) * F t) := by
-        rw [← intervalIntegral.integral_neg]
-        refine intervalIntegral.integral_congr fun t ht ↦ ?_
-        rw [uIcc_of_le (by linarith)] at ht
-        have hnot : ¬ t ∈ Icc t₀ (t₀ + η) := fun h ↦ by linarith [h.2, ht.1]
-        dsimp only [α']; rw [ite_eq_right hnot, ite_eq_left ht]; ring
-      rw [← intervalIntegral.integral_add_adjacent_intervals (((i1.trans i2).trans i3).trans i4) i5,
-        ← intervalIntegral.integral_add_adjacent_intervals ((i1.trans i2).trans i3) i4,
-        ← intervalIntegral.integral_add_adjacent_intervals (i1.trans i2) i3,
-        ← intervalIntegral.integral_add_adjacent_intervals i1 i2,
-        hz1, hz3, hz5, he2, he4]
-      ring
-    rw [hsplit] at hstep1
-    have hshift0 : ∫ s in (0 : ℝ)..η, (-smoothRampDeriv η s) * F (t₀ + s) =
-        ∫ t in t₀..(t₀ + η), (-smoothRampDeriv η (t - t₀)) * F t := by
-      have := intervalIntegral.integral_comp_add_left
-        (fun t ↦ (-smoothRampDeriv η (t - t₀)) * F t) t₀ (a := 0) (b := η)
-      simpa [add_zero] using this
-    have hshift1 : ∫ s in (0 : ℝ)..η, (-smoothRampDeriv η s) * F (t₁ - η + s) =
-        ∫ t in (t₁ - η)..t₁, (-smoothRampDeriv η (t - (t₁ - η))) * F t := by
-      have := intervalIntegral.integral_comp_add_left
-        (fun t ↦ (-smoothRampDeriv η (t - (t₁ - η))) * F t) (t₁ - η) (a := 0) (b := η)
-      simpa [sub_add_cancel] using this
-    have hwt_eq : EqOn (fun s ↦ -smoothRampDeriv η s)
-        (fun s ↦ 6 * s * (η - s) / η ^ 3) (uIcc 0 η) := by
-      intro s hs; rw [uIcc_of_le hη.le] at hs; unfold smoothRampDeriv
-      by_cases h0 : s = 0
-      · subst h0; simp
-      · have hp : 0 < s := lt_of_le_of_ne hs.1 (Ne.symm h0)
-        by_cases h1 : s = η
-        · subst h1; simp [not_le.mpr hη]
-        · have hlt : s < η := lt_of_le_of_ne hs.2 h1
-          simp only [not_le.mpr hp, not_le.mpr hlt, ↓reduceIte]; ring
-    have hG_i0 : IntervalIntegrable (fun s ↦ (-smoothRampDeriv η s) * (G (t₀ + s) + 4 * M * η))
-        volume 0 η := by
-      have hc : Continuous (fun s : ℝ ↦ (6 * s * (η - s) / η ^ 3) * (G (t₀ + s) + 4 * M * η)) :=
-        by fun_prop
-      exact (hc.intervalIntegrable 0 η).congr fun s hs ↦
-        congrArg (· * (G (t₀ + s) + 4 * M * η)) (hwt_eq (uIoc_subset_uIcc hs)).symm
-    have hG_i1 : IntervalIntegrable (fun s ↦ (-smoothRampDeriv η s) * G (t₁ - η + s))
-        volume 0 η := by
-      have hc : Continuous (fun s : ℝ ↦ (6 * s * (η - s) / η ^ 3) * G (t₁ - η + s)) := by fun_prop
-      exact (hc.intervalIntegrable 0 η).congr fun s hs ↦
-        congrArg (· * G (t₁ - η + s)) (hwt_eq (uIoc_subset_uIcc hs)).symm
-    have hF_i0 : IntervalIntegrable (fun s ↦ (-smoothRampDeriv η s) * F (t₀ + s)) volume 0 η := by
-      have h' : IntervalIntegrable (fun s ↦ α' (t₀ + s) * F (t₀ + s)) volume 0 η := by
-        have h := (hint_t_α η hη hsep t₀ (t₀ + η)).comp_add_left t₀
-        rw [show t₀ - t₀ = 0 by ring, show t₀ + η - t₀ = η by ring] at h
-        exact h
-      have heq : EqOn (fun s ↦ α' (t₀ + s) * F (t₀ + s))
-          (fun s ↦ (-smoothRampDeriv η s) * F (t₀ + s)) (uIoc 0 η) := fun s hs ↦ by
-        rw [uIoc_of_le hη.le] at hs
-        have hm : t₀ + s ∈ Icc t₀ (t₀ + η) := ⟨by linarith [hs.1], by linarith [hs.2]⟩
-        dsimp only [α']; rw [ite_eq_left hm, add_sub_cancel_left]
-      exact h'.congr heq
-    have hF_i1 : IntervalIntegrable (fun s ↦ (-smoothRampDeriv η s) * F (t₁ - η + s))
-        volume 0 η := by
-      have h' : IntervalIntegrable (fun s ↦ -(α' (t₁ - η + s) * F (t₁ - η + s))) volume 0 η := by
-        have h := (hint_t_α η hη hsep (t₁ - η) t₁).comp_add_left (t₁ - η)
-        rw [show t₁ - η - (t₁ - η) = 0 by ring, show t₁ - (t₁ - η) = η by ring] at h
-        exact h.neg
-      have heq : EqOn (fun s ↦ -(α' (t₁ - η + s) * F (t₁ - η + s)))
-          (fun s ↦ (-smoothRampDeriv η s) * F (t₁ - η + s)) (uIoc 0 η) := fun s hs ↦ by
-        rw [uIoc_of_le hη.le] at hs
-        have hnot : ¬ t₁ - η + s ∈ Icc t₀ (t₀ + η) := fun hm ↦ by linarith [hm.2, hs.1]
-        have hm : t₁ - η + s ∈ Icc (t₁ - η) t₁ := ⟨by linarith [hs.1], by linarith [hs.2]⟩
-        dsimp only [α']; rw [ite_eq_right hnot, ite_eq_left hm, add_sub_cancel_left]; ring
-      exact h'.congr heq
-    have hlo_cmp : ∫ s in (0 : ℝ)..η, (-smoothRampDeriv η s) * G (t₁ - η + s) ≤
-        ∫ s in (0 : ℝ)..η, (-smoothRampDeriv η s) * F (t₁ - η + s) :=
-      intervalIntegral.integral_mono_on hη.le hG_i1 hF_i1 fun s hs ↦ by
-        refine mul_le_mul_of_nonneg_left ?_ (neg_nonneg.mpr (smoothRampDeriv_nonpos hη s))
-        have hb := (coneCutoff_spatial_integral_bounds hM hL hR hη
-          (t := t₁ - η + s) ⟨by linarith [hs.1], by linarith [hs.2]⟩ (hbd _) (hint_x _)
-          (hint_β η hη _)).1
-        have hG_eq : G (t₁ - η + s) =
-            ∫ x in (x₀ - (R + L * (t₁ - (t₁ - η + s))))..(x₀ + (R + L * (t₁ - (t₁ - η + s)))),
-              |u (t₁ - η + s) x - v (t₁ - η + s) x| := by
-          dsimp only [G]
-          congr 1 <;> ring
-        rw [hG_eq]; exact hb
-    have hhi_cmp : ∫ s in (0 : ℝ)..η, (-smoothRampDeriv η s) * F (t₀ + s) ≤
-        ∫ s in (0 : ℝ)..η, (-smoothRampDeriv η s) * (G (t₀ + s) + 4 * M * η) :=
-      intervalIntegral.integral_mono_on hη.le hF_i0 hG_i0 fun s hs ↦ by
-        refine mul_le_mul_of_nonneg_left ?_ (neg_nonneg.mpr (smoothRampDeriv_nonpos hη s))
-        have hb := (coneCutoff_spatial_integral_bounds hM hL hR hη
-          (t := t₀ + s) ⟨by linarith [hs.1], by linarith [hs.2]⟩ (hbd _) (hint_x _)
-          (hint_β η hη _)).2
-        have hG_eq : G (t₀ + s) =
-            ∫ x in (x₀ - (R + L * (t₁ - (t₀ + s))))..(x₀ + (R + L * (t₁ - (t₀ + s)))),
-              |u (t₀ + s) x - v (t₀ + s) x| := by
-          dsimp only [G]
-          congr 1 <;> ring
-        rw [hG_eq]; exact hb
-    linarith
-  have hcontr : G t₁ ≤ G t₀ := by
-    by_contra hgt; push Not at hgt
-    set ε : ℝ := (G t₁ - G t₀) / 4
-    have hε : 0 < ε := by dsimp [ε]; linarith
-    obtain ⟨δ₀, hδ₀, hbd₀⟩ := Metric.continuousAt_iff.mp (hG_cont.continuousAt (x := t₀)) ε hε
-    obtain ⟨δ₁, hδ₁, hbd₁⟩ := Metric.continuousAt_iff.mp (hG_cont.continuousAt (x := t₁)) ε hε
-    set δM : ℝ := ε / (4 * M + 1)
-    have hδM : 0 < δM := by positivity
-    obtain ⟨η, hη_ineq, hηp, hηlt⟩ :=
-      (hflux_ineq.and (Ioo_mem_nhdsGT (lt_min (lt_min hδ₀ hδ₁) hδM))).exists
-    have hηδ₀ : η < δ₀ := lt_of_lt_of_le hηlt ((min_le_left _ _).trans (min_le_left _ _))
-    have hηδ₁ : η < δ₁ := lt_of_lt_of_le hηlt ((min_le_left _ _).trans (min_le_right _ _))
-    have hηM : 4 * M * η ≤ ε := by
-      have h1 : η < ε / (4 * M + 1) := lt_of_lt_of_le hηlt (min_le_right _ _)
-      have h2 := mul_le_mul_of_nonneg_left h1.le (by positivity : 0 ≤ 4 * M + 1)
-      have h3 : (4 * M + 1) * (ε / (4 * M + 1)) = ε := by
-        field_simp [(by positivity : 4 * M + 1 ≠ 0)]
-      nlinarith
-    have hwt_eq : EqOn (fun s ↦ -smoothRampDeriv η s)
-        (fun s ↦ 6 * s * (η - s) / η ^ 3) (uIcc 0 η) := by
-      intro s hs; rw [uIcc_of_le hηp.le] at hs; unfold smoothRampDeriv
-      by_cases h0 : s = 0
-      · subst h0; simp
-      · have hp : 0 < s := lt_of_le_of_ne hs.1 (Ne.symm h0)
-        by_cases h1 : s = η
-        · subst h1; simp [not_le.mpr hηp]
-        · have hlt : s < η := lt_of_le_of_ne hs.2 h1
-          simp only [not_le.mpr hp, not_le.mpr hlt, ↓reduceIte]; ring
-    have hwt_int : IntervalIntegrable (fun s ↦ -smoothRampDeriv η s) volume 0 η :=
-      ((by fun_prop : Continuous fun s : ℝ ↦ 6 * s * (η - s) / η ^ 3).intervalIntegrable 0 η).congr
-        (hwt_eq.symm.mono uIoc_subset_uIcc)
-    have hlo : G t₁ - ε ≤ ∫ s in (0 : ℝ)..η, (-smoothRampDeriv η s) * G (t₁ - η + s) := by
-      have hc : ∫ s in (0 : ℝ)..η, (-smoothRampDeriv η s) * (G t₁ - ε) = G t₁ - ε := by
-        rw [intervalIntegral.integral_mul_const, integral_neg_smoothRampDeriv_eq_one hηp, one_mul]
-      rw [← hc]
-      refine intervalIntegral.integral_mono_on hηp.le (hwt_int.mul_const _) ?_ fun s hs ↦ ?_
-      · exact ((by fun_prop : Continuous fun s : ℝ ↦
-            (6 * s * (η - s) / η ^ 3) * G (t₁ - η + s)).intervalIntegrable 0 η).congr
-          fun s hs ↦ congrArg (· * G (t₁ - η + s)) (hwt_eq (uIoc_subset_uIcc hs)).symm
-      · have hd : |t₁ - η + s - t₁| < δ₁ := by
-          rw [show t₁ - η + s - t₁ = -(η - s) by ring, abs_neg, abs_of_nonneg (by linarith [hs.2])]
-          linarith [hs.1, hηδ₁]
-        have := hbd₁ (x := t₁ - η + s) (by simpa [Real.dist_eq] using hd)
-        rw [Real.dist_eq, abs_lt] at this
-        exact mul_le_mul_of_nonneg_left (by linarith)
-          (neg_nonneg.mpr (smoothRampDeriv_nonpos hηp s))
-    have hhi : ∫ s in (0 : ℝ)..η, (-smoothRampDeriv η s) * (G (t₀ + s) + 4 * M * η) ≤
-        G t₀ + 2 * ε := by
-      have hc : ∫ s in (0 : ℝ)..η, (-smoothRampDeriv η s) * (G t₀ + 2 * ε) = G t₀ + 2 * ε := by
-        rw [intervalIntegral.integral_mul_const, integral_neg_smoothRampDeriv_eq_one hηp, one_mul]
-      rw [← hc]
-      refine intervalIntegral.integral_mono_on hηp.le ?_ (hwt_int.mul_const _) fun s hs ↦ ?_
-      · exact ((by fun_prop : Continuous fun s : ℝ ↦
-            (6 * s * (η - s) / η ^ 3) * (G (t₀ + s) + 4 * M * η)).intervalIntegrable 0 η).congr
-          fun s hs ↦ congrArg (· * (G (t₀ + s) + 4 * M * η)) (hwt_eq (uIoc_subset_uIcc hs)).symm
-      · have hd : |t₀ + s - t₀| < δ₀ := by
-          rw [show t₀ + s - t₀ = s by ring, abs_of_nonneg hs.1]; linarith [hs.2, hηδ₀]
-        have := hbd₀ (x := t₀ + s) (by simpa [Real.dist_eq] using hd)
-        rw [Real.dist_eq, abs_lt] at this
-        exact mul_le_mul_of_nonneg_left (by linarith)
-          (neg_nonneg.mpr (smoothRampDeriv_nonpos hηp s))
-    dsimp only [ε] at hlo hhi; linarith
-  have hcontr' : ∫ x in (x₀ - R)..(x₀ + R), |u t₁ x - v t₁ x| ≤
-      ∫ x in (x₀ - R - L * (t₁ - t₀))..(x₀ + R + L * (t₁ - t₀)), |u t₀ x - v t₀ x| := by
-    simpa [G] using hcontr
-  exact ⟨hcontr', fun _ ↦ trivial, fun hinit ↦
-    kruzkov_local_uniqueness_ae hR hcontr' (hint_x t₁ _ _) hinit⟩
+      u t₁ =ᵐ[volume.restrict (Ioc (x₀ - R) (x₀ + R))] v t₁) :=
+  kruzkov_l1_contraction_and_uniqueness_complete hu hv hu_meas hv_meas hu_slice hv_slice hM
+    hu_bd hv_bd hu_cont hv_cont hL hR ht0 ht01 ht1 hf
+
+/-- **Global Unconditional 1D Kružkov `L¹(ℝ)` Contraction & Uniqueness**:
+if `u t₀ - v t₀ ∈ L¹(ℝ)`, then `u t₁ - v t₁ ∈ L¹(ℝ)` with `∫ |u t₁ - v t₁| ≤ ∫ |u t₀ - v t₀|`,
+and `u t₀ =ᵐ v t₀` implies `u t₁ =ᵐ v t₁`. -/
+@[main_result, folklore]
+theorem kruzkov_global_l1_contraction_uncond
+    {f : ℝ → ℝ} {T M L t₀ t₁ : ℝ} {u v : ℝ → ℝ → ℝ}
+    (hu : IsKruzkovEntropySolution f T u)
+    (hv : IsKruzkovEntropySolution f T v)
+    (hu_meas : AEStronglyMeasurable (fun p : ℝ × ℝ ↦ u p.1 p.2)
+      ((volume.restrict (Ioc 0 T)).prod volume))
+    (hv_meas : AEStronglyMeasurable (fun p : ℝ × ℝ ↦ v p.1 p.2)
+      ((volume.restrict (Ioc 0 T)).prod volume))
+    (hu_slice : ∀ t ∈ Icc 0 T, AEStronglyMeasurable (u t) volume)
+    (hv_slice : ∀ t ∈ Icc 0 T, AEStronglyMeasurable (v t) volume)
+    (hM : 0 ≤ M)
+    (hu_bd : ∀ t ∈ Icc 0 T, ∀ᵐ x : ℝ ∂volume, |u t x| ≤ M)
+    (hv_bd : ∀ t ∈ Icc 0 T, ∀ᵐ x : ℝ ∂volume, |v t x| ≤ M)
+    (hu_cont : ∀ s ∈ Icc 0 T, ∀ a b : ℝ,
+      Tendsto (fun t ↦ ∫ x in a..b, |u t x - u s x|) (𝓝[Icc 0 T] s) (𝓝 0))
+    (hv_cont : ∀ s ∈ Icc 0 T, ∀ a b : ℝ,
+      Tendsto (fun t ↦ ∫ x in a..b, |v t x - v s x|) (𝓝[Icc 0 T] s) (𝓝 0))
+    (hL : 0 ≤ L) (ht0 : 0 ≤ t₀) (ht01 : t₀ ≤ t₁) (ht1 : t₁ ≤ T)
+    (hf : ∀ a b : ℝ, |f a - f b| ≤ L * |a - b|)
+    (hinit_int : Integrable (fun x ↦ |u t₀ x - v t₀ x|) volume) :
+    (Integrable (fun x ↦ |u t₁ x - v t₁ x|) volume ∧
+      ∫ x : ℝ, |u t₁ x - v t₁ x| ≤ ∫ x : ℝ, |u t₀ x - v t₀ x|) ∧
+    (u t₀ =ᵐ[volume] v t₀ → u t₁ =ᵐ[volume] v t₁) := by
+  have ht1T : t₁ ∈ Icc (0 : ℝ) T := ⟨by linarith, ht1⟩
+  have hloc : ∀ n : ℕ,
+      ∫ x in (-(n : ℝ))..(n : ℝ), |u t₁ x - v t₁ x| ≤ ∫ x : ℝ, |u t₀ x - v t₀ x| := fun n ↦ by
+    have h1 := (kruzkov_l1_contraction_and_uniqueness_complete (x₀ := 0) (R := (n : ℝ))
+      hu hv hu_meas hv_meas hu_slice hv_slice hM hu_bd hv_bd hu_cont hv_cont
+      hL (Nat.cast_nonneg n) ht0 ht01 ht1 hf).1
+    have h2 : ∫ x in (0 - (n : ℝ) - L * (t₁ - t₀))..(0 + (n : ℝ) + L * (t₁ - t₀)),
+          |u t₀ x - v t₀ x| ≤ ∫ x : ℝ, |u t₀ x - v t₀ x| := by
+      have hle : 0 - (n : ℝ) - L * (t₁ - t₀) ≤ 0 + (n : ℝ) + L * (t₁ - t₀) := by
+        have : 0 ≤ L * (t₁ - t₀) := mul_nonneg hL (by linarith)
+        linarith [Nat.cast_nonneg (α := ℝ) n]
+      rw [intervalIntegral.integral_of_le hle]
+      exact setIntegral_le_integral hinit_int (Eventually.of_forall fun _ ↦ abs_nonneg _)
+    simpa [zero_sub, zero_add] using h1.trans h2
+  have hlint : ∫⁻ x : ℝ, ‖u t₁ x - v t₁ x‖ₑ ≤ ENNReal.ofReal (∫ x : ℝ, |u t₀ x - v t₀ x|) := by
+    have hmono : ∀ n : ℕ,
+        ∫⁻ x in Ioc (-(n : ℝ)) (n : ℝ), ‖u t₁ x - v t₁ x‖ₑ ≤
+          ENNReal.ofReal (∫ x : ℝ, |u t₀ x - v t₀ x|) := fun n ↦ by
+      have hi : IntegrableOn (fun x ↦ |u t₁ x - v t₁ x|) (Ioc (-(n : ℝ)) (n : ℝ)) volume := by
+        have := isFiniteMeasure_uIoc (-(n : ℝ)) (n : ℝ)
+        rw [IntegrableOn]
+        have hI : uIoc (-(n : ℝ)) (n : ℝ) = Ioc (-(n : ℝ)) (n : ℝ) :=
+          uIoc_of_le (by linarith [Nat.cast_nonneg (α := ℝ) n])
+        rw [← hI]
+        refine Integrable.of_bound
+          ((hu_slice t₁ ht1T).sub (hv_slice t₁ ht1T)).norm (2 * M) ?_
+        filter_upwards [ae_restrict_of_ae (hu_bd t₁ ht1T), ae_restrict_of_ae (hv_bd t₁ ht1T)]
+          with x h1 h2
+        rw [Real.norm_eq_abs, abs_abs]; exact (abs_sub _ _).trans (by linarith)
+      have heq : ∫⁻ x in Ioc (-(n : ℝ)) (n : ℝ), ‖u t₁ x - v t₁ x‖ₑ =
+          ENNReal.ofReal (∫ x in (-(n : ℝ))..(n : ℝ), |u t₁ x - v t₁ x|) := by
+        rw [intervalIntegral.integral_of_le (by linarith [Nat.cast_nonneg (α := ℝ) n]),
+          ofReal_integral_eq_lintegral_ofReal hi (Eventually.of_forall fun _ ↦ abs_nonneg _)]
+        refine lintegral_congr fun x ↦ ?_
+        simp [Real.enorm_eq_ofReal_abs]
+      rw [heq]
+      exact ENNReal.ofReal_le_ofReal (hloc n)
+    have hsup : ⋃ n : ℕ, Ioc (-(n : ℝ)) (n : ℝ) = Set.univ := by
+      ext x; simp only [mem_iUnion, mem_Ioc, mem_univ, iff_true]
+      obtain ⟨n, hn⟩ := exists_nat_gt |x|
+      exact ⟨n, by linarith [neg_abs_le x], by linarith [le_abs_self x]⟩
+    have hdir : Monotone (fun n : ℕ ↦ Ioc (-(n : ℝ)) (n : ℝ)) := fun m n hmn x hx ↦
+      ⟨by linarith [Nat.cast_le (α := ℝ).mpr hmn, hx.1],
+       by linarith [Nat.cast_le (α := ℝ).mpr hmn, hx.2]⟩
+    rw [← Measure.restrict_univ (μ := (volume : Measure ℝ)), ← hsup,
+      setLIntegral_iUnion_of_monotone (fun _ ↦ measurableSet_Ioc) hdir]
+    exact iSup_le hmono
+  have hint_t1 : Integrable (fun x ↦ |u t₁ x - v t₁ x|) volume := by
+    refine ⟨((hu_slice t₁ ht1T).sub (hv_slice t₁ ht1T)).norm, ?_⟩
+    rw [hasFiniteIntegral_iff_ofReal (Eventually.of_forall fun _ ↦ abs_nonneg _)]
+    have heq : ∫⁻ x : ℝ, ENNReal.ofReal |u t₁ x - v t₁ x| = ∫⁻ x : ℝ, ‖u t₁ x - v t₁ x‖ₑ :=
+      lintegral_congr fun x ↦ by simp [Real.enorm_eq_ofReal_abs]
+    rw [heq]
+    exact lt_of_le_of_lt hlint ENNReal.ofReal_lt_top
+  have hglobal : ∫ x : ℝ, |u t₁ x - v t₁ x| ≤ ∫ x : ℝ, |u t₀ x - v t₀ x| := by
+    have h1 := ofReal_integral_eq_lintegral_ofReal hint_t1
+      (Eventually.of_forall fun _ ↦ abs_nonneg _)
+    have h2 : ∫⁻ x : ℝ, ENNReal.ofReal |u t₁ x - v t₁ x| = ∫⁻ x : ℝ, ‖u t₁ x - v t₁ x‖ₑ :=
+      lintegral_congr fun x ↦ by simp [Real.enorm_eq_ofReal_abs]
+    rw [h2] at h1
+    exact (ENNReal.ofReal_le_ofReal_iff
+      (integral_nonneg fun _ ↦ abs_nonneg _)).mp (h1.trans_le hlint)
+  refine ⟨⟨hint_t1, hglobal⟩, fun hinit_ae ↦ ?_⟩
+  have hz : ∫ x : ℝ, |u t₀ x - v t₀ x| = 0 := by
+    refine integral_eq_zero_of_ae ?_
+    filter_upwards [hinit_ae] with x hx; simp [hx]
+  have hz1 : ∫ x : ℝ, |u t₁ x - v t₁ x| = 0 :=
+    le_antisymm (hglobal.trans_eq hz) (integral_nonneg fun _ ↦ abs_nonneg _)
+  have hae0 := (integral_eq_zero_iff_of_nonneg (fun _ ↦ abs_nonneg _) hint_t1).mp hz1
+  filter_upwards [hae0] with x hx
+  exact sub_eq_zero.mp (abs_eq_zero.mp hx)
 
 end ConeCutoffBoundsAndFluxDrop
 
 section LinearAdvectionEntropySolutions
 
-/-- **Exact Kružkov entropy flux identity for linear advection `f(u) = c * u`**:
-`kruzkovEntropyFlux (fun z ↦ c * z) k u = c * |u - k|` for ALL `c, k, u : ℝ`! -/
+/-- Exact Kružkov entropy flux identity for linear advection `f(u) = c * u`:
+`kruzkovEntropyFlux (fun z ↦ c * z) k u = c * |u - k|` for all `c, k, u : ℝ`. -/
 theorem kruzkovEntropyFlux_linear (c k u : ℝ) :
     kruzkovEntropyFlux (fun z ↦ c * z) k u = c * kruzkovEntropy k u := by
   unfold kruzkovEntropy
@@ -527,11 +249,9 @@ theorem kruzkovEntropyFlux_linear (c k u : ℝ) :
   · push Not at h
     rw [kruzkovEntropyFlux_of_lt _ h, abs_of_neg (by linarith)]; ring
 
-/-- **Genuine non-constant `IsKruzkovEntropySolution` for linear advection `f(u) = c * u`**:
-for ANY wave speed `c : ℝ`, ANY horizon `T ≥ 0`, and ANY continuous profile `g : ℝ → ℝ`,
-the traveling wave `u(t, x) := g(x - c * t)` satisfies **`IsKruzkovEntropySolution (c * ·) T u`
-unconditionally** (by characteristic FTC: `∫_0^T (∂_t φ + c ∂_x φ)(t, z + c t) dt = 0`)!
--/
+/-- Genuine non-constant `IsKruzkovEntropySolution` for linear advection `f(u) = c * u`:
+for any wave speed `c : ℝ`, any horizon `T ≥ 0`, and any continuous profile `g : ℝ → ℝ`,
+`u(t, x) := g(x - c * t)` satisfies `IsKruzkovEntropySolution (c * ·) T u` unconditionally. -/
 @[main_result, folklore]
 theorem linear_advection_isKruzkovEntropySolution (c : ℝ) {T : ℝ} (hT : 0 ≤ T)
     {g : ℝ → ℝ} (hg : Continuous g) :
@@ -546,44 +266,7 @@ theorem linear_advection_isKruzkovEntropySolution (c : ℝ) {T : ℝ} (hT : 0 �
       intervalIntegral.integral_congr fun x _ ↦ ?_
     rw [kruzkovEntropyFlux_linear]; unfold kruzkovEntropy; ring
   rw [hrew]
-  -- Extend spatial integral to `[-B, B]` where `B := φ.R + |c| * T` and shift `x = z + c * t`!
   set B : ℝ := φ.R + |c| * T
-  have hφ_zero_deriv : ∀ t x : ℝ, (x ≤ -φ.R ∨ φ.R ≤ x) → φ.dt t x = 0 ∧ φ.dx t x = 0 := by
-    intro t x hx
-    have hdt : φ.dt t x = 0 := by
-      have : (fun τ ↦ φ.toFun τ x) = fun _ ↦ 0 := funext fun τ ↦ φ.supp_space τ x hx
-      unfold TestFunction1D.dt; rw [this, deriv_const]
-    have hdx : φ.dx t x = 0 := by
-      rcases hx with hl | hr
-      · by_cases heq : x = -φ.R
-        · have hev : (fun ξ ↦ φ.toFun t ξ) =ᶠ[𝓝[<] x] fun _ ↦ 0 := by
-            filter_upwards [self_mem_nhdsWithin] with ξ hξ
-            exact φ.supp_space t ξ (Or.inl (le_trans (le_of_lt (Set.mem_Iio.mp hξ)) hl))
-          have hd : HasDerivWithinAt (fun ξ ↦ φ.toFun t ξ) (φ.dx t x) (Iio x) x :=
-            (φ.hasDerivAt_space t x).hasDerivWithinAt
-          have h0 : HasDerivWithinAt (fun ξ ↦ φ.toFun t ξ) 0 (Iio x) x :=
-            (hasDerivWithinAt_const x (Iio x) (0 : ℝ)).congr_of_eventuallyEq hev
-              (φ.supp_space t x (Or.inl hl))
-          have hu := uniqueDiffWithinAt_Iio x; rw [← hd.derivWithin hu, h0.derivWithin hu]
-        · have hev : (fun ξ ↦ φ.toFun t ξ) =ᶠ[𝓝 x] fun _ ↦ 0 := by
-            filter_upwards [Iio_mem_nhds (lt_of_le_of_ne hl heq)] with ξ hξ
-            exact φ.supp_space t ξ (Or.inl (le_of_lt hξ))
-          exact ((hasDerivAt_const x (0 : ℝ)).congr_of_eventuallyEq hev).deriv
-      · by_cases heq : x = φ.R
-        · have hev : (fun ξ ↦ φ.toFun t ξ) =ᶠ[𝓝[>] x] fun _ ↦ 0 := by
-            filter_upwards [self_mem_nhdsWithin] with ξ hξ
-            exact φ.supp_space t ξ (Or.inr (le_trans hr (le_of_lt (Set.mem_Ioi.mp hξ))))
-          have hd : HasDerivWithinAt (fun ξ ↦ φ.toFun t ξ) (φ.dx t x) (Ioi x) x :=
-            (φ.hasDerivAt_space t x).hasDerivWithinAt
-          have h0 : HasDerivWithinAt (fun ξ ↦ φ.toFun t ξ) 0 (Ioi x) x :=
-            (hasDerivWithinAt_const x (Ioi x) (0 : ℝ)).congr_of_eventuallyEq hev
-              (φ.supp_space t x (Or.inr hr))
-          have hu := uniqueDiffWithinAt_Ioi x; rw [← hd.derivWithin hu, h0.derivWithin hu]
-        · have hev : (fun ξ ↦ φ.toFun t ξ) =ᶠ[𝓝 x] fun _ ↦ 0 := by
-            filter_upwards [Ioi_mem_nhds (lt_of_le_of_ne hr (Ne.symm heq))] with ξ hξ
-            exact φ.supp_space t ξ (Or.inr (le_of_lt hξ))
-          exact ((hasDerivAt_const x (0 : ℝ)).congr_of_eventuallyEq hev).deriv
-    exact ⟨hdt, hdx⟩
   have hcont_orig : Continuous (fun p : ℝ × ℝ ↦
       |g (p.2 - c * p.1) - k| * (φ.dt p.1 p.2 + c * φ.dx p.1 p.2)) :=
     ((hg.comp (continuous_snd.sub (continuous_const.mul continuous_fst))).sub
@@ -611,10 +294,8 @@ theorem linear_advection_isKruzkovEntropySolution (c : ℝ) {T : ℝ} (hT : 0 �
     have h3 : ∫ x in (-B + c * t)..(B + c * t),
           |g (x - c * t) - k| * (φ.dt t x + c * φ.dx t x) =
         ∫ x in (-φ.R)..φ.R, |g (x - c * t) - k| * (φ.dt t x + c * φ.dx t x) := by
-      have hlo : -B + c * t ≤ -φ.R := by
-        have := (abs_le.mp hct).2; dsimp [B]; linarith
-      have hhi : φ.R ≤ B + c * t := by
-        have := (abs_le.mp hct).1; dsimp [B]; linarith
+      have hlo : -B + c * t ≤ -φ.R := by have := (abs_le.mp hct).2; dsimp [B]; linarith
+      have hhi : φ.R ≤ B + c * t := by have := (abs_le.mp hct).1; dsimp [B]; linarith
       have hci : ∀ a b : ℝ, IntervalIntegrable
           (fun x ↦ |g (x - c * t) - k| * (φ.dt t x + c * φ.dx t x)) volume a b := fun a b ↦
         (hcont_orig.comp (continuous_const.prodMk continuous_id)).intervalIntegrable a b
@@ -623,13 +304,15 @@ theorem linear_advection_isKruzkovEntropySolution (c : ℝ) {T : ℝ} (hT : 0 �
         rw [intervalIntegral.integral_congr (g := fun _ ↦ 0) fun x hx ↦ ?_,
           intervalIntegral.integral_zero]
         rw [uIcc_of_le hlo] at hx
-        have ⟨hdt, hdx⟩ := hφ_zero_deriv t x (Or.inl hx.2); simp [hdt, hdx]
+        have ⟨hdt, hdx⟩ := testFunction1D_derivs_zero_of_outside φ t x (Or.inl hx.2)
+        simp [hdt, hdx]
       have hzR : ∫ x in φ.R..(B + c * t),
           |g (x - c * t) - k| * (φ.dt t x + c * φ.dx t x) = 0 := by
         rw [intervalIntegral.integral_congr (g := fun _ ↦ 0) fun x hx ↦ ?_,
           intervalIntegral.integral_zero]
         rw [uIcc_of_le hhi] at hx
-        have ⟨hdt, hdx⟩ := hφ_zero_deriv t x (Or.inr hx.1); simp [hdt, hdx]
+        have ⟨hdt, hdx⟩ := testFunction1D_derivs_zero_of_outside φ t x (Or.inr hx.1)
+        simp [hdt, hdx]
       have i1 := hci (-B + c * t) (-φ.R)
       have i2 := hci (-φ.R) φ.R
       have i3 := hci φ.R (B + c * t)
@@ -639,9 +322,7 @@ theorem linear_advection_isKruzkovEntropySolution (c : ℝ) {T : ℝ} (hT : 0 �
     linarith
   rw [hshift_eq]
   have hB_le : -B ≤ B := by
-    have : 0 ≤ φ.R := φ.hR_pos.le
-    have : 0 ≤ |c| * T := mul_nonneg (abs_nonneg c) hT
-    dsimp [B]; linarith
+    dsimp [B]; linarith [φ.hR_pos, mul_nonneg (abs_nonneg c) hT]
   have hswap : ∫ t in (0 : ℝ)..T, ∫ z in (-B)..B,
         |g z - k| * (φ.dt t (z + c * t) + c * φ.dx t (z + c * t)) =
       ∫ z in (-B)..B, ∫ t in (0 : ℝ)..T,

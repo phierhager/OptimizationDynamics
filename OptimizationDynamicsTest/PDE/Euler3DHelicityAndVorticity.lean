@@ -43,4 +43,23 @@ theorem abc123_euler_constant_helicity (t : ℝ) :
   simp [abcParamFlow, normSq3, dot3]
   norm_num
 
+/-- Exact **integral helicity conservation** for inviscid 3D Euler ABC flow `(1, 2, 3)` on
+`[0, 2π]³`: `ℋ(t) = 112 π³ > 0` for ALL `t ∈ ℝ`! -/
+theorem abc123_torus_euler_constant_helicity (t : ℝ) :
+    helicityTorus (2 * Real.pi) (abcNSFlow 1 2 3 0 t) = 112 * Real.pi ^ 3 ∧
+    0 < helicityTorus (2 * Real.pi) (abcNSFlow 1 2 3 0 t) := by
+  have h := abcNS_torus_helicity_exact 1 2 3 0 t
+  have heq : helicityTorus (2 * Real.pi) (abcNSFlow 1 2 3 0 t) = 112 * Real.pi ^ 3 := by
+    rw [h]; norm_num; ring
+  exact ⟨heq, by rw [heq]; positivity⟩
+
+/-- Exact **integral helicity decay** for viscous 3D Navier–Stokes ABC flow `(1, 2, 3), ν = 1/2`
+on `[0, 2π]³`: `ℋ(t) = e^{-t} · 112 π³` for ALL `t ∈ ℝ`! -/
+theorem abc123_torus_viscous_helicity (t : ℝ) :
+    helicityTorus (2 * Real.pi) (abcNSFlow 1 2 3 (1 / 2) t) =
+      Real.exp (-t) * (112 * Real.pi ^ 3) := by
+  rw [abcNS_torus_helicity_exact]
+  have heq : -2 * (1 / 2 : ℝ) * t = -t := by ring
+  rw [heq]; ring
+
 end OptimizationDynamics.Test.PDE.Parabolic.Euler3DHelicityAndVorticity

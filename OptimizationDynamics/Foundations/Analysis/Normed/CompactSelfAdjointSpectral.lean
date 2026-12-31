@@ -49,12 +49,24 @@ assumption on `H`), reusing Mathlib's `IsSelfAdjoint`, `ContinuousLinearMap.rayl
      `spectralSqrt` (positive square root with `S * S = T`, `IsSelfAdjoint S`, `S ≥ 0`).
    - `courant_fischer_max_min`: exact variational formula for the `k`-th eigenvalue of any positive
      compact self-adjoint operator, using the closed unit ball `‖x‖ ≤ 1` in `Sᗮ`.
-   - `weyl_eigenvalue_diff_le`: `|eigValSeq T k - eigValSeq S k| ≤ ‖T - S‖` for all `k : ℕ`.
+   - `weyl_eigenvalue_diff_le`: `|eigValSeq T k - eigValSeq S k| ≤ ‖T - S‖` for positive operators.
+4. **General (Indefinite) Compact Self-Adjoint Courant–Fischer and Weyl**:
+   - `posPart`, `negPart`: compact positive semidefinite spectral parts with
+     `T = posPart T - negPart T`.
+   - `posEigValSeq`, `negEigValSeq`: nonincreasing positive and nondecreasing negative eigenvalue
+     sequences (padded with `0`), with `posEigValSeq_mem_eigenvalues` and
+     `negEigValSeq_mem_eigenvalues`.
+   - `courant_fischer_pos_max_min`, `courant_fischer_neg_min_max`: exact min-max / max-min
+     variational characterizations for arbitrary compact self-adjoint operators (no positivity!).
+   - `weyl_pos_eigenvalue_diff_le`, `weyl_neg_eigenvalue_diff_le`: Weyl perturbation inequalities
+     for both positive and negative spectra of arbitrary compact self-adjoint operators.
 
 Adapts the Hilbert-space compact self-adjoint spectral theory of [brezis2011] and [evans2010].
 -/
 
 @[expose] public section
+
+set_option linter.style.longFile 2300
 
 noncomputable section
 
@@ -1388,5 +1400,769 @@ theorem weyl_eigenvalue_diff_le (T S : H →L[𝕜] H)
       honeside T S hT hSA_T hpos_T hS hSA_S hpos_S⟩
 
 end FunctionalCalculusAndVariational
+
+/-! ### Section 4: General (Indefinite) Compact Self-Adjoint Courant–Fischer and Weyl -/
+
+section GeneralCourantFischerAndWeyl
+
+variable {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H]
+
+omit [CompleteSpace H] in
+private lemma isCompactOperator_rankOne (v w : H) :
+    IsCompactOperator ((innerSL 𝕜 v).smulRight w) := by
+  refine (isCompactOperator_iff_isCompact_closure_image_closedBall _ zero_lt_one).mpr ?_
+  let S : Submodule 𝕜 H := 𝕜 ∙ w
+  have : FiniteDimensional 𝕜 S := Module.Finite.span_of_finite 𝕜 (Set.finite_singleton w)
+  have : ProperSpace S := FiniteDimensional.proper 𝕜 S
+  have hK : IsCompact (closedBall (0 : H) (‖v‖ * ‖w‖) ∩ (S : Set H)) := by
+    have heq : closedBall (0 : H) (‖v‖ * ‖w‖) ∩ (S : Set H) =
+        ((↑) : S → H) '' closedBall (0 : S) (‖v‖ * ‖w‖) := by
+      ext y; constructor
+      · rintro ⟨hy, hyS⟩
+        exact ⟨⟨y, hyS⟩, by simpa [mem_closedBall, dist_zero_right] using hy, rfl⟩
+      · rintro ⟨⟨y, hyS⟩, hy, rfl⟩
+        exact ⟨by simpa [mem_closedBall, dist_zero_right] using hy, hyS⟩
+    rw [heq]
+    exact (isCompact_closedBall (0 : S) (‖v‖ * ‖w‖)).image continuous_subtype_val
+  have hsub : ((innerSL 𝕜 v).smulRight w) '' closedBall 0 1 ⊆
+      closedBall (0 : H) (‖v‖ * ‖w‖) ∩ (S : Set H) := by
+    rintro _ ⟨x, hx, rfl⟩
+    have hx1 : ‖x‖ ≤ 1 := by simpa [mem_closedBall, dist_zero_right] using hx
+    refine ⟨?_, Submodule.smul_mem S _ (Submodule.mem_span_singleton_self w)⟩
+    rw [mem_closedBall, dist_zero_right, ContinuousLinearMap.smulRight_apply, norm_smul]
+    calc ‖innerSL 𝕜 v x‖ * ‖w‖
+        ≤ (‖v‖ * ‖x‖) * ‖w‖ :=
+          mul_le_mul_of_nonneg_right (norm_inner_le_norm v x) (norm_nonneg w)
+      _ ≤ (‖v‖ * 1) * ‖w‖ :=
+          mul_le_mul_of_nonneg_right
+            (mul_le_mul_of_nonneg_left hx1 (norm_nonneg v)) (norm_nonneg w)
+      _ = ‖v‖ * ‖w‖ := by ring
+  exact hK.of_isClosed_subset isClosed_closure
+    (closure_minimal hsub (isClosed_closedBall.inter S.closed_of_finiteDimensional))
+
+private def truncOp (T : H →L[𝕜] H) (hT : IsCompactOperator T) (hSA : IsSelfAdjoint T)
+    (φ : ℝ → 𝕜) (n : ℕ) : H →L[𝕜] H :=
+  ∑ j ∈ Finset.range n,
+    match deflationSeq T hT hSA j with
+    | none => 0
+    | some p => φ p.2 • (innerSL 𝕜 p.1).smulRight p.1
+
+private lemma isCompactOperator_truncOp (T : H →L[𝕜] H) (hT : IsCompactOperator T)
+    (hSA : IsSelfAdjoint T) (φ : ℝ → 𝕜) (n : ℕ) :
+    IsCompactOperator (truncOp T hT hSA φ n) := by
+  induction n with
+  | zero =>
+    simpa [truncOp] using (isCompactOperator_zero : IsCompactOperator (0 : H →L[𝕜] H))
+  | succ n ih =>
+    have heq : truncOp T hT hSA φ (n + 1) = truncOp T hT hSA φ n +
+        match deflationSeq T hT hSA n with
+        | none => 0
+        | some p => φ p.2 • (innerSL 𝕜 p.1).smulRight p.1 := by
+      simp [truncOp, Finset.sum_range_succ]
+    rw [heq]
+    refine ih.add ?_
+    cases deflationSeq T hT hSA n with
+    | none => exact isCompactOperator_zero
+    | some p => exact (isCompactOperator_rankOne p.1 p.1).smul (φ p.2)
+
+private lemma hasSum_truncOp (T : H →L[𝕜] H) (hT : IsCompactOperator T) (hSA : IsSelfAdjoint T)
+    (φ : ℝ → 𝕜) (n : ℕ) (x : H) :
+    HasSum (fun i : eigIdx T hT hSA ↦
+      if i.1 < n then
+        (φ (eigVal T hT hSA i) * inner 𝕜 (eigVec T hT hSA i) x) • eigVec T hT hSA i
+      else 0) (truncOp T hT hSA φ n x) := by
+  let F : Finset (eigIdx T hT hSA) :=
+    (Finset.range n).biUnion fun j ↦
+      if hj : (deflationSeq T hT hSA j).isSome then {⟨j, hj⟩} else ∅
+  have hmemF : ∀ i : eigIdx T hT hSA, i ∈ F ↔ i.1 < n := fun i ↦ by
+    simp only [F, Finset.mem_biUnion, Finset.mem_range]
+    constructor
+    · rintro ⟨j, hj, hji⟩
+      split_ifs at hji with hjs
+      · rw [Finset.mem_singleton.mp hji]; exact hj
+      · simp at hji
+    · intro hi
+      exact ⟨i.1, hi, by simp [i.2]⟩
+  have hsum_eq : ∑ i ∈ F,
+      (if i.1 < n then
+        (φ (eigVal T hT hSA i) * inner 𝕜 (eigVec T hT hSA i) x) • eigVec T hT hSA i
+      else 0) = truncOp T hT hSA φ n x := by
+    have heq_f : ∀ i ∈ F,
+        (if i.1 < n then
+          (φ (eigVal T hT hSA i) * inner 𝕜 (eigVec T hT hSA i) x) • eigVec T hT hSA i
+        else 0) =
+        (φ (eigVal T hT hSA i) * inner 𝕜 (eigVec T hT hSA i) x) • eigVec T hT hSA i :=
+      fun i hi ↦ ite_eq_left ((hmemF i).mp hi)
+    rw [Finset.sum_congr rfl heq_f]
+    have hbi : ∑ i ∈ F,
+        (φ (eigVal T hT hSA i) * inner 𝕜 (eigVec T hT hSA i) x) • eigVec T hT hSA i =
+      ∑ j ∈ Finset.range n,
+        ∑ i ∈ (if hj : (deflationSeq T hT hSA j).isSome then {⟨j, hj⟩} else ∅),
+          (φ (eigVal T hT hSA i) * inner 𝕜 (eigVec T hT hSA i) x) • eigVec T hT hSA i := by
+      refine Finset.sum_biUnion fun j₁ _ j₂ _ hne ↦ ?_
+      refine Finset.disjoint_left.mpr fun i hi1 hi2 ↦ ?_
+      dsimp only at hi1 hi2
+      split_ifs at hi1 hi2 with h1 h2
+      · have he1 : i.1 = j₁ := congrArg Subtype.val (Finset.mem_singleton.mp hi1)
+        have he2 : i.1 = j₂ := congrArg Subtype.val (Finset.mem_singleton.mp hi2)
+        exact hne (he1.symm.trans he2)
+      · simp at hi2
+      · simp at hi1
+      · simp at hi1
+    rw [hbi]
+    simp only [truncOp, sum_apply]
+    refine Finset.sum_congr rfl fun j _ ↦ ?_
+    by_cases hs : (deflationSeq T hT hSA j).isSome
+    · rw [dite_eq_left hs, Finset.sum_singleton]
+      obtain ⟨p, hp⟩ := Option.isSome_iff_exists.mp hs
+      have hvec : eigVec T hT hSA ⟨j, hs⟩ = p.1 := by simp [eigVec, hp]
+      have hval : eigVal T hT hSA ⟨j, hs⟩ = p.2 := by simp [eigVal, hp]
+      rw [hvec, hval, hp]
+      simp [smul_smul]
+    · have hn : deflationSeq T hT hSA j = none := Option.not_isSome_iff_eq_none.mp hs
+      simp [hn]
+  rw [← hsum_eq]
+  exact hasSum_sum_of_ne_finset_zero fun i hi ↦ ite_eq_right (mt (hmemF i).mpr hi)
+
+private lemma isCompactOperator_spectralFunc_of_eigVal_le (T : H →L[𝕜] H)
+    (hT : IsCompactOperator T) (hSA : IsSelfAdjoint T)
+    (φ : ℝ → 𝕜) {M C : ℝ} (hM : 0 ≤ M) (hC : 0 ≤ C)
+    (hbd : ∀ i : eigIdx T hT hSA, ‖φ (eigVal T hT hSA i)‖ ≤ M)
+    (hlin : ∀ i : eigIdx T hT hSA, ‖φ (eigVal T hT hSA i)‖ ≤ C * |eigVal T hT hSA i|) :
+    IsCompactOperator (spectralFunc T hT hSA φ hM hbd) := by
+  have hnorm_le : ∀ n : ℕ,
+      ‖spectralFunc T hT hSA φ hM hbd - truncOp T hT hSA φ n‖ ≤
+        C * |eigValSeq T hT hSA n| := fun n ↦ by
+    refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun x ↦ ?_
+    set W := eigSpan T hT hSA
+    set b := eigHilbertBasis T hT hSA
+    let r : ℕ → ℝ := fun k ↦ C * |eigValSeq T hT hSA k|
+    have htail_bd : ∀ i : eigIdx T hT hSA, n ≤ i.1 → ‖φ (eigVal T hT hSA i)‖ ≤ r n :=
+      fun i hi ↦ by
+        have hsn : (deflationSeq T hT hSA n).isSome :=
+          deflationSeq_isSome_of_le T hT hSA hi i.2
+        calc ‖φ (eigVal T hT hSA i)‖
+            ≤ C * |eigVal T hT hSA i| := hlin i
+          _ ≤ C * |eigVal T hT hSA ⟨n, hsn⟩| :=
+              mul_le_mul_of_nonneg_left (eigVal_abs_antitone T hT hSA hi) hC
+          _ = C * |eigValSeq T hT hSA n| := by rw [eigValSeq_eq_eigVal T hT hSA ⟨n, hsn⟩]
+    let f_tail : eigIdx T hT hSA → 𝕜 := fun i ↦
+      if n ≤ i.1 then φ (eigVal T hT hSA i) * inner 𝕜 (eigVec T hT hSA i) x else 0
+    have hmem_tail : Memℓp f_tail 2 := by
+      have h2 : (0 : ℝ) < (2 : ℝ≥0∞).toReal := by norm_num
+      have h2eq : (2 : ℝ≥0∞).toReal = 2 := by norm_num
+      have hbase := (memℓp_gen_iff h2).mp (b.repr (W.orthogonalProjectionOnto x)).2
+      rw [memℓp_gen_iff h2]
+      refine Summable.of_nonneg_of_le (fun _ ↦ by positivity) (fun i ↦ ?_)
+        (hbase.mul_left ((r n) ^ (2 : ℝ≥0∞).toReal))
+      by_cases hi : n ≤ i.1
+      · simp only [f_tail, ite_eq_left hi, norm_mul,
+          Real.mul_rpow (norm_nonneg _) (norm_nonneg _)]
+        have hrepr : b.repr (W.orthogonalProjectionOnto x) i =
+            inner 𝕜 (eigVec T hT hSA i) x := by
+          rw [b.repr_apply_apply, eigSpan_inner_proj]
+        rw [hrepr]
+        exact mul_le_mul_of_nonneg_right
+          (Real.rpow_le_rpow (norm_nonneg _) (htail_bd i hi) h2.le) (by positivity)
+      · simp only [f_tail, ite_eq_right hi, norm_zero,
+          Real.zero_rpow (by norm_num : (2 : ℝ≥0∞).toReal ≠ 0)]
+        positivity
+    let g_tail : lp (fun _ : eigIdx T hT hSA ↦ 𝕜) 2 := ⟨f_tail, hmem_tail⟩
+    have hsum_diff : HasSum (fun i : eigIdx T hT hSA ↦ f_tail i • eigVec T hT hSA i)
+        ((spectralFunc T hT hSA φ hM hbd - truncOp T hT hSA φ n) x) := by
+      have h := (hasSum_spectralFunc T hT hSA φ hM hbd x).sub
+        (hasSum_truncOp T hT hSA φ n x)
+      refine h.congr_fun fun i ↦ ?_
+      by_cases hi : n ≤ i.1
+      · have hlt : ¬ i.1 < n := not_lt_of_ge hi
+        simp [f_tail, hi, hlt]
+      · have hlt : i.1 < n := lt_of_not_ge hi
+        simp [f_tail, hi, hlt]
+    have hsum_g : HasSum (fun i : eigIdx T hT hSA ↦ f_tail i • eigVec T hT hSA i)
+        (b.repr.symm g_tail : H) :=
+      ((b.hasSum_repr_symm g_tail).map W.subtypeL W.subtypeL.continuous).congr_fun fun i ↦ by
+        change f_tail i • eigVec T hT hSA i = g_tail.1 i • (b i : H)
+        rw [eigHilbertBasis_apply_coe]
+    have heq : (spectralFunc T hT hSA φ hM hbd - truncOp T hT hSA φ n) x =
+        (b.repr.symm g_tail : H) := hsum_diff.unique hsum_g
+    rw [heq]
+    have h2 : (0 : ℝ) < (2 : ℝ≥0∞).toReal := by norm_num
+    have h2eq : (2 : ℝ≥0∞).toReal = 2 := by norm_num
+    have hsq : ‖g_tail‖ ^ (2 : ℝ) ≤ (r n * ‖b.repr (W.orthogonalProjectionOnto x)‖) ^ (2 : ℝ) := by
+      have hsum_g2 : Summable (fun i ↦ ‖g_tail.1 i‖ ^ (2 : ℝ)) := by
+        simpa [h2eq] using (memℓp_gen_iff h2).mp g_tail.2
+      have hsum_p2 : Summable (fun i ↦ ‖b.repr (W.orthogonalProjectionOnto x) i‖ ^ (2 : ℝ)) := by
+        simpa [h2eq] using (memℓp_gen_iff h2).mp (b.repr (W.orthogonalProjectionOnto x)).2
+      rw [Real.mul_rpow (by positivity : 0 ≤ r n) (norm_nonneg _), ← h2eq,
+        lp.norm_rpow_eq_tsum h2 g_tail,
+        lp.norm_rpow_eq_tsum h2 (b.repr (W.orthogonalProjectionOnto x)), h2eq, ← tsum_mul_left]
+      refine Summable.tsum_le_tsum (fun i ↦ ?_) hsum_g2 (hsum_p2.mul_left ((r n) ^ (2 : ℝ)))
+      by_cases hi : n ≤ i.1
+      · change ‖f_tail i‖ ^ (2 : ℝ) ≤ _
+        simp only [f_tail, ite_eq_left hi, norm_mul,
+          Real.mul_rpow (norm_nonneg _) (norm_nonneg _)]
+        have hrepr : b.repr (W.orthogonalProjectionOnto x) i =
+            inner 𝕜 (eigVec T hT hSA i) x := by
+          rw [b.repr_apply_apply, eigSpan_inner_proj]
+        rw [hrepr]
+        exact mul_le_mul_of_nonneg_right
+          (Real.rpow_le_rpow (norm_nonneg _) (htail_bd i hi) (by norm_num)) (by positivity)
+      · change ‖f_tail i‖ ^ (2 : ℝ) ≤ _
+        simp only [f_tail, ite_eq_right hi, norm_zero,
+          Real.zero_rpow (by norm_num : (2 : ℝ) ≠ 0)]
+        positivity
+    have hgn : ‖g_tail‖ ≤ r n * ‖b.repr (W.orthogonalProjectionOnto x)‖ := by
+      have := Real.rpow_le_rpow (by positivity) hsq (show (0 : ℝ) ≤ 1 / 2 by norm_num)
+      simpa only [← Real.rpow_mul (norm_nonneg _),
+        ← Real.rpow_mul (mul_nonneg (by positivity : 0 ≤ r n) (norm_nonneg _)),
+        show (2 : ℝ) * (1 / 2) = 1 by norm_num, Real.rpow_one] using this
+    calc ‖(b.repr.symm g_tail : H)‖
+        = ‖g_tail‖ := b.repr.symm.norm_map _
+      _ ≤ r n * ‖b.repr (W.orthogonalProjectionOnto x)‖ := hgn
+      _ = r n * ‖W.orthogonalProjectionOnto x‖ := by rw [LinearIsometryEquiv.norm_map]
+      _ ≤ r n * ‖x‖ := mul_le_mul_of_nonneg_left (W.norm_orthogonalProjectionOnto_apply_le x)
+          (by positivity)
+  have htend_rhs : Tendsto (fun n : ℕ ↦ C * |eigValSeq T hT hSA n|) atTop (𝓝 0) := by
+    simpa using (tendsto_eigValSeq_zero T hT hSA).abs.const_mul C
+  have htend_op : Tendsto (truncOp T hT hSA φ) atTop (𝓝 (spectralFunc T hT hSA φ hM hbd)) := by
+    rw [tendsto_iff_norm_sub_tendsto_zero]
+    refine squeeze_zero (fun _ ↦ norm_nonneg _) (fun n ↦ ?_) htend_rhs
+    rw [norm_sub_rev]
+    exact hnorm_le n
+  exact isCompactOperator_of_tendsto htend_op
+    (Eventually.of_forall fun n ↦ isCompactOperator_truncOp T hT hSA φ n)
+
+lemma posPart_eigVal_le_norm {T : H →L[𝕜] H} (hT : IsCompactOperator T)
+    (hSA : IsSelfAdjoint T) (i : eigIdx T hT hSA) :
+    ‖((max (eigVal T hT hSA i) 0 : ℝ) : 𝕜)‖ ≤ ‖T‖ := by
+  rw [RCLike.norm_ofReal, abs_of_nonneg (le_max_right _ _)]
+  exact max_le ((le_abs_self _).trans (abs_eigenvalue_le_norm
+    (fun h ↦ by have := eigVec_norm T hT hSA i; simp [h] at this)
+    (eigVec_eigen T hT hSA i))) (norm_nonneg T)
+
+lemma negPart_eigVal_le_norm {T : H →L[𝕜] H} (hT : IsCompactOperator T)
+    (hSA : IsSelfAdjoint T) (i : eigIdx T hT hSA) :
+    ‖((max (-(eigVal T hT hSA i)) 0 : ℝ) : 𝕜)‖ ≤ ‖T‖ := by
+  rw [RCLike.norm_ofReal, abs_of_nonneg (le_max_right _ _)]
+  exact max_le ((neg_le_abs _).trans (abs_eigenvalue_le_norm
+    (fun h ↦ by have := eigVec_norm T hT hSA i; simp [h] at this)
+    (eigVec_eigen T hT hSA i))) (norm_nonneg T)
+
+/-- **Positive Part `T⁺`** of a general compact self-adjoint operator `T` via spectral calculus. -/
+def posPart (T : H →L[𝕜] H) (hT : IsCompactOperator T) (hSA : IsSelfAdjoint T) : H →L[𝕜] H :=
+  spectralFunc T hT hSA (fun t ↦ ((max t 0 : ℝ) : 𝕜)) (norm_nonneg T)
+    (posPart_eigVal_le_norm hT hSA)
+
+/-- **Negative Part `T⁻`** of a general compact self-adjoint operator `T` via spectral calculus. -/
+def negPart (T : H →L[𝕜] H) (hT : IsCompactOperator T) (hSA : IsSelfAdjoint T) : H →L[𝕜] H :=
+  spectralFunc T hT hSA (fun t ↦ ((max (-t) 0 : ℝ) : 𝕜)) (norm_nonneg T)
+    (negPart_eigVal_le_norm hT hSA)
+
+lemma isSelfAdjoint_posPart (T : H →L[𝕜] H) (hT : IsCompactOperator T) (hSA : IsSelfAdjoint T) :
+    IsSelfAdjoint (posPart T hT hSA) :=
+  isSelfAdjoint_spectralFunc_of_real T hT hSA (fun t ↦ max t 0) _ _
+
+lemma isSelfAdjoint_negPart (T : H →L[𝕜] H) (hT : IsCompactOperator T) (hSA : IsSelfAdjoint T) :
+    IsSelfAdjoint (negPart T hT hSA) :=
+  isSelfAdjoint_spectralFunc_of_real T hT hSA (fun t ↦ max (-t) 0) _ _
+
+lemma isCompactOperator_posPart (T : H →L[𝕜] H) (hT : IsCompactOperator T) (hSA : IsSelfAdjoint T) :
+    IsCompactOperator (posPart T hT hSA) :=
+  isCompactOperator_spectralFunc_of_eigVal_le T hT hSA _ (norm_nonneg T) zero_le_one _ fun i ↦ by
+    rw [RCLike.norm_ofReal, abs_of_nonneg (le_max_right _ _), one_mul]
+    exact max_le (le_abs_self _) (abs_nonneg _)
+
+lemma isCompactOperator_negPart (T : H →L[𝕜] H) (hT : IsCompactOperator T) (hSA : IsSelfAdjoint T) :
+    IsCompactOperator (negPart T hT hSA) :=
+  isCompactOperator_spectralFunc_of_eigVal_le T hT hSA _ (norm_nonneg T) zero_le_one _ fun i ↦ by
+    rw [RCLike.norm_ofReal, abs_of_nonneg (le_max_right _ _), one_mul]
+    exact max_le (neg_le_abs _) (abs_nonneg _)
+
+private lemma spectralFunc_nonneg_of_nonneg (T : H →L[𝕜] H) (hT : IsCompactOperator T)
+    (hSA : IsSelfAdjoint T) (φ : ℝ → ℝ) (hφ : ∀ t, 0 ≤ φ t) {M : ℝ} (hM : 0 ≤ M)
+    (hbd : ∀ i : eigIdx T hT hSA, ‖(φ (eigVal T hT hSA i) : 𝕜)‖ ≤ M) (x : H) :
+    0 ≤ RCLike.re (inner 𝕜 (spectralFunc T hT hSA (fun t ↦ (φ t : 𝕜)) hM hbd x) x) := by
+  have hsum : HasSum (fun i : eigIdx T hT hSA ↦
+      RCLike.re (inner 𝕜 x (((φ (eigVal T hT hSA i) : 𝕜) *
+        inner 𝕜 (eigVec T hT hSA i) x) • eigVec T hT hSA i)))
+      (RCLike.re (inner 𝕜 (spectralFunc T hT hSA (fun t ↦ (φ t : 𝕜)) hM hbd x) x)) := by
+    have h0 := (hasSum_spectralFunc T hT hSA (fun t ↦ (φ t : 𝕜)) hM hbd x).map
+      (innerSL 𝕜 x) (innerSL 𝕜 x).continuous
+    have h1 := h0.map RCLike.reCLM RCLike.reCLM.continuous
+    rw [show RCLike.re (inner 𝕜 (spectralFunc T hT hSA (fun t ↦ (φ t : 𝕜)) hM hbd x) x) =
+        RCLike.re (inner 𝕜 x (spectralFunc T hT hSA (fun t ↦ (φ t : 𝕜)) hM hbd x))
+        by rw [inner_re_symm]]
+    exact h1
+  refine hsum.nonneg fun i ↦ ?_
+  rw [inner_smul_right, mul_assoc,
+    show inner 𝕜 (eigVec T hT hSA i) x * inner 𝕜 x (eigVec T hT hSA i) =
+      ((‖inner 𝕜 x (eigVec T hT hSA i)‖ ^ 2 : ℝ) : 𝕜) by
+      rw [← inner_conj_symm x (eigVec T hT hSA i)]
+      simpa [RCLike.ofReal_pow] using RCLike.conj_mul (inner 𝕜 x (eigVec T hT hSA i))]
+  rw [← RCLike.ofReal_mul, RCLike.ofReal_re]
+  exact mul_nonneg (hφ _) (sq_nonneg _)
+
+lemma posPart_nonneg (T : H →L[𝕜] H) (hT : IsCompactOperator T) (hSA : IsSelfAdjoint T) (x : H) :
+    0 ≤ RCLike.re (inner 𝕜 (posPart T hT hSA x) x) :=
+  spectralFunc_nonneg_of_nonneg T hT hSA (fun t ↦ max t 0) (fun _ ↦ le_max_right _ _) _ _ x
+
+lemma negPart_nonneg (T : H →L[𝕜] H) (hT : IsCompactOperator T) (hSA : IsSelfAdjoint T) (x : H) :
+    0 ≤ RCLike.re (inner 𝕜 (negPart T hT hSA x) x) :=
+  spectralFunc_nonneg_of_nonneg T hT hSA (fun t ↦ max (-t) 0) (fun _ ↦ le_max_right _ _) _ _ x
+
+lemma posPart_sub_negPart (T : H →L[𝕜] H) (hT : IsCompactOperator T) (hSA : IsSelfAdjoint T) :
+    posPart T hT hSA - negPart T hT hSA = T := by
+  ext x
+  have h1 := hasSum_spectralFunc T hT hSA (fun t ↦ ((max t 0 : ℝ) : 𝕜)) (norm_nonneg T)
+    (posPart_eigVal_le_norm hT hSA) x
+  have h2 := hasSum_spectralFunc T hT hSA (fun t ↦ ((max (-t) 0 : ℝ) : 𝕜)) (norm_nonneg T)
+    (negPart_eigVal_le_norm hT hSA) x
+  refine (h1.sub h2).unique ((hasSum_eigVec_spectral T hT hSA x).congr_fun fun i ↦ ?_)
+  rw [← sub_smul, ← sub_mul, ← RCLike.ofReal_sub]
+  have heq : max (eigVal T hT hSA i) 0 - max (-(eigVal T hT hSA i)) 0 = eigVal T hT hSA i := by
+    rcases le_total (eigVal T hT hSA i) 0 with h0 | h0
+    · rw [max_eq_right h0, max_eq_left (by linarith)]; ring
+    · rw [max_eq_left h0, max_eq_right (by linarith)]; ring
+  rw [heq]
+
+lemma negPart_mul_posPart (T : H →L[𝕜] H) (hT : IsCompactOperator T) (hSA : IsSelfAdjoint T) :
+    negPart T hT hSA * posPart T hT hSA = 0 := by
+  rw [negPart, posPart, ← spectralFunc_mul]
+  ext x
+  exact (hasSum_spectralFunc T hT hSA _ _ _ x).unique
+    (hasSum_zero.congr_fun fun i ↦ by
+      have h0 : max (-(eigVal T hT hSA i)) 0 * max (eigVal T hT hSA i) 0 = 0 := by
+        rcases le_total (eigVal T hT hSA i) 0 with h | h
+        · rw [max_eq_right h, mul_zero]
+        · rw [max_eq_right (by linarith), zero_mul]
+      rw [← RCLike.ofReal_mul, h0, RCLike.ofReal_zero, zero_mul, zero_smul])
+
+lemma re_inner_le_posPart (T : H →L[𝕜] H) (hT : IsCompactOperator T) (hSA : IsSelfAdjoint T)
+    (x : H) : RCLike.re (inner 𝕜 (T x) x) ≤ RCLike.re (inner 𝕜 (posPart T hT hSA x) x) := by
+  have hsub : T x = posPart T hT hSA x - negPart T hT hSA x :=
+    (congrFun (congrArg DFunLike.coe (posPart_sub_negPart T hT hSA)) x).symm
+  rw [hsub, inner_sub_left, map_sub]
+  linarith [negPart_nonneg T hT hSA x]
+
+lemma posPart_eq_self_of_pos (T : H →L[𝕜] H) (hT : IsCompactOperator T) (hSA : IsSelfAdjoint T)
+    (hpos : ∀ x : H, 0 ≤ RCLike.re (inner 𝕜 (T x) x)) :
+    posPart T hT hSA = T := by
+  ext x
+  refine (hasSum_spectralFunc T hT hSA _ _ (posPart_eigVal_le_norm hT hSA) x).unique
+    ((hasSum_eigVec_spectral T hT hSA x).congr_fun fun i ↦ ?_)
+  rw [max_eq_left (eigVal_nonneg_of_pos T hT hSA hpos i)]
+
+lemma eigVec_posPart_is_eigVec_T (T : H →L[𝕜] H) (hT : IsCompactOperator T)
+    (hSA : IsSelfAdjoint T) {v : H} {μ : ℝ} (hμ : 0 < μ)
+    (hv : posPart T hT hSA v = (μ : 𝕜) • v) :
+    T v = (μ : 𝕜) • v := by
+  have hzero : (μ : 𝕜) • negPart T hT hSA v = 0 := by
+    calc (μ : 𝕜) • negPart T hT hSA v
+        = negPart T hT hSA ((μ : 𝕜) • v) := (map_smul _ _ _).symm
+      _ = (negPart T hT hSA * posPart T hT hSA) v := by rw [← hv]; rfl
+      _ = 0 := by rw [negPart_mul_posPart]; rfl
+  have hneg0 : negPart T hT hSA v = 0 :=
+    (smul_eq_zero.mp hzero).resolve_left (RCLike.ofReal_ne_zero.mpr hμ.ne')
+  calc T v = (posPart T hT hSA - negPart T hT hSA) v := by rw [posPart_sub_negPart]
+    _ = posPart T hT hSA v - negPart T hT hSA v := rfl
+    _ = (μ : 𝕜) • v := by rw [hv, hneg0, sub_zero]
+
+/-- The `k`-th positive eigenvalue of a general compact self-adjoint operator `T`
+(in nonincreasing order, padded with `0`s if `T` has fewer than `k + 1` positive eigenvalues). -/
+def posEigValSeq (T : H →L[𝕜] H) (hT : IsCompactOperator T) (hSA : IsSelfAdjoint T) (k : ℕ) : ℝ :=
+  eigValSeq (posPart T hT hSA) (isCompactOperator_posPart T hT hSA)
+    (isSelfAdjoint_posPart T hT hSA) k
+
+/-- The `k`-th negative eigenvalue of a general compact self-adjoint operator `T`
+(in nondecreasing order, padded with `0`s if `T` has fewer than `k + 1` negative eigenvalues). -/
+def negEigValSeq (T : H →L[𝕜] H) (hT : IsCompactOperator T) (hSA : IsSelfAdjoint T) (k : ℕ) : ℝ :=
+  -posEigValSeq (-T) hT.neg hSA.neg k
+
+lemma posEigValSeq_nonneg (T : H →L[𝕜] H) (hT : IsCompactOperator T) (hSA : IsSelfAdjoint T)
+    (k : ℕ) : 0 ≤ posEigValSeq T hT hSA k :=
+  eigValSeq_nonneg_of_pos _ _ _ (posPart_nonneg T hT hSA) k
+
+lemma posEigValSeq_antitone (T : H →L[𝕜] H) (hT : IsCompactOperator T) (hSA : IsSelfAdjoint T) :
+    Antitone (posEigValSeq T hT hSA) :=
+  eigValSeq_antitone_of_pos _ _ _ (posPart_nonneg T hT hSA)
+
+lemma tendsto_posEigValSeq_zero (T : H →L[𝕜] H) (hT : IsCompactOperator T)
+    (hSA : IsSelfAdjoint T) : Tendsto (posEigValSeq T hT hSA) atTop (𝓝 0) :=
+  tendsto_eigValSeq_zero _ _ _
+
+lemma negEigValSeq_nonpos (T : H →L[𝕜] H) (hT : IsCompactOperator T) (hSA : IsSelfAdjoint T)
+    (k : ℕ) : negEigValSeq T hT hSA k ≤ 0 :=
+  neg_nonpos.mpr (posEigValSeq_nonneg (-T) hT.neg hSA.neg k)
+
+lemma negEigValSeq_monotone (T : H →L[𝕜] H) (hT : IsCompactOperator T) (hSA : IsSelfAdjoint T) :
+    Monotone (negEigValSeq T hT hSA) := fun _ _ h ↦
+  neg_le_neg (posEigValSeq_antitone (-T) hT.neg hSA.neg h)
+
+lemma tendsto_negEigValSeq_zero (T : H →L[𝕜] H) (hT : IsCompactOperator T)
+    (hSA : IsSelfAdjoint T) : Tendsto (negEigValSeq T hT hSA) atTop (𝓝 0) := by
+  change Tendsto (fun k ↦ -posEigValSeq (-T) hT.neg hSA.neg k) atTop (𝓝 0)
+  simpa using (tendsto_posEigValSeq_zero (-T) hT.neg hSA.neg).neg
+
+lemma posEigValSeq_mem_eigenvalues (T : H →L[𝕜] H) (hT : IsCompactOperator T)
+    (hSA : IsSelfAdjoint T) (k : ℕ) (hpos : 0 < posEigValSeq T hT hSA k) :
+    ∃ v : H, ‖v‖ = 1 ∧ T v = (posEigValSeq T hT hSA k : 𝕜) • v := by
+  have hsome : (deflationSeq (posPart T hT hSA) (isCompactOperator_posPart T hT hSA)
+      (isSelfAdjoint_posPart T hT hSA) k).isSome := by
+    cases hd : deflationSeq (posPart T hT hSA) (isCompactOperator_posPart T hT hSA)
+        (isSelfAdjoint_posPart T hT hSA) k with
+    | none => simp [posEigValSeq, eigValSeq, hd] at hpos
+    | some _ => simp
+  let i : eigIdx (posPart T hT hSA) (isCompactOperator_posPart T hT hSA)
+      (isSelfAdjoint_posPart T hT hSA) := ⟨k, hsome⟩
+  have heq : posEigValSeq T hT hSA k =
+      eigVal (posPart T hT hSA) (isCompactOperator_posPart T hT hSA)
+        (isSelfAdjoint_posPart T hT hSA) i :=
+    eigValSeq_eq_eigVal _ _ _ i
+  refine ⟨eigVec _ _ _ i, eigVec_norm _ _ _ i, ?_⟩
+  rw [heq]
+  exact eigVec_posPart_is_eigVec_T T hT hSA (heq ▸ hpos) (eigVec_eigen _ _ _ i)
+
+lemma negEigValSeq_mem_eigenvalues (T : H →L[𝕜] H) (hT : IsCompactOperator T)
+    (hSA : IsSelfAdjoint T) (k : ℕ) (hneg : negEigValSeq T hT hSA k < 0) :
+    ∃ v : H, ‖v‖ = 1 ∧ T v = (negEigValSeq T hT hSA k : 𝕜) • v := by
+  have hpos : 0 < posEigValSeq (-T) hT.neg hSA.neg k := by
+    dsimp [negEigValSeq] at hneg; linarith
+  obtain ⟨v, hvn, hv⟩ := posEigValSeq_mem_eigenvalues (-T) hT.neg hSA.neg k hpos
+  refine ⟨v, hvn, ?_⟩
+  have := congrArg Neg.neg hv
+  simpa [negEigValSeq, RCLike.ofReal_neg, neg_smul] using this
+
+/-- Infimum of the quadratic form `re ⟪T x, x⟫` on the closed unit ball of `Sᗮ`. -/
+def minRayleigh (T : H →L[𝕜] H) (S : Submodule 𝕜 H) : ℝ :=
+  ⨅ x : {x : H // x ∈ Sᗮ ∧ ‖x‖ ≤ 1}, RCLike.re (inner 𝕜 (T x.1) x.1)
+
+omit [CompleteSpace H] in
+lemma minRayleigh_eq_neg_maxRayleigh_neg (T : H →L[𝕜] H) (S : Submodule 𝕜 H) :
+    minRayleigh T S = -maxRayleigh (-T) S := by
+  have : Nonempty {x : H // x ∈ Sᗮ ∧ ‖x‖ ≤ 1} := ⟨⟨0, Sᗮ.zero_mem, by simp⟩⟩
+  have hbdd_sup := maxRayleigh_bddAbove (-T) S
+  have hbdd_inf : BddBelow (range fun x : {x : H // x ∈ Sᗮ ∧ ‖x‖ ≤ 1} ↦
+      RCLike.re (inner 𝕜 (T x.1) x.1)) := ⟨-‖T‖, by
+    rintro _ ⟨⟨x, _, hx1⟩, rfl⟩
+    have h := (abs_le.mp (show |RCLike.re (inner 𝕜 (T x) x)| ≤ ‖T‖ from
+      (RCLike.abs_re_le_norm _).trans ((norm_inner_le_norm _ _).trans <| by
+        calc ‖T x‖ * ‖x‖ ≤ (‖T‖ * ‖x‖) * ‖x‖ :=
+              mul_le_mul_of_nonneg_right (T.le_opNorm x) (norm_nonneg x)
+          _ ≤ ‖T‖ * 1 * 1 :=
+              mul_le_mul (mul_le_mul_of_nonneg_left hx1 (norm_nonneg T)) hx1 (norm_nonneg x)
+                (by positivity)
+          _ = ‖T‖ := by ring))).1
+    exact h⟩
+  refine le_antisymm ?_ ?_
+  · rw [le_neg]
+    refine ciSup_le fun x ↦ ?_
+    have h := ciInf_le hbdd_inf x
+    have hneg : RCLike.re (inner 𝕜 (T x.1) x.1) = -RCLike.re (inner 𝕜 ((-T) x.1) x.1) := by
+      simp [inner_neg_left]
+    dsimp only [minRayleigh]
+    linarith
+  · refine le_ciInf fun x ↦ ?_
+    have h := le_ciSup hbdd_sup x
+    have hneg : RCLike.re (inner 𝕜 (T x.1) x.1) = -RCLike.re (inner 𝕜 ((-T) x.1) x.1) := by
+      simp [inner_neg_left]
+    dsimp only [maxRayleigh]
+    linarith
+
+/-- **General Courant–Fischer Min-Max Theorem (Positive Spectrum)**: for ANY compact self-adjoint
+operator `T` on a complete Hilbert space `H` over `𝕜` (`[RCLike 𝕜]`, **no positivity assumed**!)
+and any `k : ℕ` with a `k`-dimensional subspace of `H`, the `k`-th positive eigenvalue
+`posEigValSeq T hT hSA k` (padded with `0`s) equals
+`⨅ (S : {S // FiniteDimensional 𝕜 S ∧ finrank 𝕜 S = k}), maxRayleigh T S.1`. -/
+@[main_result, cite brezis2011 "Ch. 6 (General Courant–Fischer min-max)" (relation := adapted)]
+theorem courant_fischer_pos_max_min (T : H →L[𝕜] H) (hT : IsCompactOperator T)
+    (hSA : IsSelfAdjoint T) {k : ℕ}
+    (hk : ∃ S : Submodule 𝕜 H, FiniteDimensional 𝕜 S ∧ Module.finrank 𝕜 S = k) :
+    posEigValSeq T hT hSA k =
+      ⨅ S : {S : Submodule 𝕜 H // FiniteDimensional 𝕜 S ∧ Module.finrank 𝕜 S = k},
+        maxRayleigh T S.1 := by
+  have hbdd_inf : BddBelow (range fun
+      S : {S : Submodule 𝕜 H // FiniteDimensional 𝕜 S ∧ Module.finrank 𝕜 S = k} ↦
+      maxRayleigh T S.1) := ⟨0, by rintro _ ⟨S, rfl⟩; exact maxRayleigh_nonneg T S.1⟩
+  have : Nonempty {S : Submodule 𝕜 H // FiniteDimensional 𝕜 S ∧ Module.finrank 𝕜 S = k} :=
+    let ⟨S, hS⟩ := hk; ⟨⟨S, hS⟩⟩
+  set P := posPart T hT hSA
+  have hP_c : IsCompactOperator P := isCompactOperator_posPart T hT hSA
+  have hP_sa : IsSelfAdjoint P := isSelfAdjoint_posPart T hT hSA
+  have hP_nn : ∀ x : H, 0 ≤ RCLike.re (inner 𝕜 (P x) x) := posPart_nonneg T hT hSA
+  refine le_antisymm ?_ ?_
+  · refine le_ciInf fun S ↦ ?_
+    by_cases hpos : 0 < posEigValSeq T hT hSA k
+    · have hsome : (deflationSeq P hP_c hP_sa k).isSome := by
+        cases hd : deflationSeq P hP_c hP_sa k with
+        | none => simp [posEigValSeq, P, eigValSeq, hd] at hpos
+        | some _ => simp
+      have hsome_le : ∀ j ≤ k, (deflationSeq P hP_c hP_sa j).isSome := fun j hj ↦
+        deflationSeq_isSome_of_le P hP_c hP_sa hj hsome
+      let v : Fin (k + 1) → H := fun j ↦
+        eigVec P hP_c hP_sa ⟨j.1, hsome_le j.1 (Nat.lt_succ_iff.mp j.2)⟩
+      have hv_orth : Orthonormal 𝕜 v := by
+        refine orthonormal_iff_ite.mpr fun i j ↦ ?_
+        have h := orthonormal_iff_ite.mp (eigVec_orthonormal P hP_c hP_sa)
+          ⟨i.1, hsome_le i.1 (Nat.lt_succ_iff.mp i.2)⟩
+          ⟨j.1, hsome_le j.1 (Nat.lt_succ_iff.mp j.2)⟩
+        by_cases hij : i = j
+        · subst hij; simpa [v] using h
+        · have hne : (⟨i.1, hsome_le i.1 (Nat.lt_succ_iff.mp i.2)⟩ : eigIdx P hP_c hP_sa) ≠
+              ⟨j.1, hsome_le j.1 (Nat.lt_succ_iff.mp j.2)⟩ := fun heq ↦
+            hij (Fin.ext (congrArg Subtype.val heq))
+          simpa [v, hij, hne] using h
+      set W : Submodule 𝕜 H := Submodule.span 𝕜 (Set.range v)
+      have hW_fin : Module.finrank 𝕜 W = k + 1 := by
+        rw [finrank_span_eq_card hv_orth.linearIndependent, Fintype.card_fin]
+      have : FiniteDimensional 𝕜 S.1 := S.2.1
+      have : FiniteDimensional 𝕜 W := Module.finite_of_finrank_pos (by omega)
+      have : CompleteSpace S.1 := FiniteDimensional.complete 𝕜 S.1
+      let proj : W →ₗ[𝕜] S.1 := (S.1.orthogonalProjectionOnto.toLinearMap).comp W.subtype
+      have hker_nt : LinearMap.ker proj ≠ ⊥ := fun hbot ↦ by
+        have hrn := LinearMap.finrank_range_add_finrank_ker proj
+        have hrg : Module.finrank 𝕜 (LinearMap.range proj) ≤ k :=
+          (Submodule.finrank_le (LinearMap.range proj)).trans_eq S.2.2
+        rw [hbot, finrank_bot, add_zero, hW_fin] at hrn
+        omega
+      obtain ⟨⟨x, hxW⟩, hx_ker, hx_ne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hker_nt
+      have hx0 : x ≠ 0 := fun h ↦ hx_ne (Subtype.ext h)
+      have hx_pos : 0 < ‖x‖ := norm_pos_iff.mpr hx0
+      set y : H := ((‖x‖ : ℝ)⁻¹ : 𝕜) • x
+      have hy_norm : ‖y‖ = 1 := by
+        rw [norm_smul, norm_inv, RCLike.norm_ofReal, abs_of_pos hx_pos, inv_mul_cancel₀ hx_pos.ne']
+      have hy_orth : y ∈ S.1ᗮ := S.1ᗮ.smul_mem _
+        ((S.1.orthogonalProjectionOnto_eq_zero_iff).mp (by simpa [proj] using hx_ker))
+      have hyW : y ∈ W := W.smul_mem _ hxW
+      have hray : posEigValSeq T hT hSA k ≤ RCLike.re (inner 𝕜 (T y) y) := by
+        obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun 𝕜).mp hyW
+        have hnorm_sum : ∑ j : Fin (k + 1), ‖c j‖ ^ 2 = 1 := by
+          have hyy : RCLike.re (inner 𝕜 y y) = ∑ j : Fin (k + 1), ‖c j‖ ^ 2 := by
+            rw [← hc, sum_inner]
+            simp_rw [inner_sum, inner_smul_left, inner_smul_right]
+            have hsimp : ∀ j : Fin (k + 1),
+                ∑ l : Fin (k + 1), starRingEnd 𝕜 (c j) * (c l * inner 𝕜 (v j) (v l)) =
+                  ((‖c j‖ ^ 2 : ℝ) : 𝕜) := fun j ↦ by
+              rw [Finset.sum_eq_single j]
+              · have hvv : inner 𝕜 (v j) (v j) = 1 := by
+                  rw [inner_self_eq_norm_sq_to_K, hv_orth.1 j]; simp
+                rw [hvv, mul_one, RCLike.conj_mul, RCLike.ofReal_pow]
+              · intro l _ hlj
+                have hvv : inner 𝕜 (v j) (v l) = 0 :=
+                  (orthonormal_iff_ite.mp hv_orth j l).trans (ite_eq_right hlj.symm)
+                simp [hvv]
+              · intro h; exact absurd (Finset.mem_univ j) h
+            simp_rw [hsimp, map_sum, RCLike.ofReal_re]
+          rw [inner_self_eq_norm_sq_to_K, hy_norm] at hyy
+          simpa using hyy.symm
+        have hTy : T y = ∑ j : Fin (k + 1),
+            (c j * (posEigValSeq T hT hSA j.1 : 𝕜)) • v j := by
+          rw [← hc, map_sum]
+          refine Finset.sum_congr rfl fun j _ ↦ ?_
+          have hj_pos : 0 < posEigValSeq T hT hSA j.1 :=
+            lt_of_lt_of_le hpos (posEigValSeq_antitone T hT hSA (Nat.lt_succ_iff.mp j.2))
+          have hPvj : P (v j) = (posEigValSeq T hT hSA j.1 : 𝕜) • v j := by
+            dsimp [v, posEigValSeq]; rw [eigVec_eigen, ← eigValSeq_eq_eigVal]
+          rw [map_smul, eigVec_posPart_is_eigVec_T T hT hSA hj_pos hPvj, smul_smul]
+        have hinner_eq : RCLike.re (inner 𝕜 (T y) y) =
+            ∑ j : Fin (k + 1), posEigValSeq T hT hSA j.1 * ‖c j‖ ^ 2 := by
+          rw [hTy, ← hc, sum_inner]
+          simp_rw [inner_sum, inner_smul_left, inner_smul_right]
+          have hsimp : ∀ j : Fin (k + 1),
+              ∑ l : Fin (k + 1),
+                starRingEnd 𝕜 (c j * (posEigValSeq T hT hSA j.1 : 𝕜)) *
+                  (c l * inner 𝕜 (v j) (v l)) =
+              ((posEigValSeq T hT hSA j.1 * ‖c j‖ ^ 2 : ℝ) : 𝕜) := fun j ↦ by
+            rw [Finset.sum_eq_single j]
+            · have hvv : inner 𝕜 (v j) (v j) = 1 := by
+                rw [inner_self_eq_norm_sq_to_K, hv_orth.1 j]; simp
+              rw [hvv, mul_one, map_mul, RCLike.conj_ofReal]
+              calc starRingEnd 𝕜 (c j) * (posEigValSeq T hT hSA j.1 : 𝕜) * c j
+                  = (posEigValSeq T hT hSA j.1 : 𝕜) * (starRingEnd 𝕜 (c j) * c j) := by ring
+                _ = ((posEigValSeq T hT hSA j.1 * ‖c j‖ ^ 2 : ℝ) : 𝕜) := by
+                    rw [RCLike.conj_mul, RCLike.ofReal_mul, RCLike.ofReal_pow]
+            · intro l _ hlj
+              have hvv : inner 𝕜 (v j) (v l) = 0 :=
+                (orthonormal_iff_ite.mp hv_orth j l).trans (ite_eq_right hlj.symm)
+              simp [hvv]
+            · intro h; exact absurd (Finset.mem_univ j) h
+          simp_rw [hsimp, map_sum, RCLike.ofReal_re]
+        rw [hinner_eq]
+        calc posEigValSeq T hT hSA k
+            = posEigValSeq T hT hSA k * ∑ j : Fin (k + 1), ‖c j‖ ^ 2 := by rw [hnorm_sum, mul_one]
+          _ = ∑ j : Fin (k + 1), posEigValSeq T hT hSA k * ‖c j‖ ^ 2 := Finset.mul_sum _ _ _
+          _ ≤ ∑ j : Fin (k + 1), posEigValSeq T hT hSA j.1 * ‖c j‖ ^ 2 :=
+              Finset.sum_le_sum fun j _ ↦ mul_le_mul_of_nonneg_right
+                (posEigValSeq_antitone T hT hSA (Nat.lt_succ_iff.mp j.2)) (sq_nonneg _)
+      exact hray.trans (le_ciSup (maxRayleigh_bddAbove T S.1) ⟨y, hy_orth, hy_norm.le⟩)
+    · have h0 : posEigValSeq T hT hSA k = 0 :=
+        le_antisymm (not_lt.mp hpos) (posEigValSeq_nonneg T hT hSA k)
+      rw [h0]; exact maxRayleigh_nonneg T S.1
+  · change _ ≤ posEigValSeq T hT hSA k
+    rw [posEigValSeq, courant_fischer_max_min P hP_c hP_sa hP_nn hk]
+    refine le_ciInf fun S ↦ ciInf_le_of_le hbdd_inf S ?_
+    have : Nonempty {x : H // x ∈ S.1ᗮ ∧ ‖x‖ ≤ 1} := ⟨⟨0, S.1ᗮ.zero_mem, by simp⟩⟩
+    exact ciSup_le fun x ↦
+      (re_inner_le_posPart T hT hSA x.1).trans
+        (le_ciSup (maxRayleigh_bddAbove P S.1) x)
+
+/-- **General Courant–Fischer Max-Min Theorem (Negative Spectrum)**: for ANY compact self-adjoint
+operator `T` on a complete Hilbert space `H` over `𝕜` (`[RCLike 𝕜]`, **no positivity assumed**!)
+and any `k : ℕ` with a `k`-dimensional subspace of `H`, the `k`-th negative eigenvalue
+`negEigValSeq T hT hSA k` (in nondecreasing order, padded with `0`s) equals
+`⨆ (S : {S // FiniteDimensional 𝕜 S ∧ finrank 𝕜 S = k}), minRayleigh T S.1`. -/
+@[main_result, cite brezis2011 "Ch. 6 (General Courant–Fischer max-min, negative)"
+  (relation := adapted)]
+theorem courant_fischer_neg_min_max (T : H →L[𝕜] H) (hT : IsCompactOperator T)
+    (hSA : IsSelfAdjoint T) {k : ℕ}
+    (hk : ∃ S : Submodule 𝕜 H, FiniteDimensional 𝕜 S ∧ Module.finrank 𝕜 S = k) :
+    negEigValSeq T hT hSA k =
+      ⨆ S : {S : Submodule 𝕜 H // FiniteDimensional 𝕜 S ∧ Module.finrank 𝕜 S = k},
+        minRayleigh T S.1 := by
+  rw [negEigValSeq, courant_fischer_pos_max_min (-T) hT.neg hSA.neg hk]
+  have : Nonempty {S : Submodule 𝕜 H // FiniteDimensional 𝕜 S ∧ Module.finrank 𝕜 S = k} :=
+    let ⟨S, hS⟩ := hk; ⟨⟨S, hS⟩⟩
+  have hbdd_inf : BddBelow (range fun
+      S : {S : Submodule 𝕜 H // FiniteDimensional 𝕜 S ∧ Module.finrank 𝕜 S = k} ↦
+      maxRayleigh (-T) S.1) := ⟨0, by rintro _ ⟨S, rfl⟩; exact maxRayleigh_nonneg (-T) S.1⟩
+  have hbdd_sup : BddAbove (range fun
+      S : {S : Submodule 𝕜 H // FiniteDimensional 𝕜 S ∧ Module.finrank 𝕜 S = k} ↦
+      minRayleigh T S.1) := ⟨0, by
+    rintro _ ⟨S, rfl⟩
+    dsimp only
+    rw [minRayleigh_eq_neg_maxRayleigh_neg]
+    exact neg_nonpos.mpr (maxRayleigh_nonneg (-T) S.1)⟩
+  refine le_antisymm ?_ ?_
+  · rw [neg_le]
+    refine le_ciInf fun S ↦ ?_
+    have h := le_ciSup hbdd_sup S
+    rw [minRayleigh_eq_neg_maxRayleigh_neg] at h
+    linarith
+  · refine ciSup_le fun S ↦ ?_
+    rw [minRayleigh_eq_neg_maxRayleigh_neg]
+    exact neg_le_neg (ciInf_le hbdd_inf S)
+
+/-- For positive semidefinite operators, `posEigValSeq` agrees with `eigValSeq`. -/
+lemma posEigValSeq_eq_eigValSeq_of_pos (T : H →L[𝕜] H) (hT : IsCompactOperator T)
+    (hSA : IsSelfAdjoint T) (hpos : ∀ x : H, 0 ≤ RCLike.re (inner 𝕜 (T x) x)) (k : ℕ) :
+    posEigValSeq T hT hSA k = eigValSeq T hT hSA k := by
+  by_cases hk : ∃ S : Submodule 𝕜 H, FiniteDimensional 𝕜 S ∧ Module.finrank 𝕜 S = k
+  · rw [courant_fischer_pos_max_min T hT hSA hk,
+      courant_fischer_max_min T hT hSA hpos hk]
+  · have hzero : ∀ (C : H →L[𝕜] H) (hC : IsCompactOperator C) (hSA_C : IsSelfAdjoint C),
+        eigValSeq C hC hSA_C k = 0 := fun C hC hSA_C ↦ by
+      cases hd : deflationSeq C hC hSA_C k with
+      | none => simp [eigValSeq, hd]
+      | some _ =>
+        exfalso; apply hk
+        have hsome_le : ∀ j < k, (deflationSeq C hC hSA_C j).isSome := fun j hj ↦
+          deflationSeq_isSome_of_le C hC hSA_C hj.le (by simp [hd])
+        let v : Fin k → H := fun j ↦ eigVec C hC hSA_C ⟨j.1, hsome_le j.1 j.2⟩
+        have hv_orth : Orthonormal 𝕜 v := by
+          refine orthonormal_iff_ite.mpr fun i j ↦ ?_
+          have h := orthonormal_iff_ite.mp (eigVec_orthonormal C hC hSA_C)
+            ⟨i.1, hsome_le i.1 i.2⟩ ⟨j.1, hsome_le j.1 j.2⟩
+          by_cases hij : i = j
+          · subst hij; simpa [v] using h
+          · have hne : (⟨i.1, hsome_le i.1 i.2⟩ : eigIdx C hC hSA_C) ≠
+                ⟨j.1, hsome_le j.1 j.2⟩ := fun heq ↦ hij (Fin.ext (congrArg Subtype.val heq))
+            simpa [v, hij, hne] using h
+        exact ⟨Submodule.span 𝕜 (Set.range v),
+          Module.Finite.span_of_finite 𝕜 (Set.finite_range v),
+          by rw [finrank_span_eq_card hv_orth.linearIndependent, Fintype.card_fin]⟩
+    rw [posEigValSeq, hzero _ _ _, hzero _ _ _]
+
+/-- **General Weyl Eigenvalue Perturbation Inequality (Positive Spectrum)**: for ANY two compact
+self-adjoint operators `T, S` on a complete Hilbert space `H` over `𝕜` (`[RCLike 𝕜]`, **no
+positivity assumed**!) and ANY `k : ℕ`,
+`|posEigValSeq T hT hSA_T k - posEigValSeq S hS hSA_S k| ≤ ‖T - S‖`. -/
+@[main_result, cite brezis2011 "Ch. 6 (General Weyl eigenvalue stability)" (relation := adapted)]
+theorem weyl_pos_eigenvalue_diff_le (T S : H →L[𝕜] H)
+    (hT : IsCompactOperator T) (hSA_T : IsSelfAdjoint T)
+    (hS : IsCompactOperator S) (hSA_S : IsSelfAdjoint S) (k : ℕ) :
+    |posEigValSeq T hT hSA_T k - posEigValSeq S hS hSA_S k| ≤ ‖T - S‖ := by
+  have honeside : ∀ (A B : H →L[𝕜] H) (hA : IsCompactOperator A) (hSA_A : IsSelfAdjoint A)
+      (hB : IsCompactOperator B) (hSA_B : IsSelfAdjoint B),
+      posEigValSeq A hA hSA_A k - posEigValSeq B hB hSA_B k ≤ ‖A - B‖ := by
+    intro A B hA hSA_A hB hSA_B
+    by_cases hk : ∃ U : Submodule 𝕜 H, FiniteDimensional 𝕜 U ∧ Module.finrank 𝕜 U = k
+    · rw [courant_fischer_pos_max_min A hA hSA_A hk,
+        courant_fischer_pos_max_min B hB hSA_B hk]
+      have : Nonempty {U : Submodule 𝕜 H // FiniteDimensional 𝕜 U ∧ Module.finrank 𝕜 U = k} :=
+        let ⟨U, hU⟩ := hk; ⟨⟨U, hU⟩⟩
+      have hbddA : BddBelow (range fun
+          U : {U : Submodule 𝕜 H // FiniteDimensional 𝕜 U ∧ Module.finrank 𝕜 U = k} ↦
+          maxRayleigh A U.1) := ⟨0, by rintro _ ⟨U, rfl⟩; exact maxRayleigh_nonneg A U.1⟩
+      have hpt : ∀ U : {U : Submodule 𝕜 H // FiniteDimensional 𝕜 U ∧ Module.finrank 𝕜 U = k},
+          maxRayleigh A U.1 ≤ maxRayleigh B U.1 + ‖A - B‖ := fun U ↦ by
+        have : Nonempty {x : H // x ∈ U.1ᗮ ∧ ‖x‖ ≤ 1} := ⟨⟨0, U.1ᗮ.zero_mem, by simp⟩⟩
+        refine ciSup_le fun ⟨x, hxU, hx1⟩ ↦ ?_
+        have hdiff : RCLike.re (inner 𝕜 (A x) x) - RCLike.re (inner 𝕜 (B x) x) ≤ ‖A - B‖ := by
+          rw [← map_sub, ← inner_sub_left]
+          calc RCLike.re (inner 𝕜 ((A - B) x) x)
+              ≤ ‖inner 𝕜 ((A - B) x) x‖ := RCLike.re_le_norm _
+            _ ≤ ‖(A - B) x‖ * ‖x‖ := norm_inner_le_norm _ _
+            _ ≤ (‖A - B‖ * ‖x‖) * ‖x‖ :=
+                mul_le_mul_of_nonneg_right ((A - B).le_opNorm x) (norm_nonneg x)
+            _ ≤ ‖A - B‖ * 1 * 1 :=
+                mul_le_mul (mul_le_mul_of_nonneg_left hx1 (norm_nonneg _)) hx1 (norm_nonneg x)
+                  (by positivity)
+            _ = ‖A - B‖ := by ring
+        have hB_le : RCLike.re (inner 𝕜 (B x) x) ≤ maxRayleigh B U.1 :=
+          le_ciSup (maxRayleigh_bddAbove B U.1) ⟨x, hxU, hx1⟩
+        linarith
+      have hsub : (⨅ U : {U : Submodule 𝕜 H // FiniteDimensional 𝕜 U ∧ Module.finrank 𝕜 U = k},
+            maxRayleigh A U.1) - ‖A - B‖ ≤
+          ⨅ U : {U : Submodule 𝕜 H // FiniteDimensional 𝕜 U ∧ Module.finrank 𝕜 U = k},
+            maxRayleigh B U.1 :=
+        le_ciInf fun U ↦ by linarith [ciInf_le hbddA U, hpt U]
+      linarith
+    · have hzero : ∀ (C : H →L[𝕜] H) (hC : IsCompactOperator C) (hSA_C : IsSelfAdjoint C),
+          eigValSeq C hC hSA_C k = 0 := fun C hC hSA_C ↦ by
+        cases hd : deflationSeq C hC hSA_C k with
+        | none => simp [eigValSeq, hd]
+        | some _ =>
+          exfalso; apply hk
+          have hsome_le : ∀ j < k, (deflationSeq C hC hSA_C j).isSome := fun j hj ↦
+            deflationSeq_isSome_of_le C hC hSA_C hj.le (by simp [hd])
+          let v : Fin k → H := fun j ↦ eigVec C hC hSA_C ⟨j.1, hsome_le j.1 j.2⟩
+          have hv_orth : Orthonormal 𝕜 v := by
+            refine orthonormal_iff_ite.mpr fun i j ↦ ?_
+            have h := orthonormal_iff_ite.mp (eigVec_orthonormal C hC hSA_C)
+              ⟨i.1, hsome_le i.1 i.2⟩ ⟨j.1, hsome_le j.1 j.2⟩
+            by_cases hij : i = j
+            · subst hij; simpa [v] using h
+            · have hne : (⟨i.1, hsome_le i.1 i.2⟩ : eigIdx C hC hSA_C) ≠
+                  ⟨j.1, hsome_le j.1 j.2⟩ := fun heq ↦ hij (Fin.ext (congrArg Subtype.val heq))
+              simpa [v, hij, hne] using h
+          exact ⟨Submodule.span 𝕜 (Set.range v),
+            Module.Finite.span_of_finite 𝕜 (Set.finite_range v),
+            by rw [finrank_span_eq_card hv_orth.linearIndependent, Fintype.card_fin]⟩
+      rw [posEigValSeq, posEigValSeq, hzero _ _ _, hzero _ _ _, sub_self]
+      exact norm_nonneg _
+  exact abs_le.mpr
+    ⟨by
+        have h := honeside S T hS hSA_S hT hSA_T
+        rw [norm_sub_rev] at h; linarith,
+      honeside T S hT hSA_T hS hSA_S⟩
+
+/-- **General Weyl Eigenvalue Perturbation Inequality (Negative Spectrum)**: for ANY two compact
+self-adjoint operators `T, S` on a complete Hilbert space `H` over `𝕜` (`[RCLike 𝕜]`, **no
+positivity assumed**!) and ANY `k : ℕ`,
+`|negEigValSeq T hT hSA_T k - negEigValSeq S hS hSA_S k| ≤ ‖T - S‖`. -/
+@[main_result, cite brezis2011 "Ch. 6 (General Weyl eigenvalue stability, negative)"
+  (relation := adapted)]
+theorem weyl_neg_eigenvalue_diff_le (T S : H →L[𝕜] H)
+    (hT : IsCompactOperator T) (hSA_T : IsSelfAdjoint T)
+    (hS : IsCompactOperator S) (hSA_S : IsSelfAdjoint S) (k : ℕ) :
+    |negEigValSeq T hT hSA_T k - negEigValSeq S hS hSA_S k| ≤ ‖T - S‖ := by
+  have h := weyl_pos_eigenvalue_diff_le (-T) (-S) hT.neg hSA_T.neg hS.neg hSA_S.neg k
+  rw [show (-T) - (-S) = -(T - S) by abel, norm_neg] at h
+  rw [negEigValSeq, negEigValSeq,
+    show -posEigValSeq (-T) hT.neg hSA_T.neg k - -posEigValSeq (-S) hS.neg hSA_S.neg k =
+      -(posEigValSeq (-T) hT.neg hSA_T.neg k - posEigValSeq (-S) hS.neg hSA_S.neg k) by ring,
+    abs_neg]
+  exact h
+
+end GeneralCourantFischerAndWeyl
 
 end OptimizationDynamics.Foundations.Analysis.Normed.CompactSelfAdjointSpectral

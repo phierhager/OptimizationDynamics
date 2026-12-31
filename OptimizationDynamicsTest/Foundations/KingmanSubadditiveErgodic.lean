@@ -328,29 +328,23 @@ theorem furstenberg_kesten_matrix_2x2_noncomm_test :
     rw [Measure.map_apply (measurable_of_countable _) hs]
     simp only [μ, Measure.add_apply, Measure.smul_apply, smul_eq_mul,
       Measure.dirac_apply' _ hs, Measure.dirac_apply' _ (measurable_of_countable _ hs)]
-    have ht : (true ∈ Bool.not ⁻¹' s) ↔ (false ∈ s) := by simp
-    have hf : (false ∈ Bool.not ⁻¹' s) ↔ (true ∈ s) := by simp
-    rw [show s.indicator (fun _ ↦ (1 : ℝ≥0∞)) true =
-          (Bool.not ⁻¹' s).indicator (fun _ ↦ (1 : ℝ≥0∞)) false from by
-            by_cases h : true ∈ s <;> simp [h, hf],
-        show s.indicator (fun _ ↦ (1 : ℝ≥0∞)) false =
-          (Bool.not ⁻¹' s).indicator (fun _ ↦ (1 : ℝ≥0∞)) true from by
-            by_cases h : false ∈ s <;> simp [h, ht],
-        add_comm]
-  have herg : Ergodic Bool.not μ := by
-    refine ⟨hmp, ⟨fun s _ hs ↦ ?_⟩⟩
+    have ht : (Bool.not ⁻¹' s).indicator (1 : Bool → ℝ≥0∞) true = s.indicator 1 false := by
+      by_cases h : false ∈ s <;> simp [h]
+    have hf : (Bool.not ⁻¹' s).indicator (1 : Bool → ℝ≥0∞) false = s.indicator 1 true := by
+      by_cases h : true ∈ s <;> simp [h]
+    rw [ht, hf, add_comm]
+  have herg : Ergodic Bool.not μ := ⟨hmp, ⟨fun s _ hs ↦ eventuallyEmptyOrUniv_iff'.mpr (by
     by_cases ht : true ∈ s
-    · have hf : false ∈ s := by
-        have := Set.ext_iff.mp hs false
-        exact this.mp (by simpa [Bool.not_false] using ht)
+    · right
+      have hf : false ∈ s :=
+        (Set.ext_iff.mp hs false).mp (by simpa [Bool.not_false] using ht)
       have hsu : s = univ := by ext b; cases b <;> simp [ht, hf]
-      exact Or.inr (by simp [hsu])
-    · have hf : false ∉ s := by
-        intro h; exact ht (by
-          have := Set.ext_iff.mp hs false
-          simpa [Bool.not_false] using this.mpr h)
+      rw [hsu]
+    · left
+      have hf : false ∉ s := fun h ↦ ht <| by
+        simpa [Bool.not_false] using (Set.ext_iff.mp hs false).mpr h
       have hse : s = ∅ := by ext b; cases b <;> simp [ht, hf]
-      exact Or.inl (by simp [hse])
+      rw [hse])⟩⟩
   let M₀ : Matrix (Fin 2) (Fin 2) ℝ := Matrix.of fun i j ↦
     if i = 0 ∧ j = 0 then Real.exp 1 else if i = 1 ∧ j = 1 then Real.exp (-1) else 0
   let M₁ : Matrix (Fin 2) (Fin 2) ℝ := Matrix.of fun i j ↦
@@ -524,6 +518,60 @@ theorem furstenberg_kesten_matrix_2x2_noncomm_test :
         integral_dirac' _ false (measurable_of_countable _).stronglyMeasurable]
     simp [A, hnorm_M0, hnorm_M1, smul_eq_mul]
   exact ⟨hnc, hfk, hI1⟩
+
+/-- **Singular `2 × 2` matrix Furstenberg–Kesten witness (`λ = -∞`)**:
+for a constant nilpotent matrix `N = [[0, 1], [0, 0]]`, `N² = 0`, so
+`furstenberg_kesten_matrix_ergodic_ereal_const` applies with entrywise measurable entries and
+`posLog ‖N‖ = 0`, yielding the exact deterministic Lyapunov exponent `lam = ⊥`. -/
+theorem furstenberg_kesten_matrix_singular_bot_test :
+    letI : MeasurableSpace Bool := ⊤
+    let μ : Measure Bool := Measure.dirac true
+    let N : Matrix (Fin 2) (Fin 2) ℝ := Matrix.of fun i j ↦
+      if i = 0 ∧ j = 1 then 1 else 0
+    let A : Bool → Matrix (Fin 2) (Fin 2) ℝ := fun _ ↦ N
+    ∃ lam : EReal,
+      lam = ⊥ ∧
+      (∀ᵐ b ∂μ, Tendsto (fun n : ℕ ↦ erealLog ‖cocycleProd A id n b‖ / (n : EReal))
+        atTop (𝓝 lam)) := by
+  let : MeasurableSpace Bool := ⊤
+  let μ : Measure Bool := Measure.dirac true
+  have : IsProbabilityMeasure μ := Measure.dirac.isProbabilityMeasure
+  have herg : Ergodic (id : Bool → Bool) μ :=
+    ⟨MeasurePreserving.id μ, ⟨fun s hs _ ↦ eventuallyEmptyOrUniv_iff'.mpr (by
+      by_cases h : true ∈ s
+      · right
+        rw [ae_eq_univ]
+        simp [μ, Measure.dirac_apply' _ hs.compl, h]
+      · left
+        rw [ae_eq_empty]
+        simp [μ, Measure.dirac_apply' _ hs, h])⟩⟩
+  let N : Matrix (Fin 2) (Fin 2) ℝ := Matrix.of fun i j ↦
+    if i = 0 ∧ j = 1 then 1 else 0
+  let A : Bool → Matrix (Fin 2) (Fin 2) ℝ := fun _ ↦ N
+  have hA_m : ∀ i j : Fin 2, AEMeasurable (fun b : Bool ↦ A b i j) μ :=
+    fun _ _ ↦ aemeasurable_const
+  have hA_int : Integrable (fun b : Bool ↦ Real.posLog ‖A b‖) μ := Integrable.of_finite
+  obtain ⟨lam, _, hconv⟩ := furstenberg_kesten_matrix_ergodic_ereal_const herg hA_m hA_int
+  have hN2 : N * N = 0 := by
+    ext i j; fin_cases i <;> fin_cases j <;> simp [N, Matrix.mul_apply]
+  have hcp0 : ∀ n : ℕ, 2 ≤ n → ∀ b : Bool, cocycleProd A id n b = 0 := fun n hn b ↦ by
+    obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hn
+    induction k with
+    | zero => simp [cocycleProd, A, hN2]
+    | succ k ih =>
+      rw [show k + 1 + 2 = (k + 2) + 1 by omega, cocycleProd, id_eq, ih (by omega), zero_mul]
+  have hbot : Tendsto (fun n : ℕ ↦ erealLog ‖cocycleProd A id n true‖ / (n : EReal))
+      atTop (𝓝 (⊥ : EReal)) := by
+    refine tendsto_const_nhds.congr' ?_
+    filter_upwards [eventually_ge_atTop 2] with n hn
+    have hn_pos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr (by omega)
+    have hnc : (n : EReal) = ((n : ℝ) : EReal) := by norm_cast
+    rw [hcp0 n hn true, norm_zero, erealLog, ite_eq_left rfl, hnc,
+        EReal.bot_div_of_pos_ne_top (EReal.coe_pos.mpr hn_pos) (EReal.coe_ne_top _)]
+  have hconv_t : Tendsto (fun n : ℕ ↦ erealLog ‖cocycleProd A id n true‖ / (n : EReal))
+      atTop (𝓝 lam) := by
+    simpa [μ, ae_dirac_iff] using hconv
+  exact ⟨lam, tendsto_nhds_unique hconv_t hbot, hconv⟩
 
 end MatrixTest
 

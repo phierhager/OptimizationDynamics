@@ -49,4 +49,27 @@ theorem zero_hs_ito_norm_sq {Ω H : Type*} {mΩ : MeasurableSpace Ω} {μ : Meas
   have h := (hsItoIntegral_isometry hW e T t (fun _ _ ↦ 0) (by simp)).2
   simpa using h
 
+/-- Unconditional end-to-end instantiation of `dpz_mult_spde_existsUnique` (zero drift,
+zero noise) on any separable real Hilbert space `H` and countable orthogonal Brownian family. -/
+theorem dpz_zero_spde_existsUnique {Ω H : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
+    [IsProbabilityMeasure μ] {ℱ : Filtration ℝ≥0 mΩ} {W : ℕ → ℝ≥0 → Ω → ℝ}
+    [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+    {M a : ℝ} (S : OptimizationDynamics.Dynamics.C0Semigroup ℝ H) (hG : S.HasGrowthBound M a)
+    (hW : IsCountableOrthoBrownian W ℱ μ) (e : HilbertBasis ℕ ℝ H) (T : ℝ≥0)
+    {x₀ : Lp H 2 μ} (hx₀ : AEStronglyMeasurable[ℱ 0] (x₀ : Ω → H) μ) :
+    ∃! X : C(Set.Icc (0 : ℝ) (T : ℝ), Lp H 2 μ),
+      ∃ hX : IsAdaptedL2Cont ℱ T X,
+        ∀ t : Set.Icc (0 : ℝ) (T : ℝ),
+          X t = (S.op t.1).compLpL 2 μ x₀ +
+            (∫ s in (0 : ℝ)..t.1,
+              if hs : s ∈ Set.Icc (0 : ℝ) (T : ℝ) then
+                (S.op (t.1 - s)).compLpL 2 μ (0 : Lp H 2 μ)
+              else 0) +
+            stochConvMult S hG hW e (fun _ _ ↦ 0) (by simp) (by simp) (by simp) T
+              (Real.toNNReal t.1) (Real.toNNReal_le_iff_le_coe.mpr t.2.2) (predVersion T hX) :=
+  (dpz_mult_spde_existsUnique (L_F := 0) (L_B := 0) S hG hW e T (fun _ _ ↦ 0) (fun _ _ ↦ 0)
+    (by simp) (by simp) (by simp) (fun _ ↦ by simpa using continuousOn_const)
+    (fun _ _ _ _ ↦ by simp) (fun _ _ _ _ ↦ aestronglyMeasurable_zero.congr
+      (Lp.coeFn_zero H 2 μ).symm) hx₀).1
+
 end OptimizationDynamicsTest.OptimalControl.DaPratoZabczykComplete

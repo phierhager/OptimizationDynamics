@@ -231,4 +231,67 @@ theorem diag_mult_heat_hs_bound {M a : ℝ}
       rw [tsum_congr hB_eq, tsum_mul_right, hL_sq])).2
   simpa [hL_sq] using h
 
+/-- **Unconditional Diagonal Multiplicative Stochastic Heat Equation (Da Prato–Zabczyk Thm. 7.2):**
+Global existence, uniqueness, adaptedness, and Bielecki initial-data stability for
+`du = A u dt + F(t, u) dt + σ u dW` (`σ ∈ ℓ²(ℕ)`, `B u k = σ_k • u`) on ANY separable real
+Hilbert space `H` — **ZERO** assumed `Φ`, `hmode_le`, `hΦ_sum`, `hdiff_sum`, `hhs_lip`,
+`hst_cont`, `hpic_cont`, or `hconv_int`! -/
+@[main_result, cite karatzasshreve1991
+  "Chapter 3 (Global mild solution for diagonal multiplicative stochastic heat equation)"
+  (relation := adapted)]
+theorem diag_mult_heat_spde_existsUnique {M a : ℝ} {L_F : ℝ≥0}
+    (S : C0Semigroup ℝ H) (hG : S.HasGrowthBound M a)
+    (hW : IsCountableOrthoBrownian W ℱ μ) (e : HilbertBasis ℕ ℝ H)
+    {σ : ℕ → ℝ} (hσ : Summable fun k : ℕ ↦ (σ k) ^ 2)
+    (T : ℝ≥0) (F : ℝ → Lp H 2 μ → Lp H 2 μ)
+    (hF_cont : ∀ X : C(Set.Icc (0 : ℝ) (T : ℝ), Lp H 2 μ),
+      ContinuousOn (fun s : ℝ ↦ if hs : s ∈ Set.Icc (0 : ℝ) (T : ℝ) then F s (X ⟨s, hs⟩) else 0)
+        (Set.Icc (0 : ℝ) (T : ℝ)))
+    (hF_lip : ∀ s ∈ Set.Icc (0 : ℝ) (T : ℝ), ∀ x y : Lp H 2 μ,
+      ‖F s x - F s y‖ ≤ (L_F : ℝ) * ‖x - y‖)
+    (hF_adapt : ∀ s ∈ Set.Icc (0 : ℝ) (T : ℝ), ∀ x : Lp H 2 μ,
+      AEStronglyMeasurable[ℱ (Real.toNNReal s)] (x : Ω → H) μ →
+      AEStronglyMeasurable[ℱ (Real.toNNReal s)] (F s x : Ω → H) μ)
+    {x₀ : Lp H 2 μ} (hx₀ : AEStronglyMeasurable[ℱ 0] (x₀ : Ω → H) μ) :
+    let L_B : ℝ≥0 := Real.toNNReal (Real.sqrt (∑' k : ℕ, (σ k) ^ 2))
+    let β : ℝ := max a 0 + 4 * M ^ 2 * ((L_F : ℝ) ^ 2 * (T : ℝ) + ∑' k : ℕ, (σ k) ^ 2) + 1
+    let B : H → ℕ → H := fun u k ↦ σ k • u
+    let hB0 : Summable fun k : ℕ ↦ ‖B 0 k‖ ^ 2 := by simp [B]
+    let hB_sum : ∀ x y : H, Summable fun k : ℕ ↦ ‖B x k - B y k‖ ^ 2 := fun x y ↦
+      (hσ.mul_right (‖x - y‖ ^ 2)).congr fun k ↦ by
+        dsimp [B]; rw [← smul_sub, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
+    let hB_lip : ∀ x y : H, ∑' k : ℕ, ‖B x k - B y k‖ ^ 2 ≤ (L_B : ℝ) ^ 2 * ‖x - y‖ ^ 2 :=
+      fun x y ↦ by
+        have hL_sq : (L_B : ℝ) ^ 2 = ∑' k : ℕ, (σ k) ^ 2 := by
+          dsimp [L_B]; rw [Real.coe_toNNReal _ (Real.sqrt_nonneg _),
+            Real.sq_sqrt (tsum_nonneg fun _ ↦ sq_nonneg _)]
+        have heq : (fun k : ℕ ↦ ‖B x k - B y k‖ ^ 2) = fun k : ℕ ↦ (σ k) ^ 2 * ‖x - y‖ ^ 2 :=
+          funext fun k ↦ by dsimp [B]; rw [← smul_sub, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
+        rw [heq, tsum_mul_right, hL_sq]
+    let isSol (x : Lp H 2 μ) (X : C(Set.Icc (0 : ℝ) (T : ℝ), Lp H 2 μ)) : Prop :=
+      ∃ hX : IsAdaptedL2Cont ℱ T X,
+        ∀ t : Set.Icc (0 : ℝ) (T : ℝ),
+          X t = (S.op t.1).compLpL 2 μ x +
+            (∫ s in (0 : ℝ)..t.1,
+              if hs : s ∈ Set.Icc (0 : ℝ) (T : ℝ) then
+                (S.op (t.1 - s)).compLpL 2 μ (F s (X ⟨s, hs⟩))
+              else 0) +
+            stochConvMult S hG hW e B hB0 hB_sum hB_lip T
+              (Real.toNNReal t.1) (Real.toNNReal_le_iff_le_coe.mpr t.2.2) (predVersion T hX)
+    (∃! X : C(Set.Icc (0 : ℝ) (T : ℝ), Lp H 2 μ), isSol x₀ X) ∧
+    (∀ (x₁ x₂ : Lp H 2 μ),
+      AEStronglyMeasurable[ℱ 0] (x₁ : Ω → H) μ →
+      AEStronglyMeasurable[ℱ 0] (x₂ : Ω → H) μ →
+      ∀ (X₁ X₂ : C(Set.Icc (0 : ℝ) (T : ℝ), Lp H 2 μ)),
+        isSol x₁ X₁ → isSol x₂ X₂ →
+        ∀ t : Set.Icc (0 : ℝ) (T : ℝ),
+          ‖X₁ t - X₂ t‖ ≤ 2 * M * Real.exp (β * t.1) * ‖x₁ - x₂‖) := by
+  intro L_B β B hB0 hB_sum hB_lip isSol
+  have hL_sq : (L_B : ℝ) ^ 2 = ∑' k : ℕ, (σ k) ^ 2 := by
+    dsimp [L_B]; rw [Real.coe_toNNReal _ (Real.sqrt_nonneg _),
+      Real.sq_sqrt (tsum_nonneg fun _ ↦ sq_nonneg _)]
+  have h := dpz_mult_spde_existsUnique S hG hW e T F B hB0 hB_sum hB_lip
+    hF_cont hF_lip hF_adapt hx₀
+  simpa only [hL_sq] using h
+
 end OptimizationDynamics.OptimalControl.Stochastic.DaPratoZabczykEndToEnd

@@ -451,17 +451,14 @@ theorem hasFDerivAt_torusCube (d : ℕ) (hd : d ≤ 3) (y : TorusHs d 2) :
           nlinarith [norm_nonneg h]
         exact mul_le_mul_of_nonneg_right hM_le (norm_nonneg h)
 
-/-- **Control-to-state Fréchet differentiability for `(-Δ + c₀) y + y³ = u` on `𝕋^d` (`d ≤ 3`)**:
-given a base pair `(u₀, S u₀)` where `L_{y₀} = E + torusCubeFDeriv (S u₀) : H²(𝕋^d) ≃L[ℝ] L²(𝕋^d)`
-is a bounded linear isomorphism and `S` is locally Lipschitz near `u₀`,
-`HasFDerivAt S L_{y₀}⁻¹ u₀`! -/
-@[main_result, cite casasm1986 "Section 2" (relation := adapted)]
-theorem torus_cubic_state_hasFDerivAt (d : ℕ) (hd : d ≤ 3) {c₀ : ℝ}
+/-- Local-neighborhood version of `torus_cubic_state_hasFDerivAt` requiring `hpde` only on a
+neighborhood of `u₀`. -/
+theorem torus_cubic_state_hasFDerivAt_nhds (d : ℕ) (hd : d ≤ 3) {c₀ : ℝ}
     {S : TorusHs d 0 → TorusHs d 2} {u₀ : TorusHs d 0}
     (L_isom : TorusHs d 2 ≃L[ℝ] TorusHs d 0)
     (hL_eq : (L_isom : TorusHs d 2 →L[ℝ] TorusHs d 0) =
       torusEllipticOp d (fun _ ↦ 1) c₀ 0 + torusCubeFDeriv d hd (S u₀))
-    (hpde : ∀ u : TorusHs d 0,
+    (hpde : ∀ᶠ u in 𝓝 u₀,
       torusEllipticOp d (fun _ ↦ 1) c₀ 0 (S u) + torusCube d hd (S u) = u)
     {K_S : ℝ} (hKS : 0 ≤ K_S)
     (hS_lip : ∀ᶠ u in 𝓝 u₀, ‖S u - S u₀‖ ≤ K_S * ‖u - u₀‖) :
@@ -471,6 +468,12 @@ theorem torus_cubic_state_hasFDerivAt (d : ℕ) (hd : d ≤ 3) {c₀ : ℝ}
     have h1 : ContinuousAt (fun h : TorusHs d 0 ↦ u₀ + h) 0 :=
       continuousAt_const.add continuousAt_id
     simpa only [add_zero] using h1.tendsto
+  have hpde0 : ∀ᶠ h in 𝓝 (0 : TorusHs d 0),
+      torusEllipticOp d (fun _ ↦ 1) c₀ 0 (S (u₀ + h)) + torusCube d hd (S (u₀ + h)) = u₀ + h :=
+    hshift_tend.eventually hpde
+  have hpde_u₀ :
+      torusEllipticOp d (fun _ ↦ 1) c₀ 0 (S u₀) + torusCube d hd (S u₀) = u₀ :=
+    hpde.self_of_nhds
   have hlip0 : ∀ᶠ h in 𝓝 (0 : TorusHs d 0), ‖S (u₀ + h) - S u₀‖ ≤ K_S * ‖h‖ := by
     filter_upwards [hshift_tend.eventually hS_lip] with h hh
     simpa only [add_sub_cancel_left] using hh
@@ -493,17 +496,15 @@ theorem torus_cubic_state_hasFDerivAt (d : ℕ) (hd : d ≤ 3) {c₀ : ℝ}
   have hCL_nn : 0 ≤ C_L := norm_nonneg _
   have hη : 0 < ε / ((C_L + 1) * (K_S + 1)) := by positivity
   have hN_ev := hS_tend.eventually (hN hη)
-  filter_upwards [hN_ev, hlip0] with h hrem hlip_h
+  filter_upwards [hN_ev, hlip0, hpde0] with h hrem hlip_h hpde_h
   set Δy : TorusHs d 2 := S (u₀ + h) - S u₀
   set rem : TorusHs d 0 :=
     torusCube d hd (S u₀ + Δy) - torusCube d hd (S u₀) - torusCubeFDeriv d hd (S u₀) Δy
   have hsy : S u₀ + Δy = S (u₀ + h) := by dsimp only [Δy]; abel
   have hres : L_isom Δy = h - rem := by
-    have h1 := hpde (u₀ + h)
-    have h2 := hpde u₀
     have hsub : (torusEllipticOp d (fun _ ↦ 1) c₀ 0 (S (u₀ + h)) + torusCube d hd (S (u₀ + h))) -
         (torusEllipticOp d (fun _ ↦ 1) c₀ 0 (S u₀) + torusCube d hd (S u₀)) = h := by
-      rw [h1, h2, add_sub_cancel_left]
+      rw [hpde_h, hpde_u₀, add_sub_cancel_left]
     have hL_app : L_isom Δy = torusEllipticOp d (fun _ ↦ 1) c₀ 0 Δy +
         torusCubeFDeriv d hd (S u₀) Δy := by
       change (L_isom : TorusHs d 2 →L[ℝ] TorusHs d 0) Δy = _
@@ -536,6 +537,235 @@ theorem torus_cubic_state_hasFDerivAt (d : ℕ) (hd : d ≤ 3) {c₀ : ℝ}
     _ ≤ 1 * (ε * ‖h‖) := mul_le_mul_of_nonneg_right
         ((div_le_one (by positivity)).mpr (by nlinarith)) (by positivity)
     _ = ε * ‖h‖ := one_mul _
+
+/-- **Control-to-state Fréchet differentiability for `(-Δ + c₀) y + y³ = u` on `𝕋^d` (`d ≤ 3`)**:
+given a base pair `(u₀, S u₀)` where `L_{y₀} = E + torusCubeFDeriv (S u₀) : H²(𝕋^d) ≃L[ℝ] L²(𝕋^d)`
+is a bounded linear isomorphism and `S` is locally Lipschitz near `u₀`,
+`HasFDerivAt S L_{y₀}⁻¹ u₀`! -/
+@[main_result, cite casasm1986 "Section 2" (relation := adapted)]
+theorem torus_cubic_state_hasFDerivAt (d : ℕ) (hd : d ≤ 3) {c₀ : ℝ}
+    {S : TorusHs d 0 → TorusHs d 2} {u₀ : TorusHs d 0}
+    (L_isom : TorusHs d 2 ≃L[ℝ] TorusHs d 0)
+    (hL_eq : (L_isom : TorusHs d 2 →L[ℝ] TorusHs d 0) =
+      torusEllipticOp d (fun _ ↦ 1) c₀ 0 + torusCubeFDeriv d hd (S u₀))
+    (hpde : ∀ u : TorusHs d 0,
+      torusEllipticOp d (fun _ ↦ 1) c₀ 0 (S u) + torusCube d hd (S u) = u)
+    {K_S : ℝ} (hKS : 0 ≤ K_S)
+    (hS_lip : ∀ᶠ u in 𝓝 u₀, ‖S u - S u₀‖ ≤ K_S * ‖u - u₀‖) :
+    HasFDerivAt S (L_isom.symm : TorusHs d 0 →L[ℝ] TorusHs d 2) u₀ :=
+  torus_cubic_state_hasFDerivAt_nhds d hd L_isom hL_eq (Eventually.of_forall hpde) hKS hS_lip
+
+/-- Cubic growth bound `‖torusCube y‖_{L²} ≤ ‖torusH2ToL1‖³ * ‖y‖_{H²}³` for `d ≤ 3`. -/
+lemma torusCube_norm_le (d : ℕ) (hd : d ≤ 3) (y : TorusHs d 2) :
+    ‖torusCube d hd y‖ ≤ ‖torusH2ToL1 d hd‖ ^ 3 * ‖y‖ ^ 3 := by
+  set a := torusH2ToL1 d hd y
+  have ha : ‖a‖ ≤ ‖torusH2ToL1 d hd‖ * ‖y‖ := (torusH2ToL1 d hd).le_opNorm y
+  calc ‖torusCube d hd y‖
+      ≤ ‖torusL1ToL2 d‖ * ‖torusConvL1 d a (torusConvL1 d a a)‖ := (torusL1ToL2 d).le_opNorm _
+    _ ≤ 1 * (‖a‖ * ‖torusConvL1 d a a‖) :=
+        mul_le_mul (torusL1ToL2_norm_le d) (torusConvL1_norm_le _ _) (norm_nonneg _) zero_le_one
+    _ ≤ ‖a‖ * (‖a‖ * ‖a‖) := by
+        rw [one_mul]; exact mul_le_mul_of_nonneg_left (torusConvL1_norm_le a a) (norm_nonneg a)
+    _ = ‖a‖ ^ 3 := by ring
+    _ ≤ (‖torusH2ToL1 d hd‖ * ‖y‖) ^ 3 := pow_le_pow_left₀ (norm_nonneg a) ha 3
+    _ = ‖torusH2ToL1 d hd‖ ^ 3 * ‖y‖ ^ 3 := mul_pow _ _ 3
+
+/-- Local Lipschitz bound for `torusCube` on `closedBall 0 R ⊆ H²(𝕋^d)` (`d ≤ 3`). -/
+lemma torusCube_sub_norm_le (d : ℕ) (hd : d ≤ 3) {R : ℝ} (_hR : 0 ≤ R)
+    {y₁ y₂ : TorusHs d 2} (hy₁ : ‖y₁‖ ≤ R) (hy₂ : ‖y₂‖ ≤ R) :
+    ‖torusCube d hd y₁ - torusCube d hd y₂‖ ≤
+      3 * ‖torusH2ToL1 d hd‖ ^ 3 * R ^ 2 * ‖y₁ - y₂‖ := by
+  set C := ‖torusH2ToL1 d hd‖
+  set a := torusH2ToL1 d hd y₁
+  set b := torusH2ToL1 d hd y₂
+  have hC : 0 ≤ C := norm_nonneg _
+  have ha : ‖a‖ ≤ C * R := ((torusH2ToL1 d hd).le_opNorm y₁).trans
+    (mul_le_mul_of_nonneg_left hy₁ hC)
+  have hb : ‖b‖ ≤ C * R := ((torusH2ToL1 d hd).le_opNorm y₂).trans
+    (mul_le_mul_of_nonneg_left hy₂ hC)
+  have hab : ‖a - b‖ ≤ C * ‖y₁ - y₂‖ := by
+    rw [show a - b = torusH2ToL1 d hd (y₁ - y₂) from (map_sub _ _ _).symm]
+    exact (torusH2ToL1 d hd).le_opNorm (y₁ - y₂)
+  have hfact : torusConvL1 d a (torusConvL1 d a a) - torusConvL1 d b (torusConvL1 d b b) =
+      torusConvL1 d (a - b) (torusConvL1 d a a) +
+      torusConvL1 d (a - b) (torusConvL1 d a b) +
+      torusConvL1 d (a - b) (torusConvL1 d b b) := by
+    have c1 : torusConvL1 d (torusConvL1 d b a) a = torusConvL1 d b (torusConvL1 d a a) :=
+      torusConvL1_assoc b a a
+    have c2 : torusConvL1 d (torusConvL1 d a b) b = torusConvL1 d a (torusConvL1 d b b) :=
+      torusConvL1_assoc a b b
+    have c3 : torusConvL1 d b (torusConvL1 d a b) = torusConvL1 d a (torusConvL1 d b b) := by
+      rw [← torusConvL1_assoc, torusConvL1_comm b a, torusConvL1_assoc]
+    have e1 : torusConvL1 d (a - b) (torusConvL1 d a a) =
+        torusConvL1 d a (torusConvL1 d a a) - torusConvL1 d b (torusConvL1 d a a) := by
+      rw [map_sub, sub_apply]
+    have e2 : torusConvL1 d (a - b) (torusConvL1 d a b) =
+        torusConvL1 d a (torusConvL1 d a b) - torusConvL1 d b (torusConvL1 d a b) := by
+      rw [map_sub, sub_apply]
+    have e3 : torusConvL1 d (a - b) (torusConvL1 d b b) =
+        torusConvL1 d a (torusConvL1 d b b) - torusConvL1 d b (torusConvL1 d b b) := by
+      rw [map_sub, sub_apply]
+    have s1 : torusConvL1 d a (torusConvL1 d a b) = torusConvL1 d b (torusConvL1 d a a) := by
+      rw [← torusConvL1_assoc, torusConvL1_comm (torusConvL1 d a a) b, c1]
+    rw [e1, e2, e3, s1, c3]
+    abel
+  have heq : torusCube d hd y₁ - torusCube d hd y₂ =
+      torusL1ToL2 d (torusConvL1 d (a - b) (torusConvL1 d a a) +
+        torusConvL1 d (a - b) (torusConvL1 d a b) +
+        torusConvL1 d (a - b) (torusConvL1 d b b)) := by
+    change torusL1ToL2 d (torusConvL1 d a (torusConvL1 d a a)) -
+      torusL1ToL2 d (torusConvL1 d b (torusConvL1 d b b)) = _
+    rw [← map_sub, hfact]
+  have h1 : ‖torusConvL1 d (a - b) (torusConvL1 d a a)‖ ≤ ‖a - b‖ * (‖a‖ * ‖a‖) :=
+    (torusConvL1_norm_le _ _).trans
+      (mul_le_mul_of_nonneg_left (torusConvL1_norm_le a a) (norm_nonneg _))
+  have h2 : ‖torusConvL1 d (a - b) (torusConvL1 d a b)‖ ≤ ‖a - b‖ * (‖a‖ * ‖b‖) :=
+    (torusConvL1_norm_le _ _).trans
+      (mul_le_mul_of_nonneg_left (torusConvL1_norm_le a b) (norm_nonneg _))
+  have h3 : ‖torusConvL1 d (a - b) (torusConvL1 d b b)‖ ≤ ‖a - b‖ * (‖b‖ * ‖b‖) :=
+    (torusConvL1_norm_le _ _).trans
+      (mul_le_mul_of_nonneg_left (torusConvL1_norm_le b b) (norm_nonneg _))
+  have hquad : ‖a‖ * ‖a‖ + ‖a‖ * ‖b‖ + ‖b‖ * ‖b‖ ≤ 3 * (C * R) ^ 2 := by
+    nlinarith [norm_nonneg a, norm_nonneg b]
+  rw [heq]
+  calc ‖torusL1ToL2 d (torusConvL1 d (a - b) (torusConvL1 d a a) +
+          torusConvL1 d (a - b) (torusConvL1 d a b) +
+          torusConvL1 d (a - b) (torusConvL1 d b b))‖
+      ≤ ‖torusL1ToL2 d‖ *
+          ‖torusConvL1 d (a - b) (torusConvL1 d a a) +
+            torusConvL1 d (a - b) (torusConvL1 d a b) +
+            torusConvL1 d (a - b) (torusConvL1 d b b)‖ := (torusL1ToL2 d).le_opNorm _
+    _ ≤ 1 * (‖a - b‖ * (‖a‖ * ‖a‖) + ‖a - b‖ * (‖a‖ * ‖b‖) + ‖a - b‖ * (‖b‖ * ‖b‖)) := by
+        refine mul_le_mul (torusL1ToL2_norm_le d) ?_ (norm_nonneg _) zero_le_one
+        exact ((norm_add_le _ _).trans (add_le_add (norm_add_le _ _) le_rfl)).trans
+          (add_le_add (add_le_add h1 h2) h3)
+    _ = ‖a - b‖ * (‖a‖ * ‖a‖ + ‖a‖ * ‖b‖ + ‖b‖ * ‖b‖) := by ring
+    _ ≤ (C * ‖y₁ - y₂‖) * (3 * (C * R) ^ 2) :=
+        mul_le_mul hab hquad (by positivity) (by positivity)
+    _ = 3 * C ^ 3 * R ^ 2 * ‖y₁ - y₂‖ := by ring
+
+/-- **Unconditional Banach fixed-point existence, uniqueness, and Lipschitz continuity of the
+control-to-state map `S : L²(𝕋^d) → H²(𝕋^d)` for `(-Δ + c₀) y + y³ = u` (`d ≤ 3`)**:
+zero assumed `hpde`, `L_isom`, or `hS_lip`! -/
+@[main_result, cite evans2010 "Chapter 9, Section 9.2" (relation := adapted)]
+theorem torus_cubic_control_to_state_exists_unique (d : ℕ) (hd : d ≤ 3) {c₀ R : ℝ}
+    (hc₀ : 0 < c₀) (hR : 0 < R)
+    (hsmall : 3 * ‖torusH2ToL1 d hd‖ ^ 3 * R ^ 2 ≤ min c₀ 1 / 2) :
+    let m := min c₀ 1
+    let U := Metric.closedBall (0 : TorusHs d 0) (m * R / 2)
+    ∃ S : TorusHs d 0 → TorusHs d 2,
+      (∀ u ∈ U, ‖S u‖ ≤ R ∧
+        torusEllipticOp d (fun _ ↦ 1) c₀ 0 (S u) + torusCube d hd (S u) = u) ∧
+      (∀ u ∈ U, ∀ y : TorusHs d 2, ‖y‖ ≤ R →
+        torusEllipticOp d (fun _ ↦ 1) c₀ 0 y + torusCube d hd y = u → y = S u) ∧
+      (∀ u₁ ∈ U, ∀ u₂ ∈ U, ‖S u₁ - S u₂‖ ≤ (2 / m) * ‖u₁ - u₂‖) := by
+  intro m U
+  have hm_pos : 0 < m := lt_min hc₀ zero_lt_one
+  obtain ⟨e, he_eq, he_norm⟩ := torus_h2_elliptic_isom d hc₀
+  let B : Set (TorusHs d 2) := Metric.closedBall 0 R
+  haveI : CompleteSpace B := Metric.isClosed_closedBall.completeSpace_coe
+  have hex : ∀ u ∈ U, ∃! y : TorusHs d 2, ‖y‖ ≤ R ∧
+      torusEllipticOp d (fun _ ↦ 1) c₀ 0 y + torusCube d hd y = u := fun u hu ↦ by
+    have hu_n : ‖u‖ ≤ m * R / 2 := by simpa [U, Metric.mem_closedBall, dist_zero_right] using hu
+    have hmaps : ∀ y ∈ B, e.symm (u - torusCube d hd y) ∈ B := fun y hy ↦ by
+      rw [Metric.mem_closedBall, dist_zero_right] at hy ⊢
+      calc ‖e.symm (u - torusCube d hd y)‖
+          ≤ m⁻¹ * ‖u - torusCube d hd y‖ :=
+            (ContinuousLinearMap.le_opNorm _ _).trans
+              (mul_le_mul_of_nonneg_right he_norm (norm_nonneg _))
+        _ ≤ m⁻¹ * (‖u‖ + ‖torusCube d hd y‖) :=
+            mul_le_mul_of_nonneg_left (norm_sub_le _ _) (inv_nonneg.mpr hm_pos.le)
+        _ ≤ m⁻¹ * (m * R / 2 + ‖torusH2ToL1 d hd‖ ^ 3 * R ^ 3) :=
+            mul_le_mul_of_nonneg_left (add_le_add hu_n
+              ((torusCube_norm_le d hd y).trans
+                (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg y) hy 3)
+                  (by positivity))))
+              (inv_nonneg.mpr hm_pos.le)
+        _ ≤ m⁻¹ * (m * R / 2 + m * R / 2) := by
+            refine mul_le_mul_of_nonneg_left (add_le_add le_rfl ?_) (inv_nonneg.mpr hm_pos.le)
+            nlinarith [hsmall, hR, pow_nonneg (norm_nonneg (torusH2ToL1 d hd)) 3]
+        _ = R := by field_simp [hm_pos.ne']; ring
+    let T : B → B := fun y ↦ ⟨e.symm (u - torusCube d hd y.1), hmaps y.1 y.2⟩
+    have hcontr : ContractingWith (1 / 2 : ℝ≥0) T := by
+      refine ⟨by norm_num, ?_⟩
+      rw [lipschitzWith_iff_dist_le_mul]
+      intro y₁ y₂
+      have hy₁ : ‖y₁.1‖ ≤ R := by simpa [B, Metric.mem_closedBall, dist_zero_right] using y₁.2
+      have hy₂ : ‖y₂.1‖ ≤ R := by simpa [B, Metric.mem_closedBall, dist_zero_right] using y₂.2
+      change ‖e.symm (u - torusCube d hd y₁.1) - e.symm (u - torusCube d hd y₂.1)‖ ≤
+        (1 / 2 : ℝ) * ‖y₁.1 - y₂.1‖
+      rw [← map_sub,
+        show u - torusCube d hd y₁.1 - (u - torusCube d hd y₂.1) =
+          -(torusCube d hd y₁.1 - torusCube d hd y₂.1) by abel, map_neg, norm_neg]
+      calc ‖e.symm (torusCube d hd y₁.1 - torusCube d hd y₂.1)‖
+          ≤ m⁻¹ * ‖torusCube d hd y₁.1 - torusCube d hd y₂.1‖ :=
+            (ContinuousLinearMap.le_opNorm _ _).trans
+              (mul_le_mul_of_nonneg_right he_norm (norm_nonneg _))
+        _ ≤ m⁻¹ * (3 * ‖torusH2ToL1 d hd‖ ^ 3 * R ^ 2 * ‖y₁.1 - y₂.1‖) :=
+            mul_le_mul_of_nonneg_left (torusCube_sub_norm_le d hd hR.le hy₁ hy₂)
+              (inv_nonneg.mpr hm_pos.le)
+        _ ≤ m⁻¹ * (m / 2 * ‖y₁.1 - y₂.1‖) :=
+            mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hsmall (norm_nonneg _))
+              (inv_nonneg.mpr hm_pos.le)
+        _ = (1 / 2 : ℝ) * ‖y₁.1 - y₂.1‖ := by field_simp [hm_pos.ne']
+    let y0 : B := ⟨0, Metric.mem_closedBall_self hR.le⟩
+    obtain ⟨y, hy_fp, _, hy_uniq⟩ := hcontr.exists_fixedPoint y0 (edist_ne_top _ _)
+    refine ⟨y.1, ⟨by simpa [B, Metric.mem_closedBall, dist_zero_right] using y.2, ?_⟩, ?_⟩
+    · have h1 : e y.1 = u - torusCube d hd y.1 := by
+        have hfp : e.symm (u - torusCube d hd y.1) = y.1 := congrArg Subtype.val hy_fp
+        have := congrArg e hfp; rwa [e.apply_symm_apply] at this
+      have h2 : torusEllipticOp d (fun _ ↦ 1) c₀ 0 y.1 = e y.1 := by rw [← he_eq]; rfl
+      rw [h2, h1]; abel
+    · rintro z ⟨hzR, hz_eq⟩
+      have hzB : z ∈ B := by simpa [B, Metric.mem_closedBall, dist_zero_right] using hzR
+      have hz_fp : Function.IsFixedPt T ⟨z, hzB⟩ := by
+        apply Subtype.ext
+        change e.symm (u - torusCube d hd z) = z
+        have h2 : torusEllipticOp d (fun _ ↦ 1) c₀ 0 z = e z := by rw [← he_eq]; rfl
+        rw [← eq_sub_of_add_eq hz_eq, h2, e.symm_apply_apply]
+      exact congrArg Subtype.val (hy_uniq ⟨z, hzB⟩ hz_fp)
+  classical
+  let S : TorusHs d 0 → TorusHs d 2 := fun u ↦
+    if hu : u ∈ U then (hex u hu).choose else 0
+  have hS_spec : ∀ u ∈ U, ‖S u‖ ≤ R ∧
+      torusEllipticOp d (fun _ ↦ 1) c₀ 0 (S u) + torusCube d hd (S u) = u := fun u hu ↦ by
+    simp only [S, dif_pos hu]
+    exact (hex u hu).choose_spec.1
+  refine ⟨S, hS_spec, fun u hu y hy hpde ↦ ?_, fun u₁ hu₁ u₂ hu₂ ↦ ?_⟩
+  · simp only [S, dif_pos hu]
+    exact (hex u hu).choose_spec.2 y ⟨hy, hpde⟩
+  · have h1 := (hS_spec u₁ hu₁).2
+    have h2 := (hS_spec u₂ hu₂).2
+    have hy₁ := (hS_spec u₁ hu₁).1
+    have hy₂ := (hS_spec u₂ hu₂).1
+    have hdiff : e (S u₁ - S u₂) = (u₁ - u₂) - (torusCube d hd (S u₁) - torusCube d hd (S u₂)) := by
+      have he1 : e (S u₁) = torusEllipticOp d (fun _ ↦ 1) c₀ 0 (S u₁) := by rw [← he_eq]; rfl
+      have he2 : e (S u₂) = torusEllipticOp d (fun _ ↦ 1) c₀ 0 (S u₂) := by rw [← he_eq]; rfl
+      rw [map_sub, he1, he2, ← h1, ← h2]; abel
+    have hinv_eq : S u₁ - S u₂ =
+        e.symm ((u₁ - u₂) - (torusCube d hd (S u₁) - torusCube d hd (S u₂))) := by
+      have := congrArg e.symm hdiff
+      rwa [e.symm_apply_apply] at this
+    have hle : ‖S u₁ - S u₂‖ ≤ m⁻¹ * ‖u₁ - u₂‖ + (1 / 2 : ℝ) * ‖S u₁ - S u₂‖ := by
+      calc ‖S u₁ - S u₂‖
+          = ‖e.symm ((u₁ - u₂) - (torusCube d hd (S u₁) - torusCube d hd (S u₂)))‖ :=
+            congrArg norm hinv_eq
+        _ ≤ m⁻¹ * ‖(u₁ - u₂) - (torusCube d hd (S u₁) - torusCube d hd (S u₂))‖ :=
+            (ContinuousLinearMap.le_opNorm _ _).trans
+              (mul_le_mul_of_nonneg_right he_norm (norm_nonneg _))
+        _ ≤ m⁻¹ * (‖u₁ - u₂‖ + ‖torusCube d hd (S u₁) - torusCube d hd (S u₂)‖) :=
+            mul_le_mul_of_nonneg_left (norm_sub_le _ _) (inv_nonneg.mpr hm_pos.le)
+        _ ≤ m⁻¹ * (‖u₁ - u₂‖ + 3 * ‖torusH2ToL1 d hd‖ ^ 3 * R ^ 2 * ‖S u₁ - S u₂‖) :=
+            mul_le_mul_of_nonneg_left (add_le_add le_rfl
+              (torusCube_sub_norm_le d hd hR.le hy₁ hy₂)) (inv_nonneg.mpr hm_pos.le)
+        _ ≤ m⁻¹ * (‖u₁ - u₂‖ + m / 2 * ‖S u₁ - S u₂‖) :=
+            mul_le_mul_of_nonneg_left (add_le_add le_rfl
+              (mul_le_mul_of_nonneg_right hsmall (norm_nonneg _))) (inv_nonneg.mpr hm_pos.le)
+        _ = m⁻¹ * ‖u₁ - u₂‖ + (1 / 2 : ℝ) * ‖S u₁ - S u₂‖ := by field_simp [hm_pos.ne']
+    have hhalf : (1 / 2 : ℝ) * ‖S u₁ - S u₂‖ ≤ m⁻¹ * ‖u₁ - u₂‖ := by linarith
+    calc ‖S u₁ - S u₂‖ = 2 * ((1 / 2 : ℝ) * ‖S u₁ - S u₂‖) := by ring
+      _ ≤ 2 * (m⁻¹ * ‖u₁ - u₂‖) := mul_le_mul_of_nonneg_left hhalf (by norm_num)
+      _ = (2 / m) * ‖u₁ - u₂‖ := by ring
 
 end CubicNemytskiiAndIFT
 

@@ -75,4 +75,44 @@ theorem damped_pendulum_lasalle_equilibria {c : ℝ} (hc : 0 < c) {q p : ℝ →
   rw [hp0] at hsin
   exact ⟨hp0, by linarith⟩
 
+/-- **Full `C¹` Khalil Theorem 4.14 test** on `φ(t, x) = e^{-t} x` over `ℝ` (`K = α = L = 1`). -/
+theorem exp_flow_khalil_4_14_test :
+    let φ : ℝ → ℝ → ℝ := fun t x ↦ Real.exp (-t) * x
+    let V := yoshizawaLyap φ 1
+    ContDiff ℝ 1 V ∧
+    (∀ x : ℝ, ((1 - Real.exp (-2)) / 2) * ‖x‖ ^ 2 ≤ V x) ∧
+    (∀ x : ℝ, V x ≤ ((1 - Real.exp (-2)) / 2) * ‖x‖ ^ 2) ∧
+    (∀ x : ℝ, fderiv ℝ V x (-x) ≤ -(1 / 2 : ℝ) * ‖x‖ ^ 2) ∧
+    (∀ x : ℝ, ‖fderiv ℝ V x‖ ≤ 2 * ‖x‖) := by
+  have h := converseLyap_khalil_4_14 (H := ℝ)
+    (φ := fun t x ↦ Real.exp (-t) * x)
+    (Φ := fun t _ ↦ Real.exp (-t) • ContinuousLinearMap.id ℝ ℝ)
+    (f := fun x ↦ -x) (K := 1) (K_Φ := 1) (α := 1) (L := 1) (δ := 1)
+    zero_le_one zero_le_one one_pos one_pos zero_le_one
+    (fun x ↦ by simp)
+    (fun t s x ↦ by rw [← mul_assoc, ← Real.exp_add]; ring_nf)
+    (fun x s ↦ by
+      have he : HasDerivAt (fun r : ℝ ↦ Real.exp (-r)) (-Real.exp (-s)) s := by
+        simpa using (hasDerivAt_id s).neg.exp
+      exact (he.mul_const x).congr_deriv (by ring))
+    (fun y ↦ by simp)
+    (fun t _ x ↦ by simp [norm_mul, Real.norm_of_nonneg (Real.exp_pos _).le])
+    (by
+      have h2 : Real.exp (-2) ≤ 1 / 2 := by
+        have := Real.add_one_le_exp (2 : ℝ)
+        rw [Real.exp_neg, inv_le_comm₀ (Real.exp_pos _) (by norm_num)]
+        linarith
+      simpa using h2)
+    (fun t _ ↦ by fun_prop)
+    (fun t _ ↦ continuous_const)
+    (fun _ ↦ ((Real.continuous_exp.comp continuous_neg).smul continuous_const).aestronglyMeasurable)
+    (fun t ht _ ↦ by
+      rw [norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le]
+      have h1 : Real.exp (-t) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith [ht.1])
+      calc Real.exp (-t) * ‖ContinuousLinearMap.id ℝ ℝ‖
+          ≤ 1 * 1 := mul_le_mul h1 ContinuousLinearMap.norm_id_le (norm_nonneg _) zero_le_one
+        _ = 1 := one_mul 1)
+    (fun t _ x ↦ (hasFDerivAt_id x).const_mul (Real.exp (-t)))
+  simpa using h
+
 end OptimizationDynamics.Test.Systems.ConverseLyapunov

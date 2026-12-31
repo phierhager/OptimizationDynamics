@@ -56,15 +56,18 @@ theorem halfspace_1d_eq (a : ℝ) {r : ℝ} (hr : 0 ≤ r) :
     · rintro ⟨y, hy, hdy⟩
       have : |x 0 - y 0| ≤ r := by
         rw [← Real.sqrt_sq_eq_abs]
-        exact (Real.sqrt_le_sqrt (by simp [Fin.sum_univ_one])).trans hdy
-      linarith [(abs_le.mp this).2, show y 0 ≤ a from hy]
+        exact (Real.sqrt_le_sqrt (by simp)).trans hdy
+      have hy0 : y 0 ≤ a := hy
+      change x 0 ≤ a + r
+      linarith [(abs_le.mp this).2]
     · intro hx
-      refine ⟨fun _ ↦ min (x 0) a, by simp, ?_⟩
+      refine ⟨fun _ ↦ min (x 0) a, show min (x 0) a ≤ a from min_le_right _ _, ?_⟩
       unfold euclDist; simp only [Fin.sum_univ_one, Real.sqrt_sq_eq_abs]
       by_cases h : x 0 ≤ a
       · rw [min_eq_left h, sub_self, abs_zero]; exact hr
       · rw [min_eq_right (le_of_not_ge h), abs_of_pos (by linarith)]
-        linarith [show x 0 ≤ a + r from hx]
+        have hx0 : x 0 ≤ a + r := hx
+        linarith
   rw [hproj a, hthick, hproj (a + r), stdGaussInvCDF_CDF]
 
 /-- Exact equality of `gaussian_isoperimetry_halfspace` on a 2D half-space `{x | x 0 ≤ a}`. -/
@@ -90,16 +93,20 @@ theorem halfspace_2d_eq (a : ℝ) {r : ℝ} (hr : 0 ≤ r) :
         rw [← Real.sqrt_sq_eq_abs]
         refine (Real.sqrt_le_sqrt ?_).trans hdy
         exact Finset.single_le_sum (fun i _ ↦ sq_nonneg (x i - y i)) (Finset.mem_univ 0)
-      linarith [(abs_le.mp this).2, show y 0 ≤ a from hy]
+      have hy0 : y 0 ≤ a := hy
+      change x 0 ≤ a + r
+      linarith [(abs_le.mp this).2]
     · intro hx
-      refine ⟨Function.update x 0 (min (x 0) a), by simp, ?_⟩
+      refine ⟨Function.update x 0 (min (x 0) a),
+        show Function.update x 0 (min (x 0) a) 0 ≤ a by simp, ?_⟩
       unfold euclDist
       rw [Finset.sum_eq_single (0 : Fin 2)]
       · simp only [Function.update_self, Real.sqrt_sq_eq_abs]
         by_cases h : x 0 ≤ a
         · rw [min_eq_left h, sub_self, abs_zero]; exact hr
         · rw [min_eq_right (le_of_not_ge h), abs_of_pos (by linarith)]
-          linarith [show x 0 ≤ a + r from hx]
+          have hx0 : x 0 ≤ a + r := hx
+          linarith
       · intro i _ hi; simp [Function.update_of_ne hi]
       · intro h; exact absurd (Finset.mem_univ _) h
   rw [hproj a, hthick, hproj (a + r), stdGaussInvCDF_CDF]
@@ -120,8 +127,9 @@ theorem bobkov_cube_dictator3 :
     gaussIsoProfile ((uniformBoolPi 3).real A) ≤
       (1 / 2) * ∫ x, Real.sqrt ((Finset.univ.filter
         (fun i : Fin 3 ↦ (x ∈ A) ≠ (Function.update x i (!x i) ∈ A))).card : ℝ)
-        ∂(uniformBoolPi 3) :=
-  bobkov_hypercube_set_isoperimetry _
+        ∂(uniformBoolPi 3) := by
+  intro A
+  convert bobkov_hypercube_set_isoperimetry A
 
 /-- Discrete hypercube Bobkov functional inequality on 3-bit majority (`{0, 1}`-valued). -/
 theorem bobkov_cube_maj3 :
@@ -133,7 +141,27 @@ theorem bobkov_cube_maj3 :
     gaussIsoProfile (∫ x, f x ∂(uniformBoolPi 3)) ≤
       ∫ x, Real.sqrt ((gaussIsoProfile (f x)) ^ 2 +
         ∑ i : Fin 3, (discreteDeriv 3 i f x) ^ 2) ∂(uniformBoolPi 3) :=
-  bobkov_hypercube_ineq 3 fun x ↦ by dsimp only; split_ifs <;> norm_num
+  bobkov_hypercube_ineq 3 fun x ↦ by split_ifs <;> norm_num
+
+/-- Bobkov Lipschitz functional inequality on non-differentiable `f(x) = max 0 (min 1 (x 0))`. -/
+theorem bobkov_lipschitz_clamp2 :
+    let f : (Fin 2 → ℝ) → ℝ := fun x ↦ max 0 (min 1 (x 0))
+    gaussIsoProfile (∫ x, f x ∂(gaussianRealPi 2)) ≤
+      ∫ x, Real.sqrt ((gaussIsoProfile (f x)) ^ 2 + 1 ^ 2) ∂(gaussianRealPi 2) := by
+  intro f
+  refine bobkov_gaussian_functional_ineq_lipschitz 2 zero_le_one
+    (fun x ↦ ⟨le_max_left _ _, max_le zero_le_one (min_le_left _ _)⟩)
+    fun x y ↦ ?_
+  have h1 : |f x - f y| ≤ |x 0 - y 0| := by
+    dsimp only [f]
+    refine (abs_max_sub_max_le_max 0 (min 1 (x 0)) 0 (min 1 (y 0))).trans ?_
+    rw [sub_self, abs_zero, max_eq_right (abs_nonneg _)]
+    refine (abs_min_sub_min_le_max 1 (x 0) 1 (y 0)).trans ?_
+    rw [sub_self, abs_zero, max_eq_right (abs_nonneg _)]
+  refine h1.trans ?_
+  rw [one_mul, ← Real.sqrt_sq_eq_abs]; unfold euclDist
+  exact Real.sqrt_le_sqrt
+    (Finset.single_le_sum (fun i _ ↦ sq_nonneg (x i - y i)) (Finset.mem_univ 0))
 
 /-- Gaussian median concentration applied to the 1-Lipschitz coordinate projection `x ↦ x₀`. -/
 theorem gaussian_conc_proj2 {r : ℝ} (hr : 0 ≤ r) :

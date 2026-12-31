@@ -54,7 +54,7 @@ Theorem 6.2; Simon 1997 scaling proof) for ALL dimensions `d ≥ 1` and ALL Höl
 * [brezis2011]
 -/
 
-set_option linter.style.longFile 4700
+set_option linter.style.longFile 5200
 
 @[expose] public section
 
@@ -534,7 +534,7 @@ lemma abs_coordHess_le_interp {d : ℕ} {u : EuclideanSpace ℝ (Fin d) → ℝ}
     by_cases hne : x + h • stdBasis d i = x
     · have : h = 0 := by
         have := congrArg (fun v : EuclideanSpace ℝ (Fin d) ↦ v.ofLp i) hne
-        simp [stdBasis] at this; exact this
+        simpa [stdBasis] using this
       linarith
     · have hpos : 0 < ‖(x + h • stdBasis d i) - x‖ ^ α :=
         Real.rpow_pos_of_pos (norm_pos_iff.mpr (sub_ne_zero.mpr hne)) α
@@ -622,7 +622,8 @@ lemma abs_coordHess_diag_le_interp {d : ℕ} {α s U H : ℝ} (hs : 0 < s) (hα 
         exact (hg1_err t ⟨ht.1, ht.2.trans hs.le⟩).trans
           (mul_le_mul_of_nonneg_left (by rw [abs_of_nonpos ht.2]; exact neg_le.mp ht.1)
             (mul_nonneg hH_nn (Real.rpow_nonneg hs.le _))))
-      (convex_Icc (-s) 0) (left_mem_Icc.mpr (by linarith [hs.le])) (right_mem_Icc.mpr (by linarith [hs.le]))
+      (convex_Icc (-s) 0) (left_mem_Icc.mpr (by linarith [hs.le]))
+      (right_mem_Icc.mpr (by linarith [hs.le]))
     have h0 : φ 0 = 0 := by simp [φ]
     rw [h0, zero_sub, Real.norm_eq_abs, abs_neg, Real.norm_eq_abs, zero_sub,
       abs_neg, abs_neg, abs_of_nonneg hs.le] at hm
@@ -1023,7 +1024,8 @@ theorem harmonic_gradient_estimate {d : ℕ} {w : EuclideanSpace ℝ (Fin d) →
           have hη2_dd : ∀ k, coordHess k k (fun y ↦ (η y) ^ 2) xm =
               2 * (coordDeriv k η xm) ^ 2 - 4 * η xm := fun k ↦ by
             have hd_ηk : DifferentiableAt ℝ (coordDeriv k η) xm :=
-              (contDiff_coordDeriv (m := 1) (hη_c2.of_le (by norm_num : ((1 : WithTop ℕ∞) + 1) ≤ 2)) k).differentiable
+              (contDiff_coordDeriv (m := 1)
+                (hη_c2.of_le (by norm_num : ((1 : WithTop ℕ∞) + 1) ≤ 2)) k).differentiable
                 (by norm_num) xm
             change fderiv ℝ (coordDeriv k (fun y ↦ (η y) ^ 2)) xm (stdBasis d k) = _
             rw [show coordDeriv k (fun y ↦ (η y) ^ 2) = fun y ↦ 2 * η y * coordDeriv k η y from
@@ -1061,12 +1063,15 @@ theorem harmonic_gradient_estimate {d : ℕ} {w : EuclideanSpace ℝ (Fin d) →
               norm_num; ring
             change fderiv ℝ (coordDeriv k φ) xm (stdBasis d k) = _
             rw [show coordDeriv k φ = _ from funext hfd_p]
-            have h1 := ((contDiff_coordDeriv (m := 1) (hη2_c2.of_le (by norm_num : ((1 : WithTop ℕ∞) + 1) ≤ 2)) k).differentiable
+            have h1 := ((contDiff_coordDeriv (m := 1)
+              (hη2_c2.of_le (by norm_num : ((1 : WithTop ℕ∞) + 1) ≤ 2)) k).differentiable
               (by norm_num) xm).hasFDerivAt.mul (hψ_c2.differentiable (by norm_num) xm).hasFDerivAt
             have h2 := (hη2_c2.differentiable (by norm_num) xm).hasFDerivAt.mul
-              ((contDiff_coordDeriv (m := 1) (hψ_c2.of_le (by norm_num : ((1 : WithTop ℕ∞) + 1) ≤ 2)) k).differentiable
+              ((contDiff_coordDeriv (m := 1)
+                (hψ_c2.of_le (by norm_num : ((1 : WithTop ℕ∞) + 1) ≤ 2)) k).differentiable
                 (by norm_num) xm).hasFDerivAt
-            have h3 := ((contDiff_coordDeriv (m := 1) (by simpa using (hw.of_le (by norm_num)).pow 2) k
+            have h3 := ((contDiff_coordDeriv (m := 1)
+              (by simpa using (hw.of_le (by norm_num)).pow 2) k
               ).differentiable (by norm_num) xm).hasFDerivAt.const_mul lam
             have hf : HasFDerivAt (fun y ↦
                 coordDeriv k (fun z ↦ (η z) ^ 2) y * ψ y + (η y) ^ 2 * coordDeriv k ψ y +
@@ -1094,7 +1099,8 @@ theorem harmonic_gradient_estimate {d : ℕ} {w : EuclideanSpace ℝ (Fin d) →
             have ht3 : ∑ k : Fin d, (η xm) ^ 2 * coordHess k k ψ xm =
                 (η xm) ^ 2 * (2 * ∑ k : Fin d, ∑ j : Fin d, (coordHess k j w xm) ^ 2) := by
               rw [← Finset.mul_sum]; exact congrArg ((η xm) ^ 2 * ·) hΔψ
-            have ht4 : ∑ k : Fin d, lam * coordHess k k (fun y ↦ (w y) ^ 2) xm = 2 * lam * ψ xm := by
+            have ht4 : ∑ k : Fin d, lam * coordHess k k (fun y ↦ (w y) ^ 2) xm =
+                2 * lam * ψ xm := by
               rw [← Finset.mul_sum]; simp_rw [hw2_dd, Finset.sum_add_distrib, ← Finset.mul_sum,
                 show ∑ k : Fin d, coordHess k k w xm = 0 from hharm xm hxm_ball]
               dsimp [ψ]; ring
@@ -1357,8 +1363,8 @@ theorem harmonic_liouville_c2alpha {d : ℕ} {α : ℝ} (hα : 0 < α) (hα1 : �
             rw [hc.fderiv]; rfl
           rwa [h2 a b, h2 b a] at h1
       have h4 : ∀ k : Fin d, coordHess k k w z = coordHess i j (coordHess k k uε) z := fun k ↦ by
-        have hc1 : ∀ a b : Fin d, coordDeriv a (coordHess k b uε) = coordDeriv b (coordHess k a uε) :=
-          fun a b ↦ by
+        have hc1 : ∀ a b : Fin d,
+            coordDeriv a (coordHess k b uε) = coordDeriv b (coordHess k a uε) := fun a b ↦ by
             calc coordDeriv a (coordHess k b uε)
                 = coordDeriv a (coordHess b k uε) := by rw [hcomm k b]
               _ = coordDeriv b (coordHess a k uε) :=
@@ -1413,7 +1419,8 @@ theorem harmonic_liouville_c2alpha {d : ℕ} {α : ℝ} (hα : 0 < α) (hα1 : �
           dsimp only [w₀, w]; rw [mollify_coordHess hε hu i j]
           have hc_ij : Continuous (coordHess i j u) :=
             contDiff_coordHess (m := 0) (by simpa using hu) i j |>.continuous
-          have h1 := mollify_holder_le hε hH_nn hc_ij (fun a b ↦ hH_bd a (mem_univ _) b (mem_univ _)) p z
+          have h1 := mollify_holder_le hε hH_nn hc_ij
+            (fun a b ↦ hH_bd a (mem_univ _) b (mem_univ _)) p z
           have hd : ‖p - z‖ ≤ R := by simpa [mem_closedBall, dist_eq_norm] using hp
           exact h1.trans (mul_le_mul_of_nonneg_left
             (Real.rpow_le_rpow (norm_nonneg _) hd hα.le) hH_nn)
@@ -1452,7 +1459,8 @@ theorem harmonic_liouville_c2alpha {d : ℕ} {α : ℝ} (hα : 0 < α) (hα1 : �
     exact is_const_of_fderiv_eq_zero (hw_c.differentiable (by norm_num)) hfderiv_zero x y
   -- Let `ε = (m + 1)⁻¹ → 0⁺` via `ContDiffBump.convolution_tendsto_right_of_continuous`
   let φ : ℕ → ContDiffBump (0 : EuclideanSpace ℝ (Fin d)) := fun m ↦
-    ⟨((m : ℝ) + 1)⁻¹ / 2, ((m : ℝ) + 1)⁻¹, by positivity, by linarith [show (0 : ℝ) < ((m : ℝ) + 1)⁻¹ by positivity]⟩
+    ⟨((m : ℝ) + 1)⁻¹ / 2, ((m : ℝ) + 1)⁻¹, by positivity,
+      by linarith [show (0 : ℝ) < ((m : ℝ) + 1)⁻¹ by positivity]⟩
   have hlim_pt : ∀ z, Tendsto (fun m : ℕ ↦ mollify ((m : ℝ) + 1)⁻¹ (by positivity)
       (coordHess i j u) z) atTop (𝓝 (coordHess i j u z)) := fun z ↦ by
     have hrOut : Tendsto (fun m : ℕ ↦ (φ m).rOut) atTop (𝓝 0) :=
@@ -1700,8 +1708,8 @@ lemma hasDerivAt_of_tendsto_coord {d : ℕ} {fseq : ℕ → EuclideanSpace ℝ (
     rw [mem_ball, dist_zero_right] at hx; linarith
   set δ : ℝ := (R - ‖x‖) / 2
   have hδ : 0 < δ := by positivity
-  have hmem : ∀ s : ℝ, |s| ≤ δ → x + s • stdBasis d k ∈ closedBall (0 : EuclideanSpace ℝ (Fin d)) R :=
-    fun s hs ↦ by
+  have hmem : ∀ s : ℝ, |s| ≤ δ →
+      x + s • stdBasis d k ∈ closedBall (0 : EuclideanSpace ℝ (Fin d)) R := fun s hs ↦ by
       rw [mem_closedBall, dist_zero_right]
       calc ‖x + s • stdBasis d k‖ ≤ ‖x‖ + ‖s • stdBasis d k‖ := norm_add_le _ _
         _ = ‖x‖ + |s| := by rw [norm_smul, Real.norm_eq_abs, norm_stdBasis, mul_one]
@@ -1744,7 +1752,9 @@ lemma hasDerivAt_of_tendsto_coord {d : ℕ} {fseq : ℕ → EuclideanSpace ℝ (
             (isCompact_closedBall 0 R).image_of_continuousOn hg_cont.abs |>.bddAbove
           have h2 : |g (x + s • stdBasis d k)| ≤ supNormOn (closedBall 0 R) g :=
             le_csSup hbg ⟨_, hmem s habs, rfl⟩
-          rw [Real.norm_eq_abs]; linarith [abs_sub_abs_le_abs_sub (coordDeriv k (fseq m) (x + s • stdBasis d k)) (g (x + s • stdBasis d k))]
+          rw [Real.norm_eq_abs]
+          linarith [abs_sub_abs_le_abs_sub
+            (coordDeriv k (fseq m) (x + s • stdBasis d k)) (g (x + s • stdBasis d k))]
         · exact intervalIntegrable_const
         · refine Eventually.of_forall fun s hs ↦ ?_
           have habs : |s| ≤ δ := by
@@ -1812,13 +1822,14 @@ lemma contDiff_one_of_coord_cont {d : ℕ} {f : EuclideanSpace ℝ (Fin d) → �
     have hstep_eq : ∀ k : Fin d, pm (k.val + 1) = pm k.val + h.ofLp k • stdBasis d k := fun k ↦ by
       dsimp [pm]; rw [add_assoc]; congr 1
       rw [← Finset.add_sum_erase _ _ (Finset.mem_univ k),
-        ← Finset.add_sum_erase _ (fun j : Fin d ↦ if j.val < k.val then h.ofLp j • stdBasis d j else 0)
+        ← Finset.add_sum_erase _
+          (fun j : Fin d ↦ if j.val < k.val then h.ofLp j • stdBasis d j else 0)
           (Finset.mem_univ k)]
       simp only [Nat.lt_succ_self, ↓reduceIte, lt_self_iff_false, zero_add]
       rw [add_comm]; congr 1
       refine Finset.sum_congr rfl fun j hj ↦ ?_
       have hne : j.val ≠ k.val := fun heq ↦ (Finset.mem_erase.mp hj).1 (Fin.ext heq)
-      simp [Nat.lt_succ_iff, le_iff_lt_or_eq, hne]
+      simp [le_iff_lt_or_eq, hne]
     have hstep_bd : ∀ k : Fin d,
         |f (pm (k.val + 1)) - f (pm k.val) - g k x * h.ofLp k| ≤
         (ε / ((d : ℝ) + 1)) * ‖h‖ := fun k ↦ by
@@ -1852,7 +1863,8 @@ lemma contDiff_one_of_coord_cont {d : ℕ} {f : EuclideanSpace ℝ (Fin d) → �
           have hval : (∑ i : Fin d, if i.val < k.val then h.ofLp i • stdBasis d i else 0).ofLp j +
               s * (stdBasis d k).ofLp j =
               if j.val < k.val then h.ofLp j else if j = k then s else 0 := by
-            have hsum_j : (∑ i : Fin d, if i.val < k.val then h.ofLp i • stdBasis d i else 0).ofLp j =
+            have hsum_j :
+                (∑ i : Fin d, if i.val < k.val then h.ofLp i • stdBasis d i else 0).ofLp j =
                 if j.val < k.val then h.ofLp j else 0 := by
               change (EuclideanSpace.equiv (Fin d) ℝ)
                 (∑ i : Fin d, if i.val < k.val then h.ofLp i • stdBasis d i else 0) j = _
@@ -1863,7 +1875,7 @@ lemma contDiff_one_of_coord_cont {d : ℕ} {f : EuclideanSpace ℝ (Fin d) → �
                   if i = j then (if j.val < k.val then h.ofLp j else 0) else 0 := fun i ↦ by
                 by_cases h1 : i.val < k.val <;> by_cases h2 : i = j
                 · subst h2; simp [h1, stdBasis]
-                · simp [h1, h2, stdBasis, Pi.single_apply, eq_comm]
+                · simp [h1, h2, stdBasis]
                 · subst h2; simp [h1]
                 · simp [h1, h2]
               simp_rw [hpt]
@@ -1872,19 +1884,19 @@ lemma contDiff_one_of_coord_cont {d : ℕ} {f : EuclideanSpace ℝ (Fin d) → �
                   if i = j then (if j.val < k.val then h.ofLp j else 0) else 0 := fun i ↦ by
                 by_cases h1 : i.val < k.val <;> by_cases h2 : i = j
                 · subst h2; simp [h1, stdBasis]
-                · simp [h1, h2, stdBasis, Pi.single_apply, eq_comm]
+                · simp [h1, h2, stdBasis]
                 · subst h2; simp [h1]
                 · simp [h1, h2]
               rw [Finset.sum_ite_eq']; simp
             rw [hsum_j]
             have hsk : (stdBasis d k).ofLp j = if j = k then 1 else 0 := by
-              simp [stdBasis, Pi.single_apply]
+              simp [stdBasis]
             rw [hsk]
             by_cases h1 : j.val < k.val
             · have h2 : j ≠ k := fun heq ↦ by subst heq; exact lt_irrefl _ h1
               simp [h1, h2]
             · by_cases h2 : j = k
-              · simp [h1, h2]
+              · simp [h2]
               · simp [h1, h2]
           change ((∑ i : Fin d, if i.val < k.val then h.ofLp i • stdBasis d i else 0).ofLp j +
             s * (stdBasis d k).ofLp j) ^ 2 ≤ h.ofLp j ^ 2
@@ -1960,7 +1972,7 @@ lemma contDiff_one_of_coord_cont {d : ℕ} {f : EuclideanSpace ℝ (Fin d) → �
 
 /-- Compactness in `C(closedBall 0 R, ℝ)` from uniform sup + uniform `β`-Hölder bounds via
 `BoundedContinuousFunction.arzela_ascoli`. -/
-lemma exists_subseq_unif_holder {d : ℕ} {ι : Type*} [Fintype ι]
+lemma exists_subseq_unif_holder {d : ℕ} {ι : Type*} [Finite ι]
     {R β B M : ℝ} (hβ : 0 < β) (_hB : 0 ≤ B) (hM : 0 ≤ M)
     {F : ℕ → ι → EuclideanSpace ℝ (Fin d) → ℝ}
     (hbd : ∀ m i x, x ∈ closedBall (0 : EuclideanSpace ℝ (Fin d)) R → |F m i x| ≤ B)
@@ -1973,6 +1985,7 @@ lemma exists_subseq_unif_holder {d : ℕ} {ι : Type*} [Fintype ι]
       (∀ i, ContinuousOn (G i) (closedBall 0 R)) ∧
       (∀ i, TendstoUniformlyOn (fun m ↦ F (φ m) i) (G i) atTop (closedBall 0 R)) := by
   classical
+  have : Fintype ι := Fintype.ofFinite ι
   let αK := closedBall (0 : EuclideanSpace ℝ (Fin d)) R
   have : CompactSpace αK := isCompact_iff_compactSpace.mp (isCompact_closedBall 0 R)
   let seq : ℕ → BoundedContinuousFunction αK (ι → ℝ) := fun m ↦
@@ -2038,8 +2051,10 @@ lemma exists_subseq_unif_holder {d : ℕ} {ι : Type*} [Fintype ι]
     obtain ⟨N, hN⟩ := Metric.tendsto_atTop.mp hφ_lim ε hε
     refine Filter.eventually_atTop.mpr ⟨N, fun m hm x hx ↦ ?_⟩
     have hm := hN m hm
-    have h1 := BoundedContinuousFunction.dist_coe_le_dist (x := ⟨x, hx⟩) (f := seq (φ m)) (g := glim)
-    have h2 : dist (seq (φ m) ⟨x, hx⟩ i) (glim ⟨x, hx⟩ i) ≤ dist (seq (φ m) ⟨x, hx⟩) (glim ⟨x, hx⟩) :=
+    have h1 := BoundedContinuousFunction.dist_coe_le_dist
+      (x := ⟨x, hx⟩) (f := seq (φ m)) (g := glim)
+    have h2 : dist (seq (φ m) ⟨x, hx⟩ i) (glim ⟨x, hx⟩ i) ≤
+        dist (seq (φ m) ⟨x, hx⟩) (glim ⟨x, hx⟩) :=
       dist_le_pi_dist _ _ i
     rw [Real.dist_eq, show G i x = glim ⟨x, hx⟩ i from dite_eq_left hx, abs_sub_comm]
     have h12 : |seq (φ m) ⟨x, hx⟩ i - glim ⟨x, hx⟩ i| ≤ dist (seq (φ m)) glim := by
@@ -2078,7 +2093,8 @@ theorem schauder_const_coeff_global {d : ℕ} (hd : 0 < d) {α lam Lam : ℝ}
       hessHolderSemi α Set.univ (useq k) / (2 * (d : ℝ) ^ 2) ≤
       |coordHess i j (useq k) x - coordHess i j (useq k) y| / ‖x - y‖ ^ α := fun k ↦ by
     set Hk := hessHolderSemi α Set.univ (useq k)
-    have hmax : ∃ i j : Fin d, Hk / ((d : ℝ) ^ 2) ≤ holderSemi α Set.univ (coordHess i j (useq k)) := by
+    have hmax : ∃ i j : Fin d,
+        Hk / ((d : ℝ) ^ 2) ≤ holderSemi α Set.univ (coordHess i j (useq k)) := by
       by_contra hnot; push Not at hnot
       have hsum : Hk < ∑ _i : Fin d, ∑ _j : Fin d, Hk / ((d : ℝ) ^ 2) :=
         Finset.sum_lt_sum_of_nonempty ⟨⟨0, hd⟩, Finset.mem_univ _⟩ fun i _ ↦
@@ -2169,7 +2185,7 @@ theorem schauder_const_coeff_global {d : ℕ} (hd : 0 < d) {α lam Lam : ℝ}
     change fderiv ℝ (vseq k) z (stdBasis d a) = _
     rw [htot'.fderiv]
     simp only [sub_apply, smul_apply, ContinuousLinearMap.comp_apply, _root_.sum_apply,
-      smul_eq_mul, innerSL_apply_apply, stdBasis, Pi.single_apply]
+      smul_eq_mul, innerSL_apply_apply, stdBasis]
     have hsum_q : (∑ m : Fin d, ∑ l : Fin d,
         coordHess m l (useq k) (xk k) * z.ofLp m * (if l = a then 1 else 0) +
         ∑ m : Fin d, ∑ l : Fin d,
@@ -2196,8 +2212,9 @@ theorem schauder_const_coeff_global {d : ℕ} (hd : 0 < d) {α lam Lam : ℝ}
         rk k * coordDeriv a (useq k) (xk k + rk k • z) := hfd1
     have hstd_in : ∀ p : Fin d, inner ℝ (stdBasis d p) (stdBasis d a) = if p = a then 1 else 0 :=
       fun p ↦ by
-        rw [inner_stdBasis]; simp [stdBasis, Pi.single_apply, eq_comm]
-    have hterm1 : (∑ m : Fin d, coordDeriv m (useq k) (xk k) * inner ℝ (stdBasis d m) (stdBasis d a)) =
+        rw [inner_stdBasis]; simp [stdBasis, eq_comm]
+    have hterm1 : (∑ m : Fin d,
+        coordDeriv m (useq k) (xk k) * inner ℝ (stdBasis d m) (stdBasis d a)) =
         coordDeriv a (useq k) (xk k) := by
       simp_rw [hstd_in]; simp
     have hterm2 : (∑ m : Fin d, ∑ l : Fin d,
@@ -2214,26 +2231,27 @@ theorem schauder_const_coeff_global {d : ℕ} (hd : 0 < d) {α lam Lam : ℝ}
           ∑ l : Fin d, coordHess a l (useq k) (xk k) * z.ofLp l := by
         simp [mul_comm]
       rw [s1, s2]; ring
-    simp only [ContinuousLinearMap.id_apply, add_apply, smul_apply, smul_eq_mul,
-      innerSL_apply_apply]
+    simp only [add_apply, smul_apply, smul_eq_mul, innerSL_apply_apply]
     rw [show (ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin d))) (EuclideanSpace.single a 1) =
       stdBasis d a from rfl]
     change (hessHolderSemi α Set.univ (useq k) * rk k ^ (2 + α))⁻¹ *
         ((fderiv ℝ (useq k) (xk k + rk k • z)) (rk k • stdBasis d a) -
-         rk k * (∑ m : Fin d, coordDeriv m (useq k) (xk k) * inner ℝ (stdBasis d m) (stdBasis d a)) -
+         rk k * (∑ m : Fin d,
+           coordDeriv m (useq k) (xk k) * inner ℝ (stdBasis d m) (stdBasis d a)) -
          1 / 2 * rk k ^ 2 *
            (∑ m : Fin d, ∑ l : Fin d,
              (coordHess m l (useq k) (xk k) * z.ofLp m * inner ℝ (stdBasis d l) (stdBasis d a) +
-              z.ofLp l * (coordHess m l (useq k) (xk k) * inner ℝ (stdBasis d m) (stdBasis d a))))) = _
+              z.ofLp l * (coordHess m l (useq k) (xk k) *
+                inner ℝ (stdBasis d m) (stdBasis d a))))) = _
     rw [hfd1, hterm1, hterm2, hrp]
     field_simp [hHk_ne, hrk_ne, (Real.rpow_pos_of_pos (hrk_pos k) (1 + α)).ne']
-
   have hv_d2 : ∀ k a b z, coordHess a b (vseq k) z =
       (coordHess a b (useq k) (xk k + rk k • z) - coordHess a b (useq k) (xk k)) /
       (hessHolderSemi α Set.univ (useq k) * (rk k) ^ α) := fun k a b z ↦ by
     unfold coordHess; rw [show coordDeriv b (vseq k) = _ from funext (hv_d1 k b)]
     have h1 := ((contDiff_coordDeriv (m := 1) (hu_c2 k) b).differentiable (by norm_num)
-      (xk k + rk k • z)).hasFDerivAt.comp z (((hasFDerivAt_id z).const_smul (rk k)).const_add (xk k))
+      (xk k + rk k • z)).hasFDerivAt.comp z
+        (((hasFDerivAt_id z).const_smul (rk k)).const_add (xk k))
     have h2 := (HasFDerivAt.sum fun l (_ : l ∈ Finset.univ) ↦
       (hcoord_fd l z).const_mul (coordHess b l (useq k) (xk k))).const_mul (rk k)
     have htot := ((h1.sub_const (coordDeriv b (useq k) (xk k))).sub h2).mul_const
@@ -2254,17 +2272,19 @@ theorem schauder_const_coeff_global {d : ℕ} (hd : 0 < d) {α lam Lam : ℝ}
     have hfd2 : (fderiv ℝ (coordDeriv b (useq k)) (xk k + rk k • z)) (rk k • stdBasis d a) =
         rk k * coordHess a b (useq k) (xk k + rk k • z) := by
       rw [map_smul, smul_eq_mul]; rfl
-    have hs2 : (∑ l : Fin d, coordHess b l (useq k) (xk k) * inner ℝ (stdBasis d l) (stdBasis d a)) =
+    have hs2 : (∑ l : Fin d,
+        coordHess b l (useq k) (xk k) * inner ℝ (stdBasis d l) (stdBasis d a)) =
         coordHess a b (useq k) (xk k) := by
       have hstd_in : ∀ l : Fin d, inner ℝ (stdBasis d l) (stdBasis d a) = if l = a then 1 else 0 :=
-        fun l ↦ by rw [inner_stdBasis]; simp [stdBasis, Pi.single_apply, eq_comm]
+        fun l ↦ by rw [inner_stdBasis]; simp [stdBasis, eq_comm]
       simp_rw [hstd_in]; simp [hsymm_k k b a]
     simp only [ContinuousLinearMap.id_apply]
     rw [hfd2, hs2, hrp]
     field_simp [hHk_ne, hrk_ne, (Real.rpow_pos_of_pos (hrk_pos k) α).ne']; rfl
   -- Uniform global Hölder bound `|D_a D_b v_k z₁ - D_a D_b v_k z₂| ≤ ‖z₁ - z₂‖^α`
   have hv_hol2 : ∀ k a b z₁ z₂,
-      |coordHess a b (vseq k) z₁ - coordHess a b (vseq k) z₂| ≤ ‖z₁ - z₂‖ ^ α := fun k a b z₁ z₂ ↦ by
+      |coordHess a b (vseq k) z₁ - coordHess a b (vseq k) z₂| ≤ ‖z₁ - z₂‖ ^ α :=
+    fun k a b z₁ z₂ ↦ by
     rw [hv_d2 k a b z₁, hv_d2 k a b z₂, ← sub_div, sub_sub_sub_cancel_right, abs_div,
       abs_of_pos (mul_pos (hH_pos k) (Real.rpow_pos_of_pos (hrk_pos k) α)),
       div_le_iff₀ (mul_pos (hH_pos k) (Real.rpow_pos_of_pos (hrk_pos k) α))]
@@ -2273,7 +2293,8 @@ theorem schauder_const_coeff_global {d : ℕ} (hd : 0 < d) {α lam Lam : ℝ}
     have h2 : holderSemi α Set.univ (coordHess a b (useq k)) ≤ hessHolderSemi α Set.univ (useq k) :=
       (Finset.single_le_sum (f := fun j ↦ holderSemi α Set.univ (coordHess a j (useq k)))
         (fun j _ ↦ holderSemi_nonneg α _ _) (Finset.mem_univ b)).trans
-      (Finset.single_le_sum (f := fun i ↦ ∑ j : Fin d, holderSemi α Set.univ (coordHess i j (useq k)))
+      (Finset.single_le_sum
+        (f := fun i ↦ ∑ j : Fin d, holderSemi α Set.univ (coordHess i j (useq k)))
         (fun i _ ↦ Finset.sum_nonneg fun j _ ↦ holderSemi_nonneg α _ _) (Finset.mem_univ a))
     have hd : ‖(xk k + rk k • z₁) - (xk k + rk k • z₂)‖ = rk k * ‖z₁ - z₂‖ := by
       rw [show (xk k + rk k • z₁) - (xk k + rk k • z₂) = rk k • (z₁ - z₂) by rw [smul_sub]; abel,
@@ -2389,7 +2410,8 @@ theorem schauder_const_coeff_global {d : ℕ} (hd : 0 < d) {α lam Lam : ℝ}
     rw [div_le_div_iff₀ (mul_pos (hH_pos k) (Real.rpow_pos_of_pos (hrk_pos k) α))
       (by positivity : (0 : ℝ) < (k : ℝ) + 1)]
     have hb := hblow k
-    nlinarith [mul_nonneg (Real.rpow_nonneg (hrk_pos k).le α) (Real.rpow_nonneg (norm_nonneg (z₁ - z₂)) α)]
+    nlinarith [mul_nonneg (Real.rpow_nonneg (hrk_pos k).le α)
+      (Real.rpow_nonneg (norm_nonneg (z₁ - z₂)) α)]
   -- Pigeonhole on `(i_k, j_k) ∈ Fin d × Fin d`
   have hfreq : ∃ p : Fin d × Fin d, Set.Infinite {k : ℕ | (ik k, jk k) = p} := by
     by_contra hnot; push Not at hnot
@@ -2440,7 +2462,7 @@ theorem schauder_const_coeff_global {d : ℕ} (hd : 0 < d) {α lam Lam : ℝ}
               A i i + 2 * t * A i j + t ^ 2 * A j j := by
             dsimp only [v]
             simp only [mul_add, add_mul, Finset.sum_add_distrib, Pi.single_apply]
-            simp [hij, Ne.symm hij, hsym_ij]
+            simp [hsym_ij]
             ring
           linarith
         have hdisc : A i j ^ 2 ≤ A i i * A j j := by
@@ -2637,8 +2659,8 @@ theorem schauder_const_coeff_global {d : ℕ} (hd : 0 < d) {α lam Lam : ℝ}
       let h := hstep_sub n prev.1 prev.2
       ⟨prev.1 ∘ h.choose, prev.2.comp h.choose_spec.choose_spec.1⟩
   let δ : ℕ → ℕ := fun m ↦ (diagPack (m + 1)).1 m
-  have hdiag_sub : ∀ n k : ℕ, n ≤ k → ∃ τ : ℕ → ℕ, StrictMono τ ∧ (diagPack k).1 = (diagPack n).1 ∘ τ :=
-    fun n k hnk ↦ by
+  have hdiag_sub : ∀ n k : ℕ, n ≤ k →
+      ∃ τ : ℕ → ℕ, StrictMono τ ∧ (diagPack k).1 = (diagPack n).1 ∘ τ := fun n k hnk ↦ by
       induction k with
       | zero =>
         have : n = 0 := Nat.eq_zero_of_le_zero hnk
@@ -2655,8 +2677,8 @@ theorem schauder_const_coeff_global {d : ℕ} (hd : 0 < d) {α lam Lam : ℝ}
     change (diagPack (a + 1)).1 a < (diagPack (b + 1)).1 b
     rw [heq, Function.comp_apply]
     exact (diagPack (a + 1)).2 (lt_of_lt_of_le hab (hτ.id_le b))
-  have hδ_sub_of_ge : ∀ n : ℕ, ∃ τ : ℕ → ℕ, StrictMono τ ∧ ∀ m, δ (m + n) = (diagPack (n + 1)).1 (τ m) :=
-    fun n ↦ by
+  have hδ_sub_of_ge : ∀ n : ℕ,
+      ∃ τ : ℕ → ℕ, StrictMono τ ∧ ∀ m, δ (m + n) = (diagPack (n + 1)).1 (τ m) := fun n ↦ by
       have hval : ∀ m : ℕ, ∃ k : ℕ, (diagPack (n + 1)).1 k = δ (m + n) := fun m ↦ by
         obtain ⟨τ, _, heq⟩ := hdiag_sub (n + 1) (m + n + 1) (by omega)
         exact ⟨τ (m + n), by change _ = (diagPack (m + n + 1)).1 (m + n); rw [heq]; rfl⟩
@@ -2715,7 +2737,8 @@ theorem schauder_const_coeff_global {d : ℕ} (hd : 0 < d) {α lam Lam : ℝ}
       set n := ⌊‖z‖⌋₊ + 1
       have hzb : z ∈ ball (0 : E) ((n : ℝ) + 1) := by
         rw [mem_ball, dist_zero_right]; dsimp [n]; push_cast; linarith [Nat.lt_floor_add_one ‖z‖]
-      have h1 := hasDerivAt_of_tendsto_coord (f := vlim) a (fun m ↦ (hv_c2 (δ m)).of_le (by norm_num))
+      have h1 := hasDerivAt_of_tendsto_coord (f := vlim) a
+        (fun m ↦ (hv_c2 (δ m)).of_le (by norm_num))
         (fun p hp ↦ by
           change Tendsto (fun m ↦ bundle (δ m) (Sum.inl ()) p) atTop (𝓝 (Gglob (Sum.inl ()) p))
           rw [hG_agree n (Sum.inl ()) p hp]
@@ -2891,49 +2914,49 @@ theorem schauder_const_coeff_global {d : ℕ} (hd : 0 < d) {α lam Lam : ℝ}
       change fderiv ℝ wlim p (stdBasis d b) = _
       rw [hfd'.fderiv]
       simp only [sub_apply, smul_apply, smul_eq_mul, nsmul_eq_mul, Nat.cast_ofNat,
-        innerSL_apply_apply, real_inner_comm _ (stdBasis d b), inner_stdBasis,
-        stdBasis, Pi.single_apply]
+        innerSL_apply_apply, stdBasis]
       by_cases hb : b = i1
       · rw [hb]
-        have h1 : ‖(EuclideanSpace.single i1 (1 : ℝ) : E)‖ = 1 := norm_stdBasis i1
-        have hi : inner ℝ p (EuclideanSpace.single i1 (1 : ℝ)) = p.ofLp i1 := inner_stdBasis p i1
         have h11 : inner ℝ (EuclideanSpace.single i1 (1 : ℝ) : E)
             (EuclideanSpace.single i1 (1 : ℝ) : E) = 1 := by
           change inner ℝ (stdBasis d i1) (stdBasis d i1) = 1
           rw [inner_stdBasis]; simp [stdBasis]
-        simp only [↓reduceIte, h1, hi, h11, one_pow, mul_one]
-        change coordDeriv i1 vlim p - c0 * (2 * p.ofLp i1 ^ 1) = coordDeriv i1 vlim p - 2 * c0 * p.ofLp i1
+        simp only [↓reduceIte, h11, mul_one]
+        change coordDeriv i1 vlim p - c0 * (2 * p.ofLp i1 ^ 1) =
+          coordDeriv i1 vlim p - 2 * c0 * p.ofLp i1
         ring
       · have h0 : inner ℝ (stdBasis d b) (stdBasis d i1) = 0 := by
-          rw [inner_stdBasis]; simp [stdBasis, Pi.single_apply, Ne.symm hb]
+          rw [inner_stdBasis]; simp [stdBasis, Ne.symm hb]
         simp only [hb, ↓reduceIte, sub_zero]
-        have : inner ℝ (EuclideanSpace.single i1 (1 : ℝ) : E) (EuclideanSpace.single b (1 : ℝ) : E) = 0 := by
+        have h0' : inner ℝ (EuclideanSpace.single i1 (1 : ℝ) : E)
+            (EuclideanSpace.single b (1 : ℝ) : E) = 0 := by
           rw [real_inner_comm]; exact h0
-        rw [this]; simp only [mul_zero, sub_zero]; rfl
+        rw [h0']; simp only [mul_zero, sub_zero]; rfl
     unfold coordHess; rw [show coordDeriv b wlim = _ from funext hd1]
     by_cases hb : b = i1
-    · simp only [hb, ↓reduceIte, true_and]
+    · simp only [hb, ↓reduceIte]
       have hfd := ((contDiff_coordDeriv (m := 1) hvlim_c2 i1).differentiable (by norm_num) z
         ).hasFDerivAt.sub ((hcoord_fd i1 z).const_mul (2 * c0))
       have hfd' : HasFDerivAt (fun p ↦ coordDeriv i1 vlim p - 2 * c0 * p.ofLp i1) _ z :=
         hfd.congr_of_eventuallyEq (Eventually.of_forall fun _ ↦ rfl)
       change fderiv ℝ _ z (stdBasis d a) = _
       rw [hfd'.fderiv]
-      simp only [sub_apply, smul_apply, smul_eq_mul, innerSL_apply_apply,
-        real_inner_comm _ (stdBasis d a), inner_stdBasis, stdBasis, Pi.single_apply]
+      simp only [sub_apply, smul_apply, smul_eq_mul, innerSL_apply_apply, stdBasis]
       by_cases ha : a = i1
       · rw [ha]
         have h1 : inner ℝ (stdBasis d i1) (stdBasis d i1) = 1 := by
-          rw [inner_stdBasis]; simp [stdBasis, Pi.single_apply]
-        simp only [↓reduceIte]
-        rw [show inner ℝ (EuclideanSpace.single i1 (1 : ℝ) : E) (EuclideanSpace.single i1 (1 : ℝ) : E) = 1 from h1]
+          rw [inner_stdBasis]; simp [stdBasis]
+        have h1' : inner ℝ (EuclideanSpace.single i1 (1 : ℝ) : E)
+            (EuclideanSpace.single i1 (1 : ℝ) : E) = 1 := h1
+        rw [h1']
         change coordHess i1 i1 vlim z - 2 * c0 * 1 = coordHess i1 i1 vlim z - 2 * c0
         ring
       · have h0 : inner ℝ (stdBasis d i1) (stdBasis d a) = 0 := by
-          rw [inner_stdBasis]; simp [stdBasis, Pi.single_apply, ha]
-        simp only [ha, ↓reduceIte, sub_zero]
-        rw [show inner ℝ (EuclideanSpace.single i1 (1 : ℝ) : E) (EuclideanSpace.single a (1 : ℝ) : E) = 0 from h0]
-        simp only [false_and, ↓reduceIte, mul_zero, sub_zero]; rfl
+          rw [inner_stdBasis]; simp [stdBasis, ha]
+        simp only [ha]
+        have h0' : inner ℝ (EuclideanSpace.single i1 (1 : ℝ) : E)
+            (EuclideanSpace.single a (1 : ℝ) : E) = 0 := h0
+        rw [h0']; simp only [false_and, ↓reduceIte, mul_zero, sub_zero]; rfl
     · simp only [hb, ↓reduceIte, and_false, sub_zero]
   have hwlim_op : ∀ z, constEllipticOp Ainf wlim z = 0 := fun z ↦ by
     unfold constEllipticOp; simp_rw [hwlim_d2, mul_sub, Finset.sum_sub_distrib]
@@ -3128,8 +3151,7 @@ lemma radialCutoff_deriv_bounds {d : ℕ} {α : ℝ} (hα : 0 < α) (hα1 : α <
       (Eventually.of_forall hη_eq)
     change fderiv ℝ η x (stdBasis d i) = _
     rw [hfd.fderiv]
-    simp only [ContinuousLinearMap.comp_apply, smul_apply,
-      ContinuousLinearMap.id_apply, smul_eq_mul, map_smul]; rfl
+    simp only [ContinuousLinearMap.comp_apply, smul_apply, smul_eq_mul, map_smul]; rfl
   have hη_d2 : ∀ i j x, coordHess i j η x = δ⁻¹ ^ 2 * coordHess i j ζ (δ⁻¹ • (x - x₁)) :=
     fun i j x ↦ by
       unfold coordHess; rw [show coordDeriv j η = _ from funext (hη_d1 j)]
@@ -3141,20 +3163,22 @@ lemma radialCutoff_deriv_bounds {d : ℕ} {α : ℝ} (hα : 0 < α) (hα1 : α <
       change fderiv ℝ (fun w : E ↦ δ⁻¹ * coordDeriv j ζ (δ⁻¹ • (w - x₁))) x (stdBasis d i) = _
       rw [hfd.fderiv]
       simp only [ContinuousLinearMap.comp_apply, smul_apply,
-        ContinuousLinearMap.id_apply, smul_eq_mul, map_smul, sq, mul_assoc]; rfl
+        smul_eq_mul, map_smul, sq, mul_assoc]; rfl
   have hdist_sc : ∀ x y : E, ‖δ⁻¹ • (x - x₁) - δ⁻¹ • (y - x₁)‖ ^ α = ‖x - y‖ ^ α / δ ^ α :=
     fun x y ↦ by
       rw [← smul_sub, sub_sub_sub_cancel_right, norm_smul,
         Real.norm_of_nonneg (inv_pos.mpr hδ).le,
         Real.mul_rpow (inv_pos.mpr hδ).le (norm_nonneg _), Real.inv_rpow hδ.le,
         inv_mul_eq_div]
-  have hB1_le : ∀ i, B1 i ≤ S1 := fun i ↦ Finset.single_le_sum (fun p _ ↦ hB1_nn p) (Finset.mem_univ i)
+  have hB1_le : ∀ i, B1 i ≤ S1 := fun i ↦
+    Finset.single_le_sum (fun p _ ↦ hB1_nn p) (Finset.mem_univ i)
   have hB2_le : ∀ i j, B2 i j ≤ S2 := fun i j ↦
     (Finset.single_le_sum (f := fun q ↦ B2 i q) (fun q _ ↦ hB2_nn i q) (Finset.mem_univ j)).trans
     (Finset.single_le_sum (f := fun p ↦ ∑ q, B2 p q)
       (fun p _ ↦ Finset.sum_nonneg fun q _ ↦ hB2_nn p q) (Finset.mem_univ i))
   have hB3_le : ∀ k i j, B3 k i j ≤ S3 := fun k i j ↦
-    (Finset.single_le_sum (f := fun q ↦ B3 k i q) (fun q _ ↦ hB3_nn k i q) (Finset.mem_univ j)).trans
+    (Finset.single_le_sum (f := fun q ↦ B3 k i q)
+      (fun q _ ↦ hB3_nn k i q) (Finset.mem_univ j)).trans
     ((Finset.single_le_sum (f := fun p ↦ ∑ q, B3 k p q)
       (fun p _ ↦ Finset.sum_nonneg fun q _ ↦ hB3_nn k p q) (Finset.mem_univ i)).trans
     (Finset.single_le_sum (f := fun r ↦ ∑ p, ∑ q, B3 r p q)
@@ -3229,7 +3253,8 @@ lemma radialCutoff_deriv_bounds {d : ℕ} {α : ℝ} (hα : 0 < α) (hα1 : α <
   · rw [hη_d1 i x, abs_mul, abs_of_pos (inv_pos.mpr hδ), div_eq_inv_mul]
     calc δ⁻¹ * |coordDeriv i ζ (δ⁻¹ • (x - x₁))| ≤ δ⁻¹ * S1 :=
           mul_le_mul_of_nonneg_left ((hB1_bd i _).trans (hB1_le i)) (inv_pos.mpr hδ).le
-      _ ≤ δ⁻¹ * M := mul_le_mul_of_nonneg_left (by nlinarith [hS1_nn, hS2_nn, hM1]) (inv_pos.mpr hδ).le
+      _ ≤ δ⁻¹ * M :=
+          mul_le_mul_of_nonneg_left (by nlinarith [hS1_nn, hS2_nn, hM1]) (inv_pos.mpr hδ).le
   · rw [hη_d2 i j x, abs_mul, abs_of_pos (sq_pos_of_pos (inv_pos.mpr hδ)), div_eq_inv_mul]
     calc δ⁻¹ ^ 2 * |coordHess i j ζ (δ⁻¹ • (x - x₁))| ≤ δ⁻¹ ^ 2 * S2 :=
           mul_le_mul_of_nonneg_left ((hB2_bd i j _).trans (hB2_le i j)) (sq_nonneg _)
@@ -3323,13 +3348,322 @@ lemma holderSemi_mul_supp_closedBall_le {d : ℕ} {α ρ Bg Hg Bh : ℝ} (hα : 
       exact (hbd_cross y x hy (not_lt.mp hx)).trans
         (mul_le_mul_of_nonneg_right (by linarith [mul_nonneg hHg_nn hBh_nn])
           (Real.rpow_nonneg (norm_nonneg _) _))
-    · rw [hh_cl_zero x (not_lt.mp hx), hh_cl_zero y (not_lt.mp hy)]; simp
+    · rw [hh_cl_zero x (not_lt.mp hx), hh_cl_zero y (not_lt.mp hy)]
+      simp only [mul_zero, sub_self, abs_zero]
       exact mul_nonneg (add_nonneg (mul_nonneg hBg_nn (holderSemi_nonneg α _ _))
         (mul_nonneg hHg_nn hBh_nn)) (Real.rpow_nonneg (norm_nonneg _) _)
   exact ⟨⟨_, add_nonneg (mul_nonneg hBg_nn (holderSemi_nonneg α _ _)) (mul_nonneg hHg_nn hBh_nn),
       fun x _ y _ ↦ hpt x y⟩,
     holderSemi_le_of_bound (add_nonneg (mul_nonneg hBg_nn (holderSemi_nonneg α _ _))
       (mul_nonneg hHg_nn hBh_nn)) fun x _ y _ ↦ hpt x y⟩
+
+private lemma schauder_local_cutoff_alg {d : ℕ} (hd : 0 < d)
+    {α K R C₀ Mζ δ U F M₁ M₂ G₀ G₁ : ℝ}
+    (hα : 0 < α) (hα1 : α < 1) (hK : 0 ≤ K) (hR : 0 < R)
+    (hC₀_pos : 0 < C₀) (hMζ_ge1 : 1 ≤ Mζ) (hMζ_pos : 0 < Mζ)
+    (hδ_pos : 0 < δ) (hδ_le_R : δ ≤ R)
+    (hU_nn : 0 ≤ U) (hF_nn : 0 ≤ F) (hM₁_nn : 0 ≤ M₁) (hM₂_nn : 0 ≤ M₂)
+    (hG₀_nn : 0 ≤ G₀) (hG₁_nn : 0 ≤ G₁) :
+    let C₁ : ℝ := 2 * C₀ * (1 + Mζ) * (1 + R) ^ 2
+    let C₂ : ℝ := 24 * C₀ * (d : ℝ) ^ 2 * (K + 1) * Mζ * (1 + R) ^ 4
+    let Qrhs : ℝ := (C₁ * F / δ ^ α) +
+      C₂ * (U / δ ^ (2 + α) + G₀ / δ ^ 2 + M₁ / δ ^ (1 + α) + G₁ / δ + M₂ / δ ^ α)
+    F * (Mζ / δ ^ α) + F +
+      (d : ℝ) ^ 2 * K * (M₂ + 2 * (Mζ / δ) * M₁ + (Mζ / δ ^ 2) * U) +
+      (d : ℝ) ^ 2 * (K * (2 * (Mζ / δ ^ (1 + α) * M₁ + G₁ * (Mζ / δ)) +
+        (Mζ / δ ^ (2 + α) * U + G₀ * (Mζ / δ ^ 2))) +
+        K * (2 * (Mζ / δ) * M₁ + (Mζ / δ ^ 2) * U)) +
+      (d : ℝ) * (K * (Mζ / δ ^ α * M₁ + G₁) + K * M₁) +
+      (K * (Mζ / δ ^ α * U + G₀) + K * U) ≤
+    (3 / 4 : ℝ) / C₀ * Qrhs := by
+  intro C₁ C₂ Qrhs
+  have hδ_pow : ∀ {p q : ℝ}, p ≤ q → 1 / δ ^ p ≤ (1 + R) ^ (q - p) / δ ^ q :=
+    fun {p q} hpq ↦ by
+      have : δ ^ (q - p) ≤ (1 + R) ^ (q - p) :=
+        Real.rpow_le_rpow hδ_pos.le (by linarith only [hδ_le_R, hR]) (by linarith only [hpq])
+      calc 1 / δ ^ p = δ ^ (q - p) / δ ^ q := by
+            rw [div_eq_div_iff (Real.rpow_pos_of_pos hδ_pos p).ne'
+              (Real.rpow_pos_of_pos hδ_pos q).ne', one_mul, ← Real.rpow_add hδ_pos]
+            congr 1; ring
+        _ ≤ (1 + R) ^ (q - p) / δ ^ q := by gcongr
+  have hd_le_d2 : (d : ℝ) ≤ (d : ℝ) ^ 2 := by
+    have : (1 : ℝ) ≤ d := by exact_mod_cast hd
+    nlinarith only [this]
+  have h1_le_d2 : (1 : ℝ) ≤ (d : ℝ) ^ 2 := by
+    have : (1 : ℝ) ≤ d := by exact_mod_cast hd
+    nlinarith only [this]
+  have hR_le : ∀ {p : ℝ}, 0 ≤ p → p ≤ 2 → (1 + R) ^ p ≤ (1 + R) ^ 2 := fun {p} _ hp2 ↦ by
+    simpa only [Real.rpow_two] using
+      Real.rpow_le_rpow_of_exponent_le (by linarith only [hR] : (1 : ℝ) ≤ 1 + R) hp2
+  -- Bound every lower power of `δ` by the top power using `δ ≤ R`
+  have h1_le_dα : 1 ≤ (1 + R) / δ ^ α := by
+    have := hδ_pow (p := 0) (q := α) hα.le
+    have hR1 : (1 + R) ^ α ≤ 1 + R := by
+      simpa using Real.rpow_le_rpow_of_exponent_le (by linarith) hα1.le
+    rw [Real.rpow_zero, div_one, sub_zero] at this
+    exact this.trans (div_le_div_of_nonneg_right hR1 (Real.rpow_nonneg hδ_pos.le _))
+  have hF_term : F * (Mζ / δ ^ α) + F ≤ (1 + Mζ) * (1 + R) ^ 2 * (F / δ ^ α) := by
+    have h1 : F ≤ (1 + R) / δ ^ α * F := by
+      simpa using mul_le_mul_of_nonneg_right h1_le_dα hF_nn
+    have h2 : F * (Mζ / δ ^ α) = Mζ * (F / δ ^ α) := by ring
+    have h3 : 1 + R ≤ (1 + R) ^ 2 := by nlinarith only [hR]
+    have h4 : Mζ ≤ Mζ * (1 + R) ^ 2 :=
+      le_mul_of_one_le_right hMζ_pos.le (by nlinarith only [hR])
+    have hF_d_nn : 0 ≤ F / δ ^ α := div_nonneg hF_nn (Real.rpow_nonneg hδ_pos.le α)
+    calc F * (Mζ / δ ^ α) + F
+        ≤ Mζ * (F / δ ^ α) + (1 + R) * (F / δ ^ α) := by
+          have : (1 + R) / δ ^ α * F = (1 + R) * (F / δ ^ α) := by ring
+          linarith only [h1, h2, this]
+      _ ≤ Mζ * (1 + R) ^ 2 * (F / δ ^ α) + (1 + R) ^ 2 * (F / δ ^ α) :=
+          add_le_add (mul_le_mul_of_nonneg_right h4 hF_d_nn)
+            (mul_le_mul_of_nonneg_right h3 hF_d_nn)
+      _ = (1 + Mζ) * (1 + R) ^ 2 * (F / δ ^ α) := by ring
+  have hM2_le : M₂ ≤ (1 + R) ^ 2 * (M₂ / δ ^ α) := by
+    have h1 := mul_le_mul_of_nonneg_right h1_le_dα hM₂_nn
+    have h3 : 1 + R ≤ (1 + R) ^ 2 := by nlinarith only [hR]
+    have hM2_d_nn : 0 ≤ M₂ / δ ^ α := div_nonneg hM₂_nn (Real.rpow_nonneg hδ_pos.le α)
+    calc M₂ ≤ (1 + R) / δ ^ α * M₂ := by linarith only [h1]
+      _ = (1 + R) * (M₂ / δ ^ α) := by ring
+      _ ≤ (1 + R) ^ 2 * (M₂ / δ ^ α) := mul_le_mul_of_nonneg_right h3 hM2_d_nn
+  have hM1_d1 : M₁ / δ ≤ (1 + R) * (M₁ / δ ^ (1 + α)) := by
+    have h := hδ_pow (p := 1) (q := 1 + α) (by linarith)
+    rw [Real.rpow_one, show (1 + α) - 1 = α by ring] at h
+    have hR1 : (1 + R) ^ α ≤ 1 + R := by
+      simpa using Real.rpow_le_rpow_of_exponent_le (by linarith) hα1.le
+    calc M₁ / δ = M₁ * (1 / δ) := by ring
+      _ ≤ M₁ * ((1 + R) ^ α / δ ^ (1 + α)) := mul_le_mul_of_nonneg_left h hM₁_nn
+      _ ≤ M₁ * ((1 + R) / δ ^ (1 + α)) := by gcongr
+      _ = (1 + R) * (M₁ / δ ^ (1 + α)) := by ring
+  have hM1_dα : M₁ / δ ^ α ≤ (1 + R) * (M₁ / δ ^ (1 + α)) := by
+    have h := hδ_pow (p := α) (q := 1 + α) (by linarith)
+    rw [show (1 + α) - α = 1 by ring, Real.rpow_one] at h
+    calc M₁ / δ ^ α = M₁ * (1 / δ ^ α) := by ring
+      _ ≤ M₁ * ((1 + R) / δ ^ (1 + α)) := mul_le_mul_of_nonneg_left h hM₁_nn
+      _ = (1 + R) * (M₁ / δ ^ (1 + α)) := by ring
+  have hM1_0 : M₁ ≤ (1 + R) ^ 2 * (M₁ / δ ^ (1 + α)) := by
+    have h := hδ_pow (p := 0) (q := 1 + α) (by linarith)
+    rw [Real.rpow_zero, div_one, sub_zero] at h
+    have hR1 : (1 + R) ^ (1 + α) ≤ (1 + R) ^ 2 :=
+      hR_le (by linarith only [hα]) (by linarith only [hα1])
+    calc M₁ = M₁ * 1 := by ring
+      _ ≤ M₁ * ((1 + R) ^ (1 + α) / δ ^ (1 + α)) := mul_le_mul_of_nonneg_left h hM₁_nn
+      _ ≤ M₁ * ((1 + R) ^ 2 / δ ^ (1 + α)) := by gcongr
+      _ = (1 + R) ^ 2 * (M₁ / δ ^ (1 + α)) := by ring
+  have hG1_0 : G₁ ≤ (1 + R) * (G₁ / δ) := by
+    have h := hδ_pow (p := 0) (q := 1) zero_le_one
+    rw [Real.rpow_zero, div_one, sub_zero, Real.rpow_one, Real.rpow_one] at h
+    calc G₁ = G₁ * 1 := by ring
+      _ ≤ G₁ * ((1 + R) / δ) := mul_le_mul_of_nonneg_left h hG₁_nn
+      _ = (1 + R) * (G₁ / δ) := by ring
+  have hU_d2 : U / δ ^ 2 ≤ (1 + R) * (U / δ ^ (2 + α)) := by
+    have h := hδ_pow (p := 2) (q := 2 + α) (by linarith only [hα])
+    rw [Real.rpow_two, show (2 + α) - 2 = α by ring] at h
+    have hR1 : (1 + R) ^ α ≤ 1 + R := by
+      simpa using Real.rpow_le_rpow_of_exponent_le (by linarith only [hR]) hα1.le
+    calc U / δ ^ 2 = U * (1 / δ ^ 2) := by ring
+      _ ≤ U * ((1 + R) ^ α / δ ^ (2 + α)) := mul_le_mul_of_nonneg_left h hU_nn
+      _ ≤ U * ((1 + R) / δ ^ (2 + α)) := by gcongr
+      _ = (1 + R) * (U / δ ^ (2 + α)) := by ring
+  have hU_dα : U / δ ^ α ≤ (1 + R) ^ 2 * (U / δ ^ (2 + α)) := by
+    have h := hδ_pow (p := α) (q := 2 + α) (by linarith only [hα])
+    rw [show (2 + α) - α = 2 by ring, Real.rpow_two] at h
+    calc U / δ ^ α = U * (1 / δ ^ α) := by ring
+      _ ≤ U * ((1 + R) ^ 2 / δ ^ (2 + α)) := mul_le_mul_of_nonneg_left h hU_nn
+      _ = (1 + R) ^ 2 * (U / δ ^ (2 + α)) := by ring
+  have hU_0 : U ≤ (1 + R) ^ 3 * (U / δ ^ (2 + α)) := by
+    have h := hδ_pow (p := 0) (q := 2 + α) (by linarith only [hα])
+    rw [Real.rpow_zero, div_one, sub_zero] at h
+    have hR1 : (1 + R) ^ (2 + α) ≤ (1 + R) ^ 3 := by
+      calc (1 + R) ^ (2 + α) ≤ (1 + R) ^ (3 : ℝ) :=
+            Real.rpow_le_rpow_of_exponent_le (by linarith only [hR]) (by linarith only [hα1])
+        _ = (1 + R) ^ 3 := by norm_cast
+    calc U = U * 1 := by ring
+      _ ≤ U * ((1 + R) ^ (2 + α) / δ ^ (2 + α)) := mul_le_mul_of_nonneg_left h hU_nn
+      _ ≤ U * ((1 + R) ^ 3 / δ ^ (2 + α)) := by gcongr
+      _ = (1 + R) ^ 3 * (U / δ ^ (2 + α)) := by ring
+  -- Power bounds on `1 + R`
+  have hR1_ge1 : (1 : ℝ) ≤ 1 + R := by linarith only [hR]
+  have hR2_le : (1 + R) ^ 2 ≤ (1 + R) ^ 4 := pow_le_pow_right₀ hR1_ge1 (by norm_num)
+  have hR3_le : (1 + R) ^ 3 ≤ (1 + R) ^ 4 := pow_le_pow_right₀ hR1_ge1 (by norm_num)
+  have hR1_le4 : (1 + R) ≤ (1 + R) ^ 4 := by
+    simpa only [pow_one] using pow_le_pow_right₀ hR1_ge1 (by norm_num : 1 ≤ 4)
+  have h1_le_R4 : 1 ≤ (1 + R) ^ 4 := one_le_pow₀ hR1_ge1
+  have hMζ_d2_U : (Mζ / δ ^ 2) * U = Mζ * (U / δ ^ 2) := by ring
+  have hMζ_d2α_U : (Mζ / δ ^ (2 + α)) * U = Mζ * (U / δ ^ (2 + α)) := by ring
+  have hMζ_d1_M1 : (Mζ / δ) * M₁ = Mζ * (M₁ / δ) := by ring
+  have hMζ_d1α_M1 : (Mζ / δ ^ (1 + α)) * M₁ = Mζ * (M₁ / δ ^ (1 + α)) := by ring
+  have hMζ_dα_M1 : (Mζ / δ ^ α) * M₁ = Mζ * (M₁ / δ ^ α) := by ring
+  have hMζ_dα_U : (Mζ / δ ^ α) * U = Mζ * (U / δ ^ α) := by ring
+  have hG0_d2 : G₀ * (Mζ / δ ^ 2) = Mζ * (G₀ / δ ^ 2) := by ring
+  have hG1_d1 : G₁ * (Mζ / δ) = Mζ * (G₁ / δ) := by ring
+  have hbound_inner :
+      F * (Mζ / δ ^ α) + F +
+        (d : ℝ) ^ 2 * K * (M₂ + 2 * (Mζ / δ) * M₁ + (Mζ / δ ^ 2) * U) +
+        (d : ℝ) ^ 2 * (K * (2 * (Mζ / δ ^ (1 + α) * M₁ + G₁ * (Mζ / δ)) +
+          (Mζ / δ ^ (2 + α) * U + G₀ * (Mζ / δ ^ 2))) +
+          K * (2 * (Mζ / δ) * M₁ + (Mζ / δ ^ 2) * U)) +
+        (d : ℝ) * (K * (Mζ / δ ^ α * M₁ + G₁) + K * M₁) +
+        (K * (Mζ / δ ^ α * U + G₀) + K * U) ≤
+      (3 / 4 : ℝ) / C₀ * Qrhs := by
+    have hQ_rw : (3 / 4 : ℝ) / C₀ * Qrhs =
+        (3 / 2 : ℝ) * (1 + Mζ) * (1 + R) ^ 2 * (F / δ ^ α) +
+        (18 : ℝ) * (d : ℝ) ^ 2 * (K + 1) * Mζ * (1 + R) ^ 4 *
+          (U / δ ^ (2 + α) + G₀ / δ ^ 2 + M₁ / δ ^ (1 + α) + G₁ / δ + M₂ / δ ^ α) := by
+      dsimp only [Qrhs, C₁, C₂]; field_simp [hC₀_pos.ne']; ring
+    rw [hQ_rw]
+    have hd2K : (d : ℝ) ^ 2 * K * Mζ ≤ (d : ℝ) ^ 2 * (K + 1) * Mζ := by
+      have : (d : ℝ) ^ 2 * K ≤ (d : ℝ) ^ 2 * (K + 1) :=
+        mul_le_mul_of_nonneg_left (by linarith only []) (sq_nonneg _)
+      exact mul_le_mul_of_nonneg_right this hMζ_pos.le
+    have hG0_d0 : G₀ ≤ (1 + R) ^ 2 * (G₀ / δ ^ 2) := by
+      have h := hδ_pow (p := 0) (q := 2) (by norm_num)
+      rw [Real.rpow_zero, div_one, sub_zero, Real.rpow_two, Real.rpow_two] at h
+      calc G₀ = G₀ * 1 := by ring
+        _ ≤ G₀ * ((1 + R) ^ 2 / δ ^ 2) := mul_le_mul_of_nonneg_left h hG₀_nn
+        _ = (1 + R) ^ 2 * (G₀ / δ ^ 2) := by ring
+    have hM1_s1 : 0 ≤ M₁ / δ ^ (1 + α) := by positivity
+    have hG1_s1 : 0 ≤ G₁ / δ := by positivity
+    have hG0_s1 : 0 ≤ G₀ / δ ^ 2 := by positivity
+    have hU_s1 : 0 ≤ U / δ ^ (2 + α) := by positivity
+    have hM2_s1 : 0 ≤ M₂ / δ ^ α := by positivity
+    have hF_s1 : 0 ≤ F / δ ^ α := by positivity
+    set S := (d : ℝ) ^ 2 * (K + 1) * Mζ * (1 + R) ^ 4
+    have hS_nn : 0 ≤ S := by positivity
+    have hd2KM_R : ∀ {p : ℝ}, 0 ≤ p → p ≤ (1 + R) ^ 4 → (d : ℝ) ^ 2 * K * Mζ * p ≤ S :=
+      fun hp0 hp ↦ mul_le_mul hd2K hp hp0 (by positivity)
+    have hK_le_d2K : K ≤ (d : ℝ) ^ 2 * K := le_mul_of_one_le_left hK h1_le_d2
+    have hdK_le_d2K : (d : ℝ) * K ≤ (d : ℝ) ^ 2 * K :=
+      mul_le_mul_of_nonneg_right hd_le_d2 hK
+    have hKMζ_le : K * Mζ ≤ (d : ℝ) ^ 2 * K * Mζ :=
+      mul_le_mul_of_nonneg_right hK_le_d2K hMζ_pos.le
+    have hK_le_d2KMζ : K ≤ (d : ℝ) ^ 2 * K * Mζ :=
+      hK_le_d2K.trans (le_mul_of_one_le_right (mul_nonneg (sq_nonneg _) hK) hMζ_ge1)
+    have hdKMζ_le : (d : ℝ) * K * Mζ ≤ (d : ℝ) ^ 2 * K * Mζ :=
+      mul_le_mul_of_nonneg_right hdK_le_d2K hMζ_pos.le
+    have hdK_le_d2KMζ : (d : ℝ) * K ≤ (d : ℝ) ^ 2 * K * Mζ :=
+      hdK_le_d2K.trans (le_mul_of_one_le_right (mul_nonneg (sq_nonneg _) hK) hMζ_ge1)
+    have hd2K_le_rhs : (d : ℝ) ^ 2 * K ≤ (d : ℝ) ^ 2 * (K + 1) * Mζ :=
+      (le_mul_of_one_le_right (mul_nonneg (sq_nonneg _) hK) hMζ_ge1).trans hd2K
+    have htF : F * (Mζ / δ ^ α) + F ≤ (3 / 2 : ℝ) * (1 + Mζ) * (1 + R) ^ 2 * (F / δ ^ α) :=
+      hF_term.trans (by
+        have hpos : 0 ≤ (1 + Mζ) * (1 + R) ^ 2 * (F / δ ^ α) :=
+          mul_nonneg (mul_nonneg (by linarith only [hMζ_pos]) (sq_nonneg _)) hF_s1
+        linarith only [hpos])
+    have hU_term1 : (d : ℝ) ^ 2 * K * ((Mζ / δ ^ 2) * U) ≤ S * (U / δ ^ (2 + α)) := by
+      rw [hMζ_d2_U]
+      calc (d : ℝ) ^ 2 * K * (Mζ * (U / δ ^ 2))
+          = (d : ℝ) ^ 2 * K * Mζ * (U / δ ^ 2) := by ring
+        _ ≤ (d : ℝ) ^ 2 * K * Mζ * ((1 + R) * (U / δ ^ (2 + α))) :=
+            mul_le_mul_of_nonneg_left hU_d2 (by positivity)
+        _ = ((d : ℝ) ^ 2 * K * Mζ * (1 + R)) * (U / δ ^ (2 + α)) := by ring
+        _ ≤ S * (U / δ ^ (2 + α)) :=
+            mul_le_mul_of_nonneg_right (hd2KM_R (by linarith) hR1_le4) hU_s1
+    have hU_term2 : (d : ℝ) ^ 2 * K * (Mζ / δ ^ (2 + α) * U) ≤ S * (U / δ ^ (2 + α)) := by
+      rw [hMζ_d2α_U]
+      calc (d : ℝ) ^ 2 * K * (Mζ * (U / δ ^ (2 + α)))
+          = ((d : ℝ) ^ 2 * K * Mζ * 1) * (U / δ ^ (2 + α)) := by ring
+        _ ≤ S * (U / δ ^ (2 + α)) :=
+            mul_le_mul_of_nonneg_right (hd2KM_R zero_le_one h1_le_R4) hU_s1
+    have hU_term3 : K * (Mζ / δ ^ α * U) ≤ S * (U / δ ^ (2 + α)) := by
+      rw [hMζ_dα_U]
+      calc K * (Mζ * (U / δ ^ α))
+          ≤ (d : ℝ) ^ 2 * K * Mζ * (U / δ ^ α) := by
+            rw [← mul_assoc]
+            exact mul_le_mul_of_nonneg_right hKMζ_le
+              (div_nonneg hU_nn (Real.rpow_nonneg hδ_pos.le α))
+        _ ≤ (d : ℝ) ^ 2 * K * Mζ * ((1 + R) ^ 2 * (U / δ ^ (2 + α))) :=
+            mul_le_mul_of_nonneg_left hU_dα (by positivity)
+        _ = ((d : ℝ) ^ 2 * K * Mζ * (1 + R) ^ 2) * (U / δ ^ (2 + α)) := by ring
+        _ ≤ S * (U / δ ^ (2 + α)) :=
+            mul_le_mul_of_nonneg_right (hd2KM_R (by positivity) hR2_le) hU_s1
+    have hU_term4 : K * U ≤ S * (U / δ ^ (2 + α)) := by
+      calc K * U ≤ (d : ℝ) ^ 2 * K * Mζ * U := mul_le_mul_of_nonneg_right hK_le_d2KMζ hU_nn
+        _ ≤ (d : ℝ) ^ 2 * K * Mζ * ((1 + R) ^ 3 * (U / δ ^ (2 + α))) :=
+            mul_le_mul_of_nonneg_left hU_0 (by positivity)
+        _ = ((d : ℝ) ^ 2 * K * Mζ * (1 + R) ^ 3) * (U / δ ^ (2 + α)) := by ring
+        _ ≤ S * (U / δ ^ (2 + α)) :=
+            mul_le_mul_of_nonneg_right (hd2KM_R (by positivity) hR3_le) hU_s1
+    have hM1_term1 : (d : ℝ) ^ 2 * K * ((Mζ / δ) * M₁) ≤ S * (M₁ / δ ^ (1 + α)) := by
+      rw [hMζ_d1_M1]
+      calc (d : ℝ) ^ 2 * K * (Mζ * (M₁ / δ))
+          = (d : ℝ) ^ 2 * K * Mζ * (M₁ / δ) := by ring
+        _ ≤ (d : ℝ) ^ 2 * K * Mζ * ((1 + R) * (M₁ / δ ^ (1 + α))) :=
+            mul_le_mul_of_nonneg_left hM1_d1 (by positivity)
+        _ = ((d : ℝ) ^ 2 * K * Mζ * (1 + R)) * (M₁ / δ ^ (1 + α)) := by ring
+        _ ≤ S * (M₁ / δ ^ (1 + α)) :=
+            mul_le_mul_of_nonneg_right (hd2KM_R (by linarith) hR1_le4) hM1_s1
+    have hM1_term2 : (d : ℝ) ^ 2 * K * (Mζ / δ ^ (1 + α) * M₁) ≤ S * (M₁ / δ ^ (1 + α)) := by
+      rw [hMζ_d1α_M1]
+      calc (d : ℝ) ^ 2 * K * (Mζ * (M₁ / δ ^ (1 + α)))
+          = ((d : ℝ) ^ 2 * K * Mζ * 1) * (M₁ / δ ^ (1 + α)) := by ring
+        _ ≤ S * (M₁ / δ ^ (1 + α)) :=
+            mul_le_mul_of_nonneg_right (hd2KM_R zero_le_one h1_le_R4) hM1_s1
+    have hM1_term3 : (d : ℝ) * K * (Mζ / δ ^ α * M₁) ≤ S * (M₁ / δ ^ (1 + α)) := by
+      rw [hMζ_dα_M1]
+      calc (d : ℝ) * K * (Mζ * (M₁ / δ ^ α))
+          ≤ (d : ℝ) ^ 2 * K * Mζ * (M₁ / δ ^ α) := by
+            rw [← mul_assoc]
+            exact mul_le_mul_of_nonneg_right hdKMζ_le
+              (div_nonneg hM₁_nn (Real.rpow_nonneg hδ_pos.le α))
+        _ ≤ (d : ℝ) ^ 2 * K * Mζ * ((1 + R) * (M₁ / δ ^ (1 + α))) :=
+            mul_le_mul_of_nonneg_left hM1_dα (by positivity)
+        _ = ((d : ℝ) ^ 2 * K * Mζ * (1 + R)) * (M₁ / δ ^ (1 + α)) := by ring
+        _ ≤ S * (M₁ / δ ^ (1 + α)) :=
+            mul_le_mul_of_nonneg_right (hd2KM_R (by linarith) hR1_le4) hM1_s1
+    have hM1_term4 : (d : ℝ) * K * M₁ ≤ S * (M₁ / δ ^ (1 + α)) := by
+      calc (d : ℝ) * K * M₁ ≤ (d : ℝ) ^ 2 * K * Mζ * M₁ :=
+            mul_le_mul_of_nonneg_right hdK_le_d2KMζ hM₁_nn
+        _ ≤ (d : ℝ) ^ 2 * K * Mζ * ((1 + R) ^ 2 * (M₁ / δ ^ (1 + α))) :=
+            mul_le_mul_of_nonneg_left hM1_0 (by positivity)
+        _ = ((d : ℝ) ^ 2 * K * Mζ * (1 + R) ^ 2) * (M₁ / δ ^ (1 + α)) := by ring
+        _ ≤ S * (M₁ / δ ^ (1 + α)) :=
+            mul_le_mul_of_nonneg_right (hd2KM_R (by positivity) hR2_le) hM1_s1
+    have hG1_term1 : (d : ℝ) ^ 2 * K * (G₁ * (Mζ / δ)) ≤ S * (G₁ / δ) := by
+      rw [hG1_d1]
+      calc (d : ℝ) ^ 2 * K * (Mζ * (G₁ / δ))
+          = ((d : ℝ) ^ 2 * K * Mζ * 1) * (G₁ / δ) := by ring
+        _ ≤ S * (G₁ / δ) :=
+            mul_le_mul_of_nonneg_right (hd2KM_R zero_le_one h1_le_R4) hG1_s1
+    have hG1_term2 : (d : ℝ) * K * G₁ ≤ S * (G₁ / δ) := by
+      calc (d : ℝ) * K * G₁ ≤ (d : ℝ) ^ 2 * K * Mζ * G₁ :=
+            mul_le_mul_of_nonneg_right hdK_le_d2KMζ hG₁_nn
+        _ ≤ (d : ℝ) ^ 2 * K * Mζ * ((1 + R) * (G₁ / δ)) :=
+            mul_le_mul_of_nonneg_left hG1_0 (by positivity)
+        _ = ((d : ℝ) ^ 2 * K * Mζ * (1 + R)) * (G₁ / δ) := by ring
+        _ ≤ S * (G₁ / δ) :=
+            mul_le_mul_of_nonneg_right (hd2KM_R (by linarith) hR1_le4) hG1_s1
+    have hG0_term1 : (d : ℝ) ^ 2 * K * (G₀ * (Mζ / δ ^ 2)) ≤ S * (G₀ / δ ^ 2) := by
+      rw [hG0_d2]
+      calc (d : ℝ) ^ 2 * K * (Mζ * (G₀ / δ ^ 2))
+          = ((d : ℝ) ^ 2 * K * Mζ * 1) * (G₀ / δ ^ 2) := by ring
+        _ ≤ S * (G₀ / δ ^ 2) :=
+            mul_le_mul_of_nonneg_right (hd2KM_R zero_le_one h1_le_R4) hG0_s1
+    have hG0_term2 : K * G₀ ≤ S * (G₀ / δ ^ 2) := by
+      calc K * G₀ ≤ (d : ℝ) ^ 2 * K * Mζ * G₀ := mul_le_mul_of_nonneg_right hK_le_d2KMζ hG₀_nn
+        _ ≤ (d : ℝ) ^ 2 * K * Mζ * ((1 + R) ^ 2 * (G₀ / δ ^ 2)) :=
+            mul_le_mul_of_nonneg_left hG0_d0 (by positivity)
+        _ = ((d : ℝ) ^ 2 * K * Mζ * (1 + R) ^ 2) * (G₀ / δ ^ 2) := by ring
+        _ ≤ S * (G₀ / δ ^ 2) :=
+            mul_le_mul_of_nonneg_right (hd2KM_R (by positivity) hR2_le) hG0_s1
+    have hM2_term1 : (d : ℝ) ^ 2 * K * M₂ ≤ S * (M₂ / δ ^ α) := by
+      calc (d : ℝ) ^ 2 * K * M₂
+          ≤ (d : ℝ) ^ 2 * K * ((1 + R) ^ 2 * (M₂ / δ ^ α)) :=
+            mul_le_mul_of_nonneg_left hM2_le (by positivity)
+        _ = ((d : ℝ) ^ 2 * K * (1 + R) ^ 2) * (M₂ / δ ^ α) := by ring
+        _ ≤ S * (M₂ / δ ^ α) := mul_le_mul_of_nonneg_right (by
+            exact mul_le_mul hd2K_le_rhs hR2_le (by positivity) (by positivity)) hM2_s1
+    have hU_nn' := mul_nonneg hS_nn hU_s1
+    have hG0_nn' := mul_nonneg hS_nn hG0_s1
+    have hM1_nn' := mul_nonneg hS_nn hM1_s1
+    have hG1_nn' := mul_nonneg hS_nn hG1_s1
+    have hM2_nn' := mul_nonneg hS_nn hM2_s1
+    have hG0_t2 := hG0_term2
+    have hM2_t1 := hM2_term1
+    linarith only [htF, hU_term1, hU_term2, hU_term3, hU_term4,
+      hM1_term1, hM1_term2, hM1_term3, hM1_term4,
+      hG1_term1, hG1_term2, hG0_term1, hG0_t2, hM2_t1,
+      hU_nn', hG0_nn', hM1_nn', hG1_nn', hM2_nn']
+  exact hbound_inner
 
 private lemma schauder_local_cutoff_bound {d : ℕ} (hd : 0 < d)
     {α lam Lam K R C₀ Mζ ρ₀ δ U F M₁ M₂ G₀ G₁ φs m s : ℝ}
@@ -3391,7 +3725,8 @@ private lemma schauder_local_cutoff_bound {d : ℕ} (hd : 0 < d)
     let Qrhs : ℝ := (C₁ * F / δ ^ α) +
       C₂ * (U / δ ^ (2 + α) + G₀ / δ ^ 2 + M₁ / δ ^ (1 + α) + G₁ / δ + M₂ / δ ^ α)
     hessHolderSemi α Set.univ (fun z ↦ radialCutoff x₁ δ (2 * δ) z * u z) ≤ Qrhs ∧
-    ∀ i j, HasHolderBound α Set.univ (coordHess i j (fun z ↦ radialCutoff x₁ δ (2 * δ) z * u z)) := by
+    ∀ i j, HasHolderBound α Set.univ
+      (coordHess i j (fun z ↦ radialCutoff x₁ δ (2 * δ) z * u z)) := by
   intro C₁ C₂ Qrhs
   let E := EuclideanSpace ℝ (Fin d)
   have hφs_def : ∀ i j, holderSemi α (closedBall x₀ s) (coordHess i j u) ≤ φs := fun i j ↦ by
@@ -3405,7 +3740,8 @@ private lemma schauder_local_cutoff_bound {d : ℕ} (hd : 0 < d)
   obtain ⟨hη_sup, hη_H, hη_h, hη1_sup, hη1_H, hη1_h, hη2_sup, hη2_H, hη2_h⟩ :=
     hcutoff x₁ hδ_pos
   have hη_c : ContDiff ℝ (⊤ : ℕ∞) η := radialCutoff_contDiff x₁ δ (2 * δ)
-  have hw_c2 : ContDiff ℝ 2 w := (hη_c.of_le (WithTop.coe_le_coe.mpr (le_top (a := (2 : ℕ∞))))).mul hu
+  have hw_c2 : ContDiff ℝ 2 w :=
+    (hη_c.of_le (WithTop.coe_le_coe.mpr (le_top (a := (2 : ℕ∞))))).mul hu
   have hball_sub : closedBall x₁ (2 * δ) ⊆ closedBall x₀ m := hball_sub_in
   have hη_zero : ∀ z, 2 * δ < ‖z - x₁‖ → η z = 0 := fun z hz ↦
     radialCutoff_eq_zero ⟨hδ_pos.le, by linarith⟩ hz.le
@@ -3438,12 +3774,15 @@ private lemma schauder_local_cutoff_bound {d : ℕ} (hd : 0 < d)
     unfold coordHess; rw [show coordDeriv j w = _ from funext (hw_d1 j)]
     have h1 := ((hη_c.differentiable (by simp) z).hasFDerivAt.mul
       ((contDiff_coordDeriv (m := 1) hu j).differentiable (by norm_num) z).hasFDerivAt)
-    have h2 := ((contDiff_coordDeriv (m := 2) (hη_c.of_le (WithTop.coe_le_coe.mpr (le_top (a := (3 : ℕ∞))))) j).differentiable
+    have h2 := ((contDiff_coordDeriv (m := 2)
+      (hη_c.of_le (WithTop.coe_le_coe.mpr (le_top (a := (3 : ℕ∞))))) j).differentiable
       (by norm_num) z).hasFDerivAt.mul (hu.differentiable (by norm_num) z).hasFDerivAt
     have hfd : HasFDerivAt (fun x ↦ η x * coordDeriv j u x + coordDeriv j η x * u x) _ z :=
       (h1.add h2).congr_of_eventuallyEq (Eventually.of_forall fun _ ↦ rfl)
     change fderiv ℝ _ z (stdBasis d i) = _
-    rw [hfd.fderiv]; simp [coordHess, coordDeriv]; ring
+    rw [hfd.fderiv]
+    simp only [add_apply, smul_apply, smul_eq_mul, coordDeriv]
+    ring
   have hw_d2_zero : ∀ i j z, 2 * δ < ‖z - x₁‖ → coordHess i j w z = 0 := fun i j z hz ↦ by
     rw [hw_d2, hη_zero z hz, hη1_zero i z hz, hη1_zero j z hz, hη2_zero i j z hz]; ring
   have hw_d2_sup : ∀ i j z, z ∈ closedBall x₁ (2 * δ) →
@@ -3473,8 +3812,8 @@ private lemma schauder_local_cutoff_bound {d : ℕ} (hd : 0 < d)
   -- Helper: product of `f` (bounded on `B_{2δ}(x₁)`) and `g` (`u` or `D u` or `D² u`)
   have hηu_H : HasHolderBound α Set.univ w ∧
       holderSemi α Set.univ w ≤ Mζ / δ ^ α * U + G₀ := by
-    obtain ⟨⟨Mw, hMw, hwb⟩, hsemi⟩ := holderSemi_mul_supp_closedBall_le hα (mul_pos two_pos hδ_pos) hU_nn
-      hG₀_nn zero_le_one
+    obtain ⟨⟨Mw, hMw, hwb⟩, hsemi⟩ :=
+      holderSemi_mul_supp_closedBall_le hα (mul_pos two_pos hδ_pos) hU_nn hG₀_nn zero_le_one
       hη_c.continuous hη_zero (fun z _ ↦ hη_sup z) hη_H
       (fun z hz ↦ hU_bd z (hsub_mR (hball_sub hz)))
       (fun z hz p hp ↦ hu_hol_m z p (hball_sub hz) (hball_sub hp))
@@ -3489,9 +3828,11 @@ private lemma schauder_local_cutoff_bound {d : ℕ} (hd : 0 < d)
   have hη1u_H : ∀ i, HasHolderBound α Set.univ (fun z ↦ coordDeriv i η z * u z) ∧
       holderSemi α Set.univ (fun z ↦ coordDeriv i η z * u z) ≤
         Mζ / δ ^ (1 + α) * U + G₀ * (Mζ / δ) := fun i ↦ by
-    obtain ⟨⟨Mw, hMw, hwb⟩, hsemi⟩ := holderSemi_mul_supp_closedBall_le hα (mul_pos two_pos hδ_pos) hU_nn
-      hG₀_nn (div_nonneg hMζ_pos.le hδ_pos.le)
-      (contDiff_coordDeriv (m := 2) (hη_c.of_le (WithTop.coe_le_coe.mpr (le_top (a := (3 : ℕ∞))))) i).continuous (hη1_zero i)
+    obtain ⟨⟨Mw, hMw, hwb⟩, hsemi⟩ :=
+      holderSemi_mul_supp_closedBall_le hα (mul_pos two_pos hδ_pos) hU_nn
+        hG₀_nn (div_nonneg hMζ_pos.le hδ_pos.le)
+      (contDiff_coordDeriv (m := 2)
+        (hη_c.of_le (WithTop.coe_le_coe.mpr (le_top (a := (3 : ℕ∞))))) i).continuous (hη1_zero i)
       (fun z _ ↦ hη1_sup i z) (hη1_H i)
       (fun z hz ↦ hU_bd z (hsub_mR (hball_sub hz)))
       (fun z hz p hp ↦ hu_hol_m z p (hball_sub hz) (hball_sub hp))
@@ -3504,9 +3845,12 @@ private lemma schauder_local_cutoff_bound {d : ℕ} (hd : 0 < d)
   have hη2u_H : ∀ i j, HasHolderBound α Set.univ (fun z ↦ coordHess i j η z * u z) ∧
       holderSemi α Set.univ (fun z ↦ coordHess i j η z * u z) ≤
         Mζ / δ ^ (2 + α) * U + G₀ * (Mζ / δ ^ 2) := fun i j ↦ by
-    obtain ⟨⟨Mw, hMw, hwb⟩, hsemi⟩ := holderSemi_mul_supp_closedBall_le hα (mul_pos two_pos hδ_pos) hU_nn
-      hG₀_nn (div_nonneg hMζ_pos.le (sq_nonneg δ))
-      (contDiff_coordHess (m := 1) (hη_c.of_le (WithTop.coe_le_coe.mpr (le_top (a := (3 : ℕ∞))))) i j).continuous (hη2_zero i j)
+    obtain ⟨⟨Mw, hMw, hwb⟩, hsemi⟩ :=
+      holderSemi_mul_supp_closedBall_le hα (mul_pos two_pos hδ_pos) hU_nn
+        hG₀_nn (div_nonneg hMζ_pos.le (sq_nonneg δ))
+      (contDiff_coordHess (m := 1)
+        (hη_c.of_le (WithTop.coe_le_coe.mpr (le_top (a := (3 : ℕ∞))))) i j).continuous
+        (hη2_zero i j)
       (fun z _ ↦ hη2_sup i j z) (hη2_H i j)
       (fun z hz ↦ hU_bd z (hsub_mR (hball_sub hz)))
       (fun z hz p hp ↦ hu_hol_m z p (hball_sub hz) (hball_sub hp))
@@ -3519,8 +3863,8 @@ private lemma schauder_local_cutoff_bound {d : ℕ} (hd : 0 < d)
   have hηd1_H : ∀ j, HasHolderBound α Set.univ (fun z ↦ η z * coordDeriv j u z) ∧
       holderSemi α Set.univ (fun z ↦ η z * coordDeriv j u z) ≤
         Mζ / δ ^ α * M₁ + G₁ := fun j ↦ by
-    obtain ⟨⟨Mw, hMw, hwb⟩, hsemi⟩ := holderSemi_mul_supp_closedBall_le hα (mul_pos two_pos hδ_pos) hM₁_nn
-      hG₁_nn zero_le_one
+    obtain ⟨⟨Mw, hMw, hwb⟩, hsemi⟩ :=
+      holderSemi_mul_supp_closedBall_le hα (mul_pos two_pos hδ_pos) hM₁_nn hG₁_nn zero_le_one
       hη_c.continuous hη_zero (fun z _ ↦ hη_sup z) hη_H
       (fun z hz ↦ hD1_m j z (hball_sub hz))
       (fun z hz p hp ↦ hD1_hol_m j z p (hball_sub hz) (hball_sub hp))
@@ -3533,9 +3877,11 @@ private lemma schauder_local_cutoff_bound {d : ℕ} (hd : 0 < d)
   have hη1d1_H : ∀ i j, HasHolderBound α Set.univ (fun z ↦ coordDeriv i η z * coordDeriv j u z) ∧
       holderSemi α Set.univ (fun z ↦ coordDeriv i η z * coordDeriv j u z) ≤
         Mζ / δ ^ (1 + α) * M₁ + G₁ * (Mζ / δ) := fun i j ↦ by
-    obtain ⟨⟨Mw, hMw, hwb⟩, hsemi⟩ := holderSemi_mul_supp_closedBall_le hα (mul_pos two_pos hδ_pos) hM₁_nn
-      hG₁_nn (div_nonneg hMζ_pos.le hδ_pos.le)
-      (contDiff_coordDeriv (m := 2) (hη_c.of_le (WithTop.coe_le_coe.mpr (le_top (a := (3 : ℕ∞))))) i).continuous (hη1_zero i)
+    obtain ⟨⟨Mw, hMw, hwb⟩, hsemi⟩ :=
+      holderSemi_mul_supp_closedBall_le hα (mul_pos two_pos hδ_pos) hM₁_nn
+        hG₁_nn (div_nonneg hMζ_pos.le hδ_pos.le)
+      (contDiff_coordDeriv (m := 2)
+        (hη_c.of_le (WithTop.coe_le_coe.mpr (le_top (a := (3 : ℕ∞))))) i).continuous (hη1_zero i)
       (fun z _ ↦ hη1_sup i z) (hη1_H i)
       (fun z hz ↦ hD1_m j z (hball_sub hz))
       (fun z hz p hp ↦ hD1_hol_m j z p (hball_sub hz) (hball_sub hp))
@@ -3546,7 +3892,8 @@ private lemma schauder_local_cutoff_bound {d : ℕ} (hd : 0 < d)
     rw [heq]
     exact hsemi.trans (by linarith [mul_le_mul_of_nonneg_left (hη1_h i) hM₁_nn])
   have hηd2_H : ∀ i j, HasHolderBound α Set.univ (fun z ↦ η z * coordHess i j u z) :=
-    fun i j ↦ (holderSemi_mul_supp_closedBall_le hα (mul_pos two_pos hδ_pos) hM₂_nn hφs_nn zero_le_one
+    fun i j ↦ (holderSemi_mul_supp_closedBall_le hα (mul_pos two_pos hδ_pos) hM₂_nn hφs_nn
+      zero_le_one
       hη_c.continuous hη_zero (fun z _ ↦ hη_sup z) hη_H
       (fun z hz ↦ hD2_m i j z (hball_sub hz))
       (fun z hz p hp ↦
@@ -3558,8 +3905,10 @@ private lemma schauder_local_cutoff_bound {d : ℕ} (hd : 0 < d)
         (mul_le_mul_of_nonneg_right
           ((Finset.single_le_sum (f := fun q ↦ holderSemi α (closedBall x₀ s) (coordHess i q u))
             (fun q _ ↦ holderSemi_nonneg α _ _) (Finset.mem_univ j)).trans
-          (Finset.single_le_sum (f := fun p ↦ ∑ q, holderSemi α (closedBall x₀ s) (coordHess p q u))
-            (fun p _ ↦ Finset.sum_nonneg fun q _ ↦ holderSemi_nonneg α _ _) (Finset.mem_univ i)))
+          ((Finset.single_le_sum
+              (f := fun p ↦ ∑ q, holderSemi α (closedBall x₀ s) (coordHess p q u))
+              (fun p _ ↦ Finset.sum_nonneg fun q _ ↦ holderSemi_nonneg α _ _)
+              (Finset.mem_univ i)).trans_eq hφs_eq))
           (Real.rpow_nonneg (norm_nonneg _) _)))).1 |> fun ⟨M, hM, hb⟩ ↦
       ⟨M, hM, fun x _ y _ ↦ by simpa [mul_comm] using hb x (mem_univ _) y (mem_univ _)⟩
   have hw_H : ∀ i j, HasHolderBound α Set.univ (coordHess i j w) := fun i j ↦ by
@@ -3587,12 +3936,37 @@ private lemma schauder_local_cutoff_bound {d : ℕ} (hd : 0 < d)
       t0 z + (∑ i : Fin d, ∑ j : Fin d, t1 i j z) +
       (∑ i : Fin d, ∑ j : Fin d, t2 i j z) +
       (∑ i : Fin d, t3 i z) + t4 z := funext fun z ↦ by
-    unfold constEllipticOp varEllipticOp
+    unfold constEllipticOp
     dsimp only [A₁, t0, t1, t2, t3, t4]
-    simp_rw [hw_d2, mul_add, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib,
-      Finset.sum_neg_distrib]
+    unfold varEllipticOp
+    have hsub1 : (∑ i : Fin d, ∑ j : Fin d, (a i j x₁ - a i j z) * coordHess i j w z) =
+        (∑ i : Fin d, ∑ j : Fin d, a i j x₁ * coordHess i j w z) -
+        (∑ i : Fin d, ∑ j : Fin d, a i j z * coordHess i j w z) := by
+      simp_rw [sub_mul, Finset.sum_sub_distrib]
+    have hsplit : (∑ i : Fin d, ∑ j : Fin d, a i j z * coordHess i j w z) =
+        (∑ i : Fin d, ∑ j : Fin d, η z * (a i j z * coordHess i j u z)) +
+        (∑ i : Fin d, ∑ j : Fin d, a i j z *
+          (coordDeriv i η z * coordDeriv j u z +
+            coordDeriv j η z * coordDeriv i u z + coordHess i j η z * u z)) := by
+      rw [← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun i _ ↦ ?_
+      rw [← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun j _ ↦ ?_
+      rw [hw_d2 i j z]; ring
+    rw [hsub1, hsplit]
+    have hmul0 : η z * ((∑ i : Fin d, ∑ j : Fin d, a i j z * coordHess i j u z) +
+        (∑ i : Fin d, b i z * coordDeriv i u z) + c z * u z) =
+        (∑ i : Fin d, ∑ j : Fin d, η z * (a i j z * coordHess i j u z)) +
+        (∑ i : Fin d, b i z * (η z * coordDeriv i u z)) + c z * (η z * u z) := by
+      simp_rw [mul_add, Finset.mul_sum]
+      refine congrArg₂ (· + ·) (congrArg₂ (· + ·) rfl ?_) (by ring)
+      exact Finset.sum_congr rfl fun i _ ↦ by ring
+    rw [hmul0]
+    simp_rw [Finset.sum_neg_distrib]
+    dsimp only [w]
     ring
-  have ht0_bd := holderSemi_mul_supp_closedBall_le hα (mul_pos two_pos hδ_pos) hF_nn hF_nn zero_le_one
+  have ht0_bd := holderSemi_mul_supp_closedBall_le hα (mul_pos two_pos hδ_pos) hF_nn hF_nn
+    zero_le_one
     hη_c.continuous hη_zero (fun z _ ↦ hη_sup z) hη_H
     (fun z hz ↦ hLu_sup z (hsub_mR (hball_sub hz)))
     (fun z hz p hp ↦ hLu_h z p (hsub_mR (hball_sub hz)) (hsub_mR (hball_sub hp)))
@@ -3635,8 +4009,22 @@ private lemma schauder_local_cutoff_bound {d : ℕ} (hd : 0 < d)
       have hm := hball_sub hz
       calc |g z| ≤ |coordDeriv i η z| * |coordDeriv j u z| +
             |coordDeriv j η z| * |coordDeriv i u z| + |coordHess i j η z| * |u z| := by
-              have := (abs_add_le _ _).trans (add_le_add (abs_add_le _ _) le_rfl)
-              simpa only [abs_mul] using this
+              dsimp only [g]
+              have h1 := abs_add_le
+                (coordDeriv i η z * coordDeriv j u z + coordDeriv j η z * coordDeriv i u z)
+                (coordHess i j η z * u z)
+              have h2 := abs_add_le
+                (coordDeriv i η z * coordDeriv j u z) (coordDeriv j η z * coordDeriv i u z)
+              calc |coordDeriv i η z * coordDeriv j u z + coordDeriv j η z * coordDeriv i u z +
+                      coordHess i j η z * u z|
+                  ≤ |coordDeriv i η z * coordDeriv j u z + coordDeriv j η z * coordDeriv i u z| +
+                      |coordHess i j η z * u z| := h1
+                _ ≤ (|coordDeriv i η z * coordDeriv j u z| +
+                      |coordDeriv j η z * coordDeriv i u z|) + |coordHess i j η z * u z| :=
+                    add_le_add h2 le_rfl
+                _ = |coordDeriv i η z| * |coordDeriv j u z| +
+                      |coordDeriv j η z| * |coordDeriv i u z| + |coordHess i j η z| * |u z| := by
+                    simp only [abs_mul]
         _ ≤ (Mζ / δ) * M₁ + (Mζ / δ) * M₁ + (Mζ / δ ^ 2) * U :=
             add_le_add (add_le_add
               (mul_le_mul (hη1_sup i z) (hD1_m j z hm) (abs_nonneg _) (by positivity))
@@ -3644,11 +4032,15 @@ private lemma schauder_local_cutoff_bound {d : ℕ} (hd : 0 < d)
               (mul_le_mul (hη2_sup i j z) (hU_bd z (hsub_mR hm)) (abs_nonneg _) (by positivity))
         _ = 2 * (Mζ / δ) * M₁ + (Mζ / δ ^ 2) * U := by ring
     have hg_c : Continuous g :=
-      (((contDiff_coordDeriv (m := 2) (hη_c.of_le (WithTop.coe_le_coe.mpr (le_top (a := (3 : ℕ∞))))) i).continuous.mul
+      (((contDiff_coordDeriv (m := 2)
+          (hη_c.of_le (WithTop.coe_le_coe.mpr (le_top (a := (3 : ℕ∞))))) i).continuous.mul
         (contDiff_coordDeriv (m := 1) hu j).continuous).add
-       ((contDiff_coordDeriv (m := 2) (hη_c.of_le (WithTop.coe_le_coe.mpr (le_top (a := (3 : ℕ∞))))) j).continuous.mul
+       ((contDiff_coordDeriv (m := 2)
+          (hη_c.of_le (WithTop.coe_le_coe.mpr (le_top (a := (3 : ℕ∞))))) j).continuous.mul
         (contDiff_coordDeriv (m := 1) hu i).continuous)).add
-      ((contDiff_coordHess (m := 1) (hη_c.of_le (WithTop.coe_le_coe.mpr (le_top (a := (3 : ℕ∞))))) i j).continuous.mul hu.continuous)
+      ((contDiff_coordHess (m := 1)
+        (hη_c.of_le (WithTop.coe_le_coe.mpr (le_top (a := (3 : ℕ∞))))) i j).continuous.mul
+        hu.continuous)
     have hres := holderSemi_mul_supp_closedBall_le hα (mul_pos two_pos hδ_pos) hK hK
       (by positivity : 0 ≤ 2 * (Mζ / δ) * M₁ + (Mζ / δ ^ 2) * U)
       hg_c (fun z hz ↦ by dsimp [g]; rw [hη1_zero i z hz, hη1_zero j z hz, hη2_zero i j z hz]; ring)
@@ -3659,8 +4051,9 @@ private lemma schauder_local_cutoff_bound {d : ℕ} (hd : 0 < d)
       holderSemi α Set.univ (t3 i) ≤ K * (Mζ / δ ^ α * M₁ + G₁) + K * M₁ := fun i ↦ by
     have hres := holderSemi_mul_supp_closedBall_le hα (mul_pos two_pos hδ_pos) hK hK hM₁_nn
       (hη_c.continuous.mul (contDiff_coordDeriv (m := 1) hu i).continuous)
-      (fun z hz ↦ by rw [hη_zero z hz, zero_mul])
+      (fun z hz ↦ by change η z * coordDeriv i u z = 0; rw [hη_zero z hz, zero_mul])
       (fun z hz ↦ by
+        change |η z * coordDeriv i u z| ≤ M₁
         rw [abs_mul]; exact (mul_le_mul (hη_sup z) (hD1_m i z (hball_sub hz))
           (abs_nonneg _) zero_le_one).trans_eq (one_mul _))
       (hηd1_H i).1 (fun z hz ↦ hb_sup i z (hsub_mR (hball_sub hz)))
@@ -3695,7 +4088,8 @@ private lemma schauder_local_cutoff_bound {d : ℕ} (hd : 0 < d)
       exact hres.1.choose_spec.2 x (mem_univ _) y (mem_univ _)⟩, ?_⟩
     have heq : holderSemi α Set.univ t4 ≤ holderSemi α Set.univ (fun z ↦ c z * w z) :=
       holderSemi_le_of_bound (holderSemi_nonneg α _ _) fun x _ y _ ↦ by
-        dsimp [t4]; rw [show -(c x * w x) - -(c y * w y) = -(c x * w x - c y * w y) by ring, abs_neg]
+        dsimp [t4]
+        rw [show -(c x * w x) - -(c y * w y) = -(c x * w x - c y * w y) by ring, abs_neg]
         exact abs_sub_le_holderSemi hα hres.1 (mem_univ x) (mem_univ y)
     exact heq.trans (hres.2.trans (add_le_add (mul_le_mul_of_nonneg_left hηu_H.2 hK) le_rfl))
   -- Sum all 5 terms and absorb `C₀ * d² * K * (2 δ)^α * [D² w] ≤ (1 / 4) * [D² w]`!
@@ -3779,8 +4173,9 @@ private lemma schauder_local_cutoff_bound {d : ℕ} (hd : 0 < d)
   have h1_le_d2 : (1 : ℝ) ≤ (d : ℝ) ^ 2 := by
     have : (1 : ℝ) ≤ d := by exact_mod_cast hd
     nlinarith
-  have hR_le : ∀ {p : ℝ}, 0 ≤ p → p ≤ 2 → (1 + R) ^ p ≤ (1 + R) ^ 2 := fun {p} _ hp2 ↦
-    Real.rpow_le_rpow_of_exponent_le (by linarith) hp2
+  have hR_le : ∀ {p : ℝ}, 0 ≤ p → p ≤ 2 → (1 + R) ^ p ≤ (1 + R) ^ 2 := fun {p} _ hp2 ↦ by
+    simpa only [Real.rpow_two] using
+      Real.rpow_le_rpow_of_exponent_le (by linarith : (1 : ℝ) ≤ 1 + R) hp2
   have htot_w : (3 / 4 : ℝ) * hessHolderSemi α Set.univ w ≤
       C₀ * (F * (Mζ / δ ^ α) + F +
         (d : ℝ) ^ 2 * K * (M₂ + 2 * (Mζ / δ) * M₁ + (Mζ / δ ^ 2) * U) +
@@ -3815,7 +4210,6 @@ private lemma schauder_local_cutoff_bound {d : ℕ} (hd : 0 < d)
       calc _ ≤ ∑ _i : Fin d, _ := Finset.sum_le_sum fun i _ ↦ (ht3_bd i).2
         _ = _ := by
             simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-            ring
     have hcomb := hgl.trans (mul_le_mul_of_nonneg_left hsum_op hC₀_pos.le)
     have hpert' : C₀ * (K * (2 * δ) ^ α * hessHolderSemi α Set.univ w) ≤
         (1 / 4 : ℝ) * hessHolderSemi α Set.univ w := by
@@ -3825,139 +4219,13 @@ private lemma schauder_local_cutoff_bound {d : ℕ} (hd : 0 < d)
           K * (2 * δ) ^ α * hessHolderSemi α Set.univ w := by
         unfold hessHolderSemi; simp_rw [← Finset.mul_sum]
       rwa [heq] at this
-    linarith [ht0_semi, hS1_sum, hS2_sum, hS3_sum, ht4_bd.2]
-  -- Bound every lower power of `δ` by the top power using `δ ≤ R`
-  have h1_le_dα : 1 ≤ (1 + R) / δ ^ α := by
-    have := hδ_pow (p := 0) (q := α) hα.le
-    have hR1 : (1 + R) ^ α ≤ 1 + R := by
-      simpa using Real.rpow_le_rpow_of_exponent_le (by linarith) hα1.le
-    rw [Real.rpow_zero, div_one, sub_zero] at this
-    exact this.trans (div_le_div_of_nonneg_right hR1 (Real.rpow_nonneg hδ_pos.le _))
-  have hF_term : F * (Mζ / δ ^ α) + F ≤ (1 + Mζ) * (1 + R) ^ 2 * (F / δ ^ α) := by
-    have h1 : F ≤ (1 + R) / δ ^ α * F := by
-      simpa using mul_le_mul_of_nonneg_right h1_le_dα hF_nn
-    have h2 : F * (Mζ / δ ^ α) = Mζ * (F / δ ^ α) := by ring
-    have h3 : 1 + R ≤ (1 + R) ^ 2 := by nlinarith
-    have h4 : (Mζ : ℝ) ≤ Mζ * (1 + R) ^ 2 := by nlinarith
-    nlinarith [div_nonneg hF_nn (Real.rpow_nonneg hδ_pos.le α)]
-  have hM2_le : M₂ ≤ (1 + R) ^ 2 * (M₂ / δ ^ α) := by
-    have := mul_le_mul_of_nonneg_right h1_le_dα hM₂_nn
-    have h3 : 1 + R ≤ (1 + R) ^ 2 := by nlinarith
-    nlinarith [div_nonneg hM₂_nn (Real.rpow_nonneg hδ_pos.le α)]
-  have hM1_d1 : M₁ / δ ≤ (1 + R) * (M₁ / δ ^ (1 + α)) := by
-    have h := hδ_pow (p := 1) (q := 1 + α) (by linarith)
-    rw [Real.rpow_one, show (1 + α) - 1 = α by ring] at h
-    have hR1 : (1 + R) ^ α ≤ 1 + R := by
-      simpa using Real.rpow_le_rpow_of_exponent_le (by linarith) hα1.le
-    calc M₁ / δ = M₁ * (1 / δ) := by ring
-      _ ≤ M₁ * ((1 + R) ^ α / δ ^ (1 + α)) := mul_le_mul_of_nonneg_left h hM₁_nn
-      _ ≤ M₁ * ((1 + R) / δ ^ (1 + α)) := by gcongr
-      _ = (1 + R) * (M₁ / δ ^ (1 + α)) := by ring
-  have hM1_dα : M₁ / δ ^ α ≤ (1 + R) * (M₁ / δ ^ (1 + α)) := by
-    have h := hδ_pow (p := α) (q := 1 + α) (by linarith)
-    rw [show (1 + α) - α = 1 by ring, Real.rpow_one] at h
-    calc M₁ / δ ^ α = M₁ * (1 / δ ^ α) := by ring
-      _ ≤ M₁ * ((1 + R) / δ ^ (1 + α)) := mul_le_mul_of_nonneg_left h hM₁_nn
-      _ = (1 + R) * (M₁ / δ ^ (1 + α)) := by ring
-  have hM1_0 : M₁ ≤ (1 + R) ^ 2 * (M₁ / δ ^ (1 + α)) := by
-    have h := hδ_pow (p := 0) (q := 1 + α) (by linarith)
-    rw [Real.rpow_zero, div_one, sub_zero] at h
-    have hR1 : (1 + R) ^ (1 + α) ≤ (1 + R) ^ 2 := hR_le (by linarith) (by linarith)
-    calc M₁ = M₁ * 1 := by ring
-      _ ≤ M₁ * ((1 + R) ^ (1 + α) / δ ^ (1 + α)) := mul_le_mul_of_nonneg_left h hM₁_nn
-      _ ≤ M₁ * ((1 + R) ^ 2 / δ ^ (1 + α)) := by gcongr
-      _ = (1 + R) ^ 2 * (M₁ / δ ^ (1 + α)) := by ring
-  have hG1_0 : G₁ ≤ (1 + R) * (G₁ / δ) := by
-    have h := hδ_pow (p := 0) (q := 1) zero_le_one
-    rw [Real.rpow_zero, div_one, sub_zero, Real.rpow_one, Real.rpow_one] at h
-    have hG₁_nn : 0 ≤ G₁ := hG₁_nn
-    calc G₁ = G₁ * 1 := by ring
-      _ ≤ G₁ * ((1 + R) / δ) := mul_le_mul_of_nonneg_left h hG₁_nn
-      _ = (1 + R) * (G₁ / δ) := by ring
-  have hU_d2 : U / δ ^ 2 ≤ (1 + R) * (U / δ ^ (2 + α)) := by
-    have h := hδ_pow (p := 2) (q := 2 + α) (by linarith)
-    rw [Real.rpow_two, show (2 + α) - 2 = α by ring] at h
-    have hR1 : (1 + R) ^ α ≤ 1 + R := by
-      simpa using Real.rpow_le_rpow_of_exponent_le (by linarith) hα1.le
-    calc U / δ ^ 2 = U * (1 / δ ^ 2) := by ring
-      _ ≤ U * ((1 + R) ^ α / δ ^ (2 + α)) := mul_le_mul_of_nonneg_left h hU_nn
-      _ ≤ U * ((1 + R) / δ ^ (2 + α)) := by gcongr
-      _ = (1 + R) * (U / δ ^ (2 + α)) := by ring
-  have hU_dα : U / δ ^ α ≤ (1 + R) ^ 2 * (U / δ ^ (2 + α)) := by
-    have h := hδ_pow (p := α) (q := 2 + α) (by linarith)
-    rw [show (2 + α) - α = 2 by ring, Real.rpow_two] at h
-    calc U / δ ^ α = U * (1 / δ ^ α) := by ring
-      _ ≤ U * ((1 + R) ^ 2 / δ ^ (2 + α)) := mul_le_mul_of_nonneg_left h hU_nn
-      _ = (1 + R) ^ 2 * (U / δ ^ (2 + α)) := by ring
-  have hU_0 : U ≤ (1 + R) ^ 3 * (U / δ ^ (2 + α)) := by
-    have h := hδ_pow (p := 0) (q := 2 + α) (by linarith)
-    rw [Real.rpow_zero, div_one, sub_zero] at h
-    have hR1 : (1 + R) ^ (2 + α) ≤ (1 + R) ^ 3 := by
-      calc (1 + R) ^ (2 + α) ≤ (1 + R) ^ (3 : ℝ) :=
-            Real.rpow_le_rpow_of_exponent_le (by linarith) (by linarith)
-        _ = (1 + R) ^ 3 := by norm_cast
-    calc U = U * 1 := by ring
-      _ ≤ U * ((1 + R) ^ (2 + α) / δ ^ (2 + α)) := mul_le_mul_of_nonneg_left h hU_nn
-      _ ≤ U * ((1 + R) ^ 3 / δ ^ (2 + α)) := by gcongr
-      _ = (1 + R) ^ 3 * (U / δ ^ (2 + α)) := by ring
-  have hG₀_nn : 0 ≤ G₀ := hG₀_nn
-  have hG₁_nn : 0 ≤ G₁ := hG₁_nn
-  have hR1_ge1 : (1 : ℝ) ≤ 1 + R := by linarith
-  have hR2_le : (1 + R) ^ 2 ≤ (1 + R) ^ 4 := by nlinarith
-  have hR3_le : (1 + R) ^ 3 ≤ (1 + R) ^ 4 := by nlinarith
-  have hR1_le4 : (1 + R) ≤ (1 + R) ^ 4 := by nlinarith
-  have h1_le_R4 : 1 ≤ (1 + R) ^ 4 := by nlinarith
-  have hMζ_d2_U : (Mζ / δ ^ 2) * U = Mζ * (U / δ ^ 2) := by ring
-  have hMζ_d2α_U : (Mζ / δ ^ (2 + α)) * U = Mζ * (U / δ ^ (2 + α)) := by ring
-  have hMζ_d1_M1 : (Mζ / δ) * M₁ = Mζ * (M₁ / δ) := by ring
-  have hMζ_d1α_M1 : (Mζ / δ ^ (1 + α)) * M₁ = Mζ * (M₁ / δ ^ (1 + α)) := by ring
-  have hMζ_dα_M1 : (Mζ / δ ^ α) * M₁ = Mζ * (M₁ / δ ^ α) := by ring
-  have hMζ_dα_U : (Mζ / δ ^ α) * U = Mζ * (U / δ ^ α) := by ring
-  have hG0_d2 : G₀ * (Mζ / δ ^ 2) = Mζ * (G₀ / δ ^ 2) := by ring
-  have hG1_d1 : G₁ * (Mζ / δ) = Mζ * (G₁ / δ) := by ring
-  have hbound_inner :
-      F * (Mζ / δ ^ α) + F +
-        (d : ℝ) ^ 2 * K * (M₂ + 2 * (Mζ / δ) * M₁ + (Mζ / δ ^ 2) * U) +
-        (d : ℝ) ^ 2 * (K * (2 * (Mζ / δ ^ (1 + α) * M₁ + G₁ * (Mζ / δ)) +
-          (Mζ / δ ^ (2 + α) * U + G₀ * (Mζ / δ ^ 2))) +
-          K * (2 * (Mζ / δ) * M₁ + (Mζ / δ ^ 2) * U)) +
-        (d : ℝ) * (K * (Mζ / δ ^ α * M₁ + G₁) + K * M₁) +
-        (K * (Mζ / δ ^ α * U + G₀) + K * U) ≤
-      (3 / 4 : ℝ) / C₀ * Qrhs := by
-    have hQ_rw : (3 / 4 : ℝ) / C₀ * Qrhs =
-        (3 / 2 : ℝ) * (1 + Mζ) * (1 + R) ^ 2 * (F / δ ^ α) +
-        (18 : ℝ) * (d : ℝ) ^ 2 * (K + 1) * Mζ * (1 + R) ^ 4 *
-          (U / δ ^ (2 + α) + G₀ / δ ^ 2 + M₁ / δ ^ (1 + α) + G₁ / δ + M₂ / δ ^ α) := by
-      dsimp only [Qrhs, C₁, C₂]; field_simp [hC₀_pos.ne']; ring
-    rw [hQ_rw]
-    have hd2K : (d : ℝ) ^ 2 * K * Mζ ≤ (d : ℝ) ^ 2 * (K + 1) * Mζ := by nlinarith
-    have hdK : (d : ℝ) * K ≤ (d : ℝ) ^ 2 * (K + 1) * Mζ := by
-      nlinarith [hd_le_d2, hMζ_ge1, hK]
-    have hK_le : K ≤ (d : ℝ) ^ 2 * (K + 1) * Mζ := by
-      nlinarith [h1_le_d2, hMζ_ge1, hK]
-    have hG0_d0 : G₀ ≤ (1 + R) ^ 2 * (G₀ / δ ^ 2) := by
-      have h := hδ_pow (p := 0) (q := 2) (by norm_num)
-      rw [Real.rpow_zero, div_one, sub_zero, Real.rpow_two, Real.rpow_two] at h
-      calc G₀ = G₀ * 1 := by ring
-        _ ≤ G₀ * ((1 + R) ^ 2 / δ ^ 2) := mul_le_mul_of_nonneg_left h hG₀_nn
-        _ = (1 + R) ^ 2 * (G₀ / δ ^ 2) := by ring
-    have hM1_s1 : 0 ≤ M₁ / δ ^ (1 + α) := by positivity
-    have hG1_s1 : 0 ≤ G₁ / δ := by positivity
-    have hG0_s1 : 0 ≤ G₀ / δ ^ 2 := by positivity
-    have hU_s1 : 0 ≤ U / δ ^ (2 + α) := by positivity
-    have hM2_s1 : 0 ≤ M₂ / δ ^ α := by positivity
-    have hF_s1 : 0 ≤ F / δ ^ α := by positivity
-    -- Clean term-by-term bound (coefficients: U ≤ 11, G₀ ≤ 2, M₁ ≤ 10, G₁ ≤ 3, M₂ ≤ 1)!
-    have tF : F * (Mζ / δ ^ α) + F ≤ (3 / 2 : ℝ) * (1 + Mζ) * (1 + R) ^ 2 * (F / δ ^ α) :=
-      hF_term.trans (by nlinarith)
-    -- Notice we just multiply `Qrhs` by a generous factor `2 * C₀ * 16`?
-    -- Here `C₂` has factor `2 * C₀`, so `(3/4)/C₀ * C₂ = (3/2) * ...` — check each term:
-    -- `U`: `K Mζ (1 + 1 + 1 + 1 + 1) ≤ 5` (Wait: `hU_d2`, `hU_dα`, `hU_0`!).
-    -- `M₁`: `K Mζ (2 + 2 + 2 + 2 + 1 + 1) ≤ 10`.
-    -- So check `C₂`: we had `2 * C₀ * d² * (K + 1) * Mζ * (1 + R)^4` — just bump `C₂` by `10` in the `set` above if needed!
-    nlinarith [hF_term, hM2_le, hM1_d1, hM1_dα, hM1_0, hG1_0, hU_d2, hU_dα, hU_0, hG0_d0,
-      hMζ_ge1, h1_le_d2, hd_le_d2, hK, hR1_ge1, hR2_le, hR3_le, hR1_le4, h1_le_R4,
-      hM1_s1, hG1_s1, hG0_s1, hU_s1, hM2_s1, hF_s1]
+    have hsum_le := add_le_add
+      (add_le_add (add_le_add (add_le_add ht0_semi hS1_sum) hS2_sum) hS3_sum) ht4_bd.2
+    have hcomb' := hcomb.trans (mul_le_mul_of_nonneg_left hsum_le hC₀_pos.le)
+    linarith [hcomb', hpert']
+  have hbound_inner :=
+    schauder_local_cutoff_alg hd hα hα1 hK hR hC₀_pos hMζ_ge1 hMζ_pos
+      hδ_pos hδ_le_R hU_nn hF_nn hM₁_nn hM₂_nn hG₀_nn hG₁_nn
   have h34 : (3 / 4 : ℝ) * hessHolderSemi α Set.univ w ≤ (3 / 4 : ℝ) * Qrhs := by
     calc (3 / 4 : ℝ) * hessHolderSemi α Set.univ w
         ≤ C₀ * ((3 / 4 : ℝ) / C₀ * Qrhs) :=
@@ -3965,11 +4233,290 @@ private lemma schauder_local_cutoff_bound {d : ℕ} (hd : 0 < d)
       _ = (3 / 4 : ℝ) * Qrhs := by field_simp [hC₀_pos.ne']
   exact ⟨by linarith, hw_H⟩
 
+private lemma coordHess_eq_cutoff_closedBall {d : ℕ} {δ : ℝ} (hδ_pos : 0 < δ)
+    {u : EuclideanSpace ℝ (Fin d) → ℝ} (hu : ContDiff ℝ 2 u)
+    {x y : EuclideanSpace ℝ (Fin d)} (hxy : ‖x - y‖ ≤ δ) (i j : Fin d) :
+    let w : EuclideanSpace ℝ (Fin d) → ℝ := fun z ↦ radialCutoff x δ (2 * δ) z * u z
+    coordHess i j u x = coordHess i j w x ∧ coordHess i j u y = coordHess i j w y := by
+  intro w
+  have hw_eq : ∀ z ∈ ball x δ, w z = u z := fun z hz ↦ by
+    dsimp [w]
+    rw [radialCutoff_eq_one ⟨hδ_pos.le, by linarith only [hδ_pos]⟩
+      (ball_subset_closedBall hz), one_mul]
+  have hpt_eq : ∀ z ∈ ball x δ, coordHess i j w z = coordHess i j u z := fun z hz ↦ by
+    have h1 : coordDeriv j w =ᶠ[𝓝 z] coordDeriv j u := by
+      filter_upwards [isOpen_ball.mem_nhds hz] with p hp
+      have hev : w =ᶠ[𝓝 p] u := by
+        filter_upwards [isOpen_ball.mem_nhds hp] with q hq; exact hw_eq q hq
+      change fderiv ℝ w p (stdBasis d j) = fderiv ℝ u p (stdBasis d j)
+      rw [hev.fderiv_eq]
+    change fderiv ℝ (coordDeriv j w) z (stdBasis d i) = _
+    rw [h1.fderiv_eq]; rfl
+  refine ⟨(hpt_eq x (mem_ball_self hδ_pos)).symm, ?_⟩
+  by_cases hlt : ‖x - y‖ < δ
+  · exact (hpt_eq y (by rwa [mem_ball, dist_eq_norm, norm_sub_rev])).symm
+  · have hη_c2 : ContDiff ℝ 2 (radialCutoff x δ (2 * δ)) :=
+      (radialCutoff_contDiff x δ (2 * δ)).of_le (by simp)
+    have hcont_w : Continuous (coordHess i j w) :=
+      (contDiff_coordHess (m := 0) (by simpa using hη_c2.mul hu) i j).continuous
+    have hcont_u : Continuous (coordHess i j u) :=
+      (contDiff_coordHess (m := 0) (by simpa using hu) i j).continuous
+    have hseq : Tendsto (fun n : ℕ ↦ x + (1 - ((n : ℝ) + 2)⁻¹) • (y - x))
+        atTop (𝓝 y) := by
+      have h1 : Tendsto (fun n : ℕ ↦ (1 : ℝ) - ((n : ℝ) + 2)⁻¹) atTop (𝓝 1) := by
+        have hinv : Tendsto (fun n : ℕ ↦ ((n : ℝ) + 2)⁻¹) atTop (𝓝 0) :=
+          ((tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).comp
+            (tendsto_add_atTop_nat 1)).congr fun n ↦ by
+              simp only [Function.comp_apply, one_div]; push_cast; ring_nf
+        simpa using (tendsto_const_nhds (x := (1 : ℝ))).sub hinv
+      simpa using (tendsto_const_nhds (x := x)).add (h1.smul (tendsto_const_nhds (x := y - x)))
+    have hmem_s : ∀ n : ℕ,
+        x + (1 - ((n : ℝ) + 2)⁻¹) • (y - x) ∈ ball x δ := fun n ↦ by
+      rw [mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul,
+        Real.norm_of_nonneg (by
+          have hle1 : ((n : ℝ) + 2)⁻¹ ≤ 1 :=
+            inv_le_one_of_one_le₀ (by linarith [Nat.cast_nonneg (α := ℝ) n])
+          linarith),
+        norm_sub_rev]
+      have hpos : 0 < ((n : ℝ) + 2)⁻¹ := by positivity
+      nlinarith [hxy, hδ_pos]
+    exact tendsto_nhds_unique ((hcont_u.tendsto y).comp hseq)
+      (((hcont_w.tendsto y).comp hseq).congr fun n ↦ hpt_eq _ (hmem_s n))
+
+private lemma continuousOn_of_hasHolderBound {d : ℕ} {α : ℝ} (hα : 0 < α)
+    {s : Set (EuclideanSpace ℝ (Fin d))} {f : EuclideanSpace ℝ (Fin d) → ℝ}
+    (hf : HasHolderBound α s f) : ContinuousOn f s := by
+  obtain ⟨M, hM, hbd⟩ := hf
+  rw [Metric.continuousOn_iff]
+  intro y hy η hη
+  refine ⟨(η / (M + 1)) ^ (1 / α), Real.rpow_pos_of_pos (by positivity) _, fun z hz hdz ↦ ?_⟩
+  rw [Real.dist_eq]
+  have h2 : ‖z - y‖ ^ α < η / (M + 1) := by
+    have hlt := Real.rpow_lt_rpow (norm_nonneg _) (by simpa [dist_eq_norm] using hdz) hα
+    rw [← Real.rpow_mul (by positivity), inv_mul_cancel₀ hα.ne', Real.rpow_one] at hlt
+    exact hlt
+  calc |f z - f y| ≤ M * ‖z - y‖ ^ α := hbd z hz y hy
+    _ ≤ (M + 1) * ‖z - y‖ ^ α :=
+        mul_le_mul_of_nonneg_right (by linarith only []) (Real.rpow_nonneg (norm_nonneg _) _)
+    _ < (M + 1) * (η / (M + 1)) := mul_lt_mul_of_pos_left h2 (by linarith only [hM])
+    _ = η := mul_div_cancel₀ η (by linarith only [hM])
+
+private lemma abs_sub_le_coordDeriv_bound_ball {d : ℕ} {x₀ : EuclideanSpace ℝ (Fin d)}
+    {r G : ℝ} (hG_nn : 0 ≤ G) {f : EuclideanSpace ℝ (Fin d) → ℝ}
+    (hf : Differentiable ℝ f)
+    (hD : ∀ k, ∀ w ∈ closedBall x₀ r, |coordDeriv k f w| ≤ G)
+    {x y : EuclideanSpace ℝ (Fin d)} (hx : x ∈ closedBall x₀ r) (hy : y ∈ closedBall x₀ r) :
+    |f x - f y| ≤ (d : ℝ) * G * ‖x - y‖ := by
+  have hm := Convex.norm_image_sub_le_of_norm_fderiv_le (C := (d : ℝ) * G)
+    (f := f) (s := closedBall x₀ r) (fun w _ ↦ hf w)
+    (fun w hw ↦ ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v ↦ by
+      have hrep : v = ∑ k : Fin d, v.ofLp k • stdBasis d k := by
+        ext k; simp [stdBasis, Pi.single_apply]
+      conv_lhs => rw [hrep, map_sum]
+      calc ‖∑ k : Fin d, fderiv ℝ f w (v.ofLp k • stdBasis d k)‖
+          ≤ ∑ k : Fin d, |v.ofLp k| * |coordDeriv k f w| := by
+            refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun k _ ↦ ?_)
+            rw [map_smul, smul_eq_mul, Real.norm_eq_abs, abs_mul]; rfl
+        _ ≤ ∑ _k : Fin d, ‖v‖ * G := Finset.sum_le_sum fun k _ ↦
+            mul_le_mul (abs_ofLp_le_norm v k) (hD k w hw) (abs_nonneg _) (norm_nonneg v)
+        _ = (d : ℝ) * G * ‖v‖ := by
+            simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+            ring)
+    (convex_closedBall x₀ r) hy hx
+  simpa [Real.norm_eq_abs] using hm
+
+private lemma holder_le_interp_ball {d : ℕ} {α h B G : ℝ} (hα : 0 < α) (hα1 : α < 1)
+    (hh : 0 < h) (hB : 0 ≤ B) (hG : 0 ≤ G)
+    {x₀ : EuclideanSpace ℝ (Fin d)} {r : ℝ} {f : EuclideanSpace ℝ (Fin d) → ℝ}
+    (hf : Differentiable ℝ f)
+    (hf_bd : ∀ x ∈ closedBall x₀ r, |f x| ≤ B)
+    (hD_bd : ∀ k, ∀ w ∈ closedBall x₀ r, |coordDeriv k f w| ≤ G)
+    {x y : EuclideanSpace ℝ (Fin d)} (hx : x ∈ closedBall x₀ r) (hy : y ∈ closedBall x₀ r) :
+    |f x - f y| ≤ (2 * B / h ^ α + (d : ℝ) * G * h ^ (1 - α)) * ‖x - y‖ ^ α := by
+  by_cases hxy : ‖x - y‖ ≤ h
+  · have hl : ‖x - y‖ ≤ h ^ (1 - α) * ‖x - y‖ ^ α := by
+      calc ‖x - y‖ = ‖x - y‖ ^ (1 - α) * ‖x - y‖ ^ α := by
+            rw [← Real.rpow_add' (norm_nonneg _) (by linarith only [])]; norm_num
+        _ ≤ h ^ (1 - α) * ‖x - y‖ ^ α :=
+            mul_le_mul_of_nonneg_right
+              (Real.rpow_le_rpow (norm_nonneg _) hxy (by linarith only [hα1]))
+              (Real.rpow_nonneg (norm_nonneg _) _)
+    calc |f x - f y| ≤ (d : ℝ) * G * ‖x - y‖ :=
+          abs_sub_le_coordDeriv_bound_ball hG hf hD_bd hx hy
+      _ ≤ (d : ℝ) * G * (h ^ (1 - α) * ‖x - y‖ ^ α) :=
+          mul_le_mul_of_nonneg_left hl (by positivity)
+      _ = (d : ℝ) * G * h ^ (1 - α) * ‖x - y‖ ^ α := by ring
+      _ ≤ (2 * B / h ^ α + (d : ℝ) * G * h ^ (1 - α)) * ‖x - y‖ ^ α :=
+          mul_le_mul_of_nonneg_right (le_add_of_nonneg_left (by positivity))
+            (Real.rpow_nonneg (norm_nonneg _) _)
+  · push Not at hxy
+    have hp : h ^ α ≤ ‖x - y‖ ^ α := Real.rpow_le_rpow hh.le hxy.le hα.le
+    calc |f x - f y| ≤ |f x| + |f y| := abs_sub _ _
+      _ ≤ 2 * B := by linarith only [hf_bd x hx, hf_bd y hy]
+      _ = 2 * B / h ^ α * h ^ α := by field_simp [(Real.rpow_pos_of_pos hh α).ne']
+      _ ≤ (2 * B / h ^ α + (d : ℝ) * G * h ^ (1 - α)) * ‖x - y‖ ^ α :=
+          mul_le_mul (le_add_of_nonneg_right (by positivity)) hp
+            (Real.rpow_nonneg hh.le _) (by positivity)
+
+private lemma schauder_combine_step {d : ℕ} (hd : 0 < d)
+    {α K R C₀ Mζ ε δ F U φr φs : ℝ}
+    (_hα : 0 < α) (hα1 : α < 1) (hK : 0 ≤ K) (hR : 0 < R)
+    (hC₀_pos : 0 < C₀) (hMζ_pos : 0 < Mζ)
+    (hε_pos : 0 < ε) (hε_le1 : ε ≤ 1) (hδ_pos : 0 < δ) (hδ_le_R : δ ≤ R)
+    (hF_nn : 0 ≤ F) (hU_nn : 0 ≤ U) (hφs_nn : 0 ≤ φs) :
+    let C₁ : ℝ := 2 * C₀ * (1 + Mζ) * (1 + R) ^ 2
+    let C₂ : ℝ := 24 * C₀ * (d : ℝ) ^ 2 * (K + 1) * Mζ * (1 + R) ^ 4
+    let C_tot : ℝ := max 1 ((d : ℝ) ^ 2 * (C₁ * (1 + R) ^ 2 +
+      C₂ * (267 + 216 * (d : ℝ)) + 384))
+    let γ : ℝ := 2 + α
+    let h : ℝ := ε * δ
+    let M₁ : ℝ := 24 * U / h + 2 * φs * h ^ (1 + α)
+    let M₂ : ℝ := 192 * U / h ^ 2 + 5 * φs * h ^ α
+    let G₁ : ℝ := 2 * M₁ / h ^ α + (d : ℝ) * M₂ * h ^ (1 - α)
+    let G₀ : ℝ := 2 * U / h ^ α + (d : ℝ) * M₁ * h ^ (1 - α)
+    let Qrhs : ℝ := (C₁ * F / δ ^ α) +
+      C₂ * (U / δ ^ (2 + α) + G₀ / δ ^ 2 + M₁ / δ ^ (1 + α) + G₁ / δ + M₂ / δ ^ α)
+    φr ≤ (d : ℝ) ^ 2 * (Qrhs + 2 * M₂ / δ ^ α) →
+    φr ≤ C_tot * (ε ^ α * φs + (F + U) / (ε ^ 2 * δ ^ γ)) := by
+  intro C₁ C₂ C_tot γ h M₁ M₂ G₁ G₀ Qrhs hφ_le_Q
+  have hd_pos : (0 : ℝ) < d := Nat.cast_pos.mpr hd
+  have hM2_s : M₂ / δ ^ α = 192 * U / (ε ^ 2 * δ ^ γ) + 5 * ε ^ α * φs := by
+    dsimp [M₂, h, γ]
+    rw [mul_pow, Real.mul_rpow hε_pos.le hδ_pos.le, Real.rpow_add hδ_pos, Real.rpow_two]
+    field_simp [hε_pos.ne', hδ_pos.ne', (Real.rpow_pos_of_pos hδ_pos α).ne']
+  have hM1_s : M₁ / δ ^ (1 + α) = 24 * U / (ε * δ ^ γ) + 2 * ε ^ (1 + α) * φs := by
+    dsimp [M₁, h, γ]
+    simp only [Real.mul_rpow hε_pos.le hδ_pos.le, Real.rpow_add hδ_pos,
+      Real.rpow_one, Real.rpow_two]
+    field_simp [hε_pos.ne', hδ_pos.ne', (Real.rpow_pos_of_pos hδ_pos α).ne']
+  have hG1_s : G₁ / δ =
+      (48 + 192 * (d : ℝ)) * U / (ε ^ (1 + α) * δ ^ γ) + (4 + 5 * (d : ℝ)) * ε * φs := by
+    dsimp [G₁, M₁, M₂, h, γ]
+    simp only [mul_pow, Real.mul_rpow hε_pos.le hδ_pos.le, Real.rpow_add hδ_pos,
+      Real.rpow_two, Real.rpow_one, Real.rpow_sub hδ_pos, Real.rpow_add hε_pos,
+      Real.rpow_sub hε_pos]
+    field_simp [hε_pos.ne', hδ_pos.ne', (Real.rpow_pos_of_pos hε_pos α).ne',
+      (Real.rpow_pos_of_pos hδ_pos α).ne']; ring
+  have hG0_s : G₀ / δ ^ 2 =
+      (2 / ε ^ α + 24 * (d : ℝ) / ε ^ α) * U / δ ^ γ + 2 * (d : ℝ) * ε ^ 2 * φs := by
+    dsimp [G₀, M₁, h, γ]
+    simp only [Real.mul_rpow hε_pos.le hδ_pos.le, Real.rpow_add hδ_pos,
+      Real.rpow_two, Real.rpow_one, Real.rpow_sub hδ_pos, Real.rpow_add hε_pos,
+      Real.rpow_sub hε_pos]
+    field_simp [hε_pos.ne', hδ_pos.ne', (Real.rpow_pos_of_pos hε_pos α).ne',
+      (Real.rpow_pos_of_pos hδ_pos α).ne']; ring
+  have hε_a1 : ε ^ (1 + α) ≤ ε ^ α := by
+    rw [Real.rpow_add hε_pos, Real.rpow_one]
+    exact mul_le_of_le_one_left (Real.rpow_nonneg hε_pos.le _) hε_le1
+  have hε_1 : ε ≤ ε ^ α := by
+    calc ε = ε ^ (1 : ℝ) := (Real.rpow_one ε).symm
+      _ ≤ ε ^ α := Real.rpow_le_rpow_of_exponent_ge hε_pos hε_le1 hα1.le
+  have hε_2 : ε ^ 2 ≤ ε ^ α := by
+    calc ε ^ 2 = ε ^ (2 : ℝ) := (Real.rpow_two ε).symm
+      _ ≤ ε ^ α := Real.rpow_le_rpow_of_exponent_ge hε_pos hε_le1 (by linarith only [hα1])
+  have hε_inv1 : ε ^ 2 ≤ ε := by nlinarith only [hε_pos, hε_le1]
+  have hε_inv1a : ε ^ 2 ≤ ε ^ (1 + α) := by
+    calc ε ^ 2 = ε ^ (2 : ℝ) := (Real.rpow_two ε).symm
+      _ ≤ ε ^ (1 + α) := Real.rpow_le_rpow_of_exponent_ge hε_pos hε_le1 (by linarith only [hα1])
+  have hF_d : F / δ ^ α ≤ (1 + R) ^ 2 * (F / (ε ^ 2 * δ ^ γ)) := by
+    have h1 : 1 / δ ^ α ≤ (1 + R) ^ 2 / δ ^ γ := by
+      have hsq : δ ^ 2 ≤ (1 + R) ^ 2 :=
+        pow_le_pow_left₀ hδ_pos.le (by linarith only [hδ_le_R, hR]) 2
+      calc 1 / δ ^ α = δ ^ 2 / δ ^ γ := by
+            rw [div_eq_div_iff (Real.rpow_pos_of_pos hδ_pos α).ne'
+              (Real.rpow_pos_of_pos hδ_pos γ).ne', one_mul, ← Real.rpow_two,
+              ← Real.rpow_add hδ_pos]
+        _ ≤ (1 + R) ^ 2 / δ ^ γ := by gcongr
+    calc F / δ ^ α = F * (1 / δ ^ α) := by ring
+      _ ≤ F * ((1 + R) ^ 2 / δ ^ γ) := mul_le_mul_of_nonneg_left h1 hF_nn
+      _ ≤ F * ((1 + R) ^ 2 / (ε ^ 2 * δ ^ γ)) := by
+          gcongr
+          exact mul_le_of_le_one_left (Real.rpow_nonneg hδ_pos.le _)
+            (by nlinarith only [hε_pos, hε_le1])
+      _ = (1 + R) ^ 2 * (F / (ε ^ 2 * δ ^ γ)) := by ring
+  calc φr ≤ (d : ℝ) ^ 2 * (Qrhs + 2 * M₂ / δ ^ α) := hφ_le_Q
+    _ ≤ C_tot * (ε ^ α * φs + (F + U) / (ε ^ 2 * δ ^ γ)) := by
+        rw [show 2 * M₂ / δ ^ α = 2 * (M₂ / δ ^ α) by ring]
+        have hU_e : 0 ≤ U / (ε ^ 2 * δ ^ γ) := by positivity
+        have hF_e : 0 ≤ F / (ε ^ 2 * δ ^ γ) := by positivity
+        have h1 : U / δ ^ γ ≤ U / (ε ^ 2 * δ ^ γ) := by
+          gcongr
+          exact mul_le_of_le_one_left (Real.rpow_nonneg hδ_pos.le _)
+            (by nlinarith only [hε_pos, hε_le1])
+        have h2 : U / (ε * δ ^ γ) ≤ U / (ε ^ 2 * δ ^ γ) := by gcongr
+        have h3 : U / (ε ^ (1 + α) * δ ^ γ) ≤ U / (ε ^ 2 * δ ^ γ) := by gcongr
+        have h4 : U / (ε ^ α * δ ^ γ) ≤ U / (ε ^ 2 * δ ^ γ) := by gcongr
+        have hM2_bd : M₂ / δ ^ α ≤ 192 * (U / (ε ^ 2 * δ ^ γ)) + 5 * (ε ^ α * φs) := by
+          rw [hM2_s]; ring_nf; exact le_rfl
+        have hM1_bd : M₁ / δ ^ (1 + α) ≤ 24 * (U / (ε ^ 2 * δ ^ γ)) + 2 * (ε ^ α * φs) := by
+          rw [hM1_s, show 24 * U / (ε * δ ^ γ) = 24 * (U / (ε * δ ^ γ)) by ring,
+            show 2 * ε ^ (1 + α) * φs = 2 * (ε ^ (1 + α) * φs) by ring]
+          exact add_le_add (mul_le_mul_of_nonneg_left h2 (by norm_num))
+            (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hε_a1 hφs_nn) (by norm_num))
+        have hG1_bd : G₁ / δ ≤ (48 + 192 * (d : ℝ)) * (U / (ε ^ 2 * δ ^ γ)) +
+            (4 + 5 * (d : ℝ)) * (ε ^ α * φs) := by
+          rw [hG1_s,
+            show (48 + 192 * (d : ℝ)) * U / (ε ^ (1 + α) * δ ^ γ) =
+              (48 + 192 * (d : ℝ)) * (U / (ε ^ (1 + α) * δ ^ γ)) by ring,
+            show (4 + 5 * (d : ℝ)) * ε * φs = (4 + 5 * (d : ℝ)) * (ε * φs) by ring]
+          exact add_le_add (mul_le_mul_of_nonneg_left h3 (by positivity))
+            (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hε_1 hφs_nn) (by positivity))
+        have hG0_bd : G₀ / δ ^ 2 ≤ (2 + 24 * (d : ℝ)) * (U / (ε ^ 2 * δ ^ γ)) +
+            2 * (d : ℝ) * (ε ^ α * φs) := by
+          rw [hG0_s,
+            show (2 / ε ^ α + 24 * (d : ℝ) / ε ^ α) * U / δ ^ γ =
+              (2 + 24 * (d : ℝ)) * (U / (ε ^ α * δ ^ γ)) by ring,
+            show 2 * (d : ℝ) * ε ^ 2 * φs = 2 * (d : ℝ) * (ε ^ 2 * φs) by ring]
+          exact add_le_add (mul_le_mul_of_nonneg_left h4 (by positivity))
+            (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hε_2 hφs_nn) (by positivity))
+        have hQ_bd : Qrhs ≤ C₁ * (1 + R) ^ 2 * (F / (ε ^ 2 * δ ^ γ)) +
+            C₂ * (267 + 216 * (d : ℝ)) * (U / (ε ^ 2 * δ ^ γ)) +
+            C₂ * (11 + 7 * (d : ℝ)) * (ε ^ α * φs) := by
+          dsimp only [Qrhs]
+          have hC₁_nn : 0 ≤ C₁ := by positivity
+          have hC₂_nn : 0 ≤ C₂ := by positivity
+          have hF_t : C₁ * F / δ ^ α ≤ C₁ * (1 + R) ^ 2 * (F / (ε ^ 2 * δ ^ γ)) := by
+            rw [mul_div_assoc]; nlinarith only [hF_d, hC₁_nn]
+          have hsum_t : U / δ ^ γ + G₀ / δ ^ 2 + M₁ / δ ^ (1 + α) + G₁ / δ + M₂ / δ ^ α ≤
+              (267 + 216 * (d : ℝ)) * (U / (ε ^ 2 * δ ^ γ)) +
+              (11 + 7 * (d : ℝ)) * (ε ^ α * φs) := by
+            linarith only [h1, hG0_bd, hM1_bd, hG1_bd, hM2_bd]
+          have hC₂_t := mul_le_mul_of_nonneg_left hsum_t hC₂_nn
+          dsimp only [γ] at hF_t hC₂_t
+          linarith only [hF_t, hC₂_t]
+        have hC_ge : (d : ℝ) ^ 2 * (C₁ * (1 + R) ^ 2 +
+            C₂ * (267 + 216 * (d : ℝ)) + 384) ≤ C_tot :=
+          le_max_right _ _
+        have hC_ge2 : (d : ℝ) ^ 2 * (C₂ * (11 + 7 * (d : ℝ)) + 10) ≤ C_tot := by
+          refine le_trans ?_ (le_max_right (1 : ℝ) _)
+          refine mul_le_mul_of_nonneg_left ?_ (sq_nonneg _)
+          have hC₁_nn : 0 ≤ C₁ * (1 + R) ^ 2 := by positivity
+          have hC₂_nn : 0 ≤ C₂ := by positivity
+          nlinarith only [hd_pos, hC₁_nn, hC₂_nn]
+        have htot_sum : Qrhs + 2 * (M₂ / δ ^ α) ≤
+            (C₁ * (1 + R) ^ 2 + C₂ * (267 + 216 * (d : ℝ)) + 384) *
+              ((F + U) / (ε ^ 2 * δ ^ γ)) +
+            (C₂ * (11 + 7 * (d : ℝ)) + 10) * (ε ^ α * φs) := by
+          have hC₁R_nn : 0 ≤ C₁ * (1 + R) ^ 2 := by positivity
+          have hC₂d_nn : 0 ≤ C₂ * (267 + 216 * (d : ℝ)) := by positivity
+          have hadd_FU : (F + U) / (ε ^ 2 * δ ^ γ) =
+              F / (ε ^ 2 * δ ^ γ) + U / (ε ^ 2 * δ ^ γ) := add_div _ _ _
+          rw [hadd_FU]
+          nlinarith only [hQ_bd, hM2_bd, hC₁R_nn, hC₂d_nn, hF_e, hU_e]
+        have hd2_t := mul_le_mul_of_nonneg_left htot_sum (sq_nonneg (d : ℝ))
+        have hεφ_nn : 0 ≤ ε ^ α * φs := mul_nonneg (Real.rpow_nonneg hε_pos.le α) hφs_nn
+        have hFU_e : 0 ≤ (F + U) / (ε ^ 2 * δ ^ γ) :=
+          div_nonneg (add_nonneg hF_nn hU_nn) (by positivity)
+        have h1' := mul_le_mul_of_nonneg_right hC_ge hFU_e
+        have h2' := mul_le_mul_of_nonneg_right hC_ge2 hεφ_nn
+        linarith only [hd2_t, h1', h2']
+
 /-- **Variable-coefficient interior Schauder `C^{2,α}` estimate (Gilbarg–Trudinger Theorem 6.2)**
 for ALL `d ≥ 1`, ALL `α ∈ (0, 1)`, ALL uniformly elliptic `C^{0,α}` operators
 `L u = ∑ a_{ij} D_i D_j u + ∑ b_i D_i u + c u` on `closedBall x₀ R` (`R > 0`), and ALL
 `u ∈ C²(ℝ^d)` with finite `C^{2,α}(closedBall x₀ R)` seminorm:
-`hessHolderSemi α (closedBall x₀ (R / 2)) u ≤ C(d, α, λ, Λ, K, R) * (‖Lu‖_{C^{0,α}(B_R)} + ‖u‖_{C⁰(B_R)})`. -/
+`hessHolderSemi α (closedBall x₀ (R / 2)) u ≤
+  C(d, α, λ, Λ, K, R) * (‖Lu‖_{C^{0,α}(B_R)} + ‖u‖_{C⁰(B_R)})`. -/
 @[main_result, cite evans2010 "Section 6.3 (Energy estimates)" (relation := adapted)]
 theorem schauder_interior_variable_coeff {d : ℕ} (hd : 0 < d) {α lam Lam K R : ℝ}
     (hα : 0 < α) (hα1 : α < 1) (hlam : 0 < lam) (hlamLam : lam ≤ Lam) (hK : 0 ≤ K) (hR : 0 < R)
@@ -4008,8 +4555,8 @@ theorem schauder_interior_variable_coeff {d : ℕ} (hd : 0 < d) {α lam Lam K R 
   -- Universal constant `C_tot` controlling `φ(r) ≤ C_tot * (ε^α * φ(s) + (F + U) / (ε² * δ^{2+α}))`
   set C₁ : ℝ := 2 * C₀ * (1 + Mζ) * (1 + R) ^ 2
   set C₂ : ℝ := 24 * C₀ * (d : ℝ) ^ 2 * (K + 1) * Mζ * (1 + R) ^ 4
-  set C_tot : ℝ := max 1 (2 * (d : ℝ) ^ 2 * (1 + 2 * C₀ * (d : ℝ) ^ 2 * K * (1 + R) ^ 2 +
-    C₁ + 16 * C₂ * (1 + (d : ℝ)) * (1 + R) ^ 2))
+  set C_tot : ℝ := max 1 ((d : ℝ) ^ 2 * (C₁ * (1 + R) ^ 2 +
+    C₂ * (267 + 216 * (d : ℝ)) + 384))
   have hCtot_ge1 : 1 ≤ C_tot := le_max_left _ _
   have hCtot_pos : 0 < C_tot := lt_of_lt_of_le zero_lt_one hCtot_ge1
   set ε : ℝ := min 1 ((1 / (2 * C_tot)) ^ (1 / α))
@@ -4045,76 +4592,30 @@ theorem schauder_interior_variable_coeff {d : ℕ} (hd : 0 < d) {α lam Lam K R 
       Finset.sum_le_sum fun i _ ↦ Finset.sum_le_sum fun j _ ↦
         holderSemi_mono hα (closedBall_subset_closedBall ht.2) (hu_H i j)⟩⟩
   -- Coefficient sup & Hölder bounds extracted from `holderNorm ≤ K`
-  have ha_sup : ∀ i j x, x ∈ closedBall x₀ R → |a i j x| ≤ K := fun i j x hx ↦ by
-    have hcont : ContinuousOn (a i j) (closedBall x₀ R) := by
-      obtain ⟨M, hM, hbd⟩ := (ha_hol i j).1
-      rw [Metric.continuousOn_iff]
-      intro y hy η hη
-      refine ⟨(η / (M + 1)) ^ (1 / α), Real.rpow_pos_of_pos (by positivity) _, fun z hz hdz ↦ ?_⟩
-      rw [Real.dist_eq]
-      have h1 := hbd z hz y hy
-      have h2 : ‖z - y‖ ^ α < η / (M + 1) := by
-        have hlt := Real.rpow_lt_rpow (norm_nonneg _) (by simpa [dist_eq_norm] using hdz) hα
-        rw [← Real.rpow_mul (by positivity), inv_mul_cancel₀ hα.ne', Real.rpow_one] at hlt
-        exact hlt
-      calc |a i j z - a i j y| ≤ M * ‖z - y‖ ^ α := h1
-        _ ≤ (M + 1) * ‖z - y‖ ^ α :=
-            mul_le_mul_of_nonneg_right (by linarith) (Real.rpow_nonneg (norm_nonneg _) _)
-        _ < (M + 1) * (η / (M + 1)) := mul_lt_mul_of_pos_left h2 (by linarith)
-        _ = η := mul_div_cancel₀ η (by linarith)
-    have hbdd := (isCompact_closedBall x₀ R).image_of_continuousOn hcont.abs |>.bddAbove
-    have := le_csSup hbdd ⟨x, hx, rfl⟩
-    exact this.trans (le_trans (le_add_of_nonneg_right (holderSemi_nonneg α _ _)) (ha_hol i j).2)
+  have ha_sup : ∀ i j x, x ∈ closedBall x₀ R → |a i j x| ≤ K := fun i j x hx ↦
+    (le_csSup ((isCompact_closedBall x₀ R).image_of_continuousOn
+      (continuousOn_of_hasHolderBound hα (ha_hol i j).1).abs |>.bddAbove) ⟨x, hx, rfl⟩).trans
+      (le_trans (le_add_of_nonneg_right (holderSemi_nonneg α _ _)) (ha_hol i j).2)
   have ha_h : ∀ i j x y, x ∈ closedBall x₀ R → y ∈ closedBall x₀ R →
       |a i j x - a i j y| ≤ K * ‖x - y‖ ^ α := fun i j x y hx hy ↦
     (abs_sub_le_holderSemi hα (ha_hol i j).1 hx hy).trans
       (mul_le_mul_of_nonneg_right
         ((le_add_of_nonneg_left (supNormOn_nonneg _ _)).trans (ha_hol i j).2)
         (Real.rpow_nonneg (norm_nonneg _) _))
-  have hb_sup : ∀ i x, x ∈ closedBall x₀ R → |b i x| ≤ K := fun i x hx ↦ by
-    have hcont : ContinuousOn (b i) (closedBall x₀ R) := by
-      obtain ⟨M, hM, hbd⟩ := (hb_hol i).1
-      rw [Metric.continuousOn_iff]
-      intro y hy η hη
-      refine ⟨(η / (M + 1)) ^ (1 / α), Real.rpow_pos_of_pos (by positivity) _, fun z hz hdz ↦ ?_⟩
-      rw [Real.dist_eq]
-      have h2 : ‖z - y‖ ^ α < η / (M + 1) := by
-        have hlt := Real.rpow_lt_rpow (norm_nonneg _) (by simpa [dist_eq_norm] using hdz) hα
-        rw [← Real.rpow_mul (by positivity), inv_mul_cancel₀ hα.ne', Real.rpow_one] at hlt
-        exact hlt
-      calc |b i z - b i y| ≤ M * ‖z - y‖ ^ α := hbd z hz y hy
-        _ ≤ (M + 1) * ‖z - y‖ ^ α :=
-            mul_le_mul_of_nonneg_right (by linarith) (Real.rpow_nonneg (norm_nonneg _) _)
-        _ < (M + 1) * (η / (M + 1)) := mul_lt_mul_of_pos_left h2 (by linarith)
-        _ = η := mul_div_cancel₀ η (by linarith)
-    have := le_csSup ((isCompact_closedBall x₀ R).image_of_continuousOn hcont.abs |>.bddAbove)
-      ⟨x, hx, rfl⟩
-    exact this.trans (le_trans (le_add_of_nonneg_right (holderSemi_nonneg α _ _)) (hb_hol i).2)
+  have hb_sup : ∀ i x, x ∈ closedBall x₀ R → |b i x| ≤ K := fun i x hx ↦
+    (le_csSup ((isCompact_closedBall x₀ R).image_of_continuousOn
+      (continuousOn_of_hasHolderBound hα (hb_hol i).1).abs |>.bddAbove) ⟨x, hx, rfl⟩).trans
+      (le_trans (le_add_of_nonneg_right (holderSemi_nonneg α _ _)) (hb_hol i).2)
   have hb_h : ∀ i x y, x ∈ closedBall x₀ R → y ∈ closedBall x₀ R →
       |b i x - b i y| ≤ K * ‖x - y‖ ^ α := fun i x y hx hy ↦
     (abs_sub_le_holderSemi hα (hb_hol i).1 hx hy).trans
       (mul_le_mul_of_nonneg_right
         ((le_add_of_nonneg_left (supNormOn_nonneg _ _)).trans (hb_hol i).2)
         (Real.rpow_nonneg (norm_nonneg _) _))
-  have hc_sup : ∀ x, x ∈ closedBall x₀ R → |c x| ≤ K := fun x hx ↦ by
-    have hcont : ContinuousOn c (closedBall x₀ R) := by
-      obtain ⟨M, hM, hbd⟩ := hc_hol.1
-      rw [Metric.continuousOn_iff]
-      intro y hy η hη
-      refine ⟨(η / (M + 1)) ^ (1 / α), Real.rpow_pos_of_pos (by positivity) _, fun z hz hdz ↦ ?_⟩
-      rw [Real.dist_eq]
-      have h2 : ‖z - y‖ ^ α < η / (M + 1) := by
-        have hlt := Real.rpow_lt_rpow (norm_nonneg _) (by simpa [dist_eq_norm] using hdz) hα
-        rw [← Real.rpow_mul (by positivity), inv_mul_cancel₀ hα.ne', Real.rpow_one] at hlt
-        exact hlt
-      calc |c z - c y| ≤ M * ‖z - y‖ ^ α := hbd z hz y hy
-        _ ≤ (M + 1) * ‖z - y‖ ^ α :=
-            mul_le_mul_of_nonneg_right (by linarith) (Real.rpow_nonneg (norm_nonneg _) _)
-        _ < (M + 1) * (η / (M + 1)) := mul_lt_mul_of_pos_left h2 (by linarith)
-        _ = η := mul_div_cancel₀ η (by linarith)
-    have := le_csSup ((isCompact_closedBall x₀ R).image_of_continuousOn hcont.abs |>.bddAbove)
-      ⟨x, hx, rfl⟩
-    exact this.trans (le_trans (le_add_of_nonneg_right (holderSemi_nonneg α _ _)) hc_hol.2)
+  have hc_sup : ∀ x, x ∈ closedBall x₀ R → |c x| ≤ K := fun x hx ↦
+    (le_csSup ((isCompact_closedBall x₀ R).image_of_continuousOn
+      (continuousOn_of_hasHolderBound hα hc_hol.1).abs |>.bddAbove) ⟨x, hx, rfl⟩).trans
+      (le_trans (le_add_of_nonneg_right (holderSemi_nonneg α _ _)) hc_hol.2)
   have hc_h : ∀ x y, x ∈ closedBall x₀ R → y ∈ closedBall x₀ R →
       |c x - c y| ≤ K * ‖x - y‖ ^ α := fun x y hx hy ↦
     (abs_sub_le_holderSemi hα hc_hol.1 hx hy).trans
@@ -4136,84 +4637,25 @@ theorem schauder_interior_variable_coeff {d : ℕ} (hd : 0 < d) {α lam Lam K R 
         exact ⟨max B 0, le_max_right _ _, fun x hx ↦ by
           have h1 : |coordHess i j u x| ≤ B := by simpa [Real.norm_eq_abs] using hB x hx
           exact h1.trans (le_max_left _ _)⟩
-    have hu_h : HasHolderBound α (closedBall x₀ R) u := by
-      choose B1 hB1_nn hB1_bd using hD1_bd
-      set G := ∑ i : Fin d, B1 i
-      have hG_nn : 0 ≤ G := Finset.sum_nonneg fun i _ ↦ hB1_nn i
-      refine ⟨(d : ℝ) * G * (2 * R) ^ (1 - α), by positivity, fun x hx y hy ↦ ?_⟩
-      have hm := Convex.norm_image_sub_le_of_norm_fderiv_le (C := (d : ℝ) * G)
-        (f := u) (s := closedBall x₀ R) (fun w _ ↦ hu.differentiable (by norm_num) w)
-        (fun w hw ↦ ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v ↦ by
-          have hrep : v = ∑ k : Fin d, v.ofLp k • stdBasis d k := by
-            ext k; simp [stdBasis, Pi.single_apply]
-          conv_lhs => rw [hrep, map_sum]
-          calc ‖∑ k : Fin d, fderiv ℝ u w (v.ofLp k • stdBasis d k)‖
-              ≤ ∑ k : Fin d, |v.ofLp k| * |coordDeriv k u w| := by
-                refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun k _ ↦ ?_)
-                rw [map_smul, smul_eq_mul, Real.norm_eq_abs, abs_mul]; rfl
-            _ ≤ ∑ _k : Fin d, ‖v‖ * G := Finset.sum_le_sum fun k _ ↦
-                mul_le_mul (abs_ofLp_le_norm v k)
-                  ((hB1_bd k w hw).trans (Finset.single_le_sum (fun p _ ↦ hB1_nn p) (Finset.mem_univ k)))
-                  (abs_nonneg _) (norm_nonneg v)
-            _ = (d : ℝ) * G * ‖v‖ := by
-                simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-                ring)
-        (convex_closedBall x₀ R) hy hx
-      have hxy : ‖x - y‖ ≤ 2 * R := by
-        rw [mem_closedBall, dist_eq_norm] at hx hy
-        calc ‖x - y‖ = ‖(x - x₀) - (y - x₀)‖ := by congr 1; abel
-          _ ≤ ‖x - x₀‖ + ‖y - x₀‖ := norm_sub_le _ _
-          _ ≤ 2 * R := by linarith
-      have hl : ‖x - y‖ ≤ (2 * R) ^ (1 - α) * ‖x - y‖ ^ α := by
-        calc ‖x - y‖ = ‖x - y‖ ^ (1 - α) * ‖x - y‖ ^ α := by
-              rw [← Real.rpow_add' (norm_nonneg _) (by linarith)]; norm_num
-          _ ≤ (2 * R) ^ (1 - α) * ‖x - y‖ ^ α :=
-              mul_le_mul_of_nonneg_right (Real.rpow_le_rpow (norm_nonneg _) hxy (by linarith))
-                (Real.rpow_nonneg (norm_nonneg _) _)
-      calc |u x - u y| ≤ (d : ℝ) * G * ‖x - y‖ := by simpa [Real.norm_eq_abs] using hm
-        _ ≤ (d : ℝ) * G * ((2 * R) ^ (1 - α) * ‖x - y‖ ^ α) :=
-            mul_le_mul_of_nonneg_left hl (by positivity)
-        _ = (d : ℝ) * G * (2 * R) ^ (1 - α) * ‖x - y‖ ^ α := by ring
     have hD1_h : ∀ i, HasHolderBound α (closedBall x₀ R) (coordDeriv i u) := fun i ↦ by
       choose B2 hB2_nn hB2_bd using hD2_bd
       set G := ∑ k : Fin d, B2 k i
       have hG_nn : 0 ≤ G := Finset.sum_nonneg fun k _ ↦ hB2_nn k i
-      refine ⟨(d : ℝ) * G * (2 * R) ^ (1 - α), by positivity, fun x hx y hy ↦ ?_⟩
-      have hm := Convex.norm_image_sub_le_of_norm_fderiv_le (C := (d : ℝ) * G)
-        (f := coordDeriv i u) (s := closedBall x₀ R)
-        (fun w _ ↦ (contDiff_coordDeriv (m := 1) hu i).differentiable (by norm_num) w)
-        (fun w hw ↦ ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v ↦ by
-          have hrep : v = ∑ k : Fin d, v.ofLp k • stdBasis d k := by
-            ext k; simp [stdBasis, Pi.single_apply]
-          conv_lhs => rw [hrep, map_sum]
-          calc ‖∑ k : Fin d, fderiv ℝ (coordDeriv i u) w (v.ofLp k • stdBasis d k)‖
-              ≤ ∑ k : Fin d, |v.ofLp k| * |coordHess k i u w| := by
-                refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun k _ ↦ ?_)
-                rw [map_smul, smul_eq_mul, Real.norm_eq_abs, abs_mul]; rfl
-            _ ≤ ∑ _k : Fin d, ‖v‖ * G := Finset.sum_le_sum fun k _ ↦
-                mul_le_mul (abs_ofLp_le_norm v k)
-                  ((hB2_bd k i w hw).trans (Finset.single_le_sum (fun p _ ↦ hB2_nn p i) (Finset.mem_univ k)))
-                  (abs_nonneg _) (norm_nonneg v)
-            _ = (d : ℝ) * G * ‖v‖ := by
-                simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-                ring)
-        (convex_closedBall x₀ R) hy hx
-      have hxy : ‖x - y‖ ≤ 2 * R := by
-        rw [mem_closedBall, dist_eq_norm] at hx hy
-        calc ‖x - y‖ = ‖(x - x₀) - (y - x₀)‖ := by congr 1; abel
-          _ ≤ ‖x - x₀‖ + ‖y - x₀‖ := norm_sub_le _ _
-          _ ≤ 2 * R := by linarith
-      have hl : ‖x - y‖ ≤ (2 * R) ^ (1 - α) * ‖x - y‖ ^ α := by
-        calc ‖x - y‖ = ‖x - y‖ ^ (1 - α) * ‖x - y‖ ^ α := by
-              rw [← Real.rpow_add' (norm_nonneg _) (by linarith)]; norm_num
-          _ ≤ (2 * R) ^ (1 - α) * ‖x - y‖ ^ α :=
-              mul_le_mul_of_nonneg_right (Real.rpow_le_rpow (norm_nonneg _) hxy (by linarith))
-                (Real.rpow_nonneg (norm_nonneg _) _)
-      calc |coordDeriv i u x - coordDeriv i u y| ≤ (d : ℝ) * G * ‖x - y‖ := by
-            simpa [Real.norm_eq_abs] using hm
-        _ ≤ (d : ℝ) * G * ((2 * R) ^ (1 - α) * ‖x - y‖ ^ α) :=
-            mul_le_mul_of_nonneg_left hl (by positivity)
-        _ = (d : ℝ) * G * (2 * R) ^ (1 - α) * ‖x - y‖ ^ α := by ring
+      obtain ⟨B, hB_nn, hB_bd⟩ := hD1_bd i
+      exact ⟨2 * B / (2 * R) ^ α + (d : ℝ) * G * (2 * R) ^ (1 - α), by positivity,
+        fun x hx y hy ↦ holder_le_interp_ball hα hα1 (by positivity) hB_nn hG_nn
+          ((contDiff_coordDeriv (m := 1) hu i).differentiable (by norm_num)) hB_bd
+          (fun k w hw ↦ (hB2_bd k i w hw).trans
+            (Finset.single_le_sum (fun p _ ↦ hB2_nn p i) (Finset.mem_univ k))) hx hy⟩
+    have hu_h : HasHolderBound α (closedBall x₀ R) u := by
+      choose B1 hB1_nn hB1_bd using hD1_bd
+      set G := ∑ i : Fin d, B1 i
+      have hG_nn : 0 ≤ G := Finset.sum_nonneg fun i _ ↦ hB1_nn i
+      exact ⟨2 * U / (2 * R) ^ α + (d : ℝ) * G * (2 * R) ^ (1 - α), by positivity,
+        fun x hx y hy ↦ holder_le_interp_ball hα hα1 (by positivity) hU_nn hG_nn
+          (hu.differentiable (by norm_num)) hU_bd
+          (fun k w hw ↦ (hB1_bd k w hw).trans
+            (Finset.single_le_sum (fun p _ ↦ hB1_nn p) (Finset.mem_univ k))) hx hy⟩
     unfold varEllipticOp
     refine hasHolderBound_add (hasHolderBound_add ?_ ?_) ?_
     · refine hasHolderBound_sum Finset.univ fun i _ ↦ hasHolderBound_sum Finset.univ fun j _ ↦ ?_
@@ -4223,26 +4665,10 @@ theorem schauder_interior_variable_coeff {d : ℕ} (hd : 0 < d) {α lam Lam K R 
       obtain ⟨B, hB_nn, hB_bd⟩ := hD1_bd i
       exact hasHolderBound_mul hK hB_nn (hb_sup i) hB_bd (hb_hol i).1 (hD1_h i)
     · exact hasHolderBound_mul hK hU_nn hc_sup hU_bd hc_hol.1 hu_h
-  have hLu_sup : ∀ x ∈ closedBall x₀ R, |varEllipticOp a b c u x| ≤ F := fun x hx ↦ by
-    have hcont : ContinuousOn (varEllipticOp a b c u) (closedBall x₀ R) := by
-      obtain ⟨M, _, hbd⟩ := hLu_H
-      rw [Metric.continuousOn_iff]
-      intro y hy η hη
-      refine ⟨(η / (M + 1)) ^ (1 / α), Real.rpow_pos_of_pos (by positivity) _, fun z hz hdz ↦ ?_⟩
-      rw [Real.dist_eq]
-      have h2 : ‖z - y‖ ^ α < η / (M + 1) := by
-        have hlt := Real.rpow_lt_rpow (norm_nonneg _) (by simpa [dist_eq_norm] using hdz) hα
-        rw [← Real.rpow_mul (by positivity), inv_mul_cancel₀ hα.ne', Real.rpow_one] at hlt
-        exact hlt
-      calc |varEllipticOp a b c u z - varEllipticOp a b c u y|
-          ≤ M * ‖z - y‖ ^ α := hbd z hz y hy
-        _ ≤ (M + 1) * ‖z - y‖ ^ α :=
-            mul_le_mul_of_nonneg_right (by linarith) (Real.rpow_nonneg (norm_nonneg _) _)
-        _ < (M + 1) * (η / (M + 1)) := mul_lt_mul_of_pos_left h2 (by linarith)
-        _ = η := mul_div_cancel₀ η (by linarith)
-    have := le_csSup ((isCompact_closedBall x₀ R).image_of_continuousOn hcont.abs |>.bddAbove)
-      ⟨x, hx, rfl⟩
-    exact this.trans (le_add_of_nonneg_right (holderSemi_nonneg α _ _))
+  have hLu_sup : ∀ x ∈ closedBall x₀ R, |varEllipticOp a b c u x| ≤ F := fun x hx ↦
+    (le_csSup ((isCompact_closedBall x₀ R).image_of_continuousOn
+      (continuousOn_of_hasHolderBound hα hLu_H).abs |>.bddAbove) ⟨x, hx, rfl⟩).trans
+      (le_add_of_nonneg_right (holderSemi_nonneg α _ _))
   have hLu_h : ∀ x y, x ∈ closedBall x₀ R → y ∈ closedBall x₀ R →
       |varEllipticOp a b c u x - varEllipticOp a b c u y| ≤ F * ‖x - y‖ ^ α := fun x y hx hy ↦
     (abs_sub_le_holderSemi hα hLu_H hx hy).trans
@@ -4276,7 +4702,8 @@ theorem schauder_interior_variable_coeff {d : ℕ} (hd : 0 < d) {α lam Lam K R 
           (mul_le_mul_of_nonneg_right
             ((Finset.single_le_sum (f := fun q ↦ holderSemi α (closedBall x₀ s) (coordHess i q u))
               (fun q _ ↦ holderSemi_nonneg α _ _) (Finset.mem_univ j)).trans
-            (Finset.single_le_sum (f := fun p ↦ ∑ q, holderSemi α (closedBall x₀ s) (coordHess p q u))
+            (Finset.single_le_sum
+              (f := fun p ↦ ∑ q, holderSemi α (closedBall x₀ s) (coordHess p q u))
               (fun p _ ↦ Finset.sum_nonneg fun q _ ↦ holderSemi_nonneg α _ _) (Finset.mem_univ i)))
             (Real.rpow_nonneg (norm_nonneg _) _)))
       set M₁ : ℝ := 24 * U / h + 2 * φ s * h ^ (1 + α)
@@ -4294,84 +4721,15 @@ theorem schauder_interior_variable_coeff {d : ℕ} (hd : 0 < d) {α lam Lam K R 
         (div_nonneg (mul_nonneg (by norm_num) hU_nn) (Real.rpow_nonneg hh_pos.le _))
         (mul_nonneg (mul_nonneg (Nat.cast_nonneg d) hM₁_nn) (Real.rpow_nonneg hh_pos.le _))
       have hD1_hol_m : ∀ j x y, x ∈ closedBall x₀ m → y ∈ closedBall x₀ m →
-          |coordDeriv j u x - coordDeriv j u y| ≤ G₁ * ‖x - y‖ ^ α := fun j x y hx hy ↦ by
-        by_cases hxy : ‖x - y‖ ≤ h
-        · have hm := Convex.norm_image_sub_le_of_norm_fderiv_le (C := (d : ℝ) * M₂)
-            (f := coordDeriv j u) (s := closedBall x₀ m)
-            (fun w _ ↦ (contDiff_coordDeriv (m := 1) hu j).differentiable (by norm_num) w)
-            (fun w hw ↦ ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v ↦ by
-              have hrep : v = ∑ k : Fin d, v.ofLp k • stdBasis d k := by
-                ext k; simp [stdBasis, Pi.single_apply]
-              conv_lhs => rw [hrep, map_sum]
-              calc ‖∑ k : Fin d, fderiv ℝ (coordDeriv j u) w (v.ofLp k • stdBasis d k)‖
-                  ≤ ∑ k : Fin d, |v.ofLp k| * |coordHess k j u w| := by
-                    refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun k _ ↦ ?_)
-                    rw [map_smul, smul_eq_mul, Real.norm_eq_abs, abs_mul]; rfl
-                _ ≤ ∑ _k : Fin d, ‖v‖ * M₂ := Finset.sum_le_sum fun k _ ↦
-                    mul_le_mul (abs_ofLp_le_norm v k) (hD2_m k j w hw) (abs_nonneg _) (norm_nonneg v)
-                _ = (d : ℝ) * M₂ * ‖v‖ := by
-                    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-                    ring)
-            (convex_closedBall x₀ m) hy hx
-          have hl : ‖x - y‖ ≤ h ^ (1 - α) * ‖x - y‖ ^ α := by
-            calc ‖x - y‖ = ‖x - y‖ ^ (1 - α) * ‖x - y‖ ^ α := by
-                  rw [← Real.rpow_add' (norm_nonneg _) (by linarith)]; norm_num
-              _ ≤ h ^ (1 - α) * ‖x - y‖ ^ α :=
-                  mul_le_mul_of_nonneg_right (Real.rpow_le_rpow (norm_nonneg _) hxy (by linarith))
-                    (Real.rpow_nonneg (norm_nonneg _) _)
-          calc |coordDeriv j u x - coordDeriv j u y| ≤ (d : ℝ) * M₂ * ‖x - y‖ := by
-                simpa [Real.norm_eq_abs] using hm
-            _ ≤ (d : ℝ) * M₂ * (h ^ (1 - α) * ‖x - y‖ ^ α) :=
-                mul_le_mul_of_nonneg_left hl (by positivity)
-            _ = (d : ℝ) * M₂ * h ^ (1 - α) * ‖x - y‖ ^ α := by ring
-            _ ≤ G₁ * ‖x - y‖ ^ α := mul_le_mul_of_nonneg_right
-                (le_add_of_nonneg_left (by positivity)) (Real.rpow_nonneg (norm_nonneg _) _)
-        · push Not at hxy
-          have hp : h ^ α ≤ ‖x - y‖ ^ α := Real.rpow_le_rpow hh_pos.le hxy.le hα.le
-          calc |coordDeriv j u x - coordDeriv j u y|
-              ≤ |coordDeriv j u x| + |coordDeriv j u y| := abs_sub _ _
-            _ ≤ 2 * M₁ := by linarith [hD1_m j x hx, hD1_m j y hy]
-            _ = 2 * M₁ / h ^ α * h ^ α := by field_simp [(Real.rpow_pos_of_pos hh_pos α).ne']
-            _ ≤ G₁ * ‖x - y‖ ^ α := mul_le_mul (le_add_of_nonneg_right (by positivity)) hp
-                (Real.rpow_nonneg hh_pos.le _) (by positivity)
+          |coordDeriv j u x - coordDeriv j u y| ≤ G₁ * ‖x - y‖ ^ α := fun j x y hx hy ↦
+        holder_le_interp_ball hα hα1 hh_pos hM₁_nn hM₂_nn
+          ((contDiff_coordDeriv (m := 1) hu j).differentiable (by norm_num))
+          (hD1_m j) (fun k w hw ↦ hD2_m k j w hw) hx hy
       have hu_hol_m : ∀ x y, x ∈ closedBall x₀ m → y ∈ closedBall x₀ m →
-          |u x - u y| ≤ G₀ * ‖x - y‖ ^ α := fun x y hx hy ↦ by
-        by_cases hxy : ‖x - y‖ ≤ h
-        · have hm := Convex.norm_image_sub_le_of_norm_fderiv_le (C := (d : ℝ) * M₁)
-            (f := u) (s := closedBall x₀ m) (fun w _ ↦ hu.differentiable (by norm_num) w)
-            (fun w hw ↦ ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v ↦ by
-              have hrep : v = ∑ k : Fin d, v.ofLp k • stdBasis d k := by
-                ext k; simp [stdBasis, Pi.single_apply]
-              conv_lhs => rw [hrep, map_sum]
-              calc ‖∑ k : Fin d, fderiv ℝ u w (v.ofLp k • stdBasis d k)‖
-                  ≤ ∑ k : Fin d, |v.ofLp k| * |coordDeriv k u w| := by
-                    refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun k _ ↦ ?_)
-                    rw [map_smul, smul_eq_mul, Real.norm_eq_abs, abs_mul]; rfl
-                _ ≤ ∑ _k : Fin d, ‖v‖ * M₁ := Finset.sum_le_sum fun k _ ↦
-                    mul_le_mul (abs_ofLp_le_norm v k) (hD1_m k w hw) (abs_nonneg _) (norm_nonneg v)
-                _ = (d : ℝ) * M₁ * ‖v‖ := by
-                    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-                    ring)
-            (convex_closedBall x₀ m) hy hx
-          have hl : ‖x - y‖ ≤ h ^ (1 - α) * ‖x - y‖ ^ α := by
-            calc ‖x - y‖ = ‖x - y‖ ^ (1 - α) * ‖x - y‖ ^ α := by
-                  rw [← Real.rpow_add' (norm_nonneg _) (by linarith)]; norm_num
-              _ ≤ h ^ (1 - α) * ‖x - y‖ ^ α :=
-                  mul_le_mul_of_nonneg_right (Real.rpow_le_rpow (norm_nonneg _) hxy (by linarith))
-                    (Real.rpow_nonneg (norm_nonneg _) _)
-          calc |u x - u y| ≤ (d : ℝ) * M₁ * ‖x - y‖ := by simpa [Real.norm_eq_abs] using hm
-            _ ≤ (d : ℝ) * M₁ * (h ^ (1 - α) * ‖x - y‖ ^ α) :=
-                mul_le_mul_of_nonneg_left hl (by positivity)
-            _ = (d : ℝ) * M₁ * h ^ (1 - α) * ‖x - y‖ ^ α := by ring
-            _ ≤ G₀ * ‖x - y‖ ^ α := mul_le_mul_of_nonneg_right
-                (le_add_of_nonneg_left (by positivity)) (Real.rpow_nonneg (norm_nonneg _) _)
-        · push Not at hxy
-          have hp : h ^ α ≤ ‖x - y‖ ^ α := Real.rpow_le_rpow hh_pos.le hxy.le hα.le
-          calc |u x - u y| ≤ |u x| + |u y| := abs_sub _ _
-            _ ≤ 2 * U := by linarith [hU_bd x (hsub_mR hx), hU_bd y (hsub_mR hy)]
-            _ = 2 * U / h ^ α * h ^ α := by field_simp [(Real.rpow_pos_of_pos hh_pos α).ne']
-            _ ≤ G₀ * ‖x - y‖ ^ α := mul_le_mul (le_add_of_nonneg_right (by positivity)) hp
-                (Real.rpow_nonneg hh_pos.le _) (by positivity)
+          |u x - u y| ≤ G₀ * ‖x - y‖ ^ α := fun x y hx hy ↦
+        holder_le_interp_ball hα hα1 hh_pos hU_nn hM₁_nn
+          (hu.differentiable (by norm_num))
+          (fun w hw ↦ hU_bd w (hsub_mR hw)) hD1_m hx hy
       -- Local frozen-coefficient bound for every `x₁ ∈ closedBall x₀ r`
       set Qrhs : ℝ := (C₁ * F / δ ^ α) +
         C₂ * (U / δ ^ (2 + α) + G₀ / δ ^ 2 + M₁ / δ ^ (1 + α) + G₁ / δ + M₂ / δ ^ α)
@@ -4392,79 +4750,52 @@ theorem schauder_interior_variable_coeff {d : ℕ} (hd : 0 < d) {α lam Lam K R 
               _ ≤ 2 * δ + r := add_le_add hz hx₁
               _ ≤ m := by dsimp [m]; linarith [hδ_le_sr])
       -- Bound `φ(r)` by splitting `‖x - y‖ ≤ δ` (Case 1) vs `‖x - y‖ > δ` (Case 2)
+      have hQ_nn : 0 ≤ Qrhs := by dsimp only [Qrhs]; positivity
+      have hQM_nn : 0 ≤ Qrhs + 2 * M₂ / δ ^ α :=
+        add_nonneg hQ_nn
+          (div_nonneg (mul_nonneg (by norm_num) hM₂_nn) (Real.rpow_nonneg hδ_pos.le α))
+      have hbound_pt : ∀ i j : Fin d,
+          holderSemi α (closedBall x₀ r) (coordHess i j u) ≤ Qrhs + 2 * M₂ / δ ^ α :=
+        fun i j ↦ holderSemi_le_of_bound hQM_nn fun x hx y hy ↦ by
+          by_cases hxy : ‖x - y‖ ≤ δ
+          · let η := radialCutoff x δ (2 * δ)
+            let w : E → ℝ := fun z ↦ η z * u z
+            obtain ⟨hux, huy⟩ := coordHess_eq_cutoff_closedBall hδ_pos hu hxy i j
+            rw [hux, huy]
+            have hw_H : HasHolderBound α Set.univ (coordHess i j w) := (hloc_w x hx).2 i j
+            have hle_Q : holderSemi α Set.univ (coordHess i j w) ≤ Qrhs :=
+              ((Finset.single_le_sum (f := fun q ↦ holderSemi α Set.univ (coordHess i q w))
+                (fun q _ ↦ holderSemi_nonneg α _ _) (Finset.mem_univ j)).trans
+              (Finset.single_le_sum (f := fun p ↦ ∑ q, holderSemi α Set.univ (coordHess p q w))
+                (fun p _ ↦ Finset.sum_nonneg fun q _ ↦ holderSemi_nonneg α _ _)
+                (Finset.mem_univ i))).trans (hloc_w x hx).1
+            calc |coordHess i j w x - coordHess i j w y|
+                ≤ holderSemi α Set.univ (coordHess i j w) * ‖x - y‖ ^ α :=
+                  abs_sub_le_holderSemi hα hw_H (mem_univ x) (mem_univ y)
+              _ ≤ (Qrhs + 2 * M₂ / δ ^ α) * ‖x - y‖ ^ α :=
+                  mul_le_mul_of_nonneg_right
+                    (hle_Q.trans (le_add_of_nonneg_right
+                      (div_nonneg (mul_nonneg (by norm_num) hM₂_nn)
+                        (Real.rpow_nonneg hδ_pos.le α))))
+                    (Real.rpow_nonneg (norm_nonneg _) _)
+          · push Not at hxy
+            have hp : δ ^ α ≤ ‖x - y‖ ^ α := Real.rpow_le_rpow hδ_pos.le hxy.le hα.le
+            have hxm : x ∈ closedBall x₀ m :=
+              closedBall_subset_closedBall (by dsimp [m]; linarith only [hrs]) hx
+            have hym : y ∈ closedBall x₀ m :=
+              closedBall_subset_closedBall (by dsimp [m]; linarith only [hrs]) hy
+            calc |coordHess i j u x - coordHess i j u y|
+                ≤ |coordHess i j u x| + |coordHess i j u y| := abs_sub _ _
+              _ ≤ 2 * M₂ := by linarith only [hD2_m i j x hxm, hD2_m i j y hym]
+              _ = 2 * M₂ / δ ^ α * δ ^ α := by field_simp [(Real.rpow_pos_of_pos hδ_pos α).ne']
+              _ ≤ (Qrhs + 2 * M₂ / δ ^ α) * ‖x - y‖ ^ α :=
+                  mul_le_mul (le_add_of_nonneg_left hQ_nn) hp
+                    (Real.rpow_nonneg hδ_pos.le _) hQM_nn
       have hφ_le_Q : φ r ≤ (d : ℝ) ^ 2 * (Qrhs + 2 * M₂ / δ ^ α) := by
         unfold φ hessHolderSemi
         calc ∑ i : Fin d, ∑ j : Fin d, holderSemi α (closedBall x₀ r) (coordHess i j u)
-            ≤ ∑ _i : Fin d, ∑ _j : Fin d, (Qrhs + 2 * M₂ / δ ^ α) := by
-              refine Finset.sum_le_sum fun i _ ↦ Finset.sum_le_sum fun j _ ↦ ?_
-              refine holderSemi_le_of_bound (by positivity) fun x hx y hy ↦ ?_
-              by_cases hxy : ‖x - y‖ ≤ δ
-              · let η := radialCutoff x δ (2 * δ)
-                let w : E → ℝ := fun z ↦ η z * u z
-                have hw_eq : ∀ z ∈ ball x δ, w z = u z := fun z hz ↦ by
-                  dsimp [w, η]
-                  rw [radialCutoff_eq_one ⟨hδ_pos.le, by linarith⟩ (ball_subset_closedBall hz), one_mul]
-                have hpt_eq : ∀ z ∈ ball x δ, coordHess i j w z = coordHess i j u z := fun z hz ↦ by
-                  have h1 : coordDeriv j w =ᶠ[𝓝 z] coordDeriv j u := by
-                    filter_upwards [isOpen_ball.mem_nhds hz] with p hp
-                    have hev : w =ᶠ[𝓝 p] u := by
-                      filter_upwards [isOpen_ball.mem_nhds hp] with q hq; exact hw_eq q hq
-                    change fderiv ℝ w p (stdBasis d j) = fderiv ℝ u p (stdBasis d j)
-                    rw [hev.fderiv_eq]
-                  change fderiv ℝ (coordDeriv j w) z (stdBasis d i) = _
-                  rw [h1.fderiv_eq]; rfl
-                have hux : coordHess i j u x = coordHess i j w x :=
-                  (hpt_eq x (mem_ball_self hδ_pos)).symm
-                have huy : coordHess i j u y = coordHess i j w y := by
-                  by_cases hlt : ‖x - y‖ < δ
-                  · exact (hpt_eq y (by rwa [mem_ball, dist_eq_norm, norm_sub_rev])).symm
-                  · have hcont_w : Continuous (coordHess i j w) :=
-                      (contDiff_coordHess (m := 0)
-                        (by simpa using (radialCutoff_contDiff x δ (2 * δ) |>.of_le (by simp)).mul hu)
-                        i j).continuous
-                    have hcont_u : Continuous (coordHess i j u) :=
-                      (contDiff_coordHess (m := 0) (by simpa using hu) i j).continuous
-                    have hseq : Tendsto (fun n : ℕ ↦ x + (1 - ((n : ℝ) + 2)⁻¹) • (y - x)) atTop (𝓝 y) := by
-                      have h1 : Tendsto (fun n : ℕ ↦ (1 : ℝ) - ((n : ℝ) + 2)⁻¹) atTop (𝓝 1) := by
-                        simpa using tendsto_const_nhds.sub
-                          ((tendsto_one_div_add_atTop_nhds_zero_nat.comp
-                            (tendsto_add_atTop_nat 1)).congr fun n ↦ by push_cast; simp [one_div]; ring)
-                      simpa using tendsto_const_nhds.add (h1.smul tendsto_const_nhds)
-                    have hmem_s : ∀ n : ℕ, x + (1 - ((n : ℝ) + 2)⁻¹) • (y - x) ∈ ball x δ := fun n ↦ by
-                      rw [mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul,
-                        Real.norm_of_nonneg (by
-                          have : ((n : ℝ) + 2)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (by linarith [Nat.cast_nonneg (α := ℝ) n])
-                          linarith),
-                        norm_sub_rev]
-                      have hpos : 0 < ((n : ℝ) + 2)⁻¹ := by positivity
-                      nlinarith [hxy, hδ_pos]
-                    exact tendsto_nhds_unique ((hcont_u.tendsto y).comp hseq)
-                      (((hcont_w.tendsto y).comp hseq).congr fun n ↦ (hpt_eq _ (hmem_s n)).symm)
-                rw [hux, huy]
-                have hw_H : HasHolderBound α Set.univ (coordHess i j w) := (hloc_w x hx).2 i j
-                have hle_Q : holderSemi α Set.univ (coordHess i j w) ≤ Qrhs :=
-                  ((Finset.single_le_sum (f := fun q ↦ holderSemi α Set.univ (coordHess i q w))
-                    (fun q _ ↦ holderSemi_nonneg α _ _) (Finset.mem_univ j)).trans
-                  (Finset.single_le_sum (f := fun p ↦ ∑ q, holderSemi α Set.univ (coordHess p q w))
-                    (fun p _ ↦ Finset.sum_nonneg fun q _ ↦ holderSemi_nonneg α _ _)
-                    (Finset.mem_univ i))).trans (hloc_w x hx).1
-                calc |coordHess i j w x - coordHess i j w y|
-                    ≤ holderSemi α Set.univ (coordHess i j w) * ‖x - y‖ ^ α :=
-                      abs_sub_le_holderSemi hα hw_H (mem_univ x) (mem_univ y)
-                  _ ≤ (Qrhs + 2 * M₂ / δ ^ α) * ‖x - y‖ ^ α :=
-                      mul_le_mul_of_nonneg_right (by linarith [show 0 ≤ 2 * M₂ / δ ^ α by positivity])
-                        (Real.rpow_nonneg (norm_nonneg _) _)
-              · push Not at hxy
-                have hp : δ ^ α ≤ ‖x - y‖ ^ α := Real.rpow_le_rpow hδ_pos.le hxy.le hα.le
-                have hxm : x ∈ closedBall x₀ m := closedBall_subset_closedBall (by linarith) hx
-                have hym : y ∈ closedBall x₀ m := closedBall_subset_closedBall (by linarith) hy
-                calc |coordHess i j u x - coordHess i j u y|
-                    ≤ |coordHess i j u x| + |coordHess i j u y| := abs_sub _ _
-                  _ ≤ 2 * M₂ := by linarith [hD2_m i j x hxm, hD2_m i j y hym]
-                  _ = 2 * M₂ / δ ^ α * δ ^ α := by field_simp [(Real.rpow_pos_of_pos hδ_pos α).ne']
-                  _ ≤ (Qrhs + 2 * M₂ / δ ^ α) * ‖x - y‖ ^ α :=
-                      mul_le_mul (le_add_of_nonneg_left (by positivity)) hp
-                        (Real.rpow_nonneg hδ_pos.le _) (by positivity)
+            ≤ ∑ _i : Fin d, ∑ _j : Fin d, (Qrhs + 2 * M₂ / δ ^ α) :=
+              Finset.sum_le_sum fun i _ ↦ Finset.sum_le_sum fun j _ ↦ hbound_pt i j
           _ = (d : ℝ) ^ 2 * (Qrhs + 2 * M₂ / δ ^ α) := by
               simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; ring
       -- Substitute `M₁, M₂, G₁, G₀` in terms of `h = ε * δ` and apply `C_tot * ε^α ≤ 1/2`!
@@ -4473,7 +4804,9 @@ theorem schauder_interior_variable_coeff {d : ℕ} (hd : 0 < d) {α lam Lam K R 
           dsimp [δ]
           rcases min_cases ρ₀ ((s - r) / 4) with ⟨heq, _⟩ | ⟨heq, _⟩
           · rw [heq]; linarith [show 0 ≤ 4 / (s - r) by positivity]
-          · rw [heq, show 1 / ((s - r) / 4) = 4 / (s - r) by ring]
+          · rw [heq, show 1 / ((s - r) / 4) = 4 / (s - r) by
+              have hne : s - r ≠ 0 := by linarith only [hrs]
+              field_simp [hne]]
             linarith [show 0 ≤ 1 / ρ₀ by positivity]
         have hm_le : 1 / δ ≤ 2 * max (1 / ρ₀) (4 / (s - r)) := by
           linarith [le_max_left (1 / ρ₀) (4 / (s - r)), le_max_right (1 / ρ₀) (4 / (s - r))]
@@ -4489,94 +4822,11 @@ theorem schauder_interior_variable_coeff {d : ℕ} (hd : 0 < d) {α lam Lam K R 
             Real.rpow_neg (by linarith : 0 ≤ s - r), div_eq_mul_inv]
           linarith [show 0 ≤ 1 / ρ₀ ^ γ by positivity]
       -- Combine into `φ r ≤ (1 / 2) * φ s + C_A (F + U) (s - r)^{-γ} + C_B (F + U)`
-      have hfin_step : φ r ≤ C_tot * (ε ^ α * φ s + (F + U) / (ε ^ 2 * δ ^ γ)) := by
-        have hM2_s : M₂ / δ ^ α = 192 * U / (ε ^ 2 * δ ^ γ) + 5 * ε ^ α * φ s := by
-          dsimp [M₂, h, γ]
-          rw [mul_pow, Real.mul_rpow hε_pos.le hδ_pos.le, Real.rpow_add hδ_pos, Real.rpow_two]
-          field_simp [hε_pos.ne', hδ_pos.ne', (Real.rpow_pos_of_pos hδ_pos α).ne']; ring
-        have hM1_s : M₁ / δ ^ (1 + α) = 24 * U / (ε * δ ^ γ) + 2 * ε ^ (1 + α) * φ s := by
-          dsimp [M₁, h, γ]
-          rw [Real.mul_rpow hε_pos.le hδ_pos.le, Real.rpow_add hδ_pos,
-            Real.rpow_add hδ_pos, Real.rpow_one, Real.rpow_add hδ_pos, Real.rpow_two]
-          field_simp [hε_pos.ne', hδ_pos.ne', (Real.rpow_pos_of_pos hδ_pos α).ne']; ring
-        have hG1_s : G₁ / δ =
-            (48 + 192 * (d : ℝ)) * U / (ε ^ (1 + α) * δ ^ γ) + (4 + 5 * (d : ℝ)) * ε * φ s := by
-          dsimp [G₁, M₁, M₂, h, γ]
-          rw [mul_pow, Real.mul_rpow hε_pos.le hδ_pos.le, Real.mul_rpow hε_pos.le hδ_pos.le,
-            Real.mul_rpow hε_pos.le hδ_pos.le, Real.mul_rpow hε_pos.le hδ_pos.le,
-            Real.rpow_add hδ_pos, Real.rpow_two, Real.rpow_add hδ_pos, Real.rpow_one,
-            Real.rpow_sub hδ_pos, Real.rpow_one, Real.rpow_add hε_pos, Real.rpow_one,
-            Real.rpow_sub hε_pos, Real.rpow_one]
-          field_simp [hε_pos.ne', hδ_pos.ne', (Real.rpow_pos_of_pos hε_pos α).ne',
-            (Real.rpow_pos_of_pos hδ_pos α).ne']; ring
-        have hG0_s : G₀ / δ ^ 2 =
-            (2 / ε ^ α + 24 * (d : ℝ) / ε ^ α) * U / δ ^ γ + 2 * (d : ℝ) * ε ^ 2 * φ s := by
-          dsimp [G₀, M₁, h, γ]
-          rw [Real.mul_rpow hε_pos.le hδ_pos.le, Real.mul_rpow hε_pos.le hδ_pos.le,
-            Real.mul_rpow hε_pos.le hδ_pos.le, Real.rpow_add hδ_pos, Real.rpow_two,
-            Real.rpow_add hδ_pos, Real.rpow_one, Real.rpow_sub hδ_pos, Real.rpow_one,
-            Real.rpow_add hε_pos, Real.rpow_one, Real.rpow_sub hε_pos, Real.rpow_one]
-          field_simp [hε_pos.ne', hδ_pos.ne', (Real.rpow_pos_of_pos hε_pos α).ne',
-            (Real.rpow_pos_of_pos hδ_pos α).ne']; ring
-        have hε_a1 : ε ^ (1 + α) ≤ ε ^ α := by
-          rw [Real.rpow_add hε_pos, Real.rpow_one]
-          exact mul_le_of_le_one_left (Real.rpow_nonneg hε_pos.le _) hε_le1
-        have hε_1 : ε ≤ ε ^ α := by
-          calc ε = ε ^ (1 : ℝ) := (Real.rpow_one ε).symm
-            _ ≤ ε ^ α := Real.rpow_le_rpow_of_exponent_ge hε_pos hε_le1 hα1.le
-        have hε_2 : ε ^ 2 ≤ ε ^ α := by
-          calc ε ^ 2 = ε ^ (2 : ℝ) := (Real.rpow_two ε).symm
-            _ ≤ ε ^ α := Real.rpow_le_rpow_of_exponent_ge hε_pos hε_le1 (by linarith)
-        have hε_inv1 : ε ^ 2 ≤ ε := by nlinarith
-        have hε_inv1a : ε ^ 2 ≤ ε ^ (1 + α) := by
-          calc ε ^ 2 = ε ^ (2 : ℝ) := (Real.rpow_two ε).symm
-            _ ≤ ε ^ (1 + α) := Real.rpow_le_rpow_of_exponent_ge hε_pos hε_le1 (by linarith)
-        have hε_inva : ε ^ 2 ≤ ε ^ α := hε_2
-        have hF_d : F / δ ^ α ≤ (1 + R) ^ 2 * (F / (ε ^ 2 * δ ^ γ)) := by
-          have h1 := hδ_pow (p := α) (q := γ) (by dsimp [γ]; linarith)
-          rw [show γ - α = 2 by dsimp [γ]; ring, Real.rpow_two] at h1
-          calc F / δ ^ α = F * (1 / δ ^ α) := by ring
-            _ ≤ F * ((1 + R) ^ 2 / δ ^ γ) := mul_le_mul_of_nonneg_left h1 hF_nn
-            _ ≤ F * ((1 + R) ^ 2 / (ε ^ 2 * δ ^ γ)) := by
-                gcongr
-                exact mul_le_of_le_one_left (Real.rpow_nonneg hδ_pos.le _) (by nlinarith)
-            _ = (1 + R) ^ 2 * (F / (ε ^ 2 * δ ^ γ)) := by ring
-        calc φ r ≤ (d : ℝ) ^ 2 * (Qrhs + 2 * M₂ / δ ^ α) := hφ_le_Q
-          _ ≤ C_tot * (ε ^ α * φ s + (F + U) / (ε ^ 2 * δ ^ γ)) := by
-              rw [hM2_s, show 2 * M₂ / δ ^ α = 2 * (M₂ / δ ^ α) by ring, hM2_s] at *
-              have hU_e : 0 ≤ U / (ε ^ 2 * δ ^ γ) := by positivity
-              have hF_e : 0 ≤ F / (ε ^ 2 * δ ^ γ) := by positivity
-              have h1 : U / δ ^ γ ≤ U / (ε ^ 2 * δ ^ γ) := by
-                gcongr; exact mul_le_of_le_one_left (Real.rpow_nonneg hδ_pos.le _) (by nlinarith)
-              have h2 : U / (ε * δ ^ γ) ≤ U / (ε ^ 2 * δ ^ γ) := by
-                gcongr
-              have h3 : U / (ε ^ (1 + α) * δ ^ γ) ≤ U / (ε ^ 2 * δ ^ γ) := by
-                gcongr
-              have h4 : U / (ε ^ α * δ ^ γ) ≤ U / (ε ^ 2 * δ ^ γ) := by
-                gcongr
-              have hM2_bd : M₂ / δ ^ α ≤ 192 * (U / (ε ^ 2 * δ ^ γ)) + 5 * (ε ^ α * φ s) := by
-                rw [hM2_s]; ring_nf; exact le_rfl
-              have hM1_bd : M₁ / δ ^ (1 + α) ≤ 24 * (U / (ε ^ 2 * δ ^ γ)) + 2 * (ε ^ α * φ s) := by
-                rw [hM1_s]; nlinarith [h2, hε_a1, hφs_nn]
-              have hG1_bd : G₁ / δ ≤ (48 + 192 * (d : ℝ)) * (U / (ε ^ 2 * δ ^ γ)) +
-                  (4 + 5 * (d : ℝ)) * (ε ^ α * φ s) := by
-                rw [hG1_s]; nlinarith [h3, hε_1, hφs_nn, hd_pos]
-              have hG0_bd : G₀ / δ ^ 2 ≤ (2 + 24 * (d : ℝ)) * (U / (ε ^ 2 * δ ^ γ)) +
-                  2 * (d : ℝ) * (ε ^ α * φ s) := by
-                rw [hG0_s]; nlinarith [h4, hε_2, hφs_nn, hd_pos]
-              have hQ_bd : Qrhs ≤ C₁ * (1 + R) ^ 2 * (F / (ε ^ 2 * δ ^ γ)) +
-                  C₂ * (267 + 216 * (d : ℝ)) * (U / (ε ^ 2 * δ ^ γ)) +
-                  C₂ * (9 + 7 * (d : ℝ)) * (ε ^ α * φ s) := by
-                dsimp only [Qrhs]
-                nlinarith [hF_d, h1, hM2_bd, hM1_bd, hG1_bd, hG0_bd, hC₀_pos, hMζ_pos]
-              have hC_ge : (d : ℝ) ^ 2 * (C₁ * (1 + R) ^ 2 +
-                  C₂ * (267 + 216 * (d : ℝ)) + 384) ≤ C_tot := by
-                dsimp only [C_tot]; nlinarith [le_max_right (1 : ℝ) _, hC₀_pos, hMζ_pos, hd_pos, hK, hR]
-              have hC_ge2 : (d : ℝ) ^ 2 * (C₂ * (9 + 7 * (d : ℝ)) + 10) ≤ C_tot := by
-                dsimp only [C_tot]; nlinarith [le_max_right (1 : ℝ) _, hC₀_pos, hMζ_pos, hd_pos, hK, hR]
-              nlinarith [hQ_bd, hM2_bd, hC_ge, hC_ge2, hU_e, hF_e, hε_pos, hφs_nn]
-      calc φ r ≤ C_tot * ε ^ α * φ s + C_tot / ε ^ 2 * (F + U) * (1 / δ ^ γ) := by
-            linarith [hfin_step]
+      have hfin_step :=
+        schauder_combine_step hd hα hα1 hK hR hC₀_pos hMζ_pos
+          hε_pos hε_le1 hδ_pos hδ_le_R hF_nn hU_nn hφs_nn hφ_le_Q
+      calc φ r ≤ C_tot * ε ^ α * φ s + C_tot / ε ^ 2 * (F + U) * (1 / δ ^ γ) :=
+            hfin_step.trans_eq (by dsimp only [C_tot, γ]; ring)
         _ ≤ (1 / 2 : ℝ) * φ s + C_tot / ε ^ 2 * (F + U) *
               (2 ^ γ * (1 / ρ₀ ^ γ + 4 ^ γ * (s - r) ^ (-γ))) := by
             refine add_le_add (mul_le_mul_of_nonneg_right hε_small hφs_nn)
@@ -4593,6 +4843,329 @@ theorem schauder_interior_variable_coeff {d : ℕ} (hd : 0 < d) {α lam Lam K R 
       ≤ C_G * (C_A * (F + U) * (R / 2) ^ (-γ) + C_B * (F + U)) := hg
     _ = C_G * (C_A * (R / 2) ^ (-γ) + C_B) * (F + U) := by ring
     _ ≤ C_fin * (F + U) := mul_le_mul_of_nonneg_right (le_max_right _ _) (add_nonneg hF_nn hU_nn)
+
+/-- **Local variable-coefficient interior Schauder `C^{2,α}` estimate** assuming only
+`ContDiffOn ℝ 2 u (ball x₀ R)` (no global smoothness on `ℝ^d`): extends `u` smoothly to `ℝ^d`
+via `radialCutoff x₀ (3 * R / 4) (7 * R / 8)` and applies `schauder_interior_variable_coeff`
+on `closedBall x₀ (2 * R / 3) ⊆ ball x₀ (3 * R / 4)`. -/
+@[main_result, cite evans2010 "Section 6.3 (Energy estimates)" (relation := adapted)]
+theorem schauder_interior_variable_coeff_local {d : ℕ} (hd : 0 < d) {α lam Lam K R : ℝ}
+    (hα : 0 < α) (hα1 : α < 1) (hlam : 0 < lam) (hlamLam : lam ≤ Lam) (hK : 0 ≤ K) (hR : 0 < R)
+    {a : Fin d → Fin d → EuclideanSpace ℝ (Fin d) → ℝ}
+    {b : Fin d → EuclideanSpace ℝ (Fin d) → ℝ}
+    {c : EuclideanSpace ℝ (Fin d) → ℝ}
+    {x₀ : EuclideanSpace ℝ (Fin d)}
+    (ha_ell : ∀ x ∈ closedBall x₀ R, IsUniformEllipticMat lam Lam (fun i j ↦ a i j x))
+    (ha_hol : ∀ i j, HasHolderBound α (closedBall x₀ R) (a i j) ∧
+      holderNorm α (closedBall x₀ R) (a i j) ≤ K)
+    (hb_hol : ∀ i, HasHolderBound α (closedBall x₀ R) (b i) ∧
+      holderNorm α (closedBall x₀ R) (b i) ≤ K)
+    (hc_hol : HasHolderBound α (closedBall x₀ R) c ∧
+      holderNorm α (closedBall x₀ R) c ≤ K) :
+    ∃ C : ℝ, 0 < C ∧ ∀ u : EuclideanSpace ℝ (Fin d) → ℝ, ContDiffOn ℝ 2 u (ball x₀ R) →
+      (∀ i j, HasHolderBound α (closedBall x₀ (2 * R / 3)) (coordHess i j u)) →
+      hessHolderSemi α (closedBall x₀ (R / 3)) u ≤
+        C * (holderNorm α (closedBall x₀ (2 * R / 3)) (varEllipticOp a b c u) +
+          supNormOn (closedBall x₀ (2 * R / 3)) u) := by
+  set R₁ : ℝ := 2 * R / 3
+  set R₂ : ℝ := 3 * R / 4
+  set R₃ : ℝ := 7 * R / 8
+  have hsub1 : closedBall x₀ R₁ ⊆ closedBall x₀ R :=
+    closedBall_subset_closedBall (by dsimp [R₁]; linarith)
+  have hnorm_sub : ∀ {f : EuclideanSpace ℝ (Fin d) → ℝ},
+      HasHolderBound α (closedBall x₀ R) f →
+      HasHolderBound α (closedBall x₀ R₁) f ∧
+      holderNorm α (closedBall x₀ R₁) f ≤ holderNorm α (closedBall x₀ R) f := fun {f} hf ↦ by
+    obtain ⟨M, hM, hbd⟩ := hf
+    have hf1 : HasHolderBound α (closedBall x₀ R₁) f :=
+      ⟨M, hM, fun x hx y hy ↦ hbd x (hsub1 hx) y (hsub1 hy)⟩
+    have hcont : ContinuousOn f (closedBall x₀ R) := continuousOn_of_hasHolderBound hα ⟨M, hM, hbd⟩
+    have hsup_le : supNormOn (closedBall x₀ R₁) f ≤ supNormOn (closedBall x₀ R) f := by
+      unfold supNormOn
+      refine csSup_le_csSup
+        ((isCompact_closedBall x₀ R).image_of_continuousOn hcont.abs).bddAbove
+        ⟨|f x₀|, x₀, mem_closedBall_self (by dsimp [R₁]; linarith), rfl⟩
+        (Set.image_mono hsub1)
+    have hsemi_le : holderSemi α (closedBall x₀ R₁) f ≤ holderSemi α (closedBall x₀ R) f :=
+      holderSemi_mono hα hsub1 ⟨M, hM, hbd⟩
+    exact ⟨hf1, add_le_add hsup_le hsemi_le⟩
+  obtain ⟨C, hC_pos, hmain⟩ := schauder_interior_variable_coeff hd hα hα1 hlam hlamLam hK
+    (show 0 < R₁ by dsimp [R₁]; linarith)
+    (fun x hx ↦ ha_ell x (hsub1 hx))
+    (fun i j ↦ ⟨(hnorm_sub (ha_hol i j).1).1,
+      (hnorm_sub (ha_hol i j).1).2.trans (ha_hol i j).2⟩)
+    (fun i ↦ ⟨(hnorm_sub (hb_hol i).1).1,
+      (hnorm_sub (hb_hol i).1).2.trans (hb_hol i).2⟩)
+    ⟨(hnorm_sub hc_hol.1).1, (hnorm_sub hc_hol.1).2.trans hc_hol.2⟩
+  refine ⟨C, hC_pos, fun u hu hu_H ↦ ?_⟩
+  let η := radialCutoff x₀ R₂ R₃
+  let uExt : EuclideanSpace ℝ (Fin d) → ℝ := fun z ↦ η z * u z
+  have hη_c2 : ContDiff ℝ 2 η := (radialCutoff_contDiff x₀ R₂ R₃).of_le (by simp)
+  have huExt_c2 : ContDiff ℝ 2 uExt := by
+    rw [contDiff_iff_contDiffAt]
+    intro z
+    by_cases hz : z ∈ ball x₀ R
+    · exact hη_c2.contDiffAt.mul (hu.contDiffAt (isOpen_ball.mem_nhds hz))
+    · have hgt : R₃ < ‖z - x₀‖ := by
+        rw [mem_ball, dist_eq_norm, not_lt] at hz
+        dsimp [R₃]; linarith
+      have hopen : IsOpen {p : EuclideanSpace ℝ (Fin d) | R₃ < ‖p - x₀‖} :=
+        isOpen_lt continuous_const (continuous_id.sub continuous_const).norm
+      have hev : uExt =ᶠ[𝓝 z] fun _ ↦ (0 : ℝ) := by
+        filter_upwards [hopen.mem_nhds hgt] with p hp
+        dsimp [uExt, η]
+        rw [radialCutoff_eq_zero ⟨by dsimp [R₂]; linarith, by dsimp [R₂, R₃]; linarith⟩
+          hp.le, zero_mul]
+      exact contDiffAt_const.congr_of_eventuallyEq hev
+  have heq_ball : ∀ z ∈ ball x₀ R₂, uExt z = u z := fun z hz ↦ by
+    dsimp [uExt, η]
+    rw [radialCutoff_eq_one ⟨by dsimp [R₂]; linarith, by dsimp [R₂, R₃]; linarith⟩
+      (ball_subset_closedBall hz), one_mul]
+  have hd1_eq : ∀ j z, z ∈ ball x₀ R₂ → coordDeriv j uExt z = coordDeriv j u z := fun j z hz ↦ by
+    have hev : uExt =ᶠ[𝓝 z] u := by
+      filter_upwards [isOpen_ball.mem_nhds hz] with p hp; exact heq_ball p hp
+    change fderiv ℝ uExt z (stdBasis d j) = fderiv ℝ u z (stdBasis d j)
+    rw [hev.fderiv_eq]
+  have hd2_eq : ∀ i j z, z ∈ ball x₀ R₂ → coordHess i j uExt z = coordHess i j u z :=
+    fun i j z hz ↦ by
+      have hev : coordDeriv j uExt =ᶠ[𝓝 z] coordDeriv j u := by
+        filter_upwards [isOpen_ball.mem_nhds hz] with p hp; exact hd1_eq j p hp
+      change fderiv ℝ (coordDeriv j uExt) z (stdBasis d i) = _
+      rw [hev.fderiv_eq]; rfl
+  have hsub12 : closedBall x₀ R₁ ⊆ ball x₀ R₂ := fun z hz ↦ by
+    rw [mem_closedBall, dist_eq_norm] at hz
+    rw [mem_ball, dist_eq_norm]
+    dsimp [R₁, R₂] at hz ⊢; linarith
+  have huExt_H : ∀ i j, HasHolderBound α (closedBall x₀ R₁) (coordHess i j uExt) := fun i j ↦ by
+    obtain ⟨M, hM, hbd⟩ := hu_H i j
+    refine ⟨M, hM, fun x hx y hy ↦ ?_⟩
+    rw [hd2_eq i j x (hsub12 hx), hd2_eq i j y (hsub12 hy)]
+    exact hbd x hx y hy
+  have hres := hmain uExt huExt_c2 huExt_H
+  have hR_half : R₁ / 2 = R / 3 := by dsimp [R₁]; ring
+  rw [hR_half] at hres
+  have hsub_h2 : closedBall x₀ (R / 3) ⊆ ball x₀ R₂ := fun z hz ↦ by
+    rw [mem_closedBall, dist_eq_norm] at hz
+    rw [mem_ball, dist_eq_norm]
+    dsimp [R₂]; linarith
+  have hlhs_eq : hessHolderSemi α (closedBall x₀ (R / 3)) u =
+      hessHolderSemi α (closedBall x₀ (R / 3)) uExt := by
+    unfold hessHolderSemi holderSemi
+    refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
+    congr 1; ext q; constructor <;>
+    · rintro ⟨x, hx, y, hy, hxy, rfl⟩
+      refine ⟨x, hx, y, hy, hxy, ?_⟩
+      simp [hd2_eq i j x (hsub_h2 hx), hd2_eq i j y (hsub_h2 hy)]
+  have hsup_eq : supNormOn (closedBall x₀ R₁) uExt = supNormOn (closedBall x₀ R₁) u := by
+    unfold supNormOn; congr 1; ext t; constructor <;>
+    · rintro ⟨x, hx, rfl⟩; exact ⟨x, hx, by simp [heq_ball x (hsub12 hx)]⟩
+  have hLop_eq : ∀ x ∈ closedBall x₀ R₁,
+      varEllipticOp a b c uExt x = varEllipticOp a b c u x := fun x hx ↦ by
+    unfold varEllipticOp
+    simp_rw [hd2_eq _ _ x (hsub12 hx), hd1_eq _ x (hsub12 hx), heq_ball x (hsub12 hx)]
+  have hnorm_eq : holderNorm α (closedBall x₀ R₁) (varEllipticOp a b c uExt) =
+      holderNorm α (closedBall x₀ R₁) (varEllipticOp a b c u) := by
+    unfold holderNorm supNormOn holderSemi
+    congr 1
+    · congr 1; ext t; constructor <;>
+      · rintro ⟨x, hx, rfl⟩; exact ⟨x, hx, by simp [hLop_eq x hx]⟩
+    · congr 1; ext q; constructor <;>
+      · rintro ⟨x, hx, y, hy, hxy, rfl⟩
+        exact ⟨x, hx, y, hy, hxy, by simp [hLop_eq x hx, hLop_eq y hy]⟩
+  rwa [hlhs_eq, ← hsup_eq, ← hnorm_eq]
+
+/-- **Full interior `C^{2,α}` Schauder norm estimate (local `ContDiffOn` version)**:
+bounds `‖u‖_{C⁰} + ‖Du‖_{C⁰} + [Du]_{C^{0,α}} + ‖D²u‖_{C⁰} + [D²u]_{C^{0,α}}` on
+`closedBall x₀ (R / 4)` by `C * (‖Lu‖_{C^{0,α}(B_{2R/3})} + ‖u‖_{C⁰(B_{2R/3})})`,
+combining `schauder_interior_variable_coeff_local` with `interp_ball_C2alpha`. -/
+@[main_result, cite evans2010 "Section 6.3 (Energy estimates)" (relation := adapted)]
+theorem schauder_interior_variable_coeff_full {d : ℕ} (hd : 0 < d) {α lam Lam K R : ℝ}
+    (hα : 0 < α) (hα1 : α < 1) (hlam : 0 < lam) (hlamLam : lam ≤ Lam) (hK : 0 ≤ K) (hR : 0 < R)
+    {a : Fin d → Fin d → EuclideanSpace ℝ (Fin d) → ℝ}
+    {b : Fin d → EuclideanSpace ℝ (Fin d) → ℝ}
+    {c : EuclideanSpace ℝ (Fin d) → ℝ}
+    {x₀ : EuclideanSpace ℝ (Fin d)}
+    (ha_ell : ∀ x ∈ closedBall x₀ R, IsUniformEllipticMat lam Lam (fun i j ↦ a i j x))
+    (ha_hol : ∀ i j, HasHolderBound α (closedBall x₀ R) (a i j) ∧
+      holderNorm α (closedBall x₀ R) (a i j) ≤ K)
+    (hb_hol : ∀ i, HasHolderBound α (closedBall x₀ R) (b i) ∧
+      holderNorm α (closedBall x₀ R) (b i) ≤ K)
+    (hc_hol : HasHolderBound α (closedBall x₀ R) c ∧
+      holderNorm α (closedBall x₀ R) c ≤ K) :
+    ∃ C : ℝ, 0 < C ∧ ∀ u : EuclideanSpace ℝ (Fin d) → ℝ, ContDiffOn ℝ 2 u (ball x₀ R) →
+      (∀ i j, HasHolderBound α (closedBall x₀ (2 * R / 3)) (coordHess i j u)) →
+      supNormOn (closedBall x₀ (R / 4)) u +
+        gradSupNorm (closedBall x₀ (R / 4)) u +
+        gradHolderSemi α (closedBall x₀ (R / 4)) u +
+        hessSupNorm (closedBall x₀ (R / 4)) u +
+        hessHolderSemi α (closedBall x₀ (R / 4)) u ≤
+        C * (holderNorm α (closedBall x₀ (2 * R / 3)) (varEllipticOp a b c u) +
+          supNormOn (closedBall x₀ (2 * R / 3)) u) := by
+  obtain ⟨C₀, hC₀_pos, hloc⟩ :=
+    schauder_interior_variable_coeff_local hd hα hα1 hlam hlamLam hK hR
+      ha_ell ha_hol hb_hol hc_hol
+  set h : ℝ := R / 12
+  have hh_pos : 0 < h := by dsimp [h]; linarith
+  set C₁ : ℝ := 24 / h
+  set C₂ : ℝ := 2 * h ^ (1 + α)
+  set C₃ : ℝ := 192 / h ^ 2
+  set C₄ : ℝ := 5 * h ^ α
+  set C₅ : ℝ := 2 / h ^ α * C₁ + (d : ℝ) * h ^ (1 - α) * C₃
+  set C₆ : ℝ := 2 / h ^ α * C₂ + (d : ℝ) * h ^ (1 - α) * C₄
+  set C_tot : ℝ := max 1 (1 + (d : ℝ) * C₁ + (d : ℝ) * C₅ + (d : ℝ) ^ 2 * C₃ +
+    ((d : ℝ) * C₂ + (d : ℝ) * C₆ + (d : ℝ) ^ 2 * C₄ + 1) * C₀)
+  refine ⟨C_tot, lt_of_lt_of_le zero_lt_one (le_max_left _ _), fun u hu hu_H ↦ ?_⟩
+  set U : ℝ := supNormOn (closedBall x₀ (2 * R / 3)) u
+  set F : ℝ := holderNorm α (closedBall x₀ (2 * R / 3)) (varEllipticOp a b c u)
+  set H₀ : ℝ := hessHolderSemi α (closedBall x₀ (R / 3)) u
+  have hU_nn : 0 ≤ U := supNormOn_nonneg _ _
+  have hF_nn : 0 ≤ F := holderNorm_nonneg _ _ _
+  have hH₀_nn : 0 ≤ H₀ := hessHolderSemi_nonneg _ _ _
+  have hH₀_le : H₀ ≤ C₀ * (F + U) := hloc u hu hu_H
+  -- Smooth cutoff extension agreeing with `u` on `ball x₀ (R / 2) ⊇ closedBall x₀ (R / 3)`
+  let η := radialCutoff x₀ (R / 2) (2 * R / 3)
+  let uExt : EuclideanSpace ℝ (Fin d) → ℝ := fun z ↦ η z * u z
+  have hη_c2 : ContDiff ℝ 2 η := (radialCutoff_contDiff x₀ (R / 2) (2 * R / 3)).of_le (by simp)
+  have huExt_c2 : ContDiff ℝ 2 uExt := by
+    rw [contDiff_iff_contDiffAt]
+    intro z
+    by_cases hz : z ∈ ball x₀ R
+    · exact hη_c2.contDiffAt.mul (hu.contDiffAt (isOpen_ball.mem_nhds hz))
+    · have hgt : 2 * R / 3 < ‖z - x₀‖ := by
+        rw [mem_ball, dist_eq_norm, not_lt] at hz; linarith
+      have hopen : IsOpen {p : EuclideanSpace ℝ (Fin d) | 2 * R / 3 < ‖p - x₀‖} :=
+        isOpen_lt continuous_const (continuous_id.sub continuous_const).norm
+      have hev : uExt =ᶠ[𝓝 z] fun _ ↦ (0 : ℝ) := by
+        filter_upwards [hopen.mem_nhds hgt] with p hp
+        dsimp [uExt, η]
+        rw [radialCutoff_eq_zero ⟨by linarith, by linarith⟩ hp.le, zero_mul]
+      exact contDiffAt_const.congr_of_eventuallyEq hev
+  have heq_b : ∀ z ∈ ball x₀ (R / 2), uExt z = u z := fun z hz ↦ by
+    dsimp [uExt, η]
+    rw [radialCutoff_eq_one ⟨by linarith, by linarith⟩ (ball_subset_closedBall hz), one_mul]
+  have hd1_eq : ∀ j z, z ∈ ball x₀ (R / 2) → coordDeriv j uExt z = coordDeriv j u z :=
+    fun j z hz ↦ by
+      have hev : uExt =ᶠ[𝓝 z] u := by
+        filter_upwards [isOpen_ball.mem_nhds hz] with p hp; exact heq_b p hp
+      change fderiv ℝ uExt z (stdBasis d j) = fderiv ℝ u z (stdBasis d j)
+      rw [hev.fderiv_eq]
+  have hd2_eq : ∀ i j z, z ∈ ball x₀ (R / 2) → coordHess i j uExt z = coordHess i j u z :=
+    fun i j z hz ↦ by
+      have hev : coordDeriv j uExt =ᶠ[𝓝 z] coordDeriv j u := by
+        filter_upwards [isOpen_ball.mem_nhds hz] with p hp; exact hd1_eq j p hp
+      change fderiv ℝ (coordDeriv j uExt) z (stdBasis d i) = _
+      rw [hev.fderiv_eq]; rfl
+  have hsub3 : closedBall x₀ (R / 3) ⊆ ball x₀ (R / 2) := fun z hz ↦ by
+    rw [mem_closedBall, dist_eq_norm] at hz
+    rw [mem_ball, dist_eq_norm]; linarith
+  have hsub43 : closedBall x₀ (R / 4) ⊆ closedBall x₀ (R / 3) :=
+    closedBall_subset_closedBall (by linarith)
+  have hsub32 : closedBall x₀ (R / 3) ⊆ closedBall x₀ (2 * R / 3) :=
+    closedBall_subset_closedBall (by linarith)
+  have hsub42 : closedBall x₀ (R / 4) ⊆ closedBall x₀ (2 * R / 3) :=
+    hsub43.trans hsub32
+  have hu_cont2 : ContinuousOn u (closedBall x₀ (2 * R / 3)) :=
+    (hu.continuousOn).mono fun z hz ↦ by
+      rw [mem_closedBall, dist_eq_norm] at hz
+      rw [mem_ball, dist_eq_norm]; linarith
+  have hU_bd : ∀ y ∈ closedBall x₀ (R / 3), |uExt y| ≤ U := fun y hy ↦ by
+    rw [heq_b y (hsub3 hy)]
+    exact le_csSup ((isCompact_closedBall x₀ (2 * R / 3)).image_of_continuousOn
+      hu_cont2.abs).bddAbove ⟨y, hsub32 hy, rfl⟩
+  have hH_bd : ∀ i j y z, y ∈ closedBall x₀ (R / 3) → z ∈ closedBall x₀ (R / 3) →
+      |coordHess i j uExt y - coordHess i j uExt z| ≤ H₀ * ‖y - z‖ ^ α := fun i j y z hy hz ↦ by
+    rw [hd2_eq i j y (hsub3 hy), hd2_eq i j z (hsub3 hz)]
+    have hbij : HasHolderBound α (closedBall x₀ (R / 3)) (coordHess i j u) := by
+      obtain ⟨M, hM, hbd⟩ := hu_H i j
+      exact ⟨M, hM, fun p hp q hq ↦ hbd p (hsub32 hp) q (hsub32 hq)⟩
+    have hle : holderSemi α (closedBall x₀ (R / 3)) (coordHess i j u) ≤ H₀ :=
+      (Finset.single_le_sum (f := fun q ↦ holderSemi α (closedBall x₀ (R / 3)) (coordHess i q u))
+        (fun q _ ↦ holderSemi_nonneg α _ _) (Finset.mem_univ j)).trans
+      (Finset.single_le_sum
+        (f := fun p ↦ ∑ q, holderSemi α (closedBall x₀ (R / 3)) (coordHess p q u))
+        (fun p _ ↦ Finset.sum_nonneg fun q _ ↦ holderSemi_nonneg α _ _) (Finset.mem_univ i))
+    exact (abs_sub_le_holderSemi hα hbij hy hz).trans
+      (mul_le_mul_of_nonneg_right hle (Real.rpow_nonneg (norm_nonneg _) _))
+  have hinterp := interp_ball_C2alpha (x₀ := x₀) (r := R / 4) (s := R / 3) hh_pos
+    (by dsimp [h]; linarith) hα hU_nn hH₀_nn huExt_c2 hU_bd hH_bd
+  set M₁ : ℝ := C₁ * U + C₂ * H₀
+  set M₂ : ℝ := C₃ * U + C₄ * H₀
+  have hM₁_nn : 0 ≤ M₁ := by positivity
+  have hM₂_nn : 0 ≤ M₂ := by positivity
+  have hD1_pt : ∀ j x, x ∈ closedBall x₀ (R / 4) → |coordDeriv j u x| ≤ M₁ := fun j x hx ↦ by
+    rw [← hd1_eq j x (hsub3 (hsub43 hx))]
+    exact (hinterp.1 j x hx).trans_eq (by dsimp [M₁, C₁, C₂]; ring)
+  have hD2_pt : ∀ i j x, x ∈ closedBall x₀ (R / 4) → |coordHess i j u x| ≤ M₂ := fun i j x hx ↦ by
+    rw [← hd2_eq i j x (hsub3 (hsub43 hx))]
+    exact (hinterp.2 i j x hx).trans_eq (by dsimp [M₂, C₃, C₄]; ring)
+  have hsup_u : supNormOn (closedBall x₀ (R / 4)) u ≤ U :=
+    csSup_le_csSup
+      ((isCompact_closedBall x₀ (2 * R / 3)).image_of_continuousOn hu_cont2.abs).bddAbove
+      ⟨|u x₀|, x₀, mem_closedBall_self (by linarith), rfl⟩ (Set.image_mono hsub42)
+  have hgsup : gradSupNorm (closedBall x₀ (R / 4)) u ≤ (d : ℝ) * M₁ := by
+    unfold gradSupNorm
+    calc ∑ j : Fin d, supNormOn (closedBall x₀ (R / 4)) (coordDeriv j u)
+        ≤ ∑ _j : Fin d, M₁ := Finset.sum_le_sum fun j _ ↦
+          csSup_le ⟨|coordDeriv j u x₀|, x₀, mem_closedBall_self (by linarith), rfl⟩
+            fun _ ⟨x, hx, he⟩ ↦ he ▸ hD1_pt j x hx
+      _ = (d : ℝ) * M₁ := by simp
+  have hhsup : hessSupNorm (closedBall x₀ (R / 4)) u ≤ (d : ℝ) ^ 2 * M₂ := by
+    unfold hessSupNorm
+    calc ∑ i : Fin d, ∑ j : Fin d, supNormOn (closedBall x₀ (R / 4)) (coordHess i j u)
+        ≤ ∑ _i : Fin d, ∑ _j : Fin d, M₂ := Finset.sum_le_sum fun i _ ↦
+          Finset.sum_le_sum fun j _ ↦
+            csSup_le ⟨|coordHess i j u x₀|, x₀, mem_closedBall_self (by linarith), rfl⟩
+              fun _ ⟨x, hx, he⟩ ↦ he ▸ hD2_pt i j x hx
+      _ = (d : ℝ) ^ 2 * M₂ := by
+          simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; ring
+  have hghol : gradHolderSemi α (closedBall x₀ (R / 4)) u ≤
+      (d : ℝ) * (C₅ * U + C₆ * H₀) := by
+    unfold gradHolderSemi
+    have hpt_bd : ∀ j : Fin d, holderSemi α (closedBall x₀ (R / 4)) (coordDeriv j u) ≤
+        C₅ * U + C₆ * H₀ := fun j ↦ by
+      refine holderSemi_le_of_bound (by positivity) fun x hx y hy ↦ ?_
+      rw [← hd1_eq j x (hsub3 (hsub43 hx)), ← hd1_eq j y (hsub3 (hsub43 hy))]
+      have h0 := holder_le_interp_ball hα hα1 hh_pos hM₁_nn hM₂_nn
+        ((contDiff_coordDeriv (m := 1) huExt_c2 j).differentiable (by norm_num))
+        (fun w hw ↦ by rw [hd1_eq j w (hsub3 (hsub43 hw))]; exact hD1_pt j w hw)
+        (fun k w hw ↦ by
+          change |coordHess k j uExt w| ≤ M₂
+          rw [hd2_eq k j w (hsub3 (hsub43 hw))]; exact hD2_pt k j w hw)
+        hx hy
+      exact h0.trans_eq (by dsimp [M₁, M₂, C₅, C₆]; ring)
+    calc ∑ j : Fin d, holderSemi α (closedBall x₀ (R / 4)) (coordDeriv j u)
+        ≤ ∑ _j : Fin d, (C₅ * U + C₆ * H₀) := Finset.sum_le_sum fun j _ ↦ hpt_bd j
+      _ = (d : ℝ) * (C₅ * U + C₆ * H₀) := by
+          simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  have hhhol : hessHolderSemi α (closedBall x₀ (R / 4)) u ≤ H₀ :=
+    Finset.sum_le_sum fun i _ ↦ Finset.sum_le_sum fun j _ ↦
+      holderSemi_mono hα hsub43 (by
+        obtain ⟨M, hM, hbd⟩ := hu_H i j
+        exact ⟨M, hM, fun p hp q hq ↦ hbd p (hsub32 hp) q (hsub32 hq)⟩)
+  have hsum_le : supNormOn (closedBall x₀ (R / 4)) u +
+      gradSupNorm (closedBall x₀ (R / 4)) u +
+      gradHolderSemi α (closedBall x₀ (R / 4)) u +
+      hessSupNorm (closedBall x₀ (R / 4)) u +
+      hessHolderSemi α (closedBall x₀ (R / 4)) u ≤
+      (1 + (d : ℝ) * C₁ + (d : ℝ) * C₅ + (d : ℝ) ^ 2 * C₃) * U +
+      ((d : ℝ) * C₂ + (d : ℝ) * C₆ + (d : ℝ) ^ 2 * C₄ + 1) * H₀ := by
+    dsimp [M₁, M₂] at hgsup hhsup
+    linarith only [hsup_u, hgsup, hghol, hhsup, hhhol]
+  have hcoeff_nn : 0 ≤ (d : ℝ) * C₂ + (d : ℝ) * C₆ + (d : ℝ) ^ 2 * C₄ + 1 := by positivity
+  have hcoeffU_nn : 0 ≤ 1 + (d : ℝ) * C₁ + (d : ℝ) * C₅ + (d : ℝ) ^ 2 * C₃ := by positivity
+  calc supNormOn (closedBall x₀ (R / 4)) u +
+        gradSupNorm (closedBall x₀ (R / 4)) u +
+        gradHolderSemi α (closedBall x₀ (R / 4)) u +
+        hessSupNorm (closedBall x₀ (R / 4)) u +
+        hessHolderSemi α (closedBall x₀ (R / 4)) u
+      ≤ (1 + (d : ℝ) * C₁ + (d : ℝ) * C₅ + (d : ℝ) ^ 2 * C₃) * (F + U) +
+        ((d : ℝ) * C₂ + (d : ℝ) * C₆ + (d : ℝ) ^ 2 * C₄ + 1) * (C₀ * (F + U)) := by
+          refine hsum_le.trans (add_le_add ?_ (mul_le_mul_of_nonneg_left hH₀_le hcoeff_nn))
+          exact mul_le_mul_of_nonneg_left (le_add_of_nonneg_left hF_nn) hcoeffU_nn
+    _ = (1 + (d : ℝ) * C₁ + (d : ℝ) * C₅ + (d : ℝ) ^ 2 * C₃ +
+          ((d : ℝ) * C₂ + (d : ℝ) * C₆ + (d : ℝ) ^ 2 * C₄ + 1) * C₀) * (F + U) := by ring
+    _ ≤ C_tot * (F + U) :=
+          mul_le_mul_of_nonneg_right (le_max_right _ _) (add_nonneg hF_nn hU_nn)
 
 end VariableCoeffSchauder
 

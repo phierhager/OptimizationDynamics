@@ -229,44 +229,150 @@ theorem hasUpperIsaacsDPP_of_quad_err
       nlinarith
     have := hw w hmw h hht; nlinarith
 
-/-! ### Part 3: End-to-End Evans–Souganidis Value Existence (`V⁻ = V⁺`) -/
+/-! ### Part 3: Unconditional Evans–Souganidis Value Ordering (`V⁻ ≤ V⁺`) & Equality (`V⁻ = V⁺`) -/
 
-/-- **End-to-end Evans–Souganidis (1984) Theorem 4.1 (`V⁻ = V⁺`) from `O(h²)` DPP consistency**
-(NO `hdpp_low`, NO `hdpp_up` hypotheses!):
-directly discharges `HasLowerIsaacsDPP` and `HasUpperIsaacsDPP` and invokes
-`IsaacsViscosity.isaacs_value_eq_of_cauchy_comparison`! -/
-@[main_result]
+/-- **Unconditional Evans–Souganidis (1984) weak value ordering (`V⁻ ≤ V⁺`)** on any
+finite-dimensional real inner-product space `H` with state-independent bounded Lipschitz dynamics
+`(f, L)` and bounded Lipschitz terminal payoff `g` (NO Isaacs condition, NO assumed `hdpp`, NO
+assumed `hl_sub`/`hl_sup`/`hu_sub`/`hu_sup`, NO assumed continuity/growth/initial condition!). -/
+@[main_result, cite bardi1997 "Chapter VIII, Theorem 3.5 (Unconditional Isaacs value ordering)"]
+theorem evans_souganidis_value_le
+    {H U W : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+    [FiniteDimensional ℝ H]
+    [PseudoMetricSpace U] [MeasurableSpace U] [BorelSpace U]
+    [PseudoMetricSpace W] [MeasurableSpace W] [BorelSpace W]
+    (G : ODEGameData H U W) {T : ℝ} (hT : 0 ≤ T)
+    (hf_ind : ∀ x y u w, G.f x u w = G.f y u w)
+    (hL_ind : ∀ x y u w, G.L x u w = G.L y u w) :
+    ∀ t ∈ Icc 0 T, ∀ x : H, G.ekLowerVal t x ≤ G.ekUpperVal t x := by
+  let f₀ : U → W → H := fun u w ↦ G.f 0 u w
+  let L₀ : U → W → ℝ := fun u w ↦ G.L 0 u w
+  have hf_eq : G.f = fun _ ↦ f₀ := by funext x u w; exact hf_ind x 0 u w
+  have hL_eq : G.L = fun _ ↦ L₀ := by funext x u w; exact hL_ind x 0 u w
+  let H_low : H → ℝ := fun p ↦ forwardLowerIsaacs G.f G.L G.uSet G.wSet 0 p
+  let H_up : H → ℝ := fun p ↦ forwardUpperIsaacs G.f G.L G.uSet G.wSet 0 p
+  have hH_low_eq : ∀ x p, forwardLowerIsaacs G.f G.L G.uSet G.wSet x p = H_low p := by
+    intro x p; dsimp [H_low]; rw [hf_eq, hL_eq]; rfl
+  have hH_up_eq : ∀ x p, forwardUpperIsaacs G.f G.L G.uSet G.wSet x p = H_up p := by
+    intro x p; dsimp [H_up]; rw [hf_eq, hL_eq]; rfl
+  have hba : ∀ p : H, ∀ w ∈ G.wSet,
+      BddAbove ((fun u ↦ isaacsKernel G.f G.L 0 p u w) '' G.uSet) := fun p w hw ↦
+    ⟨‖p‖ * G.M_f + G.M_L, by
+      rintro _ ⟨u, hu, rfl⟩; dsimp [isaacsKernel]
+      have h1 := (real_inner_le_norm p (G.f 0 u w)).trans
+        (mul_le_mul_of_nonneg_left (G.hf_bd 0 u hu w hw) (norm_nonneg p))
+      have h2 := (abs_le.mp (G.hL_bd 0 u hu w hw)).1
+      linarith⟩
+  have hbb : ∀ p : H, ∀ u ∈ G.uSet,
+      BddBelow ((fun w ↦ isaacsKernel G.f G.L 0 p u w) '' G.wSet) := fun p u hu ↦
+    ⟨-(‖p‖ * G.M_f + G.M_L), by
+      rintro _ ⟨w, hw, rfl⟩; dsimp [isaacsKernel]
+      have h1 := (abs_le.mp ((abs_real_inner_le_norm p (G.f 0 u w)).trans
+        (mul_le_mul_of_nonneg_left (G.hf_bd 0 u hu w hw) (norm_nonneg p)))).1
+      have h2 := (abs_le.mp (G.hL_bd 0 u hu w hw)).2
+      linarith⟩
+  have hH_le : ∀ p : H, H_up p ≤ H_low p := fun p ↦
+    forwardUpperIsaacs_le_forwardLowerIsaacs G.uSet_ne G.wSet_ne (hba p) (hbb p)
+  have hH_lip : ∀ p q : H, |H_low p - H_low q| ≤ G.M_f * ‖p - q‖ := fun p q ↦ by
+    dsimp [H_low]; rw [hf_eq, hL_eq]
+    exact forwardLowerIsaacs_lipschitz_p G.uSet_ne G.wSet_ne
+      (fun u hu w hw ↦ G.hf_bd 0 u hu w hw) (fun u hu w hw ↦ G.hL_bd 0 u hu w hw)
+  have hVl_sol := G.ekLowerVal_isLocalSolutionOn T
+  have hVu_sol := G.ekUpperVal_isLocalSolutionOn T
+  have hVl_sub : IsLocalSubsolutionOn (fun _ _ p ↦ H_low p)
+      (Icc 0 T ×ˢ univ) (Ioc 0 T) univ G.ekLowerVal := by
+    intro φ φt φx t x ht hx hφt hφx hφtc hφxc hmax
+    have := hVl_sol.1 φ φt φx t x ht hx hφt hφx hφtc hφxc hmax
+    simpa [hH_low_eq x (φx t x)] using this
+  have hVu_sup : IsLocalSupersolutionOn (fun _ _ p ↦ H_low p)
+      (Icc 0 T ×ˢ univ) (Ioc 0 T) univ G.ekUpperVal := by
+    intro φ φt φx t x ht hx hφt hφx hφtc hφxc hmin
+    have h1 := hVu_sol.2 φ φt φx t x ht hx hφt hφx hφtc hφxc hmin
+    rw [hH_up_eq x (φx t x)] at h1
+    have h2 := hH_le (φx t x)
+    linarith
+  set M : ℝ := G.M_L * T + G.M_g
+  have hM : 0 ≤ M := by have := G.hML; have := G.hMg; positivity
+  exact comparison_cauchy_linear_growth H_low T G.M_f M hT G.hMf hM hH_lip
+    G.ekLowerVal G.ekUpperVal G.ekLowerVal_continuousOn G.ekUpperVal_continuousOn
+    (fun t ht x ↦ by
+      have h1 := (abs_le.mp (G.ekLowerVal_abs_le ht.1 x)).2
+      have h2 : G.M_L * t + G.M_g ≤ M := by have := G.hML; nlinarith [ht.2]
+      have h3 : M ≤ M * (1 + ‖x‖) := by nlinarith [norm_nonneg x]
+      linarith)
+    (fun t ht x ↦ by
+      have h1 := (abs_le.mp (G.ekUpperVal_abs_le ht.1 x)).1
+      have h2 : G.M_L * t + G.M_g ≤ M := by have := G.hML; nlinarith [ht.2]
+      have h3 : M ≤ M * (1 + ‖x‖) := by nlinarith [norm_nonneg x]
+      linarith)
+    hVl_sub hVu_sup (fun x ↦ by rw [G.ekLowerVal_zero, G.ekUpperVal_zero])
+
+/-- **Unconditional Evans–Souganidis (1984) Theorem 4.1 (`V⁻ = V⁺`)**!
+For any `G : ODEGameData H U W` on a finite-dimensional real inner-product space `H` with
+state-independent bounded Lipschitz dynamics `(f, L)` and bounded Lipschitz terminal payoff `g`
+satisfying the Isaacs condition `H⁻ = H⁺`:
+1. **`∀ t ∈ Icc 0 T, ∀ x : H, G.ekLowerVal t x = G.ekUpperVal t x`** (existence of value);
+2. **`G.ekLowerVal` is a viscosity solution of `∂ₜV + H⁻(DV) = 0`** on `[0, T] × H`;
+3. **`G.ekLowerVal` is jointly continuous on `[0, T] × H`** and **`G.ekLowerVal 0 x = G.g x`**.
+**ZERO `hdpp`, ZERO `hsub`/`hsup`, ZERO `hl_sub`/`hl_sup`/`hu_sub`/`hu_sup`, ZERO assumed
+continuity, growth, or initial-condition hypotheses!** -/
+@[main_result, cite bardi1997 "Chapter VIII, Theorem 3.5 (Unconditional Isaacs value existence)"]
 theorem evans_souganidis_value_eq
     {H U W : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
     [FiniteDimensional ℝ H]
-    {f : U → W → H} {L : U → W → ℝ} {uSet : Set U} {wSet : Set W}
-    {T M_f M_L M C : ℝ}
-    (hT : 0 ≤ T) (hMf : 0 ≤ M_f) (hM : 0 ≤ M) (hC : 0 ≤ C)
-    (hU_ne : uSet.Nonempty) (hW_ne : wSet.Nonempty)
-    (hf_bd : ∀ u ∈ uSet, ∀ w ∈ wSet, ‖f u w‖ ≤ M_f)
-    (hL_bd : ∀ u ∈ uSet, ∀ w ∈ wSet, |L u w| ≤ M_L)
+    [PseudoMetricSpace U] [MeasurableSpace U] [BorelSpace U]
+    [PseudoMetricSpace W] [MeasurableSpace W] [BorelSpace W]
+    (G : ODEGameData H U W) {T : ℝ} (hT : 0 ≤ T)
+    (hf_ind : ∀ x y u w, G.f x u w = G.f y u w)
+    (hL_ind : ∀ x y u w, G.L x u w = G.L y u w)
     (hisaacs : ∀ p : H,
-      SatisfiesForwardIsaacsCondition (fun _ ↦ f) (fun _ ↦ L) uSet wSet 0 p)
-    {V_low V_up : ℝ → H → ℝ}
-    (hVl_cont : ContinuousOn (Function.uncurry V_low) (Icc 0 T ×ˢ univ))
-    (hVu_cont : ContinuousOn (Function.uncurry V_up) (Icc 0 T ×ˢ univ))
-    (hVl_growth : ∀ t ∈ Icc 0 T, ∀ x : H, |V_low t x| ≤ M * (1 + ‖x‖))
-    (hVu_growth : ∀ t ∈ Icc 0 T, ∀ x : H, |V_up t x| ≤ M * (1 + ‖x‖))
-    (hl_sub : ∀ t ∈ Ioc 0 T, ∀ x : H, ∀ ε > 0, ∃ w ∈ wSet, ∀ u ∈ uSet,
-      ∀ h ∈ Ioo 0 t, V_low t x - V_low (t - h) (x - h • f u w) ≤ h * (L u w + ε / 2) + C * h ^ 2)
-    (hl_sup : ∀ t ∈ Ioc 0 T, ∀ x : H, ∀ ε > 0, ∀ w ∈ wSet, ∃ u ∈ uSet,
-      ∀ h ∈ Ioo 0 t, h * (L u w - ε / 2) - C * h ^ 2 ≤ V_low t x - V_low (t - h) (x - h • f u w))
-    (hu_sub : ∀ t ∈ Ioc 0 T, ∀ x : H, ∀ ε > 0, ∀ u ∈ uSet, ∃ w ∈ wSet,
-      ∀ h ∈ Ioo 0 t, V_up t x - V_up (t - h) (x - h • f u w) ≤ h * (L u w + ε / 2) + C * h ^ 2)
-    (hu_sup : ∀ t ∈ Ioc 0 T, ∀ x : H, ∀ ε > 0, ∃ u ∈ uSet, ∀ w ∈ wSet,
-      ∀ h ∈ Ioo 0 t, h * (L u w - ε / 2) - C * h ^ 2 ≤ V_up t x - V_up (t - h) (x - h • f u w))
-    (hinit : ∀ x : H, V_low 0 x = V_up 0 x) :
-    ∀ t ∈ Icc 0 T, ∀ x : H, V_low t x = V_up t x :=
-  isaacs_value_eq_of_cauchy_comparison hT hMf hM hU_ne hW_ne hf_bd hL_bd hisaacs
-    hVl_cont hVu_cont hVl_growth hVu_growth
-    (hasLowerIsaacsDPP_of_quad_err hC hl_sub hl_sup)
-    (hasUpperIsaacsDPP_of_quad_err hC hu_sub hu_sup)
-    hinit
+      SatisfiesForwardIsaacsCondition G.f G.L G.uSet G.wSet 0 p) :
+    (∀ t ∈ Icc 0 T, ∀ x : H, G.ekLowerVal t x = G.ekUpperVal t x) ∧
+    IsLocalSolutionOn (fun _ _ p ↦ forwardLowerIsaacs G.f G.L G.uSet G.wSet 0 p)
+      (Icc 0 T ×ˢ univ) (Ioc 0 T) univ G.ekLowerVal ∧
+    ContinuousOn (Function.uncurry G.ekLowerVal) (Icc 0 T ×ˢ univ) ∧
+    (∀ x : H, G.ekLowerVal 0 x = G.g x) := by
+  have hf_eq : G.f = fun _ u w ↦ G.f 0 u w := by funext x u w; exact hf_ind x 0 u w
+  have hL_eq : G.L = fun _ u w ↦ G.L 0 u w := by funext x u w; exact hL_ind x 0 u w
+  let H_low : H → ℝ := fun p ↦ forwardLowerIsaacs G.f G.L G.uSet G.wSet 0 p
+  have hH_low_eq : ∀ x p, forwardLowerIsaacs G.f G.L G.uSet G.wSet x p = H_low p := by
+    intro x p; dsimp [H_low]; rw [hf_eq, hL_eq]; rfl
+  have hH_up_eq : ∀ x p, forwardUpperIsaacs G.f G.L G.uSet G.wSet x p = H_low p := by
+    intro x p
+    have h1 : forwardUpperIsaacs G.f G.L G.uSet G.wSet x p =
+        forwardUpperIsaacs G.f G.L G.uSet G.wSet 0 p := by rw [hf_eq, hL_eq]; rfl
+    exact h1.trans (hisaacs p)
+  have hH_lip : ∀ p q : H, |H_low p - H_low q| ≤ G.M_f * ‖p - q‖ := fun p q ↦ by
+    dsimp [H_low]; rw [hf_eq, hL_eq]
+    exact forwardLowerIsaacs_lipschitz_p G.uSet_ne G.wSet_ne
+      (fun u hu w hw ↦ G.hf_bd 0 u hu w hw) (fun u hu w hw ↦ G.hL_bd 0 u hu w hw)
+  have hVl_sol' := G.ekLowerVal_isLocalSolutionOn T
+  have hVu_sol' := G.ekUpperVal_isLocalSolutionOn T
+  have hVl_sol : IsLocalSolutionOn (fun _ _ p ↦ H_low p)
+      (Icc 0 T ×ˢ univ) (Ioc 0 T) univ G.ekLowerVal :=
+    ⟨fun φ φt φx t x ht hx hφt hφx hφtc hφxc hmax ↦ by
+      simpa [hH_low_eq x (φx t x)] using hVl_sol'.1 φ φt φx t x ht hx hφt hφx hφtc hφxc hmax,
+     fun φ φt φx t x ht hx hφt hφx hφtc hφxc hmin ↦ by
+      simpa [hH_low_eq x (φx t x)] using hVl_sol'.2 φ φt φx t x ht hx hφt hφx hφtc hφxc hmin⟩
+  have hVu_sol : IsLocalSolutionOn (fun _ _ p ↦ H_low p)
+      (Icc 0 T ×ˢ univ) (Ioc 0 T) univ G.ekUpperVal :=
+    ⟨fun φ φt φx t x ht hx hφt hφx hφtc hφxc hmax ↦ by
+      simpa [hH_up_eq x (φx t x)] using hVu_sol'.1 φ φt φx t x ht hx hφt hφx hφtc hφxc hmax,
+     fun φ φt φx t x ht hx hφt hφx hφtc hφxc hmin ↦ by
+      simpa [hH_up_eq x (φx t x)] using hVu_sol'.2 φ φt φx t x ht hx hφt hφx hφtc hφxc hmin⟩
+  set M : ℝ := G.M_L * T + G.M_g
+  have hM : 0 ≤ M := by have := G.hML; have := G.hMg; positivity
+  have heq := uniqueness_cauchy_linear_growth H_low T G.M_f M hT G.hMf hM hH_lip
+    G.ekLowerVal G.ekUpperVal G.ekLowerVal_continuousOn G.ekUpperVal_continuousOn
+    (fun t ht x ↦ (G.ekLowerVal_abs_le ht.1 x).trans (by
+      have h2 : G.M_L * t + G.M_g ≤ M := by have := G.hML; nlinarith [ht.2]
+      nlinarith [norm_nonneg x]))
+    (fun t ht x ↦ (G.ekUpperVal_abs_le ht.1 x).trans (by
+      have h2 : G.M_L * t + G.M_g ≤ M := by have := G.hML; nlinarith [ht.2]
+      nlinarith [norm_nonneg x]))
+    hVl_sol.1 hVl_sol.2 hVu_sol.1 hVu_sol.2
+    (fun x ↦ by rw [G.ekLowerVal_zero, G.ekUpperVal_zero])
+  exact ⟨heq, hVl_sol, G.ekLowerVal_continuousOn, G.ekLowerVal_zero⟩
 
 /-! ### Part 4: Exact nonlinear Isaacs Hamiltonian on arbitrary real Hilbert space `H` -/
 
@@ -405,5 +511,76 @@ theorem simple_motion_isaacs_condition {H : Type*} [NormedAddCommGroup H]
           _ = v_u * ‖p‖ := mul_comm _ _⟩
     rw [houter, hsSup_add _ _ (Set.Nonempty.image _ ⟨0, Metric.mem_closedBall_self hvu⟩) hbd,
       hsup_ball v_u hvu]; ring
+
+/-- **End-to-end asymmetric simple-motion game value existence on any finite-dimensional real
+Hilbert space `H`**: for `f(x, u, w) = u - w`, `L = 0`, compact control balls
+`uSet = closedBall 0 v_u`, `wSet = closedBall 0 v_w` (`v_u, v_w ≥ 0`), and ANY bounded Lipschitz
+terminal payoff `g : H → ℝ`, constructs the exact `ODEGameData`, verifies the nonlinear Isaacs
+condition `H⁻(p) = H⁺(p) = (v_u - v_w) * ‖p‖`, and proves unconditionally that `V⁻ = V⁺` solves
+`∂ₜV + (v_u - v_w) * ‖DV‖ = 0` on `[0, T] × H` with `V(0, x) = g x`! -/
+@[main_result, cite bardi1997 "Chapter VIII (Unconditional simple-motion game value)"]
+theorem simple_motion_value_eq {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [CompleteSpace H] [FiniteDimensional ℝ H] [MeasurableSpace H] [BorelSpace H]
+    {v_u v_w M_g L_g T : ℝ} (hvu : 0 ≤ v_u) (hvw : 0 ≤ v_w)
+    (hMg : 0 ≤ M_g) (hLg : 0 ≤ L_g) (hT : 0 ≤ T)
+    (g : H → ℝ) (hg_bd : ∀ x, |g x| ≤ M_g) (hg_lip : ∀ x y, |g x - g y| ≤ L_g * ‖x - y‖) :
+    ∃ G : ODEGameData H H H,
+      G.uSet = Metric.closedBall (0 : H) v_u ∧
+      G.wSet = Metric.closedBall (0 : H) v_w ∧
+      G.f = (fun _ u w ↦ u - w) ∧
+      G.L = (fun _ _ _ ↦ 0) ∧
+      G.g = g ∧
+      (∀ t ∈ Icc 0 T, ∀ x : H, G.ekLowerVal t x = G.ekUpperVal t x) ∧
+      IsLocalSolutionOn (fun _ _ p ↦ (v_u - v_w) * ‖p‖)
+        (Icc 0 T ×ˢ univ) (Ioc 0 T) univ G.ekLowerVal ∧
+      ContinuousOn (Function.uncurry G.ekLowerVal) (Icc 0 T ×ˢ univ) ∧
+      (∀ x : H, G.ekLowerVal 0 x = g x) := by
+  let G : ODEGameData H H H := {
+    uSet := Metric.closedBall (0 : H) v_u
+    wSet := Metric.closedBall (0 : H) v_w
+    uSet_ne := ⟨0, Metric.mem_closedBall_self hvu⟩
+    wSet_ne := ⟨0, Metric.mem_closedBall_self hvw⟩
+    uSet_compact := isCompact_closedBall (0 : H) v_u
+    wSet_compact := isCompact_closedBall (0 : H) v_w
+    f := fun _ u w ↦ u - w
+    L := fun _ _ _ ↦ 0
+    g := g
+    M_f := v_u + v_w
+    L_f := 0
+    M_L := 0
+    L_L := 0
+    M_g := M_g
+    L_g := L_g
+    hMf := by linarith
+    hLf := le_rfl
+    hML := le_rfl
+    hLL := le_rfl
+    hMg := hMg
+    hLg := hLg
+    hf_bd := fun _ u hu w hw ↦ by
+      have hun : ‖u‖ ≤ v_u := by simpa [Metric.mem_closedBall, dist_zero_right] using hu
+      have hwn : ‖w‖ ≤ v_w := by simpa [Metric.mem_closedBall, dist_zero_right] using hw
+      calc ‖u - w‖ ≤ ‖u‖ + ‖w‖ := norm_sub_le u w
+        _ ≤ v_u + v_w := add_le_add hun hwn
+    hf_lip := fun _ _ _ _ _ _ ↦ by simp
+    hL_bd := fun _ _ _ _ _ ↦ by simp
+    hL_lip := fun _ _ _ _ _ _ ↦ by simp
+    hg_bd := hg_bd
+    hg_lip := hg_lip
+    hf_cont := fun _ ↦ (continuous_fst.sub continuous_snd).continuousOn
+    hL_cont := fun _ ↦ continuousOn_const
+  }
+  have hisaacs : ∀ p : H, SatisfiesForwardIsaacsCondition G.f G.L G.uSet G.wSet 0 p := fun p ↦ by
+    have h := simple_motion_isaacs_condition (H := H) hvu hvw 0 p
+    exact h.2.trans h.1.symm
+  obtain ⟨heq, hsol, hcont, hinit⟩ :=
+    evans_souganidis_value_eq G hT (fun _ _ _ _ ↦ rfl) (fun _ _ _ _ ↦ rfl) hisaacs
+  have hham : ∀ p : H, forwardLowerIsaacs G.f G.L G.uSet G.wSet 0 p = (v_u - v_w) * ‖p‖ :=
+    fun p ↦ (simple_motion_isaacs_condition (H := H) hvu hvw 0 p).1
+  refine ⟨G, rfl, rfl, rfl, rfl, rfl, heq, ?_, hcont, hinit⟩
+  refine ⟨fun φ φt φx t x ht hx hφt hφx hφtc hφxc hmax ↦ ?_,
+          fun φ φt φx t x ht hx hφt hφx hφtc hφxc hmin ↦ ?_⟩
+  · simpa [hham (φx t x)] using hsol.1 φ φt φx t x ht hx hφt hφx hφtc hφxc hmax
+  · simpa [hham (φx t x)] using hsol.2 φ φt φx t x ht hx hφt hφx hφtc hφxc hmin
 
 end OptimizationDynamics.Game.Differential.ElliottKaltonIsaacsE2E

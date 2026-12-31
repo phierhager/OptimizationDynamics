@@ -10,6 +10,7 @@ import OptimizationDynamics.Meta.Provenance
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Probability.Independence.Integration
 
 /-! # Unconditional Stein Wasserstein-1 CLT & Global `f_h'` Lipschitz Bound
 
@@ -598,5 +599,339 @@ theorem stein_wasserstein1_of_deriv_lip {Ω : Type*} [MeasurableSpace Ω] {μ : 
     rw [hr, integral_sub h_int (integrable_const _), integral_const]; simp
   rw [hdiff]
   exact stein_clt_bound hK hderiv hf'_lip h_loo hL3
+
+/-! ### 5. Unconditional Leave-One-Out Stein Identity & Zero-`h_loo` Wasserstein-1 CLT -/
+
+/-- **Association / Lyapunov inequality `E[X²] * E[|X|] ≤ E[|X|³]`** for any `X ∈ L³(μ)` on a
+probability space, proved unconditionally via `(|X ω| - |X ω'|)(X ω² - X ω'²) ≥ 0` on `μ × μ`. -/
+theorem integral_sq_mul_integral_abs_le_integral_abs_cube {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} [IsProbabilityMeasure μ] {X : Ω → ℝ}
+    (hX_m : Measurable X) (hL3 : Integrable (fun ω ↦ |X ω| ^ 3) μ) :
+    (∫ ω, (X ω) ^ 2 ∂μ) * (∫ ω, |X ω| ∂μ) ≤ ∫ ω, |X ω| ^ 3 ∂μ := by
+  have hL1 : Integrable (fun ω ↦ |X ω|) μ :=
+    ((integrable_const (1 : ℝ)).add hL3).mono'
+      (continuous_abs.measurable.comp hX_m).aestronglyMeasurable
+      (ae_of_all _ fun ω ↦ by
+        rw [Real.norm_of_nonneg (abs_nonneg _)]
+        change |X ω| ≤ 1 + |X ω| ^ 3
+        by_cases h1 : |X ω| ≤ 1
+        · linarith [pow_nonneg (abs_nonneg (X ω)) 3]
+        · push Not at h1; nlinarith [sq_nonneg (|X ω| - 1)])
+  have hL2 : Integrable (fun ω ↦ (X ω) ^ 2) μ :=
+    ((integrable_const (1 : ℝ)).add hL3).mono' (hX_m.pow_const 2).aestronglyMeasurable
+      (ae_of_all _ fun ω ↦ by
+        rw [Real.norm_of_nonneg (sq_nonneg _)]
+        change (X ω) ^ 2 ≤ 1 + |X ω| ^ 3
+        rw [← sq_abs (X ω)]
+        by_cases h1 : |X ω| ≤ 1
+        · nlinarith [abs_nonneg (X ω), pow_nonneg (abs_nonneg (X ω)) 3]
+        · push Not at h1; nlinarith [sq_nonneg (|X ω|)])
+  have hnn : 0 ≤ ∫ p : Ω × Ω, (|X p.1| - |X p.2|) * (|X p.1| ^ 2 - |X p.2| ^ 2) ∂(μ.prod μ) :=
+    integral_nonneg fun p ↦ by
+      have hfac : (|X p.1| - |X p.2|) * (|X p.1| ^ 2 - |X p.2| ^ 2) =
+          (|X p.1| - |X p.2|) ^ 2 * (|X p.1| + |X p.2|) := by ring
+      rw [hfac]; positivity
+  have hL2' : Integrable (fun ω ↦ |X ω| ^ 2) μ :=
+    hL2.congr (ae_of_all _ fun ω ↦ (sq_abs (X ω)).symm)
+  have hi1 : Integrable (fun p : Ω × Ω ↦ |X p.1| ^ 3) (μ.prod μ) :=
+    hL3.comp_fst μ
+  have hi2 : Integrable (fun p : Ω × Ω ↦ |X p.2| ^ 3) (μ.prod μ) :=
+    hL3.comp_snd μ
+  have hi3 : Integrable (fun p : Ω × Ω ↦ |X p.1| * |X p.2| ^ 2) (μ.prod μ) :=
+    hL1.mul_prod hL2'
+  have hi4 : Integrable (fun p : Ω × Ω ↦ |X p.1| ^ 2 * |X p.2|) (μ.prod μ) :=
+    hL2'.mul_prod hL1
+  have hexp : (fun p : Ω × Ω ↦ (|X p.1| - |X p.2|) * (|X p.1| ^ 2 - |X p.2| ^ 2)) =
+      fun p ↦ (|X p.1| ^ 3 + |X p.2| ^ 3) - (|X p.1| * |X p.2| ^ 2 + |X p.1| ^ 2 * |X p.2|) :=
+    funext fun p ↦ by ring
+  have hi12 : Integrable (fun p : Ω × Ω ↦ |X p.1| ^ 3 + |X p.2| ^ 3) (μ.prod μ) := hi1.add hi2
+  have hi34 : Integrable (fun p : Ω × Ω ↦ |X p.1| * |X p.2| ^ 2 + |X p.1| ^ 2 * |X p.2|)
+      (μ.prod μ) := hi3.add hi4
+  rw [hexp, integral_sub hi12 hi34, integral_add hi1 hi2,
+    integral_add hi3 hi4, integral_prod _ hi1, integral_prod _ hi2,
+    integral_prod_mul (f := fun ω ↦ |X ω|) (g := fun ω ↦ |X ω| ^ 2),
+    integral_prod_mul (f := fun ω ↦ |X ω| ^ 2) (g := fun ω ↦ |X ω|)] at hnn
+  have heq_sq : ∫ ω, |X ω| ^ 2 ∂μ = ∫ ω, (X ω) ^ 2 ∂μ :=
+    integral_congr_ae (ae_of_all _ fun _ ↦ sq_abs _)
+  simp only [integral_const, probReal_univ, smul_eq_mul, one_mul, heq_sq] at hnn
+  linarith
+
+/-- **Quadratic Taylor remainder bound** for any `f : ℝ → ℝ` with `K`-Lipschitz derivative `f'`:
+`|f (a + d) - f a - d * f' a| ≤ (K / 2) * d²` for all `a, d ∈ ℝ`. -/
+theorem taylor_rem_le_half_lip_sq {f f' : ℝ → ℝ} {K : ℝ} (hK : 0 ≤ K)
+    (hf : ∀ x : ℝ, HasDerivAt f (f' x) x)
+    (hlip : ∀ x y : ℝ, |f' x - f' y| ≤ K * |x - y|) (a d : ℝ) :
+    |f (a + d) - f a - d * f' a| ≤ (K / 2) * d ^ 2 := by
+  have hf'_cont : Continuous f' :=
+    (LipschitzWith.of_dist_le_mul (K := Real.toNNReal K) fun x y ↦ by
+      simpa [Real.dist_eq, Real.coe_toNNReal K hK] using hlip x y).continuous
+  have hftc : f (a + d) - f a = ∫ t in (0 : ℝ)..d, f' (a + t) := by
+    have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
+      (f := fun t ↦ f (a + t)) (f' := fun t ↦ f' (a + t))
+      (fun t _ ↦ (hf (a + t)).comp t ((hasDerivAt_id t).const_add a) |>.congr_deriv (by ring))
+      ((hf'_cont.comp (continuous_const.add continuous_id)).intervalIntegrable 0 d)
+    simpa using h.symm
+  have hrem : f (a + d) - f a - d * f' a = ∫ t in (0 : ℝ)..d, (f' (a + t) - f' a) := by
+    have hint : IntervalIntegrable (fun t : ℝ ↦ f' (a + t)) volume 0 d :=
+      (hf'_cont.comp (continuous_const.add continuous_id)).intervalIntegrable 0 d
+    rw [intervalIntegral.integral_sub hint intervalIntegrable_const,
+      intervalIntegral.integral_const, sub_zero, smul_eq_mul, ← hftc]
+  rw [hrem]
+  have hlin_int : ∀ b : ℝ, 0 ≤ b → ∫ t in (0 : ℝ)..b, K * t = (K / 2) * b ^ 2 := fun b hb ↦ by
+    have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
+      (f := fun t : ℝ ↦ (K / 2) * t ^ 2) (f' := fun t : ℝ ↦ K * t)
+      (fun t _ ↦ ((hasDerivAt_pow 2 t).const_mul (K / 2)).congr_deriv (by ring))
+      ((continuous_const.mul continuous_id).intervalIntegrable 0 b)
+    simpa using h
+  rcases le_total 0 d with hd | hd
+  · calc |∫ t in (0 : ℝ)..d, (f' (a + t) - f' a)|
+        ≤ ∫ t in (0 : ℝ)..d, |f' (a + t) - f' a| :=
+            intervalIntegral.abs_integral_le_integral_abs hd
+      _ ≤ ∫ t in (0 : ℝ)..d, K * t :=
+            intervalIntegral.integral_mono_on hd
+              (((hf'_cont.comp (continuous_const.add continuous_id)).sub continuous_const
+                ).abs.intervalIntegrable 0 d)
+              ((continuous_const.mul continuous_id).intervalIntegrable 0 d)
+              fun t ht ↦ by
+                have := hlip (a + t) a
+                simpa [abs_of_nonneg ht.1] using this
+      _ = (K / 2) * d ^ 2 := hlin_int d hd
+  · have hrev : (∫ t in (0 : ℝ)..d, (f' (a + t) - f' a)) =
+        -(∫ t in d..(0 : ℝ), (f' (a + t) - f' a)) := intervalIntegral.integral_symm d 0
+    rw [hrev, abs_neg]
+    calc |∫ t in d..(0 : ℝ), (f' (a + t) - f' a)|
+        ≤ ∫ t in d..(0 : ℝ), |f' (a + t) - f' a| :=
+            intervalIntegral.abs_integral_le_integral_abs hd
+      _ ≤ ∫ t in d..(0 : ℝ), K * (-t) :=
+            intervalIntegral.integral_mono_on hd
+              (((hf'_cont.comp (continuous_const.add continuous_id)).sub continuous_const
+                ).abs.intervalIntegrable d 0)
+              ((continuous_const.mul continuous_neg).intervalIntegrable d 0)
+              fun t ht ↦ by
+                have := hlip (a + t) a
+                simpa [abs_of_nonpos ht.2] using this
+      _ = (K / 2) * d ^ 2 := by
+            have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
+              (f := fun t : ℝ ↦ -((K / 2) * t ^ 2)) (f' := fun t : ℝ ↦ K * (-t))
+              (fun t _ ↦ (((hasDerivAt_pow 2 t).const_mul (K / 2)).neg).congr_deriv (by ring))
+              ((continuous_const.mul continuous_neg).intervalIntegrable d 0)
+            simpa using h
+
+/-- **Unconditional Stein Wasserstein-1 CLT bound (ZERO `h_loo`!):**
+for **ANY** mutually independent centered random variables `X : Fin n → Ω → ℝ` with
+`∑_i E[X_i²] = 1` and `∀ i, E[|X_i|³] < ∞`, and **ANY** bounded `1`-Lipschitz `h : ℝ → ℝ`
+whose Stein derivative `f_h'` is globally `K`-Lipschitz:
+**`|E[h(∑_i X_i)] - E[h(Z)]| ≤ (3 / 2) * K * ∑_i E[|X_i|³]`!** -/
+@[main_result, cite kallenberg2021
+  "Stein Wasserstein-1 CLT bound with unconditional leave-one-out identity (constant 3K/2)"
+  (relation := adapted)]
+theorem stein_wasserstein1_of_deriv_lip_uncond {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    [IsProbabilityMeasure μ] {n : ℕ}
+    {X : Fin n → Ω → ℝ} {h : ℝ → ℝ} {K M : ℝ} (hK : 0 ≤ K)
+    (hIndep : iIndepFun X μ)
+    (hmeas : ∀ i : Fin n, Measurable (X i))
+    (hzero : ∀ i : Fin n, ∫ ω, X i ω ∂μ = 0)
+    (hvar : ∑ i : Fin n, ∫ ω, (X i ω) ^ 2 ∂μ = 1)
+    (hL3 : ∀ i : Fin n, Integrable (fun ω ↦ |X i ω| ^ 3) μ)
+    (hlip_h : ∀ u v, |h u - h v| ≤ |u - v|)
+    (hbd_h : ∀ x, |h x| ≤ M)
+    (hf'_lip : ∀ y z,
+      |(y * steinSol h y + (h y - ∫ w : ℝ, h w ∂(gaussianReal 0 1))) -
+       (z * steinSol h z + (h z - ∫ w : ℝ, h w ∂(gaussianReal 0 1)))| ≤ K * |y - z|) :
+    |(∫ ω, h (∑ i, X i ω) ∂μ) - ∫ z : ℝ, h z ∂(gaussianReal 0 1)| ≤
+      (3 / 2) * K * ∑ i : Fin n, ∫ ω, |X i ω| ^ 3 ∂μ := by
+  let f : ℝ → ℝ := steinSol h
+  let f' : ℝ → ℝ := fun y ↦ y * steinSol h y + (h y - ∫ w : ℝ, h w ∂(gaussianReal 0 1))
+  let W : Ω → ℝ := fun ω ↦ ∑ i : Fin n, X i ω
+  let Wi : Fin n → Ω → ℝ := fun i ω ↦ ∑ j ∈ Finset.univ.erase i, X j ω
+  have hWi_eq : ∀ i ω, Wi i ω = W ω - X i ω := fun i ω ↦ by
+    dsimp [W, Wi]
+    linarith [Finset.add_sum_erase Finset.univ (fun j ↦ X j ω) (Finset.mem_univ i)]
+  have hW_add : ∀ i ω, W ω = Wi i ω + X i ω := fun i ω ↦ by rw [hWi_eq]; ring
+  have hc_h : Continuous h := (LipschitzWith.of_dist_le_mul (K := 1) fun a b ↦ by
+    simpa [Real.dist_eq] using hlip_h a b).continuous
+  have hf_der : ∀ y : ℝ, HasDerivAt f (f' y) y := fun y ↦ steinSol_hasDerivAt hc_h hbd_h y
+  have hf_cont : Continuous f := continuous_iff_continuousAt.mpr fun y ↦ (hf_der y).continuousAt
+  have hf'_cont : Continuous f' :=
+    (LipschitzWith.of_dist_le_mul (K := Real.toNNReal K) fun a b ↦ by
+      simpa [Real.dist_eq, Real.coe_toNNReal K hK] using hf'_lip a b).continuous
+  have hf_bd : ∀ y : ℝ, |f y| ≤ 1 := fun y ↦ steinSol_abs_le_one hlip_h y
+  have hf'_bd : ∀ y : ℝ, |f' y| ≤ 4 := fun y ↦ steinSol_deriv_abs_le_four hlip_h y
+  have hL1 : ∀ i : Fin n, Integrable (fun ω ↦ |X i ω|) μ := fun i ↦
+    ((integrable_const (1 : ℝ)).add (hL3 i)).mono'
+      (continuous_abs.measurable.comp (hmeas i)).aestronglyMeasurable
+      (ae_of_all _ fun ω ↦ by
+        rw [Real.norm_of_nonneg (abs_nonneg _)]
+        change |X i ω| ≤ 1 + |X i ω| ^ 3
+        by_cases h1 : |X i ω| ≤ 1
+        · linarith [pow_nonneg (abs_nonneg (X i ω)) 3]
+        · push Not at h1; nlinarith [sq_nonneg (|X i ω| - 1)])
+  have hL2 : ∀ i : Fin n, Integrable (fun ω ↦ (X i ω) ^ 2) μ := fun i ↦
+    ((integrable_const (1 : ℝ)).add (hL3 i)).mono' ((hmeas i).pow_const 2).aestronglyMeasurable
+      (ae_of_all _ fun ω ↦ by
+        rw [Real.norm_of_nonneg (sq_nonneg _)]
+        change (X i ω) ^ 2 ≤ 1 + |X i ω| ^ 3
+        rw [← sq_abs (X i ω)]
+        by_cases h1 : |X i ω| ≤ 1
+        · nlinarith [abs_nonneg (X i ω), pow_nonneg (abs_nonneg (X i ω)) 3]
+        · push Not at h1; nlinarith [sq_nonneg (|X i ω|)])
+  have hXi_int : ∀ i : Fin n, Integrable (X i) μ := fun i ↦
+    (hL1 i).mono' (hmeas i).aestronglyMeasurable (ae_of_all _ fun ω ↦ by
+      rw [Real.norm_eq_abs])
+  have hW_m : Measurable W := Finset.measurable_sum Finset.univ fun i _ ↦ hmeas i
+  have hWi_m : ∀ i : Fin n, Measurable (Wi i) := fun i ↦
+    Finset.measurable_sum (Finset.univ.erase i) fun j _ ↦ hmeas j
+  have hInd_i : ∀ i : Fin n, IndepFun (X i) (Wi i) μ := fun i ↦ by
+    have heq : (∑ j ∈ Finset.univ.erase i, X j) = Wi i :=
+      funext fun ω ↦ Finset.sum_apply ω _ _
+    rw [← heq]
+    exact (hIndep.indepFun_finsetSum_of_notMem hmeas (Finset.notMem_erase i Finset.univ)).symm
+  -- Rewrite `E[h(W)] - E[h(Z)] = E[f'(W) - W f(W)]`.
+  have hLHS_eq : (∫ ω, h (W ω) ∂μ) - (∫ z : ℝ, h z ∂(gaussianReal 0 1)) =
+      (∫ ω, f' (W ω) ∂μ) - (∫ ω, W ω * f (W ω) ∂μ) := by
+    have hh_i : Integrable (fun ω ↦ h (W ω)) μ :=
+      (integrable_const (max M 0)).mono' (hc_h.measurable.comp hW_m).aestronglyMeasurable
+        (ae_of_all _ fun ω ↦ by
+          rw [Real.norm_eq_abs]; exact (hbd_h _).trans (le_max_left _ _))
+    have hfp_i : Integrable (fun ω ↦ f' (W ω)) μ :=
+      (integrable_const (4 : ℝ)).mono' (hf'_cont.measurable.comp hW_m).aestronglyMeasurable
+        (ae_of_all _ fun ω ↦ by rw [Real.norm_eq_abs]; exact hf'_bd _)
+    have hWf_i : Integrable (fun ω ↦ W ω * f (W ω)) μ :=
+      (integrable_finsetSum Finset.univ fun i _ ↦ hL1 i).mono'
+        (hW_m.mul (hf_cont.measurable.comp hW_m)).aestronglyMeasurable
+        (ae_of_all _ fun ω ↦ by
+          rw [Real.norm_eq_abs, abs_mul]
+          calc |W ω| * |f (W ω)| ≤ |W ω| * 1 :=
+                mul_le_mul_of_nonneg_left (hf_bd _) (abs_nonneg _)
+            _ = |W ω| := mul_one _
+            _ ≤ ∑ i : Fin n, |X i ω| := Finset.abs_sum_le_sum_abs _ _)
+    rw [← integral_sub hfp_i hWf_i]
+    have hr : (fun ω ↦ f' (W ω) - W ω * f (W ω)) =
+        fun ω ↦ h (W ω) - ∫ z : ℝ, h z ∂(gaussianReal 0 1) := funext fun ω ↦ by
+      dsimp [f', f]; ring
+    rw [hr, integral_sub hh_i (integrable_const _), integral_const]; simp
+  -- Exact unconditional leave-one-out decomposition!
+  have hT1_i : ∀ i : Fin n, Integrable (fun ω ↦ f' (W ω) - f' (Wi i ω)) μ := fun i ↦
+    (integrable_const (8 : ℝ)).mono'
+      (((hf'_cont.measurable.comp hW_m).sub (hf'_cont.measurable.comp (hWi_m i)))
+        ).aestronglyMeasurable
+      (ae_of_all _ fun ω ↦ by
+        rw [Real.norm_eq_abs]
+        linarith [abs_sub (f' (W ω)) (f' (Wi i ω)), hf'_bd (W ω), hf'_bd (Wi i ω)])
+  have hT2_i : ∀ i : Fin n, Integrable
+      (fun ω ↦ X i ω * (f (W ω) - f (Wi i ω) - X i ω * f' (Wi i ω))) μ := fun i ↦
+    ((hL3 i).const_mul (K / 2)).mono'
+      ((hmeas i).mul (((hf_cont.measurable.comp hW_m).sub (hf_cont.measurable.comp (hWi_m i))).sub
+        ((hmeas i).mul (hf'_cont.measurable.comp (hWi_m i))))).aestronglyMeasurable
+      (ae_of_all _ fun ω ↦ by
+        rw [Real.norm_eq_abs, abs_mul]
+        have ht : |f (W ω) - f (Wi i ω) - X i ω * f' (Wi i ω)| ≤ (K / 2) * (X i ω) ^ 2 := by
+          rw [hW_add i ω]; exact taylor_rem_le_half_lip_sq hK hf_der hf'_lip (Wi i ω) (X i ω)
+        calc |X i ω| * |f (W ω) - f (Wi i ω) - X i ω * f' (Wi i ω)|
+            ≤ |X i ω| * ((K / 2) * (X i ω) ^ 2) :=
+                mul_le_mul_of_nonneg_left ht (abs_nonneg _)
+          _ = (K / 2) * |X i ω| ^ 3 := by rw [← sq_abs]; ring)
+  have hloo_eq : (∫ ω, f' (W ω) ∂μ) - (∫ ω, W ω * f (W ω) ∂μ) =
+      (∑ i : Fin n, (∫ ω, (X i ω) ^ 2 ∂μ) * ∫ ω, (f' (W ω) - f' (Wi i ω)) ∂μ) -
+      (∑ i : Fin n, ∫ ω, X i ω * (f (W ω) - f (Wi i ω) - X i ω * f' (Wi i ω)) ∂μ) := by
+    have h1 : (∫ ω, f' (W ω) ∂μ) = ∑ i : Fin n, (∫ ω, (X i ω) ^ 2 ∂μ) * ∫ ω, f' (W ω) ∂μ := by
+      rw [← Finset.sum_mul, hvar, one_mul]
+    have h2 : (∫ ω, W ω * f (W ω) ∂μ) = ∑ i : Fin n, ∫ ω, X i ω * f (W ω) ∂μ := by
+      have hr : (fun ω ↦ W ω * f (W ω)) = fun ω ↦ ∑ i : Fin n, X i ω * f (W ω) :=
+        funext fun ω ↦ by dsimp [W]; rw [Finset.sum_mul]
+      rw [hr]
+      exact integral_finsetSum Finset.univ fun i _ ↦
+        (hL1 i).mono' ((hmeas i).mul (hf_cont.measurable.comp hW_m)).aestronglyMeasurable
+          (ae_of_all _ fun ω ↦ by
+            rw [Real.norm_eq_abs, abs_mul]
+            exact (mul_le_mul_of_nonneg_left (hf_bd _) (abs_nonneg _)).trans_eq (mul_one _))
+    rw [h1, h2, ← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun i _ ↦ ?_
+    have hXi_fWi : ∫ ω, X i ω * f (Wi i ω) ∂μ = 0 := by
+      have hind := (hInd_i i).comp measurable_id hf_cont.measurable
+      have := hind.integral_fun_mul_eq_mul_integral (hmeas i).aestronglyMeasurable
+        (hf_cont.measurable.comp (hWi_m i)).aestronglyMeasurable
+      change ∫ ω, X i ω * f (Wi i ω) ∂μ = (∫ ω, X i ω ∂μ) * ∫ ω, f (Wi i ω) ∂μ at this
+      rw [this, hzero i, zero_mul]
+    have hXi2_fpWi : ∫ ω, (X i ω) ^ 2 * f' (Wi i ω) ∂μ =
+        (∫ ω, (X i ω) ^ 2 ∂μ) * ∫ ω, f' (Wi i ω) ∂μ := by
+      have hind := (hInd_i i).comp (measurable_id.pow_const 2) hf'_cont.measurable
+      exact hind.integral_fun_mul_eq_mul_integral ((hmeas i).pow_const 2).aestronglyMeasurable
+        (hf'_cont.measurable.comp (hWi_m i)).aestronglyMeasurable
+    have hfpW_i : Integrable (fun ω ↦ f' (W ω)) μ :=
+      (integrable_const (4 : ℝ)).mono' (hf'_cont.measurable.comp hW_m).aestronglyMeasurable
+        (ae_of_all _ fun ω ↦ by rw [Real.norm_eq_abs]; exact hf'_bd _)
+    have hfpWi_i : Integrable (fun ω ↦ f' (Wi i ω)) μ :=
+      (integrable_const (4 : ℝ)).mono' (hf'_cont.measurable.comp (hWi_m i)).aestronglyMeasurable
+        (ae_of_all _ fun ω ↦ by rw [Real.norm_eq_abs]; exact hf'_bd _)
+    have hXfW_i : Integrable (fun ω ↦ X i ω * f (W ω)) μ :=
+      (hL1 i).mono' ((hmeas i).mul (hf_cont.measurable.comp hW_m)).aestronglyMeasurable
+        (ae_of_all _ fun ω ↦ by
+          rw [Real.norm_eq_abs, abs_mul]
+          exact (mul_le_mul_of_nonneg_left (hf_bd _) (abs_nonneg _)).trans_eq (mul_one _))
+    have hXfWi_i : Integrable (fun ω ↦ X i ω * f (Wi i ω)) μ :=
+      (hL1 i).mono' ((hmeas i).mul (hf_cont.measurable.comp (hWi_m i))).aestronglyMeasurable
+        (ae_of_all _ fun ω ↦ by
+          rw [Real.norm_eq_abs, abs_mul]
+          exact (mul_le_mul_of_nonneg_left (hf_bd _) (abs_nonneg _)).trans_eq (mul_one _))
+    have hX2fp_i : Integrable (fun ω ↦ (X i ω) ^ 2 * f' (Wi i ω)) μ :=
+      ((hL2 i).const_mul 4).mono'
+        (((hmeas i).pow_const 2).mul (hf'_cont.measurable.comp (hWi_m i))).aestronglyMeasurable
+        (ae_of_all _ fun ω ↦ by
+          rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (sq_nonneg _)]
+          nlinarith [hf'_bd (Wi i ω), sq_nonneg (X i ω)])
+    have hsub1 : ∫ ω, (f' (W ω) - f' (Wi i ω)) ∂μ =
+        (∫ ω, f' (W ω) ∂μ) - ∫ ω, f' (Wi i ω) ∂μ := integral_sub hfpW_i hfpWi_i
+    have hsub2 : ∫ ω, X i ω * (f (W ω) - f (Wi i ω) - X i ω * f' (Wi i ω)) ∂μ =
+        (∫ ω, X i ω * f (W ω) ∂μ) - (∫ ω, X i ω * f (Wi i ω) ∂μ) -
+        ∫ ω, (X i ω) ^ 2 * f' (Wi i ω) ∂μ := by
+      have hr : (fun ω ↦ X i ω * (f (W ω) - f (Wi i ω) - X i ω * f' (Wi i ω))) =
+          fun ω ↦ (X i ω * f (W ω) - X i ω * f (Wi i ω)) - (X i ω) ^ 2 * f' (Wi i ω) :=
+        funext fun ω ↦ by ring
+      have hsub_i : Integrable (fun ω ↦ X i ω * f (W ω) - X i ω * f (Wi i ω)) μ :=
+        hXfW_i.sub hXfWi_i
+      rw [hr, integral_sub hsub_i hX2fp_i, integral_sub hXfW_i hXfWi_i]
+    rw [hsub1, hsub2, hXi_fWi, hXi2_fpWi]; ring
+  rw [hLHS_eq, hloo_eq]
+  have hB1 : |∑ i : Fin n, (∫ ω, (X i ω) ^ 2 ∂μ) * ∫ ω, (f' (W ω) - f' (Wi i ω)) ∂μ| ≤
+      K * ∑ i : Fin n, ∫ ω, |X i ω| ^ 3 ∂μ := by
+    refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+    rw [Finset.mul_sum]
+    refine Finset.sum_le_sum fun i _ ↦ ?_
+    rw [abs_mul, abs_of_nonneg (integral_nonneg fun _ ↦ sq_nonneg _)]
+    have hlip_int : |∫ ω, (f' (W ω) - f' (Wi i ω)) ∂μ| ≤ K * ∫ ω, |X i ω| ∂μ := by
+      calc |∫ ω, (f' (W ω) - f' (Wi i ω)) ∂μ|
+          ≤ ∫ ω, |f' (W ω) - f' (Wi i ω)| ∂μ := abs_integral_le_integral_abs
+        _ ≤ ∫ ω, K * |X i ω| ∂μ := integral_mono (hT1_i i).abs ((hL1 i).const_mul K) fun ω ↦ by
+            have := hf'_lip (W ω) (Wi i ω)
+            rwa [show W ω - Wi i ω = X i ω by rw [hW_add i ω]; ring] at this
+        _ = K * ∫ ω, |X i ω| ∂μ := integral_const_mul K _
+    calc (∫ ω, (X i ω) ^ 2 ∂μ) * |∫ ω, (f' (W ω) - f' (Wi i ω)) ∂μ|
+        ≤ (∫ ω, (X i ω) ^ 2 ∂μ) * (K * ∫ ω, |X i ω| ∂μ) :=
+            mul_le_mul_of_nonneg_left hlip_int (integral_nonneg fun _ ↦ sq_nonneg _)
+      _ = K * ((∫ ω, (X i ω) ^ 2 ∂μ) * ∫ ω, |X i ω| ∂μ) := by ring
+      _ ≤ K * ∫ ω, |X i ω| ^ 3 ∂μ := mul_le_mul_of_nonneg_left
+            (integral_sq_mul_integral_abs_le_integral_abs_cube (hmeas i) (hL3 i)) hK
+  have hB2 : |∑ i : Fin n, ∫ ω, X i ω * (f (W ω) - f (Wi i ω) - X i ω * f' (Wi i ω)) ∂μ| ≤
+      (K / 2) * ∑ i : Fin n, ∫ ω, |X i ω| ^ 3 ∂μ := by
+    refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+    rw [Finset.mul_sum]
+    refine Finset.sum_le_sum fun i _ ↦ ?_
+    calc |∫ ω, X i ω * (f (W ω) - f (Wi i ω) - X i ω * f' (Wi i ω)) ∂μ|
+        ≤ ∫ ω, |X i ω * (f (W ω) - f (Wi i ω) - X i ω * f' (Wi i ω))| ∂μ :=
+            abs_integral_le_integral_abs
+      _ ≤ ∫ ω, (K / 2) * |X i ω| ^ 3 ∂μ :=
+            integral_mono (hT2_i i).abs ((hL3 i).const_mul (K / 2)) fun ω ↦ by
+              rw [abs_mul]
+              have ht : |f (W ω) - f (Wi i ω) - X i ω * f' (Wi i ω)| ≤ (K / 2) * (X i ω) ^ 2 := by
+                rw [hW_add i ω]; exact taylor_rem_le_half_lip_sq hK hf_der hf'_lip (Wi i ω) (X i ω)
+              calc |X i ω| * |f (W ω) - f (Wi i ω) - X i ω * f' (Wi i ω)|
+                  ≤ |X i ω| * ((K / 2) * (X i ω) ^ 2) :=
+                      mul_le_mul_of_nonneg_left ht (abs_nonneg _)
+                _ = (K / 2) * |X i ω| ^ 3 := by rw [← sq_abs]; ring
+      _ = (K / 2) * ∫ ω, |X i ω| ^ 3 ∂μ := integral_const_mul (K / 2) _
+  linarith [abs_sub
+    (∑ i : Fin n, (∫ ω, (X i ω) ^ 2 ∂μ) * ∫ ω, (f' (W ω) - f' (Wi i ω)) ∂μ)
+    (∑ i : Fin n, ∫ ω, X i ω * (f (W ω) - f (Wi i ω) - X i ω * f' (Wi i ω)) ∂μ)]
 
 end OptimizationDynamics.Probability.SteinWassersteinUncond

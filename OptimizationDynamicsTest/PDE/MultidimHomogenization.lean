@@ -156,3 +156,61 @@ example (p : Fin 2 → ℝ) {δ : ℝ} (hδ : 0 < δ) :
   have h := lpv_discounted_rate hδ hM0_nn hL_nn
     mechHam2D_continuous mechHam2D_periodic hbdd hcoerc hv_cont hv_per hv_sol y
   simpa using h
+
+/-- Smoke test for corrector-free `lpvEffHam_convex` on `mechHam2D`. -/
+example : ConvexOn ℝ univ (lpvEffHam mechHam2D) := by
+  refine lpvEffHam_convex mechHam2D_continuous mechHam2D_periodic ?_ ?_
+  · intro R
+    refine ⟨Real.sqrt (2 * (max R 0 + 2)), fun y q hq ↦ ?_⟩
+    have hv := (abs_le.mp (pot2D_abs_le y)).1
+    dsimp [mechHam2D] at hq
+    rw [← hjNorm_sq] at hq
+    have hsq : hjNorm q ^ 2 ≤ 2 * (max R 0 + 2) := by linarith [le_max_left R 0]
+    exact (Real.sqrt_sq (hjNorm_nonneg q)).symm.le.trans (Real.sqrt_le_sqrt hsq)
+  · intro y
+    refine ⟨convex_univ, fun p₁ _ p₂ _ a b ha hb hab ↦ ?_⟩
+    have hbt : b = 1 - a := by linarith
+    subst hbt
+    dsimp [mechHam2D, hjNormSq]
+    have hcoord : ∀ i : Fin 2,
+        (a * p₁ i + (1 - a) * p₂ i) ^ 2 ≤ a * p₁ i ^ 2 + (1 - a) * p₂ i ^ 2 := fun i ↦ by
+      have : a * p₁ i ^ 2 + (1 - a) * p₂ i ^ 2 - (a * p₁ i + (1 - a) * p₂ i) ^ 2 =
+          a * (1 - a) * (p₁ i - p₂ i) ^ 2 := by ring
+      nlinarith [mul_nonneg (mul_nonneg ha hb) (sq_nonneg (p₁ i - p₂ i))]
+    have hsum : ∑ i : Fin 2, (a * p₁ i + (1 - a) * p₂ i) ^ 2 ≤
+        a * ∑ i : Fin 2, p₁ i ^ 2 + (1 - a) * ∑ i : Fin 2, p₂ i ^ 2 := by
+      calc ∑ i : Fin 2, (a * p₁ i + (1 - a) * p₂ i) ^ 2
+          ≤ ∑ i : Fin 2, (a * p₁ i ^ 2 + (1 - a) * p₂ i ^ 2) :=
+            Finset.sum_le_sum fun i _ ↦ hcoord i
+        _ = a * ∑ i : Fin 2, p₁ i ^ 2 + (1 - a) * ∑ i : Fin 2, p₂ i ^ 2 := by
+            rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
+    linarith
+
+private noncomputable def eikonalHam2D (y p : Fin 2 → ℝ) : ℝ :=
+  hjNorm p + pot2D y
+
+/-- Smoke test for corrector-free `lpvEffHam_lipschitz` on `eikonalHam2D`. -/
+example (p₁ p₂ : Fin 2 → ℝ) :
+    |lpvEffHam eikonalHam2D p₁ - lpvEffHam eikonalHam2D p₂| ≤ 1 * hjNorm (p₁ - p₂) := by
+  have hcont : Continuous (Function.uncurry eikonalHam2D) :=
+    (continuous_hjNorm.comp continuous_snd).add (pot2D_continuous.comp continuous_fst)
+  have hper : ∀ q, IsPeriodicZd (fun y ↦ eikonalHam2D y q) := fun q y k ↦ by
+    dsimp [eikonalHam2D]; rw [pot2D_periodic y k]
+  refine lpvEffHam_lipschitz hcont hper ?_ ?_
+  · intro y q₁ q₂
+    dsimp [eikonalHam2D]
+    rw [show hjNorm q₁ + pot2D y - (hjNorm q₂ + pot2D y) = hjNorm q₁ - hjNorm q₂ by ring,
+      one_mul, abs_le]
+    constructor
+    · have h := hjNorm_add_le q₁ (q₂ - q₁)
+      rw [show q₁ + (q₂ - q₁) = q₂ by abel, hjNorm_sub_comm] at h
+      linarith
+    · have h := hjNorm_add_le q₂ (q₁ - q₂)
+      rw [show q₂ + (q₁ - q₂) = q₁ by abel] at h
+      linarith
+  · intro R
+    refine ⟨R + 2, fun y q hq ↦ ?_⟩
+    have hv := (abs_le.mp (pot2D_abs_le y)).1
+    dsimp [eikonalHam2D] at hq
+    linarith
+

@@ -56,4 +56,27 @@ example {ε : ℝ} (hε : 0 < ε) :
   norm_num at h ⊢
   exact h
 
+/-- Phase-separation compactness test on `[0, 1]²` for the planar `tanh` recovery sequence. -/
+example {ε : ℕ → ℝ} (hε_pos : ∀ k, 0 < ε k) (hε_lim : Tendsto ε atTop (𝓝 0)) :
+    Tendsto (fun k ↦ ∫ x in mmBox (fun _ : Fin 2 ↦ (0 : ℝ)) (fun _ ↦ 1),
+      doubleWell (tanhPlanarND 0 (1 / 2) (ε k) x)) atTop (𝓝 0) :=
+  mm_doubleWell_tendsto_zero_nd (fun _ : Fin 2 ↦ (0 : ℝ)) (fun _ ↦ 1) hε_pos hε_lim
+    (fun k ↦ (contDiff_tanhTransition (1 / 2) (ε k)).comp (contDiff_apply ℝ ℝ 0))
+    (fun k ↦ (mm_planar_energy_le_nd (n := 1) (a := fun _ ↦ 0) (b := fun _ ↦ 1)
+      (fun _ ↦ by norm_num) 0 (1 / 2) (hε_pos k)).trans_eq (by
+        unfold mmSliceArea mmSurfaceTension; simp))
+
+/-- General De Giorgi perimeter `Γ`-liminf test on an arbitrary measurable subset `E ⊆ [0, 1]²`
+(no planar assumption!). -/
+example {E : Set (Fin 2 → ℝ)} (hEm : MeasurableSet E)
+    {ε : ℕ → ℝ} (hε : ∀ k, 0 < ε k)
+    {u : ℕ → (Fin 2 → ℝ) → ℝ} (hu : ∀ k, ContDiff ℝ 1 (u k))
+    (hL1 : Tendsto (fun k ↦ ∫ x in mmBox (fun _ : Fin 2 ↦ (0 : ℝ)) (fun _ ↦ 1),
+      |mmPrimitive (u k x) - mmPrimitive (if x ∈ E then 1 else -1)|) atTop (𝓝 0))
+    {L : ℝ} (hlim : ∀ᶠ k in atTop,
+      mmEnergyND (fun _ : Fin 2 ↦ (0 : ℝ)) (fun _ ↦ 1) (ε k) (u k) ≤ L) :
+    ENNReal.ofReal mmSurfaceTension *
+        mmPerimeter (fun _ : Fin 2 ↦ (0 : ℝ)) (fun _ ↦ 1) E ≤ ENNReal.ofReal L :=
+  mm_liminf_perimeter_nd (fun _ : Fin 2 ↦ (0 : ℝ)) (fun _ ↦ 1) hEm hε hu hL1 hlim
+
 end ModicaMortolaNDTests

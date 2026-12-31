@@ -17,9 +17,11 @@ plus `tanaka_posPart_exact` and `meyer_tanaka_piecewise_linear`.
 
 noncomputable section
 
-open Filter Topology MeasureTheory
+open Filter Topology MeasureTheory ProbabilityTheory
 open OptimizationDynamics.OptimalControl.Stochastic.TanakaLocalTime
 open OptimizationDynamics.OptimalControl.Stochastic.TanakaOccupationTime
+
+open scoped NNReal
 
 namespace OptimizationDynamicsTest.OptimalControl.TanakaOccupationTime
 
@@ -51,5 +53,13 @@ theorem posPart_and_two_kink_check (w0 wt i0 i1 : ℝ) :
   have h := meyer_tanaka_piecewise_linear (Finset.univ : Finset (Fin 2)) 0 0 w0 wt
     (fun _ ↦ 1) (fun i ↦ (i : ℝ)) (fun i ↦ if i = 0 then i0 else i1)
   simpa [Fin.sum_univ_two] using h
+
+/-- Exact Brownian occupation-density identity on `wienerMeasure` for any `g ∈ C_c(ℝ)`. -/
+theorem brownian_occupation_density_check {T t : ℝ≥0} (htT : t ≤ T)
+    {g : ℝ → ℝ} (hgc : Continuous g) (hsupp : HasCompactSupport g) :
+    2 * ∫ a : ℝ, g a * (∫ ω : C(ℝ≥0, ℝ), brownianLocalTime T a t ω ∂wienerMeasure) =
+      ∫ ω : C(ℝ≥0, ℝ),
+        (∫ s in Set.Ioc (0 : ℝ) (t : ℝ), g (ω (Real.toNNReal s))) ∂wienerMeasure :=
+  brownian_occupation_density_expectation htT hgc hsupp
 
 end OptimizationDynamicsTest.OptimalControl.TanakaOccupationTime

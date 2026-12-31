@@ -18,7 +18,7 @@ on `n = 100` unit-third-moment sums (`32 / 10 = 16 / 5`).
 
 noncomputable section
 
-open ProbabilityTheory
+open ProbabilityTheory MeasureTheory
 open OptimizationDynamics.Probability.SteinCLT
 open OptimizationDynamics.Probability.SteinLemma24Complete
 
@@ -48,5 +48,31 @@ theorem w1_complete_rate_100 {diff : ℝ}
   have h10 : Real.sqrt ((100 : ℕ) : ℝ) = 10 := by
     rw [show ((100 : ℕ) : ℝ) = 10 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
   rw [h10] at h; linarith
+
+/-- Unconditional zero-`h_loo` Wasserstein-1 CLT bound for independent centered unit-variance sums
+on any bounded `1`-Lipschitz test `h`. -/
+theorem w1_complete_uncond_check {Ω : Type*} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+    [MeasureTheory.IsProbabilityMeasure μ] {n : ℕ}
+    {X : Fin n → Ω → ℝ} {h : ℝ → ℝ} {M : ℝ}
+    (hIndep : iIndepFun X μ) (hmeas : ∀ i, Measurable (X i))
+    (hzero : ∀ i, MeasureTheory.integral μ (X i) = 0)
+    (hvar : ∑ i : Fin n, MeasureTheory.integral μ (fun ω ↦ (X i ω) ^ 2) = 1)
+    (hL3 : ∀ i, MeasureTheory.Integrable (fun ω ↦ |X i ω| ^ 3) μ)
+    (hlip : ∀ u v, |h u - h v| ≤ |u - v|) (hbd : ∀ x, |h x| ≤ M) :
+    |(∫ ω, h (∑ i, X i ω) ∂μ) - ∫ z : ℝ, h z ∂(gaussianReal 0 1)| ≤
+      24 * ∑ i : Fin n, ∫ ω, |X i ω| ^ 3 ∂μ :=
+  stein_wasserstein1_complete_uncond hIndep hmeas hzero hvar hL3 hlip hbd
+
+/-- Unconditional zero-`h_loo` `O(Lyap^{1/2})` Kolmogorov CLT bound for all `z : ℝ`. -/
+theorem kolmogorov_complete_uncond_check {Ω : Type*} [MeasurableSpace Ω]
+    {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {n : ℕ}
+    {X : Fin n → Ω → ℝ}
+    (hIndep : iIndepFun X μ) (hmeas : ∀ i, Measurable (X i))
+    (hzero : ∀ i, MeasureTheory.integral μ (X i) = 0)
+    (hvar : ∑ i : Fin n, MeasureTheory.integral μ (fun ω ↦ (X i ω) ^ 2) = 1)
+    (hL3 : ∀ i, MeasureTheory.Integrable (fun ω ↦ |X i ω| ^ 3) μ) (z : ℝ) :
+    |(μ.map (fun ω ↦ ∑ i, X i ω)).real (Set.Iic z) - (gaussianReal 0 1).real (Set.Iic z)| ≤
+      2 * Real.sqrt (24 * (∑ i : Fin n, ∫ ω, |X i ω| ^ 3 ∂μ) / Real.sqrt (2 * Real.pi)) :=
+  stein_kolmogorov_complete_uncond hIndep hmeas hzero hvar hL3 z
 
 end OptimizationDynamicsTest.Probability.SteinLemma24Complete

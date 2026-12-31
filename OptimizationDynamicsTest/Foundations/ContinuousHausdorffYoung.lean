@@ -81,4 +81,31 @@ theorem hausdorff_young_r3_triple
       exact ENNReal.div_self (by norm_num) (by norm_num)
     exact hausdorff_young_schwartz (by norm_num) le_rfl hpq f
 
+/-- **Full `L^{4/3} → L^4` Hausdorff–Young operator bound in `ℝ³`** on ALL of `Lp ℂ (4/3)`. -/
+theorem hausdorff_young_lp_r3
+    [MeasurableSpace (EuclideanSpace ℝ (Fin 3))] [BorelSpace (EuclideanSpace ℝ (Fin 3))]
+    (hp1 : (1 : ℝ≥0∞) ≤ 4 / 3) (hp2 : (4 / 3 : ℝ≥0∞) ≤ 2)
+    (hpq : (4 / 3 : ℝ≥0∞)⁻¹ + (4 : ℝ≥0∞)⁻¹ = 1)
+    [Fact ((1 : ℝ≥0∞) ≤ 4 / 3)] [Fact ((1 : ℝ≥0∞) ≤ 4)]
+    (f : Lp ℂ (4 / 3) (volume : Measure (EuclideanSpace ℝ (Fin 3)))) :
+    eLpNorm (fourierTransformLp hp1 hp2 hpq f) 4 volume ≤ eLpNorm f (4 / 3) volume :=
+  hausdorff_young_lp hp1 hp2 hpq f
+
+/-- **Full `H¹(ℝ³) ∩ {f | ‖x‖ f ∈ L²(ℝ³)}` Heisenberg–Pauli–Weyl uncertainty** (no Schwartz!). -/
+theorem heisenberg_h1_r3
+    [MeasurableSpace (EuclideanSpace ℝ (Fin 3))] [BorelSpace (EuclideanSpace ℝ (Fin 3))]
+    {f : EuclideanSpace ℝ (Fin 3) → ℂ}
+    {g : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) → EuclideanSpace ℝ (Fin 3) → ℂ}
+    (hf : MemLp f 2 volume)
+    (hx_f : Integrable (fun x : EuclideanSpace ℝ (Fin 3) ↦ ‖x‖ ^ 2 * ‖f x‖ ^ 2) volume)
+    (hg : ∀ i, MemLp (g i) 2 volume)
+    (hfg : ∀ i, HasWeakDirDeriv (stdOrthonormalBasis ℝ (EuclideanSpace ℝ (Fin 3)) i) f (g i)) :
+    (3 : ℝ) / (4 * Real.pi) * ∫ x : EuclideanSpace ℝ (Fin 3), ‖f x‖ ^ 2 ≤
+      Real.sqrt (∫ x : EuclideanSpace ℝ (Fin 3), ‖x‖ ^ 2 * ‖f x‖ ^ 2) *
+        Real.sqrt (∫ ξ : EuclideanSpace ℝ (Fin 3),
+          ‖ξ‖ ^ 2 * ‖(𝓕 (hf.toLp f) : Lp ℂ 2 volume) ξ‖ ^ 2) := by
+  have h := heisenberg_uncertainty_H1 hf hx_f hg hfg
+  have hfin : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by simp
+  simpa [hfin] using h
+
 end OptimizationDynamics.Test.Foundations.ContinuousHausdorffYoung

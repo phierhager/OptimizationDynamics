@@ -70,4 +70,36 @@ theorem prodi_serrin_pairs :
     (2 : ℝ) / 4 + 3 / 6 = 1 ∧ (2 : ℝ) / 8 + 3 / 4 = 1 ∧ (2 : ℝ) / 5 + 3 / 5 = 1 := by
   norm_num
 
+/-- Concrete verification of `torusIntegral3_partial3_eq_zero` on `sin(x₀)` over `[0, 2π]³`. -/
+theorem abc_partial3_zero_torus :
+    torusIntegral3 (2 * Real.pi) (partial3 0 (fun x ↦ Real.sin (x 0))) = 0 := by
+  have hpi : 0 ≤ 2 * Real.pi := by linarith [Real.pi_pos]
+  have hp : ∀ x : Vec3, partial3 0 (fun y ↦ Real.sin (y 0)) x = Real.cos (x 0) := fun x ↦ by
+    unfold partial3
+    have h := (Real.hasDerivAt_sin (x 0)).comp_hasFDerivAt x
+      ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 3 ↦ ℝ) 0).hasFDerivAt (x := x))
+    exact congrArg (fun L : Vec3 →L[ℝ] ℝ ↦ L (Pi.single 0 1)) h.fderiv |>.trans (by simp)
+  refine torusIntegral3_partial3_eq_zero hpi
+    (fun p _ ↦ Real.differentiableAt_sin.comp _
+      (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 3 ↦ ℝ) 0).differentiableAt)
+    (by
+      refine (Real.continuous_cos.comp continuous_fst).continuousOn.congr fun p _ ↦ ?_
+      rw [hp]; rfl)
+    (fun x i ↦ by fin_cases i <;> simp [Real.sin_two_pi])
+
+/-- Concrete verification of `torus_sobolev_l6_scalar` on the constant function `1` over `[0, 1]³`.
+-/
+theorem torus_sobolev_const_one :
+    torusLpNorm 1 6 (fun _ ↦ (1 : ℝ)) ≤
+      (1 : ℝ)⁻¹ * torusLpNorm 1 2 (fun _ ↦ (1 : ℝ)) +
+      4 * Real.sqrt (torusIntegral3 1 (fun x ↦
+        partial3 0 (fun _ ↦ (1 : ℝ)) x ^ 2 +
+        partial3 1 (fun _ ↦ (1 : ℝ)) x ^ 2 +
+        partial3 2 (fun _ ↦ (1 : ℝ)) x ^ 2)) :=
+  torus_sobolev_l6_scalar one_pos (fun _ _ ↦ differentiableAt_const 1) continuousOn_const
+    (fun i ↦ by
+      have : (fun p : Tri3 ↦ partial3 i (fun _ ↦ (1 : ℝ)) (toVec3 p)) = fun _ ↦ 0 := by
+        funext p; simp [partial3]
+      rw [this]; exact continuousOn_const)
+
 end OptimizationDynamics.Test.PDE.Parabolic.ProdiSerrin3DNS

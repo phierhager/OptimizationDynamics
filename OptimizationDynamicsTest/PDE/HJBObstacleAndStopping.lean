@@ -6,6 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.PDE.Viscosity.HJBObstacleAndStopping
+import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-!
@@ -45,25 +46,22 @@ def hamObs1D (_x p : Fin 1 → ℝ) : ℝ := p 0 - 1
 
 theorem obs1D_uniformContinuous : UniformContinuous obs1D := by
   have hlip : LipschitzWith 1 obs1D := LipschitzWith.of_dist_le_mul fun x y ↦ by
-    simp only [NNReal.coe_one, one_mul, Real.dist_eq, dist_eq_norm, obs1D]
+    simp only [NNReal.coe_one, one_mul, dist_eq_norm, obs1D]
+    rw [Real.norm_eq_abs]
     have h1 : |max 0 (min (x 0) 1) - max 0 (min (y 0) 1)| ≤ |min (x 0) 1 - min (y 0) 1| := by
-      rw [abs_le]; constructor <;>
-        linarith [le_max_left 0 (min (x 0) 1), le_max_right 0 (min (x 0) 1),
-          le_max_left 0 (min (y 0) 1), le_max_right 0 (min (y 0) 1),
-          abs_le.mp (le_refl |min (x 0) 1 - min (y 0) 1|)]
+      have hm := abs_max_sub_max_le_max (0 : ℝ) (min (x 0) 1) 0 (min (y 0) 1)
+      simpa [sub_self, abs_zero] using hm
     have h2 : |min (x 0) 1 - min (y 0) 1| ≤ |x 0 - y 0| := by
-      rw [abs_le]; constructor <;>
-        linarith [min_le_left (x 0) 1, min_le_right (x 0) 1,
-          min_le_left (y 0) 1, min_le_right (y 0) 1,
-          abs_le.mp (le_refl |x 0 - y 0|)]
+      have hm := abs_min_sub_min_le_max (x 0) (1 : ℝ) (y 0) 1
+      simpa [sub_self, abs_zero] using hm
     exact (h1.trans h2).trans (abs_le_norm_pi (x - y) 0)
   exact hlip.uniformContinuous
 
 theorem exactObs1D_le_obs1D (x : Fin 1 → ℝ) : exactObs1D x ≤ obs1D x := by
   dsimp only [exactObs1D, obs1D]
   by_cases hx : x 0 ≤ 0
-  · rw [if_pos hx]; exact le_max_left _ _
-  · push Not at hx; rw [if_neg (not_le.mpr hx)]
+  · rw [ite_eq_left hx]; exact le_max_left _ _
+  · push Not at hx; rw [ite_eq_right (not_le.mpr hx)]
     refine le_max_of_le_right (le_min ?_ ?_)
     · have := Real.add_one_le_exp (-x 0); linarith
     · linarith [Real.exp_pos (-x 0)]
@@ -71,7 +69,7 @@ theorem exactObs1D_le_obs1D (x : Fin 1 → ℝ) : exactObs1D x ≤ obs1D x := by
 theorem exactObs1D_lt_obs1D_of_pos {x : Fin 1 → ℝ} (hx : 0 < x 0) :
     exactObs1D x < obs1D x := by
   dsimp only [exactObs1D, obs1D]
-  rw [if_neg (not_le.mpr hx)]
+  rw [ite_eq_right (not_le.mpr hx)]
   refine lt_max_of_lt_right (lt_min ?_ ?_)
   · have h := Real.add_one_lt_exp (neg_ne_zero.mpr hx.ne'); linarith
   · linarith [Real.exp_pos (-x 0)]
@@ -100,12 +98,12 @@ theorem exactObs1D_isObstacleViscSol :
     · have hfd_u : HasFDerivAt exactObs1D (dotCLM 0) x₀ :=
         (hasFDerivAt_const (𝕜 := ℝ) (0 : ℝ) x₀).congr_of_eventuallyEq (by
           filter_upwards [isOpen_lt (continuous_apply 0) continuous_const |>.mem_nhds hlt] with z hz
-          dsimp [exactObs1D]; rw [if_pos hz.le])
+          dsimp [exactObs1D]; rw [ite_eq_left hz.le])
           |>.congr_fderiv (by ext w; simp [dotCLM_apply])
       have hq0 := hgrad_eq (IsLocalMax.hasFDerivAt_eq_zero hmax (hfd_u.sub hφ))
-      dsimp [exactObs1D]; rw [if_pos hlt.le, ← hq0]
-      exact max_le (by linarith [exactObs1D_le_obs1D x₀, show exactObs1D x₀ = 0 by
-        dsimp [exactObs1D]; rw [if_pos hlt.le]]) (by simp)
+      have hu0 : exactObs1D x₀ = 0 := by dsimp [exactObs1D]; rw [ite_eq_left hlt.le]
+      rw [hu0, ← hq0]
+      exact max_le (by linarith [exactObs1D_le_obs1D x₀, hu0]) (by simp)
     · -- At `x₀ = 0`: no `C¹` test function touches `exactObs1D` from above!
       exfalso
       have hlin : HasDerivAt (fun t : ℝ ↦ (fun _ : Fin 1 ↦ t)) (fun _ ↦ 1) 0 := by
@@ -123,19 +121,16 @@ theorem exactObs1D_isObstacleViscSol :
           (nhdsWithin_mono 0 (fun t (ht : t < 0) ↦ ht.ne))
         have hev1 := hsl.eventually (lt_mem_nhds hpos)
         have hev2 : ∀ᶠ t in 𝓝[<] (0 : ℝ), exactObs1D (fun _ ↦ t) - φ (fun _ ↦ t) ≤
-            exactObs1D x₀ - φ x₀ :=
-          ((continuous_const.pi_const (Fin 1) |>.continuousAt.tendsto.mono_left
-            nhdsWithin_le_nhds).congr' (Filter.Eventually.of_forall fun _ ↦ rfl)
-            |> fun _ ↦ (by
-              have hc : Tendsto (fun t : ℝ ↦ (fun _ : Fin 1 ↦ t)) (𝓝[<] 0) (𝓝 x₀) := by
-                rw [← heq0]
-                exact (continuous_pi fun _ ↦ continuous_id).continuousAt.tendsto.mono_left
-                  nhdsWithin_le_nhds
-              exact hc.eventually hmax))
-        obtain ⟨t, ht0, h1, h2⟩ :=
-          ((self_mem_nhdsWithin : ∀ᶠ t in 𝓝[<] (0 : ℝ), t < 0).and (hev1.and hev2)).exists
-        have hux : exactObs1D (fun _ ↦ t) = 0 := by dsimp [exactObs1D]; rw [if_pos ht0.le]
-        have hu0 : exactObs1D x₀ = 0 := by dsimp [exactObs1D]; rw [if_pos heq.le]
+            exactObs1D x₀ - φ x₀ := by
+          have hc : Tendsto (fun t : ℝ ↦ (fun _ : Fin 1 ↦ t)) (𝓝[<] 0) (𝓝 x₀) := by
+            rw [← heq0]
+            exact (continuous_pi fun _ ↦ continuous_id).continuousAt.tendsto.mono_left
+              nhdsWithin_le_nhds
+          exact hc.eventually hmax
+        have ht_ev : ∀ᶠ t in 𝓝[<] (0 : ℝ), t < 0 := self_mem_nhdsWithin
+        obtain ⟨t, ht0, h1, h2⟩ := (ht_ev.and (hev1.and hev2)).exists
+        have hux : exactObs1D (fun _ ↦ t) = 0 := by dsimp [exactObs1D]; rw [ite_eq_left ht0.le]
+        have hu0 : exactObs1D x₀ = 0 := by dsimp [exactObs1D]; rw [ite_eq_left heq.le]
         rw [hux, hu0] at h2
         have hdiff_nn : 0 ≤ φ (fun _ ↦ t) - φ x₀ := by linarith
         have hsl_np : (φ (fun _ ↦ t) - φ x₀) / t ≤ 0 :=
@@ -148,8 +143,7 @@ theorem exactObs1D_isObstacleViscSol :
         have hdiff_d : HasDerivAt (fun t : ℝ ↦ (1 - Real.exp (-t)) - φ (fun _ ↦ t))
             (1 - q 0) 0 := by
           have he1 : HasDerivAt (fun t : ℝ ↦ 1 - Real.exp (-t)) 1 0 := by
-            have := ((Real.hasDerivAt_exp (0 : ℝ)).comp 0 (hasDerivAt_id 0).neg).const_sub 1
-            simpa using this
+            simpa using ((hasDerivAt_id (0 : ℝ)).neg.exp.const_sub 1)
           exact he1.sub hφ1
         have hsl := (hasDerivAt_iff_tendsto_slope.mp hdiff_d).mono_left
           (nhdsWithin_mono 0 (fun t (ht : 0 < t) ↦ ht.ne'))
@@ -161,11 +155,11 @@ theorem exactObs1D_isObstacleViscSol :
             exact (continuous_pi fun _ ↦ continuous_id).continuousAt.tendsto.mono_left
               nhdsWithin_le_nhds
           exact hc.eventually hmax
-        obtain ⟨t, ht0, h1, h2⟩ :=
-          ((self_mem_nhdsWithin : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < t).and (hev1.and hev2)).exists
+        have ht_ev : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < t := self_mem_nhdsWithin
+        obtain ⟨t, ht0, h1, h2⟩ := (ht_ev.and (hev1.and hev2)).exists
         have hux : exactObs1D (fun _ ↦ t) = 1 - Real.exp (-t) := by
-          dsimp [exactObs1D]; rw [if_neg (not_le.mpr ht0)]
-        have hu0 : exactObs1D x₀ = 0 := by dsimp [exactObs1D]; rw [if_pos heq.le]
+          dsimp [exactObs1D]; rw [ite_eq_right (not_le.mpr ht0)]
+        have hu0 : exactObs1D x₀ = 0 := by dsimp [exactObs1D]; rw [ite_eq_left heq.le]
         rw [hux, hu0] at h2
         have h1' : 0 < ((1 - Real.exp (-t)) - φ (fun _ ↦ t) - (0 - φ x₀)) / t := by
           simpa [slope_def_field, sub_zero, heq0] using h1
@@ -181,15 +175,16 @@ theorem exactObs1D_isObstacleViscSol :
             (by ext w; simp [dotCLM_apply])
         exact h1.congr_of_eventuallyEq (by
           filter_upwards [isOpen_lt continuous_const (continuous_apply 0) |>.mem_nhds hgt] with z hz
-          dsimp [exactObs1D]; rw [if_neg (not_le.mpr hz)])
+          dsimp [exactObs1D]; rw [ite_eq_right (not_le.mpr hz)])
       have hq0 := hgrad_eq (IsLocalMax.hasFDerivAt_eq_zero hmax (hfd_u.sub hφ))
       refine max_le (by linarith [exactObs1D_le_obs1D x₀]) ?_
-      dsimp [exactObs1D]; rw [if_neg (not_le.mpr hgt), ← hq0]; linarith
+      dsimp [exactObs1D]; rw [ite_eq_right (not_le.mpr hgt), ← hq0]; linarith
   · -- Supersolution on all of `ℝ` (coincidence on `(-∞, 0]`, PDE equality on `(0, ∞)`).
     dsimp only [obstacleOp, hamObs1D]
     rcases le_or_gt (x₀ 0) 0 with hle | hgt
     · refine le_max_of_le_left ?_
-      dsimp [exactObs1D, obs1D]; rw [if_pos hle, min_eq_left (by linarith), max_eq_left hle]; simp
+      dsimp [exactObs1D, obs1D]
+      rw [ite_eq_left hle, min_eq_left (by linarith), max_eq_left hle]; simp
     · have hfd_u : HasFDerivAt exactObs1D (dotCLM (fun _ ↦ Real.exp (-x₀ 0))) x₀ := by
         have h1 : HasFDerivAt (fun z : Fin 1 → ℝ ↦ 1 - Real.exp (-z 0))
             (dotCLM (fun _ ↦ Real.exp (-x₀ 0))) x₀ :=
@@ -198,13 +193,13 @@ theorem exactObs1D_isObstacleViscSol :
             (by ext w; simp [dotCLM_apply])
         exact h1.congr_of_eventuallyEq (by
           filter_upwards [isOpen_lt continuous_const (continuous_apply 0) |>.mem_nhds hgt] with z hz
-          dsimp [exactObs1D]; rw [if_neg (not_le.mpr hz)])
+          dsimp [exactObs1D]; rw [ite_eq_right (not_le.mpr hz)])
       have hq0 := hgrad_eq (IsLocalMin.hasFDerivAt_eq_zero hmin (hfd_u.sub hφ))
       refine le_max_of_le_right ?_
-      dsimp [exactObs1D]; rw [if_neg (not_le.mpr hgt), ← hq0]; linarith
+      dsimp [exactObs1D]; rw [ite_eq_right (not_le.mpr hgt), ← hq0]; linarith
 
 /-- **Uniqueness of the 1D free-boundary solution** via `obstacle_uniqueness`. -/
-theorem exactObs1D_is_unique {W : (Fin 1 → ℝ) → ℝ} {M_W : ℝ} (hMW : 0 ≤ M_W)
+theorem exactObs1D_is_unique {W : (Fin 1 → ℝ) → ℝ} {M_W : ℝ} (_hMW : 0 ≤ M_W)
     (hW_bdd : ∀ x, |W x| ≤ M_W) (hW_sol : IsObstacleViscSol 1 hamObs1D obs1D W) :
     ∀ x : Fin 1 → ℝ, W x = exactObs1D x := by
   have hu_bdd : ∀ x : Fin 1 → ℝ, |exactObs1D x| ≤ 1 := fun x ↦ by
@@ -234,16 +229,19 @@ example {u v : (Fin 2 → ℝ) → ℝ} {M : ℝ} (hM : 0 ≤ M)
     (hsup : IsObstacleSupersol 1 (fun _ p ↦ hjNorm p) (fun x ↦ max (1 - hjNormSq x) 0) v) :
     ∀ x : Fin 2 → ℝ, u x ≤ v x := by
   have hg_uc : UniformContinuous (fun x : Fin 2 → ℝ ↦ max (1 - hjNormSq x) 0) := by
-    have hlip : LipschitzWith 2 (fun x : Fin 2 → ℝ ↦ max (1 - hjNormSq x) 0) :=
+    have hrt2 : Real.sqrt (2 : ℝ) ≤ 2 := by
+      have := Real.sqrt_le_sqrt (show (2 : ℝ) ≤ 2 ^ 2 by norm_num)
+      rwa [Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 2)] at this
+    have hlip : LipschitzWith 4 (fun x : Fin 2 → ℝ ↦ max (1 - hjNormSq x) 0) :=
       LipschitzWith.of_dist_le_mul fun x y ↦ by
-        simp only [NNReal.coe_ofNat, Real.dist_eq, dist_eq_norm]
+        simp only [NNReal.coe_ofNat, dist_eq_norm]
+        rw [Real.norm_eq_abs]
         by_cases hx : hjNorm x ≤ 1 <;> by_cases hy : hjNorm y ≤ 1
         · have h1 : |max (1 - hjNormSq x) 0 - max (1 - hjNormSq y) 0| ≤
               |hjNormSq x - hjNormSq y| := by
-            rw [abs_le]; constructor <;>
-              linarith [le_max_left (1 - hjNormSq x) 0, le_max_right (1 - hjNormSq x) 0,
-                le_max_left (1 - hjNormSq y) 0, le_max_right (1 - hjNormSq y) 0,
-                abs_le.mp (le_refl |hjNormSq x - hjNormSq y|)]
+            have hm := abs_max_sub_max_le_max (1 - hjNormSq x) (0 : ℝ) (1 - hjNormSq y) 0
+            have heq : 1 - hjNormSq x - (1 - hjNormSq y) = -(hjNormSq x - hjNormSq y) := by ring
+            simpa [heq, abs_neg, abs_sub_comm, sub_self, abs_zero] using hm
           have h2 : |hjNormSq x - hjNormSq y| ≤ (hjNorm x + hjNorm y) * hjNorm (x - y) := by
             have heq : hjNormSq x - hjNormSq y = ∑ i : Fin 2, (x i + y i) * (x i - y i) := by
               unfold hjNormSq; rw [← Finset.sum_sub_distrib]
@@ -255,23 +253,12 @@ example {u v : (Fin 2 → ℝ) → ℝ} {M : ℝ} (hM : 0 ≤ M)
             (by linarith : hjNorm x + hjNorm y ≤ 2) (hjNorm_nonneg _))
           exact h3.trans (by
             have hle : hjNorm (x - y) ≤ Real.sqrt 2 * ‖x - y‖ := hjNorm_le_sqrt_d_mul_norm _
-            nlinarith [hle, norm_nonneg (x - y)])
+            nlinarith [hle, norm_nonneg (x - y), hrt2])
         · push Not at hy
           have hy0 : max (1 - hjNormSq y) 0 = 0 :=
             max_eq_right (by rw [← hjNorm_sq]; nlinarith [hjNorm_nonneg y])
           rw [hy0, sub_zero, abs_of_nonneg (le_max_right _ _)]
           refine max_le ?_ (by positivity)
-          have : 1 - hjNormSq x ≤ (hjNorm y + hjNorm x) * hjNorm (y - x) := by
-            rw [show 1 - hjNormSq x = (1 - hjNormSq y) + (hjNormSq y - hjNormSq x) by ring]
-            have hys : 1 - hjNormSq y ≤ 0 := by rw [← hjNorm_sq]; nlinarith [hjNorm_nonneg y]
-            have hdiff : hjNormSq y - hjNormSq x ≤ (hjNorm y + hjNorm x) * hjNorm (y - x) := by
-              have heq : hjNormSq y - hjNormSq x = ∑ i : Fin 2, (y i + x i) * (y i - x i) := by
-                unfold hjNormSq; rw [← Finset.sum_sub_distrib]
-                exact Finset.sum_congr rfl fun _ _ ↦ by ring
-              rw [heq]
-              exact ((le_abs_self _).trans (abs_dotProduct_le_hjNorm (y + x) (y - x))).trans
-                (mul_le_mul_of_nonneg_right (hjNorm_add_le y x) (hjNorm_nonneg _))
-            linarith
           have h_sq_bd : 1 - hjNormSq x ≤ 2 * (1 - hjNorm x) := by
             rw [← hjNorm_sq]; nlinarith [hjNorm_nonneg x]
           have h1x : 1 - hjNorm x ≤ hjNorm (y - x) := by
@@ -279,7 +266,7 @@ example {u v : (Fin 2 → ℝ) → ℝ} {M : ℝ} (hM : 0 ≤ M)
           rw [hjNorm_sub_comm] at h1x
           exact h_sq_bd.trans (by
             have hle : hjNorm (x - y) ≤ Real.sqrt 2 * ‖x - y‖ := hjNorm_le_sqrt_d_mul_norm _
-            nlinarith [h1x, hle, norm_nonneg (x - y)])
+            nlinarith [h1x, hle, norm_nonneg (x - y), hrt2])
         · push Not at hx
           have hx0 : max (1 - hjNormSq x) 0 = 0 :=
             max_eq_right (by rw [← hjNorm_sq]; nlinarith [hjNorm_nonneg x])
@@ -291,7 +278,7 @@ example {u v : (Fin 2 → ℝ) → ℝ} {M : ℝ} (hM : 0 ≤ M)
             have := hjNorm_add_le (x - y) y; rw [sub_add_cancel] at this; linarith
           exact h_sq_bd.trans (by
             have hle : hjNorm (x - y) ≤ Real.sqrt 2 * ‖x - y‖ := hjNorm_le_sqrt_d_mul_norm _
-            nlinarith [h1y, hle, norm_nonneg (x - y)])
+            nlinarith [h1y, hle, norm_nonneg (x - y), hrt2])
         · push Not at hx hy
           have hx0 : max (1 - hjNormSq x) 0 = 0 :=
             max_eq_right (by rw [← hjNorm_sq]; nlinarith [hjNorm_nonneg x])
@@ -342,5 +329,67 @@ theorem penalty_rate_sharp {ε : ℝ} (hε : 0 < ε) :
     refine ⟨hpos, hpos.ne', ?_⟩
     rw [sub_zero, abs_of_pos hpos, one_mul]
     exact div_le_self hε.le (by linarith)
+
+/-- First-order sharpness ratio from `penalty_rate_sharp`:
+`|u_ε - u| / ε = 1 / (1 + ε) → 1 = C_g` as `ε → 0⁺`. -/
+theorem penalty_rate_sharp_ratio_tendsto :
+    Tendsto (fun ε : ℝ ↦ |ε / (1 + ε) - 0| / ε) (𝓝[>] 0) (𝓝 1) := by
+  have h1 : Tendsto (fun ε : ℝ ↦ (1 + ε)⁻¹) (𝓝[>] 0) (𝓝 1) := by
+    have hc : ContinuousAt (fun ε : ℝ ↦ (1 + ε)⁻¹) 0 :=
+      (continuousAt_const.add continuousAt_id).inv₀ (by norm_num)
+    simpa using hc.tendsto.mono_left (nhdsWithin_le_nhds (s := Ioi 0))
+  refine h1.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with ε (hε : 0 < ε)
+  have hpos : 0 < 1 + ε := by linarith
+  rw [sub_zero, abs_of_pos (div_pos hε hpos)]
+  field_simp [hε.ne', hpos.ne']
+
+/-- **End-to-End 1D Optimal Stopping Verification:**
+for the deterministic flow `Φ t x = x - t` (`f ≡ -1`), running cost `l ≡ 1`, discount `λ = 1`,
+and obstacle `g = obs1D`, `stopValue Φ 1 (fun _ ↦ 1) obs1D` equals `exactObs1D` everywhere on `ℝ`
+via `optimal_stopping_is_unique_obstacle_sol` — with **no** assumed continuity of `stopValue`
+or dynamic programming principle. -/
+theorem exactObs1D_eq_stopValue (x : Fin 1 → ℝ) :
+    exactObs1D x = stopValue (fun t z ↦ z - fun _ ↦ t) 1 (fun _ ↦ 1) obs1D x := by
+  have hobs_bdd : ∀ z : Fin 1 → ℝ, |obs1D z| ≤ 1 := fun z ↦ by
+    dsimp [obs1D]
+    rw [abs_of_nonneg (le_max_left _ _)]
+    exact max_le (by norm_num) (min_le_right _ _)
+  have hW_bdd : ∀ z : Fin 1 → ℝ, |exactObs1D z| ≤ 1 := fun z ↦ by
+    dsimp [exactObs1D]
+    split_ifs with hz
+    · norm_num
+    · push Not at hz
+      rw [abs_of_nonneg (by linarith [Real.exp_le_one_iff.mpr (by linarith : -z 0 ≤ 0)])]
+      linarith [Real.exp_pos (-z 0)]
+  have hode : ∀ z : Fin 1 → ℝ,
+      HasDerivAt (fun t : ℝ ↦ z - fun _ : Fin 1 ↦ t) (fun _ : Fin 1 ↦ (-1 : ℝ)) 0 := fun z ↦ by
+    have hf : HasFDerivAt (fun t : ℝ ↦ z - fun _ : Fin 1 ↦ t)
+        (ContinuousLinearMap.pi fun _ : Fin 1 ↦ (-1 : ℝ →L[ℝ] ℝ)) 0 :=
+      (hasFDerivAt_pi (𝕜 := ℝ)).mpr fun i ↦
+        ((hasFDerivAt_const (𝕜 := ℝ) (z i) (0 : ℝ)).sub (hasFDerivAt_id (𝕜 := ℝ) (0 : ℝ)))
+          |>.congr_fderiv (by ext; simp)
+    exact hf.hasDerivAt.congr_deriv (by funext; simp)
+  have hW_sol : IsObstacleViscSol 1
+      (fun (_ : Fin 1 → ℝ) (p : Fin 1 → ℝ) ↦ -dotProduct (fun _ : Fin 1 ↦ (-1 : ℝ)) p - 1)
+      obs1D exactObs1D := by
+    have hham : (fun (_ : Fin 1 → ℝ) (p : Fin 1 → ℝ) ↦
+        -dotProduct (fun _ : Fin 1 ↦ (-1 : ℝ)) p - 1) = hamObs1D := by
+      funext _ p; simp [hamObs1D, dotProduct]
+    rw [hham]; exact exactObs1D_isObstacleViscSol
+  exact optimal_stopping_is_unique_obstacle_sol
+    (Φ := fun t z ↦ z - fun _ ↦ t) (f := fun _ ↦ -1) (l := fun _ ↦ 1) (g := obs1D)
+    (lam := 1) (M_l := 1) (M_g := 1) (L_f := 0) (L_l := 0) (M_W := 1)
+    zero_lt_one zero_le_one zero_le_one le_rfl le_rfl
+    (fun z ↦ by funext i; simp)
+    (fun s t z ↦ by funext i; simp; ring)
+    (fun z ↦ continuous_const.sub (continuous_pi fun _ ↦ continuous_id))
+    hode
+    ⟨1, zero_le_one, fun _ ↦ by
+      have : hjNorm (fun _ : Fin 1 ↦ (-1 : ℝ)) = 1 := by simp [hjNorm, hjNormSq]
+      rw [show (-1 : Fin 1 → ℝ) = fun _ ↦ (-1 : ℝ) from rfl, this]⟩
+    (fun _ _ ↦ by simp)
+    continuous_const (fun _ ↦ by norm_num) (fun _ _ ↦ by simp)
+    obs1D_uniformContinuous hobs_bdd zero_le_one hW_bdd hW_sol x
 
 end OptimizationDynamicsTest.PDE.Obstacle

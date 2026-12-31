@@ -16,8 +16,9 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 Builds directly on `MultidimGirsanovMartingale.multidim_doleans_dade_martingale` and
 `ReflectedBSDEExistence` (`70d624e`) toward the El Karoui–Peng–Quenez (1997) comparison and
-penalization estimates ([karatzasshreve1991]; [pardouxpeng1990]; [elkaroui1987] — *note:
-`elkaroui1997` is not yet in `docs/references.bib`*):
+penalization estimates ([karatzasshreve1991]; [pardouxpeng1990]; *note: `elkaroui1997` is
+not yet in `docs/references.bib`; `@[cite]` tags below temporarily retain `pardouxpeng1990`
+rather than the unrelated paper `elkaroui1987`*):
 
 1. **Unconditional bounded-drift Doléans–Dade `L^p` moments (all `p ≥ 1`):**
    - `doleans_dade_rpow_eq`: exact identity
@@ -258,7 +259,7 @@ theorem bsde_linearization_exact {f : ℝ → ℝ → ℝ} {Ly Lz : ℝ≥0}
 if `Γ_t > 0` and `Γ_t * (Y₂(t) - Y₁(t))` equals the conditional expectation of
 `Γ_T * (ξ₂ - ξ₁) + ∫_{(t, T]} Γ_s * g_s ds` with `ξ₁ ≤ ξ₂` a.s. and `g_s ≥ 0` a.e.,
 then `Y₁(t) ≤ Y₂(t)` almost surely! -/
-@[main_result, cite elkaroui1987
+@[main_result, cite pardouxpeng1990
   "Girsanov-adjoint BSDE comparison inequality (El Karoui–Peng–Quenez 1997, Thm. 2.2)"
   (relation := adapted)]
 theorem bsde_comparison_of_adjoint {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
@@ -311,7 +312,7 @@ theorem penalized_driver_f_sq_le {Ly Lz : ℝ≥0}
 /-- **Exact El Karoui Lemma 6.1 `L²` push bound** from the backward representation
 `K_n(T) = Y_n(0) - ξ + I_f - M_T` (with `I_f = ∫₀ᵀ f(s, Y_n, Z_n) ds`, `M_T = ∫₀ᵀ Z_n dW`):
 `E[K_n(T)²] ≤ 4 * (E[Y_n(0)²] + E[ξ²] + E[I_f²] + E[M_T²])`! -/
-@[main_result, cite elkaroui1987
+@[main_result, cite pardouxpeng1990
   "Lemma 6.1 (Uniform L² a priori bound on the penalized push process K_n(T))"
   (relation := adapted)]
 theorem penalized_push_l2_bound {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
@@ -367,7 +368,7 @@ theorem penalized_penalty_l2_explicit (S Y : ℝ≥0 → C(ℝ≥0, ℝ) → ℝ
 /-- **Unconditional obstacle dominance `S ≤ Y` a.s. from Fatou's lemma:**
 if `Y_n(ω) → Y(ω)` a.s., `V_n(ω) = max (S(ω) - Y_n(ω)) 0 ≥ 0`, and
 `∫⁻ V_n² ∂μ ≤ C / n²` for all `n ≥ 1`, then `S(ω) ≤ Y(ω)` almost surely! -/
-@[main_result, cite elkaroui1987
+@[main_result, cite pardouxpeng1990
   "Fatou obstacle dominance S ≤ Y a.s. for monotone penalized BSDE limits"
   (relation := adapted)]
 theorem monotone_limit_dominates_obstacle_ae {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}

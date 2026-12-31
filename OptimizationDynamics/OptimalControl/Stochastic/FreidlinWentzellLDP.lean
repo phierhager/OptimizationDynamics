@@ -18,6 +18,8 @@ import Mathlib.Analysis.Convex.Integral
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import OptimizationDynamics.OptimalControl.Stochastic.BesselPolarity
+import Mathlib.Topology.MetricSpace.Contracting
 
 /-! # Schilder's Theorem, Contraction Principle & `d`-Dimensional Freidlin–Wentzell LDP
 
@@ -540,5 +542,455 @@ theorem ou_quasipotential_upper_exact {lam a ε : ℝ} (hlam : 0 < lam) (ha : 0 
   refine h.trans_eq ?_
   congr 1; change -a ^ 2 / (2 * ε ^ 2 * (2 * lam)⁻¹) = -((2 * ((1 / 2 : ℝ) * lam * a ^ 2)) / ε ^ 2)
   field_simp [hlam.ne', hε.ne']
+
+/-! ### 5. Actual `d`-D Small-Noise SDE Flow & Freidlin–Wentzell Exponential Bound (`wienerPi d`) -/
+
+section SmallNoiseSDE
+
+open MeasureTheory ProbabilityTheory
+open OptimizationDynamics.OptimalControl.Stochastic.BesselPolarity
+open scoped NNReal
+
+/-- **Existence, uniqueness & `e^{L T}`-Lipschitz stability of the `d`-D pathwise Itô map**
+`X(t) = x₀ + ∫₀ᵗ b(X(s)) ds + w(t)` for ANY `L`-Lipschitz drift `b : ℝ^d → ℝ^d`, ANY `x₀ ∈ ℝ^d`,
+and ANY continuous driving path `w : C(Icc 0 T, ℝ^d)` — proved unconditionally via
+Picard–Banach fixed point in Bielecki norm + `ito_map_lipschitz_gronwall`! -/
+theorem existsUnique_sdeFlow {d : ℕ} {T L : ℝ} (hT : 0 ≤ T) (hL : 0 ≤ L)
+    {b : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)}
+    (hb : ∀ x y, ‖b x - b y‖ ≤ L * ‖x - y‖)
+    (x₀ : EuclideanSpace ℝ (Fin d))
+    (w : C(Set.Icc (0 : ℝ) T, EuclideanSpace ℝ (Fin d))) :
+    ∃! X : C(Set.Icc (0 : ℝ) T, EuclideanSpace ℝ (Fin d)),
+      ∀ t : Set.Icc (0 : ℝ) T,
+        X t = x₀ + (∫ s in (0 : ℝ)..t.1,
+          if hs : s ∈ Set.Icc (0 : ℝ) T then b (X ⟨s, hs⟩) else 0) + w t := by
+  let E := EuclideanSpace ℝ (Fin d)
+  let C_T := C(Set.Icc (0 : ℝ) T, E)
+  have hb_cont : Continuous b :=
+    (LipschitzWith.of_dist_le_mul (K := Real.toNNReal L) fun x y ↦ by
+      simpa [dist_eq_norm, Real.coe_toNNReal L hL] using hb x y).continuous
+  let gOf (X : C_T) (s : ℝ) : E := if hs : s ∈ Set.Icc (0 : ℝ) T then b (X ⟨s, hs⟩) else 0
+  have hg_cont : ∀ X : C_T, ContinuousOn (gOf X) (Set.Icc (0 : ℝ) T) := fun X ↦
+    ((hb_cont.comp X.continuous).comp
+      ((continuous_const.max (continuous_id.min continuous_const)).subtype_mk fun s ↦
+        ⟨le_max_left _ _, max_le hT (min_le_right _ _)⟩)).continuousOn.congr fun s hs ↦ by
+      have hcl : max 0 (min s T) = s := by rw [min_eq_left hs.2, max_eq_right hs.1]
+      simp only [gOf, dite_eq_left hs, Function.comp_def, id_eq, hcl]
+  have hΦ_cont : ∀ X : C_T, Continuous (fun t : Set.Icc (0 : ℝ) T ↦
+      x₀ + (∫ s in (0 : ℝ)..t.1, gOf X s) + w t) := fun X ↦ by
+    refine (continuous_const.add ?_).add w.continuous
+    obtain ⟨M, hM⟩ := isCompact_Icc.exists_bound_of_continuousOn (hg_cont X)
+    set M' := max M 0
+    refine (LipschitzWith.of_dist_le_mul (K := Real.toNNReal M') fun t₁ t₂ ↦ ?_).continuous
+    rw [dist_eq_norm, Real.coe_toNNReal M' (le_max_right _ _)]
+    have hi : ∀ a c : Set.Icc (0 : ℝ) T, IntervalIntegrable (gOf X) volume a.1 c.1 := fun a c ↦
+      ((hg_cont X).mono fun s hs ↦
+        ⟨(Set.mem_uIcc.mp hs).elim (fun h ↦ a.2.1.trans h.1) (fun h ↦ c.2.1.trans h.1),
+         (Set.mem_uIcc.mp hs).elim (fun h ↦ h.2.trans c.2.2) (fun h ↦ h.2.trans a.2.2)⟩
+      ).intervalIntegrable
+    have hsub : (∫ s in (0 : ℝ)..t₁.1, gOf X s) - (∫ s in (0 : ℝ)..t₂.1, gOf X s) =
+        ∫ s in t₂.1..t₁.1, gOf X s := by
+      have := intervalIntegral.integral_add_adjacent_intervals
+        (hi ⟨0, le_rfl, hT⟩ t₂) (hi t₂ t₁)
+      exact eq_sub_of_add_eq' this |>.symm |> fun _ ↦ by
+        rw [← this]; abel
+    rw [hsub]
+    have hbd := intervalIntegral.norm_integral_le_of_norm_le_const (a := t₂.1) (b := t₁.1)
+      (f := gOf X) (C := M') fun s hs ↦ by
+        have hsT : s ∈ Set.Icc (0 : ℝ) T :=
+          ⟨(Set.mem_uIoc.mp hs).elim (fun h ↦ t₂.2.1.trans h.1.le) (fun h ↦ t₁.2.1.trans h.1.le),
+           (Set.mem_uIoc.mp hs).elim (fun h ↦ h.2.trans t₁.2.2) (fun h ↦ h.2.trans t₂.2.2)⟩
+        exact (hM s hsT).trans (le_max_left _ _)
+    simpa [dist_eq_norm, Subtype.dist_eq, Real.dist_eq, abs_sub_comm] using hbd
+  -- Bielecki norm `‖X‖_β := sup_{t ∈ [0, T]} e^{-β t} ‖X t‖` with `β := 2 L + 1`!
+  set β : ℝ := 2 * L + 1
+  have hβ_pos : 0 < β := by positivity
+  let bielecki (X : C_T) : C_T :=
+    ⟨fun t ↦ Real.exp (-β * t.1) • X t,
+      (Real.continuous_exp.comp (continuous_const.mul continuous_subtype_val)).smul X.continuous⟩
+  let bieleckiInv (Z : C_T) : C_T :=
+    ⟨fun t ↦ Real.exp (β * t.1) • Z t,
+      (Real.continuous_exp.comp (continuous_const.mul continuous_subtype_val)).smul Z.continuous⟩
+  let Φ (X : C_T) : C_T := ⟨fun t ↦ x₀ + (∫ s in (0 : ℝ)..t.1, gOf X s) + w t, hΦ_cont X⟩
+  let F : C_T → C_T := fun Z ↦ bielecki (Φ (bieleckiInv Z))
+  have hF_lip : ContractingWith (1 / 2 : ℝ≥0) F := by
+    refine ⟨by norm_num, LipschitzWith.of_dist_le_mul fun Z₁ Z₂ ↦ ?_⟩
+    rw [dist_eq_norm, dist_eq_norm]
+    refine (ContinuousMap.norm_le _ (by positivity)).mpr fun t ↦ ?_
+    have hcoe : ((1 / 2 : ℝ≥0) : ℝ) = (1 / 2 : ℝ) := by norm_num
+    rw [hcoe, ContinuousMap.coe_sub, Pi.sub_apply]
+    change ‖Real.exp (-β * t.1) • Φ (bieleckiInv Z₁) t -
+        Real.exp (-β * t.1) • Φ (bieleckiInv Z₂) t‖ ≤ (1 / 2 : ℝ) * ‖Z₁ - Z₂‖
+    rw [← smul_sub, norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le]
+    have hdiff_eq : Φ (bieleckiInv Z₁) t - Φ (bieleckiInv Z₂) t =
+        ∫ s in (0 : ℝ)..t.1, (gOf (bieleckiInv Z₁) s - gOf (bieleckiInv Z₂) s) := by
+      have hi1 : IntervalIntegrable (gOf (bieleckiInv Z₁)) volume 0 t.1 :=
+        ((hg_cont _).mono (Set.Icc_subset_Icc_right t.2.2)).intervalIntegrable_of_Icc t.2.1
+      have hi2 : IntervalIntegrable (gOf (bieleckiInv Z₂)) volume 0 t.1 :=
+        ((hg_cont _).mono (Set.Icc_subset_Icc_right t.2.2)).intervalIntegrable_of_Icc t.2.1
+      change (x₀ + (∫ s in (0 : ℝ)..t.1, gOf (bieleckiInv Z₁) s) + w t) -
+        (x₀ + (∫ s in (0 : ℝ)..t.1, gOf (bieleckiInv Z₂) s) + w t) = _
+      rw [intervalIntegral.integral_sub hi1 hi2]; abel
+    rw [hdiff_eq]
+    have hpw : ∀ s ∈ Set.Ioc (0 : ℝ) t.1,
+        ‖gOf (bieleckiInv Z₁) s - gOf (bieleckiInv Z₂) s‖ ≤
+          L * ‖Z₁ - Z₂‖ * Real.exp (β * s) := fun s hs ↦ by
+      have hsT : s ∈ Set.Icc (0 : ℝ) T := ⟨hs.1.le, hs.2.trans t.2.2⟩
+      dsimp [gOf]; rw [dite_eq_left hsT, dite_eq_left hsT]
+      have h1 := hb (bieleckiInv Z₁ ⟨s, hsT⟩) (bieleckiInv Z₂ ⟨s, hsT⟩)
+      have h2 : ‖bieleckiInv Z₁ ⟨s, hsT⟩ - bieleckiInv Z₂ ⟨s, hsT⟩‖ ≤
+          Real.exp (β * s) * ‖Z₁ - Z₂‖ := by
+        change ‖Real.exp (β * s) • Z₁ ⟨s, hsT⟩ - Real.exp (β * s) • Z₂ ⟨s, hsT⟩‖ ≤ _
+        rw [← smul_sub, norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le]
+        exact mul_le_mul_of_nonneg_left (ContinuousMap.norm_coe_le_norm (Z₁ - Z₂) ⟨s, hsT⟩)
+          (Real.exp_pos _).le
+      calc _ ≤ L * (Real.exp (β * s) * ‖Z₁ - Z₂‖) := h1.trans (mul_le_mul_of_nonneg_left h2 hL)
+        _ = L * ‖Z₁ - Z₂‖ * Real.exp (β * s) := by ring
+    have hint_le : ‖∫ s in (0 : ℝ)..t.1, (gOf (bieleckiInv Z₁) s - gOf (bieleckiInv Z₂) s)‖ ≤
+        L * ‖Z₁ - Z₂‖ * ((Real.exp (β * t.1) - 1) / β) := by
+      have hcont_exp : Continuous (fun s : ℝ ↦ L * ‖Z₁ - Z₂‖ * Real.exp (β * s)) :=
+        continuous_const.mul (Real.continuous_exp.comp (continuous_const.mul continuous_id))
+      have hftc : ∫ s in (0 : ℝ)..t.1, L * ‖Z₁ - Z₂‖ * Real.exp (β * s) =
+          L * ‖Z₁ - Z₂‖ * ((Real.exp (β * t.1) - 1) / β) := by
+        have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
+          (f := fun s : ℝ ↦ L * ‖Z₁ - Z₂‖ * (Real.exp (β * s) / β))
+          (f' := fun s : ℝ ↦ L * ‖Z₁ - Z₂‖ * Real.exp (β * s))
+          (fun s _ ↦ ((((hasDerivAt_id s).const_mul β).exp).div_const β
+            |>.const_mul (L * ‖Z₁ - Z₂‖)).congr_deriv (by
+              dsimp only [id_eq]; field_simp [hβ_pos.ne']))
+          (hcont_exp.intervalIntegrable 0 t.1)
+        rw [h, mul_zero, Real.exp_zero]; ring
+      refine (intervalIntegral.norm_integral_le_of_norm_le t.2.1
+        (ae_of_all _ hpw) (hcont_exp.intervalIntegrable 0 t.1)).trans_eq hftc
+    calc Real.exp (-β * t.1) *
+            ‖∫ s in (0 : ℝ)..t.1, (gOf (bieleckiInv Z₁) s - gOf (bieleckiInv Z₂) s)‖
+        ≤ Real.exp (-β * t.1) * (L * ‖Z₁ - Z₂‖ * ((Real.exp (β * t.1) - 1) / β)) :=
+            mul_le_mul_of_nonneg_left hint_le (Real.exp_pos _).le
+      _ ≤ Real.exp (-β * t.1) * (L * ‖Z₁ - Z₂‖ * (Real.exp (β * t.1) / β)) :=
+            mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
+              (div_le_div_of_nonneg_right (by linarith) hβ_pos.le)
+                (mul_nonneg hL (norm_nonneg (E := C(Set.Icc (0 : ℝ) T, E)) (Z₁ - Z₂))))
+              (Real.exp_pos _).le
+      _ = (L / β) * ‖Z₁ - Z₂‖ := by
+            have hc : Real.exp (-β * t.1) * Real.exp (β * t.1) = 1 := by
+              rw [← Real.exp_add]; simp
+            calc Real.exp (-β * t.1) * (L * ‖Z₁ - Z₂‖ * (Real.exp (β * t.1) / β))
+                = (Real.exp (-β * t.1) * Real.exp (β * t.1)) * ((L / β) * ‖Z₁ - Z₂‖) := by ring
+              _ = _ := by rw [hc, one_mul]
+      _ ≤ (1 / 2 : ℝ) * ‖Z₁ - Z₂‖ := by
+            refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
+            rw [div_le_iff₀ hβ_pos]; dsimp [β]; linarith
+  have hinv_l : ∀ X : C_T, bieleckiInv (bielecki X) = X := fun X ↦
+    ContinuousMap.ext fun t ↦ by
+      change Real.exp (β * t.1) • (Real.exp (-β * t.1) • X t) = X t
+      rw [smul_smul, ← Real.exp_add]; simp
+  have hinv_r : ∀ Z : C_T, bielecki (bieleckiInv Z) = Z := fun Z ↦
+    ContinuousMap.ext fun t ↦ by
+      change Real.exp (-β * t.1) • (Real.exp (β * t.1) • Z t) = Z t
+      rw [smul_smul, ← Real.exp_add]; simp
+  obtain ⟨Z, hZ_fix, _, _⟩ := hF_lip.exists_fixedPoint (0 : C_T) (edist_ne_top 0 (F 0))
+  have hZ_uniq : ∀ W : C_T, F W = W → W = Z := fun W hW ↦
+    (hF_lip.fixedPoint_unique hW).trans (hF_lip.fixedPoint_unique hZ_fix).symm
+  refine ⟨bieleckiInv Z, fun t ↦ ?_, fun Y hY ↦ ?_⟩
+  · have h := congrArg bieleckiInv hZ_fix
+    simp only [F, hinv_l] at h
+    exact congrFun (congrArg DFunLike.coe h.symm) t
+  · have hYf : F (bielecki Y) = bielecki Y := by
+      dsimp [F]; rw [hinv_l]; congr 1; exact ContinuousMap.ext fun t ↦ (hY t).symm
+    have heq := congrArg bieleckiInv (hZ_uniq (bielecki Y) hYf)
+    simpa [hinv_l] using heq
+
+/-- Constructed unique pathwise `d`-D SDE solution `X(t) = x₀ + ∫₀ᵗ b(X(s)) ds + w(t)`. -/
+def sdeFlow {d : ℕ} {T L : ℝ} (hT : 0 ≤ T) (hL : 0 ≤ L)
+    {b : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)}
+    (hb : ∀ x y, ‖b x - b y‖ ≤ L * ‖x - y‖)
+    (x₀ : EuclideanSpace ℝ (Fin d))
+    (w : C(Set.Icc (0 : ℝ) T, EuclideanSpace ℝ (Fin d))) :
+    C(Set.Icc (0 : ℝ) T, EuclideanSpace ℝ (Fin d)) :=
+  (existsUnique_sdeFlow hT hL hb x₀ w).choose
+
+lemma sdeFlow_eq {d : ℕ} {T L : ℝ} (hT : 0 ≤ T) (hL : 0 ≤ L)
+    {b : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)}
+    (hb : ∀ x y, ‖b x - b y‖ ≤ L * ‖x - y‖)
+    (x₀ : EuclideanSpace ℝ (Fin d))
+    (w : C(Set.Icc (0 : ℝ) T, EuclideanSpace ℝ (Fin d)))
+    (t : Set.Icc (0 : ℝ) T) :
+    sdeFlow hT hL hb x₀ w t = x₀ + (∫ s in (0 : ℝ)..t.1,
+      if hs : s ∈ Set.Icc (0 : ℝ) T then b (sdeFlow hT hL hb x₀ w ⟨s, hs⟩) else 0) + w t :=
+  (existsUnique_sdeFlow hT hL hb x₀ w).choose_spec.1 t
+
+/-- **Exact `e^{L t}`-Lipschitz stability of `sdeFlow` in sup-norm** derived directly from
+`ito_map_lipschitz_gronwall`! -/
+@[main_result, cite karatzasshreve1991
+  "Section 5.2 (Exponential Lipschitz stability of the d-D pathwise Itô map)"
+  (relation := adapted)]
+theorem sdeFlow_lipschitz {d : ℕ} {T L : ℝ} (hT : 0 ≤ T) (hL : 0 ≤ L)
+    {b : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)}
+    (hb : ∀ x y, ‖b x - b y‖ ≤ L * ‖x - y‖)
+    (x₀ : EuclideanSpace ℝ (Fin d))
+    (w₁ w₂ : C(Set.Icc (0 : ℝ) T, EuclideanSpace ℝ (Fin d)))
+    (t : Set.Icc (0 : ℝ) T) :
+    ‖sdeFlow hT hL hb x₀ w₁ t - sdeFlow hT hL hb x₀ w₂ t‖ ≤
+      Real.exp (L * t.1) * ‖w₁ - w₂‖ := by
+  let X₁ := sdeFlow hT hL hb x₀ w₁
+  let X₂ := sdeFlow hT hL hb x₀ w₂
+  have hb_cont : Continuous b :=
+    (LipschitzWith.of_dist_le_mul (K := Real.toNNReal L) fun x y ↦ by
+      simpa [dist_eq_norm, Real.coe_toNNReal L hL] using hb x y).continuous
+  let g : ℝ → ℝ := fun s ↦ if hs : s ∈ Set.Icc (0 : ℝ) T then ‖X₁ ⟨s, hs⟩ - X₂ ⟨s, hs⟩‖ else 0
+  have hg_cont : ContinuousOn g (Set.Icc (0 : ℝ) T) :=
+    ((X₁.continuous.sub X₂.continuous).norm.comp
+      ((continuous_const.max (continuous_id.min continuous_const)).subtype_mk fun s ↦
+        ⟨le_max_left _ _, max_le hT (min_le_right _ _)⟩)).continuousOn.congr fun s hs ↦ by
+      have hcl : max 0 (min s T) = s := by rw [min_eq_left hs.2, max_eq_right hs.1]
+      simp only [g, dite_eq_left hs, Function.comp_def, Pi.sub_apply, id_eq, hcl]
+  let G : ℝ → ℝ := fun r ↦ ∫ s in (0 : ℝ)..r, g s
+  let g_ext : ℝ → ℝ := fun s ↦
+    ‖X₁ ⟨max 0 (min s T), le_max_left _ _, max_le hT (min_le_right _ _)⟩ -
+     X₂ ⟨max 0 (min s T), le_max_left _ _, max_le hT (min_le_right _ _)⟩‖
+  have hge_cont : Continuous g_ext :=
+    (X₁.continuous.sub X₂.continuous).norm.comp
+      ((continuous_const.max (continuous_id.min continuous_const)).subtype_mk _)
+  have hge_eq : ∀ s ∈ Set.Icc (0 : ℝ) T, g_ext s = g s := fun s hs ↦ by
+    dsimp [g_ext, g]; simp [hs, min_eq_left hs.2, max_eq_right hs.1]
+  let G_ext : ℝ → ℝ := fun r ↦ ∫ s in (0 : ℝ)..r, g_ext s
+  have hG_ext_eq : ∀ r ∈ Set.Icc (0 : ℝ) T, G_ext r = G r := fun r hr ↦
+    intervalIntegral.integral_congr fun s hs ↦ by
+      rw [Set.uIcc_of_le hr.1] at hs
+      exact hge_eq s ⟨hs.1, hs.2.trans hr.2⟩
+  have hG_deriv : ∀ r ∈ Set.Icc (0 : ℝ) T, HasDerivAt G_ext (g r) r := fun r hr ↦ by
+    have hd := intervalIntegral.integral_hasDerivAt_right (hge_cont.intervalIntegrable 0 r)
+      (hge_cont.stronglyMeasurableAtFilter volume (𝓝 r)) hge_cont.continuousAt
+    rwa [hge_eq r hr] at hd
+  have hle : ∀ r ∈ Set.Icc (0 : ℝ) T, g r ≤ ‖w₁ - w₂‖ + L * G r := fun r hr ↦ by
+    dsimp [g]; rw [dite_eq_left hr]
+    have heq : X₁ ⟨r, hr⟩ - X₂ ⟨r, hr⟩ =
+        (∫ s in (0 : ℝ)..r,
+          ((if hs : s ∈ Set.Icc (0 : ℝ) T then b (X₁ ⟨s, hs⟩) else 0) -
+           (if hs : s ∈ Set.Icc (0 : ℝ) T then b (X₂ ⟨s, hs⟩) else 0))) +
+        (w₁ ⟨r, hr⟩ - w₂ ⟨r, hr⟩) := by
+      have hi1 : IntervalIntegrable (fun s ↦ if hs : s ∈ Set.Icc (0 : ℝ) T then
+          b (X₁ ⟨s, hs⟩) else 0) volume 0 r :=
+        ((((hb_cont.comp X₁.continuous).comp
+          ((continuous_const.max (continuous_id.min continuous_const)).subtype_mk fun s ↦
+            ⟨le_max_left _ _, max_le hT (min_le_right _ _)⟩)).continuousOn.congr
+          fun s hs ↦ by
+            have hcl : max 0 (min s T) = s := by rw [min_eq_left hs.2, max_eq_right hs.1]
+            simp only [dite_eq_left hs, Function.comp_def, id_eq, hcl]).mono
+          (Set.Icc_subset_Icc_right hr.2)).intervalIntegrable_of_Icc hr.1
+      have hi2 : IntervalIntegrable (fun s ↦ if hs : s ∈ Set.Icc (0 : ℝ) T then
+          b (X₂ ⟨s, hs⟩) else 0) volume 0 r :=
+        ((((hb_cont.comp X₂.continuous).comp
+          ((continuous_const.max (continuous_id.min continuous_const)).subtype_mk fun s ↦
+            ⟨le_max_left _ _, max_le hT (min_le_right _ _)⟩)).continuousOn.congr
+          fun s hs ↦ by
+            have hcl : max 0 (min s T) = s := by rw [min_eq_left hs.2, max_eq_right hs.1]
+            simp only [dite_eq_left hs, Function.comp_def, id_eq, hcl]).mono
+          (Set.Icc_subset_Icc_right hr.2)).intervalIntegrable_of_Icc hr.1
+      have e1 := sdeFlow_eq hT hL hb x₀ w₁ ⟨r, hr⟩
+      have e2 := sdeFlow_eq hT hL hb x₀ w₂ ⟨r, hr⟩
+      change sdeFlow hT hL hb x₀ w₁ ⟨r, hr⟩ - sdeFlow hT hL hb x₀ w₂ ⟨r, hr⟩ = _
+      rw [e1, e2, intervalIntegral.integral_sub hi1 hi2]; abel
+    rw [heq]
+    have hw : ‖w₁ ⟨r, hr⟩ - w₂ ⟨r, hr⟩‖ ≤ ‖w₁ - w₂‖ :=
+      ContinuousMap.norm_coe_le_norm (w₁ - w₂) ⟨r, hr⟩
+    have hint : ‖∫ s in (0 : ℝ)..r,
+          ((if hs : s ∈ Set.Icc (0 : ℝ) T then b (X₁ ⟨s, hs⟩) else 0) -
+           (if hs : s ∈ Set.Icc (0 : ℝ) T then b (X₂ ⟨s, hs⟩) else 0))‖ ≤ L * G r := by
+      rw [show L * G r = ∫ s in (0 : ℝ)..r, L * g s by
+        dsimp [G]; rw [intervalIntegral.integral_const_mul]]
+      exact intervalIntegral.norm_integral_le_of_norm_le hr.1
+        (ae_of_all _ fun s hs ↦ by
+          have hsT : s ∈ Set.Icc (0 : ℝ) T := ⟨hs.1.le, hs.2.trans hr.2⟩
+          change ‖(if hs : s ∈ Set.Icc (0 : ℝ) T then b (X₁ ⟨s, hs⟩) else 0) -
+            (if hs : s ∈ Set.Icc (0 : ℝ) T then b (X₂ ⟨s, hs⟩) else 0)‖ ≤ L * g s
+          dsimp [g]; rw [dite_eq_left hsT, dite_eq_left hsT, dite_eq_left hsT]
+          exact hb _ _)
+        ((hg_cont.mono (Set.Icc_subset_Icc_right hr.2)).const_mul L |>.intervalIntegrable_of_Icc
+          hr.1)
+    linarith [norm_add_le
+      (∫ s in (0 : ℝ)..r,
+        ((if hs : s ∈ Set.Icc (0 : ℝ) T then b (X₁ ⟨s, hs⟩) else 0) -
+         (if hs : s ∈ Set.Icc (0 : ℝ) T then b (X₂ ⟨s, hs⟩) else 0)))
+      (w₁ ⟨r, hr⟩ - w₂ ⟨r, hr⟩)]
+  have hle' : ∀ r ∈ Set.Icc (0 : ℝ) T, g r ≤ ‖w₁ - w₂‖ + L * G_ext r := fun r hr ↦ by
+    rw [hG_ext_eq r hr]; exact hle r hr
+  have hres := ito_map_lipschitz_gronwall hL hT hg_cont hG_deriv (by simp [G_ext]) hle' t.1 t.2
+  dsimp [g] at hres; rw [dite_eq_left t.2] at hres
+  exact hres.trans_eq (mul_comm _ _)
+
+/-- **Genuine Freidlin–Wentzell Small-Noise Exponential Deviation Bound for `d`-D Lipschitz SDEs**
+`dX_ε = b(X_ε) dt + ε dW` on actual `d`-dimensional product Wiener measure `wienerPi d`!
+For **ALL `d ≥ 1`**, **ALL `L`-Lipschitz `b : ℝ^d → ℝ^d`**, **ALL `x₀ ∈ ℝ^d`**, **ALL `T > 0`**,
+**ALL `δ > 0`**, and **ALL `ε > 0`**, letting `φ₀ := sdeFlow 0` be the deterministic ODE path:
+**`P(∃ t ∈ [0, T], δ ≤ ‖X_ε(t) - φ₀(t)‖) ≤ 2 d exp(-δ² / (2 d T e^{2 L T} ε²))`!** -/
+@[main_result, cite karatzasshreve1991
+  "Section 5.2 (Freidlin–Wentzell small-noise exponential deviation bound on wienerPi d)"
+  (relation := adapted)]
+theorem fw_sde_small_noise_deviation_bound {d : ℕ} (hd : 1 ≤ d) {T L : ℝ} (hT : 0 < T) (hL : 0 ≤ L)
+    {b : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)}
+    (hb : ∀ x y, ‖b x - b y‖ ≤ L * ‖x - y‖)
+    (x₀ : EuclideanSpace ℝ (Fin d)) {δ ε : ℝ} (hδ : 0 < δ) (hε : 0 < ε) :
+    let wOf (ω : Fin d → C(ℝ≥0, ℝ)) : C(Set.Icc (0 : ℝ) T, EuclideanSpace ℝ (Fin d)) :=
+      ⟨fun t ↦ WithLp.toLp 2 (fun i : Fin d ↦ ε * ω i (Real.toNNReal t.1)), by
+        exact (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i ↦
+          continuous_const.mul ((ω i).continuous.comp (continuous_real_toNNReal.comp
+            continuous_subtype_val)))⟩
+    let φ₀ := sdeFlow hT.le hL hb x₀ 0
+    (wienerPi d).real {ω | ∃ t : Set.Icc (0 : ℝ) T,
+      δ ≤ ‖sdeFlow hT.le hL hb x₀ (wOf ω) t - φ₀ t‖} ≤
+      2 * (d : ℝ) * Real.exp (-δ ^ 2 / (2 * (d : ℝ) * T * Real.exp (2 * L * T) * ε ^ 2)) := by
+  intro wOf φ₀
+  have hd_pos : (0 : ℝ) < (d : ℝ) := Nat.cast_pos.mpr (by omega)
+  set lam : ℝ := δ / (Real.sqrt (d : ℝ) * Real.exp (L * T) * ε)
+  have hlam_nn : 0 ≤ lam := by positivity
+  set Tnn : ℝ≥0 := Real.toNNReal T
+  have hTnn_pos : 0 < Tnn := Real.toNNReal_pos.mpr hT
+  have hsub : {ω : Fin d → C(ℝ≥0, ℝ) | ∃ t : Set.Icc (0 : ℝ) T,
+        δ ≤ ‖sdeFlow hT.le hL hb x₀ (wOf ω) t - φ₀ t‖} ⊆
+      ⋃ i : Fin d, {ω | ∃ s ∈ Set.Icc (0 : ℝ≥0) Tnn, lam ≤ |ω i (0 + s) - ω i 0|} ∪
+        {ω | ω i 0 ≠ 0} := by
+    rintro ω ⟨t, ht⟩
+    have hlip := sdeFlow_lipschitz hT.le hL hb x₀ (wOf ω) 0 t
+    have hnorm_w : δ / Real.exp (L * T) ≤ ‖wOf ω‖ := by
+      have h1 : Real.exp (L * t.1) ≤ Real.exp (L * T) :=
+        Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left t.2.2 hL)
+      have := ht.trans (hlip.trans (by
+        simp only [sub_zero]
+        exact mul_le_mul_of_nonneg_right h1 (norm_nonneg _)))
+      exact (div_le_iff₀' (Real.exp_pos _)).mpr this
+    have : Nonempty (Set.Icc (0 : ℝ) T) := ⟨⟨0, le_rfl, hT.le⟩⟩
+    obtain ⟨s₀, _, hs₀_max⟩ :=
+      isCompact_univ.exists_isMaxOn Set.univ_nonempty (wOf ω).continuous.norm.continuousOn
+    have hs₀ : δ / Real.exp (L * T) ≤ ‖wOf ω s₀‖ :=
+      hnorm_w.trans ((ContinuousMap.norm_le _ (norm_nonneg _)).mpr fun u ↦ hs₀_max (Set.mem_univ u))
+    by_cases h0 : ∃ i : Fin d, ω i 0 ≠ 0
+    · obtain ⟨i, hi⟩ := h0
+      exact Set.mem_iUnion.mpr ⟨i, Or.inr hi⟩
+    · push Not at h0
+      have hex_i : ∃ i : Fin d, lam ≤ |ω i (Real.toNNReal s₀.1)| := by
+        by_contra hni; push Not at hni
+        have hsq : ‖wOf ω s₀‖ ^ 2 < (δ / Real.exp (L * T)) ^ 2 := by
+          rw [EuclideanSpace.norm_sq_eq]
+          have hterm : ∀ i : Fin d, ‖wOf ω s₀ i‖ ^ 2 <
+              (δ / (Real.sqrt (d : ℝ) * Real.exp (L * T))) ^ 2 := fun i ↦ by
+            change |ε * ω i (Real.toNNReal s₀.1)| ^ 2 < _
+            rw [abs_mul, abs_of_pos hε]
+            have := mul_lt_mul_of_pos_left (hni i) hε
+            have hsimp : ε * lam = δ / (Real.sqrt (d : ℝ) * Real.exp (L * T)) := by
+              dsimp [lam]; field_simp [hε.ne']
+            rw [hsimp] at this
+            exact pow_lt_pow_left₀ this (by positivity) two_ne_zero
+          have hsum := Finset.sum_lt_sum_of_nonempty
+            (⟨⟨0, by omega⟩, Finset.mem_univ _⟩ : (Finset.univ : Finset (Fin d)).Nonempty)
+            fun i _ ↦ hterm i
+          refine hsum.trans_eq ?_
+          simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+            div_pow, mul_pow, Real.sq_sqrt hd_pos.le]
+          field_simp [hd_pos.ne']
+        nlinarith [norm_nonneg (wOf ω s₀), div_pos hδ (Real.exp_pos (L * T))]
+      obtain ⟨i, hi⟩ := hex_i
+      refine Set.mem_iUnion.mpr ⟨i, Or.inl ⟨Real.toNNReal s₀.1,
+        ⟨zero_le, Real.toNNReal_le_toNNReal s₀.2.2⟩, ?_⟩⟩
+      simpa [h0 i] using hi
+  have hzero_i : ∀ i : Fin d,
+      (wienerPi d).real {ω : Fin d → C(ℝ≥0, ℝ) | ω i 0 ≠ 0} = 0 := fun i ↦ by
+    have hmp := measurePreserving_eval (fun _ : Fin d ↦ wienerMeasure) i
+    have hm : MeasurableSet {w : C(ℝ≥0, ℝ) | w 0 ≠ 0} :=
+      (measurableSet_singleton (0 : ℝ)).compl.preimage (ContinuousMap.measurable_eval 0)
+    rw [Measure.real, show {ω : Fin d → C(ℝ≥0, ℝ) | ω i 0 ≠ 0} =
+        (fun ω : Fin d → C(ℝ≥0, ℝ) ↦ ω i) ⁻¹' {w : C(ℝ≥0, ℝ) | w 0 ≠ 0} from rfl,
+      ← Measure.map_apply (measurable_pi_apply i) hm]
+    have hmeq : Measure.map (fun ω : Fin d → C(ℝ≥0, ℝ) ↦ ω i) (wienerPi d) = wienerMeasure :=
+      hmp.map_eq
+    rw [hmeq]
+    have h0 : wienerMeasure {w : C(ℝ≥0, ℝ) | w 0 ≠ 0} = 0 := by
+      have hm0 : wienerMeasure.map (fun w : C(ℝ≥0, ℝ) ↦ w 0) = Measure.dirac 0 := by
+        simpa using (isBrownianReal_wienerMeasure.toIsPreBrownianReal.hasLaw_eval 0).map_eq
+      have h := congrArg (fun ν : Measure ℝ ↦ ν {0}ᶜ) hm0
+      rw [Measure.map_apply (ContinuousMap.measurable_eval 0)
+        (measurableSet_singleton 0).compl] at h
+      simpa [Set.preimage] using h
+    simp [h0]
+  have hcoord_le : ∀ i : Fin d,
+      (wienerPi d).real {ω | ∃ s ∈ Set.Icc (0 : ℝ≥0) Tnn, lam ≤ |ω i (0 + s) - ω i 0|} ≤
+        2 * Real.exp (-δ ^ 2 / (2 * (d : ℝ) * T * Real.exp (2 * L * T) * ε ^ 2)) := fun i ↦ by
+    have hmp := measurePreserving_eval (fun _ : Fin d ↦ wienerMeasure) i
+    have hB_meas : MeasurableSet
+        {w : C(ℝ≥0, ℝ) | ∃ s ∈ Set.Icc (0 : ℝ≥0) Tnn, lam ≤ |w (0 + s) - w 0|} :=
+      wiener_inc_sup_measurable 0 Tnn lam
+    have hB_eq : (wienerPi d).real {ω : Fin d → C(ℝ≥0, ℝ) |
+          ∃ s ∈ Set.Icc (0 : ℝ≥0) Tnn, lam ≤ |ω i (0 + s) - ω i 0|} =
+        wienerMeasure.real
+          {w : C(ℝ≥0, ℝ) | ∃ s ∈ Set.Icc (0 : ℝ≥0) Tnn, lam ≤ |w (0 + s) - w 0|} := by
+      rw [Measure.real, Measure.real, show {ω : Fin d → C(ℝ≥0, ℝ) |
+            ∃ s ∈ Set.Icc (0 : ℝ≥0) Tnn, lam ≤ |ω i (0 + s) - ω i 0|} =
+          (fun ω : Fin d → C(ℝ≥0, ℝ) ↦ ω i) ⁻¹'
+            {w : C(ℝ≥0, ℝ) | ∃ s ∈ Set.Icc (0 : ℝ≥0) Tnn, lam ≤ |w (0 + s) - w 0|} from rfl,
+        ← Measure.map_apply (measurable_pi_apply i) hB_meas]
+      have hmeq : Measure.map (fun ω : Fin d → C(ℝ≥0, ℝ) ↦ ω i) (wienerPi d) = wienerMeasure :=
+        hmp.map_eq
+      rw [hmeq]
+    rw [hB_eq]
+    refine (wiener_inc_sup_tail_le 0 hTnn_pos hlam_nn).trans_eq ?_
+    congr 2; dsimp [lam, Tnn]
+    rw [max_eq_left hT.le, div_pow, mul_pow, mul_pow, Real.sq_sqrt hd_pos.le,
+      ← Real.exp_nat_mul]
+    rw [show ((2 : ℕ) : ℝ) * (L * T) = 2 * L * T by push_cast; ring]
+    field_simp [hd_pos.ne', hT.ne', hε.ne', (Real.exp_pos (2 * L * T)).ne']
+  calc (wienerPi d).real _
+      ≤ (wienerPi d).real (⋃ i : Fin d,
+          {ω | ∃ s ∈ Set.Icc (0 : ℝ≥0) Tnn, lam ≤ |ω i (0 + s) - ω i 0|} ∪
+          {ω | ω i 0 ≠ 0}) := measureReal_mono hsub
+    _ ≤ ∑ i : Fin d, ((wienerPi d).real
+          {ω | ∃ s ∈ Set.Icc (0 : ℝ≥0) Tnn, lam ≤ |ω i (0 + s) - ω i 0|} +
+          (wienerPi d).real {ω | ω i 0 ≠ 0}) :=
+          (measureReal_iUnion_fintype_le _).trans (Finset.sum_le_sum fun i _ ↦
+            measureReal_union_le _ _)
+    _ ≤ ∑ _i : Fin d, (2 * Real.exp (-δ ^ 2 / (2 * (d : ℝ) * T * Real.exp (2 * L * T) * ε ^ 2))) :=
+          Finset.sum_le_sum fun i _ ↦ by rw [hzero_i i, add_zero]; exact hcoord_le i
+    _ = 2 * (d : ℝ) * Real.exp (-δ ^ 2 / (2 * (d : ℝ) * T * Real.exp (2 * L * T) * ε ^ 2)) := by
+          simp; ring
+
+/-- **Freidlin–Wentzell Small-Noise Law of Large Numbers on `wienerPi d`:**
+`P(∃ t ∈ [0, T], δ ≤ ‖X_ε(t) - φ₀(t)‖) → 0` as `ε → 0⁺` for ANY `d ≥ 1` and `L`-Lipschitz drift! -/
+@[main_result, cite karatzasshreve1991
+  "Section 5.2 (Freidlin–Wentzell small-noise LLN for d-D Lipschitz SDEs)"
+  (relation := adapted)]
+theorem fw_sde_small_noise_lln {d : ℕ} (hd : 1 ≤ d) {T L : ℝ} (hT : 0 < T) (hL : 0 ≤ L)
+    {b : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)}
+    (hb : ∀ x y, ‖b x - b y‖ ≤ L * ‖x - y‖)
+    (x₀ : EuclideanSpace ℝ (Fin d)) {δ : ℝ} (hδ : 0 < δ) :
+    Tendsto (fun ε : ℝ ↦
+      (wienerPi d).real {ω | ∃ t : Set.Icc (0 : ℝ) T,
+        δ ≤ ‖sdeFlow hT.le hL hb x₀
+          ⟨fun s ↦ WithLp.toLp 2 (fun i : Fin d ↦ ε * ω i (Real.toNNReal s.1)),
+            (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i ↦
+              continuous_const.mul ((ω i).continuous.comp (continuous_real_toNNReal.comp
+                continuous_subtype_val)))⟩ t -
+          sdeFlow hT.le hL hb x₀ 0 t‖})
+      (𝓝[>] 0) (𝓝 0) := by
+  have hd_pos : (0 : ℝ) < (d : ℝ) := Nat.cast_pos.mpr (by omega)
+  set c : ℝ := δ ^ 2 / (2 * (d : ℝ) * T * Real.exp (2 * L * T))
+  have hc_pos : 0 < c := by positivity
+  have hlim : Tendsto (fun ε : ℝ ↦ 2 * (d : ℝ) * Real.exp (-c / ε ^ 2)) (𝓝[>] 0) (𝓝 0) := by
+    have hinv : Tendsto (fun ε : ℝ ↦ (ε ^ 2)⁻¹) (𝓝[>] 0) atTop :=
+      tendsto_inv_nhdsGT_zero.comp (tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _
+        (by
+          have hc2 : Continuous (fun ε : ℝ ↦ ε ^ 2) := continuous_pow 2
+          simpa using (hc2.tendsto 0).mono_left nhdsWithin_le_nhds)
+        (by
+          filter_upwards [self_mem_nhdsWithin] with ε (hε : (0 : ℝ) < ε)
+          change (0 : ℝ) < ε ^ 2; positivity))
+    have hneg : Tendsto (fun ε : ℝ ↦ -c / ε ^ 2) (𝓝[>] 0) atBot :=
+      (tendsto_neg_atTop_atBot.comp (hinv.const_mul_atTop hc_pos)).congr fun ε ↦ by
+        change -(c * (ε ^ 2)⁻¹) = -c / ε ^ 2; ring
+    simpa using (Real.tendsto_exp_atBot.comp hneg).const_mul (2 * (d : ℝ))
+  refine squeeze_zero' (Eventually.of_forall fun _ ↦ measureReal_nonneg) ?_ hlim
+  filter_upwards [self_mem_nhdsWithin] with ε (hε : 0 < ε)
+  refine (fw_sde_small_noise_deviation_bound hd hT hL hb x₀ hδ hε).trans_eq ?_
+  congr 2; dsimp [c]; field_simp [hd_pos.ne', hT.ne', hε.ne', (Real.exp_pos (2 * L * T)).ne']
+
+end SmallNoiseSDE
 
 end OptimizationDynamics.OptimalControl.Stochastic.FreidlinWentzellLDP

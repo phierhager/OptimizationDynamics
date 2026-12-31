@@ -21,7 +21,7 @@ noncomputable section
 open OptimizationDynamics
 open OptimizationDynamics.Dynamics
 open OptimizationDynamics.OptimalControl.Stochastic.DaPratoZabczykEndToEnd
-open scoped RealInnerProductSpace
+open scoped RealInnerProductSpace NNReal
 
 namespace OptimizationDynamicsTest.OptimalControl.DaPratoZabczykEndToEnd
 
@@ -54,5 +54,25 @@ theorem parseval_id_semigroup {H : Type*} [NormedAddCommGroup H] [InnerProductSp
   have hG : hid.HasGrowthBound 1 0 :=
     ⟨one_pos, fun _ _ ↦ by simpa [hid] using ContinuousLinearMap.norm_id_le⟩
   exact (parseval_semigroup_apply hid hG e le_rfl v).2.1
+
+/-- Unconditional end-to-end instantiation of `diag_mult_heat_spde_existsUnique` with geometric
+multiplicative noise `σ_k = 2^{-k}` (`∑' k, σ_k² = 4 / 3`). -/
+theorem geometric_heat_spde_existsUnique {Ω H : Type*} {mΩ : MeasurableSpace Ω}
+    {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ]
+    {ℱ : MeasureTheory.Filtration ℝ≥0 mΩ} {W : ℕ → ℝ≥0 → Ω → ℝ}
+    [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+    {M a : ℝ} (S : C0Semigroup ℝ H) (hG : S.HasGrowthBound M a)
+    (hW : OptimizationDynamics.Dynamics.StochasticConvolution.IsCountableOrthoBrownian W ℱ μ)
+    (e : HilbertBasis ℕ ℝ H) (T : ℝ≥0)
+    {x₀ : MeasureTheory.Lp H 2 μ}
+    (hx₀ : MeasureTheory.AEStronglyMeasurable[ℱ 0] (x₀ : Ω → H) μ) := by
+  have hsq : (fun k : ℕ ↦ ((1 / 2 : ℝ) ^ k) ^ 2) = fun k : ℕ ↦ (1 / 4 : ℝ) ^ k := by
+    ext k; rw [← pow_mul, mul_comm, pow_mul]; norm_num
+  have hσ : Summable fun k : ℕ ↦ ((1 / 2 : ℝ) ^ k) ^ 2 := by
+    rw [hsq]; exact summable_geometric_of_lt_one (by norm_num) (by norm_num)
+  exact (diag_mult_heat_spde_existsUnique (L_F := 0) S hG hW e hσ T (fun _ _ ↦ 0)
+    (fun _ ↦ by simpa using continuousOn_const) (fun _ _ _ _ ↦ by simp)
+    (fun _ _ _ _ ↦ MeasureTheory.aestronglyMeasurable_zero.congr
+      (MeasureTheory.Lp.coeFn_zero H 2 μ).symm) hx₀).1
 
 end OptimizationDynamicsTest.OptimalControl.DaPratoZabczykEndToEnd

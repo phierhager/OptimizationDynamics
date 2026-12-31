@@ -63,3 +63,77 @@ example {d : ℕ} {M_bmo : ℝ} (hM : 0 < M_bmo)
   congr 1
   have hpα : p * α = Real.log 2 / 2 := by dsimp [p]; field_simp [hα.ne']
   rw [hpα]; field_simp [hlog2.ne']; ring
+
+-- General non-unit axis-parallel cube John–Nirenberg (`d = 2`, corner `(-5, -5)`, side `L = 7`).
+example {M_bmo : ℝ} (hM : 0 < M_bmo)
+    {g : (Fin 2 → ℝ) → ℝ}
+    (hg_int : IntegrableOn g (axisCube (fun _ ↦ (-5 : ℝ)) 7) volume)
+    (hBMO : ∀ (b : Fin 2 → ℝ) (ℓ : ℝ), 0 < ℓ →
+      axisCube b ℓ ⊆ axisCube (fun _ ↦ (-5 : ℝ)) 7 →
+      (volume (axisCube b ℓ)).toReal⁻¹ *
+        ∫ x in axisCube b ℓ, |g x - cubeAvg (axisCube b ℓ) g| ≤ M_bmo) :
+    let α : ℝ := (2 : ℝ) ^ 3 * M_bmo
+    let p : ℝ := Real.log 2 / (2 * α)
+    ∫⁻ x in axisCube (fun _ : Fin 2 ↦ (-5 : ℝ)) 7,
+        ENNReal.ofReal (Real.exp (p * |g x - cubeAvg (axisCube (fun _ : Fin 2 ↦ (-5 : ℝ)) 7) g|))
+      ≤ ENNReal.ofReal 3 * volume (axisCube (fun _ : Fin 2 ↦ (-5 : ℝ)) 7) := by
+  intro α p
+  have hα : 0 < α := by dsimp [α]; positivity
+  have hlog2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have hp_pos : 0 < p := by dsimp [p]; positivity
+  have hp_lt : p < Real.log 2 / α := by
+    dsimp [p]; rw [div_lt_div_iff₀ (by positivity) hα]; nlinarith
+  have h := john_nirenberg_cube_exp_integrable (fun _ : Fin 2 ↦ (-5 : ℝ))
+    (by norm_num : (0 : ℝ) < 7) hM hg_int hBMO hp_pos hp_lt
+  refine h.trans_eq ?_
+  congr 2
+  have hpα : p * α = Real.log 2 / 2 := by dsimp [p]; field_simp [hα.ne']
+  rw [hpα]; field_simp [hlog2.ne']; ring
+
+-- `BMO ↪ L²` moment bound on an arbitrary non-unit cube.
+example {d : ℕ} (a : Fin d → ℝ) {L M_bmo : ℝ} (hL : 0 < L) (hM : 0 < M_bmo)
+    {g : (Fin d → ℝ) → ℝ} (hg_int : IntegrableOn g (axisCube a L) volume)
+    (hBMO : ∀ (b : Fin d → ℝ) (ℓ : ℝ), 0 < ℓ → axisCube b ℓ ⊆ axisCube a L →
+      (volume (axisCube b ℓ)).toReal⁻¹ *
+        ∫ x in axisCube b ℓ, |g x - cubeAvg (axisCube b ℓ) g| ≤ M_bmo) :
+    let α : ℝ := (2 : ℝ) ^ (d + 1) * M_bmo
+    ∫⁻ x in axisCube a L, ENNReal.ofReal (|g x - cubeAvg (axisCube a L) g| ^ 2) ≤
+      ENNReal.ofReal (6 * (2 * α / Real.log 2) ^ 2) * volume (axisCube a L) := by
+  intro α
+  have h := john_nirenberg_cube_lp_bound a hL hM hg_int hBMO 2
+  refine h.trans_eq ?_
+  congr 2; rw [Nat.factorial_two, Nat.cast_ofNat]; ring
+
+-- Arbitrary Euclidean ball John–Nirenberg (`d = 3`, radius `R = 3`).
+example (x₀ : Fin 3 → ℝ) {M_bmo p : ℝ} (hM : 0 < M_bmo)
+    {g : (Fin 3 → ℝ) → ℝ}
+    (hg_int : IntegrableOn g (axisCube (fun i ↦ x₀ i - 3) (2 * 3)) volume)
+    (hBMO : ∀ (b : Fin 3 → ℝ) (ℓ : ℝ), 0 < ℓ →
+      axisCube b ℓ ⊆ axisCube (fun i ↦ x₀ i - 3) (2 * 3) →
+      (volume (axisCube b ℓ)).toReal⁻¹ *
+        ∫ x in axisCube b ℓ, |g x - cubeAvg (axisCube b ℓ) g| ≤ M_bmo)
+    (hp_pos : 0 < p) (hp_lt : p < Real.log 2 / ((2 : ℝ) ^ 4 * M_bmo)) :
+    let α : ℝ := (2 : ℝ) ^ 4 * M_bmo
+    let C_shift : ℝ := Real.exp (p * (2 * Real.sqrt 3) ^ 3 * M_bmo)
+    ∫⁻ x in euclBall x₀ 3, ENNReal.ofReal (Real.exp (p * |g x - cubeAvg (euclBall x₀ 3) g|)) ≤
+      ENNReal.ofReal (C_shift * (2 * Real.sqrt 3) ^ 3 *
+        (1 + 2 * (p * α) / (Real.log 2 - p * α))) * volume (euclBall x₀ 3) :=
+  john_nirenberg_ball_exp_integrable (by omega : 0 < 3) x₀
+    (by norm_num : (0 : ℝ) < 3) hM hg_int hBMO hp_pos hp_lt
+
+-- Zero-`hbmo` Moser Harnack in dimension `d = 2` on an arbitrary ball `euclBall x₀ 5`.
+example {A : (Fin 2 → ℝ) → Matrix (Fin 2) (Fin 2) ℝ}
+    {lam Lam : ℝ} (x₀ : Fin 2 → ℝ)
+    (hlam : 0 < lam) (hLam : 0 < Lam)
+    (hA_meas : ∀ i j, Measurable (fun x ↦ A x i j))
+    (hA_ell : ∀ x ξ, lam * euclNormSq ξ ≤ dotProduct (A x *ᵥ ξ) ξ)
+    (hA_bd : ∀ x ξ, euclNormSq (A x *ᵥ ξ) ≤ Lam ^ 2 * euclNormSq ξ)
+    {u : (Fin 2 → ℝ) → ℝ}
+    (hu : ContDiff ℝ 1 u) (hu_pos : ∀ x, 0 < u x)
+    (hsol : ∀ φ : (Fin 2 → ℝ) → ℝ, ContDiff ℝ 1 φ → HasCompactSupport φ →
+      (∀ x, 0 ≤ φ x) →
+      ∫ x, dotProduct (A x *ᵥ gradVec u x) (gradVec φ x) = 0) :
+    ∀ x ∈ euclBall x₀ 5, ∀ y ∈ euclBall x₀ 5,
+      u x ≤ moserZeroHBMOHarnackConst 3 lam Lam * u y :=
+  moser_full_harnack_zero_hbmo_any_ball (d := 2) (by omega) x₀ hlam hLam
+    (by norm_num : (0 : ℝ) < 5) hA_meas hA_ell hA_bd hu hu_pos hsol

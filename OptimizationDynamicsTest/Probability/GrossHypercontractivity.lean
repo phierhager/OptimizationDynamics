@@ -145,4 +145,75 @@ theorem nelson_ou_2d_trig_sharp :
         Real.exp_log (by norm_num : (0 : ℝ) < 3)]
       norm_num)
 
+/-- Endpoint `p = q = 1` Bonami–Beckner `L¹`-contraction on a signed Walsh character
+(`Fin 3 → Bool`). -/
+theorem bonami_beckner_p1_l1_contraction :
+    let γ := Measure.pi fun _ : Fin 3 ↦ uniformBool
+    let f : (Fin 3 → Bool) → ℝ := walshChar {0}
+    (∫ x, |boolNoiseOp 3 (1 / 2) f x| ^ (1 : ℝ) ∂γ) ^ (1 / (1 : ℝ)) ≤
+      (∫ x, |f x| ^ (1 : ℝ) ∂γ) ^ (1 / (1 : ℝ)) :=
+  bonami_beckner_hypercontractivity_ge_one 3 le_rfl le_rfl (by norm_num)
+    (by simp; norm_num) (walshChar {0})
+
+/-- Endpoint `p = 1, q = 2, ρ = 0` Bonami–Beckner hypercontractivity on a signed function. -/
+theorem bonami_beckner_p1_q2 :
+    let γ := Measure.pi fun _ : Fin 2 ↦ uniformBool
+    let f : (Fin 2 → Bool) → ℝ := fun x ↦ if x 0 then 1 else -2
+    (∫ x, |boolNoiseOp 2 0 f x| ^ (2 : ℝ) ∂γ) ^ (1 / (2 : ℝ)) ≤
+      (∫ x, |f x| ^ (1 : ℝ) ∂γ) ^ (1 / (1 : ℝ)) :=
+  bonami_beckner_hypercontractivity_ge_one 2 le_rfl (by norm_num) le_rfl
+    (by simp) (fun x ↦ if x 0 then 1 else -2)
+
+/-- Gross (1975) equivalence specialized to the 2D hypercube Markov semigroup (`c = 1`). -/
+theorem gross_cube_equivalence_2d :
+    let γ := Measure.pi fun _ : Fin 2 ↦ uniformBool
+    (∀ g : (Fin 2 → Bool) → ℝ,
+      ∫ x, g x ^ 2 * Real.log (g x ^ 2) ∂γ -
+        (∫ x, g x ^ 2 ∂γ) * Real.log (∫ x, g x ^ 2 ∂γ) ≤
+        2 * 1 * cubeDirichletForm 2 g g) ↔
+    (∀ (p q t : ℝ), 1 < p → p ≤ q → 0 ≤ t → Real.exp (-2 * t / 1) ≤ (p - 1) / (q - 1) →
+      ∀ f : (Fin 2 → Bool) → ℝ,
+        (∫ x, |boolNoiseOp 2 (Real.exp (-t)) f x| ^ q ∂γ) ^ (1 / q) ≤
+          (∫ x, |f x| ^ p ∂γ) ^ (1 / p)) :=
+  gross_hypercube_lsi_iff_hypercontractivity 2 one_pos
+
+/-- **Full `L^p` Nelson (1973) OU hypercontractivity** on the non-smooth, unbounded function
+`f(x) = |x|` at the sharp threshold `p = 2, q = 4, t = log 3 / 2`. -/
+theorem nelson_ou_1d_abs_lp_sharp :
+    let t : ℝ := Real.log 3 / 2
+    MemLp (ouSemigroup t fun x : ℝ ↦ |x|) (ENNReal.ofReal 4) (gaussianReal 0 1) ∧
+    (∫ x, |ouSemigroup t (fun y : ℝ ↦ |y|) x| ^ (4 : ℝ) ∂(gaussianReal 0 1)) ^ (1 / (4 : ℝ)) ≤
+      (∫ x, |(|x|)| ^ (2 : ℝ) ∂(gaussianReal 0 1)) ^ (1 / (2 : ℝ)) := by
+  intro t
+  have hmem : MemLp (fun x : ℝ ↦ |x|) (ENNReal.ofReal 2) (gaussianReal 0 1) := by
+    have h2 : MemLp (id : ℝ → ℝ) 2 (gaussianReal 0 1) := memLp_id_gaussianReal 2
+    have he : ENNReal.ofReal (2 : ℝ) = (2 : ℝ≥0∞) := by norm_num
+    rw [he]; exact h2.norm
+  refine nelson_ou_hypercontractivity_1d_lp (p := 2) (q := 4) (t := t)
+    (by norm_num) (by norm_num)
+    (by dsimp only [t]; exact div_nonneg (Real.log_nonneg (by norm_num)) (by norm_num))
+    (by
+      rw [ite_eq_right (by norm_num)]
+      dsimp only [t]
+      rw [show -2 * (Real.log 3 / 2) = -Real.log 3 by ring, Real.exp_neg,
+        Real.exp_log (by norm_num : (0 : ℝ) < 3)]
+      norm_num) hmem
+
+/-- 1D Gaussian LSI recovered from `nelson_ou_hypercontractivity_1d` on `f(x) = 2 + sin x`. -/
+theorem ou_1d_lsi_sin :
+    let γ := gaussianReal 0 (1 : ℝ≥0)
+    let f : ℝ → ℝ := fun x ↦ 2 + Real.sin x
+    ∫ x, (f x) ^ 2 * Real.log ((f x) ^ 2) ∂γ -
+      (∫ x, (f x) ^ 2 ∂γ) * Real.log (∫ x, (f x) ^ 2 ∂γ) ≤
+      2 * ∫ x, (Real.cos x) ^ 2 ∂γ :=
+  ou_gaussian_lsi_of_hypercontractivity_1d
+    (f := fun x ↦ 2 + Real.sin x) (f' := Real.cos) (f'' := fun x ↦ -Real.sin x)
+    (fun x ↦ (Real.hasDerivAt_sin x).const_add 2)
+    (fun x ↦ Real.hasDerivAt_cos x)
+    Real.continuous_sin.measurable.neg
+    (m := 1) (M := 3) (C₁ := 1) (C₂ := 1) one_pos
+    (fun x ↦ ⟨by linarith [Real.neg_one_le_sin x], by linarith [Real.sin_le_one x]⟩)
+    Real.abs_cos_le_one
+    (fun x ↦ by rw [abs_neg]; exact Real.abs_sin_le_one x)
+
 end OptimizationDynamicsTest.Probability.GrossHypercontractivity

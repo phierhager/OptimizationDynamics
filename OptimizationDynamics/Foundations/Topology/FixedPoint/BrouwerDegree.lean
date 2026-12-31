@@ -10,6 +10,7 @@ public import Mathlib.Analysis.Calculus.BumpFunction.Normed
 public import Mathlib.Analysis.Calculus.ContDiff.Convolution
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 public import Mathlib.LinearAlgebra.Matrix.Adjugate
@@ -67,7 +68,7 @@ Leray–Schauder degree theorems on every real Banach space `E`:
   `outereloruiz2009`.
 -/
 
-set_option linter.style.longFile 3400
+set_option linter.style.longFile 4200
 
 @[expose] public section
 
@@ -159,7 +160,7 @@ theorem hasDerivAt_matrix_det {n : ℕ} {A A' : ℝ → Matrix (Fin n) (Fin n) �
         have hσk : σ k ≠ i := fun h ↦ hkj (σ.injective (h.trans hσj.symm))
         simp [Matrix.updateRow_apply, hσk]
       simp [hσj, hprod]
-    · simp only [hσj, ↓reduceIte, mul_zero]
+    · simp only [hσj, ↓reduceIte]
       set k := σ.symm i
       have hkj : k ≠ j := fun h ↦ hσj (by rw [← h, Equiv.apply_symm_apply])
       have hk0 : M.updateRow i (Pi.single j 1) (σ k) k = 0 := by
@@ -202,7 +203,7 @@ lemma adjugate_apply_eq_sum_perm {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) (i j
   rw [Matrix.adjugate_apply, Matrix.det_apply']
   refine Finset.sum_congr rfl fun σ _ ↦ ?_
   by_cases hσj : σ j = i
-  · simp only [hσj, ↓reduceIte, Units.smul_def, zsmul_eq_mul]
+  · simp only [hσj, ↓reduceIte]
     congr 1
     rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ j)]
     have hj1 : M.updateRow i (Pi.single j 1) (σ j) j = 1 := by
@@ -211,7 +212,7 @@ lemma adjugate_apply_eq_sum_perm {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) (i j
     refine Finset.prod_congr rfl fun k hk ↦ ?_
     have hne : σ k ≠ i := fun h ↦ Finset.ne_of_mem_erase hk (σ.injective (h.trans hσj.symm))
     simp [Matrix.updateRow_apply, hne]
-  · simp only [hσj, ↓reduceIte, mul_zero]
+  · simp only [hσj, ↓reduceIte]
     set k := σ.symm i
     have hkj : k ≠ j := fun h ↦ hσj (by rw [← h, Equiv.apply_symm_apply])
     have hk0 : M.updateRow i (Pi.single j 1) (σ k) k = 0 := by
@@ -299,10 +300,12 @@ theorem piola_cofactor_div_zero {n : ℕ} {f : (Fin n → ℝ) → (Fin n → �
       have hg : HasDerivAt (fun t : ℝ ↦ x + t • Pi.single j 1) (Pi.single j 1) 0 := by
         simpa using ((hasDerivAt_id (0 : ℝ)).smul_const (Pi.single j 1)).const_add x
       have hfx0 : HasFDerivAt (fun z ↦ Matrix.adjugate (jacMatrix f z) j i)
-          (fderiv ℝ (fun z ↦ Matrix.adjugate (jacMatrix f z) j i) x) (x + (0 : ℝ) • Pi.single j 1) :=
+          (fderiv ℝ (fun z ↦ Matrix.adjugate (jacMatrix f z) j i) x)
+          (x + (0 : ℝ) • Pi.single j 1) :=
         by simpa only [zero_smul, add_zero] using hfd_s.hasFDerivAt
       have hc := hfx0.comp_hasDerivAt 0 hg
-      have hfn : ((fun z ↦ Matrix.adjugate (jacMatrix f z) j i) ∘ fun t : ℝ ↦ x + t • Pi.single j 1) =
+      have hfn : ((fun z ↦ Matrix.adjugate (jacMatrix f z) j i) ∘
+          fun t : ℝ ↦ x + t • Pi.single j 1) =
           fun t : ℝ ↦ ∑ σ : Equiv.Perm (Fin n),
             if σ j = i then (Equiv.Perm.sign σ : ℝ) *
               ∏ k ∈ Finset.univ.erase j, jacMatrix f (x + t • Pi.single j 1) (σ k) k else 0 :=
@@ -368,11 +371,10 @@ theorem piola_cofactor_div_zero {n : ℕ} {f : (Fin n → ℝ) → (Fin n → �
       simp only [Equiv.coe_mulRight, Equiv.Perm.mul_apply, Equiv.swap_apply_left,
         Equiv.swap_apply_right, Equiv.Perm.sign_mul, Equiv.Perm.sign_swap hlj.symm]
       by_cases hσl : σ l = i
-      · simp only [hσl, ↓reduceIte, Units.val_mul, Units.val_neg, Units.val_one,
-          Int.cast_mul, Int.cast_neg, Int.cast_one, mul_neg, mul_one, neg_mul]
+      · simp only [hσl, ↓reduceIte, Units.val_neg, Int.cast_neg, mul_neg, mul_one, neg_mul]
         rw [hschwarz (σ j) j l]
         have hset : (Finset.univ.erase j).erase l = (Finset.univ.erase l).erase j := by
-          ext k; simp [and_comm, and_left_comm]
+          ext k; simp [and_comm]
         rw [hset]
         have hprod : ∏ k ∈ (Finset.univ.erase l).erase j, jacMatrix f x (σ (Equiv.swap j l k)) k =
             ∏ k ∈ (Finset.univ.erase l).erase j, jacMatrix f x (σ k) k :=
@@ -433,7 +435,10 @@ lemma integral_partial_eq_zero {n : ℕ} {g : (Fin n → ℝ) → ℝ}
         rw [hasDerivAt_pi]
         intro k
         by_cases hk : k = j
-        · subst hk; rw [show (fun s : ℝ ↦ Function.update x k s k) = id from funext fun s ↦ Function.update_self k s x, Pi.single_eq_same]; exact hasDerivAt_id t
+        · subst hk
+          rw [show (fun s : ℝ ↦ Function.update x k s k) = id from
+            funext fun s ↦ Function.update_self k s x, Pi.single_eq_same]
+          exact hasDerivAt_id t
         · simp [Function.update_of_ne hk, Pi.single_eq_of_ne hk, hasDerivAt_const]
       exact (hg_c.differentiable one_ne_zero _).hasFDerivAt.comp_hasDerivAt t hupd
     have hsupp : ∀ t : ℝ, B < |t| → g (Function.update x j t) = 0 := fun t ht ↦
@@ -499,8 +504,7 @@ lemma integral_partial_eq_zero {n : ℕ} {g : (Fin n → ℝ) → ℝ}
       by_cases hk : k = j
       · subst hk; simp [e', MeasurableEquiv.piFinSuccAbove_symm_apply]
       · obtain ⟨a, rfl⟩ := Fin.exists_succAbove_eq hk
-        simp [e', MeasurableEquiv.piFinSuccAbove_symm_apply,
-          Function.update_of_ne (Fin.succAbove_ne j a)])
+        simp [e', MeasurableEquiv.piFinSuccAbove_symm_apply])
   have heq' : (fun x : ℝ ↦ fderiv ℝ g (e'.symm (x, y)) (Pi.single j 1)) =
       fun x : ℝ ↦ fderiv ℝ g (Function.update (e'.symm (0, y)) j x) (Pi.single j 1) := heq
   exact (integral_congr_ae (Eventually.of_forall fun x ↦ congrFun heq' x)).trans (h1d _)
@@ -545,7 +549,7 @@ private lemma contDiff_integral_of_hasCompactSupport_aux {n : ℕ} :
           (∫ t : ℝ, (fderiv ℝ f (x₀, t)).comp (ContinuousLinearMap.inl ℝ (Fin n → ℝ) ℝ)) x₀ :=
       fun x₀ ↦ by
         obtain ⟨M, hM⟩ := (isCompact_closedBall x₀ 1 |>.prod hK).exists_bound_of_continuousOn
-          (hf.continuous_fderiv (by simp)).continuousOn
+          (hf.continuous_fderiv (by norm_num)).continuousOn
         have hF_fd : ∀ x ∈ Metric.ball x₀ 1, ∀ t : ℝ,
             HasFDerivAt (fun z : Fin n → ℝ ↦ f (z, t))
               ((fderiv ℝ f (x, t)).comp (ContinuousLinearMap.inl ℝ (Fin n → ℝ) ℝ)) x :=
@@ -562,7 +566,7 @@ private lemma contDiff_integral_of_hasCompactSupport_aux {n : ℕ} :
               (ContinuousLinearMap.inl ℝ (Fin n → ℝ) ℝ)) volume :=
           (((ContinuousLinearMap.compL ℝ (Fin n → ℝ) ((Fin n → ℝ) × ℝ) ℝ).flip
             (ContinuousLinearMap.inl ℝ (Fin n → ℝ) ℝ)).continuous.comp
-            ((hf.continuous_fderiv (by simp)).comp (continuous_const.prodMk continuous_id))
+            ((hf.continuous_fderiv (by norm_num)).comp (continuous_const.prodMk continuous_id))
             ).aestronglyMeasurable
         refine hasFDerivAt_integral_of_dominated_of_fderiv_le
           (F := fun x t ↦ f (x, t))
@@ -587,7 +591,9 @@ private lemma contDiff_integral_of_hasCompactSupport_aux {n : ℕ} :
             · rw [Set.indicator_of_notMem ht]
               have hev : (fun z : Fin n → ℝ ↦ f (z, t)) = fun _ ↦ (0 : ℝ) :=
                 funext fun z ↦ hvan z t ht
-              have h0 := (hF_fd x hx t).unique (by exact (hasFDerivAt_const 0 x).congr_of_eventuallyEq (Eventually.of_forall fun z ↦ hvan z t ht))
+              have h0 := (hF_fd x hx t).unique
+                ((hasFDerivAt_const 0 x).congr_of_eventuallyEq
+                  (Eventually.of_forall fun z ↦ hvan z t ht))
               rw [h0, norm_zero])
           (integrable_indicator_iff hK.measurableSet |>.mpr
             (integrableOn_const (C := max M 0) hK.measure_lt_top.ne))
@@ -606,13 +612,13 @@ private lemma contDiff_integral_of_hasCompactSupport_aux {n : ℕ} :
         have hi : Integrable (fun t : ℝ ↦ (fderiv ℝ f (x, t)).comp
             (ContinuousLinearMap.inl ℝ (Fin n → ℝ) ℝ)) volume := by
           obtain ⟨M, hM⟩ := hK.exists_bound_of_continuousOn
-            ((hf.continuous_fderiv (by simp)).comp
+            ((hf.continuous_fderiv (by norm_num)).comp
               (continuous_const.prodMk continuous_id)).continuousOn
           refine (integrable_indicator_iff hK.measurableSet |>.mpr
             (integrableOn_const (C := max M 0) hK.measure_lt_top.ne)).mono'
             (((ContinuousLinearMap.compL ℝ (Fin n → ℝ) ((Fin n → ℝ) × ℝ) ℝ).flip
               (ContinuousLinearMap.inl ℝ (Fin n → ℝ) ℝ)).continuous.comp
-              ((hf.continuous_fderiv (by simp)).comp
+              ((hf.continuous_fderiv (by norm_num)).comp
                 (continuous_const.prodMk continuous_id))).aestronglyMeasurable
             (Eventually.of_forall fun t ↦ by
               by_cases ht : t ∈ K
@@ -632,7 +638,8 @@ private lemma contDiff_integral_of_hasCompactSupport_aux {n : ℕ} :
                     (ContinuousLinearMap.inl ℝ (Fin n → ℝ) ℝ) = 0 :=
                   ((hf.differentiable (by simp) (x, t)).hasFDerivAt.comp x
                     ((hasFDerivAt_id (𝕜 := ℝ) x).prodMk (hasFDerivAt_const (𝕜 := ℝ) t x))).unique
-                    (by change HasFDerivAt (fun z ↦ f (z, t)) 0 x; rw [hev]; exact hasFDerivAt_const 0 x)
+                    (by change HasFDerivAt (fun z ↦ f (z, t)) 0 x
+                        rw [hev]; exact hasFDerivAt_const 0 x)
                 rw [hfd0, norm_zero])
         simpa using ContinuousLinearMap.integral_apply hi v
       rw [hL, sum_apply]
@@ -649,7 +656,7 @@ private lemma contDiff_integral_of_hasCompactSupport_aux {n : ℕ} :
       simp_rw [hexp]
       have hi_i : ∀ i : Fin n,
           Integrable (fun t : ℝ ↦ fderiv ℝ f (x, t) (Pi.single i 1, 0)) volume := fun i ↦
-        (((hf.continuous_fderiv (by simp)).comp (continuous_const.prodMk continuous_id)
+        (((hf.continuous_fderiv (by norm_num)).comp (continuous_const.prodMk continuous_id)
           ).clm_apply continuous_const).integrable_of_hasCompactSupport
           (HasCompactSupport.of_support_subset_isCompact hK fun t ht ↦ by
             by_contra hnt; apply ht
@@ -659,7 +666,8 @@ private lemma contDiff_integral_of_hasCompactSupport_aux {n : ℕ} :
                   (ContinuousLinearMap.inl ℝ (Fin n → ℝ) ℝ) = 0 :=
                 ((hf.differentiable (by simp) (x, t)).hasFDerivAt.comp x
                   ((hasFDerivAt_id (𝕜 := ℝ) x).prodMk (hasFDerivAt_const (𝕜 := ℝ) t x))).unique
-                  (by change HasFDerivAt (fun z ↦ f (z, t)) 0 x; rw [hev]; exact hasFDerivAt_const 0 x)
+                  (by change HasFDerivAt (fun z ↦ f (z, t)) 0 x
+                      rw [hev]; exact hasFDerivAt_const 0 x)
             exact by simpa using congrArg (fun L ↦ L (Pi.single i 1)) hfd0)
       rw [integral_finsetSum _ fun i _ ↦ (hi_i i).const_mul (v i)]
       refine Finset.sum_congr rfl fun i _ ↦ ?_
@@ -717,7 +725,7 @@ private lemma contDiff_setIntegral_Ioc_aux {n : ℕ} :
       fun x₀ ↦ by
         obtain ⟨M, hM⟩ := (isCompact_closedBall x₀ 1 |>.prod
           (isCompact_Icc (a := (0 : ℝ)) (b := 1))).exists_bound_of_continuousOn
-          (hf.continuous_fderiv (by simp)).continuousOn
+          (hf.continuous_fderiv (by norm_num)).continuousOn
         have hF_fd : ∀ x ∈ Metric.ball x₀ 1, ∀ u : ℝ,
             HasFDerivAt (fun z : Fin n → ℝ ↦ f (z, u))
               ((fderiv ℝ f (x, u)).comp (ContinuousLinearMap.inl ℝ (Fin n → ℝ) ℝ)) x :=
@@ -732,7 +740,7 @@ private lemma contDiff_setIntegral_Ioc_aux {n : ℕ} :
               (ContinuousLinearMap.inl ℝ (Fin n → ℝ) ℝ)) μ :=
           (((ContinuousLinearMap.compL ℝ (Fin n → ℝ) ((Fin n → ℝ) × ℝ) ℝ).flip
             (ContinuousLinearMap.inl ℝ (Fin n → ℝ) ℝ)).continuous.comp
-            ((hf.continuous_fderiv (by simp)).comp (continuous_const.prodMk continuous_id))
+            ((hf.continuous_fderiv (by norm_num)).comp (continuous_const.prodMk continuous_id))
             ).aestronglyMeasurable
         refine hasFDerivAt_integral_of_dominated_of_fderiv_le
           (F := fun x u ↦ f (x, u))
@@ -766,12 +774,12 @@ private lemma contDiff_setIntegral_Ioc_aux {n : ℕ} :
       have hi : Integrable (fun u : ℝ ↦ (fderiv ℝ f (x, u)).comp
           (ContinuousLinearMap.inl ℝ (Fin n → ℝ) ℝ)) μ := by
         obtain ⟨M, hM⟩ := (isCompact_Icc (a := (0 : ℝ)) (b := 1)).exists_bound_of_continuousOn
-          ((hf.continuous_fderiv (by simp)).comp
+          ((hf.continuous_fderiv (by norm_num)).comp
             (continuous_const.prodMk continuous_id)).continuousOn
         refine (integrableOn_const (C := max M 0) measure_Ioc_lt_top.ne).mono'
           (((ContinuousLinearMap.compL ℝ (Fin n → ℝ) ((Fin n → ℝ) × ℝ) ℝ).flip
             (ContinuousLinearMap.inl ℝ (Fin n → ℝ) ℝ)).continuous.comp
-            ((hf.continuous_fderiv (by simp)).comp
+            ((hf.continuous_fderiv (by norm_num)).comp
               (continuous_const.prodMk continuous_id))).aestronglyMeasurable
           ((ae_restrict_mem measurableSet_Ioc).mono fun u hu ↦ by
             calc ‖(fderiv ℝ f (x, u)).comp (ContinuousLinearMap.inl ℝ (Fin n → ℝ) ℝ)‖
@@ -800,7 +808,7 @@ private lemma contDiff_setIntegral_Ioc_aux {n : ℕ} :
       simp_rw [hexp]
       have hi_i : ∀ i : Fin n, Integrable (fun u : ℝ ↦ fderiv ℝ f (x, u) (Pi.single i 1, 0)) μ :=
         fun i ↦
-          (((hf.continuous_fderiv (by simp)).comp (continuous_const.prodMk continuous_id)
+          (((hf.continuous_fderiv (by norm_num)).comp (continuous_const.prodMk continuous_id)
             ).clm_apply continuous_const).continuousOn.integrableOn_compact isCompact_Icc
             |>.mono_set Ioc_subset_Icc_self
       rw [integral_finsetSum _ fun i _ ↦ (hi_i i).const_mul (v i)]
@@ -844,12 +852,14 @@ theorem exists_div_eq_of_integral_zero :
       have h1 : Function.support ηn ⊆ Metric.closedBall (0 : ℝ) (r / 2) := fun t ht ↦ by
         by_contra hnot
         have hdist : r / 2 ≤ dist t 0 := by
-          rw [dist_zero_right]; rw [Metric.mem_closedBall, dist_zero_right, not_le] at hnot; exact hnot.le
+          rw [dist_zero_right]
+          rw [Metric.mem_closedBall, dist_zero_right, not_le] at hnot
+          exact hnot.le
         exact ht (by rw [show ηn = η.normed volume from rfl, ContDiffBump.normed_def,
           η.zero_of_le_dist hdist, zero_div])
       exact (closure_minimal h1 Metric.isClosed_closedBall).trans
         (Metric.closedBall_subset_ball (by linarith))
-    -- `ψ₀(y) = ∫ t, ψ (Fin.cons (α := fun _ ↦ ℝ) t y)` is smooth, compactly supported in `ball 0 r`, integral 0.
+    -- `ψ₀(y) = ∫ t, ψ (Fin.cons t y)` is smooth, supported in `ball 0 r`, integral 0.
     let ψ₀ : (Fin n → ℝ) → ℝ := fun y ↦ ∫ t : ℝ, ψ (Fin.cons (α := fun _ ↦ ℝ) t y)
     have hψ_bdd : ∀ x : Fin (n + 1) → ℝ, r ≤ ‖x‖ → ψ x = 0 := fun x hx ↦
       image_eq_zero_of_notMem_tsupport fun hm ↦ by
@@ -880,7 +890,8 @@ theorem exists_div_eq_of_integral_zero :
       exact (closure_minimal hsub Metric.isClosed_closedBall).trans
         (Metric.closedBall_subset_ball (by linarith))
     have hψ₀_c : ContDiff ℝ (⊤ : ℕ∞) ψ₀ := by
-      have hjoint : ContDiff ℝ (⊤ : ℕ∞) (fun p : (Fin n → ℝ) × ℝ ↦ ψ (Fin.cons (α := fun _ ↦ ℝ) p.2 p.1)) :=
+      have hjoint : ContDiff ℝ (⊤ : ℕ∞)
+          (fun p : (Fin n → ℝ) × ℝ ↦ ψ (Fin.cons (α := fun _ ↦ ℝ) p.2 p.1)) :=
         hψ.1.comp (contDiff_pi.mpr fun k ↦ Fin.cases contDiff_snd
           (fun m ↦ (contDiff_apply ℝ ℝ m).comp contDiff_fst) k)
       exact contDiff_integral_of_hasCompactSupport
@@ -904,7 +915,8 @@ theorem exists_div_eq_of_integral_zero :
       have h1 := (hmp.symm.integral_comp' (g := ψ)).symm
       rw [h1, integral_prod_symm _ hi_prod] at hint
       have hcons : ∀ t y, e0.symm (t, y) = Fin.cons (α := fun _ ↦ ℝ) t y := fun t y ↦ by
-        ext k; refine Fin.cases ?_ (fun m ↦ ?_) k <;> simp [e0, MeasurableEquiv.piFinSuccAbove_symm_apply]
+        ext k; refine Fin.cases ?_ (fun m ↦ ?_) k <;>
+          simp [e0, MeasurableEquiv.piFinSuccAbove_symm_apply]
       simpa [ψ₀, hcons] using hint
     -- Apply IH to `ψ₀`.
     obtain ⟨h, hh_supp, hh_eq⟩ := exists_div_eq_of_integral_zero hr
@@ -912,10 +924,12 @@ theorem exists_div_eq_of_integral_zero :
     -- Define `g₀(t, y) := ∫ s in (-r)..t, (ψ (Fin.cons (α := fun _ ↦ ℝ) s y) - ηn s * ψ₀ y)` and
     -- `g_{i+1}(t, y) := ηn t * h i y`.
     let g₀ : (Fin (n + 1) → ℝ) → ℝ :=
-      fun x ↦ ∫ s in (-r)..(x 0), (ψ (Fin.cons (α := fun _ ↦ ℝ) s (Fin.tail x)) - ηn s * ψ₀ (Fin.tail x))
+      fun x ↦ ∫ s in (-r)..(x 0),
+        (ψ (Fin.cons (α := fun _ ↦ ℝ) s (Fin.tail x)) - ηn s * ψ₀ (Fin.tail x))
     let g : Fin (n + 1) → (Fin (n + 1) → ℝ) → ℝ :=
       Fin.cases g₀ fun i x ↦ ηn (x 0) * h i (Fin.tail x)
-    have hψ_t0 : ∀ (y : Fin n → ℝ) (t : ℝ), r - δ < |t| → ψ (Fin.cons (α := fun _ ↦ ℝ) t y) = 0 := fun y t ht ↦
+    have hψ_t0 : ∀ (y : Fin n → ℝ) (t : ℝ), r - δ < |t| →
+        ψ (Fin.cons (α := fun _ ↦ ℝ) t y) = 0 := fun y t ht ↦
       image_eq_zero_of_notMem_tsupport fun hm ↦ by
         have h1 : ‖Fin.cons (α := fun _ ↦ ℝ) t y‖ ≤ r - δ := by
           simpa [Metric.mem_closedBall, dist_zero_right] using hψ_sub hm
@@ -941,7 +955,8 @@ theorem exists_div_eq_of_integral_zero :
               have ⟨k, hk⟩ : ∃ k : Fin n, r - δ < |Fin.tail x k| := by
                 by_contra hall; push Not at hall
                 have : ‖Fin.tail x‖ ≤ r - δ := (pi_norm_le_iff_of_nonneg (by
-                  have := norm_nonneg (Fin.cons (α := fun _ ↦ ℝ) s (Fin.tail x)); linarith)).mpr fun k ↦ by
+                  have := norm_nonneg (Fin.cons (α := fun _ ↦ ℝ) s (Fin.tail x))
+                  linarith)).mpr fun k ↦ by
                   simpa [Real.norm_eq_abs] using hall k
                 linarith
               have := (norm_le_pi_norm (Fin.cons (α := fun _ ↦ ℝ) s (Fin.tail x)) k.succ).trans hb
@@ -968,13 +983,16 @@ theorem exists_div_eq_of_integral_zero :
             · exact (norm_le_pi_norm (Fin.tail x) m).trans (htail.trans (le_max_left _ _))
           by_cases hneg : x 0 < -ρ₀
           · have hzero : ∀ s ∈ uIcc (-r) (x 0),
-                ψ (Fin.cons (α := fun _ ↦ ℝ) s (Fin.tail x)) - ηn s * ψ₀ (Fin.tail x) = 0 := fun s hs ↦ by
+                ψ (Fin.cons (α := fun _ ↦ ℝ) s (Fin.tail x)) - ηn s * ψ₀ (Fin.tail x) = 0 :=
+              fun s hs ↦ by
               have hs_lt : s < -ρ₀ := by
                 have h1 : x 0 < -ρ₀ := by
                   by_contra hle; push Not at hle
                   exact h0gt.not_ge (by rw [abs_le]; exact ⟨hle, by linarith⟩)
                 rcases mem_uIcc.mp hs with ⟨_, h⟩ | ⟨_, h⟩ <;> linarith [hρ₀_lt]
-              have habs : ρ₀ < |s| := by rw [abs_of_neg (by linarith [hρ₀_lt, le_max_right (r - δ) (r / 2)])]; linarith
+              have habs : ρ₀ < |s| := by
+                rw [abs_of_neg (by linarith [hρ₀_lt, le_max_right (r - δ) (r / 2)])]
+                linarith
               simp [hψ_t0 _ s (lt_of_le_of_lt (le_max_left _ _) habs),
                 hη_t0 s (lt_of_le_of_lt (le_max_right _ _) habs)]
             exact (intervalIntegral.integral_congr hzero).trans (by simp)
@@ -983,7 +1001,8 @@ theorem exists_div_eq_of_integral_zero :
               exact h0gt.not_ge (by rw [abs_le]; exact ⟨by linarith, hle⟩)
             have hadd : ∫ s in (-r)..(x 0),
                 (ψ (Fin.cons (α := fun _ ↦ ℝ) s (Fin.tail x)) - ηn s * ψ₀ (Fin.tail x)) =
-                ∫ s : ℝ, (ψ (Fin.cons (α := fun _ ↦ ℝ) s (Fin.tail x)) - ηn s * ψ₀ (Fin.tail x)) := by
+                ∫ s : ℝ,
+                  (ψ (Fin.cons (α := fun _ ↦ ℝ) s (Fin.tail x)) - ηn s * ψ₀ (Fin.tail x)) := by
               rw [intervalIntegral.integral_of_le (by linarith),
                 setIntegral_eq_integral_of_forall_compl_eq_zero fun s hs ↦ by
                   simp only [mem_Ioc, not_and_or, not_lt, not_le] at hs
@@ -1021,7 +1040,7 @@ theorem exists_div_eq_of_integral_zero :
         dsimp only [g₀]
         by_cases h1 : x 0 + r = 0
         · have : x 0 = -r := by linarith
-          simp [this, h1]
+          simp [this]
         · have := intervalIntegral.integral_comp_mul_add
             (fun s ↦ ψ (Fin.cons (α := fun _ ↦ ℝ) s (Fin.tail x)) - ηn s * ψ₀ (Fin.tail x))
             (a := 0) (b := 1) (c := x 0 + r) h1 (-r)
@@ -1029,7 +1048,8 @@ theorem exists_div_eq_of_integral_zero :
           have hrhs : ∫ u in (0 : ℝ)..1,
               (x 0 + r) * (ψ (Fin.cons ((x 0 + r) * u + -r) (Fin.tail x)) -
                 ηn ((x 0 + r) * u + -r) * ψ₀ (Fin.tail x)) =
-              ∫ s in (-r)..(x 0), (ψ (Fin.cons (α := fun _ ↦ ℝ) s (Fin.tail x)) - ηn s * ψ₀ (Fin.tail x)) := by
+              ∫ s in (-r)..(x 0),
+                (ψ (Fin.cons (α := fun _ ↦ ℝ) s (Fin.tail x)) - ηn s * ψ₀ (Fin.tail x)) := by
             rw [intervalIntegral.integral_const_mul, this,
               show x 0 + r + -r = x 0 by ring, smul_eq_mul, ← mul_assoc,
               mul_inv_cancel₀ h1, one_mul]
@@ -1090,11 +1110,13 @@ theorem exists_div_eq_of_integral_zero :
           fun x hx ↦ ⟨subset_tsupport _ fun hz ↦ hx (by simp [g, hz]),
             subset_tsupport _ fun hz ↦ hx (by simp [g, hz])⟩
         have hcl : IsClosed {x : Fin (n + 1) → ℝ |
-            x 0 ∈ tsupport ηn ∧ Fin.tail x ∈ tsupport (h i)} :=
-          IsClosed.inter
-            ((isClosed_tsupport ηn).preimage (continuous_apply (0 : Fin (n + 1))))
-            ((isClosed_tsupport (h i)).preimage
-              (continuous_pi fun m : Fin n ↦ continuous_apply m.succ))
+            x 0 ∈ tsupport ηn ∧ Fin.tail x ∈ tsupport (h i)} := by
+          have h1 : IsClosed ((fun x : Fin (n + 1) → ℝ ↦ x 0) ⁻¹' tsupport ηn) :=
+            (isClosed_tsupport ηn).preimage (continuous_apply (0 : Fin (n + 1)))
+          have h2 : IsClosed ((fun x : Fin (n + 1) → ℝ ↦ Fin.tail x) ⁻¹' tsupport (h i)) :=
+            (isClosed_tsupport (h i)).preimage
+              (continuous_pi fun m : Fin n ↦ continuous_apply m.succ)
+          exact h1.inter h2
         refine (closure_minimal hsub hcl).trans fun x hx ↦ ?_
         rw [Metric.mem_ball, dist_zero_right, pi_norm_lt_iff hr]
         intro m
@@ -1112,8 +1134,7 @@ theorem exists_div_eq_of_integral_zero :
           · rw [show (fun t : ℝ ↦ Function.update x 0 t 0) = id from
               funext fun t ↦ Function.update_self 0 t x, Pi.single_eq_same]
             exact hasDerivAt_id (x 0)
-          · simp [Function.update_of_ne (Fin.succ_ne_zero m),
-              Pi.single_eq_of_ne (Fin.succ_ne_zero m), hasDerivAt_const]
+          · simp [hasDerivAt_const]
         have hL : HasDerivAt (fun t : ℝ ↦ g₀ (Function.update x 0 t))
             (fderiv ℝ g₀ x (Pi.single 0 1)) (x 0) := by
           have hf : HasFDerivAt g₀ (fderiv ℝ g₀ (Function.update x 0 (x 0)))
@@ -1121,18 +1142,22 @@ theorem exists_div_eq_of_integral_zero :
             simpa using (hg₀_c.differentiable (by simp) x).hasFDerivAt
           exact (hf.comp_hasDerivAt (x 0) hupd).congr_deriv (by simp)
         have hR : HasDerivAt (fun t : ℝ ↦ g₀ (Function.update x 0 t))
-            (ψ (Fin.cons (α := fun _ ↦ ℝ) (x 0) (Fin.tail x)) - ηn (x 0) * ψ₀ (Fin.tail x)) (x 0) := by
+            (ψ (Fin.cons (α := fun _ ↦ ℝ) (x 0) (Fin.tail x)) -
+              ηn (x 0) * ψ₀ (Fin.tail x)) (x 0) := by
           have heq : (fun t : ℝ ↦ g₀ (Function.update x 0 t)) =
               fun t : ℝ ↦ ∫ s in (-r)..t,
-                (ψ (Fin.cons (α := fun _ ↦ ℝ) s (Fin.tail x)) - ηn s * ψ₀ (Fin.tail x)) := funext fun t ↦ by
+                (ψ (Fin.cons (α := fun _ ↦ ℝ) s (Fin.tail x)) -
+                  ηn s * ψ₀ (Fin.tail x)) := funext fun t ↦ by
             dsimp only [g₀]
             have ht_eq : Fin.tail (Function.update x 0 t) = Fin.tail x := funext fun m ↦ by
-              simp [Fin.tail, Function.update_of_ne (Fin.succ_ne_zero m)]
+              simp [Fin.tail]
             simp [ht_eq]
           rw [heq]
           have hc : Continuous (fun s : ℝ ↦
               ψ (Fin.cons (α := fun _ ↦ ℝ) s (Fin.tail x)) - ηn s * ψ₀ (Fin.tail x)) :=
-            (hψ.1.continuous.comp (continuous_pi fun k ↦ Fin.cases continuous_id (fun _ ↦ continuous_const) k)).sub (hη_c.continuous.mul continuous_const)
+            (hψ.1.continuous.comp (continuous_pi fun k ↦
+              Fin.cases continuous_id (fun _ ↦ continuous_const) k)).sub
+              (hη_c.continuous.mul continuous_const)
           exact intervalIntegral.integral_hasDerivAt_right
             (hc.intervalIntegrable _ _) (hc.stronglyMeasurableAtFilter _ _) hc.continuousAt
         exact hL.unique hR
@@ -1182,11 +1207,17 @@ theorem exists_div_eq_of_integral_zero :
               (Function.update (Fin.tail x) i (Fin.tail x i)) := by
             simpa using ((hh_supp i).1.differentiable (by simp) (Fin.tail x)).hasFDerivAt
           have hc := hfh.comp_hasDerivAt (Fin.tail x i) htu
-          exact (hc.const_mul (ηn (x 0))).congr_deriv (by simp [Fin.tail])
+          exact (hc.const_mul (ηn (x 0))).congr_deriv (by
+            change ηn (x 0) *
+              (fderiv ℝ (h i) (Function.update (Fin.tail x) i (Fin.tail x i))) (Pi.single i 1) = _
+            rw [Function.update_eq_self])
         exact hL.unique hR
       rw [show g 0 = g₀ from rfl, hd0]
-      simp_rw [hds]
-      rw [← Finset.mul_sum, ← hh_eq (Fin.tail x), Fin.cons_self_tail]
+      have hs : ∑ i : Fin n, fderiv ℝ (g i.succ) x (Pi.single i.succ 1) =
+          ηn (x 0) * ψ₀ (Fin.tail x) := by
+        simp_rw [hds]
+        rw [← Finset.mul_sum, ← hh_eq (Fin.tail x)]
+      rw [hs, Fin.cons_self_tail]
       ring
 
 /-- **Heinz (1959) Analytic Degree Integral**:
@@ -1416,7 +1447,7 @@ theorem heinz_integral_indep_bump {n : ℕ} {Ω : Set (Fin n → ℝ)}
     have hi_g : ∀ i : Fin n,
         IntegrableOn (fun x ↦ (jacMatrix f x).det * fderiv ℝ (g i) (f x - y) (Pi.single i 1))
           Ω volume := fun i ↦
-      ((hdet_c.mul (((hg_supp i).1.continuous_fderiv (by simp)).comp
+      ((hdet_c.mul (((hg_supp i).1.continuous_fderiv (by norm_num)).comp
         (hf.continuous.sub continuous_const) |>.clm_apply continuous_const)
         ).continuousOn.integrableOn_compact hΩ_bdd.isCompact_closure).mono_set subset_closure
     rw [hrew, integral_finsetSum _ fun i _ ↦ hi_g i]
@@ -1435,7 +1466,6 @@ private noncomputable def equivOfDetNeZero {n : ℕ} (L : (Fin n → ℝ) →L[�
 (`∀ x ∈ closure Ω, f x = y → (jacMatrix f x).det ≠ 0`), then there exists `r > 0` such that
 for EVERY normalized bump `ρ ∈ C^∞_c((-r, r)^n, ℝ)`, `heinzIntegral Ω f ρ y` equals an integer
 `m : ℤ` (the signed count of preimages `∑_{x ∈ f⁻¹(y) ∩ Ω} sgn(det Df(x))`). -/
-
 theorem heinz_integral_regular_value_eq_int {n : ℕ} {Ω : Set (Fin n → ℝ)}
     {f : (Fin n → ℝ) → (Fin n → ℝ)} {y : Fin n → ℝ}
     (hΩ_open : IsOpen Ω) (hΩ_bdd : Bornology.IsBounded Ω)
@@ -1567,7 +1597,7 @@ theorem heinz_integral_regular_value_eq_int {n : ℕ} {Ω : Set (Fin n → ℝ)}
       refine Filter.mem_of_superset (hsub_open.mem_nhds
         ⟨w, ⟨hsfdw.mem_toOpenPartialHomeomorph_source, hwV⟩, rfl⟩) ?_
       rintro _ ⟨u, hu, rfl⟩; exact ⟨u, hu.2, rfl⟩
-  letI : Fintype S := hS_fin.fintype
+  let : Fintype S := hS_fin.fintype
   have hr_im : ∀ x : S, ∃ rx : ℝ, 0 < rx ∧ Metric.ball y rx ⊆ f '' V x := fun x ↦
     Metric.isOpen_iff.mp (hfVo x) y ⟨x.1, hxV x, x.2.2⟩
   choose rx hrx hr_sub using hr_im
@@ -1613,7 +1643,7 @@ theorem heinz_integral_regular_value_eq_int {n : ℕ} {Ω : Set (Fin n → ℝ)}
     have hzero_rem : ∫ z in Ω \ ⋃ x : S, V x, (jacMatrix f z).det * ρ (f z - y) = 0 :=
       setIntegral_eq_zero_of_forall_eq_zero fun z hz ↦ by
         have hb : r ≤ ‖f z - y‖ :=
-          (show r ≤ rr by dsimp [r]; split_ifs <;> simp [min_le_left]).trans
+          (show r ≤ rr by dsimp [r]; split_ifs <;> simp).trans
             (hrem_bd z ⟨subset_closure hz.1, hz.2⟩)
         simp [hsupp_ball _ hb]
     have hU_sub : (⋃ x : S, V x) ⊆ Ω := iUnion_subset hVΩ
@@ -1788,7 +1818,8 @@ theorem heinz_integral_isInt {n : ℕ} {Ω : Set (Fin n → ℝ)}
     have hlt' : |mk k - mk N| < (1 : ℤ) := by exact_mod_cast hlt
     rw [abs_lt] at hlt'; omega
   exact tendsto_nhds_unique hlim
-    (tendsto_const_nhds.congr' (eventually_atTop.mpr ⟨N, fun k hk ↦ by dsimp only; rw [hconst k hk]⟩))
+    (tendsto_const_nhds.congr' (eventually_atTop.mpr
+      ⟨N, fun k hk ↦ by dsimp only; rw [hconst k hk]⟩))
 
 /-! ### Part 3: Smooth Homotopy Invariance, Continuous Extension & Dimension Reduction -/
 
@@ -1815,6 +1846,19 @@ theorem heinz_homotopy {n : ℕ} {Ω : Set (Fin n → ℝ)}
     heinzIntegral Ω (fun x ↦ H (0, x)) ρ y = heinzIntegral Ω (fun x ↦ H (1, x)) ρ y := by
   let h : ℝ → (Fin n → ℝ) → (Fin n → ℝ) := fun t x ↦ H (t, x)
   let h' : ℝ → (Fin n → ℝ) → (Fin n → ℝ) := fun t x ↦ deriv (fun s ↦ H (s, x)) t
+  have hHi_c : ∀ i : Fin n, ContDiff ℝ 2 (fun z : ℝ × (Fin n → ℝ) ↦ H z i) := fun i ↦
+    (contDiff_apply ℝ ℝ i).comp hH
+  have hh'_i : ∀ (t : ℝ) (x : Fin n → ℝ) (i : Fin n),
+      h' t x i = fderiv ℝ (fun z ↦ H z i) (t, x) (1, 0) := fun t x i ↦ by
+    have hg : HasDerivAt (fun s : ℝ ↦ (s, x)) (1, 0) t :=
+      (hasDerivAt_id t).prodMk (hasDerivAt_const t x)
+    have hdH := (hH.differentiable (by norm_num) (t, x)).hasFDerivAt.comp_hasDerivAt t hg
+    have hd_ev : HasDerivAt (fun s : ℝ ↦ H (s, x) i) (fderiv ℝ H (t, x) (1, 0) i) t :=
+      (hasDerivAt_pi.mp hdH) i
+    have hd_i := ((hHi_c i).differentiable (by norm_num) (t, x)).hasFDerivAt.comp_hasDerivAt t hg
+    have heq_d : h' t x i = fderiv ℝ H (t, x) (1, 0) i := by
+      exact congrFun hdH.deriv i
+    exact heq_d.trans (hd_ev.unique hd_i)
   have hzero : ∀ t ∈ Icc (0 : ℝ) 1,
       HasDerivAt (fun s ↦ heinzIntegral Ω (h s) ρ y) 0 t := fun t ht ↦ by
     -- Compute pointwise time derivative via Jacobi + Piola as an exact spatial divergence!
@@ -1878,17 +1922,18 @@ theorem heinz_homotopy {n : ℕ} {Ω : Set (Fin n → ℝ)}
                     (jacMatrix_contDiff (m := 1) hht_c (σ a) a).mul ih
                   simpa only [Finset.prod_insert ha] using h1)
           · simp only [hσj, ↓reduceIte]; exact contDiff_const
-        exact ((hadj_c.mul ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin n ↦ ℝ) i).contDiff.comp hh'_c)).mul
+        exact ((hadj_c.mul
+          ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin n ↦ ℝ) i).contDiff.comp hh'_c)).mul
           ((hρ.1.of_le (by simp)).comp ((hht_c.of_le (by norm_num)).sub contDiff_const))).contDiffAt
       · by_cases hxcl : x ∈ closure Ω
         · obtain ⟨U, hU, hvan⟩ := hvan_fr x ⟨hxcl, by rwa [hΩ_open.interior_eq]⟩
           exact contDiffAt_const.congr_of_eventuallyEq
             (Filter.eventually_of_mem hU fun z hz ↦ by
-              by_cases hzΩ : z ∈ Ω <;> simp [w, hzΩ, hvan z hz])
+              change w j z = 0; by_cases hzΩ : z ∈ Ω <;> simp [w, hzΩ, hvan z hz])
         · exact contDiffAt_const.congr_of_eventuallyEq
             (Filter.eventually_of_mem (isClosed_closure.isOpen_compl.mem_nhds hxcl) fun z hz ↦ by
-              have : z ∉ Ω := fun hm ↦ hz (subset_closure hm)
-              simp [w, this])
+              have hzΩ : z ∉ Ω := fun hm ↦ hz (subset_closure hm)
+              change w j z = 0; simp [w, hzΩ])
     have hw_cs : ∀ j : Fin n, HasCompactSupport (w j) := fun j ↦
       HasCompactSupport.of_support_subset_isCompact hΩ_bdd.isCompact_closure fun x hx ↦ by
         by_contra hnot
@@ -1910,18 +1955,24 @@ theorem heinz_homotopy {n : ℕ} {Ω : Set (Fin n → ℝ)}
                 (by simpa using ((hasDerivAt_id (0 : ℝ)).smul_const (Pi.single j 1)).const_add p.2)
             have hL : HasDerivAt (fun s : ℝ ↦ H (p.1, p.2 + s • Pi.single j 1) i)
                 (jacMatrix (h p.1) p.2 i j) 0 := by
-              have h1 := ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin n ↦ ℝ) i).contDiff.comp hht_c |> fun _ ↦
-                (((contDiff_apply ℝ ℝ i).comp (hH.comp (contDiff_const.prodMk contDiff_id))).differentiable
-                    (by norm_num) p.2).hasFDerivAt)
+              have hf_p : ContDiff ℝ 2 (fun z : Fin n → ℝ ↦ H (p.1, z) i) :=
+                (contDiff_apply ℝ ℝ i).comp (hH.comp (contDiff_const.prodMk contDiff_id))
+              have h1 : HasFDerivAt (fun z : Fin n → ℝ ↦ H (p.1, z) i)
+                  (fderiv ℝ (fun z : Fin n → ℝ ↦ H (p.1, z) i) p.2)
+                  (p.2 + (0 : ℝ) • Pi.single j 1) :=
+                by simpa only [zero_smul, add_zero] using
+                  (hf_p.differentiable (by norm_num) p.2).hasFDerivAt
               have h2 : HasDerivAt (fun s : ℝ ↦ p.2 + s • Pi.single j 1) (Pi.single j 1) 0 := by
                 simpa using ((hasDerivAt_id (0 : ℝ)).smul_const (Pi.single j 1)).const_add p.2
-              simpa [jacMatrix, h] using h1.comp_hasDerivAt 0 h2
-            have hR := (((contDiff_apply ℝ ℝ i).comp hH).differentiable
-              (by norm_num) p).hasFDerivAt.comp_hasDerivAt 0 hg
-            simpa only [zero_smul, add_zero] using hL.unique hR |> fun he ↦ by
-              exact hL.congr_deriv he
+              exact (h1.comp_hasDerivAt 0 h2).congr_deriv rfl
+            have hp0 : HasFDerivAt (fun z ↦ H z i) (fderiv ℝ (fun z ↦ H z i) p)
+                (p.1, p.2 + (0 : ℝ) • Pi.single j 1) :=
+              by simpa only [zero_smul, add_zero] using
+                ((hHi_c i).differentiable (by norm_num) p).hasFDerivAt
+            have hR := hp0.comp_hasDerivAt 0 hg
+            exact hL.unique hR
           rw [heq]
-          exact (((contDiff_apply ℝ ℝ i).comp hH).continuous_fderiv
+          exact ((hHi_c i).continuous_fderiv
             (by norm_num)).clm_apply continuous_const
       have hh'_cont : Continuous (fun p : ℝ × (Fin n → ℝ) ↦ h' p.1 p.2) := by
         have heq : (fun p : ℝ × (Fin n → ℝ) ↦ h' p.1 p.2) =
@@ -1933,15 +1984,10 @@ theorem heinz_homotopy {n : ℕ} {Ω : Set (Fin n → ℝ)}
       have hJ'_cont : Continuous (fun p : ℝ × (Fin n → ℝ) ↦ jacMatrix (h' p.1) p.2) :=
         continuous_pi fun i ↦ continuous_pi fun j ↦ by
           have hh'e : (fun p : ℝ × (Fin n → ℝ) ↦ h' p.1 p.2 i) =
-              fun p ↦ fderiv ℝ (fun z ↦ H z i) p (1, 0) := funext fun p ↦ by
-            have hg : HasDerivAt (fun s : ℝ ↦ (s, p.2)) (1, 0) p.1 :=
-              (hasDerivAt_id p.1).prodMk (hasDerivAt_const p.1 p.2)
-            exact (((contDiff_apply ℝ ℝ i).comp hH).differentiable
-              (by norm_num) p).hasFDerivAt.comp_hasDerivAt p.1 hg |>.deriv
+              fun p ↦ fderiv ℝ (fun z ↦ H z i) p (1, 0) := funext fun p ↦ hh'_i p.1 p.2 i
           have hcomp_c : ContDiff ℝ 1 (fun p : ℝ × (Fin n → ℝ) ↦
               fderiv ℝ (fun z ↦ H z i) p (1, 0)) :=
-            (((contDiff_apply ℝ ℝ i).comp hH).fderiv_right
-              (m := 1) (by norm_num)).clm_apply contDiff_const
+            ((hHi_c i).fderiv_right (m := 1) (by norm_num)).clm_apply contDiff_const
           have heq2 : (fun p : ℝ × (Fin n → ℝ) ↦ jacMatrix (h' p.1) p.2 i j) =
               fun p ↦ fderiv ℝ (fun q : ℝ × (Fin n → ℝ) ↦
                 fderiv ℝ (fun z ↦ H z i) q (1, 0)) p (0, Pi.single j 1) := funext fun p ↦ by
@@ -1950,34 +1996,42 @@ theorem heinz_homotopy {n : ℕ} {Ω : Set (Fin n → ℝ)}
                 (0, Pi.single j 1) 0 :=
               (hasDerivAt_const 0 p.1).prodMk
                 (by simpa using ((hasDerivAt_id (0 : ℝ)).smul_const (Pi.single j 1)).const_add p.2)
-            have hR := (hcomp_c.differentiable one_ne_zero p).hasFDerivAt.comp_hasDerivAt 0 hg
+            have hp0 : HasFDerivAt (fun q : ℝ × (Fin n → ℝ) ↦ fderiv ℝ (fun z ↦ H z i) q (1, 0))
+                (fderiv ℝ (fun q : ℝ × (Fin n → ℝ) ↦ fderiv ℝ (fun z ↦ H z i) q (1, 0)) p)
+                (p.1, p.2 + (0 : ℝ) • Pi.single j 1) :=
+              by simpa only [zero_smul, add_zero] using
+                (hcomp_c.differentiable one_ne_zero p).hasFDerivAt
+            have hR := hp0.comp_hasDerivAt 0 hg
             have hL : HasDerivAt (fun s : ℝ ↦ h' p.1 (p.2 + s • Pi.single j 1) i)
                 (jacMatrix (h' p.1) p.2 i j) 0 := by
               have hci : ContDiff ℝ 1 (fun z ↦ h' p.1 z i) :=
                 (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin n ↦ ℝ) i).contDiff.comp
-                  (hcomp_c.comp (contDiff_const.prodMk contDiff_id) |> fun _ ↦
-                    (by
+                  (by
                       have heqh : (fun z ↦ h' p.1 z) = fun z ↦ fderiv ℝ H (p.1, z) (1, 0) :=
                         funext fun z ↦ by
                           have hg' : HasDerivAt (fun s : ℝ ↦ (s, z)) (1, 0) p.1 :=
                             (hasDerivAt_id p.1).prodMk (hasDerivAt_const p.1 z)
                           exact ((hH.differentiable (by norm_num)
                             (p.1, z)).hasFDerivAt.comp_hasDerivAt p.1 hg').deriv
-                      rw [heqh]
+                      change ContDiff ℝ 1 (fun z ↦ h' p.1 z); rw [heqh]
                       exact ((hH.fderiv_right (m := 1) (by norm_num)).comp
-                        (contDiff_const.prodMk contDiff_id)).clm_apply contDiff_const))
+                        (contDiff_const.prodMk contDiff_id)).clm_apply contDiff_const)
               have hd2 : HasDerivAt (fun s : ℝ ↦ p.2 + s • Pi.single j 1) (Pi.single j 1) 0 := by
                 simpa using ((hasDerivAt_id (0 : ℝ)).smul_const (Pi.single j 1)).const_add p.2
-              simpa [jacMatrix] using
-                (hci.differentiable one_ne_zero p.2).hasFDerivAt.comp_hasDerivAt 0 hd2
+              have hx0 : HasFDerivAt (fun z ↦ h' p.1 z i) (fderiv ℝ (fun z ↦ h' p.1 z i) p.2)
+                  (p.2 + (0 : ℝ) • Pi.single j 1) :=
+                by simpa only [zero_smul, add_zero] using
+                  (hci.differentiable one_ne_zero p.2).hasFDerivAt
+              exact hx0.comp_hasDerivAt 0 hd2
             have heq_f : (fun s : ℝ ↦ h' p.1 (p.2 + s • Pi.single j 1) i) =
                 fun s : ℝ ↦ fderiv ℝ (fun z ↦ H z i) (p.1, p.2 + s • Pi.single j 1) (1, 0) :=
-              funext fun s ↦ congrFun hh'e (p.1, p.2 + s • Pi.single j 1)
+              funext fun s ↦ hh'_i p.1 (p.2 + s • Pi.single j 1) i
             rw [heq_f] at hL
-            exact hL.unique (by simpa only [zero_smul, add_zero] using hR)
+            exact hL.unique hR
           rw [heq2]; exact (hcomp_c.continuous_fderiv one_ne_zero).clm_apply continuous_const
       have hdet_c : Continuous (fun p : ℝ × (Fin n → ℝ) ↦ (jacMatrix (h p.1) p.2).det) :=
-        continuous_matrix_det fun i j ↦ (continuous_apply j).comp ((continuous_apply i).comp hJ_cont)
+        continuous_matrix_det fun i j ↦
+          (continuous_apply j).comp ((continuous_apply i).comp hJ_cont)
       have hadj_c :
           Continuous (fun p : ℝ × (Fin n → ℝ) ↦ Matrix.adjugate (jacMatrix (h p.1) p.2)) :=
         continuous_pi fun j ↦ continuous_pi fun i ↦ by
@@ -1994,8 +2048,14 @@ theorem heinz_homotopy {n : ℕ} {Ω : Set (Fin n → ℝ)}
                 (continuous_apply k).comp ((continuous_apply (σ k)).comp hJ_cont))
             · simp only [hσj, ↓reduceIte]; exact continuous_const
       have htr_c : Continuous (fun p : ℝ × (Fin n → ℝ) ↦
-          Matrix.trace (Matrix.adjugate (jacMatrix (h p.1) p.2) * jacMatrix (h' p.1) p.2)) :=
-        continuous_finsetSum _ fun j _ ↦ continuous_finsetSum _ fun i _ ↦
+          Matrix.trace (Matrix.adjugate (jacMatrix (h p.1) p.2) * jacMatrix (h' p.1) p.2)) := by
+        have : (fun p : ℝ × (Fin n → ℝ) ↦
+            Matrix.trace (Matrix.adjugate (jacMatrix (h p.1) p.2) * jacMatrix (h' p.1) p.2)) =
+            fun p ↦ ∑ j : Fin n, ∑ i : Fin n,
+              Matrix.adjugate (jacMatrix (h p.1) p.2) j i * jacMatrix (h' p.1) p.2 i j :=
+          funext fun p ↦ by simp [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply]
+        rw [this]
+        exact continuous_finsetSum _ fun j _ ↦ continuous_finsetSum _ fun i _ ↦
           (((continuous_apply i).comp ((continuous_apply j).comp hadj_c)).mul
             ((continuous_apply j).comp ((continuous_apply i).comp hJ'_cont)))
       exact (htr_c.mul (hρ.1.continuous.comp (hH.continuous.sub continuous_const))).add
@@ -2012,9 +2072,8 @@ theorem heinz_homotopy {n : ℕ} {Ω : Set (Fin n → ℝ)}
           fun i j ↦ by
             have hcomp_c : ContDiff ℝ 1 (fun p : ℝ × (Fin n → ℝ) ↦
                 fderiv ℝ (fun z ↦ H z i) p (0, Pi.single j 1)) :=
-              (((contDiff_apply ℝ ℝ i).comp hH).fderiv_right
-                (m := 1) (by norm_num)).clm_apply contDiff_const
-            have hsym := (((contDiff_apply ℝ ℝ i).comp hH).contDiffAt
+              ((hHi_c i).fderiv_right (m := 1) (by norm_num)).clm_apply contDiff_const
+            have hsym := ((hHi_c i).contDiffAt
               (x := (s, x))).isSymmSndFDerivAt (by simp)
             have hg1 : HasDerivAt (fun u : ℝ ↦ (u, x)) (1, 0) s :=
               (hasDerivAt_id s).prodMk (hasDerivAt_const s x)
@@ -2028,19 +2087,27 @@ theorem heinz_homotopy {n : ℕ} {Ω : Set (Fin n → ℝ)}
                   (hasDerivAt_const 0 u).prodMk
                     (by simpa using
                       ((hasDerivAt_id (0 : ℝ)).smul_const (Pi.single j 1)).const_add x)
-                have hR := (((contDiff_apply ℝ ℝ i).comp hH).differentiable
-                  (by norm_num) (u, x)).hasFDerivAt.comp_hasDerivAt 0 hg
+                have hp0 : HasFDerivAt (fun z ↦ H z i) (fderiv ℝ (fun z ↦ H z i) (u, x))
+                    (u, x + (0 : ℝ) • Pi.single j 1) :=
+                  by simpa only [zero_smul, add_zero] using
+                    ((hHi_c i).differentiable (by norm_num) (u, x)).hasFDerivAt
+                have hR := hp0.comp_hasDerivAt 0 hg
                 have hcu : ContDiff ℝ 2 (fun z ↦ H (u, z) i) :=
                   (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin n ↦ ℝ) i).contDiff.comp
                     (hH.comp (contDiff_const.prodMk contDiff_id))
-                have hL := (hcu.differentiable (by norm_num) x).hasFDerivAt.comp_hasDerivAt 0
-                  (by simpa using ((hasDerivAt_id (0 : ℝ)).smul_const (Pi.single j 1)).const_add x)
-                exact hL.unique (by simpa only [zero_smul, add_zero] using hR)
+                have hx0 : HasFDerivAt (fun z ↦ H (u, z) i) (fderiv ℝ (fun z ↦ H (u, z) i) x)
+                    (x + (0 : ℝ) • Pi.single j 1) :=
+                  by simpa only [zero_smul, add_zero] using
+                    (hcu.differentiable (by norm_num) x).hasFDerivAt
+                have hd0 : HasDerivAt (fun r : ℝ ↦ x + r • Pi.single j 1) (Pi.single j 1) 0 :=
+                  by simpa using ((hasDerivAt_id (0 : ℝ)).smul_const (Pi.single j 1)).const_add x
+                have hL := hx0.comp_hasDerivAt 0 hd0
+                exact hL.unique hR
             have hclap : ∀ (v₁ v₂ : ℝ × (Fin n → ℝ)),
                 fderiv ℝ (fun p ↦ fderiv ℝ (fun z ↦ H z i) p v₁) (s, x) v₂ =
                   fderiv ℝ (fderiv ℝ (fun z ↦ H z i)) (s, x) v₂ v₁ := fun v₁ v₂ ↦ by
-              have hfd := (((contDiff_apply ℝ ℝ i).comp hH).fderiv_right
-                (m := 1) (by norm_num)).differentiable one_ne_zero (s, x)
+              have hfd := ((hHi_c i).fderiv_right (m := 1) (by norm_num)).differentiable
+                one_ne_zero (s, x)
               have hc := (hfd.hasFDerivAt.clm_apply (hasFDerivAt_const v₁ (s, x))).fderiv
               change (fderiv ℝ (fun p ↦ fderiv ℝ (fun z ↦ H z i) p v₁) (s, x)) v₂ = _
               rw [hc]; simp
@@ -2048,35 +2115,50 @@ theorem heinz_homotopy {n : ℕ} {Ω : Set (Fin n → ℝ)}
                 fderiv ℝ (fun p ↦ fderiv ℝ (fun z ↦ H z i) p (1, 0)) (s, x) (0, Pi.single j 1) := by
               have hc1 : ContDiff ℝ 1 (fun p : ℝ × (Fin n → ℝ) ↦
                   fderiv ℝ (fun z ↦ H z i) p (1, 0)) :=
-                (((contDiff_apply ℝ ℝ i).comp hH).fderiv_right
-                  (m := 1) (by norm_num)).clm_apply contDiff_const
+                ((hHi_c i).fderiv_right (m := 1) (by norm_num)).clm_apply contDiff_const
               have hg : HasDerivAt (fun r : ℝ ↦ (s, x + r • Pi.single j 1))
                   (0, Pi.single j 1) 0 :=
                 (hasDerivAt_const 0 s).prodMk
                   (by simpa using ((hasDerivAt_id (0 : ℝ)).smul_const (Pi.single j 1)).const_add x)
-              have hR := (hc1.differentiable one_ne_zero (s, x)).hasFDerivAt.comp_hasDerivAt 0 hg
+              have hp0 : HasFDerivAt (fun p ↦ fderiv ℝ (fun z ↦ H z i) p (1, 0))
+                  (fderiv ℝ (fun p ↦ fderiv ℝ (fun z ↦ H z i) p (1, 0)) (s, x))
+                  (s, x + (0 : ℝ) • Pi.single j 1) :=
+                by simpa only [zero_smul, add_zero] using
+                  (hc1.differentiable one_ne_zero (s, x)).hasFDerivAt
+              have hR := hp0.comp_hasDerivAt 0 hg
               have hL : HasDerivAt (fun r : ℝ ↦ fderiv ℝ (fun z ↦ H z i)
                   (s, x + r • Pi.single j 1) (1, 0)) (jacMatrix (h' s) x i j) 0 := by
                 have heq_s : (fun r : ℝ ↦ fderiv ℝ (fun z ↦ H z i)
                     (s, x + r • Pi.single j 1) (1, 0)) =
                     fun r : ℝ ↦ h' s (x + r • Pi.single j 1) i := funext fun r ↦ by
-                  have hg' : HasDerivAt (fun u : ℝ ↦ (u, x + r • Pi.single j 1)) (1, 0) s :=
-                    (hasDerivAt_id s).prodMk (hasDerivAt_const s _)
-                  exact ((((contDiff_apply ℝ ℝ i).comp hH).differentiable
-                    (by norm_num) _).hasFDerivAt.comp_hasDerivAt s hg').deriv.symm
+                  exact (hh'_i s (x + r • Pi.single j 1) i).symm
                 rw [heq_s]
+                have hh's_c : ContDiff ℝ 1 (h' s) := by
+                  have heq' : h' s = fun z ↦ fderiv ℝ H (s, z) (1, 0) := funext fun z ↦ by
+                    have hg' : HasDerivAt (fun u : ℝ ↦ (u, z)) (1, 0) s :=
+                      (hasDerivAt_id s).prodMk (hasDerivAt_const s z)
+                    exact ((hH.differentiable (by norm_num) (s, z)).hasFDerivAt.comp_hasDerivAt
+                      s hg').deriv
+                  rw [heq']
+                  exact ((hH.fderiv_right (m := 1) (by norm_num)).comp
+                    (contDiff_const.prodMk contDiff_id)).clm_apply contDiff_const
                 have hci : ContDiff ℝ 1 (fun z ↦ h' s z i) :=
-                  (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin n ↦ ℝ) i).contDiff.comp hh'_c
-                simpa [jacMatrix] using
-                  (hci.differentiable one_ne_zero x).hasFDerivAt.comp_hasDerivAt 0
-                    (by simpa using
-                      ((hasDerivAt_id (0 : ℝ)).smul_const (Pi.single j 1)).const_add x)
-              exact hL.unique (by simpa only [zero_smul, add_zero] using hR)
+                  (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin n ↦ ℝ) i).contDiff.comp
+                    hh's_c
+                have hx0 : HasFDerivAt (fun z ↦ h' s z i) (fderiv ℝ (fun z ↦ h' s z i) x)
+                    (x + (0 : ℝ) • Pi.single j 1) :=
+                  by simpa only [zero_smul, add_zero] using
+                    (hci.differentiable one_ne_zero x).hasFDerivAt
+                have hd0 : HasDerivAt (fun r : ℝ ↦ x + r • Pi.single j 1) (Pi.single j 1) 0 :=
+                  by simpa using ((hasDerivAt_id (0 : ℝ)).smul_const (Pi.single j 1)).const_add x
+                exact hx0.comp_hasDerivAt 0 hd0
+              exact hL.unique hR
             rw [heq_l]
             refine hd1.congr_deriv ?_
             rw [hRHS_eq, hclap (0, Pi.single j 1) (1, 0), hclap (1, 0) (0, Pi.single j 1),
               hsym.eq (1, 0) (0, Pi.single j 1)]
-        have hdet_d := hasDerivAt_matrix_det hJ_d
+        have hdet_d := hasDerivAt_matrix_det (A := fun u ↦ jacMatrix (h u) x)
+          (A' := fun u ↦ jacMatrix (h' u) x) hJ_d
         have hρ_d : HasDerivAt (fun u : ℝ ↦ ρ (h u x - y)) (fderiv ℝ ρ (h s x - y) (h' s x)) s := by
           have hg : HasDerivAt (fun u : ℝ ↦ (u, x)) (1, 0) s :=
             (hasDerivAt_id s).prodMk (hasDerivAt_const s x)
@@ -2090,15 +2172,15 @@ theorem heinz_homotopy {n : ℕ} {Ω : Set (Fin n → ℝ)}
       (F' := F') (s := Metric.ball t 1) (x₀ := t) (bound := fun _ ↦ max M 0)
       (Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self zero_lt_one))
       (Eventually.of_forall fun s ↦ by
-        exact (continuous_matrix_det.comp (continuous_pi fun i ↦ continuous_pi fun j ↦
+        exact ((continuous_matrix_det fun i j ↦
           (jacMatrix_contDiff (m := 1)
-            (hH.comp (contDiff_const.prodMk contDiff_id)) i j).continuous)
-          |>.mul (hρ.1.continuous.comp
+            (hH.comp (contDiff_const.prodMk contDiff_id)) i j).continuous).mul
+          (hρ.1.continuous.comp
             ((hH.continuous.comp (continuous_const.prodMk continuous_id)).sub continuous_const))
           ).aestronglyMeasurable.restrict)
-      ((continuous_matrix_det.comp (continuous_pi fun i ↦ continuous_pi fun j ↦
-          (jacMatrix_contDiff (m := 1) hht_c i j).continuous)
-        |>.mul (hρ.1.continuous.comp (hht_c.continuous.sub continuous_const))
+      (((continuous_matrix_det fun i j ↦
+          (jacMatrix_contDiff (m := 1) hht_c i j).continuous).mul
+        (hρ.1.continuous.comp (hht_c.continuous.sub continuous_const))
         ).continuousOn.integrableOn_compact hΩ_bdd.isCompact_closure |>.mono_set subset_closure)
       ((hF'_c.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable.restrict)
       ((ae_restrict_mem hΩ_open.measurableSet).mono fun x hx s hs ↦ by
@@ -2134,16 +2216,19 @@ theorem heinz_homotopy {n : ℕ} {Ω : Set (Fin n → ℝ)}
               by_cases hσj : σ j = i
               · simp only [hσj, ↓reduceIte]
                 exact ((Finset.induction_on
-                (motive := fun s ↦ DifferentiableAt ℝ (fun z ↦ ∏ k ∈ s, jacMatrix (h t) z (σ k) k) x)
+                (motive := fun s ↦
+                  DifferentiableAt ℝ (fun z ↦ ∏ k ∈ s, jacMatrix (h t) z (σ k) k) x)
                 (Finset.univ.erase j) (by simp [differentiableAt_const])
                 fun a s ha ih ↦ by
                   have h1 : DifferentiableAt ℝ
                       (fun z ↦ jacMatrix (h t) z (σ a) a * ∏ k ∈ s, jacMatrix (h t) z (σ k) k) x :=
-                    ((jacMatrix_contDiff (m := 1) hht_c (σ a) a).differentiable one_ne_zero x).mul ih
+                    ((jacMatrix_contDiff (m := 1) hht_c (σ a) a).differentiable
+                      one_ne_zero x).mul ih
                   simpa only [Finset.prod_insert ha] using h1)).const_mul _
               · simp only [hσj, ↓reduceIte]; exact differentiableAt_const 0
             have hb : DifferentiableAt ℝ (fun z ↦ h' t z i) x :=
-              ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin n ↦ ℝ) i).contDiff.comp hh'_c).differentiable
+              ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin n ↦ ℝ) i).contDiff.comp
+                hh'_c).differentiable
                 one_ne_zero x
             have hc : DifferentiableAt ℝ (fun z ↦ ρ (h t z - y)) x :=
               (hρ.1.differentiable (by simp) _).comp x
@@ -2161,20 +2246,31 @@ theorem heinz_homotopy {n : ℕ} {Ω : Set (Fin n → ℝ)}
             by_cases hσj : σ j = i
             · simp only [hσj, ↓reduceIte]
               exact ((Finset.induction_on
-                (motive := fun s ↦ DifferentiableAt ℝ (fun z ↦ ∏ k ∈ s, jacMatrix (h t) z (σ k) k) x)
+                (motive := fun s ↦
+                  DifferentiableAt ℝ (fun z ↦ ∏ k ∈ s, jacMatrix (h t) z (σ k) k) x)
                 (Finset.univ.erase j) (by simp [differentiableAt_const])
                 fun a s ha ih ↦ by
                   have h1 : DifferentiableAt ℝ
                       (fun z ↦ jacMatrix (h t) z (σ a) a * ∏ k ∈ s, jacMatrix (h t) z (σ k) k) x :=
-                    ((jacMatrix_contDiff (m := 1) hht_c (σ a) a).differentiable one_ne_zero x).mul ih
+                    ((jacMatrix_contDiff (m := 1) hht_c (σ a) a).differentiable
+                      one_ne_zero x).mul ih
                   simpa only [Finset.prod_insert ha] using h1)).const_mul _
             · simp only [hσj, ↓reduceIte]; exact differentiableAt_const 0
           have hb : DifferentiableAt ℝ (fun z ↦ h' t z i) x :=
-            ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin n ↦ ℝ) i).contDiff.comp hh'_c).differentiable one_ne_zero x
+            ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin n ↦ ℝ) i).contDiff.comp
+              hh'_c).differentiable one_ne_zero x
           have hc : DifferentiableAt ℝ (fun z ↦ ρ (h t z - y)) x :=
             (hρ.1.differentiable (by simp) _).comp x
               ((hht_c.differentiable (by norm_num) x).sub_const y)
-          rw [((ha.hasFDerivAt.mul hb.hasFDerivAt).mul hc.hasFDerivAt).fderiv]
+          have hmul : fderiv ℝ (fun z ↦
+              (Matrix.adjugate (jacMatrix (h t) z) j i * h' t z i) * ρ (h t z - y)) x =
+              (Matrix.adjugate (jacMatrix (h t) x) j i * h' t x i) •
+                fderiv ℝ (fun z ↦ ρ (h t z - y)) x +
+                ρ (h t x - y) • (Matrix.adjugate (jacMatrix (h t) x) j i •
+                  fderiv ℝ (fun z ↦ h' t z i) x +
+                  h' t x i • fderiv ℝ (fun z ↦ Matrix.adjugate (jacMatrix (h t) z) j i) x) :=
+            ((ha.hasFDerivAt.mul hb.hasFDerivAt).mul hc.hasFDerivAt).fderiv
+          rw [hmul]
           simp [jacMatrix]; ring
         simp_rw [hfd_w]
         rw [Finset.sum_comm]
@@ -2206,7 +2302,9 @@ theorem heinz_homotopy {n : ℕ} {Ω : Set (Fin n → ℝ)}
             fun j ↦ by
               have ha := (hρ.1.differentiable (by simp) _).hasFDerivAt.comp x
                 ((hht_c.differentiable (by norm_num) x).hasFDerivAt.sub_const y)
-              rw [ha.fderiv, ContinuousLinearMap.comp_apply,
+              have hfa : fderiv ℝ (fun z ↦ ρ (h t z - y)) x =
+                  (fderiv ℝ ρ (h t x - y)).comp (fderiv ℝ (h t) x) := ha.fderiv
+              rw [hfa, ContinuousLinearMap.comp_apply,
                 ← jacMatrix_mulVec (hht_c.differentiable (by norm_num) x)]
               have hv : (jacMatrix (h t) x).mulVec (Pi.single j 1) =
                   ∑ m : Fin n, jacMatrix (h t) x m j • Pi.single m 1 := by
@@ -2242,7 +2340,7 @@ theorem heinz_homotopy {n : ℕ} {Ω : Set (Fin n → ℝ)}
           rw [hexp, Finset.mul_sum]
           exact Finset.sum_congr rfl fun i _ ↦ by simp; ring
         simp_rw [Finset.sum_add_distrib]
-        rw [ht1, ht2, ht3, zero_add]; rfl
+        rw [ht1, ht2, ht3, zero_add]
       · rw [Set.indicator_of_notMem hxΩ]
         refine Finset.sum_eq_zero fun j _ ↦ ?_
         by_cases hxcl : x ∈ closure Ω
@@ -2282,9 +2380,9 @@ theorem heinz_homotopy {n : ℕ} {Ω : Set (Fin n → ℝ)}
 
 /-- **Smooth Mollification Approximation** of any continuous map `f` on a compact set
 `K ⊆ Fin n → ℝ`. -/
-lemma exists_contDiff_approx_on_compact {n : ℕ} {K : Set (Fin n → ℝ)} (hK : IsCompact K)
-    {f : (Fin n → ℝ) → (Fin n → ℝ)} (hf : ContinuousOn f K) {ε : ℝ} (hε : 0 < ε) :
-    ∃ g : (Fin n → ℝ) → (Fin n → ℝ), ContDiff ℝ (⊤ : ℕ∞) g ∧ ∀ x ∈ K, ‖g x - f x‖ < ε := by
+lemma exists_contDiff_approx_on_compact {n m : ℕ} {K : Set (Fin n → ℝ)} (hK : IsCompact K)
+    {f : (Fin n → ℝ) → (Fin m → ℝ)} (hf : ContinuousOn f K) {ε : ℝ} (hε : 0 < ε) :
+    ∃ g : (Fin n → ℝ) → (Fin m → ℝ), ContDiff ℝ (⊤ : ℕ∞) g ∧ ∀ x ∈ K, ‖g x - f x‖ < ε := by
   -- Use Stone–Weierstrass or simply extend `f` to a compactly supported continuous map via Tietze
   -- and mollify! Here `ContinuousOn.exists_mem_nhds` + finite bump partition of unity is 12 lines!
   have hloc : ∀ x ∈ K, ∃ r : ℝ, 0 < r ∧ ∀ z ∈ K, ‖z - x‖ < r → ‖f z - f x‖ < ε := fun x hx ↦ by
@@ -2304,7 +2402,7 @@ lemma exists_contDiff_approx_on_compact {n : ℕ} {K : Set (Fin n → ℝ)} (hK 
       obtain ⟨x, hx, hzx⟩ := mem_iUnion₂.mp (ht hz)
       have hpos_x : 0 < χ x z := by
         dsimp [χ]
-        exact (ContDiffBump.pos_iff _).mpr hzx
+        exact ContDiffBump.pos_of_mem_ball _ hzx
       exact Finset.sum_pos' (fun y _ ↦ ContDiffBump.nonneg _) ⟨x, hx, hpos_x⟩
     -- Use `max (∑ χ) 0`? Better: pick `η : ℝ` = minimum of `∑ χ` on compact `K`, add `η`?
     -- Wait: `(∑ χ x z)⁻¹` is `C^∞` on a neighborhood of `K`, so multiply by a smooth cutoff `ψ`
@@ -2317,10 +2415,51 @@ lemma exists_contDiff_approx_on_compact {n : ℕ} {K : Set (Fin n → ℝ)} (hK 
     let U : Set (Fin n → ℝ) := {z | 0 < den z}
     have hU_open : IsOpen U := isOpen_lt continuous_const hden_c.continuous
     have hK_sub_U : K ⊆ U := fun z hz ↦ hsum_pos z hz
-    -- Use a smooth bump `1` on `K` supported in `U` via `exists_contDiff_tsupport_subset`!
-    obtain ⟨σ, hσ_supp, hσ_1, _, hσ_c, _⟩ :=
-      exists_contDiff_one_of_isCompact_of_isOpen hK hU_open hK_sub_U
-    let g : (Fin n → ℝ) → (Fin n → ℝ) := fun z ↦
+    -- Build smooth cutoff `σ = 1 - ∏ (1 - σ_x)` equal to `1` on `K` with `tsupport σ ⊆ U`!
+    have hloc_σ : ∀ z ∈ K, ∃ τ : (Fin n → ℝ) → ℝ,
+        ContDiff ℝ (⊤ : ℕ∞) τ ∧ tsupport τ ⊆ U ∧ (∀ w, 0 ≤ τ w ∧ τ w ≤ 1) ∧
+          ∃ V : Set (Fin n → ℝ), IsOpen V ∧ z ∈ V ∧ ∀ w ∈ V, τ w = 1 := fun z hz ↦ by
+      obtain ⟨r₀, hr₀, hball⟩ := Metric.isOpen_iff.mp hU_open z (hK_sub_U hz)
+      let η : ContDiffBump z := ⟨r₀ / 4, r₀ / 2, by positivity, by linarith⟩
+      refine ⟨η, η.contDiff, ?_, fun w ↦ ⟨η.nonneg, η.le_one⟩,
+        Metric.ball z (r₀ / 4), Metric.isOpen_ball, Metric.mem_ball_self (by positivity),
+        fun w hw ↦ η.one_of_mem_closedBall (Metric.ball_subset_closedBall hw)⟩
+      refine (closure_minimal (fun w hw ↦ ?_) Metric.isClosed_closedBall).trans
+        ((Metric.closedBall_subset_ball (by linarith : r₀ / 2 < r₀)).trans hball)
+      by_contra hnot
+      rw [Metric.mem_closedBall, not_le] at hnot
+      exact hw (η.zero_of_le_dist hnot.le)
+    choose τ hτ_c hτ_supp hτ_bd V hV_o hV_m hτ_1 using hloc_σ
+    obtain ⟨s₀, hs₀⟩ := hK.elim_finite_subcover (fun z : K ↦ V z.1 z.2)
+      (fun z ↦ hV_o z.1 z.2) (fun z hz ↦ mem_iUnion.mpr ⟨⟨z, hz⟩, hV_m z hz⟩)
+    let σ : (Fin n → ℝ) → ℝ := fun w ↦ 1 - ∏ z ∈ s₀, (1 - τ z.1 z.2 w)
+    have hσ_c : ContDiff ℝ (⊤ : ℕ∞) σ :=
+      contDiff_const.sub (Finset.induction_on
+        (motive := fun s ↦ ContDiff ℝ (⊤ : ℕ∞) (fun w ↦ ∏ z ∈ s, (1 - τ z.1 z.2 w)))
+        s₀ (by simp [contDiff_const]) fun a s ha ih ↦ by
+          have h1 : ContDiff ℝ (⊤ : ℕ∞)
+              (fun w ↦ (1 - τ a.1 a.2 w) * ∏ z ∈ s, (1 - τ z.1 z.2 w)) :=
+            (contDiff_const.sub (hτ_c a.1 a.2)).mul ih
+          simpa only [Finset.prod_insert ha] using h1)
+    have hσ_1 : ∀ w ∈ K, σ w = 1 := fun w hw ↦ by
+      obtain ⟨z, hz, hwz⟩ := mem_iUnion₂.mp (hs₀ hw)
+      dsimp only [σ]
+      have h0 : ∏ z' ∈ s₀, (1 - τ z'.1 z'.2 w) = 0 :=
+        Finset.prod_eq_zero hz (by rw [hτ_1 z.1 z.2 w hwz, sub_self])
+      rw [h0, sub_zero]
+    have hσ_supp : tsupport σ ⊆ U := by
+      have hsub : Function.support σ ⊆ ⋃ z ∈ s₀, tsupport (τ z.1 z.2) := fun w hw ↦ by
+        by_contra hnot
+        apply hw; dsimp only [σ]
+        have h1 : ∏ z ∈ s₀, (1 - τ z.1 z.2 w) = 1 := Finset.prod_eq_one fun z hz ↦ by
+          have hnz : w ∉ tsupport (τ z.1 z.2) := fun hm ↦ hnot (mem_iUnion₂.mpr ⟨z, hz, hm⟩)
+          rw [image_eq_zero_of_notMem_tsupport hnz, sub_zero]
+        rw [h1, sub_self]
+      have hcl : IsClosed (⋃ z ∈ s₀, tsupport (τ z.1 z.2)) :=
+        s₀.finite_toSet.isClosed_biUnion fun z _ ↦ isClosed_tsupport _
+      exact (closure_minimal hsub hcl).trans
+        (iUnion₂_subset fun z _ ↦ hτ_supp z.1 z.2)
+    let g : (Fin n → ℝ) → (Fin m → ℝ) := fun z ↦
       σ z • ((den z)⁻¹ • ∑ x ∈ t, χ x z • f x.1)
     have hg_c : ContDiff ℝ (⊤ : ℕ∞) g := by
       refine contDiff_iff_contDiffAt.mpr fun z ↦ ?_
@@ -2331,9 +2470,9 @@ lemma exists_contDiff_approx_on_compact {n : ℕ} {K : Set (Fin n → ℝ)} (hK 
       · have hnot : z ∉ tsupport σ := fun hm ↦ hz (hσ_supp hm)
         exact contDiffAt_const.congr_of_eventuallyEq
           (Filter.eventually_of_mem ((isClosed_tsupport σ).isOpen_compl.mem_nhds hnot)
-            fun w hw ↦ by simp [g, image_eq_zero_of_notMem_tsupport hw])
+            fun w hw ↦ by change g w = 0; simp [g, image_eq_zero_of_notMem_tsupport hw])
     refine ⟨g, hg_c, fun z hz ↦ ?_⟩
-    have hσz : σ z = 1 := hσ_1 hz
+    have hσz : σ z = 1 := hσ_1 z hz
     have hdz : 0 < den z := hsum_pos z hz
     have hrew : g z - f z = (den z)⁻¹ • ∑ x ∈ t, χ x z • (f x.1 - f z) := by
       simp only [g, hσz, one_smul, smul_sub, Finset.sum_sub_distrib, ← Finset.sum_smul]
@@ -2350,14 +2489,19 @@ lemma exists_contDiff_approx_on_compact {n : ℕ} {K : Set (Fin n → ℝ)} (hK 
         _ < ∑ x ∈ t, χ x z * ε := by
             refine Finset.sum_lt_sum (fun x _ ↦ ?_) ?_
             · by_cases hpos : 0 < χ x z
-              · have hball : dist z x.1 < rx x.1 x.2 := (ContDiffBump.pos_iff _).mp hpos
+              · have hball : dist z x.1 < rx x.1 x.2 := by
+                  by_contra hge; push Not at hge
+                  have hb : (⟨rx x.1 x.2 / 2, rx x.1 x.2, half_pos (hrx x.1 x.2),
+                      half_lt_self (hrx x.1 x.2)⟩ : ContDiffBump x.1) z = 0 :=
+                    ContDiffBump.zero_of_le_dist _ hge
+                  exact hpos.ne' hb
                 exact mul_le_mul_of_nonneg_left
                   (by rw [norm_sub_rev]; exact (hbd x.1 x.2 z hz
                     (by simpa [dist_eq_norm] using hball)).le) hpos.le
               · have hz0 : χ x z = 0 := le_antisymm (not_lt.mp hpos) (ContDiffBump.nonneg _)
                 simp [hz0]
             · obtain ⟨x, hx, hzx⟩ := mem_iUnion₂.mp (ht hz)
-              have hpos_x : 0 < χ x z := (ContDiffBump.pos_iff _).mpr hzx
+              have hpos_x : 0 < χ x z := ContDiffBump.pos_of_mem_ball _ hzx
               refine ⟨x, hx, mul_lt_mul_of_pos_left ?_ hpos_x⟩
               rw [norm_sub_rev]
               exact hbd x.1 x.2 z hz (by simpa [dist_eq_norm] using hzx)
@@ -2379,9 +2523,9 @@ theorem heinz_integral_prod_id {k m : ℕ} {Ω : Set (Fin (k + m) → ℝ)}
     {y₁ : Fin k → ℝ}
     (hf : ContDiff ℝ 2 f)
     (hΩ_open : IsOpen Ω)
-    (hΩ₁_open : IsOpen Ω₁) (hΩ₂_open : IsOpen Ω₂)
-    (hρ₁_c : ContDiff ℝ (⊤ : ℕ∞) ρ₁) (hρ₂_c : ContDiff ℝ (⊤ : ℕ∞) ρ₂)
-    (hρ₁_cs : HasCompactSupport ρ₁) (hρ₂_cs : HasCompactSupport ρ₂)
+    (hΩ₁_open : IsOpen Ω₁) (_hΩ₂_open : IsOpen Ω₂)
+    (_hρ₁_c : ContDiff ℝ (⊤ : ℕ∞) ρ₁) (_hρ₂_c : ContDiff ℝ (⊤ : ℕ∞) ρ₂)
+    (_hρ₁_cs : HasCompactSupport ρ₁) (_hρ₂_cs : HasCompactSupport ρ₂)
     (hρ₂_int : ∫ v : Fin m → ℝ, ρ₂ v = 1)
     (hprod_eq : ∀ (x : Fin k → ℝ) (v : Fin m → ℝ),
       ρ₁ (f x - y₁) ≠ 0 → ρ₂ v ≠ 0 → (Fin.append x v ∈ Ω ↔ x ∈ Ω₁ ∧ v ∈ Ω₂))
@@ -2407,11 +2551,18 @@ theorem heinz_integral_prod_id {k m : ℕ} {Ω : Set (Fin (k + m) → ℝ)}
             fun w ↦ f (fun a ↦ w (Fin.castAdd m a)) i := funext fun w ↦ by
           simp [g, Fin.append_left]
         rw [hcomp]
-        have hd1 := ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin k ↦ ℝ) i).contDiff.comp hf).differentiable
-          (by norm_num) (fun a ↦ z (Fin.castAdd m a)) |>.hasFDerivAt
+        have hd1 : HasFDerivAt (fun u : Fin k → ℝ ↦ f u i)
+            (fderiv ℝ (fun u : Fin k → ℝ ↦ f u i) (fun a ↦ z (Fin.castAdd m a)))
+            (fun a ↦ z (Fin.castAdd m a)) :=
+          (((contDiff_apply ℝ ℝ i).comp hf).differentiable (by norm_num)
+            (fun a ↦ z (Fin.castAdd m a))).hasFDerivAt
         let projL : (Fin (k + m) → ℝ) →L[ℝ] (Fin k → ℝ) :=
-          ContinuousLinearMap.pi fun a ↦ ContinuousLinearMap.proj (R := ℝ) (Fin.castAdd m a)
-        have h1 := (hd1.comp z projL.hasFDerivAt).fderiv
+          ContinuousLinearMap.pi fun a ↦
+            ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin (k + m) ↦ ℝ) (Fin.castAdd m a)
+        have h1 : fderiv ℝ (fun w : Fin (k + m) → ℝ ↦ f (fun a ↦ w (Fin.castAdd m a)) i) z =
+            (fderiv ℝ (fun u : Fin k → ℝ ↦ f u i) (fun a ↦ z (Fin.castAdd m a))).comp projL :=
+          (HasFDerivAt.comp z (by exact hd1 : HasFDerivAt (fun u ↦ f u i) _ (projL z))
+            projL.hasFDerivAt).fderiv
         rw [h1, ContinuousLinearMap.comp_apply]
         congr 1; ext a; simp [projL, Pi.single_apply]
       · simp only [M, Matrix.fromBlocks_apply₁₂, Matrix.zero_apply, Matrix.reindex_apply,
@@ -2421,14 +2572,24 @@ theorem heinz_integral_prod_id {k m : ℕ} {Ω : Set (Fin (k + m) → ℝ)}
             fun w ↦ f (fun a ↦ w (Fin.castAdd m a)) i := funext fun w ↦ by
           simp [g, Fin.append_left]
         rw [hcomp]
-        have hd1 := ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin k ↦ ℝ) i).contDiff.comp hf).differentiable
-          (by norm_num) (fun a ↦ z (Fin.castAdd m a)) |>.hasFDerivAt
+        have hd1 : HasFDerivAt (fun u : Fin k → ℝ ↦ f u i)
+            (fderiv ℝ (fun u : Fin k → ℝ ↦ f u i) (fun a ↦ z (Fin.castAdd m a)))
+            (fun a ↦ z (Fin.castAdd m a)) :=
+          (((contDiff_apply ℝ ℝ i).comp hf).differentiable (by norm_num)
+            (fun a ↦ z (Fin.castAdd m a))).hasFDerivAt
         let projL : (Fin (k + m) → ℝ) →L[ℝ] (Fin k → ℝ) :=
-          ContinuousLinearMap.pi fun a ↦ ContinuousLinearMap.proj (R := ℝ) (Fin.castAdd m a)
-        have h1 := (hd1.comp z projL.hasFDerivAt).fderiv
+          ContinuousLinearMap.pi fun a ↦
+            ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin (k + m) ↦ ℝ) (Fin.castAdd m a)
+        have h1 : fderiv ℝ (fun w : Fin (k + m) → ℝ ↦ f (fun a ↦ w (Fin.castAdd m a)) i) z =
+            (fderiv ℝ (fun u : Fin k → ℝ ↦ f u i) (fun a ↦ z (Fin.castAdd m a))).comp projL :=
+          (HasFDerivAt.comp z (by exact hd1 : HasFDerivAt (fun u ↦ f u i) _ (projL z))
+            projL.hasFDerivAt).fderiv
         rw [h1, ContinuousLinearMap.comp_apply]
         have hz0 : projL (Pi.single (Fin.natAdd k j') 1) = 0 := by
-          ext a; simp [projL, Pi.single_apply, Fin.castAdd_ne_natAdd]
+          ext a
+          have hne : Fin.castAdd m a ≠ Fin.natAdd k j' := by
+            intro h; have := congrArg Fin.val h; simp at this; omega
+          simp [projL, hne]
         rw [hz0, map_zero]
       · simp only [M, Matrix.fromBlocks_apply₂₁, Matrix.zero_apply, Matrix.reindex_apply,
           Matrix.submatrix_apply, Equiv.symm_symm, finSumFinEquiv_apply_left,
@@ -2436,44 +2597,63 @@ theorem heinz_integral_prod_id {k m : ℕ} {Ω : Set (Fin (k + m) → ℝ)}
         have hcomp : (fun w : Fin (k + m) → ℝ ↦ g w (Fin.natAdd k j)) =
             fun w ↦ w (Fin.natAdd k j) := funext fun w ↦ by simp [g, Fin.append_right]
         rw [hcomp]
-        have := (ContinuousLinearMap.proj (R := ℝ) (Fin.natAdd k j)).fderiv
-        simp [this, Pi.single_apply, Fin.natAdd_ne_castAdd]
+        have hpr := (ContinuousLinearMap.proj (R := ℝ)
+          (φ := fun _ : Fin (k + m) ↦ ℝ) (Fin.natAdd k j)).fderiv (x := z)
+        have hne : Fin.natAdd k j ≠ Fin.castAdd m i' := by
+          intro h; have := congrArg Fin.val h; simp at this; omega
+        change _ = (fderiv ℝ (ContinuousLinearMap.proj (R := ℝ)
+          (φ := fun _ : Fin (k + m) ↦ ℝ) (Fin.natAdd k j)) z) _
+        rw [hpr]; simp [hne]
       · simp only [M, Matrix.fromBlocks_apply₂₂, Matrix.one_apply, Matrix.reindex_apply,
           Matrix.submatrix_apply, Equiv.symm_symm, finSumFinEquiv_apply_right, jacMatrix]
         have hcomp : (fun w : Fin (k + m) → ℝ ↦ g w (Fin.natAdd k j)) =
             fun w ↦ w (Fin.natAdd k j) := funext fun w ↦ by simp [g, Fin.append_right]
         rw [hcomp]
-        have := (ContinuousLinearMap.proj (R := ℝ) (Fin.natAdd k j)).fderiv
-        simp [this, Pi.single_apply, eq_comm]
+        have hpr := (ContinuousLinearMap.proj (R := ℝ)
+          (φ := fun _ : Fin (k + m) ↦ ℝ) (Fin.natAdd k j)).fderiv (x := z)
+        change _ = (fderiv ℝ (ContinuousLinearMap.proj (R := ℝ)
+          (φ := fun _ : Fin (k + m) ↦ ℝ) (Fin.natAdd k j)) z) _
+        rw [hpr]; simp [Pi.single_apply]
     have hdetM : M.det = A.det := by
       simp [M, Matrix.det_fromBlocks_zero₂₁]
     rw [← hdetM, hM_eq, Matrix.det_reindex_self]
   -- Apply Fubini via `finSumFinEquiv`!
   let equiv : ((Fin k → ℝ) × (Fin m → ℝ)) ≃ᵐ (Fin (k + m) → ℝ) :=
-    (MeasurableEquiv.sumArrowEquivProdArrow (Fin k) (Fin m) ℝ).symm.trans
-      (MeasurableEquiv.piCongrLeft (fun _ ↦ ℝ) finSumFinEquiv)
+    (MeasurableEquiv.sumPiEquivProdPi (fun _ : Fin k ⊕ Fin m ↦ ℝ)).symm.trans
+      (MeasurableEquiv.piCongrLeft (fun _ : Fin (k + m) ↦ ℝ) finSumFinEquiv)
   have hmp : MeasurePreserving equiv (volume.prod volume) volume :=
-    (volume_preserving_piCongrLeft (fun _ ↦ ℝ) finSumFinEquiv).comp
-      (volume_preserving_sumArrowEquivProdArrow (Fin k) (Fin m) ℝ).symm
+    (measurePreserving_piCongrLeft (fun _ : Fin (k + m) ↦ (volume : Measure ℝ))
+      finSumFinEquiv).comp
+      (measurePreserving_sumPiEquivProdPi_symm (fun _ : Fin k ⊕ Fin m ↦ (volume : Measure ℝ)))
   have heq_app : ∀ p : (Fin k → ℝ) × (Fin m → ℝ), equiv p = Fin.append p.1 p.2 := fun p ↦ by
     ext r
     refine Fin.addCases (fun i ↦ ?_) (fun j ↦ ?_) r
-    · simp [equiv, Fin.append_left]
-    · simp [equiv, Fin.append_right]
+    · simp only [equiv, MeasurableEquiv.trans_apply, MeasurableEquiv.coe_piCongrLeft,
+        Fin.append_left]
+      have h1 : finSumFinEquiv (Sum.inl i) = Fin.castAdd m i := finSumFinEquiv_apply_left i
+      rw [← h1, Equiv.piCongrLeft_apply_apply]; rfl
+    · simp only [equiv, MeasurableEquiv.trans_apply, MeasurableEquiv.coe_piCongrLeft,
+        Fin.append_right]
+      have h1 : finSumFinEquiv (Sum.inr j) = Fin.natAdd k j := finSumFinEquiv_apply_right j
+      rw [← h1, Equiv.piCongrLeft_apply_apply]; rfl
   unfold heinzIntegral
   rw [← integral_indicator hΩ_open.measurableSet]
   rw [← hmp.integral_comp']
   have hpt : ∀ p : (Fin k → ℝ) × (Fin m → ℝ),
       Ω.indicator (fun z ↦ (jacMatrix g z).det * ρ (g z - y)) (equiv p) =
         Ω₁.indicator (fun x ↦ (jacMatrix f x).det * ρ₁ (f x - y₁)) p.1 * ρ₂ p.2 := fun p ↦ by
-    rw [heq_app p, hdet]
+    rw [heq_app p]
     have hL_eq : (fun i ↦ Fin.append p.1 p.2 (Fin.castAdd m i)) = p.1 :=
       funext fun i ↦ Fin.append_left p.1 p.2 i
     have hR_eq : (fun j ↦ Fin.append p.1 p.2 (Fin.natAdd k j)) = p.2 :=
       funext fun j ↦ Fin.append_right p.1 p.2 j
     have hρ_eq : ρ (g (Fin.append p.1 p.2) - y) = ρ₁ (f p.1 - y₁) * ρ₂ p.2 := by
-      simp [ρ, g, y, hL_eq, hR_eq, Fin.append_left, Fin.append_right]
-    rw [hL_eq, hρ_eq]
+      dsimp only [ρ, g, y]
+      congr 1 <;> congr 1 <;> ext i <;> simp [Fin.append_left, Fin.append_right]
+    have hdet_p : (jacMatrix g (Fin.append p.1 p.2)).det = (jacMatrix f p.1).det := by
+      rw [hdet, hL_eq]
+    classical
+    rw [Set.indicator_apply, Set.indicator_apply, hdet_p, hρ_eq]
     by_cases h1 : ρ₁ (f p.1 - y₁) = 0
     · simp [h1]
     by_cases h2 : ρ₂ p.2 = 0
@@ -2487,6 +2667,18 @@ theorem heinz_integral_prod_id {k m : ℕ} {Ω : Set (Fin (k + m) → ℝ)}
   simp_rw [hpt, integral_prod_mul, hρ₂_int, mul_one,
     integral_indicator hΩ₁_open.measurableSet]
 
+lemma exists_boundary_gap_fin {n : ℕ} {Ω : Set (Fin n → ℝ)}
+    {f : (Fin n → ℝ) → (Fin n → ℝ)} {y : Fin n → ℝ}
+    (hΩ_bdd : Bornology.IsBounded Ω) (hf_c : ContinuousOn f (closure Ω))
+    (hfr : ∀ x ∈ frontier Ω, f x ≠ y) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ x ∈ frontier Ω, δ ≤ ‖f x - y‖ := by
+  by_cases hne : (frontier Ω).Nonempty
+  · obtain ⟨x₀, hx₀, hmin⟩ := (hΩ_bdd.isCompact_closure.of_isClosed_subset isClosed_frontier
+      frontier_subset_closure).exists_isMinOn hne
+        ((hf_c.mono frontier_subset_closure).sub continuousOn_const).norm
+    exact ⟨‖f x₀ - y‖, norm_sub_pos_iff.mpr (hfr x₀ hx₀), fun x hx ↦ hmin hx⟩
+  · exact ⟨1, zero_lt_one, fun x hx ↦ absurd ⟨x, hx⟩ hne⟩
+
 /-- **Analytic Brouwer Degree on `Fin n → ℝ`** (Heinz 1959):
 for bounded open `Ω ⊆ Fin n → ℝ`, continuous `f` on `closure Ω` with `∀ x ∈ ∂Ω, f x ≠ y`,
 returns the unique integer value of `heinzIntegral Ω g ρ y` for any `C²` approximation `g` within
@@ -2496,24 +2688,20 @@ noncomputable def brouwerDegFin {n : ℕ}
   @dite ℤ (IsOpen Ω ∧ Bornology.IsBounded Ω ∧ ContinuousOn f (closure Ω) ∧
     ∀ x ∈ frontier Ω, f x ≠ y) (Classical.propDecidable _)
     (fun h ↦
-      have hgap_ex : ∃ δ : ℝ, 0 < δ ∧ ∀ x ∈ frontier Ω, δ ≤ ‖f x - y‖ := by
-        by_cases hne : (frontier Ω).Nonempty
-        · obtain ⟨x₀, hx₀, hmin⟩ := (h.2.1.isCompact_closure.of_isClosed_subset isClosed_frontier
-            frontier_subset_closure).exists_isMinOn hne
-              ((h.2.2.1.mono frontier_subset_closure).sub continuousOn_const).norm
-          exact ⟨‖f x₀ - y‖, norm_sub_pos_iff.mpr (h.2.2.2 x₀ hx₀), fun x hx ↦ hmin hx⟩
-        · exact ⟨1, zero_lt_one, fun x hx ↦ absurd ⟨x, hx⟩ hne⟩
+      have hgap_ex : ∃ δ : ℝ, 0 < δ ∧ ∀ x ∈ frontier Ω, δ ≤ ‖f x - y‖ :=
+        exists_boundary_gap_fin h.2.1 h.2.2.1 h.2.2.2
       let δ := Classical.choose hgap_ex
       let hδ := (Classical.choose_spec hgap_ex).1
       let hex := exists_contDiff_approx_on_compact h.2.1.isCompact_closure h.2.2.1 (half_pos hδ)
       let g := Classical.choose hex
       let η : ContDiffBump (0 : Fin n → ℝ) := ⟨δ / 8, δ / 4, by positivity, by linarith⟩
-      Classical.choose (heinz_integral_isInt h.1 h.2.1
+      Classical.choose (heinz_integral_isInt (y := y) h.1 h.2.1
         ((Classical.choose_spec hex).1.of_le (by simp))
         (by linarith : 0 < δ / 2)
         (fun x hx ↦ by
-          have hg := (Classical.choose_spec hex).2 x (frontier_subset_closure hx)
-          have hf0 := (Classical.choose_spec hgap_ex).2 x hx
+          have hg : ‖g x - f x‖ < δ / 2 :=
+            (Classical.choose_spec hex).2 x (frontier_subset_closure hx)
+          have hf0 : δ ≤ ‖f x - y‖ := (Classical.choose_spec hgap_ex).2 x hx
           have htri : ‖f x - y‖ ≤ ‖g x - f x‖ + ‖g x - y‖ := by
             rw [show f x - y = -(g x - f x) + (g x - y) by abel]
             exact (norm_add_le _ _).trans (by rw [norm_neg])
@@ -2523,7 +2711,10 @@ noncomputable def brouwerDegFin {n : ℕ}
               Metric.closedBall (0 : Fin n → ℝ) (δ / 4) := fun z hz ↦ by
             by_contra hnot
             exact hz (by rw [ContDiffBump.normed_def,
-              η.zero_of_le_dist (by simpa [Metric.mem_closedBall, dist_zero_right] using hnot),
+              η.zero_of_le_dist (by
+                rw [dist_zero_right]
+                rw [Metric.mem_closedBall, dist_zero_right, not_le] at hnot
+                exact hnot.le),
               zero_div])
           exact (closure_minimal h1 Metric.isClosed_closedBall).trans
             (Metric.closedBall_subset_ball (by linarith))⟩
@@ -2533,7 +2724,7 @@ noncomputable def brouwerDegFin {n : ℕ}
 /-- Exact characterization of `brouwerDegFin` via ANY `C²` approximation `g` within `δ / 2` and
 ANY normalized bump `ρ ∈ C^∞_c((-δ / 2, δ / 2)^n, ℝ)`. -/
 theorem brouwerDegFin_eq_heinzIntegral {n : ℕ}
-    {f g : (Fin n → ℝ) → (Fin n → ℝ)} {Ω : Set (Fin n → ℝ)} {y ρ_fn : Fin n → ℝ}
+    {f g : (Fin n → ℝ) → (Fin n → ℝ)} {Ω : Set (Fin n → ℝ)} {y : Fin n → ℝ}
     {ρ : (Fin n → ℝ) → ℝ} {δ : ℝ}
     (hΩ_open : IsOpen Ω) (hΩ_bdd : Bornology.IsBounded Ω)
     (hf_c : ContinuousOn f (closure Ω)) (hδ : 0 < δ)
@@ -2548,15 +2739,42 @@ theorem brouwerDegFin_eq_heinzIntegral {n : ℕ}
   unfold brouwerDegFin
   rw [dite_eq_left hadm]
   dsimp only
-  rw [Classical.choose_spec (heinz_integral_isInt _ _ _ _ _ _ _)]
-  set δ₀ := Classical.choose (show ∃ δ : ℝ, 0 < δ ∧ ∀ x ∈ frontier Ω, δ ≤ ‖f x - y‖ from _)
-  have hδ₀ := Classical.choose_spec (show ∃ δ : ℝ, 0 < δ ∧ ∀ x ∈ frontier Ω, δ ≤ ‖f x - y‖ from _)
+  set δ₀ := Classical.choose (exists_boundary_gap_fin hΩ_bdd hf_c hfr)
+  have hδ₀ := Classical.choose_spec (exists_boundary_gap_fin hΩ_bdd hf_c hfr)
   set g₀ := Classical.choose (exists_contDiff_approx_on_compact hΩ_bdd.isCompact_closure hf_c
     (half_pos hδ₀.1))
   have hg₀ := Classical.choose_spec (exists_contDiff_approx_on_compact hΩ_bdd.isCompact_closure hf_c
     (half_pos hδ₀.1))
   let η₀ : ContDiffBump (0 : Fin n → ℝ) :=
     ⟨δ₀ / 8, δ₀ / 4, by linarith [hδ₀.1], by linarith [hδ₀.1]⟩
+  have hη0_supp : SupportedInCube (δ₀ / 2) (η₀.normed volume) :=
+    ⟨η₀.contDiff_normed, η₀.hasCompactSupport_normed, by
+      have h1 : Function.support (η₀.normed volume) ⊆
+          Metric.closedBall (0 : Fin n → ℝ) (δ₀ / 4) := fun z hz ↦ by
+        by_contra hnot
+        exact hz (by rw [ContDiffBump.normed_def,
+          η₀.zero_of_le_dist (by
+            rw [dist_zero_right]
+            rw [Metric.mem_closedBall, dist_zero_right, not_le] at hnot
+            exact hnot.le),
+          zero_div])
+      exact (closure_minimal h1 Metric.isClosed_closedBall).trans
+        (Metric.closedBall_subset_ball (by linarith [hδ₀.1]))⟩
+  have hgap0 : ∀ x ∈ frontier Ω, δ₀ / 2 ≤ ‖g₀ x - y‖ := fun x hx ↦ by
+    have htr : ‖f x - y‖ ≤ ‖g₀ x - f x‖ + ‖g₀ x - y‖ := by
+      rw [show f x - y = -(g₀ x - f x) + (g₀ x - y) by abel]
+      exact (norm_add_le _ _).trans (by rw [norm_neg])
+    have hx1 : δ₀ ≤ ‖f x - y‖ := hδ₀.2 x hx
+    have hx2 : ‖g₀ x - f x‖ < δ₀ / 2 := hg₀.2 x (frontier_subset_closure hx)
+    linarith
+  have hg₀_2 : ContDiff ℝ 2 g₀ := hg₀.1.of_le (by simp)
+  have hdeg_eq : (↑(Classical.choose (heinz_integral_isInt (y := y) hΩ_open hΩ_bdd
+      hg₀_2 (half_pos hδ₀.1) hgap0 hη0_supp η₀.integral_normed)) : ℝ) =
+      heinzIntegral Ω g₀ (η₀.normed volume) y :=
+    (Classical.choose_spec (heinz_integral_isInt (y := y) hΩ_open hΩ_bdd
+      hg₀_2 (half_pos hδ₀.1) hgap0 hη0_supp η₀.integral_normed)).symm
+  trans heinzIntegral Ω g₀ (η₀.normed volume) y
+  · exact hdeg_eq
   set r := min (δ / 2) (δ₀ / 2)
   have hr : 0 < r := lt_min (half_pos hδ) (half_pos hδ₀.1)
   let η : ContDiffBump (0 : Fin n → ℝ) := ⟨r / 4, r / 2, by positivity, by linarith⟩
@@ -2566,7 +2784,10 @@ theorem brouwerDegFin_eq_heinzIntegral {n : ℕ}
           Metric.closedBall (0 : Fin n → ℝ) (r / 2) := fun z hz ↦ by
         by_contra hnot
         exact hz (by rw [ContDiffBump.normed_def,
-          η.zero_of_le_dist (by simpa [Metric.mem_closedBall, dist_zero_right] using hnot),
+          η.zero_of_le_dist (by
+                rw [dist_zero_right]
+                rw [Metric.mem_closedBall, dist_zero_right, not_le] at hnot
+                exact hnot.le),
           zero_div])
       exact (closure_minimal h1 Metric.isClosed_closedBall).trans
         (Metric.closedBall_subset_ball (by linarith))⟩
@@ -2576,7 +2797,10 @@ theorem brouwerDegFin_eq_heinzIntegral {n : ℕ}
           Metric.closedBall (0 : Fin n → ℝ) (δ₀ / 4) := fun z hz ↦ by
         by_contra hnot
         exact hz (by rw [ContDiffBump.normed_def,
-          η₀.zero_of_le_dist (by simpa [Metric.mem_closedBall, dist_zero_right] using hnot),
+          η₀.zero_of_le_dist (by
+            rw [dist_zero_right]
+            rw [Metric.mem_closedBall, dist_zero_right, not_le] at hnot
+            exact hnot.le),
           zero_div])
       exact (closure_minimal h1 Metric.isClosed_closedBall).trans
         (Metric.closedBall_subset_ball (by linarith [hδ₀.1]))⟩
@@ -2585,7 +2809,9 @@ theorem brouwerDegFin_eq_heinzIntegral {n : ℕ}
       have htr : ‖f x - y‖ ≤ ‖g₀ x - f x‖ + ‖g₀ x - y‖ := by
         rw [show f x - y = -(g₀ x - f x) + (g₀ x - y) by abel]
         exact (norm_add_le _ _).trans (by rw [norm_neg])
-      linarith [hδ₀.2 x hx, hg₀.2 x (frontier_subset_closure hx)])
+      have hx1 : δ₀ ≤ ‖f x - y‖ := hδ₀.2 x hx
+      have hx2 : ‖g₀ x - f x‖ < δ₀ / 2 := hg₀.2 x (frontier_subset_closure hx)
+      change δ₀ / 2 ≤ ‖g₀ x - y‖; linarith)
     hη0_supp ⟨hη.1, hη.2.1, hη.2.2.trans (Metric.ball_subset_ball (min_le_right _ _))⟩
     η₀.integral_normed η.integral_normed
   have h2 := heinz_integral_indep_bump hΩ_open hΩ_bdd hg_c (half_pos hδ)
@@ -2593,7 +2819,9 @@ theorem brouwerDegFin_eq_heinzIntegral {n : ℕ}
       have htr : ‖f x - y‖ ≤ ‖g x - f x‖ + ‖g x - y‖ := by
         rw [show f x - y = -(g x - f x) + (g x - y) by abel]
         exact (norm_add_le _ _).trans (by rw [norm_neg])
-      linarith [hgap x hx, hg_bd x (frontier_subset_closure hx)])
+      have hx1 : δ ≤ ‖f x - y‖ := hgap x hx
+      have hx2 : ‖g x - f x‖ < δ / 2 := hg_bd x (frontier_subset_closure hx)
+      change δ / 2 ≤ ‖g x - y‖; linarith)
     ⟨hη.1, hη.2.1, hη.2.2.trans (Metric.ball_subset_ball (min_le_left _ _))⟩
     hρ η.integral_normed hρ_int
   have hH_c : ContDiff ℝ 2 (fun p : ℝ × (Fin n → ℝ) ↦ (1 - p.1) • g₀ p.2 + p.1 • g p.2) :=
@@ -2613,9 +2841,11 @@ theorem brouwerDegFin_eq_heinzIntegral {n : ℕ}
         by_cases ht0 : t = 0
         · subst ht0; simpa using lt_of_lt_of_le h1' (le_max_left _ _)
         · have htp : 0 < t := lt_of_le_of_ne ht.1 (Ne.symm ht0)
-          linarith [mul_le_mul_of_nonneg_left
-            (h1'.le.trans (le_max_left _ _)) (sub_nonneg.mpr ht.2),
-            mul_lt_mul_of_pos_left (lt_of_lt_of_le h2' (le_max_right _ _)) htp]
+          have hA : (1 - t) * ‖g₀ x - f x‖ ≤ (1 - t) * max (δ₀ / 2) (δ / 2) :=
+            mul_le_mul_of_nonneg_left (h1'.le.trans (le_max_left _ _)) (sub_nonneg.mpr ht.2)
+          have hB : t * ‖g x - f x‖ < t * max (δ₀ / 2) (δ / 2) :=
+            mul_lt_mul_of_pos_left (lt_of_lt_of_le h2' (le_max_right _ _)) htp
+          linarith
       have htr : ‖f x - y‖ ≤ ‖((1 - t) • g₀ x + t • g x) - f x‖ +
           ‖((1 - t) • g₀ x + t • g x) - y‖ := by
         rw [show f x - y = -(((1 - t) • g₀ x + t • g x) - f x) +
@@ -2661,7 +2891,10 @@ private lemma cubeBump_supported {n : ℕ} {r : ℝ} (hr : 0 < r) :
       Metric.closedBall (0 : Fin n → ℝ) (r / 2) := fun z hz ↦ by
     by_contra hnot
     exact hz (by rw [ContDiffBump.normed_def,
-      η.zero_of_le_dist (by simpa [Metric.mem_closedBall, dist_zero_right] using hnot), zero_div])
+      η.zero_of_le_dist (by
+                rw [dist_zero_right]
+                rw [Metric.mem_closedBall, dist_zero_right, not_le] at hnot
+                exact hnot.le), zero_div])
   exact (closure_minimal h1 Metric.isClosed_closedBall).trans
     (Metric.closedBall_subset_ball (by linarith))
 
@@ -2790,7 +3023,7 @@ theorem brouwerDegFin_additivity {n : ℕ} {Ω Ω₁ Ω₂ : Set (Fin n → ℝ)
   have hgap_ex : ∃ δ : ℝ, 0 < δ ∧ ∀ x ∈ closure Ω \ (Ω₁ ∪ Ω₂), δ ≤ ‖f x - y‖ := by
     by_cases hne : (closure Ω \ (Ω₁ ∪ Ω₂)).Nonempty
     · obtain ⟨x₀, hx₀, hmin⟩ := hS_comp.exists_isMinOn hne
-        ((hf_c.mono diff_subset).sub continuousOn_const).norm
+        ((hf_c.mono sdiff_subset).sub continuousOn_const).norm
       exact ⟨‖f x₀ - y‖, norm_sub_pos_iff.mpr (hsep x₀ hx₀), fun x hx ↦ hmin hx⟩
     · exact ⟨1, zero_lt_one, fun x hx ↦ absurd ⟨x, hx⟩ hne⟩
   obtain ⟨δ, hδ, hgap⟩ := hgap_ex
@@ -2847,12 +3080,17 @@ theorem brouwerDegFin_additivity {n : ℕ} {Ω Ω₁ Ω₂ : Set (Fin n → ℝ)
       heinzIntegral Ω₁ g (cubeBump (δ / 2) (half_pos hδ)) y +
       heinzIntegral Ω₂ g (cubeBump (δ / 2) (half_pos hδ)) y := by
     unfold heinzIntegral
-    have hu := integral_union_ae (s := Ω₁ ∪ Ω₂) (t := Ω \ (Ω₁ ∪ Ω₂))
-      disjoint_sdiff_self_right.aedisjoint (hΩ₁_open.union hΩ₂_open).nullMeasurableSet
-      (hint.mono_set (union_subset hsub₁ hsub₂)) (hint.mono_set diff_subset)
-    rw [union_diff_cancel (union_subset hsub₁ hsub₂), hzero_rem, add_zero] at hu
-    rw [hu, integral_union hdisj hΩ₂_open.measurableSet (hint.mono_set hsub₁) (hint.mono_set hsub₂)]
-  exact_mod_cast (hval.trans (hI_eq.trans (by rw [← hval₁, ← hval₂]; push_cast; rfl)))
+    have hR_m : NullMeasurableSet (Ω \ (Ω₁ ∪ Ω₂)) volume :=
+      (hΩ_open.measurableSet.diff (hΩ₁_open.union hΩ₂_open).measurableSet).nullMeasurableSet
+    have hu := setIntegral_union₀ (s := Ω₁ ∪ Ω₂) (t := Ω \ (Ω₁ ∪ Ω₂))
+      disjoint_sdiff_self_right.aedisjoint hR_m
+      (hint.mono_set (union_subset hsub₁ hsub₂)) (hint.mono_set sdiff_subset)
+    rw [union_sdiff_cancel (union_subset hsub₁ hsub₂), hzero_rem, add_zero] at hu
+    rw [hu, setIntegral_union hdisj hΩ₂_open.measurableSet
+      (hint.mono_set hsub₁) (hint.mono_set hsub₂)]
+  have hℝ : (brouwerDegFin f Ω y : ℝ) = (brouwerDegFin f Ω₁ y : ℝ) + (brouwerDegFin f Ω₂ y : ℝ) :=
+    hval.trans (hI_eq.trans (by rw [← hval₁, ← hval₂]))
+  exact_mod_cast hℝ
 
 /-- **Homotopy Invariance of `brouwerDegFin`** (for continuous homotopies!). -/
 @[main_result, cite brezis2011 "Chapter 6 (Brouwer degree homotopy invariance)"]
@@ -2875,25 +3113,29 @@ theorem brouwerDegFin_homotopy {n : ℕ} {Ω : Set (Fin n → ℝ)}
     · exact ⟨1, zero_lt_one, fun t ht x hx ↦ absurd ⟨(t, x), ⟨ht, hx⟩⟩ hne⟩
   obtain ⟨δ, hδ, hgap⟩ := hgap_ex
   -- Approximate `H` uniformly on `Icc 0 1 × closure Ω` by a smooth `G : Fin (n+1) → ℝ → Fin n → ℝ`.
-  let e : ℝ × (Fin n → ℝ) ≃L[ℝ] (Fin (n + 1) → ℝ) :=
+  let e : (ℝ × (Fin n → ℝ)) ≃L[ℝ] (Fin (n + 1) → ℝ) :=
     (LinearEquiv.ofBijective
-      { toFun := fun p ↦ Fin.cons p.1 p.2
-        map_add' := fun p q ↦ funext fun k ↦ Fin.cases rfl (fun _ ↦ rfl) k
-        map_smul' := fun c p ↦ funext fun k ↦ Fin.cases rfl (fun _ ↦ rfl) k }
+      ({ toFun := fun p ↦ Fin.cons (α := fun _ ↦ ℝ) p.1 p.2
+         map_add' := fun p q ↦ funext fun k ↦ Fin.cases rfl (fun _ ↦ rfl) k
+         map_smul' := fun c p ↦ funext fun k ↦ Fin.cases rfl (fun _ ↦ rfl) k }
+       : (ℝ × (Fin n → ℝ)) →ₗ[ℝ] (Fin (n + 1) → ℝ))
       ⟨fun p q h ↦ Prod.ext (congrFun h 0) (funext fun i ↦ congrFun h i.succ),
         fun z ↦ ⟨(z 0, Fin.tail z), funext fun k ↦ Fin.cases rfl (fun _ ↦ rfl) k⟩⟩
     ).toContinuousLinearEquiv
   have hK' : IsCompact (e '' (Icc (0 : ℝ) 1 ×ˢ closure Ω)) :=
     (isCompact_Icc.prod hΩ_bdd.isCompact_closure).image e.continuous
-  obtain ⟨G, hG_c, hG_bd⟩ := exists_contDiff_approx_on_compact hK'
-    (hH_c.comp e.symm.continuous.continuousOn fun _ hz ↦ by
-      obtain ⟨p, hp, rfl⟩ := hz; simpa using hp) (half_pos hδ)
+  have hHe_c : ContinuousOn (H ∘ e.symm) (e '' (Icc (0 : ℝ) 1 ×ˢ closure Ω)) :=
+    hH_c.comp e.symm.continuous.continuousOn (fun _ hz ↦ by
+      rcases hz with ⟨p, hp, rfl⟩
+      simpa only [e.symm_apply_apply] using hp)
+  obtain ⟨G, hG_c, hG_bd⟩ := exists_contDiff_approx_on_compact
+    (f := fun z ↦ H (e.symm z)) hK' hHe_c (half_pos hδ)
   let G' : ℝ × (Fin n → ℝ) → (Fin n → ℝ) := fun p ↦ G (e p)
   have hG'_c : ContDiff ℝ 2 G' := (hG_c.of_le (by simp)).comp e.contDiff
   have hG'_bd : ∀ t ∈ Icc (0 : ℝ) 1, ∀ x ∈ closure Ω, ‖G' (t, x) - H (t, x)‖ < δ / 2 :=
     fun t ht x hx ↦ by
-      have := hG_bd (e (t, x)) ⟨(t, x), ⟨ht, hx⟩, rfl⟩
-      simpa [G'] using this
+      have hb := hG_bd (e (t, x)) ⟨(t, x), ⟨ht, hx⟩, rfl⟩
+      simpa only [G', e.symm_apply_apply] using hb
   have hρ := cubeBump_supported (n := n) (half_pos hδ)
   have hρ_int := cubeBump_integral (n := n) (half_pos hδ)
   have h0 := brouwerDegFin_eq_heinzIntegral hΩ_open hΩ_bdd
@@ -2913,8 +3155,207 @@ theorem brouwerDegFin_homotopy {n : ℕ} {Ω : Set (Fin n → ℝ)}
       have htr : ‖H (t, x) - y‖ ≤ ‖G' (t, x) - H (t, x)‖ + ‖G' (t, x) - y‖ := by
         rw [show H (t, x) - y = -(G' (t, x) - H (t, x)) + (G' (t, x) - y) by abel]
         exact (norm_add_le _ _).trans (by rw [norm_neg])
-      linarith [hgap t ht x hx, hG'_bd t ht x (frontier_subset_closure hx)]) hρ
+      have h1 : δ ≤ ‖H (t, x) - y‖ := hgap t ht x hx
+      have h2 : ‖G' (t, x) - H (t, x)‖ < δ / 2 := hG'_bd t ht x (frontier_subset_closure hx)
+      change δ / 2 ≤ ‖G' (t, x) - y‖; linarith) hρ
   exact_mod_cast (h0.trans (hhom.trans h1.symm))
+
+private lemma brouwerDegFin_congr {n : ℕ} {Ω : Set (Fin n → ℝ)}
+    {f g : (Fin n → ℝ) → (Fin n → ℝ)} {y : Fin n → ℝ}
+    (hΩ_o : IsOpen Ω) (hΩ_b : Bornology.IsBounded Ω)
+    (hf_c : ContinuousOn f (closure Ω)) (hfr : ∀ x ∈ frontier Ω, f x ≠ y)
+    (heq : Set.EqOn f g (closure Ω)) :
+    brouwerDegFin f Ω y = brouwerDegFin g Ω y := by
+  have htmp := brouwerDegFin_homotopy
+    (H := fun p : ℝ × (Fin n → ℝ) ↦ (1 - p.1) • f p.2 + p.1 • g p.2) hΩ_o hΩ_b
+    (((continuous_const.sub continuous_fst).continuousOn.smul
+      (hf_c.comp continuous_snd.continuousOn fun _ hp ↦ hp.2)).add
+      (continuous_fst.continuousOn.smul
+        ((hf_c.congr heq.symm).comp continuous_snd.continuousOn fun _ hp ↦ hp.2)))
+    (fun t _ x hx heq' ↦ by
+      rw [← heq (frontier_subset_closure hx),
+        show (1 - t) • f x + t • f x = f x by rw [sub_smul, one_smul, sub_add_cancel]] at heq'
+      exact hfr x hx heq')
+  simpa using htmp
+
+/-- Change-of-variables invariance of `brouwerDegFin` under a linear equivalence `L`. -/
+private lemma brouwerDegFin_conj_equiv {n₁ n₂ : ℕ}
+    (L : (Fin n₁ → ℝ) ≃L[ℝ] (Fin n₂ → ℝ))
+    {f : (Fin n₁ → ℝ) → (Fin n₁ → ℝ)} {Ω : Set (Fin n₁ → ℝ)} {y : Fin n₁ → ℝ}
+    (hΩ_o : IsOpen Ω) (hΩ_b : Bornology.IsBounded Ω)
+    (hf_c : ContinuousOn f (closure Ω)) (hfr : ∀ x ∈ frontier Ω, f x ≠ y) :
+    brouwerDegFin (L ∘ f ∘ L.symm) (L.symm ⁻¹' Ω) (L y) = brouwerDegFin f Ω y := by
+  have hn : n₁ = n₂ := by
+    have := L.toLinearEquiv.finrank_eq
+    simpa [Module.finrank_fin_fun] using this
+  subst hn
+  have hΩL_o : IsOpen (L.symm ⁻¹' Ω) := hΩ_o.preimage L.symm.continuous
+  have hΩL_b : Bornology.IsBounded (L.symm ⁻¹' Ω) := by
+    have him : L.symm ⁻¹' Ω = L '' Ω := Set.ext fun z ↦
+      ⟨fun hz ↦ ⟨L.symm z, hz, L.apply_symm_apply z⟩,
+       fun ⟨v, hv, hve⟩ ↦ by simpa [← hve] using hv⟩
+    rw [him]; exact L.toContinuousLinearMap.lipschitzWith.isBounded_image hΩ_b
+  have hfL_c : ContinuousOn (L ∘ f ∘ L.symm) (closure (L.symm ⁻¹' Ω)) :=
+    L.continuous.comp_continuousOn (hf_c.comp L.symm.continuous.continuousOn
+      fun _ h ↦ L.symm.continuous.closure_preimage_subset Ω h)
+  have hfrL : ∀ w ∈ frontier (L.symm ⁻¹' Ω), (L ∘ f ∘ L.symm) w ≠ L y := fun w hw heq ↦
+    hfr (L.symm w) (L.symm.continuous.frontier_preimage_subset Ω hw) (L.injective heq)
+  obtain ⟨δ₁, hδ₁, hgap₁⟩ := boundary_gap_fin hΩ_b hf_c hfr
+  obtain ⟨δ₂, hδ₂, hgap₂⟩ := boundary_gap_fin hΩL_b hfL_c hfrL
+  have hL_pos : 0 < max ‖L.toContinuousLinearMap‖ 1 := lt_of_lt_of_le zero_lt_one (le_max_right _ _)
+  have hLi_pos : 0 < max ‖L.symm.toContinuousLinearMap‖ 1 :=
+    lt_of_lt_of_le zero_lt_one (le_max_right _ _)
+  set r₁ : ℝ := δ₁ / 2
+  have hr₁ : 0 < r₁ := half_pos hδ₁
+  set r₂ : ℝ := min (δ₂ / 2) (r₁ / max ‖L.symm.toContinuousLinearMap‖ 1)
+  have hr₂ : 0 < r₂ := lt_min (half_pos hδ₂) (div_pos hr₁ hLi_pos)
+  set ε_g : ℝ := min (δ₁ / 2) ((δ₂ / 2) / max ‖L.toContinuousLinearMap‖ 1)
+  have hε_g : 0 < ε_g := lt_min (half_pos hδ₁) (div_pos (half_pos hδ₂) hL_pos)
+  obtain ⟨g, hg_c, hg_bd⟩ := exists_contDiff_approx_on_compact hΩ_b.isCompact_closure hf_c hε_g
+  let gL : (Fin n₁ → ℝ) → (Fin n₁ → ℝ) := L ∘ g ∘ L.symm
+  have hgL_c : ContDiff ℝ 2 gL :=
+    L.contDiff.comp ((hg_c.of_le (by simp)).comp L.symm.contDiff)
+  have hgL_bd : ∀ w ∈ closure (L.symm ⁻¹' Ω), ‖gL w - (L ∘ f ∘ L.symm) w‖ < δ₂ / 2 := fun w hw ↦ by
+    have h1 : gL w - (L ∘ f ∘ L.symm) w = L (g (L.symm w) - f (L.symm w)) := by
+      simp [gL, map_sub]
+    rw [h1]
+    have hx := hg_bd (L.symm w) (L.symm.continuous.closure_preimage_subset Ω hw)
+    calc ‖L (g (L.symm w) - f (L.symm w))‖
+        ≤ ‖L.toContinuousLinearMap‖ * ‖g (L.symm w) - f (L.symm w)‖ :=
+          L.toContinuousLinearMap.le_opNorm _
+      _ ≤ max ‖L.toContinuousLinearMap‖ 1 * ‖g (L.symm w) - f (L.symm w)‖ :=
+          mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg _)
+      _ < max ‖L.toContinuousLinearMap‖ 1 * ((δ₂ / 2) / max ‖L.toContinuousLinearMap‖ 1) :=
+          mul_lt_mul_of_pos_left (lt_of_lt_of_le hx (min_le_right _ _)) hL_pos
+      _ = δ₂ / 2 := mul_div_cancel₀ _ hL_pos.ne'
+  let ρ₂ := cubeBump (n := n₁) r₂ hr₂
+  have hρ₂ : SupportedInCube r₂ ρ₂ := cubeBump_supported hr₂
+  have hρ₂_int : ∫ w, ρ₂ w = 1 := cubeBump_integral hr₂
+  have hdet_ne : (L.symm.toContinuousLinearMap.toLinearMap).det ≠ 0 := by
+    have h1 : (L.toContinuousLinearMap.toLinearMap).det *
+        (L.symm.toContinuousLinearMap.toLinearMap).det = 1 := by
+      rw [← LinearMap.det_comp]
+      have : L.toContinuousLinearMap.toLinearMap.comp L.symm.toContinuousLinearMap.toLinearMap =
+          LinearMap.id := by ext x; simp
+      rw [this, LinearMap.det_id]
+    intro hz; rw [hz, mul_zero] at h1; exact zero_ne_one h1
+  let ρ₁ : (Fin n₁ → ℝ) → ℝ := fun z ↦ |(L.toContinuousLinearMap.toLinearMap).det| * ρ₂ (L z)
+  have hdetL_ne : (L.toContinuousLinearMap.toLinearMap).det ≠ 0 := by
+    have h1 : (L.toContinuousLinearMap.toLinearMap).det *
+        (L.symm.toContinuousLinearMap.toLinearMap).det = 1 := by
+      rw [← LinearMap.det_comp]
+      have : L.toContinuousLinearMap.toLinearMap.comp L.symm.toContinuousLinearMap.toLinearMap =
+          LinearMap.id := by ext x; simp
+      rw [this, LinearMap.det_id]
+    intro hz; rw [hz, zero_mul] at h1; exact zero_ne_one h1
+  have hρ₁_supp : SupportedInCube r₁ ρ₁ := by
+    refine ⟨contDiff_const.mul (hρ₂.1.comp L.contDiff), ?_, ?_⟩
+    · refine HasCompactSupport.of_support_subset_isCompact
+        (hρ₂.2.1.isCompact.image L.symm.continuous) fun z hz ↦ ?_
+      have hz2 : ρ₂ (L z) ≠ 0 := fun h0 ↦ hz (by simp [ρ₁, h0])
+      exact ⟨L z, subset_tsupport _ hz2, L.symm_apply_apply z⟩
+    · have hsub : Function.support ρ₁ ⊆ L.symm '' tsupport ρ₂ := fun z hz ↦
+        ⟨L z, subset_tsupport _ fun h0 ↦ hz (by simp [ρ₁, h0]), L.symm_apply_apply z⟩
+      have hcl : IsClosed (L.symm '' tsupport ρ₂) :=
+        (hρ₂.2.1.isCompact.image L.symm.continuous).isClosed
+      refine (closure_minimal hsub hcl).trans ?_
+      rintro _ ⟨w, hw, rfl⟩
+      rw [Metric.mem_ball, dist_zero_right]
+      have hw_b : ‖w‖ < r₂ := by simpa [Metric.mem_ball, dist_zero_right] using hρ₂.2.2 hw
+      calc ‖L.symm w‖ ≤ ‖L.symm.toContinuousLinearMap‖ * ‖w‖ :=
+            L.symm.toContinuousLinearMap.le_opNorm w
+        _ ≤ max ‖L.symm.toContinuousLinearMap‖ 1 * ‖w‖ :=
+            mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg _)
+        _ < max ‖L.symm.toContinuousLinearMap‖ 1 * (r₁ / max ‖L.symm.toContinuousLinearMap‖ 1) :=
+            mul_lt_mul_of_pos_left (lt_of_lt_of_le hw_b (min_le_right _ _)) hLi_pos
+        _ = r₁ := mul_div_cancel₀ _ hLi_pos.ne'
+  have hρ₁_int : ∫ z, ρ₁ z = 1 := by
+    have hcov := integral_image_eq_integral_abs_det_fderiv_smul volume
+      (s := Set.univ) (f := fun z ↦ L z) (f' := fun _ ↦ L.toContinuousLinearMap)
+      MeasurableSet.univ (fun x _ ↦ L.hasFDerivAt.hasFDerivWithinAt) L.injective.injOn ρ₂
+    have him : L '' Set.univ = Set.univ := Set.image_univ_of_surjective L.surjective
+    rw [him, setIntegral_univ, setIntegral_univ] at hcov
+    rw [← hρ₂_int, hcov]
+    exact integral_congr_ae (Eventually.of_forall fun x ↦ by
+      simp [ρ₁, smul_eq_mul, ContinuousLinearMap.det])
+  have hdet_conj : ∀ x : Fin n₁ → ℝ,
+      (jacMatrix gL (L x)).det = (jacMatrix g x).det := fun x ↦ by
+    have hdL : HasFDerivAt gL (L.toContinuousLinearMap.comp
+        ((fderiv ℝ g x).comp L.symm.toContinuousLinearMap)) (L x) := by
+      have hg_2 : ContDiff ℝ 2 g := hg_c.of_le (by simp)
+      have hg_d := (hg_2.differentiable (by norm_num) x).hasFDerivAt
+      have h1 : HasFDerivAt (fun w ↦ L (g (L.symm w))) _ (L x) := L.hasFDerivAt.comp (L x) (by
+        have hx0 : HasFDerivAt g (fderiv ℝ g x) (L.symm (L x)) := by
+          simpa only [L.symm_apply_apply] using hg_d
+        exact hx0.comp (L x) L.symm.hasFDerivAt)
+      exact h1
+    rw [jacMatrix_det_eq_fderiv_det hdL.differentiableAt, hdL.fderiv,
+      jacMatrix_det_eq_fderiv_det
+        ((hg_c.of_le (by simp) : ContDiff ℝ 2 g).differentiable (by norm_num) x)]
+    change (L.toContinuousLinearMap.toLinearMap.comp
+      ((fderiv ℝ g x).toLinearMap.comp L.symm.toContinuousLinearMap.toLinearMap)).det = _
+    rw [LinearMap.det_comp, LinearMap.det_comp]
+    have hmul : (L.toContinuousLinearMap.toLinearMap).det *
+        (L.symm.toContinuousLinearMap.toLinearMap).det = 1 := by
+      rw [← LinearMap.det_comp]
+      have : L.toContinuousLinearMap.toLinearMap.comp L.symm.toContinuousLinearMap.toLinearMap =
+          LinearMap.id := by ext z; simp
+      rw [this, LinearMap.det_id]
+    calc _ = ((L.toContinuousLinearMap.toLinearMap).det *
+          (L.symm.toContinuousLinearMap.toLinearMap).det) *
+            (fderiv ℝ g x).toLinearMap.det := by ring
+      _ = (fderiv ℝ g x).toLinearMap.det := by rw [hmul, one_mul]
+  have hvalL := brouwerDegFin_eq_heinzIntegral hΩL_o hΩL_b hfL_c hδ₂ hgap₂ hgL_c hgL_bd
+    ⟨hρ₂.1, hρ₂.2.1, hρ₂.2.2.trans (Metric.ball_subset_ball (min_le_left _ _))⟩ hρ₂_int
+  have hval := brouwerDegFin_eq_heinzIntegral hΩ_o hΩ_b hf_c hδ₁ hgap₁
+    (hg_c.of_le (by simp)) (fun x hx ↦ lt_of_lt_of_le (hg_bd x hx) (min_le_left _ _))
+    hρ₁_supp hρ₁_int
+  have hI_eq : heinzIntegral (L.symm ⁻¹' Ω) gL ρ₂ (L y) = heinzIntegral Ω g ρ₁ y := by
+    unfold heinzIntegral
+    have him : L.symm ⁻¹' Ω = L '' Ω := Set.ext fun z ↦
+      ⟨fun hz ↦ ⟨L.symm z, hz, L.apply_symm_apply z⟩,
+       fun ⟨v, hv, hve⟩ ↦ by simpa [← hve] using hv⟩
+    rw [him]
+    have hcov := integral_image_eq_integral_abs_det_fderiv_smul volume
+      (s := Ω) (f := fun x ↦ L x) (f' := fun _ ↦ L.toContinuousLinearMap)
+      hΩ_o.measurableSet (fun x _ ↦ L.hasFDerivAt.hasFDerivWithinAt) L.injective.injOn
+      (fun w ↦ (jacMatrix gL w).det * ρ₂ (gL w - L y))
+    rw [hcov]
+    refine setIntegral_congr_fun hΩ_o.measurableSet fun x _ ↦ ?_
+    have hsub : gL (L x) - L y = L (g x - y) := by simp [gL, map_sub]
+    rw [hdet_conj x, hsub, smul_eq_mul]
+    dsimp only [ρ₁]; rw [ContinuousLinearMap.det]; ring
+  exact_mod_cast (hvalL.trans (hI_eq.trans hval.symm))
+
+private lemma restrictSub_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {V : Submodule ℝ E} {K : E → E} {x : V} (h : K x.1 ∈ V) :
+    (restrictSub K x : E) = x.1 - K x.1 := by
+  have hm : x.1 - K x.1 ∈ V := sub_mem x.2 h
+  simp [restrictSub, hm]
+
+private lemma continuousOn_restrictSub {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {V : Submodule ℝ E} {Ω : Set E} {K : E → E}
+    (hK_c : ContinuousOn K (closure Ω)) (hK_V : ∀ x ∈ closure Ω, K x ∈ V) :
+    ContinuousOn (restrictSub (V := V) K) (closure (Subtype.val ⁻¹' Ω : Set V)) := by
+  rw [continuousOn_iff_continuous_domRestrict]
+  refine Continuous.subtype_mk ?_ _
+  have hc : Continuous (fun x : closure (Subtype.val ⁻¹' Ω : Set V) ↦
+      (x.1 : E) - K (x.1 : E)) :=
+    (continuous_subtype_val.comp continuous_subtype_val).sub
+      (hK_c.comp_continuous (continuous_subtype_val.comp continuous_subtype_val)
+        fun x ↦ continuous_subtype_val.closure_preimage_subset Ω x.2)
+  exact hc.congr fun x ↦
+    (restrictSub_eq (hK_V _ (continuous_subtype_val.closure_preimage_subset Ω x.2))).symm
+
+private lemma closure_preimage_val_subset {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {V : Submodule ℝ E} {Ω : Set E} {x : V}
+    (hx : x ∈ closure (Subtype.val ⁻¹' Ω : Set V)) : x.1 ∈ closure Ω :=
+  continuous_subtype_val.closure_preimage_subset Ω hx
+
+private lemma frontier_preimage_val_subset {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {V : Submodule ℝ E} {Ω : Set E} {x : V}
+    (hx : x ∈ frontier (Subtype.val ⁻¹' Ω : Set V)) : x.1 ∈ frontier Ω :=
+  continuous_subtype_val.frontier_preimage_subset Ω hx
 
 /-- **Canonical Heinz Brouwer Degree Family** on every real normed space `E`!
 Every single field of `BrouwerDegreeFamily E` is proved unconditionally (zero `sorry`, zero
@@ -2929,54 +3370,81 @@ noncomputable def heinzBrouwerDegreeFamily (E : Type*) [NormedAddCommGroup E] [N
     let e : V ≃L[ℝ] (Fin (Module.finrank ℝ V) → ℝ) :=
       (Module.finBasis ℝ V).equivFun.toContinuousLinearEquiv
     have hid : e ∘ id ∘ e.symm = id := funext fun z ↦ by simp
+    change brouwerDegFin (e ∘ id ∘ e.symm) _ _ = _
     rw [hid]
     exact brouwerDegFin_normalization_mem (hΩ_o.preimage e.symm.continuous)
-      (e.isBounded_image.mp (by simpa [Set.image_eq_preimage_of_inverse] using hΩ_b))
+      (by
+        have him : e.symm ⁻¹' Ω = e '' Ω := Set.ext fun z ↦
+          ⟨fun hz ↦ ⟨e.symm z, hz, e.apply_symm_apply z⟩,
+           fun ⟨v, hv, hve⟩ ↦ by simpa [← hve] using hv⟩
+        rw [him]
+        exact e.toContinuousLinearMap.lipschitzWith.isBounded_image hΩ_b)
       (by simpa using hy)
   normalization_not_mem V _ Ω y hΩ_o hΩ_b hy := by
     let e : V ≃L[ℝ] (Fin (Module.finrank ℝ V) → ℝ) :=
       (Module.finBasis ℝ V).equivFun.toContinuousLinearEquiv
     have hid : e ∘ id ∘ e.symm = id := funext fun z ↦ by simp
+    change brouwerDegFin (e ∘ id ∘ e.symm) _ _ = _
     rw [hid]
     exact brouwerDegFin_normalization_not_mem (hΩ_o.preimage e.symm.continuous)
-      (e.isBounded_image.mp (by simpa [Set.image_eq_preimage_of_inverse] using hΩ_b))
+      (by
+        have him : e.symm ⁻¹' Ω = e '' Ω := Set.ext fun z ↦
+          ⟨fun hz ↦ ⟨e.symm z, hz, e.apply_symm_apply z⟩,
+           fun ⟨v, hv, hve⟩ ↦ by simpa [← hve] using hv⟩
+        rw [him]
+        exact e.toContinuousLinearMap.lipschitzWith.isBounded_image hΩ_b)
       (fun hm ↦ hy (by
-        have := e.symm.continuous.closure_preimage_subset Ω hm
-        simpa using this))
+        have hcl : e.symm (e y) ∈ closure Ω := e.symm.continuous.closure_preimage_subset Ω hm
+        rwa [e.symm_apply_apply] at hcl))
   existence V _ f Ω y hΩ_o hΩ_b hf_c hfr hne := by
     let e : V ≃L[ℝ] (Fin (Module.finrank ℝ V) → ℝ) :=
       (Module.finBasis ℝ V).equivFun.toContinuousLinearEquiv
     obtain ⟨z, hz, hfz⟩ := brouwerDegFin_existence (hΩ_o.preimage e.symm.continuous)
-      (e.isBounded_image.mp (by simpa [Set.image_eq_preimage_of_inverse] using hΩ_b))
+      (by
+        have him : e.symm ⁻¹' Ω = e '' Ω := Set.ext fun z ↦
+          ⟨fun hz ↦ ⟨e.symm z, hz, e.apply_symm_apply z⟩,
+           fun ⟨v, hv, hve⟩ ↦ by simpa [← hve] using hv⟩
+        rw [him]
+        exact e.toContinuousLinearMap.lipschitzWith.isBounded_image hΩ_b)
       (e.continuous.comp_continuousOn (hf_c.comp e.symm.continuous.continuousOn
         fun _ h ↦ e.symm.continuous.closure_preimage_subset Ω h))
       (fun w hw heq ↦ hfr (e.symm w) (e.symm.continuous.frontier_preimage_subset Ω hw)
-        (e.injective (by simpa using heq)))
+        (e.injective (show e (f (e.symm w)) = e y from heq)))
       hne
-    exact ⟨e.symm z, hz, e.injective (by simpa using hfz)⟩
+    exact ⟨e.symm z, hz, e.injective (show e (f (e.symm z)) = e y from hfz)⟩
   additivity V _ f Ω Ω₁ Ω₂ y hΩ_o hΩ_b hΩ₁_o hΩ₂_o h1 h2 hdisj hf_c hsep := by
     let e : V ≃L[ℝ] (Fin (Module.finrank ℝ V) → ℝ) :=
       (Module.finBasis ℝ V).equivFun.toContinuousLinearEquiv
     exact brouwerDegFin_additivity (hΩ_o.preimage e.symm.continuous)
-      (e.isBounded_image.mp (by simpa [Set.image_eq_preimage_of_inverse] using hΩ_b))
+      (by
+        have him : e.symm ⁻¹' Ω = e '' Ω := Set.ext fun z ↦
+          ⟨fun hz ↦ ⟨e.symm z, hz, e.apply_symm_apply z⟩,
+           fun ⟨v, hv, hve⟩ ↦ by simpa [← hve] using hv⟩
+        rw [him]
+        exact e.toContinuousLinearMap.lipschitzWith.isBounded_image hΩ_b)
       (hΩ₁_o.preimage e.symm.continuous) (hΩ₂_o.preimage e.symm.continuous)
       (preimage_mono h1) (preimage_mono h2) (hdisj.preimage e.symm)
       (e.continuous.comp_continuousOn (hf_c.comp e.symm.continuous.continuousOn
         fun _ h ↦ e.symm.continuous.closure_preimage_subset Ω h))
       fun w hw heq ↦ hsep (e.symm w)
         ⟨e.symm.continuous.closure_preimage_subset Ω hw.1, hw.2⟩
-        (e.injective (by simpa using heq))
+        (e.injective (show e (f (e.symm w)) = e y from heq))
   homotopy V _ H Ω y hΩ_o hΩ_b hH_c hH_fr := by
     let e : V ≃L[ℝ] (Fin (Module.finrank ℝ V) → ℝ) :=
       (Module.finBasis ℝ V).equivFun.toContinuousLinearEquiv
     exact brouwerDegFin_homotopy (hΩ_o.preimage e.symm.continuous)
-      (e.isBounded_image.mp (by simpa [Set.image_eq_preimage_of_inverse] using hΩ_b))
+      (by
+        have him : e.symm ⁻¹' Ω = e '' Ω := Set.ext fun z ↦
+          ⟨fun hz ↦ ⟨e.symm z, hz, e.apply_symm_apply z⟩,
+           fun ⟨v, hv, hve⟩ ↦ by simpa [← hve] using hv⟩
+        rw [him]
+        exact e.toContinuousLinearMap.lipschitzWith.isBounded_image hΩ_b)
       (e.continuous.comp_continuousOn
         (hH_c.comp (continuous_fst.prodMk (e.symm.continuous.comp continuous_snd)).continuousOn
           fun _ hp ↦ ⟨hp.1, e.symm.continuous.closure_preimage_subset Ω hp.2⟩))
       fun t ht w hw heq ↦ hH_fr t ht (e.symm w)
         (e.symm.continuous.frontier_preimage_subset Ω hw)
-        (e.injective (by simpa using heq))
+        (e.injective (show e (H (t, e.symm w)) = e y from heq))
   reduction V W _ _ hVW Ω K y hyV hΩ_o hΩ_b hK_c hK_V hfr := by
     let k := Module.finrank ℝ V
     let eV : V ≃L[ℝ] (Fin k → ℝ) := (Module.finBasis ℝ V).equivFun.toContinuousLinearEquiv
@@ -2994,7 +3462,7 @@ noncomputable def heinzBrouwerDegreeFamily (E : Type*) [NormedAddCommGroup E] [N
     let eSplit : W ≃ₗ[ℝ] (Fin k → ℝ) × (Fin m → ℝ) :=
       (Submodule.prodEquivOfIsCompl V' U hcompl).symm.trans
         (LinearEquiv.prodCongr (eVV'.symm.trans eV.toLinearEquiv) eU.toLinearEquiv)
-    let eApp : (Fin k → ℝ) × (Fin m → ℝ) ≃ₗ[ℝ] (Fin (k + m) → ℝ) :=
+    let eApp : ((Fin k → ℝ) × (Fin m → ℝ)) ≃ₗ[ℝ] (Fin (k + m) → ℝ) :=
       { toFun := fun p ↦ Fin.append p.1 p.2
         invFun := fun z ↦ (fun i ↦ z (Fin.castAdd m i), fun j ↦ z (Fin.natAdd k j))
         map_add' := fun p q ↦ funext fun r ↦ Fin.addCases (fun i ↦ by simp [Fin.append_left])
@@ -3019,7 +3487,7 @@ noncomputable def heinzBrouwerDegreeFamily (E : Type*) [NormedAddCommGroup E] [N
           ⟨y, hVW hyV⟩) = (yV, 0)
         have hsum : (Submodule.prodEquivOfIsCompl V' U hcompl) (eVV' ⟨y, hyV⟩, 0) = ⟨y, hVW hyV⟩ :=
           by simp [eVV']
-        rw [← hsum, LinearEquiv.symm_apply_apply]; rfl
+        rw [← hsum, LinearEquiv.symm_apply_apply]; simp [yV]
       change eApp (eSplit ⟨y, hVW hyV⟩) = Fin.append yV 0
       rw [this]; rfl
     have hsplit_inv : ∀ (x : Fin k → ℝ) (v : Fin m → ℝ),
@@ -3034,24 +3502,26 @@ noncomputable def heinzBrouwerDegreeFamily (E : Type*) [NormedAddCommGroup E] [N
     have hΩV_b : Bornology.IsBounded ΩV :=
       (Metric.isBounded_iff_subset_closedBall 0).mpr (by
         obtain ⟨R, hR⟩ := hΩ_b.subset_closedBall (0 : E)
-        exact ⟨‖eV‖ * max R 0, fun z hz ↦ by
+        exact ⟨‖eV.toContinuousLinearMap‖ * max R 0, fun z hz ↦ by
           rw [Metric.mem_closedBall, dist_zero_right]
           have : ‖(eV.symm z : E)‖ ≤ R := by
             simpa [Metric.mem_closedBall, dist_zero_right] using hR hz
           calc ‖z‖ = ‖eV (eV.symm z)‖ := by simp
-            _ ≤ ‖eV‖ * ‖eV.symm z‖ := eV.le_opNorm _
-            _ ≤ ‖eV‖ * max R 0 := mul_le_mul_of_nonneg_left (this.trans (le_max_left _ _))
+            _ ≤ ‖eV.toContinuousLinearMap‖ * ‖eV.symm z‖ := eV.toContinuousLinearMap.le_opNorm _
+            _ ≤ ‖eV.toContinuousLinearMap‖ * max R 0 :=
+                mul_le_mul_of_nonneg_left (this.trans (le_max_left _ _))
                 (norm_nonneg _)⟩)
     have hΩW_b : Bornology.IsBounded ΩW :=
       (Metric.isBounded_iff_subset_closedBall 0).mpr (by
         obtain ⟨R, hR⟩ := hΩ_b.subset_closedBall (0 : E)
-        exact ⟨‖eW‖ * max R 0, fun z hz ↦ by
+        exact ⟨‖eW.toContinuousLinearMap‖ * max R 0, fun z hz ↦ by
           rw [Metric.mem_closedBall, dist_zero_right]
           have : ‖(eW.symm z : E)‖ ≤ R := by
             simpa [Metric.mem_closedBall, dist_zero_right] using hR hz
           calc ‖z‖ = ‖eW (eW.symm z)‖ := by simp
-            _ ≤ ‖eW‖ * ‖eW.symm z‖ := eW.le_opNorm _
-            _ ≤ ‖eW‖ * max R 0 := mul_le_mul_of_nonneg_left (this.trans (le_max_left _ _))
+            _ ≤ ‖eW.toContinuousLinearMap‖ * ‖eW.symm z‖ := eW.toContinuousLinearMap.le_opNorm _
+            _ ≤ ‖eW.toContinuousLinearMap‖ * max R 0 :=
+                mul_le_mul_of_nonneg_left (this.trans (le_max_left _ _))
                 (norm_nonneg _)⟩)
     have hfV_c : ContinuousOn fV (closure ΩV) :=
       eV.continuous.comp_continuousOn ((continuousOn_restrictSub hK_c hK_V).comp
@@ -3075,7 +3545,12 @@ noncomputable def heinzBrouwerDegreeFamily (E : Type*) [NormedAddCommGroup E] [N
       change eW (restrictSub (V := W) K (eW.symm z)) = _
       rw [heq_sub, map_sub, eW.apply_symm_apply]
       have h2 : eW (eVV' ⟨K (eW.symm z).1, hK_v⟩) =
-          Fin.append (eV ⟨K (eW.symm z).1, hK_v⟩) 0 := rfl
+          Fin.append (eV ⟨K (eW.symm z).1, hK_v⟩) 0 := by
+        have hs : (Submodule.prodEquivOfIsCompl V' U hcompl)
+            (eVV' ⟨K (eW.symm z).1, hK_v⟩, 0) = eVV' ⟨K (eW.symm z).1, hK_v⟩ := by simp
+        change eApp ((LinearEquiv.prodCongr _ _) ((Submodule.prodEquivOfIsCompl V' U hcompl).symm
+          (eVV' ⟨K (eW.symm z).1, hK_v⟩))) = _
+        rw [← hs, LinearEquiv.symm_apply_apply]; simp [eApp]
       rw [h2]; funext r
       refine Fin.addCases (fun i ↦ by simp [Fin.append_left])
         (fun j ↦ by simp [Fin.append_right]) r
@@ -3103,7 +3578,7 @@ noncomputable def heinzBrouwerDegreeFamily (E : Type*) [NormedAddCommGroup E] [N
       by_contra hnot; exact hfrV x ⟨hx.1, by rwa [hΩV_o.interior_eq]⟩ hx.2
     have hS₁_c : IsCompact S₁ := by
       have hcl : IsClosed S₁ := by
-        refine isClosed_iff_forall_mem_of_tendsto (fun u a hu hlim ↦ ?_)
+        refine IsSeqClosed.isClosed (fun u a hu hlim ↦ ?_)
         have ha : a ∈ closure ΩV :=
           isClosed_closure.mem_of_tendsto hlim (Eventually.of_forall fun n ↦ (hu n).1)
         refine ⟨ha, tendsto_nhds_unique
@@ -3121,7 +3596,7 @@ noncomputable def heinzBrouwerDegreeFamily (E : Type*) [NormedAddCommGroup E] [N
             (fun p : (Fin k → ℝ) × (Fin m → ℝ) ↦ Fin.append p.1 p.2) ⁻¹' ΩW := fun x hx ↦ by
         have h0 : Fin.append x 0 ∈ ΩW := by
           change (eW.symm (Fin.append x 0)).1 ∈ Ω
-          rw [hsplit_inv x 0, map_zero, ZeroMemClass.coe_zero, add_zero]
+          rw [hsplit_inv x 0, map_zero]; simp only [ZeroMemClass.coe_zero, add_zero]
           exact hS₁_sub hx
         obtain ⟨r, hr, hsub⟩ := Metric.isOpen_iff.mp
           (hΩW_o.preimage eApp.toContinuousLinearEquiv.continuous) (x, 0) h0
@@ -3157,10 +3632,11 @@ noncomputable def heinzBrouwerDegreeFamily (E : Type*) [NormedAddCommGroup E] [N
       (hO₁_o.prod hO₂_o)
     have hO₁_sub : O₁ ⊆ ΩV := by
       rintro z hz; obtain ⟨x, hx, hzx⟩ := mem_iUnion₂.mp hz
-      have := hthick_sub x hx (⟨Metric.ball_subset_closedBall (Metric.ball_subset_ball
-        (half_le_self hε_v.le) hzx), Metric.mem_closedBall_self hε_v.le⟩)
+      have := hthick_sub x hx (a := (z, (0 : Fin m → ℝ)))
+        ⟨Metric.ball_subset_closedBall (Metric.ball_subset_ball (half_le_self hε_v.le) hzx),
+          Metric.mem_closedBall_self hε_v.le⟩
       change (eW.symm (Fin.append z 0)).1 ∈ Ω at this
-      rw [hsplit_inv z 0, map_zero, ZeroMemClass.coe_zero, add_zero] at this
+      rw [hsplit_inv z 0, map_zero] at this; simp only [ZeroMemClass.coe_zero, add_zero] at this
       exact this
     have hP_sub : P ⊆ ΩW := by
       rintro _ ⟨⟨z, v⟩, ⟨hz, hv⟩, rfl⟩
@@ -3170,38 +3646,37 @@ noncomputable def heinzBrouwerDegreeFamily (E : Type*) [NormedAddCommGroup E] [N
           Metric.ball_subset_closedBall (Metric.ball_subset_ball (half_le_self hε_v.le) hv)⟩
     have hP_cl_sub : closure P ⊆ ΩW := by
       have hcl_eq : closure P = eApp '' (closure O₁ ×ˢ closure O₂) := by
+        change closure (eApp.toContinuousLinearEquiv.toHomeomorph '' (O₁ ×ˢ O₂)) =
+          eApp.toContinuousLinearEquiv.toHomeomorph '' (closure O₁ ×ˢ closure O₂)
         rw [← eApp.toContinuousLinearEquiv.toHomeomorph.image_closure, closure_prod_eq]
       rw [hcl_eq]
       rintro _ ⟨⟨z, v⟩, ⟨hz, hv⟩, rfl⟩
       have hS₁_cb : closure O₁ ⊆ ⋃ x ∈ S₁, Metric.closedBall x (ε_v / 2) := by
-        have hcl_u : IsClosed (⋃ x ∈ S₁, Metric.closedBall x (ε_v / 2)) := by
-          have : (⋃ x ∈ S₁, Metric.closedBall x (ε_v / 2)) =
-              (fun z ↦ Metric.infDist z S₁) ⁻¹' Iic (ε_v / 2) := by
-            ext z; simp only [mem_iUnion₂, Metric.mem_closedBall, mem_preimage, mem_Iic]
-            by_cases hne : S₁.Nonempty
-            · constructor
-              · rintro ⟨x, hx, hdx⟩
-                exact (Metric.infDist_le_dist_of_mem hx).trans hdx
+        by_cases hne : S₁.Nonempty
+        · have hcl_u : IsClosed (⋃ x ∈ S₁, Metric.closedBall x (ε_v / 2)) := by
+            have heq_u : (⋃ x ∈ S₁, Metric.closedBall x (ε_v / 2)) =
+                {z | Metric.infDist z S₁ ≤ ε_v / 2} := by
+              ext z; simp only [mem_iUnion, Metric.mem_closedBall, mem_ofPred_eq]
+              constructor
+              · rintro ⟨x, hx, hzx⟩
+                exact (Metric.infDist_le_dist_of_mem hx).trans hzx
               · intro hle
                 obtain ⟨x, hx, hmin⟩ := hS₁_c.exists_isMinOn hne
                   (continuous_const.dist continuous_id).continuousOn
                 refine ⟨x, hx, ?_⟩
-                rw [dist_comm]
-                calc dist x z = Metric.infDist z S₁ := by
-                      refine le_antisymm ?_ (Metric.infDist_le_dist_of_mem hx |> fun h ↦ by
-                        rwa [dist_comm] at h)
-                      exact (Metric.le_infDist hne).mpr fun w hw ↦ by
-                        have := hmin hw; rwa [dist_comm z x, dist_comm z w] at this
-                  _ ≤ ε_v / 2 := hle
-            · simp [Set.not_nonempty_iff_eq_empty.mp hne]
-          rw [this]
-          exact isClosed_Iic.preimage (Metric.continuous_infDist_pt S₁)
-        exact closure_minimal (iUnion₂_mono fun _ _ ↦ Metric.ball_subset_closedBall) hcl_u
+                rw [show dist z x = Metric.infDist z S₁ from
+                  le_antisymm ((Metric.le_infDist hne).mpr fun w hw ↦ hmin hw)
+                    (Metric.infDist_le_dist_of_mem hx)]
+                exact hle
+            rw [heq_u]; exact isClosed_Iic.preimage (Metric.continuous_infDist_pt S₁)
+          exact closure_minimal (iUnion₂_mono fun _ _ ↦ Metric.ball_subset_closedBall) hcl_u
+        · have hO1_e : O₁ = ∅ := by simp [O₁, Set.not_nonempty_iff_eq_empty.mp hne]
+          simp [hO1_e]
       obtain ⟨x, hx, hzx⟩ := mem_iUnion₂.mp (hS₁_cb hz)
       exact hthick_sub x hx
         ⟨Metric.closedBall_subset_closedBall (half_le_self hε_v.le) hzx,
-          (Metric.closure_ball_subset_closedBall hv).trans
-            (Metric.closedBall_subset_closedBall (half_le_self hε_v.le))⟩
+          Metric.closedBall_subset_closedBall (half_le_self hε_v.le)
+            (Metric.closure_ball_subset_closedBall hv)⟩
     -- Step 3: Excision on `ΩV` (`O₁ ⊆ ΩV`) and `ΩW` (`P ⊆ ΩW`).
     have hexcV : brouwerDegFin fV ΩV yV = brouwerDegFin fV O₁ yV := by
       have := brouwerDegFin_additivity hΩV_o hΩV_b hO₁_o isOpen_empty hO₁_sub (empty_subset _)
@@ -3217,8 +3692,9 @@ noncomputable def heinzBrouwerDegreeFamily (E : Type*) [NormedAddCommGroup E] [N
         (disjoint_empty _) hfW_c fun z hz heq ↦ by
           have hcl := closure_preimage_val_subset
             (eW.symm.continuous.closure_preimage_subset _ hz.1)
-          have heq' := hproj_K' z hz.1 ▸ heq
-          rw [hyW_eq] at heq'
+          have heq' : Fin.append ((fun i ↦ z (Fin.castAdd m i)) -
+              eV ⟨K (eW.symm z).1, hK_V _ hcl⟩) (fun j ↦ z (Fin.natAdd k j)) =
+              Fin.append yV 0 := (hproj_K' z hz.1).symm.trans (heq.trans hyW_eq)
           have hv0 : (fun j ↦ z (Fin.natAdd k j)) = 0 :=
             funext fun j ↦ by
               have := congrFun heq' (Fin.natAdd k j)
@@ -3229,7 +3705,7 @@ noncomputable def heinzBrouwerDegreeFamily (E : Type*) [NormedAddCommGroup E] [N
               (fun j ↦ by simp [Fin.append_right, congrFun hv0 j]) r
           have hx_cl : x ∈ closure ΩV := by
             have hz_w : (eW.symm z).1 = (eV.symm x).1 := by
-              rw [hz_eq, hsplit_inv, map_zero, ZeroMemClass.coe_zero, add_zero]
+              rw [hz_eq, hsplit_inv, map_zero]; simp
             have hclV : (eV.symm x).1 ∈ closure Ω := by rwa [← hz_w]
             refine subset_closure ?_
             change (eV.symm x).1 ∈ Ω
@@ -3238,10 +3714,10 @@ noncomputable def heinzBrouwerDegreeFamily (E : Type*) [NormedAddCommGroup E] [N
             have hx_eq : x - eV ⟨K (eW.symm z).1, hK_V _ hcl⟩ = yV :=
               funext fun i ↦ by simpa [x, Fin.append_left] using hfx (Fin.castAdd m i)
             exact hfr (eV.symm x).1 ⟨hclV, by rwa [hΩ_o.interior_eq]⟩
-              (by simpa [hz_w] using congrArg (fun u ↦ (eV.symm u).1) hx_eq)
+              (by simpa [hz_w, yV] using congrArg (fun u ↦ (eV.symm u).1) hx_eq)
           have hfx_eq : fV x = yV := by
             have hz_w : (eW.symm z).1 = (eV.symm x).1 := by
-              rw [hz_eq, hsplit_inv, map_zero, ZeroMemClass.coe_zero, add_zero]
+              rw [hz_eq, hsplit_inv, map_zero]; simp
             have hK_v : K (eV.symm x).1 ∈ V := hK_V _ (by rw [← hz_w]; exact hcl)
             have hx_eq : x - eV ⟨K (eW.symm z).1, hK_V _ hcl⟩ = yV :=
               funext fun i ↦ by
@@ -3267,13 +3743,14 @@ noncomputable def heinzBrouwerDegreeFamily (E : Type*) [NormedAddCommGroup E] [N
       let x := fun i ↦ z (Fin.castAdd m i)
       let v := fun j ↦ z (Fin.natAdd k j)
       let w : Fin (k + m) → ℝ := Fin.append x (p.1 • v)
-      if hcl : (eW.symm w).1 ∈ closure Ω then
-        Fin.append (x - eV ⟨K (eW.symm w).1, hK_V _ hcl⟩) v
-      else Fin.append x v
+      @dite _ ((eW.symm w).1 ∈ closure Ω) (Classical.propDecidable _) (fun hcl ↦
+        Fin.append (x - eV ⟨K (eW.symm w).1, hK_V _ hcl⟩) v) (fun _ ↦ Fin.append x v)
     have hH_cl : ∀ t ∈ Icc (0 : ℝ) 1, ∀ z ∈ closure P,
         (eW.symm (Fin.append (fun i ↦ z (Fin.castAdd m i))
           (t • fun j ↦ z (Fin.natAdd k j)))).1 ∈ closure Ω := fun t ht z hz ↦ by
       have hcl_eq : closure P = eApp '' (closure O₁ ×ˢ closure O₂) := by
+        change closure (eApp.toContinuousLinearEquiv.toHomeomorph '' (O₁ ×ˢ O₂)) =
+          eApp.toContinuousLinearEquiv.toHomeomorph '' (closure O₁ ×ˢ closure O₂)
         rw [← eApp.toContinuousLinearEquiv.toHomeomorph.image_closure, closure_prod_eq]
       rw [hcl_eq] at hz
       obtain ⟨⟨x, v⟩, ⟨hx, hv⟩, rfl⟩ := hz
@@ -3284,54 +3761,46 @@ noncomputable def heinzBrouwerDegreeFamily (E : Type*) [NormedAddCommGroup E] [N
         have h2 : ‖t • v‖ ≤ ε_v / 2 := by
           rw [norm_smul, Real.norm_of_nonneg ht.1]
           exact mul_le_of_le_one_left (norm_nonneg _) ht.2 |>.trans h1
-        have hmem : Fin.append x (t • v) ∈ closure P := by
-          rw [hcl_eq]
-          refine ⟨(x, t • v), ⟨hx, ?_⟩, rfl⟩
-          rw [Metric.closure_ball _ (half_pos hε_v).ne', Metric.mem_closedBall, dist_zero_right]
-          exact h2
-        exact by
-          rw [Metric.closure_ball _ (half_pos hε_v).ne', Metric.mem_closedBall, dist_zero_right]
-          exact h2
+        rw [show O₂ = Metric.ball (0 : Fin m → ℝ) (ε_v / 2) from rfl,
+          closure_ball (0 : Fin m → ℝ) (half_pos hε_v).ne', Metric.mem_closedBall, dist_zero_right]
+        exact h2
       have hmem : Fin.append x (t • v) ∈ closure P := by
         rw [hcl_eq]; exact ⟨(x, t • v), ⟨hx, htv⟩, rfl⟩
       have heq_l : (fun i ↦ eApp (x, v) (Fin.castAdd m i)) = x :=
         funext fun i ↦ Fin.append_left _ _ i
       have heq_r : (fun j ↦ eApp (x, v) (Fin.natAdd k j)) = v :=
         funext fun j ↦ Fin.append_right _ _ j
-      exact subset_closure (by simpa [heq_l, heq_r] using hP_cl_sub hmem)
+      have hm : Fin.append x (t • v) ∈ ΩW := hP_cl_sub hmem
+      exact subset_closure (by simpa [ΩW, heq_l, heq_r] using hm)
     have hH_c : ContinuousOn H (Icc (0 : ℝ) 1 ×ˢ closure P) := by
-      have hraw : ContinuousOn (fun p : ℝ × (Fin (k + m) → ℝ) ↦
-          eApp ((fun i ↦ p.2 (Fin.castAdd m i)) -
-            eV ⟨K (eW.symm (Fin.append (fun i ↦ p.2 (Fin.castAdd m i))
-              (p.1 • fun j ↦ p.2 (Fin.natAdd k j)))).1,
-              if h : _ then hK_V _ h else V.zero_mem⟩,
-            fun j ↦ p.2 (Fin.natAdd k j))) (Icc (0 : ℝ) 1 ×ˢ closure P) := by
-        -- Use `continuousOn_iff_continuous_restrict` cleanly.
-        have hw_c : Continuous (fun p : ℝ × (Fin (k + m) → ℝ) ↦
-            (eW.symm (Fin.append (fun i ↦ p.2 (Fin.castAdd m i))
-              (p.1 • fun j ↦ p.2 (Fin.natAdd k j)))).1) :=
-          continuous_subtype_val.comp (eW.symm.continuous.comp
-            (eApp.toContinuousLinearEquiv.continuous.comp
-              ((continuous_pi fun i ↦ (continuous_apply _).comp continuous_snd).prodMk
-                (continuous_fst.smul
-                  (continuous_pi fun j ↦ (continuous_apply _).comp continuous_snd)))))
-        have hK_p : ContinuousOn (fun p : ℝ × (Fin (k + m) → ℝ) ↦
-            K (eW.symm (Fin.append (fun i ↦ p.2 (Fin.castAdd m i))
-              (p.1 • fun j ↦ p.2 (Fin.natAdd k j)))).1)
-            (Icc (0 : ℝ) 1 ×ˢ closure P) :=
-          hK_c.comp hw_c.continuousOn fun p hp ↦ hH_cl p.1 hp.1 p.2 hp.2
-        have hKV_c : ContinuousOn (fun p : ℝ × (Fin (k + m) → ℝ) ↦
-            (⟨K (eW.symm (Fin.append (fun i ↦ p.2 (Fin.castAdd m i))
-              (p.1 • fun j ↦ p.2 (Fin.natAdd k j)))).1,
-              if h : _ then hK_V _ h else by exact V.zero_mem⟩ : V))
-            (Icc (0 : ℝ) 1 ×ˢ closure P) :=
-          ContinuousOn.subtype_mk hK_p _
-        exact eApp.toContinuousLinearEquiv.continuous.comp_continuousOn
-          (((continuous_pi fun i ↦ (continuous_apply _).comp continuous_snd).continuousOn.sub
-            (eV.continuous.comp_continuousOn hKV_c)).prodMk
-            (continuous_pi fun j ↦ (continuous_apply _).comp continuous_snd).continuousOn)
-      exact hraw.congr fun p hp ↦ by
-        simp [H, hH_cl p.1 hp.1 p.2 hp.2]
+      have hfst_c : Continuous (fun p : ℝ × (Fin (k + m) → ℝ) ↦
+          fun i : Fin k ↦ p.2 (Fin.castAdd m i)) :=
+        continuous_pi fun i ↦ (continuous_apply (Fin.castAdd m i)).comp continuous_snd
+      have hsnd_c : Continuous (fun p : ℝ × (Fin (k + m) → ℝ) ↦
+          fun j : Fin m ↦ p.2 (Fin.natAdd k j)) :=
+        continuous_pi fun j ↦ (continuous_apply (Fin.natAdd k j)).comp continuous_snd
+      have hpair_c : Continuous (fun p : ℝ × (Fin (k + m) → ℝ) ↦
+          eApp (fun i ↦ p.2 (Fin.castAdd m i), p.1 • fun j ↦ p.2 (Fin.natAdd k j))) :=
+        eApp.toContinuousLinearEquiv.continuous.comp (hfst_c.prodMk (continuous_fst.smul hsnd_c))
+      have hw_c : Continuous (fun p : ℝ × (Fin (k + m) → ℝ) ↦
+          (eW.symm (Fin.append (fun i ↦ p.2 (Fin.castAdd m i))
+            (p.1 • fun j ↦ p.2 (Fin.natAdd k j)))).1) :=
+        continuous_subtype_val.comp (eW.symm.continuous.comp hpair_c)
+      rw [continuousOn_iff_continuous_domRestrict]
+      have hsub_c : Continuous (fun p : (Icc (0 : ℝ) 1 ×ˢ closure P : Set _) ↦
+          ((fun i ↦ p.1.2 (Fin.castAdd m i)) -
+            eV ⟨K (eW.symm (Fin.append (fun i ↦ p.1.2 (Fin.castAdd m i))
+              (p.1.1 • fun j ↦ p.1.2 (Fin.natAdd k j)))).1,
+              hK_V _ (hH_cl p.1.1 p.2.1 p.1.2 p.2.2)⟩,
+            fun j ↦ p.1.2 (Fin.natAdd k j))) :=
+        ((hfst_c.comp continuous_subtype_val).sub
+          (eV.continuous.comp (Continuous.subtype_mk
+            (hK_c.comp_continuous (hw_c.comp continuous_subtype_val)
+              fun p ↦ hH_cl p.1.1 p.2.1 p.1.2 p.2.2) _))).prodMk
+          (hsnd_c.comp continuous_subtype_val)
+      refine (eApp.toContinuousLinearEquiv.continuous.comp hsub_c).congr fun p ↦ ?_
+      change Fin.append _ _ = H p.1
+      simp only [H, hH_cl p.1.1 p.2.1 p.1.2 p.2.2, ↓reduceDIte]
     have hH_fr : ∀ t ∈ Icc (0 : ℝ) 1, ∀ z ∈ frontier P, H (t, z) ≠ yW := fun t ht z hz heq ↦ by
       have hcl := hH_cl t ht z (frontier_subset_closure hz)
       simp only [H, hcl, ↓reduceDIte, hyW_eq] at heq
@@ -3343,17 +3812,20 @@ noncomputable def heinzBrouwerDegreeFamily (E : Type*) [NormedAddCommGroup E] [N
           (fun j ↦ by simp [Fin.append_right, congrFun hv0 j]) r
       have hx_cl : x ∈ closure O₁ := by
         have hcl_eq : closure P = eApp '' (closure O₁ ×ˢ closure O₂) := by
+          change closure (eApp.toContinuousLinearEquiv.toHomeomorph '' (O₁ ×ˢ O₂)) =
+            eApp.toContinuousLinearEquiv.toHomeomorph '' (closure O₁ ×ˢ closure O₂)
           rw [← eApp.toContinuousLinearEquiv.toHomeomorph.image_closure, closure_prod_eq]
         obtain ⟨⟨x', v'⟩, ⟨hx', _⟩, hxz⟩ := hcl_eq ▸ frontier_subset_closure hz
         have : x = x' := funext fun i ↦ by
-          change eApp (x', v') (Fin.castAdd m i) = x' i; simp [eApp, Fin.append_left]
+          have hx' := congrFun hxz (Fin.castAdd m i)
+          simpa [x, eApp, Fin.append_left] using hx'.symm
         rwa [this]
       have hfx : fV x = yV := by
         have h1 : x - eV ⟨K (eW.symm (Fin.append x (t • fun j ↦ z (Fin.natAdd k j)))).1,
             hK_V _ hcl⟩ = yV :=
           funext fun i ↦ by simpa [x, Fin.append_left] using congrFun heq (Fin.castAdd m i)
         have hwx : (eW.symm (Fin.append x (t • fun j ↦ z (Fin.natAdd k j)))).1 = (eV.symm x).1 := by
-          rw [hv0, smul_zero, hsplit_inv, map_zero, ZeroMemClass.coe_zero, add_zero]
+          rw [hv0, smul_zero, hsplit_inv, map_zero]; simp
         have hK_v : K (eV.symm x).1 ∈ V := hK_V _ (by rw [← hwx]; exact hcl)
         have h2 : (restrictSub (V := V) K (eV.symm x)).1 = (eV.symm x).1 - K (eV.symm x).1 :=
           restrictSub_eq hK_v
@@ -3370,57 +3842,39 @@ noncomputable def heinzBrouwerDegreeFamily (E : Type*) [NormedAddCommGroup E] [N
     have hH0 : brouwerDegFin (fun z ↦ H (0, z)) P yW = brouwerDegFin fP P yW := by
       have heq_on : Set.EqOn (fun z ↦ H (0, z)) fP (closure P) := fun z hz ↦ by
         have hcl := hH_cl 0 ⟨le_rfl, zero_le_one⟩ z hz
-        simp only [H, hcl, ↓reduceDIte, zero_smul, fP]
+        rw [zero_smul] at hcl
+        simp only [H, zero_smul, hcl, ↓reduceDIte, fP]
         set x : Fin k → ℝ := fun i ↦ z (Fin.castAdd m i)
         have hwx : (eW.symm (Fin.append x 0)).1 = (eV.symm x).1 := by
-          rw [hsplit_inv, map_zero, ZeroMemClass.coe_zero, add_zero]
+          rw [hsplit_inv, map_zero]; simp
         have hK_v : K (eV.symm x).1 ∈ V := hK_V _ (by rw [← hwx]; exact hcl)
         have h2 : (restrictSub (V := V) K (eV.symm x)).1 = (eV.symm x).1 - K (eV.symm x).1 :=
           restrictSub_eq hK_v
         have hfV_x : fV x = x - eV ⟨K (eW.symm (Fin.append x 0)).1, hK_V _ hcl⟩ := by
-          apply eV.symm.injective; apply Subtype.ext; simp [fV, h2, hwx]
+          apply eV.symm.injective; apply Subtype.ext
+          change (eV.symm (eV (restrictSub (V := V) K (eV.symm x)))).1 =
+            (eV.symm (x - eV ⟨K (eW.symm (Fin.append x 0)).1, hK_V _ hcl⟩)).1
+          rw [eV.symm_apply_apply, map_sub, eV.symm_apply_apply, Submodule.coe_sub, h2]
+          dsimp only; rw [hwx]
         rw [hfV_x]
-      have htmp := brouwerDegFin_homotopy (H := fun p ↦ (1 - p.1) • H (0, p.2) + p.1 • fP p.2)
-        hP_o hP_b
-        (((continuous_const.sub continuous_fst).continuousOn.smul
-          (hH_c.comp (continuous_const.prodMk continuous_snd).continuousOn
-            fun _ hp ↦ ⟨⟨le_rfl, zero_le_one⟩, hp.2⟩)).add
-          (continuous_fst.continuousOn.smul
-            ((eApp.toContinuousLinearEquiv.continuous.comp_continuousOn
-              ((hfV_c.comp (continuous_pi fun i ↦ continuous_apply _).continuousOn
-                fun z hz ↦ by
-                  have hcl_eq : closure P = eApp '' (closure O₁ ×ˢ closure O₂) := by
-                    rw [← eApp.toContinuousLinearEquiv.toHomeomorph.image_closure, closure_prod_eq]
-                  obtain ⟨⟨x', v'⟩, ⟨hx', _⟩, rfl⟩ := hcl_eq ▸ hz
-                  simpa [eApp, Fin.append_left] using closure_mono hO₁_sub hx').prodMk
-                (continuous_pi fun j ↦ continuous_apply _).continuousOn)).comp
-              continuous_snd.continuousOn fun _ hp ↦ hp.2)))
-        fun t ht z hz heq ↦ by
-          have h0_eq : H (0, z) = fP z := heq_on (frontier_subset_closure hz)
-          rw [h0_eq, show (1 - t) • fP z + t • fP z = fP z by simp [sub_smul]] at heq
-          exact hH_fr 0 ⟨le_rfl, zero_le_one⟩ z hz (h0_eq.trans heq)
-      simpa using htmp
+      exact brouwerDegFin_congr hP_o hP_b
+        (hH_c.comp (continuous_const.prodMk continuous_id).continuousOn
+          fun _ hz ↦ ⟨⟨le_rfl, zero_le_one⟩, hz⟩)
+        (hH_fr 0 ⟨le_rfl, zero_le_one⟩) heq_on
     have hH1 : brouwerDegFin (fun z ↦ H (1, z)) P yW = brouwerDegFin fW P yW := by
       have heq_on : Set.EqOn (fun z ↦ H (1, z)) fW (closure P) := fun z hz ↦ by
         have hcl := hH_cl 1 ⟨zero_le_one, le_rfl⟩ z hz
+        rw [one_smul] at hcl
         have hzw : Fin.append (fun i ↦ z (Fin.castAdd m i))
-            ((1 : ℝ) • fun j ↦ z (Fin.natAdd k j)) = z := funext fun r ↦
+            (fun j ↦ z (Fin.natAdd k j)) = z := funext fun r ↦
           Fin.addCases (fun i ↦ by simp [Fin.append_left]) (fun j ↦ by simp [Fin.append_right]) r
-        simp only [H, hcl, ↓reduceDIte, hzw]
+        rw [hzw] at hcl
+        simp only [H, one_smul, hzw, hcl, ↓reduceDIte]
         exact (hproj_K' z (subset_closure (hP_cl_sub hz))).symm
-      have htmp := brouwerDegFin_homotopy (H := fun p ↦ (1 - p.1) • H (1, p.2) + p.1 • fW p.2)
-        hP_o hP_b
-        (((continuous_const.sub continuous_fst).continuousOn.smul
-          (hH_c.comp (continuous_const.prodMk continuous_snd).continuousOn
-            fun _ hp ↦ ⟨⟨zero_le_one, le_rfl⟩, hp.2⟩)).add
-          (continuous_fst.continuousOn.smul
-            ((hfW_c.mono (subset_closure.comp hP_cl_sub)).comp
-              continuous_snd.continuousOn fun _ hp ↦ hp.2)))
-        fun t ht z hz heq ↦ by
-          have h1_eq : H (1, z) = fW z := heq_on (frontier_subset_closure hz)
-          rw [h1_eq, show (1 - t) • fW z + t • fW z = fW z by simp [sub_smul]] at heq
-          exact hH_fr 1 ⟨zero_le_one, le_rfl⟩ z hz (h1_eq.trans heq)
-      simpa using htmp
+      exact brouwerDegFin_congr hP_o hP_b
+        (hH_c.comp (continuous_const.prodMk continuous_id).continuousOn
+          fun _ hz ↦ ⟨⟨zero_le_one, le_rfl⟩, hz⟩)
+        (hH_fr 1 ⟨zero_le_one, le_rfl⟩) heq_on
     -- Step 5: Exact product reduction on `P = O₁ × O₂` via `heinz_integral_prod_id`!
     have hO₁_b : Bornology.IsBounded O₁ := hΩV_b.subset hO₁_sub
     have hfr_O₁ : ∀ x ∈ frontier O₁, fV x ≠ yV := fun x hx heq ↦
@@ -3430,25 +3884,35 @@ noncomputable def heinzBrouwerDegreeFamily (E : Type*) [NormedAddCommGroup E] [N
     have hfr_P : ∀ z ∈ frontier P, fP z ≠ yW := fun z hz heq ↦
       hH_fr 0 ⟨le_rfl, zero_le_one⟩ z hz (by
         have hcl := hH_cl 0 ⟨le_rfl, zero_le_one⟩ z (frontier_subset_closure hz)
-        simp only [H, hcl, ↓reduceDIte, zero_smul]
+        rw [zero_smul] at hcl
+        simp only [H, zero_smul, hcl, ↓reduceDIte]
         set x : Fin k → ℝ := fun i ↦ z (Fin.castAdd m i)
         have hwx : (eW.symm (Fin.append x 0)).1 = (eV.symm x).1 := by
-          rw [hsplit_inv, map_zero, ZeroMemClass.coe_zero, add_zero]
-        have hK_v : K (eV.symm x).1 ∈ V := hK_V _ (by rw [← hwx]; exact hcl)
+          rw [hsplit_inv, map_zero]; simp
+        have hK_v : K (eV.symm x).1 ∈ V := hK_V _ (hwx ▸ hcl)
         have h2 : (restrictSub (V := V) K (eV.symm x)).1 = (eV.symm x).1 - K (eV.symm x).1 :=
           restrictSub_eq hK_v
         have hfV_x : fV x = x - eV ⟨K (eW.symm (Fin.append x 0)).1, hK_V _ hcl⟩ := by
-          apply eV.symm.injective; apply Subtype.ext; simp [fV, h2, hwx]
-        simpa [fP, hfV_x] using heq)
+          apply eV.symm.injective; apply Subtype.ext
+          change (eV.symm (eV (restrictSub (V := V) K (eV.symm x)))).1 =
+            (eV.symm (x - eV ⟨K (eW.symm (Fin.append x 0)).1, hK_V _ hcl⟩)).1
+          rw [eV.symm_apply_apply, map_sub, eV.symm_apply_apply, Submodule.coe_sub, h2]
+          dsimp only; rw [hwx]
+        rw [← hfV_x]; exact heq)
     have hfP_c : ContinuousOn fP (closure P) :=
       eApp.toContinuousLinearEquiv.continuous.comp_continuousOn
-        ((hfV_c.comp (continuous_pi fun i ↦ continuous_apply _).continuousOn
+        ((hfV_c.comp (f := fun z : Fin (k + m) → ℝ ↦ fun i : Fin k ↦ z (Fin.castAdd m i))
+          (continuous_pi fun i : Fin k ↦ continuous_apply (Fin.castAdd m i)).continuousOn
           fun z hz ↦ by
             have hcl_eq : closure P = eApp '' (closure O₁ ×ˢ closure O₂) := by
+              change closure (eApp.toContinuousLinearEquiv.toHomeomorph '' (O₁ ×ˢ O₂)) =
+                eApp.toContinuousLinearEquiv.toHomeomorph '' (closure O₁ ×ˢ closure O₂)
               rw [← eApp.toContinuousLinearEquiv.toHomeomorph.image_closure, closure_prod_eq]
-            obtain ⟨⟨x', v'⟩, ⟨hx', _⟩, rfl⟩ := hcl_eq ▸ hz
+            have hz' : z ∈ closure P := hz
+            rw [hcl_eq] at hz'
+            obtain ⟨⟨x', v'⟩, ⟨hx', _⟩, rfl⟩ := hz'
             simpa [eApp, Fin.append_left] using closure_mono hO₁_sub hx').prodMk
-          (continuous_pi fun j ↦ continuous_apply _).continuousOn)
+          (continuous_pi fun j : Fin m ↦ continuous_apply (Fin.natAdd k j)).continuousOn)
     obtain ⟨δ₂, hδ₂, hgap₂⟩ := boundary_gap_fin hP_b hfP_c hfr_P
     set δ : ℝ := min (min δ₁ δ₂) (ε_v / 2)
     have hδ : 0 < δ := lt_min (lt_min hδ₁ hδ₂) (half_pos hε_v)
@@ -3471,37 +3935,63 @@ noncomputable def heinzBrouwerDegreeFamily (E : Type*) [NormedAddCommGroup E] [N
           have h2 : (fun j ↦ w (Fin.natAdd k j)) ∈ tsupport ρ₂ :=
             subset_tsupport _ fun hz ↦ hw (by simp [ρP, hz])
           rw [Metric.mem_closedBall, dist_zero_right, pi_norm_le_iff_of_nonneg (by positivity)]
-          refine Fin.addCases (fun i ↦ ?_) (fun j ↦ ?_)
+          intro r
+          refine Fin.addCases (fun i ↦ ?_) (fun j ↦ ?_) r
           · exact (norm_le_pi_norm (fun a ↦ w (Fin.castAdd m a)) i).trans
-              (by simpa [Metric.mem_ball, dist_zero_right] using hρ₁.2.2 h1).le
+              (show ‖fun a ↦ w (Fin.castAdd m a)‖ < δ / 2 by
+                simpa [Metric.mem_ball, dist_zero_right] using hρ₁.2.2 h1).le
           · exact (norm_le_pi_norm (fun a ↦ w (Fin.natAdd k a)) j).trans
-              (by simpa [Metric.mem_ball, dist_zero_right] using hρ₂.2.2 h2).le,
+              (show ‖fun a ↦ w (Fin.natAdd k a)‖ < δ / 2 by
+                simpa [Metric.mem_ball, dist_zero_right] using hρ₂.2.2 h2).le,
         by
           have hcl : IsClosed {w : Fin (k + m) → ℝ |
               (fun i ↦ w (Fin.castAdd m i)) ∈ tsupport ρ₁ ∧
-              (fun j ↦ w (Fin.natAdd k j)) ∈ tsupport ρ₂} :=
-            ((isClosed_tsupport ρ₁).preimage (continuous_pi fun i ↦ continuous_apply _)).inter
-              ((isClosed_tsupport ρ₂).preimage (continuous_pi fun j ↦ continuous_apply _))
-          refine (closure_minimal (fun w hw ↦
+              (fun j ↦ w (Fin.natAdd k j)) ∈ tsupport ρ₂} := by
+            have h1 : IsClosed ((fun w : Fin (k + m) → ℝ ↦ fun i : Fin k ↦ w (Fin.castAdd m i)) ⁻¹'
+                tsupport ρ₁) :=
+              (isClosed_tsupport ρ₁).preimage
+                (continuous_pi fun i : Fin k ↦ continuous_apply (Fin.castAdd m i))
+            have h2 : IsClosed ((fun w : Fin (k + m) → ℝ ↦ fun j : Fin m ↦ w (Fin.natAdd k j)) ⁻¹'
+                tsupport ρ₂) :=
+              (isClosed_tsupport ρ₂).preimage
+                (continuous_pi fun j : Fin m ↦ continuous_apply (Fin.natAdd k j))
+            exact h1.inter h2
+          have hsub_s : Function.support ρP ⊆
+              {w : Fin (k + m) → ℝ | (fun i ↦ w (Fin.castAdd m i)) ∈ tsupport ρ₁ ∧
+                (fun j ↦ w (Fin.natAdd k j)) ∈ tsupport ρ₂} := fun w hw ↦
             ⟨subset_tsupport _ fun hz ↦ hw (by simp [ρP, hz]),
-              subset_tsupport _ fun hz ↦ hw (by simp [ρP, hz])⟩) hcl).trans fun w hw ↦ ?_
+              subset_tsupport _ fun hz ↦ hw (by simp [ρP, hz])⟩
+          refine (closure_minimal hsub_s hcl).trans fun w hw ↦ ?_
           rw [Metric.mem_ball, dist_zero_right, pi_norm_lt_iff (half_pos hδ)]
-          refine Fin.addCases (fun i ↦ ?_) (fun j ↦ ?_)
+          intro r
+          refine Fin.addCases (fun i ↦ ?_) (fun j ↦ ?_) r
           · exact lt_of_le_of_lt (norm_le_pi_norm (fun a ↦ w (Fin.castAdd m a)) i)
               (by simpa [Metric.mem_ball, dist_zero_right] using hρ₁.2.2 hw.1)
           · exact lt_of_le_of_lt (norm_le_pi_norm (fun a ↦ w (Fin.natAdd k a)) j)
               (by simpa [Metric.mem_ball, dist_zero_right] using hρ₂.2.2 hw.2)⟩
     have hρP_int : ∫ w : Fin (k + m) → ℝ, ρP w = 1 := by
       let eqv : ((Fin k → ℝ) × (Fin m → ℝ)) ≃ᵐ (Fin (k + m) → ℝ) :=
-        (MeasurableEquiv.sumArrowEquivProdArrow (Fin k) (Fin m) ℝ).symm.trans
-          (MeasurableEquiv.piCongrLeft (fun _ ↦ ℝ) finSumFinEquiv)
+        (MeasurableEquiv.sumPiEquivProdPi (fun _ : Fin k ⊕ Fin m ↦ ℝ)).symm.trans
+          (MeasurableEquiv.piCongrLeft (fun _ : Fin (k + m) ↦ ℝ) finSumFinEquiv)
       have hmp : MeasurePreserving eqv (volume.prod volume) volume :=
-        (volume_preserving_piCongrLeft (fun _ ↦ ℝ) finSumFinEquiv).comp
-          (volume_preserving_sumArrowEquivProdArrow (Fin k) (Fin m) ℝ).symm
+        (measurePreserving_piCongrLeft (fun _ : Fin (k + m) ↦ (volume : Measure ℝ))
+          finSumFinEquiv).comp
+          (measurePreserving_sumPiEquivProdPi_symm (fun _ : Fin k ⊕ Fin m ↦ (volume : Measure ℝ)))
+      have heq_a : ∀ p : (Fin k → ℝ) × (Fin m → ℝ), eqv p = Fin.append p.1 p.2 := fun p ↦ by
+        ext r; refine Fin.addCases (fun i ↦ ?_) (fun j ↦ ?_) r
+        · simp only [eqv, MeasurableEquiv.trans_apply, MeasurableEquiv.coe_piCongrLeft,
+            Fin.append_left]
+          have h1 : finSumFinEquiv (Sum.inl i) = Fin.castAdd m i := finSumFinEquiv_apply_left i
+          rw [← h1, Equiv.piCongrLeft_apply_apply]; rfl
+        · simp only [eqv, MeasurableEquiv.trans_apply, MeasurableEquiv.coe_piCongrLeft,
+            Fin.append_right]
+          have h1 : finSumFinEquiv (Sum.inr j) = Fin.natAdd k j := finSumFinEquiv_apply_right j
+          rw [← h1, Equiv.piCongrLeft_apply_apply]; rfl
       rw [← hmp.integral_comp']
       have hrew : (fun p : (Fin k → ℝ) × (Fin m → ℝ) ↦ ρP (eqv p)) =
           fun p ↦ ρ₁ p.1 * ρ₂ p.2 := funext fun p ↦ by
-        simp [ρP, eqv, Fin.append_left, Fin.append_right]
+        rw [heq_a p]; dsimp only [ρP]
+        congr 1 <;> congr 1 <;> ext i <;> simp [Fin.append_left, Fin.append_right]
       rw [hrew, integral_prod_mul, cubeBump_integral (half_pos hδ),
         cubeBump_integral (half_pos hδ), one_mul]
     have hvalV := brouwerDegFin_eq_heinzIntegral hO₁_o hO₁_b (hfV_c.mono (closure_mono hO₁_sub)) hδ
@@ -3516,8 +4006,12 @@ noncomputable def heinzBrouwerDegreeFamily (E : Type*) [NormedAddCommGroup E] [N
       (fun z hz ↦ by
         have hx_cl : (fun i ↦ z (Fin.castAdd m i)) ∈ closure O₁ := by
           have hcl_eq : closure P = eApp '' (closure O₁ ×ˢ closure O₂) := by
+            change closure (eApp.toContinuousLinearEquiv.toHomeomorph '' (O₁ ×ˢ O₂)) =
+              eApp.toContinuousLinearEquiv.toHomeomorph '' (closure O₁ ×ˢ closure O₂)
             rw [← eApp.toContinuousLinearEquiv.toHomeomorph.image_closure, closure_prod_eq]
-          obtain ⟨⟨x', v'⟩, ⟨hx', _⟩, rfl⟩ := hcl_eq ▸ hz
+          have hz' : z ∈ closure P := hz
+          rw [hcl_eq] at hz'
+          obtain ⟨⟨x', v'⟩, ⟨hx', _⟩, rfl⟩ := hz'
           simpa [eApp, Fin.append_left] using hx'
         have hdiff_eq : gP z - fP z = Fin.append (gV (fun i ↦ z (Fin.castAdd m i)) -
             fV (fun i ↦ z (Fin.castAdd m i))) 0 := funext fun r ↦
@@ -3528,33 +4022,54 @@ noncomputable def heinzBrouwerDegreeFamily (E : Type*) [NormedAddCommGroup E] [N
           rw [hdiff_eq]
           refine le_antisymm ?_ ?_
           · exact (pi_norm_le_iff_of_nonneg (norm_nonneg _)).mpr fun r ↦
-              Fin.addCases (fun i ↦ by simp [Fin.append_left, norm_le_pi_norm])
-                (fun j ↦ by simp [Fin.append_right, norm_nonneg]) r
+              Fin.addCases (fun i ↦ by
+                change ‖Fin.append _ (0 : Fin m → ℝ) (Fin.castAdd m i)‖ ≤ _
+                rw [Fin.append_left]; exact norm_le_pi_norm _ i)
+                (fun j ↦ by
+                  change ‖Fin.append _ (0 : Fin m → ℝ) (Fin.natAdd k j)‖ ≤ _
+                  rw [Fin.append_right]; simp [norm_nonneg]) r
           · exact (pi_norm_le_iff_of_nonneg (norm_nonneg _)).mpr fun i ↦ by
-              simpa [Fin.append_left] using
-                norm_le_pi_norm (Fin.append (gV (fun a ↦ z (Fin.castAdd m a)) -
-                  fV (fun a ↦ z (Fin.castAdd m a))) 0) (Fin.castAdd m i)
+              have hl := norm_le_pi_norm (Fin.append (gV (fun a ↦ z (Fin.castAdd m a)) -
+                fV (fun a ↦ z (Fin.castAdd m a))) (0 : Fin m → ℝ)) (Fin.castAdd m i)
+              rwa [Fin.append_left] at hl
+        change ‖gP z - fP z‖ < δ / 2
         rw [hnorm_eq]; exact hgV_bd _ hx_cl)
       hρP_supp hρP_int
-    have hprod := heinz_integral_prod_id (Ω := P) (Ω₁ := O₁) (Ω₂ := O₂)
+    have hprod := heinz_integral_prod_id (Ω := P) (Ω₁ := O₁) (Ω₂ := O₂) (f := gV) (y₁ := yV)
       (hgV_c.of_le (by simp)) hP_o hO₁_o hO₂_o
       hρ₁.1 hρ₂.1 hρ₁.2.1 hρ₂.2.1 (cubeBump_integral (half_pos hδ))
       (fun x v _ _ ↦ by
         constructor
         · rintro ⟨⟨x', v'⟩, ⟨hx', hv'⟩, heq⟩
-          have := eApp.injective heq
-          have hx_e : x = x' := by simpa using congrArg Prod.fst this
-          have hv_e : v = v' := by simpa using congrArg Prod.snd this
+          have hinj : (x, v) = (x', v') := eApp.injective heq.symm
+          have hx_e : x = x' := congrArg Prod.fst hinj
+          have hv_e : v = v' := congrArg Prod.snd hinj
           exact ⟨hx_e ▸ hx', hv_e ▸ hv'⟩
         · rintro ⟨hx, hv⟩; exact ⟨(x, v), ⟨hx, hv⟩, rfl⟩)
       (fun v hv ↦ by
-        have := hρ₂.2.2 (subset_tsupport _ hv)
-        simp only [Metric.mem_ball, dist_zero_right] at this
+        have hv_b := hρ₂.2.2 (subset_tsupport _ hv)
+        simp only [Metric.mem_ball, dist_zero_right] at hv_b
         rw [Metric.mem_ball, dist_zero_right]; linarith [min_le_right (min δ₁ δ₂) (ε_v / 2)])
     rw [← hyW_eq] at hprod
     have hdegP_eq : brouwerDegFin fP P yW = brouwerDegFin fV O₁ yV := by
       exact_mod_cast (hvalP.trans (hprod.trans hvalV.symm))
-    exact hexcW.trans (hH1.symm.trans (hhom.symm.trans (hH0.trans (hdegP_eq.trans hexcV.symm))))
+    have hbasis_eq :
+        (let e := (Module.finBasis ℝ W).equivFun.toContinuousLinearEquiv
+         brouwerDegFin (e ∘ restrictSub (V := W) K ∘ e.symm)
+           (e.symm ⁻¹' (Subtype.val ⁻¹' Ω : Set W)) (e ⟨y, hVW hyV⟩)) =
+        brouwerDegFin fW ΩW yW := by
+      let e := (Module.finBasis ℝ W).equivFun.toContinuousLinearEquiv
+      let L : (Fin (k + m) → ℝ) ≃L[ℝ] (Fin (Module.finrank ℝ W) → ℝ) := eW.symm.trans e
+      have hf_eq : (e ∘ restrictSub (V := W) K ∘ e.symm) = L ∘ fW ∘ L.symm := funext fun z ↦ by
+        simp [L, fW]
+      have hΩ_eq : e.symm ⁻¹' (Subtype.val ⁻¹' Ω : Set W) = L.symm ⁻¹' ΩW := Set.ext fun z ↦ by
+        simp [L, ΩW]
+      have hy_eq : e ⟨y, hVW hyV⟩ = L yW := by simp [L, yW]
+      dsimp only
+      rw [hf_eq, hΩ_eq, hy_eq]
+      exact brouwerDegFin_conj_equiv L hΩW_o hΩW_b hfW_c hfrW
+    exact hbasis_eq.trans
+      (hexcW.trans (hH1.symm.trans (hhom.symm.trans (hH0.trans (hdegP_eq.trans hexcV.symm)))))
 
 /-- **Unconditional Leray–Schauder Degree** on ANY real Banach space `E`
 (instantiated canonically with the Heinz 1959 analytic Brouwer degree `heinzBrouwerDegreeFamily E`

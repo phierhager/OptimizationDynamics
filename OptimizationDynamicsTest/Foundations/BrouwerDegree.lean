@@ -70,7 +70,8 @@ theorem leraySchauderDegUncond_ball_test {E : Type*} [NormedAddCommGroup E] [Nor
           simpa [Metric.mem_closedBall, dist_zero_right] using
             Metric.closure_ball_subset_closedBall (frontier_subset_closure hx)
         have h2 : R ≤ ‖x‖ := by
-          have : x ∉ Metric.ball (0 : E) R := by rwa [Metric.isOpen_ball.interior_eq] at hx.2
+          have : x ∉ Metric.ball (0 : E) R := by
+            have hx2 := hx.2; rwa [Metric.isOpen_ball.interior_eq] at hx2
           simpa [Metric.mem_ball, dist_zero_right] using this
         linarith
       have hlt : ‖t • K x‖ < R := by

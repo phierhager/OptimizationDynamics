@@ -4,6 +4,7 @@ SPDX-License-Identifier: Apache-2.0
 -/
 
 import OptimizationDynamics.PDE.Elliptic.HardyNashInterpolation
+import Mathlib.Analysis.Calculus.BumpFunction.Basic
 
 /-!
 # Regression tests for Hardy, Nash ultracontractive decay, and Gagliardo–Nirenberg interpolation
@@ -90,5 +91,72 @@ example {u : (Fin 3 → ℝ) → ℝ} (hu : ContDiff ℝ 1 u) (hcs : HasCompactS
   have hc : gnsGamma 3 2 / (2 * (3 : ℝ)) = 2 / 3 := by unfold gnsGamma; norm_num
   have h1 : (1 : ℝ) - 2⁻¹ = 2⁻¹ := by norm_num
   simpa [hc, ENNReal.ofReal_ofNat, h1] using h
+
+/-- Full weak Sobolev `H¹(ℝ³)` Leray–Hardy inequality (`1 / 4`), with NO `ContDiff`,
+NO `HasCompactSupport`, and NO vanishing near `0`. -/
+example {u : (Fin 3 → ℝ) → ℝ} {g : Fin 3 → (Fin 3 → ℝ) → ℝ} (hu : MemW1p 2 u g) :
+    Integrable (fun x : Fin 3 → ℝ ↦ u x ^ 2 / euclidNorm x ^ 2) volume ∧
+      (1 / 4 : ℝ) * ∫ x : Fin 3 → ℝ, u x ^ 2 / euclidNorm x ^ 2 ≤
+        ∫ x : Fin 3 → ℝ, euclidNorm (fun i ↦ g i x) ^ 2 := by
+  have h := hardy_dd_l2_h1 (d := 3) (by decide) hu
+  norm_num at h ⊢
+  exact h
+
+/-- Full weak Sobolev `H¹(ℝ³)` 3D `L³` Gagliardo–Nirenberg interpolation
+(`p = 2, r = 2, q = 3, θ = 1 / 2`), with NO `ContDiff` and NO `HasCompactSupport`. -/
+example {u : (Fin 3 → ℝ) → ℝ} {g : Fin 3 → (Fin 3 → ℝ) → ℝ} (hu : MemW1p 2 u g) :
+    eLpNorm u 3 volume ≤
+      ENNReal.ofReal ((2 / 3 : ℝ) ^ (1 / 2 : ℝ)) *
+        (∑ i : Fin 3, eLpNorm (g i) 2 volume) ^ (1 / 2 : ℝ) *
+        eLpNorm u 2 volume ^ (1 / 2 : ℝ) := by
+  have h := gagliardo_nirenberg_interp_w1p (n := 1) (p := 2) (r := 2) (q := 3) (θ := 1 / 2)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by unfold sobolevConj; norm_num) hu
+  have hc : gnsGamma 3 2 / (2 * (3 : ℝ)) = 2 / 3 := by unfold gnsGamma; norm_num
+  have h1 : (1 : ℝ) - 2⁻¹ = 2⁻¹ := by norm_num
+  simpa [hc, ENNReal.ofReal_ofNat, h1] using h
+
+/-- Unified weak Sobolev `H¹(ℝ^d) ∩ L¹(ℝ^d)` Nash inequality in `d = 1, 2, 3`
+(no `ContDiff`, no `HasCompactSupport`). -/
+example {u : (Fin 1 → ℝ) → ℝ} {g : Fin 1 → (Fin 1 → ℝ) → ℝ}
+    (hu : MemW1p 2 u g) (hu1 : Integrable u volume) :
+    (∫ x : Fin 1 → ℝ, u x ^ 2) ^ (3 : ℝ) ≤
+      (∫ x : Fin 1 → ℝ, |u x|) ^ (4 : ℝ) *
+        (∫ x : Fin 1 → ℝ, euclidNorm (fun i ↦ g i x) ^ 2) := by
+  have h := nash_dd_h1 (d := 1) one_pos hu hu1
+  simp only [nashConst, ↓reduceIte, Nat.cast_one, div_one, one_mul] at h
+  norm_num at h ⊢
+  exact h
+
+example {u : (Fin 2 → ℝ) → ℝ} {g : Fin 2 → (Fin 2 → ℝ) → ℝ}
+    (hu : MemW1p 2 u g) (hu1 : Integrable u volume) :
+    (∫ x : Fin 2 → ℝ, u x ^ 2) ^ (2 : ℝ) ≤
+      (1 / 2 : ℝ) * (∫ x : Fin 2 → ℝ, |u x|) ^ (2 : ℝ) *
+        (∫ x : Fin 2 → ℝ, euclidNorm (fun i ↦ g i x) ^ 2) := by
+  have h := nash_dd_h1 (d := 2) (by decide) hu hu1
+  simp only [nashConst, OfNat.ofNat_ne_one, ↓reduceIte] at h
+  norm_num at h ⊢
+  exact h
+
+example {u : (Fin 3 → ℝ) → ℝ} {g : Fin 3 → (Fin 3 → ℝ) → ℝ}
+    (hu : MemW1p 2 u g) (hu1 : Integrable u volume) :
+    (∫ x : Fin 3 → ℝ, u x ^ 2) ^ (5 / 3 : ℝ) ≤
+      (4 / 3 : ℝ) * (∫ x : Fin 3 → ℝ, |u x|) ^ (4 / 3 : ℝ) *
+        (∫ x : Fin 3 → ℝ, euclidNorm (fun i ↦ g i x) ^ 2) := by
+  have h := nash_dd_h1 (d := 3) (by decide) hu hu1
+  have hc : nashConst 3 = 4 / 3 := by unfold nashConst gnsGamma; norm_num
+  have h1 : (1 : ℝ) + 2 / 3 = 5 / 3 := by norm_num
+  simpa [hc, h1] using h
+
+/-- Concrete `u(0) = 1 ≠ 0` 3D bump function satisfying `hardy_dd_lp_cc` without `hvan`! -/
+example (ψ : ContDiffBump (0 : Fin 3 → ℝ)) :
+    ψ 0 = 1 ∧
+      ∫⁻ x : Fin 3 → ℝ, ‖ψ x‖ₑ ^ (2 : ℝ) / ENNReal.ofReal (euclidNorm x ^ (2 : ℝ)) ≤
+        ENNReal.ofReal 4 * ∫⁻ x : Fin 3 → ℝ, ‖euclidNorm (gradVec ψ x)‖ₑ ^ (2 : ℝ) := by
+  refine ⟨ψ.one_of_mem_closedBall (Metric.mem_closedBall_self ψ.rIn_pos.le), ?_⟩
+  have h := hardy_dd_lp_cc (d := 3) (by decide) (p := 2) (by norm_num) (by norm_num)
+    (ψ.contDiff (n := 1)) ψ.hasCompactSupport
+  norm_num at h ⊢
+  exact h
 
 end HardyNashTests

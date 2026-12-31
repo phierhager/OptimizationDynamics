@@ -47,7 +47,7 @@ not yet in `docs/references.bib`*):
 
 @[expose] public section
 
-set_option linter.style.longFile 3200
+set_option linter.style.longFile 3500
 
 noncomputable section
 
@@ -331,8 +331,8 @@ def adaptedL2ContSet (μ : Measure Ω) [IsProbabilityMeasure μ] (ℱ : Filtrati
     (T : ℝ≥0) : Set (C(Set.Icc (0 : ℝ) (T : ℝ), Lp H 2 μ)) :=
   { X | IsAdaptedL2Cont ℱ T X }
 
+omit [InnerProductSpace ℝ H] in
 /-- `adaptedL2ContSet` is closed in `C([0, T], L²(μ; H))` (hence complete!). -/
-omit [IsProbabilityMeasure μ] in
 theorem isClosed_adaptedL2ContSet (T : ℝ≥0) :
     IsClosed (adaptedL2ContSet (H := H) μ ℱ T) := by
   have heq : adaptedL2ContSet (H := H) μ ℱ T =
@@ -395,6 +395,7 @@ theorem continuous_semigroup_max_uncurry {M a : ℝ} (S : C0Semigroup ℝ H)
     _ ≤ ‖S.op (max τ 0) (v - v₀)‖ + ‖S.op (max τ 0) v₀ - S.op (max τ₀ 0) v₀‖ := norm_add_le _ _
     _ < ε := by linarith
 
+omit μ [IsProbabilityMeasure μ] [InnerProductSpace ℝ H] [CompleteSpace H] in
 /-- Elementary predictability: if `g : Ω → H` is `ℱ_a`-strongly-measurable, then
 `(s, ω) ↦ if s ∈ (a, b] then g ω else 0` is `ℱ.predictable`-strongly-measurable! -/
 private lemma stronglyMeasurable_predictable_Ioc_ind {a b : ℝ≥0} {g : Ω → H}
@@ -410,11 +411,11 @@ private lemma stronglyMeasurable_predictable_Ioc_ind {a b : ℝ≥0} {g : Ω →
         fun p ↦ ∑ v ∈ R, (Set.Ioc a b ×ˢ (φ ⁻¹' {v})).indicator (fun _ ↦ v) p := by
       ext ⟨s, ω⟩
       by_cases hs : s ∈ Set.Ioc a b
-      · simp only [hs, ite_true, Set.indicator, Set.mem_prod, Set.mem_preimage,
-          Set.mem_singleton_iff, true_and]
-        rw [Finset.sum_eq_single (φ ω)]
-        · simp only [ite_true]
-        · intro v _ hv; simp only [Ne.symm hv, ite_false]
+      · rw [ite_eq_left hs, Finset.sum_eq_single (φ ω)]
+        · rw [Set.indicator_of_mem (show (s, ω) ∈ Set.Ioc a b ×ˢ (φ ⁻¹' {φ ω}) from ⟨hs, rfl⟩)]
+        · intro v _ hv
+          exact Set.indicator_of_notMem (fun h : (s, ω) ∈ Set.Ioc a b ×ˢ (φ ⁻¹' {v}) ↦
+            hv (Set.mem_singleton_iff.mp h.2).symm) _
         · intro hn; exact absurd (@SimpleFunc.mem_range_self Ω H (ℱ a) φ ω) hn
       · simp [Set.indicator, hs]
     rw [heq]
@@ -445,7 +446,7 @@ theorem exists_predictable_version_of_adaptedCont (T : ℝ≥0)
     · rw [hzero]; simp
     · rw [integral_congr_ae ((Lp.coeFn_zero H 2 (trimMeasureT (μ := μ) 0 ℱ)).mono fun _ hz ↦
         by rw [hz, Pi.zero_apply, norm_zero, zero_pow two_ne_zero]),
-        integral_zero, NNReal.coe_zero, intervalIntegral.integral_same]
+        integral_zero]; exact intervalIntegral.integral_same.symm
   have hT_pos : (0 : ℝ) < (T : ℝ) := NNReal.coe_pos.mpr (pos_iff_ne_zero.mpr hT0)
   -- For each `t ∈ [0, T]`, pick an `ℱ_t`-strongly-measurable representative of `X t`.
   let rep : Set.Icc (0 : ℝ) (T : ℝ) → Ω → H := fun t ↦ (hX t).mk (X t : Ω → H)
@@ -529,11 +530,11 @@ theorem exists_predictable_version_of_adaptedCont (T : ℝ≥0)
     · intro hn; exact absurd (Finset.mem_univ r) hn
   -- `Xstep m ∈ Lp H 2 (trimMeasureT T ℱ)`!
   have hXstep_mem : ∀ m : ℕ, MemLp (Xstep m) 2 (trimMeasureT (μ := μ) T ℱ) := fun m ↦ by
-    refine ⟨(hXstep_sm m).aestronglyMeasurable, ?_⟩
+    rw [memLp_iff]
     dsimp only [trimMeasureT]
     rw [eLpNorm_trim ℱ.predictable_le_prod (hXstep_sm m)]
     have hprod_mem : MemLp (Xstep m) 2 ((timeMeasureT T).prod μ) := by
-      refine memLp_finset_sum Finset.univ fun r _ ↦ ?_
+      refine memLp_finsetSum Finset.univ fun r _ ↦ ?_
       have hterm : (fun p : ℝ≥0 × Ω ↦
           if p.1 ∈ Set.Ioc (leftPt m r.1) (rightPt m r.1) then
             rep ⟨leftPt m r.1, ha_mem m r.1 r.2⟩ p.2
@@ -554,9 +555,8 @@ theorem exists_predictable_version_of_adaptedCont (T : ℝ≥0)
         (Lp.memLp (X ⟨leftPt m r.1, ha_mem m r.1 r.2⟩)).ae_eq (hrep_ae _).symm
       have hsm_mem : MemLp (rep ⟨leftPt m r.1, ha_mem m r.1 r.2⟩) 2
           ((timeMeasureT T Set.univ) • μ) := by
-        rw [memLp_iff, eLpNorm_smul_measure_of_ne_zero (by
-          rw [timeMeasureT, Measure.restrict_apply_univ,
-            MathFin.ItoIntegralL2.timeMeasure_Ioc]; simp [hT_pos])]
+        rw [memLp_iff, eLpNorm_smul_measure_of_ne_zero_of_ne_top (by norm_num) (by norm_num),
+          smul_eq_mul]
         exact ENNReal.mul_lt_top (ENNReal.rpow_lt_top_of_nonneg (by positivity) (by
           rw [timeMeasureT, Measure.restrict_apply_univ,
             MathFin.ItoIntegralL2.timeMeasure_Ioc]; exact ENNReal.ofReal_ne_top))
@@ -617,8 +617,14 @@ theorem exists_predictable_version_of_adaptedCont (T : ℝ≥0)
       filter_upwards [Lp.coeFn_sub (Xlp m₁) (Xlp m₂),
         (hXstep_mem m₁).coeFn_toLp, (hXstep_mem m₂).coeFn_toLp] with z hsub h1 h2
       rw [hsub, Pi.sub_apply, h1, h2, real_inner_self_eq_norm_sq]
-    rw [integral_congr_ae hae, trimMeasureT,
-      ← integral_trim ℱ.predictable_le_prod (((hXstep_sm m₁).sub (hXstep_sm m₂)).norm.pow 2)]
+    have hsm_d : StronglyMeasurable[ℱ.predictable]
+        (fun z : ℝ≥0 × Ω ↦ ‖Xstep m₁ z - Xstep m₂ z‖ ^ 2) :=
+      ((hXstep_sm m₁).sub (hXstep_sm m₂)).norm.pow 2
+    rw [integral_congr_ae hae]
+    have htr : ∫ z, ‖Xstep m₁ z - Xstep m₂ z‖ ^ 2 ∂(trimMeasureT (μ := μ) T ℱ) =
+        ∫ z, ‖Xstep m₁ z - Xstep m₂ z‖ ^ 2 ∂((timeMeasureT T).prod μ) := by
+      dsimp only [trimMeasureT]; exact (integral_trim ℱ.predictable_le_prod hsm_d).symm
+    rw [htr]
     have hint : Integrable (fun z ↦ ‖Xstep m₁ z - Xstep m₂ z‖ ^ 2) ((timeMeasureT T).prod μ) := by
       have hm1 : MemLp (Xstep m₁) 2 ((timeMeasureT T).prod μ) :=
         memLp_of_memLp_trim ℱ.predictable_le_prod (hXstep_mem m₁)
@@ -643,19 +649,19 @@ theorem exists_predictable_version_of_adaptedCont (T : ℝ≥0)
         have hi1 : Integrable (fun ω ↦ ‖Xstep m₁ (s, ω) - X ⟨s, hsT⟩ ω‖ ^ 2) μ := by
           have hmem : MemLp (fun ω ↦ Xstep m₁ (s, ω) - X ⟨s, hsT⟩ ω) 2 μ :=
             ((Lp.memLp (X ⟨leftPt m₁ r₁.1, ha_mem m₁ r₁.1 r₁.2⟩)).ae_eq
-              ((hrep_ae _).symm.mono fun ω hω ↦ by rw [hev₁ ω, hω])).sub (Lp.memLp _)
+              ((hrep_ae _).symm.mono fun ω hω ↦ hω.trans (hev₁ ω).symm)).sub (Lp.memLp _)
           exact hmem.integrable_norm_pow (by norm_num)
         have hi2 : Integrable (fun ω ↦ ‖Xstep m₂ (s, ω) - X ⟨s, hsT⟩ ω‖ ^ 2) μ := by
           have hmem : MemLp (fun ω ↦ Xstep m₂ (s, ω) - X ⟨s, hsT⟩ ω) 2 μ :=
             ((Lp.memLp (X ⟨leftPt m₂ r₂.1, ha_mem m₂ r₂.1 r₂.2⟩)).ae_eq
-              ((hrep_ae _).symm.mono fun ω hω ↦ by rw [hev₂ ω, hω])).sub (Lp.memLp _)
+              ((hrep_ae _).symm.mono fun ω hω ↦ hω.trans (hev₂ ω).symm)).sub (Lp.memLp _)
           exact hmem.integrable_norm_pow (by norm_num)
         have hi12 : Integrable (fun ω ↦ ‖Xstep m₁ (s, ω) - Xstep m₂ (s, ω)‖ ^ 2) μ := by
           have hmem : MemLp (fun ω ↦ Xstep m₁ (s, ω) - Xstep m₂ (s, ω)) 2 μ :=
             ((Lp.memLp (X ⟨leftPt m₁ r₁.1, ha_mem m₁ r₁.1 r₁.2⟩)).ae_eq
-              ((hrep_ae _).symm.mono fun ω hω ↦ by rw [hev₁ ω, hω])).sub
+              ((hrep_ae _).symm.mono fun ω hω ↦ hω.trans (hev₁ ω).symm)).sub
             ((Lp.memLp (X ⟨leftPt m₂ r₂.1, ha_mem m₂ r₂.1 r₂.2⟩)).ae_eq
-              ((hrep_ae _).symm.mono fun ω hω ↦ by rw [hev₂ ω, hω]))
+              ((hrep_ae _).symm.mono fun ω hω ↦ hω.trans (hev₂ ω).symm))
           exact hmem.integrable_norm_pow (by norm_num)
         have htri_int : ∫ ω, ‖Xstep m₁ (s, ω) - Xstep m₂ (s, ω)‖ ^ 2 ∂μ ≤
             2 * ∫ ω, ‖Xstep m₁ (s, ω) - X ⟨s, hsT⟩ ω‖ ^ 2 ∂μ +
@@ -669,7 +675,9 @@ theorem exists_predictable_version_of_adaptedCont (T : ℝ≥0)
                 = ‖(Xstep m₁ (s, ω) - X ⟨s, hsT⟩ ω) - (Xstep m₂ (s, ω) - X ⟨s, hsT⟩ ω)‖ := by
                     abel_nf
               _ ≤ _ := norm_sub_le _ _
-          nlinarith [norm_nonneg (Xstep m₁ (s, ω) - Xstep m₂ (s, ω)),
+          nlinarith [sq_nonneg (‖Xstep m₁ (s, ω) - X ⟨s, hsT⟩ ω‖ -
+              ‖Xstep m₂ (s, ω) - X ⟨s, hsT⟩ ω‖),
+            norm_nonneg (Xstep m₁ (s, ω) - Xstep m₂ (s, ω)),
             norm_nonneg (Xstep m₁ (s, ω) - X ⟨s, hsT⟩ ω),
             norm_nonneg (Xstep m₂ (s, ω) - X ⟨s, hsT⟩ ω)]
         have : 2 * (ε ^ 2 / (8 * (T : ℝ))) + 2 * (ε ^ 2 / (8 * (T : ℝ))) =
@@ -684,10 +692,13 @@ theorem exists_predictable_version_of_adaptedCont (T : ℝ≥0)
         exact ((hm1.sub hm2).integrable_norm_pow (by norm_num)).integral_prod_left
       calc ∫ s in Set.Ioc (0 : ℝ≥0) T, ∫ ω, ‖Xstep m₁ (s, ω) - Xstep m₂ (s, ω)‖ ^ 2 ∂μ ∂btMeasure
           ≤ ∫ _s in Set.Ioc (0 : ℝ≥0) T, (ε ^ 2 / (2 * (T : ℝ))) ∂btMeasure :=
-            setIntegral_mono_on hLHS_int (integrable_const _) measurableSet_Ioc hpw
+            setIntegral_mono_on hLHS_int (integrableOn_const (by
+              rw [MathFin.ItoIntegralL2.timeMeasure_Ioc]; exact ENNReal.ofReal_ne_top))
+              measurableSet_Ioc hpw
         _ = (T : ℝ) * (ε ^ 2 / (2 * (T : ℝ))) := by
             rw [setIntegral_const, smul_eq_mul, Measure.real,
-              MathFin.ItoIntegralL2.timeMeasure_Ioc]; simp [ENNReal.toReal_ofReal hT_pos.le]
+              MathFin.ItoIntegralL2.timeMeasure_Ioc, NNReal.coe_zero, sub_zero,
+              ENNReal.toReal_ofReal hT_pos.le]
         _ = ε ^ 2 / 2 := by field_simp [hT_pos.ne']
     nlinarith [norm_nonneg (Xlp m₁ - Xlp m₂), sq_pos_of_pos hε]
   obtain ⟨X_pred, hXlim⟩ := cauchySeq_tendsto_of_complete hcauchy
@@ -700,28 +711,33 @@ theorem exists_predictable_version_of_adaptedCont (T : ℝ≥0)
         =ᵐ[trimMeasureT (μ := μ) T ℱ] fun z ↦ ‖X_pred z - Xstep m z‖ ^ 2 := by
       filter_upwards [Lp.coeFn_sub X_pred (Xlp m), (hXstep_mem m).coeFn_toLp] with z hsub h1
       rw [hsub, Pi.sub_apply, h1, real_inner_self_eq_norm_sq]
-    rw [integral_congr_ae hae, trimMeasureT,
-      ← integral_trim ℱ.predictable_le_prod
-        (((Lp.stronglyMeasurable X_pred).sub (hXstep_sm m)).norm.pow 2)]
+    have hsm_d : StronglyMeasurable[ℱ.predictable]
+        (fun z : ℝ≥0 × Ω ↦ ‖X_pred z - Xstep m z‖ ^ 2) :=
+      ((Lp.stronglyMeasurable X_pred).sub (hXstep_sm m)).norm.pow 2
+    rw [integral_congr_ae hae]
+    have htr : ∫ z, ‖X_pred z - Xstep m z‖ ^ 2 ∂(trimMeasureT (μ := μ) T ℱ) =
+        ∫ z, ‖X_pred z - Xstep m z‖ ^ 2 ∂((timeMeasureT T).prod μ) := by
+      dsimp only [trimMeasureT]; exact (integral_trim ℱ.predictable_le_prod hsm_d).symm
+    rw [htr]
     have hm_p : MemLp (X_pred : ℝ≥0 × Ω → H) 2 ((timeMeasureT T).prod μ) :=
       memLp_of_memLp_trim ℱ.predictable_le_prod (Lp.memLp X_pred)
     have hm_m : MemLp (Xstep m) 2 ((timeMeasureT T).prod μ) :=
       memLp_of_memLp_trim ℱ.predictable_le_prod (hXstep_mem m)
     exact integral_prod _ ((hm_p.sub hm_m).integrable_norm_pow (by norm_num))
-  have hae_slice : ∀ᵐ s ∂(timeMeasureT T),
+  have hae_slice : ∀ᵐ (s : ℝ≥0) ∂(timeMeasureT T),
       ∃ hs : (s : ℝ) ∈ Set.Icc (0 : ℝ) (T : ℝ),
-        (fun ω ↦ X_pred (s, ω)) =ᵐ[μ] (X ⟨s, hs⟩ : Ω → H) := by
+        (fun ω ↦ X_pred (s, ω)) =ᵐ[μ] (X ⟨(s : ℝ), hs⟩ : Ω → H) := by
     have hmem_p : MemLp (X_pred : ℝ≥0 × Ω → H) 2 ((timeMeasureT T).prod μ) :=
       memLp_of_memLp_trim ℱ.predictable_le_prod (Lp.memLp X_pred)
     have hX_rate : ∀ j : ℕ, ∃ n_j : ℕ, ∀ m ≥ n_j, ∀ s ∈ Set.Ioc (0 : ℝ≥0) T,
         ∃ hs : (s : ℝ) ∈ Set.Icc (0 : ℝ) (T : ℝ),
-          ∫ ω, ‖Xstep m (s, ω) - X ⟨s, hs⟩ ω‖ ^ 2 ∂μ ≤ (1 / 4 : ℝ) ^ j :=
+          ∫ ω, ‖Xstep m (s, ω) - X ⟨(s : ℝ), hs⟩ ω‖ ^ 2 ∂μ ≤ (1 / 4 : ℝ) ^ j :=
       fun j ↦ hX_diff_small ((1 / 4 : ℝ) ^ j) (by positivity)
     have hboth : ∀ k : ℕ, ∃ m : ℕ,
         (∫⁻ s, ∫⁻ ω, ‖X_pred (s, ω) - Xstep m (s, ω)‖ₑ ^ (2 : ℝ) ∂μ ∂(timeMeasureT T) ≤
           ENNReal.ofReal ((1 / 4 : ℝ) ^ k)) ∧
         (∀ s ∈ Set.Ioc (0 : ℝ≥0) T, ∃ hs : (s : ℝ) ∈ Set.Icc (0 : ℝ) (T : ℝ),
-          ∫ ω, ‖Xstep m (s, ω) - X ⟨s, hs⟩ ω‖ ^ 2 ∂μ ≤ (1 / 4 : ℝ) ^ k) := fun k ↦ by
+          ∫ ω, ‖Xstep m (s, ω) - X ⟨(s : ℝ), hs⟩ ω‖ ^ 2 ∂μ ≤ (1 / 4 : ℝ) ^ k) := fun k ↦ by
       obtain ⟨N₁, hN₁⟩ := (Metric.tendsto_atTop.mp hXlim) ((1 / 2 : ℝ) ^ k) (by positivity)
       obtain ⟨N₂, hN₂⟩ := hX_rate k
       refine ⟨max N₁ N₂, ?_, hN₂ _ (le_max_right _ _)⟩
@@ -737,21 +753,30 @@ theorem exists_predictable_version_of_adaptedCont (T : ℝ≥0)
           (hXstep_mem m))).integrable_norm_pow (by norm_num)).integral_prod_left
       rw [show (∫⁻ s, ∫⁻ ω, ‖X_pred (s, ω) - Xstep m (s, ω)‖ₑ ^ (2 : ℝ) ∂μ ∂(timeMeasureT T)) =
           ENNReal.ofReal (‖X_pred - Xlp m‖ ^ 2) by
-        rw [hprod_diff m, ofReal_integral_eq_lintegral_ofReal hLHS_m
+        rw [hprod_diff m]
+        change _ = ENNReal.ofReal (∫ s : ℝ≥0, ∫ ω, ‖X_pred (s, ω) - Xstep m (s, ω)‖ ^ 2
+          ∂μ ∂(timeMeasureT T))
+        rw [ofReal_integral_eq_lintegral_ofReal hLHS_m
           (ae_of_all _ fun _ ↦ integral_nonneg fun _ ↦ sq_nonneg _)]
-        refine lintegral_congr_ae (((hmem_p.sub (memLp_of_memLp_trim ℱ.predictable_le_prod
-          (hXstep_mem m))).integrable_norm_pow (by norm_num)).prod_left_ae.mono fun s hs ↦ ?_)
+        have hi_sq : Integrable (fun z : ℝ≥0 × Ω ↦ ‖X_pred z - Xstep m z‖ ^ 2)
+            ((timeMeasureT T).prod μ) :=
+          (hmem_p.sub (memLp_of_memLp_trim ℱ.predictable_le_prod
+            (hXstep_mem m))).integrable_norm_pow (by norm_num)
+        refine lintegral_congr_ae (hi_sq.prod_right_ae.mono fun s hs ↦ ?_)
+        dsimp only
         rw [ofReal_integral_eq_lintegral_ofReal hs (ae_of_all _ fun _ ↦ sq_nonneg _)]
         exact lintegral_congr fun ω ↦ by
-          rw [ENNReal.rpow_two, ← ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm_eq_enorm]]
+          rw [ENNReal.rpow_two, ← ofReal_norm, ← ENNReal.ofReal_pow (norm_nonneg _)]]
       exact ENNReal.ofReal_le_ofReal hsq
     choose mb hmb1 hmb2 using hboth
     have hsum_fin' : ∫⁻ s, ∑' k : ℕ,
         ∫⁻ ω, ‖X_pred (s, ω) - Xstep (mb k) (s, ω)‖ₑ ^ (2 : ℝ) ∂μ ∂(timeMeasureT T) < ⊤ := by
       have hm_k : ∀ k, AEMeasurable (fun s ↦
           ∫⁻ ω, ‖X_pred (s, ω) - Xstep (mb k) (s, ω)‖ₑ ^ (2 : ℝ) ∂μ) (timeMeasureT T) :=
-        fun k ↦ (((Lp.stronglyMeasurable X_pred).sub (hXstep_sm (mb k))).enorm.pow_const
-          (2 : ℝ)).mono ℱ.predictable_le_prod |>.lintegral_prod_right'
+        fun k ↦ (Measurable.lintegral_prod_right' (ν := μ)
+          (f := fun z : ℝ≥0 × Ω ↦ ‖X_pred z - Xstep (mb k) z‖ₑ ^ (2 : ℝ))
+          ((((Lp.stronglyMeasurable X_pred).sub (hXstep_sm (mb k))).enorm.pow_const
+            (2 : ℝ)).mono ℱ.predictable_le_prod le_rfl)).aemeasurable
       rw [lintegral_tsum hm_k]
       calc ∑' k : ℕ, ∫⁻ s, ∫⁻ ω, ‖X_pred (s, ω) - Xstep (mb k) (s, ω)‖ₑ ^ (2 : ℝ) ∂μ
               ∂(timeMeasureT T)
@@ -760,9 +785,17 @@ theorem exists_predictable_version_of_adaptedCont (T : ℝ≥0)
             (ENNReal.ofReal_tsum_of_nonneg (fun _ ↦ by positivity)
               (summable_geometric_of_lt_one (by norm_num) (by norm_num))).symm
         _ < ⊤ := ENNReal.ofReal_lt_top
-    filter_upwards [ae_lt_top (AEMeasurable.ennreal_tsum fun k ↦
-        (((Lp.stronglyMeasurable X_pred).sub (hXstep_sm (mb k))).enorm.pow_const
-          (2 : ℝ)).mono ℱ.predictable_le_prod |>.lintegral_prod_right') hsum_fin'.ne,
+    have hmk' : ∀ k, AEMeasurable (fun s ↦
+        ∫⁻ ω, ‖X_pred (s, ω) - Xstep (mb k) (s, ω)‖ₑ ^ (2 : ℝ) ∂μ) (timeMeasureT T) :=
+      fun k ↦ (Measurable.lintegral_prod_right' (ν := μ)
+        (f := fun z : ℝ≥0 × Ω ↦ ‖X_pred z - Xstep (mb k) z‖ₑ ^ (2 : ℝ))
+        ((((Lp.stronglyMeasurable X_pred).sub (hXstep_sm (mb k))).enorm.pow_const
+          (2 : ℝ)).mono ℱ.predictable_le_prod le_rfl)).aemeasurable
+    have hmk_sum : AEMeasurable (fun s ↦ ∑' k : ℕ,
+        ∫⁻ ω, ‖X_pred (s, ω) - Xstep (mb k) (s, ω)‖ₑ ^ (2 : ℝ) ∂μ) (timeMeasureT T) :=
+      AEMeasurable.tsum (f := fun k s ↦
+        ∫⁻ ω, ‖X_pred (s, ω) - Xstep (mb k) (s, ω)‖ₑ ^ (2 : ℝ) ∂μ) hmk'
+    filter_upwards [ae_lt_top' hmk_sum hsum_fin'.ne,
       ae_restrict_mem measurableSet_Ioc] with s hs_fin hs_mem
     obtain ⟨hsT, _⟩ := hmb2 0 s hs_mem
     refine ⟨hsT, ?_⟩
@@ -770,16 +803,22 @@ theorem exists_predictable_version_of_adaptedCont (T : ℝ≥0)
         ∫⁻ ω, ‖X_pred (s, ω) - Xstep (mb k) (s, ω)‖ₑ ^ (2 : ℝ) ∂μ) atTop (𝓝 0) :=
       ENNReal.tendsto_atTop_zero_of_tsum_ne_top hs_fin.ne
     have heq_zero : ∫⁻ ω, ‖X_pred (s, ω) - X ⟨s, hsT⟩ ω‖ₑ ^ (2 : ℝ) ∂μ = 0 := by
-      refine nonpos_iff_eq_zero.mp (le_of_tendsto (by
-        have h1 : Tendsto (fun k : ℕ ↦
-            2 * ∫⁻ ω, ‖X_pred (s, ω) - Xstep (mb k) (s, ω)‖ₑ ^ (2 : ℝ) ∂μ +
-            2 * ENNReal.ofReal ((1 / 4 : ℝ) ^ k)) atTop (𝓝 (2 * 0 + 2 * 0)) :=
-          (ENNReal.Tendsto.const_mul hterm_zero (Or.inr (by simp))).add
-            (ENNReal.Tendsto.const_mul
-              (ENNReal.continuous_ofReal.continuousAt.tendsto.comp
-                (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)))
-              (Or.inr (by simp)))
-        simpa using h1) (Filter.Eventually.of_forall fun k ↦ ?_))
+      have hlim_rhs : Tendsto (fun k : ℕ ↦
+          2 * ∫⁻ ω, ‖X_pred (s, ω) - Xstep (mb k) (s, ω)‖ₑ ^ (2 : ℝ) ∂μ +
+          2 * ENNReal.ofReal ((1 / 4 : ℝ) ^ k)) atTop (𝓝 0) := by
+        have ht1 : Tendsto (fun k : ℕ ↦
+            2 * ∫⁻ ω, ‖X_pred (s, ω) - Xstep (mb k) (s, ω)‖ₑ ^ (2 : ℝ) ∂μ) atTop (𝓝 (2 * 0)) :=
+          ENNReal.Tendsto.const_mul hterm_zero (Or.inr (by norm_num))
+        have ht2_r : Tendsto (fun k : ℕ ↦ ENNReal.ofReal ((1 / 4 : ℝ) ^ k)) atTop (𝓝 0) := by
+          have hp : Tendsto (fun k : ℕ ↦ (1 / 4 : ℝ) ^ k) atTop (𝓝 0) :=
+            tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0 : ℝ) ≤ 1 / 4) (by norm_num)
+          have hcomp := (ENNReal.continuous_ofReal.tendsto 0).comp hp
+          rwa [ENNReal.ofReal_zero] at hcomp
+        have ht2 : Tendsto (fun k : ℕ ↦ 2 * ENNReal.ofReal ((1 / 4 : ℝ) ^ k))
+            atTop (𝓝 (2 * 0)) :=
+          ENNReal.Tendsto.const_mul ht2_r (Or.inr (by norm_num))
+        simpa only [mul_zero, add_zero] using ht1.add ht2
+      refine nonpos_iff_eq_zero.mp (ge_of_tendsto hlim_rhs (Filter.Eventually.of_forall fun k ↦ ?_))
       obtain ⟨_, hk_s⟩ := hmb2 k s hs_mem
       obtain ⟨r, _, hev⟩ := hXstep_eval (mb k) hs_mem
       have hstep_e : ∫⁻ ω, ‖Xstep (mb k) (s, ω) - X ⟨s, hsT⟩ ω‖ₑ ^ (2 : ℝ) ∂μ ≤
@@ -792,13 +831,13 @@ theorem exists_predictable_version_of_adaptedCont (T : ℝ≥0)
             ∫⁻ ω, ‖Xstep (mb k) (s, ω) - X ⟨s, hsT⟩ ω‖ₑ ^ (2 : ℝ) ∂μ by
           rw [ofReal_integral_eq_lintegral_ofReal hi (ae_of_all _ fun _ ↦ sq_nonneg _)]
           exact lintegral_congr fun ω ↦ by
-            rw [ENNReal.rpow_two, ← ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm_eq_enorm]]
+            rw [ENNReal.rpow_two, ← ofReal_norm, ← ENNReal.ofReal_pow (norm_nonneg _)]]
         exact ENNReal.ofReal_le_ofReal hk_s
       have hm1 : AEMeasurable (fun ω ↦ ‖X_pred (s, ω) - Xstep (mb k) (s, ω)‖ₑ ^ (2 : ℝ)) μ :=
-        (((Lp.stronglyMeasurable X_pred).comp_measurable
-          (measurable_const.prodMk measurable_id)).aestronglyMeasurable.mono_measure le_rfl
-          |>.sub (((hXstep_sm (mb k)).comp_measurable
-          (measurable_const.prodMk measurable_id)).aestronglyMeasurable.mono_measure le_rfl)
+        ((((Lp.stronglyMeasurable X_pred).mono ℱ.predictable_le_prod).comp_measurable
+          (measurable_const.prodMk measurable_id)).aestronglyMeasurable
+          |>.sub ((((hXstep_sm (mb k)).mono ℱ.predictable_le_prod).comp_measurable
+          (measurable_const.prodMk measurable_id)).aestronglyMeasurable)
           ).enorm.pow_const 2
       calc ∫⁻ ω, ‖X_pred (s, ω) - X ⟨s, hsT⟩ ω‖ₑ ^ (2 : ℝ) ∂μ
           ≤ ∫⁻ ω, (2 * ‖X_pred (s, ω) - Xstep (mb k) (s, ω)‖ₑ ^ (2 : ℝ) +
@@ -813,22 +852,24 @@ theorem exists_predictable_version_of_adaptedCont (T : ℝ≥0)
                 have hsq : ‖X_pred (s, ω) - X ⟨s, hsT⟩ ω‖ ^ 2 ≤
                     2 * ‖X_pred (s, ω) - Xstep (mb k) (s, ω)‖ ^ 2 +
                     2 * ‖Xstep (mb k) (s, ω) - X ⟨s, hsT⟩ ω‖ ^ 2 := by
-                  nlinarith [norm_nonneg (X_pred (s, ω) - X ⟨s, hsT⟩ ω),
+                  nlinarith [sq_nonneg (‖X_pred (s, ω) - Xstep (mb k) (s, ω)‖ -
+              ‖Xstep (mb k) (s, ω) - X ⟨s, hsT⟩ ω‖),
+            norm_nonneg (X_pred (s, ω) - X ⟨s, hsT⟩ ω),
                     norm_nonneg (X_pred (s, ω) - Xstep (mb k) (s, ω)),
                     norm_nonneg (Xstep (mb k) (s, ω) - X ⟨s, hsT⟩ ω)]
                 have hof := ENNReal.ofReal_le_ofReal hsq
                 rw [ENNReal.ofReal_add (by positivity) (by positivity),
                   ENNReal.ofReal_mul (by norm_num), ENNReal.ofReal_mul (by norm_num)] at hof
-                simpa [ENNReal.rpow_two, ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm_eq_enorm]
+                simpa [ENNReal.rpow_two, ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm]
                   using hof
         _ = 2 * ∫⁻ ω, ‖X_pred (s, ω) - Xstep (mb k) (s, ω)‖ₑ ^ (2 : ℝ) ∂μ +
             2 * ∫⁻ ω, ‖Xstep (mb k) (s, ω) - X ⟨s, hsT⟩ ω‖ₑ ^ (2 : ℝ) ∂μ := by
               rw [lintegral_add_left' (hm1.const_mul 2), lintegral_const_mul' _ _ (by simp),
                 lintegral_const_mul' _ _ (by simp)]
-        _ ≤ _ := add_le_add_left (mul_le_mul_of_nonneg_left hstep_e bot_le) _
+        _ ≤ _ := add_le_add le_rfl (mul_le_mul_of_nonneg_left hstep_e bot_le)
     have hm_d : AEMeasurable (fun ω ↦ ‖X_pred (s, ω) - X ⟨s, hsT⟩ ω‖ₑ ^ (2 : ℝ)) μ :=
-      (((Lp.stronglyMeasurable X_pred).comp_measurable
-        (measurable_const.prodMk measurable_id)).aestronglyMeasurable.mono_measure le_rfl
+      ((((Lp.stronglyMeasurable X_pred).mono ℱ.predictable_le_prod).comp_measurable
+        (measurable_const.prodMk measurable_id)).aestronglyMeasurable
         |>.sub (Lp.aestronglyMeasurable (X ⟨s, hsT⟩))).enorm.pow_const 2
     filter_upwards [(lintegral_eq_zero_iff' hm_d).mp heq_zero] with ω hω
     have h0 : ‖X_pred (s, ω) - X ⟨s, hsT⟩ ω‖ₑ = 0 := by
@@ -841,33 +882,43 @@ theorem exists_predictable_version_of_adaptedCont (T : ℝ≥0)
   have hnorm_id : (∫ z, ‖X_pred z‖ ^ 2 ∂(trimMeasureT (μ := μ) T ℱ)) =
       ∫ s in (0 : ℝ)..(T : ℝ),
         if hs : s ∈ Set.Icc (0 : ℝ) (T : ℝ) then ‖X ⟨s, hs⟩‖ ^ 2 else 0 := by
-    rw [trimMeasureT, ← integral_trim ℱ.predictable_le_prod
-      ((Lp.stronglyMeasurable X_pred).norm.pow 2),
+    have hsm_p : StronglyMeasurable[ℱ.predictable] (fun z : ℝ≥0 × Ω ↦ ‖X_pred z‖ ^ 2) :=
+      (Lp.stronglyMeasurable X_pred).norm.pow 2
+    have htr : ∫ z, ‖X_pred z‖ ^ 2 ∂(trimMeasureT (μ := μ) T ℱ) =
+        ∫ z, ‖X_pred z‖ ^ 2 ∂((timeMeasureT T).prod μ) := by
+      dsimp only [trimMeasureT]; exact (integral_trim ℱ.predictable_le_prod hsm_p).symm
+    rw [htr,
       integral_prod _ ((memLp_of_memLp_trim ℱ.predictable_le_prod (Lp.memLp X_pred)
         ).integrable_norm_pow (by norm_num))]
     have hcongr : (fun s : ℝ≥0 ↦ ∫ ω, ‖X_pred (s, ω)‖ ^ 2 ∂μ) =ᵐ[timeMeasureT T]
         fun s : ℝ≥0 ↦ if hs : (s : ℝ) ∈ Set.Icc (0 : ℝ) (T : ℝ) then ‖X ⟨s, hs⟩‖ ^ 2 else 0 :=
       hae_slice.mono fun s ⟨hs, hae⟩ ↦ by
+        dsimp only
         rw [dite_eq_left hs, ← real_inner_self_eq_norm_sq, L2.inner_def]
         exact integral_congr_ae (hae.mono fun ω hω ↦ by
-          rw [hω, real_inner_self_eq_norm_sq])
+          change ‖X_pred (s, ω)‖ ^ 2 = ⟪X ⟨s, hs⟩ ω, X ⟨s, hs⟩ ω⟫
+          rw [show X_pred (s, ω) = X ⟨s, hs⟩ ω from hω, real_inner_self_eq_norm_sq])
     rw [integral_congr_ae hcongr, timeMeasureT,
       setIntegral_btMeasure_eq_volume (fun s : ℝ ↦
         if hs : s ∈ Set.Icc (0 : ℝ) (T : ℝ) then ‖X ⟨s, hs⟩‖ ^ 2 else 0) (by
+          have h1 : Continuous (fun s : Set.Icc (0 : ℝ) (T : ℝ) ↦ ‖X s‖ ^ 2) :=
+            (X.continuous.norm).pow 2
           have hcont : ContinuousOn (fun s : ℝ ↦
               if hs : s ∈ Set.Icc (0 : ℝ) (T : ℝ) then ‖X ⟨s, hs⟩‖ ^ 2 else 0)
-              (Set.Icc 0 (T : ℝ)) := by
-            have h1 : Continuous (fun s : Set.Icc (0 : ℝ) (T : ℝ) ↦ ‖X s‖ ^ 2) :=
-              (X.continuous.norm).pow 2
-            intro s hs
-            exact (h1.continuousAt.continuousWithinAt.comp
-              (continuousOn_id.subtype_mk fun _ h ↦ h) (Set.mapsTo_image _ _)) |> fun _ ↦
-              ((X.continuous.norm.pow 2).comp_continuousOn
-                (continuous_id.continuousOn.subtype_mk fun _ h ↦ h)).congr fun r hr ↦ by simp [hr]
-          exact (aestronglyMeasurable_indicator_iff measurableSet_Icc).mp
-            (by simpa [Set.indicator] using hcont.aestronglyMeasurable measurableSet_Icc) |>
-            fun _ ↦ (aestronglyMeasurable_indicator_iff measurableSet_Icc).mpr
-              (hcont.aestronglyMeasurable measurableSet_Icc))]
+              (Set.Icc 0 (T : ℝ)) :=
+            (h1.comp ((continuous_const.max (continuous_id.min continuous_const)).subtype_mk
+              fun r ↦ ⟨le_max_left _ _, max_le T.coe_nonneg (min_le_right _ _)⟩)).continuousOn.congr
+              fun r hr ↦ by
+                have hcl : max 0 (min r (T : ℝ)) = r := by rw [min_eq_left hr.2, max_eq_right hr.1]
+                simp only [dite_eq_left hr, Function.comp_def, id_eq, hcl]
+          have hind : (fun s : ℝ ↦ if hs : s ∈ Set.Icc (0 : ℝ) (T : ℝ) then
+              ‖X ⟨s, hs⟩‖ ^ 2 else 0) =
+              Set.indicator (Set.Icc 0 (T : ℝ))
+                (fun s : ℝ ↦ if hs : s ∈ Set.Icc (0 : ℝ) (T : ℝ) then ‖X ⟨s, hs⟩‖ ^ 2 else 0) :=
+            funext fun s ↦ by by_cases hs : s ∈ Set.Icc (0 : ℝ) (T : ℝ) <;> simp [Set.indicator, hs]
+          rw [hind]
+          exact (aestronglyMeasurable_indicator_iff measurableSet_Icc).mpr
+            (hcont.aestronglyMeasurable measurableSet_Icc))]
     exact intervalIntegral.integral_of_le (NNReal.coe_nonneg T) |>.symm
   exact ⟨X_pred, hae_slice, hnorm_id⟩
 
@@ -890,6 +941,7 @@ def convModeRaw (S : C0Semigroup ℝ H) (e : HilbertBasis ℕ ℝ H) (B : H → 
     (z : ℝ≥0 × Ω) : ℝ :=
   if z.1 ≤ t then ⟪e j, S.op (max ((t : ℝ) - (z.1 : ℝ)) 0) (B (X_pred z) k)⟫ else 0
 
+omit [CompleteSpace H] in
 /-- Predictable `L²` integrability of `convModeRaw` under Hilbert–Schmidt Lipschitz + `B 0 ∈ HS`. -/
 lemma convModeRaw_sm_and_memLp {M a : ℝ} {L_B : ℝ≥0}
     (S : C0Semigroup ℝ H) (hG : S.HasGrowthBound M a) (e : HilbertBasis ℕ ℝ H)
@@ -961,6 +1013,15 @@ lemma convModeRaw_sm_and_memLp {M a : ℝ} {L_B : ℝ≥0}
               (mul_le_mul_of_nonneg_right hOp (norm_nonneg _))
         _ ≤ C_S * ((L_B : ℝ) * ‖X_pred z‖ + ‖B 0 k‖) := mul_le_mul_of_nonneg_left hBk_le hCS_nn
     · simp only [abs_zero]; positivity
+  have : IsFiniteMeasure (timeMeasureT T) :=
+    ⟨by rw [timeMeasureT, Measure.restrict_apply_univ,
+          MathFin.ItoIntegralL2.timeMeasure_Ioc]; exact ENNReal.ofReal_lt_top⟩
+  have : IsFiniteMeasure (trimMeasureT (μ := μ) T ℱ) :=
+    ⟨by dsimp only [trimMeasureT]
+        rw [trim_measurableSet_eq ℱ.predictable_le_prod MeasurableSet.univ,
+          show (Set.univ : Set (ℝ≥0 × Ω)) = Set.univ ×ˢ Set.univ from Set.univ_prod_univ.symm,
+          Measure.prod_prod, show μ Set.univ = 1 from measure_univ, mul_one]
+        exact measure_lt_top (timeMeasureT T) Set.univ⟩
   have hdom : MemLp (fun z : ℝ≥0 × Ω ↦ C_S * ((L_B : ℝ) * ‖X_pred z‖ + ‖B 0 k‖)) 2
       (trimMeasureT (μ := μ) T ℱ) :=
     (((Lp.memLp X_pred).norm.const_mul (L_B : ℝ)).add (memLp_const ‖B 0 k‖)).const_mul C_S
@@ -980,6 +1041,7 @@ def convModePred {M a : ℝ} {L_B : ℝ≥0}
   (convModeRaw_sm_and_memLp S hG e B hB0_sum hB_sum hB_lip T t htT X_pred k j).2.toLp
     (convModeRaw S e B T t X_pred k j)
 
+omit [CompleteSpace H] in
 private lemma convModePred_ae {M a : ℝ} {L_B : ℝ≥0}
     (S : C0Semigroup ℝ H) (hG : S.HasGrowthBound M a) (e : HilbertBasis ℕ ℝ H)
     (B : H → ℕ → H)
@@ -1003,6 +1065,7 @@ def stochConvMult {M a : ℝ} {L_B : ℝ≥0}
     (T t : ℝ≥0) (htT : t ≤ T) (X_pred : Lp H 2 (trimMeasureT (μ := μ) T ℱ)) : Lp H 2 μ :=
   hsItoIntegral hW e T t (convModePred S hG e B hB0_sum hB_sum hB_lip T t htT X_pred)
 
+omit [CompleteSpace H] in
 /-- **Exact Parseval + Tonelli energy identity** for ANY predictable `L²` integrand `Z` on
 `(0, t] × Ω`! -/
 private lemma convMode_tsum_norm_sq_eq {M a : ℝ} {L_B : ℝ≥0}
@@ -1050,7 +1113,8 @@ private lemma convMode_tsum_norm_sq_eq {M a : ℝ} {L_B : ℝ≥0}
       have hzt : z.1 ≤ t := hz.1.2
       rw [hsub, Pi.sub_apply, h1, h2]
       dsimp [convModeRaw]
-      rw [ite_eq_left hzt, ite_eq_left hzt, max_eq_left (sub_nonneg.mpr (NNReal.coe_le_coe.mpr hzt)),
+      rw [ite_eq_left hzt, ite_eq_left hzt,
+        max_eq_left (sub_nonneg.mpr (NNReal.coe_le_coe.mpr hzt)),
         ← inner_sub_right, ← map_sub]
     rw [integral_congr_ae hae]
     have hsm_band : StronglyMeasurable[ℱ.predictable]
@@ -1255,12 +1319,13 @@ private lemma convMode_tsum_norm_sq_eq {M a : ℝ} {L_B : ℝ≥0}
             (hG.2 _ hτ0).trans (mul_le_mul_of_nonneg_left
               (Real.exp_le_exp.mpr ((mul_le_mul_of_nonneg_right (le_max_left a 0) hτ0).trans
                 (mul_le_mul_of_nonneg_left hτT (le_max_right a 0)))) hG.1.le)
-          refine Summable.of_nonneg_of_le (fun _ ↦ sq_nonneg _) (fun k ↦ ?_)
-            ((hB_sum _ _).mul_left (C_S ^ 2))
-          have hn := (ContinuousLinearMap.le_opNorm _ _).trans
-            (mul_le_mul_of_nonneg_right hOp (norm_nonneg (B (X_pred z) k - B (Y_pred z) k)))
-          nlinarith [norm_nonneg (S.op ((t : ℝ) - (z.1 : ℝ)) (B (X_pred z) k - B (Y_pred z) k)),
-            norm_nonneg (B (X_pred z) k - B (Y_pred z) k)]
+          exact ((hB_sum (X_pred z) (Y_pred z)).mul_left (C_S ^ 2)).of_nonneg_of_le
+            (fun _ ↦ sq_nonneg _) fun k ↦ by
+              have hn := (ContinuousLinearMap.le_opNorm _ _).trans
+                (mul_le_mul_of_nonneg_right hOp (norm_nonneg (B (X_pred z) k - B (Y_pred z) k)))
+              nlinarith [norm_nonneg (S.op ((t : ℝ) - (z.1 : ℝ))
+                (B (X_pred z) k - B (Y_pred z) k)),
+                norm_nonneg (B (X_pred z) k - B (Y_pred z) k)]
       exact aestronglyMeasurable_of_tendsto_ae (atTop : Filter ℕ)
         (fun N ↦ Finset.aestronglyMeasurable_fun_sum (Finset.range N) fun k _ ↦ hm_k k)
         (hsum_k.mono fun z hz ↦ hz.hasSum.tendsto_sum_nat)
@@ -1342,19 +1407,21 @@ theorem stochConvMult_sub_lip {M a : ℝ} {L_B : ℝ≥0}
             ∫⁻ z in band, ENNReal.ofReal (⟪e p.2, S.op ((t : ℝ) - (z.1 : ℝ))
               (B 0 p.1)⟫ ^ 2) ∂((timeMeasureT T).prod μ) := fun p ↦ by
           rw [itoProcessCLM_norm_sq (hW.brownian p.1) htT (hW.measurable p.1)]
-          have hmem0 := convModeRaw_sm_and_memLp (μ := μ) (ℱ := ℱ) S hG e B hB0_sum hB_sum hB_lip
-      T t htT 0 p.1 p.2
-          have hae_z : (fun z ↦ (convModePred (μ := μ) (ℱ := ℱ) S hG e B hB0_sum hB_sum hB_lip
-        T t htT 0 p.1 p.2)
+          have hmem0 := convModeRaw_sm_and_memLp (μ := μ) (ℱ := ℱ) S hG e B hB0_sum hB_sum
+            hB_lip T t htT 0 p.1 p.2
+          have hae_z : (fun z ↦ (convModePred (μ := μ) (ℱ := ℱ) S hG e B hB0_sum hB_sum
+              hB_lip T t htT 0 p.1 p.2)
                 z ^ 2) =ᵐ[(trimMeasureT (μ := μ) T ℱ).restrict band]
               fun z ↦ ⟪e p.2, S.op ((t : ℝ) - (z.1 : ℝ)) (B 0 p.1)⟫ ^ 2 := by
-            filter_upwards [ae_restrict_of_ae hmem0.2.coeFn_toLp,
-              ae_restrict_of_ae (memLp_of_memLp_trim ℱ.predictable_le_prod (Lp.memLp 0) |>
-                fun _ ↦ Lp.coeFn_zero H 2 (trimMeasureT (μ := μ) T ℱ)),
+            filter_upwards [ae_restrict_of_ae (convModePred_ae S hG e B hB0_sum hB_sum
+                hB_lip T t htT 0 p.1 p.2),
+              ae_restrict_of_ae (Lp.coeFn_zero H 2 (trimMeasureT (μ := μ) T ℱ)),
               ae_restrict_mem hband_p] with z h1 h0 hz
             rw [h1]; dsimp [convModeRaw]
-            rw [ite_eq_left hz.1.2, max_eq_left (sub_nonneg.mpr (NNReal.coe_le_coe.mpr hz.1.2)), h0]
-            rfl
+            rw [ite_eq_left hz.1.2,
+              max_eq_left (sub_nonneg.mpr (NNReal.coe_le_coe.mpr hz.1.2))]
+            have h0' : (0 : Lp H 2 (trimMeasureT (μ := μ) T ℱ)) z = (0 : H) := h0
+            exact congrArg (fun v : H ↦ ⟪e p.2, S.op ((t : ℝ) - (z.1 : ℝ)) (B v p.1)⟫ ^ 2) h0'
           have hsm_b : StronglyMeasurable[ℱ.predictable] (band.indicator fun z : ℝ≥0 × Ω ↦
               ⟪e p.2, S.op (max ((t : ℝ) - (z.1 : ℝ)) 0) (B 0 p.1)⟫ ^ 2) := by
             have hc : Continuous (fun r : ℝ ↦ ⟪e p.2, S.op (max ((t : ℝ) - r) 0) (B 0 p.1)⟫ ^ 2) :=
@@ -1362,8 +1429,8 @@ theorem stochConvMult_sub_lip {M a : ℝ} {L_B : ℝ≥0}
                 ((continuous_const.sub continuous_id).prodMk continuous_const))).pow 2
             exact ((hc.measurable.comp (NNReal.continuous_coe.measurable.comp
               (measurable_fst_predictable ℱ))).stronglyMeasurable).indicator hband_p
-          have hint_eq : ∫ z in band, (convModePred S hG e B hB0_sum hB_sum hB_lip T t htT
-              0 p.1 p.2) z ^ 2 ∂(trimMeasureT (μ := μ) T ℱ) =
+          have hint_eq : ∫ z in band, (convModePred (μ := μ) (ℱ := ℱ) S hG e B hB0_sum hB_sum
+              hB_lip T t htT 0 p.1 p.2) z ^ 2 ∂(trimMeasureT (μ := μ) T ℱ) =
               ∫ z in band, ⟪e p.2, S.op ((t : ℝ) - (z.1 : ℝ)) (B 0 p.1)⟫ ^ 2
                 ∂((timeMeasureT T).prod μ) := by
             rw [integral_congr_ae hae_z]
@@ -1372,11 +1439,20 @@ theorem stochConvMult_sub_lip {M a : ℝ} {L_B : ℝ≥0}
                 ∫ z in band, ⟪e p.2, S.op (max ((t : ℝ) - (z.1 : ℝ)) 0) (B 0 p.1)⟫ ^ 2
                   ∂(trimMeasureT (μ := μ) T ℱ) :=
               integral_congr_ae ((ae_restrict_mem hband_p).mono fun z hz ↦ by
+                dsimp only
                 rw [max_eq_left (sub_nonneg.mpr (NNReal.coe_le_coe.mpr hz.1.2))])
-            rw [hswap, ← integral_indicator hband_p, trimMeasureT,
-              ← integral_trim ℱ.predictable_le_prod hsm_b, integral_indicator hband_p]
+            rw [hswap, ← integral_indicator hband_p]
+            have htr : ∫ z, band.indicator (fun z : ℝ≥0 × Ω ↦
+                  ⟪e p.2, S.op (max ((t : ℝ) - (z.1 : ℝ)) 0) (B 0 p.1)⟫ ^ 2) z
+                  ∂(trimMeasureT (μ := μ) T ℱ) =
+                ∫ z, band.indicator (fun z : ℝ≥0 × Ω ↦
+                  ⟪e p.2, S.op (max ((t : ℝ) - (z.1 : ℝ)) 0) (B 0 p.1)⟫ ^ 2) z
+                  ∂((timeMeasureT T).prod μ) := by
+              dsimp only [trimMeasureT]; exact (integral_trim ℱ.predictable_le_prod hsm_b).symm
+            rw [htr, integral_indicator (measurableSet_Ioc.prod MeasurableSet.univ)]
             exact integral_congr_ae ((ae_restrict_mem
               (measurableSet_Ioc.prod MeasurableSet.univ)).mono fun z hz ↦ by
+                dsimp only
                 rw [max_eq_left (sub_nonneg.mpr (NNReal.coe_le_coe.mpr hz.1.2))])
           rw [hint_eq]
           have hint0 : Integrable (fun z : ℝ≥0 × Ω ↦
@@ -1387,8 +1463,13 @@ theorem stochConvMult_sub_lip {M a : ℝ} {L_B : ℝ≥0}
                   ⟪e p.2, S.op (max ((t : ℝ) - r) 0) (B 0 p.1)⟫ ^ 2) :=
                 (continuous_const.inner ((continuous_semigroup_max_uncurry S hG).comp
                   ((continuous_const.sub continuous_id).prodMk continuous_const))).pow 2
-              exact (hc.comp (NNReal.continuous_coe.comp continuous_fst)).aestronglyMeasurable.congr
+              have hsm0 : StronglyMeasurable (fun z : ℝ≥0 × Ω ↦
+                  ⟪e p.2, S.op (max ((t : ℝ) - (z.1 : ℝ)) 0) (B 0 p.1)⟫ ^ 2) :=
+                (hc.measurable.comp (NNReal.continuous_coe.measurable.comp
+                  measurable_fst)).stronglyMeasurable
+              exact hsm0.aestronglyMeasurable.congr
                 ((ae_restrict_mem (measurableSet_Ioc.prod MeasurableSet.univ)).mono fun z hz ↦ by
+                  dsimp only
                   rw [max_eq_left (sub_nonneg.mpr (NNReal.coe_le_coe.mpr hz.1.2))])
             · exact (ae_restrict_mem (measurableSet_Ioc.prod MeasurableSet.univ)).mono fun z hz ↦ by
                 rw [Real.norm_of_nonneg (sq_nonneg _)]
@@ -1422,7 +1503,7 @@ theorem stochConvMult_sub_lip {M a : ℝ} {L_B : ℝ≥0}
             exact ((ENNReal.continuous_ofReal.comp hc).measurable.comp
               (NNReal.continuous_coe.measurable.comp measurable_fst)).aemeasurable.congr
               ((ae_restrict_mem (measurableSet_Ioc.prod MeasurableSet.univ)).mono fun z hz ↦ by
-                dsimp only
+                dsimp only [Function.comp_def]
                 rw [max_eq_left (sub_nonneg.mpr (NNReal.coe_le_coe.mpr hz.1.2))])
           rw [← lintegral_tsum ham]
           have hbd_z : ∀ z ∈ band, ∑' p : ℕ × ℕ, ENNReal.ofReal
@@ -1507,18 +1588,26 @@ theorem stochConvMult_sub_lip {M a : ℝ} {L_B : ℝ≥0}
       if hs : s ∈ Set.Icc (0 : ℝ) (T : ℝ) then
         M ^ 2 * Real.exp (2 * max a 0 * ((t : ℝ) - s)) * (L_B : ℝ) ^ 2 *
           ‖X ⟨s, hs⟩ - Y ⟨s, hs⟩‖ ^ 2
-      else 0) (volume.restrict (Set.Ioc 0 (t : ℝ))) :=
-    (hRHS_cont.mono (Set.Ioc_subset_Icc_self.trans
-      (Set.Icc_subset_Icc_right (NNReal.coe_le_coe.mpr htT)))).aestronglyMeasurable
-      measurableSet_Ioc
+      else 0) volume := by
+    have hind : (fun s : ℝ ↦ if hs : s ∈ Set.Icc (0 : ℝ) (T : ℝ) then
+          M ^ 2 * Real.exp (2 * max a 0 * ((t : ℝ) - s)) * (L_B : ℝ) ^ 2 *
+            ‖X ⟨s, hs⟩ - Y ⟨s, hs⟩‖ ^ 2
+        else 0) =
+        Set.indicator (Set.Icc 0 (T : ℝ)) (fun s : ℝ ↦
+          if hs : s ∈ Set.Icc (0 : ℝ) (T : ℝ) then
+            M ^ 2 * Real.exp (2 * max a 0 * ((t : ℝ) - s)) * (L_B : ℝ) ^ 2 *
+              ‖X ⟨s, hs⟩ - Y ⟨s, hs⟩‖ ^ 2
+          else 0) :=
+      funext fun s ↦ by by_cases hs : s ∈ Set.Icc (0 : ℝ) (T : ℝ) <;> simp [Set.indicator, hs]
+    rw [hind]
+    exact (aestronglyMeasurable_indicator_iff measurableSet_Icc).mpr
+      (hRHS_cont.aestronglyMeasurable measurableSet_Icc)
   rw [intervalIntegral.integral_of_le t.coe_nonneg,
     ← setIntegral_btMeasure_eq_volume _ hRHS_asm]
-  have hae_X := (predVersion_ae_slice T hX).filter_mono
-    (ae_restrict_le_ae_of_le (MathFin.FilteredIto.timeMeasureT_restrict_Ioc T htT ▸
-      Measure.restrict_le_self))
-  have hae_Y := (predVersion_ae_slice T hY).filter_mono
-    (ae_restrict_le_ae_of_le (MathFin.FilteredIto.timeMeasureT_restrict_Ioc T htT ▸
-      Measure.restrict_le_self))
+  have hle_m : btMeasure.restrict (Set.Ioc 0 t) ≤ timeMeasureT T := by
+    rw [← MathFin.FilteredIto.timeMeasureT_restrict_Ioc T htT]; exact Measure.restrict_le_self
+  have hae_X := ae_mono hle_m (predVersion_ae_slice T hX)
+  have hae_Y := ae_mono hle_m (predVersion_ae_slice T hY)
   have hRHS_int : Integrable (fun s : ℝ≥0 ↦
       if hs : (s : ℝ) ∈ Set.Icc (0 : ℝ) (T : ℝ) then
         M ^ 2 * Real.exp (2 * max a 0 * ((t : ℝ) - (s : ℝ))) * (L_B : ℝ) ^ 2 *
@@ -1542,44 +1631,105 @@ theorem stochConvMult_sub_lip {M a : ℝ} {L_B : ℝ≥0}
     have hdom_r : Integrable (fun z ↦ C_S ^ 2 * (L_B : ℝ) ^ 2 *
         ‖predVersion T hX z - predVersion T hY z‖ ^ 2)
         ((btMeasure.restrict (Set.Ioc 0 t)).prod μ) := by
-      rw [← MathFin.FilteredIto.timeMeasureT_restrict_Ioc T htT, Measure.prod_restrict]
-      exact hdom.mono_measure Measure.restrict_le_self
-    refine hdom_r.integral_prod_left.mono' (aestronglyMeasurable_of_integral_ne_zero |> fun _ ↦
-      by exact (Integrable.aestronglyMeasurable hdom_r.integral_prod_left)) ?_
-    filter_upwards [ae_restrict_mem measurableSet_Ioc, hae_X, hae_Y] with s hs ⟨hsT, hXs⟩ ⟨_, hYs⟩
-    rw [Real.norm_of_nonneg (integral_nonneg fun _ ↦ tsum_nonneg fun _ ↦ sq_nonneg _)]
-    have hτ0 : 0 ≤ (t : ℝ) - (s : ℝ) := sub_nonneg.mpr (NNReal.coe_le_coe.mpr hs.2)
-    have hτT : (t : ℝ) - (s : ℝ) ≤ (T : ℝ) :=
-      (sub_le_self _ s.coe_nonneg).trans (NNReal.coe_le_coe.mpr htT)
-    have hOp : ‖S.op ((t : ℝ) - (s : ℝ))‖ ≤ C_S :=
-      (hG.2 _ hτ0).trans (mul_le_mul_of_nonneg_left
-        (Real.exp_le_exp.mpr ((mul_le_mul_of_nonneg_right (le_max_left a 0) hτ0).trans
-          (mul_le_mul_of_nonneg_left hτT (le_max_right a 0)))) hG.1.le)
-    refine integral_mono_of_nonneg (ae_of_all _ fun _ ↦ tsum_nonneg fun _ ↦ sq_nonneg _)
-      (((Lp.memLp (X ⟨s, hsT⟩)).sub (Lp.memLp (Y ⟨s, hsT⟩))).integrable_norm_pow (by norm_num)
-        |>.const_mul (C_S ^ 2 * (L_B : ℝ) ^ 2) |>.congr
-        (by filter_upwards [hXs, hYs, Lp.coeFn_sub (X ⟨s, hsT⟩) (Y ⟨s, hsT⟩)] with ω h1 h2 h3
-            rw [h1, h2, h3, Pi.sub_apply])) ?_
-    exact ae_of_all _ fun ω ↦ by
-      have hpw_k : ∀ k : ℕ, ‖S.op ((t : ℝ) - (s : ℝ)) (B (predVersion T hX (s, ω)) k -
-          B (predVersion T hY (s, ω)) k)‖ ^ 2 ≤
-          C_S ^ 2 * ‖B (predVersion T hX (s, ω)) k - B (predVersion T hY (s, ω)) k‖ ^ 2 :=
-        fun k ↦ by
-          have hn := (ContinuousLinearMap.le_opNorm _ _).trans
-            (mul_le_mul_of_nonneg_right hOp (norm_nonneg _))
-          nlinarith [norm_nonneg (S.op ((t : ℝ) - (s : ℝ)) (B (predVersion T hX (s, ω)) k -
-            B (predVersion T hY (s, ω)) k)),
-            norm_nonneg (B (predVersion T hX (s, ω)) k - B (predVersion T hY (s, ω)) k)]
-      have hsk := Summable.of_nonneg_of_le (fun _ ↦ sq_nonneg _) hpw_k
-        ((hB_sum _ _).mul_left (C_S ^ 2))
-      calc _ ≤ ∑' k : ℕ, C_S ^ 2 * ‖B (predVersion T hX (s, ω)) k -
-              B (predVersion T hY (s, ω)) k‖ ^ 2 :=
-              hsk.tsum_le_tsum hpw_k ((hB_sum _ _).mul_left (C_S ^ 2))
-        _ = C_S ^ 2 * ∑' k : ℕ, ‖B (predVersion T hX (s, ω)) k -
-              B (predVersion T hY (s, ω)) k‖ ^ 2 := tsum_mul_left
-        _ ≤ C_S ^ 2 * ((L_B : ℝ) ^ 2 * ‖predVersion T hX (s, ω) - predVersion T hY (s, ω)‖ ^ 2) :=
-              mul_le_mul_of_nonneg_left (hB_lip _ _) (sq_nonneg _)
-        _ = _ := by ring
+      have hprod_le : (btMeasure.restrict (Set.Ioc 0 t)).prod μ ≤ (timeMeasureT T).prod μ := by
+        rw [← MathFin.FilteredIto.timeMeasureT_restrict_Ioc T htT]
+        exact Measure.prod_mono Measure.restrict_le_self le_rfl
+      exact hdom.mono_measure hprod_le
+    have hB_k : ∀ k : ℕ, Continuous (fun v : H ↦ B v k) := fun k ↦
+      LipschitzWith.continuous (K := L_B) (LipschitzWith.of_dist_le_mul fun x y ↦ by
+        rw [dist_eq_norm, dist_eq_norm]
+        have hle := ((hB_sum x y).le_tsum k fun _ _ ↦ sq_nonneg _).trans (hB_lip x y)
+        nlinarith [norm_nonneg (B x k - B y k),
+          mul_nonneg L_B.coe_nonneg (norm_nonneg (x - y))])
+    have hprod_int : Integrable (fun z : ℝ≥0 × Ω ↦ ∑' k : ℕ,
+        ‖S.op ((t : ℝ) - (z.1 : ℝ)) (B (predVersion T hX z) k -
+          B (predVersion T hY z) k)‖ ^ 2) ((btMeasure.restrict (Set.Ioc 0 t)).prod μ) := by
+      refine hdom_r.mono' ?_ ?_
+      · have hm_k : ∀ k : ℕ, AEStronglyMeasurable (fun z : ℝ≥0 × Ω ↦
+            ‖S.op ((t : ℝ) - (z.1 : ℝ)) (B (predVersion T hX z) k -
+              B (predVersion T hY z) k)‖ ^ 2)
+            ((btMeasure.restrict (Set.Ioc 0 t)).prod μ) := fun k ↦ by
+          have hc : Continuous (fun q : ℝ × (H × H) ↦
+              ‖S.op (max q.1 0) (B q.2.1 k - B q.2.2 k)‖ ^ 2) :=
+            (((continuous_semigroup_max_uncurry S hG).comp
+              (continuous_fst.prodMk
+                (((hB_k k).comp (continuous_fst.comp continuous_snd)).sub
+                  ((hB_k k).comp (continuous_snd.comp continuous_snd))))).norm).pow 2
+          have hp : StronglyMeasurable (fun z : ℝ≥0 × Ω ↦
+              ((t : ℝ) - (z.1 : ℝ), (predVersion T hX z, predVersion T hY z))) :=
+            (stronglyMeasurable_const.sub (NNReal.continuous_coe.comp_stronglyMeasurable
+              measurable_fst.stronglyMeasurable)).prodMk
+              (((Lp.stronglyMeasurable (predVersion T hX)).mono ℱ.predictable_le_prod).prodMk
+                ((Lp.stronglyMeasurable (predVersion T hY)).mono ℱ.predictable_le_prod))
+          exact (hc.comp_stronglyMeasurable hp).aestronglyMeasurable.congr
+            ((show ∀ᵐ z : ℝ≥0 × Ω ∂((btMeasure.restrict (Set.Ioc 0 t)).prod μ),
+                z ∈ Set.Ioc 0 t ×ˢ Set.univ from by
+              rw [← Measure.restrict_univ (μ := μ), Measure.prod_restrict]
+              exact ae_restrict_mem (measurableSet_Ioc.prod MeasurableSet.univ)).mono
+              fun z ⟨hz, _⟩ ↦ by
+                dsimp only
+                rw [max_eq_left (sub_nonneg.mpr (NNReal.coe_le_coe.mpr hz.2))])
+        have hsum_ae : ∀ᵐ z ∂((btMeasure.restrict (Set.Ioc 0 t)).prod μ),
+            Summable fun k : ℕ ↦ ‖S.op ((t : ℝ) - (z.1 : ℝ)) (B (predVersion T hX z) k -
+              B (predVersion T hY z) k)‖ ^ 2 := by
+          have hz_ae : ∀ᵐ z : ℝ≥0 × Ω ∂((btMeasure.restrict (Set.Ioc 0 t)).prod μ),
+              z ∈ Set.Ioc 0 t ×ˢ Set.univ := by
+            rw [← Measure.restrict_univ (μ := μ), Measure.prod_restrict]
+            exact ae_restrict_mem (measurableSet_Ioc.prod MeasurableSet.univ)
+          filter_upwards [hz_ae] with z ⟨hz, _⟩
+          have hτ0 : 0 ≤ (t : ℝ) - (z.1 : ℝ) := sub_nonneg.mpr (NNReal.coe_le_coe.mpr hz.2)
+          have hτT : (t : ℝ) - (z.1 : ℝ) ≤ (T : ℝ) :=
+            (sub_le_self _ z.1.coe_nonneg).trans (NNReal.coe_le_coe.mpr htT)
+          have hOp : ‖S.op ((t : ℝ) - (z.1 : ℝ))‖ ≤ C_S :=
+            (hG.2 _ hτ0).trans (mul_le_mul_of_nonneg_left
+              (Real.exp_le_exp.mpr ((mul_le_mul_of_nonneg_right (le_max_left a 0) hτ0).trans
+                (mul_le_mul_of_nonneg_left hτT (le_max_right a 0)))) hG.1.le)
+          exact ((hB_sum (predVersion T hX z) (predVersion T hY z)).mul_left
+            (C_S ^ 2)).of_nonneg_of_le (fun _ ↦ sq_nonneg _) fun k ↦ by
+            have hn : ‖S.op ((t : ℝ) - (z.1 : ℝ)) (B (predVersion T hX z) k -
+                B (predVersion T hY z) k)‖ ≤
+                C_S * ‖B (predVersion T hX z) k - B (predVersion T hY z) k‖ :=
+              (ContinuousLinearMap.le_opNorm _ _).trans
+                (mul_le_mul_of_nonneg_right hOp (norm_nonneg _))
+            have hsq := pow_le_pow_left₀ (norm_nonneg _) hn 2
+            rwa [mul_pow] at hsq
+        exact aestronglyMeasurable_of_tendsto_ae (atTop : Filter ℕ)
+          (fun N ↦ Finset.aestronglyMeasurable_fun_sum (Finset.range N) fun k _ ↦ hm_k k)
+          (hsum_ae.mono fun z hz ↦ hz.hasSum.tendsto_sum_nat)
+      · have hz_ae : ∀ᵐ z : ℝ≥0 × Ω ∂((btMeasure.restrict (Set.Ioc 0 t)).prod μ),
+            z ∈ Set.Ioc 0 t ×ˢ Set.univ := by
+          rw [← Measure.restrict_univ (μ := μ), Measure.prod_restrict]
+          exact ae_restrict_mem (measurableSet_Ioc.prod MeasurableSet.univ)
+        filter_upwards [hz_ae] with z ⟨hz, _⟩
+        rw [Real.norm_of_nonneg (tsum_nonneg fun _ ↦ sq_nonneg _)]
+        have hτ0 : 0 ≤ (t : ℝ) - (z.1 : ℝ) := sub_nonneg.mpr (NNReal.coe_le_coe.mpr hz.2)
+        have hτT : (t : ℝ) - (z.1 : ℝ) ≤ (T : ℝ) :=
+          (sub_le_self _ z.1.coe_nonneg).trans (NNReal.coe_le_coe.mpr htT)
+        have hOp : ‖S.op ((t : ℝ) - (z.1 : ℝ))‖ ≤ C_S :=
+          (hG.2 _ hτ0).trans (mul_le_mul_of_nonneg_left
+            (Real.exp_le_exp.mpr ((mul_le_mul_of_nonneg_right (le_max_left a 0) hτ0).trans
+              (mul_le_mul_of_nonneg_left hτT (le_max_right a 0)))) hG.1.le)
+        have hpw_k : ∀ k : ℕ, ‖S.op ((t : ℝ) - (z.1 : ℝ)) (B (predVersion T hX z) k -
+            B (predVersion T hY z) k)‖ ^ 2 ≤
+            C_S ^ 2 * ‖B (predVersion T hX z) k - B (predVersion T hY z) k‖ ^ 2 := fun k ↦ by
+          have hn : ‖S.op ((t : ℝ) - (z.1 : ℝ)) (B (predVersion T hX z) k -
+              B (predVersion T hY z) k)‖ ≤
+              C_S * ‖B (predVersion T hX z) k - B (predVersion T hY z) k‖ :=
+            (ContinuousLinearMap.le_opNorm _ _).trans
+              (mul_le_mul_of_nonneg_right hOp (norm_nonneg _))
+          have hsq := pow_le_pow_left₀ (norm_nonneg _) hn 2
+          rwa [mul_pow] at hsq
+        have hsk := ((hB_sum (predVersion T hX z) (predVersion T hY z)).mul_left
+          (C_S ^ 2)).of_nonneg_of_le (fun _ ↦ sq_nonneg _) hpw_k
+        calc _ ≤ ∑' k : ℕ, C_S ^ 2 * ‖B (predVersion T hX z) k -
+                B (predVersion T hY z) k‖ ^ 2 :=
+                hsk.tsum_le_tsum hpw_k ((hB_sum _ _).mul_left (C_S ^ 2))
+          _ = C_S ^ 2 * ∑' k : ℕ, ‖B (predVersion T hX z) k -
+                B (predVersion T hY z) k‖ ^ 2 := tsum_mul_left
+          _ ≤ C_S ^ 2 * ((L_B : ℝ) ^ 2 * ‖predVersion T hX z - predVersion T hY z‖ ^ 2) :=
+                mul_le_mul_of_nonneg_left (hB_lip _ _) (sq_nonneg _)
+          _ = _ := by ring
+    exact hprod_int.integral_prod_left
   refine integral_mono_ae hLHS_int hRHS_int ?_
   filter_upwards [ae_restrict_mem measurableSet_Ioc, hae_X, hae_Y] with s hs ⟨hsT, hXs⟩ ⟨_, hYs⟩
   rw [dite_eq_left hsT]
@@ -1593,7 +1743,7 @@ theorem stochConvMult_sub_lip {M a : ℝ} {L_B : ℝ≥0}
       calc _ ≤ (M * Real.exp (max a 0 * ((t : ℝ) - (s : ℝ)))) ^ 2 :=
             pow_le_pow_left₀ (norm_nonneg _) h1 2
         _ = M ^ 2 * Real.exp (max a 0 * ((t : ℝ) - (s : ℝ))) ^ 2 := by ring
-        _ = _ := by rw [← Real.exp_nat_mul]; congr 3; ring
+        _ = _ := by rw [← Real.exp_nat_mul]; congr 2; push_cast; ring
   have hnorm_eq : ∫ ω, ‖X ⟨s, hsT⟩ ω - Y ⟨s, hsT⟩ ω‖ ^ 2 ∂μ = ‖X ⟨s, hsT⟩ - Y ⟨s, hsT⟩‖ ^ 2 := by
     rw [← real_inner_self_eq_norm_sq, L2.inner_def]
     refine integral_congr_ae ?_
@@ -1604,7 +1754,7 @@ theorem stochConvMult_sub_lip {M a : ℝ} {L_B : ℝ≥0}
     ((((Lp.memLp (X ⟨s, hsT⟩)).sub (Lp.memLp (Y ⟨s, hsT⟩))).integrable_norm_pow
       (by norm_num)).const_mul _ |>.congr (by
         filter_upwards [Lp.coeFn_sub (X ⟨s, hsT⟩) (Y ⟨s, hsT⟩)] with ω hsub
-        rw [hsub, Pi.sub_apply])) ?_
+        rfl)) ?_
   filter_upwards [hXs, hYs] with ω h1 h2
   rw [h1, h2]
   have hpw_k : ∀ k : ℕ, ‖S.op ((t : ℝ) - (s : ℝ)) (B (X ⟨s, hsT⟩ ω) k - B (Y ⟨s, hsT⟩ ω) k)‖ ^ 2 ≤
@@ -1739,7 +1889,7 @@ theorem stochConvMult_continuous_and_adapted {M a : ℝ} {L_B : ℝ≥0}
                 ((ae_restrict_mem (measurableSet_Ioc.prod MeasurableSet.univ)).mono fun z hz ↦ by
                   dsimp [convModeRaw]; rw [ite_eq_left hz.1.2,
                     max_eq_left (sub_nonneg.mpr (NNReal.coe_le_coe.mpr hz.1.2)),
-                    Real.norm_eq_abs, sq_abs]))
+                    sq_abs]))
               (ae_of_all _ fun _ ↦ sq_nonneg _)).le
           have ham : ∀ p : ℕ × ℕ, AEMeasurable (fun z : ℝ≥0 × Ω ↦
               ENNReal.ofReal (⟪e p.2, S.op ((t' : ℝ) - (z.1 : ℝ)) (B (X_pred z) p.1)⟫ ^ 2))
@@ -1780,8 +1930,9 @@ theorem stochConvMult_continuous_and_adapted {M a : ℝ} {L_B : ℝ≥0}
                   using h1.symm
               rw [← ENNReal.ofReal_tsum_of_nonneg (fun _ ↦ sq_nonneg _) hs, hts]
               refine ENNReal.ofReal_le_ofReal ?_
-              have hn := (ContinuousLinearMap.le_opNorm _ _).trans
-                (mul_le_mul_of_nonneg_right hOp (norm_nonneg _))
+              have hn : ‖v‖ ≤ C_S * ‖B (X_pred z) k‖ :=
+                (ContinuousLinearMap.le_opNorm _ _).trans
+                  (mul_le_mul_of_nonneg_right hOp (norm_nonneg _))
               nlinarith [norm_nonneg v, norm_nonneg (B (X_pred z) k)]
             have hsk : Summable fun k : ℕ ↦ ‖B (X_pred z) k‖ ^ 2 :=
               Summable.of_nonneg_of_le (fun _ ↦ sq_nonneg _) (fun k ↦ by
@@ -1917,8 +2068,9 @@ theorem stochConvMult_continuous_and_adapted {M a : ℝ} {L_B : ℝ≥0}
               simp_rw [heq_j]
               rw [← ENNReal.ofReal_tsum_of_nonneg (fun _ ↦ sq_nonneg _) hs, hts]
               refine ENNReal.ofReal_le_ofReal ?_
-              have hn := (ContinuousLinearMap.le_opNorm _ _).trans
-                (mul_le_mul_of_nonneg_right hOp (norm_nonneg _))
+              have hn : ‖v‖ ≤ C_S * ‖B (X_pred z) k‖ :=
+                (ContinuousLinearMap.le_opNorm _ _).trans
+                  (mul_le_mul_of_nonneg_right hOp (norm_nonneg _))
               nlinarith [norm_nonneg v, norm_nonneg (B (X_pred z) k)]
             have hsk : Summable fun k : ℕ ↦ ‖B (X_pred z) k‖ ^ 2 :=
               Summable.of_nonneg_of_le (fun _ ↦ sq_nonneg _) (fun k ↦ by
@@ -2024,7 +2176,7 @@ theorem stochConvMult_continuous_and_adapted {M a : ℝ} {L_B : ℝ≥0}
             ((timeMeasureT T).prod μ) :=
           ((memLp_of_memLp_trim ℱ.predictable_le_prod (hm1.2.sub hm2.2)).integrable_norm_pow
             (by norm_num)).congr (ae_of_all _ fun z ↦ by
-              rw [Pi.sub_apply, hraw_eq p z, Real.norm_eq_abs, sq_abs])
+              dsimp only; rw [Pi.sub_apply, hraw_eq p z, Real.norm_eq_abs, sq_abs])
         exact ofReal_integral_eq_lintegral_ofReal hint (ae_of_all _ fun _ ↦ sq_nonneg _)
       have ham_p : ∀ p : ℕ × ℕ, AEMeasurable (fun z : ℝ≥0 × Ω ↦
           ENNReal.ofReal (⟪e p.2, f_mode t p.1 z - f_mode t₀ p.1 z⟫ ^ 2))
@@ -2096,7 +2248,8 @@ theorem stochConvMult_continuous_and_adapted {M a : ℝ} {L_B : ℝ≥0}
               ‖f_mode u k z‖ ≤ C_S * ‖B (X_pred z) k‖ := fun u k ↦ by
             dsimp [f_mode]; split_ifs with hzu
             · have hτ0 : 0 ≤ u.1 - (z.1 : ℝ) := by
-                have := NNReal.coe_le_coe.mpr hzu; rw [Real.coe_toNNReal u.1 u.2.1] at this; linarith
+                have := NNReal.coe_le_coe.mpr hzu;
+                rw [Real.coe_toNNReal u.1 u.2.1] at this; linarith
               have hτT : u.1 - (z.1 : ℝ) ≤ (T : ℝ) := (sub_le_self _ z.1.coe_nonneg).trans u.2.2
               rw [max_eq_left hτ0]
               have hOp : ‖S.op (u.1 - (z.1 : ℝ))‖ ≤ C_S :=
@@ -2176,7 +2329,8 @@ theorem stochConvMult_continuous_and_adapted {M a : ℝ} {L_B : ℝ≥0}
                 ‖f_mode u k z‖ ≤ C_S * ‖B (X_pred z) k‖ := fun u ↦ by
               dsimp [f_mode]; split_ifs with hzu
               · have hτ0 : 0 ≤ u.1 - (z.1 : ℝ) := by
-                  have := NNReal.coe_le_coe.mpr hzu; rw [Real.coe_toNNReal u.1 u.2.1] at this; linarith
+                  have := NNReal.coe_le_coe.mpr hzu;
+                  rw [Real.coe_toNNReal u.1 u.2.1] at this; linarith
                 have hτT : u.1 - (z.1 : ℝ) ≤ (T : ℝ) := (sub_le_self _ z.1.coe_nonneg).trans u.2.2
                 rw [max_eq_left hτ0]
                 exact (ContinuousLinearMap.le_opNorm _ _).trans
@@ -2185,10 +2339,11 @@ theorem stochConvMult_continuous_and_adapted {M a : ℝ} {L_B : ℝ≥0}
                       (mul_le_mul_of_nonneg_left hτT (le_max_right a 0)))) hG.1.le))
                       (norm_nonneg _))
               · rw [norm_zero]; positivity
-            have := norm_sub_le (f_mode t k z) (f_mode t₀ k z)
-            nlinarith [hbd_k t, hbd_k t₀, sq_nonneg (‖f_mode t k z‖ - ‖f_mode t₀ k z‖),
-              norm_nonneg (f_mode t k z - f_mode t₀ k z),
-              norm_nonneg (f_mode t k z), norm_nonneg (f_mode t₀ k z)])
+            have hsub : ‖f_mode t k z - f_mode t₀ k z‖ ≤ 2 * (C_S * ‖B (X_pred z) k‖) :=
+              (norm_sub_le _ _).trans (by linarith [hbd_k t, hbd_k t₀])
+            have hsq := pow_le_pow_left₀ (norm_nonneg _) hsub 2
+            linarith [show (2 * (C_S * ‖B (X_pred z) k‖)) ^ 2 =
+              4 * C_S ^ 2 * ‖B (X_pred z) k‖ ^ 2 by ring])
             ((Summable.of_nonneg_of_le (fun _ ↦ sq_nonneg _) (fun k ↦ by
               have ht := norm_add_le (B (X_pred z) k - B 0 k) (B 0 k)
               rw [sub_add_cancel] at ht
@@ -2233,16 +2388,16 @@ theorem stochConvMult_continuous_and_adapted {M a : ℝ} {L_B : ℝ≥0}
           rw [Measure.comap_apply _ hemb.injective (fun s hs ↦ hemb.measurableSet_image.mpr hs)
             volume (measurableSet_singleton t₀'), Set.image_singleton, Real.volume_singleton]
         rw [hsing, zero_mul]
-      simpa using tendsto_integral_filter_of_dominated_convergence
+      have hB_k : ∀ k : ℕ, Continuous (fun v : H ↦ B v k) := fun k ↦
+        LipschitzWith.continuous (K := L_B) (LipschitzWith.of_dist_le_mul fun x y ↦ by
+          rw [dist_eq_norm, dist_eq_norm]
+          have hle := ((hB_sum x y).le_tsum k fun _ _ ↦ sq_nonneg _).trans (hB_lip x y)
+          nlinarith [norm_nonneg (B x k - B y k),
+            mul_nonneg L_B.coe_nonneg (norm_nonneg (x - y))])
+      have hdct := tendsto_integral_filter_of_dominated_convergence
         (fun z : ℝ≥0 × Ω ↦
           4 * C_S ^ 2 * (2 * (L_B : ℝ) ^ 2 * ‖X_pred z‖ ^ 2 + 2 * ∑' k : ℕ, ‖B 0 k‖ ^ 2))
         (Filter.Eventually.of_forall fun t ↦ by
-          have hB_k : ∀ k : ℕ, Continuous (fun v : H ↦ B v k) := fun k ↦
-            LipschitzWith.continuous (K := L_B) (LipschitzWith.of_dist_le_mul fun x y ↦ by
-              rw [dist_eq_norm, dist_eq_norm]
-              have hle := ((hB_sum x y).le_tsum k fun _ _ ↦ sq_nonneg _).trans (hB_lip x y)
-              nlinarith [norm_nonneg (B x k - B y k),
-                mul_nonneg L_B.coe_nonneg (norm_nonneg (x - y))])
           have hm_k : ∀ k : ℕ, AEStronglyMeasurable
               (fun z : ℝ≥0 × Ω ↦ ‖f_mode t k z - f_mode t₀ k z‖ ^ 2)
               ((timeMeasureT T).prod μ) := fun k ↦ by
@@ -2267,7 +2422,8 @@ theorem stochConvMult_continuous_and_adapted {M a : ℝ} {L_B : ℝ≥0}
                   ‖f_mode u k z‖ ≤ C_S * ‖B (X_pred z) k‖ := fun u ↦ by
                 dsimp [f_mode]; split_ifs with hzu
                 · have hτ0 : 0 ≤ u.1 - (z.1 : ℝ) := by
-                    have := NNReal.coe_le_coe.mpr hzu; rw [Real.coe_toNNReal u.1 u.2.1] at this; linarith
+                    have := NNReal.coe_le_coe.mpr hzu;
+                    rw [Real.coe_toNNReal u.1 u.2.1] at this; linarith
                   have hτT : u.1 - (z.1 : ℝ) ≤ (T : ℝ) := (sub_le_self _ z.1.coe_nonneg).trans u.2.2
                   rw [max_eq_left hτ0]
                   exact (ContinuousLinearMap.le_opNorm _ _).trans
@@ -2276,10 +2432,11 @@ theorem stochConvMult_continuous_and_adapted {M a : ℝ} {L_B : ℝ≥0}
                         (mul_le_mul_of_nonneg_left hτT (le_max_right a 0)))) hG.1.le))
                       (norm_nonneg _))
                 · rw [norm_zero]; positivity
-              have := norm_sub_le (f_mode t k z) (f_mode t₀ k z)
-              nlinarith [hbd_k t, hbd_k t₀, sq_nonneg (‖f_mode t k z‖ - ‖f_mode t₀ k z‖),
-              norm_nonneg (f_mode t k z - f_mode t₀ k z),
-                norm_nonneg (f_mode t k z), norm_nonneg (f_mode t₀ k z)])
+              have hsub : ‖f_mode t k z - f_mode t₀ k z‖ ≤ 2 * (C_S * ‖B (X_pred z) k‖) :=
+                (norm_sub_le _ _).trans (by linarith [hbd_k t, hbd_k t₀])
+              have hsq := pow_le_pow_left₀ (norm_nonneg _) hsub 2
+              linarith [show (2 * (C_S * ‖B (X_pred z) k‖)) ^ 2 =
+                4 * C_S ^ 2 * ‖B (X_pred z) k‖ ^ 2 by ring])
               ((Summable.of_nonneg_of_le (fun _ ↦ sq_nonneg _) (fun k ↦ by
                 have ht := norm_add_le (B (X_pred z) k - B 0 k) (B 0 k)
                 rw [sub_add_cancel] at ht
@@ -2294,7 +2451,8 @@ theorem stochConvMult_continuous_and_adapted {M a : ℝ} {L_B : ℝ≥0}
               ‖f_mode u k z‖ ≤ C_S * ‖B (X_pred z) k‖ := fun u k ↦ by
             dsimp [f_mode]; split_ifs with hzu
             · have hτ0 : 0 ≤ u.1 - (z.1 : ℝ) := by
-                have := NNReal.coe_le_coe.mpr hzu; rw [Real.coe_toNNReal u.1 u.2.1] at this; linarith
+                have := NNReal.coe_le_coe.mpr hzu;
+                rw [Real.coe_toNNReal u.1 u.2.1] at this; linarith
               have hτT : u.1 - (z.1 : ℝ) ≤ (T : ℝ) := (sub_le_self _ z.1.coe_nonneg).trans u.2.2
               rw [max_eq_left hτ0]
               exact (ContinuousLinearMap.le_opNorm _ _).trans
@@ -2337,23 +2495,25 @@ theorem stochConvMult_continuous_and_adapted {M a : ℝ} {L_B : ℝ≥0}
             have hlt_or : z.1 < t₀' ∨ t₀' < z.1 := lt_or_gt_of_ne hz_ne
             rcases hlt_or with hlt | hgt
             · have hev : ∀ᶠ t : Set.Icc (0 : ℝ) (T : ℝ) in 𝓝 t₀, z.1 ≤ Real.toNNReal t.1 :=
-                (continuous_subtype_val.continuousAt.tendsto.comp tendsto_id |> fun _ ↦
-                  ((continuous_real_toNNReal.comp continuous_subtype_val).tendsto t₀).eventually
-                    (Ioi_mem_nhds hlt)).mono fun _ h ↦ h.le
+                (((continuous_real_toNNReal.comp continuous_subtype_val).tendsto t₀).eventually
+                  (Ioi_mem_nhds hlt)).mono fun _ h ↦ h.le
               have ht_lim : Tendsto (fun t : Set.Icc (0 : ℝ) (T : ℝ) ↦
                   S.op (max (t.1 - (z.1 : ℝ)) 0) (B (X_pred z) k)) (𝓝 t₀)
                   (𝓝 (S.op (max (t₀.1 - (z.1 : ℝ)) 0) (B (X_pred z) k))) :=
                 ((continuous_semigroup_max_uncurry S hG).comp
                   ((continuous_subtype_val.sub continuous_const).prodMk continuous_const)
                   ).continuousAt.tendsto
-              have hsub := ((ht_lim.sub_const _).norm.pow 2)
+              have hsub := ((ht_lim.sub_const
+                (S.op (max (t₀.1 - (z.1 : ℝ)) 0) (B (X_pred z) k))).norm.pow 2)
               simp only [sub_self, norm_zero, zero_pow two_ne_zero] at hsub
-              exact hsub.congr' (hev.mono fun t ht ↦ by simp [f_mode, ht, hlt.le])
+              exact hsub.congr' (hev.mono fun t ht ↦ by
+                dsimp only [f_mode]; rw [ite_eq_left ht, ite_eq_left hlt.le])
             · have hev : ∀ᶠ t : Set.Icc (0 : ℝ) (T : ℝ) in 𝓝 t₀, ¬ z.1 ≤ Real.toNNReal t.1 :=
                 (((continuous_real_toNNReal.comp continuous_subtype_val).tendsto t₀).eventually
                   (Iio_mem_nhds hgt)).mono fun _ h ↦ not_le_of_gt h
               exact tendsto_const_nhds.congr' (hev.mono fun t ht ↦ by
-                simp [f_mode, ht, not_le_of_gt hgt])
+                dsimp only [f_mode]; rw [ite_eq_right ht, ite_eq_right (not_le_of_gt hgt),
+                  sub_self, norm_zero, zero_pow two_ne_zero])
           refine tendsto_tsum_of_dominated_convergence (hsk_B.mul_left (4 * C_S ^ 2)) hlim_k
             (Filter.Eventually.of_forall fun t k ↦ ?_) |> fun h ↦ by simpa using h
           rw [Real.norm_of_nonneg (sq_nonneg _)]
@@ -2361,7 +2521,8 @@ theorem stochConvMult_continuous_and_adapted {M a : ℝ} {L_B : ℝ≥0}
               ‖f_mode u k z‖ ≤ C_S * ‖B (X_pred z) k‖ := fun u ↦ by
             dsimp [f_mode]; split_ifs with hzu
             · have hτ0 : 0 ≤ u.1 - (z.1 : ℝ) := by
-                have := NNReal.coe_le_coe.mpr hzu; rw [Real.coe_toNNReal u.1 u.2.1] at this; linarith
+                have := NNReal.coe_le_coe.mpr hzu;
+                rw [Real.coe_toNNReal u.1 u.2.1] at this; linarith
               have hτT : u.1 - (z.1 : ℝ) ≤ (T : ℝ) := (sub_le_self _ z.1.coe_nonneg).trans u.2.2
               rw [max_eq_left hτ0]
               exact (ContinuousLinearMap.le_opNorm _ _).trans
@@ -2369,22 +2530,24 @@ theorem stochConvMult_continuous_and_adapted {M a : ℝ} {L_B : ℝ≥0}
                   (Real.exp_le_exp.mpr ((mul_le_mul_of_nonneg_right (le_max_left a 0) hτ0).trans
                     (mul_le_mul_of_nonneg_left hτT (le_max_right a 0)))) hG.1.le)) (norm_nonneg _))
             · rw [norm_zero]; positivity
-          have := norm_sub_le (f_mode t k z) (f_mode t₀ k z)
-          nlinarith [hbd_k t, hbd_k t₀, sq_nonneg (‖f_mode t k z‖ - ‖f_mode t₀ k z‖),
-              norm_nonneg (f_mode t k z - f_mode t₀ k z),
-            norm_nonneg (f_mode t k z), norm_nonneg (f_mode t₀ k z)])
+          have hsub : ‖f_mode t k z - f_mode t₀ k z‖ ≤ 2 * (C_S * ‖B (X_pred z) k‖) :=
+            (norm_sub_le _ _).trans (by linarith [hbd_k t, hbd_k t₀])
+          have hsq := pow_le_pow_left₀ (norm_nonneg _) hsub 2
+          linarith [show (2 * (C_S * ‖B (X_pred z) k‖)) ^ 2 =
+            4 * C_S ^ 2 * ‖B (X_pred z) k‖ ^ 2 by ring])
+      simpa only [sub_self, norm_zero, zero_pow two_ne_zero, tsum_zero, integral_zero] using hdct
     exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
-      (by simpa [Real.sqrt_zero] using Real.continuous_sqrt.continuousAt.tendsto.comp hlim_zero)
+      (by simpa [Function.comp_def, Real.sqrt_zero] using
+        Real.continuous_sqrt.continuousAt.tendsto.comp hlim_zero)
       (fun _ ↦ norm_nonneg _)
       (fun t ↦ (Real.le_sqrt (norm_nonneg _) (integral_nonneg fun _ ↦
         tsum_nonneg fun _ ↦ sq_nonneg _)).mpr (hdiff_eq t).le)
   exact ⟨hcont, hadapt⟩
 
-omit [IsProbabilityMeasure μ] in
+omit ℱ [IsProbabilityMeasure μ] [CompleteSpace H] in
 private lemma continuous_semigroup_compLpL_single {M a : ℝ}
     (S : C0Semigroup ℝ H) (hG : S.HasGrowthBound M a) (v : Lp H 2 μ) :
     Continuous (fun τ : ℝ ↦ (S.op (max τ 0)).compLpL 2 μ v) := by
-
   refine continuous_iff_continuousAt.mpr fun τ₀ ↦ ?_
   rw [ContinuousAt, tendsto_iff_norm_sub_tendsto_zero]
   set B := M * Real.exp (max a 0 * (max τ₀ 0 + 1))
@@ -2395,13 +2558,14 @@ private lemma continuous_semigroup_compLpL_single {M a : ℝ}
     have hev : ∀ᶠ τ : ℝ in 𝓝 τ₀, max τ 0 ≤ max τ₀ 0 + 1 :=
       ((continuous_id.max continuous_const).tendsto τ₀).eventually
         (Iio_mem_nhds (lt_add_one (max τ₀ 0))) |>.mono fun _ h ↦ h.le
-    simpa using tendsto_integral_filter_of_dominated_convergence
+    have hdct := tendsto_integral_filter_of_dominated_convergence
       (fun ω ↦ 4 * B ^ 2 * ‖v ω‖ ^ 2)
       (Filter.Eventually.of_forall fun τ ↦
         (((S.op (max τ 0)).continuous.comp_aestronglyMeasurable (Lp.aestronglyMeasurable v)).sub
           ((S.op (max τ₀ 0)).continuous.comp_aestronglyMeasurable (Lp.aestronglyMeasurable v))
           ).norm.pow 2)
       (hev.mono fun τ hτ ↦ ae_of_all _ fun ω ↦ by
+        dsimp only [Pi.pow_apply, Pi.sub_apply]
         rw [Real.norm_of_nonneg (sq_nonneg _)]
         have hOp1 : ‖S.op (max τ 0)‖ ≤ B := (hG.2 _ (le_max_right τ 0)).trans
           (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr
@@ -2425,6 +2589,8 @@ private lemma continuous_semigroup_compLpL_single {M a : ℝ}
           ((continuous_semigroup_max_uncurry S hG).comp
             (continuous_id.prodMk continuous_const)).continuousAt.tendsto
         simpa using ((hl.sub_const _).norm.pow 2))
+    have h0 : ∫ ω, ‖S.op (max τ₀ 0) (v ω) - S.op (max τ₀ 0) (v ω)‖ ^ 2 ∂μ = 0 := by simp
+    rwa [h0] at hdct
   have hnorm_eq : ∀ τ : ℝ, ‖(S.op (max τ 0)).compLpL 2 μ v -
       (S.op (max τ₀ 0)).compLpL 2 μ v‖ ^ 2 =
       ∫ ω, ‖S.op (max τ 0) (v ω) - S.op (max τ₀ 0) (v ω)‖ ^ 2 ∂μ := fun τ ↦ by
@@ -2442,7 +2608,7 @@ private lemma continuous_semigroup_compLpL_single {M a : ℝ}
     (fun τ ↦ (Real.le_sqrt (norm_nonneg _) (integral_nonneg fun _ ↦ sq_nonneg _)).mpr
       (hnorm_eq τ).le)
 
-omit [IsProbabilityMeasure μ] in
+omit ℱ [IsProbabilityMeasure μ] [CompleteSpace H] in
 private lemma continuous_semigroup_compLpL_uncurry {M a : ℝ}
     (S : C0Semigroup ℝ H) (hG : S.HasGrowthBound M a) :
     Continuous (fun p : ℝ × Lp H 2 μ ↦ (S.op (max p.1 0)).compLpL 2 μ p.2) := by
@@ -2450,7 +2616,8 @@ private lemma continuous_semigroup_compLpL_uncurry {M a : ℝ}
   rw [Metric.continuousAt_iff]; intro ε hε
   set B := M * Real.exp (max a 0 * (max τ₀ 0 + 1)) + 1
   have hB_pos : 0 < B := by have := hG.1; positivity
-  obtain ⟨δ₁, hδ₁, hτ_bd⟩ := Metric.continuousAt_iff.mp (continuous_semigroup_compLpL_single S hG v₀).continuousAt
+  obtain ⟨δ₁, hδ₁, hτ_bd⟩ := Metric.continuousAt_iff.mp
+    (continuous_semigroup_compLpL_single S hG v₀).continuousAt
     (ε / 2) (by positivity)
   set δ := min (min δ₁ 1) (ε / (2 * B))
   refine ⟨δ, by positivity, fun ⟨τ, v⟩ hd ↦ ?_⟩
@@ -2483,56 +2650,50 @@ private lemma continuous_semigroup_compLpL_uncurry {M a : ℝ}
     _ ≤ _ := norm_add_le _ _
     _ < ε := by linarith
 
-/-- **Deterministic semigroup convolution regularity & adaptedness** on `C([0, T], L²(μ; H))`:
-automatically discharges `hconv_int`, `hpic_cont`, AND adaptedness of the drift convolution! -/
-theorem detConv_integrable_continuous_adapted {M a : ℝ}
+omit ℱ [IsProbabilityMeasure μ] [CompleteSpace H] in
+private lemma continuousOn_semigroup_compLpL_comp {M a : ℝ}
+    (S : C0Semigroup ℝ H) (hG : S.HasGrowthBound M a)
+    {g : ℝ → Lp H 2 μ} {s : Set ℝ} (hg : ContinuousOn g s) (u : ℝ) :
+    ContinuousOn (fun r : ℝ ↦ (S.op (max (u - r) 0)).compLpL 2 μ (g r)) s :=
+  fun r hr ↦ by
+    have h1 : ContinuousWithinAt (fun x : ℝ ↦ (u - x, g x)) s r :=
+      (continuous_const.sub continuous_id).continuousWithinAt.prodMk (hg r hr)
+    have h2 : ContinuousAt (fun p : ℝ × Lp H 2 μ ↦ (S.op (max p.1 0)).compLpL 2 μ p.2)
+        (u - r, g r) :=
+      (continuous_semigroup_compLpL_uncurry (μ := μ) S hG).continuousAt
+    exact h2.comp_continuousWithinAt (f := fun x : ℝ ↦ (u - x, g x)) h1
+
+omit ℱ [IsProbabilityMeasure μ] [CompleteSpace H] in
+/-- Continuity of the deterministic semigroup convolution on `C([0, T], L²(μ; H))`. -/
+private lemma detConv_continuous_aux {M a : ℝ}
     (S : C0Semigroup ℝ H) (hG : S.HasGrowthBound M a)
     (T : ℝ≥0) (F : ℝ → Lp H 2 μ → Lp H 2 μ)
     (hF_cont : ∀ X : C(Set.Icc (0 : ℝ) (T : ℝ), Lp H 2 μ),
       ContinuousOn (fun s : ℝ ↦ if hs : s ∈ Set.Icc (0 : ℝ) (T : ℝ) then F s (X ⟨s, hs⟩) else 0)
         (Set.Icc (0 : ℝ) (T : ℝ)))
-    (hF_adapt : ∀ s ∈ Set.Icc (0 : ℝ) (T : ℝ), ∀ x : Lp H 2 μ,
-      AEStronglyMeasurable[ℱ (Real.toNNReal s)] (x : Ω → H) μ →
-      AEStronglyMeasurable[ℱ (Real.toNNReal s)] (F s x : Ω → H) μ)
-    {x₀ : Lp H 2 μ} (hx₀ : AEStronglyMeasurable[ℱ 0] (x₀ : Ω → H) μ)
-    {X : C(Set.Icc (0 : ℝ) (T : ℝ), Lp H 2 μ)} (hX : IsAdaptedL2Cont ℱ T X) :
-    let dConv : Set.Icc (0 : ℝ) (T : ℝ) → Lp H 2 μ := fun t ↦
+    (x₀ : Lp H 2 μ) (X : C(Set.Icc (0 : ℝ) (T : ℝ), Lp H 2 μ)) :
+    Continuous (fun t : Set.Icc (0 : ℝ) (T : ℝ) ↦
       (S.op t.1).compLpL 2 μ x₀ +
         ∫ s in (0 : ℝ)..t.1,
           if hs : s ∈ Set.Icc (0 : ℝ) (T : ℝ) then
             (S.op (t.1 - s)).compLpL 2 μ (F s (X ⟨s, hs⟩))
-          else 0
-    (∀ t : Set.Icc (0 : ℝ) (T : ℝ),
-      IntervalIntegrable (fun s : ℝ ↦
+          else 0) := by
+  let dConv : Set.Icc (0 : ℝ) (T : ℝ) → Lp H 2 μ := fun t ↦
+    (S.op t.1).compLpL 2 μ x₀ +
+      ∫ s in (0 : ℝ)..t.1,
         if hs : s ∈ Set.Icc (0 : ℝ) (T : ℝ) then
           (S.op (t.1 - s)).compLpL 2 μ (F s (X ⟨s, hs⟩))
-        else 0) volume 0 t.1) ∧
-    Continuous dConv ∧
-    ∀ t : Set.Icc (0 : ℝ) (T : ℝ),
-      AEStronglyMeasurable[ℱ (Real.toNNReal t.1)] (dConv t : Ω → H) μ := by
-  intro dConv
+        else 0
   set C_S := M * Real.exp (max a 0 * (T : ℝ))
   have hCS_nn : 0 ≤ C_S := mul_nonneg hG.1.le (Real.exp_pos _).le
   have hS_sc_lp := continuous_semigroup_compLpL_single (μ := μ) S hG
   have hS_joint := continuous_semigroup_compLpL_uncurry (μ := μ) S hG
   let gF : ℝ → Lp H 2 μ := fun s ↦ if hs : s ∈ Set.Icc (0 : ℝ) (T : ℝ) then F s (X ⟨s, hs⟩) else 0
   have hgF_cont : ContinuousOn gF (Set.Icc 0 (T : ℝ)) := hF_cont X
-  have hint_t : ∀ t : Set.Icc (0 : ℝ) (T : ℝ),
-      IntervalIntegrable (fun s : ℝ ↦
-        if hs : s ∈ Set.Icc (0 : ℝ) (T : ℝ) then
-          (S.op (t.1 - s)).compLpL 2 μ (F s (X ⟨s, hs⟩))
-        else 0) volume 0 t.1 := fun t ↦ by
-    have hc : ContinuousOn (fun s : ℝ ↦ (S.op (max (t.1 - s) 0)).compLpL 2 μ (gF s))
-        (Set.Icc 0 t.1) :=
-      hS_joint.comp_continuousOn
-        ((continuous_const.sub continuous_id).continuousOn.prodMk
-          (hgF_cont.mono (Set.Icc_subset_Icc_right t.2.2)))
-    refine (hc.congr fun s hs ↦ ?_).intervalIntegrable_of_Icc t.2.1
-    have hsT : s ∈ Set.Icc (0 : ℝ) (T : ℝ) := ⟨hs.1, hs.2.trans t.2.2⟩
-    dsimp [gF]; rw [dite_eq_left hsT, dite_eq_left hsT, max_eq_left (sub_nonneg.mpr hs.2)]
   have hcont_d : Continuous dConv := by
     refine Continuous.add ?_ ?_
     · exact ((hS_sc_lp x₀).comp continuous_subtype_val).congr fun t ↦ by
+        change (S.op (max t.1 0)).compLpL 2 μ x₀ = (S.op t.1).compLpL 2 μ x₀
         rw [max_eq_left t.2.1]
     · obtain ⟨M_F, hMF_bd⟩ := isCompact_Icc.exists_bound_of_continuousOn hgF_cont
       refine continuous_iff_continuousAt.mpr fun t₀ ↦ ?_
@@ -2545,33 +2706,38 @@ theorem detConv_integrable_continuous_adapted {M a : ℝ}
           ∫ s in Set.Icc (0 : ℝ) (T : ℝ),
             if s ≤ t.1 then (S.op (max (t.1 - s) 0)).compLpL 2 μ (gF s) else 0 := fun t ↦ by
         rw [intervalIntegral.integral_of_le t.2.1, ← integral_Icc_eq_integral_Ioc,
-          ← setIntegral_indicator measurableSet_Iic, Set.inter_eq_right.mpr
-            (Set.Icc_subset_Icc_right t.2.2 |> fun _ ↦ fun s hs ↦ hs)]
+          show Set.Icc (0 : ℝ) t.1 = Set.Icc 0 (T : ℝ) ∩ Set.Iic t.1 by
+            ext x; simp only [Set.mem_Icc, Set.mem_inter_iff, Set.mem_Iic]
+            exact ⟨fun ⟨h0, h1⟩ ↦ ⟨⟨h0, h1.trans t.2.2⟩, h1⟩, fun ⟨⟨h0, _⟩, h1⟩ ↦ ⟨h0, h1⟩⟩,
+          ← setIntegral_indicator measurableSet_Iic]
         refine integral_congr_ae ((ae_restrict_mem measurableSet_Icc).mono fun s hs ↦ ?_)
         by_cases hst : s ≤ t.1
-        · simp [Set.indicator, hst, gF, hs, max_eq_left (sub_nonneg.mpr hst)]
+        · rw [Set.indicator_of_mem (s := Set.Iic t.1) hst]
+          change (if hs : s ∈ Set.Icc (0 : ℝ) (T : ℝ) then
+              (S.op (t.1 - s)).compLpL 2 μ (F s (X ⟨s, hs⟩)) else 0) =
+            if s ≤ t.1 then (S.op (max (t.1 - s) 0)).compLpL 2 μ (gF s) else 0
+          rw [ite_eq_left hst, dite_eq_left hs, max_eq_left (sub_nonneg.mpr hst)]
+          dsimp only [gF]; rw [dite_eq_left hs]
         · simp [Set.indicator, hst]
-      have hdom : IntegrableOn (fun _ : ℝ ↦ C_S * max M_F 0) (Set.Icc (0 : ℝ) (T : ℝ)) volume :=
-        integrableOn_const (by simp [measure_Icc_lt_top.ne])
+      have hm_u : ∀ u : Set.Icc (0 : ℝ) (T : ℝ), AEStronglyMeasurable
+          (fun s : ℝ ↦ if s ≤ u.1 then (S.op (max (u.1 - s) 0)).compLpL 2 μ (gF s) else 0)
+          (volume.restrict (Set.Icc 0 (T : ℝ))) := fun u ↦ by
+        have hc : ContinuousOn
+            (fun s : ℝ ↦ (S.op (max (u.1 - s) 0)).compLpL 2 μ (gF s)) (Set.Icc 0 (T : ℝ)) :=
+          continuousOn_semigroup_compLpL_comp S hG hgF_cont u.1
+        exact ((hc.aestronglyMeasurable measurableSet_Icc).indicator
+          measurableSet_Iic).congr (ae_of_all _ fun s ↦ by
+            by_cases hs : s ≤ u.1
+            · dsimp only; rw [Set.indicator_of_mem (s := Set.Iic u.1) hs, ite_eq_left hs]
+            · dsimp only; rw [Set.indicator_of_notMem (s := Set.Iic u.1) hs, ite_eq_right hs])
       have hlim : Tendsto (fun t : Set.Icc (0 : ℝ) (T : ℝ) ↦
           ∫ s in Set.Icc (0 : ℝ) (T : ℝ),
             (if s ≤ t.1 then (S.op (max (t.1 - s) 0)).compLpL 2 μ (gF s) else 0) -
             (if s ≤ t₀.1 then (S.op (max (t₀.1 - s) 0)).compLpL 2 μ (gF s) else 0))
           (𝓝 t₀) (𝓝 0) := by
-        simpa using tendsto_integral_filter_of_dominated_convergence
+        have hdct := tendsto_integral_filter_of_dominated_convergence
           (fun _ : ℝ ↦ 2 * C_S * max M_F 0)
-          (Filter.Eventually.of_forall fun t ↦ by
-            have hm_u : ∀ u : Set.Icc (0 : ℝ) (T : ℝ), AEStronglyMeasurable
-                (fun s : ℝ ↦ if s ≤ u.1 then (S.op (max (u.1 - s) 0)).compLpL 2 μ (gF s) else 0)
-                (volume.restrict (Set.Icc 0 (T : ℝ))) := fun u ↦ by
-              have hc : ContinuousOn
-                  (fun s : ℝ ↦ (S.op (max (u.1 - s) 0)).compLpL 2 μ (gF s)) (Set.Icc 0 (T : ℝ)) :=
-                hS_joint.comp_continuousOn
-                  ((continuous_const.sub continuous_id).continuousOn.prodMk hgF_cont)
-              exact ((hc.aestronglyMeasurable measurableSet_Icc).indicator
-                measurableSet_Iic).congr (ae_of_all _ fun s ↦ by
-                  by_cases hs : s ≤ u.1 <;> simp [Set.indicator, hs])
-            exact (hm_u t).sub (hm_u t₀))
+          (Filter.Eventually.of_forall fun t ↦ (hm_u t).sub (hm_u t₀))
           (Filter.Eventually.of_forall fun t ↦
             (ae_restrict_mem measurableSet_Icc).mono fun s hs ↦ by
             have hbd_u : ∀ u : Set.Icc (0 : ℝ) (T : ℝ),
@@ -2593,11 +2759,18 @@ theorem detConv_integrable_continuous_adapted {M a : ℝ}
             have := norm_sub_le
               (if s ≤ t.1 then (S.op (max (t.1 - s) 0)).compLpL 2 μ (gF s) else 0)
               (if s ≤ t₀.1 then (S.op (max (t₀.1 - s) 0)).compLpL 2 μ (gF s) else 0)
-            linarith [hbd_u t, hbd_u t₀])
-          (integrableOn_const (by simp [measure_Icc_lt_top.ne]))
+            calc ‖(if s ≤ t.1 then (S.op (max (t.1 - s) 0)).compLpL 2 μ (gF s) else 0) -
+                  (if s ≤ t₀.1 then (S.op (max (t₀.1 - s) 0)).compLpL 2 μ (gF s) else 0)‖
+                ≤ ‖if s ≤ t.1 then (S.op (max (t.1 - s) 0)).compLpL 2 μ (gF s) else 0‖ +
+                  ‖if s ≤ t₀.1 then (S.op (max (t₀.1 - s) 0)).compLpL 2 μ (gF s) else 0‖ := this
+              _ ≤ C_S * max M_F 0 + C_S * max M_F 0 := add_le_add (hbd_u t) (hbd_u t₀)
+              _ = 2 * C_S * max M_F 0 := by ring)
+          (integrableOn_const (hs := measure_Icc_lt_top.ne) (C := 2 * C_S * max M_F 0))
           (by
             have hae : ∀ᵐ s ∂(volume.restrict (Set.Icc (0 : ℝ) (T : ℝ))), s ≠ t₀.1 := by
               rw [ae_iff]
+              have heq : {s : ℝ | ¬s ≠ t₀.1} = {t₀.1} := by ext x; simp
+              rw [heq]
               exact nonpos_iff_eq_zero.mp ((Measure.restrict_apply_le _ _).trans_eq
                 Real.volume_singleton)
             filter_upwards [hae] with s hs_ne
@@ -2610,7 +2783,7 @@ theorem detConv_integrable_continuous_adapted {M a : ℝ}
                   (𝓝 ((S.op (max (t₀.1 - s) 0)).compLpL 2 μ (gF s))) :=
                 (hS_joint.comp ((continuous_subtype_val.sub continuous_const).prodMk
                   continuous_const)).continuousAt.tendsto
-              have hsub := ht_l.sub_const _
+              have hsub := ht_l.sub_const ((S.op (max (t₀.1 - s) 0)).compLpL 2 μ (gF s))
               rw [sub_self] at hsub
               exact hsub.congr' (hev.mono fun t ht ↦ by simp [ht, hlt.le])
             · have hev : ∀ᶠ t : Set.Icc (0 : ℝ) (T : ℝ) in 𝓝 t₀, ¬ s ≤ t.1 :=
@@ -2618,57 +2791,96 @@ theorem detConv_integrable_continuous_adapted {M a : ℝ}
                   fun _ h ↦ not_le_of_gt h
               exact tendsto_const_nhds.congr' (hev.mono fun t ht ↦ by
                 simp [ht, not_le_of_gt hgt]))
+        simpa only [integral_zero, Pi.sub_apply] using hdct
       have hlim_n := hlim.norm
       rw [norm_zero] at hlim_n
       refine hlim_n.congr fun t ↦ ?_
-      rw [heq_I t, heq_I t₀, ← integral_sub]
-      · exact (hint_t t |> fun _ ↦ by
-          have hc : ContinuousOn (fun s : ℝ ↦ (S.op (max (t.1 - s) 0)).compLpL 2 μ (gF s))
-              (Set.Icc 0 (T : ℝ)) :=
-            hS_joint.comp_continuousOn
-              ((continuous_const.sub continuous_id).continuousOn.prodMk hgF_cont)
-          exact ((hc.integrableOn_compact isCompact_Icc).mono_set (Set.subset_refl _)).congr_fun
-            (fun s _ ↦ rfl) measurableSet_Icc |>.indicator measurableSet_Iic |>.congr
-            (ae_of_all _ fun s ↦ by by_cases h : s ≤ t.1 <;> simp [Set.indicator, h]))
-      · exact (by
-          have hc : ContinuousOn (fun s : ℝ ↦ (S.op (max (t₀.1 - s) 0)).compLpL 2 μ (gF s))
-              (Set.Icc 0 (T : ℝ)) :=
-            hS_joint.comp_continuousOn
-              ((continuous_const.sub continuous_id).continuousOn.prodMk hgF_cont)
-          exact ((hc.integrableOn_compact isCompact_Icc).indicator measurableSet_Iic).congr
-            (ae_of_all _ fun s ↦ by by_cases h : s ≤ t₀.1 <;> simp [Set.indicator, h]))
-  have hadapt_d : ∀ t : Set.Icc (0 : ℝ) (T : ℝ),
-      AEStronglyMeasurable[ℱ (Real.toNNReal t.1)] (dConv t : Ω → H) μ := fun t ↦ by
-    set t' := Real.toNNReal t.1
-    have hcl : IsClosed (lpMeas H ℝ (ℱ t') 2 μ : Set (Lp H 2 μ)) :=
-      (completeSpace_coe_iff_isComplete.mp (inferInstance :
-      CompleteSpace (lpMeas H ℝ (ℱ t') 2 μ))).isClosed
-    rw [← mem_lpMeas_iff_aestronglyMeasurable]
+      have hi_u : ∀ u : Set.Icc (0 : ℝ) (T : ℝ), IntegrableOn
+          (fun s : ℝ ↦ if s ≤ u.1 then (S.op (max (u.1 - s) 0)).compLpL 2 μ (gF s) else 0)
+          (Set.Icc 0 (T : ℝ)) volume := fun u ↦
+        (integrableOn_const (hs := measure_Icc_lt_top.ne)
+          (C := C_S * max M_F 0)).mono' (hm_u u)
+          ((ae_restrict_mem measurableSet_Icc).mono fun s hs ↦ by
+            split_ifs with hsu
+            · have hτ0 : 0 ≤ u.1 - s := sub_nonneg.mpr hsu
+              have hτT : u.1 - s ≤ (T : ℝ) := (sub_le_self _ hs.1).trans u.2.2
+              rw [max_eq_left hτ0]
+              have hOp : ‖(S.op (u.1 - s)).compLpL 2 μ‖ ≤ C_S :=
+                (ContinuousLinearMap.norm_compLpL_le _).trans
+                  ((hG.2 _ hτ0).trans (mul_le_mul_of_nonneg_left
+                    (Real.exp_le_exp.mpr ((mul_le_mul_of_nonneg_right (le_max_left a 0) hτ0).trans
+                      (mul_le_mul_of_nonneg_left hτT (le_max_right a 0)))) hG.1.le))
+              exact (ContinuousLinearMap.le_opNorm _ _).trans
+                (mul_le_mul hOp ((hMF_bd s hs).trans (le_max_left _ _)) (norm_nonneg _) hCS_nn)
+            · rw [norm_zero]; exact mul_nonneg hCS_nn (le_max_right M_F 0))
+      rw [heq_I t, heq_I t₀, ← integral_sub (hi_u t) (hi_u t₀)]
+  exact hcont_d
+
+omit [IsProbabilityMeasure μ] in
+private lemma detConv_adapted_aux {M a : ℝ}
+    (S : C0Semigroup ℝ H) (hG : S.HasGrowthBound M a)
+    (T : ℝ≥0) (F : ℝ → Lp H 2 μ → Lp H 2 μ)
+    (hF_cont : ∀ X : C(Set.Icc (0 : ℝ) (T : ℝ), Lp H 2 μ),
+      ContinuousOn (fun s : ℝ ↦ if hs : s ∈ Set.Icc (0 : ℝ) (T : ℝ) then F s (X ⟨s, hs⟩) else 0)
+        (Set.Icc (0 : ℝ) (T : ℝ)))
+    (hF_adapt : ∀ s ∈ Set.Icc (0 : ℝ) (T : ℝ), ∀ x : Lp H 2 μ,
+      AEStronglyMeasurable[ℱ (Real.toNNReal s)] (x : Ω → H) μ →
+      AEStronglyMeasurable[ℱ (Real.toNNReal s)] (F s x : Ω → H) μ)
+    {x₀ : Lp H 2 μ} (hx₀ : AEStronglyMeasurable[ℱ 0] (x₀ : Ω → H) μ)
+    {X : C(Set.Icc (0 : ℝ) (T : ℝ), Lp H 2 μ)} (hX : IsAdaptedL2Cont ℱ T X) :
+    ∀ t : Set.Icc (0 : ℝ) (T : ℝ),
+      AEStronglyMeasurable[ℱ (Real.toNNReal t.1)]
+        (((S.op t.1).compLpL 2 μ x₀ +
+          ∫ s in (0 : ℝ)..t.1,
+            if hs : s ∈ Set.Icc (0 : ℝ) (T : ℝ) then
+              (S.op (t.1 - s)).compLpL 2 μ (F s (X ⟨s, hs⟩))
+            else 0) : Ω → H) μ := by
+  let dConv : Set.Icc (0 : ℝ) (T : ℝ) → Lp H 2 μ := fun t ↦
+    (S.op t.1).compLpL 2 μ x₀ +
+      ∫ s in (0 : ℝ)..t.1,
+        if hs : s ∈ Set.Icc (0 : ℝ) (T : ℝ) then
+          (S.op (t.1 - s)).compLpL 2 μ (F s (X ⟨s, hs⟩))
+        else 0
+  let gF : ℝ → Lp H 2 μ := fun s ↦ if hs : s ∈ Set.Icc (0 : ℝ) (T : ℝ) then F s (X ⟨s, hs⟩) else 0
+  have hgF_cont : ContinuousOn gF (Set.Icc 0 (T : ℝ)) := hF_cont X
+  intro t
+  set t' := Real.toNNReal t.1
+  have : Fact (ℱ t' ≤ mΩ) := ⟨ℱ.le t'⟩
+  have hcl : IsClosed (lpMeas H ℝ (ℱ t') 2 μ : Set (Lp H 2 μ)) := by
+    have heq : (lpMeas H ℝ (ℱ t') 2 μ : Set (Lp H 2 μ)) =
+        {f : Lp H 2 μ | AEStronglyMeasurable[ℱ t'] (f : Ω → H) μ} :=
+      Set.ext fun _ ↦ mem_lpMeas_iff_aestronglyMeasurable
+    rw [heq]; exact isClosed_aestronglyMeasurable (ℱ.le t')
+  have hmem : ((S.op t.1).compLpL 2 μ x₀ +
+      ∫ s in (0 : ℝ)..t.1,
+        if hs : s ∈ Set.Icc (0 : ℝ) (T : ℝ) then
+          (S.op (t.1 - s)).compLpL 2 μ (F s (X ⟨s, hs⟩))
+        else 0) ∈ lpMeas H ℝ (ℱ t') 2 μ := by
     refine Submodule.add_mem _ ?_ ?_
     · rw [mem_lpMeas_iff_aestronglyMeasurable]
       exact ((S.op t.1).continuous.comp_aestronglyMeasurable
-        (hx₀.mono (ℱ.mono bot_le) le_rfl)).congr
+        (hx₀.mono (ℱ.mono bot_le))).congr
         (ContinuousLinearMap.coeFn_compLpL (S.op t.1) x₀).symm
     · -- Integral of a continuous curve in the closed subspace `lpMeas` stays in `lpMeas`!
       by_cases ht0 : t.1 = 0
-      · simp [ht0, Submodule.zero_mem]
+      · rw [ht0, intervalIntegral.integral_same]; exact Submodule.zero_mem _
       have ht_pos : 0 < t.1 := lt_of_le_of_ne t.2.1 (Ne.symm ht0)
       let f : ℝ → Lp H 2 μ := fun s ↦
         if hs : s ∈ Set.Icc (0 : ℝ) (T : ℝ) then
           (S.op (t.1 - s)).compLpL 2 μ (F s (X ⟨s, hs⟩))
         else 0
       have hf_cont : ContinuousOn f (Set.Icc 0 t.1) :=
-        (hS_joint.comp_continuousOn
-          ((continuous_const.sub continuous_id).continuousOn.prodMk
-            (hgF_cont.mono (Set.Icc_subset_Icc_right t.2.2)))).congr fun s hs ↦ by
+        (continuousOn_semigroup_compLpL_comp S hG
+          (hgF_cont.mono (Set.Icc_subset_Icc_right t.2.2)) t.1).congr fun s hs ↦ by
           have hsT : s ∈ Set.Icc (0 : ℝ) (T : ℝ) := ⟨hs.1, hs.2.trans t.2.2⟩
-          simp [f, gF, hsT, max_eq_left (sub_nonneg.mpr hs.2)]
+          dsimp only [f, gF]
+          rw [dite_eq_left hsT, dite_eq_left hsT, max_eq_left (sub_nonneg.mpr hs.2)]
       have hf_mem : ∀ s ∈ Set.Icc 0 t.1, f s ∈ lpMeas H ℝ (ℱ t') 2 μ := fun s hs ↦ by
         have hsT : s ∈ Set.Icc (0 : ℝ) (T : ℝ) := ⟨hs.1, hs.2.trans t.2.2⟩
         rw [mem_lpMeas_iff_aestronglyMeasurable]
         dsimp [f]; rw [dite_eq_left hsT]
         have hF_m := (hF_adapt s hsT (X ⟨s, hsT⟩) (hX ⟨s, hsT⟩)).mono
-          (ℱ.mono (Real.toNNReal_mono hs.2)) le_rfl
+          (ℱ.mono (Real.toNNReal_mono hs.2))
         exact ((S.op (t.1 - s)).continuous.comp_aestronglyMeasurable hF_m).congr
           (ContinuousLinearMap.coeFn_compLpL _ _).symm
       -- Left-endpoint Riemann sums converge to `∫ s in 0..t.1, f s` and lie in `lpMeas`.
@@ -2700,7 +2912,7 @@ theorem detConv_integrable_continuous_adapted {M a : ℝ}
             nlinarith [ht_pos]⟩
         have hsplit : (∫ s in (0 : ℝ)..t.1, f s) =
             ∑ r ∈ Finset.range m, ∫ s in a_r r..a_r (r + 1), f s := by
-          have h := intervalIntegral.sum_integral_adjacent_intervals
+          have h := intervalIntegral.sum_integral_adjacent_intervals (μ := volume)
             (f := f) (a := a_r) (n := m) fun r hr ↦
             (hf_cont.mono (by
               rw [Set.uIcc_of_le (by
@@ -2709,13 +2921,18 @@ theorem detConv_integrable_continuous_adapted {M a : ℝ}
                   ht_pos.le)]
               exact fun s hs ↦ ⟨(ha_mem r hr.le).1.trans hs.1,
                 hs.2.trans (ha_mem (r + 1) hr).2⟩)).intervalIntegrable
-          simpa [a_r, div_self hm_pos.ne'] using h.symm
+          have h0 : a_r 0 = 0 := by simp [a_r]
+          have hm : a_r m = t.1 := by simp [a_r, hm_pos.ne']
+          rw [h0, hm] at h; exact h.symm
         rw [dist_eq_norm, hsplit]
         have hrsum_eq : rsum k = ∑ r ∈ Finset.range m, ∫ _s in a_r r..a_r (r + 1), f (a_r r) := by
           dsimp [rsum]
           refine Finset.sum_congr rfl fun r _ ↦ ?_
           rw [intervalIntegral.integral_const]
-          congr 1; dsimp [a_r]; push_cast; field_simp [hm_pos.ne']; ring
+          exact congrArg₂ (· • ·)
+            (show t.1 / ((k : ℝ) + 1) = a_r (r + 1) - a_r r by
+              dsimp [a_r, m]; push_cast; ring)
+            (congrArg f (by dsimp [a_r, m]; push_cast; ring))
         rw [hrsum_eq, ← Finset.sum_sub_distrib]
         calc ‖∑ r ∈ Finset.range m,
                 ((∫ _s in a_r r..a_r (r + 1), f (a_r r)) - ∫ s in a_r r..a_r (r + 1), f s)‖
@@ -2747,9 +2964,10 @@ theorem detConv_integrable_continuous_adapted {M a : ℝ}
                   have := hmod _ (ha_mem r hr_lt.le) _
                     ⟨(ha_mem r hr_lt.le).1.trans hs.1.le, hs.2.trans (ha_mem (r + 1) hr_lt).2⟩ hdist
                   rw [dist_eq_norm] at this; exact this.le
-                simpa [Real.norm_of_nonneg (sub_nonneg.mpr hle_ab)] using
-                  intervalIntegral.norm_integral_le_of_norm_le_const fun s hs ↦ by
-                    rw [Set.uIoc_of_le hle_ab] at hs; exact hbd s hs
+                have hle := intervalIntegral.norm_integral_le_of_norm_le_const
+                  (C := ε / (t.1 + 1))
+                  fun s hs ↦ by rw [Set.uIoc_of_le hle_ab] at hs; exact hbd s hs
+                rwa [abs_of_nonneg (sub_nonneg.mpr hle_ab)] at hle
           _ = (ε / (t.1 + 1)) * t.1 := by
                 rw [← Finset.mul_sum]
                 congr 1
@@ -2758,7 +2976,54 @@ theorem detConv_integrable_continuous_adapted {M a : ℝ}
           _ < ε := by
                 rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]; nlinarith [hε]
       exact hcl.mem_of_tendsto hrsum_lim (Filter.Eventually.of_forall hrsum_mem)
-  exact ⟨hint_t, hcont_d, hadapt_d⟩
+  exact (mem_lpMeas_iff_aestronglyMeasurable (𝕜 := ℝ).mp hmem).congr (Lp.coeFn_add _ _)
+
+omit [IsProbabilityMeasure μ] in
+/-- **Deterministic semigroup convolution regularity & adaptedness** on
+`C([0, T], L²(μ; H))`: discharges `hconv_int`, `hpic_cont`, and drift adaptedness! -/
+theorem detConv_integrable_continuous_adapted {M a : ℝ}
+    (S : C0Semigroup ℝ H) (hG : S.HasGrowthBound M a)
+    (T : ℝ≥0) (F : ℝ → Lp H 2 μ → Lp H 2 μ)
+    (hF_cont : ∀ X : C(Set.Icc (0 : ℝ) (T : ℝ), Lp H 2 μ),
+      ContinuousOn (fun s : ℝ ↦ if hs : s ∈ Set.Icc (0 : ℝ) (T : ℝ) then F s (X ⟨s, hs⟩) else 0)
+        (Set.Icc (0 : ℝ) (T : ℝ)))
+    (hF_adapt : ∀ s ∈ Set.Icc (0 : ℝ) (T : ℝ), ∀ x : Lp H 2 μ,
+      AEStronglyMeasurable[ℱ (Real.toNNReal s)] (x : Ω → H) μ →
+      AEStronglyMeasurable[ℱ (Real.toNNReal s)] (F s x : Ω → H) μ)
+    {x₀ : Lp H 2 μ} (hx₀ : AEStronglyMeasurable[ℱ 0] (x₀ : Ω → H) μ)
+    {X : C(Set.Icc (0 : ℝ) (T : ℝ), Lp H 2 μ)} (hX : IsAdaptedL2Cont ℱ T X) :
+    let dConv : Set.Icc (0 : ℝ) (T : ℝ) → Lp H 2 μ := fun t ↦
+      (S.op t.1).compLpL 2 μ x₀ +
+        ∫ s in (0 : ℝ)..t.1,
+          if hs : s ∈ Set.Icc (0 : ℝ) (T : ℝ) then
+            (S.op (t.1 - s)).compLpL 2 μ (F s (X ⟨s, hs⟩))
+          else 0
+    (∀ t : Set.Icc (0 : ℝ) (T : ℝ),
+      IntervalIntegrable (fun s : ℝ ↦
+        if hs : s ∈ Set.Icc (0 : ℝ) (T : ℝ) then
+          (S.op (t.1 - s)).compLpL 2 μ (F s (X ⟨s, hs⟩))
+        else 0) volume 0 t.1) ∧
+    Continuous dConv ∧
+    ∀ t : Set.Icc (0 : ℝ) (T : ℝ),
+      AEStronglyMeasurable[ℱ (Real.toNNReal t.1)] (dConv t : Ω → H) μ := by
+  intro dConv
+  let gF : ℝ → Lp H 2 μ := fun s ↦ if hs : s ∈ Set.Icc (0 : ℝ) (T : ℝ) then F s (X ⟨s, hs⟩) else 0
+  have hgF_cont : ContinuousOn gF (Set.Icc 0 (T : ℝ)) := hF_cont X
+  have hint_t : ∀ t : Set.Icc (0 : ℝ) (T : ℝ),
+      IntervalIntegrable (fun s : ℝ ↦
+        if hs : s ∈ Set.Icc (0 : ℝ) (T : ℝ) then
+          (S.op (t.1 - s)).compLpL 2 μ (F s (X ⟨s, hs⟩))
+        else 0) volume 0 t.1 := fun t ↦ by
+    have hc : ContinuousOn (fun s : ℝ ↦ (S.op (max (t.1 - s) 0)).compLpL 2 μ (gF s))
+        (Set.Icc 0 t.1) :=
+      continuousOn_semigroup_compLpL_comp S hG
+        (hgF_cont.mono (Set.Icc_subset_Icc_right t.2.2)) t.1
+    refine (hc.congr fun s hs ↦ ?_).intervalIntegrable_of_Icc t.2.1
+    have hsT : s ∈ Set.Icc (0 : ℝ) (T : ℝ) := ⟨hs.1, hs.2.trans t.2.2⟩
+    dsimp [gF]; rw [dite_eq_left hsT, dite_eq_left hsT, max_eq_left (sub_nonneg.mpr hs.2)]
+  exact ⟨hint_t, detConv_continuous_aux S hG T F hF_cont x₀ X,
+    fun t ↦ (detConv_adapted_aux S hG T F hF_cont hF_adapt hx₀ hX t).congr
+      (Lp.coeFn_add _ _).symm⟩
 
 /-- **Unconditional Da Prato–Zabczyk (2014) Theorem 7.2:**
 Global existence, uniqueness, adaptedness, and explicit Bielecki initial-data stability for
@@ -2996,9 +3261,9 @@ theorem dpz_mult_spde_existsUnique {M a : ℝ} {L_F L_B : ℝ≥0}
       have he : (Real.exp (-β * t.1) * (dN + sN)) ^ 2 =
           Real.exp (-2 * β * t.1) * (dN + sN) ^ 2 := by
         rw [mul_pow, ← Real.exp_nat_mul]; congr 2; ring
-      nlinarith [mul_nonneg (Real.exp_pos (-β * t.1)).le
-          (add_nonneg (norm_nonneg _) (norm_nonneg _)),
-        hB_nn]
+      have hd_nn : 0 ≤ dN := norm_nonneg _
+      have hs_nn : 0 ≤ sN := norm_nonneg _
+      nlinarith [mul_nonneg (Real.exp_pos (-β * t.1)).le (add_nonneg hd_nn hs_nn), hB_nn]
     have htri : ‖(Φ x₁ hx₁ X).1 t - (Φ x₂ hx₂ Y).1 t‖ ≤
         ‖(S.op t.1).compLpL 2 μ x₁ - (S.op t.1).compLpL 2 μ x₂‖ + (dN + sN) := by
       have heq : (Φ x₁ hx₁ X).1 t - (Φ x₂ hx₂ Y).1 t =
@@ -3067,8 +3332,11 @@ theorem dpz_mult_spde_existsUnique {M a : ℝ} {L_F L_B : ℝ≥0}
       have hmem : bieleckiEquiv T β X.1 ∈ B_set := ⟨X.1, X.2, rfl⟩
       have hf : F_B ⟨bieleckiEquiv T β X.1, hmem⟩ = ⟨bieleckiEquiv T β X.1, hmem⟩ := by
         apply Subtype.ext; dsimp [F_B]
-        have : (⟨(bieleckiEquiv T β).symm (bieleckiEquiv T β X.1), _⟩ : A) = X := by
-          apply Subtype.ext; exact ContinuousLinearEquiv.symm_apply_apply _ _
+        have hsym : (bieleckiEquiv T β).symm (bieleckiEquiv T β X.1) = X.1 :=
+          ContinuousLinearEquiv.symm_apply_apply _ _
+        have : (⟨(bieleckiEquiv T β).symm (bieleckiEquiv T β X.1),
+            by rw [hsym]; exact X.2⟩ : A) = X := by
+          apply Subtype.ext; exact hsym
         rw [this, hX_fix]
       have heq := congrArg Subtype.val (hZ_uniq ⟨bieleckiEquiv T β X.1, hmem⟩ hf)
       apply Subtype.ext

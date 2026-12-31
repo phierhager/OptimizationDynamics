@@ -263,7 +263,7 @@ theorem diag_mult_heat_spde_existsUnique {M a : ℝ} {L_F : ℝ≥0}
     let hB_lip : ∀ x y : H, ∑' k : ℕ, ‖B x k - B y k‖ ^ 2 ≤ (L_B : ℝ) ^ 2 * ‖x - y‖ ^ 2 :=
       fun x y ↦ by
         have hL_sq : (L_B : ℝ) ^ 2 = ∑' k : ℕ, (σ k) ^ 2 := by
-          dsimp [L_B]; rw [Real.coe_toNNReal _ (Real.sqrt_nonneg _),
+          dsimp [L_B]; rw [max_eq_left (Real.sqrt_nonneg _),
             Real.sq_sqrt (tsum_nonneg fun _ ↦ sq_nonneg _)]
         have heq : (fun k : ℕ ↦ ‖B x k - B y k‖ ^ 2) = fun k : ℕ ↦ (σ k) ^ 2 * ‖x - y‖ ^ 2 :=
           funext fun k ↦ by dsimp [B]; rw [← smul_sub, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
@@ -288,7 +288,7 @@ theorem diag_mult_heat_spde_existsUnique {M a : ℝ} {L_F : ℝ≥0}
           ‖X₁ t - X₂ t‖ ≤ 2 * M * Real.exp (β * t.1) * ‖x₁ - x₂‖) := by
   intro L_B β B hB0 hB_sum hB_lip isSol
   have hL_sq : (L_B : ℝ) ^ 2 = ∑' k : ℕ, (σ k) ^ 2 := by
-    dsimp [L_B]; rw [Real.coe_toNNReal _ (Real.sqrt_nonneg _),
+    dsimp [L_B]; rw [max_eq_left (Real.sqrt_nonneg _),
       Real.sq_sqrt (tsum_nonneg fun _ ↦ sq_nonneg _)]
   have h := dpz_mult_spde_existsUnique S hG hW e T F B hB0 hB_sum hB_lip
     hF_cont hF_lip hF_adapt hx₀

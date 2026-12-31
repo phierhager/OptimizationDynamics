@@ -13,7 +13,6 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 import Mathlib.Probability.BorelCantelli
-import Mathlib.Probability.Martingale.OptionalStopping
 import Mathlib.Probability.Distributions.Gaussian.Real
 import Mathlib.Analysis.PSeries
 

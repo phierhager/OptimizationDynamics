@@ -16,7 +16,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 # Krylov–Safonov Regularity: Calderón–Zygmund Lemma, Weak Harnack & `C^{0,α}` Hölder Decay
 
 This module builds the complete Caffarelli–Cabré (1995) Chapter 4 / Krylov–Safonov (1979)
-regularity engine on `Fin n → ℝ` (arbitrary `n ≥ 1`, zero `sorry`, strictly standard axioms):
+regularity engine on `Fin n → ℝ` (arbitrary `n ≥ 1`, proof-complete, strictly standard axioms):
 
 1. **Unconditional Dyadic Calderón–Zygmund Covering Lemma on `[0, 1)ⁿ`
    (`calderon_zygmund_dyadic_cube`, Caffarelli–Cabré Lemma 4.2):**

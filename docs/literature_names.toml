@@ -5671,6 +5671,10 @@
 "OptimizationDynamics.PDE.ConservationLaws.KruzkovMonolithic.kruzkov_l1_contraction_nd" = "d-dimensional Kružkov local L¹ contraction and domain-of-dependence uniqueness"
 "OptimizationDynamics.PDE.ConservationLaws.KruzkovMonolithic.kruzkov_nd_linear_advection_isEntropySolution" = "d-dimensional traveling-wave Kružkov entropy solution for linear advection"
 
+"OptimizationDynamics.PDE.Parabolic.LerayHopfExistence2D.leray_hopf_2d_exists" = "Unconditional infinite-dimensional 2D Leray–Hopf weak solution existence"
+"OptimizationDynamics.PDE.Parabolic.LerayHopfExistence2D.leray_hopf_2d_exists_strongDual" = "2D Leray–Hopf weak solution existence (V* dual forcing)"
+"OptimizationDynamics.PDE.Parabolic.LerayHopfExistence2D.ns_convection_limit_L2" = "Nonlinear convection limit passage in L²(0, T; V) (Temam Lemma 3.2)"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

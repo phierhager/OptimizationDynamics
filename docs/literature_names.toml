@@ -5685,6 +5685,16 @@
 "OptimizationDynamics.PDE.Parabolic.Ladyzhenskaya2DLerayHopf.ns_2d_leray_hopf_weak_sol_of_galerkin" = "2D Leray–Hopf weak-solution limit identification from Galerkin sequence"
 "OptimizationDynamics.PDE.Parabolic.Ladyzhenskaya2DLerayHopf.sup_sq_le_two_l2_deriv_1d_w12" = "1D W^{1,2} Agmon inequality (Dirichlet endpoint)"
 
+"OptimizationDynamics.PDE.Elliptic.DeGiorgiNashMoserComplete.degiorgi_nash_moser_osc_decay" = "De Giorgi–Nash–Moser oscillation decay for weak W^{1,2}_loc solutions (d ≥ 2)"
+"OptimizationDynamics.PDE.Elliptic.DeGiorgiNashMoserComplete.degiorgi_nash_moser_pointwise_holder" = "De Giorgi–Nash–Moser interior Hölder continuity for weak W^{1,2}_loc solutions (d ≥ 2)"
+"OptimizationDynamics.PDE.Elliptic.DeGiorgiNashMoserComplete.moser_full_harnack_any_ball" = "Moser Harnack inequality on arbitrary balls for weak W^{1,2}_loc solutions (d ≥ 2)"
+"OptimizationDynamics.PDE.Elliptic.DeGiorgiNashMoserComplete.moser_liouville_bddAbove" = "Moser–Liouville theorem for bounded-above weak W^{1,2}_loc solutions (d ≥ 2)"
+"OptimizationDynamics.PDE.Elliptic.DeGiorgiNashMoserComplete.moser_liouville_bddBelow" = "Moser–Liouville theorem for bounded-below weak W^{1,2}_loc solutions (d ≥ 2)"
+"OptimizationDynamics.PDE.Elliptic.DeGiorgiNashMoserComplete.moser_liouville_bddBelow_c1" = "Moser–Liouville theorem for bounded-below C¹ elliptic solutions (d ≥ 2)"
+"OptimizationDynamics.PDE.Elliptic.DeGiorgiNashMoserComplete.moser_local_harnack_ball" = "Local Moser Harnack inequality for weak W^{1,2}_loc elliptic solutions (d ≥ 2)"
+"OptimizationDynamics.PDE.Elliptic.DeGiorgiNashMoserComplete.moser_local_harnack_ball_c1" = "Local Moser Harnack inequality for C¹ elliptic solutions (d ≥ 2)"
+"OptimizationDynamics.PDE.Elliptic.DeGiorgiNashMoserComplete.weak_sol_locally_bounded" = "Local L^∞ boundedness of weak W^{1,2}_loc elliptic solutions (d ≥ 2)"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

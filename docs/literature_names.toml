@@ -5662,6 +5662,9 @@
 "OptimizationDynamics.OttoVillaniMeasureHWI.measure_talagrand_t2_brenier" = "Talagrand T₂ transport-entropy inequality via constructed Brenier map"
 "OptimizationDynamics.OttoVillaniMeasureHWI.monge_ampere_ae_eq" = "Monge–Ampère Jacobian change-of-variables equation a.e."
 
+"OptimizationDynamics.OptimalControl.SemilinearTorusAdjoint.torus_cubic_reduced_gradient_uncond" = "Unconditional adjoint and reduced gradient for cubic elliptic control on 𝕋^d"
+"OptimizationDynamics.OptimalControl.SemilinearTorusAdjoint.torus_cubic_state_hasFDerivAt_uncond" = "Unconditional Fréchet differentiability of cubic elliptic control-to-state map"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

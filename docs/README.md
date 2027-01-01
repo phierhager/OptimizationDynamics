@@ -15,7 +15,6 @@ theorem chains, see [FORMALIZATION.md](FORMALIZATION.md).
 - [KNOWLEDGE_GRAPH.md](KNOWLEDGE_GRAPH.md) — Interactive knowledge graph
 - [RELEASE.md](RELEASE.md) — Preparing a release
 - [THEOREM_DEPENDENCY_GRAPH.md](THEOREM_DEPENDENCY_GRAPH.md) — Theorem and Module Dependency Graph (27.19)
-- [FORMATHLIB_UPSTREAM_STAGING.md](FORMATHLIB_UPSTREAM_STAGING.md) — ForMathlib Upstream Staging Audit (27.04)
 - [UPSTREAM_AND_DEDUP_AUDIT.md](UPSTREAM_AND_DEDUP_AUDIT.md) — Upstream Compatibility, Dependency, and Deduplication Audit (27.01–27.03)
 - [UPSTREAM_COMPATIBILITY.md](UPSTREAM_COMPATIBILITY.md) — Upstream compatibility audit
 - [FORMALIZATION_BLUEPRINTS.md](FORMALIZATION_BLUEPRINTS.md) — Formalization Blueprints for Major Developments (27.20)

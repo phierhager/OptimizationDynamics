@@ -245,7 +245,8 @@ NO strict properness (`γ > 0`) is required! For ANY proper, degenerate-elliptic
 operator `F(t, x, r, p, X)` on `[0, T] × K` (with spatial boundary `Γ ⊆ K`), if `u` is a
 continuous subsolution, `v` is a continuous supersolution, `u(0, x) ≤ v(0, x)` on `K`, and
 `u(t, x) ≤ v(t, x)` on `[0, T) × Γ`, then under the Crandall–Ishii jet compatibility condition
-at interior maxima of `u_δ - v`, **`u t x ≤ v t x` for ALL `t ∈ [0, T]` and `x ∈ K`**! -/
+at interior maxima of `u_δ - v`, **`u t x ≤ v t x` for ALL `t ∈ [0, T]` and `x ∈ K`**!
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992 "Theorem 8.2, Parabolic comparison principle"
   (relation := adapted)]
 theorem parabolic_comparison_principle

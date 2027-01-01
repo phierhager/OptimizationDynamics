@@ -202,7 +202,8 @@ lemma boundedC2Test_taylor_rem_le (φ : BoundedC2Test (EuclideanSpace ℝ (Fin d
 /-- **Single-step discrete weak continuity estimate for `potentialJKOStep` (`β = 0`).**
 For any `C¹` convex nonnegative potential `V` with quadratic upper bound, `τ > 0`, `μ ∈ P₂(E)`,
 and `φ : BoundedC2Test E`, setting `μ' := potentialJKOStep hV_cont hconv hτ μ`:
-`|(∫ φ dμ') - (∫ φ dμ) + τ * ∫ ⟪∇ φ, ∇ V⟫ dμ'| ≤ φ.bound₂ * τ * (∫ V dμ - ∫ V dμ')`. -/
+`|(∫ φ dμ') - (∫ φ dμ) + τ * ∫ ⟪∇ φ, ∇ V⟫ dμ'| ≤ φ.bound₂ * τ * (∫ V dμ - ∫ V dμ')`.
+Adapted from [jordan1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite jordan1998 "Theorem 5.1 (Discrete Euler-Lagrange continuity estimate)"
   (relation := adapted)]
 theorem potential_jko_discrete_continuity
@@ -418,7 +419,8 @@ def jkoPiecewiseConst {o : X} (τ : ℝ) (seq : ℕ → WassersteinTwoProbabilit
 
 /-- **Finite-horizon discrete Benamou–Brenier action bound for `freeEnergyJKOIterate`**
 (`[jordan1998]`). For any `N : ℕ`, the discrete kinetic action satisfies
-`∑ k ∈ range N, W₂²(μ_{k+2}, μ_{k+1}) / τ ≤ 2 * (F(μ₁).toReal - F(μ_{N+1}).toReal)`. -/
+`∑ k ∈ range N, W₂²(μ_{k+2}, μ_{k+1}) / τ ≤ 2 * (F(μ₁).toReal - F(μ_{N+1}).toReal)`.
+Adapted; differs from [jordan1998] in formalization scope. -/
 @[main_result, cite jordan1998 "Discrete JKO action bound for free-energy iterates"
   (relation := adapted)]
 theorem free_energy_jko_action_bound (o : X)
@@ -480,7 +482,8 @@ theorem free_energy_jko_action_bound (o : X)
 
 /-- **Uniform `1/2`-Hölder `W₂` equicontinuity estimate for `freeEnergyJKOIterate`**
 (`[jordan1998]`). For any `m ≤ n`,
-`dist (seq (n + 1)) (seq (m + 1)) ≤ √(2 * F(μ₁).toReal) * √((n - m) * τ)`. -/
+`dist (seq (n + 1)) (seq (m + 1)) ≤ √(2 * F(μ₁).toReal) * √((n - m) * τ)`.
+Adapted; differs from [jordan1998] in formalization scope. -/
 @[main_result, cite jordan1998 "Discrete 1/2-Holder W2 equicontinuity of JKO iterates"
   (relation := adapted)]
 theorem free_energy_jko_holder_w2_le (o : X)

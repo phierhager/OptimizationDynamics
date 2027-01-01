@@ -83,7 +83,8 @@ lemma specProj_repr (e : HilbertBasis ℕ ℝ H) (lam : ℕ → ℝ) (Λ : ℝ) 
   rw [LinearIsometryEquiv.apply_symm_apply]
 
 omit [CompleteSpace H] in
-/-- **Exact Pythagorean decomposition** `‖x‖² = ‖P_Λ x‖² + ‖x - P_Λ x‖²`. -/
+/-- **Exact Pythagorean decomposition** `‖x‖² = ‖P_Λ x‖² + ‖x - P_Λ x‖²`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 4" (relation := adapted)]
 theorem specProj_pythagoras (e : HilbertBasis ℕ ℝ H) (lam : ℕ → ℝ) (Λ : ℝ) (x : H) :
     ‖x‖ ^ 2 = ‖specProj e lam Λ x‖ ^ 2 + ‖x - specProj e lam Λ x‖ ^ 2 := by
@@ -129,7 +130,8 @@ lemma diagSemigroup_comm_specProj (e : HilbertBasis ℕ ℝ H) (lam : ℕ → �
 
 omit [CompleteSpace H] in
 /-- **Exact high-frequency exponential decay**:
-`‖(I - P_Λ) S(t) x‖² ≤ exp(-2 t Λ) ‖x‖²` for all `t ≥ 0` and `Λ : ℝ`. -/
+`‖(I - P_Λ) S(t) x‖² ≤ exp(-2 t Λ) ‖x‖²` for all `t ≥ 0` and `Λ : ℝ`.
+Adapted from [engel2000]; differs from the cited statement in formalization scope. -/
 @[main_result, cite engel2000 "Chapter II" (relation := adapted)]
 theorem diagSemigroup_high_decay (e : HilbertBasis ℕ ℝ H) (lam : ℕ → ℝ)
     (hlam : ∀ k, 0 ≤ lam k) (Λ : ℝ) {t : ℝ} (ht : 0 ≤ t) (x : H) :
@@ -180,7 +182,8 @@ def HasSpectralInequality {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 omit [CompleteSpace H] in
 /-- **Partial observability step (Lebeau–Robbiano)**:
 combining the `γ = 1/2` spectral inequality on `P_Λ` with high-frequency decay on `(I - P_Λ)`
-yields `‖S(τ) x‖² ≤ C₀ exp(C₁ √Λ) c_obs I_obs + exp(-2 τ Λ) ‖x‖²`. -/
+yields `‖S(τ) x‖² ≤ C₀ exp(C₁ √Λ) c_obs I_obs + exp(-2 τ Λ) ‖x‖²`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 7" (relation := adapted)]
 theorem lebeauRobbiano_partial_obs {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     (e : HilbertBasis ℕ ℝ H) (lam : ℕ → ℝ) (hlam : ∀ k, 0 ≤ lam k)
@@ -212,7 +215,8 @@ if a nonincreasing energy `f : ℝ → ℝ` (`f ≥ 0`) and additive observation
 (`τ > 0`, `Λ > 0`):
 `f(s + τ) ≤ (M₀ / τ) exp(C₁ √Λ) I(s, s + τ) + exp(-2 τ Λ) f(s)`,
 then for **every horizon `T > 0`**,
-`f(T) ≤ (M₀ exp(-1)) · exp(2 (C₁ (C₁ + 1) + 1) / T) · I(0, T)`. -/
+`f(T) ≤ (M₀ exp(-1)) · exp(2 (C₁ (C₁ + 1) + 1) / T) · I(0, T)`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 4" (relation := adapted)]
 theorem lebeauRobbiano_miller_observability {M₀ C₁ T : ℝ}
     (hM₀ : 0 ≤ M₀) (hC₁ : 0 ≤ C₁) (hT : 0 < T)
@@ -359,7 +363,8 @@ section SharpnessAndHeatExample
 
 /-- **Sharp `γ = 1` breakdown (no contraction below `T₀ = C₁ / 2`)**:
 if the spectral inequality exponent is `γ = 1` (`e^{C₁ Λ}` cost), then for every `T < C₁ / 2`
-and every cutoff `Λ > 0`, the combined damping-cost factor strictly exceeds `1`. -/
+and every cutoff `Λ > 0`, the combined damping-cost factor strictly exceeds `1`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 4" (relation := adapted)]
 theorem lebeauRobbiano_gamma_one_no_damping {C₁ T Λ : ℝ}
     (hT : T < C₁ / 2) (hΛ : 0 < Λ) :
@@ -369,7 +374,8 @@ theorem lebeauRobbiano_gamma_one_no_damping {C₁ T Λ : ℝ}
 
 /-- **Sharp `γ = 1` divergence as `Λ → +∞`**:
 for every `T < C₁ / 2` and every bound `B : ℝ`, there exists `Λ > 0` such that
-`B < exp(-2 T Λ) * exp(C₁ Λ)`. -/
+`B < exp(-2 T Λ) * exp(C₁ Λ)`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 4" (relation := adapted)]
 theorem lebeauRobbiano_gamma_one_blowup {C₁ T : ℝ} (hT : T < C₁ / 2) (B : ℝ) :
     ∃ Λ : ℝ, 0 < Λ ∧ B < Real.exp (-2 * T * Λ) * Real.exp (C₁ * Λ) := by
@@ -433,7 +439,8 @@ lemma heatObsWeightOp_apply (lam : ℕ → ℝ) (x : lp (fun _ : ℕ ↦ ℝ) 2)
   simp only [heatObsWeightOp, LinearMap.mkContinuous_apply, LinearMap.coe_mk, AddHom.coe_mk]
 
 /-- **Concrete 1D Dirichlet heat spectral inequality (`C₀ = 1, C₁ = 2, γ = 1/2`)**:
-for `λ_k = (k + 1)² π²` and `B e_k = exp(-√λ_k) e_k`, `HasSpectralInequality e lam B 1 2 (1/2)`. -/
+for `λ_k = (k + 1)² π²` and `B e_k = exp(-√λ_k) e_k`, `HasSpectralInequality e lam B 1 2 (1/2)`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 7" (relation := adapted)]
 theorem heat1D_weighted_hasSpectralInequality :
     let e : HilbertBasis ℕ ℝ (lp (fun _ : ℕ ↦ ℝ) 2) :=

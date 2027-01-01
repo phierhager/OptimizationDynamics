@@ -111,7 +111,8 @@ theorem abs_sub_le (X Y : Ω → ℝ) : |ℰ.E X - ℰ.E Y| ≤ ℰ.E (fun ω �
       fun ω ↦ by linarith [le_abs_self (X ω - Y ω)]
     linarith [ℰ.sub_add Y (fun ω ↦ |X ω - Y ω|)]
 
-/-- **Sublinear Cauchy–Schwarz inequality:** `(ℰ[|X Y|])² ≤ ℰ[X²] * ℰ[Y²]`. -/
+/-- **Sublinear Cauchy–Schwarz inequality:** `(ℰ[|X Y|])² ≤ ℰ[X²] * ℰ[Y²]`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 1.5 (Cauchy–Schwarz inequality for sublinear expectations)" (relation := adapted)]
 theorem cauchy_schwarz_sublinear (X Y : Ω → ℝ) :
@@ -225,7 +226,8 @@ def gFun (σ_lo σ_hi a : ℝ) : ℝ :=
   (1 / 2 : ℝ) * (σ_hi ^ 2 * max a 0 - σ_lo ^ 2 * max (-a) 0)
 
 /-- **Exact supremum representation:**
-`gFun σ_lo σ_hi a = ½ * sup_{σ ∈ [σ_lo, σ_hi]} (σ² * a)` for `0 ≤ σ_lo ≤ σ_hi`. -/
+`gFun σ_lo σ_hi a = ½ * sup_{σ ∈ [σ_lo, σ_hi]} (σ² * a)` for `0 ≤ σ_lo ≤ σ_hi`.
+Adapted from [nutz2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite nutz2021
   "Sublinear G-function supremum representation over volatility interval" (relation := adapted)]
 theorem gFun_eq_sup {σ_lo σ_hi a : ℝ} (hlo : 0 ≤ σ_lo) (hhl : σ_lo ≤ σ_hi) :
@@ -347,7 +349,8 @@ def bsbStep (σ_lo σ_hi lam : ℝ) (u : ℤ → ℝ) (j : ℤ) : ℝ :=
   u j + lam * gFun σ_lo σ_hi (u (j + 1) - 2 * u j + u (j - 1))
 
 /-- **Discrete BSB comparison principle** under the sharp parabolic CFL condition
-`λ * σ_hi² ≤ 1`: if `u ≤ v` pointwise, then `bsbStep u ≤ bsbStep v` pointwise! -/
+`λ * σ_hi² ≤ 1`: if `u ≤ v` pointwise, then `bsbStep u ≤ bsbStep v` pointwise!
+Adapted from [nutz2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite nutz2021
   "Discrete comparison principle for the Black–Scholes–Barenblatt G-heat equation"
   (relation := adapted)]
@@ -425,7 +428,8 @@ private lemma gaussian_second_moment (σ : ℝ) :
   rw [integral_id_gaussianReal] at hv
   simpa [Real.coe_toNNReal _ (sq_nonneg σ)] using hv
 
-/-- **Exact upper variance** of `𝒩(0, [σ_lo², σ_hi²])`: `ℰ[X²] = σ_hi²`. -/
+/-- **Exact upper variance** of `𝒩(0, [σ_lo², σ_hi²])`: `ℰ[X²] = σ_hi²`.
+Adapted from [nutz2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite nutz2021
   "Exact upper variance of the G-normal distribution" (relation := adapted)]
 theorem gNormal_upper_variance {σ_lo σ_hi : ℝ} (hlo : 0 ≤ σ_lo) (hhl : σ_lo ≤ σ_hi) :
@@ -440,7 +444,8 @@ theorem gNormal_upper_variance {σ_lo σ_hi : ℝ} (hlo : 0 ≤ σ_lo) (hhl : σ
     rintro _ ⟨σ, hσ, rfl⟩
     exact pow_le_pow_left₀ (hlo.trans hσ.1) hσ.2 2
 
-/-- **Exact lower variance** of `𝒩(0, [σ_lo², σ_hi²])`: `-ℰ[-X²] = σ_lo²`. -/
+/-- **Exact lower variance** of `𝒩(0, [σ_lo², σ_hi²])`: `-ℰ[-X²] = σ_lo²`.
+Adapted from [nutz2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite nutz2021
   "Exact lower variance of the G-normal distribution" (relation := adapted)]
 theorem gNormal_lower_variance {σ_lo σ_hi : ℝ} (hlo : 0 ≤ σ_lo) (hhl : σ_lo ≤ σ_hi) :
@@ -504,7 +509,8 @@ theorem gNormal_scaling {σ_lo σ_hi c : ℝ} (hc : 0 < c) (φ : ℝ → ℝ)
 - lower variance `-ℰ[-X²] = 1 < 4 = ℰ[X²]` upper variance,
 - strict failure of additive pricing: `ℰ[X² + (-X²)] = 0 < 3 = ℰ[X²] + ℰ[-X²]`,
 - **no single volatility `σ ∈ [1, 2]`** simultaneously matches both `ℰ[X²] = 4`
-  and `ℰ[-X²] = -1`. -/
+  and `ℰ[-X²] = -1`.
+Adapted from [nutz2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite nutz2021
   "Strict sublinearity gap and failure of single-volatility pricing under volatility uncertainty"
   (relation := adapted)]

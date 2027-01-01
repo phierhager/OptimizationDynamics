@@ -166,7 +166,7 @@ private lemma diffAt_partial3 {j : Fin 3} {f : Vec3 → ℝ} {x : Vec3}
     (hf.fderiv_right (m := 1) (by norm_num)).differentiableAt (by simp)
   exact ((ContinuousLinearMap.apply ℝ ℝ (Pi.single j (1 : ℝ))).differentiableAt.comp x hdiff)
 
-/-- **Exact 3D identity `div(∇ × u) = 0`** (via Schwarz symmetry of `D²u`)! -/
+/-- **Exact 3D identity `div(∇ × u) = 0`** (via Schwarz symmetry of `D²u`)! Ref: [temam1997]. -/
 @[main_result, cite temam1997 "Chapter I (Divergence-free vorticity)"]
 theorem div3_curl3_eq_zero {u : Vec3 → Vec3} {x : Vec3}
     (hu : ∀ k : Fin 3, ContDiffAt ℝ 2 (fun y ↦ u y k) x) :
@@ -182,7 +182,7 @@ theorem div3_curl3_eq_zero {u : Vec3 → Vec3} {x : Vec3}
       partial3_comm (i := 1) (j := 2) (hu 0)]
   ring
 
-/-- **Exact 3D identity `∇ × (∇p) = 0`** (via Schwarz symmetry of `D²p`)! -/
+/-- **Exact 3D identity `∇ × (∇p) = 0`** (via Schwarz symmetry of `D²p`)! Ref: [temam1997]. -/
 @[main_result, cite temam1997 "Chapter I (Irrotational gradient field)"]
 theorem curl3_grad3_eq_zero {p : Vec3 → ℝ} {x : Vec3} (hp : ContDiffAt ℝ 2 p x) :
     curl3 (grad3 p) x = 0 := by
@@ -192,7 +192,7 @@ theorem curl3_grad3_eq_zero {p : Vec3 → ℝ} {x : Vec3} (hp : ContDiffAt ℝ 2
   · simp [curl3, grad3, partial3_comm (i := 0) (j := 1) hp]
 
 /-- **Exact 3D Lamb vector-calculus identity**:
-**`(u · ∇) u = (∇ × u) × u + ½ ∇(‖u‖²)`** for ALL differentiable `u : ℝ³ → ℝ³`! -/
+**`(u · ∇) u = (∇ × u) × u + ½ ∇(‖u‖²)`** for ALL differentiable `u : ℝ³ → ℝ³`! Ref: [temam1997]. -/
 @[main_result, cite temam1997 "Chapter I (Lamb form of 3D advection)"]
 theorem lamb_identity_3d {u : Vec3 → Vec3} {x : Vec3}
     (hu : ∀ k : Fin 3, DifferentiableAt ℝ (fun y ↦ u y k) x) :
@@ -243,7 +243,8 @@ theorem vorticity_stretching_2d_vanishes {u : Vec3 → Vec3} {x : Vec3}
 /-! ### Part 2: 3D Helicity Conservation Identity & Enstrophy Stretching Bound -/
 
 /-- **Exact Cauchy–Schwarz enstrophy stretching bound on `ℝ³`**:
-`|⟨(ω · ∇) u, ω⟩| ≤ ‖∇u‖_F * ‖ω‖²` (for ANY velocity gradient matrix `J : Fin 3 → Fin 3 → ℝ`)! -/
+`|⟨(ω · ∇) u, ω⟩| ≤ ‖∇u‖_F * ‖ω‖²` (for ANY velocity gradient matrix `J : Fin 3 → Fin 3 → ℝ`)!
+Adapted from [bkm1984]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bkm1984 "Section 1 (3D enstrophy stretching bound)" (relation := adapted)]
 theorem enstrophy_stretching_cauchy_schwarz (J : Fin 3 → Fin 3 → ℝ) (ω : Vec3) :
     let Jω : Vec3 := fun k ↦ ω 0 * J k 0 + ω 1 * J k 1 + ω 2 * J k 2
@@ -282,7 +283,8 @@ theorem enstrophy_stretching_cauchy_schwarz (J : Fin 3 → Fin 3 → ℝ) (ω : 
 /-! ### Part 3: Beale–Kato–Majda Double-Exponential Bound & Prodi–Serrin Closure -/
 
 /-- **Single-exponential Grönwall enstrophy bound**:
-from `E'(s) ≤ C * M(s) * E(s)` on `[0, t]`, proves **`E t ≤ E 0 * exp(C * ∫₀ᵗ M)`**! -/
+from `E'(s) ≤ C * M(s) * E(s)` on `[0, t]`, proves **`E t ≤ E 0 * exp(C * ∫₀ᵗ M)`**!
+Adapted from [bkm1984]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bkm1984 "Section 1 (Grönwall enstrophy closure)" (relation := adapted)]
 theorem bkm_single_exp_gronwall {E E' M : ℝ → ℝ} {C t : ℝ} (ht : 0 ≤ t)
     (hE : ∀ s ∈ Icc 0 t, HasDerivAt E (E' s) s)
@@ -333,7 +335,8 @@ theorem bkm_single_exp_gronwall {E E' M : ℝ → ℝ} {C t : ℝ} (ht : 0 ≤ t
 
 /-- **Exact Beale–Kato–Majda (1984) double-exponential enstrophy bound**:
 from `E'(s) ≤ C * W(s) * (e + E s) * log(e + E s)` (`E s ≥ 0`), proves unconditionally:
-**`e + E t ≤ (e + E 0) ^ exp(C * ∫₀ᵗ W(s) ds)`**! -/
+**`e + E t ≤ (e + E 0) ^ exp(C * ∫₀ᵗ W(s) ds)`**!
+Adapted from [bkm1984]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bkm1984 "Main Theorem, p. 62 (double-exponential bound)" (relation := adapted)]
 theorem bkm_double_exp_bound {E E' W : ℝ → ℝ} {C t : ℝ} (ht : 0 ≤ t)
     (hE_nn : ∀ s ∈ Icc 0 t, 0 ≤ E s)
@@ -362,7 +365,8 @@ theorem bkm_double_exp_bound {E E' W : ℝ → ℝ} {C t : ℝ} (ht : 0 ≤ t)
     rw [Real.rpow_def_of_pos (hpos 0 ⟨le_rfl, ht⟩)]
   rwa [show Real.exp (L t) = Real.exp 1 + E t from Real.exp_log (hpos t ⟨ht, le_rfl⟩), hL0] at hexp
 
-/-- **Prodi–Serrin (`2 / p + 3 / q = 1, q > 3`) exact exponent identities**. -/
+/-- **Prodi–Serrin (`2 / p + 3 / q = 1, q > 3`) exact exponent identities**.
+Adapted from [prodi1959]; differs from the cited statement in formalization scope. -/
 @[main_result, cite prodi1959 "p. 174 (scaling exponents 2/p + 3/q = 1)" (relation := adapted)]
 theorem prodi_serrin_exponent_identities {q : ℝ} (hq : 3 < q) :
     let p := 2 * q / (q - 3)
@@ -381,7 +385,8 @@ theorem prodi_serrin_exponent_identities {q : ℝ} (hq : 3 < q) :
 
 /-- **Prodi–Serrin weighted Young absorption** (closes enstrophy into `(ν / 2) D + C U_q^p E`):
 for ANY `ν > 0, q > 3, C₀ ≥ 0, U ≥ 0, E ≥ 0, D ≥ 0`, `θ = (q + 3) / (2 q)`, and `p = 2 q / (q - 3)`:
-**`C₀ * U * E^{(q - 3)/(2 q)} * D^{(q + 3)/(2 q)} ≤ (ν / 2) * D + C_{ν,q} * U^p * E`**! -/
+**`C₀ * U * E^{(q - 3)/(2 q)} * D^{(q + 3)/(2 q)} ≤ (ν / 2) * D + C_{ν,q} * U^p * E`**!
+Adapted from [prodi1959]; differs from the cited statement in formalization scope. -/
 @[main_result, cite prodi1959 "p. 175 (Young absorption estimate)" (relation := adapted)]
 theorem prodi_serrin_young_absorb {ν q C₀ U E D : ℝ}
     (hν : 0 < ν) (hq : 3 < q) (hC₀ : 0 ≤ C₀) (hU : 0 ≤ U) (hE : 0 ≤ E) (hD : 0 ≤ D) :
@@ -2397,7 +2402,8 @@ derived directly from the 3D incompressible enstrophy PDE identity, Cauchy–Sch
 exact periodic identity `‖∇u‖₂ = ‖ω‖₂` — with **zero** assumed `hineq` or `hgron` hypotheses:
 **`enstrophy3 L (u t) ≤ enstrophy3 L (u 0) * exp(2 * ∫₀ᵗ W(s) ds)`**
 for any continuous upper bound `W(s) ≥ ‖ω(s, x)‖` on `[0, T] × [0, L]³`!
-See [bkm1984] (for `H¹` enstrophy continuation) and [temam1997], Chapter II. -/
+See [bkm1984] (for `H¹` enstrophy continuation) and [temam1997], Chapter II.
+Adapted; differs from [bkm1984] in formalization scope. -/
 @[main_result, cite bkm1984 "Section 1 (H^1 enstrophy bound)" (relation := adapted)]
 theorem bkm_enstrophy_bound_torus {L ν T δ : ℝ} (hL : 0 < L) (hν : 0 ≤ ν) (_hT : 0 ≤ T)
     (hδ : 0 < δ) {u : ℝ → Vec3 → Vec3} {W : ℝ → ℝ}
@@ -2571,7 +2577,8 @@ periodic IBP (`div ω = 0`), 3-factor Hölder, the unconditional 3D Sobolev embe
 `H¹(𝕋³) ↪ L⁶(𝕋³)` (`torus_sobolev_l6_vec`), Gagliardo–Nirenberg interpolation
 (`torus_gagliardo_nirenberg_interp`), weighted Young absorption (`prodi_serrin_young_absorb`),
 and integrating-factor Grönwall — with **zero** assumed `C_GN`, `hineq`, or `hgron` hypotheses!
-See [prodi1959], [serrin1962], and [temam2001], Chapter III. -/
+See [prodi1959], [serrin1962], and [temam2001], Chapter III.
+Adapted; differs from [serrin1962] in formalization scope. -/
 @[main_result, cite serrin1962 "Section 3 (smooth periodic H^1 estimate)" (relation := adapted)]
 theorem prodi_serrin_enstrophy_bound_torus {L ν q T δ : ℝ} (hL : 0 < L) (hν : 0 < ν)
     (hq : 3 < q) (_hT : 0 ≤ T) (hδ : 0 < δ) {u : ℝ → Vec3 → Vec3}
@@ -3209,7 +3216,7 @@ noncomputable def hessianNormSq3 (u : Vec3 → Vec3) (x : Vec3) : ℝ :=
 /-- **Exact periodic `H²` equivalence on `𝕋³`**: for any `C³`, `L`-periodic divergence-free
 vector field `u`, `∫_{𝕋³} |∇²u|² dx = ∫_{𝕋³} |∇(∇ × u)|² dx` (`higherDissipation3 L u`).
 Thus bounding `higherDissipation3` directly controls the full `H²(𝕋³)` seminorm!
-See [temam2001], Chapter I. -/
+See [temam2001], Chapter I. Adapted; differs from [temam2001] in formalization scope. -/
 @[main_result, cite temam2001 "Chapter I (Periodic H^2 norm equals H^1 vorticity norm)"
   (relation := adapted)]
 theorem torusIntegral3_hessian_eq_higherDissipation {L : ℝ} (hL : 0 ≤ L) {u : Vec3 → Vec3}
@@ -3599,7 +3606,8 @@ private lemma setIntegral_G_mul_I_pow_div {G : ℝ → ℝ} {t : ℝ} (_ht : 0 �
 /-- **Integral Grönwall Inequality for Merely `L¹` Coefficients** (NO `ContinuousOn`, NO
 `HasDerivAt`!): if `G ≥ 0` is `IntegrableOn (Ioc 0 T)`, `E` is measurable, `0 ≤ E ≤ M`, and
 `E t ≤ A + ∫ s in Ioc 0 t, G s * E s` for all `t ∈ [0, T]`, then
-**`E t ≤ A * exp(∫ s in Ioc 0 t, G s)`** for all `t ∈ [0, T]`. -/
+**`E t ≤ A * exp(∫ s in Ioc 0 t, G s)`** for all `t ∈ [0, T]`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Appendix B.2 (Integral Grönwall inequality for L^1 coefficients)"
   (relation := adapted)]
 theorem integral_gronwall_l1 {E G : ℝ → ℝ} {A M T : ℝ}
@@ -3732,7 +3740,8 @@ theorem integral_gronwall_l1 {E G : ℝ → ℝ} {A M T : ℝ}
 
 /-- **Integral Grönwall Inequality with Dissipation for `L¹` Coefficients**:
 if `E t + c * ∫ s in Ioc 0 t, D s ≤ A + ∫ s in Ioc 0 t, G s * E s` with `G ∈ L¹(0, T)`, `G ≥ 0`,
-`c ≥ 0`, `D ≥ 0`, then **`E t + c * ∫ s in Ioc 0 t, D s ≤ A * exp(∫ s in Ioc 0 t, G s)`**! -/
+`c ≥ 0`, `D ≥ 0`, then **`E t + c * ∫ s in Ioc 0 t, D s ≤ A * exp(∫ s in Ioc 0 t, G s)`**!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Appendix B.2 (Integral Grönwall inequality with dissipation)"
   (relation := adapted)]
 theorem integral_gronwall_dissipation_l1 {E D G : ℝ → ℝ} {A M c T : ℝ}
@@ -4205,7 +4214,8 @@ lemma torusMollify_isPeriodicExt3 {L : ℝ} {ρ f : Vec3 → ℝ} (hper : IsPeri
 for any normalized nonnegative kernel `ρ ∈ L¹(ℝ³)` (`ρ ≥ 0, ∫ ρ = 1`) and any `L`-periodic
 measurable `f ∈ L^q(𝕋³)`, **`‖ρ * f‖_{L^q(𝕋³)} ≤ ‖f‖_{L^q(𝕋³)}`**!
 (Used directly in both the weak Sobolev embedding `W^{1,2}(𝕋³) ↪ L⁶(𝕋³)` and the
-Prodi–Serrin mollified-driver regularity bootstrap!) -/
+Prodi–Serrin mollified-driver regularity bootstrap!)
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Appendix C.4 (Young's inequality for periodic mollification)"
   (relation := adapted)]
 theorem torusMollify_lq_le {L q : ℝ} (hL : 0 < L) (hq : 1 ≤ q) {ρ f : Vec3 → ℝ}
@@ -4298,7 +4308,8 @@ theorem torusMollify_lq_le {L q : ℝ} (hL : 0 < L) (hq : 1 ≤ q) {ρ f : Vec3 
 
 /-- **Periodic `L^∞(𝕋³)` Mollification Contraction (`q = ∞`)**:
 for any normalized nonnegative kernel `ρ ∈ L¹(ℝ³)` and `L`-periodic `f ∈ L^∞(𝕋³)`,
-**`‖ρ * f‖_{L^∞(𝕋³)} ≤ ‖f‖_{L^∞(𝕋³)}`**! -/
+**`‖ρ * f‖_{L^∞(𝕋³)} ≤ ‖f‖_{L^∞(𝕋³)}`**!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Appendix C.4 (L^infty mollification contraction)"
   (relation := adapted)]
 theorem torusMollify_linf_le {L : ℝ} (hL : 0 < L) {ρ f : Vec3 → ℝ}
@@ -4757,7 +4768,7 @@ theorem torus_sobolev_l6_w12_scalar {L : ℝ} (hL : 0 < L) {u : Vec3 → ℝ} {g
   rwa [ENNReal.toReal_ofReal hB_nn] at this
 
 /-- **Unconditional 3D Vector Weak Sobolev Embedding `W^{1,2}(𝕋³; ℝ³) ↪ L⁶(𝕋³; ℝ³)`**
-(NO `C¹`!): `‖w‖_{L⁶(𝕋³)} ≤ 3 L⁻¹ ‖w‖_{L²(𝕋³)} + 12 ‖∇w‖_{L²(𝕋³)}`. -/
+(NO `C¹`!): `‖w‖_{L⁶(𝕋³)} ≤ 3 L⁻¹ ‖w‖_{L²(𝕋³)} + 12 ‖∇w‖_{L²(𝕋³)}`. Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Section 5.6.1, Theorem 1 (vector W^{1,2}(T^3) -> L^6(T^3))"]
 theorem torus_sobolev_l6_w12_vec {L : ℝ} (hL : 0 < L)
     {w : Vec3 → Vec3} {dw : Fin 3 → Fin 3 → Vec3 → ℝ}
@@ -5157,7 +5168,8 @@ for ANY `w ∈ MemPeriodicW12Vec L w dw` and ANY `v ∈ L^q(𝕋³)` (NO continu
 1. The integrand `∑_{k,i} w_i (dw_{k,i}) v_k` is `Integrable` on `torusMeas L`.
 2. **`|b(w, w, v)| ≤ (ν / 2) * ∫ |dw|² + (C₁ U_q² + C₂ U_q^p) * (½ ∫ ‖w‖²)`**
    with `U_q = ‖v‖_{L^q(𝕋³)}`!
-See [prodi1959], p. 175, and [serrin1962], Section 2. -/
+See [prodi1959], p. 175, and [serrin1962], Section 2.
+Adapted; differs from [prodi1959] in formalization scope. -/
 @[main_result, cite prodi1959 "p. 175 (weak trilinear estimate in W^{1,2} x L^q)"
   (relation := adapted)]
 theorem prodi_serrin_trilinear_bound_w12 {L ν q : ℝ} (hL : 0 < L) (hν : 0 < ν) (hq : 3 < q)
@@ -5542,7 +5554,8 @@ theorem prodi_serrin_trilinear_bound_w12 {L ν q : ℝ} (hL : 0 < L) (hν : 0 < 
 for ANY `w ∈ W^{1,2}(𝕋³; ℝ³)` and ANY `v ∈ L^∞(𝕋³; ℝ³)`:
 1. The integrand is `Integrable` on `torusMeas L`.
 2. **`|b(w, w, v)| ≤ (ν / 2) * ∫ |dw|² + ν⁻¹ * ‖v‖_{L^∞}² * (½ ∫ ‖w‖²)`**!
-See [prodi1959], p. 175, and [serrin1962], Section 2 (endpoint `q = ∞, p = 2`). -/
+See [prodi1959], p. 175, and [serrin1962], Section 2 (endpoint `q = ∞, p = 2`).
+Adapted; differs from [prodi1959] in formalization scope. -/
 @[main_result, cite prodi1959 "p. 175 (endpoint L^infty weak trilinear estimate)"
   (relation := adapted)]
 theorem prodi_serrin_trilinear_bound_w12_linf {L ν : ℝ} (hν : 0 < ν)
@@ -5659,7 +5672,8 @@ NO `ContinuousOn` in space OR time!) whose difference `w = u - v` satisfies the 
 relative energy inequality on `[0, T]`, proves the exact quantitative `L^∞_t L²_x ∩ L²_t H¹_x`
 stability estimate:
 **`‖w(t)‖₂² + ν ∫₀ᵗ ‖∇w(s)‖₂² ds ≤ ‖w(0)‖₂² * exp(∫₀ᵗ (2 C₁ U(s)² + 2 C₂ U(s)^p) ds)`**!
-See [prodi1959], p. 176, and [serrin1962], Section 2. -/
+See [prodi1959], p. 176, and [serrin1962], Section 2.
+Adapted; differs from [prodi1959] in formalization scope. -/
 @[main_result, cite prodi1959 "Main Theorem (weak-strong stability in L^p_t L^q_x)"
   (relation := adapted)]
 theorem prodi_serrin_weak_strong_stability {L ν q T M : ℝ}
@@ -5852,7 +5866,8 @@ theorem prodi_serrin_weak_strong_uniqueness {L ν q T M : ℝ}
 
 /-- **Endpoint Ladyzhenskaya–Prodi–Serrin Weak–Strong Stability on `𝕋³` (`q = ∞, p = 2`)**:
 for ANY `v ∈ L²(0, T; L^∞(𝕋³))`, proves:
-**`‖w(t)‖₂² + ν ∫₀ᵗ ‖∇w(s)‖₂² ds ≤ ‖w(0)‖₂² * exp(ν⁻¹ ∫₀ᵗ ‖v(s)‖_{L^∞}² ds)`**! -/
+**`‖w(t)‖₂² + ν ∫₀ᵗ ‖∇w(s)‖₂² ds ≤ ‖w(0)‖₂² * exp(ν⁻¹ ∫₀ᵗ ‖v(s)‖_{L^∞}² ds)`**!
+Adapted from [prodi1959]; differs from the cited statement in formalization scope. -/
 @[main_result, cite prodi1959 "Main Theorem (endpoint L^2_t L^infty_x stability)"
   (relation := adapted)]
 theorem prodi_serrin_weak_strong_stability_linf {L ν T M : ℝ}
@@ -6024,7 +6039,8 @@ theorem prodi_serrin_weak_strong_uniqueness_linf {L ν T M : ℝ}
 uses `integral_gronwall_dissipation_l1` and `prodi_serrin_trilinear_bound_w12` — **zero**
 `ContinuousOn`, **zero** `HasDerivAt`, **zero** `C²` assumptions!
 Applies simultaneously to nonlinear NS (`a = u`) AND linearized Oseen advection (`a ≠ u`).
-See [serrin1962], Section 3, and [temam2001], Chapter III. -/
+See [serrin1962], Section 3, and [temam2001], Chapter III.
+Adapted; differs from [serrin1962] in formalization scope. -/
 @[main_result, cite serrin1962 "Section 3 (L^p_t L^q_x enstrophy closure, 3 < q < infty)"
   (relation := adapted)]
 theorem prodi_serrin_enstrophy_bound_lp_torus {L ν q T M : ℝ}
@@ -6122,7 +6138,8 @@ theorem prodi_serrin_enstrophy_bound_lp_torus {L ν q T M : ℝ}
 
 /-- **Endpoint Non-Smooth `L²(0, T; L^∞(𝕋³))` Prodi–Serrin Enstrophy Closure (`q = ∞, p = 2`)**:
 for ANY `a ∈ L²(0, T; L^∞(𝕋³))` (NO `ContinuousOn`, NO `HasDerivAt`, NO `C²`!):
-**`E(t) + (ν / 2) ∫₀ᵗ D(s) ds ≤ E(0) * exp(ν⁻¹ ∫₀ᵗ ‖a(s)‖_{L^∞}² ds)`**! -/
+**`E(t) + (ν / 2) ∫₀ᵗ D(s) ds ≤ E(0) * exp(ν⁻¹ ∫₀ᵗ ‖a(s)‖_{L^∞}² ds)`**!
+Adapted from [serrin1962]; differs from the cited statement in formalization scope. -/
 @[main_result, cite serrin1962 "Section 3 (endpoint L^2_t L^infty_x enstrophy closure)"
   (relation := adapted)]
 theorem prodi_serrin_linf_enstrophy_bound_lp_torus {L ν T M : ℝ}

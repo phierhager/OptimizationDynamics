@@ -94,7 +94,8 @@ theorem bpBeta_pos (d : ℕ) {m : ℝ} (hm : 1 < m) : 0 < bpBeta d m :=
 theorem bpK_pos (d : ℕ) {m : ℝ} (hm : 1 < m) : 0 < bpK d m :=
   div_pos (by linarith) (mul_pos (by linarith) (bpDenom_pos d hm))
 
-/-- **Exact Barenblatt–Pattle scaling exponent identities** for all `d : ℕ` and `m > 1`. -/
+/-- **Exact Barenblatt–Pattle scaling exponent identities** for all `d : ℕ` and `m > 1`.
+Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 4 (Barenblatt–Pattle porous-medium exponents)"]
 theorem bp_exponent_identities (d : ℕ) {m : ℝ} (hm : 1 < m) :
     bpAlpha d m = (d : ℝ) * bpBeta d m ∧
@@ -117,6 +118,7 @@ section InnerProduct
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
 /-- Free-boundary support radius `R(t) = √(C / k) * t ^ β` on `E` (`d = finrank ℝ E`). -/
+@[nolint unusedArguments]
 noncomputable def bpRadius (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] (m C t : ℝ) : ℝ :=
   Real.sqrt (C / bpK (Module.finrank ℝ E) m) * t ^ bpBeta (Module.finrank ℝ E) m
@@ -152,7 +154,7 @@ theorem barenblatt_nonneg {m C t : ℝ} (ht : 0 < t) (x : E) :
 
 /-- **Exact compact support characterization (finite speed of propagation)**:
 for every `m > 1`, `C > 0`, `t > 0`, and `x : E`,
-`0 < barenblatt m C t x ↔ x ∈ Metric.ball 0 (bpRadius E m C t)`. -/
+`0 < barenblatt m C t x ↔ x ∈ Metric.ball 0 (bpRadius E m C t)`. Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 4 (Finite speed of propagation in PME)"]
 theorem barenblatt_pos_iff {m C t : ℝ} {x : E} (hm : 1 < m) (hC : 0 < C) (ht : 0 < t) :
     0 < barenblatt m C t x ↔ x ∈ Metric.ball (0 : E) (bpRadius E m C t) := by
@@ -230,7 +232,7 @@ theorem barenblatt_integrable [MeasurableSpace E] [BorelSpace E]
   (barenblatt_continuous hm).integrable_of_hasCompactSupport (barenblatt_hasCompactSupport hm hC ht)
 
 /-- **Strict positivity of total mass**: for every additive Haar measure `μ` on `E`, `m > 1`,
-`C > 0`, and `t > 0`, `0 < ∫ x, barenblatt m C t x ∂μ`. -/
+`C > 0`, and `t > 0`, `0 < ∫ x, barenblatt m C t x ∂μ`. Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 4 (Strict positivity of Barenblatt–Pattle mass)"]
 theorem barenblatt_mass_pos [MeasurableSpace E] [BorelSpace E]
     (μ : Measure E) [μ.IsAddHaarMeasure]
@@ -249,7 +251,7 @@ theorem barenblatt_mass_pos [MeasurableSpace E] [BorelSpace E]
 /-! ### Part 3: Exact Darcy pressure PDE, Darcy flux & direct PME `u_t = Δ(u^m)` -/
 
 /-- **Exact Darcy pressure–density relation** on the open ball `Metric.ball 0 (bpRadius E m C t)`:
-`bpPressure m C t x = (m / (m - 1)) * (barenblatt m C t x) ^ (m - 1)`. -/
+`bpPressure m C t x = (m / (m - 1)) * (barenblatt m C t x) ^ (m - 1)`. Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 4 (Porous-medium Darcy pressure)"]
 theorem bpPressure_matches_profile {m C t : ℝ} {x : E}
     (hm : 1 < m) (hC : 0 < C) (ht : 0 < t)
@@ -388,7 +390,7 @@ theorem bpPressure_laplacian {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι 
 omit [FiniteDimensional ℝ E] in
 /-- **Exact intrinsic Darcy pressure PDE (`v_t = (m - 1) v Δv + ‖∇v‖²`)** on every
 finite-dimensional real inner product space `E` and every orthonormal basis
-`b : OrthonormalBasis ι ℝ E`! -/
+`b : OrthonormalBasis ι ℝ E`! Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 4 (Exact d-D Barenblatt–Pattle PDE)"]
 theorem bpPressure_solves_darcy_pde {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E)
     {m C t : ℝ} (hm : 1 < m) (ht : 0 < t) (x : E) :
@@ -427,7 +429,8 @@ theorem bpPressure_solves_darcy_pde {ι : Type*} [Fintype ι] (b : OrthonormalBa
   linarith [hq_mul]
 
 /-- **Exact Darcy flux law `∇(u^m) = u • ∇v`** on the open support `Metric.ball 0 (R t)`:
-`HasFDerivAt (fun y ↦ barenblatt m C t y ^ m) (-(barenblatt m C t x * (β / t)) • innerSL ℝ x) x`. -/
+`HasFDerivAt (fun y ↦ barenblatt m C t y ^ m) (-(barenblatt m C t x * (β / t)) • innerSL ℝ x) x`.
+Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 4 (Darcy flux law for porous medium equation)"]
 theorem bp_darcy_flux {m C t : ℝ} {x : E}
     (hm : 1 < m) (hC : 0 < C) (ht : 0 < t)
@@ -464,7 +467,8 @@ theorem bp_darcy_flux {m C t : ℝ} {x : E}
 
 /-- **Direct classical porous medium PDE `∂_t u(t, x) = Δ(u(t, ·)^m)(x)`** on the entire open
 support `Metric.ball 0 (bpRadius E m C t)`, for every finite-dimensional real inner product space
-`E`, every orthonormal basis `b : OrthonormalBasis ι ℝ E`, every `m > 1`, `C > 0`, and `t > 0`! -/
+`E`, every orthonormal basis `b : OrthonormalBasis ι ℝ E`, every `m > 1`, `C > 0`, and `t > 0`!
+Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 4 (Classical PDE verification u_t = Δ(u^m))"]
 theorem barenblatt_solves_pme {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E)
     {m C t : ℝ} {x : E} (hm : 1 < m) (hC : 0 < C) (ht : 0 < t)
@@ -597,7 +601,8 @@ theorem barenblatt_solves_pme {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι
 
 /-- **Exact Darcy free-boundary velocity law**: `R'(t) = β * R(t) / t` and, for every unit
 vector `e : E` (`‖e‖ = 1`), the radial pressure derivative at the interface equals `-R'(t)`:
-`HasDerivAt (fun r ↦ bpPressure m C t (r • e)) (-(β * R(t) / t)) (bpRadius E m C t)`. -/
+`HasDerivAt (fun r ↦ bpPressure m C t (r • e)) (-(β * R(t) / t)) (bpRadius E m C t)`.
+Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 4 (Darcy interface velocity law)"]
 theorem bp_darcy_free_boundary_speed {m C t : ℝ} (ht : 0 < t) :
     let d := Module.finrank ℝ E
@@ -640,7 +645,8 @@ theorem barenblatt_scaling {m C lam t : ℝ} (hlam : 0 < lam) (ht : 0 < t) (x : 
 
 /-- **Exact Haar total mass conservation** on every finite-dimensional real inner product space `E`
 and every additive Haar measure `μ : Measure E`:
-`∫ x, barenblatt m C t x ∂μ = ∫ y, barenblatt m C 1 y ∂μ` for all `m > 1`, `C : ℝ`, `t > 0`. -/
+`∫ x, barenblatt m C t x ∂μ = ∫ y, barenblatt m C 1 y ∂μ` for all `m > 1`, `C : ℝ`, `t > 0`.
+Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 4 (Mass conservation of Barenblatt–Pattle solution)"]
 theorem barenblatt_mass_conservation [MeasurableSpace E] [BorelSpace E]
     (μ : Measure E) [μ.IsAddHaarMeasure]

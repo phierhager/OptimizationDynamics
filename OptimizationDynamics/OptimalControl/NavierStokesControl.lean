@@ -125,7 +125,8 @@ variable {V H : Type*}
 omit [CompleteSpace V] [CompleteSpace H] in
 /-- **A priori uniform energy & enstrophy bound** for controlled Navier–Stokes trajectories
 (direct corollary of `ns_evolution_apriori_bound`):
-`‖ι (y T)‖² + ν ∫₀ᵀ ‖y t‖² dt ≤ ‖ι (y 0)‖² + (C_P² / ν) ∫₀ᵀ ‖u t‖² dt`. -/
+`‖ι (y T)‖² + ν ∫₀ᵀ ‖y t‖² dt ≤ ‖ι (y 0)‖² + (C_P² / ν) ∫₀ᵀ ‖u t‖² dt`.
+Adapted from [temam1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite temam1997 "Chapter III" (relation := adapted)]
 theorem ns_control_apriori_energy (B : NavierStokesConvection V) (ι : V →L[ℝ] H)
     {ν T C_P : ℝ} (hν : 0 < ν) (hT : 0 ≤ T) (hCP : 0 ≤ C_P)
@@ -165,7 +166,8 @@ omit [CompleteSpace V] [CompleteSpace H] in
 /-- **2D linearized Navier–Stokes sensitivity stability via Ladyzhenskaya + Grönwall**:
 if `|b(z t, y t, z t)| ≤ C_L ‖ι (z t)‖ ‖z t‖ ‖y t‖` (2D Ladyzhenskaya inequality) and
 `‖ι v‖ ≤ C_P ‖v‖`, then for every `T ≥ 0`:
-`‖ι (z T)‖² ≤ exp((2 C_L² / ν) ∫₀ᵀ ‖y s‖² ds) * ((2 C_P² / ν) ∫₀ᵀ ‖h s‖² ds)`. -/
+`‖ι (z T)‖² ≤ exp((2 C_L² / ν) ∫₀ᵀ ‖y s‖² ds) * ((2 C_P² / ν) ∫₀ᵀ ‖h s‖² ds)`.
+Adapted from [temam1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite temam1997 "Chapter III" (relation := adapted)]
 theorem ns_linearized_gronwall_bound (B : NavierStokesConvection V) (ι : V →L[ℝ] H)
     {ν T C_L C_P : ℝ} (hν : 0 < ν) (hT : 0 ≤ T) (_hCL : 0 ≤ C_L) (_hCP : 0 ≤ C_P)
@@ -300,7 +302,8 @@ omit [CompleteSpace V] [CompleteSpace H] in
 pairing the linearized curve `z` (`z 0 = 0`) with the backward adjoint curve `p` (`p T = 0`)
 via integration by parts yields exact cancellation of both the viscous and linearized convection
 terms:
-`∫₀ᵀ ⟪ι (y t) - yd t, ι (z t)⟫ dt = ∫₀ᵀ ⟪h t, ι (p t)⟫ dt`. -/
+`∫₀ᵀ ⟪ι (y t) - yd t, ι (z t)⟫ dt = ∫₀ᵀ ⟪h t, ι (p t)⟫ dt`.
+Adapted from [temam1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite temam1997 "Chapter III" (relation := adapted)]
 theorem ns_adjoint_gradient_duality (B : NavierStokesConvection V) (ι : V →L[ℝ] H)
     {ν T : ℝ} {y : ℝ → V} {yd h : ℝ → H} {z z' p p' : ℝ → V}
@@ -338,7 +341,8 @@ omit [CompleteSpace V] [CompleteSpace H] in
 /-- **Exact finite-perturbation nonlinear expansion of the Navier–Stokes tracking objective**:
 for any optimal candidate `(y*, u*)` with adjoint `(p, p')` and ANY feasible trajectory `(y, u)`
 with `δy = y - y*`, `h = u - u*` (zero asymptotic remainder!):
-`J(y, u) - J(y*, u*) = ∫₀ᵀ ⟪ι p + α u*, h⟫ + ½ ∫₀ᵀ (‖ι δy‖² + α ‖h‖² - 2 b(δy, δy, p))`. -/
+`J(y, u) - J(y*, u*) = ∫₀ᵀ ⟪ι p + α u*, h⟫ + ½ ∫₀ᵀ (‖ι δy‖² + α ‖h‖² - 2 b(δy, δy, p))`.
+Adapted from [troltzsch2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite troltzsch2010 "Chapter 4" (relation := adapted)]
 theorem ns_exact_cost_expansion (B : NavierStokesConvection V) (ι : V →L[ℝ] H)
     {ν α T : ℝ} (hT : 0 ≤ T) {yd uStar u : ℝ → H} {yStar yStar' y y' p p' : ℝ → V}
@@ -475,7 +479,8 @@ omit [CompleteSpace V] [CompleteSpace H] in
 /-- **Global quadratic growth and uniqueness under small adjoint / large viscosity SSC**:
 if `(y*, u*)` satisfies the first-order VI and `|b(δy t, δy t, p t)| ≤ c_p ‖ι (δy t)‖²`
 with `c_p < 1 / 2`, then
-`J(y, u) - J(y*, u*) ≥ (α / 2) ∫₀ᵀ ‖u - u*‖² + ((1 - 2 c_p) / 2) ∫₀ᵀ ‖ι (y - y*)‖²`. -/
+`J(y, u) - J(y*, u*) ≥ (α / 2) ∫₀ᵀ ‖u - u*‖² + ((1 - 2 c_p) / 2) ∫₀ᵀ ‖ι (y - y*)‖²`.
+Adapted from [troltzsch2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite troltzsch2010 "Chapter 4" (relation := adapted)]
 theorem ns_global_quadratic_growth_ssc (B : NavierStokesConvection V) (ι : V →L[ℝ] H)
     {ν α T c_p : ℝ} (hT : 0 ≤ T) {yd uStar u : ℝ → H} {yStar yStar' y y' p p' : ℝ → V}
@@ -546,7 +551,8 @@ def galerkin2DConvection : NavierStokesConvection (EuclideanSpace ℝ (Fin 2)) w
 /-- **Sharp counterexample — loss of convexity / SSC for large adjoint (small viscosity)**:
 for the skew-symmetric 2D Galerkin convection operator `galerkin2DConvection`, taking
 `δy = (1, 0)` and adjoint `p = (0, M)` yields exact second-order Hessian value
-`‖δy‖² + α ‖h‖² - 2 b(δy, δy, p) = 1 + α - 2 M < 0` for every `M > (1 + α) / 2`. -/
+`‖δy‖² + α ‖h‖² - 2 b(δy, δy, p) = 1 + α - 2 M < 0` for every `M > (1 + α) / 2`.
+Adapted from [temam1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite temam1997 "Chapter III" (relation := adapted)]
 theorem ns_ssc_nonconvex_counterexample {α M : ℝ} (hM : (1 + α) / 2 < M) :
     let δy : EuclideanSpace ℝ (Fin 2) := WithLp.equiv 2 (Fin 2 → ℝ) |>.symm ![1, 0]
@@ -745,7 +751,8 @@ lemma nsEmbedForceLp_inner_fn (E : EvolutionTriple V H) {T : ℝ}
 
 /-- **Genuine existence, uniqueness, and exact energy equality for the linearized 2D
 Navier–Stokes equation** (constructed directly via `lions_magenes_parabolic_wellposed` — zero
-assumed `IsNSLinearizedCurve`!). -/
+assumed `IsNSLinearizedCurve`!).
+Adapted from [temam1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite temam1997 "Chapter III" (relation := adapted)]
 theorem ns_linearized_exists_unique (E : EvolutionTriple V H) (B : NavierStokesConvection V)
     {ν T C_L : ℝ} (hν : 0 < ν) (hT : 0 < T) (hCL : 0 ≤ C_L)
@@ -790,7 +797,8 @@ theorem ns_linearized_exists_unique (E : EvolutionTriple V H) (B : NavierStokesC
 
 /-- **Genuine existence, uniqueness, and backward energy equality for the 2D Navier–Stokes
 adjoint PDE** (constructed directly via time-reversed `lions_magenes_parabolic_wellposed` — zero
-assumed `IsNSAdjointCurve`!). -/
+assumed `IsNSAdjointCurve`!).
+Adapted from [temam1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite temam1997 "Chapter III" (relation := adapted)]
 theorem ns_adjoint_exists_unique (E : EvolutionTriple V H) (B : NavierStokesConvection V)
     {ν T C_L : ℝ} (hν : 0 < ν) (hT : 0 < T) (hCL : 0 ≤ C_L)
@@ -983,7 +991,8 @@ theorem ns_adjoint_exists_unique (E : EvolutionTriple V H) (B : NavierStokesConv
 
 /-- **End-to-end constructed linearized state, backward adjoint, and exact reduced-gradient
 duality for 2D Navier–Stokes optimal control** (zero assumed `IsNSLinearizedCurve`, zero assumed
-`IsNSAdjointCurve`, zero assumed `HasDerivAt` / `ContinuousOn` on `z` or `p`!). -/
+`IsNSAdjointCurve`, zero assumed `HasDerivAt` / `ContinuousOn` on `z` or `p`!).
+Adapted from [temam1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite temam1997 "Chapter III" (relation := adapted)]
 theorem ns_end_to_end_gradient_duality (E : EvolutionTriple V H) (B : NavierStokesConvection V)
     {ν T C_L : ℝ} (hν : 0 < ν) (hT : 0 < T) (hCL : 0 ≤ C_L)

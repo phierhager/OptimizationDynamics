@@ -107,7 +107,8 @@ private lemma mono_Icc_of_hd {f f' : ℝ → ℝ} {a b : ℝ}
 
 /-- **Sharp two-point Bernoulli log-Sobolev inequality** (Gross 1975, Lemma 2.1):
 for all `a, b ≥ 0`,
-`(a² log a² + b² log b²) / 2 - ((a² + b²) / 2) log ((a² + b²) / 2) ≤ (a - b)² / 2`. -/
+`(a² log a² + b² log b²) / 2 - ((a² + b²) / 2) log ((a² + b²) / 2) ≤ (a - b)² / 2`.
+Adapted from [gross1975]; differs from the cited statement in formalization scope. -/
 @[main_result, cite gross1975
   "Chapter 27 (Two-point Bernoulli log-Sobolev inequality)" (relation := adapted)]
 theorem two_point_lsi_ineq {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
@@ -239,7 +240,8 @@ private lemma integral_uniformBool (g : Bool → ℝ) :
   simp only [ENNReal.toReal_div, ENNReal.toReal_one, ENNReal.toReal_ofNat, smul_eq_mul]
   ring
 
-/-- **Dimension-free Gross LSI on the symmetric discrete hypercube `Fin n → Bool`**. -/
+/-- **Dimension-free Gross LSI on the symmetric discrete hypercube `Fin n → Bool`**.
+Adapted from [gross1975]; differs from the cited statement in formalization scope. -/
 @[main_result, cite gross1975
   "Chapter 27 (Gross log-Sobolev inequality on the discrete hypercube)" (relation := adapted)]
 theorem hypercube_gross_lsi (n : ℕ) {f : (Fin n → Bool) → ℝ} (hf_pos : ∀ x, 0 < f x) :
@@ -327,7 +329,8 @@ private lemma integrable_abs_gaussianReal : Integrable (fun x : ℝ ↦ |x|) (ga
     · rw [abs_of_nonpos hx]; linarith [Real.add_one_le_exp (-x), Real.exp_pos x])
 
 /-- **1D Gaussian Stein integration-by-parts identity:**
-`∫ x * h x ∂(gaussianReal 0 1) = ∫ h' x ∂(gaussianReal 0 1)` for bounded `h, h'`. -/
+`∫ x * h x ∂(gaussianReal 0 1) = ∫ h' x ∂(gaussianReal 0 1)` for bounded `h, h'`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Gaussian Stein integration-by-parts identity)" (relation := adapted)]
 theorem gaussian_stein_ibp {h h' : ℝ → ℝ} (hd : ∀ x, HasDerivAt h (h' x) x)
@@ -421,7 +424,8 @@ theorem ouSemigroup_integral_eq {t : ℝ} (ht : 0 ≤ t) {g : ℝ → ℝ}
 
 /-! ### 3. Gross (1975) 1D & `d`-D Gaussian Log-Sobolev Inequality -/
 
-/-- **Gross (1975) 1D Gaussian Log-Sobolev Inequality** (Bakry–Émery OU heat-flow proof). -/
+/-- **Gross (1975) 1D Gaussian Log-Sobolev Inequality** (Bakry–Émery OU heat-flow proof).
+Adapted from [gross1975]; differs from the cited statement in formalization scope. -/
 @[main_result, cite gross1975
   "Theorem 1 (1D Gaussian log-Sobolev inequality)" (relation := adapted)]
 theorem gaussian_gross_lsi_1d {f f' f'' : ℝ → ℝ}
@@ -863,7 +867,8 @@ theorem gaussian_gross_lsi_1d {f f' f'' : ℝ → ℝ}
       filter_upwards [eventually_ge_atTop (0 : ℝ)] with t ht; exact hΨ_mono le_rfl ht ht)
   rw [hΨ0, hI_eq] at hle; unfold muEnt; linarith
 
-/-- **Scaled 1D Gross Gaussian LSI** on `gaussianReal 0 v` (`v > 0`): sharp constant `2 * v`. -/
+/-- **Scaled 1D Gross Gaussian LSI** on `gaussianReal 0 v` (`v > 0`): sharp constant `2 * v`.
+Adapted from [gross1975]; differs from the cited statement in formalization scope. -/
 @[main_result, cite gross1975
   "Theorem 1 (Scaled 1D Gaussian log-Sobolev inequality)" (relation := adapted)]
 theorem gaussian_gross_lsi_var {v : ℝ≥0} (hv : 0 < v) {f f' f'' : ℝ → ℝ}
@@ -946,7 +951,8 @@ private lemma measurePreserving_update_pi {d : ℕ} (μ : Fin d → Measure ℝ)
   rw [mul_comm]; congr 1
   exact Finset.prod_congr rfl fun j hj ↦ by rw [Function.update_of_ne (Finset.ne_of_mem_erase hj)]
 
-/-- **Dimension-free `d`-D Gross (1975) Gaussian Log-Sobolev Inequality** (ALL `d : ℕ`, `v > 0`). -/
+/-- **Dimension-free `d`-D Gross (1975) Gaussian Log-Sobolev Inequality** (ALL `d : ℕ`, `v > 0`).
+Adapted from [gross1975]; differs from the cited statement in formalization scope. -/
 @[main_result, cite gross1975
   "Theorem 1 (Dimension-free d-dimensional Gaussian log-Sobolev inequality)"
   (relation := adapted)]
@@ -1125,7 +1131,8 @@ private lemma gaussian_exp_lsi {d : ℕ} {v : ℝ≥0} (hv : 0 < v)
     _ = ((v : ℝ) / 2) * lam ^ 2 * ∫ x, Real.exp (lam * g₀ x) ∂γ := by
         rw [integral_const_mul]; ring
 
-/-- **Dimension-free Borell–TIS Gaussian concentration tail inequality** (ALL `d : ℕ`, `v > 0`). -/
+/-- **Dimension-free Borell–TIS Gaussian concentration tail inequality** (ALL `d : ℕ`, `v > 0`).
+Adapted from [gross1975]; differs from the cited statement in formalization scope. -/
 @[main_result, cite gross1975
   "Borell–TIS Gaussian concentration (consequence of Theorem 1)"
   (relation := adapted)]
@@ -1143,7 +1150,8 @@ theorem gaussian_concentration_tail (d : ℕ) {v : ℝ≥0} (hv : 0 < v)
   herbst_subgaussian_tail _ hg_m (NNReal.coe_pos.mpr hv) hg_bd
     (gaussian_exp_lsi hv hg_m hg_d hg'_d hg'_m hg''_m hg_bd hg'_bd hg''_bd hlip) ht
 
-/-- **Dimension-free Gaussian Talagrand `T₁` transport-entropy inequality** (ALL `d : ℕ`). -/
+/-- **Dimension-free Gaussian Talagrand `T₁` transport-entropy inequality** (ALL `d : ℕ`).
+Adapted from [gross1975]; differs from the cited statement in formalization scope. -/
 @[main_result, cite gross1975
   "Gaussian Talagrand T₁ inequality (consequence of Theorem 1)" (relation := adapted)]
 theorem gaussian_talagrand_t1 (d : ℕ) {v : ℝ≥0} (hv : 0 < v)
@@ -1229,7 +1237,8 @@ private lemma poincare_scalar_lb {t : ℝ} (ht : |t| ≤ 1 / 2) :
   · rw [abs_of_nonpos h]
     simpa using hbranch (-1) (Or.inr rfl) (-t) ⟨by linarith, by rwa [abs_of_nonpos h] at ht⟩
 
-/-- **Dimension-free `d`-D Gaussian Poincaré inequality** (sharp constant `v`, ALL `d : ℕ`). -/
+/-- **Dimension-free `d`-D Gaussian Poincaré inequality** (sharp constant `v`, ALL `d : ℕ`).
+Adapted from [gross1975]; differs from the cited statement in formalization scope. -/
 @[main_result, cite gross1975
   "Gaussian Poincaré inequality (consequence of Theorem 1)" (relation := adapted)]
 theorem gaussian_poincare_pi (d : ℕ) {v : ℝ≥0} (hv : 0 < v)
@@ -2010,7 +2019,8 @@ private lemma locallyIntegrable_of_memLp_gaussianRealPi (d : ℕ) {v : ℝ≥0} 
 /-- **Full `H¹(γ_d)` Gross (1975) Gaussian Log-Sobolev Inequality** (all `d : ℕ`, all `v > 0`):
 for any `f ∈ L²(γ_d)` with weak partial derivatives `g : Fin d → (Fin d → ℝ) → ℝ` in `L²(γ_d)`
 (no `C²`, no positivity, no boundedness assumptions!), `f² log f²` is `γ_d`-integrable and
-`muEnt γ_d (f²) ≤ 2 * v * ∑ i, ∫ (g i)² ∂γ_d`. -/
+`muEnt γ_d (f²) ≤ 2 * v * ∑ i, ∫ (g i)² ∂γ_d`.
+Adapted from [gross1975]; differs from the cited statement in formalization scope. -/
 @[main_result, cite gross1975
   "Theorem 1 (Gross Gaussian log-Sobolev inequality in H¹(γ_d), all d ≥ 0, v > 0)"
   (relation := adapted)]
@@ -3289,7 +3299,8 @@ theorem gaussian_gross_lsi_pi_h1 (d : ℕ) {v : ℝ≥0} (hv : 0 < v)
   unfold muEnt; linarith
 
 /-- **Full 1D `H¹(γ_v)` Gross (1975) Gaussian Log-Sobolev Inequality** (all `v > 0`):
-immediate `d = 1` corollary of `gaussian_gross_lsi_pi_h1`. -/
+immediate `d = 1` corollary of `gaussian_gross_lsi_pi_h1`.
+Adapted from [gross1975]; differs from the cited statement in formalization scope. -/
 @[main_result, cite gross1975
   "Theorem 1 (1D Gross Gaussian log-Sobolev inequality in H¹(γ_v), all v > 0)"
   (relation := adapted)]
@@ -3361,7 +3372,8 @@ theorem gaussian_gross_lsi_1d_h1 {v : ℝ≥0} (hv : 0 < v) {f g : ℝ → ℝ}
 
 /-- **1D Lipschitz Gross (1975) Gaussian Log-Sobolev Inequality** (all `v > 0`):
 for ANY globally `K`-Lipschitz `f : ℝ → ℝ`, `f² log f²` is `γ_v`-integrable and
-`muEnt γ_v (f²) ≤ 2 * v * ∫ (deriv f x)² ∂γ_v ≤ 2 * v * K²`. -/
+`muEnt γ_v (f²) ≤ 2 * v * ∫ (deriv f x)² ∂γ_v ≤ 2 * v * K²`.
+Adapted from [gross1975]; differs from the cited statement in formalization scope. -/
 @[main_result, cite gross1975
   "Theorem 1 (Sharp 1D Lipschitz Gross Gaussian log-Sobolev inequality, all v > 0)"
   (relation := adapted)]

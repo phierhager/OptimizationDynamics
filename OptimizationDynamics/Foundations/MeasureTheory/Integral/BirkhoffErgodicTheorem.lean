@@ -70,7 +70,7 @@ section VonNeumann
 variable {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H]
 
 /-- For any contraction `T : H →L[𝕜] H` (`‖T‖ ≤ 1`) on a complete Hilbert space `H`,
-`ker (1 - T) = ker (1 - T†)`. -/
+`ker (1 - T) = ker (1 - T†)`. Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 5 (Fixed points of Hilbert-space contractions)"]
 theorem ker_id_sub_eq_ker_id_sub_adjoint {T : H →L[𝕜] H} (hT : ‖T‖ ≤ 1) :
     LinearMap.ker (1 - T).toLinearMap = LinearMap.ker (1 - T.adjoint).toLinearMap := by
@@ -102,7 +102,7 @@ theorem ker_id_sub_eq_ker_id_sub_adjoint {T : H →L[𝕜] H} (hT : ‖T‖ ≤ 
 /-- **von Neumann Mean Ergodic Theorem (1932)** for ANY contraction `T : H →L[𝕜] H` (`‖T‖ ≤ 1`)
 on ANY complete Hilbert space `H` over `𝕜` (`ℝ` or `ℂ`):
 `(n : 𝕜)⁻¹ • ∑ k ∈ Finset.range n, T^[k] x → K.starProjection x`,
-where `K := LinearMap.ker (1 - T).toLinearMap` (automatically closed!). -/
+where `K := LinearMap.ker (1 - T).toLinearMap` (automatically closed!). Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 5 (von Neumann mean ergodic theorem)"]
 theorem von_neumann_mean_ergodic {T : H →L[𝕜] H} (hT : ‖T‖ ≤ 1) (x : H) :
     let K : Submodule 𝕜 H := LinearMap.ker (1 - T).toLinearMap
@@ -236,7 +236,8 @@ theorem von_neumann_mean_ergodic {T : H →L[𝕜] H} (hT : ‖T‖ ≤ 1) (x : 
 /-- **Koopman `L²` Mean Ergodic Theorem**: for ANY measurable space `α`, ANY measure `μ`
 (no finiteness required!), and ANY `MeasurePreserving f μ μ`, the Cesàro averages of the
 Koopman operator `U := (Lp.compMeasurePreservingₗᵢ ℂ f hf).toContinuousLinearMap` converge in
-`L²(μ)` to the orthogonal projection onto the `U`-invariant subspace `ker (1 - U)`. -/
+`L²(μ)` to the orthogonal projection onto the `U`-invariant subspace `ker (1 - U)`.
+Ref: [kallenberg2021]. -/
 @[main_result, cite kallenberg2021 "Chapter 10 (L^2 mean ergodic theorem)"]
 theorem von_neumann_l2_ergodic {α : Type*} [MeasurableSpace α] {μ : Measure α}
     {f : α → α} (hf : MeasurePreserving f μ μ) (g : Lp ℂ 2 μ) :
@@ -283,7 +284,7 @@ private lemma integral_comp_mp {φ : α → ℝ} (hf : MeasurePreserving f μ μ
 /-- **Hopf's Maximal Ergodic Lemma (1937, Garsia's proof)** on an arbitrary measure space
 `(α, μ)` (no finiteness or `σ`-finiteness assumed!): for any `MeasurePreserving f μ μ`,
 any `Integrable g μ` (`g : α → ℝ`), and any `N : ℕ`:
-`0 ≤ ∫ x in {x | ∃ k ∈ Finset.Icc 1 N, 0 < birkhoffSum f g k x}, g x ∂μ`. -/
+`0 ≤ ∫ x in {x | ∃ k ∈ Finset.Icc 1 N, 0 < birkhoffSum f g k x}, g x ∂μ`. Ref: [kallenberg2021]. -/
 @[main_result, cite kallenberg2021 "Chapter 10 (Hopf maximal ergodic lemma)"]
 theorem hopf_maximal_ergodic_lemma (hf : MeasurePreserving f μ μ)
     {g : α → ℝ} (hg : Integrable g μ) (N : ℕ) :
@@ -363,7 +364,8 @@ theorem hopf_maximal_ergodic_lemma (hf : MeasurePreserving f μ μ)
     integral_comp_mp hf (hM_int N).aestronglyMeasurable
   linarith
 
-/-- **Hopf's Maximal Ergodic Lemma (unbounded supremum version)** via DCT as `N → ∞`. -/
+/-- **Hopf's Maximal Ergodic Lemma (unbounded supremum version)** via DCT as `N → ∞`.
+Ref: [kallenberg2021]. -/
 @[main_result, cite kallenberg2021 "Chapter 10 (Hopf maximal ergodic lemma, supremum form)"]
 theorem hopf_maximal_ergodic_sup (hf : MeasurePreserving f μ μ)
     {g : α → ℝ} (hg : Integrable g μ) :
@@ -407,7 +409,8 @@ theorem hopf_maximal_ergodic_sup (hf : MeasurePreserving f μ μ)
   exact ge_of_tendsto htend (Eventually.of_forall hge)
 
 /-- **Weak `(1, 1)` Maximal Ergodic Inequality** on any finite measure space:
-`a * μ.real {x | ∃ k ≥ 1, a < birkhoffAverage ℝ f g k x} ≤ ∫ x, max (g x) 0 ∂μ`. -/
+`a * μ.real {x | ∃ k ≥ 1, a < birkhoffAverage ℝ f g k x} ≤ ∫ x, max (g x) 0 ∂μ`.
+Ref: [kallenberg2021]. -/
 @[main_result, cite kallenberg2021 "Chapter 10 (Weak (1,1) maximal ergodic inequality)"]
 theorem maximal_ergodic_weak_one_one [IsFiniteMeasure μ] (hf : MeasurePreserving f μ μ)
     {g : α → ℝ} (hg : Integrable g μ) {a : ℝ} (ha : 0 < a) :
@@ -844,7 +847,8 @@ private lemma birkhoff_ae_tendsto_core [IsFiniteMeasure μ]
 for ANY measurable space `α`, ANY finite measure `μ`, ANY `MeasurePreserving f μ μ`, and ANY
 `Integrable g μ` (`g : α → ℝ`), there exists an `f`-invariant integrable limit `gStar : α → ℝ`
 such that `birkhoffAverage ℝ f g n` converges to `gStar` both **`μ`-almost everywhere** and in
-**`L¹(μ)`**, and `∫_A gStar = ∫_A g` on every measurable `f`-invariant set `A`. -/
+**`L¹(μ)`**, and `∫_A gStar = ∫_A g` on every measurable `f`-invariant set `A`.
+Ref: [kallenberg2021]. -/
 @[main_result, cite kallenberg2021 "Chapter 10 (Birkhoff pointwise ergodic theorem)"]
 theorem birkhoff_ergodic_pointwise_and_l1 [IsFiniteMeasure μ]
     (hf : MeasurePreserving f μ μ) {g : α → ℝ} (hg : Integrable g μ) :
@@ -1101,7 +1105,7 @@ theorem birkhoff_ergodic_pointwise_and_l1 [IsFiniteMeasure μ]
 
 /-- **Birkhoff Ergodic Theorem (Ergodic Case, `ℝ`)**: for any probability measure `μ`,
 any `Ergodic f μ`, and any `Integrable g μ` (`g : α → ℝ`), time averages converge a.e. to the
-space average `∫ y, g y ∂μ`. -/
+space average `∫ y, g y ∂μ`. Ref: [kallenberg2021]. -/
 @[main_result, cite kallenberg2021 "Chapter 10 (Birkhoff ergodic theorem for ergodic maps)"]
 theorem birkhoff_ergodic_ae_const [IsProbabilityMeasure μ]
     (hf : Ergodic f μ) {g : α → ℝ} (hg : Integrable g μ) :
@@ -1121,7 +1125,7 @@ theorem birkhoff_ergodic_ae_const [IsProbabilityMeasure μ]
   rwa [this] at hx
 
 /-- **Birkhoff Ergodic Theorem (Ergodic Case, `ℂ`)**: complex-valued corollary applying
-`birkhoff_ergodic_ae_const` to real and imaginary parts. -/
+`birkhoff_ergodic_ae_const` to real and imaginary parts. Ref: [kallenberg2021]. -/
 @[main_result, cite kallenberg2021 "Chapter 10 (Complex Birkhoff ergodic theorem)"]
 theorem birkhoff_ergodic_ae_const_complex [IsProbabilityMeasure μ]
     (hf : Ergodic f μ) {g : α → ℂ} (hg : Integrable g μ) :
@@ -1143,7 +1147,7 @@ theorem birkhoff_ergodic_ae_const_complex [IsProbabilityMeasure μ]
   apply Complex.ext <;> simp [Complex.re_sum, Complex.im_sum]
 
 /-- Non-breaking refinement of `birkhoff_ergodic_pointwise_and_l1` that also explicitly exposes
-`Measurable gStar` in the existential conclusion. -/
+`Measurable gStar` in the existential conclusion. Ref: [kallenberg2021]. -/
 @[main_result, cite kallenberg2021 "Chapter 10 (Birkhoff pointwise ergodic theorem)"]
 theorem birkhoff_ergodic_pointwise_and_l1_measurable [IsFiniteMeasure μ]
     (hf : MeasurePreserving f μ μ) {g : α → ℝ} (hg : Integrable g μ) :

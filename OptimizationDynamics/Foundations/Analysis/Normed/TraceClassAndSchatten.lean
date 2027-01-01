@@ -302,7 +302,8 @@ theorem sum_re_inner_le_kyFanNorm (T : H₁ →L[𝕜] H₂) (hT : IsCompactOper
   exact hstep1.trans hstep2
 
 /-- **Ky Fan subadditivity**: `‖T + S‖_{(k)} ≤ ‖T‖_{(k)} + ‖S‖_{(k)}` for ALL compact
-`T, S : H₁ →L[𝕜] H₂` and ALL `k : ℕ` (no dimension hypothesis required). -/
+`T, S : H₁ →L[𝕜] H₂` and ALL `k : ℕ` (no dimension hypothesis required).
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Ch. 6 (Ky Fan norms)" (relation := adapted)]
 theorem kyFanNorm_add_le (T S : H₁ →L[𝕜] H₂) (hT : IsCompactOperator T)
     (hS : IsCompactOperator S) (k : ℕ) :
@@ -624,7 +625,8 @@ lemma schattenNormENN_smul (c : 𝕜) (T : H₁ →L[𝕜] H₂) (hT : IsCompact
     ← ENNReal.rpow_mul, mul_inv_cancel₀ hp.ne', ENNReal.rpow_one]
 
 /-- **Exact Schatten `p`-norm triangle inequality** (`1 ≤ p < ∞`):
-`‖T + S‖_p ≤ ‖T‖_p + ‖S‖_p` via Ky Fan subadditivity + Karamata majorization + Minkowski. -/
+`‖T + S‖_p ≤ ‖T‖_p + ‖S‖_p` via Ky Fan subadditivity + Karamata majorization + Minkowski.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Ch. 6 (Schatten norms)" (relation := adapted)]
 theorem schattenNormENN_add_le (T S : H₁ →L[𝕜] H₂) (hT : IsCompactOperator T)
     (hS : IsCompactOperator S) {p : ℝ} (hp : 1 ≤ p) :
@@ -790,7 +792,8 @@ theorem schattenNormENN_mono (T : H₁ →L[𝕜] H₂) (hT : IsCompactOperator 
 
 /-- **Mirsky's Theorem (1960) in ALL Schatten-`p` Norms (`0 < p < ∞`)**:
 for any compact `T : H₁ →L[𝕜] H₂` and any `k : ℕ`, the rank-`≤ k` truncated SVD attains the
-exact minimum Schatten-`p` approximation error `(∑' j, σ_{k+j}(T)^p)^(1/p)`. -/
+exact minimum Schatten-`p` approximation error `(∑' j, σ_{k+j}(T)^p)^(1/p)`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Ch. 6 (Best finite-rank approximation in Schatten norms)"
   (relation := adapted)]
 theorem mirsky_eckart_young_schatten (T : H₁ →L[𝕜] H₂) (hT : IsCompactOperator T)
@@ -969,7 +972,8 @@ private lemma trace_double_sum {I ι : Type*} (b : HilbertBasis ι 𝕜 H)
   congr 1; exact (b.hasSum_inner_mul_inner (f₁ i) (f₂ i)).tsum_eq
 
 /-- **Basis Independence of the Trace**: for ANY `IsTraceClass T` and ANY `HilbertBasis ι 𝕜 H`
-(even uncountable), `∑' α : ι, ⟪b α, T (b α)⟫ = spectralTrace T hT`. -/
+(even uncountable), `∑' α : ι, ⟪b α, T (b α)⟫ = spectralTrace T hT`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Ch. 6 (Trace of trace-class operators)" (relation := adapted)]
 theorem opTrace_eq_tsum_basis {ι : Type*} (b : HilbertBasis ι 𝕜 H)
     {T : H →L[𝕜] H} {hT : IsCompactOperator T} (hTC : IsTraceClass T hT) :
@@ -1051,7 +1055,8 @@ lemma norm_opTrace_comp_le (B : H →L[𝕜] H) {T : H →L[𝕜] H} {hT : IsCom
     (schattenNormENN_comp_left_le B T hT zero_lt_one)
 
 /-- **Exact Trace Cyclicity**: `Tr(B ∘ T) = Tr(T ∘ B)` for ANY bounded `B : H →L[𝕜] H` and ANY
-trace-class `T : H →L[𝕜] H`. -/
+trace-class `T : H →L[𝕜] H`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Ch. 6 (Cyclicity of the trace)" (relation := adapted)]
 theorem opTrace_comp_comm (B : H →L[𝕜] H) {T : H →L[𝕜] H} {hT : IsCompactOperator T}
     (hTC : IsTraceClass T hT) :
@@ -1099,7 +1104,7 @@ theorem opTrace_comp_comm (B : H →L[𝕜] H) {T : H →L[𝕜] H} {hT : IsComp
 
 /-- **Exact Trace-Norm Duality**: for any trace-class `T : H₁ →L[𝕜] H₂`,
 `‖T‖₁ = ⨆ (B : {B : H₂ →L[𝕜] H₁ // ‖B‖ ≤ 1}), ‖Tr(B ∘ T)‖` (attained by the polar adjoint
-`U†`). -/
+`U†`). Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Ch. 6 (Duality of trace norm)" (relation := adapted)]
 theorem traceNorm_eq_sup_dual {T : H₁ →L[𝕜] H₂} {hT : IsCompactOperator T}
     (hTC : IsTraceClass T hT) :
@@ -1185,7 +1190,8 @@ theorem traceNorm_eq_sup_dual {T : H₁ →L[𝕜] H₂} {hT : IsCompactOperator
     tsum_singVal_eq_toReal hTC, ENNReal.ofReal_toReal hTC.ne]
 
 /-- **Hilbert–Schmidt Cauchy–Schwarz**: for any two Hilbert–Schmidt operators
-`S, T : H →L[𝕜] H`, `S ∘ T` is trace-class and `|Tr(S ∘ T)| ≤ ‖S‖₂ ‖T‖₂`. -/
+`S, T : H →L[𝕜] H`, `S ∘ T` is trace-class and `|Tr(S ∘ T)| ≤ ‖S‖₂ ‖T‖₂`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Ch. 6 (Hilbert–Schmidt inner product)" (relation := adapted)]
 theorem norm_opTrace_comp_hs_le {S T : H →L[𝕜] H}
     {hS : IsCompactOperator S} {hT : IsCompactOperator T}

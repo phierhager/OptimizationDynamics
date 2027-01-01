@@ -248,7 +248,8 @@ lemma scheffe_l1_convergence {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
 
 /-- **True martingale criterion for nonnegative supermartingales:**
 if `Z_t ≥ 0` is integrable, `∫ Z_T = 1`, `∫ Z_t ≤ 1`, and `∫_A Z_T ≤ ∫_A Z_t` for every
-`A ∈ ℱ t`, then `∫_A Z_T = ∫_A Z_t` for every `A ∈ ℱ t`. -/
+`A ∈ ℱ t`, then `∫_A Z_T = ∫_A Z_t` for every `A ∈ ℱ t`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 1.4 / 3.5 (Nonnegative supermartingale is a martingale iff E[Z_T] = 1)"
   (relation := adapted)]
@@ -290,7 +291,8 @@ private lemma memLp_rpow_of_integrable {Ω : Type*} [MeasurableSpace Ω] {μ : M
 /-- **Novikov's `L^p` bound for scaled Doléans–Dade exponentials (`a ∈ (0, 1)`):**
 With `p := 1 / (2 a - a²) > 1` and any `M, A` with `∫ exp(M - ½ A) ≤ 1` and `∫ exp(½ A) < ∞`,
 we have the exact uniform bound
-`∫ exp(a M - ½ a² A)^p ≤ (∫ exp(½ A))^{(1 - a)/(2 - a)}`. -/
+`∫ exp(a M - ½ a² A)^p ≤ (∫ exp(½ A))^{(1 - a)/(2 - a)}`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Proposition 3.5.12 (Novikov Hölder L^p interpolation bound)" (relation := adapted)]
 theorem novikov_holder_lp_bound {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
@@ -363,7 +365,8 @@ theorem novikov_holder_lp_bound {Ω : Type*} [MeasurableSpace Ω] {μ : Measure 
 
 /-- **Novikov's `a → 1⁻` Hölder lower bound:**
 if `A ≥ 0`, `A` is measurable, `∫ exp(M - ½ A) < ∞`, `∫ exp(½ A) < ∞`, and
-`∫ exp(a M - ½ a² A) = 1` for every `a ∈ (0, 1)`, then `1 ≤ ∫ exp(M - ½ A)`. -/
+`∫ exp(a M - ½ a² A) = 1` for every `a ∈ (0, 1)`, then `1 ≤ ∫ exp(M - ½ A)`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Proposition 3.5.12 (Novikov a → 1⁻ Hölder lower bound)" (relation := adapted)]
 theorem novikov_lower_bound_one {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
@@ -463,6 +466,7 @@ theorem novikov_lower_bound_one {Ω : Type*} [MeasurableSpace Ω] {μ : Measure 
 
 /-- Cumulative quadratic variation process
 `A_t(ω) = ∑ j, ∫ s in Ioc 0 (min t T), (θ j (s, ω))² ds`. -/
+@[nolint unusedArguments]
 def quadVarProcess {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
     {ℱ : Filtration ℝ≥0 mΩ} {m : ℕ} (T : ℝ≥0) (θ : Fin m → PredictableL2 μ ℱ T)
     (t : ℝ≥0) (ω : Ω) : ℝ :=
@@ -506,7 +510,8 @@ theorem novikov_qv_l2_bound_pointwise {Ω : Type*} {mΩ : MeasurableSpace Ω} {�
 /-- **Fatou supermartingale property from a localizing martingale sequence:**
 if `Z_n ≥ 0` are integrable with `∫ Z_n = 1` converging a.e. to `Z`, then `Z` is integrable
 with `∫ Z ≤ 1` and satisfies the supermartingale inequality `∫_A Z ≤ ∫_A Z_t` on every
-`A ∈ ℱ t`. -/
+`A ∈ ℱ t`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 1.4 / 3.5 (Fatou supermartingale property of Doléans–Dade exponentials)"
   (relation := adapted)]
@@ -570,7 +575,8 @@ Suppose `A ≥ 0`, `M` and `A` are measurable, `∫ exp(½ A) < ∞`, and we hav
 `Z_n = exp(M_n - ½ A_n)` with `A_n ≤ A`, `M_n → M` and `A_n → A` a.e., such that for every
 `a ∈ (0, 1]` the localized Doléans–Dade exponentials `Z_n(a) = exp(a M_n - ½ a² A_n)` are
 integrable with `∫ Z_n(a) = 1`.
-Then `Z = exp(M - ½ A)` is integrable with **exact expectation `∫ Z = 1`**. -/
+Then `Z = exp(M - ½ A)` is integrable with **exact expectation `∫ Z = 1`**.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Proposition 3.5.12 (Novikov's 1972 exponential martingale criterion)" (relation := adapted)]
 theorem novikov_terminal_expectation_eq_one {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
@@ -674,7 +680,8 @@ theorem novikov_terminal_expectation_eq_one {Ω : Type*} [MeasurableSpace Ω] {�
 
 /-- **Scheffé passage to the limit for the Girsanov complex exponential identity:**
 If `Z_n ≥ 0`, `Z_n → Z` a.e. with `∫ Z_n = 1` and `∫ Z = 1`, `X_n → X` a.e. in `ℝ`, and
-`∫_S Z_n · exp(i · X_n) = c · ∫_S Z_n`, then `∫_S Z · exp(i · X) = c · ∫_S Z`. -/
+`∫_S Z_n · exp(i · X_n) = c · ∫_S Z_n`, then `∫_S Z · exp(i · X) = c · ∫_S Z`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 3.5.1 (Scheffé L¹ passage for Girsanov characteristic function)"
   (relation := adapted)]
@@ -840,7 +847,8 @@ theorem novikov_girsanov_cexp_limit {Ω : Type*} [MeasurableSpace Ω] {μ : Meas
 Given any `θ : Fin m → PredictableL2 μ ℱ T` whose Doléans–Dade exponential satisfies
 `Integrable (doleansDadeExp hW T θ T) μ` and `∫ ω, doleansDadeExp hW T θ T ω ∂μ = 1`
 (in particular whenever `novikov_terminal_expectation_eq_one` holds), the tilted measure
-`girsanovMeasure hW T θ` is a probability measure **mutually absolutely continuous** with `μ`. -/
+`girsanovMeasure hW T θ` is a probability measure **mutually absolutely continuous** with `μ`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 3.5.1 / Corollary 3.5.13 (Probability measure equivalence under Novikov's condition)"
   (relation := adapted)]

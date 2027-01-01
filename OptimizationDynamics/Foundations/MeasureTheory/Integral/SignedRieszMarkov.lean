@@ -75,6 +75,7 @@ lemma posPartC_sub_negPartC (f : C(K, ℝ)) : posPartC f - negPartC f = f := by
   · rw [max_eq_left h, max_eq_right (by linarith), sub_zero]
   · rw [max_eq_right h, max_eq_left (by linarith), zero_sub, neg_neg]
 
+/-- Pointwise absolute value `f⁺ + f⁻` in `C(K, ℝ)`. -/
 def absC (f : C(K, ℝ)) : C(K, ℝ) := posPartC f + negPartC f
 
 lemma absC_apply (f : C(K, ℝ)) (x : K) : absC f x = |f x| := by

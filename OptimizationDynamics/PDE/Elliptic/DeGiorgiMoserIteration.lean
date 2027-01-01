@@ -149,7 +149,8 @@ lemma moser_weighted_sum_le {χ : ℝ} (hχ : 1 < χ) (k : ℕ) :
   linarith
 
 /-- **Finite-step abstract Moser iteration** on an arbitrary measure space `(X, μ)`:
-tracks the exact finite-sum exponents with ZERO `1 ≤ C₀` restriction! -/
+tracks the exact finite-sum exponents with ZERO `1 ≤ C₀` restriction!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.3" (relation := adapted)]
 theorem moser_iteration_partial {X : Type*} [MeasurableSpace X] {μ : Measure X}
     {u : X → ℝ≥0∞} {Ω : ℕ → Set X} {p₀ χ C₀ B : ℝ}
@@ -213,7 +214,8 @@ theorem moser_iteration_partial {X : Type*} [MeasurableSpace X] {μ : Measure X}
 
 /-- **Unconditional abstract `L^{p₀} → L^∞` Moser iteration theorem** on an arbitrary
 measure space `(X, μ)`: passes `k → ∞` via Markov's inequality for ANY `C₀ > 0` (handling
-both `C₀ ≥ 1` and `0 < C₀ < 1`, e.g., large-radius scaling `C₁ * R^(-2)`) and ANY `B ≥ 1`! -/
+both `C₀ ≥ 1` and `0 < C₀ < 1`, e.g., large-radius scaling `C₁ * R^(-2)`) and ANY `B ≥ 1`!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.3" (relation := adapted)]
 theorem moser_iteration_essSup {X : Type*} [MeasurableSpace X] {μ : Measure X}
     {Ω : ℕ → Set X} {u : X → ℝ≥0∞}
@@ -480,7 +482,8 @@ lemma hasCompactSupport_grad_sq_mul {d : ℕ} {u v : (Fin d → ℝ) → ℝ}
 /-- **Unconditional `d`-D power-weighted Caccioppoli inequality** (ALL `d : ℕ`, ALL measurable
 possibly discontinuous/non-symmetric uniformly elliptic `A`, ALL `β ≥ 1`, ALL nonnegative `C¹`
 weak subsolutions `u` of `-div(A ∇u) ≤ 0`, ALL `C¹_c` cutoffs `ζ`):
-`∫⁻ ‖∇(ζ u^β)‖₂² ≤ ofReal (2 (1 + 4 (Λ / λ)²)) * ∫⁻ ‖∇ζ‖₂² u^{2 β}`. -/
+`∫⁻ ‖∇(ζ u^β)‖₂² ≤ ofReal (2 (1 + 4 (Λ / λ)²)) * ∫⁻ ‖∇ζ‖₂² u^{2 β}`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.3" (relation := adapted)]
 theorem caccioppoli_power_weighted {d : ℕ}
     {A : (Fin d → ℝ) → Matrix (Fin d) (Fin d) ℝ} {lam Lam β : ℝ}
@@ -1174,7 +1177,8 @@ lemma ballCutoff_grad_eq_zero {d : ℕ} {x₀ : Fin d → ℝ} {r₁ r₂ : ℝ}
 for ALL `d = n + 3 ≥ 3`, ALL `x₀ : Fin d → ℝ`, ALL `R > 0`, ALL `p₀ ≥ 2`, and ALL measurable
 (possibly discontinuous and non-symmetric!) uniformly elliptic matrices `A`:
 $$u(x) \le C_1^{d / (2 p_0)} \, 4^{d (d - 2) / (4 p_0)} \, R^{-d / p_0}
-  \left(\int_{B_R(x_0)} u^{p_0}\right)^{1/p_0} \quad \text{a.e. on } B_{R/2}(x_0).$$ -/
+  \left(\int_{B_R(x_0)} u^{p_0}\right)^{1/p_0} \quad \text{a.e. on } B_{R/2}(x_0).$$
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.3" (relation := adapted)]
 theorem moser_local_boundedness_ball {n : ℕ}
     {A : (Fin (n + 3) → ℝ) → Matrix (Fin (n + 3)) (Fin (n + 3)) ℝ}

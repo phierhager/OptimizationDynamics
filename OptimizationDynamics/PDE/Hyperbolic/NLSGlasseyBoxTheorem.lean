@@ -64,7 +64,8 @@ section CompleteNLSBlowUp
 
 /-- **Reusable integral-form Glassey parabola blow-up contradiction**:
 given `V(T) - V(0) = ∫₀ᵀ 4 I(s) ds`, `4 I(r) ≤ 4 I(0) + 16 E₀ r` on `[0, T]`, `E₀ < 0`,
-`V(0) ≥ 0`, `V(T) ≥ 0`, and `T > T*`, derives `False` unconditionally! -/
+`V(0) ≥ 0`, `V(T) ≥ 0`, and `T > T*`, derives `False` unconditionally!
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 10" (relation := adapted)]
 theorem glassey_parabola_blowup_from_integral {T E₀ V₀ I₀ : ℝ}
     (hE₀ : E₀ < 0) (hV₀ : 0 ≤ V₀)
@@ -111,7 +112,8 @@ given ANY `C²` solution `(a, b)` of `a_t = -Δb - f(a² + b²) b`, `b_t = Δa +
 (`F' = f`, `F(0) = 0`, `∀ s ≥ 0, d f(s) s - (d + 2) F(s) ≥ 0`) on `[0, T] × pwBox lo hi`
 (`lo_i ≤ 0 ≤ hi_i`, `d = n + 1 ≥ 1`) with homogeneous Dirichlet BC `a = b = 0` on `∂Q` and
 negative initial energy `E₀ < 0`:
-**automatically proves `hE_cons`, `hV_eq`, and `hI_le`, and concludes `False` for ALL `T > T*`!** -/
+**automatically proves `hE_cons`, `hV_eq`, and `hI_le`, and concludes `False` for ALL `T > T*`!**
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 10" (relation := adapted)]
 theorem nls_glassey_blowup_c2_box {n : ℕ} {lo hi : Fin (n + 1) → ℝ}
     (hlo : ∀ i, lo i ≤ 0) (hhi : ∀ i, 0 ≤ hi i)

@@ -167,7 +167,8 @@ zero assumed Slater point, zero assumed multiplier!**), there exist:
    everywhere on `𝕋^d`,
 2. a **positive dual functional `μ ∈ C(𝕋^d)*`** (nonnegative Radon measure via
    Riesz–Markov–Kakutani) with exact complementary slackness and inactive-set vanishing, and
-3. the **exact Riesz–Hilbert adjoint state `p ∈ L²(𝕋^d)`** satisfying `p + α • uBar = 0`! -/
+3. the **exact Riesz–Hilbert adjoint state `p ∈ L²(𝕋^d)`** satisfying `p + α • uBar = 0`!
+Adapted from [casasm1986]; differs from the cited statement in formalization scope. -/
 @[main_result, cite casasm1986 "Theorem 4.1" (relation := adapted)]
 theorem casas_torus_state_constrained_kkt (d : ℕ) (hd : d ≤ 3) {c₀ α : ℝ}
     (hc₀ : 0 < c₀) (hα : 0 < α) (y_d : TorusHs d 0) (ψ : C(TorusD d, ℝ)) :

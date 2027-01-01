@@ -80,7 +80,8 @@ theorem trace_mul_transpose_mul (σ : Matrix (Fin n) (Fin m) ℝ) (X : Matrix (F
 /-- **Exact Crandall–Ishii–Lions Eq. (3.17) Frobenius trace inequality:**
 for any `α : ℝ`, any symmetric-block-dominated pair `X, Y : Matrix (Fin n) (Fin n) ℝ`, and any
 rectangular diffusion matrices `σ₁, σ₂ : Matrix (Fin n) (Fin m) ℝ`,
-`trace (σ₁ * σ₁ᵀ * X) - trace (σ₂ * σ₂ᵀ * Y) ≤ (2 * α) * frobSq (σ₁ - σ₂)`. -/
+`trace (σ₁ * σ₁ᵀ * X) - trace (σ₂ * σ₂ᵀ * Y) ≤ (2 * α) * frobSq (σ₁ - σ₂)`.
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992
   "Equation (3.17), Frobenius trace bound from the Crandall–Ishii matrix inequality"
   (relation := adapted)]
@@ -198,11 +199,17 @@ variable {n m : ℕ} {A : Type*}
 /-- Uniform space-time boundedness and Lipschitz regularity for controlled-diffusion data. -/
 structure DiffusionData (σ : ℝ → (Fin n → ℝ) → A → Matrix (Fin n) (Fin m) ℝ)
     (b : ℝ → (Fin n → ℝ) → A → (Fin n → ℝ)) (ℓ : ℝ → (Fin n → ℝ) → A → ℝ) : Type where
+  /-- Uniform bound on the diffusion coefficient `σ`. -/
   Mσ : ℝ
+  /-- Uniform bound on the drift coefficient `b`. -/
   Mb : ℝ
+  /-- Uniform bound on the running cost `ℓ`. -/
   Mℓ : ℝ
+  /-- Lipschitz constant of the diffusion coefficient `σ`. -/
   Lσ : ℝ
+  /-- Lipschitz constant of the drift coefficient `b`. -/
   Lb : ℝ
+  /-- Lipschitz constant of the running cost `ℓ`. -/
   Lℓ : ℝ
   hMσ : 0 ≤ Mσ
   hMb : 0 ≤ Mb
@@ -542,7 +549,8 @@ theorem diffTerm_cil_diff_le {σ : ℝ → (Fin n → ℝ) → A → Matrix (Fin
 
 /-- **Unconditional Controlled-Diffusion HJB Comparison Principle
 (Fleming–Soner 2006 Ch. V / CIL 1992 §9):**
-ZERO `hCI`, ZERO `C^{1,1}`, ZERO semiconvexity, ZERO strict properness `γ > 0`! -/
+ZERO `hCI`, ZERO `C^{1,1}`, ZERO semiconvexity, ZERO strict properness `γ > 0`!
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992
   "Section 9, Unconditional comparison principle for controlled-diffusion HJB equations"
   (relation := adapted)]
@@ -576,7 +584,8 @@ theorem hjb_diffusion_comparison_uncond [Nonempty A]
   exact sSup_sub_sSup_le (diffTerm_bdd hD _ _ _ _).1 (diffTerm_bdd hD _ _ _ _).1 fun a ↦
     diffTerm_cil_diff_le hD hα hblk a
 
-/-- **Unconditional Controlled-Diffusion HJB Uniqueness** on `[0, T) × K`. -/
+/-- **Unconditional Controlled-Diffusion HJB Uniqueness** on `[0, T) × K`.
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992
   "Section 9, Unconditional uniqueness of bounded continuous HJB viscosity solutions"
   (relation := adapted)]
@@ -615,11 +624,17 @@ variable {n m : ℕ} {A B : Type*}
 /-- Uniform boundedness and Lipschitz regularity for zero-sum stochastic game data. -/
 structure IsaacsData (σ : ℝ → (Fin n → ℝ) → A → B → Matrix (Fin n) (Fin m) ℝ)
     (b : ℝ → (Fin n → ℝ) → A → B → (Fin n → ℝ)) (ℓ : ℝ → (Fin n → ℝ) → A → B → ℝ) : Type where
+  /-- Uniform bound on the diffusion coefficient `σ`. -/
   Mσ : ℝ
+  /-- Uniform bound on the drift coefficient `b`. -/
   Mb : ℝ
+  /-- Uniform bound on the running cost `ℓ`. -/
   Mℓ : ℝ
+  /-- Lipschitz constant of the diffusion coefficient `σ`. -/
   Lσ : ℝ
+  /-- Lipschitz constant of the drift coefficient `b`. -/
   Lb : ℝ
+  /-- Lipschitz constant of the running cost `ℓ`. -/
   Lℓ : ℝ
   hMσ : 0 ≤ Mσ
   hMb : 0 ≤ Mb
@@ -728,7 +743,8 @@ private theorem isaacs_outer_bdd [Nonempty B]
   exact (csInf_le (isaacs_inner_b_bddBelow hI t x p X a) ⟨b₀, rfl⟩).trans hhi
 
 /-- **Unconditional Lower Isaacs Comparison Principle (Fleming–Souganidis 1989 Thm. 2.1):**
-ZERO `hCI`, ZERO `C^{1,1}`, ZERO semiconvexity, ZERO strict properness `γ > 0`! -/
+ZERO `hCI`, ZERO `C^{1,1}`, ZERO semiconvexity, ZERO strict properness `γ > 0`!
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992
   "Section 9, Unconditional comparison principle for lower stochastic Isaacs PDEs"
   (relation := adapted)]
@@ -802,7 +818,8 @@ theorem isaacs_lower_comparison_uncond [Nonempty A] [Nonempty B]
         diffTerm_cil_diff_le (hI.sliceB b') hα hblk a
 
 /-- **Unconditional Upper Isaacs Comparison Principle (Fleming–Souganidis 1989 Thm. 2.1):**
-ZERO `hCI`, ZERO `C^{1,1}`, ZERO semiconvexity, ZERO strict properness `γ > 0`! -/
+ZERO `hCI`, ZERO `C^{1,1}`, ZERO semiconvexity, ZERO strict properness `γ > 0`!
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992
   "Section 9, Unconditional comparison principle for upper stochastic Isaacs PDEs"
   (relation := adapted)]
@@ -875,7 +892,8 @@ theorem isaacs_upper_comparison_uncond [Nonempty A] [Nonempty B]
         (isaacs_inner_b_bddBelow hI _ _ _ _ a) (isaacs_inner_b_bddBelow hI _ _ _ _ a) fun b' ↦
         diffTerm_cil_diff_le (hI.sliceB b') hα hblk a
 
-/-- **Unconditional Uniqueness for Lower & Upper Stochastic Isaacs Viscosity Solutions.** -/
+/-- **Unconditional Uniqueness for Lower & Upper Stochastic Isaacs Viscosity Solutions.**
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992
   "Section 9, Unconditional uniqueness of lower and upper stochastic Isaacs viscosity solutions"
   (relation := adapted)]

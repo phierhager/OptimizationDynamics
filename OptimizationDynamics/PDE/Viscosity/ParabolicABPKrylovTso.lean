@@ -100,7 +100,8 @@ theorem trace_mul_nonneg_of_posDef_posSemidef {A B : Matrix (Fin n) (Fin n) ℝ}
 /-- **Exact `(n + 1)`-D Parabolic Matrix AM–GM Inequality:**
 for `n ≥ 1`, `A.PosDef`, `B.PosSemidef`, and `τ ≥ 0`:
 `τ * B.det ≤ ((τ + (A * B).trace) / (n + 1)) ^ (n + 1) / A.det`.
-Exact equality holds at `τ = 1`, `A = 1`, `B = 1`. -/
+Exact equality holds at `τ = 1`, `A = 1`, `B = 1`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010
   "Chapter 9, Parabolic (n+1)-dimensional matrix AM-GM determinant inequality"
   (relation := adapted)]
@@ -267,7 +268,8 @@ def paraMapJac (x : Fin n → ℝ) (H : Matrix (Fin n) (Fin n) ℝ) (q : Fin n �
       i
 
 /-- **Exact Parabolic Jacobian Determinant Identity:**
-`det (paraMapJac x H q v) = H.det * v`, hence `|det (paraMapJac x H q v)| = |v| * |H.det|`. -/
+`det (paraMapJac x H q v) = H.det * v`, hence `|det (paraMapJac x H q v)| = |v| * |H.det|`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010
   "Chapter 9, Exact block Jacobian determinant of the parabolic contact map"
   (relation := adapted)]
@@ -889,7 +891,8 @@ variable {n : ℕ}
 for arbitrary `n ≥ 1`, bounded open `Ω ⊂ ℝⁿ` (`diam(closure Ω) ≤ D`), `T > 0`, measurable
 (possibly discontinuous) `A(x, t).PosDef`, and `u ∈ C^{2,1}(Ω × (0, T)) ∩ C(closure Ω × [0, T])`
 solving `u_t - tr(A D_x² u) ≤ f` on `Ω × (0, T)`:
-`ofReal (ω_n/((n+1) D^n) (M - s)^(n+1)) ≤ ∫⁻_{Γ_p⁺ ∩ {s < u}} ofReal ((f⁺/(n+1))^(n+1)/det A)`. -/
+`ofReal (ω_n/((n+1) D^n) (M - s)^(n+1)) ≤ ∫⁻_{Γ_p⁺ ∩ {s < u}} ofReal ((f⁺/(n+1))^(n+1)/det A)`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010
   "Chapter 9, Krylov-Tso parabolic Aleksandrov-Bakelman-Pucci estimate in ENNReal form"
   (relation := adapted)]
@@ -982,7 +985,8 @@ theorem parabolic_abp_ennreal (hn : 0 < n) {Ω : Set (Fin n → ℝ)} {T D s : �
 for arbitrary `n ≥ 1`, bounded open `Ω` (`diam(closure Ω) ≤ D`), `T > 0`, measurable (possibly
 discontinuous) `A.PosDef`, and `u ∈ C^{2,1}(Ω × (0, T)) ∩ C(closure Ω × [0, T])` solving
 `u_t - tr(A D_x² u) ≤ f` on `Ω × (0, T)`:
-`u y₀ ≤ s + ((n+1)/ω_n)^(1/(n+1)) * (D^(n/(n+1))/(n+1)) * ‖f⁺/det(A)^(1/(n+1))‖_{L^{n+1}(Γ_p⁺)}`. -/
+`u y₀ ≤ s + ((n+1)/ω_n)^(1/(n+1)) * (D^(n/(n+1))/(n+1)) * ‖f⁺/det(A)^(1/(n+1))‖_{L^{n+1}(Γ_p⁺)}`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010
   "Chapter 9, Krylov-Tso parabolic Aleksandrov-Bakelman-Pucci maximum principle"
   (relation := adapted)]
@@ -1091,7 +1095,8 @@ private theorem parabolic_closure_extend {Ω : Set (Fin n → ℝ)} {T s : ℝ} 
     hopen (pk k).1 (hpk_mem k).1 (pk k).2 (hpk_mem k).2)
 
 /-- **Weak Parabolic Maximum Principle** (immediate corollary of `parabolic_abp_maximum_principle`
-with `f = 0`, including the top cap `t = T` by continuity). -/
+with `f = 0`, including the top cap `t = T` by continuity).
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010
   "Chapter 7, Weak maximum principle for parabolic equations with discontinuous diffusion"
   (relation := adapted)]
@@ -1135,7 +1140,8 @@ theorem parabolic_abp_weak_max (hn : 0 < n) {Ω : Set (Fin n → ℝ)} {T D s : 
 /-- **Exponentially-Tilted Parabolic Weak Maximum Principle (`c ≥ -γ`):**
 for `u_t - tr(A D_x² u) + c u ≤ 0` with `c ≥ -γ` (`γ ≥ 0`) and `s ≥ 0` on the parabolic boundary
 (so `u(x, 0) ≤ s`, `u(x, t) ≤ e^(γ t) * s` on `∂Ω × [0, T]`):
-**`∀ x ∈ closure Ω, ∀ t ∈ Icc 0 T, u (mkXT x t) ≤ Real.exp (γ * t) * s`**! -/
+**`∀ x ∈ closure Ω, ∀ t ∈ Icc 0 T, u (mkXT x t) ≤ Real.exp (γ * t) * s`**!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010
   "Chapter 7, Exponentially-tilted parabolic maximum principle for bounded reaction"
   (relation := adapted)]

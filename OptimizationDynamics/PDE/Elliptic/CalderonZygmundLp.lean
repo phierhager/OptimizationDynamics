@@ -300,7 +300,8 @@ lemma fourier_schwartzLaplacian {d : ℕ} (f : 𝓢(EuclideanSpace ℝ (Fin d), 
   refine Finset.sum_congr rfl fun k _ ↦ by ring
 
 /-- Exact **Hessian–Laplacian Fourier identity** on `𝓢(ℝ^d, ℂ)`:
-`𝓕(∂_i ∂_j u)(ξ) = -(rieszSymbol i ξ * rieszSymbol j ξ) * 𝓕(Δu)(ξ)`. -/
+`𝓕(∂_i ∂_j u)(ξ) = -(rieszSymbol i ξ * rieszSymbol j ξ) * 𝓕(Δu)(ξ)`.
+Adapted from [stein1970]; differs from the cited statement in formalization scope. -/
 @[main_result,
   cite stein1970 "Section 5.8 (Fourier transform characterization)" (relation := adapted)]
 theorem hessian_laplacian_fourier_eq {d : ℕ} (i j : Fin d)
@@ -360,7 +361,8 @@ lemma rieszTransform_plancherel_sq {d : ℕ} (j : Fin d)
   exact (ENNReal.ofReal_eq_ofReal_iff (integral_nonneg fun _ ↦ sq_nonneg _)
     (integral_nonneg fun _ ↦ sq_nonneg _)).mp hsq
 
-/-- Exact Plancherel `L²` norm inequality `‖R_j f‖₂ ≤ ‖f‖₂` on `𝓢(ℝ^d, ℂ)`. -/
+/-- Exact Plancherel `L²` norm inequality `‖R_j f‖₂ ≤ ‖f‖₂` on `𝓢(ℝ^d, ℂ)`.
+Adapted from [stein1970]; differs from the cited statement in formalization scope. -/
 @[main_result, cite stein1970 "Chapter 4 (Plancherel identity on L^1 ∩ L^2)" (relation := adapted)]
 theorem rieszTransform_l2_le {d : ℕ} (j : Fin d) (f : 𝓢(EuclideanSpace ℝ (Fin d), ℂ)) :
     eLpNorm (rieszTransform j f) 2 volume ≤ eLpNorm f 2 volume := by
@@ -377,7 +379,8 @@ theorem rieszTransform_l2_le {d : ℕ} (j : Fin d) (f : 𝓢(EuclideanSpace ℝ 
   exact ENNReal.ofReal_le_ofReal (Real.sqrt_le_sqrt hsq)
 
 /-- **Beurling–Stein exact `L²` Riesz transform identity**:
-`∑_j ‖R_j f‖₂² = ‖f‖₂²` for all `d ≥ 1` and all `f ∈ 𝓢(ℝ^d, ℂ)`. -/
+`∑_j ‖R_j f‖₂² = ‖f‖₂²` for all `d ≥ 1` and all `f ∈ 𝓢(ℝ^d, ℂ)`.
+Adapted from [stein1970]; differs from the cited statement in formalization scope. -/
 @[main_result, cite stein1970 "Chapter 4 (Plancherel identity on L^1 ∩ L^2)" (relation := adapted)]
 theorem rieszTransform_l2_sum_eq {d : ℕ} (hd : 0 < d) (f : 𝓢(EuclideanSpace ℝ (Fin d), ℂ)) :
     ∑ j : Fin d, ∫ x, ‖rieszTransform j f x‖ ^ 2 = ∫ x, ‖f x‖ ^ 2 := by
@@ -401,7 +404,8 @@ theorem rieszTransform_l2_sum_eq {d : ℕ} (hd : 0 < d) (f : 𝓢(EuclideanSpace
   exact fourier_integral_norm_sq_eq f.integrable (f.memLp 2 volume)
 
 /-- Exact **Miranda–Talenti / Bernstein `L²` identity**:
-`∑_{i,j} ‖∂_i ∂_j u‖₂² = ‖Δu‖₂²` for all `d` and all `u ∈ 𝓢(ℝ^d, ℂ)`. -/
+`∑_{i,j} ‖∂_i ∂_j u‖₂² = ‖Δu‖₂²` for all `d` and all `u ∈ 𝓢(ℝ^d, ℂ)`.
+Adapted from [calderonzygmund1952]; differs from the cited statement in formalization scope. -/
 @[main_result, cite calderonzygmund1952 "Section 6.3 (Energy estimates)" (relation := adapted)]
 theorem miranda_talenti_l2_eq {d : ℕ} (u : 𝓢(EuclideanSpace ℝ (Fin d), ℂ)) :
     ∑ i : Fin d, ∑ j : Fin d, ∫ x, ‖schwartzPartial i (schwartzPartial j u) x‖ ^ 2 =
@@ -462,7 +466,8 @@ lemma schwartzLaplacian_ofReal {d : ℕ} (u : 𝓢(EuclideanSpace ℝ (Fin d), �
   refine Finset.sum_congr rfl fun k _ ↦ ?_
   rw [schwartzPartial_ofReal, schwartzPartial_ofReal, schwartzOfReal_apply]
 
-/-- Exact **Miranda–Talenti `L²` identity** for real-valued Schwartz functions `u ∈ 𝓢(ℝ^d, ℝ)`. -/
+/-- Exact **Miranda–Talenti `L²` identity** for real-valued Schwartz functions `u ∈ 𝓢(ℝ^d, ℝ)`.
+Adapted from [calderonzygmund1952]; differs from the cited statement in formalization scope. -/
 @[main_result, cite calderonzygmund1952 "Section 6.3 (Energy estimates)" (relation := adapted)]
 theorem miranda_talenti_l2_eq_real {d : ℕ} (u : 𝓢(EuclideanSpace ℝ (Fin d), ℝ)) :
     ∑ i : Fin d, ∑ j : Fin d, ∫ x, (schwartzPartialReal i (schwartzPartialReal j u) x) ^ 2 =
@@ -1073,7 +1078,8 @@ lemma fourier_coord_mul_gaussian {d : ℕ} (j : Fin d) {t : ℝ} (ht : 0 < t)
   exact mul_left_cancel₀ (by simp [Real.pi_ne_zero, Complex.I_ne_zero]) hfd_eq
 
 /-- Exact Fourier transform of the Schwinger-regularized Riesz kernel `K_j^δ`:
-`𝓕 (ofReal ∘ K_j^δ) ξ = rieszSymbol j ξ * rieszTruncWeight δ ‖ξ‖`. -/
+`𝓕 (ofReal ∘ K_j^δ) ξ = rieszSymbol j ξ * rieszTruncWeight δ ‖ξ‖`.
+Adapted from [stein1970]; differs from the cited statement in formalization scope. -/
 @[main_result, cite stein1970 "Chapter 4 (Plancherel identity on L^1 ∩ L^2)" (relation := adapted)]
 theorem fourier_rieszKernelReg {d : ℕ} (hd : 0 < d) (j : Fin d) {δ : ℝ}
     (hδ0 : 0 < δ) (hδ1 : δ < 1) (ξ : EuclideanSpace ℝ (Fin d)) :
@@ -1595,7 +1601,8 @@ lemma norm_rieszKernelReg_sub_le_lip {d : ℕ} (hd : 0 < d) (j : Fin d) {δ : �
     _ = rieszLipConst d * ‖y - y₀‖ / r ^ (d + 1) := by unfold rieszLipConst; ring
 
 /-- **Uniform Hörmander integral condition** for the regularized Riesz kernel `K_j^δ`,
-independent of `δ ∈ (0, 1)`, via `CalderonZygmundOperator.hormander_of_lip_kernel`. -/
+independent of `δ ∈ (0, 1)`, via `CalderonZygmundOperator.hormander_of_lip_kernel`.
+Adapted from [stein1970]; differs from the cited statement in formalization scope. -/
 @[main_result, cite stein1970 "Section 1.5, Covering and decomposition" (relation := adapted)]
 theorem rieszKernelReg_hormander {d : ℕ} (hd : 0 < d) (j : Fin d) {δ : ℝ}
     (hδ0 : 0 < δ) (hδ1 : δ < 1) (y y₀ : Fin d → ℝ) :
@@ -1612,7 +1619,8 @@ theorem rieszKernelReg_hormander {d : ℕ} (hd : 0 < d) (j : Fin d) {δ : ℝ}
     y y₀
 
 /-- **Hörmander integral condition** for the exact singular Riesz kernel
-`K_j(z) = c_d · z_j / ‖z‖^{d + 1}` on `ℝ^d` (`∀ d ≥ 1`). -/
+`K_j(z) = c_d · z_j / ‖z‖^{d + 1}` on `ℝ^d` (`∀ d ≥ 1`).
+Adapted from [stein1970]; differs from the cited statement in formalization scope. -/
 @[main_result, cite stein1970 "Section 1.5, Covering and decomposition" (relation := adapted)]
 theorem rieszKernel_hormander {d : ℕ} (hd : 0 < d) (j : Fin d) (y y₀ : Fin d → ℝ) :
     ∫⁻ x in {x : Fin d → ℝ | 2 * ‖y - y₀‖ ≤ ‖x - y₀‖},
@@ -1863,7 +1871,8 @@ lemma rieszWeakConst_nonneg (d : ℕ) : 0 ≤ rieszWeakConst d :=
 
 /-- **Uniform weak-`(1, 1)` estimate** for `rieszConv j δ` (`0 < δ < 1`, ALL `d ≥ 1`,
 ALL `f ∈ L¹`), proved directly from `calderon_zygmund_decomp`, `rieszConv_l2_le`, and
-`rieszKernelReg_hormander` with constant `rieszWeakConst d` independent of `δ`. -/
+`rieszKernelReg_hormander` with constant `rieszWeakConst d` independent of `δ`.
+Adapted from [stein1970]; differs from the cited statement in formalization scope. -/
 @[main_result, cite stein1970 "Theorem 4.13 (Riesz–Thorin / interpolation)" (relation := adapted)]
 theorem rieszConv_weak_one_one {d : ℕ} (hd : 0 < d) (j : Fin d) {δ : ℝ}
     (hδ0 : 0 < δ) (hδ1 : δ < 1) {f : EuclideanSpace ℝ (Fin d) → ℂ} (hf : Integrable f volume)
@@ -2962,7 +2971,8 @@ lemma tendsto_rieszConv_schwartz {d : ℕ} (hd : 0 < d) (j : Fin d)
 
 /-- **Strong `L^p` boundedness of the Riesz transforms** (ALL `d ≥ 1`, ALL `1 < p < ∞`,
 ALL `f ∈ 𝓢(ℝ^d, ℂ)`):
-`eLpNorm (rieszTransform j f) (ENNReal.ofReal p) volume ≤ C(d, p) * ‖f‖_{L^p}`. -/
+`eLpNorm (rieszTransform j f) (ENNReal.ofReal p) volume ≤ C(d, p) * ‖f‖_{L^p}`.
+Adapted from [stein1970]; differs from the cited statement in formalization scope. -/
 @[main_result, cite stein1970 "Theorem 4.13 (Riesz–Thorin / interpolation)" (relation := adapted)]
 theorem rieszTransform_strong_lp {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp1 : 1 < p)
     (f : 𝓢(EuclideanSpace ℝ (Fin d), ℂ)) :
@@ -3022,7 +3032,8 @@ theorem rieszTransform_strong_lp {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (h
 
 /-- **Off-support Riesz singular-integral representation** for compactly supported Schwartz
 functions: for every `x ∉ tsupport f`,
-`rieszTransform j f x = ∫ y, (c_d * (x_j - y_j) / ‖x - y‖^{d+1}) * f y`. -/
+`rieszTransform j f x = ∫ y, (c_d * (x_j - y_j) / ‖x - y‖^{d+1}) * f y`.
+Adapted from [stein1970]; differs from the cited statement in formalization scope. -/
 @[main_result, cite stein1970 "Section 1.5, Covering and decomposition" (relation := adapted)]
 theorem rieszTransform_eq_kernel_off_support {d : ℕ} (hd : 0 < d) (j : Fin d)
     (f : 𝓢(EuclideanSpace ℝ (Fin d), ℂ)) (hf_cs : HasCompactSupport f)
@@ -3100,7 +3111,8 @@ section CalderonZygmundHessianLp
 
 /-- **Calderón–Zygmund `L^p` Hessian Estimate (Gilbarg–Trudinger Theorem 9.9 / Corollary 9.10)**
 for ALL `d ≥ 1`, ALL `1 < p < ∞`, ALL `i j : Fin d`, and ALL `u ∈ 𝓢(ℝ^d, ℂ)`:
-`‖∂_i ∂_j u‖_{L^p} ≤ C(d, p)² ‖Δu‖_{L^p}` (zero proxy hypotheses!). -/
+`‖∂_i ∂_j u‖_{L^p} ≤ C(d, p)² ‖Δu‖_{L^p}` (zero proxy hypotheses!).
+Adapted from [calderonzygmund1952]; differs from the cited statement in formalization scope. -/
 @[main_result, cite calderonzygmund1952 "Section 6.3 (Energy estimates)" (relation := adapted)]
 theorem calderon_zygmund_hessian_Lp {d : ℕ} (hd : 0 < d) (i j : Fin d) {p : ℝ} (hp1 : 1 < p)
     (u : 𝓢(EuclideanSpace ℝ (Fin d), ℂ)) :
@@ -3279,7 +3291,8 @@ theorem calderon_zygmund_hessian_Lp {d : ℕ} (hd : 0 < d) (i j : Fin d) {p : �
           ← Real.rpow_mul (sq_nonneg _), mul_one_div_cancel hp_pos.ne', Real.rpow_one]
 
 /-- Real-valued **Calderón–Zygmund `L^p` Hessian Estimate** on `𝓢(ℝ^d, ℝ)` (`∀ d ≥ 1`,
-`∀ 1 < p < ∞`). -/
+`∀ 1 < p < ∞`).
+Adapted from [calderonzygmund1952]; differs from the cited statement in formalization scope. -/
 @[main_result, cite calderonzygmund1952 "Section 6.3 (Energy estimates)" (relation := adapted)]
 theorem calderon_zygmund_hessian_Lp_real {d : ℕ} (hd : 0 < d) (i j : Fin d) {p : ℝ} (hp1 : 1 < p)
     (u : 𝓢(EuclideanSpace ℝ (Fin d), ℝ)) :
@@ -3304,7 +3317,8 @@ theorem calderon_zygmund_hessian_Lp_real {d : ℕ} (hd : 0 < d) (i j : Fin d) {p
 /-- **Sharpness at `p = ∞`**: no constant `C : ℝ` can satisfy
 `‖∂₀ ∂₁ u‖_{L^∞} ≤ C ‖Δu‖_{L^∞}` for all `u ∈ 𝓢(ℝ², ℝ)`, witnessed by
 `u_ε(x) = -½ x₀ x₁ log(‖x‖² + ε²) χ(x)` with a smooth bump `χ ≡ 1` on `B(0, 1)` and `0` outside
-`B(0, 2)` (uniformly bounded `‖Δ u_ε‖_{L^∞}`, while `|∂₀ ∂₁ u_ε(0)| = -log ε → ∞`). -/
+`B(0, 2)` (uniformly bounded `‖Δ u_ε‖_{L^∞}`, while `|∂₀ ∂₁ u_ε(0)| = -log ε → ∞`).
+Adapted from [calderonzygmund1952]; differs from the cited statement in formalization scope. -/
 @[main_result, cite calderonzygmund1952 "Section 6.3 (Energy estimates)" (relation := adapted)]
 theorem calderon_zygmund_hessian_Linfty_fails :
     ∀ C : ℝ, ∃ u : 𝓢(EuclideanSpace ℝ (Fin 2), ℝ),
@@ -3881,6 +3895,7 @@ lemma memLp_rieszConv_lp {d : ℕ} (hd : 0 < d) (j : Fin d) {δ p : ℝ} (hδ0 :
     (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hfp.eLpNorm_lt_top)
 
 /-- `ℂ`-linear map sending `f ∈ 𝓢(ℝ^d, ℂ)` to `R_j f ∈ L^p(ℝ^d, ℂ)`. -/
+@[nolint unusedArguments]
 def rieszTransformToLp {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp1 : 1 < p)
     [Fact (1 ≤ ENNReal.ofReal p)] :
     𝓢(EuclideanSpace ℝ (Fin d), ℂ) →ₗ[ℂ]
@@ -3994,6 +4009,7 @@ theorem rieszTransformLp_unique {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp
   rw [hx1, hx2]
 
 /-- `ℂ`-linear map sending `f ∈ 𝓢(ℝ^d, ℂ)` to `K_j^δ * f ∈ L^p(ℝ^d, ℂ)`. -/
+@[nolint unusedArguments]
 def rieszConvToLp {d : ℕ} (hd : 0 < d) (j : Fin d) {δ p : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1)
     (hp1 : 1 < p) [Fact (1 ≤ ENNReal.ofReal p)] :
     𝓢(EuclideanSpace ℝ (Fin d), ℂ) →ₗ[ℂ]
@@ -5501,6 +5517,7 @@ theorem tendsto_eLpNorm_mollifyFn_sub {d : ℕ} {F : Type*} [NormedAddCommGroup 
 
 /-- Weak first partial derivative `∂_j u = g` on `ℝ^d`: both are locally integrable and
 `∫ φ • g = -∫ (∂_j φ) • u` for all `φ ∈ C_c^∞(ℝ^d, ℝ)`. -/
+@[nolint unusedArguments]
 def HasWeakPartial {d : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [CompleteSpace F] (j : Fin d)
     (u g : EuclideanSpace ℝ (Fin d) → F) : Prop :=
@@ -5510,6 +5527,7 @@ def HasWeakPartial {d : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ
 
 /-- Weak second partial derivative `∂_i ∂_j u = w` on `ℝ^d`: both are locally integrable and
 `∫ φ • w = ∫ (∂_j (∂_i φ)) • u` for all `φ ∈ C_c^∞(ℝ^d, ℝ)`. -/
+@[nolint unusedArguments]
 def HasWeakPartialTwo {d : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [CompleteSpace F] (i j : Fin d)
     (u w : EuclideanSpace ℝ (Fin d) → F) : Prop :=
@@ -5520,6 +5538,7 @@ def HasWeakPartialTwo {d : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace 
 
 /-- Weak Laplacian `Δu = f` on `ℝ^d`: both are locally integrable and
 `∫ φ • f = ∫ (Δφ) • u` for all `φ ∈ C_c^∞(ℝ^d, ℝ)`. -/
+@[nolint unusedArguments]
 def HasWeakLaplacian {d : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [CompleteSpace F] (u f : EuclideanSpace ℝ (Fin d) → F) : Prop :=
   LocallyIntegrable u volume ∧ LocallyIntegrable f volume ∧
@@ -5602,6 +5621,7 @@ lemma MemW2p.hasWeakLaplacian {d : ℕ} {F : Type*} [NormedAddCommGroup F] [Norm
 
 /-- Differentiation under the integral sign for convolution with a smooth compactly supported
 real kernel `ψ ∈ C_c^∞(ℝ^d, ℝ)` against a locally integrable function `v`. -/
+@[nolint unusedArguments]
 lemma fderiv_conv_left {d : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [CompleteSpace F] {ψ : EuclideanSpace ℝ (Fin d) → ℝ}
     (hψ_c : ContDiff ℝ (⊤ : ℕ∞) ψ) (hψ_cs : HasCompactSupport ψ)
@@ -6398,6 +6418,7 @@ section CalderonZygmundW2p
 
 /-- Integration by parts for a `C_c^∞` real test function `φ` against a `C¹` function `v`
 along coordinate `j`: `∫ φ • ∂_j v = -∫ (∂_j φ) • v`. -/
+@[nolint unusedArguments]
 lemma integral_smul_partial_eq_neg {d : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [CompleteSpace F] (j : Fin d)
     {φ : EuclideanSpace ℝ (Fin d) → ℝ} (hφ_c : ContDiff ℝ (⊤ : ℕ∞) φ) (hφ_cs : HasCompactSupport φ)

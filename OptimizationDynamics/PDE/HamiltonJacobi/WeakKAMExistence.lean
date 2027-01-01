@@ -308,7 +308,8 @@ noncomputable def maneConst (h : ℝ → ℝ → ℝ) : ℝ :=
 /-- **Uniform action bound from Fekete's subadditivity/superadditivity:**
 for every `n ≥ 1` and every `x ∈ ℝ`, `|T_h^n 0 x + maneConst h * n| ≤ K`, AND `maneConst h`
 satisfies the exact dual characterization
-`maneConst h = -⨅ n ≥ 1, maxOrbit h n / n = -⨆ n ≥ 1, minOrbit h n / n`. -/
+`maneConst h = -⨅ n ≥ 1, maxOrbit h n / n = -⨆ n ≥ 1, minOrbit h n / n`.
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter II, ergodic constant and Fekete uniform action bound"
   (relation := adapted)]
 theorem fathi_mane_constant_exists {h : ℝ → ℝ → ℝ} {K : ℝ} (hh : IsPeriodicActionKernel h K) :
@@ -455,7 +456,8 @@ in its second argument, there exists a `1`-periodic, `K`-Lipschitz, uniformly bo
 Proof: set `v_n(x) := ⨅ k : ℕ, (T_h^{n + k + 1} 0 x + c * (n + k + 1))` and
 `u(x) := ⨆ n : ℕ, v_n(x)`. Each `v_n` is `1`-periodic, `K`-Lipschitz, bounded in `[-K, K]`,
 and monotone increasing in `n`, so `v_n → u` uniformly on `[0, 1]` by compactness (elementary
-finite-net `ε/3` argument). Passing to the limit yields `T_h u x + c = u x` identically! -/
+finite-net `ε/3` argument). Passing to the limit yields `T_h u x + c = u x` identically!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "§10.3, Fathi Weak KAM existence theorem" (relation := adapted)]
 theorem fathi_weakKAM_existence {h : ℝ → ℝ → ℝ} {K : ℝ} (hh : IsPeriodicActionKernel h K) :
     ∃ u : ℝ → ℝ,
@@ -672,7 +674,8 @@ theorem legendre_mechanical (V : ℝ → ℝ) (x p : ℝ) :
 /-- **Mañé–Contreras–Iturriaga–Paternain (CIP) minimax formula** for any continuous `1`-periodic
 potential `V : ℝ → ℝ`:
 the infimum over all `1`-periodic `C¹` subsolutions `φ` of `max_x H(x, φ'(x))` equals the exact
-Mañé critical value `max_{x ∈ [0, 1]} V(x)`! -/
+Mañé critical value `max_{x ∈ [0, 1]} V(x)`!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "§10.3, Mañé–CIP critical value formula" (relation := adapted)]
 theorem mane_cip_formula_mechanical {V : ℝ → ℝ} (hV : Continuous V) (hper : IsPeriodic1 V) :
     let c := ⨆ x : Icc (0 : ℝ) 1, V x.1

@@ -272,7 +272,8 @@ lemma SmoothFlowFamily.second_order_flow_uniform (S : SmoothFlowFamily ℱ)
 
 /-- **Unconditional second-order BCH commutator expansion for smooth flows:**
 for any `V, W ∈ ℱ` in a `SmoothFlowFamily ℱ` and any `x : Fin d → ℝ`,
-`flow W (-t) (flow V (-t) (flow W t (flow V t x))) = x + t² • [V, W](x) + o(t²)`. -/
+`flow W (-t) (flow V (-t) (flow W t (flow V t x))) = x + t² • [V, W](x) + o(t²)`.
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998 "Chapter 4, BCH commutator flow expansion" (relation := adapted)]
 theorem smoothFlow_bch_commutator (S : SmoothFlowFamily ℱ)
     {V W : (Fin d → ℝ) → (Fin d → ℝ)} (hV : V ∈ ℱ) (hW : W ∈ ℱ) (x : Fin d → ℝ) :
@@ -555,7 +556,8 @@ lemma lieBracket_tangent_of_defining_eq {r : ℕ}
 /-- **Chow–Rashevskii orbit openness theorem** (Chow 1939; Rashevskii 1938; Sontag 1998, Ch. 4;
 Agrachev–Sachkov 2004, Ch. 5): if `Ω ⊆ ℝ^d` is open and `ℱ` satisfies the Lie Algebra Rank
 Condition (LARC) at every point of `Ω`, then every orbit `orbit Ω S.flow ℱ x₀` (`x₀ ∈ Ω`) is
-an open subset of `ℝ^d`! -/
+an open subset of `ℝ^d`!
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998 "Chapter 4, Chow–Rashevskii theorem" (relation := adapted)]
 theorem chow_rashevskii_orbit_isOpen {Ω : Set (Fin d → ℝ)}
     {ℱ : Set ((Fin d → ℝ) → (Fin d → ℝ))}
@@ -1094,7 +1096,7 @@ theorem chow_rashevskii_orbit_isOpen {Ω : Set (Fin d → ℝ)}
 Agrachev–Sachkov 2004, Ch. 5; Montgomery 2002, Ch. 2):
 if `Ω ⊆ ℝ^d` is open and preconnected and `ℱ` satisfies LARC at every point of `Ω`, then **any**
 two points `x, y ∈ Ω` can be joined by a finite concatenation of horizontal flow segments staying
-inside `Ω`. -/
+inside `Ω`. Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998 "Chapter 4, Chow–Rashevskii theorem" (relation := adapted)]
 theorem chow_rashevskii_connected {Ω : Set (Fin d → ℝ)}
     {ℱ : Set ((Fin d → ℝ) → (Fin d → ℝ))}
@@ -1121,7 +1123,8 @@ theorem chow_rashevskii_connected {Ω : Set (Fin d → ℝ)}
 
 /-- **Global Chow–Rashevskii Connectivity on `ℝ^d`**: if `ℱ` satisfies LARC at every point of
 `ℝ^d`, then every pair `x, y : Fin d → ℝ` is connected by a finite concatenation of horizontal
-flow segments. -/
+flow segments.
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998 "Chapter 4, Chow–Rashevskii theorem" (relation := adapted)]
 theorem chow_rashevskii_global {ℱ : Set ((Fin d → ℝ) → (Fin d → ℝ))}
     (S : SmoothFlowFamily ℱ) (hLARC : ∀ x : Fin d → ℝ, SatisfiesLARC ℱ x)

@@ -62,7 +62,8 @@ def minkowskiSum (S T : Set E) : Set E :=
   { z | ∃ s ∈ S, ∃ t ∈ T, z = s + t }
 
 omit [NormedSpace ℝ E] in
-/-- **Fundamental Pontryagin cancellation law**: `(S ⊖ T) ⊕ T ⊆ S`. -/
+/-- **Fundamental Pontryagin cancellation law**: `(S ⊖ T) ⊕ T ⊆ S`.
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998 "Chapter 5" (relation := adapted)]
 theorem pontryaginDiff_minkowskiSum_subset (S T : Set E) :
     minkowskiSum (pontryaginDiff S T) T ⊆ S := by
@@ -83,7 +84,8 @@ lemma pontryaginDiff_inter (S₁ S₂ T : Set E) :
   · intro hz; exact ⟨fun e he ↦ (hz e he).1, fun e he ↦ (hz e he).2⟩
   · rintro ⟨h1, h2⟩ e he; exact ⟨h1 e he, h2 e he⟩
 
-/-- **Convexity preservation**: if `S` is convex, then `S ⊖ T` is convex for ANY set `T`. -/
+/-- **Convexity preservation**: if `S` is convex, then `S ⊖ T` is convex for ANY set `T`.
+Adapted from [bertsekas1978]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bertsekas1978 "Chapter 2" (relation := adapted)]
 theorem pontryaginDiff_convex {S : Set E} (hS : Convex ℝ S) (T : Set E) :
     Convex ℝ (pontryaginDiff S T) := by
@@ -104,7 +106,8 @@ lemma isRPISet_sInter (M : E →L[ℝ] E) (W : Set E) (ℱ : Set (Set E))
 def minimalRPI (M : E →L[ℝ] E) (W : Set E) : Set E :=
   ⋂₀ { Z : Set E | IsRPISet M W Z }
 
-/-- The minimal RPI set `mRPI` is itself RPI and contained in every RPI set. -/
+/-- The minimal RPI set `mRPI` is itself RPI and contained in every RPI set.
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998 "Chapter 5" (relation := adapted)]
 theorem minimalRPI_isRPISet (M : E →L[ℝ] E) (W : Set E) :
     IsRPISet M W (minimalRPI M W) ∧ ∀ Z : Set E, IsRPISet M W Z → minimalRPI M W ⊆ Z :=
@@ -116,7 +119,8 @@ def finiteMinRPISum (M : E →L[ℝ] E) (W : Set E) (s : ℕ) : Set E :=
 
 /-- **Raković–Kerrigan–Kouramas–Mayne (2005) Theorem 1 — exact outer RPI approximation**:
 if `W` is convex, `s ≥ 1`, `α ∈ [0, 1)`, and `∀ w ∈ W, (M ^ s) w ∈ α • W`, then the scaled
-finite Minkowski sum `(1 - α)⁻¹ • ⨁_{j=0}^{s-1} M^j W` is robustly positively invariant! -/
+finite Minkowski sum `(1 - α)⁻¹ • ⨁_{j=0}^{s-1} M^j W` is robustly positively invariant!
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998 "Chapter 5" (relation := adapted)]
 theorem rakovic_outer_rpi_isRPI (M : E →L[ℝ] E) {W : Set E}
     (hW_conv : Convex ℝ W) {s : ℕ} (hs : 0 < s) {α : ℝ} (hα0 : 0 ≤ α) (hα1 : α < 1)
@@ -190,7 +194,8 @@ theorem rakovic_outer_rpi_isRPI (M : E →L[ℝ] E) {W : Set E}
     abel
 
 /-- **Explicit closed-ball RPI set** for any Schur contraction `‖M‖ ≤ ρ < 1` and bounded
-disturbance `∀ w ∈ W, ‖w‖ ≤ δ`. -/
+disturbance `∀ w ∈ W, ‖w‖ ≤ δ`.
+Adapted from [khalil2002]; differs from the cited statement in formalization scope. -/
 @[main_result, cite khalil2002 "Chapter 4" (relation := adapted)]
 theorem mrpi_ball_isRPI (M : E →L[ℝ] E) {W : Set E} {ρ δ : ℝ}
     (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) (_hδ : 0 ≤ δ)
@@ -215,7 +220,8 @@ variable {E U : Type*}
   [NormedAddCommGroup U] [NormedSpace ℝ U]
 
 /-- **Explicit Tube MPC tracking-error bound** at every step `k : ℕ`:
-`‖x_k - z_k‖ ≤ ρ^k ‖x₀ - z₀‖ + δ (1 - ρ^k) / (1 - ρ)`. -/
+`‖x_k - z_k‖ ≤ ρ^k ‖x₀ - z₀‖ + δ (1 - ρ^k) / (1 - ρ)`.
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998 "Chapter 5" (relation := adapted)]
 theorem tubeMPC_error_norm_le (A : E →L[ℝ] E) (B : U →L[ℝ] E) (K : E →L[ℝ] U)
     {x₀ z₀ : E} {v : ℕ → U} {w : ℕ → E} {ρ δ : ℝ}
@@ -246,7 +252,8 @@ theorem tubeMPC_error_norm_le (A : E →L[ℝ] E) (B : U →L[ℝ] E) (K : E →
 
 omit [NormedSpace ℝ E] in
 /-- **Nominal MPC Lyapunov convergence**: if `V ≥ 0`, `α ‖z_k‖² ≤ V_k`, and
-`V_{k+1} ≤ V_k - α ‖z_k‖²` (`α > 0`), then `‖z_k‖ → 0` as `k → ∞`. -/
+`V_{k+1} ≤ V_k - α ‖z_k‖²` (`α > 0`), then `‖z_k‖ → 0` as `k → ∞`.
+Adapted from [khalil2002]; differs from the cited statement in formalization scope. -/
 @[main_result, cite khalil2002 "Chapter 4" (relation := adapted)]
 theorem tubeMPC_nominal_lyapunov_convergence {V : ℕ → ℝ} {z : ℕ → E} {α : ℝ}
     (hα : 0 < α) (hV_nn : ∀ k, 0 ≤ V k)
@@ -270,7 +277,8 @@ theorem tubeMPC_nominal_lyapunov_convergence {V : ℕ → ℝ} {z : ℕ → E} {
 omit [NormedSpace ℝ E] in
 /-- **Asymptotic convergence of the disturbed Tube MPC plant to the minimal RPI tube**:
 whenever `x_k - z_k ∈ closedBall 0 r` for all `k` and `‖z_k‖ → 0`,
-`max (‖x_k‖ - r) 0 → 0` as `k → ∞`. -/
+`max (‖x_k‖ - r) 0 → 0` as `k → ∞`.
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998 "Chapter 5" (relation := adapted)]
 theorem tubeMPC_dist_to_tube_tendsto_zero {x z : ℕ → E} {r : ℝ}
     (htube : ∀ k, ‖x k - z k‖ ≤ r)
@@ -290,7 +298,8 @@ ancillary gain `K = -3/2`, closed-loop `A_K = 1/2`):
 1. `𝒵_∞ = [-2δ, 2δ]` is RPI for `(1/2, [-δ, δ])`;
 2. Tightened state set `[-X, X] ⊖ [-2δ, 2δ] = [-(X - 2δ), X - 2δ]` (for `2δ ≤ X`);
 3. Tightened input set `{ v | ∀ e ∈ [-2δ, 2δ], v - (3/2) e ∈ [-U, U] } = [-(U - 3δ), U - 3δ]`
-   (for `3δ ≤ U`). -/
+   (for `3δ ≤ U`).
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998 "Chapter 5" (relation := adapted)]
 theorem scalar_tubeMPC_exact {δ X U : ℝ} (hδ : 0 ≤ δ) (_hX : 2 * δ ≤ X) (_hU : 3 * δ ≤ U) :
     let Z := Icc (-2 * δ) (2 * δ)
@@ -320,7 +329,8 @@ theorem scalar_tubeMPC_exact {δ X U : ℝ} (hδ : 0 ≤ δ) (_hX : 2 * δ ≤ X
 /-- **Sharp counterexample — necessity of constraint tightening**:
 for `x_{k+1} = 2 x_k + u_k + w_k`, running un-tightened MPC at the boundary `x₀ = X` with
 nominal control `v₀ = -X` (keeping the nominal successor `z₁ = X ∈ [-X, X]`) violates the
-state constraint `x₁ > X` in a single step under admissible disturbance `w₀ = δ > 0`. -/
+state constraint `x₁ > X` in a single step under admissible disturbance `w₀ = δ > 0`.
+Adapted from [khalil2002]; differs from the cited statement in formalization scope. -/
 @[main_result, cite khalil2002 "Chapter 4" (relation := adapted)]
 theorem tubeMPC_no_tightening_violates {X δ : ℝ} (hδ : 0 < δ) :
     let v₀ : ℝ := -X

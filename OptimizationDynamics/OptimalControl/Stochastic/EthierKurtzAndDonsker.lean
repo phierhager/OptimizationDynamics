@@ -155,6 +155,7 @@ theorem poissonExp_scalar (c t x : ℝ) :
   congr 2; ring
 
 /-- Contraction bound: `‖poissonExp V t x‖ ≤ ‖x‖` for `‖V‖ ≤ 1`, `t ≥ 0`. -/
+@[nolint unusedArguments]
 theorem poissonExp_norm_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     {V : E →L[ℝ] E} (hV : ‖V‖ ≤ 1) {t : ℝ} (ht : 0 ≤ t) (x : E) :
     ‖poissonExp V t x‖ ≤ ‖x‖ := by
@@ -273,7 +274,8 @@ lemma poisson_shifted_second_moment (t : ℝ≥0) (n : ℕ) :
 
 /-- **Chernoff's (1968) real-time product formula inequality:**
 For any contraction `V : E →L[ℝ] E` (`‖V‖ ≤ 1`), any `t : ℝ≥0`, any `n : ℕ`, and any `x ∈ E`:
-`‖(V ^ n) x - poissonExp V t x‖ ≤ √(t + (n - t)²) * ‖V x - x‖`. -/
+`‖(V ^ n) x - poissonExp V t x‖ ≤ √(t + (n - t)²) * ‖V x - x‖`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983
   "Chapter 3, Theorem 5.8 (Chernoff's 1968 product formula inequality)" (relation := adapted)]
 theorem chernoff_contraction_real_bound {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -365,7 +367,8 @@ theorem chernoff_contraction_real_bound {E : Type*} [NormedAddCommGroup E] [Norm
 
 /-- **Sharp Chernoff (1968) inequality (`t = n`):**
 For any contraction `V : E →L[ℝ] E` (`‖V‖ ≤ 1`), any `n : ℕ`, and any `x ∈ E`,
-`‖(V ^ n) x - poissonExp V n x‖ ≤ √n * ‖V x - x‖`. -/
+`‖(V ^ n) x - poissonExp V n x‖ ≤ √n * ‖V x - x‖`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983
   "Chapter 3, Theorem 5.8 (Sharp Chernoff √n bound)" (relation := adapted)]
 theorem chernoff_contraction_bound {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -456,7 +459,8 @@ theorem poissonExp_sub_id_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
 For any contraction `P : E →L[ℝ] E` (`‖P‖ ≤ 1`), any `C₀`-semigroup `S`, any `t ≥ 0`, `h > 0`,
 and `n := Nat.floor (t / h)`:
 `‖(P ^ n) x - S.op t x‖ ≤ √(t / h) * ‖P x - x‖ + ‖P x - x‖ +
-  ‖poissonExp P (t / h) x - S.op t x‖`. -/
+  ‖poissonExp P (t / h) x - S.op t x‖`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983
   "Chapter 3, Theorem 5.8 (Ethier–Kurtz discrete-to-continuous error decomposition)"
   (relation := adapted)]
@@ -495,7 +499,8 @@ theorem ethierKurtz_floor_step_bound {E : Type*} [NormedAddCommGroup E] [NormedS
 /-- **Ethier–Kurtz (1986) uniform-on-`[0, T]` discrete-to-continuous Markov convergence:**
 If `P h` are contractions with `‖(P h) x - x‖ ≤ K * h` and the exponential semigroup
 `poissonExp (P h) (t / h) x` converges uniformly on `[0, T]` to `S.op t x` as `h → 0⁺`,
-then `‖((P h) ^ ⌊t / h⌋) x - S.op t x‖ → 0` uniformly on `[0, T]`. -/
+then `‖((P h) ^ ⌊t / h⌋) x - S.op t x‖ → 0` uniformly on `[0, T]`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983
   "Chapter 3, Theorem 5.8 (Ethier–Kurtz uniform convergence on compact time intervals)"
   (relation := adapted)]
@@ -558,7 +563,8 @@ theorem ethierKurtz_uniform_convergence {E : Type*} [NormedAddCommGroup E] [Norm
 
 /-- **Symmetric random walk exact `O(h)` consistency with the 1D heat generator `½ f''`:**
 For any `C⁴` function `f : ℝ → ℝ` with `∀ y, |f'''' y| ≤ M₄` and any `h > 0`,
-`|((f (x + √h) + f (x - √h)) / 2 - f x) / h - (1 / 2) * f'' x| ≤ (h / 24) * M₄`. -/
+`|((f (x + √h) + f (x - √h)) / 2 - f x) / h - (1 / 2) * f'' x| ≤ (h / 24) * M₄`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 2.4 (Symmetric random walk consistency with the 1D heat generator ½ f'')"
   (relation := adapted)]

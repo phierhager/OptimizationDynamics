@@ -267,7 +267,8 @@ theorem vi_box_iff_clamp_eq {ua ub p u : Lp ℝ 2 μ} {α : ℝ} (hα : 0 < α)
 /-- **KKT projection characterization of box-constrained Dirichlet elliptic optimal control**:
 `u ∈ boxControlSet ua ub` globally minimizes the `L²(Ω)` tracking objective if and only if
 `u = clamp(ua, ub, -α⁻¹ p(u))` in `L²(Ω)`. Adapts [casasm1986], Theorem 3, and
-[bonnans2000], Section 3.2, to box-constrained elliptic control. -/
+[bonnans2000], Section 3.2, to box-constrained elliptic control.
+Adapted; differs from [casasm1986] in formalization scope. -/
 @[main_result, cite casasm1986 "Theorem 3, pointwise optimality" (relation := adapted)]
 theorem kkt_box_elliptic_iff_projection_eq {n : ℕ} (a b : Fin (n + 1) → ℝ)
     (hab : ∀ j, a j < b j)

@@ -92,7 +92,8 @@ lemma quad_form_abs_le {d : ℕ} {H : Fin d → Fin d → ℝ} {x : Fin d → �
   linarith
 
 /-- Explicit gradient-domination threshold: `λ ≥ 6 d M₂ / c₀²` unconditionally discharges
-`hlow_grad` inside `fi_d_bulk_coercivity`. -/
+`hlow_grad` inside `fi_d_bulk_coercivity`.
+Adapted from [fursikovimanuvilov1996]; differs from the cited statement in formalization scope. -/
 @[main_result, cite fursikovimanuvilov1996 "Chapter 7" (relation := adapted)]
 theorem fi_lambda0_discharges_grad {d : ℕ} {s lam φ c₀ M₂ : ℝ}
     (hs : 0 < s) (hlam : 0 < lam) (hφ : 0 < φ) (hc₀ : 0 < c₀) (hM₂ : 0 ≤ M₂)
@@ -125,7 +126,8 @@ theorem fi_lambda0_discharges_grad {d : ℕ} {s lam φ c₀ M₂ : ℝ}
   linarith
 
 /-- Explicit zero-order domination threshold: `λ ≥ 12 d M₂ M₁² / c₀⁴`, `s ≥ 8 K_t / (λ² c₀⁴)`,
-and `s² ≥ 8 K_4 / c₀⁴` unconditionally discharge `hlow_zero` inside `fi_d_bulk_coercivity`. -/
+and `s² ≥ 8 K_4 / c₀⁴` unconditionally discharge `hlow_zero` inside `fi_d_bulk_coercivity`.
+Adapted from [fursikovimanuvilov1996]; differs from the cited statement in formalization scope. -/
 @[main_result, cite fursikovimanuvilov1996 "Chapter 7" (relation := adapted)]
 theorem fi_lambda0_s0_discharges_zero {d : ℕ} {s lam φ c₀ M₁ M₂ K_t K_4 : ℝ}
     (hs : 0 < s) (hlam : 0 < lam) (hφ : 0 < φ) (hc₀ : 0 < c₀)
@@ -184,7 +186,8 @@ theorem fi_lambda0_s0_discharges_zero {d : ℕ} {s lam φ c₀ M₁ M₂ K_t K_4
   have h3 := mul_le_mul_of_nonneg_left ((le_abs_self _).trans h4_bd) hs.le
   linarith
 
-/-- **Explicit closed-form `d`-D bulk coercivity theorem** (zero `hlow_grad`, zero `hlow_zero`). -/
+/-- **Explicit closed-form `d`-D bulk coercivity theorem** (zero `hlow_grad`, zero `hlow_zero`).
+Adapted from [fursikovimanuvilov1996]; differs from the cited statement in formalization scope. -/
 @[main_result, cite fursikovimanuvilov1996 "Chapter 7" (relation := adapted)]
 theorem fi_d_bulk_coercivity_explicit {d : ℕ} {s lam φ c₀ M₁ M₂ K_t K_4 w : ℝ}
     (hs : 0 < s) (hlam : 0 < lam) (hφ : 0 < φ) (hc₀ : 0 < c₀)
@@ -225,7 +228,8 @@ def boxSet {d : ℕ} (a b : Fin d → ℝ) : Set (Fin d → ℝ) :=
 /-- **Unconditional `d`-dimensional single-coordinate FTC on a box**:
 for any `d = n + 1`, coordinate `i : Fin (n + 1)`, and flux component `J` whose partial
 derivative `dJ` is integrable on `boxSet a b`, if `J` vanishes on both opposite faces
-`x_i = a_i` and `x_i = b_i`, then `∫ x in boxSet a b, dJ x = 0`. -/
+`x_i = a_i` and `x_i = b_i`, then `∫ x in boxSet a b, dJ x = 0`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Appendix C, Theorem 1" (relation := adapted)]
 theorem box_partial_integral_zero {n : ℕ} {a b : Fin (n + 1) → ℝ}
     (hab : ∀ k : Fin (n + 1), a k ≤ b k) (i : Fin (n + 1))
@@ -293,7 +297,8 @@ theorem box_partial_integral_zero {n : ℕ} {a b : Fin (n + 1) → ℝ}
 
 /-- **Unconditional `d`-dimensional space-time box divergence theorem**:
 `∫₀ᵀ ∫_{boxSet a b} (dtF t x + ∑_i dJ i t x) dx dt = 0` whenever the time flux `K` vanishes
-at `t ∈ {0, T}` and each spatial flux `J_i` vanishes on `x_i ∈ {a_i, b_i}`. -/
+at `t ∈ {0, T}` and each spatial flux `J_i` vanishes on `x_i ∈ {a_i, b_i}`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Appendix C, Theorem 1" (relation := adapted)]
 theorem box_spacetime_div_zero {n : ℕ} {T : ℝ} (hT : 0 ≤ T)
     {a b : Fin (n + 1) → ℝ} (hab : ∀ k : Fin (n + 1), a k ≤ b k)
@@ -350,7 +355,8 @@ combines `fi_d_bulk_coercivity_explicit`, `fi_d_pointwise_commutator` (integrate
 `(0, T) × Ω` with vanishing divergence `∫∫ (dtF + divF) = 0`), and the observation cutoff `ω`
 to yield:
 `¼ ∫∫_Ω (s³ λ⁴ φ³ c₀⁴ w² + s λ² φ c₀² ‖∇w‖²) ≤`
-`∫∫_Ω (L_s w)² + C_ω ∫∫_ω (¼ (s³ λ⁴ φ³ c₀⁴ w² + s λ² φ c₀² ‖∇w‖²))`. -/
+`∫∫_Ω (L_s w)² + C_ω ∫∫_ω (¼ (s³ λ⁴ φ³ c₀⁴ w² + s λ² φ c₀² ‖∇w‖²))`.
+Adapted from [fursikovimanuvilov1996]; differs from the cited statement in formalization scope. -/
 @[main_result, cite fursikovimanuvilov1996 "Chapter 7" (relation := adapted)]
 theorem fi_box_carleman_estimate {n : ℕ} {T s lam c₀ M₁ M₂ K_t K_4 C_ω : ℝ}
     (hT : 0 ≤ T) (hs : 0 < s) (hlam : 0 < lam) (hc₀ : 0 < c₀)
@@ -482,7 +488,8 @@ theorem fi_box_carleman_estimate {n : ℕ} {T s lam c₀ M₁ M₂ K_t K_4 C_ω 
 /-- **Explicit quadratic-weight Carleman threshold on any `d`-D annulus `B_R(0) \ B_r(0)`**
 (links directly to `FursikovImanuvilovCarleman.fi_ball_weight_admissible`):
 with `c₀ = 2 r`, `M₁ = 2 R`, `M₂ = 2`, the exact Fursikov–Imanuvilov thresholds simplify to
-`6 d M₂ / c₀² = 3 d / r²` and `12 d M₂ M₁² / c₀⁴ = 6 d R² / r⁴`. -/
+`6 d M₂ / c₀² = 3 d / r²` and `12 d M₂ M₁² / c₀⁴ = 6 d R² / r⁴`.
+Adapted from [fursikovimanuvilov1996]; differs from the cited statement in formalization scope. -/
 @[main_result, cite fursikovimanuvilov1996 "Chapter 7" (relation := adapted)]
 theorem fi_ball_lambda0_explicit {d : ℕ} {r R : ℝ} (hr : 0 < r) (hrR : r < R) :
     let c₀ : ℝ := 2 * r
@@ -1163,7 +1170,8 @@ on `Ω \ ω`:
 - Derives `w = exp(s α) y` internally (ZERO precomputed fields `wg, αgt, ψg, ψH, ΔΔα, Lsw, Rw,
   divSum`!).
 - Discharges `hlow_grad`, `hlow_zero`, `hres_bd`, `hω_abs`, and `hdiv_zero` completely!
-- Uses **only** the actual backward heat operator `pt y t x + lap (y t) x` on the RHS! -/
+- Uses **only** the actual backward heat operator `pt y t x + lap (y t) x` on the RHS!
+Adapted from [fursikovimanuvilov1996]; differs from the cited statement in formalization scope. -/
 @[main_result, cite fursikovimanuvilov1996 "Chapter 7" (relation := adapted)]
 theorem fi_smooth_domain_carleman_real {n : ℕ} {T lam s M₀ c₀ M_ψ : ℝ}
     {Ω ω : Set (Fin (n + 1) → ℝ)} {K : Set (Fin (n + 1) → ℝ)}
@@ -2006,7 +2014,8 @@ theorem fi_smooth_domain_carleman_real {n : ℕ} {T lam s M₀ c₀ M_ψ : ℝ}
 /-- **Unique continuation for the backward heat equation on ANY bounded open domain `Ω ⊆ ℝ^d`**:
 direct corollary of `fi_smooth_domain_carleman_real`! If `y ∈ C³(ℝ × ℝ^d)` has spatial support
 in a compact `K ⊆ Ω`, solves `∂_t y + Δy = 0` on `(0, T) × Ω`, and vanishes on `(0, T) × ω`
-(`ω` open), then **`y t x = 0` for all `t ∈ (0, T)` and `x ∈ Ω`!** -/
+(`ω` open), then **`y t x = 0` for all `t ∈ (0, T)` and `x ∈ Ω`!**
+Adapted from [fursikovimanuvilov1996]; differs from the cited statement in formalization scope. -/
 @[main_result, cite fursikovimanuvilov1996 "Chapter 7" (relation := adapted)]
 theorem fi_carleman_unique_continuation_real {n : ℕ} {T lam s M₀ c₀ M_ψ : ℝ}
     {Ω ω : Set (Fin (n + 1) → ℝ)} {K : Set (Fin (n + 1) → ℝ)}

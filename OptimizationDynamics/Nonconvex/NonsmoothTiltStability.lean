@@ -215,7 +215,8 @@ private lemma coprod_comp_shear_sub (ρ : ℝ) (zStar : StrongDual ℝ H) (w : H
   ring
 
 /-- **Exact Fréchet second-order subdifferential shift identity (NO smoothness on `f`!)**:
-`z* ∈ ∂̂²(f + (ρ / 2) ‖·‖²)(x₀, v₀ + ρ • x₀)(w) ↔ z* - ρ • innerSL ℝ w ∈ ∂̂²f(x₀, v₀)(w)`. -/
+`z* ∈ ∂̂²(f + (ρ / 2) ‖·‖²)(x₀, v₀ + ρ • x₀)(w) ↔ z* - ρ • innerSL ℝ w ∈ ∂̂²f(x₀, v₀)(w)`.
+Adapted from [mordukhovich2006]; differs from the cited statement in formalization scope. -/
 @[main_result, cite mordukhovich2006 "Section 1.3.5, sum rule for second-order subdifferential"
   (relation := adapted)]
 theorem frechetSecondOrderSubdiff_add_quad_half
@@ -230,7 +231,8 @@ theorem frechetSecondOrderSubdiff_add_quad_half
   rfl
 
 /-- **Exact limiting (Mordukhovich) second-order subdifferential shift identity (NO smoothness!)**:
-`z* ∈ ∂²(f + (ρ / 2) ‖·‖²)(x₀, v₀ + ρ • x₀)(w) ↔ z* - ρ • innerSL ℝ w ∈ ∂²f(x₀, v₀)(w)`. -/
+`z* ∈ ∂²(f + (ρ / 2) ‖·‖²)(x₀, v₀ + ρ • x₀)(w) ↔ z* - ρ • innerSL ℝ w ∈ ∂²f(x₀, v₀)(w)`.
+Adapted from [mordukhovich2006]; differs from the cited statement in formalization scope. -/
 @[main_result, cite mordukhovich2006 "Section 1.3.5, sum rule for second-order subdifferential"
   (relation := adapted)]
 theorem secondOrderSubdiff_add_quad_half

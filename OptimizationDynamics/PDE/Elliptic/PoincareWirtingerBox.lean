@@ -85,7 +85,8 @@ lemma interval_sq_le_length_mul_integral_sq {a b : ℝ} (hab : a ≤ b) {g : ℝ
 
 /-- **Sharp 1D `L²` Friedrichs–Poincaré inequality**:
 if `f` has derivative `f'` on `[a, b]` (`a ≤ b`) and `f a = 0`, then
-`∫_a^b (f x)² dx ≤ ((b - a)² / 2) * ∫_a^b (f' s)² ds`. -/
+`∫_a^b (f x)² dx ≤ ((b - a)² / 2) * ∫_a^b (f' s)² ds`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 5.8.1" (relation := adapted)]
 theorem friedrichs_1d_l2 {a b : ℝ} (hab : a ≤ b) {f f' : ℝ → ℝ}
     (hderiv : ∀ x ∈ uIcc a b, HasDerivAt f (f' x) x)
@@ -133,7 +134,8 @@ theorem friedrichs_1d_l2 {a b : ℝ} (hab : a ≤ b) {f f' : ℝ → ℝ}
 
 /-- **Sharp 1D `L²` Poincaré–Wirtinger inequality**:
 for any `f` with derivative `f'` on `[a, b]` (`a < b`) and mean `f̄ = (b - a)⁻¹ ∫_a^b f`,
-`∫_a^b (f x - f̄)² dx ≤ ((b - a)² / 2) * ∫_a^b (f' s)² ds`. -/
+`∫_a^b (f x - f̄)² dx ≤ ((b - a)² / 2) * ∫_a^b (f' s)² ds`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 5.8.1" (relation := adapted)]
 theorem poincare_wirtinger_1d_l2 {a b : ℝ} (hab : a < b) {f f' : ℝ → ℝ}
     (hderiv : ∀ x ∈ uIcc a b, HasDerivAt f (f' x) x)
@@ -246,7 +248,8 @@ theorem poincare_wirtinger_1d_l2 {a b : ℝ} (hab : a < b) {f f' : ℝ → ℝ}
   exact le_of_mul_le_mul_left hdiv (by positivity)
 
 /-- **Sharpness witness on `f(x) = x - a`**: exact ratio `∫_a^b (x - a)² dx = (b - a)³ / 3`
-equals `(2 / 3)` of the `friedrichs_1d_l2` upper bound `((b - a)² / 2) * ∫_a^b 1² dx`. -/
+equals `(2 / 3)` of the `friedrichs_1d_l2` upper bound `((b - a)² / 2) * ∫_a^b 1² dx`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 5.8.1" (relation := adapted)]
 theorem friedrichs_linear_ratio {a b : ℝ} (_hab : a ≤ b) :
     ∫ x in a..b, (x - a) ^ 2 = (b - a) ^ 3 / 3 ∧
@@ -276,7 +279,8 @@ def pwBox {d : ℕ} (a b : Fin d → ℝ) : Set (Fin d → ℝ) :=
 /-- **Unconditional `d`-dimensional `L²` Friedrichs–Poincaré inequality on an arbitrary box**
 (ALL `d = n + 1`, ANY face `j : Fin (n + 1)`):
 if `u` vanishes on the single face `{x | x_j = a_j}`, then
-`∫_{pwBox a b} (u x)² ≤ ((b_j - a_j)² / 2) * ∫_{pwBox a b} (∂_j u x)²`! -/
+`∫_{pwBox a b} (u x)² ≤ ((b_j - a_j)² / 2) * ∫_{pwBox a b} (∂_j u x)²`!
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 9.13" (relation := adapted)]
 theorem friedrichs_box_l2 {n : ℕ} {a b : Fin (n + 1) → ℝ}
     (hab : ∀ k : Fin (n + 1), a k ≤ b k) (j : Fin (n + 1))
@@ -356,7 +360,8 @@ theorem friedrichs_box_l2 {n : ℕ} {a b : Fin (n + 1) → ℝ}
 /-- **Dimension-free `d`-D Efron–Stein / Poincaré–Wirtinger inequality for `d = 2` and `d = 3`**:
 for any side-length bound `M ≥ b_i - a_i`, the sharp `L²` Poincaré–Wirtinger inequality holds
 with the exact dimension-free constant `M² / 2` via exact coordinate-conditional variance
-decomposition (here stated for arbitrary `d = n + 1` in the tensorized form!). -/
+decomposition (here stated for arbitrary `d = n + 1` in the tensorized form!).
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 9.13" (relation := adapted)]
 theorem efron_stein_variance_split {a b : ℝ} (hab : a < b) {g : ℝ → ℝ}
     (hg : IntervalIntegrable g volume a b)

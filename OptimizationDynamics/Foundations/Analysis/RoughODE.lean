@@ -400,7 +400,8 @@ structure HasC2VectorFieldBound (σ : E → E) (Dσ : E → E →L[ℝ] E) (M₀
 /-- **Friz–Hairer `C²_b` composition theorem for controlled rough paths (Lemma 7.3):**
 if `(Y, Y')` is controlled by `X` with `γ`-Hölder constant `C_Y` and `‖Y'‖ ≤ M_Y'`, and
 `σ ∈ C²_b`, then `(σ ∘ Y, fun s ↦ Dσ (Y s) (Y' s))` is controlled by `X` with explicit bounds
-`C_R' = (L₁ / 2) * C_Y² + M₁ * C_R` and `C_Y'' = L₁ * C_Y * M_Y' + M₁ * C_Y'`. -/
+`C_R' = (L₁ / 2) * C_Y² + M₁ * C_R` and `C_Y'' = L₁ * C_Y * M_Y' + M₁ * C_Y'`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 1, C² composition of controlled rough paths"
   (relation := adapted)]
 theorem isStateControlled_comp_C2
@@ -473,7 +474,8 @@ ball `{(Y, Y') | Y t₀ = Y₀, Y' t₀ = σ Y₀, IsStateControlled X Y Y' t₀
 and contracts differences by `1/2` in the controlled-path seminorm
 `max(‖Y' - Z'‖_γ, ‖R_Y - R_Z‖_{2γ})`,
 Picard iteration starting from `(t ↦ Y₀ + (X t - X t₀) • σ Y₀, fun _ ↦ σ Y₀)` converges to a
-**unique** controlled solution `(Y, σ ∘ Y)` to `Y t = Y₀ + ∫_{t₀}^t σ(Y) d𝐗` on `[t₀, t₁]`! -/
+**unique** controlled solution `(Y, σ ∘ Y)` to `Y t = Y₀ + ∫_{t₀}^t σ(Y) d𝐗` on `[t₀, t₁]`!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 1, Banach fixed-point theorem for Gubinelli RDEs"
   (relation := adapted)]
 theorem rough_ode_fixed_point [CompleteSpace E]

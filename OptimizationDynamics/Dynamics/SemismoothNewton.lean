@@ -280,7 +280,8 @@ slant-differentiable at `p` with invertible generalized derivative `G`, and `‖
 uniformly on `closedBall p r`, then for a sufficiently small ball `closedBall p δ` the
 iterates `x n = (newtonStep F G)^[n] x₀` remain in `closedBall p δ`, converge to `p`, and
 converge Q-superlinearly (`‖x (n + 1) - p‖ / ‖x n - p‖ → 0`, with `0 / 0 = 0` for exact
-finite termination). Adapts [facchinei2004], Theorem 7.5.5, to general Banach spaces. -/
+finite termination). Adapts [facchinei2004], Theorem 7.5.5, to general Banach spaces.
+Adapted; differs from [facchinei2004] in formalization scope. -/
 @[main_result, cite facchinei2004 "Theorem 7.5.5, semismooth Newton" (relation := adapted)]
 theorem semismoothNewton_local_superlinear
     {F : E → Y} {G : E → E ≃L[ℝ] Y} {p : E} {r B : ℝ}
@@ -450,6 +451,7 @@ lemma memLp_heavisideMul [IsFiniteMeasure μ] {p q : ℝ≥0∞} (hpq : q ≤ p)
       · simp only [ite_eq_right hω, norm_zero, norm_nonneg])
   exact hp.mono_exponent hpq
 
+@[nolint unusedArguments]
 lemma norm_heavisideMul_le [IsFiniteMeasure μ] {p q : ℝ≥0∞}
     [Fact (1 ≤ p)] [Fact (1 ≤ q)] (hpq : q ≤ p) (u h : Lp ℝ p μ) :
     ‖(memLp_heavisideMul hpq u h).toLp (fun ω ↦ if 0 < u ω then h ω else 0)‖ ≤

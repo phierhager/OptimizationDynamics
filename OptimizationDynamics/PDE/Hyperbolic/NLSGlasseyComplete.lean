@@ -67,7 +67,8 @@ section CompleteGlassey
 /-- **Exact pointwise `d`-D Glassey–Kavian virial second-derivative identity** (all `d : ℕ`,
 any focusing nonlinearity `f = F'`):
 $$\partial_t I = 2(\|\nabla a\|^2 + \|\nabla b\|^2) - d(f(s) s - F(s))
-  - \operatorname{div}(F_{\mathrm{lin}} + x F(s)).$$ -/
+  - \operatorname{div}(F_{\mathrm{lin}} + x F(s)).$$
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 10" (relation := adapted)]
 theorem nls_virial_second_deriv_pointwise_id {d : ℕ} (a b at_ bt fval Fval : ℝ)
     (x da db dta dtb : Fin d → ℝ) (d2a d2b : Fin d → Fin d → ℝ)
@@ -138,7 +139,8 @@ theorem nls_virial_second_deriv_pointwise_id {d : ℕ} (a b at_ bt fval Fval : �
 
 /-- **Unconditional high-amplitude negative-energy criterion** for focusing power NLS
 (`p > 1`, `G ≥ 0`, `P > 0`):
-`E(A φ) = ½ A² G - (A^{p+1} / (p + 1)) P < 0` for ALL `A > ((p + 1) G / (2 P))^{1/(p-1)}`. -/
+`E(A φ) = ½ A² G - (A^{p+1} / (p + 1)) P < 0` for ALL `A > ((p + 1) G / (2 P))^{1/(p-1)}`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 10" (relation := adapted)]
 theorem nls_negative_energy_high_amplitude {p G P A : ℝ}
     (hp : 1 < p) (hG : 0 ≤ G) (hP : 0 < P) (hA : 0 < A)
@@ -174,7 +176,8 @@ if `V(t) ≥ 0` on `[0, T]` satisfies the exact `d`-D focusing NLS virial system
   and `B(t) = ∑_i ∫_{Q_i} [hi_i |∂_i u(hi_i)|² + (-lo_i) |∂_i u(lo_i)|²] ≥ 0` (`lo_i ≤ 0 ≤ hi_i`),
 - `E(t) = E₀ < 0` (Hamiltonian energy conservation!),
 then **NO such nonnegative `C²` solution can exist on `[0, T]` for any
-`T > T* := (4 I₀ + √((4 I₀)² - 32 E₀ V₀)) / (16 (-E₀))`!** -/
+`T > T* := (4 I₀ + √((4 I₀)² - 32 E₀ V₀)) / (16 (-E₀))`!**
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 10" (relation := adapted)]
 theorem nls_glassey_blowup_box_complete {n : ℕ} {lo hi : Fin (n + 1) → ℝ}
     (hlo : ∀ i, lo i ≤ 0) (hhi : ∀ i, 0 ≤ hi i)

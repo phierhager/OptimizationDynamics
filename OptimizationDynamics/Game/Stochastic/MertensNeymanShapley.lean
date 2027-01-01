@@ -56,7 +56,8 @@ open OptimizationDynamics.Game.Stochastic.MertensNeymanE2E
 /-! ### Part 1: Unconditional Shapley-operator discount-Lipschitz regularity -/
 
 /-- **Unconditional Shapley-operator discount-Lipschitz bound** on `(0, 1]`:
-derived directly from `discVal G` with zero assumed `hcontr_l`/`hcontr_m` hypotheses. -/
+derived directly from `discVal G` with zero assumed `hcontr_l`/`hcontr_m` hypotheses.
+Ref: [shapley1953]. -/
 @[main_result, cite shapley1953
   "Lipschitz continuity of discounted value"]
 theorem shapley_discVal_lip_of_game {S A B : Type*} [Fintype S] [Fintype A] [Fintype B]
@@ -80,7 +81,7 @@ theorem shapley_discVal_lip_min_of_game {S A B : Type*} [Fintype S] [Fintype A] 
     (div_le_div_of_nonneg_left (by positivity) hmin_pos min_le_max) (abs_nonneg _)
 
 /-- **Unconditional continuity of `l ↦ discVal G l s` on `(0, 1]`** for every finite zero-sum
-stochastic game `G`. -/
+stochastic game `G`. Ref: [shapley1953]. -/
 @[main_result, cite shapley1953
   "Continuity of discounted value in discount"]
 theorem discVal_continuousOn {S A B : Type*} [Fintype S] [Fintype A] [Fintype B]
@@ -145,7 +146,8 @@ theorem monotone_grid_tv_le {n : ℕ} {f : ℕ → ℝ} {M : ℝ}
 
 /-- **Unconditional uniform value existence for uniformly-Lipschitz discounted values**
 (zero `hshap`, zero `hvar`!): a uniform Lipschitz bound on `discVal G` over `(0, l₀]` gives
-`1/1`-Puiseux regularity and fires `mertens_neyman_uniform_value_exists` directly. -/
+`1/1`-Puiseux regularity and fires `mertens_neyman_uniform_value_exists` directly.
+Ref: [mertensneyman1981]. -/
 @[main_result, cite mertensneyman1981
   "Main theorem (Uniform value, Lipschitz branch)" (relation := specializes)]
 theorem mertens_neyman_uniform_value_of_lip {S A B : Type*} [Fintype S] [Fintype A] [Fintype B]
@@ -202,7 +204,8 @@ theorem absorbingVal_solves_bellman {p rStar lam : ℝ} (hp : 0 < p) (hlam : 0 <
     field_simp [hden.ne']; ring
 
 /-- **Exact identification**: `discVal (absorbingGame p rStar hp0 hp1) lam =`
-`absorbingVal p rStar lam` for all `lam ∈ (0, 1]` by Banach fixed-point uniqueness! -/
+`absorbingVal p rStar lam` for all `lam ∈ (0, 1]` by Banach fixed-point uniqueness!
+Ref: [shapley1953]. -/
 @[main_result, cite shapley1953
   "Closed-form discounted value of absorbing game" (relation := specializes)]
 theorem discVal_absorbingGame_eq {p rStar lam : ℝ} (hp : 0 < p) (hp1 : p ≤ 1)
@@ -298,7 +301,7 @@ theorem absorbingVal_tendsto_uniform {p rStar : ℝ} (hp : 0 < p) (s : Bool) :
 
 /-- **End-to-end uniform value existence on the actual absorbing stochastic game tree**
 (zero external hypotheses!): fires `mertens_neyman_uniform_value_of_lip` directly on
-`absorbingGame p rStar`. -/
+`absorbingGame p rStar`. Ref: [mertensneyman1981]. -/
 @[main_result, cite mertensneyman1981
   "Uniform value for absorbing stochastic games" (relation := specializes)]
 theorem absorbingGame_uniform_value_exists {p rStar : ℝ} (hp : 0 < p) (hp1 : p ≤ 1) :

@@ -373,7 +373,8 @@ private theorem testFun_add_sq_penalty {φ φt : ℝ → H → ℝ} {φx : ℝ �
     ext v; simp [innerSL_apply_apply]
 
 /-- **Upper half-relaxed limit is a viscosity subsolution** for a stable, monotone, consistent
-one-step scheme on a compact cylinder `[0, T] × K`. -/
+one-step scheme on a compact cylinder `[0, T] × K`.
+Adapted from [barlessouganidis1991]; differs from the cited statement in formalization scope. -/
 @[cite barlessouganidis1991 "Theorem 2.1, upper half-relaxed limit" (relation := adapted)]
 theorem upperHalfRelaxedLimit_isSubsolution {K : Set H} {T : ℝ} {J : Set ℝ} {X : Set H}
     {nodes : ℕ → Set H} {h : ℕ → ℝ} {V : ℕ → ℕ → H → ℝ}
@@ -584,7 +585,8 @@ theorem upperHalfRelaxedLimit_isSubsolution {K : Set H} {T : ℝ} {J : Set ℝ} 
   simpa [U, ψ, ψt, ψx] using hfin
 
 /-- **Lower half-relaxed limit is a viscosity supersolution**, by sign reversal of the scheme
-and PDE. -/
+and PDE.
+Adapted from [barlessouganidis1991]; differs from the cited statement in formalization scope. -/
 @[cite barlessouganidis1991 "Theorem 2.1, lower half-relaxed limit" (relation := adapted)]
 theorem lowerHalfRelaxedLimit_isSupersolution {K : Set H} {T : ℝ} {J : Set ℝ} {X : Set H}
     {nodes : ℕ → Set H} {h : ℕ → ℝ} {V : ℕ → ℕ → H → ℝ}
@@ -689,7 +691,8 @@ theorem tendstoUniformlyOn_grid_of_relaxed_comparison {K : Set H} {T : ℝ}
   exact ⟨by linarith, h1⟩
 
 /-- **Multidimensional Barles–Souganidis convergence theorem** for stable, monotone, consistent
-time-marching schemes on a compact cylinder `[0, T] × K ⊆ ℝ × H`. -/
+time-marching schemes on a compact cylinder `[0, T] × K ⊆ ℝ × H`.
+Adapted from [barlessouganidis1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite barlessouganidis1991 "Theorem 2.1, convergence of monotone schemes"
   (relation := adapted)]
 theorem barlesSouganidis_uniform_grid_convergence_multidim {K : Set H} {T : ℝ}

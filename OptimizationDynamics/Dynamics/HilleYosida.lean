@@ -259,6 +259,7 @@ theorem op_sub_eq_integral [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E] [Compl
   simpa only [T.op_zero, one_apply_eq_self] using hftc.symm
 
 /-- Short-time average convergence: `h⁻¹ • ∫₀ʰ T(s) x ds → x` as `h → 0⁺`. -/
+@[nolint unusedArguments]
 theorem tendsto_intervalAverage [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E] [CompleteSpace E]
     (T : C0Semigroup 𝕜 E) (x : E) :
     Tendsto (fun h : ℝ ↦ h⁻¹ • ∫ s in (0 : ℝ)..h, T.op s x) (𝓝[>] 0) (𝓝 x) := by
@@ -361,7 +362,8 @@ theorem dense_generatorDomain [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E] [Co
   filter_upwards [self_mem_nhdsWithin] with t (ht : 0 < t)
   exact ⟨t⁻¹ • (T.op t x - x), T.hasGeneratorValue_intervalAverage x ht⟩
 
-/-- **Uniqueness of `C₀`-semigroups with a given generator** ([pazy1983], Theorem 1.2.6). -/
+/-- **Uniqueness of `C₀`-semigroups with a given generator** ([pazy1983], Theorem 1.2.6).
+Adapted; differs from [pazy1983] in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 1, Theorem 2.6, uniqueness of C0-semigroups"
   (relation := adapted)]
 theorem op_eq_of_generator_eq [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E] [CompleteSpace E]
@@ -713,7 +715,8 @@ theorem laplaceResolvent_sub_generator (T : C0Semigroup ℂ H) {M ω : ℝ}
 
 /-- For `Re z > ω`, `laplaceResolvent T z x` belongs to `D(A)` and satisfies
 `(z • I - A) (laplaceResolvent T z x) = x`, linking `laplaceResolvent` in
-`SpectralStability.lean` directly to the infinitesimal generator. -/
+`SpectralStability.lean` directly to the infinitesimal generator.
+Adapted from [engel2000]; differs from the cited statement in formalization scope. -/
 @[main_result, cite engel2000 "Chapter II, Theorem 1.10, Laplace transform is the resolvent"
   (relation := adapted)]
 theorem hasGeneratorValue_laplaceResolvent (T : C0Semigroup ℂ H) {M ω : ℝ}
@@ -856,6 +859,7 @@ private lemma hasDerivAt_exp_smul_clm [CompleteSpace E] (B : E →L[𝕜] E) (s 
 
 omit [NormedAlgebra ℝ (E →L[𝕜] E)] [NormedAlgebra ℚ (E →L[𝕜] E)] in
 /-- Helper: `Commute (exp (t • B)) C` whenever `Commute B C`. -/
+@[nolint unusedArguments]
 private lemma commute_exp_smul_of_commute [CompleteSpace E] {B C : E →L[𝕜] E}
     (hBC : Commute B C) (t : ℝ) :
     Commute (NormedSpace.exp (t • B)) C :=
@@ -863,6 +867,7 @@ private lemma commute_exp_smul_of_commute [CompleteSpace E] {B C : E →L[𝕜] 
 
 omit [NormedAlgebra ℝ (E →L[𝕜] E)] [NormedAlgebra ℚ (E →L[𝕜] E)] in
 /-- Helper: `exp (s • (1 : E →L[𝕜] E)) = Real.exp s • 1`. -/
+@[nolint unusedArguments]
 private lemma exp_smul_one [CompleteSpace E] (s : ℝ) :
     NormedSpace.exp (s • (1 : E →L[𝕜] E)) = Real.exp s • (1 : E →L[𝕜] E) := by
   rw [NormedSpace.exp_eq_tsum ℝ (𝔸 := E →L[𝕜] E)]
@@ -1307,7 +1312,8 @@ end IsHYGenerator
 /-- **General Hille–Yosida generation theorem** ([pazy1983], Theorem 1.5.3; [engel2000],
 Theorem II.3.8) on an arbitrary real or complex Banach space `E`. Every operator satisfying
 `IsHYGenerator D A M ω` is the exact infinitesimal generator of a unique `C₀`-semigroup `T`
-with growth bound `‖T(t)‖ ≤ M * exp (ω * t)`. -/
+with growth bound `‖T(t)‖ ≤ M * exp (ω * t)`.
+Adapted; differs from [pazy1983] in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 1, Theorem 5.3, Hille-Yosida theorem" (relation := adapted)]
 theorem hille_yosida {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E]
@@ -1665,7 +1671,8 @@ theorem hille_yosida {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [Norm
   refine ⟨T, hTgb, hdom_eq, fun x ↦ ⟨hdom_eq ▸ x.property, ?_⟩⟩
   exact T.generator_eq_of_hasGeneratorValue (hgen_on_D ⟨x.val, hdom_eq ▸ x.property⟩)
 
-/-- **Contractive Hille–Yosida theorem** (`M = 1, ω = 0`) ([pazy1983], Theorem 1.3.1). -/
+/-- **Contractive Hille–Yosida theorem** (`M = 1, ω = 0`) ([pazy1983], Theorem 1.3.1).
+Adapted; differs from [pazy1983] in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 1, Theorem 3.1, contractive Hille-Yosida theorem"
   (relation := adapted)]
 theorem hille_yosida_contractive {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -1781,7 +1788,8 @@ theorem isDissipative_of_contractive_semigroup (T : C0Semigroup ℝ E)
 /-- **Lumer–Phillips generation theorem** ([pazy1983], Theorem 1.4.3; [engel2000],
 Theorem II.3.15) on an arbitrary real Banach space. Reuses
 `SetValuedOperator.IsAccretive.isMAccretive_of_surjective` for range invariance from a single
-`λ₀ > 0` and delegates semigroup construction to `hille_yosida_contractive`. -/
+`λ₀ > 0` and delegates semigroup construction to `hille_yosida_contractive`.
+Adapted; differs from [pazy1983] in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 1, Theorem 4.3, Lumer-Phillips theorem" (relation := adapted)]
 theorem lumer_phillips [CompleteSpace E] {D : Submodule ℝ E} {A : D →ₗ[ℝ] E}
     (hdense : Dense (D : Set E)) (hdiss : IsDissipative D A)

@@ -200,7 +200,8 @@ theorem cbf_exponential_lower_bound
 /-- **Bridge to `OptimalControl.state_constrained_control_invariance_barrier`:**
 for a locally Lipschitz (possibly nonsmooth) barrier `h` on an arbitrary real Banach space `E` and
 linear class-`𝒦` rate `κ ≥ 0`, the Clarke barrier inequality on `g = -h` with `m t = κ` implies
-forward invariance of the zero-superlevel safe set `{x | 0 ≤ h x}`. -/
+forward invariance of the zero-superlevel safe set `{x | 0 ≤ h x}`.
+Adapted from [clarke1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite clarke1998 "Clarke barrier invariance bridge for CBFs" (relation := adapted)]
 theorem cbf_invariance_via_constrained_viability
     {E U : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]

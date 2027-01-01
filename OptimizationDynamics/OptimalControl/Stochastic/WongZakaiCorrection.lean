@@ -54,7 +54,8 @@ namespace OptimizationDynamics.OptimalControl.Stochastic.WongZakaiCorrection
 /-- **Doss–Sussmann smooth ODE chain rule:**
 If `t ↦ φ(D(t), w(t))` has total derivative `∂_x φ * D'(t) + ∂_w φ * w'(t)` with
 `∂_w φ = σ(φ(D(t), w(t)))`, `∂_x φ ≠ 0`, and `D'(t) = (∂_x φ)⁻¹ * b(φ(D(t), w(t)))`,
-then `X(t) = φ(D(t), w(t))` solves `X'(t) = b(X(t)) + σ(X(t)) * w'(t)` identically. -/
+then `X(t) = φ(D(t), w(t))` solves `X'(t) = b(X(t)) + σ(X(t)) * w'(t)` identically.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.2.D (Doss–Sussmann transformation for smooth drivers)" (relation := adapted)]
 theorem doss_sussmann_smooth_ode {φ : ℝ → ℝ → ℝ} {D w b σ : ℝ → ℝ} {t φx w' : ℝ}
@@ -67,7 +68,8 @@ theorem doss_sussmann_smooth_ode {φ : ℝ → ℝ → ℝ} {D w b σ : ℝ → 
 
 /-- **Exact second `w`-derivative of a Doss–Sussmann flow:**
 if `∂_w φ(x, w) = σ(φ(x, w))` for all `w` near `w₀` and `σ` is differentiable at `φ(x, w₀)`,
-then `∂_{ww} φ(x, w₀) = σ'(φ(x, w₀)) * σ(φ(x, w₀))` (exact Stratonovich correction factor!). -/
+then `∂_{ww} φ(x, w₀) = σ'(φ(x, w₀)) * σ(φ(x, w₀))` (exact Stratonovich correction factor!).
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.2.D (Exact Stratonovich second-derivative identity ∂_{ww} φ = σ' σ)"
   (relation := adapted)]
@@ -87,7 +89,8 @@ theorem doss_sussmann_ito_drift {φx bX σX σ'X : ℝ} (hφx_ne : φx ≠ 0) :
 If `φ(x₀, ·)` is `L`-Lipschitz (`L ≥ 0`), then for any approximating drivers `w_n` with
 `∀ t ∈ S, |w_n t - W t| ≤ ε_n`:
 1. Pointwise bound: `∀ t ∈ S, |φ(x₀, w_n t) - φ(x₀, W t)| ≤ L * ε_n`.
-2. If `ε_n → 0`, then `sup_S |X_n - X| → 0` uniformly (with exact `L * ε_n` rate). -/
+2. If `ε_n → 0`, then `sup_S |X_n - X| → 0` uniformly (with exact `L * ε_n` rate).
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.2.D (Uniform Wong–Zakai convergence rate for Doss–Sussmann flows)"
   (relation := adapted)]
@@ -105,7 +108,8 @@ theorem wong_zakai_uniform_rate {φ : ℝ → ℝ → ℝ} {x₀ L : ℝ} (hL : 
 /-- **Partition sum Taylor bound** for piecewise-linear Wong–Zakai increments:
 If every step `k ∈ Fin N` satisfies the 2nd-order Stratonovich expansion
 `|Δφ_k - (σ_x * Δw_k + ½ * σ_x * σ'_x * Δw_k²)| ≤ C * |Δw_k|³`, then summing yields:
-`|(∑ Δφ_k) - (σ_x * ∑ Δw_k + ½ * σ_x * σ'_x * ∑ Δw_k²)| ≤ C * ∑ |Δw_k|³`. -/
+`|(∑ Δφ_k) - (σ_x * ∑ Δw_k + ½ * σ_x * σ'_x * ∑ Δw_k²)| ≤ C * ∑ |Δw_k|³`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.2.D (Emergence of the ½ σ σ' ⟨W⟩_t Stratonovich drift along partitions)"
   (relation := adapted)]
@@ -155,7 +159,8 @@ theorem linear_doss_sussmann_flow (α x : ℝ) :
   exact ((h1 w).const_mul α).congr_deriv (by ring)
 
 /-- **Diverging Stratonovich-to-Itô ratio** for `dX = α X ∘ dW` vs `dX = α X dW`:
-`X_t^{Strat} / X_t^{Itô} = exp(½ α² t) → +∞` as `t → +∞` for every `α ≠ 0`! -/
+`X_t^{Strat} / X_t^{Itô} = exp(½ α² t) → +∞` as `t → +∞` for every `α ≠ 0`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.2.D (Exponential divergence of Stratonovich vs Itô GBM solutions)"
   (relation := adapted)]
@@ -172,7 +177,8 @@ theorem linear_strat_vs_ito_ratio {x₀ α : ℝ} (hx₀ : x₀ ≠ 0) (hα : α
 /-- **Exact expectation gap between Stratonovich and Itô GBM** under `gaussianReal 0 t`:
 - `E[x₀ * exp(α W)] = x₀ * exp(½ α² t)` (Stratonovich — NOT a martingale for `α ≠ 0`!),
 - `E[x₀ * exp(α W - ½ α² t)] = x₀` (Itô — exact martingale!),
-- strictly `E[X_t^{Itô}] < E[X_t^{Strat}]` for all `x₀ > 0`, `α ≠ 0`, `t > 0`! -/
+- strictly `E[X_t^{Itô}] < E[X_t^{Strat}]` for all `x₀ > 0`, `α ≠ 0`, `t > 0`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.2.D (Exact expectation gap E[X_t^{Strat}] = x₀ e^{α² t/2} > x₀ = E[X_t^{Itô}])"
   (relation := adapted)]
@@ -218,7 +224,8 @@ theorem linear_strat_vs_ito_expectation_gap {x₀ α : ℝ} {t : ℝ≥0}
 /-- **Nonlinear Doss–Sussmann flow for `σ(x) = 1 + x²`:**
 `φ(x, w) = tan(arctan x + w)` satisfies `φ(x, 0) = x`, `∂_w φ = 1 + φ²`, and
 `∂_{ww} φ = 2 * φ * (1 + φ²)` (exact Stratonovich drift `½ σ' σ = x (1 + x²)`) whenever
-`cos(arctan x + w) ≠ 0`! -/
+`cos(arctan x + w) ≠ 0`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.2.D (Nonlinear tangent Doss–Sussmann flow for σ(x) = 1 + x²)"
   (relation := adapted)]

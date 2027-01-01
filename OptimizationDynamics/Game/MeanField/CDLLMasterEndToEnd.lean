@@ -438,9 +438,11 @@ theorem masterProj_common_noise_residual_of_consistent {d N : ℕ} [NeZero N]
 /-- **Backward parabolic Grönwall bound** (NO scalar `he_int` hypothesis!):
 for any differentiable error bound `e : ℝ → ℝ` on `[0, T]` with terminal condition `e T = 0`
 and backward differential inequality `-e'(t) ≤ L * e(t) + C_res / N` (`L > 0`):
-**`e(t) ≤ (C_res / N) * ((exp (L * (T - t)) - 1) / L)`** for all `t ∈ [0, T]`! -/
+**`e(t) ≤ (C_res / N) * ((exp (L * (T - t)) - 1) / L)`** for all `t ∈ [0, T]`!
+Adapted from [carmonadelarue2018]; differs from the cited statement in formalization scope. -/
 @[main_result, cite carmonadelarue2018
-  "Vol. II, Ch. 6 (O(1/N) backward parabolic Grönwall bound)" (relation := adapted)]
+  "Vol. II, Ch. 6 (O(1/N) backward parabolic Grönwall bound)" (relation := adapted),
+  nolint unusedArguments]
 theorem cdll_backward_diff_gronwall {N : ℕ} [NeZero N] {T L C_res : ℝ} (hL : 0 < L)
     {e : ℝ → ℝ} (he_d : ∀ t ∈ Icc 0 T, HasDerivAt e (deriv e t) t)
     (he_term : e T = 0)
@@ -485,7 +487,8 @@ arbitrary `C^{2,1}` interaction kernel `W` — NO LQ ansatz, NO assumed `hM`!):
 directly constructs `IsConsistentMasterEquationSolution` via
 `consistent_nonlinear_potential_master_solution`, derives the exact empirical gradients from
 `hasFDerivAt_masterProj_diag_of_consistent`, proves uniform `Hμμ` and `gU` bounds, and obtains
-an explicit `O(1/N)` common-noise `N`-player Nash residual! -/
+an explicit `O(1/N)` common-noise `N`-player Nash residual!
+Adapted from [carmonadelarue2018]; differs from the cited statement in formalization scope. -/
 @[main_result, cite carmonadelarue2018
   "Vol. II, Ch. 6 (separable potential with quadratic H and manufactured F)"
   (relation := adapted)]
@@ -771,6 +774,7 @@ idiosyncratic viscosity `ν ≥ 0`, common-noise viscosity `ν₀ ≥ 0`, and te
 `v^{N,i}(t, x) = (a_N(T - t) / 2) * ‖x_i - m_N(x)‖² + φ_N(T - t)` where
 `a_N(s) = c / (1 + c (1 - N⁻²) s)` and
 `φ_N(s) = ν d ((N - 1)/(N + 1)) log(1 + c (1 - N⁻²) s)`. -/
+@[nolint unusedArguments]
 noncomputable def flockingNPlayerValue {d : ℕ} (N : ℕ) [NeZero N] (T ν c : ℝ)
     (i : Fin N) (t : ℝ) (x : Fin N → EuclideanSpace ℝ (Fin d)) : ℝ :=
   let η : ℝ := 1 - ((N : ℝ)⁻¹) ^ 2
@@ -787,7 +791,7 @@ ALL `x ∈ (ℝ^d)^N`** that `v^{N,i} = flockingNPlayerValue N T ν c i` satisfi
 3. exact idiosyncratic Laplacian `Δ_i v^{N,i}(t, x)` and exact zero common-noise Laplacian, and
 4. the **exact** `N`-player common-noise Nash HJB PDE:
    `∂_t v^{N,i} = ½‖∇_i v^{N,i}‖² - ν Δ_i v^{N,i} - ν₀ Δ_comm v^{N,i} +`
-   `∑_{j ≠ i} ⟪∇_j v^{N,i}, ∇_j v^{N,j}⟫`! -/
+   `∑_{j ≠ i} ⟪∇_j v^{N,i}, ∇_j v^{N,j}⟫`! Ref: [carmonadelarue2018]. -/
 @[main_result, cite carmonadelarue2018
   "Vol. II, Ch. 6 (LQ flocking specialization)" (relation := specializes)]
 theorem flockingNPlayerValue_is_exact_nash_pde {d N : ℕ} [NeZero N] {T ν ν₀ c : ℝ}
@@ -1001,7 +1005,7 @@ connects the **genuinely constructed** consistent master equation solution `U` f
 `v^{N,i} = flockingNPlayerValue N T ν c i` and proves for **ALL `d : ℕ`, ALL `N ≥ 1`,
 ALL `T, ν, ν₀, c ≥ 0`, ALL `t ∈ [0, T]`, ALL `i : Fin N`, and ALL `x ∈ (ℝ^d)^N`**:
 **`|v^{N,i}(t, x) - masterProj U N i t x| ≤`
-`(c² T / (2 N²)) ‖x_i - m_N(x)‖² + ν d (2 log(1 + c T) + c T) / N`**! -/
+`(c² T / (2 N²)) ‖x_i - m_N(x)‖² + ν d (2 log(1 + c T) + c T) / N`**! Ref: [carmonadelarue2018]. -/
 @[main_result, cite carmonadelarue2018
   "Vol. II, Thm. 6.2.1 (LQ flocking specialization)" (relation := specializes)]
 theorem cdll_nplayer_flocking_nash_convergence {d N : ℕ} [NeZero N] {T ν ν₀ c : ℝ}
@@ -1291,9 +1295,11 @@ theorem cdll_nplayer_flocking_nash_convergence {d N : ℕ} [NeZero N] {T ν ν�
 /-- **End-to-end multidimensional viscous common-noise LQ master equation theorem**
 (for **arbitrary `d : ℕ` and arbitrary `N ≥ 1`!**):
 invokes `consistent_multidim_viscous_common_noise_master_exists` directly to obtain the exact
-`IsConsistentMasterEquationSolution` AND proves the uniform `O(1/N)` `Hμμ` trace bound! -/
+`IsConsistentMasterEquationSolution` AND proves the uniform `O(1/N)` `Hμμ` trace bound!
+Ref: [carmonadelarue2018]. -/
 @[main_result, cite carmonadelarue2018
-  "Section 3.3.3 & Vol. II Ch. 6 (LQ common-noise specialization)" (relation := specializes)]
+  "Section 3.3.3 & Vol. II Ch. 6 (LQ common-noise specialization)" (relation := specializes),
+  nolint unusedArguments]
 theorem cdll_lq_common_noise_end_to_end {d N : ℕ} [NeZero N] {T ν ν₀ c α : ℝ}
     (hT : 0 ≤ T) (hν : 0 ≤ ν) (hν₀ : 0 ≤ ν₀) (hc : 0 ≤ c) (hα : α ≤ 1) :
     let E := EuclideanSpace ℝ (Fin d)
@@ -1530,7 +1536,8 @@ if a bounded, jointly continuous, coordinate-`C²` function `E : ℝ → (Fin N 
 `E T x ≤ 0` and the backward parabolic differential inequality
 `-∂_t E - ν ∑_j Δ_j E - ν₀ commonNoiseLap E - ∑_j ⟨α_j, ∇_j E⟩ ≤ Λ E + C_sq` on `Ioo 0 T ×ˢ univ`
 with bounded drift `‖α_j‖ ≤ L_p`, then for **ALL `t ∈ Icc 0 T` and ALL `x ∈ (ℝ^d)^N`**:
-`E t x ≤ C_sq * ((exp (Λ * (T - t)) - 1) / Λ)`. -/
+`E t x ≤ C_sq * ((exp (Λ * (T - t)) - 1) / Λ)`.
+Adapted from [carmonadelarue2018]; differs from the cited statement in formalization scope. -/
 @[main_result, cite carmonadelarue2018
   "Vol. II, Ch. 6 (Global parabolic maximum principle on (R^d)^N)" (relation := adapted)]
 theorem cdll_general_nplayer_parabolic_max_principle {d N : ℕ} [NeZero N]
@@ -1988,7 +1995,8 @@ establishes **unconditionally for ALL `t ∈ [0, T]` and ALL `x ∈ (ℝ^d)^N`**
    `(1/N) ∑_i (v_i(t, x) - masterProj U N i t x)² ≤ (C_res / N)² * ((exp (Λ (T - t)) - 1) / Λ)`,
 2. Mean-absolute `O(1/N)` convergence:
    `(1/N) ∑_i |v_i(t, x) - masterProj U N i t x| ≤ (C_res / N) * √((exp (Λ (T - t)) - 1) / Λ)`,
-with explicit rate constant `Λ = ((L_H + L_p)² + M_g² * L_g²) / ν + 1`! -/
+with explicit rate constant `Λ = ((L_H + L_p)² + M_g² * L_g²) / ν + 1`!
+Adapted from [carmonadelarue2018]; differs from the cited statement in formalization scope. -/
 @[main_result, cite carmonadelarue2018
   "Vol. II, Thm. 6.2.1 (General nonlinear O(1/N) N-player Nash convergence)"
   (relation := adapted)]
@@ -2457,7 +2465,8 @@ directly invokes `consistent_general_ham_fzero_master_solution` for **arbitrary 
 `N ≥ 1`, `T > 0`, `ν > 0`, `ν₀ > 0`, arbitrary `L_H`-Lipschitz / `L_g`-Lipschitz-grad Hamiltonian
 `H₀` (NO quadratic `H`!), and arbitrary bounded `C²` non-quadratic `φ : BoundedC2Test E`
 (NO LQ ansatz, NO manufactured `F`!)**, proving the explicit `O(1/N)` `N`-player Nash value
-convergence against ANY bounded exact `IsNPlayerNashSolution` `v`! -/
+convergence against ANY bounded exact `IsNPlayerNashSolution` `v`!
+Adapted from [carmonadelarue2018]; differs from the cited statement in formalization scope. -/
 @[main_result, cite carmonadelarue2018
   "Vol. II, Thm. 6.2.1 (Non-LQ general-H F=0 N-player Nash convergence)"
   (relation := adapted)]

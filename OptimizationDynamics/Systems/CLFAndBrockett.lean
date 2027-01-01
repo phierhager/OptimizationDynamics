@@ -378,7 +378,7 @@ theorem brouwer_range_contains_ball_of_inward
 stabilizer `u = k(x)` (`k(0) = 0`) admitting a convex `C¹` strict Lyapunov function `V`
 (in particular, any quadratic Lyapunov function `V(x) = ⟪x, P x⟫` with `P ≻ 0`).
 *(Milestone 2 upgrade: remove convexity of `V` via Brouwer degree.)* -/
-@[main_result, folklore]
+@[main_result, folklore, nolint unusedArguments]
 theorem brockett_condition_three_of_convex_lyapunov
     {U : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
     (f : E → U → E) (hf : Continuous (Function.uncurry f))

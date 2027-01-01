@@ -66,7 +66,9 @@ def crMidpoints : Fin 3 → ℝ × ℝ := ![(1 / 2, 0), (0, 1 / 2), (1 / 2, 1 / 
 
 /-- Canonical `CR₁(K̂)` basis functions. -/
 def crPsi0 (_x y : ℝ) : ℝ := 1 - 2 * y
+/-- First Crouzeix–Raviart reference basis function `1 - 2x`. -/
 def crPsi1 (x _y : ℝ) : ℝ := 1 - 2 * x
+/-- Second Crouzeix–Raviart reference basis function `2x + 2y - 1`. -/
 def crPsi2 (x y : ℝ) : ℝ := 2 * x + 2 * y - 1
 
 /-- Basis vector `ψ : Fin 3 → ℝ × ℝ → ℝ`. -/
@@ -209,7 +211,8 @@ def mariniFlux (u0 u1 u2 f0 : ℝ) : RT0Tri :=
 /-- **Exact Marini (1985) identity**:
 1. Pointwise: `σ_{RT₀}(x, y) = ∇u_{CR} - (f₀ / 2) (x - 1/3, y - 1/3)`.
 2. Exact equilibrium: `div σ_{RT₀} = -f₀`.
-3. Exact discrete Gauss sum: `flux0 + flux1 + flux2 = -(1 / 2) * f₀`. -/
+3. Exact discrete Gauss sum: `flux0 + flux1 + flux2 = -(1 / 2) * f₀`.
+Adapted from [boffi2013]; differs from the cited statement in formalization scope. -/
 @[main_result, cite boffi2013 "Section 7.2, Marini CR₁–RT₀ equivalence" (relation := adapted)]
 theorem marini_cr1_eq_rt0 (u0 u1 u2 f0 x y : ℝ) :
     let σ := mariniFlux u0 u1 u2 f0

@@ -3737,6 +3737,7 @@ private lemma lintegral_comp_smul' {d : ℕ} (f : (Fin d → ℝ) → ℝ≥0∞
 def posClamp (δ t : ℝ) : ℝ :=
   if δ ≤ t then t else δ - (δ / 2) * (1 - Real.exp (2 * (t - δ) / δ))
 
+/-- Derivative of the smoothed positive-clamp truncation. -/
 def posClampDeriv (δ t : ℝ) : ℝ :=
   if δ ≤ t then 1 else Real.exp (2 * (t - δ) / δ)
 
@@ -3815,6 +3816,7 @@ satisfies `capSmooth M t ≤ t`, `0 < deriv ≤ 1`, and `t * deriv ≤ capSmooth
 def capSmooth (M t : ℝ) : ℝ :=
   if t ≤ M then t else M + 1 - Real.exp (M - t)
 
+/-- Derivative of the smoothed upper-cap truncation. -/
 def capSmoothDeriv (M t : ℝ) : ℝ :=
   if t ≤ M then 1 else Real.exp (M - t)
 
@@ -3898,6 +3900,7 @@ lemma contDiff_capSmooth (M : ℝ) : ContDiff ℝ 1 (capSmooth M) := by
 def posPartSmooth (ε t : ℝ) : ℝ :=
   if t ≤ 0 then 0 else if t ≤ ε then t ^ 2 / (2 * ε) else t - ε / 2
 
+/-- Derivative of the smoothed positive-part function. -/
 def posPartSmoothDeriv (ε t : ℝ) : ℝ :=
   if t ≤ 0 then 0 else if t ≤ ε then t / ε else 1
 
@@ -4605,6 +4608,7 @@ with derivative `0` on `(-∞, 0]`, bounded in `[0, (γ + 1) * (M + 1)^γ]` on `
 def posPowCap (M γ t : ℝ) : ℝ :=
   if t ≤ 0 then 0 else t * (capSmooth M t) ^ γ
 
+/-- Derivative of the smoothed capped positive-power truncation. -/
 def posPowCapDeriv (M γ t : ℝ) : ℝ :=
   if t ≤ 0 then 0
   else (capSmooth M t) ^ γ + γ * t * (capSmooth M t) ^ (γ - 1) * capSmoothDeriv M t

@@ -115,7 +115,8 @@ lemma exp_kernel_integral_le {a β t : ℝ} (hβ : a < β) (_ht : 0 ≤ t) :
 `M e^{a t}`, drift Cauchy–Schwarz with Lipschitz `L_F`, and multiplicative Hilbert–Schmidt
 Itô isometry with Lipschitz `L_B`):
 for every `β > max a 0`,
-`e^{-2 β t} ‖(Φ X - Φ Y) t‖² ≤ (M² (L_F² T + L_B²) / (β - max a 0)) ‖X - Y‖_β²`. -/
+`e^{-2 β t} ‖(Φ X - Φ Y) t‖² ≤ (M² (L_F² T + L_B²) / (β - max a 0)) ‖X - Y‖_β²`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983
   "Da Prato–Zabczyk Bielecki weighted L² contraction inequality for multiplicative SPDEs"
   (relation := adapted)]
@@ -199,7 +200,8 @@ def IsMultSPDEMildSolution (S : C0Semigroup ℝ H) (T : ℝ≥0)
 omit [IsProbabilityMeasure μ] in
 /-- **Unconditional Da Prato–Zabczyk (2014) Theorem 7.2 — Global Mild Existence, Uniqueness
 & Initial-Data Stability** for semilinear SPDEs with state-dependent Lipschitz drift and
-state-dependent multiplicative Hilbert–Schmidt noise on an arbitrary Hilbert space `H`! -/
+state-dependent multiplicative Hilbert–Schmidt noise on an arbitrary Hilbert space `H`!
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983
   "Da Prato–Zabczyk Theorem 7.2 (Global mild solution with multiplicative HS noise)"
   (relation := adapted)]
@@ -507,7 +509,8 @@ theorem hs_diag_lipschitz (σ : ℕ → ℝ) (_hσ : Summable fun k ↦ (σ k) ^
 `du = -λ u dt + σ u dW` (`E[u(t)²] = u₀² exp((σ² - 2 λ) t)`):
 - `σ² < 2 λ ⇒ E[u(t)²] → 0` exponentially as `t → +∞`,
 - `σ² = 2 λ ⇒ E[u(t)²] = u₀²` identically,
-- `σ² > 2 λ ⇒ E[u(t)²] → +∞` exponentially (whenever `u₀ ≠ 0`). -/
+- `σ² > 2 λ ⇒ E[u(t)²] → +∞` exponentially (whenever `u₀ ≠ 0`).
+Adapted from [hairer2006]; differs from the cited statement in formalization scope. -/
 @[main_result, cite hairer2006
   "Sharp mean-square stability threshold σ² < 2λ for multiplicative stochastic heat mode"
   (relation := adapted)]

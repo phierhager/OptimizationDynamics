@@ -381,7 +381,8 @@ private lemma loomis_whitney_step (n : ℕ)
 
 /-- **Unconditional `d`-Dimensional Loomis–Whitney Inequality** (`d = n + 2 ≥ 2`):
 for any nonnegative measurable functions `g : Fin (n + 2) → (Fin (n + 1) → ℝ) → ℝ≥0∞`:
-`∫⁻ x, ∏ i, g i (i.removeNth x) ≤ ∏ i, (∫⁻ y, g i y ^ (n + 1)) ^ (n + 1)⁻¹`. -/
+`∫⁻ x, ∏ i, g i (i.removeNth x) ≤ ∏ i, (∫⁻ y, g i y ^ (n + 1)) ^ (n + 1)⁻¹`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 5.6.1, Theorem 1 (Loomis–Whitney / GNS)"
   (relation := adapted)]
 theorem loomis_whitney_lintegral (n : ℕ)
@@ -490,7 +491,8 @@ lemma abs_le_half_lintegral_partialDeriv {d : ℕ} {u : (Fin d → ℝ) → ℝ}
 
 /-- **Sharp `p = 1` Gagliardo–Nirenberg–Sobolev Inequality** (ALL `d = n + 2 ≥ 2`):
 `(∫⁻ x, ‖u x‖ₑ ^ (d / (d - 1))) ^ ((d - 1) / d) ≤
-  (1 / 2) * ∏ i : Fin d, (∫⁻ x, ‖partialDeriv u i x‖ₑ) ^ (1 / d)`. -/
+  (1 / 2) * ∏ i : Fin d, (∫⁻ x, ‖partialDeriv u i x‖ₑ) ^ (1 / d)`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 5.6.1, Theorem 1 (Gagliardo–Nirenberg–Sobolev)"
   (relation := adapted)]
 theorem gns_p1_lintegral {n : ℕ} {u : (Fin (n + 2) → ℝ) → ℝ}
@@ -576,7 +578,8 @@ theorem gns_p1_lintegral {n : ℕ} {u : (Fin (n + 2) → ℝ) → ℝ}
           Finset.prod_const, Finset.card_univ, Fintype.card_fin, ← ENNReal.rpow_natCast,
           ← ENNReal.rpow_mul, inv_mul_cancel₀ hd_pos.ne', ENNReal.rpow_one]
 
-/-- **Sharp `p = 1` Gagliardo–Nirenberg–Sobolev AM–GM corollary** (`C = 1 / (2 * d)`). -/
+/-- **Sharp `p = 1` Gagliardo–Nirenberg–Sobolev AM–GM corollary** (`C = 1 / (2 * d)`).
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 9.9, Gagliardo–Nirenberg–Sobolev inequality"
   (relation := adapted)]
 theorem gns_p1_sum_le {n : ℕ} {u : (Fin (n + 2) → ℝ) → ℝ}
@@ -690,7 +693,8 @@ set_option maxHeartbeats 400000 in
 for any compactly supported `C¹` `u : (Fin d → ℝ) → ℝ` and `1 < p < d`, with
 `p* = d * p / (d - p)` and `γ = p * (d - 1) / (d - p)`:
 **`(∫⁻ x, ‖u x‖ₑ ^ p*) ^ p*⁻¹ ≤
-  ENNReal.ofReal (γ / (2 * d)) * ∑ i : Fin d, (∫⁻ x, ‖partialDeriv u i x‖ₑ ^ p) ^ p⁻¹`!** -/
+  ENNReal.ofReal (γ / (2 * d)) * ∑ i : Fin d, (∫⁻ x, ‖partialDeriv u i x‖ₑ ^ p) ^ p⁻¹`!**
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 5.6.1, Theorem 1 (Gagliardo–Nirenberg–Sobolev)"
   (relation := adapted)]
 theorem gns_lp_lintegral {n : ℕ} {p : ℝ}

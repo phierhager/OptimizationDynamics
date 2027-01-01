@@ -132,7 +132,8 @@ private lemma exp_markov_real_le {Ω : Type*} [MeasurableSpace Ω]
 /-! ### 1. Universal Data-Processing Inequalities (KL & Csiszár `f`-divergences) -/
 
 /-- **KL data-processing inequality under measurable maps** on arbitrary measurable spaces,
-deduced directly from `donsker_varadhan_kl_eq`. -/
+deduced directly from `donsker_varadhan_kl_eq`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (KL data-processing inequality under measurable maps)" (relation := adapted)]
 theorem klDiv_data_processing_map {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
@@ -206,7 +207,8 @@ private lemma integral_bind_of_bounded {Ω Ω' : Type*} [MeasurableSpace Ω] [Me
   linarith
 
 /-- **KL data-processing inequality under ANY Markov kernel `κ : Kernel Ω Ω'`**
-(proved directly from `donsker_varadhan_kl_eq` + pointwise Jensen; handles `∞` automatically!). -/
+(proved directly from `donsker_varadhan_kl_eq` + pointwise Jensen; handles `∞` automatically!).
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (KL data-processing inequality under Markov kernels)" (relation := adapted)]
 theorem klDiv_data_processing_kernel {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
@@ -294,7 +296,8 @@ theorem klDiv_data_processing_kernel {Ω Ω' : Type*} [MeasurableSpace Ω] [Meas
 def fDiv {Ω : Type*} [MeasurableSpace Ω] (f : ℝ → ℝ) (ν μ : Measure Ω) : ℝ :=
   ∫ x, f (ν.rnDeriv μ x).toReal ∂μ
 
-/-- **Nonnegativity of Csiszár `f`-divergence** via Jensen's inequality (`f 1 = 0`). -/
+/-- **Nonnegativity of Csiszár `f`-divergence** via Jensen's inequality (`f 1 = 0`).
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Nonnegativity of Csiszár f-divergences)" (relation := adapted)]
 theorem fDiv_nonneg {Ω : Type*} [MeasurableSpace Ω]
@@ -311,7 +314,8 @@ theorem fDiv_nonneg {Ω : Type*} [MeasurableSpace Ω]
   rwa [h1, hf1] at hj
 
 /-- **Csiszár `f`-divergence data-processing inequality** under any measurable map `T : Ω → Ω'`
-(reusing Mathlib's `ConvexOn.comp_rnDeriv_map_le` + `ConvexOn.integrable_comp_rnDeriv_map`!). -/
+(reusing Mathlib's `ConvexOn.comp_rnDeriv_map_le` + `ConvexOn.integrable_comp_rnDeriv_map`!).
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Data-processing inequality for Csiszár f-divergences)" (relation := adapted)]
 theorem fDiv_data_processing_map {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
@@ -505,7 +509,8 @@ private lemma integrable_coord_variance {n : ℕ} {X : Fin n → Type*} [∀ i, 
   linarith [sq_nonneg (∫ y, f (Function.update x i y) ∂(μ i))]
 
 /-- **Unconditional Efron–Stein variance inequality** on `Measure.pi (fun i : Fin n ↦ μ i)`
-for ANY measurable spaces `X i`, ANY probability measures `μ i`, and ANY `f ∈ L²(Measure.pi μ)`. -/
+for ANY measurable spaces `X i`, ANY probability measures `μ i`, and ANY `f ∈ L²(Measure.pi μ)`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Efron–Stein variance inequality on product spaces)" (relation := adapted)]
 theorem efron_stein_pi : ∀ {n : ℕ} {X : Fin n → Type*} [∀ i, MeasurableSpace (X i)]
@@ -734,7 +739,8 @@ theorem muEnt_prod_le {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
 
 /-- **Unconditional entropy subadditivity on `Measure.pi (fun i : Fin n ↦ μ i)`**
 for arbitrary measurable spaces `X i`, probability measures `μ i`, and bounded strictly positive
-measurable `f` (zero `Fintype` assumption!). -/
+measurable `f` (zero `Fintype` assumption!).
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Subadditivity of entropy on product probability spaces)"
   (relation := adapted)]
@@ -841,7 +847,8 @@ theorem entropy_subadditive_pi : ∀ {n : ℕ} {X : Fin n → Type*} [∀ i, Mea
             exact (integral_congr_ae (ae_of_all _ (hupd_s i))).symm
     rw [hent_eq, Fin.sum_univ_succ]; linarith
 
-/-- **Dimension-free Gross LSI tensorization** on `Measure.pi (fun i : Fin n ↦ μ i)`. -/
+/-- **Dimension-free Gross LSI tensorization** on `Measure.pi (fun i : Fin n ↦ μ i)`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Dimension-free tensorization of the log-Sobolev inequality)"
   (relation := adapted)]
@@ -937,7 +944,8 @@ private lemma mcdiarmid_prod_mgf_le {α β : Type*} [MeasurableSpace α] [Measur
         mul_le_mul_of_nonneg_right hmgf_g (Real.exp_pos _).le
     _ = Real.exp (lam ^ 2 * (c₁ ^ 2 / 4 + v₂) / 2) := by rw [← Real.exp_add]; congr 1; ring
 
-/-- **Unconditional McDiarmid MGF bound** on `Measure.pi (fun i : Fin n ↦ μ i)`. -/
+/-- **Unconditional McDiarmid MGF bound** on `Measure.pi (fun i : Fin n ↦ μ i)`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (McDiarmid bounded-differences MGF inequality)" (relation := adapted)]
 theorem mcdiarmid_mgf_le : ∀ {n : ℕ} {X : Fin n → Type*} [∀ i, MeasurableSpace (X i)]
@@ -1027,7 +1035,8 @@ theorem mcdiarmid_mgf_le : ∀ {n : ℕ} {X : Fin n → Type*} [∀ i, Measurabl
         (fun i ↦ hc i.succ) (hdt a) l).2.trans_eq (congrArg Real.exp (by ring)))
       lam).trans_eq (congrArg Real.exp (by ring))
 
-/-- **Unconditional McDiarmid one-sided tail inequality**. -/
+/-- **Unconditional McDiarmid one-sided tail inequality**.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (McDiarmid bounded-differences tail inequality)" (relation := adapted)]
 theorem mcdiarmid_tail_le {n : ℕ} {X : Fin n → Type*} [∀ i, MeasurableSpace (X i)]
@@ -1101,7 +1110,8 @@ theorem mcdiarmid_transport_entropy {n : ℕ} {X : Fin n → Type*} [∀ i, Meas
 
 /-! ### 5. Unconditional Herbst's Argument (`Log-Sobolev ⇒ Sub-Gaussian MGF, Tail & T₁`) -/
 
-/-- **Unconditional Herbst's argument** on any `[MeasurableSpace Ω]`. -/
+/-- **Unconditional Herbst's argument** on any `[MeasurableSpace Ω]`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Herbst argument: log-Sobolev implies sub-Gaussian MGF)" (relation := adapted)]
 theorem herbst_mgf_le {Ω : Type*} [MeasurableSpace Ω]
@@ -1229,7 +1239,8 @@ theorem herbst_mgf_le {Ω : Type*} [MeasurableSpace Ω]
         rw [div_mul_cancel₀ _ hl0] at this; linarith
   exact (Real.exp_log (hZ_pos lam)).symm.trans_le (Real.exp_le_exp.mpr hΛ_le)
 
-/-- **Herbst sub-Gaussian tail bound**. -/
+/-- **Herbst sub-Gaussian tail bound**.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Herbst sub-Gaussian tail bound)" (relation := adapted)]
 theorem herbst_subgaussian_tail {Ω : Type*} [MeasurableSpace Ω]
@@ -1257,7 +1268,8 @@ theorem herbst_subgaussian_tail {Ω : Type*} [MeasurableSpace Ω]
     _ = Real.exp (-t ^ 2 / (2 * c)) := by
         rw [← Real.exp_add]; congr 1; dsimp only [lam]; field_simp [hc.ne']; ring
 
-/-- **Herbst transport-entropy inequality** (`Log-Sobolev ⇒ T₁`). -/
+/-- **Herbst transport-entropy inequality** (`Log-Sobolev ⇒ T₁`).
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Herbst transport-entropy inequality from log-Sobolev)" (relation := adapted)]
 theorem herbst_transport_entropy {Ω : Type*} [MeasurableSpace Ω]

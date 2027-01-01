@@ -880,7 +880,8 @@ theorem pdValue_terminal {T : ℝ} {U : Type*} [Nonempty U] (S : PathControlSyst
 
 /-- **Path-Dependent Dynamic Programming Principle (DPP)**:
 for every `0 ≤ t ≤ τ ≤ T` and every path `ω`,
-`V(t, ω) = sup_u (∫_t^τ f(s, X^{t,ω,u}, u_s) ds + V(τ, X^{t,ω,u}))`! -/
+`V(t, ω) = sup_u (∫_t^τ f(s, X^{t,ω,u}, u_s) ds + V(τ, X^{t,ω,u}))`!
+Adapted from [dupire2009]; differs from the cited statement in formalization scope. -/
 @[main_result, cite dupire2009 "Functional Itô calculus, dynamic programming" (relation := adapted)]
 theorem pd_dpp {T : ℝ} {U : Type*} [Nonempty U] (S : PathControlSystem T U)
     {t τ : ℝ} (ht0 : 0 ≤ t) (htτ : t ≤ τ) (hτT : τ ≤ T) (ω : ℝ → ℝ) :
@@ -1047,7 +1048,8 @@ def IsPDViscSol (T : ℝ) (H : ℝ → (ℝ → ℝ) → ℝ → ℝ → ℝ) (u
 /-- **Path-Dependent Classical Verification Theorem**:
 if `φ` satisfies the functional Dynkin/FTC identity along every admissible control flow `u`
 with super-solution HJB inequality `-∂_t φ - H(t, ω, ∂_ω φ, ∂_{ωω} φ) ≥ 0` and terminal bound
-`φ(T, ω) ≥ g(ω)`, then **`pdValue S t ω ≤ φ t ω`** everywhere on `[0, T] × Λ_T`! -/
+`φ(T, ω) ≥ g(ω)`, then **`pdValue S t ω ≤ φ t ω`** everywhere on `[0, T] × Λ_T`!
+Adapted from [dupire2009]; differs from the cited statement in formalization scope. -/
 @[main_result, cite dupire2009 "Functional Itô formula & verification" (relation := adapted)]
 theorem pd_verification {T : ℝ} {U : Type*} [Nonempty U]
     (S : PathControlSystem T U) (b σ : ℝ → (ℝ → ℝ) → U → ℝ)
@@ -1094,7 +1096,8 @@ theorem pd_verification {T : ℝ} {U : Type*} [Nonempty U]
 
 /-- **Abstract Viscosity HJB Lemma** (from DPP + assumed generator limit `h_dynkin_right` and
 uniform upper bound `h_super_unif`; see `parabolic_comparison_compact` and
-`pd_comparison_of_exists_max` for unconditional optimality derivations). -/
+`pd_comparison_of_exists_max` for unconditional optimality derivations).
+Adapted from [ektz2014]; differs from the cited statement in formalization scope. -/
 @[main_result, cite ektz2014 "Section 3, viscosity solution definition" (relation := adapted)]
 theorem pd_value_isViscSol_of_generator {T : ℝ} {U : Type*} [Nonempty U]
     (S : PathControlSystem T U) (b σ : ℝ → (ℝ → ℝ) → U → ℝ)
@@ -1228,7 +1231,8 @@ directly from `IsMaxOn`, `hu`, and `hv` via `bumpPath` and `stopPath` — ZERO a
 derivative optimality conditions!):
 requires only that `u, v ∈ IsDupireC12 T` have `∂_ω (u - v)` differentiable along the vertical
 fiber `bumpPath t₀ · ω₀`, satisfy the PDE inequalities and `u(T, ·) ≤ v(T, ·)`, and that the
-parabolically shifted difference `u - v - ε (T - t)` attains a global maximum on `[0, T] × Λ_T`. -/
+parabolically shifted difference `u - v - ε (T - t)` attains a global maximum on `[0, T] × Λ_T`.
+Adapted from [ektz2014]; differs from the cited statement in formalization scope. -/
 @[main_result, cite ektz2014 "Sections 4 & 6, comparison principle" (relation := adapted)]
 theorem pd_comparison_of_exists_max {T : ℝ}
     {H : ℝ → (ℝ → ℝ) → ℝ → ℝ → ℝ} {u v : ℝ → (ℝ → ℝ) → ℝ}
@@ -1373,7 +1377,8 @@ theorem pd_unique_of_exists_max {T : ℝ}
 (proves maximizer existence via `IsCompact.exists_isMaxOn` AND derives all three optimality
 conditions — ZERO `hmax`, ZERO `hdx`/`hdxx`/`hdt`!):
 for Markovian functionals `u(t, ω) = U(t, ω t)`, `v(t, ω) = V(t, ω t)` with `U ≤ V` on the
-parabolic boundary `({T} × [a, b]) ∪ ([0, T] × {a, b})`. -/
+parabolic boundary `({T} × [a, b]) ∪ ([0, T] × {a, b})`.
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992 "Section 8, Theorem 8.2" (relation := adapted)]
 theorem parabolic_comparison_compact {T a b : ℝ} (hT : 0 ≤ T) (hab : a ≤ b)
     {H : ℝ → ℝ → ℝ → ℝ → ℝ}
@@ -1533,9 +1538,10 @@ private lemma hasSum_eighth_pow_pd : HasSum (fun n : ℕ ↦ (1 / 8 : ℝ) ^ n) 
 /-- **Explicit Quadratic Borwein–Preiss Variational Principle** (Borwein–Preiss 1987, Thm. 2.6)
 on any closed subset `S` of a complete real inner product space `H`, tailored for upper
 semicontinuous maximization with explicit centers `z n ∈ S` and geometric weights
-`c n = (8 * ε / δ ^ 2) * (1 / 2) ^ (n + 1)`. -/
+`c n = (8 * ε / δ ^ 2) * (1 / 2) ^ (n + 1)`.
+Adapted from [borwein1987]; differs from the cited statement in formalization scope. -/
 @[main_result, cite borwein1987 "Theorem 2.6, smooth quadratic variational principle"
-  (relation := adapted)]
+  (relation := adapted), nolint unusedArguments]
 theorem borwein_preiss_quadratic {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [CompleteSpace H]
     {S : Set H} (hS : IsClosed S) {f : H → ℝ} {M ε δ : ℝ} {x₀ : H}
@@ -2946,7 +2952,8 @@ lemma IsL2Invariant.eq_repPathL2 {T : ℝ} {u : ℝ → (ℝ → ℝ) → ℝ} (
 /-- **Second-Order Path-Dependent Comparison (viscosity subsolution vs classical supersolution),
 ZERO `hmax`!** Uses `borwein_preiss_quadratic` on the closed causal cone `causalL2 T` inside the
 infinite-dimensional Hilbert space `ℝ × ℝ × L²([0, T], ℝ)` to produce a smooth Dupire `C^{1,2}`
-quadratic perturbation `quadPen` whose derivatives `∂_t, ∂_ω, ∂_{ωω}` all vanish as `ρ → 0⁺`. -/
+quadratic perturbation `quadPen` whose derivatives `∂_t, ∂_ω, ∂_{ωω}` all vanish as `ρ → 0⁺`.
+Adapted from [ektz2014]; differs from the cited statement in formalization scope. -/
 @[main_result, cite ektz2014 "Sections 4 & 5, partial comparison principle" (relation := adapted)]
 theorem pd_visc_vs_classical_comparison_no_hmax {T M L_p L_q : ℝ} (hT : 0 ≤ T)
     (hLp : 0 ≤ L_p) (hLq : 0 ≤ L_q)
@@ -3195,7 +3202,8 @@ theorem pd_visc_vs_classical_comparison_no_hmax {T M L_p L_q : ℝ} (hT : 0 ≤ 
   linarith [hε_pos]
 
 /-- **Symmetric Second-Order Path-Dependent Comparison (classical subsolution vs viscosity
-supersolution), ZERO `hmax`!** -/
+supersolution), ZERO `hmax`!**
+Adapted from [ektz2014]; differs from the cited statement in formalization scope. -/
 @[main_result, cite ektz2014 "Sections 4 & 5, partial comparison principle" (relation := adapted)]
 theorem pd_classical_vs_visc_comparison_no_hmax {T M L_p L_q : ℝ} (hT : 0 ≤ T)
     (hLp : 0 ≤ L_p) (hLq : 0 ≤ L_q)
@@ -3281,7 +3289,8 @@ theorem pd_classical_vs_visc_comparison_no_hmax {T M L_p L_q : ℝ} (hT : 0 ≤ 
   intro t ht ω hω; linarith [hres t ht ω hω]
 
 /-- **Second-Order Path-Dependent Classical Comparison with ZERO `hmax` and ZERO assumed
-optimality conditions** (corollary of `pd_visc_vs_classical_comparison_no_hmax`). -/
+optimality conditions** (corollary of `pd_visc_vs_classical_comparison_no_hmax`).
+Adapted from [ektz2014]; differs from the cited statement in formalization scope. -/
 @[main_result, cite ektz2014 "Sections 4 & 6, comparison principle" (relation := adapted)]
 theorem pd_comparison_no_hmax {T M L_p L_q : ℝ} (hT : 0 ≤ T)
     (hLp : 0 ≤ L_p) (hLq : 0 ≤ L_q)
@@ -3804,7 +3813,8 @@ set_option maxHeartbeats 400000 in
 for arbitrary bounded `L²`-u.s.c. viscosity subsolutions `u` and bounded `L²`-l.s.c. viscosity
 supersolutions `v` of `-∂_t u - H(t, ω, ∂_ω u) = 0` on `[0, T] × Λ_T`, proves `u ≤ v`
 everywhere by doubling variables on `WithLp 2 (StatePathL2 T × StatePathL2 T)` and applying
-`borwein_preiss_quadratic`. -/
+`borwein_preiss_quadratic`.
+Adapted from [ektz2014]; differs from the cited statement in formalization scope. -/
 @[main_result, cite ektz2014 "Sections 4 & 6, comparison principle" (relation := adapted)]
 theorem pd_visc_comparison_first_order_no_hmax {T M L_p L_H : ℝ} (hT : 0 ≤ T)
     (hM : 0 ≤ M) (hLp : 0 ≤ L_p) (hLH : 0 ≤ L_H)
@@ -4339,7 +4349,8 @@ private lemma bddAbove_abs_stopPath_diff {t s : ℝ} (ht : 0 ≤ t) (hs : t ≤ 
 for arbitrary bounded u.s.c. `U` and bounded l.s.c. `V` on `[0, T] × [a, b]` whose lifts
 `u(t, ω) = U(t, ω t)` and `v(t, ω) = V(t, ω t)` satisfy `IsPDViscSubBdd` / `IsPDViscSuperBdd`,
 proves `U t x ≤ V t x` for all `t ∈ (0, T]`, `x ∈ [a, b]` directly via
-`GeneralParabolicCrandallIshii.parabolic_comparison_no_hCI_usc`. -/
+`GeneralParabolicCrandallIshii.parabolic_comparison_no_hCI_usc`.
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992 "Section 8, Theorem 8.2" (relation := adapted)]
 theorem pd_visc_comparison_markovian_compact {T a b M : ℝ} (hT : 0 < T) (_hab : a ≤ b)
     (hM : 0 ≤ M)
@@ -4640,7 +4651,8 @@ Comparison**: for arbitrary bounded u.s.c. `U(t, y, x)` and bounded l.s.c. `V(t,
 satisfy `IsPDViscSubBddL2` / `IsPDViscSuperBddL2` for `-∂_t u - H₀(t, ∫₀ᵗ ω, ω t, ∂_ω u, ∂_{ωω} u)`,
 proves `U t y x ≤ V t y x` on `(0, T] × [c, d] × [a, b]` with **ZERO `hmax`, ZERO `C^{1,2}`, and
 ZERO `hCI`**, by lifting to `-U_t - x U_y - H₀(t, y, x, U_x, U_{xx})` via
-`GeneralParabolicCrandallIshii.parabolic_comparison_no_hCI_usc`! -/
+`GeneralParabolicCrandallIshii.parabolic_comparison_no_hCI_usc`!
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992 "Section 8, Theorem 8.2" (relation := adapted)]
 theorem pd_visc_comparison_runInt_compact {T a b c d M : ℝ} (hT : 0 < T)
     (_hab : a ≤ b) (_hcd : c ≤ d) (hM : 0 ≤ M)

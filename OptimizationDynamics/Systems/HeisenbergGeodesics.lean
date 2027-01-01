@@ -106,7 +106,8 @@ noncomputable def heisX₁ (p : Fin 3 → ℝ) : Fin 3 → ℝ := ![1, 0, -p 1 /
 noncomputable def heisX₂ (p : Fin 3 → ℝ) : Fin 3 → ℝ := ![0, 1, p 0 / 2]
 
 /-- **Exact step-2 Lie bracket:** `[X₁, X₂](p) = (0, 0, 1)` everywhere on `ℝ³`
-(matching `fderiv ℝ V p (U p) - fderiv ℝ U p (V p)`). -/
+(matching `fderiv ℝ V p (U p) - fderiv ℝ U p (V p)`).
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998 "Chapter 4, Heisenberg Lie bracket and step-2 bracket generation"
   (relation := adapted)]
 theorem heis_lieBracket_eq (p : Fin 3 → ℝ) :
@@ -206,7 +207,8 @@ theorem isHorizCurve_carnotDil (lam : ℝ) {x y z u₁ u₂ : ℝ → ℝ}
      exact (by ring : lam ^ 2 * ((x t * u₂ t - y t * u₁ t) / 2) =
        (lam * x t * (lam * u₂ t) - lam * y t * (lam * u₁ t)) / 2) ▸ hd⟩
 
-/-- **Exact Cauchy–Schwarz energy–length inequality:** `L(γ)² ≤ 2 * T * E(γ)`. -/
+/-- **Exact Cauchy–Schwarz energy–length inequality:** `L(γ)² ≤ 2 * T * E(γ)`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 10, Cauchy–Schwarz energy–length inequality"
   (relation := adapted)]
 theorem energy_length_cs {u₁ u₂ : ℝ → ℝ} {T : ℝ} (hT : 0 < T)
@@ -248,7 +250,8 @@ theorem energy_length_cs {u₁ u₂ : ℝ → ℝ} {T : ℝ} (hT : 0 < T)
 /-- **Exact `2π`-periodic complex Wirtinger inequality (via Mathlib's Parseval identity):**
 for any `C¹` `2π`-periodic complex curve `w : ℝ → ℂ` (`w (2π) = w 0`), letting
 `c₀ := fourierCoeffOn Real.two_pi_pos w 0` be its mean,
-**`∫₀^{2π} ‖w(t) - c₀‖² dt ≤ ∫₀^{2π} ‖w'(t)‖² dt`!** -/
+**`∫₀^{2π} ‖w(t) - c₀‖² dt ≤ ∫₀^{2π} ‖w'(t)‖² dt`!**
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 10, Wirtinger inequality via Fourier Parseval identity"
   (relation := adapted)]
 theorem wirtinger_complex_ineq {w w' : ℝ → ℂ}
@@ -358,7 +361,8 @@ theorem wirtinger_complex_ineq {w w' : ℝ → ℂ}
 
 /-- **Exact Heisenberg isoperimetric energy bound (Hurwitz–Wirtinger):**
 for ANY `C¹` `2π`-periodic horizontal loop `(x, y, z)` in `ℍ³` with `z 0 = 0`,
-**`|z (2π)| ≤ horizEnergy u₁ u₂ (2π)`** (equivalently `4π |z (2π)| ≤ 2 T E(γ)` on `T = 2π`)! -/
+**`|z (2π)| ≤ horizEnergy u₁ u₂ (2π)`** (equivalently `4π |z (2π)| ≤ 2 T E(γ)` on `T = 2π`)!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 10, Heisenberg isoperimetric lower bound"
   (relation := adapted)]
 theorem heis_isoperimetric_energy_bound {x y z u₁ u₂ : ℝ → ℝ}
@@ -492,15 +496,19 @@ section NormalGeodesicsAndCutLocus
 noncomputable def heisCircleX (z φ t : ℝ) : ℝ :=
   Real.sqrt (z / Real.pi) * (Real.cos (t + φ) - Real.cos φ)
 
+/-- `y`-coordinate of a Heisenberg sub-Riemannian geodesic. -/
 noncomputable def heisCircleY (z φ t : ℝ) : ℝ :=
   Real.sqrt (z / Real.pi) * (Real.sin (t + φ) - Real.sin φ)
 
+/-- `z`-coordinate of a Heisenberg sub-Riemannian geodesic. -/
 noncomputable def heisCircleZ (z t : ℝ) : ℝ :=
   (z / (2 * Real.pi)) * (t - Real.sin t)
 
+/-- First control component of a Heisenberg geodesic. -/
 noncomputable def heisCircleU₁ (z φ t : ℝ) : ℝ :=
   -Real.sqrt (z / Real.pi) * Real.sin (t + φ)
 
+/-- Second control component of a Heisenberg geodesic. -/
 noncomputable def heisCircleU₂ (z φ t : ℝ) : ℝ :=
   Real.sqrt (z / Real.pi) * Real.cos (t + φ)
 
@@ -508,7 +516,8 @@ noncomputable def heisCircleU₂ (z φ t : ℝ) : ℝ :=
 for every `z > 0` and every phase `φ : ℝ`, the circle `(heisCircleX z φ, heisCircleY z φ,
 heisCircleZ z)` is a horizontal curve starting at `(0, 0, 0)`, reaching **`(0, 0, z)`** at
 `t = 2π`, with exact length **`2 √(π z)`** and exact energy **`z`**, globally minimizing energy
-among ALL `C¹` `2π`-periodic horizontal loops! -/
+among ALL `C¹` `2π`-periodic horizontal loops!
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998
   "Chapter 4, Exact sub-Riemannian geodesics on the Heisenberg group" (relation := adapted)]
 theorem heis_vertical_circle_geodesic {z : ℝ} (hz : 0 < z) (φ : ℝ) :
@@ -623,7 +632,8 @@ section AbnormalExtremals
 for any `C¹` horizontal curve with nonzero control `(u₁ t, u₂ t) ≠ (0, 0)`, if the constant
 covector `(p_x, p_y, p_z)` annihilates both horizontal vector fields identically
 (`p_x - ½ p_z y(t) = 0` and `p_y + ½ p_z x(t) = 0` for all `t`), then
-**`p_x = 0 ∧ p_y = 0 ∧ p_z = 0`**! -/
+**`p_x = 0 ∧ p_y = 0 ∧ p_z = 0`**!
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998
   "Chapter 4, Absence of nontrivial abnormal extremals in the Heisenberg group"
   (relation := adapted)]
@@ -659,7 +669,8 @@ theorem heis_no_nontrivial_abnormal {x y z u₁ u₂ : ℝ → ℝ}
 /-- **Martinet distribution in `ℝ³` admits a nontrivial abnormal extremal (sharp contrast!):**
 for `x' = u₁, y' = u₂, z' = ½ x² u₂`, the straight line `γ*(t) = (0, t, 0)` (`u₁ ≡ 0, u₂ ≡ 1`)
 satisfies ALL abnormal Pontryagin Maximum Principle equations with the nonzero constant covector
-**`p = (0, 0, 1) ≠ 0`**! -/
+**`p = (0, 0, 1) ≠ 0`**!
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998
   "Chapter 4, Nontrivial abnormal extremal of the Martinet distribution" (relation := adapted)]
 theorem martinet_nontrivial_abnormal :

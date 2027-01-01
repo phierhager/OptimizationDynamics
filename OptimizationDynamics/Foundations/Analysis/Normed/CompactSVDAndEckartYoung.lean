@@ -311,7 +311,8 @@ lemma leftSingBasis_apply_coe (T : H₁ →L[𝕜] H₂) (hT : IsCompactOperator
 
 /-- **Compact Singular Value Decomposition (Schmidt 1907)**:
 for any compact operator `T : H₁ →L[𝕜] H₂` between arbitrary complete Hilbert spaces over `𝕜`
-(`[RCLike 𝕜]`, zero separability assumption). Adapts [brezis2011], §6.3, and [evans2010], §D.6. -/
+(`[RCLike 𝕜]`, zero separability assumption). Adapts [brezis2011], §6.3, and [evans2010], §D.6.
+Adapted; differs from [brezis2011] in formalization scope. -/
 @[main_result, cite brezis2011 "Ch. 6 (Compact SVD / Schmidt expansion)" (relation := adapted)]
 theorem compact_svd (T : H₁ →L[𝕜] H₂) (hT : IsCompactOperator T) :
     let I := singIdx T hT
@@ -463,7 +464,7 @@ def polarIsom (T : H₁ →L[𝕜] H₂) (hT : IsCompactOperator T) : H₁ →L[
 Hilbert spaces over `𝕜` (`[RCLike 𝕜]`): there exists a unique partial isometry
 `U : H₁ →L[𝕜] H₂` satisfying `T = U ∘ |T|`, `U|_{ker T} = 0`, isometric on `(ker T)ᗮ`,
 `U† U = P_{(ker T)ᗮ}`, and `U U† = P_{closure (range T)}`.
-Adapts [brezis2011], Ch. 6. -/
+Adapts [brezis2011], Ch. 6. Adapted; differs from [brezis2011] in formalization scope. -/
 @[main_result, cite brezis2011 "Ch. 6 (Polar decomposition of compact operators)"
   (relation := adapted)]
 theorem polar_decomposition {T : H₁ →L[𝕜] H₂} (hT : IsCompactOperator T) :
@@ -983,7 +984,8 @@ lemma singValSeq_le_norm_sub_of_rank_le (T : H₁ →L[𝕜] H₂) (hT : IsCompa
     nlinarith [singValSeq_nonneg T hT k, norm_nonneg (T y), norm_nonneg (T - A)]
 
 /-- **Eckart–Young–Mirsky Theorem (Operator Norm)**: the rank-`≤ k` truncated SVD attains the
-exact best approximation error `singValSeq T hT k` among all bounded operators of rank `≤ k`. -/
+exact best approximation error `singValSeq T hT k` among all bounded operators of rank `≤ k`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Ch. 6 (Best finite-rank approximation)" (relation := adapted)]
 theorem eckart_young_opNorm (T : H₁ →L[𝕜] H₂) (hT : IsCompactOperator T) (k : ℕ) :
     FiniteDimensional 𝕜 (LinearMap.range (truncSVD T hT k).toLinearMap) ∧
@@ -996,7 +998,8 @@ theorem eckart_young_opNorm (T : H₁ →L[𝕜] H₂) (hT : IsCompactOperator T
     norm_sub_truncSVD T hT k, fun A hfd hrk ↦ singValSeq_le_norm_sub_of_rank_le T hT A hfd hrk⟩
 
 /-- **Approximation-number characterization of singular values**:
-`σ_k(T) = ⨅ {A // rank A ≤ k}, ‖T - A‖` for every `k : ℕ`. -/
+`σ_k(T) = ⨅ {A // rank A ≤ k}, ‖T - A‖` for every `k : ℕ`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Ch. 6 (Approximation numbers)" (relation := adapted)]
 theorem singVal_eq_inf_rank_le (T : H₁ →L[𝕜] H₂) (hT : IsCompactOperator T) (k : ℕ) :
     singValSeq T hT k =
@@ -1091,7 +1094,7 @@ theorem isCompactOperator_adjoint {T : H₁ →L[𝕜] H₂} (hT : IsCompactOper
 
 /-- **Weyl / Ky Fan Singular Value Perturbation Inequality**:
 `|singValSeq T hT k - singValSeq S hS k| ≤ ‖T - S‖` for ALL compact `T, S : H₁ →L[𝕜] H₂` and
-ALL `k : ℕ`. -/
+ALL `k : ℕ`. Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Ch. 6 (Singular value stability)" (relation := adapted)]
 theorem weyl_singVal_diff_le (T S : H₁ →L[𝕜] H₂) (hT : IsCompactOperator T)
     (hS : IsCompactOperator S) (k : ℕ) :
@@ -1217,7 +1220,8 @@ lemma hsNormSqENN_eq_tsum_singIdx (T : H₁ →L[𝕜] H₂) (hT : IsCompactOper
     rw [singValSeq_eq_singVal T hT i]
 
 /-- **Basis Independence of the Hilbert–Schmidt Norm**: for ANY `HilbertBasis ι 𝕜 H₁` (even
-uncountable), `∑' α : ι, ENNReal.ofReal (‖T (b α)‖ ^ 2) = hsNormSqENN T hT`. -/
+uncountable), `∑' α : ι, ENNReal.ofReal (‖T (b α)‖ ^ 2) = hsNormSqENN T hT`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Ch. 6 (Hilbert–Schmidt norm)" (relation := adapted)]
 theorem hsNormSqENN_eq_tsum_basis {ι : Type*} (b : HilbertBasis ι 𝕜 H₁)
     (T : H₁ →L[𝕜] H₂) (hT : IsCompactOperator T) :
@@ -1324,7 +1328,8 @@ for any compact operator `T : H₁ →L[𝕜] H₂` and any `k : ℕ`:
 3. Every bounded operator `A` with `rank A ≤ k` satisfies
    `∑' j, (σ_{k+j}(T))² ≤ hsNormSqENN (T - A)`.
 
-Adapts the Eckart–Young–Mirsky theorem ([brezis2011], Ch. 6). -/
+Adapts the Eckart–Young–Mirsky theorem ([brezis2011], Ch. 6).
+Adapted; differs from [brezis2011] in formalization scope. -/
 @[main_result, cite brezis2011 "Ch. 6 (Best finite-rank approximation in HS norm)"
   (relation := adapted)]
 theorem eckart_young_hilbertSchmidt (T : H₁ →L[𝕜] H₂) (hT : IsCompactOperator T) (k : ℕ) :

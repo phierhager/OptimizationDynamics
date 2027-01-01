@@ -65,8 +65,11 @@ section TriangleRT0
 `σ(x, y) = (a + c * x, b + c * y)`. -/
 @[ext]
 structure RT0Tri where
+  /-- Constant coefficient of the `RT₀` vector field. -/
   a : ℝ
+  /-- Linear `x`-coefficient of the `RT₀` vector field. -/
   b : ℝ
+  /-- Linear `y`-coefficient of the `RT₀` vector field. -/
   c : ℝ
 
 /-- Pointwise evaluation `σ(x, y) = (a + c x, b + c y)`. -/
@@ -77,7 +80,8 @@ def RT0Tri.eval (σ : RT0Tri) (x y : ℝ) : ℝ × ℝ :=
 def RT0Tri.div (σ : RT0Tri) : ℝ := 2 * σ.c
 
 /-- **Exact partial-derivative divergence identity** on `K̂`:
-`∂_x σ₁(x, y) = c`, `∂_y σ₂(x, y) = c`, and `∂_x σ₁ + ∂_y σ₂ = 2 c`. -/
+`∂_x σ₁(x, y) = c`, `∂_y σ₂(x, y) = c`, and `∂_x σ₁ + ∂_y σ₂ = 2 c`.
+Adapted from [boffi2013]; differs from the cited statement in formalization scope. -/
 @[main_result, cite boffi2013 "Section 2.3.1, RT_0 divergence" (relation := adapted)]
 theorem RT0Tri.div_hasDerivAt (σ : RT0Tri) (x y : ℝ) :
     HasDerivAt (fun t ↦ (σ.eval t y).1) σ.c x ∧
@@ -136,7 +140,8 @@ def rt0TriInterp (f : Fin 3 → ℝ) : RT0Tri :=
   ⟨-f 1, -f 0, f 0 + f 1 + f 2⟩
 
 /-- **Exact unisolvence** of `(Φ₀, Φ₁, Φ₂)` on `RT0Tri`:
-`rt0TriInterp ∘ fluxVec = id` and `fluxVec ∘ rt0TriInterp = id`! -/
+`rt0TriInterp ∘ fluxVec = id` and `fluxVec ∘ rt0TriInterp = id`!
+Adapted from [boffi2013]; differs from the cited statement in formalization scope. -/
 @[main_result, cite boffi2013 "Section 2.3.1, RT_0 unisolvence" (relation := adapted)]
 theorem RT0Tri_unisolvence :
     (∀ σ : RT0Tri, rt0TriInterp σ.fluxVec = σ) ∧
@@ -157,7 +162,8 @@ theorem RT0Tri_discrete_gauss (σ : RT0Tri) :
 /-- **Exact commuting De Rham diagram on `K̂`**:
 for any smooth vector field `τ` satisfying the divergence theorem
 `∫_{K̂} div τ = f₀ + f₁ + f₂`, the `RT₀` interpolant satisfies
-**`div (Π_{RT₀} τ) = (∫_{K̂} div τ) / area(K̂) = Q₀(div τ)`**! -/
+**`div (Π_{RT₀} τ) = (∫_{K̂} div τ) / area(K̂) = Q₀(div τ)`**!
+Adapted from [boffi2013]; differs from the cited statement in formalization scope. -/
 @[main_result, cite boffi2013 "Section 2.5, commuting De Rham diagram" (relation := adapted)]
 theorem RT0Tri_commuting_deRham (f : Fin 3 → ℝ) (intDivTau : ℝ)
     (hgauss : intDivTau = f 0 + f 1 + f 2) :
@@ -192,9 +198,13 @@ section RectangleRT0AndGrid
 `σ(x, y) = (a₀ + a₁ x, b₀ + b₁ y)`. -/
 @[ext]
 structure RT0Rect where
+  /-- Constant `x`-component coefficient on the rectangle. -/
   a0 : ℝ
+  /-- Linear `x`-component coefficient on the rectangle. -/
   a1 : ℝ
+  /-- Constant `y`-component coefficient on the rectangle. -/
   b0 : ℝ
+  /-- Linear `y`-component coefficient on the rectangle. -/
   b1 : ℝ
 
 /-- Constant divergence `div σ = a₁ + b₁`. -/
@@ -202,8 +212,11 @@ def RT0Rect.div (σ : RT0Rect) : ℝ := σ.a1 + σ.b1
 
 /-- Four exact outward edge-flux DOFs `(west, east, south, north)` on `[0, hx] × [0, hy]`. -/
 def RT0Rect.fluxW (_hx hy : ℝ) (σ : RT0Rect) : ℝ := -hy * σ.a0
+/-- Outward normal flux across the east edge of the rectangle. -/
 def RT0Rect.fluxE (hx hy : ℝ) (σ : RT0Rect) : ℝ := hy * (σ.a0 + σ.a1 * hx)
+/-- Outward normal flux across the south edge of the rectangle. -/
 def RT0Rect.fluxS (hx _hy : ℝ) (σ : RT0Rect) : ℝ := -hx * σ.b0
+/-- Outward normal flux across the north edge of the rectangle. -/
 def RT0Rect.fluxN (hx hy : ℝ) (σ : RT0Rect) : ℝ := hx * (σ.b0 + σ.b1 * hy)
 
 /-- **Exact Gauss / divergence identity on rectangle `[0, hx] × [0, hy]`**:

@@ -90,7 +90,8 @@ lemma one_sub_cos_bounds (θ : ℝ) :
 
 /-- **Unconditional Gaussian variance extraction via dominated convergence:**
 for ANY Lévy measure `ν` (`∫ min(1, x²) dν < ∞`) and ANY `b, σ : ℝ`,
-`-(lkExponent b σ ν u).re / u² → σ² / 2` as `u → +∞`! -/
+`-(lkExponent b σ ν u).re / u² → σ² / 2` as `u → +∞`!
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Theorem 15.12 (Recovery of Gaussian variance σ² from the Lévy–Khintchine exponent)"
   (relation := adapted)]
@@ -182,7 +183,8 @@ lemma lkIntegrand_second_diff (h ξ x : ℝ) :
   · simp only [ite_eq_right hx]; ring
 
 /-- **Exact second-difference identity for `lkExponent`:**
-eliminates `b` and isolates the Fourier transform of the finite measure `(1 - cos(h x)) dν`. -/
+eliminates `b` and isolates the Fourier transform of the finite measure `(1 - cos(h x)) dν`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Theorem 15.12 (Second-difference Fourier recovery of (1 - cos(h x)) dν)"
   (relation := adapted)]
@@ -222,7 +224,8 @@ theorem lkExponent_second_diff (b σ : ℝ) {ν : Measure ℝ}
             ((1 - Real.cos (h * x) : ℝ) : ℂ) ∂ν := by rw [hint_eq]
 
 /-- **Irrational-ratio non-vanishing trick (`h = 1` and `h = √2`):**
-`1 - cos x = 0 ∧ 1 - cos(√2 x) = 0 → x = 0` (by `irrational_sqrt_two`!). -/
+`1 - cos x = 0 ∧ 1 - cos(√2 x) = 0 → x = 0` (by `irrational_sqrt_two`!).
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Strict positivity of (1 - cos x) + (1 - cos(√2 x)) for all x ≠ 0" (relation := adapted)]
 theorem cos_eq_one_pair_imp_zero {x : ℝ}
@@ -265,7 +268,8 @@ lemma isFiniteMeasure_withDensity_one_sub_cos {ν : Measure ℝ}
     _ < ⊤ := ENNReal.ofReal_lt_top
 
 /-- **Unconditional Lévy-measure uniqueness** from the Lévy–Khintchine exponent
-(using `Measure.ext_of_charFun` + the irrational-ratio trick `h = 1, h = √2`!). -/
+(using `Measure.ext_of_charFun` + the irrational-ratio trick `h = 1, h = √2`!).
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Theorem 15.12 (Uniqueness of the Lévy measure ν from the Lévy–Khintchine exponent)"
   (relation := adapted)]
@@ -351,7 +355,8 @@ theorem lk_levyMeasure_unique {b₁ b₂ σ₁ σ₂ : ℝ} {ν₁ ν₂ : Measu
 /-- **Unconditional uniqueness of the Lévy–Khintchine generating triplet `(b, σ², ν)`:**
 for any two triplets `(b₁, σ₁, ν₁)` and `(b₂, σ₂, ν₂)` with `∫ min(1, x²) dν_i < ∞` and
 `ν_i {0} = 0`, `lkExponent b₁ σ₁ ν₁ = lkExponent b₂ σ₂ ν₂` implies
-**`b₁ = b₂ ∧ σ₁² = σ₂² ∧ ν₁ = ν₂`**! -/
+**`b₁ = b₂ ∧ σ₁² = σ₂² ∧ ν₁ = ν₂`**!
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Theorem 15.12 (Uniqueness of the Lévy–Khintchine triplet (b, σ², ν))"
   (relation := adapted)]

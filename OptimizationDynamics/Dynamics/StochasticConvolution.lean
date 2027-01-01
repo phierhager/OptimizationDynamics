@@ -61,10 +61,12 @@ open scoped NNReal ENNReal RealInnerProductSpace
 
 namespace OptimizationDynamics.Dynamics.StochasticConvolution
 
+/-- Time measure alias for Bochner stochastic integration. -/
 abbrev btMeasure : Measure ℝ≥0 := MathFin.ItoIntegralL2.timeMeasure
 
 /-! ### 1. Orthogonal series in Hilbert spaces, `L²` helpers, and rank-1 embeddings -/
 
+@[nolint unusedArguments]
 private lemma lp_two_norm_sq_eq_integral {Ω E : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E] (f : Lp E 2 μ) :
     ‖f‖ ^ 2 = ∫ ω, ‖f ω‖ ^ 2 ∂μ := by
@@ -119,6 +121,7 @@ lemma summable_of_pairwise_orthogonal {E ι : Type*}
   exact ⟨hsumm, hnorm⟩
 
 /-- Rank-1 continuous linear embedding `X ↦ (ω ↦ X(ω) • v)` from `Lp ℝ 2 μ` into `Lp H 2 μ`. -/
+@[nolint unusedArguments]
 def smulRightLpCLM {Ω H : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] (v : H) :
     Lp ℝ 2 μ →L[ℝ] Lp H 2 μ :=
@@ -152,6 +155,7 @@ lemma norm_smulRightLpCLM {Ω H : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
       real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq, mul_pow]
   nlinarith [norm_nonneg (smulRightLpCLM v X), mul_nonneg (norm_nonneg v) (norm_nonneg X)]
 
+@[nolint unusedArguments]
 lemma integral_smulRightLpCLM {Ω H : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     [IsFiniteMeasure μ] [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
     (v : H) (X : Lp ℝ 2 μ) :
@@ -552,7 +556,8 @@ def stochConv {M a : ℝ} (S : C0Semigroup ℝ H) (hG : S.HasGrowthBound M a)
 
 /-- **Exact Da Prato–Zabczyk Itô isometry**
 ([pazy1983], [karatzasshreve1991]; Da Prato–Zabczyk 2014, Proposition 4.20 / Theorem 5.2):
-`‖W_A(t)‖² = ∫ s in Ioc 0 t, ∑' k, ‖S(t - s)(b k)‖²`. -/
+`‖W_A(t)‖² = ∫ s in Ioc 0 t, ∑' k, ‖S(t - s)(b k)‖²`.
+Adapted; differs from [pazy1983] in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 1 (Hilbert-space stochastic convolution Itô isometry)"
   (relation := adapted)]
 theorem stochConv_ito_isometry {M a : ℝ} (S : C0Semigroup ℝ H) (hG : S.HasGrowthBound M a)
@@ -566,7 +571,8 @@ theorem stochConv_ito_isometry {M a : ℝ} (S : C0Semigroup ℝ H) (hG : S.HasGr
     (stochConvTerm_pairwise_orthogonal S hG e b hW T t htT) hsq).2.trans htsum
 
 /-- **Quantitative `L²` growth bound** for the stochastic convolution:
-`‖W_A(t)‖² ≤ M² * (∫₀ᵗ e^{2 a s} ds) * ∑' k, ‖b k‖²`. -/
+`‖W_A(t)‖² ≤ M² * (∫₀ᵗ e^{2 a s} ds) * ∑' k, ‖b k‖²`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 1 (Exponential growth bound for stochastic convolution)"
   (relation := adapted)]
 theorem stochConv_l2_bound {M a : ℝ} (S : C0Semigroup ℝ H) (hG : S.HasGrowthBound M a)
@@ -652,7 +658,8 @@ theorem stochConv_l2_bound {M a : ℝ} (S : C0Semigroup ℝ H) (hG : S.HasGrowth
           ∑' k : ℕ, ‖b k‖ ^ 2 := by rw [hrev]
 
 /-- **Uniform-in-time `L²` bound under exponential stability** (`‖S(t)‖ ≤ M e^{-ω t}`, `ω > 0`):
-`‖W_A(t)‖² ≤ (M² / (2 ω)) * ∑' k, ‖b k‖²` for all `0 ≤ t ≤ T`. -/
+`‖W_A(t)‖² ≤ (M² / (2 ω)) * ∑' k, ‖b k‖²` for all `0 ≤ t ≤ T`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 1 (Uniform L² bound under exponential stability)"
   (relation := adapted)]
 theorem stochConv_uniform_l2_bound_of_expStable {M ω : ℝ} (hω : 0 < ω)
@@ -782,7 +789,8 @@ private lemma tendsto_compLpL_semigroup {M a T : ℝ} (S : C0Semigroup ℝ H)
 
 omit [IsProbabilityMeasure μ] in
 /-- **Global existence, uniqueness, and stability of semilinear SPDE mild solutions**
-(Da Prato–Zabczyk 2014, Theorem 7.2; [pazy1983], Chapter 6, Theorem 1.2). -/
+(Da Prato–Zabczyk 2014, Theorem 7.2; [pazy1983], Chapter 6, Theorem 1.2).
+Adapted; differs from [pazy1983] in formalization scope. -/
 @[main_result, cite pazy1983
   "Chapter 6, Theorem 1.2 (Semilinear evolution mild solution via Banach fixed point)"
   (relation := adapted)]

@@ -86,7 +86,8 @@ def cmEnergy {E : Type*} [NormedAddCommGroup E] {T : ℝ}
     else 0
 
 /-- **Exact `½`-Hölder bound** from finite Cameron–Martin energy in any normed space `E`:
-if `cmEnergy φ ≤ ENNReal.ofReal α` (`α ≥ 0`), then `‖φ t - φ s‖ ≤ √(2 α |t - s|)`. -/
+if `cmEnergy φ ≤ ENNReal.ofReal α` (`α ≥ 0`), then `‖φ t - φ s‖ ≤ √(2 α |t - s|)`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.6 (Exact ½-Hölder bound for Cameron–Martin paths in ℝ^d)" (relation := adapted)]
 theorem cmEnergy_holder {E : Type*} [NormedAddCommGroup E] {T : ℝ}
@@ -120,7 +121,8 @@ theorem cmEnergy_holder {E : Type*} [NormedAddCommGroup E] {T : ℝ}
   · rw [norm_sub_rev, abs_of_neg (sub_neg.mpr hgt), neg_sub]
     exact hlt_case t s hgt
 
-/-- **Lower semicontinuity** of `cmEnergy` on `C([0, T], E)` in any normed space `E`. -/
+/-- **Lower semicontinuity** of `cmEnergy` on `C([0, T], E)` in any normed space `E`.
+Adapted from [dembozeitouni1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite dembozeitouni1998
   "Lemma 5.2.4 (Lower semicontinuity of the Schilder rate function)" (relation := adapted)]
 theorem cmEnergy_sublevel_isClosed {E : Type*} [NormedAddCommGroup E] {T : ℝ} (α : ℝ≥0∞) :
@@ -149,7 +151,8 @@ theorem cmEnergy_sublevel_isClosed {E : Type*} [NormedAddCommGroup E] {T : ℝ} 
 
 /-- **Goodness of the Schilder rate function in arbitrary dimension `d` (Arzelà–Ascoli):**
 For every `d : ℕ`, `T ≥ 0`, and `α ≥ 0`, the sublevel set
-`{φ ∈ C([0, T], ℝ^d) | φ 0 = 0 ∧ cmEnergy φ ≤ ENNReal.ofReal α}` is **compact**! -/
+`{φ ∈ C([0, T], ℝ^d) | φ 0 = 0 ∧ cmEnergy φ ≤ ENNReal.ofReal α}` is **compact**!
+Adapted from [dembozeitouni1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite dembozeitouni1998
   "Lemma 5.2.4 (Compactness of sublevel sets of the Schilder rate function)"
   (relation := adapted)]
@@ -241,7 +244,8 @@ theorem gaussian_upper_chernoff {σ : ℝ≥0} (hσ : 0 < σ) {ε δ : ℝ} (hε
   field_simp [hε.ne', hσ_ne]; ring
 
 /-- **Exact Mills' ratio lower bound:** for every `x > 0`,
-`(x / (x² + 1)) * exp(-x² / 2) ≤ ∫ t in Ioi x, exp(-t² / 2)`. -/
+`(x / (x² + 1)) * exp(-x² / 2) ≤ ∫ t in Ioi x, exp(-t² / 2)`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 2.9 (Mills' ratio lower bound for Gaussian LDP lower limits)" (relation := adapted)]
 theorem mills_ratio_lower_bound {x : ℝ} (_hx : 0 < x) :
@@ -301,7 +305,8 @@ theorem mills_ratio_lower_bound {x : ℝ} (_hx : 0 < x) :
   exact mul_le_of_le_one_left (Real.exp_pos _).le hle
 
 /-- **Exact Girsanov / Jensen change-of-measure lower bound** for any probability measures
-`P, Q` with `dQ/dP = ρ > 0` on an event `A` with `Q(A) > 0`. -/
+`P, Q` with `dQ/dP = ρ > 0` on an event `A` with `Q(A) > 0`.
+Adapted from [dembozeitouni1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite dembozeitouni1998
   "Section 5.2 (Change-of-measure lower bound for LDP lower estimates)" (relation := adapted)]
 theorem girsanov_jensen_lower_bound {Ω : Type*} [MeasurableSpace Ω] {Q : Measure Ω}
@@ -353,7 +358,8 @@ For ANY continuous map `F : X → Y` and ANY good rate function `I : X → ℝ�
 1. **Exact sublevel attainment:** `{y | contractRate F I y ≤ α} = F '' {x | I x ≤ α}`.
 2. **Goodness:** every sublevel set `{y | contractRate F I y ≤ α}` is **compact**.
 3. **Exact infimum transfer:** for every subset `S ⊆ Y`,
-   `sInf (contractRate F I '' S) = sInf (I '' (F ⁻¹' S))`! -/
+   `sInf (contractRate F I '' S) = sInf (I '' (F ⁻¹' S))`!
+Adapted from [dembozeitouni1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite dembozeitouni1998
   "Theorem 4.2.1 (Abstract Contraction Principle)" (relation := adapted)]
 theorem contraction_principle_good {X Y : Type*} [TopologicalSpace X] [T2Space X]
@@ -422,7 +428,8 @@ theorem contraction_principle_good {X Y : Type*} [TopologicalSpace X] [T2Space X
 
 /-- **Itô-map Grönwall Lipschitz stability** in any normed space `E` (including `ℝ^d`):
 if `‖X₁ t - X₂ t‖ ≤ B + L ∫₀ᵗ ‖X₁ s - X₂ s‖ ds` (integral form of `dX = b(X) dt + dw` with
-`L`-Lipschitz `b`), then `‖X₁ t - X₂ t‖ ≤ B * exp(L * t)` for all `t ∈ [0, T]`. -/
+`L`-Lipschitz `b`), then `‖X₁ t - X₂ t‖ ≤ B * exp(L * t)` for all `t ∈ [0, T]`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.2 (Exponential Grönwall Lipschitz bound for the Itô map in ℝ^d)"
   (relation := adapted)]
@@ -466,7 +473,8 @@ theorem ito_map_lipschitz_gronwall {g G : ℝ → ℝ} {B L T : ℝ}
 
 /-- **Exact Freidlin–Wentzell completing-the-square action identity** in ANY real inner
 product space `E` (including `EuclideanSpace ℝ (Fin d)` for all `d`):
-`½ ∫₀ᵀ ‖ψ' + g(ψ)‖² = ½ ∫₀ᵀ ‖ψ' - g(ψ)‖² + 2 (U(ψ T) - U(ψ 0))`. -/
+`½ ∫₀ᵀ ‖ψ' + g(ψ)‖² = ½ ∫₀ᵀ ‖ψ' - g(ψ)‖² + 2 (U(ψ T) - U(ψ 0))`.
+Adapted from [flemingrishel1975]; differs from the cited statement in formalization scope. -/
 @[main_result, cite flemingrishel1975
   "Exact Freidlin–Wentzell gradient action identity in arbitrary dimension d"
   (relation := adapted)]
@@ -497,7 +505,8 @@ theorem fw_gradient_action_identity {E : Type*} [NormedAddCommGroup E] [InnerPro
 /-- **Exact global Freidlin–Wentzell quasi-potential lower bound & attainment** in ANY real
 inner product space `E` (`d`-dimensional gradient system `dX = -∇U(X) dt + ε dW`):
 1. `2 (U(γ T) - U(γ 0)) ≤ ½ ∫₀ᵀ ‖γ' + ∇U(γ)‖² dt` for ALL `T ≥ 0` and ALL `C¹` paths `γ`.
-2. **Exact equality** when `γ' = +∇U(γ)` (time-reversed gradient ascent!). -/
+2. **Exact equality** when `γ' = +∇U(γ)` (time-reversed gradient ascent!).
+Adapted from [flemingrishel1975]; differs from the cited statement in formalization scope. -/
 @[main_result, cite flemingrishel1975
   "Exact quasi-potential V(x₀, y) = 2(U(y) - U(x₀)) for gradient SDEs in ℝ^d"
   (relation := adapted)]
@@ -727,7 +736,8 @@ lemma sdeFlow_eq {d : ℕ} {T L : ℝ} (hT : 0 ≤ T) (hL : 0 ≤ L)
   (existsUnique_sdeFlow hT hL hb x₀ w).choose_spec.1 t
 
 /-- **Exact `e^{L t}`-Lipschitz stability of `sdeFlow` in sup-norm** derived directly from
-`ito_map_lipschitz_gronwall`! -/
+`ito_map_lipschitz_gronwall`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.2 (Exponential Lipschitz stability of the d-D pathwise Itô map)"
   (relation := adapted)]
@@ -830,7 +840,8 @@ theorem sdeFlow_lipschitz {d : ℕ} {T L : ℝ} (hT : 0 ≤ T) (hL : 0 ≤ L)
 `dX_ε = b(X_ε) dt + ε dW` on actual `d`-dimensional product Wiener measure `wienerPi d`!
 For **ALL `d ≥ 1`**, **ALL `L`-Lipschitz `b : ℝ^d → ℝ^d`**, **ALL `x₀ ∈ ℝ^d`**, **ALL `T > 0`**,
 **ALL `δ > 0`**, and **ALL `ε > 0`**, letting `φ₀ := sdeFlow 0` be the deterministic ODE path:
-**`P(∃ t ∈ [0, T], δ ≤ ‖X_ε(t) - φ₀(t)‖) ≤ 2 d exp(-δ² / (2 d T e^{2 L T} ε²))`!** -/
+**`P(∃ t ∈ [0, T], δ ≤ ‖X_ε(t) - φ₀(t)‖) ≤ 2 d exp(-δ² / (2 d T e^{2 L T} ε²))`!**
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.2 (Freidlin–Wentzell small-noise exponential deviation bound on wienerPi d)"
   (relation := adapted)]
@@ -960,7 +971,8 @@ theorem fw_sde_small_noise_deviation_bound {d : ℕ} (hd : 1 ≤ d) {T L : ℝ} 
           simp; ring
 
 /-- **Freidlin–Wentzell Small-Noise Law of Large Numbers on `wienerPi d`:**
-`P(∃ t ∈ [0, T], δ ≤ ‖X_ε(t) - φ₀(t)‖) → 0` as `ε → 0⁺` for ANY `d ≥ 1` and `L`-Lipschitz drift! -/
+`P(∃ t ∈ [0, T], δ ≤ ‖X_ε(t) - φ₀(t)‖) → 0` as `ε → 0⁺` for ANY `d ≥ 1` and `L`-Lipschitz drift!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.2 (Freidlin–Wentzell small-noise LLN for d-D Lipschitz SDEs)"
   (relation := adapted)]
@@ -3762,7 +3774,8 @@ theorem cmEnergy_of_hasDerivAt {E : Type*} [NormedAddCommGroup E] [NormedSpace �
     exact hlt.trans_le (hlb δ hδ)
 
 /-- **Exact classical Freidlin–Wentzell action integral** for any `C¹` path `ψ` with `ψ 0 = x₀`:
-`fwActionRate hT.le hL hb x₀ ψ = ENNReal.ofReal (½ ∫₀ᵀ ‖ψ'(t) - b(ψ(t))‖² dt)`! -/
+`fwActionRate hT.le hL hb x₀ ψ = ENNReal.ofReal (½ ∫₀ᵀ ‖ψ'(t) - b(ψ(t))‖² dt)`!
+Adapted from [freidlinwentzell2012]; differs from the cited statement in formalization scope. -/
 @[main_result, cite freidlinwentzell2012
   "Chapter 4, Section 1 (Action functional for C¹ paths)" (relation := adapted)]
 theorem fwActionRate_eq_integral_of_hasDerivAt {d : ℕ} {T L : ℝ} (hT : 0 < T) (hL : 0 ≤ L)
@@ -3839,7 +3852,8 @@ def fwSDELaw {d : ℕ} {T L : ℝ} (hT : 0 ≤ T) (hL : 0 ≤ L)
 /-- **Full Path-Space Freidlin–Wentzell LDP with Constant Diffusion Matrix `σ`**
 for `dX_ε = b(X_ε) dt + ε σ dW` on `C([0, T], ℝ^d)` (under `wienerPi d`):
 proves goodness of the contracted rate function, closed-set upper bound, and open-set lower
-bound via `schilder_ldp` and `contraction_principle_ldp`. -/
+bound via `schilder_ldp` and `contraction_principle_ldp`.
+Adapted from [freidlinwentzell2012]; differs from the cited statement in formalization scope. -/
 @[main_result, cite freidlinwentzell2012
   "Chapter 4, Theorem 1.1 (Freidlin–Wentzell LDP, constant diffusion)"
   (relation := adapted)]
@@ -3872,7 +3886,8 @@ for the `d`-dimensional small-noise SDE `dX_ε = b(X_ε) dt + ε dW` on `C([0, T
 for every `d ≥ 1`, `T > 0`, `L`-Lipschitz drift `b : ℝ^d → ℝ^d`, and `x₀ ∈ ℝ^d`,
 the path laws `fwSDELaw` satisfy the **complete LDP** (compact sublevel sets, closed-set upper
 bound, open-set lower bound) at speed `ε²` with the explicit good action functional
-`fwActionRate hT.le hL hb x₀` (equal to `½ ∫₀ᵀ ‖ψ' - b(ψ)‖² dt` on `C¹` paths)! -/
+`fwActionRate hT.le hL hb x₀` (equal to `½ ∫₀ᵀ ‖ψ' - b(ψ)‖² dt` on `C¹` paths)!
+Adapted from [freidlinwentzell2012]; differs from the cited statement in formalization scope. -/
 @[main_result, cite freidlinwentzell2012
   "Chapter 4, Theorem 1.1 (Full path-space Freidlin–Wentzell LDP)"
   (relation := adapted)]
@@ -3891,7 +3906,8 @@ theorem freidlin_wentzell_ldp {d : ℕ} (hd : 1 ≤ d) {T L : ℝ} (hT : 0 < T) 
 /-- **Standard `√ε`-scaled Freidlin–Wentzell LDP** for `dX^ε = b(X^ε) dt + √ε dW` (speed `ε`):
 1. Goodness of `fwActionRate`.
 2. Upper bound: `limsup_{ε → 0⁺} ε log ℙ(X^ε ∈ F) ≤ -inf_{ψ ∈ F} I_T(ψ)` for all closed `F`.
-3. Lower bound: `-inf_{ψ ∈ G} I_T(ψ) ≤ liminf_{ε → 0⁺} ε log ℙ(X^ε ∈ G)` for all open `G`. -/
+3. Lower bound: `-inf_{ψ ∈ G} I_T(ψ) ≤ liminf_{ε → 0⁺} ε log ℙ(X^ε ∈ G)` for all open `G`.
+Adapted from [freidlinwentzell2012]; differs from the cited statement in formalization scope. -/
 @[main_result, cite freidlinwentzell2012
   "Chapter 4, Theorem 1.1 (Freidlin–Wentzell LDP in √ε scaling)"
   (relation := adapted)]

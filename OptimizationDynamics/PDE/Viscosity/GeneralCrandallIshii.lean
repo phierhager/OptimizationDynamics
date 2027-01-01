@@ -880,7 +880,8 @@ alias crandall_ishii_theorem_general := crandall_ishii_general
 Viscosity Solutions (Crandall–Ishii–Lions 1992, Theorem 3.3):**
 eliminates **both** `hCI` and `C^{1,1}` (and semiconvexity!) completely using
 `crandall_ishii_general` together with the zero-extension trick
-`ũ x := if x ∈ K then u x else -M`, `ṽ y := if y ∈ K then v y else M`. -/
+`ũ x := if x ∈ K then u x else -M`, `ṽ y := if y ∈ K then v y else M`.
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992
   "Theorem 3.3, Comparison principle for bounded u.s.c./l.s.c. viscosity solutions"
   (relation := adapted)]

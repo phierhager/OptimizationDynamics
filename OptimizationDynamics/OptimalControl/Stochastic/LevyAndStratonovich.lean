@@ -66,7 +66,8 @@ namespace OptimizationDynamics.OptimalControl.Stochastic.LevyAndStratonovich
 /-- **Conditional characteristic function identity from the exponential martingale property:**
 If `t ↦ exp(i θ M_t + ½ θ² t)` satisfies the martingale set-integral identity on `A ∈ ℱ s`
 (for `M_s` strongly `ℱ_s`-measurable), then
-`∫_A exp(i θ (M_t - M_s)) = μ.real A * exp(-½ θ² (t - s))`. -/
+`∫_A exp(i θ (M_t - M_s)) = μ.real A * exp(-½ θ² (t - s))`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 3.3.16 (Lévy characterization — conditional Gaussian characteristic function)"
   (relation := adapted)]
@@ -276,7 +277,8 @@ theorem levy_exp_increment_cexp {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Me
 If `∀ θ : ℝ, ∫_A exp(i θ (M_t - M_s)) = μ.real A * exp(-½ θ² (t - s))` for all `A ∈ ℱ s`, then:
 1. `(μ.restrict A).map (M_t - M_s) = μ A • gaussianReal 0 (t - s)` for every `A ∈ ℱ s`.
 2. `M_t - M_s` has exact law **`gaussianReal 0 (t - s)`**.
-3. `M_t - M_s` is **independent of `ℱ s`**. -/
+3. `M_t - M_s` is **independent of `ℱ s`**.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 3.3.16 (Lévy characterization — Gaussian law and independent increments)"
   (relation := adapted)]
@@ -331,7 +333,8 @@ theorem levy_increment_law_and_indep {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ
 Directly wraps `isIndepFilteredBrownian_of_cexp` for any continuous adapted
 `M : Fin m → ℝ≥0 → Ω → ℝ`
 with `M_j(0) = 0` a.s. whose complex exponential `exp(∑ c_j M_j(t) - ½ (∑ c_j²) t)` satisfies the
-martingale increment identity. -/
+martingale increment identity.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 3.3.16 (Multidimensional Lévy characterization of Brownian motion)"
   (relation := adapted)]
@@ -352,7 +355,8 @@ theorem levy_multidim_characterization {Ω : Type*} {mΩ : MeasurableSpace Ω} {
 If for every `A ∈ ℱ s` and `θ : ℝ`, `g(u) := ∫_A exp(i θ (M_{s+u} - M_s))` is continuous on
 `[0, ∞)` and satisfies the martingale-problem ODE `g(u) = μ.real A - ½ θ² ∫₀ᵘ g(r) dr`
 (as yielded by Itô's formula when `M_t` and `M_t² - t` are martingales), then `M_t - M_s` is
-**independent of `ℱ s`** and distributed as **`gaussianReal 0 (t - s)`**. -/
+**independent of `ℱ s`** and distributed as **`gaussianReal 0 (t - s)`**.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 3.3.16 (Lévy characterization from M_t and M_t² - t martingales via charFun ODE)"
   (relation := adapted)]
@@ -434,7 +438,8 @@ theorem stratMidSum_eq_ito_add_half_covar {Ω : Type*} {n : ℕ} (X Y : ℝ≥0 
 
 /-- **Exact pointwise Stratonovich self-integral telescoping identity:**
 `∑ ½ (X_{t_k} + X_{t_{k+1}}) (X_{t_{k+1}} - X_{t_k}) = (X_{t_n}² - X_{t_0}²) / 2`
-for **every** partition `P` and **every** sample path `ω` (zero `½ [X, X]` Itô correction!). -/
+for **every** partition `P` and **every** sample path `ω` (zero `½ [X, X]` Itô correction!).
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.3.C (Stratonovich trapezoidal fundamental theorem for x² / 2)"
   (relation := adapted)]
@@ -463,7 +468,8 @@ theorem stratMidSum_self_eq_half_diff_sq {Ω : Type*} {n : ℕ} (X : ℝ≥0 →
 
 /-- **`L²` convergence of Stratonovich midpoint sums to `I_XY + ½ Q_XY`:**
 If `itoLeftSum → I_XY` and `quadCovarSum → Q_XY` in `L²(μ)`, then `stratMidSum → I_XY + ½ Q_XY`
-in `L²(μ)`. -/
+in `L²(μ)`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.3.C (L² convergence of Itô–Stratonovich midpoint sums)" (relation := adapted)]
 theorem stratMidSum_tendsto_l2 {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
@@ -511,7 +517,8 @@ theorem stratMidSum_tendsto_l2 {Ω : Type*} [MeasurableSpace Ω] {μ : Measure �
 
 /-- **Exact quadratic-variation `L²` convergence for independent centered Gaussian increments:**
 For `n ≥ 1` and `n` mutually independent `Δ_k` with `E[Δ_k²] = T / n`, `E[Δ_k⁴] = 3 (T / n)²`,
-we have the exact formula `E[(∑ Δ_k² - T)²] = 2 T² / n → 0`. -/
+we have the exact formula `E[(∑ Δ_k² - T)²] = 2 T² / n → 0`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 1.5.8 (L² convergence of Brownian quadratic variation)" (relation := adapted)]
 theorem quadVar_gaussian_l2_error {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
@@ -578,7 +585,8 @@ def stratIntegral (T : ℝ≥0) (x₀ : ℝ)
 
 /-- **Exact Stratonovich chain rule for Wiener Itô processes** (zero `½ f''` correction term!):
 For every `f ∈ C²_b(ℝ)` and every `X = wienerItoProcess T x₀ β γ`,
-`f(X_T) - f(x₀) = ∫₀ᵀ f'(X_s) ∘ dW_s^γ + ∫₀ᵀ f'(X_s) β_s ds` a.s. under `wienerMeasure`. -/
+`f(X_T) - f(x₀) = ∫₀ᵀ f'(X_s) ∘ dW_s^γ + ∫₀ᵀ f'(X_s) β_s ds` a.s. under `wienerMeasure`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.3.C (Stratonovich chain rule via Itô–Stratonovich conversion)"
   (relation := adapted)]

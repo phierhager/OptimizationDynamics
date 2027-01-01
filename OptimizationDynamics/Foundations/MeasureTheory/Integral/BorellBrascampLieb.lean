@@ -238,7 +238,7 @@ lemma pMean_mono_args (p : EReal) {lam : ℝ} (hlam0 : 0 < lam) (hlam1 : lam < 1
           (div_nonneg zero_le_one hrp.le)
 
 /-- **Exact Power-Mean Monotonicity** in the exponent `p ≤ q` (`EReal`) for all `lam ∈ (0, 1)`
-and all `a, b : ℝ≥0∞` (generalized means inequality). -/
+and all `a, b : ℝ≥0∞` (generalized means inequality). Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 4 (Generalized power-mean monotonicity)"]
 theorem pMean_mono {p q : EReal} (hpq : p ≤ q) {lam : ℝ} (hlam0 : 0 < lam) (hlam1 : lam < 1)
     (a b : ℝ≥0∞) :
@@ -1154,7 +1154,8 @@ private lemma tendsto_pMean_of_ne_zero (q : EReal) {lam : ℝ} (hlam0 : 0 < lam)
 
 /-- **Unconditional 1D Borell–Brascamp–Lieb Inequality** on `(ℝ, volume)` for ALL
 `p ∈ [-1, +∞]`, ALL `lam ∈ (0, 1)`, and ALL measurable `f, g, h : ℝ → ℝ≥0∞`
-(zero `C¹`, continuity, positivity, compact-support, or finite-integral assumptions). -/
+(zero `C¹`, continuity, positivity, compact-support, or finite-integral assumptions).
+Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 4 (1D Borell–Brascamp–Lieb inequality)"]
 theorem borell_brascamp_lieb_1d {p : EReal} (hp : ((-1 : ℝ) : EReal) ≤ p)
     {lam : ℝ} (hlam0 : 0 < lam) (hlam1 : lam < 1)
@@ -1250,7 +1251,7 @@ theorem borell_brascamp_lieb_1d {p : EReal} (hp : ((-1 : ℝ) : EReal) ≤ p)
 
 /-- **`d`-Dimensional Borell–Brascamp–Lieb Inequality** on `(Fin d → ℝ, volume)` for ALL `d : ℕ`,
 ALL `p ≥ -1 / d` (`EReal`, including `p = ⊤`), ALL `lam ∈ (0, 1)`, and ALL measurable
-`f, g, h : (Fin d → ℝ) → ℝ≥0∞`. -/
+`f, g, h : (Fin d → ℝ) → ℝ≥0∞`. Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 4 (Borell–Brascamp–Lieb inequality in ℝ^d)"]
 theorem borell_brascamp_lieb_pi : ∀ (d : ℕ) {p : EReal}
     (_ : if d = 0 then True else ((-1 / (d : ℝ) : ℝ) : EReal) ≤ p)
@@ -1371,7 +1372,8 @@ private lemma addHaar_map_equivFun_eq_smul {E : Type*}
 
 /-- **General Borell–Brascamp–Lieb Inequality (1975/1976)** on ANY finite-dimensional real
 normed space `E` and ANY additive Haar measure `μ`, for ALL `p ≥ -1 / dim E` (`EReal`,
-including `p = ⊤`), ALL `lam ∈ (0, 1)`, and ALL measurable `f, g, h : E → ℝ≥0∞`. -/
+including `p = ⊤`), ALL `lam ∈ (0, 1)`, and ALL measurable `f, g, h : E → ℝ≥0∞`.
+Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 4 (General Borell–Brascamp–Lieb inequality)"]
 theorem borell_brascamp_lieb {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
@@ -1407,7 +1409,7 @@ theorem borell_brascamp_lieb {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
 /-! ### Part 4: Exact Recoveries (`p = 0`, `p = +∞`) & Borell Marginal `κ`-Concavity -/
 
 /-- **Exact Recovery of Prékopa–Leindler** as the `p = 0` specialization of
-`borell_brascamp_lieb`. -/
+`borell_brascamp_lieb`. Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 4 (Prékopa–Leindler as p = 0 Borell–Brascamp–Lieb)"]
 theorem prekopa_leindler_of_bbl {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
@@ -1427,7 +1429,7 @@ theorem prekopa_leindler_of_bbl {E : Type*} [NormedAddCommGroup E] [NormedSpace 
   rwa [bblExp_zero_exp, pMean_zero_exp hlam0 hlam1] at hbbl
 
 /-- **Exact Recovery of Brunn–Minkowski** (for compact sets) as the `p = +∞` specialization of
-`borell_brascamp_lieb` (`bblExp d ⊤ = 1 / d`). -/
+`borell_brascamp_lieb` (`bblExp d ⊤ = 1 / d`). Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 4 (Brunn–Minkowski as p = +∞ Borell–Brascamp–Lieb)"]
 theorem brunn_minkowski_of_bbl_compact {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
@@ -1466,8 +1468,9 @@ theorem brunn_minkowski_of_bbl_compact {E : Type*} [NormedAddCommGroup E] [Norme
 /-- **Borell's (1975) Marginal `κ`-Concavity Theorem**: if `φ : E × F → ℝ≥0∞` is measurable and
 `p`-concave on `E × F` (`p ≥ -1 / dim F`), then `x ↦ ∫⁻ y, φ (x, y) ∂ν` is
 `bblExp (dim F) p`-concave on `E` (strictly generalizing Prékopa's marginal log-concavity
-to heavy-tailed Student-`t` and Cauchy densities). -/
-@[main_result, cite brezis2011 "Chapter 4 (Borell marginal concavity theorem)"]
+to heavy-tailed Student-`t` and Cauchy densities). Ref: [brezis2011]. -/
+@[main_result, cite brezis2011 "Chapter 4 (Borell marginal concavity theorem)",
+  nolint unusedArguments]
 theorem borell_marginal_concave {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E]

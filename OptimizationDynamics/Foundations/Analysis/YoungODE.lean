@@ -164,7 +164,8 @@ contraction condition
 `(L + (1 / (1 - 2^(1 - 2 * γ))) * (L + 2 * L₂ * R * δ^γ)) * C_X * δ^γ ≤ 1 / 2`,
 the Picard operator `youngPicard σ X t₀ Y₀` maps `InHolderBall t₀ t₁ γ R Y₀` into itself,
 is a `1/2`-contraction in the `γ`-Hölder difference seminorm, and admits a **unique**
-solution `Y` in `InHolderBall t₀ t₁ γ R Y₀` to `Y t = Y₀ + ∫_{t₀}^t σ(Y s) dX_s`! -/
+solution `Y` in `InHolderBall t₀ t₁ γ R Y₀` to `Y t = Y₀ + ∫_{t₀}^t σ(Y s) dX_s`!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 1, Banach contraction principle for Young ODEs"
   (relation := adapted)]
 theorem young_ode_exists_unique
@@ -592,7 +593,8 @@ theorem seamDefect_roughGerm {tens : V →L[ℝ] V →L[ℝ] T} {X : ℝ → V} 
 for any `γ`-Hölder rough path `(X, 𝕏)` and controlled path `(Y, Y')` on `[a, b]`,
 `roughGerm Y Y' X 𝕏` satisfies `HasSewingBound` with exponent `3 * γ > 1` and constant
 `C_R * C_X + C_Y' * C_𝕏`. Applying `sewing_lemma` yields the unique additive rough integral
-`∫_s^t Y d𝐗 = sewingGerm (roughGerm Y Y' X 𝕏) s t` with exact `O((t - s)^{3γ})` error bound! -/
+`∫_s^t Y d𝐗 = sewingGerm (roughGerm Y Y' X 𝕏) s t` with exact `O((t - s)^{3γ})` error bound!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 1, sewing construction of Gubinelli rough integral"
   (relation := adapted)]
 theorem gubinelli_rough_integral_exists_unique [CompleteSpace W]

@@ -70,7 +70,8 @@ section Unconditional1D
 
 /-- **Unconditional 1D Diagonal Kružkov–Kato Inequality** ([kruzkov1970]):
 directly from `IsKruzkovEntropySolution f T u`, `IsKruzkovEntropySolution f T v`,
-`AEStronglyMeasurable`, and a.e. `L^∞` bounds on `(0, T) × ℝ`. -/
+`AEStronglyMeasurable`, and a.e. `L^∞` bounds on `(0, T) × ℝ`.
+Adapted; differs from [kruzkov1970] in formalization scope. -/
 @[main_result, cite kruzkov1970 "Section 3, proof of Thm. 1 (Kato)" (relation := adapted)]
 theorem kruzkov_kato_uncond {f : ℝ → ℝ} {T M L δ₀ R₀ : ℝ}
     {u v : ℝ → ℝ → ℝ}
@@ -955,7 +956,7 @@ lemma doubledTestND_derivs_zero_of_large_x {d : ℕ} {T δ₀ R₀ δ : ℝ} (ψ
   exact ⟨hdt, hdx⟩
 
 /-- **Unconditional `d`-dimensional doubled mollified Kružkov inequality** on `(0, T) × ℝ^d`
-([kruzkov1970]). -/
+([kruzkov1970]). Adapted; differs from [kruzkov1970] in formalization scope. -/
 @[main_result, cite kruzkov1970 "Section 3, proof of Thm. 1 (d-D)" (relation := adapted)]
 theorem kruzkov_doubled_mollified_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L δ₀ R₀ δ : ℝ}
     {u v : ℝ → SpaceND d → ℝ}
@@ -1434,7 +1435,8 @@ theorem kruzkov_doubled_mollified_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L δ
 
 set_option maxHeartbeats 800000 in
 -- Kernel reduction over `(2 + 2d)`-D product measure and uniform-continuity split.
-/-- **Unconditional `d`-dimensional Diagonal Kružkov–Kato Inequality** ([kruzkov1970]). -/
+/-- **Unconditional `d`-dimensional Diagonal Kružkov–Kato Inequality** ([kruzkov1970]).
+Adapted; differs from [kruzkov1970] in formalization scope. -/
 @[main_result, cite kruzkov1970 "Section 3, proof of Thm. 1 (d-D Kato)" (relation := adapted)]
 theorem kruzkov_kato_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L δ₀ R₀ : ℝ}
     {u v : ℝ → SpaceND d → ℝ}

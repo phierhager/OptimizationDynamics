@@ -67,7 +67,8 @@ def tanakaMollSecond (a ε x : ℝ) : ℝ :=
 def sgnReal (y : ℝ) : ℝ :=
   if 0 < y then 1 else if y < 0 then -1 else 0
 
-/-- Exact uniform approximation bound: `0 ≤ φ_ε(x) - |x - a| ≤ ε` for all `ε ≥ 0, x ∈ ℝ`. -/
+/-- Exact uniform approximation bound: `0 ≤ φ_ε(x) - |x - a| ≤ ε` for all `ε ≥ 0, x ∈ ℝ`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.7 (Uniform hyperbolic mollification of |x - a|)" (relation := adapted)]
 theorem tanakaMoll_approx_abs (a : ℝ) {ε : ℝ} (hε : 0 ≤ ε) (x : ℝ) :
@@ -173,7 +174,8 @@ lemma tanakaMollDeriv_tendsto_atBot (a : ℝ) {ε : ℝ} (hε : 0 < ε) :
   have h2 : tanakaMollDeriv a ε x = -tanakaMollDeriv a ε (2 * a - x) := by linarith
   exact h2.symm
 
-/-- **Exact unit-2 Dirac approximate identity:** `∫_ℝ φ_ε''(x) dx = 2` for ALL `a ∈ ℝ, ε > 0`! -/
+/-- **Exact unit-2 Dirac approximate identity:** `∫_ℝ φ_ε''(x) dx = 2` for ALL `a ∈ ℝ, ε > 0`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.7 (Unit-2 Dirac mass of the convex mollifier second derivative)"
   (relation := adapted)]
@@ -234,7 +236,8 @@ theorem tanaka_gaussian_level_zero {t : ℝ≥0} (ht : t ≠ 0) (a : ℝ) :
   simp [Measure.restrict_singleton]
 
 /-- **Unconditional `L²` convergence of `φ_ε'(W) → sgn(W - a)`** for any random variable `W`
-with `μ {W = a} = 0` (dominated convergence, bound `4`). -/
+with `μ {W = a} = 0` (dominated convergence, bound `4`).
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.7 (L² convergence of mollified Tanaka stochastic integrand)"
   (relation := adapted)]
@@ -283,7 +286,8 @@ theorem tanaka_integrand_l2_tendsto {Ω : Type*} [MeasurableSpace Ω] {μ : Meas
 def tanakaLocalTime (a w0 wt it : ℝ) : ℝ :=
   (1 / 2) * (|wt - a| - |w0 - a| - it)
 
-/-- **Exact Tanaka formula:** `|W_t - a| = |W_0 - a| + I_t + 2 * L_t^a`. -/
+/-- **Exact Tanaka formula:** `|W_t - a| = |W_0 - a| + I_t + 2 * L_t^a`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 3.7.1 (Tanaka's formula for Brownian local time)" (relation := adapted)]
 theorem tanaka_formula_exact (a w0 wt it : ℝ) :
@@ -292,7 +296,8 @@ theorem tanaka_formula_exact (a w0 wt it : ℝ) :
 
 /-- **Zero local-time growth away from level `a`:**
 if `|W(s) - a| ≥ δ > 0` for all `s ∈ [s₁, s₂]`, then
-`∫_{s₁}^{s₂} φ_ε''(W s) ds ≤ (s₂ - s₁) * ε² / δ³ → 0` as `ε → 0⁺`! -/
+`∫_{s₁}^{s₂} φ_ε''(W s) ds ≤ (s₂ - s₁) * ε² / δ³ → 0` as `ε → 0⁺`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.7 (Local time increases only on the level set {W_s = a})"
   (relation := adapted)]
@@ -318,7 +323,8 @@ theorem tanakaLocalTime_zero_drift_off_level {W : ℝ → ℝ} {a s₁ s₂ δ :
       _ = (s₂ - s₁) * (ε ^ 2 / δ ^ 3) := by simp; ring
 
 /-- **Exact expected Brownian local time at zero (Lévy's theorem corollary):**
-`E[L_t^0] = (1 / 2) * E[|W_t|] = √(t / (2 * π))` for ALL `t ≥ 0`! -/
+`E[L_t^0] = (1 / 2) * E[|W_t|] = √(t / (2 * π))` for ALL `t ≥ 0`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.7 (Exact expectation E[L_t^0] = √(t / (2π)))" (relation := adapted)]
 theorem tanaka_expected_local_time_zero (t : ℝ≥0) :
@@ -637,7 +643,8 @@ def brownianLocalTime (T : ℝ≥0) (a : ℝ) (t : ℝ≥0) (ω : C(ℝ≥0, ℝ
     wienerItoIntegralProcess T (tanakaSgnPred T a) t ω)
 
 /-- **Exact Mollified Tanaka Formula on Actual Brownian Motion (`wienerMeasure`):**
-derived unconditionally from `ItoFormulaPathwiseTD.wiener_ito_formula_td`! -/
+derived unconditionally from `ItoFormulaPathwiseTD.wiener_ito_formula_td`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 3.7.1 (Exact mollified Tanaka formula on Brownian motion)"
   (relation := adapted)]
@@ -840,7 +847,8 @@ theorem tanaka_brownian_stoch_l2_tendsto {T t : ℝ≥0} (htT : t ≤ T) (a : �
 
 /-- **Unconditional `L²` Tanaka Formula on Actual Brownian Motion (`wienerMeasure`):**
 `(1 / 4) * ∫₀ᵗ tanakaMollSecond a ε (W_s) ds → brownianLocalTime T a t` in `L²(wienerMeasure)`
-as `ε → 0⁺`, proving **EXACT** `|W_t - a| = |W_0 - a| + ∫₀ᵗ sgn(W_s - a) dW_s + 2 L_t^a`! -/
+as `ε → 0⁺`, proving **EXACT** `|W_t - a| = |W_0 - a| + ∫₀ᵗ sgn(W_s - a) dW_s + 2 L_t^a`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 3.7.1 (Full Brownian Tanaka formula and L² local-time limit)"
   (relation := adapted)]
@@ -925,7 +933,8 @@ theorem tanaka_brownian_local_time_l2_tendsto {T t : ℝ≥0} (htT : t ≤ T) (a
           rw [integral_add (integrable_const _) (hi_st.const_mul _), integral_const,
             integral_const_mul]; simp
 
-/-- **Almost-sure nonnegativity of actual Brownian local time** `brownianLocalTime T a t ≥ 0`. -/
+/-- **Almost-sure nonnegativity of actual Brownian local time** `brownianLocalTime T a t ≥ 0`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.7 (Almost-sure nonnegativity of Brownian local time)" (relation := adapted)]
 theorem brownianLocalTime_nonneg_ae {T t : ℝ≥0} (htT : t ≤ T) (a : ℝ) :
@@ -1043,7 +1052,8 @@ theorem brownianLocalTime_nonneg_ae {T t : ℝ≥0} (htT : t ≤ T) (a : ℝ) :
       (tanakaMollSecond_pos a (by positivity) (ω s)).le))
 
 /-- **Exact expected Brownian local time at zero on actual `wienerMeasure`:**
-`E[brownianLocalTime T 0 t] = √(t / (2 * π))` for ALL `t ≤ T`! -/
+`E[brownianLocalTime T 0 t] = √(t / (2 * π))` for ALL `t ≤ T`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.7 (Exact expected local time E[L_t^0] = sqrt(t / (2 pi)) on wienerMeasure)"
   (relation := adapted)]

@@ -55,7 +55,7 @@ namespace OptimizationDynamics.Foundations.MeasureTheory.RieszThorinInterpolatio
 
 /-! ### Part 1: Hadamard Three-Lines Lemma (Complex & Normed-Space General) -/
 
-/-- **Hadamard Three-Lines Lemma (`ℂ`-valued)** on `{z : ℂ | 0 ≤ z.re ≤ 1}`. -/
+/-- **Hadamard Three-Lines Lemma (`ℂ`-valued)** on `{z : ℂ | 0 ≤ z.re ≤ 1}`. Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 4 (Hadamard three-lines lemma)"]
 theorem hadamard_three_lines_complex {F : ℂ → ℂ} {M₀ M₁ : ℝ}
     (hd : DiffContOnCl ℂ F (Complex.HadamardThreeLines.verticalStrip 0 1))
@@ -72,7 +72,7 @@ theorem hadamard_three_lines_complex {F : ℂ → ℂ} {M₀ M₁ : ℝ}
         ⟨hz0, hz1⟩ hd hB (fun w hw ↦ h0 w hw) (fun w hw ↦ h1 w hw)
 
 /-- **Hadamard Three-Lines Lemma (arbitrary complex normed space `E`)** — no `[CompleteSpace E]`
-required, proved from `hadamard_three_lines_complex` and Hahn–Banach. -/
+required, proved from `hadamard_three_lines_complex` and Hahn–Banach. Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 4 (Banach-space Hadamard three-lines lemma)"]
 theorem hadamard_three_lines {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {F : ℂ → E} {M₀ M₁ : ℝ}
@@ -155,7 +155,7 @@ private lemma eLpNorm_interp_top_left {α E : Type*} [MeasurableSpace α] {μ : 
     rw [← hθpr]; field_simp [hpr_pos.ne', hθ_pos.ne']
 
 /-- **Hölder / Littlewood Log-Convexity of `L^p` Norms** on arbitrary measure spaces `(α, μ)`
-and arbitrary `1 ≤ p₀, p₁ ≤ ∞`, `θ ∈ [0, 1]`. -/
+and arbitrary `1 ≤ p₀, p₁ ≤ ∞`, `θ ∈ [0, 1]`. Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 4 (Log-convexity of L^p norms)"]
 theorem eLpNorm_interp_le {α E : Type*} [MeasurableSpace α] {μ : Measure α}
     [NormedAddCommGroup E] {h : α → E} (hh : AEStronglyMeasurable h μ)
@@ -899,7 +899,7 @@ private lemma tendsto_line_le_of_rat {F : ℂ → ℂ} {x M : ℝ}
 
 /-- **Riesz–Thorin Complex Interpolation Theorem** on arbitrary measure spaces `(α, μ)` and
 `(β, ν)` (NO `SigmaFinite`, NO `SFinite`), for all `1 ≤ p₀, p₁, q₀, q₁ ≤ ∞`, all `θ ∈ [0, 1]`,
-and all `M₀, M₁ ≥ 0`. -/
+and all `M₀, M₁ ≥ 0`. Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 4 (Riesz–Thorin complex interpolation theorem)"]
 theorem riesz_thorin_simple {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
     {μ : Measure α} {ν : Measure β}
@@ -1236,7 +1236,7 @@ theorem addChar_norm_eq_one {G : Type*} [Finite G] [AddCommGroup G]
       mul_inv_cancel₀ (by exact_mod_cast hpos.ne'), Real.rpow_one, Real.one_rpow] at h
   exact h
 
-/-- **Exact Plancherel / Parseval Identity on ANY Finite Abelian Group `G`**. -/
+/-- **Exact Plancherel / Parseval Identity on ANY Finite Abelian Group `G`**. Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 4 (Plancherel identity on finite abelian groups)"]
 theorem finDFT_plancherel {G : Type*} [Fintype G] [AddCommGroup G] (f : G → ℂ) :
     ∑ ψ : AddChar G ℂ, ‖finDFT f ψ‖ ^ 2 = (Fintype.card G : ℝ) * ∑ g : G, ‖f g‖ ^ 2 := by
@@ -1280,7 +1280,8 @@ theorem finDFT_plancherel {G : Type*} [Fintype G] [AddCommGroup G] (f : G → �
     zero_mul, sub_zero, Complex.mul_conj, Complex.normSq_eq_norm_sq, Complex.ofReal_re] at hreal
   exact hreal
 
-/-- **Hausdorff–Young Inequality on ANY Finite Abelian Group `G`** (counting measure). -/
+/-- **Hausdorff–Young Inequality on ANY Finite Abelian Group `G`** (counting measure).
+Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 4 (Hausdorff–Young inequality on finite abelian groups)"]
 theorem hausdorff_young_finite_abelian {G : Type*} [Fintype G] [AddCommGroup G]
     [MeasurableSpace G] [DiscreteMeasurableSpace G]
@@ -1373,7 +1374,8 @@ theorem hausdorff_young_finite_abelian {G : Type*} [Fintype G] [AddCommGroup G]
   rw [hconst] at hrt
   exact hrt
 
-/-- **Normalized Hausdorff–Young Inequality on ANY Finite Abelian Group `G`** (constant `1`!). -/
+/-- **Normalized Hausdorff–Young Inequality on ANY Finite Abelian Group `G`** (constant `1`!).
+Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 4 (Normalized Hausdorff–Young inequality)"]
 theorem hausdorff_young_finite_abelian_normalized {G : Type*} [Fintype G] [AddCommGroup G]
     [MeasurableSpace G] [DiscreteMeasurableSpace G]

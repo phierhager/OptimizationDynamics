@@ -128,7 +128,8 @@ variable {V H : Type*}
 
 /-- **Exact Lions–Magenes chain rule for `C¹` trajectories**:
 if `u : ℝ → V` has derivative `u'` on `[0, T]`, then for all `s, t ∈ [0, T]`,
-`‖ι (u t)‖_H² - ‖ι (u s)‖_H² = 2 ∫ r in s..t, ⟨ι* (ι (u' r)), u r⟩_{V', V}`. -/
+`‖ι (u t)‖_H² - ‖ι (u s)‖_H² = 2 ∫ r in s..t, ⟨ι* (ι (u' r)), u r⟩_{V', V}`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 5.9.2, Theorem 3" (relation := adapted)]
 theorem lionsMagenes_chain_rule_of_hasDerivAt (E : EvolutionTriple V H)
     {T s t : ℝ} (hs : s ∈ Icc 0 T) (ht : t ∈ Icc 0 T)
@@ -160,7 +161,8 @@ theorem lionsMagenes_chain_rule_of_hasDerivAt (E : EvolutionTriple V H)
 if `U : ℝ → H`, `u : ℝ → V`, and `g : ℝ → StrongDual ℝ V` satisfy the Lions–Magenes chain rule
 `‖U t‖_H² - ‖U s‖_H² = 2 ∫_s^t g(r)(u r) dr` on `[0, T]` (`T > 0`) with `U s = ι (u s)`, then
 for every `t ∈ [0, T]`:
-`‖U t‖_H ≤ √(‖ι‖² / T + 1) · (√(∫₀ᵀ ‖u‖_V²) + √(∫₀ᵀ ‖g‖_{V'}²))`. -/
+`‖U t‖_H ≤ √(‖ι‖² / T + 1) · (√(∫₀ᵀ ‖u‖_V²) + √(∫₀ᵀ ‖g‖_{V'}²))`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 5.9.2, Theorem 3" (relation := adapted)]
 theorem lionsMagenes_sup_bound (E : EvolutionTriple V H)
     {T : ℝ} (hT : 0 < T)
@@ -264,7 +266,8 @@ theorem lionsMagenes_sup_bound (E : EvolutionTriple V H)
 given any sequence of continuous `H`-valued smooth approximations `U_n ∈ C([0, T], H)`
 corresponding to `(u_n, g_n)` in `W(0, T)` that is Cauchy in the `W(0, T)` norm and satisfies
 the Lions–Magenes chain rule, `(U_n)` converges uniformly in `C([0, T], H)` to a unique
-continuous representative `U ∈ C([0, T], H)`. -/
+continuous representative `U ∈ C([0, T], H)`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 5.9.2, Theorem 3" (relation := adapted)]
 theorem lionsMagenes_continuous_embedding (E : EvolutionTriple V H)
     {T : ℝ} (hT : 0 < T)
@@ -321,7 +324,8 @@ theorem lionsMagenes_continuous_embedding (E : EvolutionTriple V H)
 
 /-- **Polarized Lions–Magenes integration by parts** for two trajectories `(u, g_u)` and
 `(v, g_v)` on `[0, T]`:
-`⟪ι (u T), ι (v T)⟫_H - ⟪ι (u 0), ι (v 0)⟫_H = ∫₀ᵀ (g_u(r)(v r) + g_v(r)(u r)) dr`. -/
+`⟪ι (u T), ι (v T)⟫_H - ⟪ι (u 0), ι (v 0)⟫_H = ∫₀ᵀ (g_u(r)(v r) + g_v(r)(u r)) dr`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 5.9.2, Theorem 3" (relation := adapted)]
 theorem lionsMagenes_ibp_product (E : EvolutionTriple V H)
     {T : ℝ} (hT : 0 ≤ T)
@@ -408,7 +412,8 @@ variable {V H : Type*}
 (`α ‖v‖_V² ≤ a t v v + λ ‖ι v‖_H²`, `α > 0`):
 if `g(r)(v) + a(r)(u r)(v) = f(r)(v)` for all `v ∈ V` and `u, g` satisfy the Lions–Magenes
 differential energy rule, then
-`e^{-2λT} ‖ι (u T)‖² + α ∫₀ᵀ e^{-2λr} ‖u r‖² dr ≤ ‖ι (u 0)‖² + α⁻¹ ∫₀ᵀ e^{-2λr} ‖f r‖² dr`. -/
+`e^{-2λT} ‖ι (u T)‖² + α ∫₀ᵀ e^{-2λr} ‖u r‖² dr ≤ ‖ι (u 0)‖² + α⁻¹ ∫₀ᵀ e^{-2λr} ‖f r‖² dr`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 7, Section 7.1" (relation := adapted)]
 theorem nonautonomous_parabolic_energy_le (E : EvolutionTriple V H)
     {T α lam : ℝ} (hT : 0 ≤ T) (hα : 0 < α)
@@ -488,7 +493,8 @@ theorem nonautonomous_parabolic_energy_le (E : EvolutionTriple V H)
   linarith
 
 /-- **Uniqueness of weak solutions to non-autonomous linear parabolic PDEs**
-with Gårding-coercive bilinear form `a(t; u, v)` and identical data `(u₀, f)`. -/
+with Gårding-coercive bilinear form `a(t; u, v)` and identical data `(u₀, f)`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 7, Section 7.1" (relation := adapted)]
 theorem nonautonomous_parabolic_unique (E : EvolutionTriple V H)
     {T α lam : ℝ} (_hT : 0 ≤ T) (hα : 0 < α)
@@ -531,7 +537,8 @@ theorem nonautonomous_parabolic_unique (E : EvolutionTriple V H)
 /-- **Backward–forward non-autonomous parabolic adjoint duality identity**:
 if `(y, g_y)` solves `y' + A(t) y = f` and `(p, g_p)` solves the backward adjoint equation
 `-p' + A(t)* p = q`, then
-`⟪ι (y T), ι (p T)⟫_H - ⟪ι (y 0), ι (p 0)⟫_H = ∫₀ᵀ (f(t)(p t) - q(t)(y t)) dt`. -/
+`⟪ι (y T), ι (p T)⟫_H - ⟪ι (y 0), ι (p 0)⟫_H = ∫₀ᵀ (f(t)(p t) - q(t)(y t)) dt`.
+Adapted from [temam1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite temam1997 "Chapter III" (relation := adapted)]
 theorem nonautonomous_parabolic_adjoint_duality (E : EvolutionTriple V H)
     {T : ℝ} (hT : 0 ≤ T)

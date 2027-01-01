@@ -92,7 +92,8 @@ def dirDiffQuot {E F : Type*} [AddCommGroup E] [Module ℝ E] [AddCommGroup F] [
     (e : E) (h : ℝ) (u : E → F) (x : E) : F :=
   h⁻¹ • (u (x + h • e) - u x)
 
-/-- Discrete Leibniz rule for scalar-vector products in arbitrary real vector spaces. -/
+/-- Discrete Leibniz rule for scalar-vector products in arbitrary real vector spaces.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 5.8.2, Difference quotients" (relation := adapted)]
 theorem dirDiffQuot_smul {E F : Type*} [AddCommGroup E] [Module ℝ E]
     [AddCommGroup F] [Module ℝ F] (e : E) {h : ℝ} (hh : h ≠ 0)
@@ -106,7 +107,8 @@ theorem dirDiffQuot_smul {E F : Type*} [AddCommGroup E] [Module ℝ E]
   abel
 
 /-- **General Haar-measure discrete integration by parts**: for any additive group `E` with a
-right-translation-invariant measure `μ`, `∫ (D_e^h u) v dμ = - ∫ u (D_e^{-h} v) dμ`. -/
+right-translation-invariant measure `μ`, `∫ (D_e^h u) v dμ = - ∫ u (D_e^{-h} v) dμ`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 5.8.2, Difference quotients" (relation := adapted)]
 theorem dirDiffQuot_ibp {E : Type*} [AddCommGroup E] [Module ℝ E]
     [MeasurableSpace E] [MeasurableAdd₂ E] {μ : Measure E} [μ.IsAddRightInvariant]
@@ -206,8 +208,10 @@ private lemma dirDiffQuot_norm_rpow_le_avg {E F : Type*}
 /-- **Banach-space / Haar-measure Evans §5.8.2 Theorem 3(i)**: for any real normed space `E` with
 a `σ`-finite right-translation-invariant Borel measure `μ` (`SecondCountableTopology E`), any real
 Banach space `F`, any direction `e : E`, any `p ≥ 1`, any `h ≠ 0`, and any `C¹` map `u : E → F`:
-`∫ x, ‖D_e^h u x‖ ^ p dμ ≤ ∫ x, ‖fderiv ℝ u x e‖ ^ p dμ`. -/
-@[main_result, cite evans2010 "Section 5.8.2, Theorem 3(i)" (relation := adapted)]
+`∫ x, ‖D_e^h u x‖ ^ p dμ ≤ ∫ x, ‖fderiv ℝ u x e‖ ^ p dμ`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
+@[main_result, cite evans2010 "Section 5.8.2, Theorem 3(i)" (relation := adapted),
+  nolint unusedArguments]
 theorem dirDiffQuot_lp_le {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
     [SecondCountableTopology E] {μ : Measure E} [μ.IsAddRightInvariant] [SigmaFinite μ]
@@ -332,7 +336,8 @@ private lemma hasCompactSupport_pDeriv {d : ℕ} (j : Fin d) {f : (Fin d → ℝ
   HasCompactSupport.of_support_subset_isCompact hcs.isCompact fun _ hx ↦ by
     by_contra hnot; exact hx (pDeriv_zero_of_notMem_tsupport j hnot)
 
-/-- Exact discrete product rule: `D_k^h (a · b)(x) = a(x + h e_k) D_k^h b(x) + D_k^h a(x) b(x)`. -/
+/-- Exact discrete product rule: `D_k^h (a · b)(x) = a(x + h e_k) D_k^h b(x) + D_k^h a(x) b(x)`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 5.8.2, Difference quotients" (relation := adapted)]
 theorem diffQuot_mul {d : ℕ} (k : Fin d) {h : ℝ} (hh : h ≠ 0)
     (a b : (Fin d → ℝ) → ℝ) (x : Fin d → ℝ) :
@@ -340,7 +345,8 @@ theorem diffQuot_mul {d : ℕ} (k : Fin d) {h : ℝ} (hh : h ≠ 0)
       a (shiftDir k h x) * diffQuot k h b x + diffQuot k h a x * b x := by
   unfold diffQuot; field_simp [hh]; ring
 
-/-- Exact discrete integration by parts on `ℝ^d`: `∫ (D_k^h u) v = - ∫ u (D_k^{-h} v)`. -/
+/-- Exact discrete integration by parts on `ℝ^d`: `∫ (D_k^h u) v = - ∫ u (D_k^{-h} v)`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 5.8.2, Difference quotients" (relation := adapted)]
 theorem diffQuot_ibp {d : ℕ} (k : Fin d) {h : ℝ} (hh : h ≠ 0)
     {u v : (Fin d → ℝ) → ℝ}
@@ -367,7 +373,8 @@ theorem diffQuot_partialDeriv_comm {d : ℕ} (j k : Fin d) (h : ℝ)
   simp [dirDiffQuot, pDeriv, smul_eq_mul]
 
 /-- **Evans §5.8.2 Theorem 3(i): Uniform `L^p` difference-quotient bound** (ALL `d ≥ 1`, `p ≥ 1`,
-`h ≠ 0`): `∫ x, |D_k^h u x| ^ p ≤ ∫ x, |∂_k u x| ^ p`. -/
+`h ≠ 0`): `∫ x, |D_k^h u x| ^ p ≤ ∫ x, |∂_k u x| ^ p`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 5.8.2, Theorem 3(i)" (relation := adapted)]
 theorem diffQuot_lp_le {d : ℕ} (k : Fin d) {h p : ℝ} (hh : h ≠ 0) (hp : 1 ≤ p)
     {u : (Fin d → ℝ) → ℝ} (hu : ContDiff ℝ 1 u)
@@ -493,7 +500,8 @@ end CoordinateCalculus
 section GlobalH2Regularity
 
 /-- **Global Variable-Coefficient Nirenberg `H²` Estimate** (`ζ ≡ 1`, ALL `d ≥ 1`, ALL `h ≠ 0`):
-`∫ x, ∑ j, (D_k^h (∂_j u) x)² ≤ (2 / θ²) * (M_A² * ∫ gradNormSq u + 2 * ∫ g²)`. -/
+`∫ x, ∑ j, (D_k^h (∂_j u) x)² ≤ (2 / θ²) * (M_A² * ∫ gradNormSq u + 2 * ∫ g²)`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.3.1, Theorem 1 (Interior H² regularity)"
   (relation := adapted)]
 theorem nirenberg_h2_global_le {d : ℕ} (k : Fin d) {h θ M_A : ℝ} (hh : h ≠ 0) (hθ : 0 < θ)
@@ -636,7 +644,8 @@ theorem nirenberg_h2_global_le {d : ℕ} (k : Fin d) {h θ M_A : ℝ} (hh : h �
     field_simp [hθ.ne']; ring
   linarith
 
-/-- **Exact `h → 0` Global Nirenberg `H²` Limit Bound** (via Fatou's lemma for `C²` solutions). -/
+/-- **Exact `h → 0` Global Nirenberg `H²` Limit Bound** (via Fatou's lemma for `C²` solutions).
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.3.1, Theorem 1 (Interior H² regularity)"
   (relation := adapted)]
 theorem nirenberg_h2_limit_global_le {d : ℕ} (k : Fin d) {θ M_A : ℝ} (hθ : 0 < θ) (hMA : 0 ≤ M_A)
@@ -794,7 +803,8 @@ lemma nirenbergInteriorConst_nonneg {θ Λ M_A M_ζ : ℝ} (hθ : 0 < θ) :
 set_option maxHeartbeats 400000 in
 -- Kernel check of 4-term interior Caccioppoli Young absorption and cutoff IBP.
 /-- **Evans §6.3.1 Theorem 1 — Interior Cutoff Variable-Coefficient Nirenberg `H²` Estimate**
-(ALL `d ≥ 1`, ALL `h ≠ 0`, NO compact support assumed on `u`). -/
+(ALL `d ≥ 1`, ALL `h ≠ 0`, NO compact support assumed on `u`).
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.3.1, Theorem 1 (Interior H² regularity)"
   (relation := adapted)]
 theorem nirenberg_h2_interior_le {d : ℕ} (k : Fin d) {h θ Λ M_A M_ζ : ℝ}
@@ -1149,7 +1159,8 @@ theorem nirenberg_h2_interior_le {d : ℕ} (k : Fin d) {h θ Λ M_A M_ζ : ℝ}
   linarith
 
 /-- **Evans §6.3.1 Theorem 1 — Interior `H²` Limit Estimate** (`h → 0⁺` via Fatou's lemma,
-NO compact support assumed on `u`, arbitrary open `Ω`, arbitrary `V ⊆ {ζ = 1} ⊂⊂ Ω`). -/
+NO compact support assumed on `u`, arbitrary open `Ω`, arbitrary `V ⊆ {ζ = 1} ⊂⊂ Ω`).
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.3.1, Theorem 1 (Interior H² regularity)"
   (relation := adapted)]
 theorem nirenberg_h2_limit_interior_le {d : ℕ} (k : Fin d) {θ Λ M_A M_ζ : ℝ}
@@ -1278,7 +1289,8 @@ theorem nirenberg_h2_limit_interior_le {d : ℕ} (k : Fin d) {θ Λ M_A M_ζ : �
 
 /-- **Evans §6.3.1 Theorem 1 — Full Divergence-Form PDE `-div(A(x) ∇u) + c(x) u = f`**:
 explicit interior `H²` regularity bound with zero-order reaction term `|c(x)| ≤ M_c`
-and no compact support assumption on `u`. -/
+and no compact support assumption on `u`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.3.1, Theorem 1 (Interior H² regularity)"
   (relation := adapted)]
 theorem nirenberg_h2_limit_interior_with_c_le {d : ℕ} (k : Fin d) {θ Λ M_A M_c M_ζ : ℝ}
@@ -2021,7 +2033,8 @@ lemma mollifyFn_l2_tendsto {d : ℕ} {g : (Fin d → ℝ) → ℝ} (hg : MemLp g
 /-- **Evans §5.8.2 Theorem 3(i) for Weak `H¹` Functions**:
 if `u` has weak `k`-th partial derivative `g` on an open set `Ω` with `u, g ∈ L²(Ω)`,
 then for every compact `K ⊂ Ω` and `h ≠ 0` such that the segment `K + [0, h] e_k ⊆ Ω`,
-`∫_K (D_k^h u)² ≤ ∫_Ω g²`. -/
+`∫_K (D_k^h u)² ≤ ∫_Ω g²`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 5.8.2, Theorem 3(i)" (relation := adapted)]
 theorem diffQuot_l2_le_weak {d : ℕ} (k : Fin d) {h : ℝ} (hh : h ≠ 0)
     {Ω K : Set (Fin d → ℝ)} (hΩ : IsOpen Ω) (hK : IsCompact K)
@@ -2277,7 +2290,8 @@ theorem diffQuot_l2_le_weak {d : ℕ} (k : Fin d) {h : ℝ} (hh : h ≠ 0)
 /-- **Evans §5.8.2 Theorem 3(ii) (Weak Derivative from Uniform `L²` Difference Quotients)**:
 if `v ∈ L²(Ω)` and `∫_V (D_k^{h_n} v)² ≤ C` along a sequence `h_n → 0` (`h_n ≠ 0`) on a
 finite-measure measurable set `V ⊂ Ω`, then `v` possesses a weak `k`-th partial derivative
-`w ∈ L²(V)` satisfying `∫_V w² ≤ C`. Proved via `EberleinSmulian`. -/
+`w ∈ L²(V)` satisfying `∫_V w² ≤ C`. Proved via `EberleinSmulian`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 5.8.2, Theorem 3(ii)" (relation := adapted)]
 theorem exists_weakPartial_of_diffQuot_l2_bound {d : ℕ} (k : Fin d)
     {Ω V : Set (Fin d → ℝ)} (hV : MeasurableSet V) (hV_sub : V ⊆ Ω) (hV_fin : volume V < ⊤)
@@ -3801,7 +3815,7 @@ Regularity**: for any dimension `d ≥ 1`, any open `Ω ⊆ ℝ^d`, any finite-m
 (localized to `Ω`), any bounded measurable `c(x)` (`|c| ≤ M_c` on `Ω`), any `f ∈ L²(Ω)`, and any
 **weak `H¹(Ω)` solution `u`** (NO `ContDiff` on `u`, `c`, or `f`; NO compact support on `u`),
 all weak second partial derivatives `H_{j,k} ∈ L²(V)` exist and obey the explicit Nirenberg
-`H²(V)` bound. -/
+`H²(V)` bound. Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.3.1, Theorem 1 (Interior H² regularity)"
   (relation := adapted)]
 theorem nirenberg_h2_weak_interior {d : ℕ} {θ Λ M_A M_c M_ζ : ℝ}

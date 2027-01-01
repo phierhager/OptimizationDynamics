@@ -113,6 +113,7 @@ theorem discountedOp_contracting {l : ℝ} (hl : 0 < l) (hl1 : l ≤ 1) :
     _ = ‖(1 - l) • (v - w)‖ := by rw [smul_sub]
     _ = (1 - l) * ‖v - w‖ := by rw [norm_smul, Real.norm_of_nonneg (sub_nonneg.mpr hl1)]
 
+/-- Unique fixed point of the discounted Shapley-like operator. -/
 noncomputable def discountedFixedPoint (l : ℝ) (hl : 0 < l) (hl1 : l ≤ 1) : S → ℝ :=
   (hΨ.discountedOp_contracting hl hl1).fixedPoint (discountedOp (Ψ := Ψ) l)
 
@@ -120,6 +121,7 @@ theorem discountedFixedPoint_fixed {l : ℝ} (hl : 0 < l) (hl1 : l ≤ 1) :
     Ψ ((1 - l) • hΨ.discountedFixedPoint l hl hl1) = hΨ.discountedFixedPoint l hl hl1 :=
   (hΨ.discountedOp_contracting hl hl1).fixedPoint_isFixedPt
 
+/-- Discounted (Abel) normalized value `λ · v_λ`. -/
 noncomputable def abelValue (l : ℝ) (hl : 0 < l) (hl1 : l ≤ 1) : S → ℝ :=
   l • hΨ.discountedFixedPoint l hl hl1
 
@@ -647,12 +649,14 @@ variable (S A B : Type*) [Fintype S]
 
 /-- A discount-free finite zero-sum stochastic game (row minimizes, column maximizes). -/
 structure FiniteZeroSumDynamicGame extends FiniteControlledProcess S (fun _ ↦ A × B) where
+  /-- Stage cost function. -/
   cost : S → A × B → ℝ
 
 namespace FiniteZeroSumDynamicGame
 
 variable {S A B}
 
+/-- Updates the game's discount factor. -/
 def withDiscount (G : FiniteZeroSumDynamicGame S A B) (γ : NNReal) (hγ : γ < 1) :
     FiniteZeroSumGame S A B where
   jointModel := {
@@ -664,9 +668,11 @@ def withDiscount (G : FiniteZeroSumDynamicGame S A B) (γ : NNReal) (hγ : γ < 
 
 variable [Fintype A] [Fintype B] [Nonempty A] [Nonempty B] (G : FiniteZeroSumDynamicGame S A B)
 
+/-- One-stage undiscounted payoff matrix given continuation `v`. -/
 def undiscountedActionMatrix (v : S → ℝ) (s : S) (a : A) (b : B) : ℝ :=
   G.cost s (a, b) + FiniteProbability.expectation (G.transition s (a, b)) v
 
+/-- Undiscounted one-stage Shapley operator. -/
 noncomputable def undiscountedShapleyOp (v : S → ℝ) : S → ℝ :=
   fun s ↦ Game.matrixValue (G.undiscountedActionMatrix v s)
 
@@ -700,14 +706,18 @@ theorem isShapleyLikeOperator_undiscounted :
     rw [heq]
     exact FiniteProbability.abs_expectation_sub_le_norm (G.transition_mem s (a, b)) v w
 
+/-- Discounted game value at discount parameter `l`. -/
 noncomputable def discountedValue (l : ℝ) (hl : 0 < l) (hl1 : l ≤ 1) : S → ℝ :=
   (G.withDiscount ⟨1 - l, sub_nonneg.mpr hl1⟩ (by change 1 - l < 1; linarith)).value
 
+/-- Discounted (Abel) normalized value `λ · v_λ`. -/
 noncomputable def abelValue (l : ℝ) (hl : 0 < l) (hl1 : l ≤ 1) : S → ℝ :=
   l • G.discountedValue l hl hl1
 
+/-- Finite-horizon `n`-stage game value. -/
 noncomputable def horizonValue (n : ℕ) : S → ℝ := G.undiscountedShapleyOp^[n] 0
 
+/-- Average (`n`-stage Cesàro) game value. -/
 noncomputable def cesaroValue (n : ℕ) : S → ℝ := ((n : ℝ)⁻¹) • G.horizonValue n
 
 theorem discountedValue_eq_fixedPoint {l : ℝ} (hl : 0 < l) (hl1 : l ≤ 1) :
@@ -790,6 +800,8 @@ theorem norm_undiscountedShapleyOp_zero_le [Nonempty S] {M : ℝ} (hM : ∀ s ab
   apply FiniteProbability.abs_expectation_le z.col.2; intro b
   simpa [undiscountedActionMatrix, FiniteProbability.expectation] using hM s (a, b)
 
+/-- Formalized result `abelValue_norm_sub_le` ([maitra1996]; differs from the cited statement in
+scope). -/
 @[main_result, cite maitra1996 "Lipschitz regularity of discounted values" (relation := adapted)]
 theorem abelValue_norm_sub_le [Nonempty S] {M l μ : ℝ} (hM : ∀ s ab, |G.cost s ab| ≤ M)
     (hl : 0 < l) (hl1 : l ≤ 1) (hμ : 0 < μ) (hμ1 : μ ≤ 1) :
@@ -817,7 +829,8 @@ theorem abelValue_mono_cost (G₁ G₂ : FiniteZeroSumDynamicGame S A B)
   rw [G₁.abelValue_eq_abstract hl hl1, G₂.abelValue_eq_abstract hl hl1]
   exact mul_le_mul_of_nonneg_left (hle s) hl.le
 
-/-- **Lehrer–Sorin uniform Tauberian theorem for finite zero-sum stochastic games.** -/
+/-- **Lehrer–Sorin uniform Tauberian theorem for finite zero-sum stochastic games.**
+Adapted from [maitra1996]; differs from the cited statement in formalization scope. -/
 @[main_result, cite maitra1996 "Tauberian equivalence for finite zero-sum stochastic games"
   (relation := adapted)]
 theorem lehrer_sorin_tauberian_iff (c : ℝ) :
@@ -841,8 +854,11 @@ def IsAbsorbingGame [DecidableEq S] (s₀ : S) (r : S → ℝ) : Prop :=
   ∀ s, s ≠ s₀ → ∀ a b,
     G.transition s (a, b) = (fun t ↦ if t = s then 1 else 0) ∧ G.cost s (a, b) = r s
 
+/-- Probability of remaining in the absorbing state `s₀`. -/
 def stayProb (s₀ : S) (a : A) (b : B) : ℝ := G.transition s₀ (a, b) s₀
+/-- Probability of exiting state `s₀`. -/
 def absorbProb (s₀ : S) (a : A) (b : B) : ℝ := 1 - G.stayProb s₀ a b
+/-- One-stage absorption reward at state `s₀`. -/
 def absorbReward [DecidableEq S] (s₀ : S) (r : S → ℝ) (a : A) (b : B) : ℝ :=
   ∑ s ∈ Finset.univ.erase s₀, G.transition s₀ (a, b) s * r s
 
@@ -1116,6 +1132,7 @@ theorem absorbing_abel_and_cesaro_unique_root_tendsto [DecidableEq S] {s₀ : S}
 
 /-! #### Uniform value (Mertens–Neyman) verification predicate -/
 
+/-- Predicate stating that a stochastic game has uniform value `vStar`. -/
 def HasUniformValue (vStar : S → ℝ) : Prop :=
   ∀ ε > 0, (∃ N : ℕ, ∀ n ≥ N, ∀ s, |G.cesaroValue n s - vStar s| ≤ ε) ∧
     (∃ δ > 0, ∀ l (hl : 0 < l) (hl1 : l ≤ 1), l < δ →

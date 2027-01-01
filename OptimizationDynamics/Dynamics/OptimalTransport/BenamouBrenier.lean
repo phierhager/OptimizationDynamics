@@ -516,7 +516,8 @@ theorem barycentric_velocity_exists_with_action_le {d : ℕ}
 (Benamou–Brenier 2000; `[brenier1991]`, `[ambrosio2008]` Theorem 7.2.2, `[villani2009]` Ch. 7).
 For any `μ₀, ν ∈ P₂(ℝ^d)` with `μ₀ ≪ volume`, the Brenier–McCann displacement interpolation
 `μ_geo` and its barycentric velocity `v` solve `IsWeakFokkerPlanck μ_geo v 0 univ` and attain
-`benamouBrenierAction μ_geo v ≤ wassersteinTwoCost μ₀ ν`. -/
+`benamouBrenierAction μ_geo v ≤ wassersteinTwoCost μ₀ ν`.
+Adapted; differs from [ambrosio2008] in formalization scope. -/
 @[main_result, cite ambrosio2008 "Chapter 8 / Benamou-Brenier geodesic attainment"
   (relation := adapted)]
 theorem benamou_brenier_geodesic_attains {d : ℕ}
@@ -655,7 +656,8 @@ section DualLowerBound
 Along any weak continuity curve `(μ, v)` on `[0, 1]` satisfying
 `∫₀¹ ∫ (∂_t φ + ⟨∇φ, v⟩) dμ_t = ∫ φ₁ dμ₁ - ∫ φ₀ dμ₀`, every smooth subsolution of
 `∂_t φ + (1/2) ‖∇ φ‖² ≤ 0` obeys
-`2 * (∫ φ₁ dμ₁ - ∫ φ₀ dμ₀) ≤ (benamouBrenierAction μ v).toReal`. -/
+`2 * (∫ φ₁ dμ₁ - ∫ φ₀ dμ₀) ≤ (benamouBrenierAction μ v).toReal`.
+Adapted; differs from [villani2009] in formalization scope. -/
 @[main_result, cite villani2009 "Chapter 7 (Benamou-Brenier Hamilton-Jacobi dual lower bound)"
   (relation := adapted)]
 theorem benamou_brenier_hj_dual_lower_bound {d : ℕ}

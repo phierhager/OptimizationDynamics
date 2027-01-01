@@ -97,7 +97,8 @@ lemma isClosed_stateFeasible (S : U →L[ℝ] C(K, ℝ)) (ψ : C(K, ℝ)) :
 
 omit [CompactSpace K] in
 /-- **Unconditional existence, uniqueness, and first-order VI** for state-constrained
-Hilbert-space tracking control with `α > 0`. -/
+Hilbert-space tracking control with `α > 0`.
+Adapted from [casasm1986]; differs from the cited statement in formalization scope. -/
 @[main_result, cite casasm1986 "Section 2" (relation := adapted)]
 theorem state_constrained_exists_unique (S : U →L[ℝ] C(K, ℝ)) (Q : U →L[ℝ] Y)
     (y_d : Y) {α : ℝ} (hα : 0 < α) (ψ : C(K, ℝ)) (hne : (stateFeasible S ψ).Nonempty) :
@@ -262,7 +263,8 @@ Riesz–Markov–Kakutani) such that:
 2. **Complementary slackness:** `μ (ψ - S uBar) = 0`;
 3. **Inactive-set vanishing (`supp μ ⊆ {S uBar = ψ}`):**
    `∀ φ : C(K, ℝ), ∀ M : ℝ, (∀ x : K, |φ x| ≤ M * (ψ x - S uBar x)) → μ φ = 0`;
-4. **Exact stationarity:** `∀ h : U, ⟪Q uBar - y_d, Q h⟫_ℝ + α * ⟪uBar, h⟫_ℝ + μ (S h) = 0`. -/
+4. **Exact stationarity:** `∀ h : U, ⟪Q uBar - y_d, Q h⟫_ℝ + α * ⟪uBar, h⟫_ℝ + μ (S h) = 0`.
+Adapted from [casasm1986]; differs from the cited statement in formalization scope. -/
 @[main_result, cite casasm1986 "Theorem 4.1" (relation := adapted)]
 theorem casas_kkt_measure_multiplier (S : U →L[ℝ] C(K, ℝ)) (Q : U →L[ℝ] Y)
     (y_d : Y) {α : ℝ} (ψ : C(K, ℝ))
@@ -477,7 +479,8 @@ theorem casas_kkt_measure_multiplier (S : U →L[ℝ] C(K, ℝ)) (Q : U →L[ℝ
 omit [CompactSpace K] in
 /-- **Exact Riesz–Hilbert adjoint system (Casas 1986)**:
 extracts the unique adjoint element `p ∈ U` satisfying `p + α • uBar = 0` and
-`∀ h : U, ⟪p, h⟫_U = ⟪Q uBar - y_d, Q h⟫_Y + μ (S h)`. -/
+`∀ h : U, ⟪p, h⟫_U = ⟪Q uBar - y_d, Q h⟫_Y + μ (S h)`.
+Adapted from [casasm1986]; differs from the cited statement in formalization scope. -/
 @[main_result, cite casasm1986 "Theorem 4.1" (relation := adapted)]
 theorem casas_adjoint_system (S : U →L[ℝ] C(K, ℝ)) (Q : U →L[ℝ] Y)
     (y_d : Y) {α : ℝ} (uBar : U) (μ : StrongDual ℝ C(K, ℝ))
@@ -503,7 +506,8 @@ section DiracMeasureBenchmark
 on `K = [0, 1]`: `min_{u ∈ ℝ} ½ (u - 1)² + ½ u²` subject to `u ≤ x` for all `x ∈ [0, 1]`.
 The unique optimum is `uBar = 0` (active at `x* = 0`), and the exact multiplier is the Dirac
 mass `δ₀ := ContinuousMap.evalCLM ℝ ⟨0, ...⟩` (positive, `δ₀ 1 = 1 > 0`, `supp δ₀ = {0}`,
-exact complementary slackness and stationarity!). -/
+exact complementary slackness and stationarity!).
+Adapted from [casasm1986]; differs from the cited statement in formalization scope. -/
 @[main_result, cite casasm1986 "Section 4" (relation := adapted)]
 theorem dirac_active_constraint_kkt :
     let x0 : Icc (0 : ℝ) 1 := ⟨0, le_rfl, zero_le_one⟩

@@ -191,7 +191,8 @@ lemma continuous_mmGradSq {d : ℕ} {u : (Fin d → ℝ) → ℝ} (hu : ContDiff
     ((ContinuousLinearMap.apply ℝ ℝ (Pi.single i 1)).continuous.comp hfd).pow 2
 
 /-- **Exact `d`-D pointwise Modica–Mortola AM–GM inequality**:
-`|1 - s²| * √(∑_i p_i²) ≤ (ε / 2) * ∑_i p_i² + (1 / (2 ε)) * (1 - s²)²`. -/
+`|1 - s²| * √(∑_i p_i²) ≤ (ε / 2) * ∑_i p_i² + (1 / (2 ε)) * (1 - s²)²`.
+Adapted from [braides2002]; differs from the cited statement in formalization scope. -/
 @[main_result, cite braides2002 "Chapter 6" (relation := adapted)]
 theorem mm_pointwise_amgm_nd {d : ℕ} {ε : ℝ} (hε : 0 < ε) (s : ℝ) (p : Fin d → ℝ) :
     |1 - s ^ 2| * Real.sqrt (∑ i : Fin d, p i ^ 2) ≤
@@ -202,7 +203,8 @@ theorem mm_pointwise_amgm_nd {d : ℕ} {ε : ℝ} (hε : 0 < ε) (s : ℝ) (p : 
 
 /-- **Unconditional `d`-D Modica–Mortola isotropic total-variation lower bound**:
 for ANY `C¹` function `u : (Fin d → ℝ) → ℝ` and ANY `ε > 0`:
-`∫_Q |1 - u(x)²| ‖∇u(x)‖₂ dx ≤ mmEnergyND a b ε u`. -/
+`∫_Q |1 - u(x)²| ‖∇u(x)‖₂ dx ≤ mmEnergyND a b ε u`.
+Adapted from [braides2002]; differs from the cited statement in formalization scope. -/
 @[main_result, cite braides2002 "Chapter 6" (relation := adapted)]
 theorem mm_energy_ge_tv_nd {d : ℕ} (a b : Fin d → ℝ) {ε : ℝ} (hε : 0 < ε)
     {u : (Fin d → ℝ) → ℝ} (hu : ContDiff ℝ 1 u) :
@@ -248,7 +250,8 @@ theorem mm_energy_ge_dir_tv_nd {d : ℕ} (a b : Fin d → ℝ) {ε : ℝ} (hε :
   exact hle.trans (mm_energy_ge_tv_nd a b hε hu)
 
 /-- **Unconditional `d`-D double-well concentration bound**:
-`∫_Q (1 - u(x)²)² dx ≤ 2 ε * mmEnergyND a b ε u`! -/
+`∫_Q (1 - u(x)²)² dx ≤ 2 ε * mmEnergyND a b ε u`!
+Adapted from [braides2002]; differs from the cited statement in formalization scope. -/
 @[main_result, cite braides2002 "Chapter 6" (relation := adapted)]
 theorem mm_doubleWell_integral_le_nd {d : ℕ} (a b : Fin d → ℝ) {ε : ℝ} (hε : 0 < ε)
     {u : (Fin d → ℝ) → ℝ} (hu : ContDiff ℝ 1 u) :
@@ -270,7 +273,8 @@ theorem mm_doubleWell_integral_le_nd {d : ℕ} (a b : Fin d → ℝ) {ε : ℝ} 
 
 /-- **Unconditional `d`-D Modica–Mortola quantitative `liminf` inequality** for a planar interface
 `{x_i = x₀}` inside any box `Q = ∏_j (a_j, b_j)` and any `0 < δ < min (x₀ - a_i) (b_i - x₀)`:
-`mmSurfaceTension * mmSliceArea a b i ≤ mmEnergyND a b ε u + (2 / δ) * ∫_Q |Φ(u) - Φ(χ)|`! -/
+`mmSurfaceTension * mmSliceArea a b i ≤ mmEnergyND a b ε u + (2 / δ) * ∫_Q |Φ(u) - Φ(χ)|`!
+Adapted from [braides2002]; differs from the cited statement in formalization scope. -/
 @[main_result, cite braides2002 "Chapter 6" (relation := adapted)]
 theorem mm_energy_ge_planar_sub_l1_nd {n : ℕ} {a b : Fin (n + 1) → ℝ}
     (hab : ∀ j, a j < b j) (i : Fin (n + 1)) {x₀ δ ε : ℝ}
@@ -509,7 +513,8 @@ theorem mm_energy_ge_planar_sub_l1_nd {n : ℕ} {a b : Fin (n + 1) → ℝ}
 
 /-- **Unconditional `d`-D Modica–Mortola `liminf` inequality** for a planar interface `{x_i = x₀}`:
 whenever `u_k ∈ C¹`, `ε_k > 0`, and `∫_Q |Φ(u_k) - Φ(χ)| → 0`,
-`mmSurfaceTension * mmSliceArea a b i ≤ liminf_{k → ∞} mmEnergyND a b (ε k) (u k)`! -/
+`mmSurfaceTension * mmSliceArea a b i ≤ liminf_{k → ∞} mmEnergyND a b (ε k) (u k)`!
+Adapted from [braides2002]; differs from the cited statement in formalization scope. -/
 @[main_result, cite braides2002 "Chapter 6" (relation := adapted)]
 theorem mm_liminf_planar_nd {n : ℕ} {a b : Fin (n + 1) → ℝ}
     (hab : ∀ j, a j < b j) (i : Fin (n + 1)) {x₀ : ℝ} (hx₀ : x₀ ∈ Ioo (a i) (b i))
@@ -558,7 +563,8 @@ lemma mmGradSq_tanhPlanarND {d : ℕ} (i : Fin d) (x₀ : ℝ) {ε : ℝ} (hε :
 
 /-- **Exact `d`-D planar-interface energy factorization (Fubini)**:
 `mmEnergyND a b ε (tanhPlanarND i x₀ ε) =
-  mmSliceArea a b i * modicaMortolaEnergyC1 (a i) (b i) ε (tanhTransition x₀ ε)`! -/
+  mmSliceArea a b i * modicaMortolaEnergyC1 (a i) (b i) ε (tanhTransition x₀ ε)`!
+Adapted from [braides2002]; differs from the cited statement in formalization scope. -/
 @[main_result, cite braides2002 "Chapter 6" (relation := adapted)]
 theorem mm_planar_energy_eq_nd {n : ℕ} {a b : Fin (n + 1) → ℝ} (hab : ∀ j, a j ≤ b j)
     (i : Fin (n + 1)) (x₀ : ℝ) {ε : ℝ} (hε : 0 < ε) :
@@ -599,7 +605,8 @@ theorem mm_planar_energy_le_nd {n : ℕ} {a b : Fin (n + 1) → ℝ} (hab : ∀ 
   exact mul_le_mul_of_nonneg_left (tanhTransition_energy_le (hab i) hε) (mmSliceArea_nonneg hab i)
 
 /-- **Exact `d`-D Modica–Mortola planar-interface energy convergence (`limsup` + `lim`)**:
-`mmEnergyND a b (ε k) (tanhPlanarND i x₀ (ε k)) → mmSurfaceTension * mmSliceArea a b i`! -/
+`mmEnergyND a b (ε k) (tanhPlanarND i x₀ (ε k)) → mmSurfaceTension * mmSliceArea a b i`!
+Adapted from [braides2002]; differs from the cited statement in formalization scope. -/
 @[main_result, cite braides2002 "Chapter 6" (relation := adapted)]
 theorem mm_planar_energy_tendsto_nd {n : ℕ} {a b : Fin (n + 1) → ℝ} (hab : ∀ j, a j ≤ b j)
     (i : Fin (n + 1)) {x₀ : ℝ} (hx₀ : x₀ ∈ Ioo (a i) (b i))
@@ -613,7 +620,8 @@ theorem mm_planar_energy_tendsto_nd {n : ℕ} {a b : Fin (n + 1) → ℝ} (hab :
   rw [heq, mul_comm mmSurfaceTension]
   exact (tanhTransition_energy_tendsto hx₀ hε_pos hε_lim).const_mul (mmSliceArea a b i)
 
-/-- **Exact `d`-D `L¹(Q)` convergence of the planar `tanh` recovery sequence** to `planarJumpND`. -/
+/-- **Exact `d`-D `L¹(Q)` convergence of the planar `tanh` recovery sequence** to `planarJumpND`.
+Adapted from [braides2002]; differs from the cited statement in formalization scope. -/
 @[main_result, cite braides2002 "Chapter 6" (relation := adapted)]
 theorem mm_planar_l1_tendsto_nd {n : ℕ} {a b : Fin (n + 1) → ℝ} (hab : ∀ j, a j ≤ b j)
     (i : Fin (n + 1)) (x₀ : ℝ)
@@ -649,7 +657,8 @@ theorem mm_planar_l1_tendsto_nd {n : ℕ} {a b : Fin (n + 1) → ℝ} (hab : ∀
   simpa using (tanhTransition_l1_tendsto (hab i) hε_pos hε_lim).const_mul (mmSliceArea a b i)
 
 /-- **Exact exponential `O(exp(-2 δ / ε))` convergence rate** for the `d`-D planar interface:
-`0 ≤ (4 / 3) * Area - F_ε(u_ε) ≤ 8 * Area * exp(-2 δ / ε)` where `δ = min (x₀ - a i) (b i - x₀)`. -/
+`0 ≤ (4 / 3) * Area - F_ε(u_ε) ≤ 8 * Area * exp(-2 δ / ε)` where `δ = min (x₀ - a i) (b i - x₀)`.
+Adapted from [braides2002]; differs from the cited statement in formalization scope. -/
 @[main_result, cite braides2002 "Chapter 6" (relation := adapted)]
 theorem mm_planar_energy_gap_le_nd {n : ℕ} {a b : Fin (n + 1) → ℝ} (hab : ∀ j, a j ≤ b j)
     (i : Fin (n + 1)) {x₀ : ℝ} (hx₀ : x₀ ∈ Ioo (a i) (b i)) {ε : ℝ} (hε : 0 < ε) :
@@ -851,7 +860,8 @@ lemma mm_ibp_div_nd {n : ℕ} (a b : Fin (n + 1) → ℝ)
 /-- **Unconditional `d`-D Modica–Mortola `Γ`-liminf theorem in `BV` / `L¹(Q)`**:
 for ANY dimension `d = n + 1 ≥ 1`, ANY `C¹` sequence `u_k` with `ε_k > 0`, and ANY
 `v ∈ L¹(mmBox a b)` with `∫_Q |Φ(u_k x) - v x| → 0`:
-`mmIsotropicTV a b v ≤ liminf_{k → ∞} ENNReal.ofReal (mmEnergyND a b (ε k) (u k))`! -/
+`mmIsotropicTV a b v ≤ liminf_{k → ∞} ENNReal.ofReal (mmEnergyND a b (ε k) (u k))`!
+Adapted from [braides2002]; differs from the cited statement in formalization scope. -/
 @[main_result, cite braides2002 "Chapter 6" (relation := adapted)]
 theorem mm_liminf_bv_nd {n : ℕ} (a b : Fin (n + 1) → ℝ)
     {ε : ℕ → ℝ} (hε : ∀ k, 0 < ε k)
@@ -969,7 +979,8 @@ open scoped Classical in
 /-- **Unconditional `d`-D Modica–Mortola (1977) De Giorgi perimeter `Γ`-liminf theorem**:
 for ANY measurable set `E ⊆ ℝ^d` (no planar assumption!), ANY `C¹` sequence `u_k`, and ANY
 `ε_k > 0`, if `∫_Q |Φ(u_k x) - Φ(2 · 1_E x - 1)| → 0` and `F_{ε_k}(u_k) ≤ L` eventually, then:
-`mmSurfaceTension * mmPerimeter a b E ≤ ENNReal.ofReal L`! -/
+`mmSurfaceTension * mmPerimeter a b E ≤ ENNReal.ofReal L`!
+Adapted from [braides2002]; differs from the cited statement in formalization scope. -/
 @[main_result, cite braides2002 "Chapter 6" (relation := adapted)]
 theorem mm_liminf_perimeter_nd {n : ℕ} (a b : Fin (n + 1) → ℝ)
     {E : Set (Fin (n + 1) → ℝ)} (hEm : MeasurableSet E)
@@ -1032,7 +1043,8 @@ theorem mm_liminf_perimeter_nd {n : ℕ} (a b : Fin (n + 1) → ℝ)
 
 /-- **Unconditional `d`-D phase-separation compactness estimate**:
 any sequence with uniformly bounded energy `F_{ε_k}(u_k) ≤ C` and `ε_k → 0⁺` satisfies
-`∫_Q (1 - u_k(x)²)² dx → 0`. -/
+`∫_Q (1 - u_k(x)²)² dx → 0`.
+Adapted from [braides2002]; differs from the cited statement in formalization scope. -/
 @[main_result, cite braides2002 "Chapter 6" (relation := adapted)]
 theorem mm_doubleWell_tendsto_zero_nd {d : ℕ} (a b : Fin d → ℝ)
     {ε : ℕ → ℝ} (hε_pos : ∀ k, 0 < ε k) (hε_lim : Tendsto ε atTop (𝓝 0))

@@ -329,7 +329,8 @@ omit [SecondCountableTopology H] in
 (`[carmonadelarue2018]`, Section 5.6; Cardaliaguet–Delarue–Lasry–Lions `arXiv:1509.02505`).
 Whenever the `L²(Ω, P; H)` lift `Y ↦ U (law P Y)` is `C²` at `X`, its second Fréchet derivative
 is symmetric; if represented by the double integral kernel `Hμμ`, then `Hμμ` obeys exact bilinear
-Schwarz symmetry across all `Z₁, Z₂ ∈ L²(Ω, P; H)`. -/
+Schwarz symmetry across all `Z₁, Z₂ ∈ L²(Ω, P; H)`.
+Adapted; differs from [carmonadelarue2018] in formalization scope. -/
 @[main_result, cite carmonadelarue2018 "Section 5.6 (Schwarz symmetry of second Lions derivative)"
   (relation := adapted)]
 theorem secondOrderHilbertLions_symm
@@ -360,7 +361,8 @@ omit [CompleteSpace H] [SecondCountableTopology H] in
 /-- **Mixed state–measure Schwarz symmetry `D_x D_μ U = (D_μ ∇_x U)†`**
 (`[carmonadelarue2018]`, Section 5.6; Cardaliaguet–Delarue–Lasry–Lions `arXiv:1509.02505`).
 On any product lift `H × L²(Ω, P; H)`, `C²` regularity of `(x, Y) ↦ U x (law P Y)` yields exact
-commutation of the spatial derivative `v` and the measure-lift derivative `Z`. -/
+commutation of the spatial derivative `v` and the measure-lift derivative `Z`.
+Adapted; differs from [carmonadelarue2018] in formalization scope. -/
 @[main_result, cite carmonadelarue2018 "Section 5.6 (Mixed state-measure Schwarz symmetry)"
   (relation := adapted)]
 theorem mixed_state_lions_symm
@@ -519,7 +521,8 @@ theorem hasSecondOrderHilbertLionsAt_innerPairingEnergy (a : H)
   first := hasHilbertLionsDerivativeAt_innerPairingEnergy a
   component _ := hasComponentLionsDerivativeAt_const a μ
 
-/-- **Second-order Lions derivative of `variance` is `(-2) • id`.** -/
+/-- **Second-order Lions derivative of `variance` is `(-2) • id`.**
+Adapted from [carmonadelarue2018]; differs from the cited statement in formalization scope. -/
 @[main_result, cite carmonadelarue2018 "Section 5.2.2 (Second-order Lions derivative of variance)"
   (relation := adapted)]
 theorem hasSecondOrderHilbertLionsAt_variance (μ : WassersteinTwoProbability (0 : H)) :
@@ -594,7 +597,8 @@ theorem hasSecondOrderHilbertLionsAt_potentialEnergy
 `∬ W(x - y) dμ(y) dμ(x)`**:
 `D²_{μμ} (interactionEnergy W)(μ, y, z) = -(hessW (y - z) + hessW (z - y))`,
 together with exact pointwise Schwarz symmetry `(Hμμ y z).adjoint = Hμμ z y` whenever `hessW`
-is pointwise self-adjoint (which holds automatically for every `C²` kernel `W`). -/
+is pointwise self-adjoint (which holds automatically for every `C²` kernel `W`).
+Adapted from [carmonadelarue2018]; differs from the cited statement in formalization scope. -/
 @[main_result, cite carmonadelarue2018
   "Section 5.2.2 (Second-order Lions derivative of pairwise interaction energy)"
   (relation := adapted)]

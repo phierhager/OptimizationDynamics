@@ -123,7 +123,8 @@ lemma abs_eigenvalue_le_norm {T : H →L[𝕜] H} {v : H} {μ : ℝ}
 
 /-- **Extreme eigenvalue theorem**: every nonzero compact self-adjoint operator on a complete
 Hilbert space over `𝕜` (`[RCLike 𝕜]`) attains `‖T‖` as the absolute value of a real eigenvalue.
-Adapts [brezis2011], §6.3, and [evans2010], §D.6, Theorem 7. -/
+Adapts [brezis2011], §6.3, and [evans2010], §D.6, Theorem 7.
+Adapted; differs from [brezis2011] in formalization scope. -/
 @[main_result, cite brezis2011 "Ch. 6 (Compact self-adjoint operators)" (relation := adapted)]
 theorem exists_eigenvalue_eq_norm [CompleteSpace H] {T : H →L[𝕜] H}
     (hT : IsCompactOperator T) (hSA : IsSelfAdjoint T) (hT0 : T ≠ 0) :
@@ -828,7 +829,8 @@ theorem hasSum_eigVec_spectral (T : H →L[𝕜] H) (hT : IsCompactOperator T) (
 
 /-- **Hilbert–Schmidt Spectral Theorem** for compact self-adjoint operators on an arbitrary
 complete Hilbert space over `𝕜` (`[RCLike 𝕜]`, no separability assumption). Adapts [brezis2011],
-Theorem 6.11, and [evans2010], §D.6, Theorem 7. -/
+Theorem 6.11, and [evans2010], §D.6, Theorem 7.
+Adapted; differs from [brezis2011] in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 6.11 (Hilbert–Schmidt spectral theorem)"
   (relation := adapted)]
 theorem compact_selfAdjoint_spectral (T : H →L[𝕜] H) (hT : IsCompactOperator T)
@@ -1070,7 +1072,8 @@ def spectralSqrt (T : H →L[𝕜] H) (hT : IsCompactOperator T) (hSA : IsSelfAd
   spectralFunc T hT hSA (fun t ↦ (Real.sqrt t : 𝕜)) (Real.sqrt_nonneg ‖T‖)
     (sqrt_eigVal_le_norm hT hSA)
 
-/-- `spectralSqrt T` is self-adjoint, positive, and satisfies `S * S = T`. -/
+/-- `spectralSqrt T` is self-adjoint, positive, and satisfies `S * S = T`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Ch. 6 (Positive square root via spectral theorem)"
   (relation := adapted)]
 theorem spectralSqrt_spec (T : H →L[𝕜] H) (hT : IsCompactOperator T) (hSA : IsSelfAdjoint T)
@@ -1138,7 +1141,8 @@ private lemma maxRayleigh_nonneg (T : H →L[𝕜] H) (S : Submodule 𝕜 H) :
 on a complete Hilbert space `H` over `𝕜` (`[RCLike 𝕜]`) and any `k : ℕ` with a finite-dimensional
 `k`-dimensional subspace of `H`, the `k`-th eigenvalue equals
 `⨅ (S : {S // FiniteDimensional 𝕜 S ∧ finrank 𝕜 S = k}), maxRayleigh T S.1`.
-Adapts [brezis2011], §6.3, and [evans2010], §6.5. -/
+Adapts [brezis2011], §6.3, and [evans2010], §6.5.
+Adapted; differs from [brezis2011] in formalization scope. -/
 @[main_result, cite brezis2011 "Ch. 6 (Min-max characterization)" (relation := adapted)]
 theorem courant_fischer_max_min (T : H →L[𝕜] H) (hT : IsCompactOperator T) (hSA : IsSelfAdjoint T)
     (hpos : ∀ x : H, 0 ≤ RCLike.re (inner 𝕜 (T x) x)) {k : ℕ}
@@ -1324,7 +1328,8 @@ theorem courant_fischer_max_min (T : H →L[𝕜] H) (hT : IsCompactOperator T) 
 /-- **Weyl Eigenvalue Perturbation Inequality**: for any two positive compact self-adjoint
 operators `T, S` on a complete Hilbert space `H` over `𝕜` (`[RCLike 𝕜]`) and ANY `k : ℕ`,
 `|eigValSeq T k - eigValSeq S k| ≤ ‖T - S‖`.
-Adapts the variational perturbation inequality ([brezis2011], Ch. 6; [evans2010], §6.5). -/
+Adapts the variational perturbation inequality ([brezis2011], Ch. 6; [evans2010], §6.5).
+Adapted; differs from [brezis2011] in formalization scope. -/
 @[main_result, cite brezis2011 "Ch. 6 (Eigenvalue stability)" (relation := adapted)]
 theorem weyl_eigenvalue_diff_le (T S : H →L[𝕜] H)
     (hT : IsCompactOperator T) (hSA_T : IsSelfAdjoint T)
@@ -1872,7 +1877,8 @@ lemma minRayleigh_eq_neg_maxRayleigh_neg (T : H →L[𝕜] H) (S : Submodule �
 operator `T` on a complete Hilbert space `H` over `𝕜` (`[RCLike 𝕜]`, **no positivity assumed**!)
 and any `k : ℕ` with a `k`-dimensional subspace of `H`, the `k`-th positive eigenvalue
 `posEigValSeq T hT hSA k` (padded with `0`s) equals
-`⨅ (S : {S // FiniteDimensional 𝕜 S ∧ finrank 𝕜 S = k}), maxRayleigh T S.1`. -/
+`⨅ (S : {S // FiniteDimensional 𝕜 S ∧ finrank 𝕜 S = k}), maxRayleigh T S.1`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Ch. 6 (General Courant–Fischer min-max)" (relation := adapted)]
 theorem courant_fischer_pos_max_min (T : H →L[𝕜] H) (hT : IsCompactOperator T)
     (hSA : IsSelfAdjoint T) {k : ℕ}
@@ -2009,7 +2015,8 @@ theorem courant_fischer_pos_max_min (T : H →L[𝕜] H) (hT : IsCompactOperator
 operator `T` on a complete Hilbert space `H` over `𝕜` (`[RCLike 𝕜]`, **no positivity assumed**!)
 and any `k : ℕ` with a `k`-dimensional subspace of `H`, the `k`-th negative eigenvalue
 `negEigValSeq T hT hSA k` (in nondecreasing order, padded with `0`s) equals
-`⨆ (S : {S // FiniteDimensional 𝕜 S ∧ finrank 𝕜 S = k}), minRayleigh T S.1`. -/
+`⨆ (S : {S // FiniteDimensional 𝕜 S ∧ finrank 𝕜 S = k}), minRayleigh T S.1`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Ch. 6 (General Courant–Fischer max-min, negative)"
   (relation := adapted)]
 theorem courant_fischer_neg_min_max (T : H →L[𝕜] H) (hT : IsCompactOperator T)
@@ -2074,7 +2081,8 @@ lemma posEigValSeq_eq_eigValSeq_of_pos (T : H →L[𝕜] H) (hT : IsCompactOpera
 /-- **General Weyl Eigenvalue Perturbation Inequality (Positive Spectrum)**: for ANY two compact
 self-adjoint operators `T, S` on a complete Hilbert space `H` over `𝕜` (`[RCLike 𝕜]`, **no
 positivity assumed**!) and ANY `k : ℕ`,
-`|posEigValSeq T hT hSA_T k - posEigValSeq S hS hSA_S k| ≤ ‖T - S‖`. -/
+`|posEigValSeq T hT hSA_T k - posEigValSeq S hS hSA_S k| ≤ ‖T - S‖`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Ch. 6 (General Weyl eigenvalue stability)" (relation := adapted)]
 theorem weyl_pos_eigenvalue_diff_le (T S : H →L[𝕜] H)
     (hT : IsCompactOperator T) (hSA_T : IsSelfAdjoint T)
@@ -2148,7 +2156,8 @@ theorem weyl_pos_eigenvalue_diff_le (T S : H →L[𝕜] H)
 /-- **General Weyl Eigenvalue Perturbation Inequality (Negative Spectrum)**: for ANY two compact
 self-adjoint operators `T, S` on a complete Hilbert space `H` over `𝕜` (`[RCLike 𝕜]`, **no
 positivity assumed**!) and ANY `k : ℕ`,
-`|negEigValSeq T hT hSA_T k - negEigValSeq S hS hSA_S k| ≤ ‖T - S‖`. -/
+`|negEigValSeq T hT hSA_T k - negEigValSeq S hS hSA_S k| ≤ ‖T - S‖`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Ch. 6 (General Weyl eigenvalue stability, negative)"
   (relation := adapted)]
 theorem weyl_neg_eigenvalue_diff_le (T S : H →L[𝕜] H)

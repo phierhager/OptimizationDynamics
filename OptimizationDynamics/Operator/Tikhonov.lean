@@ -141,7 +141,8 @@ theorem tikhonovSol_variational_eq (K : X →L[ℝ] Y) {α : ℝ} (hα : 0 < α)
   rw [inner_sub_left]
   linarith
 
-/-- The Tikhonov normal equation `K^* (K x_α) + α x_α = K^* y`. -/
+/-- The Tikhonov normal equation `K^* (K x_α) + α x_α = K^* y`.
+Adapted from [bauschke2017]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bauschke2017 "Section 27, Tikhonov normal equation" (relation := adapted)]
 theorem tikhonovSol_normal_eq (K : X →L[ℝ] Y) {α : ℝ} (hα : 0 < α) (y : Y) :
     K.adjoint (K (tikhonovSol K hα y)) + α • tikhonovSol K hα y = K.adjoint y := by
@@ -168,7 +169,8 @@ theorem tikhonovFunctional_eq_add_sq (K : X →L[ℝ] Y) {α : ℝ} (hα : 0 < �
   simp only [tikhonovFunctional, h1, h2]
   linarith
 
-/-- Uniqueness and global optimality characterization of the Tikhonov minimizer. -/
+/-- Uniqueness and global optimality characterization of the Tikhonov minimizer.
+Adapted from [bauschke2017]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bauschke2017 "Section 27, unique minimizer of Tikhonov functional"
   (relation := adapted)]
 theorem tikhonovSol_isMin_unique (K : X →L[ℝ] Y) {α : ℝ} (hα : 0 < α) (y : Y) (x : X) :
@@ -258,7 +260,7 @@ private lemma le_div_two_sqrt_of_sq_add_le_mul {a b c α : ℝ} (hα : 0 < α)
 
 /-- **Sharp stability bound for Tikhonov regularization**:
 `‖x_α(y₁) - x_α(y₂)‖ ≤ ‖y₁ - y₂‖ / (2 √α)` in arbitrary complete real Hilbert spaces
-([bauschke2017], [brezis2011]). -/
+([bauschke2017], [brezis2011]). Adapted; differs from [bauschke2017] in formalization scope. -/
 @[main_result, cite bauschke2017 "Section 27, stability of Tikhonov regularization"
   (relation := adapted)]
 theorem tikhonovSol_stability (K : X →L[ℝ] Y) {α : ℝ} (hα : 0 < α) (y₁ y₂ : Y) :
@@ -318,7 +320,8 @@ private lemma norm_sub_sq_le_two_inner_of_norm_le {x xDag : X} (h : ‖x‖ ≤ 
   linarith
 
 /-- **Strong convergence of Tikhonov regularization for exact data** as `α → 0⁺` to the
-minimum-norm solution `x†` (arbitrary complete real Hilbert spaces; cf. [brezis2011]). -/
+minimum-norm solution `x†` (arbitrary complete real Hilbert spaces; cf. [brezis2011]).
+Adapted; differs from [brezis2011] in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 5, Tikhonov regularization convergence"
   (relation := adapted)]
 theorem tikhonov_exact_data_convergence (K : X →L[ℝ] Y) {y : Y} {xDag : X}
@@ -438,7 +441,8 @@ theorem tikhonov_bias_half_le (K : X →L[ℝ] Y) {α : ℝ} (hα : 0 < α)
 
 /-- **Total error bound under the Hölder source condition `ν = 1/2`** (`x† = K^* w`):
 for noisy data `‖y^δ - K x†‖ ≤ δ`,
-`‖x_α^δ - x†‖ ≤ δ / (2 √α) + √α ‖w‖ / 2`. -/
+`‖x_α^δ - x†‖ ≤ δ / (2 √α) + √α ‖w‖ / 2`.
+Adapted from [bauschke2017]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bauschke2017 "Section 27, Tikhonov convergence rate" (relation := adapted)]
 theorem tikhonov_source_cond_half_rate (K : X →L[ℝ] Y) {α δ : ℝ} (hα : 0 < α)
     {xDag : X} {y yδ : Y} {w : Y}

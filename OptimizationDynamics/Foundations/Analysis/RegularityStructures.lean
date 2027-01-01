@@ -553,7 +553,8 @@ def polyReconstruct {d N : ℕ} (f : (Fin d → ℝ) → PolySpace d N) (x : Fin
 
 /-- **Polynomial Reconstruction Theorem — Existence & Sharp Local Bound (Hairer 2014, Thm. 3.10):**
 for every `f ∈ 𝒟^γ` (`γ > 0`), `ℛ f` satisfies `|(ℛ f)(y) - Π_x (f x) y| ≤ C * ‖y - x‖^γ`
-for ALL `x, y : Fin d → ℝ`! -/
+for ALL `x, y : Fin d → ℝ`!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 5, Local polynomial reconstruction bound"
   (relation := adapted)]
 theorem poly_reconstruction_exists {d N : ℕ} {γ C : ℝ} {f : (Fin d → ℝ) → PolySpace d N}
@@ -569,7 +570,8 @@ theorem poly_reconstruction_exists {d N : ℕ} {γ C : ℝ} {f : (Fin d → ℝ)
 
 /-- **Polynomial Reconstruction Theorem — Uniqueness (Hairer 2014, Thm. 3.10):**
 for ANY `γ > 0`, `polyReconstruct f` is the **UNIQUE** function `g : (Fin d → ℝ) → ℝ` satisfying
-`|g y - Π_x (f x) y| ≤ C' * ‖y - x‖^γ` for all `x, y`! -/
+`|g y - Π_x (f x) y| ≤ C' * ‖y - x‖^γ` for all `x, y`!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 5, Uniqueness of polynomial reconstruction"
   (relation := adapted)]
 theorem poly_reconstruction_unique {d N : ℕ} {γ C' : ℝ} {f : (Fin d → ℝ) → PolySpace d N}

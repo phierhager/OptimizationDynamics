@@ -56,7 +56,8 @@ section LieAlgebra
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- Skew-symmetry and Jacobi identity for the Lie bracket of `C²` vector fields on a real
-Banach space `E`. -/
+Banach space `E`.
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998 "Chapter 4, Lie bracket skew-symmetry and Jacobi identity"
   (relation := adapted)]
 theorem lieBracket_skew_and_jacobi {U V W : E → E} {x : E}
@@ -149,7 +150,8 @@ given two `C¹` vector fields `V, W` with flows `Φ_V, Φ_W` obeying second-orde
 uniformly near `x`, the commutator loop satisfies
 `Φ_W (-t) ∘ Φ_V (-t) ∘ Φ_W t ∘ Φ_V t (x) = x + t² • VectorField.lieBracket ℝ V W x + o(t²)`!
 
-This directly proves the exact quadratic Lie-bracket displacement used in Chow–Rashevskii. -/
+This directly proves the exact quadratic Lie-bracket displacement used in Chow–Rashevskii.
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998 "Chapter 4, BCH commutator flow expansion" (relation := adapted)]
 theorem bch_commutator_expansion
     {V W : E → E} {Φ_V Φ_W : ℝ → E → E} {x : E}
@@ -321,7 +323,8 @@ omit [CompleteSpace E] in
 /-- **Frobenius commutativity of flows (zero Lie bracket):**
 if `Φ_V, Φ_W` are global flows of Lipschitz vector fields `V, W`, and the transported curve
 `τ ↦ Φ_V (-s) (Φ_W τ (Φ_V s x))` solves the same autonomous ODE `y' = W y`, then
-`Φ_V s (Φ_W t x) = Φ_W t (Φ_V s x)` for all `s, t ∈ ℝ` and `x ∈ E`. -/
+`Φ_V s (Φ_W t x) = Φ_W t (Φ_V s x)` for all `s, t ∈ ℝ` and `x ∈ E`.
+Adapted from [khalil2002]; differs from the cited statement in formalization scope. -/
 @[main_result, cite khalil2002 "Chapter 13, Frobenius commutativity of flows" (relation := adapted)]
 theorem frobenius_commuting_flows {W : E → E} {K_W : NNReal}
     (hW : LipschitzWith K_W W)
@@ -351,7 +354,7 @@ theorem frobenius_commuting_flows {W : E → E} {K_W : NNReal}
 /-- **Rank-1 Chow–Rashevskii theorem (direct IFT on product of flows):**
 if a smooth endpoint map `Ψ : (ι → ℝ) → E` (e.g., `(t₁, ..., tₙ) ↦ Φ₁(t₁) ∘ ... ∘ Φₙ(tₙ)(x₀)`)
 has an invertible strict Fréchet derivative at `0`, then `range Ψ` contains an open neighborhood
-of `x₀`. -/
+of `x₀`. Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998 "Chapter 4, Chow–Rashevskii local controllability"
   (relation := adapted)]
 theorem chow_rashevskii_rank_one {ι : Type*} [Finite ι] {x₀ : E}

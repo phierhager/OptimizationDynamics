@@ -74,7 +74,7 @@ lemma coneCutoff_le_one {η : ℝ} (hη : 0 < η) (x₀ R L t₁ t x : ℝ) :
   coneCutoff_le_one' hη x₀ R L t₁ t x
 
 /-- Exact pointwise flux-elimination inequality for `coneTimeTest` when `2 * η < t₁ - t₀`
-([kruzkov1970]). -/
+([kruzkov1970]). Adapted; differs from [kruzkov1970] in formalization scope. -/
 @[main_result, cite kruzkov1970 "Section 3, proof of Thm. 1 (cone)" (relation := adapted)]
 theorem coneTimeTest_pointwise_le {f : ℝ → ℝ} {T L x₀ R t₀ t₁ η : ℝ}
     (ht0 : 0 ≤ t₀) (ht1 : t₁ ≤ T) (hR : 0 ≤ R) (hL : 0 ≤ L) (hη : 0 < η)

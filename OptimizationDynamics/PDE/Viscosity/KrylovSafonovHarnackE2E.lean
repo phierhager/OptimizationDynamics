@@ -69,7 +69,8 @@ theorem volume_euclBall_center (z : Fin n → ℝ) (R : ℝ) :
   rw [← hpre, MeasureTheory.measure_preimage_add]
 
 /-- **Translated Caffarelli–Cabré Growth Lemma** on an arbitrary Euclidean ball `euclBall z R`
-(`z : Fin n → ℝ`, `R > 0`). -/
+(`z : Fin n → ℝ`, `R > 0`).
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010
   "Chapter 9, Translated Caffarelli-Cabre measure-to-pointwise growth lemma" (relation := adapted)]
 theorem growth_lemma_translated (hn : 0 < n) {lam Lam R : ℝ}
@@ -161,7 +162,8 @@ theorem growth_lemma_translated (hn : 0 < n) {lam Lam R : ℝ}
 for ANY center `z`, radius `R > 0`, and positive scale `a > 0`:
 if `u ≥ 0`, `λ I ⪯ A(x) ⪯ Λ I`, `tr(A D²u) ≤ f`, `∃ x₀ ∈ euclBall z (R / 2), u x₀ ≤ a`, and
 `‖f⁺‖_{L^n(euclBall z R)} ≤ a * n * ω_n^(1/n) * λ / (8 R)`, then
-**`volume { x ∈ euclBall z R | u x ≤ M_b * a } ≥ ε₀ * volume (euclBall z R)`**! -/
+**`volume { x ∈ euclBall z R | u x ≤ M_b * a } ≥ ε₀ * volume (euclBall z R)`**!
+Adapted from [caffarellicabre1995]; differs from the cited statement in formalization scope. -/
 @[main_result, cite caffarellicabre1995
   "Chapter 9, Amplitude-scaled Caffarelli-Cabre growth lemma on balls" (relation := adapted)]
 theorem growth_lemma_scaled (hn : 0 < n) {lam Lam R a : ℝ}
@@ -300,7 +302,8 @@ for any level-`m` dyadic cube `Q̃ := dyadicCube m p` with enclosing ball
 `B := euclBall (dyadicCenter m p) (2 * √n / 2 ^ m)` (`n ≥ 1`), if `u ≥ 0` solves `tr(A D²u) ≤ f`
 on `B` with small `L^n` forcing `‖f⁺‖_{L^n(B)} ≤ a * n * ω_n^(1/n) * λ / (8 R)`, then
 `volume {x ∈ B | M_b * a < u x} > (1 - ε₀) * volume B` implies
-**`dyadicCube m p ⊆ {x ∈ unitCube n | a < u x}`**! (Also establishes `0 < ε₀ ∧ ε₀ < 1`.) -/
+**`dyadicCube m p ⊆ {x ∈ unitCube n | a < u x}`**! (Also establishes `0 < ε₀ ∧ ε₀ < 1`.)
+Adapted from [caffarellicabre1995]; differs from the cited statement in formalization scope. -/
 @[main_result, cite caffarellicabre1995
   "Chapter 9, Dyadic-cube contrapositive of the Caffarelli-Cabre growth lemma"
   (relation := adapted)]
@@ -439,7 +442,8 @@ Concludes unconditionally for `ε := -log (1 - ε₁) / log M > 0` and ALL `0 < 
 - **Power decay:** `∀ k, volume {x ∈ Q₀ | a * M^k < u x} ≤ (1 - ε₁)^k * volume Q₀`,
 - **Weak `L^ε` Harnack:** `∀ t > 0, volume {x ∈ Q₀ | t < u x} ≤ ε₁' * (a / t)^ε * volume Q₀`,
 - **`L^p` Weak Harnack:**
-  **`(∫⁻ x in Q₀, ofReal ((u⁺ x)^p)).toReal^(1/p) ≤ C_p * a * (volume Q₀).toReal^(1/p)`**! -/
+  **`(∫⁻ x in Q₀, ofReal ((u⁺ x)^p)).toReal^(1/p) ≤ C_p * a * (volume Q₀).toReal^(1/p)`**!
+Adapted from [caffarellicabre1995]; differs from the cited statement in formalization scope. -/
 @[main_result, cite caffarellicabre1995
   "Chapter 9, End-to-end Krylov-Safonov weak L^epsilon and L^p Harnack inequality"
   (relation := adapted)]
@@ -549,7 +553,8 @@ theorem krylov_safonov_weak_harnack_lp {ε₁ M a p : ℝ}
 if `m ≤ u ≤ M` on `Q` (`M - m > 0`), `p > 0`, `C_p > 1 / 2^(1 - 1/p)`, and BOTH nonnegative
 functions `u - m` and `M - u` satisfy the `L^p` weak Harnack inequality with constant `C_p` and
 forcing term `C_f * r`, then setting `θ := 1 / (2 * 2^(1/p) * C_p) ∈ (0, 1)`:
-**`osc_half ≤ (1 - θ) * (M - m) + C_f * r`**! -/
+**`osc_half ≤ (1 - θ) * (M - m) + C_f * r`**!
+Adapted from [caffarellicabre1995]; differs from the cited statement in formalization scope. -/
 @[main_result, cite caffarellicabre1995
   "Chapter 9, Two-sided oscillation shrink from Krylov-Safonov weak Harnack" (relation := adapted)]
 theorem krylov_safonov_osc_shrink_of_lp_harnack {p C_p C_f r m M m' M' : ℝ}
@@ -662,7 +667,8 @@ theorem krylov_safonov_osc_shrink_of_lp_harnack {p C_p C_f r m M m' M' : ℝ}
     linarith [hmm']
 
 /-- **End-to-End Interior `C^{0,α}` Hölder Regularity from Scale-Invariant `L^p` Weak Harnack:**
-chains `krylov_safonov_osc_shrink_of_lp_harnack` straight into `holder_osc_continuous_decay`! -/
+chains `krylov_safonov_osc_shrink_of_lp_harnack` straight into `holder_osc_continuous_decay`!
+Adapted from [caffarellicabre1995]; differs from the cited statement in formalization scope. -/
 @[main_result, cite caffarellicabre1995
   "Chapter 9, End-to-end interior C^{0,alpha} Holder regularity from weak Harnack"
   (relation := adapted)]

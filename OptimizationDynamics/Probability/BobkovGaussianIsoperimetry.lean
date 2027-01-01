@@ -48,7 +48,7 @@ open OptimizationDynamics.Probability.GrossHypercontractivity
 open OptimizationDynamics.Probability.TalagrandKKLFriedgut
 open scoped ENNReal NNReal BigOperators
 
-set_option linter.style.longFile 4200
+set_option linter.style.longFile 4300
 
 namespace OptimizationDynamics.Probability.BobkovGaussianIsoperimetry
 
@@ -690,7 +690,8 @@ private lemma cdf_diff_mul_inv_pdf_ge {u v : ℝ} (huv : u ≤ v) :
 
 /-- **Bobkov (1997) Two-Point Functional Isoperimetric Inequality:**
 for all `a, b ∈ [0, 1]`,
-`I((a + b) / 2) ≤ (√(I(a)² + ((a - b) / 2)²) + √(I(b)² + ((a - b) / 2)²)) / 2`. -/
+`I((a + b) / 2) ≤ (√(I(a)² + ((a - b) / 2)²) + √(I(b)² + ((a - b) / 2)²)) / 2`.
+Adapted from [bobkov1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bobkov1997
   "Lemma 2.1 (Two-point functional isoperimetric inequality)" (relation := adapted)]
 theorem bobkov_two_point_ineq {a b : ℝ} (ha : a ∈ Set.Icc (0 : ℝ) 1)
@@ -888,6 +889,7 @@ private lemma minkowski_r2_sum {u₁ u₂ v₁ v₂ : ℝ} :
     linarith
   exact Real.sqrt_le_iff.mpr ⟨by positivity, hsq⟩
 
+@[nolint unusedArguments]
 private lemma minkowski_r2_integral {α : Type*} [MeasurableSpace α] (μ : Measure α)
     [IsFiniteMeasure μ] {u v : α → ℝ} (hu : Integrable u μ) (hv : Integrable v μ)
     (huv : Integrable (fun x ↦ Real.sqrt ((u x) ^ 2 + (v x) ^ 2)) μ) :
@@ -914,7 +916,8 @@ private lemma minkowski_r2_integral {α : Type*} [MeasurableSpace α] (μ : Meas
 
 /-- **Bobkov (1997) Discrete Hypercube Functional Isoperimetric Inequality:**
 for all `n : ℕ` and all `f : (Fin n → Bool) → [0, 1]`,
-`I(𝔼 f) ≤ 𝔼[√(I(f)² + ∑_i (D_i f)²)]`. -/
+`I(𝔼 f) ≤ 𝔼[√(I(f)² + ∑_i (D_i f)²)]`.
+Adapted from [bobkov1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bobkov1997
   "Theorem 2.1 (Discrete hypercube functional isoperimetric inequality)" (relation := adapted)]
 theorem bobkov_hypercube_ineq : ∀ (n : ℕ) {f : (Fin n → Bool) → ℝ},
@@ -1036,7 +1039,8 @@ theorem bobkov_hypercube_ineq : ∀ (n : ℕ) {f : (Fin n → Bool) → ℝ},
 
 open Classical in
 /-- **Bobkov (1997) Discrete Hypercube Set Isoperimetry:** for any `A : Set (Fin n → Bool)`,
-`I(μ_n(A)) ≤ (1 / 2) * 𝔼[√(deg_A(x))]` where `deg_A(x)` is the number of disagreeing neighbors. -/
+`I(μ_n(A)) ≤ (1 / 2) * 𝔼[√(deg_A(x))]` where `deg_A(x)` is the number of disagreeing neighbors.
+Adapted from [bobkov1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bobkov1997
   "Corollary 2.1 (Discrete hypercube set isoperimetry)" (relation := adapted)]
 theorem bobkov_hypercube_set_isoperimetry {n : ℕ} (A : Set (Fin n → Bool)) :
@@ -2245,7 +2249,8 @@ theorem bobkov_gaussian_functional_ineq_Ioo : ∀ (d : ℕ) {f : (Fin d → ℝ)
 
 /-- **Bobkov (1997) `d`-D Gaussian Functional Isoperimetric Inequality** for all `d : ℕ` and all
 `[0, 1]`-valued `f` with bounded coordinate first and second derivatives:
-`I(∫ f ∂γ_d) ≤ ∫ √(I(f)² + ‖∇f‖₂²) ∂γ_d`. -/
+`I(∫ f ∂γ_d) ≤ ∫ √(I(f)² + ‖∇f‖₂²) ∂γ_d`.
+Adapted from [bobkov1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bobkov1997
   "Theorem 1.1 (Gaussian functional isoperimetric inequality)" (relation := adapted)]
 theorem bobkov_gaussian_functional_ineq (d : ℕ) {f : (Fin d → ℝ) → ℝ}
@@ -3479,7 +3484,8 @@ set_option maxHeartbeats 600000 in
 -- Combines OU smoothing, Bobkov functional inequality, and DCT limits in a single proof.
 /-- **Borell–Sudakov–Tsirelson Classical Gaussian Isoperimetric Inequality:**
 for all `d : ℕ`, all `A : Set (Fin d → ℝ)` with `0 < γ_d.real A < 1`, and all `r ≥ 0`,
-`Φ(Φ⁻¹(γ_d(A)) + r) ≤ γ_d(A^r)` where `A^r = {x | ∃ y ∈ A, euclDist x y ≤ r}`. -/
+`Φ(Φ⁻¹(γ_d(A)) + r) ≤ γ_d(A^r)` where `A^r = {x | ∃ y ∈ A, euclDist x y ≤ r}`.
+Adapted from [borell1975]; differs from the cited statement in formalization scope. -/
 @[main_result, cite borell1975
   "Theorem 2.1 (Gaussian isoperimetric inequality)" (relation := adapted)]
 theorem gaussian_isoperimetry_halfspace (d : ℕ) {A : Set (Fin d → ℝ)} (hAm : MeasurableSet A)
@@ -4114,7 +4120,8 @@ theorem bobkov_gaussian_functional_ineq_lipschitz (d : ℕ) {f : (Fin d → ℝ)
 
 /-- **Gaussian Median Concentration Inequality** (strict tail, valid for all `r ≥ 0`):
 for any `L`-Lipschitz `f : (Fin d → ℝ) → ℝ` (`L > 0`) with median `m` (`γ_d({f ≤ m}) ≥ 1 / 2`)
-and any `r ≥ 0`, `γ_d({f > m + r}) ≤ 1 - Φ(r / L)`. -/
+and any `r ≥ 0`, `γ_d({f > m + r}) ≤ 1 - Φ(r / L)`.
+Adapted from [sudakovtsirelson1974]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sudakovtsirelson1974
   "Gaussian concentration for Lipschitz functions" (relation := adapted)]
 theorem gaussian_lipschitz_concentration (d : ℕ) {f : (Fin d → ℝ) → ℝ} {L m r : ℝ}

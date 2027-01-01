@@ -147,7 +147,8 @@ theorem sum_rotatedStageCost_eq (P : DiscreteControlProblem X U)
 
 /-- **Exact telescoping equivalence of the rotated MPC objective.**
 The terminal storage term `λ(x_N)` cancels identically, yielding
-`J̃_N(x, u) = J_N(x, u) - N ℓ(x*, u*) + λ(x)`. -/
+`J̃_N(x, u) = J_N(x, u) - N ℓ(x*, u*) + λ(x)`.
+Adapted from [khalil2002]; differs from the cited statement in formalization scope. -/
 @[main_result, cite khalil2002 "Chapter 4, rotated Lyapunov cost telescoping" (relation := adapted)]
 theorem rotated_mpcCost_eq (P : DiscreteControlProblem X U)
     (xStar : X) (uStar : U) (lam : X → ℝ) (N : ℕ) (x : X) (u : ℕ → U) :
@@ -189,7 +190,8 @@ theorem rotated_mpc_same_minimizers (P : DiscreteControlProblem X U)
     rw [rotated_mpcCost_eq, rotated_mpcCost_eq] at h'
     linarith
 
-/-- **Exact constant shift of the optimal MPC value function under cost rotation.** -/
+/-- **Exact constant shift of the optimal MPC value function under cost rotation.**
+Adapted from [khalil2002]; differs from the cited statement in formalization scope. -/
 @[main_result, cite khalil2002 "Chapter 4, shifted optimal MPC value function"
   (relation := adapted)]
 theorem rotated_mpcValue_eq (P : DiscreteControlProblem X U)
@@ -229,7 +231,8 @@ variable {X U : Type*}
 /-- **Recursive feasibility of economic MPC (`13.29`, `[sontag1998]`).**
 Under the economic terminal control Lyapunov condition `HasRotatedTerminalCLF P x* u* κ`,
 the shifted-and-appended sequence remains feasible for every `N ≥ 1`, and the feasible sets are
-nested: `mpcFeasibleSet P N ⊆ mpcFeasibleSet P M` for all `N ≤ M`. -/
+nested: `mpcFeasibleSet P N ⊆ mpcFeasibleSet P M` for all `N ≤ M`.
+Adapted; differs from [sontag1998] in formalization scope. -/
 @[main_result, cite sontag1998 "Chapter 5, recursive feasibility of economic MPC"
   (relation := adapted)]
 theorem empc_recursive_feasibility (P : DiscreteControlProblem X U)
@@ -249,7 +252,8 @@ and has nonnegative rotated terminal cost `0 ≤ V_f x + lam x` on `terminalSet`
 1. One-step rotated-value descent `Ṽ_N(x_+) + L(x, μ x) ≤ Ṽ_N(x) + ε` (and hence
    `Ṽ_N(x_+) + α(dist x x*) ≤ Ṽ_N(x) + ε`).
 2. For exact optimization (`ε = 0`), the closed-loop trajectory stays feasible,
-   `Ṽ_N(x_T) ≤ Ṽ_N(x₀)`, `Summable fun k ↦ α (dist (x_k) x*)`, and `α (dist (x_k) x*) → 0`. -/
+   `Ṽ_N(x_T) ≤ Ṽ_N(x₀)`, `Summable fun k ↦ α (dist (x_k) x*)`, and `α (dist (x_k) x*) → 0`.
+Adapted from [khalil2002]; differs from the cited statement in formalization scope. -/
 @[main_result, cite khalil2002 "Chapter 4, rotated Lyapunov descent for economic MPC"
   (relation := adapted)]
 theorem empc_rotated_lyapunov_descent [PseudoMetricSpace X] (P : DiscreteControlProblem X U)
@@ -349,7 +353,8 @@ theorem empc_rotated_lyapunov_descent [PseudoMetricSpace X] (P : DiscreteControl
 
 /-- **Lyapunov and asymptotic stability of strictly dissipative EMPC on metric spaces.**
 Direct specialization of `mpc_asymptotic_stability_metric` to the rotated value function
-`Ṽ_N(x) = mpcValue (rotatedProblem P x* u* lam) N x`. -/
+`Ṽ_N(x) = mpcValue (rotatedProblem P x* u* lam) N x`.
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998 "Chapter 5, Lyapunov stability of strictly dissipative EMPC"
   (relation := adapted)]
 theorem empc_asymptotic_stability {M : Type*} [MetricSpace M]
@@ -376,7 +381,8 @@ and `mpcValue P N` is uniformly bounded below by `Vmin` along the closed-loop tr
 every horizon `T ≥ 1`:
 `T⁻¹ ∑_{k < T} ℓ(x_k, μ x_k) ≤ ℓ(x*, u*) + ε + (V_N(x_0) - Vmin) / T`.
 In particular, when `ε = 0`, for every `η > 0` the average economic cost is eventually
-`≤ ℓ(x*, u*) + η`. -/
+`≤ ℓ(x*, u*) + η`.
+Adapted from [khalil2002]; differs from the cited statement in formalization scope. -/
 @[main_result, cite khalil2002 "Chapter 4, average economic performance via value telescoping"
   (relation := adapted)]
 theorem empc_asymptotic_average_performance_le (P : DiscreteControlProblem X U)
@@ -517,7 +523,8 @@ cost satisfies `∑_{k<N} ℓ(x_k, u_k) ≤ N * ℓ(x*, u*) + C_sub` (e.g., any 
 compared against the steady-state schedule `u ≡ u*`):
 1. `∑_{k<N} α(dist x_k x*) ≤ C_sub + 2 * Mlam` (uniformly in `N`!);
 2. For any `ε > 0` with `δ ≤ α r` for all `r ≥ ε` (`δ > 0`), the number of steps spent with
-   `ε ≤ dist x_k x*` is bounded uniformly in `N` by `(C_sub + 2 * Mlam) / δ`. -/
+   `ε ≤ dist x_k x*` is bounded uniformly in `N` by `(C_sub + 2 * Mlam) / δ`.
+Adapted from [khalil2002]; differs from the cited statement in formalization scope. -/
 @[main_result, cite khalil2002 "Chapter 4, strict dissipativity turnpike inequality"
   (relation := adapted)]
 theorem empc_turnpike_card_le [PseudoMetricSpace X] (P : DiscreteControlProblem X U)
@@ -561,7 +568,8 @@ theorem empc_turnpike_card_le [PseudoMetricSpace X] (P : DiscreteControlProblem 
   rw [le_div_iff₀ hδ]
   exact hmarkov.trans htot
 
-/-- **Asymptotic vanishing turnpike fraction `#{k < N | dist x_k x* ≥ ε} / N → 0`.** -/
+/-- **Asymptotic vanishing turnpike fraction `#{k < N | dist x_k x* ≥ ε} / N → 0`.**
+Adapted from [khalil2002]; differs from the cited statement in formalization scope. -/
 @[main_result, cite khalil2002 "Chapter 4, vanishing turnpike excursion fraction"
   (relation := adapted)]
 theorem empc_turnpike_fraction_tendsto_zero [PseudoMetricSpace X] (P : DiscreteControlProblem X U)
@@ -601,7 +609,8 @@ theorem empc_turnpike_fraction_tendsto_zero [PseudoMetricSpace X] (P : DiscreteC
 /-- **Real-Time Iteration (RTI) contractive tracking bound.**
 If one warm-started Newton/SQP step obeys `‖z_{k+1} - z*(x_{k+1})‖ ≤ q ‖z_k - z*(x_k)‖ + d_max`
 with contraction factor `0 ≤ q < 1` and shift drift `d_max ≥ 0`, then for every `k : ℕ`:
-`‖z_k - z*(x_k)‖ ≤ q ^ k * ‖z_0 - z*(x_0)‖ + d_max / (1 - q)`. -/
+`‖z_k - z*(x_k)‖ ≤ q ^ k * ‖z_0 - z*(x_0)‖ + d_max / (1 - q)`.
+Adapted from [sontag1995]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1995 "Contractive tracking bound for inexact real-time iteration"
   (relation := adapted)]
 theorem rti_inexact_tracking_bound {Z : Type*} [NormedAddCommGroup Z]
@@ -625,7 +634,8 @@ theorem rti_inexact_tracking_bound {Z : Type*} [NormedAddCommGroup Z]
 Combines `rti_inexact_tracking_bound` with `empc_asymptotic_average_performance_le`: if each
 warm-started RTI control `μ x` has suboptimality bounded by `L_c * ‖z_k - z*(x_k)‖ ≤ ε_RTI`
 (with `ε_RTI = L_c * (‖z_0 - z*(x_0)‖ + dMax / (1 - q))`), then for every `T ≥ 1`:
-`T⁻¹ ∑_{k<T} ℓ(x_k, μ x_k) ≤ ℓ(x*, u*) + ε_RTI + (V_N(x_0) - Vmin) / T`. -/
+`T⁻¹ ∑_{k<T} ℓ(x_k, μ x_k) ≤ ℓ(x*, u*) + ε_RTI + (V_N(x_0) - Vmin) / T`.
+Adapted from [khalil2002]; differs from the cited statement in formalization scope. -/
 @[main_result, cite khalil2002 "Chapter 4, suboptimal average economic performance under RTI"
   (relation := adapted)]
 theorem empc_rti_average_performance_le (P : DiscreteControlProblem X U)

@@ -53,7 +53,7 @@ namespace OptimizationDynamics
 /-- **Ehrling's lemma** ([temam1997], Chapter III, Lemma 2.1): if `i : X₀ →L[𝕜] X` is compact
 and `j : X →L[𝕜] X₁` is continuous and injective, then for every `ε > 0` there exists `C > 0`
 such that `‖i u‖ ≤ ε * ‖u‖ + C * ‖j (i u)‖` for all `u : X₀`. No completeness or reflexivity
-is required. -/
+is required. Adapted; differs from [temam1997] in formalization scope. -/
 @[main_result, cite temam1997 "Chapter III, Lemma 2.1, compact-embedding interpolation"
   (relation := adapted)]
 theorem ehrling_lemma {𝕜 X₀ X X₁ : Type*} [RCLike 𝕜]
@@ -135,7 +135,8 @@ private lemma continuousMap_dist_coe_le_dist {K E : Type*} [TopologicalSpace K] 
     _ = dist f g := e.dist_eq f g
 
 /-- **Aubin–Lions–Simon compactness in `C([a, b]; X)`** from a uniform `X₀` bound and
-equicontinuity in `X₁` (via Ehrling's lemma and Arzelà–Ascoli). -/
+equicontinuity in `X₁` (via Ehrling's lemma and Arzelà–Ascoli).
+Adapted from [temam1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite temam1997 "Chapter III, Section 2, compactness in C([a,b]; X)"
   (relation := adapted)]
 theorem aubin_lions_continuous_of_equicontinuous
@@ -253,7 +254,8 @@ theorem aubin_lions_continuous_lipschitz
 
 /-- **Aubin–Lions–Simon compactness for `L^∞(a, b; X₀) ∩ W^{1,p}(a, b; X₁)`** (`1 < p < ∞`):
 uniform boundedness in `X₀` and uniform `L^p(a, b; X₁)` bound on the Bochner derivative imply
-relative compactness in `C([a, b]; X)`. -/
+relative compactness in `C([a, b]; X)`.
+Adapted from [temam1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite temam1997 "Chapter III, Theorem 2.1, Aubin-Lions compactness lemma"
   (relation := adapted)]
 theorem aubin_lions_continuous
@@ -456,6 +458,7 @@ private noncomputable def steklovFwd {E : Type*} [NormedAddCommGroup E] [NormedS
   h⁻¹ • ∫ s in (0 : ℝ)..h, u (t + s)
 
 /-- Shifted `L^p` membership on `(0, h]` for `t ∈ [0, T/2]` and `0 < h ≤ T/2`. -/
+@[nolint unusedArguments]
 private lemma memLp_shift_Ioc {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {u : ℝ → E} {T p t h : ℝ} (hp : 1 ≤ p) (_hh : 0 < h) (hhT : h ≤ T / 2)
     (ht : t ∈ Icc (0 : ℝ) (T / 2))
@@ -589,6 +592,7 @@ private lemma steklovFwd_lip_X1 {X₀ X X₁ : Type*}
 
 /-- Uniform `L^p` approximation on `[0, T / 2]` by forward Steklov averages for a single pair
 `(u, v)` with `u ∈ L^p(0, T; X₀)` and `j ∘ i ∘ u` having Bochner derivative `v ∈ L¹(0, T; X₁)`. -/
+@[nolint unusedArguments]
 private lemma steklovFwd_approx_lp {X₀ X X₁ : Type*}
     [NormedAddCommGroup X₀] [NormedSpace ℝ X₀] [CompleteSpace X₀]
     [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
@@ -879,6 +883,7 @@ private lemma steklovFwd_approx_lp {X₀ X X₁ : Type*}
     _ = 2 ^ (p - 1) * (2 ^ p * M₀ ^ p * ε ^ p + C ^ p * M₁ ^ p * h) := by ring
 
 /-- Helper: time-reversal preserves `MemLp` on `Icc 0 T`. -/
+@[nolint unusedArguments]
 private lemma memLp_comp_sub {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {u : ℝ → E} {T p : ℝ}
     (hu : MemLp u (ENNReal.ofReal p) (volume.restrict (Icc 0 T))) :
@@ -899,6 +904,7 @@ private lemma memLp_comp_sub {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
 
 /-- Helper: total boundedness of the forward Steklov family in `L^p(0, T / 2; X)` via
 Arzelà–Ascoli and Ehrling's lemma. -/
+@[nolint unusedArguments]
 private lemma totallyBounded_steklovFwd_lp {X₀ X X₁ : Type*}
     [NormedAddCommGroup X₀] [NormedSpace ℝ X₀] [CompleteSpace X₀]
     [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
@@ -1047,7 +1053,8 @@ private lemma totallyBounded_steklovFwd_lp {X₀ X X₁ : Type*}
 and injective continuous linear map `j : X →L[ℝ] X₁` between real Banach spaces (with NO
 reflexivity or separability assumptions), any sequence uniformly bounded in `L^p(0, T; X₀)`
 whose Bochner derivatives in `X₁` are uniformly bounded in `L¹(0, T; X₁)` (subsuming `L^r` for
-every `1 ≤ r ≤ ∞`) has a subsequence converging strongly in `L^p(0, T; X)`. -/
+every `1 ≤ r ≤ ∞`) has a subsequence converging strongly in `L^p(0, T; X)`.
+Adapted; differs from [temam1997] in formalization scope. -/
 @[main_result, cite temam1997 "Chapter III, Theorem 2.1, Aubin-Lions compactness lemma in Lp"
   (relation := adapted)]
 theorem aubin_lions_lp {X₀ X X₁ : Type*}

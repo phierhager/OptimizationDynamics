@@ -303,6 +303,7 @@ def regretVec {n : ℕ} {Y : Type*} (u : Fin n → Y → ℝ) (x : Fin n → ℝ
 
 /-- **Hart–Mas-Colell (2000) regret-matching strategy**: plays proportional to `[r_j]_+`
 whenever `∑_j [r_j]_+ > 0`, and uniform `1/n` otherwise. -/
+@[nolint unusedArguments]
 noncomputable def regretMatchVec {n : ℕ} [NeZero n] (r : Fin n → ℝ) (j : Fin n) : ℝ :=
   if (∑ k : Fin n, max (r k) 0) = 0 then (n : ℝ)⁻¹
   else max (r j) 0 / ∑ k : Fin n, max (r k) 0

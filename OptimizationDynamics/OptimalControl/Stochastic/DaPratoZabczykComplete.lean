@@ -115,7 +115,8 @@ theorem hsItoTerm_norm_sq (hW : IsCountableOrthoBrownian W ℱ μ) (e : HilbertB
   dsimp only [hsItoTerm]
   rw [norm_smulRightLpCLM, e.orthonormal.1 p.2, one_mul]
 
-/-- **Exact finite-cutoff Hilbert–Schmidt Itô isometry** for ANY `s : Finset (ℕ × ℕ)`. -/
+/-- **Exact finite-cutoff Hilbert–Schmidt Itô isometry** for ANY `s : Finset (ℕ × ℕ)`.
+Adapted from [dapratozabczyk2014]; differs from the cited statement in formalization scope. -/
 @[main_result, cite dapratozabczyk2014
   "Chapter 1 (Finite-cutoff Hilbert–Schmidt Itô isometry)" (relation := adapted)]
 theorem hsItoIntegral_finite_isometry (hW : IsCountableOrthoBrownian W ℱ μ)
@@ -181,7 +182,8 @@ private lemma summable_orthogonal_norm_sq {ι E : Type*}
 /-- **Unconditional `ℓ²` convergence & exact Hilbert–Schmidt Itô isometry:**
 whenever `∑' p, ‖Φ p.1 p.2‖² < ∞`, `hsItoTerm` is unconditionally summable in `Lp H 2 μ`
 and satisfies the **exact Itô isometry**:
-`‖hsItoIntegral hW e T t Φ‖² = ∑' p : ℕ × ℕ, ‖itoProcessCLM ... (Φ p.1 p.2)‖²`! -/
+`‖hsItoIntegral hW e T t Φ‖² = ∑' p : ℕ × ℕ, ‖itoProcessCLM ... (Φ p.1 p.2)‖²`!
+Adapted from [dapratozabczyk2014]; differs from the cited statement in formalization scope. -/
 @[main_result, cite dapratozabczyk2014
   "Chapter 1 (Exact Hilbert–Schmidt Itô isometry in L²(μ; H))" (relation := adapted)]
 theorem hsItoIntegral_isometry (hW : IsCountableOrthoBrownian W ℱ μ) (e : HilbertBasis ℕ ℝ H)
@@ -227,7 +229,8 @@ theorem hsItoIntegral_sub_norm_sq (hW : IsCountableOrthoBrownian W ℱ μ) (e : 
 
 /-- **Unconditional discharge of `hS_ito`** in `MultiplicativeSPDE.existsUnique_mult_spde_mild`
 directly from the Hilbert–Schmidt Itô isometry `hsItoIntegral_sub_norm_sq` and the pointwise
-Lipschitz bound on the convolved Hilbert–Schmidt integrand `S(t - s) B(X_s)`! -/
+Lipschitz bound on the convolved Hilbert–Schmidt integrand `S(t - s) B(X_s)`!
+Adapted from [dapratozabczyk2014]; differs from the cited statement in formalization scope. -/
 @[main_result, cite dapratozabczyk2014
   "Chapter 1 (Discharge of multiplicative Itô–Lipschitz bound for SPDE mild solutions)"
   (relation := adapted)]
@@ -257,7 +260,8 @@ theorem hsItoIntegral_mult_lip_bound {M a : ℝ} {L_B : ℝ≥0}
 
 /-- **End-to-end Da Prato–Zabczyk (2014) Theorem 7.2 wired directly to `hsItoIntegral`:**
 Global existence, uniqueness, and explicit Bielecki initial-data stability for semilinear
-SPDEs with multiplicative Hilbert–Schmidt noise constructed via `hsItoIntegral`! -/
+SPDEs with multiplicative Hilbert–Schmidt noise constructed via `hsItoIntegral`!
+Adapted from [dapratozabczyk2014]; differs from the cited statement in formalization scope. -/
 @[main_result, cite dapratozabczyk2014
   "Chapter 1 (Global mild SPDE existence with constructed HS Itô convolution)"
   (relation := adapted)]
@@ -327,6 +331,7 @@ def IsAdaptedL2Cont (ℱ : Filtration ℝ≥0 mΩ) (T : ℝ≥0)
     AEStronglyMeasurable[ℱ (Real.toNNReal t.1)] (X t : Ω → H) μ
 
 /-- The closed subset of adapted processes in `C([0, T], L²(μ; H))`. -/
+@[nolint unusedArguments]
 def adaptedL2ContSet (μ : Measure Ω) [IsProbabilityMeasure μ] (ℱ : Filtration ℝ≥0 mΩ)
     (T : ℝ≥0) : Set (C(Set.Icc (0 : ℝ) (T : ℝ), Lp H 2 μ)) :=
   { X | IsAdaptedL2Cont ℱ T X }
@@ -1345,7 +1350,8 @@ private lemma convMode_tsum_norm_sq_eq {M a : ℝ} {L_B : ℝ≥0}
     (integral_nonneg fun _ ↦ integral_nonneg fun _ ↦ tsum_nonneg fun _ ↦ sq_nonneg _) |>.mp hof
 
 /-- **Unconditional `L²` Lipschitz bound & exact Itô isometry for `stochConvMult`**
-(discharges `hΦ_sum`, `hdiff_sum`, AND `hhs_lip` simultaneously with ZERO extra assumptions!). -/
+(discharges `hΦ_sum`, `hdiff_sum`, AND `hhs_lip` simultaneously with ZERO extra assumptions!).
+Adapted from [dapratozabczyk2014]; differs from the cited statement in formalization scope. -/
 @[main_result, cite dapratozabczyk2014
   "Chapter 3 (Unconditional multiplicative HS stochastic convolution Ito isometry & Lipschitz)"
   (relation := adapted)]
@@ -3031,7 +3037,8 @@ semilinear SPDEs with state-dependent `L_F`-Lipschitz drift `F` and state-depend
 `L_B`-Lipschitz Hilbert–Schmidt multiplicative noise `B` on ANY separable real Hilbert space `H`
 — with the stochastic convolution `stochConvMult` **CONSTRUCTED** directly from `(S, hW, e, B, X)`!
 **ZERO** assumed `Φ`, `hΦ_sum`, `hdiff_sum`, `hhs_lip`, `hst_cont`, `hmode_le`, `hpic_cont`, or
-`hconv_int`! -/
+`hconv_int`!
+Adapted from [dapratozabczyk2014]; differs from the cited statement in formalization scope. -/
 @[main_result, cite dapratozabczyk2014
   "Chapter 3 (Unconditional Da Prato-Zabczyk Thm. 7.2 mild SPDE existence & stability)"
   (relation := adapted)]

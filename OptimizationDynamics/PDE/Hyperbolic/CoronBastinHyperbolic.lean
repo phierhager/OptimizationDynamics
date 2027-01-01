@@ -74,7 +74,8 @@ def bcL2Sq {n : ℕ} (L : ℝ) (y : Fin n → ℝ → ℝ → ℝ) (t : ℝ) : �
 
 /-- **Two-sided `L²` equivalence of the Bastin–Coron Lyapunov functional**:
 `m * ‖y(t)‖_{L²}² ≤ V(t) ≤ M * ‖y(t)‖_{L²}²` whenever `0 < m ≤ (p_i / λ_i) exp(-μ L / λ_i)`
-and `p_i / λ_i ≤ M` for all `i`. -/
+and `p_i / λ_i ≤ M` for all `i`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 7" (relation := adapted)]
 theorem bcLyapunov_equiv {n : ℕ} {L μ m M : ℝ} (hL : 0 ≤ L) (hμ : 0 ≤ μ)
     {lam p : Fin n → ℝ} (hlam : ∀ i, 0 < lam i) (hp : ∀ i, 0 < p i)
@@ -132,7 +133,8 @@ dissipativity `IsDissipativeMatrix K`:
 for any solution whose weighted Lyapunov functional satisfies the exact Bastin–Coron boundary
 derivative identity `V'(t) = -μ V(t) + ∑ p_i (K y(L, t))_i² - ∑ p_i e^{-μ L / λ_i} y_i(L, t)²`,
 there exists an explicit decay rate `μ > 0` such that
-`V(T) ≤ exp(-μ T) V(0)` and `‖y(T)‖_{L²}² ≤ (M / m) exp(-μ T) ‖y(0)‖_{L²}²`. -/
+`V(T) ≤ exp(-μ T) V(0)` and `‖y(T)‖_{L²}² ≤ (M / m) exp(-μ T) ‖y(0)‖_{L²}²`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 7" (relation := adapted)]
 theorem coronBastin_exp_stable {n : ℕ} {L lam_min T : ℝ}
     (hL : 0 < L) (hlam_min : 0 < lam_min) (hT : 0 ≤ T)
@@ -210,7 +212,8 @@ end LyapunovFramework
 
 section AlgebraicCriteria
 
-/-- **Frobenius criterion**: `∑_{i,j} K_{ij}² < 1 ⇒ IsDissipativeMatrix K` (with `p ≡ 1`). -/
+/-- **Frobenius criterion**: `∑_{i,j} K_{ij}² < 1 ⇒ IsDissipativeMatrix K` (with `p ≡ 1`).
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 5" (relation := adapted)]
 theorem isDissipativeMatrix_of_frobenius_lt_one {n : ℕ} {K : Matrix (Fin n) (Fin n) ℝ}
     (hfrob : ∑ i : Fin n, ∑ j : Fin n, K i j ^ 2 < 1) :
@@ -232,7 +235,8 @@ theorem isDissipativeMatrix_of_frobenius_lt_one {n : ℕ} {K : Matrix (Fin n) (F
 
 /-- **Schur test criterion** (covering both `‖K‖_∞ < 1` and `‖K‖_1 < 1`):
 if `∀ i, ∑_j |K_{ij}| ≤ R` and `∀ j, ∑_i |K_{ij}| ≤ C` with `R * C < 1`, then
-`IsDissipativeMatrix K` (with `p ≡ 1`). -/
+`IsDissipativeMatrix K` (with `p ≡ 1`).
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 5" (relation := adapted)]
 theorem isDissipativeMatrix_of_schur_lt_one {n : ℕ} {K : Matrix (Fin n) (Fin n) ℝ}
     {R C : ℝ} (hR : 0 ≤ R) (hC : 0 ≤ C) (hRC : R * C < 1)
@@ -278,7 +282,8 @@ theorem isDissipativeMatrix_of_schur_lt_one {n : ℕ} {K : Matrix (Fin n) (Fin n
     _ = R * C * ∑ j : Fin n, v j ^ 2 := by rw [← mul_sum]; ring
 
 /-- **Strictly upper-triangular (cascade) coupling is ALWAYS dissipative**, even for
-arbitrarily large off-diagonal entries, via geometric weights `p_i = R ^ i`! -/
+arbitrarily large off-diagonal entries, via geometric weights `p_i = R ^ i`!
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 7" (relation := adapted)]
 theorem isDissipativeMatrix_of_strictUpperTriangular {n : ℕ}
     {K : Matrix (Fin n) (Fin n) ℝ}
@@ -338,7 +343,8 @@ theorem isDissipativeMatrix_of_strictUpperTriangular {n : ℕ}
         dsimp only [R]; nlinarith
 
 /-- **Finite-time nilpotent extinction for strictly upper-triangular cascade couplings**:
-every strictly upper-triangular `n × n` matrix satisfies `K ^ n = 0`! -/
+every strictly upper-triangular `n × n` matrix satisfies `K ^ n = 0`!
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 7" (relation := adapted)]
 theorem strictUpperTriangular_pow_eq_zero {n : ℕ}
     {K : Matrix (Fin n) (Fin n) ℝ}
@@ -367,7 +373,8 @@ section RobustnessAndCounterexample
 
 /-- **Robustness under linear source-term perturbation** (`y_t + Λ y_x = M y`):
 if the unperturbed Lyapunov functional satisfies `V'(t) ≤ -μ V(t) + 2 δ C_s V(t)` with
-`2 δ C_s < μ`, then `V` retains exact exponential decay `V(T) ≤ exp(-(μ - 2 δ C_s) T) V(0)`. -/
+`2 δ C_s < μ`, then `V` retains exact exponential decay `V(T) ≤ exp(-(μ - 2 δ C_s) T) V(0)`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 7" (relation := adapted)]
 theorem coronBastin_source_robust {μ δ C_s T : ℝ} (hT : 0 ≤ T)
     {V : ℝ → ℝ}
@@ -403,7 +410,8 @@ theorem coronBastin_source_robust {μ δ C_s T : ℝ} (hT : 0 ≤ T)
 
 /-- **Necessity of `ρ(K) < 1`** for the delay/characteristic difference equation
 `z_{k+1} = K z_k`: if `K` has a nonzero eigenvector `v` with `K v = r v` and `|r| ≥ 1`,
-then `‖K^k v‖_∞ ≥ ‖v‖_∞ > 0` for all `k : ℕ`. -/
+then `‖K^k v‖_∞ ≥ ‖v‖_∞ > 0` for all `k : ℕ`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 7" (relation := adapted)]
 theorem delay_eigenvector_no_decay {n : ℕ} {K : Matrix (Fin n) (Fin n) ℝ}
     {v : Fin n → ℝ} {r : ℝ} (hv : K.mulVec v = r • v) (hr : 1 ≤ |r|) :
@@ -428,7 +436,8 @@ def henryHaleMatrix : Matrix (Fin 2) (Fin 2) ℝ :=
 1. `K² = (1 / 2) I` (hence real eigenvalues `± 1/√2`, spectral radius `ρ(K) = 1/√2 < 1`,
    and `K^k → 0` exponentially!);
 2. `¬ IsDissipativeMatrix henryHaleMatrix` (NO positive diagonal scaling makes `K` a strict
-   `L²` contraction!). -/
+   `L²` contraction!).
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 7" (relation := adapted)]
 theorem henryHaleMatrix_spectral_lt_one_not_dissipative :
     henryHaleMatrix * henryHaleMatrix = (1 / 2 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℝ) ∧

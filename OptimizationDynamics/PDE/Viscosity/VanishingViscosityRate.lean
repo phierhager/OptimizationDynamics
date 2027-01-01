@@ -140,7 +140,8 @@ let `u_ε` and `u` be bounded classical `C^{1,2}` solutions on `[0, T] × ℝ^d`
 `u_ε_t + H(Du_ε) - ε Δ u_ε ≤ 0` and `u_t + H(Du) ≥ 0` with `u` uniformly `L`-Lipschitz in `x`,
 `H` uniformly `K`-Lipschitz, and `u_ε(0, x) ≤ u(0, x)`.
 Then for **ALL `(t, x) ∈ [0, T] × ℝ^d`**,
-**`u_ε(t, x) - u(t, x) ≤ L * √(2 * d * ε * T)`**! -/
+**`u_ε(t, x) - u(t, x) ≤ L * √(2 * d * ε * T)`**!
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992
   "Section 3, Crandall–Lions O(√ε) vanishing-viscosity upper bound" (relation := adapted)]
 theorem crandall_lions_one_sided_rate {d : ℕ} {H : (Fin d → ℝ) → ℝ}
@@ -532,7 +533,8 @@ theorem stdGaussPdf_integral_one : ∫ z : ℝ, stdGaussPdf z = 1 := by
   rw [h1, inv_mul_cancel₀ (Real.sqrt_pos.mpr (by positivity)).ne']
 
 /-- **Exact Gaussian absolute first moment:**
-`∫_ℝ |z| φ(z) dz = √(2 / π)`. -/
+`∫_ℝ |z| φ(z) dz = √(2 / π)`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 10, Exact Gaussian absolute first moment"
   (relation := adapted)]
 theorem stdGauss_abs_first_moment :
@@ -592,7 +594,8 @@ noncomputable def viscousTransport (g : ℝ → ℝ) (b ε t x : ℝ) : ℝ :=
 
 /-- **Exact `O(√ε)` upper rate for 1D linear transport with vanishing viscosity:**
 for every `L`-Lipschitz initial datum `g : ℝ → ℝ`,
-**`|u^ε(t, x) - u(t, x)| ≤ 2 * L * √(ε * t / π)`**! -/
+**`|u^ε(t, x) - u(t, x)| ≤ 2 * L * √(ε * t / π)`**!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010
   "Chapter 10, Exact O(√ε) vanishing-viscosity rate for linear transport" (relation := adapted)]
 theorem transport_viscous_upper_rate {g : ℝ → ℝ} {L : ℝ} (_hL : 0 ≤ L)
@@ -650,7 +653,8 @@ theorem transport_viscous_upper_rate {g : ℝ → ℝ} {L : ℝ} (_hL : 0 ≤ L)
 /-- **Exact `Ω(√ε)` sharpness of Crandall–Lions (1984):**
 for the `1`-Lipschitz kink initial datum `g(x) = |x|` and linear transport `H(p) = b * p`,
 at `x = b * t` the vanishing-viscosity error equals **`2 * √(ε * t / π)` IDENTICALLY**!
-Thus the `O(√ε)` exponent cannot be improved even for linear Hamiltonians. -/
+Thus the `O(√ε)` exponent cannot be improved even for linear Hamiltonians.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 10, Exact Ω(√ε) sharpness for linear transport with kink"
   (relation := adapted)]
 theorem transport_viscous_abs_sharp (b ε t : ℝ) (hε : 0 ≤ ε) (ht : 0 ≤ t) :
@@ -675,7 +679,8 @@ section SmoothLinearRate
 /-- **Improved `O(ε)` rate for smooth `C^{1,2}` solutions with bounded Laplacian:**
 if `u` satisfies `u_t + H(Du) = 0` classically with `|Δ u| ≤ M`, then `w⁺(t, x) = u(t, x) + ε M t`
 is a classical supersolution and `w⁻(t, x) = u(t, x) - ε M t` is a classical subsolution of
-`v_t + H(Dv) - ε Δ v = 0`! -/
+`v_t + H(Dv) - ε Δ v = 0`!
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter VI, Improved O(ε) rate for smooth C2 solutions"
   (relation := adapted)]
 theorem smooth_barrier_pde_bounds {d : ℕ} {H : (Fin d → ℝ) → ℝ} {ε M : ℝ}

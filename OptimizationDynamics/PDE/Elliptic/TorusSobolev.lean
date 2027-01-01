@@ -371,7 +371,8 @@ theorem torusEllipticOp_eq_reaction_sub_div_grad (d : ℕ) (κ : Fin d → ℝ) 
 index `s ∈ ℝ`, uniformly positive diffusion `κ_i ≥ κ_min > 0`, and reaction `c₀ > 0`, the
 operator `-∑_i κ_i ∂_i² + c₀` is a continuous linear isomorphism `H^{s+2}(𝕋^d) ≃L[ℝ] H^s(𝕋^d)`
 with inverse operator norm bounded by `(min c₀ κ_min)⁻¹`. Adapts [evans2010], Section 6.3.1,
-to arbitrary order `s ∈ ℝ` on the flat `d`-torus via Fourier multipliers. -/
+to arbitrary order `s ∈ ℝ` on the flat `d`-torus via Fourier multipliers.
+Adapted; differs from [evans2010] in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.3.1, Theorem 1" (relation := adapted)]
 theorem torusElliptic_regularity (d : ℕ) {κ : Fin d → ℝ} {κ_min c₀ : ℝ}
     (hκ_min : 0 < κ_min) (hκ : ∀ i, κ_min ≤ κ i) (hc₀ : 0 < c₀) (s : ℝ) :
@@ -500,7 +501,8 @@ private lemma torusWeight_tail_le (d K : ℕ) {r : ℝ} (hr : r ≤ 0)
 /-- **Rellich–Kondrachov compact embedding on `𝕋^d`**: for every dimension `d : ℕ`,
 every `s < t`, and every radius `R`, the image of `closedBall 0 R ⊆ H^t(𝕋^d)` under
 `torusEmbed d hst.le` is precompact in `H^s(𝕋^d)`. See [evans2010], Section 5.7, and
-[brezis2011], Theorem 9.16, for the analogous bounded-domain compactness statement. -/
+[brezis2011], Theorem 9.16, for the analogous bounded-domain compactness statement.
+Adapted; differs from [brezis2011] in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 9.16, Rellich–Kondrachov" (relation := adapted)]
 theorem torusEmbed_compact (d : ℕ) {s t : ℝ} (hst : s < t) (R : ℝ) :
     IsCompact (closure (torusEmbed d hst.le '' Metric.closedBall (0 : TorusHs d t) R)) := by
@@ -752,7 +754,8 @@ needed thanks to the Dirichlet Poincaré eigenvalue `λ₁ > 0`!), the operator
 `-κ₀ ∂₀² - κ₁ ∂₁² + c₀` is an isomorphism `SineHs2D a b (s + 2) ≃L[ℝ] SineHs2D a b s` with
 explicit inverse norm bound `max κ_min⁻¹ ((1 + λ₁) / (c₀ + κ_min * λ₁))` where
 `λ₁ = (π / (b₀ - a₀))² + (π / (b₁ - a₁))²`. Adapts [evans2010], Section 6.3.2, Theorem 4,
-to 2D rectangular boxes via Dirichlet sine-series spectral multipliers. -/
+to 2D rectangular boxes via Dirichlet sine-series spectral multipliers.
+Adapted; differs from [evans2010] in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.3.2, Theorem 4" (relation := adapted)]
 theorem torus_box_h2_dirichlet_sine (a b : Fin 2 → ℝ) (hab : ∀ j, a j < b j)
     {κ : Fin 2 → ℝ} {κ_min c₀ : ℝ} (hκ_min : 0 < κ_min) (hκ : ∀ j, κ_min ≤ κ j)

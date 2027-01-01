@@ -306,7 +306,8 @@ symmetric spatial matrices `X, Y : Matrix (Fin n) (Fin n) ℝ` such that:
 3. **`(fromBlocks (α' • 1) (-(α' • 1)) (-(α' • 1)) (α' • 1) -
      fromBlocks X 0 0 (-Y)).PosSemidef`**,
 4. **`(X + (1 / δ + 2 * α) • 1).PosSemidef ∧ ((1 / δ + 2 * α) • 1 - Y).PosSemidef`**,
-5. **`(Y - X).PosSemidef`**. -/
+5. **`(Y - X).PosSemidef`**.
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992
   "Theorem 8.3, Parabolic Crandall–Ishii lemma for bounded u.s.c./l.s.c. functions"
   (relation := adapted)]
@@ -421,7 +422,8 @@ theorem parabolic_crandall_ishii_general {M α δ : ℝ}
     hblk_sp, hX_lb, hY_ub, hYX⟩
 
 /-- **Unconditional Parabolic Comparison Principle (Crandall–Ishii–Lions 1992, Theorem 8.2):**
-NO `hCI`, NO `C^{1,1}`, NO semiconvexity, and NO strict properness (`γ > 0`)! -/
+NO `hCI`, NO `C^{1,1}`, NO semiconvexity, and NO strict properness (`γ > 0`)!
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992
   "Theorem 8.2, Unconditional parabolic comparison principle for u.s.c./l.s.c. solutions"
   (relation := adapted)]

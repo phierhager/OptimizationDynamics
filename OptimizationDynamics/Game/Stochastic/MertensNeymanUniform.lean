@@ -371,7 +371,8 @@ theorem biv_strip_X (P : ℝ[X][X]) (hP : P ≠ 0) :
 /-- **Unconditional limit existence for bounded continuous real-algebraic branches**
 (no Puiseux series or Hahn series required!):
 every bounded continuous `v` on `(0, δ₀)` satisfying `bivEval P l (v l) = 0` (`P ≠ 0`) converges
-to a finite limit `vStar` (a root of the stripped polynomial `Q(0, Y)`) as `l → 0⁺`! -/
+to a finite limit `vStar` (a root of the stripped polynomial `Q(0, Y)`) as `l → 0⁺`!
+Adapted from [bewleykohlberg1976]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bewleykohlberg1976
   "Theorem 1 (Limit of real-algebraic branch)" (relation := adapted)]
 theorem real_algebraic_branch_tendsto {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M : ℝ}
@@ -592,7 +593,8 @@ if `v` is continuous and bounded on `(0, δ₀)` and satisfies `bivEval P l (v l
 2. `∃ K : ℕ, 1 ≤ K ∧ ∃ C : ℝ, 0 ≤ C ∧ ∃ δ : ℝ, 0 < δ ∧ δ ≤ δ₀ ∧`
    `∀ l ∈ (0, δ), ∀ μ ∈ (0, δ), |v l - v μ| ≤ C * |l ^ (1 / K) - μ ^ (1 / K)|`,
 3. for every increasing finite grid `0 < t_0 ≤ ... ≤ t_n < δ`,
-   `∑ k ∈ range n, |v (t (k + 1)) - v (t k)| ≤ C * δ ^ (1 / K)`. -/
+   `∑ k ∈ range n, |v (t (k + 1)) - v (t k)| ≤ C * δ ^ (1 / K)`.
+Adapted from [bewleykohlberg1976]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bewleykohlberg1976
   "Theorem 1 (Puiseux Holder modulus)" (relation := adapted)]
 theorem real_algebraic_puiseux_holder {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M : ℝ}
@@ -1418,7 +1420,8 @@ for all finite stochastic games by Tarski–Seidenberg / Bewley–Kohlberg 1976)
 1. `discVal G` converges as `l → 0⁺` to `vStar : S → ℝ`,
 2. `discVal G` satisfies a uniform `1/K`-Puiseux Hölder bound (and hence finite TV) near `0⁺`, and
 3. the exact two-sided uniform value `vStar` exists on the actual finite game tree against ALL
-   arbitrary history-dependent opponent strategies! -/
+   arbitrary history-dependent opponent strategies!
+Adapted from [mertensneyman1981]; differs from the cited statement in formalization scope. -/
 @[main_result, cite mertensneyman1981
   "Main theorem (Algebraic uniform value)" (relation := adapted)]
 theorem mertens_neyman_uniform_value_of_algebraic
@@ -1719,6 +1722,7 @@ noncomputable def tableOfPtsAux {α : Type*} (f : ℝ → α) : ℝ → List ℝ
   | a, [] => [(f a, f (a + 1))]
   | a, b :: bs => (f a, f ((a + b) / 2)) :: tableOfPtsAux f b bs
 
+/-- Sign-table decomposition of `f` along a sorted list of real points. -/
 noncomputable def tableOfPts {α : Type*} (f : ℝ → α) : List ℝ → SignTable α
   | [] => (f 0, [])
   | r :: rs => (f (r - 1), tableOfPtsAux f r rs)
@@ -1752,6 +1756,7 @@ noncomputable def tableOfTagAux {β : Type*} (f : ℝ → β) (h : ℝ → Sign)
   | a, [] => [((f a, h a), f (a + 1))]
   | a, b :: bs => ((f a, h a), f ((a + b) / 2)) :: tableOfTagAux f h b bs
 
+/-- Tagged sign-table decomposition using sign classifier `h`. -/
 noncomputable def tableOfTag {β : Type*} (f : ℝ → β) (h : ℝ → Sign) :
     List ℝ → TaggedTable β
   | [] => (f 0, [])
@@ -1895,6 +1900,7 @@ def Above : Option ℝ → ℝ → Prop
   | none, _ => True
   | some a, y => a < y
 
+/-- Order relation indicating `x` lies below an optional upper endpoint. -/
 def Below : Option ℝ → ℝ → Prop
   | none, _ => True
   | some b, y => y < b
@@ -2331,6 +2337,7 @@ noncomputable def premAux {R : Type*} [CommRing R] (q : R[X]) : ℕ → R[X] →
     else premAux q k (C q.leadingCoeff * p -
       monomial (p.natDegree - q.natDegree) p.leadingCoeff * q)
 
+/-- Polynomial pseudo-remainder for Euclidean-like elimination. -/
 noncomputable def pseudoRem {R : Type*} [CommRing R] (p q : R[X]) : R[X] :=
   premAux q (p.natDegree + 1) p
 
@@ -3740,25 +3747,34 @@ noncomputable def SAFormula.eval {n : ℕ} : SAFormula n → (Fin n → ℝ) →
 
 /-- Convenience constructors for `SAFormula`. -/
 noncomputable def SAFormula.tt {n : ℕ} : SAFormula n := .zero 0
+/-- False semi-algebraic formula. -/
 noncomputable def SAFormula.ff {n : ℕ} : SAFormula n := .not .tt
+/-- Strict-inequality atomic semi-algebraic formula `p < 0`. -/
 noncomputable def SAFormula.lt {n : ℕ} (p : MvPolynomial (Fin n) ℝ) : SAFormula n := .pos (-p)
+/-- Non-strict inequality atomic semi-algebraic formula `p ≤ 0`. -/
 noncomputable def SAFormula.le {n : ℕ} (p : MvPolynomial (Fin n) ℝ) : SAFormula n :=
   .or (.lt p) (.zero p)
+/-- Non-strict inequality atomic semi-algebraic formula `p ≥ 0`. -/
 noncomputable def SAFormula.ge {n : ℕ} (p : MvPolynomial (Fin n) ℝ) : SAFormula n :=
   .or (.pos p) (.zero p)
+/-- Equality atomic semi-algebraic formula `p = q`. -/
 noncomputable def SAFormula.eq {n : ℕ} (p q : MvPolynomial (Fin n) ℝ) : SAFormula n :=
   .zero (p - q)
+/-- Binary inequality atomic semi-algebraic formula `p ≤ q`. -/
 noncomputable def SAFormula.le₂ {n : ℕ} (p q : MvPolynomial (Fin n) ℝ) : SAFormula n :=
   .le (p - q)
 
+/-- Conjunction of a list of semi-algebraic formulas. -/
 noncomputable def SAFormula.andList {n : ℕ} : List (SAFormula n) → SAFormula n
   | [] => .tt
   | φ :: φs => .and φ (andList φs)
 
+/-- Disjunction of a list of semi-algebraic formulas. -/
 noncomputable def SAFormula.orList {n : ℕ} : List (SAFormula n) → SAFormula n
   | [] => .ff
   | φ :: φs => .or φ (orList φs)
 
+/-- Atomic formula asserting `sign(p) = s`. -/
 noncomputable def SAFormula.signEq {n : ℕ} (p : MvPolynomial (Fin n) ℝ) : Sign → SAFormula n
   | .neg => .lt p
   | .zero => .zero p
@@ -4131,9 +4147,10 @@ theorem algebraic_of_sa_graph {f : ℝ → ℝ} {ψ : SAFormula 2}
 /-- **Unconditional algebraicity of Shapley discounted values** (discharges `halg` for EVERY
 finite zero-sum stochastic game `G` with zero extra hypotheses!):
 via the saddle-point characterization + Banach fixed-point uniqueness + Cohen–Hörmander
-Tarski–Seidenberg quantifier elimination. -/
+Tarski–Seidenberg quantifier elimination.
+Adapted from [bewleykohlberg1976]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bewleykohlberg1976
-  "Theorem 1 (Semi-algebraicity of discounted value)" (relation := adapted)]
+  "Theorem 1 (Semi-algebraicity of discounted value)" (relation := adapted), nolint unusedArguments]
 theorem discVal_algebraic {S A B : Type*} [Fintype S] [Fintype A] [Fintype B]
     [Nonempty S] [Nonempty A] [Nonempty B] (G : StochGame S A B) (s₀ : S) :
     ∃ P : ℝ[X][X], P ≠ 0 ∧ ∀ l ∈ Set.Ioo (0 : ℝ) 1, bivEval P l (discVal G l s₀) = 0 := by
@@ -4473,7 +4490,8 @@ theorem discVal_algebraic {S A B : Type*} [Fintype S] [Fintype A] [Fintype B]
 
 /-- **Unconditional Bewley–Kohlberg (1976) Theorem 1**: for every finite zero-sum stochastic game
 `G` and every state `s : S`, the discounted value `l ↦ discVal G l s` converges as `l → 0⁺`,
-admits a `1/K`-Puiseux Hölder modulus, and has finite total variation near `0⁺`. -/
+admits a `1/K`-Puiseux Hölder modulus, and has finite total variation near `0⁺`.
+Adapted from [bewleykohlberg1976]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bewleykohlberg1976
   "Theorem 1 (Asymptotic value & Puiseux modulus)" (relation := adapted)]
 theorem discVal_puiseux_holder {S A B : Type*} [Fintype S] [Fintype A] [Fintype B]
@@ -4522,7 +4540,7 @@ theorem discVal_puiseux_holder {S A B : Type*} [Fintype S] [Fintype A] [Fintype 
 
 /-- **Unconditional Mertens–Neyman (1981) Uniform Value Existence Theorem**
 for EVERY finite-state, finite-action zero-sum stochastic game `G` — zero `halg`, zero `hpuiseux`,
-zero `hshap`, zero `hvar` hypotheses! -/
+zero `hshap`, zero `hvar` hypotheses! Ref: [mertensneyman1981]. -/
 @[main_result, cite mertensneyman1981 "Main theorem (Existence of uniform value)"]
 theorem mertens_neyman_uniform_value_unconditional
     {S A B : Type*} [Fintype S] [Fintype A] [Fintype B] [Nonempty S] [Nonempty A] [Nonempty B]
@@ -4703,5 +4721,7 @@ theorem vigeral_unbounded_variation (N : ℕ) :
   calc (N : ℝ) / 10 = ∑ _k ∈ range N, (1 / 10 : ℝ) := by simp [div_eq_mul_inv]
     _ ≤ ∑ k ∈ range N, |vigeralVal (lamPt k) - vigeralVal (muPt k)| :=
           sum_le_sum fun k _ ↦ hterm k
+
+attribute [nolint docBlame] SAFormula.toDNF.negDNF
 
 end OptimizationDynamics.Game.Stochastic.MertensNeyman

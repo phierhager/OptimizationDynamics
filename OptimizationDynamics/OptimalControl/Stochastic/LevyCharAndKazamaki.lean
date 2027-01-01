@@ -68,7 +68,8 @@ For any `a ∈ (0, 1)`, letting `s = 1 / (a * (2 - a)) > 1`, `p = (2 - a) / a > 
 `q = (2 - a) / (2 - 2 a) > 1` (`1/p + 1/q = 1`):
 `∫ (exp(a M - ½ a² Q))^s dμ ≤ (∫ exp(M - ½ Q) dμ)^{1/p} * (∫ exp(½ M) dμ)^{1/q}`.
 Thus uniform integrability of `ℰ(a M)` follows from the Kazamaki condition
-`sup_τ E[exp(½ M_τ)] < ∞`! -/
+`sup_τ E[exp(½ M_τ)] < ∞`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.5.D (Kazamaki L^s Hölder bound for Doléans-Dade exponentials)"
   (relation := adapted)]
@@ -151,7 +152,8 @@ theorem kazamaki_lp_holder_bound {Ω : Type*} [MeasurableSpace Ω] {μ : Measure
 /-- **Novikov implies Kazamaki (exact Cauchy–Schwarz inequality):**
 `∫ exp(½ M) dμ ≤ (∫ exp(M - ½ Q) dμ)^{1/2} * (∫ exp(½ Q) dμ)^{1/2}`.
 In particular, when `ℰ(M)` is a supermartingale (`E[ℰ(M)] ≤ 1`), finite Novikov expectation
-`E[exp(½ Q)] < ∞` implies `E[exp(½ M)] ≤ √(E[exp(½ Q)]) < ∞`! -/
+`E[exp(½ Q)] < ∞` implies `E[exp(½ M)] ≤ √(E[exp(½ Q)]) < ∞`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.5.D (Novikov implies Kazamaki via Cauchy–Schwarz)" (relation := adapted)]
 theorem novikov_implies_kazamaki {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
@@ -220,7 +222,8 @@ theorem ddsTime_mono {A : ℝ≥0 → ℝ≥0} (hunb : ∀ s : ℝ≥0, ∃ t : 
 
 /-- **Exact DDS clock-composition identity:**
 For any continuous, monotone, unbounded clock `A : ℝ≥0 → ℝ≥0` with `A 0 = 0`,
-`A (ddsTime A s) = s` for every `s : ℝ≥0`! -/
+`A (ddsTime A s) = s` for every `s : ℝ≥0`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 3.4.6 (Dambis–Dubins–Schwarz inverse clock identity A(τ_s) = s)"
   (relation := adapted)]
@@ -314,7 +317,8 @@ theorem levy_cexp_norm_eq (ip normSq t : ℝ) :
 /-- **Counterexample 1 — necessity of `⟨M⟩_t = t`:**
 For deterministic drift `M_t = t` (zero quadratic variation), the Lévy exponential
 `Z_t(θ) = exp(i θ t + ½ θ² t)` satisfies `‖Z_t(θ)‖ = exp(½ θ² t) > 1 = ‖Z_0(θ)‖` for all
-`t > 0, θ ≠ 0` (so `Z_t(θ)` is **not** a martingale!). -/
+`t > 0, θ ≠ 0` (so `Z_t(θ)` is **not** a martingale!).
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 3.3.16 (Necessity of quadratic variation ⟨M⟩_t = t in Lévy characterization)"
   (relation := adapted)]
@@ -329,7 +333,8 @@ For a compensated Poisson martingale `M_t = N_t - λ t` (which satisfies `⟨M�
 jump discontinuities!), at `θ = 2π` we have:
 - exact compensated Poisson characteristic function modulus `‖exp(λ t (e^{2π i} - 1 - 2π i))‖ = 1`,
 - Gaussian characteristic function modulus `exp(-½ λ t (2π)²) = exp(-2π² λ t) < 1`
-for ALL `λ > 0, t > 0`! -/
+for ALL `λ > 0, t > 0`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 3.3.16 (Necessity of path continuity in Lévy characterization)"
   (relation := adapted)]

@@ -132,7 +132,8 @@ theorem norm_le_euclNorm (v : Fin n → ℝ) : ‖v‖ ≤ euclNorm v := by
     exact le_of_sq_le_sq hsq (euclNorm_nonneg _)
 
 /-- **Existence of subgradients for every continuous convex `f : (Fin n → ℝ) → ℝ`:**
-proved via geometric Hahn–Banach separation on the open strict epigraph `{ (z, t) | f z < t }`. -/
+proved via geometric Hahn–Banach separation on the open strict epigraph `{ (z, t) | f z < t }`.
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992
   "Appendix, Existence of subgradients of finite convex functions on R^n" (relation := adapted)]
 theorem subdiff_nonempty_of_continuous_convex {f : (Fin n → ℝ) → ℝ}
@@ -398,7 +399,8 @@ variable {n : ℕ}
 if `J = convexProx f` has Fréchet derivative `L` at `y` with `det L ≠ 0`, then setting `x = J y`,
 `p = y - x`, and `H = symmPart (clmToMatrix (L⁻¹ - I))`:
 1. **`H.PosSemidef`** (`0 ⪯ H`);
-2. **`memSuperjet2 f x p H ∧ memSubjet2 f x p H`**! -/
+2. **`memSuperjet2 f x p H ∧ memSubjet2 f x p H`**!
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992
   "Theorem A.2, Alexandrov twice-differentiability of convex functions via Moreau–Yosida resolvent"
   (relation := adapted)]
@@ -839,7 +841,8 @@ theorem alexandrov_at_invertible_prox {f : (Fin n → ℝ) → ℝ}
 /-- **Alexandrov's Twice-Differentiability Theorem (Evans–Gariepy Theorem 6.9, CIL Theorem A.2):**
 every continuous convex function `f : (Fin n → ℝ) → ℝ` is twice differentiable (in the sense of
 admitting a symmetric PSD second-order Taylor jet `(p, H) ∈ J^{2,+} f(x) ∩ J^{2,-} f(x)`)
-at Lebesgue-almost every point `x ∈ Fin n → ℝ`! -/
+at Lebesgue-almost every point `x ∈ Fin n → ℝ`!
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992
   "Theorem A.2, Alexandrov's twice-differentiability theorem on R^n" (relation := adapted)]
 theorem alexandrov_twice_diff_ae {f : (Fin n → ℝ) → ℝ}
@@ -881,7 +884,8 @@ theorem alexandrov_twice_diff_ae {f : (Fin n → ℝ) → ℝ}
 /-- **Alexandrov Twice-Differentiability Theorem for Semiconvex Functions:**
 if `φ : (Fin n → ℝ) → ℝ` is continuous and `c`-semiconvex
 (`ConvexOn ℝ univ (fun x ↦ φ x + (c / 2) * euclSq x)`), then Lebesgue-a.e. `x` admits
-`p, H` with `(H + c • 1).PosSemidef ∧ memSuperjet2 φ x p H ∧ memSubjet2 φ x p H`. -/
+`p, H` with `(H + c • 1).PosSemidef ∧ memSuperjet2 φ x p H ∧ memSubjet2 φ x p H`.
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992
   "Theorem A.2, Alexandrov twice-differentiability of semiconvex functions" (relation := adapted)]
 theorem alexandrov_semiconvex_ae {c : ℝ} {φ : (Fin n → ℝ) → ℝ}
@@ -943,7 +947,8 @@ on `closedBall x₀ r` (`r > 0`), then for every `γ > 0` and `δ > 0` there exi
 1. `‖p‖ < δ`,
 2. **`memSuperjet2 φ x p H ∧ memSubjet2 φ x p H`** (Alexandrov twice-differentiable at `x`!),
 3. **`(γ • 1 - H).PosSemidef`** (`H ⪯ γ I`),
-4. **`(H + c • 1).PosSemidef`** (`-c I ⪯ H`). -/
+4. **`(H + c • 1).PosSemidef`** (`-c I ⪯ H`).
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992
   "Lemma A.3, General Jensen maximum principle lemma avoiding a null set"
   (relation := adapted)]
@@ -1369,7 +1374,8 @@ theorem jensen_lemma_semiconvex_avoiding_null {c r γ δ : ℝ} {φ : (Fin n →
     nlinarith [euclSq_nonneg v]
   · convert hH_lb using 1; ext i j; simp [c']; ring
 
-/-- **General Jensen's Maximum-Principle Lemma (CIL Lemma A.3, zero `C^{1,1}` assumption!).** -/
+/-- **General Jensen's Maximum-Principle Lemma (CIL Lemma A.3, zero `C^{1,1}` assumption!).**
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992
   "Lemma A.3, General Jensen maximum principle lemma for semiconvex functions"
   (relation := adapted)]
@@ -1495,7 +1501,8 @@ maximizes `u x - v y - (α / 2) * euclSq (x - y)` on `closedBall x₀ r ×ˢ clo
 1. **`memSuperjet2Closure u x₀ (α • (x₀ - y₀)) X`**,
 2. **`memSubjet2Closure v y₀ (α • (x₀ - y₀)) Y`**,
 3. **`(fromBlocks (α • 1) (-(α • 1)) (-(α • 1)) (α • 1) - fromBlocks X 0 0 (-Y)).PosSemidef`**,
-4. **`(Y - X).PosSemidef`**! -/
+4. **`(Y - X).PosSemidef`**!
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992
   "Theorem 3.2, Full Crandall–Ishii lemma for semiconvex/semiconcave pairs via Alexandrov"
   (relation := adapted)]

@@ -82,9 +82,10 @@ private lemma integral_le_sqrt_integral_sq {α : Type*} [MeasurableSpace α]
 /-- **Unconditional `W₂`-Lipschitz bound for McKean–Vlasov convolution kernels**:
 for ANY `L_ψ`-Lipschitz `ψ : E → F`, ANY probability measures `μ₁, μ₂`, and ANY coupling
 `π` of `(μ₁, μ₂)`:
-**`‖convKernel ψ x₁ μ₁ - convKernel ψ x₂ μ₂‖ ≤ L_ψ * (‖x₁ - x₂‖ + √(∫ p, ‖p.1 - p.2‖² ∂π))`**! -/
+**`‖convKernel ψ x₁ μ₁ - convKernel ψ x₂ μ₂‖ ≤ L_ψ * (‖x₁ - x₂‖ + √(∫ p, ‖p.1 - p.2‖² ∂π))`**!
+Ref: [carmonadelarue2018]. -/
 @[main_result, cite carmonadelarue2018
-  "Vol. II, Ch. 5 (W₂-Lipschitz regularity of interaction kernels)"]
+  "Vol. II, Ch. 5 (W₂-Lipschitz regularity of interaction kernels)", nolint unusedArguments]
 theorem convKernel_lip_w2 {E F : Type*} [NormedAddCommGroup E] [MeasurableSpace E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     {ψ : E → F} {L_ψ : ℝ} (hL : 0 ≤ L_ψ)
@@ -140,7 +141,8 @@ noncomputable def cosKernel {d : ℕ} [MeasurableSpace (EuclideanSpace ℝ (Fin 
 probability measures `μ₁, μ₂` (exact sum-of-squares identity via `cos(a - b) = cos a cos b +
 sin a sin b`!):
 `∫ (F_k(x, μ₁) - F_k(x, μ₂)) dμ₁ - ∫ (F_k(x, μ₁) - F_k(x, μ₂)) dμ₂ =`
-`(∫ cos ⟪k, ·⟫ dμ₁ - ∫ cos ⟪k, ·⟫ dμ₂)² + (∫ sin ⟪k, ·⟫ dμ₁ - ∫ sin ⟪k, ·⟫ dμ₂)² ≥ 0`! -/
+`(∫ cos ⟪k, ·⟫ dμ₁ - ∫ cos ⟪k, ·⟫ dμ₂)² + (∫ sin ⟪k, ·⟫ dμ₁ - ∫ sin ⟪k, ·⟫ dμ₂)² ≥ 0`!
+Ref: [carmonadelarue2018]. -/
 @[main_result, cite carmonadelarue2018
   "Vol. II, Ch. 5 (Lasry–Lions monotonicity of positive-definite kernels)"]
 theorem cosKernel_lasry_lions_monotone {d : ℕ} [MeasurableSpace (EuclideanSpace ℝ (Fin d))]
@@ -215,7 +217,7 @@ private lemma hasDerivAt_inner_of_hasDerivAt {H : Type*} [NormedAddCommGroup H]
 directly from the coupled forward-backward equations `X_i'(s) = b_i(s)`, `Y_i'(s) = -f_i(s)`,
 `Y_i(T) = g(X_i(T))`, exact FTC on `s ↦ ⟪X₁ s - X₂ s, Y₁ s - Y₂ s⟫` proves:
 **`⟪X₁ t - X₂ t, Y₁ t - Y₂ t⟫ = ⟪X₁ T - X₂ T, g(X₁ T) - g(X₂ T)⟫ +
-  ∫_t^T (⟪X₁ s - X₂ s, f₁ s - f₂ s⟫ - ⟪Y₁ s - Y₂ s, b₁ s - b₂ s⟫) ds`**! -/
+  ∫_t^T (⟪X₁ s - X₂ s, f₁ s - f₂ s⟫ - ⟪Y₁ s - Y₂ s, b₁ s - b₂ s⟫) ds`**! Ref: [pengwu1999]. -/
 @[main_result, cite pengwu1999 "Theorem 2.6 (Unconditional FBSDE duality identity)"]
 theorem fbsde_duality_identity_uncond {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     {t T : ℝ} (htT : t ≤ T)
@@ -251,7 +253,7 @@ theorem fbsde_duality_identity_uncond {H : Type*} [NormedAddCommGroup H] [InnerP
 (ZERO `hdual` hypothesis!):
 combining `fbsde_duality_identity_uncond` with Peng–Wu strong monotonicity `(μ₁, β₁)` proves:
 **`μ₁ ‖X₁ T - X₂ T‖² + β₁ ∫_t^T ‖X₁ s - X₂ s‖² ds ≤ ⟪X₁ t - X₂ t, Y₁ t - Y₂ t⟫`**
-and **`0 ≤ ⟪X₁ t - X₂ t, Y₁ t - Y₂ t⟫`**! -/
+and **`0 ≤ ⟪X₁ t - X₂ t, Y₁ t - Y₂ t⟫`**! Ref: [carmonadelarue2018]. -/
 @[main_result, cite carmonadelarue2018
   "Vol. II, Lemma 5.3.2 (Unconditional Lasry–Lions monotonicity of decoupling field)"]
 theorem fbsde_lasry_lions_uncond {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
@@ -292,7 +294,7 @@ theorem fbsde_lasry_lions_uncond {H : Type*} [NormedAddCommGroup H] [InnerProduc
 horizon `h = T - t`:
 if `ΔX ≤ d₀ + L * h * (ΔX + ΔY)` and `ΔY ≤ L * ΔX + L * h * (ΔX + ΔY)` with
 `L * h * (1 + L * (1 + h)) < 1` (e.g., `2 * L * h < 1` and `2 * L² * h < 1`), then
-**`ΔY ≤ (L * (1 + h) / (1 - α)) * d₀`**! -/
+**`ΔY ≤ (L * (1 + h) / (1 - α)) * d₀`**! Ref: [carmonadelarue2018]. -/
 @[main_result, cite carmonadelarue2018
   "Vol. II, Lemma 5.3.2 (Coupled FBSDE Lipschitz stability constant)"]
 theorem fbsde_small_horizon_lip {L h d₀ ΔX ΔY : ℝ}

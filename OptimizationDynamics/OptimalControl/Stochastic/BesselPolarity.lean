@@ -80,7 +80,8 @@ lemma hasDerivAt_normSq_coord {d : ℕ} (x : Fin d → ℝ) (i : Fin d) :
   rw [heq]
   exact ((hasDerivAt_pow 2 (x i)).add (hasDerivAt_const _ _)).congr_deriv (by ring)
 
-/-- **Exact Laplacian of `‖x‖²`:** `∑_{i : Fin d} ∂_{ii} (‖x‖²) = 2 d` for ALL `d : ℕ`. -/
+/-- **Exact Laplacian of `‖x‖²`:** `∑_{i : Fin d} ∂_{ii} (‖x‖²) = 2 d` for ALL `d : ℕ`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.3 (Exact Laplacian Δ(‖x‖²) = 2 d for Dynkin mean ball exit time)"
   (relation := adapted)]
@@ -96,7 +97,8 @@ def green2D (x : Fin 2 → ℝ) : ℝ :=
   -(1 / 2 : ℝ) * Real.log (normSq x)
 
 /-- **Exact harmonicity of the 2D logarithmic Green kernel on `ℝ² \ {0}`:**
-`∂₁₁ G₂(x) + ∂₂₂ G₂(x) = 0` for all `x ≠ 0`! -/
+`∂₁₁ G₂(x) + ∂₂₂ G₂(x) = 0` for all `x ≠ 0`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.3.C (Harmonicity of the 2D logarithmic Green kernel -log ‖x‖)"
   (relation := adapted)]
@@ -130,7 +132,8 @@ def greenND (d : ℕ) (x : Fin d → ℝ) : ℝ :=
   (normSq x) ^ (((2 : ℝ) - (d : ℝ)) / 2)
 
 /-- **Exact harmonicity of the `d`-D Newtonian Green kernel on `ℝ^d \ {0}` (`∀ d ≥ 3`):**
-`∑_{i : Fin d} ∂_{ii} G_d(x) = 0` for ALL `d ≥ 3` and ALL `x ≠ 0`! -/
+`∑_{i : Fin d} ∂_{ii} G_d(x) = 0` for ALL `d ≥ 3` and ALL `x ≠ 0`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.3.C (Harmonicity of the d-D Newtonian Green kernel ‖x‖^{2 - d})"
   (relation := adapted)]
@@ -236,7 +239,8 @@ theorem annulusHitProb_mem_Ioo {r R ρ : ℝ} (hr : 0 < r) (hrρ : r < ρ) (hρR
 /-! ### 3. Exact Kakutani polarity & Pólya recurrence–transience dichotomy -/
 
 /-- **Kakutani singleton polarity in `d = 2`:**
-`lim_{r → 0⁺} log(R / ρ) / log(R / r) = 0` for all `0 < ρ < R`. -/
+`lim_{r → 0⁺} log(R / ρ) / log(R / r) = 0` for all `0 < ρ < R`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Proposition 3.3.22 (Kakutani polarity of singletons in 2D Brownian motion)"
   (relation := adapted)]
@@ -250,7 +254,8 @@ theorem annulusHitProb2D_tendsto_zero_r {R ρ : ℝ} (hR : 0 < R) :
   exact (tendsto_const_nhds (x := Real.log (R / ρ))).div_atTop hlog
 
 /-- **Kakutani singleton polarity in ALL `d ≥ 3`:**
-`lim_{r → 0⁺} (ρ^{2 - d} - R^{2 - d}) / (r^{2 - d} - R^{2 - d}) = 0` for all `d ≥ 3`. -/
+`lim_{r → 0⁺} (ρ^{2 - d} - R^{2 - d}) / (r^{2 - d} - R^{2 - d}) = 0` for all `d ≥ 3`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Proposition 3.3.22 (Kakutani polarity of singletons in d ≥ 3 Brownian motion)"
   (relation := adapted)]
@@ -275,7 +280,8 @@ theorem annulusHitProbND_tendsto_zero_r {d : ℕ} (hd : 3 ≤ d) (R ρ : ℝ) :
   exact (tendsto_const_nhds (x := _)).div_atTop (hrpow.atTop_add tendsto_const_nhds)
 
 /-- **1D Brownian neighborhood recurrence:**
-`lim_{R → +∞} (R - ρ) / (R - r) = 1`. -/
+`lim_{R → +∞} (R - ρ) / (R - r) = 1`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Proposition 3.3.22 (Recurrence of 1D Brownian motion)" (relation := adapted)]
 theorem annulusHitProb1D_tendsto_one_R (r ρ : ℝ) :
@@ -289,7 +295,8 @@ theorem annulusHitProb1D_tendsto_one_R (r ρ : ℝ) :
   simpa using (tendsto_const_nhds (x := (1 : ℝ))).sub h0
 
 /-- **2D Brownian neighborhood recurrence (Pólya's theorem):**
-`lim_{R → +∞} log(R / ρ) / log(R / r) = 1` for all `0 < r, 0 < ρ`. -/
+`lim_{R → +∞} log(R / ρ) / log(R / r) = 1` for all `0 < r, 0 < ρ`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Proposition 3.3.22 (Neighborhood recurrence of 2D Brownian motion)"
   (relation := adapted)]
@@ -313,7 +320,8 @@ theorem annulusHitProb2D_tendsto_one_R {r ρ : ℝ} (hr : 0 < r) (hρ : 0 < ρ) 
   simpa using (tendsto_const_nhds (x := (1 : ℝ))).sub h0
 
 /-- **Transience & exact escape probability for ALL `d ≥ 3` (Pólya–Kakutani dichotomy):**
-`lim_{R → +∞} p_d(r, R, ρ) = (r / ρ)^{d - 2} < 1` for all `0 < r < ρ, d ≥ 3`! -/
+`lim_{R → +∞} p_d(r, R, ρ) = (r / ρ)^{d - 2} < 1` for all `0 < r < ρ, d ≥ 3`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Proposition 3.3.22 (Transience and exact escape probability in d ≥ 3)"
   (relation := adapted)]
@@ -763,7 +771,8 @@ lemma wiener_inc_sup_measurable (t₀ h : ℝ≥0) (r : ℝ) :
 /-- **Genuine Kakutani Singleton Polarity for `d ≥ 3` Brownian Motion on `[a, T]` (`0 < a ≤ T`):**
 for **ALL `d ≥ 3`**, **ALL `0 < a ≤ T`**, and **ALL `x₀ : Fin d → ℝ`**,
 `wienerPi d {ω | ∃ t ∈ [a, T], ∀ i, x₀ i + ω i t = 0} = 0`!
-*(Note: `d = 2` polarity requires the 2D logarithmic harmonic optional-stopping argument.)* -/
+*(Note: `d = 2` polarity requires the 2D logarithmic harmonic optional-stopping argument.)*
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Proposition 3.3.22 (Singleton polarity of d-D Brownian motion on [a, T], d ≥ 3)"
   (relation := adapted)]
@@ -1042,7 +1051,8 @@ theorem brownian_polarity_singletons_d_ge_3_Icc {d : ℕ} (hd : 3 ≤ d)
 
 /-- **Genuine Kakutani Singleton Polarity for ALL `d ≥ 3` Brownian Motion (`t > 0`):**
 for **ALL `d ≥ 3`** and **ALL `x₀ : Fin d → ℝ`** (including `x₀ = 0`!),
-`wienerPi d {ω | ∃ t : ℝ≥0, 0 < t ∧ ∀ i, x₀ i + ω i t = 0} = 0`! -/
+`wienerPi d {ω | ∃ t : ℝ≥0, 0 < t ∧ ∀ i, x₀ i + ω i t = 0} = 0`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Proposition 3.3.22 (Global singleton polarity of d-D Brownian motion, d ≥ 3)"
   (relation := adapted)]

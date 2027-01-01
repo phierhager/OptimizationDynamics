@@ -76,7 +76,7 @@ theorem soundSpeed_sq {γ v : ℝ} (hγ : 1 < γ) (hv : 0 < v) :
   rw [mul_pow, Real.sq_sqrt (by linarith : 0 ≤ γ), ← Real.rpow_natCast, ← Real.rpow_mul hv.le]
   congr 2; push_cast; ring
 
-/-- Exact derivative `p'(v) = -γ * v^{-(γ + 1)} = -c(v)²`. -/
+/-- Exact derivative `p'(v) = -γ * v^{-(γ + 1)} = -c(v)²`. Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Polytropic p-system pressure derivative)"]
 theorem pressure_hasDerivAt {γ v : ℝ} (hγ : 1 < γ) (hv : 0 < v) :
     HasDerivAt (pressure γ) (-(soundSpeed γ v ^ 2)) v := by
@@ -118,7 +118,7 @@ theorem soundSpeed_strictAntiOn {γ : ℝ} (hγ : 1 < γ) : StrictAntiOn (soundS
 `DF(v) = [[0, -1], [-c(v)², 0]]`:
 1. `λ₁(v) < 0 < λ₂(v)` (strictly separated eigenvalues),
 2. `DF(v) r₁ = λ₁(v) r₁` for `r₁ = (1, c(v))`,
-3. `DF(v) r₂ = λ₂(v) r₂` for `r₂ = (1, -c(v))`. -/
+3. `DF(v) r₂ = λ₂(v) r₂` for `r₂ = (1, -c(v))`. Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Strict hyperbolicity of the p-system)"]
 theorem pSystem_strictly_hyperbolic {γ v : ℝ} (hγ : 1 < γ) (hv : 0 < v) :
     let c := soundSpeed γ v
@@ -131,7 +131,7 @@ theorem pSystem_strictly_hyperbolic {γ v : ℝ} (hγ : 1 < γ) (hv : 0 < v) :
   · unfold eig2; constructor <;> ring
 
 /-- **Genuine nonlinearity of both characteristic fields** for ALL `γ > 1, v > 0`:
-`∇λ₁(v) · r₁(v) = λ₁'(v) > 0` and `∇λ₂(v) · r₂(v) = λ₂'(v) < 0`! -/
+`∇λ₁(v) · r₁(v) = λ₁'(v) > 0` and `∇λ₂(v) · r₂(v) = λ₂'(v) < 0`! Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Genuine nonlinearity of the p-system)"]
 theorem pSystem_genuinely_nonlinear {γ v : ℝ} (hγ : 1 < γ) (hv : 0 < v) :
     0 < deriv (eig1 γ) v ∧ deriv (eig2 γ) v < 0 := by
@@ -200,7 +200,8 @@ noncomputable def shockSpeed1 (γ v₀ v : ℝ) : ℝ := -shockSpeedMag γ v₀ 
 /-- Exact Rankine–Hugoniot 2-shock speed `s₂ = +shockSpeedMag`. -/
 noncomputable def shockSpeed2 (γ v₀ v : ℝ) : ℝ := shockSpeedMag γ v₀ v
 
-/-- **Exact Rankine–Hugoniot jump equations** for both shock families (`v < v₀`). -/
+/-- **Exact Rankine–Hugoniot jump equations** for both shock families (`v < v₀`).
+Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Rankine–Hugoniot conditions for p-system)"]
 theorem rh_shock_equations {γ v₀ u₀ v : ℝ} (hγ : 1 < γ) (hv : 0 < v) (hvv₀ : v < v₀) :
     let u₁ := u₀ - Real.sqrt ((pressure γ v - pressure γ v₀) * (v₀ - v))
@@ -254,7 +255,7 @@ theorem shockSpeedMag_between {γ v₀ v : ℝ} (hγ : 1 < γ) (hv : 0 < v) (hvv
     soundSpeed_strictAntiOn hγ hv hξ_pos hξ.1⟩
 
 /-- **Exact Lax entropy condition for 1-shocks** (`0 < v_r < v_l`):
-`λ₁(v_r) < s₁(v_l, v_r) < λ₁(v_l) < λ₂(v_r)`. -/
+`λ₁(v_r) < s₁(v_l, v_r) < λ₁(v_l) < λ₂(v_r)`. Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Lax entropy condition for 1-shocks)"]
 theorem lax_1_shock {γ v_l v_r : ℝ} (hγ : 1 < γ) (hvr : 0 < v_r) (hlt : v_r < v_l) :
     eig1 γ v_r < shockSpeed1 γ v_l v_r ∧
@@ -266,7 +267,7 @@ theorem lax_1_shock {γ v_l v_r : ℝ} (hγ : 1 < γ) (hvr : 0 < v_r) (hlt : v_r
   unfold eig1 eig2 shockSpeed1; exact ⟨by linarith, by linarith, by linarith⟩
 
 /-- **Exact Lax entropy condition for 2-shocks** (`0 < v_l < v_r`):
-`λ₁(v_l) < λ₂(v_r) < s₂(v_l, v_r) < λ₂(v_l)`. -/
+`λ₁(v_l) < λ₂(v_r) < s₂(v_l, v_r) < λ₂(v_l)`. Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Lax entropy condition for 2-shocks)"]
 theorem lax_2_shock {γ v_l v_r : ℝ} (hγ : 1 < γ) (hvl : 0 < v_l) (hlt : v_l < v_r) :
     eig1 γ v_l < eig2 γ v_r ∧
@@ -403,7 +404,7 @@ theorem laxWave_tendsto_atTop {γ v₀ : ℝ} (hγ : 1 < γ) :
 for **ALL** `γ > 1` and **ALL** non-vacuum data `v_l > 0, v_r > 0` satisfying the exact vacuum
 threshold `u_r - u_l < -cInt γ v_l - cInt γ v_r`, there exists a **UNIQUE** intermediate state
 `(v_m, u_m)` with `v_m > 0` solving both wave curves simultaneously:
-`u_m = u_l + laxWave γ v_l v_m` AND `u_m = u_r - laxWave γ v_r v_m`! -/
+`u_m = u_l + laxWave γ v_l v_m` AND `u_m = u_r - laxWave γ v_r v_m`! Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Complete Riemann solver for isentropic p-system)"]
 theorem psystem_riemann_existsUnique {γ v_l v_r u_l u_r : ℝ}
     (hγ : 1 < γ) (hvl : 0 < v_l) (hvr : 0 < v_r)
@@ -452,7 +453,8 @@ noncomputable def mechEntropy (γ v u : ℝ) : ℝ := u ^ 2 / 2 + internalEnergy
 /-- Mechanical entropy flux `q(v, u) = u * p(v)`. -/
 noncomputable def mechEntropyFlux (γ v u : ℝ) : ℝ := u * pressure γ v
 
-/-- Exact internal-energy derivative `e'(v) = -p(v)` (hence `e''(v) = -p'(v) = c(v)² > 0`). -/
+/-- Exact internal-energy derivative `e'(v) = -p(v)` (hence `e''(v) = -p'(v) = c(v)² > 0`).
+Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Mechanical entropy pair for p-system)"]
 theorem internalEnergy_hasDerivAt {γ v : ℝ} (hγ : 1 < γ) (hv : 0 < v) :
     HasDerivAt (internalEnergy γ) (-pressure γ v) v := by

@@ -92,7 +92,8 @@ lemma summable_one_add_int_sq_rpow {p : ℝ} (hp : 1 / 2 < p) :
 
 /-- **Unconditional summability of `∑_{k ∈ ℤ^d} (torusWeight d (-2) k)²` for `d ≤ 3`**
 (exact condition `2 * 2 = 4 > d`):
-uses exact product factorization `∏_i (1 + k_i²)^{-2/d} ≥ (1 + ∑_i k_i²)^{-2}` via AM–GM! -/
+uses exact product factorization `∏_i (1 + k_i²)^{-2/d} ≥ (1 + ∑_i k_i²)^{-2}` via AM–GM!
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 9" (relation := adapted)]
 theorem summable_torusWeight_neg_two (d : ℕ) (hd : d ≤ 3) :
     Summable (fun k : Fin d → ℤ ↦ torusWeight d (-2) k ^ 2) := by
@@ -189,7 +190,8 @@ theorem summable_torusWeight_neg_two (d : ℕ) (hd : d ≤ 3) :
 
 /-- **Unconditional Sobolev–Wiener `ℓ¹` embedding `H²(𝕋^d) ↪ ℓ¹(ℤ^d) ↪ L^∞(𝕋^d)` for `d ≤ 3`**:
 for every `u : TorusHs d 2`, its embedded Fourier coefficients `torusEmbed d _ u` are
-absolutely summable and satisfy `∑' k, ‖û(k)‖ ≤ √(∑' k, (torusWeight d (-2) k)²) * ‖u‖`. -/
+absolutely summable and satisfy `∑' k, ‖û(k)‖ ≤ √(∑' k, (torusWeight d (-2) k)²) * ‖u‖`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 9" (relation := adapted)]
 theorem torusH2_l1_embedding (d : ℕ) (hd : d ≤ 3) (u : TorusHs d 2) :
     let u0 := torusEmbed d (by norm_num : (0 : ℝ) ≤ 2) u
@@ -253,7 +255,8 @@ end TorusSobolevEmbedding
 section TorusSemilinearControlSSC
 
 /-- **Bounded elliptic isomorphism `(-Δ + c₀) : H²(𝕋^d) ≃L[ℝ] L²(𝕋^d)`** (direct wrapper of
-`TorusSobolev.torusElliptic_regularity` for arbitrary `d : ℕ`). -/
+`TorusSobolev.torusElliptic_regularity` for arbitrary `d : ℕ`).
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 6" (relation := adapted)]
 theorem torus_h2_elliptic_isom (d : ℕ) {c₀ : ℝ} (hc₀ : 0 < c₀) :
     ∃ e : TorusHs d 2 ≃L[ℝ] TorusHs d 0,
@@ -267,7 +270,8 @@ for ALL `d : ℕ`, including `d = 2, 3`!):
 if `uStar ∈ K` satisfies the first-order VI and strict second-order coercivity
 `δ * ‖v - uStar‖² ≤ Hess (v - uStar) (v - uStar)` on the convex feasible set `K ⊆ L²(𝕋^d)`,
 then there exists `ρ > 0` such that `(δ / 4) ‖u - uStar‖_{L²(𝕋^d)}² ≤ J u - J uStar`
-for all `u ∈ K` with `‖u - uStar‖ < ρ`. -/
+for all `u ∈ K` with `‖u - uStar‖ < ρ`.
+Adapted from [troltzsch2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite troltzsch2010 "Chapter 4" (relation := adapted)]
 theorem torus_semilinear_ssc_quadratic_growth (d : ℕ)
     {J : TorusHs d 0 → ℝ} {Hess : TorusHs d 0 →L[ℝ] StrongDual ℝ (TorusHs d 0)}
@@ -287,7 +291,8 @@ theorem torus_semilinear_ssc_quadratic_growth (d : ℕ)
 a Legendre-split reduced Hessian `Hess h h = reg * ‖h‖² + Q h` (`reg > 0`, `Q` weakly
 sequentially continuous with `Q 0 = 0`) that is strictly positive on nonzero directions of the
 critical cone `criticalCone K uStar (fderiv ℝ J uStar)` yields strict local quadratic growth
-`(δ / 4) ‖u - uStar‖_{L²(𝕋^d)}² ≤ J u - J uStar` on `K`. -/
+`(δ / 4) ‖u - uStar‖_{L²(𝕋^d)}² ≤ J u - J uStar` on `K`.
+Adapted from [troltzsch2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite troltzsch2010 "Chapter 4" (relation := adapted)]
 theorem torus_semilinear_critical_cone_ssc (d : ℕ)
     {J : TorusHs d 0 → ℝ} {Hess : TorusHs d 0 →L[ℝ] StrongDual ℝ (TorusHs d 0)}
@@ -333,7 +338,8 @@ open scoped ENNReal NNReal
 /-- **Unconditional global existence, uniqueness, and Lipschitz stability of the semilinear
 elliptic PDE `(-Δ + c₀) y + N(y) = u` in `H²(𝕋^d)`** (all `d : ℕ`, all `c₀ > 0`, all `u ∈ L²(𝕋^d)`,
 and any `L_N`-Lipschitz nonlinearity `N : L²(𝕋^d) → L²(𝕋^d)` with `L_N < min c₀ 1`) via the Banach
-fixed-point theorem — **zero** assumed `hpde`, `L_isom`, or `hS_lip`! -/
+fixed-point theorem — **zero** assumed `hpde`, `L_isom`, or `hS_lip`!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 9, Section 9.2" (relation := adapted)]
 theorem torus_semilinear_pde_exists_unique (d : ℕ) {c₀ L_N : ℝ} (hc₀ : 0 < c₀)
     (hLN_nn : 0 ≤ L_N) (hLN_lt : L_N < min c₀ 1)
@@ -595,7 +601,8 @@ def torusCubicOp (d : ℕ) (hd : d ≤ 3) (y : TorusHs d 2) : TorusHs d 0 :=
 
 /-- **Unconditional small-data Banach fixed-point existence and uniqueness for the cubic semilinear
 elliptic PDE `(-Δ + c₀) y + y³ = u` in `H²(𝕋^d)` for ALL `d ≤ 3`** (including `d = 2, 3`, for
-`‖u‖ ≤ m * R / 2` with `3 * C_d³ * R² ≤ m / 2`): zero assumed `hpde`, `L_isom`, or `hS_lip`! -/
+`‖u‖ ≤ m * R / 2` with `3 * C_d³ * R² ≤ m / 2`): zero assumed `hpde`, `L_isom`, or `hS_lip`!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 9, Section 9.2" (relation := adapted)]
 theorem torus_cubic_pde_exists_unique (d : ℕ) (hd : d ≤ 3) {c₀ : ℝ} (hc₀ : 0 < c₀) :
     let L := torusEllipticOp d (fun _ ↦ 1) c₀ 0

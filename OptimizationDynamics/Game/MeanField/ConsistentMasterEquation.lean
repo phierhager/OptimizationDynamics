@@ -46,6 +46,8 @@ Resolves both audit gaps identified in `OptimizationDynamics.Game.MeanField.Gene
      explicit `Hμμ(μ, y, z) = -(hessW (y - z) + hessW (z - y))` and **zero** arbitrary `hessTr_W`.
 -/
 
+set_option linter.style.longFile 1600
+
 @[expose] public section
 
 noncomputable section
@@ -145,7 +147,8 @@ lemma euclTrace_smul_id {d : ℕ} (r : ℝ) :
 /-- **Characteristic reduction for consistent master equations (`arXiv:1509.02505`).**
 Evaluating an idiosyncratic (`ν₀ = 0`, `ν ≥ 0`) consistent master-equation solution along a weak
 Fokker–Planck flow driven by `-gradHam t y (∇_x U(t, y, m t))` yields an exact solution
-`u(t, x) := U(t, x, m t)` of `IsCoupledHJBFokkerPlanck`. -/
+`u(t, x) := U(t, x, m t)` of `IsCoupledHJBFokkerPlanck`.
+Adapted from [carmonadelarue2018]; differs from the cited statement in formalization scope. -/
 @[main_result, cite carmonadelarue2018
   "Theorem 5.99 (Consistent master equation characteristic reduction)" (relation := adapted)]
 theorem consistent_master_induces_coupled_hjb_fp {d : ℕ} {T ν : ℝ}
@@ -214,7 +217,8 @@ theorem consistent_master_induces_coupled_hjb_fp {d : ℕ} {T ν : ℝ}
 Unlike `GeneralMasterEquation.master_equation_uniqueness_of_monotone`, this theorem takes
 `IsConsistentMasterEquationSolution` hypotheses directly, constructs the induced coupled
 HJB–Fokker–Planck systems via `consistent_master_induces_coupled_hjb_fp`, and concludes equality
-of the induced population flows on `[0, T]` and a.e.-equality of feedback gradients. -/
+of the induced population flows on `[0, T]` and a.e.-equality of feedback gradients.
+Adapted from [lasry2007]; differs from the cited statement in formalization scope. -/
 @[main_result, cite lasry2007
   "Uniqueness of consistent master equation solutions under monotonicity" (relation := adapted)]
 theorem consistent_master_uniqueness_of_monotone {d : ℕ} {T ν : ℝ} (hT : 0 < T)
@@ -364,7 +368,8 @@ theorem consistent_master_value_unique_along_flow {E : Type*} {T : ℝ} (hT : 0 
 Whenever two consistent master-equation solutions induce characteristic forward–backward
 processes `(X₁, Y₁, Z₁)` and `(X₂, Y₂, Z₂)` solving the same Peng–Wu monotone coupled
 multidimensional FBSDE `D`, `MultiFBSDEContinuation.multi_fbsde_monotone_uniqueness` yields
-global uniqueness of `X, Y, Z` and `Y₀` on any finite horizon `T : ℝ≥0`. -/
+global uniqueness of `X, Y, Z` and `Y₀` on any finite horizon `T : ℝ≥0`.
+Adapted; differs from [pengwu1999] in formalization scope. -/
 @[main_result, cite pengwu1999
   "Theorem 2.6 (Characteristic FBSDE uniqueness bridge for master equations)"
   (relation := adapted)]
@@ -444,7 +449,8 @@ private lemma laplacian_half_norm_sub_sq'' {d : ℕ} (m₀ x : EuclideanSpace �
 /-- **Constructive consistent multidimensional viscous + common-noise LQ master equation.**
 For ANY `d : ℕ`, `T ≥ 0`, `ν ≥ 0`, `ν₀ ≥ 0`, `c ≥ 0`, and `α ≤ 1`, constructs the exact closed-form
 solution satisfying `IsConsistentMasterEquationSolution` with verified `DyG = 0`,
-`DxG = (K - A) • id`, and `Hμμ = (A - 2K + M) • id`. -/
+`DxG = (K - A) • id`, and `Hμμ = (A - 2K + M) • id`.
+Adapted from [carmonadelarue2018]; differs from the cited statement in formalization scope. -/
 @[main_result, cite carmonadelarue2018
   "Section 3.3.3 (Consistent LQ common-noise master equation)" (relation := adapted)]
 theorem consistent_multidim_viscous_common_noise_master_exists {d : ℕ} {T ν ν₀ c α : ℝ}
@@ -715,7 +721,8 @@ Upgrades `GeneralMasterEquation.nonlinear_potential_master_solution` by removing
 `hessTr_W` argument entirely: given a `C^{2,1}` pairwise interaction kernel `W`, `Hμμ` is
 verified directly as `-(hessW (y - z) + hessW (z - y))` via
 `hasSecondOrderHilbertLionsAt_interactionEnergy`, and `DyG` is verified via dominated
-differentiation under the integral sign. -/
+differentiation under the integral sign.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010
   "Section 4.4.1 (Consistent nonlinear Cole-Hopf master coupling)" (relation := adapted)]
 theorem consistent_nonlinear_potential_master_solution {d : ℕ} {T ν ν₀ : ℝ}
@@ -888,7 +895,7 @@ Upgrades `consistent_master_uniqueness_of_monotone`: under strict Lasry–Lions 
 strict Hamiltonian convexity, not only do the induced population flows agree on `[0, T]` and
 the feedback gradients agree a.e., but if the two values satisfy the same terminal condition and
 zero relative time derivative along the common flow, then `U₁ t x (m₁ t) = U₂ t x (m₂ t)`
-everywhere on `Icc 0 T`. -/
+everywhere on `Icc 0 T`. Adapted; differs from [lasry2007] in formalization scope. -/
 @[main_result, cite lasry2007
   "Mean field game uniqueness (flow, gradient, and value)" (relation := adapted)]
 theorem consistent_master_uniqueness_value_eq {d : ℕ} {T ν : ℝ} (hT : 0 < T)
@@ -1032,7 +1039,8 @@ solution `U(t, x, μ) = ⟨a₀, x⟩ + (G_{ν₀(T-t)} * φ)(meanVec μ - (T-t)
 of `IsConsistentMasterEquationSolution` with:
 - **`F ≡ 0`** (ZERO manufactured running cost!),
 - **`G(μ, x) = ⟨a₀, x⟩ + φ(meanVec μ)`**,
-- uniformly bounded `‖gU‖ ≤ φ.bound₁` and verified **non-constant** `‖Hμμ‖ ≤ φ.bound₂`! -/
+- uniformly bounded `‖gU‖ ≤ φ.bound₁` and verified **non-constant** `‖Hμμ‖ ≤ φ.bound₂`!
+Adapted; differs from [carmonadelarue2018] in formalization scope. -/
 @[main_result, cite carmonadelarue2018
   "Vol. II, Ch. 5 (Non-LQ general-Hamiltonian F=0 common-noise master equation)"
   (relation := adapted)]

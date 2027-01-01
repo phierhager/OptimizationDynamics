@@ -559,7 +559,8 @@ private theorem aeval_eq_zero_of_coeff_zero {a : TruncTensor N d} (ha : IsAugIde
   rw [map_mul, map_pow, Polynomial.aeval_X, tPow_eq_zero_of_isAugIdeal ha, zero_mul]
 
 /-- **Exact exponential addition law** for commuting elements of the augmentation ideal:
-`tExp a * tExp b = tExp (a + b)`. -/
+`tExp a * tExp b = tExp (a + b)`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991 "Chapter 3, Exponential law in truncated tensor algebra"
   (relation := adapted)]
 theorem tExp_comm_add {a b : TruncTensor N d}
@@ -646,7 +647,8 @@ theorem tExp_mul_tExp_neg {a : TruncTensor N d} (ha : IsAugIdeal a) :
   · intro h; exact absurd (mem_range.mpr (Nat.zero_lt_succ N)) h
 
 /-- **Truncated exponential–logarithm identity:** `tExp (tLog u) = 1 + u` for every `u` in the
-augmentation ideal (`u_0 = 0`), proved directly from `PowerSeries.subst_exp_log`. -/
+augmentation ideal (`u_0 = 0`), proved directly from `PowerSeries.subst_exp_log`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Chapter 3, Truncated exponential–logarithm bijection" (relation := adapted)]
 theorem tExp_tLog {u : TruncTensor N d} (hu : IsAugIdeal u) :
@@ -665,7 +667,8 @@ theorem tExp_tLog {u : TruncTensor N d} (hu : IsAugIdeal u) :
   exact sub_eq_zero.mp heq
 
 /-- **Truncated logarithm–exponential identity:** `tLog (tExp a - 1) = a` for every `a` in the
-augmentation ideal (`a_0 = 0`), proved directly from `PowerSeries.subst_log_exp_sub_one`. -/
+augmentation ideal (`a_0 = 0`), proved directly from `PowerSeries.subst_log_exp_sub_one`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Chapter 3, Truncated logarithm–exponential bijection" (relation := adapted)]
 theorem tLog_tExp {a : TruncTensor N d} (ha : IsAugIdeal a) :
@@ -813,7 +816,8 @@ private theorem foldl_tMul (init : TruncTensor N d) (vs : List (Fin d → ℝ)) 
     rw [ih (init * segSigN v), ih (1 * segSigN v), one_mul, mul_assoc]
 
 /-- **Chen's Identity at Arbitrary Truncation Depth `N`:**
-`pathSigN (γ₁ ++ γ₂) = pathSigN γ₁ * pathSigN γ₂` for ALL piecewise-linear paths `γ₁, γ₂`. -/
+`pathSigN (γ₁ ++ γ₂) = pathSigN γ₁ * pathSigN γ₂` for ALL piecewise-linear paths `γ₁, γ₂`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Chapter 3, Chen's identity for depth-N truncated signatures" (relation := adapted)]
 theorem sigN_append (γ₁ γ₂ : List (Fin d → ℝ)) :
@@ -823,7 +827,8 @@ theorem sigN_append (γ₁ γ₂ : List (Fin d → ℝ)) :
   rfl
 
 /-- **Path reversal gives the exact group inverse at every depth `N`:**
-`pathSigN γ * pathSigN (γ.reverse.map Neg.neg) = 1`. -/
+`pathSigN γ * pathSigN (γ.reverse.map Neg.neg) = 1`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Chapter 3, Reversal inverse identity for path signatures" (relation := adapted)]
 theorem sigN_mul_reverse_neg (γ : List (Fin d → ℝ)) :

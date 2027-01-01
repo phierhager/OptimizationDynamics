@@ -177,7 +177,8 @@ theorem minTime_eq_zero_iff (x v : ℝ) : minTime x v = 0 ↔ x = 0 ∧ v = 0 :=
       exact ⟨by linarith, rfl⟩
   · rintro ⟨rfl, rfl⟩; simp [minTime, switchFun]
 
-/-- **Global continuity of the minimum-time function `T*(x, v)` on `ℝ²`!** -/
+/-- **Global continuity of the minimum-time function `T*(x, v)` on `ℝ²`!**
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998
   "Chapter 8, Continuity of the double-integrator minimum-time function" (relation := adapted)]
 theorem continuous_minTime : Continuous (Function.uncurry minTime) := by
@@ -214,7 +215,8 @@ def IsDoubleIntTraj (T : ℝ) (x v u : ℝ → ℝ) : Prop :=
 /-- **Exact bang-bang optimal synthesis for `σ(x₀, v₀) ≥ 0`:**
 play `u = -1` on `[0, t_s)` and `u = +1` on `[t_s, T*]` where
 `t_s = v₀ + √(x₀ + v₀²/2) = (T* + v₀) / 2`. The explicit trajectory hits **`(0, 0)`** at exact
-time **`T*(x₀, v₀)`** with **at most one switch**! -/
+time **`T*(x₀, v₀)`** with **at most one switch**!
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998
   "Chapter 8, Optimal bang-bang synthesis for the double integrator" (relation := adapted)]
 theorem double_integrator_synthesis_pos {x₀ v₀ : ℝ} (hσ : 0 ≤ switchFun x₀ v₀) :
@@ -291,7 +293,8 @@ theorem double_integrator_synthesis_pos {x₀ v₀ : ℝ} (hσ : 0 ≤ switchFun
 /-- **Exact Global Time-Optimality Lower Bound (`σ ≥ 0`):**
 NO admissible trajectory `x' = v, v' = u`, `|u(t)| ≤ 1` steering `(x₀, v₀)` to `(0, 0)` can arrive
 in time `T < T*(x₀, v₀)`! (Direct exact phase-plane parabola proof via
-`v(t) ≥ max (v₀ - t) (t - T)`!) -/
+`v(t) ≥ max (v₀ - t) (t - T)`!)
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998
   "Chapter 8, Global time-optimality of double-integrator bang-bang control" (relation := adapted)]
 theorem double_integrator_time_lower_pos {T x₀ v₀ : ℝ} {x v u : ℝ → ℝ}
@@ -375,7 +378,8 @@ theorem double_integrator_time_lower_pos {T x₀ v₀ : ℝ} {x v u : ℝ → �
 
 /-- **Exact Global Time-Optimality on ALL of `ℝ²`!**
 By exact negation symmetry `(x, v, u) ↦ (-x, -v, -u)`, **`T*(x₀, v₀) ≤ T`** for every admissible
-trajectory steering ANY `(x₀, v₀) ∈ ℝ²` to `(0, 0)`. -/
+trajectory steering ANY `(x₀, v₀) ∈ ℝ²` to `(0, 0)`.
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998
   "Chapter 8, Global minimum-time lower bound on R^2" (relation := adapted)]
 theorem double_integrator_global_optimal {T x₀ v₀ : ℝ} {x v u : ℝ → ℝ}
@@ -558,7 +562,8 @@ theorem double_integrator_adjoint_affine (px₀ pv₀ t : ℝ) :
 /-- **Exact `C^{0,1/2}` cusp along the switching curve `Γ_- \ {0}` (Cannarsa–Sinestrari):**
 for every `v > 0` and every `h ≥ 0`,
 `T*(-v²/2 + h, v) - T*(-v²/2, v) = 2 * √h` — proving `T*` is neither differentiable nor
-locally Lipschitz along `Γ \ {0}`! -/
+locally Lipschitz along `Γ \ {0}`!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010
   "Chapter 10, Exact square-root cusp of the double-integrator minimum time" (relation := adapted)]
 theorem minTime_cusp_on_switch {v h : ℝ} (hv : 0 < v) (hh : 0 ≤ h) :
@@ -578,7 +583,8 @@ theorem minTime_cusp_on_switch {v h : ℝ} (hv : 0 < v) (hh : 0 ≤ h) :
 for `x' = v, v' = -x + u` (`|u| ≤ 1`), the adjoint system `p_x' = p_v, p_v' = -p_x` has exact
 solution `(p_x(t), p_v(t)) = (-cos t, sin t)`, whose switching function `p_v(t) = sin t` strictly
 alternates sign at `t_k = (k + ½) π` for ALL `k : ℕ` — proving real eigenvalues are strictly
-necessary for Feldbaum's `n - 1 = 1` switching bound! -/
+necessary for Feldbaum's `n - 1 = 1` switching bound!
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998
   "Chapter 8, Arbitrarily many switches for the harmonic oscillator" (relation := adapted)]
 theorem harmonic_osc_many_switches (t : ℝ) (k : ℕ) :

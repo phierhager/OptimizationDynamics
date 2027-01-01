@@ -1313,7 +1313,8 @@ private lemma galerkin_step_exists (E : EvolutionTriple V H)
 on an arbitrary separable Gelfand triple `E : EvolutionTriple V H` (zero symmetry assumption,
 zero time-differentiability assumption on `a(t)`).
 
-Adapts [evans2010], §7.1.2 Theorems 1–3, and [brezis2011], Ch. 10. -/
+Adapts [evans2010], §7.1.2 Theorems 1–3, and [brezis2011], Ch. 10.
+Adapted; differs from [evans2010] in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 7, Section 7.1.2 (Faedo–Galerkin existence)"
   (relation := adapted)]
 theorem faedo_galerkin_exists (E : EvolutionTriple V H)
@@ -1616,7 +1617,8 @@ theorem faedo_galerkin_exists (E : EvolutionTriple V H)
   exact ⟨u, hweak_pass, henergy_u⟩
 
 /-- **Backward Adjoint Parabolic Existence Theorem** via time reversal `t ↦ T - t` and
-transpose bilinear form `a*(t)(u, v) := a(T - t)(v, u)`. -/
+transpose bilinear form `a*(t)(u, v) := a(T - t)(v, u)`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 7, Section 7.1.2 (Adjoint parabolic evolution)"
   (relation := adapted)]
 theorem faedo_galerkin_adjoint_exists (E : EvolutionTriple V H)
@@ -1727,7 +1729,8 @@ theorem faedo_galerkin_adjoint_exists (E : EvolutionTriple V H)
 omit [TopologicalSpace.SeparableSpace V] in
 /-- **Exact Energy Equality and Continuous-Dependence Stability** for Bochner-regular
 parabolic solutions on any Gelfand triple `E : EvolutionTriple V H` (directly reusing
-`nonautonomous_parabolic_energy_le` from `LionsMagenesTrace`). -/
+`nonautonomous_parabolic_energy_le` from `LionsMagenesTrace`).
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 7, Section 7.1.2 (Parabolic energy identity & uniqueness)"
   (relation := adapted)]
 theorem parabolic_energy_equality_and_stability (E : EvolutionTriple V H)

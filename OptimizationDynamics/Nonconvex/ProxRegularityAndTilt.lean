@@ -169,7 +169,8 @@ private lemma mem_limitingSubdiff_iff_mem_weakSubdifferentialOn
     exact hsub.2 y (mem_univ y)
 
 /-- **Every globally `ρ`-weakly convex real function is prox-regular** at every point of its
-weak subdifferential, for every `ε > 0`. -/
+weak subdifferential, for every `ε > 0`.
+Adapted from [drusvyatskiy2019]; differs from the cited statement in formalization scope. -/
 @[main_result, cite drusvyatskiy2019 "Section 2, weak convexity implies prox-regularity"
   (relation := adapted)]
 theorem isProxRegularAt_of_isWeaklyConvexOn {f : H → ℝ} {ρ ε : ℝ} {x₀ v₀ : H}
@@ -274,7 +275,8 @@ theorem frechetSecondOrderSubdiff_subset_secondOrderSubdiff
 
 /-- Coderivative regularity bound for the second-order subdifferential of a function whose
 limiting subdifferential is metrically regular at `(x₀, v₀)` (reusing
-`mordukhovich_coderivative_necessary` from `Prox/MetricRegularityCoderivative.lean`). -/
+`mordukhovich_coderivative_necessary` from `Prox/MetricRegularityCoderivative.lean`).
+Ref: [mordukhovich2006]. -/
 @[main_result, cite mordukhovich2006 "Theorem 1.54, coderivative criterion for ∂f"]
 theorem norm_le_of_mem_secondOrderSubdiff_of_metricRegular
     {f : H → EReal} {x₀ v₀ : H} {κ : ℝ} (hκ : 0 < κ)

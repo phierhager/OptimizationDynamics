@@ -209,7 +209,7 @@ private lemma hasDerivAt_det_one_add_smul_at {d : ℕ} (A : Matrix (Fin d) (Fin 
 
 /-- **Jacobi / Euler determinant derivative formula**:
 for every `A : Matrix (Fin d) (Fin d) ℝ`,
-`(d / dt)|_{t = 0} det (1 + t • A) = trace A`. -/
+`(d / dt)|_{t = 0} det (1 + t • A) = trace A`. Ref: [sokolowski1992]. -/
 @[main_result, cite sokolowski1992 "Section 2.11, Derivative of the Jacobian determinant"]
 theorem hasDerivAt_det_one_add_smul {d : ℕ} (A : Matrix (Fin d) (Fin d) ℝ) :
     HasDerivAt (fun t : ℝ ↦ (1 + t • A).det) (Matrix.trace A) 0 := by
@@ -574,7 +574,8 @@ omit [NormedSpace ℝ E] [ProperSpace E] [FiniteDimensional ℝ E] in
 /-- **Topological derivative of a volume integral** (Sokołowski–Żochowski 1999):
 for an open set `Ω` with `x₀ ∈ Ω` and an integrable function `g : E → ℝ` continuous at `x₀`,
 the functional `J(S) = ∫ x in S, g x ∂μ` has topological derivative `-g x₀` at `x₀`
-whenever every small closed ball `B̄_ε(x₀)` has positive finite `μ`-measure. -/
+whenever every small closed ball `B̄_ε(x₀)` has positive finite `μ`-measure.
+Ref: [sokolowski1992]. -/
 @[main_result, cite sokolowski1992 "Topological derivative of volume integrals"]
 theorem topological_derivative_volume_integral
     (μ : Measure E) {Ω : Set E} (hΩ : IsOpen Ω) {x₀ : E} (hx₀ : x₀ ∈ Ω)
@@ -654,5 +655,7 @@ theorem topological_derivative_nonneg_of_min
   exact div_nonneg (sub_nonneg.mpr hε) ENNReal.toReal_nonneg
 
 end TopologicalDerivative
+
+attribute [nolint defsWithUnderscore] perturbMap_homeomorph
 
 end OptimizationDynamics.OptimalControl.HadamardShape

@@ -129,7 +129,7 @@ theorem benamou_brenier_dual_le {m w a b : ℝ} (hm : 0 < m) (hcone : a + b ^ 2 
 if two MFG solutions `(m₁, p₁)` and `(m₂, p₂)` satisfy the duality cancellation identity
 `∑_x (f(m₁ x) - f(m₂ x)) (m₁ x - m₂ x) + ∑_x (m₁ x * D(p₂ x, p₁ x) + m₂ x * D(p₁ x, p₂ x)) = 0`
 with `m₁, m₂ ≥ 0`, nonnegative Hamiltonian Bregman divergence `D ≥ 0`, and strictly increasing
-coupling `f`, then **`m₁ = m₂` identically**! -/
+coupling `f`, then **`m₁ = m₂` identically**! Ref: [lasry2007]. -/
 @[main_result, cite lasry2007 "Theorem 2.4 (Lasry–Lions uniqueness of density)"]
 theorem lasry_lions_density_unique {X : Type*} [Fintype X]
     {f : ℝ → ℝ} (hf_mono : StrictMono f)
@@ -161,7 +161,8 @@ theorem lasry_lions_density_unique {X : Type*} [Fintype X]
     linarith
 
 /-- **Lasry–Lions (2007) momentum/gradient uniqueness**: on regions where `m₁ > 0` and
-`D(p₂, p₁) = 0 ↔ p₁ = p₂`, the duality cancellation identity forces **`p₁ = p₂`**! -/
+`D(p₂, p₁) = 0 ↔ p₁ = p₂`, the duality cancellation identity forces **`p₁ = p₂`**!
+Ref: [lasry2007]. -/
 @[main_result, cite lasry2007 "Theorem 2.4 (Lasry–Lions uniqueness of gradient)"]
 theorem lasry_lions_value_unique {X : Type*} [Fintype X]
     {f : ℝ → ℝ} (hf_mono : StrictMono f)

@@ -139,7 +139,7 @@ theorem interior_global_invade_pos {A : Matrix ι ι ℝ} {p : ι → ℝ}
 /-- **Maynard Smith–Price local invasion barrier** (Hofbauer–Sigmund Thm. 6.4.1):
 every ESS `p*` on a finite strategy set admits `δ > 0` such that `qᵀ A q < p*ᵀ A q` for all
 `q ∈ Δ(ι)` with `0 < ‖q - p*‖ < δ`. -/
-@[main_result, folklore]
+@[main_result, folklore, nolint unusedArguments]
 theorem exists_ball_invade_pos [Nonempty ι] {A : Matrix ι ι ℝ} {p : ι → ℝ}
     (hp : IsESS A p) :
     ∃ δ > 0, ∀ q ∈ simplex ι, q ≠ p → ‖q - p‖ < δ →

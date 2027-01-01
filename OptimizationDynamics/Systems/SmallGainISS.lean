@@ -87,7 +87,8 @@ lemma isClassK_max {γ₁ γ₂ : ℝ → ℝ} (h₁ : IsClassK γ₁) (h₂ : I
 
 /-- **Exact symmetry of the nonlinear small-gain condition**:
 for ANY nondecreasing functions `γ₁, γ₂` on `[0, ∞)` with `γ₁ 0 = γ₂ 0 = 0`,
-`(∀ s > 0, γ₁ (γ₂ s) < s) ↔ (∀ s > 0, γ₂ (γ₁ s) < s)`. -/
+`(∀ s > 0, γ₁ (γ₂ s) < s) ↔ (∀ s > 0, γ₂ (γ₁ s) < s)`.
+Adapted from [sontag1995]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1995 "Section 2" (relation := adapted)]
 theorem small_gain_comm {γ₁ γ₂ : ℝ → ℝ}
     (hm₁ : MonotoneOn γ₁ (Ici 0)) (hm₂ : MonotoneOn γ₂ (Ici 0))
@@ -115,7 +116,8 @@ section JiangTeelPraly
 /-- **Jiang–Teel–Praly (1994) nonlinear max-form ISS small-gain bound**:
 if `γ₁, γ₂` are nondecreasing on `[0, ∞)` with `∀ s > 0, γ₁ (γ₂ s) < s` and
 `s₁ ≤ max b₁ (γ₁ s₂)`, `s₂ ≤ max b₂ (γ₂ s₁)` (all nonnegative), then
-`s₁ ≤ max b₁ (γ₁ b₂)` and `s₂ ≤ max b₂ (γ₂ b₁)`. -/
+`s₁ ≤ max b₁ (γ₁ b₂)` and `s₂ ≤ max b₂ (γ₂ b₁)`.
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998 "Chapter 5" (relation := adapted)]
 theorem jtp_nonlinear_uniform_bound {γ₁ γ₂ : ℝ → ℝ}
     (hm₁ : MonotoneOn γ₁ (Ici 0)) (hm₂ : MonotoneOn γ₂ (Ici 0))
@@ -155,7 +157,8 @@ theorem jtp_nonlinear_uniform_bound {γ₁ γ₂ : ℝ → ℝ}
 /-- **Exact asymptotic Picard convergence of the JTP small-gain iteration**:
 for continuous nondecreasing `γ₁, γ₂` with `∀ s > 0, γ₁ (γ₂ s) < s`, the sequence
 `B 0 = B₀`, `B (k + 1) = max uStar (γ₁ (γ₂ (B k)))` converges monotonically to `uStar`
-whenever `0 ≤ uStar ≤ B₀`. -/
+whenever `0 ≤ uStar ≤ B₀`.
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998 "Chapter 5" (relation := adapted)]
 theorem jtp_picard_tendsto_gain {γ₁ γ₂ : ℝ → ℝ}
     (hc₁ : ContinuousOn γ₁ (Ici 0)) (hc₂ : ContinuousOn γ₂ (Ici 0))
@@ -212,7 +215,8 @@ section NetworkSmallGain
 for any nonnegative gain matrix `Γ : Matrix (Fin n) (Fin n) ℝ` admitting a strictly positive
 scaling vector `s : Fin n → ℝ` with `∀ i j, Γ i j * s j < s i`, any nonnegative vector `x`
 satisfying `∀ i, x i ≤ max (b i) (sup_j Γ i j * x j)` obeys the exact weighted gain bound
-`∀ i, x i ≤ s i * max_j (b j / s j)`. -/
+`∀ i, x i ≤ s i * max_j (b j / s j)`.
+Adapted from [khalil2002]; differs from the cited statement in formalization scope. -/
 @[main_result, cite khalil2002 "Chapter 5" (relation := adapted)]
 theorem drw_network_max_small_gain {n : ℕ} (hn : 0 < n)
     {Γ : Matrix (Fin n) (Fin n) ℝ}
@@ -259,7 +263,8 @@ theorem drw_network_max_small_gain {n : ℕ} (hn : 0 < n)
 
 /-- **Additive row-sum `n`-system network small-gain bound**:
 if `∀ i j, 0 ≤ Γ i j`, `∀ i, ∑_j Γ i j ≤ ρ < 1`, and `∀ i, x i ≤ b i + ∑_j Γ i j * x j`,
-then `∀ i, x i ≤ B / (1 - ρ)` where `∀ j, b j ≤ B`. -/
+then `∀ i, x i ≤ B / (1 - ρ)` where `∀ j, b j ≤ B`.
+Adapted from [khalil2002]; differs from the cited statement in formalization scope. -/
 @[main_result, cite khalil2002 "Chapter 5" (relation := adapted)]
 theorem drw_network_sum_small_gain {n : ℕ} (hn : 0 < n)
     {Γ : Matrix (Fin n) (Fin n) ℝ} {x b : Fin n → ℝ} {ρ B : ℝ}
@@ -290,7 +295,8 @@ section ExamplesAndCounterexamples
 
 /-- **Nonlinear sublinear small-gain example** (`γ₁(s) = √s`, `γ₂(s) = s`):
 satisfies strict small-gain `√s < s` for all `s > 1`, yielding the global bound
-`s₁ ≤ max 1 (max b₁ √b₂)`. -/
+`s₁ ≤ max 1 (max b₁ √b₂)`.
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998 "Chapter 5" (relation := adapted)]
 theorem nonlinear_sqrt_small_gain {s₁ s₂ b₁ b₂ : ℝ}
     (hs₁ : 0 ≤ s₁) (_hs₂ : 0 ≤ s₂) (hb₂ : 0 ≤ b₂)
@@ -320,7 +326,8 @@ theorem nonlinear_sqrt_small_gain {s₁ s₂ b₁ b₂ : ℝ}
 
 /-- **Critical small-gain boundary `γ₁ γ₂ = 1` destroys GAS**:
 the constant nonzero vector `(γ₁, 1)` solves `x₁' = -x₁ + γ₁ x₂, x₂' = -x₂ + γ₂ x₁`
-identically for ALL `t ∈ ℝ`. -/
+identically for ALL `t ∈ ℝ`.
+Adapted from [khalil2002]; differs from the cited statement in formalization scope. -/
 @[main_result, cite khalil2002 "Chapter 5" (relation := adapted)]
 theorem linear_small_gain_critical_fails_gas {γ₁ γ₂ : ℝ} (hcrit : γ₁ * γ₂ = 1) :
     let x₁ : ℝ → ℝ := fun _ ↦ γ₁
@@ -335,7 +342,8 @@ theorem linear_small_gain_critical_fails_gas {γ₁ γ₂ : ℝ} (hcrit : γ₁ 
 
 /-- **Supercritical small-gain violation `γ₁ γ₂ > 1` produces exponential blow-up**:
 with `λ = √(γ₁ γ₂) - 1 > 0`, the explicit orbit `x₁(t) = √γ₁ exp(λ t)`, `x₂(t) = √γ₂ exp(λ t)`
-solves `x₁' = -x₁ + γ₁ x₂, x₂' = -x₂ + γ₂ x₁` exactly and diverges to `+∞`. -/
+solves `x₁' = -x₁ + γ₁ x₂, x₂' = -x₂ + γ₂ x₁` exactly and diverges to `+∞`.
+Adapted from [khalil2002]; differs from the cited statement in formalization scope. -/
 @[main_result, cite khalil2002 "Chapter 5" (relation := adapted)]
 theorem linear_small_gain_supercritical_blowup {γ₁ γ₂ : ℝ}
     (hγ₁ : 0 < γ₁) (hγ₂ : 0 < γ₂) (hsup : 1 < γ₁ * γ₂) :

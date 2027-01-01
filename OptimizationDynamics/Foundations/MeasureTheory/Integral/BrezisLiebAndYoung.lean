@@ -65,7 +65,8 @@ namespace OptimizationDynamics.Foundations.MeasureTheory.BrezisLiebAndYoung
 
 /-- Sharp elementary `p`-power perturbation inequality for ALL `0 < p < ∞` and any normed
 additive commutative group `E`:
-`∀ ε > 0, ∃ C ≥ 0, ∀ a b : E, |‖a + b‖ ^ p - ‖a‖ ^ p| ≤ ε * ‖a‖ ^ p + C * ‖b‖ ^ p`. -/
+`∀ ε > 0, ∃ C ≥ 0, ∀ a b : E, |‖a + b‖ ^ p - ‖a‖ ^ p| ≤ ε * ‖a‖ ^ p + C * ‖b‖ ^ p`.
+Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 4 (Brezis–Lieb elementary inequality)"]
 theorem brezis_lieb_elem_ineq {E : Type*} [NormedAddCommGroup E]
     {p ε : ℝ} (hp : 0 < p) (hε : 0 < ε) :
@@ -184,7 +185,7 @@ private lemma enorm_rpow_eq_ofReal {E : Type*} [NormedAddCommGroup E] {p : ℝ} 
 /-- **Brezis–Lieb Lemma (1983), strong residual form**:
 for any measure space `(α, μ)`, any normed additive commutative group `E`, any `0 < p < ∞`,
 and any sequence `f : ℕ → α → E` converging a.e. to `g` with `⨆ n, ∫⁻ x, ‖f n x‖ₑ ^ p ∂μ < ⊤`:
-`∫ x, |‖f n x‖ ^ p - ‖f n x - g x‖ ^ p - ‖g x‖ ^ p| ∂μ → 0`. -/
+`∫ x, |‖f n x‖ ^ p - ‖f n x - g x‖ ^ p - ‖g x‖ ^ p| ∂μ → 0`. Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 4 (Brezis–Lieb lemma, residual form)"]
 theorem brezis_lieb_diff_tendsto_zero {α E : Type*} [MeasurableSpace α] {μ : Measure α}
     [NormedAddCommGroup E] {p : ℝ} (hp : 0 < p)
@@ -326,7 +327,7 @@ theorem brezis_lieb_diff_tendsto_zero {α E : Type*} [MeasurableSpace α] {μ : 
 
 /-- **Brezis–Lieb Lemma (1983)**: for any measure space `(α, μ)`, any normed additive
 commutative group `E`, any `0 < p < ∞`, and any `L^p`-bounded sequence `f n → g` a.e.:
-`∫ x, ‖f n x‖ ^ p ∂μ - ∫ x, ‖f n x - g x‖ ^ p ∂μ → ∫ x, ‖g x‖ ^ p ∂μ`. -/
+`∫ x, ‖f n x‖ ^ p ∂μ - ∫ x, ‖f n x - g x‖ ^ p ∂μ → ∫ x, ‖g x‖ ^ p ∂μ`. Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 4 (Brezis–Lieb lemma)"]
 theorem brezis_lieb {α E : Type*} [MeasurableSpace α] {μ : Measure α}
     [NormedAddCommGroup E] {p : ℝ} (hp : 0 < p)
@@ -397,7 +398,7 @@ theorem brezis_lieb {α E : Type*} [MeasurableSpace α] {μ : Measure α}
 /-- **Generalized Radon–Riesz / Scheffé Theorem in `L^p` for ALL `0 < p < ∞`** (including
 non-Banach `0 < p < 1` and arbitrary normed additive commutative groups `E`):
 if `f n → g` a.e. and `∫⁻ x, ‖f n x‖ₑ ^ p ∂μ → ∫⁻ x, ‖g x‖ₑ ^ p ∂μ < ⊤`, then
-`∫⁻ x, ‖f n x - g x‖ₑ ^ p ∂μ → 0`. -/
+`∫⁻ x, ‖f n x - g x‖ₑ ^ p ∂μ → 0`. Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 4 (Generalized Radon–Riesz / Scheffe theorem)"]
 theorem radon_riesz_lp_of_ae_tendsto {α E : Type*} [MeasurableSpace α] {μ : Measure α}
     [NormedAddCommGroup E] {p : ℝ} (hp : 0 < p)
@@ -567,7 +568,8 @@ private lemma minkowski_lintegral_le_of_isFinite_measurable {α β : Type*}
 
 /-- **Minkowski's Integral Inequality** for arbitrary `SFinite` measures `μ`, `ν` and ALL
 `1 ≤ p < ∞`:
-`(∫⁻ x, (∫⁻ y, F x y ∂ν) ^ p ∂μ) ^ (1 / p) ≤ ∫⁻ y, (∫⁻ x, F x y ^ p ∂μ) ^ (1 / p) ∂ν`. -/
+`(∫⁻ x, (∫⁻ y, F x y ∂ν) ^ p ∂μ) ^ (1 / p) ≤ ∫⁻ y, (∫⁻ x, F x y ^ p ∂μ) ^ (1 / p) ∂ν`.
+Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 4 (Minkowski integral inequality)"]
 theorem minkowski_lintegral_le {α β : Type*}
     [MeasurableSpace α] [MeasurableSpace β] {μ : Measure α} {ν : Measure β}
@@ -714,12 +716,14 @@ private lemma lintegral_three_factor_holder {α : Type*} [MeasurableSpace α] (�
 /-- **Young's Convolution Inequality on Arbitrary Unimodular Measurable Groups**
 (non-abelian, arbitrary `SFinite` left- and inverse-invariant measure `μ`, **all `p, q, r : ℝ≥0∞`**
 with `1 ≤ p, 1 ≤ q, 1 ≤ r, p⁻¹ + q⁻¹ = 1 + r⁻¹`):
-`eLpNorm (fun x ↦ ∫⁻ y, f (x * y⁻¹) * g y ∂μ) r μ ≤ eLpNorm f p μ * eLpNorm g q μ`. -/
+`eLpNorm (fun x ↦ ∫⁻ y, f (x * y⁻¹) * g y ∂μ) r μ ≤ eLpNorm f p μ * eLpNorm g q μ`.
+Ref: [brezis2011]. -/
 @[to_additive young_convolution_lintegral_add_le
   /-- **Young's Convolution Inequality on Arbitrary Additive Unimodular Measurable Groups**
   (non-abelian, arbitrary `SFinite` left- and neg-invariant measure `μ`, **all `p, q, r : ℝ≥0∞`**
   with `1 ≤ p, 1 ≤ q, 1 ≤ r, p⁻¹ + q⁻¹ = 1 + r⁻¹`):
-  `eLpNorm (fun x ↦ ∫⁻ y, f (x + (-y)) * g y ∂μ) r μ ≤ eLpNorm f p μ * eLpNorm g q μ`. -/,
+  `eLpNorm (fun x ↦ ∫⁻ y, f (x + (-y)) * g y ∂μ) r μ ≤ eLpNorm f p μ * eLpNorm g q μ`.
+Ref: [brezis2011]. -/,
   main_result, cite brezis2011 "Chapter 4 (Young convolution inequality on groups)"]
 theorem young_convolution_lintegral_le {G : Type*} [Group G] [MeasurableSpace G]
     [MeasurableMul₂ G] [MeasurableInv G] {μ : Measure G}
@@ -1014,9 +1018,11 @@ theorem young_convolution_lintegral_le {G : Type*} [Group G] [MeasurableSpace G]
 /-- **Bochner-norm Young's Convolution Inequality on Arbitrary Unimodular Measurable Groups**:
 for any normed space `E` over `ℝ`, any strongly measurable `f : G → E`, measurable `g : G → ℝ`,
 and any `1 ≤ p, q, r ≤ ∞` with `p⁻¹ + q⁻¹ = 1 + r⁻¹`:
-`eLpNorm (fun x ↦ ∫ y, g y • f (x * y⁻¹) ∂μ) r μ ≤ eLpNorm f p μ * eLpNorm g q μ`. -/
+`eLpNorm (fun x ↦ ∫ y, g y • f (x * y⁻¹) ∂μ) r μ ≤ eLpNorm f p μ * eLpNorm g q μ`.
+Ref: [brezis2011]. -/
 @[to_additive young_convolution_norm_add_le
-  /-- **Bochner-norm Young's Convolution Inequality on Arbitrary Additive Unimodular Groups**. -/,
+  /-- **Bochner-norm Young's Convolution Inequality on Arbitrary Additive Unimodular Groups**.
+Ref: [brezis2011]. -/,
   main_result, cite brezis2011 "Chapter 4 (Bochner Young convolution inequality)"]
 theorem young_convolution_norm_le {G E : Type*} [Group G] [MeasurableSpace G]
     [MeasurableMul₂ G] [MeasurableInv G] {μ : Measure G}

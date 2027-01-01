@@ -57,12 +57,16 @@ section ReferenceElement
 
 /-- Reference `P₂` Lagrange basis functions at nodes `0, 1/2, 1`. -/
 def phi0 (ξ : ℝ) : ℝ := (1 - ξ) * (1 - 2 * ξ)
+/-- Quadratic Lagrange bubble basis function `4ξ(1 - ξ)` on `[0, 1]`. -/
 def phi1 (ξ : ℝ) : ℝ := 4 * ξ * (1 - ξ)
+/-- Quadratic Lagrange endpoint basis function `ξ(2ξ - 1)` on `[0, 1]`. -/
 def phi2 (ξ : ℝ) : ℝ := ξ * (2 * ξ - 1)
 
 /-- Derivatives of the reference `P₂` Lagrange basis functions. -/
 def phi0' (ξ : ℝ) : ℝ := 4 * ξ - 3
+/-- Derivative of `phi1`. -/
 def phi1' (ξ : ℝ) : ℝ := 4 - 8 * ξ
+/-- Derivative of `phi2`. -/
 def phi2' (ξ : ℝ) : ℝ := 4 * ξ - 1
 
 /-- Basis vector `φ : Fin 3 → ℝ → ℝ`. -/

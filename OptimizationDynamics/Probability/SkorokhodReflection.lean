@@ -143,7 +143,8 @@ theorem skReg_continuous {y : ℝ≥0 → ℝ} (hy : Continuous y) : Continuous 
     linarith
 
 /-- **Complementarity (flat-off property):** if `skRefl y u > 0` for all `u ∈ [s, t]`
-(`s ≤ t`), then `skReg y t = skReg y s`. -/
+(`s ≤ t`), then `skReg y t = skReg y s`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 3.6.14 (Flat-off complementarity of the 1D Skorokhod regulator)"
   (relation := adapted)]
@@ -190,7 +191,8 @@ theorem skReg_minimal {y k' : ℝ≥0 → ℝ} (hk'_mono : Monotone k') (hk'0 : 
 
 /-- **Exact uniqueness of the 1D Skorokhod problem** (Karatzas–Shreve Thm. 3.6.14):
 any pair `(y + k', k')` with `k'` continuous, nondecreasing, `k' 0 = 0`, `y + k' ≥ 0`,
-and satisfying the flat-off condition equals `(skRefl y, skReg y)` identically. -/
+and satisfying the flat-off condition equals `(skRefl y, skReg y)` identically.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 3.6.14 (Uniqueness of the 1D Skorokhod reflection problem)" (relation := adapted)]
 theorem skorokhod_unique {y k' : ℝ≥0 → ℝ} (hy : Continuous y) (hk'_cont : Continuous k')
@@ -253,7 +255,8 @@ theorem skorokhod_unique {y k' : ℝ≥0 → ℝ} (hy : Continuous y) (hk'_cont 
 
 /-! ### 2. Exact `1`- and `2`-Lipschitz continuity & sharpness of constant `2` -/
 
-/-- **`1`-Lipschitz continuity of the Skorokhod regulator** in the uniform norm on `[0, t]`. -/
+/-- **`1`-Lipschitz continuity of the Skorokhod regulator** in the uniform norm on `[0, t]`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.6 (1-Lipschitz continuity of the Skorokhod regulator)" (relation := adapted)]
 theorem skReg_one_lipschitz {y₁ y₂ : ℝ≥0 → ℝ} (hy₁ : Continuous y₁) (hy₂ : Continuous y₂)
@@ -276,7 +279,8 @@ theorem skReg_one_lipschitz {y₁ y₂ : ℝ≥0 → ℝ} (hy₁ : Continuous y�
   have h2 := hhalf hy₂ hy₁ fun s hs ↦ by rw [abs_sub_comm]; exact hbd s hs
   linarith
 
-/-- **`2`-Lipschitz continuity of the Skorokhod reflection map** in the uniform norm on `[0, t]`. -/
+/-- **`2`-Lipschitz continuity of the Skorokhod reflection map** in the uniform norm on `[0, t]`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.6 (2-Lipschitz continuity of the Skorokhod reflection map)" (relation := adapted)]
 theorem skRefl_two_lipschitz {y₁ y₂ : ℝ≥0 → ℝ} (hy₁ : Continuous y₁) (hy₂ : Continuous y₂)
@@ -294,7 +298,8 @@ theorem skRefl_two_lipschitz {y₁ y₂ : ℝ≥0 → ℝ} (hy₁ : Continuous y
 /-- **Sharpness of the Lipschitz constant `2`:**
 for `y₁(t) = if t ≤ 1 then -t else min 1 (2 t - 3)` and `y₂(t) = 0`, we have
 `y₁, y₂` continuous, `y₁ 0 = y₂ 0 = 0`, `∀ t, |y₁ t - y₂ t| ≤ 1`, and
-**`|skRefl y₁ 2 - skRefl y₂ 2| = 2`**. -/
+**`|skRefl y₁ 2 - skRefl y₂ 2| = 2`**.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.6 (Sharpness of the Lipschitz constant 2 for Skorokhod reflection)"
   (relation := adapted)]
@@ -342,7 +347,8 @@ theorem skRefl_sharp_constant_two :
 /-! ### 3. Half-normal moments of reflected Brownian motion (`|W_t| =^d S_t - W_t`) -/
 
 /-- **Exact first moment of reflected Brownian motion:**
-`∫ |w| ∂gaussianReal 0 t = √(2 t / π)` for all `t : ℝ≥0`. -/
+`∫ |w| ∂gaussianReal 0 t = √(2 t / π)` for all `t : ℝ≥0`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.6 (Exact first moment √(2t/π) of reflected Brownian motion)" (relation := adapted)]
 theorem half_normal_first_moment (t : ℝ≥0) :
@@ -454,7 +460,8 @@ def hrMap2 (q₁ q₂ : ℝ) (y₁ y₂ : ℝ≥0 → ℝ) (k : (ℝ≥0 → ℝ
   (fun t ↦ skReg (fun s ↦ y₁ s - q₁ * k.2 s) t,
    fun t ↦ skReg (fun s ↦ y₂ s - q₂ * k.1 s) t)
 
-/-- **Harrison–Reiman two-step contraction** with exact factor `q₁ * q₂` on `[0, T]`. -/
+/-- **Harrison–Reiman two-step contraction** with exact factor `q₁ * q₂` on `[0, T]`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.6 (Harrison–Reiman two-step contraction for 2D oblique reflection)"
   (relation := adapted)]
@@ -518,7 +525,8 @@ theorem hrMap2_two_step_contraction {q₁ q₂ : ℝ} (hq₁ : 0 ≤ q₁) (hq�
 
 /-- **Sharp counterexample — non-uniqueness of oblique reflection at `ρ(Q) = 1`:**
 for `q₁ = q₂ = 1` and `y₁ = y₂ = 0`, EVERY constant pair `(c, c)` with `c ≥ 0` is a fixed
-point of `hrMap2 1 1 0 0`! -/
+point of `hrMap2 1 1 0 0`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.6 (Non-uniqueness of 2D oblique reflection when ρ(Q) = 1)" (relation := adapted)]
 theorem hrMap2_nonunique_at_one {c : ℝ} (hc : 0 ≤ c) :

@@ -64,7 +64,8 @@ lemma lpNormIcc_nonneg (a b p : ℝ) (f : ℝ → ℝ) : 0 ≤ lpNormIcc a b p f
 
 /-- **Sharp 1D Morrey–Hölder inequality** (`W^{1,p}(a, b) ↪ C^{0, 1 - 1/p}([a, b])`):
 for `1 < p < ∞` and `x, y ∈ [a, b]`,
-`|u y - u x| ≤ |y - x| ^ (1 - 1 / p) * lpNormIcc a b p du`. -/
+`|u y - u x| ≤ |y - x| ^ (1 - 1 / p) * lpNormIcc a b p du`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 8.2, 1D Morrey–Sobolev embedding"
   (relation := adapted)]
 theorem w1p1D_morrey_holder_le {a b p : ℝ} (hp : 1 < p) {u du : ℝ → ℝ}
@@ -180,7 +181,8 @@ theorem w1p1D_linfty_le {a b p : ℝ} (hab : a ≤ b) (hp : 1 < p) {u du : ℝ �
   exact Real.rpow_le_rpow (sub_nonneg.mpr hx.1) (by linarith [hx.2]) hα
 
 /-- **1D `W^{1,p}_0` Poincaré inequality** (`1 < p < ∞`): if `u a = 0`, then
-`lpNormIcc a b p u ≤ (b - a) * lpNormIcc a b p du`. -/
+`lpNormIcc a b p u ≤ (b - a) * lpNormIcc a b p du`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 8.13, 1D W^{1,p}_0 Poincaré inequality"
   (relation := adapted)]
 theorem w1p1D_poincare_le {a b p : ℝ} (hab : a ≤ b) (hp : 1 < p) {u du : ℝ → ℝ}
@@ -223,7 +225,8 @@ theorem w1p1D_poincare_le {a b p : ℝ} (hab : a ≤ b) (hp : 1 < p) {u du : ℝ
 /-- **1D Rellich–Kondrachov compact embedding** (`W^{1,p}(a, b) ↪ C([a, b])` for `1 < p < ∞`):
 any family `u : ι → ℝ → ℝ` with weak derivatives `du` satisfying `|u i a| ≤ R` and
 `lpNormIcc a b p (du i) ≤ R` has compact closure in `C(Icc a b, ℝ)` (and hence every sequence has
-a uniformly convergent subsequence on `[a, b]`). -/
+a uniformly convergent subsequence on `[a, b]`).
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 8.8, 1D Rellich–Kondrachov compact embedding"
   (relation := adapted)]
 theorem w1p1D_rellich_kondrachov_compact {ι : Type*} {a b p R : ℝ}

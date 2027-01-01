@@ -80,10 +80,13 @@ theorem supNorm_add_le {S : Type*} [Fintype S] [Nonempty S] (f g : S → ℝ) :
 /-- Finite discounted MDP with reward `r(s, a)`, transition kernel `P(s' | s, a)`, and
 discount factor `γ`. -/
 structure DiscMDP (S : Type*) (A : S → Type*) [Fintype S] [∀ s, Fintype (A s)] where
+  /-- Stage reward function. -/
   reward : (s : S) → A s → ℝ
+  /-- Transition probability kernel. -/
   trans : (s : S) → A s → S → ℝ
   trans_nonneg : ∀ s a s', 0 ≤ trans s a s'
   trans_sum : ∀ s a, ∑ s' : S, trans s a s' = 1
+  /-- Discount factor. -/
   gamma : ℝ
   gamma_nonneg : 0 ≤ gamma
   gamma_lt_one : gamma < 1

@@ -127,7 +127,8 @@ omit [CompleteSpace H] in
 /-- **Higher-order smoothing for abstract analytic semigroups**:
 for any `IsAnalyticSemigroup S M C_A ω`, `n ≥ 1`, `t > 0`, and `x ∈ H`, the iterated
 generator satisfies `S(t) x ∈ D(A^n)` with
-`‖A^n S(t) x‖ ≤ (n * C_A * exp(ω * t / n) / t)^n * ‖x‖`. -/
+`‖A^n S(t) x‖ ≤ (n * C_A * exp(ω * t / n) / t)^n * ‖x‖`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 2, Theorem 6.13" (relation := adapted)]
 theorem isAnalyticSemigroup_iter_bound {S : C0Semigroup ℝ H} {M C_A ω : ℝ}
     (hS : IsAnalyticSemigroup S M C_A ω) {n : ℕ} (hn : 1 ≤ n)
@@ -355,7 +356,8 @@ omit [CompleteSpace H] in
 /-- **Sharp analytic fractional-power smoothing theorem**:
 for any self-adjoint nonnegative diagonal generator (`∀ k, 0 ≤ lam k`), any `t > 0`,
 any `α > 0`, and any `x ∈ H`, we have `S(t) x ∈ D((-A)^α)` and
-`‖(-A)^α S(t) x‖ ≤ (α * exp(-1)) ^ α / t ^ α * ‖x‖`. -/
+`‖(-A)^α S(t) x‖ ≤ (α * exp(-1)) ^ α / t ^ α * ‖x‖`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 2, Theorem 6.13" (relation := adapted)]
 theorem diagSemigroup_analytic_smoothing (e : HilbertBasis ℕ ℝ H) (lam : ℕ → ℝ)
     (hlam : ∀ k, 0 ≤ lam k) {α t : ℝ} (hα : 0 < α) (ht : 0 < t) (x : H) :
@@ -398,7 +400,8 @@ theorem diagSemigroup_analytic_smoothing (e : HilbertBasis ℕ ℝ H) (lam : ℕ
 
 omit [CompleteSpace H] in
 /-- **Higher-order integer smoothing**: for all `t > 0`, `n : ℕ`, and `x ∈ H`,
-`S(t) x ∈ D((-A)^n)` with `‖(-A)^n S(t) x‖ ≤ (n! / t^n) * ‖x‖`. -/
+`S(t) x ∈ D((-A)^n)` with `‖(-A)^n S(t) x‖ ≤ (n! / t^n) * ‖x‖`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 2, Theorem 6.13" (relation := adapted)]
 theorem diagSemigroup_pow_smoothing (e : HilbertBasis ℕ ℝ H) (lam : ℕ → ℝ)
     (hlam : ∀ k, 0 ≤ lam k) (n : ℕ) {t : ℝ} (ht : 0 < t) (x : H) :
@@ -442,7 +445,8 @@ theorem diagSemigroup_pow_smoothing (e : HilbertBasis ℕ ℝ H) (lam : ℕ → 
 
 omit [CompleteSpace H] in
 /-- **Every nonnegative self-adjoint diagonal semigroup is analytic** with sharp constants
-`M = 1`, `C_A = exp(-1)`, `ω = 0`. -/
+`M = 1`, `C_A = exp(-1)`, `ω = 0`.
+Adapted from [engel2000]; differs from the cited statement in formalization scope. -/
 @[main_result, cite engel2000 "Chapter II, Theorem 4.6" (relation := adapted)]
 theorem diagSemigroup_isAnalyticSemigroup (e : HilbertBasis ℕ ℝ H) (lam : ℕ → ℝ)
     (hlam : ∀ k, 0 ≤ lam k) :
@@ -573,7 +577,8 @@ omit [CompleteSpace H] in
 /-- **De Simon (1964) Hilbert-space `L²` maximal parabolic regularity energy identity**:
 for any self-adjoint dissipative operator `A` on a real Hilbert space `H` (`⟪A x, x⟫ ≤ 0`)
 and any classical solution of `u'(t) - A u(t) = f(t)` on `[0, T]` with `u(0) = 0`,
-`∫₀ᵀ ‖u'(t)‖² dt + ∫₀ᵀ ‖A u(t)‖² dt ≤ ∫₀ᵀ ‖f(t)‖² dt`. -/
+`∫₀ᵀ ‖u'(t)‖² dt + ∫₀ᵀ ‖A u(t)‖² dt ≤ ∫₀ᵀ ‖f(t)‖² dt`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 4" (relation := adapted)]
 theorem maximal_regularity_hilbert_energy {T : ℝ} (hT : 0 ≤ T)
     {u u' Au f : ℝ → H}
@@ -612,7 +617,8 @@ theorem maximal_regularity_hilbert_energy {T : ℝ} (hT : 0 ≤ T)
 
 omit [CompleteSpace H] in
 /-- **Sharp `L²` maximal parabolic regularity bound** (`C = √2`):
-`(∫₀ᵀ ‖u'‖²)^{1/2} + (∫₀ᵀ ‖A u‖²)^{1/2} ≤ √2 · (∫₀ᵀ ‖f‖²)^{1/2}`. -/
+`(∫₀ᵀ ‖u'‖²)^{1/2} + (∫₀ᵀ ‖A u‖²)^{1/2} ≤ √2 · (∫₀ᵀ ‖f‖²)^{1/2}`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 4" (relation := adapted)]
 theorem maximal_regularity_hilbert_l2 {T : ℝ} (hT : 0 ≤ T)
     {u u' Au f : ℝ → H}
@@ -647,7 +653,8 @@ theorem maximal_regularity_hilbert_l2 {T : ℝ} (hT : 0 ≤ T)
 /-- **Perturbation stability of `L²` maximal parabolic regularity**:
 if `u' - (A + B) u = f` satisfies the unperturbed bound `U' + A_n ≤ 2 (F + B_n)` with
 relative `A`-bound `B_n ≤ η A_n + K U` (`0 ≤ η < 1 / 2`), then
-`U' + A_n ≤ (2 / (1 - 2 η)) * (F + K * U)`. -/
+`U' + A_n ≤ (2 / (1 - 2 η)) * (F + K * U)`.
+Adapted from [engel2000]; differs from the cited statement in formalization scope. -/
 @[main_result, cite engel2000 "Chapter III" (relation := adapted)]
 theorem maximal_regularity_perturbation {U' A_n B_n F U η K : ℝ}
     (hη_nn : 0 ≤ η) (hη_lt : η < 1 / 2)
@@ -670,7 +677,8 @@ section DirichletLaplacian1D
 
 /-- **Concrete 1D Dirichlet Laplacian analytic semigroup on `ℓ²(ℕ, ℝ)`**:
 eigenvalues `λ_k = (k + 1)² ≥ 1` generate an analytic semigroup with sharp exponential decay
-`‖S(t)‖ ≤ exp(-t)` and smoothing `‖A S(t)‖ ≤ exp(-1) / t`. -/
+`‖S(t)‖ ≤ exp(-t)` and smoothing `‖A S(t)‖ ≤ exp(-1) / t`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 2, Theorem 6.13" (relation := adapted)]
 theorem dirichletLaplacian1D_isAnalyticSemigroup :
     let e : HilbertBasis ℕ ℝ (lp (fun _ : ℕ ↦ ℝ) 2) :=

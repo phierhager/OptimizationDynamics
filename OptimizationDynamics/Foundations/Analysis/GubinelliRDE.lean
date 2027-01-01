@@ -89,7 +89,8 @@ def IsGubinelliRDESol {d : ℕ} {a b α : ℝ} (RP : RoughPathN d a b α)
 /-- **Self-mapping invariance of the Picard operator `ℳ`** (Friz–Hairer Thm. 8.3, Step 1):
 if `σ_k` are uniformly bounded `C_b^2` vector fields (`|σ_k| ≤ M₀`, `|σ_k'| ≤ M₁`, `σ_k'` is
 `M₂`-Lipschitz) and `(Y, σ(Y)) ∈ 𝒟_X^{2α}([a, b])`, then **`(ℳ Y, σ(Y)) ∈ 𝒟_X^{2α}([a, b])`**
-with explicit remainder constant! -/
+with explicit remainder constant!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991 "Chapter 3, Self-mapping of Gubinelli RDE Picard map"
   (relation := adapted)]
 theorem rdePicard_isControlledRP {d : ℕ} {a b α : ℝ} {RP : RoughPathN d a b α}
@@ -171,7 +172,8 @@ theorem rdePicard_isControlledRP {d : ℕ} {a b α : ℝ} {RP : RoughPathN d a b
 /-- **Explicit short-time Picard contraction bound** for the difference of two RDE Picard maps
 `ℳ(Y) - ℳ(Z)` in the uniform norm on `[a, b]`:
 given a `3α` sewing bound `C_Δ * sup |Y - Z|` on the difference of their Gubinelli germs,
-`|(ℳ Y t - ℳ Z t) - (y₁ - y₂)| ≤ C_tot * (b - a)^α * sup |Y - Z|`! -/
+`|(ℳ Y t - ℳ Z t) - (y₁ - y₂)| ≤ C_tot * (b - a)^α * sup |Y - Z|`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991 "Chapter 3, Contraction estimate for Gubinelli RDEs"
   (relation := adapted)]
 theorem rdePicard_diff_le {d : ℕ} {a b α : ℝ} {RP : RoughPathN d a b α}
@@ -303,7 +305,8 @@ theorem rdePicard_diff_le {d : ℕ} {a b α : ℝ} {RP : RoughPathN d a b α}
 /-- **Itô–Lyons Continuous Dependence & Uniqueness Corollary:**
 if two Gubinelli RDE solutions `Y, Z` satisfy a contraction inequality
 `D ≤ |y₁ - y₂| + q * D` with `q ≤ 1/2` (where `D = sup_{t ∈ [a, b]} |Y t - Z t|`), then
-**`∀ t ∈ [a, b], |Y t - Z t| ≤ 2 * |y₁ - y₂|`** — and in particular **`y₁ = y₂ ⇒ Y = Z`**! -/
+**`∀ t ∈ [a, b], |Y t - Z t| ≤ 2 * |y₁ - y₂|`** — and in particular **`y₁ = y₂ ⇒ Y = Z`**!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991 "Chapter 3, Uniqueness and stability of Gubinelli RDEs"
   (relation := adapted)]
 theorem gubinelli_rde_stability_of_contraction {a b y₁ y₂ q D : ℝ} {Y Z : ℝ → ℝ}
@@ -358,7 +361,8 @@ def linRDEGerm {m : ℕ} (A : Fin 2 → Matrix (Fin m) (Fin m) ℝ)
 /-- **Exact Lie-bracket formula for the pure Lévy-area linear RDE germ:**
 for ANY `A : Fin 2 → Matrix (Fin m) (Fin m) ℝ` driven by `pureAreaRP c` (`X ≡ 0`,
 `𝕏_{st} = (t - s) * c * J`), the Gubinelli germ reduces identically to
-**`(t - s) * c • ([A 1, A 0] *ᵥ Y s)`**! -/
+**`(t - s) * c • ([A 1, A 0] *ᵥ Y s)`**!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991 "Chapter 3, Lie bracket drift from pure Levy area"
   (relation := adapted)]
 theorem pureArea_linear_germ_eq {m : ℕ} (A : Fin 2 → Matrix (Fin m) (Fin m) ℝ)
@@ -382,7 +386,8 @@ theorem pureArea_linear_rde_commuting {m : ℕ} (A : Fin 2 → Matrix (Fin m) (F
 /-- **Exact closed-form solution of the pure-area linear RDE for ALL matrices `A₀, A₁`:**
 for `B := c • [A 1, A 0]`, the matrix exponential trajectory `Y(t) = exp(t • B) *ᵥ y₀`
 satisfies the **exact** rough integral equation (coordinatewise via `SewingLemma.sewingGerm`!)
-`∫_s^t (A Y_r)_j d(pureAreaRP c)_r = Y(t)_j - Y(s)_j` for all `0 ≤ s ≤ t ≤ 1`! -/
+`∫_s^t (A Y_r)_j d(pureAreaRP c)_r = Y(t)_j - Y(s)_j` for all `0 ≤ s ≤ t ≤ 1`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Chapter 3, Exact exponential Lie-bracket solution of pure-area RDE" (relation := adapted)]
 theorem pureArea_linear_rde_exact {m : ℕ} (A : Fin 2 → Matrix (Fin m) (Fin m) ℝ)
@@ -558,7 +563,8 @@ theorem heisenberg_bracket_sq_zero :
 /-- **Explicit closed-form Heisenberg pure-area drift:**
 for `B = c • [A₁, A₀] = -c E_{02}` (nilpotent of index 2),
 `exp(t • B) *ᵥ y₀ = (y₀ 0 - c * t * y₀ 2, y₀ 1, y₀ 2)` — a nonzero linear drift in coordinate `0`
-generated solely by the Lévy area `c` while the trace path `X ≡ 0`! -/
+generated solely by the Lévy area `c` while the trace path `X ≡ 0`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991 "Chapter 3, Heisenberg nilpotent pure-area drift"
   (relation := adapted)]
 theorem heisenberg_pure_area_drift (c t : ℝ) (y₀ : Fin 3 → ℝ) :

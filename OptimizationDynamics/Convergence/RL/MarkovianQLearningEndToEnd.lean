@@ -48,6 +48,7 @@ namespace OptimizationDynamics.RL.MarkovianQLearningEndToEnd
 
 section Helpers
 
+@[nolint unusedArguments]
 private lemma stronglyMeasurable_pNorm {Ω ι : Type*} [Fintype ι] [Nonempty ι]
     {m : MeasurableSpace Ω} {p : ℝ} {x : Ω → ι → ℝ}
     (hx : ∀ i, StronglyMeasurable[m] fun ω ↦ x ω i) :
@@ -75,6 +76,7 @@ private lemma stronglyMeasurable_pNormGrad {Ω ι : Type*} [Fintype ι] [Nonempt
   rw [heq]
   exact stronglyMeasurable_const.ite hzero hbody
 
+@[nolint unusedArguments]
 private lemma condExp_sum_ae_eq {Ω ι : Type*} {m m0 : MeasurableSpace Ω} {μ : Measure Ω}
     [IsFiniteMeasure μ] (s : Finset ι) (f : ι → Ω → ℝ)
     (hint : ∀ i ∈ s, Integrable (f i) μ) :
@@ -140,7 +142,8 @@ theorem poisson_martingale_orth_of_condExp {Ω ι : Type*} [Fintype ι] [Nonempt
 `[srikant2019]`).**
 Chains `markovian_sa_poisson_expectation_recursion` directly across `t : ℕ` under the explicit
 step-size condition `2 * α * (p - 1) * (1 + γ d^(1/p))² ≤ 1 - γ d^(1/p)`, eliminating the
-unproved `hrec` hypothesis from `markovian_sa_constant_step_bound`. -/
+unproved `hrec` hypothesis from `markovian_sa_constant_step_bound`.
+Adapted from [srikant2019]; differs from the cited statement in formalization scope. -/
 @[main_result,
   convergence (problem := discountedMDP) (algorithm := robbinsMonro) (mode := inExpectation)
     (rate := "O((1 - αρ)^T + α (p σ² + p τ_mix C_m) / ρ)"),
@@ -235,7 +238,8 @@ theorem markovian_sa_end_to_end_constant_step_bound {Ω ι 𝒳 : Type*} [Measur
 /-- **End-to-end diminishing-step Markovian tabular Q-learning (`15.11`, `[srikant2019]`).**
 Instantiates `p = max 2 (4 * log |S × A| / (1 - γ))` and chains
 `markovian_sa_poisson_expectation_recursion` directly across `t : ℕ` for `α_t = h / (t + t₀)`,
-eliminating the `hrec` hypothesis from `markovian_q_learning_mean_sq_convergence`. -/
+eliminating the `hrec` hypothesis from `markovian_q_learning_mean_sq_convergence`.
+Adapted from [srikant2019]; differs from the cited statement in formalization scope. -/
 @[main_result,
   convergence (problem := discountedMDP) (algorithm := robbinsMonro) (mode := inExpectation)
     (rate := "O(h² (p σ² + p τ_mix C_m) / (T + t₀))"),
@@ -409,7 +413,8 @@ row-stochastic matrix `K : Matrix S S ℝ`, and a bounded Lipschitz drift `g : E
 (`‖g v s‖ ≤ σ_g`, `‖g u s - g v s‖ ≤ L_g * ‖u - v‖`), constructs the unique invariant
 probability `π`, the stationary mean `F v = ∑ s, π s • g v s`, and a measurable, uniformly
 bounded, uniformly Lipschitz vector Poisson potential `b : E → S → E` solving
-`b v s - ∫ y, b v y ∂(toKernel hK s) = g v s - F v`. -/
+`b v s - ∫ y, b v y ∂(toKernel hK s) = g v s - F v`.
+Adapted from [srikant2019]; differs from the cited statement in formalization scope. -/
 @[main_result, cite srikant2019 "Section 2, vector Poisson solution on finite ergodic chains"
   (relation := adapted),
   convergence (problem := strongMinty) (algorithm := robbinsMonro) (mode := lastIterate)]
@@ -555,7 +560,8 @@ theorem exists_vector_poisson_of_irreducible {E S : Type*}
 `[srikant2019]`).**
 Eliminates both `hrec` and the supplied Poisson potential `b` / invariant distribution `π` by
 composing `exists_vector_poisson_of_irreducible` with
-`markovian_sa_poisson_const_step_mean_square_le`. -/
+`markovian_sa_poisson_const_step_mean_square_le`.
+Adapted; differs from [srikant2019] in formalization scope. -/
 @[main_result,
   cite srikant2019 "Theorem 7, irreducible finite-chain Markovian SA" (relation := adapted),
   convergence (problem := strongMinty) (algorithm := robbinsMonro) (mode := lastIterate)
@@ -610,7 +616,8 @@ theorem markovian_sa_irreducible_const_step_le {E S : Type*}
 `[srikant2019]`).**
 Eliminates `hrec`, the supplied Poisson potential `b`, and the invariant distribution `π` by
 composing `exists_vector_poisson_of_irreducible` with
-`markovian_sa_poisson_diminishing_mean_square_le`. -/
+`markovian_sa_poisson_diminishing_mean_square_le`.
+Adapted; differs from [srikant2019] in formalization scope. -/
 @[main_result, cite srikant2019 "Theorem 7, diminishing-step irreducible finite-chain Markovian SA"
   (relation := adapted),
   convergence (problem := strongMinty) (algorithm := robbinsMonro) (mode := lastIterate)

@@ -277,7 +277,8 @@ noncomputable def genNonlinMasterData (m d : ℕ) (T : ℝ≥0)
     exact memLp_const _
 
 /-- Exact `IsPengWuMonotone` proof for the general nonlinear family `genNonlinMasterData`
-with monotonicity constant `1 - |c| * L_φ > 0` for **arbitrary `m, d : ℕ`, `T : ℝ≥0`, `σ₀`**! -/
+with monotonicity constant `1 - |c| * L_φ > 0` for **arbitrary `m, d : ℕ`, `T : ℝ≥0`, `σ₀`**!
+Ref: [pengwu1999]. -/
 @[main_result, cite pengwu1999 "Section 2 (General non-LQ Peng–Wu monotonicity)"]
 theorem genNonlinMasterData_isPengWuMonotone (m d : ℕ) (T : ℝ≥0)
     (κ c L_φ : ℝ) (hκ : 0 ≤ κ) (hL : 0 ≤ L_φ) (hstrict : |c| * L_φ < 1)
@@ -307,7 +308,8 @@ noncomputable def nonlinearMasterData (m d : ℕ) (T : ℝ≥0) :
   genNonlinMasterData m d T 1 (1 / 2) 1 zero_le_one zero_le_one
     (fun _ ↦ Real.sin) (fun _ a b ↦ by simpa using Real.abs_sin_sub_sin_le a b) (fun _ _ ↦ 0)
 
-/-- Exact `IsPengWuMonotone` proof for `nonlinearMasterData` with `μ₁ = 1/2, β₁ = 1/2`. -/
+/-- Exact `IsPengWuMonotone` proof for `nonlinearMasterData` with `μ₁ = 1/2, β₁ = 1/2`.
+Ref: [pengwu1999]. -/
 @[main_result, cite pengwu1999 "Section 2 (Non-LQ Peng–Wu monotonicity)"]
 theorem nonlinearMasterData_isPengWuMonotone (m d : ℕ) (T : ℝ≥0) :
     IsPengWuMonotone (nonlinearMasterData m d T) (1 / 2) (1 / 2) := by
@@ -355,7 +357,8 @@ theorem masterDecouplingY0_spec {m d : ℕ} {T : ℝ≥0}
   set h6 := Classical.choose_spec h5
   exact ⟨_, _, _, _, _, _, Classical.choose_spec h6⟩
 
-/-- **Unconditional existence & uniqueness for the `nonlinearMasterData` benchmark**. -/
+/-- **Unconditional existence & uniqueness for the `nonlinearMasterData` benchmark**.
+Ref: [pengwu1999]. -/
 @[main_result, cite pengwu1999 "Theorem 2.6 (Non-LQ master FBSDE well-posedness)"]
 theorem nonlinearMaster_existsUnique_multiWiener (m d : ℕ) {T : ℝ≥0}
     {x₀ : MWPath m → MultiState d} (hx₀_sm : StronglyMeasurable[MWFilt m 0] x₀)
@@ -378,7 +381,8 @@ theorem nonlinearMaster_existsUnique_multiWiener (m d : ℕ) {T : ℝ≥0}
     (nonlinearMasterData m d T) (nonlinearMasterData_isPengWuMonotone m d T) hx₀_sm hx₀_mem
 
 /-- **Unconditional existence & uniqueness for the general nonlinear family `genNonlinMasterData`**
-(all `m, d : ℕ`, `T : ℝ≥0`, `κ ≥ 0`, `σ₀`, and any `L_φ`-Lipschitz `φ` with `|c| * L_φ < 1`). -/
+(all `m, d : ℕ`, `T : ℝ≥0`, `κ ≥ 0`, `σ₀`, and any `L_φ`-Lipschitz `φ` with `|c| * L_φ < 1`).
+Ref: [pengwu1999]. -/
 @[main_result, cite pengwu1999 "Theorem 2.6 (General non-LQ master FBSDE well-posedness)"]
 theorem genNonlinMaster_existsUnique_multiWiener (m d : ℕ) {T : ℝ≥0}
     (κ c L_φ : ℝ) (hκ : 0 ≤ κ) (hL : 0 ≤ L_φ) (hstrict : |c| * L_φ < 1)
@@ -515,7 +519,7 @@ private lemma diff_backward_ae_eq (hW : IsOrthogonalFilteredBrownian W ℱ μ) {
 
 /-- **Unconditional Peng–Wu Itô duality identity (ZERO `hdual` hypothesis!)**:
 derived directly from `multiItoProduct_expected_eq` for ANY coupled FBSDE data `D` and ANY two
-strong predictable `L²` solutions starting at arbitrary `x₁, x₂ ∈ L²(ℱ₀)`. -/
+strong predictable `L²` solutions starting at arbitrary `x₁, x₂ ∈ L²(ℱ₀)`. Ref: [pengwu1999]. -/
 @[main_result, cite pengwu1999 "Section 2 (Itô duality identity for coupled FBSDEs)"]
 theorem pengWu_ito_duality_identity
     (hW : IsOrthogonalFilteredBrownian W ℱ μ) {T : ℝ≥0}
@@ -731,7 +735,7 @@ theorem pengWu_ito_duality_identity
 
 /-- **Unconditional Lasry–Lions monotonicity & coercive control for ANY Peng–Wu monotone
 decoupling field (ZERO `hdual` hypothesis!)**:
-directly applies `pengWu_ito_duality_identity` and `IsPengWuMonotone`! -/
+directly applies `pengWu_ito_duality_identity` and `IsPengWuMonotone`! Ref: [carmonadelarue2018]. -/
 @[main_result, cite carmonadelarue2018
   "Vol. II, Lemma 5.3.2 (Unconditional monotonicity of the nonlinear decoupling field)"]
 theorem nonlinear_decoupling_lasry_lions_mono
@@ -955,7 +959,7 @@ theorem nonlinear_decoupling_lasry_lions_mono
 /-- **Unconditional global `L²` Lipschitz stability of `x₀ ↦ Y₀(x₀)`**
 for ANY Peng–Wu monotone coupled FBSDE on ANY finite horizon `T : ℝ≥0` (zero `hdual`, zero small-
 horizon restriction!): combines `nonlinear_decoupling_lasry_lions_mono` with
-`multi_bsde_stability_le` and Young's inequality. -/
+`multi_bsde_stability_le` and Young's inequality. Ref: [carmonadelarue2018]. -/
 @[main_result, cite carmonadelarue2018
   "Vol. II, Section 5.3 (Global L² Lipschitz continuity of the nonlinear decoupling field)"]
 theorem master_decoupling_lipschitz_L2

@@ -64,7 +64,8 @@ omit [CompleteSpace U] in
 /-- **Control-to-state stability bounds for non-autonomous linear parabolic PDEs**:
 from `nonautonomous_parabolic_energy_le` with zero initial state `y(0) = 0` and distributed
 control operator `B : U →L[ℝ] StrongDual ℝ V`, yields explicit weighted `L²(0, T; V)` and
-terminal `H` bounds in terms of `∫₀ᵀ e^{-2λr} ‖u r‖_U² dr`. -/
+terminal `H` bounds in terms of `∫₀ᵀ e^{-2λr} ‖u r‖_U² dr`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 7, Section 7.1" (relation := adapted)]
 theorem parabolic_control_to_state_bounds (E : EvolutionTriple V H)
     {T α lam : ℝ} (hT : 0 ≤ T) (hα : 0 < α)
@@ -153,7 +154,8 @@ def parabolicReducedGrad (S : U →L[ℝ] Y) (ST : U →L[ℝ] Z)
     (yd : Y) (yT : Z) (κ α : ℝ) (u : U) : U :=
   S.adjoint (S u - yd) + κ • ST.adjoint (ST u - yT) + α • u
 
-/-- **Exact quadratic expansion of the parabolic tracking cost** at any `u, h ∈ U`. -/
+/-- **Exact quadratic expansion of the parabolic tracking cost** at any `u, h ∈ U`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 5" (relation := adapted)]
 theorem parabolicTrackingCost_exact_expansion (S : U →L[ℝ] Y) (ST : U →L[ℝ] Z)
     (yd : Y) (yT : Z) (κ α : ℝ) (u h : U) :
@@ -180,7 +182,8 @@ theorem parabolicTrackingCost_exact_expansion (S : U →L[ℝ] Y) (ST : U →L[�
 
 /-- **Exact KKT variational inequality characterization** on any convex admissible set `U_ad`:
 for `κ ≥ 0` and `α ≥ 0`, `u* ∈ U_ad` minimizes `J` on `U_ad` if and only if
-`∀ v ∈ U_ad, 0 ≤ ⟪∇J(u*), v - u*⟫_U`. -/
+`∀ v ∈ U_ad, 0 ≤ ⟪∇J(u*), v - u*⟫_U`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 5" (relation := adapted)]
 theorem parabolicTrackingCost_kkt_iff (S : U →L[ℝ] Y) (ST : U →L[ℝ] Z)
     (yd : Y) (yT : Z) {κ α : ℝ} (hκ : 0 ≤ κ) (hα : 0 ≤ α)
@@ -231,7 +234,8 @@ theorem parabolicTrackingCost_kkt_iff (S : U →L[ℝ] Y) (ST : U →L[ℝ] Z)
 /-- **Existence and uniqueness of the optimal parabolic control** for any nonempty closed
 convex admissible set `U_ad ⊆ U`, `κ ≥ 0`, and `α > 0`.
 Constructed via the Hilbert projection theorem onto `U_ad` for the equivalent coercive
-Hessian inner product `G = S* S + κ S_T* S_T + α I`. -/
+Hessian inner product `G = S* S + κ S_T* S_T + α I`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 5" (relation := adapted)]
 theorem parabolicTrackingCost_existsUnique (S : U →L[ℝ] Y) (ST : U →L[ℝ] Z)
     (yd : Y) (yT : Z) {κ α : ℝ} (hκ : 0 ≤ κ) (hα : 0 < α)
@@ -409,7 +413,8 @@ theorem parabolicTrackingCost_existsUnique (S : U →L[ℝ] Y) (ST : U →L[ℝ]
 given the state variation `δy' + A(t) δy = B v` (`δy(0) = 0`) and backward adjoint PDE
 `-p' + A(t)* p = C*(C y - y_d)` (`p(T) = κ (y(T) - y_T)`), `nonautonomous_parabolic_adjoint_duality`
 gives the exact reduced gradient directional derivative:
-`⟪y(T) - y_T, κ δy(T)⟫ + ∫₀ᵀ ⟪C y - y_d, C δy⟫ = ∫₀ᵀ B(v r)(p r) dr`. -/
+`⟪y(T) - y_T, κ δy(T)⟫ + ∫₀ᵀ ⟪C y - y_d, C δy⟫ = ∫₀ᵀ B(v r)(p r) dr`.
+Adapted from [temam1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite temam1997 "Chapter III" (relation := adapted)]
 theorem parabolic_reduced_gradient_adjoint {V H : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
@@ -437,7 +442,8 @@ section BoxAndBangBangAndTikhonov
 
 /-- **Pointwise box-constrained projection characterization** (`α > 0`):
 for `ua ≤ ub`, `u* ∈ [ua, ub]` satisfies `(g + α u*) * (w - u*) ≥ 0` for all `w ∈ [ua, ub]`
-if and only if `u* = max ua (min ub (-(g / α)))`. -/
+if and only if `u* = max ua (min ub (-(g / α)))`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 5" (relation := adapted)]
 theorem parabolic_box_projection_iff {ua ub g α u : ℝ}
     (hbound : ua ≤ ub) (hα : 0 < α) (hu : u ∈ Icc ua ub) :
@@ -489,7 +495,8 @@ theorem parabolic_box_projection_iff {ua ub g α u : ℝ}
 
 /-- **Bang-bang principle for unregularized (`α = 0`) box-constrained parabolic control**:
 at any point where the reduced gradient `p` satisfies `∀ w ∈ [ua, ub], 0 ≤ p * (w - u)`,
-`p < 0` forces `u = ub` and `p > 0` forces `u = ua`. -/
+`p < 0` forces `u = ub` and `p > 0` forces `u = ua`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 5" (relation := adapted)]
 theorem parabolic_bang_bang_of_nonzero_adj {ua ub p u : ℝ}
     (hbound : ua ≤ ub) (hu : u ∈ Icc ua ub)
@@ -509,7 +516,8 @@ omit [InnerProductSpace ℝ U] in
 /-- **Lions Tikhonov regularization bounds** (`α > 0`):
 if `u₀ ∈ U_ad` minimizes `J₀` and `u_α ∈ U_ad` minimizes `J₀(u) + (α / 2) ‖u‖²`, then:
 1. `‖u_α‖ ≤ ‖u₀‖` (if `u₀` is a minimum-norm minimizer or simply optimal with `J₀ u₀ ≤ J₀ u_α`);
-2. `0 ≤ J₀(u_α) - J₀(u₀) ≤ (α / 2) * (‖u₀‖² - ‖u_α‖²) ≤ (α / 2) * ‖u₀‖²`. -/
+2. `0 ≤ J₀(u_α) - J₀(u₀) ≤ (α / 2) * (‖u₀‖² - ‖u_α‖²) ≤ (α / 2) * ‖u₀‖²`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 5" (relation := adapted)]
 theorem lions_tikhonov_bounds {J₀ : U → ℝ} {U_ad : Set U} {u₀ uα : U} {α : ℝ}
     (hα : 0 < α) (hu₀_mem : u₀ ∈ U_ad) (huα_mem : uα ∈ U_ad)
@@ -526,7 +534,8 @@ theorem lions_tikhonov_bounds {J₀ : U → ℝ} {U_ad : Set U} {u₀ uα : U} {
 
 /-- **Strong convergence of Tikhonov-regularized optimal controls (`α → 0⁺`)**:
 in ANY real Hilbert space (without `[FiniteDimensional]`), if `‖u_n‖ ≤ ‖u₀‖` and
-`u_n ⇀ u₀` weakly (`⟪u_n, u₀⟫ → ‖u₀‖²`), then `‖u_n - u₀‖ → 0` strongly. -/
+`u_n ⇀ u₀` weakly (`⟪u_n, u₀⟫ → ‖u₀‖²`), then `‖u_n - u₀‖ → 0` strongly.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 5" (relation := adapted)]
 theorem lions_tikhonov_strong_of_weak {u₀ : U} {u : ℕ → U}
     (hnorm : ∀ n, ‖u n‖ ≤ ‖u₀‖)

@@ -74,6 +74,7 @@ private lemma isClosed_epigraph_of_lsc' {Z : Type*} [TopologicalSpace Z] {φ : Z
   rw [hcompl]
   exact isOpen_iUnion fun q ↦ (hφ.isOpen_preimage q).prod isOpen_Iio
 
+@[nolint unusedArguments]
 private lemma lowerSemicontinuous_potential_w2' {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H] [BorelSpace H]
     [SecondCountableTopology H] (o : H) {V : H → ℝ} (hV : Continuous V)
@@ -160,6 +161,7 @@ private lemma integrable_dist_sq_optimalPlan' {E : Type*} [NormedAddCommGroup E]
     rw [heq, hopt, hcost_eq]
   exact (ENNReal.ofReal_eq_ofReal_iff (integral_nonneg fun _ ↦ sq_nonneg _) (sq_nonneg _)).mp h1
 
+@[nolint unusedArguments]
 private lemma cauchy_schwarz_prob {Ω : Type*} [MeasurableSpace Ω]
     (π : Measure Ω) [IsProbabilityMeasure π]
     {a b : Ω → ℝ} (ha : ∀ ω, 0 ≤ a ω) (hb : ∀ ω, 0 ≤ b ω)
@@ -593,7 +595,8 @@ private lemma convex_subgrad_of_hasFDerivAt {E : Type*} [NormedAddCommGroup E]
 For any `C¹` `κ`-convex (`κ ≥ 0`) nonnegative potential `V : E → ℝ` with quadratic upper bound,
 `μ₀ ∈ P₂(E)`, and `φ : BoundedC2Test E` such that `y ↦ ⟪∇ φ y, ∇ V y⟫` is `K`-Lipschitz,
 the continuum `W₂` EVI gradient flow `U` satisfies the exact weak continuity integral equation
-`(∫ φ d(U t)) - (∫ φ dμ₀) = -∫ s in 0..t, ∫ ⟪∇ φ, ∇ V⟫ d(U s)` for all `t ≥ 0`. -/
+`(∫ φ d(U t)) - (∫ φ dμ₀) = -∫ s in 0..t, ∫ ⟪∇ φ, ∇ V⟫ d(U s)` for all `t ≥ 0`.
+Adapted; differs from [ambrosio2008] in formalization scope. -/
 @[main_result, cite ambrosio2008
   "Chapter 11 (Potential JKO discrete-to-continuous weak continuity limit)" (relation := adapted)]
 theorem potential_jko_limit_integral_continuity {d : ℕ}
@@ -804,7 +807,7 @@ theorem potential_jko_limit_integral_continuity {d : ℕ}
 (`[jordan1998]`, `[ambrosio2008]` Ch. 11).
 When `gradV` is bounded and `L`-Lipschitz, `U := minimizingMovementLimit step μ₀` solves the
 exact weak continuity equation `d/dt ∫ φ d(U t) = -∫ ⟪∇ φ, ∇ V⟫ d(U t)` on `Ioi 0` for every
-`φ : BoundedC2Test E`. -/
+`φ : BoundedC2Test E`. Adapted; differs from [ambrosio2008] in formalization scope. -/
 @[main_result, cite ambrosio2008
   "Chapter 11 (Potential JKO limit solves weak continuity PDE)" (relation := adapted)]
 theorem potential_jko_limit_isWeakContinuity {d : ℕ}
@@ -1030,7 +1033,8 @@ Theorem 5.1).
 For any minimizer `(μ', π)` of the `β`-entropic JKO step (`W₂²/(2τ) + ∫ V + β * Ent`) whose
 first variations along smooth compactly supported perturbations `Φ_ε(y) = y + ε • ζ(y)` satisfy
 optimality `0 ≤ (1/τ) ∫ ⟪y - x, ζ y⟫ dπ + ∫ ⟪∇V y, ζ y⟫ dμ' - β ∫ div ζ y dμ'` for both `ζ` and
-`-ζ`, the exact discrete Fokker–Planck Euler–Lagrange identity holds. -/
+`-ζ`, the exact discrete Fokker–Planck Euler–Lagrange identity holds.
+Adapted; differs from [jordan1998] in formalization scope. -/
 @[main_result, cite jordan1998 "Theorem 5.1 (Entropic JKO discrete Euler-Lagrange equation)"
   (relation := adapted)]
 theorem jko_entropy_euler_lagrange {d : ℕ} {τ β : ℝ} (hτ : 0 < τ)
@@ -1060,7 +1064,8 @@ theorem jko_entropy_euler_lagrange {d : ℕ} {τ β : ℝ} (hτ : 0 < τ)
 /-- **Discrete weak Fokker–Planck estimate for entropic JKO steps (`[jordan1998]`, Theorem 5.1).**
 Choosing `ζ = ∇φ` (`div ζ = Δφ`) in `jko_entropy_euler_lagrange` and applying
 `boundedC2Test_taylor_rem_le` yields the exact `O(W₂²)` weak Fokker–Planck estimate:
-`|(∫ φ dμ') - (∫ φ dμ) + τ * (∫ ⟪∇φ, ∇V⟫ dμ' - β * ∫ Δφ dμ')| ≤ (φ.bound₂ / 2) * ∫ ‖y - x‖² dπ`. -/
+`|(∫ φ dμ') - (∫ φ dμ) + τ * (∫ ⟪∇φ, ∇V⟫ dμ' - β * ∫ Δφ dμ')| ≤ (φ.bound₂ / 2) * ∫ ‖y - x‖² dπ`.
+Adapted; differs from [jordan1998] in formalization scope. -/
 @[main_result, cite jordan1998 "Theorem 5.1 (Discrete weak Fokker-Planck estimate)"
   (relation := adapted)]
 theorem jko_entropy_discrete_fokker_planck {d : ℕ} {τ β : ℝ}

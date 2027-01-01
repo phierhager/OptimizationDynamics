@@ -123,7 +123,8 @@ theorem tanakaMollSecond_conv_eq (g : ℝ → ℝ) {ε : ℝ} (hε : 0 < ε) (y 
   dsimp only; rw [show (y - (y - ε * u)) / ε = u by field_simp [hε.ne']; ring]
 
 /-- **Unconditional approximate-identity limit** for ANY bounded continuous `g : ℝ → ℝ`:
-`∫ a, g a * ((1 / 2) * tanakaMollSecond a ε y) → g y` as `ε → 0⁺`. -/
+`∫ a, g a * ((1 / 2) * tanakaMollSecond a ε y) → g y` as `ε → 0⁺`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.7 (Approximate-identity convergence of the Tanaka mollifier)"
   (relation := adapted)]
@@ -161,7 +162,8 @@ theorem tanakaMollSecond_conv_tendsto {g : ℝ → ℝ} {M : ℝ} (_hM : 0 ≤ M
 /-! ### 2. Unconditional mollified occupation-time formula (Fubini + DCT) -/
 
 /-- **Unconditional mollified occupation-time Fubini identity** for ANY continuous path
-`w : ℝ → ℝ`, `t ≥ 0`, `ε > 0`, and bounded continuous `g : ℝ → ℝ`. -/
+`w : ℝ → ℝ`, `t ≥ 0`, `ε > 0`, and bounded continuous `g : ℝ → ℝ`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.7 (Fubini identity for the mollified occupation-time formula)"
   (relation := adapted)]
@@ -230,7 +232,8 @@ theorem tanaka_moll_occupation_fubini {w g : ℝ → ℝ} {M t ε : ℝ}
 
 /-- **Unconditional mollified occupation-time limit** as `ε → 0⁺` for ANY continuous path
 `w : ℝ → ℝ`, `t ≥ 0`, and bounded continuous `g : ℝ → ℝ`:
-`∫ a, g a * ((1 / 2) * ∫ s in Ioc 0 t, φ_{ε, a}''(w s)) → ∫ s in Ioc 0 t, g (w s)`. -/
+`∫ a, g a * ((1 / 2) * ∫ s in Ioc 0 t, φ_{ε, a}''(w s)) → ∫ s in Ioc 0 t, g (w s)`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 3.7.1 (Occupation-time formula limit for continuous paths)"
   (relation := adapted)]
@@ -308,7 +311,8 @@ theorem tanakaLocalTime_mono_of_limit {a w0 ws wt is it : ℝ} {Ls Lt : ℝ → 
   le_of_tendsto_of_tendsto hls hlt hle
 
 /-- **Exact positive-part Tanaka formula** (from `max y 0 = (y + |y|) / 2`):
-`(W_t - a)⁺ = (W_0 - a)⁺ + ½ ((W_t - W_0) + I_t) + L_t^a`. -/
+`(W_t - a)⁺ = (W_0 - a)⁺ + ½ ((W_t - W_0) + I_t) + L_t^a`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 3.7.1 (Positive-part Tanaka formula)" (relation := adapted)]
 theorem tanaka_posPart_exact (a w0 wt it : ℝ) :
@@ -337,7 +341,8 @@ theorem tanaka_negPart_exact (a w0 wt it : ℝ) :
 
 /-- **Exact Meyer–Tanaka formula for finite convex piecewise-linear functions:**
 for `f(x) = b + c * x + ∑ i ∈ s, d i * |x - a i|`,
-`f(w_t) - f(w_0) = c * (w_t - w_0) + ∑ i ∈ s, d i * I_i + 2 * ∑ i ∈ s, d i * L_t^{a_i}`! -/
+`f(w_t) - f(w_0) = c * (w_t - w_0) + ∑ i ∈ s, d i * I_i + 2 * ∑ i ∈ s, d i * L_t^{a_i}`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 3.7.1 (Meyer–Tanaka formula for convex piecewise-linear functions)"
   (relation := adapted)]
@@ -363,7 +368,8 @@ open MathFin.FilteredIto.CommonProcessGeneral
 
 /-- **Pathwise Occupation-Times Limit on Actual Brownian Motion (`wienerMeasure`):**
 for ANY bounded continuous `g : ℝ → ℝ` and ANY `t : ℝ≥0`, almost every Brownian path `ω` obeys
-`∫ a, g a * ((1 / 2) * ∫ s in (0, t], tanakaMollSecond a ε (ω s)) → ∫ s in (0, t], g (ω s)`. -/
+`∫ a, g a * ((1 / 2) * ∫ s in (0, t], tanakaMollSecond a ε (ω s)) → ∫ s in (0, t], g (ω s)`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 3.7.1 (Pathwise Brownian occupation-time limit on wienerMeasure)"
   (relation := adapted)]
@@ -382,7 +388,8 @@ theorem brownian_occupation_time_pathwise_ae {g : ℝ → ℝ} {M : ℝ}
 /-- **Exact Brownian Occupation-Density Expectation Formula (`wienerMeasure`):**
 links the **ACTUAL** `brownianLocalTime T a t` directly to `∫₀ᵗ g(W_s) ds` for **ANY**
 compactly supported continuous `g : ℝ → ℝ` and `t ≤ T`:
-`2 * ∫ a, g a * E[brownianLocalTime T a t] = E[∫₀ᵗ g(W_s) ds]` (Karatzas–Shreve Cor. 3.7.6)! -/
+`2 * ∫ a, g a * E[brownianLocalTime T a t] = E[∫₀ᵗ g(W_s) ds]` (Karatzas–Shreve Cor. 3.7.6)!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 3.7.1 (Exact Brownian occupation-density identity on wienerMeasure)"
   (relation := adapted)]
@@ -832,7 +839,8 @@ theorem brownian_occupation_density_expectation {T t : ℝ≥0} (htT : t ≤ T)
     exact integral_congr_ae (ae_of_all _ fun a ↦ by dsimp only; rw [integral_const_mul])
   exact tendsto_nhds_unique hlim2 ((tendsto_congr' hfub).mp hlim1)
 
-/-- **Exact positive-part Tanaka formula on actual Brownian motion (`wienerMeasure`).** -/
+/-- **Exact positive-part Tanaka formula on actual Brownian motion (`wienerMeasure`).**
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 3.7.1 (Positive-part Tanaka formula on Brownian motion)" (relation := adapted)]
 theorem tanaka_posPart_brownian (T : ℝ≥0) (a : ℝ) (t : ℝ≥0) (ω : C(ℝ≥0, ℝ)) :

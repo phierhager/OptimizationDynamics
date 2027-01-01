@@ -76,7 +76,8 @@ letting `g := (1 / (vP - vE)) • (‖p - e‖⁻¹ • (p - e))` be `∇_p V = 
 the exact saddle point `uP* = uE* = -‖p - e‖⁻¹ • (p - e)` satisfies:
 1. `⟪g, vP • uP*⟫ ≤ ⟪g, vP • uP⟫` for ALL `‖uP‖ ≤ 1`;
 2. `⟪-g, vE • uE⟫ ≤ ⟪-g, vE • uE*⟫` for ALL `‖uE‖ ≤ 1`;
-3. **Exact Isaacs PDE:** `⟪g, vP • uP*⟫ + ⟪-g, vE • uE*⟫ + 1 = 0`! -/
+3. **Exact Isaacs PDE:** `⟪g, vP • uP*⟫ + ⟪-g, vE • uE*⟫ + 1 = 0`!
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997
   "Chapter VIII, Isaacs PDE verification for simple-motion pursuit–evasion" (relation := adapted)]
 theorem isaacs_hamiltonian_simple_motion {H : Type*} [NormedAddCommGroup H]
@@ -134,7 +135,8 @@ if the pursuer moves directly toward the evader at speed `vP`
 (`xP'(t) = -vP • ((xP(t) - xE(t)) / ‖xP(t) - xE(t)‖)`), then against **ANY** `C¹` evader
 trajectory with `‖xE'(t)‖ ≤ vE`, the separation satisfies
 **`‖xP(T) - xE(T)‖ ≤ ‖xP(0) - xE(0)‖ - (vP - vE) * T`**, guaranteeing capture `≤ r` at
-`T = (‖xP(0) - xE(0)‖ - r) / (vP - vE)`! -/
+`T = (‖xP(0) - xE(0)‖ - r) / (vP - vE)`!
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997
   "Chapter VIII, Pure-pursuit capture guarantee for simple-motion pursuit–evasion"
   (relation := adapted)]
@@ -209,7 +211,8 @@ theorem pursuit_evasion_capture_guarantee {H : Type*} [NormedAddCommGroup H]
 by fleeing at full speed `vE` along the constant unit separation vector
 `d₀ = -(xP(0) - xE(0)) / ‖xP(0) - xE(0)‖`, the evader guarantees
 **`‖xP(t) - xE(t)‖ ≥ ‖xP(0) - xE(0)‖ - (vP - vE) * t`** against **ALL** pursuer controls
-`‖xP'(t)‖ ≤ vP`! -/
+`‖xP'(t)‖ ≤ vP`!
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997
   "Chapter VIII, Lower-value survival guarantee for simple-motion pursuit–evasion"
   (relation := adapted)]
@@ -302,7 +305,8 @@ noncomputable def apolloniusRadius {H : Type*} [NormedAddCommGroup H]
 
 /-- **Exact Apollonius Circle / Ball Theorem (`0 < k < 1`):**
 in ANY real Hilbert space `H`,
-**`‖z - e‖ ≤ k * ‖z - p‖ ↔ ‖z - c‖ ≤ R`** (and strict `< ↔ <`)! -/
+**`‖z - e‖ ≤ k * ‖z - p‖ ↔ ‖z - c‖ ≤ R`** (and strict `< ↔ <`)!
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997
   "Chapter VIII, Exact Apollonius circle characterization for pursuit–evasion"
   (relation := adapted)]
@@ -363,6 +367,7 @@ theorem apollonius_circle_exact {H : Type*} [NormedAddCommGroup H] [InnerProduct
 /-- **Exact Farthest Escape Point of the Apollonius Ball (`z* = e + (k/(1-k))(e - p)`):**
 `z*` lies on the Apollonius boundary, attains the maximum distance `‖z - e‖ ≤ (k/(1-k)) ‖e - p‖`
 over the entire Apollonius ball, and has exact interception time **`‖z* - p‖ / vP = captureTime`**!
+Adapted from [bardi1997]; differs from the cited statement in formalization scope.
 -/
 @[main_result, cite bardi1997
   "Chapter VIII, Farthest Apollonius escape point and optimal capture time" (relation := adapted)]
@@ -417,7 +422,8 @@ section LadyInTheLake
 on the unit disk with pursuer speed `vP = γ * vE` (`γ > 1, vE > 0`):
 1. At concentric radius `r₀ = 1 / γ`, the lady matches angular velocity `vE / r₀ = vP`;
 2. The radial-dash escape time `(1 - 1/γ) / vE` is strictly less than the monster's boundary arc
-   time `π / vP` **if and only if `γ < π + 1`**! -/
+   time `π / vP` **if and only if `γ < π + 1`**!
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997
   "Chapter VIII, Lady-in-the-Lake radial-dash escape threshold γ < π + 1" (relation := adapted)]
 theorem lady_in_lake_radial_escape {vE γ : ℝ} (hvE : 0 < vE) (hγ : 1 < γ) :

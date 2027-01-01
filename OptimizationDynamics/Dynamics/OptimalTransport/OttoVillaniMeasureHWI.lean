@@ -121,7 +121,8 @@ theorem brenierW2Sq_nonneg {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E
     0 ≤ brenierW2Sq μ ρ T :=
   integral_nonneg fun x ↦ mul_nonneg (hρ x) (sq_nonneg _)
 
-/-- **Unconditional Gibbs–Pinsker nonnegativity `0 ≤ KL(ρ | ν)`** on any measure space `(E, μ)`. -/
+/-- **Unconditional Gibbs–Pinsker nonnegativity `0 ≤ KL(ρ | ν)`** on any measure space `(E, μ)`.
+Adapted from [villani2009]; differs from the cited statement in formalization scope. -/
 @[main_result, cite villani2009 "Chapter 20 (Gibbs inequality for relative entropy)"
   (relation := adapted)]
 theorem relEnt_nonneg {E : Type*} [MeasurableSpace E] (μ : Measure E) {ρ ν : E → ℝ}
@@ -146,7 +147,8 @@ theorem relEnt_nonneg {E : Type*} [MeasurableSpace E] (μ : Measure E) {ρ ν : 
   unfold relEnt; linarith
 
 /-- **Exact Gibbs equality characterization**: for strictly positive probability densities `ρ, ν`,
-**`KL(ρ | ν) = 0 ↔ ρ =ᵐ[μ] ν`**! -/
+**`KL(ρ | ν) = 0 ↔ ρ =ᵐ[μ] ν`**!
+Adapted from [villani2009]; differs from the cited statement in formalization scope. -/
 @[main_result, cite villani2009 "Chapter 20 (Strict positivity of relative entropy)"
   (relation := adapted)]
 theorem relEnt_eq_zero_iff {E : Type*} [MeasurableSpace E] (μ : Measure E) {ρ ν : E → ℝ}
@@ -259,7 +261,8 @@ Brenier transport map `T` with Jacobian trace `trDTmI x = tr(DT x - I)` satisfyi
   (since `∇(ρ (x - T x)) = ⟪∇ρ, x - T x⟫ + ρ tr(I - DT)`),
 proves unconditionally:
 `relEnt μ ρ ν ≤ √(brenierW2Sq μ ρ T) * √(fisherInfo μ ρ (gradLogρ + gradV)) -
-  (κ / 2) * brenierW2Sq μ ρ T`! -/
+  (κ / 2) * brenierW2Sq μ ρ T`!
+Adapted from [villani2009]; differs from the cited statement in formalization scope. -/
 @[main_result, cite villani2009 "Theorem 20.1 (Otto–Villani HWI inequality on ℝ^d)"
   (relation := adapted)]
 theorem measure_otto_villani_hwi {d : ℕ} [MeasurableSpace (EuclideanSpace ℝ (Fin d))]
@@ -323,7 +326,8 @@ theorem measure_otto_villani_hwi {d : ℕ} [MeasurableSpace (EuclideanSpace ℝ 
 /-! ### Part 3: Unconditional Gross LSI, Talagrand `T₂`, and Poincaré Inequalities -/
 
 /-- **Unconditional Gross / Bakry–Émery Logarithmic Sobolev Inequality** from HWI (exact AM–GM!):
-for any `κ > 0`, **`KL(ρ | ν) ≤ (1 / (2 * κ)) * I(ρ | ν)`**! -/
+for any `κ > 0`, **`KL(ρ | ν) ≤ (1 / (2 * κ)) * I(ρ | ν)`**!
+Adapted from [villani2009]; differs from the cited statement in formalization scope. -/
 @[main_result, cite villani2009 "Theorem 21.2 (Gross LSI from Otto–Villani HWI)"
   (relation := adapted)]
 theorem measure_gross_lsi {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E]
@@ -358,7 +362,8 @@ theorem measure_gross_lsi {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E]
 from `log(ρ(S x) / ν(S x)) = -log det(DS x) + V(S x) - V(x)`, `κ`-strong convexity of `V`,
 log-det concavity `-log det(DS x) ≥ -tr(DS x - I)`, and Gibbs IBP
 `∫ ν (⟪∇V, S - id⟫ - tr(DS - I)) = 0`, proves unconditionally:
-**`(κ / 2) * brenierW2Sq μ ν S ≤ relEnt μ (ρ ∘ S) (ν ∘ S)`**! -/
+**`(κ / 2) * brenierW2Sq μ ν S ≤ relEnt μ (ρ ∘ S) (ν ∘ S)`**!
+Adapted from [villani2009]; differs from the cited statement in formalization scope. -/
 @[main_result, cite villani2009 "Theorem 22.14 (Direct Brenier proof of Talagrand T₂)"
   (relation := adapted)]
 theorem measure_talagrand_t2 {d : ℕ} [MeasurableSpace (EuclideanSpace ℝ (Fin d))]
@@ -397,7 +402,8 @@ theorem measure_talagrand_t2 {d : ℕ} [MeasurableSpace (EuclideanSpace ℝ (Fin
 
 /-- **Unconditional Poincaré / Spectral Gap Inequality from quadratic Gross LSI linearization**:
 for any `κ > 0`, variance `Var`, and Dirichlet energy `Dir`, if `(1/2) ε² Var ≤ (1/(2κ)) ε² Dir +
-C * ε³` for all small `ε > 0`, then **`Var ≤ (1 / κ) * Dir`**! -/
+C * ε³` for all small `ε > 0`, then **`Var ≤ (1 / κ) * Dir`**!
+Adapted from [villani2009]; differs from the cited statement in formalization scope. -/
 @[main_result, cite villani2009 "Theorem 22.1 (Poincaré inequality from Gross LSI)"
   (relation := adapted)]
 theorem measure_poincare_of_lsi_quad {κ Var Dir C : ℝ} (_hκ : 0 < κ) (hC : 0 ≤ C)
@@ -434,7 +440,8 @@ Gaussian `γ_d = N(0, I_d)` (`κ = 1`) and any shifted Gaussian `ρ = N(m, I_d)`
 - `KL = (1 / 2) * ‖m‖²`,
 - `W₂² = ‖m‖²`,
 - `I = ‖m‖²`,
-so all three inequalities saturate **simultaneously with zero slack**! -/
+so all three inequalities saturate **simultaneously with zero slack**!
+Adapted from [villani2009]; differs from the cited statement in formalization scope. -/
 @[main_result, cite villani2009 "Chapter 20 & 22 (Exact Gaussian sharpness)"
   (relation := adapted)]
 theorem gaussian_d_simultaneous_tightness {d : ℕ} (m : EuclideanSpace ℝ (Fin d)) :
@@ -540,7 +547,8 @@ theorem densityMeasure_mem_secondMoment {d : ℕ}
 invokes `OptimizationDynamics.brenier_mccann_existence` (Kantorovich duality + cyclical
 monotonicity + Rademacher differentiation) to obtain a convex potential `φ`, convex set `D`,
 and unique `W₂`-optimal map `T := gradient φ` pushing `densityMeasure ρ` to `densityMeasure ν`
-with exact cost equality `brenierW2Sq volume ρ T = (wassersteinTwoCost μ η).toReal`. -/
+with exact cost equality `brenierW2Sq volume ρ T = (wassersteinTwoCost μ η).toReal`.
+Adapted from [brenier1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brenier1991 "Brenier-McCann optimal map existence for Lebesgue densities"
   (relation := adapted)]
 theorem brenier_map_exists_of_densities {d : ℕ}
@@ -617,7 +625,8 @@ theorem brenier_map_exists_of_densities {d : ℕ}
 `densityMeasure ν`, is injective on a measurable full-measure set `s`, and satisfies
 `HasFDerivWithinAt T (DT x) s x` on `s`, then
 **`ρ x = |(DT x).det| * ν (T x)`** holds `volume`-a.e. on `s`!
-Derived directly from `MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul`. -/
+Derived directly from `MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul`.
+Adapted from [villani2009]; differs from the cited statement in formalization scope. -/
 @[main_result, cite villani2009 "Chapter 11 (Monge-Ampere change-of-variables equation)"
   (relation := adapted)]
 theorem monge_ampere_ae_eq {d : ℕ}
@@ -842,7 +851,8 @@ convex `V`), constructs the unique `W₂`-optimal Brenier map `T = gradient φ` 
 Monge–Ampère equation via `monge_ampere_ae_eq`, derives `log det(DT) ≤ tr(DT - I)` via
 `log_det_clm_le_trace_sub_one`, derives the IBP identity via
 `integral_divergence_eq_zero_of_tendsto_box`, and proves the **exact intrinsic Otto–Villani HWI**:
-**`KL(ρ | ν) ≤ W₂(ρ, ν) * √I(ρ | ν) - (κ / 2) * W₂²(ρ, ν)`**. -/
+**`KL(ρ | ν) ≤ W₂(ρ, ν) * √I(ρ | ν) - (κ / 2) * W₂²(ρ, ν)`**.
+Adapted from [villani2009]; differs from the cited statement in formalization scope. -/
 @[main_result, cite villani2009 "Theorem 20.1 (Otto-Villani HWI via constructed Brenier map)"
   (relation := adapted)]
 theorem measure_otto_villani_hwi_brenier {n : ℕ}
@@ -1001,7 +1011,8 @@ theorem measure_otto_villani_hwi_brenier {n : ℕ}
   linarith
 
 /-- **Unconditional `d`-D Gross / Bakry–Émery LSI via constructed Brenier map** (ZERO `hhwi`,
-ZERO assumed `T`!): directly chains `measure_otto_villani_hwi_brenier` into `measure_gross_lsi`. -/
+ZERO assumed `T`!): directly chains `measure_otto_villani_hwi_brenier` into `measure_gross_lsi`.
+Adapted from [villani2009]; differs from the cited statement in formalization scope. -/
 @[main_result, cite villani2009 "Theorem 21.2 (Gross LSI via constructed Brenier HWI)"
   (relation := adapted)]
 theorem measure_gross_lsi_brenier {n : ℕ}
@@ -1212,7 +1223,8 @@ theorem kl_linearization_bounds {u : ℝ} (hu : -1 / 2 ≤ u) :
 /-- **Unconditional `d`-D Poincaré Inequality from Gross LSI** (ZERO assumed `hlim`!):
 perturbs `ν` along the actual probability density `ρ_ε(x) = (1 + ε f(x)) ν(x)` for any bounded
 mean-zero measurable function `f` (`|f| ≤ M`, `∫ ν f = 0`), applies the exact cubic KL lower bound
-and Fisher upper bound, and derives **`∫ ν * f² ≤ (1 / κ) * ∫ ν * ‖∇f‖²`**! -/
+and Fisher upper bound, and derives **`∫ ν * f² ≤ (1 / κ) * ∫ ν * ‖∇f‖²`**!
+Adapted from [villani2009]; differs from the cited statement in formalization scope. -/
 @[main_result, cite villani2009 "Theorem 22.1 (Poincare inequality via density perturbation)"
   (relation := adapted)]
 theorem measure_poincare_of_gross_lsi {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E]
@@ -1384,7 +1396,8 @@ Monge–Ampère equation `ν x = |(DS x).det| * ρ (S x)` via `monge_ampere_ae_e
 `-tr(DS - I) ≤ -log det(DS)` via `log_det_clm_le_trace_sub_one`, derives the Gibbs IBP identity
 `∫ ν * (⟪∇V, S - id⟫ - tr(DS - I)) = 0` via `integral_divergence_eq_zero_of_tendsto_box`,
 rewrites `∫ ν * log(ρ(S x) / ν(S x)) = relEnt volume ρ ν` via `integral_map`, and proves:
-**`(κ / 2) * W₂²(ν, ρ) ≤ KL(ρ | ν)`**! -/
+**`(κ / 2) * W₂²(ν, ρ) ≤ KL(ρ | ν)`**!
+Adapted from [villani2009]; differs from the cited statement in formalization scope. -/
 @[main_result, cite villani2009 "Theorem 22.14 (Talagrand T2 via constructed Brenier map)"
   (relation := adapted)]
 theorem measure_talagrand_t2_brenier {n : ℕ}

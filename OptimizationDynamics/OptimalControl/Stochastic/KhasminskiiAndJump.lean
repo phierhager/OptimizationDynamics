@@ -58,7 +58,8 @@ namespace OptimizationDynamics.OptimalControl.Stochastic.KhasminskiiAndJump
 /-- **Khasminskii exponential decay via integrating factor:**
 If `v : ℝ → ℝ` is continuous on `[0, ∞)` and satisfies the integral Dynkin-type dissipation
 inequality `v t - v s ≤ -c * ∫ u in s..t, v u` for all `0 ≤ s ≤ t`, then
-`v t ≤ Real.exp (-c * t) * v 0` for all `t ≥ 0`. -/
+`v t ≤ Real.exp (-c * t) * v 0` for all `t ≥ 0`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.5 (Khasminskii exponential Lyapunov stability via Dynkin dissipation)"
   (relation := adapted)]
@@ -211,7 +212,8 @@ theorem khasminskii_exp_stability_of_dynkin {v : ℝ → ℝ} {c : ℝ}
 /-- **Sharp Khasminskii `p`-th moment generator Lyapunov inequality (`p ≥ 2`):**
 On any real inner product space `E`, if `2 ⟪x, b x⟫ + (p - 1) ‖σ x‖² ≤ -c ‖x‖²`, then the
 Itô generator applied to `V(x) = ‖x‖^p` satisfies
-`p ‖x‖^{p-2} ⟪x, b x⟫ + ½ p ‖x‖^{p-2} ‖σ x‖² + ½ p (p - 2) ‖x‖^{p-4} ⟪x, σ x⟫² ≤ -(p/2) c ‖x‖^p`. -/
+`p ‖x‖^{p-2} ⟪x, b x⟫ + ½ p ‖x‖^{p-2} ‖σ x‖² + ½ p (p - 2) ‖x‖^{p-4} ⟪x, σ x⟫² ≤ -(p/2) c ‖x‖^p`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.5 (Khasminskii sharp p-th moment Lyapunov generator bound)"
   (relation := adapted)]
@@ -271,7 +273,8 @@ theorem khasminskii_mean_square_generator_le {E : Type*} [NormedAddCommGroup E]
   hdrift x
 
 /-- **Exact Geometric Brownian Motion second moment:**
-`E[(x₀ exp((μ - ½ σ²) t + σ W))²] = x₀² exp((2 μ + σ²) t)` for `W ~ N(0, t)`. -/
+`E[(x₀ exp((μ - ½ σ²) t + σ W))²] = x₀² exp((2 μ + σ²) t)` for `W ~ N(0, t)`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.6 (Exact second moment of Geometric Brownian Motion)" (relation := adapted)]
 theorem gbm_exact_mean_square (x₀ μ_g σ : ℝ) (t : ℝ≥0) :
@@ -326,7 +329,8 @@ theorem gbm_stability_dichotomy {μ_g σ : ℝ} (hlo : -(σ ^ 2 / 2) < μ_g) (hh
 
 /-- **Exact finite-jump Itô–Lévy telescoping identity:**
 Given `N` jump times, left limits `xLeft k`, and post-jump states `xPost k`,
-`f(X_T) - f(X_0) = ∑ (f(xLeft k) - f(xPost k)) + ∑ (f(xPost (k + 1)) - f(xLeft k))`. -/
+`f(X_T) - f(X_0) = ∑ (f(xLeft k) - f(xPost k)) + ∑ (f(xPost (k + 1)) - f(xLeft k))`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.6 (Finite-jump Itô–Lévy telescoping decomposition)" (relation := adapted)]
 theorem ito_levy_finite_jump_telescope {N : ℕ} (f : ℝ → ℝ)
@@ -374,7 +378,8 @@ private lemma integrable_of_summable_poisson (r : ℝ≥0) {f : ℕ → ℝ}
   rw [hts]; exact ENNReal.ofReal_lt_top
 
 /-- **Exact Poisson moment generating function** under `poissonMeasure r`:
-`∫ k : ℕ, exp(θ * k) ∂poissonMeasure r = exp(r * (exp θ - 1))`. -/
+`∫ k : ℕ, exp(θ * k) ∂poissonMeasure r = exp(r * (exp θ - 1))`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.6 (Poisson moment generating function)" (relation := adapted)]
 theorem poisson_exp_mgf_eq (r : ℝ≥0) (θ : ℝ) :
@@ -401,7 +406,8 @@ theorem poisson_exp_mgf_eq (r : ℝ≥0) (θ : ℝ) :
   congr 1; ring
 
 /-- **Exact Poisson exponential martingale unit expectation:**
-`∫ k : ℕ, exp(θ * k - r * (exp θ - 1)) ∂poissonMeasure r = 1` for all `r : ℝ≥0`, `θ : ℝ`. -/
+`∫ k : ℕ, exp(θ * k - r * (exp θ - 1)) ∂poissonMeasure r = 1` for all `r : ℝ≥0`, `θ : ℝ`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.6 (Compensated Poisson exponential martingale unit mean)" (relation := adapted)]
 theorem poisson_exp_martingale_eq_one (r : ℝ≥0) (θ : ℝ) :
@@ -475,7 +481,8 @@ theorem poisson_compensated_mean_zero (r : ℝ≥0) :
     simpa [smul_eq_mul] using poisson_tsum_id r
   rw [h1]; simp
 
-/-- **Compensated Poisson variance / Itô isometry:** `∫ k : ℕ, (k - r)² ∂poissonMeasure r = r`. -/
+/-- **Compensated Poisson variance / Itô isometry:** `∫ k : ℕ, (k - r)² ∂poissonMeasure r = r`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.6 (Compensated Poisson quadratic variation and Itô isometry)"
   (relation := adapted)]
@@ -519,7 +526,8 @@ theorem merton_discounted_mean_eq (S₀ μ_m r lam m_J t : ℝ) :
 
 /-- **Merton (1976) risk-neutral drift condition:**
 For `S₀ > 0` and `t > 0`, the discounted Merton jump-diffusion mean equals `S₀` if and only if
-`μ = r - λ * (m_J - 1)`. -/
+`μ = r - λ * (m_J - 1)`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.6 (Merton 1976 jump-diffusion risk-neutral drift condition)"
   (relation := adapted)]

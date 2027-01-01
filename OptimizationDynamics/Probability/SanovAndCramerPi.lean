@@ -42,7 +42,8 @@ namespace OptimizationDynamics.Probability.SanovAndCramerPi
 /-! ### 1. Lower semicontinuity of `cramerRate` & `Measure.pi` MGF factorization -/
 
 /-- **Unconditional lower semicontinuity of the Cramér–Legendre rate function** on any domain
-where the supremum is bounded above. -/
+where the supremum is bounded above.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Lower semicontinuity of the Cramér rate function)" (relation := adapted)]
 theorem cramerRate_lowerSemicontinuous (μ : Measure ℝ)
@@ -57,7 +58,8 @@ theorem cramerRate_lowerSemicontinuous (μ : Measure ℝ)
   exact lt_of_lt_of_le hz (le_ciSup (hbdd z) θ)
 
 /-- **Exact `Measure.pi` MGF factorization:** for `n` i.i.d. draws from `μ`,
-`∫ x, exp(θ * ∑ i, x i) ∂(Measure.pi fun _ : Fin n ↦ μ) = (∫ y, exp(θ * y) ∂μ) ^ n`. -/
+`∫ x, exp(θ * ∑ i, x i) ∂(Measure.pi fun _ : Fin n ↦ μ) = (∫ y, exp(θ * y) ∂μ) ^ n`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Product-measure MGF factorization for i.i.d. sums)" (relation := adapted)]
 theorem pi_mgf_eq_pow (μ : Measure ℝ) [IsProbabilityMeasure μ] (n : ℕ) (θ : ℝ) :
@@ -136,7 +138,8 @@ private lemma pi_esscher_eq_withDensity (μ : Measure ℝ) [IsProbabilityMeasure
   exact Finset.prod_congr rfl fun i _ ↦ (withDensity_apply _ (hs i)).symm
 
 /-- **Exact Esscher `Measure.pi` Radon–Nikodym identity** on ANY measurable set `B ⊆ ℝ^n`:
-discharges `hRN` in `LargeDeviationsCramer.cramer_lower_bound_esscher` completely! -/
+discharges `hRN` in `LargeDeviationsCramer.cramer_lower_bound_esscher` completely!
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Product-measure Esscher Radon–Nikodym identity)" (relation := adapted)]
 theorem esscherPi_rn_identity (μ : Measure ℝ) [IsProbabilityMeasure μ] (n : ℕ) (η : ℝ)
@@ -238,7 +241,8 @@ theorem sum_multProb_eq_pow {m : ℕ} (n : ℕ) (p : Fin m → ℝ) :
 
 /-- **Exact KL factorization of multinomial type probability:**
 for `p = empDist n k` (`n > 0`) and `q > 0`:
-`multProb q k = multProb p k * exp(-n * klFin p q)`! -/
+`multProb q k = multProb p k * exp(-n * klFin p q)`!
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Exact KL factorization of multinomial type probabilities)"
   (relation := adapted)]
@@ -271,7 +275,8 @@ theorem multProb_eq_mul_exp_neg_kl {m n : ℕ} (hn : 0 < n)
       mul_div_cancel₀ _ (pow_ne_zero _ hp_pos.ne')]
 
 /-- **Exact Sanov single-type upper bound (zero Stirling needed!):**
-`multProb q k ≤ exp(-n * klFin (empDist n k) q)` for ALL `k ∈ typeFinset m n`! -/
+`multProb q k ≤ exp(-n * klFin (empDist n k) q)` for ALL `k ∈ typeFinset m n`!
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Sanov single-type upper bound via method of types)" (relation := adapted)]
 theorem multProb_le_exp_neg_kl {m n : ℕ} (hn : 0 < n)
@@ -294,7 +299,8 @@ theorem multProb_le_exp_neg_kl {m n : ℕ} (hn : 0 < n)
 
 /-- **Exact Stirling-free Csiszár mode lemma:**
 for `p = empDist n k` (`∑ k = n`, `n > 0`), `k` maximizes `k' ↦ multProb p k'` over ALL
-`k' ∈ typeFinset m n`! -/
+`k' ∈ typeFinset m n`!
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Stirling-free Csiszár multinomial mode lemma)" (relation := adapted)]
 theorem multProb_mode_le {m n : ℕ} (hn : 0 < n)
@@ -456,7 +462,8 @@ theorem multProb_mode_le {m n : ℕ} (hn : 0 < n)
   exact hind _ k' hk' rfl
 
 /-- **Exact Stirling-free Sanov single-type lower bound:**
-`(n + 1)^{-m} * exp(-n * klFin (empDist n k) q) ≤ multProb q k` for ALL `k ∈ typeFinset m n`! -/
+`(n + 1)^{-m} * exp(-n * klFin (empDist n k) q) ≤ multProb q k` for ALL `k ∈ typeFinset m n`!
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Sanov single-type lower bound via Csiszár mode lemma)"
   (relation := adapted)]
@@ -486,7 +493,8 @@ theorem multProb_ge_exp_neg_kl {m n : ℕ} (hn : 0 < n)
   exact mul_le_mul_of_nonneg_right hge (Real.exp_pos _).le
 
 /-- **Exact Sanov upper bound on ANY set `F` of probability distributions on `Fin m`:**
-`∑_{k ∈ typeFinset m n, empDist n k ∈ F} multProb q k ≤ (n + 1)^m * exp(-n * c)`. -/
+`∑_{k ∈ typeFinset m n, empDist n k ∈ F} multProb q k ≤ (n + 1)^m * exp(-n * c)`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Sanov's large deviations upper bound on finite alphabets)"
   (relation := adapted)]

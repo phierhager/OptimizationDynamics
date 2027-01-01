@@ -58,7 +58,8 @@ section PointwiseConservationAndVirial
 
 /-- **Exact pointwise `L²` mass-flux identity** for focusing NLS
 `a_t = -Δb - f(a² + b²) b`, `b_t = Δa + f(a² + b²) a` (all `d : ℕ`, any nonlinearity `f`):
-the focusing nonlinearity cancels identically! -/
+the focusing nonlinearity cancels identically!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 7.2" (relation := adapted)]
 theorem nls_mass_density_id {d : ℕ} (a b at_ bt fval : ℝ)
     (da db d2a d2b : Fin d → ℝ)
@@ -73,7 +74,8 @@ theorem nls_mass_density_id {d : ℕ} (a b at_ bt fval : ℝ)
   exact Finset.sum_congr rfl fun i _ ↦ by ring
 
 /-- **Exact pointwise Hamiltonian energy-flux identity** for focusing NLS
-`a_t = -Δb - f(a² + b²) b`, `b_t = Δa + f(a² + b²) a` with `F' = f` (all `d : ℕ`). -/
+`a_t = -Δb - f(a² + b²) b`, `b_t = Δa + f(a² + b²) a` with `F' = f` (all `d : ℕ`).
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 10" (relation := adapted)]
 theorem nls_energy_density_id {d : ℕ} (a b at_ bt fval : ℝ)
     (da db dta dtb d2a d2b : Fin d → ℝ)
@@ -92,7 +94,8 @@ theorem nls_energy_density_id {d : ℕ} (a b at_ bt fval : ℝ)
   rw [hsplit]; linarith
 
 /-- **Exact pointwise Glassey virial first-derivative identity** (all `d : ℕ`):
-`2 ‖x‖² (a a_t + b b_t) = 4 ∑_i x_i (a b_i - b a_i) + div(2 ‖x‖² (b ∇a - a ∇b))`. -/
+`2 ‖x‖² (a a_t + b b_t) = 4 ∑_i x_i (a b_i - b a_i) + div(2 ‖x‖² (b ∇a - a ∇b))`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 10" (relation := adapted)]
 theorem nls_virial_first_deriv_id {d : ℕ} (a b at_ bt fval : ℝ)
     (x da db d2a d2b : Fin d → ℝ)
@@ -119,7 +122,8 @@ theorem nls_virial_first_deriv_id {d : ℕ} (a b at_ bt fval : ℝ)
 for `f(s) = s^{(p-1)/2}` and `F(s) = 2/(p+1) s^{(p+1)/2}`,
 $$d f(s) s - (d + 2) F(s) = \frac{d (p - 1) - 4}{p + 1} s^{(p+1)/2}.$$
 In particular, this is `0` at the mass-critical exponent `d (p - 1) = 4` (e.g., `d = 2, p = 3`)
-and `≥ 0` throughout the mass-supercritical regime `d (p - 1) ≥ 4` (e.g., `d = 3, p = 3`)! -/
+and `≥ 0` throughout the mass-supercritical regime `d (p - 1) ≥ 4` (e.g., `d = 3, p = 3`)!
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 10" (relation := adapted)]
 theorem nls_power_virial_defect {d : ℕ} {p s : ℝ} (hp : -1 < p) (hs : 0 ≤ s) :
     let f := s ^ ((p - 1) / 2)
@@ -142,7 +146,8 @@ theorem nls_power_virial_defect {d : ℕ} {p s : ℝ} (hp : -1 < p) (hs : 0 ≤ 
 /-- **Exact algebraic link between the Glassey virial `V''`, Hamiltonian energy `E`, and defect**:
 for ANY `d : ℕ`, `fval, Fval, gSq, s : ℝ`:
 `4 (2 gSq - d (fval s - Fval)) = 16 (½ gSq - ½ Fval) - 4 (d fval s - (d + 2) Fval)`!
-When `d * fval * s - (d + 2) * Fval ≥ 0` (mass-critical or supercritical), `V''(t) ≤ 16 E(t)`! -/
+When `d * fval * s - (d + 2) * Fval ≥ 0` (mass-critical or supercritical), `V''(t) ≤ 16 E(t)`!
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 10" (relation := adapted)]
 theorem nls_virial_energy_defect_id {d : ℕ} (gSq fval Fval s : ℝ) :
     4 * (2 * gSq - (d : ℝ) * (fval * s - Fval)) =
@@ -152,7 +157,8 @@ theorem nls_virial_energy_defect_id {d : ℕ} (gSq fval Fval s : ℝ) :
 
 /-- **Exact pointwise nonlinear Glassey momentum-flux contribution** (all `d : ℕ`):
 for radial nonlinearity `f(s)` (`s = a² + b²`, `F' = f`),
-`2 (a_t^{nl} M b - b_t^{nl} M a) + d (a_t^{nl} b - b_t^{nl} a) = -d (f s - F) - div(x F)`. -/
+`2 (a_t^{nl} M b - b_t^{nl} M a) + d (a_t^{nl} b - b_t^{nl} a) = -d (f s - F) - div(x F)`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 10" (relation := adapted)]
 theorem nls_virial_nonlinear_div_id {d : ℕ} (a b fval Fval : ℝ)
     (x da db : Fin d → ℝ) :
@@ -176,7 +182,8 @@ end PointwiseConservationAndVirial
 section GlasseyBlowUp
 
 /-- **Unconditional second-order Taylor upper bound** from `V'' ≤ 16 E₀` on `[0, T]`
-(proved via two applications of 1D FTC): `V(t) ≤ V(0) + V'(0) t + 8 E₀ t²` for all `t ∈ [0, T]`. -/
+(proved via two applications of 1D FTC): `V(t) ≤ V(0) + V'(0) t + 8 E₀ t²` for all `t ∈ [0, T]`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 7.2" (relation := adapted)]
 theorem glassey_taylor_upper_bound {T E₀ : ℝ} (hT : 0 ≤ T) {V V' V'' : ℝ → ℝ}
     (hdV : ∀ s ∈ uIcc 0 T, HasDerivAt V (V' s) s)
@@ -217,7 +224,8 @@ theorem glassey_taylor_upper_bound {T E₀ : ℝ} (hT : 0 ≤ T) {V V' V'' : ℝ
 
 /-- **Glassey (1977) finite-time blow-up theorem (negative energy, exact sharp `T*`)**:
 if `E₀ < 0` and `V₀ ≥ 0`, then NO nonnegative `C²` variance `V` with `V''(t) ≤ 16 E₀` can exist
-on `[0, T]` for any `T > T* := (V₀' + √(V₀'² - 32 E₀ V₀)) / (16 (-E₀))`! -/
+on `[0, T]` for any `T > T* := (V₀' + √(V₀'² - 32 E₀ V₀)) / (16 (-E₀))`!
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 10" (relation := adapted)]
 theorem glassey_blowup_negative_energy {T E₀ V₀ V₀' : ℝ}
     (hE₀ : E₀ < 0) (hV₀ : 0 ≤ V₀)
@@ -254,7 +262,8 @@ theorem glassey_blowup_negative_energy {T E₀ V₀ V₀' : ℝ}
 
 /-- **Glassey (1977) finite-time blow-up theorem (zero energy, negative initial momentum)**:
 if `E₀ = 0`, `V₀ ≥ 0`, and `V₀' < 0`, no nonnegative `C²` variance `V` with `V'' ≤ 0` can exist
-on `[0, T]` for any `T > V₀ / (-V₀')`. -/
+on `[0, T]` for any `T > V₀ / (-V₀')`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 10" (relation := adapted)]
 theorem glassey_blowup_zero_energy {T V₀ V₀' : ℝ}
     (hV₀ : 0 ≤ V₀) (hV₀' : V₀' < 0) (hT_gt : V₀ / (-V₀') < T)

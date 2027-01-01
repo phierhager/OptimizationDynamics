@@ -86,7 +86,8 @@ noncomputable def mnPhi (K L : ℝ) : ℝ := 2 * K * L ^ (-(1 / (2 * K)))
 /-- **Exact simultaneous summability & vanishing-variation exponent inequalities**:
 for every `K ≥ 1`:
 1. `1 < mnBeta K` (so `∫_L^∞ z^{-β} dz < ∞`),
-2. `mnBeta K - 1 - mnBeta K / K < -(1 / (2 * K))`. -/
+2. `mnBeta K - 1 - mnBeta K / K < -(1 / (2 * K))`.
+Adapted from [mertensneyman1981]; differs from the cited statement in formalization scope. -/
 @[main_result, cite mertensneyman1981
   "Section 2 (Adaptive exponent schedule)" (relation := adapted)]
 theorem mnBeta_bounds {K : ℝ} (hK : 1 ≤ K) :
@@ -239,7 +240,8 @@ theorem mnPsi_taylor_lower_bound {K L Δ z z' : ℝ} (hK : 1 ≤ K) (hL : 1 ≤ 
 /-- **Exact MVT bound on `(λ(z₁))⁻¹ * |λ(z₂)^{1/K} - λ(z₁)^{1/K}|`**:
 for `K ≥ 1`, `L ≥ 1`, `z₁, z₂ ≥ L` with `z₁ ≤ 2 * z₂` and `|z₁ - z₂| ≤ Δ`:
 `((1 - mnLam K z₁) / mnLam K z₁) * |mnLam K z₂ ^ (1 / K) - mnLam K z₁ ^ (1 / K)| ≤`
-`(mnBeta K / K) * 2 ^ (1 + mnBeta K / K) * Δ * L ^ (-(1 / (2 * K)))`. -/
+`(mnBeta K / K) * 2 ^ (1 + mnBeta K / K) * Δ * L ^ (-(1 / (2 * K)))`.
+Adapted from [mertensneyman1981]; differs from the cited statement in formalization scope. -/
 @[main_result, cite mertensneyman1981
   "Section 2 (Puiseux potential ratio bound)" (relation := adapted)]
 theorem mn_puiseux_ratio_bound {K L Δ z₁ z₂ : ℝ} (hK : 1 ≤ K) (hL : 1 ≤ L)
@@ -405,7 +407,9 @@ theorem mn_puiseux_drift_bound {K L Δ z₁ z₂ : ℝ} (hK : 1 ≤ K) (hL : 1 �
 /-- Finite-state, finite-action zero-sum stochastic game `(S, A, B, r, P)`.
 Player 1 (actions `A`) maximizes reward `r`; Player 2 (actions `B`) minimizes it. -/
 structure StochGame (S A B : Type*) [Fintype S] [Fintype A] [Fintype B] where
+  /-- Stage reward function. -/
   reward : S → A → B → ℝ
+  /-- Transition probability kernel. -/
   trans : S → A → B → S → ℝ
   trans_nonneg : ∀ s a b s', 0 ≤ trans s a b s'
   trans_sum : ∀ s a b, ∑ s' : S, trans s a b s' = 1
@@ -425,6 +429,7 @@ def IsMix {X : Type*} [Fintype X] (p : X → ℝ) : Prop :=
 
 /-- Arbitrary history-dependent mixed strategy for a player choosing actions in `X`. -/
 structure HistStrat (S A B X : Type*) [Fintype X] where
+  /-- Strategy action probability given history, state, and move. -/
   act : List (S × A × B) → S → X → ℝ
   isMix : ∀ h s, IsMix (act h s)
 
@@ -828,7 +833,9 @@ theorem abs_matPayoff_sub_le {C D : A → B → ℝ} {ε : ℝ}
 
 /-- Mixed saddle certificate for a finite matrix game (row minimizes, column maximizes). -/
 structure MatSaddle (C : A → B → ℝ) where
+  /-- Mixed strategy for the row player in the simplex. -/
   row : {p : A → ℝ // p ∈ simplexSet A}
+  /-- Mixed strategy for the column player in the simplex. -/
   col : {q : B → ℝ // q ∈ simplexSet B}
   isSaddle : IsSaddlePointOn (simplexSet A) (simplexSet B) (matPayoff C) row.1 col.1
 
@@ -950,7 +957,7 @@ noncomputable def shapleyOp (G : StochGame S A B) (l : ℝ) (v : S → ℝ) (s :
   maxMatrixValue (fun a b ↦ l * G.reward s a b + (1 - l) * ∑ s' : S, G.trans s a b s' * v s')
 
 /-- The Shapley operator `shapleyOp G l` is a `(1 - l)`-contraction in the sup norm
-for every `l ∈ (0, 1]`. -/
+for every `l ∈ (0, 1]`. Ref: [shapley1953]. -/
 @[main_result, cite shapley1953 "Discounted stochastic-game operator" (relation := specializes)]
 theorem shapleyOp_contracting (G : StochGame S A B) {l : ℝ} (hl0 : 0 < l) (hl1 : l ≤ 1) :
     ContractingWith ⟨1 - l, sub_nonneg.mpr hl1⟩ (shapleyOp G l) := by
@@ -1084,7 +1091,7 @@ theorem optStrat1_isMix (G : StochGame S A B) (l : ℝ) (s : S) :
   (matSaddle _).row.2
 
 /-- **Unconditional Shapley Bellman inequality** for `optStrat1 G l` against every pure action `b`
-(discharges `hshap` completely!). -/
+(discharges `hshap` completely!). Ref: [shapley1953]. -/
 @[main_result, cite shapley1953 "Stationary discounted optimality equations"
   (relation := specializes)]
 theorem optStrat1_bellman_ge (G : StochGame S A B) {l : ℝ} (hl0 : 0 < l) (hl1 : l ≤ 1)
@@ -1173,7 +1180,7 @@ theorem discVal_bellman_diff (G : StochGame S A B) {M l μ : ℝ}
     _ = (1 - l) * ‖discVal G l - discVal G μ‖ + 2 * M * |l - μ| := by ring
 
 /-- **Unconditional discount-Lipschitz bound** for any finite zero-sum stochastic game `G`
-on `(0, 1]` (zero assumed `hcontr_l`/`hcontr_m`!). -/
+on `(0, 1]` (zero assumed `hcontr_l`/`hcontr_m`!). Ref: [shapley1953]. -/
 @[main_result, cite shapley1953
   "Lipschitz continuity of discounted value"]
 theorem discVal_lip (G : StochGame S A B) {M l μ : ℝ}
@@ -1699,7 +1706,8 @@ on `(0, l₀]`, then:
 2. for every `ε > 0`, there exist a **single** history-dependent strategy `σ` of Player 1 and a
    horizon `N : ℕ` such that for **ALL `n ≥ N`**, **ALL** history-dependent opponent strategies `τ`,
    and **ALL** initial states `s₀ : S`:
-   `vStar s₀ - ε ≤ gameTreeExpect G σ τ n [] s₀ / n`! -/
+   `vStar s₀ - ε ≤ gameTreeExpect G σ τ n [] s₀ / n`!
+Adapted from [mertensneyman1981]; differs from the cited statement in formalization scope. -/
 @[main_result, cite mertensneyman1981
   "Main theorem (Uniform lower value guarantee)" (relation := adapted)]
 theorem mertens_neyman_uniform_lower_value (G : StochGame S A B) {K C l₀ : ℝ}
@@ -1834,7 +1842,8 @@ if `discVal G` admits a `1/K`-Puiseux Hölder modulus near `0⁺` (from Bewley�
 `real_algebraic_puiseux_holder`), then the uniform value `vStar : S → ℝ` exists, equals
 `lim_{l → 0⁺} discVal G l s`, and BOTH players possess `ε`-optimal adaptive history-dependent
 strategies on the actual finite game tree uniformly for all `n ≥ N(ε)`, all `s₀ : S`, and all
-arbitrary history-dependent opponent strategies! -/
+arbitrary history-dependent opponent strategies!
+Adapted from [mertensneyman1981]; differs from the cited statement in formalization scope. -/
 @[main_result, cite mertensneyman1981
   "Main theorem (Existence of uniform value)" (relation := adapted)]
 theorem mertens_neyman_uniform_value_exists (G : StochGame S A B) {K C l₀ : ℝ}
@@ -1879,7 +1888,8 @@ theorem mertens_neyman_uniform_value_exists (G : StochGame S A B) {K C l₀ : �
 /-- **Unconditional game-tree uniform lower bound for constant discount factor `λ`** (`εVar = 0`):
 for any fixed `λ ∈ (0, 1]`, playing `optStrat1 G l` guarantees against **every** history-dependent
 opponent `τ` and **every** horizon `n ≥ 1`:
-`v_min - ((1 - λ) / (λ * n)) * (v_max - v_min) ≤ E[(1/n) ∑_{t < n} r_t]`! -/
+`v_min - ((1 - λ) / (λ * n)) * (v_max - v_min) ≤ E[(1/n) ∑_{t < n} r_t]`!
+Adapted from [shapley1953]; differs from the cited statement in formalization scope. -/
 @[main_result, cite shapley1953
   "Finite-horizon guarantee of discounted strategy" (relation := adapted)]
 theorem gameTree_constant_lam_lower_bound (G : StochGame S A B) {l vMin vMax : ℝ}

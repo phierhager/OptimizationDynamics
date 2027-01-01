@@ -85,7 +85,8 @@ def IsLinearlyOpen {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y]
 
 /-- **Exact 3-way equivalence (Dontchev–Rockafellar Thm. 1H.1 / 3E.6):**
 for every set-valued map `F : X → Set Y` and every `κ > 0`:
-**`IsMetricallyRegular F κ ↔ IsAubinGlobal (setInv F) κ ↔ IsLinearlyOpen F (1 / κ)`**! -/
+**`IsMetricallyRegular F κ ↔ IsAubinGlobal (setInv F) κ ↔ IsLinearlyOpen F (1 / κ)`**!
+Adapted from [mordukhovich2006]; differs from the cited statement in formalization scope. -/
 @[main_result, cite mordukhovich2006
   "Chapter 1, Equivalence of metric regularity, Aubin property, and linear openness"
   (relation := adapted)]
@@ -125,7 +126,8 @@ def addPerturb {X Y : Type*} [Add Y] (F : X → Set Y) (g : X → Y) (x : X) : S
 on any complete metric space `(X, d)` and normed additive group `Y`, if `F : X → Set Y` has
 closed graph, is globally metrically regular with constant `κ > 0`, and `g : X → Y` is
 `μ`-Lipschitz (`μ ≥ 0`) with **`κ * μ < 1`**, then `F + g` is globally metrically regular with
-**exact constant `κ / (1 - κ * μ)`**! -/
+**exact constant `κ / (1 - κ * μ)`**!
+Adapted from [clarke1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite clarke1998
   "Chapter 2, Lyusternik–Graves stability theorem with exact constant κ/(1-κμ)"
   (relation := adapted)]
@@ -223,7 +225,8 @@ theorem lyusternik_graves_exact_rate {X Y : Type*} [MetricSpace X] [CompleteSpac
 for a parametric inclusion `0 ∈ f(p, x) + G(x)` where `G` has closed graph and is `κ`-metrically
 regular, `f(p, ·)` is `μ`-Lipschitz (`κ μ < 1`), and `f(·, x)` is `L_p`-Lipschitz, every solution
 `x₁` at parameter `p₁` admits a nearby solution `x₂` at parameter `p₂` with
-**`dist x₁ x₂ ≤ (κ * L_p / (1 - κ * μ)) * dist p₁ p₂`**! -/
+**`dist x₁ x₂ ≤ (κ * L_p / (1 - κ * μ)) * dist p₁ p₂`**!
+Adapted from [robinson1980]; differs from the cited statement in formalization scope. -/
 @[main_result, cite robinson1980
   "Section 2, Lipschitz stability of parametric generalized equations" (relation := adapted)]
 theorem robinson_implicit_lipschitz {P X Y : Type*} [PseudoMetricSpace P]
@@ -257,7 +260,8 @@ section RadiusAndCounterexamples
 if `A : E →L[ℝ] F` admits a bounded right inverse with modulus `κ > 0`
 (`∀ y, ∃ x, A x = y ∧ ‖x‖ ≤ κ ‖y‖`), then every `B : E →L[ℝ] F` with **`κ * ‖B - A‖ < 1`** is
 surjective and metrically regular with exact constant **`κ / (1 - κ * ‖B - A‖)`**
-(proving **`rad(A) ≥ 1 / reg(A)`**)! -/
+(proving **`rad(A) ≥ 1 / reg(A)`**)!
+Adapted from [robinson1980]; differs from the cited statement in formalization scope. -/
 @[main_result, cite robinson1980
   "Section 2, Perturbation radius lower bound for surjective linear operators"
   (relation := adapted)]
@@ -299,7 +303,8 @@ def diagOp {n : ℕ} (σ : Fin n → ℝ) (x : Fin n → ℝ) : Fin n → ℝ :=
 for `σ : Fin n → ℝ` with `∀ i, σ_min ≤ σ i` (`0 < σ_min`) and `σ k = σ_min`:
 1. `diagOp σ` is metrically regular with exact constant `1 / σ_min`;
 2. the explicit rank-1 perturbation `diagOp (Function.update σ k 0)` has sup-norm distance
-   **`σ_min`** from `diagOp σ` AND **fails surjectivity / metric regularity completely**! -/
+   **`σ_min`** from `diagOp σ` AND **fails surjectivity / metric regularity completely**!
+Adapted from [mordukhovich2006]; differs from the cited statement in formalization scope. -/
 @[main_result, cite mordukhovich2006
   "Chapter 1, Exact radius of metric regularity for diagonal operators" (relation := adapted)]
 theorem diag_exact_radius_metric_regularity {n : ℕ} (σ : Fin n → ℝ) (k : Fin n)
@@ -345,7 +350,8 @@ theorem diag_exact_radius_metric_regularity {n : ℕ} (σ : Fin n → ℝ) (k : 
 
 /-- **Sharp Boundary Counterexample (`κ * μ = 1`):**
 `F(x) = {x}` is globally `1`-metrically regular and `g(x) = -x` is `1`-Lipschitz (`κ * μ = 1`),
-yet `F + g` collapses identically to `{0}` and fails metric regularity for EVERY `κ' : ℝ`! -/
+yet `F + g` collapses identically to `{0}` and fails metric regularity for EVERY `κ' : ℝ`!
+Adapted from [clarke1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite clarke1998
   "Chapter 2, Sharpness of the Lyusternik–Graves condition κμ < 1" (relation := adapted)]
 theorem lyusternik_graves_boundary_counterexample :
@@ -362,7 +368,8 @@ theorem lyusternik_graves_boundary_counterexample :
 
 /-- **Hölder Metric Subregularity without Linear Metric Regularity (`f(x) = x³`):**
 `|x| ≤ |x³|^{1/3}` for ALL `x ∈ ℝ`, yet `f` fails linear metric regularity at `x = 0` for EVERY
-`κ : ℝ`! -/
+`κ : ℝ`!
+Adapted from [mordukhovich2006]; differs from the cited statement in formalization scope. -/
 @[main_result, cite mordukhovich2006
   "Chapter 1, Cubic map is Hölder subregular but not metrically regular" (relation := adapted)]
 theorem cubic_holder_subregular_not_regular :

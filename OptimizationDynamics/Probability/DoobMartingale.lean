@@ -58,7 +58,8 @@ namespace OptimizationDynamics.Probability.DoobMartingale
 
 /-- **Doob's upcrossing inequality:** for any real-valued submartingale `X` on a finite
 measure space and any `a < b`,
-`∫ ω, (upcrossingsBefore a b X N ω : ℝ) ∂μ ≤ (∫ ω, (X N ω - a)⁺ ∂μ) / (b - a)`. -/
+`∫ ω, (upcrossingsBefore a b X N ω : ℝ) ∂μ ≤ (∫ ω, (X N ω - a)⁺ ∂μ) / (b - a)`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 1.3.8 (Doob's discrete-time upcrossing inequality)" (relation := adapted)]
 theorem doob_upcrossing_ineq {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
@@ -85,7 +86,8 @@ theorem le_runMax {Ω : Type*} {X : ℕ → Ω → ℝ} {k N : ℕ} (hk : k ≤ 
   le_sup' (fun j ↦ X j ω) (mem_range.mpr (Nat.lt_succ_of_le hk))
 
 /-- **Doob's weak-`L¹` maximal inequality** for nonnegative submartingales:
-for every `lam ≥ 0`, `lam * μ.real {ω | lam ≤ runMax X N ω} ≤ ∫ ω, X N ω ∂μ`. -/
+for every `lam ≥ 0`, `lam * μ.real {ω | lam ≤ runMax X N ω} ≤ ∫ ω, X N ω ∂μ`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 1.3.8 (Doob's weak-L¹ maximal inequality)" (relation := adapted)]
 theorem doob_weak_l1_maximal_ineq {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
@@ -199,7 +201,8 @@ theorem doob_lp_maximal_of_cross {Ω : Type*} [MeasurableSpace Ω] {μ : Measure
 /-- **Doob's sharp `L^p` maximal inequality (`p > 1`)** from `MeasureTheory.maximal_ineq`,
 layer-cake Fubini, and Hölder's inequality:
 for any nonnegative submartingale `X` with `X N ∈ L^p(μ)` (`1 < p`):
-`∫ ω, (runMax X N ω) ^ p ∂μ ≤ (p / (p - 1)) ^ p * ∫ ω, (X N ω) ^ p ∂μ`! -/
+`∫ ω, (runMax X N ω) ^ p ∂μ ≤ (p / (p - 1)) ^ p * ∫ ω, (X N ω) ^ p ∂μ`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 1.3.8 (Doob's sharp L^p maximal inequality, constant (p/(p-1))^p)"
   (relation := adapted)]
@@ -431,7 +434,8 @@ theorem doob_lp_maximal_ineq {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measu
       (integral_nonneg fun ω ↦ Real.rpow_nonneg (hnn N ω) _))).mp hM_lint_le
 
 /-- **Doob's sharp `L²` maximal inequality (constant `4`):**
-`∫ ω, (runMax X N ω)² ∂μ ≤ 4 * ∫ ω, (X N ω)² ∂μ`. -/
+`∫ ω, (runMax X N ω)² ∂μ ≤ 4 * ∫ ω, (X N ω)² ∂μ`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 1.3.8 (Doob's sharp L² maximal inequality, constant 4)" (relation := adapted)]
 theorem doob_l2_maximal_ineq {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
@@ -448,7 +452,8 @@ theorem doob_l2_maximal_ineq {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measu
 
 /-- **Doob's `L¹`-bounded martingale convergence theorem:**
 if `X` is a submartingale with `∀ n, eLpNorm (X n) 1 μ ≤ C`, then `X n → ℱ.limitProcess X μ`
-almost surely! -/
+almost surely!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 1.3.15 (Doob's L¹-bounded almost-sure martingale convergence)"
   (relation := adapted)]
@@ -461,6 +466,7 @@ theorem doob_l1_bounded_ae_tendsto {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ :
 /-- **Doob's `L^p` limit boundedness (`p ≥ 1`):**
 if `X` is a submartingale with `∀ n, eLpNorm (X n) p μ ≤ C`, then `ℱ.limitProcess X μ ∈ L^p(μ)`
 with `eLpNorm (ℱ.limitProcess X μ) p μ ≤ C`. -/
+@[nolint unusedArguments]
 theorem doob_lp_bounded_memLp_limit {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
     [IsFiniteMeasure μ] {ℱ : Filtration ℕ mΩ} {X : ℕ → Ω → ℝ}
     (hX : Submartingale X ℱ μ) {p : ℝ≥0∞} {C : ℝ≥0} (hbdd : ∀ n, eLpNorm (X n) p μ ≤ C) :
@@ -474,7 +480,8 @@ On `[0, 1]` with Lebesgue measure, `M_n(x) = 2^n * 1_{(0, 2^{-n}]}(x)` satisfies
 1. `∫ M_n(x) dx = 1` for ALL `n : ℕ` (constant unit expectation!),
 2. `M_n(x) → 0` for ALL `x ∈ (0, 1]` (hence `M_n → 0` a.s.!),
 3. **`∫ 0 dx = 0 ≠ 1 = ∫ M_0 dx`** — proving uniform integrability is strictly indispensable
-   for `L¹` convergence and optional stopping `E[M_∞] = E[M_0]`! -/
+   for `L¹` convergence and optional stopping `E[M_∞] = E[M_0]`!
+   Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 1.3 (Non-UI L¹-bounded martingale with E[M_∞] = 0 ≠ 1 = E[M_0])"
   (relation := adapted)]

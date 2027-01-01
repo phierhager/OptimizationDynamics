@@ -82,7 +82,8 @@ private lemma tendsto_exp_linear_sub_half_sq_atBot (a : ℝ) :
 /-- **1D Gaussian Integration by Parts (Stein's lemma):**
 For any `C¹` function `f : ℝ → ℝ` with exponential growth bound
 `∀ x, |f x| ≤ C * exp(a * |x|)` and `∀ x, |f' x| ≤ C * exp(a * |x|)` (`C, a ≥ 0`),
-`∫ f'(x) ∂N(0, 1) = ∫ x * f(x) ∂N(0, 1)`. -/
+`∫ f'(x) ∂N(0, 1) = ∫ x * f(x) ∂N(0, 1)`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.4 (Gaussian integration by parts / Stein's lemma)" (relation := adapted)]
 theorem gaussian_ibp_1d {f f' : ℝ → ℝ} {C a : ℝ}
@@ -176,7 +177,8 @@ theorem gaussian_ibp_1d {f f' : ℝ → ℝ} {C a : ℝ}
 /-- **Closability of the Malliavin derivative from Gaussian IBP:**
 If `F_n → 0` weakly against all test divergences `δ(v)` and `E[⟨D F_n, v⟩] = E[F_n * δ(v)]`,
 and `D F_n → u` in the inner product against every test `v` from a separating family `𝒱`,
-then `u = 0`. -/
+then `u = 0`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.4 (Closability of the Malliavin derivative from Gaussian IBP)"
   (relation := adapted)]
@@ -193,7 +195,8 @@ theorem malliavin_closable_of_ibp {H : Type*} [NormedAddCommGroup H] [InnerProdu
 /-- 1D Skorokhod divergence (adjoint of `d/dx` under `N(0, 1)`): `(δ u)(x) = x * u x - u' x`. -/
 def skorokhod1D (u u' : ℝ → ℝ) (x : ℝ) : ℝ := x * u x - u' x
 
-/-- **1D Skorokhod adjoint duality:** `∫ f' u dN(0, 1) = ∫ f (δ u) dN(0, 1)`. -/
+/-- **1D Skorokhod adjoint duality:** `∫ f' u dN(0, 1) = ∫ f (δ u) dN(0, 1)`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.4 (Skorokhod divergence duality E[⟨DF, u⟩] = E[F δ(u)])" (relation := adapted)]
 theorem skorokhod_adjoint_ibp {f f' u u' : ℝ → ℝ} {C a : ℝ}
@@ -217,7 +220,8 @@ theorem skorokhod_adjoint_ibp {f f' u u' : ℝ → ℝ} {C a : ℝ}
   linarith
 
 /-- **1D Heisenberg commutation relation:** `D(δ u) = u + δ(D u)`, i.e.
-`(x u(x) - u'(x))' = u(x) + (x u'(x) - u''(x))`. -/
+`(x u(x) - u'(x))' = u(x) + (x u'(x) - u''(x))`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.4 (Heisenberg commutation relation D(δu) = u + δ(Du))" (relation := adapted)]
 theorem heisenberg_commutation_1d {u u' u'' : ℝ → ℝ}
@@ -227,7 +231,8 @@ theorem heisenberg_commutation_1d {u u' u'' : ℝ → ℝ}
   exact h1.congr_deriv (by unfold skorokhod1D; dsimp only [id_eq]; ring)
 
 /-- **Exact 1D Skorokhod isometry:**
-`E[(δ u)²] = E[u²] + E[(u')²]` under `gaussianReal 0 1`. -/
+`E[(δ u)²] = E[u²] + E[(u')²]` under `gaussianReal 0 1`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.4 (Skorokhod isometry E[δ(u)²] = E[u²] + E[(Du)²])" (relation := adapted)]
 theorem skorokhod_isometry_1d {u u' u'' : ℝ → ℝ} {C a : ℝ}
@@ -260,7 +265,8 @@ theorem skorokhod_isometry_1d {u u' u'' : ℝ → ℝ} {C a : ℝ}
 /-- The `n`-th probabilists' Hermite polynomial evaluated on `ℝ`. -/
 def hermiteFun (n : ℕ) (x : ℝ) : ℝ := Polynomial.aeval x (Polynomial.hermite n)
 
-/-- **Annihilation operator identity:** `H_{n+1}'(x) = (n + 1) * H_n(x)`. -/
+/-- **Annihilation operator identity:** `H_{n+1}'(x) = (n + 1) * H_n(x)`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.4 (Malliavin derivative as annihilation operator on Hermite chaos)"
   (relation := adapted)]
@@ -287,7 +293,8 @@ theorem hermiteFun_hasDerivAt (n : ℕ) (x : ℝ) :
   rw [hrec n] at h
   simpa [hermiteFun, map_mul, map_natCast] using h
 
-/-- **Creation operator identity:** `δ(H_n)(x) = H_{n+1}(x)`. -/
+/-- **Creation operator identity:** `δ(H_n)(x) = H_{n+1}(x)`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.4 (Skorokhod divergence as creation operator on Hermite chaos)"
   (relation := adapted)]
@@ -346,7 +353,8 @@ private lemma hermiteFun_eq_eval (m : ℕ) :
   ext x; simp [hermiteFun, Polynomial.aeval_def, Polynomial.eval_map]
 
 /-- **Exact Gaussian orthogonality of probabilists' Hermite polynomials:**
-`∫ H_m(x) * H_n(x) dN(0, 1) = if m = n then n! else 0`. -/
+`∫ H_m(x) * H_n(x) dN(0, 1) = if m = n then n! else 0`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.4 (Wiener chaos orthogonality of Hermite polynomials)" (relation := adapted)]
 theorem hermite_gaussian_orthogonality (m n : ℕ) :
@@ -422,7 +430,8 @@ theorem hermite_gaussian_orthogonality (m n : ℕ) :
 
 /-- **Malliavin–Poincaré inequality on finite Hermite Wiener chaos:**
 For any finite chaos expansion `F(x) = ∑_{n=0}^N c_n H_n(x)`:
-`Var(F) = ∫ (F - E[F])² dN(0, 1) ≤ ∫ (F')² dN(0, 1)`. -/
+`Var(F) = ∫ (F - E[F])² dN(0, 1) ≤ ∫ (F')² dN(0, 1)`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.4 (Malliavin–Poincaré / Gaussian spectral gap inequality)" (relation := adapted)]
 theorem malliavin_poincare_chaos (N : ℕ) (c : Fin (N + 1) → ℝ) :
@@ -513,7 +522,8 @@ theorem clark_ocone_integrand_unique (T : ℝ≥0)
 
 /-- **Clark–Ocone representation existence from `hasMartingaleRepresentation_wiener`:**
 Every `F ∈ L²(wienerMeasure)` admits a **unique** predictable integrand
-`φ ∈ PredictableL2 wienerMeasure wienerFiltration T` with `F = E[F] + ∫₀ᵀ φ dW` a.s. -/
+`φ ∈ PredictableL2 wienerMeasure wienerFiltration T` with `F = E[F] + ∫₀ᵀ φ dW` a.s.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.4 (Clark–Ocone / Martingale Representation uniqueness on Wiener space)"
   (relation := adapted)]
@@ -535,7 +545,8 @@ theorem clark_ocone_from_mrt (T : ℝ≥0) (F : Lp ℝ 2 wienerMeasure)
   exact clark_ocone_integrand_unique T heq
 
 /-- **Exact Clark–Ocone conditional derivative for `F = W_T³`:**
-`E[3 (x + W)^2] = 3 (x^2 + (T - t))` for `W ~ N(0, T - t)`. -/
+`E[3 (x + W)^2] = 3 (x^2 + (T - t))` for `W ~ N(0, T - t)`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.4 (Explicit Clark–Ocone integrand for W_T³)" (relation := adapted)]
 theorem clark_ocone_W3_cond_deriv (x : ℝ) (dt : ℝ≥0) :
@@ -583,7 +594,8 @@ theorem clark_ocone_W3_backward_heat (T t x : ℝ) :
       (by ring)
 
 /-- **Exact Haussmann–Clark–Ocone hedge for `F = exp(c * W_T)`:**
-`E[c * exp(c * (x + W))] = c * exp(c * x + ½ c² * dt)` for `W ~ N(0, dt)`. -/
+`E[c * exp(c * (x + W))] = c * exp(c * x + ½ c² * dt)` for `W ~ N(0, dt)`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.4 (Explicit Clark–Ocone delta hedge for exp(c W_T))" (relation := adapted)]
 theorem clark_ocone_exp_cond_deriv (c x : ℝ) (dt : ℝ≥0) :
@@ -607,7 +619,8 @@ For any `T : ℝ≥0`:
 - `E[δ(u)²] = E[(W_T² - T)²] = 2 * T²`,
 - `E[∫₀ᵀ u_t² dt] = T * E[W_T²] = T²`,
 - `E[∫₀ᵀ ∫₀ᵀ D_s u_t D_t u_s ds dt] = T²`,
-so **`2 * T² = T² + T²`**, and for all `T > 0`, **`E[δ(u)²] ≠ E[∫₀ᵀ u_t² dt]`**! -/
+so **`2 * T² = T² + T²`**, and for all `T > 0`, **`E[δ(u)²] ≠ E[∫₀ᵀ u_t² dt]`**!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.4 (Anticipating Skorokhod integral counterexample to Itô isometry)"
   (relation := adapted)]

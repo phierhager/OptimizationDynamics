@@ -209,7 +209,8 @@ variable {E U : Type*}
 
 /-- **KKT sufficiency and uniqueness for strictly convex mpQPs (`[boyd2004]`).**
 Any KKT pair `(u, lam)` at parameter `x` is the unique global minimizer of `mpqpObj P x` on
-`mpqpFeas P x`, with exact quadratic growth `(εH / 2) * ‖v - u‖² ≤ J(x, v) - J(x, u)`. -/
+`mpqpFeas P x`, with exact quadratic growth `(εH / 2) * ‖v - u‖² ≤ J(x, v) - J(x, u)`.
+Adapted; differs from [boyd2004] in formalization scope. -/
 @[main_result, cite boyd2004 "Section 5.5.3, KKT sufficiency for strictly convex QP"
   (relation := adapted)]
 theorem mpqp_kkt_sufficient_and_unique {m : ℕ} (P : MPQP E U m) {x : E} {u : U}
@@ -273,7 +274,8 @@ theorem mpqp_solution_unique {m : ℕ} (P : MPQP E U m) {x : E} {u v : U}
 
 /-- **Existence and uniqueness of the mpQP minimizer on any complete real Hilbert space.**
 Proved via the Hilbert projection theorem on the closed convex polyhedron `mpqpFeas P x` under
-the equivalent `H`-inner product (no finite-dimensionality or LICQ needed). -/
+the equivalent `H`-inner product (no finite-dimensionality or LICQ needed).
+Adapted from [boyd2004]; differs from the cited statement in formalization scope. -/
 @[main_result, cite boyd2004 "Section 4.4, Existence and uniqueness for strictly convex QP"
   (relation := adapted)]
 theorem mpqp_existsUnique_solution {m : ℕ} (P : MPQP E U m) {x : E}
@@ -362,7 +364,8 @@ theorem mpqp_existsUnique_solution {m : ℕ} (P : MPQP E U m) {x : E}
 If `Y : E →L[ℝ] E` makes the augmented objective
 `J_Y(x, u) = (1/2) ⟪u, H u⟫ + ⟪F x + c, u⟫ + (1/2) ⟪x, Y x⟫` jointly convex on `E × U`
 (as holds automatically for linear-quadratic MPC with `Q ⪰ 0, R ≻ 0`), then
-`V_Y*(x) = V*(x) + (1/2) ⟪x, Y x⟫` is convex on `mpqpDomain P`. -/
+`V_Y*(x) = V*(x) + (1/2) ⟪x, Y x⟫` is convex on `mpqpDomain P`.
+Adapted; differs from [boyd2004] in formalization scope. -/
 @[main_result, cite boyd2004 "Section 3.2.5, Partial minimization preserves convexity"
   (relation := adapted)]
 theorem mpqp_augmented_value_convex {m : ℕ} (P : MPQP E U m) (Y : E →L[ℝ] E)
@@ -395,7 +398,8 @@ theorem mpqp_augmented_value_convex {m : ℕ} (P : MPQP E U m) (Y : E →L[ℝ] 
   rw [hval_eq _ _ hu_mid, hval_eq _ _ hu₁, hval_eq _ _ hu₂]
   linarith [hjoint x₁ x₂ u₁ u₂ a b ha hb hab]
 
-/-- **Every critical region `CR_A` is a closed convex polyhedron.** -/
+/-- **Every critical region `CR_A` is a closed convex polyhedron.**
+Adapted from [nocedal2006]; differs from the cited statement in formalization scope. -/
 @[main_result, cite nocedal2006 "Chapter 16, Polyhedral critical regions of mpQP"
   (relation := adapted)]
 theorem mpqp_criticalRegion_closed_convex {m : ℕ} (P : MPQP E U m) (A : Finset (Fin m))
@@ -442,7 +446,8 @@ theorem mpqp_criticalRegion_closed_convex {m : ℕ} (P : MPQP E U m) (A : Finset
 /-- **Explicit affine optimality on every critical region `CR_A`.**
 For every `x ∈ CR_A`, the affine feedback law `u_A(x) = K x + k` (with dual multiplier
 `λ_i = M_i x + d_i` on `A` and `0` outside `A`) satisfies the exact KKT conditions and is
-therefore the unique global minimizer of the mpQP at `x`. -/
+therefore the unique global minimizer of the mpQP at `x`.
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998 "Explicit affine MPC optimality on critical regions"
   (relation := adapted)]
 theorem mpqp_affine_feedback_optimal_on_criticalRegion {m : ℕ} (P : MPQP E U m)
@@ -493,7 +498,8 @@ theorem mpqp_piecewise_affine_unique_on_overlap {m : ℕ} (P : MPQP E U m)
   exact mpqp_solution_unique P h1 h2
 
 /-- **Global continuity of the explicit piecewise-affine MPC control law** across any finite
-cover of closed critical regions. -/
+cover of closed critical regions.
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998 "Continuity of explicit piecewise-affine MPC feedback"
   (relation := adapted)]
 theorem mpqp_piecewise_affine_continuousOn {m : ℕ} {J : Type*} [Finite J]
@@ -528,7 +534,8 @@ theorem mpqp_piecewise_affine_continuousOn {m : ℕ} {J : Type*} [Finite J]
 
 /-- **Global `L`-Lipschitz continuity of the explicit piecewise-affine MPC feedback** over any
 convex domain `D` covered by finitely many closed critical regions with `‖K_j‖ ≤ L`.
-Proved by elementary finite-interval partitioning of the segment `[x, y] ⊆ D`. -/
+Proved by elementary finite-interval partitioning of the segment `[x, y] ⊆ D`.
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998 "Global Lipschitz continuity of piecewise-affine explicit MPC"
   (relation := adapted)]
 theorem mpqp_piecewise_affine_lipschitzOn {m : ℕ} {J : Type*} [Finite J]
@@ -708,7 +715,8 @@ theorem mpqp_piecewise_affine_lipschitzOn {m : ℕ} {J : Type*} [Finite J]
   simpa only [hγ0, hγ1, sub_zero, mul_one] using h
 
 /-- **Direct Lipschitz sensitivity for fixed-constraint mpQPs (`e = 0`).**
-`‖u*(x) - u*(y)‖ ≤ (‖F‖ / ε_H) * ‖x - y‖` on any complete real Hilbert space (3-line proof). -/
+`‖u*(x) - u*(y)‖ ≤ (‖F‖ / ε_H) * ‖x - y‖` on any complete real Hilbert space (3-line proof).
+Adapted from [nocedal2006]; differs from the cited statement in formalization scope. -/
 @[main_result, cite nocedal2006 "Chapter 16, Cost-perturbation Lipschitz sensitivity of QP"
   (relation := adapted)]
 theorem mpqp_solution_lipschitz_in_cost {m : ℕ} (P : MPQP E U m) (he : ∀ i, P.e i = 0)

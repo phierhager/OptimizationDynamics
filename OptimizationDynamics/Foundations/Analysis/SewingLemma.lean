@@ -746,7 +746,8 @@ theorem sewingGerm_add [CompleteSpace E] {Ξ : ℝ → ℝ → E} {a b θ C s u 
 For any two-parameter germ `Ξ : ℝ → ℝ → E` on a complete real Banach space `E` satisfying
 `HasSewingBound Ξ a b θ C` (`θ > 1`), there exists a **unique** additive map `I : ℝ → ℝ → E`
 on `[a, b]` such that `‖I s t - Ξ s t‖ ≤ K · (t - s)^θ` for some `K ≥ 0` (and in fact with
-the sharp dyadic constant `K = C / (1 - 2^(1 - θ))`). -/
+the sharp dyadic constant `K = C / (1 - 2^(1 - θ))`).
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 1, completeness and unique limit construction"
   (relation := adapted)]
 theorem sewing_lemma [CompleteSpace E] {Ξ : ℝ → ℝ → E} {a b θ C : ℝ}
@@ -888,7 +889,8 @@ for `α`-Hölder `Y : ℝ → ℝ` and `β`-Hölder `X : ℝ → E` on `[a, b]` 
 `youngGerm Y X` satisfies `HasSewingBound` with exponent `α + β` and constant `C_Y * C_X`,
 so the Young integral `∫_s^t Y dX = sewingGerm (youngGerm Y X) s t` exists uniquely and
 satisfies
-`‖I s t - Y s • (X t - X s)‖ ≤ (C_Y * C_X / (1 - 2^(1 - (α + β)))) * (t - s)^(α + β)`. -/
+`‖I s t - Y s • (X t - X s)‖ ≤ (C_Y * C_X / (1 - 2^(1 - (α + β)))) * (t - s)^(α + β)`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 1, Banach-space completion and Young integral"
   (relation := adapted)]
 theorem young_integral_exists_unique [CompleteSpace E]

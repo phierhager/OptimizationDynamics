@@ -218,6 +218,7 @@ section ConcreteFilters
 /-- **Tikhonov spectral filter** `g_α(λ) = 1 / (λ + α)`, `r_α(λ) = α / (λ + α)`. -/
 def tikhonovG (α lam : ℝ) : ℝ := 1 / (lam + α)
 
+/-- Tikhonov spectral filter function `α / (λ + α)`. -/
 def tikhonovR (α lam : ℝ) : ℝ := α / (lam + α)
 
 /-- **Tikhonov filter has exact qualification `ν₀ = 1`** with optimal `C_g = 1 / 2`,
@@ -309,6 +310,7 @@ theorem iterTikhonov_qual_bound (m : ℕ) {α lam ν : ℝ}
 /-- **Truncated SVD (TSVD) spectral filter** (`g_α(λ) = λ⁻¹ 1_{λ ≥ α}`). -/
 def tsvdG (α lam : ℝ) : ℝ := if α ≤ lam then lam⁻¹ else 0
 
+/-- Truncated-SVD spectral filter indicator function. -/
 def tsvdR (α lam : ℝ) : ℝ := if α ≤ lam then 0 else 1
 
 /-- **TSVD has infinite qualification**: satisfies `SpectralFilter` for EVERY `ν₀ ≥ 0` with

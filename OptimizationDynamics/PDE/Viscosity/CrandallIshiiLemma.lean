@@ -269,7 +269,8 @@ theorem infConv_le {ε M : ℝ} (hε : 0 < ε) {v : (Fin n → ℝ) → ℝ}
 
 /-- **Exact attainment of sup-convolution (CIL Lemma A.5):**
 if `u` is upper semicontinuous and `|u y| ≤ M` everywhere, then for every `ε > 0` and `x`,
-there exists `y*` attaining `supConv ε u x` with **`euclSq (x - y*) ≤ 4 * ε * M`**! -/
+there exists `y*` attaining `supConv ε u x` with **`euclSq (x - y*) ≤ 4 * ε * M`**!
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992 "Lemma A.5, Attainment of sup-convolution"
   (relation := adapted)]
 theorem supConv_attained {ε M : ℝ} (hε : 0 < ε) (hM_nn : 0 ≤ M) {u : (Fin n → ℝ) → ℝ}
@@ -322,7 +323,8 @@ theorem supConv_attained {ε M : ℝ} (hε : 0 < ε) (hM_nn : 0 ≤ M) {u : (Fin
   exact ⟨ystar, hbound, hsup_eq⟩
 
 /-- **Exact semiconvexity of `supConv` (CIL Lemma A.5):**
-`x ↦ supConv ε u x + (1 / (2 * ε)) * euclSq x` is convex on all of `Fin n → ℝ`! -/
+`x ↦ supConv ε u x + (1 / (2 * ε)) * euclSq x` is convex on all of `Fin n → ℝ`!
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992 "Lemma A.5, Semiconvexity of sup-convolution"
   (relation := adapted)]
 theorem supConv_isSemiconvex {ε M : ℝ} (hε : 0 < ε) {u : (Fin n → ℝ) → ℝ}
@@ -381,7 +383,8 @@ theorem supConv_isSemiconvex {ε M : ℝ} (hε : 0 < ε) {u : (Fin n → ℝ) �
 if `(p, X) ∈ J^{2,+} (supConv ε u) x` and `y*` attains `supConv ε u x`, then:
 1. `p = (1 / ε) • (y* - x)`;
 2. `(p, X) ∈ J^{2,+} u y*`;
-3. `(X + (1 / ε) • 1).PosSemidef`! -/
+3. `(X + (1 / ε) • 1).PosSemidef`!
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992
   "Lemma A.5, Superjet transfer from sup-convolution to original function" (relation := adapted)]
 theorem memSuperjet2_of_supConv_memSuperjet2 {ε M : ℝ} (hε : 0 < ε)
@@ -445,7 +448,8 @@ section RademacherAndJensen
 
 variable {n m : ℕ}
 
-/-- **Lipschitz maps preserve Lebesgue measure up to `K ^ n` (via Hausdorff measure).** -/
+/-- **Lipschitz maps preserve Lebesgue measure up to `K ^ n` (via Hausdorff measure).**
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992
   "Lemma A.3, Lipschitz image measure bound via Hausdorff measure" (relation := adapted)]
 theorem volume_image_le_of_lipschitz {K : ℝ≥0} {g : (Fin m → ℝ) → (Fin m → ℝ)}
@@ -463,7 +467,8 @@ theorem volume_image_zero_of_lipschitz {K : ℝ≥0} {g : (Fin m → ℝ) → (F
 
 /-- **Exact `C^{1,1}` second-order Taylor jet at any differentiability point of `∇φ`:**
 if `φ` has gradient `g` everywhere and `g` is Fréchet-differentiable at `x` with Jacobian `L`,
-then `H := symmPart (clmToMatrix L)` belongs to `J^{2,+} φ(x) ∩ J^{2,-} φ(x)`! -/
+then `H := symmPart (clmToMatrix L)` belongs to `J^{2,+} φ(x) ∩ J^{2,-} φ(x)`!
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992
   "§3, Second-order Taylor jet at Rademacher differentiability points of the gradient"
   (relation := adapted)]
@@ -633,7 +638,8 @@ private theorem jensen_contact_avoiding_null {φ : (Fin m → ℝ) → ℝ}
 if `φ : (Fin n → ℝ) → ℝ` has a `K`-Lipschitz gradient `g` and attains a strict maximum at `x₀`
 on `closedBall x₀ r` (`∀ y ∈ sphere x₀ r, φ y < φ x₀`), then for every `δ > 0` there exists
 `x ∈ ball x₀ r` and symmetric `H` with `‖g x‖ < δ`,
-`memSuperjet2 φ x (g x) H`, `memSubjet2 φ x (g x) H`, and **`(-H).PosSemidef`** (`H ⪯ 0`)! -/
+`memSuperjet2 φ x (g x) H`, `memSubjet2 φ x (g x) H`, and **`(-H).PosSemidef`** (`H ⪯ 0`)!
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992
   "Lemma A.3, Jensen's maximum principle lemma for C^{1,1} functions" (relation := adapted)]
 theorem jensen_lemma_c11 {φ : (Fin n → ℝ) → ℝ} {g : (Fin n → ℝ) → (Fin n → ℝ)}
@@ -821,7 +827,8 @@ then unconditionally there exist `p ∈ ℝⁿ` and symmetric matrices `X, Y` wi
 1. `memSuperjet2Closure u x₀ p X`,
 2. `memSubjet2Closure v y₀ p Y`,
 3. `(fromBlocks (α • 1) (-(α • 1)) (-(α • 1)) (α • 1) - fromBlocks X 0 0 (-Y)).PosSemidef`,
-4. `(Y - X).PosSemidef`. -/
+4. `(Y - X).PosSemidef`.
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992
   "Theorem 3.2, Crandall–Ishii lemma for C^{1,1} functions" (relation := adapted)]
 theorem crandall_ishii_lemma_c11 {u v : (Fin n → ℝ) → ℝ}
@@ -1265,7 +1272,8 @@ theorem crandall_ishii_lemma_c11 {u v : (Fin n → ℝ) → ℝ}
 /-- **Unconditional Diagonal Crandall–Ishii Lemma (`hCI` directly discharged):**
 if `u, v : (Fin n → ℝ) → ℝ` are `C^{1,1}` and `u - v` attains a local maximum at `x₀`,
 then unconditionally there exist `p, X, Y` with `memSuperjet2Closure u x₀ p X`,
-`memSubjet2Closure v x₀ p Y`, and `(Y - X).PosSemidef`. -/
+`memSubjet2Closure v x₀ p Y`, and `(Y - X).PosSemidef`.
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992
   "Theorem 3.2, Unconditional diagonal Crandall–Ishii jet extraction" (relation := adapted)]
 theorem crandall_ishii_diagonal_c11 {u v : (Fin n → ℝ) → ℝ}
@@ -1473,7 +1481,8 @@ theorem crandall_ishii_diagonal_c11 {u v : (Fin n → ℝ) → ℝ}
 /-- **Unconditional Second-Order Comparison Principle (NO `hCI` Hypothesis!):**
 on any compact set `K ⊆ ℝⁿ` with open interior `K \ Γ`, for any jointly continuous strictly
 proper degenerate-elliptic operator `F` and any `C^{1,1}` viscosity subsolution `u` and
-supersolution `v` with `u ≤ v` on `Γ`, **`∀ x ∈ K, u x ≤ v x`**! -/
+supersolution `v` with `u ≤ v` on `Γ`, **`∀ x ∈ K, u x ≤ v x`**!
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992
   "Theorem 3.3, Comparison principle with Crandall–Ishii discharged for C^{1,1} solutions"
   (relation := adapted)]

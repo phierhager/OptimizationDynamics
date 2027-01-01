@@ -58,7 +58,7 @@ open OptimizationDynamics.Systems.SmallGainISS
 
 /-- **Unconditional exponential ISS Grönwall inequality**:
 if `V : ℝ → ℝ` obeys `V'(s) ≤ -c * V(s) + σ` on `[0, t]` (`c > 0`), then
-**`V t ≤ exp (-c * t) * V 0 + (1 - exp (-c * t)) * (σ / c)`**! -/
+**`V t ≤ exp (-c * t) * V 0 + (1 - exp (-c * t)) * (σ / c)`**! Ref: [khalil2002]. -/
 @[main_result, cite khalil2002 "Theorem 4.19 (Exponential ISS-Lyapunov bound)"]
 theorem iss_exp_of_lyapunov {V V' : ℝ → ℝ} {c σ t : ℝ} (hc : 0 < c) (ht : 0 ≤ t)
     (hV : ∀ s ∈ Icc 0 t, HasDerivAt V (V' s) s)
@@ -92,7 +92,8 @@ theorem iss_exp_of_lyapunov {V V' : ℝ → ℝ} {c σ t : ℝ} (hc : 0 < c) (ht
 
 /-- **Unconditional sublevel trapping with exponential decay outside `{V ≤ B}`**:
 if `V : ℝ → ℝ` is differentiable on `[0, t]` and satisfies `B < V s → V' s ≤ -c * V s`
-(`c > 0, B ≥ 0`), then **`V t ≤ max (exp (-c * t) * V 0) B`** for **all `t ≥ 0`**! -/
+(`c > 0, B ≥ 0`), then **`V t ≤ max (exp (-c * t) * V 0) B`** for **all `t ≥ 0`**!
+Ref: [khalil2002]. -/
 @[main_result, cite khalil2002 "Theorem 4.19 (ISS sublevel-set trapping)"]
 theorem sublevel_trapping_exp_decay {V V' : ℝ → ℝ} {c B t : ℝ} (hc : 0 < c) (hB : 0 ≤ B)
     (ht : 0 ≤ t)
@@ -155,7 +156,8 @@ theorem sublevel_trapping_exp_decay {V V' : ℝ → ℝ} {c B t : ℝ} (hc : 0 <
 
 /-- **Khalil Theorem 4.19 (ISS-Lyapunov Sufficiency)**:
 if `α₁ ‖x t‖ ≤ V t ≤ α₂ ‖x t‖` with `α₂` monotone and `χ uMax < ‖x s‖ → V' s ≤ -c * V s`,
-then **`α₁ (‖x t‖) ≤ max (exp (-c * t) * α₂ (‖x 0‖)) (α₂ (χ uMax))`** for all `t ≥ 0`! -/
+then **`α₁ (‖x t‖) ≤ max (exp (-c * t) * α₂ (‖x 0‖)) (α₂ (χ uMax))`** for all `t ≥ 0`!
+Ref: [khalil2002]. -/
 @[main_result, cite khalil2002 "Theorem 4.19 (ISS from ISS-Lyapunov function)"]
 theorem iss_of_issLyapunov {E : Type*} [NormedAddCommGroup E]
     {x : ℝ → E} {V V' : ℝ → ℝ} {α₁ α₂ χ : ℝ → ℝ} {c uMax t : ℝ}
@@ -179,7 +181,7 @@ theorem iss_of_issLyapunov {E : Type*} [NormedAddCommGroup E]
 
 /-- **Contractive Jiang–Teel–Praly nonlinear small-gain bound**:
 if `s₁ ≤ γ₁ s₂ + b₁`, `s₂ ≤ γ₂ s₁ + b₂`, `γ₁` is monotone subadditive (`γ₁ (a + b) ≤ γ₁ a + γ₁ b`),
-and `γ₁ (γ₂ r) ≤ θ * r` with `θ < 1`, then **`s₁ ≤ (b₁ + γ₁ b₂) / (1 - θ)`**! -/
+and `γ₁ (γ₂ r) ≤ θ * r` with `θ < 1`, then **`s₁ ≤ (b₁ + γ₁ b₂) / (1 - θ)`**! Ref: [sontag1995]. -/
 @[main_result, cite sontag1995 "Section 2 (Contractive nonlinear small-gain bound)"]
 theorem contractive_small_gain_bound {γ₁ γ₂ : ℝ → ℝ} {θ b₁ b₂ s₁ s₂ : ℝ}
     (hθ : θ < 1)
@@ -209,7 +211,8 @@ theorem small_gain_id_fails (R : ℝ) :
 /-- **Unconditional Willems (1972) negative-feedback passivity theorem**:
 for any two passive systems (`V₁' ≤ ⟪u₁, y₁⟫`, `V₂' ≤ ⟪u₂, y₂⟫`) connected in negative feedback
 `u₁ = r₁ - y₂`, `u₂ = r₂ + y₁` on any real inner-product space `Y`, the total storage `V₁ + V₂`
-satisfies exact cross-term cancellation: **`V₁' + V₂' ≤ ⟪r₁, y₁⟫ + ⟪r₂, y₂⟫`**! -/
+satisfies exact cross-term cancellation: **`V₁' + V₂' ≤ ⟪r₁, y₁⟫ + ⟪r₂, y₂⟫`**!
+Ref: [willems1972]. -/
 @[main_result, cite willems1972 "Theorem 2 (Negative feedback preserves passivity)"]
 theorem passivity_feedback_dissipation {Y : Type*} [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
     {r₁ r₂ y₁ y₂ : Y} {V₁' V₂' : ℝ}
@@ -223,7 +226,8 @@ theorem passivity_feedback_dissipation {Y : Type*} [NormedAddCommGroup Y] [Inner
 /-- **Unconditional strict output passivity ⇒ finite-gain `L²` stability** (Willems 1972 /
 Khalil 2002 Thm. 6.3):
 from `V t - V 0 + δ ∫₀ᵗ ‖y s‖² ≤ ∫₀ᵗ ⟪r s, y s⟫` with `δ > 0, V 0 = 0, V t ≥ 0`, proves
-**`∫₀ᵗ ‖y s‖² ds ≤ δ⁻² * ∫₀ᵗ ‖r s‖² ds`** unconditionally (exact `L²` gain `δ⁻¹`!)! -/
+**`∫₀ᵗ ‖y s‖² ds ≤ δ⁻² * ∫₀ᵗ ‖r s‖² ds`** unconditionally (exact `L²` gain `δ⁻¹`!)!
+Ref: [khalil2002]. -/
 @[main_result, cite khalil2002 "Theorem 6.3 (Strict output passivity implies L² stability)"]
 theorem strict_output_passivity_l2_gain {Y : Type*} [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
     {r y : ℝ → Y} {δ t V0 Vt : ℝ} (hδ : 0 < δ) (ht : 0 ≤ t)
@@ -350,7 +354,7 @@ lemma issKLDecay_tendsto_zero {ρ : ℝ → ℝ} (hρ : IsClassK ρ) {r : ℝ} (
 /-- **General Class-`𝒦` Sublevel Trapping & `𝒦ℒ` Decay** (no linear rate required!):
 if `V : ℝ → ℝ` is differentiable on `[0, t]` (`t ≥ 0`) and satisfies `B < V s → V' s ≤ -ρ (V s)`
 for any class-`𝒦` function `ρ` (`B ≥ 0`), then
-**`V t ≤ max (issKLDecay ρ (V 0) t) B`**! -/
+**`V t ≤ max (issKLDecay ρ (V 0) t) B`**! Ref: [sontag1995]. -/
 @[main_result, cite sontag1995 "Theorem 1 (Class-K sublevel trapping and KL decay)"]
 theorem sublevel_trapping_classK {V V' ρ : ℝ → ℝ} {B t : ℝ}
     (hρ : IsClassK ρ) (hB : 0 ≤ B) (ht : 0 ≤ t)
@@ -442,7 +446,7 @@ there exists a genuine class-`𝒦` decay rate `ρ` (`ρ = α₃ ∘ α₂⁻¹`
 such that for **all `t ≥ 0`**:
 **`α₁ ‖x t‖ ≤ max (issKLDecay ρ (α₂ ‖x 0‖) t) (α₂ (χ uMax))`**,
 with `issKLDecay ρ r 0 = r`, `issKLDecay ρ r` antitone, and `issKLDecay ρ r t → 0` as `t → ∞`!
-(Zero linear rate / exponential decay assumption!) -/
+(Zero linear rate / exponential decay assumption!) Ref: [sontag1995]. -/
 @[main_result, cite sontag1995 "Theorem 1 (Full K_infty ISS-Lyapunov sufficiency)"]
 theorem iss_of_issLyapunov_classKInf {E : Type*} [NormedAddCommGroup E]
     {x : ℝ → E} {V V' : ℝ → ℝ} {α₁ α₂ α₃ χ : ℝ → ℝ} {uMax t : ℝ}
@@ -563,7 +567,7 @@ theorem iss_of_issLyapunov_classKInf {E : Type*} [NormedAddCommGroup E]
 for ANY monotone `γ₁` and ANY nonlinear gains satisfying **`∀ r > 0, γ₁ (γ₂ r) < r`**
 (zero linearity, zero subadditivity!), the coupled inequalities
 `s₁ ≤ max (γ₁ s₂) b₁`, `s₂ ≤ max (γ₂ s₁) b₂` (`b₁, b₂ ≥ 0`) imply
-**`s₁ ≤ max b₁ (γ₁ b₂)`**! -/
+**`s₁ ≤ max b₁ (γ₁ b₂)`**! Ref: [sontag1995]. -/
 @[main_result, cite sontag1995 "Section 2 (General nonlinear small-gain, max-form)"]
 theorem nonlinear_small_gain_max {γ₁ γ₂ : ℝ → ℝ} {b₁ b₂ s₁ s₂ : ℝ}
     (hb₁ : 0 ≤ b₁)
@@ -596,7 +600,7 @@ for ANY monotone gains `γ₁, γ₂ : ℝ → ℝ` and ANY positive scaling `ρ
 JTP small-gain condition **`∀ r > 0, (1 + ρ) * γ₁ ((1 + ρ) * γ₂ r) < r`**
 (NO subadditivity, NO linear `θ < 1` on `γ₁ ∘ γ₂`!), the coupled additive inequalities
 `s₁ ≤ γ₁ s₂ + b₁`, `s₂ ≤ γ₂ s₁ + b₂` (`b₁, b₂ ≥ 0`) imply
-**`s₁ ≤ max ((1 + ρ⁻¹) * b₁) ((1 + ρ) * γ₁ ((1 + ρ⁻¹) * b₂))`**! -/
+**`s₁ ≤ max ((1 + ρ⁻¹) * b₁) ((1 + ρ) * γ₁ ((1 + ρ⁻¹) * b₂))`**! Ref: [sontag1995]. -/
 @[main_result, cite sontag1995 "Section 2 (Jiang–Teel–Praly additive nonlinear small-gain)"]
 theorem nonlinear_small_gain_jtp {γ₁ γ₂ : ℝ → ℝ} {ρ b₁ b₂ s₁ s₂ : ℝ}
     (hρ : 0 < ρ) (hb₁ : 0 ≤ b₁)

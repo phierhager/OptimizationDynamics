@@ -242,7 +242,8 @@ lemma penalizedPush_mono_of_integrableOn (S Y : ℝ≥0 → C(ℝ≥0, ℝ) → 
 /-- **Unconditional existence and uniqueness of the penalized Wiener BSDE** for every `n : ℕ`
 ([pardouxpeng1990], Theorem 3.1; El Karoui et al. 1997, Section 6).
 Follows directly from `existsUnique_wiener_bsde` (`WienerMRT.lean`) with **no**
-`HasMartingaleRepresentation` hypothesis. -/
+`HasMartingaleRepresentation` hypothesis.
+Adapted from [elkaroui1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite elkaroui1997 "Theorem 3.1 (Penalized reflected BSDE approximation)"
   (relation := adapted)]
 theorem existsUnique_penalized_wiener_bsde {T Ly Lz : ℝ≥0} (n : ℕ)
@@ -384,7 +385,8 @@ lemma wienerItoIntegralProcess_setIntegral_eq {T s t : ℝ≥0} (hst : s ≤ t) 
 /-- **Supermartingale inequality for reflected Wiener BSDEs**
 (El Karoui et al. 1997, Section 2; [pardouxpeng1990]).
 For every `0 ≤ s ≤ t ≤ T` and every `wienerFiltration s`-measurable event `A`,
-`∫_A Y_s dμ ≥ ∫_A (Y_t + ∫_{(s, t]} β_r dr) dμ`. -/
+`∫_A Y_s dμ ≥ ∫_A (Y_t + ∫_{(s, t]} β_r dr) dμ`.
+Adapted from [elkaroui1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite elkaroui1997 "Theorem 3.1 (Supermartingale property of reflected BSDE)"
   (relation := adapted)]
 theorem reflected_bsde_supermartingale_ineq {T s t : ℝ≥0} (hst : s ≤ t) (htT : t ≤ T)
@@ -473,7 +475,8 @@ theorem reflected_bsde_expectation_ge_deterministic {T t : ℝ≥0} (htT : t ≤
 /-- **Discrete Snell-envelope upper bound over stopping times on any finite grid**
 `t 0 ≤ t 1 ≤ … ≤ t k = T`.
 For every adapted stopping time `τ : C(ℝ≥0, ℝ) → ℝ≥0` taking values in `{t 0, …, t k}`,
-`E[Y_0] ≥ E[∫_{(0, τ]} β_r dr + (if τ = T then ξ else S_τ)]`. -/
+`E[Y_0] ≥ E[∫_{(0, τ]} β_r dr + (if τ = T then ξ else S_τ)]`.
+Adapted from [elkaroui1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite elkaroui1997
   "Chapter 3 (Discrete Snell envelope upper bound for reflected BSDEs)"
   (relation := adapted)]
@@ -770,7 +773,8 @@ and `K` is flat on `{S < Y}`, the first hitting time
 1. `0 ≤ τ*(ω) ≤ T`;
 2. `K_{τ*(ω)}(ω) = 0` (no reflection occurs strictly before `τ*`);
 3. if `τ*(ω) < T`, then `Y_{τ*(ω)}(ω) = S_{τ*(ω)}(ω)`;
-4. `Y_0(ω) = (if τ*(ω) = T then ξ(ω) else S_{τ*(ω)}(ω)) + ∫_{(0, τ*]} β_r dr - I_{τ*}(Z)`. -/
+4. `Y_0(ω) = (if τ*(ω) = T then ξ(ω) else S_{τ*(ω)}(ω)) + ∫_{(0, τ*]} β_r dr - I_{τ*}(Z)`.
+Adapted from [elkaroui1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite elkaroui1997
   "Chapter 3 (Pathwise optimal hitting time for reflected BSDEs)"
   (relation := adapted)]

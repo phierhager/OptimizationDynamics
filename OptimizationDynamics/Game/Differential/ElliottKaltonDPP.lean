@@ -152,7 +152,9 @@ theorem spliceStrat_isNonant {H U W : Type*}
 /-- Abstract causal controlled differential-game flow with additive running + terminal payoff on
 any state space `H` and control sets `uSet ⊆ U`, `wSet ⊆ W`. -/
 structure DiffGameFlow (H U W : Type*) where
+  /-- Admissible control set for player 1. -/
   uSet : Set U
+  /-- Admissible control set for player 2. -/
   wSet : Set W
   uSet_nonempty : uSet.Nonempty
   wSet_nonempty : wSet.Nonempty
@@ -622,20 +624,31 @@ structure ODEGameData (H U W : Type*)
     [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
     [PseudoMetricSpace U] [MeasurableSpace U] [BorelSpace U]
     [PseudoMetricSpace W] [MeasurableSpace W] [BorelSpace W] where
+  /-- Admissible control set for player 1. -/
   uSet : Set U
+  /-- Admissible control set for player 2. -/
   wSet : Set W
   uSet_ne : uSet.Nonempty
   wSet_ne : wSet.Nonempty
   uSet_compact : IsCompact uSet
   wSet_compact : IsCompact wSet
+  /-- State dynamics vector field. -/
   f : H → U → W → H
+  /-- Running cost function. -/
   L : H → U → W → ℝ
+  /-- Terminal cost function. -/
   g : H → ℝ
+  /-- Uniform norm bound on the dynamics `f`. -/
   M_f : ℝ
+  /-- Lipschitz constant of the dynamics `f`. -/
   L_f : ℝ
+  /-- Uniform norm bound on the running cost `L`. -/
   M_L : ℝ
+  /-- Lipschitz constant of the running cost `L`. -/
   L_L : ℝ
+  /-- Uniform norm bound on the terminal cost `g`. -/
   M_g : ℝ
+  /-- Lipschitz constant of the terminal cost `g`. -/
   L_g : ℝ
   hMf : 0 ≤ M_f
   hLf : 0 ≤ L_f
@@ -1387,7 +1400,8 @@ lemma ekUpperVal_zero (x : H) : G.ekUpperVal 0 x = G.g x := by
   rw [G.dual.ekLowerVal_zero] at h
   dsimp [dual] at h; linarith
 
-/-- **Exact Evans–Souganidis (1984) Theorem 3.1 — Lower Value DPP over measurable controls!** -/
+/-- **Exact Evans–Souganidis (1984) Theorem 3.1 — Lower Value DPP over measurable controls!**
+Ref: [bardi1997]. -/
 @[main_result, cite bardi1997 "Chapter VIII, Theorem 3.1 (Lower value DPP)"]
 theorem ekLowerVal_dpp_exact {t h : ℝ} (hh : 0 ≤ h) (ht : h ≤ t) (x : H) :
     G.ekLowerVal t x =
@@ -1848,7 +1862,8 @@ private lemma testFun_backward_ftc
 /-- **Unconditional Evans–Souganidis (1984) Theorem 3.2 — Lower Value Viscosity Solution!**
 On an arbitrary real Hilbert space `H` with state-dependent bounded Lipschitz dynamics `(f, L)`
 and terminal payoff `g`, `G.ekLowerVal` is unconditionally a multidimensional viscosity solution
-of `∂ₜV⁻ + H⁻(x, DV⁻) = 0` on `[0, T] × H`. **ZERO `hdpp`, ZERO `hsub`, ZERO `hsup`!** -/
+of `∂ₜV⁻ + H⁻(x, DV⁻) = 0` on `[0, T] × H`. **ZERO `hdpp`, ZERO `hsub`, ZERO `hsup`!**
+Ref: [bardi1997]. -/
 @[main_result, cite bardi1997 "Chapter VIII, Theorem 3.2 (Unconditional lower Isaacs solution)"]
 theorem ekLowerVal_isLocalSolutionOn (T : ℝ) :
     IsLocalSolutionOn (fun x _ p ↦ forwardLowerIsaacs G.f G.L G.uSet G.wSet x p)
@@ -2250,7 +2265,7 @@ theorem ekLowerVal_isLocalSolutionOn (T : ℝ) :
     dsimp [csup] at hdiv; linarith
 
 /-- **Exact Evans–Souganidis (1984) Theorem 3.1 — Upper Value DPP over measurable controls!**
-Proved by exact sign-flip duality `G.dual`. -/
+Proved by exact sign-flip duality `G.dual`. Ref: [bardi1997]. -/
 @[main_result, cite bardi1997 "Chapter VIII, Theorem 3.1 (Upper value DPP)"]
 theorem ekUpperVal_dpp_exact {t h : ℝ} (hh : 0 ≤ h) (ht : h ≤ t) (x : H) :
     G.ekUpperVal t x =
@@ -2314,7 +2329,7 @@ theorem ekUpperVal_dpp_exact {t h : ℝ} (hh : 0 ≤ h) (ht : h ≤ t) (x : H) :
 
 /-- **Unconditional Evans–Souganidis (1984) Theorem 3.2 — Upper Value Viscosity Solution!**
 Proved by exact sign-flip duality from `G.dual.ekLowerVal_isLocalSolutionOn`.
-**ZERO `hdpp`, ZERO `hsub`, ZERO `hsup`!** -/
+**ZERO `hdpp`, ZERO `hsub`, ZERO `hsup`!** Ref: [bardi1997]. -/
 @[main_result, cite bardi1997 "Chapter VIII, Theorem 3.2 (Unconditional upper Isaacs solution)"]
 theorem ekUpperVal_isLocalSolutionOn (T : ℝ) :
     IsLocalSolutionOn (fun x _ p ↦ forwardUpperIsaacs G.f G.L G.uSet G.wSet x p)
@@ -2383,7 +2398,7 @@ end ODEGameData
 /-- **Unconditional multidimensional viscosity solution theorem for `ekLowerVal`**
 (ZERO `hdpp`, ZERO `hsub`, ZERO `hsup` hypotheses!):
 directly derived from the exact Elliott–Kalton DPP, ODE dynamics, Grönwall stability, and
-compactness of the control sets on any real Hilbert space `H`. -/
+compactness of the control sets on any real Hilbert space `H`. Ref: [bardi1997]. -/
 @[main_result, cite bardi1997 "Chapter VIII, Theorem 3.2 (Unconditional lower Isaacs solution)"]
 theorem lowerValue_isLocalSolutionOn_unconditional
     {H U W : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
@@ -2396,7 +2411,8 @@ theorem lowerValue_isLocalSolutionOn_unconditional
 
 /-- **Unconditional multidimensional viscosity solution theorem for `ekUpperVal`**
 (ZERO `hdpp`, ZERO `hsub`, ZERO `hsup` hypotheses!):
-directly derived via exact duality from `lowerValue_isLocalSolutionOn_unconditional`. -/
+directly derived via exact duality from `lowerValue_isLocalSolutionOn_unconditional`.
+Ref: [bardi1997]. -/
 @[main_result, cite bardi1997 "Chapter VIII, Theorem 3.2 (Unconditional Isaacs viscosity solution)"]
 theorem upperValue_isLocalSolutionOn_unconditional
     {H U W : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
@@ -2408,7 +2424,8 @@ theorem upperValue_isLocalSolutionOn_unconditional
   G.ekUpperVal_isLocalSolutionOn T
 
 /-- Finite-dimensional `ℝ^d` corollary of `lowerValue_isLocalSolutionOn_unconditional`,
-matching Bardi–Capuzzo-Dolcetta Chapter VIII, Theorem 3.2 (lower value viscosity solution). -/
+matching Bardi–Capuzzo-Dolcetta Chapter VIII, Theorem 3.2 (lower value viscosity solution).
+Ref: [bardi1997]. -/
 @[main_result, cite bardi1997 "Chapter VIII, Theorem 3.2 (Lower Isaacs solution on ℝ^d)"]
 theorem lowerValue_isLocalSolutionOn_eucl
     {d : ℕ} {U W : Type*}
@@ -2420,7 +2437,8 @@ theorem lowerValue_isLocalSolutionOn_eucl
   lowerValue_isLocalSolutionOn_unconditional G T
 
 /-- Finite-dimensional `ℝ^d` corollary of `upperValue_isLocalSolutionOn_unconditional`,
-matching Bardi–Capuzzo-Dolcetta Chapter VIII, Theorem 3.2 (upper value viscosity solution). -/
+matching Bardi–Capuzzo-Dolcetta Chapter VIII, Theorem 3.2 (upper value viscosity solution).
+Ref: [bardi1997]. -/
 @[main_result, cite bardi1997 "Chapter VIII, Theorem 3.2 (Upper Isaacs solution on ℝ^d)"]
 theorem upperValue_isLocalSolutionOn_eucl
     {d : ℕ} {U W : Type*}
@@ -2430,5 +2448,9 @@ theorem upperValue_isLocalSolutionOn_eucl
     IsLocalSolutionOn (fun x _ p ↦ forwardUpperIsaacs G.f G.L G.uSet G.wSet x p)
       (Icc 0 T ×ˢ univ) (Ioc 0 T) univ G.ekUpperVal :=
   upperValue_isLocalSolutionOn_unconditional G T
+
+attribute [nolint defsWithUnderscore]
+  ODEGameData.M_f ODEGameData.L_f ODEGameData.M_L
+  ODEGameData.L_L ODEGameData.M_g ODEGameData.L_g
 
 end OptimizationDynamics.Game.Differential.ElliottKaltonDPP

@@ -76,7 +76,7 @@ section UnconditionalFixedPoint
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
 /-- **Mazur's Theorem**: in any real Banach space `E`, the closed convex hull
-`closure (convexHull ℝ K)` of any compact set `K ⊆ E` is compact. -/
+`closure (convexHull ℝ K)` of any compact set `K ⊆ E` is compact. Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 6 (Mazur compactness of closed convex hull)"]
 theorem mazur_isCompact_closedConvexHull {K : Set E} (hK : IsCompact K) :
     IsCompact (closure (convexHull ℝ K)) := by
@@ -128,7 +128,8 @@ theorem mazur_isCompact_closedConvexHull {K : Set E} (hK : IsCompact K) :
 
 /-- **Schauder's Fixed-Point Theorem on Closed Convex Sets**:
 in any real Banach space `E`, if `C ⊆ E` is nonempty closed convex and `K : E → E` is continuous
-on `C`, maps `C` into `C`, and `closure (K '' C)` is compact, then `∃ x ∈ C, K x = x`. -/
+on `C`, maps `C` into `C`, and `closure (K '' C)` is compact, then `∃ x ∈ C, K x = x`.
+Ref: [vule2026]. -/
 @[main_result, cite vule2026 "Schauder/Projection.lean (closed convex compact-image form)"]
 theorem schauder_fixedPoint_closedConvex {C : Set E} (hclosed : IsClosed C) (hconv : Convex ℝ C)
     (hne : C.Nonempty) {K : E → E} (hmaps : MapsTo K C C) (hK_cont : ContinuousOn K C)
@@ -150,7 +151,8 @@ theorem schauder_fixedPoint_closedConvex {C : Set E} (hclosed : IsClosed C) (hco
 /-- **Leray–Schauder Nonlinear Alternative** on `closedBall 0 R` (`R > 0`) in any real Banach
 space `E` (unconditional, via radial retraction and `schauder_fixedPoint_closedConvex`):
 for any continuous compact `T : closedBall 0 R → E`, either there is a boundary point `x` with
-`‖x‖ = R` and `t ∈ (0, 1)` such that `x = t • T x`, or `T` has a fixed point in `closedBall 0 R`. -/
+`‖x‖ = R` and `t ∈ (0, 1)` such that `x = t • T x`, or `T` has a fixed point in `closedBall 0 R`.
+Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 9, Section 9.2.2, Theorem 4 (Leray–Schauder alternative)"]
 theorem leray_schauder_alternative {R : ℝ} (hR : 0 < R) {T : E → E}
     (hT_cont : ContinuousOn T (Metric.closedBall (0 : E) R))
@@ -205,7 +207,7 @@ theorem leray_schauder_alternative {R : ℝ} (hR : 0 < R) {T : E → E}
 /-- **Schaefer's Fixed-Point Theorem** (Evans §9.2.2, Theorem 4; unconditional on every real
 Banach space `E`): if `T : E → E` is continuous and maps every bounded set into a relatively
 compact set, then either the Schaefer set `{x | ∃ t ∈ [0, 1], x = t • T x}` is unbounded, or
-`T` has a fixed point `T x = x`. -/
+`T` has a fixed point `T x = x`. Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 9, Section 9.2.2, Theorem 4 (Schaefer fixed-point theorem)"]
 theorem schaefer_fixedPoint {T : E → E} (hT_cont : Continuous T)
     (hT_comp : ∀ B : Set E, Bornology.IsBounded B → IsCompact (closure (T '' B))) :
@@ -228,7 +230,7 @@ theorem schaefer_fixedPoint {T : E → E} (hT_cont : Continuous T)
 /-- **Krasnoselskii's Fixed-Point Theorem** (Krasnoselskii 1955; unconditional on every real
 Banach space `E`): if `C ⊆ E` is nonempty closed bounded convex, `A` is a `k`-contraction on `C`
 (`k < 1`), `B` is continuous with `closure (B '' C)` compact, and `A x + B y ∈ C` for all
-`x, y ∈ C`, then **`∃ x ∈ C, A x + B x = x`**. -/
+`x, y ∈ C`, then **`∃ x ∈ C, A x + B x = x`**. Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 6 (Krasnoselskii contraction-plus-compact fixed point)"]
 theorem krasnoselskii_sum_fixedPoint {C : Set E} (hclosed : IsClosed C) (hconv : Convex ℝ C)
     (hne : C.Nonempty) {A B : E → E} {k : NNReal} (hk : k < 1)
@@ -596,7 +598,7 @@ noncomputable def leraySchauderDeg (B : BrouwerDegreeFamily E)
 /-- **Well-definedness & Independence of Approximation**: for ANY admissible `(Ω, K, y)`, any gap
 `δ` on `frontier Ω`, and ANY finite-rank continuous `K'` into finite-dimensional `V ∋ y` with
 `‖K' x - K x‖ < δ / 2` on `closure Ω`, `leraySchauderDeg B Ω K y` equals
-`B.deg V (restrictSub K') (Ω ∩ V) y`! -/
+`B.deg V (restrictSub K') (Ω ∩ V) y`! Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 6 (Leray–Schauder degree well-definedness)"]
 theorem leraySchauderDeg_eq_approx (B : BrouwerDegreeFamily E)
     {Ω : Set E} {K K' : E → E} {y : E} {δ : ℝ}
@@ -634,7 +636,7 @@ theorem leraySchauderDeg_eq_approx (B : BrouwerDegreeFamily E)
     (fun x hx ↦ (hK'_bd x hx).trans_le (div_le_div_of_nonneg_right (le_max_left δ δ₀) two_pos.le))
 
 /-- **Normalization (interior)**: for any bounded open `Ω ⊆ E` and `y ∈ Ω`,
-`leraySchauderDeg B Ω 0 y = 1`. -/
+`leraySchauderDeg B Ω 0 y = 1`. Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 6 (Leray–Schauder degree normalization)"]
 theorem leraySchauderDeg_normalization_mem (B : BrouwerDegreeFamily E)
     {Ω : Set E} {y : E} (hΩ_open : IsOpen Ω) (hΩ_bdd : Bornology.IsBounded Ω) (hy : y ∈ Ω) :
@@ -663,7 +665,7 @@ theorem leraySchauderDeg_normalization_mem (B : BrouwerDegreeFamily E)
       exact ⟨R, fun x hx ↦ hR hx⟩)) hy
 
 /-- **Normalization (exterior)**: for any bounded open `Ω ⊆ E` and `y ∉ closure Ω`,
-`leraySchauderDeg B Ω 0 y = 0`. -/
+`leraySchauderDeg B Ω 0 y = 0`. Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 6 (Leray–Schauder degree normalization outside closure)"]
 theorem leraySchauderDeg_normalization_not_mem (B : BrouwerDegreeFamily E)
     {Ω : Set E} {y : E} (hΩ_open : IsOpen Ω) (hΩ_bdd : Bornology.IsBounded Ω)
@@ -695,7 +697,7 @@ theorem leraySchauderDeg_normalization_not_mem (B : BrouwerDegreeFamily E)
 
 /-- **Existence (Leray–Schauder Kronecker Principle)**:
 if `leraySchauderDeg B Ω K y ≠ 0` (for admissible `(Ω, K, y)`), then
-**`∃ x ∈ Ω, x - K x = y`**! -/
+**`∃ x ∈ Ω, x - K x = y`**! Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 6 (Leray–Schauder existence theorem)"]
 theorem leraySchauderDeg_existence (B : BrouwerDegreeFamily E)
     {Ω : Set E} {K : E → E} {y : E}
@@ -767,7 +769,8 @@ theorem leraySchauderDeg_existence (B : BrouwerDegreeFamily E)
 /-- **Homotopy Invariance of Leray–Schauder Degree**:
 if `H : ℝ × E → E` is continuous and compact on `Icc 0 1 × closure Ω` and avoids `y` on
 `Icc 0 1 × frontier Ω`, then
-`leraySchauderDeg B Ω (fun x ↦ H (0, x)) y = leraySchauderDeg B Ω (fun x ↦ H (1, x)) y`. -/
+`leraySchauderDeg B Ω (fun x ↦ H (0, x)) y = leraySchauderDeg B Ω (fun x ↦ H (1, x)) y`.
+Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 6 (Leray–Schauder homotopy invariance)"]
 theorem leraySchauderDeg_homotopy (B : BrouwerDegreeFamily E)
     {Ω : Set E} {H : ℝ × E → E} {y : E}
@@ -866,7 +869,8 @@ theorem leraySchauderDeg_homotopy (B : BrouwerDegreeFamily E)
 
 /-- **Domain Additivity of Leray–Schauder Degree**:
 for disjoint open `Ω₁, Ω₂ ⊆ Ω` with `∀ x ∈ closure Ω \ (Ω₁ ∪ Ω₂), x - K x ≠ y`,
-`leraySchauderDeg B Ω K y = leraySchauderDeg B Ω₁ K y + leraySchauderDeg B Ω₂ K y`. -/
+`leraySchauderDeg B Ω K y = leraySchauderDeg B Ω₁ K y + leraySchauderDeg B Ω₂ K y`.
+Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 6 (Leray–Schauder domain additivity)"]
 theorem leraySchauderDeg_additivity (B : BrouwerDegreeFamily E)
     {Ω Ω₁ Ω₂ : Set E} {K : E → E} {y : E}
@@ -964,7 +968,7 @@ theorem leraySchauderDeg_additivity (B : BrouwerDegreeFamily E)
 
 /-- **Excision Property of Leray–Schauder Degree**:
 if `F` is closed and `∀ x ∈ F ∩ closure Ω, x - K x ≠ y`, then
-`leraySchauderDeg B (Ω \ F) K y = leraySchauderDeg B Ω K y`. -/
+`leraySchauderDeg B (Ω \ F) K y = leraySchauderDeg B Ω K y`. Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 6 (Leray–Schauder excision property)"]
 theorem leraySchauderDeg_excision (B : BrouwerDegreeFamily E)
     {Ω F : Set E} {K : E → E} {y : E}
@@ -1000,7 +1004,7 @@ theorem leraySchauderDeg_excision (B : BrouwerDegreeFamily E)
 /-- **Degree-Theoretic Leray–Schauder Continuation Theorem**:
 for any bounded open `Ω ⊆ E` containing `0` and any continuous compact `K` on `closure Ω`
 such that `x ≠ t • K x` for all `t ∈ [0, 1]` and all `x ∈ frontier Ω`, proves
-`leraySchauderDeg B Ω K 0 = 1` AND **`∃ x ∈ Ω, K x = x`**! -/
+`leraySchauderDeg B Ω K 0 = 1` AND **`∃ x ∈ Ω, K x = x`**! Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 6 (Leray–Schauder continuation principle)"]
 theorem leraySchauderDeg_schaefer (B : BrouwerDegreeFamily E)
     {Ω : Set E} {K : E → E}

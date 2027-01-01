@@ -354,7 +354,8 @@ private theorem steinDeriv_lip_of_le_nonneg {h : ℝ → ℝ}
 
 /-- **Unconditional Chen–Goldstein–Shao (2011) Lemma 2.4 — Global `16`-Lipschitz Bound on
 `f_h'`** for **EVERY** `1`-Lipschitz function `h : ℝ → ℝ` (including non-smooth `|x|` and
-`max 0 x`!) on **ALL** of `ℝ`! -/
+`max 0 x`!) on **ALL** of `ℝ`!
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chen–Goldstein–Shao Lemma 2.4: unconditional global Lipschitz bound on f_h'"
   (relation := adapted)]
@@ -403,7 +404,8 @@ theorem steinSol_deriv_lipschitz_uncond {h : ℝ → ℝ}
 /-- **Hypothesis-free Stein Wasserstein-1 CLT bound:**
 for ANY bounded `1`-Lipschitz function `h : ℝ → ℝ`, with **ZERO** `hf_bound`, `hf'_bound`,
 `hf'_lip`, `h_eq`, or `hf_deriv` assumptions:
-`|E[h(W)] - E[h(Z)]| ≤ 32 * ∑_{i : Fin n} E[|X_i|³]`! -/
+`|E[h(W)] - E[h(Z)]| ≤ 32 * ∑_{i : Fin n} E[|X_i|³]`!
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Complete hypothesis-free Stein Wasserstein-1 CLT bound (constant 32)"
   (relation := adapted)]
@@ -453,7 +455,8 @@ theorem stein_kolmogorov_from_w1_complete {ν : Measure ℝ} [IsProbabilityMeasu
 **ZERO** `h_loo`, **ZERO** `hf_bound`, **ZERO** `hf'_bound`, **ZERO** `hf'_lip`, **ZERO** `h_eq`,
 **ZERO** `hf_deriv`! For **ANY** mutually independent centered random variables `X : Fin n → Ω → ℝ`
 with `∑_i E[X_i²] = 1` and `∀ i, E[|X_i|³] < ∞`, and **ANY** bounded `1`-Lipschitz `h : ℝ → ℝ`:
-**`|E[h(∑_i X_i)] - E[h(Z)]| ≤ 24 * ∑_{i : Fin n} E[|X_i|³]`**! -/
+**`|E[h(∑_i X_i)] - E[h(Z)]| ≤ 24 * ∑_{i : Fin n} E[|X_i|³]`**!
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Fully unconditional Stein Wasserstein-1 CLT bound (constant 24, zero h_loo)"
   (relation := adapted)]
@@ -475,7 +478,8 @@ theorem stein_wasserstein1_complete_uncond {Ω : Type*} [MeasurableSpace Ω] {μ
 
 /-- **Fully Unconditional `O(1/√n)` i.i.d. Wasserstein-1 CLT Rate:**
 for i.i.d. centered unit-variance `X_i` with `E[|X_i|³] = ρ`,
-**`|E[h(∑_i X_i / √n)] - E[h(Z)]| ≤ 24 * ρ / √n`** (ZERO `h_loo`, ZERO `hf'_lip`!)! -/
+**`|E[h(∑_i X_i / √n)] - E[h(Z)]| ≤ 24 * ρ / √n`** (ZERO `h_loo`, ZERO `hf'_lip`!)!
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Fully unconditional O(1/sqrt(n)) Wasserstein-1 CLT rate (constant 24)"
   (relation := adapted)]
@@ -520,7 +524,8 @@ theorem stein_wasserstein1_iid_uncond {Ω : Type*} [MeasurableSpace Ω] {μ : Me
 
 /-- **Fully Unconditional `O(n^{-1/4})` Kolmogorov CLT Bound** directly from independent
 centered random variables `X : Fin n → Ω → ℝ` with `∑_i E[X_i²] = 1` and `∀ i, E[|X_i|³] < ∞`!
-**ZERO** `h_loo`, **ZERO** `hf'_lip`, **ZERO** `hW1`! -/
+**ZERO** `h_loo`, **ZERO** `hf'_lip`, **ZERO** `hW1`!
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Fully unconditional O(Lyap^{1/2}) Kolmogorov CLT bound via Stein Wasserstein-1"
   (relation := adapted)]

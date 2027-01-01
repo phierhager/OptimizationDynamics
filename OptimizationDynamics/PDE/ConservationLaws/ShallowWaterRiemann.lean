@@ -75,7 +75,7 @@ theorem celerity_sq {g h : ℝ} (hg : 0 < g) (hh : 0 < h) : celerity g h ^ 2 = g
   Real.sq_sqrt (mul_pos hg hh).le
 
 /-- **Strict hyperbolicity & exact eigenpairs** of the conservative shallow-water flux Jacobian
-`DF = [[0, 1], [-u² + g h, 2 u]]` for ALL `g > 0, h > 0, u ∈ ℝ`. -/
+`DF = [[0, 1], [-u² + g h, 2 u]]` for ALL `g > 0, h > 0, u ∈ ℝ`. Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Strict hyperbolicity of Saint-Venant system)"]
 theorem sw_strictly_hyperbolic {g h u : ℝ} (hg : 0 < g) (hh : 0 < h) :
     let l₁ := swEig1 g h u
@@ -91,7 +91,7 @@ theorem sw_strictly_hyperbolic {g h u : ℝ} (hg : 0 < g) (hh : 0 < h) :
 
 /-- **Exact genuine nonlinearity** of both shallow-water characteristic fields in conservative
 variables `(h, m = h u)`:
-`∇λ₁ · r₁ = -(3 / 2) √(g / h) < 0` and `∇λ₂ · r₂ = +(3 / 2) √(g / h) > 0`! -/
+`∇λ₁ · r₁ = -(3 / 2) √(g / h) < 0` and `∇λ₂ · r₂ = +(3 / 2) √(g / h) > 0`! Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Genuine nonlinearity of Saint-Venant system)"]
 theorem sw_genuinely_nonlinear {g h u : ℝ} (hg : 0 < g) (hh : 0 < h) :
     let d₁ := (-u / h - celerity g h / (2 * h)) * 1 + (1 / h) * swEig1 g h u
@@ -128,7 +128,7 @@ noncomputable def swShockSpeed1 (g h₀ u₀ h : ℝ) : ℝ := u₀ - swJumpMag 
 noncomputable def swShockSpeed2 (g h₀ u₀ h : ℝ) : ℝ := u₀ + swJumpMag g h₀ h
 
 /-- **Exact Rankine–Hugoniot jump equations** for both hydraulic-jump bore families
-(`g > 0, h₀ > 0, h > 0`). -/
+(`g > 0, h₀ > 0, h > 0`). Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Rankine–Hugoniot hydraulic-jump conditions)"]
 theorem sw_rh_equations {g h₀ u₀ h : ℝ} (hg : 0 < g) (hh₀ : 0 < h₀) (hh : 0 < h) :
     let u₁ := u₀ - (h - h₀) * Real.sqrt (g * (h + h₀) / (2 * h * h₀))
@@ -168,7 +168,7 @@ theorem sw_rh_equations {g h₀ u₀ h : ℝ} (hg : 0 < g) (hh₀ : 0 < h₀) (h
     nlinarith [hmul]
 
 /-- **Exact Lax entropy inequalities for 1-shock bores** (`h_r > h_l > 0`):
-`λ₁(h_r, u_r) < s₁ < λ₁(h_l, u_l)`. -/
+`λ₁(h_r, u_r) < s₁ < λ₁(h_l, u_l)`. Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Lax entropy condition for 1-shocks)"]
 theorem sw_lax_1_shock {g h_l u_l h_r : ℝ} (hg : 0 < g) (hhl : 0 < h_l) (hlt : h_l < h_r) :
     let u_r := u_l - (h_r - h_l) * Real.sqrt (g * (h_r + h_l) / (2 * h_r * h_l))
@@ -344,7 +344,7 @@ theorem swWave_tendsto_atTop {g h₀ : ℝ} (hg : 0 < g) (hh₀ : 0 < h₀) :
 /-- **Unconditional complete 1D Saint-Venant shallow-water Riemann solver**:
 for **ALL** `g > 0`, **ALL** `h_l > 0, h_r > 0`, and **ALL** non-dry-bed data
 `u_r - u_l < 2 √(g h_l) + 2 √(g h_r)`, there exists a **UNIQUE** intermediate state `(h_m, u_m)`
-with `h_m > 0` solving both wave curves simultaneously! -/
+with `h_m > 0` solving both wave curves simultaneously! Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Complete shallow-water Riemann solver)"]
 theorem sw_riemann_existsUnique {g h_l h_r u_l u_r : ℝ}
     (hg : 0 < g) (hhl : 0 < h_l) (hhr : 0 < h_r)
@@ -383,7 +383,8 @@ theorem sw_riemann_existsUnique {g h_l h_r u_l u_r : ℝ}
 
 /-- **Classic Stoker Dam-Break Problem** (`u_l = u_r = 0, h_l > h_r > 0`):
 proves unconditional existence & uniqueness of the intermediate state `(h_m, u_m)` with
-**`h_r < h_m < h_l`** and **`0 < u_m`** (1-rarefaction moving left + 2-shock bore moving right!). -/
+**`h_r < h_m < h_l`** and **`0 < u_m`** (1-rarefaction moving left + 2-shock bore moving right!).
+Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Stoker dam-break Riemann solution)"]
 theorem stoker_dambreak_existsUnique {g h_l h_r : ℝ}
     (hg : 0 < g) (hhr : 0 < h_r) (hlt : h_r < h_l) :
@@ -427,7 +428,8 @@ noncomputable def swEnergy (g h u : ℝ) : ℝ := h * u ^ 2 / 2 + g * h ^ 2 / 2
 noncomputable def swEnergyFlux (g h u : ℝ) : ℝ := u * (h * u ^ 2 / 2 + g * h ^ 2)
 
 /-- **Strict positive definiteness of the shallow-water energy Hessian** in conservative
-variables `(h, m = h u)`: `D²η[(dh, dm), (dh, dm)] = (dm - u dh)² / h + g dh² > 0`! -/
+variables `(h, m = h u)`: `D²η[(dh, dm), (dh, dm)] = (dm - u dh)² / h + g dh² > 0`!
+Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Strict convexity of shallow-water energy)"]
 theorem swEnergy_hessian_pos {g h u dh dm : ℝ} (hg : 0 < g) (hh : 0 < h)
     (hne : dh ≠ 0 ∨ dm ≠ 0) :
@@ -444,7 +446,7 @@ theorem swEnergy_hessian_pos {g h u dh dm : ℝ} (hg : 0 < g) (hh : 0 < h)
 
 /-- **Exact hydraulic-jump energy dissipation identity**: across ANY Rankine–Hugoniot jump
 `(h₀, u₀) → (h, u)` with speed `s`:
-**`q_η(U) - q_η(U₀) - s (η(U) - η(U₀)) = g * (h - h₀)³ * (s - u₀) / (4 * h)`**! -/
+**`q_η(U) - q_η(U₀) - s (η(U) - η(U₀)) = g * (h - h₀)³ * (s - u₀) / (4 * h)`**! Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Hydraulic-jump energy dissipation identity)"]
 theorem sw_rh_energy_dissipation_eq {g h₀ u₀ h u s : ℝ} (hh : 0 < h) (hh₀ : 0 < h₀)
     (hmass : s * (h - h₀) = h * u - h₀ * u₀)
@@ -489,7 +491,7 @@ theorem sw_rh_energy_dissipation_eq {g h₀ u₀ h u s : ℝ} (hh : 0 < h) (hh�
     linarith
 
 /-- **Strict physical energy dissipation across EVERY Lax 1-shock bore** (`h_r > h_l > 0`):
-`q_η(U_r) - q_η(U_l) - s₁ (η(U_r) - η(U_l)) < 0`! -/
+`q_η(U_r) - q_η(U_l) - s₁ (η(U_r) - η(U_l)) < 0`! Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Strict energy dissipation of hydraulic jumps)"]
 theorem sw_lax_1_shock_dissipates {g h_l u_l h_r : ℝ}
     (hg : 0 < g) (hhl : 0 < h_l) (hlt : h_l < h_r) :
@@ -511,7 +513,7 @@ theorem sw_lax_1_shock_dissipates {g h_l u_l h_r : ℝ}
   exact div_neg_of_neg_of_pos hnum (by positivity)
 
 /-- **Strict energy violation across unphysical expansion 1-shocks** (`0 < h_r < h_l, s₁ < u_l`):
-`q_η(U_r) - q_η(U_l) - s₁ (η(U_r) - η(U_l)) > 0`! -/
+`q_η(U_r) - q_η(U_l) - s₁ (η(U_r) - η(U_l)) > 0`! Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Rejection of unphysical expansion bores)"]
 theorem sw_unphysical_1_shock_violates {g h_l u_l h_r : ℝ}
     (hg : 0 < g) (hhr : 0 < h_r) (hlt : h_r < h_l) :

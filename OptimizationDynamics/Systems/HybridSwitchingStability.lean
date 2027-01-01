@@ -55,7 +55,8 @@ section AverageDwellTime
 /-- **Exact Hespanha–Morse (1999) switched Lyapunov bound**:
 for switching times `t₀ = 0 ≤ t₁ ≤ ... ≤ t_k ≤ t`, mode-wise decay
 `V_j(s₂) ≤ exp(-lam0 (s₂ - s₁)) V_j(s₁)`, and jump ratio `V_{j+1}(t_{j+1}) ≤ μ V_j(t_{j+1})`
-(`μ ≥ 1`), proves `V_k(t) ≤ μ^k exp(-lam0 t) V_0(0)`. -/
+(`μ ≥ 1`), proves `V_k(t) ≤ μ^k exp(-lam0 t) V_0(0)`.
+Adapted from [goebel2012]; differs from the cited statement in formalization scope. -/
 @[main_result, cite goebel2012 "Chapter 3" (relation := adapted)]
 theorem adt_lyapunov_decay {lam0 μ : ℝ} (hμ : 1 ≤ μ)
     {τ : ℕ → ℝ} {V : ℕ → ℝ → ℝ}
@@ -94,7 +95,8 @@ theorem adt_lyapunov_decay {lam0 μ : ℝ} (hμ : 1 ≤ μ)
 /-- **Hespanha–Morse (1999) Average Dwell-Time Exponential Stability Theorem**:
 with uniform quadratic sandwich `c₁ ‖x‖² ≤ V_p(x) ≤ c₂ ‖x‖²`, average dwell-time bound
 `k ≤ N₀ + t / τ_a`, and `τ_a > log μ / lam0`, setting `ω := lam0 - log μ / τ_a > 0` gives
-`‖x(t)‖² ≤ (c₂ / c₁) * μ ^ N₀ * exp(-ω t) * ‖x(0)‖²`. -/
+`‖x(t)‖² ≤ (c₂ / c₁) * μ ^ N₀ * exp(-ω t) * ‖x(0)‖²`.
+Adapted from [goebel2012]; differs from the cited statement in formalization scope. -/
 @[main_result, cite goebel2012 "Chapter 3" (relation := adapted)]
 theorem adt_exp_stability_norm_sq {c₁ c₂ lam0 μ N₀ τ_a t nx_t nx_0 V_t V_0 : ℝ} {k : ℕ}
     (hc₁ : 0 < c₁) (hμ : 1 ≤ μ) (_hτ_a : 0 < τ_a)
@@ -153,7 +155,8 @@ section HybridAndBranicky
 /-- **Goebel–Sanfelice–Teel (2012) hybrid flow–jump exponential decay**:
 with flow decay rate `lamC` and jump decay rate `lamD`, proves
 `V(j, t) ≤ exp(-lamC * t - lamD * j) * V(0, 0)` and
-`V(j, t) ≤ exp(-min lamC lamD * (t + j)) * V(0, 0)`. -/
+`V(j, t) ≤ exp(-min lamC lamD * (t + j)) * V(0, 0)`.
+Adapted from [goebel2012]; differs from the cited statement in formalization scope. -/
 @[main_result, cite goebel2012 "Chapter 3, Proposition 3.24" (relation := adapted)]
 theorem gst_hybrid_flow_jump_decay {lamC lamD : ℝ} {τ : ℕ → ℝ} {V : ℕ → ℝ → ℝ}
     (hτ0 : τ 0 = 0)
@@ -204,7 +207,8 @@ theorem gst_hybrid_flow_jump_decay {lamC lamD : ℝ} {τ : ℕ → ℝ} {V : ℕ
 /-- **Branicky (1998) multiple Lyapunov function theorem**:
 if each mode's Lyapunov value at its switching-in time is nonincreasing
 (`V_{j+1}(τ_{j+1}) ≤ V_j(τ_j)`) and each `V_j` is nonincreasing while active,
-then `V_j(t) ≤ V_0(τ_0)` for ALL modes `j` and ALL `t ≥ τ_j`. -/
+then `V_j(t) ≤ V_0(τ_0)` for ALL modes `j` and ALL `t ≥ τ_j`.
+Adapted from [khalil2002]; differs from the cited statement in formalization scope. -/
 @[main_result, cite khalil2002 "Chapter 4" (relation := adapted)]
 theorem branicky_multiple_lyapunov_stable {τ : ℕ → ℝ} {V : ℕ → ℝ → ℝ}
     (hflow : ∀ j s₁ s₂, s₁ ≤ s₂ → V j s₂ ≤ V j s₁)
@@ -230,7 +234,8 @@ def schurM2 : Matrix (Fin 2) (Fin 2) ℝ :=
 
 /-- **Rapid periodic switching between two strictly Schur matrices destabilizes!**
 Both `schurM1` and `schurM2` are triangular with diagonal entries `1/10 < 1`, yet
-`((schurM2 * schurM1)^k).mulVec ![1, 0] 0 ≥ 4^k → +∞` as `k → ∞`. -/
+`((schurM2 * schurM1)^k).mulVec ![1, 0] 0 ≥ 4^k → +∞` as `k → ∞`.
+Adapted from [goebel2012]; differs from the cited statement in formalization scope. -/
 @[main_result, cite goebel2012 "Chapter 3" (relation := adapted)]
 theorem schur_pair_rapid_switching_blowup :
     (∀ k : ℕ, 0 ≤ ((schurM2 * schurM1) ^ k).mulVec ![1, 0] 0 ∧
@@ -268,7 +273,8 @@ theorem schur_pair_rapid_switching_blowup :
 with restitution `e ∈ (0, 1)`, initial upward speed `v₀ > 0`, and gravity `g > 0`,
 the cumulative bounce times `t_k = (2 v₀ / g) ∑_{j < k} e^j` equal
 `((2 v₀ / g) / (1 - e)) * (1 - e^k)`, are strictly increasing, remain strictly below the
-finite Zeno horizon `T_Z = (2 v₀ / g) / (1 - e)`, and converge to `T_Z`. -/
+finite Zeno horizon `T_Z = (2 v₀ / g) / (1 - e)`, and converge to `T_Z`.
+Adapted from [goebel2012]; differs from the cited statement in formalization scope. -/
 @[main_result, cite goebel2012 "Chapter 2" (relation := adapted)]
 theorem bouncing_ball_zeno_exact {v₀ g e : ℝ}
     (hv₀ : 0 < v₀) (hg : 0 < g) (he0 : 0 < e) (he1 : e < 1) :

@@ -64,7 +64,8 @@ def symStrain {d : ℕ} (du : Fin d → Fin d → ℝ) (i j : Fin d) : ℝ :=
   (1 / 2 : ℝ) * (du i j + du j i)
 
 /-- **Exact pointwise Frobenius identity** (all `d : ℕ`):
-`2 ∑_{i,j} ε(u)_{ij}² = ∑_{i,j} (∂_j u_i)² + ∑_{i,j} (∂_j u_i)(∂_i u_j)`. -/
+`2 ∑_{i,j} ε(u)_{ij}² = ∑_{i,j} (∂_j u_i)² + ∑_{i,j} (∂_j u_i)(∂_i u_j)`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.2" (relation := adapted)]
 theorem two_mul_symStrain_frobenius_sq {d : ℕ} (du : Fin d → Fin d → ℝ) :
     2 * ∑ i : Fin d, ∑ j : Fin d, symStrain du i j ^ 2 =
@@ -91,7 +92,8 @@ theorem two_mul_symStrain_frobenius_sq {d : ℕ} (du : Fin d → Fin d → ℝ) 
 /-- **Exact pointwise mixed-partial divergence identity** (all `d : ℕ`):
 for any symmetric second derivatives `∂_j ∂_i u_k = ∂_i ∂_j u_k`,
 `∑_{i,j} (∂_j u_i)(∂_i u_j) - (∑_i ∂_i u_i)² =
- ∑_j (∑_i ∂_j(u_i ∂_i u_j)) - ∑_i (∑_j ∂_i(u_i ∂_j u_j))`. -/
+ ∑_j (∑_i ∂_j(u_i ∂_i u_j)) - ∑_i (∑_j ∂_i(u_i ∂_j u_j))`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.2" (relation := adapted)]
 theorem mixed_partial_div_id {d : ℕ} (u : Fin d → ℝ) (du : Fin d → Fin d → ℝ)
     (d2u : Fin d → Fin d → Fin d → ℝ)
@@ -119,7 +121,8 @@ theorem mixed_partial_div_id {d : ℕ} (u : Fin d → ℝ) (du : Fin d → Fin d
 
 /-- **Sharp thermodynamic pointwise Navier–Lamé coercivity** (ALL `d ≥ 1`, ALL `μ > 0`, and ALL
 `2 μ + d λ > 0` — covering negative Poisson ratio auxetic materials!):
-`min (2 μ) (2 μ + d λ) * ‖ε‖_F² ≤ 2 μ ‖ε‖_F² + λ (tr ε)²`! -/
+`min (2 μ) (2 μ + d λ) * ‖ε‖_F² ≤ 2 μ ‖ε‖_F² + λ (tr ε)²`!
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 9" (relation := adapted)]
 theorem navier_lame_coercive_thermodynamic {d : ℕ} (hd : 0 < d) {lam mu : ℝ}
     (_hmu : 0 < mu) (_hbulk : 0 < 2 * mu + (d : ℝ) * lam) (ε : Fin d → Fin d → ℝ) :
@@ -155,7 +158,8 @@ theorem navier_lame_coercive_thermodynamic {d : ℕ} (hd : 0 < d) {lam mu : ℝ}
 /-- **Sharp rigid-body counterexample in `ℝ²`**:
 `u(x) = (-x₁, x₀)` has **identically zero symmetric strain** `ε(u) ≡ 0`, while `‖∇u‖_F² = 2 > 0`,
 demonstrating that the zero-boundary condition `u = 0` on `∂Q` is strictly necessary for Korn's
-first inequality! -/
+first inequality!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.2" (relation := adapted)]
 theorem rigid_rotation_zero_strain :
     let du : Fin 2 → Fin 2 → ℝ := fun i j ↦
@@ -174,7 +178,8 @@ section BoxKornAndCoercivity
 /-- **Unconditional `d`-D Korn energy identity on any coordinate box** (ALL `d = n + 1 ≥ 1`):
 for every `C²` vector field `u : (Fin d → ℝ) → (Fin d → ℝ)` vanishing on `∂Q`,
 $$2 \int_Q \|\varepsilon(u)\|_F^2\,dx
-  = \int_Q \|\nabla u\|_F^2\,dx + \int_Q (\operatorname{div} u)^2\,dx.$$ -/
+  = \int_Q \|\nabla u\|_F^2\,dx + \int_Q (\operatorname{div} u)^2\,dx.$$
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.2" (relation := adapted)]
 theorem korn_energy_identity_box {n : ℕ} {a b : Fin (n + 1) → ℝ}
     (hab : ∀ k : Fin (n + 1), a k ≤ b k)
@@ -295,7 +300,8 @@ theorem korn_energy_identity_box {n : ℕ} {a b : Fin (n + 1) → ℝ}
   rw [← integral_const_mul, hcongr, integral_add hI_grad hI_mix, hmix_eq]
 
 /-- **Unconditional `d`-D Korn's first inequality (sharp constant `2`, ALL `d = n + 1 ≥ 1`)**:
-$$\int_Q \|\nabla u\|_F^2\,dx \;\le\; 2 \int_Q \|\varepsilon(u)\|_F^2\,dx.$$ -/
+$$\int_Q \|\nabla u\|_F^2\,dx \;\le\; 2 \int_Q \|\varepsilon(u)\|_F^2\,dx.$$
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.2" (relation := adapted)]
 theorem korn_first_inequality_box {n : ℕ} {a b : Fin (n + 1) → ℝ}
     (hab : ∀ k : Fin (n + 1), a k ≤ b k)
@@ -323,7 +329,8 @@ theorem korn_first_inequality_box {n : ℕ} {a b : Fin (n + 1) → ℝ}
 `μ > 0`, `μ + λ ≥ 0`, `M ≥ max_i (b_i - a_i)`):
 $$\frac{\mu}{1 + M^2 / 2} \int_Q \bigl(\|u\|^2 + \|\nabla u\|_F^2\bigr)\,dx
   \;\le\; \int_Q \bigl(2 \mu \|\varepsilon(u)\|_F^2
-    + \lambda (\operatorname{div} u)^2\bigr)\,dx.$$ -/
+    + \lambda (\operatorname{div} u)^2\bigr)\,dx.$$
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 9" (relation := adapted)]
 theorem navier_lame_h10_coercive_box {n : ℕ} {a b : Fin (n + 1) → ℝ} {M lam mu : ℝ}
     (hab : ∀ k : Fin (n + 1), a k ≤ b k) (hM : ∀ k, b k - a k ≤ M) (_hM_nn : 0 ≤ M)

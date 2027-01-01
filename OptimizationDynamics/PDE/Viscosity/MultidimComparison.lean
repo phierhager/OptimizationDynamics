@@ -222,7 +222,7 @@ def TestDomainIsRelativelyOpen (Q : Set (ℝ × H)) (J : Set ℝ) (X : Set H) : 
 
 /-- **Multidimensional first-order comparison by doubling of variables** on a compact
 contact set `Q ⊆ ℝ × H`. Generalizes `PDE.Viscosity.comparison_of_strict_subsolution` from
-`ℝ` to an arbitrary real inner-product space `H`. -/
+`ℝ` to an arbitrary real inner-product space `H`. Ref: [crandallishii1992]. -/
 @[main_result, cite crandallishii1992 "Section 3, comparison via doubling of variables"
   (relation := specializes)]
 theorem comparison_of_strict_subsolution (F : H → ℝ → H → ℝ) (θ C : ℝ)
@@ -529,7 +529,8 @@ assuming `H` is globally Lipschitz on slopes (`|H(p) - H(q)| ≤ L_H ‖p - q‖
 
 The quadratic barrier `δ e^{λ t} (1 + ‖x‖²)` with `λ = 2 L_H + 1` kills linear growth at
 infinity while absorbing the gradient term `L_H ‖2 δ e^{λ t} x‖ ≤ L_H B(t, x)`, so no
-boundedness of `u` or `v` is required. -/
+boundedness of `u` or `v` is required.
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter II, Theorem 3.1" (relation := adapted)]
 theorem comparison_cauchy_linear_growth (Ham : H → ℝ) (T L_H M : ℝ)
     (hT : 0 ≤ T) (hLH : 0 ≤ L_H) (hM : 0 ≤ M)
@@ -885,7 +886,8 @@ theorem comparison_cauchy_linear_growth (Ham : H → ℝ) (T L_H M : ℝ)
 
 /-- **Uniqueness for the forward Hamilton–Jacobi Cauchy problem** `∂ₜu + H(Du) = 0` on
 `[0, T] × H` for continuous linear-growth viscosity solutions with a globally Lipschitz
-Hamiltonian `H`. -/
+Hamiltonian `H`.
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter II, Theorem 3.1" (relation := adapted)]
 theorem uniqueness_cauchy_linear_growth (Ham : H → ℝ) (T L_H M : ℝ)
     (hT : 0 ≤ T) (hLH : 0 ≤ L_H) (hM : 0 ≤ M)

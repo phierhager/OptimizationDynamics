@@ -853,7 +853,8 @@ every `wienerFiltration T`-strongly measurable square-integrable random variable
 
 This unconditionally discharges the `HasMartingaleRepresentation T` hypothesis used by
 `existsUnique_wiener_bsde_of_mrt`, `existsUnique_decoupled_wiener_fbsde`,
-`existsUnique_coupled_wiener_fbsde_small_horizon`, and `existsUnique_stochastic_adjoint`. -/
+`existsUnique_coupled_wiener_fbsde_small_horizon`, and `existsUnique_stochastic_adjoint`.
+Adapted; differs from [karatzasshreve1991] in formalization scope. -/
 @[main_result, cite karatzasshreve1991 "Theorem 3.4.15, Martingale representation theorem"
   (relation := adapted)]
 theorem hasMartingaleRepresentation_wiener (T : ℝ≥0) : HasMartingaleRepresentation T := by
@@ -884,7 +885,8 @@ theorem hasMartingaleRepresentation_wiener (T : ℝ≥0) : HasMartingaleRepresen
 
 /-- **Unconditional Pardoux–Peng BSDE theorem on canonical Wiener space ([pardouxpeng1990]).**
 Follows immediately from `existsUnique_wiener_bsde_of_mrt` and
-`hasMartingaleRepresentation_wiener`. -/
+`hasMartingaleRepresentation_wiener`.
+Adapted; differs from [pardouxpeng1990] in formalization scope. -/
 @[main_result, cite pardouxpeng1990 "Theorem 3.1, Existence and uniqueness of Lipschitz BSDEs"
   (relation := adapted)]
 theorem existsUnique_wiener_bsde {T : ℝ≥0} {Ly Lz : ℝ≥0}

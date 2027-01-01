@@ -57,7 +57,8 @@ section BorkarMeyn
 On any real inner product space `E`, if the rescaled vector field `h_c(x) = c⁻¹ • h (c • x)`
 converges uniformly on the unit sphere to a radially dissipative limit field `hInf`
 (`∀ u, ‖u‖ = 1 → ⟪hInf u, u⟫ ≤ -κ` with `κ > 0`), then there exists `R₀ > 0` such that
-`⟪h x, x⟫ ≤ -(κ / 2) ‖x‖²` for all `‖x‖ ≥ R₀`. -/
+`⟪h x, x⟫ ≤ -(κ / 2) ‖x‖²` for all `‖x‖ ≥ R₀`.
+Adapted; differs from [borkar1997] in formalization scope. -/
 @[main_result, cite borkar1997 "Radial scaling stability criterion (ODE@∞)" (relation := adapted),
   convergence (problem := general) (algorithm := robbinsMonro) (mode := lastIterate)]
 theorem borkar_meyn_radial_dissipativity_of_ode_at_inf {E : Type*}
@@ -157,7 +158,8 @@ and filtered probability space `(Ω, mΩ, μ, ℱ)`. Assume:
 - conditionally centered noise `μ[ξ_n | ℱ_n] = 0` with `μ[‖ξ_n‖² | ℱ_n] ≤ A + B * ‖x_n‖²`.
 
 Then almost surely the excess squared radius `(max 0 (‖x_n‖ - R₀))²` converges to a finite limit
-and the iterates remain bounded (`BddAbove (Set.range fun n ↦ ‖x n ω‖)`). -/
+and the iterates remain bounded (`BddAbove (Set.range fun n ↦ ‖x n ω‖)`).
+Adapted; differs from [borkar1997] in formalization scope. -/
 @[main_result, cite borkar1997 "Almost-sure boundedness under exterior radial dissipativity"
   (relation := adapted),
   convergence (problem := general) (algorithm := robbinsMonro) (mode := almostSure)
@@ -391,7 +393,8 @@ omit [InnerProductSpace ℝ E₁] [CompleteSpace E₁] in
 /-- **Derivation of `hA_mono`, `hA_bound`, `hA_cont`, and `hwStar_lip` for linear `TD(λ)` critics.**
 Directly derives all four critic regularity hypotheses consumed by `two_timescale_ac_*` from
 `td_lambda_operator_coercive` and the resolvent perturbation identity (no matrix inversion
-required). -/
+required).
+Adapted from [tsitsiklis1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite tsitsiklis1997 "Lemma 7, linear TD(λ) critic coercivity and sensitivity"
   (relation := adapted),
   convergence (problem := strongMinty) (algorithm := robbinsMonro) (mode := lastIterate)]
@@ -493,7 +496,8 @@ theorem linear_td_critic_hypotheses_of_feature_map
 /-- **Two-timescale linear-`TD(λ)` Actor–Critic almost-sure convergence (`15.21`, `[konda2003]`).**
 Eliminates `hA_mono`, `hA_bound`, `hA_cont`, and `hwStar_lip` from
 `two_timescale_ac_almost_sure_convergence` by deriving them directly from
-`linear_td_critic_hypotheses_of_feature_map`. -/
+`linear_td_critic_hypotheses_of_feature_map`.
+Adapted; differs from [konda2003] in formalization scope. -/
 @[main_result, cite konda2003 "Theorem 4.1, two-timescale linear-TD AC convergence"
   (relation := adapted),
   convergence (problem := strongMinty) (algorithm := robbinsMonro) (mode := almostSure)
@@ -551,7 +555,8 @@ omit [CompleteSpace E₁] in
 (`15.20`–`15.21`, `[konda2003]`).**
 Completely removes the actor strong monotonicity hypothesis `hF₁_bar_mono` for smooth nonconvex
 policy objectives `J : E₁ → ℝ` (`IsSmoothGrad J g L`), combining `actor_critic_gradient_norm_bound`
-with `actor_critic_tracking_error_le` under tuned step sizes `α = c_α / √T`, `β = c_β / √T`. -/
+with `actor_critic_tracking_error_le` under tuned step sizes `α = c_α / √T`, `β = c_β / √T`.
+Adapted; differs from [konda2003] in formalization scope. -/
 @[main_result, cite konda2003 "Nonconvex actor-critic stationarity without actor monotonicity"
   (relation := adapted),
   convergence (problem := smoothOptimization) (algorithm := gradientDescent)

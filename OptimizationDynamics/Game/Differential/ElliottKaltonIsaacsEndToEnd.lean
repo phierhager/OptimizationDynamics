@@ -329,7 +329,8 @@ omit [CompleteSpace H] in
 /-- **State-dependent first-order Cauchy comparison principle** on `[0, T] × H`
 (`FiniteDimensional ℝ H`): for bounded continuous viscosity sub/supersolutions `u, v` where `v` is
 uniformly `K_x`-Lipschitz in `x`, and Hamiltonian `Ham : H → H → ℝ` satisfying
-`|Ham x p - Ham x q| ≤ M_f ‖p - q‖` and `|Ham x p - Ham y p| ≤ (L_f ‖p‖ + L_L) ‖x - y‖`. -/
+`|Ham x p - Ham x q| ≤ M_f ‖p - q‖` and `|Ham x p - Ham y p| ≤ (L_f ‖p‖ + L_L) ‖x - y‖`.
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter II, Theorem 3.1" (relation := adapted)]
 theorem comparison_cauchy_state_dep [FiniteDimensional ℝ H]
     (Ham : H → H → ℝ) (T M_f L_f L_L M K_x : ℝ)
@@ -758,7 +759,7 @@ private lemma forwardLowerIsaacs_lipschitz_x
 finite-dimensional real inner-product space `H` with **state-dependent** bounded Lipschitz dynamics
 `(f, L)` and bounded Lipschitz terminal payoff `g` (NO Isaacs condition, NO `hf_ind`, NO `hL_ind`,
 NO assumed `hdpp`, NO assumed `hl_sub`/`hl_sup`/`hu_sub`/`hu_sup`, NO assumed continuity/growth/
-initial condition!). -/
+initial condition!). Ref: [bardi1997]. -/
 @[main_result, cite bardi1997 "Chapter VIII, Theorem 3.5" (relation := exact)]
 theorem evans_souganidis_value_le
     {H U W : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
@@ -826,7 +827,7 @@ satisfying the pointwise Isaacs condition `H⁻(x, p) = H⁺(x, p)`:
 2. **`G.ekLowerVal` is a viscosity solution of `∂ₜV + H⁻(x, DV) = 0`** on `[0, T] × H`;
 3. **`G.ekLowerVal` is jointly continuous on `[0, T] × H`** and **`G.ekLowerVal 0 x = G.g x`**.
 **ZERO `hf_ind`, ZERO `hL_ind`, ZERO `hdpp`, ZERO `hsub`/`hsup`, ZERO `hl_sub`/`hl_sup`/`hu_sub`/
-`hu_sup`, ZERO assumed continuity, growth, or initial-condition hypotheses!** -/
+`hu_sup`, ZERO assumed continuity, growth, or initial-condition hypotheses!** Ref: [bardi1997]. -/
 @[main_result, cite bardi1997 "Chapter VIII, Theorem 3.5" (relation := exact)]
 theorem evans_souganidis_value_eq
     {H U W : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
@@ -884,7 +885,7 @@ theorem evans_souganidis_value_eq
 /-- **Exact asymmetric simple-motion Isaacs condition on any real inner-product space `H`**:
 for `f(u, w) = u - w`, `L = 0`, `uSet = closedBall 0 v_u`, `wSet = closedBall 0 v_w`
 (`v_u ≥ 0, v_w ≥ 0`):
-**`forwardLowerIsaacs = (v_u - v_w) * ‖p‖ = forwardUpperIsaacs`**! -/
+**`forwardLowerIsaacs = (v_u - v_w) * ‖p‖ = forwardUpperIsaacs`**! Ref: [bardi1997]. -/
 @[main_result, cite bardi1997 "Chapter VIII (Exact Isaacs condition for simple motion)"]
 theorem simple_motion_isaacs_condition {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] {v_u v_w : ℝ} (hvu : 0 ≤ v_u) (hvw : 0 ≤ v_w) (x p : H) :
@@ -1022,7 +1023,7 @@ Hilbert space `H`**: for `f(x, u, w) = u - w`, `L = 0`, compact control balls
 `uSet = closedBall 0 v_u`, `wSet = closedBall 0 v_w` (`v_u, v_w ≥ 0`), and ANY bounded Lipschitz
 terminal payoff `g : H → ℝ`, constructs the exact `ODEGameData`, verifies the nonlinear Isaacs
 condition `H⁻(p) = H⁺(p) = (v_u - v_w) * ‖p‖`, and proves unconditionally that `V⁻ = V⁺` solves
-`∂ₜV + (v_u - v_w) * ‖DV‖ = 0` on `[0, T] × H` with `V(0, x) = g x`! -/
+`∂ₜV + (v_u - v_w) * ‖DV‖ = 0` on `[0, T] × H` with `V(0, x) = g x`! Ref: [bardi1997]. -/
 @[main_result, cite bardi1997 "Chapter VIII (Unconditional simple-motion game value)"]
 theorem simple_motion_value_eq {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [CompleteSpace H] [FiniteDimensional ℝ H] [MeasurableSpace H] [BorelSpace H]

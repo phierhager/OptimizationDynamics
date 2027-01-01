@@ -258,7 +258,8 @@ theorem bddBelow_effHam_range {d : ℕ} {H : (Fin d → ℝ) → (Fin d → ℝ)
 
 /-- **Uniqueness of the Ergodic Constant (LPV 1987 Cell Problem):**
 if a `C¹` `ℤ^d`-periodic corrector `v` solves `H(y, p + D v(y)) = c` for ALL `y ∈ ℝ^d`, then
-`c = effHam H p`! -/
+`c = effHam H p`!
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter VI, Periodic cell problem and effective Hamiltonian"
   (relation := adapted)]
 theorem cell_problem_eq_effHam {d : ℕ} {H : (Fin d → ℝ) → (Fin d → ℝ) → ℝ}
@@ -344,7 +345,8 @@ theorem effHam_add_const {d : ℕ} {H : (Fin d → ℝ) → (Fin d → ℝ) → 
   · exact le_ciInf fun φ ↦ by linarith [ciInf_le hb φ]
 
 /-- **Uniform Lipschitz continuity of `H̄`:** if `H` is uniformly `L`-Lipschitz in `p`, then
-`|effHam H p - effHam H q| ≤ L * ‖p - q‖`! -/
+`|effHam H p - effHam H q| ≤ L * ‖p - q‖`!
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter VI, Lipschitz continuity of effective Hamiltonian"
   (relation := adapted)]
 theorem effHam_lipschitz {d : ℕ} {H : (Fin d → ℝ) → (Fin d → ℝ) → ℝ} {L : ℝ}
@@ -397,7 +399,8 @@ theorem effHam_bounds_of_uniform {d : ℕ} {H : (Fin d → ℝ) → (Fin d → �
     _ ≤ g_hi p := ciSup_le fun y ↦ by simpa [C1Per.zero] using hhi y p
 
 /-- **Convexity of the effective Hamiltonian `H̄` (Lions–Papanicolaou–Varadhan 1987, Thm. 1):**
-if `p ↦ H(y, p)` is convex for every `y ∈ ℝ^d`, then **`effHam H` is convex on `ℝ^d`**! -/
+if `p ↦ H(y, p)` is convex for every `y ∈ ℝ^d`, then **`effHam H` is convex on `ℝ^d`**!
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter VI, Convexity of the effective Hamiltonian"
   (relation := adapted)]
 theorem effHam_convex {d : ℕ} {H : (Fin d → ℝ) → (Fin d → ℝ) → ℝ}
@@ -478,7 +481,8 @@ theorem mechHam1D_periodic {V : ℝ → ℝ} (hper : IsPeriodic1 V) (p : Fin 1 �
 for any continuous `1`-periodic potential `V` and any energy `c > max_y V(y)`, defining the
 effective momentum `p(c) := ∫₀¹ √(2 (c - V(s))) ds`, the explicit function
 `v(y) := ∫₀ʸ (√(2 (c - V(s))) - p(c)) ds` is a **`C¹` `1`-periodic classical corrector** solving
-`½ (p(c) + v'(y))² + V(y) = c` for ALL `y ∈ ℝ`, hence **`effHam (mechHam1D V) p(c) = c`**! -/
+`½ (p(c) + v'(y))² + V(y) = c` for ALL `y ∈ ℝ`, hence **`effHam (mechHam1D V) p(c) = c`**!
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter VI, 1D mechanical effective Hamiltonian"
   (relation := adapted)]
 theorem mechEffHam1D_corrector_supercrit {V : ℝ → ℝ} (hV : Continuous V) (hper : IsPeriodic1 V)
@@ -563,7 +567,8 @@ theorem mechEffHam1D_zero_eq_max {V : ℝ → ℝ} (hV : Continuous V) (hper : I
 
 /-- **Strict Homogenization Gap / Failure of Naive Weak Averaging:**
 for ANY non-constant continuous `1`-periodic potential `V`,
-**`∫₀¹ mechHam1D V y 0 dy = ∫₀¹ V(y) dy < max_y V(y) = effHam (mechHam1D V) 0`!** -/
+**`∫₀¹ mechHam1D V y 0 dy = ∫₀¹ V(y) dy < max_y V(y) = effHam (mechHam1D V) 0`!**
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter VI, Strict homogenization gap for mechanical Hamiltonians"
   (relation := adapted)]
 theorem homogenization_gap_mech1D {V : ℝ → ℝ} (hV : Continuous V) (hper : IsPeriodic1 V)
@@ -669,7 +674,8 @@ Hamilton–Jacobi equation `∂ₜ u_n + H(x / ε_n, ∂ₓ u_n) = 0` on `Q` (wi
 converging uniformly on compact subsets of `Q` to `u`.
 Suppose for every momentum `p` and tolerance `η > 0`, there exists a `C¹` `1`-periodic
 approximate corrector `v` with `|H(y, p + v'(y)) - Hbar(p)| ≤ η` for all `y ∈ ℝ`.
-Then `u` is a local viscosity subsolution of `∂ₜ u + Hbar(∂ₓ u) = 0`. -/
+Then `u` is a local viscosity subsolution of `∂ₜ u + Hbar(∂ₓ u) = 0`.
+Adapted from [barlessouganidis1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite barlessouganidis1991
   "Section 2, Evans perturbed test-function convergence (subsolution)" (relation := adapted)]
 theorem evans_perturbed_test_subsolution
@@ -921,7 +927,8 @@ theorem evans_perturbed_test_subsolution
 
 /-- **Evans (1989) Perturbed Test-Function Method — Supersolution Stability:**
 symmetric proof via negation (`w_n = -u_n`, `H̃(y, p) = -H(y, -p)`), yielding
-`IsLocalSupersolutionOn (fun _ _ p ↦ Hbar p) Q J X u`! -/
+`IsLocalSupersolutionOn (fun _ _ p ↦ Hbar p) Q J X u`!
+Adapted from [barlessouganidis1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite barlessouganidis1991
   "Section 2, Evans perturbed test-function convergence (supersolution)" (relation := adapted)]
 theorem evans_perturbed_test_supersolution
@@ -1004,7 +1011,8 @@ theorem evans_perturbed_test_supersolution
 
 /-- **Evans (1989) Full Viscosity Homogenization Theorem:**
 the uniform limit `u` of continuous local viscosity solutions of `∂ₜ u_n + H(x/ε_n, ∂ₓ u_n) = 0`
-is a local viscosity solution of `∂ₜ u + Hbar(∂ₓ u) = 0`! -/
+is a local viscosity solution of `∂ₜ u + Hbar(∂ₓ u) = 0`!
+Adapted from [barlessouganidis1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite barlessouganidis1991
   "Section 2, Evans perturbed test-function convergence (full solution)" (relation := adapted)]
 theorem evans_homogenization_solution

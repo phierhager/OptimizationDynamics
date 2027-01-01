@@ -108,6 +108,7 @@ lemma eq_of_ae_unifFin {α : Type*} {N : ℕ} [NeZero N] {f g : Fin N → α}
   exact unifFin_singleton_ne_zero N j (le_antisymm (hle.trans_eq hzero) (by exact zero_le))
 
 /-- Every function `Fin N → E` is in `L²(unifFin N)`. -/
+@[nolint unusedArguments]
 lemma memLp_unifFin {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
     (N : ℕ) [NeZero N] (x : Fin N → E) :
@@ -184,6 +185,7 @@ lemma empL2_coeFn {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   exact eq_of_ae_unifFin (memLp_unifFin N x).coeFn_toLp j
 
 /-- The empirical measure `m_x^N := N⁻¹ ∑_{j : Fin N} δ_{x_j}` in `WassersteinTwoProbability 0`. -/
+@[nolint unusedArguments]
 def empW2 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
     [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
     (N : ℕ) [NeZero N] (x : Fin N → E) : WassersteinTwoProbability (0 : E) :=
@@ -220,7 +222,8 @@ lemma integral_empW2 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E
 /-- **Exact empirical Hilbert–Lions chain rule** (`arXiv:1509.02505`, §6.1).
 If `F : P₂(E) → ℝ` has coherent Hilbert–Lions derivative `G` at `empW2 N x`, then
 `x ↦ F (empW2 N x)` is Fréchet-differentiable at `x` with derivative
-`v ↦ N⁻¹ ∑_j ⟪G (x j), v j⟫_ℝ`. -/
+`v ↦ N⁻¹ ∑_j ⟪G (x j), v j⟫_ℝ`.
+Adapted from [carmonadelarue2018]; differs from the cited statement in formalization scope. -/
 @[main_result, cite carmonadelarue2018 "Vol. II, Ch. 6 (Empirical Hilbert-Lions chain rule)"
   (relation := adapted)]
 theorem hasFDerivAt_empW2_of_hasHilbertLionsDerivativeAt {E : Type} [NormedAddCommGroup E]
@@ -371,7 +374,8 @@ theorem hasFDerivAt_masterProj_diag_of_split
 Laplacian and the `N`-player empirical Laplacian.**
 For any `C²` master solution with `‖DxG‖ ≤ M_x` and `‖Hμμ‖ ≤ M_{μμ}`, the discrepancy between
 `∑ j, Δ_{x_j} u_i^N` and `Δ_x U + N⁻¹ ∑_j tr(DyG(x_j))` is bounded by
-`(2 * d * M_x + d * M_{μμ}) / N`. -/
+`(2 * d * M_x + d * M_{μμ}) / N`.
+Adapted from [carmonadelarue2018]; differs from the cited statement in formalization scope. -/
 @[main_result, cite carmonadelarue2018
   "Vol. II, Ch. 6 (CDLL Prop. 6.1.1 empirical Laplacian discrepancy)" (relation := adapted)]
 theorem masterProj_laplacian_error_le {N : ℕ} [NeZero N]
@@ -440,7 +444,8 @@ theorem masterProj_laplacian_error_le {N : ℕ} [NeZero N]
 Given a consistent master-equation solution `U` with idiosyncratic viscosity `ν` and common-noise
 viscosity `ν₀ = 0`, uniformly bounded `‖gU‖ ≤ M_g`, `‖DxG‖ ≤ M_x`, `‖Hμμ‖ ≤ M_μμ`, and
 `L_H`-Lipschitz Hamiltonian `Ham` and `L_g`-Lipschitz `gradHam` in `p`, the projected empirical
-profile `u_i^N` satisfies the `N`-player Nash HJB PDE up to an explicit `C_res / N` residual. -/
+profile `u_i^N` satisfies the `N`-player Nash HJB PDE up to an explicit `C_res / N` residual.
+Adapted from [carmonadelarue2018]; differs from the cited statement in formalization scope. -/
 @[main_result, cite carmonadelarue2018
   "Vol. II, Ch. 6 (O(1/N) N-player Nash PDE residual)" (relation := adapted)]
 theorem masterProj_nash_residual_le {N : ℕ} [NeZero N] {ν : ℝ} (hν : 0 ≤ ν)
@@ -576,9 +581,11 @@ section ValueConvergenceAndW2Stability
 If the error `e(t)` between the `N`-player Nash value `v^N` and the projected master solution
 `u^N` is continuous on `[0, T]` and obeys the backward integral Grönwall inequality
 `e(t) ≤ ∫_t^T (L * e(s) + C_res / N) ds`, then
-`e(t) ≤ (C_res / N) * ((exp (L * (T - t)) - 1) / L)` for all `t ∈ [0, T]` (`L > 0`). -/
+`e(t) ≤ (C_res / N) * ((exp (L * (T - t)) - 1) / L)` for all `t ∈ [0, T]` (`L > 0`).
+Adapted from [carmonadelarue2018]; differs from the cited statement in formalization scope. -/
 @[main_result, cite carmonadelarue2018
-  "Vol. II, Ch. 6 (O(1/N) Nash value convergence via backward Grönwall)" (relation := adapted)]
+  "Vol. II, Ch. 6 (O(1/N) Nash value convergence via backward Grönwall)" (relation := adapted),
+  nolint unusedArguments]
 theorem cdll_nash_value_error_le {N : ℕ} [NeZero N] {T L C_res : ℝ}
     (hL : 0 < L) {e : ℝ → ℝ}
     (he_cont : ContinuousOn e (Icc 0 T))
@@ -677,6 +684,7 @@ theorem cdll_nash_value_error_le {N : ℕ} [NeZero N] {T L C_res : ℝ}
 
 /-- Zero-Lipschitz (`L = 0`) version of `cdll_nash_value_error_le`:
 `e(t) ≤ (C_res / N) * (T - t)`. -/
+@[nolint unusedArguments]
 theorem cdll_nash_value_error_le_zero {N : ℕ} [NeZero N] {T C_res : ℝ}
     {e : ℝ → ℝ}
     (he_int : ∀ t ∈ Icc 0 T, e t ≤ ∫ _s in t..T, (C_res / (N : ℝ))) :
@@ -1294,7 +1302,8 @@ theorem commonNoiseLap_masterProj_eq {N : ℕ} [NeZero N]
 ZERO assumed `hpde`, ZERO assumed `hlap_eq`, true `∑_{j ≠ i}` coupling sum!)**.
 Note that the common-noise term `ν₀ * commonNoiseLap (masterProj U N i t) x` cancels
 **identically with zero `O(1/N)` error**, so the residual constant depends only on `ν`,
-NOT `ν₀`! -/
+NOT `ν₀`!
+Adapted from [carmonadelarue2018]; differs from the cited statement in formalization scope. -/
 @[main_result, cite carmonadelarue2018
   "Vol. II, Ch. 6 (Prop. 6.1.1 true N-player Nash PDE residual)" (relation := adapted)]
 theorem masterProj_true_nash_residual_le {N : ℕ} [NeZero N]

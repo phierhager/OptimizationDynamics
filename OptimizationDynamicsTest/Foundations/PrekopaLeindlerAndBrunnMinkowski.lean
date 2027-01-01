@@ -7,6 +7,9 @@ module
 
 import OptimizationDynamics.Foundations.MeasureTheory.Integral.PrekopaLeindlerAndBrunnMinkowski
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 

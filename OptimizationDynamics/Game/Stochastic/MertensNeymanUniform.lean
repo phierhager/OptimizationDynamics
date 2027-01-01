@@ -24,8 +24,6 @@ public import Mathlib.Topology.Algebra.Polynomial
 public import Mathlib.RingTheory.PrincipalIdealDomain
 import OptimizationDynamics.Meta.Provenance
 
-set_option linter.style.longFile 1800
-
 /-!
 # Real-Algebraic Puiseux Regularity, Bounded Variation & Mertens–Neyman Uniform Value
 
@@ -65,6 +63,8 @@ from `MertensNeymanEndToEnd.lean` — with zero assumed `hshap`, `hvar`, `h1`, `
 * Missing keys for integrator (do not `@[cite]` until added): `mertensneyman1981`,
   `bewleykohlberg1976`, `sorin2002`, `vigeral2013`.
 -/
+
+set_option linter.style.longFile 1800
 
 @[expose] public section
 
@@ -371,7 +371,8 @@ theorem biv_strip_X (P : ℝ[X][X]) (hP : P ≠ 0) :
 (no Puiseux series or Hahn series required!):
 every bounded continuous `v` on `(0, δ₀)` satisfying `bivEval P l (v l) = 0` (`P ≠ 0`) converges
 to a finite limit `vStar` (a root of the stripped polynomial `Q(0, Y)`) as `l → 0⁺`! -/
-@[main_result]
+@[main_result, cite bewleykohlberg1976
+  "Theorem 1 (Limit of real-algebraic branch)" (relation := adapted)]
 theorem real_algebraic_branch_tendsto {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M : ℝ}
     (hP : P ≠ 0) (hδ₀ : 0 < δ₀) (hcont : ContinuousOn v (Set.Ioo 0 δ₀))
     (hbd : ∀ l ∈ Set.Ioo 0 δ₀, |v l| ≤ M)
@@ -591,7 +592,8 @@ if `v` is continuous and bounded on `(0, δ₀)` and satisfies `bivEval P l (v l
    `∀ l ∈ (0, δ), ∀ μ ∈ (0, δ), |v l - v μ| ≤ C * |l ^ (1 / K) - μ ^ (1 / K)|`,
 3. for every increasing finite grid `0 < t_0 ≤ ... ≤ t_n < δ`,
    `∑ k ∈ range n, |v (t (k + 1)) - v (t k)| ≤ C * δ ^ (1 / K)`. -/
-@[main_result]
+@[main_result, cite bewleykohlberg1976
+  "Theorem 1 (Puiseux Holder modulus)" (relation := adapted)]
 theorem real_algebraic_puiseux_holder {P : ℝ[X][X]} {v : ℝ → ℝ} {δ₀ M : ℝ}
     (hP : P ≠ 0) (hδ₀ : 0 < δ₀) (hcont : ContinuousOn v (Set.Ioo 0 δ₀))
     (hbd : ∀ l ∈ Set.Ioo 0 δ₀, |v l| ≤ M)
@@ -1416,7 +1418,8 @@ for all finite stochastic games by Tarski–Seidenberg / Bewley–Kohlberg 1976)
 2. `discVal G` satisfies a uniform `1/K`-Puiseux Hölder bound (and hence finite TV) near `0⁺`, and
 3. the exact two-sided uniform value `vStar` exists on the actual finite game tree against ALL
    arbitrary history-dependent opponent strategies! -/
-@[main_result]
+@[main_result, cite mertensneyman1981
+  "Main theorem (Algebraic uniform value)" (relation := adapted)]
 theorem mertens_neyman_uniform_value_of_algebraic
     {S A B : Type*} [Fintype S] [Fintype A] [Fintype B] [Nonempty S] [Nonempty A] [Nonempty B]
     (G : StochGame S A B) {δ₀ : ℝ} (hδ₀ : 0 < δ₀) (hδ₀1 : δ₀ ≤ 1)

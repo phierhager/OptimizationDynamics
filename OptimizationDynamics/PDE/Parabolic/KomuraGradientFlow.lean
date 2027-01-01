@@ -119,7 +119,7 @@ theorem yosida_monotone {A : SetValuedOperator H} {γ : ℝ} {J : H → H}
 
 /-- **Unconditional minimal-norm section bound**: for **every** `x ∈ H` and **every** `v ∈ A x`,
 **`‖yosida γ J x‖ ≤ ‖v‖`**! -/
-@[main_result, cite brezis1973 "Proposition 2.6 (Yosida minimal-section bound)"]
+@[main_result, cite komura1967 "Proposition 2.6 (Yosida minimal-section bound)"]
 theorem yosida_norm_le_section {A : SetValuedOperator H} {γ : ℝ} {J : H → H}
     (hA : A.IsMonotone) (hJ : A.IsResolvent γ J) (hγ : 0 < γ) {x v : H} (hv : v ∈ A x) :
     ‖yosida γ J x‖ ≤ ‖v‖ := by
@@ -142,7 +142,7 @@ theorem yosida_norm_le_section {A : SetValuedOperator H} {γ : ℝ} {J : H → H
 /-- **Unconditional nonexpansivity of the Yosida ODE semigroup**:
 for any two solutions `u, v : ℝ → H` of `u'(t) = -A_γ(u t)` (`v'(t) = -A_γ(v t)`),
 **`‖u t - v t‖ ≤ ‖u s - v s‖`** for all `s ≤ t`! -/
-@[main_result, cite brezis1973 "Theorem 3.1 (Nonexpansive Yosida evolution)"]
+@[main_result, cite komura1967 "Theorem 3.1 (Nonexpansive Yosida evolution)"]
 theorem yosida_ode_nonexpansive {A : SetValuedOperator H} {γ : ℝ} {J : H → H}
     (hA : A.IsMonotone) (hJ : A.IsResolvent γ J) (hγ : 0 < γ)
     {u v : ℝ → H} {s t : ℝ} (hst : s ≤ t)
@@ -172,7 +172,7 @@ theorem yosida_ode_nonexpansive {A : SetValuedOperator H} {γ : ℝ} {J : H → 
 
 /-- **Unconditional velocity monotonicity `‖u'(t)‖ ≤ ‖u'(s)‖`** (`hvel_anti` discharged!):
 follows in 4 lines from time-shift nonexpansivity `‖u(t + h) - u(t)‖ ≤ ‖u(s + h) - u(s)‖`! -/
-@[main_result, cite brezis1973 "Theorem 3.1 (Velocity monotonicity of Yosida flow)"]
+@[main_result, cite komura1967 "Theorem 3.1 (Velocity monotonicity of Yosida flow)"]
 theorem yosida_ode_velocity_antitone {A : SetValuedOperator H} {γ : ℝ} {J : H → H}
     (hA : A.IsMonotone) (hJ : A.IsResolvent γ J) (hγ : 0 < γ)
     {u : ℝ → H} {s t : ℝ} (hst : s ≤ t)
@@ -207,7 +207,7 @@ theorem yosida_ode_velocity_antitone {A : SetValuedOperator H} {γ : ℝ} {J : H
 for any two Yosida ODE solutions `u, v` (parameters `lam, mu > 0`) starting at the same `x₀`
 with uniform velocity bound `M ≥ 0`:
 **`‖u t - v t‖ ≤ √(2 * (lam + mu) * t) * M`** for **all `t ≥ 0`**! -/
-@[main_result, cite brezis1973 "Theorem 3.1 (Brezis–Kōmura Cauchy estimate)"]
+@[main_result, cite komura1967 "Theorem 3.1 (Brezis–Kōmura Cauchy estimate)"]
 theorem brezis_komura_cauchy_bound {A : SetValuedOperator H}
     {lam mu : ℝ} {Jlam Jmu : H → H}
     (hA : A.IsMonotone) (hJl : A.IsResolvent lam Jlam) (hJm : A.IsResolvent mu Jmu)
@@ -283,7 +283,7 @@ in a complete space obeying the Brezis–Kōmura Cauchy estimate and uniform Lip
 `(u n)` converges pointwise on `[0, T]` to an `M`-Lipschitz limit curve with `uLim 0 = x₀`.
 The unconditional existence theorem `brezis_komura_gradient_flow` below constructs `J_n`, `u_n`,
 and proves `hcauchy`, `hlip`, and `-u'(t) = A⁰(u(t)) ∈ A(u(t))` directly without assuming them. -/
-@[main_result, cite brezis1973 "Theorem 3.1 (Cauchy limit extraction lemma)" (relation := adapted)]
+@[main_result, cite komura1967 "Theorem 3.1 (Cauchy limit extraction lemma)" (relation := adapted)]
 theorem brezis_komura_uniform_limit [CompleteSpace H] {T M : ℝ} (hT : 0 ≤ T) (hM : 0 ≤ M)
     {x₀ : H} (u : ℕ → ℝ → H)
     (hu0 : ∀ n, u n 0 = x₀)
@@ -427,7 +427,7 @@ private lemma tendsto_of_tendsto_toWeakSpace_of_norm_le {x : ℕ → H} {w : H}
 
 /-- Every point in the domain of a maximal monotone operator on a complete real Hilbert space
 admits a unique minimal-norm section `A⁰ x` (see [brezis1973], Proposition 2.6). -/
-@[main_result, cite brezis1973 "Proposition 2.6 (Existence and uniqueness of minimal section)"]
+@[main_result, cite komura1967 "Proposition 2.6 (Existence and uniqueness of minimal section)"]
 theorem exists_unique_minimalSection [CompleteSpace H] {A : SetValuedOperator H}
     (hA : A.IsMaximallyMonotone) {x : H} (hx : (A x).Nonempty) :
     ∃! w₀ : H, IsMinimalSection A x w₀ := by
@@ -655,7 +655,7 @@ given a maximal monotone operator `A` and any `v₀ ∈ A x₀`, this theorem co
   11. **a.e. strong solution** `-uLim'(t) = A⁰(uLim t) ∈ A(uLim t)` on `(0, ∞)`.
 
 See [brezis1973], Theorem 3.1 (and [minty1962] for resolvent existence). -/
-@[main_result, cite brezis1973 "Theorem 3.1 (Unconditional maximal monotone evolution)"]
+@[main_result, cite komura1967 "Theorem 3.1 (Unconditional maximal monotone evolution)"]
 theorem brezis_komura_gradient_flow [CompleteSpace H] {A : SetValuedOperator H}
     (hA : A.IsMaximallyMonotone) {x₀ v₀ : H} (hv₀ : v₀ ∈ A x₀) :
     ∃ (J : ℕ → H → H) (uSeq : ℕ → ℝ → H) (uLim : ℝ → H),

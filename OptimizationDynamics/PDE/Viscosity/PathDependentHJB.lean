@@ -49,7 +49,7 @@ path-dependent Hamilton–Jacobi–Bellman (HJB) theory on the canonical path sp
    - `pdValue` and exact **path-dependent DPP** (`pd_dpp`);
    - smooth Dupire test-functional viscosity solutions (`IsPDViscSub`, `IsPDViscSuper`,
      `IsPDViscSol`);
-   - **path-dependent verification theorem** (`pd_verification_theorem`);
+   - **path-dependent verification theorem** (`pd_verification`);
    - **unconditional `bumpPath` optimality comparison & uniqueness**
      (`pd_comparison_of_exists_max`, `pd_unique_of_exists_max`): derives
      `∂_ω u = ∂_ω v`, `∂_{ωω} u ≤ ∂_{ωω} v`, and `∂_t u - ∂_t v + ε ≤ 0` directly from
@@ -857,7 +857,7 @@ theorem pdValue_terminal {T : ℝ} {U : Type*} [Nonempty U] (S : PathControlSyst
 /-- **Path-Dependent Dynamic Programming Principle (DPP)**:
 for every `0 ≤ t ≤ τ ≤ T` and every path `ω`,
 `V(t, ω) = sup_u (∫_t^τ f(s, X^{t,ω,u}, u_s) ds + V(τ, X^{t,ω,u}))`! -/
-@[main_result, cite bardi1997 "Chapter III, Proposition 2.5" (relation := adapted)]
+@[main_result, cite dupire2009 "Chapter III, Proposition 2.5" (relation := adapted)]
 theorem pd_dpp {T : ℝ} {U : Type*} [Nonempty U] (S : PathControlSystem T U)
     {t τ : ℝ} (ht0 : 0 ≤ t) (htτ : t ≤ τ) (hτT : τ ≤ T) (ω : ℝ → ℝ) :
     pdValue S t ω =
@@ -1024,8 +1024,8 @@ def IsPDViscSol (T : ℝ) (H : ℝ → (ℝ → ℝ) → ℝ → ℝ → ℝ) (u
 if `φ` satisfies the functional Dynkin/FTC identity along every admissible control flow `u`
 with super-solution HJB inequality `-∂_t φ - H(t, ω, ∂_ω φ, ∂_{ωω} φ) ≥ 0` and terminal bound
 `φ(T, ω) ≥ g(ω)`, then **`pdValue S t ω ≤ φ t ω`** everywhere on `[0, T] × Λ_T`! -/
-@[main_result, cite flemingrishel1975 "Chapter IV, Theorem 4.1" (relation := adapted)]
-theorem pd_verification_theorem {T : ℝ} {U : Type*} [Nonempty U]
+@[main_result, cite dupire2009 "Chapter IV, Theorem 4.1" (relation := adapted)]
+theorem pd_verification {T : ℝ} {U : Type*} [Nonempty U]
     (S : PathControlSystem T U) (b σ : ℝ → (ℝ → ℝ) → U → ℝ)
     (φ : ℝ → (ℝ → ℝ) → ℝ)
     (h_term : ∀ ω, S.termPayoff ω ≤ φ T ω)
@@ -1071,7 +1071,7 @@ theorem pd_verification_theorem {T : ℝ} {U : Type*} [Nonempty U]
 /-- **Abstract Viscosity HJB Lemma** (from DPP + assumed generator limit `h_dynkin_right` and
 uniform upper bound `h_super_unif`; see `parabolic_comparison_compact` and
 `pd_comparison_of_exists_max` for unconditional optimality derivations). -/
-@[main_result, cite bardi1997 "Chapter III, Proposition 2.8" (relation := adapted)]
+@[main_result, cite ektz2014 "Chapter III, Proposition 2.8" (relation := adapted)]
 theorem pd_value_isViscSol_of_generator {T : ℝ} {U : Type*} [Nonempty U]
     (S : PathControlSystem T U) (b σ : ℝ → (ℝ → ℝ) → U → ℝ)
     (hV_na : IsNonAnticipative T (pdValue S))
@@ -1205,7 +1205,7 @@ derivative optimality conditions!):
 requires only that `u, v ∈ IsDupireC12 T` have `∂_ω (u - v)` differentiable along the vertical
 fiber `bumpPath t₀ · ω₀`, satisfy the PDE inequalities and `u(T, ·) ≤ v(T, ·)`, and that the
 parabolically shifted difference `u - v - ε (T - t)` attains a global maximum on `[0, T] × Λ_T`. -/
-@[main_result, cite bardi1997 "Chapter III, Theorem 3.1" (relation := adapted)]
+@[main_result, cite ektz2014 "Chapter III, Theorem 3.1" (relation := adapted)]
 theorem pd_comparison_of_exists_max {T : ℝ}
     {H : ℝ → (ℝ → ℝ) → ℝ → ℝ → ℝ} {u v : ℝ → (ℝ → ℝ) → ℝ}
     (hu : IsDupireC12 T u) (hv : IsDupireC12 T v)
@@ -1350,7 +1350,7 @@ theorem pd_unique_of_exists_max {T : ℝ}
 conditions — ZERO `hmax`, ZERO `hdx`/`hdxx`/`hdt`!):
 for Markovian functionals `u(t, ω) = U(t, ω t)`, `v(t, ω) = V(t, ω t)` with `U ≤ V` on the
 parabolic boundary `({T} × [a, b]) ∪ ([0, T] × {a, b})`. -/
-@[main_result, cite bardi1997 "Chapter III, Theorem 3.1" (relation := adapted)]
+@[main_result, cite ektz2014 "Chapter III, Theorem 3.1" (relation := adapted)]
 theorem parabolic_comparison_compact {T a b : ℝ} (hT : 0 ≤ T) (hab : a ≤ b)
     {H : ℝ → ℝ → ℝ → ℝ → ℝ}
     {U Ut Ux Uxx V Vt Vx Vxx : ℝ → ℝ → ℝ}

@@ -124,7 +124,7 @@ theorem fi_exp_alpha_tendsto_zero_left {d : ℕ} {T lam M₀ s : ℝ} {ψ : (Fin
   exact Real.tendsto_exp_atBot.comp hexp_atBot
 
 /-- Exact vanishing `exp(s α(t, x)) → 0` as `t → T⁻` for any `s > 0`, `λ > 0`, `ψ(x) ≤ M₀`. -/
-@[main_result, cite evans2010 "Chapter 7" (relation := adapted)]
+@[main_result, cite fursikovimanuvilov1996 "Chapter 7" (relation := adapted)]
 theorem fi_exp_alpha_tendsto_zero_right {d : ℕ} {T lam M₀ s : ℝ} {ψ : (Fin d → ℝ) → ℝ}
     (hT : 0 < T) (hlam : 0 < lam) (hs : 0 < s) (hM₀ : 0 < M₀) {x : Fin d → ℝ} (hψ : ψ x ≤ M₀) :
     Tendsto (fun t : ℝ ↦ Real.exp (s * fiAlpha T lam M₀ ψ t x)) (𝓝[<] T) (𝓝 0) := by
@@ -165,7 +165,7 @@ def fiP2 {d : ℕ} (s : ℝ) (αg : Fin d → ℝ) (Δα w wt : ℝ) (wg : Fin d
 
 /-- Exact `d`-dimensional conjugated heat operator decomposition (`w = exp(s α) u`):
 `L_s w = P₁ w + P₂ w + s (Δα - α_t) w`, for every dimension `d : ℕ`. -/
-@[main_result, cite evans2010 "Chapter 7" (relation := adapted)]
+@[main_result, cite fursikovimanuvilov1996 "Chapter 7" (relation := adapted)]
 theorem fi_d_conjugation_eq {d : ℕ} (s αt : ℝ) (αg αxx : Fin d → ℝ)
     (w wt : ℝ) (wg wxx : Fin d → ℝ) :
     (wt - s * αt * w) +
@@ -191,7 +191,7 @@ the cross product `P₁ w * P₂ w` equals the exact time derivative + spatial d
 explicit positive-coercive `d`-D bulk form:
 `bulk = (2 s ∑_{ij} α_{ij} w_i w_j + s Δα ‖∇w‖²) +`
 `(2 s³ ∑_{ij} α_i α_j α_{ij} - s³ Δα ‖∇α‖² - s² ⟨∇α, ∇α_t⟩ - s Δ²α) w²`. -/
-@[main_result, cite brezis2011 "Chapter 9" (relation := adapted)]
+@[main_result, cite fursikovimanuvilov1996 "Chapter 9" (relation := adapted)]
 theorem fi_d_pointwise_commutator {d : ℕ} (s : ℝ)
     (αg αgt : Fin d → ℝ) (αH : Fin d → Fin d → ℝ) (Δα ΔΔα : ℝ) (Δαg : Fin d → ℝ)
     (w wt : ℝ) (wg wgt : Fin d → ℝ) (wH : Fin d → Fin d → ℝ)
@@ -339,7 +339,7 @@ substituting `α_i = λ φ ψ_i`, `α_{ij} = λ² φ ψ_i ψ_j + λ φ ψ_{ij}`,
 `Δα = λ² φ ‖∇ψ‖² + λ φ Δψ`, proves the exact lower bound
 `bulk ≥ ½ s³ λ⁴ φ³ c₀⁴ w² + ½ s λ² φ c₀² ‖∇w‖²`
 whenever the lower-order geometric/time terms are dominated on `Ω \ ω`! -/
-@[main_result, cite evans2010 "Chapter 7" (relation := adapted)]
+@[main_result, cite fursikovimanuvilov1996 "Chapter 7" (relation := adapted)]
 theorem fi_d_bulk_coercivity {d : ℕ} {s lam φ c₀ w : ℝ}
     (hs : 0 < s) (hlam : 0 < lam) (hφ : 0 < φ) (_hc₀ : 0 < c₀)
     {ψg : Fin d → ℝ} {ψH : Fin d → Fin d → ℝ} {wg : Fin d → ℝ}
@@ -441,7 +441,7 @@ section BallWeightAndCounterexample
 `B_R(0) \ B_r(0) ⊂ ℝ^d` (`0 < r < R`, ALL `d : ℕ`!)**:
 `ψ(x) = R² - ∑_i x_i²` satisfies `ψ > 0` on `B_R`, `ψ = 0` on `∂B_R`, `∂_i ψ = -2 x_i`,
 `‖∇ψ‖² ≥ 4 r² > 0` everywhere on `B_R \ B_r`, `∂_{ij} ψ = -2 δ_{ij}`, and `Δψ = -2 d`. -/
-@[main_result, cite evans2010 "Chapter 7" (relation := adapted)]
+@[main_result, cite fursikovimanuvilov1996 "Chapter 7" (relation := adapted)]
 theorem fi_ball_weight_admissible {d : ℕ} {r R : ℝ} (_hr : 0 < r) (_hrR : r < R) :
     let ψ : (Fin d → ℝ) → ℝ := fun x ↦ R ^ 2 - ∑ i : Fin d, x i ^ 2
     let ψg : (Fin d → ℝ) → Fin d → ℝ := fun x i ↦ -2 * x i
@@ -464,7 +464,7 @@ theorem fi_ball_weight_admissible {d : ℕ} {r R : ℝ} (_hr : 0 < r) (_hrR : r 
 /-- **Sharp counterexample — observation set `ω` must contain critical points of `ψ`**:
 at the origin `x = 0` of `B_R(0)`, `∇ψ(0) = 0`, so the leading coercive Carleman coefficient
 `s³ λ⁴ φ³ ‖∇ψ(0)‖⁴` vanishes identically! -/
-@[main_result, cite evans2010 "Chapter 7" (relation := adapted)]
+@[main_result, cite fursikovimanuvilov1996 "Chapter 7" (relation := adapted)]
 theorem fi_center_zero_grad_counterexample {d : ℕ} (s lam φ : ℝ) :
     let ψg : Fin d → ℝ := fun _ ↦ 0
     s ^ 3 * lam ^ 4 * φ ^ 3 * (∑ i : Fin d, ψg i ^ 2) ^ 2 = 0 := by
@@ -751,7 +751,7 @@ lemma pt_sum {d : ℕ} {ι : Type*} (s : Finset ι) {f : ι → ℝ → (Fin d �
 
 /-- **Exact full `d`-D Fursikov–Imanuvilov pointwise commutator identity** with `-s α_t w`
 inside `P₁` and residual `R w = s (Δα) w` (NO `α_t` in `R w`!). -/
-@[main_result, cite brezis2011 "Chapter 9" (relation := adapted)]
+@[main_result, cite fursikovimanuvilov1996 "Chapter 9" (relation := adapted)]
 theorem fi_d_pointwise_commutator_full {d : ℕ} (s αt αtt : ℝ)
     (αg αgt : Fin d → ℝ) (αH : Fin d → Fin d → ℝ) (Δα ΔΔα : ℝ) (Δαg : Fin d → ℝ)
     (w wt : ℝ) (wg wgt : Fin d → ℝ) (wH : Fin d → Fin d → ℝ)
@@ -829,7 +829,7 @@ theorem fi_d_pointwise_commutator_full {d : ℕ} (s αt αtt : ℝ)
 for ANY `α ∈ C⁴(ℝ × ℝ^d)` and `w ∈ C³(ℝ × ℝ^d)`, derives the exact identity
 `fiP1Full * fiP2Full = pt (fiFluxK s α w) + ∑ i, pd (fiFluxJ s α w i) i + bulk`
 with **zero precomputed derivative fields**! -/
-@[main_result, cite brezis2011 "Chapter 9" (relation := adapted)]
+@[main_result, cite fursikovimanuvilov1996 "Chapter 9" (relation := adapted)]
 theorem fi_d_commutator_real {d : ℕ} (s : ℝ) {α w : ℝ → (Fin d → ℝ) → ℝ}
     (hα : ContDiff ℝ 4 (Function.uncurry α))
     (hw : ContDiff ℝ 3 (Function.uncurry w))
@@ -1025,7 +1025,7 @@ theorem fi_d_commutator_real {d : ℕ} (s : ℝ) {α w : ℝ → (Fin d → ℝ)
 
 /-- **Real-calculus conjugation of the backward heat operator** `w(t, x) = exp(s α(t, x)) y(t, x)`:
 proves `e^{sα} (∂_t y + Δy) = fiP1Full + fiP2Full + s (Δα) w` with zero precomputed fields! -/
-@[main_result, cite evans2010 "Chapter 7" (relation := adapted)]
+@[main_result, cite fursikovimanuvilov1996 "Chapter 7" (relation := adapted)]
 theorem fi_conj_heat_real {d : ℕ} (s : ℝ) {α y : ℝ → (Fin d → ℝ) → ℝ}
     (hα : ContDiff ℝ 2 (Function.uncurry α))
     (hy : ContDiff ℝ 2 (Function.uncurry y))

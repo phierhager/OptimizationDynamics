@@ -882,6 +882,7 @@ public import OptimizationDynamics.Foundations.Topology.AsymptoticCompactness
 public import OptimizationDynamics.Foundations.Topology.ContinuousMap.Ascoli
 public import OptimizationDynamics.Foundations.Topology.ContinuousMap.Bounded.Lipschitz
 public import OptimizationDynamics.Foundations.Topology.FixedPoint.Approximate
+public import OptimizationDynamics.Foundations.Topology.FixedPoint.BrouwerDegree
 public import OptimizationDynamics.Foundations.Topology.FixedPoint.CompactImage
 public import OptimizationDynamics.Foundations.Topology.FixedPoint.FiniteDimensional
 public import OptimizationDynamics.Foundations.Topology.FixedPoint.FiniteHull

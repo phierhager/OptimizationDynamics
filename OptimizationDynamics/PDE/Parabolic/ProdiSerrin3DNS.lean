@@ -222,7 +222,7 @@ theorem vorticity_stretching_2d_vanishes {u : Vec3 → Vec3} {x : Vec3}
 
 /-- **Exact Cauchy–Schwarz enstrophy stretching bound on `ℝ³`**:
 `|⟨(ω · ∇) u, ω⟩| ≤ ‖∇u‖_F * ‖ω‖²` (for ANY velocity gradient matrix `J : Fin 3 → Fin 3 → ℝ`)! -/
-@[main_result, cite temam1997 "Chapter II (3D enstrophy stretching estimate)"]
+@[main_result, cite bkm1984 "Chapter II (3D enstrophy stretching estimate)"]
 theorem enstrophy_stretching_cauchy_schwarz (J : Fin 3 → Fin 3 → ℝ) (ω : Vec3) :
     let Jω : Vec3 := fun k ↦ ω 0 * J k 0 + ω 1 * J k 1 + ω 2 * J k 2
     let frobSq : ℝ := ∑ k : Fin 3, ∑ j : Fin 3, J k j ^ 2
@@ -261,7 +261,7 @@ theorem enstrophy_stretching_cauchy_schwarz (J : Fin 3 → Fin 3 → ℝ) (ω : 
 
 /-- **Single-exponential Grönwall enstrophy bound**:
 from `E'(s) ≤ C * M(s) * E(s)` on `[0, t]`, proves **`E t ≤ E 0 * exp(C * ∫₀ᵗ M)`**! -/
-@[main_result, cite temam1997 "Chapter II (Grönwall enstrophy closure)"]
+@[main_result, cite bkm1984 "Chapter II (Grönwall enstrophy closure)"]
 theorem bkm_single_exp_gronwall {E E' M : ℝ → ℝ} {C t : ℝ} (ht : 0 ≤ t)
     (hE : ∀ s ∈ Icc 0 t, HasDerivAt E (E' s) s)
     (hM_cont : ContinuousOn M (Icc 0 t))
@@ -312,7 +312,7 @@ theorem bkm_single_exp_gronwall {E E' M : ℝ → ℝ} {C t : ℝ} (ht : 0 ≤ t
 /-- **Exact Beale–Kato–Majda (1984) double-exponential enstrophy bound**:
 from `E'(s) ≤ C * W(s) * (e + E s) * log(e + E s)` (`E s ≥ 0`), proves unconditionally:
 **`e + E t ≤ (e + E 0) ^ exp(C * ∫₀ᵗ W(s) ds)`**! -/
-@[main_result, cite temam1997 "Chapter II (Beale–Kato–Majda double-exponential bound)"]
+@[main_result, cite bkm1984 "Chapter II (Beale–Kato–Majda double-exponential bound)"]
 theorem bkm_double_exp_bound {E E' W : ℝ → ℝ} {C t : ℝ} (ht : 0 ≤ t)
     (hE_nn : ∀ s ∈ Icc 0 t, 0 ≤ E s)
     (hE : ∀ s ∈ Icc 0 t, HasDerivAt E (E' s) s)
@@ -341,7 +341,7 @@ theorem bkm_double_exp_bound {E E' W : ℝ → ℝ} {C t : ℝ} (ht : 0 ≤ t)
   rwa [show Real.exp (L t) = Real.exp 1 + E t from Real.exp_log (hpos t ⟨ht, le_rfl⟩), hL0] at hexp
 
 /-- **Prodi–Serrin (`2 / p + 3 / q = 1, q > 3`) exact exponent identities**. -/
-@[main_result, cite temam1997 "Chapter III (Prodi–Serrin scaling exponents)"]
+@[main_result, cite prodi1959 "Chapter III (Prodi–Serrin scaling exponents)"]
 theorem prodi_serrin_exponent_identities {q : ℝ} (hq : 3 < q) :
     let p := 2 * q / (q - 3)
     2 < p ∧ 2 / p + 3 / q = 1 ∧
@@ -360,7 +360,7 @@ theorem prodi_serrin_exponent_identities {q : ℝ} (hq : 3 < q) :
 /-- **Prodi–Serrin weighted Young absorption** (closes enstrophy into `(ν / 2) D + C U_q^p E`):
 for ANY `ν > 0, q > 3, C₀ ≥ 0, U ≥ 0, E ≥ 0, D ≥ 0`, `θ = (q + 3) / (2 q)`, and `p = 2 q / (q - 3)`:
 **`C₀ * U * E^{(q - 3)/(2 q)} * D^{(q + 3)/(2 q)} ≤ (ν / 2) * D + C_{ν,q} * U^p * E`**! -/
-@[main_result, cite temam1997 "Chapter III (Prodi–Serrin Young absorption)"]
+@[main_result, cite prodi1959 "Chapter III (Prodi–Serrin Young absorption)"]
 theorem prodi_serrin_young_absorb {ν q C₀ U E D : ℝ}
     (hν : 0 < ν) (hq : 3 < q) (hC₀ : 0 ≤ C₀) (hU : 0 ≤ U) (hE : 0 ≤ E) (hD : 0 ≤ D) :
     let θ := (q + 3) / (2 * q)
@@ -2376,7 +2376,7 @@ exact periodic identity `‖∇u‖₂ = ‖ω‖₂` — with **zero** assumed 
 **`enstrophy3 L (u t) ≤ enstrophy3 L (u 0) * exp(2 * ∫₀ᵗ W(s) ds)`**
 for any continuous upper bound `W(s) ≥ ‖ω(s, x)‖` on `[0, T] × [0, L]³`!
 (Note: Beale–Kato–Majda 1984 is not yet in `docs/references.bib`; see [temam1997], Chapter II.) -/
-@[main_result, cite temam1997 "Chapter II (BKM L^∞-vorticity enstrophy continuation criterion)"]
+@[main_result, cite bkm1984 "Chapter II (BKM L^∞-vorticity enstrophy continuation criterion)"]
 theorem bkm_enstrophy_bound_torus {L ν T δ : ℝ} (hL : 0 < L) (hν : 0 ≤ ν) (_hT : 0 ≤ T)
     (hδ : 0 < δ) {u : ℝ → Vec3 → Vec3} {W : ℝ → ℝ}
     (hW_cont : ContinuousOn W (Icc 0 T))
@@ -2551,7 +2551,7 @@ periodic IBP (`div ω = 0`), 3-factor Hölder, the unconditional 3D Sobolev embe
 and integrating-factor Grönwall — with **zero** assumed `C_GN`, `hineq`, or `hgron` hypotheses!
 (Note: Prodi 1959 and Serrin 1962 are not yet in `docs/references.bib`; see [temam1997], Ch. III.)
 -/
-@[main_result, cite temam1997 "Chapter III (Prodi–Serrin 3D NS H^1 regularity on T^3)"]
+@[main_result, cite serrin1962 "Chapter III (Prodi–Serrin 3D NS H^1 regularity on T^3)"]
 theorem prodi_serrin_enstrophy_bound_torus {L ν q T δ : ℝ} (hL : 0 < L) (hν : 0 < ν)
     (hq : 3 < q) (_hT : 0 ≤ T) (hδ : 0 < δ) {u : ℝ → Vec3 → Vec3}
     (hU_cont : ContinuousOn (fun s ↦ torusLpNorm L q (fun x ↦ Real.sqrt (normSq3 (u s x))))

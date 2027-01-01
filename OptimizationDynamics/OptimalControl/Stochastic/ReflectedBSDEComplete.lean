@@ -70,7 +70,7 @@ namespace OptimizationDynamics.OptimalControl.Stochastic.ReflectedBSDEComplete
 
 /-- Exact pointwise Skorokhod penalty sign identity:
 `(y - S) * (n * max (S - y) 0) = -n * (max (S - y) 0)² ≤ 0`. -/
-@[main_result, cite pardouxpeng1990
+@[main_result, cite elkaroui1997
   "El Karoui et al. (1997) pointwise nonpositivity of penalized Skorokhod integral"
   (relation := adapted)]
 theorem penalized_skorokhod_pair_nonpos (n : ℕ) (S y : ℝ) :
@@ -89,7 +89,7 @@ theorem penalized_skorokhod_pair_nonpos (n : ℕ) (S y : ℝ) :
 
 /-- **Exact El Karoui et al. (1997) eq. (6.11) penalty cross-term inequality:**
 `(y_m - y_n) * (m * (S - y_m)⁺ - n * (S - y_n)⁺) ≤ (m + n) * (S - y_m)⁺ * (S - y_n)⁺`. -/
-@[main_result, cite pardouxpeng1990
+@[main_result, cite elkaroui1997
   "El Karoui et al. (1997) eq. (6.11) penalty cross-term bound"
   (relation := adapted)]
 theorem penalized_cross_term_le (m n : ℕ) (S ym yn : ℝ) :
@@ -160,7 +160,7 @@ theorem penalized_pointwise_drift_bound {Ly Lz : ℝ≥0} (m n : ℕ)
    `E[(Y_m 0 - Y_n 0)²] + ∫∫ (Z_m - Z_n)² = ∫∫ 2 (Y_m - Y_n)(β_m - β_n)`.
 3. Absorbs `½ ∫∫ (Z_m - Z_n)²` into the left-hand side to obtain the El Karoui eq. (6.11)
    `L²` Cauchy inequality! -/
-@[main_result, cite pardouxpeng1990
+@[main_result, cite elkaroui1997
   "El Karoui et al. (1997) Theorem 5.2 exact L² Itô–BSDE Cauchy inequality"
   (relation := adapted)]
 theorem penalized_bsde_diff_identity {T Ly Lz : ℝ≥0} (m n : ℕ)
@@ -383,7 +383,7 @@ theorem penalized_bsde_diff_identity {T Ly Lz : ℝ≥0} (m n : ℕ)
 /-- **Unconditional monotone `L²` convergence** via dominated convergence:
 if `Y_0 ≤ Y_n ≤ Y` a.s. with `Y_n → Y` a.s. and `Y_0, Y ∈ L²`, then
 `∫ (Y - Y_n)² ∂μ → 0`! -/
-@[main_result, cite pardouxpeng1990
+@[main_result, cite elkaroui1997
   "Dominated L² convergence of monotone penalized reflected BSDE iterates"
   (relation := adapted)]
 theorem monotone_l2_convergence {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
@@ -437,7 +437,7 @@ Given ONLY:
 constructs `(Y, Z, β, Y₀, K)` with `IsReflectedWienerBSDESolution T f ξ S Y Z β Y₀ K`,
 `IsStronglyPredictable wienerFiltration Y`, and the Snell-envelope supermartingale inequality on
 every subinterval `[s, t] ⊆ [0, T]` and every `ℱ_s`-measurable event `A`. -/
-@[main_result, cite pardouxpeng1990
+@[main_result, cite elkaroui1997
   "El Karoui et al. (1997) Theorem 5.2 reflected Wiener BSDE existence and supermartingale"
   (relation := adapted)]
 theorem exists_reflected_wiener_bsde_complete {T Ly Lz : ℝ≥0}
@@ -718,7 +718,7 @@ Lipschitz constants `(Ly, Lz)`!
 
 Proved via uniform dyadic telescoping using `wienerItoIntegralProcess_martingale`, band Itô
 isometry, `skorokhod_flat`, and `pathMod` dominated convergence. -/
-@[main_result, cite pardouxpeng1990
+@[main_result, cite elkaroui1997
   "El Karoui et al. (1997) Prop. 3.6 energy inequality for difference of reflected BSDE solutions"
   (relation := adapted)]
 theorem reflected_bsde_diff_energy_le {T : ℝ≥0}
@@ -1944,7 +1944,7 @@ theorem reflected_bsde_diff_energy_le {T : ℝ≥0}
 **Unconditional uniqueness of reflected Wiener BSDE solutions** `(Y, Z, β, Y₀, K)` for **ANY**
 uniformly Lipschitz driver `f(t, ω, y, z)` (arbitrary `Ly, Lz : ℝ≥0`, arbitrary continuous
 nondecreasing `K₁, K₂ ∈ L²`, **zero** absolute-continuity assumption on `K₁, K₂`!). -/
-@[main_result, cite pardouxpeng1990
+@[main_result, cite elkaroui1997
   "El Karoui et al. (1997) Theorem 5.2 uniqueness of reflected Wiener BSDEs (general Lipschitz f)"
   (relation := adapted)]
 theorem reflected_wiener_bsde_unique_lipschitz {T Ly Lz : ℝ≥0}

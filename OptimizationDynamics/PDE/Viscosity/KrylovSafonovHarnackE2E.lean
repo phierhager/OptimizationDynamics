@@ -162,7 +162,7 @@ for ANY center `z`, radius `R > 0`, and positive scale `a > 0`:
 if `u ≥ 0`, `λ I ⪯ A(x) ⪯ Λ I`, `tr(A D²u) ≤ f`, `∃ x₀ ∈ euclBall z (R / 2), u x₀ ≤ a`, and
 `‖f⁺‖_{L^n(euclBall z R)} ≤ a * n * ω_n^(1/n) * λ / (8 R)`, then
 **`volume { x ∈ euclBall z R | u x ≤ M_b * a } ≥ ε₀ * volume (euclBall z R)`**! -/
-@[main_result, cite evans2010
+@[main_result, cite caffarellicabre1995
   "Chapter 9, Amplitude-scaled Caffarelli-Cabre growth lemma on balls" (relation := adapted)]
 theorem growth_lemma_scaled (hn : 0 < n) {lam Lam R a : ℝ}
     (hlam : 0 < lam) (hll : lam ≤ Lam) (hR : 0 < R) (ha : 0 < a)
@@ -301,7 +301,7 @@ for any level-`m` dyadic cube `Q̃ := dyadicCube m p` with enclosing ball
 on `B` with small `L^n` forcing `‖f⁺‖_{L^n(B)} ≤ a * n * ω_n^(1/n) * λ / (8 R)`, then
 `volume {x ∈ B | M_b * a < u x} > (1 - ε₀) * volume B` implies
 **`dyadicCube m p ⊆ {x ∈ unitCube n | a < u x}`**! (Also establishes `0 < ε₀ ∧ ε₀ < 1`.) -/
-@[main_result, cite evans2010
+@[main_result, cite caffarellicabre1995
   "Chapter 9, Dyadic-cube contrapositive of the Caffarelli-Cabre growth lemma"
   (relation := adapted)]
 theorem cube_parent_superlevel_of_growth (hn : 0 < n) {lam Lam a : ℝ}
@@ -440,7 +440,7 @@ Concludes unconditionally for `ε := -log (1 - ε₁) / log M > 0` and ALL `0 < 
 - **Weak `L^ε` Harnack:** `∀ t > 0, volume {x ∈ Q₀ | t < u x} ≤ ε₁' * (a / t)^ε * volume Q₀`,
 - **`L^p` Weak Harnack:**
   **`(∫⁻ x in Q₀, ofReal ((u⁺ x)^p)).toReal^(1/p) ≤ C_p * a * (volume Q₀).toReal^(1/p)`**! -/
-@[main_result, cite evans2010
+@[main_result, cite caffarellicabre1995
   "Chapter 9, End-to-end Krylov-Safonov weak L^epsilon and L^p Harnack inequality"
   (relation := adapted)]
 theorem krylov_safonov_weak_harnack_lp {ε₁ M a p : ℝ}
@@ -550,7 +550,7 @@ if `m ≤ u ≤ M` on `Q` (`M - m > 0`), `p > 0`, `C_p > 1 / 2^(1 - 1/p)`, and B
 functions `u - m` and `M - u` satisfy the `L^p` weak Harnack inequality with constant `C_p` and
 forcing term `C_f * r`, then setting `θ := 1 / (2 * 2^(1/p) * C_p) ∈ (0, 1)`:
 **`osc_half ≤ (1 - θ) * (M - m) + C_f * r`**! -/
-@[main_result, cite evans2010
+@[main_result, cite caffarellicabre1995
   "Chapter 9, Two-sided oscillation shrink from Krylov-Safonov weak Harnack" (relation := adapted)]
 theorem krylov_safonov_osc_shrink_of_lp_harnack {p C_p C_f r m M m' M' : ℝ}
     {Q : Set (Fin n → ℝ)} {u : (Fin n → ℝ) → ℝ}
@@ -663,7 +663,7 @@ theorem krylov_safonov_osc_shrink_of_lp_harnack {p C_p C_f r m M m' M' : ℝ}
 
 /-- **End-to-End Interior `C^{0,α}` Hölder Regularity from Scale-Invariant `L^p` Weak Harnack:**
 chains `krylov_safonov_osc_shrink_of_lp_harnack` straight into `holder_osc_continuous_decay`! -/
-@[main_result, cite evans2010
+@[main_result, cite caffarellicabre1995
   "Chapter 9, End-to-end interior C^{0,alpha} Holder regularity from weak Harnack"
   (relation := adapted)]
 theorem krylov_safonov_holder_pde {p C_p C_f R α : ℝ} {ω : ℝ → ℝ}

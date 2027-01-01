@@ -17,7 +17,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import Mathlib.MeasureTheory.Measure.Stieltjes
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
-public import OptimizationDynamics.Foundations.MeasureTheory.Integral.PrekopaLeindlerAndBrunnMinkowski
+import OptimizationDynamics.Foundations.MeasureTheory.Integral.PrekopaLeindlerAndBrunnMinkowski
 import OptimizationDynamics.Meta.Provenance
 
 /-!

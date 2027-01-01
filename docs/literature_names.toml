@@ -5679,6 +5679,12 @@
 "OptimizationDynamics.InfDimLQRComplete.infDimLQR_complete_synthesis" = "Unconditional infinite-dimensional C₀-semigroup LQR Riccati synthesis"
 "OptimizationDynamics.InfDimLQRComplete.infDimLQR_exp_stable_of_coercive" = "Exponential LQR closed-loop stability under coercive observation"
 
+"OptimizationDynamics.PDE.Parabolic.Ladyzhenskaya2DLerayHopf.ladyzhenskaya_2d_H1Zero_open" = "Universal 2D Ladyzhenskaya inequality on arbitrary open Ω ⊆ ℝ²"
+"OptimizationDynamics.PDE.Parabolic.Ladyzhenskaya2DLerayHopf.ladyzhenskaya_2d_boxH1Zero" = "2D Ladyzhenskaya inequality on H¹₀ boxes (sharp constant 2)"
+"OptimizationDynamics.PDE.Parabolic.Ladyzhenskaya2DLerayHopf.ladyzhenskaya_2d_convection_bound_open" = "Sharp √2 trilinear 2D Navier–Stokes convection bound on open Ω"
+"OptimizationDynamics.PDE.Parabolic.Ladyzhenskaya2DLerayHopf.ns_2d_leray_hopf_weak_sol_of_galerkin" = "2D Leray–Hopf weak-solution limit identification from Galerkin sequence"
+"OptimizationDynamics.PDE.Parabolic.Ladyzhenskaya2DLerayHopf.sup_sq_le_two_l2_deriv_1d_w12" = "1D W^{1,2} Agmon inequality (Dirichlet endpoint)"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

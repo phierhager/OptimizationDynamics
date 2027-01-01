@@ -5653,6 +5653,8 @@
 "OptimizationDynamics.OptimalControl.SemilinearTorusSSC.torus_cubic_pde_exists_unique" = "Small-data well-posedness of cubic semilinear elliptic PDE on 𝕋^d (d ≤ 3)"
 "OptimizationDynamics.OptimalControl.SemilinearTorusSSC.torus_semilinear_pde_exists_unique" = "Well-posedness of Lipschitz semilinear elliptic PDE on 𝕋^d"
 
+"OptimizationDynamics.OptimalControl.SemilinearTorusCubic.torus_cubic_control_to_state_exists_unique" = "Small-data cubic elliptic control-to-state map on 𝕋^d (d ≤ 3)"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

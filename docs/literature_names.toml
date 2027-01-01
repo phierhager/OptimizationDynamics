@@ -5599,6 +5599,13 @@
 "OptimizationDynamics.PDE.Elliptic.SobolevExtensionHalfSpace.rellich_kondrachov_w1p_lq_box_free" = "Boundary-free Rellich–Kondrachov W^{1,p}(Q) ↪↪ L^q(Q) subcritical compactness"
 "OptimizationDynamics.PDE.Elliptic.SobolevExtensionHalfSpace.symReflect_w1p" = "Symmetric hyperplane reflection extension in W^{1,p}"
 
+"OptimizationDynamics.Game.Differential.ElliottKaltonDPP.ODEGameData.ekLowerVal_dpp_exact" = "Elliott–Kalton lower value dynamic programming principle"
+"OptimizationDynamics.Game.Differential.ElliottKaltonDPP.ODEGameData.ekLowerVal_isLocalSolutionOn" = "Unconditional lower Isaacs viscosity solution (ODEGameData)"
+"OptimizationDynamics.Game.Differential.ElliottKaltonDPP.ODEGameData.ekUpperVal_dpp_exact" = "Elliott–Kalton upper value dynamic programming principle"
+"OptimizationDynamics.Game.Differential.ElliottKaltonDPP.ODEGameData.ekUpperVal_isLocalSolutionOn" = "Unconditional upper Isaacs viscosity solution (ODEGameData)"
+"OptimizationDynamics.Game.Differential.ElliottKaltonDPP.lowerValue_isLocalSolutionOn_eucl" = "Elliott–Kalton lower value Isaacs viscosity solution on ℝ^d"
+"OptimizationDynamics.Game.Differential.ElliottKaltonDPP.upperValue_isLocalSolutionOn_eucl" = "Elliott–Kalton upper value Isaacs viscosity solution on ℝ^d"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

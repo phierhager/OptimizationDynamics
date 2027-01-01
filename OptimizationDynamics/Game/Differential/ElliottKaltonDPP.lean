@@ -110,7 +110,7 @@ theorem spliceCtrl_shiftCtrl {X : Type*} (h : ℝ) (u : ℝ → X) :
 /-- **Non-anticipativity of freezing a prefix control**:
 if `β` is non-anticipating, then for **any** fixed prefix `u₁` and `h ≥ 0`, the continuation
 strategy `u₂ ↦ shiftCtrl h (β (spliceCtrl h u₁ u₂))` is **genuinely non-anticipating**! -/
-@[main_result]
+@[main_result, folklore]
 theorem freezePrefix_isNonant {U W : Type*} {β : (ℝ → U) → (ℝ → W)} (hβ : IsNonant β)
     {h : ℝ} (hh : 0 ≤ h) (u₁ : ℝ → U) :
     IsNonant (fun u₂ ↦ shiftCtrl h (β (spliceCtrl h u₁ u₂))) := by
@@ -127,7 +127,7 @@ strategies `β₂ : H → (ℝ → U) → (ℝ → W)` indexed by a causal inter
 the spliced strategy
 `u ↦ spliceCtrl h (β₁ u) (β₂ (midState u) (shiftCtrl h u))`
 is **genuinely non-anticipating**! -/
-@[main_result]
+@[main_result, folklore]
 theorem spliceStrat_isNonant {H U W : Type*}
     {h : ℝ} (hh : 0 ≤ h) {β₁ : (ℝ → U) → (ℝ → W)} (hβ₁ : IsNonant β₁)
     {β₂ : H → (ℝ → U) → (ℝ → W)} (hβ₂ : ∀ x, IsNonant (β₂ x))
@@ -274,8 +274,9 @@ theorem bdd_lower_outer {t : ℝ} (ht : 0 ≤ t) (x : H) :
 /-- **Exact Evans–Souganidis (1984) Theorem 3.1 — Upper Value DPP (UNCONDITIONAL, ZERO `hdpp`!)**:
 $$V^+(t, x) = \inf_{\beta \in \mathcal{B}} \sup_{u \in \mathcal{U}}
   \Big(\mathrm{runCost}(h, x, u, \beta[u]) + V^+(t - h, \mathrm{state}(h, x, u, \beta[u]))\Big)$$
-for **all** `0 ≤ h ≤ t` and **all** `x ∈ H`! -/
-@[main_result]
+for **all** `0 ≤ h ≤ t` and **all** `x ∈ H` ([bardi1997]). This differs from the textbook
+finite-dimensional ODE statement by holding for abstract causal game flows on `H`. -/
+@[main_result, cite bardi1997 "Chapter VIII, Theorem 3.1 (Upper value DPP)" (relation := adapted)]
 theorem upperVal_dpp_exact {t h : ℝ} (hh : 0 ≤ h) (ht : h ≤ t) (x : H) :
     G.upperVal t x =
       sInf ((fun β ↦ sSup ((fun u ↦
@@ -441,8 +442,9 @@ theorem upperVal_dpp_exact {t h : ℝ} (hh : 0 ≤ h) (ht : h ≤ t) (x : H) :
 /-- **Exact Evans–Souganidis (1984) Theorem 3.1 — Lower Value DPP (UNCONDITIONAL, ZERO `hdpp`!)**:
 $$V^-(t, x) = \sup_{\alpha \in \mathcal{A}} \inf_{w \in \mathcal{W}}
   \Big(\mathrm{runCost}(h, x, \alpha[w], w) + V^-(t - h, \mathrm{state}(h, x, \alpha[w], w))\Big)$$
-for **all** `0 ≤ h ≤ t` and **all** `x ∈ H`! (Proved by exact sign-flip duality `G.neg`!) -/
-@[main_result]
+for **all** `0 ≤ h ≤ t` and **all** `x ∈ H`! (Proved by exact sign-flip duality `G.neg`!)
+([bardi1997]; differs from the ODE statement via abstract causal game flows.) -/
+@[main_result, cite bardi1997 "Chapter VIII, Theorem 3.1 (Lower value DPP)" (relation := adapted)]
 theorem lowerVal_dpp_exact {t h : ℝ} (hh : 0 ≤ h) (ht : h ≤ t) (x : H) :
     G.lowerVal t x =
       sSup ((fun α ↦ sInf ((fun w ↦

@@ -47,7 +47,7 @@ Dynamics*, Chapter 7, Theorem 7.2.1):
      **NO** trajectory starting away from `(⅓, ⅓, ⅓)` ever converges to `(⅓, ⅓, ⅓)`!
 
 ## References
-* Existing key in `docs/references.bib`: `hofbauersigmund1998`.
+* Existing key in `docs/references.bib`: `hofbauer1998`.
 * Missing key for integrator: `price1970`.
 -/
 
@@ -118,10 +118,10 @@ theorem price_equation {n : ℕ} (X F F' : Fin n → ℝ → ℝ) {t : ℝ}
             rw [← sum_sub_distrib]; exact sum_congr rfl fun i _ ↦ by ring
   rw [sum_add_distrib, hvar]
 
-/-- **Fisher's Fundamental Theorem of Natural Selection** (exact symmetric game corollary):
+/-- **Fisher's Fundamental Theorem of Natural Selection** ([hofbauer1998], symmetric game):
 for symmetric `A` (`A i j = A j i`), mean payoff `xᵀ A x` satisfies
 **`d/dt (xᵀ A x) = 2 * ∑_i x_i * ((A x)_i - xᵀ A x)² ≥ 0`**! -/
-@[main_result, cite hofbauersigmund1998 "Theorem 7.2.1 (Fisher's fundamental theorem)"]
+@[main_result, cite hofbauer1998 "Theorem 7.2.1 (Fisher's fundamental theorem)"]
 theorem fisher_sym_payoff_deriv {n : ℕ} (A : Fin n → Fin n → ℝ)
     (hsym : ∀ i j, A i j = A j i) (X : Fin n → ℝ → ℝ) {t : ℝ}
     (hsum : ∑ i : Fin n, X i t = 1)
@@ -166,8 +166,9 @@ theorem fisher_sym_payoff_deriv {n : ℕ} (A : Fin n → Fin n → ℝ)
 
 /-! ### Part 2: Folk Theorem of Evolutionary Games (Hofbauer–Sigmund Thm. 7.2.1) -/
 
-/-- **Folk Theorem (a): Symmetric Nash equilibrium implies replicator rest point**. -/
-@[main_result, cite hofbauersigmund1998 "Theorem 7.2.1 (Nash implies rest point)"]
+/-- **Folk Theorem (a): Symmetric Nash equilibrium implies replicator rest point**
+([hofbauer1998]). -/
+@[main_result, cite hofbauer1998 "Theorem 7.2.1 (Nash implies rest point)"]
 theorem nash_implies_rest_point {n : ℕ} (A : Fin n → Fin n → ℝ) {x : Fin n → ℝ}
     (hne : IsSymNash A x) :
     ∀ i : Fin n, repField A x i = 0 := by
@@ -234,11 +235,12 @@ theorem exponential_invasion_escapes {x : ℝ → ℝ} {c ε : ℝ}
   have h2 : ε ≤ max ε 1 := le_max_left _ _
   linarith [hall T hT_nn]
 
-/-- **Folk Theorem (b): Strict invasion impossibility at a Lyapunov-stable state**:
+/-- **Folk Theorem (b): Strict invasion impossibility at a Lyapunov-stable state**
+([hofbauer1998]):
 if `x* ∈ Δ_n` is Lyapunov stable (so any strict invader `(A x*)_i > x*ᵀ A x*` cannot remain
 bounded above by `ε` while growing at exponential rate `c > 0`), then **`x*` is a symmetric
 Nash equilibrium**! -/
-@[main_result, cite hofbauersigmund1998 "Theorem 7.2.1 (Lyapunov stable implies Nash)"]
+@[main_result, cite hofbauer1998 "Theorem 7.2.1 (Lyapunov stable implies Nash)"]
 theorem no_invader_implies_nash {n : ℕ} (A : Fin n → Fin n → ℝ) {xStar : Fin n → ℝ}
     (hxS : InSimplex xStar)
     (hinv : ∀ i : Fin n, avgPayoff A xStar < stratPayoff A xStar i →
@@ -252,8 +254,8 @@ theorem no_invader_implies_nash {n : ℕ} (A : Fin n → Fin n → ℝ) {xStar :
   linarith [(hall T hT).2.2]
 
 /-- **Folk Theorem (c): Exponential decay of `V(t) = 1 - x_k(t)` near a strict Nash
-equilibrium** (`V'(t) ≤ -c * V(t) ⇒ V(T) ≤ V(0) * exp (-c * T)`)! -/
-@[main_result, cite hofbauersigmund1998 "Theorem 7.2.1 (Strict Nash is exponentially stable)"]
+equilibrium** ([hofbauer1998]) (`V'(t) ≤ -c * V(t) ⇒ V(T) ≤ V(0) * exp (-c * T)`)! -/
+@[main_result, cite hofbauer1998 "Theorem 7.2.1 (Strict Nash is exponentially stable)"]
 theorem strict_nash_exp_decay {V : ℝ → ℝ} {c T : ℝ} (hT : 0 ≤ T)
     (hV_d : ∀ t ∈ Set.Icc 0 T, HasDerivAt V (deriv V t) t)
     (hdecay : ∀ t ∈ Set.Icc 0 T, deriv V t ≤ -c * V t) :
@@ -297,10 +299,10 @@ theorem rps_avgPayoff_eq_zero (x : Fin 3 → ℝ) : avgPayoff rpsMatrix x = 0 :=
   simp only [avgPayoff, rpsMatrix, Fin.sum_univ_three]
   ring
 
-/-- **Rock–Paper–Scissors Product Hamiltonian Conservation**:
+/-- **Rock–Paper–Scissors Product Hamiltonian Conservation** ([hofbauer1998]):
 along **every** differentiable RPS replicator orbit, `H(x) = x₀(t) * x₁(t) * x₂(t)` has
 **identically zero derivative `H'(t) = 0`**! -/
-@[main_result, cite hofbauersigmund1998 "Section 7.6 (Rock–Paper–Scissors Hamiltonian)"]
+@[main_result, cite hofbauer1998 "Section 7.6 (Rock–Paper–Scissors Hamiltonian)"]
 theorem rps_product_hamiltonian_conserved (X : Fin 3 → ℝ → ℝ) {t : ℝ}
     (hX : ∀ i : Fin 3, HasDerivAt (X i) (repField rpsMatrix (fun k ↦ X k t) i) t) :
     HasDerivAt (fun s ↦ X 0 s * X 1 s * X 2 s) 0 t := by
@@ -366,10 +368,10 @@ theorem amgm_fin3_strict {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤
         linarith
   exact ⟨by linarith, by linarith, by linarith⟩
 
-/-- **RPS permanent cycling (NOT asymptotically stable)**:
+/-- **RPS permanent cycling (NOT asymptotically stable)** ([hofbauer1998]):
 any RPS replicator trajectory starting at an interior point `x(0) ≠ (⅓, ⅓, ⅓)` **never
 converges to the unique interior Nash equilibrium `(⅓, ⅓, ⅓)`**! -/
-@[main_result, cite hofbauersigmund1998 "Section 7.6 (RPS non-convergence to Nash)"]
+@[main_result, cite hofbauer1998 "Section 7.6 (RPS non-convergence to Nash)"]
 theorem rps_never_converges_to_nash (X : Fin 3 → ℝ → ℝ)
     (hX : ∀ t : ℝ, ∀ i : Fin 3, HasDerivAt (X i) (repField rpsMatrix (fun k ↦ X k t) i) t)
     (hx0_nn : ∀ i : Fin 3, 0 ≤ X i 0) (hx0_sum : X 0 0 + X 1 0 + X 2 0 = 1)

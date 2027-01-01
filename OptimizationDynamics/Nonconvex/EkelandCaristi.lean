@@ -24,8 +24,8 @@ metric spaces `(X, d)` together with the Borwein–Preiss (1987) smooth variatio
 real Hilbert spaces and sharp necessity counterexamples:
 
 1. **Strong l.s.c. Ekeland (1974) Variational Principle:**
-   - **`ekeland_variational_principle`**: for any lower semicontinuous, bounded-below function
-     `f : X → ℝ` on a complete metric space `(X, d)` and any `ε, λ > 0`, `x₀ : X` with
+   - **`ekeland_variational_principle_metric`**: for any lower semicontinuous, bounded-below
+     function `f : X → ℝ` on a complete metric space `(X, d)` and any `ε, λ > 0`, `x₀ : X` with
      `f x₀ ≤ iInf f + ε`, there exists `x* : X` such that:
      - `f x* ≤ f x₀ - (ε / λ) * dist x₀ x*`,
      - `dist x₀ x* ≤ λ`,
@@ -74,11 +74,13 @@ open Set Filter Topology
 
 section EkelandCaristiTakahashi
 
-/-- **Strong Ekeland (1974) Variational Principle** for any lower semicontinuous, bounded-below
-function `f : X → ℝ` on a complete metric space `(X, d)`. -/
+/-- **Strong Ekeland (1974) Variational Principle** ([clarke1998]) for any lower semicontinuous,
+bounded-below function `f : X → ℝ` on a complete metric space `(X, d)`. This differs from the
+Banach-space version `ekeland_variational_principle` by working on an arbitrary complete metric
+space with `sInf (range f)` and recording the sharp decrease `f xstar ≤ f x₀ - (ε / lam) * d`. -/
 @[main_result, cite clarke1998
   "Chapter 2, Strong Ekeland variational principle for l.s.c. functions" (relation := adapted)]
-theorem ekeland_variational_principle {X : Type*} [MetricSpace X] [CompleteSpace X]
+theorem ekeland_variational_principle_metric {X : Type*} [MetricSpace X] [CompleteSpace X]
     {f : X → ℝ} (hlsc : LowerSemicontinuous f) (hbdd : BddBelow (range f))
     {ε lam : ℝ} (hε : 0 < ε) (hlam : 0 < lam) {x₀ : X}
     (hx₀ : f x₀ ≤ sInf (range f) + ε) :
@@ -234,7 +236,7 @@ theorem caristi_clarke_fixed_point {X : Type*} [MetricSpace X] [CompleteSpace X]
   have hε : 0 < ε := by
     have := csInf_le hbdd ⟨x₀, rfl⟩; dsimp [ε]; linarith
   have hx₀ : φ x₀ ≤ sInf (range φ) + ε := by dsimp [ε]; linarith
-  obtain ⟨xstar, _, _, hmin⟩ := ekeland_variational_principle hlsc hbdd hε hε hx₀
+  obtain ⟨xstar, _, _, hmin⟩ := ekeland_variational_principle_metric hlsc hbdd hε hε hx₀
   have hdiv : ε / ε = 1 := div_self hε.ne'
   refine ⟨xstar, ?_⟩
   by_contra hne
@@ -278,7 +280,7 @@ theorem takahashi_minimization {X : Type*} [MetricSpace X] [CompleteSpace X] [No
   have hx₀ : φ x₀ ≤ sInf (range φ) + ε := by dsimp [ε]; linarith
   set lam := ε / c
   have hlam : 0 < lam := div_pos hε hc
-  obtain ⟨xstar, _, _, hmin⟩ := ekeland_variational_principle hlsc hbdd hε hlam hx₀
+  obtain ⟨xstar, _, _, hmin⟩ := ekeland_variational_principle_metric hlsc hbdd hε hlam hx₀
   have hrat : ε / lam = c := by dsimp [lam]; field_simp [hε.ne', hc.ne']
   refine ⟨xstar, ?_⟩
   by_contra hne
@@ -302,7 +304,7 @@ theorem ekeland_approx_critical_point {E : Type*} [NormedAddCommGroup E] [Normed
   have hsr : 0 < Real.sqrt ε := Real.sqrt_pos.mpr hε
   obtain ⟨_, ⟨x₀, rfl⟩, hx₀⟩ := exists_lt_of_csInf_lt (range_nonempty f)
     (by linarith : sInf (range f) < sInf (range f) + ε)
-  obtain ⟨xstar, hf_le, _, hmin⟩ := ekeland_variational_principle
+  obtain ⟨xstar, hf_le, _, hmin⟩ := ekeland_variational_principle_metric
     hdiff.continuous.lowerSemicontinuous hbdd hε hsr hx₀.le
   have hrat : ε / Real.sqrt ε = Real.sqrt ε := by
     field_simp [hsr.ne']; exact (Real.sq_sqrt hε.le).symm

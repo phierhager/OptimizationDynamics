@@ -28,7 +28,7 @@ zero-sum stochastic games (cost-minimization convention: row minimizes, column m
    `‖v_λ - v_μ‖ ≤ (2 * ‖Ψ 0‖ / max λ μ) * |λ - μ|`.
 3. **Lehrer–Sorin uniform Tauberian theorem** (both directions) on both finite `S → ℝ` and
    `BoundedMeasurable S`, instantiated to `FiniteZeroSumDynamicGame`.
-4. **Classical scalar Abelian theorem** (`tendsto_abel_of_tendsto_cesaro`) for bounded sequences.
+4. **Classical scalar Abelian theorem** (`abel_of_cesaro_tendsto`) for bounded sequences.
 5. **Absorbing game foundations** (`IsAbsorbingGame`, scalar fixed-point reduction, and
    unique-root convergence of both `v_λ(s₀)` and `v_n(s₀)`) plus `HasUniformValue` verification.
 
@@ -481,7 +481,7 @@ section ClassicalAbelian
 /-- **Classical Abelian theorem** for bounded real sequences: Cesàro convergence implies Abel
 convergence as `λ → 0⁺`. -/
 @[main_result, folklore]
-theorem tendsto_abel_of_tendsto_cesaro {a : ℕ → ℝ} {L M : ℝ}
+theorem abel_of_cesaro_tendsto {a : ℕ → ℝ} {L M : ℝ}
     (hb : ∀ n, |a n| ≤ M)
     (hces : Tendsto (fun n : ℕ ↦ ((n : ℝ)⁻¹) * ∑ k ∈ Finset.range n, a k) atTop (𝓝 L)) :
     Tendsto (fun l : ℝ ↦ l * ∑' k : ℕ, (1 - l) ^ k * a k) (𝓝[>] 0) (𝓝 L) := by
@@ -1122,7 +1122,7 @@ def HasUniformValue (vStar : S → ℝ) : Prop :=
       ∀ s, |G.abelValue l hl hl1 s - vStar s| ≤ ε)
 
 @[main_result, folklore]
-theorem HasUniformValue.tendsto_cesaro_and_abel {G : FiniteZeroSumDynamicGame S A B}
+theorem HasUniformValue.cesaro_and_abel_tendsto {G : FiniteZeroSumDynamicGame S A B}
     {vStar : S → ℝ} (h : G.HasUniformValue vStar) :
     Tendsto G.cesaroValue atTop (𝓝 vStar) ∧
     Tendsto (fun l : ℝ ↦

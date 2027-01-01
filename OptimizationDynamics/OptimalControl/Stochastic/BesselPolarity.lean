@@ -384,14 +384,6 @@ theorem gaussianReal_Icc_le {t : ℝ≥0} (ht : 0 < t) (c : ℝ) {r : ℝ} (hr :
   rw [ENNReal.toReal_ofReal (by positivity)] at htr
   exact htr.trans_eq (by ring)
 
-/-- **Exact 1D Brownian increment maximal tail inequality** on `wienerMeasure`:
-for ALL `t₀ : ℝ≥0`, `h : ℝ≥0` (`h > 0`), and `lam ≥ 0`:
-`wienerMeasure.real {ω | ∃ s ∈ Icc (0 : ℝ≥0) h, lam ≤ |ω (t₀ + s) - ω t₀|} ≤
-  2 * exp(-lam² / (2 * h))`!
-Proved directly from `Submartingale.maximal_ineq` + `mgf_id_gaussianReal` (no assumed `hmax`!). -/
-@[main_result, cite karatzasshreve1991
-  "Section 2.9 (Exponential-martingale maximal inequality for Brownian increments)"
-  (relation := adapted)]
 private lemma wiener_law_sub {s t : ℝ≥0} (hst : s ≤ t) :
     wienerMeasure.map (fun ω : C(ℝ≥0, ℝ) ↦ ω t - ω s) = gaussianReal 0 (t - s) := by
   have h := (isBrownianReal_wienerMeasure.toIsPreBrownianReal.hasLaw_sub t s).map_eq
@@ -399,6 +391,16 @@ private lemma wiener_law_sub {s t : ℝ≥0} (hst : s ≤ t) :
   congr 1; ext; simp [Real.nndist_eq,
     abs_of_nonneg (sub_nonneg.mpr (NNReal.coe_le_coe.mpr hst)), NNReal.coe_sub hst]
 
+/-- **Exact 1D Brownian increment maximal tail inequality** on `wienerMeasure`
+([karatzasshreve1991]): for ALL `t₀ : ℝ≥0`, `h : ℝ≥0` (`h > 0`), and `lam ≥ 0`:
+`wienerMeasure.real {ω | ∃ s ∈ Icc (0 : ℝ≥0) h, lam ≤ |ω (t₀ + s) - ω t₀|} ≤
+  2 * exp(-lam² / (2 * h))`!
+Proved directly from `Submartingale.maximal_ineq` + `mgf_id_gaussianReal` (no assumed `hmax`).
+This differs from the reflection-principle textbook form by giving the exponential-martingale
+bound directly on `wienerMeasure`. -/
+@[main_result, cite karatzasshreve1991
+  "Section 2.9 (Exponential-martingale maximal inequality for Brownian increments)"
+  (relation := adapted)]
 theorem wiener_inc_sup_tail_le (t₀ : ℝ≥0) {h : ℝ≥0} (hh : 0 < h) {lam : ℝ} (hlam : 0 ≤ lam) :
     wienerMeasure.real
       {ω : C(ℝ≥0, ℝ) | ∃ s ∈ Set.Icc (0 : ℝ≥0) h, lam ≤ |ω (t₀ + s) - ω t₀|} ≤

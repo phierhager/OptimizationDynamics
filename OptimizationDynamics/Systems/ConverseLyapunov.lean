@@ -42,7 +42,8 @@ on arbitrary real Hilbert spaces `H` and metric spaces `E`:
    - `omegaLimit_invariant`: positive flow invariance `y ∈ Ω(x) → φ s y ∈ Ω(x)`.
    - `omegaLimit_V_const`: for any continuous `V` antitone along `t ↦ φ t x`, `V` is **strictly
      constant on `Ω(x)`**, hence `V (φ s y) = V y` for all `y ∈ Ω(x), s ≥ 0`!
-   - `tendsto_infDist_omegaLimit`: exact convergence **`infDist (φ t x) (Ω(x)) → 0` as `t → ∞`**!
+   - `omegaLimit_infDist_tendsto_zero`: exact convergence
+     **`infDist (φ t x) (Ω(x)) → 0` as `t → ∞`**!
 
 ## References
 * Existing keys in `docs/references.bib`: `khalil2002`, `lasalle1960`.
@@ -735,11 +736,11 @@ theorem omegaLimit_V_const {E : Type*} [TopologicalSpace E]
   have hinv := omegaLimit_invariant hsemi hcont y hy s hs
   rw [hval (φ s y) hinv, hval y hy]
 
-/-- **LaSalle Part 4 (Exact Convergence to `Ω(x)`)**:
+/-- **LaSalle Part 4 (Exact Convergence to `Ω(x)`)** ([khalil2002]):
 for any forward orbit contained in a compact set `S`,
 **`Tendsto (fun t ↦ Metric.infDist (φ t x) (omegaLimit φ x)) atTop (𝓝 0)`**! -/
 @[main_result, cite khalil2002 "Theorem 4.4 (Convergence to ω-limit set)"]
-theorem tendsto_infDist_omegaLimit {E : Type*} [PseudoMetricSpace E]
+theorem omegaLimit_infDist_tendsto_zero {E : Type*} [PseudoMetricSpace E]
     {φ : ℝ → E → E} {x : E} {S : Set E} (hS : IsCompact S)
     (horbit : ∀ t : ℝ, 0 ≤ t → φ t x ∈ S) :
     Tendsto (fun t : ℝ ↦ Metric.infDist (φ t x) (omegaLimit φ x)) atTop (𝓝 0) := by

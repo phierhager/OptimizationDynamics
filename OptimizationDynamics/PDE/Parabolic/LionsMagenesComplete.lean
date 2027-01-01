@@ -1653,7 +1653,7 @@ theorem lions_magenes_interior_energy (E : EvolutionTriple V H)
 /-- **Full Lions–Magenes Embedding & Exact Energy Equality on `[0, T]`**
 (Evans §5.9.2 Theorem 3 / Lions–Magenes Vol. I Ch. I Theorem 3.1) via even/odd reflection at both
 endpoints `0` and `T` — **zero** `HasDerivAt`, **zero** `ContinuousOn` assumption! -/
-@[main_result, cite lionsmagenes1972 "Chapter 5, Section 5.9.2, Theorem 3 (Lions–Magenes embedding)"
+@[main_result, cite lionsmagenes1972 "Volume I, Ch. I, Theorem 3.1 (Lions–Magenes embedding)"
   (relation := adapted)]
 theorem lions_magenes_energy_eq (E : EvolutionTriple V H)
     {T : ℝ} (hT : 0 < T) (u₀ : H)
@@ -2399,7 +2399,7 @@ theorem lions_magenes_energy_eq (E : EvolutionTriple V H)
         exact hR_ftc s ⟨le_of_not_ge hsL, hs.2⟩ t ⟨le_of_not_ge htL, ht.2⟩ v
 
 /-- **Polarized Lions–Magenes Integration by Parts** for any two `W(0, T)` functions. -/
-@[main_result, cite lionsmagenes1972 "Chapter 5, Section 5.9.2, Theorem 3 (Polarized IBP)"
+@[main_result, cite lionsmagenes1972 "Volume I, Ch. I, Theorem 3.1 (Polarized IBP)"
   (relation := adapted)]
 theorem lions_magenes_ibp (E : EvolutionTriple V H)
     {T : ℝ} (hT : 0 < T) {u₀ v₀ : H}
@@ -2717,7 +2717,7 @@ lemma isWeakParabolicSol_iff_hasWeakTimeDerivInit (E : EvolutionTriple V H)
 /-- **Full Lions–Magenes Parabolic Well-Posedness Theorem** (Evans §7.1.2 Theorems 1–4 /
 Lions–Magenes Vol. I Ch. III Theorem 1.2) on an arbitrary separable Hilbert Gelfand triple. -/
 @[main_result, cite lionsmagenes1972
-  "Chapter 3, Section 1 (Parabolic well-posedness)"
+  "Volume I, Ch. III, Theorem 1.2 (Parabolic well-posedness)"
   (relation := adapted)]
 theorem lions_magenes_parabolic_wellposed (E : EvolutionTriple V H)
     {T α lam M : ℝ} (hT : 0 < T) (hα : 0 < α) (hM : 0 ≤ M)
@@ -3018,7 +3018,7 @@ omit [TopologicalSpace.SeparableSpace V] in
 `ContinuousOn` assumption!): for ANY weak forward solution `(u, u₀, f)` and ANY weak backward
 adjoint solution `(ψ, ψ_T, q)`,
 `⟪ũ T, ψ_T⟫_H - ⟪u₀, ψ̃ 0⟫_H = ∫₀ᵀ (⟪f r, ψ r⟫ - ⟪q r, u r⟫) dr`. -/
-@[main_result, cite lionsmagenes1972 "Chapter 7, Section 7.1.2 (Weak parabolic adjoint duality)"
+@[main_result, cite lionsmagenes1972 "Volume I, Ch. III, Section 1 (Weak parabolic adjoint duality)"
   (relation := adapted)]
 theorem lions_magenes_adjoint_duality (E : EvolutionTriple V H)
     {T M : ℝ} (hT : 0 < T) (hM : 0 ≤ M)

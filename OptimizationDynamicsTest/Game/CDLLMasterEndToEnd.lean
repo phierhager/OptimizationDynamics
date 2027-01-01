@@ -96,4 +96,40 @@ theorem nonlq_2d_n8_trace_bound (g : BoundedC2Test (EuclideanSpace ℝ (Fin 2)))
   have hcoeff : 2 * ((2 : ℕ) : ℝ) * (L₁ : ℝ) = 4 * (L₁ : ℝ) := by norm_num
   rwa [hcoeff] at h
 
+/-- Non-LQ, non-quadratic-`H`, zero-manufactured-`F` (`F ≡ 0`) 2D common-noise master equation
+with a smooth bounded relativistic Hamiltonian `H₀(p) = √(1 + ‖p‖²) - 1`! -/
+theorem nonlq_general_ham_fzero_2d (a₀ : EuclideanSpace ℝ (Fin 2))
+    (φ : BoundedC2Test (EuclideanSpace ℝ (Fin 2))) :
+    let E := EuclideanSpace ℝ (Fin 2)
+    let H₀ : E → ℝ := fun p ↦ Real.sqrt (1 + ‖p‖ ^ 2) - 1
+    let gH₀ : E → E := fun p ↦ (Real.sqrt (1 + ‖p‖ ^ 2))⁻¹ • p
+    ∃ U gU DyG DxG Hμμ,
+      IsConsistentMasterEquationSolution 1 1 1 (Ioo 0 1)
+        (fun _ _ p ↦ H₀ p) (fun _ _ p ↦ gH₀ p) (fun _ _ _ ↦ 0)
+        (fun μ x ↦ inner ℝ a₀ x + φ (meanVec μ)) U gU DyG DxG Hμμ ∧
+      (∀ t x μ y, ‖gU t x μ y‖ ≤ φ.bound₁) ∧
+      (∀ t x μ y z, ‖Hμμ t x μ y z‖ ≤ φ.bound₂) := by
+  intro E H₀ gH₀
+  obtain ⟨U, gU, DyG, DxG, Hμμ, hM, _, _, hg, hH, _, _⟩ :=
+    consistent_general_ham_fzero_master_solution (d := 2) (T := 1) (ν := 1) (ν₀ := 1)
+      zero_le_one zero_le_one one_pos H₀ gH₀ a₀ φ
+  exact ⟨U, gU, DyG, DxG, Hμμ, hM, hg, hH⟩
+
+/-- Global parabolic maximum principle on `[0, 1] × (ℝ^2)^3` applied to a constant `E ≡ 0`. -/
+theorem parabolic_max_principle_zero (x : Fin 3 → EuclideanSpace ℝ (Fin 2)) :
+    (0 : ℝ) ≤ (1 : ℝ) * ((Real.exp (1 * (1 - 0)) - 1) / 1) :=
+  cdll_general_nplayer_parabolic_max_principle (d := 2) (N := 3)
+    (T := 1) (ν := 1) (ν₀ := 1) (Λ := 1) (C_sq := 1) (L_p := 1) (M_E := 0)
+    (E := fun _ _ ↦ 0) (α := fun _ _ _ ↦ 0)
+    one_pos zero_le_one zero_le_one one_pos zero_le_one zero_le_one
+    continuousOn_const
+    (fun _ _ _ _ ↦ contDiff_const)
+    (fun _ _ _ _ ↦ contDiffAt_const)
+    (fun _ ↦ le_rfl)
+    (fun _ _ _ ↦ le_rfl)
+    (fun _ _ _ _ ↦ by simp)
+    (fun _ _ _ ↦ ⟨0, hasDerivAt_const _ _, by simp [commonNoiseLap]⟩)
+    0 ⟨le_rfl, zero_le_one⟩ x
+
 end OptimizationDynamics.Test.CDLLMasterEndToEnd
+

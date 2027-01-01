@@ -96,4 +96,68 @@ theorem fw_2d_ou_deviation_check {δ ε : ℝ} (hδ : 0 < δ) (hε : 0 < ε) :
   norm_num at h ⊢
   exact h
 
+/-- Full path-space **Schilder's Theorem** instantiated in `C([0, 1], ℝ²)` on `wienerPi 2`. -/
+theorem schilder_ldp_2d_unit :
+    SatisfiesLDP (scaledWienerLaw 2 1) (cmEnergy0 (E := EuclideanSpace ℝ (Fin 2)) zero_le_one) :=
+  schilder_ldp (d := 2) (by norm_num) zero_lt_one
+
+/-- Full path-space **Freidlin–Wentzell LDP** instantiated for the 2D Ornstein–Uhlenbeck SDE
+`dX_ε = -X_ε dt + ε dW` on `C([0, 1], ℝ²)` starting at `x₀ = 0`. -/
+theorem fw_ldp_2d_ou :
+    let hb : ∀ x y : EuclideanSpace ℝ (Fin 2), ‖(-x) - (-y)‖ ≤ 1 * ‖x - y‖ := fun x y ↦ by
+      rw [one_mul, show (-x) - (-y) = -(x - y) by abel, norm_neg]
+    SatisfiesLDP (fwSDELaw zero_le_one zero_le_one hb 0)
+      (fwActionRate zero_le_one zero_le_one hb 0) := by
+  intro hb
+  exact freidlin_wentzell_ldp (d := 2) (by norm_num) zero_lt_one zero_le_one hb 0
+
+/-- Standard `√ε`-scaled **Freidlin–Wentzell LDP** at speed `ε` for 2D OU on `[0, 1]`. -/
+theorem fw_ldp_2d_ou_sqrt_eps :
+    let hb : ∀ x y : EuclideanSpace ℝ (Fin 2), ‖(-x) - (-y)‖ ≤ 1 * ‖x - y‖ := fun x y ↦ by
+      rw [one_mul, show (-x) - (-y) = -(x - y) by abel, norm_neg]
+    let I := fwActionRate zero_le_one zero_le_one hb 0
+    let μ := fun ε : ℝ ↦ fwSDELaw zero_le_one zero_le_one hb 0 (Real.sqrt ε)
+    IsGoodRateFunction I ∧
+    (∀ F : Set C(Set.Icc (0 : ℝ) 1, EuclideanSpace ℝ (Fin 2)), IsClosed F →
+      Filter.limsup (fun ε : ℝ ↦
+        if μ ε F = 0 then (⊥ : EReal) else ((ε * Real.log (μ ε F).toReal : ℝ) : EReal))
+        (𝓝[>] 0) ≤ negRate (sInf (I '' F))) ∧
+    (∀ G : Set C(Set.Icc (0 : ℝ) 1, EuclideanSpace ℝ (Fin 2)), IsOpen G →
+      negRate (sInf (I '' G)) ≤
+      Filter.liminf (fun ε : ℝ ↦
+        if μ ε G = 0 then (⊥ : EReal) else ((ε * Real.log (μ ε G).toReal : ℝ) : EReal))
+        (𝓝[>] 0)) := by
+  intro hb
+  exact freidlin_wentzell_ldp_sqrt_eps (d := 2) (by norm_num) zero_lt_one zero_le_one hb 0
+
+/-- Exact `C¹` action functional evaluation `I(ψ) = ½ ∫₀¹ ‖ψ' + ψ‖² dt` for 2D OU
+along the non-trivial trajectory `ψ(t) = e^t • x₀`. -/
+theorem fw_action_rate_2d_ou_exp_path (x₀ : EuclideanSpace ℝ (Fin 2)) :
+    let hb : ∀ x y : EuclideanSpace ℝ (Fin 2), ‖(-x) - (-y)‖ ≤ 1 * ‖x - y‖ := fun x y ↦ by
+      rw [one_mul, show (-x) - (-y) = -(x - y) by abel, norm_neg]
+    let ψ : ℝ → EuclideanSpace ℝ (Fin 2) := fun t ↦ Real.exp t • x₀
+    let ψC : C(Set.Icc (0 : ℝ) 1, EuclideanSpace ℝ (Fin 2)) :=
+      ⟨fun t ↦ ψ t.1, (Real.continuous_exp.comp continuous_subtype_val).smul continuous_const⟩
+    fwActionRate zero_le_one zero_le_one hb x₀ ψC =
+      ENNReal.ofReal ((1 / 2 : ℝ) * ∫ t in (0 : ℝ)..1, ‖ψ t - (-ψ t)‖ ^ 2) := by
+  intro hb ψ ψC
+  have hψ0 : ψ 0 = x₀ := by simp [ψ]
+  have hd : ∀ t ∈ Set.Icc (0 : ℝ) 1, HasDerivAt ψ (ψ t) t := fun t _ ↦ by
+    simpa [ψ] using (Real.hasDerivAt_exp t).smul_const x₀
+  exact fwActionRate_eq_integral_of_hasDerivAt zero_lt_one zero_le_one hb x₀ hψ0 hd
+    (Real.continuous_exp.smul continuous_const)
+
+/-- Strict positivity of the infimum of the 2D OU action functional on any closed set `F`
+excluding the deterministic equilibrium path `φ₀ ≡ 0`. -/
+theorem fw_exit_rate_pos_2d_ou
+    {F : Set C(Set.Icc (0 : ℝ) 1, EuclideanSpace ℝ (Fin 2))} (hF : IsClosed F)
+    (hnot : let hb : ∀ x y : EuclideanSpace ℝ (Fin 2), ‖(-x) - (-y)‖ ≤ 1 * ‖x - y‖ := fun x y ↦ by
+              rw [one_mul, show (-x) - (-y) = -(x - y) by abel, norm_neg]
+            sdeFlow zero_le_one zero_le_one hb 0 0 ∉ F) :
+    let hb : ∀ x y : EuclideanSpace ℝ (Fin 2), ‖(-x) - (-y)‖ ≤ 1 * ‖x - y‖ := fun x y ↦ by
+      rw [one_mul, show (-x) - (-y) = -(x - y) by abel, norm_neg]
+    0 < sInf (fwActionRate zero_le_one zero_le_one hb 0 '' F) := by
+  intro hb
+  exact fwActionRate_inf_pos_of_not_mem zero_le_one zero_le_one hb 0 hF hnot
+
 end OptimizationDynamicsTest.OptimalControl.FreidlinWentzellLDP

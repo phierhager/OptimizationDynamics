@@ -40,9 +40,9 @@ Mertens–Neyman strategy `mnStrat1` from `MertensNeymanEndToEnd.lean` — disch
      `absorbingGame p rStar` against ALL arbitrary history-dependent strategies!
 
 ## References
-* Existing key in `docs/references.bib`: `shapley1953`.
-* Missing keys for integrator (do not `@[cite]` until added): `mertensneyman1981`,
-  `bewleykohlberg1976`, `sorin2002`.
+* Existing keys in `docs/references.bib`: `shapley1953`, `mertensneyman1981`,
+  `bewleykohlberg1976`.
+* Missing key for integrator (do not `@[cite]` until added): `sorin2002`.
 -/
 
 @[expose] public section
@@ -122,7 +122,7 @@ theorem discVal_continuousOn {S A B : Type*} [Fintype S] [Fintype A] [Fintype B]
 /-- **Exact total variation bound for monotone bounded grids**:
 if `|f k| ≤ M` for all `k ≤ n` and `f` is monotone across `0, …, n`, then
 `∑ k ∈ range n, |f (k + 1) - f k| ≤ 2 * M` independent of `n`. -/
-@[main_result]
+@[main_result, folklore]
 theorem monotone_grid_tv_le {n : ℕ} {f : ℕ → ℝ} {M : ℝ}
     (hbd : ∀ k ≤ n, |f k| ≤ M)
     (hmono : (∀ k < n, f k ≤ f (k + 1)) ∨ (∀ k < n, f (k + 1) ≤ f k)) :
@@ -185,7 +185,7 @@ def absorbingGame (p rStar : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) : StochGame Bo
   trans_sum s _ _ := by cases s <;> simp
 
 /-- **Exact Bellman–Shapley fixed-point equation** for `absorbingVal p rStar lam`. -/
-@[main_result]
+@[main_result, folklore]
 theorem absorbingVal_solves_bellman {p rStar lam : ℝ} (hp : 0 < p) (hlam : 0 < lam)
     (hlam1 : lam ≤ 1) :
     absorbingVal p rStar lam true =
@@ -228,7 +228,7 @@ theorem discVal_absorbingGame_eq {p rStar lam : ℝ} (hp : 0 < p) (hp1 : p ≤ 1
   exact congrFun (discVal_unique (absorbingGame p rStar hp.le hp1) hlam hlam1 hfix).symm s
 
 /-- **Exact monotonicity of `absorbingVal p rStar lam s` in `lam`**. -/
-@[main_result]
+@[main_result, folklore]
 theorem absorbingVal_antitone_in_lam {p rStar lam₁ lam₂ : ℝ}
     (hp : 0 < p) (hr : 0 ≤ rStar)
     (hl₁ : 0 < lam₁) (hl₁1 : lam₁ ≤ 1) (hl₂ : 0 < lam₂) (hl₂1 : lam₂ ≤ 1)
@@ -278,7 +278,7 @@ theorem absorbingVal_lipschitz {p rStar l μ : ℝ} (hp : 0 < p) (hp1 : p ≤ 1)
 
 /-- **Exact uniform asymptotic value limit**: `lim_{lam → 0⁺} absorbingVal p rStar lam s = rStar`.
 -/
-@[main_result]
+@[main_result, folklore]
 theorem absorbingVal_tendsto_uniform {p rStar : ℝ} (hp : 0 < p) (s : Bool) :
     Tendsto (fun lam : ℝ ↦ absorbingVal p rStar lam s) (𝓝[>] 0) (𝓝 rStar) := by
   cases s

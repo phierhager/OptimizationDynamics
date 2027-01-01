@@ -151,8 +151,8 @@ theorem DiscMDP.bellmanOpt_contraction (M : DiscMDP S A) (V W : S → ℝ) :
 
 /-! ### Part 2: Approximate Value Iteration & Singh–Yee greedy policy bound -/
 
-/-- **Bertsekas–Tsitsiklis (1996) Approximate Value Iteration finite-step error bound**:
-if `V* = T V*` and `‖V_{k+1} - T V_k‖_∞ ≤ ε` for all `k`, then
+/-- **Bertsekas–Tsitsiklis (1996) Approximate Value Iteration finite-step error bound**
+([bertsekastsitsiklis1996]): if `V* = T V*` and `‖V_{k+1} - T V_k‖_∞ ≤ ε` for all `k`, then
 **`‖V_k - V*‖_∞ ≤ γ^k * ‖V₀ - V*‖_∞ + ((1 - γ^k) / (1 - γ)) * ε`**! -/
 @[main_result, cite bertsekastsitsiklis1996 "Proposition 6.1 (Approximate value iteration)"]
 theorem avi_finite_step_bound (M : DiscMDP S A) {VStar : S → ℝ}
@@ -195,7 +195,7 @@ theorem avi_envelope_tendsto {γ E₀ ε : ℝ} (hγ0 : 0 ≤ γ) (hγ1 : γ < 1
   have h2 := ((tendsto_const_nhds (x := (1 : ℝ)).sub hpow).div_const (1 - γ)).mul_const ε
   simpa [div_eq_inv_mul] using h1.add h2
 
-/-- **Singh–Yee (1994) Greedy Policy Suboptimality Theorem**:
+/-- **Singh–Yee (1994) Greedy Policy Suboptimality Theorem** ([bertsekastsitsiklis1996]):
 for any value estimate `V` with `‖V - V*‖_∞ ≤ δ`, any policy `π` greedy with respect to `V`
 (`T_π V = T V`), and exact policy value `V_π = T_π V_π`, we have
 **`‖V* - V_π‖_∞ ≤ 2 * δ / (1 - γ)`**! -/
@@ -246,8 +246,8 @@ theorem singh_yee_greedy_bound (M : DiscMDP S A) {VStar V Vπ : S → ℝ} {π :
 
 /-! ### Part 3: Approximate Policy Iteration (Bertsekas–Tsitsiklis 1996, Prop. 6.2) -/
 
-/-- **Bertsekas–Tsitsiklis (1996) Proposition 6.2: Approximate Policy Iteration recursion**:
-if any nonnegative error sequence `e_k = ‖V* - V^{π_k}‖_∞` satisfies
+/-- **Bertsekas–Tsitsiklis (1996) Proposition 6.2: Approximate Policy Iteration recursion**
+([bertsekastsitsiklis1996]): if any nonnegative error sequence `e_k = ‖V* - V^{π_k}‖_∞` satisfies
 `e_{k+1} ≤ γ * e_k + (δ + 2 * γ * ε) / (1 - γ)` (`0 ≤ γ < 1`), then for every `k : ℕ`:
 **`e_k ≤ γ^k * e_0 + ((1 - γ^k) / (1 - γ)²) * (δ + 2 * γ * ε)`**! -/
 @[main_result, cite bertsekastsitsiklis1996 "Proposition 6.2 (Approximate policy iteration)"]

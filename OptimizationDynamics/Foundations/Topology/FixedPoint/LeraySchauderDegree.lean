@@ -57,9 +57,9 @@ Banach spaces `E`:
      `Ω ∋ 0`.
 
 ## References
-* Existing keys in `docs/references.bib`: `brezis2011`, `evans2010`, `vule2026`.
-* Pending keys (noted for integration commit, not cited): `lerayschauder1934`, `zeidler1986`,
-  `krasnoselskii1955`.
+* Existing keys in `docs/references.bib`: `brezis2011`, `evans2010`, `vule2026`,
+  [krasnoselskii1955].
+* Pending keys (noted for integration commit, not cited): `lerayschauder1934`, `zeidler1986`.
 -/
 
 @[expose] public section

@@ -3941,9 +3941,11 @@ lemma rieszTransformLp_ae_eq_schwartz {d : ℕ} (hd : 0 < d) (j : Fin d) {p : �
   rw [rieszTransformLp_toLp]
   exact (memLp_rieszTransform_lp hd j hp1 f).coeFn_toLp
 
-/-- **Operator norm bound** for the `L^p` Riesz transform (`1 < p < ∞`, `d ≥ 1`):
-`‖R_j‖_{L^p → L^p} ≤ C(d, p)`. -/
-@[main_result, folklore]
+/-- **Operator norm bound** for the `L^p` Riesz transform (`1 < p < ∞`, `d ≥ 1`, [stein1970]):
+`‖R_j‖_{L^p → L^p} ≤ C(d, p)`. This differs from the textbook statement by exposing the explicit
+constant `rieszLpConst d p` for the continuous linear extension on `L^p(ℝ^d, ℂ)`. -/
+@[main_result, cite stein1970 "Chapter III, Section 1 (Riesz transforms on L^p)"
+  (relation := adapted)]
 theorem rieszTransformLp_opNorm_le {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp1 : 1 < p)
     [Fact (1 ≤ ENNReal.ofReal p)] :
     ‖rieszTransformLp hd j hp1‖ ≤ rieszLpConst d p := by
@@ -3952,8 +3954,10 @@ theorem rieszTransformLp_opNorm_le {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} 
     (rieszLpConst d p) (norm_rieszTransformToLp_le hd j hp1) f
 
 /-- **Strong `L^p` boundedness of the Riesz transform on all of `L^p(ℝ^d, ℂ)`** (`d ≥ 1`,
-`1 < p < ∞`): `eLpNorm (R_j f) p ≤ C(d, p) * eLpNorm f p`. -/
-@[main_result, folklore]
+`1 < p < ∞`, [stein1970]): `eLpNorm (R_j f) p ≤ C(d, p) * eLpNorm f p`. This differs from the
+textbook statement by exposing the explicit constant `rieszLpConst d p` in `eLpNorm` form. -/
+@[main_result, cite stein1970 "Chapter III, Section 1 (Riesz transforms on L^p)"
+  (relation := adapted)]
 theorem rieszTransformLp_strong_lp {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp1 : 1 < p)
     [Fact (1 ≤ ENNReal.ofReal p)]
     (f : Lp ℂ (ENNReal.ofReal p) (volume : Measure (EuclideanSpace ℝ (Fin d)))) :
@@ -6226,8 +6230,9 @@ lemma tendsto_rieszConv_lp_of_integrable_memLp {d : ℕ} (hd : 0 < d) (j : Fin d
     _ = ε := ENNReal.ofReal_toReal hε_top
 
 /-- **Weak `(1, 1)` inequality for the exact Riesz transform on `L¹(ℝ^d, ℂ) ∩ L^p(ℝ^d, ℂ)`**
-(`d ≥ 1`, `1 < p < ∞`), with constant `rieszWeakConst d`. -/
-@[main_result, folklore]
+(`d ≥ 1`, `1 < p < ∞`, [calderonzygmund1952]), with constant `rieszWeakConst d`. This differs from
+the general `L¹` statement by applying to the `L^p` extension `rieszTransformLp`. -/
+@[main_result, cite calderonzygmund1952 "Section 1 (Weak (1,1) inequality)" (relation := adapted)]
 theorem rieszTransformLp_weak_one_one {d : ℕ} (hd : 0 < d) (j : Fin d) {p : ℝ} (hp1 : 1 < p)
     [Fact (1 ≤ ENNReal.ofReal p)]
     {f : EuclideanSpace ℝ (Fin d) → ℂ} (hf1 : Integrable f volume)
@@ -6305,9 +6310,11 @@ theorem rieszTransformLp_weak_one_one {d : ℕ} (hd : 0 < d) (j : Fin d) {p : �
   exact (mul_le_mul' le_rfl hfatou).trans hmul_le
 
 /-- **Off-support Riesz singular-integral representation for compactly supported `f ∈ L^p(ℝ^d, ℂ)`**
-(`d ≥ 1`, `1 < p < ∞`): for a.e. `x ∉ tsupport f`,
-`rieszTransformLp j f x = ∫ y, (c_d * (x_j - y_j) / ‖x - y‖^{d+1}) * f y`. -/
-@[main_result, folklore]
+(`d ≥ 1`, `1 < p < ∞`, [stein1970]): for a.e. `x ∉ tsupport f`,
+`rieszTransformLp j f x = ∫ y, (c_d * (x_j - y_j) / ‖x - y‖^{d+1}) * f y`. This differs from the
+textbook statement by stating the identity a.e. outside `tsupport f` for `rieszTransformLp`. -/
+@[main_result, cite stein1970 "Chapter II, Section 3 (Off-support kernel representation)"
+  (relation := adapted)]
 theorem rieszTransformLp_eq_kernel_off_support {d : ℕ} (hd : 0 < d) (j : Fin d)
     {p : ℝ} (hp1 : 1 < p) [Fact (1 ≤ ENNReal.ofReal p)] {f : EuclideanSpace ℝ (Fin d) → ℂ}
     (hfp : MemLp f (ENNReal.ofReal p) volume) (hf_cs : HasCompactSupport f) :
@@ -7131,11 +7138,13 @@ lemma smooth_hessian_eq_neg_riesz_lap {d : ℕ} (hd : 0 < d) (i j : Fin d) {p : 
 
 set_option maxHeartbeats 800000 in
 -- Long mollification passage to the limit combining weak Laplacian commutation and L^p continuity.
-/-- **Full Calderón–Zygmund `L^p` Hessian Estimate (Gilbarg–Trudinger Theorem 9.9)** on `ℝ^d`
-for ALL `d ≥ 1`, ALL `1 < p < ∞`, and ALL `u ∈ L^p(ℝ^d, ℂ)` with weak Laplacian `f ∈ L^p(ℝ^d, ℂ)`:
-`u` automatically possesses weak second derivatives `w_{ij} = -R_i (R_j f) ∈ L^p(ℝ^d, ℂ)`
-satisfying `eLpNorm w_{ij} p ≤ C(d, p)² * eLpNorm f p`. -/
-@[main_result, folklore]
+/-- **Full Calderón–Zygmund `L^p` Hessian Estimate (Gilbarg–Trudinger Theorem 9.9,
+[gilbargtrudinger2001])** on `ℝ^d` for ALL `d ≥ 1`, ALL `1 < p < ∞`, and ALL `u ∈ L^p(ℝ^d, ℂ)`
+with weak Laplacian `f ∈ L^p(ℝ^d, ℂ)`: `u` possesses weak second derivatives
+`w_{ij} = -R_i (R_j f) ∈ L^p(ℝ^d, ℂ)` with `eLpNorm w_{ij} p ≤ C(d, p)² * eLpNorm f p`. This
+differs from the textbook statement by working on `ℂ`-valued functions with explicit constant
+`rieszLpConst d p ^ 2`. -/
+@[main_result, cite gilbargtrudinger2001 "Theorem 9.9" (relation := adapted)]
 theorem calderon_zygmund_hessian_Lp_of_weakLaplacian {d : ℕ} (hd : 0 < d) (i j : Fin d)
     {p : ℝ} (hp1 : 1 < p) [Fact (1 ≤ ENNReal.ofReal p)]
     {u f : EuclideanSpace ℝ (Fin d) → ℂ}
@@ -7292,10 +7301,12 @@ theorem calderon_zygmund_hessian_Lp_of_weakLaplacian {d : ℕ} (hd : 0 < d) (i j
       _ = ENNReal.ofReal ((rieszLpConst d p) ^ 2) * eLpNorm f (ENNReal.ofReal p) volume := by
           rw [← mul_assoc, ← ENNReal.ofReal_mul hC, ← sq, eLpNorm_congr_ae hf.coeFn_toLp]
 
-/-- **Calderón–Zygmund `L^p` Hessian Estimate on `W^{2,p}(ℝ^d, ℂ)`** (Gilbarg–Trudinger
+/-- **Calderón–Zygmund `L^p` Hessian Estimate on `W^{2,p}(ℝ^d, ℂ)`** ([gilbargtrudinger2001],
 Corollary 9.10) for ALL `d ≥ 1` and ALL `1 < p < ∞`:
-`eLpNorm (h i j) p ≤ C(d, p)² * eLpNorm (Δu) p` (and `h i j =ᵐ -R_i (R_j (Δu))`). -/
-@[main_result, folklore]
+`eLpNorm (h i j) p ≤ C(d, p)² * eLpNorm (Δu) p` (and `h i j =ᵐ -R_i (R_j (Δu))`). This differs from
+the textbook statement by working on `ℂ`-valued functions with explicit constant
+`rieszLpConst d p ^ 2`. -/
+@[main_result, cite gilbargtrudinger2001 "Corollary 9.10" (relation := adapted)]
 theorem calderon_zygmund_hessian_W2p {d : ℕ} (hd : 0 < d) (i j : Fin d)
     {p : ℝ} (hp1 : 1 < p) [Fact (1 ≤ ENNReal.ofReal p)]
     {u : EuclideanSpace ℝ (Fin d) → ℂ}
@@ -7320,9 +7331,10 @@ theorem calderon_zygmund_hessian_W2p {d : ℕ} (hd : 0 < d) (i j : Fin d)
   refine ⟨hae.trans (Lp.coeFn_neg _), ?_⟩
   rwa [eLpNorm_congr_ae hae]
 
-/-- **Calderón–Zygmund `L^p` Hessian Estimate on real `W^{2,p}(ℝ^d, ℝ)`** (Gilbarg–Trudinger
-Corollary 9.10) for ALL `d ≥ 1` and ALL `1 < p < ∞`. -/
-@[main_result, folklore]
+/-- **Calderón–Zygmund `L^p` Hessian Estimate on real `W^{2,p}(ℝ^d, ℝ)`**
+([gilbargtrudinger2001], Corollary 9.10) for ALL `d ≥ 1` and ALL `1 < p < ∞`. This differs from
+the textbook statement by exposing the explicit constant `rieszLpConst d p ^ 2`. -/
+@[main_result, cite gilbargtrudinger2001 "Corollary 9.10" (relation := adapted)]
 theorem calderon_zygmund_hessian_W2p_real {d : ℕ} (hd : 0 < d) (i j : Fin d)
     {p : ℝ} (hp1 : 1 < p)
     {u : EuclideanSpace ℝ (Fin d) → ℝ}
@@ -7380,11 +7392,12 @@ theorem calderon_zygmund_hessian_W2p_real {d : ℕ} (hd : 0 < d) (i j : Fin d)
 
 set_option maxHeartbeats 800000 in
 -- Real-part projection of the complex Calderón–Zygmund weak-Laplacian theorem.
-/-- **Real weak-Laplacian Calderón–Zygmund theorem** (Gilbarg–Trudinger Theorem 9.9):
+/-- **Real weak-Laplacian Calderón–Zygmund theorem** ([gilbargtrudinger2001], Theorem 9.9):
 for any `d ≥ 1`, `1 < p < ∞`, and real `u, f ∈ L^p(ℝ^d, ℝ)` with weak Laplacian `Δu = f`,
 there exists a real weak second derivative `w ∈ L^p(ℝ^d, ℝ)` with `HasWeakPartialTwo i j u w`
-and `eLpNorm w p ≤ C(d, p)² * eLpNorm f p`. -/
-@[main_result, folklore]
+and `eLpNorm w p ≤ C(d, p)² * eLpNorm f p`. This differs from the textbook statement by exposing
+the explicit constant `rieszLpConst d p ^ 2` via real-part projection. -/
+@[main_result, cite gilbargtrudinger2001 "Theorem 9.9" (relation := adapted)]
 theorem calderon_zygmund_hessian_Lp_of_weakLaplacian_real {d : ℕ} (hd : 0 < d) (i j : Fin d)
     {p : ℝ} (hp1 : 1 < p)
     {u f : EuclideanSpace ℝ (Fin d) → ℝ}
@@ -7492,9 +7505,11 @@ theorem calderon_zygmund_hessian_Lp_of_weakLaplacian_real {d : ℕ} (hd : 0 < d)
         (Eventually.of_forall fun x ↦ by dsimp only [fC]; rw [Complex.norm_real])
     exact hle_w.trans (hw_bd.trans_eq (by rw [hf_eq]))
 
-/-- **Exact Miranda–Talenti `L²` identity on `W^{2,2}(ℝ^d, ℂ)`**:
-`∑_{i,j} ∫ ‖∂_i ∂_j u‖² = ∫ ‖Δu‖²` for all `d` and all `u ∈ W^{2,2}(ℝ^d, ℂ)`. -/
-@[main_result, folklore]
+/-- **Exact Miranda–Talenti `L²` identity on `W^{2,2}(ℝ^d, ℂ)`** ([gilbargtrudinger2001]):
+`∑_{i,j} ∫ ‖∂_i ∂_j u‖² = ∫ ‖Δu‖²` for all `d` and all `u ∈ W^{2,2}(ℝ^d, ℂ)`. This differs from the
+bounded-domain inequality by stating exact equality on whole-space `ℝ^d` via Plancherel. -/
+@[main_result, cite gilbargtrudinger2001 "Theorem 9.9 (p = 2 whole-space identity)"
+  (relation := adapted)]
 theorem miranda_talenti_l2_eq_W22 {d : ℕ}
     {u : EuclideanSpace ℝ (Fin d) → ℂ}
     {g : Fin d → EuclideanSpace ℝ (Fin d) → ℂ}
@@ -7591,9 +7606,11 @@ theorem miranda_talenti_l2_eq_W22 {d : ℕ}
     (integral_nonneg fun _ ↦ sq_nonneg _)).mp hEq]
   exact integral_congr_ae (hf_p.coeFn_toLp.mono fun x hx ↦ by dsimp only; rw [hx])
 
-/-- **Exact Miranda–Talenti `L²` identity on real `W^{2,2}(ℝ^d, ℝ)`**:
-`∑_{i,j} ∫ (∂_i ∂_j u)² = ∫ (Δu)²` for all `d` and all `u ∈ W^{2,2}(ℝ^d, ℝ)`. -/
-@[main_result, folklore]
+/-- **Exact Miranda–Talenti `L²` identity on real `W^{2,2}(ℝ^d, ℝ)`** ([gilbargtrudinger2001]):
+`∑_{i,j} ∫ (∂_i ∂_j u)² = ∫ (Δu)²` for all `d` and all `u ∈ W^{2,2}(ℝ^d, ℝ)`. This differs from the
+bounded-domain inequality by stating exact equality on whole-space `ℝ^d` via Plancherel. -/
+@[main_result, cite gilbargtrudinger2001 "Theorem 9.9 (p = 2 whole-space identity)"
+  (relation := adapted)]
 theorem miranda_talenti_l2_eq_W22_real {d : ℕ}
     {u : EuclideanSpace ℝ (Fin d) → ℝ}
     {g : Fin d → EuclideanSpace ℝ (Fin d) → ℝ}
@@ -7984,10 +8001,11 @@ lemma aestronglyMeasurable_rieszTransformL1 {d : ℕ} (hd : 0 < d) (j : Fin d)
   exact hGm
 
 /-- **Full Weak `(1, 1)` Boundedness of the Exact Riesz Transform on ALL of `L¹(ℝ^d, ℂ)`**
-(Calderón–Zygmund 1952; Stein 1970, Ch. II–III) for ALL `d ≥ 1`, ALL `f ∈ L¹(ℝ^d, ℂ)`, and ALL
-`λ > 0`:
-`λ · volume {x | λ < ‖R_j f x‖} ≤ C(d) · ‖f‖_{L¹}`. -/
-@[main_result, folklore]
+([calderonzygmund1952]; Stein 1970, Ch. II–III) for ALL `d ≥ 1`, ALL `f ∈ L¹(ℝ^d, ℂ)`, and ALL
+`λ > 0`: `λ · volume {x | λ < ‖R_j f x‖} ≤ C(d) · ‖f‖_{L¹}`. This differs from the classical
+statement by exposing the explicit constant `rieszWeakConst d` for `rieszTransformL1`. -/
+@[main_result, cite calderonzygmund1952 "Section 1 (Weak (1,1) inequality on L¹)"
+  (relation := adapted)]
 theorem rieszTransformL1_weak_one_one {d : ℕ} (hd : 0 < d) (j : Fin d)
     {f : EuclideanSpace ℝ (Fin d) → ℂ} (hf : Integrable f volume)
     {lam : ℝ} (hlam : 0 < lam) :
@@ -8078,9 +8096,11 @@ theorem rieszTransformL1_ae_eq_schwartz {d : ℕ} (hd : 0 < d) (j : Fin d)
   exact tendsto_nhds_unique hx ((tendsto_rieszConv_schwartz hd j f x).comp hns_mono.tendsto_atTop)
 
 /-- **Off-support singular-integral representation for compactly supported `f ∈ L¹(ℝ^d, ℂ)`**
-(`d ≥ 1`): for a.e. `x ∉ tsupport f`,
-`rieszTransformL1 hd j f x = ∫ y, (c_d * (x_j - y_j) / ‖x - y‖^{d+1}) * f y`. -/
-@[main_result, folklore]
+(`d ≥ 1`, [stein1970]): for a.e. `x ∉ tsupport f`,
+`rieszTransformL1 hd j f x = ∫ y, (c_d * (x_j - y_j) / ‖x - y‖^{d+1}) * f y`. This differs from the
+textbook statement by stating the identity a.e. outside `tsupport f` for `rieszTransformL1`. -/
+@[main_result, cite stein1970 "Chapter II, Section 3 (Off-support kernel representation on L¹)"
+  (relation := adapted)]
 theorem rieszTransformL1_eq_kernel_off_support {d : ℕ} (hd : 0 < d) (j : Fin d)
     {f : EuclideanSpace ℝ (Fin d) → ℂ} (hf : Integrable f volume) (hf_cs : HasCompactSupport f) :
     ∀ᵐ x : EuclideanSpace ℝ (Fin d), x ∉ tsupport f →

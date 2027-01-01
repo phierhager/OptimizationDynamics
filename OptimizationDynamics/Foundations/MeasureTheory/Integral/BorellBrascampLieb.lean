@@ -158,7 +158,7 @@ lemma bblExp_zero_exp (d : ℕ) : bblExp d ((0 : ℝ) : EReal) = ((0 : ℝ) : ER
   · rw [bblExp_coe hd]; norm_num
 
 /-- **Positive homogeneity** of `pMean` for all `p : EReal`, `lam ∈ (0, 1)`, and `c ≠ ⊤`. -/
-@[main_result]
+@[main_result, folklore]
 theorem pMean_mul_left (p : EReal) {lam : ℝ} (hlam0 : 0 < lam) (hlam1 : lam < 1)
     {c : ℝ≥0∞} (hc : c ≠ ⊤) (a b : ℝ≥0∞) :
     pMean p lam (c * a) (c * b) = c * pMean p lam a b := by
@@ -488,7 +488,7 @@ theorem pMean_mono {p q : EReal} (hpq : p ≤ q) {lam : ℝ} (hlam0 : 0 < lam) (
 
 /-- **Exact BBL Exponent Semigroup Law**: for all `d : ℕ` and `p ≥ -1 / (d + 1)`,
 `bblExp d (bblExp 1 p) = bblExp (d + 1) p`. -/
-@[main_result]
+@[main_result, folklore]
 theorem bblExp_comp (d : ℕ) {p : EReal} (hp : ((-1 / (d + 1 : ℝ) : ℝ) : EReal) ≤ p) :
     bblExp d (bblExp 1 p) = bblExp (d + 1) p := by
   cases d with

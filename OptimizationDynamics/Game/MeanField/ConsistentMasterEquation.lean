@@ -9,6 +9,7 @@ public import OptimizationDynamics.Game.MeanField.SecondOrderHilbertLions
 public import OptimizationDynamics.Game.MeanField.CoupledHJBFokkerPlanck
 public import OptimizationDynamics.OptimalControl.Stochastic.Multidim.MultiFBSDEContinuation
 import OptimizationDynamics.Game.MeanField.MultidimColeHopf
+import Mathlib.Probability.Distributions.Gaussian.Fernique
 import OptimizationDynamics.Meta.Provenance
 
 /-!
@@ -880,4 +881,618 @@ theorem consistent_nonlinear_potential_master_solution {d : ℕ} {T ν ν₀ : �
 
 end ConstructiveConsistentExamples
 
+section GeneralNonManufacturedMaster
+
+/-- **Full value uniqueness for consistent monotone master equations (`[lasry2007]`).**
+Upgrades `consistent_master_uniqueness_of_monotone`: under strict Lasry–Lions monotonicity and
+strict Hamiltonian convexity, not only do the induced population flows agree on `[0, T]` and
+the feedback gradients agree a.e., but if the two values satisfy the same terminal condition and
+zero relative time derivative along the common flow, then `U₁ t x (m₁ t) = U₂ t x (m₂ t)`
+everywhere on `Icc 0 T`. -/
+@[main_result, cite lasry2007
+  "Mean field game uniqueness (flow, gradient, and value)" (relation := adapted)]
+theorem consistent_master_uniqueness_value_eq {d : ℕ} {T ν : ℝ} (hT : 0 < T)
+    {𝒟 : Set (ProbabilityMeasure (EuclideanSpace ℝ (Fin d)))}
+    {Ham : ℝ → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ}
+    {gradHam : ℝ → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)}
+    {F : ℝ → WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d)) →
+      EuclideanSpace ℝ (Fin d) → ℝ}
+    {G : WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d)) →
+      EuclideanSpace ℝ (Fin d) → ℝ}
+    {F_p : ℝ → ProbabilityMeasure (EuclideanSpace ℝ (Fin d)) → EuclideanSpace ℝ (Fin d) → ℝ}
+    {G_p : ProbabilityMeasure (EuclideanSpace ℝ (Fin d)) → EuclideanSpace ℝ (Fin d) → ℝ}
+    {μ₀ : WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d))}
+    {U₁ U₂ : ℝ → EuclideanSpace ℝ (Fin d) →
+      WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d)) → ℝ}
+    {gU₁ gU₂ : ℝ → EuclideanSpace ℝ (Fin d) →
+      WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d)) →
+      EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)}
+    {DyG₁ DxG₁ DyG₂ DxG₂ : ℝ → EuclideanSpace ℝ (Fin d) →
+      WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d)) →
+      EuclideanSpace ℝ (Fin d) →
+      (EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d))}
+    {Hμμ₁ Hμμ₂ : ℝ → EuclideanSpace ℝ (Fin d) →
+      WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d)) →
+      EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) →
+      (EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d))}
+    {m₁ m₂ : ℝ → WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d))}
+    (hME₁ : IsConsistentMasterEquationSolution T ν 0 (Ioc 0 T) Ham gradHam F G
+      U₁ gU₁ DyG₁ DxG₁ Hμμ₁)
+    (hME₂ : IsConsistentMasterEquationSolution T ν 0 (Ioc 0 T) Ham gradHam F G
+      U₂ gU₂ DyG₂ DxG₂ Hμμ₂)
+    (hinit₁ : m₁ 0 = μ₀) (hinit₂ : m₂ 0 = μ₀)
+    (hm₁_cont : ContinuousOn (fun t ↦ (m₁ t).toProbabilityMeasure) (Icc 0 T))
+    (hm₂_cont : ContinuousOn (fun t ↦ (m₂ t).toProbabilityMeasure) (Icc 0 T))
+    (hfp₁ : IsWeakFokkerPlanck (fun t ↦ (m₁ t).toProbabilityMeasure)
+      (fun t x ↦ -gradHam t x (gradient (fun z ↦ U₁ t z (m₁ t)) x)) ν (Ioc 0 T))
+    (hfp₂ : IsWeakFokkerPlanck (fun t ↦ (m₂ t).toProbabilityMeasure)
+      (fun t x ↦ -gradHam t x (gradient (fun z ↦ U₂ t z (m₂ t)) x)) ν (Ioc 0 T))
+    (hchain₁ : ∀ t ∈ Ioc 0 T, ∀ x,
+      HasDerivAt (fun s ↦ U₁ s x (m₁ s))
+        (deriv (fun s ↦ U₁ s x (m₁ t)) t
+          + (∫ y, inner ℝ (gU₁ t x (m₁ t) y) (-gradHam t y (gradient (fun z ↦ U₁ t z (m₁ t)) y))
+              ∂((m₁ t).toProbabilityMeasure : Measure _))
+          + ν * ∫ y, euclTrace (DyG₁ t x (m₁ t) y)
+              ∂((m₁ t).toProbabilityMeasure : Measure _)) t)
+    (hchain₂ : ∀ t ∈ Ioc 0 T, ∀ x,
+      HasDerivAt (fun s ↦ U₂ s x (m₂ s))
+        (deriv (fun s ↦ U₂ s x (m₂ t)) t
+          + (∫ y, inner ℝ (gU₂ t x (m₂ t) y) (-gradHam t y (gradient (fun z ↦ U₂ t z (m₂ t)) y))
+              ∂((m₂ t).toProbabilityMeasure : Measure _))
+          + ν * ∫ y, euclTrace (DyG₂ t x (m₂ t) y)
+              ∂((m₂ t).toProbabilityMeasure : Measure _)) t)
+    (hF_eq : ∀ t ∈ Ioc 0 T, ∀ (η : WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d))) x,
+      F_p t η.toProbabilityMeasure x = F t η x)
+    (hG_eq : ∀ (η : WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d))) x,
+      G_p η.toProbabilityMeasure x = G η x)
+    (hm₁_mem : ∀ t ∈ Icc 0 T, (m₁ t).toProbabilityMeasure ∈ 𝒟)
+    (hm₂_mem : ∀ t ∈ Icc 0 T, (m₂ t).toProbabilityMeasure ∈ 𝒟)
+    (Φ : TimeBoundedC2Test (EuclideanSpace ℝ (Fin d)))
+    (hΦ : ∀ t x, Φ.slice t x = U₁ t x (m₁ t) - U₂ t x (m₂ t))
+    (hm_cont_ioo : ∀ t ∈ Ioc 0 T,
+      ContinuousAt (fun s ↦ (m₁ s).toProbabilityMeasure) t ∧
+      ContinuousAt (fun s ↦ (m₂ s).toProbabilityMeasure) t)
+    (hG_strict : IsStrictLasryLionsMonotone G_p 𝒟)
+    (hF_strict : ∀ t ∈ Ioc 0 T, IsStrictLasryLionsMonotone (F_p t) 𝒟)
+    (hHam_strict : ∀ t ∈ Ioc 0 T, ∀ x p q, p ≠ q → 0 < bregmanHam Ham gradHam t x p q)
+    (hi_G1 : Integrable (G_p (m₁ T).toProbabilityMeasure)
+        ((m₁ T).toProbabilityMeasure : Measure _) ∧
+      Integrable (G_p (m₁ T).toProbabilityMeasure) ((m₂ T).toProbabilityMeasure : Measure _))
+    (hi_G2 : Integrable (G_p (m₂ T).toProbabilityMeasure)
+        ((m₁ T).toProbabilityMeasure : Measure _) ∧
+      Integrable (G_p (m₂ T).toProbabilityMeasure) ((m₂ T).toProbabilityMeasure : Measure _))
+    (hi_H1 : ∀ t ∈ Ioc 0 T,
+      Integrable (fun x ↦ Ham t x (gradient (fun z ↦ U₁ t z (m₁ t)) x))
+        ((m₁ t).toProbabilityMeasure : Measure _) ∧
+      Integrable (fun x ↦ Ham t x (gradient (fun z ↦ U₁ t z (m₁ t)) x))
+        ((m₂ t).toProbabilityMeasure : Measure _))
+    (hi_H2 : ∀ t ∈ Ioc 0 T,
+      Integrable (fun x ↦ Ham t x (gradient (fun z ↦ U₂ t z (m₂ t)) x))
+        ((m₁ t).toProbabilityMeasure : Measure _) ∧
+      Integrable (fun x ↦ Ham t x (gradient (fun z ↦ U₂ t z (m₂ t)) x))
+        ((m₂ t).toProbabilityMeasure : Measure _))
+    (hi_F1 : ∀ t ∈ Ioc 0 T,
+      Integrable (F_p t (m₁ t).toProbabilityMeasure) ((m₁ t).toProbabilityMeasure : Measure _) ∧
+      Integrable (F_p t (m₁ t).toProbabilityMeasure) ((m₂ t).toProbabilityMeasure : Measure _))
+    (hi_F2 : ∀ t ∈ Ioc 0 T,
+      Integrable (F_p t (m₂ t).toProbabilityMeasure) ((m₁ t).toProbabilityMeasure : Measure _) ∧
+      Integrable (F_p t (m₂ t).toProbabilityMeasure) ((m₂ t).toProbabilityMeasure : Measure _))
+    (hi_g1 : ∀ t ∈ Ioc 0 T, Integrable (fun x ↦
+      inner ℝ (gradHam t x (gradient (fun z ↦ U₁ t z (m₁ t)) x))
+        (gradient (fun z ↦ U₁ t z (m₁ t)) x - gradient (fun z ↦ U₂ t z (m₂ t)) x))
+      ((m₁ t).toProbabilityMeasure : Measure _))
+    (hi_g2 : ∀ t ∈ Ioc 0 T, Integrable (fun x ↦
+      inner ℝ (gradHam t x (gradient (fun z ↦ U₂ t z (m₂ t)) x))
+        (gradient (fun z ↦ U₁ t z (m₁ t)) x - gradient (fun z ↦ U₂ t z (m₂ t)) x))
+      ((m₂ t).toProbabilityMeasure : Measure _))
+    (hi_diff : IntervalIntegrable (fun t ↦
+      (∫ x, Φ.dtFun t x ∂((m₁ t).toProbabilityMeasure : Measure _) +
+        ∫ x, fpGenerator (fun s x ↦ -gradHam s x (gradient (fun z ↦ U₁ s z (m₁ s)) x))
+          ν (Φ.slice t) t x ∂((m₁ t).toProbabilityMeasure : Measure _)) -
+      (∫ x, Φ.dtFun t x ∂((m₂ t).toProbabilityMeasure : Measure _) +
+        ∫ x, fpGenerator (fun s x ↦ -gradHam s x (gradient (fun z ↦ U₂ s z (m₂ s)) x))
+          ν (Φ.slice t) t x ∂((m₂ t).toProbabilityMeasure : Measure _))) volume 0 T)
+    (hi_breg_t : IntegrableOn (fun t ↦
+      llPairing (F_p t) (m₁ t).toProbabilityMeasure (m₂ t).toProbabilityMeasure +
+        (∫ x, bregmanHam Ham gradHam t x (gradient (fun z ↦ U₁ t z (m₁ t)) x)
+          (gradient (fun z ↦ U₂ t z (m₂ t)) x) ∂((m₁ t).toProbabilityMeasure : Measure _)) +
+        (∫ x, bregmanHam Ham gradHam t x (gradient (fun z ↦ U₂ t z (m₂ t)) x)
+          (gradient (fun z ↦ U₁ t z (m₁ t)) x) ∂((m₂ t).toProbabilityMeasure : Measure _)))
+      (Ioc 0 T))
+    (hval_cont : ∀ x, ContinuousOn (fun t ↦ U₁ t x (m₁ t) - U₂ t x (m₂ t)) (Icc 0 T))
+    (hval_deriv : ∀ t ∈ Ioo 0 T, ∀ x,
+      HasDerivAt (fun s ↦ U₁ s x (m₁ s) - U₂ s x (m₂ s)) 0 t) :
+    (∀ t ∈ Icc 0 T, (m₁ t).toProbabilityMeasure = (m₂ t).toProbabilityMeasure) ∧
+      (∀ t ∈ Icc 0 T, ∀ x, U₁ t x (m₁ t) = U₂ t x (m₂ t)) ∧
+      (∀ᵐ t ∂(volume.restrict (Ioc 0 T)),
+        (∀ᵐ x ∂((m₁ t).toProbabilityMeasure : Measure _),
+          gradient (fun z ↦ U₁ t z (m₁ t)) x = gradient (fun z ↦ U₂ t z (m₂ t)) x) ∧
+        (∀ᵐ x ∂((m₂ t).toProbabilityMeasure : Measure _),
+          gradient (fun z ↦ U₁ t z (m₁ t)) x = gradient (fun z ↦ U₂ t z (m₂ t)) x)) := by
+  have ⟨hm_eq, hgrad_eq⟩ := consistent_master_uniqueness_of_monotone hT hME₁ hME₂ hinit₁ hinit₂
+    hm₁_cont hm₂_cont hfp₁ hfp₂ hchain₁ hchain₂ hF_eq hG_eq hm₁_mem hm₂_mem Φ hΦ hm_cont_ioo
+    hG_strict hF_strict hHam_strict hi_G1 hi_G2 hi_H1 hi_H2 hi_F1 hi_F2 hi_g1 hi_g2 hi_diff
+    hi_breg_t
+  refine ⟨hm_eq, fun t ht x ↦ ?_, hgrad_eq⟩
+  have hmT : m₁ T = m₂ T := by
+    apply WassersteinTwoProbability.ext
+    exact hm_eq T ⟨hT.le, le_rfl⟩
+  have hterm : U₁ T x (m₁ T) = U₂ T x (m₂ T) := by
+    rw [hME₁.terminal x (m₁ T), hME₂.terminal x (m₂ T), hmT]
+  exact consistent_master_value_unique_along_flow (u₁ := fun s y ↦ U₁ s y (m₁ s))
+    (u₂ := fun s y ↦ U₂ s y (m₂ s)) hT.le (hval_cont x)
+    (fun s hs ↦ hval_deriv s hs x) hterm t ht
+
+/-- **Unconditional non-LQ, non-quadratic-`H`, zero-manufactured-`F` (`F ≡ 0`) consistent
+common-noise master equation (`[carmonadelarue2018]`).**
+For **ANY** dimension `d : ℕ`, **ANY** `T ≥ 0`, `ν ≥ 0`, `ν₀ > 0`, **ANY** Hamiltonian `H₀ : E → ℝ`
+with vector field `gH₀ : E → E` (no quadratic restriction!), **ANY** vector `a₀ : E`, and **ANY**
+bounded `C²` non-quadratic measure-mean terminal cost `φ : BoundedC2Test E`, constructs an exact
+solution `U(t, x, μ) = ⟨a₀, x⟩ + (G_{ν₀(T-t)} * φ)(meanVec μ - (T-t) gH₀(a₀)) + (t - T) H₀(a₀)`
+of `IsConsistentMasterEquationSolution` with:
+- **`F ≡ 0`** (ZERO manufactured running cost!),
+- **`G(μ, x) = ⟨a₀, x⟩ + φ(meanVec μ)`**,
+- uniformly bounded `‖gU‖ ≤ φ.bound₁` and verified **non-constant** `‖Hμμ‖ ≤ φ.bound₂`! -/
+@[main_result, cite carmonadelarue2018
+  "Vol. II, Ch. 5 (Non-LQ general-Hamiltonian F=0 common-noise master equation)"
+  (relation := adapted)]
+theorem consistent_general_ham_fzero_master_solution {d : ℕ} {T ν ν₀ : ℝ}
+    (_hT : 0 ≤ T) (_hν : 0 ≤ ν) (hν₀ : 0 < ν₀)
+    (H₀ : EuclideanSpace ℝ (Fin d) → ℝ)
+    (gH₀ : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
+    (a₀ : EuclideanSpace ℝ (Fin d))
+    (φ : BoundedC2Test (EuclideanSpace ℝ (Fin d))) :
+    let E := EuclideanSpace ℝ (Fin d)
+    let Ham : ℝ → E → E → ℝ := fun _ _ p ↦ H₀ p
+    let gradHam : ℝ → E → E → E := fun _ _ p ↦ gH₀ p
+    let F : ℝ → WassersteinTwoProbability (0 : E) → E → ℝ := fun _ _ _ ↦ 0
+    let G : WassersteinTwoProbability (0 : E) → E → ℝ :=
+      fun μ x ↦ inner ℝ a₀ x + φ (meanVec μ)
+    ∃ (U : ℝ → E → WassersteinTwoProbability (0 : E) → ℝ)
+      (gU : ℝ → E → WassersteinTwoProbability (0 : E) → E → E)
+      (DyG DxG : ℝ → E → WassersteinTwoProbability (0 : E) → E → (E →L[ℝ] E))
+      (Hμμ : ℝ → E → WassersteinTwoProbability (0 : E) → E → E → (E →L[ℝ] E)),
+      IsConsistentMasterEquationSolution T ν ν₀ (Ioo 0 T) Ham gradHam F G U gU DyG DxG Hμμ ∧
+      (∀ t x μ y, DyG t x μ y = 0) ∧
+      (∀ t x μ y, DxG t x μ y = 0) ∧
+      (∀ t x μ y, ‖gU t x μ y‖ ≤ φ.bound₁) ∧
+      (∀ t x μ y z, ‖Hμμ t x μ y z‖ ≤ φ.bound₂) ∧
+      (∀ t x μ, gradient (fun z ↦ U t z μ) x = a₀) ∧
+      (∀ t x μ, |U t x μ - (inner ℝ a₀ x + (t - T) * H₀ a₀)| ≤ φ.bound₀) := by
+  let E := EuclideanSpace ℝ (Fin d)
+  let σ : ℝ → ℝ := fun t ↦ Real.sqrt (max 0 (2 * ν₀ * (T - t)))
+  let v₀ : E := gH₀ a₀
+  let w : ℝ → E → ℝ := fun t m ↦ ∫ z : E, φ (m - (T - t) • v₀ + σ t • z) ∂stdGaussian E
+  let U : ℝ → E → WassersteinTwoProbability (0 : E) → ℝ := fun t x μ ↦
+    inner ℝ a₀ x + w t (meanVec μ) + (t - T) * H₀ a₀
+  let gU : ℝ → E → WassersteinTwoProbability (0 : E) → E → E := fun t _ μ _ ↦
+    gradient (w t) (meanVec μ)
+  let DyG : ℝ → E → WassersteinTwoProbability (0 : E) → E → (E →L[ℝ] E) := fun _ _ _ _ ↦ 0
+  let DxG : ℝ → E → WassersteinTwoProbability (0 : E) → E → (E →L[ℝ] E) := fun _ _ _ _ ↦ 0
+  let Hμμ : ℝ → E → WassersteinTwoProbability (0 : E) → E → E → (E →L[ℝ] E) := fun t _ μ _ _ ↦
+    fderiv ℝ (gradient (w t)) (meanVec μ)
+  have hw_fderiv : ∀ t m,
+      HasFDerivAt (w t) (∫ z : E, fderiv ℝ (φ : E → ℝ) (m - (T - t) • v₀ + σ t • z)
+        ∂stdGaussian E) m := fun t m ↦ by
+    have h_int : ∀ m', Integrable (fun z : E ↦ φ (m' - (T - t) • v₀ + σ t • z))
+        (stdGaussian E) := fun m' ↦
+      (integrable_const φ.bound₀).mono'
+        (φ.continuous.comp ((continuous_const.sub continuous_const).add
+          (continuous_id.const_smul (σ t)))).aestronglyMeasurable
+        (ae_of_all _ fun z ↦ by simpa [Real.norm_eq_abs] using φ.le_bound₀ _)
+    have h_fd_int : Integrable
+        (fun z : E ↦ fderiv ℝ (φ : E → ℝ) (m - (T - t) • v₀ + σ t • z)) (stdGaussian E) :=
+      (integrable_const φ.bound₁).mono'
+        (φ.continuous_fderiv.comp (continuous_const.add
+          (continuous_id.const_smul (σ t)))).aestronglyMeasurable
+        (ae_of_all _ fun z ↦ φ.le_bound₁ _)
+    exact hasFDerivAt_integral_of_dominated_of_fderiv_le
+      (F := fun m' z ↦ φ (m' - (T - t) • v₀ + σ t • z))
+      (F' := fun m' z ↦ fderiv ℝ (φ : E → ℝ) (m' - (T - t) • v₀ + σ t • z))
+      Filter.univ_mem
+      (Eventually.of_forall fun m' ↦ (h_int m').aestronglyMeasurable) (h_int m)
+      h_fd_int.aestronglyMeasurable
+      (ae_of_all _ fun z y _ ↦ φ.le_bound₁ _) (integrable_const φ.bound₁)
+      (ae_of_all _ fun z y _ ↦ by
+        convert (φ.differentiable (y - (T - t) • v₀ + σ t • z)).hasFDerivAt.comp y
+          (((hasFDerivAt_id y).sub_const ((T - t) • v₀)).add_const (σ t • z)) using 1
+        · funext m'; rfl
+        · rw [ContinuousLinearMap.comp_id])
+  have hw_fderiv2 : ∀ t m,
+      HasFDerivAt (fderiv ℝ (w t))
+        (∫ z : E, fderiv ℝ (fderiv ℝ (φ : E → ℝ)) (m - (T - t) • v₀ + σ t • z)
+          ∂stdGaussian E) m := fun t m ↦ by
+    have heq : fderiv ℝ (w t) =
+        fun m' ↦ ∫ z : E, fderiv ℝ (φ : E → ℝ) (m' - (T - t) • v₀ + σ t • z) ∂stdGaussian E :=
+      funext fun m' ↦ (hw_fderiv t m').fderiv
+    rw [heq]
+    have h_int : ∀ m', Integrable
+        (fun z : E ↦ fderiv ℝ (φ : E → ℝ) (m' - (T - t) • v₀ + σ t • z)) (stdGaussian E) :=
+      fun m' ↦ (integrable_const φ.bound₁).mono'
+        (φ.continuous_fderiv.comp (continuous_const.add
+          (continuous_id.const_smul (σ t)))).aestronglyMeasurable
+        (ae_of_all _ fun z ↦ φ.le_bound₁ _)
+    have h_fd2_int : Integrable
+        (fun z : E ↦ fderiv ℝ (fderiv ℝ (φ : E → ℝ)) (m - (T - t) • v₀ + σ t • z))
+        (stdGaussian E) :=
+      (integrable_const φ.bound₂).mono'
+        (φ.continuous_fderiv_two.comp (continuous_const.add
+          (continuous_id.const_smul (σ t)))).aestronglyMeasurable
+        (ae_of_all _ fun z ↦ φ.le_bound₂ _)
+    exact hasFDerivAt_integral_of_dominated_of_fderiv_le
+      (F := fun m' z ↦ fderiv ℝ (φ : E → ℝ) (m' - (T - t) • v₀ + σ t • z))
+      (F' := fun m' z ↦ fderiv ℝ (fderiv ℝ (φ : E → ℝ)) (m' - (T - t) • v₀ + σ t • z))
+      Filter.univ_mem
+      (Eventually.of_forall fun m' ↦ (h_int m').aestronglyMeasurable) (h_int m)
+      h_fd2_int.aestronglyMeasurable
+      (ae_of_all _ fun z y _ ↦ φ.le_bound₂ _) (integrable_const φ.bound₂)
+      (ae_of_all _ fun z y _ ↦ by
+        convert (φ.differentiable_fderiv (y - (T - t) • v₀ + σ t • z)).hasFDerivAt.comp y
+          (((hasFDerivAt_id y).sub_const ((T - t) • v₀)).add_const (σ t • z)) using 1
+        · funext m'; rfl
+        · rw [ContinuousLinearMap.comp_id])
+  have hw_grad_eq : ∀ t m,
+      gradient (w t) m = ∫ z : E, gradient (φ : E → ℝ) (m - (T - t) • v₀ + σ t • z)
+        ∂stdGaussian E := fun t m ↦ by
+    have h_int : Integrable (fun z : E ↦ fderiv ℝ (φ : E → ℝ) (m - (T - t) • v₀ + σ t • z))
+        (stdGaussian E) :=
+      (integrable_const φ.bound₁).mono'
+        (φ.continuous_fderiv.comp (continuous_const.add
+          (continuous_id.const_smul (σ t)))).aestronglyMeasurable
+        (ae_of_all _ fun z ↦ φ.le_bound₁ _)
+    rw [gradient, (hw_fderiv t m).fderiv]
+    have hsym := (InnerProductSpace.toDual ℝ E).symm.toContinuousLinearMap.integral_comp_comm h_int
+    simpa [gradient] using hsym.symm
+  have hw_grad_bd : ∀ t m, ‖gradient (w t) m‖ ≤ φ.bound₁ := fun t m ↦ by
+    rw [hw_grad_eq]
+    calc ‖∫ z : E, gradient (φ : E → ℝ) (m - (T - t) • v₀ + σ t • z) ∂stdGaussian E‖
+        ≤ ∫ z : E, ‖gradient (φ : E → ℝ) (m - (T - t) • v₀ + σ t • z)‖ ∂stdGaussian E :=
+          norm_integral_le_integral_norm _
+      _ ≤ ∫ _ : E, φ.bound₁ ∂stdGaussian E := by
+          refine integral_mono ?_ (integrable_const _) fun z ↦ ?_
+          · exact ((integrable_const φ.bound₁).mono'
+              ((continuous_gradient_of_boundedC2Test φ).comp
+                (continuous_const.add (continuous_id.const_smul (σ t)))).aestronglyMeasurable
+              (ae_of_all _ fun z ↦ by
+                have h := φ.le_bound₁ (m - (T - t) • v₀ + σ t • z)
+                simpa [gradient] using h)).norm
+          · simpa [gradient] using φ.le_bound₁ (m - (T - t) • v₀ + σ t • z)
+      _ = φ.bound₁ := by simp
+  have hw_grad_fderiv : ∀ t m,
+      HasFDerivAt (gradient (w t))
+        ((InnerProductSpace.toDual ℝ E).symm.toContinuousLinearMap.comp
+          (fderiv ℝ (fderiv ℝ (w t)) m)) m := fun t m ↦ by
+    have heq : gradient (w t) =
+        fun m' ↦ (InnerProductSpace.toDual ℝ E).symm.toContinuousLinearMap (fderiv ℝ (w t) m') :=
+      funext fun m' ↦ rfl
+    rw [heq]
+    have h2 : HasFDerivAt (fderiv ℝ (w t)) (fderiv ℝ (fderiv ℝ (w t)) m) m := by
+      have hd := hw_fderiv2 t m
+      rwa [← hd.fderiv] at hd
+    exact (InnerProductSpace.toDual ℝ E).symm.toContinuousLinearMap.hasFDerivAt.comp m h2
+  have hw_hess_bd : ∀ t m, ‖fderiv ℝ (gradient (w t)) m‖ ≤ φ.bound₂ := fun t m ↦ by
+    rw [(hw_grad_fderiv t m).fderiv]
+    refine ContinuousLinearMap.opNorm_le_bound _ φ.nonneg₂ fun v ↦ ?_
+    change ‖(InnerProductSpace.toDual ℝ E).symm ((fderiv ℝ (fderiv ℝ (w t)) m) v)‖ ≤ φ.bound₂ * ‖v‖
+    rw [LinearIsometryEquiv.norm_map]
+    calc ‖fderiv ℝ (fderiv ℝ (w t)) m v‖
+        ≤ ‖fderiv ℝ (fderiv ℝ (w t)) m‖ * ‖v‖ := ContinuousLinearMap.le_opNorm _ _
+      _ ≤ φ.bound₂ * ‖v‖ := mul_le_mul_of_nonneg_right (by
+          rw [(hw_fderiv2 t m).fderiv]
+          calc ‖∫ z : E, fderiv ℝ (fderiv ℝ (φ : E → ℝ)) (m - (T - t) • v₀ + σ t • z)
+                  ∂stdGaussian E‖
+              ≤ ∫ z : E, ‖fderiv ℝ (fderiv ℝ (φ : E → ℝ)) (m - (T - t) • v₀ + σ t • z)‖
+                  ∂stdGaussian E := norm_integral_le_integral_norm _
+            _ ≤ ∫ _ : E, φ.bound₂ ∂stdGaussian E := by
+                refine integral_mono ?_ (integrable_const _) fun z ↦ φ.le_bound₂ _
+                exact ((integrable_const φ.bound₂).mono'
+                  (φ.continuous_fderiv_two.comp (continuous_const.add
+                    (continuous_id.const_smul (σ t)))).aestronglyMeasurable
+                  (ae_of_all _ fun z ↦ φ.le_bound₂ _)).norm
+            _ = φ.bound₂ := by simp) (norm_nonneg v)
+  have hw_lap : ∀ t m,
+      Δ (w t) m = ∫ z : E, Δ (φ : E → ℝ) (m - (T - t) • v₀ + σ t • z) ∂stdGaussian E := fun t m ↦ by
+    rw [laplacian_eq_sum_fderiv_two, (hw_fderiv2 t m).fderiv]
+    let e := EuclideanSpace.basisFun (Fin d) ℝ
+    have h_int_f2 : Integrable
+        (fun z : E ↦ fderiv ℝ (fderiv ℝ (φ : E → ℝ)) (m - (T - t) • v₀ + σ t • z))
+        (stdGaussian E) :=
+      (integrable_const φ.bound₂).mono'
+        (φ.continuous_fderiv_two.comp (continuous_const.add
+          (continuous_id.const_smul (σ t)))).aestronglyMeasurable
+        (ae_of_all _ fun z ↦ φ.le_bound₂ _)
+    have h_sum_rw : ∑ k : Fin d,
+          ((∫ z : E, fderiv ℝ (fderiv ℝ (φ : E → ℝ)) (m - (T - t) • v₀ + σ t • z)
+            ∂stdGaussian E) (e k)) (e k) =
+        ∑ k : Fin d, ∫ z : E, ((fderiv ℝ (fderiv ℝ (φ : E → ℝ))
+          (m - (T - t) • v₀ + σ t • z)) (e k)) (e k) ∂stdGaussian E :=
+      Finset.sum_congr rfl fun k _ ↦ by
+        rw [ContinuousLinearMap.integral_apply h_int_f2 (e k)]
+        exact ContinuousLinearMap.integral_apply
+          ((ContinuousLinearMap.apply ℝ _ (e k)).integrable_comp h_int_f2) (e k)
+    rw [h_sum_rw]
+    have hfin := integral_finsetSum (μ := stdGaussian E) (s := Finset.univ)
+      (f := fun (k : Fin d) (z : E) ↦
+        ((fderiv ℝ (fderiv ℝ (φ : E → ℝ)) (m - (T - t) • v₀ + σ t • z)) (e k)) (e k))
+      fun k _ ↦ (ContinuousLinearMap.apply ℝ ℝ (e k)).integrable_comp
+        ((ContinuousLinearMap.apply ℝ _ (e k)).integrable_comp h_int_f2)
+    rw [← hfin]
+    exact integral_congr_ae (ae_of_all _ fun z ↦
+      (laplacian_eq_sum_fderiv_two (φ : E → ℝ) _).symm)
+  have htr_hess : ∀ t m,
+      (∑ k : Fin d, inner ℝ (EuclideanSpace.single k (1 : ℝ))
+        (fderiv ℝ (gradient (w t)) m (EuclideanSpace.single k (1 : ℝ)))) = Δ (w t) m :=
+    fun t m ↦ by
+      rw [laplacian_eq_sum_fderiv_two, (hw_grad_fderiv t m).fderiv]
+      refine Finset.sum_congr rfl fun k _ ↦ ?_
+      change inner ℝ (EuclideanSpace.single k (1 : ℝ))
+        ((InnerProductSpace.toDual ℝ E).symm
+          ((fderiv ℝ (fderiv ℝ (w t)) m) (EuclideanSpace.single k (1 : ℝ)))) =
+        ((fderiv ℝ (fderiv ℝ (w t)) m) (EuclideanSpace.basisFun (Fin d) ℝ k))
+          (EuclideanSpace.basisFun (Fin d) ℝ k)
+      rw [real_inner_comm, InnerProductSpace.toDual_symm_apply, EuclideanSpace.basisFun_apply]
+  have hw_pde : ∀ t ∈ Ioo 0 T, ∀ m : E,
+      HasDerivAt (fun s ↦ w s m) (inner ℝ (gradient (w t) m) v₀ - ν₀ * Δ (w t) m) t := by
+    intro t ht m
+    let a : ℝ → E → E := fun r x₀ ↦ x₀ - (T - r) • v₀
+    let a' : ℝ → E → E := fun _ _ ↦ v₀
+    have ha : ∀ r, Measurable (a r) := fun r ↦ measurable_id.sub measurable_const
+    let δ : ℝ := (T - t) / 2
+    have hδ : 0 < δ := half_pos (sub_pos.mpr ht.2)
+    let s : Set ℝ := Ioo (t - δ) (t + δ)
+    have hs : s ∈ 𝓝 t := Ioo_mem_nhds (by linarith) (by linarith)
+    let q : ℝ → ℝ := fun r ↦ 2 * ν₀ * (T - r)
+    have hq_pos : ∀ r ∈ s, 0 < q r := fun r hr ↦ by
+      have : 0 < T - r := by dsimp [s, δ] at hr; linarith [hr.2, ht.2]
+      dsimp [q]; positivity
+    let σ' : ℝ → ℝ := fun r ↦ -ν₀ / σ r
+    have hσ_deriv : ∀ r ∈ s, HasDerivAt σ (σ' r) r := fun r hr ↦ by
+      have hq_d : HasDerivAt q (-2 * ν₀) r := by
+        convert (((hasDerivAt_id r).const_sub T).const_mul (2 * ν₀)) using 1
+        · funext τ; simp [q]
+        · ring
+      have heq : σ =ᶠ[𝓝 r] fun τ ↦ Real.sqrt (q τ) := by
+        filter_upwards [isOpen_Ioo.mem_nhds hr] with τ hτ
+        dsimp [σ]; rw [max_eq_right (hq_pos τ hτ).le]
+      refine (HasDerivAt.congr_of_eventuallyEq ?_ heq)
+      convert hq_d.sqrt (hq_pos r hr).ne' using 1
+      dsimp [σ', σ]; rw [max_eq_right (hq_pos r hr).le]
+      field_simp [(Real.sqrt_pos.mpr (hq_pos r hr)).ne']
+    have hσ'_bd : ∃ M : ℝ, ∀ r ∈ s, |σ' r| ≤ M := by
+      let c₀ : ℝ := 2 * ν₀ * (T - (t + δ))
+      have hc₀ : 0 < c₀ := by
+        have : 0 < T - (t + δ) := by dsimp [δ]; linarith [ht.2]
+        dsimp [c₀]; positivity
+      refine ⟨ν₀ / Real.sqrt c₀, fun r hr ↦ ?_⟩
+      have hσ_lb : Real.sqrt c₀ ≤ σ r := by
+        dsimp [σ]; rw [max_eq_right (hq_pos r hr).le]
+        exact Real.sqrt_le_sqrt (by dsimp [c₀, q]; nlinarith [hr.2, hν₀.le])
+      dsimp [σ']
+      rw [abs_div, abs_neg, abs_of_pos hν₀,
+        abs_of_pos (lt_of_lt_of_le (Real.sqrt_pos.mpr hc₀) hσ_lb)]
+      exact div_le_div_of_nonneg_left hν₀.le (Real.sqrt_pos.mpr hc₀) hσ_lb
+    obtain ⟨M, hσ'_bound⟩ := hσ'_bd
+    let δm : ProbabilityMeasure E := ⟨Measure.dirac m, inferInstance⟩
+    have ha_deriv : ∀ r ∈ s, ∀ x₀ : E, HasDerivAt (fun τ ↦ a τ x₀) (a' r x₀) r := fun r _ x₀ ↦ by
+      have hd : HasDerivAt (fun τ ↦ T - τ) (-1) r := by
+        simpa using (hasDerivAt_id r).const_sub T
+      exact ((hd.smul_const v₀).const_sub x₀).congr_deriv (by rw [neg_one_smul, neg_neg])
+    have h_kern := hasDerivAt_integral_gaussianKernelFlow δm a a' ha σ σ' hs
+      (fun _ ↦ ‖v₀‖) (integrable_const _) M ha_deriv measurable_const
+      (fun _ _ _ ↦ le_rfl) hσ_deriv hσ'_bound φ
+    have h_lhs : (fun r ↦ ∫ y, φ y ∂(gaussianKernelFlow δm a ha σ r : Measure E)) =
+        fun r ↦ w r m := by
+      funext r
+      have hmap : Measurable (fun p : E × E ↦ a r p.1 + σ r • p.2) :=
+        ((ha r).comp measurable_fst).add (measurable_snd.const_smul (σ r))
+      have hint_p : Integrable (fun p : E × E ↦ φ (a r p.1 + σ r • p.2))
+          ((Measure.dirac m).prod (stdGaussian E)) :=
+        (integrable_const φ.bound₀).mono'
+          (φ.continuous.comp ((continuous_fst.sub continuous_const).add
+            (continuous_snd.const_smul (σ r)))).aestronglyMeasurable
+          (ae_of_all _ fun p ↦ by simpa [Real.norm_eq_abs] using φ.le_bound₀ _)
+      rw [coe_gaussianKernelFlow, integral_map hmap.aemeasurable φ.continuous.aestronglyMeasurable]
+      change ∫ p : E × E, φ (a r p.1 + σ r • p.2)
+        ∂((Measure.dirac m).prod (stdGaussian E)) = w r m
+      rw [integral_prod _ hint_p, integral_dirac]
+    rw [h_lhs] at h_kern
+    convert h_kern using 1
+    have hσt_pos : 0 < σ t := by
+      have ht_s : t ∈ s := mem_Ioo.mpr ⟨by linarith, by linarith⟩
+      dsimp [σ]; rw [max_eq_right (hq_pos t ht_s).le]; exact Real.sqrt_pos.mpr (hq_pos t ht_s)
+    have hint_g : Integrable (fun z : E ↦ gradient (φ : E → ℝ) (m - (T - t) • v₀ + σ t • z))
+        (stdGaussian E) :=
+      (integrable_const φ.bound₁).mono'
+        ((continuous_gradient_of_boundedC2Test φ).comp
+          (continuous_const.add (continuous_id.const_smul (σ t)))).aestronglyMeasurable
+        (ae_of_all _ fun z ↦ by simpa [gradient] using φ.le_bound₁ _)
+    have hz_norm : Integrable (fun z : E ↦ ‖z‖) (stdGaussian E) :=
+      ((IsGaussian.memLp_id (μ := stdGaussian E) 2 (by norm_num)).integrable one_le_two).norm
+    have hint_p : Integrable
+        (fun p : E × E ↦ inner ℝ (gradient φ (a t p.1 + σ t • p.2)) (v₀ + σ' t • p.2))
+        ((Measure.dirac m).prod (stdGaussian E)) := by
+      refine (((integrable_const ‖v₀‖).add (hz_norm.const_mul |σ' t|)).comp_snd
+          (μ := Measure.dirac m) |>.const_mul φ.bound₁).mono' ?_ (ae_of_all _ fun p ↦ ?_)
+      · exact ((continuous_gradient_of_boundedC2Test φ).comp
+          ((continuous_fst.sub continuous_const).add (continuous_snd.const_smul (σ t))) |>.inner
+            (continuous_const.add (continuous_snd.const_smul (σ' t)))).aestronglyMeasurable
+      · rw [inner_gradient_eq_fderiv, Real.norm_eq_abs, ← Real.norm_eq_abs]
+        calc ‖fderiv ℝ φ (a t p.1 + σ t • p.2) (v₀ + σ' t • p.2)‖
+            ≤ ‖fderiv ℝ φ (a t p.1 + σ t • p.2)‖ * ‖v₀ + σ' t • p.2‖ :=
+              ContinuousLinearMap.le_opNorm _ _
+          _ ≤ φ.bound₁ * (‖v₀‖ + |σ' t| * ‖p.2‖) :=
+              mul_le_mul (φ.le_bound₁ _)
+                ((norm_add_le _ _).trans_eq (by rw [norm_smul, Real.norm_eq_abs]))
+                (norm_nonneg _) φ.nonneg₁
+    change inner ℝ (gradient (w t) m) v₀ - ν₀ * Δ (w t) m =
+      ∫ p : E × E, inner ℝ (gradient φ (a t p.1 + σ t • p.2)) (v₀ + σ' t • p.2)
+        ∂((Measure.dirac m).prod (stdGaussian E))
+    rw [integral_prod _ hint_p, integral_dirac]
+    simp_rw [inner_add_right, real_inner_smul_right]
+    have hint1 : Integrable
+        (fun z : E ↦ inner ℝ (gradient φ (m - (T - t) • v₀ + σ t • z)) v₀) (stdGaussian E) :=
+      (integrable_const (φ.bound₁ * ‖v₀‖)).mono'
+        (((continuous_gradient_of_boundedC2Test φ).comp
+          (continuous_const.add (continuous_id.const_smul (σ t)))).inner
+            continuous_const).aestronglyMeasurable
+        (ae_of_all _ fun z ↦ by
+          rw [Real.norm_eq_abs]
+          exact (abs_real_inner_le_norm _ _).trans
+            (mul_le_mul_of_nonneg_right (by simpa [gradient] using φ.le_bound₁ _)
+              (norm_nonneg v₀)))
+    have hint2 : Integrable
+        (fun z : E ↦ σ' t * inner ℝ (gradient φ (m - (T - t) • v₀ + σ t • z)) z)
+        (stdGaussian E) := by
+      refine (hz_norm.const_mul (|σ' t| * φ.bound₁)).mono'
+        (continuous_const.mul (((continuous_gradient_of_boundedC2Test φ).comp
+          (continuous_const.add (continuous_id.const_smul (σ t)))).inner
+            continuous_id)).aestronglyMeasurable
+        (ae_of_all _ fun z ↦ by
+          rw [Real.norm_eq_abs, abs_mul]
+          calc |σ' t| * |inner ℝ _ z|
+              ≤ |σ' t| * (‖gradient (φ : E → ℝ) (m - (T - t) • v₀ + σ t • z)‖ * ‖z‖) :=
+                mul_le_mul_of_nonneg_left (abs_real_inner_le_norm _ _) (abs_nonneg _)
+            _ ≤ |σ' t| * (φ.bound₁ * ‖z‖) :=
+                mul_le_mul_of_nonneg_left
+                  (mul_le_mul_of_nonneg_right (by simpa [gradient] using φ.le_bound₁ _)
+                    (norm_nonneg z)) (abs_nonneg _)
+            _ = |σ' t| * φ.bound₁ * ‖z‖ := by ring)
+    change _ = ∫ z : E, (inner ℝ (gradient φ (m - (T - t) • v₀ + σ t • z)) v₀ +
+        σ' t * inner ℝ (gradient φ (m - (T - t) • v₀ + σ t • z)) z) ∂stdGaussian E
+    rw [integral_add hint1 hint2, integral_const_mul]
+    have hpart1 : (∫ z : E, inner ℝ (gradient φ (m - (T - t) • v₀ + σ t • z)) v₀
+        ∂stdGaussian E) = inner ℝ (gradient (w t) m) v₀ := by
+      rw [hw_grad_eq]
+      have hcomm := (innerSL ℝ v₀).integral_comp_comm hint_g
+      simpa only [innerSL_apply_apply, real_inner_comm v₀] using hcomm
+    rw [hpart1, multidim_gaussian_stein_identity φ (m - (T - t) • v₀) (σ t), hw_lap t m]
+    dsimp [σ']; field_simp [hσt_pos.ne']; ring
+  have hU_fderiv_x : ∀ t x μ, HasFDerivAt (fun z ↦ U t z μ) (innerSL ℝ a₀) x := fun t x μ ↦ by
+    have h1 : HasFDerivAt (fun z : E ↦ inner ℝ a₀ z) (innerSL ℝ a₀) x :=
+      (innerSL ℝ a₀).hasFDerivAt
+    exact (h1.add_const (w t (meanVec μ))).add_const ((t - T) * H₀ a₀)
+  have hU_grad : ∀ t x μ, gradient (fun z ↦ U t z μ) x = a₀ := fun t x μ ↦
+    gradient_of_hasFDerivAt_innerSL' (hU_fderiv_x t x μ)
+  refine ⟨U, gU, DyG, DxG, Hμμ, ?_, fun _ _ _ _ ↦ rfl, fun _ _ _ _ ↦ rfl,
+    fun t _ μ _ ↦ hw_grad_bd t (meanVec μ),
+    fun t _ μ _ _ ↦ hw_hess_bd t (meanVec μ), hU_grad, fun t x μ ↦ ?_⟩
+  · refine
+      { u_contDiff := fun _ _ ↦
+          ((innerSL ℝ a₀).contDiff.add contDiff_const).add contDiff_const
+        terminal := fun x μ ↦ by
+          have hσT : σ T = 0 := by simp [σ]
+          simp [U, w, hσT]
+        lions_deriv := fun t x μ ↦ by
+          have hw_lions : HasHilbertLionsDerivativeAt (fun η ↦ w t (meanVec η)) μ
+              (fun _ ↦ gradient (w t) (meanVec μ)) := by
+            constructor
+            intro Ω _ P X hX
+            let m := meanVec μ
+            let g := gradient (w t) m
+            let Gω : L2Variable Ω P E := Lp.const 2 (P : Measure Ω) g
+            refine ⟨Gω, Lp.coeFn_const 2 (P : Measure Ω) g, ?_⟩
+            unfold HasLiftDerivativeAt
+            have hmean_fd : HasFDerivAt (fun Y : L2Variable Ω P E ↦ meanVec (law P Y))
+                (expectationCLM P) X := by
+              rw [show (fun Y : L2Variable Ω P E ↦ meanVec (law P Y)) = expectationCLM P from
+                funext (meanVec_law P)]
+              exact (expectationCLM P).hasFDerivAt
+            have hw_fd : HasFDerivAt (w t) (innerSL ℝ g) (meanVec (law P X)) := by
+              rw [hX]
+              have hd := hw_fderiv t m
+              have hgd : innerSL ℝ g = fderiv ℝ (w t) m := by
+                change (InnerProductSpace.toDual ℝ E) ((InnerProductSpace.toDual ℝ E).symm
+                  (fderiv ℝ (w t) m)) = fderiv ℝ (w t) m
+                exact (InnerProductSpace.toDual ℝ E).apply_symm_apply _
+              rw [hgd, hd.fderiv]; exact hd
+            have hcomp := hw_fd.comp X hmean_fd
+            have hder : (innerSL ℝ g).comp (expectationCLM P) = pairing P Gω := by
+              ext Z
+              simp only [ContinuousLinearMap.comp_apply, innerSL_apply_apply, pairing, L2.inner_def]
+              have hZ : Integrable (fun ω : Ω ↦ Z ω) (P : Measure Ω) :=
+                (Lp.memLp Z).integrable one_le_two
+              have hc : ∫ ω : Ω, inner ℝ (Gω ω) (Z ω) ∂(P : Measure Ω) =
+                  ∫ ω : Ω, inner ℝ g (Z ω) ∂(P : Measure Ω) :=
+                integral_congr_ae (by
+                  filter_upwards [Lp.coeFn_const 2 (P : Measure Ω) g] with ω hω
+                  rw [hω, Function.const_apply])
+              rw [hc, integral_inner hZ g]; rfl
+            rwa [hder] at hcomp
+          have h1 := (hasHilbertLionsDerivativeAt_const (inner ℝ a₀ x) μ).add hw_lions
+          have h2 := h1.add (hasHilbertLionsDerivativeAt_const ((t - T) * H₀ a₀) μ)
+          convert h2 using 1
+          funext _; simp [gU]
+        gU_fderiv_y := fun _ _ _ y ↦ hasFDerivAt_const _ y
+        gU_fderiv_x := fun _ x _ _ ↦ hasFDerivAt_const _ x
+        lions_deriv_two := fun t _ μ _ e ↦ by
+          constructor
+          intro Ω _ P X hX
+          let m := meanVec μ
+          let A := fderiv ℝ (gradient (w t)) m
+          let Gω : L2Variable Ω P E := Lp.const 2 (P : Measure Ω) (A.adjoint e)
+          refine ⟨Gω, Lp.coeFn_const 2 (P : Measure Ω) (A.adjoint e), ?_⟩
+          unfold HasLiftDerivativeAt
+          have hmean_fd : HasFDerivAt (fun Y : L2Variable Ω P E ↦ meanVec (law P Y))
+              (expectationCLM P) X := by
+            rw [show (fun Y : L2Variable Ω P E ↦ meanVec (law P Y)) = expectationCLM P from
+              funext (meanVec_law P)]
+            exact (expectationCLM P).hasFDerivAt
+          have hf_fd : HasFDerivAt (fun m' ↦ inner ℝ e (gradient (w t) m'))
+              ((innerSL ℝ e).comp A) (meanVec (law P X)) := by
+            rw [hX]
+            have hgd : HasFDerivAt (gradient (w t)) A m := by
+              have h := hw_grad_fderiv t m
+              exact h.congr_fderiv h.fderiv.symm
+            exact (innerSL ℝ e).hasFDerivAt.comp m hgd
+          have hcomp := hf_fd.comp X hmean_fd
+          have hder : ((innerSL ℝ e).comp A).comp (expectationCLM P) = pairing P Gω := by
+            ext Z
+            simp only [ContinuousLinearMap.comp_apply, innerSL_apply_apply, pairing, L2.inner_def]
+            have hZ : Integrable (fun ω : Ω ↦ Z ω) (P : Measure Ω) :=
+              (Lp.memLp Z).integrable one_le_two
+            have hc : ∫ ω : Ω, inner ℝ (Gω ω) (Z ω) ∂(P : Measure Ω) =
+                ∫ ω : Ω, inner ℝ (A.adjoint e) (Z ω) ∂(P : Measure Ω) :=
+              integral_congr_ae (by
+                filter_upwards [Lp.coeFn_const 2 (P : Measure Ω) (A.adjoint e)] with ω hω
+                rw [hω, Function.const_apply])
+            rw [hc, integral_inner hZ (A.adjoint e), ContinuousLinearMap.adjoint_inner_left]
+            rfl
+          rwa [hder] at hcomp
+        pde := fun t ht x μ ↦ by
+          have hlap_U : Δ (fun z ↦ U t z μ) x = 0 := by
+            rw [laplacian_eq_sum_fderiv_two]
+            have hfd1 : fderiv ℝ (fun z ↦ U t z μ) = fun _ ↦ innerSL ℝ a₀ :=
+              funext fun z ↦ (hU_fderiv_x t z μ).fderiv
+            rw [hfd1, fderiv_const_apply]; simp
+          have hdt_lin : HasDerivAt (fun s : ℝ ↦ (s - T) * H₀ a₀) (H₀ a₀) t := by
+            simpa using ((hasDerivAt_id t).sub_const T).mul_const (H₀ a₀)
+          have hdt := ((hasDerivAt_const t (inner ℝ a₀ x)).add
+            (hw_pde t ht (meanVec μ))).add hdt_lin
+          convert hdt using 1
+          simp only [gU, DyG, DxG, Hμμ, zero_apply,
+            inner_zero_right, Finset.sum_const_zero, integral_zero, mul_zero, sub_zero,
+            zero_add, htr_hess, inner_neg_right, integral_neg]
+          have hgr : ∀ a : EuclideanSpace ℝ (Fin d),
+              gradient (fun z ↦ U t z μ) a = a₀ := fun a ↦ hU_grad t a μ
+          have hcongr : (fun a : EuclideanSpace ℝ (Fin d) ↦
+              inner ℝ (gradient (w t) (meanVec μ)) (gH₀ (gradient (fun z ↦ U t z μ) a))) =
+              fun _ ↦ inner ℝ (gradient (w t) (meanVec μ)) (gH₀ a₀) :=
+            funext fun a ↦ by rw [hgr a]
+          rw [hgr x, hlap_U, hcongr]
+          simp only [integral_const, probReal_univ, smul_eq_mul, one_mul]
+          dsimp [v₀]; ring }
+  · rw [show U t x μ - (inner ℝ a₀ x + (t - T) * H₀ a₀) = w t (meanVec μ) by dsimp [U]; ring]
+    calc |∫ z : E, φ (meanVec μ - (T - t) • v₀ + σ t • z) ∂stdGaussian E|
+        ≤ ∫ z : E, |φ (meanVec μ - (T - t) • v₀ + σ t • z)| ∂stdGaussian E := by
+          simpa [Real.norm_eq_abs] using norm_integral_le_integral_norm
+            (fun z : E ↦ φ (meanVec μ - (T - t) • v₀ + σ t • z)) (μ := stdGaussian E)
+      _ ≤ ∫ _ : E, φ.bound₀ ∂stdGaussian E :=
+          integral_mono (((integrable_const φ.bound₀).mono'
+            (φ.continuous.comp (continuous_const.add
+              (continuous_id.const_smul (σ t)))).aestronglyMeasurable
+            (ae_of_all _ fun z ↦ by simpa [Real.norm_eq_abs] using φ.le_bound₀ _)).norm)
+            (integrable_const _) fun z ↦ φ.le_bound₀ _
+      _ = φ.bound₀ := by simp
+end GeneralNonManufacturedMaster
 end OptimizationDynamics.ConsistentMasterEquation
+

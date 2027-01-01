@@ -13,9 +13,9 @@ Verifies exact Walsh–Fourier values and theorem instantiations on:
 1. Dictator `dictator n x := if x 0 then -1 else 1` (`Var = 1`, `Inf_0 = 1`, `Inf_i = 0` for
    `i ≠ 0`), checking `kkl_max_influence` and `talagrand_variance_ineq_bool`.
 2. Parity `walshChar Finset.univ` on `Fin 3 → Bool` (`Var = 1`, `Inf_i = 1`, `I = 3`), checking
-   `boolean_poincare`, `kkl_max_influence`, and `friedgut_junta_theorem_bool`.
+   `boolean_poincare`, `kkl_max_influence`, and `friedgut_junta_bool`.
 3. 3-variable majority `maj3` (`Var = 1`, `Inf_i = 1 / 2`, `I = 3 / 2`), checking
-   `talagrand_variance_ineq_bool`, `kkl_max_influence`, and `friedgut_junta_theorem_bool`.
+   `talagrand_variance_ineq_bool`, `kkl_max_influence`, and `friedgut_junta_bool`.
 4. Non-Boolean `L¹–L²` Talagrand bound on `sumBool3 x := ∑ i : Fin 3, if x i then 1 else 0`.
 -/
 
@@ -219,7 +219,7 @@ theorem maj3_kkl_and_friedgut :
       (uniformBoolPi 3).real {x | maj3 x ≠ h x} ≤ 1 / 4 ∧
       (J.card : ℝ) ≤ Real.exp (22 * totalInfluence 3 maj3 / (1 / 4))) :=
   ⟨kkl_max_influence (by norm_num) maj3_abs_eq_one,
-   friedgut_junta_theorem_bool maj3_abs_eq_one (by norm_num)⟩
+   friedgut_junta_bool maj3_abs_eq_one (by norm_num)⟩
 
 /-- General non-Boolean `L¹–L²` Talagrand instantiation on `f(x) = x₀ + x₁ + x₂`. -/
 theorem sumBool3_talagrand :

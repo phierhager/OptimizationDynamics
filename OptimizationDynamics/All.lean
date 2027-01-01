@@ -1783,3 +1783,5 @@ public import OptimizationDynamics.VI.WeakExistence
 This import includes every reusable module, including the specialized convergence
 and application areas. For the default API, import `OptimizationDynamics`.
 -/
+
+set_option linter.style.longFile 1800

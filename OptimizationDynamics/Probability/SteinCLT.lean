@@ -15,10 +15,9 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 /-! # Stein's Method: Quantitative `O(1/√n)` CLT and Stein–Chen Poisson Approximation
 
 Formalizes Stein's method for normal approximation and the Stein–Chen / Le Cam inequality for
-Poisson approximation ([kallenberg2021]; [karatzasshreve1991]; Stein 1972/1986; Chen 1975;
-Barbour–Holst–Janson 1992; Chen–Goldstein–Shao 2011 — *note: `stein1972`, `stein1986`,
-`chen1975`, `barbourholstjanson1992`, and `chengoldsteinshao2011` are not yet in
-`docs/references.bib`*):
+Poisson approximation ([kallenberg2021]; [karatzasshreve1991]; [chengoldsteinshao2011];
+Stein 1972/1986; Chen 1975; Barbour–Holst–Janson 1992 — *note: `stein1972`, `stein1986`,
+`chen1975`, and `barbourholstjanson1992` are not yet in `docs/references.bib`*):
 
 1. **Stein's lemma & exact Stein ODE solution:**
    - `stein_lemma_gaussian`: `∫ (f' x - x f x) ∂N(0, 1) = 0` under exponential growth.

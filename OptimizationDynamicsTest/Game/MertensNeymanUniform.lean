@@ -73,4 +73,75 @@ theorem vigeral_tv_ge_ten :
   have h := (vigeral_unbounded_variation 100).2
   norm_num at h; exact h
 
+/-- Concrete Tarski–Seidenberg QE check: `∃ y, y^2 + c = 0` is quantifier-free definable. -/
+theorem qe_quadratic_definable :
+    ∃ ψ : SAFormula 1, ∀ c : ℝ,
+      ψ.eval ![c] ↔ c ≤ 0 := by
+  let φ : SAFormula 2 := .zero (MvPolynomial.X 0 ^ 2 + MvPolynomial.X 1)
+  obtain ⟨ψ, hψ⟩ := tarski_seidenberg_qe_step φ
+  refine ⟨ψ, fun c ↦ (hψ ![c]).trans ?_⟩
+  constructor
+  · rintro ⟨y, hy⟩
+    have : y ^ 2 + c = 0 := by simpa [φ, SAFormula.eval] using hy
+    nlinarith
+  · intro hc
+    refine ⟨Real.sqrt (-c), ?_⟩
+    simp only [φ, SAFormula.eval, map_add, map_pow, MvPolynomial.eval_X, Fin.cons_zero,
+      Fin.cons_one, Matrix.cons_val_zero]
+    rw [Real.sq_sqrt (by linarith)]; ring
+
+/-- Concrete 2-state, 2-action asymmetric stochastic game with genuine state transitions. -/
+noncomputable def testStochGame :
+    OptimizationDynamics.Game.Stochastic.MertensNeymanE2E.StochGame (Fin 2) (Fin 2) (Fin 2) where
+  reward s a b := if s = 0 then (if a = b then 1 else 0) else (if a = b then 0 else 2)
+  trans s a b s' :=
+    if s = 0 then (if a = 0 ∧ b = 0 then (if s' = 1 then 1 else 0) else (if s' = 0 then 1 else 0))
+    else (if s' = 0 then 1 / 2 else 1 / 2)
+  trans_nonneg _ _ _ _ := by split_ifs <;> norm_num
+  trans_sum s a b := by
+    fin_cases s <;> fin_cases a <;> fin_cases b <;> simp
+
+/-- Unconditional algebraicity of `discVal testStochGame · s` on `(0, 1)` (zero `halg`!). -/
+theorem testStochGame_algebraic (s : Fin 2) :
+    ∃ P : ℝ[X][X], P ≠ 0 ∧ ∀ l ∈ Set.Ioo (0 : ℝ) 1,
+      bivEval P l (OptimizationDynamics.Game.Stochastic.MertensNeymanE2E.discVal
+        testStochGame l s) = 0 :=
+  discVal_algebraic testStochGame s
+
+/-- Unconditional Bewley–Kohlberg (1976) Puiseux Hölder & TV bound on `testStochGame`. -/
+theorem testStochGame_puiseux (s : Fin 2) :
+    ∃ (vStar : ℝ) (K : ℕ) (C δ : ℝ),
+      1 ≤ K ∧ 0 ≤ C ∧ 0 < δ ∧ δ ≤ 1 ∧
+      Tendsto (fun l ↦ OptimizationDynamics.Game.Stochastic.MertensNeymanE2E.discVal
+        testStochGame l s) (𝓝[>] 0) (𝓝 vStar) := by
+  obtain ⟨vStar, K, C, δ, hK, hC, hδ, hδ1, htend, _, _⟩ := discVal_puiseux_holder testStochGame s
+  exact ⟨vStar, K, C, δ, hK, hC, hδ, hδ1, htend⟩
+
+/-- Unconditional Mertens–Neyman (1981) uniform value existence on `testStochGame`
+(zero `halg`, zero `hpuiseux`, zero `hshap`, zero `hvar`!). -/
+theorem testStochGame_mn_unconditional :
+    let G := testStochGame
+    ∃ vStar : Fin 2 → ℝ,
+      (∀ s : Fin 2, Tendsto (fun l ↦
+        OptimizationDynamics.Game.Stochastic.MertensNeymanE2E.discVal G l s)
+        (𝓝[>] 0) (𝓝 (vStar s))) ∧
+      (∀ ε : ℝ, 0 < ε →
+        ∃ σ : OptimizationDynamics.Game.Stochastic.MertensNeymanE2E.HistStrat
+          (Fin 2) (Fin 2) (Fin 2) (Fin 2), ∃ N₁ : ℕ,
+        ∀ n ≥ N₁,
+        ∀ τ : OptimizationDynamics.Game.Stochastic.MertensNeymanE2E.HistStrat
+          (Fin 2) (Fin 2) (Fin 2) (Fin 2), ∀ s₀ : Fin 2,
+          vStar s₀ - ε ≤
+            OptimizationDynamics.Game.Stochastic.MertensNeymanE2E.gameTreeExpect
+              G σ τ n [] s₀ / n) ∧
+      (∀ ε : ℝ, 0 < ε →
+        ∃ τ : OptimizationDynamics.Game.Stochastic.MertensNeymanE2E.HistStrat
+          (Fin 2) (Fin 2) (Fin 2) (Fin 2), ∃ N₂ : ℕ,
+        ∀ n ≥ N₂,
+        ∀ σ : OptimizationDynamics.Game.Stochastic.MertensNeymanE2E.HistStrat
+          (Fin 2) (Fin 2) (Fin 2) (Fin 2), ∀ s₀ : Fin 2,
+          OptimizationDynamics.Game.Stochastic.MertensNeymanE2E.gameTreeExpect
+            G σ τ n [] s₀ / n ≤ vStar s₀ + ε) :=
+  mertens_neyman_uniform_value_unconditional testStochGame
+
 end OptimizationDynamics.Test.Game.Stochastic.MertensNeyman

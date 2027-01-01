@@ -33,9 +33,9 @@ in the complex Fourier sine energy coordinates
 
 ## References
 
-* [lions1979] provides classical PDE control context; canonical references for 1D wave
-  observability and HUM (`lions1988`, `tucsnak2009`, `komornik1994`, `ingham1936`) are pending
-  addition to `docs/references.bib`.
+* [lions1979] provides classical PDE control context; [lions1988] and [komornik1994] are the
+  canonical references for 1D wave observability and HUM (`tucsnak2009`, `ingham1936` are pending
+  addition to `docs/references.bib`).
 -/
 
 @[expose] public section

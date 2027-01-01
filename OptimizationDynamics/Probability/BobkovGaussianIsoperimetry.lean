@@ -692,7 +692,7 @@ private lemma cdf_diff_mul_inv_pdf_ge {u v : ℝ} (huv : u ≤ v) :
 for all `a, b ∈ [0, 1]`,
 `I((a + b) / 2) ≤ (√(I(a)² + ((a - b) / 2)²) + √(I(b)² + ((a - b) / 2)²)) / 2`. -/
 @[main_result, cite bobkov1997
-  "Chapter 27 (Bobkov two-point isoperimetric inequality)" (relation := adapted)]
+  "Lemma 2.1 (Two-point functional isoperimetric inequality)" (relation := adapted)]
 theorem bobkov_two_point_ineq {a b : ℝ} (ha : a ∈ Set.Icc (0 : ℝ) 1)
     (hb : b ∈ Set.Icc (0 : ℝ) 1) :
     gaussIsoProfile ((a + b) / 2) ≤
@@ -916,7 +916,7 @@ private lemma minkowski_r2_integral {α : Type*} [MeasurableSpace α] (μ : Meas
 for all `n : ℕ` and all `f : (Fin n → Bool) → [0, 1]`,
 `I(𝔼 f) ≤ 𝔼[√(I(f)² + ∑_i (D_i f)²)]`. -/
 @[main_result, cite bobkov1997
-  "Chapter 27 (Bobkov isoperimetric inequality on the discrete hypercube)" (relation := adapted)]
+  "Theorem 2.1 (Discrete hypercube functional isoperimetric inequality)" (relation := adapted)]
 theorem bobkov_hypercube_ineq : ∀ (n : ℕ) {f : (Fin n → Bool) → ℝ},
     (∀ x, f x ∈ Set.Icc (0 : ℝ) 1) →
     gaussIsoProfile (∫ x, f x ∂(uniformBoolPi n)) ≤
@@ -1038,7 +1038,7 @@ open Classical in
 /-- **Bobkov (1997) Discrete Hypercube Set Isoperimetry:** for any `A : Set (Fin n → Bool)`,
 `I(μ_n(A)) ≤ (1 / 2) * 𝔼[√(deg_A(x))]` where `deg_A(x)` is the number of disagreeing neighbors. -/
 @[main_result, cite bobkov1997
-  "Chapter 27 (Bobkov discrete hypercube set isoperimetry)" (relation := adapted)]
+  "Corollary 2.1 (Discrete hypercube set isoperimetry)" (relation := adapted)]
 theorem bobkov_hypercube_set_isoperimetry {n : ℕ} (A : Set (Fin n → Bool)) :
     gaussIsoProfile ((uniformBoolPi n).real A) ≤
       (1 / 2) * ∫ x, Real.sqrt ((Finset.univ.filter
@@ -2247,7 +2247,7 @@ theorem bobkov_gaussian_functional_ineq_Ioo : ∀ (d : ℕ) {f : (Fin d → ℝ)
 `[0, 1]`-valued `f` with bounded coordinate first and second derivatives:
 `I(∫ f ∂γ_d) ≤ ∫ √(I(f)² + ‖∇f‖₂²) ∂γ_d`. -/
 @[main_result, cite bobkov1997
-  "Chapter 27 (Bobkov functional Gaussian isoperimetric inequality)" (relation := adapted)]
+  "Theorem 1.1 (Gaussian functional isoperimetric inequality)" (relation := adapted)]
 theorem bobkov_gaussian_functional_ineq (d : ℕ) {f : (Fin d → ℝ) → ℝ}
     {f' f'' : Fin d → (Fin d → ℝ) → ℝ} (hfm : Measurable f)
     (hfd : ∀ i x, HasDerivAt (fun y ↦ f (Function.update x i y)) (f' i x) (x i))
@@ -3481,7 +3481,7 @@ set_option maxHeartbeats 600000 in
 for all `d : ℕ`, all `A : Set (Fin d → ℝ)` with `0 < γ_d.real A < 1`, and all `r ≥ 0`,
 `Φ(Φ⁻¹(γ_d(A)) + r) ≤ γ_d(A^r)` where `A^r = {x | ∃ y ∈ A, euclDist x y ≤ r}`. -/
 @[main_result, cite borell1975
-  "Chapter 27 (Borell–Sudakov–Tsirelson Gaussian isoperimetric inequality)" (relation := adapted)]
+  "Theorem 2.1 (Gaussian isoperimetric inequality)" (relation := adapted)]
 theorem gaussian_isoperimetry_halfspace (d : ℕ) {A : Set (Fin d → ℝ)} (hAm : MeasurableSet A)
     (hA_lo : 0 < (gaussianRealPi d).real A) (hA_hi : (gaussianRealPi d).real A < 1)
     {r : ℝ} (hr : 0 ≤ r) :
@@ -4116,7 +4116,7 @@ theorem bobkov_gaussian_functional_ineq_lipschitz (d : ℕ) {f : (Fin d → ℝ)
 for any `L`-Lipschitz `f : (Fin d → ℝ) → ℝ` (`L > 0`) with median `m` (`γ_d({f ≤ m}) ≥ 1 / 2`)
 and any `r ≥ 0`, `γ_d({f > m + r}) ≤ 1 - Φ(r / L)`. -/
 @[main_result, cite sudakovtsirelson1974
-  "Chapter 27 (Gaussian concentration for Lipschitz functions)" (relation := adapted)]
+  "Gaussian concentration for Lipschitz functions" (relation := adapted)]
 theorem gaussian_lipschitz_concentration (d : ℕ) {f : (Fin d → ℝ) → ℝ} {L m r : ℝ}
     (hL : 0 < L) (hr : 0 ≤ r)
     (hlip : ∀ x y, |f x - f y| ≤ L * euclDist x y)

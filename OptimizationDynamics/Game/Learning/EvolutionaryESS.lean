@@ -36,7 +36,7 @@ formalize the core theorems of **Hofbauer–Sigmund (1998)** and **Sandholm (201
      `KL(p* ‖ x(t)) = KL(p* ‖ x(0))` for all `t ∈ ℝ`.
    - `skew_replicator_not_tendsto`: no non-equilibrium interior orbit converges to `p*`.
 5. **Fisher's fundamental theorem of natural selection**:
-   - `fisher_fundamental_theorem`: for symmetric `Aᵀ = A`,
+   - `fisher_natural_selection`: for symmetric `Aᵀ = A`,
      `(d/dt) (x(t)ᵀ A x(t)) = 2 * ∑_i x_i(t) ((A x(t))_i - x(t)ᵀ A x(t))² ≥ 0`.
 
 ## References
@@ -489,7 +489,7 @@ theorem skew_replicator_not_tendsto {A : Matrix ι ι ℝ} (hskew : Aᵀ = -A)
 for any symmetric payoff matrix `Aᵀ = A`, the mean fitness `f(t) = x(t)ᵀ A x(t)` along a
 replicator orbit on `Δ(ι)` satisfies `(d/dt) f(t) = 2 * Var_{x(t)}(A x(t)) ≥ 0`! -/
 @[main_result, folklore]
-theorem fisher_fundamental_theorem {A : Matrix ι ι ℝ} (hsym : Aᵀ = A)
+theorem fisher_natural_selection {A : Matrix ι ι ℝ} (hsym : Aᵀ = A)
     {x : ℝ → ι → ℝ} (hx : IsReplicatorOrbit A x) (hx0_mem : x 0 ∈ simplex ι)
     (t : ℝ) (hx_nn : ∀ i, 0 ≤ x t i) :
     let avg : ℝ := symmetricExpectedPayoff A (x t) (x t)

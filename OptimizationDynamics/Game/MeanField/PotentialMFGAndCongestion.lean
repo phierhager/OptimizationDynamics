@@ -61,7 +61,7 @@ noncomputable def bbAction (m w : ℝ) : ℝ := w ^ 2 / (2 * m)
 for all `m₁, m₂ > 0` and `θ ∈ (0, 1)`,
 `θ B(m₁, w₁) + (1 - θ) B(m₂, w₂) - B(θ m₁ + (1 - θ) m₂, θ w₁ + (1 - θ) w₂) =`
 `θ (1 - θ) m₁ m₂ (w₁ / m₁ - w₂ / m₂)² / (2 (θ m₁ + (1 - θ) m₂))`! -/
-@[main_result]
+@[main_result, folklore]
 theorem benamou_brenier_convex_identity {m₁ m₂ w₁ w₂ θ : ℝ}
     (hm₁ : 0 < m₁) (hm₂ : 0 < m₂) (hmθ : 0 < θ * m₁ + (1 - θ) * m₂) :
     θ * bbAction m₁ w₁ + (1 - θ) * bbAction m₂ w₂ -

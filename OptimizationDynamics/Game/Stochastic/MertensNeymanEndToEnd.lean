@@ -56,9 +56,9 @@ value existence theorem on finite-state, finite-action zero-sum stochastic game 
      the actual game tree!
 
 ## References
-* Existing key in `docs/references.bib`: `shapley1953`.
-* Missing keys for integrator (do not `@[cite]` until added): `mertensneyman1981`,
-  `bewleykohlberg1976`, `sorin2002`.
+* Existing keys in `docs/references.bib`: `shapley1953`, `mertensneyman1981`,
+  `bewleykohlberg1976`.
+* Missing key for integrator (do not `@[cite]` until added): `sorin2002`.
 -/
 
 set_option linter.style.longFile 2000

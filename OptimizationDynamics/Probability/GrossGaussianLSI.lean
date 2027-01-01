@@ -423,7 +423,7 @@ theorem ouSemigroup_integral_eq {t : ℝ} (ht : 0 ≤ t) {g : ℝ → ℝ}
 
 /-- **Gross (1975) 1D Gaussian Log-Sobolev Inequality** (Bakry–Émery OU heat-flow proof). -/
 @[main_result, cite gross1975
-  "Chapter 27 (Gross 1D Gaussian log-Sobolev inequality)" (relation := adapted)]
+  "Theorem 1 (1D Gaussian log-Sobolev inequality)" (relation := adapted)]
 theorem gaussian_gross_lsi_1d {f f' f'' : ℝ → ℝ}
     (hf_d : ∀ x, HasDerivAt f (f' x) x) (hf'_d : ∀ x, HasDerivAt f' (f'' x) x)
     (hf''_m : Measurable f'') {m M C₁ C₂ : ℝ} (hm : 0 < m)
@@ -865,7 +865,7 @@ theorem gaussian_gross_lsi_1d {f f' f'' : ℝ → ℝ}
 
 /-- **Scaled 1D Gross Gaussian LSI** on `gaussianReal 0 v` (`v > 0`): sharp constant `2 * v`. -/
 @[main_result, cite gross1975
-  "Chapter 27 (Scaled 1D Gross Gaussian log-Sobolev inequality)" (relation := adapted)]
+  "Theorem 1 (Scaled 1D Gaussian log-Sobolev inequality)" (relation := adapted)]
 theorem gaussian_gross_lsi_var {v : ℝ≥0} (hv : 0 < v) {f f' f'' : ℝ → ℝ}
     (hf_d : ∀ x, HasDerivAt f (f' x) x) (hf'_d : ∀ x, HasDerivAt f' (f'' x) x)
     (hf''_m : Measurable f'') {m M C₁ C₂ : ℝ} (hm : 0 < m)
@@ -948,7 +948,7 @@ private lemma measurePreserving_update_pi {d : ℕ} (μ : Fin d → Measure ℝ)
 
 /-- **Dimension-free `d`-D Gross (1975) Gaussian Log-Sobolev Inequality** (ALL `d : ℕ`, `v > 0`). -/
 @[main_result, cite gross1975
-  "Chapter 27 (Dimension-free d-dimensional Gross Gaussian log-Sobolev inequality)"
+  "Theorem 1 (Dimension-free d-dimensional Gaussian log-Sobolev inequality)"
   (relation := adapted)]
 theorem gaussian_gross_lsi_pi (d : ℕ) {v : ℝ≥0} (hv : 0 < v)
     {f : (Fin d → ℝ) → ℝ} (hf_m : Measurable f)
@@ -1127,7 +1127,7 @@ private lemma gaussian_exp_lsi {d : ℕ} {v : ℝ≥0} (hv : 0 < v)
 
 /-- **Dimension-free Borell–TIS Gaussian concentration tail inequality** (ALL `d : ℕ`, `v > 0`). -/
 @[main_result, cite gross1975
-  "Chapter 27 (Dimension-free Borell–TIS Gaussian concentration inequality)"
+  "Borell–TIS Gaussian concentration (consequence of Theorem 1)"
   (relation := adapted)]
 theorem gaussian_concentration_tail (d : ℕ) {v : ℝ≥0} (hv : 0 < v)
     {g : (Fin d → ℝ) → ℝ} (hg_m : Measurable g)
@@ -1145,7 +1145,7 @@ theorem gaussian_concentration_tail (d : ℕ) {v : ℝ≥0} (hv : 0 < v)
 
 /-- **Dimension-free Gaussian Talagrand `T₁` transport-entropy inequality** (ALL `d : ℕ`). -/
 @[main_result, cite gross1975
-  "Chapter 27 (Dimension-free Gaussian Talagrand T₁ inequality)" (relation := adapted)]
+  "Gaussian Talagrand T₁ inequality (consequence of Theorem 1)" (relation := adapted)]
 theorem gaussian_talagrand_t1 (d : ℕ) {v : ℝ≥0} (hv : 0 < v)
     {ν : Measure (Fin d → ℝ)} [IsProbabilityMeasure ν]
     {g : (Fin d → ℝ) → ℝ} (hg_m : Measurable g)
@@ -1231,7 +1231,7 @@ private lemma poincare_scalar_lb {t : ℝ} (ht : |t| ≤ 1 / 2) :
 
 /-- **Dimension-free `d`-D Gaussian Poincaré inequality** (sharp constant `v`, ALL `d : ℕ`). -/
 @[main_result, cite gross1975
-  "Chapter 27 (Dimension-free Gaussian Poincaré inequality)" (relation := adapted)]
+  "Gaussian Poincaré inequality (consequence of Theorem 1)" (relation := adapted)]
 theorem gaussian_poincare_pi (d : ℕ) {v : ℝ≥0} (hv : 0 < v)
     {g : (Fin d → ℝ) → ℝ} (hg_m : Measurable g)
     {g' g'' : Fin d → (Fin d → ℝ) → ℝ}

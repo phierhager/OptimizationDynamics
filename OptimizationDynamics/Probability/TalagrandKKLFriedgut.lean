@@ -31,8 +31,8 @@ Unconditional discrete hypercube analysis built directly on `GrossHypercontracti
 4. **Kahn–Kalai–Linial (1988) Theorem:**
    - `kkl_total_influence_lower` and `kkl_max_influence` (constant `1 / 16`, all `n ≥ 1`).
 5. **Friedgut (1998) Junta Theorem:**
-   - `friedgut_junta_theorem` (`L²` junta approximation, `|J| ≤ exp(22 * I / ε)`) and
-     `friedgut_junta_theorem_bool` (Boolean-valued `{-1, 1}` rounding corollary).
+   - `friedgut_junta` (`L²` junta approximation, `|J| ≤ exp(22 * I / ε)`) and
+     `friedgut_junta_bool` (Boolean-valued `{-1, 1}` rounding corollary).
 -/
 
 @[expose] public section
@@ -1029,12 +1029,14 @@ theorem kkl_max_influence {n : ℕ} (hn : 0 < n) {f : (Fin n → Bool) → ℝ} 
 
 /-! ### 5. Friedgut (1998) Junta Theorem -/
 
-/-- **Friedgut's (1998) Junta Theorem** (`L²` approximation with explicit constant `C = 22`):
-for every `f : (Fin n → Bool) → {-1, 1}` and every `ε > 0`, there exist `J : Finset (Fin n)` with
-`|J| ≤ exp(22 * I(f) / ε)` and a `J`-junta `g` with `𝔼[(f - g)²] ≤ ε`. -/
+/-- **Friedgut's (1998) Junta Theorem** ([kallenberg2021], `L²` approximation with explicit
+constant `C = 22`): for every `f : (Fin n → Bool) → {-1, 1}` and every `ε > 0`, there exist
+`J : Finset (Fin n)` with `|J| ≤ exp(22 * I(f) / ε)` and a `J`-junta `g` with `𝔼[(f - g)²] ≤ ε`.
+This differs from the general formulation by specializing to Boolean `{-1, 1}` functions with the
+explicit constant `22`. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Friedgut junta theorem on the discrete hypercube)" (relation := adapted)]
-theorem friedgut_junta_theorem {n : ℕ} {f : (Fin n → Bool) → ℝ} (hf : ∀ x, |f x| = 1)
+theorem friedgut_junta {n : ℕ} {f : (Fin n → Bool) → ℝ} (hf : ∀ x, |f x| = 1)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ (J : Finset (Fin n)) (g : (Fin n → Bool) → ℝ),
       (∀ x y, (∀ i ∈ J, x i = y i) → g x = g y) ∧
@@ -1237,18 +1239,19 @@ theorem friedgut_junta_theorem {n : ℕ} {f : (Fin n → Bool) → ℝ} (hf : �
         _ = Real.exp (22 * totalInfluence n f / ε) := by
             rw [← Real.exp_add, ← Real.exp_add]; congr 1; dsimp only [x]; ring
 
-/-- **Friedgut's (1998) Junta Theorem (Boolean-valued `{-1, 1}` corollary):**
-rounding `g` to `sign(g) ∈ {-1, 1}` gives `ℙ(f ≠ h) ≤ ε` with `|J| ≤ exp(22 * I(f) / ε)`. -/
+/-- **Friedgut's (1998) Junta Theorem (Boolean-valued `{-1, 1}` corollary, [kallenberg2021]):**
+rounding `g` to `sign(g) ∈ {-1, 1}` gives `ℙ(f ≠ h) ≤ ε` with `|J| ≤ exp(22 * I(f) / ε)`. This
+differs from the `L²` statement by rounding the approximating junta to `{-1, 1}`. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Friedgut junta theorem, Boolean-valued rounding)" (relation := adapted)]
-theorem friedgut_junta_theorem_bool {n : ℕ} {f : (Fin n → Bool) → ℝ} (hf : ∀ x, |f x| = 1)
+theorem friedgut_junta_bool {n : ℕ} {f : (Fin n → Bool) → ℝ} (hf : ∀ x, |f x| = 1)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ (J : Finset (Fin n)) (h : (Fin n → Bool) → ℝ),
       (∀ x, h x = 1 ∨ h x = -1) ∧
       (∀ x y, (∀ i ∈ J, x i = y i) → h x = h y) ∧
       (uniformBoolPi n).real {x | f x ≠ h x} ≤ ε ∧
       (J.card : ℝ) ≤ Real.exp (22 * totalInfluence n f / ε) := by
-  obtain ⟨J, g, hjunta, hL2, hcard⟩ := friedgut_junta_theorem hf hε
+  obtain ⟨J, g, hjunta, hL2, hcard⟩ := friedgut_junta hf hε
   let h : (Fin n → Bool) → ℝ := fun x ↦ if 0 ≤ g x then 1 else -1
   refine ⟨J, h, fun x ↦ by dsimp only [h]; split_ifs <;> simp,
     fun x y ha ↦ by dsimp only [h]; rw [hjunta x y ha], ?_, hcard⟩

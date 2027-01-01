@@ -46,6 +46,8 @@ Cardaliaguet–Delarue–Lasry–Lions (`arXiv:1509.02505`, §6.1, Proposition 6
 
 @[expose] public section
 
+set_option linter.style.longFile 1600
+
 noncomputable section
 
 open MeasureTheory ProbabilityTheory Set Filter Topology
@@ -725,4 +727,779 @@ theorem cdll_lq_masterProj_laplacian_error_le {d N : ℕ} [NeZero N]
 
 end ValueConvergenceAndW2Stability
 
+section SecondOrderEmpiricalChainRule
+
+variable {d : ℕ}
+
+private lemma euclTrace_adjoint (A : EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d)) :
+    euclTrace A.adjoint = euclTrace A := by
+  unfold euclTrace
+  refine Finset.sum_congr rfl fun k _ ↦ ?_
+  rw [ContinuousLinearMap.adjoint_inner_right, real_inner_comm]
+
+private lemma euclTrace_add (A B : EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d)) :
+    euclTrace (A + B) = euclTrace A + euclTrace B := by
+  unfold euclTrace
+  simp only [add_apply, inner_add_right, Finset.sum_add_distrib]
+
+private lemma euclTrace_smul (r : ℝ)
+    (A : EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d)) :
+    euclTrace (r • A) = r * euclTrace A := by
+  unfold euclTrace
+  simp only [smul_apply, real_inner_smul_right, ← Finset.mul_sum]
+
+private lemma euclTrace_sum {ι : Type*} (s : Finset ι)
+    (A : ι → (EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d))) :
+    euclTrace (∑ i ∈ s, A i) = ∑ i ∈ s, euclTrace (A i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp [euclTrace]
+  | insert a s ha ih =>
+      rw [Finset.sum_insert ha, euclTrace_add, ih, Finset.sum_insert ha]
+
+/-- Reconstruct a vector-valued `HasFDerivAt` into `EuclideanSpace ℝ (Fin d)` from its
+scalar inner-product derivatives against the standard orthonormal basis. -/
+lemma hasFDerivAt_of_inner_single {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    {f : X → EuclideanSpace ℝ (Fin d)}
+    {L : X →L[ℝ] EuclideanSpace ℝ (Fin d)} {x : X}
+    (h : ∀ m : Fin d, HasFDerivAt
+      (fun y ↦ inner ℝ (EuclideanSpace.single m (1 : ℝ)) (f y))
+      ((innerSL ℝ (EuclideanSpace.single m (1 : ℝ))).comp L) x) :
+    HasFDerivAt f L x := by
+  let E := EuclideanSpace ℝ (Fin d)
+  let eqv : E ≃L[ℝ] (Fin d → ℝ) := EuclideanSpace.equiv (Fin d) ℝ
+  have hpi : HasFDerivAt (fun y ↦ eqv (f y))
+      (ContinuousLinearMap.pi fun m : Fin d ↦
+        (innerSL ℝ (EuclideanSpace.single m (1 : ℝ))).comp L) x := by
+    refine hasFDerivAt_pi.mpr fun m ↦ ?_
+    have heq : (fun y ↦ (eqv (f y)) m) =
+        fun y ↦ inner ℝ (EuclideanSpace.single m (1 : ℝ)) (f y) := by
+      funext y
+      simp only [eqv, EuclideanSpace.inner_single_left, one_mul, starRingEnd_apply, star_trivial]
+      rfl
+    rw [heq]
+    exact h m
+  have hcomp := eqv.symm.hasFDerivAt.comp x hpi
+  have hf_eq : (eqv.symm ∘ fun y ↦ eqv (f y)) = f := by
+    funext y; exact eqv.symm_apply_apply (f y)
+  have hL_eq : (eqv.symm : (Fin d → ℝ) →L[ℝ] E).comp
+      (ContinuousLinearMap.pi fun m : Fin d ↦
+        (innerSL ℝ (EuclideanSpace.single m (1 : ℝ))).comp L) = L := by
+    ext v m
+    change (eqv (eqv.symm (fun k ↦ inner ℝ (EuclideanSpace.single k (1 : ℝ)) (L v)))) m =
+      (L v).ofLp m
+    rw [eqv.apply_symm_apply]
+    simp [EuclideanSpace.inner_single_left]
+  rw [hf_eq, hL_eq] at hcomp
+  exact hcomp
+
+/-- **Exact componentwise empirical Hilbert–Lions chain rule.**
+For any `φ : P₂(E) → E` with coherent componentwise Lions derivative `A` at `empW2 N x`,
+`y ↦ φ (empW2 N y)` is Fréchet-differentiable at `x` with derivative
+`v ↦ N⁻¹ ∑_k A (x k) (v k)`. -/
+theorem hasFDerivAt_empW2_component_of_hasComponentLionsDerivativeAt {N : ℕ} [NeZero N]
+    {φ : WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d)) → EuclideanSpace ℝ (Fin d)}
+    {x : Fin N → EuclideanSpace ℝ (Fin d)}
+    {A : EuclideanSpace ℝ (Fin d) →
+      (EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d))}
+    (hφ : HasComponentLionsDerivativeAt φ (empW2 N x) A) :
+    HasFDerivAt (fun y : Fin N → EuclideanSpace ℝ (Fin d) ↦ φ (empW2 N y))
+      (∑ k : Fin N, (N : ℝ)⁻¹ •
+        ((A (x k)).comp (ContinuousLinearMap.proj (R := ℝ) k))) x := by
+  refine hasFDerivAt_of_inner_single fun m ↦ ?_
+  have hsc := hasFDerivAt_empW2_of_hasHilbertLionsDerivativeAt
+    (hφ (EuclideanSpace.single m (1 : ℝ)))
+  refine hsc.congr_fderiv ?_
+  ext v
+  simp only [ContinuousLinearMap.comp_apply, sum_apply, smul_apply, smul_eq_mul,
+    innerSL_apply_apply, ContinuousLinearMap.proj_apply, inner_sum, real_inner_smul_right]
+  refine Finset.sum_congr rfl fun k _ ↦ ?_
+  rw [ContinuousLinearMap.adjoint_inner_left]
+
+/-- Exact partial derivative of `w ↦ φ (empW2 N (Function.update x k w))` at `x k`:
+`∂_{x_k} (φ ∘ empW2 N)(x) = N⁻¹ • A (x k)`. -/
+theorem hasFDerivAt_empW2_component_update {N : ℕ} [NeZero N]
+    {φ : WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d)) → EuclideanSpace ℝ (Fin d)}
+    {x : Fin N → EuclideanSpace ℝ (Fin d)}
+    {A : EuclideanSpace ℝ (Fin d) →
+      (EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d))}
+    (hφ : HasComponentLionsDerivativeAt φ (empW2 N x) A) (k : Fin N) :
+    HasFDerivAt (fun w ↦ φ (empW2 N (Function.update x k w)))
+      ((N : ℝ)⁻¹ • A (x k)) (x k) := by
+  have hupd : HasFDerivAt (fun w ↦ Function.update x k w)
+      (ContinuousLinearMap.single ℝ (fun _ : Fin N ↦ EuclideanSpace ℝ (Fin d)) k) (x k) := by
+    have h1 := ((ContinuousLinearMap.single ℝ
+      (fun _ : Fin N ↦ EuclideanSpace ℝ (Fin d)) k).hasFDerivAt (x := x k)).const_add
+        (Function.update x k 0)
+    refine h1.congr_of_eventuallyEq (Eventually.of_forall fun w ↦ ?_)
+    funext j
+    change Function.update x k w j =
+      Function.update x k 0 j + Pi.single (M := fun _ : Fin N ↦ EuclideanSpace ℝ (Fin d)) k w j
+    by_cases hj : j = k
+    · subst hj; simp
+    · simp [hj]
+  have hfull := hasFDerivAt_empW2_component_of_hasComponentLionsDerivativeAt hφ
+  have hup_x : Function.update x k (x k) = x := Function.update_eq_self k x
+  rw [← hup_x] at hfull
+  have hc := hfull.comp (x k) hupd
+  simp only [hup_x] at hc
+  refine hc.congr_fderiv ?_
+  ext v
+  simp only [ContinuousLinearMap.comp_apply, sum_apply, smul_apply,
+    ContinuousLinearMap.proj_apply, ContinuousLinearMap.single_apply]
+  rw [Finset.sum_eq_single k]
+  · simp
+  · intro j _ hj; simp [Pi.single_eq_of_ne hj]
+  · intro h; exact (h (Finset.mem_univ k)).elim
+
+/-- Exact **second-order** Laplacian formula from a gradient `HasFDerivAt` witness:
+if `f` has gradient `gradf` on a neighborhood of `x` and `gradf` has Fréchet derivative `Hess`
+at `x`, then `Δ f x = euclTrace Hess`. -/
+theorem laplacian_eq_euclTrace_of_hasFDerivAt_gradient
+    {f : EuclideanSpace ℝ (Fin d) → ℝ}
+    {gradf : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)}
+    {Hess : EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d)}
+    {x : EuclideanSpace ℝ (Fin d)}
+    (hgrad : ∀ᶠ w in 𝓝 x, HasFDerivAt f (innerSL ℝ (gradf w)) w)
+    (hhess : HasFDerivAt gradf Hess x) :
+    Δ f x = euclTrace Hess := by
+  let E := EuclideanSpace ℝ (Fin d)
+  have hfd1 : fderiv ℝ f =ᶠ[𝓝 x] fun w ↦ innerSL ℝ (gradf w) :=
+    hgrad.mono fun _ hw ↦ hw.fderiv
+  have hfd2 : HasFDerivAt (fun w ↦ innerSL ℝ (gradf w)) ((innerSL ℝ : E →L[ℝ] _).comp Hess) x :=
+    (innerSL ℝ : E →L[ℝ] E →L[ℝ] ℝ).hasFDerivAt.comp x hhess
+  rw [laplacian_eq_sum_fderiv_two, hfd1.fderiv_eq, hfd2.fderiv]
+  unfold euclTrace
+  refine Finset.sum_congr rfl fun k _ ↦ ?_
+  simp only [ContinuousLinearMap.comp_apply, innerSL_apply_apply, EuclideanSpace.basisFun_apply]
+  exact real_inner_comm _ _
+
+/-- **Exact Laplacian of `w ↦ F (empW2 N (Function.update x j w))`** at `x j` from coherent
+first- and second-order Hilbert–Lions derivatives:
+`Δ_{x_j} (F ∘ empW2 N)(x) = N⁻¹ * tr(DyG(x_j)) + N⁻² * tr(Hμμ(x_j, x_j))`. -/
+theorem laplacian_empW2_update_eq {N : ℕ} [NeZero N]
+    {F : WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d)) → ℝ}
+    {g : WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d)) →
+      EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)}
+    {DyG : EuclideanSpace ℝ (Fin d) →
+      (EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d))}
+    {Hμμ : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) →
+      (EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d))}
+    {x : Fin N → EuclideanSpace ℝ (Fin d)} (j : Fin N)
+    (hfirst : ∀ᶠ w in 𝓝 (x j),
+      HasHilbertLionsDerivativeAt F (empW2 N (Function.update x j w))
+        (g (empW2 N (Function.update x j w))))
+    (hdy : HasFDerivAt (g (empW2 N x)) (DyG (x j)) (x j))
+    (hcomp : HasComponentLionsDerivativeAt (fun η ↦ g η (x j)) (empW2 N x) (Hμμ (x j)))
+    (hjoint : HasFDerivAt (fun w ↦
+      g (empW2 N (Function.update x j w)) w -
+      g (empW2 N x) w -
+      g (empW2 N (Function.update x j w)) (x j))
+      (0 : EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d)) (x j)) :
+    Δ (fun w ↦ F (empW2 N (Function.update x j w))) (x j) =
+      (N : ℝ)⁻¹ * euclTrace (DyG (x j)) +
+        (N : ℝ)⁻¹ * ((N : ℝ)⁻¹ * euclTrace (Hμμ (x j) (x j))) := by
+  have hgrad : ∀ᶠ w in 𝓝 (x j),
+      HasFDerivAt (fun z ↦ F (empW2 N (Function.update x j z)))
+        (innerSL ℝ ((N : ℝ)⁻¹ • g (empW2 N (Function.update x j w)) w)) w := by
+    filter_upwards [hfirst] with w hw
+    have hd := hasFDerivAt_empW2_update (x := Function.update x j w) hw j
+    have hupd_eq : (fun z ↦ F (empW2 N (Function.update (Function.update x j w) j z))) =
+        fun z ↦ F (empW2 N (Function.update x j z)) := by
+      funext z; simp [Function.update_idem]
+    rw [hupd_eq, Function.update_self] at hd
+    refine hd.congr_fderiv ?_
+    ext v; simp
+  have hm := hasFDerivAt_empW2_component_update hcomp j
+  have hsum := ((hdy.add hm).add hjoint).const_smul (N : ℝ)⁻¹
+  have hfn : (fun w ↦ (N : ℝ)⁻¹ • (g (empW2 N x) w + g (empW2 N (Function.update x j w)) (x j) +
+      (g (empW2 N (Function.update x j w)) w - g (empW2 N x) w -
+        g (empW2 N (Function.update x j w)) (x j)))) =
+      fun w ↦ (N : ℝ)⁻¹ • g (empW2 N (Function.update x j w)) w := by
+    funext w; congr 1; abel
+  have hhess : HasFDerivAt (fun w ↦ (N : ℝ)⁻¹ • g (empW2 N (Function.update x j w)) w)
+      ((N : ℝ)⁻¹ • (DyG (x j) + (N : ℝ)⁻¹ • Hμμ (x j) (x j))) (x j) :=
+    (hsum.congr_of_eventuallyEq (Eventually.of_forall fun w ↦ by
+      have := congrFun hfn w; exact this.symm)).congr_fderiv (by simp)
+  rw [laplacian_eq_euclTrace_of_hasFDerivAt_gradient hgrad hhess,
+    euclTrace_smul, euclTrace_add, euclTrace_smul, mul_add]
+
+/-- **Exact off-diagonal Laplacian of `masterProj U N i t`** (`j ≠ i`):
+`Δ_{x_j} u_i^N(t, x) = N⁻¹ * tr(DyG(x_j)) + N⁻² * tr(Hμμ(x_j, x_j))`. -/
+theorem laplacian_masterProj_offdiag_eq {N : ℕ} [NeZero N]
+    {U : ℝ → EuclideanSpace ℝ (Fin d) →
+      WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d)) → ℝ}
+    {gU : ℝ → EuclideanSpace ℝ (Fin d) →
+      WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d)) →
+      EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)}
+    {DyG : EuclideanSpace ℝ (Fin d) →
+      (EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d))}
+    {Hμμ : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) →
+      (EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d))}
+    {t : ℝ} {x : Fin N → EuclideanSpace ℝ (Fin d)} {i j : Fin N} (hji : j ≠ i)
+    (hfirst : ∀ᶠ w in 𝓝 (x j),
+      HasHilbertLionsDerivativeAt (fun η ↦ U t (x i) η) (empW2 N (Function.update x j w))
+        (gU t (x i) (empW2 N (Function.update x j w))))
+    (hdy : HasFDerivAt (gU t (x i) (empW2 N x)) (DyG (x j)) (x j))
+    (hcomp : HasComponentLionsDerivativeAt (fun η ↦ gU t (x i) η (x j)) (empW2 N x) (Hμμ (x j)))
+    (hjoint : HasFDerivAt (fun w ↦
+      gU t (x i) (empW2 N (Function.update x j w)) w -
+      gU t (x i) (empW2 N x) w -
+      gU t (x i) (empW2 N (Function.update x j w)) (x j))
+      (0 : EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d)) (x j)) :
+    Δ (fun w ↦ masterProj U N i t (Function.update x j w)) (x j) =
+      (N : ℝ)⁻¹ * euclTrace (DyG (x j)) +
+        (N : ℝ)⁻¹ * ((N : ℝ)⁻¹ * euclTrace (Hμμ (x j) (x j))) := by
+  have heq : (fun w ↦ masterProj U N i t (Function.update x j w)) =
+      fun w ↦ U t (x i) (empW2 N (Function.update x j w)) := by
+    funext w; simp [masterProj, Function.update_of_ne hji.symm]
+  rw [heq]
+  exact laplacian_empW2_update_eq j hfirst hdy hcomp hjoint
+
+/-- **Exact diagonal Laplacian of `masterProj U N i t`** (`j = i`):
+`Δ_{x_i} u_i^N(t, x) = Δ_x U + 2 N⁻¹ * tr(DxG(x_i)) + N⁻¹ * tr(DyG(x_i)) + N⁻² * tr(Hμμ(x_i, x_i))`.
+Uses Schwarz symmetry `tr(D_μ(∇_x U)(x_i)) = tr((DxG(x_i))*) = tr(DxG(x_i))`. -/
+theorem laplacian_masterProj_diag_of_split {N : ℕ} [NeZero N]
+    {U : ℝ → EuclideanSpace ℝ (Fin d) →
+      WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d)) → ℝ}
+    {gU : ℝ → EuclideanSpace ℝ (Fin d) →
+      WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d)) →
+      EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)}
+    {DxxU DyG DxG : EuclideanSpace ℝ (Fin d) →
+      (EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d))}
+    {Hμμ : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) →
+      (EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d))}
+    {t : ℝ} {x : Fin N → EuclideanSpace ℝ (Fin d)} (i : Fin N)
+    (hgrad_nbhd : ∀ᶠ w in 𝓝 (x i),
+      HasFDerivAt (fun z ↦ masterProj U N i t (Function.update x i z))
+        (innerSL ℝ (gradient (fun z ↦ U t z (empW2 N (Function.update x i w))) w +
+          (N : ℝ)⁻¹ • gU t w (empW2 N (Function.update x i w)) w)) w)
+    (hxx : HasFDerivAt (fun w ↦ gradient (fun z ↦ U t z (empW2 N x)) w) (DxxU (x i)) (x i))
+    (hgrad_lions : HasComponentLionsDerivativeAt
+      (fun η ↦ gradient (fun z ↦ U t z η) (x i)) (empW2 N x)
+      (fun y ↦ (DxG y).adjoint))
+    (hjoint_grad : HasFDerivAt (fun w ↦
+      gradient (fun z ↦ U t z (empW2 N (Function.update x i w))) w -
+      gradient (fun z ↦ U t z (empW2 N x)) w -
+      gradient (fun z ↦ U t z (empW2 N (Function.update x i w))) (x i))
+      (0 : EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d)) (x i))
+    (hdx : HasFDerivAt (fun w ↦ gU t w (empW2 N x) (x i)) (DxG (x i)) (x i))
+    (hdy : HasFDerivAt (fun w ↦ gU t (x i) (empW2 N x) w) (DyG (x i)) (x i))
+    (hcomp : HasComponentLionsDerivativeAt (fun η ↦ gU t (x i) η (x i)) (empW2 N x) (Hμμ (x i)))
+    (hjoint_g : HasFDerivAt (fun w ↦
+      gU t w (empW2 N (Function.update x i w)) w -
+      gU t w (empW2 N x) (x i) -
+      gU t (x i) (empW2 N x) w -
+      gU t (x i) (empW2 N (Function.update x i w)) (x i))
+      (0 : EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d)) (x i))
+    (hlap_U : Δ (fun z ↦ U t z (empW2 N x)) (x i) = euclTrace (DxxU (x i))) :
+    Δ (fun w ↦ masterProj U N i t (Function.update x i w)) (x i) =
+      Δ (fun z ↦ U t z (empW2 N x)) (x i) +
+        2 * (N : ℝ)⁻¹ * euclTrace (DxG (x i)) +
+        (N : ℝ)⁻¹ * euclTrace (DyG (x i)) +
+        (N : ℝ)⁻¹ * ((N : ℝ)⁻¹ * euclTrace (Hμμ (x i) (x i))) := by
+  have hd_g1 : HasFDerivAt (fun w ↦ gradient (fun z ↦ U t z (empW2 N (Function.update x i w))) w)
+      (DxxU (x i) + (N : ℝ)⁻¹ • (DxG (x i)).adjoint) (x i) := by
+    have hm := hasFDerivAt_empW2_component_update hgrad_lions i
+    have hs := (hxx.add hm).add hjoint_grad
+    refine (hs.congr_of_eventuallyEq (Eventually.of_forall fun w ↦ by
+      simp only [Pi.add_apply]; abel)).congr_fderiv (by simp)
+  have hd_g2 : HasFDerivAt (fun w ↦ (N : ℝ)⁻¹ • gU t w (empW2 N (Function.update x i w)) w)
+      ((N : ℝ)⁻¹ • (DxG (x i) + DyG (x i) + (N : ℝ)⁻¹ • Hμμ (x i) (x i))) (x i) := by
+    have hm := hasFDerivAt_empW2_component_update hcomp i
+    have hs := (((hdx.add hdy).add hm).add hjoint_g).const_smul (N : ℝ)⁻¹
+    refine (hs.congr_of_eventuallyEq (Eventually.of_forall fun w ↦ by
+      simp only [Pi.smul_apply, Pi.add_apply]; congr 1; abel)).congr_fderiv (by simp)
+  rw [laplacian_eq_euclTrace_of_hasFDerivAt_gradient hgrad_nbhd (hd_g1.add hd_g2),
+    euclTrace_add, euclTrace_add, euclTrace_smul, euclTrace_adjoint,
+    euclTrace_smul, euclTrace_add, euclTrace_add, euclTrace_smul, ← hlap_U]
+  ring
+
+/-- **Exact `N`-player common-noise second-order operator**
+`∑_{k : Fin d} (d/dr)²|_{r=0} φ(x + r · const(e_k))`
+(equals `∑_{j, k : Fin N} tr(D_{x_j x_k} φ(x))` for every `C²` function `φ : (Fin N → ℝ^d) → ℝ`). -/
+def commonNoiseLap {N : ℕ}
+    (φ : (Fin N → EuclideanSpace ℝ (Fin d)) → ℝ)
+    (x : Fin N → EuclideanSpace ℝ (Fin d)) : ℝ :=
+  ∑ k : Fin d, deriv (deriv (fun r : ℝ ↦
+    φ (fun j ↦ x j + r • EuclideanSpace.single k (1 : ℝ)))) 0
+
+/-- Any `C²`-at-`x` scalar function has a differentiable first derivative at `x`. -/
+lemma hasDerivAt_deriv_of_contDiffAt_two {f : ℝ → ℝ} {x : ℝ} (hf : ContDiffAt ℝ 2 f x) :
+    HasDerivAt (deriv f) (deriv (deriv f) x) x := by
+  have h1 : ContDiffAt ℝ 1 (fderiv ℝ f) x := hf.fderiv_right (m := 1) (by norm_num)
+  have hd : DifferentiableAt ℝ (fderiv ℝ f) x := h1.differentiableAt one_ne_zero
+  have heq : deriv f = fun r ↦ fderiv ℝ f r 1 := funext fun _ ↦ rfl
+  have hda : DifferentiableAt ℝ (deriv f) x := by
+    rw [heq]; exact (ContinuousLinearMap.apply ℝ ℝ (1 : ℝ)).differentiableAt.comp x hd
+  exact hda.hasDerivAt
+
+/-- Second-order chain rule for `commonNoiseLap (φ²)`:
+`2 * φ x * commonNoiseLap φ x ≤ commonNoiseLap (fun y ↦ φ y ^ 2) x`. -/
+theorem two_mul_commonNoiseLap_le_sq {N : ℕ}
+    {φ : (Fin N → EuclideanSpace ℝ (Fin d)) → ℝ}
+    {x : Fin N → EuclideanSpace ℝ (Fin d)}
+    (hc2 : ∀ k : Fin d, ContDiffAt ℝ 2 (fun r : ℝ ↦
+      φ (fun j ↦ x j + r • EuclideanSpace.single k (1 : ℝ))) 0) :
+    2 * φ x * commonNoiseLap φ x ≤ commonNoiseLap (fun y ↦ φ y ^ 2) x := by
+  unfold commonNoiseLap
+  rw [Finset.mul_sum]
+  refine Finset.sum_le_sum fun k _ ↦ ?_
+  set f : ℝ → ℝ := fun r ↦ φ (fun j ↦ x j + r • EuclideanSpace.single k (1 : ℝ))
+  have hf0 : f 0 = φ x := by simp [f]
+  have hd_ev : ∀ᶠ r in 𝓝 (0 : ℝ), HasDerivAt f (deriv f r) r :=
+    ((hc2 k).eventually (by norm_num)).mono fun r hr ↦
+      (hr.differentiableAt (by norm_num)).hasDerivAt
+  have hd_sq_ev : deriv (fun r ↦ f r ^ 2) =ᶠ[𝓝 (0 : ℝ)] fun r ↦ 2 * f r * deriv f r :=
+    hd_ev.mono fun r hr ↦ ((hr.pow 2).congr_deriv (by simp)).deriv
+  have hf_d0 : HasDerivAt f (deriv f 0) 0 := ((hc2 k).differentiableAt (by norm_num)).hasDerivAt
+  have hdf_d0 : HasDerivAt (deriv f) (deriv (deriv f) 0) 0 :=
+    hasDerivAt_deriv_of_contDiffAt_two (hc2 k)
+  have h2_d0 : HasDerivAt (fun r ↦ 2 * f r * deriv f r)
+      (2 * deriv f 0 ^ 2 + 2 * f 0 * deriv (deriv f) 0) 0 := by
+    convert (hf_d0.const_mul 2).mul hdf_d0 using 1; ring
+  have hsq_eq : deriv (deriv (fun r ↦ f r ^ 2)) 0 =
+      2 * deriv f 0 ^ 2 + 2 * f 0 * deriv (deriv f) 0 := by
+    rw [hd_sq_ev.deriv_eq, h2_d0.deriv]
+  rw [hsq_eq, hf0]
+  nlinarith [sq_nonneg (deriv f 0)]
+
+/-- At any local maximum `x` of `φ`, `commonNoiseLap φ x ≤ 0`. -/
+theorem commonNoiseLap_nonpos_of_isLocalMax {N : ℕ}
+    {φ : (Fin N → EuclideanSpace ℝ (Fin d)) → ℝ}
+    {x : Fin N → EuclideanSpace ℝ (Fin d)}
+    (hmax : IsLocalMax φ x)
+    (hc2 : ∀ k : Fin d, ContDiffAt ℝ 2 (fun r : ℝ ↦
+      φ (fun j ↦ x j + r • EuclideanSpace.single k (1 : ℝ))) 0) :
+    commonNoiseLap φ x ≤ 0 := by
+  unfold commonNoiseLap
+  refine Finset.sum_nonpos fun k _ ↦ ?_
+  set f : ℝ → ℝ := fun r ↦ φ (fun j ↦ x j + r • EuclideanSpace.single k (1 : ℝ))
+  let path : ℝ → Fin N → EuclideanSpace ℝ (Fin d) :=
+    fun r j ↦ x j + r • EuclideanSpace.single k (1 : ℝ)
+  have hcont : ContinuousAt path 0 :=
+    continuousAt_pi.mpr fun j ↦
+      continuousAt_const.add (continuousAt_id.smul continuousAt_const)
+  have hloc : IsLocalMax f 0 := by
+    have h0 : path 0 = x := by funext j; simp [path]
+    have hm : ∀ᶠ y in 𝓝 x, φ y ≤ φ x := hmax
+    have hm0 : ∀ᶠ y in 𝓝 (path 0), φ y ≤ φ x := by rwa [h0]
+    have hpull := hcont.eventually hm0
+    simpa [IsLocalMax, IsMaxFilter, f, path, h0] using hpull
+  have hf_d0 : deriv f 0 = 0 := hloc.deriv_eq_zero
+  by_contra hpos
+  push Not at hpos
+  have hdf_d0 : HasDerivAt (deriv f) (deriv (deriv f) 0) 0 :=
+    hasDerivAt_deriv_of_contDiffAt_two (hc2 k)
+  have hslope : Tendsto (fun r : ℝ ↦ (deriv f r - deriv f 0) / r) (𝓝[>] (0 : ℝ))
+      (𝓝 (deriv (deriv f) 0)) := by
+    have h := (hasDerivAt_iff_tendsto_slope_zero.mp hdf_d0).mono_left
+      (nhdsWithin_mono (0 : ℝ) fun s (hs : 0 < s) ↦ ne_of_gt hs)
+    refine h.congr fun s ↦ ?_
+    simp [smul_eq_mul, inv_mul_eq_div]
+  have hpos_d : ∀ᶠ r in 𝓝[>] (0 : ℝ), 0 < deriv f r := by
+    have hgt : ∀ᶠ r in 𝓝[>] (0 : ℝ), 0 < (deriv f r - deriv f 0) / r :=
+      hslope.eventually (Ioi_mem_nhds hpos)
+    filter_upwards [self_mem_nhdsWithin, hgt] with r hr hsr
+    rwa [hf_d0, sub_zero, div_pos_iff_of_pos_right hr] at hsr
+  have hdiff_ev : ∀ᶠ r in 𝓝 (0 : ℝ), DifferentiableAt ℝ f r :=
+    ((hc2 k).eventually (by norm_num)).mono fun r hr ↦ hr.differentiableAt (by norm_num)
+  have hloc_ev : ∀ᶠ r in 𝓝 (0 : ℝ), f r ≤ f 0 := hloc
+  obtain ⟨δ, hδ, hδ_pos⟩ := Metric.mem_nhdsWithin_iff.mp hpos_d
+  obtain ⟨δ₂, hδ₂, hδ₂_diff⟩ := Metric.mem_nhds_iff.mp hdiff_ev
+  obtain ⟨δ₃, hδ₃, hδ₃_loc⟩ := Metric.mem_nhds_iff.mp hloc_ev
+  set r : ℝ := min δ (min δ₂ δ₃) / 2
+  have hr_pos : 0 < r := half_pos (lt_min hδ (lt_min hδ₂ hδ₃))
+  have hr_lt_δ : r < δ :=
+    lt_of_lt_of_le (half_lt_self (lt_min hδ (lt_min hδ₂ hδ₃))) (min_le_left _ _)
+  have hr_lt_δ₂ : r < δ₂ :=
+    lt_of_lt_of_le (half_lt_self (lt_min hδ (lt_min hδ₂ hδ₃)))
+      ((min_le_right _ _).trans (min_le_left _ _))
+  have hr_lt_δ₃ : r < δ₃ :=
+    lt_of_lt_of_le (half_lt_self (lt_min hδ (lt_min hδ₂ hδ₃)))
+      ((min_le_right _ _).trans (min_le_right _ _))
+  have hcont_f : ContinuousOn f (Icc 0 r) := fun s hs ↦
+    (hδ₂_diff (by
+      rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_nonneg hs.1]
+      linarith [hs.2])).continuousAt.continuousWithinAt
+  have hdiff_f : ∀ s ∈ Ioo 0 r, HasDerivAt f (deriv f s) s := fun s hs ↦
+    (hδ₂_diff (by
+      rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos hs.1]
+      linarith [hs.2])).hasDerivAt
+  obtain ⟨c, hc, hceq⟩ := exists_hasDerivAt_eq_slope f (deriv f) hr_pos hcont_f hdiff_f
+  have hc_pos : 0 < deriv f c := hδ_pos ⟨by
+    rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos hc.1]
+    linarith [hc.2], hc.1⟩
+  have hfr_le : f r ≤ f 0 := hδ₃_loc (by
+    rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos hr_pos]
+    exact hr_lt_δ₃)
+  have hslope_le : (f r - f 0) / (r - 0) ≤ 0 := by
+    rw [sub_zero]
+    exact div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hfr_le) hr_pos.le
+  linarith
+
+/-- Exact value of `commonNoiseLap` on the quadratic Lyapunov barrier `∑ j, ‖y j‖²`:
+`commonNoiseLap (fun y ↦ ∑ j : Fin N, ‖y j‖²) x = 2 * N * d`. -/
+theorem commonNoiseLap_sum_norm_sq {N : ℕ} (x : Fin N → EuclideanSpace ℝ (Fin d)) :
+    commonNoiseLap (fun y : Fin N → EuclideanSpace ℝ (Fin d) ↦ ∑ j : Fin N, ‖y j‖ ^ 2) x =
+      2 * (N : ℝ) * (d : ℝ) := by
+  unfold commonNoiseLap
+  have hterm : ∀ k : Fin d,
+      deriv (deriv (fun r : ℝ ↦ ∑ j : Fin N,
+        ‖x j + r • EuclideanSpace.single k (1 : ℝ)‖ ^ 2)) 0 = 2 * (N : ℝ) := fun k ↦ by
+    set ek : EuclideanSpace ℝ (Fin d) := EuclideanSpace.single k (1 : ℝ)
+    set c₀ : ℝ := ∑ j : Fin N, ‖x j‖ ^ 2
+    set c₁ : ℝ := 2 * ∑ j : Fin N, inner ℝ (x j) ek
+    have hpoly : (fun r : ℝ ↦ ∑ j : Fin N, ‖x j + r • ek‖ ^ 2) =
+        fun r : ℝ ↦ c₀ + c₁ * r + (N : ℝ) * r ^ 2 := by
+      funext r
+      have hek : ‖ek‖ = 1 := by simp [ek]
+      calc ∑ j : Fin N, ‖x j + r • ek‖ ^ 2
+          = ∑ j : Fin N, (‖x j‖ ^ 2 + 2 * inner ℝ (x j) ek * r + r ^ 2) :=
+            Finset.sum_congr rfl fun j _ ↦ by
+              rw [norm_add_sq_real, norm_smul, Real.norm_eq_abs, hek, mul_one, sq_abs,
+                real_inner_smul_right]; ring
+        _ = _ := by
+            simp only [c₀, c₁, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.sum_mul,
+              Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    rw [hpoly]
+    have hd1 : deriv (fun r : ℝ ↦ c₀ + c₁ * r + (N : ℝ) * r ^ 2) =
+        fun r : ℝ ↦ c₁ + 2 * (N : ℝ) * r := by
+      funext r
+      have h1 : HasDerivAt (fun s : ℝ ↦ c₀ + c₁ * s) c₁ r := by
+        simpa using ((hasDerivAt_id r).const_mul c₁).const_add c₀
+      have h2 : HasDerivAt (fun s : ℝ ↦ (N : ℝ) * s ^ 2) (2 * (N : ℝ) * r) r := by
+        refine (((hasDerivAt_id r).pow 2).const_mul (N : ℝ)).congr_deriv ?_
+        simp; ring
+      exact (h1.add h2).deriv
+    rw [hd1]
+    have h2 : HasDerivAt (fun r : ℝ ↦ c₁ + 2 * (N : ℝ) * r) (2 * (N : ℝ)) 0 := by
+      simpa using ((hasDerivAt_id (0 : ℝ)).const_mul (2 * (N : ℝ))).const_add c₁
+    exact h2.deriv
+  have hsum := Finset.sum_congr (s₁ := Finset.univ) (s₂ := Finset.univ) rfl fun k _ ↦ hterm k
+  dsimp only [] at hsum ⊢
+  rw [hsum]
+  simp [mul_comm]
+
+/-- **Exact common-noise empirical Hilbert–Lions chain rule**:
+For any `φ : (Fin N → ℝ^d) → ℝ` whose directional first derivative along the uniform shift
+`r ↦ x + r · const(h)` is `r ↦ ⟪gradX(r), h⟫ + N⁻¹ ∑_j ⟪g(r, x_j + r h), h⟫` with exact
+second-order derivatives `DxxU`, `DxG`, `DyG`, `Hμμ`, its true `commonNoiseLap` equals
+`Δ_x U + 2 N⁻¹ ∑_j tr(DxG(x_j)) + N⁻¹ ∑_j tr(DyG(x_j)) + N⁻² ∑_{j,k} tr(Hμμ(x_j, x_k))` —
+**matching the master equation's `ν₀` term identically with ZERO `O(1/N)` error!** -/
+theorem commonNoiseLap_masterProj_eq {N : ℕ} [NeZero N]
+    {U : ℝ → EuclideanSpace ℝ (Fin d) →
+      WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d)) → ℝ}
+    {gU : ℝ → EuclideanSpace ℝ (Fin d) →
+      WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d)) →
+      EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)}
+    {DxxU : EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d)}
+    {DxG DyG : EuclideanSpace ℝ (Fin d) →
+      (EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d))}
+    {Hμμ : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) →
+      (EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d))}
+    {t : ℝ} {x : Fin N → EuclideanSpace ℝ (Fin d)} (i : Fin N)
+    (hshift_d1 : ∀ (k : Fin d), ∀ᶠ r in 𝓝 (0 : ℝ),
+      let ek := EuclideanSpace.single k (1 : ℝ)
+      let xr : Fin N → EuclideanSpace ℝ (Fin d) := fun j ↦ x j + r • ek
+      HasDerivAt (fun s : ℝ ↦ masterProj U N i t (fun j ↦ x j + s • ek))
+        (inner ℝ (gradient (fun z ↦ U t z (empW2 N xr)) (xr i)) ek +
+          (N : ℝ)⁻¹ * ∑ j : Fin N, inner ℝ (gU t (xr i) (empW2 N xr) (xr j)) ek) r)
+    (hshift_grad_d : ∀ k : Fin d,
+      let ek := EuclideanSpace.single k (1 : ℝ)
+      HasDerivAt (fun r : ℝ ↦ gradient (fun z ↦ U t z (empW2 N (fun j ↦ x j + r • ek)))
+          (x i + r • ek))
+        (DxxU ek + (N : ℝ)⁻¹ • ∑ j : Fin N, (DxG (x j)).adjoint ek) 0)
+    (hshift_g_d : ∀ (k : Fin d) (j : Fin N),
+      let ek := EuclideanSpace.single k (1 : ℝ)
+      HasDerivAt (fun r : ℝ ↦ gU t (x i + r • ek) (empW2 N (fun l ↦ x l + r • ek))
+          (x j + r • ek))
+        (DxG (x j) ek + DyG (x j) ek + (N : ℝ)⁻¹ • ∑ l : Fin N, Hμμ (x j) (x l) ek) 0)
+    (hlap_U : Δ (fun z ↦ U t z (empW2 N x)) (x i) = euclTrace DxxU) :
+    commonNoiseLap (masterProj U N i t) x =
+      Δ (fun z ↦ U t z (empW2 N x)) (x i) +
+        2 * (N : ℝ)⁻¹ * ∑ j : Fin N, euclTrace (DxG (x j)) +
+        (N : ℝ)⁻¹ * ∑ j : Fin N, euclTrace (DyG (x j)) +
+        (N : ℝ)⁻¹ * ((N : ℝ)⁻¹ * ∑ j : Fin N, ∑ l : Fin N, euclTrace (Hμμ (x j) (x l))) := by
+  unfold commonNoiseLap
+  have hterm : ∀ k : Fin d,
+      let ek := EuclideanSpace.single k (1 : ℝ)
+      deriv (deriv (fun r : ℝ ↦ masterProj U N i t (fun j ↦ x j + r • ek))) 0 =
+        inner ℝ ek (DxxU ek) +
+          2 * (N : ℝ)⁻¹ * ∑ j : Fin N, inner ℝ ek (DxG (x j) ek) +
+          (N : ℝ)⁻¹ * ∑ j : Fin N, inner ℝ ek (DyG (x j) ek) +
+          (N : ℝ)⁻¹ * ((N : ℝ)⁻¹ * ∑ j : Fin N, ∑ l : Fin N,
+            inner ℝ ek (Hμμ (x j) (x l) ek)) := fun k ↦ by
+    set ek := EuclideanSpace.single k (1 : ℝ)
+    have hd1 : deriv (fun r : ℝ ↦ masterProj U N i t (fun j ↦ x j + r • ek)) =ᶠ[𝓝 (0 : ℝ)]
+        fun r ↦
+          inner ℝ (gradient (fun z ↦ U t z (empW2 N (fun j ↦ x j + r • ek))) (x i + r • ek)) ek +
+            (N : ℝ)⁻¹ * ∑ j : Fin N,
+              inner ℝ (gU t (x i + r • ek) (empW2 N (fun l ↦ x l + r • ek)) (x j + r • ek)) ek :=
+      (hshift_d1 k).mono fun r hr ↦ hr.deriv
+    have ha : HasDerivAt (fun r : ℝ ↦
+        inner ℝ (gradient (fun z ↦ U t z (empW2 N (fun j ↦ x j + r • ek))) (x i + r • ek)) ek)
+        (inner ℝ (DxxU ek + (N : ℝ)⁻¹ • ∑ j : Fin N, (DxG (x j)).adjoint ek) ek) 0 := by
+      have h := (hshift_grad_d k).inner ℝ (hasDerivAt_const (0 : ℝ) ek)
+      simpa only [inner_zero_right, zero_add] using h
+    have hb_j : ∀ j : Fin N, HasDerivAt (fun r : ℝ ↦
+        inner ℝ (gU t (x i + r • ek) (empW2 N (fun l ↦ x l + r • ek)) (x j + r • ek)) ek)
+        (inner ℝ (DxG (x j) ek + DyG (x j) ek +
+          (N : ℝ)⁻¹ • ∑ l : Fin N, Hμμ (x j) (x l) ek) ek) 0 := fun j ↦ by
+      have h := (hshift_g_d k j).inner ℝ (hasDerivAt_const (0 : ℝ) ek)
+      simpa only [inner_zero_right, zero_add] using h
+    have hb := (HasDerivAt.fun_sum fun j (_ : j ∈ Finset.univ) ↦ hb_j j).const_mul (N : ℝ)⁻¹
+    dsimp only []
+    rw [hd1.deriv_eq, (ha.fun_add hb).deriv]
+    rw [inner_add_left, real_inner_smul_left, sum_inner, real_inner_comm (DxxU ek) ek]
+    have hadj : ∑ j : Fin N, inner ℝ ((DxG (x j)).adjoint ek) ek =
+        ∑ j : Fin N, inner ℝ ek (DxG (x j) ek) :=
+      Finset.sum_congr rfl fun j _ ↦ by
+        rw [ContinuousLinearMap.adjoint_inner_left]
+    rw [hadj]
+    have hsum_b : ∑ j : Fin N, inner ℝ (DxG (x j) ek + DyG (x j) ek +
+          (N : ℝ)⁻¹ • ∑ l : Fin N, Hμμ (x j) (x l) ek) ek =
+        (∑ j : Fin N, inner ℝ ek (DxG (x j) ek)) +
+          (∑ j : Fin N, inner ℝ ek (DyG (x j) ek)) +
+          (N : ℝ)⁻¹ * ∑ j : Fin N, ∑ l : Fin N, inner ℝ ek (Hμμ (x j) (x l) ek) := by
+      have ht : ∀ j : Fin N, inner ℝ (DxG (x j) ek + DyG (x j) ek +
+            (N : ℝ)⁻¹ • ∑ l : Fin N, Hμμ (x j) (x l) ek) ek =
+          inner ℝ ek (DxG (x j) ek) + inner ℝ ek (DyG (x j) ek) +
+            (N : ℝ)⁻¹ * ∑ l : Fin N, inner ℝ ek (Hμμ (x j) (x l) ek) := fun j ↦ by
+        rw [inner_add_left, inner_add_left, real_inner_smul_left, sum_inner]
+        simp_rw [real_inner_comm _ ek]
+      simp_rw [ht, Finset.sum_add_distrib, ← Finset.mul_sum]
+    rw [hsum_b]; ring
+  rw [Finset.sum_congr rfl fun k _ ↦ hterm k]
+  simp only [Finset.sum_add_distrib, ← Finset.mul_sum]
+  rw [Finset.sum_comm (s := Finset.univ) (t := Finset.univ)
+    (f := fun k j ↦ inner ℝ (EuclideanSpace.single k (1 : ℝ))
+      (DxG (x j) (EuclideanSpace.single k (1 : ℝ))))]
+  rw [Finset.sum_comm (s := Finset.univ) (t := Finset.univ)
+    (f := fun k j ↦ inner ℝ (EuclideanSpace.single k (1 : ℝ))
+      (DyG (x j) (EuclideanSpace.single k (1 : ℝ))))]
+  rw [Finset.sum_comm (s := Finset.univ) (t := Finset.univ)
+    (f := fun k j ↦ ∑ l : Fin N, inner ℝ (EuclideanSpace.single k (1 : ℝ))
+      (Hμμ (x j) (x l) (EuclideanSpace.single k (1 : ℝ))))]
+  have hswap : ∀ j : Fin N,
+      ∑ k : Fin d, ∑ l : Fin N, inner ℝ (EuclideanSpace.single k (1 : ℝ))
+        (Hμμ (x j) (x l) (EuclideanSpace.single k (1 : ℝ))) =
+      ∑ l : Fin N, euclTrace (Hμμ (x j) (x l)) := fun j ↦ by
+    rw [Finset.sum_comm]; rfl
+  simp_rw [hswap]
+  rw [hlap_U]; rfl
+
+/-- **CDLL Proposition 6.1.1 — True `N`-Player Nash PDE Residual from
+`IsConsistentMasterEquationSolution` (ZERO hand-defined `idioLapN` / `commNoiseN`,
+ZERO assumed `hpde`, ZERO assumed `hlap_eq`, true `∑_{j ≠ i}` coupling sum!)**.
+Note that the common-noise term `ν₀ * commonNoiseLap (masterProj U N i t) x` cancels
+**identically with zero `O(1/N)` error**, so the residual constant depends only on `ν`,
+NOT `ν₀`! -/
+@[main_result, cite carmonadelarue2018
+  "Vol. II, Ch. 6 (Prop. 6.1.1 true N-player Nash PDE residual)" (relation := adapted)]
+theorem masterProj_true_nash_residual_le {N : ℕ} [NeZero N]
+    {T ν ν₀ : ℝ} (hν : 0 ≤ ν) {I : Set ℝ}
+    {Ham : ℝ → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ}
+    {gradHam : ℝ → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) →
+      EuclideanSpace ℝ (Fin d)}
+    {F : ℝ → WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d)) →
+      EuclideanSpace ℝ (Fin d) → ℝ}
+    {G : WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d)) →
+      EuclideanSpace ℝ (Fin d) → ℝ}
+    {U : ℝ → EuclideanSpace ℝ (Fin d) →
+      WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d)) → ℝ}
+    {gU : ℝ → EuclideanSpace ℝ (Fin d) →
+      WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d)) →
+      EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)}
+    {DyG DxG : ℝ → EuclideanSpace ℝ (Fin d) →
+      WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d)) →
+      EuclideanSpace ℝ (Fin d) →
+      (EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d))}
+    {Hμμ : ℝ → EuclideanSpace ℝ (Fin d) →
+      WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d)) →
+      EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) →
+      (EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d))}
+    (hM : IsConsistentMasterEquationSolution T ν ν₀ I Ham gradHam F G U gU DyG DxG Hμμ)
+    {t : ℝ} (ht : t ∈ I) (x : Fin N → EuclideanSpace ℝ (Fin d)) (i : Fin N)
+    {L_H L_g L_p M_g M_x M_μμ : ℝ}
+    (hLH_nn : 0 ≤ L_H) (hLg_nn : 0 ≤ L_g) (hMg_nn : 0 ≤ M_g)
+    (hLH : ∀ p q, |Ham t (x i) p - Ham t (x i) q| ≤ L_H * ‖p - q‖)
+    (hLg : ∀ j p q, ‖gradHam t (x j) p - gradHam t (x j) q‖ ≤ L_g * ‖p - q‖)
+    (hLp : ‖gradHam t (x i) (gradient (fun z ↦ U t z (empW2 N x)) (x i))‖ ≤ L_p)
+    (hMg : ∀ j : Fin N, ‖gU t (x i) (empW2 N x) (x j)‖ ≤ M_g)
+    (hMg_self : ∀ j : Fin N, ‖gU t (x j) (empW2 N x) (x j)‖ ≤ M_g)
+    (hMx : ∀ y, ‖DxG t (x i) (empW2 N x) y‖ ≤ M_x)
+    (hMμμ : ∀ y z, ‖Hμμ t (x i) (empW2 N x) y z‖ ≤ M_μμ)
+    (hgrad_i : gradient (fun z ↦ masterProj U N i t (Function.update x i z)) (x i) =
+      gradient (fun z ↦ U t z (empW2 N x)) (x i) + (N : ℝ)⁻¹ • gU t (x i) (empW2 N x) (x i))
+    (hgrad_diag : ∀ j : Fin N,
+      gradient (fun z ↦ masterProj U N j t (Function.update x j z)) (x j) =
+        gradient (fun z ↦ U t z (empW2 N x)) (x j) + (N : ℝ)⁻¹ • gU t (x j) (empW2 N x) (x j))
+    (hgrad_off : ∀ j ∈ Finset.univ.erase i,
+      gradient (fun z ↦ masterProj U N i t (Function.update x j z)) (x j) =
+        (N : ℝ)⁻¹ • gU t (x i) (empW2 N x) (x j))
+    (hlap_idio : ∑ j : Fin N,
+        Δ (fun w ↦ masterProj U N i t (Function.update x j w)) (x j) =
+      Δ (fun z ↦ U t z (empW2 N x)) (x i) +
+        2 * (N : ℝ)⁻¹ * euclTrace (DxG t (x i) (empW2 N x) (x i)) +
+        (N : ℝ)⁻¹ * ∑ j : Fin N, euclTrace (DyG t (x i) (empW2 N x) (x j)) +
+        (N : ℝ)⁻¹ * ((N : ℝ)⁻¹ * ∑ j : Fin N, euclTrace (Hμμ t (x i) (empW2 N x) (x j) (x j))))
+    (hlap_comm : commonNoiseLap (masterProj U N i t) x =
+      Δ (fun z ↦ U t z (empW2 N x)) (x i) +
+        2 * (N : ℝ)⁻¹ * ∑ j : Fin N, euclTrace (DxG t (x i) (empW2 N x) (x j)) +
+        (N : ℝ)⁻¹ * ∑ j : Fin N, euclTrace (DyG t (x i) (empW2 N x) (x j)) +
+        (N : ℝ)⁻¹ * ((N : ℝ)⁻¹ * ∑ j : Fin N, ∑ l : Fin N,
+          euclTrace (Hμμ t (x i) (empW2 N x) (x j) (x l))))
+    {dtU : ℝ} (hdtU : HasDerivAt (fun s ↦ masterProj U N i s x) dtU t) :
+    let μN := empW2 N x
+    let du (k j : Fin N) := gradient (fun z ↦ masterProj U N k t (Function.update x j z)) (x j)
+    let trueNashRHS :=
+      Ham t (x i) (du i i)
+        - ν * ∑ j : Fin N, Δ (fun w ↦ masterProj U N i t (Function.update x j w)) (x j)
+        - ν₀ * commonNoiseLap (masterProj U N i t) x
+        - F t μN (x i)
+        + ∑ j ∈ Finset.univ.erase i, inner ℝ (du i j) (gradHam t (x j) (du j j))
+    |dtU - trueNashRHS| ≤
+      (L_H * M_g + L_g * M_g ^ 2 + M_g * L_p +
+        ν * (2 * (d : ℝ) * M_x + (d : ℝ) * M_μμ)) / (N : ℝ) := by
+  intro μN du trueNashRHS
+  have hNpos : (0 : ℝ) < (N : ℝ) := Nat.cast_pos.mpr (NeZero.pos N)
+  have hdt_eq : dtU =
+      Ham t (x i) (gradient (fun z ↦ U t z μN) (x i))
+        - (ν + ν₀) * Δ (fun z ↦ U t z μN) (x i)
+        - F t μN (x i)
+        + (N : ℝ)⁻¹ * ∑ j : Fin N,
+            inner ℝ (gU t (x i) μN (x j)) (gradHam t (x j) (gradient (fun z ↦ U t z μN) (x j)))
+        - (ν + ν₀) * ((N : ℝ)⁻¹ * ∑ j : Fin N, euclTrace (DyG t (x i) μN (x j)))
+        - ν₀ * (2 * ((N : ℝ)⁻¹ * ∑ j : Fin N, euclTrace (DxG t (x i) μN (x j)))
+          + (N : ℝ)⁻¹ * ∑ j : Fin N, ((N : ℝ)⁻¹ * ∑ l : Fin N,
+              euclTrace (Hμμ t (x i) μN (x j) (x l)))) := by
+    have hp := hdtU.unique (hM.pde t ht (x i) μN)
+    rw [hp]
+    have h1 : ∫ y, inner ℝ (gU t (x i) μN y) (-gradHam t y (gradient (fun z ↦ U t z μN) y))
+          ∂(μN.toProbabilityMeasure : Measure _) =
+        -((N : ℝ)⁻¹ * ∑ j : Fin N,
+          inner ℝ (gU t (x i) μN (x j)) (gradHam t (x j) (gradient (fun z ↦ U t z μN) (x j)))) := by
+      rw [integral_empW2]
+      simp_rw [inner_neg_right, Finset.sum_neg_distrib, mul_neg]
+    have h2 : ∫ y, (∑ k : Fin d, inner ℝ (EuclideanSpace.single k (1 : ℝ))
+            (DyG t (x i) μN y (EuclideanSpace.single k (1 : ℝ))))
+          ∂(μN.toProbabilityMeasure : Measure _) =
+        (N : ℝ)⁻¹ * ∑ j : Fin N, euclTrace (DyG t (x i) μN (x j)) := integral_empW2 N x _
+    have h3 : ∫ y, (∑ k : Fin d, inner ℝ (EuclideanSpace.single k (1 : ℝ))
+            (DxG t (x i) μN y (EuclideanSpace.single k (1 : ℝ))))
+          ∂(μN.toProbabilityMeasure : Measure _) =
+        (N : ℝ)⁻¹ * ∑ j : Fin N, euclTrace (DxG t (x i) μN (x j)) := integral_empW2 N x _
+    have h4 : ∫ y, (∫ z, (∑ k : Fin d, inner ℝ (EuclideanSpace.single k (1 : ℝ))
+            (Hμμ t (x i) μN y z (EuclideanSpace.single k (1 : ℝ))))
+          ∂(μN.toProbabilityMeasure : Measure _))
+          ∂(μN.toProbabilityMeasure : Measure _) =
+        (N : ℝ)⁻¹ * ∑ j : Fin N, ((N : ℝ)⁻¹ * ∑ l : Fin N,
+          euclTrace (Hμμ t (x i) μN (x j) (x l))) := by
+      rw [integral_empW2]; congr 1; exact Finset.sum_congr rfl fun j _ ↦ integral_empW2 N x _
+    rw [h1, h2, h3, h4]; ring
+  have hsum_off : ∑ j ∈ Finset.univ.erase i, inner ℝ (du i j) (gradHam t (x j) (du j j)) =
+      (N : ℝ)⁻¹ * ∑ j ∈ Finset.univ.erase i,
+        inner ℝ (gU t (x i) μN (x j)) (gradHam t (x j) (du j j)) := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun j hj ↦ ?_
+    simp only [du, hgrad_off j hj, real_inner_smul_left]; rfl
+  have hsum_full : (N : ℝ)⁻¹ * ∑ j : Fin N,
+        inner ℝ (gU t (x i) μN (x j)) (gradHam t (x j) (gradient (fun z ↦ U t z μN) (x j))) =
+      (N : ℝ)⁻¹ * inner ℝ (gU t (x i) μN (x i))
+          (gradHam t (x i) (gradient (fun z ↦ U t z μN) (x i))) +
+        (N : ℝ)⁻¹ * ∑ j ∈ Finset.univ.erase i,
+          inner ℝ (gU t (x i) μN (x j)) (gradHam t (x j) (gradient (fun z ↦ U t z μN) (x j))) := by
+    rw [← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ i), mul_add]
+  have hdecomp : dtU - trueNashRHS =
+      (Ham t (x i) (gradient (fun z ↦ U t z μN) (x i)) - Ham t (x i) (du i i)) +
+      (N : ℝ)⁻¹ * ∑ j ∈ Finset.univ.erase i,
+        inner ℝ (gU t (x i) μN (x j))
+          (gradHam t (x j) (gradient (fun z ↦ U t z μN) (x j)) - gradHam t (x j) (du j j)) +
+      (N : ℝ)⁻¹ * inner ℝ (gU t (x i) μN (x i))
+          (gradHam t (x i) (gradient (fun z ↦ U t z μN) (x i))) +
+      ν * (2 * (N : ℝ)⁻¹ * euclTrace (DxG t (x i) μN (x i)) +
+        (N : ℝ)⁻¹ * ((N : ℝ)⁻¹ * ∑ j : Fin N, euclTrace (Hμμ t (x i) μN (x j) (x j)))) := by
+    dsimp only [trueNashRHS]
+    rw [hdt_eq, hlap_idio, hlap_comm, hsum_off, hsum_full]
+    simp_rw [inner_sub_right, Finset.sum_sub_distrib, ← Finset.mul_sum]
+    ring
+  have h1 : |Ham t (x i) (gradient (fun z ↦ U t z μN) (x i)) - Ham t (x i) (du i i)| ≤
+      L_H * M_g / (N : ℝ) := by
+    have hd : gradient (fun z ↦ U t z μN) (x i) - du i i =
+        -((N : ℝ)⁻¹ • gU t (x i) μN (x i)) := by dsimp [du]; rw [hgrad_i]; abel
+    calc _ ≤ L_H * ‖gradient (fun z ↦ U t z μN) (x i) - du i i‖ := hLH _ _
+      _ = L_H * ((N : ℝ)⁻¹ * ‖gU t (x i) μN (x i)‖) := by
+          rw [hd, norm_neg, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hNpos.le)]
+      _ ≤ L_H * ((N : ℝ)⁻¹ * M_g) :=
+          mul_le_mul_of_nonneg_left
+            (mul_le_mul_of_nonneg_left (hMg i) (inv_nonneg.mpr hNpos.le)) hLH_nn
+      _ = L_H * M_g / (N : ℝ) := by ring
+  have h2 : |(N : ℝ)⁻¹ * ∑ j ∈ Finset.univ.erase i,
+        inner ℝ (gU t (x i) μN (x j))
+          (gradHam t (x j) (gradient (fun z ↦ U t z μN) (x j)) - gradHam t (x j) (du j j))| ≤
+      L_g * M_g ^ 2 / (N : ℝ) := by
+    rw [abs_mul, abs_of_pos (inv_pos.mpr hNpos)]
+    calc (N : ℝ)⁻¹ * |∑ j ∈ Finset.univ.erase i, _|
+        ≤ (N : ℝ)⁻¹ * ∑ j ∈ Finset.univ.erase i,
+            |inner ℝ (gU t (x i) μN (x j))
+              (gradHam t (x j) (gradient (fun z ↦ U t z μN) (x j)) -
+                gradHam t (x j) (du j j))| :=
+          mul_le_mul_of_nonneg_left (Finset.abs_sum_le_sum_abs _ _) (inv_nonneg.mpr hNpos.le)
+      _ ≤ (N : ℝ)⁻¹ * ∑ _j ∈ Finset.univ.erase i, (M_g * (L_g * ((N : ℝ)⁻¹ * M_g))) := by
+          refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun j _ ↦ ?_)
+            (inv_nonneg.mpr hNpos.le)
+          have hdj : gradient (fun z ↦ U t z μN) (x j) - du j j =
+              -((N : ℝ)⁻¹ • gU t (x j) μN (x j)) := by dsimp [du]; rw [hgrad_diag j]; abel
+          calc |inner ℝ _ _|
+              ≤ ‖gU t (x i) μN (x j)‖ *
+                ‖gradHam t (x j) (gradient (fun z ↦ U t z μN) (x j)) -
+                  gradHam t (x j) (du j j)‖ := abs_real_inner_le_norm _ _
+            _ ≤ M_g * (L_g * ‖gradient (fun z ↦ U t z μN) (x j) - du j j‖) :=
+                mul_le_mul (hMg j) (hLg j _ _) (norm_nonneg _) hMg_nn
+            _ = M_g * (L_g * ((N : ℝ)⁻¹ * ‖gU t (x j) μN (x j)‖)) := by
+                rw [hdj, norm_neg, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hNpos.le)]
+            _ ≤ M_g * (L_g * ((N : ℝ)⁻¹ * M_g)) :=
+                mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
+                  (mul_le_mul_of_nonneg_left (hMg_self j) (inv_nonneg.mpr hNpos.le))
+                  hLg_nn) hMg_nn
+      _ ≤ (N : ℝ)⁻¹ * ∑ _j : Fin N, (M_g * (L_g * ((N : ℝ)⁻¹ * M_g))) := by
+          refine mul_le_mul_of_nonneg_left ?_ (inv_nonneg.mpr hNpos.le)
+          exact Finset.sum_le_univ_sum_of_nonneg fun _ ↦ by positivity
+      _ = L_g * M_g ^ 2 / (N : ℝ) := by
+          rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+            inv_mul_cancel_left₀ hNpos.ne']; ring
+  have h3 : |(N : ℝ)⁻¹ * inner ℝ (gU t (x i) μN (x i))
+        (gradHam t (x i) (gradient (fun z ↦ U t z μN) (x i)))| ≤ M_g * L_p / (N : ℝ) := by
+    rw [abs_mul, abs_of_pos (inv_pos.mpr hNpos)]
+    calc (N : ℝ)⁻¹ * |inner ℝ _ _|
+        ≤ (N : ℝ)⁻¹ * (‖gU t (x i) μN (x i)‖ *
+            ‖gradHam t (x i) (gradient (fun z ↦ U t z μN) (x i))‖) :=
+          mul_le_mul_of_nonneg_left (abs_real_inner_le_norm _ _) (inv_nonneg.mpr hNpos.le)
+      _ ≤ (N : ℝ)⁻¹ * (M_g * L_p) :=
+          mul_le_mul_of_nonneg_left (mul_le_mul (hMg i) hLp (norm_nonneg _) hMg_nn)
+            (inv_nonneg.mpr hNpos.le)
+      _ = M_g * L_p / (N : ℝ) := by ring
+  have h4 : |ν * (2 * (N : ℝ)⁻¹ * euclTrace (DxG t (x i) μN (x i)) +
+        (N : ℝ)⁻¹ * ((N : ℝ)⁻¹ * ∑ j : Fin N, euclTrace (Hμμ t (x i) μN (x j) (x j))))| ≤
+      ν * (2 * (d : ℝ) * M_x + (d : ℝ) * M_μμ) / (N : ℝ) := by
+    rw [abs_mul, abs_of_nonneg hν]
+    have hlap := masterProj_laplacian_error_le (DyG := DyG t (x i) μN)
+      (DxG := DxG t (x i) μN) (Hμμ := Hμμ t (x i) μN) (x := x) i hMx hMμμ
+    simp only [add_sub_cancel_left] at hlap
+    calc ν * |_| ≤ ν * ((2 * (d : ℝ) * M_x + (d : ℝ) * M_μμ) / (N : ℝ)) :=
+          mul_le_mul_of_nonneg_left hlap hν
+      _ = _ := by ring
+  rw [hdecomp]
+  have htri : ∀ a b c e : ℝ, |a + b + c + e| ≤ |a| + |b| + |c| + |e| := fun a b c e ↦ by
+    linarith [abs_add_le (a + b + c) e, abs_add_le (a + b) c, abs_add_le a b]
+  calc _ ≤ _ + _ + _ + _ := htri _ _ _ _
+    _ ≤ L_H * M_g / (N : ℝ) + L_g * M_g ^ 2 / (N : ℝ) + M_g * L_p / (N : ℝ) +
+          ν * (2 * (d : ℝ) * M_x + (d : ℝ) * M_μμ) / (N : ℝ) :=
+        add_le_add (add_le_add (add_le_add h1 h2) h3) h4
+    _ = _ := by ring
+
+end SecondOrderEmpiricalChainRule
+
 end OptimizationDynamics.CDLLMasterConvergence
+

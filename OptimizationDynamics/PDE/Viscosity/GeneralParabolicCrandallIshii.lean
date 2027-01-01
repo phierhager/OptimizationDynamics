@@ -14,7 +14,7 @@ import Mathlib.Topology.Compactness.Compact
 # General Parabolic Crandall–Ishii Theorem & Comparison Principle (CIL §8, Theorems 8.2 & 8.3)
 
 This module closes the **parabolic twin half of `depth_audit.md` Rank #1** by lifting
-`GeneralCrandallIshii.crandall_ishii_theorem_general` from `Fin (n + 1) → ℝ` directly to
+`GeneralCrandallIshii.crandall_ishii_general` from `Fin (n + 1) → ℝ` directly to
 space-time `ℝ × (Fin n → ℝ)`, eliminating **both `hCI` and `C^{1,1}` (and semiconvexity, and
 strict properness `γ > 0`!)** from `SecondOrderParabolic.parabolic_comparison_principle`:
 
@@ -348,7 +348,7 @@ theorem parabolic_crandall_ishii_general {M α δ : ℝ}
     rw [hzw, h0]
     simpa [U, V, packTX, Fin.tail_cons] using hmax (z 0) (w 0) (Fin.tail z) (Fin.tail w)
   obtain ⟨H₁, H₂, hU, hV, hblk, hH₁_lb, hH₂_ub, hH₁₂⟩ :=
-    crandall_ishii_theorem_general (M := M) (α := α) (δ := δ)
+    crandall_ishii_general (M := M) (α := α) (δ := δ)
       hM hα hδ (fun z ↦ hu_bd (z 0) (Fin.tail z)) (fun w ↦ hv_bd (w 0) (Fin.tail w))
       (hu_usc.comp hpack_c) (hv_lsc.comp hpack_c) hmaxUV
   have hp_eq : α • (packTX t₀ x₀ - packTX s₀ y₀) = packTX a p := by

@@ -5,6 +5,8 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
+set_option linter.style.longFile 2500
+
 public import OptimizationDynamics.Game.Differential.IsaacsViscosity
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Linarith
@@ -709,28 +711,33 @@ def NonantW : Set ((ℝ → U) → (ℝ → W)) :=
   {α | (∀ s, ∀ u₁ ∈ G.AdmU, ∀ u₂ ∈ G.AdmU, AgreeBefore s u₁ u₂ → AgreeBefore s (α u₁) (α u₂)) ∧
     ∀ u ∈ G.AdmU, α u ∈ G.AdmW}
 
-private lemma stronglyMeasurable_of_continuousOn_compact {X : Type*} [TopologicalSpace X]
-    {α : Type*} [PseudoMetricSpace α] {s : Set X} (hs : IsCompact s)
+private lemma stronglyMeasurable_of_continuousOn_compact
+    {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
+    {α : Type*} [PseudoMetricSpace α] [MeasurableSpace α] [BorelSpace α]
+    {s : Set X} (hs : IsCompact s)
     {φ : X → α} (hφ : ContinuousOn φ s) {γ : ℝ → X} (hγm : Measurable γ) (hγs : ∀ r, γ r ∈ s) :
     StronglyMeasurable (fun r ↦ φ (γ r)) := by
   have hcomp_range : IsCompact (φ '' s) := hs.image_of_continuousOn hφ
   have hsep : TopologicalSpace.IsSeparable (range fun r ↦ φ (γ r)) :=
     hcomp_range.isSeparable.mono (by rintro _ ⟨r, rfl⟩; exact ⟨γ r, hγs r, rfl⟩)
   have hmeas_sub : Measurable (fun r ↦ (⟨γ r, hγs r⟩ : s)) := hγm.subtype_mk
-  have hcont_sub : Continuous (fun p : s ↦ φ p.1) := continuousOn_iff_continuous_restrict.mp hφ
+  have hcont_sub : Continuous (fun p : s ↦ φ p.1) :=
+    continuousOn_iff_continuous_domRestrict.mp hφ
   have hmeas : Measurable (fun r ↦ φ (γ r)) := hcont_sub.measurable.comp hmeas_sub
   exact stronglyMeasurable_iff_measurable_separable.mpr ⟨hmeas, hsep⟩
 
 private lemma aesm_f_comp (x : H) {u : ℝ → U} {w : ℝ → W}
     (hu : Measurable u ∧ ∀ s, u s ∈ G.uSet) (hw : Measurable w ∧ ∀ s, w s ∈ G.wSet) :
-    AEStronglyMeasurable (fun r ↦ -G.f x (u r) (w r)) volume :=
-  (G.stronglyMeasurable_of_continuousOn_compact (G.uSet_compact.prod G.wSet_compact)
+    AEStronglyMeasurable (fun r ↦ -G.f x (u r) (w r)) volume := by
+  letI : MeasurableSpace H := borel H
+  haveI : BorelSpace H := ⟨rfl⟩
+  exact (stronglyMeasurable_of_continuousOn_compact (G.uSet_compact.prod G.wSet_compact)
     (G.hf_cont x).neg (hu.1.prodMk hw.1) fun r ↦ ⟨hu.2 r, hw.2 r⟩).aestronglyMeasurable
 
 private lemma aesm_L_comp (x : H) {u : ℝ → U} {w : ℝ → W}
     (hu : Measurable u ∧ ∀ s, u s ∈ G.uSet) (hw : Measurable w ∧ ∀ s, w s ∈ G.wSet) :
     AEStronglyMeasurable (fun r ↦ G.L x (u r) (w r)) volume :=
-  (G.stronglyMeasurable_of_continuousOn_compact (G.uSet_compact.prod G.wSet_compact)
+  (stronglyMeasurable_of_continuousOn_compact (G.uSet_compact.prod G.wSet_compact)
     (G.hL_cont x) (hu.1.prodMk hw.1) fun r ↦ ⟨hu.2 r, hw.2 r⟩).aestronglyMeasurable
 
 /-- Underlying Carathéodory–Lipschitz ODE system on `[0, max 0 T]` for `y' = -f(y, u, w)`. -/
@@ -746,65 +753,39 @@ def toCarath (T : ℝ) : OptimalControl.ControlledCaratheodorySystem H (U × W) 
   hk_nn := Eventually.of_forall fun _ ↦ G.hLf
   hg_int := integrableOn_const (by simp)
   hf_meas x {p} hp := by
-    have hcomp_range : IsCompact ((fun q : U × W ↦ -G.f x q.1 q.2) '' (G.uSet ×ˢ G.wSet)) :=
-      (G.uSet_compact.prod G.wSet_compact).image_of_continuousOn (G.hf_cont x).neg
-    have hcont_sub : Continuous (fun q : ↥(G.uSet ×ˢ G.wSet) ↦ -G.f x q.1.1 q.1.2) :=
-      continuousOn_iff_continuous_restrict.mp (G.hf_cont x).neg
-    have hmem_ae : ∀ᵐ r ∂volume.restrict (Icc 0 (max 0 T)), p r ∈ G.uSet ×ˢ G.wSet := hp.2
+    letI : MeasurableSpace H := borel H
+    haveI : BorelSpace H := ⟨rfl⟩
     obtain ⟨u₀, hu₀⟩ := G.uSet_ne
     obtain ⟨w₀, hw₀⟩ := G.wSet_ne
-    let p' : ℝ → ↥(G.uSet ×ˢ G.wSet) := fun r ↦
-      @dite _ (p r ∈ G.uSet ×ˢ G.wSet) (Classical.propDecidable _)
-        (fun hr ↦ ⟨p r, hr⟩) (fun _ ↦ ⟨(u₀, w₀), ⟨hu₀, hw₀⟩⟩)
-    have hp'_aem : AEMeasurable p' (volume.restrict (Icc 0 (max 0 T))) := by
-      refine aemeasurable_iff_measurable_ae.mpr ?_
-      -- Use measurability of `p` via `hp.1.measurable_mk`
-      let q := hp.1.aemeasurable.mk p
-      have hqm : Measurable q := hp.1.aemeasurable.measurable_mk
-      have hqp : p =ᵐ[volume.restrict (Icc 0 (max 0 T))] q := hp.1.aemeasurable.ae_eq_mk
-      have hq_mem : ∀ᵐ r ∂volume.restrict (Icc 0 (max 0 T)), q r ∈ G.uSet ×ˢ G.wSet := by
-        filter_upwards [hqp, hmem_ae] with r he hm; rwa [← he]
-      let q' : ℝ → ↥(G.uSet ×ˢ G.wSet) := fun r ↦
-        @dite _ (q r ∈ G.uSet ×ˢ G.wSet) (Classical.propDecidable _)
-          (fun hr ↦ ⟨q r, hr⟩) (fun _ ↦ ⟨(u₀, w₀), ⟨hu₀, hw₀⟩⟩)
-      have hq'_m : Measurable q' := by
-        have hms : MeasurableSet {r | q r ∈ G.uSet ×ˢ G.wSet} :=
-          hqm (G.uSet_compact.prod G.wSet_compact).isClosed.measurableSet
-        refine measurable_subtype_coe_iff.mp ?_
-        classical
-        have hcoe : (fun r ↦ (q' r : U × W)) =
-            fun r ↦ if r ∈ {r | q r ∈ G.uSet ×ˢ G.wSet} then q r else (u₀, w₀) := by
-          funext r; dsimp [q']; split_ifs <;> rfl
-        rw [hcoe]
-        exact Measurable.ite hms hqm measurable_const
-      refine ⟨q', hq'_m, ?_⟩
-      filter_upwards [hqp] with r he
-      dsimp [p', q']; simp [he]
-    have hsm : AEStronglyMeasurable (fun r ↦ -G.f x (p' r).1.1 (p' r).1.2)
-        (volume.restrict (Icc 0 (max 0 T))) := by
-      have hsep : TopologicalSpace.IsSeparable (range fun r ↦ -G.f x (p' r).1.1 (p' r).1.2) :=
-        hcomp_range.isSeparable.mono (by rintro _ ⟨r, rfl⟩; exact ⟨(p' r).1, (p' r).2, rfl⟩)
-      exact aestronglyMeasurable_iff_aemeasurable_separable.mpr
-        ⟨hcont_sub.measurable.comp_aemeasurable hp'_aem,
-          ⟨_, hsep, Eventually.of_forall fun r ↦ mem_range_self r⟩⟩
-    refine hsm.congr ?_
-    filter_upwards [hmem_ae] with r hr
-    dsimp [p']; rw [dif_pos hr]
+    classical
+    let p' : ℝ → U × W :=
+      fun r ↦ if p r ∈ G.uSet ×ˢ G.wSet then p r else (u₀, w₀)
+    have hms : MeasurableSet {r | p r ∈ G.uSet ×ˢ G.wSet} :=
+      hp.1 (G.uSet_compact.prod G.wSet_compact).isClosed.measurableSet
+    have hp'_m : Measurable p' := Measurable.ite hms hp.1 measurable_const
+    have hp'_mem : ∀ r, p' r ∈ G.uSet ×ˢ G.wSet := fun r ↦ by
+      dsimp [p']; split_ifs with hr
+      · exact hr
+      · exact ⟨hu₀, hw₀⟩
+    have hsm : StronglyMeasurable (fun r ↦ -G.f x (p' r).1 (p' r).2) :=
+      stronglyMeasurable_of_continuousOn_compact (G.uSet_compact.prod G.wSet_compact)
+        (G.hf_cont x).neg hp'_m hp'_mem
+    refine hsm.aestronglyMeasurable.congr ?_
+    filter_upwards [hp.2] with r hr
+    change -G.f x (p' r).1 (p' r).2 = -G.f x (p r).1 (p r).2
+    have hpr : p r ∈ G.uSet ×ˢ G.wSet := hr
+    simp [p', hpr]
   hf_bound := Eventually.of_forall fun _ p hp ↦ by
     rw [norm_neg]; exact G.hf_bd 0 p.1 hp.1 p.2 hp.2
   hf_lip := Eventually.of_forall fun _ p hp x y ↦ by
-    rw [show -G.f x p.1 p.2 - -G.f y p.1 p.2 = -(G.f x p.1 p.2 - G.f y p.1 p.2) by ring, norm_neg]
+    rw [show -G.f x p.1 p.2 - -G.f y p.1 p.2 = -(G.f x p.1 p.2 - G.f y p.1 p.2) by abel, norm_neg]
     exact G.hf_lip x y p.1 hp.1 p.2 hp.2
 
 private lemma adm_pair_of_mem {T : ℝ} {u : ℝ → U} {w : ℝ → W}
     (hu : Measurable u ∧ ∀ s, u s ∈ G.uSet) (hw : Measurable w ∧ ∀ s, w s ∈ G.wSet) :
     OptimalControl.IsOpenLoopAdmissible (G.toCarath T).admissible 0 (max 0 T)
       (fun r ↦ (u r, w r)) :=
-  ⟨(hu.1.prodMk hw.1).aemeasurable, Eventually.of_forall fun r ↦ ⟨hu.2 r, hw.2 r⟩⟩
-
-private lemma pair_mem_of_adm {u : ℝ → U} {w : ℝ → W}
-    (hu : u ∈ G.AdmU) (hw : w ∈ G.AdmW) :
-    ∀ s, (u s, w s) ∈ G.uSet ×ˢ G.wSet := fun s ↦ ⟨hu.2 s, hw.2 s⟩
+  ⟨hu.1.prodMk hw.1, Eventually.of_forall fun r ↦ ⟨hu.2 r, hw.2 r⟩⟩
 
 /-- Canonical ODE trajectory `y(s)` solving `y(s) = x - ∫₀ˢ f(y(r), u(r), w(r)) dr` on `[0, ∞)`
 for any measurable admissible controls `(u, w)` (defined via `Classical.dite` so the flow is a
@@ -829,7 +810,7 @@ private lemma traj_eq_carath {T s : ℝ} (hs0 : 0 ≤ s) (hsT : s ≤ T)
     (hu : Measurable u ∧ ∀ r, u r ∈ G.uSet) (hw : Measurable w ∧ ∀ r, w r ∈ G.wSet) :
     G.traj x u w s = (G.toCarath T).state x (G.adm_pair_of_mem hu hw) s := by
   have h1 : G.traj x u w s = (G.toCarath s).state x (G.adm_pair_of_mem hu hw) s := by
-    dsimp [traj]; rw [dif_pos ⟨hu, hw⟩, max_eq_right hs0]
+    dsimp [traj]; rw [dite_eq_left ⟨hu, hw⟩, max_eq_right hs0]
   rw [h1]
   have hsub_ac : AbsolutelyContinuousOnInterval
       ((G.toCarath T).state x (G.adm_pair_of_mem hu hw)) 0 s :=
@@ -1027,10 +1008,11 @@ lemma intervalIntegrable_runCost {t : ℝ} (ht : 0 ≤ t) (x : H) {u : ℝ → U
 
 /-- Zero-time identities. -/
 lemma state_zero (x : H) (u : ℝ → U) (w : ℝ → W) : G.state 0 x u w = x := by
-  dsimp [state, traj]
-  split_ifs with h
-  · simpa [toCarath] using (G.toCarath 0).state_initial x (G.adm_pair_of_mem h.1 h.2)
-  · rfl
+  unfold state traj
+  by_cases h : (Measurable u ∧ ∀ r, u r ∈ G.uSet) ∧ (Measurable w ∧ ∀ r, w r ∈ G.wSet)
+  · rw [dite_eq_left h]
+    simpa [toCarath] using (G.toCarath 0).state_initial x (G.adm_pair_of_mem h.1 h.2)
+  · rw [dite_eq_right h]
 
 lemma runCost_zero (x : H) (u : ℝ → U) (w : ℝ → W) : G.runCost 0 x u w = 0 := by
   simp [runCost]
@@ -1093,7 +1075,8 @@ lemma traj_shift_eq {t h r : ℝ} (hh : 0 ≤ h) (ht : h ≤ t) (hr : r ∈ Icc 
     have hq1' : q₁ + h ∈ Icc 0 t := ⟨by linarith [hq₁.1], by linarith [hq₁.2]⟩
     have hq2' : q₂ + h ∈ Icc 0 t := ⟨by linarith [hq₂.1], by linarith [hq₂.2]⟩
     have := G.traj_lipschitz_t hq1' hq2' x hu hw
-    simpa [z, add_sub_add_right_eq_sub] using this
+    change ‖G.traj x u w (q₁ + h) - G.traj x u w (q₂ + h)‖ ≤ G.M_f * |q₁ - q₂|
+    simpa [add_sub_add_right_eq_sub] using this
   have hz_der : ∀ᵐ q ∂volume.restrict (Icc 0 (t - h)),
       HasDerivAt z ((G.toCarath (t - h)).f q (z q) (shiftCtrl h u q, shiftCtrl h w q)) q := by
     have hder := G.traj_ae_hasDerivAt ht0 x hu hw
@@ -1106,7 +1089,7 @@ lemma traj_shift_eq {t h r : ℝ} (hh : 0 ≤ h) (ht : h ≤ t) (hr : r ∈ Icc 
     filter_upwards [ae_restrict_of_ae hsh_ae, ae_restrict_mem measurableSet_Icc] with q hq hqm
     have hmem : q + h ∈ Icc 0 t := ⟨by linarith [hqm.1], by linarith [hqm.2]⟩
     exact ((hq hmem).comp q ((hasDerivAt_id q).add_const h)).congr_deriv (by
-      dsimp [toCarath, z, shiftCtrl]; ring_nf)
+      simp [toCarath, z, shiftCtrl])
   have heq := (G.toCarath (t - h)).eqOn_state_of_ae_hasDerivAt (G.state h x u w)
     (G.adm_pair_of_mem hush hwsh)
     (by simpa [toCarath, max_eq_right hth] using hz_ac)
@@ -1279,6 +1262,27 @@ lemma ekLowerVal_abs_le {t : ℝ} (ht : 0 ≤ t) (x : H) :
     rintro _ ⟨w, hw, rfl⟩
     exact (le_abs_self _).trans (G.payoff_abs_le ht x (hβ₀.2 w hw) hw)
 
+private lemma dual_traj (r : ℝ) (y : H) (u : ℝ → U) (w : ℝ → W) :
+    G.dual.traj y w u r = G.traj y u w r := by
+  unfold traj
+  by_cases h : (Measurable u ∧ ∀ s, u s ∈ G.uSet) ∧ (Measurable w ∧ ∀ s, w s ∈ G.wSet)
+  · have h' : (Measurable w ∧ ∀ s, w s ∈ G.dual.uSet) ∧
+        (Measurable u ∧ ∀ s, u s ∈ G.dual.wSet) := ⟨h.2, h.1⟩
+    rw [dite_eq_left h', dite_eq_left h]
+    by_cases hr : 0 ≤ r
+    · have heq := (G.toCarath r).eqOn_state_of_ae_hasDerivAt y (G.adm_pair_of_mem h.1 h.2)
+        ((G.dual.toCarath r).state_absolutelyContinuousOnInterval y
+          (G.dual.adm_pair_of_mem h'.1 h'.2))
+        ((G.dual.toCarath r).state_ae_hasDerivAt y (G.dual.adm_pair_of_mem h'.1 h'.2))
+        ((G.dual.toCarath r).state_initial y (G.dual.adm_pair_of_mem h'.1 h'.2))
+      exact heq ⟨hr, by dsimp [toCarath]; rw [max_eq_right hr]⟩
+    · have hrm : max 0 r = 0 := max_eq_left (le_of_not_ge hr)
+      rw [hrm]
+      simp [toCarath, (G.dual.toCarath r).state_initial, (G.toCarath r).state_initial]
+  · have h' : ¬((Measurable w ∧ ∀ s, w s ∈ G.dual.uSet) ∧
+        (Measurable u ∧ ∀ s, u s ∈ G.dual.wSet)) := fun ⟨hw, hu⟩ ↦ h ⟨hu, hw⟩
+    rw [dite_eq_right h', dite_eq_right h]
+
 /-- **Exact duality**: `G.dual.ekLowerVal t x = -G.ekUpperVal t x`. -/
 lemma dual_ekLowerVal_eq_neg {t : ℝ} (ht : 0 ≤ t) (x : H) :
     G.dual.ekLowerVal t x = -G.ekUpperVal t x := by
@@ -1288,36 +1292,19 @@ lemma dual_ekLowerVal_eq_neg {t : ℝ} (ht : 0 ≤ t) (x : H) :
   have hsInf_neg_img : ∀ s : Set ℝ, sInf (Neg.neg '' s) = -sSup s := fun s ↦ by
     have : Neg.neg '' s = -s := by ext a; simp [Set.mem_neg]
     rw [this, Real.sInf_neg]
-  have hdual_traj : ∀ r y u w, G.dual.traj y w u r = G.traj y u w r := by
-    intro r y u w
-    dsimp [traj]
-    by_cases h : (Measurable u ∧ ∀ s, u s ∈ G.uSet) ∧ (Measurable w ∧ ∀ s, w s ∈ G.wSet)
-    · have h' : (Measurable w ∧ ∀ s, w s ∈ G.dual.uSet) ∧
-          (Measurable u ∧ ∀ s, u s ∈ G.dual.wSet) := ⟨h.2, h.1⟩
-      rw [dif_pos h', dif_pos h]
-      by_cases hr : 0 ≤ r
-      · have heq := (G.toCarath r).eqOn_state_of_ae_hasDerivAt y (G.adm_pair_of_mem h.1 h.2)
-          ((G.dual.toCarath r).state_absolutelyContinuousOnInterval y
-            (G.dual.adm_pair_of_mem h'.1 h'.2))
-          ((G.dual.toCarath r).state_ae_hasDerivAt y (G.dual.adm_pair_of_mem h'.1 h'.2))
-          ((G.dual.toCarath r).state_initial y (G.dual.adm_pair_of_mem h'.1 h'.2))
-        exact heq ⟨hr, by dsimp [toCarath]; rw [max_eq_right hr]⟩
-      · have hrm : max 0 r = 0 := max_eq_left (le_of_not_ge hr)
-        rw [hrm]
-        simp [toCarath, (G.dual.toCarath r).state_initial, (G.toCarath r).state_initial]
-    · have h' : ¬((Measurable w ∧ ∀ s, w s ∈ G.dual.uSet) ∧
-          (Measurable u ∧ ∀ s, u s ∈ G.dual.wSet)) := fun ⟨hw, hu⟩ ↦ h ⟨hu, hw⟩
-      rw [dif_neg h', dif_neg h]
   have hdual_pay : ∀ r y u w, G.dual.payoff r y w u = -G.payoff r y u w := fun r y u w ↦ by
     unfold payoff runCost state
-    simp only [hdual_traj, dual, intervalIntegral.integral_neg]; ring
+    change (∫ s in (0 : ℝ)..r, -G.L (G.dual.traj y w u s) (u s) (w s)) +
+        (-G.g (G.dual.traj y w u r)) =
+      -((∫ s in (0 : ℝ)..r, G.L (G.traj y u w s) (u s) (w s)) + G.g (G.traj y u w r))
+    simp only [G.dual_traj, intervalIntegral.integral_neg]; ring
   have hinner : ∀ α : (ℝ → U) → (ℝ → W),
       sSup ((fun u ↦ G.dual.payoff t x (α u) u) '' G.dual.AdmW) =
       -sInf ((fun u ↦ G.payoff t x u (α u)) '' G.AdmU) := fun α ↦ by
     have hset : (fun u ↦ G.dual.payoff t x (α u) u) '' G.dual.AdmW =
         Neg.neg '' ((fun u ↦ G.payoff t x u (α u)) '' G.AdmU) := by
       rw [Set.image_image]; ext a; simp only [Set.mem_image]
-      constructor <;> rintro ⟨u, hu, rfl⟩ <;> exact ⟨u, hu, by rw [hdual_pay]; ring⟩
+      constructor <;> rintro ⟨u, hu, rfl⟩ <;> exact ⟨u, hu, by rw [hdual_pay]⟩
     rw [hset, hsSup_neg_img]
   unfold ekLowerVal ekUpperVal
   have hset : ((fun α ↦ sSup ((fun u ↦ G.dual.payoff t x (α u) u) '' G.dual.AdmW)) ''
@@ -1337,7 +1324,7 @@ lemma ekUpperVal_abs_le {t : ℝ} (ht : 0 ≤ t) (x : H) :
 
 lemma ekLowerVal_zero (x : H) : G.ekLowerVal 0 x = G.g x := by
   unfold ekLowerVal
-  have heq : ∀ β w, G.payoff 0 x (β w) w = G.g x := fun β w ↦ by
+  have heq : ∀ (β : (ℝ → W) → (ℝ → U)) (w : ℝ → W), G.payoff 0 x (β w) w = G.g x := fun β w ↦ by
     simp [payoff, G.runCost_zero, G.state_zero]
   have hset : ((fun β ↦ sSup ((fun w ↦ G.payoff 0 x (β w) w) '' G.AdmW)) '' G.NonantU) =
       {G.g x} := by
@@ -1595,11 +1582,15 @@ lemma ekLowerVal_lipschitz_t {T t₁ t₂ : ℝ} (ht₁ : t₁ ∈ Icc 0 T) (ht�
             ≤ (G.L_L * s + G.L_g) * Real.exp (G.L_f * s) * ‖G.state h x (β w) w - x‖ :=
               G.ekLowerVal_lipschitz_x hs0 _ _
           _ ≤ (G.L_L * T + G.L_g) * Real.exp (G.L_f * T) * (G.M_f * h) := by
+              have hT0 : 0 ≤ T := (hs0.trans hst).trans htT
+              have hcoef : 0 ≤ G.L_L * T + G.L_g :=
+                add_nonneg (mul_nonneg G.hLL hT0) G.hLg
               refine mul_le_mul ?_ (G.traj_disp_le ⟨hh, le_rfl⟩ x (hβ.2 w hw) hw)
-                (norm_nonneg _) (by have := G.hLL; have := G.hLg; positivity)
-              refine mul_le_mul (by have := G.hLL; linarith [hst.trans htT])
+                (norm_nonneg _) (mul_nonneg hcoef (Real.exp_nonneg _))
+              refine mul_le_mul
+                (add_le_add_right (mul_le_mul_of_nonneg_left (hst.trans htT) G.hLL) _)
                 (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (hst.trans htT) G.hLf))
-                (Real.exp_nonneg _) (by have := G.hLL; have := G.hLg; linarith [hs0, hst, htT])
+                (Real.exp_nonneg _) hcoef
           _ = (G.L_L * T + G.L_g) * Real.exp (G.L_f * T) * G.M_f * h := by ring
       calc |(G.runCost h x (β w) w + G.ekLowerVal s (G.state h x (β w) w)) - G.ekLowerVal s x|
           = |G.runCost h x (β w) w + (G.ekLowerVal s (G.state h x (β w) w) - G.ekLowerVal s x)| :=
@@ -1647,7 +1638,8 @@ lemma ekLowerVal_lipschitz_t {T t₁ t₂ : ℝ} (ht₁ : t₁ ∈ Icc 0 T) (ht�
             rw [← he]; linarith [(abs_le.mp (hstep β₀ hβ₀ w hw)).2])
       linarith
   by_cases h12 : t₁ ≤ t₂
-  · rw [abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr h12), abs_sub_comm]
+  · rw [abs_sub_comm (G.ekLowerVal t₁ x), abs_sub_comm t₁ t₂,
+      abs_of_nonneg (sub_nonneg.mpr h12)]
     exact hle ht₁.1 h12 ht₂.2
   · have h21 : t₂ ≤ t₁ := le_of_not_ge h12
     rw [abs_of_nonneg (sub_nonneg.mpr h21)]

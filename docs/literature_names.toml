@@ -5620,6 +5620,10 @@
 "OptimizationDynamics.CDLLMasterEndToEnd.cdll_nplayer_flocking_nash_convergence" = "O(1/N) N-player LQ flocking Nash convergence from the master equation"
 "OptimizationDynamics.CDLLMasterEndToEnd.flockingNPlayerValue_is_exact_nash_pde" = "Exact N-player Nash PDE verification for LQ flocking"
 
+"OptimizationDynamics.Game.Differential.ElliottKaltonIsaacsE2E.comparison_cauchy_state_dep" = "State-dependent first-order Cauchy comparison principle"
+"OptimizationDynamics.Game.Differential.ElliottKaltonIsaacsE2E.evans_souganidis_value_le" = "Unconditional value ordering V⁻ ≤ V⁺ for state-dependent differential games"
+"OptimizationDynamics.Game.Differential.ElliottKaltonIsaacsE2E.simple_motion_value_eq" = "Unconditional value existence for asymmetric simple-motion games"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

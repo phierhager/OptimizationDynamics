@@ -1683,6 +1683,7 @@ public import OptimizationDynamics.StochasticApproximation
 public import OptimizationDynamics.Systems.AlgConvergenceFeedbackBridge
 public import OptimizationDynamics.Systems.AlgorithmIQCCertificates
 public import OptimizationDynamics.Systems.CLFAndBrockett
+public import OptimizationDynamics.Systems.ChowRashevskii
 public import OptimizationDynamics.Systems.CircleCriterionIQC
 public import OptimizationDynamics.Systems.ContinuousHInfinity
 public import OptimizationDynamics.Systems.ContractionAnalysis

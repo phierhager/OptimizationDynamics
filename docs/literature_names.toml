@@ -5606,6 +5606,11 @@
 "OptimizationDynamics.Game.Differential.ElliottKaltonDPP.lowerValue_isLocalSolutionOn_eucl" = "Elliott–Kalton lower value Isaacs viscosity solution on ℝ^d"
 "OptimizationDynamics.Game.Differential.ElliottKaltonDPP.upperValue_isLocalSolutionOn_eucl" = "Elliott–Kalton upper value Isaacs viscosity solution on ℝ^d"
 
+"OptimizationDynamics.Systems.ChowRashevskii.chow_rashevskii_connected" = "Chow–Rashevskii controllability theorem on connected open domains"
+"OptimizationDynamics.Systems.ChowRashevskii.chow_rashevskii_global" = "Global Chow–Rashevskii controllability theorem on ℝ^d"
+"OptimizationDynamics.Systems.ChowRashevskii.chow_rashevskii_orbit_isOpen" = "Openness of Lie-bracket-generating orbits (Chow–Rashevskii)"
+"OptimizationDynamics.Systems.ChowRashevskii.smoothFlow_bch_commutator" = "Baker–Campbell–Hausdorff second-order commutator flow expansion"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

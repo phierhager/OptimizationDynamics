@@ -5591,6 +5591,13 @@
 "OptimizationDynamics.Probability.GrossHypercontractivity.nelson_ou_hypercontractivity_pi" = "Product Nelson Ornstein–Uhlenbeck hypercontractivity"
 "OptimizationDynamics.Probability.GrossHypercontractivity.two_point_gross_lemma" = "Gross two-point hypercontractivity lemma"
 
+"OptimizationDynamics.PDE.Elliptic.SobolevExtensionHalfSpace.box_extension_w1p" = "W^{1,p} Sobolev extension operator on open boxes"
+"OptimizationDynamics.PDE.Elliptic.SobolevExtensionHalfSpace.halfSpace_reflect_w1p" = "Half-space reflection extension in W^{1,p}"
+"OptimizationDynamics.PDE.Elliptic.SobolevExtensionHalfSpace.morrey_embedding_w1p_box_free" = "Boundary-free Morrey–Sobolev embedding on open boxes"
+"OptimizationDynamics.PDE.Elliptic.SobolevExtensionHalfSpace.rellich_kondrachov_w1p_lp_box_free" = "Boundary-free Rellich–Kondrachov W^{1,p}(Q) ↪↪ L^p(Q) compactness"
+"OptimizationDynamics.PDE.Elliptic.SobolevExtensionHalfSpace.rellich_kondrachov_w1p_lq_box_free" = "Boundary-free Rellich–Kondrachov W^{1,p}(Q) ↪↪ L^q(Q) subcritical compactness"
+"OptimizationDynamics.PDE.Elliptic.SobolevExtensionHalfSpace.symReflect_w1p" = "Symmetric hyperplane reflection extension in W^{1,p}"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

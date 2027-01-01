@@ -1431,6 +1431,7 @@ public import OptimizationDynamics.PDE.Elliptic.RaviartThomas2D
 public import OptimizationDynamics.PDE.Elliptic.RellichKondrachovBox
 public import OptimizationDynamics.PDE.Elliptic.SchauderC2Alpha
 public import OptimizationDynamics.PDE.Elliptic.Semilinear
+public import OptimizationDynamics.PDE.Elliptic.SobolevExtensionHalfSpace
 public import OptimizationDynamics.PDE.Elliptic.SobolevW1p1D
 public import OptimizationDynamics.PDE.Elliptic.Stokes
 public import OptimizationDynamics.PDE.Elliptic.TorusSobolev

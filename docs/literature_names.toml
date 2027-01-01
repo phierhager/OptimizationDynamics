@@ -5655,6 +5655,13 @@
 
 "OptimizationDynamics.OptimalControl.SemilinearTorusCubic.torus_cubic_control_to_state_exists_unique" = "Small-data cubic elliptic control-to-state map on 𝕋^d (d ≤ 3)"
 
+"OptimizationDynamics.OttoVillaniMeasureHWI.brenier_map_exists_of_densities" = "Existence of Brenier–McCann optimal transport map for densities"
+"OptimizationDynamics.OttoVillaniMeasureHWI.measure_gross_lsi_brenier" = "Gross logarithmic Sobolev inequality via constructed Brenier HWI"
+"OptimizationDynamics.OttoVillaniMeasureHWI.measure_otto_villani_hwi_brenier" = "Otto–Villani HWI inequality via constructed Brenier map"
+"OptimizationDynamics.OttoVillaniMeasureHWI.measure_poincare_of_gross_lsi" = "Poincaré inequality derived from Gross LSI by density perturbation"
+"OptimizationDynamics.OttoVillaniMeasureHWI.measure_talagrand_t2_brenier" = "Talagrand T₂ transport-entropy inequality via constructed Brenier map"
+"OptimizationDynamics.OttoVillaniMeasureHWI.monge_ampere_ae_eq" = "Monge–Ampère Jacobian change-of-variables equation a.e."
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

@@ -5665,6 +5665,12 @@
 "OptimizationDynamics.OptimalControl.SemilinearTorusAdjoint.torus_cubic_reduced_gradient_uncond" = "Unconditional adjoint and reduced gradient for cubic elliptic control on 𝕋^d"
 "OptimizationDynamics.OptimalControl.SemilinearTorusAdjoint.torus_cubic_state_hasFDerivAt_uncond" = "Unconditional Fréchet differentiability of cubic elliptic control-to-state map"
 
+"OptimizationDynamics.PDE.ConservationLaws.KruzkovMonolithic.kruzkov_doubled_mollified_nd" = "d-dimensional Kružkov doubled mollified entropy inequality"
+"OptimizationDynamics.PDE.ConservationLaws.KruzkovMonolithic.kruzkov_global_l1_contraction_nd" = "d-dimensional Kružkov global L¹(ℝ^d) contraction and uniqueness"
+"OptimizationDynamics.PDE.ConservationLaws.KruzkovMonolithic.kruzkov_kato_nd" = "d-dimensional Kružkov–Kato diagonal entropy inequality"
+"OptimizationDynamics.PDE.ConservationLaws.KruzkovMonolithic.kruzkov_l1_contraction_nd" = "d-dimensional Kružkov local L¹ contraction and domain-of-dependence uniqueness"
+"OptimizationDynamics.PDE.ConservationLaws.KruzkovMonolithic.kruzkov_nd_linear_advection_isEntropySolution" = "d-dimensional traveling-wave Kružkov entropy solution for linear advection"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

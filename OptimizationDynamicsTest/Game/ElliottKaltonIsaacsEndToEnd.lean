@@ -47,7 +47,9 @@ theorem simple_motion_r3_value_ham (p : EuclideanSpace ℝ (Fin 3)) :
 
 /-- End-to-end unconditional value existence `V⁻ = V⁺` for asymmetric simple motion on `ℝ³`
 with speeds `(3, 1)` and nonlinear non-smooth terminal cost `g(x) = min 1 ‖x‖`! -/
-theorem simple_motion_r3_value_exists {T : ℝ} (hT : 0 ≤ T) :
+theorem simple_motion_r3_value_exists
+    [MeasurableSpace (EuclideanSpace ℝ (Fin 3))] [BorelSpace (EuclideanSpace ℝ (Fin 3))]
+    {T : ℝ} (hT : 0 ≤ T) :
     let H := EuclideanSpace ℝ (Fin 3)
     let g : H → ℝ := fun x ↦ min 1 ‖x‖
     ∃ G : OptimizationDynamics.Game.Differential.ElliottKaltonDPP.ODEGameData H H H,
@@ -63,40 +65,26 @@ theorem simple_motion_r3_value_exists {T : ℝ} (hT : 0 ≤ T) :
       ContinuousOn (Function.uncurry G.ekLowerVal) (Set.Icc 0 T ×ˢ Set.univ) ∧
       (∀ x : H, G.ekLowerVal 0 x = g x) := by
   intro H g
+  have hmin_lip : ∀ a b : H, min 1 ‖a‖ - min 1 ‖b‖ ≤ ‖a - b‖ := fun a b ↦ by
+    have hnn := norm_nonneg (a - b)
+    have htri := (le_abs_self _).trans (abs_norm_sub_norm_le a b)
+    by_cases ha : ‖a‖ ≤ 1
+    · by_cases hb : ‖b‖ ≤ 1
+      · rw [min_eq_right ha, min_eq_right hb]; exact htri
+      · rw [min_eq_right ha, min_eq_left (le_of_not_ge hb)]; linarith
+    · by_cases hb : ‖b‖ ≤ 1
+      · rw [min_eq_left (le_of_not_ge ha), min_eq_right hb]; linarith
+      · rw [min_eq_left (le_of_not_ge ha), min_eq_left (le_of_not_ge hb)]; linarith
   have h := simple_motion_value_eq (H := H) (v_u := 3) (v_w := 1) (M_g := 1) (L_g := 1) (T := T)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) hT g
     (fun x ↦ abs_le.mpr ⟨by linarith [le_min (by norm_num : (0 : ℝ) ≤ 1) (norm_nonneg x)],
       min_le_left _ _⟩)
     (fun x y ↦ by
       rw [one_mul]
-      have h1 : min 1 ‖x‖ - min 1 ‖y‖ ≤ ‖x - y‖ := by
-        by_cases hx : ‖x‖ ≤ 1
-        · rw [min_eq_right hx]
-          have : min 1 ‖y‖ ≥ min ‖x‖ ‖y‖ := min_le_min hx le_rfl
-          by_cases hy : ‖y‖ ≤ 1
-          · rw [min_eq_right hy]; exact (le_abs_self _).trans (abs_norm_sub_norm_le x y)
-          · rw [min_eq_left (le_of_not_ge hy)]; linarith
-        · rw [min_eq_left (le_of_not_ge hx)]
-          by_cases hy : ‖y‖ ≤ 1
-          · rw [min_eq_right hy]
-            have := (le_abs_self _).trans (abs_norm_sub_norm_le x y)
-            linarith
-          · rw [min_eq_left (le_of_not_ge hy)]; simpa using norm_nonneg (x - y)
-      have h2 : min 1 ‖y‖ - min 1 ‖x‖ ≤ ‖x - y‖ := by
-        rw [norm_sub_rev]
-        by_cases hy : ‖y‖ ≤ 1
-        · rw [min_eq_right hy]
-          by_cases hx : ‖x‖ ≤ 1
-          · rw [min_eq_right hx]; exact (le_abs_self _).trans (abs_norm_sub_norm_le y x)
-          · rw [min_eq_left (le_of_not_ge hx)]; linarith
-        · rw [min_eq_left (le_of_not_ge hy)]
-          by_cases hx : ‖x‖ ≤ 1
-          · rw [min_eq_right hx]
-            have := (le_abs_self _).trans (abs_norm_sub_norm_le y x)
-            linarith
-          · rw [min_eq_left (le_of_not_ge hx)]; simpa using norm_nonneg (y - x)
-      exact abs_le.mpr ⟨by linarith, h1⟩)
+      exact abs_le.mpr ⟨by have := hmin_lip y x; rw [norm_sub_rev] at this; linarith,
+        hmin_lip x y⟩)
   norm_num at h
-  exact h
+  obtain ⟨G, h1, h2, h3, h4, h5, hval, hsol, hcont, hinit⟩ := h
+  exact ⟨G, h1, h2, h3, h4, h5, fun t ht x ↦ hval t ht.1 ht.2 x, hsol, hcont, hinit⟩
 
 end OptimizationDynamics.Test.Game.Differential.ElliottKaltonIsaacsE2E

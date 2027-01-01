@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.Foundations.MeasureTheory.Integral.PrekopaLeindlerAndBrunnMinkowski
+import OptimizationDynamics.Foundations.MeasureTheory.Integral.PrekopaLeindlerAndBrunnMinkowski
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum

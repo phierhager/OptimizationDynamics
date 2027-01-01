@@ -41,7 +41,7 @@ cone `K : ProperCone ℝ E`, reusing Mathlib's `ProperCone`, `ProperCone.hyperpl
    and `resolvent_anti_cone`.
 3. **Weak Krein–Rutman Theorem (`krein_rutman_weak`)**: for any salient **total** proper cone
    `closure ((K : Set E) - (K : Set E)) = Set.univ` (covering `L^p₊`, `ℓ^p₊`, `c₀₊` where
-   `interior K = ∅`), via isometric complexification `Complexification E`, Riesz finite-ascent
+   `interior K = ∅`), via isometric complexification `TaylorCompl E`, Riesz finite-ascent
    decomposition on `{|z| = r}`, and leading-pole comparison on `(lam - r)^m • R(lam)`. Requires no
    normality or solidness assumption on `K`, and yields both a primal eigenvector `v ∈ K \ {0}` and
    a dual eigenvector `φ ∈ dualCone K \ {0}`. `krein_rutman_weak_of_solid` is retained as a
@@ -411,7 +411,7 @@ lemma summable_neumann [CompleteSpace E] {T : E →L[ℝ] E} {lam : ℝ}
 /-- For `lam > opSpecRadius T`, `lam • 1 - T` is a unit with inverse given by the Neumann series
 `∑' n, (lam ^ (n + 1))⁻¹ • T ^ n`. Note: adapts the standard Banach-algebra Neumann series in
 [brezis2011] to the real operator spectral radius `opSpecRadius T`. -/
-@[main_result, cite brezis2011 "Ch. 6 (Resolvent and Neumann series)" (relation := adapted)]
+@[main_result, cite deimling1985 "Ch. 6 (Resolvent and Neumann series)" (relation := adapted)]
 theorem hasSum_neumann_resolvent {T : E →L[ℝ] E} {lam : ℝ} (hlam : opSpecRadius T < lam) :
     IsUnit (lam • (1 : E →L[ℝ] E) - T) ∧
       HasSum (fun n : ℕ ↦ (lam ^ (n + 1))⁻¹ • T ^ n)
@@ -485,7 +485,7 @@ lemma pow_mem_cone {K : ProperCone ℝ E} {T : E →L[ℝ] E}
 /-- **Resolvent positivity**: for a positive operator `T` (`T(K) ⊆ K`) and any
 `lam > opSpecRadius T`, the resolvent `(lam • 1 - T)⁻¹` maps `K` into `K`. Adapts the Neumann
 series positivity principle ([brezis2011], Ch. 6) to proper cones in Banach spaces. -/
-@[main_result, cite brezis2011 "Ch. 6 (Positive resolvent)" (relation := adapted)]
+@[main_result, cite deimling1985 "Ch. 6 (Positive resolvent)" (relation := adapted)]
 theorem resolvent_mem_cone {K : ProperCone ℝ E} {T : E →L[ℝ] E}
     (hpos : ∀ x ∈ K, T x ∈ K) {lam : ℝ} (hlam : opSpecRadius T < lam)
     {x : E} (hx : x ∈ K) :
@@ -594,37 +594,37 @@ end SpectralRadius
 
 /-! ### Section 3: Isometric complexification (Taylor norm) -/
 
-section Complexification
+section TaylorCompl
 
-/-- Complexification `E ⊕ i E` of a real normed space `E`, equipped with the Taylor norm
+/-- TaylorCompl `E ⊕ i E` of a real normed space `E`, equipped with the Taylor norm
 `‖(x, y)‖ = ⨆ θ : ℝ, ‖cos θ • x - sin θ • y‖`, giving a complex Banach space with exact
 norm preservation `‖(complexifyCLM T) ^ n‖ = ‖T ^ n‖`. -/
 @[ext]
-structure Complexification (E : Type*) where
+structure TaylorCompl (E : Type*) where
   /-- Real part. -/
   re : E
   /-- Imaginary part. -/
   im : E
 
-namespace Complexification
+namespace TaylorCompl
 
 variable {E : Type*}
 
-instance [Zero E] : Zero (Complexification E) := ⟨⟨0, 0⟩⟩
-instance [Add E] : Add (Complexification E) := ⟨fun v w ↦ ⟨v.re + w.re, v.im + w.im⟩⟩
-instance [Neg E] : Neg (Complexification E) := ⟨fun v ↦ ⟨-v.re, -v.im⟩⟩
-instance [Sub E] : Sub (Complexification E) := ⟨fun v w ↦ ⟨v.re - w.re, v.im - w.im⟩⟩
+instance [Zero E] : Zero (TaylorCompl E) := ⟨⟨0, 0⟩⟩
+instance [Add E] : Add (TaylorCompl E) := ⟨fun v w ↦ ⟨v.re + w.re, v.im + w.im⟩⟩
+instance [Neg E] : Neg (TaylorCompl E) := ⟨fun v ↦ ⟨-v.re, -v.im⟩⟩
+instance [Sub E] : Sub (TaylorCompl E) := ⟨fun v w ↦ ⟨v.re - w.re, v.im - w.im⟩⟩
 
-@[simp] lemma zero_re [Zero E] : (0 : Complexification E).re = 0 := rfl
-@[simp] lemma zero_im [Zero E] : (0 : Complexification E).im = 0 := rfl
-@[simp] lemma add_re [Add E] (v w : Complexification E) : (v + w).re = v.re + w.re := rfl
-@[simp] lemma add_im [Add E] (v w : Complexification E) : (v + w).im = v.im + w.im := rfl
-@[simp] lemma neg_re [Neg E] (v : Complexification E) : (-v).re = -v.re := rfl
-@[simp] lemma neg_im [Neg E] (v : Complexification E) : (-v).im = -v.im := rfl
-@[simp] lemma sub_re [Sub E] (v w : Complexification E) : (v - w).re = v.re - w.re := rfl
-@[simp] lemma sub_im [Sub E] (v w : Complexification E) : (v - w).im = v.im - w.im := rfl
+@[simp] lemma zero_re [Zero E] : (0 : TaylorCompl E).re = 0 := rfl
+@[simp] lemma zero_im [Zero E] : (0 : TaylorCompl E).im = 0 := rfl
+@[simp] lemma add_re [Add E] (v w : TaylorCompl E) : (v + w).re = v.re + w.re := rfl
+@[simp] lemma add_im [Add E] (v w : TaylorCompl E) : (v + w).im = v.im + w.im := rfl
+@[simp] lemma neg_re [Neg E] (v : TaylorCompl E) : (-v).re = -v.re := rfl
+@[simp] lemma neg_im [Neg E] (v : TaylorCompl E) : (-v).im = -v.im := rfl
+@[simp] lemma sub_re [Sub E] (v w : TaylorCompl E) : (v - w).re = v.re - w.re := rfl
+@[simp] lemma sub_im [Sub E] (v w : TaylorCompl E) : (v - w).im = v.im - w.im := rfl
 
-instance [AddCommGroup E] : AddCommGroup (Complexification E) where
+instance [AddCommGroup E] : AddCommGroup (TaylorCompl E) where
   add_assoc _ _ _ := by ext <;> exact add_assoc _ _ _
   zero_add _ := by ext <;> exact zero_add _
   add_zero _ := by ext <;> exact add_zero _
@@ -639,16 +639,16 @@ instance [AddCommGroup E] : AddCommGroup (Complexification E) where
   zsmul_succ' n v := by ext <;> exact SubNegMonoid.zsmul_succ' _ _
   zsmul_neg' n v := by ext <;> exact SubNegMonoid.zsmul_neg' _ _
 
-instance [AddCommGroup E] [Module ℝ E] : SMul ℂ (Complexification E) :=
+instance [AddCommGroup E] [Module ℝ E] : SMul ℂ (TaylorCompl E) :=
   ⟨fun z v ↦ ⟨z.re • v.re - z.im • v.im, z.im • v.re + z.re • v.im⟩⟩
 
-@[simp] lemma smul_re [AddCommGroup E] [Module ℝ E] (z : ℂ) (v : Complexification E) :
+@[simp] lemma smul_re [AddCommGroup E] [Module ℝ E] (z : ℂ) (v : TaylorCompl E) :
     (z • v).re = z.re • v.re - z.im • v.im := rfl
 
-@[simp] lemma smul_im [AddCommGroup E] [Module ℝ E] (z : ℂ) (v : Complexification E) :
+@[simp] lemma smul_im [AddCommGroup E] [Module ℝ E] (z : ℂ) (v : TaylorCompl E) :
     (z • v).im = z.im • v.re + z.re • v.im := rfl
 
-instance [AddCommGroup E] [Module ℝ E] : Module ℂ (Complexification E) where
+instance [AddCommGroup E] [Module ℝ E] : Module ℂ (TaylorCompl E) where
   one_smul _ := by ext <;> simp
   mul_smul _ _ _ := by
     ext <;> simp [Complex.mul_re, Complex.mul_im, smul_add, smul_sub, smul_smul] <;> module
@@ -657,7 +657,7 @@ instance [AddCommGroup E] [Module ℝ E] : Module ℂ (Complexification E) where
   add_smul _ _ _ := by ext <;> simp [add_smul] <;> module
   zero_smul _ := by ext <;> simp [smul_re, smul_im]
 
-instance [Zero E] [Nontrivial E] : Nontrivial (Complexification E) := by
+instance [Zero E] [Nontrivial E] : Nontrivial (TaylorCompl E) := by
   obtain ⟨x, y, hxy⟩ := exists_pair_ne E
   exact ⟨⟨x, 0⟩, ⟨y, 0⟩, fun h ↦ hxy (congrArg re h)⟩
 
@@ -666,15 +666,15 @@ section Normed
 variable [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- The Taylor norm `⨆ θ : ℝ, ‖cos θ • v.re - sin θ • v.im‖`. -/
-def taylorNorm (v : Complexification E) : ℝ :=
+def taylorNorm (v : TaylorCompl E) : ℝ :=
   ⨆ θ : ℝ, ‖Real.cos θ • v.re - Real.sin θ • v.im‖
 
-instance : Norm (Complexification E) := ⟨taylorNorm⟩
+instance : Norm (TaylorCompl E) := ⟨taylorNorm⟩
 
-lemma norm_def (v : Complexification E) :
+lemma norm_def (v : TaylorCompl E) :
     ‖v‖ = ⨆ θ : ℝ, ‖Real.cos θ • v.re - Real.sin θ • v.im‖ := rfl
 
-private lemma taylorNorm_bddAbove (v : Complexification E) :
+private lemma taylorNorm_bddAbove (v : TaylorCompl E) :
     BddAbove (range fun θ : ℝ ↦ ‖Real.cos θ • v.re - Real.sin θ • v.im‖) := by
   refine ⟨‖v.re‖ + ‖v.im‖, ?_⟩
   rintro _ ⟨θ, rfl⟩
@@ -687,14 +687,14 @@ private lemma taylorNorm_bddAbove (v : Complexification E) :
           (mul_le_mul_of_nonneg_right (Real.abs_sin_le_one θ) (norm_nonneg _))
     _ = ‖v.re‖ + ‖v.im‖ := by ring
 
-lemma norm_re_le (v : Complexification E) : ‖v.re‖ ≤ ‖v‖ := by
+lemma norm_re_le (v : TaylorCompl E) : ‖v.re‖ ≤ ‖v‖ := by
   simpa [norm_def, taylorNorm] using le_ciSup (taylorNorm_bddAbove v) 0
 
-lemma norm_im_le (v : Complexification E) : ‖v.im‖ ≤ ‖v‖ := by
+lemma norm_im_le (v : TaylorCompl E) : ‖v.im‖ ≤ ‖v‖ := by
   simpa [norm_def, taylorNorm, Real.cos_neg, Real.sin_neg] using
     le_ciSup (taylorNorm_bddAbove v) (-(Real.pi / 2))
 
-lemma norm_le_add (v : Complexification E) : ‖v‖ ≤ ‖v.re‖ + ‖v.im‖ := by
+lemma norm_le_add (v : TaylorCompl E) : ‖v‖ ≤ ‖v.re‖ + ‖v.im‖ := by
   refine ciSup_le fun θ ↦ ?_
   calc ‖Real.cos θ • v.re - Real.sin θ • v.im‖
       ≤ ‖Real.cos θ • v.re‖ + ‖Real.sin θ • v.im‖ := norm_sub_le _ _
@@ -705,13 +705,13 @@ lemma norm_le_add (v : Complexification E) : ‖v‖ ≤ ‖v.re‖ + ‖v.im‖
           (mul_le_mul_of_nonneg_right (Real.abs_sin_le_one θ) (norm_nonneg _))
     _ = ‖v.re‖ + ‖v.im‖ := by ring
 
-private lemma taylorCore_norm_smul (z : ℂ) (v : Complexification E) :
+private lemma taylorCore_norm_smul (z : ℂ) (v : TaylorCompl E) :
     ‖z • v‖ = ‖z‖ * ‖v‖ := by
   by_cases hz : z = 0
   · subst hz
     rw [zero_smul ℂ v, norm_zero, zero_mul]
-    exact le_antisymm (by simpa using norm_le_add (0 : Complexification E))
-      ((norm_nonneg (0 : E)).trans (norm_re_le (0 : Complexification E)))
+    exact le_antisymm (by simpa using norm_le_add (0 : TaylorCompl E))
+      ((norm_nonneg (0 : E)).trans (norm_re_le (0 : TaylorCompl E)))
   have hr_pos : 0 < ‖z‖ := norm_pos_iff.mpr hz
   set φ : ℝ := Complex.arg z
   have hre : z.re = ‖z‖ * Real.cos φ := (Complex.norm_mul_cos_arg z).symm
@@ -729,7 +729,7 @@ private lemma taylorCore_norm_smul (z : ℂ) (v : Complexification E) :
     rw [hshift (θ - φ), sub_add_cancel, norm_smul, Real.norm_eq_abs, abs_of_pos hr_pos] at this
     exact this
 
-theorem taylorCore : NormedSpace.Core ℂ (Complexification E) where
+theorem taylorCore : NormedSpace.Core ℂ (TaylorCompl E) where
   norm_nonneg v := (norm_nonneg v.re).trans (norm_re_le v)
   norm_smul := taylorCore_norm_smul
   norm_triangle v w := by
@@ -749,22 +749,22 @@ theorem taylorCore : NormedSpace.Core ℂ (Complexification E) where
       · exact norm_le_zero_iff.mp ((norm_re_le v).trans_eq h)
       · exact norm_le_zero_iff.mp ((norm_im_le v).trans_eq h)
     · rintro rfl
-      exact le_antisymm (by simpa using norm_le_add (0 : Complexification E))
-        ((norm_nonneg (0 : E)).trans (norm_re_le (0 : Complexification E)))
+      exact le_antisymm (by simpa using norm_le_add (0 : TaylorCompl E))
+        ((norm_nonneg (0 : E)).trans (norm_re_le (0 : TaylorCompl E)))
 
-instance : NormedAddCommGroup (Complexification E) :=
+instance : NormedAddCommGroup (TaylorCompl E) :=
   NormedAddCommGroup.ofCore taylorCore
 
-instance : NormedSpace ℂ (Complexification E) :=
+instance : NormedSpace ℂ (TaylorCompl E) :=
   NormedSpace.ofCore taylorCore
 
-lemma norm_ofReal (x : E) : ‖(⟨x, 0⟩ : Complexification E)‖ = ‖x‖ := by
+lemma norm_ofReal (x : E) : ‖(⟨x, 0⟩ : TaylorCompl E)‖ = ‖x‖ := by
   refine le_antisymm ?_ (norm_re_le ⟨x, 0⟩)
   refine ciSup_le fun θ ↦ ?_
   simp only [smul_zero, sub_zero, norm_smul, Real.norm_eq_abs]
   exact mul_le_of_le_one_left (norm_nonneg x) (Real.abs_cos_le_one θ)
 
-instance [CompleteSpace E] : CompleteSpace (Complexification E) := by
+instance [CompleteSpace E] : CompleteSpace (TaylorCompl E) := by
   refine Metric.complete_of_cauchySeq_tendsto fun u hu ↦ ?_
   have hre : CauchySeq (fun n ↦ (u n).re) := by
     rw [Metric.cauchySeq_iff] at hu ⊢
@@ -795,8 +795,8 @@ instance [CompleteSpace E] : CompleteSpace (Complexification E) := by
         (by simpa [dist_eq_norm] using hN₂ n (le_trans (le_max_right _ _) hn))
     _ = ε := add_halves ε
 
-/-- Complexification of a bounded real linear operator `T : E →L[ℝ] E`. -/
-def complexifyCLM (T : E →L[ℝ] E) : Complexification E →L[ℂ] Complexification E :=
+/-- TaylorCompl of a bounded real linear operator `T : E →L[ℝ] E`. -/
+def complexifyCLM (T : E →L[ℝ] E) : TaylorCompl E →L[ℂ] TaylorCompl E :=
   LinearMap.mkContinuous
     { toFun := fun v ↦ ⟨T v.re, T v.im⟩
       map_add' := fun _ _ ↦ by ext <;> simp
@@ -810,10 +810,10 @@ def complexifyCLM (T : E →L[ℝ] E) : Complexification E →L[ℂ] Complexific
       exact (T.le_opNorm _).trans
         (mul_le_mul_of_nonneg_left (le_ciSup (taylorNorm_bddAbove v) θ) (norm_nonneg T))
 
-@[simp] lemma complexifyCLM_re (T : E →L[ℝ] E) (v : Complexification E) :
+@[simp] lemma complexifyCLM_re (T : E →L[ℝ] E) (v : TaylorCompl E) :
     (complexifyCLM T v).re = T v.re := rfl
 
-@[simp] lemma complexifyCLM_im (T : E →L[ℝ] E) (v : Complexification E) :
+@[simp] lemma complexifyCLM_im (T : E →L[ℝ] E) (v : TaylorCompl E) :
     (complexifyCLM T v).im = T v.im := rfl
 
 lemma complexifyCLM_pow (T : E →L[ℝ] E) (n : ℕ) :
@@ -839,21 +839,21 @@ lemma isCompactOperator_complexifyCLM {T : E →L[ℝ] E} (hT : IsCompactOperato
     IsCompactOperator (complexifyCLM T) := by
   have hKc : IsCompact (closure (T '' closedBall (0 : E) 1)) :=
     hT.isCompact_closure_image_closedBall 1
-  have hcont : Continuous (fun p : E × E ↦ (⟨p.1, p.2⟩ : Complexification E)) := by
+  have hcont : Continuous (fun p : E × E ↦ (⟨p.1, p.2⟩ : TaylorCompl E)) := by
     refine Metric.continuous_iff.mpr fun p ε hε ↦ ⟨ε / 2, by positivity, fun q hq ↦ ?_⟩
     rw [Prod.dist_eq, max_lt_iff] at hq
     rw [dist_eq_norm]
     have h1 : ‖q.1 - p.1‖ < ε / 2 := by simpa [dist_eq_norm] using hq.1
     have h2 : ‖q.2 - p.2‖ < ε / 2 := by simpa [dist_eq_norm] using hq.2
-    calc ‖(⟨q.1, q.2⟩ : Complexification E) - ⟨p.1, p.2⟩‖
+    calc ‖(⟨q.1, q.2⟩ : TaylorCompl E) - ⟨p.1, p.2⟩‖
         ≤ ‖q.1 - p.1‖ + ‖q.2 - p.2‖ := norm_le_add _
       _ < ε / 2 + ε / 2 := add_lt_add h1 h2
       _ = ε := add_halves ε
-  set S : Set (Complexification E) :=
-    (fun p : E × E ↦ (⟨p.1, p.2⟩ : Complexification E)) ''
+  set S : Set (TaylorCompl E) :=
+    (fun p : E × E ↦ (⟨p.1, p.2⟩ : TaylorCompl E)) ''
       (closure (T '' closedBall (0 : E) 1) ×ˢ closure (T '' closedBall (0 : E) 1))
   refine ⟨S, (hKc.prod hKc).image hcont, ?_⟩
-  refine mem_of_superset (closedBall_mem_nhds (0 : Complexification E) zero_lt_one) ?_
+  refine mem_of_superset (closedBall_mem_nhds (0 : TaylorCompl E) zero_lt_one) ?_
   intro v hv
   have hv1 : ‖v‖ ≤ 1 := by simpa [mem_closedBall, dist_zero_right] using hv
   have hre_mem : v.re ∈ closedBall (0 : E) 1 := by
@@ -863,17 +863,17 @@ lemma isCompactOperator_complexifyCLM {T : E →L[ℝ] E} (hT : IsCompactOperato
   exact ⟨(T v.re, T v.im),
     ⟨subset_closure ⟨v.re, hre_mem, rfl⟩, subset_closure ⟨v.im, him_mem, rfl⟩⟩, rfl⟩
 
-/-- Complexification of a continuous real linear functional `φ : StrongDual ℝ E`. -/
-def complexifyDual (φ : StrongDual ℝ E) : Complexification E → ℂ :=
+/-- TaylorCompl of a continuous real linear functional `φ : StrongDual ℝ E`. -/
+def complexifyDual (φ : StrongDual ℝ E) : TaylorCompl E → ℂ :=
   fun v ↦ ⟨φ v.re, φ v.im⟩
 
-@[simp] lemma complexifyDual_re (φ : StrongDual ℝ E) (v : Complexification E) :
+@[simp] lemma complexifyDual_re (φ : StrongDual ℝ E) (v : TaylorCompl E) :
     (complexifyDual φ v).re = φ v.re := rfl
 
-@[simp] lemma complexifyDual_im (φ : StrongDual ℝ E) (v : Complexification E) :
+@[simp] lemma complexifyDual_im (φ : StrongDual ℝ E) (v : TaylorCompl E) :
     (complexifyDual φ v).im = φ v.im := rfl
 
-lemma complexifyDual_smul (φ : StrongDual ℝ E) (z : ℂ) (v : Complexification E) :
+lemma complexifyDual_smul (φ : StrongDual ℝ E) (z : ℂ) (v : TaylorCompl E) :
     complexifyDual φ (z • v) = z * complexifyDual φ v := by
   apply Complex.ext
   · simp [complexifyDual, Complex.mul_re, map_sub, map_smul]
@@ -894,9 +894,9 @@ lemma spectralRadius_complexifyCLM [CompleteSpace E] (T : E →L[ℝ] E) :
 
 end Normed
 
-end Complexification
+end TaylorCompl
 
-end Complexification
+end TaylorCompl
 
 /-! ### Section 4: Weak Krein–Rutman Theorem (primal and dual) -/
 
@@ -922,21 +922,21 @@ lemma unbounded_resolvent_on_interior {K : ProperCone ℝ E}
     have hT0 : T = 0 := Subsingleton.elim _ _
     exact hr.ne' (le_antisymm
       (by simpa [r, hT0] using opSpecRadius_le_norm T) (opSpecRadius_nonneg T))
-  set Tℂ := Complexification.complexifyCLM T
+  set Tℂ := TaylorCompl.complexifyCLM T
   obtain ⟨z₀, hz₀_spec, hz₀_norm_enn⟩ := spectrum.exists_nnnorm_eq_spectralRadius Tℂ
-  rw [Complexification.spectralRadius_complexifyCLM T] at hz₀_norm_enn
+  rw [TaylorCompl.spectralRadius_complexifyCLM T] at hz₀_norm_enn
   have hz₀_norm : ‖z₀‖ = r := by
     have := congrArg ENNReal.toReal hz₀_norm_enn
     rwa [ENNReal.toReal_ofReal hr.le] at this
   have hz₀_ne : z₀ ≠ 0 := fun h ↦ hr.ne' (by simpa [h] using hz₀_norm.symm)
-  have hTℂ_comp : IsCompactOperator Tℂ := Complexification.isCompactOperator_complexifyCLM hT
-  have heig_z₀ : Module.End.HasEigenvalue (Tℂ : Module.End ℂ (Complexification E)) z₀ :=
+  have hTℂ_comp : IsCompactOperator Tℂ := TaylorCompl.isCompactOperator_complexifyCLM hT
+  have heig_z₀ : Module.End.HasEigenvalue (Tℂ : Module.End ℂ (TaylorCompl E)) z₀ :=
     (hTℂ_comp.hasEigenvalue_iff_mem_spectrum hz₀_ne).mpr hz₀_spec
   obtain ⟨w₀, hw₀_eig⟩ := heig_z₀.exists_hasEigenvector
   have hw₀_ne : w₀ ≠ 0 := hw₀_eig.2
   have hw₀_eq : Tℂ w₀ = z₀ • w₀ := by
     have := hw₀_eig.1; rwa [Module.End.mem_genEigenspace_one] at this
-  have hex_w1 : ∃ w₁ : Complexification E, w₁ ≠ 0 ∧ Tℂ w₁ = z₀ • w₁ ∧ -w₁.re ∉ K := by
+  have hex_w1 : ∃ w₁ : TaylorCompl E, w₁ ≠ 0 ∧ Tℂ w₁ = z₀ • w₁ ∧ -w₁.re ∉ K := by
     by_cases hre : w₀.re ≠ 0
     · by_cases hmem : -w₀.re ∈ K
       · refine ⟨-w₀, neg_ne_zero.mpr hw₀_ne, by simp [hw₀_eq], fun hpos_mem ↦
@@ -944,7 +944,7 @@ lemma unbounded_resolvent_on_interior {K : ProperCone ℝ E}
       · exact ⟨w₀, hw₀_ne, hw₀_eq, hmem⟩
     · push Not at hre
       have him : w₀.im ≠ 0 := fun h ↦ hw₀_ne (by ext <;> simp [hre, h])
-      set w' : Complexification E := (-Complex.I) • w₀
+      set w' : TaylorCompl E := (-Complex.I) • w₀
       have hw'_re : w'.re = w₀.im := by simp [w']
       have hw'_ne : w' ≠ 0 := fun h ↦ him (by rw [← hw'_re, h]; rfl)
       have hw'_eq : Tℂ w' = z₀ • w' := by dsimp [w']; rw [map_smul, hw₀_eq, smul_comm]
@@ -955,15 +955,15 @@ lemma unbounded_resolvent_on_interior {K : ProperCone ℝ E}
   obtain ⟨w₁, _, hw₁_eq, hw₁_not⟩ := hex_w1
   obtain ⟨φ, hφ_cone, hφ_neg⟩ := ProperCone.hyperplane_separation_point K hw₁_not
   have hφ_pos : 0 < φ w₁.re := by simpa using hφ_neg
-  have hφℂ_pos : 0 < ‖Complexification.complexifyDual φ w₁‖ :=
+  have hφℂ_pos : 0 < ‖TaylorCompl.complexifyDual φ w₁‖ :=
     lt_of_lt_of_le hφ_pos (by
-      simpa [Complexification.complexifyDual_re, abs_of_pos hφ_pos] using
-        Complex.abs_re_le_norm (Complexification.complexifyDual φ w₁))
+      simpa [TaylorCompl.complexifyDual_re, abs_of_pos hφ_pos] using
+        Complex.abs_re_le_norm (TaylorCompl.complexifyDual φ w₁))
   obtain ⟨δ, hδ_pos, hball⟩ := Metric.isOpen_iff.mp isOpen_interior u hu
   have hcb : closedBall u (δ / 2) ⊆ (K : Set E) :=
     (closedBall_subset_ball (by linarith)).trans (hball.trans interior_subset)
   have hterm_le : ∀ n : ℕ,
-      r ^ n * ‖Complexification.complexifyDual φ w₁‖ ≤
+      r ^ n * ‖TaylorCompl.complexifyDual φ w₁‖ ≤
         (δ / 2)⁻¹ * ‖w₁‖ * φ ((T ^ n) u) := by
     intro n
     have hpow_eig : (Tℂ ^ n) w₁ = z₀ ^ n • w₁ := by
@@ -973,9 +973,9 @@ lemma unbounded_resolvent_on_interior {K : ProperCone ℝ E}
         rw [pow_succ']
         change Tℂ ((Tℂ ^ n) w₁) = z₀ ^ (n + 1) • w₁
         rw [ih, map_smul, hw₁_eq, smul_smul, ← pow_succ]
-    set ζ : ℂ := Complexification.complexifyDual φ ((Tℂ ^ n) w₁)
-    have hζ_norm : ‖ζ‖ = r ^ n * ‖Complexification.complexifyDual φ w₁‖ := by
-      dsimp [ζ]; rw [hpow_eig, Complexification.complexifyDual_smul, norm_mul, norm_pow, hz₀_norm]
+    set ζ : ℂ := TaylorCompl.complexifyDual φ ((Tℂ ^ n) w₁)
+    have hζ_norm : ‖ζ‖ = r ^ n * ‖TaylorCompl.complexifyDual φ w₁‖ := by
+      dsimp [ζ]; rw [hpow_eig, TaylorCompl.complexifyDual_smul, norm_mul, norm_pow, hz₀_norm]
     rw [← hζ_norm]
     by_cases hζ0 : ζ = 0
     · rw [hζ0, norm_zero]
@@ -990,9 +990,9 @@ lemma unbounded_resolvent_on_interior {K : ProperCone ℝ E}
         rw [Real.sqrt_one] at this
         simpa [Complex.norm_def, Complex.normSq_apply, sq] using this
       have hαζ_re : (α * ζ).re = ‖ζ‖ := by simp only [α, Complex.mul_re]; field_simp; linarith
-      set v_n : Complexification E := α • w₁
+      set v_n : TaylorCompl E := α • w₁
       have hv_re_norm : ‖v_n.re‖ ≤ ‖w₁‖ := by
-        calc ‖v_n.re‖ ≤ ‖v_n‖ := Complexification.norm_re_le v_n
+        calc ‖v_n.re‖ ≤ ‖v_n‖ := TaylorCompl.norm_re_le v_n
           _ ≤ ‖α‖ * ‖w₁‖ := norm_smul_le α w₁
           _ = ‖w₁‖ := by rw [hα_norm, one_mul]
       have hdom : φ ((T ^ n) v_n.re) ≤ (δ / 2)⁻¹ * ‖w₁‖ * φ ((T ^ n) u) := by
@@ -1006,7 +1006,7 @@ lemma unbounded_resolvent_on_interior {K : ProperCone ℝ E}
       have heq_lhs : ‖ζ‖ = φ ((T ^ n) v_n.re) := by
         rw [← hαζ_re]
         dsimp [ζ, v_n]
-        rw [← Complexification.complexifyDual_smul, ← map_smul, Complexification.complexifyCLM_pow]
+        rw [← TaylorCompl.complexifyDual_smul, ← map_smul, TaylorCompl.complexifyCLM_pow]
         rfl
       linarith
   have hsum_le : ∀ N : ℕ,
@@ -1036,14 +1036,14 @@ lemma unbounded_resolvent_on_interior {K : ProperCone ℝ E}
     exact le_of_tendsto (hf_cont.tendsto.comp hseq_lim)
       (Eventually.of_forall fun k ↦ hfor _ (hseq_mem k))
   have hlower : ∀ N : ℕ,
-      (N + 1 : ℝ) * (r⁻¹ * ‖Complexification.complexifyDual φ w₁‖) ≤
+      (N + 1 : ℝ) * (r⁻¹ * ‖TaylorCompl.complexifyDual φ w₁‖) ≤
         (δ / 2)⁻¹ * ‖w₁‖ * (‖φ‖ * M) := fun N ↦
-    calc (N + 1 : ℝ) * (r⁻¹ * ‖Complexification.complexifyDual φ w₁‖)
+    calc (N + 1 : ℝ) * (r⁻¹ * ‖TaylorCompl.complexifyDual φ w₁‖)
         = ∑ n ∈ Finset.range (N + 1),
-            (r ^ (n + 1))⁻¹ * (r ^ n * ‖Complexification.complexifyDual φ w₁‖) := by
+            (r ^ (n + 1))⁻¹ * (r ^ n * ‖TaylorCompl.complexifyDual φ w₁‖) := by
           have heq : ∀ n : ℕ,
-              (r ^ (n + 1))⁻¹ * (r ^ n * ‖Complexification.complexifyDual φ w₁‖) =
-              r⁻¹ * ‖Complexification.complexifyDual φ w₁‖ := fun n ↦ by
+              (r ^ (n + 1))⁻¹ * (r ^ n * ‖TaylorCompl.complexifyDual φ w₁‖) =
+              r⁻¹ * ‖TaylorCompl.complexifyDual φ w₁‖ := fun n ↦ by
             rw [pow_succ', mul_inv]; field_simp
           simp [heq]
       _ ≤ ∑ n ∈ Finset.range (N + 1),
@@ -1054,9 +1054,9 @@ lemma unbounded_resolvent_on_interior {K : ProperCone ℝ E}
           rw [Finset.mul_sum]; congr 1; ext n; ring
       _ ≤ (δ / 2)⁻¹ * ‖w₁‖ * (‖φ‖ * M) :=
           mul_le_mul_of_nonneg_left (hsum_le N) (by positivity)
-  have hc_pos : 0 < r⁻¹ * ‖Complexification.complexifyDual φ w₁‖ := by positivity
+  have hc_pos : 0 < r⁻¹ * ‖TaylorCompl.complexifyDual φ w₁‖ := by positivity
   obtain ⟨N, hN⟩ := exists_nat_gt
-    (((δ / 2)⁻¹ * ‖w₁‖ * (‖φ‖ * M)) / (r⁻¹ * ‖Complexification.complexifyDual φ w₁‖))
+    (((δ / 2)⁻¹ * ‖w₁‖ * (‖φ‖ * M)) / (r⁻¹ * ‖TaylorCompl.complexifyDual φ w₁‖))
   have := hlower N
   have hlt := (div_lt_iff₀ hc_pos).mp hN
   linarith
@@ -1705,8 +1705,8 @@ end RieszAscent
 
 omit [CompleteSpace E] in
 private lemma complexifyCLM_mul {A B : E →L[ℝ] E} :
-    Complexification.complexifyCLM (A * B) =
-      Complexification.complexifyCLM A * Complexification.complexifyCLM B := by
+    TaylorCompl.complexifyCLM (A * B) =
+      TaylorCompl.complexifyCLM A * TaylorCompl.complexifyCLM B := by
   ext v <;> rfl
 
 private lemma hasSum_neumann_complex {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
@@ -1825,7 +1825,7 @@ operator `T` on a real Banach space `E` preserving a salient **total** proper co
 nonzero primal eigenvector `v ∈ K` and a nonzero dual eigenvector `φ ∈ dualCone K` of `clmDual T`,
 with no normality or solidness assumption on `K`. Adapts the compact-operator spectral framework
 of [brezis2011] and [evans2010] to proper cones (primary source: Krein–Rutman 1948). -/
-@[main_result, cite brezis2011 "Ch. 6 (Compact positive operators)" (relation := adapted)]
+@[main_result, cite kreinrutman1948 "Ch. 6 (Compact positive operators)" (relation := adapted)]
 theorem krein_rutman_weak {K : ProperCone ℝ E}
     (hsal : (K : ConvexCone ℝ E).Salient)
     (htotal : closure ((K : Set E) - (K : Set E)) = Set.univ)
@@ -1840,15 +1840,15 @@ theorem krein_rutman_weak {K : ProperCone ℝ E}
     have hT0 : T = 0 := Subsingleton.elim _ _
     exact hr.ne' (le_antisymm
       (by simpa [r, hT0] using opSpecRadius_le_norm T) (opSpecRadius_nonneg T))
-  have : Nontrivial (Complexification E) := by
+  have : Nontrivial (TaylorCompl E) := by
     obtain ⟨x, y, hxy⟩ := exists_pair_ne E
-    exact ⟨⟨x, 0⟩, ⟨y, 0⟩, fun h ↦ hxy (congrArg Complexification.re h)⟩
-  set S : Complexification E →L[ℂ] Complexification E := Complexification.complexifyCLM T
-  have hS_c : IsCompactOperator S := Complexification.isCompactOperator_complexifyCLM hT
+    exact ⟨⟨x, 0⟩, ⟨y, 0⟩, fun h ↦ hxy (congrArg TaylorCompl.re h)⟩
+  set S : TaylorCompl E →L[ℂ] TaylorCompl E := TaylorCompl.complexifyCLM T
+  have hS_c : IsCompactOperator S := TaylorCompl.isCompactOperator_complexifyCLM hT
   have hrad : spectralRadius ℂ S = ENNReal.ofReal r :=
-    Complexification.spectralRadius_complexifyCLM T
-  have hunit_gt : ∀ z : ℂ, r < ‖z‖ → IsUnit (z • (1 : Complexification E →L[ℂ]
-      Complexification E) - S) := fun z hz ↦ by
+    TaylorCompl.spectralRadius_complexifyCLM T
+  have hunit_gt : ∀ z : ℂ, r < ‖z‖ → IsUnit (z • (1 : TaylorCompl E →L[ℂ]
+      TaylorCompl E) - S) := fun z hz ↦ by
     have hlt : spectralRadius ℂ S < ENNReal.ofReal ‖z‖ := by
       rw [hrad]; exact (ENNReal.ofReal_lt_ofReal_iff (lt_trans hr hz)).mpr hz
     exact (hasSum_neumann_complex hlt).1
@@ -1863,12 +1863,12 @@ theorem krein_rutman_weak {K : ProperCone ℝ E}
     exact ⟨z₀, hn, hz₀_s⟩
   have hΛ_fin : Λ.Finite := by
     have hfin_ev : {μ : ℂ | r / 2 ≤ ‖μ‖ ∧
-        ¬ Function.Injective (μ • (1 : Complexification E →L[ℂ] Complexification E) - S)}.Finite :=
+        ¬ Function.Injective (μ • (1 : TaylorCompl E →L[ℂ] TaylorCompl E) - S)}.Finite :=
       finite_non_injective_eigenvals hS_c (by positivity : 0 < r / 2)
     refine hfin_ev.subset fun z ⟨hzn, hzs⟩ ↦ ⟨by linarith, fun hinj ↦ ?_⟩
     have hz_ne : z ≠ 0 := fun h ↦ hr.ne' (by simpa [h] using hzn.symm)
     obtain ⟨w, hw_ne, hw_eq⟩ := (mem_spectrum_iff_eigenvalue_of_ne_zero hS_c hz_ne).mp hzs
-    have hw0 : (z • (1 : Complexification E →L[ℂ] Complexification E) - S) w = 0 := by
+    have hw0 : (z • (1 : TaylorCompl E →L[ℂ] TaylorCompl E) - S) w = 0 := by
       simp [hw_eq]
     exact hw_ne (hinj (by simpa using hw0))
   -- Pick `z₀ ∈ Λ` maximizing `specAscent hS_c`.
@@ -1899,7 +1899,7 @@ theorem krein_rutman_weak {K : ProperCone ℝ E}
     rw [Complex.ofReal_sub]; ring
   obtain ⟨P₁_raw, hP₁_lim, _, hP₁_ne⟩ := riesz_pole_limit hS_c hz₀_ne hm_pos (le_refl m)
   have hP₁_seq : Tendsto (fun k ↦ ((lam k : ℂ) * u₀ - z₀) ^ m •
-      Ring.inverse (((lam k : ℂ) * u₀) • (1 : Complexification E →L[ℂ] Complexification E) - S))
+      Ring.inverse (((lam k : ℂ) * u₀) • (1 : TaylorCompl E →L[ℂ] TaylorCompl E) - S))
       atTop (𝓝 P₁_raw) :=
     hP₁_lim (fun k ↦ (lam k : ℂ) * u₀)
       (by
@@ -1916,10 +1916,10 @@ theorem krein_rutman_weak {K : ProperCone ℝ E}
           rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (lt_trans hr (hlam_gt k)).le,
             hu₀_norm, mul_one]
           exact hlam_gt k)⟩)
-  set P₁ : Complexification E →L[ℂ] Complexification E := (u₀ ^ m)⁻¹ • P₁_raw
+  set P₁ : TaylorCompl E →L[ℂ] TaylorCompl E := (u₀ ^ m)⁻¹ • P₁_raw
   have hP₁_nz : P₁ ≠ 0 := smul_ne_zero (inv_ne_zero (pow_ne_zero m hu₀_ne)) (hP₁_ne hm_pos rfl)
   have hP₁_tend : Tendsto (fun k ↦ ((lam k - r : ℝ) : ℂ) ^ m •
-      Ring.inverse (((lam k : ℂ) * u₀) • (1 : Complexification E →L[ℂ] Complexification E) - S))
+      Ring.inverse (((lam k : ℂ) * u₀) • (1 : TaylorCompl E →L[ℂ] TaylorCompl E) - S))
       atTop (𝓝 P₁) := by
     refine (hP₁_seq.const_smul (u₀ ^ m)⁻¹).congr fun k ↦ ?_
     rw [hzu_eq k, smul_smul]
@@ -1928,27 +1928,27 @@ theorem krein_rutman_weak {K : ProperCone ℝ E}
       inv_mul_cancel₀ (pow_ne_zero m hu₀_ne), one_mul]
   -- Prove that `r` is in the spectrum with maximal ascent `m`!
   have hinv_comm_lam : ∀ k : ℕ,
-      Complexification.complexifyCLM (Ring.inverse (lam k • (1 : E →L[ℝ] E) - T)) =
-      Ring.inverse ((lam k : ℂ) • (1 : Complexification E →L[ℂ] Complexification E) - S) := by
+      TaylorCompl.complexifyCLM (Ring.inverse (lam k • (1 : E →L[ℝ] E) - T)) =
+      Ring.inverse ((lam k : ℂ) • (1 : TaylorCompl E →L[ℂ] TaylorCompl E) - S) := by
     intro k
     obtain ⟨uk, huk⟩ := isUnit_smul_one_sub_of_gt (hlam_gt k)
     obtain ⟨uCk, huCk⟩ := hunit_gt (lam k : ℂ) (by
       rw [Complex.norm_real, Real.norm_of_nonneg (lt_trans hr (hlam_gt k)).le]; exact hlam_gt k)
-    have hmul : ((lam k : ℂ) • (1 : Complexification E →L[ℂ] Complexification E) - S) *
-        Complexification.complexifyCLM (Ring.inverse (lam k • (1 : E →L[ℝ] E) - T)) = 1 := by
-      have heq : (lam k : ℂ) • (1 : Complexification E →L[ℂ] Complexification E) - S =
-          Complexification.complexifyCLM (lam k • (1 : E →L[ℝ] E) - T) := by
+    have hmul : ((lam k : ℂ) • (1 : TaylorCompl E →L[ℂ] TaylorCompl E) - S) *
+        TaylorCompl.complexifyCLM (Ring.inverse (lam k • (1 : E →L[ℝ] E) - T)) = 1 := by
+      have heq : (lam k : ℂ) • (1 : TaylorCompl E →L[ℂ] TaylorCompl E) - S =
+          TaylorCompl.complexifyCLM (lam k • (1 : E →L[ℝ] E) - T) := by
         apply ContinuousLinearMap.ext; intro v
         ext
         · change (((lam k : ℂ) • v).re - T v.re) = lam k • v.re - T v.re
-          rw [Complexification.smul_re, Complex.ofReal_re, Complex.ofReal_im, zero_smul, sub_zero]
+          rw [TaylorCompl.smul_re, Complex.ofReal_re, Complex.ofReal_im, zero_smul, sub_zero]
         · change (((lam k : ℂ) • v).im - T v.im) = lam k • v.im - T v.im
-          rw [Complexification.smul_im, Complex.ofReal_re, Complex.ofReal_im, zero_smul, zero_add]
+          rw [TaylorCompl.smul_im, Complex.ofReal_re, Complex.ofReal_im, zero_smul, zero_add]
       rw [heq, ← complexifyCLM_mul, ← huk, Ring.inverse_unit uk, uk.mul_inv]
       apply ContinuousLinearMap.ext; intro v; ext <;> rfl
-    calc Complexification.complexifyCLM (Ring.inverse (lam k • (1 : E →L[ℝ] E) - T))
+    calc TaylorCompl.complexifyCLM (Ring.inverse (lam k • (1 : E →L[ℝ] E) - T))
         = (Ring.inverse ((lam k : ℂ) • 1 - S) * ((lam k : ℂ) • 1 - S)) *
-            Complexification.complexifyCLM (Ring.inverse (lam k • (1 : E →L[ℝ] E) - T)) := by
+            TaylorCompl.complexifyCLM (Ring.inverse (lam k • (1 : E →L[ℝ] E) - T)) := by
           rw [← huCk, Ring.inverse_unit uCk, uCk.inv_mul, one_mul]
       _ = Ring.inverse ((lam k : ℂ) • 1 - S) * 1 := by rw [mul_assoc, hmul]
       _ = Ring.inverse ((lam k : ℂ) • 1 - S) := mul_one _
@@ -1963,7 +1963,7 @@ theorem krein_rutman_weak {K : ProperCone ℝ E}
     have hreal_zero : Tendsto (fun k ↦ ((lam k - r) ^ m) •
         Ring.inverse (lam k • (1 : E →L[ℝ] E) - T)) atTop (𝓝 0) := by
       have hcomp_zero : Tendsto (fun k ↦ ((lam k - r : ℝ) : ℂ) ^ m •
-          Ring.inverse ((lam k : ℂ) • (1 : Complexification E →L[ℂ] Complexification E) - S))
+          Ring.inverse ((lam k : ℂ) • (1 : TaylorCompl E →L[ℂ] TaylorCompl E) - S))
           atTop (𝓝 0) := by
         by_cases hrs : (r : ℂ) ∈ spectrum ℂ S
         · have hlt : specAscent hS_c hr_ne_c < m :=
@@ -1978,23 +1978,23 @@ theorem krein_rutman_weak {K : ProperCone ℝ E}
           have hP₀0 : P₀ = 0 := hP₀_zero hlt
           rw [hP₀0] at h
           exact h.congr fun k ↦ by rw [Complex.ofReal_sub]
-        · have hu : IsUnit ((r : ℂ) • (1 : Complexification E →L[ℂ] Complexification E) - S) := by
+        · have hu : IsUnit ((r : ℂ) • (1 : TaylorCompl E →L[ℂ] TaylorCompl E) - S) := by
             have hnot_u := mt spectrum.mem_iff.mpr hrs
             push Not at hnot_u
             rwa [Algebra.algebraMap_eq_smul_one] at hnot_u
           have hcont : ContinuousAt
-              (fun z : ℂ ↦ Ring.inverse (z • (1 : Complexification E →L[ℂ]
-                Complexification E) - S)) (r : ℂ) := by
+              (fun z : ℂ ↦ Ring.inverse (z • (1 : TaylorCompl E →L[ℂ]
+                TaylorCompl E) - S)) (r : ℂ) := by
             have hri : ContinuousAt
-                (Ring.inverse : (Complexification E →L[ℂ] Complexification E) → _)
+                (Ring.inverse : (TaylorCompl E →L[ℂ] TaylorCompl E) → _)
                 ((r : ℂ) • 1 - S) := by
               rw [← hu.unit_spec]
               exact (hasFDerivAt_ringInverse (𝕜 := ℂ) hu.unit).continuousAt
             have hlin : ContinuousAt
-                (fun z : ℂ ↦ z • (1 : Complexification E →L[ℂ] Complexification E) - S) (r : ℂ) :=
+                (fun z : ℂ ↦ z • (1 : TaylorCompl E →L[ℂ] TaylorCompl E) - S) (r : ℂ) :=
               (continuousAt_id.smul continuousAt_const).sub continuousAt_const
             exact ContinuousAt.comp (g := Ring.inverse)
-              (f := fun z : ℂ ↦ z • (1 : Complexification E →L[ℂ] Complexification E) - S)
+              (f := fun z : ℂ ↦ z • (1 : TaylorCompl E →L[ℂ] TaylorCompl E) - S)
               hri hlin
           have hR_t := hcont.tendsto.comp (Complex.continuous_ofReal.tendsto r |>.comp hlam_lim)
           have hc_t : Tendsto (fun k ↦ ((lam k - r : ℝ) : ℂ) ^ m) atTop (𝓝 0) := by
@@ -2008,12 +2008,12 @@ theorem krein_rutman_weak {K : ProperCone ℝ E}
       refine (tendsto_zero_iff_norm_tendsto_zero.mp hcomp_zero).congr fun k ↦ ?_
       rw [norm_smul, norm_smul, norm_pow, norm_pow, Complex.norm_real,
         Real.norm_of_nonneg (by linarith [hlam_gt k]),
-        ← hinv_comm_lam k, Complexification.norm_complexifyCLM]
+        ← hinv_comm_lam k, TaylorCompl.norm_complexifyCLM]
     -- Show `φℂ (P₁ ⟨x, 0⟩) = 0` for all `x ∈ K` and `φ ∈ dualCone K`.
     have hP₁_vanish_K : ∀ x ∈ K, ∀ φ ∈ dualCone K,
-        Complexification.complexifyDual φ (P₁ ⟨x, 0⟩) = 0 := fun x hx φ hφ ↦ by
-      let evφ : Complexification E →+ ℂ :=
-        { toFun := fun w : Complexification E ↦ Complexification.complexifyDual φ w
+        TaylorCompl.complexifyDual φ (P₁ ⟨x, 0⟩) = 0 := fun x hx φ hφ ↦ by
+      let evφ : TaylorCompl E →+ ℂ :=
+        { toFun := fun w : TaylorCompl E ↦ TaylorCompl.complexifyDual φ w
           map_zero' := Complex.ext (map_zero φ) (map_zero φ)
           map_add' := fun _ _ ↦ Complex.ext (map_add φ _ _) (map_add φ _ _) }
       have hevφ_cont : Continuous evφ := by
@@ -2024,14 +2024,14 @@ theorem krein_rutman_weak {K : ProperCone ℝ E}
         have h1 : ‖evφ (w - w₀)‖ ≤ (2 * ‖φ‖) * ‖w - w₀‖ := by
           have ha := φ.le_opNorm (w - w₀).re
           have hb := φ.le_opNorm (w - w₀).im
-          calc ‖Complexification.complexifyDual φ (w - w₀)‖
+          calc ‖TaylorCompl.complexifyDual φ (w - w₀)‖
               ≤ |φ (w - w₀).re| + |φ (w - w₀).im| := Complex.norm_le_abs_re_add_abs_im _
             _ ≤ ‖φ‖ * ‖(w - w₀).re‖ + ‖φ‖ * ‖(w - w₀).im‖ := add_le_add ha hb
             _ = ‖φ‖ * (‖(w - w₀).re‖ + ‖(w - w₀).im‖) := by ring
             _ ≤ ‖φ‖ * (2 * ‖w - w₀‖) := by
                 gcongr
-                linarith [Complexification.norm_re_le (w - w₀),
-                  Complexification.norm_im_le (w - w₀)]
+                linarith [TaylorCompl.norm_re_le (w - w₀),
+                  TaylorCompl.norm_im_le (w - w₀)]
             _ = (2 * ‖φ‖) * ‖w - w₀‖ := by ring
         calc ‖evφ (w - w₀)‖ ≤ (2 * ‖φ‖) * ‖w - w₀‖ := h1
           _ ≤ (2 * ‖φ‖ + 1) * ‖w - w₀‖ := by nlinarith [norm_nonneg (w - w₀)]
@@ -2039,8 +2039,8 @@ theorem krein_rutman_weak {K : ProperCone ℝ E}
               mul_lt_mul_of_pos_left hw (by positivity)
           _ = ε := mul_div_cancel₀ ε (by positivity)
       have hbd : ∀ k : ℕ, ‖evφ ((((lam k - r : ℝ) : ℂ) ^ m •
-          Ring.inverse (((lam k : ℂ) * u₀) • (1 : Complexification E →L[ℂ]
-            Complexification E) - S)) ⟨x, 0⟩)‖ ≤
+          Ring.inverse (((lam k : ℂ) * u₀) • (1 : TaylorCompl E →L[ℂ]
+            TaylorCompl E) - S)) ⟨x, 0⟩)‖ ≤
           ‖φ‖ * ‖((lam k - r) ^ m) • Ring.inverse (lam k • (1 : E →L[ℝ] E) - T)‖ * ‖x‖ := by
         intro k
         have hlt_k : spectralRadius ℂ S < ENNReal.ofReal ‖(lam k : ℂ) * u₀‖ := by
@@ -2049,21 +2049,21 @@ theorem krein_rutman_weak {K : ProperCone ℝ E}
           exact (ENNReal.ofReal_lt_ofReal_iff (lt_trans hr (hlam_gt k))).mpr (hlam_gt k)
         have hhasC := (hasSum_neumann_complex hlt_k).2
         have hhasR := (hasSum_neumann_resolvent (T := T) (hlam_gt k)).2
-        let evalX : (Complexification E →L[ℂ] Complexification E) →+ ℂ :=
-          { toFun := fun L ↦ evφ (L (⟨x, 0⟩ : Complexification E))
+        let evalX : (TaylorCompl E →L[ℂ] TaylorCompl E) →+ ℂ :=
+          { toFun := fun L ↦ evφ (L (⟨x, 0⟩ : TaylorCompl E))
             map_zero' := map_zero evφ
             map_add' := fun L₁ L₂ ↦ map_add evφ _ _ }
         have hevalX_cont : Continuous evalX :=
-          hevφ_cont.comp (ContinuousLinearMap.apply ℂ (Complexification E)
-            (⟨x, 0⟩ : Complexification E)).continuous
+          hevφ_cont.comp (ContinuousLinearMap.apply ℂ (TaylorCompl E)
+            (⟨x, 0⟩ : TaylorCompl E)).continuous
         have hsum_eval : HasSum (fun n : ℕ ↦
-            (((lam k : ℂ) * u₀) ^ (n + 1))⁻¹ * Complexification.complexifyDual φ ((S ^ n) ⟨x, 0⟩))
-            (evφ (Ring.inverse (((lam k : ℂ) * u₀) • (1 : Complexification E →L[ℂ]
-              Complexification E) - S) ⟨x, 0⟩)) :=
+            (((lam k : ℂ) * u₀) ^ (n + 1))⁻¹ * TaylorCompl.complexifyDual φ ((S ^ n) ⟨x, 0⟩))
+            (evφ (Ring.inverse (((lam k : ℂ) * u₀) • (1 : TaylorCompl E →L[ℂ]
+              TaylorCompl E) - S) ⟨x, 0⟩)) :=
           (hhasC.map evalX hevalX_cont).congr_fun fun n ↦ by
             change (((lam k : ℂ) * u₀) ^ (n + 1))⁻¹ * _ =
-              Complexification.complexifyDual φ ((((lam k : ℂ) * u₀) ^ (n + 1))⁻¹ • (S ^ n) ⟨x, 0⟩)
-            rw [Complexification.complexifyDual_smul]
+              TaylorCompl.complexifyDual φ ((((lam k : ℂ) * u₀) ^ (n + 1))⁻¹ • (S ^ n) ⟨x, 0⟩)
+            rw [TaylorCompl.complexifyDual_smul]
         have hR_sum : HasSum (fun n : ℕ ↦ (lam k ^ (n + 1))⁻¹ * φ ((T ^ n) x))
             (φ (Ring.inverse (lam k • (1 : E →L[ℝ] E) - T) x)) :=
           (hhasR.map (φ.comp (ContinuousLinearMap.apply ℝ E x))
@@ -2071,38 +2071,38 @@ theorem krein_rutman_weak {K : ProperCone ℝ E}
             simp [map_smul, smul_eq_mul]
         have hnn : ∀ n : ℕ, 0 ≤ φ ((T ^ n) x) := fun n ↦ hφ _ (pow_mem_cone hpos n hx)
         have hnorm_sum_le :
-            ‖evφ (Ring.inverse (((lam k : ℂ) * u₀) • (1 : Complexification E →L[ℂ]
-              Complexification E) - S) ⟨x, 0⟩)‖ ≤
+            ‖evφ (Ring.inverse (((lam k : ℂ) * u₀) • (1 : TaylorCompl E →L[ℂ]
+              TaylorCompl E) - S) ⟨x, 0⟩)‖ ≤
             φ (Ring.inverse (lam k • (1 : E →L[ℝ] E) - T) x) := by
           refine le_of_tendsto_of_tendsto
             (hsum_eval.norm) hR_sum (Eventually.of_forall fun t ↦ ?_)
           refine (norm_sum_le t _).trans (Finset.sum_le_sum fun n _ ↦ ?_)
           have hSn : (S ^ n) ⟨x, 0⟩ = ⟨(T ^ n) x, 0⟩ := by
-            rw [Complexification.complexifyCLM_pow]; ext <;> simp
-          have hdual : Complexification.complexifyDual φ ⟨(T ^ n) x, 0⟩ =
+            rw [TaylorCompl.complexifyCLM_pow]; ext <;> simp
+          have hdual : TaylorCompl.complexifyDual φ ⟨(T ^ n) x, 0⟩ =
               (φ ((T ^ n) x) : ℂ) :=
-            Complex.ext (by simp [Complexification.complexifyDual])
-              (by simp [Complexification.complexifyDual])
+            Complex.ext (by simp [TaylorCompl.complexifyDual])
+              (by simp [TaylorCompl.complexifyDual])
           rw [hSn, hdual, norm_mul, norm_inv, norm_pow, norm_mul,
             Complex.norm_real, Real.norm_of_nonneg (lt_trans hr (hlam_gt k)).le, hu₀_norm,
             mul_one, Complex.norm_real, Real.norm_of_nonneg (hnn n)]
         have hpos_k : 0 ≤ (lam k - r) ^ m := pow_nonneg (by linarith [hlam_gt k]) m
         have hlhs_eq :
             ‖evφ ((((lam k - r : ℝ) : ℂ) ^ m •
-              Ring.inverse (((lam k : ℂ) * u₀) • (1 : Complexification E →L[ℂ]
-                Complexification E) - S)) ⟨x, 0⟩)‖ =
+              Ring.inverse (((lam k : ℂ) * u₀) • (1 : TaylorCompl E →L[ℂ]
+                TaylorCompl E) - S)) ⟨x, 0⟩)‖ =
             (lam k - r) ^ m *
-              ‖evφ (Ring.inverse (((lam k : ℂ) * u₀) • (1 : Complexification E →L[ℂ]
-                Complexification E) - S) ⟨x, 0⟩)‖ := by
-          change ‖Complexification.complexifyDual φ
+              ‖evφ (Ring.inverse (((lam k : ℂ) * u₀) • (1 : TaylorCompl E →L[ℂ]
+                TaylorCompl E) - S) ⟨x, 0⟩)‖ := by
+          change ‖TaylorCompl.complexifyDual φ
             ((((lam k - r : ℝ) : ℂ) ^ m) • _)‖ = _
-          rw [Complexification.complexifyDual_smul, norm_mul, norm_pow, Complex.norm_real,
+          rw [TaylorCompl.complexifyDual_smul, norm_mul, norm_pow, Complex.norm_real,
             Real.norm_of_nonneg (by linarith [hlam_gt k])]
           rfl
         rw [hlhs_eq]
         calc (lam k - r) ^ m *
-              ‖evφ (Ring.inverse (((lam k : ℂ) * u₀) • (1 : Complexification E →L[ℂ]
-                Complexification E) - S) ⟨x, 0⟩)‖
+              ‖evφ (Ring.inverse (((lam k : ℂ) * u₀) • (1 : TaylorCompl E →L[ℂ]
+                TaylorCompl E) - S) ⟨x, 0⟩)‖
             ≤ (lam k - r) ^ m * φ (Ring.inverse (lam k • (1 : E →L[ℝ] E) - T) x) :=
               mul_le_mul_of_nonneg_left hnorm_sum_le hpos_k
           _ = φ ((((lam k - r) ^ m) • Ring.inverse (lam k • (1 : E →L[ℝ] E) - T)) x) := by
@@ -2116,13 +2116,13 @@ theorem krein_rutman_weak {K : ProperCone ℝ E}
           _ = ‖φ‖ * ‖((lam k - r) ^ m) • Ring.inverse (lam k • (1 : E →L[ℝ] E) - T)‖ * ‖x‖ := by
               ring
       have ht_lhs : Tendsto (fun k ↦ ‖evφ ((((lam k - r : ℝ) : ℂ) ^ m •
-          Ring.inverse (((lam k : ℂ) * u₀) • (1 : Complexification E →L[ℂ]
-            Complexification E) - S)) ⟨x, 0⟩)‖) atTop (𝓝 ‖evφ (P₁ ⟨x, 0⟩)‖) := by
-        let xC : Complexification E := ⟨x, 0⟩
+          Ring.inverse (((lam k : ℂ) * u₀) • (1 : TaylorCompl E →L[ℂ]
+            TaylorCompl E) - S)) ⟨x, 0⟩)‖) atTop (𝓝 ‖evφ (P₁ ⟨x, 0⟩)‖) := by
+        let xC : TaylorCompl E := ⟨x, 0⟩
         have happ : Tendsto (fun k ↦ ((((lam k - r : ℝ) : ℂ) ^ m •
-            Ring.inverse (((lam k : ℂ) * u₀) • (1 : Complexification E →L[ℂ]
-              Complexification E) - S)) xC)) atTop (𝓝 (P₁ xC)) :=
-          ((ContinuousLinearMap.apply ℂ (Complexification E) xC).continuous.tendsto P₁).comp
+            Ring.inverse (((lam k : ℂ) * u₀) • (1 : TaylorCompl E →L[ℂ]
+              TaylorCompl E) - S)) xC)) atTop (𝓝 (P₁ xC)) :=
+          ((ContinuousLinearMap.apply ℂ (TaylorCompl E) xC).continuous.tendsto P₁).comp
             hP₁_tend
         exact (hevφ_cont.tendsto _ |>.comp happ).norm
       have ht_rhs : Tendsto (fun k ↦
@@ -2141,28 +2141,28 @@ theorem krein_rutman_weak {K : ProperCone ℝ E}
         have ha0 : P₁ ⟨a, 0⟩ = 0 := by
           ext
           · exact eq_zero_of_dualCone_eq_zero hsal fun φ hφ ↦ by
-              simpa [Complexification.complexifyDual_re] using
+              simpa [TaylorCompl.complexifyDual_re] using
                 congrArg Complex.re (hP₁_vanish_K a ha φ hφ)
           · exact eq_zero_of_dualCone_eq_zero hsal fun φ hφ ↦ by
-              simpa [Complexification.complexifyDual_im] using
+              simpa [TaylorCompl.complexifyDual_im] using
                 congrArg Complex.im (hP₁_vanish_K a ha φ hφ)
         have hb0 : P₁ ⟨b, 0⟩ = 0 := by
           ext
           · exact eq_zero_of_dualCone_eq_zero hsal fun φ hφ ↦ by
-              simpa [Complexification.complexifyDual_re] using
+              simpa [TaylorCompl.complexifyDual_re] using
                 congrArg Complex.re (hP₁_vanish_K b hb φ hφ)
           · exact eq_zero_of_dualCone_eq_zero hsal fun φ hφ ↦ by
-              simpa [Complexification.complexifyDual_im] using
+              simpa [TaylorCompl.complexifyDual_im] using
                 congrArg Complex.im (hP₁_vanish_K b hb φ hφ)
-        have heq : (⟨a - b, 0⟩ : Complexification E) = ⟨a, 0⟩ - ⟨b, 0⟩ := by ext <;> simp
+        have heq : (⟨a - b, 0⟩ : TaylorCompl E) = ⟨a, 0⟩ - ⟨b, 0⟩ := by ext <;> simp
         rw [heq, map_sub, ha0, hb0, sub_self]
       have hcl : IsClosed {z : E | P₁ ⟨z, 0⟩ = 0} :=
         isClosed_singleton.preimage (P₁.continuous.comp
           (Metric.continuous_iff.mpr fun z ε hε ↦ ⟨ε, hε, fun z' hz' ↦ by
             rw [dist_eq_norm] at hz' ⊢
-            have hsub_eq : (⟨z', 0⟩ : Complexification E) - ⟨z, 0⟩ = ⟨z' - z, 0⟩ := by
+            have hsub_eq : (⟨z', 0⟩ : TaylorCompl E) - ⟨z, 0⟩ = ⟨z' - z, 0⟩ := by
               ext <;> simp
-            rw [hsub_eq, Complexification.norm_ofReal]
+            rw [hsub_eq, TaylorCompl.norm_ofReal]
             exact hz'⟩))
       have hsub_cl : closure ((K : Set E) - (K : Set E)) ⊆ {z : E | P₁ ⟨z, 0⟩ = 0} :=
         closure_minimal hsub_zero hcl
@@ -2177,7 +2177,7 @@ theorem krein_rutman_weak {K : ProperCone ℝ E}
   obtain ⟨P₀ℂ, hP₀_lim, _, hP₀_ne⟩ :=
     riesz_pole_limit hS_c hr_ne_c hm_pos (le_of_eq hr_spec_and_m.2)
   have hP₀_tend_C : Tendsto (fun k ↦ ((lam k - r : ℝ) : ℂ) ^ m •
-      Ring.inverse ((lam k : ℂ) • (1 : Complexification E →L[ℂ] Complexification E) - S))
+      Ring.inverse ((lam k : ℂ) • (1 : TaylorCompl E →L[ℂ] TaylorCompl E) - S))
       atTop (𝓝 P₀ℂ) :=
     (hP₀_lim (fun k ↦ (lam k : ℂ))
       (Complex.continuous_ofReal.tendsto r |>.comp hlam_lim)
@@ -2189,19 +2189,19 @@ theorem krein_rutman_weak {K : ProperCone ℝ E}
   -- Real operator `P₀ x := (P₀ℂ ⟨x, 0⟩).re` obtained as the operator-norm limit!
   let Pseq : ℕ → E →L[ℝ] E := fun k ↦
     ((lam k - r) ^ m) • Ring.inverse (lam k • (1 : E →L[ℝ] E) - T)
-  have hPseq_comm : ∀ k : ℕ, Complexification.complexifyCLM (Pseq k) =
+  have hPseq_comm : ∀ k : ℕ, TaylorCompl.complexifyCLM (Pseq k) =
       ((lam k - r : ℝ) : ℂ) ^ m •
-        Ring.inverse ((lam k : ℂ) • (1 : Complexification E →L[ℂ] Complexification E) - S) := by
+        Ring.inverse ((lam k : ℂ) • (1 : TaylorCompl E →L[ℂ] TaylorCompl E) - S) := by
     intro k
     rw [← hinv_comm_lam k]
     apply ContinuousLinearMap.ext; intro v
     have hc : ((lam k - r : ℝ) : ℂ) ^ m = (((lam k - r) ^ m : ℝ) : ℂ) :=
       (Complex.ofReal_pow (lam k - r) m).symm
     ext
-    · simp only [smul_apply, Complexification.complexifyCLM_re, Pseq, hc,
-        Complexification.smul_re, Complex.ofReal_re, Complex.ofReal_im, zero_smul, sub_zero]
-    · simp only [smul_apply, Complexification.complexifyCLM_im, Pseq, hc,
-        Complexification.smul_im, Complex.ofReal_re, Complex.ofReal_im, zero_smul, zero_add]
+    · simp only [smul_apply, TaylorCompl.complexifyCLM_re, Pseq, hc,
+        TaylorCompl.smul_re, Complex.ofReal_re, Complex.ofReal_im, zero_smul, sub_zero]
+    · simp only [smul_apply, TaylorCompl.complexifyCLM_im, Pseq, hc,
+        TaylorCompl.smul_im, Complex.ofReal_re, Complex.ofReal_im, zero_smul, zero_add]
   have hPseq_cauchy : CauchySeq Pseq := by
     have hCcauchy := hP₀_tend_C.cauchySeq
     rw [Metric.cauchySeq_iff] at hCcauchy ⊢
@@ -2210,19 +2210,19 @@ theorem krein_rutman_weak {K : ProperCone ℝ E}
     refine ⟨N, fun k hk l hl ↦ ?_⟩
     have h := hN k hk l hl
     rw [dist_eq_norm, ← hPseq_comm k, ← hPseq_comm l,
-      show Complexification.complexifyCLM (Pseq k) - Complexification.complexifyCLM (Pseq l) =
-        Complexification.complexifyCLM (Pseq k - Pseq l) by ext v <;> simp,
-      Complexification.norm_complexifyCLM] at h
+      show TaylorCompl.complexifyCLM (Pseq k) - TaylorCompl.complexifyCLM (Pseq l) =
+        TaylorCompl.complexifyCLM (Pseq k - Pseq l) by ext v <;> simp,
+      TaylorCompl.norm_complexifyCLM] at h
     rwa [dist_eq_norm]
   obtain ⟨P₀, hP₀_lim_R⟩ := cauchySeq_tendsto_of_complete hPseq_cauchy
-  have hP₀_comp_eq : Complexification.complexifyCLM P₀ = P₀ℂ := by
-    have ht : Tendsto (fun k ↦ Complexification.complexifyCLM (Pseq k)) atTop
-        (𝓝 (Complexification.complexifyCLM P₀)) := by
+  have hP₀_comp_eq : TaylorCompl.complexifyCLM P₀ = P₀ℂ := by
+    have ht : Tendsto (fun k ↦ TaylorCompl.complexifyCLM (Pseq k)) atTop
+        (𝓝 (TaylorCompl.complexifyCLM P₀)) := by
       rw [tendsto_iff_norm_sub_tendsto_zero] at hP₀_lim_R ⊢
       refine hP₀_lim_R.congr fun k ↦ ?_
-      rw [show Complexification.complexifyCLM (Pseq k) - Complexification.complexifyCLM P₀ =
-        Complexification.complexifyCLM (Pseq k - P₀) by ext v <;> simp,
-        Complexification.norm_complexifyCLM]
+      rw [show TaylorCompl.complexifyCLM (Pseq k) - TaylorCompl.complexifyCLM P₀ =
+        TaylorCompl.complexifyCLM (Pseq k - P₀) by ext v <;> simp,
+        TaylorCompl.norm_complexifyCLM]
     exact tendsto_nhds_unique (ht.congr fun k ↦ hPseq_comm k) hP₀_tend_C
   have hP₀_ne_R : P₀ ≠ 0 := fun h ↦ hP₀_nz (by rw [← hP₀_comp_eq, h]; ext v <;> simp)
   have hP₀_pos : ∀ x ∈ K, P₀ x ∈ K := fun x hx ↦
@@ -2327,7 +2327,7 @@ omit [CompleteSpace E] in
 /-- **Positive spectral radius** for a strongly positive operator on a nontrivial salient proper
 cone: `0 < opSpecRadius T`. Adapts the cone-order growth argument for strongly positive operators
 ([brezis2011], Ch. 6). -/
-@[main_result, cite brezis2011 "Ch. 6 (Strongly positive operators)" (relation := adapted)]
+@[main_result, cite kreinrutman1948 "Ch. 6 (Strongly positive operators)" (relation := adapted)]
 theorem krein_rutman_pos_radius {K : ProperCone ℝ E}
     (hsal : (K : ConvexCone ℝ E).Salient)
     (hK_ne : ∃ x ∈ K, x ≠ 0)
@@ -2404,7 +2404,8 @@ real Banach space `E` with a salient proper cone `K` containing a nonzero elemen
 
 Adapts the compact-operator spectral theory of [brezis2011] and [evans2010] to strongly positive
 operators on proper cones (primary source: Krein–Rutman 1948). -/
-@[main_result, cite brezis2011 "Ch. 6 (Strongly positive compact operators)" (relation := adapted)]
+@[main_result, cite kreinrutman1948
+  "Theorem 6.3 (Strongly positive compact operators)" (relation := adapted)]
 theorem krein_rutman_strong {K : ProperCone ℝ E}
     (hsal : (K : ConvexCone ℝ E).Salient)
     (hK_ne : ∃ x ∈ K, x ≠ 0)

@@ -116,7 +116,7 @@ theorem hsItoTerm_norm_sq (hW : IsCountableOrthoBrownian W ℱ μ) (e : HilbertB
   rw [norm_smulRightLpCLM, e.orthonormal.1 p.2, one_mul]
 
 /-- **Exact finite-cutoff Hilbert–Schmidt Itô isometry** for ANY `s : Finset (ℕ × ℕ)`. -/
-@[main_result, cite pazy1983
+@[main_result, cite dapratozabczyk2014
   "Chapter 1 (Finite-cutoff Hilbert–Schmidt Itô isometry)" (relation := adapted)]
 theorem hsItoIntegral_finite_isometry (hW : IsCountableOrthoBrownian W ℱ μ)
     (e : HilbertBasis ℕ ℝ H) (T t : ℝ≥0) (Φ : ℕ → ℕ → PredictableL2 μ ℱ T)
@@ -182,7 +182,7 @@ private lemma summable_orthogonal_norm_sq {ι E : Type*}
 whenever `∑' p, ‖Φ p.1 p.2‖² < ∞`, `hsItoTerm` is unconditionally summable in `Lp H 2 μ`
 and satisfies the **exact Itô isometry**:
 `‖hsItoIntegral hW e T t Φ‖² = ∑' p : ℕ × ℕ, ‖itoProcessCLM ... (Φ p.1 p.2)‖²`! -/
-@[main_result, cite pazy1983
+@[main_result, cite dapratozabczyk2014
   "Chapter 1 (Exact Hilbert–Schmidt Itô isometry in L²(μ; H))" (relation := adapted)]
 theorem hsItoIntegral_isometry (hW : IsCountableOrthoBrownian W ℱ μ) (e : HilbertBasis ℕ ℝ H)
     (T t : ℝ≥0) (Φ : ℕ → ℕ → PredictableL2 μ ℱ T)
@@ -228,7 +228,7 @@ theorem hsItoIntegral_sub_norm_sq (hW : IsCountableOrthoBrownian W ℱ μ) (e : 
 /-- **Unconditional discharge of `hS_ito`** in `MultiplicativeSPDE.existsUnique_mult_spde_mild`
 directly from the Hilbert–Schmidt Itô isometry `hsItoIntegral_sub_norm_sq` and the pointwise
 Lipschitz bound on the convolved Hilbert–Schmidt integrand `S(t - s) B(X_s)`! -/
-@[main_result, cite pazy1983
+@[main_result, cite dapratozabczyk2014
   "Chapter 1 (Discharge of multiplicative Itô–Lipschitz bound for SPDE mild solutions)"
   (relation := adapted)]
 theorem hsItoIntegral_mult_lip_bound {M a : ℝ} {L_B : ℝ≥0}
@@ -258,7 +258,7 @@ theorem hsItoIntegral_mult_lip_bound {M a : ℝ} {L_B : ℝ≥0}
 /-- **End-to-end Da Prato–Zabczyk (2014) Theorem 7.2 wired directly to `hsItoIntegral`:**
 Global existence, uniqueness, and explicit Bielecki initial-data stability for semilinear
 SPDEs with multiplicative Hilbert–Schmidt noise constructed via `hsItoIntegral`! -/
-@[main_result, cite pazy1983
+@[main_result, cite dapratozabczyk2014
   "Chapter 1 (Global mild SPDE existence with constructed HS Itô convolution)"
   (relation := adapted)]
 theorem dpz_mult_mild_of_hs_ito {M a : ℝ} {L_F L_B : ℝ≥0}
@@ -1346,7 +1346,7 @@ private lemma convMode_tsum_norm_sq_eq {M a : ℝ} {L_B : ℝ≥0}
 
 /-- **Unconditional `L²` Lipschitz bound & exact Itô isometry for `stochConvMult`**
 (discharges `hΦ_sum`, `hdiff_sum`, AND `hhs_lip` simultaneously with ZERO extra assumptions!). -/
-@[main_result, cite karatzasshreve1991
+@[main_result, cite dapratozabczyk2014
   "Chapter 3 (Unconditional multiplicative HS stochastic convolution Ito isometry & Lipschitz)"
   (relation := adapted)]
 theorem stochConvMult_sub_lip {M a : ℝ} {L_B : ℝ≥0}
@@ -3032,7 +3032,7 @@ semilinear SPDEs with state-dependent `L_F`-Lipschitz drift `F` and state-depend
 — with the stochastic convolution `stochConvMult` **CONSTRUCTED** directly from `(S, hW, e, B, X)`!
 **ZERO** assumed `Φ`, `hΦ_sum`, `hdiff_sum`, `hhs_lip`, `hst_cont`, `hmode_le`, `hpic_cont`, or
 `hconv_int`! -/
-@[main_result, cite karatzasshreve1991
+@[main_result, cite dapratozabczyk2014
   "Chapter 3 (Unconditional Da Prato-Zabczyk Thm. 7.2 mild SPDE existence & stability)"
   (relation := adapted)]
 theorem dpz_mult_spde_existsUnique {M a : ℝ} {L_F L_B : ℝ≥0}

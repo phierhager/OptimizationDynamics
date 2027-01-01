@@ -43,7 +43,7 @@ Completes `depth_audit.md` Rank #14 by building on `SemilinearTorusCubic` and `S
 
 * [evans2010]
 * [brezis2011]
-* [casasm1986]
+* [troltzsch2010]
 -/
 
 @[expose] public section
@@ -98,7 +98,7 @@ lemma torusCubeFDeriv_opNorm_le (d : ℕ) (hd : d ≤ 3) (y : TorusHs d 2) :
 /-- **Exact 2nd Fréchet derivative of `y ↦ y³` from `H²(𝕋^d)` to `L²(𝕋^d)` (`d ≤ 3`)**:
 `HasFDerivAt (torusCubeFDeriv d hd) (torusCubeFDeriv2 d hd y) y` with exact operator-norm
 remainder `≤ 3 * ‖torusH2ToL1 d hd‖³ * ‖h‖²`. -/
-@[main_result, cite casasm1986 "Section 2" (relation := adapted)]
+@[main_result, cite troltzsch2010 "Chapter 4" (relation := adapted)]
 theorem hasFDerivAt_torusCubeFDeriv (d : ℕ) (hd : d ≤ 3) (y : TorusHs d 2) :
     HasFDerivAt (torusCubeFDeriv d hd) (torusCubeFDeriv2 d hd y) y := by
   rw [hasFDerivAt_iff_isLittleO_nhds_zero]
@@ -283,7 +283,7 @@ theorem torus_cubic_reduced_gradient_nhds (d : ℕ) (hd : d ≤ 3) {c₀ α : �
 for `J(u) = ½ ‖ι (S u) - y_d‖² + (α / 2) ‖u‖²` with `ι = torusEmbed d (by norm_num : (0 : ℝ) ≤ 2)`,
 the unique adjoint state `p := (ι ∘ L_isom⁻¹)† (ι (S u₀) - y_d) ∈ L²(𝕋^d)` satisfies
 `HasFDerivAt J (innerSL ℝ (p + α • u₀)) u₀`! -/
-@[main_result, cite casasm1986 "Section 2" (relation := adapted)]
+@[main_result, cite troltzsch2010 "Chapter 4" (relation := adapted)]
 theorem torus_cubic_reduced_gradient (d : ℕ) (hd : d ≤ 3) {c₀ α : ℝ}
     {S : TorusHs d 0 → TorusHs d 2} {u₀ y_d : TorusHs d 0}
     (L_isom : TorusHs d 2 ≃L[ℝ] TorusHs d 0)
@@ -303,7 +303,7 @@ theorem torus_cubic_reduced_gradient (d : ℕ) (hd : d ≤ 3) {c₀ α : ℝ}
 
 /-- **Unconditional control-to-state existence, uniqueness, and Fréchet differentiability for
 `(-Δ + c₀) y + y³ = u` on `𝕋^d` (`d ≤ 3`)**: zero assumed `S`, `L_isom`, `hpde`, or `hS_lip`! -/
-@[main_result, cite casasm1986 "Section 2" (relation := adapted)]
+@[main_result, cite troltzsch2010 "Chapter 4" (relation := adapted)]
 theorem torus_cubic_state_hasFDerivAt_uncond (d : ℕ) (hd : d ≤ 3) {c₀ R : ℝ}
     (hc₀ : 0 < c₀) (hR : 0 < R)
     (hsmall : 3 * ‖torusH2ToL1 d hd‖ ^ 3 * R ^ 2 ≤ min c₀ 1 / 2) :
@@ -348,7 +348,7 @@ theorem torus_cubic_state_hasFDerivAt_uncond (d : ℕ) (hd : d ≤ 3) {c₀ R : 
 /-- **Unconditional existence & uniqueness of state, weak adjoint state, and reduced gradient
 for cubic elliptic tracking control `(-Δ + c₀) y + y³ = u` on `𝕋^d` (`d ≤ 3`)**:
 zero assumed `S`, `L_isom`, `hpde`, or `hS_lip`! -/
-@[main_result, cite casasm1986 "Section 2" (relation := adapted)]
+@[main_result, cite troltzsch2010 "Chapter 4" (relation := adapted)]
 theorem torus_cubic_reduced_gradient_uncond (d : ℕ) (hd : d ≤ 3) {c₀ R α : ℝ}
     (hc₀ : 0 < c₀) (hR : 0 < R)
     (hsmall : 3 * ‖torusH2ToL1 d hd‖ ^ 3 * R ^ 2 ≤ min c₀ 1 / 2)
@@ -433,14 +433,46 @@ theorem torus_cubic_linearized_isom_3d {c₀ : ℝ} (hc₀ : 0 < c₀) (y : Toru
 theorem torus_cubic_reduced_gradient_uncond_2d {c₀ R α : ℝ}
     (hc₀ : 0 < c₀) (hR : 0 < R)
     (hsmall : 3 * ‖torusH2ToL1 2 (by norm_num)‖ ^ 3 * R ^ 2 ≤ min c₀ 1 / 2)
-    (y_d : TorusHs 2 0) :=
+    (y_d : TorusHs 2 0) :
+    let m := min c₀ 1
+    let U := Metric.closedBall (0 : TorusHs 2 0) (m * R / 2)
+    let ι : TorusHs 2 2 →L[ℝ] TorusHs 2 0 := torusEmbed 2 (by norm_num : (0 : ℝ) ≤ 2)
+    ∃ S : TorusHs 2 0 → TorusHs 2 2,
+      (∀ u ∈ U, ‖S u‖ ≤ R ∧
+        torusEllipticOp 2 (fun _ ↦ 1) c₀ 0 (S u) + torusCube 2 (by norm_num) (S u) = u) ∧
+      (∀ u ∈ U, ∀ y : TorusHs 2 2, ‖y‖ ≤ R →
+        torusEllipticOp 2 (fun _ ↦ 1) c₀ 0 y + torusCube 2 (by norm_num) y = u → y = S u) ∧
+      (∀ u₀ ∈ Metric.ball (0 : TorusHs 2 0) (m * R / 2),
+        ∃ L_isom : TorusHs 2 2 ≃L[ℝ] TorusHs 2 0,
+          (L_isom : TorusHs 2 2 →L[ℝ] TorusHs 2 0) =
+            torusEllipticOp 2 (fun _ ↦ 1) c₀ 0 + torusCubeFDeriv 2 (by norm_num) (S u₀) ∧
+          ∃! p : TorusHs 2 0,
+            (∀ h : TorusHs 2 2, ⟪p, L_isom h⟫_ℝ = ⟪ι (S u₀) - y_d, ι h⟫_ℝ) ∧
+            HasFDerivAt (fun u ↦ (1 / 2 : ℝ) * ‖ι (S u) - y_d‖ ^ 2 + (α / 2) * ‖u‖ ^ 2)
+              (innerSL ℝ (p + α • u₀)) u₀) :=
   torus_cubic_reduced_gradient_uncond 2 (by norm_num) (α := α) hc₀ hR hsmall y_d
 
 /-- Concrete `d = 3` unconditional cubic state + adjoint + reduced gradient on `𝕋³`. -/
 theorem torus_cubic_reduced_gradient_uncond_3d {c₀ R α : ℝ}
     (hc₀ : 0 < c₀) (hR : 0 < R)
     (hsmall : 3 * ‖torusH2ToL1 3 (by norm_num)‖ ^ 3 * R ^ 2 ≤ min c₀ 1 / 2)
-    (y_d : TorusHs 3 0) :=
+    (y_d : TorusHs 3 0) :
+    let m := min c₀ 1
+    let U := Metric.closedBall (0 : TorusHs 3 0) (m * R / 2)
+    let ι : TorusHs 3 2 →L[ℝ] TorusHs 3 0 := torusEmbed 3 (by norm_num : (0 : ℝ) ≤ 2)
+    ∃ S : TorusHs 3 0 → TorusHs 3 2,
+      (∀ u ∈ U, ‖S u‖ ≤ R ∧
+        torusEllipticOp 3 (fun _ ↦ 1) c₀ 0 (S u) + torusCube 3 (by norm_num) (S u) = u) ∧
+      (∀ u ∈ U, ∀ y : TorusHs 3 2, ‖y‖ ≤ R →
+        torusEllipticOp 3 (fun _ ↦ 1) c₀ 0 y + torusCube 3 (by norm_num) y = u → y = S u) ∧
+      (∀ u₀ ∈ Metric.ball (0 : TorusHs 3 0) (m * R / 2),
+        ∃ L_isom : TorusHs 3 2 ≃L[ℝ] TorusHs 3 0,
+          (L_isom : TorusHs 3 2 →L[ℝ] TorusHs 3 0) =
+            torusEllipticOp 3 (fun _ ↦ 1) c₀ 0 + torusCubeFDeriv 3 (by norm_num) (S u₀) ∧
+          ∃! p : TorusHs 3 0,
+            (∀ h : TorusHs 3 2, ⟪p, L_isom h⟫_ℝ = ⟪ι (S u₀) - y_d, ι h⟫_ℝ) ∧
+            HasFDerivAt (fun u ↦ (1 / 2 : ℝ) * ‖ι (S u) - y_d‖ ^ 2 + (α / 2) * ‖u‖ ^ 2)
+              (innerSL ℝ (p + α • u₀)) u₀) :=
   torus_cubic_reduced_gradient_uncond 3 (by norm_num) (α := α) hc₀ hR hsmall y_d
 
 end NeumannInvertibilityAndAdjoint

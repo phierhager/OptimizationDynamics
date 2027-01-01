@@ -5,10 +5,11 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-import OptimizationDynamics.OptimalControl.NavierStokesControl
-import OptimizationDynamics.Meta.Provenance
+public import OptimizationDynamics.OptimalControl.NavierStokesControl
 
 /-! # Tests for optimal control of evolutionary 2D Navier–Stokes equations -/
+
+@[expose] public section
 
 open OptimizationDynamics.OptimalControl.NavierStokesControl
 
@@ -57,7 +58,7 @@ theorem galerkin2D_end_to_end_duality_test {T : ℝ} (hT : 0 < T) :
   intro μT y h₀ q₀ h q_H a
   have hy_c : ContinuousOn y (Icc 0 T) := by
     have hc : Continuous y := by
-      refine (WithLp.equiv 2 (Fin 2 → ℝ)).symm.continuous.comp ?_
+      refine (EuclideanSpace.equiv (Fin 2) ℝ).symm.continuous.comp ?_
       rw [continuous_pi_iff]; intro i; fin_cases i
       · exact Real.continuous_cos
       · exact Real.continuous_sin
@@ -66,7 +67,8 @@ theorem galerkin2D_end_to_end_duality_test {T : ℝ} (hT : 0 < T) :
       |galerkin2DConvection.form z w z| ≤ ‖galerkin2DConvection.form‖ * ‖z‖ * ‖z‖ * ‖w‖ :=
     fun z w ↦ by
       calc |galerkin2DConvection.form z w z|
-          ≤ ‖galerkin2DConvection.form z w‖ * ‖z‖ := ContinuousLinearMap.le_opNorm _ _
+          ≤ ‖galerkin2DConvection.form z w‖ * ‖z‖ :=
+              Real.norm_eq_abs _ ▸ ContinuousLinearMap.le_opNorm _ _
         _ ≤ (‖galerkin2DConvection.form z‖ * ‖w‖) * ‖z‖ :=
               mul_le_mul_of_nonneg_right (ContinuousLinearMap.le_opNorm _ _) (norm_nonneg _)
         _ ≤ (‖galerkin2DConvection.form‖ * ‖z‖ * ‖w‖) * ‖z‖ :=

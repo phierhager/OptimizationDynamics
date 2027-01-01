@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.Calculus.ContDiff.Basic
+import Mathlib.Analysis.Calculus.ContDiff.Operations
+import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
@@ -807,21 +809,26 @@ lemma mm_ibp_div_nd {n : ℕ} (a b : Fin (n + 1) → ℝ)
         HasDerivAt (fun s ↦ f (γ s) * φ (γ s) i)
           (fderiv ℝ f (γ t) (Pi.single i 1) * φ (γ t) i +
             f (γ t) * fderiv ℝ φ (γ t) (Pi.single i 1) i) t :=
-      fun t ↦ (hf_d t).mul (hφ_d t)
+      fun t ↦ HasDerivAt.mul (hf_d t) (hφ_d t)
     by_cases hle : a i < b i
     · have hzero_a : φ (γ (a i)) i = 0 := by
-        have hnot : γ (a i) ∉ tsupport φ := fun hm ↦ lt_irrefl (a i) ((hsupp hm i (mem_univ i)).1)
+        have hnot : γ (a i) ∉ tsupport φ := fun hm ↦ by
+          have h := (hsupp hm i (mem_univ i)).1; simp [γ] at h
         exact congrFun (image_eq_zero_of_notMem_tsupport hnot) i
       have hzero_b : φ (γ (b i)) i = 0 := by
-        have hnot : γ (b i) ∉ tsupport φ := fun hm ↦ lt_irrefl (b i) ((hsupp hm i (mem_univ i)).2)
+        have hnot : γ (b i) ∉ tsupport φ := fun hm ↦ by
+          have h := (hsupp hm i (mem_univ i)).2; simp [γ] at h
         exact congrFun (image_eq_zero_of_notMem_tsupport hnot) i
+      have hR_int : IntervalIntegrable
+          (fun t ↦ fderiv ℝ f (γ t) (Pi.single i 1) * φ (γ t) i) volume (a i) (b i) :=
+        ((hcR i).comp hγ_c).intervalIntegrable _ _
+      have hL_int : IntervalIntegrable
+          (fun t ↦ f (γ t) * fderiv ℝ φ (γ t) (Pi.single i 1) i) volume (a i) (b i) :=
+        ((hcL i).comp hγ_c).intervalIntegrable _ _
       have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt (a := a i) (b := b i)
-        (fun t _ ↦ hprod_d t)
-        ((((hcR i).comp hγ_c).add ((hcL i).comp hγ_c)).intervalIntegrable _ _)
-      rw [hzero_a, hzero_b, mul_zero, mul_zero, sub_self,
-        intervalIntegral.integral_add
-          (((hcR i).comp hγ_c).intervalIntegrable _ _)
-          (((hcL i).comp hγ_c).intervalIntegrable _ _),
+        (fun t _ ↦ hprod_d t) (hR_int.add hL_int)
+      rw [hzero_a, hzero_b, mul_zero, mul_zero, sub_self] at hftc
+      rw [intervalIntegral.integral_add hR_int hL_int,
         intervalIntegral.integral_of_le hle.le, intervalIntegral.integral_of_le hle.le,
         integral_Ioc_eq_integral_Ioo, integral_Ioc_eq_integral_Ioo] at hftc
       linarith
@@ -832,11 +839,11 @@ lemma mm_ibp_div_nd {n : ℕ} (a b : Fin (n + 1) → ℝ)
         fun x ↦ ∑ i : Fin (n + 1), f x * fderiv ℝ φ x (Pi.single i 1) i := by
       funext x; unfold mmDiv; exact Finset.mul_sum _ _ _
     rw [heq]
-    exact integral_finset_sum Finset.univ fun i _ ↦
+    exact integral_finsetSum Finset.univ fun i _ ↦
       mmBox_isCompact_closure_integrableOn a b (hcL i)
   have hsumR : ∫ x in mmBox a b, ∑ i : Fin (n + 1), fderiv ℝ f x (Pi.single i 1) * φ x i =
       ∑ i : Fin (n + 1), ∫ x in mmBox a b, fderiv ℝ f x (Pi.single i 1) * φ x i :=
-    integral_finset_sum Finset.univ fun i _ ↦
+    integral_finsetSum Finset.univ fun i _ ↦
       mmBox_isCompact_closure_integrableOn a b (hcR i)
   rw [hsumL, hsumR, ← Finset.sum_neg_distrib]
   exact Finset.sum_congr rfl fun i _ ↦ hcoord i
@@ -857,16 +864,17 @@ theorem mm_liminf_bv_nd {n : ℕ} (a b : Fin (n + 1) → ℝ)
   refine iSup_le fun φ ↦ iSup_le fun hφ ↦ iSup_le fun hcomp ↦
     iSup_le fun hsupp ↦ iSup_le fun hnorm ↦ ?_
   have hdiv_c : Continuous (mmDiv φ) := continuous_mmDiv hφ
-  obtain ⟨B, _, hB⟩ := by
+  have hB_ex : ∃ B : ℝ, 0 ≤ B ∧ ∀ x ∈ mmBox a b, ‖mmDiv φ x‖ ≤ B := by
     have hcomp_s : IsCompact (Set.pi univ fun i : Fin (n + 1) ↦ Icc (a i) (b i)) :=
       isCompact_univ_pi fun _ ↦ isCompact_Icc
     obtain ⟨M, hM⟩ := hcomp_s.exists_bound_of_continuousOn hdiv_c.continuousOn
     refine ⟨max M 0, le_max_right _ _, fun x hx ↦ ?_⟩
     exact (hM x (mmBox_subset_closed a b hx)).trans (le_max_left _ _)
+  obtain ⟨B, _, hB⟩ := hB_ex
   have hstep : ∀ k, ∫ x in mmBox a b, mmPrimitive (u k x) * mmDiv φ x ≤
       mmEnergyND a b (ε k) (u k) := fun k ↦ by
     have hΦ_cd : ContDiff ℝ 1 (fun x ↦ mmPrimitive (u k x)) :=
-      (by unfold mmPrimitive; fun_prop : ContDiff ℝ 1 mmPrimitive).comp (hu k)
+      (contDiff_id.sub ((contDiff_id.pow 3).div_const 3) : ContDiff ℝ 1 mmPrimitive).comp (hu k)
     rw [mm_ibp_div_nd a b hΦ_cd hφ hsupp, ← integral_neg]
     have hpt : ∀ x, -(∑ i : Fin (n + 1),
           fderiv ℝ (fun z ↦ mmPrimitive (u k z)) x (Pi.single i 1) * φ x i) ≤
@@ -876,12 +884,13 @@ theorem mm_liminf_bv_nd {n : ℕ} (a b : Fin (n + 1) → ℝ)
             (1 - u k x ^ 2) * fderiv ℝ (u k) x (Pi.single i 1) := fun i ↦ by
         have h1 := ((hasDerivAt_mmPrimitive (u k x)).hasFDerivAt.comp x
           ((hu k).differentiable (by decide) x).hasFDerivAt).fderiv
-        rw [h1]; simp
+        change fderiv ℝ (mmPrimitive ∘ u k) x (Pi.single i 1) = _
+        rw [h1]; simp; ring
       simp_rw [hfd]
       have hpull : -(∑ i : Fin (n + 1),
             (1 - u k x ^ 2) * fderiv ℝ (u k) x (Pi.single i 1) * φ x i) =
           -(1 - u k x ^ 2) * ∑ i : Fin (n + 1), fderiv ℝ (u k) x (Pi.single i 1) * φ x i := by
-        rw [← neg_mul, Finset.mul_sum]
+        rw [neg_mul, Finset.mul_sum]
         congr 1; exact Finset.sum_congr rfl fun _ _ ↦ by ring
       rw [hpull]
       have hcs : |∑ i : Fin (n + 1), fderiv ℝ (u k) x (Pi.single i 1) * φ x i| ≤
@@ -894,7 +903,8 @@ theorem mm_liminf_bv_nd {n : ℕ} (a b : Fin (n + 1) → ℝ)
           rw [mul_pow, Real.sq_sqrt (mmGradSq_nonneg _ _),
             Real.sq_sqrt (Finset.sum_nonneg fun _ _ ↦ sq_nonneg _)]
           exact h1
-        exact le_of_sq_le_sq h2 (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
+        exact le_of_sq_le_sq (by rwa [sq_abs])
+          (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
       have hφ1 : Real.sqrt (∑ i : Fin (n + 1), (φ x i) ^ 2) ≤ 1 := by
         simpa using Real.sqrt_le_sqrt (hnorm x)
       calc -(1 - u k x ^ 2) * ∑ i : Fin (n + 1), fderiv ℝ (u k) x (Pi.single i 1) * φ x i
@@ -955,6 +965,7 @@ theorem mm_liminf_bv_nd {n : ℕ} (a b : Fin (n + 1) → ℝ)
       linarith [hdiff_le k, hstep k, hk])
   exact ENNReal.ofReal_le_ofReal hreal
 
+open scoped Classical in
 /-- **Unconditional `d`-D Modica–Mortola (1977) De Giorgi perimeter `Γ`-liminf theorem**:
 for ANY measurable set `E ⊆ ℝ^d` (no planar assumption!), ANY `C¹` sequence `u_k`, and ANY
 `ε_k > 0`, if `∫_Q |Φ(u_k x) - Φ(2 · 1_E x - 1)| → 0` and `F_{ε_k}(u_k) ≤ L` eventually, then:
@@ -999,14 +1010,16 @@ theorem mm_liminf_perimeter_nd {n : ℕ} (a b : Fin (n + 1) → ℝ)
     by_cases hx : x ∈ E <;> simp [hx] <;> norm_num
   have hrel : ∫ x in mmBox a b, mmPrimitive (if x ∈ E then 1 else -1) * mmDiv φ x =
       mmSurfaceTension * ∫ x in mmBox a b ∩ E, mmDiv φ x := by
-    simp_rw [hΦ_eq, sub_mul]
-    rw [integral_sub
-        ((hdiv_int.indicator hEm).const_mul mmSurfaceTension |>.congr_fun (fun x _ ↦ by
-          by_cases hx : x ∈ E <;> simp [hx]) (mmBox_measurableSet a b))
-        (hdiv_int.const_mul (mmSurfaceTension / 2)),
+    simp_rw [hΦ_eq, sub_mul, mul_assoc]
+    have hind_int : IntegrableOn
+        (fun x ↦ mmSurfaceTension * (E.indicator (fun _ ↦ (1 : ℝ)) x * mmDiv φ x))
+        (mmBox a b) volume :=
+      IntegrableOn.congr_fun ((hdiv_int.indicator hEm).const_mul mmSurfaceTension)
+        (fun x _ ↦ by by_cases hx : x ∈ E <;> simp [hx]) (mmBox_measurableSet a b)
+    rw [integral_sub hind_int (hdiv_int.const_mul (mmSurfaceTension / 2)),
       integral_const_mul, integral_const_mul, hdiv_zero, mul_zero, sub_zero]
     congr 1
-    rw [← integral_indicator hEm, Measure.restrict_restrict hEm]
+    rw [inter_comm (mmBox a b) E, ← Measure.restrict_restrict hEm, ← integral_indicator hEm]
     exact setIntegral_congr_fun (mmBox_measurableSet a b) fun x _ ↦ by
       by_cases hx : x ∈ E <;> simp [hx]
   have hle_tv : ENNReal.ofReal (∫ x in mmBox a b,

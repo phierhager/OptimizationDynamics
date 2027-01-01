@@ -39,9 +39,7 @@ This module proves the complete 1D Kružkov (1970) well-posedness chain on top o
      domain-of-dependence uniqueness for all `0 ≤ t₀ ≤ t₁ ≤ T`, `0 ≤ R` from
      `IsKruzkovEntropySolution`, `L^∞`, and `C([0, T]; L¹_loc(ℝ))` alone.
 
-Background references: [evans2010], Kružkov (1970), and Bressan (2000).
-Provenance note: `kruzkov1970` is not yet registered in `docs/references.bib`; `@[main_result]`
-entries retain `folklore` temporarily until the integration commit adds `kruzkov1970`.
+Background references: [evans2010], [kruzkov1970], and [bressan2000].
 -/
 
 set_option linter.style.longFile 2600
@@ -655,11 +653,11 @@ end MeasurabilityAndMollifierHelpers
 
 section CompleteKatoAndUniqueness
 
-/-- **Unconditional doubled mollified Kružkov inequality**:
+/-- **Unconditional doubled mollified Kružkov inequality** ([kruzkov1970]):
 directly from `IsKruzkovEntropySolution f T u` and `IsKruzkovEntropySolution f T v`,
 `AEStronglyMeasurable`, and a.e. `L^∞` bounds on `(0, T) × ℝ` — zero `hslice_u`, `hslice_v`,
 `hjoint1`, `hjoint2`, `hint1`, `hint2`, `hu_step`, `hv_step`, or pointwise `hu_bd`/`hv_bd`. -/
-@[main_result, folklore]
+@[main_result, cite kruzkov1970 "Section 3, proof of Thm. 1 (doubling)" (relation := adapted)]
 theorem kruzkov_doubled_mollified_complete {f : ℝ → ℝ} {T M L δ₀ R₀ δ ε : ℝ}
     {u v : ℝ → ℝ → ℝ}
     (hu : IsKruzkovEntropySolution f T u)
@@ -1048,12 +1046,12 @@ theorem kruzkov_doubled_mollified_complete {f : ℝ → ℝ} {T M L δ₀ R₀ �
 
 set_option maxHeartbeats 800000 in
 -- Kernel reduction over the 4D mollified product measure and uniform-continuity split.
-/-- **Unconditional Diagonal Kružkov–Kato Inequality**:
+/-- **Unconditional Diagonal Kružkov–Kato Inequality** ([kruzkov1970]):
 directly from `IsKruzkovEntropySolution f T u`, `IsKruzkovEntropySolution f T v`,
 `AEStronglyMeasurable`, and a.e. `L^∞` bounds — passes `δ = ε → 0⁺` via
 `kruzkov_doubled_mollified_complete`, `mollifier_shift_l1_error_le`, and
 `integrable_translation_tendsto_zero_prod`. -/
-@[main_result, folklore]
+@[main_result, cite kruzkov1970 "Section 3, proof of Thm. 1 (Kato)" (relation := adapted)]
 theorem kruzkov_kato_inequality_complete {f : ℝ → ℝ} {T M L δ₀ R₀ : ℝ}
     {u v : ℝ → ℝ → ℝ}
     (hu : IsKruzkovEntropySolution f T u)
@@ -1683,17 +1681,19 @@ lemma continuousOn_cone_l1_of_l1loc {T M L x₀ R t₁ : ℝ} {u v : ℝ → ℝ
       Tendsto (fun t ↦ ∫ x in a..b, |v t x - v s x|) (𝓝[Icc 0 T] s) (𝓝 0)) :
     ContinuousOn (fun t ↦
       ∫ x in (x₀ - R - L * (t₁ - t))..(x₀ + R + L * (t₁ - t)), |u t x - v t x|) (Icc 0 t₁) := by
+  by_cases ht1_nn : 0 ≤ t₁
+  swap
+  · exact fun t ht ↦ False.elim (by linarith [ht.1, ht.2])
   let a : ℝ → ℝ := fun t ↦ x₀ - R - L * (t₁ - t)
   let b : ℝ → ℝ := fun t ↦ x₀ + R + L * (t₁ - t)
   let K : ℝ := |x₀| + R + L * t₁ + 1
   have hK_nn : 0 ≤ K := by
-    dsimp [K]; linarith [abs_nonneg x₀, mul_nonneg hL (show 0 ≤ t₁ by linarith)]
-  have hT_nn : 0 ≤ T := by linarith
+    dsimp [K]; linarith [abs_nonneg x₀, mul_nonneg hL ht1_nn]
   have hI_int : ∀ t ∈ Icc (0 : ℝ) T, ∀ c d : ℝ,
       IntervalIntegrable (fun x ↦ |u t x - v t x|) volume c d := fun t ht c d ↦ by
     rw [intervalIntegrable_iff]
     have := isFiniteMeasure_uIoc c d
-    refine Integrable.of_bound ((hu_slice t ht).sub (hv_slice t ht)).norm
+    refine Integrable.of_bound (((hu_slice t ht).sub (hv_slice t ht)).norm.restrict)
       (2 * M) ?_
     filter_upwards [ae_restrict_of_ae (hu_bd t ht), ae_restrict_of_ae (hv_bd t ht)] with x hux hvx
     rw [Real.norm_eq_abs, abs_abs]
@@ -1704,12 +1704,12 @@ lemma continuousOn_cone_l1_of_l1loc {T M L x₀ R t₁ : ℝ} {u v : ℝ → ℝ
     have := isFiniteMeasure_uIoc c d
     refine ⟨?_, ?_⟩
     · rw [intervalIntegrable_iff]
-      refine Integrable.of_bound ((hu_slice t ht).sub (hu_slice s hs)).norm
+      refine Integrable.of_bound (((hu_slice t ht).sub (hu_slice s hs)).norm.restrict)
         (2 * M) ?_
       filter_upwards [ae_restrict_of_ae (hu_bd t ht), ae_restrict_of_ae (hu_bd s hs)] with x h1 h2
       rw [Real.norm_eq_abs, abs_abs]; exact (abs_sub _ _).trans (by linarith)
     · rw [intervalIntegrable_iff]
-      refine Integrable.of_bound ((hv_slice t ht).sub (hv_slice s hs)).norm
+      refine Integrable.of_bound (((hv_slice t ht).sub (hv_slice s hs)).norm.restrict)
         (2 * M) ?_
       filter_upwards [ae_restrict_of_ae (hv_bd t ht), ae_restrict_of_ae (hv_bd s hs)] with x h1 h2
       rw [Real.norm_eq_abs, abs_abs]; exact (abs_sub _ _).trans (by linarith)
@@ -1784,8 +1784,11 @@ lemma continuousOn_cone_l1_of_l1loc {T M L x₀ R t₁ : ℝ} {u v : ℝ → ℝ
                 exact fun x hx ↦ ⟨(hb_in t ht).1.trans hx.1, hx.2⟩)
               rw [← intervalIntegral.integral_add_adjacent_intervals (i1.trans i2) i3,
                 ← intervalIntegral.integral_add_adjacent_intervals i1 i2]
-              linarith [intervalIntegral.integral_nonneg (ha_in t ht).1 (fun x _ ↦ hnn x),
-                intervalIntegral.integral_nonneg (hb_in t ht).2 (fun x _ ↦ hnn x)]
+              have hnn1 : 0 ≤ ∫ x in (-K)..(a t), g x :=
+                intervalIntegral.integral_nonneg (ha_in t ht).1 (fun x _ ↦ hnn x)
+              have hnn3 : 0 ≤ ∫ x in (b t)..K, g x :=
+                intervalIntegral.integral_nonneg (hb_in t ht).2 (fun x _ ↦ hnn x)
+              linarith
             exact add_le_add
               (hmono _ (fun _ ↦ abs_nonneg _) hiu) (hmono _ (fun _ ↦ abs_nonneg _) hiv)
     have hpart2 :
@@ -1798,15 +1801,16 @@ lemma continuousOn_cone_l1_of_l1loc {T M L x₀ R t₁ : ℝ} {u v : ℝ → ℝ
         have h2 := intervalIntegral.integral_add_adjacent_intervals
           (hI_int s hsT (a t) (b s)) (hI_int s hsT (b s) (b t))
         linarith
-      have hseg_bd : ∀ c d : ℝ, |∫ x in c..d, |u s x - v s x|| ≤ 2 * M * |d - c| := fun c d ↦ by
-        rw [← Real.norm_eq_abs]
-        refine intervalIntegral.norm_integral_le_of_norm_le_const_ae ?_
-        filter_upwards [hu_bd s hsT, hv_bd s hsT] with x hux hvx _
-        rw [Real.norm_eq_abs, abs_abs]
-        exact (abs_sub _ _).trans (by linarith)
+      have hseg_bd : ∀ c d : ℝ, |∫ x in c..d, (|u s x - v s x|)| ≤ 2 * M * |d - c| :=
+        fun c d ↦ by
+          rw [← Real.norm_eq_abs]
+          refine intervalIntegral.norm_integral_le_of_norm_le_const_ae ?_
+          filter_upwards [hu_bd s hsT, hv_bd s hsT] with x hux hvx _
+          rw [Real.norm_eq_abs, abs_abs]
+          exact (abs_sub _ _).trans (by linarith)
       rw [heq]
       calc |(∫ x in a t..a s, |u s x - v s x|) + (∫ x in b s..b t, |u s x - v s x|)|
-          ≤ |∫ x in a t..a s, |u s x - v s x|| + |∫ x in b s..b t, |u s x - v s x|| :=
+          ≤ |∫ x in a t..a s, (|u s x - v s x|)| + |∫ x in b s..b t, (|u s x - v s x|)| :=
             abs_add_le _ _
         _ ≤ 2 * M * |a s - a t| + 2 * M * |b t - b s| :=
             add_le_add (hseg_bd (a t) (a s)) (hseg_bd (b s) (b t))
@@ -1826,7 +1830,8 @@ lemma continuousOn_cone_l1_of_l1loc {T M L x₀ R t₁ : ℝ} {u v : ℝ → ℝ
     have h2 := (hv_cont s hsT (-K) K).mono_left (nhdsWithin_mono s hsub)
     have h3 : Tendsto (fun t ↦ 4 * M * L * |t - s|) (𝓝[Icc 0 t₁] s) (𝓝 0) := by
       have hc : Continuous (fun t : ℝ ↦ 4 * M * L * |t - s|) := by fun_prop
-      simpa using hc.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
+      simpa [sub_self, abs_zero, mul_zero] using
+        (hc.continuousAt (x := s)).tendsto.mono_left (nhdsWithin_le_nhds (s := Icc 0 t₁))
     simpa using (h1.add h2).add h3
   rw [ContinuousWithinAt, Metric.tendsto_nhds]
   intro ε hε
@@ -1853,8 +1858,9 @@ lemma ae_prod_abs_le_of_slice {T M : ℝ} {w : ℝ → ℝ → ℝ}
   have hg_ae : (fun p : ℝ × ℝ ↦ w p.1 p.2) =ᵐ[(volume.restrict (Ioc 0 T)).prod volume] g :=
     hw_meas.ae_eq_mk
   have hg_bd : ∀ᵐ p : ℝ × ℝ ∂((volume.restrict (Ioc 0 T)).prod volume), |g p| ≤ M := by
-    rw [Measure.ae_prod_iff_ae_ae
-      (measurableSet_le (continuous_abs.measurable.comp hg_meas) measurable_const)]
+    have hset : MeasurableSet {p : ℝ × ℝ | |g p| ≤ M} :=
+      measurableSet_le (continuous_abs.measurable.comp hg_meas) measurable_const
+    rw [Measure.ae_prod_iff_ae_ae (p := fun p : ℝ × ℝ ↦ |g p| ≤ M) hset]
     filter_upwards [ae_restrict_mem measurableSet_Ioc, Measure.ae_ae_of_ae_prod hg_ae]
       with t ht hgt
     filter_upwards [hw_bd t (Ioc_subset_Icc_self ht), hgt] with x hbx hgx
@@ -2158,8 +2164,8 @@ lemma kruzkov_l1_contraction_interior
       have hmp := measurePreserving_add_left (volume : Measure ℝ) a
       have hae_s : ∀ᵐ s : ℝ ∂(volume.restrict (Ioc 0 η)), G' (a + s) = G (a + s) := by
         have hsub : ∀ᵐ t : ℝ ∂(volume.restrict (Ioc a (a + η))), G' t = G t :=
-          ae_mono (Measure.restrict_mono (fun t ht ↦ ⟨by linarith [ht.1], by linarith [ht.2]⟩)
-            le_rfl) hG_ae
+          ae_mono (Measure.restrict_mono
+            (Ioc_subset_Ioc (by linarith) (by linarith)) le_rfl) hG_ae
         rw [ae_restrict_iff' measurableSet_Ioc] at hsub ⊢
         filter_upwards [hmp.quasiMeasurePreserving.ae hsub] with s hs hs_mem
         exact hs ⟨by linarith [hs_mem.1], by linarith [hs_mem.2]⟩
@@ -2172,8 +2178,8 @@ lemma kruzkov_l1_contraction_interior
       have hmp := measurePreserving_add_left (volume : Measure ℝ) (b - η)
       have hae_s : ∀ᵐ s : ℝ ∂(volume.restrict (Ioc 0 η)), G' (b - η + s) = G (b - η + s) := by
         have hsub : ∀ᵐ t : ℝ ∂(volume.restrict (Ioc (b - η) b)), G' t = G t :=
-          ae_mono (Measure.restrict_mono (fun t ht ↦ ⟨by linarith [ht.1], by linarith [ht.2]⟩)
-            le_rfl) hG_ae
+          ae_mono (Measure.restrict_mono
+            (Ioc_subset_Ioc (by linarith) (by linarith)) le_rfl) hG_ae
         rw [ae_restrict_iff' measurableSet_Ioc] at hsub ⊢
         filter_upwards [hmp.quasiMeasurePreserving.ae hsub] with s hs hs_mem
         exact hs ⟨by linarith [hs_mem.1], by linarith [hs_mem.2]⟩
@@ -2186,10 +2192,10 @@ lemma kruzkov_l1_contraction_interior
       refine hG_i0.congr_ae ?_
       have hmp := measurePreserving_add_left (volume : Measure ℝ) a
       have hsub : ∀ᵐ t : ℝ ∂(volume.restrict (Ioc a (a + η))), G' t = G t :=
-        ae_mono (Measure.restrict_mono (fun t ht ↦ ⟨by linarith [ht.1], by linarith [ht.2]⟩)
-          le_rfl) hG_ae
+        ae_mono (Measure.restrict_mono
+          (Ioc_subset_Ioc (by linarith) (by linarith)) le_rfl) hG_ae
       rw [ae_restrict_iff' measurableSet_Ioc] at hsub
-      rw [ae_restrict_iff' measurableSet_uIoc]
+      rw [Filter.EventuallyEq, ae_restrict_iff' measurableSet_uIoc]
       filter_upwards [hmp.quasiMeasurePreserving.ae hsub] with s hs hs_mem
       rw [uIoc_of_le hη.le] at hs_mem
       rw [hs ⟨by linarith [hs_mem.1], by linarith [hs_mem.2]⟩]
@@ -2198,10 +2204,10 @@ lemma kruzkov_l1_contraction_interior
       refine hG_i1.congr_ae ?_
       have hmp := measurePreserving_add_left (volume : Measure ℝ) (b - η)
       have hsub : ∀ᵐ t : ℝ ∂(volume.restrict (Ioc (b - η) b)), G' t = G t :=
-        ae_mono (Measure.restrict_mono (fun t ht ↦ ⟨by linarith [ht.1], by linarith [ht.2]⟩)
-          le_rfl) hG_ae
+        ae_mono (Measure.restrict_mono
+          (Ioc_subset_Ioc (by linarith) (by linarith)) le_rfl) hG_ae
       rw [ae_restrict_iff' measurableSet_Ioc] at hsub
-      rw [ae_restrict_iff' measurableSet_uIoc]
+      rw [Filter.EventuallyEq, ae_restrict_iff' measurableSet_uIoc]
       filter_upwards [hmp.quasiMeasurePreserving.ae hsub] with s hs hs_mem
       rw [uIoc_of_le hη.le] at hs_mem
       rw [hs ⟨by linarith [hs_mem.1], by linarith [hs_mem.2]⟩]
@@ -2308,7 +2314,8 @@ lemma kruzkov_l1_contraction_interior
     dsimp only [ε] at hlo hhi; linarith
   simpa [G] using hcontr
 
-/-- **Complete Unconditional 1D Kružkov (1970) Local `L¹`-Contraction & Uniqueness**:
+/-- **Complete Unconditional 1D Kružkov (1970) Local `L¹`-Contraction & Uniqueness**
+([kruzkov1970]):
 for any `L`-Lipschitz flux `f : ℝ → ℝ`, any two bounded measurable Kružkov entropy solutions
 `u, v ∈ L^∞((0, T) × ℝ) ∩ C([0, T]; L¹_loc(ℝ))`, and any `0 ≤ t₀ ≤ t₁ ≤ T`, `0 ≤ R`, `x₀ : ℝ`:
 - **Zero `hkato`, zero `hflux_drop`, zero `hG_cont`, zero `hint_*`, zero `hslice_*`,
@@ -2318,7 +2325,7 @@ Derives:
     ∫_{x₀ - R - L(t₁ - t₀)}^{x₀ + R + L(t₁ - t₀)} |u(t₀, x) - v(t₀, x)| dx`, AND
 2. `u t₁ =ᵐ[volume.restrict (Ioc (x₀ - R) (x₀ + R))] v t₁` whenever `u t₀ =ᵐ v t₀` on the
    backward characteristic cone! -/
-@[main_result, folklore]
+@[main_result, cite kruzkov1970 "Theorem 1 (1D autonomous)" (relation := specializes)]
 theorem kruzkov_l1_contraction_and_uniqueness_complete
     {f : ℝ → ℝ} {T M L x₀ R t₀ t₁ : ℝ} {u v : ℝ → ℝ → ℝ}
     (hu : IsKruzkovEntropySolution f T u)
@@ -2417,7 +2424,7 @@ theorem kruzkov_l1_contraction_and_uniqueness_complete
     rw [intervalIntegrable_iff]
     have := isFiniteMeasure_uIoc (x₀ - R) (x₀ + R)
     have ht1T : t₁ ∈ Icc (0 : ℝ) T := ⟨by linarith, ht1⟩
-    refine Integrable.of_bound ((hu_slice t₁ ht1T).sub (hv_slice t₁ ht1T)).norm
+    refine Integrable.of_bound (((hu_slice t₁ ht1T).sub (hv_slice t₁ ht1T)).norm.restrict)
       (2 * M) ?_
     filter_upwards [ae_restrict_of_ae (hu_bd t₁ ht1T), ae_restrict_of_ae (hv_bd t₁ ht1T)]
       with x h1 h2

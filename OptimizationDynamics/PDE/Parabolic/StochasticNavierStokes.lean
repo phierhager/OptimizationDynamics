@@ -130,7 +130,8 @@ private lemma continuousOn_convection_comp (B : NavierStokesConvection V) {S : S
 /-- **Exact Pathwise Shifted 2D Navier–Stokes Energy Identity:**
 `(1/2) ‖ι (v t)‖_H² + ν ∫₀ᵗ ‖v s‖_V² ds = (1/2) ‖ι (v 0)‖_H² + ∫₀ᵗ (f s (v s) - B(v+z, z, v)) ds`
 (see [temam1997], Chapter 3). -/
-@[main_result, cite temam1997 "Chapter 3 (Shifted 2D Navier–Stokes pathwise energy identity)"]
+@[main_result, cite dapratodebussche2002
+  "Section 2 (Shifted 2D Navier–Stokes pathwise energy identity)"]
 theorem shifted_ns_energy_eq {B : NavierStokesConvection V} {ι : V →L[ℝ] H}
     {ν T : ℝ} {f : ℝ → StrongDual ℝ V} {z v v' : ℝ → V}
     (h : IsShiftedNSCurve B ι ν T f z v v') {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) :
@@ -165,7 +166,8 @@ theorem shifted_ns_energy_eq {B : NavierStokesConvection V} {ι : V →L[ℝ] H}
 (Da Prato–Debussche decomposition under 2D Ladyzhenskaya inequality):
 bounds `‖ι (v t)‖_H²` globally for all `t ∈ [0, T]` purely in terms of `‖ι (v 0)‖_H²`,
 `∫₀ᵗ ‖f s‖² ds`, `∫₀ᵗ ‖z s‖² ds`, and `∫₀ᵗ ‖z s‖⁴ ds` (see [temam1997], Chapter 3). -/
-@[main_result, cite temam1997 "Chapter 3 (Global Grönwall energy bound for shifted 2D NS)"]
+@[main_result, cite dapratodebussche2002
+  "Section 2 (Global Grönwall energy bound for shifted 2D NS)"]
 theorem shifted_ns_apriori_bound {B : NavierStokesConvection V} {ι : V →L[ℝ] H}
     {ν C_L C_B T : ℝ} (hν : 0 < ν)
     {f : ℝ → StrongDual ℝ V} {z v v' : ℝ → V}
@@ -300,7 +302,8 @@ theorem shifted_ns_apriori_bound {B : NavierStokesConvection V} {ι : V →L[ℝ
 for any two shifted solutions `v₁, v₂` with the same forcing `f` and rough shift `z`,
 `‖ι (v₁ t - v₂ t)‖_H² ≤ exp ((C_L² / (2 ν)) ∫₀ᵗ ‖v₂ s + z s‖_V² ds) * ‖ι (v₁ 0 - v₂ 0)‖_H²`
 (see [temam1997], Chapter 3). -/
-@[main_result, cite temam1997 "Chapter 3 (2D shifted Navier–Stokes stability under Ladyzhenskaya)"]
+@[main_result, cite dapratodebussche2002
+  "Section 2 (2D shifted Navier–Stokes stability under Ladyzhenskaya)"]
 theorem shifted_ns_2d_stability {B : NavierStokesConvection V} {ι : V →L[ℝ] H}
     {ν C_L T : ℝ} (hν : 0 < ν)
     {f : ℝ → StrongDual ℝ V} {z v₁ v₁' v₂ v₂' : ℝ → V}
@@ -400,7 +403,8 @@ theorem shifted_ns_2d_stability {B : NavierStokesConvection V} {ι : V →L[ℝ]
 
 /-- **Pathwise Uniqueness for Shifted 2D Navier–Stokes**: if `ι` is injective and `v₁ 0 = v₂ 0`,
 then any two shifted 2D Navier–Stokes curves with the same `(f, z)` coincide on `[0, T]`. -/
-@[main_result, cite temam1997 "Chapter 3 (Pathwise uniqueness for shifted 2D Navier–Stokes)"]
+@[main_result, cite dapratodebussche2002
+  "Section 2 (Pathwise uniqueness for shifted 2D Navier–Stokes)"]
 theorem shifted_ns_2d_unique {B : NavierStokesConvection V} {ι : V →L[ℝ] H}
     (hι : Function.Injective ι) {ν C_L T : ℝ} (hν : 0 < ν)
     {f : ℝ → StrongDual ℝ V} {z v₁ v₁' v₂ v₂' : ℝ → V}
@@ -420,7 +424,8 @@ theorem shifted_ns_2d_unique {B : NavierStokesConvection V} {ι : V →L[ℝ] H}
 /-- **Continuous Dependence on Both Initial Data and Rough Shift `z`** for shifted 2D NS:
 if `v₁` solves with shift `z₁` and `v₂` solves with shift `z₂`, then `‖ι (v₁ t - v₂ t)‖_H²` is
 controlled explicitly by `‖ι (v₁ 0 - v₂ 0)‖_H²` and `∫₀ᵗ ‖z₁ s - z₂ s‖_V² ds`. -/
-@[main_result, cite temam1997 "Chapter 3 (Continuous dependence on rough shift in 2D NS)"]
+@[main_result, cite dapratodebussche2002
+  "Section 2 (Continuous dependence on rough shift in 2D NS)"]
 theorem shifted_ns_2d_lip_shift {B : NavierStokesConvection V} {ι : V →L[ℝ] H}
     {ν C_L T : ℝ} (hν : 0 < ν)
     {f : ℝ → StrongDual ℝ V} {z₁ z₂ v₁ v₁' v₂ v₂' : ℝ → V}
@@ -1120,7 +1125,7 @@ for EVERY initial datum `v₀ ∈ EuclideanSpace ℝ (Fin d)`, EVERY horizon `T 
 forcing `f`, and EVERY continuous rough additive shift `z`, there exists a UNIQUE global `C¹`
 solution `v` on `[0, T]` to `v' + ν A v + B(v + z, v + z) = f`, `v(0) = v₀`
 (see [temam1997], Chapter 3). -/
-@[main_result, cite temam1997
+@[main_result, cite dapratodebussche2002
   "Chapter 3 (Global existence & uniqueness for shifted 2D Galerkin NS)"]
 theorem galerkin_shifted_ns_global_exists_unique
     (v₀ : EuclideanSpace ℝ (Fin d)) {f z : ℝ → EuclideanSpace ℝ (Fin d)}
@@ -1355,7 +1360,7 @@ lemma ouModeReal_continuous (ν lam σ : ℝ) (ω : C(ℝ≥0, ℝ)) :
 /-- **Exact Pathwise Ornstein–Uhlenbeck Integral Equation**:
 for EVERY `ω ∈ C(ℝ≥0, ℝ)` and EVERY `t : ℝ`,
 `ouModeReal ν lam σ t ω + ν * lam * ∫₀ᵗ ouModeReal ν lam σ s ω ds = σ * ω t.toNNReal`. -/
-@[main_result, cite karatzasshreve1991
+@[main_result, cite kuksinshirikyan2012
   "Section 5.6 (Pathwise Ornstein–Uhlenbeck stochastic convolution integral identity)"]
 theorem ouModeReal_integral_eq (ν lam σ t : ℝ) (ω : C(ℝ≥0, ℝ)) :
     ouModeReal ν lam σ t ω + ν * lam * ∫ s in (0 : ℝ)..t, ouModeReal ν lam σ s ω =
@@ -1453,7 +1458,7 @@ for a.e. Brownian path `ω ∂wienerMeasure`, every `t ∈ [0, T]`, and every mo
 `u := snsSol D u₀ f hf σ hT ω` satisfies the **EXACT integral 2D Stochastic Navier–Stokes equation**
 `u_k(t) + ∫₀ᵗ (ν λ_k u_k(s) + B_k(u(s), u(s))) ds = u₀_k + ∫₀ᵗ f_k(s) ds + σ_k W_t`
 (Flandoli–Gatarek 1995 / Da Prato–Debussche 2002; see [temam1997], [karatzasshreve1991]). -/
-@[main_result, cite temam1997
+@[main_result, cite flandoligatarek1995
   "Chapter 3 (Strong pathwise 2D Stochastic Navier–Stokes existence via Da Prato–Debussche shift)"]
 theorem snsSol_integral_eq_ae {d : ℕ} (D : GalerkinNSData d) (u₀ : EuclideanSpace ℝ (Fin d))
     (f : ℝ → EuclideanSpace ℝ (Fin d)) (hf : Continuous f) (σ : Fin d → ℝ)
@@ -1535,7 +1540,7 @@ theorem snsSol_integral_eq_ae {d : ℕ} (D : GalerkinNSData d) (u₀ : Euclidean
 for a.e. Brownian path `ω ∂wienerMeasure`, ANY continuous curve `u` solving the integral 2D
 Stochastic Navier–Stokes equation on `[0, T]` coincides identically with `snsSol D u₀ f hf σ hT ω`
 (see [temam1997], [karatzasshreve1991]). -/
-@[main_result, cite temam1997
+@[main_result, cite flandoligatarek1995
   "Chapter 3 (Pathwise uniqueness of 2D Stochastic Navier–Stokes solutions on Wiener space)"]
 theorem snsSol_pathwise_unique_ae {d : ℕ} (D : GalerkinNSData d) (u₀ : EuclideanSpace ℝ (Fin d))
     (f : ℝ → EuclideanSpace ℝ (Fin d)) (hf : Continuous f) (σ : Fin d → ℝ)
@@ -1672,7 +1677,7 @@ the nonlinear convection cancels identically (`⟪B(u, u), u⟫ = 0`) and `ItoPr
 exact energy–dissipation–noise balance:
 `E[‖u t‖²] + 2 ν ∫₀ᵗ E[∑ k, λ_k u_k(s)²] ds = ‖u₀‖² + t * (∑ k, σ_k²) + 2 ∫₀ᵗ E[⟪f s, u s⟫] ds`
 (Flandoli–Gatarek 1995; see [temam1997], [yongzhou1999]). -/
-@[main_result, cite yongzhou1999
+@[main_result, cite flandoligatarek1995
   "Chapter 1, Theorem 4.1 (Exact trace-class Itô energy balance for 2D Stochastic NS)"
   (relation := adapted)]
 theorem sns_ito_energy_balance {d : ℕ} (D : GalerkinNSData d) {T t : ℝ≥0} (htT : t ≤ T)

@@ -77,7 +77,7 @@ during the integration commit.
   Comm. Pure Appl. Math. 14:577–591 (bibkey `moser1961` pending integration).
 -/
 
-set_option linter.style.longFile 8500
+set_option linter.style.longFile 8900
 
 @[expose] public section
 
@@ -137,7 +137,7 @@ def moserHarnackConstW12 (d : ℕ) (lam Lam : ℝ) : ℝ :=
 /-- Explicit local Harnack constant for `B_R(x₀) ⊆ B_{4R}(x₀)` obtained by straight-line
 chaining of the unit-scale weak Harnack inequality (`d ≥ 2`). -/
 def moserLocalHarnackConst (d : ℕ) (lam Lam : ℝ) : ℝ :=
-  (moserHarnackConstW12 d lam Lam) ^ (2 * Nat.ceil (4 * Real.sqrt ((max d 3 : ℕ) : ℝ)) + 2)
+  (moserHarnackConstW12 d lam Lam) ^ (2 * Nat.ceil (16 * Real.sqrt ((max d 3 : ℕ) : ℝ)) + 2)
 
 lemma moserHarnackConst_gt_one {n : ℕ} {lam Lam : ℝ} (hlam : 0 < lam) (hLam : lam ≤ Lam) :
     1 < moserHarnackConst (n + 3) lam Lam := by
@@ -768,7 +768,7 @@ lemma integrableOn_of_sq_integrableOn {d : ℕ} {K : Set (Fin d → ℝ)} (hK : 
     (hsq : IntegrableOn (fun x ↦ (f x) ^ 2) K volume) :
     IntegrableOn f K volume := by
   have hdom : IntegrableOn (fun x ↦ 1 + (f x) ^ 2) K volume :=
-    (integrableOn_const hK.measure_lt_top.ne).add hsq
+    (integrableOn_const (C := (1 : ℝ)) hK.measure_lt_top.ne).add hsq
   refine hdom.mono' hm (Eventually.of_forall fun x ↦ ?_)
   rw [Real.norm_eq_abs]
   nlinarith [sq_nonneg (|f x| - 1), sq_abs (f x)]
@@ -896,7 +896,9 @@ lemma integral_partialDeriv_eq_zero {d : ℕ} {f : (Fin d → ℝ) → ℝ}
       rw [hcoord (i.insertNth t y), hupd_eq t y, Fin.insertNth_apply_same]
     have hψ_c1 : ContDiff ℝ 1 ψ := hf.comp (contDiff_pi.mpr fun j ↦ by
       by_cases hj : j = i
-      · subst hj; exact (contDiff_id : ContDiff ℝ 1 fun t : ℝ ↦ t)
+      · subst hj
+        simp only [Fin.insertNth_apply_same]
+        exact contDiff_id
       · obtain ⟨k, rfl⟩ := Fin.exists_succAbove_eq hj; simpa using contDiff_const)
     obtain ⟨M, hM⟩ := hf_cs.isCompact.exists_bound_of_continuousOn
       (continuous_apply i).continuousOn
@@ -924,9 +926,11 @@ lemma integral_partialDeriv_eq_zero {d : ℕ} {f : (Fin d → ℝ) → ℝ}
         rw [hnh.deriv_eq]; simp).symm
     rw [heq_int, intervalIntegral.integral_eq_sub_of_hasDerivAt
       (fun t _ ↦ (hψ_c1.differentiable one_ne_zero t).hasDerivAt)
-      (hψ_c1.continuous_deriv le_rfl).intervalIntegrable _ _,
-      hψ_z _ (by rw [abs_of_pos hR_pos]), hψ_z _ (by rw [abs_neg, abs_of_pos hR_pos]),
+      ((hψ_c1.continuous_deriv le_rfl).intervalIntegrable (μ := volume) _ _),
+      hψ_z _ (by rw [abs_of_pos hR_pos]),
+      hψ_z _ (by rw [abs_neg, abs_of_pos hR_pos]),
       sub_self]
+    rfl
 
 lemma IsWeakGradLoc.add_const {d : ℕ} {Ω : Set (Fin d → ℝ)}
     {u : (Fin d → ℝ) → ℝ} {g : (Fin d → ℝ) → (Fin d → ℝ)}
@@ -1017,6 +1021,15 @@ lemma isWeakGradLoc_of_contDiff {d : ℕ} (Ω : Set (Fin d → ℝ))
     rw [hsplit, integral_add hi1 hi2] at hzero
     linarith
 
+/-- Any `ContDiff ℝ 1` solution of `-div(A ∇u) = 0` on `Ω` is a weak elliptic solution. -/
+lemma isWeakEllipticSol_of_contDiff {d : ℕ} (Ω : Set (Fin d → ℝ))
+    {A : (Fin d → ℝ) → Matrix (Fin d) (Fin d) ℝ} {u : (Fin d → ℝ) → ℝ}
+    (hu : ContDiff ℝ 1 u)
+    (hsol : ∀ φ : (Fin d → ℝ) → ℝ, ContDiff ℝ 1 φ → HasCompactSupport φ →
+      tsupport φ ⊆ Ω → ∫ x, dotProduct (A x *ᵥ gradVec u x) (gradVec φ x) = 0) :
+    IsWeakEllipticSol Ω A u (gradVec u) :=
+  ⟨isWeakGradLoc_of_contDiff Ω hu, hsol⟩
+
 lemma weak_sol_all_of_nonneg {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : IsOpen Ω)
     {A : (Fin d → ℝ) → Matrix (Fin d) (Fin d) ℝ} {Lam : ℝ} (hLam : 0 ≤ Lam)
     (hA_meas : ∀ i j, Measurable (fun x ↦ A x i j))
@@ -1034,10 +1047,11 @@ lemma weak_sol_all_of_nonneg {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : IsOpen 
     exact ⟨r / 2, by linarith, (Metric.closedBall_subset_ball (by linarith)).trans hsub⟩
   choose r hr_pos hr_sub using hex
   classical
-  obtain ⟨S, hS_sub, hS_cov⟩ := hφ_cs.isCompact.elim_finite_subcover
+  obtain ⟨S, hS_cov⟩ := hφ_cs.isCompact.elim_finite_subcover
     (fun x : Fin d → ℝ ↦ if hx : x ∈ tsupport φ then Metric.ball x (r x hx / 2) else ∅)
     (fun x ↦ by by_cases hx : x ∈ tsupport φ <;> simp [hx, Metric.isOpen_ball])
-    (fun x hx ↦ Set.mem_iUnion₂.mpr ⟨x, hx, by simp [hx, Metric.mem_ball_self, half_pos (hr_pos x hx)]⟩)
+    (fun x hx ↦ Set.mem_iUnion.mpr ⟨x, by
+      simp only [hx, ↓reduceDIte]; exact Metric.mem_ball_self (half_pos (hr_pos x hx))⟩)
   let raw : (Fin d → ℝ) → ℝ := fun y ↦
     ∑ x ∈ S, if hx : x ∈ tsupport φ then
       (⟨r x hx / 2, r x hx, by linarith [hr_pos x hx], by linarith [hr_pos x hx]⟩ :
@@ -1050,8 +1064,11 @@ lemma weak_sol_all_of_nonneg {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : IsOpen 
     · exact contDiff_const
   have hraw_cs : HasCompactSupport raw := by
     refine HasCompactSupport.of_support_subset_isCompact
-      (S.isCompact_biUnion fun x _ ↦
-        if hx : x ∈ tsupport φ then isCompact_closedBall x (r x hx) else isCompact_empty)
+      (S.isCompact_biUnion (f := fun x ↦ if hx : x ∈ tsupport φ then
+          Metric.closedBall x (r x hx) else ∅) fun x _ ↦ by
+        by_cases hx : x ∈ tsupport φ
+        · rw [dite_eq_left hx]; exact isCompact_closedBall x (r x hx)
+        · rw [dite_eq_right hx]; exact isCompact_empty)
       fun y hy ↦ ?_
     by_contra hnot
     refine hy (Finset.sum_eq_zero fun x hxS ↦ ?_)
@@ -1060,13 +1077,15 @@ lemma weak_sol_all_of_nonneg {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : IsOpen 
         ⟨r x hx / 2, r x hx, by linarith [hr_pos x hx], by linarith [hr_pos x hx]⟩
       have hyn : y ∉ Metric.closedBall x (r x hx) := fun hm ↦
         hnot (Set.mem_biUnion hxS (by simp [hx, hm]))
-      exact image_eq_zero_of_notMem_tsupport (by simpa [b.tsupport_eq] using hyn)
+      exact image_eq_zero_of_notMem_tsupport (f := b) (by simpa [b.tsupport_eq] using hyn)
     · rfl
   have hraw_sub : tsupport raw ⊆ Ω := by
     refine (closure_minimal (fun y hy ↦ ?_)
-      (S.isCompact_biUnion fun x _ ↦
-        if hx : x ∈ tsupport φ then isCompact_closedBall x (r x hx) else
-          isCompact_empty).isClosed).trans
+      (S.isCompact_biUnion (f := fun x ↦ if hx : x ∈ tsupport φ then
+          Metric.closedBall x (r x hx) else ∅) fun x _ ↦ by
+        by_cases hx : x ∈ tsupport φ
+        · rw [dite_eq_left hx]; exact isCompact_closedBall x (r x hx)
+        · rw [dite_eq_right hx]; exact isCompact_empty).isClosed).trans
       fun y hy ↦ ?_
     · by_contra hnot
       refine hy (Finset.sum_eq_zero fun x hxS ↦ ?_)
@@ -1075,7 +1094,7 @@ lemma weak_sol_all_of_nonneg {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : IsOpen 
           ⟨r x hx / 2, r x hx, by linarith [hr_pos x hx], by linarith [hr_pos x hx]⟩
         have hyn : y ∉ Metric.closedBall x (r x hx) := fun hm ↦
           hnot (Set.mem_biUnion hxS (by simp [hx, hm]))
-        exact image_eq_zero_of_notMem_tsupport (by simpa [b.tsupport_eq] using hyn)
+        exact image_eq_zero_of_notMem_tsupport (f := b) (by simpa [b.tsupport_eq] using hyn)
       · rfl
     · obtain ⟨x, hxS, hxy⟩ := Set.mem_iUnion₂.mp hy
       split_ifs at hxy with hx
@@ -1094,15 +1113,19 @@ lemma weak_sol_all_of_nonneg {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : IsOpen 
             (⟨r x hx' / 2, r x hx', by linarith [hr_pos x hx'], by linarith [hr_pos x hx']⟩ :
               ContDiffBump x) y
           else 0) := by
-        rw [dif_pos hx]
+        rw [dite_eq_left hx]
         have := (⟨r x hx / 2, r x hx, by linarith [hr_pos x hx], by linarith [hr_pos x hx]⟩ :
           ContDiffBump x).one_of_mem_closedBall (Metric.ball_subset_closedBall hxy)
         linarith
-      exact h1.trans (Finset.single_le_sum (fun z _ ↦ by
-        split_ifs with hz
-        · exact (⟨r z hz / 2, r z hz, by linarith [hr_pos z hz], by linarith [hr_pos z hz]⟩ :
-            ContDiffBump z).nonneg
-        · exact le_rfl) hxS)
+      exact h1.trans (Finset.single_le_sum
+        (f := fun z ↦ if hz : z ∈ tsupport φ then
+          (⟨r z hz / 2, r z hz, by linarith [hr_pos z hz], by linarith [hr_pos z hz]⟩ :
+            ContDiffBump z) y else 0)
+        (fun z _ ↦ by
+          split_ifs with hz
+          · exact (⟨r z hz / 2, r z hz, by linarith [hr_pos z hz], by linarith [hr_pos z hz]⟩ :
+              ContDiffBump z).nonneg
+          · exact le_rfl) hxS)
     · exact hxy.elim
   obtain ⟨M, hM⟩ := hφ_cs.isCompact.exists_bound_of_continuousOn hφ.continuous.continuousOn
   set C : ℝ := max M 0
@@ -1125,8 +1148,9 @@ lemma weak_sol_all_of_nonneg {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : IsOpen 
   have hψ₁_cs : HasCompactSupport ψ₁ := hφ_cs.add (hraw_cs.mul_left)
   have hψ₂_cs : HasCompactSupport ψ₂ := hraw_cs.mul_left
   have hψ₁_sub : tsupport ψ₁ ⊆ Ω := (tsupport_add φ (fun y ↦ C * raw y)).trans
-    (union_subset hφ_sub ((tsupport_mul_subset_right _ _).trans hraw_sub))
-  have hψ₂_sub : tsupport ψ₂ ⊆ Ω := (tsupport_mul_subset_right _ _).trans hraw_sub
+    (union_subset hφ_sub ((tsupport_mul_subset_right (f := fun _ ↦ C) (g := raw)).trans hraw_sub))
+  have hψ₂_sub : tsupport ψ₂ ⊆ Ω :=
+    (tsupport_mul_subset_right (f := fun _ ↦ C) (g := raw)).trans hraw_sub
   have hint_fn : ∀ ψ : (Fin d → ℝ) → ℝ, ContDiff ℝ 1 ψ → HasCompactSupport ψ →
       tsupport ψ ⊆ Ω → Integrable (fun x ↦ dotProduct (A x *ᵥ g x) (gradVec ψ x)) volume :=
     fun ψ h1 h2 h3 ↦ by
@@ -1138,10 +1162,10 @@ lemma weak_sol_all_of_nonneg {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : IsOpen 
         (fun x hx ↦ by by_contra h; exact hx (by simp [hcs x h]))]
       have hm : AEStronglyMeasurable (fun x ↦ dotProduct (A x *ᵥ g x) (gradVec ψ x))
           (volume.restrict (tsupport ψ)) := by
-        refine (Finset.aestronglyMeasurable_sum Finset.univ fun i _ ↦ ?_)
+        refine (Finset.aestronglyMeasurable_fun_sum Finset.univ fun i _ ↦ ?_)
         have h1m : AEStronglyMeasurable (fun x ↦ (A x *ᵥ g x) i)
             (volume.restrict (tsupport ψ)) :=
-          Finset.aestronglyMeasurable_sum Finset.univ fun j _ ↦
+          Finset.aestronglyMeasurable_fun_sum Finset.univ fun j _ ↦
             ((hA_meas i j).aestronglyMeasurable.mono_set h3).mul ((hu.g_meas j).mono_set h3)
         exact h1m.mul (continuous_partialDeriv h1 i).aestronglyMeasurable
       have hG_int : IntegrableOn (fun x ↦ euclNormSq (g x)) (tsupport ψ) volume :=
@@ -1153,16 +1177,24 @@ lemma weak_sol_all_of_nonneg {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : IsOpen 
         (ae_restrict_of_forall_mem hK.measurableSet fun x hx ↦ ?_)
       rw [Real.norm_eq_abs]
       have hdot := matrix_dot_abs_le hLam (fun _ _ ↦ hA_bd x (h3 hx) _) x (g x) (gradVec ψ x)
-      nlinarith [sq_nonneg (Real.sqrt (euclNormSq (g x)) - Real.sqrt (euclNormSq (gradVec ψ x))),
-        Real.sq_sqrt (euclNormSq_nonneg (g x)), Real.sq_sqrt (euclNormSq_nonneg (gradVec ψ x))]
+      have hy : 2 * Real.sqrt (euclNormSq (g x)) * Real.sqrt (euclNormSq (gradVec ψ x)) ≤
+          euclNormSq (g x) + euclNormSq (gradVec ψ x) := by
+        nlinarith [sq_nonneg (Real.sqrt (euclNormSq (g x)) - Real.sqrt (euclNormSq (gradVec ψ x))),
+          Real.sq_sqrt (euclNormSq_nonneg (g x)), Real.sq_sqrt (euclNormSq_nonneg (gradVec ψ x))]
+      have hnn := add_nonneg (euclNormSq_nonneg (g x)) (euclNormSq_nonneg (gradVec ψ x))
+      dsimp only [Pi.add_apply]
+      nlinarith [hdot, hy, hLam, hnn]
   have h1 := hsol_nn ψ₁ hψ₁_c1 hψ₁_cs hψ₁_sub hψ₁_nn
   have h2 := hsol_nn ψ₂ hψ₂_c1 hψ₂_cs hψ₂_sub hψ₂_nn
   have hgrad_sub : ∀ x, gradVec φ x = gradVec ψ₁ x - gradVec ψ₂ x := fun x ↦ by
     ext i; dsimp only [gradVec, partialDeriv, ψ₁, ψ₂]
     have hd1 := (hφ.differentiable (by decide) x).hasFDerivAt
     have hd2 := ((hraw_c1.differentiable (by decide) x).hasFDerivAt).const_mul C
-    rw [(hd1.add hd2).fderiv, hd2.fderiv]
-    simp [Pi.sub_apply]
+    have hd_add : HasFDerivAt ψ₁ (fderiv ℝ φ x + C • fderiv ℝ raw x) x := hd1.add hd2
+    change (fderiv ℝ φ x) (Pi.single i 1) =
+      (fderiv ℝ ψ₁ x) (Pi.single i 1) - (fderiv ℝ ψ₂ x) (Pi.single i 1)
+    rw [hd_add.fderiv, hd2.fderiv]
+    simp
   have hrew : (fun x ↦ dotProduct (A x *ᵥ g x) (gradVec φ x)) =
       fun x ↦ dotProduct (A x *ᵥ g x) (gradVec ψ₁ x) - dotProduct (A x *ᵥ g x) (gradVec ψ₂ x) :=
     funext fun x ↦ by rw [hgrad_sub x, dotProduct_sub]
@@ -1339,10 +1371,11 @@ lemma partialDeriv_molConv_eq_molConv_weakGrad {d : ℕ} {Ω K : Set (Fin d → 
       have hc := (hρ1.differentiable one_ne_zero (x - z)).hasFDerivAt.comp x
         ((hasFDerivAt_id x).sub_const z)
       simpa [Function.comp_def] using hc
-    have h2 : HasFDerivAt φ (-fderiv ℝ (molKernel ε hε) (x - z)) z := by
-      have := (hρ1.differentiable one_ne_zero (x - z)).hasFDerivAt.comp z
+    have h2 : HasFDerivAt (fun z ↦ molKernel ε hε (x - z))
+        (-fderiv ℝ (molKernel ε hε) (x - z)) z := by
+      have hc := (hρ1.differentiable one_ne_zero (x - z)).hasFDerivAt.comp z
         ((hasFDerivAt_const x z).sub (hasFDerivAt_id z))
-      simpa [φ] using this
+      simpa [Function.comp_def] using hc
     unfold partialDeriv; rw [h1.fderiv, h2.fderiv]; simp
   have hsupp_eq : (fun z ↦ partialDeriv (fun w ↦ molKernel ε hε (w - z)) i x * K.indicator u z) =
       fun z ↦ -(u z * partialDeriv φ i z) := funext fun z ↦ by
@@ -1410,7 +1443,8 @@ lemma tendsto_l2_translate_sub {d : ℕ} {f : (Fin d → ℝ) → ℝ} (hf : Mem
       ((isCompact_closedBall (0 : Fin d → ℝ) 1).add hh_cs.isCompact).isClosed.measurableSet
     calc eLpNorm (fun x ↦ h (x - y) - h x) 2 volume
         ≤ eLpNorm (S.indicator (fun _ ↦ Real.sqrt η / (3 * Real.sqrt V))) 2 volume :=
-          eLpNorm_mono_real (h := hbd) (by exact ((hh_cont.comp (continuous_id.sub continuous_const)).sub hh_cont).aestronglyMeasurable)
+          eLpNorm_mono_real (h := hbd)
+            ((hh_cont.comp (continuous_id.sub continuous_const)).sub hh_cont).aestronglyMeasurable
       _ = ENNReal.ofReal (Real.sqrt η / (3 * Real.sqrt V)) *
             (volume S) ^ (1 / 2 : ℝ) := by
           rw [eLpNorm_indicator_const hS_meas.nullMeasurableSet (by norm_num) (by norm_num)]
@@ -1445,15 +1479,12 @@ lemma tendsto_l2_translate_sub {d : ℕ} {f : (Fin d → ℝ) → ℝ} (hf : Mem
             (fun x ↦ h x - f x)) 2 volume
         ≤ eLpNorm ((fun x ↦ f (x - y) - h (x - y)) + (fun x ↦ h (x - y) - h x)) 2 volume +
             eLpNorm (fun x ↦ h x - f x) 2 volume :=
-          eLpNorm_add_le (μ := volume) (p := 2) (((hsub_l2 f hf).sub (hsub_l2 h hh_l2)).add
-            ((hsub_l2 h hh_l2).sub hh_l2)).aestronglyMeasurable
-            (hh_l2.sub hf).aestronglyMeasurable (by norm_num)
+          eLpNorm_add_le (μ := volume) (p := 2) (by norm_num)
       _ ≤ eLpNorm (fun x ↦ f (x - y) - h (x - y)) 2 volume +
             eLpNorm (fun x ↦ h (x - y) - h x) 2 volume +
             eLpNorm (fun x ↦ h x - f x) 2 volume := by
           gcongr
-          exact eLpNorm_add_le (μ := volume) (p := 2) ((hsub_l2 f hf).sub (hsub_l2 h hh_l2)).aestronglyMeasurable
-            ((hsub_l2 h hh_l2).sub hh_l2).aestronglyMeasurable (by norm_num)
+          exact eLpNorm_add_le (μ := volume) (p := 2) (by norm_num)
       _ ≤ ENNReal.ofReal (Real.sqrt η / 3) + ENNReal.ofReal (Real.sqrt η / 3) +
             ENNReal.ofReal (Real.sqrt η / 3) := by gcongr
       _ = ENNReal.ofReal (Real.sqrt η) := by
@@ -1465,20 +1496,21 @@ lemma tendsto_l2_translate_sub {d : ℕ} {f : (Fin d → ℝ) → ℝ} (hf : Mem
       (memLp_two_iff_integrable_sq ((hsub_l2 f hf).sub hf).aestronglyMeasurable).mp
         ((hsub_l2 f hf).sub hf)
     rw [ofReal_integral_eq_lintegral_ofReal hint (Eventually.of_forall fun _ ↦ sq_nonneg _),
-      eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num)]
-    simp only [ENNReal.toReal_ofNat, one_div]
-    rw [← ENNReal.rpow_mul, inv_mul_cancel₀ two_ne_zero, ENNReal.rpow_one]
-    refine lintegral_congr fun x ↦ ?_
-    rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_rpow_of_nonneg (abs_nonneg _) (by norm_num)]
-    congr 1; rw [show (2 : ℝ) = (2 : ℕ) by norm_num, Real.rpow_natCast, sq_abs]
+      eLpNorm_eq_lintegral_rpow_enorm_toReal (p := 2) (by norm_num) (by norm_num)]
+    · simp only [ENNReal.toReal_ofNat, one_div]
+      rw [← ENNReal.rpow_mul, inv_mul_cancel₀ two_ne_zero, ENNReal.rpow_one]
+      refine lintegral_congr fun x ↦ ?_
+      rw [Real.enorm_eq_ofReal_abs, ENNReal.ofReal_rpow_of_nonneg (abs_nonneg _) (by norm_num)]
+      congr 1; rw [Real.rpow_two, sq_abs]
+    · exact ((hsub_l2 f hf).sub hf).aestronglyMeasurable
   have hle_enn : ENNReal.ofReal (∫ x, (f (x - y) - f x) ^ 2) ≤ ENNReal.ofReal η := by
     rw [hsq_eq]
     calc eLpNorm (fun x ↦ f (x - y) - f x) 2 volume ^ (2 : ℝ)
         ≤ ENNReal.ofReal (Real.sqrt η) ^ (2 : ℝ) :=
           ENNReal.rpow_le_rpow htri (by norm_num)
       _ = ENNReal.ofReal η := by
-          rw [← ENNReal.ofReal_rpow_of_nonneg (Real.sqrt_nonneg _) (by norm_num),
-            show (2 : ℝ) = (2 : ℕ) by norm_num, Real.rpow_natCast, Real.sq_sqrt hη.le]
+          rw [ENNReal.ofReal_rpow_of_nonneg (Real.sqrt_nonneg _) (by norm_num)]
+          congr 1; rw [Real.rpow_two, Real.sq_sqrt hη.le]
   exact (ENNReal.ofReal_le_ofReal_iff hη.le).mp hle_enn
 
 /-- Mollification converges in `L²(ℝ^d)` as `ε → 0⁺`. -/
@@ -1516,9 +1548,11 @@ lemma molConv_tendsto_l2 {d : ℕ} {f : (Fin d → ℝ) → ℝ} (hf : MemLp f 2
         _ = ∫ y, molKernel ε hε y * (f (x - y) - f x) :=
             integral_congr_ae (Eventually.of_forall fun y ↦ by ring)
     have hcs_enn :
-        (∫⁻ y, ENNReal.ofReal (molKernel ε hε y) * ENNReal.ofReal |f (x - y) - f x|) ^ (2 : ℝ) ≤
-          (∫⁻ y, ENNReal.ofReal (molKernel ε hε y)) *
-            (∫⁻ y, ENNReal.ofReal (molKernel ε hε y) * ENNReal.ofReal ((f (x - y) - f x) ^ 2)) := by
+        (∫⁻ y : Fin d → ℝ, ENNReal.ofReal (molKernel (d := d) ε hε y) *
+            ENNReal.ofReal |f (x - y) - f x|) ^ (2 : ℝ) ≤
+          (∫⁻ y : Fin d → ℝ, ENNReal.ofReal (molKernel (d := d) ε hε y)) *
+            (∫⁻ y : Fin d → ℝ, ENNReal.ofReal (molKernel (d := d) ε hε y) *
+              ENNReal.ofReal ((f (x - y) - f x) ^ 2)) := by
       have hp : Real.HolderConjugate 2 2 := Real.HolderConjugate.two_two
       let a : (Fin d → ℝ) → ℝ≥0∞ := fun y ↦ ENNReal.ofReal (molKernel ε hε y) ^ (1 / 2 : ℝ)
       let b : (Fin d → ℝ) → ℝ≥0∞ := fun y ↦
@@ -1530,7 +1564,8 @@ lemma molConv_tendsto_l2 {d : ℕ} {f : (Fin d → ℝ) → ℝ} (hf : MemLp f 2
         ham.mul (ENNReal.measurable_ofReal.comp_aemeasurable
           (continuous_abs.measurable.comp_aemeasurable
             (((hf.aestronglyMeasurable.comp_measurePreserving
-              (Measure.measurePreserving_sub_left volume x)).sub aestronglyMeasurable_const).aemeasurable)))
+              (Measure.measurePreserving_sub_left volume x)).sub
+              aestronglyMeasurable_const).aemeasurable)))
       have hprod : (fun y ↦ a y * b y) =
           fun y ↦ ENNReal.ofReal (molKernel ε hε y) * ENNReal.ofReal |f (x - y) - f x| :=
         funext fun y ↦ by
@@ -1538,22 +1573,23 @@ lemma molConv_tendsto_l2 {d : ℕ} {f : (Fin d → ℝ) → ℝ} (hf : MemLp f 2
           rw [← mul_assoc, ← ENNReal.rpow_add_of_nonneg _ _ (by norm_num) (by norm_num)]
           norm_num
       have hhold := ENNReal.lintegral_mul_le_Lp_mul_Lq volume hp ham hbm
+      change ∫⁻ y, a y * b y ≤ _ at hhold
       rw [hprod] at hhold
       have hpow := ENNReal.rpow_le_rpow hhold (by norm_num : (0 : ℝ) ≤ 2)
       rw [ENNReal.mul_rpow_of_nonneg _ _ (by norm_num),
         ← ENNReal.rpow_mul, ← ENNReal.rpow_mul] at hpow
       norm_num at hpow
+      rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, ENNReal.rpow_natCast]
       refine hpow.trans_eq ?_
       congr 1
       · refine lintegral_congr fun y ↦ ?_
-        dsimp [a]; rw [← ENNReal.rpow_mul]; norm_num
+        dsimp [a]; rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]; norm_num
       · refine lintegral_congr fun y ↦ ?_
-        dsimp [b]; rw [ENNReal.mul_rpow_of_nonneg _ _ (by norm_num), ← ENNReal.rpow_mul]
+        dsimp [b]; rw [mul_pow, ← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
         norm_num
         congr 1
-        rw [← ENNReal.ofReal_rpow_of_nonneg (abs_nonneg _) (by norm_num),
-          show (2 : ℝ) = (2 : ℕ) by norm_num, Real.rpow_natCast, sq_abs]
-    have h1 : ∫⁻ y, ENNReal.ofReal (molKernel ε hε y) = 1 := by
+        rw [← ENNReal.ofReal_pow (abs_nonneg _), sq_abs]
+    have h1 : ∫⁻ y : Fin d → ℝ, ENNReal.ofReal (molKernel (d := d) ε hε y) = 1 := by
       rw [← ofReal_integral_eq_lintegral_ofReal hρ_int (Eventually.of_forall hρ_nn),
         hρ_one, ENNReal.ofReal_one]
     rw [h1, one_mul] at hcs_enn
@@ -1571,8 +1607,8 @@ lemma molConv_tendsto_l2 {d : ℕ} {f : (Fin d → ℝ) → ℝ} (hf : MemLp f 2
               rw [abs_mul, abs_of_nonneg (hρ_nn y), ENNReal.ofReal_mul (hρ_nn y)]
     calc ENNReal.ofReal ((molConv ε hε f x - f x) ^ 2)
         = ENNReal.ofReal |molConv ε hε f x - f x| ^ (2 : ℝ) := by
-          rw [← ENNReal.ofReal_rpow_of_nonneg (abs_nonneg _) (by norm_num),
-            show (2 : ℝ) = (2 : ℕ) by norm_num, Real.rpow_natCast, sq_abs]
+          rw [ENNReal.ofReal_rpow_of_nonneg (abs_nonneg _) (by norm_num),
+            Real.rpow_two, sq_abs]
       _ ≤ (∫⁻ y, ENNReal.ofReal (molKernel ε hε y) * ENNReal.ofReal |f (x - y) - f x|) ^ (2 : ℝ) :=
           ENNReal.rpow_le_rpow hbound (by norm_num)
       _ ≤ _ := hcs_enn
@@ -1587,17 +1623,19 @@ lemma molConv_tendsto_l2 {d : ℕ} {f : (Fin d → ℝ) → ℝ} (hf : MemLp f 2
           · have hm_ρ : AEMeasurable (fun p : (Fin d → ℝ) × (Fin d → ℝ) ↦
                 ENNReal.ofReal (molKernel ε hε p.2)) (volume.prod volume) :=
               (ENNReal.measurable_ofReal.comp
-                ((molKernel_contDiff (d := d) hε 0).continuous.measurable.comp measurable_snd)).aemeasurable
+                ((molKernel_contDiff (d := d) hε 0).continuous.measurable.comp
+                  measurable_snd)).aemeasurable
             have hqmp : Measure.QuasiMeasurePreserving
                 (fun p : (Fin d → ℝ) × (Fin d → ℝ) ↦ p.1 - p.2) (volume.prod volume) volume := by
               refine ⟨measurable_fst.sub measurable_snd,
                 Measure.AbsolutelyContinuous.mk fun s hs h0 ↦ ?_⟩
-              rw [Measure.map_apply (measurable_fst.sub measurable_snd) hs,
-                Measure.prod_apply_symm ((measurable_fst.sub measurable_snd) hs)]
-              simp_rw [show ∀ y : Fin d → ℝ,
-                  volume ((fun x ↦ x - y) ⁻¹' s) = volume s from fun y ↦ by
-                rw [measure_preimage_sub_right]]
-              simp [h0]
+              have hsub_m : Measurable (fun p : (Fin d → ℝ) × (Fin d → ℝ) ↦ p.1 - p.2) :=
+                measurable_fst.sub measurable_snd
+              rw [Measure.map_apply hsub_m hs, Measure.prod_apply_symm (hsub_m hs)]
+              have heq_s : ∀ y : Fin d → ℝ,
+                  volume ((fun x ↦ (x, y)) ⁻¹' ((fun p ↦ p.1 - p.2) ⁻¹' s)) = volume s :=
+                fun y ↦ (measurePreserving_sub_right volume y).measure_preimage hs.nullMeasurableSet
+              simp [heq_s, h0]
             exact hm_ρ.mul (ENNReal.measurable_ofReal.comp_aemeasurable
               (((hf.aestronglyMeasurable.comp_quasiMeasurePreserving hqmp).sub
                 (hf.aestronglyMeasurable.comp_quasiMeasurePreserving
@@ -1616,8 +1654,10 @@ lemma molConv_tendsto_l2 {d : ℕ} {f : (Fin d → ℝ) → ℝ} (hf : MemLp f 2
           · push Not at hy
             rw [molKernel_eq_zero_of_norm_ge (d := d) hε hy.le]; simp
       _ = ENNReal.ofReal η := by
-          rw [lintegral_mul_const _ (ENNReal.measurable_ofReal.comp
-              (molKernel_contDiff (d := d) hε 0).continuous.measurable),
+          rw [lintegral_mul_const (ENNReal.ofReal η)
+              (f := fun y ↦ ENNReal.ofReal (molKernel ε hε y))
+              (ENNReal.measurable_ofReal.comp
+                (molKernel_contDiff (d := d) hε 0).continuous.measurable),
             ← ofReal_integral_eq_lintegral_ofReal hρ_int (Eventually.of_forall hρ_nn),
             hρ_one, ENNReal.ofReal_one, one_mul]
   have hmol_int : Integrable (fun x ↦ (molConv ε hε f x - f x) ^ 2) volume := by
@@ -1715,26 +1755,34 @@ lemma exists_mol_seq_w12 {d : ℕ} {Ω K : Set (Fin d → ℝ)}
   choose δ hδ_pos hδ_le hδ_ui hδ_u hδ_g using hpick
   have hmeas_conv : TendstoInMeasure volume
       (fun m x ↦ molConv (δ m) (hδ_pos m) (K.indicator u) x) atTop (K.indicator u) := by
-    refine tendstoInMeasure_of_tendsto_eLpNorm (p := 2) (by norm_num) (by norm_num) ?_
+    refine tendstoInMeasure_of_tendsto_eLpNorm (p := 2) (by norm_num) ?_
     have hsq_lim : Tendsto (fun m : ℕ ↦
         ENNReal.ofReal (((m : ℝ) + 1)⁻¹) ^ (1 / 2 : ℝ)) atTop (𝓝 0) := by
       have h0 : Tendsto (fun m : ℕ ↦ ((m : ℝ) + 1)⁻¹) atTop (𝓝 0) :=
         tendsto_inv_atTop_zero.comp (tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds)
-      simpa using (ENNReal.continuous_rpow_const (y := (1 / 2 : ℝ))).continuousAt.tendsto.comp
-        (ENNReal.continuous_ofReal.continuousAt.tendsto.comp h0)
+      simpa [Function.comp_def] using
+        (ENNReal.continuous_rpow_const (y := (1 / 2 : ℝ))).continuousAt.tendsto.comp
+          (ENNReal.continuous_ofReal.continuousAt.tendsto.comp h0)
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hsq_lim
-      (fun _ ↦ zero_le _) (fun m ↦ ?_)
+      (fun _ ↦ bot_le) (fun m ↦ ?_)
     have hdiff_eq : eLpNorm (fun x ↦ molConv (δ m) (hδ_pos m) (K.indicator u) x -
         K.indicator u x) 2 volume =
         ENNReal.ofReal (∫ x, (molConv (δ m) (hδ_pos m) (K.indicator u) x -
           K.indicator u x) ^ 2) ^ (1 / 2 : ℝ) := by
-      rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num)]
-      simp only [ENNReal.toReal_ofNat, one_div]
-      congr 1
-      rw [ofReal_integral_eq_lintegral_ofReal (hδ_ui m) (Eventually.of_forall fun _ ↦ sq_nonneg _)]
-      refine lintegral_congr fun x ↦ ?_
-      rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_rpow_of_nonneg (abs_nonneg _) (by norm_num),
-        show (2 : ℝ) = (2 : ℕ) by norm_num, Real.rpow_natCast, sq_abs]
+      rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (p := 2) (by norm_num) (by norm_num)]
+      · simp only [ENNReal.toReal_ofNat, one_div]
+        congr 1
+        rw [ofReal_integral_eq_lintegral_ofReal (hδ_ui m)
+          (Eventually.of_forall fun _ ↦ sq_nonneg _)]
+        refine lintegral_congr fun x ↦ ?_
+        rw [Real.enorm_eq_ofReal_abs,
+          ENNReal.ofReal_rpow_of_nonneg (abs_nonneg _) (by norm_num)]
+        congr 1; rw [Real.rpow_two, sq_abs]
+      · exact ((molConv_contDiff (hδ_pos m)
+          (hu_l2.locallyIntegrable one_le_two)).continuous.aestronglyMeasurable).sub
+          hu_l2.aestronglyMeasurable
+    change eLpNorm (fun x ↦ molConv (δ m) (hδ_pos m) (K.indicator u) x - K.indicator u x) 2
+      volume ≤ _
     rw [hdiff_eq]
     exact ENNReal.rpow_le_rpow (ENNReal.ofReal_le_ofReal (hδ_u m)) (by norm_num)
   obtain ⟨ns, hns_mono, hns_ae⟩ := hmeas_conv.exists_seq_tendsto_ae
@@ -1772,7 +1820,8 @@ lemma tendsto_integral_sq_of_sub_sq {α : Type*} [MeasurableSpace α] {μ : Meas
     have hi : Integrable (fun x ↦ (h x) ^ 2) μ :=
       (memLp_two_iff_integrable_sq hh.aestronglyMeasurable).mp hh
     have hpow : eLpNorm h 2 μ = ENNReal.ofReal (∫ x, (h x) ^ 2 ∂μ) ^ (1 / 2 : ℝ) := by
-      rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num) hh.aestronglyMeasurable]
+      rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num)
+        hh.aestronglyMeasurable]
       simp only [ENNReal.toReal_ofNat, one_div]
       congr 1
       rw [ofReal_integral_eq_lintegral_ofReal hi (Eventually.of_forall fun _ ↦ sq_nonneg _)]
@@ -1792,10 +1841,10 @@ lemma tendsto_integral_sq_of_sub_sq {α : Type*} [MeasurableSpace α] {μ : Meas
     rw [Real.dist_eq, ← heLp_eq (f k) (hf k), ← heLp_eq g hg]
     have hlt := hN k hk
     rw [Real.dist_eq, sub_zero, abs_of_nonneg (Real.sqrt_nonneg _),
-      ← heLp_eq (f k - g) ((hf k).sub hg)] at hlt; simp only [Pi.sub_apply] at hlt
+      ← heLp_eq (fun x ↦ f k x - g x) ((hf k).sub hg)] at hlt
     have h1 : (eLpNorm (f k) 2 μ).toReal ≤ (eLpNorm (f k - g) 2 μ).toReal +
       (eLpNorm g 2 μ).toReal := by
-      have hadd := eLpNorm_add_le ((hf k).sub hg).aestronglyMeasurable hg.aestronglyMeasurable
+      have hadd := eLpNorm_add_le (f := f k - g) (g := g) (μ := μ) (p := 2)
         (by norm_num : (1 : ℝ≥0∞) ≤ 2)
       have heq : (f k - g) + g = f k := by ext x; simp
       rw [heq] at hadd
@@ -1804,7 +1853,7 @@ lemma tendsto_integral_sq_of_sub_sq {α : Type*} [MeasurableSpace α] {μ : Meas
         hg.eLpNorm_ne_top)
     have h2 : (eLpNorm g 2 μ).toReal ≤ (eLpNorm (f k - g) 2 μ).toReal +
       (eLpNorm (f k) 2 μ).toReal := by
-      have hadd := eLpNorm_add_le (hg.sub (hf k)).aestronglyMeasurable (hf k).aestronglyMeasurable
+      have hadd := eLpNorm_add_le (f := g - f k) (g := f k) (μ := μ) (p := 2)
         (by norm_num : (1 : ℝ≥0∞) ≤ 2)
       have heq : (g - f k) + f k = g := by ext x; simp
       rw [heq] at hadd
@@ -1815,10 +1864,17 @@ lemma tendsto_integral_sq_of_sub_sq {α : Type*} [MeasurableSpace α] {μ : Meas
       exact (ENNReal.toReal_mono (ENNReal.add_ne_top.mpr ⟨((hf k).sub hg).eLpNorm_ne_top,
         (hf k).eLpNorm_ne_top⟩) hadd).trans_eq (ENNReal.toReal_add ((hf k).sub hg).eLpNorm_ne_top
         (hf k).eLpNorm_ne_top)
+    change (eLpNorm (f k) 2 μ).toReal ≤
+      (eLpNorm (fun x ↦ f k x - g x) 2 μ).toReal + (eLpNorm g 2 μ).toReal at h1
+    change (eLpNorm g 2 μ).toReal ≤
+      (eLpNorm (fun x ↦ f k x - g x) 2 μ).toReal + (eLpNorm (f k) 2 μ).toReal at h2
     exact abs_lt.mpr ⟨by linarith, by linarith⟩
   have := hfk_lim.pow 2
   simpa only [Real.sq_sqrt (integral_nonneg fun _ ↦ sq_nonneg _)] using this
 
+-- Elaborates full mollifier-DCT weak-solution chain-rule estimate in one theorem.
+set_option maxHeartbeats 800000 in
+-- Higher maxHeartbeats required for large mollifier-DCT elaboration.
 /-- **Weak PDE test-function extension via `C¹` globally Lipschitz chain rule**:
 For any weak solution `u ∈ W^{1,2}_loc(Ω)` of `-div(A ∇u) = 0`, any cutoff `ζ ∈ C_c¹(Ω)`,
 and any globally Lipschitz `C¹` function `F : ℝ → ℝ`, `φ = ζ² * F(u)` is an admissible
@@ -1844,10 +1900,11 @@ theorem weak_sol_test_comp_zeta_sq {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : I
         exact ⟨r / 2, by linarith, by simpa [show 2 * (r / 2) = r by ring] using hs⟩
       choose r hr_pos hr_sub using hex
       classical
-      obtain ⟨S, _, hScov⟩ := hζ_cs.isCompact.elim_finite_subcover
+      obtain ⟨S, hScov⟩ := hζ_cs.isCompact.elim_finite_subcover
         (fun x ↦ if hx : x ∈ tsupport ζ then Metric.ball x (r x hx) else ∅)
         (fun x ↦ by by_cases hx : x ∈ tsupport ζ <;> simp [hx, Metric.isOpen_ball])
-        (fun x hx ↦ Set.mem_iUnion₂.mpr ⟨x, hx, by simp [hx, Metric.mem_ball_self, half_pos (hr_pos x hx)]⟩)
+        (fun x hx ↦ Set.mem_iUnion.mpr ⟨x, by
+          simp only [hx, ↓reduceDIte]; exact Metric.mem_ball_self (hr_pos x hx)⟩)
       have hSne : S.Nonempty := by
         obtain ⟨x, hx⟩ := hne
         obtain ⟨y, hyS, _⟩ := Set.mem_iUnion₂.mp (hScov hx)
@@ -1863,7 +1920,7 @@ theorem weak_sol_test_comp_zeta_sq {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : I
         (fun y ↦ if hy : y ∈ tsupport ζ then r y hy else 1) hS'ne
       let δ₀ : ℝ := if hy : y₀ ∈ tsupport ζ then r y₀ hy else 1
       have hδ₀_pos : 0 < δ₀ := by
-        dsimp [δ₀]; rw [dif_pos (Finset.mem_filter.mp hy₀).2]; exact hr_pos _ _
+        dsimp [δ₀]; rw [dite_eq_left (Finset.mem_filter.mp hy₀).2]; exact hr_pos _ _
       refine ⟨δ₀ / 2, by linarith, fun x hx z hz ↦ ?_⟩
       obtain ⟨y, hyS, hyx⟩ := Set.mem_iUnion₂.mp (hScov hx)
       split_ifs at hyx with hy
@@ -1871,7 +1928,7 @@ theorem weak_sol_test_comp_zeta_sq {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : I
         have hδ_le : δ₀ ≤ r y hy := by simpa [δ₀, hy] using hmin y hyS'
         have hz' : dist z y < 2 * r y hy := by
           calc dist z y ≤ dist z x + dist x y := dist_triangle z x y
-            _ ≤ δ₀ / 2 + dist x y := add_le_add_right (Metric.mem_closedBall.mp hz) _
+            _ ≤ δ₀ / 2 + dist x y := add_le_add_left (Metric.mem_closedBall.mp hz) _
             _ < r y hy + r y hy := by
                 linarith [Metric.mem_ball.mp hyx]
             _ = 2 * r y hy := by ring
@@ -1880,15 +1937,16 @@ theorem weak_sol_test_comp_zeta_sq {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : I
     · exact ⟨1, one_pos, fun x hx ↦ (hne ⟨x, hx⟩).elim⟩
   obtain ⟨δ₀, hδ₀_pos, hδ₀_sub⟩ := hdist
   let K : Set (Fin d → ℝ) := Set.image2 (· + ·) (tsupport ζ) (Metric.closedBall (0 : Fin d → ℝ) δ₀)
-  have hK_comp : IsCompact K := by simpa [Set.image2] using (hζ_cs.isCompact.prod (isCompact_closedBall (0 : Fin d → ℝ) δ₀)).image continuous_add
+  have hK_comp : IsCompact K := by
+    change IsCompact (Set.image2 (· + ·) (tsupport ζ) (Metric.closedBall (0 : Fin d → ℝ) δ₀))
+    rw [← Set.image_prod]
+    exact (hζ_cs.isCompact.prod (isCompact_closedBall (0 : Fin d → ℝ) δ₀)).image continuous_add
   have hK_sub : K ⊆ Ω := by
     rintro z ⟨x, hx, w, hw, rfl⟩
     refine hδ₀_sub x hx ?_
     simpa [Metric.mem_closedBall, dist_eq_norm] using hw
   have hball_intK : ∀ x ∈ tsupport ζ, ∀ r : ℝ, 0 < r → r ≤ δ₀ / 2 →
       Metric.closedBall x r ⊆ interior K := fun x hx r hr hrδ ↦ by
-    refine (Metric.isOpen_ball (x := x) (ε := δ₀)).subset_interior_iff.mpr ?_ |>.trans
-      (Set.Subset.refl _) |> fun _ ↦ ?_
     have hsub : Metric.ball x δ₀ ⊆ K := fun z hz ↦
       ⟨x, hx, z - x, by
         rw [Metric.mem_closedBall, dist_zero_right]
@@ -1936,11 +1994,14 @@ theorem weak_sol_test_comp_zeta_sq {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : I
         fun x ↦ dotProduct (A x *ᵥ g x) (gradVec (ψk k) x) := funext fun x ↦ by
       by_cases hx : x ∈ tsupport ζ
       · congr 1; ext i; dsimp only [hk, gradVec, ψk]
+        change ((2 * ζ x * F (uk k x)) • gradVec ζ x +
+            (ζ x ^ 2 * deriv F (uk k x)) • gk k x) i =
+          partialDeriv (fun y ↦ ζ y ^ 2 * (F ∘ uk k) y) i x
         rw [partialDeriv_mul (hζ.pow 2) (hF.comp (huk_c1 k)) i x]
         have hz2 : partialDeriv (fun y ↦ ζ y ^ 2) i x = 2 * ζ x * partialDeriv ζ i x := by
           have : (fun y ↦ ζ y ^ 2) = fun y ↦ ζ y * ζ y := funext fun y ↦ sq (ζ y)
           rw [this, partialDeriv_mul hζ hζ i x]; ring
-        have hcomp : partialDeriv (fun y ↦ F (uk k y)) i x =
+        have hcomp : partialDeriv (F ∘ uk k) i x =
             deriv F (uk k x) * partialDeriv (uk k) i x := by
           unfold partialDeriv
           have hd := (hF.differentiable one_ne_zero (uk k x)).hasDerivAt.comp_hasFDerivAt x
@@ -1953,9 +2014,10 @@ theorem weak_sol_test_comp_zeta_sq {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : I
           ext i; unfold gradVec partialDeriv
           rw [image_eq_zero_of_notMem_tsupport fun hm ↦ hx (tsupport_fderiv_subset ℝ hm)]; simp
         have hgradψ0 : gradVec (ψk k) x = 0 := by
-          have hnt : x ∉ tsupport (ψk k) := fun hm ↦ hx (tsupport_mul_subset_left _ _
+          have hnt : x ∉ tsupport (ψk k) := fun hm ↦ hx
             (closure_mono (fun y hy ↦ by
-              rw [Function.mem_support] at hy ⊢; intro h0; exact hy (by simp [h0])) hm))
+              rw [Function.mem_support] at hy ⊢; intro h0; exact hy (by simp [h0]))
+              (tsupport_mul_subset_left (f := fun y ↦ ζ y ^ 2) (g := fun y ↦ F (uk k y)) hm))
           ext i; unfold gradVec partialDeriv
           rw [image_eq_zero_of_notMem_tsupport fun hm ↦ hnt (tsupport_fderiv_subset ℝ hm)]; simp
         simp [hk, hζ0, hgrad0, hgradψ0]
@@ -1964,8 +2026,10 @@ theorem weak_sol_test_comp_zeta_sq {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : I
   have hLip_F : ∀ s t : ℝ, |F s - F t| ≤ L * |s - t| := fun s t ↦ by
     have hlip : LipschitzWith ⟨L, hL_nn⟩ F :=
       lipschitzWith_of_nnnorm_deriv_le (hF.differentiable one_ne_zero) fun r ↦ by
-        exact_mod_cast (by simpa [Real.norm_eq_abs] using hF' r)
-    simpa [Real.dist_eq, NNReal.coe_mk] using hlip.dist_le_mul s t
+        change ‖deriv F r‖ ≤ L; simpa [Real.norm_eq_abs] using hF' r
+    have h := hlip.dist_le_mul s t
+    rw [Real.dist_eq, Real.dist_eq] at h
+    exact h
   obtain ⟨Mζ, hMζ⟩ := hζ_cs.isCompact.exists_bound_of_continuousOn hζ.continuous.continuousOn
   obtain ⟨Mg, hMg⟩ := hζ_cs.isCompact.exists_bound_of_continuousOn
     (continuous_finsetSum Finset.univ fun i _ ↦ (continuous_partialDeriv hζ i).pow 2).continuousOn
@@ -1973,22 +2037,23 @@ theorem weak_sol_test_comp_zeta_sq {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : I
   set Cg : ℝ := max Mg 0
   have hζ_bd : ∀ x, |ζ x| ≤ Cζ := fun x ↦ by
     by_cases hx : x ∈ tsupport ζ
-    · exact (by simpa [Real.norm_eq_abs] using hMζ x hx).trans (le_max_left _ _)
+    · exact (show |ζ x| ≤ Mζ by simpa [Real.norm_eq_abs] using hMζ x hx).trans (le_max_left _ _)
     · rw [image_eq_zero_of_notMem_tsupport hx, abs_zero]; exact le_max_right _ _
   have hgradζ_bd : ∀ x, euclNormSq (gradVec ζ x) ≤ Cg := fun x ↦ by
     by_cases hx : x ∈ tsupport ζ
-    · have := hMg x hx
-      rw [Real.norm_eq_abs, abs_of_nonneg (euclNormSq_nonneg _)] at this
-      exact this.trans (le_max_left _ _)
+    · have hm := hMg x hx
+      simp only [Pi.pow_apply, Real.norm_eq_abs] at hm
+      exact (le_abs_self _).trans (hm.trans (le_max_left _ _))
     · have h0 : gradVec ζ x = 0 := by
         ext i; unfold gradVec partialDeriv
         rw [image_eq_zero_of_notMem_tsupport fun hm ↦ hx (tsupport_fderiv_subset ℝ hm)]; simp
-      rw [h0]; simp [euclNormSq, le_max_right]
+      rw [h0]; simp [euclNormSq, Cg]
   have hterm1 : Tendsto (fun k ↦ ∫ x in tsupport ζ,
       euclNormSq ((2 * ζ x * (F (uk k x) - F (u x))) • gradVec ζ x)) atTop (𝓝 0) := by
     refine squeeze_zero (fun k ↦ integral_nonneg fun _ ↦ euclNormSq_nonneg _) (fun k ↦ ?_)
       (by
-        have h := Tendsto.const_mul (4 * Cζ ^ 2 * L ^ 2 * Cg) (hu_diff_lim.comp (tendsto_add_atTop_nat N₀))
+        have h := Tendsto.const_mul (4 * Cζ ^ 2 * L ^ 2 * Cg)
+          (hu_diff_lim.comp (tendsto_add_atTop_nat N₀))
         simpa using h)
     have hpt : ∀ x ∈ tsupport ζ,
         euclNormSq ((2 * ζ x * (F (uk k x) - F (u x))) • gradVec ζ x) ≤
@@ -2050,11 +2115,13 @@ theorem weak_sol_test_comp_zeta_sq {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : I
         have hxK : x ∈ K := ⟨x, hx, 0, Metric.mem_closedBall_self hδ₀_pos.le, add_zero x⟩
         rw [euclNormSq_smul]
         have h1 : (ζ x ^ 2 * deriv F (uk k x)) ^ 2 ≤ Cζ ^ 4 * L ^ 2 := by
-          have hz2 : ζ x ^ 2 ≤ Cζ ^ 2 := by nlinarith [sq_abs (ζ x), abs_nonneg (ζ x)]
+          have hz2 : ζ x ^ 2 ≤ Cζ ^ 2 := by
+            rw [← sq_abs (ζ x)]; exact pow_le_pow_left₀ (abs_nonneg _) (hζ_bd x) 2
           have hd2 : deriv F (uk k x) ^ 2 ≤ L ^ 2 := by
-            have := hF' (uk k x); nlinarith [sq_abs (deriv F (uk k x)),
-              abs_nonneg (deriv F (uk k x))]
-          have hz4 : ζ x ^ 4 ≤ Cζ ^ 4 := by nlinarith [sq_nonneg (ζ x)]
+            rw [← sq_abs (deriv F (uk k x))]
+            exact pow_le_pow_left₀ (abs_nonneg _) (hF' (uk k x)) 2
+          have hz4 : ζ x ^ 4 ≤ Cζ ^ 4 := by
+            simpa only [← pow_mul] using pow_le_pow_left₀ (sq_nonneg _) hz2 2
           rw [mul_pow, show (ζ x ^ 2) ^ 2 = ζ x ^ 4 by ring]
           exact mul_le_mul hz4 hd2 (sq_nonneg _) (by positivity)
         have h2 : euclNormSq (gk k x - g x) =
@@ -2072,7 +2139,7 @@ theorem weak_sol_test_comp_zeta_sq {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : I
       refine hint_rhs.mono' ?_ (ae_restrict_of_forall_mem hζ_cs.isCompact.isClosed.measurableSet
         fun x hx ↦ by
           rw [Real.norm_eq_abs, abs_of_nonneg (euclNormSq_nonneg _)]; exact hpt x hx)
-      refine Finset.aestronglyMeasurable_sum Finset.univ fun i _ ↦ ?_
+      refine Finset.aestronglyMeasurable_fun_sum Finset.univ fun i _ ↦ ?_
       have hgm : AEStronglyMeasurable (fun x ↦ gk k x i) (volume.restrict (tsupport ζ)) :=
         (molConv_contDiff (hε_pos (k + N₀))
           (((hu.1.g_loc_l1 hK_sub hK_comp i).integrable_indicator
@@ -2105,9 +2172,11 @@ theorem weak_sol_test_comp_zeta_sq {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : I
     have hdom_int : IntegrableOn (fun x ↦ (4 * Cζ ^ 4 * L ^ 2) * euclNormSq (g x))
         (tsupport ζ) volume := hg_int.const_mul _
     simpa only [integral_zero] using tendsto_integral_of_dominated_convergence
+      (F := fun k x ↦ euclNormSq ((ζ x ^ 2 * (deriv F (uk k x) - deriv F (u x))) • g x))
+      (f := fun _ ↦ (0 : ℝ))
       (fun x ↦ (4 * Cζ ^ 4 * L ^ 2) * euclNormSq (g x))
       (fun k ↦ by
-        refine Finset.aestronglyMeasurable_sum Finset.univ fun i _ ↦ ?_
+        refine Finset.aestronglyMeasurable_fun_sum Finset.univ fun i _ ↦ ?_
         have h1 : AEStronglyMeasurable (fun x ↦ deriv F (uk k x))
             (volume.restrict (tsupport ζ)) :=
           ((hF.continuous_deriv le_rfl).comp (huk_c1 k).continuous).aestronglyMeasurable
@@ -2117,9 +2186,12 @@ theorem weak_sol_test_comp_zeta_sq {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : I
           ((hu.1.g_meas i).mono_set hζ_sub)).pow 2)
       hdom_int
       (fun k ↦ Eventually.of_forall fun x ↦ by
+        change ‖euclNormSq ((ζ x ^ 2 * (deriv F (uk k x) - deriv F (u x))) • g x)‖ ≤ _
         rw [Real.norm_eq_abs, abs_of_nonneg (euclNormSq_nonneg _), euclNormSq_smul]
         have hz4 : ζ x ^ 4 ≤ Cζ ^ 4 := by
-          have := hζ_bd x; have hz2 : ζ x ^ 2 ≤ Cζ ^ 2 := by nlinarith [sq_abs (ζ x), abs_nonneg (ζ x)]
+          have hz := hζ_bd x
+          have hz2 : ζ x ^ 2 ≤ Cζ ^ 2 := by
+            rw [← sq_abs (ζ x)]; exact pow_le_pow_left₀ (abs_nonneg _) hz 2
           nlinarith [sq_nonneg (ζ x)]
         have hd2 : (deriv F (uk k x) - deriv F (u x)) ^ 2 ≤ 4 * L ^ 2 := by
           have h1 := hF' (uk k x); have h2 := hF' (u x)
@@ -2173,11 +2245,12 @@ theorem weak_sol_test_comp_zeta_sq {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : I
           have hxK : x ∈ K := ⟨x, hx, 0, Metric.mem_closedBall_self hδ₀_pos.le, add_zero x⟩
           rw [Set.indicator_of_mem hxK]
           have hfl := hLip_F (uk k x) (u x)
-          have hzl := hζ_bd x
+          have hz := hζ_bd x
           have hf2 : (F (uk k x) - F (u x)) ^ 2 ≤ L ^ 2 * (uk k x - u x) ^ 2 := by
             nlinarith [sq_abs (F (uk k x) - F (u x)), sq_abs (uk k x - u x),
               abs_nonneg (uk k x - u x), abs_nonneg (F (uk k x) - F (u x))]
-          have hz2 : ζ x ^ 2 ≤ Cζ ^ 2 := by nlinarith [sq_abs (ζ x), abs_nonneg (ζ x)]
+          have hz2 : ζ x ^ 2 ≤ Cζ ^ 2 := by
+            rw [← sq_abs (ζ x)]; exact pow_le_pow_left₀ (abs_nonneg _) hz 2
           have : (2 * ζ x * (F (uk k x) - F (u x))) ^ 2 ≤
               4 * Cζ ^ 2 * L ^ 2 * (uk k x - u x) ^ 2 := by
             nlinarith [sq_nonneg (F (uk k x) - F (u x)), sq_nonneg (ζ x)]
@@ -2209,15 +2282,15 @@ theorem weak_sol_test_comp_zeta_sq {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : I
               nlinarith [sq_abs (ζ x), abs_nonneg (ζ x)]
             nlinarith [sq_nonneg (ζ x)]
           have hd2 : deriv F (uk k x) ^ 2 ≤ L ^ 2 := by
-            have := hF' (uk k x)
-            nlinarith [sq_abs (deriv F (uk k x)), abs_nonneg (deriv F (uk k x))]
+            rw [← sq_abs (deriv F (uk k x))]
+            exact pow_le_pow_left₀ (abs_nonneg _) (hF' (uk k x)) 2
           have h2 : euclNormSq (gk k x - g x) =
               ∑ i : Fin d, (gk k x i - K.indicator (fun z ↦ g z i) x) ^ 2 :=
             Finset.sum_congr rfl fun i _ ↦ by simp [hxK]
           rw [h2, mul_pow, show (ζ x ^ 2) ^ 2 = ζ x ^ 4 by ring]
           exact mul_le_mul_of_nonneg_right (mul_le_mul hz4 hd2 (sq_nonneg _) (by positivity))
             (Finset.sum_nonneg fun _ _ ↦ sq_nonneg _))
-      refine Finset.aestronglyMeasurable_sum Finset.univ fun i _ ↦ ?_
+      refine Finset.aestronglyMeasurable_fun_sum Finset.univ fun i _ ↦ ?_
       have hgm : AEStronglyMeasurable (fun x ↦ gk k x i) (volume.restrict (tsupport ζ)) :=
         (molConv_contDiff (hε_pos (k + N₀))
           (((hu.1.g_loc_l1 hK_sub hK_comp i).integrable_indicator
@@ -2248,7 +2321,7 @@ theorem weak_sol_test_comp_zeta_sq {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : I
               mul_le_mul_of_nonneg_right (mul_le_mul hz4 hd2 (sq_nonneg _) (by positivity))
                 (euclNormSq_nonneg _)
           _ = (4 * Cζ ^ 4 * L ^ 2) * euclNormSq (g x) := by ring)
-      refine Finset.aestronglyMeasurable_sum Finset.univ fun i _ ↦ ?_
+      refine Finset.aestronglyMeasurable_fun_sum Finset.univ fun i _ ↦ ?_
       have h1 : AEStronglyMeasurable (fun x ↦ deriv F (uk k x)) (volume.restrict (tsupport ζ)) :=
         ((hF.continuous_deriv le_rfl).comp (huk_c1 k).continuous).aestronglyMeasurable
       have h2 : AEStronglyMeasurable (fun x ↦ deriv F (u x)) (volume.restrict (tsupport ζ)) :=
@@ -2259,7 +2332,7 @@ theorem weak_sol_test_comp_zeta_sq {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : I
       refine (((hi1.const_mul 2).add (hi2.const_mul 4)).add (hi3.const_mul 4)).mono' ?_
         (Eventually.of_forall fun x ↦ by
           rw [Real.norm_eq_abs, abs_of_nonneg (euclNormSq_nonneg _)]; exact hpt x)
-      refine Finset.aestronglyMeasurable_sum Finset.univ fun i _ ↦ ?_
+      refine Finset.aestronglyMeasurable_fun_sum Finset.univ fun i _ ↦ ?_
       have hgm : AEStronglyMeasurable (fun x ↦ gk k x i) (volume.restrict (tsupport ζ)) :=
         (molConv_contDiff (hε_pos (k + N₀))
           (((hu.1.g_loc_l1 hK_sub hK_comp i).integrable_indicator
@@ -2284,12 +2357,19 @@ theorem weak_sol_test_comp_zeta_sq {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : I
             4 * euclNormSq ((ζ x ^ 2 * deriv F (uk k x)) • (gk k x - g x)) +
             4 * euclNormSq ((ζ x ^ 2 * (deriv F (uk k x) - deriv F (u x))) • g x)) :=
           integral_mono hhi (((hi1.const_mul 2).add (hi2.const_mul 4)).add (hi3.const_mul 4)) hpt
-      _ = 2 * ∫ x in tsupport ζ, euclNormSq ((2 * ζ x * (F (uk k x) - F (u x))) • gradVec ζ x) +
-          4 * ∫ x in tsupport ζ, euclNormSq ((ζ x ^ 2 * deriv F (uk k x)) • (gk k x - g x)) +
-          4 * ∫ x in tsupport ζ,
-            euclNormSq ((ζ x ^ 2 * (deriv F (uk k x) - deriv F (u x))) • g x) := by
-          rw [integral_add ((hi1.const_mul 2).add (hi2.const_mul 4)) (hi3.const_mul 4),
-            integral_add (hi1.const_mul 2) (hi2.const_mul 4),
+      _ = 2 * (∫ x in tsupport ζ,
+            euclNormSq ((2 * ζ x * (F (uk k x) - F (u x))) • gradVec ζ x)) +
+          4 * (∫ x in tsupport ζ,
+            euclNormSq ((ζ x ^ 2 * deriv F (uk k x)) • (gk k x - g x))) +
+          4 * (∫ x in tsupport ζ,
+            euclNormSq ((ζ x ^ 2 * (deriv F (uk k x) - deriv F (u x))) • g x)) := by
+          rw [integral_add (f := fun x ↦
+                2 * euclNormSq ((2 * ζ x * (F (uk k x) - F (u x))) • gradVec ζ x) +
+                4 * euclNormSq ((ζ x ^ 2 * deriv F (uk k x)) • (gk k x - g x)))
+              ((hi1.const_mul 2).add (hi2.const_mul 4)) (hi3.const_mul 4),
+            integral_add (f := fun x ↦
+                2 * euclNormSq ((2 * ζ x * (F (uk k x) - F (u x))) • gradVec ζ x))
+              (hi1.const_mul 2) (hi2.const_mul 4),
             integral_const_mul, integral_const_mul, integral_const_mul]
   -- Now finish: `|∫ ⟨A g, h⟩| = |∫ ⟨A g, h - hk k⟩| ≤ Lam * (∫ |g|² + ∫ |hk k - h|²)`.
   have hg_int : IntegrableOn (fun x ↦ euclNormSq (g x)) (tsupport ζ) volume :=
@@ -2312,7 +2392,7 @@ theorem weak_sol_test_comp_zeta_sq {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : I
   have hh_l2 : IntegrableOn (fun x ↦ euclNormSq (h x)) (tsupport ζ) volume := by
     have hu2 := hu.1.u_loc_l2 (tsupport ζ) hζ_sub hζ_cs.isCompact
     have hdom : IntegrableOn (fun x ↦
-        8 * Cζ ^ 2 * Cg * (F 0 ^ 2 + L ^ 2 * u x ^ 2) + 2 * Cζ ^ 4 * L ^ 2 * euclNormSq (g x))
+        16 * Cζ ^ 2 * Cg * (F 0 ^ 2 + L ^ 2 * u x ^ 2) + 2 * Cζ ^ 4 * L ^ 2 * euclNormSq (g x))
         (tsupport ζ) volume :=
       (((integrableOn_const hζ_cs.isCompact.measure_lt_top.ne).add (hu2.const_mul _)).const_mul
         _).add
@@ -2322,14 +2402,16 @@ theorem weak_sol_test_comp_zeta_sq {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : I
       have h1 := euclNormSq_add_le ((2 * ζ x * F (u x)) • gradVec ζ x)
         ((ζ x ^ 2 * deriv F (u x)) • g x)
       rw [euclNormSq_smul, euclNormSq_smul] at h1
-      have hz2 : ζ x ^ 2 ≤ Cζ ^ 2 := by have := hζ_bd x; nlinarith [sq_abs (ζ x), abs_nonneg (ζ x)]
-      have hz4 : ζ x ^ 4 ≤ Cζ ^ 4 := by nlinarith [sq_nonneg (ζ x)]
+      have hz2 : ζ x ^ 2 ≤ Cζ ^ 2 := by
+        rw [← sq_abs (ζ x)]; exact pow_le_pow_left₀ (abs_nonneg _) (hζ_bd x) 2
+      have hz4 : ζ x ^ 4 ≤ Cζ ^ 4 := by
+        simpa only [← pow_mul] using pow_le_pow_left₀ (sq_nonneg _) hz2 2
       have hf2 : F (u x) ^ 2 ≤ 2 * F 0 ^ 2 + 2 * L ^ 2 * u x ^ 2 := by
-        have := hF_bd_u x
-        nlinarith [sq_abs (F (u x)), sq_abs (F 0), sq_abs (u x), abs_nonneg (F 0), abs_nonneg (u x),
-          sq_nonneg (|F 0| - L * |u x|)]
+        have hsq : F (u x) ^ 2 ≤ (|F 0| + L * |u x|) ^ 2 := by
+          rw [← sq_abs (F (u x))]; exact pow_le_pow_left₀ (abs_nonneg _) (hF_bd_u x) 2
+        nlinarith [sq_nonneg (|F 0| - L * |u x|), sq_abs (F 0), sq_abs (u x)]
       have hd2 : deriv F (u x) ^ 2 ≤ L ^ 2 := by
-        have := hF' (u x); nlinarith [sq_abs (deriv F (u x)), abs_nonneg (deriv F (u x))]
+        rw [← sq_abs (deriv F (u x))]; exact pow_le_pow_left₀ (abs_nonneg _) (hF' (u x)) 2
       have ha : (2 * ζ x * F (u x)) ^ 2 * euclNormSq (gradVec ζ x) ≤
           4 * Cζ ^ 2 * Cg * (2 * F 0 ^ 2 + 2 * L ^ 2 * u x ^ 2) := by
         have h' : (2 * ζ x * F (u x)) ^ 2 ≤ 4 * Cζ ^ 2 * (2 * F 0 ^ 2 + 2 * L ^ 2 * u x ^ 2) := by
@@ -2343,8 +2425,11 @@ theorem weak_sol_test_comp_zeta_sq {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : I
         rw [mul_pow, show (ζ x ^ 2) ^ 2 = ζ x ^ 4 by ring]
         exact mul_le_mul_of_nonneg_right (mul_le_mul hz4 hd2 (sq_nonneg _) (by positivity))
           (euclNormSq_nonneg _)
-      dsimp only [h]; linarith)
-    refine Finset.aestronglyMeasurable_sum Finset.univ fun i _ ↦ ?_
+      have hsum_le : euclNormSq (h x) ≤
+          16 * Cζ ^ 2 * Cg * (F 0 ^ 2 + L ^ 2 * u x ^ 2) +
+            2 * Cζ ^ 4 * L ^ 2 * euclNormSq (g x) := by linarith [h1, ha, hb]
+      exact hsum_le)
+    refine Finset.aestronglyMeasurable_fun_sum Finset.univ fun i _ ↦ ?_
     exact ((((aestronglyMeasurable_const.mul hζ.continuous.aestronglyMeasurable).mul
       (hF.continuous.comp_aestronglyMeasurable (hu.1.u_meas.mono_set hζ_sub))).mul
       (continuous_partialDeriv hζ i).aestronglyMeasurable).add
@@ -2357,15 +2442,20 @@ theorem weak_sol_test_comp_zeta_sq {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : I
       IntegrableOn (fun x ↦ dotProduct (A x *ᵥ g x) (v x)) (tsupport ζ) volume :=
     fun v hvm hvl ↦ by
       refine ((hg_int.const_mul Lam).add (hvl.const_mul Lam)).mono'
-        (Finset.aestronglyMeasurable_sum Finset.univ fun i _ ↦
-          (Finset.aestronglyMeasurable_sum Finset.univ fun j _ ↦
+        (Finset.aestronglyMeasurable_fun_sum Finset.univ fun i _ ↦
+          (Finset.aestronglyMeasurable_fun_sum Finset.univ fun j _ ↦
             ((hA_meas i j).aestronglyMeasurable.mono_set hζ_sub).mul
               ((hu.1.g_meas j).mono_set hζ_sub)).mul (hvm i))
         (ae_restrict_of_forall_mem hζ_cs.isCompact.isClosed.measurableSet fun x hx ↦ by
           rw [Real.norm_eq_abs]
           have hd := matrix_dot_abs_le hLam (fun _ _ ↦ hA_bd x (hζ_sub hx) _) x (g x) (v x)
-          nlinarith [sq_nonneg (Real.sqrt (euclNormSq (g x)) - Real.sqrt (euclNormSq (v x))),
-            Real.sq_sqrt (euclNormSq_nonneg (g x)), Real.sq_sqrt (euclNormSq_nonneg (v x))])
+          have hy : 2 * Real.sqrt (euclNormSq (g x)) * Real.sqrt (euclNormSq (v x)) ≤
+              euclNormSq (g x) + euclNormSq (v x) := by
+            nlinarith [sq_nonneg (Real.sqrt (euclNormSq (g x)) - Real.sqrt (euclNormSq (v x))),
+              Real.sq_sqrt (euclNormSq_nonneg (g x)), Real.sq_sqrt (euclNormSq_nonneg (v x))]
+          have hnn := add_nonneg (euclNormSq_nonneg (g x)) (euclNormSq_nonneg (v x))
+          dsimp only [Pi.add_apply] at *
+          nlinarith [hd, hy, hLam, hnn])
   have hle_eps : ∀ δ > 0, |∫ x, dotProduct (A x *ᵥ g x) (h x)| ≤ δ := fun δ hδ ↦ by
     have heq_set : ∫ x, dotProduct (A x *ᵥ g x) (h x) =
         ∫ x in tsupport ζ, dotProduct (A x *ᵥ g x) (h x) :=
@@ -2399,8 +2489,8 @@ theorem weak_sol_test_comp_zeta_sq {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : I
             (((hu.1.g_loc_l1 hK_sub hK_comp i).integrable_indicator
               hK_comp.measurableSet).locallyIntegrable)).continuous.pow 2
             ).continuousOn.integrableOn_compact hζ_cs.isCompact
-      refine ((hF1.const_mul (8 * Cζ ^ 2 * Cg)).add (hg1.const_mul (2 * Cζ ^ 4 * L ^ 2))).mono'
-        (Finset.aestronglyMeasurable_sum Finset.univ fun i _ ↦
+      refine ((hF1.const_mul (16 * Cζ ^ 2 * Cg)).add (hg1.const_mul (2 * Cζ ^ 4 * L ^ 2))).mono'
+        (Finset.aestronglyMeasurable_fun_sum Finset.univ fun i _ ↦
           (((aestronglyMeasurable_const.mul hζ.continuous.aestronglyMeasurable).mul
             (hF.continuous.comp (huk_c1 k).continuous).aestronglyMeasurable).mul
             (continuous_partialDeriv hζ i).aestronglyMeasurable).add
@@ -2419,8 +2509,8 @@ theorem weak_sol_test_comp_zeta_sq {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : I
             have := hζ_bd x; nlinarith [sq_abs (ζ x), abs_nonneg (ζ x)]
           have hz4 : ζ x ^ 4 ≤ Cζ ^ 4 := by nlinarith [sq_nonneg (ζ x)]
           have hd2 : deriv F (uk k x) ^ 2 ≤ L ^ 2 := by
-            have := hF' (uk k x)
-            nlinarith [sq_abs (deriv F (uk k x)), abs_nonneg (deriv F (uk k x))]
+            rw [← sq_abs (deriv F (uk k x))]
+            exact pow_le_pow_left₀ (abs_nonneg _) (hF' (uk k x)) 2
           have ha : (2 * ζ x * F (uk k x)) ^ 2 * euclNormSq (gradVec ζ x) ≤
               4 * Cζ ^ 2 * Cg * F (uk k x) ^ 2 := by
             have h' : (2 * ζ x * F (uk k x)) ^ 2 ≤ 4 * Cζ ^ 2 * F (uk k x) ^ 2 := by
@@ -2434,10 +2524,11 @@ theorem weak_sol_test_comp_zeta_sq {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : I
             rw [mul_pow, show (ζ x ^ 2) ^ 2 = ζ x ^ 4 by ring]
             exact mul_le_mul_of_nonneg_right (mul_le_mul hz4 hd2 (sq_nonneg _) (by positivity))
               (euclNormSq_nonneg _)
-          dsimp only [hk]; linarith)
+          have hnn_F : 0 ≤ Cζ ^ 2 * Cg * F (uk k x) ^ 2 := by positivity
+          dsimp only [hk, Pi.add_apply] at *; linarith [h1, ha, hb, hnn_F])
     have hdiff_i : IntegrableOn (fun x ↦ euclNormSq (hk k x - h x)) (tsupport ζ) volume := by
       refine ((hhk_i.const_mul 2).add (hh_l2.const_mul 2)).mono'
-        (Finset.aestronglyMeasurable_sum Finset.univ fun i _ ↦
+        (Finset.aestronglyMeasurable_fun_sum Finset.univ fun i _ ↦
           ((((aestronglyMeasurable_const.mul hζ.continuous.aestronglyMeasurable).mul
             (hF.continuous.comp (huk_c1 k).continuous).aestronglyMeasurable).mul
             (continuous_partialDeriv hζ i).aestronglyMeasurable).add
@@ -2475,11 +2566,12 @@ theorem weak_sol_test_comp_zeta_sq {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : I
             (((hu.1.g_loc_l1 hK_sub hK_comp i).integrable_indicator
               hK_comp.measurableSet).locallyIntegrable)).continuous.aestronglyMeasurable)) hhk_i
     have hsub_i : IntegrableOn (fun x ↦ dotProduct (A x *ᵥ g x) (hk k x - h x))
-        (tsupport ζ) volume := by
-      simpa [dotProduct_sub] using hhk_dot.sub hhi_dot
+        (tsupport ζ) volume :=
+      (hhk_dot.sub hhi_dot).congr_fun (fun x _ ↦ (dotProduct_sub _ _ _).symm)
+        hζ_cs.isCompact.isClosed.measurableSet
     have hcs : |∫ x in tsupport ζ, dotProduct (A x *ᵥ g x) (hk k x - h x)| ≤
-        Lam * ((t / 2) * ∫ x in tsupport ζ, euclNormSq (g x) +
-          (1 / (2 * t)) * ∫ x in tsupport ζ, euclNormSq (hk k x - h x)) := by
+        Lam * ((t / 2) * (∫ x in tsupport ζ, euclNormSq (g x)) +
+          (1 / (2 * t)) * (∫ x in tsupport ζ, euclNormSq (hk k x - h x))) := by
       calc |∫ x in tsupport ζ, dotProduct (A x *ᵥ g x) (hk k x - h x)|
           ≤ ∫ x in tsupport ζ, |dotProduct (A x *ᵥ g x) (hk k x - h x)| :=
             abs_integral_le_integral_abs
@@ -2504,9 +2596,11 @@ theorem weak_sol_test_comp_zeta_sq {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : I
                 field_simp [ht_pos.ne']; ring
               linarith
             exact hd.trans (by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left hy hLam)
-        _ = Lam * ((t / 2) * ∫ x in tsupport ζ, euclNormSq (g x) +
-              (1 / (2 * t)) * ∫ x in tsupport ζ, euclNormSq (hk k x - h x)) := by
-            rw [integral_const_mul, integral_add (hg_int.const_mul _) (hdiff_i.const_mul _),
+        _ = Lam * ((t / 2) * (∫ x in tsupport ζ, euclNormSq (g x)) +
+              (1 / (2 * t)) * (∫ x in tsupport ζ, euclNormSq (hk k x - h x))) := by
+            rw [integral_const_mul, integral_add (f := fun x ↦ (t / 2) * euclNormSq (g x))
+              (g := fun x ↦ (1 / (2 * t)) * euclNormSq (hk k x - h x))
+              (hg_int.const_mul _) (hdiff_i.const_mul _),
               integral_const_mul, integral_const_mul]
     have hhalf1 : Lam * ((t / 2) * ∫ x in tsupport ζ, euclNormSq (g x)) ≤ δ / 2 := by
       have hgnn : 0 ≤ ∫ x in tsupport ζ, euclNormSq (g x) :=
@@ -2515,8 +2609,8 @@ theorem weak_sol_test_comp_zeta_sq {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : I
       dsimp only [t]
       calc Lam * ((δ / (Lam * (∫ x in tsupport ζ, euclNormSq (g x)) + 1) / 2) *
               ∫ x in tsupport ζ, euclNormSq (g x))
-          = (δ / 2) * ((Lam * ∫ x in tsupport ζ, euclNormSq (g x)) /
-              (Lam * ∫ x in tsupport ζ, euclNormSq (g x) + 1)) := by ring
+          = (δ / 2) * ((Lam * (∫ x in tsupport ζ, euclNormSq (g x))) /
+              (Lam * (∫ x in tsupport ζ, euclNormSq (g x)) + 1)) := by ring
         _ ≤ (δ / 2) * 1 := mul_le_mul_of_nonneg_left ((div_le_one hden_pos).mpr (by linarith))
             (by linarith)
         _ = δ / 2 := mul_one _
@@ -2533,6 +2627,9 @@ theorem weak_sol_test_comp_zeta_sq {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : I
     le_antisymm (le_of_forall_pos_le_add fun δ hδ ↦ by simpa using hle_eps δ hδ) (abs_nonneg _)
   exact abs_eq_zero.mp habs0
 
+-- Elaborates full mollifier-Fatou weak GNS estimate in one theorem.
+set_option maxHeartbeats 800000 in
+-- Higher maxHeartbeats required for large mollifier-DCT elaboration.
 /-- **Weak Gagliardo–Nirenberg–Sobolev inequality (`p = 2`, `d = n + 3`)** for `w = ζ * G(u)`
 with `u ∈ W^{1,2}_loc(Ω)`, `ζ ∈ C_c¹(Ω)`, and globally Lipschitz `C¹` `G : ℝ → ℝ`:
 proved by applying `gns_lp_lintegral` to `ζ * G(u_k)` and passing `k → ∞` via Fatou's lemma! -/
@@ -2562,10 +2659,11 @@ theorem gns_p2_zeta_comp_weak {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : 
         exact ⟨r / 2, by linarith, by simpa [show 2 * (r / 2) = r by ring] using hs⟩
       choose r hr_pos hr_sub using hex
       classical
-      obtain ⟨S, _, hScov⟩ := hζ_cs.isCompact.elim_finite_subcover
+      obtain ⟨S, hScov⟩ := hζ_cs.isCompact.elim_finite_subcover
         (fun x ↦ if hx : x ∈ tsupport ζ then Metric.ball x (r x hx) else ∅)
         (fun x ↦ by by_cases hx : x ∈ tsupport ζ <;> simp [hx, Metric.isOpen_ball])
-        (fun x hx ↦ Set.mem_iUnion₂.mpr ⟨x, hx, by simp [hx, Metric.mem_ball_self, half_pos (hr_pos x hx)]⟩)
+        (fun x hx ↦ Set.mem_iUnion.mpr ⟨x, by
+          simp only [hx, ↓reduceDIte]; exact Metric.mem_ball_self (hr_pos x hx)⟩)
       let S' : Finset (Fin (n + 3) → ℝ) := S.filter (· ∈ tsupport ζ)
       have hS'ne : S'.Nonempty := by
         obtain ⟨x, hx⟩ := hne
@@ -2577,7 +2675,7 @@ theorem gns_p2_zeta_comp_weak {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : 
         (fun y ↦ if hy : y ∈ tsupport ζ then r y hy else 1) hS'ne
       let δ₀ : ℝ := if hy : y₀ ∈ tsupport ζ then r y₀ hy else 1
       have hδ₀_pos : 0 < δ₀ := by
-        dsimp [δ₀]; rw [dif_pos (Finset.mem_filter.mp hy₀).2]; exact hr_pos _ _
+        dsimp [δ₀]; rw [dite_eq_left (Finset.mem_filter.mp hy₀).2]; exact hr_pos _ _
       refine ⟨δ₀ / 2, by linarith, fun x hx z hz ↦ ?_⟩
       obtain ⟨y, hyS, hyx⟩ := Set.mem_iUnion₂.mp (hScov hx)
       split_ifs at hyx with hy
@@ -2585,14 +2683,18 @@ theorem gns_p2_zeta_comp_weak {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : 
           simpa [δ₀, hy] using hmin y (Finset.mem_filter.mpr ⟨hyS, hy⟩)
         exact hr_sub y hy (by
           calc dist z y ≤ dist z x + dist x y := dist_triangle z x y
-            _ ≤ δ₀ / 2 + dist x y := add_le_add_right (Metric.mem_closedBall.mp hz) _
+            _ ≤ δ₀ / 2 + dist x y := add_le_add_left (Metric.mem_closedBall.mp hz) _
             _ < r y hy + r y hy := by linarith [Metric.mem_ball.mp hyx]
             _ = 2 * r y hy := by ring)
       · exact hyx.elim
     · exact ⟨1, one_pos, fun x hx ↦ (hne ⟨x, hx⟩).elim⟩
   obtain ⟨δ₀, hδ₀_pos, hδ₀_sub⟩ := hdist
   let K : Set (Fin (n + 3) → ℝ) := (tsupport ζ) + Metric.closedBall (0 : Fin (n + 3) → ℝ) δ₀
-  have hK_comp : IsCompact K := by simpa [Set.image2] using (hζ_cs.isCompact.prod (isCompact_closedBall (0 : Fin d → ℝ) δ₀)).image continuous_add
+  have hK_comp : IsCompact K := by
+    change IsCompact (Set.image2 (· + ·) (tsupport ζ) (Metric.closedBall (0 : Fin (n + 3) → ℝ) δ₀))
+    rw [← Set.image_prod]
+    exact (hζ_cs.isCompact.prod (isCompact_closedBall (0 : Fin (n + 3) → ℝ) δ₀)).image
+      continuous_add
   have hK_sub : K ⊆ Ω := by
     rintro z ⟨x, hx, w, hw, rfl⟩
     exact hδ₀_sub x hx (by simpa [Metric.mem_closedBall, dist_eq_norm] using hw)
@@ -2641,8 +2743,9 @@ theorem gns_p2_zeta_comp_weak {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : 
     have hpd_eq : ∀ x, gradVec (wk k) x = hk k x := fun x ↦ by
       by_cases hx : x ∈ tsupport ζ
       · ext i; dsimp only [wk, hk, gradVec]
+        change partialDeriv (fun y ↦ ζ y * (G ∘ uk k) y) i x = _
         rw [partialDeriv_mul hζ (hG.comp (huk_c1 k)) i x]
-        have hcomp : partialDeriv (fun y ↦ G (uk k y)) i x =
+        have hcomp : partialDeriv (G ∘ uk k) i x =
             deriv G (uk k x) * partialDeriv (uk k) i x := by
           unfold partialDeriv
           have hd := (hG.differentiable one_ne_zero (uk k x)).hasDerivAt.comp_hasFDerivAt x
@@ -2655,14 +2758,16 @@ theorem gns_p2_zeta_comp_weak {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : 
           ext i; unfold gradVec partialDeriv
           rw [image_eq_zero_of_notMem_tsupport fun hm ↦ hx (tsupport_fderiv_subset ℝ hm)]; simp
         have hgradw0 : gradVec (wk k) x = 0 := by
-          have hnt : x ∉ tsupport (wk k) := fun hm ↦ hx (tsupport_mul_subset_left _ _ hm)
+          have hnt : x ∉ tsupport (wk k) := fun hm ↦ hx
+            (tsupport_mul_subset_left (f := ζ) (g := fun y ↦ G (uk k y)) hm)
           ext i; unfold gradVec partialDeriv
           rw [image_eq_zero_of_notMem_tsupport fun hm ↦ hnt (tsupport_fderiv_subset ℝ hm)]; simp
         simp [hk, hζ0, hgrad0, hgradw0]
     have hsc : sobolevConj (n + 1 + 2) 2 = pstar := by
-      unfold sobolevConj; dsimp only [pstar, d]; congr 1 <;> push_cast <;> ring
+      unfold sobolevConj; dsimp only [pstar, d]; congr 1; push_cast; ring
     have hgamma : gnsGamma (n + 1 + 2) 2 = 2 * (d - 1) / (d - 2) := by
-      unfold gnsGamma; dsimp only [d]; push_cast; ring
+      unfold gnsGamma; dsimp only [d]
+    dsimp only at hgns
     rw [hsc, hgamma] at hgns
     -- Rewrite `‖·‖ₑ ^ r` as `ENNReal.ofReal (|·| ^ r)`.
     have hrew_l : ∀ (f : (Fin (n + 3) → ℝ) → ℝ) (r : ℝ), 0 ≤ r →
@@ -2691,38 +2796,62 @@ theorem gns_p2_zeta_comp_weak {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : 
       rw [h2eq]
       let a : Fin (n + 3) → ℝ≥0∞ := fun i ↦
         (∫⁻ x, ENNReal.ofReal (partialDeriv (wk k) i x ^ 2)) ^ (1 / 2 : ℝ)
-      have hcs := Finset.sum_mul_sq_le_sq_mul_sq (s := Finset.univ)
-        (f := fun _ : Fin (n + 3) ↦ (1 : ℝ≥0∞)) (g := a)
       have hsum_a : ∑ i : Fin (n + 3), a i ^ 2 = ∫⁻ x, ENNReal.ofReal (euclNormSq (hk k x)) := by
         have hsq_i : ∀ i : Fin (n + 3), a i ^ 2 =
             ∫⁻ x, ENNReal.ofReal (partialDeriv (wk k) i x ^ 2) := fun i ↦ by
           dsimp only [a]; rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]; norm_num
         simp_rw [hsq_i]
-        rw [← lintegral_finsetSum Finset.univ fun i _ ↦
-          ENNReal.measurable_ofReal.comp ((continuous_partialDeriv hwk_c1 i).pow 2).measurable]
+        have hls := lintegral_finsetSum (μ := volume) Finset.univ
+          (f := fun i x ↦ ENNReal.ofReal (partialDeriv (wk k) i x ^ 2)) fun i _ ↦
+          ENNReal.measurable_ofReal.comp ((continuous_partialDeriv hwk_c1 i).pow 2).measurable
+        rw [← hls]
         refine lintegral_congr fun x ↦ ?_
         rw [← ENNReal.ofReal_sum_of_nonneg fun _ _ ↦ sq_nonneg _]
         congr 1; rw [← hpd_eq x]; rfl
-      have hones : ∑ _i : Fin (n + 3), (1 : ℝ≥0∞) ^ 2 = ENNReal.ofReal d := by
-        simp [d, ENNReal.ofReal_natCast]
-      have hl : (∑ i : Fin (n + 3), (1 : ℝ≥0∞) * a i) ^ 2 = (∑ i : Fin (n + 3), a i) ^ 2 := by
-        simp
-      rw [hl, hones, hsum_a] at hcs
-      exact hcs
+      rw [← hsum_a]
+      by_cases htop : ∃ i : Fin (n + 3), a i = ⊤
+      · obtain ⟨i, hi⟩ := htop
+        have htop_s : a i ^ 2 ≤ ∑ j : Fin (n + 3), a j ^ 2 :=
+          Finset.single_le_sum (f := fun j ↦ a j ^ 2) (fun _ _ ↦ bot_le) (Finset.mem_univ i)
+        rw [hi, ENNReal.top_pow two_ne_zero] at htop_s
+        have hs_eq : ∑ j : Fin (n + 3), a j ^ 2 = ⊤ := top_unique htop_s
+        have hd_ne : ENNReal.ofReal d ≠ 0 := (ENNReal.ofReal_pos.mpr (by positivity)).ne'
+        rw [hs_eq, ENNReal.mul_top hd_ne]; exact le_top
+      · push Not at htop
+        have hreal : (∑ i : Fin (n + 3), (a i).toReal) ^ 2 ≤
+            d * ∑ i : Fin (n + 3), (a i).toReal ^ 2 := by
+          have := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ
+            (fun _ : Fin (n + 3) ↦ (1 : ℝ)) (fun i ↦ (a i).toReal)
+          simpa [d, Fintype.card_fin] using this
+        have h1 : (∑ i : Fin (n + 3), a i) ^ 2 =
+            ENNReal.ofReal ((∑ i : Fin (n + 3), (a i).toReal) ^ 2) := by
+          rw [ENNReal.ofReal_pow (Finset.sum_nonneg fun _ _ ↦ ENNReal.toReal_nonneg),
+            ENNReal.ofReal_sum_of_nonneg fun _ _ ↦ ENNReal.toReal_nonneg]
+          congr 1; exact Finset.sum_congr rfl fun i _ ↦ (ENNReal.ofReal_toReal (htop i)).symm
+        have h2 : ENNReal.ofReal d * ∑ i : Fin (n + 3), a i ^ 2 =
+            ENNReal.ofReal (d * ∑ i : Fin (n + 3), (a i).toReal ^ 2) := by
+          rw [ENNReal.ofReal_mul (by positivity),
+            ENNReal.ofReal_sum_of_nonneg fun _ _ ↦ sq_nonneg _]
+          congr 1; exact Finset.sum_congr rfl fun i _ ↦ by
+            rw [ENNReal.ofReal_pow ENNReal.toReal_nonneg, ENNReal.ofReal_toReal (htop i)]
+        rw [h1, h2]; exact ENNReal.ofReal_le_ofReal hreal
     have hconst : ENNReal.ofReal (2 * (d - 1) / (d - 2) / (2 * d)) ^ (2 : ℝ) * ENNReal.ofReal d =
         ENNReal.ofReal (((d - 1) / (d - 2)) ^ 2 / d) := by
       have hd_pos : 0 < d := by linarith
-      rw [← ENNReal.ofReal_rpow_of_nonneg (by positivity) (by norm_num),
-        ← ENNReal.ofReal_mul (by positivity)]
-      congr 1; rw [show (2 : ℝ) = (2 : ℕ) by norm_num, Real.rpow_natCast]
-      field_simp [hd_pos.ne']; ring
+      have hsq : ENNReal.ofReal (2 * (d - 1) / (d - 2) / (2 * d)) ^ (2 : ℝ) =
+          ENNReal.ofReal ((2 * (d - 1) / (d - 2) / (2 * d)) ^ 2) := by
+        rw [ENNReal.ofReal_rpow_of_nonneg
+          (div_nonneg (div_nonneg (mul_nonneg (by norm_num) (by linarith))
+            (by linarith)) (by positivity)) (by norm_num), Real.rpow_two]
+      rw [hsq, ← ENNReal.ofReal_mul (by positivity)]
+      congr 1; field_simp [hd_pos.ne']
     calc (∫⁻ x, ENNReal.ofReal (|wk k x| ^ pstar)) ^ (2 / pstar)
         ≤ ENNReal.ofReal (2 * (d - 1) / (d - 2) / (2 * ((n + 1 + 2 : ℕ) : ℝ))) ^ (2 : ℝ) *
             (∑ i : Fin (n + 3),
               (∫⁻ x, ENNReal.ofReal (partialDeriv (wk k) i x ^ 2)) ^ (1 / 2 : ℝ)) ^ (2 : ℝ) := hsq
       _ ≤ ENNReal.ofReal (2 * (d - 1) / (d - 2) / (2 * d)) ^ (2 : ℝ) *
             (ENNReal.ofReal d * ∫⁻ x, ENNReal.ofReal (euclNormSq (hk k x))) := by
-          gcongr; simp [d, show n + 1 + 2 = n + 3 by omega]
+          gcongr
       _ = ENNReal.ofReal (((d - 1) / (d - 2)) ^ 2 / d) *
             ∫⁻ x, ENNReal.ofReal (euclNormSq (hk k x)) := by
           rw [← mul_assoc, hconst]
@@ -2730,8 +2859,10 @@ theorem gns_p2_zeta_comp_weak {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : 
   have hLip_G : ∀ s t : ℝ, |G s - G t| ≤ L * |s - t| := fun s t ↦ by
     have hlip : LipschitzWith ⟨L, hL_nn⟩ G :=
       lipschitzWith_of_nnnorm_deriv_le (hG.differentiable one_ne_zero) fun r ↦ by
-        exact_mod_cast (by simpa [Real.norm_eq_abs] using hG' r)
-    simpa [Real.dist_eq, NNReal.coe_mk] using hlip.dist_le_mul s t
+        change ‖deriv G r‖ ≤ L; simpa [Real.norm_eq_abs] using hG' r
+    have h := hlip.dist_le_mul s t
+    rw [Real.dist_eq, Real.dist_eq] at h
+    exact h
   have hL2_rhs : Tendsto (fun k ↦ ∫⁻ x, ENNReal.ofReal (euclNormSq (hk k x))) atTop
       (𝓝 (∫⁻ x, ENNReal.ofReal (euclNormSq (h x)))) := by
     obtain ⟨Mζ, hMζ⟩ := hζ_cs.isCompact.exists_bound_of_continuousOn hζ.continuous.continuousOn
@@ -2741,16 +2872,17 @@ theorem gns_p2_zeta_comp_weak {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : 
     set Cg : ℝ := max Mg 0
     have hζ_bd : ∀ x, |ζ x| ≤ Cζ := fun x ↦ by
       by_cases hx : x ∈ tsupport ζ
-      · exact (by simpa [Real.norm_eq_abs] using hMζ x hx).trans (le_max_left _ _)
+      · exact (show |ζ x| ≤ Mζ by simpa [Real.norm_eq_abs] using hMζ x hx).trans (le_max_left _ _)
       · rw [image_eq_zero_of_notMem_tsupport hx, abs_zero]; exact le_max_right _ _
     have hgradζ_bd : ∀ x, euclNormSq (gradVec ζ x) ≤ Cg := fun x ↦ by
       by_cases hx : x ∈ tsupport ζ
-      · have := hMg x hx; rw [Real.norm_eq_abs, abs_of_nonneg (euclNormSq_nonneg _)] at this
-        exact this.trans (le_max_left _ _)
+      · have hm := hMg x hx
+        simp only [Pi.pow_apply, Real.norm_eq_abs] at hm
+        exact (le_abs_self _).trans (hm.trans (le_max_left _ _))
       · have h0 : gradVec ζ x = 0 := by
           ext i; unfold gradVec partialDeriv
           rw [image_eq_zero_of_notMem_tsupport fun hm ↦ hx (tsupport_fderiv_subset ℝ hm)]; simp
-        rw [h0]; simp [euclNormSq, le_max_right]
+        rw [h0]; simp [euclNormSq, Cg]
     have hzero_hk : ∀ k, ∀ x ∉ tsupport ζ, hk k x = 0 := fun k x hx ↦ by
       have h0 : gradVec ζ x = 0 := by
         ext i; unfold gradVec partialDeriv
@@ -2771,24 +2903,26 @@ theorem gns_p2_zeta_comp_weak {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : 
           refine (memLp_two_iff_integrable_sq
             ((hG.continuous.comp_aestronglyMeasurable (hu.u_meas.mono_set hζ_sub)).mul
               (continuous_partialDeriv hζ i).aestronglyMeasurable)).mpr ?_
-          refine (((integrableOn_const hζ_cs.isCompact.measure_lt_top.ne).add
+          refine (((integrableOn_const (C := 2 * G 0 ^ 2) hζ_cs.isCompact.measure_lt_top.ne).add
             (hu2.const_mul (2 * L ^ 2))).const_mul Cg).mono'
             (((hG.continuous.comp_aestronglyMeasurable (hu.u_meas.mono_set hζ_sub)).mul
               (continuous_partialDeriv hζ i).aestronglyMeasurable).pow 2)
             (Eventually.of_forall fun x ↦ by
-              rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _), mul_pow]
+              simp only [Pi.mul_apply, Real.norm_eq_abs]
+              rw [abs_of_nonneg (sq_nonneg _), mul_pow]
               have hfb : |G (u x)| ≤ |G 0| + L * |u x| := by
                 have := hLip_G (u x) 0; simp only [sub_zero] at this
                 linarith [abs_sub_abs_le_abs_sub (G (u x)) (G 0)]
               have hf2 : G (u x) ^ 2 ≤ 2 * G 0 ^ 2 + 2 * L ^ 2 * u x ^ 2 := by
-                nlinarith [sq_abs (G (u x)), sq_abs (G 0), sq_abs (u x), abs_nonneg (G 0),
-                  abs_nonneg (u x), sq_nonneg (|G 0| - L * |u x|)]
+                have hsq : G (u x) ^ 2 ≤ (|G 0| + L * |u x|) ^ 2 := by
+                  rw [← sq_abs (G (u x))]; exact pow_le_pow_left₀ (abs_nonneg _) hfb 2
+                nlinarith [sq_abs (G 0), sq_abs (u x), sq_nonneg (|G 0| - L * |u x|)]
               have hg2 : gradVec ζ x i ^ 2 ≤ Cg :=
                 (euclNormSq_le_sum_sq _ i).trans (hgradζ_bd x)
               calc G (u x) ^ 2 * gradVec ζ x i ^ 2
                   ≤ (2 * G 0 ^ 2 + 2 * L ^ 2 * u x ^ 2) * Cg :=
                     mul_le_mul hf2 hg2 (sq_nonneg _) (by positivity)
-                _ = _ := by ring)
+                _ = Cg * (2 * G 0 ^ 2 + 2 * L ^ 2 * u x ^ 2) := by ring)
             -- adjust const factor
         exact (h1.add (by
           refine (memLp_two_iff_integrable_sq
@@ -2801,11 +2935,12 @@ theorem gns_p2_zeta_comp_weak {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : 
               ((hG.continuous_deriv le_rfl).comp_aestronglyMeasurable
                 (hu.u_meas.mono_set hζ_sub))).mul ((hu.g_meas i).mono_set hζ_sub)).pow 2)
             (Eventually.of_forall fun x ↦ by
-              rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _), mul_pow, mul_pow]
+              simp only [Pi.mul_apply, Real.norm_eq_abs]
+              rw [abs_of_nonneg (sq_nonneg _), mul_pow, mul_pow]
               have hz2 : ζ x ^ 2 ≤ Cζ ^ 2 := by
-                have := hζ_bd x; nlinarith [sq_abs (ζ x), abs_nonneg (ζ x)]
+                rw [← sq_abs (ζ x)]; exact pow_le_pow_left₀ (abs_nonneg _) (hζ_bd x) 2
               have hd2 : deriv G (u x) ^ 2 ≤ L ^ 2 := by
-                have := hG' (u x); nlinarith [sq_abs (deriv G (u x)), abs_nonneg (deriv G (u x))]
+                rw [← sq_abs (deriv G (u x))]; exact pow_le_pow_left₀ (abs_nonneg _) (hG' (u x)) 2
               exact mul_le_mul_of_nonneg_right
                 (mul_le_mul hz2 hd2 (sq_nonneg _) (by positivity)) (sq_nonneg _))))
       have hhk_m : ∀ k, MemLp (fun x ↦ hk k x i) 2 (volume.restrict (tsupport ζ)) := fun k ↦ by
@@ -2816,7 +2951,8 @@ theorem gns_p2_zeta_comp_weak {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : 
         have hc : Continuous (fun x ↦ hk k x i) :=
           ((hG.continuous.comp (huk_c1 k).continuous).mul (continuous_partialDeriv hζ i)).add
             ((hζ.continuous.mul ((hG.continuous_deriv le_rfl).comp (huk_c1 k).continuous)).mul hg_c)
-        exact (memLp_two_iff_integrable_sq hc.aestronglyMeasurable).mpr ((hc.pow 2).continuousOn.integrableOn_compact hζ_cs.isCompact)
+        exact (memLp_two_iff_integrable_sq hc.aestronglyMeasurable).mpr
+          ((hc.pow 2).continuousOn.integrableOn_compact hζ_cs.isCompact)
       refine tendsto_integral_sq_of_sub_sq hhi_m hhk_m ?_
       have h1 : Tendsto (fun k ↦ ∫ x in tsupport ζ,
           ((G (uk k x) - G (u x)) * gradVec ζ x i) ^ 2) atTop (𝓝 0) :=
@@ -2874,11 +3010,14 @@ theorem gns_p2_zeta_comp_weak {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : 
               (Eventually.of_forall fun _ ↦ mul_nonneg (by positivity) (sq_nonneg _))).trans_eq
               (integral_const_mul _ _)))
           (by
-            have h := Tendsto.const_mul (Cζ ^ 2 * L ^ 2) ((hg_diff_lim i).comp (tendsto_add_atTop_nat N₀))
+            have h := Tendsto.const_mul (Cζ ^ 2 * L ^ 2)
+              ((hg_diff_lim i).comp (tendsto_add_atTop_nat N₀))
             simpa using h)
       have h3 : Tendsto (fun k ↦ ∫ x in tsupport ζ,
           (ζ x * (deriv G (uk k x) - deriv G (u x)) * g x i) ^ 2) atTop (𝓝 0) := by
         simpa only [integral_zero] using tendsto_integral_of_dominated_convergence
+          (F := fun k x ↦ (ζ x * (deriv G (uk k x) - deriv G (u x)) * g x i) ^ 2)
+          (f := fun _ ↦ (0 : ℝ))
           (fun x ↦ (4 * Cζ ^ 2 * L ^ 2) * g x i ^ 2)
           (fun k ↦ ((hζ.continuous.aestronglyMeasurable.mul
             (((hG.continuous_deriv le_rfl).comp (huk_c1 k).continuous).aestronglyMeasurable.sub
@@ -2982,11 +3121,16 @@ theorem gns_p2_zeta_comp_weak {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : 
               4 * (ζ x * deriv G (uk k x) * (gk k x i - g x i)) ^ 2 +
               4 * (ζ x * (deriv G (uk k x) - deriv G (u x)) * g x i) ^ 2) :=
             integral_mono hdi (((hi1.const_mul 2).add (hi2.const_mul 4)).add (hi3.const_mul 4)) hpt
-        _ = 2 * ∫ x in tsupport ζ, ((G (uk k x) - G (u x)) * gradVec ζ x i) ^ 2 +
-            4 * ∫ x in tsupport ζ, (ζ x * deriv G (uk k x) * (gk k x i - g x i)) ^ 2 +
-            4 * ∫ x in tsupport ζ, (ζ x * (deriv G (uk k x) - deriv G (u x)) * g x i) ^ 2 := by
-            rw [integral_add ((hi1.const_mul 2).add (hi2.const_mul 4)) (hi3.const_mul 4),
-              integral_add (hi1.const_mul 2) (hi2.const_mul 4),
+        _ = 2 * (∫ x in tsupport ζ, ((G (uk k x) - G (u x)) * gradVec ζ x i) ^ 2) +
+            4 * (∫ x in tsupport ζ, (ζ x * deriv G (uk k x) * (gk k x i - g x i)) ^ 2) +
+            4 * (∫ x in tsupport ζ,
+              (ζ x * (deriv G (uk k x) - deriv G (u x)) * g x i) ^ 2) := by
+            rw [integral_add (f := fun x ↦
+                  2 * ((G (uk k x) - G (u x)) * gradVec ζ x i) ^ 2 +
+                  4 * (ζ x * deriv G (uk k x) * (gk k x i - g x i)) ^ 2)
+                ((hi1.const_mul 2).add (hi2.const_mul 4)) (hi3.const_mul 4),
+              integral_add (f := fun x ↦ 2 * ((G (uk k x) - G (u x)) * gradVec ζ x i) ^ 2)
+                (hi1.const_mul 2) (hi2.const_mul 4),
               integral_const_mul, integral_const_mul, integral_const_mul]
     have hlint_eq_sum : ∀ (v : (Fin (n + 3) → ℝ) → (Fin (n + 3) → ℝ)),
         (∀ x ∉ tsupport ζ, v x = 0) →
@@ -3002,13 +3146,14 @@ theorem gns_p2_zeta_comp_weak {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : 
           exact hsum_i
         rw [← ofReal_integral_eq_lintegral_ofReal hfull
             (Eventually.of_forall fun _ ↦ euclNormSq_nonneg _),
-          ← setIntegral_eq_integral_of_forall_compl_eq_zero fun x hx ↦ by
+          ← setIntegral_eq_integral_of_forall_compl_eq_zero (s := tsupport ζ) fun x hx ↦ by
             simp [hv0 x hx, euclNormSq],
-          integral_finsetSum Finset.univ fun i _ ↦ hvi i]
+          show (∫ x in tsupport ζ, euclNormSq (v x)) = _ from
+            integral_finsetSum Finset.univ fun i _ ↦ hvi i]
     have h_l2 : ∀ i, IntegrableOn (fun x ↦ (h x i) ^ 2) (tsupport ζ) volume := fun i ↦ by
       have hu2 := hu.u_loc_l2 (tsupport ζ) hζ_sub hζ_cs.isCompact
       have hg2 := hu.g_loc_l2 i (tsupport ζ) hζ_sub hζ_cs.isCompact
-      refine ((((integrableOn_const hζ_cs.isCompact.measure_lt_top.ne).add
+      refine ((((integrableOn_const (C := 2 * G 0 ^ 2) hζ_cs.isCompact.measure_lt_top.ne).add
         (hu2.const_mul (2 * L ^ 2))).const_mul (2 * Cg)).add
         (hg2.const_mul (2 * Cζ ^ 2 * L ^ 2))).mono'
         (((hG.continuous.comp_aestronglyMeasurable (hu.u_meas.mono_set hζ_sub)).mul
@@ -3022,13 +3167,14 @@ theorem gns_p2_zeta_comp_weak {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : 
             have := hLip_G (u x) 0; simp only [sub_zero] at this
             linarith [abs_sub_abs_le_abs_sub (G (u x)) (G 0)]
           have hf2 : G (u x) ^ 2 ≤ 2 * G 0 ^ 2 + 2 * L ^ 2 * u x ^ 2 := by
-            nlinarith [sq_abs (G (u x)), sq_abs (G 0), sq_abs (u x), abs_nonneg (G 0),
-              abs_nonneg (u x), sq_nonneg (|G 0| - L * |u x|)]
+            have hsq : G (u x) ^ 2 ≤ (|G 0| + L * |u x|) ^ 2 := by
+              rw [← sq_abs (G (u x))]; exact pow_le_pow_left₀ (abs_nonneg _) hfb 2
+            nlinarith [sq_abs (G 0), sq_abs (u x), sq_nonneg (|G 0| - L * |u x|)]
           have hgζ : gradVec ζ x i ^ 2 ≤ Cg := (euclNormSq_le_sum_sq _ i).trans (hgradζ_bd x)
           have hz2 : ζ x ^ 2 ≤ Cζ ^ 2 := by
-            have := hζ_bd x; nlinarith [sq_abs (ζ x), abs_nonneg (ζ x)]
+            rw [← sq_abs (ζ x)]; exact pow_le_pow_left₀ (abs_nonneg _) (hζ_bd x) 2
           have hd2 : deriv G (u x) ^ 2 ≤ L ^ 2 := by
-            have := hG' (u x); nlinarith [sq_abs (deriv G (u x)), abs_nonneg (deriv G (u x))]
+            rw [← sq_abs (deriv G (u x))]; exact pow_le_pow_left₀ (abs_nonneg _) (hG' (u x)) 2
           dsimp only [h, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
           have h1 : (G (u x) * gradVec ζ x i) ^ 2 ≤ (2 * G 0 ^ 2 + 2 * L ^ 2 * u x ^ 2) * Cg := by
             rw [mul_pow]; exact mul_le_mul hf2 hgζ (sq_nonneg _) (by positivity)
@@ -3046,8 +3192,8 @@ theorem gns_p2_zeta_comp_weak {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : 
         ((hζ.continuous.mul ((hG.continuous_deriv le_rfl).comp (huk_c1 k).continuous)).mul hg_c)
         ).pow 2).continuousOn.integrableOn_compact hζ_cs.isCompact
     rw [hlint_eq_sum h hzero_h h_l2]
-    simpa only [hlint_eq_sum (hk _) (hzero_hk _) (hk_l2 _)] using
-      ENNReal.continuous_ofReal.continuousAt.tendsto.comp hsum_lim
+    have hlim' := ENNReal.continuous_ofReal.continuousAt.tendsto.comp hsum_lim
+    exact hlim'.congr fun k ↦ (hlint_eq_sum (hk k) (hzero_hk k) (hk_l2 k)).symm
   have h1_fatou : ∫⁻ x, ENNReal.ofReal (|ζ x * G (u x)| ^ pstar) ≤
       liminf (fun k ↦ ∫⁻ x, ENNReal.ofReal (|wk k x| ^ pstar)) atTop := by
     have hae : ∀ᵐ x ∂volume,
@@ -3101,6 +3247,10 @@ theorem gns_p2_zeta_comp_weak {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : 
   rwa [← ENNReal.rpow_mul, show (pstar / 2) * (2 / pstar) = 1 by field_simp [hpstar_pos.ne'],
     ENNReal.rpow_one] at this
 
+-- Elaborates full mollifier-DCT weak Poincaré–Wirtinger estimate in one theorem.
+-- Elaborates full mollifier-DCT weak Poincaré-Wirtinger estimate.
+set_option maxHeartbeats 800000 in
+-- Higher maxHeartbeats required for large mollifier-DCT elaboration.
 /-- **Weak Poincaré–Wirtinger inequality on an axis-aligned box `Q = pwBox a b ⊆ Ω`**
 for `G(u)` with `u ∈ W^{1,2}_loc(Ω)` and globally Lipschitz `C¹` `G : ℝ → ℝ`
 (dimension-free constant `M² / 2` inherited from `poincare_wirtinger_box_l2`!). -/
@@ -3119,10 +3269,11 @@ theorem poincare_wirtinger_box_weak {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : 
   intro Q avg
   let Qcl : Set (Fin d → ℝ) := Set.univ.pi fun i ↦ Icc (a i) (b i)
   have hQcl_comp : IsCompact Qcl := isCompact_univ_pi fun i ↦ isCompact_Icc
-  have hQ_sub_Qcl : Q ⊆ Qcl := fun x hx i _ ↦ Ioo_subset_Icc_self (hx i)
+  have hQ_sub_Qcl : Q ⊆ Qcl := fun x hx i _ ↦ Ioc_subset_Icc_self (hx i (Set.mem_univ i))
   have hQ_meas : MeasurableSet Q :=
-    MeasurableSet.univ_pi fun _ ↦ measurableSet_Ioo
+    MeasurableSet.univ_pi fun _ ↦ measurableSet_Ioc
   have hQ_lt : volume Q < ⊤ := lt_of_le_of_lt (measure_mono hQ_sub_Qcl) hQcl_comp.measure_lt_top
+  have : IsFiniteMeasure (volume.restrict Q) := ⟨by simpa using hQ_lt⟩
   -- Thicken `Qcl` slightly inside open `Ω`.
   have hdist : ∃ δ₀ > 0, ∀ x ∈ Qcl, Metric.closedBall x δ₀ ⊆ Ω := by
     by_cases hne : Qcl.Nonempty
@@ -3131,10 +3282,11 @@ theorem poincare_wirtinger_box_weak {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : 
         exact ⟨r / 2, by linarith, by simpa [show 2 * (r / 2) = r by ring] using hs⟩
       choose r hr_pos hr_sub using hex
       classical
-      obtain ⟨S, _, hScov⟩ := hQcl_comp.elim_finite_subcover
+      obtain ⟨S, hScov⟩ := hQcl_comp.elim_finite_subcover
         (fun x ↦ if hx : x ∈ Qcl then Metric.ball x (r x hx) else ∅)
         (fun x ↦ by by_cases hx : x ∈ Qcl <;> simp [hx, Metric.isOpen_ball])
-        (fun x hx ↦ Set.mem_iUnion₂.mpr ⟨x, hx, by simp [hx, Metric.mem_ball_self, half_pos (hr_pos x hx)]⟩)
+        (fun x hx ↦ Set.mem_iUnion.mpr ⟨x, by
+          simp only [hx, ↓reduceDIte]; exact Metric.mem_ball_self (hr_pos x hx)⟩)
       let S' : Finset (Fin d → ℝ) := S.filter (· ∈ Qcl)
       have hS'ne : S'.Nonempty := by
         obtain ⟨x, hx⟩ := hne
@@ -3146,7 +3298,7 @@ theorem poincare_wirtinger_box_weak {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : 
         (fun y ↦ if hy : y ∈ Qcl then r y hy else 1) hS'ne
       let δ₀ : ℝ := if hy : y₀ ∈ Qcl then r y₀ hy else 1
       have hδ₀_pos : 0 < δ₀ := by
-        dsimp [δ₀]; rw [dif_pos (Finset.mem_filter.mp hy₀).2]; exact hr_pos _ _
+        dsimp [δ₀]; rw [dite_eq_left (Finset.mem_filter.mp hy₀).2]; exact hr_pos _ _
       refine ⟨δ₀ / 2, by linarith, fun x hx z hz ↦ ?_⟩
       obtain ⟨y, hyS, hyx⟩ := Set.mem_iUnion₂.mp (hScov hx)
       split_ifs at hyx with hy
@@ -3154,14 +3306,17 @@ theorem poincare_wirtinger_box_weak {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : 
           simpa [δ₀, hy] using hmin y (Finset.mem_filter.mpr ⟨hyS, hy⟩)
         exact hr_sub y hy (by
           calc dist z y ≤ dist z x + dist x y := dist_triangle z x y
-            _ ≤ δ₀ / 2 + dist x y := add_le_add_right (Metric.mem_closedBall.mp hz) _
+            _ ≤ δ₀ / 2 + dist x y := add_le_add_left (Metric.mem_closedBall.mp hz) _
             _ < r y hy + r y hy := by linarith [Metric.mem_ball.mp hyx]
             _ = 2 * r y hy := by ring)
       · exact hyx.elim
     · exact ⟨1, one_pos, fun x hx ↦ (hne ⟨x, hx⟩).elim⟩
   obtain ⟨δ₀, hδ₀_pos, hδ₀_sub⟩ := hdist
   let K : Set (Fin d → ℝ) := Set.image2 (· + ·) Qcl (Metric.closedBall (0 : Fin d → ℝ) δ₀)
-  have hK_comp : IsCompact K := by simpa [Set.image2] using (hQcl_comp.prod (isCompact_closedBall (0 : Fin d → ℝ) δ₀)).image continuous_add
+  have hK_comp : IsCompact K := by
+    change IsCompact (Set.image2 (· + ·) Qcl (Metric.closedBall (0 : Fin d → ℝ) δ₀))
+    rw [← Set.image_prod]
+    exact (hQcl_comp.prod (isCompact_closedBall (0 : Fin d → ℝ) δ₀)).image continuous_add
   have hK_sub : K ⊆ Ω := by
     rintro z ⟨x, hx, w, hw, rfl⟩
     exact hδ₀_sub x hx (by simpa [Metric.mem_closedBall, dist_eq_norm] using hw)
@@ -3209,57 +3364,66 @@ theorem poincare_wirtinger_box_weak {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : 
         (∀ j : Fin d, x j ∈ Icc (a j) (b j)) →
         HasDerivWithinAt (fun s ↦ wk k (Function.update x i s)) (duk i x) (Icc (a i) (b i)) (x i) :=
       fun i x hx ↦ by
-        have hupd : HasFDerivAt (fun t : ℝ ↦ Function.update x i t)
-            (ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) (Pi.single i (1 : ℝ))) (x i) := by
-          rw [hasFDerivAt_pi]; intro j
+        have hupd : HasDerivAt (fun t : ℝ ↦ Function.update x i t) (Pi.single i (1 : ℝ)) (x i) := by
+          rw [hasDerivAt_pi]; intro j
           by_cases hj : j = i
-          · subst hj; simpa [Function.update_self] using (hasFDerivAt_id (x j))
+          · subst hj; simp only [Function.update_self, Pi.single_eq_same]
+            exact hasDerivAt_id (x j)
           · simpa [Function.update_of_ne hj, Pi.single_eq_of_ne hj] using
-              (hasFDerivAt_const (x j) (x i))
-        have hcomp := ((hG.comp (huk_c1 k)).differentiable le_rfl x).hasFDerivAt.comp (x i)
-          (by simpa [Function.update_eq_self] using hupd)
-        have hd := hcomp.hasDerivAt
+              (hasDerivAt_const (x i) (x j))
+        have hfx : Function.update x i (x i) = x := Function.update_eq_self i x
+        have hf0 : HasFDerivAt (G ∘ uk k) (fderiv ℝ (G ∘ uk k) x) (Function.update x i (x i)) := by
+          rw [hfx]; exact ((hG.comp (huk_c1 k)).differentiable one_ne_zero x).hasFDerivAt
+        have hd := hf0.comp_hasDerivAt (x i) hupd
         have hval : fderiv ℝ (G ∘ uk k) x (Pi.single i 1) = duk i x := by
           have h1 := (hG.differentiable one_ne_zero (uk k x)).hasDerivAt.comp_hasFDerivAt x
             ((huk_c1 k).differentiable one_ne_zero x).hasFDerivAt
-          rw [h1.fderiv]; simp only [ContinuousLinearMap.comp_apply,
-            ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.one_apply, smul_eq_mul, duk]
+          rw [h1.fderiv]; simp only [duk]
           change deriv G (uk k x) * partialDeriv (uk k) i x = _
           have := congrFun (huk_grad k x (fun j _ ↦ hx j)) i
           dsimp [gradVec] at this; rw [this]
-        have : HasDerivAt (fun s ↦ wk k (Function.update x i s)) (duk i x) (x i) := by
-          simpa [Function.comp, Function.update_eq_self, hval, wk] using hd
+        have : HasDerivAt (fun s ↦ wk k (Function.update x i s)) (duk i x) (x i) :=
+          hd.congr_deriv hval
         exact this.hasDerivWithinAt
     have h := poincare_wirtinger_box_l2 hab hM hM_nn (hG.continuous.comp (huk_c1
       k).continuous).continuousOn
       hdu_c hderiv
     refine h.trans_eq ?_
     congr 1; refine integral_congr_ae (Eventually.of_forall fun x ↦ ?_)
-    dsimp only [duk, euclNormSq]; rw [Finset.mul_sum]
+    dsimp only [duk, euclNormSq]
+    rw [Finset.mul_sum]
     exact Finset.sum_congr rfl fun i _ ↦ by ring
   -- Pass `k → ∞` on both LHS and RHS in `L²(Q)`!
   have hLip_G : ∀ s t : ℝ, |G s - G t| ≤ L * |s - t| := fun s t ↦ by
     have hlip : LipschitzWith ⟨L, hL_nn⟩ G :=
       lipschitzWith_of_nnnorm_deriv_le (hG.differentiable one_ne_zero) fun r ↦ by
-        exact_mod_cast (by simpa [Real.norm_eq_abs] using hG' r)
-    simpa [Real.dist_eq, NNReal.coe_mk] using hlip.dist_le_mul s t
+        change ‖deriv G r‖ ≤ L; simpa [Real.norm_eq_abs] using hG' r
+    have h := hlip.dist_le_mul s t
+    rw [Real.dist_eq, Real.dist_eq] at h
+    exact h
   have hQ_subΩ : Q ⊆ Ω := hQ_sub_Qcl.trans hcl_sub
   have hw_l2 : MemLp (fun x ↦ G (u x)) 2 (volume.restrict Q) := by
     refine (memLp_two_iff_integrable_sq
       (hG.continuous.comp_aestronglyMeasurable (hu.u_meas.mono_set hQ_subΩ))).mpr ?_
     have hu2 := (hu.u_loc_l2 Qcl hcl_sub hQcl_comp).mono_set hQ_sub_Qcl
-    refine ((integrableOn_const hQ_lt.ne).add (hu2.const_mul (2 * L ^ 2))).mono'
+    refine ((integrableOn_const (C := 2 * G 0 ^ 2) hQ_lt.ne).add (hu2.const_mul (2 * L ^ 2))).mono'
       ((hG.continuous.comp_aestronglyMeasurable (hu.u_meas.mono_set hQ_subΩ)).pow 2)
       (Eventually.of_forall fun x ↦ by
         rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]
         have hfb : |G (u x)| ≤ |G 0| + L * |u x| := by
           have := hLip_G (u x) 0; simp only [sub_zero] at this
           linarith [abs_sub_abs_le_abs_sub (G (u x)) (G 0)]
-        nlinarith [sq_abs (G (u x)), sq_abs (G 0), sq_abs (u x), abs_nonneg (G 0),
-          abs_nonneg (u x), sq_nonneg (|G 0| - L * |u x|)])
-  have hwk_l2 : ∀ k, MemLp (wk k) 2 (volume.restrict Q) := fun k ↦
-    ((hG.continuous.comp (huk_c1 k).continuous).continuousOn.memLp_of_isCompact
-      hQcl_comp (by norm_num)).mono_measure (Measure.restrict_mono hQ_sub_Qcl le_rfl)
+        have hsq : G (u x) ^ 2 ≤ (|G 0| + L * |u x|) ^ 2 := by
+          rw [← sq_abs (G (u x))]; exact pow_le_pow_left₀ (abs_nonneg _) hfb 2
+        calc G (u x) ^ 2 ≤ (|G 0| + L * |u x|) ^ 2 := hsq
+          _ ≤ 2 * (|G 0|) ^ 2 + 2 * (L * |u x|) ^ 2 := by
+              nlinarith [sq_nonneg (|G 0| - L * |u x|)]
+          _ = 2 * G 0 ^ 2 + 2 * L ^ 2 * u x ^ 2 := by
+              rw [sq_abs, mul_pow, sq_abs]; ring)
+  have hwk_l2 : ∀ k, MemLp (wk k) 2 (volume.restrict Q) := fun k ↦ by
+    have hc : Continuous (wk k) := hG.continuous.comp (huk_c1 k).continuous
+    exact (memLp_two_iff_integrable_sq hc.aestronglyMeasurable).mpr
+      (((hc.pow 2).continuousOn.integrableOn_compact hQcl_comp).mono_set hQ_sub_Qcl)
   have hwk_sub : Tendsto (fun k ↦ ∫ x in Q, (wk k x - G (u x)) ^ 2) atTop (𝓝 0) :=
     squeeze_zero (fun _ ↦ integral_nonneg fun _ ↦ sq_nonneg _) (fun k ↦ by
       have hdom := ((hu_diff_i (k + N₀)).const_mul (L ^ 2)).integrableOn (s := Q)
@@ -3300,7 +3464,8 @@ theorem poincare_wirtinger_box_weak {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : 
                 ≤ ∫ x in Q, |wk k x - G (u x)| := abs_integral_le_integral_abs
               _ ≤ ∫ x in Q, (s / 2 + (1 / (2 * s)) * (wk k x - G (u x)) ^ 2) := by
                   refine integral_mono (hwi.sub hgi).abs
-                    ((integrableOn_const hQ_lt.ne).add (hsq_i.const_mul _)) fun x ↦ ?_
+                    ((integrableOn_const (C := s / 2) (s := Q) hQ_lt.ne).add
+                      (hsq_i.const_mul _)) fun x ↦ ?_
                   have h0 := sq_nonneg (s - |wk k x - G (u x)|)
                   have hm := mul_le_mul_of_nonneg_left h0 (inv_nonneg.mpr (by linarith : 0 ≤ 2 * s))
                   have heq : (2 * s)⁻¹ * (s - |wk k x - G (u x)|) ^ 2 =
@@ -3309,10 +3474,11 @@ theorem poincare_wirtinger_box_weak {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : 
                   linarith
               _ = (s / 2) * (volume Q).toReal +
                     (1 / (2 * s)) * ∫ x in Q, (wk k x - G (u x)) ^ 2 := by
-                  rw [integral_add (integrableOn_const hQ_lt.ne) (hsq_i.const_mul _),
-                    integral_const, smul_eq_mul, mul_comm (volume Q).toReal,
-                    integral_const_mul]
-                  simp [Measure.real]
+                  have hadd := integral_add (f := fun _ ↦ s / 2)
+                    (g := fun x ↦ (1 / (2 * s)) * (wk k x - G (u x)) ^ 2)
+                    (integrableOn_const (C := s / 2) (s := Q) hQ_lt.ne) (hsq_i.const_mul _)
+                  rw [hadd, integral_const, smul_eq_mul, integral_const_mul]
+                  simp only [Measure.real, Measure.restrict_apply_univ]; ring
         by_cases h0 : ∫ x in Q, (wk k x - G (u x)) ^ 2 = 0
         · rw [h0, Real.sqrt_zero, mul_zero]
           refine le_of_forall_pos_le_add fun δ hδ ↦ ?_
@@ -3321,8 +3487,10 @@ theorem poincare_wirtinger_box_weak {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : 
           have hle : δ / ((volume Q).toReal + 1) / 2 * (volume Q).toReal ≤ δ := by
             calc δ / ((volume Q).toReal + 1) / 2 * (volume Q).toReal
                 ≤ δ * ((volume Q).toReal / ((volume Q).toReal + 1)) := by
-                  have : 0 ≤ (volume Q).toReal := ENNReal.toReal_nonneg
-                  ring_nf; linarith
+                  have hnn : 0 ≤ δ * ((volume Q).toReal / ((volume Q).toReal + 1)) := by positivity
+                  have heq : δ / ((volume Q).toReal + 1) / 2 * (volume Q).toReal =
+                      δ * ((volume Q).toReal / ((volume Q).toReal + 1)) / 2 := by ring
+                  linarith
               _ ≤ δ * 1 := mul_le_mul_of_nonneg_left
                   ((div_le_one hvol_pos).mpr (by linarith)) hδ.le
               _ = δ := mul_one _
@@ -3334,7 +3502,7 @@ theorem poincare_wirtinger_box_weak {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : 
               div_pos (lt_of_le_of_ne (integral_nonneg fun _ ↦ sq_nonneg _) (Ne.symm h0)) hδ
             have := ht _ hs; rw [hv, mul_zero, zero_add] at this
             have heq : 1 / (2 * ((∫ x in Q, (wk k x - G (u x)) ^ 2) / δ)) *
-                ∫ x in Q, (wk k x - G (u x)) ^ 2 = δ / 2 := by field_simp [h0, hδ.ne']; ring
+                ∫ x in Q, (wk k x - G (u x)) ^ 2 = δ / 2 := by field_simp [h0, hδ.ne']
             linarith
           · have hv_p : 0 < (volume Q).toReal := lt_of_le_of_ne ENNReal.toReal_nonneg (Ne.symm hv)
             have hi_p : 0 < ∫ x in Q, (wk k x - G (u x)) ^ 2 :=
@@ -3363,21 +3531,23 @@ theorem poincare_wirtinger_box_weak {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : 
         have h1 := (memLp_two_iff_integrable_sq ((hwk_l2 k).sub hw_l2).aestronglyMeasurable).mp
           ((hwk_l2 k).sub hw_l2)
         have h2 : IntegrableOn (fun _ : Fin d → ℝ ↦ (avgk k - avg) ^ 2) Q volume :=
-          integrableOn_const hQ_lt.ne
+          integrableOn_const (C := (avgk k - avg) ^ 2) hQ_lt.ne
         have hpt : ∀ x, ((wk k x - avgk k) - (G (u x) - avg)) ^ 2 ≤
             2 * (wk k x - G (u x)) ^ 2 + 2 * (avgk k - avg) ^ 2 := fun x ↦ by
           nlinarith [sq_nonneg ((wk k x - G (u x)) + (avgk k - avg))]
         have hi := (memLp_two_iff_integrable_sq
-          (((hwk_l2 k).sub (memLp_const _)).sub (hw_l2.sub (memLp_const
-            _))).aestronglyMeasurable).mp
-          (((hwk_l2 k).sub (memLp_const _)).sub (hw_l2.sub (memLp_const _)))
+          (((hwk_l2 k).sub (memLp_const (avgk k))).sub
+            (hw_l2.sub (memLp_const avg))).aestronglyMeasurable).mp
+          (((hwk_l2 k).sub (memLp_const (avgk k))).sub (hw_l2.sub (memLp_const avg)))
         calc ∫ x in Q, ((wk k x - avgk k) - (G (u x) - avg)) ^ 2
             ≤ ∫ x in Q, (2 * (wk k x - G (u x)) ^ 2 + 2 * (avgk k - avg) ^ 2) :=
               integral_mono hi ((h1.const_mul 2).add (h2.const_mul 2)) hpt
-          _ = 2 * ∫ x in Q, (wk k x - G (u x)) ^ 2 +
+          _ = 2 * (∫ x in Q, (wk k x - G (u x)) ^ 2) +
               2 * (avgk k - avg) ^ 2 * (volume Q).toReal := by
-              rw [integral_add (h1.const_mul 2) (h2.const_mul 2), integral_const_mul,
-                integral_const, smul_eq_mul]; simp [Measure.real]; ring)
+              have hadd := integral_add (f := fun x ↦ 2 * (wk k x - G (u x)) ^ 2)
+                (g := fun _ ↦ 2 * (avgk k - avg) ^ 2) (h1.const_mul 2) (h2.const_mul 2)
+              rw [hadd, integral_const_mul, integral_const, smul_eq_mul]
+              simp only [Measure.real, Measure.restrict_apply_univ]; ring)
         (by
           have h0 : Tendsto (fun k ↦ 2 * (avgk k - avg) ^ 2 * (volume Q).toReal) atTop (𝓝 0) := by
             simpa using (((havg_lim.sub_const avg).pow 2).const_mul 2).mul_const (volume Q).toReal
@@ -3399,19 +3569,23 @@ theorem poincare_wirtinger_box_weak {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : 
           ((((hG.continuous_deriv le_rfl).comp_aestronglyMeasurable
             (hu.u_meas.mono_set hQ_subΩ)).mul ((hu.g_meas i).mono_set hQ_subΩ)).pow 2)
           (Eventually.of_forall fun x ↦ by
-            rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _), mul_pow]
-            have hd := hG' (u x)
+            simp only [Pi.mul_apply, Real.norm_eq_abs]
+            rw [abs_of_nonneg (sq_nonneg _), mul_pow]
             exact mul_le_mul_of_nonneg_right
-              (by nlinarith [sq_abs (deriv G (u x)), abs_nonneg (deriv G (u x))]) (sq_nonneg _))
+              (by
+                rw [← sq_abs (deriv G (u x))]
+                exact pow_le_pow_left₀ (abs_nonneg _) (hG' (u x)) 2)
+              (sq_nonneg _))
       have hki : ∀ k, MemLp (fun x ↦ deriv G (uk k x) * gk k x i) 2 (volume.restrict Q) := fun k ↦
         by
         have hgc : Continuous (fun x ↦ gk k x i) :=
           (molConv_contDiff (hε_pos (k + N₀))
             (((hu.g_loc_l1 hK_sub hK_comp i).integrable_indicator
               hK_comp.measurableSet).locallyIntegrable)).continuous
-        exact ((((hG.continuous_deriv le_rfl).comp (huk_c1 k).continuous).mul hgc).continuousOn
-          |>.memLp_of_isCompact hQcl_comp (by norm_num)).mono_measure
-          (Measure.restrict_mono hQ_sub_Qcl le_rfl)
+        have hc : Continuous (fun x ↦ deriv G (uk k x) * gk k x i) :=
+          ((hG.continuous_deriv le_rfl).comp (huk_c1 k).continuous).mul hgc
+        exact (memLp_two_iff_integrable_sq hc.aestronglyMeasurable).mpr
+          (((hc.pow 2).continuousOn.integrableOn_compact hQcl_comp).mono_set hQ_sub_Qcl)
       refine tendsto_integral_sq_of_sub_sq hli hki ?_
       have ha : Tendsto (fun k ↦ ∫ x in Q, (deriv G (uk k x) * (gk k x i - g x i)) ^ 2)
           atTop (𝓝 0) :=
@@ -3441,6 +3615,8 @@ theorem poincare_wirtinger_box_weak {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : 
       have hb : Tendsto (fun k ↦ ∫ x in Q, ((deriv G (uk k x) - deriv G (u x)) * g x i) ^ 2)
           atTop (𝓝 0) := by
         simpa only [integral_zero] using tendsto_integral_of_dominated_convergence
+          (F := fun k x ↦ ((deriv G (uk k x) - deriv G (u x)) * g x i) ^ 2)
+          (f := fun _ ↦ (0 : ℝ))
           (fun x ↦ (4 * L ^ 2) * g x i ^ 2)
           (fun k ↦ ((((hG.continuous_deriv le_rfl).comp (huk_c1
             k).continuous).aestronglyMeasurable.sub
@@ -3452,8 +3628,10 @@ theorem poincare_wirtinger_box_weak {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : 
             have h1 := hG' (uk k x); have h2 := hG' (u x)
             have := (abs_sub (deriv G (uk k x)) (deriv G (u x))).trans (add_le_add h1 h2)
             exact mul_le_mul_of_nonneg_right
-              (by nlinarith [sq_abs (deriv G (uk k x) - deriv G (u x)),
-                abs_nonneg (deriv G (uk k x) - deriv G (u x))]) (sq_nonneg _))
+              (by
+                have hsq : (deriv G (uk k x) - deriv G (u x)) ^ 2 ≤ (2 * L) ^ 2 := by
+                  rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) (by linarith) 2
+                linarith [hsq]) (sq_nonneg _))
           (by
             filter_upwards [ae_restrict_of_ae_restrict_of_subset hQ_subK hu_ae] with x hx
             have ht := (hG.continuous_deriv le_rfl).continuousAt.tendsto.comp
@@ -3501,8 +3679,8 @@ theorem poincare_wirtinger_box_weak {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : 
                     (deriv G (uk k x) - deriv G (u x)) * g x i := by ring
               rw [this]; nlinarith [sq_nonneg (deriv G (uk k x) * (gk k x i - g x i) -
                 (deriv G (uk k x) - deriv G (u x)) * g x i)]
-        _ = 2 * ∫ x in Q, (deriv G (uk k x) * (gk k x i - g x i)) ^ 2 +
-            2 * ∫ x in Q, ((deriv G (uk k x) - deriv G (u x)) * g x i) ^ 2 := by
+        _ = 2 * (∫ x in Q, (deriv G (uk k x) * (gk k x i - g x i)) ^ 2) +
+            2 * (∫ x in Q, ((deriv G (uk k x) - deriv G (u x)) * g x i) ^ 2) := by
             rw [integral_add (h1.const_mul 2) (h2.const_mul 2),
               integral_const_mul, integral_const_mul]
     have hrew_k : ∀ k, (∑ i : Fin d, ∫ x in Q, (deriv G (uk k x) * gk k x i) ^ 2) =
@@ -3513,9 +3691,9 @@ theorem poincare_wirtinger_box_weak {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : 
             (((hu.g_loc_l1 hK_sub hK_comp i).integrable_indicator
               hK_comp.measurableSet).locallyIntegrable)).continuous
         exact ((((hG.continuous_deriv le_rfl).comp (huk_c1 k).continuous).mul hgc).pow 2
-          ).continuousOn.integrableOn_compact hQcl_comp |>.mono_set hQ_sub_Qcl]
+          |>.continuousOn.integrableOn_compact hQcl_comp).mono_set hQ_sub_Qcl]
       refine integral_congr_ae (Eventually.of_forall fun x ↦ ?_)
-      unfold euclNormSq; rw [Finset.mul_sum]
+      dsimp only [euclNormSq]; rw [Finset.mul_sum]
       exact Finset.sum_congr rfl fun i _ ↦ by ring
     have hrew : (∑ i : Fin d, ∫ x in Q, (deriv G (u x) * g x i) ^ 2) =
         ∫ x in Q, deriv G (u x) ^ 2 * euclNormSq (g x) := by
@@ -3529,7 +3707,7 @@ theorem poincare_wirtinger_box_weak {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : 
             exact mul_le_mul_of_nonneg_right
               (by nlinarith [sq_abs (deriv G (u x)), abs_nonneg (deriv G (u x))]) (sq_nonneg _))]
       refine integral_congr_ae (Eventually.of_forall fun x ↦ ?_)
-      unfold euclNormSq; rw [Finset.mul_sum]
+      dsimp only [euclNormSq]; rw [Finset.mul_sum]
       exact Finset.sum_congr rfl fun i _ ↦ by ring
     simpa only [hrew_k, hrew] using hsum_lim
   exact le_of_tendsto_of_tendsto hlhs_lim (hrhs_lim.const_mul (M ^ 2 / 2))
@@ -3541,6 +3719,23 @@ end WeakCalculus
 
 section WeakCaccioppoli
 
+private lemma setLIntegral_eq_of_compl_zero {α : Type*} [MeasurableSpace α] {μ : Measure α}
+    {s : Set α} {f : α → ℝ≥0∞} (_hs : MeasurableSet s) (hf : ∀ x ∉ s, f x = 0) :
+    ∫⁻ x in s, f x ∂μ = ∫⁻ x, f x ∂μ :=
+  setLIntegral_eq_of_support_subset fun x hx ↦ by_contra fun hn ↦ hx (hf x hn)
+
+private lemma lintegral_comp_smul' {d : ℕ} (f : (Fin d → ℝ) → ℝ≥0∞) {s : ℝ} (hs : s ≠ 0) :
+    ∫⁻ x, f (s • x) ∂volume = ENNReal.ofReal (abs (s ^ d)⁻¹) * ∫⁻ y, f y ∂volume := by
+  let e : (Fin d → ℝ) ≃ᵐ (Fin d → ℝ) := (Homeomorph.smulOfNeZero s hs).toMeasurableEquiv
+  have hmap : Measure.map e volume =
+      ENNReal.ofReal (abs (s ^ d)⁻¹) • (volume : Measure (Fin d → ℝ)) := by
+    simpa [e, Module.finrank_fin_fun] using
+      Measure.map_addHaar_smul (volume : Measure (Fin d → ℝ)) hs
+  calc ∫⁻ x, f (s • x) ∂volume
+      = ∫⁻ y, f y ∂(Measure.map e volume) := (lintegral_map_equiv f e).symm
+    _ = ENNReal.ofReal (abs (s ^ d)⁻¹) * ∫⁻ y, f y ∂volume := by
+        rw [hmap, lintegral_smul_measure, smul_eq_mul]
+
 /-- Smooth `C¹(ℝ)` lower clamp: equals `t` for `δ ≤ t`, stays strictly in `(δ / 2, δ)` for
 `t < δ`, with derivative in `(0, 1]` everywhere. -/
 def posClamp (δ t : ℝ) : ℝ :=
@@ -3550,7 +3745,7 @@ def posClampDeriv (δ t : ℝ) : ℝ :=
   if δ ≤ t then 1 else Real.exp (2 * (t - δ) / δ)
 
 lemma posClamp_eq_self {δ t : ℝ} (h : δ ≤ t) : posClamp δ t = t := by
-  unfold posClamp; rw [if_pos h]
+  unfold posClamp; rw [ite_eq_left h]
 
 lemma posClamp_gt_half {δ : ℝ} (hδ : 0 < δ) (t : ℝ) : δ / 2 < posClamp δ t := by
   unfold posClamp; split_ifs with h
@@ -3573,24 +3768,28 @@ lemma hasDerivAt_posClamp {δ : ℝ} (hδ : 0 < δ) (t : ℝ) :
     HasDerivAt (posClamp δ) (posClampDeriv δ t) t := by
   unfold posClamp posClampDeriv
   rcases lt_trichotomy t δ with hlt | rfl | hgt
-  · rw [if_neg (not_le_of_gt hlt), if_neg (not_le_of_gt hlt)]
+  · rw [ite_eq_right (not_le_of_gt hlt)]
     have hnh : (fun s ↦ if δ ≤ s then s else δ - (δ / 2) * (1 - Real.exp (2 * (s - δ) / δ))) =ᶠ[𝓝 t]
         fun s ↦ δ - (δ / 2) * (1 - Real.exp (2 * (s - δ) / δ)) :=
-      Filter.eventually_of_mem (Iio_mem_nhds hlt) fun s hs ↦ if_neg (not_le_of_gt hs)
+      Filter.eventually_of_mem (Iio_mem_nhds hlt) fun s hs ↦ ite_eq_right (not_le_of_gt hs)
     refine HasDerivAt.congr_of_eventuallyEq ?_ hnh
     have hin : HasDerivAt (fun s : ℝ ↦ 2 * (s - δ) / δ) (2 / δ) t := by
-      simpa [mul_div_assoc] using ((hasDerivAt_id t).sub_const δ).const_mul (2 / δ)
+      have h := (((hasDerivAt_id t).sub_const δ).const_mul (2 / δ))
+      refine (h.congr_of_eventuallyEq (Eventually.of_forall fun s ↦ by
+        dsimp [id]; ring)).congr_deriv (by ring)
     have h1 := ((hasDerivAt_const t (1 : ℝ)).sub hin.exp).const_mul (δ / 2)
     have h2 := (hasDerivAt_const t δ).sub h1
     convert h2 using 1; field_simp [hδ.ne']; ring
-  · rw [if_pos le_rfl, if_pos le_rfl, show Real.exp (2 * (t - t) / t) = 1 by simp] |> fun _ ↦ ?_
+  · rw [ite_eq_left le_rfl]
     have hright : HasDerivWithinAt (fun s ↦ if t ≤ s then s else
         t - (t / 2) * (1 - Real.exp (2 * (s - t) / t))) 1 (Ici t) t :=
-      (hasDerivAt_id t).hasDerivWithinAt.congr (fun s hs ↦ if_pos hs) (if_pos le_rfl)
+      (hasDerivAt_id t).hasDerivWithinAt.congr (fun s hs ↦ ite_eq_left hs) (ite_eq_left le_rfl)
     have hleft : HasDerivWithinAt (fun s ↦ if t ≤ s then s else
         t - (t / 2) * (1 - Real.exp (2 * (s - t) / t))) 1 (Iic t) t := by
       have hin : HasDerivAt (fun s : ℝ ↦ 2 * (s - t) / t) (2 / t) t := by
-        simpa [mul_div_assoc] using ((hasDerivAt_id t).sub_const t).const_mul (2 / t)
+        have h := (((hasDerivAt_id t).sub_const t).const_mul (2 / t))
+        refine (h.congr_of_eventuallyEq (Eventually.of_forall fun s ↦ by
+          dsimp [id]; ring)).congr_deriv (by ring)
       have hd : HasDerivAt (fun s ↦ t - (t / 2) * (1 - Real.exp (2 * (s - t) / t))) 1 t := by
         have h1 := ((hasDerivAt_const t (1 : ℝ)).sub hin.exp).const_mul (t / 2)
         convert (hasDerivAt_const t t).sub h1 using 1
@@ -3598,11 +3797,11 @@ lemma hasDerivAt_posClamp {δ : ℝ} (hδ : 0 < δ) (t : ℝ) :
       refine hd.hasDerivWithinAt.congr (fun s hs ↦ ?_) (by simp)
       rcases eq_or_lt_of_le hs with rfl | hlt
       · simp
-      · rw [if_neg (not_le_of_gt hlt)]
-    exact hasDerivAt_iff_hasDerivWithinAt_Iic_Ici.mpr ⟨hleft, hright⟩
-  · rw [if_pos hgt.le, if_pos hgt.le]
+      · rw [ite_eq_right (not_le_of_gt hlt)]
+    exact hasDerivWithinAt_univ.mp (by rw [← Iic_union_Ici (a := t)]; exact hleft.union hright)
+  · rw [ite_eq_left hgt.le]
     have hnh : (fun s ↦ if δ ≤ s then s else δ - (δ / 2) * (1 - Real.exp (2 * (s - δ) / δ))) =ᶠ[𝓝 t]
-        id := Filter.eventually_of_mem (Ioi_mem_nhds hgt) fun s hs ↦ if_pos hs.le
+        id := Filter.eventually_of_mem (Ioi_mem_nhds hgt) fun s hs ↦ ite_eq_left hs.le
     exact (hasDerivAt_id t).congr_of_eventuallyEq hnh
 
 lemma contDiff_posClamp {δ : ℝ} (hδ : 0 < δ) : ContDiff ℝ 1 (posClamp δ) := by
@@ -3611,17 +3810,9 @@ lemma contDiff_posClamp {δ : ℝ} (hδ : 0 < δ) : ContDiff ℝ 1 (posClamp δ)
   have hdeq : deriv (posClamp δ) = posClampDeriv δ :=
     funext fun t ↦ (hasDerivAt_posClamp hδ t).deriv
   rw [hdeq]
-  have hcont : Continuous (posClampDeriv δ) := by
-    refine continuous_if' ?_ continuous_const (Real.continuous_exp.comp
-      (((continuous_id.sub continuous_const).const_mul 2).div_const δ))
-    intro t ht
-    have hteq : t = δ := le_antisymm (by
-      by_contra hgt; push Not at hgt
-      exact ht (by rw [frontier_Ici]; exact Set.mem_singleton_iff.not.mpr hgt.ne'))
-      (by
-        have := frontier_Ici_subset_Ici ht; exact this)
-    subst hteq; simp
-  exact hcont
+  exact Continuous.if_le continuous_const
+    (Real.continuous_exp.comp (((continuous_id.sub continuous_const).const_mul 2).div_const δ))
+    continuous_const continuous_id (fun t ht ↦ by subst ht; simp)
 
 /-- Smooth `C¹(ℝ)` upper cap: equals `t` for `t ≤ M`, lies in `(M, M + 1)` for `t > M`,
 satisfies `capSmooth M t ≤ t`, `0 < deriv ≤ 1`, and `t * deriv ≤ capSmooth M t` for `t ≥ 0`. -/
@@ -3632,7 +3823,7 @@ def capSmoothDeriv (M t : ℝ) : ℝ :=
   if t ≤ M then 1 else Real.exp (M - t)
 
 lemma capSmooth_eq_self {M t : ℝ} (h : t ≤ M) : capSmooth M t = t := by
-  unfold capSmooth; rw [if_pos h]
+  unfold capSmooth; rw [ite_eq_left h]
 
 lemma capSmooth_le_self (M t : ℝ) : capSmooth M t ≤ t := by
   unfold capSmooth; split_ifs with h
@@ -3659,7 +3850,7 @@ lemma mul_capSmoothDeriv_le {M t : ℝ} (hM : 0 ≤ M) :
   unfold capSmooth capSmoothDeriv; split_ifs with h
   · linarith
   · push Not at h
-    have hexp : 1 + (t - M) ≤ Real.exp (t - M) := Real.add_one_le_exp (t - M)
+    have hexp : 1 + (t - M) ≤ Real.exp (t - M) := by linarith [Real.add_one_le_exp (t - M)]
     have hmul : (t + 1) * Real.exp (M - t) ≤ M + 1 := by
       have hp : 0 < Real.exp (t - M) := Real.exp_pos _
       rw [show M - t = -(t - M) by ring, Real.exp_neg]
@@ -3669,31 +3860,31 @@ lemma mul_capSmoothDeriv_le {M t : ℝ} (hM : 0 ≤ M) :
 lemma hasDerivAt_capSmooth (M t : ℝ) : HasDerivAt (capSmooth M) (capSmoothDeriv M t) t := by
   unfold capSmooth capSmoothDeriv
   rcases lt_trichotomy t M with hlt | rfl | hgt
-  · rw [if_pos hlt.le, if_pos hlt.le]
+  · rw [ite_eq_left hlt.le]
     exact (hasDerivAt_id t).congr_of_eventuallyEq
-      (Filter.eventually_of_mem (Iio_mem_nhds hlt) fun s hs ↦ if_pos hs.le)
-  · rw [if_pos le_rfl, if_pos le_rfl]
+      (Filter.eventually_of_mem (Iio_mem_nhds hlt) fun s hs ↦ ite_eq_left hs.le)
+  · rw [ite_eq_left le_rfl]
     have hleft : HasDerivWithinAt (fun s ↦ if s ≤ t then s else t + 1 - Real.exp (t - s))
         1 (Iic t) t :=
-      (hasDerivAt_id t).hasDerivWithinAt.congr (fun s hs ↦ if_pos hs) (if_pos le_rfl)
+      (hasDerivAt_id t).hasDerivWithinAt.congr (fun s hs ↦ ite_eq_left hs) (ite_eq_left le_rfl)
     have hright : HasDerivWithinAt (fun s ↦ if s ≤ t then s else t + 1 - Real.exp (t - s))
         1 (Ici t) t := by
       have hd : HasDerivAt (fun s ↦ t + 1 - Real.exp (t - s)) 1 t := by
-        have hin : HasDerivAt (fun s : ℝ ↦ t - s) (-1) t := by
-          simpa using (hasDerivAt_const t t).sub (hasDerivAt_id t)
+        have hin : HasDerivAt (fun s : ℝ ↦ t - s) (-1) t :=
+          ((hasDerivAt_const t t).sub (hasDerivAt_id t)).congr_deriv (by norm_num)
         convert (hasDerivAt_const t (t + 1)).sub hin.exp using 1; simp
       refine hd.hasDerivWithinAt.congr (fun s hs ↦ ?_) (by simp)
       rcases eq_or_lt_of_le hs with rfl | hlt
       · simp
-      · rw [if_neg (not_le_of_gt hlt)]
-    exact hasDerivAt_iff_hasDerivWithinAt_Iic_Ici.mpr ⟨hleft, hright⟩
-  · rw [if_neg (not_le_of_gt hgt), if_neg (not_le_of_gt hgt)]
+      · rw [ite_eq_right (not_le_of_gt hlt)]
+    exact hasDerivWithinAt_univ.mp (by rw [← Iic_union_Ici (a := t)]; exact hleft.union hright)
+  · rw [ite_eq_right (not_le_of_gt hgt)]
     have hnh : (fun s ↦ if s ≤ M then s else M + 1 - Real.exp (M - s)) =ᶠ[𝓝 t]
         fun s ↦ M + 1 - Real.exp (M - s) :=
-      Filter.eventually_of_mem (Ioi_mem_nhds hgt) fun s hs ↦ if_neg (not_le_of_gt hs)
+      Filter.eventually_of_mem (Ioi_mem_nhds hgt) fun s hs ↦ ite_eq_right (not_le_of_gt hs)
     refine HasDerivAt.congr_of_eventuallyEq ?_ hnh
-    have hin : HasDerivAt (fun s : ℝ ↦ M - s) (-1) t := by
-      simpa using (hasDerivAt_const t M).sub (hasDerivAt_id t)
+    have hin : HasDerivAt (fun s : ℝ ↦ M - s) (-1) t :=
+      ((hasDerivAt_const t M).sub (hasDerivAt_id t)).congr_deriv (by norm_num)
     convert (hasDerivAt_const t (M + 1)).sub hin.exp using 1; ring
 
 lemma contDiff_capSmooth (M : ℝ) : ContDiff ℝ 1 (capSmooth M) := by
@@ -3702,10 +3893,9 @@ lemma contDiff_capSmooth (M : ℝ) : ContDiff ℝ 1 (capSmooth M) := by
   have hdeq : deriv (capSmooth M) = capSmoothDeriv M :=
     funext fun t ↦ (hasDerivAt_capSmooth M t).deriv
   rw [hdeq]
-  refine continuous_if' ?_ continuous_const (Real.continuous_exp.comp
-    (continuous_const.sub continuous_id))
-  intro t ht
-  rw [frontier_Iic] at ht; simp [ht]
+  exact Continuous.if_le continuous_const
+    (Real.continuous_exp.comp (continuous_const.sub continuous_id))
+    continuous_id continuous_const (fun t ht ↦ by subst ht; simp)
 
 /-- Smooth `C¹(ℝ)` approximation of `t ↦ max t 0`: `0` on `(-∞, 0]`, `t² / (2 ε)` on `[0, ε]`,
 `t - ε / 2` on `[ε, ∞)`, with derivative in `[0, 1]`. -/
@@ -3751,14 +3941,15 @@ lemma hasDerivAt_posPartSmooth {ε : ℝ} (hε : 0 < ε) (t : ℝ) :
     HasDerivAt (posPartSmooth ε) (posPartSmoothDeriv ε t) t := by
   unfold posPartSmooth posPartSmoothDeriv
   by_cases h0 : t < 0
-  · rw [if_pos h0.le, if_pos h0.le]
+  · rw [ite_eq_left h0.le]
     exact (hasDerivAt_const t (0 : ℝ)).congr_of_eventuallyEq
-      (Filter.eventually_of_mem (Iio_mem_nhds h0) fun s hs ↦ if_pos hs.le)
+      (Filter.eventually_of_mem (Iio_mem_nhds h0) fun s hs ↦ ite_eq_left hs.le)
   · by_cases heq0 : t = 0
-    · subst heq0; rw [if_pos le_rfl, if_pos le_rfl]
+    · subst heq0; rw [ite_eq_left le_rfl]
       have hl : HasDerivWithinAt (fun s ↦ if s ≤ 0 then 0 else if s ≤ ε then s ^ 2 / (2 * ε)
           else s - ε / 2) 0 (Iic 0) 0 :=
-        (hasDerivAt_const 0 (0 : ℝ)).hasDerivWithinAt.congr (fun s hs ↦ if_pos hs) (if_pos le_rfl)
+        (hasDerivAt_const 0 (0 : ℝ)).hasDerivWithinAt.congr
+          (fun s hs ↦ ite_eq_left hs) (ite_eq_left le_rfl)
       have hr : HasDerivWithinAt (fun s ↦ if s ≤ 0 then 0 else if s ≤ ε then s ^ 2 / (2 * ε)
           else s - ε / 2) 0 (Ici 0) 0 := by
         have hd : HasDerivAt (fun s : ℝ ↦ s ^ 2 / (2 * ε)) 0 0 := by
@@ -3768,37 +3959,50 @@ lemma hasDerivAt_posPartSmooth {ε : ℝ} (hε : 0 < ε) (t : ℝ) :
           refine Filter.eventually_of_mem (Ico_mem_nhdsGE hε) fun s hs ↦ ?_
           rcases eq_or_lt_of_le hs.1 with rfl | hp
           · simp
-          · rw [if_neg (not_le_of_gt hp), if_pos hs.2.le]
+          · dsimp only; rw [ite_eq_right (not_le_of_gt hp), ite_eq_left hs.2.le]
         exact (hd.hasDerivWithinAt.congr_of_eventuallyEq hev (by simp))
-      exact hasDerivAt_iff_hasDerivWithinAt_Iic_Ici.mpr ⟨hl, hr⟩
+      exact hasDerivWithinAt_univ.mp (by rw [← Iic_union_Ici (a := (0 : ℝ))]; exact hl.union hr)
     · have ht_pos : 0 < t := lt_of_le_of_ne (le_of_not_gt h0) (Ne.symm heq0)
-      rw [if_neg h0, if_neg h0]
+      rw [ite_eq_right (not_le_of_gt ht_pos)]
       rcases lt_trichotomy t ε with hlt | rfl | hgt
-      · rw [if_pos hlt.le, if_pos hlt.le]
+      · rw [ite_eq_left hlt.le]
         have hd : HasDerivAt (fun s : ℝ ↦ s ^ 2 / (2 * ε)) (t / ε) t := by
           convert (hasDerivAt_pow 2 t).div_const (2 * ε) using 1; field_simp [hε.ne']; ring
         refine hd.congr_of_eventuallyEq (Filter.eventually_of_mem (Ioo_mem_nhds ht_pos hlt)
-          fun s hs ↦ by rw [if_neg (not_le_of_gt hs.1), if_pos hs.2.le])
-      · rw [if_pos le_rfl, if_pos le_rfl, div_self hε.ne']
+          fun s hs ↦ by
+            change (if s ≤ 0 then 0 else if s ≤ ε then s ^ 2 / (2 * ε) else s - ε / 2) =
+              s ^ 2 / (2 * ε)
+            rw [ite_eq_right (not_le_of_gt hs.1), ite_eq_left hs.2.le])
+      · rw [ite_eq_left le_rfl, div_self hε.ne']
         have hl : HasDerivWithinAt (fun s ↦ if s ≤ 0 then 0 else if s ≤ t then s ^ 2 / (2 * t)
             else s - t / 2) 1 (Iic t) t := by
           have hd : HasDerivAt (fun s : ℝ ↦ s ^ 2 / (2 * t)) 1 t := by
             convert (hasDerivAt_pow 2 t).div_const (2 * t) using 1; field_simp [hε.ne']; ring
-          refine hd.hasDerivWithinAt.mono_of_mem_nhdsWithin (Ioc_mem_nhdsLE hε) |>.congr
-            (fun s hs ↦ by rw [if_neg (not_le_of_gt hs.1), if_pos hs.2]) (by simp [hε.ne'])
+          refine (hd.hasDerivWithinAt.congr_of_eventuallyEq
+            (Filter.eventually_of_mem (Ioc_mem_nhdsLE hε) fun s hs ↦ by
+              change (if s ≤ 0 then 0 else if s ≤ t then s ^ 2 / (2 * t) else s - t / 2) =
+                s ^ 2 / (2 * t)
+              rw [ite_eq_right (not_le_of_gt hs.1), ite_eq_left hs.2])
+            (by rw [ite_eq_right (not_le_of_gt hε), ite_eq_left le_rfl]))
         have hr : HasDerivWithinAt (fun s ↦ if s ≤ 0 then 0 else if s ≤ t then s ^ 2 / (2 * t)
             else s - t / 2) 1 (Ici t) t := by
           have hd : HasDerivAt (fun s : ℝ ↦ s - t / 2) 1 t :=
             (hasDerivAt_id t).sub_const (t / 2)
-          refine hd.hasDerivWithinAt.congr (fun s hs ↦ ?_) (by field_simp [hε.ne']; ring)
+          refine hd.hasDerivWithinAt.congr (fun s hs ↦ ?_)
+            (by
+              rw [ite_eq_right (not_le_of_gt hε), ite_eq_left le_rfl]
+              field_simp [hε.ne']; ring)
           rcases eq_or_lt_of_le hs with rfl | hlt
-          · rw [if_neg (not_le_of_gt hε), if_pos le_rfl]; field_simp [hε.ne']; ring
-          · rw [if_neg (not_le_of_gt (lt_trans hε hlt)), if_neg (not_le_of_gt hlt)]
-        exact hasDerivAt_iff_hasDerivWithinAt_Iic_Ici.mpr ⟨hl, hr⟩
-      · rw [if_neg (not_le_of_gt hgt), if_neg (not_le_of_gt hgt)]
+          · rw [ite_eq_right (not_le_of_gt hε), ite_eq_left le_rfl]
+            field_simp [hε.ne']; ring
+          · rw [ite_eq_right (not_le_of_gt (lt_trans hε hlt)), ite_eq_right (not_le_of_gt hlt)]
+        exact hasDerivWithinAt_univ.mp (by rw [← Iic_union_Ici (a := t)]; exact hl.union hr)
+      · rw [ite_eq_right (not_le_of_gt hgt)]
         exact ((hasDerivAt_id t).sub_const (ε / 2)).congr_of_eventuallyEq
           (Filter.eventually_of_mem (Ioi_mem_nhds hgt) fun s hs ↦ by
-            rw [if_neg (not_le_of_gt (lt_trans hε hs)), if_neg (not_le_of_gt hs)])
+            change (if s ≤ 0 then 0 else if s ≤ ε then s ^ 2 / (2 * ε) else s - ε / 2) =
+              s - ε / 2
+            rw [ite_eq_right (not_le_of_gt (lt_trans hε hs)), ite_eq_right (not_le_of_gt hs)])
 
 lemma contDiff_posPartSmooth {ε : ℝ} (hε : 0 < ε) : ContDiff ℝ 1 (posPartSmooth ε) := by
   rw [contDiff_one_iff_deriv]
@@ -3806,10 +4010,11 @@ lemma contDiff_posPartSmooth {ε : ℝ} (hε : 0 < ε) : ContDiff ℝ 1 (posPart
   have hdeq : deriv (posPartSmooth ε) = posPartSmoothDeriv ε :=
     funext fun t ↦ (hasDerivAt_posPartSmooth hε t).deriv
   rw [hdeq]
-  refine continuous_if' (fun t ht ↦ ?_) continuous_const
-    (continuous_if' (fun t ht ↦ ?_) (continuous_id.div_const ε) continuous_const)
-  · rw [frontier_Iic] at ht; subst ht; simp [hε.le]
-  · rw [frontier_Iic] at ht; subst ht; simp [hε.ne']
+  have hinner : Continuous (fun t : ℝ ↦ if t ≤ ε then t / ε else 1) :=
+    Continuous.if_le (continuous_id.div_const ε) continuous_const
+      continuous_id continuous_const (fun t ht ↦ by subst ht; exact div_self hε.ne')
+  exact Continuous.if_le continuous_const hinner continuous_id continuous_const
+    (fun t ht ↦ by subst ht; simp [hε.le])
 
 /-- **Weak Log-Caccioppoli inequality** for `v = u + δ` (`u ≥ 0` a.e. on `Ω`, `δ > 0`):
 `∫⁻ ζ² * |∇(log v)|² ≤ 4 (Λ / λ)² * ∫⁻ |∇ζ|²` for EVERY `ζ ∈ C_c¹(Ω)`. -/
@@ -3833,7 +4038,8 @@ theorem log_caccioppoli_w12 {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : IsOpen �
     (contDiff_posClamp hδ).inv fun t ↦ (posClamp_pos hδ t).ne'
   have hF_deriv : ∀ t : ℝ, deriv F t = -((posClamp δ t)⁻¹ ^ 2) * posClampDeriv δ t := fun t ↦ by
     have hd := (hasDerivAt_posClamp hδ t).inv (posClamp_pos hδ t).ne'
-    simpa [F, div_eq_mul_inv, inv_pow, mul_comm, mul_left_comm] using hd.deriv
+    change deriv (fun y ↦ (posClamp δ y)⁻¹) t = _
+    exact hd.deriv.trans (by ring)
   have hF_bd : ∀ t : ℝ, |deriv F t| ≤ (δ / 2)⁻¹ ^ 2 := fun t ↦ by
     rw [hF_deriv t, abs_mul, abs_neg, abs_of_nonneg (sq_nonneg _),
       abs_of_pos (posClampDeriv_bounds hδ t).1]
@@ -3841,7 +4047,7 @@ theorem log_caccioppoli_w12 {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : IsOpen �
         ≤ (posClamp δ t)⁻¹ ^ 2 * 1 :=
           mul_le_mul_of_nonneg_left (posClampDeriv_bounds hδ t).2 (sq_nonneg _)
       _ = (posClamp δ t)⁻¹ ^ 2 := mul_one _
-      _ ≤ (δ / 2)⁻¹ ^ 2 := pow_le_pow_left₀ (by positivity)
+      _ ≤ (δ / 2)⁻¹ ^ 2 := pow_le_pow_left₀ (inv_nonneg.mpr (posClamp_pos hδ t).le)
           ((inv_le_inv₀ (posClamp_pos hδ t) (by linarith)).mpr (posClamp_gt_half hδ t).le) 2
   have htest := weak_sol_test_comp_zeta_sq hΩ hLam hA_meas hA_bd hv_sol hζ hζ_cs hζ_sub
     hF_c1 (by positivity) hF_bd
@@ -3858,7 +4064,7 @@ theorem log_caccioppoli_w12 {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : IsOpen �
     have hvp : 0 < v x := by linarith
     have hFx : F (v x) = (v x)⁻¹ := by dsimp [F]; rw [posClamp_eq_self hvx]
     have hFdx : deriv F (v x) = -((v x)⁻¹ ^ 2) := by
-      rw [hF_deriv, posClamp_eq_self hvx]; unfold posClampDeriv; rw [if_pos hvx]; ring
+      rw [hF_deriv, posClamp_eq_self hvx]; unfold posClampDeriv; rw [ite_eq_left hvx]; ring
     rw [hFx, hFdx, dotProduct_add, dotProduct_smul, dotProduct_smul, smul_eq_mul, smul_eq_mul]
     have h1 : lam * Xf x ≤ ζ x ^ 2 * (v x)⁻¹ ^ 2 * dotProduct (A x *ᵥ g x) (g x) :=
       (mul_le_mul_of_nonneg_left (hA_ell x (hζ_sub hxζ) (g x)) (by positivity)).trans_eq' (by
@@ -3892,16 +4098,20 @@ theorem log_caccioppoli_w12 {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : IsOpen �
     set Cζ : ℝ := max Mζ 0
     refine (hg_i.const_mul (Cζ ^ 2 * δ⁻¹ ^ 2)).mono'
       (((hζ.continuous.pow 2).aestronglyMeasurable.mul
-        ((((hu.1.u_meas.mono_set hζ_sub).add aestronglyMeasurable_const).inv).pow 2)).mul
-        (Finset.aestronglyMeasurable_sum Finset.univ fun i _ ↦
+        ((measurable_inv.comp_aemeasurable
+          ((hu.1.u_meas.mono_set hζ_sub).add aestronglyMeasurable_const).aemeasurable
+          |>.aestronglyMeasurable).pow 2)).mul
+        (Finset.aestronglyMeasurable_fun_sum Finset.univ fun i _ ↦
           ((hu.1.g_meas i).mono_set hζ_sub).pow 2))
       (by
         filter_upwards [ae_restrict_of_ae_restrict_of_subset hζ_sub hu_nn,
           self_mem_ae_restrict hζ_cs.isCompact.isClosed.measurableSet] with x hx_nn hxζ
-        rw [Real.norm_eq_abs, abs_of_nonneg (by dsimp [Xf]; positivity)]
+        rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (mul_nonneg (sq_nonneg _) (sq_nonneg _))
+          (euclNormSq_nonneg _))]
         have hz2 : ζ x ^ 2 ≤ Cζ ^ 2 := by
-          have := (by simpa [Real.norm_eq_abs] using hMζ x hxζ).trans (le_max_left _ _)
-          nlinarith [sq_abs (ζ x), abs_nonneg (ζ x)]
+          have hz := (show |ζ x| ≤ Mζ by simpa [Real.norm_eq_abs] using hMζ x hxζ).trans
+            (le_max_left Mζ 0)
+          rw [← sq_abs (ζ x)]; exact pow_le_pow_left₀ (abs_nonneg _) hz 2
         have hvi : (v x)⁻¹ ^ 2 ≤ δ⁻¹ ^ 2 :=
           pow_le_pow_left₀ (inv_nonneg.mpr (by dsimp [v]; linarith))
             ((inv_le_inv₀ (by dsimp [v]; linarith) hδ).mpr (by dsimp [v]; linarith)) 2
@@ -3930,8 +4140,8 @@ theorem log_caccioppoli_w12 {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : IsOpen �
     set Cζ : ℝ := max Mζ 0
     refine ((hg_i.const_mul (Lam * (Cζ * (δ / 2)⁻¹ + Cζ ^ 2 * (δ / 2)⁻¹ ^ 2))).add
       (hYf_i.const_mul (Lam * Cζ * (δ / 2)⁻¹))).mono'
-      (Finset.aestronglyMeasurable_sum Finset.univ fun i _ ↦
-        (Finset.aestronglyMeasurable_sum Finset.univ fun j _ ↦
+      (Finset.aestronglyMeasurable_fun_sum Finset.univ fun i _ ↦
+        (Finset.aestronglyMeasurable_fun_sum Finset.univ fun j _ ↦
           ((hA_meas i j).aestronglyMeasurable.mono_set hζ_sub).mul
             ((hu.1.g_meas j).mono_set hζ_sub)).mul
           ((((aestronglyMeasurable_const.mul hζ.continuous.aestronglyMeasurable).mul
@@ -3945,7 +4155,8 @@ theorem log_caccioppoli_w12 {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : IsOpen �
       (ae_restrict_of_forall_mem hζ_cs.isCompact.isClosed.measurableSet fun x hx ↦ by
         rw [Real.norm_eq_abs, dotProduct_add, dotProduct_smul, dotProduct_smul,
           smul_eq_mul, smul_eq_mul]
-        have hz : |ζ x| ≤ Cζ := (by simpa [Real.norm_eq_abs] using hMζ x hx).trans (le_max_left _ _)
+        have hz : |ζ x| ≤ Cζ :=
+          (show |ζ x| ≤ Mζ by simpa [Real.norm_eq_abs] using hMζ x hx).trans (le_max_left _ _)
         have hFbx : |F (v x)| ≤ (δ / 2)⁻¹ := by
           dsimp [F]; rw [abs_of_pos (inv_pos.mpr (posClamp_pos hδ _))]
           exact (inv_le_inv₀ (posClamp_pos hδ _) (by linarith)).mpr (posClamp_gt_half hδ _).le
@@ -3985,7 +4196,7 @@ theorem log_caccioppoli_w12 {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : IsOpen �
                 ζ x ^ 2 * deriv F (v x) * dotProduct (A x *ᵥ g x) (g x)|
             ≤ |2 * ζ x * F (v x) * dotProduct (A x *ᵥ g x) (gradVec ζ x)| +
               |ζ x ^ 2 * deriv F (v x) * dotProduct (A x *ᵥ g x) (g x)| := abs_add_le _ _
-          _ ≤ _ := by linarith)
+          _ ≤ _ := (add_le_add ha hb).trans_eq (by dsimp only [Pi.add_apply]; ring))
   have hmono : ∫ x in tsupport ζ, dotProduct (A x *ᵥ g x)
       ((2 * ζ x * F (v x)) • gradVec ζ x + (ζ x ^ 2 * deriv F (v x)) • g x) ≤
       ∫ x in tsupport ζ, ((2 * Lam ^ 2 / lam) * Yf x - (lam / 2) * Xf x) :=
@@ -4003,14 +4214,14 @@ theorem log_caccioppoli_w12 {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : IsOpen �
         4 * (Lam / lam) ^ 2 * ∫ x in tsupport ζ, Yf x := by field_simp [hlam.ne']; ring
     linarith
   have hX_full : ∫⁻ x, ENNReal.ofReal (Xf x) = ENNReal.ofReal (∫ x in tsupport ζ, Xf x) := by
-    rw [ofReal_integral_eq_lintegral_ofReal hXf_i (Eventually.of_forall fun x ↦ by
-      dsimp [Xf]; positivity)]
-    exact (setLIntegral_eq_lintegral_of_forall_compl_eq_zero hζ_cs.isCompact.isClosed.measurableSet
+    rw [ofReal_integral_eq_lintegral_ofReal hXf_i (Eventually.of_forall fun x ↦
+      mul_nonneg (mul_nonneg (sq_nonneg _) (sq_nonneg _)) (euclNormSq_nonneg _))]
+    exact (setLIntegral_eq_of_compl_zero hζ_cs.isCompact.isClosed.measurableSet
       fun x hx ↦ by simp [Xf, image_eq_zero_of_notMem_tsupport hx]).symm
   have hY_full : ∫⁻ x, ENNReal.ofReal (Yf x) = ENNReal.ofReal (∫ x in tsupport ζ, Yf x) := by
     rw [ofReal_integral_eq_lintegral_ofReal hYf_i (Eventually.of_forall fun x ↦
       euclNormSq_nonneg _)]
-    exact (setLIntegral_eq_lintegral_of_forall_compl_eq_zero hζ_cs.isCompact.isClosed.measurableSet
+    exact (setLIntegral_eq_of_compl_zero hζ_cs.isCompact.isClosed.measurableSet
       fun x hx ↦ by
         have h0 : gradVec ζ x = 0 := by
           ext i; unfold gradVec partialDeriv
@@ -4047,18 +4258,20 @@ theorem moser_inv_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
   let F : ℝ → ℝ := fun t ↦ (posClamp δ t) ^ (-(2 * β + 1))
   let G : ℝ → ℝ := fun t ↦ (posClamp δ t) ^ (-β)
   have hF_c1 : ContDiff ℝ 1 F :=
-    (contDiff_posClamp hδ).rpow contDiff_const fun t ↦ Or.inl (posClamp_pos hδ t).ne'
+    (contDiff_posClamp hδ).rpow contDiff_const fun t ↦ (posClamp_pos hδ t).ne'
   have hG_c1 : ContDiff ℝ 1 G :=
-    (contDiff_posClamp hδ).rpow contDiff_const fun t ↦ Or.inl (posClamp_pos hδ t).ne'
+    (contDiff_posClamp hδ).rpow contDiff_const fun t ↦ (posClamp_pos hδ t).ne'
   have hF_deriv : ∀ t : ℝ,
       deriv F t = -(2 * β + 1) * (posClamp δ t) ^ (-(2 * β + 2)) * posClampDeriv δ t := fun t ↦ by
     have hd := ((hasDerivAt_posClamp hδ t).rpow_const (Or.inl (posClamp_pos hδ t).ne')
       (p := -(2 * β + 1)))
-    simpa [F, show -(2 * β + 1) - 1 = -(2 * β + 2) by ring, mul_comm, mul_left_comm] using hd.deriv
+    change deriv (fun y ↦ posClamp δ y ^ (-(2 * β + 1))) t = _
+    rw [hd.deriv, show -(2 * β + 1) - 1 = -(2 * β + 2) by ring]; ring
   have hG_deriv : ∀ t : ℝ,
       deriv G t = -β * (posClamp δ t) ^ (-(β + 1)) * posClampDeriv δ t := fun t ↦ by
     have hd := ((hasDerivAt_posClamp hδ t).rpow_const (Or.inl (posClamp_pos hδ t).ne') (p := -β))
-    simpa [G, show -β - 1 = -(β + 1) by ring, mul_comm, mul_left_comm] using hd.deriv
+    change deriv (fun y ↦ posClamp δ y ^ (-β)) t = _
+    rw [hd.deriv, show -β - 1 = -(β + 1) by ring]; ring
   have hF_bd : ∀ t : ℝ, |deriv F t| ≤ (2 * β + 1) * (δ / 2) ^ (-(2 * β + 2)) := fun t ↦ by
     rw [hF_deriv, abs_mul, abs_mul, abs_neg, abs_of_pos (by linarith : 0 < 2 * β + 1),
       abs_of_pos (Real.rpow_pos_of_pos (posClamp_pos hδ t) _),
@@ -4067,7 +4280,8 @@ theorem moser_inv_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
       Real.rpow_le_rpow_of_nonpos (by linarith) (posClamp_gt_half hδ t).le (by linarith)
     calc (2 * β + 1) * (posClamp δ t) ^ (-(2 * β + 2)) * posClampDeriv δ t
         ≤ (2 * β + 1) * (posClamp δ t) ^ (-(2 * β + 2)) * 1 :=
-          mul_le_mul_of_nonneg_left (posClampDeriv_bounds hδ t).2 (by positivity)
+          mul_le_mul_of_nonneg_left (posClampDeriv_bounds hδ t).2
+            (mul_nonneg (by linarith) (Real.rpow_nonneg (posClamp_pos hδ t).le _))
       _ ≤ _ := by rw [mul_one]; exact mul_le_mul_of_nonneg_left hpow (by linarith)
   have hG_bd : ∀ t : ℝ, |deriv G t| ≤ β * (δ / 2) ^ (-(β + 1)) := fun t ↦ by
     rw [hG_deriv, abs_mul, abs_mul, abs_neg, abs_of_pos hβ,
@@ -4077,7 +4291,8 @@ theorem moser_inv_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
       Real.rpow_le_rpow_of_nonpos (by linarith) (posClamp_gt_half hδ t).le (by linarith)
     calc β * (posClamp δ t) ^ (-(β + 1)) * posClampDeriv δ t
         ≤ β * (posClamp δ t) ^ (-(β + 1)) * 1 :=
-          mul_le_mul_of_nonneg_left (posClampDeriv_bounds hδ t).2 (by positivity)
+          mul_le_mul_of_nonneg_left (posClampDeriv_bounds hδ t).2
+            (mul_nonneg hβ.le (Real.rpow_nonneg (posClamp_pos hδ t).le _))
       _ ≤ _ := by rw [mul_one]; exact mul_le_mul_of_nonneg_left hpow hβ.le
   have htest := weak_sol_test_comp_zeta_sq hΩ hLam hA_meas hA_bd hv_sol hζ hζ_cs hζ_sub
     hF_c1 (by positivity) hF_bd
@@ -4097,7 +4312,7 @@ theorem moser_inv_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
     have hvp : 0 < v x := by linarith
     have hFx : F (v x) = (v x) ^ (-(2 * β + 1)) := by dsimp [F]; rw [posClamp_eq_self hvx]
     have hFdx : deriv F (v x) = -(2 * β + 1) * (v x) ^ (-(2 * β + 2)) := by
-      rw [hF_deriv, posClamp_eq_self hvx]; unfold posClampDeriv; rw [if_pos hvx]; ring
+      rw [hF_deriv, posClamp_eq_self hvx]; unfold posClampDeriv; rw [ite_eq_left hvx]; ring
     rw [hFx, hFdx, dotProduct_add, dotProduct_smul, dotProduct_smul, smul_eq_mul, smul_eq_mul]
     have h1 : (2 * β + 1) * lam * Xf x ≤
         (2 * β + 1) * ζ x ^ 2 * (v x) ^ (-(2 * β + 2)) * dotProduct (A x *ᵥ g x) (g x) :=
@@ -4132,7 +4347,7 @@ theorem moser_inv_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
           ← Real.rpow_natCast ((v x) ^ (-β)) 2, ← Real.rpow_mul hvp.le]
         congr 2; push_cast; ring
       have hcoeff : Lam ^ 2 / a = 2 * Lam ^ 2 / ((2 * β + 1) * lam) := by
-        dsimp [a]; field_simp [(by positivity : 0 < (2 * β + 1) * lam).ne']; ring
+        dsimp [a]; field_simp [(by positivity : 0 < (2 * β + 1) * lam).ne']
       rw [hP2, hQ2, hcoeff] at heq; linarith
     have heq_neg : ζ x ^ 2 * (-(2 * β + 1) * (v x) ^ (-(2 * β + 2))) =
         -((2 * β + 1) * ζ x ^ 2 * (v x) ^ (-(2 * β + 2))) := by ring
@@ -4145,9 +4360,10 @@ theorem moser_inv_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
     set Cζ : ℝ := max Mζ 0
     refine (hg_i.const_mul (Cζ ^ 2 * δ ^ (-(2 * β + 2)))).mono'
       (((hζ.continuous.pow 2).aestronglyMeasurable.mul
-        (((hu.1.u_meas.mono_set hζ_sub).add aestronglyMeasurable_const).rpow_const
-          (p := -(2 * β + 2)))).mul
-        (Finset.aestronglyMeasurable_sum Finset.univ fun i _ ↦
+        (((measurable_id.pow_const (-(2 * β + 2))).comp_aemeasurable
+          ((hu.1.u_meas.mono_set hζ_sub).add aestronglyMeasurable_const).aemeasurable
+          ).aestronglyMeasurable)).mul
+        (Finset.aestronglyMeasurable_fun_sum Finset.univ fun i _ ↦
           ((hu.1.g_meas i).mono_set hζ_sub).pow 2))
       (by
         filter_upwards [ae_restrict_of_ae_restrict_of_subset hζ_sub hu_nn,
@@ -4155,8 +4371,9 @@ theorem moser_inv_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
         rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (mul_nonneg (sq_nonneg _)
           (Real.rpow_nonneg (by dsimp [v]; linarith) _)) (euclNormSq_nonneg _))]
         have hz2 : ζ x ^ 2 ≤ Cζ ^ 2 := by
-          have := (by simpa [Real.norm_eq_abs] using hMζ x hxζ).trans (le_max_left _ _)
-          nlinarith [sq_abs (ζ x), abs_nonneg (ζ x)]
+          have hz := (show |ζ x| ≤ Mζ by simpa [Real.norm_eq_abs] using hMζ x hxζ).trans
+            (le_max_left Mζ 0)
+          rw [← sq_abs (ζ x)]; exact pow_le_pow_left₀ (abs_nonneg _) hz 2
         have hp : (v x) ^ (-(2 * β + 2)) ≤ δ ^ (-(2 * β + 2)) :=
           Real.rpow_le_rpow_of_nonpos hδ (by dsimp [v]; linarith) (by linarith)
         exact mul_le_mul_of_nonneg_right
@@ -4169,7 +4386,9 @@ theorem moser_inv_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
     refine (hgrad_i.const_mul (δ ^ (-2 * β))).mono'
       ((continuous_finsetSum Finset.univ fun i _ ↦
         (continuous_partialDeriv hζ i).pow 2).aestronglyMeasurable.mul
-        (((hu.1.u_meas.mono_set hζ_sub).add aestronglyMeasurable_const).rpow_const (p := -2 * β)))
+        (((measurable_id.pow_const (-2 * β)).comp_aemeasurable
+        ((hu.1.u_meas.mono_set hζ_sub).add aestronglyMeasurable_const).aemeasurable
+        ).aestronglyMeasurable))
       (by
         filter_upwards [ae_restrict_of_ae_restrict_of_subset hζ_sub hu_nn] with x hx_nn
         rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (euclNormSq_nonneg _)
@@ -4192,8 +4411,8 @@ theorem moser_inv_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
     set BD : ℝ := (2 * β + 1) * (δ / 2) ^ (-(2 * β + 2))
     refine ((hg_i.const_mul (Lam * (Cζ * BF + Cζ ^ 2 * BD))).add
       (hgrad_i.const_mul (Lam * Cζ * BF))).mono'
-      (Finset.aestronglyMeasurable_sum Finset.univ fun i _ ↦
-        (Finset.aestronglyMeasurable_sum Finset.univ fun j _ ↦
+      (Finset.aestronglyMeasurable_fun_sum Finset.univ fun i _ ↦
+        (Finset.aestronglyMeasurable_fun_sum Finset.univ fun j _ ↦
           ((hA_meas i j).aestronglyMeasurable.mono_set hζ_sub).mul
             ((hu.1.g_meas j).mono_set hζ_sub)).mul
           ((((aestronglyMeasurable_const.mul hζ.continuous.aestronglyMeasurable).mul
@@ -4207,7 +4426,8 @@ theorem moser_inv_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
       (ae_restrict_of_forall_mem hζ_cs.isCompact.isClosed.measurableSet fun x hx ↦ by
         rw [Real.norm_eq_abs, dotProduct_add, dotProduct_smul, dotProduct_smul,
           smul_eq_mul, smul_eq_mul]
-        have hz : |ζ x| ≤ Cζ := (by simpa [Real.norm_eq_abs] using hMζ x hx).trans (le_max_left _ _)
+        have hz : |ζ x| ≤ Cζ :=
+          (show |ζ x| ≤ Mζ by simpa [Real.norm_eq_abs] using hMζ x hx).trans (le_max_left _ _)
         have hFbx : |F (v x)| ≤ BF := by
           dsimp [F, BF]; rw [abs_of_pos (Real.rpow_pos_of_pos (posClamp_pos hδ _) _)]
           exact Real.rpow_le_rpow_of_nonpos (by linarith) (posClamp_gt_half hδ _).le (by linarith)
@@ -4234,7 +4454,8 @@ theorem moser_inv_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
             simpa only [mul_assoc, Real.mul_self_sqrt (euclNormSq_nonneg _)] using hd2
           exact (mul_le_mul (mul_le_mul hz2 (hF_bd (v x)) (abs_nonneg _) (by positivity)) hgg
             (abs_nonneg _) (by positivity)).trans_eq (by ring)
-        exact (abs_add_le _ _).trans (by linarith))
+        exact (abs_add_le _ _).trans
+          ((add_le_add ha hb).trans_eq (by dsimp only [Pi.add_apply]; ring)))
   have hzero_supp : ∀ x ∉ tsupport ζ,
       dotProduct (A x *ᵥ g x)
         ((2 * ζ x * F (v x)) • gradVec ζ x + (ζ x ^ 2 * deriv F (v x)) • g x) = 0 := fun x hx ↦ by
@@ -4275,7 +4496,7 @@ theorem moser_inv_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
       have hvp : 0 < v x := by linarith
       have hGx : G (v x) = (v x) ^ (-β) := by dsimp [G]; rw [posClamp_eq_self hvx]
       have hGdx : deriv G (v x) = -β * (v x) ^ (-(β + 1)) := by
-        rw [hG_deriv, posClamp_eq_self hvx]; unfold posClampDeriv; rw [if_pos hvx]; ring
+        rw [hG_deriv, posClamp_eq_self hvx]; unfold posClampDeriv; rw [ite_eq_left hvx]; ring
       rw [hGx, hGdx]
       have h1 := euclNormSq_add_le ((v x) ^ (-β) • gradVec ζ x)
         ((ζ x * (-β * (v x) ^ (-(β + 1)))) • g x)
@@ -4299,13 +4520,15 @@ theorem moser_inv_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
         (euclNormSq (G (v x) • gradVec ζ x + (ζ x * deriv G (v x)) • g x)) =
         ∫⁻ x in tsupport ζ, ENNReal.ofReal
           (euclNormSq (G (v x) • gradVec ζ x + (ζ x * deriv G (v x)) • g x)) :=
-      (setLIntegral_eq_lintegral_of_forall_compl_eq_zero
-        hζ_cs.isCompact.isClosed.measurableSet fun x hx ↦ by simp [hzero_h x hx, euclNormSq]).symm
+      (setLIntegral_eq_of_compl_zero
+        hζ_cs.isCompact.isClosed.measurableSet fun x hx ↦ by
+          rw [show G (v x) • gradVec ζ x + (ζ x * deriv G (v x)) • g x = 0 from
+            hzero_h x hx]; simp [euclNormSq]).symm
     have hY_eq : ∫⁻ x, ENNReal.ofReal (Yf x) = ENNReal.ofReal (∫ x in tsupport ζ, Yf x) := by
       rw [ofReal_integral_eq_lintegral_ofReal hYf_i (by
         filter_upwards [ae_restrict_of_ae_restrict_of_subset hζ_sub hu_nn] with x hx_nn
         exact mul_nonneg (euclNormSq_nonneg _) (Real.rpow_nonneg (by dsimp [v]; linarith) _))]
-      exact (setLIntegral_eq_lintegral_of_forall_compl_eq_zero
+      exact (setLIntegral_eq_of_compl_zero
         hζ_cs.isCompact.isClosed.measurableSet fun x hx ↦ by
           have h0 : gradVec ζ x = 0 := by
             ext i; unfold gradVec partialDeriv
@@ -4322,9 +4545,10 @@ theorem moser_inv_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
             (euclNormSq (G (v x) • gradVec ζ x + (ζ x * deriv G (v x)) • g x))
         ≤ ∫⁻ x in tsupport ζ, ENNReal.ofReal (2 * Yf x + 2 * β ^ 2 * Xf x) :=
           lintegral_mono_ae (hae_grad.mono fun x hx ↦ ENNReal.ofReal_le_ofReal hx)
-      _ = ENNReal.ofReal (2 * ∫ x in tsupport ζ, Yf x +
-            2 * β ^ 2 * ∫ x in tsupport ζ, Xf x) := by
+      _ = ENNReal.ofReal (2 * (∫ x in tsupport ζ, Yf x) +
+            2 * β ^ 2 * (∫ x in tsupport ζ, Xf x)) := by
           rw [← ofReal_integral_eq_lintegral_ofReal
+            (f := fun x ↦ 2 * Yf x + 2 * β ^ 2 * Xf x)
             ((hYf_i.const_mul 2).add (hXf_i.const_mul (2 * β ^ 2))) (by
               filter_upwards [ae_restrict_of_ae_restrict_of_subset hζ_sub hu_nn] with x hx_nn
               have hvnn : 0 ≤ v x := by dsimp [v]; linarith
@@ -4332,7 +4556,8 @@ theorem moser_inv_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
                 (Real.rpow_nonneg hvnn _))) (mul_nonneg (by positivity)
                 (mul_nonneg (mul_nonneg (sq_nonneg _) (Real.rpow_nonneg hvnn _))
                   (euclNormSq_nonneg _)))),
-            integral_add (hYf_i.const_mul 2) (hXf_i.const_mul (2 * β ^ 2)),
+            integral_add (f := fun x ↦ 2 * Yf x) (hYf_i.const_mul 2)
+              (hXf_i.const_mul (2 * β ^ 2)),
             integral_const_mul, integral_const_mul]
       _ ≤ ENNReal.ofReal (2 * (1 + (Lam / lam) ^ 2) * ∫ x in tsupport ζ, Yf x) := by
           refine ENNReal.ofReal_le_ofReal ?_
@@ -4344,14 +4569,18 @@ theorem moser_inv_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
             exact mul_nonneg (euclNormSq_nonneg _) (Real.rpow_nonneg (by dsimp [v]; linarith) _))
           have hcoef : 2 * β ^ 2 * (4 * (Lam / lam) ^ 2 / (2 * β + 1) ^ 2) ≤
               2 * (Lam / lam) ^ 2 := by
-            have := mul_le_mul_of_nonneg_right hβ_rat (by positivity : 0 ≤ 2 * (Lam / lam) ^ 2)
-            linarith
+            calc 2 * β ^ 2 * (4 * (Lam / lam) ^ 2 / (2 * β + 1) ^ 2)
+                = (4 * β ^ 2 / (2 * β + 1) ^ 2) * (2 * (Lam / lam) ^ 2) := by ring
+              _ ≤ 1 * (2 * (Lam / lam) ^ 2) :=
+                  mul_le_mul_of_nonneg_right hβ_rat (by positivity)
+              _ = 2 * (Lam / lam) ^ 2 := one_mul _
           nlinarith
       _ = ENNReal.ofReal (2 * (1 + (Lam / lam) ^ 2)) *
             ENNReal.ofReal (∫ x in tsupport ζ, Yf x) := ENNReal.ofReal_mul (by positivity)
   have hlhs_eq : ∫⁻ x, ENNReal.ofReal (|ζ x| ^ pstar * (v x) ^ (-β * pstar)) =
       ∫⁻ x, ENNReal.ofReal (|ζ x * G (v x)| ^ pstar) := by
-    have hpos : 0 < pstar := by dsimp [pstar, d]; positivity
+    have hpos : 0 < pstar := div_pos (by dsimp [d]; positivity)
+      (by dsimp [d]; push_cast; linarith)
     have hzero : ∀ x ∉ tsupport ζ,
         ENNReal.ofReal (|ζ x| ^ pstar * (v x) ^ (-β * pstar)) =
           ENNReal.ofReal (|ζ x * G (v x)| ^ pstar) := fun x hx ↦ by
@@ -4372,7 +4601,7 @@ theorem moser_inv_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
       · exact hzero x hxζ
     exact lintegral_congr_ae hae
   rw [hlhs_eq]
-  exact hgns.trans ((mul_le_mul_left' hgrad_le _).trans_eq (by
+  exact hgns.trans ((mul_le_mul_right hgrad_le _).trans_eq (by
     rw [← mul_assoc, ← ENNReal.ofReal_mul (by positivity)]))
 
 /-- Truncated `C¹(ℝ)` power function `t ↦ max(t,0) * (capSmooth M (max(t,0)))^γ` (`γ > 0`),
@@ -4437,36 +4666,38 @@ lemma hasDerivAt_posPowCap {M γ : ℝ} (hM : 0 < M) (hγ : 0 < γ) (t : ℝ) :
     HasDerivAt (posPowCap M γ) (posPowCapDeriv M γ t) t := by
   unfold posPowCap posPowCapDeriv
   rcases lt_trichotomy t 0 with hlt | rfl | hgt
-  · rw [if_pos hlt.le, if_pos hlt.le]
+  · rw [ite_eq_left hlt.le]
     exact (hasDerivAt_const t (0 : ℝ)).congr_of_eventuallyEq
-      (Filter.eventually_of_mem (Iio_mem_nhds hlt) fun s hs ↦ if_pos hs.le)
-  · rw [if_pos le_rfl, if_pos le_rfl]
+      (Filter.eventually_of_mem (Iio_mem_nhds hlt) fun s hs ↦ ite_eq_left hs.le)
+  · rw [ite_eq_left le_rfl]
     have hl : HasDerivWithinAt (fun s ↦ if s ≤ 0 then 0 else s * (capSmooth M s) ^ γ)
         0 (Iic 0) 0 :=
-      (hasDerivAt_const 0 (0 : ℝ)).hasDerivWithinAt.congr (fun s hs ↦ if_pos hs) (if_pos le_rfl)
+      (hasDerivAt_const 0 (0 : ℝ)).hasDerivWithinAt.congr
+        (fun s hs ↦ ite_eq_left hs) (ite_eq_left le_rfl)
     have hr : HasDerivWithinAt (fun s ↦ if s ≤ 0 then 0 else s * (capSmooth M s) ^ γ)
         0 (Ici 0) 0 := by
       have hd : HasDerivAt (fun s : ℝ ↦ s ^ (γ + 1)) 0 0 := by
         simpa [Real.zero_rpow hγ.ne'] using
-          hasDerivAt_rpow_const (p := γ + 1) (Or.inr (by linarith : 1 ≤ γ + 1)) (x := (0 : ℝ))
+          Real.hasDerivAt_rpow_const (p := γ + 1) (Or.inr (by linarith : 1 ≤ γ + 1)) (x := (0 : ℝ))
       have hev : (fun s ↦ if s ≤ 0 then 0 else s * (capSmooth M s) ^ γ) =ᶠ[𝓝[Ici 0] 0]
           fun s ↦ s ^ (γ + 1) := by
         refine Filter.eventually_of_mem (Ico_mem_nhdsGE hM) fun s hs ↦ ?_
         rcases eq_or_lt_of_le hs.1 with rfl | hp
-        · rw [if_pos le_rfl, Real.zero_rpow (by linarith)]
-        · rw [if_neg (not_le_of_gt hp), capSmooth_eq_self hs.2.le,
+        · simp [Real.zero_rpow (by linarith : γ + 1 ≠ 0)]
+        · dsimp only; rw [ite_eq_right (not_le_of_gt hp), capSmooth_eq_self hs.2.le,
             Real.rpow_add hp, Real.rpow_one, mul_comm]
       exact hd.hasDerivWithinAt.congr_of_eventuallyEq hev (by
-        rw [if_pos le_rfl, Real.zero_rpow (by linarith)])
-    exact hasDerivAt_iff_hasDerivWithinAt_Iic_Ici.mpr ⟨hl, hr⟩
-  · rw [if_neg (not_le_of_gt hgt), if_neg (not_le_of_gt hgt)]
+        rw [ite_eq_left le_rfl, Real.zero_rpow (by linarith)])
+    exact hasDerivWithinAt_univ.mp (by rw [← Iic_union_Ici (a := (0 : ℝ))]; exact hl.union hr)
+  · rw [ite_eq_right (not_le_of_gt hgt)]
     have hnh : (fun s ↦ if s ≤ 0 then 0 else s * (capSmooth M s) ^ γ) =ᶠ[𝓝 t]
         fun s ↦ s * (capSmooth M s) ^ γ :=
-      Filter.eventually_of_mem (Ioi_mem_nhds hgt) fun s hs ↦ if_neg (not_le_of_gt hs)
+      Filter.eventually_of_mem (Ioi_mem_nhds hgt) fun s hs ↦ ite_eq_right (not_le_of_gt hs)
     refine HasDerivAt.congr_of_eventuallyEq ?_ hnh
     have hcap := (hasDerivAt_capSmooth M t).rpow_const (p := γ) (Or.inl (capSmooth_pos hM hgt).ne')
     have hmul := (hasDerivAt_id t).mul hcap
-    convert hmul using 1; ring
+    exact (hmul.congr_deriv (by dsimp [id]; ring)).congr_of_eventuallyEq
+      (Eventually.of_forall fun _ ↦ rfl)
 
 lemma contDiff_posPowCap {M γ : ℝ} (hM : 0 < M) (hγ : 0 < γ) :
     ContDiff ℝ 1 (posPowCap M γ) := by
@@ -4478,7 +4709,7 @@ lemma contDiff_posPowCap {M γ : ℝ} (hM : 0 < M) (hγ : 0 < γ) :
   have hcont_pos : ContinuousOn (posPowCapDeriv M γ) (Ioi 0) := by
     refine ContinuousOn.congr (f := fun t ↦ (capSmooth M t) ^ γ +
         γ * t * (capSmooth M t) ^ (γ - 1) * capSmoothDeriv M t) ?_
-      (fun t ht ↦ by unfold posPowCapDeriv; rw [if_neg (not_le_of_gt ht)])
+      (fun t ht ↦ by unfold posPowCapDeriv; rw [ite_eq_right (not_le_of_gt ht)])
     have hcc : Continuous (capSmooth M) := (contDiff_capSmooth M).continuous
     have hcd : Continuous (capSmoothDeriv M) := by
       have := (contDiff_capSmooth M).continuous_deriv le_rfl
@@ -4493,7 +4724,7 @@ lemma contDiff_posPowCap {M γ : ℝ} (hM : 0 < M) (hγ : 0 < γ) :
   rcases lt_trichotomy t 0 with hlt | rfl | hgt
   · have hev : posPowCapDeriv M γ =ᶠ[𝓝 t] 0 :=
       Filter.eventually_of_mem (Iio_mem_nhds hlt) fun s hs ↦ by
-        unfold posPowCapDeriv; rw [if_pos hs.le]; rfl
+        unfold posPowCapDeriv; rw [ite_eq_left hs.le]; rfl
     exact continuousAt_const.congr hev.symm
   · rw [ContinuousAt, show posPowCapDeriv M γ 0 = 0 by simp [posPowCapDeriv]]
     refine Metric.tendsto_nhds.mpr fun ε hε ↦ ?_
@@ -4507,8 +4738,8 @@ lemma contDiff_posPowCap {M γ : ℝ} (hM : 0 < M) (hγ : 0 < γ) :
       have hsM : s ≤ M := hs.le.trans (min_le_left _ _)
       have hsp : s < (ε / (2 * (γ + 1))) ^ γ⁻¹ := lt_of_lt_of_le hs (min_le_right _ _)
       have hval : posPowCapDeriv M γ s = (γ + 1) * s ^ γ := by
-        unfold posPowCapDeriv; rw [if_neg (not_le_of_gt hs0), capSmooth_eq_self hsM]
-        unfold capSmoothDeriv; rw [if_pos hsM, mul_one]
+        unfold posPowCapDeriv; rw [ite_eq_right (not_le_of_gt hs0), capSmooth_eq_self hsM]
+        unfold capSmoothDeriv; rw [ite_eq_left hsM, mul_one]
         calc s ^ γ + γ * s * s ^ (γ - 1)
             = s ^ γ + γ * (s ^ (1 : ℝ) * s ^ (γ - 1)) := by rw [Real.rpow_one]; ring
           _ = s ^ γ + γ * s ^ γ := by rw [← Real.rpow_add hs0]; ring_nf
@@ -4517,8 +4748,8 @@ lemma contDiff_posPowCap {M γ : ℝ} (hM : 0 < M) (hγ : 0 < γ) :
       have hsg : s ^ γ < ε / (2 * (γ + 1)) := by
         calc s ^ γ < ((ε / (2 * (γ + 1))) ^ γ⁻¹) ^ γ :=
               Real.rpow_lt_rpow hs0.le hsp hγ
-          _ = ε / (2 * (γ + 1)) := by rw [← Real.rpow_mul (by positivity), inv_mul_cancel₀ hγ.ne',
-              Real.rpow_one]
+          _ = ε / (2 * (γ + 1)) := by
+            rw [← Real.rpow_mul (by positivity), inv_mul_cancel₀ hγ.ne', Real.rpow_one]
       have := mul_lt_mul_of_pos_left hsg (by linarith : 0 < γ + 1)
       have heq : (γ + 1) * (ε / (2 * (γ + 1))) = ε / 2 := by
         field_simp [(by linarith : 0 < γ + 1).ne']
@@ -4545,7 +4776,8 @@ theorem moser_pos_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
       ENNReal.ofReal (cS * β) *
         ∫⁻ x, ENNReal.ofReal (euclNormSq (gradVec ζ x) * (max (u x) 0) ^ (2 * β)) := by
   intro d pstar cS
-  have hpstar_pos : 0 < pstar := by dsimp [pstar, d]; positivity
+  have hpstar_pos : 0 < pstar := div_pos (by dsimp [d]; positivity)
+    (by dsimp [d]; push_cast; linarith)
   -- Helper: given `C¹` globally Lipschitz `F, G` with `F ≥ 0`, `F' ≥ 0`, `F² ≤ G² * F'`,
   -- `(G')² ≤ β * F'`, and `|G t| ≤ (max t 0)^β`, deduce the GNS-Caccioppoli inequality for `G`.
   have hgen : ∀ (F G : ℝ → ℝ) (LF LG : ℝ),
@@ -4624,27 +4856,31 @@ theorem moser_pos_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
         (((hζ.continuous.pow 2).aestronglyMeasurable.mul
           ((hF.continuous_deriv le_rfl).comp_aestronglyMeasurable
             (hu.1.u_meas.mono_set hζ_sub))).mul
-          (Finset.aestronglyMeasurable_sum Finset.univ fun i _ ↦
+          (Finset.aestronglyMeasurable_fun_sum Finset.univ fun i _ ↦
             ((hu.1.g_meas i).mono_set hζ_sub).pow 2))
         (ae_restrict_of_forall_mem hζ_cs.isCompact.isClosed.measurableSet fun x hx ↦ by
           rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (mul_nonneg (sq_nonneg _) (hF'nn _))
             (euclNormSq_nonneg _))]
           have hz2 : ζ x ^ 2 ≤ Cζ ^ 2 := by
-            have := (by simpa [Real.norm_eq_abs] using hMζ x hx).trans (le_max_left _ _)
-            nlinarith [sq_abs (ζ x), abs_nonneg (ζ x)]
+            have hz := (show |ζ x| ≤ Mζ by simpa [Real.norm_eq_abs] using hMζ x hx).trans
+              (le_max_left Mζ 0)
+            rw [← sq_abs (ζ x)]; exact pow_le_pow_left₀ (abs_nonneg _) hz 2
           have hd : deriv F (u x) ≤ LF := (le_abs_self _).trans (hF'bd _)
           exact mul_le_mul_of_nonneg_right
             (mul_le_mul hz2 hd (hF'nn _) (by positivity)) (euclNormSq_nonneg _))
     have hLip_F : ∀ s t : ℝ, |F s - F t| ≤ LF * |s - t| := fun s t ↦ by
       have hlip : LipschitzWith ⟨LF, hLF⟩ F :=
         lipschitzWith_of_nnnorm_deriv_le (hF.differentiable one_ne_zero) fun r ↦ by
-          exact_mod_cast (by simpa [Real.norm_eq_abs] using hF'bd r)
-      simpa [Real.dist_eq, NNReal.coe_mk] using hlip.dist_le_mul s t
+          change ‖deriv F r‖ ≤ LF; simpa [Real.norm_eq_abs] using hF'bd r
+      have h := hlip.dist_le_mul s t
+      rw [Real.dist_eq, Real.dist_eq] at h
+      exact h
     have hYf_i : IntegrableOn Yf (tsupport ζ) volume := by
       refine ⟨(continuous_finsetSum Finset.univ fun i _ ↦
           (continuous_partialDeriv hζ i).pow 2).aestronglyMeasurable.mul
-        ((continuous_id.max continuous_const).comp_aestronglyMeasurable
-          (hu.1.u_meas.mono_set hζ_sub) |>.rpow_const (p := 2 * β)), ?_⟩
+        ((Real.continuous_rpow_const (by linarith : 0 ≤ 2 * β)).comp_aestronglyMeasurable
+          ((continuous_id.max continuous_const).comp_aestronglyMeasurable
+            (hu.1.u_meas.mono_set hζ_sub))), ?_⟩
       have hle : ∫⁻ x in tsupport ζ, ‖Yf x‖ₑ ≤ ∫⁻ x, ENNReal.ofReal (Yf x) := by
         calc ∫⁻ x in tsupport ζ, ‖Yf x‖ₑ
             = ∫⁻ x in tsupport ζ, ENNReal.ofReal (Yf x) :=
@@ -4665,10 +4901,10 @@ theorem moser_pos_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
           (continuous_partialDeriv hζ i).pow 2).continuousOn
       set Cζ : ℝ := max Mζ 0; set Cg : ℝ := max Mg 0
       refine ((hg_i.const_mul (Lam * (1 + Cζ ^ 2 * LF))).add
-        (((integrableOn_const hζ_cs.isCompact.measure_lt_top.ne).add
+        (((integrableOn_const (C := 2 * F 0 ^ 2) hζ_cs.isCompact.measure_lt_top.ne).add
           (hu2.const_mul (2 * LF ^ 2))).const_mul (Lam * Cζ ^ 2 * Cg))).mono'
-        (Finset.aestronglyMeasurable_sum Finset.univ fun i _ ↦
-          (Finset.aestronglyMeasurable_sum Finset.univ fun j _ ↦
+        (Finset.aestronglyMeasurable_fun_sum Finset.univ fun i _ ↦
+          (Finset.aestronglyMeasurable_fun_sum Finset.univ fun j _ ↦
             ((hA_meas i j).aestronglyMeasurable.mono_set hζ_sub).mul
               ((hu.1.g_meas j).mono_set hζ_sub)).mul
             ((((aestronglyMeasurable_const.mul hζ.continuous.aestronglyMeasurable).mul
@@ -4681,17 +4917,20 @@ theorem moser_pos_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
           rw [Real.norm_eq_abs, dotProduct_add, dotProduct_smul, dotProduct_smul,
             smul_eq_mul, smul_eq_mul]
           have hz : |ζ x| ≤ Cζ :=
-            (by simpa [Real.norm_eq_abs] using hMζ x hx).trans (le_max_left _ _)
-          have hz2 : ζ x ^ 2 ≤ Cζ ^ 2 := by nlinarith [sq_abs (ζ x), abs_nonneg (ζ x)]
+            (show |ζ x| ≤ Mζ by simpa [Real.norm_eq_abs] using hMζ x hx).trans (le_max_left _ _)
+          have hz2 : ζ x ^ 2 ≤ Cζ ^ 2 := by
+            rw [← sq_abs (ζ x)]; exact pow_le_pow_left₀ (abs_nonneg _) hz 2
           have hgb : euclNormSq (gradVec ζ x) ≤ Cg := by
-            have := hMg x hx; rw [Real.norm_eq_abs, abs_of_nonneg (euclNormSq_nonneg _)] at this
-            exact this.trans (le_max_left _ _)
+            have hm := hMg x hx
+            simp only [Pi.pow_apply, Real.norm_eq_abs] at hm
+            exact (le_abs_self _).trans (hm.trans (le_max_left _ _))
           have hF0 : |F (u x)| ≤ |F 0| + LF * |u x| := by
             have := hLip_F (u x) 0; simp only [sub_zero] at this
             linarith [abs_sub_abs_le_abs_sub (F (u x)) (F 0)]
           have hF2 : F (u x) ^ 2 ≤ 2 * F 0 ^ 2 + 2 * LF ^ 2 * u x ^ 2 := by
-            nlinarith [sq_abs (F (u x)), sq_abs (F 0), sq_abs (u x), abs_nonneg (F 0),
-              abs_nonneg (u x), sq_nonneg (|F 0| - LF * |u x|)]
+            have hsq : F (u x) ^ 2 ≤ (|F 0| + LF * |u x|) ^ 2 := by
+              rw [← sq_abs (F (u x))]; exact pow_le_pow_left₀ (abs_nonneg _) hF0 2
+            nlinarith [hsq, sq_abs (F 0), sq_abs (u x), sq_nonneg (|F 0| - LF * |u x|)]
           have hd1 := matrix_dot_abs_le hLam (fun _ _ ↦ hA_bd x (hζ_sub hx) _) x (g x) (gradVec ζ x)
           have hd2 := matrix_dot_abs_le hLam (fun _ _ ↦ hA_bd x (hζ_sub hx) _) x (g x) (g x)
           have ha : |2 * ζ x * F (u x) * dotProduct (A x *ᵥ g x) (gradVec ζ x)| ≤
@@ -4700,10 +4939,12 @@ theorem moser_pos_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
             have hy : 2 * Real.sqrt (euclNormSq (g x)) *
                 (|ζ x| * |F (u x)| * Real.sqrt (euclNormSq (gradVec ζ x))) ≤
                 euclNormSq (g x) + ζ x ^ 2 * F (u x) ^ 2 * euclNormSq (gradVec ζ x) := by
-              nlinarith [sq_nonneg (Real.sqrt (euclNormSq (g x)) -
+              have hb2 : (|ζ x| * |F (u x)| * Real.sqrt (euclNormSq (gradVec ζ x))) ^ 2 =
+                  ζ x ^ 2 * F (u x) ^ 2 * euclNormSq (gradVec ζ x) := by
+                rw [mul_pow, mul_pow, sq_abs, sq_abs, Real.sq_sqrt (euclNormSq_nonneg _)]
+              nlinarith [hb2, sq_nonneg (Real.sqrt (euclNormSq (g x)) -
                 |ζ x| * |F (u x)| * Real.sqrt (euclNormSq (gradVec ζ x))),
-                Real.sq_sqrt (euclNormSq_nonneg (g x)),
-                Real.sq_sqrt (euclNormSq_nonneg (gradVec ζ x)), sq_abs (ζ x), sq_abs (F (u x))]
+                Real.sq_sqrt (euclNormSq_nonneg (g x))]
             exact ((mul_le_mul_of_nonneg_left hd1 (by positivity)).trans_eq (by ring)).trans
               (mul_le_mul_of_nonneg_left hy hLam)
           have hb : |ζ x ^ 2 * deriv F (u x) * dotProduct (A x *ᵥ g x) (g x)| ≤
@@ -4720,7 +4961,8 @@ theorem moser_pos_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
           have hadd := abs_add_le
             (2 * ζ x * F (u x) * dotProduct (A x *ᵥ g x) (gradVec ζ x))
             (ζ x ^ 2 * deriv F (u x) * dotProduct (A x *ᵥ g x) (g x))
-          nlinarith)
+          have hzt' := mul_le_mul_of_nonneg_left hzt hLam
+          dsimp only [Pi.add_apply] at *; linarith [hadd, ha, hb, hzt'])
     have hzero_supp : ∀ x ∉ tsupport ζ,
         dotProduct (A x *ᵥ g x)
           ((2 * ζ x * F (u x)) • gradVec ζ x + (ζ x ^ 2 * deriv F (u x)) • g x) = 0 :=
@@ -4731,8 +4973,10 @@ theorem moser_pos_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
         simp [image_eq_zero_of_notMem_tsupport hx, h0]
     have hmono := setIntegral_mono_on ((hXf_i.const_mul _).sub (hYf_i.const_mul _)) hdot_i
       hζ_cs.isCompact.isClosed.measurableSet hpt
-    rw [setIntegral_eq_integral_of_forall_compl_eq_zero hzero_supp, htest,
-      integral_sub (hXf_i.const_mul _) (hYf_i.const_mul _),
+    have hsub_eq := integral_sub (hXf_i.const_mul (lam / 2))
+      (hYf_i.const_mul (2 * Lam ^ 2 / lam))
+    change (∫ x in tsupport ζ, (lam / 2 * Xf x - 2 * Lam ^ 2 / lam * Yf x)) ≤ _ at hmono
+    rw [setIntegral_eq_integral_of_forall_compl_eq_zero hzero_supp, htest, hsub_eq,
       integral_const_mul, integral_const_mul] at hmono
     have hcac : ∫ x in tsupport ζ, Xf x ≤ 4 * (Lam / lam) ^ 2 * ∫ x in tsupport ζ, Yf x := by
       have h1 : (lam / 2) * ∫ x in tsupport ζ, Xf x ≤
@@ -4757,8 +5001,10 @@ theorem moser_pos_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
           (euclNormSq (G (u x) • gradVec ζ x + (ζ x * deriv G (u x)) • g x)) =
           ∫⁻ x in tsupport ζ, ENNReal.ofReal
             (euclNormSq (G (u x) • gradVec ζ x + (ζ x * deriv G (u x)) • g x)) :=
-        (setLIntegral_eq_lintegral_of_forall_compl_eq_zero
-          hζ_cs.isCompact.isClosed.measurableSet fun x hx ↦ by simp [hzero_h x hx, euclNormSq]).symm
+        (setLIntegral_eq_of_compl_zero
+          hζ_cs.isCompact.isClosed.measurableSet fun x hx ↦ by
+            rw [show G (u x) • gradVec ζ x + (ζ x * deriv G (u x)) • g x = 0 from
+              hzero_h x hx]; simp [euclNormSq]).symm
       rw [h1]
       calc ∫⁻ x in tsupport ζ, ENNReal.ofReal
               (euclNormSq (G (u x) • gradVec ζ x + (ζ x * deriv G (u x)) • g x))
@@ -4774,14 +5020,20 @@ theorem moser_pos_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
                       rw [← Real.rpow_natCast _ 2, ← Real.rpow_mul (le_max_right _ _)]
                       congr 1; push_cast; ring
               have hgb := mul_le_mul_of_nonneg_right (hG'F' (u x)) (euclNormSq_nonneg (g x))
-              have hz : (ζ x * deriv G (u x)) ^ 2 * euclNormSq (g x) ≤ β * Xf x := by
-                rw [mul_pow]
-                exact (mul_le_mul_of_nonneg_left hgb (sq_nonneg _)).trans_eq (by dsimp [Xf]; ring)
+              have hz : (ζ x * deriv G (u x)) ^ 2 * euclNormSq (g x) ≤ β * Xf x :=
+                calc (ζ x * deriv G (u x)) ^ 2 * euclNormSq (g x)
+                    = ζ x ^ 2 * (deriv G (u x) ^ 2 * euclNormSq (g x)) := by
+                      rw [mul_pow]; ring
+                  _ ≤ ζ x ^ 2 * (β * deriv F (u x) * euclNormSq (g x)) :=
+                      mul_le_mul_of_nonneg_left hgb (sq_nonneg _)
+                  _ = β * Xf x := by dsimp [Xf]; ring
               have hgy : G (u x) ^ 2 * euclNormSq (gradVec ζ x) ≤ Yf x :=
                 (mul_le_mul_of_nonneg_right hG2 (euclNormSq_nonneg _)).trans_eq (mul_comm _ _)
               linarith)
-        _ = ENNReal.ofReal (2 * ∫ x in tsupport ζ, Yf x + 2 * β * ∫ x in tsupport ζ, Xf x) := by
+        _ = ENNReal.ofReal (2 * (∫ x in tsupport ζ, Yf x) +
+              2 * β * (∫ x in tsupport ζ, Xf x)) := by
             rw [← ofReal_integral_eq_lintegral_ofReal
+              (f := fun x ↦ 2 * Yf x + 2 * β * Xf x)
               ((hYf_i.const_mul 2).add (hXf_i.const_mul (2 * β))) (Eventually.of_forall fun x ↦
                 add_nonneg (mul_nonneg (by norm_num) (mul_nonneg (euclNormSq_nonneg _)
                   (Real.rpow_nonneg (le_max_right _ _) _)))
@@ -4789,7 +5041,8 @@ theorem moser_pos_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
                     (euclNormSq_nonneg _)))),
               integral_add (hYf_i.const_mul 2) (hXf_i.const_mul (2 * β)),
               integral_const_mul, integral_const_mul]
-        _ ≤ ENNReal.ofReal (2 * (1 + 4 * (Lam / lam) ^ 2) * β * ∫ x in tsupport ζ, Yf x) := by
+        _ ≤ ENNReal.ofReal (2 * (1 + 4 * (Lam / lam) ^ 2) * β *
+              (∫ x in tsupport ζ, Yf x)) := by
             refine ENNReal.ofReal_le_ofReal ?_
             have hYnn : 0 ≤ ∫ x in tsupport ζ, Yf x :=
               integral_nonneg fun x ↦ mul_nonneg (euclNormSq_nonneg _)
@@ -4802,8 +5055,9 @@ theorem moser_pos_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
               ofReal_integral_eq_lintegral_ofReal hYf_i (Eventually.of_forall fun x ↦
                 mul_nonneg (euclNormSq_nonneg _) (Real.rpow_nonneg (le_max_right _ _) _))]
         _ ≤ ENNReal.ofReal (2 * (1 + 4 * (Lam / lam) ^ 2) * β) *
-              ∫⁻ x, ENNReal.ofReal (Yf x) := by gcongr; exact setLIntegral_le_lintegral _ _
-    exact hgns.trans ((mul_le_mul_left' hgrad_le _).trans_eq (by
+              ∫⁻ x, ENNReal.ofReal (Yf x) :=
+              mul_le_mul_right (setLIntegral_le_lintegral _ _) _
+    exact hgns.trans ((mul_le_mul_right hgrad_le _).trans_eq (by
       rw [← mul_assoc, ← ENNReal.ofReal_mul (by positivity)]
       congr 2; dsimp [cS]; ring))
   -- Split `β = 1` (via `posPartSmooth ε`) vs `β > 1` (via `posPowCap M`).
@@ -4843,8 +5097,9 @@ theorem moser_pos_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
           have hb := posPartSmoothDeriv_bounds hε t; nlinarith)
         (fun t ↦ ⟨posPartSmooth_nonneg hε t, by simpa using posPartSmooth_le_max hε t⟩)
       have hp := ENNReal.rpow_le_rpow h (by positivity : 0 ≤ pstar / 2)
-      rwa [← ENNReal.rpow_mul, show (2 / pstar) * (pstar / 2) = 1 by field_simp [hpstar_pos.ne'],
+      rw [← ENNReal.rpow_mul, show (2 / pstar) * (pstar / 2) = 1 by field_simp [hpstar_pos.ne'],
         ENNReal.rpow_one] at hp
+      simpa [mul_one] using hp
     have hfatou : ∫⁻ x, ENNReal.ofReal (|ζ x| ^ pstar * (max (u x) 0) ^ (1 * pstar)) ≤
         liminf (fun k : ℕ ↦
           ∫⁻ x, ENNReal.ofReal (|ζ x * posPartSmooth ((k : ℝ) + 1)⁻¹ (u x)| ^ pstar)) atTop := by
@@ -4869,24 +5124,40 @@ theorem moser_pos_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
                 (continuous_abs.continuousAt.tendsto.comp (ht.const_mul (ζ x))))
           have heq : |ζ x| ^ pstar * (max (u x) 0) ^ (1 * pstar) =
               |ζ x * max (u x) 0| ^ pstar := by
-            rw [one_mul, abs_mul, abs_of_nonneg (le_max_right _ _),
-              Real.mul_rpow (abs_nonneg _) (le_max_right _ _)]
+            rw [one_mul, abs_mul, abs_of_nonneg (le_max_right (u x) 0),
+              Real.mul_rpow (abs_nonneg _) (le_max_right (u x) 0)]
           rw [heq]; exact hlim.liminf_eq.symm
+      have hu_ind : AEMeasurable ((tsupport ζ).indicator u) volume :=
+        (aemeasurable_indicator_iff hζ_cs.isCompact.isClosed.measurableSet).mpr
+          (hu.1.u_meas.mono_set hζ_sub).aemeasurable
+      have hrew_k : ∀ (k : ℕ) (x : Fin (n + 3) → ℝ),
+          ζ x * posPartSmooth ((k : ℝ) + 1)⁻¹ (u x) =
+            ζ x * posPartSmooth ((k : ℝ) + 1)⁻¹ ((tsupport ζ).indicator u x) := fun k x ↦ by
+        by_cases hx : x ∈ tsupport ζ
+        · simp [hx]
+        · simp [image_eq_zero_of_notMem_tsupport hx]
       calc ∫⁻ x, ENNReal.ofReal (|ζ x| ^ pstar * (max (u x) 0) ^ (1 * pstar))
           = ∫⁻ x, liminf (fun k : ℕ ↦
-              ENNReal.ofReal (|ζ x * posPartSmooth ((k : ℝ) + 1)⁻¹ (u x)| ^ pstar)) atTop :=
-            lintegral_congr hae
-        _ ≤ _ := lintegral_liminf_le' fun k ↦
-            (ENNReal.measurable_ofReal.comp
-              ((continuous_abs.measurable.comp
-                (hζ.continuous.measurable.mul_aemeasurable
-                  ((contDiff_posPartSmooth (by positivity : (0 : ℝ) < ((k : ℝ) + 1)⁻¹)).continuous
-                    |>.comp_aemeasurable (hu.1.u_meas.mono_set hζ_sub)))).pow_const pstar))
+              ENNReal.ofReal (|ζ x * posPartSmooth ((k : ℝ) + 1)⁻¹
+                ((tsupport ζ).indicator u x)| ^ pstar)) atTop :=
+            lintegral_congr fun x ↦ by simpa only [hrew_k] using hae x
+        _ ≤ liminf (fun k : ℕ ↦ ∫⁻ x, ENNReal.ofReal
+              (|ζ x * posPartSmooth ((k : ℝ) + 1)⁻¹
+                ((tsupport ζ).indicator u x)| ^ pstar)) atTop :=
+            lintegral_liminf_le' fun k ↦
+              (ENNReal.measurable_ofReal.comp_aemeasurable
+                ((continuous_abs.measurable.comp_aemeasurable
+                  (hζ.continuous.measurable.aemeasurable.mul
+                    ((contDiff_posPartSmooth
+                      (by positivity : (0 : ℝ) < ((k : ℝ) + 1)⁻¹)).continuous.measurable
+                        |>.comp_aemeasurable hu_ind))).pow_const pstar))
+        _ = _ := by congr 1; ext k; exact lintegral_congr fun x ↦ by rw [← hrew_k]
     have hfin := hfatou.trans ((liminf_le_liminf (Eventually.of_forall hstep_k)).trans_eq
-      liminf_const)
+      (liminf_const _))
     have := ENNReal.rpow_le_rpow hfin (by positivity : 0 ≤ 2 / pstar)
-    rwa [← ENNReal.rpow_mul, show (pstar / 2) * (2 / pstar) = 1 by field_simp [hpstar_pos.ne'],
+    rw [← ENNReal.rpow_mul, show (pstar / 2) * (2 / pstar) = 1 by field_simp [hpstar_pos.ne'],
       ENNReal.rpow_one] at this
+    simpa [mul_one] using this
   · -- Case `β > 1`: `posPowCap M (2β - 2)` and `posPowCap M (β - 1)` with `M = k + 1 → ∞`!
     have hγ1 : 0 < 2 * β - 2 := by linarith
     have hγ2 : 0 < β - 1 := by linarith
@@ -4899,7 +5170,9 @@ theorem moser_pos_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
       have hM : 0 < M := by positivity
       have h := hgen (posPowCap M (2 * β - 2)) (posPowCap M (β - 1))
         ((2 * β - 1) * (M + 1) ^ (2 * β - 2)) (β * (M + 1) ^ (β - 1))
-        (contDiff_posPowCap hM hγ1) (contDiff_posPowCap hM hγ2) (by positivity) (by positivity)
+        (contDiff_posPowCap hM hγ1) (contDiff_posPowCap hM hγ2)
+        (mul_nonneg (by linarith) (Real.rpow_nonneg (by linarith) _))
+        (mul_nonneg (by linarith) (Real.rpow_nonneg (by linarith) _))
         (fun t ↦ by
           rw [(hasDerivAt_posPowCap hM hγ1 t).deriv,
             abs_of_nonneg (posPowCapDeriv_bounds hM hγ1 t).1]
@@ -4936,9 +5209,10 @@ theorem moser_pos_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
                     pow_le_pow_left₀ (by positivity) (mul_le_mul_of_nonneg_left
                       (Real.rpow_le_rpow hp.le (capSmooth_le_self M t) hγ2.le) h0.le) 2
                 _ = (t ^ β) ^ 2 := by
-                    congr 1; rw [← Real.rpow_one t, ← Real.rpow_add h0]; ring_nf
-                    exact (Real.rpow_one t).symm |> fun _ ↦ by
-                      rw [← Real.rpow_add h0]; ring_nf
+                    congr 1
+                    calc t * t ^ (β - 1) = t ^ (1 : ℝ) * t ^ (β - 1) := by rw [Real.rpow_one]
+                      _ = t ^ (1 + (β - 1)) := (Real.rpow_add h0 _ _).symm
+                      _ = t ^ β := by ring_nf
                 _ = t ^ (2 * β) := by
                     rw [← Real.rpow_natCast _ 2, ← Real.rpow_mul h0.le]; congr 1; push_cast; ring
             rw [hsq]
@@ -4963,7 +5237,11 @@ theorem moser_pos_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
                       rw [Real.rpow_one]; ring
                   _ = t * capSmoothDeriv M t * p ^ (β - 1) := by
                       rw [← Real.rpow_add hp]; ring_nf
-              linarith
+              calc p ^ (β - 1) + (β - 1) * t * p ^ (β - 1 - 1) * capSmoothDeriv M t
+                  = p ^ (β - 1) + (β - 1) * (t * capSmoothDeriv M t * p ^ (β - 1 - 1)) := by
+                    ring
+                _ = p ^ (β - 1) + (β - 1) * (s * p ^ (β - 1)) := by rw [this]
+                _ = p ^ (β - 1) * (1 + (β - 1) * s) := by ring
             have hF_eq : p ^ (2 * β - 2) + (2 * β - 2) * t * p ^ (2 * β - 2 - 1) *
                 capSmoothDeriv M t = p ^ (2 * β - 2) * (1 + (2 * β - 2) * s) := by
               have : t * capSmoothDeriv M t * p ^ (2 * β - 2 - 1) = s * p ^ (2 * β - 2) := by
@@ -4973,11 +5251,18 @@ theorem moser_pos_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
                       rw [Real.rpow_one]; ring
                   _ = t * capSmoothDeriv M t * p ^ (2 * β - 2) := by
                       rw [← Real.rpow_add hp]; ring_nf
-              linarith
+              calc p ^ (2 * β - 2) +
+                    (2 * β - 2) * t * p ^ (2 * β - 2 - 1) * capSmoothDeriv M t
+                  = p ^ (2 * β - 2) + (2 * β - 2) *
+                      (t * capSmoothDeriv M t * p ^ (2 * β - 2 - 1)) := by ring
+                _ = p ^ (2 * β - 2) + (2 * β - 2) * (s * p ^ (2 * β - 2)) := by rw [this]
+                _ = p ^ (2 * β - 2) * (1 + (2 * β - 2) * s) := by ring
             rw [hG_eq, hF_eq, mul_pow,
               ← Real.rpow_natCast (p ^ (β - 1)) 2, ← Real.rpow_mul hp.le,
               show (β - 1) * ((2 : ℕ) : ℝ) = 2 * β - 2 by push_cast; ring]
-            have hrat : (1 + (β - 1) * s) ^ 2 ≤ β * (1 + (2 * β - 2) * s) := by nlinarith
+            have hrat : (1 + (β - 1) * s) ^ 2 ≤ β * (1 + (2 * β - 2) * s) := by
+              nlinarith [mul_le_mul_of_nonneg_left hs1 hs0,
+                mul_nonneg (sub_nonneg.mpr hβ) hs0, sq_nonneg (β - 1)]
             calc p ^ (2 * β - 2) * (1 + (β - 1) * s) ^ 2
                 ≤ p ^ (2 * β - 2) * (β * (1 + (2 * β - 2) * s)) :=
                   mul_le_mul_of_nonneg_left hrat (Real.rpow_nonneg hp.le _)
@@ -5005,18 +5290,33 @@ theorem moser_pos_step_w12 {n : ℕ} {Ω : Set (Fin (n + 3) → ℝ)} (hΩ : IsO
               Real.mul_rpow (abs_nonneg _) (Real.rpow_nonneg (le_max_right _ _) _),
               ← Real.rpow_mul (le_max_right _ _)]
           exact (Filter.Tendsto.liminf_eq (tendsto_const_nhds.congr' hev.symm)).symm
+      have hu_ind : AEMeasurable ((tsupport ζ).indicator u) volume :=
+        (aemeasurable_indicator_iff hζ_cs.isCompact.isClosed.measurableSet).mpr
+          (hu.1.u_meas.mono_set hζ_sub).aemeasurable
+      have hrew_k : ∀ (k : ℕ) (x : Fin (n + 3) → ℝ),
+          ζ x * posPowCap ((k : ℝ) + 1) (β - 1) (u x) =
+            ζ x * posPowCap ((k : ℝ) + 1) (β - 1) ((tsupport ζ).indicator u x) := fun k x ↦ by
+        by_cases hx : x ∈ tsupport ζ
+        · simp [hx]
+        · simp [image_eq_zero_of_notMem_tsupport hx]
       calc ∫⁻ x, ENNReal.ofReal (|ζ x| ^ pstar * (max (u x) 0) ^ (β * pstar))
           = ∫⁻ x, liminf (fun k : ℕ ↦
-              ENNReal.ofReal (|ζ x * posPowCap ((k : ℝ) + 1) (β - 1) (u x)| ^ pstar)) atTop :=
-            lintegral_congr hae
-        _ ≤ _ := lintegral_liminf_le' fun k ↦
-            (ENNReal.measurable_ofReal.comp
-              ((continuous_abs.measurable.comp
-                (hζ.continuous.measurable.mul_aemeasurable
-                  ((contDiff_posPowCap (by positivity : (0 : ℝ) < (k : ℝ) + 1) hγ2).continuous
-                    |>.comp_aemeasurable (hu.1.u_meas.mono_set hζ_sub)))).pow_const pstar))
+              ENNReal.ofReal (|ζ x * posPowCap ((k : ℝ) + 1) (β - 1)
+                ((tsupport ζ).indicator u x)| ^ pstar)) atTop :=
+            lintegral_congr fun x ↦ by simpa only [hrew_k] using hae x
+        _ ≤ liminf (fun k : ℕ ↦ ∫⁻ x, ENNReal.ofReal
+              (|ζ x * posPowCap ((k : ℝ) + 1) (β - 1)
+                ((tsupport ζ).indicator u x)| ^ pstar)) atTop :=
+            lintegral_liminf_le' fun k ↦
+              (ENNReal.measurable_ofReal.comp_aemeasurable
+                ((continuous_abs.measurable.comp_aemeasurable
+                  (hζ.continuous.measurable.aemeasurable.mul
+                    ((contDiff_posPowCap
+                      (by positivity : (0 : ℝ) < (k : ℝ) + 1) hγ2).continuous.measurable
+                        |>.comp_aemeasurable hu_ind))).pow_const pstar))
+        _ = _ := by congr 1; ext k; exact lintegral_congr fun x ↦ by rw [← hrew_k]
     have hfin := hfatou.trans ((liminf_le_liminf (Eventually.of_forall hstep_k)).trans_eq
-      liminf_const)
+      (liminf_const _))
     have := ENNReal.rpow_le_rpow hfin (by positivity : 0 ≤ 2 / pstar)
     rwa [← ENNReal.rpow_mul, show (pstar / 2) * (2 / pstar) = 1 by field_simp [hpstar_pos.ne'],
       ENNReal.rpow_one] at this
@@ -5054,7 +5354,10 @@ theorem moser_sup_l2_w12_d3 {n : ℕ}
   have hχ_gt1 : 1 < χ := (one_lt_div hdm2).mpr (by linarith)
   have hχ_pos : 0 < χ := by linarith
   have hgap_pos : 0 < R - r := sub_pos.mpr hrR
-  have hcS_pos : 0 < cS := by dsimp [cS]; positivity
+  have hcS_pos : 0 < cS := by
+    have hdm1 : 0 < d - 1 := by linarith
+    have hd_pos : 0 < d := by linarith
+    dsimp [cS]; positivity
   let rad : ℕ → ℝ := fun k ↦ r + (R - r) / (2 : ℝ) ^ k
   let B : ℕ → Set (Fin (n + 3) → ℝ) := fun k ↦ euclBall x₀ (rad k)
   let up : (Fin (n + 3) → ℝ) → ℝ≥0∞ := fun x ↦ ENNReal.ofReal (max (u x) 0)
@@ -5107,7 +5410,7 @@ theorem moser_sup_l2_w12_d3 {n : ℕ}
                 rw [hζ1, abs_one, Real.one_rpow, one_mul, hpstar,
                   show β * (2 * χ) = 2 * χ ^ (k + 1) by dsimp [β]; rw [pow_succ]; ring]
                 dsimp [up]
-                exact (ENNReal.ofReal_rpow_of_nonneg (le_max_right _ _) (by positivity)).symm
+                exact ENNReal.ofReal_rpow_of_nonneg (le_max_right _ _) (by positivity)
           _ ≤ _ := setLIntegral_le_lintegral _ _
       have hRHS : ENNReal.ofReal ((((d - 1) / (d - 2)) ^ 2 / d) *
             (2 * (1 + 4 * (Lam / lam) ^ 2)) * β) *
@@ -5122,7 +5425,7 @@ theorem moser_sup_l2_w12_d3 {n : ℕ}
                 (max (u x) 0) ^ (2 * β)) =
               ∫⁻ x in B k, ENNReal.ofReal (euclNormSq (gradVec ζ x) *
                 (max (u x) 0) ^ (2 * β)) :=
-            (setLIntegral_eq_lintegral_of_forall_compl_eq_zero
+            (setLIntegral_eq_of_compl_zero
               (isOpen_euclBall x₀ _).measurableSet fun x hx ↦ by
                 have hnot : x ∉ euclBall x₀ r₂ := fun hm ↦
                   hx (euclBall_mono (by linarith) hr2_lt.le hm)
@@ -5132,7 +5435,7 @@ theorem moser_sup_l2_w12_d3 {n : ℕ}
               ≤ ∫⁻ x in B k, ENNReal.ofReal (144 * (4 : ℝ) ^ k / (R - r) ^ 2) *
                   up x ^ (2 * χ ^ k) := lintegral_mono fun x ↦ by
                 dsimp [up, β]
-                rw [← ENNReal.ofReal_rpow_of_nonneg (le_max_right _ _) (by positivity),
+                rw [ENNReal.ofReal_rpow_of_nonneg (le_max_right _ _) (by positivity),
                   ← ENNReal.ofReal_mul (by positivity)]
                 refine ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right ?_
                   (Real.rpow_nonneg (le_max_right _ _) _))
@@ -5144,12 +5447,13 @@ theorem moser_sup_l2_w12_d3 {n : ℕ}
                 rw [show ((2 : ℝ) ^ k) ^ 2 = (4 : ℝ) ^ k by
                   rw [← pow_mul, mul_comm, pow_mul]; norm_num]; ring
             _ = _ := lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
-        exact (mul_le_mul_left' hgrad_bd _).trans_eq (by
+        exact (mul_le_mul_right hgrad_bd _).trans_eq (by
           rw [← mul_assoc, ← ENNReal.ofReal_mul (by positivity)]
           congr 2; dsimp [cS, β]; rw [mul_pow]; ring)
       have hexp : 2 / (2 * d / (d - 2)) = χ⁻¹ := by dsimp [χ]; field_simp [hdm2.ne']
-      exact (ENNReal.rpow_le_rpow hLHS (by positivity)).trans
-        ((by simpa [hexp] using hms).trans hRHS)
+      dsimp only at hms
+      rw [hexp] at hms
+      exact (ENNReal.rpow_le_rpow hLHS (by positivity)).trans (hms.trans hRHS)
     have hp := ENNReal.rpow_le_rpow hms_rew (by positivity : 0 ≤ (2 * χ ^ k)⁻¹)
     rw [← ENNReal.rpow_mul, ENNReal.mul_rpow_of_nonneg _ _ (by positivity)] at hp
     have hmul_exp : χ⁻¹ * (2 * χ ^ k)⁻¹ = (2 * χ ^ (k + 1))⁻¹ := by
@@ -5157,13 +5461,13 @@ theorem moser_sup_l2_w12_d3 {n : ℕ}
     rw [hmul_exp, ENNReal.ofReal_rpow_of_nonneg (by positivity) (by positivity)] at hp
     exact hp
   have hu_ae_m : AEMeasurable up (volume.restrict (⋂ k, B k)) :=
-    (ENNReal.measurable_ofReal.comp_aemeasurable
-      ((continuous_id.max continuous_const).comp_aemeasurable
-        (hu.1.u_meas.mono_set ((Set.iInter_subset B 0).trans (hsub_B 0)))))
+    ENNReal.measurable_ofReal.comp_aemeasurable
+      ((continuous_id.max continuous_const).measurable.comp_aemeasurable
+        (hu.1.u_meas.mono_set ((Set.iInter_subset B 0).trans (hsub_B 0))).aemeasurable)
   have hu0_m : AEMeasurable up (volume.restrict (B 0)) :=
-    (ENNReal.measurable_ofReal.comp_aemeasurable
-      ((continuous_id.max continuous_const).comp_aemeasurable
-        (hu.1.u_meas.mono_set (hsub_B 0))))
+    ENNReal.measurable_ofReal.comp_aemeasurable
+      ((continuous_id.max continuous_const).measurable.comp_aemeasurable
+        (hu.1.u_meas.mono_set (hsub_B 0)).aemeasurable)
   have hmoser := moser_iteration_essSup (μ := volume) (Ω := B) (u := up) hu_ae_m hu0_m
     (p₀ := 2) (χ := χ) (C₀ := cS / (R - r) ^ 2) (B := 4 * χ)
     (by norm_num) hχ_gt1 (by positivity) (by linarith) hstep
@@ -5181,10 +5485,10 @@ theorem moser_sup_l2_w12_d3 {n : ℕ}
   filter_upwards [ae_restrict_of_ae_restrict_of_subset hr_sub hmoser] with x hx
   rw [hB0, hK_eq] at hx
   refine hx.trans_eq ?_
+  rw [show (2 : ℝ)⁻¹ = 1 / 2 by norm_num]
   congr 2; refine lintegral_congr fun y ↦ ?_
   dsimp [up]
-  rw [← ENNReal.ofReal_rpow_of_nonneg (le_max_right _ _) (by norm_num),
-    show (2 : ℝ) = (2 : ℕ) by norm_num, Real.rpow_natCast]
+  rw [ENNReal.ofReal_rpow_of_nonneg (le_max_right _ _) (by norm_num), Real.rpow_two]
 
 /-- **De Giorgi–Nash–Moser local boundedness (Gilbarg–Trudinger Theorem 8.17)** for ANY weak
 solution `u ∈ W^{1,2}_loc(euclBall x₀ R)` (`d = n + 3 ≥ 3`): `u ∈ L^∞_loc(euclBall x₀ R)`! -/
@@ -5229,7 +5533,7 @@ theorem weak_sol_locally_bounded_d3 {n : ℕ}
             lintegral_mono fun y ↦ ENNReal.ofReal_le_ofReal (by
               by_cases h : 0 ≤ v y
               · rw [max_eq_left h]
-              · push Not at h; rw [max_eq_right h.le]; positivity)
+              · push Not at h; simp [max_eq_right h.le, sq_nonneg])
         _ = ENNReal.ofReal (∫ y in euclBall x₀ s, (v y) ^ 2) :=
             (ofReal_integral_eq_lintegral_ofReal hint (Eventually.of_forall fun _ ↦
               sq_nonneg _)).symm
@@ -5250,8 +5554,22 @@ theorem weak_sol_locally_bounded_d3 {n : ℕ}
       (s - r) ^ (-(((n + 3 : ℕ) : ℝ)) / 2)) *
       (∫⁻ y in euclBall x₀ s, ENNReal.ofReal ((max ((-u) y) 0) ^ 2)) ^ (1 / 2 : ℝ)).toReal
   refine ⟨max M1 M2, le_max_of_le_left ENNReal.toReal_nonneg, ?_⟩
-  have h1_nt : _ ≠ ⊤ := (ENNReal.mul_lt_top ENNReal.ofReal_lt_top (hfin_u u g hu)).ne
-  have h2_nt : _ ≠ ⊤ := (ENNReal.mul_lt_top ENNReal.ofReal_lt_top (hfin_u (-u) _ hu.neg)).ne
+  have h1_nt : ENNReal.ofReal ((
+      ((((n + 3 : ℕ) : ℝ) - 1) / (((n + 3 : ℕ) : ℝ) - 2)) ^ 2 / ((n + 3 : ℕ) : ℝ) *
+      (2 * (1 + 4 * (Lam / lam) ^ 2)) * 144) ^ (((n + 3 : ℕ) : ℝ) / 4) *
+      (4 * (((n + 3 : ℕ) : ℝ) / (((n + 3 : ℕ) : ℝ) - 2))) ^
+        (((n + 3 : ℕ) : ℝ) * (((n + 3 : ℕ) : ℝ) - 2) / 8) *
+      (s - r) ^ (-(((n + 3 : ℕ) : ℝ)) / 2)) *
+      (∫⁻ y in euclBall x₀ s, ENNReal.ofReal ((max (u y) 0) ^ 2)) ^ (1 / 2 : ℝ) ≠ ⊤ :=
+    ENNReal.mul_ne_top ENNReal.ofReal_ne_top (hfin_u u g hu).ne
+  have h2_nt : ENNReal.ofReal ((
+      ((((n + 3 : ℕ) : ℝ) - 1) / (((n + 3 : ℕ) : ℝ) - 2)) ^ 2 / ((n + 3 : ℕ) : ℝ) *
+      (2 * (1 + 4 * (Lam / lam) ^ 2)) * 144) ^ (((n + 3 : ℕ) : ℝ) / 4) *
+      (4 * (((n + 3 : ℕ) : ℝ) / (((n + 3 : ℕ) : ℝ) - 2))) ^
+        (((n + 3 : ℕ) : ℝ) * (((n + 3 : ℕ) : ℝ) - 2) / 8) *
+      (s - r) ^ (-(((n + 3 : ℕ) : ℝ)) / 2)) *
+      (∫⁻ y in euclBall x₀ s, ENNReal.ofReal ((max ((-u) y) 0) ^ 2)) ^ (1 / 2 : ℝ) ≠ ⊤ :=
+    ENNReal.mul_ne_top ENNReal.ofReal_ne_top (hfin_u (-u) _ hu.neg).ne
   filter_upwards [h1, h2] with x hx1 hx2
   have hb1 : max (u x) 0 ≤ M1 := by
     have := ENNReal.toReal_mono h1_nt hx1
@@ -5290,7 +5608,9 @@ theorem moser_sup_small_p0_w12_d3 {n : ℕ}
   have hd_eq : d = (n : ℝ) + 3 := by dsimp [d]; push_cast; rfl
   have hd_pos : 0 < d := by linarith
   have hdm2 : 0 < d - 2 := by linarith
-  have hC₂_pos : 0 < C₂ := by dsimp [C₂, cS, χ]; positivity
+  have hC₂_pos : 0 < C₂ := by
+    have hdm1 : 0 < d - 1 := by linarith
+    dsimp [C₂, cS, χ]; positivity
   set I0 : ℝ≥0∞ := (∫⁻ y in euclBall x₀ R, ENNReal.ofReal (u y ^ p₀)) ^ p₀⁻¹
   by_cases hItop : I0 = ⊤
   · have hC_pos : 0 < C_sup * R ^ (-d / p₀) := by
@@ -5311,21 +5631,25 @@ theorem moser_sup_small_p0_w12_d3 {n : ℕ}
     let φ : ℝ → ℝ := fun s ↦ essSupOn u (euclBall x₀ s)
     have hba : ∀ s ∈ Icc (R / 2) R', ∃ M : ℝ, ∀ᵐ x ∂(volume.restrict (euclBall x₀ s)), u x ≤ M :=
       fun s hs ↦ ⟨M_bd, ae_restrict_of_ae_restrict_of_subset
-        (euclBall_mono (by linarith) hs.2) (hM_bd.mono fun x hx ↦ (le_abs_self _).trans hx)⟩
+        (euclBall_mono (by linarith [hs.1]) hs.2)
+        (hM_bd.mono fun x hx ↦ (le_abs_self _).trans hx)⟩
     have hbb : ∀ s ∈ Icc (R / 2) R', ∃ m : ℝ, ∀ᵐ x ∂(volume.restrict (euclBall x₀ s)), m ≤ u x :=
       fun s hs ↦ ⟨0, ae_restrict_of_ae_restrict_of_subset
-        (euclBall_mono (by linarith) (hs.2.trans hR'_hi.le)) hu_nn⟩
+        (euclBall_mono (by linarith [hs.1]) (hs.2.trans hR'_hi.le)) hu_nn⟩
     have hφ_nn : ∀ s ∈ Icc (R / 2) R', 0 ≤ φ s := fun s hs ↦ by
-      have hpos := volume_euclBall_pos x₀ (by linarith : 0 < s)
-      exact (le_essInfOn_of_ae (hba s hs) hpos (hbb s hs).choose_spec).trans
+      have hpos := volume_euclBall_pos x₀ (by linarith [hs.1] : 0 < s)
+      have hnn_s : ∀ᵐ x ∂(volume.restrict (euclBall x₀ s)), 0 ≤ u x :=
+        ae_restrict_of_ae_restrict_of_subset
+          (euclBall_mono (by linarith [hs.1]) (hs.2.trans hR'_hi.le)) hu_nn
+      exact (le_essInfOn_of_ae (hba s hs) hpos hnn_s).trans
         (essInfOn_le_essSupOn (hba s hs) (hbb s hs) hpos)
     have hφ_bd : ∀ s ∈ Icc (R / 2) R', φ s ≤ M_bd := fun s hs ↦
-      essSupOn_le_of_ae (hbb s hs) (volume_euclBall_pos x₀ (by linarith))
-        (ae_restrict_of_ae_restrict_of_subset (euclBall_mono (by linarith) hs.2)
+      essSupOn_le_of_ae (hbb s hs) (volume_euclBall_pos x₀ (by linarith [hs.1]))
+        (ae_restrict_of_ae_restrict_of_subset (euclBall_mono (by linarith [hs.1]) hs.2)
           (hM_bd.mono fun x hx ↦ (le_abs_self _).trans hx))
     have hφ_mono : ∀ s t, s ∈ Icc (R / 2) R' → t ∈ Icc (R / 2) R' → s ≤ t → φ s ≤ φ t :=
-      fun s t hs ht hst ↦ essSupOn_mono_set (euclBall_mono (by linarith) hst)
-        (hba t ht) (hbb s hs) (volume_euclBall_pos x₀ (by linarith))
+      fun s t hs ht hst ↦ essSupOn_mono_set (euclBall_mono (by linarith [hs.1]) hst)
+        (hba t ht) (hbb s hs) (volume_euclBall_pos x₀ (by linarith [hs.1]))
     set B0 : ℝ := (2 : ℝ) ^ ((2 - p₀) / p₀) * C₂ ^ (2 / p₀) * I0.toReal ^ (p₀ / p₀)
     have hstep_g : ∀ s t, R / 2 ≤ s → s < t → t ≤ R' →
         φ s ≤ (1 / 2 : ℝ) * φ t +
@@ -5366,12 +5690,11 @@ theorem moser_sup_small_p0_w12_d3 {n : ℕ}
                 lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
             _ ≤ ENNReal.ofReal (φ t ^ (2 - p₀)) *
                   ∫⁻ y in euclBall x₀ R, ENNReal.ofReal (u y ^ p₀) := by
-                gcongr; exact setLIntegral_mono' (isOpen_euclBall x₀ R).measurableSet fun _ _ ↦
-                  le_rfl
-                |> fun _ ↦ lintegral_mono_set (euclBall_mono ht_pos.le (ht.trans hR'_hi.le))
+                exact mul_le_mul_right
+                  (lintegral_mono_set (euclBall_mono ht_pos.le (ht.trans hR'_hi.le))) _
         have hp := ENNReal.rpow_le_rpow h1 (by norm_num : (0 : ℝ) ≤ 1 / 2)
         rw [ENNReal.mul_rpow_of_nonneg _ _ (by norm_num),
-          ← ENNReal.ofReal_rpow_of_nonneg (Real.rpow_nonneg (hφ_nn t ht_mem) _) (by norm_num),
+          ENNReal.ofReal_rpow_of_nonneg (Real.rpow_nonneg (hφ_nn t ht_mem) _) (by norm_num),
           ← Real.rpow_mul (hφ_nn t ht_mem), show (2 - p₀) * (1 / 2 : ℝ) = (2 - p₀) / 2 by
             ring] at hp
         refine hp.trans_eq ?_
@@ -5384,15 +5707,19 @@ theorem moser_sup_small_p0_w12_d3 {n : ℕ}
         filter_upwards [hsup, ae_restrict_of_ae_restrict_of_subset
           (euclBall_mono hs_pos.le (hst.le.trans (ht.trans hR'_hi.le))) hu_nn] with x hx hnn
         rw [max_eq_left hnn] at hx
-        refine hx.trans ((mul_le_mul_left' hL2_le _).trans_eq ?_)
+        refine hx.trans ((mul_le_mul_right hL2_le _).trans_eq ?_)
         rw [← ENNReal.ofReal_toReal hItop,
-          ← ENNReal.ofReal_rpow_of_nonneg ENNReal.toReal_nonneg (by positivity),
+          ENNReal.ofReal_rpow_of_nonneg ENNReal.toReal_nonneg (by positivity),
           ← ENNReal.ofReal_mul (Real.rpow_nonneg (hφ_nn t ht_mem) _),
           ← ENNReal.ofReal_mul (by positivity)]
-        congr 1; ring
+        congr 1; rw [ENNReal.toReal_ofReal ENNReal.toReal_nonneg]
+        dsimp [C₂, cS, χ, d]; ring
       have hφs_le : φ s ≤ C₂ * (t - s) ^ (-d / 2) * φ t ^ ((2 - p₀) / 2) * I0.toReal ^ (p₀ / 2) :=
         essSupOn_le_of_ae (hbb s hs_mem) (volume_euclBall_pos x₀ hs_pos) (hcomb_enn.mono fun x hx ↦
-          (ENNReal.ofReal_le_ofReal_iff (by positivity)).mp hx)
+          (ENNReal.ofReal_le_ofReal_iff (mul_nonneg (mul_nonneg (mul_nonneg hC₂_pos.le
+          (Real.rpow_nonneg (sub_pos.mpr hst).le _))
+          (Real.rpow_nonneg (hφ_nn t ht_mem) _))
+          (Real.rpow_nonneg ENNReal.toReal_nonneg _))).mp hx)
       -- Apply Young's inequality `a * b ≤ (1/2) * φ t + (2^{(2-p₀)/p₀} * C₂^{2/p₀} * I0) *
       -- (t-s)^{-d/p₀}`.
       rcases eq_or_lt_of_le hp₀2 with rfl | hp₀_lt2
@@ -5401,21 +5728,23 @@ theorem moser_sup_small_p0_w12_d3 {n : ℕ}
         have h2 : C₂ ^ ((2 : ℝ) / 2) = C₂ := by norm_num
         have h3 : φ t ^ (((2 : ℝ) - 2) / 2) = 1 := by norm_num
         have h4 : I0.toReal ^ ((2 : ℝ) / 2) = I0.toReal := by norm_num
-        rw [h1, h2, h3, h4, mul_one, one_mul, mul_one]
+        rw [h1, h2, h3, h4, mul_one, one_mul]
         linarith [hφ_nn t ht_mem]
       · have hp_c : (2 / (2 - p₀)).HolderConjugate (2 / p₀) := by
           rw [Real.holderConjugate_iff]
-          exact ⟨(one_lt_div (by linarith)).mpr (by linarith), by field_simp [hp₀.ne',
-            (sub_pos.mpr hp₀_lt2).ne']; ring⟩
+          refine ⟨(one_lt_div (by linarith)).mpr (by linarith), ?_⟩
+          field_simp [hp₀.ne', (sub_pos.mpr hp₀_lt2).ne']; ring
         set A1 : ℝ := (2 : ℝ) ^ (-(2 - p₀) / 2) * φ t ^ ((2 - p₀) / 2)
         set B1 : ℝ := (2 : ℝ) ^ ((2 - p₀) / 2) * C₂ * (t - s) ^ (-d / 2) * I0.toReal ^ (p₀ / 2)
-        have hA1 : 0 ≤ A1 := by positivity
+        have hA1 : 0 ≤ A1 := mul_nonneg (Real.rpow_nonneg (by norm_num) _)
+          (Real.rpow_nonneg (hφ_nn t ht_mem) _)
         have hB1 : 0 ≤ B1 := by positivity
         have hprod : A1 * B1 = C₂ * (t - s) ^ (-d / 2) * φ t ^ ((2 - p₀) / 2) *
           I0.toReal ^ (p₀ / 2) := by
           dsimp [A1, B1]
           have h2c : (2 : ℝ) ^ (-(2 - p₀) / 2) * (2 : ℝ) ^ ((2 - p₀) / 2) = 1 := by
-            rw [← Real.rpow_add (by norm_num)]; norm_num
+            rw [← Real.rpow_add (by norm_num)]
+            rw [show -(2 - p₀) / 2 + (2 - p₀) / 2 = 0 by ring, Real.rpow_zero]
           calc _ = ((2 : ℝ) ^ (-(2 - p₀) / 2) * (2 : ℝ) ^ ((2 - p₀) / 2)) *
                 (C₂ * (t - s) ^ (-d / 2) * φ t ^ ((2 - p₀) / 2) * I0.toReal ^ (p₀ / 2)) := by ring
             _ = _ := by rw [h2c, one_mul]
@@ -5423,9 +5752,11 @@ theorem moser_sup_small_p0_w12_d3 {n : ℕ}
           (by positivity : 0 ≤ (2 - p₀) / 2) (by positivity : 0 ≤ p₀ / 2)
           (Real.rpow_nonneg hA1 (2 / (2 - p₀))) (Real.rpow_nonneg hB1 (2 / p₀)) (by ring)
         have hA_pow : (A1 ^ (2 / (2 - p₀))) ^ ((2 - p₀) / 2) = A1 := by
-          rw [← Real.rpow_mul hA1]; field_simp [(sub_pos.mpr hp₀_lt2).ne']
+          rw [← Real.rpow_mul hA1, show 2 / (2 - p₀) * ((2 - p₀) / 2) = 1 by
+            field_simp [(sub_pos.mpr hp₀_lt2).ne'], Real.rpow_one]
         have hB_pow : (B1 ^ (2 / p₀)) ^ (p₀ / 2) = B1 := by
-          rw [← Real.rpow_mul hB1]; field_simp [hp₀.ne']
+          rw [← Real.rpow_mul hB1, show 2 / p₀ * (p₀ / 2) = 1 by
+            field_simp [hp₀.ne'], Real.rpow_one]
         have hA_val : A1 ^ (2 / (2 - p₀)) = (2 : ℝ)⁻¹ * φ t := by
           dsimp [A1]; rw [Real.mul_rpow (by positivity) (Real.rpow_nonneg (hφ_nn t ht_mem) _),
             ← Real.rpow_mul (by norm_num), ← Real.rpow_mul (hφ_nn t ht_mem)]
@@ -5445,7 +5776,7 @@ theorem moser_sup_small_p0_w12_d3 {n : ℕ}
           have e3 : (p₀ / 2) * (2 / p₀) = 1 := by field_simp [hp₀.ne']
           rw [e1, e2, e3, Real.rpow_one]; ring
         rw [hA_pow, hB_pow, hA_val, hB_val] at hy
-        rw [← hprod]
+        rw [hprod] at hy
         have h1 : (2 - p₀) / 2 * ((2 : ℝ)⁻¹ * φ t) ≤ (1 / 2 : ℝ) * φ t := by
           nlinarith [hφ_nn t ht_mem]
         have h2 : p₀ / 2 * (((2 : ℝ) ^ ((2 - p₀) / p₀) * C₂ ^ (2 / p₀) * I0.toReal) *
@@ -5460,14 +5791,14 @@ theorem moser_sup_small_p0_w12_d3 {n : ℕ}
       (A := (2 : ℝ) ^ ((2 - p₀) / p₀) * C₂ ^ (2 / p₀) * I0.toReal) (B := 0)
       (r₀ := R / 2) (R₀ := R') (φ := φ)
       (by norm_num) (by norm_num) (by positivity) (by positivity) le_rfl
-      hR'_lo hφ_nn (fun s hs ↦ hφ_bd s hs) (fun s t hs hst ht ↦ by
+      ⟨M_bd, fun s hs ↦ ⟨hφ_nn s hs, hφ_bd s hs⟩⟩ (fun s t hs hst ht ↦ by
         have := hstep_g s t hs hst ht
         rw [div_self hp₀.ne', Real.rpow_one] at this
         simpa [neg_div] using this)
     have hφ_le : φ (R / 2) ≤ (C_g * (2 : ℝ) ^ ((2 - p₀) / p₀) * C₂ ^ (2 / p₀)) *
         (R' - R / 2) ^ (-d / p₀) * I0.toReal := by
-      have := hgia (R / 2) R' le_rfl hR'_lo le_rfl
-      simpa [C_g, τ, neg_div, mul_assoc, mul_left_comm, mul_comm] using this
+      have := hgia (R / 2) ⟨le_rfl, hR'_lo⟩
+      simpa only [add_zero, neg_div, C_g, τ] using this.trans_eq (by ring)
     filter_upwards [ae_le_essSupOn (hba (R / 2) ⟨le_rfl, hR'_lo.le⟩)
       (volume_euclBall_pos x₀ (by linarith))] with x hx
     exact hx.trans hφ_le
@@ -5487,7 +5818,9 @@ theorem moser_sup_small_p0_w12_d3 {n : ℕ}
     have h0 : Tendsto (fun k : ℕ ↦ (R / 2) / ((k : ℝ) + 2)) atTop (𝓝 0) :=
       tendsto_const_nhds.div_atTop
         (tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds)
-    simpa [sub_sub_eq_sub_sub] using (tendsto_const_nhds (x := R / 2)).sub h0
+    have heq_f : (fun k : ℕ ↦ (R - (R / 2) / ((k : ℝ) + 2)) - R / 2) =
+        fun k : ℕ ↦ R / 2 - (R / 2) / ((k : ℝ) + 2) := funext fun k ↦ by ring
+    rw [heq_f]; simpa [sub_zero] using (tendsto_const_nhds (x := R / 2)).sub h0
   have hlim : Tendsto (fun k : ℕ ↦
       (C_g * (2 : ℝ) ^ ((2 - p₀) / p₀) * C₂ ^ (2 / p₀)) *
         ((R - (R / 2) / ((k : ℝ) + 2)) - R / 2) ^ (-d / p₀) * I0.toReal) atTop
@@ -5498,9 +5831,10 @@ theorem moser_sup_small_p0_w12_d3 {n : ℕ}
       (R / 2) ^ (-d / p₀) * I0.toReal := ge_of_tendsto hlim (Eventually.of_forall hx)
   have hrew : (C_g * (2 : ℝ) ^ ((2 - p₀) / p₀) * C₂ ^ (2 / p₀)) * (R / 2) ^ (-d / p₀) =
       C_sup * R ^ (-d / p₀) := by
-    rw [Real.div_rpow hR.le (by norm_num), div_eq_mul_inv, ← Real.rpow_neg (by norm_num),
-      show -(-d / p₀) = d / p₀ by ring]
-    dsimp [C_sup]; ring
+    have hhalf : (R / 2) ^ (-d / p₀) = R ^ (-d / p₀) * (2 : ℝ) ^ (d / p₀) := by
+      rw [Real.div_rpow hR.le (by norm_num : (0 : ℝ) ≤ 2), div_eq_mul_inv,
+        ← Real.rpow_neg (by norm_num : (0 : ℝ) ≤ 2), show -(-d / p₀) = d / p₀ by ring]
+    rw [hhalf]; dsimp [C_sup]; ring
   rw [hrew] at hle
   rw [← ENNReal.ofReal_toReal hItop, ← ENNReal.ofReal_mul (by
     have hτ_lt : τ < 1 :=
@@ -5534,7 +5868,10 @@ theorem moser_inf_w12_d3 {n : ℕ}
   let χ : ℝ := d / (d - 2)
   have hχ_gt1 : 1 < χ := (one_lt_div hdm2).mpr (by linarith)
   have hχ_pos : 0 < χ := by linarith
-  have hcI_pos : 0 < cI := by dsimp [cI]; positivity
+  have hcI_pos : 0 < cI := by
+    have hdm1 : 0 < d - 1 := by linarith
+    have hd_pos : 0 < d := by linarith
+    dsimp [cI]; positivity
   let rad : ℕ → ℝ := fun k ↦ R / 2 + (R / 2) / (2 : ℝ) ^ k
   let B : ℕ → Set (Fin (n + 3) → ℝ) := fun k ↦ euclBall x₀ (rad k)
   let w : (Fin (n + 3) → ℝ) → ℝ≥0∞ := fun x ↦ ENNReal.ofReal (u x + δ)⁻¹
@@ -5545,8 +5882,10 @@ theorem moser_inf_w12_d3 {n : ℕ}
         div_le_self (by linarith) (one_le_pow₀ (by norm_num))
       linarith)
   have hr_sub : euclBall x₀ (R / 2) ⊆ ⋂ k, B k := fun x hx ↦ Set.mem_iInter.mpr fun k ↦
-    euclBall_mono (by linarith) (by dsimp [rad]; linarith [show 0 < (R / 2) / (2 : ℝ) ^ k by
-      positivity]) hx
+    euclBall_mono (by linarith) (by
+      dsimp [rad]
+      have : 0 < (R / 2) / (2 : ℝ) ^ k := by positivity
+      linarith) hx
   have hstep : ∀ k : ℕ,
       (∫⁻ x in B (k + 1), w x ^ (p₀ * χ ^ (k + 1))) ^ (p₀ * χ ^ (k + 1))⁻¹ ≤
         ENNReal.ofReal (((cI / (R / 2) ^ 2) * (4 : ℝ) ^ k) ^ (p₀ * χ ^ k)⁻¹) *
@@ -5587,7 +5926,7 @@ theorem moser_inf_w12_d3 {n : ℕ}
               rw [hζ1, abs_one, Real.one_rpow, one_mul, hpstar,
                 show -β * (2 * χ) = -(p₀ * χ ^ (k + 1)) by dsimp [β]; rw [pow_succ]; ring]
               dsimp [w]
-              rw [← ENNReal.ofReal_rpow_of_nonneg (inv_nonneg.mpr hvp.le) (by positivity),
+              rw [ENNReal.ofReal_rpow_of_nonneg (inv_nonneg.mpr hvp.le) (by positivity),
                 Real.inv_rpow hvp.le, ← Real.rpow_neg hvp.le])
         _ ≤ _ := setLIntegral_le_lintegral _ _
     have hRHS : ENNReal.ofReal ((((d - 1) / (d - 2)) ^ 2 / d) * (2 * (1 + (Lam / lam) ^ 2))) *
@@ -5599,7 +5938,7 @@ theorem moser_inf_w12_d3 {n : ℕ}
             ∫⁻ x in B k, w x ^ (p₀ * χ ^ k) := by
         have hsupp : ∫⁻ x, ENNReal.ofReal (euclNormSq (gradVec ζ x) * (u x + δ) ^ (-2 * β)) =
             ∫⁻ x in B k, ENNReal.ofReal (euclNormSq (gradVec ζ x) * (u x + δ) ^ (-2 * β)) :=
-          (setLIntegral_eq_lintegral_of_forall_compl_eq_zero
+          (setLIntegral_eq_of_compl_zero
             (isOpen_euclBall x₀ _).measurableSet fun x hx ↦ by
               have hnot : x ∉ euclBall x₀ r₂ := fun hm ↦
                 hx (euclBall_mono (by linarith) hr2_lt.le hm)
@@ -5611,7 +5950,7 @@ theorem moser_inf_w12_d3 {n : ℕ}
               filter_upwards [ae_restrict_of_ae_restrict_of_subset (hsub_B k) hu_nn] with x hx_nn
               have hvp : 0 < u x + δ := by linarith
               dsimp [w]
-              rw [← ENNReal.ofReal_rpow_of_nonneg (inv_nonneg.mpr hvp.le) (by positivity),
+              rw [ENNReal.ofReal_rpow_of_nonneg (inv_nonneg.mpr hvp.le) (by positivity),
                 Real.inv_rpow hvp.le, ← Real.rpow_neg hvp.le,
                 ← ENNReal.ofReal_mul (by positivity),
                 show -2 * β = -(p₀ * χ ^ k) by dsimp [β]; ring]
@@ -5625,14 +5964,15 @@ theorem moser_inf_w12_d3 {n : ℕ}
               rw [show ((2 : ℝ) ^ k) ^ 2 = (4 : ℝ) ^ k by
                 rw [← pow_mul, mul_comm, pow_mul]; norm_num]; ring)
           _ = _ := lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
-      exact (mul_le_mul_left' hgrad_bd _).trans_eq (by
+      exact (mul_le_mul_right hgrad_bd _).trans_eq (by
         rw [← mul_assoc, ← ENNReal.ofReal_mul (by positivity)]
         congr 2; dsimp [cI]; ring)
     have hexp : 2 / (2 * d / (d - 2)) = χ⁻¹ := by dsimp [χ]; field_simp [hdm2.ne']
     have hms_rew : (∫⁻ x in B (k + 1), w x ^ (p₀ * χ ^ (k + 1))) ^ χ⁻¹ ≤
         ENNReal.ofReal ((cI / (R / 2) ^ 2) * (4 : ℝ) ^ k) *
           ∫⁻ x in B k, w x ^ (p₀ * χ ^ k) :=
-      (ENNReal.rpow_le_rpow hLHS (by positivity)).trans ((by simpa [hexp] using hms).trans hRHS)
+      by dsimp only at hms; rw [hexp] at hms
+         exact (ENNReal.rpow_le_rpow hLHS (by positivity)).trans (hms.trans hRHS)
     have hp := ENNReal.rpow_le_rpow hms_rew (by positivity : 0 ≤ (p₀ * χ ^ k)⁻¹)
     rw [← ENNReal.rpow_mul, ENNReal.mul_rpow_of_nonneg _ _ (by positivity),
       show χ⁻¹ * (p₀ * χ ^ k)⁻¹ = (p₀ * χ ^ (k + 1))⁻¹ by
@@ -5646,7 +5986,7 @@ theorem moser_inf_w12_d3 {n : ℕ}
     (hw_m _ ((Set.iInter_subset B 0).trans (hsub_B 0))) (hw_m _ (hsub_B 0))
     (p₀ := p₀) (χ := χ) (C₀ := cI / (R / 2) ^ 2) (B := 4)
     hp₀ hχ_gt1 (by positivity) (by norm_num) hstep
-  have hB0 : B 0 = euclBall x₀ R := by dsimp [B, rad]; simp; ring_nf
+  have hB0 : B 0 = euclBall x₀ R := by dsimp [B, rad]; simp
   have hK_eq : (cI / (R / 2) ^ 2) ^ (χ / (p₀ * (χ - 1))) *
       (4 : ℝ) ^ (χ / (p₀ * (χ - 1) ^ 2)) = C_inf * (R / 2) ^ (-d / p₀) := by
     have he1 : χ / (p₀ * (χ - 1)) = d / (2 * p₀) := by
@@ -5656,7 +5996,7 @@ theorem moser_inf_w12_d3 {n : ℕ}
     rw [he1, he2, Real.div_rpow hcI_pos.le (sq_nonneg _),
       div_eq_mul_inv, ← Real.rpow_natCast (R / 2) 2, ← Real.rpow_mul (by linarith),
       ← Real.rpow_neg (by linarith),
-      show -(((2 : ℕ) : ℝ) * (d / (2 * p₀))) = -d / p₀ by push_cast; field_simp [hp₀.ne']; ring]
+      show -(((2 : ℕ) : ℝ) * (d / (2 * p₀))) = -d / p₀ by push_cast; field_simp [hp₀.ne']]
     dsimp [C_inf]; ring
   filter_upwards [ae_restrict_of_ae_restrict_of_subset hr_sub hmoser] with x hx
   rw [hB0, hK_eq] at hx
@@ -5665,7 +6005,7 @@ theorem moser_inf_w12_d3 {n : ℕ}
     filter_upwards [hu_nn] with y hynn
     have hvp : 0 < u y + δ := by linarith
     dsimp [w]
-    rw [← ENNReal.ofReal_rpow_of_nonneg (inv_nonneg.mpr hvp.le) hp₀.le,
+    rw [ENNReal.ofReal_rpow_of_nonneg (inv_nonneg.mpr hvp.le) hp₀.le,
       Real.inv_rpow hvp.le, ← Real.rpow_neg hvp.le])
 
 /-- **Weak `log`-BMO estimate on dyadic subcubes** for `v = u + δ` (`u ≥ 0` a.e. on
@@ -5701,8 +6041,11 @@ theorem log_bmo_dyadic_w12_d3 {n : ℕ}
       calc euclNormSq (x - c) ≤ ∑ _i : Fin (n + 3), (1 / 2 : ℝ) ^ 2 :=
             Finset.sum_le_sum fun i _ ↦ by
               have hi := hx i trivial
-              have : |x i - 1 / 2| ≤ 1 / 2 := abs_le.mpr ⟨by linarith [hi.1], by linarith [hi.2]⟩
-              nlinarith [sq_abs (x i - 1 / 2), abs_nonneg (x i - 1 / 2)]
+              have habs : |x i - 1 / 2| ≤ 1 / 2 :=
+                abs_le.mpr ⟨by linarith [hi.1], by linarith [hi.2]⟩
+              change (x i - 1 / 2) ^ 2 ≤ (1 / 2 : ℝ) ^ 2
+              rw [← sq_abs (x i - 1 / 2)]
+              exact pow_le_pow_left₀ (abs_nonneg _) habs 2
         _ = d * (1 / 2 : ℝ) ^ 2 := by simp [d]
     change euclNormSq (x - c) < (4 * Real.sqrt d) ^ 2
     rw [mul_pow, Real.sq_sqrt hd_pos.le]; linarith
@@ -5724,11 +6067,13 @@ theorem log_bmo_dyadic_w12_d3 {n : ℕ}
     have hcl_comp : IsCompact (Set.univ.pi fun _ : Fin (n + 3) ↦ Icc (0 : ℝ) 1) :=
       isCompact_univ_pi fun _ ↦ isCompact_Icc
     have hs_lt : volume s < ⊤ := lt_of_le_of_lt (measure_mono hs) hcl_comp.measure_lt_top
-    have hu_l1 : IntegrableOn u s volume := (hu.1.u_loc_l1 _ hcube_sub hcl_comp).mono_set hs
+    have hu_l1 : IntegrableOn u s volume := (hu.1.u_loc_l1 hcube_sub hcl_comp).mono_set hs
     have hdom : IntegrableOn (fun x ↦ |Real.log δ| + δ⁻¹ * u x + 1) s volume :=
-      ((integrableOn_const hs_lt.ne).add (hu_l1.const_mul δ⁻¹)).add (integrableOn_const hs_lt.ne)
-    refine hdom.mono' (Real.continuous_log.comp_aestronglyMeasurable
-      ((hu.1.u_meas.mono_set (hs.trans hcube_sub)).add aestronglyMeasurable_const)) ?_
+      ((integrableOn_const (C := |Real.log δ|) hs_lt.ne).add (hu_l1.const_mul δ⁻¹)).add
+        (integrableOn_const (C := 1) hs_lt.ne)
+    refine hdom.mono' ((Real.measurable_log.comp_aemeasurable
+      ((hu.1.u_meas.mono_set (hs.trans hcube_sub)).add
+        aestronglyMeasurable_const).aemeasurable).aestronglyMeasurable) ?_
     filter_upwards [ae_restrict_of_ae_restrict_of_subset (hs.trans hcube_sub) hu_nn] with x hx_nn
     rw [Real.norm_eq_abs]; dsimp [lv]
     have h1 : Real.log δ ≤ Real.log (u x + δ) := Real.log_le_log hδ (by linarith)
@@ -5742,7 +6087,7 @@ theorem log_bmo_dyadic_w12_d3 {n : ℕ}
     · linarith [neg_abs_le (Real.log δ), mul_nonneg (inv_nonneg.mpr hδ.le) hx_nn]
     · linarith [le_abs_self (Real.log δ)]
   have hunit_sub : unitCube (n + 3) ⊆ Set.univ.pi fun _ : Fin (n + 3) ↦ Icc (0 : ℝ) 1 :=
-    fun x hx i _ ↦ ⟨(hx i trivial).1.le, (hx i trivial).2.le⟩
+    fun x hx i _ ↦ ⟨(hx i trivial).1, (hx i trivial).2.le⟩
   refine ⟨hlv_int_cube (unitCube (n + 3)) hunit_sub
     (MeasurableSet.univ_pi fun _ ↦ measurableSet_Ico), fun k idx ↦ ?_⟩
   let Q := dyadicCube k idx
@@ -5769,25 +6114,48 @@ theorem log_bmo_dyadic_w12_d3 {n : ℕ}
   have hprod_eq : ∏ i : Fin (n + 3), (b i - a i) = L ^ (n + 3) := by
     simp_rw [hba]; simp [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
   have hQ_ae_eq : Q =ᵐ[volume] pwBox a b := by
+    let Qoo : Set (Fin (n + 3) → ℝ) := Set.univ.pi fun i ↦ Ioo (a i) (b i)
+    have hQoo_m : MeasurableSet Qoo := MeasurableSet.univ_pi fun _ ↦ measurableSet_Ioo
+    have hQoo_sub_Q : Qoo ⊆ Q := fun x hx i _ ↦
+      ⟨(hx i trivial).1.le, by
+        have hlt := (hx i trivial).2
+        dsimp [b, L] at hlt; linarith [show ((idx i : ℝ) + 1) * ((2 : ℝ) ^ k)⁻¹ =
+          ((idx i : ℝ) + 1) / (2 : ℝ) ^ k by ring]⟩
+    have hQoo_sub_P : Qoo ⊆ pwBox a b := fun x hx i _ ↦ Ioo_subset_Ioc_self (hx i trivial)
     have hQ_lt : volume Q < ⊤ :=
       lt_of_le_of_lt (measure_mono hQ_sub_cl)
         (isCompact_univ_pi fun _ ↦ isCompact_Icc).measure_lt_top
+    have hP_lt : volume (pwBox a b) < ⊤ :=
+      lt_of_le_of_lt (measure_mono (t := Set.univ.pi fun i ↦ Icc (a i) (b i))
+        (fun x hx i _ ↦ Ioc_subset_Icc_self (hx i (Set.mem_univ i))))
+        (isCompact_univ_pi fun _ ↦ isCompact_Icc).measure_lt_top
+    have hvol_oo : volume Qoo = ENNReal.ofReal (L ^ (n + 3)) := by
+      rw [Real.volume_pi_Ioo, ← ENNReal.ofReal_prod_of_nonneg (fun i _ ↦ by dsimp [a, b]; linarith),
+        hprod_eq]
     have h1 : volume Q = ENNReal.ofReal (L ^ (n + 3)) := by
       rw [← ENNReal.ofReal_toReal hQ_lt.ne, volume_dyadicCube_toReal]
     have h2 : volume (pwBox a b) = ENNReal.ofReal (L ^ (n + 3)) := by
-      rw [← ENNReal.ofReal_toReal (lt_of_le_of_lt
-          (measure_mono (fun x hx i _ ↦ Ioo_subset_Icc_self (hx i)))
-          (isCompact_univ_pi fun _ ↦ isCompact_Icc).measure_lt_top).ne,
+      rw [← ENNReal.ofReal_toReal hP_lt.ne,
         volume_pwBox_toReal (fun i ↦ by dsimp [a, b]; linarith), hprod_eq]
-    have hsub_oo : pwBox a b ⊆ Q := fun x hx i _ ↦ ⟨(hx i).1.le, (hx i).2⟩
-    have hdiff0 : volume (Q \ pwBox a b) = 0 := by
-      rw [measure_diff hsub_oo (MeasurableSet.univ_pi fun _ ↦ measurableSet_Ioo).nullMeasurableSet
-        (by rw [h2]; exact ENNReal.ofReal_ne_top), h1, h2, tsub_self]
-    refine (Filter.eventuallyEq_set.mpr ?_)
-    have hmem : ∀ᵐ x ∂volume, x ∉ Q \ pwBox a b :=
-      (ae_iff.mpr (by simpa only [not_not] using hdiff0))
-    filter_upwards [hmem] with x hx
-    exact ⟨fun hQx ↦ by by_contra hn; exact hx ⟨hQx, hn⟩, fun hPx ↦ hsub_oo hPx⟩
+    have hd1 : volume (Q \ Qoo) = 0 := by
+      rw [measure_sdiff hQoo_sub_Q hQoo_m.nullMeasurableSet
+        (by rw [hvol_oo]; exact ENNReal.ofReal_ne_top), h1, hvol_oo, tsub_self]
+    have hd2 : volume (pwBox a b \ Qoo) = 0 := by
+      rw [measure_sdiff hQoo_sub_P hQoo_m.nullMeasurableSet
+        (by rw [hvol_oo]; exact ENNReal.ofReal_ne_top), h2, hvol_oo, tsub_self]
+    have hae1 : Q =ᵐ[volume] Qoo := by
+      refine Filter.eventuallyEqSet_iff.mpr ?_
+      have h1' : ∀ᵐ x ∂volume, x ∉ Q \ Qoo :=
+        ae_iff.mpr (by simpa only [Set.ofPred_mem_eq, not_not] using hd1)
+      filter_upwards [h1'] with x hx
+      exact ⟨fun hQ ↦ Classical.byContradiction fun hn ↦ hx ⟨hQ, hn⟩, fun hO ↦ hQoo_sub_Q hO⟩
+    have hae2 : Qoo =ᵐ[volume] pwBox a b := by
+      refine Filter.eventuallyEqSet_iff.mpr ?_
+      have h2' : ∀ᵐ x ∂volume, x ∉ pwBox a b \ Qoo :=
+        ae_iff.mpr (by simpa only [Set.ofPred_mem_eq, not_not] using hd2)
+      filter_upwards [h2'] with x hx
+      exact ⟨fun hO ↦ hQoo_sub_P hO, fun hP ↦ Classical.byContradiction fun hn ↦ hx ⟨hP, hn⟩⟩
+    exact hae1.trans hae2
   have hpw := poincare_wirtinger_box_weak (isOpen_euclBall c (4 * Real.sqrt d))
     (fun i ↦ by dsimp [a, b]; linarith) (fun i ↦ (hba i).le) hL_pos.le hQcl_sub hv_sol.1
     hG_c1 (by positivity) hG_bd
@@ -5804,7 +6172,8 @@ theorem log_bmo_dyadic_w12_d3 {n : ℕ}
       calc ∫ x in pwBox a b, G (u x + δ)
           = ∫ x in pwBox a b, lv x := integral_congr_ae (by
             filter_upwards [ae_restrict_of_ae_restrict_of_subset
-              (fun x hx ↦ hQcl_sub (fun i _ ↦ Ioo_subset_Icc_self (hx i))) hu_nn] with x hx_nn
+              (fun x hx ↦ hQcl_sub (fun i _ ↦
+                Ioc_subset_Icc_self (hx i (Set.mem_univ i)))) hu_nn] with x hx_nn
             dsimp [G, lv]; rw [posClamp_eq_self (by linarith)])
         _ = ∫ x in Q, lv x := setIntegral_congr_set hQ_ae_eq.symm
     have hL_eq : ∫ x in Q, (lv x - cubeAvg Q lv) ^ 2 =
@@ -5812,7 +6181,8 @@ theorem log_bmo_dyadic_w12_d3 {n : ℕ}
       rw [havg_eq, setIntegral_congr_set hQ_ae_eq]
       exact integral_congr_ae (by
         filter_upwards [ae_restrict_of_ae_restrict_of_subset
-          (fun x hx ↦ hQcl_sub (fun i _ ↦ Ioo_subset_Icc_self (hx i))) hu_nn] with x hx_nn
+          (fun x hx ↦ hQcl_sub (fun i _ ↦
+            Ioc_subset_Icc_self (hx i (Set.mem_univ i)))) hu_nn] with x hx_nn
         dsimp [G, lv]; rw [posClamp_eq_self (by linarith)])
     have hR_eq : ∫ x in pwBox a b, deriv G (u x + δ) ^ 2 * euclNormSq (g x) =
         ∫ x in Q, (u x + δ)⁻¹ ^ 2 * euclNormSq (g x) := by
@@ -5822,7 +6192,8 @@ theorem log_bmo_dyadic_w12_d3 {n : ℕ}
           (hQ_sub_cl.trans hcube_sub) hu_nn] with x hx_nn
         have hvx : δ ≤ u x + δ := by linarith
         have hd := (hasDerivAt_posClamp hδ (u x + δ)).log (posClamp_pos hδ _).ne'
-        rw [hd.deriv, posClamp_eq_self hvx]; unfold posClampDeriv; rw [if_pos hvx]; simp [inv_pow])
+        rw [hd.deriv, posClamp_eq_self hvx]
+        unfold posClampDeriv; rw [ite_eq_left hvx]; simp [inv_pow])
     rw [hL_eq, ← hR_eq]; exact hpw
   -- Place cutoff `ζ = ballCutoff xQ R₁ (2 R₁)` with `R₁ = √d * L`; `tsupport ζ ⊆ euclBall c (4
   -- √d)`.
@@ -5831,12 +6202,21 @@ theorem log_bmo_dyadic_w12_d3 {n : ℕ}
   let ζ := ballCutoff xQ R₁ (2 * R₁)
   have hQ_sub_R1 : Q ⊆ euclBall xQ R₁ := fun x hx ↦ by
     have hsum : euclNormSq (x - xQ) ≤ d * (L / 2) ^ 2 :=
-      (Finset.sum_le_sum fun i _ ↦ by
+      (Finset.sum_le_sum (g := fun _ ↦ (L / 2) ^ 2) fun i _ ↦ by
         have hi := hx i trivial
         have : |x i - xQ i| ≤ L / 2 := abs_le.mpr
-          ⟨by dsimp [xQ, a] at hi ⊢; linarith [hi.1],
-           by dsimp [xQ, b, a] at hi ⊢; linarith [hi.2]⟩
-        nlinarith [sq_abs (x i - xQ i), abs_nonneg (x i - xQ i)]).trans_eq (by simp [d])
+          ⟨by
+            have hlo := hi.1
+            dsimp [xQ, a, L] at hlo ⊢
+            linarith [show (idx i : ℝ) / (2 : ℝ) ^ k = (idx i : ℝ) * ((2 : ℝ) ^ k)⁻¹ by ring],
+           by
+             have hhi := hi.2
+             dsimp [xQ, a, L] at hhi ⊢
+             linarith [show ((idx i : ℝ) + 1) / (2 : ℝ) ^ k =
+               (idx i : ℝ) * ((2 : ℝ) ^ k)⁻¹ + ((2 : ℝ) ^ k)⁻¹ by ring]⟩
+        change (x i - xQ i) ^ 2 ≤ (L / 2) ^ 2
+        rw [← sq_abs (x i - xQ i)]
+        exact pow_le_pow_left₀ (abs_nonneg _) this 2).trans_eq (by simp [d])
     change euclNormSq (x - xQ) < R₁ ^ 2
     rw [show R₁ ^ 2 = d * L ^ 2 by dsimp [R₁]; rw [mul_pow, Real.sq_sqrt hd_pos.le]]
     nlinarith
@@ -5846,7 +6226,7 @@ theorem log_bmo_dyadic_w12_d3 {n : ℕ}
     have hxQ_c : Real.sqrt (euclNormSq (xQ - c)) ≤ Real.sqrt d / 2 := by
       refine Real.sqrt_le_iff.mpr ⟨by positivity, ?_⟩
       have hsum : euclNormSq (xQ - c) ≤ d * (1 / 2 : ℝ) ^ 2 :=
-        (Finset.sum_le_sum fun i _ ↦ by
+        (Finset.sum_le_sum (g := fun _ ↦ (1 / 2 : ℝ) ^ 2) fun i _ ↦ by
           have hlo : 0 ≤ xQ i := by dsimp [xQ, a]; positivity
           have hhi : xQ i ≤ 1 := by
             have hb1 : b i ≤ 1 := by
@@ -5854,8 +6234,10 @@ theorem log_bmo_dyadic_w12_d3 {n : ℕ}
                 exact_mod_cast (idx i).isLt
             dsimp [xQ, a, b] at hb1 ⊢; linarith
           have : |xQ i - 1 / 2| ≤ 1 / 2 := abs_le.mpr ⟨by linarith, by linarith⟩
-          nlinarith [sq_abs (xQ i - 1 / 2), abs_nonneg (xQ i - 1 / 2)]).trans_eq (by simp [d])
-      linarith
+          change (xQ i - 1 / 2) ^ 2 ≤ (1 / 2 : ℝ) ^ 2
+          rw [← sq_abs (xQ i - 1 / 2)]
+          exact pow_le_pow_left₀ (abs_nonneg _) this 2).trans_eq (by simp [d])
+      rw [div_pow, Real.sq_sqrt hd_pos.le]; linarith
     have hx_xQ : Real.sqrt (euclNormSq (x - xQ)) < 3 * R₁ := (Real.sqrt_lt' (by positivity)).mpr hx
     have htri : Real.sqrt (euclNormSq (x - c)) < 4 * Real.sqrt d := by
       have := euclNormSq_sub_le_sq_add xQ x c
@@ -5879,7 +6261,7 @@ theorem log_bmo_dyadic_w12_d3 {n : ℕ}
         ENNReal.ofReal ((3 / R₁) ^ 2 * (4 * R₁) ^ (n + 3)) := by
       have hsupp : ∫⁻ x, ENNReal.ofReal (euclNormSq (gradVec ζ x)) =
           ∫⁻ x in euclBall xQ (2 * R₁), ENNReal.ofReal (euclNormSq (gradVec ζ x)) :=
-        (setLIntegral_eq_lintegral_of_forall_compl_eq_zero (isOpen_euclBall xQ _).measurableSet
+        (setLIntegral_eq_of_compl_zero (isOpen_euclBall xQ _).measurableSet
           fun x hx ↦ by
             rw [ballCutoff_grad_eq_zero hR₁_pos.le (by linarith) hx]; simp).symm
       rw [hsupp]
@@ -5892,26 +6274,29 @@ theorem log_bmo_dyadic_w12_d3 {n : ℕ}
             rw [setLIntegral_const]
         _ ≤ ENNReal.ofReal ((3 / R₁) ^ 2) * ENNReal.ofReal ((4 * R₁) ^ (n + 3)) := by
             gcongr
+            have h2R1 : 0 ≤ 2 * R₁ := by dsimp [R₁]; positivity
             calc volume (euclBall xQ (2 * R₁))
                 ≤ volume (Metric.closedBall xQ (2 * R₁)) :=
-                  measure_mono (euclBall_subset_closedBall xQ (by positivity))
+                  measure_mono (euclBall_subset_closedBall xQ h2R1)
               _ = ENNReal.ofReal ((4 * R₁) ^ (n + 3)) := by
                   rw [Real.volume_pi_closedBall, Fintype.card_fin,
                     show 2 * (2 * R₁) = 4 * R₁ by ring,
-                    ENNReal.ofReal_pow (by positivity)]
+                    ENNReal.ofReal_pow (by linarith)]
+                  exact h2R1
         _ = _ := (ENNReal.ofReal_mul (by positivity)).symm
-    exact h1.trans (hlog_cac.trans ((mul_le_mul_left' h2 _).trans_eq (by
+    exact h1.trans (hlog_cac.trans ((mul_le_mul_right h2 _).trans_eq (by
       rw [← ENNReal.ofReal_mul (by positivity)]; ring_nf)))
   have hL2_bmo : (volume Q).toReal⁻¹ * ∫ x in Q, (lv x - cubeAvg Q lv) ^ 2 ≤ M₂ := by
     have hgi : IntegrableOn (fun x ↦ (u x + δ)⁻¹ ^ 2 * euclNormSq (g x)) Q volume := by
       have hg_i : IntegrableOn (fun x ↦ euclNormSq (g x)) Q volume :=
-        (integrable_finsetSum Finset.univ fun i _ ↦
+        IntegrableOn.mono_set (integrable_finsetSum Finset.univ fun i _ ↦
           hu.1.g_loc_l2 i (Set.univ.pi fun _ ↦ Icc (0 : ℝ) 1) hcube_sub
-            (isCompact_univ_pi fun _ ↦ isCompact_Icc)).mono_set hQ_sub_cl
+            (isCompact_univ_pi fun _ ↦ isCompact_Icc)) hQ_sub_cl
       refine (hg_i.const_mul (δ⁻¹ ^ 2)).mono'
-        (((((hu.1.u_meas.mono_set (hQ_sub_cl.trans hcube_sub)).add
-          aestronglyMeasurable_const).inv).pow 2).mul
-          (Finset.aestronglyMeasurable_sum Finset.univ fun i _ ↦
+        (((measurable_inv.comp_aemeasurable
+          ((hu.1.u_meas.mono_set (hQ_sub_cl.trans hcube_sub)).add
+            aestronglyMeasurable_const).aemeasurable).aestronglyMeasurable.pow 2).mul
+          (Finset.aestronglyMeasurable_fun_sum Finset.univ fun i _ ↦
             ((hu.1.g_meas i).mono_set (hQ_sub_cl.trans hcube_sub)).pow 2))
         (by
           filter_upwards [ae_restrict_of_ae_restrict_of_subset (hQ_sub_cl.trans hcube_sub) hu_nn]
@@ -5935,7 +6320,10 @@ theorem log_bmo_dyadic_w12_d3 {n : ℕ}
           dsimp [M₂, R₁, d]
           rw [show (3 / (Real.sqrt ((n + 3 : ℕ) : ℝ) * L)) ^ 2 =
                 9 / (((n + 3 : ℕ) : ℝ) * L ^ 2) by
-              rw [div_pow, mul_pow, Real.sq_sqrt hd_pos.le]; norm_num,
+              rw [div_pow, mul_pow, Real.sq_sqrt (by positivity : (0 : ℝ) ≤ ((n + 3 : ℕ) : ℝ))]
+              norm_num,
+            show 4 * (Real.sqrt ((n + 3 : ℕ) : ℝ) * L) =
+              (4 * Real.sqrt ((n + 3 : ℕ) : ℝ)) * L by ring,
             mul_pow (4 * Real.sqrt ((n + 3 : ℕ) : ℝ)) L (n + 3)]
           field_simp [hL_pos.ne', hd_pos.ne']; ring
   -- Cauchy–Schwarz on `Q`: `(⨍_Q |lv - avg|)² ≤ ⨍_Q (lv - avg)² ≤ M₂`.
@@ -5943,13 +6331,14 @@ theorem log_bmo_dyadic_w12_d3 {n : ℕ}
   have hlv_sq_i : IntegrableOn (fun x ↦ (lv x - cubeAvg Q lv) ^ 2) Q volume := by
     have hgi : IntegrableOn (fun x ↦ (u x + δ)⁻¹ ^ 2 * euclNormSq (g x)) Q volume := by
       have hg_i : IntegrableOn (fun x ↦ euclNormSq (g x)) Q volume :=
-        (integrable_finsetSum Finset.univ fun i _ ↦
+        IntegrableOn.mono_set (integrable_finsetSum Finset.univ fun i _ ↦
           hu.1.g_loc_l2 i (Set.univ.pi fun _ ↦ Icc (0 : ℝ) 1) hcube_sub
-            (isCompact_univ_pi fun _ ↦ isCompact_Icc)).mono_set hQ_sub_cl
+            (isCompact_univ_pi fun _ ↦ isCompact_Icc)) hQ_sub_cl
       refine (hg_i.const_mul (δ⁻¹ ^ 2)).mono'
-        (((((hu.1.u_meas.mono_set (hQ_sub_cl.trans hcube_sub)).add
-          aestronglyMeasurable_const).inv).pow 2).mul
-          (Finset.aestronglyMeasurable_sum Finset.univ fun i _ ↦
+        (((measurable_inv.comp_aemeasurable
+          ((hu.1.u_meas.mono_set (hQ_sub_cl.trans hcube_sub)).add
+            aestronglyMeasurable_const).aemeasurable).aestronglyMeasurable.pow 2).mul
+          (Finset.aestronglyMeasurable_fun_sum Finset.univ fun i _ ↦
             ((hu.1.g_meas i).mono_set (hQ_sub_cl.trans hcube_sub)).pow 2))
         (by
           filter_upwards [ae_restrict_of_ae_restrict_of_subset (hQ_sub_cl.trans hcube_sub) hu_nn]
@@ -5965,7 +6354,9 @@ theorem log_bmo_dyadic_w12_d3 {n : ℕ}
       (isCompact_univ_pi fun _ ↦ isCompact_Icc)).mono_set hQ_sub_cl
     have hdom : IntegrableOn (fun x ↦
         4 * (Real.log δ) ^ 2 + 4 * δ⁻¹ ^ 2 * (u x) ^ 2 + 2 * (cubeAvg Q lv) ^ 2) Q volume :=
-      ((integrableOn_const hQ_lt.ne).add (hu2.const_mul _)).add (integrableOn_const hQ_lt.ne)
+      ((integrableOn_const (C := 4 * (Real.log δ) ^ 2) hQ_lt.ne).add
+        (hu2.const_mul (4 * δ⁻¹ ^ 2))).add
+        (integrableOn_const (C := 2 * (cubeAvg Q lv) ^ 2) hQ_lt.ne)
     refine hdom.mono' ((hlv_i.aestronglyMeasurable.sub aestronglyMeasurable_const).pow 2) ?_
     filter_upwards [ae_restrict_of_ae_restrict_of_subset (hQ_sub_cl.trans hcube_sub) hu_nn]
       with x hx_nn
@@ -5979,14 +6370,20 @@ theorem log_bmo_dyadic_w12_d3 {n : ℕ}
     have habs : |lv x| ≤ |Real.log δ| + δ⁻¹ * u x := abs_le.mpr
       ⟨by linarith [neg_abs_le (Real.log δ), mul_nonneg (inv_nonneg.mpr hδ.le) hx_nn],
        by linarith [le_abs_self (Real.log δ)]⟩
-    nlinarith [sq_abs (lv x), sq_abs (Real.log δ), abs_nonneg (Real.log δ),
-      mul_nonneg (inv_nonneg.mpr hδ.le) hx_nn,
-      sq_nonneg (|Real.log δ| - δ⁻¹ * u x), sq_nonneg (lv x + cubeAvg Q lv)]
+    have hlv2 : lv x ^ 2 ≤ 2 * Real.log δ ^ 2 + 2 * δ⁻¹ ^ 2 * u x ^ 2 := by
+      have hs : lv x ^ 2 ≤ (|Real.log δ| + δ⁻¹ * u x) ^ 2 := by
+        rw [← sq_abs (lv x)]; exact pow_le_pow_left₀ (abs_nonneg _) habs 2
+      calc lv x ^ 2 ≤ (|Real.log δ| + δ⁻¹ * u x) ^ 2 := hs
+        _ ≤ 2 * (|Real.log δ|) ^ 2 + 2 * (δ⁻¹ * u x) ^ 2 := by
+            nlinarith [sq_nonneg (|Real.log δ| - δ⁻¹ * u x)]
+        _ = 2 * Real.log δ ^ 2 + 2 * δ⁻¹ ^ 2 * u x ^ 2 := by
+            rw [sq_abs, mul_pow]; ring
+    nlinarith [hlv2, sq_nonneg (lv x + cubeAvg Q lv)]
   have hQ_lt : volume Q < ⊤ :=
     lt_of_le_of_lt (measure_mono hQ_sub_cl) (isCompact_univ_pi fun _ ↦ isCompact_Icc).measure_lt_top
   have hlv_abs_i : IntegrableOn (fun x ↦ |lv x - cubeAvg Q lv|) Q volume :=
     ((hlv_int_cube Q hQ_sub_cl (MeasurableSet.univ_pi fun _ ↦ measurableSet_Ico)).sub
-      (integrableOn_const hQ_lt.ne)).abs
+      (integrableOn_const (C := cubeAvg Q lv) hQ_lt.ne)).abs
   have hcs_sq : ((volume Q).toReal⁻¹ * ∫ x in Q, |lv x - cubeAvg Q lv|) ^ 2 ≤ M₂ := by
     have hcs : (∫ x in Q, |lv x - cubeAvg Q lv|) ^ 2 ≤
         (volume Q).toReal * ∫ x in Q, (lv x - cubeAvg Q lv) ^ 2 := by
@@ -5995,7 +6392,9 @@ theorem log_bmo_dyadic_w12_d3 {n : ℕ}
         fun s hs ↦ by
           calc ∫ x in Q, |lv x - cubeAvg Q lv|
               ≤ ∫ x in Q, (s / 2 + (1 / (2 * s)) * (lv x - cubeAvg Q lv) ^ 2) :=
-                integral_mono hlv_abs_i ((integrableOn_const hQ_lt.ne).add (hlv_sq_i.const_mul _))
+                integral_mono hlv_abs_i
+                  (Integrable.add (integrableOn_const (C := s / 2) (s := Q) hQ_lt.ne)
+                    (hlv_sq_i.const_mul (1 / (2 * s))))
                   fun x ↦ by
                     have h0 := sq_nonneg (s - |lv x - cubeAvg Q lv|)
                     have hm := mul_le_mul_of_nonneg_left h0 (inv_nonneg.mpr (by linarith : 0 ≤ 2 *
@@ -6007,9 +6406,12 @@ theorem log_bmo_dyadic_w12_d3 {n : ℕ}
                     linarith
             _ = (s / 2) * (volume Q).toReal +
                   (1 / (2 * s)) * ∫ x in Q, (lv x - cubeAvg Q lv) ^ 2 := by
-                rw [integral_add (integrableOn_const hQ_lt.ne) (hlv_sq_i.const_mul _),
-                  integral_const, smul_eq_mul, mul_comm (volume Q).toReal, integral_const_mul]
-                simp [Measure.real]
+                have hadd := integral_add (f := fun _ ↦ s / 2)
+                  (g := fun x ↦ (1 / (2 * s)) * (lv x - cubeAvg Q lv) ^ 2)
+                  (integrableOn_const (C := s / 2) (s := Q) hQ_lt.ne)
+                  (hlv_sq_i.const_mul (1 / (2 * s)))
+                rw [hadd, integral_const, smul_eq_mul, integral_const_mul]
+                simp only [Measure.real, Measure.restrict_apply_univ]; ring
       by_cases h0 : ∫ x in Q, (lv x - cubeAvg Q lv) ^ 2 = 0
       · have hle0 : ∫ x in Q, |lv x - cubeAvg Q lv| ≤ 0 :=
           le_of_forall_pos_le_add fun ε hε ↦ by
@@ -6065,8 +6467,8 @@ theorem moser_harnack_unit_w12_d3 {n : ℕ}
     {u : (Fin (n + 3) → ℝ) → ℝ} {g : (Fin (n + 3) → ℝ) → (Fin (n + 3) → ℝ)}
     (hu : IsWeakEllipticSol (euclBall 0 (4 * Real.sqrt ((n + 3 : ℕ) : ℝ))) A u g)
     (hu_nn : ∀ᵐ x ∂(volume.restrict (euclBall 0 (4 * Real.sqrt ((n + 3 : ℕ) : ℝ)))), 0 ≤ u x) :
-    ∀ᵐ x ∂(volume.restrict (euclBall 0 (1 / 2))),
-      ∀ᵐ y ∂(volume.restrict (euclBall 0 (1 / 2))),
+    ∀ᵐ x ∂(volume.restrict (euclBall 0 (1 / 8))),
+      ∀ᵐ y ∂(volume.restrict (euclBall 0 (1 / 8))),
         u x ≤ moserHarnackConstW12 (n + 3) lam Lam * u y := by
   let d : ℝ := ((n + 3 : ℕ) : ℝ)
   let c : Fin (n + 3) → ℝ := fun _ ↦ 1 / 2
@@ -6132,8 +6534,8 @@ theorem moser_harnack_unit_w12_d3 {n : ℕ}
       have hsq : (x i - 1 / 2) ^ 2 < (1 / 2 : ℝ) ^ 2 :=
         lt_of_le_of_lt (Finset.single_le_sum (fun j _ ↦ sq_nonneg (x j - 1 / 2))
           (Finset.mem_univ i)) hx
-      have habs : |x i - 1 / 2| < 1 / 2 := by nlinarith [sq_abs (x i - 1 / 2),
-        abs_nonneg (x i - 1 / 2)]
+      have habs : |x i - 1 / 2| < 1 / 2 := by
+        nlinarith [sq_abs (x i - 1 / 2), abs_nonneg (x i - 1 / 2)]
       exact ⟨by linarith [(abs_lt.mp habs).1], by linarith [(abs_lt.mp habs).2]⟩
     have hbmo := log_bmo_dyadic_w12_d3 hlam hLam hδ hA'_m hA'_ell hA'_bd hu' hu'_nn
     have hjn := john_nirenberg_exp_integrable (d := n + 3) (M_bmo := Real.sqrt M₂) (p := p₀)
@@ -6142,14 +6544,14 @@ theorem moser_harnack_unit_w12_d3 {n : ℕ}
       have hpa : p₀ * α = Real.log 2 / 2 := by dsimp [p₀]; field_simp [(by linarith : 0 < α).ne']
       rw [hpa]; field_simp [hlog2.ne']; ring
     have hvol_ratio : ENNReal.ofReal 3 ≤ ENNReal.ofReal M_c * volume (euclBall c (1 / 2)) := by
-      have hsub_cb : Metric.closedBall c (1 / (2 * Real.sqrt d)) ⊆ euclBall c (1 / 2) :=
-        closedBall_subset_euclBall c (by positivity) (by
-          rw [show Real.sqrt ((n + 3 : ℕ) : ℝ) * (1 / (2 * Real.sqrt d)) = 1 / 2 by
-            field_simp [(Real.sqrt_pos.mpr hd_pos).ne']]; exact lt_irrefl _)
+      have hsub_cb : Metric.closedBall c (1 / (4 * Real.sqrt d)) ⊆ euclBall c (1 / 2) :=
+        closedBall_subset_euclBall c (by dsimp [d]; positivity) (by
+          rw [show Real.sqrt ((n + 3 : ℕ) : ℝ) * (1 / (4 * Real.sqrt d)) = 1 / 4 by
+            dsimp only [d]; field_simp [(Real.sqrt_pos.mpr hd_pos).ne']]; norm_num)
       have hsub_cb' : Metric.closedBall c (1 / (4 * Real.sqrt d)) ⊆ euclBall c (1 / 2) :=
-        closedBall_subset_euclBall c (by positivity) (by
+        closedBall_subset_euclBall c (by dsimp [d]; positivity) (by
           have : Real.sqrt ((n + 3 : ℕ) : ℝ) * (1 / (4 * Real.sqrt d)) = 1 / 4 := by
-            field_simp [(Real.sqrt_pos.mpr hd_pos).ne']
+            dsimp only [d]; field_simp [(Real.sqrt_pos.mpr hd_pos).ne']
           rw [this]; norm_num)
       have hv_ge : ENNReal.ofReal ((2 * Real.sqrt d) ^ (n + 3))⁻¹ ≤ volume (euclBall c (1 / 2)) :=
         by
@@ -6157,15 +6559,15 @@ theorem moser_harnack_unit_w12_d3 {n : ℕ}
             = volume (Metric.closedBall c (1 / (4 * Real.sqrt d))) := by
               rw [Real.volume_pi_closedBall, Fintype.card_fin,
                 show 2 * (1 / (4 * Real.sqrt d)) = (2 * Real.sqrt d)⁻¹ by ring,
-                inv_pow, ENNReal.ofReal_inv_of_pos (by positivity), ENNReal.ofReal_pow (by
-                  positivity)]
-              rfl
+                inv_pow, ENNReal.ofReal_inv_of_pos (by positivity),
+                ENNReal.ofReal_pow (by positivity)]
+              dsimp [d]; positivity
           _ ≤ volume (euclBall c (1 / 2)) := measure_mono hsub_cb'
       calc ENNReal.ofReal 3
           = ENNReal.ofReal M_c * ENNReal.ofReal ((2 * Real.sqrt d) ^ (n + 3))⁻¹ := by
             rw [← ENNReal.ofReal_mul (by dsimp [M_c]; positivity)]
             congr 1; dsimp [M_c]; field_simp [(by positivity : 0 < (2 * Real.sqrt d) ^ (n + 3)).ne']
-        _ ≤ ENNReal.ofReal M_c * volume (euclBall c (1 / 2)) := mul_le_mul_left' hv_ge _
+        _ ≤ ENNReal.ofReal M_c * volume (euclBall c (1 / 2)) := mul_le_mul_right hv_ge _
     have hball_exp : ∫⁻ x in euclBall c (1 / 2),
         ENNReal.ofReal (Real.exp (p₀ * |Real.log (u' x + δ) - cubeAvg (unitCube (n + 3))
           (fun y ↦ Real.log (u' y + δ))|)) ≤
@@ -6211,7 +6613,12 @@ theorem moser_harnack_unit_w12_d3 {n : ℕ}
           ≤ volume (Metric.closedBall c (1 / 2)) :=
             measure_mono (euclBall_subset_closedBall c (by norm_num))
         _ = 1 := by
-            rw [Real.volume_pi_closedBall, Fintype.card_fin]; norm_num
+            rw [Real.volume_pi_closedBall, Fintype.card_fin]
+            · norm_num
+            · norm_num
+    have hdm2 : 0 < d - 2 := by dsimp [d]; push_cast; linarith
+    have hdm1 : 0 < d - 1 := by linarith
+    have hd_pos : 0 < d := by linarith
     have hprod_bd : ENNReal.ofReal (C_sup * (1 / 2 : ℝ) ^ (-d / p₀)) *
         (∫⁻ y in euclBall c (1 / 2), ENNReal.ofReal ((u' y + δ) ^ p₀)) ^ p₀⁻¹ *
         (ENNReal.ofReal (C_inf * (1 / 4 : ℝ) ^ (-d / p₀)) *
@@ -6221,11 +6628,15 @@ theorem moser_harnack_unit_w12_d3 {n : ℕ}
           ∫⁻ y in euclBall c (1 / 2), ENNReal.ofReal (Real.exp (p₀ * Real.log (u' y + δ))) :=
         lintegral_congr_ae ((ae_restrict_of_ae_restrict_of_subset hball_sub_big hu'_nn).mono
           fun y hy ↦ by
+            change ENNReal.ofReal ((u' y + δ) ^ p₀) =
+              ENNReal.ofReal (Real.exp (p₀ * Real.log (u' y + δ)))
             congr 1; rw [Real.rpow_def_of_pos (by linarith), mul_comm])
       have hrew_neg : ∫⁻ y in euclBall c (1 / 2), ENNReal.ofReal ((u' y + δ) ^ (-p₀)) =
           ∫⁻ y in euclBall c (1 / 2), ENNReal.ofReal (Real.exp (-p₀ * Real.log (u' y + δ))) :=
         lintegral_congr_ae ((ae_restrict_of_ae_restrict_of_subset hball_sub_big hu'_nn).mono
           fun y hy ↦ by
+            change ENNReal.ofReal ((u' y + δ) ^ (-p₀)) =
+              ENNReal.ofReal (Real.exp (-p₀ * Real.log (u' y + δ)))
             congr 1; rw [Real.rpow_def_of_pos (by linarith), mul_comm])
       rw [hrew_pos, hrew_neg]
       have hcross_eq :
@@ -6236,7 +6647,7 @@ theorem moser_harnack_unit_w12_d3 {n : ℕ}
           ENNReal.ofReal M_c ^ (2 * p₀⁻¹) * (volume (euclBall c (1 / 2))) ^ (2 * p₀⁻¹) := by
         have hpos_v : volume (euclBall c (1 / 2)) ≠ 0 := (volume_euclBall_pos c (by norm_num)).ne'
         have hfin_v : volume (euclBall c (1 / 2)) ≠ ⊤ := (volume_euclBall_lt_top c (by norm_num)).ne
-        have hm := mul_le_mul_right' hcross ((volume (euclBall c (1 / 2))) ^ (2 * p₀⁻¹))
+        have hm := mul_le_mul_left hcross ((volume (euclBall c (1 / 2))) ^ (2 * p₀⁻¹))
         refine le_trans ?_ hm
         rw [show (volume (euclBall c (1 / 2))) ^ (2 * p₀⁻¹) =
             (volume (euclBall c (1 / 2))) ^ p₀⁻¹ * (volume (euclBall c (1 / 2))) ^ p₀⁻¹ by
@@ -6244,13 +6655,29 @@ theorem moser_harnack_unit_w12_d3 {n : ℕ}
             show p₀⁻¹ + p₀⁻¹ = 2 * p₀⁻¹ by ring]]
         rw [ENNReal.mul_rpow_of_nonneg _ _ (by positivity),
           ENNReal.mul_rpow_of_nonneg _ _ (by positivity)]
-        ring_nf
         refine le_of_eq ?_
-        rw [show (volume (euclBall c (1 / 2)))⁻¹ ^ p₀⁻¹ *
-            (volume (euclBall c (1 / 2))) ^ p₀⁻¹ = 1 by
+        have hv1 : (volume (euclBall c (1 / 2)))⁻¹ ^ p₀⁻¹ *
+            (volume (euclBall c (1 / 2))) ^ p₀⁻¹ = 1 := by
           rw [← ENNReal.mul_rpow_of_nonneg _ _ (by positivity),
-            ENNReal.inv_mul_cancel hpos_v hfin_v, ENNReal.one_rpow]]
-        ring
+            ENNReal.inv_mul_cancel hpos_v hfin_v, ENNReal.one_rpow]
+        symm
+        calc ((volume (euclBall c (1 / 2)))⁻¹ ^ p₀⁻¹ *
+                (∫⁻ y in euclBall c (1 / 2),
+                  ENNReal.ofReal (Real.exp (p₀ * Real.log (u' y + δ)))) ^ p₀⁻¹) *
+              ((volume (euclBall c (1 / 2)))⁻¹ ^ p₀⁻¹ *
+                (∫⁻ y in euclBall c (1 / 2),
+                  ENNReal.ofReal (Real.exp (-p₀ * Real.log (u' y + δ)))) ^ p₀⁻¹) *
+              ((volume (euclBall c (1 / 2))) ^ p₀⁻¹ *
+                (volume (euclBall c (1 / 2))) ^ p₀⁻¹)
+            = ((volume (euclBall c (1 / 2)))⁻¹ ^ p₀⁻¹ *
+                (volume (euclBall c (1 / 2))) ^ p₀⁻¹) *
+              ((volume (euclBall c (1 / 2)))⁻¹ ^ p₀⁻¹ *
+                (volume (euclBall c (1 / 2))) ^ p₀⁻¹) *
+              ((∫⁻ y in euclBall c (1 / 2),
+                  ENNReal.ofReal (Real.exp (p₀ * Real.log (u' y + δ)))) ^ p₀⁻¹ *
+                (∫⁻ y in euclBall c (1 / 2),
+                  ENNReal.ofReal (Real.exp (-p₀ * Real.log (u' y + δ)))) ^ p₀⁻¹) := by ring
+          _ = _ := by rw [hv1, one_mul, one_mul]
       calc _ = ENNReal.ofReal (C_sup * (1 / 2 : ℝ) ^ (-d / p₀)) *
               ENNReal.ofReal (C_inf * (1 / 4 : ℝ) ^ (-d / p₀)) *
               ((∫⁻ y in euclBall c (1 / 2),
@@ -6260,17 +6687,25 @@ theorem moser_harnack_unit_w12_d3 {n : ℕ}
         _ ≤ ENNReal.ofReal (C_sup * (1 / 2 : ℝ) ^ (-d / p₀)) *
               ENNReal.ofReal (C_inf * (1 / 4 : ℝ) ^ (-d / p₀)) *
               (ENNReal.ofReal M_c ^ (2 * p₀⁻¹) * (volume (euclBall c (1 / 2))) ^ (2 * p₀⁻¹)) :=
-            mul_le_mul_left' hcross_eq _
+            mul_le_mul_right hcross_eq _
         _ ≤ ENNReal.ofReal (C_sup * (1 / 2 : ℝ) ^ (-d / p₀)) *
               ENNReal.ofReal (C_inf * (1 / 4 : ℝ) ^ (-d / p₀)) *
               (ENNReal.ofReal M_c ^ (2 * p₀⁻¹) * 1) := by
             gcongr; exact ENNReal.rpow_le_one hvol_le1 (by positivity)
         _ ≤ ENNReal.ofReal (moserHarnackConstW12 (n + 3) lam Lam) := by
-            rw [mul_one, ← ENNReal.ofReal_rpow_of_nonneg (by dsimp [M_c]; positivity) (by
-              positivity),
-              ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity)]
+            have hτ_lt : τ < 1 := Real.rpow_lt_one (by norm_num) (by norm_num)
+              (inv_pos.mpr (by positivity))
+            have hCsup_nn : 0 ≤ C_sup := by
+              have h1τ : 0 < 1 - τ := sub_pos.mpr hτ_lt
+              dsimp [C_sup, C_g, C₂, cS, χ]; positivity
+            have hCinf_nn : 0 ≤ C_inf := by dsimp [C_inf, cI]; positivity
+            rw [mul_one, ENNReal.ofReal_rpow_of_nonneg (by dsimp [M_c]; positivity) (by
+              positivity), mul_assoc,
+              ← ENNReal.ofReal_mul (mul_nonneg hCinf_nn (Real.rpow_nonneg (by norm_num) _)),
+              ← ENNReal.ofReal_mul (mul_nonneg hCsup_nn (Real.rpow_nonneg (by norm_num) _))]
             refine ENNReal.ofReal_le_ofReal ?_
-            unfold moserHarnackConstW12; rw [if_neg (by omega)]
+            unfold moserHarnackConstW12
+            rw [show max (n + 3) 3 = n + 3 from max_eq_left (by omega)]
             have hhalf : (1 / 2 : ℝ) ^ (-d / p₀) = (2 : ℝ) ^ (d / p₀) := by
               rw [one_div, Real.inv_rpow (by norm_num), ← Real.rpow_neg (by norm_num)]; ring_nf
             have hqtr : (1 / 4 : ℝ) ^ (-d / p₀) = (4 : ℝ) ^ (d / p₀) := by
@@ -6282,32 +6717,42 @@ theorem moser_harnack_unit_w12_d3 {n : ℕ}
               rw [← Real.rpow_mul (by norm_num), show d * (2 / p₀) = 2 * (d / p₀) by ring,
                 Real.rpow_mul (by norm_num), show (4 : ℝ) ^ (2 : ℝ) = 16 by norm_num]
               exact Real.rpow_le_rpow (by norm_num) (by norm_num) (by positivity)
-            rw [hhalf, hqtr, show 2 * p₀⁻¹ = 2 / p₀ by ring,
-              Real.mul_rpow (by positivity) (by dsimp [M_c]; positivity)]
-            calc C_sup * (2 : ℝ) ^ (d / p₀) * (C_inf * (4 : ℝ) ^ (d / p₀)) * M_c ^ (2 / p₀)
-                = C_sup * C_inf * ((2 : ℝ) ^ (d / p₀) * (4 : ℝ) ^ (d / p₀)) * M_c ^ (2 / p₀) := by
+            rw [hhalf, hqtr, show 2 * p₀⁻¹ = 2 / p₀ by ring]
+            calc C_sup * (2 : ℝ) ^ (d / p₀) * (C_inf * (4 : ℝ) ^ (d / p₀) * M_c ^ (2 / p₀))
+                = C_sup * C_inf * ((2 : ℝ) ^ (d / p₀) * (4 : ℝ) ^ (d / p₀)) *
+                    M_c ^ (2 / p₀) := by
                   ring
               _ ≤ C_sup * C_inf * ((4 : ℝ) ^ d) ^ (2 / p₀) * M_c ^ (2 / p₀) :=
                   mul_le_mul_of_nonneg_right
                     (mul_le_mul_of_nonneg_left hprod_le (by
                       have hτ_lt : τ < 1 := Real.rpow_lt_one (by norm_num) (by norm_num)
                         (inv_pos.mpr (by positivity))
-                      dsimp [C_sup, C_g, C_inf, C₂, cS, cI, χ]; positivity))
+                      have hdm2 : 0 < d - 2 := by dsimp [d]; push_cast; linarith
+                      have hdm1 : 0 < d - 1 := by linarith
+                      have hd_pos : 0 < d := by linarith
+                      have h1τ : 0 < 1 - τ := sub_pos.mpr hτ_lt
+                      dsimp [C_sup, C_g, C₂, cS, cI, χ]; positivity))
                     (Real.rpow_nonneg (by dsimp [M_c]; positivity) _)
-              _ = _ := by ring
-    filter_upwards [hsup] with x hx
+              _ = C_sup * C_inf * ((4 : ℝ) ^ (n + 3) * M_c) ^ (2 / p₀) := by
+                  rw [mul_assoc, ← Real.mul_rpow (by positivity)
+                    (by dsimp [M_c]; positivity), show (4 : ℝ) ^ d = (4 : ℝ) ^ (n + 3) by
+                    dsimp [d]; rw [Real.rpow_natCast]]
+    rw [show (1 / 2 : ℝ) / 2 = 1 / 4 by norm_num] at hsup
+    rw [show (1 / 2 : ℝ) / 2 = 1 / 4 by norm_num] at hinf
+    filter_upwards [hsup, ae_restrict_of_ae_restrict_of_subset
+      (euclBall_mono (by norm_num) (by linarith : (1 / 4 : ℝ) ≤ 4 * Real.sqrt d)) hu'_nn]
+      with x hx hxnn
     filter_upwards [hinf, ae_restrict_of_ae_restrict_of_subset
       (euclBall_mono (by norm_num) (by linarith : (1 / 4 : ℝ) ≤ 4 * Real.sqrt d)) hu'_nn]
       with y hy hynn
     have hmul := mul_le_mul' hx hy
     have hle := hmul.trans hprod_bd
-    rw [← ENNReal.ofReal_mul (by linarith)] at hle
-    have hr := (ENNReal.ofReal_le_ofReal_iff (by
-      exact (lt_trans zero_lt_one (moserHarnackConstW12_gt_one (by omega) hlam hLam)).le)).mp hle
-    have hvp : 0 < u' y + δ := by linarith
-    have := mul_le_mul_of_nonneg_right hr hvp.le
-    calc u' x + δ = (u' x + δ) * (u' y + δ)⁻¹ * (u' y + δ) := by field_simp [hvp.ne']
-      _ ≤ moserHarnackConstW12 (n + 3) lam Lam * (u' y + δ) := this
+    have hlam_le : lam ≤ Lam := elliptic_lam_le_Lam_on (d := n + 3) (by omega)
+      ⟨0, center_mem_euclBall 0 (by positivity)⟩ hLam.le hA_ell hA_bd
+    rw [← ENNReal.ofReal_mul (by linarith : 0 ≤ u' x + δ)] at hle
+    have hdiv := (ENNReal.ofReal_le_ofReal_iff (lt_trans zero_lt_one
+      (moserHarnackConstW12_gt_one (d := n + 3) (by omega) hlam hlam_le)).le).mp hle
+    exact (mul_inv_le_iff₀ (by linarith : 0 < u' y + δ)).mp hdiv
   -- Translate `c` to `0` and rescale by `1 / 2` so `euclBall c (1 / 4)` maps to `euclBall 0 (1 /
   -- 2)`.
   have hT_map : ∀ z ∈ euclBall c (4 * Real.sqrt d),
@@ -6320,11 +6765,12 @@ theorem moser_harnack_unit_w12_d3 {n : ℕ}
   let Tinv : (Fin (n + 3) → ℝ) → (Fin (n + 3) → ℝ) := fun w ↦ c + (2 : ℝ) • w
   have hT_eq : ∀ z, T z = (1 / 2 : ℝ) • (z - c) := fun z ↦ by dsimp [T]; ext i; simp; ring
   have hTT : ∀ w, T (Tinv w) = w := fun w ↦ by rw [hT_eq]; dsimp [Tinv]; ext i; simp
-  have hTi_map : ∀ x ∈ euclBall 0 (1 / 2), Tinv x ∈ euclBall c (1 / 4) := fun x hx ↦ by
+  have hTi_map : ∀ x ∈ euclBall 0 (1 / 8), Tinv x ∈ euclBall c (1 / 4) := fun x hx ↦ by
     have : euclNormSq (Tinv x - c) = (2 : ℝ) ^ 2 * euclNormSq x := by
       simpa [Tinv] using euclNormSq_smul (2 : ℝ) x
     change euclNormSq (Tinv x - c) < (1 / 4 : ℝ) ^ 2
-    rw [this]; nlinarith [show euclNormSq x < (1 / 2 : ℝ) ^ 2 from hx]
+    have hxn : euclNormSq x < (1 / 8 : ℝ) ^ 2 := by simpa [euclBall, sub_zero] using hx
+    rw [this]; nlinarith [hxn]
   have hT_map' : ∀ z ∈ euclBall c (4 * Real.sqrt d), T z ∈ euclBall 0 (4 * Real.sqrt d) :=
     fun z hz ↦ by rw [hT_eq]; exact hT_map z hz
   have hqmp_smul : ∀ (a : ℝ), a ≠ 0 → ∀ (x₀ : Fin (n + 3) → ℝ),
@@ -6335,22 +6781,19 @@ theorem moser_harnack_unit_w12_d3 {n : ℕ}
           rw [Measure.map_apply (continuous_const_smul _).measurable hs,
             Measure.addHaar_preimage_smul volume ha s, h0, mul_zero]⟩
       exact (measurePreserving_add_left volume x₀).quasiMeasurePreserving.comp hsm
-  have hT_qmp := hqmp_smul (1 / 2) (by norm_num) (-((1 / 2 : ℝ) • c))
+  have hT_qmp := hqmp_smul (1 / 2 : ℝ) (by norm_num) (-((1 / 2 : ℝ) • c))
   have hTi_qmp := hqmp_smul 2 (by norm_num) c
-  have hT_cont : Continuous T := continuous_const.add (continuous_id.const_smul (1 / 2))
-  have hTi_cont : Continuous Tinv := continuous_const.add (continuous_id.const_smul 2)
+  have hT_cont : Continuous T := continuous_const.add (continuous_id.const_smul (1 / 2 : ℝ))
+  have hTi_cont : Continuous Tinv := continuous_const.add (continuous_id.const_smul (2 : ℝ))
   have hT_c1 : ContDiff ℝ 1 T := contDiff_const.add (contDiff_id.const_smul (1 / 2))
   have hTi_c1 : ContDiff ℝ 1 Tinv := contDiff_const.add (contDiff_id.const_smul 2)
   have hint_scale : ∀ f : (Fin (n + 3) → ℝ) → ℝ,
       ∫ z, f (T z) = (2 : ℝ) ^ (n + 3) * ∫ w, f w := fun f ↦ by
-    change ∫ z, f ((-((1 / 2 : ℝ) • c)) + (1 / 2 : ℝ) • z) = _
-    rw [integral_add_left_eq_self (fun y ↦ f (y)) |>.symm |> fun _ ↦ by
-      have : (fun z ↦ f ((-((1 / 2 : ℝ) • c)) + (1 / 2 : ℝ) • z)) =
-          fun z ↦ f ((1 / 2 : ℝ) • (z - c)) := funext fun z ↦ by
-        congr 1; ext i; simp; ring
-      rw [this, integral_sub_right_eq_self (fun y ↦ f ((1 / 2 : ℝ) • y)) c,
-        Measure.integral_comp_smul volume f (1 / 2 : ℝ), Module.finrank_fin_fun, smul_eq_mul]
-      simp [abs_of_pos (by norm_num : (0 : ℝ) < 1 / 2), inv_pow]]
+    have : (fun z ↦ f (T z)) = fun z ↦ f ((1 / 2 : ℝ) • (z - c)) :=
+      funext fun z ↦ by rw [hT_eq]
+    rw [this, integral_sub_right_eq_self (fun y ↦ f ((1 / 2 : ℝ) • y)) c,
+      Measure.integral_comp_smul volume f (1 / 2 : ℝ), Module.finrank_fin_fun, smul_eq_mul]
+    simp [inv_pow]
   have hmem_l2_comp : ∀ (f : (Fin (n + 3) → ℝ) → ℝ) (K : Set (Fin (n + 3) → ℝ)),
       K ⊆ euclBall c (4 * Real.sqrt d) → IsCompact K →
       AEStronglyMeasurable f (volume.restrict (euclBall 0 (4 * Real.sqrt d))) →
@@ -6388,8 +6831,8 @@ theorem moser_harnack_unit_w12_d3 {n : ℕ}
       have heq1 : (fun z ↦ gind (T z)) = fun z ↦ gind ((1 / 2 : ℝ) • (z - c)) :=
         funext fun z ↦ by rw [hT_eq]
       rw [heq1, lintegral_sub_right_eq_self (fun y ↦ gind ((1 / 2 : ℝ) • y)) c,
-        Measure.lintegral_comp_smul volume gind (1 / 2 : ℝ)]
-      simp [abs_of_pos (by norm_num : (0 : ℝ) < 1 / 2), inv_pow, Module.finrank_fin_fun]
+        lintegral_comp_smul' gind (by norm_num : (1 / 2 : ℝ) ≠ 0)]
+      simp [gind, inv_pow, enorm_pow]
     exact ⟨hm, hm.pow 2, by
       rw [HasFiniteIntegral, hlint]
       exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top hfi.hasFiniteIntegral⟩
@@ -6398,50 +6841,52 @@ theorem moser_harnack_unit_w12_d3 {n : ℕ}
     ⟨hT_cont.measurable, Measure.AbsolutelyContinuous.mk fun s hs h0 ↦ by
       rw [Measure.map_apply hT_cont.measurable hs, Measure.restrict_apply (hT_cont.measurable hs)]
       rw [Measure.restrict_apply hs] at h0
-      exact measure_mono_null (fun z hz ↦ ⟨hz.1, hT_map' z hz.2⟩) (hT_qmp.preimage_null h0)⟩
+      refine measure_mono_null ?_ (hT_qmp.preimage_null h0)
+      intro z hz; exact ⟨hz.1, hT_map' z hz.2⟩⟩
   let A' : (Fin (n + 3) → ℝ) → Matrix (Fin (n + 3)) (Fin (n + 3)) ℝ := fun z ↦ A (T z)
   let u' : (Fin (n + 3) → ℝ) → ℝ := fun z ↦ u (T z)
   let g' : (Fin (n + 3) → ℝ) → (Fin (n + 3) → ℝ) := fun z ↦ (1 / 2 : ℝ) • g (T z)
-  have hu'_w12 : IsWeakGradLoc (euclBall c (4 * Real.sqrt d)) u' g' where
-    u_meas := hu.1.u_meas.comp_quasiMeasurePreserving hqmp_Ω
-    g_meas i := ((hu.1.g_meas i).comp_quasiMeasurePreserving hqmp_Ω).const_mul (1 / 2)
-    u_loc_l2 K hKΩ hK :=
-      (hmem_l2_comp u K hKΩ hK hu.1.u_meas
-        (hu.1.u_loc_l2 (T '' K) (by rintro _ ⟨z, hz, rfl⟩; exact hT_map' z (hKΩ hz))
-          (hK.image hT_cont))).2
-    g_loc_l2 i K hKΩ hK := by
-      have hi := (hmem_l2_comp (fun w ↦ g w i) K hKΩ hK (hu.1.g_meas i)
-        (hu.1.g_loc_l2 i (T '' K) (by rintro _ ⟨z, hz, rfl⟩; exact hT_map' z (hKΩ hz))
-          (hK.image hT_cont))).2
-      simpa only [g', Pi.smul_apply, smul_eq_mul, mul_pow] using hi.const_mul ((1 / 2 : ℝ) ^ 2)
-    weak_eq φ hφ hφ_cs hφ_sub i := by
-      let ψ : (Fin (n + 3) → ℝ) → ℝ := fun w ↦ φ (Tinv w)
-      have hψ_c1 : ContDiff ℝ 1 ψ := hφ.comp hTi_c1
-      have hψ_cs : HasCompactSupport ψ :=
-        HasCompactSupport.of_support_subset_isCompact (hφ_cs.isCompact.image hT_cont)
-          fun w hw ↦ ⟨Tinv w, subset_tsupport φ hw, hTT w⟩
-      have hψ_sub : tsupport ψ ⊆ euclBall 0 (4 * Real.sqrt d) :=
-        (closure_minimal (fun w hw ↦ ⟨Tinv w, subset_tsupport φ hw, hTT w⟩)
-          (hφ_cs.isCompact.image hT_cont).isClosed).trans (by
-            rintro _ ⟨z, hz, rfl⟩; exact hT_map' z (hφ_sub hz))
-      have hpd : ∀ z, partialDeriv φ i z = (1 / 2 : ℝ) * partialDeriv ψ i (T z) := fun z ↦ by
-        have heq : φ = fun x ↦ ψ (T x) := funext fun x ↦ by
-          dsimp [ψ, T, Tinv]; congr 1; ext j; simp; ring
-        rw [heq, partialDeriv_comp_affine _ hψ_c1 i z]
-      have hl : ∫ z, u' z * partialDeriv φ i z =
-          (2 : ℝ) ^ (n + 3) * ((1 / 2 : ℝ) * ∫ w, u w * partialDeriv ψ i w) := by
-        simp_rw [hpd, show ∀ z, u' z * ((1 / 2 : ℝ) * partialDeriv ψ i (T z)) =
-          (1 / 2 : ℝ) * (u (T z) * partialDeriv ψ i (T z)) from fun z ↦ by dsimp [u']; ring]
-        rw [integral_const_mul, hint_scale (fun w ↦ u w * partialDeriv ψ i w)]; ring
-      have hr : ∫ z, g' z i * φ z =
-          (2 : ℝ) ^ (n + 3) * ((1 / 2 : ℝ) * ∫ w, g w i * ψ w) := by
-        have : ∀ z, g' z i * φ z = (1 / 2 : ℝ) * (g (T z) i * ψ (T z)) := fun z ↦ by
-          dsimp [g', ψ, T, Tinv]; rw [show c + (2 : ℝ) • (-((1 / 2 : ℝ) • c) + (1 / 2 : ℝ) • z) =
-            z by
-            ext j; simp; ring]; ring
-        simp_rw [this]
-        rw [integral_const_mul, hint_scale (fun w ↦ g w i * ψ w)]; ring
-      rw [hl, hr, hu.1.weak_eq ψ hψ_c1 hψ_cs hψ_sub i]; ring
+  have hu'_w12 : IsWeakGradLoc (euclBall c (4 * Real.sqrt d)) u' g' :=
+    { u_meas := hu.1.u_meas.comp_quasiMeasurePreserving hqmp_Ω
+      g_meas := fun i ↦ ((hu.1.g_meas i).comp_quasiMeasurePreserving hqmp_Ω).const_mul (1 / 2)
+      u_loc_l2 := fun K hKΩ hK ↦
+        (hmem_l2_comp u K hKΩ hK hu.1.u_meas
+          (hu.1.u_loc_l2 (T '' K) (by rintro _ ⟨z, hz, rfl⟩; exact hT_map' z (hKΩ hz))
+            (hK.image hT_cont))).2
+      g_loc_l2 := fun i K hKΩ hK ↦ by
+        have hi := (hmem_l2_comp (fun w ↦ g w i) K hKΩ hK (hu.1.g_meas i)
+          (hu.1.g_loc_l2 i (T '' K) (by rintro _ ⟨z, hz, rfl⟩; exact hT_map' z (hKΩ hz))
+            (hK.image hT_cont))).2
+        exact IntegrableOn.congr_fun (hi.const_mul ((1 / 2 : ℝ) ^ 2))
+          (fun x _ ↦ by dsimp [g']; ring) hK.measurableSet
+      weak_eq := fun φ hφ hφ_cs hφ_sub i ↦ by
+        let ψ : (Fin (n + 3) → ℝ) → ℝ := fun w ↦ φ (Tinv w)
+        have hψ_c1 : ContDiff ℝ 1 ψ := hφ.comp hTi_c1
+        have hψ_cs : HasCompactSupport ψ :=
+          HasCompactSupport.of_support_subset_isCompact (hφ_cs.isCompact.image hT_cont)
+            fun w hw ↦ ⟨Tinv w, subset_tsupport φ hw, hTT w⟩
+        have hψ_sub : tsupport ψ ⊆ euclBall 0 (4 * Real.sqrt d) :=
+          (closure_minimal (by intro w hw; exact ⟨Tinv w, subset_tsupport φ hw, hTT w⟩)
+            (hφ_cs.isCompact.image hT_cont).isClosed).trans (by
+              rintro _ ⟨z, hz, rfl⟩; exact hT_map' z (hφ_sub hz))
+        have hpd : ∀ z, partialDeriv φ i z = (1 / 2 : ℝ) * partialDeriv ψ i (T z) := fun z ↦ by
+          have heq : φ = fun x ↦ ψ (T x) := funext fun x ↦ by
+            dsimp [ψ, T, Tinv]; congr 1; ext j; simp
+          rw [heq, partialDeriv_comp_affine _ hψ_c1 i z]
+        have hl : ∫ z, u' z * partialDeriv φ i z =
+            (2 : ℝ) ^ (n + 3) * ((1 / 2 : ℝ) * ∫ w, u w * partialDeriv ψ i w) := by
+          simp_rw [hpd, show ∀ z, u' z * ((1 / 2 : ℝ) * partialDeriv ψ i (T z)) =
+            (1 / 2 : ℝ) * (u (T z) * partialDeriv ψ i (T z)) from fun z ↦ by dsimp [u']; ring]
+          rw [integral_const_mul, hint_scale (fun w ↦ u w * partialDeriv ψ i w)]; ring
+        have hr : ∫ z, g' z i * φ z =
+            (2 : ℝ) ^ (n + 3) * ((1 / 2 : ℝ) * ∫ w, g w i * ψ w) := by
+          have : ∀ z, g' z i * φ z = (1 / 2 : ℝ) * (g (T z) i * ψ (T z)) := fun z ↦ by
+            dsimp [g', ψ, T, Tinv]; rw [show c + (2 : ℝ) • (-((1 / 2 : ℝ) • c) + (1 / 2 : ℝ) • z) =
+              z by
+              ext j; simp]; ring
+          simp_rw [this]
+          rw [integral_const_mul, hint_scale (fun w ↦ g w i * ψ w)]; ring
+        rw [hl, hr, hu.1.weak_eq ψ hψ_c1 hψ_cs hψ_sub i]; ring }
   have hu'_sol : IsWeakEllipticSol (euclBall c (4 * Real.sqrt d)) A' u' g' :=
     ⟨hu'_w12, fun φ hφ hφ_cs hφ_sub ↦ by
       let ψ : (Fin (n + 3) → ℝ) → ℝ := fun w ↦ φ (Tinv w)
@@ -6450,20 +6895,21 @@ theorem moser_harnack_unit_w12_d3 {n : ℕ}
         HasCompactSupport.of_support_subset_isCompact (hφ_cs.isCompact.image hT_cont)
           fun w hw ↦ ⟨Tinv w, subset_tsupport φ hw, hTT w⟩
       have hψ_sub : tsupport ψ ⊆ euclBall 0 (4 * Real.sqrt d) :=
-        (closure_minimal (fun w hw ↦ ⟨Tinv w, subset_tsupport φ hw, hTT w⟩)
+        (closure_minimal (by intro w hw; exact ⟨Tinv w, subset_tsupport φ hw, hTT w⟩)
           (hφ_cs.isCompact.image hT_cont).isClosed).trans (by
             rintro _ ⟨z, hz, rfl⟩; exact hT_map' z (hφ_sub hz))
       have hgφ : ∀ z, gradVec φ z = (1 / 2 : ℝ) • gradVec ψ (T z) := fun z ↦ by
         ext i; dsimp [gradVec]
         have heq : φ = fun x ↦ ψ (T x) := funext fun x ↦ by
-          dsimp [ψ, T, Tinv]; congr 1; ext j; simp; ring
-        rw [heq, partialDeriv_comp_affine _ hψ_c1 i z]; rfl
+          dsimp [ψ, T, Tinv]; congr 1; ext j; simp
+        rw [heq, partialDeriv_comp_affine _ hψ_c1 i z]
       have hrew : (fun z ↦ dotProduct (A' z *ᵥ g' z) (gradVec φ z)) =
           fun z ↦ (1 / 4 : ℝ) * dotProduct (A (T z) *ᵥ g (T z)) (gradVec ψ (T z)) :=
         funext fun z ↦ by
           dsimp [A', g']; rw [hgφ z, Matrix.mulVec_smul, smul_dotProduct, dotProduct_smul,
             smul_eq_mul, smul_eq_mul]; ring
-      rw [hrew, integral_const_mul, hint_scale, hu.2 ψ hψ_c1 hψ_cs hψ_sub, mul_zero, mul_zero]⟩
+      rw [hrew, integral_const_mul, hint_scale (fun w ↦ dotProduct (A w *ᵥ g w) (gradVec ψ w)),
+        hu.2 ψ hψ_c1 hψ_cs hψ_sub, mul_zero, mul_zero]⟩
   have hres_k : ∀ k : ℕ,
       ∀ᵐ z ∂(volume.restrict (euclBall c (1 / 4))),
         ∀ᵐ w ∂(volume.restrict (euclBall c (1 / 4))),
@@ -6493,14 +6939,14 @@ theorem moser_harnack_unit_w12_d3 {n : ℕ}
     filter_upwards [(ae_restrict_iff' (isOpen_euclBall c (1 / 4)).measurableSet).mp hlim_c]
       with z hz; exact hz)
   filter_upwards [ae_restrict_of_ae hpull1,
-    self_mem_ae_restrict (isOpen_euclBall 0 (1 / 2)).measurableSet] with x hx hxB
+    self_mem_ae_restrict (isOpen_euclBall 0 (1 / 8)).measurableSet] with x hx hxB
   have hpull2 := hTi_qmp.ae (by
     filter_upwards [(ae_restrict_iff' (isOpen_euclBall c (1 / 4)).measurableSet).mp
       (hx (hTi_map x hxB))] with w hw; exact hw)
   filter_upwards [ae_restrict_of_ae hpull2,
-    self_mem_ae_restrict (isOpen_euclBall 0 (1 / 2)).measurableSet] with y hy hyB
+    self_mem_ae_restrict (isOpen_euclBall 0 (1 / 8)).measurableSet] with y hy hyB
   have := hy (hTi_map y hyB)
-  simpa only [u', hTT] using this
+  simpa only [u', Tinv, hTT] using this
 
 end WeakMoserIteration
 
@@ -6533,15 +6979,9 @@ lemma isWeakEllipticSol_comp_affine {d : ℕ} {Ω : Set (Fin d → ℝ)}
     ⟨hT_cont.measurable, Measure.AbsolutelyContinuous.mk fun t ht h0 ↦ by
       rw [Measure.map_apply hT_cont.measurable ht, Measure.restrict_apply (hT_cont.measurable ht)]
       rw [Measure.restrict_apply ht] at h0
-      exact measure_mono_null (fun y hy ↦ ⟨hy.1, hy.2⟩) (hT_qmp.preimage_null h0)⟩
+      exact measure_mono_null (fun _ hy ↦ hy) (hT_qmp.preimage_null h0)⟩
   have hint_sc : ∀ f : (Fin d → ℝ) → ℝ, ∫ y, f (T y) = (s ^ d)⁻¹ * ∫ x, f x := fun f ↦ by
     change ∫ y, f (x₀ + s • y) = _
-    have h1 : ∫ y, f (x₀ + s • y) = ∫ y, f (s • y) := by
-      have := integral_add_left_eq_self (fun z ↦ f (x₀ + z)) (0 : Fin d → ℝ)
-      have heq : (fun y ↦ f (x₀ + s • y)) = fun y ↦ (fun z ↦ f (x₀ + z)) (s • y) := rfl
-      rw [heq, Measure.integral_comp_smul volume (fun z ↦ f (x₀ + z)) s,
-        Module.finrank_fin_fun, smul_eq_mul, integral_add_left_eq_self f x₀]
-      simp [abs_of_pos hs]
     rw [Measure.integral_comp_smul volume (fun z ↦ f (x₀ + z)) s,
       Module.finrank_fin_fun, smul_eq_mul, integral_add_left_eq_self f x₀]
     simp [abs_of_pos hs]
@@ -6557,7 +6997,8 @@ lemma isWeakEllipticSol_comp_affine {d : ℕ} {Ω : Set (Fin d → ℝ)}
       ⟨hT_cont.measurable, Measure.AbsolutelyContinuous.mk fun t ht h0 ↦ by
         rw [Measure.map_apply hT_cont.measurable ht, Measure.restrict_apply (hT_cont.measurable ht)]
         rw [Measure.restrict_apply ht] at h0
-        exact measure_mono_null (fun y hy ↦ ⟨hy.1, y, hy.2, rfl⟩) (hT_qmp.preimage_null h0)⟩
+        refine measure_mono_null ?_ (hT_qmp.preimage_null h0)
+        intro y hy; exact ⟨hy.1, ⟨y, hy.2, rfl⟩⟩⟩
     have hm : AEStronglyMeasurable (fun y ↦ f (T y)) (volume.restrict K) :=
       (hfm.mono_set hKT_sub).comp_quasiMeasurePreserving hqmp_K
     have hpre : T ⁻¹' (T '' K) = K := Set.preimage_image_eq K fun a b hab ↦ by
@@ -6574,9 +7015,9 @@ lemma isWeakEllipticSol_comp_affine {d : ℕ} {Ω : Set (Fin d → ℝ)}
           simp [gind, hy, hn]
       rw [hind]
       change ∫⁻ y, (fun z ↦ gind (x₀ + z)) (s • y) = _
-      rw [Measure.lintegral_comp_smul volume (fun z ↦ gind (x₀ + z)) s,
+      rw [lintegral_comp_smul' (fun z ↦ gind (x₀ + z)) hs.ne',
         lintegral_add_left_eq_self gind x₀]
-      simp [abs_of_pos hs, Module.finrank_fin_fun]
+      simp [gind, abs_of_pos hs, enorm_pow]
     exact ⟨hm.pow 2, by
       rw [HasFiniteIntegral, hlint]
       exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top hfi.hasFiniteIntegral⟩
@@ -6587,7 +7028,8 @@ lemma isWeakEllipticSol_comp_affine {d : ℕ} {Ω : Set (Fin d → ℝ)}
     fun i K hKΩ hK ↦ by
       have hi := hmem_l2 (fun x ↦ g x i) K hKΩ hK (hu.1.g_meas i)
         (hu.1.g_loc_l2 i (T '' K) (by rintro _ ⟨y, hy, rfl⟩; exact hKΩ hy) (hK.image hT_cont))
-      simpa only [Pi.smul_apply, smul_eq_mul, mul_pow] using hi.const_mul (s ^ 2),
+      have hc : IntegrableOn (fun x ↦ s ^ 2 * (g (T x) i) ^ 2) K volume := hi.const_mul (s ^ 2)
+      simpa only [Pi.smul_apply, smul_eq_mul, mul_pow] using hc,
     fun φ hφ hφ_cs hφ_sub i ↦ ?_⟩,
     fun φ hφ hφ_cs hφ_sub ↦ ?_⟩
   · let ψ : (Fin d → ℝ) → ℝ := fun x ↦ φ (Tinv x)
@@ -6596,22 +7038,23 @@ lemma isWeakEllipticSol_comp_affine {d : ℕ} {Ω : Set (Fin d → ℝ)}
       HasCompactSupport.of_support_subset_isCompact (hφ_cs.isCompact.image hT_cont)
         fun x hx ↦ ⟨Tinv x, subset_tsupport φ hx, hTT x⟩
     have hψ_sub : tsupport ψ ⊆ Ω :=
-      (closure_minimal (fun x hx ↦ ⟨Tinv x, subset_tsupport φ hx, hTT x⟩)
+      (closure_minimal (by intro x hx; exact ⟨Tinv x, subset_tsupport φ hx, hTT x⟩)
         (hφ_cs.isCompact.image hT_cont).isClosed).trans (by
           rintro _ ⟨y, hy, rfl⟩; exact hφ_sub hy)
     have hpd : ∀ y, partialDeriv φ i y = s * partialDeriv ψ i (T y) := fun y ↦ by
-      have heq : φ = fun z ↦ ψ (x₀ + s • z) := funext fun z ↦ by dsimp [ψ]; rw [hTiT]
+      have heq : φ = fun z ↦ ψ (x₀ + s • z) := funext fun z ↦ by
+        dsimp [ψ]; rw [hTiT]
       rw [heq, partialDeriv_comp_affine x₀ hψ_c1 i y]
     have hl : ∫ y, u (T y) * partialDeriv φ i y =
         (s ^ d)⁻¹ * (s * ∫ x, u x * partialDeriv ψ i x) := by
       simp_rw [hpd, show ∀ y, u (T y) * (s * partialDeriv ψ i (T y)) =
         s * (u (T y) * partialDeriv ψ i (T y)) from fun _ ↦ by ring]
-      rw [integral_const_mul, hint_sc (fun x ↦ u x * partialDeriv ψ i x)]
+      rw [integral_const_mul, hint_sc (fun x ↦ u x * partialDeriv ψ i x)]; ring
     have hr : ∫ y, (s • g (T y)) i * φ y =
         (s ^ d)⁻¹ * (s * ∫ x, g x i * ψ x) := by
       have : ∀ y, (s • g (T y)) i * φ y = s * (g (T y) i * ψ (T y)) := fun y ↦ by
-        dsimp [ψ]; rw [hTiT]; simp; ring
-      simp_rw [this]; rw [integral_const_mul, hint_sc (fun x ↦ g x i * ψ x)]
+        dsimp only [ψ]; rw [hTiT]; simp only [Pi.smul_apply, smul_eq_mul]; ring
+      simp_rw [this]; rw [integral_const_mul, hint_sc (fun x ↦ g x i * ψ x)]; ring
     rw [hl, hr, hu.1.weak_eq ψ hψ_c1 hψ_cs hψ_sub i]; ring
   · let ψ : (Fin d → ℝ) → ℝ := fun x ↦ φ (Tinv x)
     have hψ_c1 : ContDiff ℝ 1 ψ := hφ.comp hTi_c1
@@ -6619,18 +7062,20 @@ lemma isWeakEllipticSol_comp_affine {d : ℕ} {Ω : Set (Fin d → ℝ)}
       HasCompactSupport.of_support_subset_isCompact (hφ_cs.isCompact.image hT_cont)
         fun x hx ↦ ⟨Tinv x, subset_tsupport φ hx, hTT x⟩
     have hψ_sub : tsupport ψ ⊆ Ω :=
-      (closure_minimal (fun x hx ↦ ⟨Tinv x, subset_tsupport φ hx, hTT x⟩)
+      (closure_minimal (by intro x hx; exact ⟨Tinv x, subset_tsupport φ hx, hTT x⟩)
         (hφ_cs.isCompact.image hT_cont).isClosed).trans (by
           rintro _ ⟨y, hy, rfl⟩; exact hφ_sub hy)
     have hgφ : ∀ y, gradVec φ y = s • gradVec ψ (T y) := fun y ↦ by
       ext i; dsimp [gradVec]
       have heq : φ = fun z ↦ ψ (x₀ + s • z) := funext fun z ↦ by dsimp [ψ]; rw [hTiT]
-      rw [heq, partialDeriv_comp_affine x₀ hψ_c1 i y]; rfl
+      rw [heq, partialDeriv_comp_affine x₀ hψ_c1 i y]
     have hrew : (fun y ↦ dotProduct (A (T y) *ᵥ (s • g (T y))) (gradVec φ y)) =
         fun y ↦ s ^ 2 * dotProduct (A (T y) *ᵥ g (T y)) (gradVec ψ (T y)) := funext fun y ↦ by
       rw [hgφ y, Matrix.mulVec_smul, smul_dotProduct, dotProduct_smul,
         smul_eq_mul, smul_eq_mul]; ring
-    rw [hrew, integral_const_mul, hint_sc, hu.2 ψ hψ_c1 hψ_cs hψ_sub, mul_zero, mul_zero]
+    rw [hrew, integral_const_mul]
+    rw [hint_sc (fun x ↦ dotProduct (A x *ᵥ g x) (gradVec ψ x)),
+        hu.2 ψ hψ_c1 hψ_cs hψ_sub, mul_zero, mul_zero]
 
 /-- Scaled weak Moser Harnack inequality (`d = n + 3 ≥ 3`): from `euclBall x₀ (8 * √d * r)`
 to `euclBall x₀ r`. -/
@@ -6639,39 +7084,44 @@ lemma moser_local_harnack_scaled_d3 {n : ℕ}
     {lam Lam r : ℝ} (x₀ : Fin (n + 3) → ℝ)
     (hlam : 0 < lam) (hLam : 0 < Lam) (hr : 0 < r)
     (hA_meas : ∀ i j, Measurable (fun x ↦ A x i j))
-    (hA_ell : ∀ x ∈ euclBall x₀ (8 * Real.sqrt ((n + 3 : ℕ) : ℝ) * r),
+    (hA_ell : ∀ x ∈ euclBall x₀ (32 * Real.sqrt ((n + 3 : ℕ) : ℝ) * r),
       ∀ ξ, lam * euclNormSq ξ ≤ dotProduct (A x *ᵥ ξ) ξ)
-    (hA_bd : ∀ x ∈ euclBall x₀ (8 * Real.sqrt ((n + 3 : ℕ) : ℝ) * r),
+    (hA_bd : ∀ x ∈ euclBall x₀ (32 * Real.sqrt ((n + 3 : ℕ) : ℝ) * r),
       ∀ ξ, euclNormSq (A x *ᵥ ξ) ≤ Lam ^ 2 * euclNormSq ξ)
     {u : (Fin (n + 3) → ℝ) → ℝ} {g : (Fin (n + 3) → ℝ) → (Fin (n + 3) → ℝ)}
-    (hu : IsWeakEllipticSol (euclBall x₀ (8 * Real.sqrt ((n + 3 : ℕ) : ℝ) * r)) A u g)
-    (hu_nn : ∀ᵐ x ∂(volume.restrict (euclBall x₀ (8 * Real.sqrt ((n + 3 : ℕ) : ℝ) * r))),
+    (hu : IsWeakEllipticSol (euclBall x₀ (32 * Real.sqrt ((n + 3 : ℕ) : ℝ) * r)) A u g)
+    (hu_nn : ∀ᵐ x ∂(volume.restrict (euclBall x₀ (32 * Real.sqrt ((n + 3 : ℕ) : ℝ) * r))),
       0 ≤ u x) :
     ∀ᵐ x ∂(volume.restrict (euclBall x₀ r)),
       ∀ᵐ y ∂(volume.restrict (euclBall x₀ r)),
         u x ≤ moserHarnackConstW12 (n + 3) lam Lam * u y := by
-  let s : ℝ := 2 * r
+  let s : ℝ := 8 * r
   have hs : 0 < s := by positivity
   let T : (Fin (n + 3) → ℝ) → (Fin (n + 3) → ℝ) := fun y ↦ x₀ + s • y
   let Tinv : (Fin (n + 3) → ℝ) → (Fin (n + 3) → ℝ) := fun x ↦ s⁻¹ • (x - x₀)
   have hTT : ∀ x, T (Tinv x) = x := fun x ↦ by dsimp [T, Tinv]; ext i; simp [hs.ne']
   have hT_map : ∀ y ∈ euclBall 0 (4 * Real.sqrt ((n + 3 : ℕ) : ℝ)),
-      T y ∈ euclBall x₀ (8 * Real.sqrt ((n + 3 : ℕ) : ℝ) * r) := fun y hy ↦ by
+      T y ∈ euclBall x₀ (32 * Real.sqrt ((n + 3 : ℕ) : ℝ) * r) := fun y hy ↦ by
     have : euclNormSq (T y - x₀) = s ^ 2 * euclNormSq y := by
       simpa [T] using euclNormSq_smul s y
-    change euclNormSq (T y - x₀) < (8 * Real.sqrt ((n + 3 : ℕ) : ℝ) * r) ^ 2
+    change euclNormSq (T y - x₀) < (32 * Real.sqrt ((n + 3 : ℕ) : ℝ) * r) ^ 2
     rw [this]; dsimp [s]
-    nlinarith [show euclNormSq y < (4 * Real.sqrt ((n + 3 : ℕ) : ℝ)) ^ 2 from hy]
-  have hTi_map : ∀ x ∈ euclBall x₀ r, Tinv x ∈ euclBall 0 (1 / 2) := fun x hx ↦ by
+    have hyn : euclNormSq y < (4 * Real.sqrt ((n + 3 : ℕ) : ℝ)) ^ 2 := by
+      simpa [euclBall, sub_zero] using hy
+    calc (8 * r) ^ 2 * euclNormSq y
+        < (8 * r) ^ 2 * (4 * Real.sqrt ((n + 3 : ℕ) : ℝ)) ^ 2 :=
+          mul_lt_mul_of_pos_left hyn (by positivity)
+      _ = (32 * Real.sqrt ((n + 3 : ℕ) : ℝ) * r) ^ 2 := by ring
+  have hTi_map : ∀ x ∈ euclBall x₀ r, Tinv x ∈ euclBall 0 (1 / 8) := fun x hx ↦ by
     have : euclNormSq (Tinv x - 0) = s⁻¹ ^ 2 * euclNormSq (x - x₀) := by
       simpa [Tinv, sub_zero] using euclNormSq_smul s⁻¹ (x - x₀)
-    change euclNormSq (Tinv x - 0) < (1 / 2 : ℝ) ^ 2
+    change euclNormSq (Tinv x - 0) < (1 / 8 : ℝ) ^ 2
     rw [this]; have := show euclNormSq (x - x₀) < r ^ 2 from hx
-    have : s⁻¹ ^ 2 * r ^ 2 = (1 / 2 : ℝ) ^ 2 := by dsimp [s]; field_simp [hr.ne']; ring
+    have : s⁻¹ ^ 2 * r ^ 2 = (1 / 8 : ℝ) ^ 2 := by dsimp [s]; field_simp [hr.ne']
     nlinarith
   have hT_qmp : Measure.QuasiMeasurePreserving T
       (volume.restrict (euclBall 0 (4 * Real.sqrt ((n + 3 : ℕ) : ℝ))))
-      (volume.restrict (euclBall x₀ (8 * Real.sqrt ((n + 3 : ℕ) : ℝ) * r))) :=
+      (volume.restrict (euclBall x₀ (32 * Real.sqrt ((n + 3 : ℕ) : ℝ) * r))) :=
     ⟨(continuous_const.add (continuous_id.const_smul s)).measurable,
       Measure.AbsolutelyContinuous.mk fun t ht h0 ↦ by
         have hsm : Measure.QuasiMeasurePreserving T volume volume :=
@@ -6681,22 +7131,27 @@ lemma moser_local_harnack_scaled_d3 {n : ℕ}
                 Measure.addHaar_preimage_smul volume hs.ne' q, hq0, mul_zero]⟩
         rw [Measure.map_apply hsm.measurable ht, Measure.restrict_apply (hsm.measurable ht)]
         rw [Measure.restrict_apply ht] at h0
-        exact measure_mono_null (fun y hy ↦ ⟨hy.1, hT_map y hy.2⟩) (hsm.preimage_null h0)⟩
+        exact measure_mono_null (by intro y hy; exact ⟨hy.1, hT_map y hy.2⟩) (hsm.preimage_null h0)⟩
   have hTi_qmp : Measure.QuasiMeasurePreserving Tinv
-      (volume.restrict (euclBall x₀ r)) (volume.restrict (euclBall 0 (1 / 2))) :=
+      (volume.restrict (euclBall x₀ r)) (volume.restrict (euclBall 0 (1 / 8))) :=
     ⟨((continuous_id.sub continuous_const).const_smul s⁻¹).measurable,
       Measure.AbsolutelyContinuous.mk fun t ht h0 ↦ by
         have hsm : Measure.QuasiMeasurePreserving Tinv volume volume :=
           ⟨((continuous_id.sub continuous_const).const_smul s⁻¹).measurable,
             Measure.AbsolutelyContinuous.mk fun q hq hq0 ↦ by
-              rw [Measure.map_apply ((continuous_id.sub continuous_const).const_smul
-                s⁻¹).measurable hq,
-                show Tinv ⁻¹' q = (fun x ↦ x - x₀) ⁻¹' ((fun y ↦ s⁻¹ • y) ⁻¹' q) from rfl,
-                measure_preimage_sub_right,
+              have hm_t : Measurable (fun x : Fin (n + 3) → ℝ ↦ s⁻¹ • (x - x₀)) :=
+                ((continuous_id.sub continuous_const).const_smul s⁻¹).measurable
+              change (Measure.map (fun x ↦ s⁻¹ • (x - x₀)) volume) q = 0
+              rw [Measure.map_apply hm_t hq,
+                show (fun x ↦ s⁻¹ • (x - x₀)) ⁻¹' q =
+                  (fun x ↦ x - x₀) ⁻¹' ((fun y ↦ s⁻¹ • y) ⁻¹' q) from rfl,
+                (measurePreserving_sub_right volume x₀).measure_preimage
+                  ((continuous_const_smul s⁻¹).measurable hq).nullMeasurableSet,
                 Measure.addHaar_preimage_smul volume (inv_ne_zero hs.ne') q, hq0, mul_zero]⟩
         rw [Measure.map_apply hsm.measurable ht, Measure.restrict_apply (hsm.measurable ht)]
         rw [Measure.restrict_apply ht] at h0
-        exact measure_mono_null (fun x hx ↦ ⟨hx.1, hTi_map x hx.2⟩) (hsm.preimage_null h0)⟩
+        exact measure_mono_null (by intro x hx; exact ⟨hx.1, hTi_map x hx.2⟩)
+          (hsm.preimage_null h0)⟩
   have hsol' := (isWeakEllipticSol_comp_affine hu x₀ hs).mono hT_map
   have hunit := moser_harnack_unit_w12_d3 hlam hLam
     (fun i j ↦ (hA_meas i j).comp (continuous_const.add (continuous_id.const_smul s)).measurable)
@@ -6705,7 +7160,7 @@ lemma moser_local_harnack_scaled_d3 {n : ℕ}
     hsol' (hT_qmp.ae hu_nn)
   filter_upwards [hTi_qmp.ae hunit] with x hx
   filter_upwards [hTi_qmp.ae hx] with y hy
-  simpa only [hTT] using hy
+  simpa only [T, hTT] using hy
 
 /-- **Local Moser Harnack inequality (`d = n + 3 ≥ 3`, Gilbarg–Trudinger Theorem 8.20)**:
 for any weak solution `u ∈ W^{1,2}_loc(B_{4R}(x₀))` with `u ≥ 0` a.e. on `B_{4R}(x₀)` and
@@ -6726,8 +7181,8 @@ theorem moser_local_harnack_ball_d3 {n : ℕ}
       ∀ᵐ y ∂(volume.restrict (euclBall x₀ R)),
         u x ≤ moserLocalHarnackConst (n + 3) lam Lam * u y := by
   let d : ℝ := ((n + 3 : ℕ) : ℝ)
-  let r : ℝ := R / (4 * Real.sqrt d)
-  let K : ℕ := Nat.ceil (4 * Real.sqrt d)
+  let r : ℝ := R / (16 * Real.sqrt d)
+  let K : ℕ := Nat.ceil (16 * Real.sqrt d)
   let C_H : ℝ := moserHarnackConstW12 (n + 3) lam Lam
   have hd_pos : 0 < d := by dsimp [d]; positivity
   have hsd_pos : 0 < Real.sqrt d := Real.sqrt_pos.mpr hd_pos
@@ -6736,14 +7191,14 @@ theorem moser_local_harnack_ball_d3 {n : ℕ}
     (elliptic_lam_le_Lam_on (by omega) ⟨x₀, center_mem_euclBall x₀ (by positivity)⟩
       hLam.le hA_ell hA_bd)
   have hCH_pos : 0 < C_H := by linarith
-  have h8r_eq : 8 * Real.sqrt d * r = 2 * R := by dsimp [r]; field_simp [hsd_pos.ne']; ring
+  have h8r_eq : 32 * Real.sqrt d * r = 2 * R := by dsimp [r]; field_simp [hsd_pos.ne']; ring
   -- Local Harnack on ANY ball `B_r(z)` with `z ∈ B_R(x₀)` (since `B_{2R}(z) ⊆ B_{3R}(x₀) ⊆
   -- B_{4R}(x₀)`).
   have hball_z : ∀ z ∈ euclBall x₀ R,
       ∀ᵐ x ∂(volume.restrict (euclBall z r)),
         ∀ᵐ y ∂(volume.restrict (euclBall z r)),
           u x ≤ C_H * u y := fun z hz ↦ by
-    have hsub : euclBall z (8 * Real.sqrt d * r) ⊆ euclBall x₀ (4 * R) := by
+    have hsub : euclBall z (32 * Real.sqrt d * r) ⊆ euclBall x₀ (4 * R) := by
       rw [h8r_eq]; exact euclBall_subset_of_triangle (by linarith) hR (by linarith) hz
     exact moser_local_harnack_scaled_d3 z hlam hLam hr_pos hA_meas
       (fun x hx ξ ↦ hA_ell x (hsub hx) ξ) (fun x hx ξ ↦ hA_bd x (hsub hx) ξ)
@@ -6753,7 +7208,7 @@ theorem moser_local_harnack_ball_d3 {n : ℕ}
       essSupOn u (euclBall z r) ≤ C_H ^ (K + 1) * essInfOn u (euclBall x₀ r) ∧
       essSupOn u (euclBall x₀ r) ≤ C_H ^ (K + 1) * essInfOn u (euclBall z r) := by
     intro z hz
-    have hK_ge : 4 * Real.sqrt d ≤ (K : ℝ) := Nat.le_ceil _
+    have hK_ge : 16 * Real.sqrt d ≤ (K : ℝ) := Nat.le_ceil _
     have hK_pos : 0 < K := by
       by_contra h0; push Not at h0
       have : K = 0 := by omega
@@ -6778,14 +7233,16 @@ theorem moser_local_harnack_ball_d3 {n : ℕ}
       calc (K : ℝ)⁻¹ * Real.sqrt (euclNormSq (z - x₀))
           < (K : ℝ)⁻¹ * R := mul_lt_mul_of_pos_left hzd (by positivity)
         _ = R / (K : ℝ) := by rw [div_eq_inv_mul]
-        _ ≤ R / (4 * Real.sqrt d) := div_le_div_of_nonneg_left hR.le (by positivity) hK_ge
+        _ ≤ R / (16 * Real.sqrt d) := div_le_div_of_nonneg_left hR.le (by positivity) hK_ge
     have hM_fin : ∀ k ≤ K, ∃ M : ℝ, ∀ᵐ x ∂(volume.restrict (euclBall (w k) r)), u x ≤ M :=
       fun k hk ↦ by
         have hsub : euclBall (w k) (2 * r) ⊆ euclBall x₀ (4 * R) :=
           euclBall_subset_of_triangle (by positivity) hR (by
             have : 2 * r ≤ R := by
-              dsimp [r]; rw [div_mul_eq_mul_div]; nlinarith [show 1 ≤ Real.sqrt d by
-                rw [← Real.sqrt_one]; exact Real.sqrt_le_sqrt (by dsimp [d]; linarith)]
+              have h1 : 1 ≤ Real.sqrt d := by
+                rw [← Real.sqrt_one]; exact Real.sqrt_le_sqrt (by dsimp [d]; push_cast; linarith)
+              have heq : 2 * r = R / (8 * Real.sqrt d) := by dsimp [r]; ring
+              rw [heq]; exact div_le_self hR.le (by linarith)
             linarith) (hw_in k hk)
         obtain ⟨M, _, hM⟩ := weak_sol_locally_bounded_d3 (w k) hlam hLam hr_pos (by linarith)
           hA_meas (fun x hx ξ ↦ hA_ell x (hsub hx) ξ) (fun x hx ξ ↦ hA_bd x (hsub hx) ξ)
@@ -6797,7 +7254,7 @@ theorem moser_local_harnack_ball_d3 {n : ℕ}
           have : r ≤ R := by
             dsimp [r]; exact div_le_self hR.le (by
               have : 1 ≤ Real.sqrt d := by
-                rw [← Real.sqrt_one]; exact Real.sqrt_le_sqrt (by dsimp [d]; linarith)
+                rw [← Real.sqrt_one]; exact Real.sqrt_le_sqrt (by dsimp [d]; push_cast; linarith)
               linarith)
           linarith) (hw_in k hk)) hu_nn⟩
     have hMm : ∀ k ≤ K, essSupOn u (euclBall (w k) r) ≤ C_H * essInfOn u (euclBall (w k) r) :=
@@ -6808,8 +7265,9 @@ theorem moser_local_harnack_ball_d3 {n : ℕ}
             u x ≤ C_H * essInfOn u (euclBall (w k) r) := by
           filter_upwards [hb] with x hx
           have hlow : u x / C_H ≤ essInfOn u (euclBall (w k) r) :=
-            le_essInfOn_of_ae (hM_fin k hk) hpos (hx.mono fun y hy ↦ (div_le_iff₀ hCH_pos).mpr hy)
-          exact (div_le_iff₀ hCH_pos).mp hlow
+            le_essInfOn_of_ae (hM_fin k hk) hpos
+              (hx.mono fun y hy ↦ (div_le_iff₀ hCH_pos).mpr (by linarith [hy]))
+          have h' := (div_le_iff₀ hCH_pos).mp hlow; linarith
         exact essSupOn_le_of_ae (hm_fin k hk) hpos h1
     have hoverlap : ∀ k < K,
         essInfOn u (euclBall (w (k + 1)) r) ≤ essSupOn u (euclBall (w k) r) ∧
@@ -6898,9 +7356,14 @@ theorem moser_local_harnack_ball_d3 {n : ℕ}
         min r (R - Real.sqrt (euclNormSq (x - x₀))) := by
       have hsq : euclNormSq ((fun i ↦ (q i : ℝ)) - x) <
           d * (min (r / Real.sqrt d) ((R - Real.sqrt (euclNormSq (x - x₀))) / Real.sqrt d)) ^ 2 :=
-        (Finset.sum_lt_sum_of_nonempty Finset.univ_nonempty fun i _ ↦ by
-          have := hq i
-          nlinarith [sq_abs ((q i : ℝ) - x i), abs_nonneg ((q i : ℝ) - x i)]).trans_eq (by simp [d])
+        (Finset.sum_lt_sum_of_nonempty
+          (g := fun _ : Fin (n + 3) ↦
+            (min (r / Real.sqrt d) ((R - Real.sqrt (euclNormSq (x - x₀))) / Real.sqrt d)) ^ 2)
+          Finset.univ_nonempty fun i _ ↦ by
+            have := hq i
+            dsimp only [Pi.sub_apply]
+            rw [← sq_abs ((q i : ℝ) - x i)]
+            exact pow_lt_pow_left₀ this (abs_nonneg _) two_ne_zero).trans_eq (by simp [d])
       have hrt := Real.sqrt_lt_sqrt (euclNormSq_nonneg _) hsq
       rw [Real.sqrt_mul hd_pos.le, Real.sqrt_sq hδ.le] at hrt
       refine hrt.trans_le ?_
@@ -6931,9 +7394,11 @@ theorem moser_local_harnack_ball_d3 {n : ℕ}
     fun z hz ↦ by
       have hsub := euclBall_subset_of_triangle (by positivity : 0 < 2 * r) hR (by
         have : 2 * r ≤ R := by
-          dsimp [r]; rw [div_mul_eq_mul_div]; nlinarith [show 1 ≤ Real.sqrt d by
-            rw [← Real.sqrt_one]; exact Real.sqrt_le_sqrt (by dsimp [d]; linarith)]
-        linarith) hz
+          have h1 : 1 ≤ Real.sqrt d := by
+            rw [← Real.sqrt_one]; exact Real.sqrt_le_sqrt (by dsimp [d]; push_cast; linarith)
+          have heq : 2 * r = R / (8 * Real.sqrt d) := by dsimp [r]; ring
+          rw [heq]; exact div_le_self hR.le (by linarith)
+        linarith : 2 * r + R ≤ 4 * R) hz
       obtain ⟨M, _, hM⟩ := weak_sol_locally_bounded_d3 z hlam hLam hr_pos (by linarith)
         hA_meas (fun x hx ξ ↦ hA_ell x (hsub hx) ξ) (fun x hx ξ ↦
           hA_bd x (hsub hx) ξ) (hu.mono hsub)
@@ -6944,7 +7409,7 @@ theorem moser_local_harnack_ball_d3 {n : ℕ}
         have : r ≤ R := by
           dsimp [r]; exact div_le_self hR.le (by
             have : 1 ≤ Real.sqrt d := by
-              rw [← Real.sqrt_one]; exact Real.sqrt_le_sqrt (by dsimp [d]; linarith)
+              rw [← Real.sqrt_one]; exact Real.sqrt_le_sqrt (by dsimp [d]; push_cast; linarith)
             linarith)
         linarith) hz) hu_nn⟩
   have hM0_fin := hM_z_fin x₀ (center_mem_euclBall x₀ hR)
@@ -6957,15 +7422,17 @@ theorem moser_local_harnack_ball_d3 {n : ℕ}
         hx.trans (hchain _ hq).1
     have hnull : volume (euclBall x₀ R ∩
         {x | ¬ u x ≤ C_H ^ (K + 1) * essInfOn u (euclBall x₀ r)}) = 0 := by
-      refine measure_mono_null (fun x hx ↦ ?_)
-        ((measure_biUnion_null_iff (Set.to_countable Q)).mpr fun q hqQ ↦ ?_)
+      refine measure_mono_null (t := ⋃ q ∈ Q,
+          euclBall (fun i ↦ (q i : ℝ)) r ∩
+            {x | ¬ u x ≤ C_H ^ (K + 1) * essInfOn u (euclBall x₀ r)})
+        (fun x hx ↦ ?_) ((measure_biUnion_null_iff (Set.to_countable Q)).mpr fun q hqQ ↦ ?_)
       · obtain ⟨q, hqQ, hxq⟩ := Set.mem_iUnion₂.mp (hQ_cov hx.1)
         exact Set.mem_iUnion₂.mpr ⟨q, hqQ, hxq, hx.2⟩
       · have h := hq q hqQ
         rw [ae_restrict_iff' (isOpen_euclBall _ _).measurableSet, ae_iff] at h
-        simpa [not_imp, and_comm] using h
+        convert h using 1; congr 1; ext a; simp [Set.inter_def, not_imp]
     exact (ae_restrict_iff' (isOpen_euclBall x₀ R).measurableSet).mpr
-      (ae_iff.mpr (by simpa [not_imp, and_comm] using hnull))
+      (ae_iff.mpr (by simpa [Set.inter_def, not_imp, and_comm] using hnull))
   have hdn_all : ∀ᵐ y ∂(volume.restrict (euclBall x₀ R)),
       essSupOn u (euclBall x₀ r) ≤ C_H ^ (K + 1) * u y := by
     have hq : ∀ q ∈ Q, ∀ᵐ y ∂(volume.restrict (euclBall (fun i ↦ (q i : ℝ)) r)),
@@ -6974,20 +7441,23 @@ theorem moser_local_harnack_ball_d3 {n : ℕ}
         (hchain _ hq).2.trans (mul_le_mul_of_nonneg_left hy (by positivity))
     have hnull : volume (euclBall x₀ R ∩
         {y | ¬ essSupOn u (euclBall x₀ r) ≤ C_H ^ (K + 1) * u y}) = 0 := by
-      refine measure_mono_null (fun y hy ↦ ?_)
-        ((measure_biUnion_null_iff (Set.to_countable Q)).mpr fun q hqQ ↦ ?_)
+      refine measure_mono_null (t := ⋃ q ∈ Q,
+          euclBall (fun i ↦ (q i : ℝ)) r ∩
+            {y | ¬ essSupOn u (euclBall x₀ r) ≤ C_H ^ (K + 1) * u y})
+        (fun y hy ↦ ?_) ((measure_biUnion_null_iff (Set.to_countable Q)).mpr fun q hqQ ↦ ?_)
       · obtain ⟨q, hqQ, hyq⟩ := Set.mem_iUnion₂.mp (hQ_cov hy.1)
-        exact Set.mem_iUnion₂.mpr ⟨q, hqQ, hyq, hy.2⟩
+        exact Set.mem_iUnion₂.mpr ⟨q, hqQ, show _ ∧ _ from ⟨hyq, hy.2⟩⟩
       · have h := hq q hqQ
         rw [ae_restrict_iff' (isOpen_euclBall _ _).measurableSet, ae_iff] at h
-        simpa [not_imp, and_comm] using h
+        convert h using 1; congr 1; ext a; simp [Set.inter_def, not_imp]
     exact (ae_restrict_iff' (isOpen_euclBall x₀ R).measurableSet).mpr
-      (ae_iff.mpr (by simpa [not_imp, and_comm] using hnull))
+      (ae_iff.mpr (by simpa [Set.inter_def, not_imp, and_comm] using hnull))
   have hle0 : essInfOn u (euclBall x₀ r) ≤ essSupOn u (euclBall x₀ r) :=
     essInfOn_le_essSupOn hM0_fin hm0_fin (volume_euclBall_pos x₀ hr_pos)
   filter_upwards [hup_all] with x hx
   filter_upwards [hdn_all] with y hy
-  unfold moserLocalHarnackConst; rw [if_neg (by omega)]
+  unfold moserLocalHarnackConst
+  rw [show max (n + 3) 3 = n + 3 from max_eq_left (by omega)]
   change u x ≤ C_H ^ (2 * K + 2) * u y
   calc u x ≤ C_H ^ (K + 1) * essInfOn u (euclBall x₀ r) := hx
     _ ≤ C_H ^ (K + 1) * essSupOn u (euclBall x₀ r) :=
@@ -7019,7 +7489,8 @@ def liftGrad23 (g : (Fin 2 → ℝ) → (Fin 2 → ℝ)) : (Fin 3 → ℝ) → (
 lemma liftMat23_measurable {A : (Fin 2 → ℝ) → Matrix (Fin 2) (Fin 2) ℝ} {lam : ℝ}
     (hA : ∀ i j, Measurable (fun y ↦ A y i j)) (i j : Fin 3) :
     Measurable (fun x ↦ liftMat23 A lam x i j) := by
-  have hp : Measurable proj2 := measurable_pi_lambda _ fun k ↦ measurable_pi_apply _
+  have hp : Measurable (proj2 : (Fin 3 → ℝ) → (Fin 2 → ℝ)) :=
+    measurable_pi_iff.mpr fun k ↦ measurable_pi_apply k.castSucc
   unfold liftMat23
   split_ifs with hi hj h2
   · exact (hA ⟨i.val, hi⟩ ⟨j.val, hj⟩).comp hp
@@ -7037,12 +7508,12 @@ lemma liftMat23_ell {Ω : Set (Fin 2 → ℝ)}
   have hdot : dotProduct (liftMat23 A lam x *ᵥ ξ) ξ =
       dotProduct (A (proj2 x) *ᵥ ξ') ξ' + lam * ξ 2 ^ 2 := by
     unfold dotProduct Matrix.mulVec liftMat23
-    rw [Fin.sum_univ_three, Fin.sum_univ_two]
-    simp only [Fin.val_zero, Fin.val_one, Fin.val_two, show 0 < 2 by omega, show 1 < 2 by omega,
-      show ¬(2 < 2) by omega, ↓reduceDIte, ↓reduceIte, Fin.sum_univ_three, Fin.sum_univ_two]
-    dsimp [ξ', proj2]; norm_num; ring
+    simp only [dotProduct, Fin.sum_univ_three, Fin.sum_univ_two, Fin.val_zero, Fin.val_one,
+      Fin.val_two, show 0 < 2 by omega, show 1 < 2 by omega, show ¬(2 < 2) by omega,
+      ↓reduceDIte, ↓reduceIte]
+    dsimp [ξ', proj2]; ring
   have hnorm : euclNormSq ξ = euclNormSq ξ' + ξ 2 ^ 2 := by
-    unfold euclNormSq; rw [Fin.sum_univ_three, Fin.sum_univ_two]; dsimp [ξ', proj2]; ring
+    unfold euclNormSq; rw [Fin.sum_univ_three, Fin.sum_univ_two]; dsimp [ξ', proj2]
   rw [hdot, hnorm]; linarith [hA_ell (proj2 x) hx ξ']
 
 lemma liftMat23_bd {Ω : Set (Fin 2 → ℝ)}
@@ -7056,12 +7527,12 @@ lemma liftMat23_bd {Ω : Set (Fin 2 → ℝ)}
   have heq : euclNormSq (liftMat23 A lam x *ᵥ ξ) =
       euclNormSq (A (proj2 x) *ᵥ ξ') + lam ^ 2 * ξ 2 ^ 2 := by
     unfold euclNormSq Matrix.mulVec dotProduct liftMat23
-    rw [Fin.sum_univ_three, Fin.sum_univ_two]
-    simp only [Fin.val_zero, Fin.val_one, Fin.val_two, show 0 < 2 by omega, show 1 < 2 by omega,
-      show ¬(2 < 2) by omega, ↓reduceDIte, ↓reduceIte, Fin.sum_univ_three, Fin.sum_univ_two]
-    dsimp [ξ', proj2]; norm_num; ring
+    simp only [Fin.sum_univ_three, Fin.sum_univ_two, Fin.val_zero, Fin.val_one,
+      Fin.val_two, show 0 < 2 by omega, show 1 < 2 by omega, show ¬(2 < 2) by omega,
+      ↓reduceDIte, ↓reduceIte, Fin.isValue]
+    dsimp [ξ', proj2]; ring
   have hnorm : euclNormSq ξ = euclNormSq ξ' + ξ 2 ^ 2 := by
-    unfold euclNormSq; rw [Fin.sum_univ_three, Fin.sum_univ_two]; dsimp [ξ', proj2]; ring
+    unfold euclNormSq; rw [Fin.sum_univ_three, Fin.sum_univ_two]; dsimp [ξ', proj2]
   rw [heq, hnorm]
   have h1 := hA_bd (proj2 x) hx ξ'
   have h2 : lam ^ 2 * ξ 2 ^ 2 ≤ Lam ^ 2 * ξ 2 ^ 2 :=
@@ -7074,14 +7545,17 @@ def equiv32 : (Fin 3 → ℝ) ≃ᵐ (Fin 2 → ℝ) × ℝ :=
     (MeasurableEquiv.prodComm)
 
 lemma volume_preserving_equiv32 : MeasurePreserving equiv32 volume (volume.prod volume) :=
-  (MeasureTheory.measurePreserving_swap).comp
+  (Measure.measurePreserving_swap).comp
     (volume_preserving_piFinSuccAbove (fun _ : Fin 3 ↦ ℝ) (2 : Fin 3))
 
 lemma equiv32_symm_proj2 (y : Fin 2 → ℝ) (t : ℝ) : proj2 (equiv32.symm (y, t)) = y := by
-  ext i; fin_cases i <;> simp [proj2, equiv32, Fin.succAbove]
+  ext i; fin_cases i <;>
+    simp [proj2, equiv32, MeasurableEquiv.piFinSuccAbove, Fin.insertNthEquiv,
+      Fin.insertNth, Fin.succAboveCases, Fin.succAbove] <;> rfl
 
 lemma equiv32_symm_last (y : Fin 2 → ℝ) (t : ℝ) : (equiv32.symm (y, t)) 2 = t := by
-  simp [equiv32]
+  simp [equiv32, MeasurableEquiv.piFinSuccAbove, Fin.insertNthEquiv,
+    Fin.insertNth, Fin.succAboveCases]; rfl
 
 lemma isWeakEllipticSol_lift23 {Ω : Set (Fin 2 → ℝ)} (hΩ : IsOpen Ω)
     {A : (Fin 2 → ℝ) → Matrix (Fin 2) (Fin 2) ℝ} {lam : ℝ}
@@ -7102,11 +7576,11 @@ lemma isWeakEllipticSol_lift23 {Ω : Set (Fin 2 → ℝ)} (hΩ : IsOpen Ω)
       rw [Measure.restrict_apply hs] at h0
       have hpre : volume (proj2 ⁻¹' (s ∩ Ω)) = 0 := by
         rw [← volume_preserving_equiv32.symm.measure_preimage
-          (hp_cont.measurable (hs.inter hΩ.measurableSet))]
+          (hp_cont.measurable (hs.inter hΩ.measurableSet)).nullMeasurableSet]
         have : equiv32.symm ⁻¹' (proj2 ⁻¹' (s ∩ Ω)) = (s ∩ Ω) ×ˢ Set.univ := by
           ext ⟨y, t⟩; simp [equiv32_symm_proj2]
         rw [this, Measure.prod_prod, h0, zero_mul]
-      exact measure_mono_null (fun x hx ↦ ⟨hx.1, hx.2⟩) hpre⟩
+      exact measure_mono_null (by intro x hx; exact ⟨hx.1, hx.2⟩) hpre⟩
   have hqmp_ind : ∀ (f : (Fin 2 → ℝ) → ℝ) (K2 : Set (Fin 2 → ℝ)),
       K2 ⊆ Ω → MeasurableSet K2 → AEStronglyMeasurable f (volume.restrict Ω) →
       AEStronglyMeasurable (fun p : (Fin 2 → ℝ) × ℝ ↦ K2.indicator f p.1) (volume.prod volume) :=
@@ -7125,15 +7599,17 @@ lemma isWeakEllipticSol_lift23 {Ω : Set (Fin 2 → ℝ)} (hΩ : IsOpen Ω)
     have hK2Ω : proj2 '' tsupport h ⊆ Ω := by rintro _ ⟨x, hx, rfl⟩; exact hhs hx
     obtain ⟨M, hM⟩ := hK.exists_bound_of_continuousOn (continuous_apply (2 : Fin 3)).continuousOn
     obtain ⟨B, hB⟩ := hK.exists_bound_of_continuousOn hh.continuousOn
+    have hI0_lt : volume (Icc (-max M 0) (max M 0)) ≠ ⊤ := isCompact_Icc.measure_lt_top.ne
     have hprod_d :=
       ((hf_l1 _ hK2Ω hK2).integrable_indicator hK2.isClosed.measurableSet).abs.mul_prod
-      (((integrableOn_const isCompact_Icc.measure_lt_top.ne).integrable_indicator
-        measurableSet_Icc).const_mul (max B 0))
+      (((integrableOn_const (s := Icc (-max M 0) (max M 0)) (C := (1 : ℝ)) hI0_lt
+        ).integrable_indicator measurableSet_Icc).const_mul (max B 0))
     refine hprod_d.mono' ?_ (Eventually.of_forall fun p ↦ ?_)
     · have hm_eq : (fun p : (Fin 2 → ℝ) × ℝ ↦ f p.1 * h (equiv32.symm p)) =
           fun p ↦ (proj2 '' tsupport h).indicator f p.1 * h (equiv32.symm p) := funext fun p ↦ by
         by_cases hp : equiv32.symm p ∈ tsupport h
-        · rw [Set.indicator_of_mem ⟨equiv32.symm p, hp, equiv32_symm_proj2 p.1 p.2⟩]
+        · rw [Set.indicator_of_mem (s := proj2 '' tsupport h)
+            ⟨equiv32.symm p, hp, equiv32_symm_proj2 p.1 p.2⟩]
         · rw [image_eq_zero_of_notMem_tsupport hp, mul_zero, mul_zero]
       rw [hm_eq]
       exact (hqmp_ind f _ hK2Ω hK2.isClosed.measurableSet hfm).mul
@@ -7144,11 +7620,14 @@ lemma isWeakEllipticSol_lift23 {Ω : Set (Fin 2 → ℝ)} (hΩ : IsOpen Ω)
           have := hM _ hp; rw [Real.norm_eq_abs, equiv32_symm_last] at this
           exact this.trans (le_max_left _ _))
         rw [Real.norm_eq_abs, abs_mul, Set.indicator_of_mem h1, Set.indicator_of_mem h2]
-        exact mul_le_mul_of_nonneg_left ((by simpa [Real.norm_eq_abs] using hB _ hp).trans
-          (le_max_left _ _)) (abs_nonneg _)
+        have hbd := (show |h (equiv32.symm p)| ≤ B by
+          simpa [Real.norm_eq_abs] using hB _ hp).trans (le_max_left B 0)
+        calc |f p.1| * |h (equiv32.symm p)| ≤ |f p.1| * max B 0 :=
+              mul_le_mul_of_nonneg_left hbd (abs_nonneg _)
+          _ = |f p.1| * (max B 0 * 1) := by ring
       · rw [image_eq_zero_of_notMem_tsupport hp, mul_zero, norm_zero]
-        exact mul_nonneg (Set.indicator_nonneg (fun _ _ ↦ abs_nonneg _) _)
-          (mul_nonneg (le_max_right _ _) (Set.indicator_nonneg (fun _ _ ↦ zero_le_one) _))
+        exact mul_nonneg (abs_nonneg _)
+          (mul_nonneg (le_max_right B 0) (Set.indicator_nonneg (fun _ _ ↦ zero_le_one) _))
   have hloc_l2 : ∀ (f : (Fin 2 → ℝ) → ℝ) (K : Set (Fin 3 → ℝ)),
       K ⊆ proj2 ⁻¹' Ω → IsCompact K → AEStronglyMeasurable f (volume.restrict Ω) →
       IntegrableOn (fun y ↦ (f y) ^ 2) (proj2 '' K) volume →
@@ -7169,21 +7648,34 @@ lemma isWeakEllipticSol_lift23 {Ω : Set (Fin 2 → ℝ)} (hΩ : IsOpen Ω)
       ((hfm.comp_quasiMeasurePreserving hqmp).mono_set hKΩ).pow 2
     refine hcomp.mono' hm (ae_restrict_of_forall_mem hK.isClosed.measurableSet fun x hx ↦ ?_)
     have heq1 : (equiv32 x).1 = proj2 x := by
-      ext i; fin_cases i <;> simp [proj2, equiv32, Fin.succAbove]
+      ext i; fin_cases i <;>
+        simp [proj2, equiv32, MeasurableEquiv.piFinSuccAbove, Fin.insertNthEquiv,
+          Fin.succAbove] <;> rfl
     have h1 : proj2 x ∈ K2 := ⟨x, hx, rfl⟩
     have h2 : (equiv32 x).2 ∈ Icc (-max M 0) (max M 0) :=
       abs_le.mp (by
         have := hM x hx; rw [Real.norm_eq_abs] at this
-        simpa [equiv32] using this.trans (le_max_left _ _))
+        have heq2 : (equiv32 x).2 = x 2 := rfl
+        rw [heq2]; exact this.trans (le_max_left _ _))
+    dsimp only [Function.comp_apply]
     rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _), heq1,
       Set.indicator_of_mem h1, Set.indicator_of_mem h2, Pi.one_apply, mul_one]
   have hslice_c1 : ∀ (φ : (Fin 3 → ℝ) → ℝ), ContDiff ℝ 1 φ → ∀ t : ℝ,
       ContDiff ℝ 1 (fun y : Fin 2 → ℝ ↦ φ (equiv32.symm (y, t))) := fun φ hφ t ↦
     hφ.comp (contDiff_pi.mpr fun j ↦ by
       fin_cases j
-      · simpa [equiv32, Fin.succAbove] using (contDiff_apply ℝ ℝ (0 : Fin 2))
-      · simpa [equiv32, Fin.succAbove] using (contDiff_apply ℝ ℝ (1 : Fin 2))
-      · simpa [equiv32] using contDiff_const)
+      · have h0 : (fun y : Fin 2 → ℝ ↦ equiv32.symm (y, t) 0) = fun y ↦ y 0 :=
+          funext fun y ↦ by simpa [proj2] using congrFun (equiv32_symm_proj2 y t) 0
+        change ContDiff ℝ 1 (fun y : Fin 2 → ℝ ↦ equiv32.symm (y, t) 0)
+        rw [h0]; exact contDiff_apply ℝ ℝ (0 : Fin 2)
+      · have h1 : (fun y : Fin 2 → ℝ ↦ equiv32.symm (y, t) 1) = fun y ↦ y 1 :=
+          funext fun y ↦ by simpa [proj2] using congrFun (equiv32_symm_proj2 y t) 1
+        change ContDiff ℝ 1 (fun y : Fin 2 → ℝ ↦ equiv32.symm (y, t) 1)
+        rw [h1]; exact contDiff_apply ℝ ℝ (1 : Fin 2)
+      · have h2 : (fun y : Fin 2 → ℝ ↦ equiv32.symm (y, t) 2) = fun _ ↦ t :=
+          funext fun y ↦ equiv32_symm_last y t
+        change ContDiff ℝ 1 (fun y : Fin 2 → ℝ ↦ equiv32.symm (y, t) 2)
+        rw [h2]; exact contDiff_const)
   have hslice_cs : ∀ (φ : (Fin 3 → ℝ) → ℝ), HasCompactSupport φ → ∀ t : ℝ,
       HasCompactSupport (fun y : Fin 2 → ℝ ↦ φ (equiv32.symm (y, t))) := fun φ hφ_cs t ↦
     HasCompactSupport.of_support_subset_isCompact (hφ_cs.isCompact.image hp_cont)
@@ -7191,7 +7683,7 @@ lemma isWeakEllipticSol_lift23 {Ω : Set (Fin 2 → ℝ)} (hΩ : IsOpen Ω)
   have hslice_sub : ∀ (φ : (Fin 3 → ℝ) → ℝ), HasCompactSupport φ → tsupport φ ⊆ proj2 ⁻¹' Ω →
       ∀ t : ℝ, tsupport (fun y : Fin 2 → ℝ ↦ φ (equiv32.symm (y, t))) ⊆ Ω :=
     fun φ hφ_cs hφ_sub t ↦
-      (closure_minimal (fun y hy ↦ ⟨equiv32.symm (y, t), subset_tsupport φ hy,
+      (closure_minimal (by intro y hy; exact ⟨equiv32.symm (y, t), subset_tsupport φ hy,
         equiv32_symm_proj2 y t⟩) (hφ_cs.isCompact.image hp_cont).isClosed).trans
         (by rintro _ ⟨x, hx, rfl⟩; exact hφ_sub hx)
   have hpd_slice : ∀ (φ : (Fin 3 → ℝ) → ℝ), ContDiff ℝ 1 φ → ∀ (j : Fin 2) (y : Fin 2 → ℝ) (t : ℝ),
@@ -7203,15 +7695,25 @@ lemma isWeakEllipticSol_lift23 {Ω : Set (Fin 2 → ℝ)} (hΩ : IsOpen Ω)
           if hk : k.val < 2 then ContinuousLinearMap.proj (R := ℝ) (⟨k.val, hk⟩ : Fin 2)
           else 0) y := by
       rw [hasFDerivAt_pi]; intro k; fin_cases k
-      · simpa [equiv32, Fin.succAbove] using
-          (ContinuousLinearMap.proj (R := ℝ) (0 : Fin 2)).hasFDerivAt (x := y)
-      · simpa [equiv32, Fin.succAbove] using
-          (ContinuousLinearMap.proj (R := ℝ) (1 : Fin 2)).hasFDerivAt (x := y)
-      · simpa [equiv32] using hasFDerivAt_const t y
+      · have h0 : (fun w : Fin 2 → ℝ ↦ equiv32.symm (w, t) 0) =
+            (ContinuousLinearMap.proj (R := ℝ) (0 : Fin 2)) :=
+          funext fun w ↦ by simpa [proj2] using congrFun (equiv32_symm_proj2 w t) 0
+        change HasFDerivAt (fun w : Fin 2 → ℝ ↦ equiv32.symm (w, t) 0) _ y
+        rw [h0]; exact (ContinuousLinearMap.proj (R := ℝ) (0 : Fin 2)).hasFDerivAt (x := y)
+      · have h1 : (fun w : Fin 2 → ℝ ↦ equiv32.symm (w, t) 1) =
+            (ContinuousLinearMap.proj (R := ℝ) (1 : Fin 2)) :=
+          funext fun w ↦ by simpa [proj2] using congrFun (equiv32_symm_proj2 w t) 1
+        change HasFDerivAt (fun w : Fin 2 → ℝ ↦ equiv32.symm (w, t) 1) _ y
+        rw [h1]; exact (ContinuousLinearMap.proj (R := ℝ) (1 : Fin 2)).hasFDerivAt (x := y)
+      · have h2 : (fun w : Fin 2 → ℝ ↦ equiv32.symm (w, t) 2) = fun _ ↦ t :=
+          funext fun w ↦ equiv32_symm_last w t
+        change HasFDerivAt (fun w : Fin 2 → ℝ ↦ equiv32.symm (w, t) 2) _ y
+        rw [h2]; exact hasFDerivAt_const t y
     have hd := (hφ.differentiable one_ne_zero _).hasFDerivAt.comp y hlin
     change fderiv ℝ φ _ (Pi.single j.castSucc 1) =
       fderiv ℝ (φ ∘ fun w ↦ equiv32.symm (w, t)) y (Pi.single j 1)
-    rw [hd.fderiv]; congr 1; ext k; fin_cases j <;> fin_cases k <;> simp
+    rw [hd.fderiv, ContinuousLinearMap.comp_apply]; congr 1; ext k
+    fin_cases j <;> fin_cases k <;> simp
   refine ⟨⟨hu.1.u_meas.comp_quasiMeasurePreserving hqmp,
     fun i ↦ by
       unfold liftGrad23; split_ifs with hi
@@ -7224,16 +7726,17 @@ lemma isWeakEllipticSol_lift23 {Ω : Set (Fin 2 → ℝ)} (hΩ : IsOpen Ω)
       · exact hloc_l2 (fun y ↦ g y ⟨i.val, hi⟩) K hKΩ hK (hu.1.g_meas ⟨i.val, hi⟩)
           (hu.1.g_loc_l2 ⟨i.val, hi⟩ (proj2 '' K) (by rintro _ ⟨x, hx, rfl⟩; exact hKΩ hx)
             (hK.image hp_cont))
-      · exact (integrableOn_const hK.measure_lt_top.ne).congr_fun (fun _ _ ↦ by simp)
-          hK.measurableSet,
+      · exact (integrableOn_const (C := (0 : ℝ)) hK.measure_lt_top.ne).congr_fun
+          (fun _ _ ↦ by simp) hK.measurableSet,
     fun φ hφ hφ_cs hφ_sub i ↦ ?_⟩,
     fun φ hφ hφ_cs hφ_sub ↦ ?_⟩
   · have hpd_cs : HasCompactSupport (partialDeriv φ i) :=
       HasCompactSupport.of_support_subset_isCompact hφ_cs.isCompact fun x hx ↦
-        tsupport_fderiv_subset ℝ (by intro h0; exact hx (by simp [partialDeriv, h0]))
+        tsupport_fderiv_subset ℝ (subset_closure fun hf0 ↦ hx (by simp [partialDeriv, hf0]))
     have hpd_sub : tsupport (partialDeriv φ i) ⊆ proj2 ⁻¹' Ω :=
-      (closure_minimal (fun x hx ↦ tsupport_fderiv_subset ℝ (by
-        intro h0; exact hx (by simp [partialDeriv, h0]))) hφ_cs.isCompact.isClosed).trans hφ_sub
+      (closure_minimal (fun x (hx : x ∈ Function.support (partialDeriv φ i)) ↦
+        tsupport_fderiv_subset ℝ (subset_closure fun hf0 ↦ hx (by simp [partialDeriv, hf0])))
+        hφ_cs.isCompact.isClosed).trans hφ_sub
     have hint1 := hint_prod_mul u (partialDeriv φ i) hu.1.u_meas
       (fun K2 hK2Ω hK2 ↦ hu.1.u_loc_l1 hK2Ω hK2)
       (continuous_partialDeriv hφ i) hpd_cs hpd_sub
@@ -7241,37 +7744,58 @@ lemma isWeakEllipticSol_lift23 {Ω : Set (Fin 2 → ℝ)} (hΩ : IsOpen Ω)
         (g := fun x ↦ liftFun23 u x * partialDeriv φ i x),
       ← volume_preserving_equiv32.symm.integral_comp'
         (g := fun x ↦ liftGrad23 g x i * φ x)]
-    simp_rw [liftFun23, equiv32_symm_proj2]
+    rw [show (fun p ↦ liftFun23 u (equiv32.symm p) * partialDeriv φ i (equiv32.symm p)) =
+        fun p ↦ u p.1 * partialDeriv φ i (equiv32.symm p) from
+      funext fun p ↦ by dsimp only [liftFun23]; rw [equiv32_symm_proj2]]
     fin_cases i
-    · simp only [liftGrad23, Fin.val_zero, show 0 < 2 by omega, ↓reduceDIte, equiv32_symm_proj2]
+    · simp only [liftGrad23, show 0 < 2 by omega, ↓reduceDIte]
       have hint2 := hint_prod_mul (fun y ↦ g y 0) φ (hu.1.g_meas 0)
         (fun K2 hK2Ω hK2 ↦ hu.1.g_loc_l1 hK2Ω hK2 0) hφ.continuous hφ_cs hφ_sub
+      rw [show (fun x ↦ g (proj2 (equiv32.symm x)) ⟨0, by omega⟩ * φ (equiv32.symm x)) =
+          fun p ↦ g p.1 0 * φ (equiv32.symm p) from
+        funext fun p ↦ by rw [equiv32_symm_proj2]; rfl]
       rw [integral_prod_symm _ hint1, integral_prod_symm _ hint2, ← integral_neg]
       refine integral_congr_ae (Eventually.of_forall fun t ↦ ?_)
-      simp_rw [show ∀ y, partialDeriv φ (0 : Fin 3) (equiv32.symm (y, t)) =
-        partialDeriv (fun w ↦ φ (equiv32.symm (w, t))) 0 y from fun y ↦ hpd_slice φ hφ 0 y t]
+      dsimp only
+      have h0_s : ∀ y, partialDeriv φ ((fun i ↦ i) ⟨0, by omega⟩) (equiv32.symm (y, t)) =
+          partialDeriv (fun w ↦ φ (equiv32.symm (w, t))) 0 y := fun y ↦ hpd_slice φ hφ 0 y t
+      simp_rw [h0_s]
       exact hu.1.weak_eq _ (hslice_c1 φ hφ t) (hslice_cs φ hφ_cs t)
         (hslice_sub φ hφ_cs hφ_sub t) 0
-    · simp only [liftGrad23, Fin.val_one, show 1 < 2 by omega, ↓reduceDIte, equiv32_symm_proj2]
+    · simp only [liftGrad23, show 1 < 2 by omega, ↓reduceDIte]
       have hint2 := hint_prod_mul (fun y ↦ g y 1) φ (hu.1.g_meas 1)
         (fun K2 hK2Ω hK2 ↦ hu.1.g_loc_l1 hK2Ω hK2 1) hφ.continuous hφ_cs hφ_sub
+      rw [show (fun x ↦ g (proj2 (equiv32.symm x)) ⟨1, by omega⟩ * φ (equiv32.symm x)) =
+          fun p ↦ g p.1 1 * φ (equiv32.symm p) from
+        funext fun p ↦ by rw [equiv32_symm_proj2]; rfl]
       rw [integral_prod_symm _ hint1, integral_prod_symm _ hint2, ← integral_neg]
       refine integral_congr_ae (Eventually.of_forall fun t ↦ ?_)
-      simp_rw [show ∀ y, partialDeriv φ (1 : Fin 3) (equiv32.symm (y, t)) =
-        partialDeriv (fun w ↦ φ (equiv32.symm (w, t))) 1 y from fun y ↦ hpd_slice φ hφ 1 y t]
+      dsimp only
+      have h1_s : ∀ y, partialDeriv φ ((fun i ↦ i) ⟨1, by omega⟩) (equiv32.symm (y, t)) =
+          partialDeriv (fun w ↦ φ (equiv32.symm (w, t))) 1 y := fun y ↦ hpd_slice φ hφ 1 y t
+      simp_rw [h1_s]
       exact hu.1.weak_eq _ (hslice_c1 φ hφ t) (hslice_cs φ hφ_cs t)
         (hslice_sub φ hφ_cs hφ_sub t) 1
-    · simp only [liftGrad23, Fin.val_two, show ¬(2 < 2) by omega, ↓reduceDIte, zero_mul,
+    · simp only [liftGrad23, show ¬(2 < 2) by omega, ↓reduceDIte, zero_mul,
         integral_zero, neg_zero]
       rw [integral_prod _ hint1]
       refine integral_eq_zero_of_ae (Eventually.of_forall fun y ↦ ?_)
-      rw [integral_const_mul]
+      dsimp only [Pi.zero_apply]; rw [integral_const_mul]
       let ψ : ℝ → ℝ := fun t ↦ φ (equiv32.symm (y, t))
       have hψ_c1 : ContDiff ℝ 1 ψ := hφ.comp (contDiff_pi.mpr fun k ↦ by
         fin_cases k
-        · simpa [equiv32, Fin.succAbove] using contDiff_const
-        · simpa [equiv32, Fin.succAbove] using contDiff_const
-        · simpa [equiv32] using (contDiff_id : ContDiff ℝ 1 (id : ℝ → ℝ)))
+        · have h0 : (fun t : ℝ ↦ equiv32.symm (y, t) 0) = fun _ ↦ y 0 :=
+            funext fun t ↦ by simpa [proj2] using congrFun (equiv32_symm_proj2 y t) 0
+          change ContDiff ℝ 1 (fun t : ℝ ↦ equiv32.symm (y, t) 0)
+          rw [h0]; exact contDiff_const
+        · have h1 : (fun t : ℝ ↦ equiv32.symm (y, t) 1) = fun _ ↦ y 1 :=
+            funext fun t ↦ by simpa [proj2] using congrFun (equiv32_symm_proj2 y t) 1
+          change ContDiff ℝ 1 (fun t : ℝ ↦ equiv32.symm (y, t) 1)
+          rw [h1]; exact contDiff_const
+        · have h2 : (fun t : ℝ ↦ equiv32.symm (y, t) 2) = fun t ↦ t :=
+            funext fun t ↦ equiv32_symm_last y t
+          change ContDiff ℝ 1 (fun t : ℝ ↦ equiv32.symm (y, t) 2)
+          rw [h2]; exact contDiff_id)
       have hψ_cs : HasCompactSupport ψ := by
         obtain ⟨M, hM⟩ := hφ_cs.isCompact.exists_bound_of_continuousOn
           (continuous_apply (2 : Fin 3)).continuousOn
@@ -7281,13 +7805,31 @@ lemma isWeakEllipticSol_lift23 {Ω : Set (Fin 2 → ℝ)} (hΩ : IsOpen Ω)
       have hderiv : ∀ t : ℝ, deriv ψ t = partialDeriv φ 2 (equiv32.symm (y, t)) := fun t ↦ by
         have hl : HasFDerivAt (fun s : ℝ ↦ equiv32.symm (y, s))
             (ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) (Pi.single (2 : Fin 3) (1 : ℝ))) t := by
-          rw [hasFDerivAt_pi]; intro k; fin_cases k
-          · simpa [equiv32, Fin.succAbove] using hasFDerivAt_const (y 0) t
-          · simpa [equiv32, Fin.succAbove] using hasFDerivAt_const (y 1) t
-          · simpa [equiv32] using hasFDerivAt_id t
+          have hclm : ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ)
+              (Pi.single (2 : Fin 3) (1 : ℝ)) =
+              ContinuousLinearMap.pi fun k : Fin 3 ↦
+                if k = 2 then ContinuousLinearMap.id ℝ ℝ else 0 := by
+            apply ContinuousLinearMap.ext; intro x; funext k; fin_cases k <;> simp
+          rw [hclm, hasFDerivAt_pi]; intro k; fin_cases k
+          · have h0 : (fun s : ℝ ↦ equiv32.symm (y, s) 0) = fun _ ↦ y 0 :=
+              funext fun s ↦ by simpa [proj2] using congrFun (equiv32_symm_proj2 y s) 0
+            change HasFDerivAt (fun s : ℝ ↦ equiv32.symm (y, s) 0) _ t
+            rw [h0]; exact (hasFDerivAt_const (y 0) t).congr_fderiv (by ext; simp)
+          · have h1 : (fun s : ℝ ↦ equiv32.symm (y, s) 1) = fun _ ↦ y 1 :=
+              funext fun s ↦ by simpa [proj2] using congrFun (equiv32_symm_proj2 y s) 1
+            change HasFDerivAt (fun s : ℝ ↦ equiv32.symm (y, s) 1) _ t
+            rw [h1]; exact (hasFDerivAt_const (y 1) t).congr_fderiv (by ext; simp)
+          · have h2 : (fun s : ℝ ↦ equiv32.symm (y, s) 2) = fun s ↦ s :=
+              funext fun s ↦ equiv32_symm_last y s
+            change HasFDerivAt (fun s : ℝ ↦ equiv32.symm (y, s) 2) _ t
+            rw [h2]; exact (hasFDerivAt_id t).congr_fderiv (by ext; simp)
         have hd := (hφ.differentiable one_ne_zero _).hasFDerivAt.comp t hl
-        unfold partialDeriv; simpa [ψ, Function.comp] using hd.hasDerivAt.deriv
-      simp_rw [← hderiv]
+        unfold partialDeriv
+        rw [show ψ = φ ∘ fun s : ℝ ↦ equiv32.symm (y, s) from rfl, hd.hasDerivAt.deriv]
+        simp
+      have hderiv' : ∀ t : ℝ, deriv ψ t = partialDeriv φ ((fun i ↦ i) ⟨2, by omega⟩)
+          (equiv32.symm (y, t)) := hderiv
+      simp_rw [← hderiv']
       obtain ⟨M, hM⟩ := hψ_cs.isCompact.exists_bound_of_continuousOn continuous_id.continuousOn
       have hψ_z : ∀ t : ℝ, max M 0 + 1 ≤ |t| → ψ t = 0 := fun t ht ↦ by
         by_contra hne; have hb := hM t (subset_tsupport ψ hne)
@@ -7309,8 +7851,9 @@ lemma isWeakEllipticSol_lift23 {Ω : Set (Fin 2 → ℝ)} (hΩ : IsOpen Ω)
           rw [hnh.deriv_eq]; simp).symm
       rw [heq_i, intervalIntegral.integral_eq_sub_of_hasDerivAt
         (fun t _ ↦ (hψ_c1.differentiable one_ne_zero t).hasDerivAt)
-        (hψ_c1.continuous_deriv le_rfl).intervalIntegrable _ _,
-        hψ_z _ (by rw [abs_of_pos hR_pos]), hψ_z _ (by rw [abs_neg, abs_of_pos hR_pos]),
+        ((hψ_c1.continuous_deriv le_rfl).intervalIntegrable _ _),
+        hψ_z _ (by rw [abs_of_pos hR_pos]),
+      hψ_z _ (by rw [abs_neg, abs_of_pos hR_pos]),
         sub_self, mul_zero]
   · -- Weak PDE via Fubini on `equiv32`: the third coordinate term vanishes identically!
     rw [← volume_preserving_equiv32.symm.integral_comp'
@@ -7321,10 +7864,10 @@ lemma isWeakEllipticSol_lift23 {Ω : Set (Fin 2 → ℝ)} (hΩ : IsOpen Ω)
         dotProduct (A p.1 *ᵥ g p.1) (gradVec (fun w ↦ φ (equiv32.symm (w, p.2))) p.1) :=
       fun ⟨y, t⟩ ↦ by
         unfold dotProduct Matrix.mulVec liftMat23 liftGrad23 gradVec
-        rw [Fin.sum_univ_three, Fin.sum_univ_two]
-        simp only [Fin.val_zero, Fin.val_one, Fin.val_two, show 0 < 2 by omega, show 1 < 2 by omega,
-          show ¬(2 < 2) by omega, ↓reduceDIte, ↓reduceIte, Fin.sum_univ_three, Fin.sum_univ_two,
-          equiv32_symm_proj2]
+        simp only [dotProduct, Fin.sum_univ_three, Fin.sum_univ_two, Fin.val_zero, Fin.val_one,
+          Fin.val_two, show 0 < 2 by omega, show 1 < 2 by omega, show ¬(2 < 2) by omega,
+          ↓reduceDIte, ↓reduceIte, Fin.isValue, Fin.zero_eta, Fin.mk_one,
+          show (1 : ℕ) ≠ 2 by omega, show (0 : ℕ) ≠ 2 by omega, equiv32_symm_proj2]
         rw [show partialDeriv φ (0 : Fin 3) (equiv32.symm (y, t)) =
               partialDeriv (fun w ↦ φ (equiv32.symm (w, t))) 0 y from hpd_slice φ hφ 0 y t,
             show partialDeriv φ (1 : Fin 3) (equiv32.symm (y, t)) =
@@ -7366,27 +7909,29 @@ theorem moser_local_harnack_ball {d : ℕ} (hd : 2 ≤ d)
     have hsub3 : euclBall x₀3 (4 * R) ⊆ proj2 ⁻¹' euclBall x₀ (4 * R) := fun x hx ↦ by
       have : euclNormSq (proj2 x - x₀) ≤ euclNormSq (x - x₀3) := by
         unfold euclNormSq; rw [Fin.sum_univ_three, Fin.sum_univ_two]
-        have h0 : x₀3 0 = x₀ 0 := by simp [x₀3, equiv32, Fin.succAbove]
-        have h1 : x₀3 1 = x₀ 1 := by simp [x₀3, equiv32, Fin.succAbove]
-        simp only [proj2, Fin.castSucc_zero, Fin.castSucc_one, h0, h1]
+        have h0 : x₀3 0 = x₀ 0 := by
+          have := congrFun (equiv32_symm_proj2 x₀ 0) 0; simpa [x₀3, proj2] using this
+        have h1 : x₀3 1 = x₀ 1 := by
+          have := congrFun (equiv32_symm_proj2 x₀ 0) 1; simpa [x₀3, proj2] using this
+        simp only [Pi.sub_apply, proj2, Fin.castSucc_zero, Fin.castSucc_one, h0, h1]
         linarith [sq_nonneg (x 2 - x₀3 2)]
       exact lt_of_le_of_lt this hx
+    have hp_m : Measurable (proj2 : (Fin 3 → ℝ) → (Fin 2 → ℝ)) :=
+      (continuous_pi fun i ↦ continuous_apply _).measurable
     have hqmp3 : Measure.QuasiMeasurePreserving proj2
         (volume.restrict (euclBall x₀3 (4 * R))) (volume.restrict (euclBall x₀ (4 * R))) :=
-      ⟨(continuous_pi fun i ↦ continuous_apply _).measurable,
+      ⟨hp_m,
         Measure.AbsolutelyContinuous.mk fun s hs h0 ↦ by
-          rw [Measure.map_apply (continuous_pi fun i ↦ continuous_apply _).measurable hs,
-            Measure.restrict_apply ((continuous_pi fun i ↦ continuous_apply _).measurable hs)]
+          rw [Measure.map_apply hp_m hs, Measure.restrict_apply (hp_m hs)]
           rw [Measure.restrict_apply hs] at h0
           have hpre : volume (proj2 ⁻¹' (s ∩ euclBall x₀ (4 * R))) = 0 := by
             rw [← volume_preserving_equiv32.symm.measure_preimage
-              ((continuous_pi fun i ↦ continuous_apply _).measurable
-                (hs.inter (isOpen_euclBall x₀ _).measurableSet))]
+              (hp_m (hs.inter (isOpen_euclBall x₀ _).measurableSet)).nullMeasurableSet]
             have : equiv32.symm ⁻¹' (proj2 ⁻¹' (s ∩ euclBall x₀ (4 * R))) =
                 (s ∩ euclBall x₀ (4 * R)) ×ˢ Set.univ := by
               ext ⟨y, t⟩; simp [equiv32_symm_proj2]
             rw [this, Measure.prod_prod, h0, zero_mul]
-          exact measure_mono_null (fun x hx ↦ ⟨hx.1, hsub3 hx.2⟩) hpre⟩
+          exact measure_mono_null (by intro x hx; exact ⟨hx.1, hsub3 hx.2⟩) hpre⟩
     have h3 := moser_local_harnack_ball_d3 (n := 0) x₀3 hlam hLam hR
       (liftMat23_measurable hA_meas)
       (fun x hx ξ ↦ liftMat23_ell hA_ell x (hsub3 hx) ξ)
@@ -7417,14 +7962,22 @@ theorem moser_local_harnack_ball {d : ℕ} (hd : 2 ≤ d)
         change euclNormSq (equiv32.symm (y, t) - x₀3) < R ^ 2
         unfold euclNormSq; rw [Fin.sum_univ_three]
         have h0 : equiv32.symm (y, t) 0 - x₀3 0 = y 0 - x₀ 0 := by
-          simp [x₀3, equiv32, Fin.succAbove]
+          have ha : equiv32.symm (y, t) 0 = y 0 := by
+            simpa [proj2] using congrFun (equiv32_symm_proj2 y t) 0
+          have hb : x₀3 0 = x₀ 0 := by
+            simpa [x₀3, proj2] using congrFun (equiv32_symm_proj2 x₀ 0) 0
+          rw [ha, hb]
         have h1 : equiv32.symm (y, t) 1 - x₀3 1 = y 1 - x₀ 1 := by
-          simp [x₀3, equiv32, Fin.succAbove]
+          have ha : equiv32.symm (y, t) 1 = y 1 := by
+            simpa [proj2] using congrFun (equiv32_symm_proj2 y t) 1
+          have hb : x₀3 1 = x₀ 1 := by
+            simpa [x₀3, proj2] using congrFun (equiv32_symm_proj2 x₀ 0) 1
+          rw [ha, hb]
         have h2 : equiv32.symm (y, t) 2 - x₀3 2 = t := by
-          simp [x₀3, equiv32]
-        rw [h0, h1, h2]
+          simp [x₀3, equiv32_symm_last]
+        simp only [Pi.sub_apply]; rw [h0, h1, h2]
         have hy' : (y 0 - x₀ 0) ^ 2 + (y 1 - x₀ 1) ^ 2 < r ^ 2 := by
-          simpa [euclNormSq, Fin.sum_univ_two] using hy
+          simpa [euclBall, euclNormSq, Fin.sum_univ_two] using hy
         linarith
       have h3' : ∀ᵐ p ∂((volume.restrict (euclBall x₀ r)).prod (volume.restrict (Ioo (-δ) δ))),
           ∀ᵐ q ∂((volume.restrict (euclBall x₀ r)).prod (volume.restrict (Ioo (-δ) δ))),
@@ -7438,12 +7991,17 @@ theorem moser_local_harnack_ball {d : ℕ} (hd : 2 ≤ d)
               Measure.restrict_apply (equiv32.symm.measurable hs)]
             rw [Measure.restrict_apply hs] at h0
             have := volume_preserving_equiv32.symm.measure_preimage
-              (hs.inter (isOpen_euclBall x₀3 R).measurableSet)
+              (hs.inter (isOpen_euclBall x₀3 R).measurableSet).nullMeasurableSet
             rw [h0] at this
-            exact measure_mono_null (fun p hp ↦ ⟨hp.1, hprod_sub hp.2⟩) this⟩
+            exact measure_mono_null (by intro p hp; exact ⟨hp.1, hprod_sub hp.2⟩) this⟩
         filter_upwards [hmp_p.ae h3] with p hp
         filter_upwards [hmp_p.ae hp] with q hq
-        simpa [liftFun23, equiv32_symm_proj2, moserLocalHarnackConst] using hq
+        have hC23 : moserHarnackConstW12 2 lam Lam = moserHarnackConstW12 3 lam Lam := by
+          unfold moserHarnackConstW12; norm_num
+        rw [show moserLocalHarnackConst 2 lam Lam = moserLocalHarnackConst 3 lam Lam by
+          unfold moserLocalHarnackConst; rw [hC23]; norm_num]
+        dsimp only [liftFun23] at hq
+        rw [equiv32_symm_proj2, equiv32_symm_proj2] at hq; exact hq
       have hI_pos : volume (Ioo (-δ) δ) ≠ 0 := (isOpen_Ioo.measure_pos volume ⟨0, by linarith,
         hδ_pos⟩).ne'
       have h1 : ∀ᵐ x ∂(volume.restrict (euclBall x₀ r)),
@@ -7461,8 +8019,8 @@ theorem moser_local_harnack_ball {d : ℕ} (hd : 2 ≤ d)
           by_contra hny
           have hfs : ∀ᵐ s ∂(volume.restrict (Ioo (-δ) δ)), False :=
             hy.mono fun _ h ↦ hny h
-          exact hI_pos (by simpa using hfs))
-      exact hI_pos (by simpa using hfalse)
+          exact hI_pos (by simpa [Measure.restrict_apply_univ] using ae_iff.mp hfs))
+      exact hI_pos (by simpa [Measure.restrict_apply_univ] using ae_iff.mp hfalse)
     have hall : ∀ k : ℕ, ∀ᵐ x ∂(volume.restrict (euclBall x₀ (R * (1 - ((k : ℝ) + 2)⁻¹)))),
         ∀ᵐ y ∂(volume.restrict (euclBall x₀ R)),
           u x ≤ moserLocalHarnackConst 2 lam Lam * u y := by
@@ -7486,7 +8044,10 @@ theorem moser_local_harnack_ball {d : ℕ} (hd : 2 ≤ d)
       have hstep : ∀ m : ℕ, ∀ᵐ x ∂(volume.restrict (euclBall x₀ (R * (1 - ((max k m : ℝ) + 2)⁻¹)))),
           ∀ᵐ y ∂(volume.restrict (euclBall x₀ (R * (1 - ((m : ℝ) + 2)⁻¹)))),
             u x ≤ moserLocalHarnackConst 2 lam Lam * u y := fun m ↦ by
-        have hm := hsub_r (max k m)
+        have hm : ∀ᵐ x ∂(volume.restrict (euclBall x₀ (R * (1 - ((max k m : ℝ) + 2)⁻¹)))),
+            ∀ᵐ y ∂(volume.restrict (euclBall x₀ (R * (1 - ((max k m : ℝ) + 2)⁻¹)))),
+              u x ≤ moserLocalHarnackConst 2 lam Lam * u y :=
+          by simpa only [Nat.cast_max] using hsub_r (max k m)
         filter_upwards [hm] with x hx
         exact ae_restrict_of_ae_restrict_of_subset
           (euclBall_mono (by
@@ -7508,15 +8069,17 @@ theorem moser_local_harnack_ball {d : ℕ} (hd : 2 ≤ d)
       filter_upwards [ae_all_iff.mpr hstep'] with x hx
       have hnull : volume (euclBall x₀ R ∩
           {y | ¬ u x ≤ moserLocalHarnackConst 2 lam Lam * u y}) = 0 := by
-        refine measure_mono_null (fun y hy ↦ ?_)
-          (measure_iUnion_null fun m ↦ ?_)
+        refine measure_mono_null (t := ⋃ m : ℕ,
+            euclBall x₀ (R * (1 - ((m : ℝ) + 2)⁻¹)) ∩
+              {y | ¬ u x ≤ moserLocalHarnackConst 2 lam Lam * u y})
+          (fun y hy ↦ ?_) (measure_iUnion_null fun (m : ℕ) ↦ ?_)
         · obtain ⟨m, hmy⟩ := Set.mem_iUnion.mp (hcov hy.1)
-          exact Set.mem_iUnion.mpr ⟨m, hmy, hy.2⟩
+          exact Set.mem_iUnion.mpr ⟨m, show _ ∧ _ from ⟨hmy, hy.2⟩⟩
         · have h := hx m
           rw [ae_restrict_iff' (isOpen_euclBall x₀ _).measurableSet, ae_iff] at h
-          simpa [not_imp, and_comm] using h
+          convert h using 1; congr 1; ext a; simp [Set.inter_def, not_imp]
       exact (ae_restrict_iff' (isOpen_euclBall x₀ R).measurableSet).mpr
-        (ae_iff.mpr (by simpa [not_imp, and_comm] using hnull))
+        (ae_iff.mpr (by simpa [Set.inter_def, not_imp, and_comm] using hnull))
     have hcov : euclBall x₀ R ⊆ ⋃ k : ℕ, euclBall x₀ (R * (1 - ((k : ℝ) + 2)⁻¹)) :=
       fun x hx ↦ by
         have hd := (Real.sqrt_lt' hR).mpr hx
@@ -7535,14 +8098,18 @@ theorem moser_local_harnack_ball {d : ℕ} (hd : 2 ≤ d)
     have hnull : volume (euclBall x₀ R ∩
         {x | ¬ ∀ᵐ y ∂(volume.restrict (euclBall x₀ R)),
           u x ≤ moserLocalHarnackConst 2 lam Lam * u y}) = 0 := by
-      refine measure_mono_null (fun x hx ↦ ?_) (measure_iUnion_null fun k ↦ ?_)
+      refine measure_mono_null (t := ⋃ k : ℕ,
+          euclBall x₀ (R * (1 - ((k : ℝ) + 2)⁻¹)) ∩
+            {x | ¬ ∀ᵐ y ∂(volume.restrict (euclBall x₀ R)),
+              u x ≤ moserLocalHarnackConst 2 lam Lam * u y})
+        (fun x hx ↦ ?_) (measure_iUnion_null fun (k : ℕ) ↦ ?_)
       · obtain ⟨k, hkx⟩ := Set.mem_iUnion.mp (hcov hx.1)
-        exact Set.mem_iUnion.mpr ⟨k, hkx, hx.2⟩
+        exact Set.mem_iUnion.mpr ⟨k, show _ ∧ _ from ⟨hkx, hx.2⟩⟩
       · have h := hall k
         rw [ae_restrict_iff' (isOpen_euclBall x₀ _).measurableSet, ae_iff] at h
-        simpa [not_imp, and_comm] using h
+        convert h using 1; congr 1; ext a; simp [Set.inter_def, not_imp]
     exact (ae_restrict_iff' (isOpen_euclBall x₀ R).measurableSet).mpr
-      (ae_iff.mpr (by simpa [not_imp, and_comm] using hnull))
+      (ae_iff.mpr (by simpa [Set.inter_def, not_imp, and_comm] using hnull))
   · obtain ⟨n, rfl⟩ : ∃ n, d = n + 3 := ⟨d - 3, by omega⟩
     exact moser_local_harnack_ball_d3 x₀ hlam hLam hR hA_meas hA_ell hA_bd hu hu_nn
 
@@ -7568,104 +8135,6 @@ theorem moser_full_harnack_any_ball {d : ℕ} (hd : 2 ≤ d)
     (fun x _ ξ ↦ hA_ell x ξ) (fun x _ ξ ↦ hA_bd x ξ)
     (hu.mono (Set.subset_univ _)) (ae_restrict_of_ae hu_nn)
 
-/-- **Moser–Liouville theorem (bounded below, `d ≥ 2`, `W^{1,2}_loc(ℝ^d)`)**:
-every entire weak solution of `-div(A ∇u) =
-  0` that is essentially bounded below is constant a.e.! -/
-@[main_result, cite evans2010 "Section 6.3" (relation := adapted)]
-theorem moser_liouville_bddBelow {d : ℕ} (hd : 2 ≤ d)
-    {A : (Fin d → ℝ) → Matrix (Fin d) (Fin d) ℝ} {lam Lam m : ℝ}
-    (hlam : 0 < lam) (hLam : 0 < Lam)
-    (hA_meas : ∀ i j, Measurable (fun x ↦ A x i j))
-    (hA_ell : ∀ x ξ, lam * euclNormSq ξ ≤ dotProduct (A x *ᵥ ξ) ξ)
-    (hA_bd : ∀ x ξ, euclNormSq (A x *ᵥ ξ) ≤ Lam ^ 2 * euclNormSq ξ)
-    {u : (Fin d → ℝ) → ℝ} {g : (Fin d → ℝ) → (Fin d → ℝ)}
-    (hu : IsWeakEllipticSol Set.univ A u g)
-    (hlow : ∀ᵐ x ∂volume, m ≤ u x) :
-    ∃ c : ℝ, u =ᵐ[volume] fun _ ↦ c := by
-  let C : ℝ := moserLocalHarnackConst d lam Lam
-  have hC_gt1 : 1 < C := moserLocalHarnackConst_gt_one hd hlam
-    (elliptic_lam_le_Lam (by omega) hLam.le hA_ell hA_bd)
-  have hC_pos : 0 < C := by linarith
-  -- Global essential infimum `m₀ := essInfOn u Set.univ`.
-  let m₀ : ℝ := essInfOn u Set.univ
-  have hm₀_bd : ∃ a : ℝ, ∀ᵐ x ∂(volume.restrict (Set.univ : Set (Fin d → ℝ))), a ≤ u x :=
-    ⟨m, by simpa using hlow⟩
-  have hm₀_le : ∀ᵐ x ∂volume, m₀ ≤ u x := by
-    have := essInfOn_le_ae hm₀_bd (by simp [measure_univ_eq_top] : 0 <
-      volume (Set.univ : Set (Fin d → ℝ)))
-    simpa using this
-  refine ⟨m₀, ?_⟩
-  have hzero_R : ∀ k : ℕ, ∀ᵐ x ∂(volume.restrict (euclBall 0 ((k : ℝ) + 1))), u x = m₀ := by
-    intro k
-    set R : ℝ := (k : ℝ) + 1
-    have hR : 0 < R := by positivity
-    have hsol_v : IsWeakEllipticSol Set.univ A (fun x ↦ u x - m₀) g := by
-      simpa [sub_eq_add_neg] using hu.add_const (-m₀)
-    have hε_bound : ∀ ε > 0, ∀ᵐ x ∂(volume.restrict (euclBall 0 R)), u x - m₀ ≤ C * ε := by
-      intro ε hε
-      have hpos_set : volume {y | u y < m₀ + ε} ≠ 0 := by
-        intro h0
-        have hge : ∀ᵐ y ∂volume, m₀ + ε ≤ u y := ae_iff.mpr (by simpa [not_le] using h0)
-        have := le_essInfOn_of_ae hm₀_bd (by simp : 0 < volume (Set.univ : Set (Fin d → ℝ)))
-          (by simpa using hge)
-        linarith
-      have hcov_y : {y | u y < m₀ + ε} ⊆ ⋃ j : ℕ, euclBall 0 (R + (j : ℝ)) := fun y _ ↦ by
-        obtain ⟨j, hj⟩ := exists_nat_gt (Real.sqrt (euclNormSq y))
-        refine Set.mem_iUnion.mpr ⟨j, ?_⟩
-        change euclNormSq (y - 0) < (R + (j : ℝ)) ^ 2; rw [sub_zero]
-        have := pow_lt_pow_left₀ (lt_of_lt_of_le hj (by linarith)) (Real.sqrt_nonneg _) two_ne_zero
-        rwa [Real.sq_sqrt (euclNormSq_nonneg _)] at this
-      have hex_j : ∃ j : ℕ, volume (euclBall 0 (R + (j : ℝ)) ∩ {y | u y < m₀ + ε}) ≠ 0 := by
-        by_contra hall; push Not at hall; apply hpos_set
-        exact measure_mono_null (fun y hy ↦ by
-          obtain ⟨j, hj⟩ := Set.mem_iUnion.mp (hcov_y hy)
-          exact Set.mem_iUnion.mpr ⟨j, hj, hy⟩) (measure_iUnion_null hall)
-      obtain ⟨j, hj⟩ := hex_j
-      have hhj := moser_full_harnack_any_ball hd 0 hlam hLam (by positivity : 0 < R + (j : ℝ))
-        hA_meas hA_ell hA_bd hsol_v (hm₀_le.mono fun x hx ↦ by linarith)
-      have hsub_R : euclBall 0 R ⊆ euclBall 0 (R + (j : ℝ)) :=
-        euclBall_mono hR.le (by linarith)
-      refine ae_restrict_of_ae_restrict_of_subset hsub_R (hhj.mono fun x hx ↦ ?_)
-      by_contra hgt; push Not at hgt
-      apply hj
-      refine measure_mono_null (fun y hy ↦ ?_) (ae_iff.mp ((ae_restrict_iff'
-        (isOpen_euclBall 0 _).measurableSet).mp hx))
-      intro himp; have := himp hy.1; linarith [hy.2]
-    filter_upwards [ae_all_iff.mpr fun j : ℕ ↦ hε_bound ((j : ℝ) + 1)⁻¹ (by positivity),
-      ae_restrict_of_ae hm₀_le] with x hx hlo
-    have h0 : Tendsto (fun j : ℕ ↦ C * ((j : ℝ) + 1)⁻¹) atTop (𝓝 0) := by
-      simpa using (tendsto_inv_atTop_zero.comp
-        (tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds)).const_mul C
-    exact le_antisymm (by linarith [ge_of_tendsto h0 (Eventually.of_forall hx)]) hlo
-  have hcov : (Set.univ : Set (Fin d → ℝ)) ⊆ ⋃ k : ℕ, euclBall 0 ((k : ℝ) + 1) := fun x _ ↦ by
-    obtain ⟨k, hk⟩ := exists_nat_gt (Real.sqrt (euclNormSq x))
-    refine Set.mem_iUnion.mpr ⟨k, ?_⟩
-    change euclNormSq (x - 0) < ((k : ℝ) + 1) ^ 2; rw [sub_zero]
-    have := pow_lt_pow_left₀ (lt_of_lt_of_le hk (by linarith)) (Real.sqrt_nonneg _) two_ne_zero
-    rwa [Real.sq_sqrt (euclNormSq_nonneg _)] at this
-  exact ae_iff.mpr (measure_mono_null (fun x hx ↦ by
-    obtain ⟨k, hk⟩ := Set.mem_iUnion.mp (hcov (Set.mem_univ x))
-    exact Set.mem_iUnion.mpr ⟨k, hk, hx⟩) (measure_iUnion_null fun k ↦ by
-      have h := hzero_R k
-      rw [ae_restrict_iff' (isOpen_euclBall 0 _).measurableSet, ae_iff] at h
-      simpa [not_imp, and_comm] using h))
-
-/-- **Moser–Liouville theorem (bounded above, `d ≥ 2`, `W^{1,2}_loc(ℝ^d)`)**. -/
-@[main_result, cite evans2010 "Section 6.3" (relation := adapted)]
-theorem moser_liouville_bddAbove {d : ℕ} (hd : 2 ≤ d)
-    {A : (Fin d → ℝ) → Matrix (Fin d) (Fin d) ℝ} {lam Lam M : ℝ}
-    (hlam : 0 < lam) (hLam : 0 < Lam)
-    (hA_meas : ∀ i j, Measurable (fun x ↦ A x i j))
-    (hA_ell : ∀ x ξ, lam * euclNormSq ξ ≤ dotProduct (A x *ᵥ ξ) ξ)
-    (hA_bd : ∀ x ξ, euclNormSq (A x *ᵥ ξ) ≤ Lam ^ 2 * euclNormSq ξ)
-    {u : (Fin d → ℝ) → ℝ} {g : (Fin d → ℝ) → (Fin d → ℝ)}
-    (hu : IsWeakEllipticSol Set.univ A u g)
-    (hhigh : ∀ᵐ x ∂volume, u x ≤ M) :
-    ∃ c : ℝ, u =ᵐ[volume] fun _ ↦ c := by
-  obtain ⟨c, hc⟩ := moser_liouville_bddBelow hd hlam hLam hA_meas hA_ell hA_bd
-    hu.neg (hhigh.mono fun x hx ↦ by simp; linarith)
-  exact ⟨-c, hc.mono fun x hx ↦ by simp at hx; linarith⟩
-
 /-! ### Headline Theorem 3: Local Boundedness & De Giorgi–Nash–Moser `C^{0,α}` (`d ≥ 2`) -/
 
 /-- **De Giorgi–Nash–Moser local boundedness (Gilbarg–Trudinger Theorem 8.17)** for ALL `d ≥ 2`:
@@ -7690,9 +8159,11 @@ theorem weak_sol_locally_bounded {d : ℕ} (hd : 2 ≤ d)
     have hsub3 : euclBall x₀3 R ⊆ proj2 ⁻¹' euclBall x₀ R := fun x hx ↦ by
       have : euclNormSq (proj2 x - x₀) ≤ euclNormSq (x - x₀3) := by
         unfold euclNormSq; rw [Fin.sum_univ_three, Fin.sum_univ_two]
-        have h0 : x₀3 0 = x₀ 0 := by simp [x₀3, equiv32, Fin.succAbove]
-        have h1 : x₀3 1 = x₀ 1 := by simp [x₀3, equiv32, Fin.succAbove]
-        simp only [proj2, Fin.castSucc_zero, Fin.castSucc_one, h0, h1]
+        have h0 : x₀3 0 = x₀ 0 := by
+          have := congrFun (equiv32_symm_proj2 x₀ 0) 0; simpa [x₀3, proj2] using this
+        have h1 : x₀3 1 = x₀ 1 := by
+          have := congrFun (equiv32_symm_proj2 x₀ 0) 1; simpa [x₀3, proj2] using this
+        simp only [Pi.sub_apply, proj2, Fin.castSucc_zero, Fin.castSucc_one, h0, h1]
         linarith [sq_nonneg (x 2 - x₀3 2)]
       exact lt_of_le_of_lt this hx
     let s : ℝ := (r + R) / 2
@@ -7712,12 +8183,18 @@ theorem weak_sol_locally_bounded {d : ℕ} (hd : 2 ≤ d)
         rwa [sq_abs, Real.sq_sqrt (by nlinarith : 0 ≤ s ^ 2 - r ^ 2)] at this
       change euclNormSq (equiv32.symm (y, t) - x₀3) < s ^ 2
       unfold euclNormSq; rw [Fin.sum_univ_three]
-      simp only [show equiv32.symm (y, t) 0 - x₀3 0 = y 0 - x₀ 0 by
-          simp [x₀3, equiv32, Fin.succAbove],
-        show equiv32.symm (y, t) 1 - x₀3 1 = y 1 - x₀ 1 by simp [x₀3, equiv32, Fin.succAbove],
-        show equiv32.symm (y, t) 2 - x₀3 2 = t by simp [x₀3, equiv32]]
+      have hy0 : equiv32.symm (y, t) 0 = y 0 := by
+        simpa [proj2] using congrFun (equiv32_symm_proj2 y t) 0
+      have hy1 : equiv32.symm (y, t) 1 = y 1 := by
+        simpa [proj2] using congrFun (equiv32_symm_proj2 y t) 1
+      have hx0 : x₀3 0 = x₀ 0 := by
+        simpa [x₀3, proj2] using congrFun (equiv32_symm_proj2 x₀ 0) 0
+      have hx1 : x₀3 1 = x₀ 1 := by
+        simpa [x₀3, proj2] using congrFun (equiv32_symm_proj2 x₀ 0) 1
+      have h2 : equiv32.symm (y, t) 2 - x₀3 2 = t := by simp [x₀3, equiv32_symm_last]
+      simp only [Pi.sub_apply, hy0, hy1, hx0, hx1, h2]
       have hy' : (y 0 - x₀ 0) ^ 2 + (y 1 - x₀ 1) ^ 2 < r ^ 2 := by
-        simpa [euclNormSq, Fin.sum_univ_two] using hy
+        simpa [euclBall, euclNormSq, Fin.sum_univ_two] using hy
       linarith
     have hmp_p : Measure.QuasiMeasurePreserving equiv32.symm
         ((volume.restrict (euclBall x₀ r)).prod (volume.restrict (Ioo (-δ) δ)))
@@ -7728,20 +8205,138 @@ theorem weak_sol_locally_bounded {d : ℕ} (hd : 2 ≤ d)
           Measure.restrict_apply (equiv32.symm.measurable hq)]
         rw [Measure.restrict_apply hq] at h0
         have := volume_preserving_equiv32.symm.measure_preimage
-          (hq.inter (isOpen_euclBall x₀3 s).measurableSet)
+          (hq.inter (isOpen_euclBall x₀3 s).measurableSet).nullMeasurableSet
         rw [h0] at this
-        exact measure_mono_null (fun p hp ↦ ⟨hp.1, hprod_sub hp.2⟩) this⟩
+        exact measure_mono_null (by intro p hp; exact ⟨hp.1, hprod_sub hp.2⟩) this⟩
     have hI_pos : volume (Ioo (-δ) δ) ≠ 0 :=
       (isOpen_Ioo.measure_pos volume ⟨0, by linarith, hδ_pos⟩).ne'
     have hprod_ae : ∀ᵐ p ∂((volume.restrict (euclBall x₀ r)).prod (volume.restrict (Ioo (-δ) δ))),
         |u p.1| ≤ M := by
-      filter_upwards [hmp_p.ae hM] with p hp; simpa [liftFun23, equiv32_symm_proj2] using hp
+      filter_upwards [hmp_p.ae hM] with p hp
+      dsimp only [liftFun23] at hp; rwa [equiv32_symm_proj2] at hp
     refine ⟨M, hM_nn, ?_⟩
     filter_upwards [Measure.ae_ae_of_ae_prod hprod_ae] with x hx
     by_contra hnx
-    exact hI_pos (by simpa using hx.mono fun _ h ↦ hnx h)
+    exact hI_pos (by
+      simpa [Measure.restrict_apply_univ] using ae_iff.mp (hx.mono fun _ h ↦ hnx h))
   · obtain ⟨n, rfl⟩ : ∃ n, d = n + 3 := ⟨d - 3, by omega⟩
     exact weak_sol_locally_bounded_d3 x₀ hlam hLam hr hrR hA_meas hA_ell hA_bd hu
+
+
+/-- **Moser–Liouville theorem (bounded below, `d ≥ 2`, `W^{1,2}_loc(ℝ^d)`)**:
+every entire weak solution of `-div(A ∇u) =
+  0` that is essentially bounded below is constant a.e.! -/
+@[main_result, cite evans2010 "Section 6.3" (relation := adapted)]
+theorem moser_liouville_bddBelow {d : ℕ} (hd : 2 ≤ d)
+    {A : (Fin d → ℝ) → Matrix (Fin d) (Fin d) ℝ} {lam Lam m : ℝ}
+    (hlam : 0 < lam) (hLam : 0 < Lam)
+    (hA_meas : ∀ i j, Measurable (fun x ↦ A x i j))
+    (hA_ell : ∀ x ξ, lam * euclNormSq ξ ≤ dotProduct (A x *ᵥ ξ) ξ)
+    (hA_bd : ∀ x ξ, euclNormSq (A x *ᵥ ξ) ≤ Lam ^ 2 * euclNormSq ξ)
+    {u : (Fin d → ℝ) → ℝ} {g : (Fin d → ℝ) → (Fin d → ℝ)}
+    (hu : IsWeakEllipticSol Set.univ A u g)
+    (hlow : ∀ᵐ x ∂volume, m ≤ u x) :
+    ∃ c : ℝ, u =ᵐ[volume] fun _ ↦ c := by
+  let C : ℝ := moserLocalHarnackConst d lam Lam
+  have hC_gt1 : 1 < C := moserLocalHarnackConst_gt_one hd hlam
+    (elliptic_lam_le_Lam (by omega) hLam.le hA_ell hA_bd)
+  have hC_pos : 0 < C := by linarith
+  -- Global essential infimum `m₀ := essInfOn u Set.univ`.
+  let m₀ : ℝ := essInfOn u Set.univ
+  have hm₀_bd : ∃ a : ℝ, ∀ᵐ x ∂(volume.restrict (Set.univ : Set (Fin d → ℝ))), a ≤ u x :=
+    ⟨m, by simpa using hlow⟩
+  have hm₀_le : ∀ᵐ x ∂volume, m₀ ≤ u x := by
+    have := essInfOn_le_ae hm₀_bd (isOpen_univ.measure_pos volume Set.univ_nonempty)
+    simpa using this
+  refine ⟨m₀, ?_⟩
+  have hzero_R : ∀ k : ℕ, ∀ᵐ x ∂(volume.restrict (euclBall 0 ((k : ℝ) + 1))), u x = m₀ := by
+    intro k
+    set R : ℝ := (k : ℝ) + 1
+    have hR : 0 < R := by positivity
+    have hsol_v : IsWeakEllipticSol Set.univ A (fun x ↦ u x - m₀) g := by
+      simpa [sub_eq_add_neg] using hu.add_const (-m₀)
+    have hε_bound : ∀ ε > 0, ∀ᵐ x ∂(volume.restrict (euclBall 0 R)), u x - m₀ ≤ C * ε := by
+      intro ε hε
+      have hpos_set : volume {y | u y < m₀ + ε} ≠ 0 := by
+        intro h0
+        have hge : ∀ᵐ y ∂volume, m₀ + ε ≤ u y := ae_iff.mpr (by simpa [not_le] using h0)
+        obtain ⟨M₁, _, hM₁⟩ := weak_sol_locally_bounded hd (0 : Fin d → ℝ) hlam hLam
+          zero_lt_one (by norm_num : (1 : ℝ) < 2) hA_meas
+          (fun x _ ξ ↦ hA_ell x ξ) (fun x _ ξ ↦ hA_bd x ξ) (hu.mono (Set.subset_univ _))
+        have hup_glob :
+            BddAbove {k : ℝ | ∀ᵐ x ∂(volume.restrict (Set.univ : Set (Fin d → ℝ))), k ≤ u x} :=
+          ⟨M₁, fun k hk ↦ by
+            by_contra hgt; push Not at hgt
+            have hf : ∀ᵐ x ∂(volume.restrict (euclBall (0 : Fin d → ℝ) 1)), False := by
+              have hk' : ∀ᵐ x ∂volume, k ≤ u x := by simpa using hk
+              filter_upwards [ae_restrict_of_ae hk', hM₁] with x h1 h2
+              linarith [le_abs_self (u x)]
+            exact (volume_euclBall_pos (0 : Fin d → ℝ) zero_lt_one).ne'
+              (by simpa [Measure.restrict_apply_univ] using ae_iff.mp hf)⟩
+        have hle : m₀ + ε ≤ m₀ := le_csSup hup_glob (by simpa using hge)
+        linarith
+      have hcov_y : {y | u y < m₀ + ε} ⊆ ⋃ j : ℕ, euclBall 0 (R + (j : ℝ)) := fun y _ ↦ by
+        obtain ⟨j, hj⟩ := exists_nat_gt (Real.sqrt (euclNormSq y))
+        refine Set.mem_iUnion.mpr ⟨j, ?_⟩
+        change euclNormSq (y - 0) < (R + (j : ℝ)) ^ 2; rw [sub_zero]
+        have := pow_lt_pow_left₀ (lt_of_lt_of_le hj (by linarith [hR] : (j : ℝ) ≤ R + (j : ℝ)))
+          (Real.sqrt_nonneg _) two_ne_zero
+        rwa [Real.sq_sqrt (euclNormSq_nonneg _)] at this
+      have hex_j : ∃ j : ℕ, volume (euclBall 0 (R + (j : ℝ)) ∩ {y | u y < m₀ + ε}) ≠ 0 := by
+        by_contra hall; push Not at hall; apply hpos_set
+        exact measure_mono_null (fun y hy ↦ by
+          obtain ⟨j, hj⟩ := Set.mem_iUnion.mp (hcov_y hy)
+          exact Set.mem_iUnion.mpr ⟨j, show _ ∧ _ from ⟨hj, hy⟩⟩) (measure_iUnion_null hall)
+      obtain ⟨j, hj⟩ := hex_j
+      have hhj := moser_full_harnack_any_ball hd 0 hlam hLam (by positivity : 0 < R + (j : ℝ))
+        hA_meas hA_ell hA_bd hsol_v (hm₀_le.mono fun x hx ↦ by linarith)
+      have hsub_R : euclBall (0 : Fin d → ℝ) R ⊆ euclBall (0 : Fin d → ℝ) (R + (j : ℝ)) :=
+        euclBall_mono hR.le (by linarith)
+      refine ae_restrict_of_ae_restrict_of_subset hsub_R (hhj.mono fun x hx ↦ ?_)
+      by_contra hgt; push Not at hgt
+      apply hj
+      refine measure_mono_null (by
+        intro y hy himp; have := himp hy.1
+        dsimp only [C] at hgt
+        have hy_lt : u y < m₀ + ε := hy.2
+        have := mul_lt_mul_of_pos_left (by linarith [hy_lt] : u y - m₀ < ε) hC_pos
+        linarith)
+        (ae_iff.mp ((ae_restrict_iff' (isOpen_euclBall 0 _).measurableSet).mp hx))
+    filter_upwards [ae_all_iff.mpr fun j : ℕ ↦ hε_bound ((j : ℝ) + 1)⁻¹ (by positivity),
+      ae_restrict_of_ae hm₀_le] with x hx hlo
+    have h0 : Tendsto (fun j : ℕ ↦ C * ((j : ℝ) + 1)⁻¹) atTop (𝓝 0) := by
+      simpa using (tendsto_inv_atTop_zero.comp
+        (tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds)).const_mul C
+    exact le_antisymm (by linarith [ge_of_tendsto h0 (Eventually.of_forall hx)]) hlo
+  have hcov : (Set.univ : Set (Fin d → ℝ)) ⊆ ⋃ k : ℕ, euclBall 0 ((k : ℝ) + 1) := fun x _ ↦ by
+    obtain ⟨k, hk⟩ := exists_nat_gt (Real.sqrt (euclNormSq x))
+    refine Set.mem_iUnion.mpr ⟨k, ?_⟩
+    change euclNormSq (x - 0) < ((k : ℝ) + 1) ^ 2; rw [sub_zero]
+    have := pow_lt_pow_left₀ (lt_of_lt_of_le hk (by linarith : (k : ℝ) ≤ (k : ℝ) + 1))
+      (Real.sqrt_nonneg _) two_ne_zero
+    rwa [Real.sq_sqrt (euclNormSq_nonneg _)] at this
+  exact ae_iff.mpr (measure_mono_null (fun x hx ↦ by
+    obtain ⟨k, hk⟩ := Set.mem_iUnion.mp (hcov (Set.mem_univ x))
+    exact Set.mem_iUnion.mpr ⟨k, show _ ∧ _ from ⟨hk, hx⟩⟩) (measure_iUnion_null fun k ↦ by
+      have h := hzero_R k
+      rw [ae_restrict_iff' (isOpen_euclBall 0 _).measurableSet, ae_iff] at h
+      convert h using 1; congr 1; ext a; simp [not_imp]; rfl))
+
+/-- **Moser–Liouville theorem (bounded above, `d ≥ 2`, `W^{1,2}_loc(ℝ^d)`)**. -/
+@[main_result, cite evans2010 "Section 6.3" (relation := adapted)]
+theorem moser_liouville_bddAbove {d : ℕ} (hd : 2 ≤ d)
+    {A : (Fin d → ℝ) → Matrix (Fin d) (Fin d) ℝ} {lam Lam M : ℝ}
+    (hlam : 0 < lam) (hLam : 0 < Lam)
+    (hA_meas : ∀ i j, Measurable (fun x ↦ A x i j))
+    (hA_ell : ∀ x ξ, lam * euclNormSq ξ ≤ dotProduct (A x *ᵥ ξ) ξ)
+    (hA_bd : ∀ x ξ, euclNormSq (A x *ᵥ ξ) ≤ Lam ^ 2 * euclNormSq ξ)
+    {u : (Fin d → ℝ) → ℝ} {g : (Fin d → ℝ) → (Fin d → ℝ)}
+    (hu : IsWeakEllipticSol Set.univ A u g)
+    (hhigh : ∀ᵐ x ∂volume, u x ≤ M) :
+    ∃ c : ℝ, u =ᵐ[volume] fun _ ↦ c := by
+  obtain ⟨c, hc⟩ := moser_liouville_bddBelow hd (m := -M) hlam hLam hA_meas hA_ell hA_bd
+    hu.neg (hhigh.mono fun x hx ↦ by dsimp only [Pi.neg_apply]; linarith)
+  exact ⟨-c, hc.mono fun x hx ↦ by dsimp at hx; linarith⟩
 
 /-- **De Giorgi–Nash–Moser oscillation decay (Gilbarg–Trudinger Theorem 8.22)** for ANY
 weak solution `u ∈ W^{1,2}_loc(euclBall z₀ R)` (`d ≥ 2`, local measurable uniformly elliptic `A`,
@@ -7787,8 +8382,10 @@ theorem degiorgi_nash_moser_osc_decay {d : ℕ} (hd : 2 ≤ d)
       (∃ B, ∀ᵐ y ∂(volume.restrict (euclBall x s)), u y ≤ B) ∧
       (∃ b, ∀ᵐ y ∂(volume.restrict (euclBall x s)), b ≤ u y) := fun s hs hsR ↦
     have hsub := (euclBall_mono hs.le hsR).trans hbig_sub
-    ⟨⟨M0, ae_restrict_of_ae_restrict_of_subset hsub hbdd_big.1.choose_spec⟩,
-     ⟨-M0, ae_restrict_of_ae_restrict_of_subset hsub hbdd_big.2.choose_spec⟩⟩
+    ⟨⟨M0, ae_restrict_of_ae_restrict_of_subset hsub
+        (hM0.mono fun y hy ↦ (le_abs_self _).trans hy)⟩,
+     ⟨-M0, ae_restrict_of_ae_restrict_of_subset hsub
+        (hM0.mono fun y hy ↦ by linarith [neg_abs_le (u y)])⟩⟩
   have hstep : ∀ s : ℝ, 0 < s → 4 * s ≤ R / 2 →
       essOsc u (euclBall x s) ≤ θ * essOsc u (euclBall x (4 * s)) := by
     intro s hs hsR
@@ -7812,34 +8409,40 @@ theorem degiorgi_nash_moser_osc_decay {d : ℕ} (hd : 2 ≤ d)
     have hms_fin := (hbdd_sub s hs (by linarith)).2
     have h1 : M - essInfOn u (euclBall x s) ≤ C * (M - essSupOn u (euclBall x s)) := by
       have hae : ∀ᵐ y ∂(volume.restrict (euclBall x s)),
-          M - essInfOn u (euclBall x s) ≤ C * (M - u y) := by
+          M - u y ≤ C * (M - essSupOn u (euclBall x s)) := by
         filter_upwards [hhi] with y hy
-        have hb : M - C * (M - u y) ≤ essInfOn u (euclBall x s) :=
-          le_essInfOn_of_ae hMs_fin hpos (hy.mono fun w hw ↦ by
-            simp only [Pi.add_apply, Pi.neg_apply] at hw; linarith)
+        have hb : essSupOn u (euclBall x s) ≤ M - (M - u y) / C :=
+          essSupOn_le_of_ae hms_fin hpos (hy.mono fun w hw ↦ by
+            have hCpos : 0 < C := by linarith
+            have hdw := (div_le_iff₀ hCpos).mpr (by
+              dsimp only [Pi.add_apply, Pi.neg_apply] at hw; linarith :
+                M - u y ≤ (M - u w) * C)
+            linarith)
+        have h' := (div_le_iff₀ (by linarith : 0 < C)).mp
+          (by linarith : (M - u y) / C ≤ M - essSupOn u (euclBall x s))
         linarith
-      have hb : essSupOn u (euclBall x s) ≤ M - (M - essInfOn u (euclBall x s)) / C :=
-        essSupOn_le_of_ae hms_fin hpos (hae.mono fun y hy ↦ by
-          have := (div_le_iff₀ (by linarith : 0 < C)).mpr hy; linarith)
-      have := (div_le_iff₀ (by linarith : 0 < C)).mp (by
-        linarith : (M - essInfOn u (euclBall x s)) / C ≤ M - essSupOn u (euclBall x s))
+      have hb : M - C * (M - essSupOn u (euclBall x s)) ≤ essInfOn u (euclBall x s) :=
+        le_essInfOn_of_ae hMs_fin hpos (hae.mono fun y hy ↦ by linarith)
       linarith
     have h2 : essSupOn u (euclBall x s) - m ≤ C * (essInfOn u (euclBall x s) - m) := by
       have hae : ∀ᵐ y ∂(volume.restrict (euclBall x s)),
-          essSupOn u (euclBall x s) - m ≤ C * (u y - m) := by
+          u y - m ≤ C * (essInfOn u (euclBall x s) - m) := by
         filter_upwards [hlo] with y hy
-        have hb : essSupOn u (euclBall x s) ≤ m + C * (u y - m) :=
-          essSupOn_le_of_ae hms_fin hpos (hy.mono fun w hw ↦ by
-            simp only [Pi.add_apply] at hw; linarith)
+        have hb : m + (u y - m) / C ≤ essInfOn u (euclBall x s) :=
+          le_essInfOn_of_ae hMs_fin hpos (hy.mono fun w hw ↦ by
+            have hCpos : 0 < C := by linarith
+            have hdw := (div_le_iff₀ hCpos).mpr (by
+              linarith :
+                u y - m ≤ (u w - m) * C)
+            linarith)
+        have h' := (div_le_iff₀ (by linarith : 0 < C)).mp
+          (by linarith : (u y - m) / C ≤ essInfOn u (euclBall x s) - m)
         linarith
-      have hb : m + (essSupOn u (euclBall x s) - m) / C ≤ essInfOn u (euclBall x s) :=
-        le_essInfOn_of_ae hMs_fin hpos (hae.mono fun y hy ↦ by
-          have := (div_le_iff₀ (by linarith : 0 < C)).mpr hy; linarith)
-      have := (div_le_iff₀ (by linarith : 0 < C)).mp (by
-        linarith : (essSupOn u (euclBall x s) - m) / C ≤ essInfOn u (euclBall x s) - m)
+      have hb : essSupOn u (euclBall x s) ≤ m + C * (essInfOn u (euclBall x s) - m) :=
+        essSupOn_le_of_ae hms_fin hpos (hae.mono fun y hy ↦ by linarith)
       linarith
     have hsum : (C + 1) * essOsc u (euclBall x s) ≤ (C - 1) * essOsc u (euclBall x (4 * s)) := by
-      unfold essOsc; dsimp only [M, m]; linarith
+      unfold essOsc; linarith
     calc essOsc u (euclBall x s)
         ≤ ((C - 1) / (C + 1)) * essOsc u (euclBall x (4 * s)) := by
           rw [div_mul_eq_mul_div, le_div_iff₀ (by linarith)]; linarith
@@ -7851,8 +8454,9 @@ theorem degiorgi_nash_moser_osc_decay {d : ℕ} (hd : 2 ≤ d)
     | zero => simp
     | succ k ih =>
       have hs := hstep ((R / 2) / (4 : ℝ) ^ (k + 1)) (by positivity) (by
-        rw [pow_succ]; field_simp
-        exact div_le_self (by linarith) (one_le_pow₀ (by norm_num)))
+        rw [show 4 * ((R / 2) / (4 : ℝ) ^ (k + 1)) = (R / 2) / (4 : ℝ) ^ k by
+          rw [pow_succ]; field_simp]
+        exact div_le_self (by linarith) (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 4)))
       have heq : 4 * ((R / 2) / (4 : ℝ) ^ (k + 1)) = (R / 2) / (4 : ℝ) ^ k := by
         rw [pow_succ]; field_simp
       rw [heq] at hs
@@ -7903,10 +8507,13 @@ theorem degiorgi_nash_moser_osc_decay {d : ℕ} (hd : 2 ≤ d)
     norm_num
   have hmono_x : essOsc u (euclBall x r) ≤ essOsc u (euclBall x ((R / 2) / (4 : ℝ) ^ k)) :=
     essOsc_mono_set (euclBall_mono hr.le hr_le_k)
-      (hbdd_sub _ (by positivity) (div_le_self (by linarith) (one_le_pow₀ (by norm_num)))).1
-      (hbdd_sub _ hr hrR).2 (volume_euclBall_pos x hr)
+      (hbdd_sub _ (by positivity)
+        (div_le_self (by linarith) (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 4)))).1
+      (hbdd_sub _ (by positivity)
+        (div_le_self (by linarith) (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 4)))).2
+      (volume_euclBall_pos x hr)
   have hmono_z : essOsc u (euclBall x (R / 2)) ≤ essOsc u (euclBall z₀ (3 * R / 4)) :=
-    essOsc_mono_set hbig_sub hbdd_big.1 (hbdd_sub _ (by linarith) le_rfl).2
+    essOsc_mono_set hbig_sub hbdd_big.1 hbdd_big.2
       (volume_euclBall_pos x (by linarith))
   calc essOsc u (euclBall x r)
       ≤ essOsc u (euclBall x ((R / 2) / (4 : ℝ) ^ k)) := hmono_x
@@ -7915,7 +8522,7 @@ theorem degiorgi_nash_moser_osc_decay {d : ℕ} (hd : 2 ≤ d)
         mul_le_mul_of_nonneg_left hmono_z (by positivity)
     _ ≤ ((8 : ℝ) ^ α * (r / R) ^ α) * essOsc u (euclBall z₀ (3 * R / 4)) :=
         mul_le_mul_of_nonneg_right hθk_le
-          (essOsc_nonneg u _ hbdd_big.1 hbdd_big.2 (volume_euclBall_pos z₀ (by linarith)))
+          (essOsc_nonneg hbdd_big.1 hbdd_big.2 (volume_euclBall_pos z₀ (by linarith)))
     _ = ((8 : ℝ) ^ α * essOsc u (euclBall z₀ (3 * R / 4))) * (r / R) ^ α := by ring
 
 /-- **Pointwise De Giorgi–Nash–Moser `C^{0,α}` Hölder continuity** for any continuous weak
@@ -7945,12 +8552,15 @@ theorem degiorgi_nash_moser_pointwise_holder {d : ℕ} (hd : 2 ≤ d)
   obtain ⟨M0, _, hM0⟩ := weak_sol_locally_bounded hd z₀ hlam hLam
     (by linarith : 0 < 3 * R / 4) (by linarith) hA_meas hA_ell hA_bd hu
   have hosc_nn : 0 ≤ essOsc u (euclBall z₀ (3 * R / 4)) :=
-    essOsc_nonneg u _ ⟨M0, hM0.mono fun w hw ↦ (le_abs_self _).trans hw⟩
+    essOsc_nonneg ⟨M0, hM0.mono fun w hw ↦ (le_abs_self _).trans hw⟩
       ⟨-M0, hM0.mono fun w hw ↦ by linarith [neg_abs_le (u w)]⟩
       (volume_euclBall_pos z₀ (by linarith))
   refine ⟨hα_pos, fun x hx y hy ↦ ?_⟩
   by_cases hxy : x = y
-  · subst hxy; simp [Real.zero_rpow hα_pos.ne']
+  · subst hxy
+    simp only [euclNormSq, sub_self, Pi.zero_apply, ne_eq, OfNat.ofNat_ne_zero,
+      not_false_eq_true, zero_pow, Finset.sum_const_zero, Real.sqrt_zero]
+    rw [abs_zero, zero_div, Real.zero_rpow hα_pos.ne', mul_zero]
   set ρ : ℝ := Real.sqrt (euclNormSq (x - y))
   have hρ_pos : 0 < ρ := Real.sqrt_pos.mpr (by
     by_contra h0; push Not at h0
@@ -8055,7 +8665,7 @@ theorem moser_local_harnack_ball_c1 {d : ℕ} (hd : 2 ≤ d)
     ∀ x ∈ euclBall x₀ R, ∀ y ∈ euclBall x₀ R,
       u x ≤ moserLocalHarnackConst d lam Lam * u y := by
   have hae := moser_local_harnack_ball hd x₀ hlam hLam hR hA_meas hA_ell hA_bd
-    (isWeakEllipticSol_of_contDiff (isOpen_euclBall x₀ _) hu hsol)
+    (isWeakEllipticSol_of_contDiff (euclBall x₀ (4 * R)) hu hsol)
     (ae_restrict_of_forall_mem (isOpen_euclBall x₀ _).measurableSet hu_nn)
   intro x hx y hy
   by_contra hgt; push Not at hgt
@@ -8082,14 +8692,14 @@ theorem moser_local_harnack_ball_c1 {d : ℕ} (hd : 2 ≤ d)
       filter_upwards [ae_restrict_of_ae_restrict_of_subset inter_subset_left hx',
         self_mem_ae_restrict ((isOpen_euclBall x₀ R).inter Metric.isOpen_ball).measurableSet]
         with y' hy' hmemy
-      have h1 := hbx hmemx.2; rw [Real.dist_eq] at h1
-      have h2 := hby hmemy.2; rw [Real.dist_eq] at h2
+      have h1 := hbx x' hmemx.2; rw [Real.dist_eq] at h1
+      have h2 := hby y' hmemy.2; rw [Real.dist_eq] at h2
       have : (1 + moserLocalHarnackConst d lam Lam) * ε =
           (u x - moserLocalHarnackConst d lam Lam * u y) / 2 := by
         dsimp [ε]; field_simp [(by linarith : 0 < 1 + moserLocalHarnackConst d lam Lam).ne']
       nlinarith [(abs_lt.mp h1).1, (abs_lt.mp h2).2]
-    exact hUy.ne' (by simpa using hfy)
-  exact hUx.ne' (by simpa using hfx)
+    exact hUy.ne' (by simpa [Measure.restrict_apply_univ] using ae_iff.mp hfy)
+  exact hUx.ne' (by simpa [Measure.restrict_apply_univ] using ae_iff.mp hfx)
 
 /-- `C¹` compatibility corollary: Moser–Liouville (bounded below) for `ContDiff ℝ 1` entire
 solutions (`d ≥ 2`). -/
@@ -8105,7 +8715,7 @@ theorem moser_liouville_bddBelow_c1 {d : ℕ} (hd : 2 ≤ d)
       ∫ x, dotProduct (A x *ᵥ gradVec u x) (gradVec φ x) = 0) :
     ∀ x y, u x = u y := by
   obtain ⟨c, hc⟩ := moser_liouville_bddBelow hd hlam hLam hA_meas hA_ell hA_bd
-    (isWeakEllipticSol_of_contDiff isOpen_univ hu (fun φ h1 h2 _ ↦ hsol φ h1 h2))
+    (isWeakEllipticSol_of_contDiff Set.univ hu (fun φ h1 h2 _ ↦ hsol φ h1 h2))
     (Eventually.of_forall hlow)
   have hconst : ∀ x, u x = c := fun x ↦ by
     by_contra hne
@@ -8117,10 +8727,10 @@ theorem moser_liouville_bddBelow_c1 {d : ℕ} (hd : 2 ≤ d)
       have hf : ∀ᵐ y ∂(volume.restrict (Metric.ball x δ)), False := by
         filter_upwards [ae_restrict_of_ae hc,
           self_mem_ae_restrict Metric.isOpen_ball.measurableSet] with y hy hmy
-        have := hb hmy; rw [Real.dist_eq, hy] at this
+        have := hb y hmy; rw [Real.dist_eq, hy] at this
         have : |u x - c| < |u x - c| / 2 := by simpa [abs_sub_comm] using this
         linarith [abs_pos.mpr (sub_ne_zero.mpr hne)]
-      simpa using hf)
+      simpa [Measure.restrict_apply_univ] using ae_iff.mp hf)
   intro x y; rw [hconst x, hconst y]
 
 end C1Compat

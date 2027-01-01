@@ -125,7 +125,9 @@ theorem matchingPennies_values_exact {t : ℝ} (ht : 0 ≤ t) (x : ℝ) :
   have hlow_mem : (fun w : ℝ → ℝ ↦ fun s ↦ -w s) ∈ matchingPenniesGame.NonantU := by
     refine ⟨fun _ _ _ _ _ hagree r hr0 hr ↦ by dsimp; rw [hagree r hr0 hr], fun w hw ↦ ?_⟩
     refine ⟨hw.1.neg, fun s ↦ ?_⟩
-    rcases hw.2 s with h | h <;> simp [matchingPenniesGame, h]
+    rcases hw.2 s with h | h
+    · simp [matchingPenniesGame, h]
+    · simp [matchingPenniesGame, Set.mem_singleton_iff.mp h]
   have hlow_le : matchingPenniesGame.ekLowerVal t x ≤ -t := by
     have hbd : BddBelow ((fun β ↦ sSup ((fun w ↦ matchingPenniesGame.payoff t x (β w) w) ''
         matchingPenniesGame.AdmW)) '' matchingPenniesGame.NonantU) :=
@@ -140,14 +142,17 @@ theorem matchingPennies_values_exact {t : ℝ} (ht : 0 ≤ t) (x : ℝ) :
     refine (csInf_le hbd ⟨fun w s ↦ -w s, hlow_mem, rfl⟩).trans ?_
     refine csSup_le (matchingPenniesGame.admW_nonempty.image _) ?_
     rintro _ ⟨w, hw, rfl⟩
-    unfold ODEGameData.payoff
+    dsimp only; unfold ODEGameData.payoff
     rw [hrc]; simp only [matchingPenniesGame, add_zero]
     have heq : (fun s : ℝ ↦ -w s * w s) = fun _ ↦ (-1 : ℝ) := by
-      funext s; rcases hw.2 s with h | h <;> simp [h]
+      funext s; rcases hw.2 s with h | h
+      · simp [h]
+      · simp [Set.mem_singleton_iff.mp h]
     rw [heq, intervalIntegral.integral_const, sub_zero, smul_eq_mul]; ring_nf; rfl
   have hlow_ge : -t ≤ matchingPenniesGame.ekLowerVal t x := by
-    have := (abs_le.mp (matchingPenniesGame.ekLowerVal_abs_le ht x)).1
-    dsimp [matchingPenniesGame] at this; linarith
+    have h := (abs_le.mp (matchingPenniesGame.ekLowerVal_abs_le ht x)).1
+    exact (by simp [matchingPenniesGame] : -t = -(matchingPenniesGame.M_L * t +
+      matchingPenniesGame.M_g)).trans_le h
   have hup_ge : t ≤ matchingPenniesGame.ekUpperVal t x := by
     have hα_mem : (fun u : ℝ → ℝ ↦ fun s ↦ u s) ∈ matchingPenniesGame.NonantW :=
       ⟨fun _ _ _ _ _ hagree ↦ hagree, fun _ hu ↦ hu⟩
@@ -158,21 +163,24 @@ theorem matchingPennies_values_exact {t : ℝ} (ht : 0 ≤ t) (x : ℝ) :
         obtain ⟨u₀, hu₀⟩ := matchingPenniesGame.admU_nonempty
         have hhi := (le_abs_self _).trans
           (matchingPenniesGame.payoff_abs_le ht x hu₀ (hα.2 u₀ hu₀))
-        exact (csInf_le ⟨-(1 * t + 0), by
+        have hbb_in : BddBelow ((fun u ↦ matchingPenniesGame.payoff t x u (α u)) ''
+            matchingPenniesGame.AdmU) := ⟨-(1 * t + 0), by
           rintro _ ⟨u, hu, rfl⟩
           exact (abs_le.mp (matchingPenniesGame.payoff_abs_le ht x hu (hα.2 u hu))).1⟩
-          ⟨u₀, hu₀, rfl⟩).trans hhi⟩
+        exact (csInf_le hbb_in ⟨u₀, hu₀, rfl⟩).trans hhi⟩
     refine le_trans ?_ (le_csSup hbd ⟨fun u s ↦ u s, hα_mem, rfl⟩)
     refine le_csInf (matchingPenniesGame.admU_nonempty.image _) ?_
     rintro _ ⟨u, hu, rfl⟩
-    unfold ODEGameData.payoff
+    dsimp only; unfold ODEGameData.payoff
     rw [hrc]; simp only [matchingPenniesGame, add_zero]
     have heq : (fun s : ℝ ↦ u s * u s) = fun _ ↦ (1 : ℝ) := by
-      funext s; rcases hu.2 s with h | h <;> simp [h]
+      funext s; rcases hu.2 s with h | h
+      · simp [h]
+      · simp [Set.mem_singleton_iff.mp h]
     rw [heq, intervalIntegral.integral_const, sub_zero, smul_eq_mul]; ring_nf; rfl
   have hup_le : matchingPenniesGame.ekUpperVal t x ≤ t := by
-    have := (abs_le.mp (matchingPenniesGame.ekUpperVal_abs_le ht x)).2
-    dsimp [matchingPenniesGame] at this; linarith
+    have h := (abs_le.mp (matchingPenniesGame.ekUpperVal_abs_le ht x)).2
+    exact h.trans_eq (by simp [matchingPenniesGame])
   exact ⟨le_antisymm hlow_le hlow_ge, le_antisymm hup_le hup_ge⟩
 
 end OptimizationDynamics.Test.Game.Differential.ElliottKaltonDPP

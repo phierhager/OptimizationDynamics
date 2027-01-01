@@ -5,10 +5,11 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-import OptimizationDynamics.OptimalControl.BangBangEllipticControl
-import OptimizationDynamics.Meta.Provenance
+public import OptimizationDynamics.OptimalControl.BangBangEllipticControl
 
 /-! # Tests for bang-bang and directional-sparsity elliptic PDE control -/
+
+@[expose] public section
 
 open MeasureTheory Set OptimizationDynamics.OptimalControl.BangBangEllipticControl
 
@@ -65,22 +66,25 @@ theorem bang_bang_1d_tracking_growth_test :
   have hp_ae : ∀ᵐ x ∂μ, (sparseAdjoint S yd uStar) x = 2 * (x - 1 / 2) := by
     have hadj : sparseAdjoint S yd uStar = uStar - yd := by
       apply ext_inner_right ℝ; intro w
-      simp [sparseAdjoint, S]
+      simp [sparseAdjoint, S, ContinuousLinearMap.adjoint_id]
     rw [hadj]
     filter_upwards [Lp.coeFn_sub uStar yd, MemLp.coeFn_toLp hu_m, MemLp.coeFn_toLp hy_m]
       with x hsub h1 h2
     rw [hsub, Pi.sub_apply, h1, h2]; dsimp [ydFn]; ring
   have hmin : ∀ v ∈ boxAdmissible (-1) 1, sparseObj S yd 0 0 uStar ≤ sparseObj S yd 0 0 v := by
-    refine (sparse_global_min_iff_vi S yd le_rfl le_rfl huStar_adm).mpr fun v hv ↦ ?_
-    rw [L2.inner_def]
-    refine integral_nonneg_of_ae ?_
-    filter_upwards [hp_ae, Lp.coeFn_sub v uStar, MemLp.coeFn_toLp hu_m, hv]
-      with x hpx hsub hux hvx
-    change 0 ≤ ⟪(sparseAdjoint S yd uStar) x, (v - uStar) x⟫_ℝ
-    rw [hpx, hsub, Pi.sub_apply, hux, RCLike.inner_apply, conj_trivial]
-    dsimp [uStarFn]; split_ifs with hlt
-    · exact mul_nonneg_of_nonpos_of_nonpos (by linarith [hvx.2]) (by linarith)
-    · exact mul_nonneg (by linarith [hvx.1]) (by linarith [not_lt.mp hlt])
+    intro v hv
+    have hexp := sparseObj_exact_expansion S yd 0 0 uStar v
+    have hvi : 0 ≤ ⟪sparseAdjoint S yd uStar, v - uStar⟫_ℝ := by
+      rw [L2.inner_def]
+      refine integral_nonneg_of_ae ?_
+      filter_upwards [hp_ae, Lp.coeFn_sub v uStar, MemLp.coeFn_toLp hu_m, hv]
+        with x hpx hsub hux hvx
+      change 0 ≤ ⟪(sparseAdjoint S yd uStar) x, (v - uStar) x⟫_ℝ
+      rw [hpx, hsub, Pi.sub_apply, hux, RCLike.inner_apply, conj_trivial]
+      dsimp [uStarFn]; split_ifs with hlt
+      · exact mul_nonneg_of_nonpos_of_nonpos (by linarith [hvx.2]) (by linarith)
+      · exact mul_nonneg (by linarith [hvx.1]) (by linarith [not_lt.mp hlt])
+    linarith [hexp, hvi, sq_nonneg ‖S (v - uStar)‖]
   have hmeas : ∀ ε : ℝ, 0 < ε →
       (μ { x | |(sparseAdjoint S yd uStar) x| ≤ ε }).toReal ≤ 1 * ε := fun ε hε ↦ by
     have heq : μ { x | |(sparseAdjoint S yd uStar) x| ≤ ε } =
@@ -88,7 +92,9 @@ theorem bang_bang_1d_tracking_growth_test :
       measure_congr (by filter_upwards [hp_ae] with x hx; simp [hx])
     rw [heq, one_mul]
     have hsub : { x : ℝ | |2 * (x - 1 / 2)| ≤ ε } ⊆ Icc (1 / 2 - ε / 2) (1 / 2 + ε / 2) :=
-      fun x hx ↦ by have := abs_le.mp hx; exact ⟨by linarith, by linarith⟩
+      fun x hx ↦ by
+        have := abs_le.mp (show |2 * (x - 1 / 2)| ≤ ε from hx)
+        exact ⟨by linarith, by linarith⟩
     have hvol : μ { x | |2 * (x - 1 / 2)| ≤ ε } ≤ volume (Icc (1 / 2 - ε / 2) (1 / 2 + ε / 2)) :=
       (Measure.restrict_apply_le _ _).trans (measure_mono hsub)
     calc (μ { x | |2 * (x - 1 / 2)| ≤ ε }).toReal
@@ -99,4 +105,5 @@ theorem bang_bang_1d_tracking_growth_test :
     (by norm_num) zero_lt_one huStar_adm hmin hmeas
   refine ⟨fun u hmem ↦ ?_, hu⟩
   have h := hg u hmem
-  simpa [S, show (4 * ((1 : ℝ) - (-1)) * 1)⁻¹ = (8 : ℝ)⁻¹ by norm_num] using h
+  norm_num [S] at h ⊢
+  exact h

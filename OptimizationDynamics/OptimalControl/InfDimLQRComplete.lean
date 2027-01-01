@@ -10,7 +10,11 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Linarith
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+import Mathlib.MeasureTheory.Group.Measure
 import Mathlib.MeasureTheory.Integral.Prod
+import Mathlib.MeasureTheory.Measure.Haar.Unique
 import OptimizationDynamics.Meta.Provenance
 
 /-!
@@ -72,8 +76,9 @@ Bensoussan–Da Prato–Delfour–Mitter infinite-horizon LQR theory on arbitrar
 -/
 
 @[expose] public section
+set_option linter.style.longFile 3600
 
-open Finset Filter MeasureTheory Set Topology
+open Filter MeasureTheory Set Topology
 open scoped RealInnerProductSpace
 
 namespace OptimizationDynamics.InfDimLQRComplete
@@ -429,7 +434,7 @@ private lemma norm_toLp_le_sqrt_fin {E : Type*} [NormedAddCommGroup E] [InnerPro
       rw [hs, real_inner_self_eq_norm_sq]
     rw [integral_congr_ae hcongr]
     have hmono : ∫ s in Icc 0 T, ‖f s‖ ^ 2 ≤ ∫ _ in Icc 0 T, C ^ 2 := by
-      refine integral_mono_ae ((hf.integrable_sq)) (integrable_const (C ^ 2)) ?_
+      refine integral_mono_ae ((hf.norm.integrable_sq)) (integrable_const (C ^ 2)) ?_
       filter_upwards [ae_restrict_mem measurableSet_Icc] with s hs
       exact pow_le_pow_left₀ (norm_nonneg _) (hbd s hs) 2
     refine hmono.trans_eq ?_
@@ -469,9 +474,12 @@ theorem Rinv_spec (prob : InfDimLQRProblem H U Y) :
       exact hb.continuousLinearEquivOfBilin.apply_symm_apply w
     have hin : inner ℝ u (hb.continuousLinearEquivOfBilin (prob.Rinv w)) = inner ℝ u w :=
       congrArg (fun z : U ↦ inner ℝ u z) hspec
-    rw [← hin, real_inner_comm u, hb.continuousLinearEquivOfBilin_apply (prob.Rinv w) u]
-    change inner ℝ (prob.Rinv w) (prob.R u) = inner ℝ u (prob.R (prob.Rinv w))
-    rw [← hsym, real_inner_comm]
+    rw [← hin]
+    rw [real_inner_comm (prob.R (prob.Rinv w)) u,
+      real_inner_comm (hb.continuousLinearEquivOfBilin (prob.Rinv w)) u,
+      hb.continuousLinearEquivOfBilin_apply (prob.Rinv w) u]
+    change inner ℝ (prob.R (prob.Rinv w)) u = inner ℝ (prob.Rinv w) (prob.R u)
+    exact hsym _ _
   have hRinv_R : ∀ u : U, prob.Rinv (prob.R u) = u := fun u ↦ by
     have h := hR_Rinv (prob.R u)
     have hdiff : prob.R (prob.Rinv (prob.R u) - u) = 0 := by rw [map_sub, h, sub_self]
@@ -498,7 +506,7 @@ theorem Rinv_spec (prob : InfDimLQRProblem H U Y) :
 /-- Restriction `L²(0, ∞; E) →L[ℝ] L²(0, T; E)`. -/
 noncomputable def restrictL2 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (T : ℝ) : Lp E 2 l2MuInf →L[ℝ] Lp E 2 (l2MuFin T) :=
-  let hsub : l2MuFin T ≤ l2MuInf := Measure.restrict_mono (fun _ ht ↦ ht.1) le_rfl
+  let hsub : l2MuFin T ≤ l2MuInf := Measure.restrict_mono Icc_subset_Ici_self le_rfl
   LinearMap.mkContinuous
     { toFun := fun f ↦ ((Lp.memLp f).mono_measure hsub).toLp f
       map_add' := fun f g ↦ by
@@ -508,14 +516,14 @@ noncomputable def restrictL2 {E : Type*} [NormedAddCommGroup E] [InnerProductSpa
           MemLp.coeFn_toLp ((Lp.memLp g).mono_measure hsub),
           Lp.coeFn_add (((Lp.memLp f).mono_measure hsub).toLp f)
             (((Lp.memLp g).mono_measure hsub).toLp g),
-          Measure.ae_mono hsub (Lp.coeFn_add f g)] with s hfg hf hg hadd hadd'
+          ae_mono hsub (Lp.coeFn_add f g)] with s hfg hf hg hadd hadd'
         rw [hfg, hadd, Pi.add_apply, hf, hg, hadd', Pi.add_apply]
       map_smul' := fun c f ↦ by
         apply Lp.ext
         filter_upwards [MemLp.coeFn_toLp ((Lp.memLp (c • f)).mono_measure hsub),
           MemLp.coeFn_toLp ((Lp.memLp f).mono_measure hsub),
           Lp.coeFn_smul c (((Lp.memLp f).mono_measure hsub).toLp f),
-          Measure.ae_mono hsub (Lp.coeFn_smul c f)] with s hcf hf hsm hsm'
+          ae_mono hsub (Lp.coeFn_smul c f)] with s hcf hf hsm hsm'
         rw [RingHom.id_apply, hcf, hsm, Pi.smul_apply, hf, hsm', Pi.smul_apply] }
     1
     (fun f ↦ by
@@ -530,25 +538,46 @@ noncomputable def restrictL2 {E : Type*} [NormedAddCommGroup E] [InnerProductSpa
         have h2 : (fun s ↦ inner ℝ (f s) (f s)) = (fun s ↦ ‖f s‖ ^ 2) :=
           funext fun s ↦ real_inner_self_eq_norm_sq _
         rw [integral_congr_ae h1, h2]
-        exact setIntegral_mono_set (Lp.memLp f).integrable_sq
+        exact setIntegral_mono_set (Lp.memLp f).norm.integrable_sq
           (Eventually.of_forall fun _ ↦ sq_nonneg _)
           (Eventually.of_forall fun _ ht ↦ ht.1)
       exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hsq)
 
 lemma restrictL2_ae_eq {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (T : ℝ) (f : Lp E 2 l2MuInf) :
-    (restrictL2 T f : ℝ → E) =ᵐ[l2MuFin T] (f : ℝ → E) :=
-  MemLp.coeFn_toLp _
+    (restrictL2 T f : ℝ → E) =ᵐ[l2MuFin T] (f : ℝ → E) := by
+  dsimp only [restrictL2, LinearMap.mkContinuous_apply, LinearMap.coe_mk, AddHom.coe_mk]
+  exact MemLp.coeFn_toLp ((Lp.memLp f).mono_measure
+    (Measure.restrict_mono Icc_subset_Ici_self le_rfl))
 
-private lemma memLp_extendZero {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+lemma restrictL2_norm_le_one {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (T : ℝ) : ‖restrictL2 (E := E) T‖ ≤ 1 := by
+  refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun f ↦ ?_
+  have h1 : ‖restrictL2 T f‖ ^ 2 ≤ ‖f‖ ^ 2 := by
+    rw [← real_inner_self_eq_norm_sq (restrictL2 T f), ← real_inner_self_eq_norm_sq f,
+      L2.inner_def (𝕜 := ℝ), L2.inner_def (𝕜 := ℝ)]
+    have hae : (fun s ↦ inner ℝ ((restrictL2 T f) s) ((restrictL2 T f) s))
+        =ᵐ[l2MuFin T] (fun s ↦ ‖f s‖ ^ 2) := by
+      filter_upwards [restrictL2_ae_eq T f] with s hs
+      rw [hs, real_inner_self_eq_norm_sq]
+    rw [integral_congr_ae hae]
+    refine (setIntegral_mono_set (Lp.memLp f).norm.integrable_sq
+      (Eventually.of_forall fun _ ↦ sq_nonneg _)
+      (Eventually.of_forall fun _ hs ↦ hs.1)).trans_eq ?_
+    exact integral_congr_ae
+      (Eventually.of_forall fun _ ↦ (real_inner_self_eq_norm_sq _).symm)
+  rw [one_mul]
+  exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp h1
+
+lemma memLp_extendZero {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (T : ℝ) (f : Lp E 2 (l2MuFin T)) :
     MemLp ((Icc 0 T).indicator (f : ℝ → E)) 2 l2MuInf := by
   have h1 : MemLp (f : ℝ → E) 2 (l2MuInf.restrict (Icc 0 T)) := by
     have hrest : l2MuInf.restrict (Icc 0 T) = l2MuFin T := by
       rw [Measure.restrict_restrict measurableSet_Icc,
-        inter_eq_left.mpr (fun _ ht ↦ ht.1)]
+        inter_eq_self_of_subset_left (fun _ ht ↦ ht.1)]
     rw [hrest]; exact Lp.memLp f
-  exact memLp_indicator_iff_restrict measurableSet_Icc.nullMeasurableSet |>.mpr h1
+  exact memLp_indicator_iff_restrict measurableSet_Icc |>.mpr h1
 
 /-- Zero-extension linear isometry `L²(0, T; E) →ₗᵢ[ℝ] L²(0, ∞; E)`. -/
 noncomputable def extendZeroL2 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -557,17 +586,18 @@ noncomputable def extendZeroL2 {E : Type*} [NormedAddCommGroup E] [InnerProductS
   map_add' f g := by
     apply Lp.ext
     have hsub : l2MuFin T = l2MuInf.restrict (Icc 0 T) := by
-      rw [Measure.restrict_restrict measurableSet_Icc, inter_eq_left.mpr (fun _ ht ↦ ht.1)]
+      rw [Measure.restrict_restrict measurableSet_Icc,
+        inter_eq_self_of_subset_left (fun _ ht ↦ ht.1)]
     have hadd_ind : (Icc 0 T).indicator ((f + g : Lp E 2 (l2MuFin T)) : ℝ → E) =ᵐ[l2MuInf]
         fun s ↦ (Icc 0 T).indicator (f : ℝ → E) s + (Icc 0 T).indicator (g : ℝ → E) s := by
       have hae : (f + g : Lp E 2 (l2MuFin T)) =ᵐ[l2MuInf.restrict (Icc 0 T)]
           (fun s ↦ f s + g s) := by
         rw [← hsub]; exact Lp.coeFn_add f g
-      rw [ae_restrict_iff' measurableSet_Icc] at hae
+      rw [EventuallyEq, ae_restrict_iff' measurableSet_Icc] at hae
       filter_upwards [hae] with s hs
       by_cases hmem : s ∈ Icc 0 T
-      · simp [Set.indicator_of_mem hmem, hs hmem]
-      · simp [Set.indicator_of_notMem hmem]
+      · simp only [Set.indicator_of_mem hmem, hs hmem]
+      · simp only [Set.indicator_of_notMem hmem, add_zero]
     filter_upwards [MemLp.coeFn_toLp (memLp_extendZero T (f + g)),
       MemLp.coeFn_toLp (memLp_extendZero T f),
       MemLp.coeFn_toLp (memLp_extendZero T g),
@@ -577,17 +607,18 @@ noncomputable def extendZeroL2 {E : Type*} [NormedAddCommGroup E] [InnerProductS
   map_smul' c f := by
     apply Lp.ext
     have hsub : l2MuFin T = l2MuInf.restrict (Icc 0 T) := by
-      rw [Measure.restrict_restrict measurableSet_Icc, inter_eq_left.mpr (fun _ ht ↦ ht.1)]
+      rw [Measure.restrict_restrict measurableSet_Icc,
+        inter_eq_self_of_subset_left (fun _ ht ↦ ht.1)]
     have hsm_ind : (Icc 0 T).indicator ((c • f : Lp E 2 (l2MuFin T)) : ℝ → E) =ᵐ[l2MuInf]
         fun s ↦ c • (Icc 0 T).indicator (f : ℝ → E) s := by
       have hae : (c • f : Lp E 2 (l2MuFin T)) =ᵐ[l2MuInf.restrict (Icc 0 T)]
           (fun s ↦ c • f s) := by
         rw [← hsub]; exact Lp.coeFn_smul c f
-      rw [ae_restrict_iff' measurableSet_Icc] at hae
+      rw [EventuallyEq, ae_restrict_iff' measurableSet_Icc] at hae
       filter_upwards [hae] with s hs
       by_cases hmem : s ∈ Icc 0 T
-      · simp [Set.indicator_of_mem hmem, hs hmem]
-      · simp [Set.indicator_of_notMem hmem]
+      · simp only [Set.indicator_of_mem hmem, hs hmem]
+      · simp only [Set.indicator_of_notMem hmem, smul_zero]
     filter_upwards [MemLp.coeFn_toLp (memLp_extendZero T (c • f)),
       MemLp.coeFn_toLp (memLp_extendZero T f),
       Lp.coeFn_smul c ((memLp_extendZero T f).toLp _),
@@ -602,16 +633,18 @@ noncomputable def extendZeroL2 {E : Type*} [NormedAddCommGroup E] [InnerProductS
       filter_upwards [MemLp.coeFn_toLp (memLp_extendZero T f)] with s hs
       rw [hs]
       by_cases hmem : s ∈ Icc 0 T <;> simp [hmem]
+    change ∫ s, inner ℝ ((memLp_extendZero T f).toLp _ s)
+      ((memLp_extendZero T f).toLp _ s) ∂l2MuInf = _
     rw [integral_congr_ae hcongr, integral_indicator measurableSet_Icc,
       Measure.restrict_restrict measurableSet_Icc,
-      inter_eq_left.mpr (fun _ ht ↦ ht.1)]
+      inter_eq_self_of_subset_left (fun _ ht ↦ ht.1)]
 
 lemma extendZeroL2_ae_eq {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (T : ℝ) (f : Lp E 2 (l2MuFin T)) :
-    (extendZeroL2 T f : ℝ → E) =ᵐ[l2MuInf] (Icc 0 T).indicator (f : ℝ → E) :=
-  MemLp.coeFn_toLp _
+    (extendZeroL2 T f : ℝ → E) =ᵐ[l2MuInf] (Icc 0 T).indicator (f : ℝ → E) := by
+  exact MemLp.coeFn_toLp (memLp_extendZero T f)
 
-private lemma clm_comp_memLp {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+lemma clm_comp_memLp {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] {μ : Measure ℝ}
     (L : E →L[ℝ] F) {f : ℝ → E} (hf : MemLp f 2 μ) :
     MemLp (fun s ↦ L (f s)) 2 μ :=
@@ -644,8 +677,9 @@ noncomputable def controlWeightL2 (R : U →L[ℝ] U) (μ : Measure ℝ) :
     (fun u ↦ by
       have hsq : ‖(clm_comp_memLp R (Lp.memLp u)).toLp (fun s ↦ R (u s))‖ ^ 2 ≤
           (‖R‖ * ‖u‖) ^ 2 := by
-        rw [← real_inner_self_eq_norm_sq, mul_pow, ← real_inner_self_eq_norm_sq,
-          L2.inner_def, L2.inner_def, ← integral_const_mul]
+        rw [← real_inner_self_eq_norm_sq ((clm_comp_memLp R (Lp.memLp u)).toLp _),
+          mul_pow, ← real_inner_self_eq_norm_sq u,
+          L2.inner_def (𝕜 := ℝ), L2.inner_def (𝕜 := ℝ), ← integral_const_mul]
         have h1 : (fun s ↦ inner ℝ ((clm_comp_memLp R (Lp.memLp u)).toLp (fun s ↦ R (u s)) s)
             ((clm_comp_memLp R (Lp.memLp u)).toLp (fun s ↦ R (u s)) s)) =ᵐ[μ]
             (fun s ↦ ‖R (u s)‖ ^ 2) := by
@@ -654,16 +688,19 @@ noncomputable def controlWeightL2 (R : U →L[ℝ] U) (μ : Measure ℝ) :
         have h2 : (fun s ↦ ‖R‖ ^ 2 * inner ℝ (u s) (u s)) = (fun s ↦ ‖R‖ ^ 2 * ‖u s‖ ^ 2) :=
           funext fun s ↦ by rw [real_inner_self_eq_norm_sq]
         rw [integral_congr_ae h1, h2]
-        refine integral_mono_ae (clm_comp_memLp R (Lp.memLp u)).integrable_sq
-          ((Lp.memLp u).integrable_sq.const_mul _) ?_
+        refine integral_mono_ae (clm_comp_memLp R (Lp.memLp u)).norm.integrable_sq
+          ((Lp.memLp u).norm.integrable_sq.const_mul _) ?_
         filter_upwards with s
         simpa [mul_pow] using pow_le_pow_left₀ (norm_nonneg _) (R.le_opNorm (u s)) 2
       exact (sq_le_sq₀ (norm_nonneg _) (by positivity)).mp hsq)
 
+omit [CompleteSpace U] in
 lemma controlWeightL2_ae_eq (R : U →L[ℝ] U) (μ : Measure ℝ) (u : Lp U 2 μ) :
-    (controlWeightL2 R μ u : ℝ → U) =ᵐ[μ] (fun s ↦ R (u s)) :=
-  MemLp.coeFn_toLp _
+    (controlWeightL2 R μ u : ℝ → U) =ᵐ[μ] (fun s ↦ R (u s)) := by
+  dsimp only [controlWeightL2, LinearMap.mkContinuous_apply, LinearMap.coe_mk, AddHom.coe_mk]
+  exact MemLp.coeFn_toLp _
 
+omit [CompleteSpace U] in
 lemma controlWeightL2_inner (R : U →L[ℝ] U) (μ : Measure ℝ) (u v : Lp U 2 μ) :
     inner ℝ u (controlWeightL2 R μ v) = ∫ s, inner ℝ (u s) (R (v s)) ∂μ := by
   rw [L2.inner_def]
@@ -678,23 +715,25 @@ lemma controlWeightL2_isSelfAdjoint {R : U →L[ℝ] U} (hR : IsSelfAdjoint R) (
   rw [L2.inner_def, L2.inner_def]
   refine integral_congr_ae ?_
   filter_upwards [controlWeightL2_ae_eq R μ u, controlWeightL2_ae_eq R μ v] with s hu hv
+  change inner ℝ ((controlWeightL2 R μ u) s) (v s) = inner ℝ (u s) ((controlWeightL2 R μ v) s)
   rw [hu, hv]
   exact ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp hR (u s) (v s)
 
+omit [CompleteSpace U] in
 lemma controlWeightL2_coercive {R : U →L[ℝ] U} {r : ℝ}
     (hR : ∀ u : U, r * ‖u‖ ^ 2 ≤ inner ℝ u (R u)) (μ : Measure ℝ) (u : Lp U 2 μ) :
     r * ‖u‖ ^ 2 ≤ inner ℝ u (controlWeightL2 R μ u) := by
   rw [← real_inner_self_eq_norm_sq, L2.inner_def, ← integral_const_mul,
     controlWeightL2_inner]
-  refine integral_mono_ae ((Lp.memLp u).integrable_sq.const_mul r |>.congr
-    (Eventually.of_forall fun s ↦ by rw [real_inner_self_eq_norm_sq]))
+  refine integral_mono_ae (((Lp.memLp u).norm.integrable_sq.const_mul r).congr
+    (Eventually.of_forall fun s ↦ by dsimp only; rw [real_inner_self_eq_norm_sq]))
     (by
-      have := L2.integrable_inner u (controlWeightL2 R μ u)
+      have := L2.integrable_inner (𝕜 := ℝ) u (controlWeightL2 R μ u)
       refine this.congr ?_
       filter_upwards [controlWeightL2_ae_eq R μ u] with s hs
       rw [hs])
     (Eventually.of_forall fun s ↦ by
-      rw [real_inner_self_eq_norm_sq]
+      simp only [real_inner_self_eq_norm_sq]
       exact hR (u s))
 
 /-- Forced mild trajectory `∫₀^t T(t - s) B u(s) ds`. -/
@@ -719,9 +758,9 @@ lemma mildForcedAt_ae_congr (sys : InfDimLTISystem H U Y) {T t : ℝ} (ht0 : 0 �
   dsimp only [mildForcedAt]
   rw [intervalIntegral.integral_of_le ht0, intervalIntegral.integral_of_le ht0]
   have hsub : volume.restrict (Ioc 0 t) ≤ l2MuFin T :=
-    Measure.restrict_mono (fun s hs ↦ ⟨hs.1.le, hs.2.trans htT⟩) le_rfl
+    Measure.restrict_mono (Ioc_subset_Icc_self.trans (Icc_subset_Icc_right htT)) le_rfl
   refine integral_congr_ae ?_
-  filter_upwards [Measure.ae_mono hsub hu] with s hs
+  filter_upwards [ae_mono hsub hu] with s hs
   rw [hs]
 
 lemma mildForcedAt_norm_le (sys : InfDimLTISystem H U Y) {T t : ℝ} (ht0 : 0 ≤ t) (htT : t ≤ T)
@@ -778,6 +817,7 @@ lemma integrableOn_forcedIntegrand (sys : InfDimLTISystem H U Y) {T t : ℝ}
     (mul_le_mul_of_nonneg_right
       (semigroup_op_norm_le_boundOn sys.T (le_max_right _ _) hmax_le) (norm_nonneg _))
 
+set_option maxHeartbeats 800000 in -- dominated convergence elaboration on C₀-semigroup kernel
 /-- Continuity of the forced mild trajectory `t ↦ ∫₀^t T(t - s) B u(s) ds` on `[0, T]`
 via dominated convergence. -/
 lemma mildForcedAt_continuousOn (sys : InfDimLTISystem H U Y) {T : ℝ}
@@ -790,15 +830,16 @@ lemma mildForcedAt_continuousOn (sys : InfDimLTISystem H U Y) {T : ℝ}
     rw [intervalIntegral.integral_of_le ht.1,
       setIntegral_congr_set (Ioc_ae_eq_Icc (α := ℝ) (μ := volume)),
       ← integral_indicator measurableSet_Icc,
-      Measure.restrict_restrict measurableSet_Icc,
-      inter_eq_left.mpr (Icc_subset_Icc_right ht.2)]
-    refine integral_congr_ae ?_
-    filter_upwards [ae_restrict_mem measurableSet_Icc] with s hs
-    by_cases hst : s ≤ t
-    · have hmem : s ∈ Icc 0 t := ⟨hs.1, hst⟩
-      simp [F, hst, Set.indicator_of_mem hmem, max_eq_left (sub_nonneg.mpr hst)]
-    · have hnmem : s ∉ Icc 0 t := fun h ↦ hst h.2
-      simp [F, hst, Set.indicator_of_notMem hnmem]
+      ← integral_indicator measurableSet_Icc]
+    congr 1; ext s
+    by_cases hs : s ∈ Icc 0 T
+    · by_cases hst : s ≤ t
+      · have hmem : s ∈ Icc 0 t := ⟨hs.1, hst⟩
+        simp [F, hs, hst, Set.indicator_of_mem hmem]
+      · have hnmem : s ∉ Icc 0 t := fun h ↦ hst h.2
+        simp [F, hs, hst]
+    · have hnmem : s ∉ Icc 0 t := fun h ↦ hs ⟨h.1, h.2.trans ht.2⟩
+      simp [hs, Set.indicator_of_notMem hnmem]
   have hF_meas : ∀ t ∈ Icc 0 T, AEStronglyMeasurable (F t) (l2MuFin T) := fun t ht ↦ by
     have h1 := (integrableOn_forcedIntegrand sys ht.2 u).aestronglyMeasurable
     have heq : F t = (Iic t).indicator (fun s ↦ sys.T.op (max (t - s) 0) (sys.B (u s))) := by
@@ -834,11 +875,12 @@ lemma mildForcedAt_continuousOn (sys : InfDimLTISystem H U Y) {T : ℝ}
           have hmem : Ioi s ∈ 𝓝[Icc 0 T] t₀ := nhdsWithin_le_nhds (Ioi_mem_nhds hlt)
           filter_upwards [hmem] with t ht
           simp [F, le_of_lt ht]
+        have hc_fn : Continuous (fun t : ℝ ↦ sys.T.op (max (t - s) 0) (sys.B (u s))) :=
+          (continuous_c0Semigroup_max sys.T).comp
+            ((continuous_id.sub continuous_const).prodMk continuous_const)
         have hcont_t : Tendsto (fun t ↦ sys.T.op (max (t - s) 0) (sys.B (u s)))
             (𝓝[Icc 0 T] t₀) (𝓝 (sys.T.op (max (t₀ - s) 0) (sys.B (u s)))) :=
-          ((continuous_c0Semigroup_max sys.T).comp
-            ((continuous_id.sub continuous_const).max continuous_const |>.prodMk continuous_const)
-            |>.continuousAt).tendsto.mono_left nhdsWithin_le_nhds
+          (hc_fn.continuousAt (x := t₀)).tendsto.mono_left nhdsWithin_le_nhds
         simpa [F, le_of_lt hlt] using hcont_t.congr' (hev.mono fun _ h ↦ h.symm)
       · have hev : ∀ᶠ t in 𝓝[Icc 0 T] t₀, F t s = 0 := by
           have hmem : Iio s ∈ 𝓝[Icc 0 T] t₀ := nhdsWithin_le_nhds (Iio_mem_nhds hgt)
@@ -860,16 +902,16 @@ lemma mildForcedAt_add (sys : InfDimLTISystem H U Y) {T t : ℝ} (ht0 : 0 ≤ t)
     rw [intervalIntegrable_iff_integrableOn_Icc_of_le ht0]
     refine ((integrableOn_forcedIntegrand sys htT u).mono_set (Icc_subset_Icc_right htT)).congr_fun
       (fun s hs ↦ by simp [max_eq_left (sub_nonneg.mpr hs.2)]) measurableSet_Icc
-  dsimp only [mildForcedAt]
   rw [mildForcedAt_ae_congr sys ht0 htT (Lp.coeFn_add u₁ u₂)]
+  dsimp only [mildForcedAt]
   simp only [Pi.add_apply, map_add]
   exact intervalIntegral.integral_add (hi u₁) (hi u₂)
 
 lemma mildForcedAt_smul (sys : InfDimLTISystem H U Y) {T t : ℝ} (ht0 : 0 ≤ t) (htT : t ≤ T)
     (c : ℝ) (u : Lp U 2 (l2MuFin T)) :
     mildForcedAt sys (c • u : Lp U 2 (l2MuFin T)) t = c • mildForcedAt sys u t := by
-  dsimp only [mildForcedAt]
   rw [mildForcedAt_ae_congr sys ht0 htT (Lp.coeFn_smul c u)]
+  dsimp only [mildForcedAt]
   simp only [Pi.smul_apply, map_smul]
   exact intervalIntegral.integral_smul c _
 
@@ -895,9 +937,9 @@ lemma mildStateAt_add (sys : InfDimLTISystem H U Y) (x₀ : H) {t s : ℝ}
       sys.T.op s (∫ r in (0 : ℝ)..t, sys.T.op (t - r) (sys.B (u r))) := by
     have hi1 : IntervalIntegrable (fun r ↦ sys.T.op (t - r) (sys.B (u r))) volume 0 t := by
       rw [intervalIntegrable_iff_integrableOn_Icc_of_le ht]
-      refine ((integrableOn_forcedIntegrand sys (by linarith) u).mono_set
+      refine (IntegrableOn.mono_set (integrableOn_forcedIntegrand sys (t := t) (by linarith) u)
         (Icc_subset_Icc_right (by linarith))).congr_fun
-        (fun r hr ↦ by simp [max_eq_left (sub_nonneg.mpr hr.2)]) measurableSet_Icc
+        (fun r hr ↦ by dsimp only; rw [max_eq_left (sub_nonneg.mpr hr.2)]) measurableSet_Icc
     rw [← (sys.T.op s).intervalIntegral_comp_comm hi1]
     refine intervalIntegral.integral_congr fun r hr ↦ ?_
     rw [uIcc_of_le ht] at hr
@@ -916,7 +958,7 @@ lemma mildStateAt_add (sys : InfDimLTISystem H U Y) (x₀ : H) {t s : ℝ}
   rw [hTadd, ← hsplit, hpart1, hpart2, map_add]
   abel
 
-private lemma memLp_forcedObs (sys : InfDimLTISystem H U Y) {T : ℝ} (hT : 0 ≤ T)
+lemma memLp_forcedObs (sys : InfDimLTISystem H U Y) {T : ℝ} (_hT : 0 ≤ T)
     (u : Lp U 2 (l2MuFin T)) :
     MemLp (fun t ↦ sys.C (mildForcedAt sys u t)) 2 (l2MuFin T) := by
   have hc : ContinuousOn (fun t ↦ sys.C (mildForcedAt sys u t)) (Icc 0 T) :=
@@ -968,8 +1010,9 @@ noncomputable def forcedObsMap (sys : InfDimLTISystem H U Y) {T : ℝ} (hT : 0 �
 
 lemma forcedObsMap_ae_eq (sys : InfDimLTISystem H U Y) {T : ℝ} (hT : 0 ≤ T)
     (u : Lp U 2 (l2MuFin T)) :
-    (forcedObsMap sys hT u : ℝ → Y) =ᵐ[l2MuFin T] (fun t ↦ sys.C (mildForcedAt sys u t)) :=
-  MemLp.coeFn_toLp _
+    (forcedObsMap sys hT u : ℝ → Y) =ᵐ[l2MuFin T] (fun t ↦ sys.C (mildForcedAt sys u t)) := by
+  dsimp only [forcedObsMap, LinearMap.mkContinuous_apply, LinearMap.coe_mk, AddHom.coe_mk]
+  exact MemLp.coeFn_toLp _
 
 /-- Finite-horizon quadratic LQR cost on `[0, T]`. -/
 noncomputable def finLqrCost (prob : InfDimLQRProblem H U Y) (T : ℝ)
@@ -1002,7 +1045,8 @@ lemma finLqrCost_eq_hilbert (prob : InfDimLQRProblem H U Y) {T : ℝ} (hT : 0 �
       ∫ s in Icc 0 T, inner ℝ (u s) (prob.R (u s)) :=
     controlWeightL2_inner prob.R (l2MuFin T) u u
   have hi1 : Integrable (fun s ↦ ‖prob.C (mildStateAt sys x₀ u s)‖ ^ 2) (l2MuFin T) := by
-    refine ((Lp.memLp (observabilityMap sys hT x₀ + forcedObsMap sys hT u)).integrable_sq).congr ?_
+    refine ((Lp.memLp (observabilityMap sys hT x₀ + forcedObsMap sys hT u)).norm
+      |>.integrable_sq).congr ?_
     filter_upwards [Lp.coeFn_add (observabilityMap sys hT x₀) (forcedObsMap sys hT u),
       observabilityMap_ae_eq sys hT x₀, forcedObsMap_ae_eq sys hT u] with s ha hΨ hΦ
     rw [ha, Pi.add_apply, hΨ, hΦ, ← map_add]
@@ -1028,7 +1072,8 @@ lemma finLqrCost_integrable (prob : InfDimLQRProblem H U Y) {T : ℝ} (hT : 0 �
       inner ℝ (u s) (prob.R (u s))) (l2MuFin T) := by
   let sys := prob.toInfDimLTISystem
   have hi1 : Integrable (fun s ↦ ‖prob.C (mildStateAt sys x₀ u s)‖ ^ 2) (l2MuFin T) := by
-    refine ((Lp.memLp (observabilityMap sys hT x₀ + forcedObsMap sys hT u)).integrable_sq).congr ?_
+    refine ((Lp.memLp (observabilityMap sys hT x₀ + forcedObsMap sys hT u)).norm
+      |>.integrable_sq).congr ?_
     filter_upwards [Lp.coeFn_add (observabilityMap sys hT x₀) (forcedObsMap sys hT u),
       observabilityMap_ae_eq sys hT x₀, forcedObsMap_ae_eq sys hT u] with s ha hΨ hΦ
     rw [ha, Pi.add_apply, hΨ, hΦ, ← map_add]; rfl
@@ -1098,20 +1143,20 @@ noncomputable def finLqrRiccatiOp (prob : InfDimLQRProblem H U Y) (T : ℝ) : H 
 
 lemma finLqrRiccatiOp_isPSD (prob : InfDimLQRProblem H U Y) {T : ℝ} (hT : 0 ≤ T) :
     IsPSD (finLqrRiccatiOp prob T) := by
-  simp only [finLqrRiccatiOp, dif_pos hT]
+  simp only [finLqrRiccatiOp, dite_eq_left hT]
   exact (Classical.choose_spec (Classical.choose_spec (finLqr_exists_riccati prob hT))).1
 
 lemma finLqrRiccatiOp_attain (prob : InfDimLQRProblem H U Y) {T : ℝ} (hT : 0 ≤ T) (x₀ : H) :
     finLqrCost prob T x₀ (finLqrControlOp prob hT x₀) =
       inner ℝ x₀ (finLqrRiccatiOp prob T x₀) := by
-  simp only [finLqrRiccatiOp, dif_pos hT, finLqrControlOp]
+  simp only [finLqrRiccatiOp, dite_eq_left hT, finLqrControlOp]
   exact (Classical.choose_spec (Classical.choose_spec (finLqr_exists_riccati prob hT))).2.2.1 x₀
 
 lemma finLqrRiccatiOp_le_cost (prob : InfDimLQRProblem H U Y) {T : ℝ} (hT : 0 ≤ T)
     (x₀ : H) (u : Lp U 2 (l2MuFin T)) :
     inner ℝ x₀ (finLqrRiccatiOp prob T x₀) +
       prob.rCoerc * ‖u - finLqrControlOp prob hT x₀‖ ^ 2 ≤ finLqrCost prob T x₀ u := by
-  simp only [finLqrRiccatiOp, dif_pos hT, finLqrControlOp]
+  simp only [finLqrRiccatiOp, dite_eq_left hT, finLqrControlOp]
   exact (Classical.choose_spec (Classical.choose_spec (finLqr_exists_riccati prob hT))).2.2.2 x₀ u
 
 lemma finLqrCost_mono_horizon (prob : InfDimLQRProblem H U Y) {T₁ T₂ : ℝ}
@@ -1137,11 +1182,11 @@ theorem finLqrRiccatiOp_mono (prob : InfDimLQRProblem H U Y) {T₁ T₂ : ℝ}
   let u₂ := finLqrControlOp prob hT₂ x₀
   let u₂_res : Lp U 2 (l2MuFin T₁) := restrictL2 T₁ (extendZeroL2 T₂ u₂)
   have hae : (u₂_res : ℝ → U) =ᵐ[l2MuFin T₁] (u₂ : ℝ → U) := by
-    have hsub : l2MuFin T₁ ≤ l2MuInf := Measure.restrict_mono (fun _ ht ↦ ht.1) le_rfl
+    have hsub : l2MuFin T₁ ≤ l2MuInf := Measure.restrict_mono Icc_subset_Ici_self le_rfl
     filter_upwards [restrictL2_ae_eq T₁ (extendZeroL2 T₂ u₂),
-      Measure.ae_mono hsub (extendZeroL2_ae_eq T₂ u₂),
+      ae_mono hsub (extendZeroL2_ae_eq T₂ u₂),
       ae_restrict_mem measurableSet_Icc] with s h1 h2 hs
-    rw [h1, h2, Set.indicator_of_mem ⟨hs.1, hs.2.trans h12⟩]
+    rw [h1, h2, Set.indicator_of_mem (show s ∈ Icc 0 T₂ from ⟨hs.1, hs.2.trans h12⟩)]
   have hle1 := finLqrRiccatiOp_le_cost prob hT₁ x₀ u₂_res
   have hnn : 0 ≤ prob.rCoerc * ‖u₂_res - finLqrControlOp prob hT₁ x₀‖ ^ 2 := by
     exact mul_nonneg prob.hr_pos.le (sq_nonneg _)
@@ -1164,12 +1209,12 @@ theorem finLqrControl_cauchy_sq_le (prob : InfDimLQRProblem H U Y) {T₁ T₂ : 
   let u₁ := finLqrControlOp prob hT₁ x₀
   let u₂ := finLqrControlOp prob hT₂ x₀
   let u₂_res : Lp U 2 (l2MuFin T₁) := restrictL2 T₁ (extendZeroL2 T₂ u₂)
-  have hsub : l2MuFin T₁ ≤ l2MuInf := Measure.restrict_mono (fun _ ht ↦ ht.1) le_rfl
+  have hsub : l2MuFin T₁ ≤ l2MuInf := Measure.restrict_mono Icc_subset_Ici_self le_rfl
   have hae : (u₂_res : ℝ → U) =ᵐ[l2MuFin T₁] (u₂ : ℝ → U) := by
     filter_upwards [restrictL2_ae_eq T₁ (extendZeroL2 T₂ u₂),
-      Measure.ae_mono hsub (extendZeroL2_ae_eq T₂ u₂),
+      ae_mono hsub (extendZeroL2_ae_eq T₂ u₂),
       ae_restrict_mem measurableSet_Icc] with s h1 h2 hs
-    rw [h1, h2, Set.indicator_of_mem ⟨hs.1, hs.2.trans h12⟩]
+    rw [h1, h2, Set.indicator_of_mem (show s ∈ Icc 0 T₂ from ⟨hs.1, hs.2.trans h12⟩)]
   have hdiff_split :
       ‖extendZeroL2 T₂ u₂ - extendZeroL2 T₁ u₁‖ ^ 2 =
         ‖u₂_res - u₁‖ ^ 2 + ∫ s in Ioc T₁ T₂, ‖u₂ s‖ ^ 2 := by
@@ -1184,14 +1229,14 @@ theorem finLqrControl_cauchy_sq_le (prob : InfDimLQRProblem H U Y) {T₁ T₂ : 
       by_cases hm2 : s ∈ Icc 0 T₂
       · rw [Set.indicator_of_mem hm2, Set.indicator_of_mem hm2]
         by_cases hle : s ≤ T₁
-        · simp [Set.indicator_of_mem ⟨hm2.1, hle⟩, hle]
+        · simp [Set.indicator_of_mem (show s ∈ Icc 0 T₁ from ⟨hm2.1, hle⟩), hle]
         · simp [show s ∉ Icc 0 T₁ from fun h ↦ hle h.2, hle]
       · rw [Set.indicator_of_notMem hm2, Set.indicator_of_notMem hm2,
           Set.indicator_of_notMem (fun h ↦ hm2 ⟨h.1, h.2.trans h12⟩)]
         simp
     rw [integral_congr_ae hcongr1, integral_indicator measurableSet_Icc,
       Measure.restrict_restrict measurableSet_Icc,
-      inter_eq_left.mpr (fun _ ht ↦ ht.1)]
+      inter_eq_self_of_subset_left (fun _ ht ↦ ht.1)]
     have hunion : Icc 0 T₂ = Icc 0 T₁ ∪ Ioc T₁ T₂ := by
       ext s; simp only [mem_Icc, mem_union, mem_Ioc]
       constructor
@@ -1203,19 +1248,20 @@ theorem finLqrControl_cauchy_sq_le (prob : InfDimLQRProblem H U Y) {T₁ T₂ : 
     have hint_all : IntegrableOn (fun s ↦ if s ≤ T₁ then ‖u₂ s - u₁ s‖ ^ 2 else ‖u₂ s‖ ^ 2)
         (Icc 0 T₂) := by
       have h1 : IntegrableOn (fun s ↦ ‖u₂ s - u₁ s‖ ^ 2) (Icc 0 T₁) := by
-        refine (Lp.memLp (u₂_res - u₁)).integrable_sq.congr ?_
+        refine (Lp.memLp (u₂_res - u₁)).norm.integrable_sq.congr ?_
         filter_upwards [Lp.coeFn_sub u₂_res u₁, hae] with s hs h2
         rw [hs, Pi.sub_apply, h2]
       have h2 : IntegrableOn (fun s ↦ ‖u₂ s‖ ^ 2) (Ioc T₁ T₂) :=
-        ((Lp.memLp u₂).integrable_sq).mono_set (fun _ hs ↦ ⟨hT₁.trans hs.1.le, hs.2⟩)
+        IntegrableOn.mono_set (Lp.memLp u₂).norm.integrable_sq
+          (fun _ hs ↦ ⟨hT₁.trans hs.1.le, hs.2⟩)
       rw [hunion]
-      refine (h1.congr_fun (fun s hs ↦ by simp [hs.2]) measurableSet_Icc).union
-        (h2.congr_fun (fun s hs ↦ by simp [not_le_of_gt hs.1]) measurableSet_Ioc)
+      refine (IntegrableOn.congr_fun h1 (fun s hs ↦ by simp [hs.2]) measurableSet_Icc).union
+        (IntegrableOn.congr_fun h2 (fun s hs ↦ by simp [not_le_of_gt hs.1]) measurableSet_Ioc)
     rw [hunion, setIntegral_union hdisj measurableSet_Ioc
-      (hint_all.mono_set (by rw [hunion]; exact subset_union_left))
-      (hint_all.mono_set (by rw [hunion]; exact subset_union_right))]
+      (IntegrableOn.mono_set hint_all (by rw [hunion]; exact subset_union_left))
+      (IntegrableOn.mono_set hint_all (by rw [hunion]; exact subset_union_right))]
     congr 1
-    · rw [setIntegral_congr_fun measurableSet_Icc (fun s hs ↦ by simp [hs.2])]
+    · rw [setIntegral_congr_fun measurableSet_Icc (fun s hs ↦ ite_eq_left hs.2)]
       refine integral_congr_ae ?_
       filter_upwards [Lp.coeFn_sub u₂_res u₁, hae] with s hs h2
       rw [hs, Pi.sub_apply, h2, real_inner_self_eq_norm_sq]
@@ -1246,13 +1292,14 @@ theorem finLqrControl_cauchy_sq_le (prob : InfDimLQRProblem H U Y) {T₁ T₂ : 
         setIntegral_congr_set (Ioc_ae_eq_Icc (α := ℝ) (μ := volume)),
         setIntegral_congr_set (Ioc_ae_eq_Icc (α := ℝ) (μ := volume)),
         hunion, setIntegral_union hdisj measurableSet_Ioc
-          (h2_int.mono_set (by rw [hunion]; exact subset_union_left))
-          (h2_int.mono_set (by rw [hunion]; exact subset_union_right))]
+          (IntegrableOn.mono_set h2_int (by rw [hunion]; exact subset_union_left))
+          (IntegrableOn.mono_set h2_int (by rw [hunion]; exact subset_union_right))]
       ring
     rw [hcost_diff, ← integral_const_mul]
     refine setIntegral_mono_on
-      (((Lp.memLp u₂).integrable_sq.mono_set (fun _ hs ↦ ⟨hT₁.trans hs.1.le, hs.2⟩)).const_mul _)
-      (h2_int.mono_set (fun _ hs ↦ ⟨hT₁.trans hs.1.le, hs.2⟩))
+      ((IntegrableOn.mono_set (Lp.memLp u₂).norm.integrable_sq
+        (fun _ hs ↦ ⟨hT₁.trans hs.1.le, hs.2⟩)).const_mul _)
+      (IntegrableOn.mono_set h2_int (fun _ hs ↦ ⟨hT₁.trans hs.1.le, hs.2⟩))
       measurableSet_Ioc
       (fun s _ ↦ by linarith [sq_nonneg ‖prob.C (mildStateAt prob.toInfDimLTISystem x₀ u₂ s)‖,
         prob.hR_coerc (u₂ s)])
@@ -1303,8 +1350,9 @@ theorem hasFiniteCostCondition_of_isExpStabilizableC0 (prob : InfDimLQRProblem H
       have h1 : IntegrableOn (fun s ↦ Real.exp (-2 * ω * s)) (Ioi 0) :=
         integrableOn_exp_mul_Ioi (by linarith : -2 * ω < 0) 0
       rw [integrableOn_Ici_iff_integrableOn_Ioi]
-      refine (h1.const_mul ((‖K‖ * M * ‖x₀‖) ^ 2)).congr_fun (fun s _ ↦ ?_) measurableSet_Ioi
-      rw [mul_pow, ← Real.exp_nat_mul]; congr 2; push_cast; ring
+      refine IntegrableOn.congr_fun (h1.const_mul ((‖K‖ * M * ‖x₀‖) ^ 2))
+        (fun s _ ↦ ?_) measurableSet_Ioi
+      symm; rw [mul_pow, ← Real.exp_nat_mul]; ring_nf
     have hu_meas : AEStronglyMeasurable u_fn l2MuInf :=
       hu_cont.aestronglyMeasurable measurableSet_Ici
     refine (memLp_two_iff_integrable_sq_norm hu_meas).mpr ?_
@@ -1323,8 +1371,8 @@ theorem hasFiniteCostCondition_of_isExpStabilizableC0 (prob : InfDimLQRProblem H
     exact pow_le_pow_left₀ (norm_nonneg _) hbd 2
   let u : Lp U 2 l2MuInf := hu_mem.toLp u_fn
   have hstate_eq : ∀ s : ℝ, 0 ≤ s → mildStateAt sys x₀ u s = T_cl.op s x₀ := fun s hs ↦ by
-    have hsub : l2MuFin s ≤ l2MuInf := Measure.restrict_mono (fun _ ht ↦ ht.1) le_rfl
-    have hae : (u : ℝ → U) =ᵐ[l2MuFin s] u_fn := Measure.ae_mono hsub (MemLp.coeFn_toLp hu_mem)
+    have hsub : l2MuFin s ≤ l2MuInf := Measure.restrict_mono Icc_subset_Ici_self le_rfl
+    have hae : (u : ℝ → U) =ᵐ[l2MuFin s] u_fn := ae_mono hsub (MemLp.coeFn_toLp hu_mem)
     dsimp only [mildStateAt]
     rw [mildForcedAt_ae_congr sys hs le_rfl hae]
     exact (hduh s hs x₀).symm
@@ -1412,7 +1460,7 @@ theorem hasFiniteCostCondition_of_isExpStabilizableC0 (prob : InfDimLQRProblem H
       integral_const_mul, integral_exp_mul_Ioi (by linarith : -2 * ω < 0) 0]
     simp only [mul_zero, Real.exp_zero, neg_div]
     dsimp only [c₀, C_opt]
-    field_simp [hω.ne']; ring
+    field_simp [hω.ne']
   exact hle_exp.trans_eq heval
 
 private lemma finLqrCost_le_infLqrCost (prob : InfDimLQRProblem H U Y) {T : ℝ} (hT : 0 ≤ T)
@@ -1460,7 +1508,7 @@ private lemma infLqrCost_integrable_and_le_of_fin_le (prob : InfDimLQRProblem H 
         ∫⁻ s in Ici (0 : ℝ), (Icc 0 (n : ℝ)).indicator (fun r ↦ ENNReal.ofReal (g r)) s ≤
           ENNReal.ofReal B := fun n ↦ by
       rw [lintegral_indicator measurableSet_Icc, Measure.restrict_restrict measurableSet_Icc,
-        inter_eq_left.mpr (fun _ ht ↦ ht.1)]
+        inter_eq_self_of_subset_left (fun _ ht ↦ ht.1)]
       have hi : Integrable g (l2MuFin (n : ℝ)) := by
         refine (finLqrCost_integrable prob (Nat.cast_nonneg n) x₀ (restrictL2 (n : ℝ) u)).congr ?_
         filter_upwards [restrictL2_ae_eq (n : ℝ) u, ae_restrict_mem measurableSet_Icc]
@@ -1489,7 +1537,7 @@ private lemma infLqrCost_integrable_and_le_of_fin_le (prob : InfDimLQRProblem H 
       obtain ⟨n, hn⟩ := exists_nat_ge s
       refine le_antisymm (iSup_le fun k ↦ by
         by_cases hk : s ∈ Icc 0 (k : ℝ) <;> simp [hk]) ?_
-      exact le_iSup_of_le n (by simp [Set.indicator_of_mem ⟨hs, hn⟩])
+      exact le_iSup_of_le n (by simp [Set.indicator_of_mem (show s ∈ Icc 0 (n : ℝ) from ⟨hs, hn⟩)])
     have hmeas_n : ∀ n : ℕ, AEMeasurable
         ((Icc 0 (n : ℝ)).indicator (fun r ↦ ENNReal.ofReal (g r))) l2MuInf := fun n ↦
       (hg_meas.aemeasurable.ennreal_ofReal).indicator measurableSet_Icc
@@ -1502,8 +1550,9 @@ private lemma infLqrCost_integrable_and_le_of_fin_le (prob : InfDimLQRProblem H 
       exact lt_of_le_of_lt hlint_le ENNReal.ofReal_lt_top⟩
   refine ⟨hint, ?_⟩
   have hof := ofReal_integral_eq_lintegral_ofReal hint (Eventually.of_forall hg_nn)
-  rw [← ENNReal.ofReal_le_ofReal_iff hB, hof]
-  exact hlint_le
+  rw [← ENNReal.ofReal_le_ofReal_iff hB]
+  change ENNReal.ofReal (∫ s in Ici 0, g s) ≤ ENNReal.ofReal B
+  rw [hof]; exact hlint_le
 
 private lemma finLqrCost_tendsto_of_tendsto_l2 (prob : InfDimLQRProblem H U Y) {T₀ : ℝ}
     (hT₀ : 0 ≤ T₀) (x₀ : H) {u_seq : ℝ → Lp U 2 l2MuInf} {u_lim : Lp U 2 l2MuInf}
@@ -1538,7 +1587,7 @@ noncomputable def shiftL2 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace 
   have hmp : MeasurePreserving (fun s : ℝ ↦ t + s) l2MuInf (volume.restrict (Ici t)) := by
     have hpre : (fun s : ℝ ↦ t + s) ⁻¹' Ici t = Ici 0 := by
       ext s; simp only [mem_preimage, mem_Ici]; exact ⟨fun h ↦ by linarith, fun h ↦ by linarith⟩
-    have := (Measure.measurePreserving_add_left (volume : Measure ℝ) t).restrict_preimage
+    have := (measurePreserving_add_left (volume : Measure ℝ) t).restrict_preimage
       (s := Ici t) measurableSet_Ici
     rwa [hpre] at this
   have hmem : ∀ f : Lp E 2 l2MuInf, MemLp (fun s ↦ f (t + s)) 2 l2MuInf := fun f ↦
@@ -1548,7 +1597,7 @@ noncomputable def shiftL2 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace 
     { toFun := fun f ↦ (hmem f).toLp (fun s ↦ f (t + s))
       map_add' := fun f g ↦ by
         apply Lp.ext
-        have hadd := hmp.quasiMeasurePreserving.ae (Measure.ae_mono
+        have hadd := hmp.quasiMeasurePreserving.ae (ae_mono
           (Measure.restrict_mono (Ici_subset_Ici.mpr ht) le_rfl) (Lp.coeFn_add f g))
         filter_upwards [MemLp.coeFn_toLp (hmem (f + g)), MemLp.coeFn_toLp (hmem f),
           MemLp.coeFn_toLp (hmem g),
@@ -1556,7 +1605,7 @@ noncomputable def shiftL2 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace 
         rw [hfg, ha, Pi.add_apply, hf, hg]; exact ha'
       map_smul' := fun c f ↦ by
         apply Lp.ext
-        have hsm := hmp.quasiMeasurePreserving.ae (Measure.ae_mono
+        have hsm := hmp.quasiMeasurePreserving.ae (ae_mono
           (Measure.restrict_mono (Ici_subset_Ici.mpr ht) le_rfl) (Lp.coeFn_smul c f))
         filter_upwards [MemLp.coeFn_toLp (hmem (c • f)), MemLp.coeFn_toLp (hmem f),
           Lp.coeFn_smul c ((hmem f).toLp _), hsm] with s hcf hf hs hs'
@@ -1570,21 +1619,24 @@ noncomputable def shiftL2 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace 
             ((hmem f).toLp (fun s ↦ f (t + s)) s)) =ᵐ[l2MuInf] (fun s ↦ ‖f (t + s)‖ ^ 2) := by
           filter_upwards [MemLp.coeFn_toLp (hmem f)] with s hs
           rw [hs, real_inner_self_eq_norm_sq]
-        rw [integral_congr_ae h1, hmp.integral_comp' (fun r ↦ ‖f r‖ ^ 2)]
+        rw [integral_congr_ae h1, show (∫ s, ‖f (t + s)‖ ^ 2 ∂l2MuInf) =
+          ∫ r in Ici t, ‖f r‖ ^ 2 from
+            hmp.integral_comp (measurableEmbedding_addLeft t) (fun r ↦ ‖f r‖ ^ 2)]
         have h2 : (fun s ↦ inner ℝ (f s) (f s)) = (fun s ↦ ‖f s‖ ^ 2) :=
           funext fun s ↦ real_inner_self_eq_norm_sq _
         rw [h2]
-        exact setIntegral_mono_set (Lp.memLp f).integrable_sq
+        exact setIntegral_mono_set (Lp.memLp f).norm.integrable_sq
           (Eventually.of_forall fun _ ↦ sq_nonneg _)
           (Eventually.of_forall fun _ hr ↦ ht.trans hr)
       exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hsq)
 
 lemma shiftL2_ae_eq {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {t : ℝ} (ht : 0 ≤ t) (f : Lp E 2 l2MuInf) :
-    (shiftL2 ht f : ℝ → E) =ᵐ[l2MuInf] (fun s ↦ f (t + s)) :=
-  MemLp.coeFn_toLp _
+    (shiftL2 ht f : ℝ → E) =ᵐ[l2MuInf] (fun s ↦ f (t + s)) := by
+  dsimp only [shiftL2, LinearMap.mkContinuous_apply, LinearMap.coe_mk, AddHom.coe_mk]
+  exact MemLp.coeFn_toLp _
 
-private lemma memLp_concatL2 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+lemma memLp_concatL2 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {t : ℝ} (ht : 0 ≤ t) (v : Lp E 2 (l2MuFin t)) (w : Lp E 2 l2MuInf) :
     MemLp (fun s : ℝ ↦ if s ≤ t then v s else w (s - t)) 2 l2MuInf := by
   have h1 : MemLp ((Icc 0 t).indicator (v : ℝ → E)) 2 l2MuInf := memLp_extendZero t v
@@ -1592,24 +1644,24 @@ private lemma memLp_concatL2 {E : Type*} [NormedAddCommGroup E] [InnerProductSpa
       (volume.restrict (Ioi 0)) := by
     have hpre : (fun s : ℝ ↦ s - t) ⁻¹' Ioi 0 = Ioi t := by
       ext s; simp only [mem_preimage, mem_Ioi]; exact ⟨fun h ↦ by linarith, fun h ↦ by linarith⟩
-    have := (Measure.measurePreserving_sub_right (volume : Measure ℝ) t).restrict_preimage
+    have := (measurePreserving_sub_right (volume : Measure ℝ) t).restrict_preimage
       (s := Ioi 0) measurableSet_Ioi
     rwa [hpre] at this
   have h2_res : MemLp (fun s : ℝ ↦ w (s - t)) 2 (l2MuInf.restrict (Ioi t)) := by
     have hr : l2MuInf.restrict (Ioi t) = volume.restrict (Ioi t) := by
       rw [Measure.restrict_restrict measurableSet_Ioi,
-        inter_eq_left.mpr (fun s hs ↦ ht.trans hs.le)]
+        inter_eq_self_of_subset_left (Ioi_subset_Ici_self.trans (Ici_subset_Ici.mpr ht))]
     rw [hr]
     exact ((Lp.memLp w).mono_measure (Measure.restrict_mono Ioi_subset_Ici_self le_rfl))
       |>.comp_measurePreserving hmp
   have h2 : MemLp ((Ioi t).indicator (fun s : ℝ ↦ w (s - t))) 2 l2MuInf :=
-    (memLp_indicator_iff_restrict measurableSet_Ioi.nullMeasurableSet).mpr h2_res
+    (memLp_indicator_iff_restrict measurableSet_Ioi).mpr h2_res
   refine (h1.add h2).ae_eq ?_
   filter_upwards [ae_restrict_mem measurableSet_Ici] with s hs
   by_cases hle : s ≤ t
-  · simp [hle, Set.indicator_of_mem ⟨hs, hle⟩, show s ∉ Ioi t from not_lt_of_ge hle]
-  · simp [hle, show s ∉ Icc 0 t from fun h ↦ hle h.2,
-      Set.indicator_of_mem (lt_of_not_ge hle)]
+  · simp [hle, Set.indicator_of_mem (show s ∈ Icc 0 t from ⟨hs, hle⟩),
+      show s ∉ Ioi t from not_lt_of_ge hle]
+  · simp [hle, show s ∉ Icc 0 t from fun h ↦ hle h.2]
 
 /-- Concatenation `(v on [0, t], w(· - t) on (t, ∞))` in `L²(0, ∞; E)`. -/
 noncomputable def concatL2 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -1619,8 +1671,8 @@ noncomputable def concatL2 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace
 
 lemma concatL2_ae_eq {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {t : ℝ} (ht : 0 ≤ t) (v : Lp E 2 (l2MuFin t)) (w : Lp E 2 l2MuInf) :
-    (concatL2 ht v w : ℝ → E) =ᵐ[l2MuInf] (fun s ↦ if s ≤ t then v s else w (s - t)) :=
-  MemLp.coeFn_toLp _
+    (concatL2 ht v w : ℝ → E) =ᵐ[l2MuInf] (fun s ↦ if s ≤ t then v s else w (s - t)) := by
+  exact MemLp.coeFn_toLp (memLp_concatL2 ht v w)
 
 private lemma concatL2_cost_split (prob : InfDimLQRProblem H U Y) {t : ℝ} (ht : 0 ≤ t)
     (x₀ : H) (v : Lp U 2 (l2MuFin t)) (w : Lp U 2 l2MuInf)
@@ -1643,11 +1695,11 @@ private lemma concatL2_cost_split (prob : InfDimLQRProblem H U Y) {t : ℝ} (ht 
     ‖prob.C (mildStateAt sys x₀ v s)‖ ^ 2 + inner ℝ (v s) (prob.R (v s))
   let g_w : ℝ → ℝ := fun r ↦
     ‖prob.C (mildStateAt sys x_t w r)‖ ^ 2 + inner ℝ (w r) (prob.R (w r))
-  have hsub_t : l2MuFin t ≤ l2MuInf := Measure.restrict_mono (fun _ h ↦ h.1) le_rfl
+  have hsub_t : l2MuFin t ≤ l2MuInf := Measure.restrict_mono Icc_subset_Ici_self le_rfl
   have hcat_fin : (u : ℝ → U) =ᵐ[l2MuFin t] (v : ℝ → U) := by
-    filter_upwards [Measure.ae_mono hsub_t (concatL2_ae_eq ht v w),
+    filter_upwards [ae_mono hsub_t (concatL2_ae_eq ht v w),
       ae_restrict_mem measurableSet_Icc] with s hs hm
-    rw [hs, if_pos hm.2]
+    rw [hs, ite_eq_left hm.2]
   have hgu_eq_gv : g_u =ᵐ[l2MuFin t] g_v := by
     filter_upwards [hcat_fin, ae_restrict_mem measurableSet_Icc] with s hs hm
     have hf := mildForcedAt_ae_congr sys hm.1 hm.2 hcat_fin
@@ -1656,7 +1708,7 @@ private lemma concatL2_cost_split (prob : InfDimLQRProblem H U Y) {t : ℝ} (ht 
       (volume.restrict (Ioi 0)) := by
     have hpre : (fun s : ℝ ↦ s - t) ⁻¹' Ioi 0 = Ioi t := by
       ext s; simp only [mem_preimage, mem_Ioi]; exact ⟨fun h ↦ by linarith, fun h ↦ by linarith⟩
-    have := (Measure.measurePreserving_sub_right (volume : Measure ℝ) t).restrict_preimage
+    have := (measurePreserving_sub_right (volume : Measure ℝ) t).restrict_preimage
       (s := Ioi 0) measurableSet_Ioi
     rwa [hpre] at this
   have hshift_u : (fun r ↦ u (t + r)) =ᵐ[volume.restrict (Ioi 0)] (w : ℝ → U) := by
@@ -1664,53 +1716,56 @@ private lemma concatL2_cost_split (prob : InfDimLQRProblem H U Y) {t : ℝ} (ht 
         (volume.restrict (Ioi t)) := by
       have hpre : (fun r : ℝ ↦ t + r) ⁻¹' Ioi t = Ioi 0 := by
         ext r; simp only [mem_preimage, mem_Ioi]; exact ⟨fun h ↦ by linarith, fun h ↦ by linarith⟩
-      have := (Measure.measurePreserving_add_left (volume : Measure ℝ) t).restrict_preimage
+      have := (measurePreserving_add_left (volume : Measure ℝ) t).restrict_preimage
         (s := Ioi t) measurableSet_Ioi
       rwa [hpre] at this
-    have hae := hmp'.quasiMeasurePreserving.ae (Measure.ae_mono
-      (Measure.restrict_mono (fun s hs ↦ ht.trans hs.le) le_rfl) (concatL2_ae_eq ht v w))
+    have hae := hmp'.quasiMeasurePreserving.ae (ae_mono
+      (Measure.restrict_mono (Ioi_subset_Ici_self.trans (Ici_subset_Ici.mpr ht)) le_rfl)
+      (concatL2_ae_eq ht v w))
     filter_upwards [hae, ae_restrict_mem measurableSet_Ioi] with r hr hr0
-    rw [hr, if_neg (by linarith : ¬ t + r ≤ t)]
+    rw [hr, ite_eq_right (by linarith [mem_Ioi.mp hr0] : ¬ t + r ≤ t)]
     simp
   have hgu_eq_gw : g_u =ᵐ[volume.restrict (Ioi t)] (fun s ↦ g_w (s - t)) := by
-    have hae_u := Measure.ae_mono (Measure.restrict_mono (fun s hs ↦ ht.trans hs.le) le_rfl)
+    have hae_u := ae_mono (Measure.restrict_mono
+      (Ioi_subset_Ici_self.trans (Ici_subset_Ici.mpr ht)) le_rfl)
       (concatL2_ae_eq ht v w)
     filter_upwards [hae_u, ae_restrict_mem measurableSet_Ioi] with s hs hst
-    have hsr : 0 ≤ s - t := by linarith
+    have hsr : 0 ≤ s - t := by linarith [mem_Ioi.mp hst]
     have hstate : mildStateAt sys x₀ u s = mildStateAt sys x_t w (s - t) := by
       have hadd := mildStateAt_add sys x₀ ht hsr (restrictL2 (t + (s - t)) u)
       have hts : t + (s - t) = s := by ring
       rw [hts] at hadd
       have h_lhs : mildStateAt sys x₀ (restrictL2 s u) s = mildStateAt sys x₀ u s := by
         dsimp only [mildStateAt]
-        rw [mildForcedAt_ae_congr sys (ht.trans hsr) le_rfl (restrictL2_ae_eq s u)]
+        rw [mildForcedAt_ae_congr sys (by linarith [ht, hsr]) le_rfl (restrictL2_ae_eq s u)]
       have h_mid : mildStateAt sys x₀ (restrictL2 s u) t = x_t := by
         dsimp only [mildStateAt, x_t]
         rw [mildForcedAt_ae_congr sys ht (by linarith)
-          ((Measure.ae_mono (Measure.restrict_mono (Icc_subset_Icc_right (by linarith)) le_rfl)
-            (restrictL2_ae_eq s u)).trans hcat_fin)]
+          (EventuallyEq.trans (ae_mono (Measure.restrict_mono
+            (Icc_subset_Icc_right (by linarith [mem_Ioi.mp hst])) le_rfl)
+            (restrictL2_ae_eq s u)) hcat_fin)]
       have h_sh : (fun r ↦ (restrictL2 s u) (t + r)) =ᵐ[l2MuFin (s - t)] (w : ℝ → U) := by
         have hmp' : MeasurePreserving (fun r : ℝ ↦ t + r) (l2MuFin (s - t))
             (volume.restrict (Icc t s)) := by
           have hpre : (fun r : ℝ ↦ t + r) ⁻¹' Icc t s = Icc 0 (s - t) := by
             ext r; simp only [mem_preimage, mem_Icc]
             exact ⟨fun h ↦ ⟨by linarith, by linarith⟩, fun h ↦ ⟨by linarith, by linarith⟩⟩
-          have := (Measure.measurePreserving_add_left (volume : Measure ℝ) t).restrict_preimage
+          have := (measurePreserving_add_left (volume : Measure ℝ) t).restrict_preimage
             (s := Icc t s) measurableSet_Icc
           rwa [hpre] at this
-        have hae1 := hmp'.quasiMeasurePreserving.ae (Measure.ae_mono
+        have hae1 := hmp'.quasiMeasurePreserving.ae (ae_mono
           (Measure.restrict_mono (Icc_subset_Icc_left ht) le_rfl) (restrictL2_ae_eq s u))
-        have hae2 := hmp'.quasiMeasurePreserving.ae (Measure.ae_mono
+        have hae2 := hmp'.quasiMeasurePreserving.ae (ae_mono
           (Measure.restrict_mono (fun r hr ↦ ht.trans hr.1) le_rfl) (concatL2_ae_eq ht v w))
         have hpos : ∀ᵐ r ∂l2MuFin (s - t), r ≠ 0 := ae_restrict_of_ae (ae_iff.mpr (by simp))
         filter_upwards [hae1, hae2, hpos, ae_restrict_mem measurableSet_Icc] with r h1 h2 hne hr
         have hr_pos : 0 < r := lt_of_le_of_ne hr.1 (Ne.symm hne)
-        rw [h1, h2, if_neg (by linarith : ¬ t + r ≤ t)]
+        rw [h1, h2, ite_eq_right (by linarith : ¬ t + r ≤ t)]
         simp
       rw [h_lhs, h_mid] at hadd
       dsimp only [mildStateAt] at hadd ⊢
       rw [hadd, mildForcedAt_ae_congr sys hsr le_rfl h_sh]
-    have hus : u s = w (s - t) := by rw [hs, if_neg (not_le_of_gt hst)]
+    have hus : u s = w (s - t) := by rw [hs, ite_eq_right (not_le_of_gt hst)]
     simp only [g_u, g_w, hstate, hus]
   have hi1 : IntegrableOn g_u (Icc 0 t) := (finLqrCost_integrable prob ht x₀ v).congr hgu_eq_gv.symm
   have hi2 : IntegrableOn g_u (Ioi t) := by
@@ -1728,12 +1783,13 @@ private lemma concatL2_cost_split (prob : InfDimLQRProblem H U Y) {t : ℝ} (ht 
     Set.disjoint_left.mpr fun _ h1 h2 ↦ not_lt_of_ge h1.2 h2
   refine ⟨by rw [hunion]; exact hi1.union hi2, ?_⟩
   dsimp only [infLqrCost, finLqrCost]
-  rw [hunion, setIntegral_union hdisj measurableSet_Ioi hi1 hi2,
+  conv_lhs => rw [hunion]
+  rw [setIntegral_union hdisj measurableSet_Ioi hi1 hi2,
     integral_congr_ae hgu_eq_gv, integral_congr_ae hgu_eq_gw,
-    hmp.integral_comp' g_w,
-    setIntegral_congr_set (Ioc_ae_eq_Icc (α := ℝ) (μ := volume)),
-    setIntegral_congr_set (Ioi_ae_eq_Ici (α := ℝ) (μ := volume)).symm,
-    intervalIntegral.integral_of_le ht]
+    hmp.integral_comp (measurableEmbedding_subRight t) g_w,
+    setIntegral_congr_set (Ioi_ae_eq_Ici (α := ℝ) (μ := volume)),
+    intervalIntegral.integral_of_le ht,
+    setIntegral_congr_set (Ioc_ae_eq_Icc (α := ℝ) (μ := volume))]
 
 /-- **Constructive infinite-horizon `C₀`-semigroup LQR value operator, optimal control operator,
 and closed-loop trajectory** (without assuming `P_∞` exists!):
@@ -1794,7 +1850,7 @@ theorem infDimLQR_value_and_dpp (prob : InfDimLQRProblem H U Y)
       · rw [dist_comm]; exact this S₂ hS₂ S₁ hS₁ (le_of_not_ge h12)
       have h1_nn : 0 ≤ S₁ := (le_max_right T₀ 0).trans hS₁
       have h2_nn : 0 ≤ S₂ := h1_nn.trans h12
-      simp only [uExt, dif_pos h1_nn, dif_pos h2_nn]
+      simp only [uExt, dite_eq_left h1_nn, dite_eq_left h2_nn]
       rw [dist_comm, dist_eq_norm]
       have hbd := finLqrControl_cauchy_sq_le prob h1_nn h12 x₀
       have hgap : inner ℝ x₀ (finLqrRiccatiOp prob S₂ x₀) -
@@ -1818,7 +1874,7 @@ theorem infDimLQR_value_and_dpp (prob : InfDimLQRProblem H U Y)
   have hrawK_norm : ∀ x₀ : H, ‖rawK x₀‖ ≤ Real.sqrt (C_opt / prob.rCoerc) * ‖x₀‖ := fun x₀ ↦ by
     refine le_of_tendsto (hrawK x₀).norm ?_
     filter_upwards [eventually_ge_atTop (0 : ℝ)] with T hT
-    simp only [uExt, dif_pos hT, LinearIsometry.norm_map]
+    simp only [uExt, dite_eq_left hT, LinearIsometry.norm_map]
     have hsq : ‖finLqrControlOp prob hT x₀‖ ^ 2 ≤
         (Real.sqrt (C_opt / prob.rCoerc) * ‖x₀‖) ^ 2 := by
       have h1 : prob.rCoerc * ‖finLqrControlOp prob hT x₀‖ ^ 2 ≤
@@ -1862,12 +1918,12 @@ theorem infDimLQR_value_and_dpp (prob : InfDimLQRProblem H U Y)
       refine le_of_tendsto htend ?_
       filter_upwards [eventually_ge_atTop T₀] with T hT
       have hT_nn : 0 ≤ T := hT₀.trans hT
-      have hsub_t : l2MuFin T₀ ≤ l2MuInf := Measure.restrict_mono (fun _ h ↦ h.1) le_rfl
+      have hsub_t : l2MuFin T₀ ≤ l2MuInf := Measure.restrict_mono Icc_subset_Ici_self le_rfl
       have hae : (uExt T x₀ : ℝ → U) =ᵐ[l2MuFin T₀] (finLqrControlOp prob hT_nn x₀ : ℝ → U) := by
-        simp only [uExt, dif_pos hT_nn]
-        filter_upwards [Measure.ae_mono hsub_t (extendZeroL2_ae_eq T _),
+        simp only [uExt, dite_eq_left hT_nn]
+        filter_upwards [ae_mono hsub_t (extendZeroL2_ae_eq T (finLqrControlOp prob hT_nn x₀)),
           ae_restrict_mem measurableSet_Icc] with s hs hm
-        rw [hs, Set.indicator_of_mem ⟨hm.1, hm.2.trans hT⟩]
+        rw [hs, Set.indicator_of_mem (show s ∈ Icc 0 T from ⟨hm.1, hm.2.trans hT⟩)]
       rw [finLqrCost_ae_congr prob hT₀ x₀ hae]
       calc finLqrCost prob T₀ x₀ (finLqrControlOp prob hT_nn x₀)
           ≤ finLqrCost prob T x₀ (finLqrControlOp prob hT_nn x₀) :=
@@ -1877,7 +1933,10 @@ theorem infDimLQR_value_and_dpp (prob : InfDimLQRProblem H U Y)
     obtain ⟨hint, hle⟩ := infLqrCost_integrable_and_le_of_fin_le prob x₀ (K_inf x₀)
       (hP_psd.2 x₀) hfin_le
     have hge : inner ℝ x₀ (P_inf x₀) ≤ infLqrCost prob x₀ (K_inf x₀) := by
-      refine ge_of_tendsto (tendsto_const_nhds.inner (hP_lim x₀)) ?_
+      have hlim_in : Tendsto (fun T ↦ inner ℝ x₀ (finLqrRiccatiOp prob T x₀))
+          atTop (𝓝 (inner ℝ x₀ (P_inf x₀))) :=
+        ((innerSL ℝ x₀).continuous.tendsto (P_inf x₀)).comp (hP_lim x₀)
+      refine le_of_tendsto hlim_in ?_
       filter_upwards [eventually_ge_atTop (0 : ℝ)] with T hT
       have h1 := finLqrRiccatiOp_le_cost prob hT x₀ (restrictL2 T (K_inf x₀))
       have hnn : 0 ≤ prob.rCoerc *
@@ -1911,17 +1970,19 @@ theorem infDimLQR_value_and_dpp (prob : InfDimLQRProblem H U Y)
       have hnorm_le : ‖restrictL2 T₀ (u - uExt T x₀)‖ ^ 2 ≤
           ‖restrictL2 T u - finLqrControlOp prob hT_nn x₀‖ ^ 2 := by
         rw [← real_inner_self_eq_norm_sq, ← real_inner_self_eq_norm_sq, L2.inner_def, L2.inner_def]
-        have hsub_t : l2MuFin T₀ ≤ l2MuInf := Measure.restrict_mono (fun _ h ↦ h.1) le_rfl
-        have hsub_T : l2MuFin T ≤ l2MuInf := Measure.restrict_mono (fun _ h ↦ h.1) le_rfl
+        have hsub_t : l2MuFin T₀ ≤ l2MuInf := Measure.restrict_mono Icc_subset_Ici_self le_rfl
+        have hsub_T : l2MuFin T ≤ l2MuInf := Measure.restrict_mono Icc_subset_Ici_self le_rfl
         have hae1 : (fun s ↦ inner ℝ ((restrictL2 T₀ (u - uExt T x₀)) s)
             ((restrictL2 T₀ (u - uExt T x₀)) s)) =ᵐ[l2MuFin T₀]
             (fun s ↦ ‖u s - finLqrControlOp prob hT_nn x₀ s‖ ^ 2) := by
-          simp only [uExt, dif_pos hT_nn]
-          filter_upwards [restrictL2_ae_eq T₀ (u - extendZeroL2 T _),
-            Measure.ae_mono hsub_t (Lp.coeFn_sub u (extendZeroL2 T _)),
-            Measure.ae_mono hsub_t (extendZeroL2_ae_eq T _),
+          simp only [uExt, dite_eq_left hT_nn]
+          let uT := finLqrControlOp prob hT_nn x₀
+          filter_upwards [restrictL2_ae_eq T₀ (u - extendZeroL2 T uT),
+            ae_mono hsub_t (Lp.coeFn_sub u (extendZeroL2 T uT)),
+            ae_mono hsub_t (extendZeroL2_ae_eq T uT),
             ae_restrict_mem measurableSet_Icc] with s h1 h2 h3 hm
-          rw [h1, h2, Pi.sub_apply, h3, Set.indicator_of_mem ⟨hm.1, hm.2.trans hT⟩,
+          rw [h1, h2, Pi.sub_apply, h3,
+            Set.indicator_of_mem (show s ∈ Icc 0 T from ⟨hm.1, hm.2.trans hT⟩),
             real_inner_self_eq_norm_sq]
         have hae2 : (fun s ↦ inner ℝ ((restrictL2 T u - finLqrControlOp prob hT_nn x₀) s)
             ((restrictL2 T u - finLqrControlOp prob hT_nn x₀) s)) =ᵐ[l2MuFin T]
@@ -1931,7 +1992,7 @@ theorem infDimLQR_value_and_dpp (prob : InfDimLQRProblem H U Y)
         rw [integral_congr_ae hae1, integral_congr_ae hae2]
         have hiT : IntegrableOn (fun s ↦ ‖u s - finLqrControlOp prob hT_nn x₀ s‖ ^ 2)
             (Icc 0 T) :=
-          (Lp.memLp (restrictL2 T u - finLqrControlOp prob hT_nn x₀)).integrable_sq.congr
+          (Lp.memLp (restrictL2 T u - finLqrControlOp prob hT_nn x₀)).norm.integrable_sq.congr
             (by filter_upwards [hae2] with s hs; rwa [real_inner_self_eq_norm_sq] at hs)
         exact setIntegral_mono_set hiT (Eventually.of_forall fun _ ↦ sq_nonneg _)
           (Eventually.of_forall fun _ hs ↦ ⟨hs.1, hs.2.trans hT⟩)
@@ -1947,7 +2008,7 @@ theorem infDimLQR_value_and_dpp (prob : InfDimLQRProblem H U Y)
             (Icc 0 (n : ℝ)).indicator (fun r ↦ ‖(u - K_inf x₀) r‖ ^ 2) s := fun n ↦ by
         rw [← real_inner_self_eq_norm_sq, L2.inner_def,
           integral_indicator measurableSet_Icc, Measure.restrict_restrict measurableSet_Icc,
-          inter_eq_left.mpr (fun _ ht ↦ ht.1)]
+          inter_eq_self_of_subset_left (fun _ ht ↦ ht.1)]
         refine integral_congr_ae ?_
         filter_upwards [restrictL2_ae_eq (n : ℝ) (u - K_inf x₀)] with s hs
         rw [hs, real_inner_self_eq_norm_sq]
@@ -1957,9 +2018,9 @@ theorem infDimLQR_value_and_dpp (prob : InfDimLQRProblem H U Y)
           (fun s ↦ ‖(u - K_inf x₀) s‖ ^ 2) := funext fun s ↦ real_inner_self_eq_norm_sq _
       rw [hcongr_rhs]
       refine tendsto_integral_of_dominated_convergence (fun s ↦ ‖(u - K_inf x₀) s‖ ^ 2)
-        (fun n ↦ (Lp.memLp (u - K_inf x₀)).integrable_sq.aestronglyMeasurable.indicator
+        (fun n ↦ (Lp.memLp (u - K_inf x₀)).norm.integrable_sq.aestronglyMeasurable.indicator
           measurableSet_Icc)
-        (Lp.memLp (u - K_inf x₀)).integrable_sq
+        (Lp.memLp (u - K_inf x₀)).norm.integrable_sq
         (fun n ↦ Eventually.of_forall fun s ↦ by
           by_cases hs : s ∈ Icc 0 (n : ℝ) <;> simp [hs, Real.norm_of_nonneg (sq_nonneg _)])
         ?_
@@ -1967,7 +2028,8 @@ theorem infDimLQR_value_and_dpp (prob : InfDimLQRProblem H U Y)
       obtain ⟨N, hN⟩ := exists_nat_ge s
       refine tendsto_const_nhds.congr' ?_
       filter_upwards [eventually_ge_atTop N] with n hn
-      simp [Set.indicator_of_mem ⟨hs, hN.trans (Nat.cast_le.mpr hn)⟩]
+      simp [Set.indicator_of_mem
+        (show s ∈ Icc 0 (n : ℝ) from ⟨hs, hN.trans (Nat.cast_le.mpr hn)⟩)]
     exact le_of_tendsto (tendsto_const_nhds.add (hnorm_lim.const_mul prob.rCoerc))
       (Eventually.of_forall fun n ↦ hfin_opt (n : ℝ) (Nat.cast_nonneg n))
   -- Exact Bellman DPP and shift invariance.
@@ -1996,33 +2058,35 @@ theorem infDimLQR_value_and_dpp (prob : InfDimLQRProblem H U Y)
     -- Split `u_star = concatL2 ht v (shiftL2 ht u_star)`.
     have hu_eq_cat : u_star = concatL2 ht v (shiftL2 ht u_star) := by
       apply Lp.ext
-      have hsub_t : l2MuFin t ≤ l2MuInf := Measure.restrict_mono (fun _ h ↦ h.1) le_rfl
+      have hsub_t : l2MuFin t ≤ l2MuInf := Measure.restrict_mono Icc_subset_Ici_self le_rfl
       have hmp : MeasurePreserving (fun s : ℝ ↦ s - t) (volume.restrict (Ioi t))
           (volume.restrict (Ioi 0)) := by
         have hpre : (fun s : ℝ ↦ s - t) ⁻¹' Ioi 0 = Ioi t := by
           ext s; simp only [mem_preimage, mem_Ioi]; exact ⟨fun h ↦ by linarith, fun h ↦ by linarith⟩
-        have := (Measure.measurePreserving_sub_right (volume : Measure ℝ) t).restrict_preimage
+        have := (measurePreserving_sub_right (volume : Measure ℝ) t).restrict_preimage
           (s := Ioi 0) measurableSet_Ioi
         rwa [hpre] at this
       have h1 : (concatL2 ht v (shiftL2 ht u_star) : ℝ → U) =ᵐ[l2MuFin t] (u_star : ℝ → U) := by
-        filter_upwards [Measure.ae_mono hsub_t (concatL2_ae_eq ht v (shiftL2 ht u_star)),
+        filter_upwards [ae_mono hsub_t (concatL2_ae_eq ht v (shiftL2 ht u_star)),
           restrictL2_ae_eq t u_star, ae_restrict_mem measurableSet_Icc] with s hs hr hm
-        rw [hs, if_pos hm.2, hr]
+        rw [hs, ite_eq_left hm.2, hr]
       have h2 : (concatL2 ht v (shiftL2 ht u_star) : ℝ → U) =ᵐ[volume.restrict (Ioi t)]
           (u_star : ℝ → U) := by
-        have hsh := hmp.quasiMeasurePreserving.ae (Measure.ae_mono
+        have hsh := hmp.quasiMeasurePreserving.ae (ae_mono
           (Measure.restrict_mono Ioi_subset_Ici_self le_rfl) (shiftL2_ae_eq ht u_star))
-        filter_upwards [Measure.ae_mono (Measure.restrict_mono (fun s hs ↦ ht.trans hs.le) le_rfl)
+        filter_upwards [ae_mono (Measure.restrict_mono
+          (Ioi_subset_Ici_self.trans (Ici_subset_Ici.mpr ht)) le_rfl)
           (concatL2_ae_eq ht v (shiftL2 ht u_star)), hsh, ae_restrict_mem measurableSet_Ioi]
           with s hs hshs hst
-        rw [hs, if_neg (not_le_of_gt hst), hshs]
+        rw [hs, ite_eq_right (not_le_of_gt hst), hshs]
         congr 1; ring
       have hunion : Ici (0 : ℝ) = Icc 0 t ∪ Ioi t := by
         ext s; simp only [mem_Ici, mem_union, mem_Icc, mem_Ioi]
         constructor
         · intro hs; by_cases h : s ≤ t <;> [exact Or.inl ⟨hs, h⟩; exact Or.inr (lt_of_not_ge h)]
         · rintro (⟨hs, _⟩ | hs) <;> linarith
-      rw [l2MuInf, hunion, EventuallyEq, ae_restrict_union_iff]
+      change (u_star : ℝ → U) =ᵐ[volume.restrict (Ici 0)] _
+      rw [hunion, EventuallyEq, ae_restrict_union_iff]
       exact ⟨h1.symm, h2.symm⟩
     have hshift_int : IntegrableOn (fun r ↦
         ‖prob.C (mildStateAt sys x_t (shiftL2 ht u_star) r)‖ ^ 2 +
@@ -2031,14 +2095,14 @@ theorem infDimLQR_value_and_dpp (prob : InfDimLQRProblem H U Y)
           (volume.restrict (Ioi t)) := by
         have hpre : (fun r : ℝ ↦ t + r) ⁻¹' Ioi t = Ioi 0 := by
           ext r; simp only [mem_preimage, mem_Ioi]; exact ⟨fun h ↦ by linarith, fun h ↦ by linarith⟩
-        have := (Measure.measurePreserving_add_left (volume : Measure ℝ) t).restrict_preimage
+        have := (measurePreserving_add_left (volume : Measure ℝ) t).restrict_preimage
           (s := Ioi t) measurableSet_Ioi
         rwa [hpre] at this
       have hcomp := (hmp.integrable_comp_emb (measurableEmbedding_addLeft t)).mpr
         ((hatt x₀).1.mono_set (fun s hs ↦ ht.trans hs.le))
       rw [integrableOn_Ici_iff_integrableOn_Ioi]
       refine hcomp.congr ?_
-      filter_upwards [Measure.ae_mono (Measure.restrict_mono Ioi_subset_Ici_self le_rfl)
+      filter_upwards [ae_mono (Measure.restrict_mono Ioi_subset_Ici_self le_rfl)
         (shiftL2_ae_eq ht u_star), ae_restrict_mem measurableSet_Ioi] with r hr hr0
       have hst_eq : mildStateAt sys x₀ u_star (t + r) =
           mildStateAt sys x_t (shiftL2 ht u_star) r := by
@@ -2046,12 +2110,12 @@ theorem infDimLQR_value_and_dpp (prob : InfDimLQRProblem H U Y)
         have hl : mildStateAt sys x₀ (restrictL2 (t + r) u_star) (t + r) =
             mildStateAt sys x₀ u_star (t + r) := by
           dsimp only [mildStateAt]
-          rw [mildForcedAt_ae_congr sys (by linarith) le_rfl (restrictL2_ae_eq (t + r) u_star)]
+          rw [mildForcedAt_ae_congr sys (by linarith [mem_Ioi.mp hr0]) le_rfl
+            (restrictL2_ae_eq (t + r) u_star)]
         have hm : mildStateAt sys x₀ (restrictL2 (t + r) u_star) t = x_t := by
           dsimp only [mildStateAt, x_t]
-          rw [mildForcedAt_ae_congr sys ht (by linarith)
-            (Measure.ae_mono (Measure.restrict_mono (Icc_subset_Icc_right (by linarith)) le_rfl)
-              (restrictL2_ae_eq (t + r) u_star))]
+          rw [mildForcedAt_ae_congr sys ht (le_add_of_nonneg_right hr0.out.le)
+            (restrictL2_ae_eq (t + r) u_star)]
         have hsh_r : (fun q ↦ (restrictL2 (t + r) u_star) (t + q)) =ᵐ[l2MuFin r]
             (shiftL2 ht u_star : ℝ → U) := by
           have hmp' : MeasurePreserving (fun q : ℝ ↦ t + q) (l2MuFin r)
@@ -2059,19 +2123,21 @@ theorem infDimLQR_value_and_dpp (prob : InfDimLQRProblem H U Y)
             have hpre : (fun q : ℝ ↦ t + q) ⁻¹' Icc t (t + r) = Icc 0 r := by
               ext q; simp only [mem_preimage, mem_Icc]
               exact ⟨fun h ↦ ⟨by linarith, by linarith⟩, fun h ↦ ⟨by linarith, by linarith⟩⟩
-            have := (Measure.measurePreserving_add_left (volume : Measure ℝ) t).restrict_preimage
+            have := (measurePreserving_add_left (volume : Measure ℝ) t).restrict_preimage
               (s := Icc t (t + r)) measurableSet_Icc
             rwa [hpre] at this
-          have hae1 := hmp'.quasiMeasurePreserving.ae (Measure.ae_mono
+          have hae1 := hmp'.quasiMeasurePreserving.ae (ae_mono
             (Measure.restrict_mono (Icc_subset_Icc_left ht) le_rfl)
             (restrictL2_ae_eq (t + r) u_star))
-          have hsub_r : l2MuFin r ≤ l2MuInf := Measure.restrict_mono (fun _ h ↦ h.1) le_rfl
-          filter_upwards [hae1, Measure.ae_mono hsub_r (shiftL2_ae_eq ht u_star)] with q h1 h2
+          have hsub_r : l2MuFin r ≤ l2MuInf := Measure.restrict_mono Icc_subset_Ici_self le_rfl
+          filter_upwards [hae1, ae_mono hsub_r (shiftL2_ae_eq ht u_star)] with q h1 h2
           rw [h1, h2]
         rw [hl, hm] at hadd
         dsimp only [mildStateAt] at hadd ⊢
         rw [hadd, mildForcedAt_ae_congr sys hr0.le le_rfl hsh_r]
-      simp only [Function.comp_apply, hst_eq, hr]
+      dsimp only [Function.comp_apply]
+      rw [hr, show mildStateAt sys x₀ (K_inf x₀) (t + r) =
+        mildStateAt sys x₀ u_star (t + r) from rfl, hst_eq]
     have hsplit_star := concatL2_cost_split prob ht x₀ v (shiftL2 ht u_star)
       (by rw [hx_t_eq]; exact hshift_int)
     rw [← hu_eq_cat, (hatt x₀).2, hx_t_eq,
@@ -2118,7 +2184,7 @@ lemma infDimLQR_polarized_dpp (prob : InfDimLQRProblem H U Y)
       IntegrableOn (fun s ↦ ‖prob.C (mildStateAt prob.toInfDimLTISystem x₀ u s)‖ ^ 2 +
         inner ℝ (u s) (prob.R (u s))) (Ici 0) →
       inner ℝ x₀ (P_inf x₀) + prob.rCoerc * ‖u - K_inf x₀‖ ^ 2 ≤ infLqrCost prob x₀ u)
-    (hdpp : ∀ (x₀ : H) {t : ℝ} (ht : 0 ≤ t),
+    (hdpp : ∀ (x₀ : H) {t : ℝ} (_ht : 0 ≤ t),
       inner ℝ x₀ (P_inf x₀) =
         finLqrCost prob t x₀ (K_inf x₀) +
           inner ℝ (mildStateAt prob.toInfDimLTISystem x₀ (K_inf x₀) t)
@@ -2140,7 +2206,8 @@ lemma infDimLQR_polarized_dpp (prob : InfDimLQRProblem H U Y)
   have hcost_v_eq : finLqrCost prob t z v = finLqrCost prob t z (K_inf z) :=
     finLqrCost_ae_congr prob ht z (restrictL2_ae_eq t (K_inf z))
   have hP_sym : ∀ a b : H, inner ℝ a (P_inf b) = inner ℝ b (P_inf a) := fun a b ↦ by
-    rw [real_inner_comm b, ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp hP_sa a b]
+    exact (ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp hP_sa a b).symm.trans
+      (real_inner_comm _ _)
   let a : ℝ :=
     (∫ s in (0 : ℝ)..t, ‖prob.C (prob.T.op s y)‖ ^ 2) +
     inner ℝ (prob.T.op t y) (P_inf (prob.T.op t y)) -
@@ -2173,7 +2240,7 @@ lemma infDimLQR_polarized_dpp (prob : InfDimLQRProblem H U Y)
         ε ^ 2 * ‖prob.C (prob.T.op s y)‖ ^ 2 := fun s hs ↦ by
       rw [hx_ε_eq s, map_add, map_smul, norm_add_sq_real, norm_smul, mul_pow,
         Real.norm_eq_abs, sq_abs, real_inner_smul_right,
-        real_inner_comm (prob.C (x_zv s)), hx_eq s hs]
+        real_inner_comm (prob.C (prob.T.op s y)), hx_eq s hs]
       ring
     have hi1 : IntervalIntegrable
         (fun s ↦ ‖prob.C (x_zv s)‖ ^ 2 + inner ℝ (v s) (prob.R (v s))) volume 0 t :=
@@ -2185,7 +2252,7 @@ lemma infDimLQR_polarized_dpp (prob : InfDimLQRProblem H U Y)
         (prob.C.continuous.comp_continuousOn
           (((prob.T.strong_continuous z).mono Icc_subset_Ici_self).add
             (mildForcedAt_continuousOn sys v)))
-      exact hc.congr fun s hs ↦ by rw [hx_eq s hs]
+      exact hc.congr fun s hs ↦ by dsimp only; rw [hx_eq s hs]
     have hi2 : IntervalIntegrable
         (fun s ↦ 2 * ε * inner ℝ (prob.C (prob.T.op s y)) (prob.C (x_z s))) volume 0 t :=
       ((hcont_y.inner hcont_z).const_mul (2 * ε)).intervalIntegrable_of_Icc ht
@@ -2216,6 +2283,7 @@ lemma infDimLQR_polarized_dpp (prob : InfDimLQRProblem H U Y)
   dsimp only [a, b]
   linarith [h0, hcost_exp, hcost_v_eq, hP_exp_l, hP_exp_r, hbase]
 
+set_option maxHeartbeats 1600000 in -- feedback synthesis elaboration on L²(0, ∞; U)
 /-- **Exact optimal feedback synthesis `u*(t) = -R⁻¹ B† P_∞ x*(t)`** (Curtain–Zwart Thm. 6.2.7 /
 BDDM Part II Ch. 2): derived directly from the first variation + Fubini + `infDimLQR_polarized_dpp`
 without assuming `P_∞` or `u* = -R⁻¹ B† P_∞ x*`! -/
@@ -2260,13 +2328,11 @@ theorem infDimLQR_feedback_synthesis (prob : InfDimLQRProblem H U Y)
       dsimp only [x_star, mildStateAt]
       rw [mildForcedAt_ae_congr sys hs.1 hs.2 (restrictL2_ae_eq (t₀ + 1) (K_inf x₀))]
     have hc' : ContinuousWithinAt x_star (Icc 0 (t₀ + 1)) t₀ :=
-      (hc.congr hcongr) t₀ ⟨ht₀, by linarith⟩
+      (hc.congr hcongr.symm) t₀ ⟨ht₀, by linarith⟩
     refine hc'.mono_of_mem_nhdsWithin ?_
-    exact nhdsWithin_le_nhds (Iio_mem_nhds (by linarith : t₀ < t₀ + 1)) |>.trans
-      (by
-        filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds (Iio_mem_nhds (by linarith))]
-          with s hs1 hs2
-        exact ⟨hs1, hs2.le⟩)
+    filter_upwards [self_mem_nhdsWithin,
+      nhdsWithin_le_nhds (Iio_mem_nhds (by linarith : t₀ < t₀ + 1))] with s hs1 hs2
+    exact ⟨hs1, hs2.le⟩
   have hu_cont : ContinuousOn u_fb (Ici 0) :=
     (prob.Rinv.continuous.comp_continuousOn
       (prob.B.adjoint.continuous.comp_continuousOn
@@ -2274,7 +2340,8 @@ theorem infDimLQR_feedback_synthesis (prob : InfDimLQRProblem H U Y)
   have hR_sym : ∀ a b : U, inner ℝ (prob.R a) b = inner ℝ a (prob.R b) :=
     ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp prob.hR_sa
   have hP_sym : ∀ a b : H, inner ℝ a (P_inf b) = inner ℝ b (P_inf a) := fun a b ↦ by
-    rw [real_inner_comm b, ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp hP_sa a b]
+    exact (ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp hP_sa a b).symm.trans
+      (real_inner_comm _ _)
   have hfb_fin : ∀ t : ℝ, 0 ≤ t → (K_inf x₀ : ℝ → U) =ᵐ[l2MuFin t] u_fb := fun t ht ↦ by
     let v : Lp U 2 (l2MuFin t) := restrictL2 t (K_inf x₀)
     have hx_v_eq : ∀ s ∈ Icc 0 t, mildStateAt sys x₀ v s = x_star s := fun s hs ↦ by
@@ -2324,15 +2391,16 @@ theorem infDimLQR_feedback_synthesis (prob : InfDimLQRProblem H U Y)
             ε ^ 2 * (‖prob.C (mildForcedAt sys δu s)‖ ^ 2 + inner ℝ (δu s) (prob.R (δu s))) := by
           filter_upwards [Lp.coeFn_add v (ε • δu), Lp.coeFn_smul ε δu,
             ae_restrict_mem measurableSet_Icc] with s hadd hsm hs
-          have hvs : v_ε s = v s + ε • δu s := by dsimp only [v_ε]; rw [hadd, Pi.add_apply, hsm]
+          have hvs : v_ε s = v s + ε • δu s := by
+            dsimp only [v_ε]; rw [hadd, Pi.add_apply, hsm]; rfl
           rw [hstate_ε s hs, hvs, map_add, map_smul, map_add, map_smul,
             norm_add_sq_real, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs,
             real_inner_smul_right,
             inner_add_left, inner_add_right, inner_add_right,
             real_inner_smul_left, real_inner_smul_right,
             real_inner_smul_left, real_inner_smul_right,
-            hR_sym (δu s) (v s)]
-          ring
+            ← hR_sym (δu s) (v s), real_inner_comm (prob.R (δu s)) (v s)]
+          change _ = _; ring
         have hi1 : Integrable (fun s ↦
             ‖prob.C (x_star s)‖ ^ 2 + inner ℝ (v s) (prob.R (v s))) (l2MuFin t) :=
           (finLqrCost_integrable prob ht x₀ v).congr (by
@@ -2341,7 +2409,7 @@ theorem infDimLQR_feedback_synthesis (prob : InfDimLQRProblem H U Y)
         have hi3 : Integrable (fun s ↦
             ‖prob.C (mildForcedAt sys δu s)‖ ^ 2 + inner ℝ (δu s) (prob.R (δu s))) (l2MuFin t) :=
           (finLqrCost_integrable prob ht 0 δu).congr (by
-            filter_upwards with s; simp [mildStateAt])
+            filter_upwards with s; simp [mildStateAt]; rfl)
         have hi2 : Integrable (fun s ↦
             inner ℝ (prob.C (x_star s)) (prob.C (mildForcedAt sys δu s)) +
               inner ℝ (v s) (prob.R (δu s))) (l2MuFin t) := by
@@ -2360,8 +2428,11 @@ theorem infDimLQR_feedback_synthesis (prob : InfDimLQRProblem H U Y)
         rw [intervalIntegral.integral_of_le ht,
           setIntegral_congr_set (Ioc_ae_eq_Icc (α := ℝ) (μ := volume)),
           integral_congr_ae hpt,
-          integral_add (hi1.add (hi2.const_mul _)) (hi3.const_mul _),
-          integral_add hi1 (hi2.const_mul _),
+          integral_add (f := fun s ↦ (‖prob.C (x_star s)‖ ^ 2 + inner ℝ (v s) (prob.R (v s))) +
+            (2 * ε) * (inner ℝ (prob.C (x_star s)) (prob.C (mildForcedAt sys δu s)) +
+              inner ℝ (v s) (prob.R (δu s))))
+            (hi1.add (hi2.const_mul (2 * ε))) (hi3.const_mul (ε ^ 2)),
+          integral_add hi1 (hi2.const_mul (2 * ε)),
           integral_const_mul, integral_const_mul,
           intervalIntegral.integral_of_le ht,
           setIntegral_congr_set (Ioc_ae_eq_Icc (α := ℝ) (μ := volume)),
@@ -2376,7 +2447,7 @@ theorem infDimLQR_feedback_synthesis (prob : InfDimLQRProblem H U Y)
           rw [hx_v_eq s hs]
         · congr 1
           refine integral_congr_ae ?_
-          filter_upwards with s; simp [mildStateAt]
+          filter_upwards with s; simp [mildStateAt]; rfl
       have hP_exp : inner ℝ x_εt (P_inf x_εt) =
           inner ℝ (x_star t) (P_inf (x_star t)) +
           2 * ε * inner ℝ (mildForcedAt sys δu t) (P_inf (x_star t)) +
@@ -2414,9 +2485,9 @@ theorem infDimLQR_feedback_synthesis (prob : InfDimLQRProblem H U Y)
         have hTB : AEStronglyMeasurable
             (fun p : ℝ × ℝ ↦ prob.C (sys.T.op (max (p.1 - p.2) 0) (sys.B (δu p.2))))
             (μ.prod μ) :=
-          (prob.C.continuous.comp (continuous_c0Semigroup_max sys.T)).comp_aestronglyMeasurable
-            (((continuous_fst.sub continuous_snd).max continuous_const).aestronglyMeasurable
-              |>.prodMk hBu)
+          (prob.C.continuous.comp
+            (continuous_c0Semigroup_max sys.T)).comp_aestronglyMeasurable
+            ((continuous_fst.sub continuous_snd).aestronglyMeasurable.prodMk hBu)
         have hind : Function.uncurry F = Set.indicator {p : ℝ × ℝ | p.2 ≤ p.1}
             (fun p : ℝ × ℝ ↦ inner ℝ (prob.C (x_star p.1))
               (prob.C (sys.T.op (max (p.1 - p.2) 0) (sys.B (δu p.2))))) := by
@@ -2429,19 +2500,37 @@ theorem infDimLQR_feedback_synthesis (prob : InfDimLQRProblem H U Y)
         have h2 : Integrable (fun r ↦ ‖prob.C‖ * semigroupBoundOn sys.T t * ‖sys.B‖ * ‖δu r‖) μ :=
           (((Lp.memLp δu).integrable one_le_two).norm).const_mul _
         refine (h1.mul_prod h2).mono' hF_meas ?_
-        filter_upwards [ae_restrict_mem (measurableSet_Icc.prod measurableSet_Icc)] with p hp
+        have hpr : (μ.prod μ) = (volume.prod volume).restrict (Icc 0 t ×ˢ Icc 0 t) :=
+          Measure.prod_restrict _ _
+        filter_upwards [hpr ▸ ae_restrict_mem (measurableSet_Icc.prod measurableSet_Icc)] with p hp
         dsimp only [Function.uncurry, F]
         split_ifs with hle
         · have hmax : max (p.1 - p.2) 0 ≤ t := max_le (by linarith [hp.1.2, hp.2.1]) ht
-          have hbd := (abs_real_inner_le_norm _ _).trans
-            (mul_le_mul_of_nonneg_left
-              ((prob.C.le_opNorm _).trans (mul_le_mul_of_nonneg_left
-                (((sys.T.op _).le_opNorm _).trans (mul_le_mul
-                  (semigroup_op_norm_le_boundOn sys.T (le_max_right _ _) hmax)
-                  (sys.B.le_opNorm _) (norm_nonneg _) hM_nn))
-                (norm_nonneg _)))
-              (norm_nonneg _))
-          rw [Real.norm_eq_abs]; exact hbd.trans_eq (by ring)
+          have hbd :
+              |inner ℝ (prob.C (x_star p.1))
+                  (prob.C (sys.T.op (max (p.1 - p.2) 0) (sys.B (δu p.2))))| ≤
+              ‖prob.C (x_star p.1)‖ *
+                (‖prob.C‖ * semigroupBoundOn sys.T t * ‖sys.B‖ * ‖δu p.2‖) := by
+            calc |inner ℝ (prob.C (x_star p.1))
+                    (prob.C (sys.T.op (max (p.1 - p.2) 0) (sys.B (δu p.2))))|
+                ≤ ‖prob.C (x_star p.1)‖ *
+                    ‖prob.C (sys.T.op (max (p.1 - p.2) 0) (sys.B (δu p.2)))‖ :=
+                    abs_real_inner_le_norm _ _
+              _ ≤ ‖prob.C (x_star p.1)‖ *
+                    (‖prob.C‖ * ‖sys.T.op (max (p.1 - p.2) 0) (sys.B (δu p.2))‖) :=
+                    mul_le_mul_of_nonneg_left (prob.C.le_opNorm _) (norm_nonneg _)
+              _ ≤ ‖prob.C (x_star p.1)‖ *
+                    (‖prob.C‖ * (semigroupBoundOn sys.T t * (‖sys.B‖ * ‖δu p.2‖))) :=
+                    mul_le_mul_of_nonneg_left
+                      (mul_le_mul_of_nonneg_left
+                        (((sys.T.op _).le_opNorm _).trans (mul_le_mul
+                          (semigroup_op_norm_le_boundOn sys.T (le_max_right _ _) hmax)
+                          (sys.B.le_opNorm _) (norm_nonneg _) hM_nn))
+                        (norm_nonneg _))
+                      (norm_nonneg _)
+              _ = ‖prob.C (x_star p.1)‖ *
+                    (‖prob.C‖ * semigroupBoundOn sys.T t * ‖sys.B‖ * ‖δu p.2‖) := by ring
+          rw [Real.norm_eq_abs]; exact hbd
         · rw [norm_zero]; exact mul_nonneg (norm_nonneg _) (by positivity)
       have hinner_s : ∀ s ∈ Icc 0 t,
           inner ℝ (prob.C (x_star s)) (prob.C (mildForcedAt sys δu s)) = ∫ r, F s r ∂μ := by
@@ -2455,15 +2544,16 @@ theorem infDimLQR_feedback_synthesis (prob : InfDimLQRProblem H U Y)
         rw [intervalIntegral.integral_of_le hs.1,
           setIntegral_congr_set (Ioc_ae_eq_Icc (α := ℝ) (μ := volume)),
           ← prob.C.integral_comp_comm hi,
+          ← innerSL_apply_apply,
           ← (innerSL ℝ (prob.C (x_star s))).integral_comp_comm (prob.C.integrable_comp hi),
           ← integral_indicator measurableSet_Icc,
-          Measure.restrict_restrict measurableSet_Icc,
-          inter_eq_left.mpr (Icc_subset_Icc_right hs.2)]
-        refine integral_congr_ae ?_
-        filter_upwards [ae_restrict_mem measurableSet_Icc] with r hr
-        by_cases hrs : r ≤ s
-        · simp [F, hrs, Set.indicator_of_mem ⟨hr.1, hrs⟩, max_eq_left (sub_nonneg.mpr hrs)]
-        · simp [F, hrs, show r ∉ Icc 0 s from fun h ↦ hrs h.2]
+          ← integral_indicator measurableSet_Icc]
+        congr 1; ext r
+        by_cases hr : r ∈ Icc 0 t
+        · by_cases hrs : r ≤ s
+          · simp [F, hr, hrs, Set.indicator_of_mem (show r ∈ Icc 0 s from ⟨hr.1, hrs⟩)]
+          · simp [F, hr, hrs, show r ∉ Icc 0 s from fun h ↦ hrs h.2]
+        · simp [hr, show r ∉ Icc 0 s from fun h ↦ hr ⟨h.1, h.2.trans hs.2⟩]
       have hterm_C : ∫ s in (0 : ℝ)..t,
             inner ℝ (prob.C (x_star s)) (prob.C (mildForcedAt sys δu s)) =
           ∫ r, (∫ s in r..t,
@@ -2478,27 +2568,28 @@ theorem infDimLQR_feedback_synthesis (prob : InfDimLQRProblem H U Y)
         rw [intervalIntegral.integral_of_le hr.2,
           setIntegral_congr_set (Ioc_ae_eq_Icc (α := ℝ) (μ := volume)),
           ← integral_indicator measurableSet_Icc,
-          Measure.restrict_restrict measurableSet_Icc,
-          inter_eq_left.mpr (Icc_subset_Icc_left hr.1)]
-        refine integral_congr_ae ?_
-        filter_upwards [ae_restrict_mem measurableSet_Icc] with s hs
-        by_cases hrs : r ≤ s
-        · simp [F, hrs, Set.indicator_of_mem ⟨hrs, hs.2⟩, max_eq_left (sub_nonneg.mpr hrs),
-            real_inner_comm]
-        · simp [F, hrs, show s ∉ Icc r t from fun h ↦ hrs h.1]
+          ← integral_indicator measurableSet_Icc]
+        congr 1; ext s
+        by_cases hs : s ∈ Icc 0 t
+        · by_cases hrs : r ≤ s
+          · simp [F, hs, hrs, Set.indicator_of_mem (show s ∈ Icc r t from ⟨hrs, hs.2⟩),
+              real_inner_comm]
+          · simp [F, hs, hrs, show s ∉ Icc r t from fun h ↦ hrs h.1]
+        · simp [hs, show s ∉ Icc r t from fun h ↦ hs ⟨hr.1.trans h.1, h.2⟩]
       have hterm_P : inner ℝ (mildForcedAt sys δu t) (P_inf (x_star t)) =
           ∫ r, inner ℝ (prob.T.op (t - r) (sys.B (δu r))) (P_inf (x_star t)) ∂μ := by
         have hi : Integrable (fun r ↦ sys.T.op (t - r) (sys.B (δu r))) μ :=
-          (integrableOn_forcedIntegrand sys le_rfl δu).congr_fun
-            (fun r hr ↦ by simp [max_eq_left (sub_nonneg.mpr hr.2)]) measurableSet_Icc
+          IntegrableOn.congr_fun (integrableOn_forcedIntegrand sys le_rfl δu)
+            (fun r hr ↦ by rw [max_eq_left (sub_nonneg.mpr hr.2)])
+            measurableSet_Icc
         dsimp only [mildForcedAt]
         rw [intervalIntegral.integral_of_le ht,
           setIntegral_congr_set (Ioc_ae_eq_Icc (α := ℝ) (μ := volume)),
-          real_inner_comm,
+          real_inner_comm, ← innerSL_apply_apply,
           ← (innerSL ℝ (P_inf (x_star t))).integral_comp_comm hi]
         refine integral_congr_ae ?_
         filter_upwards with r
-        simp [innerSL_apply, real_inner_comm]
+        simp only [innerSL_apply_apply, real_inner_comm]; rfl
       have hcostate_pt : ∀ r ∈ Icc 0 t,
           (∫ s in r..t,
             inner ℝ (prob.C (sys.T.op (s - r) (sys.B (δu r)))) (prob.C (x_star s))) +
@@ -2513,11 +2604,12 @@ theorem infDimLQR_feedback_synthesis (prob : InfDimLQRProblem H U Y)
           have hl : mildStateAt sys x₀ (restrictL2 (r + q) (K_inf x₀)) (r + q) =
               x_star (r + q) := by
             dsimp only [x_star, mildStateAt]
-            rw [mildForcedAt_ae_congr sys (by linarith) le_rfl (restrictL2_ae_eq (r + q) _)]
+            rw [mildForcedAt_ae_congr sys (add_nonneg hr.1 hq) le_rfl
+              (restrictL2_ae_eq (r + q) _)]
           have hm : mildStateAt sys x₀ (restrictL2 (r + q) (K_inf x₀)) r = x_star r := by
             dsimp only [x_star, mildStateAt]
-            rw [mildForcedAt_ae_congr sys hr.1 (by linarith)
-              (Measure.ae_mono (Measure.restrict_mono (Icc_subset_Icc_right (by linarith)) le_rfl)
+            rw [mildForcedAt_ae_congr sys hr.1 (le_add_of_nonneg_right hq)
+              (ae_mono (Measure.restrict_mono (Icc_subset_Icc_right (by linarith [hq])) le_rfl)
                 (restrictL2_ae_eq (r + q) _))]
           have hsh_q : (fun p ↦ (restrictL2 (r + q) (K_inf x₀)) (r + p)) =ᵐ[l2MuFin q]
               (shiftL2 hr.1 (K_inf x₀) : ℝ → U) := by
@@ -2526,14 +2618,14 @@ theorem infDimLQR_feedback_synthesis (prob : InfDimLQRProblem H U Y)
               have hpre : (fun p : ℝ ↦ r + p) ⁻¹' Icc r (r + q) = Icc 0 q := by
                 ext p; simp only [mem_preimage, mem_Icc]
                 exact ⟨fun h ↦ ⟨by linarith, by linarith⟩, fun h ↦ ⟨by linarith, by linarith⟩⟩
-              have := (Measure.measurePreserving_add_left (volume : Measure ℝ) r).restrict_preimage
+              have := (measurePreserving_add_left (volume : Measure ℝ) r).restrict_preimage
                 (s := Icc r (r + q)) measurableSet_Icc
               rwa [hpre] at this
-            have hae1 := hmp'.quasiMeasurePreserving.ae (Measure.ae_mono
+            have hae1 := hmp'.quasiMeasurePreserving.ae (ae_mono
               (Measure.restrict_mono (Icc_subset_Icc_left hr.1) le_rfl)
               (restrictL2_ae_eq (r + q) (K_inf x₀)))
-            have hsub_q : l2MuFin q ≤ l2MuInf := Measure.restrict_mono (fun _ h ↦ h.1) le_rfl
-            filter_upwards [hae1, Measure.ae_mono hsub_q (shiftL2_ae_eq hr.1 (K_inf x₀))]
+            have hsub_q : l2MuFin q ≤ l2MuInf := Measure.restrict_mono Icc_subset_Ici_self le_rfl
+            filter_upwards [hae1, ae_mono hsub_q (shiftL2_ae_eq hr.1 (K_inf x₀))]
               with p h1 h2
             rw [h1, h2]
           rw [hl, hm] at hadd
@@ -2554,8 +2646,9 @@ theorem infDimLQR_feedback_synthesis (prob : InfDimLQRProblem H U Y)
           rw [add_sub_cancel_left, hsh_x q hq.1]
         have htr : x_star t = mildStateAt sys (x_star r) (K_inf (x_star r)) (t - r) := by
           simpa [add_sub_cancel] using (hsh_x (t - r) (sub_nonneg.mpr hr.2)).symm
-        rw [hint_sh, htr, ← hpol, real_inner_comm, ContinuousLinearMap.adjoint_inner_right,
-          real_inner_comm]
+        rw [hint_sh, htr, ← hpol]
+        exact (ContinuousLinearMap.adjoint_inner_right prob.B (δu r)
+          (P_inf (x_star r))).symm.trans (real_inner_comm _ _)
       have hfoc_δ := hfoc δu
       have hi_C : IntervalIntegrable (fun s ↦
           inner ℝ (prob.C (x_star s)) (prob.C (mildForcedAt sys δu s))) volume 0 t :=
@@ -2574,21 +2667,22 @@ theorem infDimLQR_feedback_synthesis (prob : InfDimLQRProblem H U Y)
         rw [intervalIntegral.integral_of_le hr.2,
           setIntegral_congr_set (Ioc_ae_eq_Icc (α := ℝ) (μ := volume)),
           ← integral_indicator measurableSet_Icc,
-          Measure.restrict_restrict measurableSet_Icc,
-          inter_eq_left.mpr (Icc_subset_Icc_left hr.1)]
-        refine integral_congr_ae ?_
-        filter_upwards [ae_restrict_mem measurableSet_Icc] with s hs
-        by_cases hrs : r ≤ s
-        · simp [F, hrs, Set.indicator_of_mem ⟨hrs, hs.2⟩, max_eq_left (sub_nonneg.mpr hrs),
-            real_inner_comm]
-        · simp [F, hrs, show s ∉ Icc r t from fun h ↦ hrs h.1]
+          ← integral_indicator measurableSet_Icc]
+        congr 1; ext s
+        by_cases hs : s ∈ Icc 0 t
+        · by_cases hrs : r ≤ s
+          · simp [F, hs, hrs, Set.indicator_of_mem (show s ∈ Icc r t from ⟨hrs, hs.2⟩),
+              real_inner_comm]
+          · simp [F, hs, hrs, show s ∉ Icc r t from fun h ↦ hrs h.1]
+        · simp [hs, show s ∉ Icc r t from fun h ↦ hs ⟨hr.1.trans h.1, h.2⟩]
       have hi_lhs2 : Integrable (fun r ↦
           inner ℝ (prob.T.op (t - r) (sys.B (δu r))) (P_inf (x_star t))) μ := by
         have hi : Integrable (fun r ↦ sys.T.op (t - r) (sys.B (δu r))) μ :=
-          (integrableOn_forcedIntegrand sys le_rfl δu).congr_fun
-            (fun r hr ↦ by simp [max_eq_left (sub_nonneg.mpr hr.2)]) measurableSet_Icc
+          IntegrableOn.congr_fun (integrableOn_forcedIntegrand sys le_rfl δu)
+            (fun r hr ↦ by rw [max_eq_left (sub_nonneg.mpr hr.2)])
+            measurableSet_Icc
         exact ((innerSL ℝ (P_inf (x_star t))).integrable_comp hi).congr
-          (Eventually.of_forall fun r ↦ by simp [innerSL_apply, real_inner_comm])
+          (Eventually.of_forall fun r ↦ by simp only [innerSL_apply_apply, real_inner_comm]; rfl)
       have hi_R' : Integrable (fun r ↦ inner ℝ (prob.R (v r)) (δu r)) μ :=
         ((L2.integrable_inner (controlWeightL2 prob.R μ v) δu).congr (by
           filter_upwards [controlWeightL2_ae_eq prob.R μ v] with r hr; rw [hr]))
@@ -2611,15 +2705,22 @@ theorem infDimLQR_feedback_synthesis (prob : InfDimLQRProblem H U Y)
                 exact hcostate_pt r hr)
             exact integral_add hi_R' hi_adj
         _ = (∫ r, inner ℝ (prob.R (v r)) (δu r) ∂μ) +
-            ((∫ r, ∫ s in r..t,
-              inner ℝ (prob.C (sys.T.op (s - r) (sys.B (δu r)))) (prob.C (x_star s)) ∂μ) +
+            ((∫ r, (∫ s in r..t,
+              inner ℝ (prob.C (sys.T.op (s - r) (sys.B (δu r)))) (prob.C (x_star s))) ∂μ) +
             (∫ r, inner ℝ (prob.T.op (t - r) (sys.B (δu r))) (P_inf (x_star t)) ∂μ)) := by
             congr 1
-            rw [← integral_add hi_lhs1 hi_lhs2]
+            have hadd := integral_add hi_lhs1 hi_lhs2
+            rw [← hadd]
             exact integral_congr_ae (by
               filter_upwards [ae_restrict_mem measurableSet_Icc] with r hr
               exact (hcostate_pt r hr).symm)
-        _ = 0 := by linarith
+        _ = 0 := by
+            have h1 := hfoc_δ
+            change (∫ r, (∫ s in r..t,
+                inner ℝ (prob.C (sys.T.op (s - r) (sys.B (δu r)))) (prob.C (x_star s))) ∂μ) +
+              (∫ r, inner ℝ (prob.R (v r)) (δu r) ∂μ) +
+              (∫ r, inner ℝ (prob.T.op (t - r) (sys.B (δu r))) (P_inf (x_star t)) ∂μ) = 0 at h1
+            linarith [h1]
     -- Step C: take `δu = R v + B† P_∞ x* ∈ L²(0, t; U)` to deduce `R v + B† P_∞ x* = 0` a.e.!
     have hBP_mem : MemLp (fun r ↦ prob.B.adjoint (P_inf (x_star r))) 2 (l2MuFin t) := by
       have hc : ContinuousOn (fun r ↦ prob.B.adjoint (P_inf (x_star r))) (Icc 0 t) :=
@@ -2635,13 +2736,12 @@ theorem infDimLQR_feedback_synthesis (prob : InfDimLQRProblem H U Y)
     have hzero_int : ∫ r in Icc 0 t,
         ‖prob.R (v r) + prob.B.adjoint (P_inf (x_star r))‖ ^ 2 = 0 := by
       have h := hvar_eq δu
-      rw [← h]
-      refine integral_congr_ae ?_
+      refine (integral_congr_ae ?_).trans h
       filter_upwards [MemLp.coeFn_toLp w_mem] with r hr
       rw [hr, real_inner_self_eq_norm_sq]
     have hzero_ae : (fun r ↦ ‖prob.R (v r) + prob.B.adjoint (P_inf (x_star r))‖ ^ 2)
         =ᵐ[l2MuFin t] 0 :=
-      (integral_eq_zero_iff_of_nonneg (fun _ ↦ sq_nonneg _) w_mem.integrable_sq).mp hzero_int
+      (integral_eq_zero_iff_of_nonneg (fun _ ↦ sq_nonneg _) w_mem.norm.integrable_sq).mp hzero_int
     have hinv := (Rinv_spec prob).2.1
     filter_upwards [restrictL2_ae_eq t (K_inf x₀), hzero_ae] with r hr h0
     have hvec : prob.R (v r) + prob.B.adjoint (P_inf (x_star r)) = 0 :=
@@ -2659,7 +2759,8 @@ theorem infDimLQR_feedback_synthesis (prob : InfDimLQRProblem H U Y)
       constructor
       · intro hs; obtain ⟨n, hn⟩ := exists_nat_ge s; exact ⟨n, hs, hn⟩
       · rintro ⟨_, hs, _⟩; exact hs
-    rw [l2MuInf, hsup, EventuallyEq, ae_restrict_iUnion_iff]
+    change (K_inf x₀ : ℝ → U) =ᵐ[volume.restrict (Ici 0)] u_fb
+    rw [hsup, EventuallyEq, ae_restrict_iUnion_iff]
     exact fun n ↦ hfb_fin (n : ℝ) (Nat.cast_nonneg n)
   have hduh : ∀ t : ℝ, 0 ≤ t →
       x_star t = prob.T.op t x₀ -
@@ -2667,19 +2768,19 @@ theorem infDimLQR_feedback_synthesis (prob : InfDimLQRProblem H U Y)
           prob.T.op (t - s) (prob.B (prob.Rinv (prob.B.adjoint (P_inf (x_star s))))) := by
     intro t ht
     have hae_t : (K_inf x₀ : ℝ → U) =ᵐ[l2MuFin t] u_fb :=
-      Measure.ae_mono (Measure.restrict_mono (fun _ h ↦ h.1) le_rfl) hfb_inf
+      ae_mono (Measure.restrict_mono Icc_subset_Ici_self le_rfl) hfb_inf
     dsimp only [x_star, mildStateAt]
     rw [mildForcedAt_ae_congr sys ht le_rfl hae_t]
     dsimp only [mildForcedAt, u_fb]
     simp_rw [map_neg]
-    rw [intervalIntegral.integral_neg, sub_eq_add_neg]
+    rw [intervalIntegral.integral_neg, sub_eq_add_neg]; rfl
   have hcost_fb : infLqrCost prob x₀ u_fb = inner ℝ x₀ (P_inf x₀) := by
     rw [← (hatt x₀).2]
     dsimp only [infLqrCost]
     refine integral_congr_ae ?_
     filter_upwards [hfb_inf, ae_restrict_mem measurableSet_Ici] with s hs hmem
     have hae_s : (K_inf x₀ : ℝ → U) =ᵐ[l2MuFin s] u_fb :=
-      Measure.ae_mono (Measure.restrict_mono (fun _ h ↦ h.1) le_rfl) hfb_inf
+      ae_mono (Measure.restrict_mono Icc_subset_Ici_self le_rfl) hfb_inf
     have hst : mildStateAt sys x₀ (K_inf x₀) s = mildStateAt sys x₀ u_fb s := by
       dsimp only [mildStateAt]; rw [mildForcedAt_ae_congr sys hmem le_rfl hae_s]
     rw [hst, hs]
@@ -2733,7 +2834,8 @@ theorem c0Semigroup_duhamel_generator (T S_cl : C0Semigroup ℝ H) (K : H →L[�
             rw [Real.dist_eq, sub_zero, abs_of_nonneg (sub_nonneg.mpr hs.2)]; linarith [hs.1],
             by rw [Real.dist_eq, sub_zero, abs_of_pos hs.1]; linarith [hs.2]⟩
         have h0 := hδ_spec hmem hdist
-        simp only [T.op_zero, S_cl.op_zero, ContinuousLinearMap.one_apply, dist_eq_norm] at h0
+        simp only [T.op_zero, S_cl.op_zero,
+          ContinuousLinearMap.one_def, ContinuousLinearMap.id_apply, dist_eq_norm] at h0
         exact h0.le
     rw [abs_of_nonneg (sub_nonneg.mpr ht_pos.le), sub_zero] at hbd
     calc t⁻¹ * ‖∫ s in (0 : ℝ)..t, (T.op (t - s) (K (S_cl.op s x)) - K x)‖
@@ -2751,7 +2853,9 @@ theorem c0Semigroup_duhamel_generator (T S_cl : C0Semigroup ℝ H) (K : H →L[�
       filter_upwards [self_mem_nhdsWithin] with t (ht : 0 < t)
       rw [hduh t ht.le x, show T.op t x + (∫ s in (0 : ℝ)..t, T.op (t - s) (K (S_cl.op s x))) - x =
         (T.op t x - x) + ∫ s in (0 : ℝ)..t, T.op (t - s) (K (S_cl.op s x)) by abel,
-        smul_add, add_sub_cancel_right]
+        smul_add]
+      change t⁻¹ • (T.op t x - x) + t⁻¹ • _ - t⁻¹ • _ = t⁻¹ • (T.op t x - x)
+      exact add_sub_cancel_right _ _
     · intro hT
       rw [C0Semigroup.HasGeneratorValue] at hT ⊢
       have hadd := hT.add (hint_lim x)
@@ -2759,7 +2863,7 @@ theorem c0Semigroup_duhamel_generator (T S_cl : C0Semigroup ℝ H) (K : H →L[�
       filter_upwards [self_mem_nhdsWithin] with t (ht : 0 < t)
       rw [hduh t ht.le x, show T.op t x + (∫ s in (0 : ℝ)..t, T.op (t - s) (K (S_cl.op s x))) - x =
         (T.op t x - x) + ∫ s in (0 : ℝ)..t, T.op (t - s) (K (S_cl.op s x)) by abel,
-        smul_add]
+        smul_add]; rfl
   refine ⟨?_, fun x ↦ (hiff x.1 (T.generator x)).mpr (T.hasGeneratorValue_generator x)⟩
   ext x; constructor
   · rintro ⟨z, hz⟩
@@ -2768,6 +2872,7 @@ theorem c0Semigroup_duhamel_generator (T S_cl : C0Semigroup ℝ H) (K : H →L[�
   · rintro ⟨y, hy⟩
     exact ⟨y + K x, (hiff x y).mpr hy⟩
 
+set_option maxHeartbeats 1600000 in -- complete C₀-semigroup LQR synthesis elaboration
 /-- **Flagship unconditional infinite-dimensional `C₀`-semigroup LQR Riccati synthesis theorem**
 (Curtain–Zwart 1995, Theorem 6.2.7; Bensoussan–Da Prato–Delfour–Mitter 2007, Part II, Ch. 2;
 [pazy1983], Ch. 4):
@@ -2852,24 +2957,9 @@ theorem infDimLQR_complete_synthesis (prob : InfDimLQRProblem H U Y)
                     ‖restrictL2 t (K_inf x₀)‖ := mildForcedAt_norm_le sys ht le_rfl _
               _ ≤ semigroupBoundOn sys.T t * ‖sys.B‖ * Real.sqrt t * ‖K_inf x₀‖ :=
                   mul_le_mul_of_nonneg_left
-                    ((restrictL2 t).le_opNorm _ |>.trans (by
-                      have hle : ‖restrictL2 t‖ ≤ 1 :=
-                        ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun f ↦ by
-                          have hsq : ‖restrictL2 t f‖ ^ 2 ≤ ‖f‖ ^ 2 := by
-                            rw [← real_inner_self_eq_norm_sq, ← real_inner_self_eq_norm_sq,
-                              L2.inner_def, L2.inner_def]
-                            have hae : (fun s ↦ inner ℝ ((restrictL2 t f) s) ((restrictL2 t f) s))
-                                =ᵐ[l2MuFin t] (fun s ↦ ‖f s‖ ^ 2) := by
-                              filter_upwards [restrictL2_ae_eq t f] with s hs
-                              rw [hs, real_inner_self_eq_norm_sq]
-                            rw [integral_congr_ae hae, show (fun s ↦ inner ℝ (f s) (f s)) =
-                              fun s ↦ ‖f s‖ ^ 2 from funext fun _ ↦ real_inner_self_eq_norm_sq _]
-                            exact setIntegral_mono_set (Lp.memLp f).integrable_sq
-                              (Eventually.of_forall fun _ ↦ sq_nonneg _)
-                              (Eventually.of_forall fun _ hs ↦ hs.1)
-                          simpa only [one_mul] using
-                            (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hsq
-                      exact mul_le_mul_of_nonneg_right hle (norm_nonneg _) |>.trans_eq (one_mul _)))
+                    (((restrictL2 (E := U) t).le_opNorm (K_inf x₀)).trans
+                      ((mul_le_mul_of_nonneg_right (restrictL2_norm_le_one t)
+                        (norm_nonneg (K_inf x₀))).trans_eq (one_mul _)))
                     (by positivity [semigroupBoundOn_pos sys.T t])
               _ ≤ semigroupBoundOn sys.T t * ‖sys.B‖ * Real.sqrt t * (‖K_inf‖ * ‖x₀‖) :=
                   mul_le_mul_of_nonneg_left (K_inf.le_opNorm x₀)
@@ -2879,8 +2969,11 @@ theorem infDimLQR_complete_synthesis (prob : InfDimLQRProblem H U Y)
     else 1
   have hopS_apply : ∀ {t : ℝ}, 0 ≤ t → ∀ x₀ : H,
       opS t x₀ = mildStateAt sys x₀ (K_inf x₀) t := fun ht x₀ ↦ by
-    simp only [opS, dif_pos ht]; rfl
-  have hopS_zero : opS 0 = 1 := by ext x₀; rw [hopS_apply le_rfl, mildStateAt_zero]; rfl
+    simp only [opS, dite_eq_left ht]; rfl
+  have hopS_zero : opS 0 = 1 := by
+    ext x₀
+    rw [hopS_apply le_rfl, mildStateAt_zero, ContinuousLinearMap.one_def,
+      ContinuousLinearMap.id_apply]
   have hopS_add : ∀ s t : ℝ, 0 ≤ s → 0 ≤ t → opS (s + t) = (opS s).comp (opS t) := by
     intro s t hs ht; ext x₀
     rw [ContinuousLinearMap.comp_apply, hopS_apply (add_nonneg hs ht),
@@ -2894,7 +2987,7 @@ theorem infDimLQR_complete_synthesis (prob : InfDimLQRProblem H U Y)
         mildStateAt sys x₀ (K_inf x₀) t := by
       dsimp only [mildStateAt]
       rw [mildForcedAt_ae_congr sys ht (by linarith)
-        (Measure.ae_mono (Measure.restrict_mono (Icc_subset_Icc_right (by linarith)) le_rfl)
+        (ae_mono (Measure.restrict_mono (Icc_subset_Icc_right (by linarith)) le_rfl)
           (restrictL2_ae_eq (t + s) _))]
     have hsh : (fun p ↦ (restrictL2 (t + s) (K_inf x₀)) (t + p)) =ᵐ[l2MuFin s]
         (K_inf (mildStateAt sys x₀ (K_inf x₀) t) : ℝ → U) := by
@@ -2904,18 +2997,18 @@ theorem infDimLQR_complete_synthesis (prob : InfDimLQRProblem H U Y)
         have hpre : (fun p : ℝ ↦ t + p) ⁻¹' Icc t (t + s) = Icc 0 s := by
           ext p; simp only [mem_preimage, mem_Icc]
           exact ⟨fun h ↦ ⟨by linarith, by linarith⟩, fun h ↦ ⟨by linarith, by linarith⟩⟩
-        have := (Measure.measurePreserving_add_left (volume : Measure ℝ) t).restrict_preimage
+        have := (measurePreserving_add_left (volume : Measure ℝ) t).restrict_preimage
           (s := Icc t (t + s)) measurableSet_Icc
         rwa [hpre] at this
-      have hae1 := hmp'.quasiMeasurePreserving.ae (Measure.ae_mono
+      have hae1 := hmp'.quasiMeasurePreserving.ae (ae_mono
         (Measure.restrict_mono (Icc_subset_Icc_left ht) le_rfl)
         (restrictL2_ae_eq (t + s) (K_inf x₀)))
-      have hsub_s : l2MuFin s ≤ l2MuInf := Measure.restrict_mono (fun _ h ↦ h.1) le_rfl
-      filter_upwards [hae1, Measure.ae_mono hsub_s (shiftL2_ae_eq ht (K_inf x₀))] with p h1 h2
+      have hsub_s : l2MuFin s ≤ l2MuInf := Measure.restrict_mono Icc_subset_Ici_self le_rfl
+      filter_upwards [hae1, ae_mono hsub_s (shiftL2_ae_eq ht (K_inf x₀))] with p h1 h2
       rw [h1, h2]
     rw [hl, hm] at hadd
     dsimp only [mildStateAt] at hadd ⊢
-    rw [hadd, mildForcedAt_ae_congr sys hs le_rfl hsh]
+    rw [hadd, mildForcedAt_ae_congr sys hs le_rfl hsh]; rfl
   have hopS_sc : ∀ x₀ : H, ContinuousOn (fun t ↦ opS t x₀) (Ici 0) := fun x₀ ↦
     (hfb x₀).2.1.congr fun t ht ↦ hopS_apply ht x₀
   have hopS_gb : ∃ (M ω : ℝ), 0 < M ∧ ∀ t : ℝ, 0 ≤ t → ‖opS t‖ ≤ M * Real.exp (ω * t) := by
@@ -2939,7 +3032,7 @@ theorem infDimLQR_complete_synthesis (prob : InfDimLQRProblem H U Y)
               refine mul_le_mul_of_nonneg_left ?_ (by positivity [semigroupBoundOn_pos sys.T 1])
               exact ((restrictL2 1).le_opNorm _).trans
                 (mul_le_mul_of_nonneg_right
-                  (ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun f ↦ by
+                  (ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun (f : Lp U 2 l2MuInf) ↦ by
                     have hsq : ‖restrictL2 1 f‖ ^ 2 ≤ ‖f‖ ^ 2 := by
                       rw [← real_inner_self_eq_norm_sq, ← real_inner_self_eq_norm_sq,
                         L2.inner_def, L2.inner_def]
@@ -2949,7 +3042,7 @@ theorem infDimLQR_complete_synthesis (prob : InfDimLQRProblem H U Y)
                         rw [hr, real_inner_self_eq_norm_sq]
                       rw [integral_congr_ae hae, show (fun r ↦ inner ℝ (f r) (f r)) =
                         fun r ↦ ‖f r‖ ^ 2 from funext fun _ ↦ real_inner_self_eq_norm_sq _]
-                      exact setIntegral_mono_set (Lp.memLp f).integrable_sq
+                      exact setIntegral_mono_set (Lp.memLp f).norm.integrable_sq
                         (Eventually.of_forall fun _ ↦ sq_nonneg _)
                         (Eventually.of_forall fun _ hr ↦ hr.1)
                     simpa only [one_mul] using (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hsq)
@@ -2992,24 +3085,27 @@ theorem infDimLQR_complete_synthesis (prob : InfDimLQRProblem H U Y)
       _ ≤ M₁ * Real.exp (ω * t) :=
           mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr
             (mul_le_mul_of_nonneg_left (Nat.floor_le ht) hω_nn)) hM₁_pos.le
+  have _ := hopS_gb
   let S_cl : C0Semigroup ℝ H :=
     { op := opS
       op_zero := hopS_zero
       op_add := hopS_add
-      strong_continuous := hopS_sc
-      exists_growthBound := hopS_gb }
+      strong_continuous := hopS_sc }
   have hduh_S : ∀ t : ℝ, 0 ≤ t → ∀ x₀ : H,
       S_cl.op t x₀ = prob.T.op t x₀ +
         ∫ s in (0 : ℝ)..t, prob.T.op (t - s) ((-S.comp P_inf) (S_cl.op s x₀)) := by
     intro t ht x₀
     change opS t x₀ = _
-    rw [hopS_apply ht, (hfb x₀).2.2.2.1 t ht, sub_eq_add_neg, ← intervalIntegral.integral_neg]
+    rw [hopS_apply ht]
+    have hfb_t := (hfb x₀).2.2.2.1 t ht
+    change mildStateAt sys x₀ (K_inf x₀) t = _ at hfb_t
+    rw [hfb_t, sub_eq_add_neg, ← intervalIntegral.integral_neg]
     congr 1
     refine intervalIntegral.integral_congr fun s hs ↦ ?_
     rw [uIcc_of_le ht] at hs
     dsimp only [S, S_cl]
     rw [hopS_apply hs.1]
-    simp [map_neg]
+    simp only [neg_apply, ContinuousLinearMap.comp_apply, map_neg]; rfl
   have hgen := c0Semigroup_duhamel_generator prob.T S_cl (-S.comp P_inf) hduh_S
   have hware : ∀ x y : prob.T.generatorDomain,
       inner ℝ (prob.T.generator x) (P_inf y.1) +
@@ -3023,15 +3119,16 @@ theorem infDimLQR_complete_synthesis (prob : InfDimLQRProblem H U Y)
     have hf_const : ∀ t ∈ Ici (0 : ℝ), f t = inner ℝ x.1 (P_inf y.1) := fun t ht ↦ by
       have hp := infDimLQR_polarized_dpp prob hP_psd.1 hatt hopt
         (fun z _ ht' ↦ (hdpp z ht').1) y.1 x.1 ht
-      dsimp only [f]
-      rw [hp]
-      congr 1
-      · change _ = inner ℝ (prob.T.op t x.1) (P_inf (opS t y.1))
-        rw [hopS_apply ht]
-      · refine intervalIntegral.integral_congr fun s hs ↦ ?_
+      dsimp only [f, S_cl]
+      rw [hopS_apply ht]
+      have hint_eq : ∫ s in (0 : ℝ)..t, inner ℝ (prob.C (prob.T.op s x.1))
+            (prob.C (opS s y.1)) =
+          ∫ s in (0 : ℝ)..t, inner ℝ (prob.C (prob.T.op s x.1))
+            (prob.C (mildStateAt sys y.1 (K_inf y.1) s)) := by
+        refine intervalIntegral.integral_congr fun s hs ↦ ?_
         rw [uIcc_of_le ht] at hs
-        change _ = inner ℝ (prob.C (prob.T.op s x.1)) (prob.C (opS s y.1))
         rw [hopS_apply hs.1]
+      rw [hint_eq, add_comm]; exact hp.symm
     have hdx : HasDerivWithinAt (fun t ↦ prob.T.op t x.1) (prob.T.generator x) (Ici 0) 0 := by
       have h := prob.T.hasDerivWithinAt_Ici_of_hasGeneratorValue
         (prob.T.hasGeneratorValue_generator x) le_rfl
@@ -3046,13 +3143,16 @@ theorem infDimLQR_complete_synthesis (prob : InfDimLQRProblem H U Y)
           inner ℝ (prob.B.adjoint (P_inf x.1)) (prob.Rinv (prob.B.adjoint (P_inf y.1))))
         (Ici 0) 0 := by
       have h := HasDerivWithinAt.inner ℝ hdx (P_inf.hasFDerivAt.comp_hasDerivWithinAt 0 hdy)
+      dsimp only [Function.comp_apply] at h
       rw [prob.T.op_zero, S_cl.op_zero] at h
-      simp only [ContinuousLinearMap.one_apply] at h
+      simp only [ContinuousLinearMap.one_def, ContinuousLinearMap.id_apply] at h
       have hsym : inner ℝ x.1 (P_inf (prob.T.generator y - S (P_inf y.1))) =
           inner ℝ (P_inf x.1) (prob.T.generator y) -
           inner ℝ (prob.B.adjoint (P_inf x.1)) (prob.Rinv (prob.B.adjoint (P_inf y.1))) := by
-        rw [← ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp hP_psd.1 x.1,
-          map_sub, inner_sub_right]
+        have hsym_eq : inner ℝ x.1 (P_inf (prob.T.generator y - S (P_inf y.1))) =
+            inner ℝ (P_inf x.1) (prob.T.generator y - S (P_inf y.1)) :=
+          (ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp hP_psd.1 x.1 _).symm
+        rw [hsym_eq, inner_sub_right]
         congr 1
         dsimp only [S]
         rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
@@ -3104,8 +3204,8 @@ theorem infDimLQR_complete_synthesis (prob : InfDimLQRProblem H U Y)
         inner ℝ (P_inf x.1) (prob.T.generator y) -
         inner ℝ (prob.B.adjoint (P_inf x.1)) (prob.Rinv (prob.B.adjoint (P_inf y.1))) +
         q 0 = 0 := by
-      rw [← hf_d.derivWithin (uniqueDiffWithinAt_Ici (0 : ℝ)),
-        hf_zero.derivWithin (uniqueDiffWithinAt_Ici (0 : ℝ))]
+      exact (hf_d.derivWithin (uniqueDiffWithinAt_Ici (0 : ℝ))).symm.trans
+        (hf_zero.derivWithin (uniqueDiffWithinAt_Ici (0 : ℝ)))
     have hq0 : q 0 = inner ℝ (prob.C x.1) (prob.C y.1) := by
       dsimp only [q]; rw [prob.T.op_zero, S_cl.op_zero]; rfl
     linarith
@@ -3117,7 +3217,8 @@ theorem infDimLQR_complete_synthesis (prob : InfDimLQRProblem H U Y)
           (fun s ↦ ‖prob.C (mildStateAt sys x₀ (K_inf x₀) s)‖ ^ 2 +
             inner ℝ ((K_inf x₀) s) (prob.R ((K_inf x₀) s))) := by
         filter_upwards [ae_restrict_mem measurableSet_Ici] with s hs
-        change ‖prob.C (opS s x₀)‖ ^ 2 + _ = _; rw [hopS_apply hs]
+        exact congrArg (fun h ↦ ‖prob.C h‖ ^ 2 +
+          inner ℝ ((K_inf x₀) s) (prob.R ((K_inf x₀) s))) (hopS_apply hs x₀)
       exact ⟨h.1.congr hcongr.symm, h.2⟩,
     hopt,
     fun x₀ ↦ ⟨(hfb x₀).1.trans (by
@@ -3133,9 +3234,10 @@ theorem infDimLQR_complete_synthesis (prob : InfDimLQRProblem H U Y)
         have hae : (fun s ↦ -prob.Rinv (prob.B.adjoint (P_inf (S_cl.op s x₀)))) =ᵐ[l2MuFin t]
             (fun s ↦ -prob.Rinv (prob.B.adjoint (P_inf (mildStateAt sys x₀ (K_inf x₀) s)))) := by
           filter_upwards [ae_restrict_mem measurableSet_Icc] with s hs
-          change _ = _; simp only [S_cl]; rw [hopS_apply hs.1]
+          simp only [S_cl]; rw [hopS_apply hs.1]
         have hf := mildForcedAt_ae_congr sys ht le_rfl hae
-        simp only [mildStateAt, hf, S_cl, hopS_apply ht]⟩,
+        dsimp only [mildStateAt, S_cl, sys] at hf ⊢
+        rw [hf, hopS_apply ht]; rfl⟩,
     fun t ht x₀ ↦ by simpa [sub_eq_add_neg] using hduh_S t ht x₀,
     hgen.1,
     fun x ↦ by simpa [sub_eq_add_neg] using hgen.2 x,
@@ -3146,7 +3248,7 @@ for any PSD `P' : H →L[ℝ] H` solving the weak ARE on `D(A) × D(A)`, `⟪x, 
 for ALL `x ∈ H`! -/
 theorem infDimLQR_weak_are_minimal (prob : InfDimLQRProblem H U Y)
     {P_inf P' : H →L[ℝ] H} {S_cl : C0Semigroup ℝ H}
-    (hP_psd : IsPSD P_inf) (hP'_psd : IsPSD P')
+    (_hP_psd : IsPSD P_inf) (hP'_psd : IsPSD P')
     (hcost_inf : ∀ (x₀ : H) (T : ℝ), 0 ≤ T →
       ∫ s in (0 : ℝ)..T,
         (‖prob.C (S_cl.op s x₀)‖ ^ 2 +
@@ -3179,12 +3281,15 @@ theorem infDimLQR_weak_are_minimal (prob : InfDimLQRProblem H U Y)
           inner ℝ x.1 (P_inf x.1) := fun T hT ↦ by
       have hg_d : ∀ t ∈ Icc 0 T, HasDerivWithinAt g (g' t) (Ici t) t := fun t ht ↦ by
         have hx_d := S_cl.hasDerivWithinAt_Ici_of_hasGeneratorValue (hgen_val x) ht.1
-        have h := HasDerivWithinAt.inner ℝ hx_d (P'.hasFDerivAt.comp_hasDerivWithinAt t hx_d)
+        have h := HasDerivWithinAt.inner ℝ hx_d
+          (P'.hasFDerivAt.comp_hasDerivWithinAt t hx_d)
         have hsym : inner ℝ (S_cl.op t x.1) (P' (S_cl.op t (prob.T.generator x - S (P_inf x.1)))) =
             inner ℝ (S_cl.op t (prob.T.generator x - S (P_inf x.1))) (P' (S_cl.op t x.1)) := by
-          rw [real_inner_comm (S_cl.op t x.1),
-            ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp hP'_psd.1]
-        exact h.congr_deriv (by dsimp only [g']; linarith [hsym])
+          exact (ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp hP'_psd.1 _ _).symm.trans
+            (real_inner_comm _ _)
+        exact h.congr_deriv (by
+          dsimp only [g', S, Function.comp_apply, ContinuousLinearMap.comp_apply] at hsym ⊢
+          rw [hsym]; ring)
       have hg_cont : ContinuousOn g (Icc 0 T) :=
         ((S_cl.strong_continuous x.1).inner
           (P'.continuous.comp_continuousOn (S_cl.strong_continuous x.1))).mono Icc_subset_Ici_self
@@ -3202,31 +3307,38 @@ theorem infDimLQR_weak_are_minimal (prob : InfDimLQRProblem H U Y)
           -(‖prob.C (S_cl.op t x.1)‖ ^ 2 +
             inner ℝ (prob.B.adjoint (P_inf (S_cl.op t x.1)))
               (prob.Rinv (prob.B.adjoint (P_inf (S_cl.op t x.1))))) ≤ g' t := fun t ht ↦ by
-        have hxt_S : S_cl.op t x.1 ∈ S_cl.generatorDomain := S_cl.op_mem_generatorDomain hxS t ht.1
-        have hxt_T : S_cl.op t x.1 ∈ prob.T.generatorDomain := by rw [← hgen_dom]; exact hxt_S
+        have hxt_S : S_cl.op t x.1 ∈ S_cl.generatorDomain := S_cl.op_mem_generatorDomain hxS ht.1
+        have hxt_T : S_cl.op t x.1 ∈ prob.T.generatorDomain := by
+          simpa only [← hgen_dom] using hxt_S
         let xt : prob.T.generatorDomain := ⟨S_cl.op t x.1, hxt_T⟩
         have hgen_eq : S_cl.op t (prob.T.generator x - S (P_inf x.1)) =
             prob.T.generator xt - S (P_inf xt.1) := by
           have h1 := S_cl.generator_op ⟨x.1, hxS⟩ ht.1
           have h2 := S_cl.generator_eq_of_hasGeneratorValue (hgen_val x)
           have h3 := S_cl.generator_eq_of_hasGeneratorValue (hgen_val xt)
-          rw [← h2, ← h1, h3]
+          calc S_cl.op t (prob.T.generator x - S (P_inf x.1))
+              = S_cl.op t (S_cl.generator ⟨x.1, hxS⟩) := by
+                  congr 1; dsimp only [S]; exact h2.symm
+            _ = S_cl.generator ⟨S_cl.op t x.1, hxt_S⟩ := h1.symm
+            _ = prob.T.generator xt - S (P_inf xt.1) := h3
         have hare := hARE' xt xt
         have hP'_sym := ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp hP'_psd.1
           (prob.T.generator xt) xt.1
         have hP'_sym2 : inner ℝ (P' xt.1) (prob.T.generator xt) =
-            inner ℝ (prob.T.generator xt) (P' xt.1) := by
-          rw [real_inner_comm (P' xt.1), hP'_sym]
+            inner ℝ (prob.T.generator xt) (P' xt.1) :=
+          real_inner_comm (prob.T.generator xt) (P' xt.1)
         let w : U := prob.B.adjoint (P' xt.1)
         let v : U := prob.B.adjoint (P_inf xt.1)
         have hcross : inner ℝ (S (P_inf xt.1)) (P' xt.1) = inner ℝ v (prob.Rinv w) := by
           dsimp only [S, v, w]
           rw [real_inner_comm, ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
-            ← ContinuousLinearMap.adjoint_inner_left, hRinv_sym, real_inner_comm]
+            ← ContinuousLinearMap.adjoint_inner_left, ← hRinv_sym, real_inner_comm]
         have hdiff_nn : 0 ≤ inner ℝ (w - v) (prob.Rinv (w - v)) := hR_spec.2.2.2 (w - v)
         have hdiff_exp : inner ℝ (w - v) (prob.Rinv (w - v)) =
             inner ℝ w (prob.Rinv w) - 2 * inner ℝ v (prob.Rinv w) + inner ℝ v (prob.Rinv v) := by
-          rw [map_sub, inner_sub_left, inner_sub_right, inner_sub_right, hRinv_sym w v]; ring
+          have hwv : inner ℝ w (prob.Rinv v) = inner ℝ v (prob.Rinv w) := by
+            rw [real_inner_comm (prob.Rinv v), hRinv_sym v w]
+          rw [map_sub, inner_sub_left, inner_sub_right, inner_sub_right, hwv]; ring
         have hnorm_C : inner ℝ (prob.C xt.1) (prob.C xt.1) = ‖prob.C xt.1‖ ^ 2 :=
           real_inner_self_eq_norm_sq _
         dsimp only [g']
@@ -3243,7 +3355,8 @@ theorem infDimLQR_weak_are_minimal (prob : InfDimLQRProblem H U Y)
               (P_inf.continuous.comp_continuousOn (S_cl.strong_continuous x.1)))))).neg.mono
           Icc_subset_Ici_self
       have hmono := intervalIntegral.integral_mono_on hT
-        (hcost_cont.intervalIntegrable_of_Icc hT) (hg'_cont.intervalIntegrable_of_Icc hT) hpt
+        (hcost_cont.intervalIntegrable_of_Icc (μ := volume) hT)
+        (hg'_cont.intervalIntegrable_of_Icc (μ := volume) hT) hpt
       rw [intervalIntegral.integral_neg, hftc] at hmono
       have hg0 : g 0 = inner ℝ x.1 (P' x.1) := by dsimp only [g]; rw [S_cl.op_zero]; rfl
       linarith [hmono, hcost_inf x.1 T hT, hg0]
@@ -3252,7 +3365,7 @@ theorem infDimLQR_weak_are_minimal (prob : InfDimLQRProblem H U Y)
         have h1 := hstab x.1
         have h2 := P'.continuous.tendsto 0 |>.comp h1
         rw [map_zero] at h2
-        simpa [inner_zero_right] using h1.inner h2
+        simpa [inner_zero_right] using Tendsto.inner (𝕜 := ℝ) h1 h2
     have hlim_sub : Tendsto (fun T ↦ inner ℝ x.1 (P' x.1) -
         inner ℝ (S_cl.op T x.1) (P' (S_cl.op T x.1))) atTop (𝓝 (inner ℝ x.1 (P' x.1))) := by
       simpa [sub_zero] using tendsto_const_nhds.sub htail_lim
@@ -3291,7 +3404,6 @@ theorem infDimLQR_complete_coercive_exp_stable (prob : InfDimLQRProblem H U Y)
     (hfc : HasFiniteCostCondition prob)
     {α : ℝ} (hα : 0 < α)
     (hcoerc : ∀ x : H, α * ‖x‖ ^ 2 ≤ ‖prob.C x‖ ^ 2) :
-    let S : H →L[ℝ] H := prob.B.comp (prob.Rinv.comp prob.B.adjoint)
     ∃ (P_inf : H →L[ℝ] H) (S_cl : C0Semigroup ℝ H) (M ω : ℝ),
       IsPSD P_inf ∧ 0 < M ∧ 0 < ω ∧
       (∀ t : ℝ, 0 ≤ t → ‖S_cl.op t‖ ≤ M * Real.exp (-ω * t)) ∧
@@ -3310,7 +3422,6 @@ theorem infDimLQR_complete_coercive_exp_stable (prob : InfDimLQRProblem H U Y)
           inner ℝ (prob.B.adjoint (P' x.1)) (prob.Rinv (prob.B.adjoint (P' y.1))) +
           inner ℝ (prob.C x.1) (prob.C y.1) = 0) →
         ∀ x : H, inner ℝ x (P' x) ≤ inner ℝ x (P_inf x)) := by
-  intro S
   obtain ⟨P_inf, K_inf, S_cl, hP_psd, _, hatt, _, hfb, hduh, hgen_dom, hgen_val, hware⟩ :=
     infDimLQR_complete_synthesis prob hfc
   have hcost_C : ∀ (x₀ : H) (τ : ℝ), 0 ≤ τ →
@@ -3336,7 +3447,7 @@ theorem infDimLQR_complete_coercive_exp_stable (prob : InfDimLQRProblem H U Y)
             setIntegral_mono_set (hatt x₀).1
               (Eventually.of_forall fun _ ↦ add_nonneg (sq_nonneg _)
                 (le_trans (mul_nonneg prob.hr_pos.le (sq_nonneg _)) (prob.hR_coerc _)))
-              (Eventually.of_forall fun _ h ↦ h.1.le)
+              (Eventually.of_forall fun _ (h : _ ∈ Ioc 0 τ) ↦ h.1.le)
     have heq_cost : ∫ t in Ici (0 : ℝ),
         (‖prob.C (S_cl.op t x₀)‖ ^ 2 + inner ℝ ((K_inf x₀) t) (prob.R ((K_inf x₀) t))) =
         infLqrCost prob x₀ (K_inf x₀) := by
@@ -3347,7 +3458,7 @@ theorem infDimLQR_complete_coercive_exp_stable (prob : InfDimLQRProblem H U Y)
       have hfb_t := (hfb x₀).1
       have hae_fin : (K_inf x₀ : ℝ → U) =ᵐ[l2MuFin t]
           (fun s ↦ -prob.Rinv (prob.B.adjoint (P_inf (S_cl.op s x₀)))) :=
-        Measure.ae_mono (Measure.restrict_mono (fun _ h ↦ h.1) le_rfl) hfb_t
+        ae_mono (Measure.restrict_mono Icc_subset_Ici_self le_rfl) hfb_t
       have hst : S_cl.op t x₀ = mildStateAt prob.toInfDimLTISystem x₀ (K_inf x₀) t := by
         dsimp only [mildStateAt]
         rw [mildForcedAt_ae_congr prob.toInfDimLTISystem ht le_rfl hae_fin]
@@ -3393,14 +3504,14 @@ theorem infDimLQR_complete_coercive_exp_stable (prob : InfDimLQRProblem H U Y)
           (‖prob.C (S_cl.op s x₀)‖ ^ 2 + inner ℝ ((K_inf x₀) s) (prob.R ((K_inf x₀) s))) := by
       rw [intervalIntegral.integral_of_le hτ]
       refine integral_congr_ae ?_
-      filter_upwards [Measure.ae_mono (Measure.restrict_mono (fun _ h ↦ h.1.le) le_rfl)
+      filter_upwards [ae_mono (Measure.restrict_mono (fun _ (h : _ ∈ Ioc 0 τ) ↦ h.1.le) le_rfl)
         (hfb x₀).1] with s hs
       rw [hrew s, ← hs]
     rw [hcongr_t]
     have hle := setIntegral_mono_set (hatt x₀).1
       (Eventually.of_forall fun _ ↦ add_nonneg (sq_nonneg _)
         (le_trans (mul_nonneg prob.hr_pos.le (sq_nonneg _)) (prob.hR_coerc _)))
-      (Eventually.of_forall fun _ h ↦ h.1.le)
+      (Eventually.of_forall fun _ (h : _ ∈ Ioc 0 τ) ↦ h.1.le)
     have heq_cost : ∫ s in Ici (0 : ℝ),
         (‖prob.C (S_cl.op s x₀)‖ ^ 2 + inner ℝ ((K_inf x₀) s) (prob.R ((K_inf x₀) s))) =
         infLqrCost prob x₀ (K_inf x₀) := by
@@ -3409,7 +3520,7 @@ theorem infDimLQR_complete_coercive_exp_stable (prob : InfDimLQRProblem H U Y)
       filter_upwards [ae_restrict_mem measurableSet_Ici] with t ht
       have hae_fin : (K_inf x₀ : ℝ → U) =ᵐ[l2MuFin t]
           (fun s ↦ -prob.Rinv (prob.B.adjoint (P_inf (S_cl.op s x₀)))) :=
-        Measure.ae_mono (Measure.restrict_mono (fun _ h ↦ h.1) le_rfl) (hfb x₀).1
+        ae_mono (Measure.restrict_mono Icc_subset_Ici_self le_rfl) (hfb x₀).1
       have hst : S_cl.op t x₀ = mildStateAt prob.toInfDimLTISystem x₀ (K_inf x₀) t := by
         dsimp only [mildStateAt]
         rw [mildForcedAt_ae_congr prob.toInfDimLTISystem ht le_rfl hae_fin]

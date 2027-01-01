@@ -21,8 +21,6 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Order.SaddlePoint
 import OptimizationDynamics.Meta.Provenance
 
-set_option linter.style.longFile 2000
-
 /-!
 # End-to-End Mertens–Neyman (1981) Adaptive Discount Strategies on Finite Game Trees
 
@@ -63,6 +61,8 @@ value existence theorem on finite-state, finite-action zero-sum stochastic game 
   `bewleykohlberg1976`, `sorin2002`.
 -/
 
+set_option linter.style.longFile 2000
+
 @[expose] public section
 
 open Finset Filter Topology
@@ -87,7 +87,8 @@ noncomputable def mnPhi (K L : ℝ) : ℝ := 2 * K * L ^ (-(1 / (2 * K)))
 for every `K ≥ 1`:
 1. `1 < mnBeta K` (so `∫_L^∞ z^{-β} dz < ∞`),
 2. `mnBeta K - 1 - mnBeta K / K < -(1 / (2 * K))`. -/
-@[main_result]
+@[main_result, cite mertensneyman1981
+  "Section 2 (Adaptive exponent schedule)" (relation := adapted)]
 theorem mnBeta_bounds {K : ℝ} (hK : 1 ≤ K) :
     1 < mnBeta K ∧
     mnBeta K - 1 - mnBeta K / K < -(1 / (2 * K)) := by
@@ -239,7 +240,8 @@ theorem mnPsi_taylor_lower_bound {K L Δ z z' : ℝ} (hK : 1 ≤ K) (hL : 1 ≤ 
 for `K ≥ 1`, `L ≥ 1`, `z₁, z₂ ≥ L` with `z₁ ≤ 2 * z₂` and `|z₁ - z₂| ≤ Δ`:
 `((1 - mnLam K z₁) / mnLam K z₁) * |mnLam K z₂ ^ (1 / K) - mnLam K z₁ ^ (1 / K)| ≤`
 `(mnBeta K / K) * 2 ^ (1 + mnBeta K / K) * Δ * L ^ (-(1 / (2 * K)))`. -/
-@[main_result]
+@[main_result, cite mertensneyman1981
+  "Section 2 (Puiseux potential ratio bound)" (relation := adapted)]
 theorem mn_puiseux_ratio_bound {K L Δ z₁ z₂ : ℝ} (hK : 1 ≤ K) (hL : 1 ≤ L)
     (hz₁ : L ≤ z₁) (hz₂ : L ≤ z₂) (hratio : z₁ ≤ 2 * z₂) (hstep : |z₁ - z₂| ≤ Δ) :
     ((1 - mnLam K z₁) / mnLam K z₁) *
@@ -1172,7 +1174,8 @@ theorem discVal_bellman_diff (G : StochGame S A B) {M l μ : ℝ}
 
 /-- **Unconditional discount-Lipschitz bound** for any finite zero-sum stochastic game `G`
 on `(0, 1]` (zero assumed `hcontr_l`/`hcontr_m`!). -/
-@[main_result]
+@[main_result, cite shapley1953
+  "Lipschitz continuity of discounted value"]
 theorem discVal_lip (G : StochGame S A B) {M l μ : ℝ}
     (hrew : ∀ s a b, |G.reward s a b| ≤ M)
     (hl0 : 0 < l) (hl1 : l ≤ 1) (hμ0 : 0 < μ) (hμ1 : μ ≤ 1) (s : S) :
@@ -1697,7 +1700,8 @@ on `(0, l₀]`, then:
    horizon `N : ℕ` such that for **ALL `n ≥ N`**, **ALL** history-dependent opponent strategies `τ`,
    and **ALL** initial states `s₀ : S`:
    `vStar s₀ - ε ≤ gameTreeExpect G σ τ n [] s₀ / n`! -/
-@[main_result]
+@[main_result, cite mertensneyman1981
+  "Main theorem (Uniform lower value guarantee)" (relation := adapted)]
 theorem mertens_neyman_uniform_lower_value (G : StochGame S A B) {K C l₀ : ℝ}
     (hK : 1 ≤ K) (hC : 0 ≤ C) (hl₀ : 0 < l₀) (hl₀1 : l₀ ≤ 1)
     (hpuiseux : ∀ l μ : ℝ, 0 < l → l ≤ l₀ → 0 < μ → μ ≤ l₀ → ∀ s : S,
@@ -1831,7 +1835,8 @@ if `discVal G` admits a `1/K`-Puiseux Hölder modulus near `0⁺` (from Bewley�
 `lim_{l → 0⁺} discVal G l s`, and BOTH players possess `ε`-optimal adaptive history-dependent
 strategies on the actual finite game tree uniformly for all `n ≥ N(ε)`, all `s₀ : S`, and all
 arbitrary history-dependent opponent strategies! -/
-@[main_result]
+@[main_result, cite mertensneyman1981
+  "Main theorem (Existence of uniform value)" (relation := adapted)]
 theorem mertens_neyman_uniform_value_exists (G : StochGame S A B) {K C l₀ : ℝ}
     (hK : 1 ≤ K) (hC : 0 ≤ C) (hl₀ : 0 < l₀) (hl₀1 : l₀ ≤ 1)
     (hpuiseux : ∀ l μ : ℝ, 0 < l → l ≤ l₀ → 0 < μ → μ ≤ l₀ → ∀ s : S,
@@ -1875,7 +1880,8 @@ theorem mertens_neyman_uniform_value_exists (G : StochGame S A B) {K C l₀ : �
 for any fixed `λ ∈ (0, 1]`, playing `optStrat1 G l` guarantees against **every** history-dependent
 opponent `τ` and **every** horizon `n ≥ 1`:
 `v_min - ((1 - λ) / (λ * n)) * (v_max - v_min) ≤ E[(1/n) ∑_{t < n} r_t]`! -/
-@[main_result]
+@[main_result, cite shapley1953
+  "Finite-horizon guarantee of discounted strategy" (relation := adapted)]
 theorem gameTree_constant_lam_lower_bound (G : StochGame S A B) {l vMin vMax : ℝ}
     (hl_pos : 0 < l) (hl_le : l ≤ 1)
     (hv_lo : ∀ s, vMin ≤ discVal G l s) (hv_hi : ∀ s, discVal G l s ≤ vMax)

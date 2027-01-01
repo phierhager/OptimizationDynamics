@@ -108,7 +108,7 @@ private lemma mono_Icc_of_hd {f f' : ℝ → ℝ} {a b : ℝ}
 /-- **Sharp two-point Bernoulli log-Sobolev inequality** (Gross 1975, Lemma 2.1):
 for all `a, b ≥ 0`,
 `(a² log a² + b² log b²) / 2 - ((a² + b²) / 2) log ((a² + b²) / 2) ≤ (a - b)² / 2`. -/
-@[main_result, cite kallenberg2021
+@[main_result, cite gross1975
   "Chapter 27 (Two-point Bernoulli log-Sobolev inequality)" (relation := adapted)]
 theorem two_point_lsi_ineq {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     (a ^ 2 * Real.log (a ^ 2) + b ^ 2 * Real.log (b ^ 2)) / 2 -
@@ -240,7 +240,7 @@ private lemma integral_uniformBool (g : Bool → ℝ) :
   ring
 
 /-- **Dimension-free Gross LSI on the symmetric discrete hypercube `Fin n → Bool`**. -/
-@[main_result, cite kallenberg2021
+@[main_result, cite gross1975
   "Chapter 27 (Gross log-Sobolev inequality on the discrete hypercube)" (relation := adapted)]
 theorem hypercube_gross_lsi (n : ℕ) {f : (Fin n → Bool) → ℝ} (hf_pos : ∀ x, 0 < f x) :
     let γ := Measure.pi fun _ : Fin n ↦ uniformBool
@@ -422,7 +422,7 @@ theorem ouSemigroup_integral_eq {t : ℝ} (ht : 0 ≤ t) {g : ℝ → ℝ}
 /-! ### 3. Gross (1975) 1D & `d`-D Gaussian Log-Sobolev Inequality -/
 
 /-- **Gross (1975) 1D Gaussian Log-Sobolev Inequality** (Bakry–Émery OU heat-flow proof). -/
-@[main_result, cite kallenberg2021
+@[main_result, cite gross1975
   "Chapter 27 (Gross 1D Gaussian log-Sobolev inequality)" (relation := adapted)]
 theorem gaussian_gross_lsi_1d {f f' f'' : ℝ → ℝ}
     (hf_d : ∀ x, HasDerivAt f (f' x) x) (hf'_d : ∀ x, HasDerivAt f' (f'' x) x)
@@ -864,7 +864,7 @@ theorem gaussian_gross_lsi_1d {f f' f'' : ℝ → ℝ}
   rw [hΨ0, hI_eq] at hle; unfold muEnt; linarith
 
 /-- **Scaled 1D Gross Gaussian LSI** on `gaussianReal 0 v` (`v > 0`): sharp constant `2 * v`. -/
-@[main_result, cite kallenberg2021
+@[main_result, cite gross1975
   "Chapter 27 (Scaled 1D Gross Gaussian log-Sobolev inequality)" (relation := adapted)]
 theorem gaussian_gross_lsi_var {v : ℝ≥0} (hv : 0 < v) {f f' f'' : ℝ → ℝ}
     (hf_d : ∀ x, HasDerivAt f (f' x) x) (hf'_d : ∀ x, HasDerivAt f' (f'' x) x)
@@ -947,7 +947,7 @@ private lemma measurePreserving_update_pi {d : ℕ} (μ : Fin d → Measure ℝ)
   exact Finset.prod_congr rfl fun j hj ↦ by rw [Function.update_of_ne (Finset.ne_of_mem_erase hj)]
 
 /-- **Dimension-free `d`-D Gross (1975) Gaussian Log-Sobolev Inequality** (ALL `d : ℕ`, `v > 0`). -/
-@[main_result, cite kallenberg2021
+@[main_result, cite gross1975
   "Chapter 27 (Dimension-free d-dimensional Gross Gaussian log-Sobolev inequality)"
   (relation := adapted)]
 theorem gaussian_gross_lsi_pi (d : ℕ) {v : ℝ≥0} (hv : 0 < v)
@@ -1126,7 +1126,7 @@ private lemma gaussian_exp_lsi {d : ℕ} {v : ℝ≥0} (hv : 0 < v)
         rw [integral_const_mul]; ring
 
 /-- **Dimension-free Borell–TIS Gaussian concentration tail inequality** (ALL `d : ℕ`, `v > 0`). -/
-@[main_result, cite kallenberg2021
+@[main_result, cite gross1975
   "Chapter 27 (Dimension-free Borell–TIS Gaussian concentration inequality)"
   (relation := adapted)]
 theorem gaussian_concentration_tail (d : ℕ) {v : ℝ≥0} (hv : 0 < v)
@@ -1144,7 +1144,7 @@ theorem gaussian_concentration_tail (d : ℕ) {v : ℝ≥0} (hv : 0 < v)
     (gaussian_exp_lsi hv hg_m hg_d hg'_d hg'_m hg''_m hg_bd hg'_bd hg''_bd hlip) ht
 
 /-- **Dimension-free Gaussian Talagrand `T₁` transport-entropy inequality** (ALL `d : ℕ`). -/
-@[main_result, cite kallenberg2021
+@[main_result, cite gross1975
   "Chapter 27 (Dimension-free Gaussian Talagrand T₁ inequality)" (relation := adapted)]
 theorem gaussian_talagrand_t1 (d : ℕ) {v : ℝ≥0} (hv : 0 < v)
     {ν : Measure (Fin d → ℝ)} [IsProbabilityMeasure ν]
@@ -1230,7 +1230,7 @@ private lemma poincare_scalar_lb {t : ℝ} (ht : |t| ≤ 1 / 2) :
     simpa using hbranch (-1) (Or.inr rfl) (-t) ⟨by linarith, by rwa [abs_of_nonpos h] at ht⟩
 
 /-- **Dimension-free `d`-D Gaussian Poincaré inequality** (sharp constant `v`, ALL `d : ℕ`). -/
-@[main_result, cite kallenberg2021
+@[main_result, cite gross1975
   "Chapter 27 (Dimension-free Gaussian Poincaré inequality)" (relation := adapted)]
 theorem gaussian_poincare_pi (d : ℕ) {v : ℝ≥0} (hv : 0 < v)
     {g : (Fin d → ℝ) → ℝ} (hg_m : Measurable g)

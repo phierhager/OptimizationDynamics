@@ -62,7 +62,7 @@ omit [CompleteSpace H] in
 /-- **Exact Parseval identity & semigroup growth bound** on an arbitrary separable real
 Hilbert space `H` with Hilbert basis `e : HilbertBasis ℕ ℝ H`:
 `∑' j, ⟪e j, S.op τ v⟫² = ‖S.op τ v‖² ≤ M² * exp(2 * max a 0 * τ) * ‖v‖²` for `τ ≥ 0`. -/
-@[main_result, cite pazy1983
+@[main_result, cite dapratozabczyk2014
   "Chapter 1 (Parseval identity and exponential growth bound for C₀-semigroups)"
   (relation := adapted)]
 theorem parseval_semigroup_apply {M a : ℝ} (S : C0Semigroup ℝ H) (hG : S.HasGrowthBound M a)
@@ -110,7 +110,7 @@ for any `C₀`-semigroup `S` with growth bound `(M, a)` and any `L_B`-Lipschitz 
 noise `B : H → ℕ → H` (`∑' k, ‖B x k - B y k‖² ≤ L_B² * ‖x - y‖²`),
 `∑' p : ℕ × ℕ, ⟪e p.2, S.op τ (B x p.1 - B y p.1)⟫² ≤
   M² * exp(2 * max a 0 * τ) * L_B² * ‖x - y‖²`! -/
-@[main_result, cite pazy1983
+@[main_result, cite dapratozabczyk2014
   "Chapter 1 (Pointwise Hilbert–Schmidt semigroup Lipschitz inequality)"
   (relation := adapted)]
 theorem hs_semigroup_lip_pointwise {M a : ℝ} {L_B : ℝ≥0}
@@ -148,7 +148,7 @@ theorem hs_semigroup_lip_pointwise {M a : ℝ} {L_B : ℝ≥0}
 /-- **Unconditional `hsItoIntegral` Lipschitz bound** from the exact semigroup-Parseval
 inequality `hs_semigroup_lip_pointwise` integrated over `[0, t]` — discharging `hhs_lip` in
 `DaPratoZabczykComplete.dpz_mult_mild_of_hs_ito`! -/
-@[main_result, cite pazy1983
+@[main_result, cite dapratozabczyk2014
   "Chapter 1 (Integrated Parseval–Itô Lipschitz bound for multiplicative SPDEs)"
   (relation := adapted)]
 theorem hs_ito_parseval_lip_bound {M a : ℝ} {L_B : ℝ≥0}
@@ -209,7 +209,7 @@ omit [CompleteSpace H] in
 /-- **Diagonal multiplicative stochastic heat equation** `du = Δu dt + σ u dW`
 (`B u k = σ_k • u`, `σ ∈ ℓ²(ℕ)`) satisfies the exact Hilbert–Schmidt semigroup Lipschitz
 bound unconditionally on ANY separable real Hilbert space `H`! -/
-@[main_result, cite pazy1983
+@[main_result, cite dapratozabczyk2014
   "Chapter 1 (Diagonal multiplicative heat equation HS semigroup Lipschitz bound)"
   (relation := adapted)]
 theorem diag_mult_heat_hs_bound {M a : ℝ}
@@ -236,7 +236,7 @@ Global existence, uniqueness, adaptedness, and Bielecki initial-data stability f
 `du = A u dt + F(t, u) dt + σ u dW` (`σ ∈ ℓ²(ℕ)`, `B u k = σ_k • u`) on ANY separable real
 Hilbert space `H` — **ZERO** assumed `Φ`, `hmode_le`, `hΦ_sum`, `hdiff_sum`, `hhs_lip`,
 `hst_cont`, `hpic_cont`, or `hconv_int`! -/
-@[main_result, cite karatzasshreve1991
+@[main_result, cite dapratozabczyk2014
   "Chapter 3 (Global mild solution for diagonal multiplicative stochastic heat equation)"
   (relation := adapted)]
 theorem diag_mult_heat_spde_existsUnique {M a : ℝ} {L_F : ℝ≥0}

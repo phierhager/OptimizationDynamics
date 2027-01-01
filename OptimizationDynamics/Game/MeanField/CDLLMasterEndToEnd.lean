@@ -134,14 +134,16 @@ theorem meanVec_empW2 {d N : ℕ} [NeZero N] (x : Fin N → EuclideanSpace ℝ (
     meanVec (empW2 N x) = (N : ℝ)⁻¹ • ∑ j : Fin N, x j := by
   ext k
   have hcoord : ∀ μ : WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d)),
-      meanVec μ k = ∫ y, y k ∂(μ.toProbabilityMeasure : Measure _) := by
+      meanVec μ k =
+        ∫ y : EuclideanSpace ℝ (Fin d), y k
+          ∂(μ.toProbabilityMeasure : Measure (EuclideanSpace ℝ (Fin d))) := by
     intro μ
     have hint : Integrable (fun y : EuclideanSpace ℝ (Fin d) ↦ y)
         (μ.toProbabilityMeasure : Measure _) := (memLp_id μ).integrable one_le_two
     have hL := (EuclideanSpace.proj k).integral_comp_comm hint
     simpa [meanVec] using hL.symm
   rw [hcoord (empW2 N x), integral_empW2_eq_avg N x]
-  simp only [PiLp.smul_apply, smul_eq_mul, Finset.sum_apply, PiLp.toLp_apply]
+  simp only [PiLp.smul_apply, smul_eq_mul]
   congr 1
   change ∑ j : Fin N, (x j).ofLp k = (∑ j : Fin N, x j).ofLp k
   exact (map_sum (EuclideanSpace.proj k) x Finset.univ).symm
@@ -172,7 +174,10 @@ theorem hasFDerivAt_masterProj_diag_of_consistent {d N : ℕ} [NeZero N]
       EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) →
       (EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d))}
     (hM : IsConsistentMasterEquationSolution T ν ν₀ I Ham gradHam F G U gU DyG DxG Hμμ)
-    (t : ℝ) (x : Fin N → EuclideanSpace ℝ (Fin d)) (i : Fin N) :
+    (t : ℝ) (x : Fin N → EuclideanSpace ℝ (Fin d)) (i : Fin N)
+    (hjoint : HasFDerivAt (fun z ↦ U t z (empW2 N (Function.update x i z)) -
+        U t z (empW2 N x) - U t (x i) (empW2 N (Function.update x i z)))
+        (0 : EuclideanSpace ℝ (Fin d) →L[ℝ] ℝ) (x i)) :
     HasFDerivAt (fun z ↦ masterProj U N i t (Function.update x i z))
       (innerSL ℝ (gradient (fun z ↦ U t z (empW2 N x)) (x i) +
         (N : ℝ)⁻¹ • gU t (x i) (empW2 N x) (x i))) (x i) := by
@@ -181,8 +186,7 @@ theorem hasFDerivAt_masterProj_diag_of_consistent {d N : ℕ} [NeZero N]
     have hd := ((hM.u_contDiff t (empW2 N x)).differentiable (by norm_num) (x i)).hasFDerivAt
     rwa [← toDual_gradient] at hd
   have hm := hM.lions_deriv t (x i) (empW2 N x)
-  have hdiag := hasFDerivAt_masterProj_diag_of_split hx hm
-  simpa only [map_add, map_smul] using hdiag
+  exact hasFDerivAt_masterProj_diag_of_split i hx hm hjoint
 
 /-- Local-Lipschitz version of `masterProj_common_noise_residual_of_consistent`: only requires
 Lipschitzness of `Ham` and `gradHam` at the evaluated gradients (so it applies directly to the
@@ -434,7 +438,7 @@ for any differentiable error bound `e : ℝ → ℝ` on `[0, T]` with terminal c
 and backward differential inequality `-e'(t) ≤ L * e(t) + C_res / N` (`L > 0`):
 **`e(t) ≤ (C_res / N) * ((exp (L * (T - t)) - 1) / L)`** for all `t ∈ [0, T]`! -/
 @[main_result, cite carmonadelarue2018
-  "Vol. II, Ch. 6 (O(1/N) backward parabolic Grönwall bound)"]
+  "Vol. II, Ch. 6 (O(1/N) backward parabolic Grönwall bound)" (relation := adapted)]
 theorem cdll_backward_diff_gronwall {N : ℕ} [NeZero N] {T L C_res : ℝ} (hL : 0 < L)
     {e : ℝ → ℝ} (he_d : ∀ t ∈ Icc 0 T, HasDerivAt e (deriv e t) t)
     (he_term : e T = 0)
@@ -481,7 +485,8 @@ directly constructs `IsConsistentMasterEquationSolution` via
 `hasFDerivAt_masterProj_diag_of_consistent`, proves uniform `Hμμ` and `gU` bounds, and obtains
 an explicit `O(1/N)` common-noise `N`-player Nash residual! -/
 @[main_result, cite carmonadelarue2018
-  "Vol. II, Ch. 6 (Non-LQ common-noise master equation and O(1/N) Nash residual)"]
+  "Vol. II, Ch. 6 (separable potential with quadratic H and manufactured F)"
+  (relation := adapted)]
 theorem cdll_nonlinear_potential_end_to_end {d N : ℕ} [NeZero N] {T ν ν₀ : ℝ}
     (hT : 0 ≤ T) (hν : 0 < ν) (hν₀ : 0 ≤ ν₀)
     (g : BoundedC2Test (EuclideanSpace ℝ (Fin d)))
@@ -566,7 +571,9 @@ theorem cdll_nonlinear_potential_end_to_end {d N : ℕ} [NeZero N] {T ν ν₀ :
     refine le_of_tendsto htend (Filter.Eventually.of_forall fun s ↦ ?_)
     rw [norm_smul, Real.norm_eq_abs, abs_inv]
     by_cases hs : s = 0
-    · subst hs; simp; exact mul_nonneg L₁.2 (norm_nonneg v)
+    · subst hs
+      simp only [abs_zero, inv_zero, zero_smul, add_zero, sub_self, norm_zero, mul_zero]
+      exact mul_nonneg L₁.2 (norm_nonneg v)
     · have hlip := hgradW_lip.dist_le_mul (u + s • v) u
       rw [dist_eq_norm, dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs] at hlip
       have hs_pos : 0 < |s| := abs_pos.mpr hs
@@ -596,7 +603,10 @@ theorem cdll_nonlinear_potential_end_to_end {d N : ℕ} [NeZero N] {T ν ν₀ :
           _ ≤ (L₁ : ℝ) * ‖a - b‖ + ‖gradW 0‖ := by linarith
           _ ≤ ‖gradW 0‖ + (L₁ : ℝ) * (2 * R) := by
               have ht := (norm_sub_le a b).trans (by linarith : ‖a‖ + ‖b‖ ≤ 2 * R)
-              linarith [mul_le_mul_of_nonneg_left ht L₁.2]
+              have hm : (L₁ : ℝ) * ‖a - b‖ ≤ (L₁ : ℝ) * (2 * R) :=
+                mul_le_mul_of_nonneg_left ht L₁.coe_nonneg
+              rw [add_comm]
+              exact add_le_add_right hm _
       have h2 : ‖gradW (b - a)‖ ≤ ‖gradW 0‖ + (L₁ : ℝ) * (2 * R) := by
         have h := hgradW_lip.dist_le_mul (b - a) 0
         rw [dist_eq_norm, dist_zero_right] at h
@@ -605,7 +615,10 @@ theorem cdll_nonlinear_potential_end_to_end {d N : ℕ} [NeZero N] {T ν ν₀ :
           _ ≤ (L₁ : ℝ) * ‖b - a‖ + ‖gradW 0‖ := by linarith
           _ ≤ ‖gradW 0‖ + (L₁ : ℝ) * (2 * R) := by
               have ht := (norm_sub_le b a).trans (by linarith : ‖b‖ + ‖a‖ ≤ 2 * R)
-              linarith [mul_le_mul_of_nonneg_left ht L₁.2]
+              have hm : (L₁ : ℝ) * ‖b - a‖ ≤ (L₁ : ℝ) * (2 * R) :=
+                mul_le_mul_of_nonneg_left ht L₁.coe_nonneg
+              rw [add_comm]
+              exact add_le_add_right hm _
       calc ‖gradW (a - b) - gradW (b - a)‖
           ≤ ‖gradW (a - b)‖ + ‖gradW (b - a)‖ := norm_sub_le _ _
         _ ≤ M_g := by dsimp [M_g]; linarith
@@ -614,6 +627,7 @@ theorem cdll_nonlinear_potential_end_to_end {d N : ℕ} [NeZero N] {T ν ν₀ :
       fun j ↦ by
         have hmeas_eq : (μN.toProbabilityMeasure : Measure E) =
             ∑ k : Fin N, ((N : ENNReal)⁻¹) • Measure.dirac (x k) := by
+          classical
           ext s hs
           have hlaw : (μN.toProbabilityMeasure : Measure E) s =
               ((unifFin N : ProbabilityMeasure (Fin N)) : Measure (Fin N))
@@ -649,7 +663,13 @@ theorem cdll_nonlinear_potential_end_to_end {d N : ℕ} [NeZero N] {T ν ν₀ :
       fun _ _ μ y ↦ ∫ z, (gradW (y - z) - gradW (z - y)) ∂(μ.toProbabilityMeasure : Measure E)
     let hdu (j : Fin N) : E :=
       gradient (fun z ↦ U t z μN) (x j) + (N : ℝ)⁻¹ • gU t (x j) μN (x j)
-    refine ⟨fun j ↦ hasFDerivAt_masterProj_diag_of_consistent hM t x j, ?_⟩
+    refine ⟨fun j ↦ hasFDerivAt_masterProj_diag_of_consistent hM t x j ?_, ?_⟩
+    · have hconst : (fun z ↦ U t z (empW2 N (Function.update x j z)) -
+          U t z (empW2 N x) - U t (x j) (empW2 N (Function.update x j z))) =
+          fun _ ↦ -interactionEnergy W (empW2 N x) - uCH t (x j) := by
+        funext z; dsimp [U]; ring
+      rw [hconst]
+      exact hasFDerivAt_const _ (x j)
     have hdtU := hM.pde t ht (x i) μN
     have hderiv_eq : HasDerivAt (fun s ↦ masterProj U N i s x)
         (deriv (fun s ↦ masterProj U N i s x) t) t := by
@@ -667,7 +687,7 @@ theorem cdll_nonlinear_potential_end_to_end {d N : ℕ} [NeZero N] {T ν ν₀ :
         have hN1 : (N : ℝ)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (by exact_mod_cast NeZero.pos N)
         exact (mul_le_mul hN1 (hgU_bd i) (norm_nonneg _) zero_le_one).trans_eq (one_mul _)
       have hq_le : ‖q‖ ≤ ‖p‖ + M_g := by
-        calc ‖q‖ = ‖p - (p - q)‖ := by abel_nf
+        calc ‖q‖ = ‖p - (p - q)‖ := by rw [sub_sub_cancel]
           _ ≤ ‖p‖ + ‖p - q‖ := norm_sub_le _ _
           _ ≤ ‖p‖ + M_g := by linarith
       have hsum_le : (1 / 2 : ℝ) * (‖p‖ + ‖q‖) ≤ ‖p‖ + M_g := by linarith [norm_nonneg p, hMg_nn]
@@ -691,7 +711,9 @@ theorem cdll_nonlinear_potential_end_to_end {d N : ℕ} [NeZero N] {T ν ν₀ :
       (hdu i) hdu rfl hdu_all_bd hLH_pt (fun _ ↦ by simp)
       hgU_bd (fun _ ↦ by simp) hHμμ_norm
       (deriv (fun s ↦ masterProj U N i s x) t) hderiv_eq
-    simpa only [one_mul, mul_zero, zero_add] using hres
+    refine (le_trans (le_of_eq ?_) hres).trans_eq ?_
+    · congr 2
+    · ring
 
 /-! ### Part 4: Exact `N`-player Nash value `v^{N,i}` & `O(1/N)` convergence -/
 
@@ -712,7 +734,7 @@ private lemma hasFDerivAt_half_norm_sub_sq'' {E : Type*}
   rw [heq]
   convert h2.const_mul (1 / 2 : ℝ) using 1
   ext v
-  simp only [ContinuousLinearMap.smul_apply, smul_eq_mul]
+  simp only [smul_apply, smul_eq_mul]
   ring
 
 private lemma gradient_of_hasFDerivAt_innerSL' {E : Type*}
@@ -734,12 +756,10 @@ private lemma laplacian_half_norm_sub_sq'' {d : ℕ} (m₀ x : EuclideanSpace �
     exact ((innerSL ℝ : E →L[ℝ] E →L[ℝ] ℝ).hasFDerivAt.comp x hlin).fderiv
   rw [hfd1, hfd2]
   have hsum : ∀ i : Fin d,
-      ((innerSL ℝ : E →L[ℝ] E →L[ℝ] ℝ) (EuclideanSpace.basisFun (Fin d) ℝ i))
-        (EuclideanSpace.basisFun (Fin d) ℝ i) = 1 := fun i ↦ by
-    change inner ℝ (EuclideanSpace.basisFun (Fin d) ℝ i)
-      (EuclideanSpace.basisFun (Fin d) ℝ i) = 1
-    rw [real_inner_self_eq_norm_sq, EuclideanSpace.basisFun_apply, EuclideanSpace.single,
-      PiLp.norm_single]
+      ((innerSL ℝ : E →L[ℝ] E →L[ℝ] ℝ) (EuclideanSpace.single i (1 : ℝ)))
+        (EuclideanSpace.single i (1 : ℝ)) = 1 := fun i ↦ by
+    change inner ℝ (EuclideanSpace.single i (1 : ℝ)) (EuclideanSpace.single i (1 : ℝ)) = 1
+    rw [real_inner_self_eq_norm_sq]
     simp
   simp [hsum]
 
@@ -767,7 +787,7 @@ ALL `x ∈ (ℝ^d)^N`** that `v^{N,i} = flockingNPlayerValue N T ν c i` satisfi
    `∂_t v^{N,i} = ½‖∇_i v^{N,i}‖² - ν Δ_i v^{N,i} - ν₀ Δ_comm v^{N,i} +`
    `∑_{j ≠ i} ⟪∇_j v^{N,i}, ∇_j v^{N,j}⟫`! -/
 @[main_result, cite carmonadelarue2018
-  "Vol. II, Ch. 6 (Exact N-player common-noise Nash HJB system)"]
+  "Vol. II, Ch. 6 (LQ flocking specialization)" (relation := specializes)]
 theorem flockingNPlayerValue_is_exact_nash_pde {d N : ℕ} [NeZero N] {T ν ν₀ c : ℝ}
     (hc : 0 ≤ c) (i : Fin N) (t : ℝ) (ht : t ≤ T)
     (x : Fin N → EuclideanSpace ℝ (Fin d)) :
@@ -804,11 +824,11 @@ theorem flockingNPlayerValue_is_exact_nash_pde {d N : ℕ} [NeZero N] {T ν ν�
     have hs : 0 ≤ s := sub_nonneg.mpr ht
     nlinarith [mul_nonneg (mul_nonneg hc hη_nn) hs]
   have hy_eq : ∀ j : Fin N, x j - δ • ∑ k : Fin N, x k = y j := fun j ↦ by
-    dsimp [y, δ]; rw [meanVec_empW2 N x]
+    dsimp [y, δ]; rw [meanVec_empW2 x]
   have hsum_y : ∑ j : Fin N, y j = 0 := by
     simp_rw [← hy_eq]
     rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
-      nsmul_eq_smul_cast ℝ, smul_smul, mul_inv_cancel₀ hNpos.ne', one_smul, sub_self]
+      ← Nat.cast_smul_eq_nsmul ℝ, smul_smul, mul_inv_cancel₀ hNpos.ne', one_smul, sub_self]
   have hsum_erase : ∑ j ∈ Finset.univ.erase i, y j = -y i := by
     have h := Finset.add_sum_erase Finset.univ y (Finset.mem_univ i)
     rw [hsum_y] at h
@@ -827,13 +847,13 @@ theorem flockingNPlayerValue_is_exact_nash_pde {d N : ℕ} [NeZero N] {T ν ν�
       rw [← h1, ← h2]; abel
     rw [hsum_upd, smul_add, ← hy_eq i]
     by_cases hji : j = i
-    · subst hji; rw [Function.update_self, if_pos rfl]
+    · subst hji; rw [Function.update_self, ite_eq_left rfl]
       dsimp [θ]; rw [sub_smul, one_smul]; abel
-    · rw [Function.update_of_ne (Ne.symm hji), if_neg hji, neg_smul]; abel
+    · rw [Function.update_of_ne (Ne.symm hji), ite_eq_right hji, neg_smul]; abel
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · -- 1. Terminal condition
     unfold flockingNPlayerValue
-    simp [meanVec_empW2 N x]
+    simp [meanVec_empW2 x]
   · -- 2. Exact partial gradients
     intro j
     let αj : ℝ := if j = i then θ else -δ
@@ -845,38 +865,48 @@ theorem flockingNPlayerValue_is_exact_nash_pde {d N : ℕ} [NeZero N] {T ν ν�
     rw [hfn]
     have haff : HasFDerivAt (fun z : E ↦ y i + αj • (z - x j))
         (αj • ContinuousLinearMap.id ℝ E) (x j) := by
-      have h1 := ((hasFDerivAt_id (x j)).sub_const (x j)).const_smul αj
+      have h1 : HasFDerivAt (fun z : E ↦ αj • (z - x j))
+          (αj • ContinuousLinearMap.id ℝ E) (x j) :=
+        ((hasFDerivAt_id (x j)).sub_const (x j)).const_smul αj
       exact h1.const_add (y i)
     have hq : HasFDerivAt (fun w : E ↦ (1 / 2 : ℝ) * ‖w‖ ^ 2) (innerSL ℝ (y i))
         (y i + αj • (x j - x j)) := by
-      simpa only [sub_self, smul_zero, add_zero] using
-        hasFDerivAt_half_norm_sub_sq'' (0 : E) (y i)
-    have hcomp := ((hq.comp (x j) haff).const_mul aN).add_const _
+      have h0 := hasFDerivAt_half_norm_sub_sq'' (0 : E) (y i)
+      simp only [sub_zero] at h0
+      simpa only [sub_self, smul_zero, add_zero] using h0
+    have hcomp := ((hq.comp (x j) haff).const_mul aN).add_const
+      (ν * (d : ℝ) * (((N : ℝ) - 1) / ((N : ℝ) + 1)) * Real.log (1 + c * η * s))
     refine hcomp.congr_fderiv ?_
     ext v
-    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.smul_apply,
-      ContinuousLinearMap.id_apply, smul_eq_mul, innerSL_apply_apply, real_inner_smul_right,
+    simp only [ContinuousLinearMap.comp_apply, smul_apply,
+      smul_eq_mul, innerSL_apply_apply, real_inner_smul_right,
       gradV, αj]
     by_cases hji : j = i
-    · rw [if_pos hji, if_pos hji, real_inner_smul_left]; ring
-    · rw [if_neg hji, if_neg hji, real_inner_smul_left]; ring
+    · rw [ite_eq_left hji, ite_eq_left hji, real_inner_smul_left]
+      change aN * (θ * inner ℝ (y i) v) = aN * θ * inner ℝ (y i) v
+      ring
+    · rw [ite_eq_right hji, ite_eq_right hji, real_inner_smul_left]
+      change aN * (-δ * inner ℝ (y i) v) = -(aN * δ) * inner ℝ (y i) v
+      ring
   · -- 3. Exact idiosyncratic Laplacian
     have hfn : (fun z ↦ flockingNPlayerValue N T ν c i t (Function.update x i z)) =
         fun z ↦ (aN * θ ^ 2) • ((1 / 2 : ℝ) * ‖z - (x i - θ⁻¹ • y i)‖ ^ 2) +
           ν * (d : ℝ) * (((N : ℝ) - 1) / ((N : ℝ) + 1)) * Real.log (1 + c * η * s) := by
       funext z; unfold flockingNPlayerValue
-      rw [hupd_eq i z, if_pos rfl]
+      rw [hupd_eq i z, ite_eq_left rfl]
       by_cases hθ0 : θ = 0
       · have hδ1 : δ = 1 := by linarith
         have hN1' : (N : ℝ) = 1 := by
           dsimp [δ] at hδ1; exact inv_eq_one.mp hδ1
         have hN1n : N = 1 := by exact_mod_cast hN1'
         have hy0 : y i = 0 := by
-          dsimp [y]; rw [meanVec_empW2 N x]
-          subst hN1n; simp [Fin.sum_univ_one]
-        simp [hθ0, hy0, aN, η, s]
+          dsimp [y]; rw [meanVec_empW2 x]
+          subst hN1n; simp [Fin.eq_zero i]
+        simp [hθ0, hy0, hN1n, aN, η, s]
       · have hrew : y i + θ • (z - x i) = θ • (z - (x i - θ⁻¹ • y i)) := by
-          rw [smul_sub, smul_sub, smul_smul, mul_inv_cancel₀ hθ0, one_smul]; abel
+          rw [smul_sub θ z (x i - θ⁻¹ • y i), smul_sub θ (x i),
+            smul_smul, mul_inv_cancel₀ hθ0, one_smul]
+          module
         rw [hrew, norm_smul, Real.norm_of_nonneg hθ_nn, mul_pow, smul_eq_mul]
         dsimp [aN, η, s]; ring
     by_cases hθ0 : θ = 0
@@ -904,23 +934,25 @@ theorem flockingNPlayerValue_is_exact_nash_pde {d N : ℕ} [NeZero N] {T ν ν�
         exact ((((hq_c2.fderiv_right (m := 1) (by norm_num)).differentiable
           one_ne_zero (x i)).hasFDerivAt).const_smul (aN * θ ^ 2)).fderiv
       rw [laplacian_eq_sum_fderiv_two, hfd1, hfd2]
-      simp only [ContinuousLinearMap.smul_apply, smul_eq_mul, ← Finset.mul_sum]
+      simp only [smul_apply, smul_eq_mul, ← Finset.mul_sum]
       rw [← laplacian_eq_sum_fderiv_two, laplacian_half_norm_sub_sq'']
-      dsimp [lap_i]
   · -- 4. Exact zero common-noise directional derivative (translation invariance!)
     intro h
     have hconst : (fun r : ℝ ↦ flockingNPlayerValue N T ν c i t (fun j ↦ x j + r • h)) =
         fun _ ↦ flockingNPlayerValue N T ν c i t x := by
       funext r; unfold flockingNPlayerValue
-      congr 3
-      rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
-        nsmul_eq_smul_cast ℝ, smul_add, smul_smul, inv_mul_cancel₀ hNpos.ne', one_smul]
-      abel
+      have hshift : x i + r • h - (N : ℝ)⁻¹ • ∑ j : Fin N, (x j + r • h) =
+          x i - (N : ℝ)⁻¹ • ∑ j : Fin N, x j := by
+        rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+          ← Nat.cast_smul_eq_nsmul ℝ, smul_add, smul_smul, inv_mul_cancel₀ hNpos.ne', one_smul]
+        abel
+      simp only [hshift]
     rw [hconst]; exact hasDerivAt_const 0 _
   · -- 5. Exact time derivative = exact `N`-player common-noise Nash HJB RHS!
     have hs_d : HasDerivAt (fun τ : ℝ ↦ 1 + c * η * (T - τ)) (-(c * η)) t := by
-      have h1 : HasDerivAt (fun τ : ℝ ↦ T - τ) (-1) t := by
-        simpa using (hasDerivAt_const t T).sub (hasDerivAt_id t)
+      have h1 : HasDerivAt (fun τ : ℝ ↦ T - τ) (-1) t :=
+        ((hasDerivAt_id t).neg.const_add T).congr_of_eventuallyEq
+          (Filter.Eventually.of_forall fun τ ↦ by dsimp only [Pi.neg_apply, id_eq]; ring)
       simpa [mul_neg, mul_one] using (h1.const_mul (c * η)).const_add 1
     have haN_d : HasDerivAt (fun τ : ℝ ↦ c / (1 + c * η * (T - τ))) (η * aN ^ 2) t := by
       refine ((hasDerivAt_const t c).div hs_d hden_pos.ne').congr_deriv ?_
@@ -936,10 +968,8 @@ theorem flockingNPlayerValue_is_exact_nash_pde {d N : ℕ} [NeZero N] {T ν ν�
       have hlog := hs_d.log hden_pos.ne'
       refine (hlog.const_mul (ν * (d : ℝ) * (((N : ℝ) - 1) / ((N : ℝ) + 1)))).congr_deriv ?_
       dsimp [lap_i, aN, s]
-      calc ν * (d : ℝ) * (((N : ℝ) - 1) / ((N : ℝ) + 1)) * (-(c * η) / (1 + c * η * (T - t)))
-          = -(ν * (c / (1 + c * η * (T - t))) *
-              ((((N : ℝ) - 1) / ((N : ℝ) + 1)) * η) * (d : ℝ)) := by ring
-        _ = -(ν * (c / (1 + c * η * (T - t))) * θ ^ 2 * (d : ℝ)) := by rw [hφ_coeff]
+      rw [← hφ_coeff]
+      ring
     have htot := ((haN_d.div_const 2).mul_const (‖x i - δ • ∑ j : Fin N, x j‖ ^ 2)).add hφN_d
     refine htot.congr_deriv ?_
     rw [hy_eq i]
@@ -949,7 +979,7 @@ theorem flockingNPlayerValue_is_exact_nash_pde {d N : ℕ} [NeZero N] {T ν ν�
           inner ℝ (gradV i j) (gradV j j) = -(aN ^ 2 * δ * θ) * inner ℝ (y i) (y j) := by
         intro j hj
         dsimp [gradV]
-        rw [if_neg (Finset.ne_of_mem_erase hj), if_pos rfl,
+        rw [ite_eq_right (Finset.ne_of_mem_erase hj), ite_eq_left rfl,
           real_inner_smul_left, real_inner_smul_right]
         ring
       rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum, ← inner_sum, hsum_erase,
@@ -957,7 +987,7 @@ theorem flockingNPlayerValue_is_exact_nash_pde {d N : ℕ} [NeZero N] {T ν ν�
       ring
     have hgrad_norm : ‖gradV i i‖ ^ 2 = aN ^ 2 * θ ^ 2 * ‖y i‖ ^ 2 := by
       dsimp [gradV]
-      rw [if_pos rfl, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]; ring
+      rw [ite_eq_left rfl, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]; ring
     rw [hcross, hgrad_norm]
     have hη_eq : η = θ ^ 2 + 2 * δ * θ := by dsimp [η, θ]; ring
     rw [hη_eq]; ring
@@ -971,7 +1001,7 @@ ALL `T, ν, ν₀, c ≥ 0`, ALL `t ∈ [0, T]`, ALL `i : Fin N`, and ALL `x ∈
 **`|v^{N,i}(t, x) - masterProj U N i t x| ≤`
 `(c² T / (2 N²)) ‖x_i - m_N(x)‖² + ν d (2 log(1 + c T) + c T) / N`**! -/
 @[main_result, cite carmonadelarue2018
-  "Vol. II, Thm. 6.2.1 (Quantitative O(1/N) convergence of N-player value to master equation)"]
+  "Vol. II, Thm. 6.2.1 (LQ flocking specialization)" (relation := specializes)]
 theorem cdll_nplayer_flocking_nash_convergence {d N : ℕ} [NeZero N] {T ν ν₀ c : ℝ}
     (hT : 0 ≤ T) (hν : 0 ≤ ν) (hν₀ : 0 ≤ ν₀) (hc : 0 ≤ c) :
     let E := EuclideanSpace ℝ (Fin d)
@@ -1002,6 +1032,7 @@ theorem cdll_nplayer_flocking_nash_convergence {d N : ℕ} [NeZero N] {T ν ν�
         (c ^ 2 * T / (2 * (N : ℝ) ^ 2)) * ‖x i - meanVec (empW2 N x)‖ ^ 2 +
         ν * (d : ℝ) * (2 * Real.log (1 + c * T) + c * T) / (N : ℝ)) := by
   intro E Ham gradHam F G U
+  have _ := hν₀
   refine ⟨?_, ?_, ?_⟩
   · -- Part 1: Verify `U` is a genuine `IsConsistentMasterEquationSolution` at `α = 1`.
     let A : ℝ → ℝ := fun s ↦ c / (1 + c * s)
@@ -1023,13 +1054,13 @@ theorem cdll_nplayer_flocking_nash_convergence {d N : ℕ} [NeZero N] {T ν ν�
         rw [hfn]
         refine ((hasFDerivAt_half_norm_sub_sq'' (meanVec μ) x).const_mul (A (T - t))
           |>.add_const _).congr_fderiv ?_
-        ext v; simp [real_inner_smul_left]
+        ext v; simp
     have hU_grad : ∀ t x μ, gradient (fun z ↦ U t z μ) x = A (T - t) • (x - meanVec μ) :=
       fun t x μ ↦ gradient_of_hasFDerivAt_innerSL' (hU_fderiv_x t x μ)
     have hU_lap : ∀ t x μ, Δ (fun z ↦ U t z μ) x = A (T - t) * (d : ℝ) := fun t x μ ↦ by
       have hfn : (fun z ↦ U t z μ) = fun z ↦
           A (T - t) • ((1 / 2 : ℝ) * ‖z - meanVec μ‖ ^ 2) + φ (T - t) := by
-        funext z; dsimp [U, A, φ]; rw [smul_eq_mul]; ring
+        funext z; dsimp [U, A, φ]; ring
       rw [hfn]
       have hq_c2 : ContDiff ℝ 2 (fun z : E ↦ (1 / 2 : ℝ) * ‖z - meanVec μ‖ ^ 2) :=
         contDiff_const.mul ((contDiff_id.sub contDiff_const).norm_sq ℝ)
@@ -1045,7 +1076,7 @@ theorem cdll_nplayer_flocking_nash_convergence {d N : ℕ} [NeZero N] {T ν ν�
         ((((hq_c2.fderiv_right (m := 1) (by norm_num)).differentiable
           one_ne_zero x).hasFDerivAt).const_smul (A (T - t))).fderiv
       rw [laplacian_eq_sum_fderiv_two, hfd1, hfd2]
-      simp only [ContinuousLinearMap.smul_apply, smul_eq_mul, ← Finset.mul_sum]
+      simp only [smul_apply, smul_eq_mul, ← Finset.mul_sum]
       rw [← laplacian_eq_sum_fderiv_two, laplacian_half_norm_sub_sq'']
     exact
       { u_contDiff := fun t μ ↦ by
@@ -1105,25 +1136,36 @@ theorem cdll_nplayer_flocking_nash_convergence {d N : ℕ} [NeZero N] {T ν ν�
             rw [hlin]
             have hcent : ∫ y, inner ℝ (x - meanVec μ) (y - meanVec μ)
                 ∂(μ.toProbabilityMeasure : Measure E) = 0 := by
-              have hint := (memLp_id μ).integrable one_le_two
+              have hint : Integrable (fun y : E ↦ y) (μ.toProbabilityMeasure : Measure E) :=
+                (memLp_id μ).integrable one_le_two
               have hcomm := (innerSL ℝ (x - meanVec μ)).integral_comp_comm
                 (hint.sub (integrable_const (meanVec μ)))
               have hsub : ∫ y, (y - meanVec μ) ∂(μ.toProbabilityMeasure : Measure E) = 0 := by
-                rw [integral_sub hint (integrable_const _), integral_const]
-                simp [meanVec]
-              simpa [hsub] using hcomm
+                rw [integral_sub hint (integrable_const _), integral_const, probReal_univ, one_smul]
+                exact sub_self _
+              have hcomm' : ∫ y, (innerSL ℝ (x - meanVec μ)) (y - meanVec μ)
+                  ∂(μ.toProbabilityMeasure : Measure E) =
+                  (innerSL ℝ (x - meanVec μ))
+                    (∫ y, (y - meanVec μ) ∂(μ.toProbabilityMeasure : Measure E)) := hcomm
+              change ∫ y, (innerSL ℝ (x - meanVec μ)) (y - meanVec μ)
+                ∂(μ.toProbabilityMeasure : Measure E) = 0
+              rw [hcomm', hsub, map_zero]
             rw [hcent, mul_zero]
-          simp only [hU_grad, hU_lap, hI_grad, Ham, F, DyG, DxG, Hμμ, euclTrace_zero,
-            euclTrace_smul_id, ContinuousLinearMap.zero_apply, inner_zero_right,
-            ContinuousLinearMap.smul_apply, ContinuousLinearMap.id_apply, real_inner_smul_right,
-            Finset.sum_const_zero, integral_zero, mul_zero, sub_zero, zero_add]
-          have htr_dx : (∑ k : Fin d, inner ℝ (EuclideanSpace.single k (1 : ℝ))
-              ((-A (T - t)) • EuclideanSpace.single k (1 : ℝ))) = -A (T - t) * (d : ℝ) := by
-            simpa [euclTrace] using euclTrace_smul_id (d := d) (-A (T - t))
-          have htr_h : (∑ k : Fin d, inner ℝ (EuclideanSpace.single k (1 : ℝ))
-              (A (T - t) • EuclideanSpace.single k (1 : ℝ))) = A (T - t) * (d : ℝ) := by
-            simpa [euclTrace] using euclTrace_smul_id (d := d) (A (T - t))
-          simp_rw [htr_dx, htr_h, integral_const, probReal_univ, one_smul]
+          have htr_dx : ∑ k : Fin d, (-A (T - t)) * inner ℝ (EuclideanSpace.single k (1 : ℝ))
+              (EuclideanSpace.single k (1 : ℝ)) = -A (T - t) * (d : ℝ) := by
+            simp [mul_comm]
+          have htr_h : ∑ k : Fin d, A (T - t) * inner ℝ (EuclideanSpace.single k (1 : ℝ))
+              (EuclideanSpace.single k (1 : ℝ)) = A (T - t) * (d : ℝ) := by
+            simp [mul_comm]
+          simp only [Ham, F, DyG, DxG, Hμμ, zero_apply, inner_zero_right, smul_apply,
+            real_inner_smul_right, Finset.sum_const_zero, integral_zero, integral_const,
+            probReal_univ, smul_eq_mul, one_mul, mul_zero, sub_zero]
+          rw [hU_grad, hU_lap, hI_grad]
+          have hid : ∀ k : Fin d,
+              (ContinuousLinearMap.id ℝ E) (EuclideanSpace.single k (1 : ℝ)) =
+                EuclideanSpace.single k (1 : ℝ) := fun _ ↦ rfl
+          simp_rw [hid]
+          rw [htr_dx, htr_h]
           rw [norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
           ring }
   · -- Part 2: Exact `N`-player Nash HJB verification
@@ -1131,9 +1173,12 @@ theorem cdll_nplayer_flocking_nash_convergence {d N : ℕ} [NeZero N] {T ν ν�
     have hv := flockingNPlayerValue_is_exact_nash_pde (ν := ν) (ν₀ := ν₀) hc i t ht x
     refine ⟨?_, ?_⟩
     · simpa [G] using hv.1
-    · simpa [mul_zero, sub_zero, if_pos rfl,
-        show ∀ j ∈ Finset.univ.erase i, j ≠ i from fun j hj ↦ Finset.ne_of_mem_erase hj] using
-        hv.2.2.2.2
+    · have h5 := hv.2.2.2.2
+      simp only [mul_zero, sub_zero, ite_true] at h5
+      refine h5.congr_deriv ?_
+      congr 1
+      refine Finset.sum_congr rfl fun j hj ↦ ?_
+      rw [ite_eq_right (Finset.ne_of_mem_erase hj)]
   · -- Part 3: Quantitative `O(1/N)` convergence `|v^{N,i}(t, x) - masterProj U N i t x| ≤ C / N`
     intro i t ht x
     have hNpos : (0 : ℝ) < (N : ℝ) := Nat.cast_pos.mpr (NeZero.pos N)
@@ -1156,14 +1201,17 @@ theorem cdll_nplayer_flocking_nash_convergence {d N : ℕ} [NeZero N] {T ν ν�
         ((c / (1 + c * η * s) - c / (1 + c * s)) / 2) * ‖x i - meanVec (empW2 N x)‖ ^ 2 +
         (ν * (d : ℝ) * (((N : ℝ) - 1) / ((N : ℝ) + 1)) * Real.log (1 + c * η * s) -
           ν * (d : ℝ) * Real.log (1 + c * s)) := by
-      unfold flockingNPlayerValue masterProj
-      rw [meanVec_empW2 N x]; dsimp [U, η, s, δ]; ring
+      simp only [flockingNPlayerValue, masterProj, U]
+      rw [meanVec_empW2 x]
+      dsimp [η, s, δ]; ring
     have ha_bd : |c / (1 + c * η * s) - c / (1 + c * s)| ≤ c ^ 2 * T / (N : ℝ) ^ 2 := by
       have hpos1 : 0 < 1 + c * η * s := by linarith
       have hpos2 : 0 < 1 + c * s := by linarith
       have hrew : c / (1 + c * η * s) - c / (1 + c * s) =
           c ^ 2 * s * δ ^ 2 / ((1 + c * η * s) * (1 + c * s)) := by
-        dsimp [η]; field_simp [hpos1.ne', hpos2.ne']; ring
+        have hηs : 1 + c * η * s = 1 + c * s - c * s * δ ^ 2 := by dsimp [η]; ring
+        have hne1 : 1 + c * s - c * s * δ ^ 2 ≠ 0 := hηs ▸ hpos1.ne'
+        rw [hηs]; field_simp [hne1, hpos2.ne']; ring
       rw [hrew, abs_of_nonneg (by positivity)]
       have hprod1 : 1 ≤ (1 + c * η * s) * (1 + c * s) := by nlinarith
       calc c ^ 2 * s * δ ^ 2 / ((1 + c * η * s) * (1 + c * s))
@@ -1203,7 +1251,9 @@ theorem cdll_nplayer_flocking_nash_convergence {d N : ℕ} [NeZero N] {T ν ν�
         have hlog1 := Real.log_le_sub_one_of_pos (div_pos hpos2 hpos1)
         have hfrac : (1 + c * s) / (1 + c * η * s) - 1 =
             c * s * δ ^ 2 / (1 + c * η * s) := by
-          dsimp [η]; field_simp [hpos1.ne']; ring
+          have hηs : 1 + c * η * s = 1 + c * s - c * s * δ ^ 2 := by dsimp [η]; ring
+          have hne1 : 1 + c * s - c * s * δ ^ 2 ≠ 0 := hηs ▸ hpos1.ne'
+          rw [hηs]; field_simp [hne1]; ring
         rw [hfrac] at hlog1
         have hδ2_le : δ ^ 2 ≤ δ := by nlinarith
         calc Real.log ((1 + c * s) / (1 + c * η * s))
@@ -1226,7 +1276,7 @@ theorem cdll_nplayer_flocking_nash_convergence {d N : ℕ} [NeZero N] {T ν ν�
       _ = (|c / (1 + c * η * s) - c / (1 + c * s)| / 2) *
                 ‖x i - meanVec (empW2 N x)‖ ^ 2 + |_| := by
             rw [abs_mul, abs_div, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2),
-              abs_of_nonneg (sq_nonneg _)]
+              abs_of_nonneg (sq_nonneg ‖x i - meanVec (empW2 N x)‖)]
       _ ≤ (c ^ 2 * T / (N : ℝ) ^ 2 / 2) * ‖x i - meanVec (empW2 N x)‖ ^ 2 +
             ν * (d : ℝ) * (2 * Real.log (1 + c * T) + c * T) / (N : ℝ) :=
             add_le_add (mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right ha_bd (by norm_num))
@@ -1241,7 +1291,7 @@ theorem cdll_nplayer_flocking_nash_convergence {d N : ℕ} [NeZero N] {T ν ν�
 invokes `consistent_multidim_viscous_common_noise_master_exists` directly to obtain the exact
 `IsConsistentMasterEquationSolution` AND proves the uniform `O(1/N)` `Hμμ` trace bound! -/
 @[main_result, cite carmonadelarue2018
-  "Section 3.3.3 & Vol. II Ch. 6 (End-to-end LQ common-noise master equation)"]
+  "Section 3.3.3 & Vol. II Ch. 6 (LQ common-noise specialization)" (relation := specializes)]
 theorem cdll_lq_common_noise_end_to_end {d N : ℕ} [NeZero N] {T ν ν₀ c α : ℝ}
     (hT : 0 ≤ T) (hν : 0 ≤ ν) (hν₀ : 0 ≤ ν₀) (hc : 0 ≤ c) (hα : α ≤ 1) :
     let E := EuclideanSpace ℝ (Fin d)

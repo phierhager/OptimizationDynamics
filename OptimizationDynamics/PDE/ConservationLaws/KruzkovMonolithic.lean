@@ -7,6 +7,7 @@ module
 
 public import OptimizationDynamics.PDE.ConservationLaws.KruzkovGlobalUniqueness
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.MeasureTheory.Integral.Pi
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
@@ -45,12 +46,10 @@ This module proves:
    - `kruzkov_nd_linear_advection_isEntropySolution`: genuine non-constant `d`-D traveling waves
      `u(t, x) = g(x - t • c)`.
 
-Background references: [evans2010], Kružkov (1970), and Bressan (2000).
-Provenance note: `kruzkov1970` is not yet registered in `docs/references.bib`; `@[main_result]`
-entries retain `folklore` temporarily until the integration commit adds `kruzkov1970`.
+Background references: [evans2010], [kruzkov1970], and [bressan2000].
 -/
 
-set_option linter.style.longFile 3400
+set_option linter.style.longFile 3500
 
 @[expose] public section
 
@@ -69,10 +68,10 @@ namespace OptimizationDynamics.PDE.ConservationLaws.KruzkovMonolithic
 
 section Unconditional1D
 
-/-- **Unconditional 1D Diagonal Kružkov–Kato Inequality**:
+/-- **Unconditional 1D Diagonal Kružkov–Kato Inequality** ([kruzkov1970]):
 directly from `IsKruzkovEntropySolution f T u`, `IsKruzkovEntropySolution f T v`,
 `AEStronglyMeasurable`, and a.e. `L^∞` bounds on `(0, T) × ℝ`. -/
-@[main_result, folklore]
+@[main_result, cite kruzkov1970 "Section 3, proof of Thm. 1 (Kato)" (relation := adapted)]
 theorem kruzkov_kato_uncond {f : ℝ → ℝ} {T M L δ₀ R₀ : ℝ}
     {u v : ℝ → ℝ → ℝ}
     (hu : IsKruzkovEntropySolution f T u)
@@ -96,11 +95,11 @@ theorem kruzkov_kato_uncond {f : ℝ → ℝ} {T M L δ₀ R₀ : ℝ}
   kruzkov_kato_inequality_complete hu hv hu_meas hv_meas hM hu_bd hv_bd hL hf ψ hψ_nn
     hδ₀ hT_big hR₀ hψ_t hψ_x
 
-/-- **Monolithic Unconditional 1D Kružkov (1970) Local `L¹`-Contraction & Uniqueness**:
-zero `hu_step`, `hv_step`, `hsupp_int`, `hint1`, `hint2`, `hkato`, `hflux_drop`, `hineq`,
-`hcontr`, `hG_cont`, `hint_t_α`, `hint_t_kato`, or vacuous conjunct. Valid for all
+/-- **Monolithic Unconditional 1D Kružkov (1970) Local `L¹`-Contraction & Uniqueness**
+([kruzkov1970]): zero `hu_step`, `hv_step`, `hsupp_int`, `hint1`, `hint2`, `hkato`, `hflux_drop`,
+`hineq`, `hcontr`, `hG_cont`, `hint_t_α`, `hint_t_kato`, or vacuous conjunct. Valid for all
 `0 ≤ t₀ ≤ t₁ ≤ T`, `0 ≤ R`, `x₀ : ℝ`. -/
-@[main_result, folklore]
+@[main_result, cite kruzkov1970 "Theorem 1 (1D autonomous)" (relation := specializes)]
 theorem kruzkov_uniqueness_monolithic
     {f : ℝ → ℝ} {T M L x₀ R t₀ t₁ : ℝ} {u v : ℝ → ℝ → ℝ}
     (hu : IsKruzkovEntropySolution f T u)
@@ -192,7 +191,7 @@ lemma TestFunctionND.dx_eq_fderiv {d : ℕ} {T : ℝ} (φ : TestFunctionND d T)
     (hasFDerivAt_const t x).prodMk (hasFDerivAt_id x)
   have hc := hfd.comp x hp
   have := congrArg (fun L : SpaceND d →L[ℝ] ℝ ↦ L v) hc.fderiv
-  simpa [TestFunctionND.dx] using this
+  simpa [TestFunctionND.dx, Function.comp_def] using this
 
 lemma TestFunctionND.continuous_dt {d : ℕ} {T : ℝ} (φ : TestFunctionND d T) :
     Continuous (fun p : ℝ × SpaceND d ↦ φ.dt p.1 p.2) := by
@@ -251,7 +250,7 @@ lemma TestFunctionND.derivs_zero_of_ge {d : ℕ} {T : ℝ} (φ : TestFunctionND 
       have hseq_t : Tendsto seq atTop (𝓝 x) := by
         have h1 : Tendsto (fun n : ℕ ↦ 1 + 1 / ((n : ℝ) + 1)) atTop (𝓝 1) := by
           have := tendsto_inv_atTop_zero.comp
-            (tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds (b := (1 : ℝ)))
+            (tendsto_natCast_atTop_atTop.atTop_add (tendsto_const_nhds (x := (1 : ℝ))))
           simpa [one_div] using this.const_add (1 : ℝ)
         simpa [seq] using h1.smul_const x
       have hzero_n : ∀ n : ℕ, φ.dx t (seq n) = 0 := fun n ↦ by
@@ -278,17 +277,19 @@ lemma kruzkovEntropyFluxND_symm {d : ℕ} (f : ℝ → SpaceND d) (k u : ℝ) :
     kruzkovEntropyFluxND f k u = kruzkovEntropyFluxND f u k := by
   unfold kruzkovEntropyFluxND kruzkovSign
   by_cases hlt : k < u
-  · rw [if_pos (by linarith), if_neg (by linarith)]; module
+  · rw [ite_eq_left (by linarith), ite_eq_right (by linarith)]; module
   · by_cases heq : k = u
     · subst heq; simp
     · have hgt : u < k := lt_of_le_of_ne (not_lt.mp hlt) (Ne.symm heq)
-      rw [if_neg (by linarith), if_pos (by linarith)]; module
+      rw [ite_eq_right (by linarith), ite_eq_left (by linarith)]; module
 
 lemma kruzkovEntropyFluxND_norm_le {d : ℕ} {f : ℝ → SpaceND d} {L : ℝ}
     (hf : ∀ a b : ℝ, ‖f a - f b‖ ≤ L * |a - b|) (k u : ℝ) :
     ‖kruzkovEntropyFluxND f k u‖ ≤ L * |u - k| := by
   unfold kruzkovEntropyFluxND kruzkovSign
-  split_ifs <;> simp [norm_smul, hf u k]
+  split_ifs
+  · simpa [one_smul] using hf u k
+  · simpa [one_smul, neg_smul, norm_sub_rev] using hf u k
 
 lemma kruzkovEntropyFluxND_lip {d : ℕ} {f : ℝ → SpaceND d} {L : ℝ}
     (hf : ∀ a b : ℝ, ‖f a - f b‖ ≤ L * |a - b|) (k₁ k₂ u : ℝ) :
@@ -307,7 +308,7 @@ lemma kruzkovEntropyFluxND_lip {d : ℕ} {f : ℝ → SpaceND d} {L : ℝ}
       _ = L * |k₁ - k₂| := by
           rw [abs_of_nonneg (by linarith), abs_of_neg (by linarith),
             abs_of_neg (by linarith)]; ring
-  · simp only [h1, h2, ↓reduceIte, one_smul, neg_smul, neg_sub_comm]
+  · simp only [h1, h2, ↓reduceIte, one_smul, neg_smul]
     have h1' : u < k₁ := by linarith
     have h2' : k₂ ≤ u := by linarith
     rw [show -(f u - f k₁) - (f u - f k₂) = -((f u - f k₁) + (f u - f k₂)) by module, norm_neg]
@@ -317,7 +318,7 @@ lemma kruzkovEntropyFluxND_lip {d : ℕ} {f : ℝ → SpaceND d} {L : ℝ}
       _ = L * |k₁ - k₂| := by
           rw [abs_of_neg (by linarith), abs_of_nonneg (by linarith),
             abs_of_pos (by linarith)]; ring
-  · simp only [h1, h2, ↓reduceIte, neg_smul]
+  · simp only [h1, h2, ↓reduceIte, one_smul, neg_smul]
     rw [show -(f u - f k₁) - -(f u - f k₂) = f k₁ - f k₂ by module]
     exact hf k₁ k₂
 
@@ -390,7 +391,9 @@ lemma exists_measurable_bdd_ae_eq_nd {d : ℕ} {T M : ℝ} {u : ℝ → SpaceND 
     measurable_const.max (measurable_const.min hg_meas), fun t x ↦ ?_, ?_⟩
   · rw [abs_le]; exact ⟨le_max_left _ _, max_le (by linarith) (min_le_left _ _)⟩
   · filter_upwards [hu_bd, hg_ae] with p hp hgp
-    rw [← hgp]
+    have hgp' : g p = u p.1 p.2 := hgp.symm
+    change max (-M) (min M (g p)) = u p.1 p.2
+    rw [hgp']
     have hle := abs_le.mp hp
     rw [min_eq_right hle.2, max_eq_right hle.1]
 
@@ -402,14 +405,17 @@ lemma ae_prod_abs_le_of_slice_nd {d : ℕ} {T M : ℝ} {w : ℝ → SpaceND d �
     ∀ᵐ p : ℝ × SpaceND d ∂((volume.restrict (Ioc 0 T)).prod volume), |w p.1 p.2| ≤ M := by
   let g := hw_meas.mk (fun p : ℝ × SpaceND d ↦ w p.1 p.2)
   have hg_meas : Measurable g := hw_meas.stronglyMeasurable_mk.measurable
-  have hg_ae := hw_meas.ae_eq_mk
+  have hg_ae : (fun p : ℝ × SpaceND d ↦ w p.1 p.2) =ᵐ[(volume.restrict (Ioc 0 T)).prod volume]
+      g := hw_meas.ae_eq_mk
   have hg_bd : ∀ᵐ p : ℝ × SpaceND d ∂((volume.restrict (Ioc 0 T)).prod volume), |g p| ≤ M := by
-    rw [Measure.ae_prod_iff_ae_ae
-      (measurableSet_le (continuous_abs.measurable.comp hg_meas) measurable_const)]
+    have hset : MeasurableSet {p : ℝ × SpaceND d | |g p| ≤ M} :=
+      measurableSet_le (continuous_abs.measurable.comp hg_meas) measurable_const
+    rw [Measure.ae_prod_iff_ae_ae (p := fun p : ℝ × SpaceND d ↦ |g p| ≤ M) hset]
     filter_upwards [ae_restrict_mem measurableSet_Ioc, Measure.ae_ae_of_ae_prod hg_ae]
       with t ht hgt
     filter_upwards [hw_bd t (Ioc_subset_Icc_self ht), hgt] with x hbx hgx
-    rwa [← hgx]
+    have hgx' : g (t, x) = w t x := hgx.symm
+    rwa [hgx']
   filter_upwards [hg_bd, hg_ae] with p hbp hgp
   rwa [hgp]
 
@@ -418,8 +424,19 @@ def mollifierND (d : ℕ) (δ : ℝ) (z : SpaceND d) : ℝ :=
   ∏ i : Fin d, mollifier δ (z i)
 
 lemma contDiff_mollifierND {d : ℕ} {δ : ℝ} : ContDiff ℝ 1 (mollifierND d δ) := by
-  unfold mollifierND
-  refine ContDiff.prod fun i _ ↦ contDiff_mollifier.comp (EuclideanSpace.proj i).contDiff
+  have haux : ∀ s : Finset (Fin d),
+      ContDiff ℝ 1 (fun z : SpaceND d ↦ ∏ i ∈ s, mollifier δ (z i)) := fun s ↦ by
+    induction s using Finset.induction_on with
+    | empty => simpa using (contDiff_const : ContDiff ℝ 1 fun _ : SpaceND d ↦ (1 : ℝ))
+    | insert a s ha ih =>
+      have heq : (fun z : SpaceND d ↦ ∏ i ∈ insert a s, mollifier δ (z i)) =
+          fun z ↦ mollifier δ (z a) * ∏ i ∈ s, mollifier δ (z i) :=
+        funext fun z ↦ Finset.prod_insert ha
+      rw [heq]
+      have ha_cd : ContDiff ℝ 1 (fun z : SpaceND d ↦ mollifier δ (z a)) :=
+        contDiff_mollifier.comp (EuclideanSpace.proj (𝕜 := ℝ) a : SpaceND d →L[ℝ] ℝ).contDiff
+      exact ha_cd.mul ih
+  exact haux Finset.univ
 
 lemma mollifierND_nonneg {d : ℕ} {δ : ℝ} (hδ : 0 < δ) (z : SpaceND d) :
     0 ≤ mollifierND d δ z :=
@@ -429,20 +446,24 @@ lemma mollifierND_even {d : ℕ} {δ : ℝ} (z : SpaceND d) :
     mollifierND d δ (-z) = mollifierND d δ z := by
   unfold mollifierND
   refine Finset.prod_congr rfl fun i _ ↦ ?_
-  exact mollifier_even (z i)
+  exact mollifier_even δ (z i)
 
 lemma fderiv_mollifierND_neg {d : ℕ} {δ : ℝ} (z : SpaceND d) (v : SpaceND d) :
     fderiv ℝ (mollifierND d δ) (-z) v = -fderiv ℝ (mollifierND d δ) z v := by
   have h1 := ((contDiff_mollifierND (d := d) (δ := δ)).differentiable (by decide) (-z)).hasFDerivAt
   have hneg : HasFDerivAt (fun y : SpaceND d ↦ -y) (-ContinuousLinearMap.id ℝ (SpaceND d)) z :=
     (hasFDerivAt_id z).neg
-  have hcomp := h1.comp z hneg
+  have hcomp : HasFDerivAt (fun y : SpaceND d ↦ mollifierND d δ (-y))
+      (fderiv ℝ (mollifierND d δ) (-z) ∘L (-ContinuousLinearMap.id ℝ (SpaceND d))) z :=
+    h1.comp z hneg
   have heq : (fun y : SpaceND d ↦ mollifierND d δ (-y)) = mollifierND d δ :=
     funext mollifierND_even
   rw [heq] at hcomp
   have h2 := ((contDiff_mollifierND (d := d) (δ := δ)).differentiable (by decide) z).hasFDerivAt
   have := congrArg (fun L : SpaceND d →L[ℝ] ℝ ↦ L v) (hcomp.unique h2)
-  simpa using this.symm
+  simp only [ContinuousLinearMap.comp_apply, neg_apply,
+    ContinuousLinearMap.id_apply, map_neg] at this
+  linarith
 
 lemma mollifierND_eq_zero_of_coord_le {d : ℕ} {δ : ℝ} (hδ : 0 < δ) {z : SpaceND d}
     {i : Fin d} (hi : δ ≤ |z i|) : mollifierND d δ z = 0 :=
@@ -468,12 +489,17 @@ lemma mollifierND_eq_zero_of_norm_gt {d : ℕ} {δ : ℝ} (hδ : 0 < δ) {z : Sp
 lemma mollifierND_le {d : ℕ} {δ : ℝ} (hδ : 0 < δ) (z : SpaceND d) :
     mollifierND d δ z ≤ δ⁻¹ ^ d := by
   unfold mollifierND
-  calc ∏ i : Fin d, mollifier δ (z i)
-      ≤ ∏ _i : Fin d, δ⁻¹ := Finset.prod_le_prod (fun _ _ ↦ mollifier_nonneg hδ _)
-          fun i _ ↦ by
-            have := mollifier_abs_le hδ (z i)
-            rwa [abs_of_nonneg (mollifier_nonneg hδ _)] at this
-    _ = δ⁻¹ ^ d := by simp
+  have h1 : ∀ i : Fin d, mollifier δ (z i) ≤ δ⁻¹ := fun i ↦ by
+    have := mollifier_abs_le hδ (z i)
+    rwa [abs_of_nonneg (mollifier_nonneg hδ _)] at this
+  have haux : ∀ s : Finset (Fin d), ∏ i ∈ s, mollifier δ (z i) ≤ ∏ _i ∈ s, δ⁻¹ := fun s ↦ by
+    induction s using Finset.induction_on with
+    | empty => simp
+    | insert a s ha ih =>
+      rw [Finset.prod_insert ha, Finset.prod_insert ha]
+      exact mul_le_mul (h1 a) ih
+        (Finset.prod_nonneg fun i _ ↦ mollifier_nonneg hδ (z i)) (inv_pos.mpr hδ).le
+  exact (haux Finset.univ).trans_eq (by simp)
 
 lemma integral_mollifier_eq_one_univ {δ : ℝ} (hδ : 0 < δ) :
     ∫ r : ℝ, mollifier δ r = 1 := by
@@ -489,21 +515,21 @@ lemma integral_mollifier_eq_one_univ {δ : ℝ} (hδ : 0 < δ) :
 
 lemma integral_mollifierND_eq_one {d : ℕ} {δ : ℝ} (hδ : 0 < δ) :
     ∫ z : SpaceND d, mollifierND d δ z = 1 := by
-  have hmp := EuclideanSpace.volume_preserving_measurableEquiv (Fin d)
-  have h1 := hmp.integral_comp (EuclideanSpace.measurableEquiv (Fin d)).measurableEmbedding
-    (fun y : Fin d → ℝ ↦ ∏ i : Fin d, mollifier δ (y i))
+  have hmp := PiLp.volume_preserving_toLp (Fin d)
+  have h1 := hmp.integral_comp (MeasurableEquiv.toLp 2 (Fin d → ℝ)).measurableEmbedding
+    (mollifierND d δ)
   have h2 : ∫ y : Fin d → ℝ, ∏ i : Fin d, mollifier δ (y i) =
       ∏ i : Fin d, ∫ r : ℝ, mollifier δ r :=
     MeasureTheory.integral_fintype_prod_eq_prod (f := fun _ : Fin d ↦ mollifier δ)
   have h3 : (∫ z : SpaceND d, mollifierND d δ z) =
       ∫ y : Fin d → ℝ, ∏ i : Fin d, mollifier δ (y i) := by
-    simpa [mollifierND] using h1
+    simpa [mollifierND] using h1.symm
   rw [h3, h2]
   simp [integral_mollifier_eq_one_univ hδ]
 
 lemma integral_mollifierND_shift_eq_one {d : ℕ} {δ : ℝ} (hδ : 0 < δ) (x : SpaceND d) :
     ∫ y : SpaceND d, mollifierND d δ (x - y) = 1 := by
-  have hmp := MeasureTheory.measurePreserving_sub_left (volume : Measure (SpaceND d)) x
+  have hmp := (volume : Measure (SpaceND d)).measurePreserving_sub_left x
   rw [hmp.integral_comp (MeasurableEquiv.subLeft x).measurableEmbedding (mollifierND d δ)]
   exact integral_mollifierND_eq_one hδ
 
@@ -614,7 +640,10 @@ lemma integrable_translation_tendsto_zero_nd {d : ℕ} {w : ℝ × SpaceND d →
       ≤ ∫ p, ((|w (p + h) - g (p + h)| + |g (p + h) - g p|) + |g p - w p|) :=
         integral_mono (hw_sh.sub hw).norm ((hi1.add hi2).add hi3) htri_pt
     _ = (∫ p, |w (p + h) - g (p + h)|) + (∫ p, |g (p + h) - g p|) + (∫ p, |g p - w p|) := by
-        rw [integral_add (hi1.add hi2) hi3, integral_add hi1 hi2]
+        have ha := integral_add (hi1.add hi2) hi3
+        have hb := integral_add hi1 hi2
+        simp only [Pi.add_apply, Pi.sub_apply, Function.comp_apply, Real.norm_eq_abs] at ha hb
+        linarith
     _ < ε := by linarith
 
 /-- `(2 + 2d)`-dimensional Fubini/Tonelli shift-error bound for `mollifier * mollifierND`. -/
@@ -791,7 +820,7 @@ def doubledTestND {d : ℕ} {T δ₀ R₀ δ : ℝ} (ψ : TestFunctionND d T)
     have hmid : ContDiff ℝ 1 (fun p : ℝ × SpaceND d ↦
         ((p.1 + s) / 2, (2 : ℝ)⁻¹ • (p.2 + y))) :=
       ((contDiff_fst.add contDiff_const).div_const 2).prodMk
-        (contDiff_const.smul (contDiff_snd.add contDiff_const))
+        ((contDiff_snd.add contDiff_const).const_smul (2 : ℝ)⁻¹)
     exact ((ψ.contDiff.comp hmid).mul (contDiff_mollifier.comp (contDiff_fst.sub contDiff_const))
       ).mul (contDiff_mollifierND.comp (contDiff_snd.sub contDiff_const))
   supp_time t x h := by
@@ -799,8 +828,10 @@ def doubledTestND {d : ℕ} {T δ₀ R₀ δ : ℝ} (ψ : TestFunctionND d T)
     · simp [mollifier_eq_zero_of_le hδ hts]
     · push Not at hts; have habs := abs_lt.mp hts
       rcases h with h0 | hT
-      · simp [hψ_t _ _ (Or.inl (by linarith))]
-      · simp [hψ_t _ _ (Or.inr (by linarith))]
+      · have hz := hψ_t ((t + s) / 2) ((2 : ℝ)⁻¹ • (x + y)) (Or.inl (by linarith))
+        rw [hz, zero_mul, zero_mul]
+      · have hz := hψ_t ((t + s) / 2) ((2 : ℝ)⁻¹ • (x + y)) (Or.inr (by linarith))
+        rw [hz, zero_mul, zero_mul]
   supp_space t x h := by
     by_cases hxy : Real.sqrt d * δ < ‖x - y‖
     · simp [mollifierND_eq_zero_of_norm_gt hδ hxy]
@@ -813,8 +844,9 @@ def doubledTestND {d : ℕ} {T δ₀ R₀ δ : ℝ} (ψ : TestFunctionND d T)
         linarith
       have hmid : R₀ ≤ ‖(2 : ℝ)⁻¹ • (x + y)‖ := by
         rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 2⁻¹)]
-        linarith
-      simp [hψ_x _ _ hmid]
+        linarith [norm_nonneg y, mul_nonneg (Real.sqrt_nonneg d) hδ.le]
+      have hz := hψ_x ((t + s) / 2) ((2 : ℝ)⁻¹ • (x + y)) hmid
+      rw [hz, zero_mul, zero_mul]
 
 lemma doubledTestND_dt_eq {d : ℕ} {T δ₀ R₀ δ : ℝ} (ψ : TestFunctionND d T)
     (hψ_t : ∀ t x, (t ≤ δ₀ ∨ T - δ₀ ≤ t) → ψ.toFun t x = 0)
@@ -830,15 +862,29 @@ lemma doubledTestND_dt_eq {d : ℕ} {T δ₀ R₀ δ : ℝ} (ψ : TestFunctionND
       ((1 / 2 : ℝ) * ψ.dt ((t + s) / 2) ((2 : ℝ)⁻¹ • (x + y))) t := by
     have hlin : HasDerivAt (fun τ : ℝ ↦ (τ + s) / 2) (1 / 2 : ℝ) t :=
       (((hasDerivAt_id t).add_const s).div_const 2).congr_deriv (by ring)
-    exact ((ψ.hasDerivAt_time ((t + s) / 2) ((2 : ℝ)⁻¹ • (x + y))).comp t hlin).congr_deriv
-      (by ring)
+    have hψd : HasDerivAt (fun u : ℝ ↦ ψ.toFun u ((2 : ℝ)⁻¹ • (x + y)))
+        (ψ.dt ((t + s) / 2) ((2 : ℝ)⁻¹ • (x + y))) ((t + s) / 2) :=
+      ψ.hasDerivAt_time ((t + s) / 2) ((2 : ℝ)⁻¹ • (x + y))
+    have hc := hψd.comp t hlin
+    exact hc.congr_deriv (by ring)
   have hd2 : HasDerivAt (fun τ ↦ mollifier δ (τ - s))
       (δ⁻¹ * δ⁻¹ * biweightBumpDeriv ((t - s) / δ)) t := by
     have hlin : HasDerivAt (fun τ : ℝ ↦ (τ - s) / δ) δ⁻¹ t :=
       (((hasDerivAt_id t).sub_const s).div_const δ).congr_deriv (by ring)
-    exact (((hasDerivAt_biweightBump ((t - s) / δ)).comp t hlin).const_mul δ⁻¹).congr_deriv
-      (by ring)
-  exact ((hd1.mul hd2).mul_const (mollifierND d δ (x - y))).deriv
+    have hbd : HasDerivAt biweightBump (biweightBumpDeriv ((t - s) / δ)) ((t - s) / δ) :=
+      hasDerivAt_biweightBump ((t - s) / δ)
+    have hc := hbd.comp t hlin
+    have hcw : HasDerivAt (fun τ ↦ mollifier δ (τ - s))
+        (δ⁻¹ * (biweightBumpDeriv ((t - s) / δ) * δ⁻¹)) t := by
+      have := hc.const_mul δ⁻¹
+      simpa [mollifier, Function.comp_def] using this
+    exact hcw.congr_deriv (by ring)
+  have hdt : (doubledTestND ψ hψ_t hψ_x hδ hδ_small hR₀ s y).dt t x =
+      ((1 / 2 : ℝ) * ψ.dt ((t + s) / 2) ((2 : ℝ)⁻¹ • (x + y)) * mollifier δ (t - s) +
+        ψ.toFun ((t + s) / 2) ((2 : ℝ)⁻¹ • (x + y)) *
+          (δ⁻¹ * δ⁻¹ * biweightBumpDeriv ((t - s) / δ))) * mollifierND d δ (x - y) :=
+    ((hd1.mul hd2).mul_const (mollifierND d δ (x - y))).deriv
+  rw [hdt]; ring
 
 lemma doubledTestND_dx_eq {d : ℕ} {T δ₀ R₀ δ : ℝ} (ψ : TestFunctionND d T)
     (hψ_t : ∀ t x, (t ≤ δ₀ ∨ T - δ₀ ≤ t) → ψ.toFun t x = 0)
@@ -861,11 +907,15 @@ lemma doubledTestND_dx_eq {d : ℕ} {T δ₀ R₀ δ : ℝ} (ψ : TestFunctionND
       (fderiv ℝ (mollifierND d δ) (x - y)) x := by
     have hlin : HasFDerivAt (fun ξ : SpaceND d ↦ ξ - y)
         (ContinuousLinearMap.id ℝ (SpaceND d)) x := (hasFDerivAt_id x).sub_const y
-    simpa using ((contDiff_mollifierND (d := d) (δ := δ)).differentiable (by decide)
+    have hm := ((contDiff_mollifierND (d := d) (δ := δ)).differentiable (by decide)
       (x - y)).hasFDerivAt.comp x hlin
+    exact hm.congr_fderiv (ContinuousLinearMap.comp_id _)
   have hprod := (h1.mul_const (mollifier δ (t - s))).mul h2
-  have := congrArg (fun L : SpaceND d →L[ℝ] ℝ ↦ L v) hprod.fderiv
-  dsimp [TestFunctionND.dx, doubledTestND] at this ⊢
+  have hfd : fderiv ℝ (fun ξ : SpaceND d ↦
+      (doubledTestND ψ hψ_t hψ_x hδ hδ_small hR₀ s y).toFun t ξ) x = _ := hprod.fderiv
+  have := congrArg (fun L : SpaceND d →L[ℝ] ℝ ↦ L v) hfd
+  change fderiv ℝ (fun ξ : SpaceND d ↦
+      (doubledTestND ψ hψ_t hψ_x hδ hδ_small hR₀ s y).toFun t ξ) x v = _
   rw [this]; simp [smul_eq_mul]; ring
 
 lemma doubledTestND_derivs_zero_of_large_x {d : ℕ} {T δ₀ R₀ δ : ℝ} (ψ : TestFunctionND d T)
@@ -890,8 +940,8 @@ lemma doubledTestND_derivs_zero_of_large_x {d : ℕ} {T δ₀ R₀ δ : ℝ} (ψ
         linarith
       have hmid : R₀ ≤ ‖(2 : ℝ)⁻¹ • (ξ + y)‖ := by
         rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 2⁻¹)]
-        linarith
-      simp [hψ_x _ _ hmid]
+        linarith [mul_nonneg (Real.sqrt_nonneg d) hδ.le]
+      rw [hψ_x _ _ hmid, zero_mul, zero_mul]
   have hdt : (doubledTestND ψ hψ_t hψ_x hδ hδ_small hR₀ s y).dt t x = 0 := by
     have hev : (fun τ ↦ (doubledTestND ψ hψ_t hψ_x hδ hδ_small hR₀ s y).toFun τ x) = fun _ ↦ 0 :=
       funext fun τ ↦ hz τ x hx
@@ -904,8 +954,9 @@ lemma doubledTestND_derivs_zero_of_large_x {d : ℕ} {T δ₀ R₀ δ : ℝ} (ψ
     exact ((hasFDerivAt_const (0 : ℝ) x).congr_of_eventuallyEq hev).fderiv
   exact ⟨hdt, hdx⟩
 
-/-- **Unconditional `d`-dimensional doubled mollified Kružkov inequality** on `(0, T) × ℝ^d`. -/
-@[main_result, folklore]
+/-- **Unconditional `d`-dimensional doubled mollified Kružkov inequality** on `(0, T) × ℝ^d`
+([kruzkov1970]). -/
+@[main_result, cite kruzkov1970 "Section 3, proof of Thm. 1 (d-D)" (relation := adapted)]
 theorem kruzkov_doubled_mollified_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L δ₀ R₀ δ : ℝ}
     {u v : ℝ → SpaceND d → ℝ}
     (hu : IsKruzkovEntropySolutionND f T u)
@@ -952,10 +1003,10 @@ theorem kruzkov_doubled_mollified_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L δ
           (mollifier δ (p.1.1 - p.2.1) * mollifierND d δ (p.1.2 - p.2.2))
         ∂(μ.prod μ) by
     refine hgoal'.trans_eq (integral_congr_ae ?_)
-    have h1 := Measure.QuasiMeasurePreserving.ae Measure.quasiMeasurePreserving_fst
-      (ae_mono hμ_le hu'_ae)
-    have h2 := Measure.QuasiMeasurePreserving.ae Measure.quasiMeasurePreserving_snd
-      (ae_mono hμ_le hv'_ae)
+    have h1 := Measure.QuasiMeasurePreserving.ae
+      (Measure.quasiMeasurePreserving_fst (μ := μ) (ν := μ)) (ae_mono hμ_le hu'_ae)
+    have h2 := Measure.QuasiMeasurePreserving.ae
+      (Measure.quasiMeasurePreserving_snd (μ := μ) (ν := μ)) (ae_mono hμ_le hv'_ae)
     filter_upwards [h1, h2] with p hpu hpv
     simp [hpu, hpv]
   let Φ₁ : (ℝ × SpaceND d) × (ℝ × SpaceND d) → ℝ := fun p ↦
@@ -979,26 +1030,28 @@ theorem kruzkov_doubled_mollified_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L δ
       · simp [hψ_x t x hx]
       · push Not at ht hx
         have hδ0 : 0 ≤ δ₀ := by linarith
-        exact le_trans (by simpa [Real.norm_eq_abs] using hC₀ (t, x)
-          ⟨⟨by linarith, by linarith⟩, by rw [mem_closedBall, dist_zero_right]; linarith⟩)
-          (le_max_left _ _)
+        have hmem : (t, x) ∈ Icc (0 : ℝ) T ×ˢ closedBall (0 : SpaceND d) (R₀ + 1) :=
+          ⟨⟨by linarith, by linarith⟩, by rw [mem_closedBall, dist_zero_right]; linarith⟩
+        exact le_trans (by simpa [Real.norm_eq_abs] using hC₀ (t, x) hmem) (le_max_left _ _)
   have hψdt_bd : ∀ t x, |ψ.dt t x| ≤ max Ct 0 := fun t x ↦ by
     by_cases ht : t < δ₀ ∨ T - δ₀ < t
     · have hev : (fun τ ↦ ψ.toFun τ x) =ᶠ[𝓝 t] fun _ ↦ 0 := by
         rcases ht with hl | hr
         · filter_upwards [Iio_mem_nhds hl] with τ hτ; exact hψ_t τ x (Or.inl hτ.le)
         · filter_upwards [Ioi_mem_nhds hr] with τ hτ; exact hψ_t τ x (Or.inr hτ.le)
-      simp [((hasDerivAt_const t (0 : ℝ)).congr_of_eventuallyEq hev).deriv]
+      have hz := ((hasDerivAt_const t (0 : ℝ)).congr_of_eventuallyEq hev).deriv
+      change |deriv (fun τ ↦ ψ.toFun τ x) t| ≤ max Ct 0
+      rw [hz, abs_zero]; exact le_max_right _ _
     · by_cases hx : R₀ < ‖x‖
       · have hev : (fun τ ↦ ψ.toFun τ x) = fun _ ↦ 0 :=
           funext fun τ ↦ hψ_x τ x hx.le
         unfold TestFunctionND.dt; simp [hev]
       · push Not at ht hx
         have hδ0 : 0 ≤ δ₀ := by linarith
-        exact le_trans (by simpa [Real.norm_eq_abs] using hCt (t, x)
-          ⟨⟨by linarith, by linarith⟩, by rw [mem_closedBall, dist_zero_right]; linarith⟩)
-          (le_max_left _ _)
-  have hψdx_bd : ∀ t x, ‖ψ.dx t x‖ ≤ max Cx 0 := fun t x ↦ by
+        have hmem : (t, x) ∈ Icc (0 : ℝ) T ×ˢ closedBall (0 : SpaceND d) (R₀ + 1) :=
+          ⟨⟨by linarith, by linarith⟩, by rw [mem_closedBall, dist_zero_right]; linarith⟩
+        exact le_trans (by simpa [Real.norm_eq_abs] using hCt (t, x) hmem) (le_max_left _ _)
+  have hψdx_bd : ∀ (t : ℝ) (x : SpaceND d), ‖ψ.dx t x‖ ≤ max Cx 0 := fun t x ↦ by
     by_cases ht : t < δ₀ ∨ T - δ₀ < t
     · have hev : (fun ξ ↦ ψ.toFun t ξ) = fun _ ↦ 0 :=
         funext fun ξ ↦ hψ_t t ξ (ht.elim (fun h ↦ Or.inl h.le) (fun h ↦ Or.inr h.le))
@@ -1007,7 +1060,9 @@ theorem kruzkov_doubled_mollified_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L δ
       · have hev : (fun ξ ↦ ψ.toFun t ξ) =ᶠ[𝓝 x] fun _ ↦ 0 := by
           filter_upwards [(isOpen_lt continuous_const continuous_norm).mem_nhds hx] with ξ hξ
           exact hψ_x t ξ hξ.le
-        simp [((hasFDerivAt_const (0 : ℝ) x).congr_of_eventuallyEq hev).fderiv]
+        have hz := ((hasFDerivAt_const (𝕜 := ℝ) (0 : ℝ) x).congr_of_eventuallyEq hev).fderiv
+        change ‖fderiv ℝ (fun ξ ↦ ψ.toFun t ξ) x‖ ≤ max Cx 0
+        rw [hz, norm_zero]; exact le_max_right _ _
       · push Not at ht hx
         have hδ0 : 0 ≤ δ₀ := by linarith
         exact le_trans (hCx (t, x)
@@ -1054,10 +1109,10 @@ theorem kruzkov_doubled_mollified_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L δ
               abs_of_pos (inv_pos.mpr hδ)]
         _ ≤ B_dt := add_le_add
               (by have := hψdt_bd ((t + s) / 2) ((2 : ℝ)⁻¹ • (x + y))
-                  have := hρ_bd (t - s); have := hρd_bd (x - y); dsimp [B_dt]; gcongr)
+                  have := hρ_bd (t - s); have := hρd_bd (x - y); gcongr)
               (by have := hψ_bd ((t + s) / 2) ((2 : ℝ)⁻¹ • (x + y))
                   have := biweightBumpDeriv_abs_le_four ((t - s) / δ)
-                  have := hρd_bd (x - y); dsimp [B_dt]; gcongr)
+                  have := hρd_bd (x - y); gcongr)
     have hdx_apply : ∀ w : SpaceND d,
         |(doubledTestND ψ hψ_t hψ_x hδ hδ_small hR₀ s y).dx t x w| ≤ B_dx * ‖w‖ := fun w ↦ by
       rw [doubledTestND_dx_eq]
@@ -1111,8 +1166,8 @@ theorem kruzkov_doubled_mollified_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L δ
         ((p.1.1 + p.2.1) / 2, (2 : ℝ)⁻¹ • (p.1.2 + p.2.2))) :=
       (((measurable_fst.comp measurable_fst).add (measurable_fst.comp measurable_snd)).div_const 2
         ).prodMk
-        (measurable_const.smul
-          ((measurable_snd.comp measurable_fst).add (measurable_snd.comp measurable_snd)))
+        (((measurable_snd.comp measurable_fst).add
+          (measurable_snd.comp measurable_snd)).const_smul (2 : ℝ)⁻¹)
     have hm_rt : Measurable (fun p : (ℝ × SpaceND d) × (ℝ × SpaceND d) ↦
         mollifier δ (p.1.1 - p.2.1)) :=
       contDiff_mollifier.continuous.measurable.comp
@@ -1128,9 +1183,10 @@ theorem kruzkov_doubled_mollified_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L δ
           (measurable_fst.comp measurable_snd)).div_const δ))
     have hm_q := measurable_kruzkovEntropyFluxND_comp hL hf hm_v hm_u
     have hm_dψ := ψ.continuous_dx.measurable.comp hm_mt
-    have hm_dρ :=
+    have hm_dρ : Measurable (fun p : (ℝ × SpaceND d) × (ℝ × SpaceND d) ↦
+        fderiv ℝ (mollifierND d δ) (p.1.2 - p.2.2)) :=
       ((contDiff_mollifierND (d := d) (δ := δ)).continuous_fderiv (by decide)).measurable.comp
-      ((measurable_snd.comp measurable_fst).sub (measurable_snd.comp measurable_snd))
+        ((measurable_snd.comp measurable_fst).sub (measurable_snd.comp measurable_snd))
     have hm_ev1 : Measurable (fun p : (ℝ × SpaceND d) × (ℝ × SpaceND d) ↦
         ψ.dx ((p.1.1 + p.2.1) / 2) ((2 : ℝ)⁻¹ • (p.1.2 + p.2.2))
           (kruzkovEntropyFluxND f (v' p.2.1 p.2.2) (u' p.1.1 p.1.2))) :=
@@ -1175,8 +1231,8 @@ theorem kruzkov_doubled_mollified_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L δ
         ((p.1.1 + p.2.1) / 2, (2 : ℝ)⁻¹ • (p.1.2 + p.2.2))) :=
       (((measurable_fst.comp measurable_fst).add (measurable_fst.comp measurable_snd)).div_const 2
         ).prodMk
-        (measurable_const.smul
-          ((measurable_snd.comp measurable_fst).add (measurable_snd.comp measurable_snd)))
+        (((measurable_snd.comp measurable_fst).add
+          (measurable_snd.comp measurable_snd)).const_smul (2 : ℝ)⁻¹)
     have hm_rt : Measurable (fun p : (ℝ × SpaceND d) × (ℝ × SpaceND d) ↦
         mollifier δ (p.1.1 - p.2.1)) :=
       contDiff_mollifier.continuous.measurable.comp
@@ -1192,9 +1248,10 @@ theorem kruzkov_doubled_mollified_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L δ
           (measurable_fst.comp measurable_snd)).div_const δ))
     have hm_q := measurable_kruzkovEntropyFluxND_comp hL hf hm_v hm_u
     have hm_dψ := ψ.continuous_dx.measurable.comp hm_mt
-    have hm_dρ :=
+    have hm_dρ : Measurable (fun p : (ℝ × SpaceND d) × (ℝ × SpaceND d) ↦
+        fderiv ℝ (mollifierND d δ) (p.1.2 - p.2.2)) :=
       ((contDiff_mollifierND (d := d) (δ := δ)).continuous_fderiv (by decide)).measurable.comp
-      ((measurable_snd.comp measurable_fst).sub (measurable_snd.comp measurable_snd))
+        ((measurable_snd.comp measurable_fst).sub (measurable_snd.comp measurable_snd))
     have hm_ev1 : Measurable (fun p : (ℝ × SpaceND d) × (ℝ × SpaceND d) ↦
         ψ.dx ((p.1.1 + p.2.1) / 2) ((2 : ℝ)⁻¹ • (p.1.2 + p.2.2))
           (kruzkovEntropyFluxND f (v' p.2.1 p.2.2) (u' p.1.1 p.1.2))) :=
@@ -1267,10 +1324,10 @@ theorem kruzkov_doubled_mollified_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L δ
               abs_of_pos (inv_pos.mpr hδ)]
         _ ≤ B_dt := add_le_add
               (by have := hψdt_bd ((s + t) / 2) ((2 : ℝ)⁻¹ • (y + x))
-                  have := hρ_bd (s - t); have := hρd_bd (y - x); dsimp [B_dt]; gcongr)
+                  have := hρ_bd (s - t); have := hρd_bd (y - x); gcongr)
               (by have := hψ_bd ((s + t) / 2) ((2 : ℝ)⁻¹ • (y + x))
                   have := biweightBumpDeriv_abs_le_four ((s - t) / δ)
-                  have := hρd_bd (y - x); dsimp [B_dt]; gcongr)
+                  have := hρd_bd (y - x); gcongr)
     have hdx_apply : ∀ w : SpaceND d,
         |(doubledTestND ψ hψ_t hψ_x hδ hδ_small hR₀ t x).dx s y w| ≤ B_dx * ‖w‖ := fun w ↦ by
       rw [doubledTestND_dx_eq]
@@ -1377,8 +1434,8 @@ theorem kruzkov_doubled_mollified_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L δ
 
 set_option maxHeartbeats 800000 in
 -- Kernel reduction over `(2 + 2d)`-D product measure and uniform-continuity split.
-/-- **Unconditional `d`-dimensional Diagonal Kružkov–Kato Inequality**. -/
-@[main_result, folklore]
+/-- **Unconditional `d`-dimensional Diagonal Kružkov–Kato Inequality** ([kruzkov1970]). -/
+@[main_result, cite kruzkov1970 "Section 3, proof of Thm. 1 (d-D Kato)" (relation := adapted)]
 theorem kruzkov_kato_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L δ₀ R₀ : ℝ}
     {u v : ℝ → SpaceND d → ℝ}
     (hu : IsKruzkovEntropySolutionND f T u)
@@ -1468,7 +1525,7 @@ theorem kruzkov_kato_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L δ₀ R₀ : �
     calc _ ≤ |kruzkovEntropy (v' p.1 p.2) (u' p.1 p.2)| * |ψ.dt p.1 p.2| +
             ‖ψ.dx p.1 p.2‖ * ‖kruzkovEntropyFluxND f (v' p.1 p.2) (u' p.1 p.2)‖ := by
           rw [← abs_mul]
-          refine (abs_add_le _ _).trans (add_le_add_left ?_ _)
+          refine (abs_add_le _ _).trans (add_le_add le_rfl ?_)
           simpa [Real.norm_eq_abs] using
             ContinuousLinearMap.le_opNorm (ψ.dx p.1 p.2)
               (kruzkovEntropyFluxND f (v' p.1 p.2) (u' p.1 p.2))
@@ -1478,7 +1535,8 @@ theorem kruzkov_kato_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L δ₀ R₀ : �
       _ = 2 * M * (Mt + L * Mx) := by ring
   have hgoal_eq : ∫ t in (0 : ℝ)..T, ∫ x : SpaceND d, diag (t, x) = I_diag := by
     rw [intervalIntegral.integral_of_le hT,
-      MeasureTheory.setIntegral_congr_fun measurableSet_Ioc fun t _ ↦ by
+      MeasureTheory.setIntegral_congr_fun (g := fun t ↦
+        ∫ x in closedBall (0 : SpaceND d) hR, diag (t, x)) measurableSet_Ioc fun t _ ↦ by
         symm
         refine setIntegral_eq_integral_of_forall_compl_eq_zero fun x hx ↦ ?_
         have hgt : R₀ < ‖x‖ := by
@@ -1508,9 +1566,9 @@ theorem kruzkov_kato_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L δ₀ R₀ : �
   have hw_int : Integrable w volume := by
     have : IsFiniteMeasure (volume.restrict box) := ⟨by
       rw [Measure.restrict_apply MeasurableSet.univ, univ_inter]; exact hbox_fin⟩
-    exact (Integrable.of_bound hv'_meas.aestronglyMeasurable M
-      (Eventually.of_forall fun p ↦ by simpa [Real.norm_eq_abs] using hv'_bd p.1 p.2)
-      ).integrable_indicator hbox_meas
+    exact (integrable_indicator_iff hbox_meas).mpr
+      (Integrable.of_bound hv'_meas.aestronglyMeasurable M
+        (Eventually.of_forall fun p ↦ by simpa [Real.norm_eq_abs] using hv'_bd p.1 p.2))
   set Area := (volume box).toReal
   set C_ψ := Mt + L * Mx
   have huc_dt := hK_cpt.uniformContinuousOn_of_continuous ψ.continuous_dt.continuousOn
@@ -1527,7 +1585,7 @@ theorem kruzkov_kato_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L δ₀ R₀ : �
   set d_min := min (min (min (δ₀ / 2) 1) (min δ_t δ_x)) (δ_tr / 2) / (1 + Real.sqrt d)
   have hd_pos : 0 < d_min := by positivity
   set δ := d_min / 2
-  have hδ_pos : 0 < δ := by linarith
+  have hδ_pos : 0 < δ := half_pos hd_pos
   have hδ_lt_raw : (1 + Real.sqrt d) * δ < min (min (min (δ₀ / 2) 1) (min δ_t δ_x)) (δ_tr / 2) := by
     dsimp [δ, d_min]
     have hmul : (1 + Real.sqrt d) *
@@ -1600,7 +1658,9 @@ theorem kruzkov_kato_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L δ₀ R₀ : �
           exact ((hasFDerivAt_const (0 : ℝ) p.2).congr_of_eventuallyEq hev).fderiv
       exact hne (by simp [diag, hdt0, hdx0])
     dsimp [μ, Kρ]
-    rw [MeasureTheory.integral_prod_mul, ← intervalIntegral.integral_of_le hT,
+    rw [MeasureTheory.integral_prod_mul (fun s ↦ mollifier δ (p.1 - s))
+        (fun y ↦ mollifierND d δ (p.2 - y)),
+      ← intervalIntegral.integral_of_le hT,
       integral_mollifier_shift_eq_one hδ_pos (by linarith [hin.1]) (by linarith [hin.2.1])]
     have h2 : ∫ y in closedBall (0 : SpaceND d) hR, mollifierND d δ (p.2 - y) = 1 := by
       rw [setIntegral_eq_integral_of_forall_compl_eq_zero fun y hy ↦ by
@@ -1620,8 +1680,8 @@ theorem kruzkov_kato_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L δ₀ R₀ : �
       ((p.1.1 + p.2.1) / 2, (2 : ℝ)⁻¹ • (p.1.2 + p.2.2))) :=
     (((measurable_fst.comp measurable_fst).add (measurable_fst.comp measurable_snd)).div_const 2
       ).prodMk
-      (measurable_const.smul
-        ((measurable_snd.comp measurable_fst).add (measurable_snd.comp measurable_snd)))
+      (((measurable_snd.comp measurable_fst).add (measurable_snd.comp measurable_snd)).const_smul
+        (2 : ℝ)⁻¹)
   have hm_K : Measurable (fun p : (ℝ × SpaceND d) × (ℝ × SpaceND d) ↦ Kρ p.1 p.2) :=
     (contDiff_mollifier.continuous.measurable.comp
         ((measurable_fst.comp measurable_fst).sub (measurable_fst.comp measurable_snd))).mul
@@ -1645,7 +1705,7 @@ theorem kruzkov_kato_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L δ₀ R₀ : �
     calc _ ≤ |kruzkovEntropy (v' p.1 p.2) (u' p.1 p.2)| * |ψ.dt p.1 p.2| +
             ‖ψ.dx p.1 p.2‖ * ‖kruzkovEntropyFluxND f (v' p.1 p.2) (u' p.1 p.2)‖ := by
           rw [← abs_mul]
-          refine (abs_add_le _ _).trans (add_le_add_left ?_ _)
+          refine (abs_add_le _ _).trans (add_le_add le_rfl ?_)
           simpa [Real.norm_eq_abs] using
             ContinuousLinearMap.le_opNorm (ψ.dx p.1 p.2)
               (kruzkovEntropyFluxND f (v' p.1 p.2) (u' p.1 p.2))
@@ -1656,6 +1716,7 @@ theorem kruzkov_kato_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L δ₀ R₀ : �
   have hI_eq_4d : I_diag = ∫ p, diag p.1 * Kρ p.1 p.2 ∂(μ.prod μ) := by
     rw [MeasureTheory.integral_prod _ hi4_diag]
     refine integral_congr_ae (Eventually.of_forall fun p ↦ ?_)
+    dsimp only
     rw [integral_const_mul]
     by_cases hd : diag p = 0
     · simp [hd]
@@ -1685,7 +1746,7 @@ theorem kruzkov_kato_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L δ₀ R₀ : �
             ‖ψ.dx ((p.1 + q.1) / 2) ((2 : ℝ)⁻¹ • (p.2 + q.2))‖ *
               ‖kruzkovEntropyFluxND f (v' q.1 q.2) (u' p.1 p.2)‖ := by
           rw [← abs_mul]
-          refine (abs_add_le _ _).trans (add_le_add_left ?_ _)
+          refine (abs_add_le _ _).trans (add_le_add le_rfl ?_)
           simpa [Real.norm_eq_abs] using
             ContinuousLinearMap.le_opNorm
               (ψ.dx ((p.1 + q.1) / 2) ((2 : ℝ)⁻¹ • (p.2 + q.2)))
@@ -1713,7 +1774,9 @@ theorem kruzkov_kato_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L δ₀ R₀ : �
       calc ∫ p, ∫ q, Kρ p q ∂μ ∂μ
           ≤ ∫ _p, (1 : ℝ) ∂μ :=
             integral_mono hiK.integral_prod_left (integrable_const 1) fun p ↦ by
-              dsimp [μ, Kρ]; rw [MeasureTheory.integral_prod_mul]
+              dsimp [μ, Kρ]
+              rw [MeasureTheory.integral_prod_mul (fun s ↦ mollifier δ (p.1 - s))
+                (fun y ↦ mollifierND d δ (p.2 - y))]
               have h1 := integral_mollifier_shift_le_one (c := p.1) hδ_pos hT
               have h2 := integral_mollifierND_shift_set_le_one hδ_pos p.2
                 (closedBall (0 : SpaceND d) hR)
@@ -1728,7 +1791,10 @@ theorem kruzkov_kato_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L δ₀ R₀ : �
           mul_le_mul (by nlinarith) (by linarith)
             (integral_nonneg fun _ ↦ integral_nonneg fun _ ↦ hK_nn _ _) (by positivity)
       _ = ε_tol / 4 := by
-          dsimp [η_u]; field_simp [(by positivity : (2 * M + 1) * (1 + L) * (Area + 1) ≠ 0)]
+          dsimp [η_u]
+          have hpos : (2 * M + 1) * (1 + L) * (Area + 1) ≠ 0 := by positivity
+          field_simp [hpos]
+          exact div_self (by positivity)
   have hE2_le : ∫ p, C_ψ * (|w p.2 - w p.1| * Kρ p.1 p.2) ∂(μ.prod μ) ≤ ε_tol / 2 := by
     rw [integral_const_mul]
     have hsh := mollifierND_shift_l1_error_le (T := T) (hR := hR) hδ_pos hM hwm hw_bd hw_int
@@ -1807,16 +1873,16 @@ theorem kruzkov_kato_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L δ₀ R₀ : �
                   ψ.dx p.1 p.2 (kruzkovEntropyFluxND f (v' q.1 q.2) (u' p.1 p.2))) =
                 kruzkovEntropy (v' q.1 q.2) (u' p.1 p.2) *
                     (ψ.dt ((p.1 + q.1) / 2) ((2 : ℝ)⁻¹ • (p.2 + q.2)) - ψ.dt p.1 p.2) +
-                  (ψ.dx ((p.1 + q.1) / 2) ((2 : ℝ)⁻¹ • (p.2 + q.2)) - ψ.dx p.1 p.2)
+                (ψ.dx ((p.1 + q.1) / 2) ((2 : ℝ)⁻¹ • (p.2 + q.2)) - ψ.dx p.1 p.2)
                     (kruzkovEntropyFluxND f (v' q.1 q.2) (u' p.1 p.2)) := by
-                simp [ContinuousLinearMap.sub_apply]; ring
+                change _ = _ + ((ψ.dx _ _) _ - (ψ.dx _ _) _); ring
               rw [hrew]
               calc _ ≤ |kruzkovEntropy (v' q.1 q.2) (u' p.1 p.2)| *
                       |ψ.dt ((p.1 + q.1) / 2) ((2 : ℝ)⁻¹ • (p.2 + q.2)) - ψ.dt p.1 p.2| +
                     ‖ψ.dx ((p.1 + q.1) / 2) ((2 : ℝ)⁻¹ • (p.2 + q.2)) - ψ.dx p.1 p.2‖ *
                       ‖kruzkovEntropyFluxND f (v' q.1 q.2) (u' p.1 p.2)‖ := by
                     rw [← abs_mul]
-                    refine (abs_add_le _ _).trans (add_le_add_left ?_ _)
+                    refine (abs_add_le _ _).trans (add_le_add le_rfl ?_)
                     simpa [Real.norm_eq_abs] using
                       ContinuousLinearMap.le_opNorm
                         (ψ.dx ((p.1 + q.1) / 2) ((2 : ℝ)⁻¹ • (p.2 + q.2)) - ψ.dx p.1 p.2)
@@ -1846,10 +1912,11 @@ theorem kruzkov_kato_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L δ₀ R₀ : �
               have hη_d : |kruzkovEntropy (v' q.1 q.2) (u' p.1 p.2) -
                   kruzkovEntropy (v' p.1 p.2) (u' p.1 p.2)| ≤ |v' q.1 q.2 - v' p.1 p.2| := by
                 unfold kruzkovEntropy
-                have := abs_abs_sub_abs_le_abs_sub (u' p.1 p.2 - v' q.1 q.2)
+                have h := abs_abs_sub_abs_le_abs_sub (u' p.1 p.2 - v' q.1 q.2)
                   (u' p.1 p.2 - v' p.1 p.2)
-                simpa [show (u' p.1 p.2 - v' q.1 q.2) - (u' p.1 p.2 - v' p.1 p.2) =
-                  -(v' q.1 q.2 - v' p.1 p.2) by ring, abs_neg] using this
+                rw [show (u' p.1 p.2 - v' q.1 q.2) - (u' p.1 p.2 - v' p.1 p.2) =
+                  -(v' q.1 q.2 - v' p.1 p.2) by ring, abs_neg] at h
+                exact h
               have hq_d : ‖kruzkovEntropyFluxND f (v' q.1 q.2) (u' p.1 p.2) -
                   kruzkovEntropyFluxND f (v' p.1 p.2) (u' p.1 p.2)‖ ≤
                   L * |v' q.1 q.2 - v' p.1 p.2| :=
@@ -1859,9 +1926,11 @@ theorem kruzkov_kato_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L δ₀ R₀ : �
                       ‖ψ.dx p.1 p.2‖ * ‖kruzkovEntropyFluxND f (v' q.1 q.2) (u' p.1 p.2) -
                         kruzkovEntropyFluxND f (v' p.1 p.2) (u' p.1 p.2)‖ := by
                     rw [← abs_mul]
-                    refine (abs_add_le _ _).trans (add_le_add_left ?_ _)
+                    refine (abs_add_le _ _).trans (add_le_add le_rfl ?_)
                     simpa [Real.norm_eq_abs] using
-                      ContinuousLinearMap.le_opNorm (ψ.dx p.1 p.2) _
+                      ContinuousLinearMap.le_opNorm (ψ.dx p.1 p.2)
+                        (kruzkovEntropyFluxND f (v' q.1 q.2) (u' p.1 p.2) -
+                          kruzkovEntropyFluxND f (v' p.1 p.2) (u' p.1 p.2))
                 _ ≤ |v' q.1 q.2 - v' p.1 p.2| * Mt + Mx * (L * |v' q.1 q.2 - v' p.1 p.2|) :=
                     add_le_add
                       (mul_le_mul hη_d (hψdt_bd p hp_cl) (abs_nonneg _) (abs_nonneg _))
@@ -1896,7 +1965,7 @@ def timeRem (b ε t : ℝ) : ℝ :=
   if t ≤ b then b - t else (b - t) * smoothRamp ε (t - b)
 
 lemma timeRem_eq_of_le {b ε t : ℝ} (ht : t ≤ b) : timeRem b ε t = b - t :=
-  if_pos ht
+  ite_eq_left ht
 
 lemma timeRem_ge_neg {b ε t : ℝ} (hε : 0 < ε) : -ε ≤ timeRem b ε t := by
   unfold timeRem; split_ifs with h
@@ -1907,32 +1976,36 @@ lemma timeRem_ge_neg {b ε t : ℝ} (hε : 0 < ε) : -ε ≤ timeRem b ε t := b
         unfold smoothRamp; simp [not_le.mpr (by linarith : 0 < t - b), hge]
       rw [this, mul_zero]; linarith
     · push Not at hge
-      nlinarith [smoothRamp_nonneg hε (t - b), smoothRamp_le_one hε (t - b)]
+      have h1 : 0 ≤ smoothRamp ε (t - b) := smoothRamp_nonneg hε (t - b)
+      have h2 : smoothRamp ε (t - b) ≤ 1 := smoothRamp_le_one hε (t - b)
+      have h3 : (b - t) * 1 ≤ (b - t) * smoothRamp ε (t - b) :=
+        mul_le_mul_of_nonpos_left h2 (by linarith)
+      linarith
 
 lemma hasDerivAt_timeRem {b ε t : ℝ} (hε : 0 < ε) :
     HasDerivAt (timeRem b ε)
       (if t ≤ b then -1
        else -smoothRamp ε (t - b) + (b - t) * smoothRampDeriv ε (t - b)) t := by
   by_cases hlt : t < b
-  · rw [if_pos hlt.le]
+  · rw [ite_eq_left hlt.le]
     have hev : timeRem b ε =ᶠ[𝓝 t] fun s ↦ b - s := by
       filter_upwards [Iio_mem_nhds hlt] with s hs; exact timeRem_eq_of_le hs.le
     exact (((hasDerivAt_const t b).sub (hasDerivAt_id t)).congr_deriv (by ring)
       ).congr_of_eventuallyEq hev
   · by_cases hgt : b < t
-    · rw [if_neg (not_le.mpr hgt)]
+    · rw [ite_eq_right (not_le.mpr hgt)]
       have hev : timeRem b ε =ᶠ[𝓝 t] fun s ↦ (b - s) * smoothRamp ε (s - b) := by
         filter_upwards [Ioi_mem_nhds hgt] with s hs
-        unfold timeRem; exact if_neg (not_le.mpr hs)
+        unfold timeRem; exact ite_eq_right (not_le.mpr hs)
       have hd1 : HasDerivAt (fun s ↦ b - s) (-1) t :=
         ((hasDerivAt_const t b).sub (hasDerivAt_id t)).congr_deriv (by ring)
-      have hd2 : HasDerivAt (fun s ↦ smoothRamp ε (s - b)) (smoothRampDeriv ε (t - b)) t :=
-        ((hasDerivAt_smoothRamp hε (t - b)).comp t ((hasDerivAt_id t).sub_const b)).congr_deriv
-          (by ring)
+      have hd2 : HasDerivAt (fun s ↦ smoothRamp ε (s - b)) (smoothRampDeriv ε (t - b)) t := by
+        have hsub : HasDerivAt (fun s : ℝ ↦ s - b) 1 t := (hasDerivAt_id t).sub_const b
+        exact ((hasDerivAt_smoothRamp hε (t - b)).comp t hsub).congr_deriv (by ring)
       exact ((hd1.mul hd2).congr_deriv (by ring)).congr_of_eventuallyEq hev
     · have heq : t = b := le_antisymm (not_lt.mp hgt) (not_lt.mp hlt)
-      subst heq
-      rw [if_pos le_rfl]
+      subst t
+      rw [ite_eq_left le_rfl]
       have hL : HasDerivWithinAt (timeRem b ε) (-1) (Iic b) b := by
         have h1 : HasDerivWithinAt (fun s ↦ b - s) (-1) (Iic b) b :=
           (((hasDerivAt_const b b).sub (hasDerivAt_id b)).congr_deriv (by ring)).hasDerivWithinAt
@@ -1940,15 +2013,20 @@ lemma hasDerivAt_timeRem {b ε t : ℝ} (hε : 0 < ε) :
       have hR : HasDerivWithinAt (timeRem b ε) (-1) (Ici b) b := by
         have hd1 : HasDerivAt (fun s ↦ b - s) (-1) b :=
           ((hasDerivAt_const b b).sub (hasDerivAt_id b)).congr_deriv (by ring)
-        have hd2 : HasDerivAt (fun s ↦ smoothRamp ε (s - b)) (smoothRampDeriv ε (b - b)) b :=
-          ((hasDerivAt_smoothRamp hε (b - b)).comp b ((hasDerivAt_id b).sub_const b)).congr_deriv
-            (by ring)
-        have hprod := (hd1.mul hd2).congr_deriv (by simp [smoothRamp, smoothRampDeriv])
+        have hd2 : HasDerivAt (fun s ↦ smoothRamp ε (s - b)) (smoothRampDeriv ε (b - b)) b := by
+          have hsub : HasDerivAt (fun s : ℝ ↦ s - b) 1 b := (hasDerivAt_id b).sub_const b
+          have hsr : HasDerivAt (smoothRamp ε) (smoothRampDeriv ε (b - b)) (b - b) :=
+            hasDerivAt_smoothRamp hε (b - b)
+          have hc := HasDerivAt.comp (h := fun s : ℝ ↦ s - b) (h₂ := smoothRamp ε) b hsr hsub
+          exact hc.congr_deriv (mul_one _)
+        have hprod := (hd1.mul hd2).congr_deriv
+          (show (-1) * smoothRamp ε (b - b) + (b - b) * smoothRampDeriv ε (b - b) = -1 by
+            simp [smoothRamp, smoothRampDeriv])
         exact hprod.hasDerivWithinAt.congr
           (fun s hs ↦ by
             unfold timeRem; by_cases hsb : s = b
             · subst hsb; simp [smoothRamp]
-            · exact if_neg (not_le.mpr (lt_of_le_of_ne hs (Ne.symm hsb))))
+            · exact ite_eq_right (not_le.mpr (lt_of_le_of_ne hs (Ne.symm hsb))))
           (by simp [timeRem, smoothRamp])
       have hu := hL.union hR
       rw [Iic_union_Ici, hasDerivWithinAt_univ] at hu
@@ -1970,7 +2048,7 @@ lemma contDiff_timeRem {b ε : ℝ} (hε : 0 < ε) : ContDiff ℝ 1 (timeRem b �
     ((contDiff_smoothRamp hε).continuous.comp (continuous_id.sub continuous_const)).neg.add
       ((continuous_const.sub continuous_id).mul
         ((continuous_smoothRampDeriv hε).comp (continuous_id.sub continuous_const)))
-  exact Continuous.if (by rwa [frontier_Iic] at *) continuous_const h2
+  exact Continuous.if (fun t ht ↦ hf t ht) continuous_const h2
 
 /-- Globally `C¹` `d`-dimensional Euclidean-ball backward cone cutoff. -/
 def coneCutoffND {d : ℕ} (x₀ : SpaceND d) (R L b η : ℝ) (t : ℝ) (x : SpaceND d) : ℝ :=
@@ -1984,13 +2062,13 @@ lemma coneCutoffND_eq_of_le {d : ℕ} {x₀ : SpaceND d} {R L b η t : ℝ} {x :
 lemma coneCutoffND_eq_one_inside {d : ℕ} {x₀ : SpaceND d} {R L b η t : ℝ} {x : SpaceND d}
     (ht : t ≤ b) (hx : ‖x - x₀‖ ≤ R + L * (b - t)) :
     coneCutoffND x₀ R L b η t x = 1 := by
-  rw [coneCutoffND_eq_of_le ht]; unfold smoothRamp; exact if_pos (by linarith)
+  rw [coneCutoffND_eq_of_le ht]; unfold smoothRamp; exact ite_eq_left (by linarith)
 
 lemma coneCutoffND_eq_zero_outside {d : ℕ} {x₀ : SpaceND d} {R L b η t : ℝ} {x : SpaceND d}
     (hη : 0 < η) (ht : t ≤ b) (hx : R + L * (b - t) + η ≤ ‖x - x₀‖) :
     coneCutoffND x₀ R L b η t x = 0 := by
   rw [coneCutoffND_eq_of_le ht]; unfold smoothRamp
-  rw [if_neg (by linarith), if_pos (by linarith)]
+  rw [ite_eq_right (by linarith), ite_eq_left (by linarith)]
 
 lemma coneCutoffND_nonneg {d : ℕ} {η : ℝ} (hη : 0 < η) (x₀ : SpaceND d) (R L b t : ℝ)
     (x : SpaceND d) : 0 ≤ coneCutoffND x₀ R L b η t x :=
@@ -2023,13 +2101,15 @@ lemma contDiff_coneCutoffND {d : ℕ} {x₀ : SpaceND d} {R L b η : ℝ}
         fun _ ↦ 1 := by
       filter_upwards [hopen.mem_nhds hnear] with ⟨τ, ξ⟩ hξ
       unfold coneCutoffND smoothRamp
-      exact if_pos (by linarith [hlow τ, show ‖ξ - x₀‖ < R / 2 from hξ])
+      exact ite_eq_left (by linarith [hlow τ, show ‖ξ - x₀‖ < R / 2 from hξ])
     exact contDiffAt_const.congr_of_eventuallyEq hev
   · have hne : x - x₀ ≠ 0 := by
       intro hz; apply hnear; rw [hz, norm_zero]; linarith
     have hnorm_cd : ContDiffAt ℝ 1 (fun p : ℝ × SpaceND d ↦ ‖p.2 - x₀‖) (t, x) := by
-      have hsq : ContDiffAt ℝ 1 (fun p : ℝ × SpaceND d ↦ ‖p.2 - x₀‖ ^ 2) (t, x) :=
-        (contDiff_norm_sq ℝ).contDiffAt.comp (t, x) (contDiff_snd.sub contDiff_const).contDiffAt
+      have hsq : ContDiffAt ℝ 1 (fun p : ℝ × SpaceND d ↦ ‖p.2 - x₀‖ ^ 2) (t, x) := by
+        have hsub_cd : ContDiffAt ℝ 1 (fun p : ℝ × SpaceND d ↦ p.2 - x₀) (t, x) :=
+          (contDiff_snd.sub contDiff_const).contDiffAt
+        simpa [real_inner_self_eq_norm_sq] using hsub_cd.inner ℝ hsub_cd
       have hpos : ‖x - x₀‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.mpr hne)
       have heq : (fun p : ℝ × SpaceND d ↦ ‖p.2 - x₀‖) =
           fun p ↦ Real.sqrt (‖p.2 - x₀‖ ^ 2) := funext fun p ↦ (Real.sqrt_sq (norm_nonneg _)).symm
@@ -2052,9 +2132,9 @@ def coneTimeTestND {d : ℕ} {T : ℝ} (a b : ℝ) (x₀ : SpaceND d) (R L η : 
   contDiff := ((contDiff_timeCutoff hη a b).comp contDiff_fst).mul
     (contDiff_coneCutoffND hR hL hη)
   supp_time t x h := by
-    have htc := timeCutoff_eq_zero_of_outside hη (h.elim (fun h0 ↦ Or.inl (by linarith))
-      (fun h1 ↦ Or.inr (by linarith)))
-    simp [htc]
+    have htc := timeCutoff_eq_zero_of_outside (t₀ := a) (t₁ := b) (t := t) hη
+      (h.elim (fun h0 ↦ Or.inl (by linarith)) (fun h1 ↦ Or.inr (by linarith)))
+    rw [htc, zero_mul]
   supp_space t x h := by
     by_cases ht : t ≤ a ∨ b ≤ t
     · simp [timeCutoff_eq_zero_of_outside hη ht]
@@ -2100,17 +2180,26 @@ lemma coneTimeTestND_pointwise_le {d : ℕ} {f : ℝ → SpaceND d} {T L R a b �
             filter_upwards [(isOpen_lt (continuous_norm.comp (continuous_id.sub continuous_const))
               continuous_const).mem_nhds hnear] with y hy
             exact coneCutoffND_eq_one_inside htb
-              (by linarith [mul_nonneg hL (show 0 ≤ b - t by linarith)])
-          have hdx0 := ((hasFDerivAt_const (1 : ℝ) x).congr_of_eventuallyEq hev_x).fderiv
+              (by linarith [show ‖y - x₀‖ < R from hy, mul_nonneg hL (show 0 ≤ b - t by linarith)])
+          have hdx0 := ((hasFDerivAt_const (𝕜 := ℝ) (1 : ℝ) x).congr_of_eventuallyEq hev_x).fderiv
           have hsd0 : smoothRampDeriv η (‖x - x₀‖ - R - L * (b - t)) = 0 := by
             unfold smoothRampDeriv
-            exact if_pos (by linarith [mul_nonneg hL (show 0 ≤ b - t by linarith)])
+            exact ite_eq_left (by linarith [mul_nonneg hL (show 0 ≤ b - t by linarith)])
           rw [hdx0, hsd0]; simp
         · have hne : x - x₀ ≠ 0 := by intro hz; apply hnear; rw [hz, norm_zero]; exact hR
           have hsq_fd : HasFDerivAt (fun y : SpaceND d ↦ ‖y - x₀‖ ^ 2)
               ((2 : ℝ) • innerSL ℝ (x - x₀)) x := by
-            have := ((hasFDerivAt_id x).sub_const x₀)
-            exact (hasFDerivAt_norm_sq (x - x₀)).comp x this
+            have hsub_fd : HasFDerivAt (fun y : SpaceND d ↦ y - x₀)
+                (ContinuousLinearMap.id ℝ (SpaceND d)) x :=
+              (hasFDerivAt_id (𝕜 := ℝ) x).sub_const x₀
+            have hin := hsub_fd.inner ℝ hsub_fd
+            have heq : (fun y : SpaceND d ↦ inner ℝ (y - x₀) (y - x₀)) = fun y ↦ ‖y - x₀‖ ^ 2 :=
+              funext fun y ↦ real_inner_self_eq_norm_sq _
+            rw [heq] at hin
+            refine hin.congr_fderiv ?_
+            ext w
+            change inner ℝ (x - x₀) w + inner ℝ w (x - x₀) = 2 * inner ℝ (x - x₀) w
+            rw [real_inner_comm w (x - x₀)]; ring
           have hnorm_pos : 0 < ‖x - x₀‖ := norm_pos_iff.mpr hne
           have hsqrt_d : HasDerivAt Real.sqrt (1 / (2 * ‖x - x₀‖)) (‖x - x₀‖ ^ 2) := by
             simpa [Real.sqrt_sq hnorm_pos.le] using
@@ -2118,6 +2207,7 @@ lemma coneTimeTestND_pointwise_le {d : ℕ} {f : ℝ → SpaceND d} {T L R a b �
           have hnorm_fd : HasFDerivAt (fun y : SpaceND d ↦ ‖y - x₀‖)
               ((‖x - x₀‖⁻¹) • innerSL ℝ (x - x₀)) x := by
             have hc := hsqrt_d.comp_hasFDerivAt x hsq_fd
+            rw [Function.comp_def] at hc
             have heq : (fun y : SpaceND d ↦ Real.sqrt (‖y - x₀‖ ^ 2)) = fun y ↦ ‖y - x₀‖ :=
               funext fun y ↦ Real.sqrt_sq (norm_nonneg _)
             rw [heq] at hc
@@ -2128,12 +2218,12 @@ lemma coneTimeTestND_pointwise_le {d : ℕ} {f : ℝ → SpaceND d} {T L R a b �
             funext fun y ↦ coneCutoffND_eq_of_le htb
           have hfd_β := (hasDerivAt_smoothRamp hη (‖x - x₀‖ - R - L * (b - t))).comp_hasFDerivAt x
             ((hnorm_fd.sub_const R).sub_const (L * (b - t)))
-          rw [← hev_x] at hfd_β
+          rw [Function.comp_def, ← hev_x] at hfd_β
           rw [hfd_β.fderiv]
-          have hcs : |‖x - x₀‖⁻¹ * ⟪x - x₀, kruzkovEntropyFluxND f v u⟫_ℝ| ≤
+          have hcs : |(‖x - x₀‖⁻¹ * inner ℝ (x - x₀) (kruzkovEntropyFluxND f v u))| ≤
               ‖kruzkovEntropyFluxND f v u‖ := by
             rw [abs_mul, abs_of_pos (inv_pos.mpr hnorm_pos)]
-            calc ‖x - x₀‖⁻¹ * |⟪x - x₀, kruzkovEntropyFluxND f v u⟫_ℝ|
+            calc ‖x - x₀‖⁻¹ * |inner ℝ (x - x₀) (kruzkovEntropyFluxND f v u)|
                 ≤ ‖x - x₀‖⁻¹ * (‖x - x₀‖ * ‖kruzkovEntropyFluxND f v u‖) :=
                   mul_le_mul_of_nonneg_left (abs_real_inner_le_norm _ _) (inv_pos.mpr hnorm_pos).le
               _ = ‖kruzkovEntropyFluxND f v u‖ := by field_simp [hnorm_pos.ne']
@@ -2141,8 +2231,9 @@ lemma coneTimeTestND_pointwise_le {d : ℕ} {f : ℝ → SpaceND d} {T L R a b �
           have hsd_np : smoothRampDeriv η (‖x - x₀‖ - R - L * (b - t)) ≤ 0 :=
             smoothRampDeriv_nonpos hη _
           unfold kruzkovEntropy
-          simp only [ContinuousLinearMap.smul_apply, innerSL_apply_apply, smul_eq_mul]
-          have hbound : ‖x - x₀‖⁻¹ * ⟪x - x₀, kruzkovEntropyFluxND f v u⟫_ℝ ≥ -(L * |u - v|) := by
+          simp only [smul_apply, innerSL_apply_apply, smul_eq_mul]
+          have hbound :
+              -(L * |u - v|) ≤ ‖x - x₀‖⁻¹ * inner ℝ (x - x₀) (kruzkovEntropyFluxND f v u) := by
             have := (abs_le.mp (hcs.trans hq)).1; linarith
           nlinarith
       have hdx : ψ.dx t x (kruzkovEntropyFluxND f v u) =
@@ -2155,24 +2246,29 @@ lemma coneTimeTestND_pointwise_le {d : ℕ} {f : ℝ → SpaceND d} {T L R a b �
         have h1 := congrArg (fun M : SpaceND d →L[ℝ] ℝ ↦ M (kruzkovEntropyFluxND f v u)) hmul.fderiv
         have h2 := congrArg (fun M : SpaceND d →L[ℝ] ℝ ↦ M (kruzkovEntropyFluxND f v u)) hfd.fderiv
         dsimp [TestFunctionND.dx, ψ, coneTimeTestND] at h1 ⊢
-        rw [h1, ContinuousLinearMap.smul_apply, smul_eq_mul, ← h2]
+        rw [h1, smul_apply, smul_eq_mul, ← h2]
+        rfl
       rw [hdt, hdx]
       have htc_nn : 0 ≤ timeCutoff η a b t := timeCutoff_nonneg hη a b t
       unfold kruzkovEntropy at hflux_le ⊢
       nlinarith
     · have heq : t = b := le_antisymm htb (not_lt.mp htb_lt)
-      subst heq
+      subst t
       have htc0 : timeCutoff η a b b = 0 := timeCutoff_eq_zero_of_outside hη (Or.inr le_rfl)
       have hα0 : α' = 0 := by
         dsimp [α']
         rw [ite_eq_right (fun h ↦ by linarith [h.2]), ite_eq_left ⟨by linarith, le_rfl⟩]
         simp [smoothRampDeriv, not_le.mpr hη]
+      have hif : (if b ∈ Icc a (a + η) then -smoothRampDeriv η (b - a)
+          else if b ∈ Icc (b - η) b then smoothRampDeriv η (b - (b - η)) else 0) = 0 := hα0
       have hdt0 : ψ.dt b x = 0 := by
         have hβd := ((contDiff_coneCutoffND (x₀ := x₀) (b := b) hR hL hη).differentiable
           (by decide) (b, x)).hasFDerivAt.comp_hasDerivAt b
             ((hasDerivAt_id b).prodMk (hasDerivAt_const b x))
-        have := (hα.mul hβd).deriv
-        dsimp [ψ, coneTimeTestND] at this ⊢; rw [this, htc0, hα0]; ring
+        have hmul_d := (hα.mul hβd).deriv
+        dsimp [TestFunctionND.dt, ψ, coneTimeTestND, Function.comp_def] at hmul_d ⊢
+        change deriv (timeCutoff η a b * fun s ↦ coneCutoffND x₀ R L b η s x) b = 0
+        rw [hmul_d, htc0, hif]; ring
       have hdx0 : ψ.dx b x = 0 := by
         have : (fun y ↦ ψ.toFun b y) = fun _ ↦ 0 := funext fun y ↦ by
           dsimp [ψ, coneTimeTestND]; simp [htc0]
@@ -2229,10 +2325,13 @@ lemma continuousOn_ball_l1_of_l1loc {d : ℕ} {T M L R t₁ : ℝ} {x₀ : Space
         (𝓝[Icc 0 T] s) (𝓝 0)) :
     ContinuousOn (fun t ↦
       ∫ x in closedBall x₀ (R + L * (t₁ - t)), |u t x - v t x|) (Icc 0 t₁) := by
+  by_cases ht1_nn : 0 ≤ t₁
+  swap
+  · exact fun t ht ↦ False.elim (by linarith [ht.1, ht.2])
   let r : ℝ → ℝ := fun t ↦ R + L * (t₁ - t)
   let W : ℝ := R + L * t₁
   let K : ℝ := ‖x₀‖ + W + 1
-  have hW_nn : 0 ≤ W := add_nonneg hR (mul_nonneg hL (by linarith))
+  have hW_nn : 0 ≤ W := add_nonneg hR (mul_nonneg hL ht1_nn)
   have hK_nn : 0 ≤ K := by dsimp [K]; linarith [norm_nonneg x₀]
   have hvol1_nn : 0 ≤ (volume (closedBall (0 : SpaceND d) 1)).toReal := ENNReal.toReal_nonneg
   let Cs : ℝ := 2 * M * (d : ℝ) * (W + 1) ^ d * (volume (closedBall (0 : SpaceND d) 1)).toReal * L
@@ -2240,7 +2339,8 @@ lemma continuousOn_ball_l1_of_l1loc {d : ℕ} {T M L R t₁ : ℝ} {x₀ : Space
     fun t ht x hx ↦ by
       rw [mem_closedBall, dist_zero_right]
       rw [mem_closedBall, dist_eq_norm] at hx
-      have hrt : r t ≤ W := add_le_add_left (mul_le_mul_of_nonneg_left (by linarith [ht.1]) hL) R
+      have hrt : r t ≤ W := by
+        dsimp [r, W]; linarith [mul_le_mul_of_nonneg_left (by linarith [ht.1] : t₁ - t ≤ t₁) hL]
       have htri : ‖x‖ ≤ ‖x - x₀‖ + ‖x₀‖ := by simpa using norm_add_le (x - x₀) x₀
       dsimp [K]; linarith
   have hfin_cb : ∀ (c : SpaceND d) (rad : ℝ),
@@ -2250,7 +2350,7 @@ lemma continuousOn_ball_l1_of_l1loc {d : ℕ} {T M L R t₁ : ℝ} {x₀ : Space
   have hI_int : ∀ t ∈ Icc (0 : ℝ) T, ∀ (c : SpaceND d) (rad : ℝ),
       IntegrableOn (fun x ↦ |u t x - v t x|) (closedBall c rad) volume := fun t ht c rad ↦ by
     have := hfin_cb c rad
-    refine Integrable.of_bound ((hu_slice t ht).sub (hv_slice t ht)).norm
+    refine Integrable.of_bound (((hu_slice t ht).sub (hv_slice t ht)).norm.restrict)
       (2 * M) ?_
     filter_upwards [ae_restrict_of_ae (hu_bd t ht), ae_restrict_of_ae (hv_bd t ht)] with x h1 h2
     rw [Real.norm_eq_abs, abs_abs]; exact (abs_sub _ _).trans (by linarith)
@@ -2274,14 +2374,14 @@ lemma continuousOn_ball_l1_of_l1loc {d : ℕ} {T M L R t₁ : ℝ} {x₀ : Space
         (∫ x in closedBall (0 : SpaceND d) K, |v t x - v s x|) := by
       have hiuK : IntegrableOn (fun x ↦ |u t x - u s x|) (closedBall (0 : SpaceND d) K) volume := by
         have := hfin_cb 0 K
-        refine Integrable.of_bound ((hu_slice t htT).sub (hu_slice s hsT)).norm
+        refine Integrable.of_bound (((hu_slice t htT).sub (hu_slice s hsT)).norm.restrict)
           (2 * M) ?_
         filter_upwards [ae_restrict_of_ae (hu_bd t htT),
           ae_restrict_of_ae (hu_bd s hsT)] with x h1 h2
         rw [Real.norm_eq_abs, abs_abs]; exact (abs_sub _ _).trans (by linarith)
       have hivK : IntegrableOn (fun x ↦ |v t x - v s x|) (closedBall (0 : SpaceND d) K) volume := by
         have := hfin_cb 0 K
-        refine Integrable.of_bound ((hv_slice t htT).sub (hv_slice s hsT)).norm
+        refine Integrable.of_bound (((hv_slice t htT).sub (hv_slice s hsT)).norm.restrict)
           (2 * M) ?_
         filter_upwards [ae_restrict_of_ae (hv_bd t htT),
           ae_restrict_of_ae (hv_bd s hsT)] with x h1 h2
@@ -2318,7 +2418,7 @@ lemma continuousOn_ball_l1_of_l1loc {d : ℕ} {T M L R t₁ : ℝ} {x₀ : Space
       have hdiff_eq : (∫ x in closedBall x₀ b, |u s x - v s x|) -
           (∫ x in closedBall x₀ a, |u s x - v s x|) =
           ∫ x in (closedBall x₀ b \ closedBall x₀ a), |u s x - v s x| := by
-        have h := integral_diff measurableSet_closedBall (hI_int s hsT x₀ b) hsub_ab
+        have h := setIntegral_sdiff measurableSet_closedBall (hI_int s hsT x₀ b) hsub_ab
         exact h.symm
       rw [hdiff_eq]
       have hnn : 0 ≤ ∫ x in (closedBall x₀ b \ closedBall x₀ a), |u s x - v s x| :=
@@ -2326,28 +2426,39 @@ lemma continuousOn_ball_l1_of_l1loc {d : ℕ} {T M L R t₁ : ℝ} {x₀ : Space
       rw [abs_of_nonneg hnn]
       have hvol_diff : (volume (closedBall x₀ b \ closedBall x₀ a)).toReal ≤
           (d : ℝ) * (W + 1) ^ d * (volume (closedBall (0 : SpaceND d) 1)).toReal * (b - a) := by
-        rw [measure_diff hsub_ab measurableSet_closedBall.nullMeasurableSet
+        rw [measure_sdiff hsub_ab measurableSet_closedBall.nullMeasurableSet
           (isCompact_closedBall x₀ a).measure_lt_top.ne,
           Measure.addHaar_closedBall volume x₀ (by linarith : 0 ≤ b),
           Measure.addHaar_closedBall volume x₀ ha,
           show Module.finrank ℝ (SpaceND d) = d by simp [SpaceND],
-          ← ENNReal.ofReal_pow (by linarith : 0 ≤ b),
-          ← ENNReal.ofReal_pow ha,
-          ← ENNReal.sub_mul (fun _ _ ↦ (isCompact_closedBall _ _).measure_lt_top.ne),
+          ← ENNReal.sub_mul (fun _ _ ↦ measure_ball_lt_top.ne),
           ← ENNReal.ofReal_sub _ (pow_nonneg ha d),
           ENNReal.toReal_mul, ENNReal.toReal_ofReal (sub_nonneg.mpr (pow_le_pow_left₀ ha hab d))]
+        have hvb : (volume (ball (0 : SpaceND d) 1)).toReal ≤
+            (volume (closedBall (0 : SpaceND d) 1)).toReal :=
+          ENNReal.toReal_mono (isCompact_closedBall _ _).measure_lt_top.ne
+            (measure_mono ball_subset_closedBall)
         have hpow := pow_add_sub_pow_le d ha (hab.trans hbW) (by linarith : 0 ≤ b - a) hba1
         rw [show a + (b - a) = b by ring] at hpow
-        nlinarith
+        calc (b ^ d - a ^ d) * (volume (ball (0 : SpaceND d) 1)).toReal
+            ≤ ((d : ℝ) * (W + 1) ^ d * (b - a)) * (volume (ball (0 : SpaceND d) 1)).toReal :=
+              mul_le_mul_of_nonneg_right hpow ENNReal.toReal_nonneg
+          _ ≤ ((d : ℝ) * (W + 1) ^ d * (b - a)) *
+                (volume (closedBall (0 : SpaceND d) 1)).toReal :=
+              mul_le_mul_of_nonneg_left hvb
+                (mul_nonneg (mul_nonneg (Nat.cast_nonneg d) (pow_nonneg (by linarith) d))
+                  (sub_nonneg.mpr hab))
+          _ = (d : ℝ) * (W + 1) ^ d * (volume (closedBall (0 : SpaceND d) 1)).toReal * (b - a) :=
+              by ring
       have hle_const : ∫ x in (closedBall x₀ b \ closedBall x₀ a), |u s x - v s x| ≤
           2 * M * (volume (closedBall x₀ b \ closedBall x₀ a)).toReal := by
         have h1 : IntegrableOn (fun _ : SpaceND d ↦ 2 * M)
             (closedBall x₀ b \ closedBall x₀ a) volume :=
-          integrableOn_const (measure_mono_lt_top diff_subset
+          integrableOn_const ((measure_mono sdiff_subset).trans_lt
             (isCompact_closedBall x₀ b).measure_lt_top).ne
         calc ∫ x in (closedBall x₀ b \ closedBall x₀ a), |u s x - v s x|
             ≤ ∫ _x in (closedBall x₀ b \ closedBall x₀ a), (2 * M) := by
-              refine integral_mono_ae ((hI_int s hsT x₀ b).mono_set diff_subset) h1 ?_
+              refine integral_mono_ae ((hI_int s hsT x₀ b).mono_set sdiff_subset) h1 ?_
               filter_upwards [ae_restrict_of_ae (hu_bd s hsT), ae_restrict_of_ae (hv_bd s hsT)]
                 with x hux hvx
               exact (abs_sub _ _).trans (by linarith)
@@ -2356,8 +2467,10 @@ lemma continuousOn_ball_l1_of_l1loc {d : ℕ} {T M L R t₁ : ℝ} {x₀ : Space
       exact hle_const.trans (by nlinarith)
     have hrt_nn : 0 ≤ r t := add_nonneg hR (mul_nonneg hL (by linarith [ht.2]))
     have hrs_nn : 0 ≤ r s := add_nonneg hR (mul_nonneg hL (by linarith [hs.2]))
-    have hrt_W : r t ≤ W := add_le_add_left (mul_le_mul_of_nonneg_left (by linarith [ht.1]) hL) R
-    have hrs_W : r s ≤ W := add_le_add_left (mul_le_mul_of_nonneg_left (by linarith [hs.1]) hL) R
+    have hrt_W : r t ≤ W := by
+      dsimp [r, W]; linarith [mul_le_mul_of_nonneg_left (by linarith [ht.1] : t₁ - t ≤ t₁) hL]
+    have hrs_W : r s ≤ W := by
+      dsimp [r, W]; linarith [mul_le_mul_of_nonneg_left (by linarith [hs.1] : t₁ - s ≤ t₁) hL]
     have hp2 : |(∫ x in closedBall x₀ (r t), |u s x - v s x|) -
         (∫ x in closedBall x₀ (r s), |u s x - v s x|)| ≤ Cs * |t - s| := by
       have hrd : |r t - r s| = L * |t - s| := by
@@ -2370,9 +2483,9 @@ lemma continuousOn_ball_l1_of_l1loc {d : ℕ} {T M L R t₁ : ℝ} {x₀ : Space
           rw [← abs_of_nonneg (sub_nonneg.mpr hle), hrd]
         rw [hba] at hb; dsimp [Cs]; linarith
       · have hb := hshell_bd (r t) (r s) hrt_nn hlt.le hrs_W
-          (by rw [← abs_of_neg (sub_neg.mpr hlt), hrd]; exact hts1)
+          (by rw [← abs_of_nonneg (sub_nonneg.mpr hlt.le), abs_sub_comm, hrd]; exact hts1)
         have hba : r s - r t = L * |t - s| := by
-          rw [abs_sub_comm, ← abs_of_neg (sub_neg.mpr hlt)] at hrd; linarith
+          rw [← abs_of_nonneg (sub_nonneg.mpr hlt.le), abs_sub_comm, hrd]
         rw [abs_sub_comm]; rw [hba] at hb; dsimp [Cs]; linarith
     linarith
   have hlim_rhs : Tendsto (fun t ↦
@@ -2383,14 +2496,16 @@ lemma continuousOn_ball_l1_of_l1loc {d : ℕ} {T M L R t₁ : ℝ} {x₀ : Space
     have h2 := (hv_cont s hsT K).mono_left (nhdsWithin_mono s hsub)
     have h3 : Tendsto (fun t ↦ Cs * |t - s|) (𝓝[Icc 0 t₁] s) (𝓝 0) := by
       have hc : Continuous (fun t : ℝ ↦ Cs * |t - s|) := by fun_prop
-      simpa using hc.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
+      simpa [sub_self, abs_zero, mul_zero] using
+        (hc.continuousAt (x := s)).tendsto.mono_left (nhdsWithin_le_nhds (s := Icc 0 t₁))
     simpa using (h1.add h2).add h3
   rw [ContinuousWithinAt, Metric.tendsto_nhds]
   intro ε hε
   have hsmall : ∀ᶠ t : ℝ in 𝓝[Icc 0 t₁] s, L * |t - s| ≤ 1 := by
     have hc : Tendsto (fun t : ℝ ↦ L * |t - s|) (𝓝[Icc 0 t₁] s) (𝓝 0) := by
-      have : Continuous (fun t : ℝ ↦ L * |t - s|) := by fun_prop
-      simpa using this.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
+      have hc0 : Continuous (fun t : ℝ ↦ L * |t - s|) := by fun_prop
+      simpa [sub_self, abs_zero, mul_zero] using
+        (hc0.continuousAt (x := s)).tendsto.mono_left (nhdsWithin_le_nhds (s := Icc 0 t₁))
     filter_upwards [(Metric.tendsto_nhds.mp hc) 1 one_pos] with t ht
     rw [Real.dist_eq, sub_zero, abs_of_nonneg (mul_nonneg hL (abs_nonneg _))] at ht
     exact ht.le
@@ -2405,6 +2520,8 @@ lemma continuousOn_ball_l1_of_l1loc {d : ℕ} {T M L R t₁ : ℝ} {x₀ : Space
   rw [Real.dist_eq]
   exact lt_of_le_of_lt (hlip t ht hts1) hlt
 
+set_option maxHeartbeats 800000 in
+-- Kernel reduction over the d-D Euclidean-ball cone cutoff and mollified product measure.
 /-- Strictly interior `d`-D Kružkov Euclidean-ball `L¹`-contraction (`0 < a < b < T`, `0 < R`). -/
 lemma kruzkov_l1_contraction_nd_interior {d : ℕ} {f : ℝ → SpaceND d} {T M L R a b : ℝ}
     {x₀ : SpaceND d} {u v : ℝ → SpaceND d → ℝ}
@@ -2498,7 +2615,8 @@ lemma kruzkov_l1_contraction_nd_interior {d : ℕ} {f : ℝ → SpaceND d} {T M 
         |∫ x in closedBall (0 : SpaceND d) ψ.R, |u' t x - v' t x| * coneCutoffND x₀ R L b η t x| ≤
           2 * M * (volume (closedBall (0 : SpaceND d) ψ.R)).toReal := fun t ↦ by
       calc _ ≤ ∫ x in closedBall (0 : SpaceND d) ψ.R,
-                ||u' t x - v' t x| * coneCutoffND x₀ R L b η t x| := abs_integral_le_integral_abs
+                |(|u' t x - v' t x| * coneCutoffND x₀ R L b η t x)| :=
+            abs_integral_le_integral_abs
         _ ≤ ∫ _x in closedBall (0 : SpaceND d) ψ.R, (2 * M) := by
             refine integral_mono ?_ (integrableOn_const
               (isCompact_closedBall (0 : SpaceND d) ψ.R).measure_lt_top.ne) fun x ↦ ?_
@@ -2506,7 +2624,7 @@ lemma kruzkov_l1_contraction_nd_interior {d : ℕ} {f : ℝ → SpaceND d} {T M 
                 (((measurable_abs_sub (hu'_meas.comp (measurable_const.prodMk measurable_id))
                     (hv'_meas.comp (measurable_const.prodMk measurable_id))).mul
                   (hβ_cont.comp (continuous_const.prodMk continuous_id)).measurable
-                ).norm) (2 * M) (Eventually.of_forall fun x ↦ by
+                ).norm.aestronglyMeasurable) (2 * M) (Eventually.of_forall fun x ↦ by
                   rw [Real.norm_eq_abs, abs_abs, abs_mul, abs_abs,
                     abs_of_nonneg (coneCutoffND_nonneg hη _ _ _ _ _ _)]
                   nlinarith [abs_sub (u' t x) (v' t x), hu'_bd t x, hv'_bd t x,
@@ -2560,7 +2678,7 @@ lemma kruzkov_l1_contraction_nd_interior {d : ℕ} {f : ℝ → SpaceND d} {T M 
         (C := (2 * M * B1 + B2 * (L * (2 * M))) * (volume (closedBall (0 : SpaceND d) ψ.R)).toReal)
         (by rw [hrew]; exact hm_in.stronglyMeasurable.integral_prod_right.measurable) fun t ht ↦ ?_
       rw [uIoc_of_le hT] at ht; have ht_cl : t ∈ Icc (0 : ℝ) T := Ioc_subset_Icc_self ht
-      rw [hrew]
+      rw [congrFun hrew t]
       calc _ ≤ ∫ x in closedBall (0 : SpaceND d) ψ.R,
                 |kruzkovEntropy (v' t x) (u' t x) * ψ.dt t x +
                   ψ.dx t x (kruzkovEntropyFluxND f (v' t x) (u' t x))| :=
@@ -2569,7 +2687,7 @@ lemma kruzkov_l1_contraction_nd_interior {d : ℕ} {f : ℝ → SpaceND d} {T M 
             refine integral_mono_ae ?_ (integrableOn_const
               (isCompact_closedBall (0 : SpaceND d) ψ.R).measure_lt_top.ne) ?_
             · refine Integrable.of_bound
-                ((hm_in.comp (measurable_const.prodMk measurable_id)).norm)
+                ((hm_in.comp (measurable_const.prodMk measurable_id)).norm.aestronglyMeasurable)
                 (2 * M * B1 + B2 * (L * (2 * M))) ?_
               filter_upwards [ae_restrict_mem measurableSet_closedBall] with x hx
               rw [Real.norm_eq_abs, abs_abs]
@@ -2587,7 +2705,7 @@ lemma kruzkov_l1_contraction_nd_interior {d : ℕ} {f : ℝ → SpaceND d} {T M 
               calc _ ≤ |kruzkovEntropy (v' t x) (u' t x)| * |ψ.dt t x| +
                       ‖ψ.dx t x‖ * ‖kruzkovEntropyFluxND f (v' t x) (u' t x)‖ := by
                     rw [← abs_mul]
-                    refine (abs_add_le _ _).trans (add_le_add_left ?_ _)
+                    refine (abs_add_le _ _).trans (add_le_add le_rfl ?_)
                     simpa [Real.norm_eq_abs] using ContinuousLinearMap.le_opNorm (ψ.dx t x) _
                 _ ≤ 2 * M * B1 + B2 * (L * (2 * M)) := add_le_add
                       (mul_le_mul hηb h1 (abs_nonneg _) (by positivity))
@@ -2607,7 +2725,7 @@ lemma kruzkov_l1_contraction_nd_interior {d : ℕ} {f : ℝ → SpaceND d} {T M 
               calc _ ≤ |kruzkovEntropy (v' t x) (u' t x)| * |ψ.dt t x| +
                       ‖ψ.dx t x‖ * ‖kruzkovEntropyFluxND f (v' t x) (u' t x)‖ := by
                     rw [← abs_mul]
-                    refine (abs_add_le _ _).trans (add_le_add_left ?_ _)
+                    refine (abs_add_le _ _).trans (add_le_add le_rfl ?_)
                     simpa [Real.norm_eq_abs] using ContinuousLinearMap.le_opNorm (ψ.dx t x) _
                 _ ≤ 2 * M * B1 + B2 * (L * (2 * M)) := add_le_add
                       (mul_le_mul hηb h1 (abs_nonneg _) (by positivity))
@@ -2664,7 +2782,7 @@ lemma kruzkov_l1_contraction_nd_interior {d : ℕ} {f : ℝ → SpaceND d} {T M 
         calc _ ≤ |kruzkovEntropy (v' t x) (u' t x)| * |ψ.dt t x| +
                 ‖ψ.dx t x‖ * ‖kruzkovEntropyFluxND f (v' t x) (u' t x)‖ := by
               rw [← abs_mul]
-              refine (abs_add_le _ _).trans (add_le_add_left ?_ _)
+              refine (abs_add_le _ _).trans (add_le_add le_rfl ?_)
               simpa [Real.norm_eq_abs] using ContinuousLinearMap.le_opNorm (ψ.dx t x) _
           _ ≤ 2 * M * B1 + B2 * (L * (2 * M)) := add_le_add
                 (mul_le_mul hηb h1 (abs_nonneg _) (by positivity))
@@ -2677,6 +2795,7 @@ lemma kruzkov_l1_contraction_nd_interior {d : ℕ} {f : ℝ → SpaceND d} {T M 
               (hv'_meas.comp (measurable_const.prodMk measurable_id))).mul
             (hβ_cont.comp (continuous_const.prodMk continuous_id)).measurable).aestronglyMeasurable
           (2 * M) (Eventually.of_forall fun x ↦ by
+            dsimp only [Pi.mul_apply, Function.comp_apply, id_eq]
             rw [Real.norm_eq_abs, abs_mul, abs_abs,
               abs_of_nonneg (coneCutoffND_nonneg hη _ _ _ _ _ _)]
             nlinarith [abs_sub (u' t x) (v' t x), hu'_bd t x, hv'_bd t x,
@@ -2749,7 +2868,9 @@ lemma kruzkov_l1_contraction_nd_interior {d : ℕ} {f : ℝ → SpaceND d} {T M 
         G' t ≤ Fcb t ∧ Fcb t ≤ G' t + Cs * η := fun t ht ↦ by
       set rad := R + L * (b - t)
       have hrad_nn : 0 ≤ rad := add_nonneg hR.le (mul_nonneg hL (by linarith [ht.2]))
-      have hrad_W : rad ≤ W := add_le_add_left (mul_le_mul_of_nonneg_left (by linarith [ht.1]) hL) R
+      have hrad_W : rad ≤ W := by
+        dsimp [rad, W]
+        linarith [mul_le_mul_of_nonneg_left (by linarith [ht.1] : b - t ≤ b - a) hL]
       have hcb1 : closedBall x₀ rad ⊆ closedBall (0 : SpaceND d) ψ.R := fun x hx ↦ by
         rw [mem_closedBall, dist_zero_right]; rw [mem_closedBall, dist_eq_norm] at hx
         have htri : ‖x‖ ≤ ‖x - x₀‖ + ‖x₀‖ := by simpa using norm_add_le (x - x₀) x₀
@@ -2772,9 +2893,10 @@ lemma kruzkov_l1_contraction_nd_interior {d : ℕ} {f : ℝ → SpaceND d} {T M 
             nlinarith [abs_sub (u' t x) (v' t x), hu'_bd t x, hv'_bd t x,
               coneCutoffND_le_one hη x₀ R L b t x, coneCutoffND_nonneg hη x₀ R L b t x])
       have hi_d : IntegrableOn (fun x ↦ |u' t x - v' t x|) (closedBall x₀ rad) volume := by
-        have := (isCompact_closedBall x₀ rad).measure_lt_top
+        have hfin : (volume : Measure (SpaceND d)) (closedBall x₀ rad) < ⊤ :=
+          (isCompact_closedBall x₀ rad).measure_lt_top
         have : IsFiniteMeasure (volume.restrict (closedBall x₀ rad)) :=
-          ⟨by rw [Measure.restrict_apply MeasurableSet.univ, univ_inter]; exact this⟩
+          ⟨by rw [Measure.restrict_apply MeasurableSet.univ, univ_inter]; exact hfin⟩
         exact Integrable.of_bound
           (measurable_abs_sub (hu'_meas.comp (measurable_const.prodMk measurable_id))
             (hv'_meas.comp (measurable_const.prodMk measurable_id))).aestronglyMeasurable
@@ -2782,9 +2904,10 @@ lemma kruzkov_l1_contraction_nd_interior {d : ℕ} {f : ℝ → SpaceND d} {T M 
             rw [Real.norm_eq_abs, abs_abs]
             linarith [abs_sub (u' t x) (v' t x), hu'_bd t x, hv'_bd t x])
       have hi_d2 : IntegrableOn (fun x ↦ |u' t x - v' t x|) (closedBall x₀ (rad + η)) volume := by
-        have := (isCompact_closedBall x₀ (rad + η)).measure_lt_top
+        have hfin : (volume : Measure (SpaceND d)) (closedBall x₀ (rad + η)) < ⊤ :=
+          (isCompact_closedBall x₀ (rad + η)).measure_lt_top
         have : IsFiniteMeasure (volume.restrict (closedBall x₀ (rad + η))) :=
-          ⟨by rw [Measure.restrict_apply MeasurableSet.univ, univ_inter]; exact this⟩
+          ⟨by rw [Measure.restrict_apply MeasurableSet.univ, univ_inter]; exact hfin⟩
         exact Integrable.of_bound
           (measurable_abs_sub (hu'_meas.comp (measurable_const.prodMk measurable_id))
             (hv'_meas.comp (measurable_const.prodMk measurable_id))).aestronglyMeasurable
@@ -2812,7 +2935,7 @@ lemma kruzkov_l1_contraction_nd_interior {d : ℕ} {f : ℝ → SpaceND d} {T M 
                 |u' t x - v' t x| * coneCutoffND x₀ R L b η t x =
               ∫ x in closedBall x₀ (rad + η),
                 |u' t x - v' t x| * coneCutoffND x₀ R L b η t x := by
-            have hdiff := integral_diff measurableSet_closedBall hi_cb hcb2
+            have hdiff := setIntegral_sdiff measurableSet_closedBall hi_cb hcb2
             have hz : ∫ x in (closedBall (0 : SpaceND d) ψ.R \ closedBall x₀ (rad + η)),
                 |u' t x - v' t x| * coneCutoffND x₀ R L b η t x = 0 := by
               refine setIntegral_eq_zero_of_forall_eq_zero fun x hx ↦ ?_
@@ -2828,32 +2951,41 @@ lemma kruzkov_l1_contraction_nd_interior {d : ℕ} {f : ℝ → SpaceND d} {T M 
         have hdiff_eq : ∫ x in closedBall x₀ (rad + η), |u' t x - v' t x| =
             (∫ x in closedBall x₀ rad, |u' t x - v' t x|) +
             ∫ x in (closedBall x₀ (rad + η) \ closedBall x₀ rad), |u' t x - v' t x| := by
-          have := integral_diff measurableSet_closedBall hi_d2 hsub_rad
+          have := setIntegral_sdiff measurableSet_closedBall hi_d2 hsub_rad
           linarith
         have hshell : ∫ x in (closedBall x₀ (rad + η) \ closedBall x₀ rad), |u' t x - v' t x| ≤
             Cs * η := by
           have hvol_diff : (volume (closedBall x₀ (rad + η) \ closedBall x₀ rad)).toReal ≤
               (d : ℝ) * (W + 1) ^ d * (volume (closedBall (0 : SpaceND d) 1)).toReal * η := by
-            rw [measure_diff hsub_rad measurableSet_closedBall.nullMeasurableSet
+            rw [measure_sdiff hsub_rad measurableSet_closedBall.nullMeasurableSet
               (isCompact_closedBall x₀ rad).measure_lt_top.ne,
               Measure.addHaar_closedBall volume x₀ (by linarith : 0 ≤ rad + η),
               Measure.addHaar_closedBall volume x₀ hrad_nn,
               show Module.finrank ℝ (SpaceND d) = d by simp [SpaceND],
-              ← ENNReal.ofReal_pow (by linarith : 0 ≤ rad + η),
-              ← ENNReal.ofReal_pow hrad_nn,
-              ← ENNReal.sub_mul (fun _ _ ↦ (isCompact_closedBall _ _).measure_lt_top.ne),
+              ← ENNReal.sub_mul (fun _ _ ↦ measure_ball_lt_top.ne),
               ← ENNReal.ofReal_sub _ (pow_nonneg hrad_nn d),
               ENNReal.toReal_mul,
               ENNReal.toReal_ofReal (sub_nonneg.mpr (pow_le_pow_left₀ hrad_nn (by linarith) d))]
+            have hvb : (volume (ball (0 : SpaceND d) 1)).toReal ≤
+                (volume (closedBall (0 : SpaceND d) 1)).toReal :=
+              ENNReal.toReal_mono (isCompact_closedBall _ _).measure_lt_top.ne
+                (measure_mono ball_subset_closedBall)
             have hpow := pow_add_sub_pow_le d hrad_nn hrad_W hη.le hη1
-            nlinarith [ENNReal.toReal_nonneg (a := volume (closedBall (0 : SpaceND d) 1))]
+            calc ((rad + η) ^ d - rad ^ d) * (volume (ball (0 : SpaceND d) 1)).toReal
+                ≤ ((d : ℝ) * (W + 1) ^ d * η) * (volume (ball (0 : SpaceND d) 1)).toReal :=
+                  mul_le_mul_of_nonneg_right hpow ENNReal.toReal_nonneg
+              _ ≤ ((d : ℝ) * (W + 1) ^ d * η) *
+                    (volume (closedBall (0 : SpaceND d) 1)).toReal :=
+                  mul_le_mul_of_nonneg_left hvb (by positivity)
+              _ = (d : ℝ) * (W + 1) ^ d * (volume (closedBall (0 : SpaceND d) 1)).toReal * η :=
+                  by ring
           have h1 : IntegrableOn (fun _ : SpaceND d ↦ 2 * M)
               (closedBall x₀ (rad + η) \ closedBall x₀ rad) volume :=
-            integrableOn_const (measure_mono_lt_top diff_subset
+            integrableOn_const ((measure_mono sdiff_subset).trans_lt
               (isCompact_closedBall x₀ (rad + η)).measure_lt_top).ne
           calc ∫ x in (closedBall x₀ (rad + η) \ closedBall x₀ rad), |u' t x - v' t x|
               ≤ ∫ _x in (closedBall x₀ (rad + η) \ closedBall x₀ rad), (2 * M) :=
-                integral_mono (hi_d2.mono_set diff_subset) h1 fun x ↦
+                integral_mono (hi_d2.mono_set sdiff_subset) h1 fun x ↦
                   (abs_sub _ _).trans (by linarith [hu'_bd t x, hv'_bd t x])
             _ = 2 * M * (volume (closedBall x₀ (rad + η) \ closedBall x₀ rad)).toReal := by
                 rw [setIntegral_const, smul_eq_mul, Measure.real_def, mul_comm]
@@ -2872,14 +3004,19 @@ lemma kruzkov_l1_contraction_nd_interior {d : ℕ} {f : ℝ → SpaceND d} {T M 
       ((by fun_prop : Continuous fun s : ℝ ↦ 6 * s * (η - s) / η ^ 3).continuousOn).congr
         fun s hs ↦ hwt_eq (by rw [uIcc_of_le hη.le]; exact hs)
     have hG_i0 : IntervalIntegrable (fun s ↦ (-smoothRampDeriv η s) * (G (a + s) + Cs * η))
-        volume 0 η :=
-      (hwt_cont.mul ((hG_cont.comp (by fun_prop : Continuous fun s ↦ a + s).continuousOn
-        fun s hs ↦ ⟨by linarith [hs.1], by linarith [hs.2]⟩).add continuousOn_const)
-      ).intervalIntegrable_of_Icc hη.le
+        volume 0 η := by
+      have hmaps : Set.MapsTo (fun s : ℝ ↦ a + s) (Icc 0 η) (Icc a b) := fun s hs ↦
+        ⟨by linarith [hs.1], by linarith [hs.2, hsep, hη]⟩
+      have hcont : ContinuousOn (fun s : ℝ ↦ G (a + s)) (Icc 0 η) :=
+        hG_cont.comp (continuous_const.add continuous_id).continuousOn hmaps
+      exact (hwt_cont.mul (hcont.add continuousOn_const)).intervalIntegrable_of_Icc hη.le
     have hG_i1 : IntervalIntegrable (fun s ↦ (-smoothRampDeriv η s) * G (b - η + s))
-        volume 0 η :=
-      (hwt_cont.mul (hG_cont.comp (by fun_prop : Continuous fun s ↦ b - η + s).continuousOn
-        fun s hs ↦ ⟨by linarith [hs.1], by linarith [hs.2]⟩)).intervalIntegrable_of_Icc hη.le
+        volume 0 η := by
+      have hmaps : Set.MapsTo (fun s : ℝ ↦ b - η + s) (Icc 0 η) (Icc a b) := fun s hs ↦
+        ⟨by linarith [hs.1, hsep, hη], by linarith [hs.2]⟩
+      have hcont : ContinuousOn (fun s : ℝ ↦ G (b - η + s)) (Icc 0 η) :=
+        hG_cont.comp (continuous_const.add continuous_id).continuousOn hmaps
+      exact (hwt_cont.mul hcont).intervalIntegrable_of_Icc hη.le
     have hF_i0 : IntervalIntegrable (fun s ↦ (-smoothRampDeriv η s) * Fcb (a + s)) volume 0 η := by
       have h' := (hint_t_α a (a + η)).comp_add_left a
       rw [show a - a = 0 by ring, show a + η - a = η by ring] at h'
@@ -2896,17 +3033,19 @@ lemma kruzkov_l1_contraction_nd_interior {d : ℕ} {f : ℝ → SpaceND d} {T M 
         ite_eq_left ⟨by linarith [hs.1], by linarith [hs.2]⟩, add_sub_cancel_left]; ring
     have hae_s0 : ∀ᵐ s : ℝ ∂(volume.restrict (Ioc 0 η)), G' (a + s) = G (a + s) := by
       have hmp := measurePreserving_add_left (volume : Measure ℝ) a
-      have hsub := ae_mono
-        (Measure.restrict_mono (fun t ht ↦ ⟨by linarith [ht.1], by linarith [ht.2]⟩)
-        le_rfl) hG_ae
+      have hinc : Ioc a (a + η) ⊆ Ioc 0 T :=
+        Ioc_subset_Ioc ha.le (by linarith [hsep, hb, hη])
+      have hsub : ∀ᵐ t : ℝ ∂(volume.restrict (Ioc a (a + η))), G' t = G t :=
+        ae_mono (Measure.restrict_mono hinc le_rfl) hG_ae
       rw [ae_restrict_iff' measurableSet_Ioc] at hsub ⊢
       filter_upwards [hmp.quasiMeasurePreserving.ae hsub] with s hs hsm
       exact hs ⟨by linarith [hsm.1], by linarith [hsm.2]⟩
     have hae_s1 : ∀ᵐ s : ℝ ∂(volume.restrict (Ioc 0 η)), G' (b - η + s) = G (b - η + s) := by
       have hmp := measurePreserving_add_left (volume : Measure ℝ) (b - η)
-      have hsub := ae_mono
-        (Measure.restrict_mono (fun t ht ↦ ⟨by linarith [ht.1], by linarith [ht.2]⟩)
-        le_rfl) hG_ae
+      have hinc : Ioc (b - η) b ⊆ Ioc 0 T :=
+        Ioc_subset_Ioc (by linarith [hsep, ha, hη]) hb.le
+      have hsub : ∀ᵐ t : ℝ ∂(volume.restrict (Ioc (b - η) b)), G' t = G t :=
+        ae_mono (Measure.restrict_mono hinc le_rfl) hG_ae
       rw [ae_restrict_iff' measurableSet_Ioc] at hsub ⊢
       filter_upwards [hmp.quasiMeasurePreserving.ae hsub] with s hs hsm
       exact hs ⟨by linarith [hsm.1], by linarith [hsm.2]⟩
@@ -2980,12 +3119,12 @@ lemma kruzkov_l1_contraction_nd_interior {d : ℕ} {f : ℝ → SpaceND d} {T M 
     have hG_i0 : IntervalIntegrable (fun s ↦ (-smoothRampDeriv η s) * (G (a + s) + Cs * η))
         volume 0 η :=
       (hwt_cont.mul ((hG_cont.comp (by fun_prop : Continuous fun s ↦ a + s).continuousOn
-        fun s hs ↦ ⟨by linarith [hs.1], by linarith [hs.2]⟩).add continuousOn_const)
+        fun s hs ↦ ⟨by linarith [hs.1], by linarith [hs.2, hηba]⟩).add continuousOn_const)
       ).intervalIntegrable_of_Icc hηp.le
     have hG_i1 : IntervalIntegrable (fun s ↦ (-smoothRampDeriv η s) * G (b - η + s))
         volume 0 η :=
       (hwt_cont.mul (hG_cont.comp (by fun_prop : Continuous fun s ↦ b - η + s).continuousOn
-        fun s hs ↦ ⟨by linarith [hs.1], by linarith [hs.2]⟩)).intervalIntegrable_of_Icc hηp.le
+        fun s hs ↦ ⟨by linarith [hs.1, hηba], by linarith [hs.2]⟩)).intervalIntegrable_of_Icc hηp.le
     have hlo : G b - ε ≤ ∫ s in (0 : ℝ)..η, (-smoothRampDeriv η s) * G (b - η + s) := by
       have hc : ∫ s in (0 : ℝ)..η, (-smoothRampDeriv η s) * (G b - ε) = G b - ε := by
         rw [intervalIntegral.integral_mul_const, integral_neg_smoothRampDeriv_eq_one hηp, one_mul]
@@ -2994,7 +3133,8 @@ lemma kruzkov_l1_contraction_nd_interior {d : ℕ} {f : ℝ → SpaceND d} {T M 
       have hd : |b - η + s - b| < δ₁ := by
         rw [show b - η + s - b = -(η - s) by ring, abs_neg, abs_of_nonneg (by linarith [hs.2])]
         linarith [hs.1, hηδ₁]
-      have := hbd₁ ⟨by linarith [hs.1], by linarith [hs.2]⟩ (by simpa [Real.dist_eq] using hd)
+      have := hbd₁ (x := b - η + s) ⟨by linarith [hs.1, hηba], by linarith [hs.2]⟩
+        (by simpa [Real.dist_eq] using hd)
       rw [Real.dist_eq, abs_lt] at this
       exact mul_le_mul_of_nonneg_left (by linarith) (neg_nonneg.mpr (smoothRampDeriv_nonpos hηp s))
     have hhi : ∫ s in (0 : ℝ)..η, (-smoothRampDeriv η s) * (G (a + s) + Cs * η) ≤ G a + 2 * ε := by
@@ -3004,19 +3144,21 @@ lemma kruzkov_l1_contraction_nd_interior {d : ℕ} {f : ℝ → SpaceND d} {T M 
       refine intervalIntegral.integral_mono_on hηp.le hG_i0 (hwt_int.mul_const _) fun s hs ↦ ?_
       have hd : |a + s - a| < δ₀ := by
         rw [show a + s - a = s by ring, abs_of_nonneg hs.1]; linarith [hs.2, hηδ₀]
-      have := hbd₀ ⟨by linarith [hs.1], by linarith [hs.2]⟩ (by simpa [Real.dist_eq] using hd)
+      have := hbd₀ (x := a + s) ⟨by linarith [hs.1], by linarith [hs.2, hηba]⟩
+        (by simpa [Real.dist_eq] using hd)
       rw [Real.dist_eq, abs_lt] at this
       exact mul_le_mul_of_nonneg_left (by linarith) (neg_nonneg.mpr (smoothRampDeriv_nonpos hηp s))
     dsimp [ε] at hlo hhi; linarith
   simpa [G] using hcontr
 
-/-- **Kružkov (1970) Theorem 1 — Full `d`-Dimensional Local `L¹` Cone Contraction & Uniqueness**:
+/-- **Kružkov (1970) Theorem 1 — Full `d`-Dimensional Local `L¹` Cone Contraction & Uniqueness**
+([kruzkov1970]):
 for every dimension `d : ℕ`, every `L`-Lipschitz flux `f : ℝ → EuclideanSpace ℝ (Fin d)`,
 every pair of Kružkov entropy solutions `u, v ∈ L^∞((0, T) × ℝ^d) ∩ C([0, T]; L¹_loc(ℝ^d))`,
 every center `x₀ ∈ ℝ^d`, every radius `R > 0`, and all `0 ≤ t₀ ≤ t₁ ≤ T`:
 1. `∫_{B̄(x₀, R)} |u(t₁, x) - v(t₁, x)| dx ≤ ∫_{B̄(x₀, R + L(t₁ - t₀))} |u(t₀, x) - v(t₀, x)| dx`.
 2. If `u(t₀) =ᵐ v(t₀)` on `B̄(x₀, R + L(t₁ - t₀))`, then `u(t₁) =ᵐ v(t₁)` on `B̄(x₀, R)`. -/
-@[main_result, folklore]
+@[main_result, cite kruzkov1970 "Theorem 1 (autonomous flux)" (relation := specializes)]
 theorem kruzkov_l1_contraction_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L R t₀ t₁ : ℝ}
     {x₀ : SpaceND d} {u v : ℝ → SpaceND d → ℝ}
     (hu : IsKruzkovEntropySolutionND f T u)
@@ -3113,7 +3255,7 @@ theorem kruzkov_l1_contraction_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L R t�
     have : IsFiniteMeasure (volume.restrict (closedBall x₀ R)) :=
       ⟨by rw [Measure.restrict_apply MeasurableSet.univ, univ_inter]
           exact (isCompact_closedBall x₀ R).measure_lt_top⟩
-    refine Integrable.of_bound ((hu_slice t₁ ht1T).sub (hv_slice t₁ ht1T)).norm
+    refine Integrable.of_bound (((hu_slice t₁ ht1T).sub (hv_slice t₁ ht1T)).norm.restrict)
       (2 * M) ?_
     filter_upwards [ae_restrict_of_ae (hu_bd t₁ ht1T), ae_restrict_of_ae (hv_bd t₁ ht1T)]
       with x h1 h2
@@ -3122,8 +3264,9 @@ theorem kruzkov_l1_contraction_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L R t�
   filter_upwards [hae0] with x hx
   exact sub_eq_zero.mp (abs_eq_zero.mp hx)
 
-/-- **Kružkov (1970) Theorem 1 — Global `d`-Dimensional `L¹(ℝ^d)` Contraction & Uniqueness**. -/
-@[main_result, folklore]
+/-- **Kružkov (1970) Theorem 1 — Global `d`-Dimensional `L¹(ℝ^d)` Contraction & Uniqueness**
+([kruzkov1970]). -/
+@[main_result, cite kruzkov1970 "Theorem 1 (global L1)" (relation := specializes)]
 theorem kruzkov_global_l1_contraction_nd {d : ℕ} {f : ℝ → SpaceND d} {T M L t₀ t₁ : ℝ}
     {u v : ℝ → SpaceND d → ℝ}
     (hu : IsKruzkovEntropySolutionND f T u)
@@ -3171,7 +3314,7 @@ theorem kruzkov_global_l1_contraction_nd {d : ℕ} {f : ℝ → SpaceND d} {T M 
           ⟨by rw [Measure.restrict_apply MeasurableSet.univ, univ_inter]
               exact (isCompact_closedBall _ _).measure_lt_top⟩
         refine Integrable.of_bound
-          ((hu_slice t₁ ht1T).sub (hv_slice t₁ ht1T)).norm (2 * M) ?_
+          (((hu_slice t₁ ht1T).sub (hv_slice t₁ ht1T)).norm.restrict) (2 * M) ?_
         filter_upwards [ae_restrict_of_ae (hu_bd t₁ ht1T), ae_restrict_of_ae (hv_bd t₁ ht1T)]
           with x h1 h2
         rw [Real.norm_eq_abs, abs_abs]; exact (abs_sub _ _).trans (by linarith)
@@ -3185,8 +3328,9 @@ theorem kruzkov_global_l1_contraction_nd {d : ℕ} {f : ℝ → SpaceND d} {T M 
       obtain ⟨n, hn⟩ := exists_nat_gt ‖x‖; exact ⟨n, by linarith⟩
     have hdir : Monotone (fun n : ℕ ↦ closedBall (0 : SpaceND d) ((n : ℝ) + 1)) :=
       fun m n hmn ↦ closedBall_subset_closedBall (by linarith [Nat.cast_le (α := ℝ).mpr hmn])
-    rw [← Measure.restrict_univ (μ := (volume : Measure (SpaceND d))), ← hsup,
-      setLIntegral_iUnion_of_monotone (fun _ ↦ measurableSet_closedBall) hdir]
+    conv_lhs =>
+      rw [← Measure.restrict_univ (μ := (volume : Measure (SpaceND d))), ← hsup,
+        setLIntegral_iUnion_of_directed _ hdir.directed_le]
     exact iSup_le hmono
   have hint_t1 : Integrable (fun x : SpaceND d ↦ |u t₁ x - v t₁ x|) volume := by
     refine ⟨((hu_slice t₁ ht1T).sub (hv_slice t₁ ht1T)).norm, ?_⟩
@@ -3218,9 +3362,9 @@ lemma kruzkovEntropyFluxND_linear {d : ℕ} (c : SpaceND d) (k u : ℝ) :
     kruzkovEntropyFluxND (fun z ↦ z • c) k u = kruzkovEntropy k u • c := by
   unfold kruzkovEntropyFluxND kruzkovEntropy kruzkovSign
   by_cases h : k ≤ u
-  · rw [if_pos (by linarith), abs_of_nonneg (by linarith)]; module
+  · rw [ite_eq_left (by linarith), abs_of_nonneg (by linarith)]; module
   · push Not at h
-    rw [if_neg (by linarith), abs_of_neg (by linarith)]; module
+    rw [ite_eq_right (by linarith), abs_of_neg (by linarith)]; module
 
 /-- Genuine non-constant `d`-dimensional `IsKruzkovEntropySolutionND` for linear advection
 `∂_t u + c · ∇u = 0`: for any velocity `c ∈ ℝ^d`, any `T ≥ 0`, and any continuous profile
@@ -3239,6 +3383,7 @@ theorem kruzkov_nd_linear_advection_isEntropySolution {d : ℕ} (c : SpaceND d) 
         |g (x - t • c) - k| * (φ.dt t x + φ.dx t x c) := by
     refine intervalIntegral.integral_congr fun t _ ↦ integral_congr_ae <|
       Eventually.of_forall fun x ↦ ?_
+    dsimp only
     rw [kruzkovEntropyFluxND_linear, map_smul, smul_eq_mul]; unfold kruzkovEntropy; ring
   rw [hrew]
   have hshift : ∫ t in (0 : ℝ)..T, ∫ x : SpaceND d,
@@ -3277,7 +3422,7 @@ theorem kruzkov_nd_linear_advection_isEntropySolution {d : ℕ} (c : SpaceND d) 
       ((volume.restrict (Ioc 0 T)).prod (volume.restrict (closedBall (0 : SpaceND d) B))) := by
     have hi := hcont_char.continuousOn.integrableOn_compact
       (μ := (volume : Measure (ℝ × SpaceND d)))
-      (isCompact_Icc.prod (isCompact_closedBall (0 : SpaceND d) B))
+      ((isCompact_Icc (a := (0 : ℝ)) (b := T)).prod (isCompact_closedBall (0 : SpaceND d) B))
     rw [Measure.prod_restrict]
     exact hi.mono_set (Set.prod_mono Ioc_subset_Icc_self Subset.rfl)
   rw [intervalIntegral.integral_of_le hT, MeasureTheory.integral_integral_swap hint_prod]

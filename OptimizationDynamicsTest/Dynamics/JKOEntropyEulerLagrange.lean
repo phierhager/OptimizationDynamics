@@ -20,6 +20,7 @@ Concrete smoke tests:
 namespace OptimizationDynamics.Test.JKOEntropyEulerLagrange
 
 open OptimizationDynamics.JKOEntropyEulerLagrange
+open MeasureTheory
 
 /-- Global bijectivity of `x ↦ x + (1/4) sin x` on `ℝ`. -/
 theorem sin_perturb_bijective :
@@ -72,12 +73,8 @@ theorem jko_gibbs_zero_existsUnique :
       OptimizationDynamics.euclideanGibbsFreeEnergy (fun _ ↦ 0) (fun _ ↦ 0) 1 ν < ⊤ ∧
       ν ≪ ProbabilityTheory.stdGaussian (EuclideanSpace ℝ (Fin 1)) := by
   let E := EuclideanSpace ℝ (Fin 1)
-  have hmem : MeasureTheory.Measure.dirac (0 : E) ∈
-      OptimizationDynamics.secondMomentProbabilities (0 : E) := by
-    refine ⟨inferInstance, ?_⟩
-    simp
-  let μ : OptimizationDynamics.WassersteinTwoProbability (0 : E) :=
-    ⟨(MeasureTheory.Measure.dirac (0 : E)).toProbabilityMeasure, hmem⟩
+  let μ : ProbabilityTheory.WassersteinTwoProbability (0 : E) :=
+    ⟨(Measure.dirac (0 : E)).toProbabilityMeasure, by simp⟩
   exact jko_gibbs_minimizer_existsUnique lowerSemicontinuous_const one_ne_zero (by simp)
     one_pos (by simp) μ
 

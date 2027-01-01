@@ -75,7 +75,8 @@ example {A : (Fin 2 → ℝ) → Matrix (Fin 2) (Fin 2) ℝ}
     {u : (Fin 2 → ℝ) → ℝ} {g : (Fin 2 → ℝ) → (Fin 2 → ℝ)}
     (hA_m : ∀ i j, Measurable (fun x ↦ A x i j))
     (hA_e : ∀ x ∈ euclBall (0 : Fin 2 → ℝ) 2, ∀ ξ, (1 : ℝ) * euclNormSq ξ ≤ dotProduct (A x *ᵥ ξ) ξ)
-    (hA_b : ∀ x ∈ euclBall (0 : Fin 2 → ℝ) 2, ∀ ξ, euclNormSq (A x *ᵥ ξ) ≤ (2 : ℝ) ^ 2 * euclNormSq ξ)
+    (hA_b : ∀ x ∈ euclBall (0 : Fin 2 → ℝ) 2, ∀ ξ,
+      euclNormSq (A x *ᵥ ξ) ≤ (2 : ℝ) ^ 2 * euclNormSq ξ)
     (hu : IsWeakEllipticSol (euclBall 0 2) A u g) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ᵐ x ∂(volume.restrict (euclBall 0 1)), |u x| ≤ M :=
   weak_sol_locally_bounded (by decide) 0 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -86,7 +87,8 @@ example {A : (Fin 3 → ℝ) → Matrix (Fin 3) (Fin 3) ℝ}
     {u : (Fin 3 → ℝ) → ℝ} {g : (Fin 3 → ℝ) → (Fin 3 → ℝ)}
     (hA_m : ∀ i j, Measurable (fun x ↦ A x i j))
     (hA_e : ∀ x ∈ euclBall (0 : Fin 3 → ℝ) 4, ∀ ξ, (1 : ℝ) * euclNormSq ξ ≤ dotProduct (A x *ᵥ ξ) ξ)
-    (hA_b : ∀ x ∈ euclBall (0 : Fin 3 → ℝ) 4, ∀ ξ, euclNormSq (A x *ᵥ ξ) ≤ (2 : ℝ) ^ 2 * euclNormSq ξ)
+    (hA_b : ∀ x ∈ euclBall (0 : Fin 3 → ℝ) 4, ∀ ξ,
+      euclNormSq (A x *ᵥ ξ) ≤ (2 : ℝ) ^ 2 * euclNormSq ξ)
     (hu : IsWeakEllipticSol (euclBall 0 4) A u g) :
     let C := moserLocalHarnackConst 3 1 2
     let θ := (C - 1) / (C + 1)

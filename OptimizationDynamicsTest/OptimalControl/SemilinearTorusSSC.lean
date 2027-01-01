@@ -5,10 +5,12 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-import OptimizationDynamics.OptimalControl.SemilinearTorusSSC
+public import OptimizationDynamics.OptimalControl.SemilinearTorusSSC
 import OptimizationDynamics.Meta.Provenance
 
 /-! # Tests for multidimensional `𝕋^d` semilinear elliptic control and critical-cone SSC -/
+
+@[expose] public section
 
 open OptimizationDynamics.PDE.Elliptic
 open OptimizationDynamics.OptimalControl.SemilinearTorusSSC

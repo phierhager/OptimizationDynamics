@@ -59,7 +59,8 @@ example :
         intervalIntegrable_const
         (Eventually.of_forall fun x _ ↦
           ((hwc.comp (continuous_id.prodMk continuous_const)).sub continuous_const).abs)
-    simpa using hct.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
+    simpa [sub_self, abs_zero, intervalIntegral.integral_zero] using
+      (hct.continuousAt (x := s)).tendsto.mono_left (nhdsWithin_le_nhds (s := Icc 0 5))
   have hG_zero : ∫ x in (0 - 1 - 2 * (3 - (0 : ℝ)))..(0 + 1 + 2 * (3 - 0)),
       |u 0 x - v 0 x| = 0 := by
     rw [intervalIntegral.integral_congr (g := fun _ ↦ 0) fun x hx ↦ ?_,
@@ -87,7 +88,7 @@ example :
       (fun x : SpaceND 2 ↦ Real.sin (min (x 0 - 2 * (1 : ℝ)) 4)) := by
   let c : SpaceND 2 := EuclideanSpace.single 0 (2 : ℝ)
   have hc_norm : ‖c‖ = 2 := by
-    dsimp [c]; simp [EuclideanSpace.norm_single]
+    dsimp [c]; simp
   let g₁ : SpaceND 2 → ℝ := fun z ↦ Real.sin (z 0)
   let g₂ : SpaceND 2 → ℝ := fun z ↦ Real.sin (min (z 0) 4)
   have hg₁_cont : Continuous g₁ := Real.continuous_sin.comp (EuclideanSpace.proj 0).continuous
@@ -119,7 +120,8 @@ example :
         (integrableOn_const (isCompact_closedBall (0 : SpaceND 2) K).measure_lt_top.ne)
         (Eventually.of_forall fun x ↦
           ((hwc.comp (continuous_id.prodMk continuous_const)).sub continuous_const).abs)
-    simpa using hct.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
+    simpa [sub_self, abs_zero, integral_zero] using
+      (hct.continuousAt (x := s)).tendsto.mono_left (nhdsWithin_le_nhds (s := Icc 0 2))
   have hinit : u 0 =ᵐ[volume.restrict (closedBall (0 : SpaceND 2) (1 + 2 * (1 - 0)))] v 0 := by
     filter_upwards [ae_restrict_mem measurableSet_closedBall] with x hx
     rw [mem_closedBall, dist_zero_right] at hx
@@ -140,6 +142,6 @@ example :
     (hcont_l1 v hv_cont2 (fun _ _ ↦ Real.abs_sin_le_one _))
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) hf).2 hinit
   filter_upwards [hres] with x hx
-  simpa [u, v, g₁, g₂, c, Pi.sub_apply, Pi.smul_apply, EuclideanSpace.single_apply] using hx
+  simpa [u, v, g₁, g₂, c, Pi.sub_apply, Pi.smul_apply, PiLp.single_apply] using hx
 
 end KruzkovMonolithicTests

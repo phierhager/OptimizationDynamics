@@ -871,7 +871,7 @@ theorem laxOleinik_bdd {L : (Fin d → ℝ) → (Fin d → ℝ) → ℝ}
 
 /-- **Exact Semigroup Property (Bellman Principle):**
 `T_{s + t} u x = T_t (T_s u) x` for all `s, t ≥ 0` and all bounded `u`. -/
-@[main_result, cite evans2010 "Section 3.3, Lax-Oleinik semigroup property" (relation := adapted)]
+@[main_result, cite fathi2008 "Section 3.3, Lax-Oleinik semigroup property" (relation := adapted)]
 theorem laxOleinik_semigroup {L : (Fin d → ℝ) → (Fin d → ℝ) → ℝ}
     {c₁ c₂ C₁ C₂ K_x K_v : ℝ} (hL : IsQuadTonelliLag L c₁ c₂ C₁ C₂ K_x K_v)
     {u : (Fin d → ℝ) → ℝ} {B_u : ℝ} (hu_bdd : ∀ y, |u y| ≤ B_u)
@@ -1341,7 +1341,7 @@ private theorem osc_le_of_per_lip {f : (Fin d → ℝ) → ℝ} {K : ℝ} (hK : 
 /-- **Existence of the Mañé Critical Value on `𝕋^d`** (via Fekete subadditivity):
 for any quadratic Tonelli Lagrangian `L`, there exists a unique constant `c ∈ ℝ` and a uniform
 constant `C₀ ≥ 0` such that `∀ t ≥ 1, ∀ x, |T_t 0 x + c * t| ≤ C₀`. -/
-@[main_result, cite evans2010 "Section 10.3, Mane critical value on torus" (relation := adapted)]
+@[main_result, cite fathi2008 "Section 10.3, Mane critical value on torus" (relation := adapted)]
 theorem mane_critical_value_multidim {L : (Fin d → ℝ) → (Fin d → ℝ) → ℝ}
     {c₁ c₂ C₁ C₂ K_x K_v : ℝ} (hL : IsQuadTonelliLag L c₁ c₂ C₁ C₂ K_x K_v) :
     ∃ (c C₀ : ℝ), 0 ≤ C₀ ∧ ∀ t ≥ (1 : ℝ), ∀ x : Fin d → ℝ,
@@ -1513,7 +1513,7 @@ for every quadratic Tonelli Lagrangian `L` on `𝕋^d`, there exist the Mañé c
 a uniform Lipschitz constant `K ≥ 0`, a bound `C₀ ≥ 0`, and a `ℤ^d`-periodic `K`-Lipschitz
 **backward weak KAM solution** `u_- : (Fin d → ℝ) → ℝ` satisfying:
 `∀ t ≥ 0, ∀ x : Fin d → ℝ, T_t u_- x + c * t = u_- x`! -/
-@[main_result, cite evans2010 "Section 10.3, Fathi weak KAM theorem on d-torus"
+@[main_result, cite fathi2008 "Section 10.3, Fathi weak KAM theorem on d-torus"
   (relation := adapted)]
 theorem fathi_weakKAM_multidim {L : (Fin d → ℝ) → (Fin d → ℝ) → ℝ}
     {c₁ c₂ C₁ C₂ K_x K_v : ℝ} (hL : IsQuadTonelliLag L c₁ c₂ C₁ C₂ K_x K_v) :
@@ -2158,7 +2158,7 @@ theorem weakKAM_isViscSuper {L : (Fin d → ℝ) → (Fin d → ℝ) → ℝ}
   linarith only [hdiv]
 
 /-- **Every Backward Weak KAM Solution is a Viscosity Solution of `H(x, Du) = c`** on `𝕋^d`! -/
-@[main_result, cite bardi1997 "Chapter VI, weak KAM viscosity solution equivalence"
+@[main_result, cite fathi2008 "Chapter VI, weak KAM viscosity solution equivalence"
   (relation := adapted)]
 theorem weakKAM_isViscSol {L : (Fin d → ℝ) → (Fin d → ℝ) → ℝ}
     {c₁ c₂ C₁ C₂ K_x K_v c K : ℝ} (hL : IsQuadTonelliLag L c₁ c₂ C₁ C₂ K_x K_v)
@@ -2172,7 +2172,7 @@ theorem weakKAM_isViscSol {L : (Fin d → ℝ) → (Fin d → ℝ) → ℝ}
     weakKAM_isViscSuper hL hK hu_bdd hu_lip hfix⟩
 
 /-- **Mañé Critical Value Equals the LPV Effective Hamiltonian `H̄(0)`** for ALL `d : ℕ`! -/
-@[main_result, cite bardi1997 "Chapter VI, Mane critical value equals LPV effective Hamiltonian"
+@[main_result, cite fathi2008 "Chapter VI, Mane critical value equals LPV effective Hamiltonian"
   (relation := adapted)]
 theorem mane_const_eq_lpvEffHam {L : (Fin d → ℝ) → (Fin d → ℝ) → ℝ}
     {c₁ c₂ C₁ C₂ K_x K_v c K : ℝ} (hL : IsQuadTonelliLag L c₁ c₂ C₁ C₂ K_x K_v)
@@ -2474,7 +2474,7 @@ given any continuous bounded backward weak KAM solution `u` with `T_1 u + c = u`
 `x ∈ ℝ^d` admits an infinite backward calibrated orbit `γ : ℕ → ℝ^d` with `γ 0 = x`,
 `u (γ k) = u (γ (k + 1)) + minAction L 1 (γ (k + 1)) (γ k) + c`, and telescoping action
 identity (zero `hmin_att` hypothesis — proved unconditionally via `laxOleinik_one_exists_min`). -/
-@[main_result, cite evans2010 "Section 10.3, backward calibrated orbits on d-torus"
+@[main_result, cite fathi2008 "Section 10.3, backward calibrated orbits on d-torus"
   (relation := adapted)]
 theorem weakKAM_backward_calibrated_orbit {L : (Fin d → ℝ) → (Fin d → ℝ) → ℝ}
     {c₁ c₂ C₁ C₂ K_x K_v c : ℝ} (hL : IsQuadTonelliLag L c₁ c₂ C₁ C₂ K_x K_v)

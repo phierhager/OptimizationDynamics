@@ -8,6 +8,8 @@ module
 public import OptimizationDynamics.Game.MeanField.MasterFBSDEUnconditional
 public import OptimizationDynamics.OptimalControl.Stochastic.Multidim.MultiItoProduct
 public import OptimizationDynamics.OptimalControl.Stochastic.Multidim.MultiBSDE
+public import OptimizationDynamics.OptimalControl.Stochastic.Multidim.MultiBSDEEnergy
+public import OptimizationDynamics.Probability.Multidim.ItoFormulaSimple
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.Calculus.MeanValue
@@ -131,7 +133,8 @@ theorem multiGenNonlin_lip {d : ℕ} {c L : ℝ} (hL : 0 ≤ L) {φ : Fin d → 
     star_trivial, PiLp.sub_apply]
   rw [Finset.mul_sum]
   refine Finset.sum_le_sum fun a _ ↦ ?_
-  have h := pow_le_pow_left₀ (abs_nonneg _) (genNonlin_lip (hφ a) (x₁ a) (x₂ a)) 2
+  have h := pow_le_pow_left₀ (abs_nonneg _)
+    (genNonlin_lip (c := c) (hφ a) (x₁.ofLp a) (x₂.ofLp a)) 2
   rw [sq_abs, mul_pow, sq_abs] at h
   change (genNonlin c (φ a) (x₁.ofLp a) - genNonlin c (φ a) (x₂.ofLp a)) *
       (genNonlin c (φ a) (x₁.ofLp a) - genNonlin c (φ a) (x₂.ofLp a)) ≤
@@ -147,7 +150,7 @@ theorem multiGenNonlin_strong_mono {d : ℕ} {c L : ℝ} {φ : Fin d → ℝ →
     star_trivial, PiLp.sub_apply]
   rw [Finset.mul_sum]
   refine Finset.sum_le_sum fun a _ ↦ ?_
-  have h := genNonlin_strong_mono (hφ a) (x₁ a) (x₂ a)
+  have h := genNonlin_strong_mono (c := c) (hφ a) (x₁.ofLp a) (x₂.ofLp a)
   change (1 - |c| * L) * ((x₁.ofLp a - x₂.ofLp a) * (x₁.ofLp a - x₂.ofLp a)) ≤
     (genNonlin c (φ a) (x₁.ofLp a) - genNonlin c (φ a) (x₂.ofLp a)) *
       (x₁.ofLp a - x₂.ofLp a)
@@ -179,8 +182,7 @@ theorem satSin_not_affine : ¬ ∃ a b : ℝ, ∀ x : ℝ, satSin x = a * x + b 
   have h0 := h 0
   have hpi := h Real.pi
   have hhalf := h (Real.pi / 2)
-  simp only [Real.sin_zero, Real.sin_pi, Real.sin_pi_div_two, mul_zero, zero_add,
-    mul_one] at h0 hpi hhalf
+  simp only [Real.sin_zero, Real.sin_pi, Real.sin_pi_div_two, mul_zero, zero_add] at h0 hpi hhalf
   linarith
 
 /-- Componentwise lift of `satSin` to `MultiState d = EuclideanSpace ℝ (Fin d)`. -/
@@ -558,6 +560,7 @@ theorem pengWu_ito_duality_identity
       ∫ ω, ⟪X₁ T ω - X₂ T ω, D.g ω (X₁ T ω) - D.g ω (X₂ T ω)⟫ ∂μ :=
     integral_congr_ae (by
       filter_upwards [hΔX_eq, hΔY_eq, hS₁.Y_term, hS₂.Y_term] with ω hdx hdy ht1 ht2
+      dsimp only [ΔX, ΔY]
       rw [← hdx T le_rfl, ← hdy T le_rfl, ht1, ht2])
   set μr : Measure ℝ≥0 := timeMeasureT T
   have hΔX_mem_prod : ∀ a : Fin d, MemLp (fun p : ℝ≥0 × Ω ↦ ΔX p.1 p.2 a) 2 (μr.prod μ) :=
@@ -654,6 +657,7 @@ theorem pengWu_ito_duality_identity
       Measure.quasiMeasurePreserving_snd.ae hΔY_eq,
       Measure.quasiMeasurePreserving_fst.ae (ae_restrict_mem measurableSet_Ioc)]
       with p hb hσ hf hZ hdx hdy hrt
+    dsimp only [ΔX, ΔY]
     rw [← hdx p.1 hrt.2, ← hdy p.1 hrt.2]
     have hf_vec : (multiVecOf fun a ↦ ⇑(-(f₁P a - f₂P a)) p) =
         -(D.f p.1 p.2 (X₁ p.1 p.2) (Y₁ p.1 p.2) (fun c j ↦ ⇑(Z₁ c j) p) -
@@ -691,8 +695,24 @@ theorem pengWu_ito_duality_identity
                        D.σ r ω (X₂ r ω) (Y₂ r ω) (fun c k ↦ ⇑(Z₂ c k) (r, ω)) a j) ∂μ)
         ∂timeMeasure := by
     rw [← integral_neg]
-    have hprod_eq := integral_congr_ae hae_eq
-    rw [← integral_prod _ h_lhs_p.neg, hprod_eq, integral_prod _ (h_lhs_p.neg.congr hae_eq)]
+    have h1 : (∫ r in Set.Ioc 0 T,
+        -(∫ ω, ⟪ΔX r ω, multiVecOf fun a ↦ ⇑(-(f₁P a - f₂P a)) (r, ω)⟫ +
+          ⟪multiVecOf fun a ↦ ⇑(b₁P a - b₂P a) (r, ω), ΔY r ω⟫ +
+          frobInner (fun a j ↦ ⇑(σ₁P a j - σ₂P a j) (r, ω))
+            (fun a j ↦ ⇑(Z₁ a j - Z₂ a j) (r, ω)) ∂μ) ∂timeMeasure) =
+        ∫ p, -(⟪ΔX p.1 p.2, multiVecOf fun a ↦ ⇑(-(f₁P a - f₂P a)) p⟫ +
+          ⟪multiVecOf fun a ↦ ⇑(b₁P a - b₂P a) p, ΔY p.1 p.2⟫ +
+          frobInner (fun a j ↦ ⇑(σ₁P a j - σ₂P a j) p)
+            (fun a j ↦ ⇑(Z₁ a j - Z₂ a j) p)) ∂(μr.prod μ) := by
+      have hneg_int : Integrable (fun p : ℝ≥0 × Ω ↦
+          -(⟪ΔX p.1 p.2, multiVecOf fun a ↦ ⇑(-(f₁P a - f₂P a)) p⟫ +
+            ⟪multiVecOf fun a ↦ ⇑(b₁P a - b₂P a) p, ΔY p.1 p.2⟫ +
+            frobInner (fun a j ↦ ⇑(σ₁P a j - σ₂P a j) p)
+              (fun a j ↦ ⇑(Z₁ a j - Z₂ a j) p))) (μr.prod μ) := h_lhs_p.neg
+      rw [integral_prod _ hneg_int]
+      exact integral_congr_ae (ae_of_all _ fun r ↦ (integral_neg _).symm)
+    rw [h1, integral_congr_ae hae_eq]
+    exact integral_prod _ (h_lhs_p.neg.congr hae_eq)
   have hL : (∫ ω, ⟪x₁ ω - x₂ ω, Y₁₀ ω - Y₂₀ ω⟫ ∂μ) =
       (∫ ω, ⟪ΔX T ω, ΔY T ω⟫ ∂μ) -
       ∫ r in Set.Ioc 0 T,
@@ -700,8 +720,13 @@ theorem pengWu_ito_duality_identity
           ⟪multiVecOf fun a ↦ ⇑(b₁P a - b₂P a) (r, ω), ΔY r ω⟫ +
           frobInner (fun a j ↦ ⇑(σ₁P a j - σ₂P a j) (r, ω))
             (fun a j ↦ ⇑(Z₁ a j - Z₂ a j) (r, ω)) ∂μ) ∂timeMeasure := by
-    have : ∫ ω, ⟪(x₁ - x₂) ω, (Y₁₀ - Y₂₀) ω⟫ ∂μ = ∫ ω, ⟪x₁ ω - x₂ ω, Y₁₀ ω - Y₂₀ ω⟫ ∂μ := rfl
-    linarith [hdual, this]
+    change ∫ ω, ⟪ΔX T ω, ΔY T ω⟫ ∂μ - ∫ ω, ⟪x₁ ω - x₂ ω, Y₁₀ ω - Y₂₀ ω⟫ ∂μ =
+      ∫ r in Set.Ioc 0 T,
+        (∫ ω, ⟪ΔX r ω, multiVecOf fun a ↦ ⇑(-(f₁P a - f₂P a)) (r, ω)⟫ +
+          ⟪multiVecOf fun a ↦ ⇑(b₁P a - b₂P a) (r, ω), ΔY r ω⟫ +
+          frobInner (fun a j ↦ ⇑(σ₁P a j - σ₂P a j) (r, ω))
+            (fun a j ↦ ⇑(Z₁ a j - Z₂ a j) (r, ω)) ∂μ) ∂timeMeasure at hdual
+    linarith
   rw [hL, hterm_eq, sub_eq_add_neg, hrun_eq]
 
 /-- **Unconditional Lasry–Lions monotonicity & coercive control for ANY Peng–Wu monotone
@@ -747,7 +772,10 @@ theorem nonlinear_decoupling_lasry_lions_mono
             (hS₂.Y_eq.mono fun ω hω ↦ (hω T le_rfl).symm))) a)).congr
       (by
         filter_upwards [hS₁.Y_term, hS₂.Y_term] with ω h1 h2
-        dsimp only; rw [PiLp.inner_apply, h1, h2]
+        simp only [PiLp.inner_apply, RCLike.inner_apply, conj_trivial]
+        change ∑ a : Fin d, (X₁ T ω - X₂ T ω).ofLp a * (Y₁ T ω - Y₂ T ω).ofLp a =
+          ∑ a : Fin d, (D.g ω (X₁ T ω) - D.g ω (X₂ T ω)).ofLp a * (X₁ T ω - X₂ T ω).ofLp a
+        rw [h1, h2]
         exact Finset.sum_congr rfl fun a _ ↦ mul_comm _ _)
   have hterm_le : μ₁ * (∫ ω, ‖X₁ T ω - X₂ T ω‖ ^ 2 ∂μ) ≤
       ∫ ω, ⟪X₁ T ω - X₂ T ω, D.g ω (X₁ T ω) - D.g ω (X₂ T ω)⟫ ∂μ := by
@@ -803,38 +831,49 @@ theorem nonlinear_decoupling_lasry_lions_mono
       integrable_finsetSum Finset.univ fun a _ ↦
         integrable_finsetSum Finset.univ fun j _ ↦
           predictableL2_mul_integrable_Ioc (s := 0) le_rfl (σ₁P a j - σ₂P a j) (Z₁ a j - Z₂ a j)
+    have h_b_diff : ∀ a : Fin d, ⇑(b₁P a - b₂P a) =ᵐ[μr.prod μ]
+        fun p ↦ D.b p.1 p.2 (X₁ p.1 p.2) (Y₁ p.1 p.2) (fun c j ↦ ⇑(Z₁ c j) p) a -
+          D.b p.1 p.2 (X₂ p.1 p.2) (Y₂ p.1 p.2) (fun c j ↦ ⇑(Z₂ c j) p) a := fun a ↦ by
+      filter_upwards [ae_prod_of_ae_trim (Lp.stronglyMeasurable (b₁P a - b₂P a))
+          ((Lp.stronglyMeasurable (b₁P a)).sub (Lp.stronglyMeasurable (b₂P a)))
+          (Lp.coeFn_sub (b₁P a) (b₂P a)),
+        hS₁.b_ae_prod a, hS₂.b_ae_prod a] with p hs h1 h2
+      dsimp only [Pi.sub_apply] at hs; rw [hs, h1, h2]
+    have h_σ_diff : ∀ a j, ⇑(σ₁P a j - σ₂P a j) =ᵐ[μr.prod μ]
+        fun p ↦ D.σ p.1 p.2 (X₁ p.1 p.2) (Y₁ p.1 p.2) (fun c k ↦ ⇑(Z₁ c k) p) a j -
+          D.σ p.1 p.2 (X₂ p.1 p.2) (Y₂ p.1 p.2) (fun c k ↦ ⇑(Z₂ c k) p) a j := fun a j ↦ by
+      filter_upwards [ae_prod_of_ae_trim (Lp.stronglyMeasurable (σ₁P a j - σ₂P a j))
+          ((Lp.stronglyMeasurable (σ₁P a j)).sub (Lp.stronglyMeasurable (σ₂P a j)))
+          (Lp.coeFn_sub (σ₁P a j) (σ₂P a j)),
+        hS₁.σ_ae_prod a j, hS₂.σ_ae_prod a j] with p hs h1 h2
+      dsimp only [Pi.sub_apply] at hs; rw [hs, h1, h2]
+    have h_f_diff : ∀ a : Fin d, ⇑(-(f₁P a - f₂P a)) =ᵐ[μr.prod μ]
+        fun p ↦ -(D.f p.1 p.2 (X₁ p.1 p.2) (Y₁ p.1 p.2) (fun c j ↦ ⇑(Z₁ c j) p) a -
+          D.f p.1 p.2 (X₂ p.1 p.2) (Y₂ p.1 p.2) (fun c j ↦ ⇑(Z₂ c j) p) a) := fun a ↦ by
+      have htrim : ⇑(-(f₁P a - f₂P a)) =ᵐ[trimMeasureT (μ := μ) T ℱ]
+          fun p ↦ -(⇑(f₁P a) p - ⇑(f₂P a) p) := by
+        filter_upwards [Lp.coeFn_neg (f₁P a - f₂P a), Lp.coeFn_sub (f₁P a) (f₂P a)]
+          with p h1 h2
+        dsimp only [Pi.neg_apply, Pi.sub_apply] at h1 h2; rw [h1, h2]
+      filter_upwards [ae_prod_of_ae_trim (Lp.stronglyMeasurable (-(f₁P a - f₂P a)))
+          ((Lp.stronglyMeasurable (f₁P a)).sub (Lp.stronglyMeasurable (f₂P a))).neg htrim,
+        hS₁.f_ae_prod a, hS₂.f_ae_prod a] with p hs h1 h2
+      dsimp only [Pi.neg_apply, Pi.sub_apply] at hs; rw [hs, h1, h2]
+    have h_Z_sub : ∀ a j, ⇑(Z₁ a j - Z₂ a j) =ᵐ[μr.prod μ]
+        fun p ↦ ⇑(Z₁ a j) p - ⇑(Z₂ a j) p := fun a j ↦
+      ae_prod_of_ae_trim (Lp.stronglyMeasurable (Z₁ a j - Z₂ a j))
+        ((Lp.stronglyMeasurable (Z₁ a j)).sub (Lp.stronglyMeasurable (Z₂ a j)))
+        (Lp.coeFn_sub (Z₁ a j) (Z₂ a j))
     refine ((i1.add i2).add i3).neg.congr ?_
-    filter_upwards [
-      ae_all_iff.mpr fun a ↦ by
-        filter_upwards [ae_prod_of_ae_trim (Lp.stronglyMeasurable (b₁P a - b₂P a))
-            ((Lp.stronglyMeasurable (b₁P a)).sub (Lp.stronglyMeasurable (b₂P a)))
-            (Lp.coeFn_sub (b₁P a) (b₂P a)),
-          hS₁.b_ae_prod a, hS₂.b_ae_prod a] with p hs h1 h2
-        dsimp only [Pi.sub_apply] at hs; rw [hs, h1, h2],
-      ae_all_iff.mpr fun a ↦ ae_all_iff.mpr fun j ↦ by
-        filter_upwards [ae_prod_of_ae_trim (Lp.stronglyMeasurable (σ₁P a j - σ₂P a j))
-            ((Lp.stronglyMeasurable (σ₁P a j)).sub (Lp.stronglyMeasurable (σ₂P a j)))
-            (Lp.coeFn_sub (σ₁P a j) (σ₂P a j)),
-          hS₁.σ_ae_prod a j, hS₂.σ_ae_prod a j] with p hs h1 h2
-        dsimp only [Pi.sub_apply] at hs; rw [hs, h1, h2],
-      ae_all_iff.mpr fun a ↦ by
-        have htrim : ⇑(-(f₁P a - f₂P a)) =ᵐ[trimMeasureT (μ := μ) T ℱ]
-            fun p ↦ -(⇑(f₁P a) p - ⇑(f₂P a) p) := by
-          filter_upwards [Lp.coeFn_neg (f₁P a - f₂P a), Lp.coeFn_sub (f₁P a) (f₂P a)]
-            with p h1 h2
-          dsimp only [Pi.neg_apply, Pi.sub_apply] at h1 h2; rw [h1, h2]
-        filter_upwards [ae_prod_of_ae_trim (Lp.stronglyMeasurable (-(f₁P a - f₂P a)))
-            ((Lp.stronglyMeasurable (f₁P a)).sub (Lp.stronglyMeasurable (f₂P a))).neg htrim,
-          hS₁.f_ae_prod a, hS₂.f_ae_prod a] with p hs h1 h2
-        dsimp only [Pi.neg_apply, Pi.sub_apply] at hs; rw [hs, h1, h2],
-      ae_all_iff.mpr fun a ↦ ae_all_iff.mpr fun j ↦
-        ae_prod_of_ae_trim (Lp.stronglyMeasurable (Z₁ a j - Z₂ a j))
-          ((Lp.stronglyMeasurable (Z₁ a j)).sub (Lp.stronglyMeasurable (Z₂ a j)))
-          (Lp.coeFn_sub (Z₁ a j) (Z₂ a j)),
+    filter_upwards [ae_all_iff.mpr h_b_diff,
+      ae_all_iff.mpr fun a ↦ ae_all_iff.mpr fun j ↦ h_σ_diff a j,
+      ae_all_iff.mpr h_f_diff,
+      ae_all_iff.mpr fun a ↦ ae_all_iff.mpr fun j ↦ h_Z_sub a j,
       Measure.quasiMeasurePreserving_snd.ae hΔX_eq,
       Measure.quasiMeasurePreserving_snd.ae hΔY_eq,
       Measure.quasiMeasurePreserving_fst.ae (ae_restrict_mem measurableSet_Ioc)]
       with p hb hσ hf hZ hdx hdy hrt
+    dsimp only [ΔX, ΔY, Pi.neg_apply, Pi.add_apply]
     rw [← hdx p.1 hrt.2, ← hdy p.1 hrt.2]
     have hf_vec : (multiVecOf fun a ↦ ⇑(-(f₁P a - f₂P a)) p) =
         -(D.f p.1 p.2 (X₁ p.1 p.2) (Y₁ p.1 p.2) (fun c j ↦ ⇑(Z₁ c j) p) -
@@ -876,7 +915,30 @@ theorem nonlinear_decoupling_lasry_lions_mono
         ∫ p, β₁ * ‖X₁ p.1 p.2 - X₂ p.1 p.2‖ ^ 2 ∂(μr.prod μ) := by
       rw [integral_prod _ (hXsq_real.const_mul β₁)]
       exact integral_congr_ae (ae_of_all _ fun r ↦ (integral_const_mul _ _).symm)
-    rw [hL_eq, ← integral_prod _ h_coeff_int_prod]
+    have hR_eq : ∫ r in Set.Ioc 0 T,
+        (∫ ω,
+          ⟪X₁ r ω - X₂ r ω,
+            D.f r ω (X₁ r ω) (Y₁ r ω) (fun c j ↦ ⇑(Z₁ c j) (r, ω)) -
+            D.f r ω (X₂ r ω) (Y₂ r ω) (fun c j ↦ ⇑(Z₂ c j) (r, ω))⟫ -
+          ⟪Y₁ r ω - Y₂ r ω,
+            D.b r ω (X₁ r ω) (Y₁ r ω) (fun c j ↦ ⇑(Z₁ c j) (r, ω)) -
+            D.b r ω (X₂ r ω) (Y₂ r ω) (fun c j ↦ ⇑(Z₂ c j) (r, ω))⟫ -
+          frobInner (fun a j ↦ ⇑(Z₁ a j) (r, ω) - ⇑(Z₂ a j) (r, ω))
+            (fun a j ↦ D.σ r ω (X₁ r ω) (Y₁ r ω) (fun c k ↦ ⇑(Z₁ c k) (r, ω)) a j -
+                       D.σ r ω (X₂ r ω) (Y₂ r ω) (fun c k ↦ ⇑(Z₂ c k) (r, ω)) a j) ∂μ)
+        ∂timeMeasure =
+      ∫ p, (⟪X₁ p.1 p.2 - X₂ p.1 p.2,
+          D.f p.1 p.2 (X₁ p.1 p.2) (Y₁ p.1 p.2) (fun c j ↦ ⇑(Z₁ c j) p) -
+          D.f p.1 p.2 (X₂ p.1 p.2) (Y₂ p.1 p.2) (fun c j ↦ ⇑(Z₂ c j) p)⟫ -
+        ⟪Y₁ p.1 p.2 - Y₂ p.1 p.2,
+          D.b p.1 p.2 (X₁ p.1 p.2) (Y₁ p.1 p.2) (fun c j ↦ ⇑(Z₁ c j) p) -
+          D.b p.1 p.2 (X₂ p.1 p.2) (Y₂ p.1 p.2) (fun c j ↦ ⇑(Z₂ c j) p)⟫ -
+        frobInner (fun a j ↦ ⇑(Z₁ a j) p - ⇑(Z₂ a j) p)
+          (fun a j ↦ D.σ p.1 p.2 (X₁ p.1 p.2) (Y₁ p.1 p.2) (fun c k ↦ ⇑(Z₁ c k) p) a j -
+                     D.σ p.1 p.2 (X₂ p.1 p.2) (Y₂ p.1 p.2) (fun c k ↦ ⇑(Z₂ c k) p) a j))
+        ∂(μr.prod μ) :=
+      (integral_prod _ h_coeff_int_prod).symm
+    rw [hL_eq, hR_eq]
     exact integral_mono (hXsq_real.const_mul β₁) h_coeff_int_prod fun p ↦
       hM.coeff_mono p.1 p.2 (X₁ p.1 p.2) (X₂ p.1 p.2) (Y₁ p.1 p.2) (Y₂ p.1 p.2)
         (fun c j ↦ ⇑(Z₁ c j) p) (fun c j ↦ ⇑(Z₂ c j) p)
@@ -965,10 +1027,10 @@ theorem master_decoupling_lipschitz_L2
       rw [hdx p.1 hrt.2])
   have hB1 : IsMultiBSDESolution hW T
       (fun s ω y z ↦ D.f s ω (X₁ s ω) y z) (fun ω ↦ D.g ω (X₁ T ω)) Y₁ Z₁ f₁P Y₁₀ :=
-    ⟨hS₁.Y₀_sm, hS₁.Y₀_mem, hS₁.Y_eq, hS₁.Y_term, hS₁.f_ae_prod, hS₁.f_ae_trim⟩
+    ⟨hS₁.Y₀_sm, hS₁.Y₀_mem, hS₁.Y_eq, hS₁.Y_term, hS₁.f_ae_trim, hS₁.f_ae_prod⟩
   have hB2 : IsMultiBSDESolution hW T
       (fun s ω y z ↦ D.f s ω (X₂ s ω) y z) (fun ω ↦ D.g ω (X₂ T ω)) Y₂ Z₂ f₂P Y₂₀ :=
-    ⟨hS₂.Y₀_sm, hS₂.Y₀_mem, hS₂.Y_eq, hS₂.Y_term, hS₂.f_ae_prod, hS₂.f_ae_trim⟩
+    ⟨hS₂.Y₀_sm, hS₂.Y₀_mem, hS₂.Y_eq, hS₂.Y_term, hS₂.f_ae_trim, hS₂.f_ae_prod⟩
   have hf1_lip : ∀ s ω y₁ y₂ z₁ z₂,
       ‖D.f s ω (X₁ s ω) y₁ z₁ - D.f s ω (X₁ s ω) y₂ z₂‖ ≤
         (D.L : ℝ) * ‖y₁ - y₂‖ + (D.L : ℝ) * Real.sqrt (frobNormSq fun a j ↦ z₁ a j - z₂ a j) :=
@@ -1049,17 +1111,16 @@ theorem master_decoupling_lipschitz_L2
     rw [Real.norm_of_nonneg (sq_nonneg _)]
     have h := D.f_lip p.1 p.2 (X₁ p.1 p.2) (X₂ p.1 p.2) (Y₂ p.1 p.2) (Y₂ p.1 p.2)
       (fun b j ↦ ⇑(Z₂ b j) p) (fun b j ↦ ⇑(Z₂ b j) p)
-    have hz : frobNormSq (fun a j ↦ ⇑(Z₂ a j) p - ⇑(Z₂ a j) p) = 0 := by
-      simp [frobNormSq, frobInner]
-    simp only [sub_self, norm_zero, hz, Real.sqrt_zero, add_zero] at h
+    simp only [sub_self, norm_zero, add_zero, frobNormSq, frobInner, mul_zero,
+      Finset.sum_const_zero, Real.sqrt_zero] at h
     have hp := pow_le_pow_left₀ (norm_nonneg _) h 2
     rwa [mul_pow] at hp
   have hst := multi_bsde_stability_le hW (zero_le : (0 : ℝ≥0) ≤ T) (Ly := D.L) (Lz := D.L)
     (ρ := ρ) le_rfl hf1_lip hB1 hB2 hδf_int
   have hY0_ae : Y₁ 0 =ᵐ[μ] Y₁₀ :=
-    hS₁.Y_eq.mono fun ω hω ↦ by simpa [multiItoProcess_zero] using hω 0 (zero_le T)
+    hS₁.Y_eq.mono fun ω hω ↦ by simpa [multiItoProcess_zero] using hω 0 bot_le
   have hY20_ae : Y₂ 0 =ᵐ[μ] Y₂₀ :=
-    hS₂.Y_eq.mono fun ω hω ↦ by simpa [multiItoProcess_zero] using hω 0 (zero_le T)
+    hS₂.Y_eq.mono fun ω hω ↦ by simpa [multiItoProcess_zero] using hω 0 bot_le
   have hEY0_eq : ∫ ω, ‖Y₁ 0 ω - Y₂ 0 ω‖ ^ 2 ∂μ = EY0 :=
     integral_congr_ae (by filter_upwards [hY0_ae, hY20_ae] with ω h1 h2; rw [h1, h2])
   have hρ_nn : 0 ≤ ρ := by dsimp [ρ]; positivity
@@ -1096,10 +1157,10 @@ theorem master_decoupling_lipschitz_L2
           ∫ ω, frobNormSq (fun a j ↦ ⇑(Z₁ a j - Z₂ a j) (r, ω)) ∂μ)) μr :=
         ((hYsq.congr (ae_restrict_of_forall_mem measurableSet_Ioc fun r hr ↦
           (hYeq_r r hr.2).symm)).add hZsq).const_mul (1 / 2)
-      have hR_i : Integrable (fun r ↦ Real.exp (ρ * (r : ℝ)) *
+      have hR_i : Integrable (fun r : ℝ≥0 ↦ Real.exp (ρ * (r : ℝ)) *
           ((∫ ω, ‖Y₁ r ω - Y₂ r ω‖ ^ 2 ∂μ) +
            (1 / 2 : ℝ) * ∫ ω, frobNormSq (fun a j ↦ ⇑(Z₁ a j - Z₂ a j) (r, ω)) ∂μ)) μr := by
-        have htot : Integrable (fun r ↦ (∫ ω, ‖Y₁ r ω - Y₂ r ω‖ ^ 2 ∂μ) +
+        have htot : Integrable (fun r : ℝ≥0 ↦ (∫ ω, ‖Y₁ r ω - Y₂ r ω‖ ^ 2 ∂μ) +
             (1 / 2 : ℝ) * ∫ ω, frobNormSq (fun a j ↦ ⇑(Z₁ a j - Z₂ a j) (r, ω)) ∂μ) μr :=
           (hYsq.congr (ae_restrict_of_forall_mem measurableSet_Ioc fun r hr ↦
             (hYeq_r r hr.2).symm)).add (hZsq.const_mul (1 / 2))
@@ -1116,7 +1177,9 @@ theorem master_decoupling_lipschitz_L2
         Real.one_le_exp (mul_nonneg hρ_nn r.coe_nonneg)
       have hy_nn : 0 ≤ ∫ ω, ‖Y₁ r ω - Y₂ r ω‖ ^ 2 ∂μ := integral_nonneg fun _ ↦ sq_nonneg _
       have hz_nn : 0 ≤ ∫ ω, frobNormSq (fun a j ↦ ⇑(Z₁ a j - Z₂ a j) (r, ω)) ∂μ :=
-        integral_nonneg fun _ ↦ Finset.sum_nonneg fun _ _ ↦ Finset.sum_nonneg fun _ _ ↦ sq_nonneg _
+        integral_nonneg fun _ ↦ by
+          unfold frobNormSq frobInner
+          exact Finset.sum_nonneg fun _ _ ↦ Finset.sum_nonneg fun _ _ ↦ mul_self_nonneg _
       nlinarith
     linarith
   have hR_bsde :
@@ -1136,7 +1199,9 @@ theorem master_decoupling_lipschitz_L2
         (hS₁.Y_eq.mono fun ω hω ↦ (hω T le_rfl).symm)).sub
        ((multiItoProcess_memLp hW T hS₂.Y₀_mem (fun c ↦ -f₂P c) Z₂ le_rfl).ae_eq
         (hS₂.Y_eq.mono fun ω hω ↦ (hω T le_rfl).symm))).norm.integrable_sq.congr (by
-        filter_upwards [hS₁.Y_term, hS₂.Y_term] with ω h1 h2; rw [h1, h2])
+        filter_upwards [hS₁.Y_term, hS₂.Y_term] with ω h1 h2
+        change ‖Y₁ T ω - Y₂ T ω‖ ^ 2 = ‖D.g ω (X₁ T ω) - D.g ω (X₂ T ω)‖ ^ 2
+        rw [h1, h2])
     have ht_le : ∫ ω, ‖D.g ω (X₁ T ω) - D.g ω (X₂ T ω)‖ ^ 2 ∂μ ≤ L ^ 2 * EX_T := by
       rw [← integral_const_mul]
       exact integral_mono hg_sq ((hX1T_mem.sub hX2T_mem).norm.integrable_sq.const_mul (L ^ 2))
@@ -1150,7 +1215,7 @@ theorem master_decoupling_lipschitz_L2
       rw [show EX = ∫ r, (∫ ω, ‖X₁ r ω - X₂ r ω‖ ^ 2 ∂μ) ∂μr from rfl, ← integral_const_mul]
       have hX_r_int : Integrable (fun r ↦ ∫ ω, ‖X₁ r ω - X₂ r ω‖ ^ 2 ∂μ) μr :=
         hXsq_real.integral_prod_left
-      have h_ae_pt : ∀ᵐ r ∂μr,
+      have h_ae_pt : ∀ᵐ r : ℝ≥0 ∂μr,
           Real.exp (ρ * (r : ℝ)) *
             (∫ ω, ‖D.f r ω (X₁ r ω) (Y₂ r ω) (fun b j ↦ ⇑(Z₂ b j) (r, ω)) -
               D.f r ω (X₂ r ω) (Y₂ r ω) (fun b j ↦ ⇑(Z₂ b j) (r, ω))‖ ^ 2 ∂μ) ≤
@@ -1164,15 +1229,14 @@ theorem master_decoupling_lipschitz_L2
                 (integral_mono hfi (hxi.const_mul (L ^ 2)) fun ω ↦ by
                   have h := D.f_lip r ω (X₁ r ω) (X₂ r ω) (Y₂ r ω) (Y₂ r ω)
                     (fun b j ↦ ⇑(Z₂ b j) (r, ω)) (fun b j ↦ ⇑(Z₂ b j) (r, ω))
-                  have hz : frobNormSq (fun a j ↦ ⇑(Z₂ a j) (r, ω) - ⇑(Z₂ a j) (r, ω)) = 0 := by
-                    simp [frobNormSq, frobInner]
-                  simp only [sub_self, norm_zero, hz, Real.sqrt_zero, add_zero] at h
+                  simp only [sub_self, norm_zero, add_zero, frobNormSq, frobInner, mul_zero,
+                    Finset.sum_const_zero, Real.sqrt_zero] at h
                   have hp := pow_le_pow_left₀ (norm_nonneg _) h 2
                   rwa [mul_pow] at hp)
                 (integral_nonneg fun _ ↦ sq_nonneg _) (Real.exp_pos _).le
           _ = Real.exp (ρ * (T : ℝ)) * L ^ 2 * ∫ ω, ‖X₁ r ω - X₂ r ω‖ ^ 2 ∂μ := by
               rw [integral_const_mul]; ring
-      have h_int_l : Integrable (fun r ↦ Real.exp (ρ * (r : ℝ)) *
+      have h_int_l : Integrable (fun r : ℝ≥0 ↦ Real.exp (ρ * (r : ℝ)) *
           (∫ ω, ‖D.f r ω (X₁ r ω) (Y₂ r ω) (fun b j ↦ ⇑(Z₂ b j) (r, ω)) -
             D.f r ω (X₂ r ω) (Y₂ r ω) (fun b j ↦ ⇑(Z₂ b j) (r, ω))‖ ^ 2 ∂μ)) μr :=
         (hX_r_int.const_mul (Real.exp (ρ * (T : ℝ)) * L ^ 2)).mono'
@@ -1208,6 +1272,9 @@ theorem master_decoupling_lipschitz_L2
               s⁻¹ ^ 2 * ‖x₁ ω - x₂ ω‖ ^ 2 := by ring
           _ = _ := by rw [mul_inv_cancel₀ hs_pos.ne']; ring
       rw [hs2, hsi2] at hexp
+      have hd1 : γ / (2 * C_b) = (1 / 2 : ℝ) * (γ / C_b) := by field_simp [hCb_pos.ne']
+      have hd2 : C_b / (2 * γ) = (1 / 2 : ℝ) * (C_b / γ) := by field_simp [hγ_pos.ne']
+      rw [hd1, hd2]
       linarith
     have hi_lhs : Integrable (fun ω ↦ ⟪x₁ ω - x₂ ω, Y₁₀ ω - Y₂₀ ω⟫) μ :=
       (integrable_finsetSum Finset.univ fun a _ ↦
@@ -1221,10 +1288,14 @@ theorem master_decoupling_lipschitz_L2
     have hi_r2 : Integrable (fun ω ↦ (C_b / (2 * γ)) * ‖x₁ ω - x₂ ω‖ ^ 2) μ :=
       (hx₁_mem.sub hx₂_mem).norm.integrable_sq.const_mul _
     have hm := integral_mono hi_lhs (hi_r1.add hi_r2) h_pt
-    simpa only [integral_add hi_r1 hi_r2, integral_const_mul] using hm
+    change (∫ ω, ⟪x₁ ω - x₂ ω, Y₁₀ ω - Y₂₀ ω⟫ ∂μ) ≤
+      ∫ ω, (γ / (2 * C_b)) * ‖Y₁₀ ω - Y₂₀ ω‖ ^ 2 + (C_b / (2 * γ)) * ‖x₁ ω - x₂ ω‖ ^ 2 ∂μ at hm
+    rwa [integral_add hi_r1 hi_r2, integral_const_mul, integral_const_mul] at hm
   have hEYZ_nn : 0 ≤ EYZ := integral_nonneg fun _ ↦
     add_nonneg (integral_nonneg fun _ ↦ sq_nonneg _)
-      (integral_nonneg fun _ ↦ Finset.sum_nonneg fun _ _ ↦ Finset.sum_nonneg fun _ _ ↦ sq_nonneg _)
+      (integral_nonneg fun _ ↦ by
+        unfold frobNormSq frobInner
+        exact Finset.sum_nonneg fun _ _ ↦ Finset.sum_nonneg fun _ _ ↦ mul_self_nonneg _)
   have habs : (γ / (2 * C_b)) * EY0 ≤ (γ / 2) * (EX_T + EX) := by
     have h1 : EY0 ≤ C_b * (EX_T + EX) := by linarith
     calc (γ / (2 * C_b)) * EY0

@@ -32,9 +32,7 @@ uniqueness on top of `KruzkovTheoremComplete.lean` — with zero assumed `hkato`
 3. **Genuine non-constant `IsKruzkovEntropySolution` family for linear advection `f(u) = c * u`**:
    - `kruzkovEntropyFlux_linear` and `linear_advection_isKruzkovEntropySolution`.
 
-Background references: [evans2010], Kružkov (1970), and Bressan (2000).
-Provenance note: `kruzkov1970` is not yet registered in `docs/references.bib`; `@[main_result]`
-entries retain `folklore` temporarily until the integration commit adds `kruzkov1970`.
+Background references: [evans2010], [kruzkov1970], and [bressan2000].
 -/
 
 @[expose] public section
@@ -75,8 +73,9 @@ lemma coneCutoff_le_one {η : ℝ} (hη : 0 < η) (x₀ R L t₁ t x : ℝ) :
     coneCutoff x₀ R L t₁ η t x ≤ 1 :=
   coneCutoff_le_one' hη x₀ R L t₁ t x
 
-/-- Exact pointwise flux-elimination inequality for `coneTimeTest` when `2 * η < t₁ - t₀`. -/
-@[main_result, folklore]
+/-- Exact pointwise flux-elimination inequality for `coneTimeTest` when `2 * η < t₁ - t₀`
+([kruzkov1970]). -/
+@[main_result, cite kruzkov1970 "Section 3, proof of Thm. 1 (cone)" (relation := adapted)]
 theorem coneTimeTest_pointwise_le {f : ℝ → ℝ} {T L x₀ R t₀ t₁ η : ℝ}
     (ht0 : 0 ≤ t₀) (ht1 : t₁ ≤ T) (hR : 0 ≤ R) (hL : 0 ≤ L) (hη : 0 < η)
     (hsep : 2 * η < t₁ - t₀)
@@ -106,10 +105,10 @@ lemma coneCutoff_spatial_integral_bounds {M x₀ R L t₀ t₁ η t : ℝ} {u v 
       (∫ x in (x₀ - w)..(x₀ + w), |u x - v x|) + 4 * M * η) :=
   coneCutoff_spatial_integral_bounds' hL hR hη ht hbd hintβ
 
-/-- **Unconditional 1D Kružkov Local `L¹`-Contraction & Domain-of-Dependence Uniqueness**:
-zero `hkato`, zero `hflux_drop`, zero `hG_cont`, zero `hint_*`, zero vacuous conjunct.
-Valid for all `0 ≤ t₀ ≤ t₁ ≤ T`, `0 ≤ R`, `x₀ : ℝ`. -/
-@[main_result, folklore]
+/-- **Unconditional 1D Kružkov Local `L¹`-Contraction & Domain-of-Dependence Uniqueness**
+([kruzkov1970]): zero `hkato`, zero `hflux_drop`, zero `hG_cont`, zero `hint_*`, zero vacuous
+conjunct. Valid for all `0 ≤ t₀ ≤ t₁ ≤ T`, `0 ≤ R`, `x₀ : ℝ`. -/
+@[main_result, cite kruzkov1970 "Theorem 1 (1D autonomous)" (relation := specializes)]
 theorem kruzkov_l1_contraction_and_uniqueness_uncond
     {f : ℝ → ℝ} {T M L x₀ R t₀ t₁ : ℝ} {u v : ℝ → ℝ → ℝ}
     (hu : IsKruzkovEntropySolution f T u)
@@ -136,10 +135,10 @@ theorem kruzkov_l1_contraction_and_uniqueness_uncond
   kruzkov_l1_contraction_and_uniqueness_complete hu hv hu_meas hv_meas hu_slice hv_slice hM
     hu_bd hv_bd hu_cont hv_cont hL hR ht0 ht01 ht1 hf
 
-/-- **Global Unconditional 1D Kružkov `L¹(ℝ)` Contraction & Uniqueness**:
+/-- **Global Unconditional 1D Kružkov `L¹(ℝ)` Contraction & Uniqueness** ([kruzkov1970]):
 if `u t₀ - v t₀ ∈ L¹(ℝ)`, then `u t₁ - v t₁ ∈ L¹(ℝ)` with `∫ |u t₁ - v t₁| ≤ ∫ |u t₀ - v t₀|`,
 and `u t₀ =ᵐ v t₀` implies `u t₁ =ᵐ v t₁`. -/
-@[main_result, folklore]
+@[main_result, cite kruzkov1970 "Theorem 1 (1D global L1)" (relation := specializes)]
 theorem kruzkov_global_l1_contraction_uncond
     {f : ℝ → ℝ} {T M L t₀ t₁ : ℝ} {u v : ℝ → ℝ → ℝ}
     (hu : IsKruzkovEntropySolution f T u)
@@ -188,7 +187,7 @@ theorem kruzkov_global_l1_contraction_uncond
           uIoc_of_le (by linarith [Nat.cast_nonneg (α := ℝ) n])
         rw [← hI]
         refine Integrable.of_bound
-          ((hu_slice t₁ ht1T).sub (hv_slice t₁ ht1T)).norm (2 * M) ?_
+          (((hu_slice t₁ ht1T).sub (hv_slice t₁ ht1T)).norm.restrict) (2 * M) ?_
         filter_upwards [ae_restrict_of_ae (hu_bd t₁ ht1T), ae_restrict_of_ae (hv_bd t₁ ht1T)]
           with x h1 h2
         rw [Real.norm_eq_abs, abs_abs]; exact (abs_sub _ _).trans (by linarith)
@@ -207,8 +206,9 @@ theorem kruzkov_global_l1_contraction_uncond
     have hdir : Monotone (fun n : ℕ ↦ Ioc (-(n : ℝ)) (n : ℝ)) := fun m n hmn x hx ↦
       ⟨by linarith [Nat.cast_le (α := ℝ).mpr hmn, hx.1],
        by linarith [Nat.cast_le (α := ℝ).mpr hmn, hx.2]⟩
-    rw [← Measure.restrict_univ (μ := (volume : Measure ℝ)), ← hsup,
-      setLIntegral_iUnion_of_monotone (fun _ ↦ measurableSet_Ioc) hdir]
+    conv_lhs =>
+      rw [← Measure.restrict_univ (μ := (volume : Measure ℝ)), ← hsup,
+        setLIntegral_iUnion_of_directed _ hdir.directed_le]
     exact iSup_le hmono
   have hint_t1 : Integrable (fun x ↦ |u t₁ x - v t₁ x|) volume := by
     refine ⟨((hu_slice t₁ ht1T).sub (hv_slice t₁ ht1T)).norm, ?_⟩

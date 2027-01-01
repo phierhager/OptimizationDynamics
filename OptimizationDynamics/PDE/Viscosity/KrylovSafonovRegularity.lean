@@ -218,7 +218,7 @@ for ANY `n : ℕ`, ANY `0 < δ < 1`, and ANY measurable sets `A ⊆ B ⊆ [0, 1)
 
 **`volume A ≤ ENNReal.ofReal δ * volume B`**! (Zero `hdiff` hypothesis — closed unconditionally
 via Mathlib's Lebesgue density theorem `IsUnifLocDoublingMeasure.ae_tendsto_measure_inter_div`!) -/
-@[main_result, cite evans2010
+@[main_result, cite caffarellicabre1995
   "Chapter 9, Dyadic Calderon-Zygmund covering lemma on the unit cube" (relation := adapted)]
 theorem calderon_zygmund_dyadic_cube {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1)
     {A B : Set (Fin n → ℝ)}
@@ -491,7 +491,7 @@ variable {n : ℕ}
 /-- **Krylov–Safonov Power-Decay Estimate (Caffarelli–Cabré Thm. 4.8):**
 from one-step measure decay `|{u > M^{k+1}} ∩ Q₀| ≤ (1 - ε₀) |{u > M^k} ∩ Q₀|`,
 proves **`|{u > M^k} ∩ Q₀| ≤ (1 - ε₀)^k * |Q₀|`** for ALL `k : ℕ`! -/
-@[main_result, cite evans2010
+@[main_result, cite caffarellicabre1995
   "Chapter 9, Krylov-Safonov power-decay estimate on superlevel sets" (relation := adapted)]
 theorem krylov_safonov_power_decay {ε₀ M : ℝ} (_hε₀ : 0 ≤ ε₀) (_hε₁ : ε₀ ≤ 1)
     {Q₀ : Set (Fin n → ℝ)} {u : (Fin n → ℝ) → ℝ}
@@ -515,7 +515,7 @@ theorem krylov_safonov_power_decay {ε₀ M : ℝ} (_hε₀ : 0 ≤ ε₀) (_hε
 /-- **Krylov–Safonov Weak `L^ε` Estimate (Weak Harnack Inequality):**
 for `0 < ε₀ < 1`, `1 < M`, and `ε := -log (1 - ε₀) / log M > 0`,
 **`∀ t > 0, volume {x ∈ Q₀ | t < u x} ≤ ofReal ((1 - ε₀)⁻¹ * t^(-ε)) * volume Q₀`**! -/
-@[main_result, cite evans2010
+@[main_result, cite caffarellicabre1995
   "Chapter 9, Krylov-Safonov weak L^epsilon estimate (weak Harnack)" (relation := adapted)]
 theorem krylov_safonov_weak_lp {ε₀ M : ℝ} (hε₀ : 0 < ε₀) (hε₁ : ε₀ < 1) (hM : 1 < M)
     {Q₀ : Set (Fin n → ℝ)} {u : (Fin n → ℝ) → ℝ}
@@ -581,7 +581,7 @@ theorem krylov_safonov_weak_lp {ε₀ M : ℝ} (hε₀ : 0 < ε₀) (hε₁ : ε
 
 /-- **Finite `L^p` Moment Corollary for ALL `0 < p < ε`** directly from `krylov_safonov_power_decay`
 (zero Bochner integrability assumptions!). -/
-@[main_result, cite evans2010
+@[main_result, cite caffarellicabre1995
   "Chapter 9, Finite L^p integrability from Krylov-Safonov weak L^epsilon decay"
   (relation := adapted)]
 theorem krylov_safonov_lp_moment_bound {ε₀ M p : ℝ}
@@ -715,7 +715,7 @@ Lemma 8.23):** from `ω (r / 2) ≤ (1 - θ) * ω r + Cf * r` (`0 < θ < 1`, `Cf
 for ANY `α ∈ (0, 1)` with `1 - θ < 2^(-α)`, setting
 `C := max (ω R) (Cf * R / (2^(-α) - (1 - θ)))`:
 **`∀ k : ℕ, ω (R / 2^k) ≤ C * (1 / 2^k)^α`**! -/
-@[main_result, cite evans2010
+@[main_result, cite caffarellicabre1995
   "Chapter 9, Dyadic C^{0,alpha} Holder oscillation decay" (relation := adapted)]
 theorem holder_osc_dyadic_decay {θ α R Cf : ℝ} {ω : ℝ → ℝ}
     (_hθ0 : 0 < θ) (hθ1 : θ < 1) (_hα0 : 0 < α) (hα1 : α < 1)
@@ -764,7 +764,7 @@ theorem holder_osc_dyadic_decay {θ α R Cf : ℝ} {ω : ℝ → ℝ}
 /-- **Continuous-Scale Interior `C^{0,α}` Hölder Oscillation Decay:**
 for ANY monotone nonnegative `ω` satisfying `ω (r / 2) ≤ (1 - θ) * ω r + Cf * r` on `(0, R]`:
 **`∀ r ∈ (0, R], ω r ≤ (2^α * max (ω R) (Cf * R / (2^(-α) - (1 - θ)))) * (r / R)^α`**! -/
-@[main_result, cite evans2010
+@[main_result, cite caffarellicabre1995
   "Chapter 9, Continuous-scale interior C^{0,alpha} Holder oscillation decay" (relation := adapted)]
 theorem holder_osc_continuous_decay {θ α R Cf : ℝ} {ω : ℝ → ℝ}
     (hθ0 : 0 < θ) (hθ1 : θ < 1) (hα0 : 0 < α) (hα1 : α < 1)

@@ -96,11 +96,13 @@ def reflectAt {d : ℕ} (k : Fin d) (c : ℝ) (x : Fin d → ℝ) : Fin d → �
   Function.update x k (2 * c - x k)
 
 /-- Even reflection of `u` across `{x_k = c}` from `{x_k ≥ c}` to `ℝ^d`. -/
-noncomputable def evenReflect {d : ℕ} (k : Fin d) (c : ℝ) (u : (Fin d → ℝ) → ℝ) (x : Fin d → ℝ) : ℝ :=
+noncomputable def evenReflect {d : ℕ} (k : Fin d) (c : ℝ) (u : (Fin d → ℝ) → ℝ)
+    (x : Fin d → ℝ) : ℝ :=
   if c ≤ x k then u x else u (reflectAt k c x)
 
 /-- Odd reflection of `u` across `{x_k = c}` from `{x_k ≥ c}` to `ℝ^d`. -/
-noncomputable def oddReflect {d : ℕ} (k : Fin d) (c : ℝ) (u : (Fin d → ℝ) → ℝ) (x : Fin d → ℝ) : ℝ :=
+noncomputable def oddReflect {d : ℕ} (k : Fin d) (c : ℝ) (u : (Fin d → ℝ) → ℝ)
+    (x : Fin d → ℝ) : ℝ :=
   if c ≤ x k then u x else - u (reflectAt k c x)
 
 /-- Reflection-extended weak gradient: odd in coordinate `k`, even in all `j ≠ k`. -/
@@ -155,12 +157,12 @@ def reflectAtEquiv {d : ℕ} (k : Fin d) (c : ℝ) : (Fin d → ℝ) ≃ᵐ (Fin
   measurable_toFun := by
     refine measurable_pi_iff.mpr fun i ↦ ?_
     by_cases hi : i = k
-    · subst hi; simp [reflectAt]; fun_prop
+    · subst hi; simp only [Equiv.coe_fn_mk, reflectAt_coord_self]; fun_prop
     · simpa [reflectAt, hi] using measurable_pi_apply i
   measurable_invFun := by
     refine measurable_pi_iff.mpr fun i ↦ ?_
     by_cases hi : i = k
-    · subst hi; simp [reflectAt]; fun_prop
+    · subst hi; simp only [Equiv.symm_mk, Equiv.coe_fn_mk, reflectAt_coord_self]; fun_prop
     · simpa [reflectAt, hi] using measurable_pi_apply i
 
 /-- `reflectAt k c` is `ContDiff ℝ ⊤`. -/
@@ -217,7 +219,7 @@ lemma volume_hyperplane_eq_zero {d : ℕ} (k : Fin d) (c : ℝ) :
     · intro hx; simpa using hx k
   rw [hsub, volume_pi_pi]
   refine Finset.prod_eq_zero (Finset.mem_univ k) ?_
-  simp [Real.volume_singleton]
+  simp
 
 lemma isOpen_halfSpace {d : ℕ} (k : Fin d) (c : ℝ) : IsOpen (halfSpace k c) :=
   isOpen_lt continuous_const (continuous_apply k)
@@ -261,41 +263,38 @@ lemma pDeriv_comp_reflectAt {d : ℕ} (k j : Fin d) (c : ℝ) {φ : (Fin d → �
     (hφ : ContDiff ℝ 1 φ) (x : Fin d → ℝ) :
     pDeriv j (fun y ↦ φ (reflectAt k c y)) x =
       if j = k then - pDeriv j φ (reflectAt k c x) else pDeriv j φ (reflectAt k c x) := by
-  have hlin : HasFDerivAt (reflectAt k c)
-      (LinearMap.toContinuousLinearMap
-        { toFun := fun v ↦ Function.update v k (-v k)
-          map_add' := fun u v ↦ by
-            ext i; by_cases hi : i = k <;> simp [hi]; ring
-          map_smul' := fun r v ↦ by
-            ext i; by_cases hi : i = k <;> simp [hi, mul_neg] }) x := by
+  let L : (Fin d → ℝ) →L[ℝ] (Fin d → ℝ) := ContinuousLinearMap.pi fun i : Fin d ↦
+    if i = k then -(ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin d ↦ ℝ) k)
+    else ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin d ↦ ℝ) i
+  have hlin : HasFDerivAt (reflectAt k c) L x := by
     rw [hasFDerivAt_pi]
     intro i
     by_cases hi : i = k
     · subst hi
       have h := (hasFDerivAt_const (2 * c) x).sub
-        (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin d ↦ ℝ) k).hasFDerivAt
+        (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin d ↦ ℝ) i).hasFDerivAt
       exact (h.congr_of_eventuallyEq
-        (Eventually.of_forall fun y ↦ by simp [reflectAt])).congr_fderiv (by ext v; simp)
+        (Eventually.of_forall fun y ↦ by simp [reflectAt])).congr_fderiv (by simp)
     · have h := (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin d ↦ ℝ) i).hasFDerivAt
+        (x := x)
       exact (h.congr_of_eventuallyEq
-        (Eventually.of_forall fun y ↦ by simp [reflectAt, hi])).congr_fderiv (by ext v; simp [hi])
+        (Eventually.of_forall fun y ↦ by simp [reflectAt, hi])).congr_fderiv (by simp [hi])
+  have hL_single : L (Pi.single j 1) =
+      if j = k then -(Pi.single j (1 : ℝ)) else Pi.single j (1 : ℝ) := by
+    ext i
+    simp only [L, ContinuousLinearMap.pi_apply]
+    by_cases hj : j = k
+    · subst hj
+      by_cases hi : i = j <;> simp [hi]
+    · by_cases hi : i = k
+      · subst hi; simp [hj]
+      · simp [hj, hi]
   have hcomp := ((hφ.differentiable one_ne_zero (reflectAt k c x)).hasFDerivAt).comp x hlin
   change fderiv ℝ (φ ∘ reflectAt k c) x (Pi.single j 1) = _
-  rw [hcomp.fderiv]
-  simp only [ContinuousLinearMap.comp_apply, LinearMap.coe_toContinuousLinearMap',
-    LinearMap.coe_mk, AddHom.coe_mk]
+  rw [hcomp.fderiv, ContinuousLinearMap.comp_apply, hL_single]
   by_cases hj : j = k
-  · subst hj
-    have heq : Function.update (Pi.single j (1 : ℝ)) j (-(Pi.single j (1 : ℝ) j)) =
-        -(Pi.single j (1 : ℝ)) := by
-      ext i; by_cases hi : i = j <;> simp [hi]
-    simp [heq, pDeriv, map_neg]
-  · have heq : Function.update (Pi.single j (1 : ℝ)) k (-(Pi.single j (1 : ℝ) k)) =
-        Pi.single j (1 : ℝ) := by
-      ext i; by_cases hi : i = k
-      · subst hi; simp [Ne.symm hj]
-      · simp [hi]
-    simp [hj, heq, pDeriv]
+  · simp [hj, pDeriv, map_neg]
+  · simp [hj, pDeriv]
 
 /-- Continuity of `pDeriv j φ` for `φ ∈ C¹(ℝ^d)`. -/
 lemma continuous_pDeriv {d : ℕ} {φ : (Fin d → ℝ) → ℝ} (hφ : ContDiff ℝ 1 φ) (j : Fin d) :
@@ -336,9 +335,10 @@ lemma integrableOn_mul_cont_cs {d : ℕ} {p : ℝ} (hp : 1 ≤ p) {S : Set (Fin 
   set K := tsupport f
   have hK_cpt : IsCompact K := hf_cs.isCompact
   have hSK_meas : MeasurableSet (S ∩ K) := hS.inter hK_cpt.isClosed.measurableSet
-  haveI : IsFiniteMeasure (volume.restrict (S ∩ K)) :=
+  have : IsFiniteMeasure (volume.restrict (S ∩ K)) :=
     ⟨by
-      have h := lt_of_le_of_lt (measure_mono (μ := volume) inter_subset_right) hK_cpt.measure_lt_top
+      have h : volume (S ∩ K) < ∞ :=
+        lt_of_le_of_lt (measure_mono (inter_subset_right : S ∩ K ⊆ K)) hK_cpt.measure_lt_top
       simpa using h⟩
   have hu_SK : MemLp u (ENNReal.ofReal p) (volume.restrict (S ∩ K)) :=
     hu.mono_measure (Measure.restrict_mono inter_subset_left le_rfl)
@@ -409,9 +409,9 @@ lemma memW1p_mul_cutoff {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : IsOpen Ω) {
       eLpNorm u (ENNReal.ofReal p) (volume.restrict Ω) := by
     calc eLpNorm Eu (ENNReal.ofReal p) volume
         = eLpNorm Eu (ENNReal.ofReal p) (volume.restrict S) := by
-          rw [show Eu = S.indicator Eu from funext fun x ↦ by
-            by_cases hx : x ∈ S <;> simp [hx, hEu_zero x],
-            eLpNorm_indicator_eq_eLpNorm_restrict hS_meas]
+          conv_lhs => rw [show Eu = S.indicator Eu from funext fun x ↦ by
+            by_cases hx : x ∈ S <;> simp [hx, hEu_zero x]]
+          exact eLpNorm_indicator_eq_eLpNorm_restrict hS_meas
       _ ≤ eLpNorm u (ENNReal.ofReal p) (volume.restrict S) :=
           eLpNorm_mono_ae (hζ.continuous.aestronglyMeasurable.mul hS_u.aestronglyMeasurable)
             (Eventually.of_forall fun x ↦ by
@@ -444,9 +444,9 @@ lemma memW1p_mul_cutoff {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : IsOpen Ω) {
           ENNReal.ofReal M_ζ * eLpNorm u (ENNReal.ofReal p) (volume.restrict Ω) := by
       calc eLpNorm (Eg j) (ENNReal.ofReal p) volume
           = eLpNorm (Eg j) (ENNReal.ofReal p) (volume.restrict S) := by
-            rw [show Eg j = S.indicator (Eg j) from funext fun x ↦ by
-              by_cases hx : x ∈ S <;> simp [hx, hEg_zero j x],
-              eLpNorm_indicator_eq_eLpNorm_restrict hS_meas]
+            conv_lhs => rw [show Eg j = S.indicator (Eg j) from funext fun x ↦ by
+              by_cases hx : x ∈ S <;> simp [hx, hEg_zero j x]]
+            exact eLpNorm_indicator_eq_eLpNorm_restrict hS_meas
         _ ≤ eLpNorm (fun x ↦ ζ x * g j x) (ENNReal.ofReal p) (volume.restrict S) +
               eLpNorm (fun x ↦ pDeriv j ζ x * u x) (ENNReal.ofReal p) (volume.restrict S) :=
             eLpNorm_add_le hp_ge1
@@ -593,10 +593,10 @@ lemma continuous_herm3Deriv : Continuous herm3Deriv := by
   have h3 : ContinuousOn herm3Deriv (Ici 1) :=
     continuousOn_const.congr fun t ht ↦ herm3Deriv_zero_of_ge (mem_Ici.mp ht)
   have h12 : ContinuousOn herm3Deriv (Iic 1) := by
-    rw [show Iic (1 : ℝ) = Iic 0 ∪ Icc 0 1 by ext t; simp [le_total]]
+    rw [show Iic (1 : ℝ) = Iic 0 ∪ Icc 0 1 by ext t; simp]
     exact h1.union_of_isClosed h2 isClosed_Iic isClosed_Icc
   exact continuousOn_univ.mp <| by
-    rw [show (univ : Set ℝ) = Iic 1 ∪ Ici 1 by ext t; simp [le_total]]
+    rw [show (univ : Set ℝ) = Iic 1 ∪ Ici 1 by ext t; simp]
     exact h12.union_of_isClosed h3 isClosed_Iic isClosed_Ici
 
 lemma hasDerivAt_herm3 (t : ℝ) : HasDerivAt herm3 (herm3Deriv t) t := by
@@ -678,7 +678,7 @@ lemma pDeriv_herm3_coord {d : ℕ} (k j : Fin d) (α β : ℝ) (x : Fin d → �
   have hc := (hasDerivAt_herm3 (α * x k + β)).comp_hasFDerivAt x hcoord
   change fderiv ℝ (herm3 ∘ fun y : Fin d → ℝ ↦ α * y k + β) x (Pi.single j 1) = _
   rw [hc.fderiv]
-  simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.proj_apply, smul_eq_mul]
+  simp only [smul_apply, ContinuousLinearMap.proj_apply, smul_eq_mul]
   by_cases hj : j = k
   · subst hj; simp [mul_comm]
   · simp [hj, Ne.symm hj]
@@ -735,7 +735,8 @@ lemma eLpNorm_evenReflect_le {d : ℕ} (k : Fin d) (c : ℝ) {Ω : Set (Fin d �
       rwa [hR_maps] at this
     exact (hu.aestronglyMeasurable.comp_quasiMeasurePreserving hmp_r.quasiMeasurePreserving).congr
       ((ae_restrict_iff' hΩm_meas).mpr (Eventually.of_forall fun x hx ↦ by
-        rw [evenReflect, if_neg (not_le.mpr (show x k < c from hx.2))]))
+        change u (reflectAt k c x) = evenReflect k c u x
+        rw [evenReflect, ite_eq_right (not_le.mpr (show x k < c from hx.2))]))
   have haesm_Ω : AEStronglyMeasurable (evenReflect k c u) (volume.restrict Ω) := by
     rw [hsplit]
     have h0 : volume.restrict (Ω ∩ H) = 0 :=
@@ -746,8 +747,10 @@ lemma eLpNorm_evenReflect_le {d : ℕ} (k : Fin d) (c : ℝ) {Ω : Set (Fin d �
   have hlin_p : ∫⁻ x in Ωp, ‖evenReflect k c u x‖ₑ ^ p = ∫⁻ x in Ωp, ‖u x‖ₑ ^ p :=
     setLIntegral_congr_fun hΩp_meas fun x hx ↦ by simp [evenReflect, (show c < x k from hx.2).le]
   have hlin_m : ∫⁻ x in Ωm, ‖evenReflect k c u x‖ₑ ^ p = ∫⁻ x in Ωp, ‖u x‖ₑ ^ p := by
-    have heq := setLIntegral_congr_fun hΩm_meas fun x hx ↦ by
-      rw [evenReflect, if_neg (not_le.mpr (show x k < c from hx.2))]
+    have heq : ∫⁻ x in Ωm, ‖evenReflect k c u x‖ₑ ^ p =
+        ∫⁻ x in Ωm, ‖u (reflectAt k c x)‖ₑ ^ p :=
+      setLIntegral_congr_fun hΩm_meas fun x hx ↦ by
+        simp [evenReflect, not_le.mpr (show x k < c from hx.2)]
     rw [heq]
     have hcomp := (measurePreserving_reflectAt k c).setLIntegral_comp_preimage_emb
       (reflectAtEquiv k c).measurableEmbedding (fun y ↦ ‖u y‖ₑ ^ p) Ωp
@@ -847,7 +850,7 @@ theorem symReflect_w1p {d : ℕ} (k : Fin d) (c : ℝ) {Ω : Set (Fin d → ℝ)
       IntegrableOn F Ωp volume → IntegrableOn F Ωm volume →
       ∫ x, F x = (∫ x in Ωp, F x) + ∫ x in Ωm, F x := fun F hF hp_i hm_i ↦ by
     have hae : F =ᵐ[volume] (Ωp ∪ Ωm).indicator F := by
-      have hH_ae : ∀ᵐ x ∂volume, x k ≠ c := ae_iff.mpr (by simpa using hH_zero)
+      have hH_ae : ∀ᵐ x : Fin d → ℝ ∂volume, x k ≠ c := ae_iff.mpr (by simpa using hH_zero)
       filter_upwards [hH_ae] with x hx
       by_cases hxΩ : x ∈ Ω
       · rcases lt_or_gt_of_ne hx with hlt | hgt
@@ -902,9 +905,9 @@ theorem symReflect_w1p {d : ℕ} (k : Fin d) (c : ℝ) {Ω : Set (Fin d → ℝ)
       |>.hasFDerivAt).const_mul sgn
     have hsum := h1.add h2
     have hcomp := pDeriv_comp_reflectAt k j c hφ x
-    change fderiv ℝ (fun y ↦ φ y + sgn * φ (reflectAt k c y)) x (Pi.single j 1) = _
+    change fderiv ℝ (φ + fun y ↦ sgn * (φ ∘ reflectAt k c) y) x (Pi.single j 1) = _
     rw [hsum.fderiv]
-    simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, smul_eq_mul]
+    simp only [add_apply, smul_apply, smul_eq_mul]
     change pDeriv j φ x + sgn * pDeriv j (fun y ↦ φ (reflectAt k c y)) x = _
     rw [hcomp]
     dsimp [sgn]; split_ifs <;> ring
@@ -961,7 +964,7 @@ theorem symReflect_w1p {d : ℕ} (k : Fin d) (c : ℝ) {Ω : Set (Fin d → ℝ)
           ∫ x in Ωm, g j (reflectAt k c x) * (sgn * φ (reflectAt k c (reflectAt k c x))) :=
         setIntegral_congr_fun hΩm_meas fun x hx ↦ by
           unfold reflectGrad evenReflect oddReflect; dsimp [sgn]
-          split_ifs <;> simp [not_le.mpr (show x k < c from hx.2), reflectAt_invol] <;> ring
+          split_ifs <;> simp [not_le.mpr (show x k < c from hx.2), reflectAt_invol]
       rw [h1]; exact hcov fun y ↦ g j y * (sgn * φ (reflectAt k c y))
     rw [hp_eq, hm_eq]
     have hi1 : IntegrableOn (fun x ↦ g j x * φ x) Ωp volume :=
@@ -986,7 +989,8 @@ theorem symReflect_w1p {d : ℕ} (k : Fin d) (c : ℝ) {Ω : Set (Fin d → ℝ)
       |>.congr fun n ↦ by simp [ε]
   let χ : ℕ → (Fin d → ℝ) → ℝ := fun n x ↦ herm3 ((ε n)⁻¹ * x k + (-(ε n)⁻¹ * c - 1))
   have hχ_c1 : ∀ n, ContDiff ℝ 1 (χ n) := fun n ↦ contDiff_herm3_coord k _ _
-  have hχ_arg : ∀ n x, (ε n)⁻¹ * x k + (-(ε n)⁻¹ * c - 1) = (x k - c) / ε n - 1 := fun n x ↦ by
+  have hχ_arg : ∀ n (x : Fin d → ℝ),
+      (ε n)⁻¹ * x k + (-(ε n)⁻¹ * c - 1) = (x k - c) / ε n - 1 := fun n x ↦ by
     rw [div_eq_mul_inv]; ring
   have hχ_zero : ∀ n x, x k ≤ c + ε n → χ n x = 0 := fun n x hx ↦ by
     dsimp [χ]; rw [hχ_arg]
@@ -1064,9 +1068,9 @@ theorem symReflect_w1p {d : ℕ} (k : Fin d) (c : ℝ) {Ω : Set (Fin d → ℝ)
       have hψ_vanish : ∀ x, x j = c → ψ x = 0 := fun x hx ↦ by
         have hRx : reflectAt j c x = x := by
           ext i; by_cases hi : i = j
-          · subst hi; simp [reflectAt, hx]
+          · subst hi; simp [reflectAt, hx]; ring
           · simp [reflectAt, hi]
-        dsimp [ψ, sgn]; rw [hRx]; ring
+        dsimp [ψ, sgn]; rw [hRx]; simp
       obtain ⟨Mψ, hMψ⟩ :=
         hψ_cs.isCompact.exists_bound_of_continuousOn (continuous_pDeriv hψ_c1 j).continuousOn
       have hpd_le : ∀ x, ‖pDeriv j ψ x‖ ≤ max Mψ 0 := fun x ↦ by
@@ -1078,14 +1082,18 @@ theorem symReflect_w1p {d : ℕ} (k : Fin d) (c : ℝ) {Ω : Set (Fin d → ℝ)
         let γ : ℝ → Fin d → ℝ := fun t ↦ Function.update x j t
         have hder : ∀ t : ℝ, HasDerivAt (ψ ∘ γ) (pDeriv j ψ (γ t)) t := fun t ↦ by
           have hγ : HasDerivAt γ (Pi.single j 1) t := by
-            have hf : HasFDerivAt γ
-                ((ContinuousLinearMap.id ℝ ℝ).smulRight (Pi.single j (1 : ℝ))) t := by
+            let e : ℝ →L[ℝ] (Fin d → ℝ) := ContinuousLinearMap.pi fun i : Fin d ↦
+              if i = j then ContinuousLinearMap.id ℝ ℝ else 0
+            have hf : HasFDerivAt γ e t := by
               rw [hasFDerivAt_pi]; intro i
               by_cases hi : i = j
               · subst hi
-                simpa [γ] using (hasDerivAt_id t).hasFDerivAt
-              · simpa [γ, hi] using (hasDerivAt_const t (x i)).hasFDerivAt
-            simpa using hf.hasDerivAt
+                simp only [Function.update_self, ↓reduceIte]
+                rw [hasFDerivAt_iff_isLittleO_nhds_zero]; simp
+              · simpa [γ, e, hi] using (hasDerivAt_const t (x i)).hasFDerivAt
+            have he1 : e 1 = Pi.single j 1 := by
+              ext i; by_cases hi : i = j <;> simp [e, hi]
+            exact he1 ▸ hf.hasDerivAt
           exact ((hψ_c1.differentiable one_ne_zero (γ t)).hasFDerivAt.comp_hasDerivAt t hγ)
         have hmv := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le (f := ψ ∘ γ)
           (s := Icc c (x j)) (C := max Mψ 0) (fun t _ ↦ (hder t).hasDerivWithinAt)
@@ -1100,7 +1108,7 @@ theorem symReflect_w1p {d : ℕ} (k : Fin d) (c : ℝ) {Ω : Set (Fin d → ℝ)
       -- Uniform dominating function `4 * max Mψ 0 * ‖u x‖` on `Ωp ∩ tsupport ψ`.
       have hdom_int : IntegrableOn (fun x ↦ (4 * max Mψ 0) * ‖u x‖)
           (Ωp ∩ tsupport ψ) volume := by
-        haveI : IsFiniteMeasure (volume.restrict (Ωp ∩ tsupport ψ)) :=
+        have : IsFiniteMeasure (volume.restrict (Ωp ∩ tsupport ψ)) :=
           ⟨by
             rw [Measure.restrict_apply_univ]
             exact lt_of_le_of_lt (measure_mono (s := Ωp ∩ tsupport ψ) (t := tsupport ψ)
@@ -1112,15 +1120,15 @@ theorem symReflect_w1p {d : ℕ} (k : Fin d) (c : ℝ) {Ω : Set (Fin d → ℝ)
         exact hu_i.norm.const_mul (4 * max Mψ 0)
       have hdom_Ωp : IntegrableOn
           ((Ωp ∩ tsupport ψ).indicator fun x ↦ (4 * max Mψ 0) * ‖u x‖) Ωp volume := by
-        rw [IntegrableOn, integrable_indicator_iff
-          (hΩp_meas.inter (isClosed_tsupport ψ).measurableSet)]
-        simpa [Measure.restrict_restrict (hΩp_meas.inter (isClosed_tsupport ψ).measurableSet),
-          inter_eq_left.mpr inter_subset_left] using hdom_int
+        have hS := hΩp_meas.inter (isClosed_tsupport ψ).measurableSet
+        rw [IntegrableOn, integrable_indicator_iff hS, IntegrableOn, Measure.restrict_restrict hS,
+          inter_eq_left.mpr (inter_subset_left : Ωp ∩ tsupport ψ ⊆ Ωp)]
+        exact hdom_int
       have hbd_n : ∀ n, ∀ x ∈ Ωp,
           ‖u x * (pDeriv j (χ n) x * ψ x)‖ ≤
             (Ωp ∩ tsupport ψ).indicator (fun y ↦ (4 * max Mψ 0) * ‖u y‖) x := fun n x hx ↦ by
         by_cases hmem : x ∈ tsupport ψ
-        · rw [Set.indicator_of_mem ⟨hx, hmem⟩]
+        · rw [Set.indicator_of_mem (s := Ωp ∩ tsupport ψ) ⟨hx, hmem⟩]
           have hpd_χ : pDeriv j (χ n) x =
               (ε n)⁻¹ * herm3Deriv ((x j - c) / ε n - 1) := by
             dsimp [χ]; rw [pDeriv_herm3_coord, ite_eq_left rfl, hχ_arg]
@@ -1145,7 +1153,8 @@ theorem symReflect_w1p {d : ℕ} (k : Fin d) (c : ℝ) {Ω : Set (Fin d → ℝ)
             have hge : 1 ≤ (x j - c) / ε n - 1 := by
               have : 2 ≤ (x j - c) / ε n := (le_div_iff₀ (hε_pos n)).mpr (by linarith)
               linarith
-            rw [herm3Deriv_zero_of_ge hge]; simp; positivity
+            rw [herm3Deriv_zero_of_ge hge]
+            simp only [Real.norm_eq_abs, mul_zero, zero_mul, ge_iff_le]; positivity
         · rw [Set.indicator_of_notMem fun h ↦ hmem h.2,
             image_eq_zero_of_notMem_tsupport hmem]; simp
       have hzero_lim : Tendsto (fun n ↦ ∫ x in Ωp, u x * (pDeriv j (χ n) x * ψ x))
@@ -1198,7 +1207,7 @@ theorem symReflect_w1p {d : ℕ} (k : Fin d) (c : ℝ) {Ω : Set (Fin d → ℝ)
         ((continuous_pDeriv (hχ_c1 n) j).mul hψ_c1.continuous) hψ_cs.mul_left
     rw [← integral_add hi1 hi2]
     exact setIntegral_congr_fun hΩp_meas fun x _ ↦ by
-      rw [pDeriv_mul (hχ_c1 n) hψ_c1 j x]
+      rw [pDeriv_mul (hχ_c1 n) hψ_c1 j x]; ring
   have hlim_rhs' : Tendsto (fun n ↦ - ∫ x, g j x * (χ n x * ψ x))
       atTop (𝓝 (- ∫ x in Ωp, g j x * ψ x)) := by
     refine hlim_rhs.congr fun n ↦ ?_
@@ -1217,7 +1226,7 @@ for any `d`, coordinate `k : Fin d`, and `1 ≤ p < ∞`, even reflection extend
 `u ∈ W^{1,p}(ℝ^d_+)` (with NO zero boundary condition) to `W^{1,p}(ℝ^d)` with exact
 `2^{1/p}` operator norm bound on `u` and every weak partial derivative
 (see [brezis2011], Theorem 9.7 and [evans2010], Section 5.4). -/
-@[main_result, cite brezis2011 "Theorem 9.7" (relation := exact)]
+@[main_result, cite brezis2011 "Theorem 9.7 (half-space reflection)" (relation := specializes)]
 theorem halfSpace_reflect_w1p {d : ℕ} (k : Fin d) {p : ℝ} (hp : 1 ≤ p)
     {u : (Fin d → ℝ) → ℝ} {g : Fin d → (Fin d → ℝ) → ℝ}
     (hu : MemW1pOpen (upperHalfSpace k) p u g) :
@@ -1375,7 +1384,8 @@ private lemma strip_reflect_both_sides {d : ℕ} (k : Fin d) {p : ℝ} (hp : 1 �
     have hl : ∫ x, v1 x * pDeriv j φ x =
         (if j = k then -1 else 1) * ∫ y, u1 y * pDeriv j φR y := by
       rw [← (measurePreserving_reflectAt k (b k)).integral_comp
-        (reflectAtEquiv k (b k)).measurableEmbedding (fun y ↦ u1 y * pDeriv j φR y), ← integral_const_mul]
+        (reflectAtEquiv k (b k)).measurableEmbedding (fun y ↦ u1 y * pDeriv j φR y),
+        ← integral_const_mul]
       refine integral_congr_ae (Eventually.of_forall fun x ↦ ?_)
       have hpd := pDeriv_comp_reflectAt k j (b k) hφ (reflectAt k (b k) x)
       rw [reflectAt_invol] at hpd
@@ -1398,7 +1408,8 @@ private lemma strip_reflect_both_sides {d : ℕ} (k : Fin d) {p : ℝ} (hp : 1 �
     rw [← ENNReal.ofReal_mul (Real.rpow_nonneg (by norm_num) _),
       ← Real.mul_rpow (by norm_num : (0 : ℝ) ≤ 2) (by norm_num : (0 : ℝ) ≤ 2)]
     norm_num
-  have hmp2 := hmp_b.restrict_preimage (isOpen_openBox _ _).measurableSet
+  have hmp2 := hmp_b.restrict_preimage
+    (isOpen_openBox a1 (Function.update b k (3 * b k - 2 * a k))).measurableSet
   have hpre2 : reflectAt k (b k) ⁻¹' Ω2_sym = Ω2_sym := by
     ext x; exact (hΩ2_sym x).symm
   rw [hpre2] at hmp2
@@ -1410,8 +1421,9 @@ private lemma strip_reflect_both_sides {d : ℕ} (k : Fin d) {p : ℝ} (hp : 1 �
     · exact hm.neg
     · exact hm
   have hu'_weak : ∀ j, HasWeakPartialOpen Ω2_sym j u' (g' j) := fun j ↦ by
-    refine ⟨(hu'_mem.locallyIntegrable hp_ge1).locallyIntegrableOn _,
-      ((hg'_mem j).locallyIntegrable hp_ge1).locallyIntegrableOn _, fun φ hφ hcs hφ_sub ↦ ?_⟩
+    refine ⟨locallyIntegrableOn_of_locallyIntegrable_restrict (hu'_mem.locallyIntegrable hp_ge1),
+      locallyIntegrableOn_of_locallyIntegrable_restrict ((hg'_mem j).locallyIntegrable hp_ge1),
+      fun φ hφ hcs hφ_sub ↦ ?_⟩
     let φR : (Fin d → ℝ) → ℝ := fun y ↦ φ (reflectAt k (b k) y)
     have hφR_c1 : ContDiff ℝ 1 φR := hφ.comp ((contDiff_reflectAt k (b k)).of_le le_top)
     have hφR_cs : HasCompactSupport φR :=
@@ -1433,7 +1445,8 @@ private lemma strip_reflect_both_sides {d : ℕ} (k : Fin d) {p : ℝ} (hp : 1 �
     have hl : ∫ x, u' x * pDeriv j φ x =
         (if j = k then -1 else 1) * ∫ y, evenReflect k (b k) v1 y * pDeriv j φR y := by
       rw [← (measurePreserving_reflectAt k (b k)).integral_comp
-        (reflectAtEquiv k (b k)).measurableEmbedding (fun y ↦ evenReflect k (b k) v1 y * pDeriv j φR y),
+        (reflectAtEquiv k (b k)).measurableEmbedding
+        (fun y ↦ evenReflect k (b k) v1 y * pDeriv j φR y),
         ← integral_const_mul]
       refine integral_congr_ae (Eventually.of_forall fun x ↦ ?_)
       have hpd := pDeriv_comp_reflectAt k j (b k) hφ (reflectAt k (b k) x)
@@ -1457,14 +1470,16 @@ private lemma strip_reflect_both_sides {d : ℕ} (k : Fin d) {p : ℝ} (hp : 1 �
     have hge : b k ≤ reflectAt k (b k) x k := by simp; linarith [(hx k).2]
     have hge_a : a k ≤ x k := (hx k).1.le
     dsimp [u', evenReflect, v1, u1]
-    rw [if_pos hge, reflectAt_invol, if_pos hge_a]
+    rw [ite_eq_left hge, reflectAt_invol, ite_eq_left hge_a]
   · intro j x hx
     have hge : b k ≤ reflectAt k (b k) x k := by simp; linarith [(hx k).2]
     have hge_a : a k ≤ x k := (hx k).1.le
-    dsimp [g', reflectGrad, evenReflect, oddReflect, gv1, g1]
+    dsimp [g', reflectGrad, gv1, g1]
     by_cases hjk : j = k
-    · simp [hjk, hge, reflectAt_invol, hge_a]
-    · simp [hjk, hge, reflectAt_invol, hge_a]
+    · subst hjk
+      simp only [↓reduceIte, oddReflect, ite_eq_left hge, reflectAt_invol, ite_eq_left hge_a,
+        neg_neg]
+    · simp only [ite_eq_right hjk, evenReflect, ite_eq_left hge, reflectAt_invol, ite_eq_left hge_a]
   · calc eLpNorm u' (ENNReal.ofReal p) (volume.restrict Ω2)
         ≤ eLpNorm u' (ENNReal.ofReal p) (volume.restrict Ω2_sym) :=
           eLpNorm_mono_measure u' (Measure.restrict_mono hsub_Ω2 le_rfl)
@@ -1485,9 +1500,12 @@ private lemma strip_reflect_both_sides {d : ℕ} (k : Fin d) {p : ℝ} (hp : 1 �
   · intro j
     have hn : eLpNorm (g' j) (ENNReal.ofReal p) (volume.restrict Ω2_sym) =
         eLpNorm (reflectGrad k (b k) gv1 j) (ENNReal.ofReal p) (volume.restrict Ω2_sym) := by
-      have hm := eLpNorm_comp_measurePreserving (hs2.1.2.1 j).aestronglyMeasurable hmp2
+      have hm := eLpNorm_comp_measurePreserving (p := ENNReal.ofReal p)
+        (hs2.1.2.1 j).aestronglyMeasurable hmp2
       dsimp [g']; split_ifs
-      · simpa [eLpNorm_neg] using hm
+      · change eLpNorm (-(reflectGrad k (b k) gv1 j ∘ reflectAt k (b k)))
+          (ENNReal.ofReal p) (volume.restrict Ω2_sym) = _
+        rw [eLpNorm_neg]; exact hm
       · exact hm
     calc eLpNorm (g' j) (ENNReal.ofReal p) (volume.restrict Ω2)
         ≤ eLpNorm (g' j) (ENNReal.ofReal p) (volume.restrict Ω2_sym) :=
@@ -1726,7 +1744,8 @@ lemma boxCutoff_pDeriv_abs_le {d : ℕ} {a b : Fin d → ℝ} (hab : ∀ i, a i 
       (contDiff_herm3_coord i (-(3 / (b i - a i))) (1 + 3 * b i / (b i - a i))) j x
     change pDeriv j (fun y ↦ herm3 ((3 / (b i - a i)) * y i + (1 - 3 * a i / (b i - a i))) *
       herm3 (-(3 / (b i - a i)) * y i + (1 + 3 * b i / (b i - a i)))) x = 0
-    rw [heq, pDeriv_herm3_coord, pDeriv_herm3_coord, ite_eq_right (by exact Ne.symm hij), ite_eq_right (by exact Ne.symm hij)]
+    rw [heq, pDeriv_herm3_coord, pDeriv_herm3_coord,
+      ite_eq_right (by exact Ne.symm hij), ite_eq_right (by exact Ne.symm hij)]
     simp
   have hprod_eq : boxCutoff a b =
       fun y ↦ f j y * (∏ i ∈ Finset.univ.erase j, f i y) := by
@@ -1828,7 +1847,7 @@ theorem box_extension_w1p {d : ℕ} {p : ℝ} (hp : 1 ≤ p)
   let b1 : Fin d → ℝ := fun i ↦ if i.val < d then b i + (b i - a i) else b i
   have hQ'_sub : Q' ⊆ openBox a1 b1 := fun x hx i ↦ by
     have hxi := hx i
-    dsimp [a1, b1]; rw [if_pos i.isLt, if_pos i.isLt]
+    dsimp [a1, b1]; rw [ite_eq_left i.isLt, ite_eq_left i.isLt]
     exact ⟨by linarith [hab i, hxi.1], by linarith [hab i, hxi.2]⟩
   have hMζ_nn : 0 ≤ M_ζ := Finset.sum_nonneg fun j _ ↦ by
     have : 0 < b j - a j := sub_pos.mpr (hab j); positivity
@@ -1874,7 +1893,7 @@ theorem box_extension_w1p {d : ℕ} {p : ℝ} (hp : 1 ≤ p)
 for any `d : ℕ`, any non-empty open box `Q = ∏_i (a_i, b_i)`, and any `1 ≤ p < ∞`, every bounded
 sequence in `W^{1,p}(Q)` (with **NO zero boundary condition** on `∂Q`) admits a subsequence
 converging strongly in `L^p(Q)` (see [brezis2011], Theorem 9.16 and [evans2010], Section 5.7). -/
-@[main_result, cite brezis2011 "Theorem 9.16" (relation := exact)]
+@[main_result, cite brezis2011 "Theorem 9.16" (relation := specializes)]
 theorem rellich_kondrachov_w1p_lp_box_free {d : ℕ} {p : ℝ} (hp : 1 ≤ p)
     {a b : Fin d → ℝ} (hab : ∀ i, a i < b i) {M : ℝ} (hM : 0 ≤ M)
     {u : ℕ → (Fin d → ℝ) → ℝ} {g : ℕ → Fin d → (Fin d → ℝ) → ℝ}
@@ -1961,7 +1980,7 @@ for any `d = n + 2 ≥ 2`, `1 < p < d`, `p ≤ q < p* = dp / (d - p)`, and any n
 `Q = ∏_i (a_i, b_i)`, every bounded sequence in `W^{1,p}(Q)` (with **NO zero boundary condition**
 on `∂Q`) admits a subsequence converging strongly in `L^q(Q)` (see [brezis2011], Theorem 9.16
 and [evans2010], Section 5.7, Theorem 1). -/
-@[main_result, cite brezis2011 "Theorem 9.16" (relation := exact)]
+@[main_result, cite brezis2011 "Theorem 9.16" (relation := specializes)]
 theorem rellich_kondrachov_w1p_lq_box_free {n : ℕ} {p q : ℝ}
     (hp1 : 1 < p) (hpd : p < ((n + 2 : ℕ) : ℝ)) (hpq : p ≤ q)
     (hqpstar : q < GagliardoNirenbergSobolev.sobolevConj (n + 2) p)
@@ -2095,7 +2114,7 @@ for any `d ≥ 1`, any `p > d`, any non-empty open box `Q = ∏_i (a_i, b_i)`, a
 with `uTilde =ᵐ[volume.restrict Q] u`, explicit `L^∞(Q)` bound, and explicit `C^{0, 1 - d/p}(Q)`
 Hölder bound depending only on `d, p, a, b` and `‖u‖_{W^{1,p}(Q)}`
 (see [brezis2011], Theorem 9.12 and [evans2010], Section 5.6.2, Theorem 4). -/
-@[main_result, cite brezis2011 "Theorem 9.12" (relation := exact)]
+@[main_result, cite brezis2011 "Theorem 9.12" (relation := adapted)]
 theorem morrey_embedding_w1p_box_free {d : ℕ} (hd : 0 < d) {p : ℝ} (hp : (d : ℝ) < p)
     {a b : Fin d → ℝ} (hab : ∀ i, a i < b i)
     {u : (Fin d → ℝ) → ℝ} {g : Fin d → (Fin d → ℝ) → ℝ}
@@ -2140,7 +2159,8 @@ theorem morrey_embedding_w1p_box_free {d : ℕ} (hd : 0 < d) {p : ℝ} (hp : (d 
           rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (ENNReal.ofReal_pos.mpr hp_pos).ne'
             ENNReal.ofReal_ne_top hmem.aestronglyMeasurable,
             ENNReal.toReal_ofReal hp_pos.le, one_div] at hfin
-          refine ⟨(hmem.aestronglyMeasurable.norm.aemeasurable.pow_const p).aestronglyMeasurable, ?_⟩
+          refine ⟨(hmem.aestronglyMeasurable.norm.aemeasurable.pow_const p).aestronglyMeasurable,
+            ?_⟩
           rw [hasFiniteIntegral_iff_ofReal (Eventually.of_forall fun _ ↦ by positivity)]
           have hlt := ENNReal.rpow_lt_top_of_nonneg hp_pos.le hfin.ne
           rw [← ENNReal.rpow_mul, inv_mul_cancel₀ hp_pos.ne', ENNReal.rpow_one] at hlt

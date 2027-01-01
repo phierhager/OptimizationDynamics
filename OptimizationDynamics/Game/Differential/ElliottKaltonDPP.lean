@@ -5,9 +5,9 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-set_option linter.style.longFile 2500
-
 public import OptimizationDynamics.Game.Differential.IsaacsViscosity
+public import Mathlib.MeasureTheory.Function.Floor
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Linarith
 import OptimizationDynamics.Meta.Provenance
@@ -50,6 +50,8 @@ inner-product spaces `H`:
 -/
 
 @[expose] public section
+
+set_option linter.style.longFile 2500
 
 open Set Filter Topology
 
@@ -529,7 +531,7 @@ end DiffGameFlow
 /-! ### Part 3: Unconditional ODE Game Flow, Regularity & Isaacs Viscosity Solutions -/
 
 open MeasureTheory
-open scoped RealInnerProductSpace
+open scoped InnerProductSpace
 
 /-- First-match selector from a finite list of `(value, open set)` pairs. -/
 private noncomputable def pickFromList {U W : Type*} (u₀ : U) : List (U × Set W) → W → U
@@ -711,34 +713,42 @@ def NonantW : Set ((ℝ → U) → (ℝ → W)) :=
   {α | (∀ s, ∀ u₁ ∈ G.AdmU, ∀ u₂ ∈ G.AdmU, AgreeBefore s u₁ u₂ → AgreeBefore s (α u₁) (α u₂)) ∧
     ∀ u ∈ G.AdmU, α u ∈ G.AdmW}
 
-private lemma stronglyMeasurable_of_continuousOn_compact
-    {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-    {α : Type*} [PseudoMetricSpace α] [MeasurableSpace α] [BorelSpace α]
-    {s : Set X} (hs : IsCompact s)
-    {φ : X → α} (hφ : ContinuousOn φ s) {γ : ℝ → X} (hγm : Measurable γ) (hγs : ∀ r, γ r ∈ s) :
-    StronglyMeasurable (fun r ↦ φ (γ r)) := by
-  have hcomp_range : IsCompact (φ '' s) := hs.image_of_continuousOn hφ
-  have hsep : TopologicalSpace.IsSeparable (range fun r ↦ φ (γ r)) :=
-    hcomp_range.isSeparable.mono (by rintro _ ⟨r, rfl⟩; exact ⟨γ r, hγs r, rfl⟩)
-  have hmeas_sub : Measurable (fun r ↦ (⟨γ r, hγs r⟩ : s)) := hγm.subtype_mk
-  have hcont_sub : Continuous (fun p : s ↦ φ p.1) :=
-    continuousOn_iff_continuous_domRestrict.mp hφ
-  have hmeas : Measurable (fun r ↦ φ (γ r)) := hcont_sub.measurable.comp hmeas_sub
+private lemma stronglyMeasurable_of_continuousOn_compact_prod
+    {U W α : Type*} [PseudoMetricSpace U] [MeasurableSpace U] [BorelSpace U]
+    [PseudoMetricSpace W] [MeasurableSpace W] [BorelSpace W]
+    [PseudoMetricSpace α] [MeasurableSpace α] [BorelSpace α]
+    {su : Set U} (hsu : IsCompact su) {sw : Set W} (hsw : IsCompact sw)
+    {φ : U × W → α} (hφ : ContinuousOn φ (su ×ˢ sw))
+    {u : ℝ → U} (hum : Measurable u) (hus : ∀ r, u r ∈ su)
+    {w : ℝ → W} (hwm : Measurable w) (hws : ∀ r, w r ∈ sw) :
+    StronglyMeasurable (fun r ↦ φ (u r, w r)) := by
+  have : TopologicalSpace.SeparableSpace su := hsu.isSeparable.separableSpace
+  have : SecondCountableTopology su := UniformSpace.secondCountable_of_separable su
+  have hcomp_range : IsCompact (φ '' (su ×ˢ sw)) := (hsu.prod hsw).image_of_continuousOn hφ
+  have hsep : TopologicalSpace.IsSeparable (range fun r ↦ φ (u r, w r)) :=
+    hcomp_range.isSeparable.mono (by rintro _ ⟨r, rfl⟩; exact ⟨(u r, w r), ⟨hus r, hws r⟩, rfl⟩)
+  have hmeas_sub : Measurable (fun r ↦ ((⟨u r, hus r⟩, ⟨w r, hws r⟩) : su × sw)) :=
+    hum.subtype_mk.prodMk hwm.subtype_mk
+  have hcont_sub : Continuous (fun p : su × sw ↦ φ (p.1.1, p.2.1)) :=
+    (continuousOn_iff_continuous_domRestrict.mp hφ).comp
+      (((continuous_subtype_val.comp continuous_fst).prodMk
+        (continuous_subtype_val.comp continuous_snd)).subtype_mk fun p ↦ ⟨p.1.2, p.2.2⟩)
+  have hmeas : Measurable (fun r ↦ φ (u r, w r)) := hcont_sub.measurable.comp hmeas_sub
   exact stronglyMeasurable_iff_measurable_separable.mpr ⟨hmeas, hsep⟩
 
 private lemma aesm_f_comp (x : H) {u : ℝ → U} {w : ℝ → W}
     (hu : Measurable u ∧ ∀ s, u s ∈ G.uSet) (hw : Measurable w ∧ ∀ s, w s ∈ G.wSet) :
     AEStronglyMeasurable (fun r ↦ -G.f x (u r) (w r)) volume := by
-  letI : MeasurableSpace H := borel H
-  haveI : BorelSpace H := ⟨rfl⟩
-  exact (stronglyMeasurable_of_continuousOn_compact (G.uSet_compact.prod G.wSet_compact)
-    (G.hf_cont x).neg (hu.1.prodMk hw.1) fun r ↦ ⟨hu.2 r, hw.2 r⟩).aestronglyMeasurable
+  let : MeasurableSpace H := borel H
+  have : BorelSpace H := ⟨rfl⟩
+  exact (stronglyMeasurable_of_continuousOn_compact_prod G.uSet_compact G.wSet_compact
+    (G.hf_cont x).neg hu.1 hu.2 hw.1 hw.2).aestronglyMeasurable
 
 private lemma aesm_L_comp (x : H) {u : ℝ → U} {w : ℝ → W}
     (hu : Measurable u ∧ ∀ s, u s ∈ G.uSet) (hw : Measurable w ∧ ∀ s, w s ∈ G.wSet) :
     AEStronglyMeasurable (fun r ↦ G.L x (u r) (w r)) volume :=
-  (stronglyMeasurable_of_continuousOn_compact (G.uSet_compact.prod G.wSet_compact)
-    (G.hL_cont x) (hu.1.prodMk hw.1) fun r ↦ ⟨hu.2 r, hw.2 r⟩).aestronglyMeasurable
+  (stronglyMeasurable_of_continuousOn_compact_prod G.uSet_compact G.wSet_compact
+    (G.hL_cont x) hu.1 hu.2 hw.1 hw.2).aestronglyMeasurable
 
 /-- Underlying Carathéodory–Lipschitz ODE system on `[0, max 0 T]` for `y' = -f(y, u, w)`. -/
 def toCarath (T : ℝ) : OptimalControl.ControlledCaratheodorySystem H (U × W) where
@@ -753,35 +763,47 @@ def toCarath (T : ℝ) : OptimalControl.ControlledCaratheodorySystem H (U × W) 
   hk_nn := Eventually.of_forall fun _ ↦ G.hLf
   hg_int := integrableOn_const (by simp)
   hf_meas x {p} hp := by
-    letI : MeasurableSpace H := borel H
-    haveI : BorelSpace H := ⟨rfl⟩
+    let : MeasurableSpace H := borel H
+    have : BorelSpace H := ⟨rfl⟩
     obtain ⟨u₀, hu₀⟩ := G.uSet_ne
     obtain ⟨w₀, hw₀⟩ := G.wSet_ne
     classical
-    let p' : ℝ → U × W :=
-      fun r ↦ if p r ∈ G.uSet ×ˢ G.wSet then p r else (u₀, w₀)
-    have hms : MeasurableSet {r | p r ∈ G.uSet ×ˢ G.wSet} :=
-      hp.1 (G.uSet_compact.prod G.wSet_compact).isClosed.measurableSet
-    have hp'_m : Measurable p' := Measurable.ite hms hp.1 measurable_const
+    let S : Set ℝ := {r ∈ Icc 0 (max 0 T) | p r ∉ G.uSet ×ˢ G.wSet}
+    have hS0 : volume S = 0 := by
+      have hae : ∀ᵐ r ∂volume.restrict (Icc 0 (max 0 T)), p r ∈ G.uSet ×ˢ G.wSet := hp.2
+      rw [ae_iff, Measure.restrict_apply' measurableSet_Icc] at hae
+      exact measure_mono_null (t := {r | ¬p r ∈ G.uSet ×ˢ G.wSet} ∩ Icc 0 (max 0 T))
+        (fun r hr ↦ ⟨hr.2, hr.1⟩) hae
+    let N : Set ℝ := toMeasurable volume S
+    have hNm : MeasurableSet N := measurableSet_toMeasurable volume S
+    have hN0 : volume N = 0 := by rw [measure_toMeasurable]; exact hS0
+    let A : Set ℝ := Icc 0 (max 0 T) \ N
+    have hAm : MeasurableSet A := measurableSet_Icc.diff hNm
+    let p' : ℝ → U × W := fun r ↦ if r ∈ A then p r else (u₀, w₀)
+    have hp'_m : Measurable p' := Measurable.ite hAm hp.1 measurable_const
     have hp'_mem : ∀ r, p' r ∈ G.uSet ×ˢ G.wSet := fun r ↦ by
-      dsimp [p']; split_ifs with hr
-      · exact hr
+      dsimp [p']
+      split_ifs with hr
+      · by_contra hn
+        exact hr.2 (subset_toMeasurable volume S ⟨hr.1, hn⟩)
       · exact ⟨hu₀, hw₀⟩
     have hsm : StronglyMeasurable (fun r ↦ -G.f x (p' r).1 (p' r).2) :=
-      stronglyMeasurable_of_continuousOn_compact (G.uSet_compact.prod G.wSet_compact)
-        (G.hf_cont x).neg hp'_m hp'_mem
+      stronglyMeasurable_of_continuousOn_compact_prod G.uSet_compact G.wSet_compact
+        (G.hf_cont x).neg (measurable_fst.comp hp'_m) (fun r ↦ (hp'_mem r).1)
+        (measurable_snd.comp hp'_m) (fun r ↦ (hp'_mem r).2)
     refine hsm.aestronglyMeasurable.congr ?_
-    filter_upwards [hp.2] with r hr
-    change -G.f x (p' r).1 (p' r).2 = -G.f x (p r).1 (p r).2
-    have hpr : p r ∈ G.uSet ×ˢ G.wSet := hr
-    simp [p', hpr]
+    have hnotN : ∀ᵐ r ∂volume.restrict (Icc 0 (max 0 T)), r ∉ N :=
+      ae_restrict_of_ae (compl_mem_ae_iff.mpr hN0)
+    filter_upwards [ae_restrict_mem measurableSet_Icc, hnotN] with r hrI hrN
+    have hrA : r ∈ A := ⟨hrI, hrN⟩
+    simp [p', hrA]
   hf_bound := Eventually.of_forall fun _ p hp ↦ by
     rw [norm_neg]; exact G.hf_bd 0 p.1 hp.1 p.2 hp.2
   hf_lip := Eventually.of_forall fun _ p hp x y ↦ by
     rw [show -G.f x p.1 p.2 - -G.f y p.1 p.2 = -(G.f x p.1 p.2 - G.f y p.1 p.2) by abel, norm_neg]
     exact G.hf_lip x y p.1 hp.1 p.2 hp.2
 
-private lemma adm_pair_of_mem {T : ℝ} {u : ℝ → U} {w : ℝ → W}
+lemma adm_pair_of_mem {T : ℝ} {u : ℝ → U} {w : ℝ → W}
     (hu : Measurable u ∧ ∀ s, u s ∈ G.uSet) (hw : Measurable w ∧ ∀ s, w s ∈ G.wSet) :
     OptimalControl.IsOpenLoopAdmissible (G.toCarath T).admissible 0 (max 0 T)
       (fun r ↦ (u r, w r)) :=
@@ -810,13 +832,18 @@ private lemma traj_eq_carath {T s : ℝ} (hs0 : 0 ≤ s) (hsT : s ≤ T)
     (hu : Measurable u ∧ ∀ r, u r ∈ G.uSet) (hw : Measurable w ∧ ∀ r, w r ∈ G.wSet) :
     G.traj x u w s = (G.toCarath T).state x (G.adm_pair_of_mem hu hw) s := by
   have h1 : G.traj x u w s = (G.toCarath s).state x (G.adm_pair_of_mem hu hw) s := by
-    dsimp [traj]; rw [dite_eq_left ⟨hu, hw⟩, max_eq_right hs0]
+    dsimp [traj]
+    rw [dite_eq_left (⟨hu, hw⟩ :
+        (Measurable u ∧ ∀ r, u r ∈ G.uSet) ∧ (Measurable w ∧ ∀ r, w r ∈ G.wSet)),
+      max_eq_right hs0]
   rw [h1]
   have hsub_ac : AbsolutelyContinuousOnInterval
       ((G.toCarath T).state x (G.adm_pair_of_mem hu hw)) 0 s :=
     ((G.toCarath T).state_absolutelyContinuousOnInterval x (G.adm_pair_of_mem hu hw)).mono
-      (by rw [uIcc_of_le hs0, uIcc_of_le (le_max_left 0 T)]
-          exact Icc_subset_Icc_right (hsT.trans (le_max_right 0 T)))
+      (by
+        change uIcc 0 s ⊆ uIcc 0 (max 0 T)
+        rw [uIcc_of_le hs0, uIcc_of_le (le_max_left 0 T)]
+        exact Icc_subset_Icc_right (hsT.trans (le_max_right 0 T)))
   have hder : ∀ᵐ r ∂volume.restrict (Icc 0 s),
       HasDerivAt ((G.toCarath T).state x (G.adm_pair_of_mem hu hw))
         ((G.toCarath s).f r ((G.toCarath T).state x (G.adm_pair_of_mem hu hw) r) (u r, w r)) r := by
@@ -843,8 +870,10 @@ lemma traj_eq_sub_integral {T s : ℝ} (hs : s ∈ Icc 0 T) (x : H) {u : ℝ →
   rw [G.traj_eq_carath hs.1 hs.2 x hu hw]
   have he := (G.toCarath T).state_eq_add_intervalIntegral x (G.adm_pair_of_mem hu hw)
     ⟨hs.1, by dsimp [toCarath]; rw [max_eq_right hT]; exact hs.2⟩
-  dsimp [toCarath] at he
-  rw [he, sub_eq_add_neg, ← intervalIntegral.integral_neg]
+  have he' : (G.toCarath T).state x (G.adm_pair_of_mem hu hw) s =
+      x + ∫ r in (0 : ℝ)..s,
+        -G.f ((G.toCarath T).state x (G.adm_pair_of_mem hu hw) r) (u r) (w r) := he
+  rw [he', sub_eq_add_neg, ← intervalIntegral.integral_neg]
   congr 1
   refine intervalIntegral.integral_congr_ae (Eventually.of_forall fun r hr ↦ ?_)
   have hrs : r ∈ Ioc 0 s := uIoc_of_le hs.1 ▸ hr
@@ -856,17 +885,20 @@ lemma traj_ae_hasDerivAt {T : ℝ} (hT : 0 ≤ T) (x : H) {u : ℝ → U} {w : �
       HasDerivAt (G.traj x u w) (-G.f (G.traj x u w s) (u s) (w s)) s := by
   have hder := (G.toCarath T).state_ae_hasDerivAt x (G.adm_pair_of_mem hu hw)
   rw [show (G.toCarath T).a = 0 from rfl, show (G.toCarath T).b = T from max_eq_right hT] at hder
+  have hne : ∀ᵐ s ∂volume, s ≠ (0 : ℝ) ∧ s ≠ T :=
+    (ae_iff.mpr (by simp)).and (ae_iff.mpr (by simp))
   filter_upwards [hder, ae_restrict_mem measurableSet_Icc,
-    ae_restrict_of_ae (show ∀ᵐ s ∂volume, s ≠ (0 : ℝ) ∧ s ≠ T by
-      exact (measure_singleton (0 : ℝ) |> fun h0 ↦ compl_mem_ae_iff.mpr h0).and
-        (compl_mem_ae_iff.mpr (measure_singleton T)))] with s hs hsm ⟨hsne0, hsneT⟩
+    ae_restrict_of_ae hne] with s hs hsm ⟨hsne0, hsneT⟩
   have hIoo : s ∈ Ioo 0 T := ⟨lt_of_le_of_ne hsm.1 hsne0.symm, lt_of_le_of_ne hsm.2 hsneT⟩
   have hev : G.traj x u w =ᶠ[𝓝 s] (G.toCarath T).state x (G.adm_pair_of_mem hu hw) := by
     filter_upwards [Ioo_mem_nhds hIoo.1 hIoo.2] with r hr
     exact G.traj_eq_carath hr.1.le hr.2.le x hu hw
   have hval : G.traj x u w s = (G.toCarath T).state x (G.adm_pair_of_mem hu hw) s :=
     G.traj_eq_carath hsm.1 hsm.2 x hu hw
-  exact (hs.congr_of_eventuallyEq hev).congr_deriv (by dsimp [toCarath]; rw [hval])
+  exact (hs.congr_of_eventuallyEq hev).congr_deriv (by
+    change -G.f ((G.toCarath T).state x (G.adm_pair_of_mem hu hw) s) (u s) (w s) =
+      -G.f (G.traj x u w s) (u s) (w s)
+    rw [hval])
 
 lemma traj_disp_le {T s : ℝ} (hs : s ∈ Icc 0 T) (x : H) {u : ℝ → U} {w : ℝ → W}
     (hu : Measurable u ∧ ∀ r, u r ∈ G.uSet) (hw : Measurable w ∧ ∀ r, w r ∈ G.wSet) :
@@ -891,7 +923,9 @@ lemma traj_lipschitz_t {T s₁ s₂ : ℝ} (hs₁ : s₁ ∈ Icc 0 T) (hs₂ : s
     rw [show (G.toCarath T).a = 0 from rfl, show (G.toCarath T).b = T from max_eq_right hT] at h1
     refine h1.neg.congr_fun_ae ?_
     filter_upwards [ae_restrict_mem measurableSet_Icc] with r hr
-    dsimp [toCarath]; rw [neg_neg, G.traj_eq_carath hr.1 hr.2 x hu hw]
+    change -(-G.f ((G.toCarath T).state x (G.adm_pair_of_mem hu hw) r) (u r) (w r)) =
+      G.f (G.traj x u w r) (u r) (w r)
+    rw [neg_neg, G.traj_eq_carath hr.1 hr.2 x hu hw]
   have hi1 : IntervalIntegrable (fun r ↦ G.f (G.traj x u w r) (u r) (w r)) volume 0 s₁ :=
     (intervalIntegrable_iff_integrableOn_Icc_of_le hs₁.1).mpr
       (hint_all.mono_set (Icc_subset_Icc_right hs₁.2))
@@ -924,10 +958,11 @@ lemma traj_norm_sub_le {t : ℝ} (ht : 0 ≤ t) (x y : H) {u : ℝ → U} {w : �
   have hb := (G.toCarath t).controlToState_norm_sub_le x y
     (G.adm_pair_of_mem hu hw) (G.adm_pair_of_mem hu hw)
     ⟨ht, by dsimp [toCarath]; rw [max_eq_right ht]⟩
-  dsimp [toCarath] at hb
-  simp only [sub_self, norm_zero, intervalIntegral.integral_zero, add_zero,
+  simp only [show (G.toCarath t).a = 0 from rfl,
+    show ∀ s, (G.toCarath t).k s = G.L_f from fun _ ↦ rfl,
+    sub_self, norm_zero, intervalIntegral.integral_zero, add_zero,
     intervalIntegral.integral_const, sub_zero, smul_eq_mul] at hb
-  linarith
+  exact hb.trans_eq (by ring)
 
 /-- Running-cost integrability along any measurable admissible trajectory. -/
 lemma integrableOn_runCost {t : ℝ} (ht : 0 ≤ t) (x : H) {u : ℝ → U} {w : ℝ → W}
@@ -935,10 +970,11 @@ lemma integrableOn_runCost {t : ℝ} (ht : 0 ≤ t) (x : H) {u : ℝ → U} {w :
     IntegrableOn (fun s ↦ G.L (G.traj x u w s) (u s) (w s)) (Icc 0 t) volume := by
   have hmeas : AEStronglyMeasurable (fun s ↦ G.L (G.traj x u w s) (u s) (w s))
       (volume.restrict (Icc 0 t)) := by
-    refine aestronglyMeasurable_of_tendsto_ae (u := fun n : ℕ ↦ fun s : ℝ ↦
+    refine aestronglyMeasurable_of_tendsto_ae atTop
+      (f := fun n : ℕ ↦ fun s : ℝ ↦
         G.L (G.traj x u w (min t ((Nat.floor (s * ((n : ℝ) + 1)) : ℝ) / ((n : ℝ) + 1))))
           (u s) (w s))
-      (f := fun s ↦ G.L (G.traj x u w s) (u s) (w s)) ?_ ?_
+      (g := fun s ↦ G.L (G.traj x u w s) (u s) (w s)) ?_ ?_
     · intro n
       let fl : ℝ → ℕ := fun s ↦ Nat.floor (s * ((n : ℝ) + 1))
       have hfl_m : Measurable fl := Nat.measurable_floor.comp (measurable_id.mul_const _)
@@ -956,10 +992,11 @@ lemma integrableOn_runCost {t : ℝ} (ht : 0 ≤ t) (x : H) {u : ℝ → U} {w :
           mul_le_mul_of_nonneg_right hs.2 (by positivity)
         have h2 : fl s ≤ K := Nat.floor_le_of_le (h1.trans (Nat.le_ceil _))
         omega
-      rw [Finset.sum_eq_single (fl s)]
+      rw [Finset.sum_apply, Finset.sum_eq_single (fl s)]
       · simp [Set.indicator_of_mem, fn, fl]
       · intro k _ hne
-        exact Set.indicator_of_notMem (by simp [Ne.symm hne]) _
+        exact Set.indicator_of_notMem (show s ∉ fl ⁻¹' ({k} : Set ℕ) from fun h ↦ hne h.symm)
+          (fn k)
       · intro hnot; exact absurd hmem hnot
     · filter_upwards [ae_restrict_mem measurableSet_Icc] with s hs
       refine Metric.tendsto_atTop.mpr fun ε hε ↦ ?_
@@ -969,7 +1006,7 @@ lemma integrableOn_runCost {t : ℝ} (ht : 0 ≤ t) (x : H) {u : ℝ → U} {w :
       rw [Real.dist_eq]
       let q := min t ((Nat.floor (s * ((n : ℝ) + 1)) : ℝ) / ((n : ℝ) + 1))
       have hq_mem : q ∈ Icc 0 t :=
-        ⟨le_min hs.1 (div_nonneg (Nat.cast_nonneg _) (hpos n).le), min_le_left _ _⟩
+        ⟨le_min ht (div_nonneg (Nat.cast_nonneg _) (hpos n).le), min_le_left _ _⟩
       have hqs_le : q ≤ s := (min_le_right _ _).trans
         ((div_le_iff₀ (hpos n)).mpr (Nat.floor_le (mul_nonneg hs.1 (hpos n).le)))
       have hsq_lt : s - q ≤ 1 / ((n : ℝ) + 1) := by
@@ -1009,10 +1046,9 @@ lemma intervalIntegrable_runCost {t : ℝ} (ht : 0 ≤ t) (x : H) {u : ℝ → U
 /-- Zero-time identities. -/
 lemma state_zero (x : H) (u : ℝ → U) (w : ℝ → W) : G.state 0 x u w = x := by
   unfold state traj
-  by_cases h : (Measurable u ∧ ∀ r, u r ∈ G.uSet) ∧ (Measurable w ∧ ∀ r, w r ∈ G.wSet)
-  · rw [dite_eq_left h]
-    simpa [toCarath] using (G.toCarath 0).state_initial x (G.adm_pair_of_mem h.1 h.2)
-  · rw [dite_eq_right h]
+  split_ifs with h
+  · simpa [toCarath] using (G.toCarath 0).state_initial x (G.adm_pair_of_mem h.1 h.2)
+  · rfl
 
 lemma runCost_zero (x : H) (u : ℝ → U) (w : ℝ → W) : G.runCost 0 x u w = 0 := by
   simp [runCost]
@@ -1088,13 +1124,13 @@ lemma traj_shift_eq {t h r : ℝ} (hh : 0 ≤ h) (ht : h ≤ t) (hr : r ∈ Icc 
       (MeasureTheory.measurePreserving_add_right volume h).quasiMeasurePreserving.ae hder_ae
     filter_upwards [ae_restrict_of_ae hsh_ae, ae_restrict_mem measurableSet_Icc] with q hq hqm
     have hmem : q + h ∈ Icc 0 t := ⟨by linarith [hqm.1], by linarith [hqm.2]⟩
-    exact ((hq hmem).comp q ((hasDerivAt_id q).add_const h)).congr_deriv (by
-      simp [toCarath, z, shiftCtrl])
+    exact (HasDerivAt.scomp q (hq hmem) ((hasDerivAt_id q).add_const h)).congr_deriv (by
+      simp [one_smul]; rfl)
   have heq := (G.toCarath (t - h)).eqOn_state_of_ae_hasDerivAt (G.state h x u w)
     (G.adm_pair_of_mem hush hwsh)
     (by simpa [toCarath, max_eq_right hth] using hz_ac)
     (by simpa [toCarath, max_eq_right hth] using hz_der)
-    (by dsimp [z, state]; simp)
+    (by dsimp [z, state]; change G.traj x u w (0 + h) = G.traj x u w h; rw [zero_add])
   rw [G.traj_eq_carath hr.1 hr.2 (G.state h x u w) hush hwsh]
   exact heq ⟨hr.1, by dsimp [toCarath]; rw [max_eq_right hth]; exact hr.2⟩
 
@@ -1265,26 +1301,24 @@ lemma ekLowerVal_abs_le {t : ℝ} (ht : 0 ≤ t) (x : H) :
 private lemma dual_traj (r : ℝ) (y : H) (u : ℝ → U) (w : ℝ → W) :
     G.dual.traj y w u r = G.traj y u w r := by
   unfold traj
-  by_cases h : (Measurable u ∧ ∀ s, u s ∈ G.uSet) ∧ (Measurable w ∧ ∀ s, w s ∈ G.wSet)
-  · have h' : (Measurable w ∧ ∀ s, w s ∈ G.dual.uSet) ∧
-        (Measurable u ∧ ∀ s, u s ∈ G.dual.wSet) := ⟨h.2, h.1⟩
-    rw [dite_eq_left h', dite_eq_left h]
-    by_cases hr : 0 ≤ r
+  split_ifs with h' h h
+  · by_cases hr : 0 ≤ r
     · have heq := (G.toCarath r).eqOn_state_of_ae_hasDerivAt y (G.adm_pair_of_mem h.1 h.2)
         ((G.dual.toCarath r).state_absolutelyContinuousOnInterval y
           (G.dual.adm_pair_of_mem h'.1 h'.2))
         ((G.dual.toCarath r).state_ae_hasDerivAt y (G.dual.adm_pair_of_mem h'.1 h'.2))
         ((G.dual.toCarath r).state_initial y (G.dual.adm_pair_of_mem h'.1 h'.2))
-      exact heq ⟨hr, by dsimp [toCarath]; rw [max_eq_right hr]⟩
+      exact heq ⟨le_max_left 0 r, le_rfl⟩
     · have hrm : max 0 r = 0 := max_eq_left (le_of_not_ge hr)
       rw [hrm]
-      simp [toCarath, (G.dual.toCarath r).state_initial, (G.toCarath r).state_initial]
-  · have h' : ¬((Measurable w ∧ ∀ s, w s ∈ G.dual.uSet) ∧
-        (Measurable u ∧ ∀ s, u s ∈ G.dual.wSet)) := fun ⟨hw, hu⟩ ↦ h ⟨hu, hw⟩
-    rw [dite_eq_right h', dite_eq_right h]
+      exact ((G.dual.toCarath r).state_initial y (G.dual.adm_pair_of_mem h'.1 h'.2)).trans
+        ((G.toCarath r).state_initial y (G.adm_pair_of_mem h.1 h.2)).symm
+  · exact absurd ⟨h'.2, h'.1⟩ h
+  · exact absurd ⟨h.2, h.1⟩ h'
+  · rfl
 
 /-- **Exact duality**: `G.dual.ekLowerVal t x = -G.ekUpperVal t x`. -/
-lemma dual_ekLowerVal_eq_neg {t : ℝ} (ht : 0 ≤ t) (x : H) :
+lemma dual_ekLowerVal_eq_neg {t : ℝ} (_ht : 0 ≤ t) (x : H) :
     G.dual.ekLowerVal t x = -G.ekUpperVal t x := by
   have hsSup_neg_img : ∀ s : Set ℝ, sSup (Neg.neg '' s) = -sInf s := fun s ↦ by
     have : Neg.neg '' s = -s := by ext a; simp [Set.mem_neg]
@@ -1352,7 +1386,7 @@ lemma ekUpperVal_zero (x : H) : G.ekUpperVal 0 x = G.g x := by
   dsimp [dual] at h; linarith
 
 /-- **Exact Evans–Souganidis (1984) Theorem 3.1 — Lower Value DPP over measurable controls!** -/
-@[main_result]
+@[main_result, cite bardi1997 "Chapter VIII, Theorem 3.1 (Lower value DPP)"]
 theorem ekLowerVal_dpp_exact {t h : ℝ} (hh : 0 ≤ h) (ht : h ≤ t) (x : H) :
     G.ekLowerVal t x =
       sInf ((fun β ↦ sSup ((fun w ↦
@@ -1588,7 +1622,7 @@ lemma ekLowerVal_lipschitz_t {T t₁ t₂ : ℝ} (ht₁ : t₁ ∈ Icc 0 T) (ht�
               refine mul_le_mul ?_ (G.traj_disp_le ⟨hh, le_rfl⟩ x (hβ.2 w hw) hw)
                 (norm_nonneg _) (mul_nonneg hcoef (Real.exp_nonneg _))
               refine mul_le_mul
-                (add_le_add_right (mul_le_mul_of_nonneg_left (hst.trans htT) G.hLL) _)
+                (add_le_add (mul_le_mul_of_nonneg_left (hst.trans htT) G.hLL) le_rfl)
                 (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (hst.trans htT) G.hLf))
                 (Real.exp_nonneg _) hcoef
           _ = (G.L_L * T + G.L_g) * Real.exp (G.L_f * T) * G.M_f * h := by ring
@@ -1671,7 +1705,7 @@ lemma ekLowerVal_continuousOn {T : ℝ} :
     have h2 : |G.ekLowerVal q.1 p.2 - G.ekLowerVal q.1 q.2| ≤ Kx * ‖p.2 - q.2‖ := by
       refine (G.ekLowerVal_lipschitz_x htq.1 p.2 q.2).trans ?_
       refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
-      exact mul_le_mul (by have := G.hLL; linarith [htq.2])
+      exact mul_le_mul (add_le_add (mul_le_mul_of_nonneg_left htq.2 G.hLL) le_rfl)
         (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left htq.2 G.hLf))
         (Real.exp_nonneg _) (by have := G.hLL; have := G.hLg; nlinarith [htq.1, htq.2])
     have hdt : |p.1 - q.1| ≤ dist p q := le_max_left _ _
@@ -1686,7 +1720,10 @@ lemma ekLowerVal_continuousOn {T : ℝ} :
           add_le_add (mul_le_mul_of_nonneg_left hdt hKt') (mul_le_mul_of_nonneg_left hdx hKx')
       _ = (Kt + Kx) * dist p q := by ring
   · have : Icc (0 : ℝ) T ×ˢ (univ : Set H) = ∅ := by
-      ext ⟨t, _⟩; simp; intro ht0; linarith
+      ext ⟨t, _⟩
+      simp only [mem_prod, mem_Icc, mem_univ, and_true, mem_empty_iff_false, iff_false, not_and,
+        not_le]
+      intro ht0; linarith
     rw [this]; exact continuousOn_empty _
 
 /-- **Joint continuity of `ekUpperVal` on `[0, T] × H`**. -/
@@ -1705,10 +1742,10 @@ Proved unconditionally via local Lipschitzness of `φ` on a ball around `(t₀, 
 private lemma testFun_backward_ftc
     {φ φt : ℝ → H → ℝ} {φx : ℝ → H → H} {t₀ : ℝ} {x₀ : H}
     (hφt : ∀ t' x', HasDerivAt (fun s ↦ φ s x') (φt t' x') t')
-    (hφx : ∀ t' x', HasGradientAt (φ t') (φx t' x') x')
+    (hφx : ∀ t' x', HasFDerivAt (φ t') ((innerSL ℝ) (φx t' x')) x')
     (hφtc : Continuous (Function.uncurry φt))
     (hφxc : Continuous (Function.uncurry φx))
-    {ρ : ℝ} (hρ : 0 < ρ) {Mφ : ℝ} (hMφ : 0 ≤ Mφ)
+    {ρ : ℝ} (_hρ : 0 < ρ) {Mφ : ℝ} (hMφ : 0 ≤ Mφ)
     (hbd : ∀ q ∈ Metric.closedBall (t₀, x₀) ρ, |φt q.1 q.2| + ‖φx q.1 q.2‖ ≤ Mφ)
     {h : ℝ} (hh : 0 ≤ h) (hhρ : max 1 G.M_f * h ≤ ρ)
     {u : ℝ → U} {w : ℝ → W} (hu : u ∈ G.AdmU) (hw : w ∈ G.AdmW) :
@@ -1732,21 +1769,24 @@ private lemma testFun_backward_ftc
     refine Convex.lipschitzOnWith_of_nnnorm_hasFDerivWithin_le
       (f' := fun q ↦ φt q.1 q.2 • ContinuousLinearMap.fst ℝ ℝ H +
         (innerSL ℝ (φx q.1 q.2)).comp (ContinuousLinearMap.snd ℝ ℝ H))
-      (fun q _ ↦ (testFun_hasStrictFDerivAt hφt hφx hφtc hφxc q).hasFDerivAt.hasFDerivWithinAt)
+      (fun q _ ↦ ((testFun_hasStrictFDerivAt hφt hφx hφtc hφxc q).hasFDerivAt.congr_fderiv
+        (ContinuousLinearMap.ext fun v ↦ by
+          simp [ContinuousLinearMap.toSpanSingleton_apply, smul_eq_mul,
+            mul_comm])).hasFDerivWithinAt)
       (fun q hq ↦ ?_)
       (convex_closedBall (t₀, x₀) ρ)
     change ‖φt q.1 q.2 • ContinuousLinearMap.fst ℝ ℝ H +
       (innerSL ℝ (φx q.1 q.2)).comp (ContinuousLinearMap.snd ℝ ℝ H)‖ ≤ Mφ
     refine ContinuousLinearMap.opNorm_le_bound _ hMφ fun v ↦ ?_
-    simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
-      ContinuousLinearMap.comp_apply, ContinuousLinearMap.fst_apply, ContinuousLinearMap.snd_apply,
+    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_fst',
+      ContinuousLinearMap.coe_snd', add_apply, smul_apply,
       innerSL_apply_apply, smul_eq_mul, Real.norm_eq_abs]
     have h1 : |v.1| ≤ ‖v‖ := by simpa [Real.norm_eq_abs] using norm_fst_le v
     have h2 : ‖v.2‖ ≤ ‖v‖ := norm_snd_le v
     calc |φt q.1 q.2 * v.1 + ⟪φx q.1 q.2, v.2⟫_ℝ|
         ≤ |φt q.1 q.2 * v.1| + |⟪φx q.1 q.2, v.2⟫_ℝ| := abs_add_le _ _
       _ ≤ |φt q.1 q.2| * |v.1| + ‖φx q.1 q.2‖ * ‖v.2‖ := by
-          rw [abs_mul]; exact add_le_add_left (abs_real_inner_le_norm _ _) _
+          rw [abs_mul]; exact add_le_add le_rfl (abs_real_inner_le_norm _ _)
       _ ≤ |φt q.1 q.2| * ‖v‖ + ‖φx q.1 q.2‖ * ‖v‖ :=
           add_le_add (mul_le_mul_of_nonneg_left h1 (abs_nonneg _))
             (mul_le_mul_of_nonneg_left h2 (norm_nonneg _))
@@ -1768,7 +1808,7 @@ private lemma testFun_backward_ftc
         exact (G.traj_lipschitz_t hs₁ hs₂ x₀ hu hw).trans
           (mul_le_mul_of_nonneg_right (le_max_right (1 : ℝ) G.M_f) (abs_nonneg (s₁ - s₂)))
     calc dist (gfun s₁) (gfun s₂)
-        ≤ Mφ * dist (γ s₁) (γ s₂) := by simpa [gfun, γ, Function.uncurry] using h1
+        ≤ Mφ * dist (γ s₁) (γ s₂) := h1
       _ ≤ Mφ * (max 1 G.M_f * dist s₁ s₂) := mul_le_mul_of_nonneg_left hγd hMφ
       _ = Mφ * max 1 G.M_f * dist s₁ s₂ := by ring
   let d : ℝ → ℝ := fun s ↦ φt (t₀ - s) (y s) + ⟪φx (t₀ - s) (y s), G.f (y s) (u s) (w s)⟫_ℝ
@@ -1778,8 +1818,8 @@ private lemma testFun_backward_ftc
     have hpair : HasDerivAt γ ((-1 : ℝ), -G.f (y s) (u s) (w s)) s :=
       ((hasDerivAt_const s t₀).sub (hasDerivAt_id s) |>.congr_deriv (by ring)).prodMk hys
     refine (hWf.comp_hasDerivAt s hpair).congr_deriv ?_
-    simp [d, ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
-      ContinuousLinearMap.comp_apply, innerSL_apply_apply, inner_neg_right, smul_eq_mul]
+    simp [d, ContinuousLinearMap.coprod_apply, ContinuousLinearMap.toSpanSingleton_apply,
+      innerSL_apply_apply, inner_neg_right, smul_eq_mul]
     ring
   have hae_eq : ∀ᵐ s ∂volume, s ∈ uIoc 0 h → deriv gfun s = -d s := by
     filter_upwards [(ae_restrict_iff' measurableSet_Icc).mp hder] with s hs hsm
@@ -1788,11 +1828,12 @@ private lemma testFun_backward_ftc
   have hint_neg : IntervalIntegrable (fun s ↦ -d s) volume 0 h := by
     rw [intervalIntegrable_iff_integrableOn_Icc_of_le hh]
     exact ((intervalIntegrable_iff_integrableOn_Icc_of_le hh).mp
-      hg_ac.intervalIntegrable_deriv).congr_fun_ae (hder.mono fun s hs ↦ hs.deriv)
+      (AbsolutelyContinuousOnInterval.intervalIntegrable_deriv hg_ac)).congr_fun_ae
+      (hder.mono fun s hs ↦ hs.deriv)
   have hftc : (∫ s in (0 : ℝ)..h, d s) = φ t₀ x₀ - φ (t₀ - h) (y h) := by
     have hcongr : (∫ s in (0 : ℝ)..h, deriv gfun s) = ∫ s in (0 : ℝ)..h, -d s :=
       intervalIntegral.integral_congr_ae hae_eq
-    have hsub := hg_ac.integral_deriv_eq_sub
+    have hsub := AbsolutelyContinuousOnInterval.integral_deriv_eq_sub hg_ac
     rw [hcongr, intervalIntegral.integral_neg] at hsub
     have hg0 : gfun 0 = φ t₀ x₀ := by
       simp [gfun, y, show G.traj x₀ u w 0 = x₀ from G.state_zero x₀ u w]
@@ -1800,7 +1841,7 @@ private lemma testFun_backward_ftc
     rw [hg0] at hsub
     dsimp [gfun] at hsub
     linarith
-  exact ⟨by simpa using hint_neg.neg, hftc⟩
+  exact ⟨by convert hint_neg.neg using 1; funext s; simp [d], hftc⟩
 
 /-- **Unconditional Evans–Souganidis (1984) Theorem 3.2 — Lower Value Viscosity Solution!**
 On an arbitrary real Hilbert space `H` with state-dependent bounded Lipschitz dynamics `(f, L)`
@@ -1913,9 +1954,17 @@ theorem ekLowerVal_isLocalSolutionOn (T : ℝ) :
             (|⟪φx q.1 q.2 - φx t₀ x₀, G.f q.2 u w⟫_ℝ| +
              |⟪φx t₀ x₀, G.f q.2 u w - G.f x₀ u w⟫_ℝ|) +
             |G.L q.2 u w - G.L x₀ u w| := by
-              calc _ ≤ _ + _ := abs_sub _ _
-                _ ≤ (_ + _) + _ := add_le_add_right (abs_add_le _ _) _
-                _ ≤ _ := add_le_add_right (add_le_add_left (abs_add_le _ _) _) _
+              have ha1 := abs_sub
+                ((φt q.1 q.2 - φt t₀ x₀) +
+                  (⟪φx q.1 q.2 - φx t₀ x₀, G.f q.2 u w⟫_ℝ +
+                   ⟪φx t₀ x₀, G.f q.2 u w - G.f x₀ u w⟫_ℝ))
+                (G.L q.2 u w - G.L x₀ u w)
+              have ha2 := abs_add_le (φt q.1 q.2 - φt t₀ x₀)
+                (⟪φx q.1 q.2 - φx t₀ x₀, G.f q.2 u w⟫_ℝ +
+                 ⟪φx t₀ x₀, G.f q.2 u w - G.f x₀ u w⟫_ℝ)
+              have ha3 := abs_add_le ⟪φx q.1 q.2 - φx t₀ x₀, G.f q.2 u w⟫_ℝ
+                ⟪φx t₀ x₀, G.f q.2 u w - G.f x₀ u w⟫_ℝ
+              linarith
         _ ≤ δ + (δ * G.M_f + ‖φx t₀ x₀‖ * G.L_f * δ) + G.L_L * δ := by linarith
         _ = K0 * δ := by dsimp [K0]; ring
         _ = ε := mul_div_cancel₀ ε hK0_pos.ne'
@@ -1923,7 +1972,7 @@ theorem ekLowerVal_isLocalSolutionOn (T : ℝ) :
   · -- **Subsolution**: `φₜ(t₀, x₀) + H⁻(x₀, φₓ(t₀, x₀)) ≤ 0` via compact finite-cover selector!
     intro φ φt φx t₀ x₀ ht₀ _ hφt hφx hφtc hφxc ⟨r, hr, hmax⟩
     by_contra hnot
-    push_neg at hnot
+    push Not at hnot
     set θ : ℝ := φt t₀ x₀ + forwardLowerIsaacs G.f G.L G.uSet G.wSet x₀ (φx t₀ x₀)
     have hθ : 0 < θ := hnot
     -- For every `w ∈ wSet`, pick `u_w ∈ uSet` with `φₜ + K(x₀, φₓ, u_w, w) > θ / 2`:
@@ -1936,7 +1985,10 @@ theorem ekLowerVal_isLocalSolutionOn (T : ℝ) :
         change forwardLowerIsaacs G.f G.L G.uSet G.wSet x₀ (φx t₀ x₀) ≤ _ at hle
         linarith
       obtain ⟨_, ⟨u, hu, rfl⟩, hult⟩ :=
-        exists_lt_of_lt_csSup (G.uSet_ne.image _) (show θ / 2 - φt t₀ x₀ < _ by linarith)
+        exists_lt_of_lt_csSup (s := (fun u ↦ isaacsKernel G.f G.L x₀ (φx t₀ x₀) u w) '' G.uSet)
+          (G.uSet_ne.image _)
+          (show θ / 2 - φt t₀ x₀ <
+            sSup ((fun u ↦ isaacsKernel G.f G.L x₀ (φx t₀ x₀) u w) '' G.uSet) by linarith)
       -- Use continuity of `w' ↦ φₜ(t₀, x₀) + K(x₀, φₓ(t₀, x₀), u, w')` on `wSet`:
       have hcont_w : ContinuousOn (fun w' : W ↦
           φt t₀ x₀ + isaacsKernel G.f G.L x₀ (φx t₀ x₀) u w') G.wSet := by
@@ -1949,7 +2001,8 @@ theorem ekLowerVal_isLocalSolutionOn (T : ℝ) :
         exact continuousOn_const.add ((continuousOn_const.inner hcf).sub hcL)
       have hmem_nhds : (fun w' : W ↦ φt t₀ x₀ + isaacsKernel G.f G.L x₀ (φx t₀ x₀) u w') ⁻¹'
           Ioi (θ / 2) ∈ 𝓝[G.wSet] w :=
-        (hcont_w w hw).eventually (Ioi_mem_nhds (by linarith))
+        (hcont_w w hw).eventually (Ioi_mem_nhds (show θ / 2 < φt t₀ x₀ +
+          isaacsKernel G.f G.L x₀ (φx t₀ x₀) u w by linarith))
       rw [mem_nhdsWithin] at hmem_nhds
       obtain ⟨O, hO_open, hwO, hO_sub⟩ := hmem_nhds
       exact ⟨u, hu, O, hO_open, hwO, fun w' hw' ↦ hO_sub hw'⟩
@@ -1992,16 +2045,19 @@ theorem ekLowerVal_isLocalSolutionOn (T : ℝ) :
                   fun s _ ↦ by rw [Real.norm_eq_abs]; exact G.hL_bd _ _ ((hβ.2 w hw).2 s) _ (hw.2 s)
                 simpa [runCost, Real.norm_eq_abs, abs_of_nonneg hh_pos.le] using hbd' :
                   |G.runCost h x₀ (β w) w| ≤ G.M_L * h)
-            have hv := (abs_le.mp (G.ekLowerVal_abs_le (sub_nonneg.mpr hh_le_t) _)).2
-            linarith⟩
+            have hv := (abs_le.mp (G.ekLowerVal_abs_le (sub_nonneg.mpr hh_le_t)
+              (G.state h x₀ (β w) w))).2
+            exact (add_le_add hrc hv).trans_eq (by ring)⟩
         have hlo_rc : -(G.M_L * h) ≤ G.runCost h x₀ (β w₀) w₀ := by
           have hbd' := intervalIntegral.norm_integral_le_of_norm_le_const (C := G.M_L)
             (a := (0 : ℝ)) (b := h) (f := fun s ↦ G.L (G.traj x₀ (β w₀) w₀ s) (β w₀ s) (w₀ s))
             fun s _ ↦ by rw [Real.norm_eq_abs]; exact G.hL_bd _ _ ((hβ.2 w₀ hw₀).2 s) _ (hw₀.2 s)
           exact (abs_le.mp
             (by simpa [runCost, Real.norm_eq_abs, abs_of_nonneg hh_pos.le] using hbd')).1
-        have hlo_v := (abs_le.mp (G.ekLowerVal_abs_le (sub_nonneg.mpr hh_le_t) _)).1
-        exact (by linarith : -(G.M_L * h + G.M_L * (t₀ - h) + G.M_g) ≤ _).trans
+        have hlo_v := (abs_le.mp (G.ekLowerVal_abs_le (sub_nonneg.mpr hh_le_t)
+          (G.state h x₀ (β w₀) w₀))).1
+        exact (by linarith : -(G.M_L * h + G.M_L * (t₀ - h) + G.M_g) ≤
+          G.runCost h x₀ (β w₀) w₀ + G.ekLowerVal (t₀ - h) (G.state h x₀ (β w₀) w₀)).trans
           (le_csSup hbd_in ⟨w₀, hw₀, rfl⟩)
       exact csInf_le hbd_out ⟨βstar, hβstar_mem, rfl⟩
     have hsup_neg : sSup ((fun w ↦
@@ -2080,6 +2136,7 @@ theorem ekLowerVal_isLocalSolutionOn (T : ℝ) :
     intro φ φt φx t₀ x₀ ht₀ _ hφt hφx hφtc hφxc ⟨r, hr, hmin⟩
     suffices -φt t₀ x₀ ≤ forwardLowerIsaacs G.f G.L G.uSet G.wSet x₀ (φx t₀ x₀) by linarith
     refine le_of_forall_pos_le_add fun ε hε ↦ ?_
+    suffices -φt t₀ x₀ - ε ≤ forwardLowerIsaacs G.f G.L G.uSet G.wSet x₀ (φx t₀ x₀) by linarith
     refine le_csInf (G.wSet_ne.image _) ?_
     rintro _ ⟨w₀, hw₀, rfl⟩
     obtain ⟨ρ, hρ_pos, Mφ, hMφ, hbd, herr⟩ := happrox φt φx t₀ x₀ hφtc hφxc (ε / 2) (half_pos hε)
@@ -2110,12 +2167,14 @@ theorem ekLowerVal_isLocalSolutionOn (T : ℝ) :
               fun s _ ↦ by rw [Real.norm_eq_abs]; exact G.hL_bd _ _ ((hβ.2 w hw).2 s) _ (hw.2 s)
             simpa [runCost, Real.norm_eq_abs, abs_of_nonneg hh_pos.le] using hbd' :
               |G.runCost h x₀ (β w) w| ≤ G.M_L * h)
-        have hv := (abs_le.mp (G.ekLowerVal_abs_le (sub_nonneg.mpr hh_le_t) _)).2
-        linarith⟩
+        have hv := (abs_le.mp (G.ekLowerVal_abs_le (sub_nonneg.mpr hh_le_t)
+          (G.state h x₀ (β w) w))).2
+        exact (add_le_add hrc hv).trans_eq (by ring)⟩
     have hval_le : G.runCost h x₀ (β wconst) wconst +
         G.ekLowerVal (t₀ - h) (G.state h x₀ (β wconst) wconst) ≤
-        G.ekLowerVal t₀ x₀ + (ε / 2) * h :=
-      (le_csSup hbd_in ⟨wconst, hwc_adm, rfl⟩).trans hβ_lt.le
+        G.ekLowerVal t₀ x₀ + (ε / 2) * h := by
+      rw [← hdpp] at hβ_lt
+      exact (le_csSup hbd_in ⟨wconst, hwc_adm, rfl⟩).trans hβ_lt.le
     have hy_ball : ∀ s ∈ Icc 0 h,
         (t₀ - s, G.traj x₀ (β wconst) wconst s) ∈ Metric.closedBall (t₀, x₀) ρ :=
       fun s hs ↦ by
@@ -2190,7 +2249,7 @@ theorem ekLowerVal_isLocalSolutionOn (T : ℝ) :
 
 /-- **Exact Evans–Souganidis (1984) Theorem 3.1 — Upper Value DPP over measurable controls!**
 Proved by exact sign-flip duality `G.dual`. -/
-@[main_result]
+@[main_result, cite bardi1997 "Chapter VIII, Theorem 3.1 (Upper value DPP)"]
 theorem ekUpperVal_dpp_exact {t h : ℝ} (hh : 0 ≤ h) (ht : h ≤ t) (x : H) :
     G.ekUpperVal t x =
       sSup ((fun α ↦ sInf ((fun u ↦
@@ -2202,26 +2261,7 @@ theorem ekUpperVal_dpp_exact {t h : ℝ} (hh : 0 ≤ h) (ht : h ≤ t) (x : H) :
   have hsInf_neg_img : ∀ s : Set ℝ, sInf (Neg.neg '' s) = -sSup s := fun s ↦ by
     have : Neg.neg '' s = -s := by ext a; simp [Set.mem_neg]
     rw [this, Real.sInf_neg]
-  have hdual_traj : ∀ r y u w, G.dual.traj y w u r = G.traj y u w r := by
-    intro r y u w
-    dsimp [traj]
-    by_cases hc : (Measurable u ∧ ∀ s, u s ∈ G.uSet) ∧ (Measurable w ∧ ∀ s, w s ∈ G.wSet)
-    · have hc' : (Measurable w ∧ ∀ s, w s ∈ G.dual.uSet) ∧
-          (Measurable u ∧ ∀ s, u s ∈ G.dual.wSet) := ⟨hc.2, hc.1⟩
-      rw [dif_pos hc', dif_pos hc]
-      by_cases hr : 0 ≤ r
-      · have heq := (G.toCarath r).eqOn_state_of_ae_hasDerivAt y (G.adm_pair_of_mem hc.1 hc.2)
-          ((G.dual.toCarath r).state_absolutelyContinuousOnInterval y
-            (G.dual.adm_pair_of_mem hc'.1 hc'.2))
-          ((G.dual.toCarath r).state_ae_hasDerivAt y (G.dual.adm_pair_of_mem hc'.1 hc'.2))
-          ((G.dual.toCarath r).state_initial y (G.dual.adm_pair_of_mem hc'.1 hc'.2))
-        exact heq ⟨hr, by dsimp [toCarath]; rw [max_eq_right hr]⟩
-      · have hrm : max 0 r = 0 := max_eq_left (le_of_not_ge hr)
-        rw [hrm]
-        simp [toCarath, (G.dual.toCarath r).state_initial, (G.toCarath r).state_initial]
-    · have hc' : ¬((Measurable w ∧ ∀ s, w s ∈ G.dual.uSet) ∧
-          (Measurable u ∧ ∀ s, u s ∈ G.dual.wSet)) := fun ⟨hw, hu⟩ ↦ hc ⟨hu, hw⟩
-      rw [dif_neg hc', dif_neg hc]
+  have hdual_traj := G.dual_traj
   have hdpp := G.dual.ekLowerVal_dpp_exact hh ht x
   rw [G.dual_ekLowerVal_eq_neg (hh.trans ht) x] at hdpp
   have hinner : ∀ α : (ℝ → U) → (ℝ → W),
@@ -2238,11 +2278,25 @@ theorem ekUpperVal_dpp_exact {t h : ℝ} (hh : 0 ≤ h) (ht : h ≤ t) (x : H) :
       · rintro ⟨u, hu, rfl⟩
         refine ⟨u, hu, ?_⟩
         rw [G.dual_ekLowerVal_eq_neg (sub_nonneg.mpr ht)]
-        unfold runCost state; simp only [hdual_traj, dual, intervalIntegral.integral_neg]; ring
+        unfold runCost state
+        rw [hdual_traj h x u (α u)]
+        have hint : (∫ s in (0 : ℝ)..h, G.dual.L (G.dual.traj x (α u) u s) (α u s) (u s)) =
+            -(∫ s in (0 : ℝ)..h, G.L (G.traj x u (α u) s) (u s) (α u s)) := by
+          rw [← intervalIntegral.integral_neg]
+          refine intervalIntegral.integral_congr_ae (Eventually.of_forall fun s _ ↦ ?_)
+          rw [hdual_traj s x u (α u)]; rfl
+        rw [hint]; ring
       · rintro ⟨u, hu, rfl⟩
         refine ⟨u, hu, ?_⟩
         rw [G.dual_ekLowerVal_eq_neg (sub_nonneg.mpr ht)]
-        unfold runCost state; simp only [hdual_traj, dual, intervalIntegral.integral_neg]; ring
+        unfold runCost state
+        rw [hdual_traj h x u (α u)]
+        have hint : (∫ s in (0 : ℝ)..h, G.dual.L (G.dual.traj x (α u) u s) (α u s) (u s)) =
+            -(∫ s in (0 : ℝ)..h, G.L (G.traj x u (α u) s) (u s) (α u s)) := by
+          rw [← intervalIntegral.integral_neg]
+          refine intervalIntegral.integral_congr_ae (Eventually.of_forall fun s _ ↦ ?_)
+          rw [hdual_traj s x u (α u)]; rfl
+        rw [hint]; ring
     rw [hset, hsSup_neg_img]
   have houter : ((fun α ↦ sSup ((fun u ↦ G.dual.runCost h x (α u) u +
         G.dual.ekLowerVal (t - h) (G.dual.state h x (α u) u)) '' G.dual.AdmW)) ''
@@ -2272,7 +2326,9 @@ theorem ekUpperVal_isLocalSolutionOn (T : ℝ) :
     have hset_in : ∀ u, (fun w ↦ isaacsKernel G.dual.f G.dual.L x (-p) w u) '' G.dual.uSet =
         -((fun w ↦ isaacsKernel G.f G.L x p u w) '' G.wSet) := fun u ↦ by
       ext a; simp only [Set.mem_image, Set.mem_neg]
-      constructor <;> rintro ⟨w, hw, he⟩ <;> exact ⟨w, hw, by rw [hker] at he ⊢; linarith⟩
+      constructor
+      · rintro ⟨w, hw, he⟩; exact ⟨w, hw, by rw [hker] at he; linarith⟩
+      · rintro ⟨w, hw, he⟩; exact ⟨w, hw, by rw [hker]; linarith⟩
     have hset_out : (fun u ↦ sSup ((fun w ↦ isaacsKernel G.dual.f G.dual.L x (-p) w u) ''
           G.dual.uSet)) '' G.dual.wSet =
         -((fun u ↦ sInf ((fun w ↦ isaacsKernel G.f G.L x p u w) '' G.wSet)) '' G.uSet) := by
@@ -2287,8 +2343,8 @@ theorem ekUpperVal_isLocalSolutionOn (T : ℝ) :
   constructor
   · -- Subsolution of `V⁺` from supersolution of `G.dual.ekLowerVal = -V⁺`
     intro φ φt φx t₀ x₀ ht₀ hx₀ hφt hφx hφtc hφxc ⟨r, hr, hmax⟩
-    have hmin : IsLocalMinOn (fun q : ℝ × H ↦ G.dual.ekLowerVal q.1 q.2 - (-φ q.1 q.2))
-        (Icc 0 T ×ˢ univ) (t₀, x₀) := by
+    have hmin : ∃ r' > 0, IsMinOn (fun q : ℝ × H ↦ G.dual.ekLowerVal q.1 q.2 - (-φ q.1 q.2))
+        (Icc 0 T ×ˢ univ ∩ Metric.ball (t₀, x₀) r') (t₀, x₀) := by
       refine ⟨r, hr, fun q hq ↦ ?_⟩
       have hm := hmax hq
       change G.ekUpperVal q.1 q.2 - φ q.1 q.2 ≤ G.ekUpperVal t₀ x₀ - φ t₀ x₀ at hm
@@ -2297,15 +2353,15 @@ theorem ekUpperVal_isLocalSolutionOn (T : ℝ) :
       linarith
     have hsup := hsol.2 (fun t x ↦ -φ t x) (fun t x ↦ -φt t x) (fun t x ↦ -φx t x) t₀ x₀ ht₀ hx₀
       (fun t x ↦ (hφt t x).neg)
-      (fun t x ↦ (hφx t x).neg)
+      (fun t x ↦ ((hφx t x).neg).congr_fderiv (by simp [map_neg]))
       hφtc.neg hφxc.neg hmin
     dsimp only at hsup ⊢
     rw [hdual_ham x₀ (φx t₀ x₀)] at hsup
     linarith
   · -- Supersolution of `V⁺` from subsolution of `G.dual.ekLowerVal = -V⁺`
     intro φ φt φx t₀ x₀ ht₀ hx₀ hφt hφx hφtc hφxc ⟨r, hr, hmin⟩
-    have hmax : IsLocalMaxOn (fun q : ℝ × H ↦ G.dual.ekLowerVal q.1 q.2 - (-φ q.1 q.2))
-        (Icc 0 T ×ˢ univ) (t₀, x₀) := by
+    have hmax : ∃ r' > 0, IsMaxOn (fun q : ℝ × H ↦ G.dual.ekLowerVal q.1 q.2 - (-φ q.1 q.2))
+        (Icc 0 T ×ˢ univ ∩ Metric.ball (t₀, x₀) r') (t₀, x₀) := by
       refine ⟨r, hr, fun q hq ↦ ?_⟩
       have hm := hmin hq
       change G.ekUpperVal t₀ x₀ - φ t₀ x₀ ≤ G.ekUpperVal q.1 q.2 - φ q.1 q.2 at hm
@@ -2314,7 +2370,7 @@ theorem ekUpperVal_isLocalSolutionOn (T : ℝ) :
       linarith
     have hsub := hsol.1 (fun t x ↦ -φ t x) (fun t x ↦ -φt t x) (fun t x ↦ -φx t x) t₀ x₀ ht₀ hx₀
       (fun t x ↦ (hφt t x).neg)
-      (fun t x ↦ (hφx t x).neg)
+      (fun t x ↦ ((hφx t x).neg).congr_fderiv (by simp [map_neg]))
       hφtc.neg hφxc.neg hmax
     dsimp only at hsub ⊢
     rw [hdual_ham x₀ (φx t₀ x₀)] at hsub
@@ -2348,5 +2404,29 @@ theorem upperValue_isLocalSolutionOn_unconditional
     IsLocalSolutionOn (fun x _ p ↦ forwardUpperIsaacs G.f G.L G.uSet G.wSet x p)
       (Icc 0 T ×ˢ univ) (Ioc 0 T) univ G.ekUpperVal :=
   G.ekUpperVal_isLocalSolutionOn T
+
+/-- Finite-dimensional `ℝ^d` corollary of `lowerValue_isLocalSolutionOn_unconditional`,
+matching Bardi–Capuzzo-Dolcetta Chapter VIII, Theorem 3.2 (lower value viscosity solution). -/
+@[main_result, cite bardi1997 "Chapter VIII, Theorem 3.2 (Lower Isaacs solution on ℝ^d)"]
+theorem lowerValue_isLocalSolutionOn_eucl
+    {d : ℕ} {U W : Type*}
+    [PseudoMetricSpace U] [MeasurableSpace U] [BorelSpace U]
+    [PseudoMetricSpace W] [MeasurableSpace W] [BorelSpace W]
+    (G : ODEGameData (EuclideanSpace ℝ (Fin d)) U W) (T : ℝ) :
+    IsLocalSolutionOn (fun x _ p ↦ forwardLowerIsaacs G.f G.L G.uSet G.wSet x p)
+      (Icc 0 T ×ˢ univ) (Ioc 0 T) univ G.ekLowerVal :=
+  lowerValue_isLocalSolutionOn_unconditional G T
+
+/-- Finite-dimensional `ℝ^d` corollary of `upperValue_isLocalSolutionOn_unconditional`,
+matching Bardi–Capuzzo-Dolcetta Chapter VIII, Theorem 3.2 (upper value viscosity solution). -/
+@[main_result, cite bardi1997 "Chapter VIII, Theorem 3.2 (Upper Isaacs solution on ℝ^d)"]
+theorem upperValue_isLocalSolutionOn_eucl
+    {d : ℕ} {U W : Type*}
+    [PseudoMetricSpace U] [MeasurableSpace U] [BorelSpace U]
+    [PseudoMetricSpace W] [MeasurableSpace W] [BorelSpace W]
+    (G : ODEGameData (EuclideanSpace ℝ (Fin d)) U W) (T : ℝ) :
+    IsLocalSolutionOn (fun x _ p ↦ forwardUpperIsaacs G.f G.L G.uSet G.wSet x p)
+      (Icc 0 T ×ˢ univ) (Ioc 0 T) univ G.ekUpperVal :=
+  upperValue_isLocalSolutionOn_unconditional G T
 
 end OptimizationDynamics.Game.Differential.ElliottKaltonDPP

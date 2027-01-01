@@ -63,7 +63,7 @@ and 2D Ladyzhenskaya estimate (Temam 1997, Ch. III, Thm. 3.1 & Lemma 3.2):
 
 @[expose] public section
 
-set_option linter.style.longFile 3200
+set_option linter.style.longFile 3400
 
 noncomputable section
 
@@ -408,7 +408,9 @@ theorem galerkin_caratheodory_ns_exists
       _ ≤ K * ‖x - y‖ := mul_le_mul_of_nonneg_left hret_d hK_nn
   have hN_cont : Continuous N :=
     LipschitzWith.continuous (K := ⟨K, hK_nn⟩) (LipschitzWith.of_dist_le_mul fun x y ↦ by
-      simpa only [dist_eq_norm] using hN_lip x y)
+      rw [dist_eq_norm, dist_eq_norm]
+      change ‖N x - N y‖ ≤ K * ‖x - y‖
+      exact hN_lip x y)
   have hN_int : ∀ (c : C(Icc (0 : ℝ) T, E)) {s : Set ℝ}, s ⊆ Icc 0 T → MeasurableSet s →
       IntegrableOn (fun r ↦ N (if hr : r ∈ Icc 0 T then c ⟨r, hr⟩ else 0)) s volume :=
     fun c s hs_sub hs_m ↦ by
@@ -549,8 +551,7 @@ theorem galerkin_caratheodory_ns_exists
     have hS_ne : S.Nonempty := ⟨t₁, ht₁, ht₁_gt.le⟩
     have hS_bdd : BddBelow S := ⟨0, fun _ ht ↦ ht.1.1⟩
     have hS_closed : IsClosed S :=
-      isClosed_Icc.inter (isClosed_Icc.isClosed_le continuousOn_const hye_cont.norm |> fun _ ↦
-        hye_cont.norm.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici)
+      hye_cont.norm.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici
     let tStar : ℝ := sInf S
     have htS_mem : tStar ∈ S := hS_closed.csInf_mem hS_ne hS_bdd
     have hball_star : ∀ r ∈ Icc (0 : ℝ) tStar, ‖ye r‖ ≤ R := fun r hr ↦ by
@@ -582,6 +583,7 @@ theorem galerkin_caratheodory_ns_exists
       · by_contra hgt; push Not at hgt
         exact hlt.not_ge (csInf_le hS_bdd ⟨⟨hr.1, hr.2.trans htS_mem.1.2⟩, hgt.le⟩)
     have hboch := bochner_norm_sq_sub (c₀ := y₀) hrhs_int tStar htS_mem.1
+    dsimp only at hboch
     have hcongr_lhs : (y₀ + ∫ s in (0 : ℝ)..tStar, (g s - N (ye s))) = ye tStar :=
       (hye_eq tStar htS_mem.1).symm
     have hcongr_rhs : ∫ s in (0 : ℝ)..tStar,
@@ -607,6 +609,7 @@ theorem galerkin_caratheodory_ns_exists
     rw [uIcc_of_le t.2.1] at hs
     rw [hN_eq s ⟨hs.1, hs.2.trans t.2.2⟩]; abel
   · have hboch := bochner_norm_sq_sub (c₀ := y₀) hrhs_int t ht
+    dsimp only at hboch
     have hcongr_lhs : (y₀ + ∫ s in (0 : ℝ)..t, (g s - N (ye s))) = ye t := (hye_eq t ht).symm
     have hcongr_rhs : ∫ s in (0 : ℝ)..t,
           ⟪g s - N (ye s), y₀ + ∫ r in (0 : ℝ)..s, (g r - N (ye r))⟫_ℝ =
@@ -627,7 +630,6 @@ variable {V H : Type*}
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
 
-omit [CompleteSpace V] [CompleteSpace H] in
 /-- **Finite-projection Ehrling / Friedrichs lemma** (Temam Ch. III, Thm. 3.1):
 if `E.ι : V →L[ℝ] H` is compact and `w : ℕ → V` has dense range in `V`, then for every `ε > 0`
 there exist `N : ℕ` and `C > 0` such that for all `x : V`,
@@ -648,7 +650,7 @@ theorem finite_proj_ehrling (E : EvolutionTriple V H) (hi : IsCompactOperator E.
     dsimp only [v]
     rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr (norm_nonneg _)),
       inv_mul_cancel₀ (norm_ne_zero_iff.mpr (hx_ne n))]
-  have hv_ineq : ∀ n,
+  have hv_ineq : ∀ n : ℕ,
       ε + (n + 1 : ℝ) * ∑ k ∈ Finset.range n, |⟪E.ι (v n), E.ι (w k)⟫_ℝ| < ‖E.ι (v n)‖ :=
     fun n ↦ by
       have hp : 0 < ‖x n‖⁻¹ := inv_pos.mpr (norm_pos_iff.mpr (hx_ne n))
@@ -674,14 +676,15 @@ theorem finite_proj_ehrling (E : EvolutionTriple V H) (hi : IsCompactOperator E.
       (hy.inner tendsto_const_nhds).abs
     have hzero : Tendsto (fun j ↦ |⟪E.ι (v (φ j)), E.ι (w k)⟫_ℝ|) atTop (𝓝 0) := by
       refine squeeze_zero' (Eventually.of_forall fun _ ↦ abs_nonneg _) ?_
-        (tendsto_const_nhds.div_atTop
+        ((tendsto_const_nhds (x := ‖E.ι‖)).div_atTop
           (tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds :
             Tendsto (fun j : ℕ ↦ (j : ℝ) + 1) atTop atTop))
       filter_upwards [eventually_gt_atTop k] with j hj
       have hk_mem : k ∈ Finset.range (φ j) := Finset.mem_range.mpr (hj.trans_le (hφ.id_le j))
       have hterm : |⟪E.ι (v (φ j)), E.ι (w k)⟫_ℝ| ≤
           ∑ l ∈ Finset.range (φ j), |⟪E.ι (v (φ j)), E.ι (w l)⟫_ℝ| :=
-        Finset.single_le_sum (fun _ _ ↦ abs_nonneg _) hk_mem
+        Finset.single_le_sum (f := fun l ↦ |⟪E.ι (v (φ j)), E.ι (w l)⟫_ℝ|)
+          (fun _ _ ↦ abs_nonneg _) hk_mem
       have h1 : (j + 1 : ℝ) * |⟪E.ι (v (φ j)), E.ι (w k)⟫_ℝ| ≤ ‖E.ι‖ :=
         calc (j + 1 : ℝ) * |⟪E.ι (v (φ j)), E.ι (w k)⟫_ℝ|
             ≤ ((φ j : ℝ) + 1) * ∑ l ∈ Finset.range (φ j), |⟪E.ι (v (φ j)), E.ι (w l)⟫_ℝ| :=
@@ -732,8 +735,8 @@ lemma diagonal_subseq_continuous {T : ℝ}
       ∃ (τ : ℕ → ℕ) (g : C(Icc (0 : ℝ) T, ℝ)),
         StrictMono τ ∧ Tendsto (fun n ↦ h k (ψ (τ n))) atTop (𝓝 g) := fun k ψ _ ↦ by
     obtain ⟨B, hB⟩ := hbd k
-    have hK_cpt : IsCompact (closedBall (0 : ℝ) B) := isCompact_closedBall 0 B
-    have hmem : ∀ n (t : Icc (0 : ℝ) T), h k (ψ n) t ∈ closedBall (0 : ℝ) B := fun n t ↦ by
+    have hK_cpt : IsCompact (Metric.closedBall (0 : ℝ) B) := isCompact_closedBall 0 B
+    have hmem : ∀ n (t : Icc (0 : ℝ) T), h k (ψ n) t ∈ Metric.closedBall (0 : ℝ) B := fun n t ↦ by
       rw [mem_closedBall_zero_iff, Real.norm_eq_abs]; exact hB (ψ n) t
     have heq' : Equicontinuous (fun n ↦ ⇑(h k (ψ n))) := fun t ↦ by
       rw [Metric.equicontinuousAt_iff]
@@ -825,7 +828,8 @@ private lemma lp_cs_interval {T : ℝ} (hT : 0 ≤ T) {f g : ℝ → ℝ}
       Real.sqrt (∫ s in (0 : ℝ)..T, f s ^ 2) * Real.sqrt (∫ s in (0 : ℝ)..T, g s ^ 2) := by
   let μT : Measure ℝ := volume.restrict (Icc 0 T)
   have hi_fg : Integrable (fun s ↦ |f s * g s|) μT :=
-    ((hf2.add hg2).const_mul (1 / 2)).mono' (hf_m.mul hg_m).abs
+    ((hf2.add hg2).const_mul (1 / 2)).mono'
+      (continuous_abs.comp_aestronglyMeasurable (hf_m.mul hg_m))
       (Eventually.of_forall fun s ↦ by
         rw [Real.norm_eq_abs, abs_abs, abs_mul]
         dsimp only [Pi.add_apply]
@@ -841,8 +845,11 @@ private lemma lp_cs_interval {T : ℝ} (hT : 0 ≤ T) {f g : ℝ → ℝ}
     have hexp : (fun s ↦ (r * |f s| - |g s|) ^ 2) =
         fun s ↦ r ^ 2 * f s ^ 2 - 2 * r * |f s * g s| + g s ^ 2 := by
       ext s; rw [abs_mul]; nlinarith [sq_abs (f s), sq_abs (g s)]
-    rw [hexp, integral_add ((hf2.const_mul (r ^ 2)).sub (hi_fg.const_mul (2 * r))) hg2,
-      integral_sub (hf2.const_mul (r ^ 2)) (hi_fg.const_mul (2 * r)),
+    rw [hexp,
+      integral_add (f := fun s ↦ r ^ 2 * f s ^ 2 - 2 * r * |f s * g s|)
+        (g := fun s ↦ g s ^ 2) ((hf2.const_mul (r ^ 2)).sub (hi_fg.const_mul (2 * r))) hg2,
+      integral_sub (f := fun s ↦ r ^ 2 * f s ^ 2)
+        (g := fun s ↦ 2 * r * |f s * g s|) (hf2.const_mul (r ^ 2)) (hi_fg.const_mul (2 * r)),
       integral_const_mul, integral_const_mul] at hnn
     have hA' : ∫ s, f s ^ 2 ∂μT = A := by
       dsimp only [A, μT]; rw [intervalIntegral.integral_of_le hT,
@@ -887,6 +894,7 @@ private lemma cont_bound_Icc {T : ℝ} {φ : ℝ → ℝ} (hφ : ContinuousOn φ
     exact ⟨|φ x|, abs_nonneg _, fun s hs ↦ by simpa [Real.norm_eq_abs] using hx hs⟩
   · exact ⟨0, le_rfl, fun s hs ↦ absurd ⟨s, hs⟩ hne⟩
 
+omit [CompleteSpace V] [CompleteSpace H] in
 /-- **2D Ladyzhenskaya estimate on the convection term for `u, u`:**
 `∀ u v w, |b(u, v, w)| ≤ C_L √(‖ι u‖ ‖u‖) ‖v‖ √(‖ι w‖ ‖w‖)` implies
 `|b(u, u, v)| ≤ C_L ‖ι u‖ ‖u‖ ‖v‖` by skew-symmetry. -/
@@ -904,6 +912,7 @@ lemma ladyzhenskaya_self_bound (B : NavierStokesConvection V) (ι : V →L[ℝ] 
     _ = C_L * (Real.sqrt (‖ι u‖ * ‖u‖) * Real.sqrt (‖ι u‖ * ‖u‖)) * ‖v‖ := by ring
     _ = C_L * ‖ι u‖ * ‖u‖ * ‖v‖ := by rw [hsq]; ring
 
+omit [CompleteSpace V] [CompleteSpace H] in
 /-- **Infinite-dimensional 2D convection limit passage in `L²(0, T; V)`
 (Temam Ch. III, Lemma 3.2):**
 NO `ContinuousOn` and NO pointwise-in-time test bound! From uniform `L²(0, T; V)` bounds,
@@ -1006,17 +1015,17 @@ theorem ns_convection_limit_L2 (B : NavierStokesConvection V) (ι : V →L[ℝ] 
         Kconst * (∫ s in (0 : ℝ)..T, ‖ι (u n s - uLim s)‖ ^ 2) ^ (1 / 4 : ℝ) := fun n ↦ by
     have hiu : IntervalIntegrable (fun s ↦ B.form (u n s) (u n s) v * φ s) volume 0 T := by
       rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hT]
-      exact (hB_int (u n)).mono_set Ioc_subset_Icc_self
+      exact IntegrableOn.mono_set (hB_int (u n)) Ioc_subset_Icc_self
     have hil : IntervalIntegrable (fun s ↦ B.form (uLim s) (uLim s) v * φ s) volume 0 T := by
       rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hT]
-      exact (hB_int uLim).mono_set Ioc_subset_Icc_self
+      exact IntegrableOn.mono_set (hB_int uLim) Ioc_subset_Icc_self
     rw [← intervalIntegral.integral_sub hiu hil]
     have hpt : ∀ s ∈ Icc (0 : ℝ) T,
         |B.form (u n s) (u n s) v * φ s - B.form (uLim s) (uLim s) v * φ s| ≤
           C_L * ‖v‖ * Bφ *
-            (Real.sqrt (‖ι ((u n - uLim) s)‖ * ‖(u n - uLim) s‖) *
+            (Real.sqrt (‖ι (u n s - uLim s)‖ * ‖u n s - uLim s‖) *
                Real.sqrt (‖ι (u n s)‖ * ‖u n s‖) +
-             Real.sqrt (‖ι ((u n - uLim) s)‖ * ‖(u n - uLim) s‖) *
+             Real.sqrt (‖ι (u n s - uLim s)‖ * ‖u n s - uLim s‖) *
                Real.sqrt (‖ι (uLim s)‖ * ‖uLim s‖)) := fun s hs ↦ by
       rw [← sub_mul, abs_mul]
       have hdiff : B.form (u n s) (u n s) v - B.form (uLim s) (uLim s) v =
@@ -1049,6 +1058,7 @@ theorem ns_convection_limit_L2 (B : NavierStokesConvection V) (ι : V →L[ℝ] 
               (Lp.memLp b).aestronglyMeasurable.norm)))
         (Eventually.of_forall fun s ↦ by
           rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+          dsimp only [Pi.add_apply]
           have ha_le : ‖ι (a s)‖ * ‖a s‖ ≤ ‖ι‖ * ‖a s‖ ^ 2 := by
             calc ‖ι (a s)‖ * ‖a s‖ ≤ (‖ι‖ * ‖a s‖) * ‖a s‖ :=
                   mul_le_mul_of_nonneg_right (ι.le_opNorm _) (norm_nonneg _)
@@ -1057,8 +1067,6 @@ theorem ns_convection_limit_L2 (B : NavierStokesConvection V) (ι : V →L[ℝ] 
             calc ‖ι (b s)‖ * ‖b s‖ ≤ (‖ι‖ * ‖b s‖) * ‖b s‖ :=
                   mul_le_mul_of_nonneg_right (ι.le_opNorm _) (norm_nonneg _)
               _ = ‖ι‖ * ‖b s‖ ^ 2 := by ring
-          have ham :=
-            (mul_le_mul_of_nonneg_left ha_le (by norm_num : (0 : ℝ) ≤ 1)).trans_eq (by ring)
           nlinarith [sq_nonneg (Real.sqrt (‖ι (a s)‖ * ‖a s‖) - Real.sqrt (‖ι (b s)‖ * ‖b s‖)),
             Real.sq_sqrt (mul_nonneg (norm_nonneg (ι (a s))) (norm_nonneg (a s))),
             Real.sq_sqrt (mul_nonneg (norm_nonneg (ι (b s))) (norm_nonneg (b s)))])
@@ -1068,7 +1076,8 @@ theorem ns_convection_limit_L2 (B : NavierStokesConvection V) (ι : V →L[ℝ] 
          Real.sqrt (‖ι ((u n - uLim) s)‖ * ‖(u n - uLim) s‖) *
            Real.sqrt (‖ι (uLim s)‖ * ‖uLim s‖))) volume 0 T := by
       rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hT]
-      exact (((hcr_int (u n - uLim) (u n)).add (hcr_int (u n - uLim) uLim)).const_mul _).mono_set
+      exact IntegrableOn.mono_set
+        (((hcr_int (u n - uLim) (u n)).add (hcr_int (u n - uLim) uLim)).const_mul _)
         Ioc_subset_Icc_self
     have hmono : |∫ s in (0 : ℝ)..T, (B.form (u n s) (u n s) v * φ s -
           B.form (uLim s) (uLim s) v * φ s)| ≤
@@ -1086,23 +1095,21 @@ theorem ns_convection_limit_L2 (B : NavierStokesConvection V) (ι : V →L[ℝ] 
              Real.sqrt (‖ι (u n s)‖ * ‖u n s‖) +
            Real.sqrt (‖ι ((u n - uLim) s)‖ * ‖(u n - uLim) s‖) *
              Real.sqrt (‖ι (uLim s)‖ * ‖uLim s‖)) := by
-        rw [intervalIntegral.integral_of_le hT, intervalIntegral.integral_of_le hT,
-          ← MeasureTheory.integral_Icc_eq_integral_Ioc,
-          ← MeasureTheory.integral_Icc_eq_integral_Ioc]
+        rw [intervalIntegral.integral_of_le hT, intervalIntegral.integral_of_le hT]
         refine integral_mono_ae
-          ((intervalIntegrable_iff_integrableOn_Ioc_of_le hT).mp (hiu.sub hil).abs |>
-            integrableOn_Icc_iff_integrableOn_Ioc.mpr)
-          ((intervalIntegrable_iff_integrableOn_Ioc_of_le hT).mp hi_r |>
-            integrableOn_Icc_iff_integrableOn_Ioc.mpr) ?_
-        filter_upwards [ae_restrict_mem measurableSet_Icc, Lp.coeFn_sub (u n) uLim] with s hs hsub
-        rw [show (u n - uLim) s = u n s - uLim s from hsub]
-        exact hpt s hs
+          ((intervalIntegrable_iff_integrableOn_Ioc_of_le hT).mp (hiu.sub hil).abs)
+          ((intervalIntegrable_iff_integrableOn_Ioc_of_le hT).mp hi_r) ?_
+        have hsub_ioc : ∀ᵐ s ∂(volume.restrict (Ioc 0 T)), (u n - uLim) s = u n s - uLim s :=
+          ae_restrict_of_ae_restrict_of_subset Ioc_subset_Icc_self (Lp.coeFn_sub (u n) uLim)
+        filter_upwards [ae_restrict_mem measurableSet_Ioc, hsub_ioc] with s hs hsub
+        rw [hsub]
+        exact hpt s (Ioc_subset_Icc_self hs)
       rw [intervalIntegral.integral_const_mul,
         intervalIntegral.integral_add
           ((intervalIntegrable_iff_integrableOn_Ioc_of_le hT).mpr
-            ((hcr_int (u n - uLim) (u n)).mono_set Ioc_subset_Icc_self))
+            (IntegrableOn.mono_set (hcr_int (u n - uLim) (u n)) Ioc_subset_Icc_self))
           ((intervalIntegrable_iff_integrableOn_Ioc_of_le hT).mpr
-            ((hcr_int (u n - uLim) uLim).mono_set Ioc_subset_Icc_self))] at h2
+            (IntegrableOn.mono_set (hcr_int (u n - uLim) uLim) Ioc_subset_Icc_self))] at h2
       exact h1.trans h2
     have hι_norm_le : ∀ z : Lp V 2 μT, ‖z‖ ≤ M →
         Real.sqrt (∫ s in (0 : ℝ)..T, ‖ι (z s)‖ ^ 2) * ‖z‖ ≤ ‖ι‖ * M ^ 2 := fun z hz ↦ by
@@ -1113,7 +1120,7 @@ theorem ns_convection_limit_L2 (B : NavierStokesConvection V) (ι : V →L[ℝ] 
           ← MeasureTheory.integral_Icc_eq_integral_Ioc]
         refine integral_mono_ae ?_ ((lp_sq_int z).const_mul (‖ι‖ ^ 2))
           (Eventually.of_forall fun s ↦ by
-            rw [← mul_pow]; exact pow_le_pow_left₀ (norm_nonneg _) (ι.le_opNorm _) 2)
+            dsimp only; rw [← mul_pow]; exact pow_le_pow_left₀ (norm_nonneg _) (ι.le_opNorm _) 2)
         exact ((lp_sq_int z).const_mul (‖ι‖ ^ 2)).mono'
           ((ι.continuous.comp_aestronglyMeasurable (Lp.memLp z).aestronglyMeasurable).norm.pow 2)
           (Eventually.of_forall fun s ↦ by
@@ -1179,15 +1186,18 @@ theorem ns_convection_limit_L2 (B : NavierStokesConvection V) (ι : V →L[ℝ] 
       (∫ s in (0 : ℝ)..T, B.form (u n s) (u n s) v * φ s) -
         (∫ s in (0 : ℝ)..T, B.form (uLim s) (uLim s) v * φ s)) atTop (𝓝 0) :=
     squeeze_zero_norm (fun n ↦ by rw [Real.norm_eq_abs]; exact hbd n) hrhs_lim
-  simpa only [sub_add_cancel, zero_add] using hsub0.add_const _
+  simpa only [sub_add_cancel, zero_add] using
+    hsub0.add_const (∫ s in (0 : ℝ)..T, B.form (uLim s) (uLim s) v * φ s)
 
+omit [CompleteSpace V] in
 /-- **Weak lower semicontinuity of the `L²(0, T; V)` norm** on `Lp V 2 (volume.restrict (Icc 0 T))`:
 if `u n ⇀ u` weakly in `L²(0, T; V)` and `∫₀ᵗ ‖u n‖² ≤ M`, then `∫₀ᵗ ‖u‖² ≤ M`. -/
-lemma leray_energy_lsc_L2 {T t M : ℝ} (hT : 0 ≤ T) (ht : t ∈ Icc (0 : ℝ) T)
+lemma leray_energy_lsc_L2 {T t M : ℝ} (_hT : 0 ≤ T) (ht : t ∈ Icc (0 : ℝ) T)
     {u : ℕ → Lp V 2 (volume.restrict (Icc (0 : ℝ) T))}
     {uLim : Lp V 2 (volume.restrict (Icc (0 : ℝ) T))}
     (hbd : ∀ n, ∫ s in (0 : ℝ)..t, ‖u n s‖ ^ 2 ≤ M)
-    (hweak : Tendsto (fun n ↦ toWeakSpace ℝ (u n)) atTop (𝓝 (toWeakSpace ℝ uLim))) :
+    (hweak : Tendsto (fun n ↦ toWeakSpace ℝ (Lp V 2 (volume.restrict (Icc (0 : ℝ) T))) (u n))
+      atTop (𝓝 (toWeakSpace ℝ (Lp V 2 (volume.restrict (Icc (0 : ℝ) T))) uLim))) :
     ∫ s in (0 : ℝ)..t, ‖uLim s‖ ^ 2 ≤ M := by
   let μT : Measure ℝ := volume.restrict (Icc 0 T)
   have hmem_ind : MemLp ((Icc 0 t).indicator (fun s ↦ uLim s)) 2 μT :=
@@ -1208,32 +1218,36 @@ lemma leray_energy_lsc_L2 {T t M : ℝ} (hT : 0 ≤ T) (ht : t ∈ Icc (0 : ℝ)
       (𝓝 (∫ s in (0 : ℝ)..t, ‖uLim s‖ ^ 2)) := by
     have h1 := ((WeakBilin.eval_continuous (topDualPairing ℝ (Lp V 2 μT)).flip
       (innerSL ℝ z_t)).tendsto _).comp hweak
+    change Tendsto (fun n ↦ (innerSL ℝ z_t) (u n)) atTop (𝓝 ((innerSL ℝ z_t) uLim)) at h1
     have heq_fn : (fun n ↦ (innerSL ℝ z_t) (u n)) =
         fun n ↦ ∫ s in (0 : ℝ)..t, ⟪u n s, uLim s⟫_ℝ := by
       ext n; rw [innerSL_apply_apply, real_inner_comm, hinner_eq (u n)]
     have heq_lim : (innerSL ℝ z_t) uLim = ∫ s in (0 : ℝ)..t, ‖uLim s‖ ^ 2 := by
       rw [innerSL_apply_apply, real_inner_comm, hinner_eq uLim]
       exact intervalIntegral.integral_congr fun s _ ↦ real_inner_self_eq_norm_sq _
-    simpa only [Function.comp_def, heq_fn, heq_lim] using h1
+    simpa only [heq_fn, heq_lim] using h1
   have hstep : ∀ n, 2 * (∫ s in (0 : ℝ)..t, ⟪u n s, uLim s⟫_ℝ) -
       (∫ s in (0 : ℝ)..t, ‖uLim s‖ ^ 2) ≤ M := fun n ↦ by
     have hnn : 0 ≤ ∫ s in (0 : ℝ)..t, ‖u n s - uLim s‖ ^ 2 :=
       intervalIntegral.integral_nonneg ht.1 fun _ _ ↦ sq_nonneg _
     have hi1 : IntervalIntegrable (fun s ↦ ‖u n s‖ ^ 2) volume 0 t := by
       rw [intervalIntegrable_iff_integrableOn_Ioc_of_le ht.1]
-      exact (lp_sq_int (u n)).mono_set (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl ht.2))
+      exact IntegrableOn.mono_set (lp_sq_int (u n))
+        (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl ht.2))
     have hi3 : IntervalIntegrable (fun s ↦ ‖uLim s‖ ^ 2) volume 0 t := by
       rw [intervalIntegrable_iff_integrableOn_Ioc_of_le ht.1]
-      exact (lp_sq_int uLim).mono_set (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl ht.2))
-    have hi2 : IntervalIntegrable (fun s ↦ ⟪u n s, uLim s⟫_ℝ) volume 0 t := by
-      rw [intervalIntegrable_iff_integrableOn_Ioc_of_le ht.1]
-      exact (((lp_sq_int (u n)).add (lp_sq_int uLim)).const_mul (1 / 2)).mono'
+      exact IntegrableOn.mono_set (lp_sq_int uLim)
+        (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl ht.2))
+    have hi2_cc : IntegrableOn (fun s ↦ ⟪u n s, uLim s⟫_ℝ) (Icc 0 T) volume :=
+      (((lp_sq_int (u n)).add (lp_sq_int uLim)).const_mul (1 / 2)).mono'
         ((Lp.memLp (u n)).aestronglyMeasurable.inner (Lp.memLp uLim).aestronglyMeasurable)
         (Eventually.of_forall fun s ↦ by
           rw [Real.norm_eq_abs]; dsimp only [Pi.add_apply]
           nlinarith [abs_real_inner_le_norm (u n s) (uLim s),
-            sq_nonneg (‖u n s‖ - ‖uLim s‖)]) |>.mono_set
-        (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl ht.2))
+            sq_nonneg (‖u n s‖ - ‖uLim s‖)])
+    have hi2 : IntervalIntegrable (fun s ↦ ⟪u n s, uLim s⟫_ℝ) volume 0 t := by
+      rw [intervalIntegrable_iff_integrableOn_Ioc_of_le ht.1]
+      exact IntegrableOn.mono_set hi2_cc (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl ht.2))
     have hpt : (fun s ↦ ‖u n s - uLim s‖ ^ 2) =
         fun s ↦ ‖u n s‖ ^ 2 - 2 * ⟪u n s, uLim s⟫_ℝ + ‖uLim s‖ ^ 2 := by
       ext s; exact norm_sub_sq_real _ _
@@ -1248,6 +1262,7 @@ lemma leray_energy_lsc_L2 {T t M : ℝ} (hT : 0 ≤ T) (ht : t ∈ Icc (0 : ℝ)
       ∫ s in (0 : ℝ)..t, ‖uLim s‖ ^ 2 by ring] using this
   exact le_of_tendsto hlim (Eventually.of_forall hstep)
 
+omit [CompleteSpace V] in
 /-- Weak lower semicontinuity of the `L²(0, T; V)` norm (continuous-curve specialization). -/
 theorem leray_energy_lsc {T M : ℝ} (hT : 0 ≤ T)
     {u : ℕ → ℝ → V} {uLim : ℝ → V}
@@ -1322,7 +1337,7 @@ structure Is2DLerayHopfWeakSol (E : EvolutionTriple V H) (B : NavierStokesConvec
 given `u ∈ L²(0, T; V)` with `‖E.ι (u s)‖ ≤ √E_T` a.e. and the 2D Ladyzhenskaya estimate,
 constructs `g ∈ L²(0, T; V)` representing `f - ν A u - B(u, u)`. -/
 lemma exists_ns_weak_time_deriv (E : EvolutionTriple V H) (B : NavierStokesConvection V)
-    {ν T C_L E_T : ℝ} (hT : 0 ≤ T) (hCL : 0 ≤ C_L) (hET : 0 ≤ E_T)
+    {ν T C_L E_T : ℝ} (hT : 0 ≤ T) (hCL : 0 ≤ C_L) (_hET : 0 ≤ E_T)
     (hLady : ∀ u v w : V,
       |B.form u v w| ≤ C_L * Real.sqrt (‖E.ι u‖ * ‖u‖) * ‖v‖ * Real.sqrt (‖E.ι w‖ * ‖w‖))
     (f u : Lp V 2 (volume.restrict (Icc (0 : ℝ) T)))
@@ -1363,48 +1378,30 @@ lemma exists_ns_weak_time_deriv (E : EvolutionTriple V H) (B : NavierStokesConve
       ((InnerProductSpace.toDual ℝ V).apply_symm_apply _)
   rw [hb_eq]
 
-/-- Helper: one finite-dimensional nonlinear Faedo–Galerkin approximation on `W ≤ V`. -/
-private lemma galerkin_ns_step_exists (E : EvolutionTriple V H) (B : NavierStokesConvection V)
-    {ν T C_L : ℝ} (hν : 0 < ν) (hT : 0 ≤ T) (hCL : 0 ≤ C_L)
-    (u₀ : H) (f : Lp V 2 (volume.restrict (Icc (0 : ℝ) T)))
-    (W : Submodule ℝ V) [FiniteDimensional ℝ W] :
-    let Hm := Submodule.map E.ι.toLinearMap W
-    haveI : FiniteDimensional ℝ Hm := Module.Finite.map W E.ι.toLinearMap
-    haveI : CompleteSpace Hm := FiniteDimensional.complete ℝ Hm
-    ∃ (u_m : Lp V 2 (volume.restrict (Icc (0 : ℝ) T))) (u_c : ℝ → V),
-      ContinuousOn u_c (Icc 0 T) ∧
-      (∀ᵐ s ∂(volume.restrict (Icc (0 : ℝ) T)), u_m s = u_c s) ∧
-      E.ι (u_c 0) = Hm.starProjection u₀ ∧
-      (∀ t ∈ Icc (0 : ℝ) T,
-        ‖E.ι (u_c t)‖ ^ 2 + ν * ∫ s in (0 : ℝ)..t, ‖u_c s‖ ^ 2 ≤
-          ‖u₀‖ ^ 2 + ν⁻¹ * ∫ s in (0 : ℝ)..t, ‖f s‖ ^ 2) ∧
-      (∀ t ∈ Icc (0 : ℝ) T,
-        (1 / 2 : ℝ) * ‖E.ι (u_c t)‖ ^ 2 + ν * ∫ s in (0 : ℝ)..t, ‖u_c s‖ ^ 2 =
-          (1 / 2 : ℝ) * ‖Hm.starProjection u₀‖ ^ 2 + ∫ s in (0 : ℝ)..t, ⟪f s, u_c s⟫_ℝ) ∧
-      (∀ (v : V), v ∈ W → ∀ s ∈ Icc (0 : ℝ) T, ∀ t ∈ Icc (0 : ℝ) T,
-        ⟪E.ι (u_c t), E.ι v⟫_ℝ - ⟪E.ι (u_c s), E.ι v⟫_ℝ =
-          ∫ r in s..t, (⟪f r, v⟫_ℝ - ν * ⟪u_c r, v⟫_ℝ - B.form (u_c r) (u_c r) v)) ∧
-      (∀ (v : V), v ∈ W → ∀ (φ : ℝ → ℝ),
-        ContinuousOn φ (Icc 0 T) →
-        (∀ s ∈ Icc 0 T, HasDerivAt φ (deriv φ s) s) →
-        ContinuousOn (deriv φ) (Icc 0 T) →
-        φ T = 0 →
-        -(∫ s in (0 : ℝ)..T, ⟪E.ι (u_m s), E.ι v⟫_ℝ * deriv φ s) +
-          ν * (∫ s in (0 : ℝ)..T, ⟪u_m s, v⟫_ℝ * φ s) +
-          (∫ s in (0 : ℝ)..T, B.form (u_m s) (u_m s) v * φ s) =
-          φ 0 * ⟪Hm.starProjection u₀, E.ι v⟫_ℝ + ∫ s in (0 : ℝ)..T, ⟪f s, v⟫_ℝ * φ s) := by
-  let _ := hCL
-  dsimp only
-  set Hm := Submodule.map E.ι.toLinearMap W
-  have : FiniteDimensional ℝ Hm := Module.Finite.map W E.ι.toLinearMap
-  have : CompleteSpace Hm := FiniteDimensional.complete ℝ Hm
-  let μT : Measure ℝ := volume.restrict (Icc 0 T)
-  have : IsFiniteMeasure μT := ⟨by simp [μT]⟩
+/-- Helper: finite-dimensional Galerkin basis & projected operators on `W ≤ V`. -/
+private lemma galerkin_ns_basis_pack (E : EvolutionTriple V H) (B : NavierStokesConvection V)
+    (W : Submodule ℝ V) (Hm : Submodule ℝ H) (hHm : Hm = Submodule.map E.ι.toLinearMap W)
+    [FiniteDimensional ℝ Hm] [CompleteSpace Hm] :
+    ∃ (r : ℕ) (synth : EuclideanSpace ℝ (Fin r) →L[ℝ] V)
+      (Am : EuclideanSpace ℝ (Fin r) →L[ℝ] EuclideanSpace ℝ (Fin r))
+      (Bm : EuclideanSpace ℝ (Fin r) →L[ℝ] EuclideanSpace ℝ (Fin r) →L[ℝ] EuclideanSpace ℝ (Fin r))
+      (adj : V →L[ℝ] EuclideanSpace ℝ (Fin r))
+      (c₀ : H → EuclideanSpace ℝ (Fin r)),
+      (∀ c d, ⟪E.ι (synth c), E.ι (synth d)⟫_ℝ = ⟪c, d⟫_ℝ) ∧
+      (∀ c, ‖E.ι (synth c)‖ = ‖c‖) ∧
+      (∀ c d, ⟪Am c, d⟫_ℝ = ⟪synth c, synth d⟫_ℝ) ∧
+      (∀ c d e, ⟪Bm c d, e⟫_ℝ = B.form (synth c) (synth d) (synth e)) ∧
+      (∀ y d, ⟪adj y, d⟫_ℝ = ⟪y, synth d⟫_ℝ) ∧
+      (∀ v_t ∈ W, ∃ d, synth d = v_t) ∧
+      (∀ u₀ : H, E.ι (synth (c₀ u₀)) = Hm.starProjection u₀) ∧
+      (∀ u₀ : H, ‖c₀ u₀‖ ≤ ‖u₀‖) := by
   set r := Module.finrank ℝ Hm
   let b : OrthonormalBasis (Fin r) ℝ Hm := stdOrthonormalBasis ℝ Hm
-  let v : Fin r → V := fun j ↦ Classical.choose (b j).2
-  have hv_mem : ∀ j : Fin r, v j ∈ W := fun j ↦ (Classical.choose_spec (b j).2).1
-  have hιv : ∀ j : Fin r, E.ι (v j) = (b j : H) := fun j ↦ (Classical.choose_spec (b j).2).2
+  have hmem : ∀ j : Fin r, (b j : H) ∈ Submodule.map E.ι.toLinearMap W := fun j ↦
+    hHm ▸ (b j).2
+  let v : Fin r → V := fun j ↦ Classical.choose (hmem j)
+  have hv_mem : ∀ j : Fin r, v j ∈ W := fun j ↦ (Classical.choose_spec (hmem j)).1
+  have hιv : ∀ j : Fin r, E.ι (v j) = (b j : H) := fun j ↦ (Classical.choose_spec (hmem j)).2
   have hιv_orth : Orthonormal ℝ (fun j ↦ E.ι (v j)) :=
     orthonormal_iff_ite.mpr fun i j ↦ by
       simp_rw [hιv]; exact orthonormal_iff_ite.mp b.orthonormal i j
@@ -1432,6 +1429,11 @@ private lemma galerkin_ns_step_exists (E : EvolutionTriple V H) (B : NavierStoke
       { toFun := fun c ↦ WithLp.toLp 2 fun i : Fin r ↦ ⟪synth c, v i⟫_ℝ
         map_add' := fun _ _ ↦ by ext i; simp [map_add, inner_add_left]
         map_smul' := fun _ _ ↦ by ext i; simp [map_smul, real_inner_smul_left] }
+  have hAm_inner : ∀ c d, ⟪Am c, d⟫_ℝ = ⟪synth c, synth d⟫_ℝ := fun c d ↦ by
+    rw [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, hsynth_apply d, inner_sum]
+    refine Finset.sum_congr rfl fun i _ ↦ by
+      simp only [Am, star_trivial, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
+        AddHom.coe_mk, WithLp.ofLp_toLp, real_inner_smul_right]
   let Bm : EuclideanSpace ℝ (Fin r) →L[ℝ]
       EuclideanSpace ℝ (Fin r) →L[ℝ] EuclideanSpace ℝ (Fin r) :=
     LinearMap.toContinuousLinearMap
@@ -1441,39 +1443,53 @@ private lemma galerkin_ns_step_exists (E : EvolutionTriple V H) (B : NavierStoke
             map_smul' := fun _ _ ↦ by ext i; simp [map_smul] }
         map_add' := fun _ _ ↦ by ext d i; simp [map_add]
         map_smul' := fun _ _ ↦ by ext d i; simp [map_smul] }
-  have hAm_inner : ∀ c d : EuclideanSpace ℝ (Fin r),
-      ⟪Am c, d⟫_ℝ = ⟪synth c, synth d⟫_ℝ := fun c d ↦ by
-    rw [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, hsynth_apply d, inner_sum]
-    refine Finset.sum_congr rfl fun i _ ↦ by
-      simp only [Am, star_trivial, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
-        AddHom.coe_mk, WithLp.ofLp_toLp, real_inner_smul_right]; ring
-  have hBm_inner : ∀ c d e : EuclideanSpace ℝ (Fin r),
-      ⟪Bm c d, e⟫_ℝ = B.form (synth c) (synth d) (synth e) := fun c d e ↦ by
+  have hBm_inner : ∀ c d e, ⟪Bm c d, e⟫_ℝ = B.form (synth c) (synth d) (synth e) := fun c d e ↦ by
     rw [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, hsynth_apply e, map_sum]
     refine Finset.sum_congr rfl fun i _ ↦ by
       simp only [Bm, star_trivial, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
-        AddHom.coe_mk, WithLp.ofLp_toLp, map_smul, smul_eq_mul]; ring
-  have hAm_coerc : ∀ c : EuclideanSpace ℝ (Fin r), 0 ≤ ⟪Am c, c⟫_ℝ := fun c ↦ by
-    rw [hAm_inner, real_inner_self_eq_norm_sq]; exact sq_nonneg _
-  have hBm_skew : ∀ c : EuclideanSpace ℝ (Fin r), ⟪Bm c c, c⟫_ℝ = 0 := fun c ↦ by
-    rw [hBm_inner, B.self_zero]
+        AddHom.coe_mk, WithLp.ofLp_toLp, map_smul, smul_eq_mul]
   let adj : V →L[ℝ] EuclideanSpace ℝ (Fin r) :=
-    LinearMap.toContinuousLinearMap
+    LinearMap.mkContinuous
       { toFun := fun y ↦ WithLp.toLp 2 fun i : Fin r ↦ ⟪y, v i⟫_ℝ
         map_add' := fun _ _ ↦ by ext i; simp [inner_add_left]
         map_smul' := fun _ _ ↦ by ext i; simp [real_inner_smul_left] }
-  have hadj_inner : ∀ (y : V) (d : EuclideanSpace ℝ (Fin r)),
-      ⟪adj y, d⟫_ℝ = ⟪y, synth d⟫_ℝ := fun y d ↦ by
+      (Real.sqrt (∑ i : Fin r, ‖v i‖ ^ 2)) fun y ↦ by
+        have hsq : ‖(WithLp.toLp 2 fun i : Fin r ↦ ⟪y, v i⟫_ℝ : EuclideanSpace ℝ (Fin r))‖ ^ 2 ≤
+            (∑ i : Fin r, ‖v i‖ ^ 2) * ‖y‖ ^ 2 := by
+          rw [EuclideanSpace.norm_sq_eq, Finset.sum_mul]
+          refine Finset.sum_le_sum fun i _ ↦ ?_
+          rw [WithLp.ofLp_toLp, Real.norm_eq_abs, sq_abs]
+          have h := abs_real_inner_le_norm y (v i)
+          have h2 : |⟪y, v i⟫_ℝ| ^ 2 ≤ (‖y‖ * ‖v i‖) ^ 2 :=
+            pow_le_pow_left₀ (abs_nonneg _) h 2
+          rw [sq_abs] at h2
+          linarith [show (‖y‖ * ‖v i‖) ^ 2 = ‖v i‖ ^ 2 * ‖y‖ ^ 2 by ring]
+        have hrhs : (Real.sqrt (∑ i : Fin r, ‖v i‖ ^ 2) * ‖y‖) ^ 2 =
+            (∑ i : Fin r, ‖v i‖ ^ 2) * ‖y‖ ^ 2 := by
+          rw [mul_pow, Real.sq_sqrt (Finset.sum_nonneg fun _ _ ↦ sq_nonneg _)]
+        change ‖(WithLp.toLp 2 fun i : Fin r ↦ ⟪y, v i⟫_ℝ : EuclideanSpace ℝ (Fin r))‖ ≤ _
+        nlinarith [norm_nonneg (WithLp.toLp 2 fun i : Fin r ↦ ⟪y, v i⟫_ℝ :
+            EuclideanSpace ℝ (Fin r)),
+          mul_nonneg (Real.sqrt_nonneg (∑ i : Fin r, ‖v i‖ ^ 2)) (norm_nonneg y)]
+  have hadj_inner : ∀ y d, ⟪adj y, d⟫_ℝ = ⟪y, synth d⟫_ℝ := fun y d ↦ by
     rw [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, hsynth_apply d, inner_sum]
     refine Finset.sum_congr rfl fun i _ ↦ by
-      simp only [adj, star_trivial, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
-        AddHom.coe_mk, WithLp.ofLp_toLp, real_inner_smul_right]; ring
-  let gm : ℝ → EuclideanSpace ℝ (Fin r) := fun s ↦ adj (f s)
-  have hgm_int : IntegrableOn gm (Icc 0 T) volume := adj.integrable_comp (lp_l1_of_l2 f)
-  let c₀ : EuclideanSpace ℝ (Fin r) := WithLp.toLp 2 fun i : Fin r ↦ ⟪E.ι (v i), u₀⟫_ℝ
-  have hιc₀ : E.ι (synth c₀) = Hm.starProjection u₀ := by
+      simp only [adj, LinearMap.mkContinuous_apply, star_trivial, LinearMap.coe_mk,
+        AddHom.coe_mk, WithLp.ofLp_toLp, real_inner_smul_right]
+  have hd_of_mem : ∀ v_t ∈ W, ∃ d : EuclideanSpace ℝ (Fin r), synth d = v_t := fun v_t hv_t ↦ by
+    have hmemH : E.ι v_t ∈ Hm := hHm.symm ▸ ⟨v_t, hv_t, rfl⟩
+    refine ⟨b.repr ⟨E.ι v_t, hmemH⟩, E.ι_injective ?_⟩
+    rw [hsynth_apply, map_sum]
+    calc ∑ i : Fin r, E.ι ((b.repr ⟨E.ι v_t, hmemH⟩).ofLp i • v i)
+        = ∑ i : Fin r, (b.repr ⟨E.ι v_t, hmemH⟩ i) • (b i : H) :=
+          Finset.sum_congr rfl fun i _ ↦ by rw [map_smul, hιv i]
+      _ = E.ι v_t := by
+          have := b.sum_repr' ⟨E.ι v_t, hmemH⟩
+          simpa [b.repr_apply_apply] using congrArg Subtype.val this
+  let c₀ : H → EuclideanSpace ℝ (Fin r) := fun u₀ ↦ WithLp.toLp 2 fun i : Fin r ↦ ⟪E.ι (v i), u₀⟫_ℝ
+  have hιc₀ : ∀ u₀ : H, E.ι (synth (c₀ u₀)) = Hm.starProjection u₀ := fun u₀ ↦ by
     have hrepr := (b.sum_repr' (Hm.orthogonalProjectionOnto u₀)).symm
-    calc E.ι (synth c₀)
+    calc E.ι (synth (c₀ u₀))
         = ∑ i : Fin r, ⟪E.ι (v i), u₀⟫_ℝ • (b i : H) := by
             rw [hsynth_apply, map_sum]; refine Finset.sum_congr rfl fun i _ ↦ ?_
             rw [map_smul, hιv]; simp [c₀, hιv]
@@ -1489,84 +1505,332 @@ private lemma galerkin_ns_step_exists (E : EvolutionTriple V H) (B : NavierStoke
               ∑ i : Fin r, ⟪b i, Hm.orthogonalProjectionOnto u₀⟫_ℝ • (b i : H) := by
             simpa [Submodule.coe_sum, b.repr_apply_apply] using congrArg Subtype.val hrepr
           exact hcoe.symm
-  have hc₀_le : ‖c₀‖ ≤ ‖u₀‖ := by
-    rw [← hsynth_ι_isom c₀, hιc₀]; exact Hm.norm_orthogonalProjectionOnto_apply_le u₀
-  let R_bd : ℝ := ν⁻¹ * ∫ s in (0 : ℝ)..T, ‖f s‖ ^ 2
-  have hR_bd_nn : 0 ≤ R_bd :=
-    mul_nonneg (inv_nonneg.mpr hν.le) (intervalIntegral.integral_nonneg hT fun _ _ ↦ sq_nonneg _)
-  have hE_le : ∀ (y : ℝ → EuclideanSpace ℝ (Fin r)), ContinuousOn y (Icc 0 T) →
-      ∀ t ∈ Icc 0 T,
-        2 * ∫ s in (0 : ℝ)..t, (⟪gm s, y s⟫_ℝ - ν * ⟪Am (y s), y s⟫_ℝ) ≤ R_bd := fun y hy t ht ↦ by
-    have hpt : ∀ s ∈ Icc (0 : ℝ) t,
-        2 * (⟪gm s, y s⟫_ℝ - ν * ⟪Am (y s), y s⟫_ℝ) ≤ ν⁻¹ * ‖f s‖ ^ 2 := fun s _ ↦ by
-      rw [hadj_inner, hAm_inner, real_inner_self_eq_norm_sq]
-      have hcs : ⟪f s, synth (y s)⟫_ℝ ≤ ‖f s‖ * ‖synth (y s)‖ := real_inner_le_norm _ _
-      have hsq : 0 ≤ (ν * ‖synth (y s)‖ - ‖f s‖) ^ 2 := sq_nonneg _
-      have hmul : 2 * (‖f s‖ * ‖synth (y s)‖) * ν ≤ ν ^ 2 * ‖synth (y s)‖ ^ 2 + ‖f s‖ ^ 2 := by
-        linarith
-      have hdiv := (le_div_iff₀ hν).mpr hmul
-      have hsplit : (ν ^ 2 * ‖synth (y s)‖ ^ 2 + ‖f s‖ ^ 2) / ν =
-          ν * ‖synth (y s)‖ ^ 2 + ν⁻¹ * ‖f s‖ ^ 2 := by field_simp [hν.ne']
+  have hc₀_le : ∀ u₀ : H, ‖c₀ u₀‖ ≤ ‖u₀‖ := fun u₀ ↦ by
+    rw [← hsynth_ι_isom (c₀ u₀), hιc₀ u₀]; exact Hm.norm_orthogonalProjectionOnto_apply_le u₀
+  exact ⟨r, synth, Am, Bm, adj, c₀, hsynth_inner, hsynth_ι_isom, hAm_inner, hBm_inner,
+    hadj_inner, hd_of_mem, hιc₀, hc₀_le⟩
+
+omit [CompleteSpace V] [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] in
+/-- Helper: a priori energy bound `2 ∫₀ᵗ (⟪g, y⟫ - ν ⟪Am y, y⟫) ≤ ν⁻¹ ∫₀ᵀ ‖f‖²`. -/
+private lemma galerkin_ns_energy_apriori_bound {r : ℕ}
+    (synth : EuclideanSpace ℝ (Fin r) →L[ℝ] V)
+    (Am : EuclideanSpace ℝ (Fin r) →L[ℝ] EuclideanSpace ℝ (Fin r))
+    (adj : V →L[ℝ] EuclideanSpace ℝ (Fin r))
+    (hAm_inner : ∀ c d, ⟪Am c, d⟫_ℝ = ⟪synth c, synth d⟫_ℝ)
+    (hadj_inner : ∀ y d, ⟪adj y, d⟫_ℝ = ⟪y, synth d⟫_ℝ)
+    {ν T : ℝ} (hν : 0 < ν) (f : Lp V 2 (volume.restrict (Icc (0 : ℝ) T)))
+    (y : ℝ → EuclideanSpace ℝ (Fin r)) (hy : ContinuousOn y (Icc 0 T))
+    (t : ℝ) (ht : t ∈ Icc (0 : ℝ) T) :
+    2 * ∫ s in (0 : ℝ)..t, (⟪adj (f s), y s⟫_ℝ - ν * ⟪Am (y s), y s⟫_ℝ) ≤
+      ν⁻¹ * ∫ s in (0 : ℝ)..T, ‖f s‖ ^ 2 := by
+  let gm : ℝ → EuclideanSpace ℝ (Fin r) := fun s ↦ adj (f s)
+  have hgm_int : IntegrableOn gm (Icc 0 T) volume := adj.integrable_comp (lp_l1_of_l2 f)
+  have hpt : ∀ s ∈ Icc (0 : ℝ) t,
+      2 * (⟪gm s, y s⟫_ℝ - ν * ⟪Am (y s), y s⟫_ℝ) ≤ ν⁻¹ * ‖f s‖ ^ 2 := fun s _ ↦ by
+    rw [hadj_inner, hAm_inner, real_inner_self_eq_norm_sq]
+    have hcs : ⟪f s, synth (y s)⟫_ℝ ≤ ‖f s‖ * ‖synth (y s)‖ := real_inner_le_norm _ _
+    have hsq : 0 ≤ (ν * ‖synth (y s)‖ - ‖f s‖) ^ 2 := sq_nonneg _
+    have hmul : 2 * (‖f s‖ * ‖synth (y s)‖) * ν ≤ ν ^ 2 * ‖synth (y s)‖ ^ 2 + ‖f s‖ ^ 2 := by
       linarith
-    obtain ⟨By, _, hBy⟩ := cont_bound_Icc (hy.norm)
-    have h_l : IntervalIntegrable
-        (fun s ↦ 2 * (⟪gm s, y s⟫_ℝ - ν * ⟪Am (y s), y s⟫_ℝ)) volume 0 t := by
-      rw [intervalIntegrable_iff_integrableOn_Ioc_of_le ht.1]
-      refine (((hgm_int.mono_set
-          (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl ht.2))).norm.const_mul
-          (2 * By)).add (integrableOn_const (hs := measure_Ioc_lt_top.ne)
-            (C := 2 * ν * ‖Am‖ * By ^ 2))).mono'
-        (aestronglyMeasurable_const.mul
-          (((hgm_int.aestronglyMeasurable.mono_set
-              (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl ht.2))).inner
+    have hdiv := (le_div_iff₀ hν).mpr hmul
+    have hsplit : (ν ^ 2 * ‖synth (y s)‖ ^ 2 + ‖f s‖ ^ 2) / ν =
+        ν * ‖synth (y s)‖ ^ 2 + ν⁻¹ * ‖f s‖ ^ 2 := by field_simp [hν.ne']
+    linarith [mul_nonneg hν.le (sq_nonneg ‖synth (y s)‖)]
+  obtain ⟨By, _, hBy⟩ := cont_bound_Icc hy.norm
+  have h_l : IntervalIntegrable
+      (fun s ↦ 2 * (⟪gm s, y s⟫_ℝ - ν * ⟪Am (y s), y s⟫_ℝ)) volume 0 t := by
+    rw [intervalIntegrable_iff_integrableOn_Ioc_of_le ht.1]
+    refine (((IntegrableOn.mono_set hgm_int
+        (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl ht.2))).norm.const_mul
+        (2 * By)).add (integrableOn_const (hs := measure_Ioc_lt_top.ne)
+          (C := 2 * ν * ‖Am‖ * By ^ 2))).mono'
+      (aestronglyMeasurable_const.mul
+        (((hgm_int.aestronglyMeasurable.mono_set
+            (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl ht.2))).inner
+            ((hy.mono (Ioc_subset_Icc_self.trans
+              (Icc_subset_Icc le_rfl ht.2))).aestronglyMeasurable measurableSet_Ioc)).sub
+          (aestronglyMeasurable_const.mul
+            ((Am.continuous.comp_aestronglyMeasurable
               ((hy.mono (Ioc_subset_Icc_self.trans
-                (Icc_subset_Icc le_rfl ht.2))).aestronglyMeasurable measurableSet_Ioc)).sub
-            (aestronglyMeasurable_const.mul
-              ((Am.continuous.comp_aestronglyMeasurable
-                ((hy.mono (Ioc_subset_Icc_self.trans
-                  (Icc_subset_Icc le_rfl ht.2))).aestronglyMeasurable measurableSet_Ioc)).inner
-                ((hy.mono (Ioc_subset_Icc_self.trans
-                  (Icc_subset_Icc le_rfl ht.2))).aestronglyMeasurable measurableSet_Ioc))))) ?_
-      filter_upwards [ae_restrict_mem measurableSet_Ioc] with s hs
-      have hsI : s ∈ Icc 0 T := ⟨hs.1.le, hs.2.trans ht.2⟩
-      have hys : ‖y s‖ ≤ By := by simpa only [abs_of_nonneg (norm_nonneg _)] using hBy s hsI
-      rw [Real.norm_eq_abs, abs_mul, abs_of_pos (two_pos (α := ℝ))]
-      have h1 : |⟪gm s, y s⟫_ℝ| ≤ By * ‖gm s‖ :=
-        (abs_real_inner_le_norm _ _).trans (by
-          rw [mul_comm]; exact mul_le_mul_of_nonneg_right hys (norm_nonneg _))
-      have h2 : |ν * ⟪Am (y s), y s⟫_ℝ| ≤ ν * ‖Am‖ * By ^ 2 := by
-        rw [abs_mul, abs_of_pos hν]
-        have := (abs_real_inner_le_norm (Am (y s)) (y s)).trans
-          (mul_le_mul_of_nonneg_right (Am.le_opNorm _) (norm_nonneg _))
-        have hsq := pow_le_pow_left₀ (norm_nonneg _) hys 2
-        nlinarith [norm_nonneg Am]
-      dsimp only [Pi.add_apply]
-      linarith [abs_sub (⟪gm s, y s⟫_ℝ) (ν * ⟪Am (y s), y s⟫_ℝ)]
-    have h_r : IntervalIntegrable (fun s ↦ ν⁻¹ * ‖f s‖ ^ 2) volume 0 t := by
-      rw [intervalIntegrable_iff_integrableOn_Ioc_of_le ht.1]
-      exact ((lp_sq_int f).const_mul ν⁻¹).mono_set
-        (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl ht.2))
-    rw [← intervalIntegral.integral_const_mul]
-    calc ∫ s in (0 : ℝ)..t, 2 * (⟪gm s, y s⟫_ℝ - ν * ⟪Am (y s), y s⟫_ℝ)
-        ≤ ∫ s in (0 : ℝ)..t, ν⁻¹ * ‖f s‖ ^ 2 := intervalIntegral.integral_mono_on ht.1 h_l h_r hpt
-      _ = ν⁻¹ * ∫ s in (0 : ℝ)..t, ‖f s‖ ^ 2 := intervalIntegral.integral_const_mul _ _
-      _ ≤ ν⁻¹ * ∫ s in (0 : ℝ)..T, ‖f s‖ ^ 2 := mul_le_mul_of_nonneg_left (by
-          have hi1 : IntervalIntegrable (fun s ↦ ‖f s‖ ^ 2) volume 0 t := by
-            rw [intervalIntegrable_iff_integrableOn_Ioc_of_le ht.1]
-            exact (lp_sq_int f).mono_set (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl ht.2))
-          have hi2 : IntervalIntegrable (fun s ↦ ‖f s‖ ^ 2) volume t T := by
-            rw [intervalIntegrable_iff_integrableOn_Ioc_of_le ht.2]
-            exact (lp_sq_int f).mono_set (Ioc_subset_Icc_self.trans (Icc_subset_Icc ht.1 le_rfl))
-          linarith [intervalIntegral.integral_add_adjacent_intervals hi1 hi2,
-            intervalIntegral.integral_nonneg (μ := volume) ht.2 (f := fun s ↦ ‖f s‖ ^ 2)
-              fun _ _ ↦ sq_nonneg _]) (inv_nonneg.mpr hν.le)
-  have hR_gt : ‖c₀‖ ^ 2 + R_bd <
-      (Real.sqrt (max (‖c₀‖ ^ 2 + R_bd) 0) + 1) ^ 2 := by
+                (Icc_subset_Icc le_rfl ht.2))).aestronglyMeasurable measurableSet_Ioc)).inner
+              ((hy.mono (Ioc_subset_Icc_self.trans
+                (Icc_subset_Icc le_rfl ht.2))).aestronglyMeasurable measurableSet_Ioc))))) ?_
+    filter_upwards [ae_restrict_mem measurableSet_Ioc] with s hs
+    have hsI : s ∈ Icc 0 T := ⟨hs.1.le, hs.2.trans ht.2⟩
+    have hys : ‖y s‖ ≤ By := by simpa only [abs_of_nonneg (norm_nonneg _)] using hBy s hsI
+    rw [Real.norm_eq_abs, abs_mul, abs_of_pos (two_pos (α := ℝ))]
+    have h1 : |⟪gm s, y s⟫_ℝ| ≤ By * ‖gm s‖ :=
+      (abs_real_inner_le_norm _ _).trans (by
+        rw [mul_comm]; exact mul_le_mul_of_nonneg_right hys (norm_nonneg _))
+    have h2 : |ν * ⟪Am (y s), y s⟫_ℝ| ≤ ν * ‖Am‖ * By ^ 2 := by
+      rw [abs_mul, abs_of_pos hν]
+      have hAy : |⟪Am (y s), y s⟫_ℝ| ≤ ‖Am‖ * ‖y s‖ ^ 2 := by
+        calc |⟪Am (y s), y s⟫_ℝ|
+            ≤ ‖Am (y s)‖ * ‖y s‖ := abs_real_inner_le_norm _ _
+          _ ≤ (‖Am‖ * ‖y s‖) * ‖y s‖ :=
+              mul_le_mul_of_nonneg_right (Am.le_opNorm _) (norm_nonneg _)
+          _ = ‖Am‖ * ‖y s‖ ^ 2 := by ring
+      calc ν * |⟪Am (y s), y s⟫_ℝ|
+          ≤ ν * (‖Am‖ * ‖y s‖ ^ 2) := mul_le_mul_of_nonneg_left hAy hν.le
+        _ ≤ ν * (‖Am‖ * By ^ 2) :=
+            mul_le_mul_of_nonneg_left
+              (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) hys 2)
+                (norm_nonneg _)) hν.le
+        _ = ν * ‖Am‖ * By ^ 2 := by ring
+    dsimp only [Pi.add_apply]
+    linarith [abs_sub (⟪gm s, y s⟫_ℝ) (ν * ⟪Am (y s), y s⟫_ℝ)]
+  have h_r : IntervalIntegrable (fun s ↦ ν⁻¹ * ‖f s‖ ^ 2) volume 0 t := by
+    rw [intervalIntegrable_iff_integrableOn_Ioc_of_le ht.1]
+    exact IntegrableOn.mono_set ((lp_sq_int f).const_mul ν⁻¹)
+      (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl ht.2))
+  rw [← intervalIntegral.integral_const_mul]
+  calc ∫ s in (0 : ℝ)..t, 2 * (⟪gm s, y s⟫_ℝ - ν * ⟪Am (y s), y s⟫_ℝ)
+      ≤ ∫ s in (0 : ℝ)..t, ν⁻¹ * ‖f s‖ ^ 2 := intervalIntegral.integral_mono_on ht.1 h_l h_r hpt
+    _ = ν⁻¹ * ∫ s in (0 : ℝ)..t, ‖f s‖ ^ 2 := intervalIntegral.integral_const_mul _ _
+    _ ≤ ν⁻¹ * ∫ s in (0 : ℝ)..T, ‖f s‖ ^ 2 := mul_le_mul_of_nonneg_left (by
+        have hi1 : IntervalIntegrable (fun s ↦ ‖f s‖ ^ 2) volume 0 t := by
+          rw [intervalIntegrable_iff_integrableOn_Ioc_of_le ht.1]
+          exact IntegrableOn.mono_set (lp_sq_int f)
+            (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl ht.2))
+        have hi2 : IntervalIntegrable (fun s ↦ ‖f s‖ ^ 2) volume t T := by
+          rw [intervalIntegrable_iff_integrableOn_Ioc_of_le ht.2]
+          exact IntegrableOn.mono_set (lp_sq_int f)
+            (Ioc_subset_Icc_self.trans (Icc_subset_Icc ht.1 le_rfl))
+        linarith [intervalIntegral.integral_add_adjacent_intervals hi1 hi2,
+          intervalIntegral.integral_nonneg (μ := volume) ht.2 (f := fun s ↦ ‖f s‖ ^ 2)
+            fun _ _ ↦ sq_nonneg _]) (inv_nonneg.mpr hν.le)
+
+/-- Helper: finite-dimensional Galerkin difference identity from ODE. -/
+private lemma galerkin_ns_diff_of_ode (E : EvolutionTriple V H) (B : NavierStokesConvection V)
+    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
+    {ν T : ℝ} (f : Lp V 2 (volume.restrict (Icc (0 : ℝ) T)))
+    (W : Submodule ℝ V) (synth : F →L[ℝ] V) (Am : F →L[ℝ] F) (Bm : F →L[ℝ] F →L[ℝ] F)
+    (adj : V →L[ℝ] F) (c₀ : F)
+    (hsynth_inner : ∀ c d, ⟪E.ι (synth c), E.ι (synth d)⟫_ℝ = ⟪c, d⟫_ℝ)
+    (hAm_inner : ∀ c d, ⟪Am c, d⟫_ℝ = ⟪synth c, synth d⟫_ℝ)
+    (hBm_inner : ∀ c d e, ⟪Bm c d, e⟫_ℝ = B.form (synth c) (synth d) (synth e))
+    (hadj_inner : ∀ y d, ⟪adj y, d⟫_ℝ = ⟪y, synth d⟫_ℝ)
+    (hd_of_mem : ∀ v_t ∈ W, ∃ d, synth d = v_t)
+    (ce : ℝ → F) (hce_cont : ContinuousOn ce (Icc 0 T))
+    (hce_int_eq : ∀ t ∈ Icc (0 : ℝ) T, ce t = c₀ +
+      ∫ s in (0 : ℝ)..t, (adj (f s) - ν • Am (ce s) - Bm (ce s) (ce s))) :
+    ∀ (v : V), v ∈ W → ∀ s ∈ Icc (0 : ℝ) T, ∀ t ∈ Icc (0 : ℝ) T,
+      ⟪E.ι (synth (ce t)), E.ι v⟫_ℝ - ⟪E.ι (synth (ce s)), E.ι v⟫_ℝ =
+        ∫ r in s..t,
+          (⟪f r, v⟫_ℝ - ν * ⟪synth (ce r), v⟫_ℝ - B.form (synth (ce r)) (synth (ce r)) v) := by
+  have hgm_int : IntegrableOn (fun s ↦ adj (f s)) (Icc 0 T) volume :=
+    adj.integrable_comp (lp_l1_of_l2 f)
+  have hcont_rhs_term : ContinuousOn (fun s ↦ ν • Am (ce s) + Bm (ce s) (ce s)) (Icc 0 T) :=
+    (continuousOn_const.smul (Am.continuous.comp_continuousOn hce_cont)).add
+      ((Bm.continuous.comp_continuousOn hce_cont).clm_apply hce_cont)
+  have hrhs_int : IntegrableOn (fun s ↦ adj (f s) - ν • Am (ce s) - Bm (ce s) (ce s))
+      (Icc 0 T) volume :=
+    (hgm_int.sub hcont_rhs_term.integrableOn_Icc).congr_fun
+      (fun s _ ↦ by dsimp only [Pi.sub_apply]; abel) measurableSet_Icc
+  intro v_t hv_t s hs t ht
+  obtain ⟨d, hd⟩ := hd_of_mem v_t hv_t
+  have hsub : ⟪d, ce t⟫_ℝ - ⟪d, ce s⟫_ℝ =
+      ∫ r in s..t, ⟪d, adj (f r) - ν • Am (ce r) - Bm (ce r) (ce r)⟫_ℝ := by
+    have hcomp_t := (innerSL ℝ d).intervalIntegral_comp_comm
+      ((intervalIntegrable_iff_integrableOn_Ioc_of_le ht.1).mpr
+        (IntegrableOn.mono_set hrhs_int
+          (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl ht.2))))
+    have hcomp_s := (innerSL ℝ d).intervalIntegral_comp_comm
+      ((intervalIntegrable_iff_integrableOn_Ioc_of_le hs.1).mpr
+        (IntegrableOn.mono_set hrhs_int
+          (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl hs.2))))
+    have hi_st : IntervalIntegrable
+        (fun r ↦ ⟪d, adj (f r) - ν • Am (ce r) - Bm (ce r) (ce r)⟫_ℝ) volume s t := by
+      rw [intervalIntegrable_iff]
+      exact IntegrableOn.mono_set ((innerSL ℝ d).integrable_comp hrhs_int) fun r hr ↦ by
+        rw [Set.mem_uIoc] at hr
+        rcases hr with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;>
+          exact ⟨by linarith [hs.1, ht.1], by linarith [hs.2, ht.2]⟩
+    have hi_0s : IntervalIntegrable
+        (fun r ↦ ⟪d, adj (f r) - ν • Am (ce r) - Bm (ce r) (ce r)⟫_ℝ) volume 0 s :=
+      (intervalIntegrable_iff_integrableOn_Ioc_of_le hs.1).mpr
+        (IntegrableOn.mono_set ((innerSL ℝ d).integrable_comp hrhs_int)
+          (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl hs.2)))
+    have hsplit := intervalIntegral.integral_add_adjacent_intervals hi_0s hi_st
+    have hct : ⟪d, ce t⟫_ℝ = ⟪d, c₀⟫_ℝ +
+        ∫ r in (0 : ℝ)..t, ⟪d, adj (f r) - ν • Am (ce r) - Bm (ce r) (ce r)⟫_ℝ := by
+      rw [hce_int_eq t ht, inner_add_right]; congr 1
+      simpa only [innerSL_apply_apply] using hcomp_t.symm
+    have hcs : ⟪d, ce s⟫_ℝ = ⟪d, c₀⟫_ℝ +
+        ∫ r in (0 : ℝ)..s, ⟪d, adj (f r) - ν • Am (ce r) - Bm (ce r) (ce r)⟫_ℝ := by
+      rw [hce_int_eq s hs, inner_add_right]; congr 1
+      simpa only [innerSL_apply_apply] using hcomp_s.symm
+    rw [hct, hcs, ← hsplit]; ring
+  have hl : ⟪d, ce t⟫_ℝ - ⟪d, ce s⟫_ℝ = ⟪E.ι (synth (ce t)), E.ι v_t⟫_ℝ -
+      ⟪E.ι (synth (ce s)), E.ι v_t⟫_ℝ := by
+    rw [← hd, hsynth_inner, hsynth_inner, real_inner_comm (ce t) d, real_inner_comm (ce s) d]
+  rw [← hl, hsub]
+  refine intervalIntegral.integral_congr fun r _ ↦ ?_
+  rw [real_inner_comm, inner_sub_left, inner_sub_left, real_inner_smul_left,
+    hadj_inner, hAm_inner, hBm_inner, hd]
+
+/-- Helper: finite-dimensional Galerkin weak formulation via scalar IBP. -/
+private lemma galerkin_ns_weak_eq_of_ode (E : EvolutionTriple V H) (B : NavierStokesConvection V)
+    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
+    {ν T : ℝ} (hT : 0 ≤ T) (u₀ : H) (f : Lp V 2 (volume.restrict (Icc (0 : ℝ) T)))
+    (W : Submodule ℝ V) (Hm : Submodule ℝ H) [CompleteSpace Hm]
+    (synth : F →L[ℝ] V) (Am : F →L[ℝ] F) (Bm : F →L[ℝ] F →L[ℝ] F)
+    (adj : V →L[ℝ] F) (c₀ : F)
+    (hsynth_inner : ∀ c d, ⟪E.ι (synth c), E.ι (synth d)⟫_ℝ = ⟪c, d⟫_ℝ)
+    (hAm_inner : ∀ c d, ⟪Am c, d⟫_ℝ = ⟪synth c, synth d⟫_ℝ)
+    (hBm_inner : ∀ c d e, ⟪Bm c d, e⟫_ℝ = B.form (synth c) (synth d) (synth e))
+    (hadj_inner : ∀ y d, ⟪adj y, d⟫_ℝ = ⟪y, synth d⟫_ℝ)
+    (hd_of_mem : ∀ v_t ∈ W, ∃ d, synth d = v_t)
+    (hιc₀ : E.ι (synth c₀) = Hm.starProjection u₀)
+    (ce : ℝ → F) (hce_cont : ContinuousOn ce (Icc 0 T))
+    (u_m : Lp V 2 (volume.restrict (Icc (0 : ℝ) T)))
+    (hum_ae : ∀ᵐ s ∂(volume.restrict (Icc (0 : ℝ) T)), u_m s = synth (ce s))
+    (hce_int_eq : ∀ t ∈ Icc (0 : ℝ) T, ce t = c₀ +
+      ∫ s in (0 : ℝ)..t, (adj (f s) - ν • Am (ce s) - Bm (ce s) (ce s))) :
+    ∀ (v : V), v ∈ W → ∀ (φ : ℝ → ℝ),
+      ContinuousOn φ (Icc 0 T) →
+      (∀ s ∈ Icc 0 T, HasDerivAt φ (deriv φ s) s) →
+      ContinuousOn (deriv φ) (Icc 0 T) →
+      φ T = 0 →
+      -(∫ s in (0 : ℝ)..T, ⟪E.ι (u_m s), E.ι v⟫_ℝ * deriv φ s) +
+        ν * (∫ s in (0 : ℝ)..T, ⟪u_m s, v⟫_ℝ * φ s) +
+        (∫ s in (0 : ℝ)..T, B.form (u_m s) (u_m s) v * φ s) =
+        φ 0 * ⟪Hm.starProjection u₀, E.ι v⟫_ℝ + ∫ s in (0 : ℝ)..T, ⟪f s, v⟫_ℝ * φ s := by
+  have huc_cont : ContinuousOn (fun s ↦ synth (ce s)) (Icc 0 T) :=
+    synth.continuous.comp_continuousOn hce_cont
+  have hgm_int : IntegrableOn (fun s ↦ adj (f s)) (Icc 0 T) volume :=
+    adj.integrable_comp (lp_l1_of_l2 f)
+  have hcont_rhs_term : ContinuousOn (fun s ↦ ν • Am (ce s) + Bm (ce s) (ce s)) (Icc 0 T) :=
+    (continuousOn_const.smul (Am.continuous.comp_continuousOn hce_cont)).add
+      ((Bm.continuous.comp_continuousOn hce_cont).clm_apply hce_cont)
+  have hrhs_int : IntegrableOn (fun s ↦ adj (f s) - ν • Am (ce s) - Bm (ce s) (ce s))
+      (Icc 0 T) volume :=
+    (hgm_int.sub hcont_rhs_term.integrableOn_Icc).congr_fun
+      (fun s _ ↦ by dsimp only [Pi.sub_apply]; abel) measurableSet_Icc
+  intro v_t hv_t φ hφ_c hφ_d hφ'_c hφT
+  obtain ⟨d, hd⟩ := hd_of_mem v_t hv_t
+  let hscal : ℝ → ℝ := fun s ↦ ⟪d, adj (f s) - ν • Am (ce s) - Bm (ce s) (ce s)⟫_ℝ
+  have hscal_int : IntegrableOn hscal (Icc 0 T) volume :=
+    (innerSL ℝ d).integrable_comp hrhs_int
+  have hibp := scalar_ibp_of_integral hT (α₀ := ⟪d, c₀⟫_ℝ) hscal_int hφ_d hφ'_c hφT
+  have h1 : ∀ s ∈ Icc 0 T,
+      ⟪d, c₀⟫_ℝ + ∫ r in (0 : ℝ)..s, hscal r = ⟪E.ι (synth (ce s)), E.ι v_t⟫_ℝ := fun s hs ↦ by
+    have hcomp := (innerSL ℝ d).intervalIntegral_comp_comm
+      ((intervalIntegrable_iff_integrableOn_Ioc_of_le hs.1).mpr
+        (IntegrableOn.mono_set hrhs_int
+          (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl hs.2))))
+    have heq : ⟪d, c₀⟫_ℝ + ∫ r in (0 : ℝ)..s, hscal r = ⟪d, ce s⟫_ℝ := by
+      rw [hce_int_eq s hs, inner_add_right]
+      exact congrArg (⟪d, c₀⟫_ℝ + ·) (by simpa only [innerSL_apply_apply] using hcomp)
+    rw [heq, ← hd, hsynth_inner, real_inner_comm]
+  have h2 : ⟪d, c₀⟫_ℝ = ⟪Hm.starProjection u₀, E.ι v_t⟫_ℝ := by
+    rw [← hιc₀, ← hd, hsynth_inner, real_inner_comm]
+  have hL : ∫ s in (0 : ℝ)..T, ⟪E.ι (u_m s), E.ι v_t⟫_ℝ * deriv φ s =
+      ∫ s in (0 : ℝ)..T, (⟪d, c₀⟫_ℝ + ∫ r in (0 : ℝ)..s, hscal r) * deriv φ s := by
+    rw [intervalIntegral.integral_of_le hT, intervalIntegral.integral_of_le hT,
+      ← MeasureTheory.integral_Icc_eq_integral_Ioc,
+      ← MeasureTheory.integral_Icc_eq_integral_Ioc]
+    refine integral_congr_ae ?_
+    filter_upwards [hum_ae, ae_restrict_mem measurableSet_Icc] with s hs hsI
+    rw [hs, h1 s hsI]
+  obtain ⟨Bφ, _, hBφ⟩ := cont_bound_Icc hφ_c
+  have hif : IntervalIntegrable (fun s ↦ ⟪f s, v_t⟫_ℝ * φ s) volume 0 T := by
+    rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hT]
+    have hcc : IntegrableOn (fun s ↦ ⟪f s, v_t⟫_ℝ * φ s) (Icc 0 T) volume :=
+      ((lp_l1_of_l2 f).norm.const_mul (‖v_t‖ * Bφ)).mono'
+        (((Lp.memLp f).aestronglyMeasurable.inner aestronglyMeasurable_const).mul
+          (hφ_c.aestronglyMeasurable measurableSet_Icc))
+        ((ae_restrict_mem measurableSet_Icc).mono fun s hs ↦ by
+          rw [norm_mul, Real.norm_eq_abs]
+          exact (mul_le_mul (abs_real_inner_le_norm _ _) (hBφ s hs)
+            (abs_nonneg _) (mul_nonneg (norm_nonneg _) (norm_nonneg _))).trans_eq (by ring))
+    exact IntegrableOn.mono_set hcc Ioc_subset_Icc_self
+  have hiν : IntervalIntegrable (fun s ↦ ν * (⟪synth (ce s), v_t⟫_ℝ * φ s)) volume 0 T :=
+    ((continuousOn_const.mul ((huc_cont.inner continuousOn_const).mul hφ_c)).mono
+      (by rw [uIcc_of_le hT])).intervalIntegrable
+  have hiB : IntervalIntegrable
+      (fun s ↦ B.form (synth (ce s)) (synth (ce s)) v_t * φ s) volume 0 T :=
+    ((((B.form.continuous.comp_continuousOn huc_cont).clm_apply huc_cont).clm_apply
+        continuousOn_const).mul hφ_c |>.mono (by rw [uIcc_of_le hT])).intervalIntegrable
+  have hR : ∫ s in (0 : ℝ)..T, hscal s * φ s =
+      (∫ s in (0 : ℝ)..T, ⟪f s, v_t⟫_ℝ * φ s) -
+      ν * (∫ s in (0 : ℝ)..T, ⟪synth (ce s), v_t⟫_ℝ * φ s) -
+      (∫ s in (0 : ℝ)..T, B.form (synth (ce s)) (synth (ce s)) v_t * φ s) := by
+    rw [← intervalIntegral.integral_const_mul, ← intervalIntegral.integral_sub hif hiν,
+      ← intervalIntegral.integral_sub (hif.sub hiν) hiB]
+    refine intervalIntegral.integral_congr fun s _ ↦ ?_
+    dsimp only [hscal]
+    rw [real_inner_comm, inner_sub_left, inner_sub_left, real_inner_smul_left,
+      hadj_inner, hAm_inner, hBm_inner, hd]; ring
+  have heq_ν : ∫ s in (0 : ℝ)..T, ⟪u_m s, v_t⟫_ℝ * φ s =
+      ∫ s in (0 : ℝ)..T, ⟪synth (ce s), v_t⟫_ℝ * φ s := by
+    rw [intervalIntegral.integral_of_le hT, intervalIntegral.integral_of_le hT,
+      ← MeasureTheory.integral_Icc_eq_integral_Ioc,
+      ← MeasureTheory.integral_Icc_eq_integral_Ioc]
+    refine integral_congr_ae ?_
+    filter_upwards [hum_ae] with s hs; rw [hs]
+  have heq_B : ∫ s in (0 : ℝ)..T, B.form (u_m s) (u_m s) v_t * φ s =
+      ∫ s in (0 : ℝ)..T, B.form (synth (ce s)) (synth (ce s)) v_t * φ s := by
+    rw [intervalIntegral.integral_of_le hT, intervalIntegral.integral_of_le hT,
+      ← MeasureTheory.integral_Icc_eq_integral_Ioc,
+      ← MeasureTheory.integral_Icc_eq_integral_Ioc]
+    refine integral_congr_ae ?_
+    filter_upwards [hum_ae] with s hs; rw [hs]
+  rw [hL, hibp, h2, hR, heq_ν, heq_B]; ring
+
+/-- Helper: one finite-dimensional nonlinear Faedo–Galerkin approximation on `W ≤ V`. -/
+private lemma galerkin_ns_step_exists (E : EvolutionTriple V H) (B : NavierStokesConvection V)
+    {ν T : ℝ} (hν : 0 < ν) (hT : 0 ≤ T)
+    (u₀ : H) (f : Lp V 2 (volume.restrict (Icc (0 : ℝ) T)))
+    (W : Submodule ℝ V) (Hm : Submodule ℝ H) (hHm : Hm = Submodule.map E.ι.toLinearMap W)
+    [FiniteDimensional ℝ Hm] [CompleteSpace Hm] :
+    ∃ (u_m : Lp V 2 (volume.restrict (Icc (0 : ℝ) T))) (u_c : ℝ → V),
+      ContinuousOn u_c (Icc 0 T) ∧
+      (∀ᵐ s ∂(volume.restrict (Icc (0 : ℝ) T)), u_m s = u_c s) ∧
+      E.ι (u_c 0) = Hm.starProjection u₀ ∧
+      (∀ t ∈ Icc (0 : ℝ) T,
+        ‖E.ι (u_c t)‖ ^ 2 + ν * ∫ s in (0 : ℝ)..t, ‖u_c s‖ ^ 2 ≤
+          ‖u₀‖ ^ 2 + ν⁻¹ * ∫ s in (0 : ℝ)..t, ‖f s‖ ^ 2) ∧
+      (∀ t ∈ Icc (0 : ℝ) T,
+        (1 / 2 : ℝ) * ‖E.ι (u_c t)‖ ^ 2 + ν * ∫ s in (0 : ℝ)..t, ‖u_c s‖ ^ 2 =
+          (1 / 2 : ℝ) * ‖Hm.starProjection u₀‖ ^ 2 + ∫ s in (0 : ℝ)..t, ⟪f s, u_c s⟫_ℝ) ∧
+      (∀ (v : V), v ∈ W → ∀ s ∈ Icc (0 : ℝ) T, ∀ t ∈ Icc (0 : ℝ) T,
+        ⟪E.ι (u_c t), E.ι v⟫_ℝ - ⟪E.ι (u_c s), E.ι v⟫_ℝ =
+          ∫ r in s..t, (⟪f r, v⟫_ℝ - ν * ⟪u_c r, v⟫_ℝ - B.form (u_c r) (u_c r) v)) ∧
+      (∀ (v : V), v ∈ W → ∀ (φ : ℝ → ℝ),
+        ContinuousOn φ (Icc 0 T) →
+        (∀ s ∈ Icc 0 T, HasDerivAt φ (deriv φ s) s) →
+        ContinuousOn (deriv φ) (Icc 0 T) →
+        φ T = 0 →
+        -(∫ s in (0 : ℝ)..T, ⟪E.ι (u_m s), E.ι v⟫_ℝ * deriv φ s) +
+          ν * (∫ s in (0 : ℝ)..T, ⟪u_m s, v⟫_ℝ * φ s) +
+          (∫ s in (0 : ℝ)..T, B.form (u_m s) (u_m s) v * φ s) =
+          φ 0 * ⟪Hm.starProjection u₀, E.ι v⟫_ℝ + ∫ s in (0 : ℝ)..T, ⟪f s, v⟫_ℝ * φ s) := by
+  let μT : Measure ℝ := volume.restrict (Icc 0 T)
+  have : IsFiniteMeasure μT := ⟨by simp [μT]⟩
+  obtain ⟨r, synth, Am, Bm, adj, c₀fn, hsynth_inner, hsynth_ι_isom, hAm_inner, hBm_inner,
+    hadj_inner, hd_of_mem, hιc₀_fn, _⟩ := galerkin_ns_basis_pack E B W Hm hHm
+  let c₀ := c₀fn u₀
+  have hιc₀ : E.ι (synth c₀) = Hm.starProjection u₀ := hιc₀_fn u₀
+  have hAm_coerc : ∀ c : EuclideanSpace ℝ (Fin r), 0 ≤ ⟪Am c, c⟫_ℝ := fun c ↦ by
+    rw [hAm_inner, real_inner_self_eq_norm_sq]; exact sq_nonneg _
+  have hBm_skew : ∀ c : EuclideanSpace ℝ (Fin r), ⟪Bm c c, c⟫_ℝ = 0 := fun c ↦ by
+    rw [hBm_inner, B.self_zero]
+  have hgm_int : IntegrableOn (fun s ↦ adj (f s)) (Icc 0 T) volume :=
+    adj.integrable_comp (lp_l1_of_l2 f)
+  let R_bd : ℝ := ν⁻¹ * ∫ s in (0 : ℝ)..T, ‖f s‖ ^ 2
+  have hE_le : ∀ y : ℝ → EuclideanSpace ℝ (Fin r), ContinuousOn y (Icc 0 T) →
+      ∀ t ∈ Icc 0 T,
+        2 * ∫ s in (0 : ℝ)..t, (⟪adj (f s), y s⟫_ℝ - ν * ⟪Am (y s), y s⟫_ℝ) ≤ R_bd :=
+    fun y hy t ht ↦
+      galerkin_ns_energy_apriori_bound synth Am adj hAm_inner hadj_inner hν f y hy t ht
+  have hR_gt : ‖c₀‖ ^ 2 + R_bd < (Real.sqrt (max (‖c₀‖ ^ 2 + R_bd) 0) + 1) ^ 2 := by
     have hm : 0 ≤ max (‖c₀‖ ^ 2 + R_bd) 0 := le_max_right _ _
     have h1 : Real.sqrt (max (‖c₀‖ ^ 2 + R_bd) 0) <
         Real.sqrt (max (‖c₀‖ ^ 2 + R_bd) 0) + 1 := by linarith
     have h2 : Real.sqrt (max (‖c₀‖ ^ 2 + R_bd) 0) ^ 2 <
-        (Real.sqrt (max (‖c₀‖ ^ 2 + R_bd) 0) + 1) ^ 2 := by nlinarith [Real.sqrt_nonneg _]
+        (Real.sqrt (max (‖c₀‖ ^ 2 + R_bd) 0) + 1) ^ 2 := by
+      nlinarith [Real.sqrt_nonneg (max (‖c₀‖ ^ 2 + R_bd) 0)]
     rw [Real.sq_sqrt hm] at h2
     linarith [le_max_left (‖c₀‖ ^ 2 + R_bd) 0]
   obtain ⟨cm, hcm0, hcm_eq, hcm_E⟩ :=
@@ -1589,14 +1853,8 @@ private lemma galerkin_ns_step_exists (E : EvolutionTriple V H) (B : NavierStoke
     ((ae_restrict_mem measurableSet_Icc).mono fun s hs ↦ by
       simpa only [abs_of_nonneg (norm_nonneg _)] using hBu s hs)
   let u_m : Lp V 2 μT := hum_mem.toLp u_c
-  let rhs : ℝ → EuclideanSpace ℝ (Fin r) := fun s ↦ gm s - ν • Am (ce s) - Bm (ce s) (ce s)
-  have hcont_rhs_term : ContinuousOn (fun s ↦ ν • Am (ce s) + Bm (ce s) (ce s)) (Icc 0 T) :=
-    (continuousOn_const.smul (Am.continuous.comp_continuousOn hce_cont)).add
-      ((Bm.continuous.comp_continuousOn hce_cont).clm_apply hce_cont)
-  have hrhs_int : IntegrableOn rhs (Icc 0 T) volume :=
-    (hgm_int.sub hcont_rhs_term.integrableOn_Icc).congr_fun
-      (fun s _ ↦ by dsimp only [rhs]; abel) measurableSet_Icc
-  have hce_int_eq : ∀ t ∈ Icc 0 T, ce t = c₀ + ∫ s in (0 : ℝ)..t, rhs s := fun t ht ↦ by
+  have hce_int_eq : ∀ t ∈ Icc 0 T, ce t = c₀ +
+      ∫ s in (0 : ℝ)..t, (adj (f s) - ν • Am (ce s) - Bm (ce s) (ce s)) := fun t ht ↦ by
     simp only [ce, ht, ↓reduceDIte]; exact hcm_eq ⟨t, ht⟩
   have henergy_eq : ∀ t ∈ Icc 0 T,
       (1 / 2 : ℝ) * ‖E.ι (u_c t)‖ ^ 2 + ν * ∫ s in (0 : ℝ)..t, ‖u_c s‖ ^ 2 =
@@ -1604,19 +1862,21 @@ private lemma galerkin_ns_step_exists (E : EvolutionTriple V H) (B : NavierStoke
     fun t ht ↦ by
       have hE := hcm_E t ht
       rw [← hsynth_ι_isom (ce t), ← hsynth_ι_isom c₀, hιc₀] at hE
-      have hrew : ∫ s in (0 : ℝ)..t, (⟪gm s, ce s⟫_ℝ - ν * ⟪Am (ce s), ce s⟫_ℝ) =
+      have hrew : ∫ s in (0 : ℝ)..t, (⟪adj (f s), ce s⟫_ℝ - ν * ⟪Am (ce s), ce s⟫_ℝ) =
           (∫ s in (0 : ℝ)..t, ⟪f s, u_c s⟫_ℝ) - ν * ∫ s in (0 : ℝ)..t, ‖u_c s‖ ^ 2 := by
         have h1 : IntervalIntegrable (fun s ↦ ⟪f s, u_c s⟫_ℝ) volume 0 t := by
           rw [intervalIntegrable_iff_integrableOn_Ioc_of_le ht.1]
-          refine ((lp_l1_of_l2 f).norm.const_mul Bu).mono'
-            ((Lp.memLp f).aestronglyMeasurable.inner
-              (huc_cont.aestronglyMeasurable measurableSet_Icc)) ?_ |> fun h ↦
-            h.mono_set (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl ht.2))
-          filter_upwards [ae_restrict_mem measurableSet_Icc] with s hs
-          have hsu : ‖u_c s‖ ≤ Bu := by simpa only [abs_of_nonneg (norm_nonneg _)] using hBu s hs
-          rw [Real.norm_eq_abs]
-          exact (abs_real_inner_le_norm _ _).trans (by
-            rw [mul_comm]; exact mul_le_mul_of_nonneg_right hsu (norm_nonneg _))
+          have hcc : IntegrableOn (fun s ↦ ⟪f s, u_c s⟫_ℝ) (Icc 0 T) volume :=
+            ((lp_l1_of_l2 f).norm.const_mul Bu).mono'
+              ((Lp.memLp f).aestronglyMeasurable.inner
+                (huc_cont.aestronglyMeasurable measurableSet_Icc))
+              ((ae_restrict_mem measurableSet_Icc).mono fun s hs ↦ by
+                have hsu : ‖u_c s‖ ≤ Bu := by
+                  simpa only [abs_of_nonneg (norm_nonneg _)] using hBu s hs
+                rw [Real.norm_eq_abs]
+                exact (abs_real_inner_le_norm _ _).trans (by
+                  rw [mul_comm]; exact mul_le_mul_of_nonneg_right hsu (norm_nonneg _)))
+          exact IntegrableOn.mono_set hcc (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl ht.2))
         have h2 : IntervalIntegrable (fun s ↦ ν * ‖u_c s‖ ^ 2) volume 0 t :=
           ((continuousOn_const.mul (huc_cont.norm.pow 2)).mono
             (by rw [uIcc_of_le ht.1]; exact Icc_subset_Icc le_rfl ht.2)).intervalIntegrable
@@ -1638,155 +1898,41 @@ private lemma galerkin_ns_step_exists (E : EvolutionTriple V H) (B : NavierStoke
         linarith [div_nonneg hsq (by positivity : 0 ≤ 2 * ν)]
     have h_l : IntervalIntegrable (fun s ↦ ⟪f s, u_c s⟫_ℝ) volume 0 t := by
       rw [intervalIntegrable_iff_integrableOn_Ioc_of_le ht.1]
-      refine ((lp_l1_of_l2 f).norm.const_mul Bu).mono'
-        ((Lp.memLp f).aestronglyMeasurable.inner
-          (huc_cont.aestronglyMeasurable measurableSet_Icc)) ?_ |> fun h ↦
-        h.mono_set (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl ht.2))
-      filter_upwards [ae_restrict_mem measurableSet_Icc] with s hs
-      have hsu : ‖u_c s‖ ≤ Bu := by simpa only [abs_of_nonneg (norm_nonneg _)] using hBu s hs
-      rw [Real.norm_eq_abs]
-      exact (abs_real_inner_le_norm _ _).trans (by
-        rw [mul_comm]; exact mul_le_mul_of_nonneg_right hsu (norm_nonneg _))
+      have hcc : IntegrableOn (fun s ↦ ⟪f s, u_c s⟫_ℝ) (Icc 0 T) volume :=
+        ((lp_l1_of_l2 f).norm.const_mul Bu).mono'
+          ((Lp.memLp f).aestronglyMeasurable.inner
+            (huc_cont.aestronglyMeasurable measurableSet_Icc))
+          ((ae_restrict_mem measurableSet_Icc).mono fun s hs ↦ by
+            have hsu : ‖u_c s‖ ≤ Bu := by simpa only [abs_of_nonneg (norm_nonneg _)] using hBu s hs
+            rw [Real.norm_eq_abs]
+            exact (abs_real_inner_le_norm _ _).trans (by
+              rw [mul_comm]; exact mul_le_mul_of_nonneg_right hsu (norm_nonneg _)))
+      exact IntegrableOn.mono_set hcc (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl ht.2))
     have h_u : IntervalIntegrable (fun s ↦ (ν / 2) * ‖u_c s‖ ^ 2) volume 0 t :=
       ((continuousOn_const.mul (huc_cont.norm.pow 2)).mono
         (by rw [uIcc_of_le ht.1]; exact Icc_subset_Icc le_rfl ht.2)).intervalIntegrable
     have h_f : IntervalIntegrable (fun s ↦ (1 / (2 * ν)) * ‖f s‖ ^ 2) volume 0 t := by
       rw [intervalIntegrable_iff_integrableOn_Ioc_of_le ht.1]
-      exact ((lp_sq_int f).const_mul (1 / (2 * ν))).mono_set
+      exact IntegrableOn.mono_set ((lp_sq_int f).const_mul (1 / (2 * ν)))
         (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl ht.2))
     have hm := intervalIntegral.integral_mono_on ht.1 h_l (h_u.add h_f) fun s _ ↦ hyoung s
     rw [intervalIntegral.integral_add h_u h_f, intervalIntegral.integral_const_mul,
       intervalIntegral.integral_const_mul] at hm
     have hp_le : ‖Hm.starProjection u₀‖ ^ 2 ≤ ‖u₀‖ ^ 2 :=
       pow_le_pow_left₀ (norm_nonneg _) (Hm.norm_orthogonalProjectionOnto_apply_le u₀) 2
-    have hrew : (1 / ν) = 2 * (1 / (2 * ν)) := by field_simp [hν.ne']
+    have hrew : 2 * (1 / (2 * ν) * ∫ s in (0 : ℝ)..t, ‖f s‖ ^ 2) =
+        ν⁻¹ * ∫ s in (0 : ℝ)..t, ‖f s‖ ^ 2 := by field_simp [hν.ne']
     linarith
-  have hd_of_mem : ∀ v_t ∈ W, ∃ d : EuclideanSpace ℝ (Fin r), synth d = v_t := fun v_t hv_t ↦ by
-    have hmemH : E.ι v_t ∈ Hm := ⟨v_t, hv_t, rfl⟩
-    refine ⟨b.repr ⟨E.ι v_t, hmemH⟩, E.ι_injective ?_⟩
-    rw [hsynth_apply, map_sum]
-    calc ∑ i : Fin r, E.ι ((b.repr ⟨E.ι v_t, hmemH⟩).ofLp i • v i)
-        = ∑ i : Fin r, (b.repr ⟨E.ι v_t, hmemH⟩ i) • (b i : H) :=
-          Finset.sum_congr rfl fun i _ ↦ by rw [map_smul, hιv i]
-      _ = E.ι v_t := by
-          have := b.sum_repr' ⟨E.ι v_t, hmemH⟩
-          simpa [b.repr_apply_apply] using congrArg Subtype.val this
-  have hrhs_inner : ∀ (d : EuclideanSpace ℝ (Fin r)) (s : ℝ),
-      ⟪rhs s, d⟫_ℝ = ⟪f s, synth d⟫_ℝ - ν * ⟪u_c s, synth d⟫_ℝ - B.form (u_c s) (u_c s) (synth d) :=
-    fun d s ↦ by
-      dsimp only [rhs]
-      rw [inner_sub_left, inner_sub_left, real_inner_smul_left, hadj_inner, hAm_inner, hBm_inner]
-  have hdiff_eq : ∀ (v_t : V), v_t ∈ W → ∀ s ∈ Icc (0 : ℝ) T, ∀ t ∈ Icc (0 : ℝ) T,
-      ⟪E.ι (u_c t), E.ι v_t⟫_ℝ - ⟪E.ι (u_c s), E.ι v_t⟫_ℝ =
-        ∫ r in s..t, (⟪f r, v_t⟫_ℝ - ν * ⟪u_c r, v_t⟫_ℝ - B.form (u_c r) (u_c r) v_t) :=
-    fun v_t hv_t s hs t ht ↦ by
-      obtain ⟨d, hd⟩ := hd_of_mem v_t hv_t
-      let clm : EuclideanSpace ℝ (Fin r) →L[ℝ] ℝ := innerSL ℝ d
-      have hsub : clm (ce t) - clm (ce s) = ∫ r in s..t, clm (rhs r) := by
-        rw [hce_int_eq t ht, hce_int_eq s hs, map_add, map_add, add_sub_add_left_eq_sub,
-          clm.intervalIntegral_comp_comm
-            ((intervalIntegrable_iff_integrableOn_Ioc_of_le ht.1).mpr
-              (hrhs_int.mono_set (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl ht.2)))),
-          clm.intervalIntegral_comp_comm
-            ((intervalIntegrable_iff_integrableOn_Ioc_of_le hs.1).mpr
-              (hrhs_int.mono_set (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl hs.2))))]
-        have hi_st : IntervalIntegrable (fun r ↦ clm (rhs r)) volume s t :=
-          (clm.integrable_comp hrhs_int).mono_set (by
-            intro r hr; rw [Set.mem_uIoc] at hr
-            rcases hr with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;>
-              exact ⟨by linarith [hs.1, ht.1], by linarith [hs.2, ht.2]⟩)
-            |> fun h ↦ by
-              rw [intervalIntegrable_iff]
-              exact (clm.integrable_comp hrhs_int).mono_set (fun r hr ↦ by
-                rw [Set.mem_uIoc] at hr
-                rcases hr with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;>
-                  exact ⟨by linarith [hs.1, ht.1], by linarith [hs.2, ht.2]⟩)
-        have hi_0s : IntervalIntegrable (fun r ↦ clm (rhs r)) volume 0 s :=
-          (intervalIntegrable_iff_integrableOn_Ioc_of_le hs.1).mpr
-            ((clm.integrable_comp hrhs_int).mono_set
-              (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl hs.2)))
-        linarith [intervalIntegral.integral_add_adjacent_intervals hi_0s hi_st]
-      have hl : clm (ce t) - clm (ce s) = ⟪E.ι (u_c t), E.ι v_t⟫_ℝ - ⟪E.ι (u_c s), E.ι v_t⟫_ℝ := by
-        rw [← hd]; change ⟪d, ce t⟫_ℝ - ⟪d, ce s⟫_ℝ = ⟪E.ι (synth (ce t)), E.ι (synth d)⟫_ℝ - _
-        rw [hsynth_inner, hsynth_inner, real_inner_comm (ce t) d, real_inner_comm (ce s) d]
-      rw [← hl, hsub]
-      refine intervalIntegral.integral_congr fun r _ ↦ ?_
-      change ⟪d, rhs r⟫_ℝ = _; rw [real_inner_comm, hrhs_inner d r, hd]
-  have hweak_um : ∀ (v_t : V), v_t ∈ W → ∀ (φ : ℝ → ℝ),
-      ContinuousOn φ (Icc 0 T) →
-      (∀ s ∈ Icc 0 T, HasDerivAt φ (deriv φ s) s) →
-      ContinuousOn (deriv φ) (Icc 0 T) →
-      φ T = 0 →
-      -(∫ s in (0 : ℝ)..T, ⟪E.ι (u_m s), E.ι v_t⟫_ℝ * deriv φ s) +
-        ν * (∫ s in (0 : ℝ)..T, ⟪u_m s, v_t⟫_ℝ * φ s) +
-        (∫ s in (0 : ℝ)..T, B.form (u_m s) (u_m s) v_t * φ s) =
-        φ 0 * ⟪Hm.starProjection u₀, E.ι v_t⟫_ℝ + ∫ s in (0 : ℝ)..T, ⟪f s, v_t⟫_ℝ * φ s :=
-    fun v_t hv_t φ hφ_c hφ_d hφ'_c hφT ↦ by
-      obtain ⟨d, hd⟩ := hd_of_mem v_t hv_t
-      let clm : EuclideanSpace ℝ (Fin r) →L[ℝ] ℝ := innerSL ℝ d
-      have hibp := scalar_ibp_of_integral hT (α₀ := clm c₀)
-        (clm.integrable_comp hrhs_int) hφ_d hφ'_c hφT
-      have h1 : ∀ s ∈ Icc 0 T,
-          clm c₀ + ∫ r in (0 : ℝ)..s, clm (rhs r) = ⟪E.ι (u_c s), E.ι v_t⟫_ℝ := fun s hs ↦ by
-        rw [clm.intervalIntegral_comp_comm
-          ((intervalIntegrable_iff_integrableOn_Ioc_of_le hs.1).mpr
-            (hrhs_int.mono_set (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl hs.2)))),
-          ← map_add, ← hce_int_eq s hs, ← hd]
-        change ⟪d, ce s⟫_ℝ = ⟪E.ι (synth (ce s)), E.ι (synth d)⟫_ℝ
-        rw [hsynth_inner, real_inner_comm]
-      have h2 : clm c₀ = ⟪Hm.starProjection u₀, E.ι v_t⟫_ℝ := by
-        change ⟪d, c₀⟫_ℝ = _; rw [← hιc₀, ← hd, hsynth_inner, real_inner_comm]
-      have hL : ∫ s in (0 : ℝ)..T, ⟪E.ι (u_m s), E.ι v_t⟫_ℝ * deriv φ s =
-          ∫ s in (0 : ℝ)..T, (clm c₀ + ∫ r in (0 : ℝ)..s, clm (rhs r)) * deriv φ s := by
-        rw [intervalIntegral.integral_of_le hT, intervalIntegral.integral_of_le hT,
-          ← MeasureTheory.integral_Icc_eq_integral_Ioc,
-          ← MeasureTheory.integral_Icc_eq_integral_Ioc]
-        refine integral_congr_ae ?_
-        filter_upwards [hum_mem.coeFn_toLp, ae_restrict_mem measurableSet_Icc] with s hs hsI
-        rw [hs, h1 s hsI]
-      obtain ⟨Bφ, _, hBφ⟩ := cont_bound_Icc hφ_c
-      have hif : IntervalIntegrable (fun s ↦ ⟪f s, v_t⟫_ℝ * φ s) volume 0 T := by
-        rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hT]
-        exact (((lp_l1_of_l2 f).norm.const_mul (‖v_t‖ * Bφ)).mono'
-          (((Lp.memLp f).aestronglyMeasurable.inner aestronglyMeasurable_const).mul
-            (hφ_c.aestronglyMeasurable measurableSet_Icc))
-          ((ae_restrict_mem measurableSet_Icc).mono fun s hs ↦ by
-            rw [norm_mul, Real.norm_eq_abs]
-            exact (mul_le_mul (abs_real_inner_le_norm _ _) (hBφ s hs)
-              (abs_nonneg _) (by positivity)).trans_eq (by ring))).mono_set Ioc_subset_Icc_self
-      have hiν : IntervalIntegrable (fun s ↦ ν * (⟪u_c s, v_t⟫_ℝ * φ s)) volume 0 T :=
-        ((continuousOn_const.mul ((huc_cont.inner continuousOn_const).mul hφ_c)).mono
-          (by rw [uIcc_of_le hT])).intervalIntegrable
-      have hiB : IntervalIntegrable (fun s ↦ B.form (u_c s) (u_c s) v_t * φ s) volume 0 T :=
-        ((((B.form.continuous.comp_continuousOn huc_cont).clm_apply huc_cont).clm_apply
-            continuousOn_const).mul hφ_c |>.mono (by rw [uIcc_of_le hT])).intervalIntegrable
-      have hR : ∫ s in (0 : ℝ)..T, clm (rhs s) * φ s =
-          (∫ s in (0 : ℝ)..T, ⟪f s, v_t⟫_ℝ * φ s) -
-          ν * (∫ s in (0 : ℝ)..T, ⟪u_c s, v_t⟫_ℝ * φ s) -
-          (∫ s in (0 : ℝ)..T, B.form (u_c s) (u_c s) v_t * φ s) := by
-        rw [← intervalIntegral.integral_const_mul, ← intervalIntegral.integral_sub hif hiν,
-          ← intervalIntegral.integral_sub (hif.sub hiν) hiB]
-        refine intervalIntegral.integral_congr fun s _ ↦ ?_
-        change ⟪d, rhs s⟫_ℝ * φ s = _
-        rw [real_inner_comm, hrhs_inner d s, hd]; ring
-      have heq_ν : ∫ s in (0 : ℝ)..T, ⟪u_m s, v_t⟫_ℝ * φ s =
-          ∫ s in (0 : ℝ)..T, ⟪u_c s, v_t⟫_ℝ * φ s := by
-        rw [intervalIntegral.integral_of_le hT, intervalIntegral.integral_of_le hT,
-          ← MeasureTheory.integral_Icc_eq_integral_Ioc,
-          ← MeasureTheory.integral_Icc_eq_integral_Ioc]
-        refine integral_congr_ae ?_
-        filter_upwards [hum_mem.coeFn_toLp] with s hs; rw [hs]
-      have heq_B : ∫ s in (0 : ℝ)..T, B.form (u_m s) (u_m s) v_t * φ s =
-          ∫ s in (0 : ℝ)..T, B.form (u_c s) (u_c s) v_t * φ s := by
-        rw [intervalIntegral.integral_of_le hT, intervalIntegral.integral_of_le hT,
-          ← MeasureTheory.integral_Icc_eq_integral_Ioc,
-          ← MeasureTheory.integral_Icc_eq_integral_Ioc]
-        refine integral_congr_ae ?_
-        filter_upwards [hum_mem.coeFn_toLp] with s hs; rw [hs]
-      rw [hL, hibp, h2, hR, heq_ν, heq_B]; ring
+  have hdiff_eq := galerkin_ns_diff_of_ode E B f W synth Am Bm adj c₀
+    hsynth_inner hAm_inner hBm_inner hadj_inner hd_of_mem ce hce_cont hce_int_eq
+  have hweak_um := galerkin_ns_weak_eq_of_ode E B hT u₀ f W Hm synth Am Bm adj c₀
+    hsynth_inner hAm_inner hBm_inner hadj_inner hd_of_mem hιc₀ ce hce_cont u_m hum_mem.coeFn_toLp
+    hce_int_eq
   refine ⟨u_m, u_c, huc_cont, hum_mem.coeFn_toLp, ?_, hapriori, henergy_eq, hdiff_eq, hweak_um⟩
   simpa only [u_c, ce, le_rfl, hT, mem_Icc, and_self, ↓reduceDIte, hcm0] using hιc₀
 
+set_option maxHeartbeats 800000 in
+-- Full infinite-dimensional Galerkin compactness + weak limit + energy inequality proof
 /-- **Infinite-dimensional 2D Leray–Hopf weak solution existence theorem
 (Temam 1997, Chapter III, Theorem 3.1):**
 On ANY separable Gelfand triple `E : EvolutionTriple V H` with compact embedding
@@ -1849,7 +1995,7 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
           φ 0 * ⟪(Hm m).starProjection u₀, E.ι v⟫_ℝ + ∫ s in (0 : ℝ)..T, ⟪f s, v⟫_ℝ * φ s) :=
     fun m ↦ by
       have := hW_fd m
-      exact galerkin_ns_step_exists E B hν hT.le hCL u₀ f (W m)
+      exact galerkin_ns_step_exists E B hν hT.le u₀ f (W m) (Hm m) rfl
   choose um uc huc_c hum_ae huc0 hapr hEeq hdiff hweak using hgal
   let E_T : ℝ := ‖u₀‖ ^ 2 + ν⁻¹ * ∫ s in (0 : ℝ)..T, ‖f s‖ ^ 2
   have hET_nn : 0 ≤ E_T := add_nonneg (sq_nonneg _)
@@ -1861,10 +2007,12 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
     have hft : ∫ s in (0 : ℝ)..t, ‖f s‖ ^ 2 ≤ ∫ s in (0 : ℝ)..T, ‖f s‖ ^ 2 := by
       have h1 : IntervalIntegrable (fun s ↦ ‖f s‖ ^ 2) volume 0 t :=
         (intervalIntegrable_iff_integrableOn_Ioc_of_le ht.1).mpr
-          ((lp_sq_int f).mono_set (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl ht.2)))
+          (IntegrableOn.mono_set (lp_sq_int f)
+            (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl ht.2)))
       have h2 : IntervalIntegrable (fun s ↦ ‖f s‖ ^ 2) volume t T :=
         (intervalIntegrable_iff_integrableOn_Ioc_of_le ht.2).mpr
-          ((lp_sq_int f).mono_set (Ioc_subset_Icc_self.trans (Icc_subset_Icc ht.1 le_rfl)))
+          (IntegrableOn.mono_set (lp_sq_int f)
+            (Ioc_subset_Icc_self.trans (Icc_subset_Icc ht.1 le_rfl)))
       linarith [intervalIntegral.integral_add_adjacent_intervals h1 h2,
         intervalIntegral.integral_nonneg (μ := volume) ht.2 (f := fun s ↦ ‖f s‖ ^ 2)
           fun _ _ ↦ sq_nonneg _]
@@ -1930,81 +2078,58 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
                 B.form (uc (idx₁ m) r) (uc (idx₁ m) r) (w k)|
             ≤ |⟪f r, w k⟫_ℝ| + |ν * ⟪uc (idx₁ m) r, w k⟫_ℝ| +
                 |B.form (uc (idx₁ m) r) (uc (idx₁ m) r) (w k)| :=
-              (abs_sub _ _).trans (add_le_add_right (abs_sub _ _) _)
+              (abs_sub _ _).trans (add_le_add (abs_sub _ _) le_rfl)
           _ ≤ ‖w k‖ * (‖f r‖ + (ν + C_L * Real.sqrt E_T) * ‖uc (idx₁ m) r‖) := by linarith
       have hi_f : IntegrableOn (fun r ↦ ‖f r‖) (Icc a.1 b.1) volume :=
-        (lp_l1_of_l2 f).norm.mono_set (Icc_subset_Icc a.2.1 b.2.2)
+        IntegrableOn.mono_set (lp_l1_of_l2 f).norm (Icc_subset_Icc a.2.1 b.2.2)
       have hi_u : IntegrableOn (fun r ↦ ‖uc (idx₁ m) r‖) (Icc a.1 b.1) volume :=
         ((huc_c (idx₁ m)).norm.mono (Icc_subset_Icc a.2.1 b.2.2)).integrableOn_Icc
       have hi_l : IntegrableOn (fun r ↦
           |⟪f r, w k⟫_ℝ - ν * ⟪uc (idx₁ m) r, w k⟫_ℝ -
             B.form (uc (idx₁ m) r) (uc (idx₁ m) r) (w k)|) (Icc a.1 b.1) volume :=
         ((hi_f.add (hi_u.const_mul (ν + C_L * Real.sqrt E_T))).const_mul ‖w k‖).mono'
-          ((((((Lp.memLp f).aestronglyMeasurable.mono_set (Icc_subset_Icc a.2.1 b.2.2)).inner
-              aestronglyMeasurable_const).sub
-            (aestronglyMeasurable_const.mul
-              (((huc_c (idx₁ m)).mono (Icc_subset_Icc a.2.1 b.2.2)).aestronglyMeasurable
-                measurableSet_Icc |>.inner aestronglyMeasurable_const))).sub
-            ((((B.form.continuous.comp_continuousOn (huc_c (idx₁ m))).clm_apply
-                (huc_c (idx₁ m))).clm_apply continuousOn_const).mono
-              (Icc_subset_Icc a.2.1 b.2.2) |>.aestronglyMeasurable measurableSet_Icc)).abs)
+          (continuous_abs.comp_aestronglyMeasurable
+            ((((((Lp.memLp f).aestronglyMeasurable.mono_set (Icc_subset_Icc a.2.1 b.2.2)).inner
+                aestronglyMeasurable_const).sub
+              (aestronglyMeasurable_const.mul
+                (((huc_c (idx₁ m)).mono (Icc_subset_Icc a.2.1 b.2.2)).aestronglyMeasurable
+                  measurableSet_Icc |>.inner aestronglyMeasurable_const))).sub
+              ((((B.form.continuous.comp_continuousOn (huc_c (idx₁ m))).clm_apply
+                  (huc_c (idx₁ m))).clm_apply continuousOn_const).mono
+                (Icc_subset_Icc a.2.1 b.2.2) |>.aestronglyMeasurable measurableSet_Icc))))
           ((ae_restrict_mem measurableSet_Icc).mono fun r hr ↦ by
             rw [Real.norm_eq_abs, abs_abs]; exact hdom_pt r hr)
       have hsub_cs : ∀ (z : ℝ → ℝ), AEStronglyMeasurable z (volume.restrict (Icc a.1 b.1)) →
           IntegrableOn (fun r ↦ z r ^ 2) (Icc a.1 b.1) volume →
           ∫ r in Icc a.1 b.1, |z r| ≤
             Real.sqrt (b.1 - a.1) * Real.sqrt (∫ r in Icc a.1 b.1, z r ^ 2) := fun z hz hz2 ↦ by
+        have hmp : MeasurePreserving (fun r : ℝ ↦ a.1 + r)
+            (volume.restrict (Icc 0 (b.1 - a.1))) (volume.restrict (Icc a.1 b.1)) := by
+          have hm := measurePreserving_add_left (volume : Measure ℝ) a.1
+          have hpre : (fun r : ℝ ↦ a.1 + r) ⁻¹' Icc a.1 b.1 = Icc 0 (b.1 - a.1) := by
+            ext r; simp only [mem_preimage, mem_Icc]
+            exact ⟨fun ⟨h1, h2⟩ ↦ ⟨by linarith, by linarith⟩,
+              fun ⟨h1, h2⟩ ↦ ⟨by linarith, by linarith⟩⟩
+          have hadd_m : Measurable (fun r : ℝ ↦ a.1 + r) := measurable_const.add measurable_id
+          refine ⟨hadd_m, ?_⟩
+          ext S hS
+          rw [Measure.map_apply hadd_m hS,
+            Measure.restrict_apply (hS.preimage hadd_m),
+            Measure.restrict_apply hS,
+            show (fun r : ℝ ↦ a.1 + r) ⁻¹' S ∩ Icc 0 (b.1 - a.1) =
+              (fun r : ℝ ↦ a.1 + r) ⁻¹' (S ∩ Icc a.1 b.1) by rw [preimage_inter, hpre],
+            ← Measure.map_apply hadd_m (hS.inter measurableSet_Icc),
+            hm.map_eq]
         have hcomp := lp_cs_interval (sub_nonneg.mpr hab) (f := fun _ ↦ (1 : ℝ))
           (g := fun r ↦ z (a.1 + r)) aestronglyMeasurable_const
-          (by
-            have hmp : MeasurePreserving (fun r : ℝ ↦ a.1 + r)
-                (volume.restrict (Icc 0 (b.1 - a.1))) (volume.restrict (Icc a.1 b.1)) := by
-              have hm := Measure.measurePreserving_add_left (volume : Measure ℝ) a.1
-              have hpre : (fun r : ℝ ↦ a.1 + r) ⁻¹' Icc a.1 b.1 = Icc 0 (b.1 - a.1) := by
-                ext r; simp only [mem_preimage, mem_Icc]
-                exact ⟨fun ⟨h1, h2⟩ ↦ ⟨by linarith, by linarith⟩,
-                  fun ⟨h1, h2⟩ ↦ ⟨by linarith, by linarith⟩⟩
-              refine ⟨measurable_const.add measurable_id, ?_⟩
-              ext S hS
-              rw [Measure.map_apply (measurable_const.add measurable_id) hS,
-                Measure.restrict_apply (hS.preimage (measurable_const.add measurable_id)),
-                Measure.restrict_apply hS,
-                show (fun r : ℝ ↦ a.1 + r) ⁻¹' S ∩ Icc 0 (b.1 - a.1) =
-                  (fun r : ℝ ↦ a.1 + r) ⁻¹' (S ∩ Icc a.1 b.1) by rw [preimage_inter, hpre],
-                ← Measure.map_apply (measurable_const.add measurable_id)
-                  (hS.inter measurableSet_Icc),
-                hm.map_eq]
-            exact hz.comp_quasiMeasurePreserving hmp.quasiMeasurePreserving)
+          (hz.comp_quasiMeasurePreserving hmp.quasiMeasurePreserving)
           (integrableOn_const (hs := measure_Icc_lt_top.ne))
-          (by
-            have hmp : MeasurePreserving (fun r : ℝ ↦ a.1 + r)
-                (volume.restrict (Icc 0 (b.1 - a.1))) (volume.restrict (Icc a.1 b.1)) := by
-              have hm := Measure.measurePreserving_add_left (volume : Measure ℝ) a.1
-              have hpre : (fun r : ℝ ↦ a.1 + r) ⁻¹' Icc a.1 b.1 = Icc 0 (b.1 - a.1) := by
-                ext r; simp only [mem_preimage, mem_Icc]
-                exact ⟨fun ⟨h1, h2⟩ ↦ ⟨by linarith, by linarith⟩,
-                  fun ⟨h1, h2⟩ ↦ ⟨by linarith, by linarith⟩⟩
-              refine ⟨measurable_const.add measurable_id, ?_⟩
-              ext S hS
-              rw [Measure.map_apply (measurable_const.add measurable_id) hS,
-                Measure.restrict_apply (hS.preimage (measurable_const.add measurable_id)),
-                Measure.restrict_apply hS,
-                show (fun r : ℝ ↦ a.1 + r) ⁻¹' S ∩ Icc 0 (b.1 - a.1) =
-                  (fun r : ℝ ↦ a.1 + r) ⁻¹' (S ∩ Icc a.1 b.1) by rw [preimage_inter, hpre],
-                ← Measure.map_apply (measurable_const.add measurable_id)
-                  (hS.inter measurableSet_Icc),
-                hm.map_eq]
-            exact hz2.comp_measurePreserving hmp)
+          (hmp.integrable_comp_of_integrable hz2)
         have hshift1 : ∫ r in (0 : ℝ)..(b.1 - a.1), |z (a.1 + r)| =
             ∫ r in Icc a.1 b.1, |z r| := by
-          rw [intervalIntegral.integral_of_le (sub_nonneg.mpr hab),
-            ← MeasureTheory.integral_Icc_eq_integral_Ioc,
-            show ∫ r in Icc 0 (b.1 - a.1), |z (a.1 + r)| = ∫ r in a.1..b.1, |z r| by
-              rw [← intervalIntegral.integral_of_le (sub_nonneg.mpr hab),
-                ← MeasureTheory.integral_Icc_eq_integral_Ioc,
-                intervalIntegral.integral_of_le (sub_nonneg.mpr hab)]
-              simp [intervalIntegral.integral_comp_add_left],
-            intervalIntegral.integral_of_le hab, ← MeasureTheory.integral_Icc_eq_integral_Ioc]
+          rw [intervalIntegral.integral_comp_add_left (f := fun r ↦ |z r|) a.1,
+            add_zero, add_sub_cancel, intervalIntegral.integral_of_le hab,
+            ← MeasureTheory.integral_Icc_eq_integral_Ioc]
         have hshift2 : ∫ r in (0 : ℝ)..(b.1 - a.1), z (a.1 + r) ^ 2 =
             ∫ r in Icc a.1 b.1, z r ^ 2 := by
           rw [intervalIntegral.integral_comp_add_left (f := fun r ↦ z r ^ 2) a.1,
@@ -2015,7 +2140,7 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
       have hf_ab : ∫ r in Icc a.1 b.1, ‖f r‖ ≤ Real.sqrt (b.1 - a.1) * ‖f‖ := by
         have h1 := hsub_cs (fun r ↦ ‖f r‖)
           ((Lp.memLp f).aestronglyMeasurable.norm.mono_set (Icc_subset_Icc a.2.1 b.2.2))
-          ((lp_sq_int f).mono_set (Icc_subset_Icc a.2.1 b.2.2))
+          (IntegrableOn.mono_set (lp_sq_int f) (Icc_subset_Icc a.2.1 b.2.2))
         simp only [abs_norm] at h1
         have h2 : ∫ r in Icc a.1 b.1, ‖f r‖ ^ 2 ≤ ‖f‖ ^ 2 := by
           rw [lp_norm_sq_eq_interval hT.le f, intervalIntegral.integral_of_le hT.le,
@@ -2066,15 +2191,17 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
         _ = C_eq * ‖w k‖ * Real.sqrt (b.1 - a.1) := by dsimp only [C_eq]; ring
     rcases le_total s.1 t.1 with hst | hts
     · rw [abs_of_nonneg (sub_nonneg.mpr hst)]; exact hsub_le s t hst
-    · rw [abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr hts), abs_sub_comm]
+    · rw [abs_sub_comm (hproj k m t) (hproj k m s), abs_sub_comm t.1 s.1,
+        abs_of_nonneg (sub_nonneg.mpr hts)]
       exact hsub_le t s hts
   have hproj_eq : ∀ k, Equicontinuous (fun m ↦ ⇑(hproj k m)) := fun k t ↦ by
     rw [Metric.equicontinuousAt_iff]
     intro ε hε
     let K_k : ℝ := C_eq * ‖w k‖ + 1
-    have hK_k_pos : 0 < K_k := by dsimp only [K_k]; positivity
+    have hK_k_pos : 0 < K_k :=
+      add_pos_of_nonneg_of_pos (mul_nonneg hC_eq_nn (norm_nonneg _)) one_pos
     let δ₀ : ℝ := (ε / K_k) ^ 2
-    have hδ₀_pos : 0 < δ₀ := by positivity
+    have hδ₀_pos : 0 < δ₀ := sq_pos_of_pos (div_pos hε hK_k_pos)
     -- finitely many indices `m` with `idx₁ m ≤ k` are each continuous at `t`.
     have hcont_fin : ∀ m ∈ Finset.range (k + 1),
         ∃ δ > 0, ∀ s : Icc (0 : ℝ) T, dist s t < δ → dist (hproj k m s) (hproj k m t) < ε :=
@@ -2110,9 +2237,10 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
       exact this _ ⟨m, hm⟩ (Finset.mem_attach _ _)
     refine ⟨δ, hδ_pos, fun s hs m ↦ ?_⟩
     by_cases hm : m < k + 1
-    · exact hδf m (Finset.mem_range.mpr hm) s (hs.trans_le (hδ_le_f m (Finset.mem_range.mpr hm)))
-    · have hkm : k < idx₁ m := (Nat.lt_succ_iff.mpr (Nat.le_of_not_lt hm)).trans_le (hidx₁.id_le m)
-      rw [Real.dist_eq, abs_sub_comm]
+    · rw [dist_comm]
+      exact hδf m (Finset.mem_range.mpr hm) s (hs.trans_le (hδ_le_f m (Finset.mem_range.mpr hm)))
+    · have hkm : k < idx₁ m := (Nat.lt_of_succ_le (Nat.le_of_not_lt hm)).trans_le (hidx₁.id_le m)
+      rw [Real.dist_eq]
       have h1 := hproj_holder k m hkm s t
       have hs_lt : |t.1 - s.1| < δ₀ := by
         rw [Subtype.dist_eq, Real.dist_eq, abs_sub_comm] at hs
@@ -2129,7 +2257,8 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
   obtain ⟨idx₂, hlim_c, hidx₂, hdiag⟩ := diagonal_subseq_continuous hproj hproj_bd hproj_eq
   let idx : ℕ → ℕ := idx₁ ∘ idx₂
   have hidx : StrictMono idx := hidx₁.comp hidx₂
-  have hweak : Tendsto (fun n ↦ toWeakSpace ℝ (um (idx n))) atTop (𝓝 (toWeakSpace ℝ u)) :=
+  have hweak_sub : Tendsto (fun n ↦ toWeakSpace ℝ (Lp V 2 μT) (um (idx n))) atTop
+      (𝓝 (toWeakSpace ℝ (Lp V 2 μT) u)) :=
     hweak₁.comp hidx₂.tendsto_atTop
   -- Step 3: Construct weakly continuous `u_tilde : [0, T] → H` via uniform convergence of inner
   -- products against dense `E.ι (range w)` + Riesz representation.
@@ -2190,7 +2319,7 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
             mul_le_mul_of_nonneg_right hnb (norm_nonneg _)
         _ < (2 * (Real.sqrt E_T + 1)) * (ε / (3 * (Real.sqrt E_T + 1))) :=
             mul_lt_mul_of_pos_left hy_wk (by positivity)
-        _ = 2 * ε / 3 := by field_simp [show Real.sqrt E_T + 1 ≠ 0 by positivity]; ring
+        _ = 2 * ε / 3 := by field_simp [show Real.sqrt E_T + 1 ≠ 0 by positivity]
     have hsplit : ⟪E.ι (uc (idx m) t), y⟫_ℝ - ⟪E.ι (uc (idx n) t), y⟫_ℝ =
         ⟪E.ι (uc (idx m) t) - E.ι (uc (idx n) t), y - E.ι (w k)⟫_ℝ +
         (⟪E.ι (uc (idx m) t), E.ι (w k)⟫_ℝ - ⟪E.ι (uc (idx n) t), E.ι (w k)⟫_ℝ) := by
@@ -2248,7 +2377,7 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
               exact (hN n hn m hm t ht).le)
       linarith
   have hu_tilde_cont : ∀ y : H, ContinuousOn (fun t ↦ ⟪u_tilde t, y⟫_ℝ) (Icc 0 T) := fun y ↦
-    (hu_tilde_unif y).continuousOn (Eventually.of_forall fun n ↦
+    (hu_tilde_unif y).continuousOn (Frequently.of_forall fun n ↦
       (E.ι.continuous.comp_continuousOn (huc_c (idx n))).inner continuousOn_const)
   have hu_tilde_norm : ∀ t ∈ Icc (0 : ℝ) T, ‖u_tilde t‖ ^ 2 ≤ E_T := fun t ht ↦ by
     have h1 : ‖u_tilde t‖ ≤ Real.sqrt E_T := by
@@ -2334,7 +2463,7 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
         exact le_of_sq_le_sq hsq (mul_nonneg (norm_nonneg _) (norm_nonneg _))
   have hcauchy_H : CauchySeq (fun n ↦ ιLp (um (idx n))) :=
     Metric.cauchySeq_iff.mpr fun ε hε ↦ by
-      let δ : ℝ := ε / (4 * (M₀ + 1))
+      let δ : ℝ := ε / (8 * (M₀ + 1))
       have hδ_pos : 0 < δ := by positivity
       obtain ⟨N_ehr, C_ehr, hC_ehr, hEhr⟩ := finite_proj_ehrling E hi hw_dense hδ_pos
       have hsum_unif : ∀ k ∈ Finset.range N_ehr,
@@ -2390,7 +2519,11 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
         have hmono := integral_mono_ae hi_l
           ((hi_u.const_mul (2 * δ ^ 2)).add (integrableOn_const (hs := measure_Icc_lt_top.ne)))
           ((ae_restrict_mem measurableSet_Icc).mono hpt)
-        rw [integral_add (hi_u.const_mul _) (integrableOn_const (hs := measure_Icc_lt_top.ne)),
+        dsimp only [Pi.add_apply] at hmono
+        rw [integral_add
+            (f := fun s ↦ 2 * δ ^ 2 * ‖uc (idx m) s - uc (idx n) s‖ ^ 2)
+            (g := fun _ ↦ 2 * (C_ehr * (N_ehr : ℝ) * η) ^ 2)
+            (hi_u.const_mul _) (integrableOn_const (hs := measure_Icc_lt_top.ne)),
           integral_const_mul, setIntegral_const,
           show (volume.real (Icc (0 : ℝ) T)) = T by
             simp [Measure.real, Real.volume_Icc, hT.le], smul_eq_mul] at hmono
@@ -2407,9 +2540,9 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
           exact pow_le_pow_left₀ (norm_nonneg _)
             ((norm_sub_le _ _).trans (by linarith [hV_bd (idx m), hV_bd (idx n)])) 2
         have ht1 : 2 * δ ^ 2 * (2 * M₀) ^ 2 ≤ ε ^ 2 / 8 := by
-          have hdM : δ * (2 * M₀) ≤ ε / 2 := by
+          have hdM : δ * (2 * M₀) ≤ ε / 4 := by
             dsimp only [δ]
-            have : ε / (4 * (M₀ + 1)) * (2 * M₀) ≤ ε / (4 * (M₀ + 1)) * (2 * (M₀ + 1)) :=
+            have : ε / (8 * (M₀ + 1)) * (2 * M₀) ≤ ε / (8 * (M₀ + 1)) * (2 * (M₀ + 1)) :=
               mul_le_mul_of_nonneg_left (by linarith) (by positivity)
             exact this.trans_eq (by field_simp [show M₀ + 1 ≠ 0 by positivity]; ring)
           have := pow_le_pow_left₀ (by positivity) hdM 2
@@ -2443,7 +2576,7 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
     have hweak_ι : ∀ ℓ : StrongDual ℝ (Lp H 2 μT),
         Tendsto (fun n ↦ ℓ (ιLp (um (idx n)))) atTop (𝓝 (ℓ (ιLp u))) := fun ℓ ↦
       ((WeakBilin.eval_continuous (topDualPairing ℝ (Lp V 2 μT)).flip (ℓ.comp ιLp)).tendsto _).comp
-        hweak
+        hweak_sub
     have hstrong_ι : ∀ ℓ : StrongDual ℝ (Lp H 2 μT),
         Tendsto (fun n ↦ ℓ (ιLp (um (idx n)))) atTop (𝓝 (ℓ w_H)) := fun ℓ ↦
       (ℓ.continuous.tendsto w_H).comp hw_H
@@ -2491,15 +2624,16 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
     have heq : ∀ y : H, ⟪u_tilde s - E.ι (u s), y⟫_ℝ = 0 := fun y ↦ by
       rw [inner_sub_left, sub_eq_zero]
       have h1 := (hu_tilde_weak s hs y).comp hψ.tendsto_atTop
-      have h2 := (htend.inner tendsto_const_nhds (y := y))
-      simp_rw [hk, hu] at h2
+      change Tendsto (fun k ↦ ⟪E.ι (uc (idx (ψ k)) s), y⟫_ℝ) atTop (𝓝 ⟪u_tilde s, y⟫_ℝ) at h1
+      have h2 : Tendsto (fun k ↦ ⟪E.ι (uc (idx (ψ k)) s), y⟫_ℝ) atTop (𝓝 ⟪E.ι (u s), y⟫_ℝ) := by
+        simpa only [hk, hu] using (htend.inner tendsto_const_nhds (y := y))
       exact tendsto_nhds_unique h1 h2
     exact sub_eq_zero.mp (inner_self_eq_zero.mp (heq _))
   -- Step 6: Pass to the limit in the weak formulation for all `v ∈ V` and `φ ∈ C¹([0, T])`.
   have hV_lim : ‖u‖ ≤ M₀ := by
     have hsq : ‖u‖ ^ 2 ≤ M₀ ^ 2 := by
       rw [lp_norm_sq_eq_interval hT.le u]
-      refine leray_energy_lsc_L2 hT.le ⟨hT.le, le_rfl⟩ (fun n ↦ ?_) hweak
+      refine leray_energy_lsc_L2 hT.le ⟨hT.le, le_rfl⟩ (fun n ↦ ?_) hweak_sub
       rw [← lp_norm_sq_eq_interval hT.le (um (idx n))]
       exact pow_le_pow_left₀ (norm_nonneg _) (hV_bd (idx n)) 2
     nlinarith [norm_nonneg u, hM₀_nn]
@@ -2527,15 +2661,16 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
               have hi : ∀ y : Lp V 2 μT,
                   IntervalIntegrable (fun s ↦ ⟪E.ι (y s), E.ι z⟫_ℝ * deriv φ s) volume 0 T :=
                 fun y ↦ (intervalIntegrable_iff_integrableOn_Ioc_of_le hT.le).mpr
-                  ((((lp_l1_of_l2 y).norm.const_mul (‖E.ι‖ * ‖E.ι z‖ * Bd)).mono'
-                    (((E.ι.continuous.comp_aestronglyMeasurable
-                      (Lp.memLp y).aestronglyMeasurable).inner aestronglyMeasurable_const).mul
-                      (hφ'_c.aestronglyMeasurable measurableSet_Icc))
-                    ((ae_restrict_mem measurableSet_Icc).mono fun s hs ↦ by
-                      rw [norm_mul, Real.norm_eq_abs]
-                      exact (mul_le_mul ((abs_real_inner_le_norm _ _).trans
-                        (mul_le_mul_of_nonneg_right (E.ι.le_opNorm _) (norm_nonneg _)))
-                        (hBd s hs) (abs_nonneg _) (by positivity)).trans_eq (by ring))).mono_set
+                  (IntegrableOn.mono_set
+                    (((lp_l1_of_l2 y).norm.const_mul (‖E.ι‖ * ‖E.ι z‖ * Bd)).mono'
+                      (((E.ι.continuous.comp_aestronglyMeasurable
+                        (Lp.memLp y).aestronglyMeasurable).inner aestronglyMeasurable_const).mul
+                        (hφ'_c.aestronglyMeasurable measurableSet_Icc))
+                      ((ae_restrict_mem measurableSet_Icc).mono fun s hs ↦ by
+                        rw [norm_mul, Real.norm_eq_abs]
+                        exact (mul_le_mul ((abs_real_inner_le_norm _ _).trans
+                          (mul_le_mul_of_nonneg_right (E.ι.le_opNorm _) (norm_nonneg _)))
+                          (hBd s hs) (abs_nonneg _) (by positivity)).trans_eq (by ring)))
                     Ioc_subset_Icc_self)
               rw [← intervalIntegral.integral_add (hi y₁) (hi y₂),
                 intervalIntegral.integral_of_le hT.le, intervalIntegral.integral_of_le hT.le,
@@ -2553,9 +2688,9 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
               filter_upwards [Lp.coeFn_smul r y] with s hs
               rw [hs, Pi.smul_apply, map_smul, real_inner_smul_left]; ring }
           (‖E.ι‖ * ‖E.ι z‖ * Bd * Real.sqrt T) fun y ↦ by
-            have hle := (intervalIntegral.norm_integral_le_integral_norm hT.le).trans <|
-              intervalIntegral.integral_mono_on_ae hT.le
-                (((intervalIntegrable_iff_integrableOn_Ioc_of_le hT.le).mpr
+            have hi_y : IntervalIntegrable (fun s ↦ ⟪E.ι (y s), E.ι z⟫_ℝ * deriv φ s) volume 0 T :=
+              (intervalIntegrable_iff_integrableOn_Ioc_of_le hT.le).mpr
+                (IntegrableOn.mono_set
                   (((lp_l1_of_l2 y).norm.const_mul (‖E.ι‖ * ‖E.ι z‖ * Bd)).mono'
                     (((E.ι.continuous.comp_aestronglyMeasurable
                       (Lp.memLp y).aestronglyMeasurable).inner aestronglyMeasurable_const).mul
@@ -2564,13 +2699,15 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
                       rw [norm_mul, Real.norm_eq_abs]
                       exact (mul_le_mul ((abs_real_inner_le_norm _ _).trans
                         (mul_le_mul_of_nonneg_right (E.ι.le_opNorm _) (norm_nonneg _)))
-                        (hBd s hs) (abs_nonneg _) (by positivity)).trans_eq (by ring))).mono_set
-                    Ioc_subset_Icc_self)).norm)
+                        (hBd s hs) (abs_nonneg _) (by positivity)).trans_eq (by ring)))
+                  Ioc_subset_Icc_self)
+            have hle := (intervalIntegral.norm_integral_le_integral_norm hT.le).trans <|
+              intervalIntegral.integral_mono_ae_restrict hT.le hi_y.norm
                 (((intervalIntegrable_iff_integrableOn_Ioc_of_le hT.le).mpr
-                  ((lp_l1_of_l2 y).norm.mono_set Ioc_subset_Icc_self)).const_mul
+                  (IntegrableOn.mono_set (lp_l1_of_l2 y).norm Ioc_subset_Icc_self)).const_mul
                   (‖E.ι‖ * ‖E.ι z‖ * Bd))
                 ((ae_restrict_mem measurableSet_Icc).mono fun s hs ↦ by
-                  rw [norm_mul, Real.norm_eq_abs]
+                  dsimp only; rw [norm_mul, Real.norm_eq_abs]
                   exact (mul_le_mul ((abs_real_inner_le_norm _ _).trans
                     (mul_le_mul_of_nonneg_right (E.ι.le_opNorm _) (norm_nonneg _)))
                     (hBd s hs) (abs_nonneg _) (by positivity)).trans_eq (by ring))
@@ -2587,13 +2724,14 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
               have hi : ∀ y : Lp V 2 μT,
                   IntervalIntegrable (fun s ↦ ⟪y s, z⟫_ℝ * φ s) volume 0 T :=
                 fun y ↦ (intervalIntegrable_iff_integrableOn_Ioc_of_le hT.le).mpr
-                  ((((lp_l1_of_l2 y).norm.const_mul (‖z‖ * Bφ)).mono'
-                    (((Lp.memLp y).aestronglyMeasurable.inner aestronglyMeasurable_const).mul
-                      (hφ_c.aestronglyMeasurable measurableSet_Icc))
-                    ((ae_restrict_mem measurableSet_Icc).mono fun s hs ↦ by
-                      rw [norm_mul, Real.norm_eq_abs]
-                      exact (mul_le_mul (abs_real_inner_le_norm _ _) (hBφ s hs)
-                        (abs_nonneg _) (by positivity)).trans_eq (by ring))).mono_set
+                  (IntegrableOn.mono_set
+                    (((lp_l1_of_l2 y).norm.const_mul (‖z‖ * Bφ)).mono'
+                      (((Lp.memLp y).aestronglyMeasurable.inner aestronglyMeasurable_const).mul
+                        (hφ_c.aestronglyMeasurable measurableSet_Icc))
+                      ((ae_restrict_mem measurableSet_Icc).mono fun s hs ↦ by
+                        rw [norm_mul, Real.norm_eq_abs]
+                        exact (mul_le_mul (abs_real_inner_le_norm _ _) (hBφ s hs)
+                          (abs_nonneg _) (by positivity)).trans_eq (by ring)))
                     Ioc_subset_Icc_self)
               rw [← intervalIntegral.integral_add (hi y₁) (hi y₂),
                 intervalIntegral.integral_of_le hT.le, intervalIntegral.integral_of_le hT.le,
@@ -2611,21 +2749,24 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
               filter_upwards [Lp.coeFn_smul r y] with s hs
               rw [hs, Pi.smul_apply, real_inner_smul_left]; ring }
           (‖z‖ * Bφ * Real.sqrt T) fun y ↦ by
-            have hle := (intervalIntegral.norm_integral_le_integral_norm hT.le).trans <|
-              intervalIntegral.integral_mono_on_ae hT.le
-                (((intervalIntegrable_iff_integrableOn_Ioc_of_le hT.le).mpr
+            have hi_y : IntervalIntegrable (fun s ↦ ⟪y s, z⟫_ℝ * φ s) volume 0 T :=
+              (intervalIntegrable_iff_integrableOn_Ioc_of_le hT.le).mpr
+                (IntegrableOn.mono_set
                   (((lp_l1_of_l2 y).norm.const_mul (‖z‖ * Bφ)).mono'
                     (((Lp.memLp y).aestronglyMeasurable.inner aestronglyMeasurable_const).mul
                       (hφ_c.aestronglyMeasurable measurableSet_Icc))
                     ((ae_restrict_mem measurableSet_Icc).mono fun s hs ↦ by
                       rw [norm_mul, Real.norm_eq_abs]
                       exact (mul_le_mul (abs_real_inner_le_norm _ _) (hBφ s hs)
-                        (abs_nonneg _) (by positivity)).trans_eq (by ring))).mono_set
-                    Ioc_subset_Icc_self)).norm)
+                        (abs_nonneg _) (by positivity)).trans_eq (by ring)))
+                  Ioc_subset_Icc_self)
+            have hle := (intervalIntegral.norm_integral_le_integral_norm hT.le).trans <|
+              intervalIntegral.integral_mono_ae_restrict hT.le hi_y.norm
                 (((intervalIntegrable_iff_integrableOn_Ioc_of_le hT.le).mpr
-                  ((lp_l1_of_l2 y).norm.mono_set Ioc_subset_Icc_self)).const_mul (‖z‖ * Bφ))
+                  (IntegrableOn.mono_set (lp_l1_of_l2 y).norm Ioc_subset_Icc_self)).const_mul
+                  (‖z‖ * Bφ))
                 ((ae_restrict_mem measurableSet_Icc).mono fun s hs ↦ by
-                  rw [norm_mul, Real.norm_eq_abs]
+                  dsimp only; rw [norm_mul, Real.norm_eq_abs]
                   exact (mul_le_mul (abs_real_inner_le_norm _ _) (hBφ s hs)
                     (abs_nonneg _) (by positivity)).trans_eq (by ring))
             rw [intervalIntegral.integral_const_mul] at hle
@@ -2640,9 +2781,9 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
           ∫ s in (0 : ℝ)..T, B.form (um (idx n) s) (um (idx n) s) z * φ s) atTop
           (𝓝 (-L₁ u + ν * L₂ u + ∫ s in (0 : ℝ)..T, B.form (u s) (u s) z * φ s)) :=
         ((((WeakBilin.eval_continuous (topDualPairing ℝ (Lp V 2 μT)).flip L₁).tendsto _).comp
-          hweak).neg.add
+          hweak_sub).neg.add
         ((((WeakBilin.eval_continuous (topDualPairing ℝ (Lp V 2 μT)).flip L₂).tendsto _).comp
-          hweak).const_mul ν)).add hB_lim
+          hweak_sub).const_mul ν)).add hB_lim
       have hRHS : Tendsto (fun n ↦ φ 0 * ⟪(Hm (idx n)).starProjection u₀, E.ι z⟫_ℝ +
           ∫ s in (0 : ℝ)..T, ⟪f s, z⟫_ℝ * φ s) atTop
           (𝓝 (φ 0 * ⟪u₀, E.ι z⟫_ℝ + ∫ s in (0 : ℝ)..T, ⟪f s, z⟫_ℝ * φ s)) :=
@@ -2667,15 +2808,16 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
     have hc_I : Continuous fun z : V ↦ ∫ s in (0 : ℝ)..T, ⟪E.ι (u s), E.ι z⟫_ℝ * deriv φ s := by
       have hi : ∀ z : V, IntervalIntegrable (fun s ↦ ⟪E.ι (u s), E.ι z⟫_ℝ * deriv φ s) volume 0 T :=
         fun z ↦ (intervalIntegrable_iff_integrableOn_Ioc_of_le hT.le).mpr
-          ((((lp_l1_of_l2 u).norm.const_mul (‖E.ι‖ * ‖E.ι z‖ * Bd)).mono'
-            (((E.ι.continuous.comp_aestronglyMeasurable
-              (Lp.memLp u).aestronglyMeasurable).inner aestronglyMeasurable_const).mul
-              (hφ'_c.aestronglyMeasurable measurableSet_Icc))
-            ((ae_restrict_mem measurableSet_Icc).mono fun s hs ↦ by
-              rw [norm_mul, Real.norm_eq_abs]
-              exact (mul_le_mul ((abs_real_inner_le_norm _ _).trans
-                (mul_le_mul_of_nonneg_right (E.ι.le_opNorm _) (norm_nonneg _)))
-                (hBd s hs) (abs_nonneg _) (by positivity)).trans_eq (by ring))).mono_set
+          (IntegrableOn.mono_set
+            (((lp_l1_of_l2 u).norm.const_mul (‖E.ι‖ * ‖E.ι z‖ * Bd)).mono'
+              (((E.ι.continuous.comp_aestronglyMeasurable
+                (Lp.memLp u).aestronglyMeasurable).inner aestronglyMeasurable_const).mul
+                (hφ'_c.aestronglyMeasurable measurableSet_Icc))
+              ((ae_restrict_mem measurableSet_Icc).mono fun s hs ↦ by
+                rw [norm_mul, Real.norm_eq_abs]
+                exact (mul_le_mul ((abs_real_inner_le_norm _ _).trans
+                  (mul_le_mul_of_nonneg_right (E.ι.le_opNorm _) (norm_nonneg _)))
+                  (hBd s hs) (abs_nonneg _) (by positivity)).trans_eq (by ring)))
             Ioc_subset_Icc_self)
       refine hcont_lin _ (fun z₁ z₂ ↦ by
         rw [← intervalIntegral.integral_add (hi z₁) (hi z₂)]
@@ -2685,12 +2827,12 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
           exact intervalIntegral.integral_congr fun _ _ ↦ by rw [map_smul, inner_smul_right]; ring)
         ⟨‖E.ι‖ ^ 2 * Bd * (∫ s in (0 : ℝ)..T, ‖u s‖), fun z ↦ by
           have hle := (intervalIntegral.norm_integral_le_integral_norm hT.le).trans <|
-            intervalIntegral.integral_mono_on_ae hT.le (hi z).norm
+            intervalIntegral.integral_mono_ae_restrict hT.le (hi z).norm
               (((intervalIntegrable_iff_integrableOn_Ioc_of_le hT.le).mpr
-                ((lp_l1_of_l2 u).norm.mono_set Ioc_subset_Icc_self)).const_mul
+                (IntegrableOn.mono_set (lp_l1_of_l2 u).norm Ioc_subset_Icc_self)).const_mul
                 (‖E.ι‖ ^ 2 * Bd * ‖z‖))
               ((ae_restrict_mem measurableSet_Icc).mono fun s hs ↦ by
-                rw [norm_mul, Real.norm_eq_abs]
+                dsimp only; rw [norm_mul, Real.norm_eq_abs]
                 calc |⟪E.ι (u s), E.ι z⟫_ℝ| * |deriv φ s|
                     ≤ (‖E.ι‖ * ‖u s‖ * (‖E.ι‖ * ‖z‖)) * Bd :=
                       mul_le_mul ((abs_real_inner_le_norm _ _).trans
@@ -2703,13 +2845,14 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
     have hc_ν : Continuous fun z : V ↦ ∫ s in (0 : ℝ)..T, ⟪u s, z⟫_ℝ * φ s := by
       have hi : ∀ z : V, IntervalIntegrable (fun s ↦ ⟪u s, z⟫_ℝ * φ s) volume 0 T :=
         fun z ↦ (intervalIntegrable_iff_integrableOn_Ioc_of_le hT.le).mpr
-          ((((lp_l1_of_l2 u).norm.const_mul (‖z‖ * Bφ)).mono'
-            (((Lp.memLp u).aestronglyMeasurable.inner aestronglyMeasurable_const).mul
-              (hφ_c.aestronglyMeasurable measurableSet_Icc))
-            ((ae_restrict_mem measurableSet_Icc).mono fun s hs ↦ by
-              rw [norm_mul, Real.norm_eq_abs]
-              exact (mul_le_mul (abs_real_inner_le_norm _ _) (hBφ s hs)
-                (abs_nonneg _) (by positivity)).trans_eq (by ring))).mono_set
+          (IntegrableOn.mono_set
+            (((lp_l1_of_l2 u).norm.const_mul (‖z‖ * Bφ)).mono'
+              (((Lp.memLp u).aestronglyMeasurable.inner aestronglyMeasurable_const).mul
+                (hφ_c.aestronglyMeasurable measurableSet_Icc))
+              ((ae_restrict_mem measurableSet_Icc).mono fun s hs ↦ by
+                rw [norm_mul, Real.norm_eq_abs]
+                exact (mul_le_mul (abs_real_inner_le_norm _ _) (hBφ s hs)
+                  (abs_nonneg _) (by positivity)).trans_eq (by ring)))
             Ioc_subset_Icc_self)
       refine hcont_lin _ (fun z₁ z₂ ↦ by
         rw [← intervalIntegral.integral_add (hi z₁) (hi z₂)]
@@ -2719,11 +2862,12 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
           exact intervalIntegral.integral_congr fun _ _ ↦ by rw [inner_smul_right]; ring)
         ⟨Bφ * (∫ s in (0 : ℝ)..T, ‖u s‖), fun z ↦ by
           have hle := (intervalIntegral.norm_integral_le_integral_norm hT.le).trans <|
-            intervalIntegral.integral_mono_on_ae hT.le (hi z).norm
+            intervalIntegral.integral_mono_ae_restrict hT.le (hi z).norm
               (((intervalIntegrable_iff_integrableOn_Ioc_of_le hT.le).mpr
-                ((lp_l1_of_l2 u).norm.mono_set Ioc_subset_Icc_self)).const_mul (Bφ * ‖z‖))
+                (IntegrableOn.mono_set (lp_l1_of_l2 u).norm Ioc_subset_Icc_self)).const_mul
+                  (Bφ * ‖z‖))
               ((ae_restrict_mem measurableSet_Icc).mono fun s hs ↦ by
-                rw [norm_mul, Real.norm_eq_abs]
+                dsimp only; rw [norm_mul, Real.norm_eq_abs]
                 exact (mul_le_mul (abs_real_inner_le_norm _ _) (hBφ s hs)
                   (abs_nonneg _) (by positivity)).trans_eq (by ring))
           rw [intervalIntegral.integral_const_mul] at hle
@@ -2731,22 +2875,23 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
     have hc_B : Continuous fun z : V ↦ ∫ s in (0 : ℝ)..T, B.form (u s) (u s) z * φ s := by
       have hi : ∀ z : V, IntervalIntegrable (fun s ↦ B.form (u s) (u s) z * φ s) volume 0 T :=
         fun z ↦ (intervalIntegrable_iff_integrableOn_Ioc_of_le hT.le).mpr
-          ((((lp_sq_int u).const_mul (C_L * ‖E.ι‖ * ‖z‖ * Bφ)).mono'
-            ((isBoundedBilinearMap_apply.continuous.comp_aestronglyMeasurable
+          (IntegrableOn.mono_set
+            (((lp_sq_int u).const_mul (C_L * ‖E.ι‖ * ‖z‖ * Bφ)).mono'
               ((isBoundedBilinearMap_apply.continuous.comp_aestronglyMeasurable
-                ((B.form.continuous.comp_aestronglyMeasurable
-                  (Lp.memLp u).aestronglyMeasurable).prodMk
-                  (Lp.memLp u).aestronglyMeasurable)).prodMk
-                aestronglyMeasurable_const)).mul
-              (hφ_c.aestronglyMeasurable measurableSet_Icc))
-            ((ae_restrict_mem measurableSet_Icc).mono fun s hs ↦ by
-              rw [norm_mul, Real.norm_eq_abs]
-              have hb := ladyzhenskaya_self_bound B E.ι hLady (u s) z
-              exact (mul_le_mul (hb.trans (by
-                have h1 := mul_le_mul_of_nonneg_left (E.ι.le_opNorm (u s)) hCL
-                exact mul_le_mul_of_nonneg_right
-                  (mul_le_mul_of_nonneg_right h1 (norm_nonneg _)) (norm_nonneg _)))
-                (hBφ s hs) (abs_nonneg _) (by positivity)).trans_eq (by ring))).mono_set
+                ((isBoundedBilinearMap_apply.continuous.comp_aestronglyMeasurable
+                  ((B.form.continuous.comp_aestronglyMeasurable
+                    (Lp.memLp u).aestronglyMeasurable).prodMk
+                    (Lp.memLp u).aestronglyMeasurable)).prodMk
+                  aestronglyMeasurable_const)).mul
+                (hφ_c.aestronglyMeasurable measurableSet_Icc))
+              ((ae_restrict_mem measurableSet_Icc).mono fun s hs ↦ by
+                rw [norm_mul, Real.norm_eq_abs]
+                have hb := ladyzhenskaya_self_bound B E.ι hLady (u s) z
+                exact (mul_le_mul (hb.trans (by
+                  have h1 := mul_le_mul_of_nonneg_left (E.ι.le_opNorm (u s)) hCL
+                  exact mul_le_mul_of_nonneg_right
+                    (mul_le_mul_of_nonneg_right h1 (norm_nonneg _)) (norm_nonneg _)))
+                  (hBφ s hs) (abs_nonneg _) (by positivity)).trans_eq (by ring)))
             Ioc_subset_Icc_self)
       refine hcont_lin _ (fun z₁ z₂ ↦ by
         rw [← intervalIntegral.integral_add (hi z₁) (hi z₂)]
@@ -2756,12 +2901,12 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
           exact intervalIntegral.integral_congr fun _ _ ↦ by rw [map_smul, smul_eq_mul]; ring)
         ⟨C_L * ‖E.ι‖ * Bφ * (∫ s in (0 : ℝ)..T, ‖u s‖ ^ 2), fun z ↦ by
           have hle := (intervalIntegral.norm_integral_le_integral_norm hT.le).trans <|
-            intervalIntegral.integral_mono_on_ae hT.le (hi z).norm
+            intervalIntegral.integral_mono_ae_restrict hT.le (hi z).norm
               (((intervalIntegrable_iff_integrableOn_Ioc_of_le hT.le).mpr
-                ((lp_sq_int u).mono_set Ioc_subset_Icc_self)).const_mul
+                (IntegrableOn.mono_set (lp_sq_int u) Ioc_subset_Icc_self)).const_mul
                 (C_L * ‖E.ι‖ * Bφ * ‖z‖))
               ((ae_restrict_mem measurableSet_Icc).mono fun s hs ↦ by
-                rw [norm_mul, Real.norm_eq_abs]
+                dsimp only; rw [norm_mul, Real.norm_eq_abs]
                 have hb := ladyzhenskaya_self_bound B E.ι hLady (u s) z
                 exact (mul_le_mul (hb.trans (by
                   have h1 := mul_le_mul_of_nonneg_left (E.ι.le_opNorm (u s)) hCL
@@ -2773,13 +2918,14 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
     have hc_f : Continuous fun z : V ↦ ∫ s in (0 : ℝ)..T, ⟪f s, z⟫_ℝ * φ s := by
       have hi : ∀ z : V, IntervalIntegrable (fun s ↦ ⟪f s, z⟫_ℝ * φ s) volume 0 T :=
         fun z ↦ (intervalIntegrable_iff_integrableOn_Ioc_of_le hT.le).mpr
-          ((((lp_l1_of_l2 f).norm.const_mul (‖z‖ * Bφ)).mono'
-            (((Lp.memLp f).aestronglyMeasurable.inner aestronglyMeasurable_const).mul
-              (hφ_c.aestronglyMeasurable measurableSet_Icc))
-            ((ae_restrict_mem measurableSet_Icc).mono fun s hs ↦ by
-              rw [norm_mul, Real.norm_eq_abs]
-              exact (mul_le_mul (abs_real_inner_le_norm _ _) (hBφ s hs)
-                (abs_nonneg _) (by positivity)).trans_eq (by ring))).mono_set
+          (IntegrableOn.mono_set
+            (((lp_l1_of_l2 f).norm.const_mul (‖z‖ * Bφ)).mono'
+              (((Lp.memLp f).aestronglyMeasurable.inner aestronglyMeasurable_const).mul
+                (hφ_c.aestronglyMeasurable measurableSet_Icc))
+              ((ae_restrict_mem measurableSet_Icc).mono fun s hs ↦ by
+                rw [norm_mul, Real.norm_eq_abs]
+                exact (mul_le_mul (abs_real_inner_le_norm _ _) (hBφ s hs)
+                  (abs_nonneg _) (by positivity)).trans_eq (by ring)))
             Ioc_subset_Icc_self)
       refine hcont_lin _ (fun z₁ z₂ ↦ by
         rw [← intervalIntegral.integral_add (hi z₁) (hi z₂)]
@@ -2789,11 +2935,12 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
           exact intervalIntegral.integral_congr fun _ _ ↦ by rw [inner_smul_right]; ring)
         ⟨Bφ * (∫ s in (0 : ℝ)..T, ‖f s‖), fun z ↦ by
           have hle := (intervalIntegral.norm_integral_le_integral_norm hT.le).trans <|
-            intervalIntegral.integral_mono_on_ae hT.le (hi z).norm
+            intervalIntegral.integral_mono_ae_restrict hT.le (hi z).norm
               (((intervalIntegrable_iff_integrableOn_Ioc_of_le hT.le).mpr
-                ((lp_l1_of_l2 f).norm.mono_set Ioc_subset_Icc_self)).const_mul (Bφ * ‖z‖))
+                (IntegrableOn.mono_set (lp_l1_of_l2 f).norm Ioc_subset_Icc_self)).const_mul
+                  (Bφ * ‖z‖))
               ((ae_restrict_mem measurableSet_Icc).mono fun s hs ↦ by
-                rw [norm_mul, Real.norm_eq_abs]
+                dsimp only; rw [norm_mul, Real.norm_eq_abs]
                 exact (mul_le_mul (abs_real_inner_le_norm _ _) (hBφ s hs)
                   (abs_nonneg _) (by positivity)).trans_eq (by ring))
           rw [intervalIntegral.integral_const_mul] at hle
@@ -2834,13 +2981,14 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
     have hfu_lim : Tendsto (fun n ↦ ∫ s in (0 : ℝ)..t, ⟪f s, um (idx n) s⟫_ℝ) atTop
         (𝓝 (∫ s in (0 : ℝ)..t, ⟪f s, u s⟫_ℝ)) := by
       have h1 := ((WeakBilin.eval_continuous (topDualPairing ℝ (Lp V 2 μT)).flip
-        (innerSL ℝ ft)).tendsto _).comp hweak
+        (innerSL ℝ ft)).tendsto _).comp hweak_sub
+      change Tendsto (fun n ↦ (innerSL ℝ ft) (um (idx n))) atTop (𝓝 ((innerSL ℝ ft) u)) at h1
       have heq_n : (fun n ↦ (innerSL ℝ ft) (um (idx n))) =
           fun n ↦ ∫ s in (0 : ℝ)..t, ⟪f s, um (idx n) s⟫_ℝ := by
         ext n; rw [innerSL_apply_apply, real_inner_comm, hinner_ft (um (idx n))]
       have heq_u : (innerSL ℝ ft) u = ∫ s in (0 : ℝ)..t, ⟪f s, u s⟫_ℝ := by
         rw [innerSL_apply_apply, real_inner_comm, hinner_ft u]
-      simpa only [Function.comp_def, heq_n, heq_u] using h1
+      simpa only [heq_n, heq_u] using h1
     have hmem_ut : MemLp ((Icc 0 t).indicator (fun s ↦ u s)) 2 μT :=
       (Lp.memLp u).indicator measurableSet_Icc
     let ut : Lp V 2 μT := hmem_ut.toLp _
@@ -2857,14 +3005,15 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
     have huu_lim : Tendsto (fun n ↦ ∫ s in (0 : ℝ)..t, ⟪um (idx n) s, u s⟫_ℝ) atTop
         (𝓝 (∫ s in (0 : ℝ)..t, ‖u s‖ ^ 2)) := by
       have h1 := ((WeakBilin.eval_continuous (topDualPairing ℝ (Lp V 2 μT)).flip
-        (innerSL ℝ ut)).tendsto _).comp hweak
+        (innerSL ℝ ut)).tendsto _).comp hweak_sub
+      change Tendsto (fun n ↦ (innerSL ℝ ut) (um (idx n))) atTop (𝓝 ((innerSL ℝ ut) u)) at h1
       have heq_n : (fun n ↦ (innerSL ℝ ut) (um (idx n))) =
           fun n ↦ ∫ s in (0 : ℝ)..t, ⟪um (idx n) s, u s⟫_ℝ := by
         ext n; rw [innerSL_apply_apply, real_inner_comm, hinner_ut (um (idx n))]
       have heq_u : (innerSL ℝ ut) u = ∫ s in (0 : ℝ)..t, ‖u s‖ ^ 2 := by
         rw [innerSL_apply_apply, real_inner_comm, hinner_ut u]
         exact intervalIntegral.integral_congr fun s _ ↦ real_inner_self_eq_norm_sq _
-      simpa only [Function.comp_def, heq_n, heq_u] using h1
+      simpa only [heq_n, heq_u] using h1
     have hlow_n : ∀ n,
         (1 / 2 : ℝ) * (2 * ⟪E.ι (uc (idx n) t), u_tilde t⟫_ℝ - ‖u_tilde t‖ ^ 2) +
           ν * (2 * (∫ s in (0 : ℝ)..t, ⟪um (idx n) s, u s⟫_ℝ) - ∫ s in (0 : ℝ)..t, ‖u s‖ ^ 2) ≤
@@ -2879,20 +3028,22 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
           intervalIntegral.integral_nonneg ht.1 fun _ _ ↦ sq_nonneg _
         have hi1 : IntervalIntegrable (fun s ↦ ‖um (idx n) s‖ ^ 2) volume 0 t :=
           (intervalIntegrable_iff_integrableOn_Ioc_of_le ht.1).mpr
-            ((lp_sq_int (um (idx n))).mono_set
+            (IntegrableOn.mono_set (lp_sq_int (um (idx n)))
               (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl ht.2)))
         have hi3 : IntervalIntegrable (fun s ↦ ‖u s‖ ^ 2) volume 0 t :=
           (intervalIntegrable_iff_integrableOn_Ioc_of_le ht.1).mpr
-            ((lp_sq_int u).mono_set (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl ht.2)))
+            (IntegrableOn.mono_set (lp_sq_int u)
+              (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl ht.2)))
+        have hi2_cc : IntegrableOn (fun s ↦ ⟪um (idx n) s, u s⟫_ℝ) (Icc 0 T) volume :=
+          (((lp_sq_int (um (idx n))).add (lp_sq_int u)).const_mul (1 / 2)).mono'
+            ((Lp.memLp (um (idx n))).aestronglyMeasurable.inner (Lp.memLp u).aestronglyMeasurable)
+            (Eventually.of_forall fun s ↦ by
+              rw [Real.norm_eq_abs]; dsimp only [Pi.add_apply]
+              nlinarith [abs_real_inner_le_norm (um (idx n) s) (u s),
+                sq_nonneg (‖um (idx n) s‖ - ‖u s‖)])
         have hi2 : IntervalIntegrable (fun s ↦ ⟪um (idx n) s, u s⟫_ℝ) volume 0 t :=
           (intervalIntegrable_iff_integrableOn_Ioc_of_le ht.1).mpr
-            ((((lp_sq_int (um (idx n))).add (lp_sq_int u)).const_mul (1 / 2)).mono'
-              ((Lp.memLp (um (idx n))).aestronglyMeasurable.inner (Lp.memLp u).aestronglyMeasurable)
-              (Eventually.of_forall fun s ↦ by
-                rw [Real.norm_eq_abs]; dsimp only [Pi.add_apply]
-                nlinarith [abs_real_inner_le_norm (um (idx n) s) (u s),
-                  sq_nonneg (‖um (idx n) s‖ - ‖u s‖)]) |>.mono_set
-              (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl ht.2)))
+            (IntegrableOn.mono_set hi2_cc (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl ht.2)))
         have hpt : (fun s ↦ ‖um (idx n) s - u s‖ ^ 2) =
             fun s ↦ ‖um (idx n) s‖ ^ 2 - 2 * ⟪um (idx n) s, u s⟫_ℝ + ‖u s‖ ^ 2 := by
           ext s; exact norm_sub_sq_real _ _
@@ -2909,7 +3060,7 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
         refine integral_congr_ae ?_
         exact (ae_restrict_of_ae_restrict_of_subset
           (Icc_subset_Icc_right ht.2) (hum_ae (idx n))).mono
-          fun s hs ↦ by rw [hs]
+          fun s hs ↦ by dsimp only; rw [hs]
       have hf_eq : ∫ s in (0 : ℝ)..t, ⟪f s, um (idx n) s⟫_ℝ =
           ∫ s in (0 : ℝ)..t, ⟪f s, uc (idx n) s⟫_ℝ := by
         rw [intervalIntegral.integral_of_le ht.1, intervalIntegral.integral_of_le ht.1,
@@ -2918,10 +3069,19 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
         refine integral_congr_ae ?_
         exact (ae_restrict_of_ae_restrict_of_subset
           (Icc_subset_Icc_right ht.2) (hum_ae (idx n))).mono
-          fun s hs ↦ by rw [hs]
+          fun s hs ↦ by dsimp only; rw [hs]
       have hp_le : ‖(Hm (idx n)).starProjection u₀‖ ^ 2 ≤ ‖u₀‖ ^ 2 :=
         pow_le_pow_left₀ (norm_nonneg _) ((Hm (idx n)).norm_orthogonalProjectionOnto_apply_le u₀) 2
-      linarith [mul_le_mul_of_nonneg_left hV_lsc hν.le]
+      calc (1 / 2 : ℝ) * (2 * ⟪E.ι (uc (idx n) t), u_tilde t⟫_ℝ - ‖u_tilde t‖ ^ 2) +
+              ν * (2 * (∫ s in (0 : ℝ)..t, ⟪um (idx n) s, u s⟫_ℝ) - ∫ s in (0 : ℝ)..t, ‖u s‖ ^ 2)
+          ≤ (1 / 2 : ℝ) * ‖E.ι (uc (idx n) t)‖ ^ 2 + ν * ∫ s in (0 : ℝ)..t, ‖um (idx n) s‖ ^ 2 :=
+            add_le_add (mul_le_mul_of_nonneg_left hH_lsc (by norm_num))
+              (mul_le_mul_of_nonneg_left hV_lsc hν.le)
+        _ = (1 / 2 : ℝ) * ‖(Hm (idx n)).starProjection u₀‖ ^ 2 +
+              ∫ s in (0 : ℝ)..t, ⟪f s, um (idx n) s⟫_ℝ := by
+            rw [hV_eq, hf_eq, hEq_n]
+        _ ≤ (1 / 2 : ℝ) * ‖u₀‖ ^ 2 + ∫ s in (0 : ℝ)..t, ⟪f s, um (idx n) s⟫_ℝ :=
+            add_le_add (mul_le_mul_of_nonneg_left hp_le (by norm_num)) le_rfl
     have hL_tend : Tendsto (fun n ↦
         (1 / 2 : ℝ) * (2 * ⟪E.ι (uc (idx n) t), u_tilde t⟫_ℝ - ‖u_tilde t‖ ^ 2) +
           ν * (2 * (∫ s in (0 : ℝ)..t, ⟪um (idx n) s, u s⟫_ℝ) - ∫ s in (0 : ℝ)..t, ‖u s‖ ^ 2))
@@ -3003,13 +3163,13 @@ theorem leray_hopf_2d_exists_strongDual (E : EvolutionTriple V H)
     have hnorm_eq : ∫ s in (0 : ℝ)..T, ‖fV s‖ ^ 2 = ∫ s in (0 : ℝ)..T, ‖f s‖ ^ 2 := by
       rw [intervalIntegral.integral_of_le hT.le, intervalIntegral.integral_of_le hT.le,
         ← MeasureTheory.integral_Icc_eq_integral_Ioc, ← MeasureTheory.integral_Icc_eq_integral_Ioc]
-      exact integral_congr_ae (hfV_norm.mono fun s hs ↦ by rw [hs])
+      exact integral_congr_ae (hfV_norm.mono fun s hs ↦ by dsimp only; rw [hs])
     simpa only [hnorm_eq] using hsol.linfty_H t ht
   · intro v φ hφ_c hφ_d hφ'_c hφT
     have heq : ∫ s in (0 : ℝ)..T, ⟪fV s, v⟫_ℝ * φ s = ∫ s in (0 : ℝ)..T, f s v * φ s := by
       rw [intervalIntegral.integral_of_le hT.le, intervalIntegral.integral_of_le hT.le,
         ← MeasureTheory.integral_Icc_eq_integral_Ioc, ← MeasureTheory.integral_Icc_eq_integral_Ioc]
-      exact integral_congr_ae (hfV_apply.mono fun s hs ↦ by rw [hs v])
+      exact integral_congr_ae (hfV_apply.mono fun s hs ↦ by dsimp only; rw [hs v])
     simpa only [heq] using hsol.weak_eq v φ hφ_c hφ_d hφ'_c hφT
   · filter_upwards [hg_mem.coeFn_toLp, hsol.time_deriv_eq, hfV_apply] with s h1 h2 h3 v
     rw [h1]; change ⟪gV s, v⟫_ℝ = _; rw [h2 v, h3 v]

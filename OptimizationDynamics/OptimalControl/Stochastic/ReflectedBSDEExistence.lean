@@ -79,7 +79,7 @@ namespace OptimizationDynamics.OptimalControl.Stochastic.ReflectedBSDEExistence
 /-! ### 1. Penalized driver monotonicity & unconditional sequence extraction -/
 
 /-- Pointwise monotonicity of the penalized BSDE drivers in the penalty parameter `n : ℕ`. -/
-@[main_result, cite pardouxpeng1990
+@[main_result, cite elkaroui1997
   "Monotonicity of penalized reflected BSDE generators in the penalty parameter"
   (relation := adapted)]
 theorem penalizedDriver_mono_nat (f : ℝ≥0 → C(ℝ≥0, ℝ) → ℝ → ℝ → ℝ)
@@ -100,7 +100,7 @@ theorem penalizedDriver_ge_base (f : ℝ≥0 → C(ℝ≥0, ℝ) → ℝ → ℝ
 /-- **Unconditional extraction of the full penalized Wiener BSDE sequence** `(Y_n, Z_n, β_n, Y₀_n)`
 for every `n : ℕ` from `existsUnique_penalized_wiener_bsde` (no `HasMartingaleRepresentation`
 hypothesis required). -/
-@[main_result, cite pardouxpeng1990
+@[main_result, cite elkaroui1997
   "Theorem 3.1 (Full sequence of penalized Wiener BSDE solutions)" (relation := adapted)]
 theorem exists_penalized_sequence {T Ly Lz : ℝ≥0}
     {f : ℝ≥0 → C(ℝ≥0, ℝ) → ℝ → ℝ → ℝ} {ξ : C(ℝ≥0, ℝ) → ℝ}
@@ -763,7 +763,7 @@ lemma cmpTest_pointwise_drift_le {Ly Lz : ℝ≥0} {R : ℝ} (hR : 1 ≤ R)
 If `(Y₁, Z₁, β₁, Y₁₀)` solves `(f₁, ξ₁)` and `(Y₂, Z₂, β₂, Y₂₀)` solves `(f₂, ξ₂)` with `f₁`
 Lipschitz `(Ly, Lz)`, `ξ₁ ≤ ξ₂` a.s., and `f₁(s, ω, Y₂, Z₂) ≤ f₂(s, ω, Y₂, Z₂)` a.e. on
 `trimMeasureT T`, then **`Y₁ t ω ≤ Y₂ t ω` for ALL `t ≤ T` almost surely**! -/
-@[main_result, cite pardouxpeng1990
+@[main_result, cite elkarouipengquenez1997
   "Comparison theorem for Lipschitz Wiener BSDEs (El Karoui–Peng–Quenez 1997, Thm. 2.2)"
   (relation := adapted)]
 theorem wiener_bsde_comparison {T Ly Lz : ℝ≥0}
@@ -5048,7 +5048,7 @@ regularity, violation decay rates, or Skorokhod flatness hypotheses.
 
 *(Note: `elkaroui1997` is not yet registered in `docs/references.bib`; `@[cite]` retains verified
 key `pardouxpeng1990` until the integration commit adds `elkaroui1997`.)* -/
-@[main_result, cite pardouxpeng1990
+@[main_result, cite elkaroui1997
   "El Karoui–Kapoudjian–Pardoux–Peng–Quenez (1997) Theorem 5.2 (Reflected Wiener BSDE existence)"
   (relation := adapted)]
 theorem exists_reflected_wiener_bsde {T Ly Lz : ℝ≥0}
@@ -6467,7 +6467,7 @@ For any `c > 0` and `T > 0`:
 4. **Terminal discontinuity:** for every `t < T`, `y_n(t) → c` and `K_n(t) → 0`, while
    `y_n(T) = 0` and `K_n(T) → c > 0` — proving terminal compatibility `S_T ≤ ξ` is
    strictly indispensable for continuity of the limiting Skorokhod push `K`! -/
-@[main_result, cite karatzasshreve1991
+@[main_result, cite elkaroui1997
   "Exact penalized backward ODE showing necessity of S_T ≤ ξ for continuity of K"
   (relation := adapted)]
 theorem det_penalized_ode_and_jump {c T : ℝ} (hc : 0 < c) (hT : 0 < T) :

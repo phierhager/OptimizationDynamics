@@ -262,7 +262,7 @@ theorem ksForceC_pos (hn : 0 < n) {lam : ℝ} (hlam : 0 < lam) : 0 < ksForceC n 
 
 /-- **Translated & Scale-Invariant Weak `L^p` Harnack on Any Centered Cube `centerCube c s`:**
 directly wraps `krylov_safonov_weak_harnack_c2` via affine rescaling onto `unitCube n`. -/
-@[main_result, cite evans2010
+@[main_result, cite caffarellicabre1995
   "Chapter 9, Scale-invariant Krylov-Safonov weak L^p Harnack on centered cubes"
   (relation := adapted)]
 theorem weak_harnack_centerCube_c2 (hn : 0 < n) {lam Lam s b : ℝ}
@@ -1120,7 +1120,7 @@ For ANY `n ≥ 1`, `0 < lam ≤ Lam`, `z₀ : Fin n → ℝ`, `R > 0`, measurabl
 `lam • 1 ⪯ A(x) ⪯ Lam • 1`, and nonnegative `u ∈ C²(euclBall z₀ R)` solving `tr(A D²u) = f`
 with `f ∈ L^n(euclBall z₀ R)`:
 **`∀ x ∈ B_{R/2}(z₀), ∀ y ∈ B_{R/2}(z₀), u x ≤ C_H * (u y + R * ‖f‖_{L^n(B_R(z₀))})`**! -/
-@[main_result, cite evans2010
+@[main_result, cite caffarellicabre1995
   "Chapter 9, Unconditional full two-sided Krylov-Safonov Harnack inequality"
   (relation := adapted)]
 theorem krylov_safonov_full_harnack_c2 (hn : 0 < n) {lam Lam R : ℝ}
@@ -1314,7 +1314,7 @@ theorem krylov_safonov_full_harnack_c2 (hn : 0 < n) {lam Lam R : ℝ}
 /-- **Unconditional Bounded-Below Non-Divergence Liouville Theorem:**
 any entire `C²` solution of `tr(A(x) D²u(x)) = 0` on `ℝⁿ` (with measurable, possibly discontinuous
 uniformly elliptic `lam • 1 ⪯ A(x) ⪯ Lam • 1`) that is bounded below is constant! -/
-@[main_result, cite evans2010
+@[main_result, cite caffarellicabre1995
   "Chapter 9, Liouville theorem for bounded-below solutions of non-divergence elliptic PDEs"
   (relation := adapted)]
 theorem krylov_safonov_liouville_bddBelow_c2 (hn : 0 < n) {lam Lam : ℝ}
@@ -1373,7 +1373,7 @@ theorem krylov_safonov_liouville_bddBelow_c2 (hn : 0 < n) {lam Lam : ℝ}
 4.3 ⇒ Prop. 4.10):**
 exponent `α := ksFullHolderAlpha n lam Lam ∈ (0, 1)` and constant
 `C_pt := ksFullHolderConst n lam Lam > 0` depend **ONLY** on `(n, lam, Lam)`! -/
-@[main_result, cite evans2010
+@[main_result, cite caffarellicabre1995
   "Chapter 9, Explicit uniform pointwise interior C^{0,alpha} Holder continuity"
   (relation := adapted)]
 theorem krylov_safonov_pointwise_holder_c2 (hn : 0 < n) {lam Lam R : ℝ}
@@ -1649,7 +1649,7 @@ for ANY entire `C²` solution `u` of `tr(A(x) D²u(x)) = 0` on `ℝⁿ` (with me
 discontinuous uniformly elliptic `lam • 1 ⪯ A(x) ⪯ Lam • 1`) satisfying
 `∀ R ≥ 1, osc_{B_R(0)} u ≤ C_u * R ^ β` for some `β < ksFullHolderAlpha n lam Lam`
 (in particular, ANY bounded entire solution `β = 0`), **`∀ x y, u x = u y`**! -/
-@[main_result, cite evans2010
+@[main_result, cite caffarellicabre1995
   "Chapter 9, Sub-C^{0,alpha} Liouville theorem for non-divergence uniformly elliptic PDEs"
   (relation := adapted)]
 theorem krylov_safonov_liouville_c2 (hn : 0 < n) {lam Lam C_u β : ℝ}
@@ -1737,7 +1737,8 @@ variable {n : ℕ}
 
 /-- **Translated & Scale-Invariant Viscosity Weak `L^p` Harnack on Centered Cubes:**
 wraps `krylov_safonov_weak_harnack_visc` via affine rescaling onto `unitCube n` (zero `C²`!). -/
-@[main_result]
+@[main_result, cite caffarellicabre1995
+  "Theorem 4.8 (Weak Harnack inequality on centered cubes)"]
 theorem weak_harnack_centerCube_visc (hn : 0 < n) {lam Lam s b : ℝ}
     (hlam : 0 < lam) (hll : lam ≤ Lam) (hs : 0 < s) (hb : 0 ≤ b)
     {c x₀ : Fin n → ℝ} {u f : (Fin n → ℝ) → ℝ}
@@ -1900,7 +1901,8 @@ theorem weak_harnack_centerCube_visc (hn : 0 < n) {lam Lam s b : ℝ}
 ZERO `C²` hypothesis, ZERO smoothness on `A`! For ANY nonnegative continuous viscosity solution
 `u ∈ S(λ, Λ, f)` on `closure (euclBall z₀ R)` (`f` continuous on `closure (euclBall z₀ R)`):
 **`∀ x y ∈ euclBall z₀ (R / 2), u x ≤ ksHarnackConst n lam Lam * (u y + R * ‖f‖_{L^n})`!** -/
-@[main_result]
+@[main_result, cite caffarellicabre1995
+  "Theorem 4.3 (Full Krylov-Safonov Harnack inequality)"]
 theorem krylov_safonov_full_harnack_visc (hn : 0 < n) {lam Lam R : ℝ}
     (hlam : 0 < lam) (hll : lam ≤ Lam) (hR : 0 < R)
     {z₀ : Fin n → ℝ} {u f : (Fin n → ℝ) → ℝ}
@@ -2112,7 +2114,8 @@ theorem krylov_safonov_full_harnack_visc (hn : 0 < n) {lam Lam R : ℝ}
 /-- **Unconditional Bounded-Below Viscosity Liouville Theorem:**
 any entire continuous viscosity solution `u ∈ S(λ, Λ, 0)` on `ℝⁿ` that is bounded below is
 constant! -/
-@[main_result]
+@[main_result, cite caffarellicabre1995
+  "Corollary 4.4 (Liouville theorem for bounded-below solutions)"]
 theorem krylov_safonov_liouville_bddBelow_visc (hn : 0 < n) {lam Lam : ℝ}
     (hlam : 0 < lam) (hll : lam ≤ Lam) {u : (Fin n → ℝ) → ℝ}
     (hcont : Continuous u) (hsol : IsPucciViscSol lam Lam univ u (fun _ ↦ 0))
@@ -2158,7 +2161,8 @@ theorem krylov_safonov_liouville_bddBelow_visc (hn : 0 < n) {lam Lam : ℝ}
 (Caffarelli–Cabré Thm. 4.3 ⇒ Prop. 4.10):**
 exponent `α := ksFullHolderAlpha n lam Lam ∈ (0, 1)` and constant
 `C_pt := ksFullHolderConst n lam Lam > 0` depend **ONLY** on `(n, lam, Lam)`! -/
-@[main_result]
+@[main_result, cite caffarellicabre1995
+  "Proposition 4.10 (Pointwise interior Holder regularity)"]
 theorem krylov_safonov_pointwise_holder_visc (hn : 0 < n) {lam Lam R : ℝ}
     (hlam : 0 < lam) (hll : lam ≤ Lam) (hR : 0 < R)
     {z₀ : Fin n → ℝ} {u f : (Fin n → ℝ) → ℝ}
@@ -2514,7 +2518,8 @@ theorem krylov_safonov_pointwise_holder_visc (hn : 0 < n) {lam Lam R : ℝ}
 if `u ∈ S(λ, Λ, 0)` on all of `ℝⁿ` satisfies `osc_{B_R(0)} u ≤ C_u * R^β` for some
 `β < ksFullHolderAlpha n lam Lam` (in particular, any bounded entire viscosity solution),
 then `u` is constant! -/
-@[main_result]
+@[main_result, cite caffarellicabre1995
+  "Corollary 4.4 (Liouville theorem under subcritical growth)"]
 theorem krylov_safonov_liouville_visc (hn : 0 < n) {lam Lam C_u β : ℝ}
     (hlam : 0 < lam) (hll : lam ≤ Lam) (_hCu : 0 ≤ C_u)
     (hβ_lt : β < ksFullHolderAlpha n lam Lam) {u : (Fin n → ℝ) → ℝ}

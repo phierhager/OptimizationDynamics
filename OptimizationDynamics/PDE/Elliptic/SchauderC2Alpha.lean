@@ -343,7 +343,7 @@ lemma hasHolderBound_mul {d : ℕ} {α : ℝ} {s : Set (EuclideanSpace ℝ (Fin 
 
 /-- Exact **Hölder product rule**:
 `[f g]_{C^{0,α}(s)} ≤ ‖f‖_{C⁰(s)} [g]_{C^{0,α}(s)} + [f]_{C^{0,α}(s)} ‖g‖_{C⁰(s)}`. -/
-@[main_result, cite evans2010 "Section 5.1 (Hölder spaces)" (relation := adapted)]
+@[main_result, cite gilbargtrudinger2001 "Section 5.1 (Hölder spaces)" (relation := adapted)]
 theorem holderSemi_mul_le {d : ℕ} {α : ℝ} (hα : 0 < α) {s : Set (EuclideanSpace ℝ (Fin d))}
     {f g : EuclideanSpace ℝ (Fin d) → ℝ}
     (hBf : BddAbove ((fun x ↦ |f x|) '' s)) (hBg : BddAbove ((fun x ↦ |g x|) '' s))
@@ -656,7 +656,7 @@ lemma abs_coordHess_diag_le_interp {d : ℕ} {α s U H : ℝ} (hs : 0 < s) (hα 
 `0 < h ≤ s - r`): on `closedBall x₀ r ⊆ closedBall x₀ s`,
 1. `|D_j u(x)| ≤ 24 U / h + 2 H h^{1+α}`,
 2. `|D_i D_j u(x)| ≤ 192 U / h² + 5 H h^α`. -/
-@[main_result, cite evans2010 "Section 5.1 (Hölder spaces)" (relation := adapted)]
+@[main_result, cite gilbargtrudinger2001 "Section 5.1 (Hölder spaces)" (relation := adapted)]
 theorem interp_ball_C2alpha {d : ℕ} {α r s h U H : ℝ}
     (hh : 0 < h) (hhs : h ≤ s - r) (hα : 0 < α)
     (hU_nn : 0 ≤ U) (hH_nn : 0 ≤ H)
@@ -746,7 +746,7 @@ theorem interp_ball_C2alpha {d : ℕ} {α r s h U H : ℝ}
 
 /-- **Sharp `C^{2,α}` global interpolation inequalities on `ℝ^d`** (ALL `d ≥ 1`, `α ∈ (0, 1)`,
 `h > 0`, zero compact support required). -/
-@[main_result, cite evans2010 "Section 5.1 (Hölder spaces)" (relation := adapted)]
+@[main_result, cite gilbargtrudinger2001 "Section 5.1 (Hölder spaces)" (relation := adapted)]
 theorem interp_global_C2alpha {d : ℕ} {α h U H : ℝ} (hh : 0 < h) (hα : 0 < α)
     (hU_nn : 0 ≤ U) (hH_nn : 0 ≤ H)
     {u : EuclideanSpace ℝ (Fin d) → ℝ} (hu : ContDiff ℝ 2 u)
@@ -797,7 +797,7 @@ section HarmonicLiouville
 /-- **Bernstein interior gradient estimate for harmonic functions** (ALL `d ≥ 1`, `R > 0`):
 for any `w ∈ C³(ℝ^d)` with `Δw = 0` on `B_R(x₀)` and `|w| ≤ M` on `closedBall x₀ R`,
 `∑_j (D_j w(x₀))² ≤ (2 d + 13) M² / R²`. -/
-@[main_result, cite evans2010 "Section 2.2 (Harmonic functions)" (relation := adapted)]
+@[main_result, cite gilbargtrudinger2001 "Section 2.2 (Harmonic functions)" (relation := adapted)]
 theorem harmonic_gradient_estimate {d : ℕ} {w : EuclideanSpace ℝ (Fin d) → ℝ}
     {x₀ : EuclideanSpace ℝ (Fin d)} {R M : ℝ} (hR : 0 < R) (_hM : 0 ≤ M)
     (hw : ContDiff ℝ 3 w)
@@ -1306,7 +1306,7 @@ lemma mollify_holder_le {d : ℕ} {ε α H : ℝ} (hε : 0 < ε) (_hH_nn : 0 ≤
 /-- **Global Harmonic Liouville Theorem of Order `2 + α`** (ALL `d ≥ 1`, `α ∈ (0, 1)`):
 any entire `C²(ℝ^d)` harmonic function (`Δu = 0`) with globally bounded `[D²u]_{C^{0,α}(ℝ^d)}`
 has **constant Hessian** `∀ x y, D_i D_j u x = D_i D_j u y`. -/
-@[main_result, cite evans2010 "Section 2.2 (Harmonic functions)" (relation := adapted)]
+@[main_result, cite simon1997 "Section 2.2 (Harmonic functions)" (relation := adapted)]
 theorem harmonic_liouville_c2alpha {d : ℕ} {α : ℝ} (hα : 0 < α) (hα1 : α < 1)
     {u : EuclideanSpace ℝ (Fin d) → ℝ} (hu : ContDiff ℝ 2 u)
     (hharm : ∀ x, coordLap u x = 0)
@@ -1487,7 +1487,7 @@ theorem harmonic_liouville_c2alpha {d : ℕ} {α : ℝ} (hα : 0 < α) (hα1 : �
 symmetric uniformly elliptic matrix `λ I ⪯ A ⪯ Λ I`):
 if `u ∈ C²(ℝ^d)` solves `L_A u = 0` everywhere with globally bounded `[D²u]_{C^{0,α}(ℝ^d)}`,
 then every coordinate Hessian entry `D_i D_j u` is constant on `ℝ^d`. -/
-@[main_result, cite evans2010 "Section 2.2 (Harmonic functions)" (relation := adapted)]
+@[main_result, cite simon1997 "Section 2.2 (Harmonic functions)" (relation := adapted)]
 theorem const_coeff_liouville_c2alpha {d : ℕ} {α lam Lam : ℝ} (hα : 0 < α) (hα1 : α < 1)
     {A : Matrix (Fin d) (Fin d) ℝ} (hA : IsUniformEllipticMat lam Lam A)
     {u : EuclideanSpace ℝ (Fin d) → ℝ} (hu : ContDiff ℝ 2 u)
@@ -2067,7 +2067,7 @@ for ALL `d ≥ 1`, ALL `α ∈ (0, 1)`, and ALL `0 < λ ≤ Λ`, there exists `C
 such that for every uniformly elliptic symmetric matrix `A` and every `u ∈ C²(ℝ^d)` with
 globally bounded `[D²u]_{C^{0,α}(ℝ^d)}`,
 `hessHolderSemi α univ u ≤ C * holderSemi α univ (constEllipticOp A u)`. -/
-@[main_result, cite evans2010 "Section 6.3 (Energy estimates)" (relation := adapted)]
+@[main_result, cite simon1997 "Section 6.3 (Energy estimates)" (relation := adapted)]
 theorem schauder_const_coeff_global {d : ℕ} (hd : 0 < d) {α lam Lam : ℝ}
     (hα : 0 < α) (hα1 : α < 1) (hlam : 0 < lam) (hlamLam : lam ≤ Lam) :
     ∃ C : ℝ, 0 < C ∧ ∀ A : Matrix (Fin d) (Fin d) ℝ, IsUniformEllipticMat lam Lam A →
@@ -4517,7 +4517,7 @@ for ALL `d ≥ 1`, ALL `α ∈ (0, 1)`, ALL uniformly elliptic `C^{0,α}` operat
 `u ∈ C²(ℝ^d)` with finite `C^{2,α}(closedBall x₀ R)` seminorm:
 `hessHolderSemi α (closedBall x₀ (R / 2)) u ≤
   C(d, α, λ, Λ, K, R) * (‖Lu‖_{C^{0,α}(B_R)} + ‖u‖_{C⁰(B_R)})`. -/
-@[main_result, cite evans2010 "Section 6.3 (Energy estimates)" (relation := adapted)]
+@[main_result, cite schauder1934 "Section 6.3 (Energy estimates)" (relation := adapted)]
 theorem schauder_interior_variable_coeff {d : ℕ} (hd : 0 < d) {α lam Lam K R : ℝ}
     (hα : 0 < α) (hα1 : α < 1) (hlam : 0 < lam) (hlamLam : lam ≤ Lam) (hK : 0 ≤ K) (hR : 0 < R)
     {a : Fin d → Fin d → EuclideanSpace ℝ (Fin d) → ℝ}
@@ -4848,7 +4848,7 @@ theorem schauder_interior_variable_coeff {d : ℕ} (hd : 0 < d) {α lam Lam K R 
 `ContDiffOn ℝ 2 u (ball x₀ R)` (no global smoothness on `ℝ^d`): extends `u` smoothly to `ℝ^d`
 via `radialCutoff x₀ (3 * R / 4) (7 * R / 8)` and applies `schauder_interior_variable_coeff`
 on `closedBall x₀ (2 * R / 3) ⊆ ball x₀ (3 * R / 4)`. -/
-@[main_result, cite evans2010 "Section 6.3 (Energy estimates)" (relation := adapted)]
+@[main_result, cite schauder1934 "Section 6.3 (Energy estimates)" (relation := adapted)]
 theorem schauder_interior_variable_coeff_local {d : ℕ} (hd : 0 < d) {α lam Lam K R : ℝ}
     (hα : 0 < α) (hα1 : α < 1) (hlam : 0 < lam) (hlamLam : lam ≤ Lam) (hK : 0 ≤ K) (hR : 0 < R)
     {a : Fin d → Fin d → EuclideanSpace ℝ (Fin d) → ℝ}
@@ -4978,7 +4978,7 @@ theorem schauder_interior_variable_coeff_local {d : ℕ} (hd : 0 < d) {α lam La
 bounds `‖u‖_{C⁰} + ‖Du‖_{C⁰} + [Du]_{C^{0,α}} + ‖D²u‖_{C⁰} + [D²u]_{C^{0,α}}` on
 `closedBall x₀ (R / 4)` by `C * (‖Lu‖_{C^{0,α}(B_{2R/3})} + ‖u‖_{C⁰(B_{2R/3})})`,
 combining `schauder_interior_variable_coeff_local` with `interp_ball_C2alpha`. -/
-@[main_result, cite evans2010 "Section 6.3 (Energy estimates)" (relation := adapted)]
+@[main_result, cite gilbargtrudinger2001 "Section 6.3 (Energy estimates)" (relation := adapted)]
 theorem schauder_interior_variable_coeff_full {d : ℕ} (hd : 0 < d) {α lam Lam K R : ℝ}
     (hα : 0 < α) (hα1 : α < 1) (hlam : 0 < lam) (hlamLam : lam ≤ Lam) (hK : 0 ≤ K) (hR : 0 < R)
     {a : Fin d → Fin d → EuclideanSpace ℝ (Fin d) → ℝ}
@@ -5174,7 +5174,7 @@ section AlphaZeroSharpness
 /-- **Sharpness of Schauder estimates at `α = 0`**:
 for every constant `C : ℝ`, there exists `u ∈ 𝓢(ℝ², ℝ)` with finite `‖Δu‖_{L^∞}` such that
 `C * ‖Δu‖_{L^∞} < ‖D₀ D₁ u‖_{L^∞}` (reusing `calderon_zygmund_hessian_Linfty_fails`). -/
-@[main_result, cite evans2010 "Section 6.3 (Energy estimates)" (relation := adapted)]
+@[main_result, cite gilbargtrudinger2001 "Section 6.3 (Energy estimates)" (relation := adapted)]
 theorem schauder_alpha_zero_fails :
     ∀ C : ℝ, ∃ u : 𝓢(EuclideanSpace ℝ (Fin 2), ℝ),
       eLpNorm (schwartzLaplacianReal u) ⊤ volume < ⊤ ∧

@@ -43,7 +43,7 @@ multidimensional periodic torus `𝕋^d` (`d ∈ {1, 2, 3}`) using `TorusSobolev
 
 * [evans2010]
 * [brezis2011]
-* [casasm1986]
+* [troltzsch2010]
 -/
 
 @[expose] public section
@@ -268,7 +268,7 @@ if `uStar ∈ K` satisfies the first-order VI and strict second-order coercivity
 `δ * ‖v - uStar‖² ≤ Hess (v - uStar) (v - uStar)` on the convex feasible set `K ⊆ L²(𝕋^d)`,
 then there exists `ρ > 0` such that `(δ / 4) ‖u - uStar‖_{L²(𝕋^d)}² ≤ J u - J uStar`
 for all `u ∈ K` with `‖u - uStar‖ < ρ`. -/
-@[main_result, cite casasm1986 "Section 2" (relation := adapted)]
+@[main_result, cite troltzsch2010 "Chapter 4" (relation := adapted)]
 theorem torus_semilinear_ssc_quadratic_growth (d : ℕ)
     {J : TorusHs d 0 → ℝ} {Hess : TorusHs d 0 →L[ℝ] StrongDual ℝ (TorusHs d 0)}
     {K : Set (TorusHs d 0)} (hK : Convex ℝ K) {uStar : TorusHs d 0} (huStar : uStar ∈ K)
@@ -288,7 +288,7 @@ a Legendre-split reduced Hessian `Hess h h = reg * ‖h‖² + Q h` (`reg > 0`, 
 sequentially continuous with `Q 0 = 0`) that is strictly positive on nonzero directions of the
 critical cone `criticalCone K uStar (fderiv ℝ J uStar)` yields strict local quadratic growth
 `(δ / 4) ‖u - uStar‖_{L²(𝕋^d)}² ≤ J u - J uStar` on `K`. -/
-@[main_result, cite casasm1986 "Section 2" (relation := adapted)]
+@[main_result, cite troltzsch2010 "Chapter 4" (relation := adapted)]
 theorem torus_semilinear_critical_cone_ssc (d : ℕ)
     {J : TorusHs d 0 → ℝ} {Hess : TorusHs d 0 →L[ℝ] StrongDual ℝ (TorusHs d 0)}
     {Q : TorusHs d 0 → ℝ} {reg : ℝ}
@@ -360,13 +360,13 @@ theorem torus_semilinear_pde_exists_unique (d : ℕ) {c₀ L_N : ℝ} (hc₀ : 0
       map_neg, norm_neg]
     calc ‖e.symm (N (ι y₁) - N (ι y₂))‖
         ≤ ‖(e.symm : TorusHs d 0 →L[ℝ] TorusHs d 2)‖ * ‖N (ι y₁) - N (ι y₂)‖ :=
-            ContinuousLinearMap.le_opNorm _ _
+            (e.symm : TorusHs d 0 →L[ℝ] TorusHs d 2).le_opNorm _
       _ ≤ (min c₀ 1)⁻¹ * (L_N * ‖ι y₁ - ι y₂‖) :=
             mul_le_mul he_norm (hN_lip _ _) (norm_nonneg _) (inv_nonneg.mpr hm_pos.le)
       _ = q * ‖ι (y₁ - y₂)‖ := by dsimp only [q]; rw [← map_sub]; ring
       _ ≤ q * (1 * ‖y₁ - y₂‖) :=
             mul_le_mul_of_nonneg_left
-              ((ContinuousLinearMap.le_opNorm _ _).trans
+              ((ι.le_opNorm _).trans
                 (mul_le_mul_of_nonneg_right (torusEmbed_opNorm_le_one d (by norm_num))
                   (norm_nonneg _))) hq_nn
       _ = q * ‖y₁ - y₂‖ := by rw [one_mul]
@@ -375,39 +375,49 @@ theorem torus_semilinear_pde_exists_unique (d : ℕ) {c₀ L_N : ℝ} (hc₀ : 0
     refine ⟨show (qNN : ℝ) < 1 from hq_lt, ?_⟩
     rw [lipschitzWith_iff_dist_le_mul]
     intro y₁ y₂
-    simpa [dist_eq_norm, qNN] using hT_lip u y₁ y₂
+    rw [dist_eq_norm, dist_eq_norm, show (qNN : ℝ) = q from rfl]
+    exact hT_lip u y₁ y₂
   have hfp : ∀ u, ∃ y : TorusHs d 2, Function.IsFixedPt (T u) y := fun u ↦
     let ⟨y, hy, _, _⟩ := (hcontr u).exists_fixedPoint (0 : TorusHs d 2) (edist_ne_top _ _)
     ⟨y, hy⟩
   choose S hS_fp using hfp
+  have hLe : ∀ y : TorusHs d 2, L y = e y := fun y ↦
+    by dsimp only [L]; rw [← he_eq]; rfl
   have hS_pde : ∀ u, L (S u) + N (ι (S u)) = u := fun u ↦ by
     have h1 : e (S u) = u - N (ι (S u)) := by
-      have := congrArg e (hS_fp u); rwa [e.apply_symm_apply] at this
-    have h2 : L (S u) = e (S u) := by rw [← he_eq]; rfl
-    rw [h2, h1]; abel
+      have htmp := congrArg e (hS_fp u)
+      simpa only [T, e.apply_symm_apply] using htmp.symm
+    rw [hLe (S u), h1]; abel
   have hS_uniq : ∀ u y, L y + N (ι y) = u → y = S u := fun u y hy ↦ by
     have hfp_y : Function.IsFixedPt (T u) y := by
       dsimp only [Function.IsFixedPt, T]
       have hLy : e y = u - N (ι y) := by
-        have h2 : L y = e y := by rw [← he_eq]; rfl
-        rw [← h2]; exact eq_sub_of_add_eq hy
+        rw [← hLe y]; exact eq_sub_of_add_eq hy
       rw [← hLy, e.symm_apply_apply]
-    exact (hcontr u).fixedPoint_unique hfp_y (hS_fp u)
+    exact ((hcontr u).fixedPoint_unique hfp_y).trans
+      ((hcontr u).fixedPoint_unique (hS_fp u)).symm
   refine ⟨S, hS_pde, hS_uniq, fun u₁ u₂ ↦ ?_⟩
   have hdiff : S u₁ - S u₂ = e.symm ((u₁ - u₂) - (N (ι (S u₁)) - N (ι (S u₂)))) := by
     have h1 := hS_fp u₁
     have h2 := hS_fp u₂
     dsimp only [Function.IsFixedPt, T] at h1 h2
     calc S u₁ - S u₂
-        = e.symm (u₁ - N (ι (S u₁))) - e.symm (u₂ - N (ι (S u₂))) := by rw [← h1, ← h2]
+        = e.symm (u₁ - N (ι (S u₁))) - e.symm (u₂ - N (ι (S u₂))) := by
+            conv_lhs => rw [← h1, ← h2]
       _ = e.symm ((u₁ - N (ι (S u₁))) - (u₂ - N (ι (S u₂)))) := (map_sub _ _ _).symm
       _ = e.symm ((u₁ - u₂) - (N (ι (S u₁)) - N (ι (S u₂)))) := by
             congr 1; abel
+  have hι_lip : ‖ι (S u₁) - ι (S u₂)‖ ≤ ‖S u₁ - S u₂‖ := by
+    rw [← map_sub]
+    calc ‖ι (S u₁ - S u₂)‖ ≤ ‖ι‖ * ‖S u₁ - S u₂‖ := ι.le_opNorm _
+      _ ≤ 1 * ‖S u₁ - S u₂‖ :=
+          mul_le_mul_of_nonneg_right (torusEmbed_opNorm_le_one d (by norm_num)) (norm_nonneg _)
+      _ = ‖S u₁ - S u₂‖ := one_mul _
   have hbd : ‖S u₁ - S u₂‖ ≤ (min c₀ 1)⁻¹ * ‖u₁ - u₂‖ + q * ‖S u₁ - S u₂‖ := by
     calc ‖S u₁ - S u₂‖
         = ‖e.symm ((u₁ - u₂) - (N (ι (S u₁)) - N (ι (S u₂))))‖ := by rw [hdiff]
       _ ≤ (min c₀ 1)⁻¹ * ‖(u₁ - u₂) - (N (ι (S u₁)) - N (ι (S u₂)))‖ :=
-            (ContinuousLinearMap.le_opNorm _ _).trans
+            ((e.symm : TorusHs d 0 →L[ℝ] TorusHs d 2).le_opNorm _).trans
               (mul_le_mul_of_nonneg_right he_norm (norm_nonneg _))
       _ ≤ (min c₀ 1)⁻¹ * (‖u₁ - u₂‖ + ‖N (ι (S u₁)) - N (ι (S u₂))‖) :=
             mul_le_mul_of_nonneg_left (norm_sub_le _ _) (inv_nonneg.mpr hm_pos.le)
@@ -415,18 +425,14 @@ theorem torus_semilinear_pde_exists_unique (d : ℕ) {c₀ L_N : ℝ} (hc₀ : 0
             mul_le_mul_of_nonneg_left (add_le_add le_rfl (hN_lip _ _)) (inv_nonneg.mpr hm_pos.le)
       _ ≤ (min c₀ 1)⁻¹ * (‖u₁ - u₂‖ + L_N * ‖S u₁ - S u₂‖) :=
             mul_le_mul_of_nonneg_left
-              (add_le_add le_rfl (mul_le_mul_of_nonneg_left
-                (by rw [← map_sub]
-                    exact (ContinuousLinearMap.le_opNorm _ _).trans
-                      (by simpa using mul_le_mul_of_nonneg_right
-                        (torusEmbed_opNorm_le_one d (by norm_num)) (norm_nonneg _))) hLN_nn))
+              (add_le_add le_rfl (mul_le_mul_of_nonneg_left hι_lip hLN_nn))
               (inv_nonneg.mpr hm_pos.le)
       _ = (min c₀ 1)⁻¹ * ‖u₁ - u₂‖ + q * ‖S u₁ - S u₂‖ := by dsimp only [q]; ring
   have h1q : 0 < 1 - q := by linarith
   have hmul : (1 - q) * ‖S u₁ - S u₂‖ ≤ (min c₀ 1)⁻¹ * ‖u₁ - u₂‖ := by linarith
   have hdiv : ‖S u₁ - S u₂‖ ≤ (min c₀ 1)⁻¹ / (1 - q) * ‖u₁ - u₂‖ := by
     have := (le_div_iff₀' h1q).mpr hmul
-    rwa [div_mul_eq_mul_div, mul_comm (‖u₁ - u₂‖), ← mul_div_assoc] at this
+    rwa [mul_div_right_comm] at this
   have hsimp : (min c₀ 1)⁻¹ / (1 - q) = (min c₀ 1 - L_N)⁻¹ := by
     have hsub_pos : 0 < min c₀ 1 - L_N := by linarith
     dsimp only [q]
@@ -454,7 +460,7 @@ lemma torusConv_l1_summable_and_le (d : ℕ) {a b : (Fin d → ℤ) → ℂ}
   have hprod_s : Summable (fun p : (Fin d → ℤ) × (Fin d → ℤ) ↦ ‖a p.1 * b (p.2 - p.1)‖) := by
     have := hprod.comp_injective e.symm.injective
     refine this.congr fun p ↦ ?_
-    simp [e, norm_mul]
+    simp [e]
   have hrow : ∀ k : Fin d → ℤ, Summable (fun j : Fin d → ℤ ↦ ‖a j * b (k - j)‖) := fun k ↦
     (hprod_s.comp_injective (i := fun j ↦ (j, k)) (fun j₁ j₂ h ↦ congrArg Prod.fst h)).congr
       fun _ ↦ rfl
@@ -465,7 +471,7 @@ lemma torusConv_l1_summable_and_le (d : ℕ) {a b : (Fin d → ℤ) → ℂ}
   have hprod_k : Summable (fun p : (Fin d → ℤ) × (Fin d → ℤ) ↦ ‖a p.2 * b (p.1 - p.2)‖) :=
     hprod_s.comp_injective eSwap.injective
   have hsum_row : Summable (fun k : Fin d → ℤ ↦ ∑' j : Fin d → ℤ, ‖a j * b (k - j)‖) :=
-    (hprod_k.prod_factor.congr fun _ ↦ rfl)
+    ((summable_prod_of_nonneg (fun _ ↦ norm_nonneg _)).mp hprod_k).2
   have hconv_sum : Summable (fun k : Fin d → ℤ ↦ ‖torusConv d a b k‖) :=
     hsum_row.of_nonneg_of_le (fun _ ↦ norm_nonneg _) hpt
   refine ⟨hconv_sum, ?_⟩
@@ -506,22 +512,30 @@ lemma torusConv_comm (d : ℕ) (a b : (Fin d → ℤ) → ℂ) :
   ext k
   unfold torusConv
   let e : (Fin d → ℤ) ≃ (Fin d → ℤ) := Equiv.subLeft k
-  simpa [e, mul_comm] using e.tsum_eq (fun j ↦ a j * b (k - j))
+  have h := e.tsum_eq (fun j : Fin d → ℤ ↦ a j * b (k - j))
+  rw [← h]
+  refine tsum_congr fun j ↦ ?_
+  change a (k - j) * b (k - (k - j)) = b j * a (k - j)
+  rw [sub_sub_cancel, mul_comm]
 
 lemma torusConv_sub_left (d : ℕ) {a₁ a₂ b : (Fin d → ℤ) → ℂ}
     (ha₁ : Summable (fun k ↦ ‖a₁ k‖)) (ha₂ : Summable (fun k ↦ ‖a₂ k‖))
     (hb : Summable (fun k ↦ ‖b k‖)) :
     torusConv d (a₁ - a₂) b = torusConv d a₁ b - torusConv d a₂ b := by
+  have hb_bd : ∀ m : Fin d → ℤ, ‖b m‖ ≤ ∑' r, ‖b r‖ :=
+    fun m ↦ hb.le_tsum m fun _ _ ↦ norm_nonneg _
   have h1 : ∀ k, Summable (fun j : Fin d → ℤ ↦ a₁ j * b (k - j)) := fun k ↦
-    ((ha₁.mul_left (∑' m, ‖b m‖)).of_nonneg_of_le (fun _ ↦ norm_nonneg _) fun j ↦ by
-      rw [norm_mul, mul_comm]
-      exact mul_le_mul_of_nonneg_right (hb.le_tsum (k - j) fun _ _ ↦ norm_nonneg _)
-        (norm_nonneg _)).of_norm
+    Summable.of_norm <| Summable.of_nonneg_of_le (fun _ ↦ norm_nonneg _)
+      (fun j ↦ by
+        rw [norm_mul]
+        exact mul_le_mul_of_nonneg_left (hb_bd (k - j)) (norm_nonneg _))
+      (ha₁.mul_right (∑' m, ‖b m‖))
   have h2 : ∀ k, Summable (fun j : Fin d → ℤ ↦ a₂ j * b (k - j)) := fun k ↦
-    ((ha₂.mul_left (∑' m, ‖b m‖)).of_nonneg_of_le (fun _ ↦ norm_nonneg _) fun j ↦ by
-      rw [norm_mul, mul_comm]
-      exact mul_le_mul_of_nonneg_right (hb.le_tsum (k - j) fun _ _ ↦ norm_nonneg _)
-        (norm_nonneg _)).of_norm
+    Summable.of_norm <| Summable.of_nonneg_of_le (fun _ ↦ norm_nonneg _)
+      (fun j ↦ by
+        rw [norm_mul]
+        exact mul_le_mul_of_nonneg_left (hb_bd (k - j)) (norm_nonneg _))
+      (ha₂.mul_right (∑' m, ‖b m‖))
   ext k; simp only [torusConv, Pi.sub_apply, sub_mul]
   exact (h1 k).tsum_sub (h2 k)
 
@@ -563,10 +577,11 @@ lemma torusConv_assoc (d : ℕ) {a b c : (Fin d → ℤ) → ℂ}
       ∑' p : (Fin d → ℤ) × (Fin d → ℤ), a p.1 * b p.2 * c (k - p.1 - p.2) := by
     unfold torusConv
     have hps : Summable (fun p : (Fin d → ℤ) × (Fin d → ℤ) ↦
-        a p.1 * (b p.2 * c (k - p.1 - p.2))) :=
-      (hprod.of_norm).congr fun p ↦ by ring
-    rw [← hps.tsum_prod]
-    exact (tsum_congr fun x ↦ by rw [tsum_mul_left]; congr 1; exact tsum_congr fun y ↦ by ring)
+        a p.1 * b p.2 * c (k - p.1 - p.2)) := hprod.of_norm
+    rw [hps.tsum_prod]
+    refine tsum_congr fun x ↦ ?_
+    rw [← tsum_mul_left]
+    exact tsum_congr fun y ↦ by ring
   exact hL.trans hR.symm
 
 /-- Cubic nonlinearity `y ↦ y³` as an explicit operator `H²(𝕋^d) → L²(𝕋^d)` for `d ≤ 3`,
@@ -578,9 +593,9 @@ def torusCubicOp (d : ℕ) (hd : d ≤ 3) (y : TorusHs d 2) : TorusHs d 0 :=
   have ha3 := (torusConv_l1_summable_and_le d ha2 ha).1
   ⟨torusConv d (torusConv d a a) a, (memℓp_two_of_summable_norm d ha3).1⟩
 
-/-- **Unconditional Banach fixed-point existence and uniqueness for the cubic semilinear elliptic
-PDE `(-Δ + c₀) y + y³ = u` in `H²(𝕋^d)` for ALL `d ≤ 3`** (including `d = 2, 3`!):
-zero assumed `hpde`, zero assumed `L_isom`, zero assumed `hS_lip`! -/
+/-- **Unconditional small-data Banach fixed-point existence and uniqueness for the cubic semilinear
+elliptic PDE `(-Δ + c₀) y + y³ = u` in `H²(𝕋^d)` for ALL `d ≤ 3`** (including `d = 2, 3`, for
+`‖u‖ ≤ m * R / 2` with `3 * C_d³ * R² ≤ m / 2`): zero assumed `hpde`, `L_isom`, or `hS_lip`! -/
 @[main_result, cite evans2010 "Chapter 9, Section 9.2" (relation := adapted)]
 theorem torus_cubic_pde_exists_unique (d : ℕ) (hd : d ≤ 3) {c₀ : ℝ} (hc₀ : 0 < c₀) :
     let L := torusEllipticOp d (fun _ ↦ 1) c₀ 0
@@ -624,7 +639,10 @@ theorem torus_cubic_pde_exists_unique (d : ℕ) (hd : d ≤ 3) {c₀ : ℝ} (hc�
       have ⟨hb, hb_le⟩ := torusH2_l1_embedding d hd y₂
       have ⟨hab_d, hab_dle⟩ := torusH2_l1_embedding d hd (y₁ - y₂)
       have hab_eq : (torusEmbed d (by norm_num : (0 : ℝ) ≤ 2) (y₁ - y₂) : (Fin d → ℤ) → ℂ) =
-          a - b := by ext k; exact congrFun (congrArg Subtype.val (map_sub _ _ _)) k
+          a - b := by
+        ext k
+        exact congrFun (congrArg Subtype.val
+          (map_sub (torusEmbed d (by norm_num : (0 : ℝ) ≤ 2)) y₁ y₂)) k
       rw [hab_eq] at hab_d hab_dle
       have hA : ∑' k, ‖a k‖ ≤ C_d * R :=
         ha_le.trans (mul_le_mul_of_nonneg_left hy₁ hCd_nn)
@@ -650,8 +668,9 @@ theorem torus_cubic_pde_exists_unique (d : ℕ) (hd : d ≤ 3) {c₀ : ℝ} (hc�
           have e5 := torusConv_assoc d hab_d ha hb
           have e6 := torusConv_assoc d hab_d hb hb
           have c2 : torusConv d (torusConv d a a) b = torusConv d (torusConv d a b) a := by
-            rw [torusConv_assoc d ha ha hb, torusConv_comm d a,
-              ← torusConv_assoc d ha hb ha]
+            calc torusConv d (torusConv d a a) b
+                = torusConv d a (torusConv d a b) := torusConv_assoc d ha ha hb
+              _ = torusConv d (torusConv d a b) a := torusConv_comm d _ _
           have hba : Summable (fun k ↦ ‖torusConv d b a k‖) := by
             rw [torusConv_comm d b a]; exact hab
           ext m
@@ -674,8 +693,8 @@ theorem torus_cubic_pde_exists_unique (d : ℕ) (hd : d ≤ 3) {c₀ : ℝ} (hc�
             have eq_ab2 : torusConv d (torusConv d b a) b m =
                 torusConv d (torusConv d a b) b m := by rw [torusConv_comm d b a]
             rw [← f1, ← f2, ← f3, eq_ab1, eq_ab2]; ring
+          simp only [Pi.sub_apply, Pi.add_apply]
           rw [hstep1, congrFun e4 m, congrFun e5 m, congrFun e6 m]
-          simp only [Pi.add_apply]
         exact congrFun hsub1 k
       have hsum_t : Summable (fun k ↦ ‖(torusCubicOp d hd y₁ - torusCubicOp d hd y₂) k‖) :=
         ((ht1.add ht2).add ht3).of_nonneg_of_le (fun _ ↦ norm_nonneg _) fun k ↦ by
@@ -706,8 +725,16 @@ theorem torus_cubic_pde_exists_unique (d : ℕ) (hd : d ≤ 3) {c₀ : ℝ} (hc�
                 linarith
           _ ≤ (C_d * ‖y₁ - y₂‖) * ((C_d * R) ^ 2 + (C_d * R) * (C_d * R) + (C_d * R) ^ 2) :=
                 mul_le_mul hab_dle (by
-                  nlinarith [tsum_nonneg fun k ↦ norm_nonneg (a k),
-                    tsum_nonneg fun k ↦ norm_nonneg (b k)])
+                  have hAn : 0 ≤ ∑' k : Fin d → ℤ, ‖a k‖ := tsum_nonneg fun _ ↦ norm_nonneg _
+                  have hBn : 0 ≤ ∑' k : Fin d → ℤ, ‖b k‖ := tsum_nonneg fun _ ↦ norm_nonneg _
+                  have hAA : (∑' k : Fin d → ℤ, ‖a k‖) ^ 2 ≤ (C_d * R) ^ 2 :=
+                    pow_le_pow_left₀ hAn hA 2
+                  have hBB : (∑' k : Fin d → ℤ, ‖b k‖) ^ 2 ≤ (C_d * R) ^ 2 :=
+                    pow_le_pow_left₀ hBn hB 2
+                  have hAB : (∑' k : Fin d → ℤ, ‖a k‖) * (∑' k : Fin d → ℤ, ‖b k‖) ≤
+                      (C_d * R) * (C_d * R) :=
+                    mul_le_mul hA hB hBn (mul_nonneg hCd_nn hR.le)
+                  linarith)
                   (by positivity) (by positivity)
           _ = 3 * C_d ^ 3 * R ^ 2 * ‖y₁ - y₂‖ := by ring
       have h2le := (memℓp_two_of_summable_norm d hsum_t).2
@@ -721,7 +748,7 @@ theorem torus_cubic_pde_exists_unique (d : ℕ) (hd : d ≤ 3) {c₀ : ℝ} (hc�
     rw [Metric.mem_closedBall, dist_zero_right] at hy ⊢
     calc ‖e.symm (u - torusCubicOp d hd y)‖
         ≤ m⁻¹ * ‖u - torusCubicOp d hd y‖ :=
-            (ContinuousLinearMap.le_opNorm _ _).trans
+            ((e.symm : TorusHs d 0 →L[ℝ] TorusHs d 2).le_opNorm _).trans
               (mul_le_mul_of_nonneg_right he_norm (norm_nonneg _))
       _ ≤ m⁻¹ * (‖u‖ + ‖torusCubicOp d hd y‖) :=
             mul_le_mul_of_nonneg_left (norm_sub_le _ _) (inv_nonneg.mpr hm_pos.le)
@@ -738,8 +765,10 @@ theorem torus_cubic_pde_exists_unique (d : ℕ) (hd : d ≤ 3) {c₀ : ℝ} (hc�
     refine ⟨by norm_num, ?_⟩
     rw [lipschitzWith_iff_dist_le_mul]
     intro y₁ y₂
-    have hy₁ : ‖y₁.1‖ ≤ R := by simpa [B, Metric.mem_closedBall, dist_zero_right] using y₁.2
-    have hy₂ : ‖y₂.1‖ ≤ R := by simpa [B, Metric.mem_closedBall, dist_zero_right] using y₂.2
+    have hy₁ : ‖y₁.1‖ ≤ R := mem_closedBall_zero_iff.mp y₁.2
+    have hy₂ : ‖y₂.1‖ ≤ R := mem_closedBall_zero_iff.mp y₂.2
+    rw [Subtype.dist_eq, Subtype.dist_eq, dist_eq_norm, dist_eq_norm,
+      show ((1 / 2 : ℝ≥0) : ℝ) = (1 / 2 : ℝ) by norm_num]
     change ‖e.symm (u - torusCubicOp d hd y₁.1) - e.symm (u - torusCubicOp d hd y₂.1)‖ ≤
       (1 / 2 : ℝ) * ‖y₁.1 - y₂.1‖
     rw [← map_sub,
@@ -747,7 +776,7 @@ theorem torus_cubic_pde_exists_unique (d : ℕ) (hd : d ≤ 3) {c₀ : ℝ} (hc�
         -(torusCubicOp d hd y₁.1 - torusCubicOp d hd y₂.1) by abel, map_neg, norm_neg]
     calc ‖e.symm (torusCubicOp d hd y₁.1 - torusCubicOp d hd y₂.1)‖
         ≤ m⁻¹ * ‖torusCubicOp d hd y₁.1 - torusCubicOp d hd y₂.1‖ :=
-            (ContinuousLinearMap.le_opNorm _ _).trans
+            ((e.symm : TorusHs d 0 →L[ℝ] TorusHs d 2).le_opNorm _).trans
               (mul_le_mul_of_nonneg_right he_norm (norm_nonneg _))
       _ ≤ m⁻¹ * (3 * C_d ^ 3 * R ^ 2 * ‖y₁.1 - y₂.1‖) :=
             mul_le_mul_of_nonneg_left (hcub_lip y₁.1 y₂.1 hy₁ hy₂) (inv_nonneg.mpr hm_pos.le)
@@ -755,23 +784,25 @@ theorem torus_cubic_pde_exists_unique (d : ℕ) (hd : d ≤ 3) {c₀ : ℝ} (hc�
             mul_le_mul_of_nonneg_left
               (mul_le_mul_of_nonneg_right hsmall (norm_nonneg _)) (inv_nonneg.mpr hm_pos.le)
       _ = (1 / 2 : ℝ) * ‖y₁.1 - y₂.1‖ := by field_simp [hm_pos.ne']
-  haveI : CompleteSpace B := Metric.isClosed_closedBall.completeSpace_coe
+  have : CompleteSpace B := Metric.isClosed_closedBall.completeSpace_coe
   let y0 : B := ⟨0, Metric.mem_closedBall_self hR.le⟩
-  obtain ⟨y, hy_fp, _, hy_uniq⟩ := hcontr.exists_fixedPoint y0 (edist_ne_top _ _)
-  refine ⟨y.1, ⟨by simpa [B, Metric.mem_closedBall, dist_zero_right] using y.2, ?_⟩, ?_⟩
+  have : Nonempty ↑B := ⟨y0⟩
+  obtain ⟨y, hy_fp, _, _⟩ := hcontr.exists_fixedPoint y0 (edist_ne_top _ _)
+  have hLe : ∀ z : TorusHs d 2, L z = e z := fun z ↦ by dsimp only [L]; rw [← he_eq]; rfl
+  refine ⟨y.1, ⟨mem_closedBall_zero_iff.mp y.2, ?_⟩, ?_⟩
   · have h1 : e y.1 = u - torusCubicOp d hd y.1 := by
       have hfp : e.symm (u - torusCubicOp d hd y.1) = y.1 := congrArg Subtype.val hy_fp
-      have := congrArg e hfp; rwa [e.apply_symm_apply] at this
-    have h2 : L y.1 = e y.1 := by rw [← he_eq]; rfl
-    rw [h2, h1]; abel
+      have htmp := congrArg e hfp
+      simpa only [e.apply_symm_apply] using htmp.symm
+    rw [hLe y.1, h1]; abel
   · rintro z ⟨hzR, hz_eq⟩
-    have hzB : z ∈ B := by simpa [B, Metric.mem_closedBall, dist_zero_right] using hzR
+    have hzB : z ∈ B := mem_closedBall_zero_iff.mpr hzR
     have hz_fp : Function.IsFixedPt T ⟨z, hzB⟩ := by
       apply Subtype.ext
       change e.symm (u - torusCubicOp d hd z) = z
-      have h2 : L z = e z := by rw [← he_eq]; rfl
-      rw [← eq_sub_of_add_eq hz_eq, h2, e.symm_apply_apply]
-    exact congrArg Subtype.val (hy_uniq ⟨z, hzB⟩ hz_fp)
+      rw [← eq_sub_of_add_eq hz_eq, hLe z, e.symm_apply_apply]
+    exact congrArg Subtype.val
+      ((hcontr.fixedPoint_unique hz_fp).trans (hcontr.fixedPoint_unique hy_fp).symm)
 
 end SemilinearTorusPDEExistence
 

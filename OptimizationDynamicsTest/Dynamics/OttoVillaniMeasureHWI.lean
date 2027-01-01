@@ -47,7 +47,7 @@ theorem log_det_two_id_le_three :
 
 /-- Pointwise KL linearization cubic lower & quadratic upper bounds at `u = -1/2` and `u = 1`. -/
 theorem kl_lin_smoke :
-    ((-1 / 2 : ℝ) ^ 2 / 2 - |-1 / 2 : ℝ| ^ 3 / 3 ≤
+    ((-1 / 2 : ℝ) ^ 2 / 2 - |(-1 / 2 : ℝ)| ^ 3 / 3 ≤
       (1 + (-1 / 2 : ℝ)) * Real.log (1 + (-1 / 2 : ℝ)) - (-1 / 2 : ℝ)) ∧
     ((1 + (1 : ℝ)) * Real.log (1 + (1 : ℝ)) - (1 : ℝ) ≤ (1 : ℝ) ^ 2) :=
   ⟨kl_linearization_lower (by norm_num), (kl_linearization_bounds (by norm_num)).2⟩

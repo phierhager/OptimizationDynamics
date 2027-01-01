@@ -5,10 +5,12 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-import OptimizationDynamics.OptimalControl.SemilinearTorusAdjoint
+public import OptimizationDynamics.OptimalControl.SemilinearTorusAdjoint
 import OptimizationDynamics.Meta.Provenance
 
 /-! # Tests for 2nd derivative, Neumann invertibility, and adjoint on `𝕋^d` (`d ≤ 3`) -/
+
+@[expose] public section
 
 open OptimizationDynamics.PDE.Elliptic
 open OptimizationDynamics.OptimalControl.SemilinearTorusCubic
@@ -36,7 +38,7 @@ example :
 
 /-- Concrete 3D end-to-end test of `torus_cubic_reduced_gradient_uncond_3d` on `𝕋³`
 with `c₀ = 1`, `α = 1`, `y_d = 0`, and explicit radius `R = (6 * (C³ + 1))⁻¹`. -/
-example :
+theorem torus3d_cubic_reduced_gradient_test :
     let C := ‖torusH2ToL1 3 (by norm_num)‖
     let R := (6 * (C ^ 3 + 1))⁻¹
     let m := min (1 : ℝ) 1

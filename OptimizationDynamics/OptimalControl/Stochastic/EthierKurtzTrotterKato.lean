@@ -95,7 +95,7 @@ lemma discreteResolvent_summable {E : Type*} [NormedAddCommGroup E] [NormedSpace
 
 /-- **Exact uniform Hille–Yosida resolvent bound:**
 `‖discreteResolvent P h lam‖ ≤ lam⁻¹` for ALL contractions `‖P‖ ≤ 1`, ALL `h > 0`, ALL `lam > 0`. -/
-@[main_result, cite pazy1983
+@[main_result, cite ethierkurtz1986
   "Chapter 1, Theorem 3.1 (Uniform Hille–Yosida resolvent bound for discrete generators)"
   (relation := adapted)]
 theorem discreteResolvent_norm_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -129,7 +129,7 @@ theorem discreteResolvent_norm_le {E : Type*} [NormedAddCommGroup E] [NormedSpac
 /-- **Exact two-sided resolvent identity:**
 `(lam • 1 - discreteGen P h) * discreteResolvent P h lam = 1` and
 `discreteResolvent P h lam * (lam • 1 - discreteGen P h) = 1`. -/
-@[main_result, cite pazy1983
+@[main_result, cite ethierkurtz1986
   "Chapter 1 (Exact Neumann-series inverse identity for discrete Markov generators)"
   (relation := adapted)]
 theorem discreteResolvent_inv_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -228,7 +228,7 @@ theorem strong_conv_of_dense {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
 if `‖P_n‖ ≤ 1`, `h_n > 0`, `‖Rlim‖ ≤ lam⁻¹`, `(lam • 1 - A) u` ranges over a dense set for
 `u ∈ D`, `Rlim ((lam • 1 - A) u) = u`, and **`discreteGen (P_n) (h_n) u → A u`** for all
 `u ∈ D`, then **`discreteResolvent (P_n) (h_n) lam y → Rlim y` for ALL `y : E`!** -/
-@[main_result, cite pazy1983
+@[main_result, cite ethierkurtz1986
   "Chapter 3, Theorem 4.2 (Strong resolvent convergence from core generator convergence)"
   (relation := adapted)]
 theorem discrete_resolvent_strong_conv {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -272,7 +272,7 @@ Combines `TrotterKato.trotterKato_uniform_on_compacts` with
 `EthierKurtzAndDonsker.ethierKurtz_floor_step_bound` to prove uniform convergence
 `sup_{t ∈ [0, T₀]} ‖((P n) ^ ⌊t / h n⌋) x - T.op t x‖ → 0` for any contraction Markov
 family `(P n)` whose discrete resolvents converge strongly to `Rlim`! -/
-@[main_result, cite pazy1983
+@[main_result, cite ethierkurtz1986
   "Chapter 3, Theorems 4.2 & 5.8 (Ethier–Kurtz convergence via Trotter–Kato)"
   (relation := adapted)]
 theorem ethierKurtz_via_trotterKato {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -629,7 +629,7 @@ Constructs `S_n(t) = poissonSemigroup (P n) h_n` and `Rlim = laplaceResolvent T 
 **PROVES** `hS_eq`, `hS_gb`, `hsemi`, `hR_comm`, `hRT_comm`, `hR_inv`, `hR_dense`, **`hduh`**,
 and **`hduh_cont`** directly from first principles!
 Zero assumed Duhamel, commutation, resolvent-inverse, or semigroup-identity hypotheses! -/
-@[main_result, cite pazy1983
+@[main_result, cite ethierkurtz1986
   "Chapter 3, Theorems 4.2 & 5.8 (Unconditional Ethier–Kurtz via Trotter–Kato)"
   (relation := adapted)]
 theorem ethierKurtz_via_trotterKato_uncond {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

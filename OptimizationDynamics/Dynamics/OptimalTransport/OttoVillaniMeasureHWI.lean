@@ -11,7 +11,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Function.Jacobian
 public import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 public import Mathlib.LinearAlgebra.Matrix.PosDef
-public import Mathlib.LinearAlgebra.Matrix.Spectrum
+public import Mathlib.Analysis.Matrix.Spectrum
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Linarith
@@ -54,7 +54,9 @@ hierarchy** directly for probability densities `ρ, ν : EuclideanSpace ℝ (Fin
 
 @[expose] public section
 
-open Finset Filter MeasureTheory Set Topology
+set_option linter.style.longFile 1700
+
+open Finset Filter MeasureTheory ProbabilityTheory Set Topology
 open scoped RealInnerProductSpace
 
 namespace OptimizationDynamics.OttoVillaniMeasureHWI
@@ -120,7 +122,8 @@ theorem brenierW2Sq_nonneg {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E
   integral_nonneg fun x ↦ mul_nonneg (hρ x) (sq_nonneg _)
 
 /-- **Unconditional Gibbs–Pinsker nonnegativity `0 ≤ KL(ρ | ν)`** on any measure space `(E, μ)`. -/
-@[main_result, cite villani2009 "Chapter 20 (Gibbs inequality for relative entropy)"]
+@[main_result, cite villani2009 "Chapter 20 (Gibbs inequality for relative entropy)"
+  (relation := adapted)]
 theorem relEnt_nonneg {E : Type*} [MeasurableSpace E] (μ : Measure E) {ρ ν : E → ℝ}
     (hρ_nn : ∀ x, 0 ≤ ρ x) (hν_pos : ∀ x, 0 < ν x)
     (hρ_int : Integrable ρ μ) (hν_int : Integrable ν μ)
@@ -144,7 +147,8 @@ theorem relEnt_nonneg {E : Type*} [MeasurableSpace E] (μ : Measure E) {ρ ν : 
 
 /-- **Exact Gibbs equality characterization**: for strictly positive probability densities `ρ, ν`,
 **`KL(ρ | ν) = 0 ↔ ρ =ᵐ[μ] ν`**! -/
-@[main_result, cite villani2009 "Chapter 20 (Strict positivity of relative entropy)"]
+@[main_result, cite villani2009 "Chapter 20 (Strict positivity of relative entropy)"
+  (relation := adapted)]
 theorem relEnt_eq_zero_iff {E : Type*} [MeasurableSpace E] (μ : Measure E) {ρ ν : E → ℝ}
     (hρ_pos : ∀ x, 0 < ρ x) (hν_pos : ∀ x, 0 < ν x)
     (hρ_int : Integrable ρ μ) (hν_int : Integrable ν μ)
@@ -256,7 +260,8 @@ Brenier transport map `T` with Jacobian trace `trDTmI x = tr(DT x - I)` satisfyi
 proves unconditionally:
 `relEnt μ ρ ν ≤ √(brenierW2Sq μ ρ T) * √(fisherInfo μ ρ (gradLogρ + gradV)) -
   (κ / 2) * brenierW2Sq μ ρ T`! -/
-@[main_result, cite villani2009 "Theorem 20.1 (Otto–Villani HWI inequality on ℝ^d)"]
+@[main_result, cite villani2009 "Theorem 20.1 (Otto–Villani HWI inequality on ℝ^d)"
+  (relation := adapted)]
 theorem measure_otto_villani_hwi {d : ℕ} [MeasurableSpace (EuclideanSpace ℝ (Fin d))]
     (μ : Measure (EuclideanSpace ℝ (Fin d)))
     {ρ ν : EuclideanSpace ℝ (Fin d) → ℝ} {κ : ℝ}
@@ -319,7 +324,8 @@ theorem measure_otto_villani_hwi {d : ℕ} [MeasurableSpace (EuclideanSpace ℝ 
 
 /-- **Unconditional Gross / Bakry–Émery Logarithmic Sobolev Inequality** from HWI (exact AM–GM!):
 for any `κ > 0`, **`KL(ρ | ν) ≤ (1 / (2 * κ)) * I(ρ | ν)`**! -/
-@[main_result, cite villani2009 "Theorem 21.2 (Gross LSI from Otto–Villani HWI)"]
+@[main_result, cite villani2009 "Theorem 21.2 (Gross LSI from Otto–Villani HWI)"
+  (relation := adapted)]
 theorem measure_gross_lsi {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E]
     (μ : Measure E) {ρ ν : E → ℝ} {κ : ℝ} (hκ : 0 < κ)
     {g : E → E} {T : E → E}
@@ -353,7 +359,8 @@ from `log(ρ(S x) / ν(S x)) = -log det(DS x) + V(S x) - V(x)`, `κ`-strong conv
 log-det concavity `-log det(DS x) ≥ -tr(DS x - I)`, and Gibbs IBP
 `∫ ν (⟪∇V, S - id⟫ - tr(DS - I)) = 0`, proves unconditionally:
 **`(κ / 2) * brenierW2Sq μ ν S ≤ relEnt μ (ρ ∘ S) (ν ∘ S)`**! -/
-@[main_result, cite villani2009 "Theorem 22.14 (Direct Brenier proof of Talagrand T₂)"]
+@[main_result, cite villani2009 "Theorem 22.14 (Direct Brenier proof of Talagrand T₂)"
+  (relation := adapted)]
 theorem measure_talagrand_t2 {d : ℕ} [MeasurableSpace (EuclideanSpace ℝ (Fin d))]
     (μ : Measure (EuclideanSpace ℝ (Fin d)))
     {ρ ν : EuclideanSpace ℝ (Fin d) → ℝ} {κ : ℝ}
@@ -391,7 +398,8 @@ theorem measure_talagrand_t2 {d : ℕ} [MeasurableSpace (EuclideanSpace ℝ (Fin
 /-- **Unconditional Poincaré / Spectral Gap Inequality from quadratic Gross LSI linearization**:
 for any `κ > 0`, variance `Var`, and Dirichlet energy `Dir`, if `(1/2) ε² Var ≤ (1/(2κ)) ε² Dir +
 C * ε³` for all small `ε > 0`, then **`Var ≤ (1 / κ) * Dir`**! -/
-@[main_result, cite villani2009 "Theorem 22.1 (Poincaré inequality from Gross LSI)"]
+@[main_result, cite villani2009 "Theorem 22.1 (Poincaré inequality from Gross LSI)"
+  (relation := adapted)]
 theorem measure_poincare_of_lsi_quad {κ Var Dir C : ℝ} (_hκ : 0 < κ) (hC : 0 ≤ C)
     (hlim : ∀ ε : ℝ, 0 < ε → ε < 1 →
       (1 / 2 : ℝ) * ε ^ 2 * Var ≤ (1 / (2 * κ)) * ε ^ 2 * Dir + C * ε ^ 3) :
@@ -427,7 +435,8 @@ Gaussian `γ_d = N(0, I_d)` (`κ = 1`) and any shifted Gaussian `ρ = N(m, I_d)`
 - `W₂² = ‖m‖²`,
 - `I = ‖m‖²`,
 so all three inequalities saturate **simultaneously with zero slack**! -/
-@[main_result, cite villani2009 "Chapter 20 & 22 (Exact Gaussian sharpness)"]
+@[main_result, cite villani2009 "Chapter 20 & 22 (Exact Gaussian sharpness)"
+  (relation := adapted)]
 theorem gaussian_d_simultaneous_tightness {d : ℕ} (m : EuclideanSpace ℝ (Fin d)) :
     let KL := (1 / 2 : ℝ) * ‖m‖ ^ 2
     let W2Sq := ‖m‖ ^ 2
@@ -519,8 +528,9 @@ theorem densityMeasure_mem_secondMoment {d : ℕ}
     have heq : (fun x : EuclideanSpace ℝ (Fin d) ↦
         ENNReal.ofReal (ρ x) * edist x 0 ^ 2) =
         fun x ↦ ENNReal.ofReal (ρ x * ‖x‖ ^ 2) := funext fun x ↦ by
-      rw [edist_zero_right, enorm_eq_nnnorm, ← ENNReal.ofReal_norm_eq_enorm,
+      rw [edist_zero_right, ← ofReal_norm,
         ← ENNReal.ofReal_pow (norm_nonneg x), ← ENNReal.ofReal_mul (hρ_nn x)]
+    change (∫⁻ x, ENNReal.ofReal (ρ x) * edist x 0 ^ 2 ∂volume) < ⊤
     rw [heq, ← ofReal_integral_eq_lintegral_ofReal hρ_mom
       (ae_of_all _ fun x ↦ mul_nonneg (hρ_nn x) (sq_nonneg _))]
     exact ENNReal.ofReal_lt_top
@@ -531,7 +541,8 @@ invokes `OptimizationDynamics.brenier_mccann_existence` (Kantorovich duality + c
 monotonicity + Rademacher differentiation) to obtain a convex potential `φ`, convex set `D`,
 and unique `W₂`-optimal map `T := gradient φ` pushing `densityMeasure ρ` to `densityMeasure ν`
 with exact cost equality `brenierW2Sq volume ρ T = (wassersteinTwoCost μ η).toReal`. -/
-@[main_result, cite brenier1991 "Brenier-McCann optimal map existence for Lebesgue densities"]
+@[main_result, cite brenier1991 "Brenier-McCann optimal map existence for Lebesgue densities"
+  (relation := adapted)]
 theorem brenier_map_exists_of_densities {d : ℕ}
     {ρ ν : EuclideanSpace ℝ (Fin d) → ℝ}
     (hρ_nn : ∀ x, 0 ≤ ρ x) (hν_nn : ∀ x, 0 ≤ ν x)
@@ -564,8 +575,10 @@ theorem brenier_map_exists_of_densities {d : ℕ}
     obtain ⟨π, ⟨hπ_c, hπ_opt⟩, _⟩ := hex
     have hπ_eq := (hall π hπ_c hπ_opt).2
     rw [hπ_eq] at hπ_opt
-    have hmap := lintegral_map (μ := μ) (f := fun p : E × E ↦ edist p.1 p.2 ^ 2)
-      (by fun_prop) (measurable_id.prodMk hT_m)
+    have hmap : ∫⁻ p : E × E, edist p.1 p.2 ^ 2 ∂(μ.map (fun x : E ↦ (x, T x))) =
+        ∫⁻ x : E, edist x (T x) ^ 2 ∂μ :=
+      lintegral_map (μ := μ) (f := fun p : E × E ↦ edist p.1 p.2 ^ 2)
+        (by fun_prop) (measurable_id.prodMk hT_m)
     rw [← hπ_opt, hmap]
   have hcost_fin : wassersteinTwoCost μ η < ⊤ :=
     wassersteinTwoCost_lt_top (0 : E) hμ.2 hη.2
@@ -576,11 +589,12 @@ theorem brenier_map_exists_of_densities {d : ℕ}
     rw [← hcost_enn]
     change (∫⁻ x, ENNReal.ofReal (ρ x * ‖T x - x‖ ^ 2) ∂volume) =
       ∫⁻ x, edist x (T x) ^ 2 ∂(volume.withDensity (fun x ↦ ENNReal.ofReal (ρ x)))
-    rw [lintegral_withDensity_eq_lintegral_mul₀ hρ_aem
-      ((continuous_edist.comp (continuous_id.prodMk continuous_id)).measurable.comp
-        (measurable_id.prodMk hT_m) |>.pow_const 2 |>.aemeasurable)]
+    have hg_aem : AEMeasurable (fun x : E ↦ edist x (T x) ^ 2) volume :=
+      ((continuous_edist.measurable.comp (measurable_id.prodMk hT_m)).pow_const 2).aemeasurable
+    rw [lintegral_withDensity_eq_lintegral_mul₀ hρ_aem hg_aem]
     refine lintegral_congr fun x ↦ ?_
-    rw [edist_comm, edist_eq_enorm_sub, ← ENNReal.ofReal_norm_eq_enorm,
+    dsimp only [Pi.mul_apply]
+    rw [edist_comm, edist_eq_enorm_sub, ← ofReal_norm,
       ← ENNReal.ofReal_pow (norm_nonneg _), ← ENNReal.ofReal_mul (hρ_nn x)]
   have hw2_int : Integrable (fun x ↦ ρ x * ‖T x - x‖ ^ 2) volume := by
     refine ⟨(hρ_int.aestronglyMeasurable.mul
@@ -604,7 +618,8 @@ theorem brenier_map_exists_of_densities {d : ℕ}
 `HasFDerivWithinAt T (DT x) s x` on `s`, then
 **`ρ x = |(DT x).det| * ν (T x)`** holds `volume`-a.e. on `s`!
 Derived directly from `MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul`. -/
-@[main_result, cite villani2009 "Chapter 11 (Monge-Ampere change-of-variables equation)"]
+@[main_result, cite villani2009 "Chapter 11 (Monge-Ampere change-of-variables equation)"
+  (relation := adapted)]
 theorem monge_ampere_ae_eq {d : ℕ}
     {ρ ν : EuclideanSpace ℝ (Fin d) → ℝ}
     {T : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)}
@@ -622,11 +637,11 @@ theorem monge_ampere_ae_eq {d : ℕ}
     ∀ᵐ x ∂volume.restrict s, ρ x = |(DT x).det| * ν (T x) := by
   let E := EuclideanSpace ℝ (Fin d)
   have hjac_int : IntegrableOn (fun x ↦ |(DT x).det| * ν (T x)) s volume := by
-    have h1 := integrableOn_image_iff_integrableOn_abs_det_fderiv_smul volume hs hDT hinj
-      (f := ν)
+    have h1 := integrableOn_image_iff_integrableOn_abs_det_fderiv_smul volume hs hDT hinj ν
     exact (h1.mp hν_int.integrableOn).congr_fun (fun x _ ↦ by simp [smul_eq_mul]) hs
   refine ae_eq_of_forall_setIntegral_eq_of_sigmaFinite (μ := volume.restrict s)
-    (fun A _ _ ↦ hρ_int.integrableOn) (fun A _ _ ↦ hjac_int.mono_set (by intro x hx; exact hx)) ?_
+    (fun A _ _ ↦ (hρ_int.mono_measure Measure.restrict_le_self).integrableOn)
+    (fun A _ _ ↦ hjac_int.integrable.integrableOn) ?_
   intro A hA_meas _
   have hAs_meas : MeasurableSet (A ∩ s) := hA_meas.inter hs
   have hAs_sub : A ∩ s ⊆ s := inter_subset_right
@@ -635,7 +650,7 @@ theorem monge_ampere_ae_eq {d : ℕ}
   have hinj_A : InjOn T (A ∩ s) := hinj.mono hAs_sub
   have himg_meas : MeasurableSet (T '' (A ∩ s)) := by
     have h := (measurableEmbedding_of_fderivWithin hAs_meas hDT_A hinj_A).measurableSet_image'
-      (Set.univ : Set ↑(A ∩ s))
+      (MeasurableSet.univ : MeasurableSet (Set.univ : Set ↑(A ∩ s)))
     have heq : (A ∩ s).domRestrict T '' Set.univ = T '' (A ∩ s) := by
       ext y; simp
     rw [heq] at h
@@ -656,12 +671,12 @@ theorem monge_ampere_ae_eq {d : ℕ}
     have hρ_null : densityMeasure ρ sᶜ = 0 :=
       (withDensity_absolutelyContinuous _ _) hs_full
     have h1 : densityMeasure ρ (T ⁻¹' (T '' (A ∩ s))) = densityMeasure ρ (A ∩ s) := by
-      rw [← measure_inter_add_diff (T ⁻¹' (T '' (A ∩ s))) hs, hpre_eq]
+      rw [← measure_inter_add_sdiff (T ⁻¹' (T '' (A ∩ s))) hs, hpre_eq]
       have hd0 : densityMeasure ρ (T ⁻¹' (T '' (A ∩ s)) \ s) = 0 :=
         measure_mono_null (fun x hx ↦ hx.2) hρ_null
       rw [hd0, add_zero]
     rw [← h1, ← Measure.map_apply hT_meas himg_meas, hpush]
-  rw [Measure.restrict_restrict hA_meas, Measure.restrict_restrict hA_meas]
+  rw [Measure.restrict_restrict hA_meas]
   have hL : ∫ x in A ∩ s, ρ x ∂volume = (densityMeasure ρ (A ∩ s)).toReal := by
     unfold densityMeasure
     rw [withDensity_apply _ hAs_meas,
@@ -708,7 +723,7 @@ theorem integral_divergence_eq_zero_of_tendsto_box {n : ℕ}
       ∑ i : Fin (n + 1), F' (e x) (EuclideanSpace.single i 1) i := fun x ↦ by
     refine Finset.sum_congr rfl fun i _ ↦ ?_
     have he_single : e (Pi.single i (1 : ℝ)) = EuclideanSpace.single i 1 := by
-      ext j; simp [e, EuclideanSpace.equiv, Pi.single_apply, EuclideanSpace.single_apply]
+      ext j; by_cases hji : j = i <;> simp [e, EuclideanSpace.equiv, hji]
     simp [g', he_single, e]
   have hmp : MeasurePreserving e volume volume :=
     (EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp (Fin (n + 1))).symm
@@ -728,7 +743,7 @@ theorem integral_divergence_eq_zero_of_tendsto_box {n : ℕ}
     have hdiv := integral_divergence_of_hasFDerivAt_off_countable
       (fun _ : Fin (n + 1) ↦ -R) (fun _ : Fin (n + 1) ↦ R) hle g g' ∅ countable_empty
       hg_cont.continuousOn (fun x _ ↦ hg_deriv x) hdiv_pi_int.integrableOn
-    simpa [g, e] using hdiv
+    simpa [Function.comp_def, g, e] using hdiv
   have hbox_lim : Tendsto (fun R : ℝ ↦
       ∫ x in Set.Icc (fun _ : Fin (n + 1) ↦ -R) (fun _ : Fin (n + 1) ↦ R),
         ∑ i : Fin (n + 1), g' x (Pi.single i 1) i ∂volume)
@@ -771,7 +786,8 @@ theorem integral_divergence_eq_zero_of_tendsto_box {n : ℕ}
     tendsto_nhds_unique hbox_lim hflux'
   have htr_eq : ∫ x, ∑ i : Fin (n + 1), F' x (EuclideanSpace.single i 1) i ∂volume =
       ∫ x, ∑ i : Fin (n + 1), g' x (Pi.single i 1) i ∂volume := by
-    rw [← hmp.integral_comp' (g := fun x ↦ ∑ i : Fin (n + 1), F' x (EuclideanSpace.single i 1) i)]
+    rw [← hmp.integral_comp e.toHomeomorph.measurableEmbedding
+      (fun x ↦ ∑ i : Fin (n + 1), F' x (EuclideanSpace.single i 1) i)]
     exact integral_congr_ae (ae_of_all _ fun x ↦ (hdiv_eq x).symm)
   rwa [htr_eq]
 
@@ -803,15 +819,12 @@ theorem div_smul_sub_eq {n : ℕ}
       (∑ i : Fin (n + 1), ⟪gradρ x, EuclideanSpace.single i 1⟫ * (x - T x) i) +
       ρ x * ((∑ i : Fin (n + 1), (1 : ℝ)) -
         ∑ i : Fin (n + 1), DT x (EuclideanSpace.single i 1) i) := by
-    simp only [F', ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
-      ContinuousLinearMap.sub_apply, ContinuousLinearMap.id_apply,
+    simp only [F', add_apply, smul_apply, sub_apply, ContinuousLinearMap.id_apply,
       ContinuousLinearMap.smulRight_apply, InnerProductSpace.toDual_apply_apply,
       PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul,
-      EuclideanSpace.single_apply]
+      PiLp.single_apply, ite_true]
     simp_rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_sub_distrib]
-    have hdiag : ∑ i : Fin (n + 1), (if i = i then (1 : ℝ) else 0) =
-        ∑ _i : Fin (n + 1), (1 : ℝ) := by simp
-    rw [hdiag]; ring
+    ring
   have hinner : ∑ i : Fin (n + 1), ⟪gradρ x, EuclideanSpace.single i 1⟫ * (x - T x) i =
       ⟪gradρ x, x - T x⟫ := by
     rw [EuclideanSpace.inner_eq_star_dotProduct]
@@ -830,7 +843,8 @@ Monge–Ampère equation via `monge_ampere_ae_eq`, derives `log det(DT) ≤ tr(D
 `log_det_clm_le_trace_sub_one`, derives the IBP identity via
 `integral_divergence_eq_zero_of_tendsto_box`, and proves the **exact intrinsic Otto–Villani HWI**:
 **`KL(ρ | ν) ≤ W₂(ρ, ν) * √I(ρ | ν) - (κ / 2) * W₂²(ρ, ν)`**. -/
-@[main_result, cite villani2009 "Theorem 20.1 (Otto-Villani HWI via constructed Brenier map)"]
+@[main_result, cite villani2009 "Theorem 20.1 (Otto-Villani HWI via constructed Brenier map)"
+  (relation := adapted)]
 theorem measure_otto_villani_hwi_brenier {n : ℕ}
     {ρ ν V : EuclideanSpace ℝ (Fin (n + 1)) → ℝ} {Z κ : ℝ}
     {gradV gradLogρ : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))}
@@ -885,17 +899,20 @@ theorem measure_otto_villani_hwi_brenier {n : ℕ}
     have hof : (∫⁻ x, edist x (T x) ^ 2 ∂densityMeasure ρ) =
         ENNReal.ofReal (brenierW2Sq volume ρ T) := by
       unfold densityMeasure brenierW2Sq
-      rw [lintegral_withDensity_eq_lintegral_mul₀ hρ_aem (by
-        exact (continuous_edist.comp (continuous_id.prodMk continuous_id)).measurable.comp
-          (measurable_id.prodMk hT_m) |>.pow_const 2 |>.aemeasurable)]
+      have hg_aem : AEMeasurable (fun x ↦ edist x (T x) ^ 2) volume :=
+        ((continuous_edist.measurable.comp (measurable_id.prodMk hT_m)).pow_const 2).aemeasurable
+      rw [lintegral_withDensity_eq_lintegral_mul₀ hρ_aem hg_aem]
       rw [ofReal_integral_eq_lintegral_ofReal hw2_int
         (ae_of_all _ fun x ↦ mul_nonneg (hρ_pos x).le (sq_nonneg _))]
       refine lintegral_congr fun x ↦ ?_
-      rw [edist_comm, edist_eq_enorm_sub, ← ENNReal.ofReal_norm_eq_enorm,
+      dsimp only [Pi.mul_apply]
+      rw [edist_comm, edist_eq_enorm_sub, ← ofReal_norm,
         ← ENNReal.ofReal_pow (norm_nonneg _), ← ENNReal.ofReal_mul (hρ_pos x).le]
     rw [hof, hw2_eq]
     obtain ⟨hμ, _⟩ := densityMeasure_mem_secondMoment (fun x ↦ (hρ_pos x).le) hρ_int hρ_mass hρ_mom
     obtain ⟨hη, _⟩ := densityMeasure_mem_secondMoment (fun x ↦ (hν_pos x).le) hν_int hν_mass hν_mom
+    have : IsProbabilityMeasure (densityMeasure ρ) := hμ.1
+    have : IsProbabilityMeasure (densityMeasure ν) := hη.1
     exact ENNReal.ofReal_toReal (wassersteinTwoCost_lt_top (0 : _) hμ.2 hη.2).ne
   obtain ⟨DT, hinj, hDT, hDT_pd, hflux, htr_int, hV_int, hgV_int, hgρ_int⟩ :=
     hT_reg T hpush hcost_enn
@@ -934,7 +951,7 @@ theorem measure_otto_villani_hwi_brenier {n : ℕ}
   have hdiv_pt : ∀ x, HasFDerivAt (fun y ↦ ρ y • (y - T y)) (F' x) x ∧
       (∑ i : Fin (n + 1), F' x (EuclideanSpace.single i 1) i) =
         ρ x * ⟪gradLogρ x, x - T x⟫ - ρ x * trDTmI x := fun x ↦ by
-    obtain ⟨hd, hsum⟩ := div_smul_sub_eq (hρ_grad x) (hDT x)
+    obtain ⟨hd, hsum⟩ := div_smul_sub_eq (gradρ := fun y ↦ ρ y • gradLogρ y) (hρ_grad x) (hDT x)
     refine ⟨hd, ?_⟩
     rw [hsum, real_inner_smul_left]
   have hdiv_int : Integrable
@@ -968,9 +985,9 @@ theorem measure_otto_villani_hwi_brenier {n : ℕ}
       (∫ x, ρ x * ⟪gradV x, x - T x⟫ ∂volume) =
       ∫ x, ρ x * ⟪gradLogρ x + gradV x, x - T x⟫ ∂volume := by
     rw [← integral_add hgρ_int hgV_int]
-    exact integral_congr_ae (ae_of_all _ fun x ↦ by rw [inner_add_left]; ring)
+    exact integral_congr_ae (ae_of_all _ fun x ↦ by dsimp only; rw [inner_add_left]; ring)
   have hnorm_sym : brenierW2Sq volume ρ T = ∫ x, ρ x * ‖x - T x‖ ^ 2 ∂volume :=
-    integral_congr_ae (ae_of_all _ fun x ↦ by rw [norm_sub_rev])
+    integral_congr_ae (ae_of_all _ fun x ↦ by dsimp only; rw [norm_sub_rev])
   have hcs := measure_cauchy_schwarz volume (fun x ↦ (hρ_pos x).le) hfish_int
     (by simpa only [norm_sub_rev] using hw2_int)
     (by
@@ -985,7 +1002,8 @@ theorem measure_otto_villani_hwi_brenier {n : ℕ}
 
 /-- **Unconditional `d`-D Gross / Bakry–Émery LSI via constructed Brenier map** (ZERO `hhwi`,
 ZERO assumed `T`!): directly chains `measure_otto_villani_hwi_brenier` into `measure_gross_lsi`. -/
-@[main_result, cite villani2009 "Theorem 21.2 (Gross LSI via constructed Brenier HWI)"]
+@[main_result, cite villani2009 "Theorem 21.2 (Gross LSI via constructed Brenier HWI)"
+  (relation := adapted)]
 theorem measure_gross_lsi_brenier {n : ℕ}
     {ρ ν V : EuclideanSpace ℝ (Fin (n + 1)) → ℝ} {Z κ : ℝ}
     {gradV gradLogρ : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))}
@@ -1075,41 +1093,37 @@ theorem kl_linearization_lower {u : ℝ} (hu : -1 / 2 ≤ u) :
           exact this.congr_deriv (by ring)
         exact (ha.add hb).congr_deriv (by ring)
           |>.congr_of_eventuallyEq (Eventually.of_forall fun s ↦ by dsimp [g']; ring)
-      have hmono : MonotoneOn g' (Ici 0) :=
-        monotoneOn_of_deriv_nonneg (convex_Ici 0)
-          (continuousOn_iff_continuous_restrict.mpr (continuous_iff_continuousAt.mpr fun ⟨t, ht⟩ ↦
-            (h1.continuousAt.comp continuousAt_subtype_val)))
-          (fun t ht ↦ (by
-            have : 0 ≤ t := (interior_Ici.symm ▸ ht).le
-            exact (h1.differentiableAt)))
+      have hdg'd : ∀ t : ℝ, 0 ≤ t → HasDerivAt g' (1 / (1 + t) - 1 + 2 * t) t := fun t ht ↦ by
+        have hp : 0 < 1 + t := by linarith
+        have ha : HasDerivAt (fun s : ℝ ↦ Real.log (1 + s)) (1 + t)⁻¹ t := by
+          simpa using ((hasDerivAt_id t).const_add 1).log hp.ne'
+        have hb : HasDerivAt (fun s : ℝ ↦ -s + s ^ 2) (-1 + 2 * t) t :=
+          ((hasDerivAt_id t).neg.add (hasDerivAt_pow 2 t)).congr_deriv (by ring)
+        exact (ha.add hb).congr_deriv (by ring)
+          |>.congr_of_eventuallyEq (Eventually.of_forall fun s ↦ by dsimp [g']; ring)
+      have hmono : MonotoneOn g' (Set.Ici (0 : ℝ)) :=
+        monotoneOn_of_deriv_nonneg (convex_Ici (0 : ℝ))
+          (fun t ht ↦ (hdg'd t ht).continuousAt.continuousWithinAt)
+          (fun t ht ↦ (hdg'd t (interior_subset ht)).differentiableAt.differentiableWithinAt)
           (fun t ht ↦ by
-            have htp : 0 ≤ t := (interior_Ici.symm ▸ ht).le
-            rw [(by
-              have : g' = fun s ↦ Real.log (1 + s) - s + s ^ 2 := rfl
-              have hp : 0 < 1 + t := by linarith
-              have ha : HasDerivAt (fun s : ℝ ↦ Real.log (1 + s)) (1 + t)⁻¹ t := by
-                simpa using ((hasDerivAt_id t).const_add 1).log hp.ne'
-              have hb : HasDerivAt (fun s : ℝ ↦ -s + s ^ 2) (-1 + 2 * t) t :=
-                ((hasDerivAt_id t).neg.add (hasDerivAt_pow 2 t)).congr_deriv (by ring)
-              exact ((ha.add hb).congr_deriv (by ring)
-                |>.congr_of_eventuallyEq (Eventually.of_forall fun s ↦ by dsimp [g']; ring)).deriv)]
+            have htp : 0 ≤ t := interior_subset ht
+            rw [(hdg'd t htp).deriv]
             have hp : 0 < 1 + t := by linarith
             have heq : 1 / (1 + t) - 1 + 2 * t = t * (1 + 2 * t) / (1 + t) := by
               field_simp [hp.ne']; ring
             rw [heq]; positivity)
       have hg0 : g' 0 = 0 := by simp [g']
-      linarith [hmono (show (0 : ℝ) ∈ Ici 0 by simp) ht ht]
-    have hg_mono : MonotoneOn g (Ici 0) :=
-      monotoneOn_of_deriv_nonneg (convex_Ici 0)
-        (continuousOn_iff_continuous_restrict.mpr (continuous_iff_continuousAt.mpr fun ⟨t, ht⟩ ↦
-          ((hdg t ht).continuousAt.comp continuousAt_subtype_val)))
-        (fun t ht ↦ (hdg t (interior_Ici.symm ▸ ht).le).differentiableAt)
+      linarith [hmono (show (0 : ℝ) ∈ Set.Ici (0 : ℝ) by simp) ht ht]
+    have hg_mono : MonotoneOn g (Set.Ici (0 : ℝ)) :=
+      monotoneOn_of_deriv_nonneg (convex_Ici (0 : ℝ))
+        (fun t ht ↦ (hdg t ht).continuousAt.continuousWithinAt)
+        (fun t ht ↦ (hdg t (interior_subset ht)).differentiableAt.differentiableWithinAt)
         (fun t ht ↦ by
-          have htp : 0 ≤ t := (interior_Ici.symm ▸ ht).le
+          have htp : 0 ≤ t := interior_subset ht
           rw [(hdg t htp).deriv]; exact hdg' t htp)
     have hg0 : g 0 = 0 := by simp [g]
-    have := hg_mono (show (0 : ℝ) ∈ Ici 0 by simp) h0 h0
-    dsimp [g] at this; linarith
+    have := hg_mono (show (0 : ℝ) ∈ Set.Ici (0 : ℝ) by simp) h0 h0
+    dsimp [g] at this hg0; linarith
   · push Not at h0
     -- For `u ∈ (-1, 0]`, `(1 + u) log (1 + u) - u ≥ u² / 2` since `log (1 + t) ≤ t`!
     let h : ℝ → ℝ := fun t ↦ (1 + t) * Real.log (1 + t) - t - t ^ 2 / 2
@@ -1137,7 +1151,7 @@ theorem kl_linearization_lower {u : ℝ} (hu : -1 / 2 ≤ u) :
     have hh_ge : h 0 ≤ h u := hanti ⟨hu, h0.le⟩ ⟨by norm_num, le_rfl⟩ h0.le
     have hh0 : h 0 = 0 := by simp [h]
     have hcube : 0 ≤ |u| ^ 3 / 3 := by positivity
-    dsimp [h] at hh_ge
+    dsimp [h] at hh_ge hh0
     linarith
 
 /-- Pointwise quadratic upper bound for KL linearization: for all `u ≥ -1 / 2`,
@@ -1199,8 +1213,10 @@ theorem kl_linearization_bounds {u : ℝ} (hu : -1 / 2 ≤ u) :
 perturbs `ν` along the actual probability density `ρ_ε(x) = (1 + ε f(x)) ν(x)` for any bounded
 mean-zero measurable function `f` (`|f| ≤ M`, `∫ ν f = 0`), applies the exact cubic KL lower bound
 and Fisher upper bound, and derives **`∫ ν * f² ≤ (1 / κ) * ∫ ν * ‖∇f‖²`**! -/
-@[main_result, cite villani2009 "Theorem 22.1 (Poincare inequality via density perturbation)"]
+@[main_result, cite villani2009 "Theorem 22.1 (Poincare inequality via density perturbation)"
+  (relation := adapted)]
 theorem measure_poincare_of_gross_lsi {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E]
+    [NormedSpace ℝ E]
     (μ : Measure E) {ν f : E → ℝ} {gradf : E → E} {κ M : ℝ}
     (hκ : 0 < κ) (hM : 0 ≤ M)
     (hν_pos : ∀ x, 0 < ν x)
@@ -1246,8 +1262,7 @@ theorem measure_poincare_of_gross_lsi {E : Type*} [MeasurableSpace E] [NormedAdd
   have hkl_lb : (1 / 2 : ℝ) * ε ^ 2 * Var - (1 / 3 : ℝ) * ε ^ 3 * Cube ≤
       relEnt μ (fun x ↦ (1 + ε * f x) * ν x) ν := by
     have hpt : ∀ x,
-        (1 / 2 : ℝ) * ε ^ 2 * (ν x * f x ^ 2) - (1 / 3 : ℝ) * ε ^ 3 * (ν x * |f x| ^ 3) -
-          ε * (ν x * f x) ≤
+        (1 / 2 : ℝ) * ε ^ 2 * (ν x * f x ^ 2) - (1 / 3 : ℝ) * ε ^ 3 * (ν x * |f x| ^ 3) ≤
         (1 + ε * f x) * ν x * Real.log (((1 + ε * f x) * ν x) / ν x) -
           ε * (ν x * f x) := fun x ↦ by
       have hdiv : ((1 + ε * f x) * ν x) / ν x = 1 + ε * f x :=
@@ -1260,6 +1275,12 @@ theorem measure_poincare_of_gross_lsi {E : Type*} [MeasurableSpace E] [NormedAdd
       have hpow3 : |ε * f x| ^ 3 = ε ^ 3 * |f x| ^ 3 := by
         rw [abs_mul, abs_of_pos hε0, mul_pow]
       rw [hpow2, hpow3] at hmul
+      have hrewL : ν x * (ε ^ 2 * f x ^ 2 / 2 - ε ^ 3 * |f x| ^ 3 / 3) =
+          (1 / 2 : ℝ) * ε ^ 2 * (ν x * f x ^ 2) - (1 / 3 : ℝ) * ε ^ 3 * (ν x * |f x| ^ 3) := by
+        ring
+      have hrewR : ν x * ((1 + ε * f x) * Real.log (1 + ε * f x) - ε * f x) =
+          (1 + ε * f x) * ν x * Real.log (1 + ε * f x) - ε * (ν x * f x) := by ring
+      rw [hrewL, hrewR] at hmul
       linarith
     have hint_diff : Integrable (fun x ↦
         (1 + ε * f x) * ν x * Real.log (((1 + ε * f x) * ν x) / ν x) -
@@ -1290,19 +1311,18 @@ theorem measure_poincare_of_gross_lsi {E : Type*} [MeasurableSpace E] [NormedAdd
     have hint_kl : Integrable (fun x ↦
         (1 + ε * f x) * ν x * Real.log (((1 + ε * f x) * ν x) / ν x)) μ := by
       have := hint_diff.add (hν_f.const_mul ε)
-      exact this.congr (ae_of_all _ fun x ↦ by ring)
+      exact this.congr (ae_of_all _ fun x ↦ by dsimp only [Pi.add_apply]; ring)
     have hint_sub := integral_mono
-      (((hvar_int.const_mul ((1 / 2 : ℝ) * ε ^ 2)).sub
-        (hcube_int.const_mul ((1 / 3 : ℝ) * ε ^ 3))).sub (hν_f.const_mul ε))
+      ((hvar_int.const_mul ((1 / 2 : ℝ) * ε ^ 2)).sub
+        (hcube_int.const_mul ((1 / 3 : ℝ) * ε ^ 3)))
       hint_diff hpt
-    rw [integral_sub
-          ((hvar_int.const_mul ((1 / 2 : ℝ) * ε ^ 2)).sub
-            (hcube_int.const_mul ((1 / 3 : ℝ) * ε ^ 3))) (hν_f.const_mul ε),
-        integral_sub (hvar_int.const_mul ((1 / 2 : ℝ) * ε ^ 2))
+    change (∫ x, (1 / 2 : ℝ) * ε ^ 2 * (ν x * f x ^ 2) -
+        (1 / 3 : ℝ) * ε ^ 3 * (ν x * |f x| ^ 3) ∂μ) ≤ _ at hint_sub
+    rw [integral_sub (hvar_int.const_mul ((1 / 2 : ℝ) * ε ^ 2))
           (hcube_int.const_mul ((1 / 3 : ℝ) * ε ^ 3)),
         integral_sub hint_kl (hν_f.const_mul ε),
         integral_const_mul, integral_const_mul, integral_const_mul, hmean, mul_zero,
-        sub_zero, sub_zero] at hint_sub
+        sub_zero] at hint_sub
     exact hint_sub
   have hfish_ub : fisherInfo μ (fun x ↦ (1 + ε * f x) * ν x)
       (fun x ↦ (ε / (1 + ε * f x)) • gradf x) ≤ ε ^ 2 * (1 + 2 * M * ε) * Dir := by
@@ -1319,7 +1339,11 @@ theorem measure_poincare_of_gross_lsi {E : Type*} [MeasurableSpace E] [NormedAdd
         rw [div_le_iff₀ hpos]
         have hfx : -M ≤ f x := (abs_le.mp (hf_bd x)).1
         have h1 : 1 - ε * M ≤ 1 + ε * f x := by nlinarith
-        nlinarith
+        have h1m : 1 ≤ (1 + 2 * M * ε) * (1 - ε * M) := by
+          nlinarith [hsmall, mul_nonneg hε0.le hM]
+        have h2m : (1 + 2 * M * ε) * (1 - ε * M) ≤ (1 + 2 * M * ε) * (1 + ε * f x) :=
+          mul_le_mul_of_nonneg_left h1 (by positivity)
+        linarith
       exact mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left hinv (sq_nonneg ε))
         (mul_nonneg (hν_pos x).le (sq_nonneg _))
@@ -1333,7 +1357,7 @@ theorem measure_poincare_of_gross_lsi {E : Type*} [MeasurableSpace E] [NormedAdd
   have hmul_ub := mul_le_mul_of_nonneg_left hfish_ub (by positivity : 0 ≤ 1 / (2 * κ))
   have hcalc : (1 / (2 * κ)) * (ε ^ 2 * (1 + 2 * M * ε) * Dir) =
       (1 / (2 * κ)) * ε ^ 2 * Dir + (M / κ) * Dir * ε ^ 3 := by
-    field_simp [hκ.ne']; ring
+    field_simp [hκ.ne']
   have hstep : (1 / 2 : ℝ) * ε ^ 2 * Var ≤ (1 / (2 * κ)) * ε ^ 2 * Dir + C * ε ^ 3 := by
     dsimp [C]; linarith
   have hdiv : (1 / 2 : ℝ) * δ ≤ C * ε := by
@@ -1361,7 +1385,8 @@ Monge–Ampère equation `ν x = |(DS x).det| * ρ (S x)` via `monge_ampere_ae_e
 `∫ ν * (⟪∇V, S - id⟫ - tr(DS - I)) = 0` via `integral_divergence_eq_zero_of_tendsto_box`,
 rewrites `∫ ν * log(ρ(S x) / ν(S x)) = relEnt volume ρ ν` via `integral_map`, and proves:
 **`(κ / 2) * W₂²(ν, ρ) ≤ KL(ρ | ν)`**! -/
-@[main_result, cite villani2009 "Theorem 22.14 (Talagrand T2 via constructed Brenier map)"]
+@[main_result, cite villani2009 "Theorem 22.14 (Talagrand T2 via constructed Brenier map)"
+  (relation := adapted)]
 theorem measure_talagrand_t2_brenier {n : ℕ}
     {ρ ν V : EuclideanSpace ℝ (Fin (n + 1)) → ℝ} {Z κ : ℝ}
     {gradV : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))}
@@ -1411,17 +1436,20 @@ theorem measure_talagrand_t2_brenier {n : ℕ}
     have hof : (∫⁻ x, edist x (S x) ^ 2 ∂densityMeasure ν) =
         ENNReal.ofReal (brenierW2Sq volume ν S) := by
       unfold densityMeasure brenierW2Sq
-      rw [lintegral_withDensity_eq_lintegral_mul₀ hν_aem (by
-        exact (continuous_edist.comp (continuous_id.prodMk continuous_id)).measurable.comp
-          (measurable_id.prodMk hS_m) |>.pow_const 2 |>.aemeasurable)]
+      have hg_aem : AEMeasurable (fun x ↦ edist x (S x) ^ 2) volume :=
+        ((continuous_edist.measurable.comp (measurable_id.prodMk hS_m)).pow_const 2).aemeasurable
+      rw [lintegral_withDensity_eq_lintegral_mul₀ hν_aem hg_aem]
       rw [ofReal_integral_eq_lintegral_ofReal hw2_int
         (ae_of_all _ fun x ↦ mul_nonneg (hν_pos x).le (sq_nonneg _))]
       refine lintegral_congr fun x ↦ ?_
-      rw [edist_comm, edist_eq_enorm_sub, ← ENNReal.ofReal_norm_eq_enorm,
+      dsimp only [Pi.mul_apply]
+      rw [edist_comm, edist_eq_enorm_sub, ← ofReal_norm,
         ← ENNReal.ofReal_pow (norm_nonneg _), ← ENNReal.ofReal_mul (hν_pos x).le]
     rw [hof, hw2_eq]
     obtain ⟨hη, _⟩ := densityMeasure_mem_secondMoment (fun x ↦ (hν_pos x).le) hν_int hν_mass hν_mom
     obtain ⟨hμ, _⟩ := densityMeasure_mem_secondMoment (fun x ↦ (hρ_pos x).le) hρ_int hρ_mass hρ_mom
+    have : IsProbabilityMeasure (densityMeasure ν) := hη.1
+    have : IsProbabilityMeasure (densityMeasure ρ) := hμ.1
     exact ENNReal.ofReal_toReal (wassersteinTwoCost_lt_top (0 : _) hη.2 hμ.2).ne
   obtain ⟨DS, hinj, hDS, hDS_pd, hflux, htr_int, hgV_int⟩ :=
     hS_reg S hpush hcost_enn
@@ -1440,7 +1468,6 @@ theorem measure_talagrand_t2_brenier {n : ℕ}
       have hdet_eq : (DS x).det = (LinearMap.toMatrix b b (DS x).toLinearMap).det :=
         (LinearMap.det_toMatrix b (DS x).toLinearMap).symm
       rw [hdet_eq]; exact (hDS_pd x).det_pos
-    rw [hma, abs_of_pos hdet_pos]
     have hρS_pos : 0 < ρ (S x) := hρ_pos (S x)
     have hνS_pos : 0 < ν (S x) := hν_pos (S x)
     have hlog_eq : Real.log (ρ (S x) / ν (S x)) =
@@ -1449,7 +1476,7 @@ theorem measure_talagrand_t2_brenier {n : ℕ}
         field_simp [hdet_pos.ne']
       rw [hdiv, Real.log_mul (inv_pos.mpr hdet_pos).ne'
         (div_pos (mul_pos hdet_pos hρS_pos) hνS_pos).ne', Real.log_inv]
-      rw [← hma]
+      rw [← abs_of_pos hdet_pos, ← hma]
     have hVratio : Real.log (ν x / ν (S x)) = V (S x) - V x := by
       rw [hν_eq x, hν_eq (S x)]
       have hsimp : Z⁻¹ * Real.exp (-V x) / (Z⁻¹ * Real.exp (-V (S x))) =
@@ -1460,15 +1487,17 @@ theorem measure_talagrand_t2_brenier {n : ℕ}
     push_cast at hlog_det ⊢
     linarith
   have hν_grad : ∀ x, HasGradientAt ν (ν x • (-gradV x)) x := fun x ↦ by
-    have h1 : HasGradientAt (fun y ↦ -V y) (-gradV x) x := (hV_grad x).neg
+    have h1 : HasFDerivAt (fun y ↦ -V y) (-(InnerProductSpace.toDual ℝ _ (gradV x))) x :=
+      (hV_grad x).hasFDerivAt.neg
     have h2 : HasFDerivAt (fun y ↦ Z⁻¹ * Real.exp (-V y))
-        (Z⁻¹ • (Real.exp (-V x) • InnerProductSpace.toDual ℝ _ (-gradV x))) x :=
-      ((h1.hasFDerivAt.exp).const_mul Z⁻¹)
+        (Z⁻¹ • (Real.exp (-V x) • (-(InnerProductSpace.toDual ℝ _ (gradV x))))) x :=
+      ((h1.exp).const_mul Z⁻¹)
     have hfn : ν = fun y ↦ Z⁻¹ * Real.exp (-V y) := funext hν_eq
+    change HasFDerivAt ν _ x
     rw [hfn]
     refine h2.congr_fderiv ?_
     ext v
-    simp [hν_eq x, InnerProductSpace.toDual_apply_apply, mul_assoc]
+    simp [InnerProductSpace.toDual_apply_apply, mul_assoc]
   have hF_cont : Continuous (fun x ↦ ν x • (x - S x)) :=
     continuous_iff_continuousAt.mpr fun x ↦
       (hν_grad x).continuousAt.smul (continuousAt_id.sub (hDS x).continuousAt)
@@ -1477,13 +1506,13 @@ theorem measure_talagrand_t2_brenier {n : ℕ}
   have hdiv_pt : ∀ x, HasFDerivAt (fun y ↦ ν y • (y - S y)) (F' x) x ∧
       (∑ i : Fin (n + 1), F' x (EuclideanSpace.single i 1) i) =
         ν x * (⟪gradV x, S x - x⟫ - trDSmI x) := fun x ↦ by
-    obtain ⟨hd, hsum⟩ := div_smul_sub_eq (hν_grad x) (hDS x)
+    obtain ⟨hd, hsum⟩ := div_smul_sub_eq (gradρ := fun y ↦ ν y • (-gradV y)) (hν_grad x) (hDS x)
     refine ⟨hd, ?_⟩
     have hsign : ⟪-gradV x, x - S x⟫ = ⟪gradV x, S x - x⟫ := by
       rw [inner_neg_left, show x - S x = -(S x - x) by abel, inner_neg_right, neg_neg]
     rw [hsum, real_inner_smul_left, hsign]; ring
   have hgibbs_int : Integrable (fun x ↦ ν x * (⟪gradV x, S x - x⟫ - trDSmI x)) volume :=
-    (hgV_int.sub htr_int).congr (ae_of_all _ fun x ↦ by ring)
+    (hgV_int.sub htr_int).congr (ae_of_all _ fun x ↦ by dsimp only [Pi.sub_apply, trDSmI]; ring)
   have hdiv_int : Integrable
       (fun x ↦ ∑ i : Fin (n + 1), F' x (EuclideanSpace.single i 1) i) volume :=
     hgibbs_int.congr (ae_of_all _ fun x ↦ (hdiv_pt x).2.symm)
@@ -1539,6 +1568,8 @@ theorem measure_talagrand_t2_brenier {n : ℕ}
     linarith [mul_le_mul_of_nonneg_left h3 (hν_pos x).le]
   have hint := integral_mono_ae
     ((hw2_int.const_mul (κ / 2)).add hgibbs_int) hkl_push_int hpt_ae
+  change (∫ x, (κ / 2) * (ν x * ‖S x - x‖ ^ 2) +
+    ν x * (⟪gradV x, S x - x⟫ - trDSmI x) ∂volume) ≤ _ at hint
   rw [integral_add (hw2_int.const_mul (κ / 2)) hgibbs_int,
       integral_const_mul, hibp, add_zero, hkl_push] at hint
   rwa [← hw2_eq]

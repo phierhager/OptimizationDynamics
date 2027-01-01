@@ -2904,7 +2904,7 @@ private lemma cubeBump_integral {n : ℕ} {r : ℝ} (hr : 0 < r) :
     ContDiffBump (0 : Fin n → ℝ)).integral_normed
 
 /-- **Normalization (interior)**: `brouwerDegFin id Ω y = 1` for `y ∈ Ω`. -/
-@[main_result, cite brezis2011 "Chapter 6 (Brouwer degree normalization)"]
+@[main_result, cite heinz1959 "Chapter 6 (Brouwer degree normalization)"]
 theorem brouwerDegFin_normalization_mem {n : ℕ} {Ω : Set (Fin n → ℝ)} {y : Fin n → ℝ}
     (hΩ_open : IsOpen Ω) (hΩ_bdd : Bornology.IsBounded Ω) (hy : y ∈ Ω) :
     brouwerDegFin id Ω y = 1 := by
@@ -2935,7 +2935,7 @@ theorem brouwerDegFin_normalization_mem {n : ℕ} {Ω : Set (Fin n → ℝ)} {y 
   exact_mod_cast hval
 
 /-- **Normalization (exterior)**: `brouwerDegFin id Ω y = 0` for `y ∉ closure Ω`. -/
-@[main_result, cite brezis2011 "Chapter 6 (Brouwer degree exterior normalization)"]
+@[main_result, cite heinz1959 "Chapter 6 (Brouwer degree exterior normalization)"]
 theorem brouwerDegFin_normalization_not_mem {n : ℕ} {Ω : Set (Fin n → ℝ)} {y : Fin n → ℝ}
     (hΩ_open : IsOpen Ω) (hΩ_bdd : Bornology.IsBounded Ω) (hy : y ∉ closure Ω) :
     brouwerDegFin id Ω y = 0 := by
@@ -2964,7 +2964,7 @@ theorem brouwerDegFin_normalization_not_mem {n : ℕ} {Ω : Set (Fin n → ℝ)}
   exact_mod_cast hval
 
 /-- **Existence (Kronecker Principle)**: `brouwerDegFin f Ω y ≠ 0 → ∃ x ∈ Ω, f x = y`. -/
-@[main_result, cite brezis2011 "Chapter 6 (Brouwer degree existence theorem)"]
+@[main_result, cite heinz1959 "Chapter 6 (Brouwer degree existence theorem)"]
 theorem brouwerDegFin_existence {n : ℕ} {Ω : Set (Fin n → ℝ)}
     {f : (Fin n → ℝ) → (Fin n → ℝ)} {y : Fin n → ℝ}
     (hΩ_open : IsOpen Ω) (hΩ_bdd : Bornology.IsBounded Ω)
@@ -3009,7 +3009,7 @@ theorem brouwerDegFin_existence {n : ℕ} {Ω : Set (Fin n → ℝ)}
 /-- **Domain Additivity**: for disjoint open `Ω₁, Ω₂ ⊆ Ω` with
 `∀ x ∈ closure Ω \ (Ω₁ ∪ Ω₂), f x ≠ y`,
 `brouwerDegFin f Ω y = brouwerDegFin f Ω₁ y + brouwerDegFin f Ω₂ y`. -/
-@[main_result, cite brezis2011 "Chapter 6 (Brouwer degree domain additivity)"]
+@[main_result, cite heinz1959 "Chapter 6 (Brouwer degree domain additivity)"]
 theorem brouwerDegFin_additivity {n : ℕ} {Ω Ω₁ Ω₂ : Set (Fin n → ℝ)}
     {f : (Fin n → ℝ) → (Fin n → ℝ)} {y : Fin n → ℝ}
     (hΩ_open : IsOpen Ω) (hΩ_bdd : Bornology.IsBounded Ω)
@@ -3093,7 +3093,7 @@ theorem brouwerDegFin_additivity {n : ℕ} {Ω Ω₁ Ω₂ : Set (Fin n → ℝ)
   exact_mod_cast hℝ
 
 /-- **Homotopy Invariance of `brouwerDegFin`** (for continuous homotopies!). -/
-@[main_result, cite brezis2011 "Chapter 6 (Brouwer degree homotopy invariance)"]
+@[main_result, cite heinz1959 "Chapter 6 (Brouwer degree homotopy invariance)"]
 theorem brouwerDegFin_homotopy {n : ℕ} {Ω : Set (Fin n → ℝ)}
     {H : ℝ × (Fin n → ℝ) → (Fin n → ℝ)} {y : Fin n → ℝ}
     (hΩ_open : IsOpen Ω) (hΩ_bdd : Bornology.IsBounded Ω)
@@ -3358,8 +3358,8 @@ private lemma frontier_preimage_val_subset {E : Type*} [NormedAddCommGroup E] [N
   continuous_subtype_val.frontier_preimage_subset Ω hx
 
 /-- **Canonical Heinz Brouwer Degree Family** on every real normed space `E`!
-Every single field of `BrouwerDegreeFamily E` is proved unconditionally (zero `sorry`, zero
-`axiom`). -/
+Every single field of `BrouwerDegreeFamily E` is proved unconditionally using only standard
+axioms. -/
 noncomputable def heinzBrouwerDegreeFamily (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :
     BrouwerDegreeFamily E where
   deg V _ f Ω y :=
@@ -4073,13 +4073,13 @@ noncomputable def heinzBrouwerDegreeFamily (E : Type*) [NormedAddCommGroup E] [N
 
 /-- **Unconditional Leray–Schauder Degree** on ANY real Banach space `E`
 (instantiated canonically with the Heinz 1959 analytic Brouwer degree `heinzBrouwerDegreeFamily E`
-— zero hypotheses, zero `sorry`, zero `axiom`!). -/
+— zero hypotheses, proved from standard axioms only!). -/
 noncomputable def leraySchauderDegUncond {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (Ω : Set E) (K : E → E) (y : E) : ℤ :=
   leraySchauderDeg (heinzBrouwerDegreeFamily E) Ω K y
 
 /-- **Unconditional Leray–Schauder Normalization (interior)**. -/
-@[main_result, cite brezis2011 "Chapter 6 (Unconditional Leray–Schauder normalization)"]
+@[main_result, cite lerayschauder1934 "Chapter 6 (Unconditional Leray–Schauder normalization)"]
 theorem leraySchauderDegUncond_normalization_mem {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {Ω : Set E} {y : E}
     (hΩ_open : IsOpen Ω) (hΩ_bdd : Bornology.IsBounded Ω) (hy : y ∈ Ω) :
@@ -4087,7 +4087,8 @@ theorem leraySchauderDegUncond_normalization_mem {E : Type*} [NormedAddCommGroup
   leraySchauderDeg_normalization_mem (heinzBrouwerDegreeFamily E) hΩ_open hΩ_bdd hy
 
 /-- **Unconditional Leray–Schauder Normalization (exterior)**. -/
-@[main_result, cite brezis2011 "Chapter 6 (Unconditional Leray–Schauder exterior normalization)"]
+@[main_result, cite lerayschauder1934
+  "Unconditional Leray–Schauder exterior normalization"]
 theorem leraySchauderDegUncond_normalization_not_mem {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {Ω : Set E} {y : E}
     (hΩ_open : IsOpen Ω) (hΩ_bdd : Bornology.IsBounded Ω) (hy : y ∉ closure Ω) :
@@ -4095,7 +4096,7 @@ theorem leraySchauderDegUncond_normalization_not_mem {E : Type*} [NormedAddCommG
   leraySchauderDeg_normalization_not_mem (heinzBrouwerDegreeFamily E) hΩ_open hΩ_bdd hy
 
 /-- **Unconditional Leray–Schauder Existence (Kronecker Principle)**. -/
-@[main_result, cite brezis2011 "Chapter 6 (Unconditional Leray–Schauder existence)"]
+@[main_result, cite lerayschauder1934 "Chapter 6 (Unconditional Leray–Schauder existence)"]
 theorem leraySchauderDegUncond_existence {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {Ω : Set E} {K : E → E} {y : E}
     (hadm : IsLSAdmissible Ω K y) (hne : leraySchauderDegUncond Ω K y ≠ 0) :
@@ -4103,7 +4104,8 @@ theorem leraySchauderDegUncond_existence {E : Type*} [NormedAddCommGroup E]
   leraySchauderDeg_existence (heinzBrouwerDegreeFamily E) hadm hne
 
 /-- **Unconditional Leray–Schauder Homotopy Invariance**. -/
-@[main_result, cite brezis2011 "Chapter 6 (Unconditional Leray–Schauder homotopy invariance)"]
+@[main_result, cite lerayschauder1934
+  "Unconditional Leray–Schauder homotopy invariance"]
 theorem leraySchauderDegUncond_homotopy {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {Ω : Set E} {H : ℝ × E → E} {y : E}
     (hΩ_open : IsOpen Ω) (hΩ_bdd : Bornology.IsBounded Ω)
@@ -4115,7 +4117,7 @@ theorem leraySchauderDegUncond_homotopy {E : Type*} [NormedAddCommGroup E]
   leraySchauderDeg_homotopy (heinzBrouwerDegreeFamily E) hΩ_open hΩ_bdd hH_cont hH_comp hH_fr
 
 /-- **Unconditional Leray–Schauder Continuation Theorem**. -/
-@[main_result, cite brezis2011 "Chapter 6 (Unconditional Leray–Schauder continuation)"]
+@[main_result, cite lerayschauder1934 "Chapter 6 (Unconditional Leray–Schauder continuation)"]
 theorem leraySchauderDegUncond_schaefer {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {Ω : Set E} {K : E → E}
     (hΩ_open : IsOpen Ω) (hΩ_bdd : Bornology.IsBounded Ω) (h0 : (0 : E) ∈ Ω)

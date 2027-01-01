@@ -828,7 +828,7 @@ variable {d : ℕ}
 zero `hcorr`, all `d : ℕ`! Produces a `ℤ^d`-periodic continuous viscosity solution `v_δ` satisfying:
 - uniform `C⁰` bound `∀ y, |δ * v_δ y| ≤ M₀`, and
 - uniform `δ`-independent Lipschitz bound `∀ x y, |v_δ x - v_δ y| ≤ L * hjNorm (x - y)`! -/
-@[main_result, cite bardi1997 "Chapter VI, Perron existence for discounted periodic cell problem"
+@[main_result, cite lpv1987 "Chapter VI, Perron existence for discounted periodic cell problem"
   (relation := adapted)]
 theorem lpv_discounted_exists {H : (Fin d → ℝ) → (Fin d → ℝ) → ℝ}
     {p : Fin d → ℝ} {δ M₀ L : ℝ}
@@ -1501,7 +1501,7 @@ variable {d : ℕ}
 /-- **Uniqueness of the Ergodic Constant (LPV 1987):**
 if `(c₁, w₁)` and `(c₂, w₂)` are ANY two `ℤ^d`-periodic continuous viscosity solutions of
 `H(y, p + Dw) - c = 0` (with at least one Lipschitz in `hjNorm`), then **`c₁ = c₂`**. -/
-@[main_result, cite bardi1997 "Chapter VI, Uniqueness of the ergodic constant"
+@[main_result, cite lpv1987 "Chapter VI, Uniqueness of the ergodic constant"
   (relation := adapted)]
 theorem lpv_ergodic_const_unique {H : (Fin d → ℝ) → (Fin d → ℝ) → ℝ}
     {p : Fin d → ℝ} {c₁ c₂ L : ℝ} {w₁ w₂ : (Fin d → ℝ) → ℝ}
@@ -1560,7 +1560,7 @@ theorem lpv_ergodic_const_unique {H : (Fin d → ℝ) → (Fin d → ℝ) → �
 ZERO `hcorr`, ALL `d : ℕ`! Extracts a uniformly convergent subsequence of `w_δ := v_δ - v_δ 0`
 and `c_δ := -δ * v_δ 0` as `δ → 0⁺` to produce a `ℤ^d`-periodic `L`-Lipschitz viscosity solution
 `(c, w)` of `H(y, p + Dw) - c = 0` with `|c| ≤ M₀` and `∀ y, |w y| ≤ L * √d`. -/
-@[main_result, cite bardi1997 "Chapter VI, Lions-Papanicolaou-Varadhan ergodic cell problem"
+@[main_result, cite lpv1987 "Chapter VI, Lions-Papanicolaou-Varadhan ergodic cell problem"
   (relation := adapted)]
 theorem lpv_cell_problem_exists {H : (Fin d → ℝ) → (Fin d → ℝ) → ℝ}
     {p : Fin d → ℝ} {M₀ L : ℝ}
@@ -1818,7 +1818,7 @@ theorem lpvEffHam_eq_effHam_of_c1 {H : (Fin d → ℝ) → (Fin d → ℝ) → �
 /-- **Exact `O(δ)` Discounted Ergodic Approximation Rate:**
 for ANY `δ > 0` and ANY solution `v_δ` of `δ v_δ + H(y, p + Dv_δ) = 0` on `𝕋^d`:
 **`∀ y, |δ * v_δ y + lpvEffHam H p| ≤ δ * L * √d`!!** -/
-@[main_result, cite bardi1997 "Chapter VI, O(delta) ergodic approximation rate"
+@[main_result, cite capuzzodolcettaishii2001 "Chapter VI, O(delta) ergodic approximation rate"
   (relation := adapted)]
 theorem lpv_discounted_rate {H : (Fin d → ℝ) → (Fin d → ℝ) → ℝ}
     {p : Fin d → ℝ} {δ M₀ L : ℝ} {v : (Fin d → ℝ) → ℝ}
@@ -2077,7 +2077,7 @@ theorem lpvEffHam_lipschitz_of_corrector {H : (Fin d → ℝ) → (Fin d → ℝ
 if `H` is continuous, `ℤ^d`-periodic, coercive, and `L_q`-Lipschitz in `q`, then
 `|lpvEffHam H p₁ - lpvEffHam H p₂| ≤ L_q * hjNorm (p₁ - p₂)` — with correctors constructed
 unconditionally by `lpv_cell_problem_exists` (zero `w₁, w₂` hypotheses!). -/
-@[main_result, cite bardi1997 "Chapter VI, Lipschitz continuity of LPV effective Hamiltonian"
+@[main_result, cite lpv1987 "Chapter VI, Lipschitz continuity of LPV effective Hamiltonian"
   (relation := adapted)]
 theorem lpvEffHam_lipschitz {H : (Fin d → ℝ) → (Fin d → ℝ) → ℝ}
     {p₁ p₂ : Fin d → ℝ} {L_q : ℝ}
@@ -2714,7 +2714,7 @@ theorem lpvEffHam_convex_of_corrector {H : (Fin d → ℝ) → (Fin d → ℝ) �
 for any continuous, `ℤ^d`-periodic, coercive Hamiltonian `H` that is convex in `q` for every `y`,
 `lpvEffHam H` is convex on all of `ℝ^d` (`ConvexOn ℝ univ (lpvEffHam H)`), with correctors
 constructed unconditionally by `lpv_cell_problem_exists` (zero `w₁, w₂, w_p` hypotheses!). -/
-@[main_result, cite bardi1997 "Chapter VI, Convexity of the LPV effective Hamiltonian"
+@[main_result, cite lpv1987 "Chapter VI, Convexity of the LPV effective Hamiltonian"
   (relation := adapted)]
 theorem lpvEffHam_convex {H : (Fin d → ℝ) → (Fin d → ℝ) → ℝ}
     (hH_cont : Continuous (Function.uncurry H))
@@ -2782,7 +2782,7 @@ and any families of bounded viscosity solutions `u_ε` of `u_ε(x) + H(x / ε, D
 (`ε ∈ Ioc 0 1`) and `u₀` of `u₀(x) + lpvEffHam H (Du₀(x)) = f(x)` on `ℝ^d` (**zero `hcorr`,
 zero `C¹` corrector, zero `u_ε` Lipschitz hypothesis!**):
 **`∃ C > 0, ∀ ε ∈ Ioc 0 1, ∀ x : Fin d → ℝ, |u_ε x - u₀ x| ≤ C * ε ^ (1 / 3 : ℝ)`!** -/
-@[main_result, cite bardi1997
+@[main_result, cite capuzzodolcettaishii2001
   "Chapter VI, O(eps^(1/3)) quantitative periodic homogenization rate"
   (relation := adapted)]
 theorem homogenization_rate_discounted
@@ -3660,7 +3660,7 @@ theorem homogenization_rate_discounted
 /-- **Qualitative Uniform Convergence Corollary:** `u_ε → u₀` uniformly on all of `ℝ^d` as
 `ε → 0⁺`, deduced directly from `homogenization_rate_discounted` under the PDE hypotheses
 (zero `hrate`, zero `hcorr`). -/
-@[main_result, cite bardi1997
+@[main_result, cite lpv1987
   "Chapter VI, Uniform convergence for periodic homogenization"
   (relation := adapted)]
 theorem homogenization_tendstoUniformly

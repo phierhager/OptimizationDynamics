@@ -161,7 +161,7 @@ given `u, u_t, ω_t, Δu, Δω : Vec3 → Vec3`, `π : Vec3 → ℝ`, `ν : ℝ`
 `div3 ω x = 0`, `u_t x = -(ω x × u x) - ∇π(x) + ν Δu(x)`, and
 `ω_t x = -∇ × (ω × u)(x) + ν Δω(x)`:
 **`u_t · ω + u · ω_t = div3 (u × (ω × u) - π ω) + ν (Δu · ω + u · Δω)`**! -/
-@[main_result, cite temam1997 "Chapter I (Moreau–Moffatt 3D helicity-flux identity)"]
+@[main_result, cite moreau1961 "Chapter I (Moreau–Moffatt 3D helicity-flux identity)"]
 theorem helicity_flux_exact {u : Vec3 → Vec3} {π : Vec3 → ℝ}
     {u_t ω_t Δu Δω : Vec3} {ν : ℝ} {x : Vec3}
     (hu : ∀ k : Fin 3, DifferentiableAt ℝ (fun y ↦ u y k) x)
@@ -505,7 +505,7 @@ from the momentum & vorticity equations (`u_t = -(ω × u) - ∇π + ν Δu`,
 `helicity_flux_exact`, `torusIntegral3_div3_eq_zero`, `lap3_eq_neg_curl3_curl3`,
 and `div3_cross3_eq`:
 **`d/dt ∫_{𝕋³} u · ω dx = -2 ν ∫_{𝕋³} ω · (∇ × ω) dx`** (see [temam1997], Chapter I)! -/
-@[main_result, cite temam1997 "Chapter I (3D Navier–Stokes helicity dissipation identity on T^3)"]
+@[main_result, cite moffatt1969 "Chapter I (3D Navier–Stokes helicity dissipation identity on T^3)"]
 theorem ns3d_helicity_deriv_torus {L ν t δ : ℝ} (hL : 0 ≤ L) (hδ : 0 < δ)
     {u : ℝ → Vec3 → Vec3} {π : ℝ → Vec3 → ℝ}
     (hu_cont : ∀ k : Fin 3, ContinuousOn (fun q : ℝ × Tri3 ↦ u q.1 (toVec3 q.2) k)
@@ -686,7 +686,7 @@ theorem ns3d_helicity_deriv_torus {L ν t δ : ℝ} (hL : 0 ≤ L) (hδ : 0 < δ
 
 /-- **Exact 3D Euler Integral Helicity Derivative `dℋ/dt = 0` on `𝕋³`** (`ν = 0` corollary of
 `ns3d_helicity_deriv_torus`). (Moreau 1961 / Moffatt 1969; see [temam1997], Chapter I.) -/
-@[main_result, cite temam1997 "Chapter I (3D Euler integral helicity conservation on T^3)"]
+@[main_result, cite moreau1961 "Chapter I (3D Euler integral helicity conservation on T^3)"]
 theorem euler3d_helicity_deriv_eq_zero_torus {L t δ : ℝ} (hL : 0 ≤ L) (hδ : 0 < δ)
     {u : ℝ → Vec3 → Vec3} {π : ℝ → Vec3 → ℝ}
     (hu_cont : ∀ k : Fin 3, ContinuousOn (fun q : ℝ × Tri3 ↦ u q.1 (toVec3 q.2) k)
@@ -786,7 +786,7 @@ theorem euler3d_helicity_deriv_eq_zero_torus {L t δ : ℝ} (hL : 0 ≤ L) (hδ 
 
 /-- **Global 3D Euler Integral Helicity Conservation on `𝕋³`**:
 **`ℋ(t) = ℋ(0)` for all `t ∈ [0, T]`** (see [temam1997], Chapter I)! -/
-@[main_result, cite temam1997 "Chapter I (Global 3D Euler helicity conservation on T^3)"]
+@[main_result, cite moreau1961 "Chapter I (Global 3D Euler helicity conservation on T^3)"]
 theorem euler3d_helicity_conserved_torus {L T δ : ℝ} (hL : 0 ≤ L) (hT : 0 ≤ T) (hδ : 0 < δ)
     {u : ℝ → Vec3 → Vec3} {π : ℝ → Vec3 → ℝ}
     (hu_cont : ∀ k : Fin 3, ContinuousOn (fun q : ℝ × Tri3 ↦ u q.1 (toVec3 q.2) k)
@@ -1088,7 +1088,7 @@ theorem divergence_eq_zero_R3_of_decay {F : Vec3 → Vec3}
 /-- **Exact 3D Euler Integral Helicity Conservation (`dℋ/dt = 0`) on all of `ℝ³`** for smooth
 solutions with `o(|x|⁻²)` decaying helicity flux (covering compactly supported and rapidly
 decaying smooth fields; see [temam1997], Chapter I)! -/
-@[main_result, cite temam1997 "Chapter I (3D Euler integral helicity conservation on R^3)"]
+@[main_result, cite moffatt1969 "Chapter I (3D Euler integral helicity conservation on R^3)"]
 theorem euler3d_helicity_deriv_eq_zero_R3 {t δ : ℝ} (hδ : 0 < δ)
     {u : ℝ → Vec3 → Vec3} {π : ℝ → Vec3 → ℝ} {bound : Tri3 → ℝ}
     (hbound_int : Integrable bound)
@@ -1182,7 +1182,7 @@ lemma abcParamFlow_isPeriodicVec3 (A B C : ℝ) :
 **`ℋ(t) = e^{-2 ν t} · 8 π³ (A² + B² + C²)`** for ALL `A, B, C, ν, t ∈ ℝ`!
 (For inviscid 3D Euler `ν = 0`: strictly positive constant helicity `8 π³ (A² + B² + C²)`;
 see [temam1997], Chapter I!) -/
-@[main_result, cite temam1997 "Chapter I (Exact integral helicity of 3D ABC flow on T^3)"]
+@[main_result, cite moffatt1969 "Chapter I (Exact integral helicity of 3D ABC flow on T^3)"]
 theorem abcNS_torus_helicity_exact (A B C ν t : ℝ) :
     helicityTorus (2 * Real.pi) (abcNSFlow A B C ν t) =
       Real.exp (-2 * ν * t) * (8 * Real.pi ^ 3 * (A ^ 2 + B ^ 2 + C ^ 2)) := by

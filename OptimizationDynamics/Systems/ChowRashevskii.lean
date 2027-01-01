@@ -9,6 +9,7 @@ public import OptimizationDynamics.Systems.GeometricControl
 public import Mathlib.Topology.Connected.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.LinearAlgebra.Dimension.Finrank
@@ -70,7 +71,7 @@ lemma lieBracket_contDiff_top {X Y : E → E}
   have h2 : ContDiff ℝ (⊤ : ℕ∞) (fun x ↦ fderiv ℝ X x (Y x)) :=
     (hX.fderiv_right (by simp)).clm_apply hY
   have heq : lieBracket ℝ X Y = fun x ↦ fderiv ℝ Y x (X x) - fderiv ℝ X x (Y x) :=
-    funext fun _ ↦ lieBracket_eq
+    lieBracket_eq
   rw [heq]; exact h1.sub h2
 
 /-- Every finite-depth iterated Lie bracket of `C^∞` vector fields is `C^∞`. -/
@@ -87,7 +88,7 @@ lemma iteratedBrackets_contDiff_top {ℱ : Set (E → E)}
     · exact lieBracket_contDiff_top (ih X hX) (hℱ Y hY)
 
 /-- Iterated adjoint Lie bracket `ad_{X₁} ⋯ ad_{X_{m}} (Y)`. -/
-def adIter : List (E → E) → (E → E) → (E → E)
+noncomputable def adIter : List (E → E) → (E → E) → (E → E)
   | [], Y => Y
   | X :: xs, Y => lieBracket ℝ X (adIter xs Y)
 
@@ -105,7 +106,7 @@ lemma adIter_contDiff_top {xs : List (E → E)} {Y : E → E}
 `[X, Z] = -[Z, X]` so the sign matches `iteratedBrackets`'s right-bracket convention). -/
 private lemma lieBracket_neg_left_eq {X Y : E → E} (x : E) :
     lieBracket ℝ (-X) Y x = -lieBracket ℝ X Y x := by
-  simp only [lieBracket_eq, Pi.neg_apply, map_neg, fderiv_neg, ContinuousLinearMap.neg_apply]
+  simp only [lieBracket_eq, Pi.neg_apply, map_neg, fderiv_neg, neg_apply]
   abel
 
 private lemma lieBracket_neg_right_eq {X Y : E → E} (x : E) :
@@ -190,9 +191,13 @@ lemma SmoothFlowFamily.second_order_flow_uniform (S : SmoothFlowFamily ℱ)
   rw [Asymptotics.isLittleO_iff]
   intro c hc
   by_cases ha : a = 0
-  · subst ha; filter_upwards with t; simp [S.flow_zero X hX]
+  · subst ha; filter_upwards with t
+    simp only [zero_mul, zero_smul, add_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+      zero_pow, zero_div, norm_pow, Real.norm_eq_abs, sq_abs, S.flow_zero X hX, sub_self,
+      norm_zero]
+    positivity
   have hε_pos : 0 < c / a ^ 2 := div_pos hc (sq_pos_of_ne_zero ha)
-  have hnhd := Metric.continuousAt_iff.mp hf_c.continuousAt (c / a ^ 2) hε_pos
+  have hnhd := Metric.continuousAt_iff.mp (hf_c.continuousAt (x := (0, x))) (c / a ^ 2) hε_pos
   obtain ⟨δ, hδ, hball⟩ := hnhd
   have hp_ev : ∀ᶠ t in 𝓝 (0 : ℝ), dist (p t) x < δ := by
     have := Metric.tendsto_nhds.mp hp δ hδ
@@ -200,7 +205,8 @@ lemma SmoothFlowFamily.second_order_flow_uniform (S : SmoothFlowFamily ℱ)
   have ht_ev : ∀ᶠ t in 𝓝 (0 : ℝ), |a * t| < δ := by
     have hlim : Tendsto (fun t : ℝ ↦ |a * t|) (𝓝 (0 : ℝ)) (𝓝 0) := by
       have h1 : Tendsto (fun t : ℝ ↦ a * t) (𝓝 (0 : ℝ)) (𝓝 0) := by
-        simpa using (continuous_const.mul continuous_id).continuousAt.tendsto
+        have hc : Continuous (fun t : ℝ ↦ a * t) := continuous_const.mul continuous_id
+        simpa using hc.continuousAt.tendsto (x := (0 : ℝ))
       simpa using h1.abs
     exact hlim.eventually (gt_mem_nhds hδ)
   filter_upwards [hp_ev, ht_ev] with t hpt hat
@@ -217,7 +223,7 @@ lemma SmoothFlowFamily.second_order_flow_uniform (S : SmoothFlowFamily ℱ)
         have := ((hasDerivAt_pow 2 s).div_const 2)
         convert this using 1; ring
       exact hs.smul_const (g x)
-    exact (h1.sub (h2.add h3)).congr_deriv (by dsimp [φ']; abel)
+    exact (h1.sub (h2.add h3)).congr_deriv (by dsimp [φ'])
   have hφ'_d : ∀ s : ℝ, HasDerivAt φ' (g (S.flow X s (p t)) - g x) s := fun s ↦ by
     have h1 := S.hasDerivAt_flow_second hX s (p t)
     have h2 : HasDerivAt (fun r : ℝ ↦ X (p t) + r • g x) (g x) s := by
@@ -240,8 +246,8 @@ lemma SmoothFlowFamily.second_order_flow_uniform (S : SmoothFlowFamily ℱ)
     have hmv : ‖φ' s - φ' 0‖ ≤ (c / a ^ 2) * ‖s - 0‖ :=
       Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
         (fun r _ ↦ (hφ'_d r).hasDerivWithinAt)
-        (fun r hr ↦ hbound r (by rwa [uIcc_of_le (by linarith : (0 : ℝ) ≤ s)] at hr))
-        convex_uIcc (left_mem_uIcc) (right_mem_uIcc)
+        hbound
+        (convex_uIcc (0 : ℝ) s) (left_mem_uIcc) (right_mem_uIcc)
     have h0 : φ' 0 = 0 := by simp [φ', S.flow_zero X hX]
     simpa only [h0, sub_zero, Real.norm_eq_abs] using hmv
   have hφ_bd : ‖φ (a * t)‖ ≤ (c / a ^ 2) * |a * t| ^ 2 := by
@@ -256,7 +262,7 @@ lemma SmoothFlowFamily.second_order_flow_uniform (S : SmoothFlowFamily ℱ)
     have hmv : ‖φ (a * t) - φ 0‖ ≤ ((c / a ^ 2) * |a * t|) * ‖a * t - 0‖ :=
       Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
         (fun s _ ↦ (hφ_d s).hasDerivWithinAt)
-        hbound convex_uIcc left_mem_uIcc right_mem_uIcc
+        hbound (convex_uIcc (0 : ℝ) (a * t)) left_mem_uIcc right_mem_uIcc
     have h0 : φ 0 = 0 := by simp [φ, S.flow_zero X hX]
     simpa only [h0, sub_zero, Real.norm_eq_abs, mul_assoc, sq] using hmv
   calc ‖φ (a * t)‖ ≤ (c / a ^ 2) * |a * t| ^ 2 := hφ_bd
@@ -276,9 +282,11 @@ theorem smoothFlow_bch_commutator (S : SmoothFlowFamily ℱ)
       (fun t : ℝ ↦ p t - (x + t • v)) =o[𝓝 (0 : ℝ)] (fun t : ℝ ↦ t) →
       Tendsto p (𝓝 (0 : ℝ)) (𝓝 x) := fun {p v} hp ↦ by
     have h1 : Tendsto (fun t : ℝ ↦ p t - (x + t • v)) (𝓝 (0 : ℝ)) (𝓝 0) :=
-      hp.tendsto_zero_of_tendsto_zero tendsto_id
+      hp.isBigO.trans_tendsto tendsto_id
     have h2 : Tendsto (fun t : ℝ ↦ x + t • v) (𝓝 (0 : ℝ)) (𝓝 x) := by
-      simpa using (continuous_const.add (continuous_id.smul continuous_const)).continuousAt.tendsto
+      have hc : Continuous (fun t : ℝ ↦ x + t • v) :=
+        continuous_const.add (continuous_id.smul continuous_const)
+      simpa using hc.continuousAt.tendsto (x := (0 : ℝ))
     simpa only [sub_add_cancel, zero_add] using h1.add h2
   refine bch_commutator_expansion
     ((S.smooth_vf V hV).differentiable (by simp) x).hasFDerivAt
@@ -403,7 +411,7 @@ lemma multiFlow_mem_orbit {Ω : Set (Fin d → ℝ)} {ℱ : Set ((Fin d → ℝ)
       (∀ i, xs i ∈ ℱ) → MultiFlowIn Ω Φ xs ts x →
       ReachableIn Ω Φ ℱ x (multiFlow Φ xs ts x)
   | 0, _, _, _, _, hx => ReachableIn.refl hx
-  | _ + 1, xs, ts, x, hxs, ⟨hrest, hstay⟩ =>
+  | _ + 1, _, _, _, hxs, ⟨hrest, hstay⟩ =>
       (multiFlow_mem_orbit Φ (fun i ↦ hxs i.succ) hrest).trans
         (ReachableIn.step (hxs 0) hstay rfl)
 
@@ -412,13 +420,14 @@ lemma multiFlow_contDiff {ℱ : Set ((Fin d → ℝ) → (Fin d → ℝ))} (S : 
       (∀ i, xs i ∈ ℱ) →
       ContDiff ℝ 2 (fun p : (Fin m → ℝ) × (Fin d → ℝ) ↦ multiFlow S.flow xs p.1 p.2)
   | 0, _, _ => contDiff_snd
-  | _ + 1, xs, hxs => by
+  | m + 1, xs, hxs => by
     have htail := multiFlow_contDiff S (xs := Fin.tail xs) (fun i ↦ hxs i.succ)
     have hts : ContDiff ℝ 2
-        (fun p : (Fin (_ + 1) → ℝ) × (Fin d → ℝ) ↦ (Fin.tail p.1, p.2)) :=
-      (contDiff_pi.mpr fun i ↦ (contDiff_apply ℝ ℝ i.succ).comp contDiff_fst).prodMk contDiff_snd
+        (fun p : (Fin (m + 1) → ℝ) × (Fin d → ℝ) ↦ (Fin.tail p.1, p.2)) :=
+      (contDiff_pi.mpr fun i : Fin m ↦
+        (contDiff_apply ℝ ℝ i.succ).comp contDiff_fst).prodMk contDiff_snd
     have ht0 : ContDiff ℝ 2
-        (fun p : (Fin (_ + 1) → ℝ) × (Fin d → ℝ) ↦ p.1 0) :=
+        (fun p : (Fin (m + 1) → ℝ) × (Fin d → ℝ) ↦ p.1 0) :=
       (contDiff_apply ℝ ℝ 0).comp contDiff_fst
     exact (S.smooth_flow (xs 0) (hxs 0)).comp (ht0.prodMk (htail.comp hts))
 
@@ -428,23 +437,24 @@ lemma multiFlow_stays_open {Ω : Set (Fin d → ℝ)} {ℱ : Set ((Fin d → ℝ
       (∀ i, xs i ∈ ℱ) →
       IsOpen { p : (Fin m → ℝ) × (Fin d → ℝ) | MultiFlowIn Ω S.flow xs p.1 p.2 }
   | 0, _, _ => hΩ.preimage continuous_snd
-  | _ + 1, xs, hxs => by
+  | m + 1, xs, hxs => by
     have htail_o := multiFlow_stays_open S hΩ (xs := Fin.tail xs) (fun i ↦ hxs i.succ)
     have hproj_c : Continuous
-        (fun p : (Fin (_ + 1) → ℝ) × (Fin d → ℝ) ↦ (Fin.tail p.1, p.2)) :=
-      (continuous_pi fun i ↦ (continuous_apply i.succ).comp continuous_fst).prodMk continuous_snd
-    have h1_o : IsOpen { p : (Fin (_ + 1) → ℝ) × (Fin d → ℝ) |
+        (fun p : (Fin (m + 1) → ℝ) × (Fin d → ℝ) ↦ (Fin.tail p.1, p.2)) :=
+      (continuous_pi fun i : Fin m ↦
+        (continuous_apply i.succ).comp continuous_fst).prodMk continuous_snd
+    have h1_o : IsOpen { p : (Fin (m + 1) → ℝ) × (Fin d → ℝ) |
         MultiFlowIn Ω S.flow (Fin.tail xs) (Fin.tail p.1) p.2 } :=
       htail_o.preimage hproj_c
-    have hmf_c : Continuous (fun p : (Fin (_ + 1) → ℝ) × (Fin d → ℝ) ↦
+    have hmf_c : Continuous (fun p : (Fin (m + 1) → ℝ) × (Fin d → ℝ) ↦
         multiFlow S.flow (Fin.tail xs) (Fin.tail p.1) p.2) :=
       (multiFlow_contDiff S (xs := Fin.tail xs) (fun i ↦ hxs i.succ)).continuous.comp hproj_c
-    have h2_o : IsOpen { p : (Fin (_ + 1) → ℝ) × (Fin d → ℝ) |
+    have h2_o : IsOpen { p : (Fin (m + 1) → ℝ) × (Fin d → ℝ) |
         ∀ s ∈ Icc (min 0 (p.1 0)) (max 0 (p.1 0)),
           S.flow (xs 0) s (multiFlow S.flow (Fin.tail xs) (Fin.tail p.1) p.2) ∈ Ω } := by
       rw [isOpen_iff_mem_nhds]
       intro p hp
-      let G : ℝ × ((Fin (_ + 1) → ℝ) × (Fin d → ℝ)) → Fin d → ℝ :=
+      let G : ℝ × ((Fin (m + 1) → ℝ) × (Fin d → ℝ)) → Fin d → ℝ :=
         fun q ↦ S.flow (xs 0) q.1 (multiFlow S.flow (Fin.tail xs) (Fin.tail q.2.1) q.2.2)
       have hG_c : Continuous G :=
         (S.flow_continuous (hxs 0)).comp (continuous_fst.prodMk (hmf_c.comp continuous_snd))
@@ -455,9 +465,9 @@ lemma multiFlow_stays_open {Ω : Set (Fin d → ℝ)} {ℱ : Set ((Fin d → ℝ
       obtain ⟨U, V, hU_o, hV_o, hKU, hpV, hUV⟩ :=
         generalized_tube_lemma hK_c isCompact_singleton hopen_pre hsub
       have hV_nhd : V ∈ 𝓝 p := hV_o.mem_nhds (hpV rfl)
-      have hmin_c : Continuous (fun q : (Fin (_ + 1) → ℝ) × (Fin d → ℝ) ↦ min 0 (q.1 0)) :=
+      have hmin_c : Continuous (fun q : (Fin (m + 1) → ℝ) × (Fin d → ℝ) ↦ min 0 (q.1 0)) :=
         continuous_const.min ((continuous_apply 0).comp continuous_fst)
-      have hmax_c : Continuous (fun q : (Fin (_ + 1) → ℝ) × (Fin d → ℝ) ↦ max 0 (q.1 0)) :=
+      have hmax_c : Continuous (fun q : (Fin (m + 1) → ℝ) × (Fin d → ℝ) ↦ max 0 (q.1 0)) :=
         continuous_const.max ((continuous_apply 0).comp continuous_fst)
       have hIcc_U : ∀ᶠ q in 𝓝 p, Icc (min 0 (q.1 0)) (max 0 (q.1 0)) ⊆ U := by
         -- Use a slightly enlarged closed interval inside the open set `U`!
@@ -482,13 +492,13 @@ lemma multiFlow_stays_open {Ω : Set (Fin d → ℝ)} {ℱ : Set ((Fin d → ℝ
             · exact hs₂ ⟨by linarith, by linarith [hs.2, min_le_right δ₁ δ₂]⟩
             · exact hKU ⟨not_lt.mp hlt, not_lt.mp hgt⟩
         have h1_ev : ∀ᶠ q in 𝓝 p, min 0 (p.1 0) - δ ≤ min 0 (q.1 0) :=
-          hmin_c.continuousAt.eventually (ge_mem_nhds (by linarith))
+          hmin_c.continuousAt.eventually (le_mem_nhds (by linarith))
         have h2_ev : ∀ᶠ q in 𝓝 p, max 0 (q.1 0) ≤ max 0 (p.1 0) + δ :=
-          hmax_c.continuousAt.eventually (le_mem_nhds (by linarith))
+          hmax_c.continuousAt.eventually (ge_mem_nhds (by linarith))
         filter_upwards [h1_ev, h2_ev] with q hq1 hq2 s hs
         exact hδU ⟨hq1.trans hs.1, hs.2.trans hq2⟩
       filter_upwards [hV_nhd, hIcc_U] with q hqV hqU s hs
-      exact hUV ⟨hqU hs, hqV⟩
+      exact hUV (Set.mk_mem_prod (hqU hs) hqV)
     exact h1_o.inter h2_o
 
 end OrbitsAndMultiFlow
@@ -551,7 +561,7 @@ theorem chow_rashevskii_orbit_isOpen {Ω : Set (Fin d → ℝ)}
     {ℱ : Set ((Fin d → ℝ) → (Fin d → ℝ))}
     (S : SmoothFlowFamily ℱ) (hΩ : IsOpen Ω)
     (hLARC : ∀ x ∈ Ω, SatisfiesLARC ℱ x)
-    {x₀ : Fin d → ℝ} (hx₀ : x₀ ∈ Ω) :
+    {x₀ : Fin d → ℝ} (_hx₀ : x₀ ∈ Ω) :
     IsOpen (orbit Ω S.flow ℱ x₀) := by
   -- It suffices to show that every point `y₀ ∈ orbit Ω S.flow ℱ x₀` has an open neighborhood
   -- inside `orbit Ω S.flow ℱ x₀` (since `orbit y₀ = orbit x₀`!).
@@ -569,14 +579,14 @@ theorem chow_rashevskii_orbit_isOpen {Ω : Set (Fin d → ℝ)}
       (fderiv ℝ (fun ts : Fin v.1 → ℝ ↦ multiFlow S.flow v.2.1.1 ts z₀) v.2.1.2).toLinearMap)
   have hrank_le : ∀ v : ValidSeq, seqRank v ≤ d := fun v ↦
     (Submodule.finrank_le _).trans_eq (Module.finrank_fin_fun ℝ)
-  have hvalid_ne : Nonempty ValidSeq := ⟨⟨0, (Fin.elim0, Fin.elim0), Fin.elim0, hz₀_Ω⟩⟩
   let ranks : Set ℕ := Set.range seqRank
-  have hranks_ne : ranks.Nonempty := ⟨seqRank (Classical.arbitrary ValidSeq), _, rfl⟩
+  have hranks_ne : ranks.Nonempty :=
+    ⟨seqRank ⟨0, (Fin.elim0, Fin.elim0), fun i ↦ Fin.elim0 i, hz₀_Ω⟩, _, rfl⟩
   have hranks_bdd : BddAbove ranks := ⟨d, by rintro _ ⟨v, rfl⟩; exact hrank_le v⟩
   let k : ℕ := sSup ranks
   have hk_mem : k ∈ ranks := Nat.sSup_mem hranks_ne hranks_bdd
   have hk_max : ∀ v : ValidSeq, seqRank v ≤ k := fun v ↦ le_csSup hranks_bdd ⟨v, rfl⟩
-  have hk_le_d : k ≤ d := Nat.sSup_le hranks_ne (by rintro _ ⟨v, rfl⟩; exact hrank_le v)
+  have hk_le_d : k ≤ d := csSup_le hranks_ne (by rintro _ ⟨v, rfl⟩; exact hrank_le v)
   obtain ⟨v₀, hv₀_rk⟩ := hk_mem
   obtain ⟨m, ⟨xs, ts⟩, hxs, hstay₀⟩ := v₀
   let Ψ : (Fin m → ℝ) → (Fin d → ℝ) := fun s ↦ multiFlow S.flow xs s z₀
@@ -604,18 +614,27 @@ theorem chow_rashevskii_orbit_isOpen {Ω : Set (Fin d → ℝ)}
     obtain ⟨B, hB_sub, hB_span, hB_li⟩ :=
       exists_linearIndependent ℝ (Set.range fun i : Fin m ↦ L (Pi.single i 1))
     rw [hspan_eq] at hB_span
-    have hcard : Fintype.card B = k := by
-      have h1 : Module.finrank ℝ (Submodule.span ℝ B) = Fintype.card B :=
-        finrank_span_eq_card hB_li
-      rw [hB_span, hW_dim] at h1; exact h1.symm
-    let eB : Fin k ≃ B := (Fintype.equivFinOfCardEq hcard).symm
+    have hB_fin : B.Finite := (Set.finite_range _).subset hB_sub
+    let sB : Finset (Fin d → ℝ) := hB_fin.toFinset
+    have hsB_li : LinearIndependent ℝ (Subtype.val : sB → Fin d → ℝ) :=
+      hB_li.comp (fun x : sB ↦ ⟨x.1, hB_fin.mem_toFinset.mp x.2⟩)
+        (fun _ _ h ↦ Subtype.ext (Subtype.mk.inj h))
+    have hcard : sB.card = k := by
+      have hr : Set.range (Subtype.val : sB → Fin d → ℝ) = (sB : Set (Fin d → ℝ)) :=
+        Subtype.range_coe
+      have h1 : Module.finrank ℝ (Submodule.span ℝ (sB : Set (Fin d → ℝ))) = sB.card := by
+        rw [← hr, finrank_span_eq_card hsB_li, Fintype.card_coe]
+      rw [hB_fin.coe_toFinset, hB_span, hW_dim] at h1
+      exact h1.symm
+    let eB : Fin k ≃ sB :=
+      (Fintype.equivFinOfCardEq (by simpa only [Fintype.card_coe] using hcard)).symm
     have hpick : ∀ j : Fin k, ∃ i : Fin m, L (Pi.single i 1) = (eB j).1 := fun j ↦
-      hB_sub (eB j).2
+      hB_sub (hB_fin.mem_toFinset.mp (eB j).2)
     choose idx hidx using hpick
     refine ⟨idx, ?_⟩
     have heq : (fun j : Fin k ↦ L (Pi.single (idx j) 1)) =
-        (fun b : B ↦ b.1) ∘ eB := funext fun j ↦ hidx j
-    rw [heq]; exact hB_li.comp eB eB.injective
+        (fun b : sB ↦ b.1) ∘ eB := funext fun j ↦ hidx j
+    rw [heq]; exact hsB_li.comp eB eB.injective
   obtain ⟨idx, hidx_li⟩ := hbasis_ex
   -- Define the `k`-parameter slice `ψ : (Fin k → ℝ) → (Fin d → ℝ)` around `ts`.
   let emb : (Fin k → ℝ) →L[ℝ] (Fin m → ℝ) :=
@@ -624,14 +643,14 @@ theorem chow_rashevskii_orbit_isOpen {Ω : Set (Fin d → ℝ)}
         ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin k ↦ ℝ) j else 0
   have hemb_single : ∀ j : Fin k, emb (Pi.single j 1) = Pi.single (idx j) 1 := fun j ↦
     funext fun i ↦ by
-      simp only [emb, ContinuousLinearMap.pi_apply, ContinuousLinearMap.sum_apply]
+      simp only [emb, ContinuousLinearMap.pi_apply, sum_apply]
       rw [Finset.sum_eq_single j]
       · by_cases h : idx j = i
-        · subst h; simp [Pi.single_apply]
-        · simp [h, Pi.single_apply, Ne.symm h]
+        · subst h; simp
+        · simp [h, Ne.symm h]
       · intro j' _ hj'
         by_cases h : idx j' = i
-        · simp [h, Pi.single_apply, hj']
+        · simp [h, hj']
         · simp [h]
       · intro hm; exact absurd (Finset.mem_univ j) hm
   let ψ : (Fin k → ℝ) → (Fin d → ℝ) := fun u ↦ Ψ (ts + emb u)
@@ -639,9 +658,12 @@ theorem chow_rashevskii_orbit_isOpen {Ω : Set (Fin d → ℝ)}
   have hψ_c : ContDiff ℝ 2 ψ :=
     hΨ_c.comp (contDiff_const.add emb.contDiff)
   have hψ_hd : ∀ u : Fin k → ℝ,
-      HasFDerivAt ψ ((fderiv ℝ Ψ (ts + emb u)).comp emb) u := fun u ↦
-    (hΨ_c.differentiable (by norm_num) (ts + emb u)).hasFDerivAt.comp u
-      (emb.hasFDerivAt.const_add ts)
+      HasFDerivAt ψ ((fderiv ℝ Ψ (ts + emb u)).comp emb) u := fun u ↦ by
+    have h1 : HasFDerivAt Ψ (fderiv ℝ Ψ (ts + emb u)) (ts + emb u) :=
+      (hΨ_c.differentiable (by norm_num) (ts + emb u)).hasFDerivAt
+    have h2 : HasFDerivAt (fun v : Fin k → ℝ ↦ ts + emb v) emb u :=
+      emb.hasFDerivAt.const_add ts
+    exact h1.comp u h2
   have hL0_inj : Function.Injective (fderiv ℝ ψ 0) := by
     have hfd : fderiv ℝ ψ 0 = L.comp emb := by
       have := (hψ_hd 0).fderiv; simpa [L] using this
@@ -650,10 +672,10 @@ theorem chow_rashevskii_orbit_isOpen {Ω : Set (Fin d → ℝ)}
     intro u hu
     have hu_eq : u = ∑ j : Fin k, u j • Pi.single j (1 : ℝ) := by
       ext j; simp [Finset.sum_apply, Pi.single_apply]
-    rw [hu_eq, map_sum, map_sum] at hu
+    rw [hu_eq, map_sum] at hu
     have hsum : ∑ j : Fin k, u j • L (Pi.single (idx j) 1) = 0 := by
       refine (Finset.sum_congr rfl fun j _ ↦ ?_).symm.trans hu
-      rw [map_smul, map_smul, hemb_single j]
+      rw [ContinuousLinearMap.comp_apply, map_smul, map_smul, hemb_single j]
     have h0 := Fintype.linearIndependent_iff.mp hidx_li u hsum
     exact funext h0
   have hrange0 : LinearMap.range (fderiv ℝ ψ 0).toLinearMap = W := by
@@ -692,9 +714,13 @@ theorem chow_rashevskii_orbit_isOpen {Ω : Set (Fin d → ℝ)}
               (fun p : (Fin k → ℝ) × (Fin (d - k) → ℝ) ↦ fderiv ℝ ψ 0 p.1 + ιW' p.2) := by
             intro p q h
             have hsub : fderiv ℝ ψ 0 (p.1 - q.1) = ιW' (q.2 - p.2) := by
-              simp only [map_sub]
-              have := congrArg (fun v ↦ v - (fderiv ℝ ψ 0 q.1 + ιW' p.2)) h
-              simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using this
+              rw [map_sub, map_sub]
+              have h' : fderiv ℝ ψ 0 p.1 + ιW' p.2 = fderiv ℝ ψ 0 q.1 + ιW' q.2 := h
+              exact eq_sub_of_add_eq (by
+                calc fderiv ℝ ψ 0 p.1 - fderiv ℝ ψ 0 q.1 + ιW' p.2
+                    = (fderiv ℝ ψ 0 p.1 + ιW' p.2) - fderiv ℝ ψ 0 q.1 := by abel
+                  _ = (fderiv ℝ ψ 0 q.1 + ιW' q.2) - fderiv ℝ ψ 0 q.1 := by rw [h']
+                  _ = ιW' q.2 := by abel)
             have hmemW : fderiv ℝ ψ 0 (p.1 - q.1) ∈ W := by
               rw [← hrange0]; exact ⟨p.1 - q.1, rfl⟩
             have hmemW' : ιW' (q.2 - p.2) ∈ W' := (eW' (q.2 - p.2)).2
@@ -703,7 +729,9 @@ theorem chow_rashevskii_orbit_isOpen {Ω : Set (Fin d → ℝ)}
               rwa [hcompl.inf_eq_bot, Submodule.mem_bot] at hb
             have h1 : p.1 = q.1 := sub_eq_zero.mp (hL0_inj (by rw [hz, map_zero]))
             have hz2 : ιW' (q.2 - p.2) = 0 := by rw [← hsub, hz]
-            have h2 : p.2 = q.2 := (sub_eq_zero.mp (eW'.injective (Subtype.ext hz2))).symm
+            have hz2' : (eW' (q.2 - p.2)).1 = (eW' 0).1 := by
+              simpa [ιW', map_zero] using hz2
+            have h2 : p.2 = q.2 := (sub_eq_zero.mp (eW'.injective (Subtype.ext hz2'))).symm
             exact Prod.ext h1 h2
           refine ⟨hinj, ?_⟩
           have hfin : Module.finrank ℝ ((Fin k → ℝ) × (Fin (d - k) → ℝ)) =
@@ -714,10 +742,13 @@ theorem chow_rashevskii_orbit_isOpen {Ω : Set (Fin d → ℝ)}
             hinj)).toContinuousLinearEquiv
     have hψExt_c : ContDiff ℝ 2 ψExt :=
       (hψ_c.comp contDiff_fst).add (ιW'.contDiff.comp contDiff_snd)
-    have hψExt_hd0 : HasFDerivAt ψExt eDom.toContinuousLinearMap (0, 0) :=
-      ((hψ_c.differentiable (by norm_num) 0).hasFDerivAt.comp (0, 0)
-        (ContinuousLinearMap.fst ℝ _ _).hasFDerivAt).add
-        (ιW'.hasFDerivAt.comp (0, 0) (ContinuousLinearMap.snd ℝ _ _).hasFDerivAt)
+    have hψExt_hd0 : HasFDerivAt ψExt eDom.toContinuousLinearMap
+        ((0 : Fin k → ℝ), (0 : Fin (d - k) → ℝ)) :=
+      ((hψ_c.differentiable (by norm_num) 0).hasFDerivAt.comp
+        ((0 : Fin k → ℝ), (0 : Fin (d - k) → ℝ))
+        (ContinuousLinearMap.fst ℝ (Fin k → ℝ) (Fin (d - k) → ℝ)).hasFDerivAt).add
+        (ιW'.hasFDerivAt.comp ((0 : Fin k → ℝ), (0 : Fin (d - k) → ℝ))
+          (ContinuousLinearMap.snd ℝ (Fin k → ℝ) (Fin (d - k) → ℝ)).hasFDerivAt)
     let hφ := hψExt_c.contDiffAt.toOpenPartialHomeomorph ψExt hψExt_hd0 (by norm_num)
     let g : (Fin d → ℝ) → (Fin (d - k) → ℝ) := fun y ↦ (hφ.symm y).2
     have hsrc0 : ((0 : Fin k → ℝ), (0 : Fin (d - k) → ℝ)) ∈ hφ.source :=
@@ -728,10 +759,17 @@ theorem chow_rashevskii_orbit_isOpen {Ω : Set (Fin d → ℝ)}
       exact hψExt_c.contDiffAt.image_mem_toOpenPartialHomeomorph_target hψExt_hd0 (by norm_num)
     -- Open neighborhood `V₀` of `y₀` where `hφ.symm` is `C²` (hence `g` is `C²`).
     have hsym_c0 : ContDiffAt ℝ 2 hφ.symm y₀ := by
-      have := hψExt_c.contDiffAt.to_localInverse hψExt_hd0 (by norm_num)
-      simpa [ψExt, hψ0] using this
-    obtain ⟨V₀, hV₀_nhd, hV₀_c⟩ := mem_nhds_iff.mp (hsym_c0.eventually (by simp))
-    obtain ⟨V₀', hV₀'_sub, hV₀'_o, hy₀_V₀'⟩ := mem_nhds_iff.mp hV₀_nhd
+      have hcoe : (hφ : ((Fin k → ℝ) × (Fin (d - k) → ℝ)) → (Fin d → ℝ)) = ψExt :=
+        (hψExt_c.contDiffAt.hasStrictFDerivAt' hψExt_hd0 (by norm_num)).toOpenPartialHomeomorph_coe
+      have hsrc_sym : hφ.symm y₀ = ((0 : Fin k → ℝ), (0 : Fin (d - k) → ℝ)) := by
+        have h : ψExt (0, 0) = y₀ := by simp [ψExt, hψ0]
+        rw [← h, ← hcoe]
+        exact hφ.left_inv hsrc0
+      exact hφ.contDiffAt_symm htgt0 (by rw [hsrc_sym, hcoe]; exact hψExt_hd0)
+        (by rw [hsrc_sym, hcoe]; exact hψExt_c.contDiffAt)
+    obtain ⟨V₀', hV₀_c_raw, hV₀'_o, hy₀_V₀'⟩ := mem_nhds_iff.mp (hsym_c0.eventually (by simp))
+    have hV₀_c : ∀ y ∈ V₀', ContDiffAt ℝ 2 hφ.symm y := fun _ hy ↦ hV₀_c_raw hy
+    have hV₀'_sub : V₀' ⊆ V₀' := Subset.rfl
     -- Open nhd `U` of `0 : Fin k → ℝ` where `MultiFlowIn`, `hφ.source`, and `ψ u ∈ V₀'` hold.
     have hmf_open := multiFlow_stays_open S hΩ hxs
     have hcont_emb : Continuous (fun u : Fin k → ℝ ↦ (ts + emb u, z₀)) :=
@@ -745,11 +783,12 @@ theorem chow_rashevskii_orbit_isOpen {Ω : Set (Fin d → ℝ)}
       { u | MultiFlowIn Ω S.flow xs (ts + emb u) z₀ } ∩
       { u | (u, (0 : Fin (d - k) → ℝ)) ∈ hφ.source } ∩ ψ ⁻¹' V₀'
     have hU_o : IsOpen U := (hU_stay.inter hU_src).inter hU_V
-    have h0U : (0 : Fin k → ℝ) ∈ U := ⟨⟨by simpa using hstay₀, hsrc0⟩, by rwa [hψ0]⟩
+    have h0U : (0 : Fin k → ℝ) ∈ U :=
+      ⟨⟨by simpa using hstay₀, hsrc0⟩, by change ψ 0 ∈ V₀'; rwa [hψ0]⟩
     -- For every `u ∈ U`, `g` is `C²` at `ψ u` and `ker (fderiv ℝ g (ψ u)) = range (fderiv ℝ ψ u)`.
     have hg_cu : ∀ u ∈ U, ContDiffAt ℝ 2 g (ψ u) := fun u hu ↦
       (ContinuousLinearMap.snd ℝ (Fin k → ℝ) (Fin (d - k) → ℝ)).contDiff.contDiffAt.comp
-        (ψ u) (hV₀_c (hV₀'_sub hu.2))
+        (ψ u) (hV₀_c _ (hV₀'_sub hu.2))
     have hker_eq : ∀ u ∈ U,
         LinearMap.ker (fderiv ℝ g (ψ u)).toLinearMap =
           LinearMap.range (fderiv ℝ ψ u).toLinearMap := fun u hu ↦ by
@@ -757,7 +796,7 @@ theorem chow_rashevskii_orbit_isOpen {Ω : Set (Fin d → ℝ)}
       have hψu_eq : ψExt (u, 0) = ψ u := by simp [ψExt]
       have hsym_d : HasFDerivAt hφ.symm (fderiv ℝ hφ.symm (ψ u)) (ψExt (u, 0)) := by
         rw [hψu_eq]
-        exact ((hV₀_c (hV₀'_sub hu.2)).differentiableAt (by norm_num)).hasFDerivAt
+        exact ((hV₀_c _ (hV₀'_sub hu.2)).differentiableAt (by norm_num)).hasFDerivAt
       have hψE_d : HasFDerivAt ψExt (fderiv ℝ ψExt (u, 0)) (u, 0) :=
         (hψExt_c.differentiable (by norm_num) (u, 0)).hasFDerivAt
       have hev_id : (fun p ↦ hφ.symm (ψExt p)) =ᶠ[𝓝 (u, 0)] id :=
@@ -789,10 +828,10 @@ theorem chow_rashevskii_orbit_isOpen {Ω : Set (Fin d → ℝ)}
           (ContinuousLinearMap.snd ℝ (Fin k → ℝ) (Fin (d - k) → ℝ)).comp
             (fderiv ℝ hφ.symm (ψ u)) :=
         ((ContinuousLinearMap.snd ℝ (Fin k → ℝ) (Fin (d - k) → ℝ)).hasFDerivAt.comp (ψ u)
-          ((hV₀_c (hV₀'_sub hu.2)).differentiableAt (by norm_num)).hasFDerivAt).fderiv
+          ((hV₀_c _ (hV₀'_sub hu.2)).differentiableAt (by norm_num)).hasFDerivAt).fderiv
       ext v
       simp only [LinearMap.mem_ker, LinearMap.mem_range, ContinuousLinearMap.coe_coe, hg_fd,
-        ContinuousLinearMap.comp_apply, ContinuousLinearMap.snd_apply]
+        ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_snd']
       constructor
       · intro hv2
         refine ⟨(fderiv ℝ hφ.symm (ψ u) v).1, ?_⟩
@@ -846,45 +885,66 @@ theorem chow_rashevskii_orbit_isOpen {Ω : Set (Fin d → ℝ)}
             have hg0 : HasDerivAt
                 (fun τ : ℝ ↦ multiFlow S.flow xs' (Fin.cons τ (ts + emb u)) z₀)
                 (Y (ψ u)) 0 := by
-              have heq : (fun τ : ℝ ↦ multiFlow S.flow xs' (Fin.cons τ (ts + emb u)) z₀) =
-                  fun τ ↦ S.flow Y τ (ψ u) := funext fun τ ↦ by simp [multiFlow, xs', ψ]
+              have heq : (fun τ : ℝ ↦
+                    multiFlow S.flow xs' (Fin.cons (α := fun _ ↦ ℝ) τ (ts + emb u)) z₀) =
+                  fun τ ↦ S.flow Y τ (ψ u) := funext fun τ ↦ by simp [multiFlow, xs', ψ, Ψ]
               rw [heq]
               simpa [S.flow_zero Y hY] using S.hasDerivAt_flow Y hY 0 (ψ u)
-            have hcomp_d : HasDerivAt (fun τ : ℝ ↦ Fin.cons τ (ts + emb u))
+            have hcomp_d : HasDerivAt (fun τ : ℝ ↦ Fin.cons (α := fun _ ↦ ℝ) τ (ts + emb u))
                 (Pi.single 0 1) 0 := by
               rw [hasDerivAt_pi]
               intro i
               refine Fin.cases ?_ (fun j ↦ ?_) i
-              · simpa [Pi.single_apply] using hasDerivAt_id (0 : ℝ)
+              · simp only [Pi.single_eq_same]
+                rw [hasDerivAt_iff_isLittleO_nhds_zero]; simp
               · simpa [Pi.single_apply] using hasDerivAt_const (0 : ℝ) (ts j + emb u j)
-            have hmf_d := ((multiFlow_contDiff S hxs').comp
-              (contDiff_id.prodMk contDiff_const)).differentiable (by norm_num) ts'
-            exact (hmf_d.hasFDerivAt.comp_hasDerivAt 0 hcomp_d).unique hg0
+            have hmf_d : HasFDerivAt (fun s : Fin (m + 1) → ℝ ↦ multiFlow S.flow xs' s z₀)
+                L' ((fun τ : ℝ ↦ Fin.cons (α := fun _ ↦ ℝ) τ (ts + emb u)) 0) :=
+              (((multiFlow_contDiff S hxs').comp
+                (contDiff_id.prodMk (contDiff_const (c := z₀)))).differentiable
+                (by norm_num) ts').hasFDerivAt
+            have hc := hmf_d.comp_hasDerivAt 0 hcomp_d
+            exact hc.unique hg0
           have hsub_rk : LinearMap.range (fderiv ℝ ψ u).toLinearMap ≤
               LinearMap.range L'.toLinearMap := by
             rintro _ ⟨du, rfl⟩
-            refine ⟨Fin.cons 0 (emb du), ?_⟩
+            refine ⟨Fin.cons (α := fun _ ↦ ℝ) 0 (emb du), ?_⟩
             have hg_d : HasDerivAt
-                (fun τ : ℝ ↦ multiFlow S.flow xs' (Fin.cons 0 (ts + emb (u + τ • du))) z₀)
+                (fun τ : ℝ ↦
+                  multiFlow S.flow xs' (Fin.cons (α := fun _ ↦ ℝ) 0 (ts + emb (u + τ • du))) z₀)
                 (fderiv ℝ ψ u du) 0 := by
               have heq : (fun τ : ℝ ↦
-                    multiFlow S.flow xs' (Fin.cons 0 (ts + emb (u + τ • du))) z₀) =
+                    multiFlow S.flow xs' (Fin.cons (α := fun _ ↦ ℝ) 0 (ts + emb (u + τ • du))) z₀) =
                   fun τ ↦ ψ (u + τ • du) := funext fun τ ↦ by
-                simp [multiFlow, xs', S.flow_zero Y hY, ψ]
+                simp [multiFlow, xs', S.flow_zero Y hY, ψ, Ψ]
               rw [heq]
-              exact (hψ_hd u).comp_hasDerivAt 0
-                (by simpa using ((hasDerivAt_id (0 : ℝ)).smul_const du).const_add u)
-            have hcomp_d : HasDerivAt (fun τ : ℝ ↦ Fin.cons (0 : ℝ) (ts + emb (u + τ • du)))
-                (Fin.cons 0 (emb du)) 0 := by
+              have hd_lin : HasDerivAt (fun τ : ℝ ↦ u + τ • du) du 0 := by
+                rw [hasDerivAt_iff_isLittleO_nhds_zero]; simp
+              have hψ0_eq : (fun τ : ℝ ↦ u + τ • du) 0 = u := by simp
+              have hψd0 : HasFDerivAt ψ (fderiv ℝ ψ u) ((fun τ : ℝ ↦ u + τ • du) 0) := by
+                rw [hψ0_eq]
+                exact (hψ_c.differentiable (by norm_num) u).hasFDerivAt
+              exact hψd0.comp_hasDerivAt 0 hd_lin
+            have hcomp_d : HasDerivAt
+                (fun τ : ℝ ↦ Fin.cons (α := fun _ ↦ ℝ) 0 (ts + emb (u + τ • du)))
+                (Fin.cons (α := fun _ ↦ ℝ) 0 (emb du)) 0 := by
               rw [hasDerivAt_pi]
               intro i
               refine Fin.cases ?_ (fun j ↦ ?_) i
               · exact hasDerivAt_const (0 : ℝ) (0 : ℝ)
-              · simpa [map_add, map_smul] using
-                  ((hasDerivAt_id (0 : ℝ)).smul_const (emb du j)).const_add (ts j + emb u j)
-            have hmf_d := ((multiFlow_contDiff S hxs').comp
-              (contDiff_id.prodMk contDiff_const)).differentiable (by norm_num) ts'
-            exact (hmf_d.hasFDerivAt.comp_hasDerivAt 0 hcomp_d).unique hg_d
+              · simp only [Fin.cons_succ, Pi.add_apply, map_add, map_smul, Pi.smul_apply,
+                  smul_eq_mul]
+                rw [hasDerivAt_iff_isLittleO_nhds_zero]; simp
+            have h0_eq : (fun τ : ℝ ↦ Fin.cons (α := fun _ ↦ ℝ) 0 (ts + emb (u + τ • du))) 0 =
+                ts' := by simp [ts']
+            have hmf_d : HasFDerivAt (fun s : Fin (m + 1) → ℝ ↦ multiFlow S.flow xs' s z₀)
+                L' ((fun τ : ℝ ↦ Fin.cons (α := fun _ ↦ ℝ) 0 (ts + emb (u + τ • du))) 0) := by
+              rw [h0_eq]
+              exact (((multiFlow_contDiff S hxs').comp
+                (contDiff_id.prodMk (contDiff_const (c := z₀)))).differentiable
+                (by norm_num) ts').hasFDerivAt
+            have hc := hmf_d.comp_hasDerivAt 0 hcomp_d
+            exact hc.unique hg_d
           have hlt : LinearMap.range (fderiv ℝ ψ u).toLinearMap <
               LinearMap.range L'.toLinearMap :=
             lt_of_le_of_ne hsub_rk fun heq ↦ hnot (heq ▸ ⟨Pi.single 0 1, hL'_0⟩)
@@ -895,7 +955,7 @@ theorem chow_rashevskii_orbit_isOpen {Ω : Set (Fin d → ℝ)}
             have hψu_eq : ψExt (u, 0) = ψ u := by simp [ψExt]
             have hsym_d : HasFDerivAt hφ.symm (fderiv ℝ hφ.symm (ψ u)) (ψExt (u, 0)) := by
               rw [hψu_eq]
-              exact ((hV₀_c (hV₀'_sub hu.2)).differentiableAt (by norm_num)).hasFDerivAt
+              exact ((hV₀_c _ (hV₀'_sub hu.2)).differentiableAt (by norm_num)).hasFDerivAt
             have hev_id : (fun p ↦ hφ.symm (ψExt p)) =ᶠ[𝓝 (u, 0)] id :=
               Filter.eventually_of_mem (hφ.open_source.mem_nhds hsrc_u) fun p hp ↦ hφ.left_inv hp
             have hcomp_id : (fderiv ℝ hφ.symm (ψ u)).comp (fderiv ℝ ψExt (u, 0)) =
@@ -917,10 +977,13 @@ theorem chow_rashevskii_orbit_isOpen {Ω : Set (Fin d → ℝ)}
               have h2 := congrFun (congrArg DFunLike.coe hcomp_id)
               exact congrArg Prod.fst ((h2 (du₁, 0)).symm.trans (h1.trans (h2 (du₂, 0))))
             rw [LinearMap.finrank_range_of_inj hψu_inj, Module.finrank_fin_fun]
-          have := Submodule.finrank_lt_finrank_of_lt hlt
+          have hlt_rk : Module.finrank ℝ (LinearMap.range (fderiv ℝ ψ u).toLinearMap) <
+              seqRank v' := Submodule.finrank_lt_finrank_of_lt hlt
           omega
         exact absurd (hk_max v') (by omega)
-      exact (hker_eq u hu).symm ▸ hmem_r
+      have hmem_ker : Y (ψ u) ∈ LinearMap.ker (fderiv ℝ g (ψ u)).toLinearMap :=
+        (SetLike.ext_iff.mp (hker_eq u hu) (Y (ψ u))).mpr hmem_r
+      exact LinearMap.mem_ker.mp hmem_ker
     -- By induction on `r : ℕ`, EVERY iterated Lie bracket is tangent to `ψ '' U`!
     have htan_all : ∀ r : ℕ, ∀ Z ∈ iteratedBrackets ℱ r, ∀ u ∈ U,
         fderiv ℝ g (ψ u) (Z (ψ u)) = 0 := by
@@ -931,24 +994,36 @@ theorem chow_rashevskii_orbit_isOpen {Ω : Set (Fin d → ℝ)}
         intro Z hZ u hu
         rcases hZ with hZr | ⟨X, hX, Y, hY, rfl⟩
         · exact ih Z hZr u hu
-        · obtain ⟨duX, hduX⟩ := (hker_eq u hu) ▸ ih X hX u hu
-          obtain ⟨duY, hduY⟩ := (hker_eq u hu) ▸ htan_base Y hY u hu
+        · obtain ⟨duX, hduX⟩ :=
+            (SetLike.ext_iff.mp (hker_eq u hu) (X (ψ u))).mp (ih X hX u hu)
+          obtain ⟨duY, hduY⟩ :=
+            (SetLike.ext_iff.mp (hker_eq u hu) (Y (ψ u))).mp (htan_base Y hY u hu)
           let γX : ℝ → (Fin d → ℝ) := fun s ↦ ψ (u + s • duX)
           let γY : ℝ → (Fin d → ℝ) := fun s ↦ ψ (u + s • duY)
+          have hγX_c : Continuous (fun s : ℝ ↦ u + s • duX) :=
+            continuous_const.add (continuous_id.smul continuous_const)
+          have hγY_c : Continuous (fun s : ℝ ↦ u + s • duY) :=
+            continuous_const.add (continuous_id.smul continuous_const)
           have hγX_ev : ∀ᶠ s in 𝓝 (0 : ℝ), u + s • duX ∈ U :=
-            (continuous_const.add (continuous_id.smul continuous_const)).continuousAt.eventually
-              (by simpa using hU_o.mem_nhds hu)
+            hγX_c.continuousAt.eventually (by simpa using hU_o.mem_nhds hu)
           have hγY_ev : ∀ᶠ s in 𝓝 (0 : ℝ), u + s • duY ∈ U :=
-            (continuous_const.add (continuous_id.smul continuous_const)).continuousAt.eventually
-              (by simpa using hU_o.mem_nhds hu)
+            hγY_c.continuousAt.eventually (by simpa using hU_o.mem_nhds hu)
           have hγX_d : HasDerivAt γX (X (ψ u)) 0 := by
-            have hd := (hψ_hd u).comp_hasDerivAt 0
-              (by simpa using ((hasDerivAt_id (0 : ℝ)).smul_const duX).const_add u)
-            simpa only [zero_smul, add_zero, hduX] using hd
+            have hd_l : HasDerivAt (fun s : ℝ ↦ u + s • duX) duX 0 := by
+              rw [hasDerivAt_iff_isLittleO_nhds_zero]; simp
+            have h0 : (fun s : ℝ ↦ u + s • duX) 0 = u := by simp
+            have hψd0 : HasFDerivAt ψ (fderiv ℝ ψ u) ((fun s : ℝ ↦ u + s • duX) 0) := by
+              rw [h0]; exact (hψ_c.differentiable (by norm_num) u).hasFDerivAt
+            have hd := hψd0.comp_hasDerivAt 0 hd_l
+            exact hd.congr_deriv hduX
           have hγY_d : HasDerivAt γY (Y (ψ u)) 0 := by
-            have hd := (hψ_hd u).comp_hasDerivAt 0
-              (by simpa using ((hasDerivAt_id (0 : ℝ)).smul_const duY).const_add u)
-            simpa only [zero_smul, add_zero, hduY] using hd
+            have hd_l : HasDerivAt (fun s : ℝ ↦ u + s • duY) duY 0 := by
+              rw [hasDerivAt_iff_isLittleO_nhds_zero]; simp
+            have h0 : (fun s : ℝ ↦ u + s • duY) 0 = u := by simp
+            have hψd0 : HasFDerivAt ψ (fderiv ℝ ψ u) ((fun s : ℝ ↦ u + s • duY) 0) := by
+              rw [h0]; exact (hψ_c.differentiable (by norm_num) u).hasFDerivAt
+            have hd := hψd0.comp_hasDerivAt 0 hd_l
+            exact hd.congr_deriv hduY
           exact lieBracket_tangent_of_defining_eq (hg_cu u hu)
             ((iteratedBrackets_contDiff_top S.smooth_vf r X hX).of_le (by simp)).contDiffAt
             ((S.smooth_vf Y hY).of_le (by simp)).contDiffAt
@@ -981,7 +1056,7 @@ theorem chow_rashevskii_orbit_isOpen {Ω : Set (Fin d → ℝ)}
       ((continuous_const.add emb.continuous).prodMk continuous_const)
   have hψ_strict : HasStrictFDerivAt ψ e.toContinuousLinearMap 0 :=
     (hψ_c.contDiffAt.hasStrictFDerivAt' (hψ_hd 0) (by norm_num)).congr_fderiv
-      (by ext u; rfl)
+      (hψ_hd 0).fderiv.symm
   -- Inverse function theorem gives an open neighborhood `V` of `y₀` inside `orbit Ω S.flow ℱ z₀`!
   let hφ := hψ_strict.toOpenPartialHomeomorph ψ
   have hV_mem : orbit Ω S.flow ℱ z₀ ∈ 𝓝 y₀ := by

@@ -5,10 +5,10 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-import OptimizationDynamics.PDE.Elliptic.SobolevExtensionHalfSpace
-import Mathlib.Analysis.Calculus.FDeriv.Basic
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import OptimizationDynamics.PDE.Elliptic.SobolevExtensionHalfSpace
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
 # Tests for `SobolevExtensionHalfSpace`
@@ -22,6 +22,10 @@ theorems on the affine function `u(x) = 1 + x₀`, which does **not** vanish on 
 5. `rellich_kondrachov_w1p_lq_box_free` on `Q = (0, 1)³` (`d = 3, p = 2 < 3, q = 3 < p* = 6`).
 -/
 
+@[expose] public section
+
+namespace OptimizationDynamics.Test.PDE.SobolevExtensionHalfSpace
+
 open MeasureTheory Set Filter
 open scoped ENNReal Topology
 open OptimizationDynamics.PDE.Elliptic.SobolevExtensionHalfSpace
@@ -29,29 +33,28 @@ open OptimizationDynamics.PDE.Elliptic.SobolevExtensionHalfSpace
 section AffineTests
 
 /-- Affine test function `u(x) = 1 + x₀` (nonzero on `∂(0, 1)^d`). -/
-private def affineU (d : ℕ) [NeZero d] (x : Fin d → ℝ) : ℝ := 1 + x 0
+def affineU (d : ℕ) [NeZero d] (x : Fin d → ℝ) : ℝ := 1 + x 0
 
 /-- Exact weak gradient of `affineU`: `e₀`. -/
-private def affineG (d : ℕ) [NeZero d] (j : Fin d) (_ : Fin d → ℝ) : ℝ :=
+def affineG (d : ℕ) [NeZero d] (j : Fin d) (_ : Fin d → ℝ) : ℝ :=
   if j = 0 then 1 else 0
 
-private lemma contDiff_affineU (d : ℕ) [NeZero d] : ContDiff ℝ 1 (affineU d) :=
+lemma contDiff_affineU (d : ℕ) [NeZero d] : ContDiff ℝ 1 (affineU d) :=
   contDiff_const.add (contDiff_apply ℝ ℝ 0)
 
-private lemma pDeriv_affineU (d : ℕ) [NeZero d] (j : Fin d) (x : Fin d → ℝ) :
+lemma pDeriv_affineU (d : ℕ) [NeZero d] (j : Fin d) (x : Fin d → ℝ) :
     pDeriv j (affineU d) x = affineG d j x := by
   have hf : HasFDerivAt (affineU d)
       (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin d ↦ ℝ) 0) x := by
-    have h := (hasFDerivAt_const (1 : ℝ) x).add
-      (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin d ↦ ℝ) 0).hasFDerivAt
-    simpa [affineU] using h
+    rw [hasFDerivAt_iff_isLittleO_nhds_zero]
+    simp [affineU]
   change fderiv ℝ (affineU d) x (Pi.single j 1) = _
   rw [hf.fderiv]
   simp [affineG, Pi.single_apply, eq_comm]
 
 /-- On the half-space `{0 < x₀} ⊆ ℝ²`, even reflection of `1 + x₀` yields `1 + |x₀|`. -/
 example : evenReflect (0 : Fin 2) 0 (affineU 2) (fun i ↦ if i = 0 then -1 else 0) = 2 := by
-  simp [evenReflect, affineU, reflectAt]
+  simp [evenReflect, affineU, reflectAt]; norm_num
 
 /-- Odd reflection of `g₀ = 1` across `{x₀ = 0}` yields `-1` for `x₀ < 0`. -/
 example : oddReflect (0 : Fin 2) 0 (affineG 2 0) (fun i ↦ if i = 0 then -1 else 0) = -1 := by
@@ -147,3 +150,5 @@ example {u : ℕ → (Fin 3 → ℝ) → ℝ} {g : ℕ → Fin 3 → (Fin 3 → 
     (fun _ ↦ by norm_num : ∀ _ : Fin 3, (0 : ℝ) < 1) hM hu hbu hbg
 
 end AffineTests
+
+end OptimizationDynamics.Test.PDE.SobolevExtensionHalfSpace

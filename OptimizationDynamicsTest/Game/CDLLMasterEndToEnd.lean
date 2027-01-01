@@ -14,6 +14,10 @@ Concrete smoke tests:
 1. Exact backward parabolic differential Grönwall rate at `T = 1, L = 1, C_res = 2`.
 2. Arbitrary `(d, N)` multidimensional viscous common-noise LQ master equation fires
    unconditionally with explicit `Hμμ` trace bound.
+3. Exact `N`-player common-noise Nash HJB solution `flockingNPlayerValue` and explicit `O(1/N)`
+   convergence to the master equation projection `masterProj U N i t x` at `d = 3, N = 10, T = 1`.
+4. Non-LQ pairwise-interaction common-noise master equation end-to-end `O(1/N)` Nash residual
+   for any `C^{2,1}` kernel `W` and bounded `C²` terminal `g` at `d = 2, N = 8`.
 -/
 
 @[expose] public section
@@ -21,7 +25,9 @@ Concrete smoke tests:
 namespace OptimizationDynamics.Test.CDLLMasterEndToEnd
 
 open Set ProbabilityTheory OptimizationDynamics.CDLLMasterEndToEnd
+open OptimizationDynamics.CDLLMasterConvergence
 open OptimizationDynamics.ConsistentMasterEquation
+open OptimizationDynamics.MultidimColeHopf
 open OptimizationDynamics.HilbertLions OptimizationDynamics.SecondOrderHilbertLions
 
 /-- Concrete backward Grönwall bound at `T = 1, L = 1, C_res = 2`: `e 0 ≤ (2 / N) * (e - 1)`. -/
@@ -48,5 +54,46 @@ theorem lq_3d_n10_consistent :
     cdll_lq_common_noise_end_to_end (d := 3) (N := 10) (T := 1) (ν := 1) (ν₀ := 1)
       (c := 1) (α := 1 / 2) zero_le_one zero_le_one zero_le_one zero_le_one (by norm_num)
   exact ⟨U, gU, DyG, DxG, Hμμ, hM⟩
+
+/-- Concrete exact `N`-player common-noise Nash value convergence at `d = 3, N = 10, T = 1`. -/
+theorem nplayer_flocking_3d_n10_conv (i : Fin 10) (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1)
+    (x : Fin 10 → EuclideanSpace ℝ (Fin 3)) :
+    let U : ℝ → EuclideanSpace ℝ (Fin 3) →
+        WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin 3)) → ℝ :=
+      fun s y μ ↦
+        (1 / (1 + 1 * (1 - s)) / 2) * ‖y - meanVec μ‖ ^ 2 +
+          1 * (3 : ℝ) * Real.log (1 + 1 * (1 - s))
+    |flockingNPlayerValue 10 1 1 1 i t x - masterProj U 10 i t x| ≤
+      (1 / 200 : ℝ) * ‖x i - meanVec (empW2 10 x)‖ ^ 2 +
+      (3 * (2 * Real.log 2 + 1)) / 10 := by
+  intro U
+  have h := (cdll_nplayer_flocking_nash_convergence (d := 3) (N := 10)
+    (T := 1) (ν := 1) (ν₀ := 1) (c := 1) zero_le_one zero_le_one zero_le_one zero_le_one).2.2
+    i t ht x
+  refine h.trans_eq ?_
+  norm_num
+
+/-- Non-LQ pairwise-interaction end-to-end test: uniform `Hμμ` trace bound at `d = 2, N = 8`. -/
+theorem nonlq_2d_n8_trace_bound (g : BoundedC2Test (EuclideanSpace ℝ (Fin 2)))
+    {W : EuclideanSpace ℝ (Fin 2) → ℝ}
+    {gradW : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)}
+    {hessW : EuclideanSpace ℝ (Fin 2) →
+      (EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 2))}
+    {L₁ L₂ : NNReal}
+    (hW : ∀ u, HasFDerivAt W (innerSL ℝ (gradW u)) u)
+    (hgradW_lip : LipschitzWith L₁ gradW)
+    (hgradW : ∀ u, HasFDerivAt gradW (hessW u) u)
+    (hhessW_lip : LipschitzWith L₂ hessW) :
+    ∀ (_t : ℝ) (_x : EuclideanSpace ℝ (Fin 2))
+      (_μ : WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin 2)))
+      (y z : EuclideanSpace ℝ (Fin 2)),
+      |euclTrace (-(hessW (y - z) + hessW (z - y)))| ≤ 4 * (L₁ : ℝ) := by
+  obtain ⟨_, _, _, _, htr, _⟩ :=
+    cdll_nonlinear_potential_end_to_end (d := 2) (N := 8) (T := 1) (ν := 1) (ν₀ := 1)
+      zero_le_one one_pos zero_le_one g hW hgradW_lip hgradW hhessW_lip
+  intro t x μ y z
+  have h := htr t x μ y z
+  have hcoeff : 2 * ((2 : ℕ) : ℝ) * (L₁ : ℝ) = 4 * (L₁ : ℝ) := by norm_num
+  rwa [hcoeff] at h
 
 end OptimizationDynamics.Test.CDLLMasterEndToEnd

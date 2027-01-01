@@ -5624,6 +5624,9 @@
 "OptimizationDynamics.Game.Differential.ElliottKaltonIsaacsE2E.evans_souganidis_value_le" = "Unconditional value ordering V⁻ ≤ V⁺ for state-dependent differential games"
 "OptimizationDynamics.Game.Differential.ElliottKaltonIsaacsE2E.simple_motion_value_eq" = "Unconditional value existence for asymmetric simple-motion games"
 
+"OptimizationDynamics.OptimalControl.BangBangEllipticControl.casas_elliptic_tracking_growth" = "Bang-bang elliptic tracking L¹ structural growth and uniqueness"
+"OptimizationDynamics.OptimalControl.BangBangEllipticControl.casas_elliptic_tracking_growth_kappa1" = "Quadratic L¹+tracking growth for elliptic bang-bang control (κ = 1)"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }
